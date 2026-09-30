@@ -346,37 +346,31 @@ bool CodeEditorTab::saveAs(const QString &path)
 
 QList<LspSymbol> CodeEditorTab::fallbackSymbols() const
 {
-	// Lightweight outline for files without a language server.
+	// Lightweight outline for files without a language server, using the
+	// language's outline rules from languages.json.
 	QList<LspSymbol> out;
-	const QString lang = m_editor->language().id;
-	QRegularExpression re;
-	if (lang == QLatin1String("python")) {
-		re = QRegularExpression(QStringLiteral("^(\\s*)(class|def|async def)\\s+([A-Za-z_]\\w*)"));
-	} else if (lang == QLatin1String("markdown")) {
-		re = QRegularExpression(QStringLiteral("^(\\s*)(#{1,6})\\s+(.+)$"));
-	} else if (lang == QLatin1String("cmake")) {
-		re = QRegularExpression(QStringLiteral("^(\\s*)(function|macro|add_executable|add_library|project)\\s*\\(\\s*([^\\s)]+)"), QRegularExpression::CaseInsensitiveOption);
-	} else if (!m_editor->language().blockCommentStart.isEmpty()) {
-		re = QRegularExpression(QStringLiteral("^(\\s*)(?:(?:public|private|protected|internal|static|export|abstract|final|open|data|sealed|inline|virtual|override|async)\\s+)*"
-											   "(class|struct|interface|enum|namespace|fun|func|fn|def|object|record|trait|impl)\\s+([A-Za-z_]\\w*)"));
-	} else {
+	const LanguageDef &lang = m_editor->language();
+	if (lang.outline.isEmpty()) {
 		return out;
 	}
 	for (QTextBlock b = m_editor->document()->begin(); b.isValid() && out.size() < 2000; b = b.next()) {
-		const QRegularExpressionMatch m = re.match(b.text());
-		if (m.hasMatch()) {
+		const QString text = b.text();
+		for (const OutlineRule &rule : lang.outline) {
+			const QRegularExpressionMatch m = rule.pattern.match(text);
+			if (!m.hasMatch()) {
+				continue;
+			}
 			LspSymbol s;
-			s.name = m.captured(3).trimmed();
-			s.detail = m.captured(2);
-			const QString kind = m.captured(2);
-			s.kind = kind.contains(QLatin1String("class")) || kind == QLatin1String("struct") || kind == QLatin1String("record") ? 5
-				: kind == QLatin1String("namespace") ? 3
-				: kind == QLatin1String("interface") || kind == QLatin1String("trait") ? 11
-				: kind == QLatin1String("enum") ? 10
-				: kind.startsWith(QLatin1Char('#')) ? 15
-																										  : 12;
+			s.name = m.captured(rule.nameGroup).trimmed();
+			if (s.name.isEmpty()) {
+				continue;
+			}
+			s.kind = rule.kindGroup > 0 ? Languages::symbolKindForWord(m.captured(rule.kindGroup)) : rule.kind;
+			s.detail = rule.kindGroup > 0 ? m.captured(rule.kindGroup) : QString();
 			s.line = s.endLine = b.blockNumber();
+			s.character = int(m.capturedStart(rule.nameGroup));
 			out << s;
+			break;
 		}
 	}
 	return out;

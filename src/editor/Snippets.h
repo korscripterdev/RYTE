@@ -11,7 +11,8 @@ struct Snippet {
 
 namespace Snippets {
 
-QList<Snippet> forLanguage(const QString &languageId);
+QList<Snippet> forLanguage(const QString &languageId); // bundled + user snippets (VS Code JSON format)
+QString userSnippetsDir();
 
 // Expands placeholders: returns the plain text and sets *cursorOffset to where the
 // caret should go (first placeholder, else $0, else the end) and *selectLength to

@@ -12,7 +12,7 @@ class Minimap;
 class QCompleter;
 class QStandardItemModel;
 class QVariantAnimation;
-class SyntaxHighlighter;
+class CodeHighlighter;
 
 class CodeEditor : public QPlainTextEdit
 {
@@ -126,7 +126,7 @@ private:
 
 	QWidget *m_gutter = nullptr;
 	Minimap *m_minimap = nullptr;
-	SyntaxHighlighter *m_highlighter = nullptr;
+	CodeHighlighter *m_highlighter = nullptr;
 	const LanguageDef *m_lang = nullptr;
 	QString m_filePath;
 	bool m_sharedDocument = false;

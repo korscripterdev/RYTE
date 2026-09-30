@@ -1,0 +1,61 @@
+{
+	"Main": {
+		"prefix": "main",
+		"body": [
+			"fun main() {",
+			"\t$0",
+			"}"
+		],
+		"description": "Main"
+	},
+	"Function": {
+		"prefix": "fun",
+		"body": [
+			"fun ${1:name}(${2}): ${3:Unit} {",
+			"\t$0",
+			"}"
+		],
+		"description": "Function"
+	},
+	"Class": {
+		"prefix": "class",
+		"body": [
+			"class ${1:Name}(${2}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Class"
+	},
+	"Data Class": {
+		"prefix": "data",
+		"body": [
+			"data class ${1:Name}(val ${2:id}: ${3:Int})"
+		],
+		"description": "Data Class"
+	},
+	"For Loop": {
+		"prefix": "for",
+		"body": [
+			"for (${1:item} in ${2:items}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "For Loop"
+	},
+	"When": {
+		"prefix": "when",
+		"body": [
+			"when (${1:value}) {",
+			"\t${2:else} -> $0",
+			"}"
+		],
+		"description": "When"
+	},
+	"println": {
+		"prefix": "println",
+		"body": [
+			"println($0)"
+		],
+		"description": "println"
+	}
+}

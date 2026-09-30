@@ -1,0 +1,61 @@
+{
+	"Function": {
+		"prefix": "def",
+		"body": [
+			"def ${1:name}(${2}):",
+			"\t${0:pass}"
+		],
+		"description": "Function"
+	},
+	"Class": {
+		"prefix": "class",
+		"body": [
+			"class ${1:Name}:",
+			"\tdef __init__(self${2}):",
+			"\t\t${0:pass}"
+		],
+		"description": "Class"
+	},
+	"For Loop": {
+		"prefix": "for",
+		"body": [
+			"for ${1:item} in ${2:items}:",
+			"\t${0:pass}"
+		],
+		"description": "For Loop"
+	},
+	"If": {
+		"prefix": "if",
+		"body": [
+			"if ${1:condition}:",
+			"\t${0:pass}"
+		],
+		"description": "If"
+	},
+	"Main Guard": {
+		"prefix": "main",
+		"body": [
+			"if __name__ == \"__main__\":",
+			"\t${0:main()}"
+		],
+		"description": "Main Guard"
+	},
+	"Try / Except": {
+		"prefix": "try",
+		"body": [
+			"try:",
+			"\t$1",
+			"except ${2:Exception} as e:",
+			"\t${0:raise}"
+		],
+		"description": "Try / Except"
+	},
+	"With": {
+		"prefix": "with",
+		"body": [
+			"with ${1:open(path)} as ${2:f}:",
+			"\t${0:pass}"
+		],
+		"description": "With"
+	}
+}

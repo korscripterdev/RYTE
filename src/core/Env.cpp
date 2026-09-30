@@ -87,7 +87,20 @@ QStringList searchPaths()
 
 QString findTool(const QString &name)
 {
-	return QStandardPaths::findExecutable(name, searchPaths());
+	// Search PATH entries one by one so Windows "App Execution Alias" stubs
+	// (0-byte python.exe / python3.exe in WindowsApps that only open the Store) are skipped.
+	for (const QString &dir : searchPaths()) {
+		const QString found = QStandardPaths::findExecutable(name, { dir });
+		if (found.isEmpty()) {
+			continue;
+		}
+		const QFileInfo fi(found);
+		if (isWindows() && found.contains(QLatin1String("WindowsApps"), Qt::CaseInsensitive) && fi.size() == 0) {
+			continue;
+		}
+		return found;
+	}
+	return {};
 }
 
 QString findFirstTool(const QStringList &names)

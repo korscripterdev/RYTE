@@ -1,0 +1,165 @@
+{
+	"$comment": "Editor behaviour per language. Keys are KSyntaxHighlighting definition names. Every language that has a syntax definition works without an entry here; entries only add language-server, run, outline and editing details. Run command variables: ${file} ${fileDir} ${fileBase} ${outDir} ${exe} ${jar} ${python} (all quoted where they are paths).",
+
+	"defaults": {
+		"autoClose": ["()", "[]", "{}", "\"\"", "''"],
+		"outline": [
+			{ "pattern": "^\\s*(?:(?:public|private|protected|internal|static|export|abstract|final|open|data|sealed|inline|virtual|override|async|pub|partial)\\s+)*(class|struct|interface|enum|namespace|module|trait|impl|object|record|protocol|extension|type)\\s+([A-Za-z_][\\w]*)", "name": 2, "kind": 1 },
+			{ "pattern": "^\\s*(?:(?:public|private|protected|internal|static|export|async|pub|inline|override|open|suspend)\\s+)*(fun|func|fn|function|def|sub|proc|procedure)\\s+([A-Za-z_][\\w.]*)", "name": 2, "kind": "function" }
+		]
+	},
+
+	"fileTypes": {
+		"fonts": ["ttf", "otf", "woff", "woff2", "ttc", "otc"],
+		"images": ["png", "jpg", "jpeg", "gif", "bmp", "webp", "ico"]
+	},
+
+	"languages": {
+		"C++": {
+			"id": "cpp",
+			"server": "clangd",
+			"icon": "syntaxFunction",
+			"outline": [
+				{ "pattern": "^\\s*(?:template\\s*<[^>]*>\\s*)?(class|struct|union|enum(?:\\s+class)?|namespace)\\s+([A-Za-z_]\\w*)(?!\\s*;)", "name": 2, "kind": 1 },
+				{ "pattern": "^[A-Za-z_][\\w:<>,*&\\s]*?\\b([A-Za-z_]\\w*(?:::[A-Za-z_~]\\w*)*)\\s*\\([^;]*$", "name": 1, "kind": "function" }
+			],
+			"run": [
+				{ "requires": "clang++", "command": "clang++ -std=c++20 -g -O0 ${file} -o ${exe} && ${exe}" },
+				{ "requires": "g++", "command": "g++ -std=c++20 -g -O0 ${file} -o ${exe} && ${exe}" },
+				{ "requires": "cl", "platform": "windows", "command": "cl /nologo /EHsc /std:c++20 /Zi ${file} /Fo${outDir}\\ /Fe${exe} && ${exe}" }
+			]
+		},
+		"C": {
+			"id": "c",
+			"server": "clangd",
+			"icon": "syntaxFunction",
+			"outline": [
+				{ "pattern": "^\\s*(struct|union|enum)\\s+([A-Za-z_]\\w*)\\s*\\{", "name": 2, "kind": "struct" },
+				{ "pattern": "^[A-Za-z_][\\w*\\s]*?\\b([A-Za-z_]\\w*)\\s*\\([^;]*$", "name": 1, "kind": "function" }
+			],
+			"run": [
+				{ "requires": "clang", "command": "clang -std=c17 -g -O0 ${file} -o ${exe} && ${exe}" },
+				{ "requires": "gcc", "command": "gcc -std=c17 -g -O0 ${file} -o ${exe} && ${exe}" },
+				{ "requires": "cl", "platform": "windows", "command": "cl /nologo /Zi ${file} /Fo${outDir}\\ /Fe${exe} && ${exe}" }
+			]
+		},
+		"Objective-C": { "id": "objective-c", "server": "clangd", "icon": "syntaxFunction" },
+		"Objective-C++": { "id": "objective-cpp", "server": "clangd", "icon": "syntaxFunction" },
+		"C#": {
+			"id": "csharp",
+			"server": "csharp",
+			"icon": "syntaxKeyword",
+			"autoClose": ["()", "[]", "{}", "\"\"", "''"],
+			"run": [ { "requires": "dotnet", "command": "dotnet run ${file}" } ]
+		},
+		"Java": {
+			"id": "java",
+			"server": "java",
+			"icon": "syntaxNumber",
+			"run": [ { "requires": "java", "command": "java ${file}" } ]
+		},
+		"Kotlin": {
+			"id": "kotlin",
+			"server": "kotlin",
+			"icon": "syntaxKeyword",
+			"run": [
+				{ "requires": "kotlinc", "extension": "kts", "command": "kotlinc -script ${file}" },
+				{ "requires": "kotlinc", "command": "kotlinc ${file} -include-runtime -d ${jar} && java -jar ${jar}" }
+			]
+		},
+		"Groovy": {
+			"id": "groovy",
+			"icon": "syntaxType",
+			"run": [ { "requires": "groovy", "command": "groovy ${file}" } ]
+		},
+		"Python": {
+			"id": "python",
+			"server": "python",
+			"icon": "syntaxConstant",
+			"indentAfter": [":"],
+			"autoClose": ["()", "[]", "{}", "\"\"", "''"],
+			"outline": [
+				{ "pattern": "^(\\s*)class\\s+([A-Za-z_]\\w*)", "name": 2, "kind": "class" },
+				{ "pattern": "^(\\s*)(?:async\\s+)?def\\s+([A-Za-z_]\\w*)", "name": 2, "kind": "function" }
+			],
+			"run": [ { "command": "${python} ${file}" } ]
+		},
+		"JavaScript": {
+			"id": "javascript",
+			"icon": "syntaxConstant",
+			"autoClose": ["()", "[]", "{}", "\"\"", "''", "``"],
+			"run": [ { "requires": "node", "command": "node ${file}" } ]
+		},
+		"JavaScript React (JSX)": { "id": "javascriptreact", "icon": "syntaxConstant", "markup": true, "autoClose": ["()", "[]", "{}", "\"\"", "''", "``"] },
+		"TypeScript": {
+			"id": "typescript",
+			"icon": "syntaxType",
+			"autoClose": ["()", "[]", "{}", "\"\"", "''", "``"],
+			"run": [ { "requires": "npx", "command": "npx --yes tsx ${file}" } ]
+		},
+		"TypeScript React (TSX)": { "id": "typescriptreact", "icon": "syntaxType", "markup": true, "autoClose": ["()", "[]", "{}", "\"\"", "''", "``"] },
+		"Go": {
+			"id": "go",
+			"icon": "syntaxType",
+			"autoClose": ["()", "[]", "{}", "\"\"", "''", "``"],
+			"run": [ { "requires": "go", "command": "go run ${file}" } ]
+		},
+		"Rust": {
+			"id": "rust",
+			"icon": "syntaxNumber",
+			"autoClose": ["()", "[]", "{}", "\"\""],
+			"run": [ { "requires": "rustc", "command": "rustc ${file} -o ${exe} && ${exe}" } ]
+		},
+		"Swift": { "id": "swift", "icon": "syntaxNumber", "run": [ { "requires": "swift", "command": "swift ${file}" } ] },
+		"Dart": { "id": "dart", "icon": "syntaxType", "run": [ { "requires": "dart", "command": "dart run ${file}" } ] },
+		"Lua": { "id": "lua", "icon": "syntaxType", "run": [ { "requires": "lua", "command": "lua ${file}" } ] },
+		"Ruby": { "id": "ruby", "icon": "syntaxTag", "run": [ { "requires": "ruby", "command": "ruby ${file}" } ] },
+		"Perl": { "id": "perl", "icon": "syntaxType", "run": [ { "requires": "perl", "command": "perl ${file}" } ] },
+		"PHP/PHP": { "id": "php", "icon": "syntaxKeyword", "run": [ { "requires": "php", "command": "php ${file}" } ] },
+		"R Script": { "id": "r", "icon": "syntaxType", "run": [ { "requires": "Rscript", "command": "Rscript ${file}" } ] },
+		"Julia": { "id": "julia", "icon": "syntaxKeyword", "run": [ { "requires": "julia", "command": "julia ${file}" } ] },
+		"Zig": { "id": "zig", "icon": "syntaxNumber", "run": [ { "requires": "zig", "command": "zig run ${file}" } ] },
+		"Nim": { "id": "nim", "icon": "syntaxConstant", "run": [ { "requires": "nim", "command": "nim r ${file}" } ] },
+		"Haskell": { "id": "haskell", "icon": "syntaxKeyword", "run": [ { "requires": "runghc", "command": "runghc ${file}" } ] },
+		"Elixir": { "id": "elixir", "icon": "syntaxKeyword", "run": [ { "requires": "elixir", "command": "elixir ${file}" } ] },
+		"Scala": { "id": "scala", "icon": "syntaxTag", "run": [ { "requires": "scala", "command": "scala run ${file}" } ] },
+		"Bash": {
+			"id": "shellscript",
+			"icon": "syntaxString",
+			"run": [ { "requires": "bash", "command": "bash ${file}" } ]
+		},
+		"Zsh": { "id": "zsh", "icon": "syntaxString", "run": [ { "requires": "zsh", "command": "zsh ${file}" } ] },
+		"Fish": { "id": "fish", "icon": "syntaxString", "run": [ { "requires": "fish", "command": "fish ${file}" } ] },
+		"PowerShell": {
+			"id": "powershell",
+			"icon": "syntaxString",
+			"run": [
+				{ "requires": "pwsh", "command": "pwsh -NoProfile -File ${file}" },
+				{ "requires": "powershell", "platform": "windows", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ${file}" }
+			]
+		},
+		"Markdown": {
+			"id": "markdown",
+			"icon": "syntaxType",
+			"autoClose": ["()", "[]", "{}", "\"\"", "``", "**"],
+			"outline": [ { "pattern": "^(#{1,6})\\s+(.+?)\\s*#*$", "name": 2, "kind": "string" } ]
+		},
+		"JSON": { "id": "json", "icon": "syntaxConstant", "autoClose": ["()", "[]", "{}", "\"\""] },
+		"YAML": { "id": "yaml", "icon": "syntaxConstant" },
+		"TOML": { "id": "toml", "icon": "syntaxConstant" },
+		"XML": { "id": "xml", "icon": "syntaxTag", "markup": true, "autoClose": ["()", "[]", "{}", "\"\"", "''", "<>"] },
+		"HTML": { "id": "html", "icon": "syntaxTag", "markup": true, "autoClose": ["()", "[]", "{}", "\"\"", "''", "<>"] },
+		"Vue": { "id": "vue", "icon": "syntaxString", "markup": true },
+		"CSS": { "id": "css", "icon": "syntaxType" },
+		"SCSS": { "id": "scss", "icon": "syntaxType" },
+		"CMake": {
+			"id": "cmake",
+			"icon": "syntaxString",
+			"outline": [ { "pattern": "^\\s*(function|macro|project|add_executable|add_library)\\s*\\(\\s*([^\\s)]+)", "name": 2, "kind": "function", "caseInsensitive": true } ]
+		},
+		"Makefile": { "id": "makefile", "icon": "syntaxString" },
+		"Dockerfile": { "id": "dockerfile", "icon": "syntaxType" },
+		"SQL": { "id": "sql", "icon": "syntaxConstant" },
+		"Diff": { "id": "diff", "icon": "syntaxString" }
+	}
+}

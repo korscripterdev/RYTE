@@ -2,7 +2,7 @@
 
 #include "editor/Minimap.h"
 #include "editor/Snippets.h"
-#include "editor/SyntaxHighlighter.h"
+#include "editor/CodeHighlighter.h"
 #include "theme/ThemeManager.h"
 
 #include <QAbstractItemView>
@@ -59,14 +59,6 @@ enum CompletionRoles {
 constexpr int kFoldZone = 22;
 constexpr int kLeftZone = 18;
 
-const QString kPairs = QStringLiteral("()[]{}\"\"''``");
-
-QChar closingFor(QChar open)
-{
-	const int idx = kPairs.indexOf(open);
-	return idx >= 0 && idx % 2 == 0 ? kPairs[idx + 1] : QChar();
-}
-
 bool isWordChar(QChar c)
 {
 	return c.isLetterOrNumber() || c == QLatin1Char('_');
@@ -112,7 +104,7 @@ CodeEditor::CodeEditor(QWidget *parent)
 
 	m_gutter = new Gutter(this);
 	m_minimap = new Minimap(this);
-	m_highlighter = new SyntaxHighlighter(document(), *m_lang);
+	m_highlighter = new CodeHighlighter(document(), *m_lang);
 
 	connect(this, &QPlainTextEdit::blockCountChanged, this, &CodeEditor::updateGutterWidth);
 	connect(this, &QPlainTextEdit::updateRequest, this, &CodeEditor::updateGutter);
@@ -469,55 +461,22 @@ QTextBlock CodeEditor::foldEnd(const QTextBlock &block) const
 	if (text.trimmed().isEmpty()) {
 		return {};
 	}
-	const bool braces = !m_lang->blockCommentStart.isEmpty() && m_lang->blockCommentStart == QLatin1String("/*");
-	if (braces) {
-		QTextBlock start = block;
-		int open = text.lastIndexOf(QLatin1Char('{'));
-		if (open < 0 || text.indexOf(QLatin1Char('}'), open) >= 0) {
-			// Allman style: brace on the next line.
-			const QTextBlock next = block.next();
-			const QString trimmed = text.trimmed();
-			if (!next.isValid() || !next.text().trimmed().startsWith(QLatin1Char('{')) || trimmed.endsWith(QLatin1Char(';'))
-				|| trimmed.endsWith(QLatin1Char('}'))) {
-				return {};
-			}
-			start = next;
-			open = int(next.text().indexOf(QLatin1Char('{')));
+	// Syntax-defined regions (braces, tags, #region, …) from the language definition.
+	if (!m_lang->indentationFolding && m_highlighter->startsFoldingRegion(block)) {
+		const QTextBlock end = m_highlighter->findFoldingRegionEnd(block);
+		if (end.isValid() && end.blockNumber() > block.blockNumber() + 1) {
+			// Keep the closing line (e.g. "}") visible.
+			const QString closing = end.text().trimmed();
+			const bool closerOnly = closing.size() <= 3 || closing.startsWith(QLatin1Char('}')) || closing.startsWith(QLatin1String("</"));
+			return closerOnly ? end.previous() : end;
 		}
-		int depth = 0;
-		for (QTextBlock b = start; b.isValid(); b = b.next()) {
-			const QString t = b.text();
-			int from = b == start ? open : 0;
-			bool inString = false;
-			QChar quote;
-			for (int i = from; i < t.size(); ++i) {
-				const QChar c = t[i];
-				if (inString) {
-					if (c == QLatin1Char('\\')) {
-						++i;
-					} else if (c == quote) {
-						inString = false;
-					}
-					continue;
-				}
-				if (c == QLatin1Char('"') || c == QLatin1Char('\'')) {
-					inString = true;
-					quote = c;
-				} else if (c == QLatin1Char('/') && i + 1 < t.size() && t[i + 1] == QLatin1Char('/')) {
-					break;
-				} else if (c == QLatin1Char('{')) {
-					++depth;
-				} else if (c == QLatin1Char('}')) {
-					if (--depth == 0) {
-						const QTextBlock last = b.previous();
-						return last.blockNumber() > block.blockNumber() ? last : QTextBlock();
-					}
-				}
-			}
-			if (b.blockNumber() - block.blockNumber() > 20000) {
-				break;
-			}
+		if (end.isValid() && end.blockNumber() == block.blockNumber() + 1) {
+			return end;
 		}
+		return {};
+	}
+	const bool useIndentation = m_lang->indentationFolding || !m_highlighter->definition().foldingEnabled();
+	if (!useIndentation) {
 		return {};
 	}
 	// Indentation based.
@@ -537,6 +496,10 @@ QTextBlock CodeEditor::foldEnd(const QTextBlock &block) const
 
 bool CodeEditor::isFoldable(const QTextBlock &block) const
 {
+	// Cheap check for syntax regions; only indentation folding needs a scan.
+	if (!m_lang->indentationFolding && m_highlighter->startsFoldingRegion(block)) {
+		return true;
+	}
 	return foldEnd(block).isValid();
 }
 
@@ -1175,7 +1138,7 @@ bool CodeEditor::handleNewline()
 	const QChar next = after.isEmpty() ? QChar() : after.front();
 
 	bool extra = last == QLatin1Char('{') || last == QLatin1Char('(') || last == QLatin1Char('[')
-		|| (m_lang->indentAfterColon && last == QLatin1Char(':'));
+		|| std::any_of(m_lang->indentAfter.begin(), m_lang->indentAfter.end(), [&](const QString &s) { return before.endsWith(s); });
 	if (m_lang->markup && last == QLatin1Char('>') && !before.endsWith(QLatin1String("/>")) && !before.contains(QLatin1String("</"))) {
 		extra = true;
 	}
@@ -1211,23 +1174,21 @@ bool CodeEditor::handleAutoClose(QKeyEvent *event)
 	const QChar next = col < text.size() ? text[col] : QChar();
 	const QChar prev = col > 0 ? text[col - 1] : QChar();
 
-	if (!c.hasSelection() && next == ch && QStringLiteral(")]}\"'`").contains(ch)) {
+	bool isCloser = false;
+	for (const QString &pair : m_lang->autoClosePairs) {
+		isCloser |= pair.size() == 2 && pair.at(1) == ch;
+	}
+	if (!c.hasSelection() && next == ch && isCloser) {
 		c.movePosition(QTextCursor::NextCharacter);
 		setTextCursor(c);
 		return true;
 	}
 
-	const QChar close = closingFor(ch);
+	const QChar close = m_lang->closingFor(ch);
 	if (close.isNull()) {
 		return false;
 	}
 	const bool quote = ch == QLatin1Char('"') || ch == QLatin1Char('\'') || ch == QLatin1Char('`');
-	if (ch == QLatin1Char('\'') && !m_lang->singleQuoteStrings) {
-		return false;
-	}
-	if (ch == QLatin1Char('`') && !m_lang->backtickStrings) {
-		return false;
-	}
 	if (c.hasSelection()) {
 		const QString selected = c.selectedText();
 		c.beginEditBlock();
@@ -1371,7 +1332,7 @@ void CodeEditor::keyPressEvent(QKeyEvent *event)
 		QTextCursor c = textCursor();
 		const QString text = c.block().text();
 		const int col = c.positionInBlock();
-		if (col > 0 && col < text.size() && closingFor(text[col - 1]) == text[col] && m_autoClose) {
+		if (col > 0 && col < text.size() && m_lang->closingFor(text[col - 1]) == text[col] && m_autoClose) {
 			c.beginEditBlock();
 			c.deletePreviousChar();
 			c.deleteChar();
@@ -1748,11 +1709,8 @@ void CodeEditor::triggerCompletion(bool explicitRequest)
 		item.kind = kind;
 		items << item;
 	};
-	for (const QString &k : m_lang->keywords) {
+	for (const QString &k : Languages::keywords(*m_lang)) {
 		add(k, 14);
-	}
-	for (const QString &k : m_lang->types) {
-		add(k, 7);
 	}
 	static const QRegularExpression wordRe(QStringLiteral("[A-Za-z_][A-Za-z0-9_]{2,}"));
 	auto it = wordRe.globalMatch(toPlainText());

@@ -1,359 +1,290 @@
 #include "editor/Languages.h"
 
-#include <QFileInfo>
-#include <QList>
+#include "definition.h"
+#include "repository.h"
 
+#include <QCoreApplication>
+#include <QFile>
+#include <QFileInfo>
+#include <QHash>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+
+#include <algorithm>
+#include <deque>
+
+namespace Languages {
 namespace {
 
-QSet<QString> words(const char *list)
+QJsonObject &config()
 {
-	QSet<QString> set;
-	for (const QString &w : QString::fromLatin1(list).split(QLatin1Char(' '), Qt::SkipEmptyParts)) {
-		set.insert(w);
+	static QJsonObject cfg = [] {
+		QFile f(QStringLiteral(":/languages/languages.json"));
+		if (!f.open(QIODevice::ReadOnly)) {
+			return QJsonObject();
+		}
+		return QJsonDocument::fromJson(f.readAll()).object();
+	}();
+	return cfg;
+}
+
+QString slug(const QString &name)
+{
+	QString out;
+	for (const QChar c : name.toLower()) {
+		if (c.isLetterOrNumber()) {
+			out += c;
+		} else if (c == QLatin1Char('+')) {
+			out += QStringLiteral("p");
+		} else if (c == QLatin1Char('#')) {
+			out += QStringLiteral("sharp");
+		} else if (!out.endsWith(QLatin1Char('-'))) {
+			out += QLatin1Char('-');
+		}
 	}
-	return set;
-}
-
-QList<LanguageDef> buildLanguages()
-{
-	QList<LanguageDef> langs;
-
-	LanguageDef plain;
-	plain.id = "plaintext";
-	plain.name = "Plain Text";
-	plain.singleQuoteStrings = false;
-	langs << plain;
-
-	LanguageDef cpp;
-	cpp.id = "cpp";
-	cpp.name = "C++";
-	cpp.extensions = { "cpp", "cc", "cxx", "c++", "hpp", "hh", "hxx", "h++", "h", "inl", "ipp", "ixx", "cppm", "ino", "cu", "cuh", "mm" };
-	cpp.keywords = words("alignas alignof and asm auto break case catch class co_await co_return co_yield concept const consteval constexpr constinit "
-		"const_cast continue decltype default delete do dynamic_cast else enum explicit export extern for friend goto if inline mutable "
-		"namespace new noexcept not operator or private protected public register reinterpret_cast requires return sizeof static "
-		"static_assert static_cast struct switch template this thread_local throw try typedef typeid typename union using virtual "
-		"volatile while override final import module");
-	cpp.types = words("bool char char8_t char16_t char32_t double float int long short signed unsigned void wchar_t size_t ssize_t ptrdiff_t "
-		"int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t intptr_t uintptr_t std string vector map unordered_map set "
-		"unique_ptr shared_ptr weak_ptr optional variant array span string_view");
-	cpp.constants = words("true false nullptr NULL this");
-	cpp.lineComments = { "//" };
-	cpp.blockCommentStart = "/*";
-	cpp.blockCommentEnd = "*/";
-	cpp.preprocessor = true;
-	langs << cpp;
-
-	LanguageDef c = cpp;
-	c.id = "c";
-	c.name = "C";
-	c.extensions = { "c" };
-	c.keywords = words("auto break case const continue default do else enum extern for goto if inline register restrict return sizeof static "
-		"struct switch typedef union volatile while _Alignas _Alignof _Atomic _Bool _Complex _Generic _Noreturn _Static_assert _Thread_local");
-	c.types = words("char double float int long short signed unsigned void bool size_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t FILE");
-	c.constants = words("true false NULL");
-	langs << c;
-
-	LanguageDef cs;
-	cs.id = "csharp";
-	cs.name = "C#";
-	cs.extensions = { "cs", "csx" };
-	cs.keywords = words("abstract as async await base break case catch checked class const continue default delegate do else enum event explicit "
-		"extern finally fixed for foreach get goto if implicit in init interface internal is lock namespace new operator out override params "
-		"partial private protected public readonly record ref required return sealed set sizeof stackalloc static struct switch this throw "
-		"try typeof unchecked unsafe using value var virtual volatile when where while yield file global scoped with not and or");
-	cs.types = words("bool byte char decimal double dynamic float int long nint nuint object sbyte short string uint ulong ushort void "
-		"Task List Dictionary IEnumerable Span Memory");
-	cs.constants = words("true false null");
-	cs.lineComments = { "//" };
-	cs.blockCommentStart = "/*";
-	cs.blockCommentEnd = "*/";
-	cs.preprocessor = true;
-	cs.capitalizedAreTypes = true;
-	cs.tripleQuotes = true;
-	langs << cs;
-
-	LanguageDef java;
-	java.id = "java";
-	java.name = "Java";
-	java.extensions = { "java", "jav" };
-	java.keywords = words("abstract assert break case catch class const continue default do else enum exports extends final finally for goto if "
-		"implements import instanceof interface module native new non-sealed open opens package permits private protected provides public "
-		"record requires return sealed static strictfp super switch synchronized this throw throws to transient transitive try uses var "
-		"volatile while with yield");
-	java.types = words("boolean byte char double float int long short void String Object Integer Long Double Boolean List Map Set");
-	java.constants = words("true false null");
-	java.lineComments = { "//" };
-	java.blockCommentStart = "/*";
-	java.blockCommentEnd = "*/";
-	java.annotations = true;
-	java.capitalizedAreTypes = true;
-	java.tripleQuotes = true;
-	langs << java;
-
-	LanguageDef kotlin;
-	kotlin.id = "kotlin";
-	kotlin.name = "Kotlin";
-	kotlin.extensions = { "kt", "kts", "ktm" };
-	kotlin.keywords = words("abstract actual annotation as break by catch class companion const constructor continue crossinline data delegate do "
-		"dynamic else enum expect external field file final finally for fun get if import in infix init inline inner interface internal is "
-		"lateinit noinline object open operator out override package param private property protected public receiver reified return sealed "
-		"set setparam super suspend tailrec this throw try typealias typeof val value var vararg when where while");
-	kotlin.types = words("Any Boolean Byte Char Double Float Int Long Nothing Short String Unit Array List Map Set MutableList MutableMap");
-	kotlin.constants = words("true false null this it");
-	kotlin.lineComments = { "//" };
-	kotlin.blockCommentStart = "/*";
-	kotlin.blockCommentEnd = "*/";
-	kotlin.annotations = true;
-	kotlin.capitalizedAreTypes = true;
-	kotlin.tripleQuotes = true;
-	langs << kotlin;
-
-	LanguageDef groovy;
-	groovy.id = "groovy";
-	groovy.name = "Groovy / Gradle";
-	groovy.extensions = { "gradle", "groovy", "gvy", "gy", "gsh" };
-	groovy.fileNames = { "Jenkinsfile" };
-	groovy.keywords = words("abstract as assert break case catch class const continue def default do else enum extends final finally for goto if "
-		"implements import in instanceof interface native new package private protected public return static super switch synchronized "
-		"this throw throws trait transient try var void volatile while plugins dependencies repositories implementation api testImplementation "
-		"compileOnly runtimeOnly apply task tasks allprojects subprojects buildscript android kotlin java application");
-	groovy.constants = words("true false null it");
-	groovy.lineComments = { "//" };
-	groovy.blockCommentStart = "/*";
-	groovy.blockCommentEnd = "*/";
-	groovy.annotations = true;
-	groovy.capitalizedAreTypes = true;
-	groovy.tripleQuotes = true;
-	langs << groovy;
-
-	LanguageDef py;
-	py.id = "python";
-	py.name = "Python";
-	py.extensions = { "py", "pyw", "pyi", "pyx" };
-	py.keywords = words("and as assert async await break class continue def del elif else except finally for from global if import in is lambda "
-		"nonlocal not or pass raise return try while with yield match case type");
-	py.types = words("int float str bool bytes list dict set tuple object complex frozenset bytearray range type");
-	py.constants = words("True False None self cls __name__ __main__ __init__ __file__");
-	py.lineComments = { "#" };
-	py.tripleQuotes = true;
-	py.annotations = true;
-	py.indentAfterColon = true;
-	langs << py;
-
-	LanguageDef js;
-	js.id = "javascript";
-	js.name = "JavaScript";
-	js.extensions = { "js", "mjs", "cjs", "jsx" };
-	js.keywords = words("async await break case catch class const continue debugger default delete do else export extends finally for from function "
-		"get if import in instanceof let new of return set static super switch this throw try typeof var void while with yield");
-	js.constants = words("true false null undefined NaN Infinity");
-	js.lineComments = { "//" };
-	js.blockCommentStart = "/*";
-	js.blockCommentEnd = "*/";
-	js.backtickStrings = true;
-	js.capitalizedAreTypes = true;
-	langs << js;
-
-	LanguageDef ts = js;
-	ts.id = "typescript";
-	ts.name = "TypeScript";
-	ts.extensions = { "ts", "tsx", "mts", "cts" };
-	ts.keywords += words("abstract as declare enum implements interface keyof namespace private protected public readonly type satisfies infer is");
-	ts.types = words("string number boolean any unknown never void object bigint symbol");
-	ts.annotations = true;
-	langs << ts;
-
-	LanguageDef rust;
-	rust.id = "rust";
-	rust.name = "Rust";
-	rust.extensions = { "rs" };
-	rust.keywords = words("as async await break const continue crate dyn else enum extern fn for if impl in let loop match mod move mut pub ref "
-		"return self Self static struct super trait type unsafe use where while");
-	rust.types = words("i8 i16 i32 i64 i128 isize u8 u16 u32 u64 u128 usize f32 f64 bool char str String Vec Option Result Box");
-	rust.constants = words("true false None Some Ok Err");
-	rust.lineComments = { "//" };
-	rust.blockCommentStart = "/*";
-	rust.blockCommentEnd = "*/";
-	rust.capitalizedAreTypes = true;
-	rust.singleQuoteStrings = false;
-	langs << rust;
-
-	LanguageDef go;
-	go.id = "go";
-	go.name = "Go";
-	go.extensions = { "go" };
-	go.keywords = words("break case chan const continue default defer else fallthrough for func go goto if import interface map package range "
-		"return select struct switch type var");
-	go.types = words("bool byte complex64 complex128 error float32 float64 int int8 int16 int32 int64 rune string uint uint8 uint16 uint32 uint64 uintptr any");
-	go.constants = words("true false nil iota");
-	go.lineComments = { "//" };
-	go.blockCommentStart = "/*";
-	go.blockCommentEnd = "*/";
-	go.backtickStrings = true;
-	langs << go;
-
-	LanguageDef json;
-	json.id = "json";
-	json.name = "JSON";
-	json.extensions = { "json", "jsonc", "json5", "code-workspace" };
-	json.fileNames = { ".clang-format", ".clangd" };
-	json.constants = words("true false null");
-	json.lineComments = { "//" };
-	json.blockCommentStart = "/*";
-	json.blockCommentEnd = "*/";
-	json.keyValue = true;
-	langs << json;
-
-	LanguageDef cmake;
-	cmake.id = "cmake";
-	cmake.name = "CMake";
-	cmake.extensions = { "cmake" };
-	cmake.fileNames = { "CMakeLists.txt", "CMakePresets.json" };
-	cmake.keywords = words("if elseif else endif foreach endforeach while endwhile function endfunction macro endmacro return break continue "
-		"project cmake_minimum_required add_executable add_library target_link_libraries target_include_directories target_compile_definitions "
-		"target_compile_options set unset option message find_package include add_subdirectory install list string file get_filename_component "
-		"set_target_properties FetchContent_Declare FetchContent_MakeAvailable add_custom_command add_custom_target configure_file");
-	cmake.constants = words("ON OFF TRUE FALSE PUBLIC PRIVATE INTERFACE REQUIRED COMPONENTS STATIC SHARED");
-	cmake.lineComments = { "#" };
-	cmake.singleQuoteStrings = false;
-	cmake.caseInsensitive = true;
-	langs << cmake;
-
-	LanguageDef xml;
-	xml.id = "xml";
-	xml.name = "XML / HTML";
-	xml.extensions = { "xml", "csproj", "fsproj", "vbproj", "props", "targets", "sln", "pom", "xaml", "axaml", "svg", "plist", "html", "htm", "xhtml", "ui", "qrc", "resx", "manifest" };
-	xml.blockCommentStart = "<!--";
-	xml.blockCommentEnd = "-->";
-	xml.markup = true;
-	langs << xml;
-
-	LanguageDef md;
-	md.id = "markdown";
-	md.name = "Markdown";
-	md.extensions = { "md", "markdown", "mdx" };
-	md.singleQuoteStrings = false;
-	md.backtickStrings = true;
-	langs << md;
-
-	LanguageDef sh;
-	sh.id = "shellscript";
-	sh.name = "Shell";
-	sh.extensions = { "sh", "bash", "zsh", "command" };
-	sh.fileNames = { "gradlew", ".bashrc", ".zshrc", ".profile" };
-	sh.keywords = words("if then else elif fi case esac for select while until do done in function time coproc return exit export local readonly "
-		"declare source alias echo cd set unset shift");
-	sh.constants = words("true false");
-	sh.lineComments = { "#" };
-	langs << sh;
-
-	LanguageDef ps;
-	ps.id = "powershell";
-	ps.name = "PowerShell / Batch";
-	ps.extensions = { "ps1", "psm1", "psd1", "bat", "cmd" };
-	ps.keywords = words("begin break catch class continue data define do dynamicparam else elseif end exit filter finally for foreach from function "
-		"if in param process return switch throw trap try until using var while echo set goto call setlocal endlocal rem");
-	ps.constants = words("$true $false $null");
-	ps.lineComments = { "#", "::", "REM " };
-	ps.blockCommentStart = "<#";
-	ps.blockCommentEnd = "#>";
-	ps.caseInsensitive = true;
-	langs << ps;
-
-	LanguageDef yaml;
-	yaml.id = "yaml";
-	yaml.name = "YAML";
-	yaml.extensions = { "yml", "yaml" };
-	yaml.constants = words("true false null yes no on off");
-	yaml.lineComments = { "#" };
-	yaml.keyValue = true;
-	langs << yaml;
-
-	LanguageDef ini;
-	ini.id = "ini";
-	ini.name = "TOML / INI / Properties";
-	ini.extensions = { "toml", "ini", "cfg", "conf", "properties", "editorconfig", "env" };
-	ini.fileNames = { ".gitignore", ".gitattributes", ".editorconfig", "gradle.properties", ".env" };
-	ini.constants = words("true false");
-	ini.lineComments = { "#", ";" };
-	ini.keyValue = true;
-	ini.tripleQuotes = true;
-	langs << ini;
-
-	LanguageDef diff;
-	diff.id = "diff";
-	diff.name = "Diff";
-	diff.extensions = { "diff", "patch" };
-	langs << diff;
-
-	return langs;
-}
-
-const QList<LanguageDef> &registry()
-{
-	static const QList<LanguageDef> langs = buildLanguages();
-	return langs;
+	while (out.endsWith(QLatin1Char('-'))) {
+		out.chop(1);
+	}
+	return out.isEmpty() ? QStringLiteral("language") : out;
 }
 
 } // namespace
 
-namespace Languages {
+int symbolKindForWord(const QString &word)
+{
+	static const QHash<QString, int> kinds = {
+		{ "file", 1 }, { "module", 2 }, { "namespace", 3 }, { "package", 4 }, { "class", 5 }, { "method", 6 },
+		{ "property", 7 }, { "field", 8 }, { "constructor", 9 }, { "enum", 10 }, { "interface", 11 }, { "function", 12 },
+		{ "variable", 13 }, { "constant", 14 }, { "string", 15 }, { "struct", 23 }, { "event", 24 }, { "operator", 25 },
+		// Source keywords that name a kind.
+		{ "union", 23 }, { "record", 23 }, { "trait", 11 }, { "protocol", 11 }, { "impl", 5 }, { "object", 5 },
+		{ "extension", 5 }, { "type", 5 }, { "fun", 12 }, { "func", 12 }, { "fn", 12 }, { "def", 12 }, { "sub", 12 },
+		{ "proc", 12 }, { "procedure", 12 }, { "macro", 12 }, { "project", 2 }, { "add_executable", 5 }, { "add_library", 5 },
+	};
+	const QString key = word.simplified().section(QLatin1Char(' '), 0, 0).toLower();
+	return kinds.value(key, 12);
+}
+
+namespace {
+
+QList<OutlineRule> parseOutline(const QJsonArray &array)
+{
+	QList<OutlineRule> rules;
+	for (const QJsonValue &v : array) {
+		const QJsonObject o = v.toObject();
+		OutlineRule r;
+		QRegularExpression::PatternOptions options = QRegularExpression::NoPatternOption;
+		if (o.value(QStringLiteral("caseInsensitive")).toBool()) {
+			options |= QRegularExpression::CaseInsensitiveOption;
+		}
+		r.pattern = QRegularExpression(o.value(QStringLiteral("pattern")).toString(), options);
+		r.nameGroup = o.value(QStringLiteral("name")).toInt(1);
+		const QJsonValue kind = o.value(QStringLiteral("kind"));
+		if (kind.isDouble()) {
+			r.kindGroup = kind.toInt();
+		} else {
+			r.kind = symbolKindForWord(kind.toString(QStringLiteral("function")));
+		}
+		if (r.pattern.isValid()) {
+			rules << r;
+		}
+	}
+	return rules;
+}
+
+QStringList toStringList(const QJsonValue &v)
+{
+	QStringList out;
+	for (const QJsonValue &item : v.toArray()) {
+		out << item.toString();
+	}
+	return out;
+}
+
+struct Registry {
+	std::deque<LanguageDef> storage;
+	QHash<QString, LanguageDef *> byDefinition;
+	QHash<QString, QString> idToDefinition;
+	LanguageDef plain;
+
+	Registry()
+	{
+		plain.id = QStringLiteral("plaintext");
+		plain.name = QCoreApplication::translate("Languages", "Plain Text");
+		plain.autoClosePairs = toStringList(config().value(QStringLiteral("defaults")).toObject().value(QStringLiteral("autoClose")));
+		const QJsonObject langs = config().value(QStringLiteral("languages")).toObject();
+		for (auto it = langs.constBegin(); it != langs.constEnd(); ++it) {
+			const QString id = it.value().toObject().value(QStringLiteral("id")).toString();
+			if (!id.isEmpty()) {
+				idToDefinition.insert(id, it.key());
+			}
+		}
+	}
+
+	LanguageDef *build(const KSyntaxHighlighting::Definition &def)
+	{
+		if (auto *existing = byDefinition.value(def.name())) {
+			return existing;
+		}
+		const QJsonObject defaults = config().value(QStringLiteral("defaults")).toObject();
+		const QJsonObject cfg = config().value(QStringLiteral("languages")).toObject().value(def.name()).toObject();
+
+		LanguageDef &l = storage.emplace_back();
+		l.definitionName = def.name();
+		l.name = def.translatedName();
+		l.section = def.translatedSection();
+		l.id = cfg.value(QStringLiteral("id")).toString(slug(def.name()));
+		l.server = cfg.value(QStringLiteral("server")).toString();
+		l.iconColorKey = cfg.value(QStringLiteral("icon")).toString();
+		for (const QString &ext : def.extensions()) {
+			QString e = ext;
+			if (e.startsWith(QLatin1String("*."))) {
+				e = e.mid(2);
+			}
+			l.extensions << e;
+		}
+		const QString line = def.singleLineCommentMarker();
+		if (!line.isEmpty()) {
+			l.lineComments << line;
+		}
+		const auto block = def.multiLineCommentMarker();
+		l.blockCommentStart = block.first;
+		l.blockCommentEnd = block.second;
+		l.indentationFolding = def.indentationBasedFoldingEnabled();
+		l.autoClosePairs = toStringList(cfg.contains(QStringLiteral("autoClose")) ? cfg.value(QStringLiteral("autoClose")) : defaults.value(QStringLiteral("autoClose")));
+		l.indentAfter = toStringList(cfg.value(QStringLiteral("indentAfter")));
+		l.markup = cfg.value(QStringLiteral("markup")).toBool();
+		l.outline = parseOutline(cfg.contains(QStringLiteral("outline")) ? cfg.value(QStringLiteral("outline")).toArray()
+																		 : defaults.value(QStringLiteral("outline")).toArray());
+		for (const QJsonValue &v : cfg.value(QStringLiteral("run")).toArray()) {
+			const QJsonObject o = v.toObject();
+			l.run << RunRule { o.value(QStringLiteral("requires")).toString(), o.value(QStringLiteral("platform")).toString(),
+				o.value(QStringLiteral("extension")).toString(), o.value(QStringLiteral("command")).toString() };
+		}
+		byDefinition.insert(def.name(), &l);
+		idToDefinition.insert(l.id, def.name());
+		return &l;
+	}
+};
+
+Registry &registry()
+{
+	static Registry r;
+	return r;
+}
+
+QStringList fileTypeList(const char *key)
+{
+	return toStringList(config().value(QStringLiteral("fileTypes")).toObject().value(QString::fromLatin1(key)));
+}
+
+} // namespace
+
+KSyntaxHighlighting::Repository &repository()
+{
+	static KSyntaxHighlighting::Repository repo;
+	return repo;
+}
 
 const LanguageDef &plainText()
 {
-	return registry().first();
-}
-
-const LanguageDef &byId(const QString &id)
-{
-	for (const LanguageDef &l : registry()) {
-		if (l.id == id) {
-			return l;
-		}
-	}
-	return plainText();
+	return registry().plain;
 }
 
 const LanguageDef &forFile(const QString &filePath)
 {
-	const QFileInfo fi(filePath);
-	const QString name = fi.fileName();
-	if (name.endsWith(QLatin1String(".gradle.kts"))) {
-		return byId(QStringLiteral("kotlin"));
+	const KSyntaxHighlighting::Definition def = repository().definitionForFileName(QFileInfo(filePath).fileName());
+	if (!def.isValid()) {
+		return plainText();
 	}
-	for (const LanguageDef &l : registry()) {
-		if (l.fileNames.contains(name)) {
-			return l;
+	return *registry().build(def);
+}
+
+const LanguageDef &byId(const QString &idOrName)
+{
+	if (idOrName.isEmpty() || idOrName == plainText().id) {
+		return plainText();
+	}
+	Registry &r = registry();
+	QString name = r.idToDefinition.value(idOrName, idOrName);
+	KSyntaxHighlighting::Definition def = repository().definitionForName(name);
+	if (!def.isValid()) {
+		// Fall back to matching the generated slug.
+		for (const KSyntaxHighlighting::Definition &d : repository().definitions()) {
+			if (slug(d.name()) == idOrName) {
+				def = d;
+				break;
+			}
 		}
 	}
-	const QString ext = fi.suffix().toLower();
-	for (const LanguageDef &l : registry()) {
-		if (l.extensions.contains(ext)) {
-			return l;
-		}
-	}
-	return plainText();
+	return def.isValid() ? *r.build(def) : plainText();
 }
 
 QList<const LanguageDef *> all()
 {
 	QList<const LanguageDef *> out;
-	for (const LanguageDef &l : registry()) {
-		out << &l;
+	for (const KSyntaxHighlighting::Definition &d : repository().definitions()) {
+		if (!d.isHidden() && d.isValid()) {
+			out << registry().build(d);
+		}
 	}
+	std::sort(out.begin(), out.end(), [](const LanguageDef *a, const LanguageDef *b) { return a->name.localeAwareCompare(b->name) < 0; });
 	return out;
+}
+
+int count()
+{
+	int n = 0;
+	for (const KSyntaxHighlighting::Definition &d : repository().definitions()) {
+		n += !d.isHidden() && d.isValid();
+	}
+	return n;
+}
+
+const QSet<QString> &keywords(const LanguageDef &language)
+{
+	// Loaded on first use: it requires parsing the whole syntax definition.
+	auto &l = const_cast<LanguageDef &>(language);
+	if (!l.keywordsLoaded && !l.definitionName.isEmpty()) {
+		l.keywordsLoaded = true;
+		const KSyntaxHighlighting::Definition def = repository().definitionForName(l.definitionName);
+		for (const QString &list : def.keywordLists()) {
+			for (const QString &word : def.keywordList(list)) {
+				if (!word.isEmpty() && !word.contains(QLatin1Char(' ')) && word.size() < 40) {
+					l.keywords.insert(word);
+				}
+			}
+		}
+	}
+	return language.keywords;
 }
 
 bool isFontFile(const QString &filePath)
 {
-	static const QStringList exts = { "ttf", "otf", "woff", "woff2", "ttc", "otc" };
+	static const QStringList exts = fileTypeList("fonts");
 	return exts.contains(QFileInfo(filePath).suffix().toLower());
 }
 
 bool isImageFile(const QString &filePath)
 {
-	static const QStringList exts = { "png", "jpg", "jpeg", "gif", "bmp", "webp", "ico" };
+	static const QStringList exts = fileTypeList("images");
 	return exts.contains(QFileInfo(filePath).suffix().toLower());
 }
 
+}
+
+QChar LanguageDef::closingFor(QChar open) const
+{
+	for (const QString &pair : autoClosePairs) {
+		if (pair.size() == 2 && pair.at(0) == open) {
+			return pair.at(1);
+		}
+	}
+	return {};
+}
+
+bool LanguageDef::autoCloses(QChar ch) const
+{
+	return !closingFor(ch).isNull();
 }

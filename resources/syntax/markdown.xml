@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<!-- RYTE syntax definition. SPDX-FileCopyrightText: korscripterdev. SPDX-License-Identifier: MIT -->
+<language name="Markdown" section="Markup" version="1" kateversion="5.0"
+          extensions="*.md;*.markdown;*.mdown;*.mkd;*.mdx;README;CHANGELOG" mimetype="text/markdown;text/x-markdown"
+          author="korscripterdev" license="MIT">
+  <highlighting>
+    <contexts>
+      <context name="Normal" attribute="Normal Text" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="Code0" String="^\s*(`{3,}|~{3,})\s*(?:cpp|c\+\+|cc|cxx|hpp)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code1" String="^\s*(`{3,}|~{3,})\s*(?:c|h)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code2" String="^\s*(`{3,}|~{3,})\s*(?:python|py|python3)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code3" String="^\s*(`{3,}|~{3,})\s*(?:javascript|js|mjs|cjs|jsx)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code4" String="^\s*(`{3,}|~{3,})\s*(?:typescript|ts|tsx)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code5" String="^\s*(`{3,}|~{3,})\s*(?:java)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code6" String="^\s*(`{3,}|~{3,})\s*(?:kotlin|kt|kts)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code7" String="^\s*(`{3,}|~{3,})\s*(?:csharp|cs|c#)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code8" String="^\s*(`{3,}|~{3,})\s*(?:bash|sh|shell|zsh|console)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code9" String="^\s*(`{3,}|~{3,})\s*(?:powershell|ps1|pwsh)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code10" String="^\s*(`{3,}|~{3,})\s*(?:json|jsonc)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code11" String="^\s*(`{3,}|~{3,})\s*(?:yaml|yml)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code12" String="^\s*(`{3,}|~{3,})\s*(?:toml)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code13" String="^\s*(`{3,}|~{3,})\s*(?:go|golang)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code14" String="^\s*(`{3,}|~{3,})\s*(?:rust|rs)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code15" String="^\s*(`{3,}|~{3,})\s*(?:sql)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code16" String="^\s*(`{3,}|~{3,})\s*(?:html|htm)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code17" String="^\s*(`{3,}|~{3,})\s*(?:xml|svg)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code18" String="^\s*(`{3,}|~{3,})\s*(?:css)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code19" String="^\s*(`{3,}|~{3,})\s*(?:scss)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code20" String="^\s*(`{3,}|~{3,})\s*(?:cmake)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code21" String="^\s*(`{3,}|~{3,})\s*(?:diff|patch)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code22" String="^\s*(`{3,}|~{3,})\s*(?:groovy|gradle)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code23" String="^\s*(`{3,}|~{3,})\s*(?:swift)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code24" String="^\s*(`{3,}|~{3,})\s*(?:dart)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code25" String="^\s*(`{3,}|~{3,})\s*(?:lua)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code26" String="^\s*(`{3,}|~{3,})\s*(?:ruby|rb)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code27" String="^\s*(`{3,}|~{3,})\s*(?:php)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code28" String="^\s*(`{3,}|~{3,})\s*(?:dockerfile|docker)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code29" String="^\s*(`{3,}|~{3,})\s*(?:ini)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code30" String="^\s*(`{3,}|~{3,})\s*(?:scala)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code31" String="^\s*(`{3,}|~{3,})\s*(?:r)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Code32" String="^\s*(`{3,}|~{3,})\s*(?:makefile|make)\b.*$" insensitive="true" beginRegion="code" column="0"/>
+        <RegExpr attribute="Fence" context="Verbatim" String="^\s*(`{3,}|~{3,}).*$" beginRegion="code" column="0"/>
+        <RegExpr attribute="Heading" context="#stay" String="^#{1,6}\s.*$" column="0"/>
+        <RegExpr attribute="Rule" context="#stay" String="^\s*([-*_])(\s*\1){2,}\s*$" column="0"/>
+        <RegExpr attribute="Quote" context="#stay" String="^\s*&gt;.*$" column="0"/>
+        <RegExpr attribute="List" context="#stay" String="^\s*(?:[-*+]|[0-9]+[.)])(?:\s+\[[ xX]\])?(?=\s)"/>
+        <RegExpr attribute="Inline Code" context="#stay" String="`[^`]+`"/>
+        <RegExpr attribute="Strong" context="#stay" String="(\*\*|__)(?=\S).+?\1"/>
+        <RegExpr attribute="Emphasis" context="#stay" String="(?&lt;![\w*])([*_])(?=\S)[^*_]+?\1(?![\w*])"/>
+        <RegExpr attribute="Strikethrough" context="#stay" String="~~(?=\S).+?~~"/>
+        <RegExpr attribute="Link" context="#stay" String="!?\[[^\]]*\](?:\([^)]*\)|\[[^\]]*\])"/>
+        <RegExpr attribute="Link" context="#stay" String="&lt;(?:https?|mailto):[^&gt;]+&gt;"/>
+        <StringDetect attribute="Comment" context="Comment" String="&lt;!--" beginRegion="comment"/>
+      </context>
+      <context name="Verbatim" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+      </context>
+      <context name="Code0" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##C++" includeAttrib="true"/>
+      </context>
+      <context name="Code1" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##C" includeAttrib="true"/>
+      </context>
+      <context name="Code2" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##Python" includeAttrib="true"/>
+      </context>
+      <context name="Code3" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##JavaScript" includeAttrib="true"/>
+      </context>
+      <context name="Code4" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##TypeScript" includeAttrib="true"/>
+      </context>
+      <context name="Code5" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##Java" includeAttrib="true"/>
+      </context>
+      <context name="Code6" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##Kotlin" includeAttrib="true"/>
+      </context>
+      <context name="Code7" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##C#" includeAttrib="true"/>
+      </context>
+      <context name="Code8" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##Bash" includeAttrib="true"/>
+      </context>
+      <context name="Code9" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##PowerShell" includeAttrib="true"/>
+      </context>
+      <context name="Code10" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##JSON" includeAttrib="true"/>
+      </context>
+      <context name="Code11" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##YAML" includeAttrib="true"/>
+      </context>
+      <context name="Code12" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##TOML" includeAttrib="true"/>
+      </context>
+      <context name="Code13" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##Go" includeAttrib="true"/>
+      </context>
+      <context name="Code14" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##Rust" includeAttrib="true"/>
+      </context>
+      <context name="Code15" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##SQL" includeAttrib="true"/>
+      </context>
+      <context name="Code16" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##HTML" includeAttrib="true"/>
+      </context>
+      <context name="Code17" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##XML" includeAttrib="true"/>
+      </context>
+      <context name="Code18" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##CSS" includeAttrib="true"/>
+      </context>
+      <context name="Code19" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##SCSS" includeAttrib="true"/>
+      </context>
+      <context name="Code20" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##CMake" includeAttrib="true"/>
+      </context>
+      <context name="Code21" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##Diff" includeAttrib="true"/>
+      </context>
+      <context name="Code22" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##Groovy" includeAttrib="true"/>
+      </context>
+      <context name="Code23" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##Swift" includeAttrib="true"/>
+      </context>
+      <context name="Code24" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##Dart" includeAttrib="true"/>
+      </context>
+      <context name="Code25" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##Lua" includeAttrib="true"/>
+      </context>
+      <context name="Code26" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##Ruby" includeAttrib="true"/>
+      </context>
+      <context name="Code27" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##PHP/PHP" includeAttrib="true"/>
+      </context>
+      <context name="Code28" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##Dockerfile" includeAttrib="true"/>
+      </context>
+      <context name="Code29" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##INI Files" includeAttrib="true"/>
+      </context>
+      <context name="Code30" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##Scala" includeAttrib="true"/>
+      </context>
+      <context name="Code31" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##R Script" includeAttrib="true"/>
+      </context>
+      <context name="Code32" attribute="Code" lineEndContext="#stay">
+        <RegExpr attribute="Fence" context="#pop" String="^\s*(`{3,}|~{3,})\s*$" endRegion="code" column="0"/>
+        <IncludeRules context="##Makefile" includeAttrib="true"/>
+      </context>
+      <context name="Comment" attribute="Comment" lineEndContext="#stay">
+        <StringDetect attribute="Comment" context="#pop" String="--&gt;" endRegion="comment"/>
+      </context>
+    </contexts>
+    <itemDatas>
+      <itemData name="Normal Text" defStyleNum="dsNormal"/>
+      <itemData name="Heading" defStyleNum="dsFunction" bold="true"/>
+      <itemData name="Rule" defStyleNum="dsComment"/>
+      <itemData name="Quote" defStyleNum="dsComment" italic="true"/>
+      <itemData name="List" defStyleNum="dsOperator"/>
+      <itemData name="Inline Code" defStyleNum="dsVerbatimString"/>
+      <itemData name="Code" defStyleNum="dsVerbatimString"/>
+      <itemData name="Fence" defStyleNum="dsComment"/>
+      <itemData name="Strong" defStyleNum="dsNormal" bold="true"/>
+      <itemData name="Emphasis" defStyleNum="dsNormal" italic="true"/>
+      <itemData name="Strikethrough" defStyleNum="dsNormal" strikeOut="true"/>
+      <itemData name="Link" defStyleNum="dsString" underline="true"/>
+      <itemData name="Comment" defStyleNum="dsComment"/>
+    </itemDatas>
+  </highlighting>
+  <general>
+    <comments>
+      <comment name="multiLine" start="&lt;!--" end="--&gt;" region="comment"/>
+    </comments>
+    <keywords casesensitive="1"/>
+  </general>
+</language>

@@ -11,7 +11,6 @@
 struct ServerSpec {
 	QString id;
 	QString name;
-	QStringList languageIds;
 	QString requirement; // runtime the user must have, e.g. "Java 21+"
 };
 

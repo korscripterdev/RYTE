@@ -57,6 +57,29 @@ if(RYTE_WOFF2)
 endif()
 
 # ---------------------------------------------------------------------------
+# KSyntaxHighlighting (vendored, MIT) — 370+ language definitions
+# ---------------------------------------------------------------------------
+set(KSH_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/ksyntaxhighlighting)
+file(GLOB KSH_SOURCES CONFIGURE_DEPENDS ${KSH_DIR}/src/*.cpp ${KSH_DIR}/src/*.h ${KSH_DIR}/src/*.hpp)
+add_library(ryte_ksyntaxhighlighting STATIC ${KSH_SOURCES} ${KSH_DIR}/generated/ksyntaxhighlighting_logging.cpp)
+set_target_properties(ryte_ksyntaxhighlighting PROPERTIES AUTOMOC ON)
+target_include_directories(ryte_ksyntaxhighlighting
+	PUBLIC ${KSH_DIR}/src ${KSH_DIR}/generated)
+# Only load definitions bundled with RYTE, never ones installed on the system.
+target_compile_definitions(ryte_ksyntaxhighlighting PRIVATE NO_STANDARD_PATHS QT_USE_QSTRINGBUILDER)
+target_link_libraries(ryte_ksyntaxhighlighting PUBLIC Qt6::Core Qt6::Gui)
+# The library always initializes a "theme_data" resource; ship its fallback themes.
+qt_add_resources(ryte_ksyntaxhighlighting "theme_data"
+	PREFIX "/org.kde.syntax-highlighting/themes"
+	BASE ${KSH_DIR}/themes
+	FILES ${KSH_DIR}/themes/breeze-dark.theme ${KSH_DIR}/themes/breeze-light.theme)
+if(MSVC)
+	target_compile_options(ryte_ksyntaxhighlighting PRIVATE /W0 /utf-8 /permissive-)
+else()
+	target_compile_options(ryte_ksyntaxhighlighting PRIVATE -w)
+endif()
+
+# ---------------------------------------------------------------------------
 # Application
 # ---------------------------------------------------------------------------
 file(GLOB_RECURSE RYTE_SOURCES CONFIGURE_DEPENDS
@@ -84,7 +107,30 @@ target_compile_definitions(ryte PRIVATE
 	QT_NO_KEYWORDS_DEPRECATED)
 
 target_link_libraries(ryte PRIVATE
-	Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network Qt6::Svg Qt6::Concurrent)
+	Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network Qt6::Svg Qt6::Concurrent
+	ryte_ksyntaxhighlighting)
+
+# Syntax definitions are compiled in as resources and loaded by KSyntaxHighlighting.
+file(GLOB KSH_SYNTAX_FILES CONFIGURE_DEPENDS ${KSH_DIR}/syntax/*.xml)
+file(GLOB RYTE_SYNTAX_FILES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/resources/syntax/*.xml)
+qt_add_resources(ryte "ksh_syntax"
+	PREFIX "/org.kde.syntax-highlighting/syntax-addons"
+	BASE ${KSH_DIR}/syntax
+	FILES ${KSH_SYNTAX_FILES})
+qt_add_resources(ryte "ryte_syntax"
+	PREFIX "/org.kde.syntax-highlighting/syntax-addons"
+	BASE ${CMAKE_CURRENT_SOURCE_DIR}/resources/syntax
+	FILES ${RYTE_SYNTAX_FILES})
+file(GLOB RYTE_LANGUAGE_DATA CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/resources/languages/*.json)
+qt_add_resources(ryte "ryte_languages"
+	PREFIX "/languages"
+	BASE ${CMAKE_CURRENT_SOURCE_DIR}/resources/languages
+	FILES ${RYTE_LANGUAGE_DATA})
+file(GLOB RYTE_SNIPPETS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/resources/snippets/*.json)
+qt_add_resources(ryte "ryte_snippets"
+	PREFIX "/snippets"
+	BASE ${CMAKE_CURRENT_SOURCE_DIR}/resources/snippets
+	FILES ${RYTE_SNIPPETS})
 
 if(RYTE_WOFF2)
 	target_link_libraries(ryte PRIVATE ryte_woff2 brotlidec)
@@ -96,7 +142,7 @@ if(WIN32)
 endif()
 
 if(MSVC)
-	target_compile_options(ryte PRIVATE /W3 /utf-8 /permissive-)
+	target_compile_options(ryte PRIVATE /W3 /utf-8 /permissive- /FS)
 else()
 	target_compile_options(ryte PRIVATE -Wall -Wextra -Wno-unused-parameter)
 endif()

@@ -1,38 +1,66 @@
 #pragma once
 
+#include <QRegularExpression>
 #include <QSet>
 #include <QString>
 #include <QStringList>
 
+namespace KSyntaxHighlighting {
+class Repository;
+class Definition;
+}
+
+struct OutlineRule {
+	QRegularExpression pattern;
+	int nameGroup = 1;
+	int kindGroup = 0; // capture group whose text names the kind; 0 = use kind
+	int kind = 12;     // LSP SymbolKind
+};
+
+struct RunRule {
+	QString tool;      // executable that must be on PATH (empty = always)
+	QString platform;  // windows | mac | unix | empty
+	QString extension; // only for this file extension
+	QString command;   // template with ${file}, ${exe}, ...
+};
+
+// Everything the editor knows about a language. Built at runtime from the bundled
+// KSyntaxHighlighting definitions plus resources/languages/languages.json — no
+// language is described in code.
 struct LanguageDef {
-	QString id;           // also used as the LSP languageId
-	QString name;
+	QString id;             // LSP languageId / stable slug
+	QString name;           // display name
+	QString definitionName; // KSyntaxHighlighting definition
+	QString section;
+	QString server;         // language server id, if any
+	QString iconColorKey;   // theme color used for file icons
 	QStringList extensions;
-	QStringList fileNames;
-	QSet<QString> keywords;
-	QSet<QString> types;
-	QSet<QString> constants;
+	QSet<QString> keywords; // filled lazily by Languages::keywords()
+	bool keywordsLoaded = false;
 	QStringList lineComments;
 	QString blockCommentStart;
 	QString blockCommentEnd;
-	bool tripleQuotes = false;     // """ strings (python, kotlin, java text blocks, groovy, c# raw)
-	bool singleQuoteStrings = true;
-	bool backtickStrings = false;
-	bool preprocessor = false;     // #directives at line start
-	bool annotations = false;      // @Annotation / @decorator
-	bool capitalizedAreTypes = false;
-	bool markup = false;           // xml / html tags
-	bool keyValue = false;         // json/yaml/toml/ini keys
-	bool caseInsensitive = false;
-	bool indentAfterColon = false; // python
+	QStringList autoClosePairs; // two-character strings like "()"
+	QStringList indentAfter;    // line endings that indent the next line (e.g. ":" for Python)
+	bool markup = false;
+	bool indentationFolding = false;
+	QList<OutlineRule> outline;
+	QList<RunRule> run;
+
+	QChar closingFor(QChar open) const;
+	bool autoCloses(QChar ch) const;
 };
 
 namespace Languages {
 
+KSyntaxHighlighting::Repository &repository();
 const LanguageDef &forFile(const QString &filePath);
-const LanguageDef &byId(const QString &id);
+const LanguageDef &byId(const QString &idOrName);
 const LanguageDef &plainText();
-QList<const LanguageDef *> all();
+QList<const LanguageDef *> all(); // every visible language, sorted by name
+int count();
+const QSet<QString> &keywords(const LanguageDef &language); // for completion without a language server
+int symbolKindForWord(const QString &word);                // "class" -> LSP SymbolKind
 
 bool isFontFile(const QString &filePath);
 bool isImageFile(const QString &filePath);

@@ -5,19 +5,11 @@
 	"author": "korscripterdev",
 	"dark": true,
 	"colors": {
-		"background": "#000000",
-		"surface": "#0a0a12",
-		"surfaceAlt": "#14141f",
-		"elevated": "#161622",
-		"border": "#ffffff1a",
-		"accent": "#ff7ac6",
-		"selection": "#ff7ac640",
-		"editorBackground": "#05050a",
-		"editorCursor": "#ff9ad6",
-		"editorSelection": "#ff7ac650",
-		"editorBracketMatch": "#ff7ac640"
+		"surface": "#0c0c0c",
+		"surfaceAlt": "#161616",
+		"border": "#ffffff18"
 	},
 	"shape": { "radiusSmall": 9, "radiusMedium": 14, "radiusLarge": 20, "borderWidth": 1, "panelGap": 8 },
 	"transparency": { "window": 0.97, "panels": 0.72 },
-	"motion": { "enabled": true, "durationMs": 260, "easing": "OutBack", "smoothCaret": true, "caretFade": true, "smoothScroll": true }
+	"motion": { "enabled": true, "durationMs": 240, "easing": "OutQuart", "smoothCaret": true, "caretFade": true, "smoothScroll": true }
 }

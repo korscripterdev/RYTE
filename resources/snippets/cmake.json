@@ -1,0 +1,29 @@
+{
+	"Project Skeleton": {
+		"prefix": "project",
+		"body": [
+			"cmake_minimum_required(VERSION 3.21)",
+			"project(${1:app} LANGUAGES CXX)",
+			"",
+			"set(CMAKE_CXX_STANDARD 20)",
+			"",
+			"add_executable($1 ${2:main.cpp})",
+			"$0"
+		],
+		"description": "Project Skeleton"
+	},
+	"add_executable": {
+		"prefix": "exe",
+		"body": [
+			"add_executable(${1:target} ${2:main.cpp})"
+		],
+		"description": "add_executable"
+	},
+	"add_library": {
+		"prefix": "lib",
+		"body": [
+			"add_library(${1:target} ${2:STATIC} ${3:source.cpp})"
+		],
+		"description": "add_library"
+	}
+}

@@ -339,7 +339,11 @@ QString ThemeManager::styleSheet() const
 	const QString bg = rgba(t.panelColor("background"));
 	const QString surface = rgba(t.panelColor("surface"));
 	const QString surfaceAlt = rgba(t.panelColor("surfaceAlt"));
-	const QString elevated = rgba(t.color("elevated"));
+	// Popups (menus, tooltips, completion, palette) are always painted opaque so they never
+	// show the UI underneath, whatever alpha the theme uses.
+	QColor elevatedColor = t.color("elevated");
+	elevatedColor.setAlpha(255);
+	const QString elevated = rgba(elevatedColor);
 	const QString border = rgba(t.color("border"));
 	const QString hover = rgba(t.color("hover"));
 	const QString text = rgba(t.color("text"));
@@ -455,6 +459,7 @@ QMenu::item:selected { background: %7; color: %8; }
 QMenu::separator { height: 1px; background: %5; margin: 5px 8px; }
 QFrame#Popup { background: %3; border: %4 solid %5; border-radius: %6; }
 QFrame#Toast { background: %3; border: %4 solid %5; border-radius: %6; }
+QListView#CompletionPopup { background: %3; border: %4 solid %5; border-radius: %1; padding: 4px; }
 QSplitter::handle { background: transparent; }
 QDialog { background: %9; }
 QGroupBox { border: %4 solid %5; border-radius: %10; margin-top: 18px; padding: 10px; }

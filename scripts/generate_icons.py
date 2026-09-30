@@ -1,7 +1,7 @@
 """Generates RYTE's UI icon set (single-color SVGs) and the application icon.
 
 Run from the repository root:  python scripts/generate_icons.py
-Requires Pillow for the .png/.ico/.icns application icons.
+Requires Pillow; the application icons are built from resources/brand/logo.png.
 """
 import os
 
@@ -66,56 +66,46 @@ def write_svgs():
 	# Pre-colored variant used directly from the style sheet (tab close buttons).
 	with open(os.path.join(ICONS, "close-muted.svg"), "w", encoding="utf-8") as f:
 		f.write('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">'
-				+ ICON_BODIES["close"].replace("currentColor", "#8e8ea0") + "</svg>\n")
+				+ ICON_BODIES["close"].replace("currentColor", "#8a8a8a") + "</svg>\n")
+
+
+BRAND = os.path.join(ROOT, "resources", "brand", "logo.png")
+
+
+def logo_mark():
+	"""The designer's logo cropped to its visible content."""
+	from PIL import Image
+	logo = Image.open(BRAND).convert("RGBA")
+	return logo.crop(logo.getbbox())
 
 
 def app_icon(size):
-	from PIL import Image, ImageDraw, ImageFilter
+	"""Logo on a dark rounded plate (macOS icon grid: 824px body on a 1024px canvas)."""
+	from PIL import Image, ImageDraw
 
-	scale = 4
-	s = size * scale
-	img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+	canvas = 1024
+	body = 824
+	radius = 185
+	img = Image.new("RGBA", (canvas, canvas), (0, 0, 0, 0))
 
-	# Deep black rounded square with a violet glow gradient.
-	grad = Image.new("RGBA", (s, s))
-	gd = ImageDraw.Draw(grad)
-	top, bottom = (22, 14, 48), (0, 0, 0)
-	for y in range(s):
-		t = y / (s - 1)
-		c = tuple(int(top[i] * (1 - t) + bottom[i] * t) for i in range(3)) + (255,)
-		gd.line([(0, y), (s, y)], fill=c)
-	mask = Image.new("L", (s, s), 0)
-	margin = int(s * 0.06)
-	ImageDraw.Draw(mask).rounded_rectangle([margin, margin, s - margin, s - margin], radius=int(s * 0.23), fill=255)
-	img.paste(grad, (0, 0), mask)
+	plate = Image.new("RGBA", (body, body))
+	pd = ImageDraw.Draw(plate)
+	top, bottom = (22, 22, 22), (6, 6, 6)
+	for y in range(body):
+		t = y / (body - 1)
+		pd.line([(0, y), (body, y)], fill=tuple(int(top[i] * (1 - t) + bottom[i] * t) for i in range(3)) + (255,))
+	mask = Image.new("L", (body, body), 0)
+	ImageDraw.Draw(mask).rounded_rectangle([0, 0, body - 1, body - 1], radius=radius, fill=255)
+	offset = (canvas - body) // 2
+	img.paste(plate, (offset, offset), mask)
+	ImageDraw.Draw(img).rounded_rectangle([offset, offset, offset + body - 1, offset + body - 1], radius=radius,
+										  outline=(255, 255, 255, 34), width=3)
 
-	# Accent glow + border.
-	glow = Image.new("RGBA", (s, s), (0, 0, 0, 0))
-	ImageDraw.Draw(glow).rounded_rectangle([margin, margin, s - margin, s - margin], radius=int(s * 0.23),
-										   outline=(139, 123, 255, 200), width=max(2, s // 64))
-	img = Image.alpha_composite(img, glow)
-
-	# Stylized "R" mark.
-	mark = Image.new("RGBA", (s, s), (0, 0, 0, 0))
-	md = ImageDraw.Draw(mark)
-	w = max(3, int(s * 0.085))
-	x0, y0, y1 = s * 0.34, s * 0.26, s * 0.74
-	ym = s * 0.53
-	bx = s * 0.50
-	r = (ym - y0) / 2
-	cy = (y0 + ym) / 2
-	col = (184, 172, 255, 255)
-	md.line([(x0, y0), (x0, y1)], fill=col, width=w)
-	md.line([(x0, y0), (bx, y0)], fill=col, width=w)
-	md.line([(x0, ym), (bx, ym)], fill=col, width=w)
-	# PIL strokes arcs inside the bbox, so grow it by half the width to center the stroke on r.
-	md.arc([bx - r - w / 2, cy - r - w / 2, bx + r + w / 2, cy + r + w / 2], start=-90, end=90, fill=col, width=w)
-	md.line([(bx + s * 0.02, ym), (s * 0.67, y1)], fill=col, width=w)
-	for (px, py) in [(x0, y0), (x0, y1), (x0, ym), (s * 0.67, y1), (bx, y0), (bx, ym)]:
-		md.ellipse([px - w / 2, py - w / 2, px + w / 2, py + w / 2], fill=col)
-	shadow = mark.filter(ImageFilter.GaussianBlur(s * 0.03))
-	img = Image.alpha_composite(img, shadow)
-	img = Image.alpha_composite(img, mark)
+	mark = logo_mark()
+	target = int(body * 0.72)
+	scale = target / max(mark.size)
+	mark = mark.resize((max(1, int(mark.width * scale)), max(1, int(mark.height * scale))), Image.LANCZOS)
+	img.alpha_composite(mark, ((canvas - mark.width) // 2, (canvas - mark.height) // 2))
 	return img.resize((size, size), Image.LANCZOS)
 
 
@@ -123,8 +113,11 @@ def write_app_icons():
 	os.makedirs(APP, exist_ok=True)
 	big = app_icon(1024)
 	big.save(os.path.join(APP, "ryte.png"))
-	app_icon(256).save(os.path.join(ROOT, "resources", "icons", "app-256.png"))
-	big.save(os.path.join(APP, "ryte.ico"), sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+	app_icon(256).save(os.path.join(ICONS, "app-256.png"))
+	mark = logo_mark()
+	mark.thumbnail((512, 512))
+	mark.save(os.path.join(ICONS, "logo-mark.png"))
+	big.save(os.path.join(APP, "ryte.ico"), sizes=[(16, 16), (20, 20), (24, 24), (32, 32), (40, 40), (48, 48), (64, 64), (128, 128), (256, 256)])
 	big.save(os.path.join(APP, "ryte.icns"))
 
 

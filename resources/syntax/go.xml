@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<!-- RYTE syntax definition. SPDX-FileCopyrightText: korscripterdev. SPDX-License-Identifier: MIT -->
+<language name="Go" section="Sources" version="1" kateversion="5.0" indenter="cstyle" extensions="*.go"
+          mimetype="text/x-go" author="korscripterdev" license="MIT">
+  <highlighting>
+    <list name="keywords">
+      <item>break</item><item>case</item><item>chan</item><item>const</item><item>continue</item>
+      <item>default</item><item>defer</item><item>else</item><item>fallthrough</item><item>for</item>
+      <item>func</item><item>go</item><item>goto</item><item>if</item><item>import</item>
+      <item>interface</item><item>map</item><item>package</item><item>range</item><item>return</item>
+      <item>select</item><item>struct</item><item>switch</item><item>type</item><item>var</item>
+    </list>
+    <list name="types">
+      <item>any</item><item>bool</item><item>byte</item><item>comparable</item><item>complex64</item>
+      <item>complex128</item><item>error</item><item>float32</item><item>float64</item><item>int</item>
+      <item>int8</item><item>int16</item><item>int32</item><item>int64</item><item>rune</item>
+      <item>string</item><item>uint</item><item>uint8</item><item>uint16</item><item>uint32</item>
+      <item>uint64</item><item>uintptr</item>
+    </list>
+    <list name="builtins">
+      <item>append</item><item>cap</item><item>clear</item><item>close</item><item>complex</item>
+      <item>copy</item><item>delete</item><item>imag</item><item>len</item><item>make</item>
+      <item>max</item><item>min</item><item>new</item><item>panic</item><item>print</item>
+      <item>println</item><item>real</item><item>recover</item>
+    </list>
+    <list name="constants">
+      <item>true</item><item>false</item><item>nil</item><item>iota</item>
+    </list>
+    <contexts>
+      <context name="Normal" attribute="Normal Text" lineEndContext="#stay">
+        <DetectSpaces/>
+        <keyword attribute="Keyword" context="#stay" String="keywords"/>
+        <keyword attribute="Data Type" context="#stay" String="types"/>
+        <keyword attribute="Builtin" context="#stay" String="builtins"/>
+        <keyword attribute="Constant" context="#stay" String="constants"/>
+        <Detect2Chars attribute="Comment" context="LineComment" char="/" char1="/"/>
+        <Detect2Chars attribute="Comment" context="BlockComment" char="/" char1="*" beginRegion="comment"/>
+        <DetectChar attribute="String" context="String" char="&quot;"/>
+        <DetectChar attribute="Raw String" context="RawString" char="`"/>
+        <DetectChar attribute="Char" context="Rune" char="&apos;"/>
+        <DetectChar attribute="Symbol" context="#stay" char="{" beginRegion="block"/>
+        <DetectChar attribute="Symbol" context="#stay" char="}" endRegion="block"/>
+        <RegExpr attribute="Number" context="#stay" String="\b(?:0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO]?[0-7_]+|[0-9][0-9_]*(?:\.[0-9_]*)?(?:[eE][+-]?[0-9_]+)?)i?\b"/>
+        <RegExpr attribute="Function" context="#stay" String="\b[A-Za-z_][A-Za-z0-9_]*(?=\s*\()"/>
+        <AnyChar attribute="Symbol" context="#stay" String="+-*/%&amp;|^&lt;&gt;=!:;,.()[]~"/>
+      </context>
+      <context name="String" attribute="String" lineEndContext="#pop">
+        <HlCStringChar attribute="Escape" context="#stay"/>
+        <RegExpr attribute="Escape" context="#stay" String="%[-+# 0]*[0-9]*(?:\.[0-9]+)?[vTtbcdoOqxXUeEfFgGsp%]"/>
+        <DetectChar attribute="String" context="#pop" char="&quot;"/>
+      </context>
+      <context name="RawString" attribute="Raw String" lineEndContext="#stay">
+        <DetectChar attribute="Raw String" context="#pop" char="`"/>
+      </context>
+      <context name="Rune" attribute="Char" lineEndContext="#pop">
+        <HlCStringChar attribute="Escape" context="#stay"/>
+        <DetectChar attribute="Char" context="#pop" char="&apos;"/>
+      </context>
+      <context name="LineComment" attribute="Comment" lineEndContext="#pop">
+        <DetectSpaces/>
+        <IncludeRules context="##Comments"/>
+      </context>
+      <context name="BlockComment" attribute="Comment" lineEndContext="#stay">
+        <Detect2Chars attribute="Comment" context="#pop" char="*" char1="/" endRegion="comment"/>
+        <IncludeRules context="##Comments"/>
+      </context>
+    </contexts>
+    <itemDatas>
+      <itemData name="Normal Text" defStyleNum="dsNormal"/>
+      <itemData name="Keyword" defStyleNum="dsKeyword"/>
+      <itemData name="Data Type" defStyleNum="dsDataType"/>
+      <itemData name="Builtin" defStyleNum="dsBuiltIn"/>
+      <itemData name="Constant" defStyleNum="dsConstant"/>
+      <itemData name="Function" defStyleNum="dsFunction"/>
+      <itemData name="Number" defStyleNum="dsDecVal"/>
+      <itemData name="String" defStyleNum="dsString"/>
+      <itemData name="Raw String" defStyleNum="dsVerbatimString"/>
+      <itemData name="Char" defStyleNum="dsChar"/>
+      <itemData name="Escape" defStyleNum="dsSpecialChar"/>
+      <itemData name="Symbol" defStyleNum="dsOperator"/>
+      <itemData name="Comment" defStyleNum="dsComment"/>
+    </itemDatas>
+  </highlighting>
+  <general>
+    <comments>
+      <comment name="singleLine" start="//"/>
+      <comment name="multiLine" start="/*" end="*/" region="comment"/>
+    </comments>
+    <keywords casesensitive="1"/>
+  </general>
+</language>

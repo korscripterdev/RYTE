@@ -712,6 +712,7 @@ void MainWindow::buildMenus()
 		t.editorFontSize = qMax(8, t.editorFontSize - 1);
 		RYTE_THEME.setTheme(t, false);
 	});
+	addCommand(view, tr("Change Language Mode…"), QKeySequence(tr("Ctrl+K, M")), [this] { languagePicker(); }, QStringLiteral("file-code"));
 	addCommand(view, tr("Color Theme…"), QKeySequence(tr("Ctrl+K, Ctrl+Shift+T")), [this] { themePicker(); }, QStringLiteral("palette"));
 
 	QMenu *go = bar->addMenu(tr("&Go"));
@@ -837,7 +838,8 @@ void MainWindow::buildStatusBar()
 	m_problemStatus->setIconSize(QSize(14, 14));
 	m_cursorStatus = new QLabel(m_statusBar);
 	m_indentStatus = new QLabel(m_statusBar);
-	m_languageStatus = new QLabel(m_statusBar);
+	m_languageStatus = new QToolButton(m_statusBar);
+	m_languageStatus->setToolTip(tr("Select Language Mode"));
 	m_lspStatus = new QLabel(m_statusBar);
 	m_themeStatus = new QToolButton(m_statusBar);
 	m_themeStatus->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
@@ -859,6 +861,7 @@ void MainWindow::buildStatusBar()
 	connect(m_branchStatus, &QToolButton::clicked, this, [this] { showSidePanel(GitPanelIndex); });
 	connect(m_problemStatus, &QToolButton::clicked, this, [this] { showBottomTab(ProblemsTab); });
 	connect(m_themeStatus, &QToolButton::clicked, this, &MainWindow::themePicker);
+	connect(m_languageStatus, &QToolButton::clicked, this, &MainWindow::languagePicker);
 	updateStatus();
 }
 
@@ -1661,6 +1664,34 @@ void MainWindow::themePicker()
 	m_palette->open(items, tr("Select color theme"));
 }
 
+void MainWindow::languagePicker()
+{
+	auto *code = currentCodeTab();
+	if (!code) {
+		return;
+	}
+	QList<PaletteItem> items;
+	QPointer<CodeEditorTab> tab(code);
+	const QString current = code->editor()->language().definitionName;
+	items << PaletteItem { Languages::plainText().name, tr("plain text"), QStringLiteral("file"), [this, tab] {
+		if (tab) {
+			tab->editor()->setLanguage(Languages::plainText());
+			updateStatus();
+		}
+	} };
+	for (const LanguageDef *lang : Languages::all()) {
+		const QString detail = lang->definitionName == current ? tr("current") : lang->section;
+		const QString name = lang->definitionName;
+		items << PaletteItem { lang->name, detail, QStringLiteral("file-code"), [this, tab, name] {
+			if (tab) {
+				tab->editor()->setLanguage(Languages::byId(name));
+				updateStatus();
+			}
+		} };
+	}
+	m_palette->open(items, tr("Select language mode (%n languages)", nullptr, Languages::count()));
+}
+
 void MainWindow::goToLine()
 {
 	if (!currentCodeTab()) {
@@ -1839,7 +1870,7 @@ void MainWindow::updateStatus()
 		m_cursorStatus->show();
 		m_indentStatus->show();
 	} else {
-		m_languageStatus->clear();
+		m_languageStatus->setText(QString());
 		m_lspStatus->clear();
 		m_cursorStatus->hide();
 		m_indentStatus->hide();

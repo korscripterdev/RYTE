@@ -1,6 +1,7 @@
 #include "project/ProjectTools.h"
 
 #include "core/Env.h"
+#include "editor/Languages.h"
 
 #include <QDateTime>
 #include <QDir>
@@ -171,64 +172,35 @@ QString commandFor(const QString &root, Action action, QString *cwd)
 QString runFileCommand(const QString &filePath, const QString &root, QString *cwd)
 {
 	const QFileInfo fi(filePath);
-	const QString ext = fi.suffix().toLower();
-	const QString file = quote(filePath);
 	*cwd = fi.absolutePath();
+	const LanguageDef &lang = Languages::forFile(filePath);
 	const QString outDir = (root.isEmpty() ? fi.absolutePath() : root) + QStringLiteral("/build/ryte-run");
-
-	if (ext == QLatin1String("py") || ext == QLatin1String("pyw")) {
-		return python() + QLatin1Char(' ') + file;
-	}
-	if (ext == QLatin1String("java")) {
-		return QStringLiteral("java ") + file;
-	}
-	if (ext == QLatin1String("kts") && !fi.fileName().endsWith(QLatin1String(".gradle.kts"))) {
-		return QStringLiteral("kotlinc -script ") + file;
-	}
-	if (ext == QLatin1String("kt")) {
-		const QString jar = quote(outDir + QLatin1Char('/') + fi.completeBaseName() + QStringLiteral(".jar"));
+	const QString platform = Env::isWindows() ? QStringLiteral("windows") : Env::isMac() ? QStringLiteral("mac") : QStringLiteral("linux");
+	for (const RunRule &rule : lang.run) {
+		if (!rule.platform.isEmpty() && rule.platform != platform && !(rule.platform == QLatin1String("unix") && !Env::isWindows())) {
+			continue;
+		}
+		if (!rule.extension.isEmpty() && rule.extension.compare(fi.suffix(), Qt::CaseInsensitive) != 0) {
+			continue;
+		}
+		if (!rule.tool.isEmpty() && Env::findTool(rule.tool).isEmpty()) {
+			continue;
+		}
 		QDir().mkpath(outDir);
-		return QStringLiteral("kotlinc %1 -include-runtime -d %2 && java -jar %2").arg(file, jar);
-	}
-	if (ext == QLatin1String("cs")) {
-		return QStringLiteral("dotnet run ") + file;
-	}
-	if (ext == QLatin1String("groovy") || ext == QLatin1String("gvy")) {
-		return QStringLiteral("groovy ") + file;
-	}
-	if (ext == QLatin1String("go")) {
-		return QStringLiteral("go run ") + file;
-	}
-	if (ext == QLatin1String("js") || ext == QLatin1String("mjs")) {
-		return QStringLiteral("node ") + file;
-	}
-	if (ext == QLatin1String("sh")) {
-		return QStringLiteral("bash ") + file;
-	}
-	if (ext == QLatin1String("ps1")) {
-		return QStringLiteral("powershell -NoProfile -ExecutionPolicy Bypass -File ") + file;
-	}
-	if (ext == QLatin1String("bat") || ext == QLatin1String("cmd")) {
-		return file;
-	}
-	if (ext == QLatin1String("c") || ext == QLatin1String("cpp") || ext == QLatin1String("cc") || ext == QLatin1String("cxx")) {
-		QDir().mkpath(outDir);
-		const bool isC = ext == QLatin1String("c");
 		const QString exe = outDir + QLatin1Char('/') + fi.completeBaseName() + (Env::isWindows() ? QStringLiteral(".exe") : QString());
-		const QString clang = Env::findTool(isC ? QStringLiteral("clang") : QStringLiteral("clang++"));
-		const QString gcc = Env::findTool(isC ? QStringLiteral("gcc") : QStringLiteral("g++"));
-		const QString compiler = !clang.isEmpty() ? QFileInfo(clang).completeBaseName() : (!gcc.isEmpty() ? QFileInfo(gcc).completeBaseName() : QString());
-		if (!compiler.isEmpty()) {
-			return QStringLiteral("%1 %2 -g -O0 %3 -o %4 && %4").arg(compiler, isC ? QStringLiteral("-std=c17") : QStringLiteral("-std=c++20"), file, quote(exe));
-		}
-		if (Env::isWindows() && !Env::findTool(QStringLiteral("cl")).isEmpty()) {
-			return QStringLiteral("cl /nologo /EHsc /std:c++20 /Zi %1 /Fo%2\\ /Fe%3 && %3")
-				.arg(file, quote(outDir), quote(exe));
-		}
-		return QStringLiteral("echo No C/C++ compiler found. Install clang, gcc or Visual Studio Build Tools.");
+		QString command = rule.command;
+		command.replace(QStringLiteral("${file}"), quote(filePath));
+		command.replace(QStringLiteral("${fileDir}"), quote(fi.absolutePath()));
+		command.replace(QStringLiteral("${fileBase}"), fi.completeBaseName());
+		command.replace(QStringLiteral("${outDir}"), quote(outDir));
+		command.replace(QStringLiteral("${exe}"), quote(exe));
+		command.replace(QStringLiteral("${python}"), python());
+		command.replace(QStringLiteral("${jar}"), quote(outDir + QLatin1Char('/') + fi.completeBaseName() + QStringLiteral(".jar")));
+		return command;
 	}
 	return {};
 }
+
 
 QString findBuiltExecutable(const QString &root)
 {

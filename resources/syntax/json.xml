@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<!-- RYTE syntax definition. SPDX-FileCopyrightText: korscripterdev. SPDX-License-Identifier: MIT -->
+<language name="JSON" section="Markup" version="1" kateversion="5.0" indenter="cstyle"
+          extensions="*.json;*.jsonc;*.json5;*.code-workspace;*.babelrc;*.eslintrc;*.jshintrc;*.webmanifest;*.geojson;*.har;*.ipynb;.clang-format;.clangd;composer.lock;flake.lock"
+          mimetype="application/json;application/x-json" author="korscripterdev" license="MIT">
+  <highlighting>
+    <list name="constants">
+      <item>true</item>
+      <item>false</item>
+      <item>null</item>
+    </list>
+    <contexts>
+      <context name="Normal" attribute="Normal Text" lineEndContext="#stay">
+        <DetectSpaces/>
+        <Detect2Chars attribute="Comment" context="LineComment" char="/" char1="/"/>
+        <Detect2Chars attribute="Comment" context="BlockComment" char="/" char1="*" beginRegion="comment"/>
+        <DetectChar attribute="Symbol" context="#stay" char="{" beginRegion="object"/>
+        <DetectChar attribute="Symbol" context="#stay" char="}" endRegion="object"/>
+        <DetectChar attribute="Symbol" context="#stay" char="[" beginRegion="array"/>
+        <DetectChar attribute="Symbol" context="#stay" char="]" endRegion="array"/>
+        <RegExpr attribute="Key" context="Key" String="&quot;(?=(?:[^&quot;\\]|\\.)*&quot;\s*:)"/>
+        <DetectChar attribute="String" context="String" char="&quot;"/>
+        <keyword attribute="Constant" context="#stay" String="constants"/>
+        <RegExpr attribute="Number" context="#stay" String="-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?"/>
+        <AnyChar attribute="Symbol" context="#stay" String=":,"/>
+      </context>
+      <context name="Key" attribute="Key" lineEndContext="#pop">
+        <HlCStringChar attribute="Escape" context="#stay"/>
+        <DetectChar attribute="Key" context="#pop" char="&quot;"/>
+      </context>
+      <context name="String" attribute="String" lineEndContext="#pop">
+        <HlCStringChar attribute="Escape" context="#stay"/>
+        <RegExpr attribute="Escape" context="#stay" String="\\u[0-9a-fA-F]{4}"/>
+        <DetectChar attribute="String" context="#pop" char="&quot;"/>
+      </context>
+      <context name="LineComment" attribute="Comment" lineEndContext="#pop"/>
+      <context name="BlockComment" attribute="Comment" lineEndContext="#stay">
+        <Detect2Chars attribute="Comment" context="#pop" char="*" char1="/" endRegion="comment"/>
+      </context>
+    </contexts>
+    <itemDatas>
+      <itemData name="Normal Text" defStyleNum="dsNormal"/>
+      <itemData name="Key" defStyleNum="dsDataType"/>
+      <itemData name="String" defStyleNum="dsString"/>
+      <itemData name="Escape" defStyleNum="dsSpecialChar"/>
+      <itemData name="Number" defStyleNum="dsDecVal"/>
+      <itemData name="Constant" defStyleNum="dsConstant"/>
+      <itemData name="Symbol" defStyleNum="dsOperator"/>
+      <itemData name="Comment" defStyleNum="dsComment"/>
+    </itemDatas>
+  </highlighting>
+  <general>
+    <comments>
+      <comment name="singleLine" start="//"/>
+      <comment name="multiLine" start="/*" end="*/" region="comment"/>
+    </comments>
+    <keywords casesensitive="1"/>
+  </general>
+</language>

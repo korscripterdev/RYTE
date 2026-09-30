@@ -110,6 +110,7 @@ private:
 	void commandPalette();
 	void goToSymbol();
 	void themePicker();
+	void languagePicker();
 	void goToLine();
 	void cloneRepository();
 	void runProject(int action);
@@ -162,7 +163,7 @@ private:
 	QToolButton *m_problemStatus = nullptr;
 	QLabel *m_cursorStatus = nullptr;
 	QLabel *m_indentStatus = nullptr;
-	QLabel *m_languageStatus = nullptr;
+	QToolButton *m_languageStatus = nullptr;
 	QLabel *m_lspStatus = nullptr;
 	QToolButton *m_themeStatus = nullptr;
 	QMenu *m_recentMenu = nullptr;

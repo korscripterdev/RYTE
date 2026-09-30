@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<!-- RYTE syntax definition. SPDX-FileCopyrightText: korscripterdev. SPDX-License-Identifier: MIT -->
+<language name="R Script" section="Scientific" version="1" kateversion="5.0" indenter="cstyle"
+          extensions="*.R;*.r;*.Rprofile;.Rprofile" mimetype="text/x-r-source" author="korscripterdev" license="MIT">
+  <highlighting>
+    <list name="keywords">
+      <item>if</item><item>else</item><item>repeat</item><item>while</item><item>function</item>
+      <item>for</item><item>in</item><item>next</item><item>break</item><item>return</item>
+      <item>library</item><item>require</item><item>source</item>
+    </list>
+    <list name="constants">
+      <item>TRUE</item><item>FALSE</item><item>NULL</item><item>Inf</item><item>NaN</item>
+      <item>NA</item><item>NA_integer_</item><item>NA_real_</item><item>NA_character_</item>
+    </list>
+    <contexts>
+      <context name="Normal" attribute="Normal Text" lineEndContext="#stay">
+        <DetectSpaces/>
+        <keyword attribute="Keyword" context="#stay" String="keywords"/>
+        <keyword attribute="Constant" context="#stay" String="constants"/>
+        <DetectChar attribute="Comment" context="Comment" char="#"/>
+        <DetectChar attribute="String" context="DString" char="&quot;"/>
+        <DetectChar attribute="String" context="SString" char="&apos;"/>
+        <DetectChar attribute="Symbol" context="Backquote" char="`"/>
+        <DetectChar attribute="Symbol" context="#stay" char="{" beginRegion="block"/>
+        <DetectChar attribute="Symbol" context="#stay" char="}" endRegion="block"/>
+        <RegExpr attribute="Number" context="#stay" String="\b(?:0[xX][0-9a-fA-F]+|[0-9]+(?:\.[0-9]*)?(?:[eE][+-]?[0-9]+)?)[Li]?\b"/>
+        <RegExpr attribute="Operator" context="#stay" String="&lt;&lt;-|-&gt;&gt;|&lt;-|-&gt;|%[^%]*%|\|&gt;"/>
+        <RegExpr attribute="Function" context="#stay" String="\b[A-Za-z.][A-Za-z0-9._]*(?=\s*\()"/>
+        <AnyChar attribute="Operator" context="#stay" String="+-*/^&amp;|!=&lt;&gt;~$@:?"/>
+      </context>
+      <context name="Comment" attribute="Comment" lineEndContext="#pop">
+        <IncludeRules context="##Comments"/>
+      </context>
+      <context name="DString" attribute="String" lineEndContext="#stay">
+        <HlCStringChar attribute="Escape" context="#stay"/>
+        <DetectChar attribute="String" context="#pop" char="&quot;"/>
+      </context>
+      <context name="SString" attribute="String" lineEndContext="#stay">
+        <HlCStringChar attribute="Escape" context="#stay"/>
+        <DetectChar attribute="String" context="#pop" char="&apos;"/>
+      </context>
+      <context name="Backquote" attribute="Normal Text" lineEndContext="#pop">
+        <DetectChar attribute="Symbol" context="#pop" char="`"/>
+      </context>
+    </contexts>
+    <itemDatas>
+      <itemData name="Normal Text" defStyleNum="dsNormal"/>
+      <itemData name="Keyword" defStyleNum="dsKeyword"/>
+      <itemData name="Constant" defStyleNum="dsConstant"/>
+      <itemData name="Function" defStyleNum="dsFunction"/>
+      <itemData name="Number" defStyleNum="dsDecVal"/>
+      <itemData name="String" defStyleNum="dsString"/>
+      <itemData name="Escape" defStyleNum="dsSpecialChar"/>
+      <itemData name="Operator" defStyleNum="dsOperator"/>
+      <itemData name="Symbol" defStyleNum="dsOperator"/>
+      <itemData name="Comment" defStyleNum="dsComment"/>
+    </itemDatas>
+  </highlighting>
+  <general>
+    <comments>
+      <comment name="singleLine" start="#"/>
+    </comments>
+    <keywords casesensitive="1" weakDeliminator="."/>
+  </general>
+</language>

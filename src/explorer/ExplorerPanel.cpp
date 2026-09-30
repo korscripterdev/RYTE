@@ -53,15 +53,9 @@ QVariant ExplorerModel::data(const QModelIndex &index, int role) const
 		if (Languages::isImageFile(path)) {
 			return RYTE_THEME.icon(QStringLiteral("image"), RYTE_THEME.theme().color("syntaxString"));
 		}
-		const QString lang = Languages::forFile(path).id;
-		static const QHash<QString, const char *> colors = {
-			{ "cpp", "syntaxFunction" }, { "c", "syntaxFunction" }, { "csharp", "syntaxKeyword" },
-			{ "java", "syntaxNumber" }, { "kotlin", "syntaxKeyword" }, { "python", "syntaxConstant" },
-			{ "groovy", "syntaxType" }, { "cmake", "syntaxString" }, { "json", "syntaxConstant" },
-			{ "markdown", "syntaxType" }, { "xml", "syntaxTag" },
-		};
-		if (colors.contains(lang)) {
-			return RYTE_THEME.icon(QStringLiteral("file-code"), RYTE_THEME.theme().color(QString::fromLatin1(colors.value(lang))));
+		const QString colorKey = Languages::forFile(path).iconColorKey;
+		if (!colorKey.isEmpty()) {
+			return RYTE_THEME.icon(QStringLiteral("file-code"), RYTE_THEME.theme().color(colorKey));
 		}
 		return RYTE_THEME.icon(QStringLiteral("file"));
 	}

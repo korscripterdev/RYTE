@@ -1,6 +1,7 @@
 #include "lsp/LanguageServers.h"
 
 #include "core/Env.h"
+#include "editor/Languages.h"
 
 #include <QDir>
 #include <QDirIterator>
@@ -67,22 +68,17 @@ LanguageServers::LanguageServers() = default;
 QList<ServerSpec> LanguageServers::specs()
 {
 	return {
-		{ "clangd", "clangd (C / C++ / Objective-C)", { "cpp", "c" }, "" },
-		{ "python", "basedpyright (Python)", { "python" }, "Python 3.8+" },
-		{ "csharp", "csharp-ls (C#)", { "csharp" }, ".NET SDK 8+" },
-		{ "java", "Eclipse JDT Language Server (Java / Gradle / Maven)", { "java" }, "Java 21+" },
-		{ "kotlin", "Kotlin Language Server (Kotlin / Gradle KTS)", { "kotlin" }, "Java 11+" },
+		{ "clangd", "clangd (C / C++ / Objective-C)", "" },
+		{ "python", "basedpyright (Python)", "Python 3.8+" },
+		{ "csharp", "csharp-ls (C#)", ".NET SDK 8+" },
+		{ "java", "Eclipse JDT Language Server (Java / Gradle / Maven)", "Java 21+" },
+		{ "kotlin", "Kotlin Language Server (Kotlin / Gradle KTS)", "Java 11+" },
 	};
 }
 
 QString LanguageServers::serverForLanguage(const QString &languageId)
 {
-	for (const ServerSpec &s : specs()) {
-		if (s.languageIds.contains(languageId)) {
-			return s.id;
-		}
-	}
-	return {};
+	return Languages::byId(languageId).server;
 }
 
 QString LanguageServers::installRoot()

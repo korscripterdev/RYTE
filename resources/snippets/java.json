@@ -1,0 +1,65 @@
+{
+	"Class": {
+		"prefix": "class",
+		"body": [
+			"public class ${1:Name} {",
+			"\t$0",
+			"}"
+		],
+		"description": "Class"
+	},
+	"Main": {
+		"prefix": "main",
+		"body": [
+			"public static void main(String[] args) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Main"
+	},
+	"System.out.println": {
+		"prefix": "sout",
+		"body": [
+			"System.out.println($0);"
+		],
+		"description": "System.out.println"
+	},
+	"For Loop": {
+		"prefix": "for",
+		"body": [
+			"for (int ${1:i} = 0; $1 < ${2:length}; $1++) {",
+			"\t$0",
+			"}"
+		],
+		"description": "For Loop"
+	},
+	"Enhanced For": {
+		"prefix": "fore",
+		"body": [
+			"for (${1:var} ${2:item} : ${3:items}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Enhanced For"
+	},
+	"If": {
+		"prefix": "if",
+		"body": [
+			"if (${1:condition}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "If"
+	},
+	"Try / Catch": {
+		"prefix": "try",
+		"body": [
+			"try {",
+			"\t$1",
+			"} catch (${2:Exception} e) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Try / Catch"
+	}
+}

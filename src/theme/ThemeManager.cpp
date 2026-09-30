@@ -213,6 +213,8 @@ QStringList ThemeManager::iconNames()
 		"file", "file-code", "font", "refresh", "check", "upload", "download",
 		"branch", "chevron-right", "chevron-down", "trash", "sidebar", "panel",
 		"image", "minus", "undo", "error", "warning", "info", "logo",
+		"eye", "layout", "sidebar-left", "sidebar-left-on", "sidebar-right", "sidebar-right-on",
+		"panel-bottom", "panel-bottom-on", "split", "list-tree",
 	};
 }
 

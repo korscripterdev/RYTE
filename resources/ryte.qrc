@@ -10,6 +10,7 @@
   <file alias="icons/close.svg">icons/close.svg</file>
   <file alias="icons/download.svg">icons/download.svg</file>
   <file alias="icons/error.svg">icons/error.svg</file>
+  <file alias="icons/eye.svg">icons/eye.svg</file>
   <file alias="icons/file-code.svg">icons/file-code.svg</file>
   <file alias="icons/file.svg">icons/file.svg</file>
   <file alias="icons/files.svg">icons/files.svg</file>
@@ -19,9 +20,13 @@
   <file alias="icons/git.svg">icons/git.svg</file>
   <file alias="icons/image.svg">icons/image.svg</file>
   <file alias="icons/info.svg">icons/info.svg</file>
+  <file alias="icons/layout.svg">icons/layout.svg</file>
+  <file alias="icons/list-tree.svg">icons/list-tree.svg</file>
   <file alias="icons/logo.svg">icons/logo.svg</file>
   <file alias="icons/minus.svg">icons/minus.svg</file>
   <file alias="icons/palette.svg">icons/palette.svg</file>
+  <file alias="icons/panel-bottom-on.svg">icons/panel-bottom-on.svg</file>
+  <file alias="icons/panel-bottom.svg">icons/panel-bottom.svg</file>
   <file alias="icons/panel.svg">icons/panel.svg</file>
   <file alias="icons/play.svg">icons/play.svg</file>
   <file alias="icons/plus.svg">icons/plus.svg</file>
@@ -29,14 +34,19 @@
   <file alias="icons/refresh.svg">icons/refresh.svg</file>
   <file alias="icons/search.svg">icons/search.svg</file>
   <file alias="icons/settings.svg">icons/settings.svg</file>
+  <file alias="icons/sidebar-left-on.svg">icons/sidebar-left-on.svg</file>
+  <file alias="icons/sidebar-left.svg">icons/sidebar-left.svg</file>
+  <file alias="icons/sidebar-right-on.svg">icons/sidebar-right-on.svg</file>
+  <file alias="icons/sidebar-right.svg">icons/sidebar-right.svg</file>
   <file alias="icons/sidebar.svg">icons/sidebar.svg</file>
+  <file alias="icons/split.svg">icons/split.svg</file>
   <file alias="icons/terminal.svg">icons/terminal.svg</file>
   <file alias="icons/trash.svg">icons/trash.svg</file>
   <file alias="icons/undo.svg">icons/undo.svg</file>
   <file alias="icons/upload.svg">icons/upload.svg</file>
   <file alias="icons/warning.svg">icons/warning.svg</file>
-  <file alias="themes/ryte-midnight.json">themes/ryte-midnight.json</file>
-  <file alias="themes/ryte-glass.json">themes/ryte-glass.json</file>
   <file alias="themes/ryte-daylight.json">themes/ryte-daylight.json</file>
+  <file alias="themes/ryte-glass.json">themes/ryte-glass.json</file>
+  <file alias="themes/ryte-midnight.json">themes/ryte-midnight.json</file>
 </qresource>
 </RCC>

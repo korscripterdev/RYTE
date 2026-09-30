@@ -40,6 +40,35 @@ struct LspLocation {
 	QString path;
 	int line = 0;
 	int character = 0;
+	int endLine = 0;
+	int endCharacter = 0;
+};
+
+struct LspSymbol {
+	QString name;
+	QString detail;
+	int kind = 0;
+	int line = 0;
+	int character = 0;
+	int endLine = 0;
+	QList<LspSymbol> children;
+};
+
+struct LspSignature {
+	QString label;
+	QString documentation;
+	int activeStart = -1; // highlighted parameter inside label
+	int activeEnd = -1;
+};
+
+using LspWorkspaceEdit = QHash<QString, QList<LspTextEdit>>; // path -> edits
+
+struct LspCodeAction {
+	QString title;
+	QString kind;
+	bool preferred = false;
+	LspWorkspaceEdit edit;
+	QJsonObject command;
 };
 
 // Minimal Language Server Protocol client speaking JSON-RPC over stdio.
@@ -70,9 +99,19 @@ public:
 	void requestDefinition(const QString &path, int line, int character, std::function<void(QList<LspLocation>)> callback);
 	void requestFormatting(const QString &path, int tabSize, bool insertSpaces, std::function<void(QList<LspTextEdit>)> callback);
 
+	void requestSymbols(const QString &path, std::function<void(QList<LspSymbol>)> callback);
+	void requestSignatureHelp(const QString &path, int line, int character, std::function<void(QList<LspSignature>, int)> callback);
+	void requestReferences(const QString &path, int line, int character, std::function<void(QList<LspLocation>)> callback);
+	void requestRename(const QString &path, int line, int character, const QString &newName, std::function<void(LspWorkspaceEdit, QString)> callback);
+	void requestCodeActions(const QString &path, int line, int character, int endLine, int endCharacter,
+		const QList<LspDiagnostic> &diagnostics, std::function<void(QList<LspCodeAction>)> callback);
+	void executeCommand(const QJsonObject &command);
+
 	static QList<LspTextEdit> parseTextEdits(const QJsonValue &value);
+	static LspWorkspaceEdit parseWorkspaceEdit(const QJsonObject &edit);
 
 signals:
+	void applyEditRequested(const LspWorkspaceEdit &edit);
 	void ready();
 	void diagnosticsPublished(const QString &path, const QList<LspDiagnostic> &diagnostics);
 	void logMessage(const QString &message);

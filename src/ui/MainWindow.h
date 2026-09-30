@@ -1,5 +1,7 @@
 #pragma once
 
+#include "lsp/LspClient.h"
+
 #include <QMainWindow>
 #include <QPointer>
 #include <QTimer>
@@ -11,9 +13,11 @@ class CommandPalette;
 class EditorTab;
 class ExplorerPanel;
 class GitPanel;
+class OutlinePanel;
 class ProblemsPanel;
 class ProjectPanel;
 class QFrame;
+class QHBoxLayout;
 class QLabel;
 class QMenu;
 class QPlainTextEdit;
@@ -21,6 +25,7 @@ class QSplitter;
 class QStackedWidget;
 class QTabWidget;
 class QToolButton;
+class ReferencesPanel;
 class SearchPanel;
 class TerminalWidget;
 class WelcomePage;
@@ -45,41 +50,65 @@ protected:
 	void dropEvent(QDropEvent *event) override;
 
 private:
+	enum class Side { Left, Right };
+	enum class PanelPosition { Bottom, Left, Right };
+
 	// Construction
 	void buildLayout();
+	void buildTitleStrip(QHBoxLayout *layout);
 	void buildMenus();
 	void buildStatusBar();
 	QAction *addCommand(QMenu *menu, const QString &text, const QKeySequence &shortcut, std::function<void()> fn, const QString &icon = QString());
 	void applyWindowChrome();
 
-	// Tabs
-	void addTab(EditorTab *tab, bool focus = true);
+	// Layout
+	void applyLayout();
+	void updateLayoutButtons();
+	void showLayoutMenu();
+	void setSidebarSide(Side side);
+	void setPanelPosition(PanelPosition position);
+	void saveLayoutState();
+
+	// Editor groups and tabs
+	QTabWidget *createGroup();
+	QTabWidget *activeGroup() const { return m_activeGroup; }
+	void setActiveGroup(QTabWidget *group);
+	QList<EditorTab *> allTabs() const;
+	QTabWidget *groupOf(EditorTab *tab) const;
+	void addTab(EditorTab *tab, bool focus = true, QTabWidget *group = nullptr);
 	EditorTab *currentTab() const;
 	CodeEditorTab *currentCodeTab() const;
-	bool closeTab(int index);
+	bool closeTab(QTabWidget *group, int index);
+	bool closeTab(EditorTab *tab);
+	void closeOtherTabs();
 	bool saveTab(EditorTab *tab, bool forceDialog = false);
 	void saveAll();
 	void updateTabTitle(EditorTab *tab);
-	void onCurrentTabChanged(int index);
+	void onCurrentTabChanged();
+	void wireCodeTab(CodeEditorTab *tab);
+	void splitEditor();
 	void showWelcome();
 	void openThemeStudio();
 	void openSettings();
+	void openMarkdownPreview();
 	void newUntitled();
+	void applyWorkspaceEdit(const LspWorkspaceEdit &edit);
 
 	// Panels
 	void showSidePanel(int index);
-	void toggleSidebar();
 	void setSidebarVisible(bool visible, bool animate = true);
-	void togglePanel();
+	void setSecondaryVisible(bool visible, bool animate = true);
 	void setPanelVisible(bool visible, bool animate = true);
 	void showBottomTab(int index);
 	void toggleZenMode();
+	void animateCard(QFrame *card, bool visible, bool horizontal, int *size, int minimum, bool animate);
 
 	// Commands
 	void openFolderDialog();
 	void openFileDialog();
 	void quickOpen();
 	void commandPalette();
+	void goToSymbol();
 	void themePicker();
 	void goToLine();
 	void cloneRepository();
@@ -95,40 +124,60 @@ private:
 
 	QString m_root;
 	Backdrop *m_backdrop = nullptr;
+	QHBoxLayout *m_row = nullptr;
 	ActivityBar *m_activityBar = nullptr;
 	QSplitter *m_hSplit = nullptr;
 	QSplitter *m_vSplit = nullptr;
 	QFrame *m_sideCard = nullptr;
 	QStackedWidget *m_sideStack = nullptr;
+	QFrame *m_secondaryCard = nullptr;
 	QFrame *m_editorCard = nullptr;
-	QTabWidget *m_tabs = nullptr;
+	QSplitter *m_editorSplit = nullptr;
+	QList<QTabWidget *> m_groups;
+	QTabWidget *m_activeGroup = nullptr;
 	QFrame *m_bottomCard = nullptr;
 	QTabWidget *m_bottomTabs = nullptr;
 	QFrame *m_statusBar = nullptr;
+	QWidget *m_titleStrip = nullptr;
 
 	ExplorerPanel *m_explorer = nullptr;
 	SearchPanel *m_search = nullptr;
 	GitPanel *m_git = nullptr;
 	ProjectPanel *m_project = nullptr;
+	OutlinePanel *m_outline = nullptr;
 	TerminalWidget *m_terminal = nullptr;
 	QPlainTextEdit *m_output = nullptr;
 	ProblemsPanel *m_problems = nullptr;
+	ReferencesPanel *m_references = nullptr;
 	CommandPalette *m_palette = nullptr;
 	QPointer<WelcomePage> m_welcome;
+
+	QToolButton *m_commandCenter = nullptr;
+	QToolButton *m_layoutButton = nullptr;
+	QToolButton *m_primaryButton = nullptr;
+	QToolButton *m_panelButton = nullptr;
+	QToolButton *m_secondaryButton = nullptr;
 
 	QToolButton *m_branchStatus = nullptr;
 	QToolButton *m_problemStatus = nullptr;
 	QLabel *m_cursorStatus = nullptr;
+	QLabel *m_indentStatus = nullptr;
 	QLabel *m_languageStatus = nullptr;
 	QLabel *m_lspStatus = nullptr;
 	QToolButton *m_themeStatus = nullptr;
 	QMenu *m_recentMenu = nullptr;
 
 	QList<QAction *> m_commands;
+	Side m_sidebarSide = Side::Left;
+	PanelPosition m_panelPosition = PanelPosition::Bottom;
 	int m_sidebarWidth = 280;
-	int m_panelHeight = 240;
+	int m_secondaryWidth = 260;
+	int m_panelSize = 260;
 	bool m_sidebarVisible = true;
-	bool m_panelVisible = false;
+	bool m_secondaryVisible = false;
+	bool m_panelVisible = true;
+	bool m_activityVisible = true;
+	bool m_statusVisible = true;
 	bool m_zen = false;
 	bool m_runAfterBuild = false;
 	int m_untitledCounter = 0;

@@ -1,11 +1,15 @@
 #pragma once
 
 #include "editor/EditorTab.h"
+#include "lsp/LspClient.h"
 
 #include <QFileSystemWatcher>
+#include <QTimer>
 
 class CodeEditor;
 class FindBar;
+class QHBoxLayout;
+class QWidget;
 
 class CodeEditorTab : public EditorTab
 {
@@ -15,6 +19,8 @@ public:
 	explicit CodeEditorTab(const QString &filePath, QWidget *parent = nullptr);
 	// Read-only virtual document (e.g. a git diff).
 	CodeEditorTab(const QString &title, const QString &content, const QString &languageId, QWidget *parent = nullptr);
+	// Second view of the same document (split editor).
+	CodeEditorTab(CodeEditorTab *source, QWidget *parent);
 
 	static CodeEditorTab *untitled(const QString &title, QWidget *parent = nullptr);
 	bool isUntitled() const { return m_path.isEmpty() && !isReadOnlyView(); }
@@ -30,7 +36,14 @@ public:
 	void reload() override;
 
 	void showFind(bool replace);
+	const QList<LspSymbol> &symbols() const { return m_symbols; }
+	void refreshSymbols();
+	void refreshGitGutter();
 	static bool samePath(const QString &a, const QString &b);
+
+signals:
+	void symbolsChanged();
+	void breadcrumbFileClicked(const QString &path);
 
 protected:
 	void resizeEvent(QResizeEvent *event) override;
@@ -40,13 +53,21 @@ private:
 	void attachLanguageServer();
 	bool load();
 	void positionFindBar();
+	void updateBreadcrumbs();
+	QList<LspSymbol> fallbackSymbols() const;
 
 	CodeEditor *m_editor = nullptr;
 	FindBar *m_findBar = nullptr;
+	QWidget *m_breadcrumbs = nullptr;
+	QHBoxLayout *m_crumbLayout = nullptr;
 	QString m_path;
 	QString m_virtualTitle;
 	bool m_crlf = false;
 	bool m_bom = false;
 	bool m_saving = false;
 	QFileSystemWatcher m_watcher;
+	QList<LspSymbol> m_symbols;
+	QTimer m_symbolTimer;
+	QTimer m_gitTimer;
+	QString m_lastCrumbSymbol;
 };

@@ -44,6 +44,16 @@ ICON_BODIES = {
 	"error": f'<circle {STROKE} cx="12" cy="12" r="8.5"/><path {STROKE} d="M9 9l6 6M15 9l-6 6"/>',
 	"warning": f'<path {STROKE} d="M12 4l9 15.5H3z"/><path {STROKE} d="M12 10v4M12 17v.2"/>',
 	"info": f'<circle {STROKE} cx="12" cy="12" r="8.5"/><path {STROKE} d="M12 11v5.5M12 7.8v.2"/>',
+	"eye": f'<path {STROKE} d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle {STROKE} cx="12" cy="12" r="3"/>',
+	"layout": f'<rect {STROKE} x="3" y="4.5" width="18" height="15" rx="3"/><path {STROKE} d="M3 9.5h18M10 9.5v10"/>',
+	"sidebar-left": f'<rect {STROKE} x="3" y="4.5" width="18" height="15" rx="3"/><path {STROKE} d="M9 4.5v15"/>',
+	"sidebar-left-on": f'<rect {STROKE} x="3" y="4.5" width="18" height="15" rx="3"/><path fill="currentColor" d="M6 5.4h3v13.2H6a2.1 2.1 0 0 1-2.1-2.1V7.5A2.1 2.1 0 0 1 6 5.4z"/>',
+	"sidebar-right": f'<rect {STROKE} x="3" y="4.5" width="18" height="15" rx="3"/><path {STROKE} d="M15 4.5v15"/>',
+	"sidebar-right-on": f'<rect {STROKE} x="3" y="4.5" width="18" height="15" rx="3"/><path fill="currentColor" d="M15 5.4h3a2.1 2.1 0 0 1 2.1 2.1v9a2.1 2.1 0 0 1-2.1 2.1h-3z"/>',
+	"panel-bottom": f'<rect {STROKE} x="3" y="4.5" width="18" height="15" rx="3"/><path {STROKE} d="M3 14h18"/>',
+	"panel-bottom-on": f'<rect {STROKE} x="3" y="4.5" width="18" height="15" rx="3"/><path fill="currentColor" d="M3.9 14h16.2v2.5a2.1 2.1 0 0 1-2.1 2.1H6a2.1 2.1 0 0 1-2.1-2.1z"/>',
+	"split": f'<rect {STROKE} x="3" y="4.5" width="18" height="15" rx="3"/><path {STROKE} d="M12 4.5v15"/>',
+	"list-tree": f'<path {STROKE} d="M5 6h14M9 12h10M9 18h10M5 6v12M5 12h2M5 18h2"/>',
 	"logo": '<rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" opacity="0.18"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 17.5V6.5h4.2a3.1 3.1 0 0 1 0 6.2H8.5M12.3 12.7l3.4 4.8"/>',
 }
 
@@ -118,7 +128,19 @@ def write_app_icons():
 	big.save(os.path.join(APP, "ryte.icns"))
 
 
+def write_qrc():
+	files = sorted(os.listdir(ICONS))
+	themes = sorted(f for f in os.listdir(os.path.join(ROOT, "resources", "themes")) if f.endswith(".json"))
+	lines = ['<!DOCTYPE RCC><RCC version="1.0">', '<qresource prefix="/">']
+	lines += [f'  <file alias="icons/{f}">icons/{f}</file>' for f in files]
+	lines += [f'  <file alias="themes/{f}">themes/{f}</file>' for f in themes]
+	lines += ['</qresource>', '</RCC>', '']
+	with open(os.path.join(ROOT, "resources", "ryte.qrc"), "w", encoding="utf-8", newline="\n") as f:
+		f.write("\n".join(lines))
+
+
 if __name__ == "__main__":
 	write_svgs()
+	write_qrc()
 	write_app_icons()
 	print("icons generated")

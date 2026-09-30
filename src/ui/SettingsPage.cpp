@@ -85,6 +85,8 @@ SettingsPage::SettingsPage(QWidget *parent)
 	bindCheck(form, QStringLiteral("editor/wordWrap"), tr("Word wrap"), false);
 	bindCheck(form, QStringLiteral("editor/autoClose"), tr("Auto-close brackets and quotes"), true);
 	bindCheck(form, QStringLiteral("editor/indentGuides"), tr("Show indent guides"), true);
+	bindCheck(form, QStringLiteral("editor/minimap"), tr("Show minimap"), true);
+	bindCheck(form, QStringLiteral("editor/wordHighlight"), tr("Highlight occurrences of the word under the cursor"), true);
 	bindCheck(form, QStringLiteral("editor/trimTrailingWhitespace"), tr("Trim trailing whitespace on save"), true);
 	auto *autoSave = new QComboBox;
 	autoSave->addItem(tr("Off"), QStringLiteral("off"));

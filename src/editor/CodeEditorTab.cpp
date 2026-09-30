@@ -2,16 +2,53 @@
 
 #include "editor/CodeEditor.h"
 #include "editor/FindBar.h"
+#include "git/GitService.h"
 #include "lsp/LanguageServers.h"
+#include "theme/ThemeManager.h"
 
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QMenu>
+#include <QPointer>
+#include <QRegularExpression>
 #include <QSaveFile>
 #include <QSettings>
 #include <QTextBlock>
-#include <QTimer>
+#include <QToolButton>
 #include <QVBoxLayout>
+
+namespace {
+
+// Innermost symbol chain containing the given line.
+void symbolPath(const QList<LspSymbol> &symbols, int line, QList<LspSymbol> *out)
+{
+	for (const LspSymbol &s : symbols) {
+		if (line >= s.line && line <= qMax(s.line, s.endLine)) {
+			*out << s;
+			symbolPath(s.children, line, out);
+			return;
+		}
+	}
+}
+
+QToolButton *crumbButton(const QString &text, const QString &icon, QWidget *parent)
+{
+	auto *b = new QToolButton(parent);
+	b->setText(text);
+	b->setToolButtonStyle(icon.isEmpty() ? Qt::ToolButtonTextOnly : Qt::ToolButtonTextBesideIcon);
+	if (!icon.isEmpty()) {
+		b->setIcon(RYTE_THEME.icon(icon));
+		b->setIconSize(QSize(14, 14));
+	}
+	b->setAutoRaise(true);
+	b->setStyleSheet(QStringLiteral("QToolButton { padding: 1px 4px; color: %1; }").arg(RYTE_THEME.theme().color("textMuted").name()));
+	return b;
+}
+
+} // namespace
 
 CodeEditorTab::CodeEditorTab(const QString &filePath, QWidget *parent)
 	: EditorTab(parent)
@@ -37,6 +74,8 @@ CodeEditorTab::CodeEditorTab(const QString &filePath, QWidget *parent)
 		});
 	});
 	attachLanguageServer();
+	refreshGitGutter();
+	connect(&GitService::instance(), &GitService::statusChanged, this, [this] { m_gitTimer.start(); });
 }
 
 CodeEditorTab::CodeEditorTab(const QString &title, const QString &content, const QString &languageId, QWidget *parent)
@@ -48,18 +87,81 @@ CodeEditorTab::CodeEditorTab(const QString &title, const QString &content, const
 	m_editor->setPlainText(content);
 	m_editor->setReadOnly(true);
 	m_editor->document()->setModified(false);
+	m_breadcrumbs->hide();
+}
+
+CodeEditorTab::CodeEditorTab(CodeEditorTab *source, QWidget *parent)
+	: EditorTab(parent)
+	, m_path(source->m_path)
+	, m_virtualTitle(source->m_virtualTitle)
+	, m_crlf(source->m_crlf)
+	, m_bom(source->m_bom)
+{
+	setupEditor();
+	m_editor->shareDocumentWith(source->editor());
+	m_editor->setReadOnly(source->editor()->isReadOnly());
+	m_symbols = source->m_symbols;
+	if (auto *client = source->editor()->lspClient()) {
+		m_editor->setLspClient(client, false);
+	}
+	connect(&LanguageServers::instance(), &LanguageServers::diagnosticsChanged, this, [this](const QString &path, const QList<LspDiagnostic> &diags) {
+		if (samePath(path, m_path)) {
+			m_editor->setDiagnostics(diags);
+		}
+	});
+	connect(source, &CodeEditorTab::symbolsChanged, this, [this, source] {
+		m_symbols = source->m_symbols;
+		updateBreadcrumbs();
+		emit symbolsChanged();
+	});
+	refreshGitGutter();
+	connect(&GitService::instance(), &GitService::statusChanged, this, [this] { m_gitTimer.start(); });
+	updateBreadcrumbs();
+}
+
+CodeEditorTab *CodeEditorTab::untitled(const QString &title, QWidget *parent)
+{
+	auto *tab = new CodeEditorTab(title, QString(), QStringLiteral("plaintext"), parent);
+	tab->m_editor->setReadOnly(false);
+	return tab;
 }
 
 void CodeEditorTab::setupEditor()
 {
 	auto *layout = new QVBoxLayout(this);
 	layout->setContentsMargins(0, 0, 0, 0);
+	layout->setSpacing(0);
+
+	m_breadcrumbs = new QWidget(this);
+	m_crumbLayout = new QHBoxLayout(m_breadcrumbs);
+	m_crumbLayout->setContentsMargins(8, 2, 8, 2);
+	m_crumbLayout->setSpacing(0);
+	layout->addWidget(m_breadcrumbs);
+
 	m_editor = new CodeEditor(this);
-	layout->addWidget(m_editor);
+	layout->addWidget(m_editor, 1);
 	m_findBar = new FindBar(m_editor, this);
 	connect(m_editor->document(), &QTextDocument::modificationChanged, this, [this](bool modified) {
 		emit modificationChanged(modified);
 		emit titleChanged();
+	});
+
+	m_symbolTimer.setSingleShot(true);
+	m_symbolTimer.setInterval(700);
+	connect(&m_symbolTimer, &QTimer::timeout, this, &CodeEditorTab::refreshSymbols);
+	connect(m_editor->document(), &QTextDocument::contentsChanged, &m_symbolTimer, qOverload<>(&QTimer::start));
+	connect(m_editor, &QPlainTextEdit::cursorPositionChanged, this, &CodeEditorTab::updateBreadcrumbs);
+
+	m_gitTimer.setSingleShot(true);
+	m_gitTimer.setInterval(400);
+	connect(&m_gitTimer, &QTimer::timeout, this, &CodeEditorTab::refreshGitGutter);
+	connect(&RYTE_THEME, &ThemeManager::themeChanged, this, [this] {
+		m_lastCrumbSymbol = QStringLiteral("\x01");
+		updateBreadcrumbs();
+	});
+	QTimer::singleShot(0, this, [this] {
+		refreshSymbols();
+		updateBreadcrumbs();
 	});
 }
 
@@ -77,6 +179,7 @@ void CodeEditorTab::attachLanguageServer()
 	connect(&servers, &LanguageServers::clientReady, this, [this, serverId](const QString &id, LspClient *client) {
 		if (id == serverId) {
 			m_editor->setLspClient(client);
+			QTimer::singleShot(600, this, &CodeEditorTab::refreshSymbols);
 		}
 	});
 	connect(&servers, &LanguageServers::diagnosticsChanged, this, [this](const QString &path, const QList<LspDiagnostic> &diags) {
@@ -108,11 +211,9 @@ bool CodeEditorTab::isModified() const
 	return !m_editor->isReadOnly() && m_editor->document()->isModified();
 }
 
-CodeEditorTab *CodeEditorTab::untitled(const QString &title, QWidget *parent)
+bool CodeEditorTab::isReadOnlyView() const
 {
-	auto *tab = new CodeEditorTab(title, QString(), QStringLiteral("plaintext"), parent);
-	tab->m_editor->setReadOnly(false);
-	return tab;
+	return m_editor->isReadOnly();
 }
 
 bool CodeEditorTab::load()
@@ -130,7 +231,6 @@ bool CodeEditorTab::load()
 	QString text = QString::fromUtf8(data);
 	m_crlf = text.contains(QLatin1String("\r\n"));
 	text.replace(QLatin1String("\r\n"), QLatin1String("\n"));
-
 	m_editor->setPlainText(text);
 	m_editor->document()->setModified(false);
 	return true;
@@ -138,7 +238,13 @@ bool CodeEditorTab::load()
 
 void CodeEditorTab::reload()
 {
-	if (!m_virtualTitle.isEmpty()) {
+	if (!m_virtualTitle.isEmpty() || m_editor->isDocumentShared()) {
+		if (m_editor->isDocumentShared() && !isModified()) {
+			// Reload through the shared document so both views stay in sync.
+			const int line = m_editor->textCursor().blockNumber();
+			load();
+			m_editor->goToLine(line);
+		}
 		return;
 	}
 	const int line = m_editor->textCursor().blockNumber();
@@ -148,6 +254,7 @@ void CodeEditorTab::reload()
 	if (auto *lsp = m_editor->lspClient()) {
 		lsp->changeDocument(m_path, m_editor->toPlainText());
 	}
+	refreshGitGutter();
 }
 
 bool CodeEditorTab::save()
@@ -159,7 +266,7 @@ bool CodeEditorTab::save()
 	if (QSettings().value(QStringLiteral("editor/trimTrailingWhitespace"), true).toBool()) {
 		QStringList lines = text.split(QLatin1Char('\n'));
 		for (QString &l : lines) {
-			int end = l.size();
+			qsizetype end = l.size();
 			while (end > 0 && (l[end - 1] == QLatin1Char(' ') || l[end - 1] == QLatin1Char('\t'))) {
 				--end;
 			}
@@ -167,13 +274,24 @@ bool CodeEditorTab::save()
 		}
 		const QString trimmed = lines.join(QLatin1Char('\n'));
 		if (trimmed != text) {
-			const int line = m_editor->textCursor().blockNumber();
-			const int col = m_editor->textCursor().positionInBlock();
+			// Only touch lines that changed so the undo history stays readable.
 			QTextCursor c(m_editor->document());
-			c.select(QTextCursor::Document);
-			c.insertText(trimmed);
-			m_editor->goToLine(line, qMin(col, m_editor->document()->findBlockByNumber(line).length() - 1));
-			text = trimmed;
+			c.beginEditBlock();
+			for (QTextBlock b = m_editor->document()->begin(); b.isValid(); b = b.next()) {
+				const QString t = b.text();
+				qsizetype end = t.size();
+				while (end > 0 && (t[end - 1] == QLatin1Char(' ') || t[end - 1] == QLatin1Char('\t'))) {
+					--end;
+				}
+				if (end != t.size() && !(b == m_editor->textCursor().block())) {
+					QTextCursor lc(b);
+					lc.setPosition(b.position() + int(end));
+					lc.setPosition(b.position() + int(t.size()), QTextCursor::KeepAnchor);
+					lc.removeSelectedText();
+				}
+			}
+			c.endEditBlock();
+			text = m_editor->toPlainText();
 		}
 	}
 	if (m_crlf) {
@@ -191,7 +309,7 @@ bool CodeEditorTab::save()
 	}
 	QTimer::singleShot(300, this, [this] {
 		m_saving = false;
-		if (!m_watcher.files().contains(m_path)) {
+		if (!m_watcher.files().contains(m_path) && QFileInfo::exists(m_path)) {
 			m_watcher.addPath(m_path);
 		}
 	});
@@ -200,6 +318,7 @@ bool CodeEditorTab::save()
 		if (auto *lsp = m_editor->lspClient()) {
 			lsp->saveDocument(m_path);
 		}
+		m_gitTimer.start();
 	}
 	return ok;
 }
@@ -217,7 +336,179 @@ bool CodeEditorTab::saveAs(const QString &path)
 	m_watcher.addPath(m_path);
 	emit titleChanged();
 	attachLanguageServer();
+	updateBreadcrumbs();
 	return ok;
+}
+
+// ---------------------------------------------------------------------------
+// Symbols and breadcrumbs
+// ---------------------------------------------------------------------------
+
+QList<LspSymbol> CodeEditorTab::fallbackSymbols() const
+{
+	// Lightweight outline for files without a language server.
+	QList<LspSymbol> out;
+	const QString lang = m_editor->language().id;
+	QRegularExpression re;
+	if (lang == QLatin1String("python")) {
+		re = QRegularExpression(QStringLiteral("^(\\s*)(class|def|async def)\\s+([A-Za-z_]\\w*)"));
+	} else if (lang == QLatin1String("markdown")) {
+		re = QRegularExpression(QStringLiteral("^(\\s*)(#{1,6})\\s+(.+)$"));
+	} else if (lang == QLatin1String("cmake")) {
+		re = QRegularExpression(QStringLiteral("^(\\s*)(function|macro|add_executable|add_library|project)\\s*\\(\\s*([^\\s)]+)"), QRegularExpression::CaseInsensitiveOption);
+	} else if (!m_editor->language().blockCommentStart.isEmpty()) {
+		re = QRegularExpression(QStringLiteral("^(\\s*)(?:(?:public|private|protected|internal|static|export|abstract|final|open|data|sealed|inline|virtual|override|async)\\s+)*"
+											   "(class|struct|interface|enum|namespace|fun|func|fn|def|object|record|trait|impl)\\s+([A-Za-z_]\\w*)"));
+	} else {
+		return out;
+	}
+	for (QTextBlock b = m_editor->document()->begin(); b.isValid() && out.size() < 2000; b = b.next()) {
+		const QRegularExpressionMatch m = re.match(b.text());
+		if (m.hasMatch()) {
+			LspSymbol s;
+			s.name = m.captured(3).trimmed();
+			s.detail = m.captured(2);
+			const QString kind = m.captured(2);
+			s.kind = kind.contains(QLatin1String("class")) || kind == QLatin1String("struct") || kind == QLatin1String("record") ? 5
+				: kind == QLatin1String("namespace") ? 3
+				: kind == QLatin1String("interface") || kind == QLatin1String("trait") ? 11
+				: kind == QLatin1String("enum") ? 10
+				: kind.startsWith(QLatin1Char('#')) ? 15
+																										  : 12;
+			s.line = s.endLine = b.blockNumber();
+			out << s;
+		}
+	}
+	return out;
+}
+
+void CodeEditorTab::refreshSymbols()
+{
+	if (m_editor->isDocumentShared() && m_editor->lspClient() && !m_editor->property("ryteAnnounced").toBool()) {
+		return; // secondary split views mirror their source tab's symbols
+	}
+	LspClient *lsp = m_editor->lspClient();
+	if (lsp && lsp->isReady() && !m_path.isEmpty()) {
+		lsp->changeDocument(m_path, m_editor->toPlainText());
+		QPointer<CodeEditorTab> self(this);
+		lsp->requestSymbols(m_path, [self](QList<LspSymbol> symbols) {
+			if (!self) {
+				return;
+			}
+			self->m_symbols = symbols.isEmpty() ? self->fallbackSymbols() : symbols;
+			self->updateBreadcrumbs();
+			emit self->symbolsChanged();
+		});
+		return;
+	}
+	m_symbols = fallbackSymbols();
+	updateBreadcrumbs();
+	emit symbolsChanged();
+}
+
+void CodeEditorTab::updateBreadcrumbs()
+{
+	if (!m_breadcrumbs || m_path.isEmpty()) {
+		if (m_breadcrumbs) {
+			m_breadcrumbs->setVisible(false);
+		}
+		return;
+	}
+	QList<LspSymbol> chain;
+	symbolPath(m_symbols, m_editor->textCursor().blockNumber(), &chain);
+	QStringList names;
+	for (const LspSymbol &s : chain) {
+		names << s.name;
+	}
+	const QString key = m_path + QLatin1Char('|') + names.join(QLatin1Char('/'));
+	if (key == m_lastCrumbSymbol) {
+		return;
+	}
+	m_lastCrumbSymbol = key;
+	m_breadcrumbs->setVisible(true);
+
+	while (QLayoutItem *item = m_crumbLayout->takeAt(0)) {
+		delete item->widget();
+		delete item;
+	}
+	const QString root = LanguageServers::instance().workspace();
+	const QString rel = root.isEmpty() ? QFileInfo(m_path).fileName() : QDir(root).relativeFilePath(m_path);
+	const QStringList parts = rel.split(QLatin1Char('/'), Qt::SkipEmptyParts);
+	auto separator = [this] {
+		auto *sep = new QLabel(m_breadcrumbs);
+		sep->setPixmap(RYTE_THEME.pixmap(QStringLiteral("chevron-right"), 12, RYTE_THEME.theme().color("textMuted")));
+		m_crumbLayout->addWidget(sep);
+	};
+	QString accumulated = root;
+	for (int i = 0; i < parts.size(); ++i) {
+		accumulated = accumulated.isEmpty() ? parts.at(i) : accumulated + QLatin1Char('/') + parts.at(i);
+		auto *b = crumbButton(parts.at(i), i == parts.size() - 1 ? QStringLiteral("file-code") : QString(), m_breadcrumbs);
+		const QString target = accumulated;
+		connect(b, &QToolButton::clicked, this, [this, target] { emit breadcrumbFileClicked(target); });
+		m_crumbLayout->addWidget(b);
+		if (i < parts.size() - 1 || !chain.isEmpty()) {
+			separator();
+		}
+	}
+	for (int i = 0; i < chain.size(); ++i) {
+		const LspSymbol sym = chain.at(i);
+		auto *b = crumbButton(sym.name, QStringLiteral("project"), m_breadcrumbs);
+		connect(b, &QToolButton::clicked, this, [this, b] {
+			// Jump menu of top-level symbols.
+			QMenu menu(this);
+			for (const LspSymbol &s : m_symbols) {
+				menu.addAction(s.name, this, [this, s] { m_editor->goToLine(s.line, s.character); });
+			}
+			menu.exec(b->mapToGlobal(QPoint(0, b->height())));
+		});
+		m_crumbLayout->addWidget(b);
+		if (i < chain.size() - 1) {
+			separator();
+		}
+	}
+	m_crumbLayout->addStretch();
+}
+
+// ---------------------------------------------------------------------------
+// Git gutter
+// ---------------------------------------------------------------------------
+
+void CodeEditorTab::refreshGitGutter()
+{
+	auto &git = GitService::instance();
+	if (m_path.isEmpty() || !git.isRepository()) {
+		m_editor->setLineChanges({});
+		return;
+	}
+	QPointer<CodeEditorTab> self(this);
+	git.run({ QStringLiteral("--no-optional-locks"), QStringLiteral("diff"), QStringLiteral("-U0"), QStringLiteral("--no-color"),
+				QStringLiteral("--no-ext-diff"), QStringLiteral("--"), m_path },
+		[self](bool ok, const QString &out) {
+			if (!self) {
+				return;
+			}
+			QHash<int, QChar> changes;
+			if (ok) {
+				static const QRegularExpression hunk(QStringLiteral("^@@ -(\\d+)(?:,(\\d+))? \\+(\\d+)(?:,(\\d+))? @@"), QRegularExpression::MultilineOption);
+				auto it = hunk.globalMatch(out);
+				while (it.hasNext()) {
+					const QRegularExpressionMatch m = it.next();
+					const int oldCount = m.captured(2).isEmpty() ? 1 : m.captured(2).toInt();
+					const int newStart = m.captured(3).toInt();
+					const int newCount = m.captured(4).isEmpty() ? 1 : m.captured(4).toInt();
+					if (newCount == 0) {
+						changes.insert(qMax(0, newStart - 1), QLatin1Char('D'));
+						continue;
+					}
+					const QChar kind = oldCount == 0 ? QLatin1Char('A') : QLatin1Char('M');
+					for (int l = newStart; l < newStart + newCount; ++l) {
+						changes.insert(l - 1, kind);
+					}
+				}
+			}
+			self->m_editor->setLineChanges(changes);
+		},
+		true);
 }
 
 void CodeEditorTab::showFind(bool replace)
@@ -232,16 +523,11 @@ void CodeEditorTab::positionFindBar()
 	m_findBar->adjustSize();
 	const int w = qMin(520, width() - 40);
 	m_findBar->resize(w, m_findBar->sizeHint().height());
-	m_findBar->move(width() - w - 24, 8);
+	m_findBar->move(width() - w - 24 - 96, m_breadcrumbs->isVisible() ? m_breadcrumbs->height() + 6 : 8);
 }
 
 void CodeEditorTab::resizeEvent(QResizeEvent *event)
 {
 	EditorTab::resizeEvent(event);
 	positionFindBar();
-}
-
-bool CodeEditorTab::isReadOnlyView() const
-{
-	return m_editor->isReadOnly();
 }

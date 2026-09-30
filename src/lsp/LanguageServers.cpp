@@ -1,0 +1,514 @@
+#include "lsp/LanguageServers.h"
+
+#include "core/Env.h"
+
+#include <QDir>
+#include <QDirIterator>
+#include <QFile>
+#include <QFileInfo>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QNetworkReply>
+#include <QProcess>
+#include <QSettings>
+#include <QStandardPaths>
+#include <QSysInfo>
+
+namespace {
+
+QString exe(const QString &name)
+{
+	return Env::isWindows() ? name + QStringLiteral(".exe") : name;
+}
+
+QString findFileRecursive(const QString &root, const QString &fileName)
+{
+	QDirIterator it(root, { fileName }, QDir::Files, QDirIterator::Subdirectories);
+	return it.hasNext() ? it.next() : QString();
+}
+
+QString findCompileCommandsDir(const QString &root)
+{
+	if (QFileInfo::exists(root + QStringLiteral("/compile_commands.json"))) {
+		return {};
+	}
+	QDirIterator it(root + QStringLiteral("/build"), { QStringLiteral("compile_commands.json") }, QDir::Files, QDirIterator::Subdirectories);
+	while (it.hasNext()) {
+		const QString path = it.next();
+		if (!path.contains(QLatin1String("/_deps/"))) {
+			return QFileInfo(path).absolutePath();
+		}
+	}
+	return {};
+}
+
+QString platformTag()
+{
+	if (Env::isWindows()) {
+		return QStringLiteral("windows");
+	}
+	if (Env::isMac()) {
+		return QStringLiteral("mac");
+	}
+	return QStringLiteral("linux");
+}
+
+} // namespace
+
+LanguageServers &LanguageServers::instance()
+{
+	static LanguageServers servers;
+	return servers;
+}
+
+LanguageServers::LanguageServers() = default;
+
+QList<ServerSpec> LanguageServers::specs()
+{
+	return {
+		{ "clangd", "clangd (C / C++ / Objective-C)", { "cpp", "c" }, "" },
+		{ "python", "basedpyright (Python)", { "python" }, "Python 3.8+" },
+		{ "csharp", "csharp-ls (C#)", { "csharp" }, ".NET SDK 8+" },
+		{ "java", "Eclipse JDT Language Server (Java / Gradle / Maven)", { "java" }, "Java 21+" },
+		{ "kotlin", "Kotlin Language Server (Kotlin / Gradle KTS)", { "kotlin" }, "Java 11+" },
+	};
+}
+
+QString LanguageServers::serverForLanguage(const QString &languageId)
+{
+	for (const ServerSpec &s : specs()) {
+		if (s.languageIds.contains(languageId)) {
+			return s.id;
+		}
+	}
+	return {};
+}
+
+QString LanguageServers::installRoot()
+{
+	const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QStringLiteral("/servers");
+	QDir().mkpath(dir);
+	return dir;
+}
+
+bool LanguageServers::autoInstall() const
+{
+	return QSettings().value(QStringLiteral("lsp/autoInstall"), true).toBool();
+}
+
+void LanguageServers::setAutoInstall(bool enabled)
+{
+	QSettings().setValue(QStringLiteral("lsp/autoInstall"), enabled);
+}
+
+void LanguageServers::setWorkspace(const QString &rootPath)
+{
+	if (QDir::cleanPath(rootPath) == QDir::cleanPath(m_root)) {
+		return;
+	}
+	stopAll();
+	m_root = rootPath;
+	m_failed.clear();
+}
+
+void LanguageServers::stopAll()
+{
+	for (auto it = m_clients.begin(); it != m_clients.end(); ++it) {
+		if (it.value()) {
+			it.value()->shutdown();
+			it.value()->deleteLater();
+		}
+	}
+	m_clients.clear();
+}
+
+QString LanguageServers::statusFor(const QString &serverId) const
+{
+	return m_status.value(serverId, QStringLiteral("idle"));
+}
+
+void LanguageServers::setStatus(const QString &serverId, const QString &status)
+{
+	m_status[serverId] = status;
+	emit statusChanged(serverId, status);
+}
+
+bool LanguageServers::resolve(const QString &serverId, QString *program, QStringList *arguments) const
+{
+	const QString dir = installRoot() + QLatin1Char('/') + serverId;
+	const QString custom = QSettings().value(QStringLiteral("lsp/%1/path").arg(serverId)).toString();
+
+	if (serverId == QLatin1String("clangd")) {
+		QString path = custom;
+		if (path.isEmpty()) {
+			path = Env::findTool(QStringLiteral("clangd"));
+		}
+		if (path.isEmpty() && QDir(dir).exists()) {
+			path = findFileRecursive(dir, exe(QStringLiteral("clangd")));
+		}
+		if (path.isEmpty()) {
+			return false;
+		}
+		*program = path;
+		*arguments = { QStringLiteral("--background-index"), QStringLiteral("--completion-style=detailed"),
+			QStringLiteral("--header-insertion-decorators=false"), QStringLiteral("--clang-tidy") };
+		const QString ccDir = findCompileCommandsDir(m_root);
+		if (!ccDir.isEmpty()) {
+			*arguments << QStringLiteral("--compile-commands-dir=") + ccDir;
+		}
+		return true;
+	}
+
+	if (serverId == QLatin1String("python")) {
+		QString path = custom;
+		if (path.isEmpty()) {
+			path = Env::findFirstTool({ QStringLiteral("basedpyright-langserver"), QStringLiteral("pyright-langserver") });
+		}
+		if (path.isEmpty()) {
+			const QString venvBin = dir + (Env::isWindows() ? QStringLiteral("/venv/Scripts/") : QStringLiteral("/venv/bin/"));
+			const QString candidate = venvBin + exe(QStringLiteral("basedpyright-langserver"));
+			if (QFileInfo::exists(candidate)) {
+				path = candidate;
+			}
+		}
+		if (path.isEmpty()) {
+			return false;
+		}
+		*program = path;
+		*arguments = { QStringLiteral("--stdio") };
+		return true;
+	}
+
+	if (serverId == QLatin1String("csharp")) {
+		QString path = custom;
+		if (path.isEmpty()) {
+			path = Env::findTool(QStringLiteral("csharp-ls"));
+		}
+		if (path.isEmpty() && QFileInfo::exists(dir + QLatin1Char('/') + exe(QStringLiteral("csharp-ls")))) {
+			path = dir + QLatin1Char('/') + exe(QStringLiteral("csharp-ls"));
+		}
+		if (path.isEmpty()) {
+			return false;
+		}
+		*program = path;
+		arguments->clear();
+		return true;
+	}
+
+	if (serverId == QLatin1String("java")) {
+		const QString java = Env::findTool(QStringLiteral("java"));
+		if (java.isEmpty()) {
+			return false;
+		}
+		const QStringList launchers = QDir(dir + QStringLiteral("/plugins")).entryList({ QStringLiteral("org.eclipse.equinox.launcher_*.jar") }, QDir::Files);
+		if (launchers.isEmpty()) {
+			return false;
+		}
+		QString config = dir + QStringLiteral("/config_") + (Env::isWindows() ? QStringLiteral("win") : platformTag());
+		if (QSysInfo::currentCpuArchitecture().contains(QLatin1String("arm")) && QFileInfo::exists(config + QStringLiteral("_arm"))) {
+			config += QStringLiteral("_arm");
+		}
+		const QString data = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + QStringLiteral("/jdtls/")
+			+ QString::number(qHash(m_root), 16);
+		QDir().mkpath(data);
+		*program = java;
+		*arguments = {
+			QStringLiteral("-Declipse.application=org.eclipse.jdt.ls.core.id1"),
+			QStringLiteral("-Dosgi.bundles.defaultStartLevel=4"),
+			QStringLiteral("-Declipse.product=org.eclipse.jdt.ls.core.product"),
+			QStringLiteral("-Dlog.level=ALL"),
+			QStringLiteral("-Xmx1G"),
+			QStringLiteral("--add-modules=ALL-SYSTEM"),
+			QStringLiteral("--add-opens"), QStringLiteral("java.base/java.util=ALL-UNNAMED"),
+			QStringLiteral("--add-opens"), QStringLiteral("java.base/java.lang=ALL-UNNAMED"),
+			QStringLiteral("-jar"), dir + QStringLiteral("/plugins/") + launchers.last(),
+			QStringLiteral("-configuration"), config,
+			QStringLiteral("-data"), data,
+		};
+		return true;
+	}
+
+	if (serverId == QLatin1String("kotlin")) {
+		QString path = custom;
+		if (path.isEmpty()) {
+			path = Env::findTool(QStringLiteral("kotlin-language-server"));
+		}
+		if (path.isEmpty()) {
+			const QString candidate = dir + QStringLiteral("/server/bin/kotlin-language-server") + (Env::isWindows() ? QStringLiteral(".bat") : QString());
+			if (QFileInfo::exists(candidate)) {
+				path = candidate;
+			}
+		}
+		if (path.isEmpty()) {
+			return false;
+		}
+		if (path.endsWith(QLatin1String(".bat"), Qt::CaseInsensitive) || path.endsWith(QLatin1String(".cmd"), Qt::CaseInsensitive)) {
+			*program = QStringLiteral("cmd.exe");
+			*arguments = { QStringLiteral("/c"), QDir::toNativeSeparators(path) };
+		} else {
+			*program = path;
+			arguments->clear();
+		}
+		return true;
+	}
+	return false;
+}
+
+LspClient *LanguageServers::clientFor(const QString &languageId)
+{
+	const QString serverId = serverForLanguage(languageId);
+	if (serverId.isEmpty() || m_root.isEmpty()) {
+		return nullptr;
+	}
+	if (auto client = m_clients.value(serverId)) {
+		return client->isReady() ? client.data() : nullptr;
+	}
+	if (m_installing.contains(serverId) || m_failed.contains(serverId)) {
+		return nullptr;
+	}
+	QString program;
+	QStringList args;
+	if (resolve(serverId, &program, &args)) {
+		startServer(serverId);
+	} else if (autoInstall()) {
+		install(serverId);
+	} else {
+		setStatus(serverId, tr("not installed"));
+	}
+	return nullptr;
+}
+
+void LanguageServers::startServer(const QString &serverId)
+{
+	QString program;
+	QStringList args;
+	if (!resolve(serverId, &program, &args)) {
+		setStatus(serverId, tr("not installed"));
+		return;
+	}
+	auto *client = new LspClient(serverId, program, args, m_root, this);
+	m_clients.insert(serverId, client);
+	setStatus(serverId, tr("starting"));
+	emit logMessage(QStringLiteral("Starting %1: %2 %3").arg(serverId, program, args.join(QLatin1Char(' '))));
+
+	connect(client, &LspClient::ready, this, [this, serverId, client] {
+		setStatus(serverId, tr("ready"));
+		emit clientReady(serverId, client);
+	});
+	connect(client, &LspClient::diagnosticsPublished, this, &LanguageServers::diagnosticsChanged);
+	connect(client, &LspClient::logMessage, this, &LanguageServers::logMessage);
+	connect(client, &LspClient::stopped, this, [this, serverId, client](const QString &reason) {
+		setStatus(serverId, tr("stopped: %1").arg(reason));
+		emit logMessage(QStringLiteral("[%1] stopped: %2").arg(serverId, reason));
+		m_failed.insert(serverId);
+		if (m_clients.value(serverId) == client) {
+			m_clients.remove(serverId);
+		}
+		client->deleteLater();
+	});
+	client->start();
+}
+
+void LanguageServers::restart(const QString &serverId)
+{
+	if (auto client = m_clients.take(serverId)) {
+		client->shutdown();
+		client->deleteLater();
+	}
+	m_failed.remove(serverId);
+	startServer(serverId);
+}
+
+// ---------------------------------------------------------------------------
+// Installation
+// ---------------------------------------------------------------------------
+
+void LanguageServers::fetchJson(const QUrl &url, std::function<void(QJsonDocument)> done)
+{
+	QNetworkRequest request(url);
+	request.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("RYTE/" RYTE_VERSION));
+	request.setRawHeader("Accept", "application/vnd.github+json");
+	QNetworkReply *reply = m_network.get(request);
+	connect(reply, &QNetworkReply::finished, this, [reply, done] {
+		reply->deleteLater();
+		done(QJsonDocument::fromJson(reply->readAll()));
+	});
+}
+
+void LanguageServers::download(const QUrl &url, const QString &destination, std::function<void(bool, QString)> done)
+{
+	QNetworkRequest request(url);
+	request.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("RYTE/" RYTE_VERSION));
+	request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
+	auto *file = new QFile(destination);
+	if (!file->open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+		const QString err = file->errorString();
+		delete file;
+		done(false, err);
+		return;
+	}
+	QNetworkReply *reply = m_network.get(request);
+	emit logMessage(QStringLiteral("Downloading %1").arg(url.toString()));
+	connect(reply, &QNetworkReply::readyRead, this, [reply, file] { file->write(reply->readAll()); });
+	connect(reply, &QNetworkReply::downloadProgress, this, [this, url](qint64 received, qint64 total) {
+		if (total > 0 && received == total) {
+			emit logMessage(QStringLiteral("Downloaded %1 MB").arg(total / 1048576.0, 0, 'f', 1));
+		}
+	});
+	connect(reply, &QNetworkReply::finished, this, [reply, file, done] {
+		file->write(reply->readAll());
+		file->close();
+		delete file;
+		reply->deleteLater();
+		const bool ok = reply->error() == QNetworkReply::NoError;
+		done(ok, reply->errorString());
+	});
+}
+
+void LanguageServers::runStep(const QString &program, const QStringList &args, const QString &cwd, std::function<void(bool, QString)> done)
+{
+	auto *proc = new QProcess(this);
+	proc->setProcessEnvironment(Env::environment());
+	proc->setWorkingDirectory(cwd);
+	proc->setProcessChannelMode(QProcess::MergedChannels);
+	emit logMessage(QStringLiteral("> %1 %2").arg(program, args.join(QLatin1Char(' '))));
+	connect(proc, &QProcess::readyRead, this, [this, proc] {
+		const QString out = QString::fromLocal8Bit(proc->readAll()).trimmed();
+		if (!out.isEmpty()) {
+			emit logMessage(out);
+		}
+	});
+	connect(proc, &QProcess::finished, this, [proc, done](int code, QProcess::ExitStatus status) {
+		proc->deleteLater();
+		done(code == 0 && status == QProcess::NormalExit, QStringLiteral("exit code %1").arg(code));
+	});
+	connect(proc, &QProcess::errorOccurred, this, [proc, done](QProcess::ProcessError error) {
+		if (error == QProcess::FailedToStart) {
+			proc->deleteLater();
+			done(false, proc->errorString());
+		}
+	});
+	proc->start(program, args);
+}
+
+void LanguageServers::extract(const QString &archive, const QString &destination, std::function<void(bool, QString)> done)
+{
+	QDir().mkpath(destination);
+	// bsdtar ships with Windows 10+ and macOS and handles .zip as well as .tar.gz.
+	const QString tar = Env::isWindows() ? QStringLiteral("C:/Windows/System32/tar.exe") : QStringLiteral("tar");
+	runStep(tar, { QStringLiteral("-xf"), archive, QStringLiteral("-C"), destination }, destination, [archive, done](bool ok, QString err) {
+		QFile::remove(archive);
+		done(ok, err);
+	});
+}
+
+void LanguageServers::installFinished(const QString &serverId, bool ok, const QString &error)
+{
+	m_installing.remove(serverId);
+	if (!ok) {
+		m_failed.insert(serverId);
+		setStatus(serverId, tr("install failed: %1").arg(error));
+		emit notify(tr("Could not install %1: %2").arg(serverId, error));
+		return;
+	}
+	m_failed.remove(serverId);
+	emit notify(tr("%1 language server installed").arg(serverId));
+	startServer(serverId);
+}
+
+void LanguageServers::install(const QString &serverId)
+{
+	if (m_installing.contains(serverId)) {
+		return;
+	}
+	const QString dir = installRoot() + QLatin1Char('/') + serverId;
+	QDir().mkpath(dir);
+	m_installing.insert(serverId);
+	setStatus(serverId, tr("installing…"));
+	emit notify(tr("Installing %1 language server…").arg(serverId));
+	auto finish = [this, serverId](bool ok, QString err) { installFinished(serverId, ok, err); };
+
+	if (serverId == QLatin1String("clangd")) {
+		fetchJson(QUrl(QStringLiteral("https://api.github.com/repos/clangd/clangd/releases/latest")), [this, dir, finish](QJsonDocument doc) {
+			QString url;
+			for (const QJsonValue &v : doc.object().value("assets").toArray()) {
+				const QString name = v.toObject().value("name").toString();
+				if (name.startsWith(QStringLiteral("clangd-") + platformTag()) && name.endsWith(QLatin1String(".zip"))) {
+					url = v.toObject().value("browser_download_url").toString();
+					break;
+				}
+			}
+			if (url.isEmpty()) {
+				finish(false, tr("no clangd release found for this platform"));
+				return;
+			}
+			const QString archive = dir + QStringLiteral("/clangd.zip");
+			download(QUrl(url), archive, [this, archive, dir, finish](bool ok, QString err) {
+				if (!ok) {
+					finish(false, err);
+					return;
+				}
+				extract(archive, dir, finish);
+			});
+		});
+		return;
+	}
+
+	if (serverId == QLatin1String("python")) {
+		const QString python = Env::findFirstTool({ QStringLiteral("python3"), QStringLiteral("python"), QStringLiteral("py") });
+		if (python.isEmpty()) {
+			finish(false, tr("Python was not found on PATH"));
+			return;
+		}
+		const QString venv = dir + QStringLiteral("/venv");
+		runStep(python, { QStringLiteral("-m"), QStringLiteral("venv"), venv }, dir, [this, venv, dir, finish](bool ok, QString err) {
+			if (!ok) {
+				finish(false, err);
+				return;
+			}
+			const QString venvPython = venv + (Env::isWindows() ? QStringLiteral("/Scripts/python.exe") : QStringLiteral("/bin/python"));
+			runStep(venvPython, { QStringLiteral("-m"), QStringLiteral("pip"), QStringLiteral("install"), QStringLiteral("--upgrade"), QStringLiteral("basedpyright") }, dir, finish);
+		});
+		return;
+	}
+
+	if (serverId == QLatin1String("csharp")) {
+		const QString dotnet = Env::findTool(QStringLiteral("dotnet"));
+		if (dotnet.isEmpty()) {
+			finish(false, tr("the .NET SDK (dotnet) was not found on PATH"));
+			return;
+		}
+		runStep(dotnet, { QStringLiteral("tool"), QStringLiteral("install"), QStringLiteral("csharp-ls"), QStringLiteral("--tool-path"), dir }, dir,
+			[this, dotnet, dir, finish](bool ok, QString err) {
+				if (ok) {
+					finish(true, {});
+					return;
+				}
+				runStep(dotnet, { QStringLiteral("tool"), QStringLiteral("update"), QStringLiteral("csharp-ls"), QStringLiteral("--tool-path"), dir }, dir, finish);
+			});
+		return;
+	}
+
+	if (serverId == QLatin1String("java") || serverId == QLatin1String("kotlin")) {
+		if (Env::findTool(QStringLiteral("java")).isEmpty()) {
+			finish(false, tr("Java was not found on PATH (install a JDK and set JAVA_HOME)"));
+			return;
+		}
+		const bool isJava = serverId == QLatin1String("java");
+		const QUrl url = isJava
+			? QUrl(QStringLiteral("https://download.eclipse.org/jdtls/snapshots/jdt-language-server-latest.tar.gz"))
+			: QUrl(QStringLiteral("https://github.com/fwcd/kotlin-language-server/releases/latest/download/server.zip"));
+		const QString archive = dir + (isJava ? QStringLiteral("/jdtls.tar.gz") : QStringLiteral("/server.zip"));
+		download(url, archive, [this, archive, dir, finish](bool ok, QString err) {
+			if (!ok) {
+				finish(false, err);
+				return;
+			}
+			extract(archive, dir, finish);
+		});
+		return;
+	}
+
+	finish(false, tr("unknown server"));
+}

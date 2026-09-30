@@ -1,0 +1,73 @@
+name: macOS build
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  QT_VERSION: '6.8.3'
+
+jobs:
+  macos:
+    name: macOS universal (arm64 + x86_64)
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: mac
+          target: desktop
+          arch: clang_64
+          cache: true
+
+      - name: Install Ninja
+        run: brew install ninja
+
+      - name: Cache FetchContent downloads
+        uses: actions/cache@v4
+        with:
+          path: build/macos-universal/_deps
+          key: deps-macos-${{ hashFiles('CMakeLists.txt') }}
+
+      - name: Configure (CMake + Ninja)
+        run: cmake --preset macos-universal -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR"
+
+      - name: Build
+        run: cmake --build --preset macos-universal
+
+      - name: Bundle Qt frameworks
+        run: |
+          APP=build/macos-universal/RYTE.app
+          macdeployqt "$APP" -always-overwrite
+          # Ad-hoc signature so the universal binary launches on Apple silicon.
+          codesign --force --deep --sign - "$APP"
+          lipo -info "$APP/Contents/MacOS/RYTE"
+
+      - name: Create DMG
+        run: |
+          mkdir -p dist/staging
+          cp -R build/macos-universal/RYTE.app dist/staging/
+          ln -s /Applications dist/staging/Applications
+          hdiutil create -volname RYTE -srcfolder dist/staging -ov -format UDZO dist/RYTE-macOS-universal.dmg
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RYTE-macOS-universal
+          path: dist/RYTE-macOS-universal.dmg
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/RYTE-macOS-universal.dmg

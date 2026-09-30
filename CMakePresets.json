@@ -1,0 +1,41 @@
+{
+	"version": 3,
+	"cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+	"configurePresets": [
+		{
+			"name": "base",
+			"hidden": true,
+			"generator": "Ninja",
+			"binaryDir": "${sourceDir}/build/${presetName}",
+			"cacheVariables": {
+				"CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+			}
+		},
+		{
+			"name": "debug",
+			"displayName": "Debug (Ninja)",
+			"inherits": "base",
+			"cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+		},
+		{
+			"name": "release",
+			"displayName": "Release (Ninja)",
+			"inherits": "base",
+			"cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+		},
+		{
+			"name": "macos-universal",
+			"displayName": "macOS universal (arm64 + x86_64)",
+			"inherits": "release",
+			"cacheVariables": {
+				"CMAKE_OSX_ARCHITECTURES": "arm64;x86_64",
+				"CMAKE_OSX_DEPLOYMENT_TARGET": "12.0"
+			}
+		}
+	],
+	"buildPresets": [
+		{ "name": "debug", "configurePreset": "debug" },
+		{ "name": "release", "configurePreset": "release" },
+		{ "name": "macos-universal", "configurePreset": "macos-universal" }
+	]
+}

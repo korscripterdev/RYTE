@@ -1,0 +1,18 @@
+# Build output
+/build/
+/dist/
+/out/
+CMakeUserPresets.json
+compile_commands.json
+
+# IDE / OS
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.user
+
+# Python helpers
+__pycache__/
+aqtinstall.log

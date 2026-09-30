@@ -1,0 +1,28 @@
+{
+	"$schema": "ryte-theme/1",
+	"id": "ryte-midnight",
+	"name": "RYTE Midnight",
+	"author": "korscripterdev",
+	"dark": true,
+	"colors": {
+		"background": "#05070d",
+		"surface": "#0b0f1a",
+		"surfaceAlt": "#111726",
+		"elevated": "#151c2e",
+		"border": "#1c2438",
+		"hover": "#18203a",
+		"accent": "#4fa3ff",
+		"selection": "#4fa3ff40",
+		"activityBar": "#05070d",
+		"statusBar": "#05070d",
+		"tabActive": "#131a2b",
+		"tabInactive": "#0b0f1a",
+		"editorBackground": "#070a12",
+		"editorLineHighlight": "#0d1322",
+		"editorCursor": "#7cc0ff",
+		"editorSelection": "#4fa3ff48",
+		"editorBracketMatch": "#4fa3ff40"
+	},
+	"shape": { "radiusSmall": 7, "radiusMedium": 11, "radiusLarge": 16, "borderWidth": 1, "panelGap": 6 },
+	"motion": { "enabled": true, "durationMs": 220, "easing": "OutQuart", "smoothCaret": true, "caretFade": true, "smoothScroll": true }
+}

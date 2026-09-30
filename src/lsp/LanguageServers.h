@@ -1,0 +1,72 @@
+#pragma once
+
+#include "lsp/LspClient.h"
+
+#include <QHash>
+#include <QNetworkAccessManager>
+#include <QObject>
+#include <QPointer>
+#include <QSet>
+
+struct ServerSpec {
+	QString id;
+	QString name;
+	QStringList languageIds;
+	QString requirement; // runtime the user must have, e.g. "Java 21+"
+};
+
+// Finds, installs (on first use) and runs language servers for the open workspace.
+class LanguageServers : public QObject
+{
+	Q_OBJECT
+
+public:
+	static LanguageServers &instance();
+
+	static QList<ServerSpec> specs();
+	static QString serverForLanguage(const QString &languageId);
+	static QString installRoot();
+
+	void setWorkspace(const QString &rootPath);
+	QString workspace() const { return m_root; }
+
+	// Returns a running client, or nullptr while it is starting/installing (clientReady fires later).
+	LspClient *clientFor(const QString &languageId);
+	QString statusFor(const QString &serverId) const;
+
+	void install(const QString &serverId);
+	void restart(const QString &serverId);
+	void stopAll();
+
+	bool autoInstall() const;
+	void setAutoInstall(bool enabled);
+
+	// Resolves the command line for a server; false if it is not available yet.
+	bool resolve(const QString &serverId, QString *program, QStringList *arguments) const;
+
+signals:
+	void clientReady(const QString &serverId, LspClient *client);
+	void diagnosticsChanged(const QString &path, const QList<LspDiagnostic> &diagnostics);
+	void statusChanged(const QString &serverId, const QString &status);
+	void logMessage(const QString &message);
+	void notify(const QString &message);
+
+private:
+	LanguageServers();
+	void startServer(const QString &serverId);
+	void setStatus(const QString &serverId, const QString &status);
+
+	// Install helpers
+	void download(const QUrl &url, const QString &destination, std::function<void(bool, QString)> done);
+	void fetchJson(const QUrl &url, std::function<void(QJsonDocument)> done);
+	void runStep(const QString &program, const QStringList &args, const QString &cwd, std::function<void(bool, QString)> done);
+	void extract(const QString &archive, const QString &destination, std::function<void(bool, QString)> done);
+	void installFinished(const QString &serverId, bool ok, const QString &error);
+
+	QString m_root;
+	QNetworkAccessManager m_network;
+	QHash<QString, QPointer<LspClient>> m_clients;
+	QHash<QString, QString> m_status;
+	QSet<QString> m_installing;
+	QSet<QString> m_failed;
+};

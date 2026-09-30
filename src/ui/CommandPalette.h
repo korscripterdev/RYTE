@@ -1,0 +1,42 @@
+#pragma once
+
+#include <QFrame>
+#include <functional>
+
+class QLineEdit;
+class QListWidget;
+
+struct PaletteItem {
+	QString label;
+	QString detail;
+	QString icon;
+	std::function<void()> run;
+};
+
+class CommandPalette : public QFrame
+{
+	Q_OBJECT
+
+public:
+	explicit CommandPalette(QWidget *parent);
+
+	void open(const QList<PaletteItem> &items, const QString &placeholder, const QString &initialText = QString());
+	// Called for text that starts with ':' (go to line) etc. Return true if handled.
+	void setTextHandler(std::function<bool(const QString &)> handler) { m_textHandler = std::move(handler); }
+	void dismiss();
+
+	static int fuzzyScore(const QString &pattern, const QString &text);
+
+protected:
+	bool eventFilter(QObject *watched, QEvent *event) override;
+
+private:
+	void filter(const QString &text);
+	void accept();
+	void reposition();
+
+	QLineEdit *m_input;
+	QListWidget *m_list;
+	QList<PaletteItem> m_items;
+	std::function<bool(const QString &)> m_textHandler;
+};

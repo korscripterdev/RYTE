@@ -1,4 +1,5 @@
 #include "core/Env.h"
+#include "core/I18n.h"
 #include "theme/ThemeManager.h"
 #include "ui/MainWindow.h"
 
@@ -55,15 +56,16 @@ int main(int argc, char *argv[])
 	QApplication::setApplicationVersion(QStringLiteral(RYTE_VERSION));
 	QApplication::setWindowIcon(QIcon(QStringLiteral(":/icons/app-256.png")));
 	QApplication::setStyle(new RyteStyle);
+	I18n::install(app);
 
 	Env::initialize();
 	RYTE_THEME.loadInitialTheme();
 
 	QCommandLineParser parser;
-	parser.setApplicationDescription(QStringLiteral("RYTE code editor by korscripterdev"));
+	parser.setApplicationDescription(QCoreApplication::translate("main", "RYTE code editor by korscripterdev"));
 	parser.addHelpOption();
 	parser.addVersionOption();
-	parser.addPositionalArgument(QStringLiteral("paths"), QStringLiteral("Files or folders to open"), QStringLiteral("[paths...]"));
+	parser.addPositionalArgument(QStringLiteral("paths"), QCoreApplication::translate("main", "Files or folders to open"), QStringLiteral("[paths...]"));
 	parser.process(app);
 
 	MainWindow window;

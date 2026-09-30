@@ -30,7 +30,7 @@ LspClient::LspClient(const QString &serverId, const QString &program, const QStr
 	connect(&m_process, &QProcess::finished, this, [this](int code, QProcess::ExitStatus) {
 		m_initialized = false;
 		if (!m_shuttingDown) {
-			emit stopped(QStringLiteral("%1 exited with code %2").arg(m_serverId).arg(code));
+			emit stopped(tr("%1 exited with code %2").arg(m_serverId).arg(code));
 		}
 	});
 }
@@ -99,8 +99,12 @@ void LspClient::start()
 		{ "workspaceFolders", QJsonArray { QJsonObject { { "uri", toUri(m_rootPath) }, { "name", QFileInfo(m_rootPath).fileName() } } } },
 		{ "capabilities", capabilities },
 	};
+	QJsonObject initParams = params;
+	if (!m_initializationOptions.isEmpty()) {
+		initParams["initializationOptions"] = m_initializationOptions;
+	}
 
-	sendRequest(QStringLiteral("initialize"), params, [this](const QJsonValue &) {
+	sendRequest(QStringLiteral("initialize"), initParams, [this](const QJsonValue &) {
 		m_initialized = true;
 		sendMessage(QJsonObject { { "jsonrpc", "2.0" }, { "method", "initialized" }, { "params", QJsonObject() } });
 		const QList<QJsonObject> queued = m_queue;
@@ -108,7 +112,7 @@ void LspClient::start()
 		for (const QJsonObject &msg : queued) {
 			sendMessage(msg);
 		}
-		emit logMessage(QStringLiteral("[%1] ready").arg(m_serverId));
+		emit logMessage(tr("[%1] ready").arg(m_serverId));
 		emit ready();
 	}, true);
 }
@@ -521,7 +525,7 @@ void LspClient::requestRename(const QString &path, int line, int character, cons
 	params["newName"] = newName;
 	sendRequest(QStringLiteral("textDocument/rename"), params, [callback](const QJsonValue &result) {
 		if (!result.isObject()) {
-			callback({}, QStringLiteral("The symbol can't be renamed here"));
+			callback({}, LspClient::tr("The symbol can't be renamed here"));
 			return;
 		}
 		callback(parseWorkspaceEdit(result.toObject()), QString());
@@ -577,4 +581,10 @@ void LspClient::executeCommand(const QJsonObject &command)
 	sendRequest(QStringLiteral("workspace/executeCommand"),
 		QJsonObject { { "command", command.value("command") }, { "arguments", command.value("arguments") } },
 		[](const QJsonValue &) {});
+}
+
+void LspClient::executeCommandWithResult(const QString &command, const QJsonArray &arguments, std::function<void(const QJsonValue &)> callback)
+{
+	sendRequest(QStringLiteral("workspace/executeCommand"), QJsonObject { { "command", command }, { "arguments", arguments } },
+		[callback](const QJsonValue &result) { callback(result); });
 }

@@ -2,6 +2,7 @@
 
 #include "editor/Minimap.h"
 #include "editor/Snippets.h"
+#include "debug/DebugManager.h"
 #include "editor/CodeHighlighter.h"
 #include "theme/ThemeManager.h"
 
@@ -43,11 +44,23 @@ private:
 	CodeEditor *m_editor;
 };
 
+// Per-line state that must follow the text as lines are inserted or removed.
 class FoldData : public QTextBlockUserData
 {
 public:
 	bool folded = false;
+	bool breakpoint = false;
 };
+
+FoldData *blockData(QTextBlock block, bool create)
+{
+	auto *data = dynamic_cast<FoldData *>(block.userData());
+	if (!data && create) {
+		data = new FoldData;
+		block.setUserData(data);
+	}
+	return data;
+}
 
 enum CompletionRoles {
 	InsertTextRole = Qt::UserRole + 1,
@@ -107,6 +120,13 @@ CodeEditor::CodeEditor(QWidget *parent)
 	m_highlighter = new CodeHighlighter(document(), *m_lang);
 
 	connect(this, &QPlainTextEdit::blockCountChanged, this, &CodeEditor::updateGutterWidth);
+	connect(this, &QPlainTextEdit::blockCountChanged, this, [this] {
+		if (m_breakpointCount > 0) {
+			const QList<int> lines = breakpointLines();
+			m_breakpointCount = int(lines.size());
+			emit breakpointsEdited(lines);
+		}
+	});
 	connect(this, &QPlainTextEdit::updateRequest, this, &CodeEditor::updateGutter);
 	connect(this, &QPlainTextEdit::cursorPositionChanged, this, &CodeEditor::onCursorMoved);
 	connect(this, &QPlainTextEdit::selectionChanged, this, &CodeEditor::onCursorMoved);
@@ -398,11 +418,31 @@ void CodeEditor::paintGutter(QPaintEvent *event)
 					p.drawRoundedRect(QRectF(2, top + 1, 3, height - 2), 1.5, 1.5);
 				}
 			}
-			// Diagnostics dot.
-			if (lineSeverity.contains(number)) {
+			// Breakpoint / execution arrow.
+			const auto *data = dynamic_cast<FoldData *>(block.userData());
+			if (data && data->breakpoint) {
+				p.setPen(Qt::NoPen);
+				p.setBrush(t.color("debugBreakpoint"));
+				p.drawEllipse(QPointF(10.5, top + lineHeight / 2.0), 4.6, 4.6);
+			} else if (lineSeverity.contains(number)) {
 				p.setPen(Qt::NoPen);
 				p.setBrush(severityColor(lineSeverity.value(number)));
 				p.drawEllipse(QPointF(11.5, top + lineHeight / 2.0), 3.0, 3.0);
+			}
+			if (number == m_executionLine) {
+				QPainterPath arrow;
+				const qreal cy = top + lineHeight / 2.0;
+				arrow.moveTo(4, cy - 5);
+				arrow.lineTo(12, cy - 5);
+				arrow.lineTo(17, cy);
+				arrow.lineTo(12, cy + 5);
+				arrow.lineTo(4, cy + 5);
+				arrow.closeSubpath();
+				QColor c = t.color("debugCurrentLine");
+				c.setAlpha(255);
+				p.setPen(Qt::NoPen);
+				p.setBrush(c);
+				p.drawPath(arrow);
 			}
 			// Folding chevron.
 			const bool folded = isFolded(block);
@@ -422,6 +462,15 @@ void CodeEditor::gutterClicked(const QPoint &pos)
 {
 	QTextCursor c = cursorForPosition(QPoint(0, pos.y()));
 	const QTextBlock block = c.block();
+	if (pos.x() < kLeftZone) {
+		FoldData *data = blockData(block, true);
+		data->breakpoint = !data->breakpoint;
+		m_gutter->update();
+		const QList<int> lines = breakpointLines();
+		m_breakpointCount = int(lines.size());
+		emit breakpointsEdited(lines);
+		return;
+	}
 	if (pos.x() >= m_gutter->width() - kFoldZone) {
 		if (isFolded(block) || isFoldable(block)) {
 			toggleFold(block);
@@ -656,6 +705,14 @@ void CodeEditor::updateExtraSelections()
 				block = block.next();
 			}
 		}
+	}
+
+	if (m_executionLine >= 0 && m_executionLine < blockCount()) {
+		QTextEdit::ExtraSelection exec;
+		exec.format.setBackground(t.color("debugCurrentLine"));
+		exec.format.setProperty(QTextFormat::FullWidthSelection, true);
+		exec.cursor = QTextCursor(document()->findBlockByNumber(m_executionLine));
+		selections << exec;
 	}
 
 	selections << m_findSelections;
@@ -1928,6 +1985,27 @@ void CodeEditor::showHover()
 			return;
 		}
 	}
+	if (DebugManager::instance().state() == DebugManager::State::Stopped) {
+		const QString text = c.block().text();
+		int start = c.positionInBlock();
+		int end = start;
+		while (start > 0 && (isWordChar(text[start - 1]) || text[start - 1] == QLatin1Char('.'))) {
+			--start;
+		}
+		while (end < text.size() && isWordChar(text[end])) {
+			++end;
+		}
+		const QString expression = text.mid(start, end - start);
+		if (!expression.isEmpty() && (expression.at(0).isLetter() || expression.at(0) == QLatin1Char('_'))) {
+			QPointer<CodeEditor> self(this);
+			DebugManager::instance().evaluate(expression, QStringLiteral("hover"), [self, global, expression](QString result, int, bool ok) {
+				if (self && ok) {
+					QToolTip::showText(global, QStringLiteral("%1 = %2").arg(expression, result.left(2000)), self);
+				}
+			});
+			return;
+		}
+	}
 	if (m_lsp && m_lsp->isReady() && !m_filePath.isEmpty()) {
 		QPointer<CodeEditor> self(this);
 		const QPoint pos = m_hoverPos;
@@ -2109,4 +2187,53 @@ void CodeEditor::formatDocument()
 		self->goToLine(keepLine, keepCol);
 		emit self->statusMessage(tr("Document formatted"));
 	});
+}
+
+// ---------------------------------------------------------------------------
+// Debugging
+// ---------------------------------------------------------------------------
+
+QList<int> CodeEditor::breakpointLines() const
+{
+	QList<int> lines;
+	for (QTextBlock b = document()->begin(); b.isValid(); b = b.next()) {
+		const auto *data = dynamic_cast<FoldData *>(b.userData());
+		if (data && data->breakpoint) {
+			lines << b.blockNumber();
+		}
+	}
+	return lines;
+}
+
+void CodeEditor::setBreakpointLines(const QList<int> &lines)
+{
+	for (QTextBlock b = document()->begin(); b.isValid(); b = b.next()) {
+		const bool want = lines.contains(b.blockNumber());
+		FoldData *data = blockData(b, want);
+		if (data) {
+			data->breakpoint = want;
+		}
+	}
+	m_breakpointCount = int(lines.size());
+	m_gutter->update();
+}
+
+void CodeEditor::toggleBreakpointAtCursor()
+{
+	FoldData *data = blockData(textCursor().block(), true);
+	data->breakpoint = !data->breakpoint;
+	m_gutter->update();
+	const QList<int> lines = breakpointLines();
+	m_breakpointCount = int(lines.size());
+	emit breakpointsEdited(lines);
+}
+
+void CodeEditor::setExecutionLine(int line)
+{
+	m_executionLine = line;
+	updateExtraSelections();
+	m_gutter->update();
+	if (line >= 0) {
+		goToLine(line);
+	}
 }

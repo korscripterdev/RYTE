@@ -54,7 +54,16 @@ ICON_BODIES = {
 	"panel-bottom-on": f'<rect {STROKE} x="3" y="4.5" width="18" height="15" rx="3"/><path fill="currentColor" d="M3.9 14h16.2v2.5a2.1 2.1 0 0 1-2.1 2.1H6a2.1 2.1 0 0 1-2.1-2.1z"/>',
 	"split": f'<rect {STROKE} x="3" y="4.5" width="18" height="15" rx="3"/><path {STROKE} d="M12 4.5v15"/>',
 	"list-tree": f'<path {STROKE} d="M5 6h14M9 12h10M9 18h10M5 6v12M5 12h2M5 18h2"/>',
-	"logo": '<rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" opacity="0.18"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 17.5V6.5h4.2a3.1 3.1 0 0 1 0 6.2H8.5M12.3 12.7l3.4 4.8"/>',
+	"bug": f'<path {STROKE} d="M8 8.5a4 4 0 0 1 8 0V14a4 4 0 0 1-8 0z"/><path {STROKE} d="M12 10v8M8 12H4.5M19.5 12H16M8.5 16.5l-3 2M15.5 16.5l3 2M8.5 8l-3-2M15.5 8l3-2M9.5 5l-1-2M14.5 5l1-2"/>',
+	"continue": f'<path {STROKE} d="M6 5v14"/><path fill="currentColor" d="M10 5.9v12.2a.9.9 0 0 0 1.4.8l9-6.1a.9.9 0 0 0 0-1.5l-9-6.1a.9.9 0 0 0-1.4.7z"/>',
+	"pause": '<rect x="6.5" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/>',
+	"step-over": f'<path {STROKE} d="M4 13a8 8 0 0 1 15-3.8"/><path {STROKE} d="M19.5 4.5v5h-5"/><circle cx="12" cy="18" r="2.2" fill="currentColor"/>',
+	"step-into": f'<path {STROKE} d="M12 3v10M7.5 8.5 12 13l4.5-4.5"/><circle cx="12" cy="19" r="2.2" fill="currentColor"/>',
+	"step-out": f'<path {STROKE} d="M12 14V4M7.5 8.5 12 4l4.5 4.5"/><circle cx="12" cy="19" r="2.2" fill="currentColor"/>',
+	"restart": f'<path {STROKE} d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path {STROKE} d="M4.5 4.5V9H9"/>',
+	"stop": '<rect x="6" y="6" width="12" height="12" rx="2.2" fill="currentColor"/>',
+	"breakpoint": '<circle cx="12" cy="12" r="6" fill="currentColor"/>',
+	"logo":'<rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" opacity="0.18"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 17.5V6.5h4.2a3.1 3.1 0 0 1 0 6.2H8.5M12.3 12.7l3.4 4.8"/>',
 }
 
 

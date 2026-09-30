@@ -124,9 +124,35 @@ QString LanguageServers::statusFor(const QString &serverId) const
 	return m_status.value(serverId, QStringLiteral("idle"));
 }
 
-void LanguageServers::setStatus(const QString &serverId, const QString &status)
+QString LanguageServers::statusText(const QString &serverId) const
+{
+	const QString state = statusFor(serverId);
+	const QString detail = m_statusDetail.value(serverId);
+	if (state == QLatin1String("ready")) {
+		return tr("ready");
+	}
+	if (state == QLatin1String("starting")) {
+		return tr("starting");
+	}
+	if (state == QLatin1String("installing")) {
+		return tr("installing…");
+	}
+	if (state == QLatin1String("not-installed")) {
+		return tr("not installed");
+	}
+	if (state == QLatin1String("stopped")) {
+		return tr("stopped: %1").arg(detail);
+	}
+	if (state == QLatin1String("install-failed")) {
+		return tr("install failed: %1").arg(detail);
+	}
+	return tr("idle");
+}
+
+void LanguageServers::setStatus(const QString &serverId, const QString &status, const QString &detail)
 {
 	m_status[serverId] = status;
+	m_statusDetail[serverId] = detail;
 	emit statusChanged(serverId, status);
 }
 
@@ -270,7 +296,7 @@ LspClient *LanguageServers::clientFor(const QString &languageId)
 	} else if (autoInstall()) {
 		install(serverId);
 	} else {
-		setStatus(serverId, tr("not installed"));
+		setStatus(serverId, QStringLiteral("not-installed"));
 	}
 	return nullptr;
 }
@@ -280,23 +306,34 @@ void LanguageServers::startServer(const QString &serverId)
 	QString program;
 	QStringList args;
 	if (!resolve(serverId, &program, &args)) {
-		setStatus(serverId, tr("not installed"));
+		setStatus(serverId, QStringLiteral("not-installed"));
 		return;
 	}
 	auto *client = new LspClient(serverId, program, args, m_root, this);
+	if (serverId == QLatin1String("java")) {
+		// Load the java-debug plug-in (downloaded on first debug) into JDT LS.
+		const QString debugDir = installRoot() + QStringLiteral("/java-debug");
+		QJsonArray bundles;
+		for (const QString &jar : QDir(debugDir).entryList({ QStringLiteral("com.microsoft.java.debug.plugin-*.jar") }, QDir::Files)) {
+			bundles.append(QDir::toNativeSeparators(debugDir + QLatin1Char('/') + jar));
+		}
+		if (!bundles.isEmpty()) {
+			client->setInitializationOptions(QJsonObject { { "bundles", bundles } });
+		}
+	}
 	m_clients.insert(serverId, client);
-	setStatus(serverId, tr("starting"));
-	emit logMessage(QStringLiteral("Starting %1: %2 %3").arg(serverId, program, args.join(QLatin1Char(' '))));
+	setStatus(serverId, QStringLiteral("starting"));
+	emit logMessage(tr("Starting %1: %2 %3").arg(serverId, program, args.join(QLatin1Char(' '))));
 
 	connect(client, &LspClient::ready, this, [this, serverId, client] {
-		setStatus(serverId, tr("ready"));
+		setStatus(serverId, QStringLiteral("ready"));
 		emit clientReady(serverId, client);
 	});
 	connect(client, &LspClient::diagnosticsPublished, this, &LanguageServers::diagnosticsChanged);
 	connect(client, &LspClient::logMessage, this, &LanguageServers::logMessage);
 	connect(client, &LspClient::stopped, this, [this, serverId, client](const QString &reason) {
-		setStatus(serverId, tr("stopped: %1").arg(reason));
-		emit logMessage(QStringLiteral("[%1] stopped: %2").arg(serverId, reason));
+		setStatus(serverId, QStringLiteral("stopped"), reason);
+		emit logMessage(tr("[%1] stopped: %2").arg(serverId, reason));
 		m_failed.insert(serverId);
 		if (m_clients.value(serverId) == client) {
 			m_clients.remove(serverId);
@@ -345,11 +382,11 @@ void LanguageServers::download(const QUrl &url, const QString &destination, std:
 		return;
 	}
 	QNetworkReply *reply = m_network.get(request);
-	emit logMessage(QStringLiteral("Downloading %1").arg(url.toString()));
+	emit logMessage(tr("Downloading %1").arg(url.toString()));
 	connect(reply, &QNetworkReply::readyRead, this, [reply, file] { file->write(reply->readAll()); });
 	connect(reply, &QNetworkReply::downloadProgress, this, [this, url](qint64 received, qint64 total) {
 		if (total > 0 && received == total) {
-			emit logMessage(QStringLiteral("Downloaded %1 MB").arg(total / 1048576.0, 0, 'f', 1));
+			emit logMessage(tr("Downloaded %1 MB").arg(total / 1048576.0, 0, 'f', 1));
 		}
 	});
 	connect(reply, &QNetworkReply::finished, this, [reply, file, done] {
@@ -404,7 +441,7 @@ void LanguageServers::installFinished(const QString &serverId, bool ok, const QS
 	m_installing.remove(serverId);
 	if (!ok) {
 		m_failed.insert(serverId);
-		setStatus(serverId, tr("install failed: %1").arg(error));
+		setStatus(serverId, QStringLiteral("install-failed"), error);
 		emit notify(tr("Could not install %1: %2").arg(serverId, error));
 		return;
 	}
@@ -421,7 +458,7 @@ void LanguageServers::install(const QString &serverId)
 	const QString dir = installRoot() + QLatin1Char('/') + serverId;
 	QDir().mkpath(dir);
 	m_installing.insert(serverId);
-	setStatus(serverId, tr("installing…"));
+	setStatus(serverId, QStringLiteral("installing"));
 	emit notify(tr("Installing %1 language server…").arg(serverId));
 	auto finish = [this, serverId](bool ok, QString err) { installFinished(serverId, ok, err); };
 

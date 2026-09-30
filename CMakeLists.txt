@@ -14,7 +14,7 @@ set(CMAKE_AUTORCC ON)
 
 option(RYTE_WOFF2 "Fetch brotli + woff2 to support .woff2 fonts in the font viewer" ON)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Widgets Network Svg Concurrent)
+find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui Widgets Network Svg Concurrent LinguistTools)
 
 qt_standard_project_setup()
 
@@ -155,6 +155,35 @@ set_target_properties(ryte PROPERTIES
 	MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
 	MACOSX_BUNDLE_ICON_FILE "ryte.icns"
 	MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/resources/app/Info.plist.in)
+
+# ---------------------------------------------------------------------------
+# UI translations: translations/ryte_<lang>.ts -> :/i18n/ryte_<lang>.qm
+# Add a language by adding a .ts file; the app discovers it at runtime.
+# ---------------------------------------------------------------------------
+file(GLOB RYTE_TS_FILES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/translations/ryte_*.ts)
+list(FILTER RYTE_TS_FILES EXCLUDE REGEX "ryte_en[.]ts$")
+qt_add_translations(TARGETS ryte
+	TS_FILES ${RYTE_TS_FILES}
+	PLURALS_TS_FILE ${CMAKE_CURRENT_SOURCE_DIR}/translations/ryte_en.ts
+	RESOURCE_PREFIX /i18n
+	LUPDATE_OPTIONS -no-obsolete -locations none)
+
+# Qt's own strings (standard dialogs and buttons) for every shipped language.
+get_filename_component(RYTE_QT_PREFIX "${Qt6_DIR}/../../.." ABSOLUTE)
+set(RYTE_QT_QM_FILES)
+foreach(ts ${RYTE_TS_FILES})
+	get_filename_component(ts_name ${ts} NAME_WE)
+	string(REPLACE "ryte_" "" lang ${ts_name})
+	if(EXISTS "${RYTE_QT_PREFIX}/translations/qtbase_${lang}.qm")
+		list(APPEND RYTE_QT_QM_FILES "${RYTE_QT_PREFIX}/translations/qtbase_${lang}.qm")
+	endif()
+endforeach()
+if(RYTE_QT_QM_FILES)
+	qt_add_resources(ryte "qt_translations"
+		PREFIX "/i18n"
+		BASE "${RYTE_QT_PREFIX}/translations"
+		FILES ${RYTE_QT_QM_FILES})
+endif()
 
 install(TARGETS ryte
 	BUNDLE DESTINATION .

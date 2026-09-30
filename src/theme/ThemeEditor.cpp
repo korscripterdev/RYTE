@@ -5,6 +5,7 @@
 #include "ui/Animations.h"
 
 #include <QCheckBox>
+#include <QCoreApplication>
 #include <QColorDialog>
 #include <QComboBox>
 #include <QDoubleSpinBox>
@@ -362,7 +363,7 @@ void ThemeEditor::rebuildForm()
 		groups[k.group] << k;
 	}
 	for (const QString &group : order) {
-		auto *card = section(layout, tr("%1 colors").arg(group), group == QLatin1String("Workbench")
+		auto *card = section(layout, tr("%1 colors").arg(QCoreApplication::translate("ThemeColors", group.toUtf8().constData())), group == QLatin1String("Workbench")
 				? tr("Tip: add an alpha channel (#RRGGBBAA) to make surfaces see-through.")
 				: QString());
 		auto *grid = new QGridLayout;
@@ -370,7 +371,7 @@ void ThemeEditor::rebuildForm()
 		grid->setVerticalSpacing(4);
 		const QList<ThemeColorKey> keys = groups.value(group);
 		for (int i = 0; i < keys.size(); ++i) {
-			grid->addWidget(colorRow(keys.at(i).key, keys.at(i).label), i / 2, i % 2);
+			grid->addWidget(colorRow(keys.at(i).key, QCoreApplication::translate("ThemeColors", keys.at(i).label.toUtf8().constData())), i / 2, i % 2);
 		}
 		static_cast<QVBoxLayout *>(card->layout())->addLayout(grid);
 	}

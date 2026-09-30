@@ -1,5 +1,6 @@
 #include "fontview/FontDecoder.h"
 
+#include <QCoreApplication>
 #include <QHash>
 #include <QtEndian>
 
@@ -55,7 +56,7 @@ bool decodeWoff1(const QByteArray &raw, QByteArray *out, QString *error)
 	const quint32 flavor = u32(raw, 4);
 	const quint16 numTables = u16(raw, 12);
 	if (numTables == 0 || raw.size() < 44 + numTables * 20) {
-		*error = QStringLiteral("Corrupt WOFF header");
+		*error = QCoreApplication::translate("FontDecoder", "Corrupt WOFF header");
 		return false;
 	}
 
@@ -85,7 +86,7 @@ bool decodeWoff1(const QByteArray &raw, QByteArray *out, QString *error)
 	QList<QByteArray> tableData;
 	for (const Entry &e : entries) {
 		if (static_cast<qsizetype>(e.offset) + e.compLength > raw.size()) {
-			*error = QStringLiteral("Corrupt WOFF table");
+			*error = QCoreApplication::translate("FontDecoder", "Corrupt WOFF table");
 			return false;
 		}
 		QByteArray data = raw.mid(e.offset, e.compLength);
@@ -96,7 +97,7 @@ bool decodeWoff1(const QByteArray &raw, QByteArray *out, QString *error)
 			prefixed.append(data);
 			data = qUncompress(prefixed);
 			if (data.size() != static_cast<qsizetype>(e.origLength)) {
-				*error = QStringLiteral("Failed to inflate WOFF table %1").arg(tagString(e.tag));
+				*error = QCoreApplication::translate("FontDecoder", "Failed to inflate WOFF table %1").arg(tagString(e.tag));
 				return false;
 			}
 		}
@@ -122,7 +123,7 @@ void parseSfnt(FontFileInfo *info)
 	const QByteArray &d = info->sfnt;
 	qsizetype base = 0;
 	if (d.startsWith("ttcf")) {
-		info->format = QStringLiteral("Font Collection (%1 fonts)").arg(u32(d, 8));
+		info->format = QCoreApplication::translate("FontDecoder", "Font Collection (%1 fonts)").arg(u32(d, 8));
 		base = u32(d, 12);
 	}
 	const quint32 flavor = u32(d, base);
@@ -217,7 +218,7 @@ bool woff2Supported()
 bool decode(const QByteArray &raw, FontFileInfo *out)
 {
 	if (raw.size() < 12) {
-		out->error = QStringLiteral("File is too small to be a font");
+		out->error = QCoreApplication::translate("FontDecoder", "File is too small to be a font");
 		return false;
 	}
 	if (raw.startsWith("wOFF")) {
@@ -235,7 +236,7 @@ bool decode(const QByteArray &raw, FontFileInfo *out)
 		std::string buffer(std::min(finalSize, woff2::kDefaultMaxSize), '\0');
 		woff2::WOFF2StringOut output(&buffer);
 		if (!woff2::ConvertWOFF2ToTTF(data, raw.size(), &output)) {
-			out->error = QStringLiteral("Failed to decode WOFF2 data");
+			out->error = QCoreApplication::translate("FontDecoder", "Failed to decode WOFF2 data");
 			return false;
 		}
 		buffer.resize(output.Size());
@@ -244,13 +245,13 @@ bool decode(const QByteArray &raw, FontFileInfo *out)
 		out->format = QStringLiteral("WOFF2 (%1)").arg(out->format);
 		return true;
 #else
-		out->error = QStringLiteral("This build of RYTE was compiled without WOFF2 support");
+		out->error = QCoreApplication::translate("FontDecoder", "This build of RYTE was compiled without WOFF2 support");
 		return false;
 #endif
 	}
 	const quint32 magic = u32(raw, 0);
 	if (magic != 0x00010000 && magic != 0x4F54544F && magic != 0x74727565 && !raw.startsWith("ttcf")) {
-		out->error = QStringLiteral("Unrecognized font format");
+		out->error = QCoreApplication::translate("FontDecoder", "Unrecognized font format");
 		return false;
 	}
 	out->sfnt = raw;

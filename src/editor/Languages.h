@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QJsonObject>
 #include <QRegularExpression>
 #include <QSet>
 #include <QString>
@@ -46,6 +47,7 @@ struct LanguageDef {
 	bool indentationFolding = false;
 	QList<OutlineRule> outline;
 	QList<RunRule> run;
+	QJsonObject debug; // debug adapter configuration (languages.json)
 
 	QChar closingFor(QChar open) const;
 	bool autoCloses(QChar ch) const;

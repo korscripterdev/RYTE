@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QHash>
+#include <QJsonArray>
 #include <QJsonObject>
 #include <QJsonValue>
 #include <QObject>
@@ -106,6 +107,8 @@ public:
 	void requestCodeActions(const QString &path, int line, int character, int endLine, int endCharacter,
 		const QList<LspDiagnostic> &diagnostics, std::function<void(QList<LspCodeAction>)> callback);
 	void executeCommand(const QJsonObject &command);
+	void executeCommandWithResult(const QString &command, const QJsonArray &arguments, std::function<void(const QJsonValue &)> callback);
+	void setInitializationOptions(const QJsonObject &options) { m_initializationOptions = options; }
 
 	static QList<LspTextEdit> parseTextEdits(const QJsonValue &value);
 	static LspWorkspaceEdit parseWorkspaceEdit(const QJsonObject &edit);
@@ -137,4 +140,5 @@ private:
 	QHash<int, std::function<void(const QJsonValue &)>> m_pending;
 	QList<QJsonObject> m_queue; // messages sent before the server finished initializing
 	QHash<QString, int> m_versions;
+	QJsonObject m_initializationOptions;
 };

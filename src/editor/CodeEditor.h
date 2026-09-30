@@ -78,12 +78,19 @@ public:
 	void gutterClicked(const QPoint &pos);
 	void setMinimapVisible(bool visible);
 
+	// Debugging
+	void setBreakpointLines(const QList<int> &lines); // does not emit breakpointsEdited
+	QList<int> breakpointLines() const;
+	void toggleBreakpointAtCursor();
+	void setExecutionLine(int line); // -1 clears
+
 signals:
 	void definitionRequested(const QString &path, int line, int column);
 	void referencesFound(const QString &symbol, const QList<LspLocation> &locations);
 	void workspaceEditReady(const LspWorkspaceEdit &edit);
 	void cursorInfoChanged(int line, int column, int selected, int cursors);
 	void statusMessage(const QString &message);
+	void breakpointsEdited(const QList<int> &lines);
 
 protected:
 	void resizeEvent(QResizeEvent *event) override;
@@ -162,4 +169,6 @@ private:
 	bool m_indentGuides = true;
 	bool m_minimapEnabled = true;
 	bool m_wordHighlight = true;
+	int m_executionLine = -1;
+	int m_breakpointCount = 0;
 };

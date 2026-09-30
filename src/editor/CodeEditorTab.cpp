@@ -1,6 +1,7 @@
 #include "editor/CodeEditorTab.h"
 
 #include "editor/CodeEditor.h"
+#include "debug/DebugManager.h"
 #include "editor/FindBar.h"
 #include "git/GitService.h"
 #include "lsp/LanguageServers.h"
@@ -76,6 +77,7 @@ CodeEditorTab::CodeEditorTab(const QString &filePath, QWidget *parent)
 	attachLanguageServer();
 	refreshGitGutter();
 	connect(&GitService::instance(), &GitService::statusChanged, this, [this] { m_gitTimer.start(); });
+	wireBreakpoints();
 }
 
 CodeEditorTab::CodeEditorTab(const QString &title, const QString &content, const QString &languageId, QWidget *parent)
@@ -117,6 +119,34 @@ CodeEditorTab::CodeEditorTab(CodeEditorTab *source, QWidget *parent)
 	refreshGitGutter();
 	connect(&GitService::instance(), &GitService::statusChanged, this, [this] { m_gitTimer.start(); });
 	updateBreadcrumbs();
+	wireBreakpoints();
+}
+
+void CodeEditorTab::wireBreakpoints()
+{
+	auto &debug = DebugManager::instance();
+	QList<int> lines;
+	for (const Breakpoint &bp : debug.breakpoints(m_path)) {
+		lines << bp.line;
+	}
+	m_editor->setBreakpointLines(lines);
+	connect(m_editor, &CodeEditor::breakpointsEdited, this, [this](const QList<int> &edited) {
+		if (!m_path.isEmpty()) {
+			DebugManager::instance().setBreakpointLines(m_path, edited);
+		}
+	});
+	connect(&debug, &DebugManager::breakpointsChanged, this, [this](const QString &path) {
+		if (!samePath(path, m_path)) {
+			return;
+		}
+		QList<int> current;
+		for (const Breakpoint &bp : DebugManager::instance().breakpoints(m_path)) {
+			current << bp.line;
+		}
+		if (current != m_editor->breakpointLines()) {
+			m_editor->setBreakpointLines(current);
+		}
+	});
 }
 
 CodeEditorTab *CodeEditorTab::untitled(const QString &title, QWidget *parent)

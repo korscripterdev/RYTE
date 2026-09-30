@@ -162,6 +162,7 @@ struct Registry {
 			l.run << RunRule { o.value(QStringLiteral("requires")).toString(), o.value(QStringLiteral("platform")).toString(),
 				o.value(QStringLiteral("extension")).toString(), o.value(QStringLiteral("command")).toString() };
 		}
+		l.debug = cfg.value(QStringLiteral("debug")).toObject();
 		byDefinition.insert(def.name(), &l);
 		idToDefinition.insert(l.id, def.name());
 		return &l;

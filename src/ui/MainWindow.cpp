@@ -1,5 +1,9 @@
 #include "ui/MainWindow.h"
 
+#include "debug/DebugConsole.h"
+#include "debug/DebugManager.h"
+#include "debug/DebugPanel.h"
+#include "debug/DebugToolbar.h"
 #include "editor/CodeEditor.h"
 #include "editor/CodeEditorTab.h"
 #include "editor/ImageViewer.h"
@@ -41,6 +45,7 @@
 #include <QMessageBox>
 #include <QMimeData>
 #include <QPlainTextEdit>
+#include <QProcess>
 #include <QPushButton>
 #include <QScreen>
 #include <QSettings>
@@ -61,8 +66,8 @@
 
 namespace {
 
-enum SidePanels { ExplorerPanelIndex, SearchPanelIndex, GitPanelIndex, ProjectPanelIndex };
-enum BottomTabs { TerminalTab, OutputTab, ProblemsTab, ReferencesTab };
+enum SidePanels { ExplorerPanelIndex, SearchPanelIndex, GitPanelIndex, ProjectPanelIndex, DebugPanelIndex };
+enum BottomTabs { TerminalTab, OutputTab, ProblemsTab, ReferencesTab, DebugConsoleTab };
 
 QFrame *makeCard(const QString &name, QWidget *parent)
 {
@@ -214,6 +219,7 @@ void MainWindow::buildLayout()
 	m_activityBar->addItem(QStringLiteral("search"), tr("Search (Ctrl+Shift+F)"));
 	m_activityBar->addItem(QStringLiteral("git"), tr("Source Control (Ctrl+Shift+G)"));
 	m_activityBar->addItem(QStringLiteral("project"), tr("Project, Build & Run"));
+	m_activityBar->addItem(QStringLiteral("bug"), tr("Run and Debug (Ctrl+Shift+D)"));
 	m_activityBar->addBottomItem(QStringLiteral("palette"), tr("Theme Studio"), [this] { openThemeStudio(); });
 	m_activityBar->addBottomItem(QStringLiteral("settings"), tr("Settings"), [this] { openSettings(); });
 	m_row->addWidget(m_activityBar);
@@ -235,6 +241,8 @@ void MainWindow::buildLayout()
 	m_sideStack->addWidget(m_search);
 	m_sideStack->addWidget(m_git);
 	m_sideStack->addWidget(m_project);
+	m_debugPanel = new DebugPanel(m_sideStack);
+	m_sideStack->addWidget(m_debugPanel);
 	m_sideCard->setMinimumWidth(160);
 
 	// Editor + bottom panel.
@@ -268,6 +276,8 @@ void MainWindow::buildLayout()
 	m_bottomTabs->addTab(m_output, RYTE_THEME.icon(QStringLiteral("info")), tr("Output"));
 	m_bottomTabs->addTab(m_problems, RYTE_THEME.icon(QStringLiteral("warning")), tr("Problems"));
 	m_bottomTabs->addTab(m_references, RYTE_THEME.icon(QStringLiteral("search")), tr("References"));
+	m_debugConsole = new DebugConsole(m_bottomTabs);
+	m_bottomTabs->addTab(m_debugConsole, RYTE_THEME.icon(QStringLiteral("bug")), tr("Debug Console"));
 	auto *closePanel = new QToolButton(m_bottomTabs);
 	closePanel->setIcon(RYTE_THEME.icon(QStringLiteral("close")));
 	closePanel->setToolTip(tr("Hide panel (Ctrl+J)"));
@@ -289,6 +299,8 @@ void MainWindow::buildLayout()
 	});
 
 	setActiveGroup(createGroup());
+	m_debugToolbar = new DebugToolbar(m_backdrop);
+	wireDebugger();
 
 	connect(m_activityBar, &ActivityBar::currentChanged, this, &MainWindow::showSidePanel);
 	connect(m_activityBar, &ActivityBar::toggleRequested, this, [this] { setSidebarVisible(!m_sidebarVisible); });
@@ -701,7 +713,13 @@ void MainWindow::buildMenus()
 		}
 	});
 	addCommand(view, tr("Zen Mode"), QKeySequence(tr("Ctrl+K, Z")), [this] { toggleZenMode(); });
-	addCommand(view, tr("Toggle Full Screen"), QKeySequence(tr("F11")), [this] { isFullScreen() ? showNormal() : showFullScreen(); });
+	addCommand(view, tr("Toggle Full Screen"), QKeySequence(tr("F11")), [this] {
+		if (DebugManager::instance().state() == DebugManager::State::Stopped) {
+			DebugManager::instance().stepInto();
+			return;
+		}
+		isFullScreen() ? showNormal() : showFullScreen();
+	});
 	addCommand(view, tr("Zoom In (Editor Font)"), QKeySequence(tr("Ctrl+=")), [] {
 		Theme t = RYTE_THEME.theme();
 		t.editorFontSize = qMin(48, t.editorFontSize + 1);
@@ -759,12 +777,29 @@ void MainWindow::buildMenus()
 	});
 
 	QMenu *run = bar->addMenu(tr("&Run"));
-	addCommand(run, tr("Run Project"), QKeySequence(tr("F5")), [this] { runProject(int(ProjectTools::Action::Run)); }, QStringLiteral("play"));
-	addCommand(run, tr("Run Current File"), QKeySequence(tr("Ctrl+F5")), [this] { runCurrentFile(); }, QStringLiteral("play"));
+	addCommand(run, tr("Start Debugging / Continue"), QKeySequence(tr("F5")), [this] { startDebugging(); }, QStringLiteral("bug"));
+	addCommand(run, tr("Run Without Debugging"), QKeySequence(tr("Ctrl+F5")), [this] { runProject(int(ProjectTools::Action::Run)); }, QStringLiteral("play"));
+	addCommand(run, tr("Run Current File"), QKeySequence(), [this] { runCurrentFile(); }, QStringLiteral("play"));
+	addCommand(run, tr("Pause"), QKeySequence(tr("F6")), [] { DebugManager::instance().pause(); }, QStringLiteral("pause"));
+	addCommand(run, tr("Step Over"), QKeySequence(tr("F10")), [] { DebugManager::instance().stepOver(); }, QStringLiteral("step-over"));
+	addCommand(run, hint(tr("Step Into"), "F11"), QKeySequence(), [] { DebugManager::instance().stepInto(); }, QStringLiteral("step-into"));
+	addCommand(run, tr("Step Out"), QKeySequence(tr("Shift+F11")), [] { DebugManager::instance().stepOut(); }, QStringLiteral("step-out"));
+	addCommand(run, tr("Restart Debugging"), QKeySequence(tr("Ctrl+Shift+F5")), [] { DebugManager::instance().restart(); }, QStringLiteral("restart"));
+	addCommand(run, tr("Toggle Breakpoint"), QKeySequence(tr("F9")), withEditor([](CodeEditor *e) { e->toggleBreakpointAtCursor(); }), QStringLiteral("breakpoint"));
+	addCommand(run, tr("Remove All Breakpoints"), QKeySequence(), [] { DebugManager::instance().removeAllBreakpoints(); });
+	addCommand(run, tr("Run and Debug View"), QKeySequence(tr("Ctrl+Shift+D")), [this] { showSidePanel(DebugPanelIndex); }, QStringLiteral("bug"));
+	addCommand(run, tr("Debug Console"), QKeySequence(tr("Ctrl+Shift+Y")), [this] { showBottomTab(DebugConsoleTab); }, QStringLiteral("bug"));
+	run->addSeparator();
 	addCommand(run, tr("Build Project"), QKeySequence(tr("Ctrl+Shift+B")), [this] { runProject(int(ProjectTools::Action::Build)); }, QStringLiteral("build"));
 	addCommand(run, tr("Run Tests"), QKeySequence(), [this] { runProject(int(ProjectTools::Action::Test)); }, QStringLiteral("check"));
 	addCommand(run, tr("Clean"), QKeySequence(), [this] { runProject(int(ProjectTools::Action::Clean)); }, QStringLiteral("trash"));
-	addCommand(run, tr("Stop"), QKeySequence(tr("Shift+F5")), [this] { m_terminal->stop(); }, QStringLiteral("close"));
+	addCommand(run, tr("Stop"), QKeySequence(tr("Shift+F5")), [this] {
+		if (DebugManager::instance().isActive()) {
+			DebugManager::instance().stop();
+		} else {
+			m_terminal->stop();
+		}
+	}, QStringLiteral("stop"));
 	run->addSeparator();
 	addCommand(run, tr("Restart Language Server"), QKeySequence(), [this] {
 		if (auto *tab = currentCodeTab()) {
@@ -846,8 +881,12 @@ void MainWindow::buildStatusBar()
 	m_themeStatus->setIconSize(QSize(14, 14));
 	auto *encoding = new QLabel(QStringLiteral("UTF-8"), m_statusBar);
 
+	m_debugStatus = new QLabel(m_statusBar);
+	m_debugStatus->setStyleSheet(QStringLiteral("color: %1;").arg(RYTE_THEME.theme().color("warning").name()));
+	m_debugStatus->hide();
 	layout->addWidget(m_branchStatus);
 	layout->addWidget(m_problemStatus);
+	layout->addWidget(m_debugStatus);
 	layout->addStretch();
 	layout->addWidget(m_cursorStatus);
 	layout->addWidget(m_indentStatus);
@@ -1222,6 +1261,14 @@ void MainWindow::onCurrentTabChanged()
 		}
 	}
 	m_outline->setSource(code);
+	if (m_debugPanel) {
+		const QString file = code ? code->filePath() : QString();
+		const bool debuggable = !file.isEmpty() && DebugManager::instance().canDebug(file);
+		m_debugPanel->setTarget(file.isEmpty() ? tr("Open a source file to debug it.")
+			: debuggable ? tr("Debug target: %1").arg(QFileInfo(file).fileName())
+						 : tr("Debugging isn't available for %1 files yet.").arg(code->editor()->language().name),
+			debuggable);
+	}
 	updateStatus();
 }
 
@@ -1370,6 +1417,12 @@ void MainWindow::openSettings()
 		}
 	}
 	auto *page = new SettingsPage(m_activeGroup);
+	connect(page, &SettingsPage::restartRequested, this, [this] {
+		const QString program = QCoreApplication::applicationFilePath();
+		if (close()) {
+			QProcess::startDetached(program, {});
+		}
+	});
 	connect(page, &SettingsPage::settingsChanged, this, [this] {
 		for (EditorTab *tab : allTabs()) {
 			if (auto *code = qobject_cast<CodeEditorTab *>(tab)) {
@@ -1771,6 +1824,66 @@ void MainWindow::runCurrentFile()
 	runInTerminal(command, cwd);
 }
 
+void MainWindow::startDebugging()
+{
+	auto &debug = DebugManager::instance();
+	if (debug.isActive()) {
+		debug.continueExecution();
+		return;
+	}
+	auto *tab = currentCodeTab();
+	if (!tab || tab->filePath().isEmpty()) {
+		showSidePanel(DebugPanelIndex);
+		notify(tr("Open a source file to debug it"), Toast::Warning);
+		return;
+	}
+	if (!debug.canDebug(tab->filePath())) {
+		notify(tr("Debugging isn't available for %1 files yet").arg(tab->editor()->language().name), Toast::Warning);
+		return;
+	}
+	saveAll();
+	m_debugConsole->clear();
+	showSidePanel(DebugPanelIndex);
+	showBottomTab(DebugConsoleTab);
+	debug.start(tab->filePath(), m_root);
+}
+
+void MainWindow::wireDebugger()
+{
+	auto &debug = DebugManager::instance();
+	connect(m_debugPanel, &DebugPanel::startRequested, this, &MainWindow::startDebugging);
+	connect(m_debugPanel, &DebugPanel::openLocation, this, [this](const QString &path, int line) { openFile(path, line); });
+	connect(&debug, &DebugManager::notify, this, [this](const QString &message, bool error) { notify(message, error ? Toast::Error : Toast::Info); });
+	connect(&debug, &DebugManager::stopped, this, [this](const QString &path, int line, const QString &) {
+		for (EditorTab *t : allTabs()) {
+			if (auto *code = qobject_cast<CodeEditorTab *>(t)) {
+				code->editor()->setExecutionLine(-1);
+			}
+		}
+		if (auto *code = qobject_cast<CodeEditorTab *>(openFile(path))) {
+			code->editor()->setExecutionLine(line);
+		}
+		raise();
+		activateWindow();
+	});
+	connect(&debug, &DebugManager::executionCleared, this, [this] {
+		for (EditorTab *t : allTabs()) {
+			if (auto *code = qobject_cast<CodeEditorTab *>(t)) {
+				code->editor()->setExecutionLine(-1);
+			}
+		}
+	});
+	connect(&debug, &DebugManager::stateChanged, this, [this](DebugManager::State state) {
+		if (!m_debugStatus) {
+			return;
+		}
+		const auto &d = DebugManager::instance();
+		m_debugStatus->setVisible(state != DebugManager::State::Idle);
+		const QString what = state == DebugManager::State::Preparing ? tr("preparing") : state == DebugManager::State::Stopped ? tr("paused") : tr("running");
+		m_debugStatus->setText(tr("Debugging %1 (%2)").arg(d.sessionName(), what));
+	});
+}
+
 void MainWindow::runInTerminal(const QString &command, const QString &cwd)
 {
 	showBottomTab(TerminalTab);
@@ -1865,7 +1978,8 @@ void MainWindow::updateStatus()
 			m_lspStatus->clear();
 		} else {
 			const QString status = LanguageServers::instance().statusFor(serverId);
-			m_lspStatus->setText(QStringLiteral("{ } %1").arg(status == QLatin1String("ready") ? serverId : serverId + QStringLiteral(": ") + status));
+			m_lspStatus->setText(QStringLiteral("{ } %1").arg(status == QLatin1String("ready") ? serverId
+																								 : serverId + QStringLiteral(": ") + LanguageServers::instance().statusText(serverId)));
 		}
 		m_cursorStatus->show();
 		m_indentStatus->show();

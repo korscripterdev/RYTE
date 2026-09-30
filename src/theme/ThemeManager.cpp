@@ -215,6 +215,7 @@ QStringList ThemeManager::iconNames()
 		"image", "minus", "undo", "error", "warning", "info", "logo",
 		"eye", "layout", "sidebar-left", "sidebar-left-on", "sidebar-right", "sidebar-right-on",
 		"panel-bottom", "panel-bottom-on", "split", "list-tree",
+		"bug", "continue", "pause", "step-over", "step-into", "step-out", "restart", "stop", "breakpoint",
 	};
 }
 

@@ -31,7 +31,8 @@ public:
 
 	// Returns a running client, or nullptr while it is starting/installing (clientReady fires later).
 	LspClient *clientFor(const QString &languageId);
-	QString statusFor(const QString &serverId) const;
+	QString statusFor(const QString &serverId) const;  // state key: idle, installing, starting, ready, stopped, install-failed, not-installed
+	QString statusText(const QString &serverId) const; // translated, for display
 
 	void install(const QString &serverId);
 	void restart(const QString &serverId);
@@ -53,7 +54,7 @@ signals:
 private:
 	LanguageServers();
 	void startServer(const QString &serverId);
-	void setStatus(const QString &serverId, const QString &status);
+	void setStatus(const QString &serverId, const QString &status, const QString &detail = QString());
 
 	// Install helpers
 	void download(const QUrl &url, const QString &destination, std::function<void(bool, QString)> done);
@@ -66,6 +67,7 @@ private:
 	QNetworkAccessManager m_network;
 	QHash<QString, QPointer<LspClient>> m_clients;
 	QHash<QString, QString> m_status;
+	QHash<QString, QString> m_statusDetail;
 	QSet<QString> m_installing;
 	QSet<QString> m_failed;
 };

@@ -50,6 +50,7 @@ protected:
 
 private:
 	void setupEditor();
+	void wireBreakpoints();
 	void attachLanguageServer();
 	bool load();
 	void positionFindBar();

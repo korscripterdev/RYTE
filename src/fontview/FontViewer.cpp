@@ -66,13 +66,13 @@ QString charFor(uint cp)
 const QList<QPair<QString, QString>> &presets()
 {
 	static const QList<QPair<QString, QString>> list = {
-		{ QStringLiteral("Pangram"), QStringLiteral("The quick brown fox jumps over the lazy dog") },
+		{ QStringLiteral(QT_TRANSLATE_NOOP("FontViewer", "Pangram")), QStringLiteral("The quick brown fox jumps over the lazy dog") },
 		{ QStringLiteral("한국어"), QStringLiteral("다람쥐 헌 쳇바퀴에 타고파. 키스의 고유조건은 입술끼리 만나야 하고 특별한 기술은 필요치 않다.") },
 		{ QStringLiteral("日本語"), QStringLiteral("いろはにほへと ちりぬるを わかよたれそ つねならむ 色は匂へど") },
-		{ QStringLiteral("Alphabet"), QStringLiteral("ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz") },
-		{ QStringLiteral("Numbers"), QStringLiteral("0123456789 ½ ¾ ⅓ € $ £ ¥ ₩ % ‰ ± × ÷") },
-		{ QStringLiteral("Code"), QStringLiteral("fn main() { let x = 0xFF; } // -> => != <= >= === || && ::") },
-		{ QStringLiteral("Symbols"), QStringLiteral("!@#$%^&*()[]{}<>+-=/\\|~`'\" ← ↑ → ↓ ✓ ★ ♥") },
+		{ QStringLiteral(QT_TRANSLATE_NOOP("FontViewer", "Alphabet")), QStringLiteral("ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz") },
+		{ QStringLiteral(QT_TRANSLATE_NOOP("FontViewer", "Numbers")), QStringLiteral("0123456789 ½ ¾ ⅓ € $ £ ¥ ₩ % ‰ ± × ÷") },
+		{ QStringLiteral(QT_TRANSLATE_NOOP("FontViewer", "Code")), QStringLiteral("fn main() { let x = 0xFF; } // -> => != <= >= === || && ::") },
+		{ QStringLiteral(QT_TRANSLATE_NOOP("FontViewer", "Symbols")), QStringLiteral("!@#$%^&*()[]{}<>+-=/\\|~`'\" ← ↑ → ↓ ✓ ★ ♥") },
 	};
 	return list;
 }
@@ -410,7 +410,7 @@ void FontViewer::build()
 	m_sample->setPlaceholderText(tr("Type here to preview the font…"));
 	m_presets = new QComboBox(this);
 	for (const auto &preset : presets()) {
-		m_presets->addItem(preset.first, preset.second);
+		m_presets->addItem(tr(preset.first.toUtf8().constData()), preset.second);
 	}
 	m_sizeSlider = new QSlider(Qt::Horizontal, this);
 	m_sizeSlider->setRange(8, 240);
@@ -596,13 +596,13 @@ void FontViewer::reload()
 QString FontViewer::infoHtml() const
 {
 	static const QMap<int, QString> labels = {
-		{ 0, QStringLiteral("Copyright") }, { 1, QStringLiteral("Family") }, { 2, QStringLiteral("Subfamily") },
-		{ 3, QStringLiteral("Unique ID") }, { 4, QStringLiteral("Full name") }, { 5, QStringLiteral("Version") },
-		{ 6, QStringLiteral("PostScript name") }, { 7, QStringLiteral("Trademark") }, { 8, QStringLiteral("Manufacturer") },
-		{ 9, QStringLiteral("Designer") }, { 10, QStringLiteral("Description") }, { 11, QStringLiteral("Vendor URL") },
-		{ 12, QStringLiteral("Designer URL") }, { 13, QStringLiteral("License") }, { 14, QStringLiteral("License URL") },
-		{ 16, QStringLiteral("Typographic family") }, { 17, QStringLiteral("Typographic subfamily") },
-		{ 19, QStringLiteral("Sample text") }, { 21, QStringLiteral("WWS family") }, { 22, QStringLiteral("WWS subfamily") },
+		{ 0, tr("Copyright") }, { 1, tr("Family") }, { 2, tr("Subfamily") },
+		{ 3, tr("Unique ID") }, { 4, tr("Full name") }, { 5, tr("Version") },
+		{ 6, tr("PostScript name") }, { 7, tr("Trademark") }, { 8, tr("Manufacturer") },
+		{ 9, tr("Designer") }, { 10, tr("Description") }, { 11, tr("Vendor URL") },
+		{ 12, tr("Designer URL") }, { 13, tr("License") }, { 14, tr("License URL") },
+		{ 16, tr("Typographic family") }, { 17, tr("Typographic subfamily") },
+		{ 19, tr("Sample text") }, { 21, tr("WWS family") }, { 22, tr("WWS subfamily") },
 	};
 	const Theme &t = RYTE_THEME.theme();
 	QString html = QStringLiteral("<style>td{padding:6px 14px 6px 0;vertical-align:top;} td.k{color:%1;white-space:nowrap;}</style><table>")
@@ -620,7 +620,7 @@ QString FontViewer::infoHtml() const
 	row(tr("Units per em"), QString::number(m_info.unitsPerEm));
 	row(tr("Registered as"), m_family);
 	for (auto it = m_info.names.constBegin(); it != m_info.names.constEnd(); ++it) {
-		row(labels.value(it.key(), QStringLiteral("Name ID %1").arg(it.key())), it.value());
+		row(labels.value(it.key(), tr("Name ID %1").arg(it.key())), it.value());
 	}
 	row(tr("Tables"), m_info.tables.join(QStringLiteral(", ")));
 	html += QStringLiteral("</table>");

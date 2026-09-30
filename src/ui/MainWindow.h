@@ -7,6 +7,9 @@
 #include <QTimer>
 
 class ActivityBar;
+class DebugConsole;
+class DebugPanel;
+class DebugToolbar;
 class Backdrop;
 class CodeEditorTab;
 class CommandPalette;
@@ -115,6 +118,8 @@ private:
 	void cloneRepository();
 	void runProject(int action);
 	void runCurrentFile();
+	void startDebugging();
+	void wireDebugger();
 	void runInTerminal(const QString &command, const QString &cwd);
 	void appendOutput(const QString &text);
 	void notify(const QString &message, int kind = 0);
@@ -146,6 +151,10 @@ private:
 	GitPanel *m_git = nullptr;
 	ProjectPanel *m_project = nullptr;
 	OutlinePanel *m_outline = nullptr;
+	DebugPanel *m_debugPanel = nullptr;
+	DebugConsole *m_debugConsole = nullptr;
+	DebugToolbar *m_debugToolbar = nullptr;
+	QLabel *m_debugStatus = nullptr;
 	TerminalWidget *m_terminal = nullptr;
 	QPlainTextEdit *m_output = nullptr;
 	ProblemsPanel *m_problems = nullptr;

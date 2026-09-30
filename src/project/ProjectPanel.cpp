@@ -233,17 +233,17 @@ void ProjectPanel::refreshServers()
 		auto *item = new QTreeWidgetItem(m_servers);
 		item->setText(0, spec.name.section(QLatin1Char(' '), 0, 0));
 		item->setToolTip(0, spec.name + (spec.requirement.isEmpty() ? QString() : tr("\nRequires %1").arg(spec.requirement)));
-		QString shown = status;
+		QString shown = LanguageServers::instance().statusText(spec.id);
 		QColor color = t.color("textMuted");
 		if (status == QLatin1String("ready")) {
 			color = t.color("success");
-		} else if (status.startsWith(QLatin1String("install failed")) || status.startsWith(QLatin1String("stopped"))) {
+		} else if (status == QLatin1String("install-failed") || status == QLatin1String("stopped")) {
 			color = t.color("error");
 		} else if (status == QLatin1String("idle")) {
 			shown = installed ? tr("installed") : tr("downloads on first use");
 		}
 		item->setText(1, shown);
-		item->setToolTip(1, status);
+		item->setToolTip(1, shown);
 		item->setForeground(1, color);
 		item->setData(0, Qt::UserRole, spec.id);
 	}

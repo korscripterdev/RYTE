@@ -1,5 +1,6 @@
 #include "ui/SettingsPage.h"
 
+#include "core/I18n.h"
 #include "lsp/LanguageServers.h"
 
 #include <QCheckBox>
@@ -9,6 +10,7 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QLineEdit>
+#include <QMessageBox>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QSettings>
@@ -72,6 +74,21 @@ SettingsPage::SettingsPage(QWidget *parent)
 	};
 
 	QFormLayout *form = nullptr;
+	card(root, tr("Language"), &form);
+	auto *language = new QComboBox;
+	language->addItem(tr("System default (%1)").arg(I18n::displayName(I18n::effectiveLanguage())), QString());
+	for (const QString &code : I18n::availableLanguages()) {
+		language->addItem(I18n::displayName(code), code);
+	}
+	language->setCurrentIndex(qMax(0, language->findData(I18n::configuredLanguage())));
+	form->addRow(tr("Display language"), language);
+	connect(language, &QComboBox::currentIndexChanged, this, [this, language] {
+		I18n::setConfiguredLanguage(language->currentData().toString());
+		if (QMessageBox::question(this, tr("Display language"), tr("Restart RYTE now to use the new language?")) == QMessageBox::Yes) {
+			emit restartRequested();
+		}
+	});
+
 	card(root, tr("Editor"), &form);
 	auto *tabSize = new QSpinBox;
 	tabSize->setRange(1, 16);

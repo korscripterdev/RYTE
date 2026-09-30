@@ -3,6 +3,7 @@
 #include "core/Env.h"
 #include "editor/Languages.h"
 
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QDir>
 #include <QDirIterator>
@@ -233,8 +234,8 @@ QList<ToolInfo> knownTools()
 	return {
 		{ "git", "Git", { "git" }, { "--version" }, {}, {} },
 		{ "python", "Python", Env::isWindows() ? QStringList { "python", "py" } : QStringList { "python3", "python" }, { "--version" }, {}, {} },
-		{ "java", "Java (JDK)", { "java" }, { "-version" }, {}, {} },
-		{ "kotlinc", "Kotlin compiler", { "kotlinc" }, { "-version" }, {}, {} },
+		{ "java", QCoreApplication::translate("ProjectTools", "Java (JDK)"), { "java" }, { "-version" }, {}, {} },
+		{ "kotlinc", QCoreApplication::translate("ProjectTools", "Kotlin compiler"), { "kotlinc" }, { "-version" }, {}, {} },
 		{ "gradle", "Gradle", { "gradle" }, { "--version" }, {}, {} },
 		{ "mvn", "Maven", { "mvn" }, { "--version" }, {}, {} },
 		{ "dotnet", ".NET SDK (C#)", { "dotnet" }, { "--version" }, {}, {} },

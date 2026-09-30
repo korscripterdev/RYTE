@@ -13,4 +13,5 @@ public:
 
 signals:
 	void settingsChanged();
+	void restartRequested();
 };

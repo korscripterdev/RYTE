@@ -353,6 +353,11 @@ void ExplorerPanel::showContextMenu(const QPoint &pos)
 		});
 		menu.addSeparator();
 	}
+	const QString suffix = QFileInfo(path).suffix().toLower();
+	if (suffix == QLatin1String("html") || suffix == QLatin1String("htm") || suffix == QLatin1String("xhtml") || suffix == QLatin1String("md")) {
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("eye")), tr("Open Preview"), this, [this, path] { emit previewRequested(path); });
+		menu.addSeparator();
+	}
 	menu.addAction(tr("Copy Path"), this, [path] { QApplication::clipboard()->setText(QDir::toNativeSeparators(path)); });
 	menu.addAction(tr("Copy Relative Path"), this, [this, path] { QApplication::clipboard()->setText(QDir(m_root).relativeFilePath(path)); });
 #ifdef Q_OS_MACOS

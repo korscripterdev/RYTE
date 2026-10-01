@@ -43,7 +43,64 @@
 			<array>
 				<string>public.source-code</string>
 				<string>public.plain-text</string>
+				<string>public.script</string>
+				<string>public.shell-script</string>
+				<string>public.python-script</string>
+				<string>public.c-source</string>
+				<string>public.c-plus-plus-source</string>
+				<string>public.c-header</string>
+				<string>public.objective-c-source</string>
+				<string>public.swift-source</string>
+				<string>com.netscape.javascript-source</string>
+				<string>public.json</string>
+				<string>public.xml</string>
+				<string>public.yaml</string>
+				<string>public.html</string>
+				<string>net.daringfireball.markdown</string>
 				<string>public.font</string>
+				<string>public.svg-image</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Media</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.image</string>
+				<string>public.audio</string>
+				<string>public.movie</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Code Files</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>ts</string><string>tsx</string><string>jsx</string><string>mjs</string><string>cs</string><string>java</string>
+				<string>kt</string><string>kts</string><string>gradle</string><string>go</string><string>rs</string><string>lua</string>
+				<string>rb</string><string>php</string><string>sql</string><string>toml</string><string>ini</string><string>cfg</string>
+				<string>css</string><string>scss</string><string>vue</string><string>svelte</string><string>dart</string><string>cmake</string>
+				<string>ps1</string><string>bat</string><string>log</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Folder</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.folder</string>
 			</array>
 		</dict>
 	</array>

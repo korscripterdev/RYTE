@@ -75,6 +75,14 @@ ICON_BODIES = {
 	"fullscreen": f'<path {STROKE} d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/>',
 	"help": f'<circle {STROKE} cx="12" cy="12" r="9"/><path {STROKE} d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r="1.1" fill="currentColor"/>',
 	"pipette": f'<path {STROKE} d="M14.5 6.5l3 3M13 8l-8 8v3h3l8-8"/><path {STROKE} d="M15.5 4.5a2.1 2.1 0 0 1 3 0l1 1a2.1 2.1 0 0 1 0 3l-2 2-4-4z"/>',
+	"globe": f'<circle {STROKE} cx="12" cy="12" r="9"/><path {STROKE} d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>',
+	"home": f'<path {STROKE} d="M4 11l8-7 8 7"/><path {STROKE} d="M6 9.5V19a1 1 0 0 0 1 1h3.5v-5h3v5H17a1 1 0 0 0 1-1V9.5"/>',
+	"arrow-left": f'<path {STROKE} d="M19 12H5M11 6l-6 6 6 6"/>',
+	"arrow-right": f'<path {STROKE} d="M5 12h14M13 6l6 6-6 6"/>',
+	"external": f'<path {STROKE} d="M14 4h6v6M20 4l-9 9"/><path {STROKE} d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>',
+	"devtools": f'<rect {STROKE} x="3" y="4.5" width="18" height="15" rx="3"/><path {STROKE} d="M3 9h18M9 13l-2 2 2 2M15 13l2 2-2 2"/>',
+	"live": f'<circle cx="12" cy="12" r="3" fill="currentColor"/><path {STROKE} d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/>',
+	"code-js": f'<rect {STROKE} x="3" y="3" width="18" height="18" rx="3"/><path {STROKE} d="M10 9v6a2 2 0 0 1-3.5 1.3M17 9.5a2 2 0 0 0-3.5.5c0 2.5 4 1.5 4 4a2 2 0 0 1-3.8.7"/>',
 	"logo":'<rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" opacity="0.18"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 17.5V6.5h4.2a3.1 3.1 0 0 1 0 6.2H8.5M12.3 12.7l3.4 4.8"/>',
 }
 

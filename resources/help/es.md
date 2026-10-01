@@ -14,6 +14,7 @@ RYTE es un editor de código nativo. Todo viene integrado: no hay extensiones qu
 |---|---|
 | Código fuente y texto | El editor de código con resaltado para más de 350 lenguajes |
 | Imágenes (png, jpg, gif, bmp, webp, ico, icns, tiff, tga…) | El visor de imágenes |
+| SVG | Tú eliges: el visor de imágenes o el editor de código (*Archivos › Abrir archivos SVG*). Con clic derecho cambias con **Abrir como código** / **Abrir como imagen** |
 | Fuentes (ttf, otf, ttc, woff, woff2) | El visor de fuentes |
 | Audio (mp3, wav, ogg, opus, flac, aac, m4a, wma, aiff…) | El reproductor de audio |
 | Vídeo (mp4, mkv, webm, avi, mov, wmv, flv, mpg…) | El reproductor de vídeo |
@@ -196,6 +197,34 @@ Los archivos de audio y vídeo se reproducen dentro de RYTE.
 # Vista previa de Markdown
 
 Con un archivo Markdown abierto, Ctrl+Shift+V abre una vista previa en directo al lado. Fuente, tamaño y márgenes en Configuración › Markdown.
+
+# Vista previa de HTML
+
+Con un archivo HTML abierto, Ctrl+Shift+V (o *Abrir vista previa* en el menú contextual del explorador) muestra la página renderizada por Chromium junto al código.
+
+- **En vivo**: la vista previa se recarga cuando cambian el archivo HTML o el CSS, JavaScript e imágenes que enlaza. Desactívalo para pausar el enlace; Recargar (Ctrl+R) actualiza a mano.
+- Los cambios sin guardar se ven mientras escribes (*Configuración › Vista previa de HTML › Actualizar mientras escribes*).
+- **JS** activa o desactiva JavaScript. Los mensajes de `console.log` aparecen en el panel Salida.
+- **Herramientas para desarrolladores** (F12) abre DevTools de Chromium junto a la página: elementos, estilos, consola, red.
+- Desde la barra puedes abrir la página en el navegador de RYTE o en el del sistema.
+
+# Navegador web
+
+El globo de la barra de actividad (o *Navegador web* en la paleta de comandos) abre una pestaña de navegador con el estilo de RYTE. Escribe palabras para buscar con Google o una dirección para abrirla.
+
+- Atrás/Adelante (Alt+Left/Right), Recargar (Ctrl+R), Inicio, barra de direcciones (Ctrl+L), buscar en la página (Ctrl+F), DevTools (F12).
+- Selecciona texto en el editor y haz clic derecho › **Buscar en la web**, o usa *Buscar en la web…* (Ctrl+K Ctrl+W).
+- Las páginas usan la fuente, las barras de desplazamiento y el modo oscuro de RYTE. El buscador, la página de inicio, el zoom, JavaScript y el estilo están en Configuración › Navegador web.
+
+# Abrir archivos desde el Explorador de archivos
+
+En Windows, *Archivo › Asociaciones de archivos…* permite que RYTE abra tipos como .py, .js y .ts desde el Explorador de archivos, como VS Code. Elige los tipos, añade si quieres **Abrir con RYTE** al menú contextual y aplica. RYTE se añade a *Abrir con*; la primera vez, Windows pregunta qué aplicación usar. **Quitar todo** lo deshace todo. Solo se cambia tu cuenta de usuario.
+
+Los archivos abiertos así van a la ventana de RYTE que ya está abierta (*Configuración › Ventana › Abrir archivos en la ventana en ejecución*).
+
+# Fuentes
+
+La interfaz usa la fuente Pretendard incluida. En el editor de código y el terminal, los caracteres coreanos (hangul) usan la fuente D2Coding incluida y el texto latino mantiene la fuente del editor. Cámbiala en *Configuración › Editor › Fuente para hangul*.
 
 # Theme Studio
 

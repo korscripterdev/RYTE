@@ -38,7 +38,7 @@ if (-not $NoDeploy) {
 	# Copy every Qt DLL and plugin RYTE needs (Multimedia, FFmpeg, image formats…) next to RYTE.exe.
 	$out = Join-Path $root "build\$preset"
 	$mode = if ($Config -eq 'Debug') { '--debug' } else { '--release' }
-	& "$QtDir\bin\windeployqt.exe" $mode --no-translations --no-system-d3d-compiler --no-opengl-sw "$out\RYTE.exe" | Out-Null
+	& "$QtDir\bin\windeployqt.exe" $mode --no-translations --no-system-d3d-compiler --no-opengl-sw --skip-plugin-types position "$out\RYTE.exe" 2>&1 | Out-Null
 	if ($LASTEXITCODE) { exit $LASTEXITCODE }
 }
 Write-Host "Built $root\build\$preset\RYTE.exe"

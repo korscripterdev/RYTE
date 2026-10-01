@@ -29,6 +29,13 @@
 #include "ui/ReferencesPanel.h"
 #include "ui/SettingsPage.h"
 #include "ui/HelpPage.h"
+#ifdef RYTE_HAS_WEBENGINE
+#include "web/BrowserTab.h"
+#include "web/HtmlPreview.h"
+#include "web/WebEngine.h"
+#endif
+#include "ui/FileAssociationsDialog.h"
+#include "core/FileAssociations.h"
 #include "editor/BinaryNotice.h"
 #ifdef RYTE_HAS_MULTIMEDIA
 #include "media/MediaViewer.h"
@@ -37,6 +44,7 @@
 #include "ui/WelcomePage.h"
 
 #include <QApplication>
+#include <QCheckBox>
 #include <QClipboard>
 #include <QCloseEvent>
 #include <QDir>
@@ -252,6 +260,15 @@ void MainWindow::buildLayout()
 	m_activityBar->addItem(QStringLiteral("git"), tr("Source Control (Ctrl+Shift+G)"));
 	m_activityBar->addItem(QStringLiteral("project"), tr("Project, Build & Run"));
 	m_activityBar->addItem(QStringLiteral("bug"), tr("Run and Debug (Ctrl+Shift+D)"));
+#ifdef RYTE_HAS_WEBENGINE
+	m_activityBar->addBottomItem(QStringLiteral("globe"), tr("Web Browser"), [this] { openBrowser(QUrl(), true); });
+	// Links that open a new window become RYTE browser tabs.
+	RyteWeb::setNewTabHandler([this] {
+		auto *tab = new BrowserTab(QUrl(QStringLiteral("about:blank")), m_activeGroup);
+		addTab(tab);
+		return tab->page();
+	});
+#endif
 	m_activityBar->addBottomItem(QStringLiteral("palette"), tr("Theme Studio"), [this] { openThemeStudio(); });
 	m_activityBar->addBottomItem(QStringLiteral("settings"), tr("Settings"), [this] { openSettings(); });
 	m_row->addWidget(m_activityBar);
@@ -340,6 +357,7 @@ void MainWindow::buildLayout()
 
 	connect(m_explorer, &ExplorerPanel::fileActivated, this, [this](const QString &p) { openFile(p); });
 	connect(m_explorer, &ExplorerPanel::openFolderRequested, this, &MainWindow::openFolderDialog);
+	connect(m_explorer, &ExplorerPanel::previewRequested, this, &MainWindow::openPreviewFor);
 	connect(m_explorer, &ExplorerPanel::openTerminalAt, this, [this](const QString &dir) {
 		m_terminal->setWorkingDirectory(dir);
 		showBottomTab(TerminalTab);
@@ -649,6 +667,12 @@ void MainWindow::buildMenus()
 	addCommand(file, tr("Close Folder"), QKeySequence(), [this] { openFolder(QString()); });
 	file->addSeparator();
 	addCommand(file, tr("Settings"), QKeySequence(tr("Ctrl+,")), [this] { openSettings(); }, QStringLiteral("settings"));
+	if (FileAssociations::supported()) {
+		addCommand(file, tr("File Associations…"), QKeySequence(), [this] {
+			FileAssociationsDialog dialog(this);
+			dialog.exec();
+		}, QStringLiteral("file"));
+	}
 	addCommand(file, tr("Open Settings (JSON)"), QKeySequence(), [this] {
 		openSettings();
 		if (auto *page = qobject_cast<SettingsPage *>(currentTab())) {
@@ -668,7 +692,17 @@ void MainWindow::buildMenus()
 	addCommand(edit, hint(tr("Copy"), "Ctrl+C"), QKeySequence(), withEditor([](CodeEditor *e) { e->copy(); }));
 	addCommand(edit, hint(tr("Paste"), "Ctrl+V"), QKeySequence(), withEditor([](CodeEditor *e) { e->paste(); }));
 	edit->addSeparator();
-	addCommand(edit, tr("Find"), QKeySequence::Find, [this] { if (auto *t = currentCodeTab()) t->showFind(false); }, QStringLiteral("search"));
+	addCommand(edit, tr("Find"), QKeySequence::Find, [this] {
+#ifdef RYTE_HAS_WEBENGINE
+		if (auto *browser = qobject_cast<BrowserTab *>(currentTab())) {
+			browser->showFind();
+			return;
+		}
+#endif
+		if (auto *t = currentCodeTab()) {
+			t->showFind(false);
+		}
+	}, QStringLiteral("search"));
 	addCommand(edit, tr("Replace"), QKeySequence(tr("Ctrl+H")), [this] { if (auto *t = currentCodeTab()) t->showFind(true); });
 	addCommand(edit, tr("Find in Files"), QKeySequence(tr("Ctrl+Shift+F")), [this] {
 		showSidePanel(SearchPanelIndex);
@@ -729,7 +763,18 @@ void MainWindow::buildMenus()
 	addCommand(view, tr("References"), QKeySequence(), [this] { showBottomTab(ReferencesTab); }, QStringLiteral("search"));
 	view->addSeparator();
 	addCommand(view, tr("Split Editor"), QKeySequence(tr("Ctrl+\\")), [this] { splitEditor(); }, QStringLiteral("split"));
-	addCommand(view, tr("Open Markdown Preview"), QKeySequence(tr("Ctrl+Shift+V")), [this] { openMarkdownPreview(); }, QStringLiteral("eye"));
+	addCommand(view, tr("Open Preview (Markdown / HTML)"), QKeySequence(tr("Ctrl+Shift+V")), [this] { openMarkdownPreview(); }, QStringLiteral("eye"));
+#ifdef RYTE_HAS_WEBENGINE
+	addCommand(view, tr("Web Browser"), QKeySequence(), [this] { openBrowser(QUrl(), true); }, QStringLiteral("globe"));
+	addCommand(view, tr("Search the Web…"), QKeySequence(tr("Ctrl+K, Ctrl+W")), [this] {
+		const QString selected = currentCodeTab() ? currentCodeTab()->editor()->textCursor().selectedText().trimmed() : QString();
+		if (!selected.isEmpty() && selected.size() < 300) {
+			openBrowser(RyteWeb::searchUrl(selected));
+		} else {
+			openBrowser(QUrl(), true);
+		}
+	}, QStringLiteral("search"));
+#endif
 	addCommand(view, tr("Toggle Minimap"), QKeySequence(), [] {
 		Settings::setValue(QStringLiteral("editor.minimap.enabled"), !Settings::boolValue("editor.minimap.enabled"));
 	});
@@ -798,7 +843,18 @@ void MainWindow::buildMenus()
 	});
 
 	QMenu *run = bar->addMenu(tr("&Run"));
-	addCommand(run, tr("Start Debugging / Continue"), QKeySequence(tr("F5")), [this] { startDebugging(); }, QStringLiteral("bug"));
+	addCommand(run, tr("Start Debugging / Continue"), QKeySequence(tr("F5")), [this] {
+		// In a browser or HTML preview tab F5 reloads, like in a browser.
+		if (!DebugManager::instance().isActive() && currentTab()) {
+#ifdef RYTE_HAS_WEBENGINE
+			if (qobject_cast<BrowserTab *>(currentTab()) || qobject_cast<HtmlPreview *>(currentTab())) {
+				currentTab()->reload();
+				return;
+			}
+#endif
+		}
+		startDebugging();
+	}, QStringLiteral("bug"));
 	addCommand(run, tr("Run Without Debugging"), QKeySequence(tr("Ctrl+F5")), [this] { runProject(int(ProjectTools::Action::Run)); }, QStringLiteral("play"));
 	addCommand(run, tr("Run Current File"), QKeySequence(), [this] { runCurrentFile(); }, QStringLiteral("play"));
 	addCommand(run, tr("Pause"), QKeySequence(tr("F6")), [] { DebugManager::instance().pause(); }, QStringLiteral("pause"));
@@ -1177,6 +1233,10 @@ void MainWindow::wireCodeTab(CodeEditorTab *code)
 	});
 	connect(editor, &CodeEditor::statusMessage, this, [this](const QString &m) { notify(m); });
 	connect(editor, &CodeEditor::replRequested, this, &MainWindow::runSelectionInPythonRepl);
+	connect(editor, &CodeEditor::openAsImageRequested, this, [this, code](const QString &p) { openAsImage(code, p); });
+#ifdef RYTE_HAS_WEBENGINE
+	connect(editor, &CodeEditor::searchWebRequested, this, [this](const QString &text) { openBrowser(RyteWeb::searchUrl(text)); });
+#endif
 	connect(code, &CodeEditorTab::breadcrumbFileClicked, this, [this](const QString &path) {
 		showSidePanel(ExplorerPanelIndex);
 		m_explorer->revealFile(path);
@@ -1192,6 +1252,21 @@ void MainWindow::wireCodeTab(CodeEditorTab *code)
 		}
 	});
 }
+
+namespace {
+
+// Preview tabs carry the source file's path but are not the file itself.
+bool isPreviewTab(EditorTab *tab)
+{
+#ifdef RYTE_HAS_WEBENGINE
+	if (qobject_cast<HtmlPreview *>(tab)) {
+		return true;
+	}
+#endif
+	return qobject_cast<MarkdownPreview *>(tab) != nullptr;
+}
+
+} // namespace
 
 EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 {
@@ -1212,7 +1287,7 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 	for (QTabWidget *g : search) {
 		for (int i = 0; i < g->count(); ++i) {
 			auto *tab = qobject_cast<EditorTab *>(g->widget(i));
-			if (tab && !tab->filePath().isEmpty() && !qobject_cast<MarkdownPreview *>(tab)
+			if (tab && !tab->filePath().isEmpty() && !isPreviewTab(tab)
 				&& CodeEditorTab::samePath(tab->filePath(), fi.absoluteFilePath())) {
 				setActiveGroup(g);
 				g->setCurrentIndex(i);
@@ -1228,10 +1303,39 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 
 	EditorTab *tab = nullptr;
 	const QString abs = fi.absoluteFilePath();
+	const QString suffix = fi.suffix().toLower();
+	bool svgAsImage = false;
+	if (suffix == QLatin1String("svg") || suffix == QLatin1String("svgz")) {
+		// SVG is both an image and code: ask (or use the remembered choice).
+		QString mode = Settings::stringValue("files.svgOpenMode");
+		if (suffix == QLatin1String("svgz")) {
+			mode = QStringLiteral("image"); // compressed, not readable as text
+		}
+		if (mode == QLatin1String("ask")) {
+			QMessageBox box(this);
+			box.setWindowTitle(fi.fileName());
+			box.setText(tr("How do you want to open %1?").arg(fi.fileName()));
+			QPushButton *image = box.addButton(tr("As an Image"), QMessageBox::AcceptRole);
+			QPushButton *code = box.addButton(tr("As Code"), QMessageBox::AcceptRole);
+			box.addButton(QMessageBox::Cancel);
+			box.setDefaultButton(image);
+			auto *remember = new QCheckBox(tr("Remember my choice"), &box);
+			box.setCheckBox(remember);
+			box.exec();
+			if (box.clickedButton() != image && box.clickedButton() != code) {
+				return nullptr;
+			}
+			mode = box.clickedButton() == image ? QStringLiteral("image") : QStringLiteral("code");
+			if (remember->isChecked()) {
+				Settings::setValue(QStringLiteral("files.svgOpenMode"), mode);
+			}
+		}
+		svgAsImage = mode == QLatin1String("image");
+	}
 	if (Languages::isFontFile(abs)) {
 		tab = new FontViewer(abs, m_activeGroup);
-	} else if (Languages::isImageFile(abs)) {
-		tab = new ImageViewer(abs, m_activeGroup);
+	} else if (svgAsImage || Languages::isImageFile(abs)) {
+		tab = createImageViewer(abs, m_activeGroup);
 #ifdef RYTE_HAS_MULTIMEDIA
 	} else if (Languages::isAudioFile(abs) || Languages::isVideoFile(abs)) {
 		tab = new MediaViewer(abs, Languages::isVideoFile(abs), m_activeGroup);
@@ -1500,11 +1604,65 @@ void MainWindow::openSettings()
 	addTab(page);
 }
 
+void MainWindow::openPreviewFor(const QString &path)
+{
+	if (auto *code = qobject_cast<CodeEditorTab *>(openFile(path))) {
+		setActiveGroup(groupOf(code));
+		openMarkdownPreview();
+	}
+}
+
+void MainWindow::openBrowser(const QUrl &url, bool focusAddress)
+{
+#ifdef RYTE_HAS_WEBENGINE
+	auto *tab = new BrowserTab(url, m_activeGroup);
+	addTab(tab);
+	if (focusAddress) {
+		QTimer::singleShot(0, tab, [tab] { tab->focusAddressBar(); });
+	}
+#else
+	Q_UNUSED(url);
+	Q_UNUSED(focusAddress);
+#endif
+}
+
+void MainWindow::openHtmlPreview(CodeEditorTab *source, const QString &path)
+{
+#ifdef RYTE_HAS_WEBENGINE
+	QTabWidget *target = m_activeGroup;
+	if (Settings::boolValue("htmlPreview.openToSide")) {
+		const int index = int(m_groups.indexOf(m_activeGroup));
+		target = index + 1 < m_groups.size() ? m_groups.at(index + 1)
+			: m_groups.size() >= qMax(1, Settings::intValue("workbench.editor.maxGroups")) ? m_groups.last() : createGroup();
+	}
+	auto *preview = new HtmlPreview(path, source, target);
+	connect(preview, &HtmlPreview::consoleMessage, this, [this](const QString &m) { appendOutput(QStringLiteral("[HTML] ") + m); });
+	connect(preview, &HtmlPreview::openInBrowserRequested, this, [this](const QUrl &u) { openBrowser(u); });
+	addTab(preview, true, target);
+	if (target != m_groups.first()) {
+		QList<int> sizes;
+		for (int i = 0; i < m_groups.size(); ++i) {
+			sizes << 1000;
+		}
+		m_editorSplit->setSizes(sizes);
+	}
+#else
+	Q_UNUSED(source);
+	Q_UNUSED(path);
+	notify(tr("This build of RYTE has no HTML preview"), Toast::Warning);
+#endif
+}
+
 void MainWindow::openMarkdownPreview()
 {
 	auto *code = currentCodeTab();
+	const QString suffix = code ? QFileInfo(code->filePath()).suffix().toLower() : QString();
+	if (code && (suffix == QLatin1String("html") || suffix == QLatin1String("htm") || suffix == QLatin1String("xhtml"))) {
+		openHtmlPreview(code, code->filePath());
+		return;
+	}
 	if (!code || code->editor()->language().id != QLatin1String("markdown")) {
-		notify(tr("Open a Markdown file to preview it"), Toast::Warning);
+		notify(tr("Open a Markdown or HTML file to preview it"), Toast::Warning);
 		return;
 	}
 	if (!Settings::boolValue("markdown.preview.openToSide")) {
@@ -2315,23 +2473,54 @@ void MainWindow::openHelp(const QString &section)
 	}
 }
 
+void MainWindow::replaceTab(EditorTab *oldTab, EditorTab *newTab)
+{
+	QTabWidget *g = groupOf(oldTab);
+	if (!g) {
+		newTab->deleteLater();
+		return;
+	}
+	const int index = g->indexOf(oldTab);
+	g->removeTab(index);
+	oldTab->deleteLater();
+	setActiveGroup(g);
+	const int at = g->insertTab(index, newTab, RYTE_THEME.icon(newTab->iconName()), newTab->title());
+	g->setTabToolTip(at, newTab->filePath().isEmpty() ? newTab->title() : QDir::toNativeSeparators(newTab->filePath()));
+	connect(newTab, &EditorTab::titleChanged, this, [this, newTab] { updateTabTitle(newTab); });
+	connect(newTab, &EditorTab::modificationChanged, this, [this, newTab] { updateTabTitle(newTab); });
+	g->setCurrentIndex(at);
+	onCurrentTabChanged();
+}
+
+ImageViewer *MainWindow::createImageViewer(const QString &path, QWidget *parent)
+{
+	auto *viewer = new ImageViewer(path, parent);
+	connect(viewer, &ImageViewer::openAsCodeRequested, this, [this, viewer](const QString &p) { openAsText(viewer, p); });
+	return viewer;
+}
+
 void MainWindow::openAsText(EditorTab *placeholder, const QString &path)
 {
 	QTabWidget *g = groupOf(placeholder);
 	if (!g) {
 		return;
 	}
-	const int index = g->indexOf(placeholder);
 	auto *code = new CodeEditorTab(path, g);
 	wireCodeTab(code);
-	g->removeTab(index);
-	placeholder->deleteLater();
-	setActiveGroup(g);
-	const int at = g->insertTab(index, code, RYTE_THEME.icon(code->iconName()), code->title());
-	connect(code, &EditorTab::titleChanged, this, [this, code] { updateTabTitle(code); });
-	connect(code, &EditorTab::modificationChanged, this, [this, code] { updateTabTitle(code); });
-	g->setCurrentIndex(at);
-	onCurrentTabChanged();
+	replaceTab(placeholder, code);
+}
+
+void MainWindow::openAsImage(EditorTab *placeholder, const QString &path)
+{
+	QTabWidget *g = groupOf(placeholder);
+	if (!g) {
+		return;
+	}
+	if (placeholder->isModified() && QMessageBox::question(this, tr("Unsaved changes"),
+			tr("Save changes to %1 before closing?").arg(placeholder->title()), QMessageBox::Save | QMessageBox::Discard) == QMessageBox::Save) {
+		placeholder->save();
+	}
+	replaceTab(placeholder, createImageViewer(path, g));
 }
 
 // ---------------------------------------------------------------------------
@@ -2412,7 +2601,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
 	s.setValue(QStringLiteral("window/fullscreen"), isFullScreen());
 	QStringList files;
 	for (EditorTab *tab : allTabs()) {
-		if (!tab->filePath().isEmpty() && !qobject_cast<MarkdownPreview *>(tab) && !files.contains(tab->filePath())) {
+		if (!tab->filePath().isEmpty() && !isPreviewTab(tab) && !files.contains(tab->filePath())) {
 			files << tab->filePath();
 		}
 	}
@@ -2552,4 +2741,24 @@ void MainWindow::applyWorkbenchSettings(const QString &key)
 	if (is("workbench.welcome") && m_welcome) {
 		m_welcome->refreshRecent();
 	}
+}
+
+void MainWindow::openPaths(const QStringList &paths)
+{
+	bool openedFolder = false;
+	for (const QString &p : paths) {
+		const QFileInfo fi(p);
+		if (fi.isDir() && !openedFolder) {
+			openFolder(fi.absoluteFilePath());
+			openedFolder = true;
+		} else if (fi.isFile()) {
+			openFile(fi.absoluteFilePath());
+		}
+	}
+	// Bring the window forward when another launch handed us files.
+	if (isMinimized()) {
+		showNormal();
+	}
+	raise();
+	activateWindow();
 }

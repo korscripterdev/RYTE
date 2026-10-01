@@ -7,6 +7,7 @@
 #include <QPointF>
 
 class QVariantAnimation;
+class QSvgRenderer;
 
 // Image tab: smooth zoom toward the mouse, sharp pixels and a pixel grid when
 // zoomed in far, Space+drag (or middle-drag) to pan, click / Alt+click to zoom.
@@ -26,6 +27,10 @@ public:
 	void zoomOut();
 	void zoomToFit();
 	void zoomToActualSize();
+	bool isSvg() const { return m_svg != nullptr; }
+
+signals:
+	void openAsCodeRequested(const QString &path);
 
 protected:
 	void paintEvent(QPaintEvent *event) override;
@@ -69,4 +74,5 @@ private:
 	QPointF m_lastPos;
 	QPointF m_mouse{ -1, -1 };
 	QPixmap m_checker;
+	QSvgRenderer *m_svg = nullptr; // vector images are drawn sharp at every zoom
 };

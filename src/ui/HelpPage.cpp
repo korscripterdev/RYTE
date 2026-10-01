@@ -3,6 +3,7 @@
 #include "core/I18n.h"
 #include "core/Settings.h"
 #include "theme/ThemeManager.h"
+#include "ui/ReadableBrowser.h"
 
 #include <QAction>
 #include <QDesktopServices>
@@ -13,6 +14,8 @@
 #include <QLineEdit>
 #include <QScrollBar>
 #include <QSplitter>
+#include <QAbstractTextDocumentLayout>
+#include <QSignalBlocker>
 #include <QTextBlock>
 #include <QTextBrowser>
 #include <QTreeWidget>
@@ -72,8 +75,7 @@ HelpPage::HelpPage(const QList<QAction *> &commands, QWidget *parent)
 	sideLayout->addWidget(m_search);
 	sideLayout->addWidget(m_toc, 1);
 
-	m_view = new QTextBrowser(split);
-	m_view->setFrameShape(QFrame::NoFrame);
+	m_view = new ReadableBrowser(split);
 	m_view->setOpenLinks(false);
 	split->addWidget(side);
 	split->addWidget(m_view);
@@ -83,8 +85,11 @@ HelpPage::HelpPage(const QList<QAction *> &commands, QWidget *parent)
 
 	applyStyle();
 	m_view->document()->setMarkdown(guideMarkdown() + QStringLiteral("\n\n") + shortcutsMarkdown(commands) + QStringLiteral("\n\n") + settingsMarkdown());
+	m_view->applyReadableFormat();
 	buildToc();
 	m_view->moveCursor(QTextCursor::Start);
+	// The table of contents follows the reading position.
+	connect(m_view->verticalScrollBar(), &QScrollBar::valueChanged, this, &HelpPage::syncTocToScroll);
 
 	connect(m_toc, &QTreeWidget::itemClicked, this, [this](QTreeWidgetItem *item) {
 		QTextCursor c(m_view->document());
@@ -92,7 +97,9 @@ HelpPage::HelpPage(const QList<QAction *> &commands, QWidget *parent)
 		m_view->setTextCursor(c);
 		// Put the heading at the top of the view.
 		const QRect r = m_view->cursorRect(c);
+		m_scrollingFromToc = true;
 		m_view->verticalScrollBar()->setValue(m_view->verticalScrollBar()->value() + r.top() - 8);
+		m_scrollingFromToc = false;
 	});
 	connect(m_view, &QTextBrowser::anchorClicked, this, [](const QUrl &url) {
 		if (url.scheme().startsWith(QLatin1String("http"))) {
@@ -120,15 +127,18 @@ HelpPage::HelpPage(const QList<QAction *> &commands, QWidget *parent)
 void HelpPage::applyStyle()
 {
 	const Theme &t = RYTE_THEME.theme();
-	m_view->setStyleSheet(QStringLiteral("QTextBrowser { background: transparent; padding: 20px 36px; }"));
+	m_view->setStyleSheet(QStringLiteral("QTextBrowser { background: transparent; }"));
 	m_view->document()->setDefaultStyleSheet(QStringLiteral(
 		"body { color: %1; } a { color: %2; } h1, h2, h3 { color: %1; } "
 		"code { color: %3; background: %4; } pre { background: %4; padding: 10px; } "
 		"th { background: %4; text-align: left; padding: 4px 8px; } td { padding: 3px 8px; } blockquote { color: %5; }")
 			.arg(t.color("text").name(), t.color("accent").name(), t.color("syntaxString").name(), t.color("surfaceAlt").name(),
 				t.color("textMuted").name()));
+	// Larger text with a little extra letter spacing reads much better for long help pages.
 	QFont f = font();
-	f.setPixelSize(qMax(12, t.uiFontSize + 3));
+	f.setPixelSize(qMax(15, t.uiFontSize + 5));
+	f.setLetterSpacing(QFont::AbsoluteSpacing, 0.4);
+	f.setWordSpacing(1.5);
 	m_view->document()->setDefaultFont(f);
 }
 
@@ -252,4 +262,32 @@ bool HelpPage::eventFilter(QObject *watched, QEvent *event)
 		}
 	}
 	return EditorTab::eventFilter(watched, event);
+}
+
+void HelpPage::syncTocToScroll()
+{
+	if (m_scrollingFromToc) {
+		return;
+	}
+	// The last heading that starts above the top of the view (plus a little slack).
+	const int top = m_view->verticalScrollBar()->value() + 40;
+	QAbstractTextDocumentLayout *layout = m_view->document()->documentLayout();
+	QTreeWidgetItem *current = nullptr;
+	for (QTreeWidgetItemIterator it(m_toc); *it; ++it) {
+		const QTextBlock block = m_view->document()->findBlock((*it)->data(0, Qt::UserRole).toInt());
+		if (layout->blockBoundingRect(block).top() <= top) {
+			current = *it;
+		} else {
+			break;
+		}
+	}
+	if (!current || current == m_toc->currentItem()) {
+		return;
+	}
+	if (current->parent()) {
+		current->parent()->setExpanded(true);
+	}
+	const QSignalBlocker blocker(m_toc);
+	m_toc->setCurrentItem(current);
+	m_toc->scrollToItem(current);
 }

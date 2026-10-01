@@ -54,6 +54,7 @@ signals:
 	void openFolderRequested();
 	void openTerminalAt(const QString &path);
 	void fileRenamed(const QString &from, const QString &to);
+	void previewRequested(const QString &path);
 
 private:
 	void showContextMenu(const QPoint &pos);

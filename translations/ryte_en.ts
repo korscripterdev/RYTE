@@ -19,6 +19,23 @@
     </message>
 </context>
 <context>
+    <name>FileAssociationsDialog</name>
+    <message numerus="yes">
+        <source>RYTE can now open %n file type(s).</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file type(s) selected</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>FindBar</name>
     <message numerus="yes">
         <source>%n result(s)</source>

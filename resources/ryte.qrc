@@ -1,6 +1,8 @@
 <!DOCTYPE RCC><RCC version="1.0">
 <qresource prefix="/">
   <file alias="icons/app-256.png">icons/app-256.png</file>
+  <file alias="icons/arrow-left.svg">icons/arrow-left.svg</file>
+  <file alias="icons/arrow-right.svg">icons/arrow-right.svg</file>
   <file alias="icons/branch.svg">icons/branch.svg</file>
   <file alias="icons/breakpoint.svg">icons/breakpoint.svg</file>
   <file alias="icons/bug.svg">icons/bug.svg</file>
@@ -10,10 +12,13 @@
   <file alias="icons/chevron-right.svg">icons/chevron-right.svg</file>
   <file alias="icons/close-muted.svg">icons/close-muted.svg</file>
   <file alias="icons/close.svg">icons/close.svg</file>
+  <file alias="icons/code-js.svg">icons/code-js.svg</file>
   <file alias="icons/continue.svg">icons/continue.svg</file>
   <file alias="icons/copy.svg">icons/copy.svg</file>
+  <file alias="icons/devtools.svg">icons/devtools.svg</file>
   <file alias="icons/download.svg">icons/download.svg</file>
   <file alias="icons/error.svg">icons/error.svg</file>
+  <file alias="icons/external.svg">icons/external.svg</file>
   <file alias="icons/eye.svg">icons/eye.svg</file>
   <file alias="icons/file-code.svg">icons/file-code.svg</file>
   <file alias="icons/file.svg">icons/file.svg</file>
@@ -23,11 +28,14 @@
   <file alias="icons/font.svg">icons/font.svg</file>
   <file alias="icons/fullscreen.svg">icons/fullscreen.svg</file>
   <file alias="icons/git.svg">icons/git.svg</file>
+  <file alias="icons/globe.svg">icons/globe.svg</file>
   <file alias="icons/help.svg">icons/help.svg</file>
+  <file alias="icons/home.svg">icons/home.svg</file>
   <file alias="icons/image.svg">icons/image.svg</file>
   <file alias="icons/info.svg">icons/info.svg</file>
   <file alias="icons/layout.svg">icons/layout.svg</file>
   <file alias="icons/list-tree.svg">icons/list-tree.svg</file>
+  <file alias="icons/live.svg">icons/live.svg</file>
   <file alias="icons/logo-mark.png">icons/logo-mark.png</file>
   <file alias="icons/logo.svg">icons/logo.svg</file>
   <file alias="icons/minus.svg">icons/minus.svg</file>

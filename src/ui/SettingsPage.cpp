@@ -19,6 +19,7 @@
 #include <QPushButton>
 #include <QScrollArea>
 #include <QScrollBar>
+#include <QSignalBlocker>
 #include <QSpinBox>
 #include <QSplitter>
 #include <QTimer>
@@ -152,9 +153,13 @@ SettingsPage::SettingsPage(QWidget *parent)
 	});
 	connect(m_categories, &QListWidget::itemClicked, this, [this](QListWidgetItem *item) {
 		if (QWidget *h = m_headers.value(item->data(Qt::UserRole).toString())) {
+			m_scrollingFromList = true;
 			m_scroll->verticalScrollBar()->setValue(h->y());
+			m_scrollingFromList = false;
 		}
 	});
+	// The category list follows the scroll position.
+	connect(m_scroll->verticalScrollBar(), &QScrollBar::valueChanged, this, &SettingsPage::syncCategoryToScroll);
 	connect(openJson, &QPushButton::clicked, this, [this] { emit openFileRequested(Settings::filePath()); });
 	connect(Settings::notifier(), &Settings::Notifier::changed, this, [this](const QString &key) {
 		if (m_updating) {
@@ -467,4 +472,38 @@ void SettingsPage::applyFilter()
 		item->setText(QStringLiteral("%1  (%2)").arg(Settings::displayCategory(item->data(Qt::UserRole).toString())).arg(n));
 	}
 	m_count->setText(tr("%n setting(s)", nullptr, shown));
+}
+
+void SettingsPage::syncCategoryToScroll()
+{
+	if (m_scrollingFromList) {
+		return;
+	}
+	const int top = m_scroll->verticalScrollBar()->value() + 30;
+	int best = -1;
+	int bestY = -1;
+	for (int i = 0; i < m_categories->count(); ++i) {
+		QListWidgetItem *item = m_categories->item(i);
+		QWidget *header = m_headers.value(item->data(Qt::UserRole).toString());
+		if (!header || item->isHidden() || !header->isVisible()) {
+			continue;
+		}
+		if (header->y() <= top && header->y() > bestY) {
+			best = i;
+			bestY = header->y();
+		}
+	}
+	if (best < 0) {
+		for (int i = 0; i < m_categories->count(); ++i) {
+			if (!m_categories->item(i)->isHidden()) {
+				best = i;
+				break;
+			}
+		}
+	}
+	if (best >= 0 && best != m_categories->currentRow()) {
+		const QSignalBlocker blocker(m_categories);
+		m_categories->setCurrentRow(best);
+		m_categories->scrollToItem(m_categories->item(best));
+	}
 }

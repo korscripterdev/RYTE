@@ -1,5 +1,7 @@
 #include "editor/MarkdownPreview.h"
 
+#include "ui/ReadableBrowser.h"
+
 #include "core/Settings.h"
 #include "editor/CodeEditor.h"
 #include "editor/CodeEditorTab.h"
@@ -19,8 +21,7 @@ MarkdownPreview::MarkdownPreview(CodeEditorTab *source, QWidget *parent)
 {
 	auto *layout = new QVBoxLayout(this);
 	layout->setContentsMargins(0, 0, 0, 0);
-	m_view = new QTextBrowser(this);
-	m_view->setFrameShape(QFrame::NoFrame);
+	m_view = new ReadableBrowser(this);
 	m_view->setOpenLinks(false);
 	m_view->setStyleSheet(QStringLiteral("QTextBrowser { background: transparent; padding: 24px %1px; }").arg(Settings::intValue("markdown.preview.padding")));
 	connect(Settings::notifier(), &Settings::Notifier::changed, this, [this](const QString &key) {
@@ -73,5 +74,6 @@ void MarkdownPreview::render()
 		doc->setBaseUrl(QUrl::fromLocalFile(QFileInfo(m_source->filePath()).absolutePath() + QLatin1Char('/')));
 	}
 	m_view->setMarkdown(m_source->editor()->toPlainText());
+	m_view->applyReadableFormat();
 	m_view->verticalScrollBar()->setValue(scroll);
 }

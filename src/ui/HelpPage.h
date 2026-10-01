@@ -6,7 +6,8 @@
 
 class QAction;
 class QLineEdit;
-class QTextBrowser;
+class ReadableBrowser;
+class QTreeWidgetItem;
 class QTreeWidget;
 
 // RYTE Help: the guide in resources/help/<language>.md followed by reference
@@ -37,5 +38,7 @@ private:
 
 	QLineEdit *m_search;
 	QTreeWidget *m_toc;
-	QTextBrowser *m_view;
+	ReadableBrowser *m_view;
+	void syncTocToScroll();
+	bool m_scrollingFromToc = false;
 };

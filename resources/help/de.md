@@ -14,6 +14,7 @@ RYTE ist ein nativer Code-Editor. Alles ist eingebaut – es gibt keine Erweiter
 |---|---|
 | Quellcode und Text | Der Code-Editor mit Hervorhebung für über 350 Sprachen |
 | Bilder (png, jpg, gif, bmp, webp, ico, icns, tiff, tga…) | Die Bildanzeige |
+| SVG | Du wählst: Bildbetrachter oder Code-Editor (*Dateien › SVG-Dateien öffnen*). Per Rechtsklick wechselst du mit **Als Code öffnen** / **Als Bild öffnen** |
 | Schriftarten (ttf, otf, ttc, woff, woff2) | Die Schriftartenanzeige |
 | Audio (mp3, wav, ogg, opus, flac, aac, m4a, wma, aiff…) | Der Audioplayer |
 | Video (mp4, mkv, webm, avi, mov, wmv, flv, mpg…) | Der Videoplayer |
@@ -196,6 +197,34 @@ Audio- und Videodateien werden direkt in RYTE abgespielt.
 # Markdown-Vorschau
 
 Bei geöffneter Markdown-Datei öffnet Strg+Umschalt+V daneben eine Live-Vorschau. Schrift, Größe und Ränder: Einstellungen › Markdown.
+
+# HTML-Vorschau
+
+Bei geöffneter HTML-Datei zeigt Ctrl+Shift+V (oder *Vorschau öffnen* im Kontextmenü des Explorers) die von Chromium gerenderte Seite neben dem Code.
+
+- **Live**: Die Vorschau lädt neu, wenn sich die HTML-Datei oder das verlinkte CSS, JavaScript und Bilder ändern. Ausschalten pausiert die Verknüpfung; Neu laden (Ctrl+R) aktualisiert von Hand.
+- Ungespeicherte Änderungen erscheinen beim Tippen (*Einstellungen › HTML-Vorschau › Beim Tippen aktualisieren*).
+- **JS** schaltet JavaScript ein oder aus. `console.log`-Meldungen erscheinen im Ausgabebereich.
+- **Entwicklertools** (F12) öffnet Chromiums DevTools neben der Seite: Elemente, Stile, Konsole, Netzwerk.
+- Über die Leiste öffnest du die Seite im RYTE-Browser oder im Systembrowser.
+
+# Webbrowser
+
+Der Globus in der Aktivitätsleiste (oder *Webbrowser* in der Befehlspalette) öffnet einen Browser-Tab im RYTE-Stil. Gib Wörter ein, um mit Google zu suchen, oder eine Adresse, um sie zu öffnen.
+
+- Zurück/Vorwärts (Alt+Left/Right), Neu laden (Ctrl+R), Startseite, Adressleiste (Ctrl+L), auf Seite suchen (Ctrl+F), DevTools (F12).
+- Markiere Text im Editor und wähle per Rechtsklick › **Im Web suchen**, oder nutze *Im Web suchen…* (Ctrl+K Ctrl+W).
+- Seiten verwenden RYTEs Schrift, Bildlaufleisten und Dunkelmodus. Suchmaschine, Startseite, Zoom, JavaScript und Stil findest du unter Einstellungen › Webbrowser.
+
+# Dateien aus dem Datei-Explorer öffnen
+
+Unter Windows lässt *Datei › Dateizuordnungen…* RYTE Dateitypen wie .py, .js und .ts aus dem Datei-Explorer öffnen, wie VS Code. Wähle die Typen, füge auf Wunsch **Mit RYTE öffnen** zum Kontextmenü hinzu und übernimm. RYTE wird zu *Öffnen mit* hinzugefügt; beim ersten Mal fragt Windows, welche App verwendet werden soll. **Alle entfernen** macht alles rückgängig. Nur dein Benutzerkonto wird geändert.
+
+So geöffnete Dateien gehen an das bereits offene RYTE-Fenster (*Einstellungen › Fenster › Dateien im laufenden Fenster öffnen*).
+
+# Schriften
+
+Die Oberfläche nutzt die mitgelieferte Schrift Pretendard. Im Code-Editor und Terminal verwenden koreanische Zeichen (Hangul) die mitgelieferte Schrift D2Coding, lateinischer Text behält die Editorschrift. Ändern unter *Einstellungen › Editor › Hangul-Schrift*.
 
 # Theme Studio
 

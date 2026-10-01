@@ -12,6 +12,7 @@
 #include <QKeyEvent>
 #include <QMenu>
 #include <QPainter>
+#include <QSvgRenderer>
 #include <QVariantAnimation>
 #include <QWheelEvent>
 
@@ -61,9 +62,30 @@ QString ImageViewer::title() const
 
 void ImageViewer::reload()
 {
-	QImageReader reader(m_path);
-	reader.setAutoTransform(true);
-	m_image = reader.read();
+	delete m_svg;
+	m_svg = nullptr;
+	const QString suffix = QFileInfo(m_path).suffix().toLower();
+	if (suffix == QLatin1String("svg") || suffix == QLatin1String("svgz")) {
+		m_svg = new QSvgRenderer(m_path, this);
+		if (m_svg->isValid()) {
+			QSize size = m_svg->defaultSize();
+			if (size.isEmpty()) {
+				size = QSize(512, 512);
+			}
+			m_image = QImage(size, QImage::Format_ARGB32_Premultiplied);
+			m_image.fill(Qt::transparent);
+			QPainter painter(&m_image);
+			m_svg->render(&painter);
+		} else {
+			delete m_svg;
+			m_svg = nullptr;
+			m_image = QImage();
+		}
+	} else {
+		QImageReader reader(m_path);
+		reader.setAutoTransform(true);
+		m_image = reader.read();
+	}
 	m_pixmap = QPixmap::fromImage(m_image);
 	m_center = QPointF(m_image.width() / 2.0, m_image.height() / 2.0);
 	m_fit = Settings::boolValue("imageViewer.fitOnOpen");
@@ -207,7 +229,10 @@ void ImageViewer::paintEvent(QPaintEvent *)
 	const qreal pixelated = Settings::intValue("imageViewer.pixelatedZoom") / 100.0;
 	const bool sharp = m_scale >= pixelated || !Settings::boolValue("imageViewer.smoothScaling");
 	p.setRenderHint(QPainter::SmoothPixmapTransform, !sharp);
-	if (!shown.isEmpty()) {
+	if (m_svg && !shown.isEmpty()) {
+		// Re-render the vector image at the current zoom so it stays sharp.
+		m_svg->render(&p, imageRect);
+	} else if (!shown.isEmpty()) {
 		const QPointF a = viewToImage(shown.topLeft());
 		const QPointF b = viewToImage(shown.bottomRight());
 		// Expand to whole source pixels so sharp pixels line up exactly.
@@ -414,6 +439,10 @@ void ImageViewer::contextMenuEvent(QContextMenuEvent *event)
 	menu.addAction(RYTE_THEME.icon(QStringLiteral("zoom-out")), tr("Zoom Out") + QStringLiteral("\t-"), this, &ImageViewer::zoomOut);
 	menu.addAction(tr("Fit to Window") + QStringLiteral("\t0"), this, &ImageViewer::zoomToFit);
 	menu.addAction(tr("Actual Size (100%)") + QStringLiteral("\t1"), this, &ImageViewer::zoomToActualSize);
+	if (m_svg) {
+		menu.addSeparator();
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("file-code")), tr("Open as Code"), this, [this] { emit openAsCodeRequested(m_path); });
+	}
 	menu.addSeparator();
 	FileActions::addTo(&menu, this, m_path);
 	menu.exec(event->globalPos());

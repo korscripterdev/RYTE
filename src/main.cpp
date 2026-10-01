@@ -1,4 +1,10 @@
 #include "core/Env.h"
+#include "core/FileAssociations.h"
+#include "core/SingleInstance.h"
+#ifdef RYTE_HAS_WEBENGINE
+#include "web/WebEngine.h"
+#endif
+#include "core/Fonts.h"
 #include "core/I18n.h"
 #include "core/Settings.h"
 #include "theme/ThemeManager.h"
@@ -9,6 +15,7 @@
 #include <QCommandLineParser>
 #include <QFile>
 #include <QFileInfo>
+#include <QFileOpenEvent>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QStandardPaths>
@@ -69,6 +76,10 @@ static void applyZoomBeforeStartup()
 int main(int argc, char *argv[])
 {
 	applyZoomBeforeStartup();
+#ifdef RYTE_HAS_WEBENGINE
+	RyteWeb::registerSchemes();
+	QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
+#endif
 	QApplication::setHighDpiScaleFactorRoundingPolicy(Qt::HighDpiScaleFactorRoundingPolicy::PassThrough);
 	QApplication app(argc, argv);
 	QApplication::setApplicationName(QStringLiteral("RYTE"));
@@ -78,6 +89,7 @@ int main(int argc, char *argv[])
 	QApplication::setApplicationVersion(QStringLiteral(RYTE_VERSION));
 	QApplication::setWindowIcon(QIcon(QStringLiteral(":/icons/app-256.png")));
 	QApplication::setStyle(new RyteStyle);
+	Fonts::registerBundled();
 	Settings::load();
 	I18n::install(app);
 	app.installEventFilter(new WheelGuard(&app));
@@ -90,23 +102,62 @@ int main(int argc, char *argv[])
 	parser.addHelpOption();
 	parser.addVersionOption();
 	parser.addPositionalArgument(QStringLiteral("paths"), QCoreApplication::translate("main", "Files or folders to open"), QStringLiteral("[paths...]"));
+	const QCommandLineOption registerTypes(QStringLiteral("register-file-types"),
+		QCoreApplication::translate("main", "Let RYTE open these file types (comma separated, or \"common\"), then exit"), QStringLiteral("extensions"));
+	const QCommandLineOption unregisterTypes(QStringLiteral("unregister-file-types"),
+		QCoreApplication::translate("main", "Remove every file type RYTE registered, then exit"));
+	const QCommandLineOption newWindow(QStringLiteral("new-window"), QCoreApplication::translate("main", "Open a new window instead of using the running one"));
+	parser.addOption(registerTypes);
+	parser.addOption(unregisterTypes);
+	parser.addOption(newWindow);
 	parser.process(app);
 
+	// Installers and scripts can set up "Open with RYTE" without showing the window.
+	if (parser.isSet(unregisterTypes)) {
+		FileAssociations::unregisterAll();
+		return 0;
+	}
+	if (parser.isSet(registerTypes)) {
+		const QString value = parser.value(registerTypes);
+		const QStringList exts = value == QLatin1String("common") ? FileAssociations::commonExtensions() : value.split(QLatin1Char(','), Qt::SkipEmptyParts);
+		return FileAssociations::apply(exts, true) ? 0 : 1;
+	}
+
+	QStringList paths;
+	for (const QString &p : parser.positionalArguments()) {
+		paths << QFileInfo(p).absoluteFilePath();
+	}
+	// A second launch (e.g. a file double-clicked in File Explorer) goes to the running window.
+	const bool single = Settings::boolValue("window.singleInstance") && !parser.isSet(newWindow);
+	if (single && SingleInstance::forward(paths)) {
+		return 0;
+	}
+
 	MainWindow window;
-	const QStringList paths = parser.positionalArguments();
+	SingleInstance::Server server;
+	if (single) {
+		server.listen();
+		QObject::connect(&server, &SingleInstance::Server::pathsReceived, &window, &MainWindow::openPaths);
+	}
+	// macOS delivers files opened from Finder as events.
+	struct FileOpenFilter : QObject {
+		MainWindow *window;
+		bool eventFilter(QObject *o, QEvent *e) override
+		{
+			if (e->type() == QEvent::FileOpen) {
+				window->openPaths({ static_cast<QFileOpenEvent *>(e)->file() });
+				return true;
+			}
+			return QObject::eventFilter(o, e);
+		}
+	} fileOpenFilter;
+	fileOpenFilter.window = &window;
+	app.installEventFilter(&fileOpenFilter);
+
 	if (paths.isEmpty()) {
 		window.restoreSession();
 	} else {
-		bool openedFolder = false;
-		for (const QString &p : paths) {
-			const QFileInfo fi(p);
-			if (fi.isDir() && !openedFolder) {
-				window.openFolder(fi.absoluteFilePath());
-				openedFolder = true;
-			} else if (fi.isFile()) {
-				window.openFile(fi.absoluteFilePath());
-			}
-		}
+		window.openPaths(paths);
 	}
 	window.ensureWelcome();
 	window.show();

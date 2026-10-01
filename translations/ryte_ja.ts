@@ -13,6 +13,49 @@
         </message>
     </context>
     <context>
+        <name>BrowserTab</name>
+        <message>
+            <source>Back (Alt+Left)</source>
+            <translation>戻る (Alt+Left)</translation>
+        </message>
+        <message>
+            <source>Forward (Alt+Right)</source>
+            <translation>進む (Alt+Right)</translation>
+        </message>
+        <message>
+            <source>Reload (Ctrl+R)</source>
+            <translation>再読み込み (Ctrl+R)</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>ホーム</translation>
+        </message>
+        <message>
+            <source>Search Google or type a URL</source>
+            <translation>Google で検索、または URL を入力</translation>
+        </message>
+        <message>
+            <source>Find in page</source>
+            <translation>ページ内を検索</translation>
+        </message>
+        <message>
+            <source>Developer Tools (F12)</source>
+            <translation>開発者ツール (F12)</translation>
+        </message>
+        <message>
+            <source>Open in System Browser</source>
+            <translation>システムのブラウザーで開く</translation>
+        </message>
+        <message>
+            <source>New Tab</source>
+            <translation>新しいタブ</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+    </context>
+    <context>
         <name>CodeEditor</name>
         <message>
             <source>All occurrences are selected</source>
@@ -121,6 +164,14 @@ Ctrl+. でクイック修正</translation>
         <message>
             <source>Document formatted</source>
             <translation>ドキュメントを整形しました</translation>
+        </message>
+        <message>
+            <source>Search on the Web</source>
+            <translation>Web で検索</translation>
+        </message>
+        <message>
+            <source>Open as Image</source>
+            <translation>画像として開く</translation>
         </message>
     </context>
     <context>
@@ -522,6 +573,10 @@ Ctrl+. でクイック修正</translation>
             <source>Open in Terminal</source>
             <translation>ターミナルで開く</translation>
         </message>
+        <message>
+            <source>Open Preview</source>
+            <translation>プレビューを開く</translation>
+        </message>
     </context>
     <context>
         <name>FileActions</name>
@@ -552,6 +607,84 @@ Ctrl+. でクイック修正</translation>
         <message>
             <source>Save a Copy As…</source>
             <translation>コピーを保存…</translation>
+        </message>
+    </context>
+    <context>
+        <name>FileAssociations</name>
+        <message>
+            <source>File associations come from the app bundle on this system.</source>
+            <translation>このシステムではファイルの関連付けはアプリ バンドルで決まります。</translation>
+        </message>
+        <message>
+            <source>%1 file</source>
+            <translation>%1 ファイル</translation>
+        </message>
+        <message>
+            <source>Open with RYTE</source>
+            <translation>RYTE で開く</translation>
+        </message>
+        <message>
+            <source>Windows did not accept the changes to the registry.</source>
+            <translation>Windows がレジストリの変更を受け付けませんでした。</translation>
+        </message>
+    </context>
+    <context>
+        <name>FileAssociationsDialog</name>
+        <message>
+            <source>File Associations</source>
+            <translation>ファイルの関連付け</translation>
+        </message>
+        <message>
+            <source>Choose the file types that RYTE can open from File Explorer. RYTE is added to "Open with"; the first time you open a type, Windows asks which app to use — pick RYTE and "Always".</source>
+            <translation>エクスプローラーから RYTE で開けるファイルの種類を選びます。RYTE が「プログラムから開く」に追加され、その種類を初めて開くときに Windows が使うアプリを尋ねます。RYTE と「常に使う」を選んでください。</translation>
+        </message>
+        <message>
+            <source>Filter extensions (e.g. py)</source>
+            <translation>拡張子で絞り込み (例: py)</translation>
+        </message>
+        <message>
+            <source>Common</source>
+            <translation>よく使う種類</translation>
+        </message>
+        <message>
+            <source>All</source>
+            <translation>すべて</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>なし</translation>
+        </message>
+        <message>
+            <source>Add "Open with RYTE" to the File Explorer context menu for files and folders</source>
+            <translation>エクスプローラーのファイルとフォルダーの右クリック メニューに「RYTE で開く」を追加</translation>
+        </message>
+        <message>
+            <source>Remove All</source>
+            <translation>すべて削除</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>キャンセル</translation>
+        </message>
+        <message>
+            <source>Apply</source>
+            <translation>適用</translation>
+        </message>
+        <message>
+            <source>RYTE no longer opens any file types.</source>
+            <translation>RYTE で開くファイルの種類はなくなりました。</translation>
+        </message>
+        <message numerus="yes">
+            <source>RYTE can now open %n file type(s).</source>
+            <translation>
+                <numerusform>RYTE で %n 種類のファイルを開けるようになりました。</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file type(s) selected</source>
+            <translation>
+                <numerusform>%n 種類のファイルを選択中</numerusform>
+            </translation>
         </message>
     </context>
     <context>
@@ -1109,6 +1242,37 @@ Decimal: %3</source>
         </message>
     </context>
     <context>
+        <name>HtmlPreview</name>
+        <message>
+            <source>Live: reload when the HTML, CSS, JavaScript or images change</source>
+            <translation>ライブ: HTML、CSS、JavaScript、画像が変わったら再読み込み</translation>
+        </message>
+        <message>
+            <source>Run JavaScript</source>
+            <translation>JavaScript を実行</translation>
+        </message>
+        <message>
+            <source>Reload</source>
+            <translation>再読み込み</translation>
+        </message>
+        <message>
+            <source>Developer Tools (F12)</source>
+            <translation>開発者ツール (F12)</translation>
+        </message>
+        <message>
+            <source>Open in RYTE Browser</source>
+            <translation>RYTE ブラウザーで開く</translation>
+        </message>
+        <message>
+            <source>Open in System Browser</source>
+            <translation>システムのブラウザーで開く</translation>
+        </message>
+        <message>
+            <source>Preview %1</source>
+            <translation>%1 のプレビュー</translation>
+        </message>
+    </context>
+    <context>
         <name>ImageViewer</name>
         <message>
             <source>Cannot display this image</source>
@@ -1137,6 +1301,10 @@ Decimal: %3</source>
         <message>
             <source>Actual Size (100%)</source>
             <translation>実際のサイズ (100%)</translation>
+        </message>
+        <message>
+            <source>Open as Code</source>
+            <translation>コードとして開く</translation>
         </message>
     </context>
     <context>
@@ -1722,10 +1890,6 @@ Decimal: %3</source>
             <translation>Ctrl+\</translation>
         </message>
         <message>
-            <source>Open Markdown Preview</source>
-            <translation>Markdown プレビューを開く</translation>
-        </message>
-        <message>
             <source>Ctrl+Shift+V</source>
             <translation>Ctrl+Shift+V</translation>
         </message>
@@ -2048,10 +2212,6 @@ Decimal: %3</source>
         <message>
             <source>Untitled-%1</source>
             <translation>無題-%1</translation>
-        </message>
-        <message>
-            <source>Open a Markdown file to preview it</source>
-            <translation>プレビューするには Markdown ファイルを開いてください</translation>
         </message>
         <message>
             <source>Applied %1 change(s) in %2 file(s)</source>
@@ -2413,6 +2573,50 @@ Decimal: %3</source>
             <source>Made by</source>
             <translation>作者</translation>
         </message>
+        <message>
+            <source>Web Browser</source>
+            <translation>Web ブラウザー</translation>
+        </message>
+        <message>
+            <source>File Associations…</source>
+            <translation>ファイルの関連付け…</translation>
+        </message>
+        <message>
+            <source>Open Preview (Markdown / HTML)</source>
+            <translation>プレビューを開く (Markdown / HTML)</translation>
+        </message>
+        <message>
+            <source>Search the Web…</source>
+            <translation>Web を検索…</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+W</source>
+            <translation>Ctrl+K, Ctrl+W</translation>
+        </message>
+        <message>
+            <source>How do you want to open %1?</source>
+            <translation>%1 をどのように開きますか?</translation>
+        </message>
+        <message>
+            <source>As an Image</source>
+            <translation>画像として</translation>
+        </message>
+        <message>
+            <source>As Code</source>
+            <translation>コードとして</translation>
+        </message>
+        <message>
+            <source>Remember my choice</source>
+            <translation>選択を記憶する</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no HTML preview</source>
+            <translation>この RYTE ビルドには HTML プレビューがありません</translation>
+        </message>
+        <message>
+            <source>Open a Markdown or HTML file to preview it</source>
+            <translation>プレビューするには Markdown または HTML ファイルを開いてください</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownPreview</name>
@@ -2633,6 +2837,21 @@ Requires %1</source>
             <translation>
                 <numerusform>“%1” への参照 %n 件</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>RyteWeb</name>
+        <message>
+            <source>Save Download</source>
+            <translation>ダウンロードを保存</translation>
+        </message>
+        <message>
+            <source>Search Google or type a URL</source>
+            <translation>Google で検索、または URL を入力</translation>
+        </message>
+        <message>
+            <source>New Tab</source>
+            <translation>新しいタブ</translation>
         </message>
     </context>
     <context>
@@ -5656,6 +5875,138 @@ Requires %1</source>
             <source>Seconds skipped with the Left/Right arrow keys.</source>
             <translation>左右の矢印キーでスキップする秒数。</translation>
         </message>
+        <message>
+            <source>Hangul Font</source>
+            <translation>ハングル フォント</translation>
+        </message>
+        <message>
+            <source>Font used only for Korean (Hangul) characters in the editor and terminal. Latin text keeps the editor font. Empty uses the system fallback.</source>
+            <translation>エディターとターミナルで韓国語 (ハングル) の文字にだけ使うフォントです。英字はエディターのフォントのままです。空の場合はシステムの代替フォントを使います。</translation>
+        </message>
+        <message>
+            <source>Open SVG Files</source>
+            <translation>SVG ファイルを開く</translation>
+        </message>
+        <message>
+            <source>How SVG files are opened.</source>
+            <translation>SVG ファイルの開き方です。</translation>
+        </message>
+        <message>
+            <source>Ask every time</source>
+            <translation>毎回確認する</translation>
+        </message>
+        <message>
+            <source>As an image</source>
+            <translation>画像として</translation>
+        </message>
+        <message>
+            <source>As code</source>
+            <translation>コードとして</translation>
+        </message>
+        <message>
+            <source>Open Files in the Running Window</source>
+            <translation>実行中のウィンドウでファイルを開く</translation>
+        </message>
+        <message>
+            <source>Files opened from File Explorer, Finder or the command line go to the RYTE window that is already open.</source>
+            <translation>エクスプローラー、Finder、コマンドラインから開いたファイルを、すでに開いている RYTE ウィンドウに送ります。</translation>
+        </message>
+        <message>
+            <source>HTML Preview</source>
+            <translation>HTML プレビュー</translation>
+        </message>
+        <message>
+            <source>Live Reload</source>
+            <translation>ライブ リロード</translation>
+        </message>
+        <message>
+            <source>Reload the preview when the HTML file or its CSS, JavaScript and images change.</source>
+            <translation>HTML ファイルやその CSS、JavaScript、画像が変わったらプレビューを再読み込みします。</translation>
+        </message>
+        <message>
+            <source>Live Reload Delay</source>
+            <translation>ライブ リロードの遅延</translation>
+        </message>
+        <message>
+            <source>Milliseconds to wait after a change before reloading.</source>
+            <translation>変更後、再読み込みするまで待つ時間 (ミリ秒) です。</translation>
+        </message>
+        <message>
+            <source>Update While Typing</source>
+            <translation>入力中に更新</translation>
+        </message>
+        <message>
+            <source>Show unsaved edits of the open HTML file in the preview.</source>
+            <translation>開いている HTML ファイルの未保存の編集をプレビューに表示します。</translation>
+        </message>
+        <message>
+            <source>JavaScript</source>
+            <translation>JavaScript</translation>
+        </message>
+        <message>
+            <source>Run JavaScript in the HTML preview.</source>
+            <translation>HTML プレビューで JavaScript を実行します。</translation>
+        </message>
+        <message>
+            <source>Open the HTML preview in a new editor group.</source>
+            <translation>HTML プレビューを新しいエディター グループで開きます。</translation>
+        </message>
+        <message>
+            <source>Web Browser</source>
+            <translation>Web ブラウザー</translation>
+        </message>
+        <message>
+            <source>Search URL</source>
+            <translation>検索 URL</translation>
+        </message>
+        <message>
+            <source>Address used for web searches; %s is replaced by the search terms.</source>
+            <translation>Web 検索に使うアドレスです。%s は検索語に置き換えられます。</translation>
+        </message>
+        <message>
+            <source>Home Page</source>
+            <translation>ホーム ページ</translation>
+        </message>
+        <message>
+            <source>Page opened by the Home button and new browser tabs. Empty shows the RYTE start page.</source>
+            <translation>ホーム ボタンと新しいブラウザー タブで開くページです。空の場合は RYTE のスタート ページを表示します。</translation>
+        </message>
+        <message>
+            <source>Dark Web Pages</source>
+            <translation>ダークな Web ページ</translation>
+        </message>
+        <message>
+            <source>Show web pages in dark mode when a dark RYTE theme is active.</source>
+            <translation>ダークな RYTE テーマのとき、Web ページをダーク モードで表示します。</translation>
+        </message>
+        <message>
+            <source>RYTE Style for Pages</source>
+            <translation>ページに RYTE スタイルを適用</translation>
+        </message>
+        <message>
+            <source>Use RYTE's interface font, scrollbars and selection color on web pages.</source>
+            <translation>Web ページで RYTE のインターフェイス フォント、スクロールバー、選択色を使います。</translation>
+        </message>
+        <message>
+            <source>Run JavaScript on web pages.</source>
+            <translation>Web ページで JavaScript を実行します。</translation>
+        </message>
+        <message>
+            <source>Page Zoom</source>
+            <translation>ページのズーム</translation>
+        </message>
+        <message>
+            <source>Default zoom of web pages in percent.</source>
+            <translation>Web ページの既定のズーム (パーセント) です。</translation>
+        </message>
+        <message>
+            <source>Open Links in RYTE</source>
+            <translation>リンクを RYTE で開く</translation>
+        </message>
+        <message>
+            <source>Open links that would open a new window in a new RYTE browser tab.</source>
+            <translation>新しいウィンドウで開くリンクを RYTE の新しいブラウザー タブで開きます。</translation>
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -6339,6 +6690,18 @@ Requires %1</source>
         <message>
             <source>Files or folders to open</source>
             <translation>開くファイルまたはフォルダー</translation>
+        </message>
+        <message>
+            <source>Let RYTE open these file types (comma separated, or "common"), then exit</source>
+            <translation>これらのファイルの種類を RYTE で開けるようにして終了 (カンマ区切り、または "common")</translation>
+        </message>
+        <message>
+            <source>Remove every file type RYTE registered, then exit</source>
+            <translation>RYTE が登録したファイルの種類をすべて削除して終了</translation>
+        </message>
+        <message>
+            <source>Open a new window instead of using the running one</source>
+            <translation>実行中のウィンドウを使わず新しいウィンドウを開く</translation>
         </message>
     </context>
 </TS>

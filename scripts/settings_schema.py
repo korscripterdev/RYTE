@@ -36,6 +36,7 @@ ON_OFF = [("on", "On"), ("off", "Off")]
 # ---------------------------------------------------------------------------
 category("Editor: Font & Display")
 S("editor.fontFamily", "font", "", "Font Family", "Editor font. Empty uses the theme's editor font.")
+S("editor.hangulFontFamily", "font", "D2Coding", "Hangul Font", "Font used only for Korean (Hangul) characters in the editor and terminal. Latin text keeps the editor font. Empty uses the system fallback.")
 S("editor.fontSize", "int", 0, "Font Size", "Editor font size in pixels. 0 uses the theme's size.", min=0, max=72)
 S("editor.fontWeight", "enum", "normal", "Font Weight", "Weight of the editor font.",
   options=[("light", "Light"), ("normal", "Normal"), ("medium", "Medium"), ("bold", "Bold")])
@@ -169,6 +170,8 @@ S("files.encodingBom", "enum", "auto", "UTF-8 BOM", "Whether saved files start w
 S("files.maxSizeMB", "int", 50, "Largest File to Open", "Files larger than this (MB) are not opened in the editor.", min=1, max=2048)
 S("files.reloadOnExternalChange", "bool", True, "Reload Changed Files", "Reload files changed outside RYTE when they have no unsaved edits.")
 S("files.defaultLanguage", "string", "", "Default Language", "Language mode for new untitled files (e.g. python). Empty means plain text.")
+S("files.svgOpenMode", "enum", "ask", "Open SVG Files", "How SVG files are opened.",
+  options=[("ask", "Ask every time"), ("image", "As an image"), ("code", "As code")])
 S("files.confirmDelete", "bool", True, "Confirm Delete", "Ask before moving files to the trash.")
 S("files.exclude", "list", [".git", ".DS_Store", "Thumbs.db", "__pycache__"], "Exclude", "File and folder names hidden from the explorer and quick open (wildcards allowed).")
 
@@ -254,6 +257,7 @@ S("window.confirmBeforeClose", "bool", False, "Confirm Before Closing", "Ask bef
 S("window.nativeTitleBar", "bool", True, "Dark Title Bar", "Tint the system title bar to match dark themes (Windows).")
 S("window.menuBarVisibility", "enum", "visible", "Menu Bar", "Visibility of the menu bar (Windows).",
   options=[("visible", "Visible"), ("hidden", "Hidden")])
+S("window.singleInstance", "bool", True, "Open Files in the Running Window", "Files opened from File Explorer, Finder or the command line go to the RYTE window that is already open.")
 
 # ---------------------------------------------------------------------------
 category("Appearance")
@@ -431,6 +435,24 @@ S("media.autoplay", "bool", False, "Autoplay", "Start playing audio and video fi
 S("media.loop", "bool", False, "Loop", "Repeat audio and video from the start when they end.")
 S("media.volume", "int", 80, "Volume", "Initial playback volume in percent.", min=0, max=100)
 S("media.seekStep", "int", 5, "Seek Step", "Seconds skipped with the Left/Right arrow keys.", min=1, max=60)
+
+# ---------------------------------------------------------------------------
+category("HTML Preview")
+S("htmlPreview.liveReload", "bool", True, "Live Reload", "Reload the preview when the HTML file or its CSS, JavaScript and images change.")
+S("htmlPreview.liveReloadDelay", "int", 300, "Live Reload Delay", "Milliseconds to wait after a change before reloading.", min=0, max=5000)
+S("htmlPreview.updateWhileTyping", "bool", True, "Update While Typing", "Show unsaved edits of the open HTML file in the preview.")
+S("htmlPreview.javascript", "bool", True, "JavaScript", "Run JavaScript in the HTML preview.")
+S("htmlPreview.openToSide", "bool", True, "Open Preview to the Side", "Open the HTML preview in a new editor group.")
+
+# ---------------------------------------------------------------------------
+category("Web Browser")
+S("browser.searchUrl", "string", "https://www.google.com/search?q=%s", "Search URL", "Address used for web searches; %s is replaced by the search terms.")
+S("browser.homePage", "string", "", "Home Page", "Page opened by the Home button and new browser tabs. Empty shows the RYTE start page.")
+S("browser.forceDarkMode", "bool", True, "Dark Web Pages", "Show web pages in dark mode when a dark RYTE theme is active.")
+S("browser.themeStyle", "bool", True, "RYTE Style for Pages", "Use RYTE's interface font, scrollbars and selection color on web pages.")
+S("browser.javascript", "bool", True, "JavaScript", "Run JavaScript on web pages.")
+S("browser.zoom", "int", 100, "Page Zoom", "Default zoom of web pages in percent.", min=25, max=500)
+S("browser.openLinksInRyte", "bool", True, "Open Links in RYTE", "Open links that would open a new window in a new RYTE browser tab.")
 
 # Theme color overrides (one per color in the theme schema).
 category("Theme Colors")

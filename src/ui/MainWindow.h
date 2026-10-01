@@ -12,6 +12,7 @@ class DebugPanel;
 class DebugToolbar;
 class Backdrop;
 class CodeEditorTab;
+class ImageViewer;
 class CommandPalette;
 class EditorTab;
 class ExplorerPanel;
@@ -41,6 +42,8 @@ public:
 	explicit MainWindow(QWidget *parent = nullptr);
 
 	void openFolder(const QString &path);
+	// Files and folders handed over by the system or a second launch.
+	void openPaths(const QStringList &paths);
 	EditorTab *openFile(const QString &path, int line = -1, int column = 0);
 	void restoreSession();
 	void ensureWelcome(); // shows the welcome page when no editor is open
@@ -94,6 +97,9 @@ private:
 	void openThemeStudio();
 	void openSettings();
 	void openMarkdownPreview();
+	void openPreviewFor(const QString &path);
+	void openBrowser(const QUrl &url = QUrl(), bool focusAddress = false);
+	void openHtmlPreview(CodeEditorTab *source, const QString &path);
 	void newUntitled();
 	void applyWorkspaceEdit(const LspWorkspaceEdit &edit);
 
@@ -133,6 +139,9 @@ private:
 	void showAbout();
 	void openHelp(const QString &section = QString());
 	void openAsText(EditorTab *placeholder, const QString &path);
+	void openAsImage(EditorTab *placeholder, const QString &path);
+	void replaceTab(EditorTab *oldTab, EditorTab *newTab);
+	ImageViewer *createImageViewer(const QString &path, QWidget *parent);
 
 	QString m_root;
 	Backdrop *m_backdrop = nullptr;

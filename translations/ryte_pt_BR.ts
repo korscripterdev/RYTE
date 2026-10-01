@@ -13,6 +13,49 @@
         </message>
     </context>
     <context>
+        <name>BrowserTab</name>
+        <message>
+            <source>Back (Alt+Left)</source>
+            <translation>Voltar (Alt+Left)</translation>
+        </message>
+        <message>
+            <source>Forward (Alt+Right)</source>
+            <translation>Avançar (Alt+Right)</translation>
+        </message>
+        <message>
+            <source>Reload (Ctrl+R)</source>
+            <translation>Recarregar (Ctrl+R)</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Início</translation>
+        </message>
+        <message>
+            <source>Search Google or type a URL</source>
+            <translation>Pesquise no Google ou digite uma URL</translation>
+        </message>
+        <message>
+            <source>Find in page</source>
+            <translation>Localizar na página</translation>
+        </message>
+        <message>
+            <source>Developer Tools (F12)</source>
+            <translation>Ferramentas do desenvolvedor (F12)</translation>
+        </message>
+        <message>
+            <source>Open in System Browser</source>
+            <translation>Abrir no navegador do sistema</translation>
+        </message>
+        <message>
+            <source>New Tab</source>
+            <translation>Nova guia</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Parar</translation>
+        </message>
+    </context>
+    <context>
         <name>CodeEditor</name>
         <message>
             <source>All occurrences are selected</source>
@@ -123,6 +166,14 @@ Ctrl+. para correções rápidas</translation>
         <message>
             <source>Document formatted</source>
             <translation>Documento formatado</translation>
+        </message>
+        <message>
+            <source>Search on the Web</source>
+            <translation>Pesquisar na web</translation>
+        </message>
+        <message>
+            <source>Open as Image</source>
+            <translation>Abrir como imagem</translation>
         </message>
     </context>
     <context>
@@ -524,6 +575,10 @@ Ctrl+. para correções rápidas</translation>
             <source>Open in Terminal</source>
             <translation>Abrir no terminal</translation>
         </message>
+        <message>
+            <source>Open Preview</source>
+            <translation>Abrir visualização</translation>
+        </message>
     </context>
     <context>
         <name>FileActions</name>
@@ -554,6 +609,86 @@ Ctrl+. para correções rápidas</translation>
         <message>
             <source>Save a Copy As…</source>
             <translation>Salvar uma cópia como…</translation>
+        </message>
+    </context>
+    <context>
+        <name>FileAssociations</name>
+        <message>
+            <source>File associations come from the app bundle on this system.</source>
+            <translation>Neste sistema, as associações de arquivos vêm do pacote do aplicativo.</translation>
+        </message>
+        <message>
+            <source>%1 file</source>
+            <translation>Arquivo %1</translation>
+        </message>
+        <message>
+            <source>Open with RYTE</source>
+            <translation>Abrir com o RYTE</translation>
+        </message>
+        <message>
+            <source>Windows did not accept the changes to the registry.</source>
+            <translation>O Windows não aceitou as alterações no registro.</translation>
+        </message>
+    </context>
+    <context>
+        <name>FileAssociationsDialog</name>
+        <message>
+            <source>File Associations</source>
+            <translation>Associações de arquivos</translation>
+        </message>
+        <message>
+            <source>Choose the file types that RYTE can open from File Explorer. RYTE is added to "Open with"; the first time you open a type, Windows asks which app to use — pick RYTE and "Always".</source>
+            <translation>Escolha os tipos de arquivo que o RYTE pode abrir pelo Explorador de Arquivos. O RYTE é adicionado a "Abrir com"; na primeira vez que você abrir um tipo, o Windows pergunta qual aplicativo usar — escolha o RYTE e "Sempre".</translation>
+        </message>
+        <message>
+            <source>Filter extensions (e.g. py)</source>
+            <translation>Filtrar extensões (ex.: py)</translation>
+        </message>
+        <message>
+            <source>Common</source>
+            <translation>Comuns</translation>
+        </message>
+        <message>
+            <source>All</source>
+            <translation>Tudo</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Nenhum</translation>
+        </message>
+        <message>
+            <source>Add "Open with RYTE" to the File Explorer context menu for files and folders</source>
+            <translation>Adicionar "Abrir com o RYTE" ao menu de contexto do Explorador de Arquivos para arquivos e pastas</translation>
+        </message>
+        <message>
+            <source>Remove All</source>
+            <translation>Remover tudo</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancelar</translation>
+        </message>
+        <message>
+            <source>Apply</source>
+            <translation>Aplicar</translation>
+        </message>
+        <message>
+            <source>RYTE no longer opens any file types.</source>
+            <translation>O RYTE não abre mais nenhum tipo de arquivo.</translation>
+        </message>
+        <message numerus="yes">
+            <source>RYTE can now open %n file type(s).</source>
+            <translation>
+                <numerusform>Agora o RYTE pode abrir %n tipo de arquivo.</numerusform>
+                <numerusform>Agora o RYTE pode abrir %n tipos de arquivo.</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file type(s) selected</source>
+            <translation>
+                <numerusform>%n tipo de arquivo selecionado</numerusform>
+                <numerusform>%n tipos de arquivo selecionados</numerusform>
+            </translation>
         </message>
     </context>
     <context>
@@ -1116,6 +1251,37 @@ Decimal: %3</translation>
         </message>
     </context>
     <context>
+        <name>HtmlPreview</name>
+        <message>
+            <source>Live: reload when the HTML, CSS, JavaScript or images change</source>
+            <translation>Ao vivo: recarregar quando o HTML, CSS, JavaScript ou imagens mudarem</translation>
+        </message>
+        <message>
+            <source>Run JavaScript</source>
+            <translation>Executar JavaScript</translation>
+        </message>
+        <message>
+            <source>Reload</source>
+            <translation>Recarregar</translation>
+        </message>
+        <message>
+            <source>Developer Tools (F12)</source>
+            <translation>Ferramentas do desenvolvedor (F12)</translation>
+        </message>
+        <message>
+            <source>Open in RYTE Browser</source>
+            <translation>Abrir no navegador do RYTE</translation>
+        </message>
+        <message>
+            <source>Open in System Browser</source>
+            <translation>Abrir no navegador do sistema</translation>
+        </message>
+        <message>
+            <source>Preview %1</source>
+            <translation>Visualizar %1</translation>
+        </message>
+    </context>
+    <context>
         <name>ImageViewer</name>
         <message>
             <source>Cannot display this image</source>
@@ -1144,6 +1310,10 @@ Decimal: %3</translation>
         <message>
             <source>Actual Size (100%)</source>
             <translation>Tamanho real (100%)</translation>
+        </message>
+        <message>
+            <source>Open as Code</source>
+            <translation>Abrir como código</translation>
         </message>
     </context>
     <context>
@@ -1729,10 +1899,6 @@ Decimal: %3</translation>
             <translation>Ctrl+\</translation>
         </message>
         <message>
-            <source>Open Markdown Preview</source>
-            <translation>Abrir visualização do Markdown</translation>
-        </message>
-        <message>
             <source>Ctrl+Shift+V</source>
             <translation>Ctrl+Shift+V</translation>
         </message>
@@ -2055,10 +2221,6 @@ Decimal: %3</translation>
         <message>
             <source>Untitled-%1</source>
             <translation>Sem título-%1</translation>
-        </message>
-        <message>
-            <source>Open a Markdown file to preview it</source>
-            <translation>Abra um arquivo Markdown para visualizá-lo</translation>
         </message>
         <message>
             <source>Applied %1 change(s) in %2 file(s)</source>
@@ -2422,6 +2584,50 @@ Decimal: %3</translation>
             <source>Made by</source>
             <translation>Feito por</translation>
         </message>
+        <message>
+            <source>Web Browser</source>
+            <translation>Navegador web</translation>
+        </message>
+        <message>
+            <source>File Associations…</source>
+            <translation>Associações de arquivos…</translation>
+        </message>
+        <message>
+            <source>Open Preview (Markdown / HTML)</source>
+            <translation>Abrir visualização (Markdown / HTML)</translation>
+        </message>
+        <message>
+            <source>Search the Web…</source>
+            <translation>Pesquisar na web…</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+W</source>
+            <translation>Ctrl+K, Ctrl+W</translation>
+        </message>
+        <message>
+            <source>How do you want to open %1?</source>
+            <translation>Como você quer abrir %1?</translation>
+        </message>
+        <message>
+            <source>As an Image</source>
+            <translation>Como imagem</translation>
+        </message>
+        <message>
+            <source>As Code</source>
+            <translation>Como código</translation>
+        </message>
+        <message>
+            <source>Remember my choice</source>
+            <translation>Lembrar minha escolha</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no HTML preview</source>
+            <translation>Esta compilação do RYTE não tem visualização de HTML</translation>
+        </message>
+        <message>
+            <source>Open a Markdown or HTML file to preview it</source>
+            <translation>Abra um arquivo Markdown ou HTML para visualizá-lo</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownPreview</name>
@@ -2643,6 +2849,21 @@ Requer %1</translation>
                 <numerusform>%n referência a “%1”</numerusform>
                 <numerusform>%n referências a “%1”</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>RyteWeb</name>
+        <message>
+            <source>Save Download</source>
+            <translation>Salvar download</translation>
+        </message>
+        <message>
+            <source>Search Google or type a URL</source>
+            <translation>Pesquise no Google ou digite uma URL</translation>
+        </message>
+        <message>
+            <source>New Tab</source>
+            <translation>Nova guia</translation>
         </message>
     </context>
     <context>
@@ -5666,6 +5887,138 @@ Requer %1</translation>
             <source>Seconds skipped with the Left/Right arrow keys.</source>
             <translation>Segundos pulados com as setas esquerda/direita.</translation>
         </message>
+        <message>
+            <source>Hangul Font</source>
+            <translation>Fonte para hangul</translation>
+        </message>
+        <message>
+            <source>Font used only for Korean (Hangul) characters in the editor and terminal. Latin text keeps the editor font. Empty uses the system fallback.</source>
+            <translation>Fonte usada só para caracteres coreanos (hangul) no editor e no terminal. O texto latino mantém a fonte do editor. Vazio usa a fonte alternativa do sistema.</translation>
+        </message>
+        <message>
+            <source>Open SVG Files</source>
+            <translation>Abrir arquivos SVG</translation>
+        </message>
+        <message>
+            <source>How SVG files are opened.</source>
+            <translation>Como os arquivos SVG são abertos.</translation>
+        </message>
+        <message>
+            <source>Ask every time</source>
+            <translation>Perguntar sempre</translation>
+        </message>
+        <message>
+            <source>As an image</source>
+            <translation>Como imagem</translation>
+        </message>
+        <message>
+            <source>As code</source>
+            <translation>Como código</translation>
+        </message>
+        <message>
+            <source>Open Files in the Running Window</source>
+            <translation>Abrir arquivos na janela em execução</translation>
+        </message>
+        <message>
+            <source>Files opened from File Explorer, Finder or the command line go to the RYTE window that is already open.</source>
+            <translation>Arquivos abertos pelo Explorador de Arquivos, Finder ou linha de comando vão para a janela do RYTE que já está aberta.</translation>
+        </message>
+        <message>
+            <source>HTML Preview</source>
+            <translation>Visualização de HTML</translation>
+        </message>
+        <message>
+            <source>Live Reload</source>
+            <translation>Recarga ao vivo</translation>
+        </message>
+        <message>
+            <source>Reload the preview when the HTML file or its CSS, JavaScript and images change.</source>
+            <translation>Recarrega a visualização quando o arquivo HTML ou seus CSS, JavaScript e imagens mudam.</translation>
+        </message>
+        <message>
+            <source>Live Reload Delay</source>
+            <translation>Atraso da recarga ao vivo</translation>
+        </message>
+        <message>
+            <source>Milliseconds to wait after a change before reloading.</source>
+            <translation>Milissegundos de espera após uma alteração antes de recarregar.</translation>
+        </message>
+        <message>
+            <source>Update While Typing</source>
+            <translation>Atualizar enquanto digita</translation>
+        </message>
+        <message>
+            <source>Show unsaved edits of the open HTML file in the preview.</source>
+            <translation>Mostra na visualização as edições não salvas do arquivo HTML aberto.</translation>
+        </message>
+        <message>
+            <source>JavaScript</source>
+            <translation>JavaScript</translation>
+        </message>
+        <message>
+            <source>Run JavaScript in the HTML preview.</source>
+            <translation>Executa JavaScript na visualização de HTML.</translation>
+        </message>
+        <message>
+            <source>Open the HTML preview in a new editor group.</source>
+            <translation>Abre a visualização de HTML em um novo grupo de editores.</translation>
+        </message>
+        <message>
+            <source>Web Browser</source>
+            <translation>Navegador web</translation>
+        </message>
+        <message>
+            <source>Search URL</source>
+            <translation>URL de pesquisa</translation>
+        </message>
+        <message>
+            <source>Address used for web searches; %s is replaced by the search terms.</source>
+            <translation>Endereço usado para pesquisas na web; %s é substituído pelos termos pesquisados.</translation>
+        </message>
+        <message>
+            <source>Home Page</source>
+            <translation>Página inicial</translation>
+        </message>
+        <message>
+            <source>Page opened by the Home button and new browser tabs. Empty shows the RYTE start page.</source>
+            <translation>Página aberta pelo botão Início e por novas guias do navegador. Vazio mostra a página inicial do RYTE.</translation>
+        </message>
+        <message>
+            <source>Dark Web Pages</source>
+            <translation>Páginas web escuras</translation>
+        </message>
+        <message>
+            <source>Show web pages in dark mode when a dark RYTE theme is active.</source>
+            <translation>Mostra as páginas web no modo escuro quando um tema escuro do RYTE está ativo.</translation>
+        </message>
+        <message>
+            <source>RYTE Style for Pages</source>
+            <translation>Estilo do RYTE nas páginas</translation>
+        </message>
+        <message>
+            <source>Use RYTE's interface font, scrollbars and selection color on web pages.</source>
+            <translation>Usa a fonte da interface, as barras de rolagem e a cor de seleção do RYTE nas páginas web.</translation>
+        </message>
+        <message>
+            <source>Run JavaScript on web pages.</source>
+            <translation>Executa JavaScript nas páginas web.</translation>
+        </message>
+        <message>
+            <source>Page Zoom</source>
+            <translation>Zoom da página</translation>
+        </message>
+        <message>
+            <source>Default zoom of web pages in percent.</source>
+            <translation>Zoom padrão das páginas web em porcentagem.</translation>
+        </message>
+        <message>
+            <source>Open Links in RYTE</source>
+            <translation>Abrir links no RYTE</translation>
+        </message>
+        <message>
+            <source>Open links that would open a new window in a new RYTE browser tab.</source>
+            <translation>Abre links que abririam uma nova janela em uma nova guia do navegador do RYTE.</translation>
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -6350,6 +6703,18 @@ Requer %1</translation>
         <message>
             <source>Files or folders to open</source>
             <translation>Arquivos ou pastas a abrir</translation>
+        </message>
+        <message>
+            <source>Let RYTE open these file types (comma separated, or "common"), then exit</source>
+            <translation>Permite que o RYTE abra esses tipos de arquivo (separados por vírgula, ou "common") e sai</translation>
+        </message>
+        <message>
+            <source>Remove every file type RYTE registered, then exit</source>
+            <translation>Remove todos os tipos de arquivo registrados pelo RYTE e sai</translation>
+        </message>
+        <message>
+            <source>Open a new window instead of using the running one</source>
+            <translation>Abrir uma nova janela em vez de usar a que está em execução</translation>
         </message>
     </context>
 </TS>

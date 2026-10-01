@@ -60,4 +60,6 @@ private:
 	QList<Row> m_rows;
 	QHash<QString, QWidget *> m_headers;
 	bool m_updating = false;
+	bool m_scrollingFromList = false;
+	void syncCategoryToScroll();
 };

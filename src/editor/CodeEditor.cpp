@@ -10,6 +10,7 @@
 #include <QAbstractItemView>
 #include <QApplication>
 #include <QClipboard>
+#include <QFileInfo>
 #include <QCompleter>
 #include <QInputDialog>
 #include <QMenu>
@@ -2332,6 +2333,11 @@ void CodeEditor::contextMenuEvent(QContextMenuEvent *event)
 	menu.addAction(tr("Rename Symbol\tF2"), this, &CodeEditor::renameSymbol)->setEnabled(!isReadOnly());
 	menu.addAction(tr("Quick Fix…\tCtrl+."), this, &CodeEditor::showCodeActions)->setEnabled(lsp);
 	menu.addSeparator();
+	const QString selected = textCursor().selectedText().replace(QChar::ParagraphSeparator, QLatin1Char(' ')).trimmed();
+	if (!selected.isEmpty() && selected.size() < 300) {
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("globe")), tr("Search on the Web"), this, [this, selected] { emit searchWebRequested(selected); });
+		menu.addSeparator();
+	}
 	menu.addAction(tr("Cut"), this, &QPlainTextEdit::cut)->setEnabled(!isReadOnly() && textCursor().hasSelection());
 	menu.addAction(tr("Copy"), this, &QPlainTextEdit::copy)->setEnabled(textCursor().hasSelection());
 	menu.addAction(tr("Paste"), this, &QPlainTextEdit::paste)->setEnabled(!isReadOnly());
@@ -2342,6 +2348,11 @@ void CodeEditor::contextMenuEvent(QContextMenuEvent *event)
 	menu.addSeparator();
 	menu.addAction(tr("Fold All"), this, &CodeEditor::foldAll);
 	menu.addAction(tr("Unfold All"), this, &CodeEditor::unfoldAll);
+	const QString suffix = QFileInfo(m_filePath).suffix().toLower();
+	if (suffix == QLatin1String("svg") || suffix == QLatin1String("svgz")) {
+		menu.addSeparator();
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("image")), tr("Open as Image"), this, [this] { emit openAsImageRequested(m_filePath); });
+	}
 	menu.exec(event->globalPos());
 }
 

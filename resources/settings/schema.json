@@ -12,6 +12,13 @@
 					"description": "Editor font. Empty uses the theme's editor font."
 				},
 				{
+					"key": "editor.hangulFontFamily",
+					"type": "font",
+					"default": "D2Coding",
+					"title": "Hangul Font",
+					"description": "Font used only for Korean (Hangul) characters in the editor and terminal. Latin text keeps the editor font. Empty uses the system fallback."
+				},
+				{
 					"key": "editor.fontSize",
 					"type": "int",
 					"default": 0,
@@ -1084,6 +1091,27 @@
 					"description": "Language mode for new untitled files (e.g. python). Empty means plain text."
 				},
 				{
+					"key": "files.svgOpenMode",
+					"type": "enum",
+					"default": "ask",
+					"title": "Open SVG Files",
+					"description": "How SVG files are opened.",
+					"options": [
+						{
+							"value": "ask",
+							"label": "Ask every time"
+						},
+						{
+							"value": "image",
+							"label": "As an image"
+						},
+						{
+							"value": "code",
+							"label": "As code"
+						}
+					]
+				},
+				{
 					"key": "files.confirmDelete",
 					"type": "bool",
 					"default": true,
@@ -1698,6 +1726,13 @@
 							"label": "Hidden"
 						}
 					]
+				},
+				{
+					"key": "window.singleInstance",
+					"type": "bool",
+					"default": true,
+					"title": "Open Files in the Running Window",
+					"description": "Files opened from File Explorer, Finder or the command line go to the RYTE window that is already open."
 				}
 			]
 		},
@@ -2979,6 +3014,104 @@
 					"description": "Seconds skipped with the Left/Right arrow keys.",
 					"min": 1,
 					"max": 60
+				}
+			]
+		},
+		{
+			"name": "HTML Preview",
+			"settings": [
+				{
+					"key": "htmlPreview.liveReload",
+					"type": "bool",
+					"default": true,
+					"title": "Live Reload",
+					"description": "Reload the preview when the HTML file or its CSS, JavaScript and images change."
+				},
+				{
+					"key": "htmlPreview.liveReloadDelay",
+					"type": "int",
+					"default": 300,
+					"title": "Live Reload Delay",
+					"description": "Milliseconds to wait after a change before reloading.",
+					"min": 0,
+					"max": 5000
+				},
+				{
+					"key": "htmlPreview.updateWhileTyping",
+					"type": "bool",
+					"default": true,
+					"title": "Update While Typing",
+					"description": "Show unsaved edits of the open HTML file in the preview."
+				},
+				{
+					"key": "htmlPreview.javascript",
+					"type": "bool",
+					"default": true,
+					"title": "JavaScript",
+					"description": "Run JavaScript in the HTML preview."
+				},
+				{
+					"key": "htmlPreview.openToSide",
+					"type": "bool",
+					"default": true,
+					"title": "Open Preview to the Side",
+					"description": "Open the HTML preview in a new editor group."
+				}
+			]
+		},
+		{
+			"name": "Web Browser",
+			"settings": [
+				{
+					"key": "browser.searchUrl",
+					"type": "string",
+					"default": "https://www.google.com/search?q=%s",
+					"title": "Search URL",
+					"description": "Address used for web searches; %s is replaced by the search terms."
+				},
+				{
+					"key": "browser.homePage",
+					"type": "string",
+					"default": "",
+					"title": "Home Page",
+					"description": "Page opened by the Home button and new browser tabs. Empty shows the RYTE start page."
+				},
+				{
+					"key": "browser.forceDarkMode",
+					"type": "bool",
+					"default": true,
+					"title": "Dark Web Pages",
+					"description": "Show web pages in dark mode when a dark RYTE theme is active."
+				},
+				{
+					"key": "browser.themeStyle",
+					"type": "bool",
+					"default": true,
+					"title": "RYTE Style for Pages",
+					"description": "Use RYTE's interface font, scrollbars and selection color on web pages."
+				},
+				{
+					"key": "browser.javascript",
+					"type": "bool",
+					"default": true,
+					"title": "JavaScript",
+					"description": "Run JavaScript on web pages."
+				},
+				{
+					"key": "browser.zoom",
+					"type": "int",
+					"default": 100,
+					"title": "Page Zoom",
+					"description": "Default zoom of web pages in percent.",
+					"min": 25,
+					"max": 500
+				},
+				{
+					"key": "browser.openLinksInRyte",
+					"type": "bool",
+					"default": true,
+					"title": "Open Links in RYTE",
+					"description": "Open links that would open a new window in a new RYTE browser tab."
 				}
 			]
 		},

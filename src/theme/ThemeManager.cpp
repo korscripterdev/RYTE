@@ -1,5 +1,6 @@
 #include "theme/ThemeManager.h"
 
+#include "core/Fonts.h"
 #include "core/Settings.h"
 
 #include <QTimer>
@@ -62,7 +63,7 @@ ThemeManager::ThemeManager()
 	connect(Settings::notifier(), &Settings::Notifier::changed, this, [this](const QString &key) {
 		static const QStringList prefixes = { "workbench.colors.", "workbench.radius.", "workbench.borderWidth", "workbench.panelGap",
 			"workbench.windowOpacity", "workbench.panelOpacity", "workbench.background", "workbench.iconSize", "workbench.uiFont",
-			"workbench.motion.", "editor.font", "editor.letterSpacing", "editor.cursorSmoothCaretAnimation", "editor.smoothScrolling",
+			"workbench.motion.", "editor.font", "editor.hangul", "editor.letterSpacing", "editor.cursorSmoothCaretAnimation", "editor.smoothScrolling",
 			"editor.cursorBlinking", "workbench.colorTheme" };
 		for (const QString &p : prefixes) {
 			if (key.startsWith(p)) {
@@ -242,8 +243,10 @@ void ThemeManager::setTheme(const Theme &chosen, bool persist)
 	app->setPalette(pal);
 
 	QFont uiFont = app->font();
-	if (!theme.uiFontFamily.isEmpty()) {
-		uiFont.setFamily(theme.uiFontFamily);
+	// The theme's font, or the bundled Pretendard; the system font only as a last resort.
+	const QString uiFamily = theme.uiFontFamily.isEmpty() ? Fonts::interfaceFamily() : theme.uiFontFamily;
+	if (!uiFamily.isEmpty()) {
+		uiFont.setFamily(uiFamily);
 	}
 	uiFont.setPixelSize(qMax(9, theme.uiFontSize));
 	app->setFont(uiFont);
@@ -322,7 +325,7 @@ QStringList ThemeManager::iconNames()
 		"eye", "layout", "sidebar-left", "sidebar-left-on", "sidebar-right", "sidebar-right-on",
 		"panel-bottom", "panel-bottom-on", "split", "list-tree",
 		"bug", "continue", "pause", "step-over", "step-into", "step-out", "restart", "stop", "breakpoint",
-		"copy", "save", "music", "video", "volume", "volume-off", "repeat", "zoom-in", "zoom-out", "fullscreen", "help", "pipette",
+		"copy", "save", "music", "video", "volume", "volume-off", "repeat", "zoom-in", "zoom-out", "fullscreen", "help", "pipette", "globe", "home", "arrow-left", "arrow-right", "external", "devtools", "live", "code-js",
 	};
 }
 
@@ -434,8 +437,21 @@ QFont ThemeManager::editorFont() const
 			}
 		}
 	}
+	// Hangul comes from a separate font (D2Coding by default) while Latin text keeps the
+	// editor font: Qt falls back to the next family only for characters the first one lacks.
+	QStringList families;
 	if (!family.isEmpty()) {
-		f.setFamily(family);
+		families << family;
+	}
+	QString hangul = Settings::stringValue("editor.hangulFontFamily");
+	if (hangul == QLatin1String("D2Coding") && !Fonts::hangulCodeFamily().isEmpty()) {
+		hangul = Fonts::hangulCodeFamily();
+	}
+	if (!hangul.isEmpty() && !families.contains(hangul)) {
+		families << hangul;
+	}
+	if (!families.isEmpty()) {
+		f.setFamilies(families);
 	}
 	f.setStyleHint(QFont::Monospace);
 	f.setPixelSize(qMax(8, m_theme.editorFontSize));
@@ -583,6 +599,9 @@ QSplitter::handle { background: transparent; }
 QDialog { background: %9; }
 QGroupBox { border: %4 solid %5; border-radius: %10; margin-top: 18px; padding: 10px; }
 QGroupBox::title { subcontrol-origin: margin; left: 12px; color: %11; }
+QWidget#RyteMain > QMenu, QWidget#RyteMain > QFrame#Popup, QWidget#RyteMain > QFrame#Toast,
+QWidget#RyteMain > QListView#CompletionPopup { background: %3; }
+QWidget#RyteMain > QDialog { background: %9; }
 )").arg(rs, hover, elevated, bw, border, rl, accent, accentText, rgba(t.color("background")), rm, muted);
 
 	return qss;

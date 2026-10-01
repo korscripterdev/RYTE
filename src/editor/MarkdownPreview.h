@@ -6,7 +6,7 @@
 #include <QTimer>
 
 class CodeEditorTab;
-class QTextBrowser;
+class ReadableBrowser;
 
 // Live preview of a Markdown document that follows edits in its source tab.
 class MarkdownPreview : public EditorTab
@@ -23,6 +23,6 @@ private:
 	void render();
 
 	QPointer<CodeEditorTab> m_source;
-	QTextBrowser *m_view;
+	ReadableBrowser *m_view;
 	QTimer m_timer;
 };

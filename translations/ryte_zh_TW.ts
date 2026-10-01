@@ -13,6 +13,49 @@
         </message>
     </context>
     <context>
+        <name>BrowserTab</name>
+        <message>
+            <source>Back (Alt+Left)</source>
+            <translation>上一頁 (Alt+Left)</translation>
+        </message>
+        <message>
+            <source>Forward (Alt+Right)</source>
+            <translation>下一頁 (Alt+Right)</translation>
+        </message>
+        <message>
+            <source>Reload (Ctrl+R)</source>
+            <translation>重新載入 (Ctrl+R)</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>首頁</translation>
+        </message>
+        <message>
+            <source>Search Google or type a URL</source>
+            <translation>搜尋 Google 或輸入網址</translation>
+        </message>
+        <message>
+            <source>Find in page</source>
+            <translation>在頁面中尋找</translation>
+        </message>
+        <message>
+            <source>Developer Tools (F12)</source>
+            <translation>開發人員工具 (F12)</translation>
+        </message>
+        <message>
+            <source>Open in System Browser</source>
+            <translation>在系統瀏覽器中開啟</translation>
+        </message>
+        <message>
+            <source>New Tab</source>
+            <translation>新分頁</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+    </context>
+    <context>
         <name>CodeEditor</name>
         <message>
             <source>All occurrences are selected</source>
@@ -121,6 +164,14 @@ Ctrl+. for quick fixes</source>
         <message>
             <source>Document formatted</source>
             <translation>已格式化文件</translation>
+        </message>
+        <message>
+            <source>Search on the Web</source>
+            <translation>在網路上搜尋</translation>
+        </message>
+        <message>
+            <source>Open as Image</source>
+            <translation>以影像開啟</translation>
         </message>
     </context>
     <context>
@@ -522,6 +573,10 @@ Ctrl+. for quick fixes</source>
             <source>Open in Terminal</source>
             <translation>在終端機中開啟</translation>
         </message>
+        <message>
+            <source>Open Preview</source>
+            <translation>開啟預覽</translation>
+        </message>
     </context>
     <context>
         <name>FileActions</name>
@@ -552,6 +607,84 @@ Ctrl+. for quick fixes</source>
         <message>
             <source>Save a Copy As…</source>
             <translation>另存複本…</translation>
+        </message>
+    </context>
+    <context>
+        <name>FileAssociations</name>
+        <message>
+            <source>File associations come from the app bundle on this system.</source>
+            <translation>在此系統上，檔案關聯由應用程式套件決定。</translation>
+        </message>
+        <message>
+            <source>%1 file</source>
+            <translation>%1 檔案</translation>
+        </message>
+        <message>
+            <source>Open with RYTE</source>
+            <translation>以 RYTE 開啟</translation>
+        </message>
+        <message>
+            <source>Windows did not accept the changes to the registry.</source>
+            <translation>Windows 未接受對登錄的變更。</translation>
+        </message>
+    </context>
+    <context>
+        <name>FileAssociationsDialog</name>
+        <message>
+            <source>File Associations</source>
+            <translation>檔案關聯</translation>
+        </message>
+        <message>
+            <source>Choose the file types that RYTE can open from File Explorer. RYTE is added to "Open with"; the first time you open a type, Windows asks which app to use — pick RYTE and "Always".</source>
+            <translation>選擇可從檔案總管以 RYTE 開啟的檔案類型。RYTE 會加入「開啟檔案」；第一次開啟某種類型時，Windows 會詢問要使用哪個應用程式——請選擇 RYTE 和「一律」。</translation>
+        </message>
+        <message>
+            <source>Filter extensions (e.g. py)</source>
+            <translation>篩選副檔名（例如 py）</translation>
+        </message>
+        <message>
+            <source>Common</source>
+            <translation>常用</translation>
+        </message>
+        <message>
+            <source>All</source>
+            <translation>全部</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>無</translation>
+        </message>
+        <message>
+            <source>Add "Open with RYTE" to the File Explorer context menu for files and folders</source>
+            <translation>在檔案總管的檔案與資料夾右鍵選單中加入「以 RYTE 開啟」</translation>
+        </message>
+        <message>
+            <source>Remove All</source>
+            <translation>全部移除</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>Apply</source>
+            <translation>套用</translation>
+        </message>
+        <message>
+            <source>RYTE no longer opens any file types.</source>
+            <translation>RYTE 不再開啟任何檔案類型。</translation>
+        </message>
+        <message numerus="yes">
+            <source>RYTE can now open %n file type(s).</source>
+            <translation>
+                <numerusform>RYTE 現在可以開啟 %n 種檔案類型。</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file type(s) selected</source>
+            <translation>
+                <numerusform>已選取 %n 種檔案類型</numerusform>
+            </translation>
         </message>
     </context>
     <context>
@@ -1109,6 +1242,37 @@ Decimal: %3</source>
         </message>
     </context>
     <context>
+        <name>HtmlPreview</name>
+        <message>
+            <source>Live: reload when the HTML, CSS, JavaScript or images change</source>
+            <translation>即時：HTML、CSS、JavaScript 或影像變更時重新載入</translation>
+        </message>
+        <message>
+            <source>Run JavaScript</source>
+            <translation>執行 JavaScript</translation>
+        </message>
+        <message>
+            <source>Reload</source>
+            <translation>重新載入</translation>
+        </message>
+        <message>
+            <source>Developer Tools (F12)</source>
+            <translation>開發人員工具 (F12)</translation>
+        </message>
+        <message>
+            <source>Open in RYTE Browser</source>
+            <translation>在 RYTE 瀏覽器中開啟</translation>
+        </message>
+        <message>
+            <source>Open in System Browser</source>
+            <translation>在系統瀏覽器中開啟</translation>
+        </message>
+        <message>
+            <source>Preview %1</source>
+            <translation>預覽 %1</translation>
+        </message>
+    </context>
+    <context>
         <name>ImageViewer</name>
         <message>
             <source>Cannot display this image</source>
@@ -1137,6 +1301,10 @@ Decimal: %3</source>
         <message>
             <source>Actual Size (100%)</source>
             <translation>實際大小 (100%)</translation>
+        </message>
+        <message>
+            <source>Open as Code</source>
+            <translation>以程式碼開啟</translation>
         </message>
     </context>
     <context>
@@ -1722,10 +1890,6 @@ Decimal: %3</source>
             <translation>Ctrl+\</translation>
         </message>
         <message>
-            <source>Open Markdown Preview</source>
-            <translation>開啟 Markdown 預覽</translation>
-        </message>
-        <message>
             <source>Ctrl+Shift+V</source>
             <translation>Ctrl+Shift+V</translation>
         </message>
@@ -2048,10 +2212,6 @@ Decimal: %3</source>
         <message>
             <source>Untitled-%1</source>
             <translation>未命名-%1</translation>
-        </message>
-        <message>
-            <source>Open a Markdown file to preview it</source>
-            <translation>開啟 Markdown 檔案以預覽</translation>
         </message>
         <message>
             <source>Applied %1 change(s) in %2 file(s)</source>
@@ -2413,6 +2573,50 @@ Decimal: %3</source>
             <source>Made by</source>
             <translation>作者</translation>
         </message>
+        <message>
+            <source>Web Browser</source>
+            <translation>網頁瀏覽器</translation>
+        </message>
+        <message>
+            <source>File Associations…</source>
+            <translation>檔案關聯…</translation>
+        </message>
+        <message>
+            <source>Open Preview (Markdown / HTML)</source>
+            <translation>開啟預覽 (Markdown / HTML)</translation>
+        </message>
+        <message>
+            <source>Search the Web…</source>
+            <translation>搜尋網路…</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+W</source>
+            <translation>Ctrl+K, Ctrl+W</translation>
+        </message>
+        <message>
+            <source>How do you want to open %1?</source>
+            <translation>要如何開啟 %1？</translation>
+        </message>
+        <message>
+            <source>As an Image</source>
+            <translation>作為影像</translation>
+        </message>
+        <message>
+            <source>As Code</source>
+            <translation>作為程式碼</translation>
+        </message>
+        <message>
+            <source>Remember my choice</source>
+            <translation>記住我的選擇</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no HTML preview</source>
+            <translation>此 RYTE 版本沒有 HTML 預覽</translation>
+        </message>
+        <message>
+            <source>Open a Markdown or HTML file to preview it</source>
+            <translation>請開啟 Markdown 或 HTML 檔案以預覽</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownPreview</name>
@@ -2633,6 +2837,21 @@ Requires %1</source>
             <translation>
                 <numerusform>對「%1」的 %n 個參考</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>RyteWeb</name>
+        <message>
+            <source>Save Download</source>
+            <translation>儲存下載</translation>
+        </message>
+        <message>
+            <source>Search Google or type a URL</source>
+            <translation>搜尋 Google 或輸入網址</translation>
+        </message>
+        <message>
+            <source>New Tab</source>
+            <translation>新分頁</translation>
         </message>
     </context>
     <context>
@@ -5656,6 +5875,138 @@ Requires %1</source>
             <source>Seconds skipped with the Left/Right arrow keys.</source>
             <translation>左/右方向鍵跳過的秒數。</translation>
         </message>
+        <message>
+            <source>Hangul Font</source>
+            <translation>韓文字型</translation>
+        </message>
+        <message>
+            <source>Font used only for Korean (Hangul) characters in the editor and terminal. Latin text keeps the editor font. Empty uses the system fallback.</source>
+            <translation>僅用於編輯器與終端機中韓文（諺文）字元的字型。拉丁文字仍使用編輯器字型。留空則使用系統後備字型。</translation>
+        </message>
+        <message>
+            <source>Open SVG Files</source>
+            <translation>開啟 SVG 檔案</translation>
+        </message>
+        <message>
+            <source>How SVG files are opened.</source>
+            <translation>SVG 檔案的開啟方式。</translation>
+        </message>
+        <message>
+            <source>Ask every time</source>
+            <translation>每次詢問</translation>
+        </message>
+        <message>
+            <source>As an image</source>
+            <translation>作為影像</translation>
+        </message>
+        <message>
+            <source>As code</source>
+            <translation>作為程式碼</translation>
+        </message>
+        <message>
+            <source>Open Files in the Running Window</source>
+            <translation>在執行中的視窗開啟檔案</translation>
+        </message>
+        <message>
+            <source>Files opened from File Explorer, Finder or the command line go to the RYTE window that is already open.</source>
+            <translation>從檔案總管、Finder 或命令列開啟的檔案會傳送到已開啟的 RYTE 視窗。</translation>
+        </message>
+        <message>
+            <source>HTML Preview</source>
+            <translation>HTML 預覽</translation>
+        </message>
+        <message>
+            <source>Live Reload</source>
+            <translation>即時重新載入</translation>
+        </message>
+        <message>
+            <source>Reload the preview when the HTML file or its CSS, JavaScript and images change.</source>
+            <translation>當 HTML 檔案或其 CSS、JavaScript 與影像變更時重新載入預覽。</translation>
+        </message>
+        <message>
+            <source>Live Reload Delay</source>
+            <translation>即時重新載入延遲</translation>
+        </message>
+        <message>
+            <source>Milliseconds to wait after a change before reloading.</source>
+            <translation>變更後等待多少毫秒再重新載入。</translation>
+        </message>
+        <message>
+            <source>Update While Typing</source>
+            <translation>輸入時更新</translation>
+        </message>
+        <message>
+            <source>Show unsaved edits of the open HTML file in the preview.</source>
+            <translation>在預覽中顯示已開啟 HTML 檔案尚未儲存的編輯。</translation>
+        </message>
+        <message>
+            <source>JavaScript</source>
+            <translation>JavaScript</translation>
+        </message>
+        <message>
+            <source>Run JavaScript in the HTML preview.</source>
+            <translation>在 HTML 預覽中執行 JavaScript。</translation>
+        </message>
+        <message>
+            <source>Open the HTML preview in a new editor group.</source>
+            <translation>在新的編輯器群組中開啟 HTML 預覽。</translation>
+        </message>
+        <message>
+            <source>Web Browser</source>
+            <translation>網頁瀏覽器</translation>
+        </message>
+        <message>
+            <source>Search URL</source>
+            <translation>搜尋網址</translation>
+        </message>
+        <message>
+            <source>Address used for web searches; %s is replaced by the search terms.</source>
+            <translation>用於網路搜尋的位址；%s 會被替換為搜尋字詞。</translation>
+        </message>
+        <message>
+            <source>Home Page</source>
+            <translation>首頁</translation>
+        </message>
+        <message>
+            <source>Page opened by the Home button and new browser tabs. Empty shows the RYTE start page.</source>
+            <translation>首頁按鈕與新瀏覽器分頁開啟的頁面。留空則顯示 RYTE 起始頁。</translation>
+        </message>
+        <message>
+            <source>Dark Web Pages</source>
+            <translation>深色網頁</translation>
+        </message>
+        <message>
+            <source>Show web pages in dark mode when a dark RYTE theme is active.</source>
+            <translation>使用深色 RYTE 主題時以深色模式顯示網頁。</translation>
+        </message>
+        <message>
+            <source>RYTE Style for Pages</source>
+            <translation>為頁面套用 RYTE 樣式</translation>
+        </message>
+        <message>
+            <source>Use RYTE's interface font, scrollbars and selection color on web pages.</source>
+            <translation>在網頁上使用 RYTE 的介面字型、捲軸與選取色彩。</translation>
+        </message>
+        <message>
+            <source>Run JavaScript on web pages.</source>
+            <translation>在網頁上執行 JavaScript。</translation>
+        </message>
+        <message>
+            <source>Page Zoom</source>
+            <translation>頁面縮放</translation>
+        </message>
+        <message>
+            <source>Default zoom of web pages in percent.</source>
+            <translation>網頁的預設縮放百分比。</translation>
+        </message>
+        <message>
+            <source>Open Links in RYTE</source>
+            <translation>在 RYTE 中開啟連結</translation>
+        </message>
+        <message>
+            <source>Open links that would open a new window in a new RYTE browser tab.</source>
+            <translation>將會在新視窗開啟的連結改在新的 RYTE 瀏覽器分頁中開啟。</translation>
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -6339,6 +6690,18 @@ Requires %1</source>
         <message>
             <source>Files or folders to open</source>
             <translation>要開啟的檔案或資料夾</translation>
+        </message>
+        <message>
+            <source>Let RYTE open these file types (comma separated, or "common"), then exit</source>
+            <translation>讓 RYTE 開啟這些檔案類型（以逗號分隔，或 "common"），然後結束</translation>
+        </message>
+        <message>
+            <source>Remove every file type RYTE registered, then exit</source>
+            <translation>移除 RYTE 註冊的所有檔案類型，然後結束</translation>
+        </message>
+        <message>
+            <source>Open a new window instead of using the running one</source>
+            <translation>開啟新視窗，而非使用執行中的視窗</translation>
         </message>
     </context>
 </TS>

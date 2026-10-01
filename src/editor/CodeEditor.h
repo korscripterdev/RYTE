@@ -152,6 +152,8 @@ public:
 
 signals:
 	void replRequested(); // Shift+Enter in a Python file
+	void openAsImageRequested(const QString &path);
+	void searchWebRequested(const QString &text);
 	void definitionRequested(const QString &path, int line, int column);
 	void referencesFound(const QString &symbol, const QList<LspLocation> &locations);
 	void workspaceEditReady(const LspWorkspaceEdit &edit);

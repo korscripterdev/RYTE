@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(RYTE
-	VERSION 0.5.0
+	VERSION 0.6.0
 	DESCRIPTION "RYTE - a fast, native code editor"
 	LANGUAGES C CXX)
 
@@ -17,6 +17,8 @@ option(RYTE_WOFF2 "Fetch brotli + woff2 to support .woff2 fonts in the font view
 find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui Widgets Network Svg Concurrent LinguistTools)
 # Audio / video playback (FFmpeg backend). Optional: without it media files open with a notice.
 find_package(Qt6 6.7 QUIET COMPONENTS Multimedia MultimediaWidgets)
+# HTML preview and the built-in web browser (Chromium). Optional as well.
+find_package(Qt6 6.7 QUIET COMPONENTS WebEngineWidgets)
 
 qt_standard_project_setup()
 
@@ -87,6 +89,10 @@ endif()
 file(GLOB_RECURSE RYTE_SOURCES CONFIGURE_DEPENDS
 	${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/*.h)
+if(NOT TARGET Qt6::WebEngineWidgets)
+	list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/web/")
+	message(STATUS "Qt WebEngine not found: HTML preview and web browser disabled")
+endif()
 if(NOT TARGET Qt6::MultimediaWidgets)
 	list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/media/")
 	message(STATUS "Qt Multimedia not found: audio/video playback disabled")
@@ -142,11 +148,23 @@ qt_add_resources(ryte "ryte_snippets"
 	BASE ${CMAKE_CURRENT_SOURCE_DIR}/resources/snippets
 	FILES ${RYTE_SNIPPETS})
 
+# Bundled fonts (SIL Open Font License): Pretendard for the interface, D2Coding for Hangul in code.
+file(GLOB RYTE_FONTS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/resources/fonts/*.ttf)
+qt_add_resources(ryte "ryte_fonts"
+	PREFIX "/fonts"
+	BASE ${CMAKE_CURRENT_SOURCE_DIR}/resources/fonts
+	FILES ${RYTE_FONTS})
+
 file(GLOB RYTE_HELP CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/resources/help/*.md)
 qt_add_resources(ryte "ryte_help"
 	PREFIX "/help"
 	BASE ${CMAKE_CURRENT_SOURCE_DIR}/resources/help
 	FILES ${RYTE_HELP})
+
+if(TARGET Qt6::WebEngineWidgets)
+	target_link_libraries(ryte PRIVATE Qt6::WebEngineWidgets)
+	target_compile_definitions(ryte PRIVATE RYTE_HAS_WEBENGINE=1)
+endif()
 
 if(TARGET Qt6::MultimediaWidgets)
 	target_link_libraries(ryte PRIVATE Qt6::Multimedia Qt6::MultimediaWidgets)
@@ -159,7 +177,7 @@ if(RYTE_WOFF2)
 endif()
 
 if(WIN32)
-	target_link_libraries(ryte PRIVATE dwmapi)
+	target_link_libraries(ryte PRIVATE dwmapi shell32)
 endif()
 
 if(MSVC)

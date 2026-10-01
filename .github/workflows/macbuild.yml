@@ -28,7 +28,7 @@ jobs:
           host: mac
           target: desktop
           arch: clang_64
-          modules: 'qtmultimedia qtimageformats'
+          modules: 'qtmultimedia qtimageformats qtwebengine qtwebchannel qtpositioning'
           cache: true
 
       - name: Install Ninja

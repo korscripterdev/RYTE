@@ -13,6 +13,49 @@
         </message>
     </context>
     <context>
+        <name>BrowserTab</name>
+        <message>
+            <source>Back (Alt+Left)</source>
+            <translation>뒤로(Alt+Left)</translation>
+        </message>
+        <message>
+            <source>Forward (Alt+Right)</source>
+            <translation>앞으로(Alt+Right)</translation>
+        </message>
+        <message>
+            <source>Reload (Ctrl+R)</source>
+            <translation>새로고침(Ctrl+R)</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>홈</translation>
+        </message>
+        <message>
+            <source>Search Google or type a URL</source>
+            <translation>Google 검색 또는 URL 입력</translation>
+        </message>
+        <message>
+            <source>Find in page</source>
+            <translation>페이지에서 찾기</translation>
+        </message>
+        <message>
+            <source>Developer Tools (F12)</source>
+            <translation>개발자 도구(F12)</translation>
+        </message>
+        <message>
+            <source>Open in System Browser</source>
+            <translation>시스템 브라우저에서 열기</translation>
+        </message>
+        <message>
+            <source>New Tab</source>
+            <translation>새 탭</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>중지</translation>
+        </message>
+    </context>
+    <context>
         <name>CodeEditor</name>
         <message>
             <source>All occurrences are selected</source>
@@ -121,6 +164,14 @@ Ctrl+. 로 빠른 수정</translation>
         <message>
             <source>Document formatted</source>
             <translation>문서 서식 적용됨</translation>
+        </message>
+        <message>
+            <source>Search on the Web</source>
+            <translation>웹에서 검색</translation>
+        </message>
+        <message>
+            <source>Open as Image</source>
+            <translation>이미지로 열기</translation>
         </message>
     </context>
     <context>
@@ -522,6 +573,10 @@ Ctrl+. 로 빠른 수정</translation>
             <source>Open in Terminal</source>
             <translation>터미널에서 열기</translation>
         </message>
+        <message>
+            <source>Open Preview</source>
+            <translation>미리 보기 열기</translation>
+        </message>
     </context>
     <context>
         <name>FileActions</name>
@@ -552,6 +607,84 @@ Ctrl+. 로 빠른 수정</translation>
         <message>
             <source>Save a Copy As…</source>
             <translation>사본으로 저장…</translation>
+        </message>
+    </context>
+    <context>
+        <name>FileAssociations</name>
+        <message>
+            <source>File associations come from the app bundle on this system.</source>
+            <translation>이 시스템에서는 파일 연결이 앱 번들에서 정해집니다.</translation>
+        </message>
+        <message>
+            <source>%1 file</source>
+            <translation>%1 파일</translation>
+        </message>
+        <message>
+            <source>Open with RYTE</source>
+            <translation>RYTE로 열기</translation>
+        </message>
+        <message>
+            <source>Windows did not accept the changes to the registry.</source>
+            <translation>Windows가 레지스트리 변경을 받아들이지 않았습니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>FileAssociationsDialog</name>
+        <message>
+            <source>File Associations</source>
+            <translation>파일 연결</translation>
+        </message>
+        <message>
+            <source>Choose the file types that RYTE can open from File Explorer. RYTE is added to "Open with"; the first time you open a type, Windows asks which app to use — pick RYTE and "Always".</source>
+            <translation>파일 탐색기에서 RYTE로 열 수 있는 파일 형식을 고르세요. RYTE가 "연결 프로그램"에 추가되며, 형식을 처음 열 때 Windows가 사용할 앱을 묻습니다. RYTE와 "항상"을 고르세요.</translation>
+        </message>
+        <message>
+            <source>Filter extensions (e.g. py)</source>
+            <translation>확장자 필터(예: py)</translation>
+        </message>
+        <message>
+            <source>Common</source>
+            <translation>자주 쓰는 형식</translation>
+        </message>
+        <message>
+            <source>All</source>
+            <translation>전체</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>없음</translation>
+        </message>
+        <message>
+            <source>Add "Open with RYTE" to the File Explorer context menu for files and folders</source>
+            <translation>파일 탐색기의 파일·폴더 우클릭 메뉴에 "RYTE로 열기" 추가</translation>
+        </message>
+        <message>
+            <source>Remove All</source>
+            <translation>모두 제거</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>취소</translation>
+        </message>
+        <message>
+            <source>Apply</source>
+            <translation>적용</translation>
+        </message>
+        <message>
+            <source>RYTE no longer opens any file types.</source>
+            <translation>이제 RYTE가 여는 파일 형식이 없습니다.</translation>
+        </message>
+        <message numerus="yes">
+            <source>RYTE can now open %n file type(s).</source>
+            <translation>
+                <numerusform>이제 RYTE가 파일 형식 %n개를 열 수 있습니다.</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file type(s) selected</source>
+            <translation>
+                <numerusform>파일 형식 %n개 선택됨</numerusform>
+            </translation>
         </message>
     </context>
     <context>
@@ -1109,6 +1242,37 @@ Decimal: %3</source>
         </message>
     </context>
     <context>
+        <name>HtmlPreview</name>
+        <message>
+            <source>Live: reload when the HTML, CSS, JavaScript or images change</source>
+            <translation>실시간: HTML, CSS, JavaScript, 이미지가 바뀌면 다시 불러오기</translation>
+        </message>
+        <message>
+            <source>Run JavaScript</source>
+            <translation>JavaScript 실행</translation>
+        </message>
+        <message>
+            <source>Reload</source>
+            <translation>새로고침</translation>
+        </message>
+        <message>
+            <source>Developer Tools (F12)</source>
+            <translation>개발자 도구(F12)</translation>
+        </message>
+        <message>
+            <source>Open in RYTE Browser</source>
+            <translation>RYTE 브라우저에서 열기</translation>
+        </message>
+        <message>
+            <source>Open in System Browser</source>
+            <translation>시스템 브라우저에서 열기</translation>
+        </message>
+        <message>
+            <source>Preview %1</source>
+            <translation>%1 미리 보기</translation>
+        </message>
+    </context>
+    <context>
         <name>ImageViewer</name>
         <message>
             <source>Cannot display this image</source>
@@ -1137,6 +1301,10 @@ Decimal: %3</source>
         <message>
             <source>Actual Size (100%)</source>
             <translation>실제 크기(100%)</translation>
+        </message>
+        <message>
+            <source>Open as Code</source>
+            <translation>코드로 열기</translation>
         </message>
     </context>
     <context>
@@ -1722,10 +1890,6 @@ Decimal: %3</source>
             <translation>Ctrl+\</translation>
         </message>
         <message>
-            <source>Open Markdown Preview</source>
-            <translation>Markdown 미리 보기 열기</translation>
-        </message>
-        <message>
             <source>Ctrl+Shift+V</source>
             <translation>Ctrl+Shift+V</translation>
         </message>
@@ -2048,10 +2212,6 @@ Decimal: %3</source>
         <message>
             <source>Untitled-%1</source>
             <translation>제목 없음-%1</translation>
-        </message>
-        <message>
-            <source>Open a Markdown file to preview it</source>
-            <translation>미리 보려면 Markdown 파일을 여세요</translation>
         </message>
         <message>
             <source>Applied %1 change(s) in %2 file(s)</source>
@@ -2413,6 +2573,50 @@ Decimal: %3</source>
             <source>Made by</source>
             <translation>제작</translation>
         </message>
+        <message>
+            <source>Web Browser</source>
+            <translation>웹 브라우저</translation>
+        </message>
+        <message>
+            <source>File Associations…</source>
+            <translation>파일 연결…</translation>
+        </message>
+        <message>
+            <source>Open Preview (Markdown / HTML)</source>
+            <translation>미리 보기 열기(Markdown / HTML)</translation>
+        </message>
+        <message>
+            <source>Search the Web…</source>
+            <translation>웹 검색…</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+W</source>
+            <translation>Ctrl+K, Ctrl+W</translation>
+        </message>
+        <message>
+            <source>How do you want to open %1?</source>
+            <translation>%1 파일을 어떻게 열까요?</translation>
+        </message>
+        <message>
+            <source>As an Image</source>
+            <translation>이미지로</translation>
+        </message>
+        <message>
+            <source>As Code</source>
+            <translation>코드로</translation>
+        </message>
+        <message>
+            <source>Remember my choice</source>
+            <translation>선택 기억하기</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no HTML preview</source>
+            <translation>이 RYTE 빌드에는 HTML 미리 보기가 없습니다</translation>
+        </message>
+        <message>
+            <source>Open a Markdown or HTML file to preview it</source>
+            <translation>미리 보려면 Markdown 또는 HTML 파일을 여세요</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownPreview</name>
@@ -2633,6 +2837,21 @@ Requires %1</source>
             <translation>
                 <numerusform>“%1”에 대한 참조 %n개</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>RyteWeb</name>
+        <message>
+            <source>Save Download</source>
+            <translation>다운로드 저장</translation>
+        </message>
+        <message>
+            <source>Search Google or type a URL</source>
+            <translation>Google 검색 또는 URL 입력</translation>
+        </message>
+        <message>
+            <source>New Tab</source>
+            <translation>새 탭</translation>
         </message>
     </context>
     <context>
@@ -5656,6 +5875,138 @@ Requires %1</source>
             <source>Seconds skipped with the Left/Right arrow keys.</source>
             <translation>왼쪽/오른쪽 화살표 키로 건너뛸 초입니다.</translation>
         </message>
+        <message>
+            <source>Hangul Font</source>
+            <translation>한글 글꼴</translation>
+        </message>
+        <message>
+            <source>Font used only for Korean (Hangul) characters in the editor and terminal. Latin text keeps the editor font. Empty uses the system fallback.</source>
+            <translation>에디터와 터미널에서 한글 글자에만 쓰는 글꼴입니다. 영문은 에디터 글꼴을 그대로 씁니다. 비워 두면 시스템 대체 글꼴을 씁니다.</translation>
+        </message>
+        <message>
+            <source>Open SVG Files</source>
+            <translation>SVG 파일 열기</translation>
+        </message>
+        <message>
+            <source>How SVG files are opened.</source>
+            <translation>SVG 파일을 여는 방식입니다.</translation>
+        </message>
+        <message>
+            <source>Ask every time</source>
+            <translation>매번 묻기</translation>
+        </message>
+        <message>
+            <source>As an image</source>
+            <translation>이미지로</translation>
+        </message>
+        <message>
+            <source>As code</source>
+            <translation>코드로</translation>
+        </message>
+        <message>
+            <source>Open Files in the Running Window</source>
+            <translation>실행 중인 창에서 파일 열기</translation>
+        </message>
+        <message>
+            <source>Files opened from File Explorer, Finder or the command line go to the RYTE window that is already open.</source>
+            <translation>파일 탐색기, Finder, 명령줄에서 연 파일을 이미 열려 있는 RYTE 창으로 보냅니다.</translation>
+        </message>
+        <message>
+            <source>HTML Preview</source>
+            <translation>HTML 미리 보기</translation>
+        </message>
+        <message>
+            <source>Live Reload</source>
+            <translation>실시간 새로고침</translation>
+        </message>
+        <message>
+            <source>Reload the preview when the HTML file or its CSS, JavaScript and images change.</source>
+            <translation>HTML 파일이나 연결된 CSS, JavaScript, 이미지가 바뀌면 미리 보기를 다시 불러옵니다.</translation>
+        </message>
+        <message>
+            <source>Live Reload Delay</source>
+            <translation>실시간 새로고침 지연</translation>
+        </message>
+        <message>
+            <source>Milliseconds to wait after a change before reloading.</source>
+            <translation>변경 후 다시 불러오기 전까지 기다리는 시간(밀리초)입니다.</translation>
+        </message>
+        <message>
+            <source>Update While Typing</source>
+            <translation>입력하는 동안 업데이트</translation>
+        </message>
+        <message>
+            <source>Show unsaved edits of the open HTML file in the preview.</source>
+            <translation>열려 있는 HTML 파일의 저장하지 않은 수정 내용을 미리 보기에 보여 줍니다.</translation>
+        </message>
+        <message>
+            <source>JavaScript</source>
+            <translation>JavaScript</translation>
+        </message>
+        <message>
+            <source>Run JavaScript in the HTML preview.</source>
+            <translation>HTML 미리 보기에서 JavaScript를 실행합니다.</translation>
+        </message>
+        <message>
+            <source>Open the HTML preview in a new editor group.</source>
+            <translation>HTML 미리 보기를 새 에디터 그룹에 엽니다.</translation>
+        </message>
+        <message>
+            <source>Web Browser</source>
+            <translation>웹 브라우저</translation>
+        </message>
+        <message>
+            <source>Search URL</source>
+            <translation>검색 URL</translation>
+        </message>
+        <message>
+            <source>Address used for web searches; %s is replaced by the search terms.</source>
+            <translation>웹 검색에 쓰는 주소입니다. %s는 검색어로 바뀝니다.</translation>
+        </message>
+        <message>
+            <source>Home Page</source>
+            <translation>홈 페이지</translation>
+        </message>
+        <message>
+            <source>Page opened by the Home button and new browser tabs. Empty shows the RYTE start page.</source>
+            <translation>홈 버튼과 새 브라우저 탭에서 여는 페이지입니다. 비워 두면 RYTE 시작 페이지를 보여 줍니다.</translation>
+        </message>
+        <message>
+            <source>Dark Web Pages</source>
+            <translation>어두운 웹 페이지</translation>
+        </message>
+        <message>
+            <source>Show web pages in dark mode when a dark RYTE theme is active.</source>
+            <translation>어두운 RYTE 테마를 쓸 때 웹 페이지를 다크 모드로 보여 줍니다.</translation>
+        </message>
+        <message>
+            <source>RYTE Style for Pages</source>
+            <translation>페이지에 RYTE 스타일 적용</translation>
+        </message>
+        <message>
+            <source>Use RYTE's interface font, scrollbars and selection color on web pages.</source>
+            <translation>웹 페이지에 RYTE의 인터페이스 글꼴, 스크롤바, 선택 색을 씁니다.</translation>
+        </message>
+        <message>
+            <source>Run JavaScript on web pages.</source>
+            <translation>웹 페이지에서 JavaScript를 실행합니다.</translation>
+        </message>
+        <message>
+            <source>Page Zoom</source>
+            <translation>페이지 확대/축소</translation>
+        </message>
+        <message>
+            <source>Default zoom of web pages in percent.</source>
+            <translation>웹 페이지의 기본 확대/축소 비율(%)입니다.</translation>
+        </message>
+        <message>
+            <source>Open Links in RYTE</source>
+            <translation>링크를 RYTE에서 열기</translation>
+        </message>
+        <message>
+            <source>Open links that would open a new window in a new RYTE browser tab.</source>
+            <translation>새 창으로 열리는 링크를 새 RYTE 브라우저 탭에서 엽니다.</translation>
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -6339,6 +6690,18 @@ Requires %1</source>
         <message>
             <source>Files or folders to open</source>
             <translation>열 파일 또는 폴더</translation>
+        </message>
+        <message>
+            <source>Let RYTE open these file types (comma separated, or "common"), then exit</source>
+            <translation>RYTE가 이 파일 형식들을 열도록 등록하고 종료합니다(쉼표로 구분하거나 "common")</translation>
+        </message>
+        <message>
+            <source>Remove every file type RYTE registered, then exit</source>
+            <translation>RYTE가 등록한 모든 파일 형식을 제거하고 종료합니다</translation>
+        </message>
+        <message>
+            <source>Open a new window instead of using the running one</source>
+            <translation>실행 중인 창 대신 새 창 열기</translation>
         </message>
     </context>
 </TS>

@@ -1,0 +1,235 @@
+# Getting Started
+
+RYTE is a native code editor. Everything is built in — there are no extensions to install.
+
+- **Open a folder**: File › Open Folder… (Ctrl+K Ctrl+O), drag a folder onto the window, or pick one under *Recent* on the Welcome page. The folder becomes the workspace: the explorer, search, Git, language servers, build tools and the terminal all work inside it.
+- **Open a file**: click it in the explorer, use Quick Open (Ctrl+P), File › Open File… (Ctrl+O), or drag it onto the window.
+- **Find any command**: the Command Palette (Ctrl+Shift+P) lists every command with its shortcut. Type a few letters to filter.
+- **Change anything**: Settings (Ctrl+,) holds every option. The Theme Studio changes how RYTE looks.
+- RYTE remembers the open folder, files, layout and window size and restores them next time (*Settings › Workbench › Restore Session*).
+
+## Opening files
+
+| What you open | Where it opens |
+|---|---|
+| Source code and text | The code editor with syntax highlighting for 350+ languages |
+| Images (png, jpg, gif, bmp, webp, ico, icns, tiff, tga…) | The image viewer |
+| Fonts (ttf, otf, ttc, woff, woff2) | The font viewer |
+| Audio (mp3, wav, ogg, opus, flac, aac, m4a, wma, aiff…) | The audio player |
+| Video (mp4, mkv, webm, avi, mov, wmv, flv, mpg…) | The video player |
+| Binary or unreadable files | A notice page with **Open Anyway** |
+
+Files larger than *Files › Largest File to Open* are not opened as text.
+
+# Workbench and Layout
+
+The window is made of rounded panels:
+
+- **Activity bar** (far left): Explorer, Search, Source Control, Project, Run and Debug, and at the bottom the Theme Studio and Settings. Click the active icon again to hide the side bar.
+- **Primary side bar**: shows the view picked in the activity bar.
+- **Editor area**: tabs of open files. Split it with Ctrl+\ to see files side by side; each split is an *editor group* (up to *Maximum Editor Groups*).
+- **Secondary side bar**: the Outline of the current file.
+- **Panel**: Terminal, Output, Problems, References and Debug Console.
+- **Status bar**: Git branch, problems, cursor position, indentation, encoding, language, Python interpreter, language server state and theme. Click an item to act on it.
+
+## Layout buttons
+
+The four buttons at the top right toggle the primary side bar (Ctrl+B), the panel (Ctrl+J) and the secondary side bar (Ctrl+Alt+B). The first button opens **Customize Layout**: show or hide every part, move the side bar left or right, move the panel to the bottom, left or right, Zen Mode (Ctrl+K Z) and full screen (F11).
+
+## Tabs
+
+Drag tabs to reorder them. Right-click a tab for Close, Close Others, Split Right, Copy Path and Reveal in Explorer. A dot (●) marks unsaved changes. Ctrl+Tab and Ctrl+Shift+Tab switch tabs; Ctrl+W closes one.
+
+## Command Palette and Quick Open
+
+- **Ctrl+P** — find a file by name. Type `:` followed by a number to jump to a line.
+- **Ctrl+Shift+P** — run any command.
+- **Ctrl+Shift+O** — jump to a symbol (function, class…) in the current file.
+- **Ctrl+G** — go to a line.
+
+The search box at the top of the window (the *command center*) opens Quick Open too.
+
+# Explorer
+
+- Click a folder to open it — its arrow turns downward — and click again to close it.
+- Single click opens a file (or double click, see *Explorer › Open on Single Click*).
+- Right-click for New File, New Folder, Rename, Move to Trash, Copy Path, Copy Relative Path, Reveal in File Explorer/Finder and Open in Terminal.
+- Drag files and folders to move them (with a confirmation you can turn off).
+- File names are colored by their Git status: modified, added, untracked, deleted.
+- Hidden files, excluded names (*Files › Exclude*, wildcards allowed), sort order, icons, indentation and row spacing are all in Settings › Explorer.
+
+# Editing Code
+
+## Basics
+
+Undo Ctrl+Z, Redo Ctrl+Y, Cut/Copy/Paste Ctrl+X/C/V. Without a selection, Cut and Copy take the whole line. Tab and Shift+Tab indent and outdent the selected lines.
+
+- **Move line**: Alt+Up / Alt+Down. **Copy line**: Shift+Alt+Down. **Delete line**: Ctrl+Shift+K.
+- **Comment**: Ctrl+/ toggles line comments, Shift+Alt+A toggles a block comment, using the comment style of the language.
+- **Auto-closing**: brackets and quotes close themselves; typing the closing character steps over it; Backspace between a pair removes both; typing a bracket with a selection wraps it.
+- **Auto-indent**: Enter keeps the indentation and indents after `{`, `:` and similar; `}` outdents itself.
+- **Indentation** is detected from the file when it opens (tabs or spaces and their width). The status bar shows the current indentation.
+- **Transform**: Edit menu › Uppercase, Lowercase, Title Case, Sort Lines.
+- **Format Document** (Shift+Alt+F) uses the language server; *Format On Save* does it on every save.
+
+## Multiple cursors and selections
+
+- Alt+click adds a cursor (or Ctrl+click, see *Multi-Cursor Modifier*).
+- Ctrl+Alt+Up / Down adds a cursor on the line above or below.
+- Ctrl+D selects the next occurrence of the selection; Ctrl+Shift+L selects all of them.
+- **Alt+Shift+drag** makes a rectangular (column) selection.
+- Everything you type is applied at every cursor. Escape returns to a single cursor.
+
+## Find and replace
+
+Ctrl+F opens the find bar and Ctrl+H adds Replace. Toggle *Match case* (Aa) and *Regular expression* (.*). Enter goes to the next match, Shift+Enter to the previous one. All matches are highlighted and counted. Search across the workspace with Ctrl+Shift+F.
+
+## Folding, minimap and guides
+
+- Click the arrows in the gutter or use Ctrl+Shift+[ and Ctrl+Shift+] to fold and unfold; Ctrl+K Ctrl+0 folds everything and Ctrl+K Ctrl+J unfolds everything.
+- The minimap on the right shows the whole file; click or drag it to scroll.
+- Indent guides, rulers, whitespace rendering, line numbers (normal, relative, every 10 lines) and the current-line highlight are in Settings › Editor.
+
+## Zoom
+
+Ctrl+= and Ctrl+- change the editor font size, Ctrl+0 resets it. Ctrl+mouse wheel does the same. Alt+mouse wheel scrolls faster.
+
+# Code Intelligence
+
+RYTE starts a language server for the languages it knows and downloads it the first time it is needed:
+
+| Language | Server |
+|---|---|
+| C, C++, Objective-C | clangd |
+| Python | basedpyright |
+| C# | csharp-ls |
+| Java | Eclipse JDT LS (needs a JDK) |
+| Kotlin | Kotlin Language Server |
+
+With a running server you get:
+
+- **Completion** while typing and with Ctrl+Space, including snippets.
+- **Signature help** while typing function arguments.
+- **Hover** information when the mouse rests on code.
+- **Diagnostics**: errors and warnings are underlined, marked in the gutter and listed in the Problems panel (Ctrl+Shift+M). F8 jumps to the next problem.
+- **Go to Definition** (F12 or Ctrl+click), **Find All References** (Shift+F12), **Rename Symbol** (F2) and **Quick Fix** (Ctrl+.).
+- **Outline** and **breadcrumbs** (the path and symbol bar above the editor).
+
+The status bar shows each server's state. *Run › Restart Language Server* restarts it. In Settings › Language Servers you can turn servers off, point to your own executable or pass extra arguments. Without a server, RYTE still offers words from the document and keywords as completions.
+
+## Languages and snippets
+
+Syntax highlighting covers more than 350 languages. Change the language of the current file with Ctrl+K M or by clicking the language in the status bar. Snippets for common constructs are offered in the completion list and expand with Tab.
+
+# Running and Building
+
+- **F5** starts debugging (or continues when paused). **Ctrl+F5** runs without debugging. **Ctrl+Shift+B** builds the project.
+- RYTE detects the build system of the open folder: CMake (with Ninja when available), Gradle (Groovy and Kotlin DSL), Maven, .NET and Python projects. The **Project** view in the activity bar shows the detected tools and Gradle tasks.
+- **Run Current File** compiles and runs a single file: C, C++, C#, Java, Kotlin, Python, JavaScript, Go, Rust and more.
+- Output appears in the terminal. Build type, build folder, extra CMake/Gradle arguments, the C++ standard and compiler flags for single files are in Settings › Run & Build.
+
+# Debugging
+
+1. Click in the left margin of a line, or press F9, to set a **breakpoint**. Right-click a breakpoint to add a condition.
+2. Press **F5**. RYTE builds if needed and starts the debugger for the file's language: lldb-dap or GDB for C/C++, debugpy for Python, netcoredbg for C#, java-debug for Java and kotlin-debug-adapter for Kotlin. Missing debuggers are downloaded automatically when possible.
+3. When execution stops, the line is highlighted. Use the floating toolbar or the keys: Continue F5, Pause F6, Step Over F10, Step Into F11, Step Out Shift+F11, Restart Ctrl+Shift+F5, Stop Shift+F5.
+4. The **Run and Debug** view (Ctrl+Shift+D) shows the call stack, variables and watch expressions. Hover a variable in the editor to see its value. The **Debug Console** (Ctrl+Shift+Y) evaluates expressions while paused.
+
+# Python
+
+- **Python: Select Interpreter** (or click the Python version in the status bar) lists the virtual environments in your folder (`.venv`, `venv`, `env`…), conda environments, pyenv versions, installations registered with the `py` launcher and Python on PATH. The choice is remembered per folder.
+- The selected interpreter is used everywhere: Run, Debug, the language server (basedpyright) and the terminal, where its environment is put first on PATH so `python` and `pip` use it.
+- **Python: Create Environment** creates `.venv` in the folder, installs `requirements.txt` if present and selects it.
+- **Python: Start REPL** opens an interactive Python in the terminal.
+- **Shift+Enter** in a Python file runs the selection in the REPL. Without a selection it sends the current line — or the whole block when the line ends with `:` — and moves to the next line.
+- Type checking strictness, diagnostics scope, extra import paths and inlay hints are in Settings › Language Servers.
+
+# Terminal
+
+The terminal panel (Ctrl+`) runs commands in your shell: cmd.exe on Windows by default, or PowerShell, Git Bash or any shell set in *Terminal › Shell*. Up and Down recall earlier commands, Ctrl+C stops the running command and `cd` changes the folder. Programs that read input (Python `input()`, the REPL) receive what you type. Colors, progress bars and UTF-8 output (including Korean Windows messages) are displayed correctly. Font, scrollback, extra environment variables and more are in Settings › Terminal.
+
+# Source Control (Git)
+
+The Source Control view (Ctrl+Shift+G) shows staged changes and changes:
+
+- Click a file to see its diff. Right-click to stage, unstage or discard.
+- Type a message and press Ctrl+Enter or **Commit**. With nothing staged, *Commit All* stages everything first (smart commit).
+- Branch menu: switch branches or create one. Pull, Push and Fetch are in the view's header; remotes can be added or changed.
+- Clone a repository with File › Clone Git Repository…
+- Changed lines are marked in the editor gutter: added, modified and deleted.
+
+Auto fetch, pull with rebase, commit message length warnings and more are in Settings › Git.
+
+# Search
+
+Search (Ctrl+Shift+F) looks through every file in the folder. Toggle match case and regular expressions, and limit the search to files such as `*.cpp, *.h`. Results are grouped by file; click a result to open it at that line. Excluded folders (node_modules, build…), the maximum number of results and the largest file to search are in Settings › Search.
+
+# Image Viewer
+
+- **Mouse wheel** zooms toward the mouse, smoothly. **Click** zooms in, **Alt+click** zooms out.
+- **Space + drag** (or middle-drag, or a plain drag) moves the image.
+- At high zoom the pixels stay sharp and a pixel grid appears, so single pixels can be inspected. The bar at the bottom shows the size, the zoom and the position and color of the pixel under the mouse.
+- Keys: + and − zoom, 0 fits the window, 1 shows the actual size, arrow keys move.
+- Right-click: Copy Image, Copy Color, zoom commands, Copy Path, Save a Copy As… and Reveal in File Explorer.
+
+# Font Viewer
+
+Opening a font file shows its family, style and details, and four tabs:
+
+- **Type tester**: type directly in the font. Pick a sample text and the size.
+- **Waterfall**: the sample at many sizes.
+- **Glyphs**: every character in the font. Filter by characters or a code point such as `U+AC00`; click a glyph for its details and copy it.
+- **Info**: all names, version, license and other metadata.
+
+Right-click for Copy character, Copy Font Family Name, Copy Preview as Image and the file actions.
+
+# Audio and Video
+
+Audio and video files play inside RYTE.
+
+- Space (or K) plays and pauses, Left/Right seek, Up/Down change the volume, M mutes, L loops, Home goes to the start.
+- The bar has play/pause, a seek bar (click anywhere to jump), time, loop, playback speed (0.25× to 2×), mute and volume.
+- Video: click the picture to play or pause, double-click or F for full screen, Escape to leave it. Right-click to copy or save the current frame.
+- Audio shows the cover art, title, artist, album, duration and bit rate when the file contains them.
+- Autoplay, loop, starting volume and the seek step are in Settings › Audio & Video.
+
+# Markdown Preview
+
+With a Markdown file open, Ctrl+Shift+V opens a live preview beside it. Font, size and margins are in Settings › Markdown.
+
+# Theme Studio
+
+The Theme Studio (palette icon in the activity bar, or Ctrl+K Ctrl+T) edits every part of RYTE's look and previews changes live:
+
+- Every color of the interface, the editor and syntax highlighting.
+- Corner radius, border width, gaps between panels, window and panel opacity.
+- A background image with its opacity and placement.
+- Icon size and any icon replaced with your own SVG or PNG.
+- Fonts and animation speed.
+
+Save a theme to keep it, import or export it as a JSON file to share. Color Theme… (Ctrl+K Ctrl+Shift+T) switches themes quickly. Clicking a color swatch opens RYTE's color picker: drag in the square for saturation and brightness, use the strips for hue and opacity, type a hex value or RGBA numbers, pick from the theme's colors or recent colors, or take a color from anywhere on screen with the eyedropper.
+
+# Settings
+
+Settings (Ctrl+,) lists every option by category. Type in the search box to find one by name, key or description; type `@modified` to see only what you changed. Each changed setting has a dot and a reset button.
+
+- **Language scope**: choose a language at the top to override settings only for that language (for example a different tab size for Python).
+- **settings.json**: every setting is stored in a JSON file you can edit directly (*Open settings.json*); changes are applied as soon as the file is saved.
+- The mouse wheel scrolls the page instead of changing number boxes, sliders and drop-downs (*Wheel Changes Values* turns that back on).
+- **Display language**: English, 한국어, 日本語, 简体中文, 繁體中文, Español, Français, Deutsch, Русский and Português (Brasil). RYTE restarts to apply it.
+
+The complete list of settings with descriptions and default values is at the end of this help.
+
+# Files and Folders on Disk
+
+- Settings: `settings.json` in RYTE's application data folder (*Open Settings (JSON)* opens it).
+- Downloaded language servers and debuggers: the `servers` folder next to it.
+- Your themes: the `themes` folder next to it.
+
+# Troubleshooting
+
+- **No completions or errors**: check the language server in the status bar. If it says *not installed* or *install failed*, check your internet connection or set the executable in Settings › Language Servers, then use *Restart Language Server*. Java needs a JDK; set *Java: JDK* if it is not on PATH.
+- **Python not found**: install Python or choose it with *Python: Select Interpreter*.
+- **Nothing happens on Run**: open a folder with a build file, or use *Run Current File* for single files. Read the terminal for the compiler's messages.
+- **A file opened as unreadable text**: close it and reopen; binary files show a notice instead. Use **Open Anyway** only for text files in an unusual encoding.
+- **Everything looks too small or too large**: change *Interface Font Size* in Settings › Appearance or the zoom in Settings › Window.

@@ -66,5 +66,9 @@ int symbolKindForWord(const QString &word);                // "class" -> LSP Sym
 
 bool isFontFile(const QString &filePath);
 bool isImageFile(const QString &filePath);
+bool isAudioFile(const QString &filePath);
+bool isVideoFile(const QString &filePath);
+// Heuristic used before opening a file as text (NUL bytes / mostly unprintable data).
+bool looksBinary(const QString &filePath);
 
 }

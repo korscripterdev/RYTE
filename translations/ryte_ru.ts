@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ru">
     <context>
+        <name>BinaryNotice</name>
+        <message>
+            <source>This file is not displayed in the text editor because it is either binary or uses an unsupported text encoding.</source>
+            <translation>Этот файл не отображается в текстовом редакторе, потому что он двоичный или использует неподдерживаемую кодировку.</translation>
+        </message>
+        <message>
+            <source>Open Anyway</source>
+            <translation>Всё равно открыть</translation>
+        </message>
+    </context>
+    <context>
         <name>CodeEditor</name>
         <message>
             <source>All occurrences are selected</source>
@@ -121,6 +132,45 @@ Ctrl+. — быстрые исправления</translation>
         <message>
             <source>This file is %1 MB, larger than the limit set in Settings (Files &gt; Largest File to Open).</source>
             <translation>Размер файла — %1 МБ, это больше лимита в параметрах (Файлы &gt; Максимальный размер открываемого файла).</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColorPicker</name>
+        <message>
+            <source>Choose Color</source>
+            <translation>Выбор цвета</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Оттенок</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>Непрозрачность</translation>
+        </message>
+        <message>
+            <source>Original | New</source>
+            <translation>Исходный | Новый</translation>
+        </message>
+        <message>
+            <source>Pick a color from the screen</source>
+            <translation>Взять цвет с экрана</translation>
+        </message>
+        <message>
+            <source>Theme colors</source>
+            <translation>Цвета темы</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>Недавние</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отмена</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>ОК</translation>
         </message>
     </context>
     <context>
@@ -478,6 +528,37 @@ Ctrl+. — быстрые исправления</translation>
         </message>
     </context>
     <context>
+        <name>FileActions</name>
+        <message>
+            <source>Reveal in Finder</source>
+            <translation>Показать в Finder</translation>
+        </message>
+        <message>
+            <source>Reveal in File Explorer</source>
+            <translation>Показать в проводнике Windows</translation>
+        </message>
+        <message>
+            <source>Open Containing Folder</source>
+            <translation>Открыть содержащую папку</translation>
+        </message>
+        <message>
+            <source>Save a Copy As</source>
+            <translation>Сохранить копию как</translation>
+        </message>
+        <message>
+            <source>Could not save %1</source>
+            <translation>Не удалось сохранить %1</translation>
+        </message>
+        <message>
+            <source>Copy Path</source>
+            <translation>Копировать путь</translation>
+        </message>
+        <message>
+            <source>Save a Copy As…</source>
+            <translation>Сохранить копию как…</translation>
+        </message>
+    </context>
+    <context>
         <name>FindBar</name>
         <message>
             <source>Find</source>
@@ -745,6 +826,14 @@ Ctrl+. — быстрые исправления</translation>
             <source>Tables</source>
             <translation>Таблицы</translation>
         </message>
+        <message>
+            <source>Copy Font Family Name</source>
+            <translation>Копировать имя семейства</translation>
+        </message>
+        <message>
+            <source>Copy Preview as Image</source>
+            <translation>Копировать предпросмотр как изображение</translation>
+        </message>
     </context>
     <context>
         <name>GitPanel</name>
@@ -983,10 +1072,85 @@ Decimal: %3</source>
         </message>
     </context>
     <context>
+        <name>HelpPage</name>
+        <message>
+            <source>Search help (Enter: next, Shift+Enter: previous)</source>
+            <translation>Поиск по справке (Enter — далее, Shift+Enter — назад)</translation>
+        </message>
+        <message>
+            <source>Commands and Keyboard Shortcuts</source>
+            <translation>Команды и сочетания клавиш</translation>
+        </message>
+        <message>
+            <source>Every command in the menus and the command palette (Ctrl+Shift+P), generated from the running program.</source>
+            <translation>Все команды меню и палитры команд (Ctrl+Shift+P), созданные работающей программой.</translation>
+        </message>
+        <message>
+            <source>Command</source>
+            <translation>Команда</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Сочетание</translation>
+        </message>
+        <message>
+            <source>All Settings</source>
+            <translation>Все параметры</translation>
+        </message>
+        <message>
+            <source>Every setting with its key and default value. Change them in Settings (Ctrl+,) or in settings.json.</source>
+            <translation>Каждый параметр с ключом и значением по умолчанию. Меняйте их в Параметрах (Ctrl+,) или в settings.json.</translation>
+        </message>
+        <message>
+            <source>Setting</source>
+            <translation>Параметр</translation>
+        </message>
+        <message>
+            <source>Key</source>
+            <translation>Ключ</translation>
+        </message>
+        <message>
+            <source>Default</source>
+            <translation>По умолчанию</translation>
+        </message>
+        <message>
+            <source>Description</source>
+            <translation>Описание</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>Справка</translation>
+        </message>
+    </context>
+    <context>
         <name>ImageViewer</name>
         <message>
             <source>Cannot display this image</source>
             <translation>Не удаётся показать это изображение</translation>
+        </message>
+        <message>
+            <source>Copy Image</source>
+            <translation>Копировать изображение</translation>
+        </message>
+        <message>
+            <source>Copy Color %1</source>
+            <translation>Копировать цвет %1</translation>
+        </message>
+        <message>
+            <source>Zoom In</source>
+            <translation>Увеличить</translation>
+        </message>
+        <message>
+            <source>Zoom Out</source>
+            <translation>Уменьшить</translation>
+        </message>
+        <message>
+            <source>Fit to Window</source>
+            <translation>По размеру окна</translation>
+        </message>
+        <message>
+            <source>Actual Size (100%)</source>
+            <translation>Реальный размер (100%)</translation>
         </message>
     </context>
     <context>
@@ -2036,14 +2200,6 @@ Decimal: %3</source>
             <translation>Версия</translation>
         </message>
         <message>
-            <source>A native C++ code editor by &lt;b&gt;korscripterdev&lt;/b&gt;.</source>
-            <translation>Нативный редактор кода на C++ от &lt;b&gt;korscripterdev&lt;/b&gt;.</translation>
-        </message>
-        <message>
-            <source>Built with Qt %1. Language intelligence is provided by open-source language servers (clangd, basedpyright, csharp-ls, Eclipse JDT LS, Kotlin Language Server).</source>
-            <translation>Собрано с Qt %1. Языковые функции обеспечивают языковые серверы с открытым исходным кодом (clangd, basedpyright, csharp-ls, Eclipse JDT LS, Kotlin Language Server).</translation>
-        </message>
-        <message>
             <source>Save changes to %1 file(s) before closing?
 
 %2</source>
@@ -2247,12 +2403,107 @@ Decimal: %3</source>
             <source>Close the window?</source>
             <translation>Закрыть окно?</translation>
         </message>
+        <message>
+            <source>RYTE Help</source>
+            <translation>Справка RYTE</translation>
+        </message>
+        <message>
+            <source>F1</source>
+            <translation>F1</translation>
+        </message>
+        <message>
+            <source>Keyboard Shortcuts</source>
+            <translation>Сочетания клавиш</translation>
+        </message>
+        <message>
+            <source>Commands and Keyboard Shortcuts</source>
+            <translation>Команды и сочетания клавиш</translation>
+        </message>
+        <message>
+            <source>Settings Reference</source>
+            <translation>Справочник параметров</translation>
+        </message>
+        <message>
+            <source>All Settings</source>
+            <translation>Все параметры</translation>
+        </message>
+        <message>
+            <source>Made by</source>
+            <translation>Автор</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownPreview</name>
         <message>
             <source>Preview %1</source>
             <translation>Предпросмотр %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaViewer</name>
+        <message>
+            <source>Play (Space)</source>
+            <translation>Воспроизвести (Пробел)</translation>
+        </message>
+        <message>
+            <source>Loop (L)</source>
+            <translation>Повтор (L)</translation>
+        </message>
+        <message>
+            <source>Playback speed</source>
+            <translation>Скорость воспроизведения</translation>
+        </message>
+        <message>
+            <source>Mute (M)</source>
+            <translation>Без звука (M)</translation>
+        </message>
+        <message>
+            <source>Volume</source>
+            <translation>Громкость</translation>
+        </message>
+        <message>
+            <source>Full Screen (F)</source>
+            <translation>Полный экран (F)</translation>
+        </message>
+        <message>
+            <source>Cannot play this file: %1</source>
+            <translation>Не удаётся воспроизвести файл: %1</translation>
+        </message>
+        <message>
+            <source>Pause (Space)</source>
+            <translation>Пауза (Пробел)</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Пауза</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Воспроизвести</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>Повтор</translation>
+        </message>
+        <message>
+            <source>Copy Current Frame</source>
+            <translation>Копировать текущий кадр</translation>
+        </message>
+        <message>
+            <source>Save Current Frame As…</source>
+            <translation>Сохранить текущий кадр как…</translation>
+        </message>
+        <message>
+            <source>Save Current Frame As</source>
+            <translation>Сохранить текущий кадр как</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.bmp)</source>
+            <translation>Изображения (*.png *.jpg *.bmp)</translation>
+        </message>
+        <message>
+            <source>Full Screen</source>
+            <translation>Полноэкранный режим</translation>
         </message>
     </context>
     <context>
@@ -5341,6 +5592,90 @@ Requires %1</source>
             <source>Debug current line</source>
             <translation>Текущая строка отладки</translation>
         </message>
+        <message>
+            <source>Wheel Changes Values</source>
+            <translation>Колесо меняет значения</translation>
+        </message>
+        <message>
+            <source>Let the mouse wheel change number boxes, sliders and lists. When off the wheel scrolls the page instead.</source>
+            <translation>Колесо мыши меняет числовые поля, ползунки и списки. Если выключено, колесо прокручивает страницу.</translation>
+        </message>
+        <message>
+            <source>Pixel View From</source>
+            <translation>Пиксели с масштаба</translation>
+        </message>
+        <message>
+            <source>Zoom level (%) from which pixels are shown sharp instead of smoothed.</source>
+            <translation>Масштаб (%), с которого пиксели показываются чёткими, а не сглаженными.</translation>
+        </message>
+        <message>
+            <source>Pixel Grid</source>
+            <translation>Пиксельная сетка</translation>
+        </message>
+        <message>
+            <source>Draw a grid between pixels when zoomed in far.</source>
+            <translation>Рисует сетку между пикселями при сильном увеличении.</translation>
+        </message>
+        <message>
+            <source>Pixel Grid From</source>
+            <translation>Пиксельная сетка с масштаба</translation>
+        </message>
+        <message>
+            <source>Zoom level (%) from which the pixel grid appears.</source>
+            <translation>Масштаб (%), с которого появляется сетка.</translation>
+        </message>
+        <message>
+            <source>Smooth Zoom</source>
+            <translation>Плавное масштабирование</translation>
+        </message>
+        <message>
+            <source>Animate zooming in and out.</source>
+            <translation>Анимирует увеличение и уменьшение.</translation>
+        </message>
+        <message>
+            <source>Click to Zoom</source>
+            <translation>Масштаб щелчком</translation>
+        </message>
+        <message>
+            <source>Click zooms in, Alt+click zooms out.</source>
+            <translation>Щелчок увеличивает, Alt+щелчок уменьшает.</translation>
+        </message>
+        <message>
+            <source>Audio &amp; Video</source>
+            <translation>Аудио и видео</translation>
+        </message>
+        <message>
+            <source>Autoplay</source>
+            <translation>Автовоспроизведение</translation>
+        </message>
+        <message>
+            <source>Start playing audio and video files when they are opened.</source>
+            <translation>Начинает воспроизводить аудио и видео при открытии.</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>Повтор</translation>
+        </message>
+        <message>
+            <source>Repeat audio and video from the start when they end.</source>
+            <translation>Повторяет аудио и видео с начала после окончания.</translation>
+        </message>
+        <message>
+            <source>Volume</source>
+            <translation>Громкость</translation>
+        </message>
+        <message>
+            <source>Initial playback volume in percent.</source>
+            <translation>Начальная громкость в процентах.</translation>
+        </message>
+        <message>
+            <source>Seek Step</source>
+            <translation>Шаг перемотки</translation>
+        </message>
+        <message>
+            <source>Seconds skipped with the Left/Right arrow keys.</source>
+            <translation>Секунды, пропускаемые клавишами влево/вправо.</translation>
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -5755,7 +6090,7 @@ Requires %1</source>
         </message>
         <message>
             <source>%1 colors</source>
-            <translation>Цветов: %1</translation>
+            <translation>Цвета: %1</translation>
         </message>
         <message>
             <source>Tip: add an alpha channel (#RRGGBBAA) to make surfaces see-through.</source>
@@ -5989,14 +6324,6 @@ Requires %1</source>
     <context>
         <name>WelcomePage</name>
         <message>
-            <source>Write fast. Build anything.</source>
-            <translation>Пишите быстро. Создавайте что угодно.</translation>
-        </message>
-        <message>
-            <source>by korscripterdev</source>
-            <translation>от korscripterdev</translation>
-        </message>
-        <message>
             <source>Start</source>
             <translation>Начало</translation>
         </message>
@@ -6013,84 +6340,8 @@ Requires %1</source>
             <translation>Открыть папку…</translation>
         </message>
         <message>
-            <source>Clone Git Repository…</source>
-            <translation>Клонировать Git-репозиторий…</translation>
-        </message>
-        <message>
-            <source>Open Theme Studio</source>
-            <translation>Открыть Theme Studio</translation>
-        </message>
-        <message>
-            <source>Show All Commands</source>
-            <translation>Показать все команды</translation>
-        </message>
-        <message>
             <source>Recent</source>
             <translation>Недавние</translation>
-        </message>
-        <message>
-            <source>Built in, no extensions needed</source>
-            <translation>Встроено, без расширений</translation>
-        </message>
-        <message>
-            <source>C / C++ with clangd, CMake + Ninja builds</source>
-            <translation>C / C++ с clangd, сборка CMake + Ninja</translation>
-        </message>
-        <message>
-            <source>Python with basedpyright, run &amp; test</source>
-            <translation>Python с basedpyright, запуском и тестами</translation>
-        </message>
-        <message>
-            <source>C# / .NET with csharp-ls, dotnet build/run</source>
-            <translation>C# / .NET с csharp-ls, dotnet build/run</translation>
-        </message>
-        <message>
-            <source>Java with Eclipse JDT LS, Maven &amp; Gradle</source>
-            <translation>Java с Eclipse JDT LS, Maven и Gradle</translation>
-        </message>
-        <message>
-            <source>Kotlin &amp; Gradle Kotlin DSL, Gradle tasks</source>
-            <translation>Kotlin и Gradle Kotlin DSL, задачи Gradle</translation>
-        </message>
-        <message>
-            <source>Font viewer &amp; tester for TTF, OTF, WOFF, WOFF2</source>
-            <translation>Просмотр и проверка шрифтов TTF, OTF, WOFF, WOFF2</translation>
-        </message>
-        <message>
-            <source>Git: stage, commit, branch, push, pull, diff</source>
-            <translation>Git: индексация, коммиты, ветки, push, pull, различия</translation>
-        </message>
-        <message>
-            <source>Theme Studio: colors, radius, opacity, images, icons</source>
-            <translation>Theme Studio: цвета, скругления, непрозрачность, изображения, значки</translation>
-        </message>
-        <message>
-            <source>Shortcuts</source>
-            <translation>Сочетания клавиш</translation>
-        </message>
-        <message>
-            <source>Command palette</source>
-            <translation>Палитра команд</translation>
-        </message>
-        <message>
-            <source>Quick open file</source>
-            <translation>Быстро открыть файл</translation>
-        </message>
-        <message>
-            <source>Toggle terminal</source>
-            <translation>Переключить терминал</translation>
-        </message>
-        <message>
-            <source>Run project / file</source>
-            <translation>Запустить проект / файл</translation>
-        </message>
-        <message>
-            <source>Build</source>
-            <translation>Сборка</translation>
-        </message>
-        <message>
-            <source>Go to definition</source>
-            <translation>Перейти к определению</translation>
         </message>
         <message>
             <source>No recent folders</source>

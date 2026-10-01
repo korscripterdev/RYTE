@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ja">
     <context>
+        <name>BinaryNotice</name>
+        <message>
+            <source>This file is not displayed in the text editor because it is either binary or uses an unsupported text encoding.</source>
+            <translation>このファイルはバイナリか、サポートされていないテキストエンコードのため、テキストエディターに表示されません。</translation>
+        </message>
+        <message>
+            <source>Open Anyway</source>
+            <translation>それでも開く</translation>
+        </message>
+    </context>
+    <context>
         <name>CodeEditor</name>
         <message>
             <source>All occurrences are selected</source>
@@ -117,6 +128,45 @@ Ctrl+. でクイック修正</translation>
         <message>
             <source>This file is %1 MB, larger than the limit set in Settings (Files &gt; Largest File to Open).</source>
             <translation>このファイルは %1 MB で、設定の上限 (ファイル &gt; 開く最大ファイルサイズ) を超えています。</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColorPicker</name>
+        <message>
+            <source>Choose Color</source>
+            <translation>色の選択</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>色相</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>不透明度</translation>
+        </message>
+        <message>
+            <source>Original | New</source>
+            <translation>元の色 | 新しい色</translation>
+        </message>
+        <message>
+            <source>Pick a color from the screen</source>
+            <translation>画面から色を取得</translation>
+        </message>
+        <message>
+            <source>Theme colors</source>
+            <translation>テーマの色</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>最近使った項目</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>キャンセル</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>OK</translation>
         </message>
     </context>
     <context>
@@ -474,6 +524,37 @@ Ctrl+. でクイック修正</translation>
         </message>
     </context>
     <context>
+        <name>FileActions</name>
+        <message>
+            <source>Reveal in Finder</source>
+            <translation>Finder で表示</translation>
+        </message>
+        <message>
+            <source>Reveal in File Explorer</source>
+            <translation>エクスプローラーで表示</translation>
+        </message>
+        <message>
+            <source>Open Containing Folder</source>
+            <translation>含まれているフォルダーを開く</translation>
+        </message>
+        <message>
+            <source>Save a Copy As</source>
+            <translation>コピーを保存</translation>
+        </message>
+        <message>
+            <source>Could not save %1</source>
+            <translation>%1 を保存できませんでした</translation>
+        </message>
+        <message>
+            <source>Copy Path</source>
+            <translation>パスをコピー</translation>
+        </message>
+        <message>
+            <source>Save a Copy As…</source>
+            <translation>コピーを保存…</translation>
+        </message>
+    </context>
+    <context>
         <name>FindBar</name>
         <message>
             <source>Find</source>
@@ -733,6 +814,14 @@ Ctrl+. でクイック修正</translation>
             <source>Tables</source>
             <translation>表</translation>
         </message>
+        <message>
+            <source>Copy Font Family Name</source>
+            <translation>フォントファミリ名をコピー</translation>
+        </message>
+        <message>
+            <source>Copy Preview as Image</source>
+            <translation>プレビューを画像としてコピー</translation>
+        </message>
     </context>
     <context>
         <name>GitPanel</name>
@@ -969,10 +1058,85 @@ Decimal: %3</source>
         </message>
     </context>
     <context>
+        <name>HelpPage</name>
+        <message>
+            <source>Search help (Enter: next, Shift+Enter: previous)</source>
+            <translation>ヘルプを検索 (Enter: 次へ、Shift+Enter: 前へ)</translation>
+        </message>
+        <message>
+            <source>Commands and Keyboard Shortcuts</source>
+            <translation>コマンドとキーボードショートカット</translation>
+        </message>
+        <message>
+            <source>Every command in the menus and the command palette (Ctrl+Shift+P), generated from the running program.</source>
+            <translation>メニューとコマンドパレット (Ctrl+Shift+P) のすべてのコマンド。実行中のプログラムから生成されます。</translation>
+        </message>
+        <message>
+            <source>Command</source>
+            <translation>コマンド</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>ショートカット</translation>
+        </message>
+        <message>
+            <source>All Settings</source>
+            <translation>すべての設定</translation>
+        </message>
+        <message>
+            <source>Every setting with its key and default value. Change them in Settings (Ctrl+,) or in settings.json.</source>
+            <translation>すべての設定のキーと既定値。設定 (Ctrl+,) または settings.json で変更できます。</translation>
+        </message>
+        <message>
+            <source>Setting</source>
+            <translation>設定</translation>
+        </message>
+        <message>
+            <source>Key</source>
+            <translation>キー</translation>
+        </message>
+        <message>
+            <source>Default</source>
+            <translation>既定</translation>
+        </message>
+        <message>
+            <source>Description</source>
+            <translation>説明</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>ヘルプ</translation>
+        </message>
+    </context>
+    <context>
         <name>ImageViewer</name>
         <message>
             <source>Cannot display this image</source>
             <translation>この画像を表示できません</translation>
+        </message>
+        <message>
+            <source>Copy Image</source>
+            <translation>画像をコピー</translation>
+        </message>
+        <message>
+            <source>Copy Color %1</source>
+            <translation>色 %1 をコピー</translation>
+        </message>
+        <message>
+            <source>Zoom In</source>
+            <translation>拡大</translation>
+        </message>
+        <message>
+            <source>Zoom Out</source>
+            <translation>縮小</translation>
+        </message>
+        <message>
+            <source>Fit to Window</source>
+            <translation>ウィンドウに合わせる</translation>
+        </message>
+        <message>
+            <source>Actual Size (100%)</source>
+            <translation>実際のサイズ (100%)</translation>
         </message>
     </context>
     <context>
@@ -2020,14 +2184,6 @@ Decimal: %3</source>
             <translation>バージョン</translation>
         </message>
         <message>
-            <source>A native C++ code editor by &lt;b&gt;korscripterdev&lt;/b&gt;.</source>
-            <translation>&lt;b&gt;korscripterdev&lt;/b&gt; によるネイティブ C++ コードエディターです。</translation>
-        </message>
-        <message>
-            <source>Built with Qt %1. Language intelligence is provided by open-source language servers (clangd, basedpyright, csharp-ls, Eclipse JDT LS, Kotlin Language Server).</source>
-            <translation>Qt %1 でビルドされています。言語機能はオープンソースの言語サーバー (clangd、basedpyright、csharp-ls、Eclipse JDT LS、Kotlin Language Server) が提供します。</translation>
-        </message>
-        <message>
             <source>Save changes to %1 file(s) before closing?
 
 %2</source>
@@ -2229,12 +2385,107 @@ Decimal: %3</source>
             <source>Close the window?</source>
             <translation>ウィンドウを閉じますか?</translation>
         </message>
+        <message>
+            <source>RYTE Help</source>
+            <translation>RYTE ヘルプ</translation>
+        </message>
+        <message>
+            <source>F1</source>
+            <translation>F1</translation>
+        </message>
+        <message>
+            <source>Keyboard Shortcuts</source>
+            <translation>キーボードショートカット</translation>
+        </message>
+        <message>
+            <source>Commands and Keyboard Shortcuts</source>
+            <translation>コマンドとキーボードショートカット</translation>
+        </message>
+        <message>
+            <source>Settings Reference</source>
+            <translation>設定リファレンス</translation>
+        </message>
+        <message>
+            <source>All Settings</source>
+            <translation>すべての設定</translation>
+        </message>
+        <message>
+            <source>Made by</source>
+            <translation>作者</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownPreview</name>
         <message>
             <source>Preview %1</source>
             <translation>%1 のプレビュー</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaViewer</name>
+        <message>
+            <source>Play (Space)</source>
+            <translation>再生 (Space)</translation>
+        </message>
+        <message>
+            <source>Loop (L)</source>
+            <translation>ループ (L)</translation>
+        </message>
+        <message>
+            <source>Playback speed</source>
+            <translation>再生速度</translation>
+        </message>
+        <message>
+            <source>Mute (M)</source>
+            <translation>ミュート (M)</translation>
+        </message>
+        <message>
+            <source>Volume</source>
+            <translation>音量</translation>
+        </message>
+        <message>
+            <source>Full Screen (F)</source>
+            <translation>全画面表示 (F)</translation>
+        </message>
+        <message>
+            <source>Cannot play this file: %1</source>
+            <translation>このファイルを再生できません: %1</translation>
+        </message>
+        <message>
+            <source>Pause (Space)</source>
+            <translation>一時停止 (Space)</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>一時停止</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>再生</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>ループ</translation>
+        </message>
+        <message>
+            <source>Copy Current Frame</source>
+            <translation>現在のフレームをコピー</translation>
+        </message>
+        <message>
+            <source>Save Current Frame As…</source>
+            <translation>現在のフレームに名前を付けて保存…</translation>
+        </message>
+        <message>
+            <source>Save Current Frame As</source>
+            <translation>現在のフレームに名前を付けて保存</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.bmp)</source>
+            <translation>画像 (*.png *.jpg *.bmp)</translation>
+        </message>
+        <message>
+            <source>Full Screen</source>
+            <translation>全画面表示</translation>
         </message>
     </context>
     <context>
@@ -5321,6 +5572,90 @@ Requires %1</source>
             <source>Debug current line</source>
             <translation>現在のデバッグ行</translation>
         </message>
+        <message>
+            <source>Wheel Changes Values</source>
+            <translation>ホイールで値を変更</translation>
+        </message>
+        <message>
+            <source>Let the mouse wheel change number boxes, sliders and lists. When off the wheel scrolls the page instead.</source>
+            <translation>マウスホイールで数値欄、スライダー、リストの値を変えます。オフのときはページをスクロールします。</translation>
+        </message>
+        <message>
+            <source>Pixel View From</source>
+            <translation>ピクセル表示の開始倍率</translation>
+        </message>
+        <message>
+            <source>Zoom level (%) from which pixels are shown sharp instead of smoothed.</source>
+            <translation>ピクセルを滑らかにせず、くっきり表示し始める倍率 (%)。</translation>
+        </message>
+        <message>
+            <source>Pixel Grid</source>
+            <translation>ピクセルグリッド</translation>
+        </message>
+        <message>
+            <source>Draw a grid between pixels when zoomed in far.</source>
+            <translation>大きく拡大したときにピクセルの間にグリッドを描きます。</translation>
+        </message>
+        <message>
+            <source>Pixel Grid From</source>
+            <translation>ピクセルグリッドの開始倍率</translation>
+        </message>
+        <message>
+            <source>Zoom level (%) from which the pixel grid appears.</source>
+            <translation>ピクセルグリッドが表示される倍率 (%)。</translation>
+        </message>
+        <message>
+            <source>Smooth Zoom</source>
+            <translation>なめらかなズーム</translation>
+        </message>
+        <message>
+            <source>Animate zooming in and out.</source>
+            <translation>拡大・縮小をアニメーションします。</translation>
+        </message>
+        <message>
+            <source>Click to Zoom</source>
+            <translation>クリックでズーム</translation>
+        </message>
+        <message>
+            <source>Click zooms in, Alt+click zooms out.</source>
+            <translation>クリックで拡大、Alt+クリックで縮小します。</translation>
+        </message>
+        <message>
+            <source>Audio &amp; Video</source>
+            <translation>オーディオとビデオ</translation>
+        </message>
+        <message>
+            <source>Autoplay</source>
+            <translation>自動再生</translation>
+        </message>
+        <message>
+            <source>Start playing audio and video files when they are opened.</source>
+            <translation>オーディオとビデオのファイルを開いたらすぐ再生します。</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>ループ</translation>
+        </message>
+        <message>
+            <source>Repeat audio and video from the start when they end.</source>
+            <translation>オーディオとビデオが終わったら最初から繰り返します。</translation>
+        </message>
+        <message>
+            <source>Volume</source>
+            <translation>音量</translation>
+        </message>
+        <message>
+            <source>Initial playback volume in percent.</source>
+            <translation>再生開始時の音量 (%)。</translation>
+        </message>
+        <message>
+            <source>Seek Step</source>
+            <translation>スキップ間隔</translation>
+        </message>
+        <message>
+            <source>Seconds skipped with the Left/Right arrow keys.</source>
+            <translation>左右の矢印キーでスキップする秒数。</translation>
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -5733,7 +6068,7 @@ Requires %1</source>
         </message>
         <message>
             <source>%1 colors</source>
-            <translation>%1 色</translation>
+            <translation>%1の色</translation>
         </message>
         <message>
             <source>Tip: add an alpha channel (#RRGGBBAA) to make surfaces see-through.</source>
@@ -5967,14 +6302,6 @@ Requires %1</source>
     <context>
         <name>WelcomePage</name>
         <message>
-            <source>Write fast. Build anything.</source>
-            <translation>速く書いて、何でも作ろう。</translation>
-        </message>
-        <message>
-            <source>by korscripterdev</source>
-            <translation>作者 korscripterdev</translation>
-        </message>
-        <message>
             <source>Start</source>
             <translation>開始</translation>
         </message>
@@ -5991,84 +6318,8 @@ Requires %1</source>
             <translation>フォルダーを開く…</translation>
         </message>
         <message>
-            <source>Clone Git Repository…</source>
-            <translation>Git リポジトリをクローン…</translation>
-        </message>
-        <message>
-            <source>Open Theme Studio</source>
-            <translation>テーマスタジオを開く</translation>
-        </message>
-        <message>
-            <source>Show All Commands</source>
-            <translation>すべてのコマンドを表示</translation>
-        </message>
-        <message>
             <source>Recent</source>
             <translation>最近使った項目</translation>
-        </message>
-        <message>
-            <source>Built in, no extensions needed</source>
-            <translation>拡張機能なしで組み込み</translation>
-        </message>
-        <message>
-            <source>C / C++ with clangd, CMake + Ninja builds</source>
-            <translation>clangd と CMake + Ninja ビルドに対応した C / C++</translation>
-        </message>
-        <message>
-            <source>Python with basedpyright, run &amp; test</source>
-            <translation>basedpyright、実行、テストに対応した Python</translation>
-        </message>
-        <message>
-            <source>C# / .NET with csharp-ls, dotnet build/run</source>
-            <translation>csharp-ls と dotnet build/run に対応した C# / .NET</translation>
-        </message>
-        <message>
-            <source>Java with Eclipse JDT LS, Maven &amp; Gradle</source>
-            <translation>Eclipse JDT LS、Maven、Gradle に対応した Java</translation>
-        </message>
-        <message>
-            <source>Kotlin &amp; Gradle Kotlin DSL, Gradle tasks</source>
-            <translation>Kotlin と Gradle Kotlin DSL、Gradle タスク</translation>
-        </message>
-        <message>
-            <source>Font viewer &amp; tester for TTF, OTF, WOFF, WOFF2</source>
-            <translation>TTF、OTF、WOFF、WOFF2 のフォントビューアー &amp; テスター</translation>
-        </message>
-        <message>
-            <source>Git: stage, commit, branch, push, pull, diff</source>
-            <translation>Git: ステージ、コミット、ブランチ、プッシュ、プル、差分</translation>
-        </message>
-        <message>
-            <source>Theme Studio: colors, radius, opacity, images, icons</source>
-            <translation>テーマスタジオ: 色、角丸、不透明度、画像、アイコン</translation>
-        </message>
-        <message>
-            <source>Shortcuts</source>
-            <translation>ショートカット</translation>
-        </message>
-        <message>
-            <source>Command palette</source>
-            <translation>コマンドパレット</translation>
-        </message>
-        <message>
-            <source>Quick open file</source>
-            <translation>ファイルをクイックオープン</translation>
-        </message>
-        <message>
-            <source>Toggle terminal</source>
-            <translation>ターミナルの切り替え</translation>
-        </message>
-        <message>
-            <source>Run project / file</source>
-            <translation>プロジェクト / ファイルを実行</translation>
-        </message>
-        <message>
-            <source>Build</source>
-            <translation>ビルド</translation>
-        </message>
-        <message>
-            <source>Go to definition</source>
-            <translation>定義へ移動</translation>
         </message>
         <message>
             <source>No recent folders</source>

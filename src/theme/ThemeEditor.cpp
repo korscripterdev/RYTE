@@ -6,7 +6,7 @@
 
 #include <QCheckBox>
 #include <QCoreApplication>
-#include <QColorDialog>
+#include "ui/ColorPicker.h"
 #include <QComboBox>
 #include <QDoubleSpinBox>
 #include <QFileDialog>
@@ -290,13 +290,9 @@ QWidget *ThemeEditor::colorRow(const QString &key, const QString &label)
 		changed();
 	};
 	connect(swatch, &QToolButton::clicked, row, [this, key, apply] {
-		QColorDialog dialog(m_working.color(key), this);
-		dialog.setOption(QColorDialog::ShowAlphaChannel);
-		connect(&dialog, &QColorDialog::currentColorChanged, this, [apply](const QColor &c) { apply(c, true); });
 		const QColor before = m_working.color(key);
-		if (dialog.exec() != QDialog::Accepted) {
-			apply(before, true);
-		}
+		const QColor chosen = ColorPicker::getColor(before, this, QString(), [apply](const QColor &c) { apply(c, true); });
+		apply(chosen.isValid() ? chosen : before, true);
 	});
 	connect(hex, &QLineEdit::editingFinished, row, [hex, apply] { apply(parseColor(hex->text()), true); });
 	return row;

@@ -6,7 +6,7 @@
 #include "theme/ThemeManager.h"
 
 #include <QCheckBox>
-#include <QColorDialog>
+#include "ui/ColorPicker.h"
 #include <QComboBox>
 #include <QDoubleSpinBox>
 #include <QFontDatabase>
@@ -365,7 +365,7 @@ QWidget *SettingsPage::createControl(Row &row)
 		});
 		connect(swatch, &QToolButton::clicked, this, [this, commit, edit, paint] {
 			const QColor start = Theme::parseColor(edit->text().trimmed());
-			const QColor c = QColorDialog::getColor(start.isValid() ? start : Qt::white, this, QString(), QColorDialog::ShowAlphaChannel);
+			const QColor c = ColorPicker::getColor(start.isValid() ? start : QColor(Qt::white), this);
 			if (c.isValid()) {
 				edit->setText(c.alpha() == 255 ? c.name() : c.name(QColor::HexArgb));
 				paint();

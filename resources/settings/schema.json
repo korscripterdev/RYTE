@@ -1537,6 +1537,13 @@
 					"max": 50
 				},
 				{
+					"key": "workbench.wheelChangesValues",
+					"type": "bool",
+					"default": false,
+					"title": "Wheel Changes Values",
+					"description": "Let the mouse wheel change number boxes, sliders and lists. When off the wheel scrolls the page instead."
+				},
+				{
 					"key": "workbench.commandPalette.maxItems",
 					"type": "int",
 					"default": 400,
@@ -2896,6 +2903,82 @@
 					"default": true,
 					"title": "Fit on Open",
 					"description": "Fit large images to the window when opened."
+				},
+				{
+					"key": "imageViewer.pixelatedZoom",
+					"type": "int",
+					"default": 300,
+					"title": "Pixel View From",
+					"description": "Zoom level (%) from which pixels are shown sharp instead of smoothed.",
+					"min": 100,
+					"max": 3200
+				},
+				{
+					"key": "imageViewer.pixelGrid",
+					"type": "bool",
+					"default": true,
+					"title": "Pixel Grid",
+					"description": "Draw a grid between pixels when zoomed in far."
+				},
+				{
+					"key": "imageViewer.pixelGridZoom",
+					"type": "int",
+					"default": 800,
+					"title": "Pixel Grid From",
+					"description": "Zoom level (%) from which the pixel grid appears.",
+					"min": 200,
+					"max": 6400
+				},
+				{
+					"key": "imageViewer.animateZoom",
+					"type": "bool",
+					"default": true,
+					"title": "Smooth Zoom",
+					"description": "Animate zooming in and out."
+				},
+				{
+					"key": "imageViewer.clickToZoom",
+					"type": "bool",
+					"default": true,
+					"title": "Click to Zoom",
+					"description": "Click zooms in, Alt+click zooms out."
+				}
+			]
+		},
+		{
+			"name": "Audio & Video",
+			"settings": [
+				{
+					"key": "media.autoplay",
+					"type": "bool",
+					"default": false,
+					"title": "Autoplay",
+					"description": "Start playing audio and video files when they are opened."
+				},
+				{
+					"key": "media.loop",
+					"type": "bool",
+					"default": false,
+					"title": "Loop",
+					"description": "Repeat audio and video from the start when they end."
+				},
+				{
+					"key": "media.volume",
+					"type": "int",
+					"default": 80,
+					"title": "Volume",
+					"description": "Initial playback volume in percent.",
+					"min": 0,
+					"max": 100
+				},
+				{
+					"key": "media.seekStep",
+					"type": "int",
+					"default": 5,
+					"title": "Seek Step",
+					"description": "Seconds skipped with the Left/Right arrow keys.",
+					"min": 1,
+					"max": 60
 				}
 			]
 		},

@@ -3,6 +3,7 @@
 #include "core/Settings.h"
 #include "theme/ThemeManager.h"
 #include "ui/MainWindow.h"
+#include "ui/WheelGuard.h"
 
 #include <QApplication>
 #include <QCommandLineParser>
@@ -79,6 +80,7 @@ int main(int argc, char *argv[])
 	QApplication::setStyle(new RyteStyle);
 	Settings::load();
 	I18n::install(app);
+	app.installEventFilter(new WheelGuard(&app));
 
 	Env::initialize();
 	RYTE_THEME.loadInitialTheme();

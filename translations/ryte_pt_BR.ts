@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="pt_BR">
     <context>
+        <name>BinaryNotice</name>
+        <message>
+            <source>This file is not displayed in the text editor because it is either binary or uses an unsupported text encoding.</source>
+            <translation>Este arquivo não é exibido no editor de texto porque é binário ou usa uma codificação de texto sem suporte.</translation>
+        </message>
+        <message>
+            <source>Open Anyway</source>
+            <translation>Abrir mesmo assim</translation>
+        </message>
+    </context>
+    <context>
         <name>CodeEditor</name>
         <message>
             <source>All occurrences are selected</source>
@@ -119,6 +130,45 @@ Ctrl+. para correções rápidas</translation>
         <message>
             <source>This file is %1 MB, larger than the limit set in Settings (Files &gt; Largest File to Open).</source>
             <translation>Este arquivo tem %1 MB, mais que o limite definido nas Configurações (Arquivos &gt; Maior arquivo a abrir).</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColorPicker</name>
+        <message>
+            <source>Choose Color</source>
+            <translation>Escolher cor</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Matiz</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>Opacidade</translation>
+        </message>
+        <message>
+            <source>Original | New</source>
+            <translation>Original | Nova</translation>
+        </message>
+        <message>
+            <source>Pick a color from the screen</source>
+            <translation>Pegar uma cor da tela</translation>
+        </message>
+        <message>
+            <source>Theme colors</source>
+            <translation>Cores do tema</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>Recentes</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancelar</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>OK</translation>
         </message>
     </context>
     <context>
@@ -476,6 +526,37 @@ Ctrl+. para correções rápidas</translation>
         </message>
     </context>
     <context>
+        <name>FileActions</name>
+        <message>
+            <source>Reveal in Finder</source>
+            <translation>Revelar no Finder</translation>
+        </message>
+        <message>
+            <source>Reveal in File Explorer</source>
+            <translation>Revelar no Explorador de Arquivos</translation>
+        </message>
+        <message>
+            <source>Open Containing Folder</source>
+            <translation>Abrir pasta que contém</translation>
+        </message>
+        <message>
+            <source>Save a Copy As</source>
+            <translation>Salvar uma cópia como</translation>
+        </message>
+        <message>
+            <source>Could not save %1</source>
+            <translation>Não foi possível salvar %1</translation>
+        </message>
+        <message>
+            <source>Copy Path</source>
+            <translation>Copiar caminho</translation>
+        </message>
+        <message>
+            <source>Save a Copy As…</source>
+            <translation>Salvar uma cópia como…</translation>
+        </message>
+    </context>
+    <context>
         <name>FindBar</name>
         <message>
             <source>Find</source>
@@ -739,6 +820,14 @@ Ctrl+. para correções rápidas</translation>
             <source>Tables</source>
             <translation>Tabelas</translation>
         </message>
+        <message>
+            <source>Copy Font Family Name</source>
+            <translation>Copiar nome da família</translation>
+        </message>
+        <message>
+            <source>Copy Preview as Image</source>
+            <translation>Copiar visualização como imagem</translation>
+        </message>
     </context>
     <context>
         <name>GitPanel</name>
@@ -976,10 +1065,85 @@ Decimal: %3</translation>
         </message>
     </context>
     <context>
+        <name>HelpPage</name>
+        <message>
+            <source>Search help (Enter: next, Shift+Enter: previous)</source>
+            <translation>Pesquisar na ajuda (Enter: próximo, Shift+Enter: anterior)</translation>
+        </message>
+        <message>
+            <source>Commands and Keyboard Shortcuts</source>
+            <translation>Comandos e atalhos de teclado</translation>
+        </message>
+        <message>
+            <source>Every command in the menus and the command palette (Ctrl+Shift+P), generated from the running program.</source>
+            <translation>Todos os comandos dos menus e da paleta de comandos (Ctrl+Shift+P), gerados pelo programa em execução.</translation>
+        </message>
+        <message>
+            <source>Command</source>
+            <translation>Comando</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Atalho</translation>
+        </message>
+        <message>
+            <source>All Settings</source>
+            <translation>Todas as configurações</translation>
+        </message>
+        <message>
+            <source>Every setting with its key and default value. Change them in Settings (Ctrl+,) or in settings.json.</source>
+            <translation>Cada configuração com sua chave e valor padrão. Altere em Configurações (Ctrl+,) ou no settings.json.</translation>
+        </message>
+        <message>
+            <source>Setting</source>
+            <translation>Configuração</translation>
+        </message>
+        <message>
+            <source>Key</source>
+            <translation>Chave</translation>
+        </message>
+        <message>
+            <source>Default</source>
+            <translation>Padrão</translation>
+        </message>
+        <message>
+            <source>Description</source>
+            <translation>Descrição</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>Ajuda</translation>
+        </message>
+    </context>
+    <context>
         <name>ImageViewer</name>
         <message>
             <source>Cannot display this image</source>
             <translation>Não é possível exibir esta imagem</translation>
+        </message>
+        <message>
+            <source>Copy Image</source>
+            <translation>Copiar imagem</translation>
+        </message>
+        <message>
+            <source>Copy Color %1</source>
+            <translation>Copiar cor %1</translation>
+        </message>
+        <message>
+            <source>Zoom In</source>
+            <translation>Aumentar zoom</translation>
+        </message>
+        <message>
+            <source>Zoom Out</source>
+            <translation>Diminuir zoom</translation>
+        </message>
+        <message>
+            <source>Fit to Window</source>
+            <translation>Ajustar à janela</translation>
+        </message>
+        <message>
+            <source>Actual Size (100%)</source>
+            <translation>Tamanho real (100%)</translation>
         </message>
     </context>
     <context>
@@ -2028,14 +2192,6 @@ Decimal: %3</translation>
             <translation>Versão</translation>
         </message>
         <message>
-            <source>A native C++ code editor by &lt;b&gt;korscripterdev&lt;/b&gt;.</source>
-            <translation>Um editor de código nativo em C++ feito por &lt;b&gt;korscripterdev&lt;/b&gt;.</translation>
-        </message>
-        <message>
-            <source>Built with Qt %1. Language intelligence is provided by open-source language servers (clangd, basedpyright, csharp-ls, Eclipse JDT LS, Kotlin Language Server).</source>
-            <translation>Compilado com Qt %1. A inteligência de linguagem é fornecida por servidores de linguagem de código aberto (clangd, basedpyright, csharp-ls, Eclipse JDT LS, Kotlin Language Server).</translation>
-        </message>
-        <message>
             <source>Save changes to %1 file(s) before closing?
 
 %2</source>
@@ -2238,12 +2394,107 @@ Decimal: %3</translation>
             <source>Close the window?</source>
             <translation>Fechar a janela?</translation>
         </message>
+        <message>
+            <source>RYTE Help</source>
+            <translation>Ajuda do RYTE</translation>
+        </message>
+        <message>
+            <source>F1</source>
+            <translation>F1</translation>
+        </message>
+        <message>
+            <source>Keyboard Shortcuts</source>
+            <translation>Atalhos de teclado</translation>
+        </message>
+        <message>
+            <source>Commands and Keyboard Shortcuts</source>
+            <translation>Comandos e atalhos de teclado</translation>
+        </message>
+        <message>
+            <source>Settings Reference</source>
+            <translation>Referência de configurações</translation>
+        </message>
+        <message>
+            <source>All Settings</source>
+            <translation>Todas as configurações</translation>
+        </message>
+        <message>
+            <source>Made by</source>
+            <translation>Feito por</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownPreview</name>
         <message>
             <source>Preview %1</source>
             <translation>Visualizar %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaViewer</name>
+        <message>
+            <source>Play (Space)</source>
+            <translation>Reproduzir (Espaço)</translation>
+        </message>
+        <message>
+            <source>Loop (L)</source>
+            <translation>Repetir (L)</translation>
+        </message>
+        <message>
+            <source>Playback speed</source>
+            <translation>Velocidade de reprodução</translation>
+        </message>
+        <message>
+            <source>Mute (M)</source>
+            <translation>Silenciar (M)</translation>
+        </message>
+        <message>
+            <source>Volume</source>
+            <translation>Volume</translation>
+        </message>
+        <message>
+            <source>Full Screen (F)</source>
+            <translation>Tela cheia (F)</translation>
+        </message>
+        <message>
+            <source>Cannot play this file: %1</source>
+            <translation>Não é possível reproduzir este arquivo: %1</translation>
+        </message>
+        <message>
+            <source>Pause (Space)</source>
+            <translation>Pausar (Espaço)</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Pausar</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Reproduzir</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>Repetir</translation>
+        </message>
+        <message>
+            <source>Copy Current Frame</source>
+            <translation>Copiar quadro atual</translation>
+        </message>
+        <message>
+            <source>Save Current Frame As…</source>
+            <translation>Salvar quadro atual como…</translation>
+        </message>
+        <message>
+            <source>Save Current Frame As</source>
+            <translation>Salvar quadro atual como</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.bmp)</source>
+            <translation>Imagens (*.png *.jpg *.bmp)</translation>
+        </message>
+        <message>
+            <source>Full Screen</source>
+            <translation>Tela cheia</translation>
         </message>
     </context>
     <context>
@@ -5331,6 +5582,90 @@ Requer %1</translation>
             <source>Debug current line</source>
             <translation>Linha atual da depuração</translation>
         </message>
+        <message>
+            <source>Wheel Changes Values</source>
+            <translation>Roda altera valores</translation>
+        </message>
+        <message>
+            <source>Let the mouse wheel change number boxes, sliders and lists. When off the wheel scrolls the page instead.</source>
+            <translation>Permite que a roda do mouse altere campos numéricos, controles deslizantes e listas. Desligado, a roda rola a página.</translation>
+        </message>
+        <message>
+            <source>Pixel View From</source>
+            <translation>Visualização de pixels a partir de</translation>
+        </message>
+        <message>
+            <source>Zoom level (%) from which pixels are shown sharp instead of smoothed.</source>
+            <translation>Nível de zoom (%) a partir do qual os pixels ficam nítidos em vez de suavizados.</translation>
+        </message>
+        <message>
+            <source>Pixel Grid</source>
+            <translation>Grade de pixels</translation>
+        </message>
+        <message>
+            <source>Draw a grid between pixels when zoomed in far.</source>
+            <translation>Desenha uma grade entre os pixels com zoom alto.</translation>
+        </message>
+        <message>
+            <source>Pixel Grid From</source>
+            <translation>Grade de pixels a partir de</translation>
+        </message>
+        <message>
+            <source>Zoom level (%) from which the pixel grid appears.</source>
+            <translation>Nível de zoom (%) a partir do qual a grade aparece.</translation>
+        </message>
+        <message>
+            <source>Smooth Zoom</source>
+            <translation>Zoom suave</translation>
+        </message>
+        <message>
+            <source>Animate zooming in and out.</source>
+            <translation>Anima o aumento e a diminuição do zoom.</translation>
+        </message>
+        <message>
+            <source>Click to Zoom</source>
+            <translation>Clique para zoom</translation>
+        </message>
+        <message>
+            <source>Click zooms in, Alt+click zooms out.</source>
+            <translation>Clique aumenta, Alt+clique diminui.</translation>
+        </message>
+        <message>
+            <source>Audio &amp; Video</source>
+            <translation>Áudio e vídeo</translation>
+        </message>
+        <message>
+            <source>Autoplay</source>
+            <translation>Reprodução automática</translation>
+        </message>
+        <message>
+            <source>Start playing audio and video files when they are opened.</source>
+            <translation>Reproduz arquivos de áudio e vídeo ao abri-los.</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>Repetir</translation>
+        </message>
+        <message>
+            <source>Repeat audio and video from the start when they end.</source>
+            <translation>Repete o áudio e o vídeo do início quando terminam.</translation>
+        </message>
+        <message>
+            <source>Volume</source>
+            <translation>Volume</translation>
+        </message>
+        <message>
+            <source>Initial playback volume in percent.</source>
+            <translation>Volume inicial de reprodução em porcentagem.</translation>
+        </message>
+        <message>
+            <source>Seek Step</source>
+            <translation>Salto</translation>
+        </message>
+        <message>
+            <source>Seconds skipped with the Left/Right arrow keys.</source>
+            <translation>Segundos pulados com as setas esquerda/direita.</translation>
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -5744,7 +6079,7 @@ Requer %1</translation>
         </message>
         <message>
             <source>%1 colors</source>
-            <translation>%1 cores</translation>
+            <translation>Cores: %1</translation>
         </message>
         <message>
             <source>Tip: add an alpha channel (#RRGGBBAA) to make surfaces see-through.</source>
@@ -5978,14 +6313,6 @@ Requer %1</translation>
     <context>
         <name>WelcomePage</name>
         <message>
-            <source>Write fast. Build anything.</source>
-            <translation>Escreva rápido. Construa qualquer coisa.</translation>
-        </message>
-        <message>
-            <source>by korscripterdev</source>
-            <translation>por korscripterdev</translation>
-        </message>
-        <message>
             <source>Start</source>
             <translation>Iniciar</translation>
         </message>
@@ -6002,84 +6329,8 @@ Requer %1</translation>
             <translation>Abrir pasta…</translation>
         </message>
         <message>
-            <source>Clone Git Repository…</source>
-            <translation>Clonar repositório Git…</translation>
-        </message>
-        <message>
-            <source>Open Theme Studio</source>
-            <translation>Abrir o Theme Studio</translation>
-        </message>
-        <message>
-            <source>Show All Commands</source>
-            <translation>Mostrar todos os comandos</translation>
-        </message>
-        <message>
             <source>Recent</source>
             <translation>Recentes</translation>
-        </message>
-        <message>
-            <source>Built in, no extensions needed</source>
-            <translation>Integrado, sem extensões</translation>
-        </message>
-        <message>
-            <source>C / C++ with clangd, CMake + Ninja builds</source>
-            <translation>C / C++ com clangd, compilações CMake + Ninja</translation>
-        </message>
-        <message>
-            <source>Python with basedpyright, run &amp; test</source>
-            <translation>Python com basedpyright, execução e testes</translation>
-        </message>
-        <message>
-            <source>C# / .NET with csharp-ls, dotnet build/run</source>
-            <translation>C# / .NET com csharp-ls, dotnet build/run</translation>
-        </message>
-        <message>
-            <source>Java with Eclipse JDT LS, Maven &amp; Gradle</source>
-            <translation>Java com Eclipse JDT LS, Maven e Gradle</translation>
-        </message>
-        <message>
-            <source>Kotlin &amp; Gradle Kotlin DSL, Gradle tasks</source>
-            <translation>Kotlin e Gradle Kotlin DSL, tarefas do Gradle</translation>
-        </message>
-        <message>
-            <source>Font viewer &amp; tester for TTF, OTF, WOFF, WOFF2</source>
-            <translation>Visualizador e testador de fontes TTF, OTF, WOFF, WOFF2</translation>
-        </message>
-        <message>
-            <source>Git: stage, commit, branch, push, pull, diff</source>
-            <translation>Git: stage, commit, branch, push, pull, diff</translation>
-        </message>
-        <message>
-            <source>Theme Studio: colors, radius, opacity, images, icons</source>
-            <translation>Theme Studio: cores, raios, opacidade, imagens, ícones</translation>
-        </message>
-        <message>
-            <source>Shortcuts</source>
-            <translation>Atalhos</translation>
-        </message>
-        <message>
-            <source>Command palette</source>
-            <translation>Paleta de comandos</translation>
-        </message>
-        <message>
-            <source>Quick open file</source>
-            <translation>Abertura rápida de arquivo</translation>
-        </message>
-        <message>
-            <source>Toggle terminal</source>
-            <translation>Alternar terminal</translation>
-        </message>
-        <message>
-            <source>Run project / file</source>
-            <translation>Executar projeto / arquivo</translation>
-        </message>
-        <message>
-            <source>Build</source>
-            <translation>Compilar</translation>
-        </message>
-        <message>
-            <source>Go to definition</source>
-            <translation>Ir para definição</translation>
         </message>
         <message>
             <source>No recent folders</source>

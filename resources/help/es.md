@@ -1,0 +1,235 @@
+# Primeros pasos
+
+RYTE es un editor de código nativo. Todo viene integrado: no hay extensiones que instalar.
+
+- **Abrir una carpeta**: Archivo › Abrir carpeta… (Ctrl+K Ctrl+O), arrastra una carpeta a la ventana o elige una en *Recientes* de la página de bienvenida. La carpeta es el espacio de trabajo: explorador, búsqueda, Git, servidores de lenguaje, herramientas de compilación y terminal trabajan dentro de ella.
+- **Abrir un archivo**: haz clic en el explorador, usa la apertura rápida (Ctrl+P), Archivo › Abrir archivo… (Ctrl+O) o arrástralo a la ventana.
+- **Encontrar cualquier comando**: la paleta de comandos (Ctrl+Shift+P) muestra todos los comandos con su atajo. Escribe unas letras para filtrar.
+- **Cambiar cualquier cosa**: Configuración (Ctrl+,) tiene todas las opciones; Theme Studio cambia el aspecto de RYTE.
+- RYTE recuerda la carpeta, los archivos, el diseño y el tamaño de la ventana y los restaura la próxima vez (*Configuración › Área de trabajo › Restaurar sesión*).
+
+## Abrir archivos
+
+| Lo que abres | Dónde se abre |
+|---|---|
+| Código fuente y texto | El editor de código con resaltado para más de 350 lenguajes |
+| Imágenes (png, jpg, gif, bmp, webp, ico, icns, tiff, tga…) | El visor de imágenes |
+| Fuentes (ttf, otf, ttc, woff, woff2) | El visor de fuentes |
+| Audio (mp3, wav, ogg, opus, flac, aac, m4a, wma, aiff…) | El reproductor de audio |
+| Vídeo (mp4, mkv, webm, avi, mov, wmv, flv, mpg…) | El reproductor de vídeo |
+| Archivos binarios o ilegibles | Una página de aviso con **Abrir de todos modos** |
+
+Los archivos mayores que *Archivos › Archivo más grande que abrir* no se abren como texto.
+
+# Área de trabajo y diseño
+
+La ventana está formada por paneles redondeados:
+
+- **Barra de actividades** (a la izquierda): Explorador, Buscar, Control de código fuente, Proyecto, Ejecutar y depurar, y abajo Theme Studio y Configuración. Pulsa de nuevo el icono activo para ocultar la barra lateral.
+- **Barra lateral principal**: muestra la vista elegida en la barra de actividades.
+- **Área de edición**: pestañas de los archivos abiertos. Divídela con Ctrl+\ para ver archivos lado a lado; cada división es un *grupo de editores*.
+- **Barra lateral secundaria**: el esquema del archivo actual.
+- **Panel**: Terminal, Salida, Problemas, Referencias y Consola de depuración.
+- **Barra de estado**: rama de Git, problemas, posición del cursor, sangría, codificación, lenguaje, intérprete de Python, estado del servidor de lenguaje y tema. Haz clic en un elemento para actuar sobre él.
+
+## Botones de diseño
+
+Los cuatro botones de arriba a la derecha muestran u ocultan la barra lateral principal (Ctrl+B), el panel (Ctrl+J) y la barra lateral secundaria (Ctrl+Alt+B). El primero abre **Personalizar diseño**: mostrar u ocultar cada parte, mover la barra lateral a la izquierda o derecha, el panel abajo, a la izquierda o a la derecha, modo Zen (Ctrl+K Z) y pantalla completa (F11).
+
+## Pestañas
+
+Arrastra las pestañas para reordenarlas. Con clic derecho: Cerrar, Cerrar los demás, Dividir a la derecha, Copiar ruta y Mostrar en el explorador. Un punto (●) indica cambios sin guardar. Ctrl+Tab y Ctrl+Shift+Tab cambian de pestaña; Ctrl+W cierra una.
+
+## Paleta de comandos y apertura rápida
+
+- **Ctrl+P** — busca un archivo por nombre. Escribe `:` y un número para ir a una línea.
+- **Ctrl+Shift+P** — ejecuta cualquier comando.
+- **Ctrl+Shift+O** — salta a un símbolo (función, clase…) del archivo actual.
+- **Ctrl+G** — ir a una línea.
+
+El cuadro de búsqueda de la parte superior (*centro de comandos*) también abre la apertura rápida.
+
+# Explorador
+
+- Haz clic en una carpeta para abrirla —su flecha gira hacia abajo— y otra vez para cerrarla.
+- Un clic abre un archivo (o doble clic, ver *Explorador › Abrir con un clic*).
+- Clic derecho: Archivo nuevo, Carpeta nueva, Renombrar, Mover a la papelera, Copiar ruta, Copiar ruta relativa, Mostrar en el Explorador de archivos/Finder y Abrir en terminal.
+- Arrastra archivos y carpetas para moverlos (con una confirmación que puedes desactivar).
+- Los nombres se colorean según su estado en Git: modificado, agregado, sin seguimiento, eliminado.
+- Archivos ocultos, nombres excluidos (*Archivos › Excluir*, admite comodines), orden, iconos, sangría y espaciado están en Configuración › Explorador.
+
+# Editar código
+
+## Lo básico
+
+Deshacer Ctrl+Z, Rehacer Ctrl+Y, Cortar/Copiar/Pegar Ctrl+X/C/V. Sin selección, Cortar y Copiar toman la línea entera. Tab y Mayús+Tab aumentan y reducen la sangría de las líneas seleccionadas.
+
+- **Mover línea**: Alt+Arriba / Alt+Abajo. **Copiar línea**: Mayús+Alt+Abajo. **Eliminar línea**: Ctrl+Shift+K.
+- **Comentar**: Ctrl+/ alterna comentarios de línea y Mayús+Alt+A un comentario de bloque, con el estilo del lenguaje.
+- **Cierre automático**: corchetes y comillas se cierran solos; escribir el carácter de cierre lo salta; Retroceso entre un par borra ambos; escribir un corchete con una selección la rodea.
+- **Sangría automática**: Intro mantiene la sangría y la aumenta tras `{` o `:`; `}` reduce su propia sangría.
+- La **sangría** se detecta al abrir el archivo (tabulaciones o espacios y su ancho).
+- **Transformar**: menú Editar › Mayúsculas, Minúsculas, Tipo título, Ordenar líneas.
+- **Dar formato al documento** (Shift+Alt+F) usa el servidor de lenguaje; *Formato al guardar* lo hace en cada guardado.
+
+## Varios cursores y selecciones
+
+- Alt+clic agrega un cursor (o Ctrl+clic, ver *Modificador de cursores múltiples*).
+- Ctrl+Alt+Arriba / Abajo agrega un cursor en la línea de arriba o de abajo.
+- Ctrl+D selecciona la siguiente aparición de la selección; Ctrl+Shift+L las selecciona todas.
+- **Alt+Mayús+arrastrar** crea una selección rectangular (de columna).
+- Todo lo que escribas se aplica en cada cursor. Escape vuelve a un solo cursor.
+
+## Buscar y reemplazar
+
+Ctrl+F abre la barra de búsqueda y Ctrl+H añade Reemplazar. Activa *Coincidir mayúsculas* (Aa) y *Expresión regular* (.*). Intro va a la siguiente coincidencia y Mayús+Intro a la anterior. Todas se resaltan y se cuentan. Busca en todo el espacio de trabajo con Ctrl+Shift+F.
+
+## Plegado, minimapa y guías
+
+- Haz clic en las flechas del margen o usa Ctrl+Shift+[ y Ctrl+Shift+] para plegar y desplegar; Ctrl+K Ctrl+0 pliega todo y Ctrl+K Ctrl+J despliega todo.
+- El minimapa de la derecha muestra el archivo entero; haz clic o arrastra para desplazarte.
+- Guías de sangría, reglas, espacios visibles, números de línea (normales, relativos, cada 10) y el resaltado de la línea actual están en Configuración › Editor.
+
+## Zoom
+
+Ctrl+= y Ctrl+- cambian el tamaño de la fuente del editor; Ctrl+0 lo restablece. Ctrl+rueda hace lo mismo. Alt+rueda desplaza más rápido.
+
+# Inteligencia de código
+
+RYTE inicia un servidor de lenguaje para los lenguajes que conoce y lo descarga la primera vez que hace falta:
+
+| Lenguaje | Servidor |
+|---|---|
+| C, C++, Objective-C | clangd |
+| Python | basedpyright |
+| C# | csharp-ls |
+| Java | Eclipse JDT LS (necesita un JDK) |
+| Kotlin | Kotlin Language Server |
+
+Con el servidor en marcha tienes:
+
+- **Sugerencias** al escribir y con Ctrl+Space, incluidos fragmentos.
+- **Ayuda de firmas** al escribir argumentos.
+- **Información** al dejar el ratón sobre el código.
+- **Diagnósticos**: errores y avisos subrayados, marcados en el margen y listados en el panel Problemas (Ctrl+Shift+M). F8 salta al siguiente.
+- **Ir a la definición** (F12 o Ctrl+clic), **Buscar todas las referencias** (Shift+F12), **Renombrar símbolo** (F2) y **Corrección rápida** (Ctrl+.).
+- **Esquema** y **ruta de navegación**.
+
+La barra de estado muestra el estado de cada servidor. *Ejecutar › Reiniciar servidor de lenguaje* lo reinicia. En Configuración › Servidores de lenguaje puedes desactivarlos, indicar tu propio ejecutable o pasar argumentos. Sin servidor, RYTE sigue sugiriendo palabras del documento y palabras clave.
+
+## Lenguajes y fragmentos
+
+El resaltado cubre más de 350 lenguajes. Cambia el lenguaje del archivo con Ctrl+K M o haciendo clic en el lenguaje de la barra de estado. Los fragmentos aparecen en la lista de sugerencias y se expanden con Tab.
+
+# Ejecutar y compilar
+
+- **F5** inicia la depuración (o continúa en pausa). **Ctrl+F5** ejecuta sin depurar. **Ctrl+Shift+B** compila el proyecto.
+- RYTE detecta el sistema de compilación de la carpeta: CMake (con Ninja si está disponible), Gradle (Groovy y Kotlin DSL), Maven, .NET y Python. La vista **Proyecto** muestra las herramientas detectadas y las tareas de Gradle.
+- **Ejecutar archivo actual** compila y ejecuta un único archivo: C, C++, C#, Java, Kotlin, Python, JavaScript, Go, Rust y más.
+- La salida aparece en el terminal. Tipo y carpeta de compilación, argumentos de CMake/Gradle, el estándar de C++ y las opciones del compilador están en Configuración › Ejecución y compilación.
+
+# Depuración
+
+1. Haz clic en el margen izquierdo de una línea, o pulsa F9, para poner un **punto de interrupción**. Clic derecho para añadir una condición.
+2. Pulsa **F5**. RYTE compila si hace falta e inicia el depurador del lenguaje: lldb-dap o GDB para C/C++, debugpy para Python, netcoredbg para C#, java-debug para Java y kotlin-debug-adapter para Kotlin. Los que faltan se descargan cuando es posible.
+3. Al detenerse, la línea se resalta. Usa la barra flotante o las teclas: Continuar F5, Pausa F6, Paso a paso por procedimientos F10, por instrucciones F11, Salir Shift+F11, Reiniciar Ctrl+Shift+F5, Detener Shift+F5.
+4. La vista **Ejecutar y depurar** (Ctrl+Shift+D) muestra la pila de llamadas, variables y expresiones inspeccionadas. Pasa el ratón sobre una variable para ver su valor. La **Consola de depuración** (Ctrl+Shift+Y) evalúa expresiones en pausa.
+
+# Python
+
+- **Python: seleccionar intérprete** (o clic en la versión de Python de la barra de estado) muestra los entornos virtuales de la carpeta (`.venv`, `venv`, `env`…), entornos de conda, versiones de pyenv, instalaciones del lanzador `py` y Python del PATH. La elección se recuerda por carpeta.
+- El intérprete elegido se usa en todo: ejecutar, depurar, el servidor de lenguaje (basedpyright) y el terminal, donde su entorno va primero en el PATH para que `python` y `pip` lo usen.
+- **Python: crear entorno** crea `.venv`, instala `requirements.txt` si existe y lo selecciona.
+- **Python: iniciar REPL** abre Python interactivo en el terminal.
+- **Mayús+Intro** en un archivo Python ejecuta la selección en el REPL. Sin selección envía la línea actual —o el bloque entero si la línea termina en `:`— y pasa a la siguiente.
+- Rigor de tipos, alcance de diagnósticos, rutas extra e indicaciones en línea están en Configuración › Servidores de lenguaje.
+
+# Terminal
+
+El panel del terminal (Ctrl+`) ejecuta comandos en tu shell: cmd.exe en Windows por defecto, o PowerShell, Git Bash o el que pongas en *Terminal › Shell*. Arriba y Abajo recuperan comandos anteriores, Ctrl+C detiene el comando y `cd` cambia de carpeta. Los programas que leen entrada (`input()` de Python, el REPL) reciben lo que escribes. Colores, barras de progreso y salida UTF-8 se muestran correctamente. Fuente, historial, variables de entorno y más están en Configuración › Terminal.
+
+# Control de código fuente (Git)
+
+La vista Control de código fuente (Ctrl+Shift+G) muestra los cambios preparados y los cambios:
+
+- Haz clic en un archivo para ver las diferencias. Clic derecho para preparar, quitar o descartar.
+- Escribe un mensaje y pulsa Ctrl+Intro o **Confirmar**. Sin nada preparado, *Confirmar todo* prepara todo primero (confirmación inteligente).
+- El menú de ramas cambia de rama o crea una. Extraer, Enviar y Recuperar están arriba; también se pueden añadir o cambiar remotos.
+- Clona un repositorio con Archivo › Clonar repositorio Git…
+- Las líneas cambiadas se marcan en el margen: agregadas, modificadas y eliminadas.
+
+Recuperación automática, extraer con rebase, aviso de longitud del mensaje y más en Configuración › Git.
+
+# Búsqueda
+
+Buscar (Ctrl+Shift+F) recorre todos los archivos de la carpeta. Activa mayúsculas y expresiones regulares y limita a archivos como `*.cpp, *.h`. Los resultados se agrupan por archivo; haz clic para abrirlo en esa línea. Carpetas excluidas, máximo de resultados y tamaño máximo están en Configuración › Buscar.
+
+# Visor de imágenes
+
+- La **rueda del ratón** amplía hacia el ratón con suavidad. **Clic** amplía, **Alt+clic** reduce.
+- **Espacio + arrastrar** (o arrastrar con el botón central, o arrastrar sin más) mueve la imagen.
+- Con mucho zoom los píxeles se ven nítidos y aparece una cuadrícula de píxeles para inspeccionarlos uno a uno. La barra inferior muestra el tamaño, el zoom y la posición y el color del píxel bajo el ratón.
+- Teclas: + y − zoom, 0 ajusta a la ventana, 1 tamaño real, flechas para moverse.
+- Clic derecho: Copiar imagen, Copiar color, zoom, Copiar ruta, Guardar una copia como… y Mostrar en el Explorador de archivos.
+
+# Visor de fuentes
+
+Al abrir una fuente se muestran su familia, estilo y detalles, y cuatro pestañas:
+
+- **Probador de texto**: escribe directamente con la fuente. Elige texto de ejemplo y tamaño.
+- **Cascada**: el ejemplo en muchos tamaños.
+- **Glifos**: todos los caracteres. Filtra por caracteres o por un punto de código como `U+AC00`; haz clic en un glifo para ver sus detalles y copiarlo.
+- **Información**: nombres, versión, licencia y demás metadatos.
+
+Clic derecho: Copiar carácter, Copiar nombre de la familia, Copiar vista previa como imagen y las acciones de archivo.
+
+# Audio y vídeo
+
+Los archivos de audio y vídeo se reproducen dentro de RYTE.
+
+- Espacio (o K) reproduce y pausa, Izquierda/Derecha saltan, Arriba/Abajo cambian el volumen, M silencia, L repite, Inicio vuelve al principio.
+- La barra tiene reproducir/pausa, barra de progreso (clic en cualquier punto para saltar), tiempo, repetir, velocidad (0,25× a 2×), silencio y volumen.
+- Vídeo: clic en la imagen para reproducir o pausar, doble clic o F para pantalla completa, Escape para salir. Clic derecho para copiar o guardar el fotograma actual.
+- El audio muestra la carátula, título, artista, álbum, duración y tasa de bits si el archivo los contiene.
+- Reproducción automática, repetir, volumen inicial y salto están en Configuración › Audio y vídeo.
+
+# Vista previa de Markdown
+
+Con un archivo Markdown abierto, Ctrl+Shift+V abre una vista previa en directo al lado. Fuente, tamaño y márgenes en Configuración › Markdown.
+
+# Theme Studio
+
+Theme Studio (icono de paleta en la barra de actividades, o Ctrl+K Ctrl+T) edita cada parte del aspecto de RYTE con vista previa en directo:
+
+- Todos los colores de la interfaz, el editor y el resaltado.
+- Radio de las esquinas, bordes, separación entre paneles, opacidad de ventana y paneles.
+- Una imagen de fondo con su opacidad y colocación.
+- Tamaño de iconos y cualquier icono reemplazado por tu propio SVG o PNG.
+- Fuentes y velocidad de animación.
+
+Guarda un tema para conservarlo, o impórtalo y expórtalo como JSON para compartirlo. Tema de color… (Ctrl+K Ctrl+Shift+T) cambia de tema rápidamente. Al pulsar una muestra de color se abre el selector de color de RYTE: arrastra en el cuadrado para la saturación y el brillo, usa las barras para el tono y la opacidad, escribe un valor hexadecimal o RGBA, elige entre los colores del tema o los recientes, o toma un color de cualquier parte de la pantalla con el cuentagotas.
+
+# Configuración
+
+Configuración (Ctrl+,) muestra todas las opciones por categoría. Escribe en el cuadro de búsqueda para encontrar una por nombre, clave o descripción; escribe `@modified` para ver solo lo que cambiaste. Cada ajuste cambiado tiene un punto y un botón para restablecerlo.
+
+- **Ámbito de lenguaje**: elige un lenguaje arriba para cambiar ajustes solo para él (por ejemplo, otro tamaño de tabulación para Python).
+- **settings.json**: todos los ajustes se guardan en un archivo JSON editable (*Abrir settings.json*); los cambios se aplican al guardar.
+- La rueda del ratón desplaza la página en lugar de cambiar campos numéricos, controles deslizantes y listas (*La rueda cambia valores* lo vuelve a activar).
+- **Idioma de la interfaz**: English, 한국어, 日本語, 简体中文, 繁體中文, Español, Français, Deutsch, Русский y Português (Brasil). RYTE se reinicia para aplicarlo.
+
+La lista completa de ajustes con descripción y valor predeterminado está al final de esta ayuda.
+
+# Archivos y carpetas en disco
+
+- Configuración: `settings.json` en la carpeta de datos de RYTE (*Abrir configuración (JSON)* lo abre).
+- Servidores de lenguaje y depuradores descargados: la carpeta `servers` junto a él.
+- Tus temas: la carpeta `themes` junto a él.
+
+# Solución de problemas
+
+- **Sin sugerencias ni errores**: revisa el servidor de lenguaje en la barra de estado. Si indica *no instalado* o *error de instalación*, revisa la conexión o indica el ejecutable en Configuración › Servidores de lenguaje y usa *Reiniciar servidor de lenguaje*. Java necesita un JDK.
+- **No se encuentra Python**: instala Python o elígelo con *Python: seleccionar intérprete*.
+- **Ejecutar no hace nada**: abre una carpeta con un archivo de compilación o usa *Ejecutar archivo actual* para archivos sueltos. Lee los mensajes del compilador en el terminal.
+- **Un archivo se abrió como texto ilegible**: ciérralo y vuelve a abrirlo; los binarios muestran un aviso. Usa **Abrir de todos modos** solo con archivos de texto en una codificación inusual.
+- **Todo se ve muy pequeño o grande**: cambia *Tamaño de fuente de la interfaz* en Configuración › Apariencia o el zoom en Configuración › Ventana.

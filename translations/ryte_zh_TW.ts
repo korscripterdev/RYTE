@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_TW">
     <context>
+        <name>BinaryNotice</name>
+        <message>
+            <source>This file is not displayed in the text editor because it is either binary or uses an unsupported text encoding.</source>
+            <translation>此檔案為二進位檔或使用不支援的文字編碼，因此未在文字編輯器中顯示。</translation>
+        </message>
+        <message>
+            <source>Open Anyway</source>
+            <translation>仍要開啟</translation>
+        </message>
+    </context>
+    <context>
         <name>CodeEditor</name>
         <message>
             <source>All occurrences are selected</source>
@@ -117,6 +128,45 @@ Ctrl+. for quick fixes</source>
         <message>
             <source>This file is %1 MB, larger than the limit set in Settings (Files &gt; Largest File to Open).</source>
             <translation>此檔案大小為 %1 MB，超過設定中的限制(檔案 &gt; 可開啟的最大檔案)。</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColorPicker</name>
+        <message>
+            <source>Choose Color</source>
+            <translation>選擇色彩</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>色相</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>不透明度</translation>
+        </message>
+        <message>
+            <source>Original | New</source>
+            <translation>原始色彩 | 新色彩</translation>
+        </message>
+        <message>
+            <source>Pick a color from the screen</source>
+            <translation>從螢幕擷取色彩</translation>
+        </message>
+        <message>
+            <source>Theme colors</source>
+            <translation>佈景主題色彩</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>最近使用</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>確定</translation>
         </message>
     </context>
     <context>
@@ -474,6 +524,37 @@ Ctrl+. for quick fixes</source>
         </message>
     </context>
     <context>
+        <name>FileActions</name>
+        <message>
+            <source>Reveal in Finder</source>
+            <translation>在 Finder 中顯示</translation>
+        </message>
+        <message>
+            <source>Reveal in File Explorer</source>
+            <translation>在檔案總管中顯示</translation>
+        </message>
+        <message>
+            <source>Open Containing Folder</source>
+            <translation>開啟所在資料夾</translation>
+        </message>
+        <message>
+            <source>Save a Copy As</source>
+            <translation>另存複本</translation>
+        </message>
+        <message>
+            <source>Could not save %1</source>
+            <translation>無法儲存 %1</translation>
+        </message>
+        <message>
+            <source>Copy Path</source>
+            <translation>複製路徑</translation>
+        </message>
+        <message>
+            <source>Save a Copy As…</source>
+            <translation>另存複本…</translation>
+        </message>
+    </context>
+    <context>
         <name>FindBar</name>
         <message>
             <source>Find</source>
@@ -733,6 +814,14 @@ Ctrl+. for quick fixes</source>
             <source>Tables</source>
             <translation>表格</translation>
         </message>
+        <message>
+            <source>Copy Font Family Name</source>
+            <translation>複製字型家族名稱</translation>
+        </message>
+        <message>
+            <source>Copy Preview as Image</source>
+            <translation>將預覽複製為圖片</translation>
+        </message>
     </context>
     <context>
         <name>GitPanel</name>
@@ -969,10 +1058,85 @@ Decimal: %3</source>
         </message>
     </context>
     <context>
+        <name>HelpPage</name>
+        <message>
+            <source>Search help (Enter: next, Shift+Enter: previous)</source>
+            <translation>搜尋說明(Enter：下一個，Shift+Enter：上一個)</translation>
+        </message>
+        <message>
+            <source>Commands and Keyboard Shortcuts</source>
+            <translation>命令與鍵盤快速鍵</translation>
+        </message>
+        <message>
+            <source>Every command in the menus and the command palette (Ctrl+Shift+P), generated from the running program.</source>
+            <translation>功能表與命令選擇區 (Ctrl+Shift+P) 中的所有命令，由執行中的程式自動產生。</translation>
+        </message>
+        <message>
+            <source>Command</source>
+            <translation>命令</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>快速鍵</translation>
+        </message>
+        <message>
+            <source>All Settings</source>
+            <translation>所有設定</translation>
+        </message>
+        <message>
+            <source>Every setting with its key and default value. Change them in Settings (Ctrl+,) or in settings.json.</source>
+            <translation>每項設定的索引鍵與預設值。可在設定 (Ctrl+,) 或 settings.json 中變更。</translation>
+        </message>
+        <message>
+            <source>Setting</source>
+            <translation>設定</translation>
+        </message>
+        <message>
+            <source>Key</source>
+            <translation>索引鍵</translation>
+        </message>
+        <message>
+            <source>Default</source>
+            <translation>預設</translation>
+        </message>
+        <message>
+            <source>Description</source>
+            <translation>描述</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>說明</translation>
+        </message>
+    </context>
+    <context>
         <name>ImageViewer</name>
         <message>
             <source>Cannot display this image</source>
             <translation>無法顯示此圖片</translation>
+        </message>
+        <message>
+            <source>Copy Image</source>
+            <translation>複製圖片</translation>
+        </message>
+        <message>
+            <source>Copy Color %1</source>
+            <translation>複製色彩 %1</translation>
+        </message>
+        <message>
+            <source>Zoom In</source>
+            <translation>放大</translation>
+        </message>
+        <message>
+            <source>Zoom Out</source>
+            <translation>縮小</translation>
+        </message>
+        <message>
+            <source>Fit to Window</source>
+            <translation>符合視窗</translation>
+        </message>
+        <message>
+            <source>Actual Size (100%)</source>
+            <translation>實際大小 (100%)</translation>
         </message>
     </context>
     <context>
@@ -2020,14 +2184,6 @@ Decimal: %3</source>
             <translation>版本</translation>
         </message>
         <message>
-            <source>A native C++ code editor by &lt;b&gt;korscripterdev&lt;/b&gt;.</source>
-            <translation>由 &lt;b&gt;korscripterdev&lt;/b&gt; 打造的原生 C++ 程式碼編輯器。</translation>
-        </message>
-        <message>
-            <source>Built with Qt %1. Language intelligence is provided by open-source language servers (clangd, basedpyright, csharp-ls, Eclipse JDT LS, Kotlin Language Server).</source>
-            <translation>使用 Qt %1 建置。語言智慧功能由開放原始碼語言伺服器提供(clangd、basedpyright、csharp-ls、Eclipse JDT LS、Kotlin Language Server)。</translation>
-        </message>
-        <message>
             <source>Save changes to %1 file(s) before closing?
 
 %2</source>
@@ -2229,12 +2385,107 @@ Decimal: %3</source>
             <source>Close the window?</source>
             <translation>要關閉視窗嗎？</translation>
         </message>
+        <message>
+            <source>RYTE Help</source>
+            <translation>RYTE 說明</translation>
+        </message>
+        <message>
+            <source>F1</source>
+            <translation>F1</translation>
+        </message>
+        <message>
+            <source>Keyboard Shortcuts</source>
+            <translation>鍵盤快速鍵</translation>
+        </message>
+        <message>
+            <source>Commands and Keyboard Shortcuts</source>
+            <translation>命令與鍵盤快速鍵</translation>
+        </message>
+        <message>
+            <source>Settings Reference</source>
+            <translation>設定參考</translation>
+        </message>
+        <message>
+            <source>All Settings</source>
+            <translation>所有設定</translation>
+        </message>
+        <message>
+            <source>Made by</source>
+            <translation>作者</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownPreview</name>
         <message>
             <source>Preview %1</source>
             <translation>預覽 %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaViewer</name>
+        <message>
+            <source>Play (Space)</source>
+            <translation>播放 (Space)</translation>
+        </message>
+        <message>
+            <source>Loop (L)</source>
+            <translation>重複 (L)</translation>
+        </message>
+        <message>
+            <source>Playback speed</source>
+            <translation>播放速度</translation>
+        </message>
+        <message>
+            <source>Mute (M)</source>
+            <translation>靜音 (M)</translation>
+        </message>
+        <message>
+            <source>Volume</source>
+            <translation>音量</translation>
+        </message>
+        <message>
+            <source>Full Screen (F)</source>
+            <translation>全螢幕 (F)</translation>
+        </message>
+        <message>
+            <source>Cannot play this file: %1</source>
+            <translation>無法播放此檔案：%1</translation>
+        </message>
+        <message>
+            <source>Pause (Space)</source>
+            <translation>暫停 (Space)</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>暫停</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>播放</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>重複</translation>
+        </message>
+        <message>
+            <source>Copy Current Frame</source>
+            <translation>複製目前畫格</translation>
+        </message>
+        <message>
+            <source>Save Current Frame As…</source>
+            <translation>將目前畫格另存為…</translation>
+        </message>
+        <message>
+            <source>Save Current Frame As</source>
+            <translation>將目前畫格另存為</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.bmp)</source>
+            <translation>圖片 (*.png *.jpg *.bmp)</translation>
+        </message>
+        <message>
+            <source>Full Screen</source>
+            <translation>全螢幕</translation>
         </message>
     </context>
     <context>
@@ -5321,6 +5572,90 @@ Requires %1</source>
             <source>Debug current line</source>
             <translation>目前偵錯行</translation>
         </message>
+        <message>
+            <source>Wheel Changes Values</source>
+            <translation>滾輪變更數值</translation>
+        </message>
+        <message>
+            <source>Let the mouse wheel change number boxes, sliders and lists. When off the wheel scrolls the page instead.</source>
+            <translation>允許滑鼠滾輪變更數字方塊、滑桿與清單。關閉時滾輪會捲動頁面。</translation>
+        </message>
+        <message>
+            <source>Pixel View From</source>
+            <translation>像素檢視起始縮放</translation>
+        </message>
+        <message>
+            <source>Zoom level (%) from which pixels are shown sharp instead of smoothed.</source>
+            <translation>從此縮放比例 (%) 開始清晰顯示像素而不平滑化。</translation>
+        </message>
+        <message>
+            <source>Pixel Grid</source>
+            <translation>像素格線</translation>
+        </message>
+        <message>
+            <source>Draw a grid between pixels when zoomed in far.</source>
+            <translation>放大很多時在像素之間繪製格線。</translation>
+        </message>
+        <message>
+            <source>Pixel Grid From</source>
+            <translation>像素格線起始縮放</translation>
+        </message>
+        <message>
+            <source>Zoom level (%) from which the pixel grid appears.</source>
+            <translation>顯示像素格線的縮放比例 (%)。</translation>
+        </message>
+        <message>
+            <source>Smooth Zoom</source>
+            <translation>平滑縮放</translation>
+        </message>
+        <message>
+            <source>Animate zooming in and out.</source>
+            <translation>為放大與縮小加上動畫。</translation>
+        </message>
+        <message>
+            <source>Click to Zoom</source>
+            <translation>按一下縮放</translation>
+        </message>
+        <message>
+            <source>Click zooms in, Alt+click zooms out.</source>
+            <translation>按一下放大，Alt+按一下縮小。</translation>
+        </message>
+        <message>
+            <source>Audio &amp; Video</source>
+            <translation>音訊與視訊</translation>
+        </message>
+        <message>
+            <source>Autoplay</source>
+            <translation>自動播放</translation>
+        </message>
+        <message>
+            <source>Start playing audio and video files when they are opened.</source>
+            <translation>開啟音訊與視訊檔案時立即播放。</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>重複</translation>
+        </message>
+        <message>
+            <source>Repeat audio and video from the start when they end.</source>
+            <translation>音訊與視訊結束後從頭重複播放。</translation>
+        </message>
+        <message>
+            <source>Volume</source>
+            <translation>音量</translation>
+        </message>
+        <message>
+            <source>Initial playback volume in percent.</source>
+            <translation>初始播放音量(百分比)。</translation>
+        </message>
+        <message>
+            <source>Seek Step</source>
+            <translation>跳轉間隔</translation>
+        </message>
+        <message>
+            <source>Seconds skipped with the Left/Right arrow keys.</source>
+            <translation>左/右方向鍵跳過的秒數。</translation>
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -5733,7 +6068,7 @@ Requires %1</source>
         </message>
         <message>
             <source>%1 colors</source>
-            <translation>%1 種色彩</translation>
+            <translation>%1色彩</translation>
         </message>
         <message>
             <source>Tip: add an alpha channel (#RRGGBBAA) to make surfaces see-through.</source>
@@ -5967,14 +6302,6 @@ Requires %1</source>
     <context>
         <name>WelcomePage</name>
         <message>
-            <source>Write fast. Build anything.</source>
-            <translation>寫得快，什麼都能做。</translation>
-        </message>
-        <message>
-            <source>by korscripterdev</source>
-            <translation>作者 korscripterdev</translation>
-        </message>
-        <message>
             <source>Start</source>
             <translation>開始</translation>
         </message>
@@ -5991,84 +6318,8 @@ Requires %1</source>
             <translation>開啟資料夾…</translation>
         </message>
         <message>
-            <source>Clone Git Repository…</source>
-            <translation>複製 Git 存放庫…</translation>
-        </message>
-        <message>
-            <source>Open Theme Studio</source>
-            <translation>開啟佈景主題工作室</translation>
-        </message>
-        <message>
-            <source>Show All Commands</source>
-            <translation>顯示所有命令</translation>
-        </message>
-        <message>
             <source>Recent</source>
             <translation>最近使用</translation>
-        </message>
-        <message>
-            <source>Built in, no extensions needed</source>
-            <translation>內建功能，不需擴充功能</translation>
-        </message>
-        <message>
-            <source>C / C++ with clangd, CMake + Ninja builds</source>
-            <translation>C / C++，支援 clangd、CMake + Ninja 建置</translation>
-        </message>
-        <message>
-            <source>Python with basedpyright, run &amp; test</source>
-            <translation>Python，支援 basedpyright、執行與測試</translation>
-        </message>
-        <message>
-            <source>C# / .NET with csharp-ls, dotnet build/run</source>
-            <translation>C# / .NET，支援 csharp-ls、dotnet build/run</translation>
-        </message>
-        <message>
-            <source>Java with Eclipse JDT LS, Maven &amp; Gradle</source>
-            <translation>Java，支援 Eclipse JDT LS、Maven 與 Gradle</translation>
-        </message>
-        <message>
-            <source>Kotlin &amp; Gradle Kotlin DSL, Gradle tasks</source>
-            <translation>Kotlin 與 Gradle Kotlin DSL、Gradle 工作</translation>
-        </message>
-        <message>
-            <source>Font viewer &amp; tester for TTF, OTF, WOFF, WOFF2</source>
-            <translation>TTF、OTF、WOFF、WOFF2 字型檢視與測試</translation>
-        </message>
-        <message>
-            <source>Git: stage, commit, branch, push, pull, diff</source>
-            <translation>Git：暫存、提交、分支、推送、提取、差異</translation>
-        </message>
-        <message>
-            <source>Theme Studio: colors, radius, opacity, images, icons</source>
-            <translation>佈景主題工作室：色彩、圓角、不透明度、圖片、圖示</translation>
-        </message>
-        <message>
-            <source>Shortcuts</source>
-            <translation>快速鍵</translation>
-        </message>
-        <message>
-            <source>Command palette</source>
-            <translation>命令選擇區</translation>
-        </message>
-        <message>
-            <source>Quick open file</source>
-            <translation>快速開啟檔案</translation>
-        </message>
-        <message>
-            <source>Toggle terminal</source>
-            <translation>切換終端機</translation>
-        </message>
-        <message>
-            <source>Run project / file</source>
-            <translation>執行專案 / 檔案</translation>
-        </message>
-        <message>
-            <source>Build</source>
-            <translation>建置</translation>
-        </message>
-        <message>
-            <source>Go to definition</source>
-            <translation>移至定義</translation>
         </message>
         <message>
             <source>No recent folders</source>

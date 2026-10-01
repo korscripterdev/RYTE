@@ -322,6 +322,7 @@ QStringList ThemeManager::iconNames()
 		"eye", "layout", "sidebar-left", "sidebar-left-on", "sidebar-right", "sidebar-right-on",
 		"panel-bottom", "panel-bottom-on", "split", "list-tree",
 		"bug", "continue", "pause", "step-over", "step-into", "step-out", "restart", "stop", "breakpoint",
+		"copy", "save", "music", "video", "volume", "volume-off", "repeat", "zoom-in", "zoom-out", "fullscreen", "help", "pipette",
 	};
 }
 
@@ -572,6 +573,8 @@ QMenuBar::item:selected { background: %2; }
 QMenu { background: %3; border: %4 solid %5; border-radius: %6; padding: 6px; }
 QMenu::item { padding: 6px 28px 6px 14px; border-radius: %1; }
 QMenu::item:selected { background: %7; color: %8; }
+QMenu::item:disabled { color: %11; }
+QMenu::item:disabled:selected { background: transparent; color: %11; }
 QMenu::separator { height: 1px; background: %5; margin: 5px 8px; }
 QFrame#Popup { background: %3; border: %4 solid %5; border-radius: %6; }
 QFrame#Toast { background: %3; border: %4 solid %5; border-radius: %6; }

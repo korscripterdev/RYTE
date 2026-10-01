@@ -45,7 +45,7 @@ struct Theme {
 
 	// Fonts
 	QString uiFontFamily;
-	int uiFontSize = 13;
+	int uiFontSize = 10;
 	QString editorFontFamily;
 	int editorFontSize = 14;
 

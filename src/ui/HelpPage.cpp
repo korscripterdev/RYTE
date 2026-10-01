@@ -1,0 +1,255 @@
+#include "ui/HelpPage.h"
+
+#include "core/I18n.h"
+#include "core/Settings.h"
+#include "theme/ThemeManager.h"
+
+#include <QAction>
+#include <QDesktopServices>
+#include <QFile>
+#include <QHBoxLayout>
+#include <QHeaderView>
+#include <QKeyEvent>
+#include <QLineEdit>
+#include <QScrollBar>
+#include <QSplitter>
+#include <QTextBlock>
+#include <QTextBrowser>
+#include <QTreeWidget>
+#include <QUrl>
+#include <QVBoxLayout>
+
+namespace {
+
+QString escapeMd(QString text)
+{
+	text.replace(QLatin1Char('|'), QStringLiteral("\\|"));
+	text.replace(QLatin1Char('\n'), QLatin1Char(' '));
+	return text;
+}
+
+QString defaultText(const Settings::Definition &def)
+{
+	const QVariant v = def.defaultValue;
+	if (def.type == QLatin1String("bool")) {
+		return v.toBool() ? QStringLiteral("true") : QStringLiteral("false");
+	}
+	if (def.type == QLatin1String("list")) {
+		return v.toStringList().join(QStringLiteral(", "));
+	}
+	if (def.type == QLatin1String("enum")) {
+		for (const Settings::Option &o : def.options) {
+			if (o.value == v.toString()) {
+				return Settings::displayOption(o);
+			}
+		}
+	}
+	return v.toString();
+}
+
+} // namespace
+
+HelpPage::HelpPage(const QList<QAction *> &commands, QWidget *parent)
+	: EditorTab(parent)
+{
+	auto *layout = new QVBoxLayout(this);
+	layout->setContentsMargins(0, 0, 0, 0);
+	auto *split = new QSplitter(Qt::Horizontal, this);
+	split->setChildrenCollapsible(false);
+
+	auto *side = new QWidget(split);
+	auto *sideLayout = new QVBoxLayout(side);
+	sideLayout->setContentsMargins(14, 14, 6, 14);
+	sideLayout->setSpacing(8);
+	m_search = new QLineEdit(side);
+	m_search->setPlaceholderText(tr("Search help (Enter: next, Shift+Enter: previous)"));
+	m_search->setClearButtonEnabled(true);
+	m_search->installEventFilter(this);
+	m_toc = new QTreeWidget(side);
+	m_toc->setHeaderHidden(true);
+	m_toc->setFrameShape(QFrame::NoFrame);
+	m_toc->setIndentation(14);
+	sideLayout->addWidget(m_search);
+	sideLayout->addWidget(m_toc, 1);
+
+	m_view = new QTextBrowser(split);
+	m_view->setFrameShape(QFrame::NoFrame);
+	m_view->setOpenLinks(false);
+	split->addWidget(side);
+	split->addWidget(m_view);
+	split->setStretchFactor(1, 1);
+	split->setSizes({ 280, 900 });
+	layout->addWidget(split);
+
+	applyStyle();
+	m_view->document()->setMarkdown(guideMarkdown() + QStringLiteral("\n\n") + shortcutsMarkdown(commands) + QStringLiteral("\n\n") + settingsMarkdown());
+	buildToc();
+	m_view->moveCursor(QTextCursor::Start);
+
+	connect(m_toc, &QTreeWidget::itemClicked, this, [this](QTreeWidgetItem *item) {
+		QTextCursor c(m_view->document());
+		c.setPosition(item->data(0, Qt::UserRole).toInt());
+		m_view->setTextCursor(c);
+		// Put the heading at the top of the view.
+		const QRect r = m_view->cursorRect(c);
+		m_view->verticalScrollBar()->setValue(m_view->verticalScrollBar()->value() + r.top() - 8);
+	});
+	connect(m_view, &QTextBrowser::anchorClicked, this, [](const QUrl &url) {
+		if (url.scheme().startsWith(QLatin1String("http"))) {
+			QDesktopServices::openUrl(url);
+		}
+	});
+	connect(m_search, &QLineEdit::returnPressed, this, [this] { find(false); });
+	connect(m_search, &QLineEdit::textChanged, this, [this](const QString &text) {
+		// Filter the table of contents while typing.
+		const QString q = text.trimmed();
+		for (int i = 0; i < m_toc->topLevelItemCount(); ++i) {
+			QTreeWidgetItem *top = m_toc->topLevelItem(i);
+			bool anyChild = false;
+			for (int j = 0; j < top->childCount(); ++j) {
+				const bool match = q.isEmpty() || top->child(j)->text(0).contains(q, Qt::CaseInsensitive);
+				top->child(j)->setHidden(!match);
+				anyChild |= match;
+			}
+			top->setHidden(!(q.isEmpty() || anyChild || top->text(0).contains(q, Qt::CaseInsensitive)));
+		}
+	});
+	connect(&RYTE_THEME, &ThemeManager::themeChanged, this, &HelpPage::applyStyle);
+}
+
+void HelpPage::applyStyle()
+{
+	const Theme &t = RYTE_THEME.theme();
+	m_view->setStyleSheet(QStringLiteral("QTextBrowser { background: transparent; padding: 20px 36px; }"));
+	m_view->document()->setDefaultStyleSheet(QStringLiteral(
+		"body { color: %1; } a { color: %2; } h1, h2, h3 { color: %1; } "
+		"code { color: %3; background: %4; } pre { background: %4; padding: 10px; } "
+		"th { background: %4; text-align: left; padding: 4px 8px; } td { padding: 3px 8px; } blockquote { color: %5; }")
+			.arg(t.color("text").name(), t.color("accent").name(), t.color("syntaxString").name(), t.color("surfaceAlt").name(),
+				t.color("textMuted").name()));
+	QFont f = font();
+	f.setPixelSize(qMax(12, t.uiFontSize + 3));
+	m_view->document()->setDefaultFont(f);
+}
+
+QString HelpPage::guideMarkdown() const
+{
+	// The guide is data: one Markdown file per language, English as fallback.
+	for (const QString &lang : { I18n::effectiveLanguage(), I18n::effectiveLanguage().section(QLatin1Char('_'), 0, 0), QStringLiteral("en") }) {
+		QFile f(QStringLiteral(":/help/%1.md").arg(lang));
+		if (f.open(QIODevice::ReadOnly)) {
+			return QString::fromUtf8(f.readAll());
+		}
+	}
+	return QString();
+}
+
+QString HelpPage::shortcutsMarkdown(const QList<QAction *> &commands) const
+{
+	QString md = QStringLiteral("# %1\n\n%2\n\n| %3 | %4 |\n|---|---|\n")
+					 .arg(tr("Commands and Keyboard Shortcuts"),
+						 tr("Every command in the menus and the command palette (Ctrl+Shift+P), generated from the running program."),
+						 tr("Command"), tr("Shortcut"));
+	for (QAction *a : commands) {
+		QString text = a->text();
+		QString keys = a->shortcut().toString(QKeySequence::NativeText);
+		const qsizetype tab = text.indexOf(QLatin1Char('\t'));
+		if (tab >= 0) {
+			if (keys.isEmpty()) {
+				keys = text.mid(tab + 1);
+			}
+			text = text.left(tab);
+		}
+		text.remove(QLatin1Char('&'));
+		md += QStringLiteral("| %1 | %2 |\n").arg(escapeMd(text), keys.isEmpty() ? QStringLiteral("—") : QStringLiteral("`%1`").arg(escapeMd(keys)));
+	}
+	return md;
+}
+
+QString HelpPage::settingsMarkdown() const
+{
+	QString md = QStringLiteral("# %1\n\n%2\n\n")
+					 .arg(tr("All Settings"),
+						 tr("Every setting with its key and default value. Change them in Settings (Ctrl+,) or in settings.json."));
+	QString category;
+	for (const Settings::Definition &def : Settings::definitions()) {
+		if (def.category != category) {
+			category = def.category;
+			md += QStringLiteral("\n## %1\n\n| %2 | %3 | %4 | %5 |\n|---|---|---|---|\n")
+					  .arg(Settings::displayCategory(category), tr("Setting"), tr("Key"), tr("Default"), tr("Description"));
+		}
+		const QString def0 = defaultText(def);
+		md += QStringLiteral("| **%1** | %2 | %3 | %4 |\n")
+				  .arg(escapeMd(Settings::displayTitle(def)), def.key, def0.isEmpty() ? QStringLiteral("—") : escapeMd(def0),
+					  escapeMd(Settings::displayDescription(def)));
+	}
+	return md;
+}
+
+void HelpPage::buildToc()
+{
+	m_toc->clear();
+	QTreeWidgetItem *current = nullptr;
+	for (QTextBlock b = m_view->document()->begin(); b.isValid(); b = b.next()) {
+		const int level = b.blockFormat().headingLevel();
+		if (level <= 0 || level > 2 || b.text().trimmed().isEmpty()) {
+			continue;
+		}
+		auto *item = level == 1 || !current ? new QTreeWidgetItem(m_toc) : new QTreeWidgetItem(current);
+		item->setText(0, b.text());
+		item->setData(0, Qt::UserRole, b.position());
+		if (level == 1) {
+			current = item;
+			QFont f = item->font(0);
+			f.setBold(true);
+			item->setFont(0, f);
+		}
+	}
+	m_toc->collapseAll();
+	if (m_toc->topLevelItemCount() > 0) {
+		m_toc->topLevelItem(0)->setExpanded(true);
+	}
+}
+
+void HelpPage::find(bool backwards)
+{
+	const QString q = m_search->text();
+	if (q.isEmpty()) {
+		return;
+	}
+	QTextDocument::FindFlags flags;
+	if (backwards) {
+		flags |= QTextDocument::FindBackward;
+	}
+	if (!m_view->find(q, flags)) {
+		// Wrap around.
+		QTextCursor c(m_view->document());
+		if (backwards) {
+			c.movePosition(QTextCursor::End);
+		}
+		m_view->setTextCursor(c);
+		m_view->find(q, flags);
+	}
+}
+
+void HelpPage::showSection(const QString &anchor)
+{
+	for (QTreeWidgetItemIterator it(m_toc); *it; ++it) {
+		if ((*it)->text(0).contains(anchor, Qt::CaseInsensitive)) {
+			emit m_toc->itemClicked(*it, 0);
+			return;
+		}
+	}
+}
+
+bool HelpPage::eventFilter(QObject *watched, QEvent *event)
+{
+	if (watched == m_search && event->type() == QEvent::KeyPress) {
+		auto *key = static_cast<QKeyEvent *>(event);
+		if ((key->key() == Qt::Key_Return || key->key() == Qt::Key_Enter) && (key->modifiers() & Qt::ShiftModifier)) {
+			find(true);
+			return true;
+		}
+	}
+	return EditorTab::eventFilter(watched, event);
+}

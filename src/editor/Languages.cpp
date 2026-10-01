@@ -6,6 +6,7 @@
 #include <QCoreApplication>
 #include <QFile>
 #include <QFileInfo>
+#include <QImageReader>
 #include <QHash>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -269,8 +270,57 @@ bool isFontFile(const QString &filePath)
 
 bool isImageFile(const QString &filePath)
 {
-	static const QStringList exts = fileTypeList("images");
+	// Configured list plus whatever the installed Qt image plugins can read (icns, tiff, tga…).
+	static const QStringList exts = [] {
+		QStringList list = fileTypeList("images");
+		for (const QByteArray &format : QImageReader::supportedImageFormats()) {
+			const QString f = QString::fromLatin1(format).toLower();
+			if (!list.contains(f) && f != QLatin1String("svg") && f != QLatin1String("svgz") && f != QLatin1String("pdf")) {
+				list << f;
+			}
+		}
+		return list;
+	}();
 	return exts.contains(QFileInfo(filePath).suffix().toLower());
+}
+
+bool isAudioFile(const QString &filePath)
+{
+	static const QStringList exts = fileTypeList("audio");
+	return exts.contains(QFileInfo(filePath).suffix().toLower());
+}
+
+bool isVideoFile(const QString &filePath)
+{
+	static const QStringList exts = fileTypeList("video");
+	return exts.contains(QFileInfo(filePath).suffix().toLower());
+}
+
+bool looksBinary(const QString &filePath)
+{
+	QFile f(filePath);
+	if (!f.open(QIODevice::ReadOnly)) {
+		return false;
+	}
+	const QByteArray head = f.read(8192);
+	if (head.isEmpty()) {
+		return false;
+	}
+	// UTF-16 text with a BOM is text even though it contains NUL bytes.
+	if (head.startsWith("\xFF\xFE") || head.startsWith("\xFE\xFF")) {
+		return false;
+	}
+	if (head.contains('\0')) {
+		return true;
+	}
+	int control = 0;
+	for (const char c : head) {
+		const uchar u = uchar(c);
+		if (u < 0x20 && u != '\n' && u != '\r' && u != '\t' && u != '\f' && u != 0x1b) {
+			++control;
+		}
+	}
+	return control * 100 / head.size() > 10;
 }
 
 }

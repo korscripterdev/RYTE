@@ -56,13 +56,20 @@ QVariant ExplorerModel::data(const QModelIndex &index, int role) const
 			return mono ? RYTE_THEME.icon(QStringLiteral("folder")) : RYTE_THEME.icon(QStringLiteral("folder"), RYTE_THEME.theme().color("accent"));
 		}
 		if (mono) {
-			return RYTE_THEME.icon(Languages::isFontFile(path) ? QStringLiteral("font") : Languages::isImageFile(path) ? QStringLiteral("image") : QStringLiteral("file"));
+			return RYTE_THEME.icon(Languages::isFontFile(path) ? QStringLiteral("font") : Languages::isImageFile(path) ? QStringLiteral("image")
+				: Languages::isAudioFile(path) ? QStringLiteral("music") : Languages::isVideoFile(path) ? QStringLiteral("video") : QStringLiteral("file"));
 		}
 		if (Languages::isFontFile(path)) {
 			return RYTE_THEME.icon(QStringLiteral("font"), RYTE_THEME.theme().color("syntaxConstant"));
 		}
 		if (Languages::isImageFile(path)) {
 			return RYTE_THEME.icon(QStringLiteral("image"), RYTE_THEME.theme().color("syntaxString"));
+		}
+		if (Languages::isAudioFile(path)) {
+			return RYTE_THEME.icon(QStringLiteral("music"), RYTE_THEME.theme().color("syntaxType"));
+		}
+		if (Languages::isVideoFile(path)) {
+			return RYTE_THEME.icon(QStringLiteral("video"), RYTE_THEME.theme().color("syntaxKeyword"));
 		}
 		const QString colorKey = Languages::forFile(path).iconColorKey;
 		if (!colorKey.isEmpty()) {

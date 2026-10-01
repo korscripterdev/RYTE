@@ -1,10 +1,13 @@
 #include "fontview/FontViewer.h"
 
 #include "core/Settings.h"
+#include "ui/FileActions.h"
 #include "theme/ThemeManager.h"
 #include "ui/Animations.h"
 
 #include <QApplication>
+#include <QContextMenuEvent>
+#include <QMenu>
 #include <QClipboard>
 #include <QComboBox>
 #include <QFile>
@@ -643,4 +646,27 @@ QString FontViewer::infoHtml() const
 	row(tr("Tables"), m_info.tables.join(QStringLiteral(", ")));
 	html += QStringLiteral("</table>");
 	return html;
+}
+
+void FontViewer::contextMenuEvent(QContextMenuEvent *event)
+{
+	QMenu menu(this);
+	const uint cp = m_detail ? m_detail->property("cp").toUInt() : 0;
+	if (cp) {
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("copy")), tr("Copy character"), this, [cp] {
+			const char32_t c = cp;
+			QApplication::clipboard()->setText(QString::fromUcs4(&c, 1));
+		});
+	}
+	if (!m_family.isEmpty()) {
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("copy")), tr("Copy Font Family Name"), this, [this] {
+			QApplication::clipboard()->setText(m_family);
+		});
+	}
+	menu.addAction(RYTE_THEME.icon(QStringLiteral("image")), tr("Copy Preview as Image"), this, [this] {
+		QApplication::clipboard()->setImage(m_tabs->currentWidget()->grab().toImage());
+	});
+	menu.addSeparator();
+	FileActions::addTo(&menu, this, m_path);
+	menu.exec(event->globalPos());
 }

@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(RYTE
-	VERSION 0.4.0
+	VERSION 0.5.0
 	DESCRIPTION "RYTE - a fast, native code editor"
 	LANGUAGES C CXX)
 
@@ -15,6 +15,8 @@ set(CMAKE_AUTORCC ON)
 option(RYTE_WOFF2 "Fetch brotli + woff2 to support .woff2 fonts in the font viewer" ON)
 
 find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui Widgets Network Svg Concurrent LinguistTools)
+# Audio / video playback (FFmpeg backend). Optional: without it media files open with a notice.
+find_package(Qt6 6.7 QUIET COMPONENTS Multimedia MultimediaWidgets)
 
 qt_standard_project_setup()
 
@@ -85,6 +87,10 @@ endif()
 file(GLOB_RECURSE RYTE_SOURCES CONFIGURE_DEPENDS
 	${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/*.h)
+if(NOT TARGET Qt6::MultimediaWidgets)
+	list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/media/")
+	message(STATUS "Qt Multimedia not found: audio/video playback disabled")
+endif()
 
 set(RYTE_RESOURCES ${CMAKE_CURRENT_SOURCE_DIR}/resources/ryte.qrc)
 
@@ -135,6 +141,17 @@ qt_add_resources(ryte "ryte_snippets"
 	PREFIX "/snippets"
 	BASE ${CMAKE_CURRENT_SOURCE_DIR}/resources/snippets
 	FILES ${RYTE_SNIPPETS})
+
+file(GLOB RYTE_HELP CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/resources/help/*.md)
+qt_add_resources(ryte "ryte_help"
+	PREFIX "/help"
+	BASE ${CMAKE_CURRENT_SOURCE_DIR}/resources/help
+	FILES ${RYTE_HELP})
+
+if(TARGET Qt6::MultimediaWidgets)
+	target_link_libraries(ryte PRIVATE Qt6::Multimedia Qt6::MultimediaWidgets)
+	target_compile_definitions(ryte PRIVATE RYTE_HAS_MULTIMEDIA=1)
+endif()
 
 if(RYTE_WOFF2)
 	target_link_libraries(ryte PRIVATE ryte_woff2 brotlidec)

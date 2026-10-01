@@ -1,0 +1,235 @@
+# Erste Schritte
+
+RYTE ist ein nativer Code-Editor. Alles ist eingebaut – es gibt keine Erweiterungen zu installieren.
+
+- **Ordner öffnen**: Datei › Ordner öffnen… (Strg+K Strg+O), einen Ordner auf das Fenster ziehen oder unter *Zuletzt verwendet* auf der Willkommensseite wählen. Der Ordner wird zum Arbeitsbereich: Explorer, Suche, Git, Sprachserver, Build-Werkzeuge und Terminal arbeiten darin.
+- **Datei öffnen**: im Explorer anklicken, Schnell öffnen (Strg+P), Datei › Datei öffnen… (Strg+O) oder auf das Fenster ziehen.
+- **Befehle finden**: Die Befehlspalette (Strg+Umschalt+P) listet alle Befehle mit Tastenkürzel. Ein paar Buchstaben filtern die Liste.
+- **Alles anpassen**: Einstellungen (Strg+,) enthält jede Option; das Theme Studio ändert das Aussehen.
+- RYTE merkt sich Ordner, Dateien, Layout und Fenstergröße und stellt sie beim nächsten Start wieder her (*Einstellungen › Workbench › Sitzung wiederherstellen*).
+
+## Dateien öffnen
+
+| Was Sie öffnen | Wo es geöffnet wird |
+|---|---|
+| Quellcode und Text | Der Code-Editor mit Hervorhebung für über 350 Sprachen |
+| Bilder (png, jpg, gif, bmp, webp, ico, icns, tiff, tga…) | Die Bildanzeige |
+| Schriftarten (ttf, otf, ttc, woff, woff2) | Die Schriftartenanzeige |
+| Audio (mp3, wav, ogg, opus, flac, aac, m4a, wma, aiff…) | Der Audioplayer |
+| Video (mp4, mkv, webm, avi, mov, wmv, flv, mpg…) | Der Videoplayer |
+| Binäre oder unlesbare Dateien | Eine Hinweisseite mit **Trotzdem öffnen** |
+
+Dateien, die größer als *Dateien › Größte zu öffnende Datei* sind, werden nicht als Text geöffnet.
+
+# Workbench und Layout
+
+Das Fenster besteht aus abgerundeten Panels:
+
+- **Aktivitätsleiste** (ganz links): Explorer, Suche, Quellcodeverwaltung, Projekt, Ausführen und Debuggen, unten Theme Studio und Einstellungen. Ein erneuter Klick auf das aktive Symbol blendet die Seitenleiste aus.
+- **Primäre Seitenleiste**: zeigt die in der Aktivitätsleiste gewählte Ansicht.
+- **Editorbereich**: Tabs der geöffneten Dateien. Mit Strg+\ teilen, um Dateien nebeneinander zu sehen; jeder Teil ist eine *Editorgruppe*.
+- **Sekundäre Seitenleiste**: die Gliederung der aktuellen Datei.
+- **Panel**: Terminal, Ausgabe, Probleme, Verweise und Debugkonsole.
+- **Statusleiste**: Git-Branch, Probleme, Cursorposition, Einrückung, Codierung, Sprache, Python-Interpreter, Sprachserverstatus und Design. Ein Klick auf einen Eintrag öffnet die passende Aktion.
+
+## Layout-Schaltflächen
+
+Die vier Schaltflächen oben rechts blenden die primäre Seitenleiste (Strg+B), das Panel (Strg+J) und die sekundäre Seitenleiste (Strg+Alt+B) ein und aus. Die erste öffnet **Layout anpassen**: jeden Teil ein- oder ausblenden, Seitenleiste links oder rechts, Panel unten, links oder rechts, Zen-Modus (Strg+K Z) und Vollbild (F11).
+
+## Tabs
+
+Tabs lassen sich per Ziehen umsortieren. Rechtsklick: Schließen, Andere schließen, Rechts teilen, Pfad kopieren und Im Explorer anzeigen. Ein Punkt (●) markiert ungespeicherte Änderungen. Strg+Tab und Strg+Umschalt+Tab wechseln, Strg+W schließt.
+
+## Befehlspalette und Schnell öffnen
+
+- **Strg+P** — Datei nach Namen finden. `:` und eine Zahl springen zu einer Zeile.
+- **Strg+Umschalt+P** — beliebigen Befehl ausführen.
+- **Strg+Umschalt+O** — zu einem Symbol (Funktion, Klasse…) der aktuellen Datei springen.
+- **Strg+G** — zu einer Zeile gehen.
+
+Das Suchfeld oben im Fenster (*Befehlscenter*) öffnet ebenfalls Schnell öffnen.
+
+# Explorer
+
+- Ein Klick auf einen Ordner öffnet ihn – sein Pfeil dreht sich nach unten –, ein weiterer Klick schließt ihn.
+- Ein Klick öffnet eine Datei (oder Doppelklick, siehe *Explorer › Mit einem Klick öffnen*).
+- Rechtsklick: Neue Datei, Neuer Ordner, Umbenennen, In den Papierkorb verschieben, Pfad kopieren, Relativen Pfad kopieren, Im Datei-Explorer/Finder anzeigen und Im Terminal öffnen.
+- Dateien und Ordner per Ziehen verschieben (mit abschaltbarer Bestätigung).
+- Dateinamen werden nach Git-Status eingefärbt: geändert, hinzugefügt, nicht verfolgt, gelöscht.
+- Versteckte Dateien, ausgeschlossene Namen (*Dateien › Ausschließen*, Platzhalter erlaubt), Sortierung, Symbole, Einrückung und Zeilenabstand: Einstellungen › Explorer.
+
+# Code bearbeiten
+
+## Grundlagen
+
+Rückgängig Strg+Z, Wiederholen Strg+Y, Ausschneiden/Kopieren/Einfügen Strg+X/C/V. Ohne Auswahl betreffen Ausschneiden und Kopieren die ganze Zeile. Tab und Umschalt+Tab rücken markierte Zeilen ein und aus.
+
+- **Zeile verschieben**: Alt+Oben / Alt+Unten. **Zeile kopieren**: Umschalt+Alt+Unten. **Zeile löschen**: Strg+Umschalt+K.
+- **Kommentieren**: Strg+/ schaltet Zeilenkommentare um, Umschalt+Alt+A einen Blockkommentar – im Stil der Sprache.
+- **Automatisches Schließen**: Klammern und Anführungszeichen schließen sich selbst; das schließende Zeichen wird übersprungen; Rücktaste zwischen einem Paar löscht beide; eine Klammer mit Auswahl umschließt diese.
+- **Automatisches Einrücken**: Eingabe behält die Einrückung bei und rückt nach `{` oder `:` ein; `}` rückt sich selbst aus.
+- Die **Einrückung** wird beim Öffnen erkannt (Tabs oder Leerzeichen und deren Breite).
+- **Umwandeln**: Menü Bearbeiten › Großbuchstaben, Kleinbuchstaben, Anfangsbuchstaben groß, Zeilen sortieren.
+- **Dokument formatieren** (Umschalt+Alt+F) nutzt den Sprachserver; *Beim Speichern formatieren* tut dies bei jedem Speichern.
+
+## Mehrere Cursor und Auswahlen
+
+- Alt+Klick fügt einen Cursor hinzu (oder Strg+Klick, siehe *Mehrfachcursor-Zusatztaste*).
+- Strg+Alt+Oben / Unten fügt einen Cursor in der Zeile darüber oder darunter hinzu.
+- Strg+D wählt das nächste Vorkommen aus; Strg+Umschalt+L wählt alle aus.
+- **Alt+Umschalt+Ziehen** erstellt eine rechteckige (Spalten-)Auswahl.
+- Eingaben wirken an jedem Cursor. Esc kehrt zu einem Cursor zurück.
+
+## Suchen und Ersetzen
+
+Strg+F öffnet die Suchleiste, Strg+H fügt Ersetzen hinzu. *Groß-/Kleinschreibung beachten* (Aa) und *Regulärer Ausdruck* (.*) lassen sich umschalten. Eingabe springt zum nächsten, Umschalt+Eingabe zum vorherigen Treffer. Alle Treffer werden hervorgehoben und gezählt. Im ganzen Arbeitsbereich sucht Strg+Umschalt+F.
+
+## Falten, Minimap und Hilfslinien
+
+- Pfeile am Rand anklicken oder Strg+Umschalt+[ und Strg+Umschalt+] zum Ein- und Ausklappen; Strg+K Strg+0 klappt alles ein, Strg+K Strg+J alles aus.
+- Die Minimap rechts zeigt die ganze Datei; klicken oder ziehen zum Scrollen.
+- Einrückungshilfslinien, Lineale, sichtbarer Leerraum, Zeilennummern (normal, relativ, alle 10 Zeilen) und die Hervorhebung der aktuellen Zeile: Einstellungen › Editor.
+
+## Zoom
+
+Strg+= und Strg+- ändern die Schriftgröße des Editors, Strg+0 setzt sie zurück. Strg+Mausrad tut dasselbe. Alt+Mausrad scrollt schneller.
+
+# Code-Intelligenz
+
+RYTE startet für bekannte Sprachen einen Sprachserver und lädt ihn beim ersten Bedarf herunter:
+
+| Sprache | Server |
+|---|---|
+| C, C++, Objective-C | clangd |
+| Python | basedpyright |
+| C# | csharp-ls |
+| Java | Eclipse JDT LS (benötigt ein JDK) |
+| Kotlin | Kotlin Language Server |
+
+Mit laufendem Server erhalten Sie:
+
+- **Vervollständigung** beim Tippen und mit Strg+Leertaste, inklusive Snippets.
+- **Signaturhilfe** beim Eingeben von Argumenten.
+- **Hover-Informationen**, wenn die Maus auf Code ruht.
+- **Diagnosen**: Fehler und Warnungen werden unterstrichen, am Rand markiert und im Problems-Panel (Strg+Umschalt+M) aufgelistet. F8 springt zum nächsten.
+- **Gehe zu Definition** (F12 oder Strg+Klick), **Alle Verweise suchen** (Umschalt+F12), **Symbol umbenennen** (F2) und **Schnellkorrektur** (Strg+.).
+- **Gliederung** und **Breadcrumbs**.
+
+Die Statusleiste zeigt den Zustand jedes Servers. *Ausführen › Sprachserver neu starten* startet ihn neu. Unter Einstellungen › Sprachserver lassen sich Server abschalten, eigene Programme angeben oder Argumente übergeben. Ohne Server schlägt RYTE trotzdem Wörter aus dem Dokument und Schlüsselwörter vor.
+
+## Sprachen und Snippets
+
+Die Hervorhebung umfasst über 350 Sprachen. Die Sprache der aktuellen Datei ändern Sie mit Strg+K M oder per Klick auf die Sprache in der Statusleiste. Snippets erscheinen in der Vorschlagsliste und werden mit Tab erweitert.
+
+# Ausführen und Erstellen
+
+- **F5** startet das Debuggen (oder setzt fort). **Strg+F5** führt ohne Debuggen aus. **Strg+Umschalt+B** erstellt das Projekt.
+- RYTE erkennt das Build-System des Ordners: CMake (mit Ninja, falls vorhanden), Gradle (Groovy und Kotlin DSL), Maven, .NET und Python. Die Ansicht **Projekt** zeigt erkannte Werkzeuge und Gradle-Tasks.
+- **Aktuelle Datei ausführen** kompiliert und startet eine einzelne Datei: C, C++, C#, Java, Kotlin, Python, JavaScript, Go, Rust und mehr.
+- Die Ausgabe erscheint im Terminal. Build-Typ, Build-Ordner, zusätzliche CMake-/Gradle-Argumente, der C++-Standard und Compiler-Flags: Einstellungen › Ausführen und Erstellen.
+
+# Debuggen
+
+1. Klicken Sie in den linken Rand einer Zeile oder drücken Sie F9, um einen **Haltepunkt** zu setzen. Per Rechtsklick fügen Sie eine Bedingung hinzu.
+2. Drücken Sie **F5**. RYTE erstellt bei Bedarf und startet den Debugger der Sprache: lldb-dap oder GDB für C/C++, debugpy für Python, netcoredbg für C#, java-debug für Java und kotlin-debug-adapter für Kotlin. Fehlende Debugger werden nach Möglichkeit heruntergeladen.
+3. Hält die Ausführung an, wird die Zeile hervorgehoben. Nutzen Sie die schwebende Leiste oder die Tasten: Fortsetzen F5, Anhalten F6, Prozedurschritt F10, Einzelschritt F11, Ausführen bis Rücksprung Umschalt+F11, Neu starten Strg+Umschalt+F5, Beenden Umschalt+F5.
+4. Die Ansicht **Ausführen und Debuggen** (Strg+Umschalt+D) zeigt Aufrufliste, Variablen und überwachte Ausdrücke. Fahren Sie über eine Variable, um ihren Wert zu sehen. Die **Debugkonsole** (Strg+Umschalt+Y) wertet Ausdrücke während der Pause aus.
+
+# Python
+
+- **Python: Interpreter auswählen** (oder Klick auf die Python-Version in der Statusleiste) listet die virtuellen Umgebungen im Ordner (`.venv`, `venv`, `env`…), Conda-Umgebungen, pyenv-Versionen, beim `py`-Launcher registrierte Installationen und Python im PATH. Die Wahl wird pro Ordner gespeichert.
+- Der gewählte Interpreter wird überall verwendet: Ausführen, Debuggen, Sprachserver (basedpyright) und Terminal, wo seine Umgebung zuerst im PATH steht, sodass `python` und `pip` sie verwenden.
+- **Python: Umgebung erstellen** legt `.venv` an, installiert `requirements.txt`, falls vorhanden, und wählt sie aus.
+- **Python: REPL starten** öffnet interaktives Python im Terminal.
+- **Umschalt+Eingabe** in einer Python-Datei führt die Auswahl in der REPL aus. Ohne Auswahl wird die aktuelle Zeile gesendet – bzw. der ganze Block, wenn die Zeile auf `:` endet – und der Cursor geht zur nächsten Zeile.
+- Strenge der Typprüfung, Diagnoseumfang, zusätzliche Pfade und Inlay-Hinweise: Einstellungen › Sprachserver.
+
+# Terminal
+
+Das Terminal-Panel (Strg+`) führt Befehle in Ihrer Shell aus: unter Windows standardmäßig cmd.exe, alternativ PowerShell, Git Bash oder was unter *Terminal › Shell* eingestellt ist. Oben/Unten holen frühere Befehle, Strg+C beendet den laufenden Befehl und `cd` wechselt den Ordner. Programme, die Eingaben lesen (Pythons `input()`, die REPL), erhalten Ihre Eingabe. Farben, Fortschrittsbalken und UTF-8-Ausgabe werden korrekt dargestellt. Schrift, Scrollpuffer, Umgebungsvariablen und mehr: Einstellungen › Terminal.
+
+# Quellcodeverwaltung (Git)
+
+Die Ansicht Quellcodeverwaltung (Strg+Umschalt+G) zeigt gestagte Änderungen und Änderungen:
+
+- Klick auf eine Datei zeigt den Diff. Rechtsklick zum Stagen, Unstagen oder Verwerfen.
+- Nachricht eingeben und Strg+Eingabe oder **Commit**. Ist nichts gestagt, staged *Alles committen* zuerst alles (intelligenter Commit).
+- Das Branch-Menü wechselt oder erstellt Branches. Pull, Push und Fetch stehen oben; Remotes lassen sich hinzufügen oder ändern.
+- Repository klonen mit Datei › Git-Repository klonen…
+- Geänderte Zeilen werden am Rand markiert: hinzugefügt, geändert und gelöscht.
+
+Automatisches Fetch, Pull mit Rebase, Warnung zur Länge der Commit-Nachricht und mehr: Einstellungen › Git.
+
+# Suche
+
+Suchen (Strg+Umschalt+F) durchsucht alle Dateien im Ordner. Groß-/Kleinschreibung und reguläre Ausdrücke lassen sich umschalten, Dateien mit `*.cpp, *.h` einschränken. Treffer werden nach Datei gruppiert; ein Klick öffnet die Zeile. Ausgeschlossene Ordner, maximale Ergebnisse und größte Datei: Einstellungen › Suchen.
+
+# Bildanzeige
+
+- Das **Mausrad** zoomt sanft zur Mausposition. **Klick** vergrößert, **Alt+Klick** verkleinert.
+- **Leertaste + Ziehen** (oder Ziehen mit der mittleren Maustaste bzw. einfaches Ziehen) verschiebt das Bild.
+- Bei starkem Zoom bleiben Pixel scharf und ein Pixelraster erscheint, sodass einzelne Pixel geprüft werden können. Die untere Leiste zeigt Größe, Zoom sowie Position und Farbe des Pixels unter der Maus.
+- Tasten: + und − zoomen, 0 passt an das Fenster an, 1 zeigt die Originalgröße, Pfeiltasten verschieben.
+- Rechtsklick: Bild kopieren, Farbe kopieren, Zoom-Befehle, Pfad kopieren, Kopie speichern unter… und Im Datei-Explorer anzeigen.
+
+# Schriftartenanzeige
+
+Beim Öffnen einer Schriftart erscheinen Familie, Stil, Details und vier Tabs:
+
+- **Typtester**: direkt in der Schrift tippen. Beispieltext und Größe wählen.
+- **Wasserfall**: das Beispiel in vielen Größen.
+- **Glyphen**: alle Zeichen. Nach Zeichen oder einem Codepunkt wie `U+AC00` filtern; Klick auf eine Glyphe zeigt Details und kopiert sie.
+- **Info**: Namen, Version, Lizenz und weitere Metadaten.
+
+Rechtsklick: Zeichen kopieren, Namen der Schriftfamilie kopieren, Vorschau als Bild kopieren und die Dateiaktionen.
+
+# Audio und Video
+
+Audio- und Videodateien werden direkt in RYTE abgespielt.
+
+- Leertaste (oder K) spielt ab und pausiert, Links/Rechts springen, Oben/Unten ändern die Lautstärke, M schaltet stumm, L wiederholt, Pos1 geht zum Anfang.
+- Die Leiste enthält Abspielen/Pause, Suchleiste (beliebige Stelle anklicken), Zeit, Wiederholen, Geschwindigkeit (0,25× bis 2×), Stumm und Lautstärke.
+- Video: Klick auf das Bild spielt ab oder pausiert, Doppelklick oder F für Vollbild, Esc beendet es. Rechtsklick kopiert oder speichert das aktuelle Bild.
+- Audio zeigt Cover, Titel, Interpret, Album, Dauer und Bitrate, sofern die Datei sie enthält.
+- Automatisch abspielen, Wiederholen, Anfangslautstärke und Sprungweite: Einstellungen › Audio und Video.
+
+# Markdown-Vorschau
+
+Bei geöffneter Markdown-Datei öffnet Strg+Umschalt+V daneben eine Live-Vorschau. Schrift, Größe und Ränder: Einstellungen › Markdown.
+
+# Theme Studio
+
+Das Theme Studio (Palettensymbol in der Aktivitätsleiste oder Strg+K Strg+T) bearbeitet jeden Teil des Aussehens mit Live-Vorschau:
+
+- Alle Farben von Oberfläche, Editor und Syntaxhervorhebung.
+- Eckenradius, Rahmen, Abstände zwischen Panels, Deckkraft von Fenster und Panels.
+- Ein Hintergrundbild mit Deckkraft und Anordnung.
+- Symbolgröße und jedes Symbol durch eigenes SVG oder PNG ersetzbar.
+- Schriften und Animationsgeschwindigkeit.
+
+Speichern Sie ein Design, um es zu behalten, oder importieren/exportieren Sie es als JSON zum Teilen. Farbdesign… (Strg+K Strg+Umschalt+T) wechselt schnell das Design. Ein Klick auf ein Farbfeld öffnet die RYTE-Farbauswahl: Im Quadrat Sättigung und Helligkeit ziehen, mit den Streifen Farbton und Deckkraft wählen, Hex- oder RGBA-Werte eingeben, aus Designfarben oder zuletzt verwendeten Farben wählen oder mit der Pipette eine Farbe vom Bildschirm aufnehmen.
+
+# Einstellungen
+
+Einstellungen (Strg+,) listet alle Optionen nach Kategorien. Suchen Sie nach Name, Schlüssel oder Beschreibung; `@modified` zeigt nur Geändertes. Geänderte Einstellungen haben einen Punkt und eine Schaltfläche zum Zurücksetzen.
+
+- **Sprachbereich**: Oben eine Sprache wählen, um Einstellungen nur für sie zu überschreiben (z. B. andere Tabulatorgröße für Python).
+- **settings.json**: Alle Einstellungen liegen in einer direkt bearbeitbaren JSON-Datei (*settings.json öffnen*); Änderungen gelten sofort nach dem Speichern.
+- Das Mausrad scrollt die Seite, statt Zahlenfelder, Schieberegler und Listen zu ändern (*Mausrad ändert Werte* schaltet das wieder ein).
+- **Anzeigesprache**: English, 한국어, 日本語, 简体中文, 繁體中文, Español, Français, Deutsch, Русский und Português (Brasil). RYTE startet zum Übernehmen neu.
+
+Die vollständige Liste aller Einstellungen mit Beschreibung und Standardwert steht am Ende dieser Hilfe.
+
+# Dateien und Ordner auf dem Datenträger
+
+- Einstellungen: `settings.json` im Anwendungsdatenordner von RYTE (*Einstellungen öffnen (JSON)* öffnet sie).
+- Heruntergeladene Sprachserver und Debugger: der Ordner `servers` daneben.
+- Ihre Designs: der Ordner `themes` daneben.
+
+# Fehlerbehebung
+
+- **Keine Vorschläge oder Fehler**: Prüfen Sie den Sprachserver in der Statusleiste. Steht dort *nicht installiert* oder *Installation fehlgeschlagen*, prüfen Sie die Verbindung oder geben Sie das Programm unter Einstellungen › Sprachserver an und wählen Sie *Sprachserver neu starten*. Java benötigt ein JDK.
+- **Python nicht gefunden**: Python installieren oder mit *Python: Interpreter auswählen* wählen.
+- **Ausführen tut nichts**: Ordner mit Build-Datei öffnen oder für einzelne Dateien *Aktuelle Datei ausführen* verwenden. Compiler-Meldungen stehen im Terminal.
+- **Datei als unlesbarer Text geöffnet**: schließen und neu öffnen; Binärdateien zeigen einen Hinweis. **Trotzdem öffnen** nur für Textdateien mit ungewöhnlicher Codierung verwenden.
+- **Alles zu klein oder zu groß**: *Schriftgröße der Oberfläche* unter Einstellungen › Darstellung oder den Zoom unter Einstellungen › Fenster ändern.

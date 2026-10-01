@@ -232,6 +232,7 @@ S("workbench.statusBar.showIndentation", "bool", True, "Indentation in Status Ba
 S("workbench.statusBar.showCursorPosition", "bool", True, "Cursor Position in Status Bar", "Show line and column in the status bar.")
 S("workbench.welcome.showRecent", "int", 8, "Recent Folders on Welcome", "Number of recent folders on the welcome page.", min=0, max=30)
 S("workbench.recentLimit", "int", 12, "Recent Folder History", "Number of folders remembered in Open Recent.", min=1, max=50)
+S("workbench.wheelChangesValues", "bool", False, "Wheel Changes Values", "Let the mouse wheel change number boxes, sliders and lists. When off the wheel scrolls the page instead.")
 S("workbench.commandPalette.maxItems", "int", 400, "Palette Results", "Maximum number of items listed in the command palette.", min=20, max=5000)
 S("notifications.enabled", "bool", True, "Notifications", "Show notification toasts.")
 S("notifications.duration", "int", 3800, "Notification Duration", "Milliseconds a notification stays visible.", min=1000, max=30000)
@@ -418,6 +419,18 @@ category("Image Viewer")
 S("imageViewer.checkerboard", "bool", True, "Transparency Grid", "Show a checkerboard behind transparent images.")
 S("imageViewer.smoothScaling", "bool", True, "Smooth Scaling", "Smooth images when zoomed.")
 S("imageViewer.fitOnOpen", "bool", True, "Fit on Open", "Fit large images to the window when opened.")
+S("imageViewer.pixelatedZoom", "int", 300, "Pixel View From", "Zoom level (%) from which pixels are shown sharp instead of smoothed.", min=100, max=3200)
+S("imageViewer.pixelGrid", "bool", True, "Pixel Grid", "Draw a grid between pixels when zoomed in far.")
+S("imageViewer.pixelGridZoom", "int", 800, "Pixel Grid From", "Zoom level (%) from which the pixel grid appears.", min=200, max=6400)
+S("imageViewer.animateZoom", "bool", True, "Smooth Zoom", "Animate zooming in and out.")
+S("imageViewer.clickToZoom", "bool", True, "Click to Zoom", "Click zooms in, Alt+click zooms out.")
+
+# ---------------------------------------------------------------------------
+category("Audio & Video")
+S("media.autoplay", "bool", False, "Autoplay", "Start playing audio and video files when they are opened.")
+S("media.loop", "bool", False, "Loop", "Repeat audio and video from the start when they end.")
+S("media.volume", "int", 80, "Volume", "Initial playback volume in percent.", min=0, max=100)
+S("media.seekStep", "int", 5, "Seek Step", "Seconds skipped with the Left/Right arrow keys.", min=1, max=60)
 
 # Theme color overrides (one per color in the theme schema).
 category("Theme Colors")

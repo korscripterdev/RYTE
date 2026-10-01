@@ -101,6 +101,9 @@ public:
 	QString iconName() const override { return QStringLiteral("font"); }
 	void reload() override;
 
+protected:
+	void contextMenuEvent(QContextMenuEvent *event) override;
+
 private:
 	void build();
 	void applySample();

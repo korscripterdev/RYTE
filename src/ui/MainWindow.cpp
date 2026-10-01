@@ -28,6 +28,11 @@
 #include "ui/ProblemsPanel.h"
 #include "ui/ReferencesPanel.h"
 #include "ui/SettingsPage.h"
+#include "ui/HelpPage.h"
+#include "editor/BinaryNotice.h"
+#ifdef RYTE_HAS_MULTIMEDIA
+#include "media/MediaViewer.h"
+#endif
 #include "ui/Toast.h"
 #include "ui/WelcomePage.h"
 
@@ -873,6 +878,10 @@ void MainWindow::buildMenus()
 	}, QStringLiteral("git"));
 
 	QMenu *help = bar->addMenu(tr("&Help"));
+	addCommand(help, tr("RYTE Help"), QKeySequence(tr("F1")), [this] { openHelp(); }, QStringLiteral("help"));
+	addCommand(help, tr("Keyboard Shortcuts"), QKeySequence(), [this] { openHelp(tr("Commands and Keyboard Shortcuts")); });
+	addCommand(help, tr("Settings Reference"), QKeySequence(), [this] { openHelp(tr("All Settings")); });
+	help->addSeparator();
 	addCommand(help, tr("Welcome"), QKeySequence(), [this] { showWelcome(); }, QStringLiteral("logo"));
 	addCommand(help, tr("Show All Commands"), QKeySequence(), [this] { commandPalette(); });
 	QAction *about = addCommand(help, tr("About RYTE"), QKeySequence(), [this] { showAbout(); }, QStringLiteral("info"));
@@ -1223,6 +1232,15 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 		tab = new FontViewer(abs, m_activeGroup);
 	} else if (Languages::isImageFile(abs)) {
 		tab = new ImageViewer(abs, m_activeGroup);
+#ifdef RYTE_HAS_MULTIMEDIA
+	} else if (Languages::isAudioFile(abs) || Languages::isVideoFile(abs)) {
+		tab = new MediaViewer(abs, Languages::isVideoFile(abs), m_activeGroup);
+#endif
+	} else if (Languages::looksBinary(abs)) {
+		// Like VS Code: don't dump binary data into the text editor unless asked to.
+		auto *notice = new BinaryNotice(abs, m_activeGroup);
+		connect(notice, &BinaryNotice::openAnywayRequested, this, [this, notice](const QString &path) { openAsText(notice, path); });
+		tab = notice;
 	} else {
 		const int maxMb = qMax(1, Settings::intValue("files.maxSizeMB"));
 		if (fi.size() > qint64(maxMb) * 1024 * 1024) {
@@ -2272,12 +2290,48 @@ void MainWindow::showAbout()
 	QMessageBox box(this);
 	box.setWindowTitle(tr("About RYTE"));
 	box.setIconPixmap(QPixmap(QStringLiteral(":/icons/app-256.png")).scaled(72, 72, Qt::KeepAspectRatio, Qt::SmoothTransformation));
-	box.setText(QStringLiteral("<h2>RYTE</h2><p>%1 %2</p><p>%3</p>")
-		.arg(tr("Version"), QStringLiteral(RYTE_VERSION), tr("A native C++ code editor by <b>korscripterdev</b>.")));
-	box.setInformativeText(tr("Built with Qt %1. Language intelligence is provided by open-source language servers "
-							  "(clangd, basedpyright, csharp-ls, Eclipse JDT LS, Kotlin Language Server).")
-		.arg(QString::fromLatin1(qVersion())));
+	box.setText(QStringLiteral("<h2>RYTE</h2><p>%1 %2</p><p>%3 <b>korscripterdev</b></p>")
+		.arg(tr("Version"), QStringLiteral(RYTE_VERSION), tr("Made by")));
 	box.exec();
+}
+
+void MainWindow::openHelp(const QString &section)
+{
+	HelpPage *page = nullptr;
+	for (EditorTab *tab : allTabs()) {
+		if (auto *h = qobject_cast<HelpPage *>(tab)) {
+			page = h;
+			setActiveGroup(groupOf(tab));
+			m_activeGroup->setCurrentWidget(tab);
+			break;
+		}
+	}
+	if (!page) {
+		page = new HelpPage(m_commands, m_activeGroup);
+		addTab(page);
+	}
+	if (!section.isEmpty()) {
+		page->showSection(section);
+	}
+}
+
+void MainWindow::openAsText(EditorTab *placeholder, const QString &path)
+{
+	QTabWidget *g = groupOf(placeholder);
+	if (!g) {
+		return;
+	}
+	const int index = g->indexOf(placeholder);
+	auto *code = new CodeEditorTab(path, g);
+	wireCodeTab(code);
+	g->removeTab(index);
+	placeholder->deleteLater();
+	setActiveGroup(g);
+	const int at = g->insertTab(index, code, RYTE_THEME.icon(code->iconName()), code->title());
+	connect(code, &EditorTab::titleChanged, this, [this, code] { updateTabTitle(code); });
+	connect(code, &EditorTab::modificationChanged, this, [this, code] { updateTabTitle(code); });
+	g->setCurrentIndex(at);
+	onCurrentTabChanged();
 }
 
 // ---------------------------------------------------------------------------

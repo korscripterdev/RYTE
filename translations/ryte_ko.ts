@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ko">
     <context>
+        <name>BinaryNotice</name>
+        <message>
+            <source>This file is not displayed in the text editor because it is either binary or uses an unsupported text encoding.</source>
+            <translation>이 파일은 바이너리이거나 지원하지 않는 텍스트 인코딩을 사용하므로 텍스트 에디터에 표시되지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Open Anyway</source>
+            <translation>그래도 열기</translation>
+        </message>
+    </context>
+    <context>
         <name>CodeEditor</name>
         <message>
             <source>All occurrences are selected</source>
@@ -117,6 +128,45 @@ Ctrl+. 로 빠른 수정</translation>
         <message>
             <source>This file is %1 MB, larger than the limit set in Settings (Files &gt; Largest File to Open).</source>
             <translation>이 파일은 %1MB로, 설정의 한도(파일 &gt; 열 수 있는 최대 파일 크기)보다 큽니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColorPicker</name>
+        <message>
+            <source>Choose Color</source>
+            <translation>색 선택</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>색조</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>불투명도</translation>
+        </message>
+        <message>
+            <source>Original | New</source>
+            <translation>원래 색 | 새 색</translation>
+        </message>
+        <message>
+            <source>Pick a color from the screen</source>
+            <translation>화면에서 색 가져오기</translation>
+        </message>
+        <message>
+            <source>Theme colors</source>
+            <translation>테마 색상</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>최근 항목</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>취소</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>확인</translation>
         </message>
     </context>
     <context>
@@ -474,6 +524,37 @@ Ctrl+. 로 빠른 수정</translation>
         </message>
     </context>
     <context>
+        <name>FileActions</name>
+        <message>
+            <source>Reveal in Finder</source>
+            <translation>Finder에서 표시</translation>
+        </message>
+        <message>
+            <source>Reveal in File Explorer</source>
+            <translation>파일 탐색기에서 표시</translation>
+        </message>
+        <message>
+            <source>Open Containing Folder</source>
+            <translation>포함 폴더 열기</translation>
+        </message>
+        <message>
+            <source>Save a Copy As</source>
+            <translation>사본으로 저장</translation>
+        </message>
+        <message>
+            <source>Could not save %1</source>
+            <translation>%1을(를) 저장할 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Copy Path</source>
+            <translation>경로 복사</translation>
+        </message>
+        <message>
+            <source>Save a Copy As…</source>
+            <translation>사본으로 저장…</translation>
+        </message>
+    </context>
+    <context>
         <name>FindBar</name>
         <message>
             <source>Find</source>
@@ -733,6 +814,14 @@ Ctrl+. 로 빠른 수정</translation>
             <source>Tables</source>
             <translation>표</translation>
         </message>
+        <message>
+            <source>Copy Font Family Name</source>
+            <translation>글꼴 패밀리 이름 복사</translation>
+        </message>
+        <message>
+            <source>Copy Preview as Image</source>
+            <translation>미리 보기를 이미지로 복사</translation>
+        </message>
     </context>
     <context>
         <name>GitPanel</name>
@@ -969,10 +1058,85 @@ Decimal: %3</source>
         </message>
     </context>
     <context>
+        <name>HelpPage</name>
+        <message>
+            <source>Search help (Enter: next, Shift+Enter: previous)</source>
+            <translation>도움말 검색(Enter: 다음, Shift+Enter: 이전)</translation>
+        </message>
+        <message>
+            <source>Commands and Keyboard Shortcuts</source>
+            <translation>명령과 단축키</translation>
+        </message>
+        <message>
+            <source>Every command in the menus and the command palette (Ctrl+Shift+P), generated from the running program.</source>
+            <translation>메뉴와 명령 팔레트(Ctrl+Shift+P)의 모든 명령입니다. 실행 중인 프로그램에서 자동으로 만들어집니다.</translation>
+        </message>
+        <message>
+            <source>Command</source>
+            <translation>명령</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>단축키</translation>
+        </message>
+        <message>
+            <source>All Settings</source>
+            <translation>모든 설정</translation>
+        </message>
+        <message>
+            <source>Every setting with its key and default value. Change them in Settings (Ctrl+,) or in settings.json.</source>
+            <translation>모든 설정의 키와 기본값입니다. 설정(Ctrl+,)이나 settings.json에서 바꿀 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Setting</source>
+            <translation>설정</translation>
+        </message>
+        <message>
+            <source>Key</source>
+            <translation>키</translation>
+        </message>
+        <message>
+            <source>Default</source>
+            <translation>기본값</translation>
+        </message>
+        <message>
+            <source>Description</source>
+            <translation>설명</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>도움말</translation>
+        </message>
+    </context>
+    <context>
         <name>ImageViewer</name>
         <message>
             <source>Cannot display this image</source>
             <translation>이 이미지를 표시할 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Copy Image</source>
+            <translation>이미지 복사</translation>
+        </message>
+        <message>
+            <source>Copy Color %1</source>
+            <translation>색 %1 복사</translation>
+        </message>
+        <message>
+            <source>Zoom In</source>
+            <translation>확대</translation>
+        </message>
+        <message>
+            <source>Zoom Out</source>
+            <translation>축소</translation>
+        </message>
+        <message>
+            <source>Fit to Window</source>
+            <translation>창에 맞추기</translation>
+        </message>
+        <message>
+            <source>Actual Size (100%)</source>
+            <translation>실제 크기(100%)</translation>
         </message>
     </context>
     <context>
@@ -2020,14 +2184,6 @@ Decimal: %3</source>
             <translation>버전</translation>
         </message>
         <message>
-            <source>A native C++ code editor by &lt;b&gt;korscripterdev&lt;/b&gt;.</source>
-            <translation>&lt;b&gt;korscripterdev&lt;/b&gt;가 만든 네이티브 C++ 코드 에디터입니다.</translation>
-        </message>
-        <message>
-            <source>Built with Qt %1. Language intelligence is provided by open-source language servers (clangd, basedpyright, csharp-ls, Eclipse JDT LS, Kotlin Language Server).</source>
-            <translation>Qt %1로 빌드되었습니다. 언어 기능은 오픈 소스 언어 서버(clangd, basedpyright, csharp-ls, Eclipse JDT LS, Kotlin Language Server)가 제공합니다.</translation>
-        </message>
-        <message>
             <source>Save changes to %1 file(s) before closing?
 
 %2</source>
@@ -2229,12 +2385,107 @@ Decimal: %3</source>
             <source>Close the window?</source>
             <translation>창을 닫을까요?</translation>
         </message>
+        <message>
+            <source>RYTE Help</source>
+            <translation>RYTE 도움말</translation>
+        </message>
+        <message>
+            <source>F1</source>
+            <translation>F1</translation>
+        </message>
+        <message>
+            <source>Keyboard Shortcuts</source>
+            <translation>단축키</translation>
+        </message>
+        <message>
+            <source>Commands and Keyboard Shortcuts</source>
+            <translation>명령과 단축키</translation>
+        </message>
+        <message>
+            <source>Settings Reference</source>
+            <translation>설정 참고서</translation>
+        </message>
+        <message>
+            <source>All Settings</source>
+            <translation>모든 설정</translation>
+        </message>
+        <message>
+            <source>Made by</source>
+            <translation>제작</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownPreview</name>
         <message>
             <source>Preview %1</source>
             <translation>%1 미리 보기</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaViewer</name>
+        <message>
+            <source>Play (Space)</source>
+            <translation>재생(Space)</translation>
+        </message>
+        <message>
+            <source>Loop (L)</source>
+            <translation>반복(L)</translation>
+        </message>
+        <message>
+            <source>Playback speed</source>
+            <translation>재생 속도</translation>
+        </message>
+        <message>
+            <source>Mute (M)</source>
+            <translation>음소거(M)</translation>
+        </message>
+        <message>
+            <source>Volume</source>
+            <translation>볼륨</translation>
+        </message>
+        <message>
+            <source>Full Screen (F)</source>
+            <translation>전체 화면(F)</translation>
+        </message>
+        <message>
+            <source>Cannot play this file: %1</source>
+            <translation>이 파일을 재생할 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>Pause (Space)</source>
+            <translation>일시 중지(Space)</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>일시 중지</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>재생</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>반복</translation>
+        </message>
+        <message>
+            <source>Copy Current Frame</source>
+            <translation>현재 프레임 복사</translation>
+        </message>
+        <message>
+            <source>Save Current Frame As…</source>
+            <translation>현재 프레임을 다른 이름으로 저장…</translation>
+        </message>
+        <message>
+            <source>Save Current Frame As</source>
+            <translation>현재 프레임을 다른 이름으로 저장</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.bmp)</source>
+            <translation>이미지(*.png *.jpg *.bmp)</translation>
+        </message>
+        <message>
+            <source>Full Screen</source>
+            <translation>전체 화면</translation>
         </message>
     </context>
     <context>
@@ -5321,6 +5572,90 @@ Requires %1</source>
             <source>Debug current line</source>
             <translation>현재 디버그 줄</translation>
         </message>
+        <message>
+            <source>Wheel Changes Values</source>
+            <translation>휠로 값 변경</translation>
+        </message>
+        <message>
+            <source>Let the mouse wheel change number boxes, sliders and lists. When off the wheel scrolls the page instead.</source>
+            <translation>마우스 휠로 숫자 칸, 슬라이더, 목록 값을 바꿉니다. 끄면 휠은 페이지를 스크롤합니다.</translation>
+        </message>
+        <message>
+            <source>Pixel View From</source>
+            <translation>픽셀 보기 시작 배율</translation>
+        </message>
+        <message>
+            <source>Zoom level (%) from which pixels are shown sharp instead of smoothed.</source>
+            <translation>픽셀을 부드럽게 하지 않고 선명하게 보여 주기 시작하는 확대 배율(%)입니다.</translation>
+        </message>
+        <message>
+            <source>Pixel Grid</source>
+            <translation>픽셀 격자</translation>
+        </message>
+        <message>
+            <source>Draw a grid between pixels when zoomed in far.</source>
+            <translation>많이 확대했을 때 픽셀 사이에 격자를 그립니다.</translation>
+        </message>
+        <message>
+            <source>Pixel Grid From</source>
+            <translation>픽셀 격자 시작 배율</translation>
+        </message>
+        <message>
+            <source>Zoom level (%) from which the pixel grid appears.</source>
+            <translation>픽셀 격자가 나타나는 확대 배율(%)입니다.</translation>
+        </message>
+        <message>
+            <source>Smooth Zoom</source>
+            <translation>부드러운 확대/축소</translation>
+        </message>
+        <message>
+            <source>Animate zooming in and out.</source>
+            <translation>확대/축소를 애니메이션합니다.</translation>
+        </message>
+        <message>
+            <source>Click to Zoom</source>
+            <translation>클릭으로 확대</translation>
+        </message>
+        <message>
+            <source>Click zooms in, Alt+click zooms out.</source>
+            <translation>클릭하면 확대, Alt+클릭하면 축소합니다.</translation>
+        </message>
+        <message>
+            <source>Audio &amp; Video</source>
+            <translation>오디오 및 비디오</translation>
+        </message>
+        <message>
+            <source>Autoplay</source>
+            <translation>자동 재생</translation>
+        </message>
+        <message>
+            <source>Start playing audio and video files when they are opened.</source>
+            <translation>오디오와 비디오 파일을 열면 바로 재생합니다.</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>반복</translation>
+        </message>
+        <message>
+            <source>Repeat audio and video from the start when they end.</source>
+            <translation>오디오와 비디오가 끝나면 처음부터 다시 재생합니다.</translation>
+        </message>
+        <message>
+            <source>Volume</source>
+            <translation>볼륨</translation>
+        </message>
+        <message>
+            <source>Initial playback volume in percent.</source>
+            <translation>처음 재생 볼륨(%)입니다.</translation>
+        </message>
+        <message>
+            <source>Seek Step</source>
+            <translation>건너뛰기 간격</translation>
+        </message>
+        <message>
+            <source>Seconds skipped with the Left/Right arrow keys.</source>
+            <translation>왼쪽/오른쪽 화살표 키로 건너뛸 초입니다.</translation>
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -5733,7 +6068,7 @@ Requires %1</source>
         </message>
         <message>
             <source>%1 colors</source>
-            <translation>색상 %1개</translation>
+            <translation>%1 색상</translation>
         </message>
         <message>
             <source>Tip: add an alpha channel (#RRGGBBAA) to make surfaces see-through.</source>
@@ -5967,14 +6302,6 @@ Requires %1</source>
     <context>
         <name>WelcomePage</name>
         <message>
-            <source>Write fast. Build anything.</source>
-            <translation>빠르게 쓰고, 무엇이든 만드세요.</translation>
-        </message>
-        <message>
-            <source>by korscripterdev</source>
-            <translation>korscripterdev 제작</translation>
-        </message>
-        <message>
             <source>Start</source>
             <translation>시작</translation>
         </message>
@@ -5991,84 +6318,8 @@ Requires %1</source>
             <translation>폴더 열기…</translation>
         </message>
         <message>
-            <source>Clone Git Repository…</source>
-            <translation>Git 저장소 복제…</translation>
-        </message>
-        <message>
-            <source>Open Theme Studio</source>
-            <translation>테마 스튜디오 열기</translation>
-        </message>
-        <message>
-            <source>Show All Commands</source>
-            <translation>모든 명령 표시</translation>
-        </message>
-        <message>
             <source>Recent</source>
             <translation>최근 항목</translation>
-        </message>
-        <message>
-            <source>Built in, no extensions needed</source>
-            <translation>확장 없이 기본 내장</translation>
-        </message>
-        <message>
-            <source>C / C++ with clangd, CMake + Ninja builds</source>
-            <translation>clangd, CMake + Ninja 빌드를 지원하는 C / C++</translation>
-        </message>
-        <message>
-            <source>Python with basedpyright, run &amp; test</source>
-            <translation>basedpyright, 실행 및 테스트를 지원하는 Python</translation>
-        </message>
-        <message>
-            <source>C# / .NET with csharp-ls, dotnet build/run</source>
-            <translation>csharp-ls, dotnet build/run을 지원하는 C# / .NET</translation>
-        </message>
-        <message>
-            <source>Java with Eclipse JDT LS, Maven &amp; Gradle</source>
-            <translation>Eclipse JDT LS, Maven, Gradle을 지원하는 Java</translation>
-        </message>
-        <message>
-            <source>Kotlin &amp; Gradle Kotlin DSL, Gradle tasks</source>
-            <translation>Kotlin 및 Gradle Kotlin DSL, Gradle 작업</translation>
-        </message>
-        <message>
-            <source>Font viewer &amp; tester for TTF, OTF, WOFF, WOFF2</source>
-            <translation>TTF, OTF, WOFF, WOFF2 글꼴 뷰어 및 테스터</translation>
-        </message>
-        <message>
-            <source>Git: stage, commit, branch, push, pull, diff</source>
-            <translation>Git: 스테이징, 커밋, 브랜치, 푸시, 풀, 차이 보기</translation>
-        </message>
-        <message>
-            <source>Theme Studio: colors, radius, opacity, images, icons</source>
-            <translation>테마 스튜디오: 색상, 모서리, 불투명도, 이미지, 아이콘</translation>
-        </message>
-        <message>
-            <source>Shortcuts</source>
-            <translation>단축키</translation>
-        </message>
-        <message>
-            <source>Command palette</source>
-            <translation>명령 팔레트</translation>
-        </message>
-        <message>
-            <source>Quick open file</source>
-            <translation>빠른 파일 열기</translation>
-        </message>
-        <message>
-            <source>Toggle terminal</source>
-            <translation>터미널 전환</translation>
-        </message>
-        <message>
-            <source>Run project / file</source>
-            <translation>프로젝트 / 파일 실행</translation>
-        </message>
-        <message>
-            <source>Build</source>
-            <translation>빌드</translation>
-        </message>
-        <message>
-            <source>Go to definition</source>
-            <translation>정의로 이동</translation>
         </message>
         <message>
             <source>No recent folders</source>

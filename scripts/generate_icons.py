@@ -63,6 +63,18 @@ ICON_BODIES = {
 	"restart": f'<path {STROKE} d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path {STROKE} d="M4.5 4.5V9H9"/>',
 	"stop": '<rect x="6" y="6" width="12" height="12" rx="2.2" fill="currentColor"/>',
 	"breakpoint": '<circle cx="12" cy="12" r="6" fill="currentColor"/>',
+	"copy": f'<rect {STROKE} x="8" y="8" width="12" height="12" rx="2.5"/><path {STROKE} d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+	"save": f'<path {STROKE} d="M5 4h11l3 3v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path {STROKE} d="M8 4v5h7V4M8 20v-6h8v6"/>',
+	"music": f'<path {STROKE} d="M9 18V6l11-2v12"/><circle {STROKE} cx="6.5" cy="18" r="2.5"/><circle {STROKE} cx="17.5" cy="16" r="2.5"/>',
+	"video": f'<rect {STROKE} x="3" y="6" width="13" height="12" rx="2.5"/><path {STROKE} d="M16 10.5l5-3v9l-5-3z"/>',
+	"volume": f'<path {STROKE} d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path {STROKE} d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+	"volume-off": f'<path {STROKE} d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path {STROKE} d="M16 9.5l5 5M21 9.5l-5 5"/>',
+	"repeat": f'<path {STROKE} d="M4 11V9a3 3 0 0 1 3-3h12M16 3l3 3-3 3"/><path {STROKE} d="M20 13v2a3 3 0 0 1-3 3H5M8 21l-3-3 3-3"/>',
+	"zoom-in": f'<circle {STROKE} cx="10.5" cy="10.5" r="6"/><path {STROKE} d="M15 15l5 5M8 10.5h5M10.5 8v5"/>',
+	"zoom-out": f'<circle {STROKE} cx="10.5" cy="10.5" r="6"/><path {STROKE} d="M15 15l5 5M8 10.5h5"/>',
+	"fullscreen": f'<path {STROKE} d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/>',
+	"help": f'<circle {STROKE} cx="12" cy="12" r="9"/><path {STROKE} d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r="1.1" fill="currentColor"/>',
+	"pipette": f'<path {STROKE} d="M14.5 6.5l3 3M13 8l-8 8v3h3l8-8"/><path {STROKE} d="M15.5 4.5a2.1 2.1 0 0 1 3 0l1 1a2.1 2.1 0 0 1 0 3l-2 2-4-4z"/>',
 	"logo":'<rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" opacity="0.18"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 17.5V6.5h4.2a3.1 3.1 0 0 1 0 6.2H8.5M12.3 12.7l3.4 4.8"/>',
 }
 

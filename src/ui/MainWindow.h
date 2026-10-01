@@ -131,6 +131,8 @@ private:
 	void rebuildRecentMenu();
 	void updateStatus();
 	void showAbout();
+	void openHelp(const QString &section = QString());
+	void openAsText(EditorTab *placeholder, const QString &path);
 
 	QString m_root;
 	Backdrop *m_backdrop = nullptr;

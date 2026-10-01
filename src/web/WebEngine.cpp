@@ -11,6 +11,7 @@
 #include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
+#include <QLocale>
 #include <QRegularExpression>
 #include <QStandardPaths>
 #include <QUrlQuery>
@@ -51,9 +52,9 @@ public:
 	}
 };
 
-std::function<QWebEnginePage *()> &newTabHandler()
+std::function<void(const QUrl &)> &newTabHandler()
 {
-	static std::function<QWebEnginePage *()> handler;
+	static std::function<void(const QUrl &)> handler;
 	return handler;
 }
 
@@ -62,8 +63,9 @@ QString cssColor(const QColor &c)
 	return QStringLiteral("rgba(%1,%2,%3,%4)").arg(c.red()).arg(c.green()).arg(c.blue()).arg(c.alphaF(), 0, 'f', 3);
 }
 
-// The style added to every page in the browser: RYTE's font, scrollbars and selection.
-QString pageStyle()
+} // namespace
+
+QString pageStyleCss(const QString &fontUrl)
 {
 	const Theme &t = RYTE_THEME.theme();
 	QString css = QStringLiteral(
@@ -73,12 +75,14 @@ QString pageStyle()
 		"::-webkit-scrollbar-thumb:hover{background:%3;border:3px solid transparent;background-clip:content-box;}"
 		"::-webkit-scrollbar-corner{background:transparent;}")
 					  .arg(cssColor(t.color("selection")), cssColor(t.color("scrollbar")), cssColor(t.color("scrollbarHover")));
-	if (!Fonts::interfaceFamily().isEmpty()) {
-		css += QStringLiteral("@font-face{font-family:'RYTE UI';src:url('ryte://fonts/pretendard.ttf');}"
-							  "body,input,textarea,button,select{font-family:'RYTE UI',system-ui,sans-serif !important;}");
+	if (!fontUrl.isEmpty() && !Fonts::interfaceFamily().isEmpty()) {
+		css += QStringLiteral("@font-face{font-family:'RYTE UI';src:url('%1');}").arg(fontUrl);
 	}
+	css += QStringLiteral("body,input,textarea,button,select{font-family:'RYTE UI',system-ui,-apple-system,sans-serif !important;}");
 	return css;
 }
+
+namespace {
 
 void installPageStyle(QWebEngineProfile *profile)
 {
@@ -89,7 +93,7 @@ void installPageStyle(QWebEngineProfile *profile)
 	if (!Settings::boolValue("browser.themeStyle")) {
 		return;
 	}
-	QString css = pageStyle();
+	QString css = pageStyleCss(QStringLiteral("ryte://fonts/pretendard.ttf"));
 	css.replace(QLatin1Char('\\'), QStringLiteral("\\\\")).replace(QLatin1Char('`'), QStringLiteral("\\`"));
 	QWebEngineScript script;
 	script.setName(QStringLiteral("ryte-style"));
@@ -119,9 +123,23 @@ QWebEngineProfile *browserProfile()
 		p->installUrlSchemeHandler("ryte", new FontSchemeHandler(p));
 		p->setHttpCacheType(QWebEngineProfile::DiskHttpCache);
 		p->setPersistentCookiesPolicy(QWebEngineProfile::AllowPersistentCookies);
-		// Sites such as Google treat the "QtWebEngine/x.y" token as a bot and answer
-		// with a CAPTCHA; present the plain Chrome user agent underneath it instead.
-		p->setHttpUserAgent(p->httpUserAgent().remove(QRegularExpression(QStringLiteral("QtWebEngine/\\S+\\s*"))));
+		// Google answers with a reCAPTCHA when the user agent doesn't look like a
+		// real Chrome: drop the "QtWebEngine/x.y" token and report Windows like
+		// Chrome does ("Windows NT 10.0" on Windows 10 and 11).
+		QString agent = p->httpUserAgent();
+		agent.remove(QRegularExpression(QStringLiteral("QtWebEngine/\\S+\\s*")));
+		agent.replace(QRegularExpression(QStringLiteral("Windows NT [0-9.]+")), QStringLiteral("Windows NT 10.0"));
+		p->setHttpUserAgent(agent);
+		// Accept-Language from the system's languages, like a browser.
+		QStringList languages;
+		qreal q = 1.0;
+		for (const QString &lang : QLocale::system().uiLanguages()) {
+			languages << (q >= 1.0 ? lang : QStringLiteral("%1;q=%2").arg(lang).arg(q, 0, 'f', 1));
+			q = qMax(0.1, q - 0.1);
+		}
+		if (!languages.isEmpty()) {
+			p->setHttpAcceptLanguage(languages.join(QLatin1Char(',')));
+		}
 		applyBrowserSettings(p->settings());
 		installPageStyle(p);
 		// Downloads: ask where to save, like a browser.
@@ -203,7 +221,7 @@ QUrl urlFromInput(const QString &input)
 	return searchUrl(text);
 }
 
-QString startPageHtml()
+QString startPageHtml(const QString &fontUrl)
 {
 	const Theme &t = RYTE_THEME.theme();
 	const QString placeholder = QCoreApplication::translate("RyteWeb", "Search Google or type a URL").toHtmlEscaped();
@@ -212,7 +230,7 @@ QString startPageHtml()
 		pattern = QStringLiteral("https://www.google.com/search?q=%s");
 	}
 	return QStringLiteral(R"(<!doctype html><html><head><meta charset="utf-8"><title>%1</title><style>
-@font-face{font-family:'RYTE UI';src:url('ryte://fonts/pretendard.ttf');}
+@font-face{font-family:'RYTE UI';src:url('@RYTE_FONT@');}
 html,body{height:100%;margin:0;background:%2;color:%3;font-family:'RYTE UI',system-ui,sans-serif;}
 .wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;}
 h1{font-weight:700;letter-spacing:6px;font-size:44px;margin:0;color:%3;}
@@ -228,10 +246,11 @@ location.href=isUrl?(/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(t)?t:'https://'+t):'%9'.re
 </script></body></html>)")
 		.arg(QCoreApplication::translate("RyteWeb", "New Tab").toHtmlEscaped(), t.color("background").name(), t.color("text").name())
 		.arg(t.radiusLarge)
-		.arg(t.color("border").name(), t.color("surfaceAlt").name(), t.color("accent").name(), placeholder, pattern.toHtmlEscaped());
+		.arg(t.color("border").name(), t.color("surfaceAlt").name(), t.color("accent").name(), placeholder, pattern.toHtmlEscaped())
+		.replace(QLatin1String("@RYTE_FONT@"), fontUrl);
 }
 
-void setNewTabHandler(std::function<QWebEnginePage *()> handler)
+void setNewTabHandler(std::function<void(const QUrl &)> handler)
 {
 	newTabHandler() = std::move(handler);
 }
@@ -242,15 +261,25 @@ WebPage::WebPage(QWebEngineProfile *profile, QObject *parent)
 	setBackgroundColor(RYTE_THEME.theme().color("background"));
 }
 
+void openNewWindow(const QUrl &url)
+{
+	if (!url.isValid() || url.isEmpty()) {
+		return;
+	}
+	if (Settings::boolValue("browser.openLinksInRyte") && newTabHandler()) {
+		newTabHandler()(url);
+	} else {
+		QDesktopServices::openUrl(url);
+	}
+}
+
 QWebEnginePage *WebPage::createWindow(WebWindowType)
 {
-	if (Settings::boolValue("browser.openLinksInRyte") && newTabHandler()) {
-		return newTabHandler()();
-	}
-	// Otherwise hand the address to the system browser once it is known.
+	// The browser tab may use another engine, so only take the address the
+	// new window would load and open it as a RYTE tab (or in the system browser).
 	auto *temp = new QWebEnginePage(profile(), this);
 	connect(temp, &QWebEnginePage::urlChanged, temp, [temp](const QUrl &url) {
-		QDesktopServices::openUrl(url);
+		openNewWindow(url);
 		temp->deleteLater();
 	});
 	return temp;

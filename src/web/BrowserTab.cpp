@@ -2,6 +2,7 @@
 
 #include "core/Settings.h"
 #include "theme/ThemeManager.h"
+#include "web/NativeWebView.h"
 #include "web/WebEngine.h"
 
 #include <QDesktopServices>
@@ -13,8 +14,6 @@
 #include <QSplitter>
 #include <QToolButton>
 #include <QVBoxLayout>
-#include <QWebEngineHistory>
-#include <QWebEngineView>
 
 namespace {
 
@@ -57,7 +56,6 @@ BrowserTab::BrowserTab(const QUrl &url, QWidget *parent)
 	m_find->setFixedWidth(200);
 	m_find->hide();
 	m_devButton = barButton(QStringLiteral("devtools"), tr("Developer Tools (F12)"), bar);
-	m_devButton->setCheckable(true);
 	auto *external = barButton(QStringLiteral("external"), tr("Open in System Browser"), bar);
 	barLayout->addWidget(m_back);
 	barLayout->addWidget(m_forward);
@@ -79,62 +77,75 @@ BrowserTab::BrowserTab(const QUrl &url, QWidget *parent)
 	layout->addWidget(m_progress);
 
 	m_split = new QSplitter(Qt::Horizontal, this);
-	m_view = new QWebEngineView(m_split);
-	auto *page = new RyteWeb::WebPage(RyteWeb::browserProfile(), m_view);
-	m_view->setPage(page);
+	m_view = NativeWebView::create(m_split);
 	m_view->setZoomFactor(Settings::intValue("browser.zoom") / 100.0);
 	m_split->addWidget(m_view);
 	layout->addWidget(m_split, 1);
+	// Docked DevTools need the engine's support; otherwise they open in their own window.
+	m_devButton->setCheckable(m_view->canDockDevTools());
 
-	connect(m_back, &QToolButton::clicked, m_view, &QWebEngineView::back);
-	connect(m_forward, &QToolButton::clicked, m_view, &QWebEngineView::forward);
+	connect(m_back, &QToolButton::clicked, m_view, &NativeWebView::back);
+	connect(m_forward, &QToolButton::clicked, m_view, &NativeWebView::forward);
 	connect(m_reload, &QToolButton::clicked, this, [this] {
 		m_loading ? m_view->stop() : reload();
 	});
 	connect(home, &QToolButton::clicked, this, &BrowserTab::showStartPage);
 	connect(m_address, &QLineEdit::returnPressed, this, &BrowserTab::navigateFromAddressBar);
 	connect(m_find, &QLineEdit::returnPressed, this, [this] { findInPage(false); });
-	connect(m_devButton, &QToolButton::toggled, this, &BrowserTab::toggleDevTools);
+	connect(m_devButton, &QToolButton::clicked, this, [this](bool checked) {
+		toggleDevTools(m_devButton->isCheckable() ? checked : true);
+	});
 	connect(external, &QToolButton::clicked, this, [this] {
 		if (!m_onStartPage) {
 			QDesktopServices::openUrl(m_view->url());
 		}
 	});
-	connect(m_view, &QWebEngineView::urlChanged, this, [this](const QUrl &u) {
-		m_onStartPage = u.isEmpty() || u.scheme() == QLatin1String("data") || u.toString() == QLatin1String("about:blank");
+	connect(m_view, &NativeWebView::urlChanged, this, [this](const QUrl &u) {
+		m_onStartPage = isStartPage(u);
 		if (!m_address->hasFocus()) {
 			m_address->setText(m_onStartPage ? QString() : u.toString());
 		}
 		updateButtons();
+		emit titleChanged();
 	});
-	connect(m_view, &QWebEngineView::titleChanged, this, &EditorTab::titleChanged);
-	connect(m_view, &QWebEngineView::loadStarted, this, [this] {
+	connect(m_view, &NativeWebView::titleChanged, this, &EditorTab::titleChanged);
+	connect(m_view, &NativeWebView::historyChanged, this, &BrowserTab::updateButtons);
+	connect(m_view, &NativeWebView::loadStarted, this, [this] {
 		m_loading = true;
 		m_progress->setValue(5);
 		m_progress->show();
 		updateButtons();
 	});
-	connect(m_view, &QWebEngineView::loadProgress, m_progress, &QProgressBar::setValue);
-	connect(m_view, &QWebEngineView::loadFinished, this, [this] {
+	connect(m_view, &NativeWebView::loadProgress, m_progress, &QProgressBar::setValue);
+	connect(m_view, &NativeWebView::loadFinished, this, [this] {
 		m_loading = false;
 		m_progress->hide();
 		updateButtons();
 	});
+	connect(m_view, &NativeWebView::newWindowRequested, this, [](const QUrl &u) { RyteWeb::openNewWindow(u); });
 	connect(&RYTE_THEME, &ThemeManager::themeChanged, this, [this] {
-		m_view->page()->setBackgroundColor(RYTE_THEME.theme().color("background"));
+		m_view->applySettings();
 		if (m_onStartPage) {
 			showStartPage();
 		}
 	});
+	connect(Settings::notifier(), &Settings::Notifier::changed, this, [this](const QString &key) {
+		if (key == QLatin1String("browser.zoom")) {
+			m_view->setZoomFactor(Settings::intValue("browser.zoom") / 100.0);
+		} else if (key.startsWith(QLatin1String("browser."))) {
+			m_view->applySettings();
+		}
+	});
 
-	// The web view takes the keyboard, so these are shortcuts scoped to this tab.
+	// The page takes the keyboard, so these are shortcuts scoped to this tab
+	// (native web views hand them back through NativeWebView).
 	const auto shortcut = [this](const QKeySequence &keys, std::function<void()> fn) {
 		auto *s = new QShortcut(keys, this);
 		s->setContext(Qt::WidgetWithChildrenShortcut);
 		connect(s, &QShortcut::activated, this, fn);
 	};
 	shortcut(QKeySequence(Qt::CTRL | Qt::Key_R), [this] { reload(); });
-	shortcut(QKeySequence(Qt::Key_F12), [this] { toggleDevTools(!m_devButton->isChecked()); });
+	shortcut(QKeySequence(Qt::Key_F12), [this] { toggleDevTools(m_devButton->isCheckable() ? !m_devButton->isChecked() : true); });
 	shortcut(QKeySequence(Qt::CTRL | Qt::Key_L), [this] { focusAddressBar(); });
 	shortcut(QKeySequence(Qt::ALT | Qt::Key_Left), [this] { m_view->back(); });
 	shortcut(QKeySequence(Qt::ALT | Qt::Key_Right), [this] { m_view->forward(); });
@@ -151,12 +162,13 @@ BrowserTab::BrowserTab(const QUrl &url, QWidget *parent)
 QString BrowserTab::title() const
 {
 	const QString t = m_view ? m_view->title() : QString();
-	return t.isEmpty() || m_onStartPage ? tr("New Tab") : t;
+	return t.isEmpty() || m_onStartPage || isStartPage(QUrl(t)) ? tr("New Tab") : t;
 }
 
-QWebEnginePage *BrowserTab::page() const
+bool BrowserTab::isStartPage(const QUrl &url) const
 {
-	return m_view->page();
+	return url.isEmpty() || url.scheme() == QLatin1String("data") || url.scheme() == QLatin1String("ryte")
+		|| url.toString() == QLatin1String("about:blank");
 }
 
 void BrowserTab::load(const QUrl &url)
@@ -184,8 +196,7 @@ void BrowserTab::showStartPage()
 	}
 	m_onStartPage = true;
 	m_address->clear();
-	// A "ryte:" base URL lets the start page load the bundled font.
-	m_view->setHtml(RyteWeb::startPageHtml(), QUrl(QStringLiteral("ryte://start/")));
+	m_view->setHtml(RyteWeb::startPageHtml(m_view->fontUrl()));
 	emit titleChanged();
 }
 
@@ -206,34 +217,33 @@ void BrowserTab::navigateFromAddressBar()
 
 void BrowserTab::toggleDevTools(bool on)
 {
-	if (on) {
-		if (!m_devTools) {
-			m_devTools = new QWebEngineView(m_split);
+	if (m_view->canDockDevTools()) {
+		if (on && !m_devTools) {
+			m_devTools = m_view->createDockedDevTools(m_split);
 			m_split->addWidget(m_devTools);
 			m_split->setSizes({ 640, 420 });
 		}
-		m_view->page()->setDevToolsPage(m_devTools->page());
-		m_devTools->show();
-	} else if (m_devTools) {
-		m_view->page()->setDevToolsPage(nullptr);
-		m_devTools->hide();
+		if (m_devTools) {
+			m_devTools->setVisible(on);
+		}
+		if (m_devButton->isChecked() != on) {
+			m_devButton->setChecked(on);
+		}
 	}
-	if (m_devButton->isChecked() != on) {
-		m_devButton->setChecked(on);
-	}
+	m_view->setDevToolsVisible(on);
 }
 
 void BrowserTab::updateButtons()
 {
-	m_back->setEnabled(m_view->history()->canGoBack());
-	m_forward->setEnabled(m_view->history()->canGoForward());
+	m_back->setEnabled(m_view->canGoBack());
+	m_forward->setEnabled(m_view->canGoForward());
 	m_reload->setIcon(RYTE_THEME.icon(m_loading ? QStringLiteral("close") : QStringLiteral("refresh")));
 	m_reload->setToolTip(m_loading ? tr("Stop") : tr("Reload (Ctrl+R)"));
 }
 
 void BrowserTab::findInPage(bool backwards)
 {
-	m_view->findText(m_find->text(), backwards ? QWebEnginePage::FindBackward : QWebEnginePage::FindFlags());
+	m_view->findText(m_find->text(), backwards);
 }
 
 void BrowserTab::showFind()
@@ -248,7 +258,7 @@ bool BrowserTab::eventFilter(QObject *watched, QEvent *event)
 	if (watched == m_find && event->type() == QEvent::KeyPress) {
 		auto *key = static_cast<QKeyEvent *>(event);
 		if (key->key() == Qt::Key_Escape) {
-			m_view->findText(QString());
+			m_view->findText(QString(), false);
 			m_find->hide();
 			m_view->setFocus();
 			return true;

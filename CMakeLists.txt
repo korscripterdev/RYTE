@@ -5,6 +5,10 @@ project(RYTE
 	DESCRIPTION "RYTE - a fast, native code editor"
 	LANGUAGES C CXX)
 
+if(APPLE)
+	enable_language(OBJCXX) # WKWebView backend of the web browser
+endif()
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -89,6 +93,10 @@ endif()
 file(GLOB_RECURSE RYTE_SOURCES CONFIGURE_DEPENDS
 	${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/*.h)
+if(APPLE)
+	file(GLOB_RECURSE RYTE_OBJC_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/*.mm)
+	list(APPEND RYTE_SOURCES ${RYTE_OBJC_SOURCES})
+endif()
 if(NOT TARGET Qt6::WebEngineWidgets)
 	list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/web/")
 	message(STATUS "Qt WebEngine not found: HTML preview and web browser disabled")
@@ -101,7 +109,7 @@ endif()
 set(RYTE_RESOURCES ${CMAKE_CURRENT_SOURCE_DIR}/resources/ryte.qrc)
 
 if(WIN32)
-	set(RYTE_PLATFORM_RESOURCES ${CMAKE_CURRENT_SOURCE_DIR}/resources/app/ryte.rc)
+	set(RYTE_PLATFORM_RESOURCES ${CMAKE_CURRENT_SOURCE_DIR}/resources/app/ryte.rc ${CMAKE_CURRENT_SOURCE_DIR}/resources/app/ryte.manifest)
 elseif(APPLE)
 	set(RYTE_ICNS ${CMAKE_CURRENT_SOURCE_DIR}/resources/app/ryte.icns)
 	set_source_files_properties(${RYTE_ICNS} PROPERTIES MACOSX_PACKAGE_LOCATION "Resources")
@@ -164,6 +172,30 @@ qt_add_resources(ryte "ryte_help"
 if(TARGET Qt6::WebEngineWidgets)
 	target_link_libraries(ryte PRIVATE Qt6::WebEngineWidgets)
 	target_compile_definitions(ryte PRIVATE RYTE_HAS_WEBENGINE=1)
+	if(WIN32)
+		# The browser tab uses Microsoft Edge WebView2 (a current Chromium; Google
+		# blocks Qt WebEngine's older one). Only headers and the static loader are
+		# needed from the SDK, so nothing extra ships next to RYTE.exe.
+		include(FetchContent)
+		FetchContent_Declare(webview2
+			URL https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.4258.31/microsoft.web.webview2.1.0.4258.31.nupkg
+			URL_HASH SHA256=56F7F4B8BF9AEE4B8EFEFBBDD4F67D5F74EBD1B100ED0806DA71BF76AF481AA9
+			DOWNLOAD_NAME webview2.zip
+			DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+		FetchContent_MakeAvailable(webview2)
+		if(CMAKE_CXX_COMPILER_ARCHITECTURE_ID MATCHES "ARM64")
+			set(RYTE_WEBVIEW2_ARCH arm64)
+		elseif(CMAKE_SIZEOF_VOID_P EQUAL 8)
+			set(RYTE_WEBVIEW2_ARCH x64)
+		else()
+			set(RYTE_WEBVIEW2_ARCH x86)
+		endif()
+		target_include_directories(ryte PRIVATE ${webview2_SOURCE_DIR}/build/native/include)
+		target_link_libraries(ryte PRIVATE ${webview2_SOURCE_DIR}/build/native/${RYTE_WEBVIEW2_ARCH}/WebView2LoaderStatic.lib shlwapi version)
+		target_compile_definitions(ryte PRIVATE RYTE_HAS_WEBVIEW2=1)
+	elseif(APPLE)
+		target_link_libraries(ryte PRIVATE "-framework WebKit" "-framework AppKit")
+	endif()
 endif()
 
 if(TARGET Qt6::MultimediaWidgets)

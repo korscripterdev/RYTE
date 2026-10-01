@@ -78,6 +78,8 @@ int main(int argc, char *argv[])
 	applyZoomBeforeStartup();
 #ifdef RYTE_HAS_WEBENGINE
 	RyteWeb::registerSchemes();
+	// The browser tab hosts a native web view; keep the widgets around it non-native.
+	QCoreApplication::setAttribute(Qt::AA_DontCreateNativeWidgetSiblings);
 	QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
 #endif
 	QApplication::setHighDpiScaleFactorRoundingPolicy(Qt::HighDpiScaleFactorRoundingPolicy::PassThrough);
@@ -125,7 +127,9 @@ int main(int argc, char *argv[])
 
 	QStringList paths;
 	for (const QString &p : parser.positionalArguments()) {
-		paths << QFileInfo(p).absoluteFilePath();
+		// Web addresses open in the built-in browser; everything else is a path.
+		const bool web = p.startsWith(QLatin1String("http://"), Qt::CaseInsensitive) || p.startsWith(QLatin1String("https://"), Qt::CaseInsensitive);
+		paths << (web ? p : QFileInfo(p).absoluteFilePath());
 	}
 	// A second launch (e.g. a file double-clicked in File Explorer) goes to the running window.
 	const bool single = Settings::boolValue("window.singleInstance") && !parser.isSet(newWindow);

@@ -213,6 +213,7 @@ Com um arquivo HTML aberto, Ctrl+Shift+V (ou *Abrir visualização* no menu de c
 O globo na barra de atividades (ou *Navegador web* na Paleta de Comandos) abre uma guia de navegador no estilo do RYTE. Digite palavras para pesquisar no Google ou um endereço para abri-lo.
 
 - Voltar/Avançar (Alt+Left/Right), Recarregar (Ctrl+R), Início, barra de endereço (Ctrl+L), localizar na página (Ctrl+F), DevTools (F12).
+- A página usa o mecanismo web do sistema (Microsoft Edge WebView2 no Windows, WebKit do Safari no macOS), então sites como o Google funcionam como em um navegador comum. No Windows, o DevTools abre em uma janela própria.
 - Selecione texto no editor e clique com o botão direito › **Pesquisar na web**, ou use *Pesquisar na web…* (Ctrl+K Ctrl+W).
 - As páginas usam a fonte, as barras de rolagem e o modo escuro do RYTE. Mecanismo de busca, página inicial, zoom, JavaScript e estilo ficam em Configurações › Navegador web.
 

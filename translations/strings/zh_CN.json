@@ -1345,6 +1345,7 @@
 	"This build of RYTE has no HTML preview": "此 RYTE 版本没有 HTML 预览",
 	"This build of RYTE was compiled without WOFF2 support": "此 RYTE 版本编译时未包含 WOFF2 支持",
 	"This file is %1 MB, larger than the limit set in Settings (Files > Largest File to Open).": "此文件大小为 %1 MB，超过设置中的限制(文件 > 可打开的最大文件)。",
+	"This file is both an image and code. How do you want to open it?": "此文件既是图像也是代码。要如何打开？",
 	"This file is not displayed in the text editor because it is either binary or uses an unsupported text encoding.": "此文件是二进制文件或使用了不受支持的文本编码，因此未在文本编辑器中显示。",
 	"This setting takes effect after restarting RYTE. Restart now?": "此设置在重启 RYTE 后生效。现在重启？",
 	"Thread %1": "线程 %1",

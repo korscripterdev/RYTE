@@ -213,6 +213,7 @@ Bei geöffneter HTML-Datei zeigt Ctrl+Shift+V (oder *Vorschau öffnen* im Kontex
 Der Globus in der Aktivitätsleiste (oder *Webbrowser* in der Befehlspalette) öffnet einen Browser-Tab im RYTE-Stil. Gib Wörter ein, um mit Google zu suchen, oder eine Adresse, um sie zu öffnen.
 
 - Zurück/Vorwärts (Alt+Left/Right), Neu laden (Ctrl+R), Startseite, Adressleiste (Ctrl+L), auf Seite suchen (Ctrl+F), DevTools (F12).
+- Die Seite läuft auf der Web-Engine des Systems (Microsoft Edge WebView2 unter Windows, Safaris WebKit unter macOS), daher funktionieren Seiten wie Google wie in einem normalen Browser. Unter Windows öffnen sich die DevTools in einem eigenen Fenster.
 - Markiere Text im Editor und wähle per Rechtsklick › **Im Web suchen**, oder nutze *Im Web suchen…* (Ctrl+K Ctrl+W).
 - Seiten verwenden RYTEs Schrift, Bildlaufleisten und Dunkelmodus. Suchmaschine, Startseite, Zoom, JavaScript und Stil findest du unter Einstellungen › Webbrowser.
 

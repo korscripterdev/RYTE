@@ -24,10 +24,15 @@ QWebEngineProfile *previewProfile();  // for HTML previews: off the record, page
 void applyBrowserSettings(QWebEngineSettings *settings);
 QUrl urlFromInput(const QString &input); // URL as typed, or a search
 QUrl searchUrl(const QString &terms);
-QString startPageHtml();
+// RYTE's start page; fontUrl is where the page can load the interface font.
+QString startPageHtml(const QString &fontUrl);
+// Selection color, scrollbars and interface font for web pages.
+QString pageStyleCss(const QString &fontUrl);
 
-// Pages that want a new window (target=_blank, window.open) get a new RYTE tab.
-void setNewTabHandler(std::function<QWebEnginePage *()> handler);
+// Pages that want a new window (target=_blank, window.open) get a new RYTE
+// tab when browser.openLinksInRyte is on, otherwise the system browser.
+void setNewTabHandler(std::function<void(const QUrl &)> handler);
+void openNewWindow(const QUrl &url);
 
 class WebPage : public QWebEnginePage
 {

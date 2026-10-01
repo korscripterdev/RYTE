@@ -4,19 +4,15 @@
 
 #include <QUrl>
 
+class NativeWebView;
 class QLineEdit;
 class QProgressBar;
 class QSplitter;
 class QToolButton;
-class QWebEngineView;
-class QWebEnginePage;
-
-namespace RyteWeb {
-class WebPage;
-}
 
 // A web browser tab styled like the rest of RYTE: address/search bar (Google by
-// default), back/forward/reload/home, find in page, zoom and Chromium DevTools.
+// default), back/forward/reload/home, find in page, zoom and developer tools.
+// The page itself is the system's web view (see NativeWebView).
 class BrowserTab : public EditorTab
 {
 	Q_OBJECT
@@ -28,7 +24,6 @@ public:
 	QString iconName() const override { return QStringLiteral("globe"); }
 	void reload() override;
 
-	QWebEnginePage *page() const;
 	void load(const QUrl &url);
 	void showStartPage();
 	void focusAddressBar();
@@ -42,9 +37,10 @@ private:
 	void toggleDevTools(bool on);
 	void updateButtons();
 	void findInPage(bool backwards);
+	bool isStartPage(const QUrl &url) const;
 
-	QWebEngineView *m_view;
-	QWebEngineView *m_devTools = nullptr;
+	NativeWebView *m_view;
+	QWidget *m_devTools = nullptr;
 	QSplitter *m_split;
 	QLineEdit *m_address;
 	QLineEdit *m_find;

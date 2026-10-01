@@ -1345,6 +1345,7 @@
 	"This build of RYTE has no HTML preview": "이 RYTE 빌드에는 HTML 미리 보기가 없습니다",
 	"This build of RYTE was compiled without WOFF2 support": "이 RYTE 빌드는 WOFF2 지원 없이 컴파일되었습니다",
 	"This file is %1 MB, larger than the limit set in Settings (Files > Largest File to Open).": "이 파일은 %1MB로, 설정의 한도(파일 > 열 수 있는 최대 파일 크기)보다 큽니다.",
+	"This file is both an image and code. How do you want to open it?": "이 파일은 이미지이면서 코드입니다. 어떻게 열까요?",
 	"This file is not displayed in the text editor because it is either binary or uses an unsupported text encoding.": "이 파일은 바이너리이거나 지원하지 않는 텍스트 인코딩을 사용하므로 텍스트 에디터에 표시되지 않습니다.",
 	"This setting takes effect after restarting RYTE. Restart now?": "이 설정은 RYTE를 다시 시작한 뒤 적용됩니다. 지금 다시 시작할까요?",
 	"Thread %1": "스레드 %1",

@@ -213,6 +213,7 @@ HTML ファイルを開いた状態で Ctrl+Shift+V (またはエクスプロー
 アクティビティ バーの地球儀 (またはコマンド パレットの *Web ブラウザー*) で RYTE スタイルのブラウザー タブが開きます。語句を入力すると Google で検索し、アドレスを入力するとそのページを開きます。
 
 - 戻る/進む (Alt+Left/Right)、再読み込み (Ctrl+R)、ホーム、アドレス バー (Ctrl+L)、ページ内検索 (Ctrl+F)、DevTools (F12)。
+- ページはシステムの Web エンジン (Windows: Microsoft Edge WebView2、macOS: Safari の WebKit) で表示されるため、Google などのサイトが通常のブラウザーと同じように動作します。Windows では DevTools は別ウィンドウで開きます。
 - エディターでテキストを選択して右クリック › **Web で検索**、または *Web を検索…* (Ctrl+K Ctrl+W)。
 - ページには RYTE のフォント、スクロールバー、ダーク モードが適用されます。検索エンジン、ホーム ページ、ズーム、JavaScript、スタイルは 設定 › Web ブラウザー にあります。
 

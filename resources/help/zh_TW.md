@@ -213,6 +213,7 @@ RYTE 會為已知語言啟動語言伺服器，並在首次需要時自動下載
 按下活動列中的地球圖示（或命令選擇區中的 *網頁瀏覽器*）會開啟 RYTE 風格的瀏覽器分頁。輸入字詞即以 Google 搜尋，輸入網址即開啟該頁面。
 
 - 上一頁/下一頁 (Alt+Left/Right)、重新載入 (Ctrl+R)、首頁、網址列 (Ctrl+L)、在頁面中尋找 (Ctrl+F)、DevTools (F12)。
+- 頁面由系統網頁引擎顯示（Windows：Microsoft Edge WebView2，macOS：Safari 的 WebKit），因此 Google 等網站能像在一般瀏覽器中一樣使用。在 Windows 上，DevTools 會在獨立視窗中開啟。
 - 在編輯器中選取文字後右鍵 › **在網路上搜尋**，或使用 *搜尋網路…* (Ctrl+K Ctrl+W)。
 - 頁面會套用 RYTE 的字型、捲軸與深色模式。搜尋引擎、首頁、縮放、JavaScript 與樣式位於 設定 › 網頁瀏覽器。
 

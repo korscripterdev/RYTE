@@ -37,6 +37,7 @@
 #include "ui/FileAssociationsDialog.h"
 #include "core/FileAssociations.h"
 #include "editor/BinaryNotice.h"
+#include "editor/OpenAsNotice.h"
 #ifdef RYTE_HAS_MULTIMEDIA
 #include "media/MediaViewer.h"
 #endif
@@ -263,11 +264,7 @@ void MainWindow::buildLayout()
 #ifdef RYTE_HAS_WEBENGINE
 	m_activityBar->addBottomItem(QStringLiteral("globe"), tr("Web Browser"), [this] { openBrowser(QUrl(), true); });
 	// Links that open a new window become RYTE browser tabs.
-	RyteWeb::setNewTabHandler([this] {
-		auto *tab = new BrowserTab(QUrl(QStringLiteral("about:blank")), m_activeGroup);
-		addTab(tab);
-		return tab->page();
-	});
+	RyteWeb::setNewTabHandler([this](const QUrl &url) { openBrowser(url); });
 #endif
 	m_activityBar->addBottomItem(QStringLiteral("palette"), tr("Theme Studio"), [this] { openThemeStudio(); });
 	m_activityBar->addBottomItem(QStringLiteral("settings"), tr("Settings"), [this] { openSettings(); });
@@ -1305,34 +1302,29 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 	const QString abs = fi.absoluteFilePath();
 	const QString suffix = fi.suffix().toLower();
 	bool svgAsImage = false;
+	bool svgAsk = false;
 	if (suffix == QLatin1String("svg") || suffix == QLatin1String("svgz")) {
-		// SVG is both an image and code: ask (or use the remembered choice).
-		QString mode = Settings::stringValue("files.svgOpenMode");
+		// SVG is both an image and code: use the remembered choice, how it was
+		// open last session, or ask inside the tab.
+		QString mode = m_sessionSvgModes.value(abs, Settings::stringValue("files.svgOpenMode"));
 		if (suffix == QLatin1String("svgz")) {
 			mode = QStringLiteral("image"); // compressed, not readable as text
 		}
-		if (mode == QLatin1String("ask")) {
-			QMessageBox box(this);
-			box.setWindowTitle(fi.fileName());
-			box.setText(tr("How do you want to open %1?").arg(fi.fileName()));
-			QPushButton *image = box.addButton(tr("As an Image"), QMessageBox::AcceptRole);
-			QPushButton *code = box.addButton(tr("As Code"), QMessageBox::AcceptRole);
-			box.addButton(QMessageBox::Cancel);
-			box.setDefaultButton(image);
-			auto *remember = new QCheckBox(tr("Remember my choice"), &box);
-			box.setCheckBox(remember);
-			box.exec();
-			if (box.clickedButton() != image && box.clickedButton() != code) {
-				return nullptr;
-			}
-			mode = box.clickedButton() == image ? QStringLiteral("image") : QStringLiteral("code");
-			if (remember->isChecked()) {
-				Settings::setValue(QStringLiteral("files.svgOpenMode"), mode);
-			}
-		}
+		svgAsk = mode != QLatin1String("image") && mode != QLatin1String("code");
 		svgAsImage = mode == QLatin1String("image");
 	}
-	if (Languages::isFontFile(abs)) {
+	if (svgAsk) {
+		auto *notice = new OpenAsNotice(abs, m_activeGroup);
+		const auto choose = [this, notice](const QString &path, bool image) {
+			if (notice->rememberChoice()) {
+				Settings::setValue(QStringLiteral("files.svgOpenMode"), image ? QStringLiteral("image") : QStringLiteral("code"));
+			}
+			image ? replaceTab(notice, createImageViewer(path, groupOf(notice))) : openAsText(notice, path);
+		};
+		connect(notice, &OpenAsNotice::openAsImageRequested, this, [choose](const QString &path) { choose(path, true); });
+		connect(notice, &OpenAsNotice::openAsCodeRequested, this, [choose](const QString &path) { choose(path, false); });
+		tab = notice;
+	} else if (Languages::isFontFile(abs)) {
 		tab = new FontViewer(abs, m_activeGroup);
 	} else if (svgAsImage || Languages::isImageFile(abs)) {
 		tab = createImageViewer(abs, m_activeGroup);
@@ -2538,6 +2530,11 @@ void MainWindow::restoreSession()
 	if (!folder.isEmpty() && QDir(folder).exists()) {
 		openFolder(folder);
 	}
+	// Files that open more than one way (SVG) come back the way they were open.
+	const QVariantMap modes = s.value(QStringLiteral("session/openModes")).toMap();
+	for (auto it = modes.constBegin(); it != modes.constEnd(); ++it) {
+		m_sessionSvgModes.insert(it.key(), it.value().toString());
+	}
 	const QStringList files = s.value(QStringLiteral("session/files")).toStringList();
 	for (const QString &f : files) {
 		if (QFileInfo::exists(f)) {
@@ -2548,6 +2545,7 @@ void MainWindow::restoreSession()
 	if (!current.isEmpty()) {
 		openFile(current);
 	}
+	m_sessionSvgModes.clear();
 	ensureWelcome();
 }
 
@@ -2600,12 +2598,22 @@ void MainWindow::closeEvent(QCloseEvent *event)
 	QSettings s;
 	s.setValue(QStringLiteral("window/fullscreen"), isFullScreen());
 	QStringList files;
+	QVariantMap openModes;
 	for (EditorTab *tab : allTabs()) {
 		if (!tab->filePath().isEmpty() && !isPreviewTab(tab) && !files.contains(tab->filePath())) {
 			files << tab->filePath();
+			const QString suffix = QFileInfo(tab->filePath()).suffix().toLower();
+			if (suffix == QLatin1String("svg") || suffix == QLatin1String("svgz")) {
+				if (qobject_cast<ImageViewer *>(tab)) {
+					openModes.insert(QFileInfo(tab->filePath()).absoluteFilePath(), QStringLiteral("image"));
+				} else if (qobject_cast<CodeEditorTab *>(tab)) {
+					openModes.insert(QFileInfo(tab->filePath()).absoluteFilePath(), QStringLiteral("code"));
+				}
+			}
 		}
 	}
 	s.setValue(QStringLiteral("session/files"), files);
+	s.setValue(QStringLiteral("session/openModes"), openModes);
 	s.setValue(QStringLiteral("session/current"), currentTab() ? currentTab()->filePath() : QString());
 	s.setValue(QStringLiteral("window/geometry"), saveGeometry());
 	saveLayoutState();
@@ -2747,6 +2755,10 @@ void MainWindow::openPaths(const QStringList &paths)
 {
 	bool openedFolder = false;
 	for (const QString &p : paths) {
+		if (p.startsWith(QLatin1String("http://"), Qt::CaseInsensitive) || p.startsWith(QLatin1String("https://"), Qt::CaseInsensitive)) {
+			openBrowser(QUrl(p));
+			continue;
+		}
 		const QFileInfo fi(p);
 		if (fi.isDir() && !openedFolder) {
 			openFolder(fi.absoluteFilePath());

@@ -2616,22 +2616,6 @@ Decimal: %3</source>
             <translation>Ctrl+K, Ctrl+W</translation>
         </message>
         <message>
-            <source>How do you want to open %1?</source>
-            <translation>Как открыть %1?</translation>
-        </message>
-        <message>
-            <source>As an Image</source>
-            <translation>Как изображение</translation>
-        </message>
-        <message>
-            <source>As Code</source>
-            <translation>Как код</translation>
-        </message>
-        <message>
-            <source>Remember my choice</source>
-            <translation>Запомнить выбор</translation>
-        </message>
-        <message>
             <source>This build of RYTE has no HTML preview</source>
             <translation>В этой сборке RYTE нет предпросмотра HTML</translation>
         </message>
@@ -2712,6 +2696,25 @@ Decimal: %3</source>
         <message>
             <source>Full Screen</source>
             <translation>Полноэкранный режим</translation>
+        </message>
+    </context>
+    <context>
+        <name>OpenAsNotice</name>
+        <message>
+            <source>This file is both an image and code. How do you want to open it?</source>
+            <translation>Этот файл — одновременно изображение и код. Как его открыть?</translation>
+        </message>
+        <message>
+            <source>Open as Image</source>
+            <translation>Открыть как изображение</translation>
+        </message>
+        <message>
+            <source>Open as Code</source>
+            <translation>Открыть как код</translation>
+        </message>
+        <message>
+            <source>Remember my choice</source>
+            <translation>Запомнить выбор</translation>
         </message>
     </context>
     <context>

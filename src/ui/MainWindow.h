@@ -2,6 +2,7 @@
 
 #include "lsp/LspClient.h"
 
+#include <QHash>
 #include <QMainWindow>
 #include <QPointer>
 #include <QTimer>
@@ -155,6 +156,7 @@ private:
 	QFrame *m_editorCard = nullptr;
 	QSplitter *m_editorSplit = nullptr;
 	QList<QTabWidget *> m_groups;
+	QHash<QString, QString> m_sessionSvgModes; // path -> "image"/"code" while restoring the session
 	QTabWidget *m_activeGroup = nullptr;
 	QFrame *m_bottomCard = nullptr;
 	QTabWidget *m_bottomTabs = nullptr;

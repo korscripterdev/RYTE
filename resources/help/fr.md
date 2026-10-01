@@ -213,6 +213,7 @@ Avec un fichier HTML ouvert, Ctrl+Shift+V (ou *Ouvrir l'aperçu* dans le menu co
 Le globe de la barre d'activité (ou *Navigateur Web* dans la palette de commandes) ouvre un onglet de navigateur au style de RYTE. Tapez des mots pour chercher avec Google, ou une adresse pour l'ouvrir.
 
 - Précédent/Suivant (Alt+Left/Right), Actualiser (Ctrl+R), Accueil, barre d'adresse (Ctrl+L), rechercher dans la page (Ctrl+F), DevTools (F12).
+- La page utilise le moteur Web du système (Microsoft Edge WebView2 sous Windows, WebKit de Safari sous macOS) : des sites comme Google fonctionnent comme dans un navigateur normal. Sous Windows, les DevTools s'ouvrent dans leur propre fenêtre.
 - Sélectionnez du texte dans l'éditeur puis clic droit › **Rechercher sur le Web**, ou utilisez *Rechercher sur le Web…* (Ctrl+K Ctrl+W).
 - Les pages utilisent la police, les barres de défilement et le mode sombre de RYTE. Moteur de recherche, page d'accueil, zoom, JavaScript et style sont dans Paramètres › Navigateur Web.
 

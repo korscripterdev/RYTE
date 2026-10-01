@@ -213,6 +213,7 @@ HTML 파일을 연 상태에서 Ctrl+Shift+V(또는 탐색기 우클릭의 *미�
 액티비티 바의 지구본(또는 명령 팔레트의 *웹 브라우저*)을 누르면 RYTE 스타일의 브라우저 탭이 열립니다. 단어를 입력하면 Google로 검색하고, 주소를 입력하면 그 페이지를 엽니다.
 
 - 뒤로/앞으로(Alt+Left/Right), 새로고침(Ctrl+R), 홈, 주소창(Ctrl+L), 페이지에서 찾기(Ctrl+F), DevTools(F12).
+- 페이지는 시스템 웹 엔진으로 표시됩니다(Windows: Microsoft Edge WebView2, macOS: Safari의 WebKit). 그래서 Google 같은 사이트가 일반 브라우저처럼 동작합니다. Windows에서는 DevTools가 별도 창으로 열립니다.
 - 에디터에서 텍스트를 선택하고 우클릭 › **웹에서 검색**, 또는 *웹 검색…*(Ctrl+K Ctrl+W).
 - 페이지에 RYTE 글꼴, 스크롤바, 다크 모드가 적용됩니다. 검색 엔진, 홈 페이지, 확대/축소, JavaScript, 스타일은 설정 › 웹 브라우저에 있습니다.
 

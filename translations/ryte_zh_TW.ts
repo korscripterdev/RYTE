@@ -2594,22 +2594,6 @@ Decimal: %3</source>
             <translation>Ctrl+K, Ctrl+W</translation>
         </message>
         <message>
-            <source>How do you want to open %1?</source>
-            <translation>要如何開啟 %1？</translation>
-        </message>
-        <message>
-            <source>As an Image</source>
-            <translation>作為影像</translation>
-        </message>
-        <message>
-            <source>As Code</source>
-            <translation>作為程式碼</translation>
-        </message>
-        <message>
-            <source>Remember my choice</source>
-            <translation>記住我的選擇</translation>
-        </message>
-        <message>
             <source>This build of RYTE has no HTML preview</source>
             <translation>此 RYTE 版本沒有 HTML 預覽</translation>
         </message>
@@ -2690,6 +2674,25 @@ Decimal: %3</source>
         <message>
             <source>Full Screen</source>
             <translation>全螢幕</translation>
+        </message>
+    </context>
+    <context>
+        <name>OpenAsNotice</name>
+        <message>
+            <source>This file is both an image and code. How do you want to open it?</source>
+            <translation>此檔案既是影像也是程式碼。要如何開啟？</translation>
+        </message>
+        <message>
+            <source>Open as Image</source>
+            <translation>以影像開啟</translation>
+        </message>
+        <message>
+            <source>Open as Code</source>
+            <translation>以程式碼開啟</translation>
+        </message>
+        <message>
+            <source>Remember my choice</source>
+            <translation>記住我的選擇</translation>
         </message>
     </context>
     <context>

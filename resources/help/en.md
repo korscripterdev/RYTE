@@ -213,6 +213,7 @@ With an HTML file open, Ctrl+Shift+V (or *Open Preview* in the explorer's right-
 The globe in the activity bar (or *Web Browser* in the Command Palette) opens a browser tab in RYTE's style. Type words to search with Google, or an address to open it.
 
 - Back/Forward (Alt+Left/Right), Reload (Ctrl+R), Home, address bar (Ctrl+L), find in page (Ctrl+F), DevTools (F12).
+- The page runs on the system's web engine — Microsoft Edge WebView2 on Windows, Safari's WebKit on macOS — so sites such as Google work as in a normal browser. On Windows, DevTools open in their own window.
 - Select text in the editor and right-click › **Search on the Web**, or use *Search the Web…* (Ctrl+K Ctrl+W).
 - Pages use RYTE's font, scrollbars and dark mode. The search engine, home page, zoom, JavaScript and styling are in Settings › Web Browser.
 

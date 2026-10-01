@@ -1358,6 +1358,7 @@
 	"This build of RYTE has no HTML preview": "Dieser RYTE-Build hat keine HTML-Vorschau",
 	"This build of RYTE was compiled without WOFF2 support": "Dieser RYTE-Build wurde ohne WOFF2-Unterstützung kompiliert",
 	"This file is %1 MB, larger than the limit set in Settings (Files > Largest File to Open).": "Diese Datei ist %1 MB groß und damit größer als das Limit in den Einstellungen (Dateien > Größte zu öffnende Datei).",
+	"This file is both an image and code. How do you want to open it?": "Diese Datei ist Bild und Code zugleich. Wie möchtest du sie öffnen?",
 	"This file is not displayed in the text editor because it is either binary or uses an unsupported text encoding.": "Diese Datei wird im Texteditor nicht angezeigt, weil sie binär ist oder eine nicht unterstützte Textcodierung verwendet.",
 	"This setting takes effect after restarting RYTE. Restart now?": "Diese Einstellung wird nach einem Neustart von RYTE wirksam. Jetzt neu starten?",
 	"Thread %1": "Thread %1",

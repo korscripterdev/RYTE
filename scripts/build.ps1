@@ -1,9 +1,10 @@
 # Builds RYTE on Windows with CMake + Ninja + MSVC.
-# Usage:  .\scripts\build.ps1 [-Config Release|Debug] [-QtDir C:\Qt\6.8.3\msvc2022_64] [-Deploy]
+# Usage:  .\scripts\build.ps1 [-Config Release|Debug] [-QtDir C:\Qt\6.8.3\msvc2022_64] [-NoDeploy]
+# By default the Qt DLLs and plugins are deployed next to RYTE.exe so it runs by double-click.
 param(
 	[ValidateSet('Debug', 'Release')][string]$Config = 'Release',
 	[string]$QtDir = $env:QT_ROOT_DIR,
-	[switch]$Deploy
+	[switch]$NoDeploy
 )
 $ErrorActionPreference = 'Continue' # native tools write progress to stderr; rely on exit codes
 $root = Split-Path -Parent $PSScriptRoot
@@ -33,8 +34,11 @@ if ($LASTEXITCODE) { exit $LASTEXITCODE }
 cmake --build --preset $preset
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
-if ($Deploy) {
+if (-not $NoDeploy) {
+	# Copy every Qt DLL and plugin RYTE needs (Multimedia, FFmpeg, image formats…) next to RYTE.exe.
 	$out = Join-Path $root "build\$preset"
-	& "$QtDir\bin\windeployqt.exe" --no-translations --no-system-d3d-compiler --no-opengl-sw "$out\RYTE.exe"
+	$mode = if ($Config -eq 'Debug') { '--debug' } else { '--release' }
+	& "$QtDir\bin\windeployqt.exe" $mode --no-translations --no-system-d3d-compiler --no-opengl-sw "$out\RYTE.exe" | Out-Null
+	if ($LASTEXITCODE) { exit $LASTEXITCODE }
 }
 Write-Host "Built $root\build\$preset\RYTE.exe"

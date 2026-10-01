@@ -114,6 +114,10 @@ private:
 	void goToSymbol();
 	void themePicker();
 	void languagePicker();
+	void pythonInterpreterPicker();
+	void startPythonRepl(const QString &thenSend = QString());
+	void runSelectionInPythonRepl();
+	void createPythonEnvironment();
 	void goToLine();
 	void cloneRepository();
 	void runProject(int action);
@@ -175,6 +179,14 @@ private:
 	QToolButton *m_languageStatus = nullptr;
 	QLabel *m_lspStatus = nullptr;
 	QToolButton *m_themeStatus = nullptr;
+	QLabel *m_encodingStatus = nullptr;
+	QToolButton *m_pythonStatus = nullptr;
+	QString m_replCommand;
+	QString m_pendingVenv;
+	int m_lastErrorCount = 0;
+	void applyWorkbenchSettings(const QString &key);
+	void updateWindowTitle();
+	void applyGroupSettings(QTabWidget *group);
 	QMenu *m_recentMenu = nullptr;
 
 	QList<QAction *> m_commands;

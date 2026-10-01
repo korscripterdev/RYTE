@@ -20,15 +20,17 @@ Work is split into phases; each phase ships as a buildable app.
 - Outline (secondary side bar), breadcrumbs, go to symbol (Ctrl+Shift+O), references panel
 - Snippets, Markdown preview, transform/sort lines, next problem (F8)
 
-## Phase 3 — Debugging
+## ✅ Phase 3 — Debugging
 - Debug Adapter Protocol client
-- Adapters: lldb-dap / CodeLLDB (C/C++), debugpy (Python), netcoredbg (C#), java-debug (Java), kotlin-debug-adapter
-- Breakpoints (conditional, logpoints), step controls, call stack, variables, watch, debug console, inline values
-- `launch.json` compatible run configurations
+- Adapters: lldb-dap / GDB (C/C++), debugpy (Python), netcoredbg (C#), java-debug (Java), kotlin-debug-adapter
+- Conditional breakpoints, step controls, call stack, variables, watch, debug console, hover evaluation
+- Still open: logpoints, inline values, `launch.json` compatible run configurations
 
 ## Phase 4 — Workspace & settings
+- ✅ 337 schema-driven settings, `settings.json` (with per-language overrides) alongside a searchable settings UI
+- ✅ Python interpreter selection, environment activation, REPL
 - Real PTY terminal (ConPTY / forkpty) with multiple and split terminals
-- `settings.json` editor alongside the settings UI; keyboard shortcuts editor
+- Keyboard shortcuts editor
 - `tasks.json` tasks, problem matchers
 - Search & replace across files, include/exclude globs, search editor
 - User snippets, multi-root workspaces, file/folder compare (diff editor side by side)
@@ -43,5 +45,6 @@ Work is split into phases; each phase ships as a buildable app.
 - GitHub pull requests & issues (optional)
 
 ## Phase 7 — Polish
-- Korean / English UI translations, accessibility, auto-update, crash reporting
+- ✅ UI translations: English + 9 languages (ko, ja, zh_CN, zh_TW, es, fr, de, ru, pt_BR)
+- Accessibility, auto-update, crash reporting
 - Signed & notarized macOS builds, Windows installer

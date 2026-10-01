@@ -1,10 +1,12 @@
 #include "debug/DebugManager.h"
 
 #include "core/Env.h"
+#include "core/Settings.h"
 #include "debug/DapClient.h"
 #include "editor/Languages.h"
 #include "lsp/LanguageServers.h"
 #include "project/ProjectTools.h"
+#include "python/PythonEnv.h"
 
 #include <QDateTime>
 #include <QDir>
@@ -41,10 +43,7 @@ QString platformName()
 
 QString userPython()
 {
-	const QString found = Env::findFirstTool(Env::isWindows()
-			? QStringList { QStringLiteral("python"), QStringLiteral("py"), QStringLiteral("python3") }
-			: QStringList { QStringLiteral("python3"), QStringLiteral("python") });
-	return found;
+	return PythonEnv::interpreter();
 }
 
 } // namespace
@@ -390,7 +389,7 @@ static QStringList prepareCommands(const QJsonObject &cfg, const QString &file)
 		if (!tool.isEmpty() && Env::findTool(tool).isEmpty()) {
 			continue;
 		}
-		out << o.value(QStringLiteral("command")).toString();
+		out << ProjectTools::applySettingsVariables(o.value(QStringLiteral("command")).toString());
 		break; // first matching alternative
 	}
 	return out;
@@ -476,7 +475,22 @@ void DebugManager::startPython(const QJsonObject &cfg, const QString &file, cons
 			{ QStringLiteral("root"), QDir::toNativeSeparators(root) },
 			{ QStringLiteral("pythonPath"), QDir::toNativeSeparators(python) },
 		});
-		launchWith(QStringLiteral("debugpy"), venvPython, { QStringLiteral("-m"), QStringLiteral("debugpy.adapter") }, args, root);
+		QJsonObject launchArgs = args;
+		launchArgs.insert(QStringLiteral("justMyCode"), Settings::boolValue("debug.justMyCode"));
+		launchArgs.insert(QStringLiteral("stopOnEntry"), Settings::boolValue("debug.stopOnEntry"));
+		if (Settings::boolValue("python.terminal.activateEnvironment")) {
+			QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+			PythonEnv::activate(env, python);
+			QJsonObject envObject;
+			for (const char *key : { "PATH", "Path", "VIRTUAL_ENV", "CONDA_PREFIX" }) {
+				if (env.contains(QString::fromLatin1(key))) {
+					envObject.insert(QString::fromLatin1(key), env.value(QString::fromLatin1(key)));
+				}
+			}
+			launchArgs.insert(QStringLiteral("env"), envObject);
+		}
+		const QJsonObject args2 = launchArgs;
+		launchWith(QStringLiteral("debugpy"), venvPython, { QStringLiteral("-m"), QStringLiteral("debugpy.adapter") }, args2, root);
 	};
 	const auto install = [=] {
 		emit notify(tr("Installing debugpy…"), false);
@@ -875,7 +889,7 @@ void DebugManager::onStopped(const QJsonObject &body)
 		if (m_threadId == 0 && !m_threads.isEmpty()) {
 			m_threadId = m_threads.first().id;
 		}
-		m_client->request(QStringLiteral("stackTrace"), QJsonObject { { "threadId", m_threadId }, { "startFrame", 0 }, { "levels", 64 } },
+		m_client->request(QStringLiteral("stackTrace"), QJsonObject { { "threadId", m_threadId }, { "startFrame", 0 }, { "levels", qBound(1, Settings::intValue("debug.stackFrames"), 1000) } },
 			[this, reason](bool okStack, const QJsonObject &sb, const QString &) {
 				m_frames.clear();
 				if (okStack) {

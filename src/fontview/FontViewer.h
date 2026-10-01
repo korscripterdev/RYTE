@@ -42,6 +42,9 @@ private:
 	QList<uint> m_all;
 	QList<uint> m_visible;
 	int m_cell = 72;
+
+public:
+	void setCellSize(int size) { m_cell = size; m_font.setPixelSize(m_cell * 0.46); viewport()->update(); }
 	int m_selected = -1;
 	int m_hover = -1;
 };
@@ -63,6 +66,9 @@ private:
 	QByteArray m_sfnt;
 	QString m_text;
 	QList<int> m_sizes { 10, 12, 14, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128 };
+
+public:
+	void setSizes(const QList<int> &sizes) { m_sizes = sizes; updateGeometry(); update(); }
 };
 
 class GlyphDetail : public QWidget

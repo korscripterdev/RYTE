@@ -1,6 +1,8 @@
 #include "explorer/ExplorerPanel.h"
 
+#include "core/Settings.h"
 #include "editor/Languages.h"
+#include "explorer/AnimatedTree.h"
 #include "git/GitService.h"
 #include "theme/ThemeManager.h"
 
@@ -14,6 +16,8 @@
 #include <QInputDialog>
 #include <QLabel>
 #include <QMenu>
+#include <QMimeData>
+#include <QRegularExpression>
 #include <QMessageBox>
 #include <QProcess>
 #include <QPushButton>
@@ -25,7 +29,7 @@
 
 QVariant ExplorerModel::data(const QModelIndex &index, int role) const
 {
-	if (index.column() == 0 && role == Qt::ForegroundRole) {
+	if (index.column() == 0 && role == Qt::ForegroundRole && Settings::boolValue("explorer.decorations.colors")) {
 		const QChar status = GitService::instance().statusFor(filePath(index));
 		const Theme &t = RYTE_THEME.theme();
 		switch (status.unicode()) {
@@ -43,9 +47,16 @@ QVariant ExplorerModel::data(const QModelIndex &index, int role) const
 		}
 	}
 	if (index.column() == 0 && role == Qt::DecorationRole) {
+		if (!Settings::boolValue("explorer.fileIcons")) {
+			return QVariant();
+		}
 		const QString path = filePath(index);
+		const bool mono = Settings::stringValue("workbench.iconTheme") == QLatin1String("mono");
 		if (isDir(index)) {
-			return RYTE_THEME.icon(QStringLiteral("folder"), RYTE_THEME.theme().color("accent"));
+			return mono ? RYTE_THEME.icon(QStringLiteral("folder")) : RYTE_THEME.icon(QStringLiteral("folder"), RYTE_THEME.theme().color("accent"));
+		}
+		if (mono) {
+			return RYTE_THEME.icon(Languages::isFontFile(path) ? QStringLiteral("font") : Languages::isImageFile(path) ? QStringLiteral("image") : QStringLiteral("file"));
 		}
 		if (Languages::isFontFile(path)) {
 			return RYTE_THEME.icon(QStringLiteral("font"), RYTE_THEME.theme().color("syntaxConstant"));
@@ -63,6 +74,87 @@ QVariant ExplorerModel::data(const QModelIndex &index, int role) const
 		return filePath(index);
 	}
 	return QFileSystemModel::data(index, role);
+}
+
+ExplorerFilter::ExplorerFilter(ExplorerModel *source, QObject *parent)
+	: QSortFilterProxyModel(parent)
+	, m_source(source)
+{
+	setSourceModel(source);
+	setDynamicSortFilter(true);
+	setRecursiveFilteringEnabled(false);
+	reload();
+}
+
+void ExplorerFilter::reload()
+{
+	m_exclude.clear();
+	for (const QString &pattern : Settings::listValue("files.exclude")) {
+		if (!pattern.trimmed().isEmpty()) {
+			m_exclude << QRegularExpression(QRegularExpression::wildcardToRegularExpression(pattern.trimmed(), QRegularExpression::UnanchoredWildcardConversion),
+				QRegularExpression::CaseInsensitiveOption);
+		}
+	}
+	m_showHidden = Settings::boolValue("explorer.showHiddenFiles");
+	m_sort = Settings::stringValue("explorer.sortOrder");
+	invalidate();
+	sort(0, Qt::AscendingOrder);
+}
+
+bool ExplorerFilter::filterAcceptsRow(int sourceRow, const QModelIndex &sourceParent) const
+{
+	const QModelIndex index = m_source->index(sourceRow, 0, sourceParent);
+	const QString name = m_source->fileName(index);
+	if (!m_showHidden && name.startsWith(QLatin1Char('.'))) {
+		return false;
+	}
+	for (const QRegularExpression &re : m_exclude) {
+		const QRegularExpressionMatch m = re.match(name);
+		if (m.hasMatch() && m.capturedLength() == name.size()) {
+			return false;
+		}
+	}
+	return true;
+}
+
+bool ExplorerFilter::lessThan(const QModelIndex &left, const QModelIndex &right) const
+{
+	const bool leftDir = m_source->isDir(left);
+	const bool rightDir = m_source->isDir(right);
+	if (m_sort != QLatin1String("mixed") && leftDir != rightDir) {
+		return leftDir;
+	}
+	if (m_sort == QLatin1String("type") && !leftDir && !rightDir) {
+		const int bySuffix = QString::compare(QFileInfo(m_source->fileName(left)).suffix(), QFileInfo(m_source->fileName(right)).suffix(), Qt::CaseInsensitive);
+		if (bySuffix != 0) {
+			return bySuffix < 0;
+		}
+	}
+	if (m_sort == QLatin1String("modified")) {
+		const QDateTime a = m_source->lastModified(left);
+		const QDateTime b = m_source->lastModified(right);
+		if (a != b) {
+			return a > b; // newest first
+		}
+	}
+	return QString::compare(m_source->fileName(left), m_source->fileName(right), Qt::CaseInsensitive) < 0;
+}
+
+bool ExplorerFilter::dropMimeData(const QMimeData *data, Qt::DropAction action, int row, int column, const QModelIndex &parent)
+{
+	if (Settings::boolValue("explorer.confirmDragAndDrop") && data && data->hasUrls()) {
+		const QString target = m_source->filePath(mapToSource(parent));
+		QStringList names;
+		for (const QUrl &url : data->urls()) {
+			names << QFileInfo(url.toLocalFile()).fileName();
+		}
+		auto *window = QApplication::activeWindow();
+		if (QMessageBox::question(window, tr("Move Files"), tr("Move %1 into '%2'?").arg(names.join(QStringLiteral(", ")), QFileInfo(target).fileName()))
+			!= QMessageBox::Yes) {
+			return false;
+		}
+	}
+	return QSortFilterProxyModel::dropMimeData(data, action, row, column, parent);
 }
 
 ExplorerPanel::ExplorerPanel(QWidget *parent)
@@ -105,32 +197,44 @@ ExplorerPanel::ExplorerPanel(QWidget *parent)
 	m_model = new ExplorerModel(this);
 	m_model->setReadOnly(false);
 	m_model->setFilter(QDir::AllEntries | QDir::NoDotAndDotDot | QDir::Hidden);
-	m_tree = new QTreeView(m_stack);
-	m_tree->setModel(m_model);
+	m_filter = new ExplorerFilter(m_model, this);
+	m_tree = new AnimatedTree(m_stack);
+	m_tree->setModel(m_filter);
 	m_tree->setHeaderHidden(true);
 	for (int c = 1; c < 4; ++c) {
 		m_tree->hideColumn(c);
 	}
 	m_tree->setAnimated(true);
-	m_tree->setIndentation(14);
 	m_tree->setIconSize(QSize(16, 16));
 	m_tree->setUniformRowHeights(true);
 	m_tree->setEditTriggers(QAbstractItemView::EditKeyPressed);
-	m_tree->setDragDropMode(QAbstractItemView::DragDrop);
 	m_tree->setDefaultDropAction(Qt::MoveAction);
+	applySettings();
+	connect(Settings::notifier(), &Settings::Notifier::changed, this, [this](const QString &key) {
+		if (key.startsWith(QLatin1String("explorer.")) || key.startsWith(QLatin1String("workbench.tree.")) || key == QLatin1String("files.exclude")
+			|| key == QLatin1String("workbench.iconTheme")) {
+			applySettings();
+		}
+	});
 	m_tree->setContextMenuPolicy(Qt::CustomContextMenu);
 	m_stack->addWidget(m_tree);
 	layout->addWidget(m_stack, 1);
 
 	connect(openButton, &QPushButton::clicked, this, &ExplorerPanel::openFolderRequested);
-	connect(m_tree, &QTreeView::activated, this, [this](const QModelIndex &index) {
-		if (!m_model->isDir(index)) {
-			emit fileActivated(m_model->filePath(index));
+	connect(m_tree, &QTreeView::doubleClicked, this, [this](const QModelIndex &index) {
+		if (!isDir(index) && !Settings::boolValue("explorer.openOnSingleClick")) {
+			emit fileActivated(pathOf(index));
 		}
 	});
 	connect(m_tree, &QTreeView::clicked, this, [this](const QModelIndex &index) {
-		if (!m_model->isDir(index)) {
-			emit fileActivated(m_model->filePath(index));
+		if (!isDir(index) && Settings::boolValue("explorer.openOnSingleClick")) {
+			emit fileActivated(pathOf(index));
+		}
+	});
+	connect(m_tree, &QTreeView::activated, this, [this](const QModelIndex &index) {
+		// Keyboard activation (Enter); mouse clicks are handled above.
+		if (!isDir(index) && QApplication::mouseButtons() == Qt::NoButton && m_tree->hasFocus()) {
+			emit fileActivated(pathOf(index));
 		}
 	});
 	connect(m_tree, &QTreeView::customContextMenuRequested, this, &ExplorerPanel::showContextMenu);
@@ -153,14 +257,14 @@ void ExplorerPanel::setRoot(const QString &path)
 		return;
 	}
 	m_model->setRootPath(path);
-	m_tree->setRootIndex(m_model->index(path));
+	m_tree->setRootIndex(m_filter->mapFromSource(m_model->index(path)));
 	m_title->setText(QFileInfo(path).fileName().toUpper());
 	m_stack->setCurrentIndex(1);
 }
 
 void ExplorerPanel::revealFile(const QString &path)
 {
-	const QModelIndex index = m_model->index(path);
+	const QModelIndex index = m_filter->mapFromSource(m_model->index(path));
 	if (index.isValid()) {
 		m_tree->scrollTo(index);
 		m_tree->setCurrentIndex(index);
@@ -172,7 +276,31 @@ QString ExplorerPanel::directoryFor(const QModelIndex &index) const
 	if (!index.isValid()) {
 		return m_root;
 	}
-	return m_model->isDir(index) ? m_model->filePath(index) : QFileInfo(m_model->filePath(index)).absolutePath();
+	return isDir(index) ? pathOf(index) : QFileInfo(pathOf(index)).absolutePath();
+}
+
+QString ExplorerPanel::pathOf(const QModelIndex &index) const
+{
+	return m_model->filePath(m_filter->mapToSource(index));
+}
+
+bool ExplorerPanel::isDir(const QModelIndex &index) const
+{
+	return m_model->isDir(m_filter->mapToSource(index));
+}
+
+void ExplorerPanel::applySettings()
+{
+	m_tree->setIndentation(Settings::intValue("workbench.tree.indent"));
+	const bool drag = Settings::boolValue("explorer.dragAndDrop");
+	m_tree->setDragDropMode(drag ? QAbstractItemView::DragDrop : QAbstractItemView::NoDragDrop);
+	const int pad = Settings::intValue("workbench.tree.rowHeight");
+	m_tree->setStyleSheet(pad > 0 ? QStringLiteral("QTreeView::item { padding-top: %1px; padding-bottom: %1px; }").arg(pad / 2 + pad % 2) : QString());
+	m_filter->reload();
+	if (!m_root.isEmpty()) {
+		m_tree->setRootIndex(m_filter->mapFromSource(m_model->index(m_root)));
+	}
+	m_tree->viewport()->update();
 }
 
 void ExplorerPanel::createEntry(const QString &directory, bool folder)
@@ -202,7 +330,7 @@ void ExplorerPanel::createEntry(const QString &directory, bool folder)
 void ExplorerPanel::showContextMenu(const QPoint &pos)
 {
 	const QModelIndex index = m_tree->indexAt(pos);
-	const QString path = index.isValid() ? m_model->filePath(index) : m_root;
+	const QString path = index.isValid() ? pathOf(index) : m_root;
 	const QString dir = directoryFor(index);
 	QMenu menu(this);
 	menu.addAction(RYTE_THEME.icon(QStringLiteral("plus")), tr("New File…"), this, [this, dir] { createEntry(dir, false); });
@@ -211,7 +339,8 @@ void ExplorerPanel::showContextMenu(const QPoint &pos)
 	if (index.isValid()) {
 		menu.addAction(tr("Rename"), this, [this, index] { m_tree->edit(index); });
 		menu.addAction(RYTE_THEME.icon(QStringLiteral("trash")), tr("Move to Trash"), this, [this, path] {
-			if (QMessageBox::question(this, tr("Move to Trash"), tr("Move '%1' to the trash?").arg(QFileInfo(path).fileName())) == QMessageBox::Yes) {
+			if (!Settings::boolValue("files.confirmDelete")
+				|| QMessageBox::question(this, tr("Move to Trash"), tr("Move '%1' to the trash?").arg(QFileInfo(path).fileName())) == QMessageBox::Yes) {
 				QFile::moveToTrash(path);
 			}
 		});

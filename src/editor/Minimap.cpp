@@ -1,5 +1,6 @@
 #include "editor/Minimap.h"
 
+#include "core/Settings.h"
 #include "theme/ThemeManager.h"
 
 #include <QMouseEvent>
@@ -26,7 +27,20 @@ Minimap::Minimap(QPlainTextEdit *editor)
 	connect(editor->verticalScrollBar(), &QScrollBar::valueChanged, this, qOverload<>(&QWidget::update));
 	connect(editor->verticalScrollBar(), &QScrollBar::rangeChanged, this, qOverload<>(&QWidget::update));
 	connect(&RYTE_THEME, &ThemeManager::themeChanged, this, &Minimap::scheduleRender);
+	connect(Settings::notifier(), &Settings::Notifier::changed, this, [this](const QString &key) {
+		if (key.startsWith(QLatin1String("editor.minimap."))) {
+			scheduleRender();
+		}
+	});
 	scheduleRender();
+}
+
+void Minimap::resizeEvent(QResizeEvent *event)
+{
+	QWidget::resizeEvent(event);
+	if (m_image.width() != width()) {
+		scheduleRender();
+	}
 }
 
 void Minimap::scheduleRender()
@@ -39,7 +53,10 @@ void Minimap::render()
 	const Theme &t = RYTE_THEME.theme();
 	QTextDocument *doc = m_editor->document();
 	const int lines = qMin(doc->blockCount(), kMaxLines);
-	m_image = QImage(kWidth, qMax(1, lines * m_lineHeight), QImage::Format_ARGB32_Premultiplied);
+	m_lineHeight = qBound(1, Settings::intValue("editor.minimap.scale"), 4);
+	const double opacity = qBound(10, Settings::intValue("editor.minimap.opacity"), 100) / 100.0;
+	const int imageWidth = qMax(16, width());
+	m_image = QImage(imageWidth, qMax(1, lines * m_lineHeight), QImage::Format_ARGB32_Premultiplied);
 	m_image.fill(Qt::transparent);
 
 	const QColor base = t.color("editorText");
@@ -52,7 +69,7 @@ void Minimap::render()
 		const QList<QTextLayout::FormatRange> formats = block.layout() ? block.layout()->formats() : QList<QTextLayout::FormatRange>();
 		int col = 0;
 		const int y = line * m_lineHeight;
-		for (int i = 0; i < text.size() && col < kWidth - 4; ++i) {
+		for (int i = 0; i < text.size() && col < imageWidth - 4; ++i) {
 			const QChar c = text[i];
 			if (c == QLatin1Char('\t')) {
 				col += 4;
@@ -69,7 +86,7 @@ void Minimap::render()
 					break;
 				}
 			}
-			color.setAlphaF(color.alphaF() * 0.75);
+			color.setAlphaF(color.alphaF() * opacity);
 			const QRgb px = qPremultiply(color.rgba());
 			for (int dy = 0; dy < m_lineHeight - 0; ++dy) {
 				if (y + dy < m_image.height()) {
@@ -101,6 +118,9 @@ void Minimap::paintEvent(QPaintEvent *)
 	p.drawImage(0, -offset, m_image);
 
 	// Visible-region slider.
+	if (Settings::stringValue("editor.minimap.showSlider") == QLatin1String("mouseover") && !m_hover && !m_dragging) {
+		return;
+	}
 	const QScrollBar *bar = m_editor->verticalScrollBar();
 	const int visibleLines = qMax(1, bar->pageStep());
 	const int top = bar->value() * m_lineHeight - offset;

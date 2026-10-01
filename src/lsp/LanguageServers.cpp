@@ -13,6 +13,9 @@
 #include <QNetworkReply>
 #include <QProcess>
 #include <QSettings>
+
+#include "core/Settings.h"
+#include "python/PythonEnv.h"
 #include <QStandardPaths>
 #include <QSysInfo>
 
@@ -63,7 +66,10 @@ LanguageServers &LanguageServers::instance()
 	return servers;
 }
 
-LanguageServers::LanguageServers() = default;
+LanguageServers::LanguageServers()
+{
+	connectSettings();
+}
 
 QList<ServerSpec> LanguageServers::specs()
 {
@@ -90,12 +96,12 @@ QString LanguageServers::installRoot()
 
 bool LanguageServers::autoInstall() const
 {
-	return QSettings().value(QStringLiteral("lsp/autoInstall"), true).toBool();
+	return Settings::boolValue("languageServers.autoInstall");
 }
 
 void LanguageServers::setAutoInstall(bool enabled)
 {
-	QSettings().setValue(QStringLiteral("lsp/autoInstall"), enabled);
+	Settings::setValue(QStringLiteral("languageServers.autoInstall"), enabled);
 }
 
 void LanguageServers::setWorkspace(const QString &rootPath)
@@ -159,7 +165,7 @@ void LanguageServers::setStatus(const QString &serverId, const QString &status, 
 bool LanguageServers::resolve(const QString &serverId, QString *program, QStringList *arguments) const
 {
 	const QString dir = installRoot() + QLatin1Char('/') + serverId;
-	const QString custom = QSettings().value(QStringLiteral("lsp/%1/path").arg(serverId)).toString();
+	const QString custom = Settings::stringValue(QStringLiteral("languageServers.%1.path").arg(serverId).toUtf8().constData());
 
 	if (serverId == QLatin1String("clangd")) {
 		QString path = custom;
@@ -173,9 +179,17 @@ bool LanguageServers::resolve(const QString &serverId, QString *program, QString
 			return false;
 		}
 		*program = path;
-		*arguments = { QStringLiteral("--background-index"), QStringLiteral("--completion-style=detailed"),
-			QStringLiteral("--header-insertion-decorators=false"), QStringLiteral("--clang-tidy") };
-		const QString ccDir = findCompileCommandsDir(m_root);
+		*arguments = { QStringLiteral("--header-insertion-decorators=false"),
+			QStringLiteral("--completion-style=") + Settings::stringValue("clangd.completionStyle"),
+			QStringLiteral("--header-insertion=") + Settings::stringValue("clangd.headerInsertion") };
+		if (Settings::boolValue("clangd.backgroundIndex")) {
+			*arguments << QStringLiteral("--background-index");
+		}
+		if (Settings::boolValue("clangd.clangTidy")) {
+			*arguments << QStringLiteral("--clang-tidy");
+		}
+		const QString configuredDir = Settings::stringValue("clangd.compileCommandsDir");
+		const QString ccDir = configuredDir.isEmpty() ? findCompileCommandsDir(m_root) : QDir(m_root).absoluteFilePath(configuredDir);
 		if (!ccDir.isEmpty()) {
 			*arguments << QStringLiteral("--compile-commands-dir=") + ccDir;
 		}
@@ -219,7 +233,9 @@ bool LanguageServers::resolve(const QString &serverId, QString *program, QString
 	}
 
 	if (serverId == QLatin1String("java")) {
-		const QString java = Env::findTool(QStringLiteral("java"));
+		const QString javaHome = Settings::stringValue("java.home");
+		const QString homeJava = javaHome + (Env::isWindows() ? QStringLiteral("/bin/java.exe") : QStringLiteral("/bin/java"));
+		const QString java = !javaHome.isEmpty() && QFileInfo::exists(homeJava) ? homeJava : Env::findTool(QStringLiteral("java"));
 		if (java.isEmpty()) {
 			return false;
 		}
@@ -240,7 +256,7 @@ bool LanguageServers::resolve(const QString &serverId, QString *program, QString
 			QStringLiteral("-Dosgi.bundles.defaultStartLevel=4"),
 			QStringLiteral("-Declipse.product=org.eclipse.jdt.ls.core.product"),
 			QStringLiteral("-Dlog.level=ALL"),
-			QStringLiteral("-Xmx1G"),
+			QStringLiteral("-Xmx%1m").arg(qMax(256, Settings::intValue("java.memory"))),
 			QStringLiteral("--add-modules=ALL-SYSTEM"),
 			QStringLiteral("--add-opens"), QStringLiteral("java.base/java.util=ALL-UNNAMED"),
 			QStringLiteral("--add-opens"), QStringLiteral("java.base/java.lang=ALL-UNNAMED"),
@@ -277,10 +293,37 @@ bool LanguageServers::resolve(const QString &serverId, QString *program, QString
 	return false;
 }
 
+void LanguageServers::connectSettings()
+{
+	connect(Settings::notifier(), &Settings::Notifier::changed, this, [this](const QString &key) {
+		for (const QString &id : m_clients.keys()) {
+			const QString prefix = QStringLiteral("languageServers.%1.").arg(id);
+			const bool restartNeeded = key.startsWith(prefix) || (id == QLatin1String("clangd") && key.startsWith(QLatin1String("clangd.")))
+				|| (id == QLatin1String("java") && (key == QLatin1String("java.memory") || key == QLatin1String("java.home")));
+			if (restartNeeded) {
+				restart(id);
+			} else if ((id == QLatin1String("python") && (key.startsWith(QLatin1String("python.analysis.")) || key == QLatin1String("python.defaultInterpreterPath")))
+				|| (id == QLatin1String("java") && key.startsWith(QLatin1String("java.")))) {
+				if (auto client = m_clients.value(id)) {
+					client->notifyConfigurationChanged();
+				}
+			}
+		}
+	});
+	connect(PythonEnv::notifier(), &PythonEnv::Notifier::interpreterChanged, this, [this] {
+		if (auto client = m_clients.value(QStringLiteral("python"))) {
+			client->notifyConfigurationChanged();
+		}
+	});
+}
+
 LspClient *LanguageServers::clientFor(const QString &languageId)
 {
 	const QString serverId = serverForLanguage(languageId);
 	if (serverId.isEmpty() || m_root.isEmpty()) {
+		return nullptr;
+	}
+	if (!Settings::boolValue(QStringLiteral("languageServers.%1.enabled").arg(serverId).toUtf8().constData())) {
 		return nullptr;
 	}
 	if (auto client = m_clients.value(serverId)) {
@@ -309,7 +352,12 @@ void LanguageServers::startServer(const QString &serverId)
 		setStatus(serverId, QStringLiteral("not-installed"));
 		return;
 	}
+	args << Settings::listValue(QStringLiteral("languageServers.%1.args").arg(serverId).toUtf8().constData());
 	auto *client = new LspClient(serverId, program, args, m_root, this);
+	client->setConfigurationProvider([this, serverId](const QString &section) { return configurationFor(serverId, section); });
+	if (serverId == QLatin1String("java")) {
+		client->setInitializationOptions(QJsonObject { { "settings", configurationFor(serverId, QString()) } });
+	}
 	if (serverId == QLatin1String("java")) {
 		// Load the java-debug plug-in (downloaded on first debug) into JDT LS.
 		const QString debugDir = installRoot() + QStringLiteral("/java-debug");
@@ -318,7 +366,7 @@ void LanguageServers::startServer(const QString &serverId)
 			bundles.append(QDir::toNativeSeparators(debugDir + QLatin1Char('/') + jar));
 		}
 		if (!bundles.isEmpty()) {
-			client->setInitializationOptions(QJsonObject { { "bundles", bundles } });
+			client->setInitializationOptions(QJsonObject { { "bundles", bundles }, { "settings", configurationFor(serverId, QString()) } });
 		}
 	}
 	m_clients.insert(serverId, client);
@@ -544,4 +592,58 @@ void LanguageServers::install(const QString &serverId)
 	}
 
 	finish(false, tr("unknown server"));
+}
+
+QJsonValue LanguageServers::configurationFor(const QString &serverId, const QString &section) const
+{
+	if (serverId == QLatin1String("python")) {
+		QJsonArray extraPaths;
+		for (const QString &path : Settings::listValue("python.analysis.extraPaths")) {
+			extraPaths.append(path);
+		}
+		const QJsonObject analysis {
+			{ "typeCheckingMode", Settings::stringValue("python.analysis.typeCheckingMode") },
+			{ "diagnosticMode", Settings::stringValue("python.analysis.diagnosticMode") },
+			{ "autoImportCompletions", Settings::boolValue("python.analysis.autoImportCompletions") },
+			{ "extraPaths", extraPaths },
+			{ "autoSearchPaths", true },
+			{ "inlayHints", QJsonObject {
+				{ "variableTypes", Settings::boolValue("python.analysis.inlayHints") },
+				{ "functionReturnTypes", Settings::boolValue("python.analysis.inlayHints") },
+			} },
+		};
+		const QString interpreter = PythonEnv::interpreter(m_root);
+		const QJsonObject python {
+			{ "pythonPath", QDir::toNativeSeparators(interpreter) },
+			{ "defaultInterpreterPath", QDir::toNativeSeparators(interpreter) },
+			{ "analysis", analysis },
+		};
+		if (section == QLatin1String("python")) {
+			return python;
+		}
+		if (section == QLatin1String("python.analysis") || section == QLatin1String("basedpyright.analysis")) {
+			return analysis;
+		}
+		if (section == QLatin1String("basedpyright")) {
+			return QJsonObject { { "analysis", analysis } };
+		}
+		if (section.isEmpty()) {
+			return QJsonObject { { "python", python }, { "basedpyright", QJsonObject { { "analysis", analysis } } } };
+		}
+		return QJsonValue();
+	}
+	if (serverId == QLatin1String("java")) {
+		const QJsonObject java {
+			{ "format", QJsonObject { { "enabled", Settings::boolValue("java.format.enabled") } } },
+			{ "import", QJsonObject {
+				{ "gradle", QJsonObject { { "enabled", Settings::boolValue("java.import.gradle.enabled") } } },
+				{ "maven", QJsonObject { { "enabled", Settings::boolValue("java.import.maven.enabled") } } },
+			} },
+		};
+		if (section == QLatin1String("java")) {
+			return java;
+		}
+		return section.isEmpty() ? QJsonValue(QJsonObject { { "java", java } }) : QJsonValue();
+	}
+	return QJsonValue();
 }

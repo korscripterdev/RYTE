@@ -1,5 +1,7 @@
 #include "git/GitService.h"
 
+#include "core/Settings.h"
+
 #include "core/Env.h"
 
 #include <QDir>
@@ -18,13 +20,54 @@ GitService::GitService()
 	m_refreshTimer.setSingleShot(true);
 	m_refreshTimer.setInterval(350);
 	connect(&m_refreshTimer, &QTimer::timeout, this, &GitService::refresh);
-	connect(&m_watcher, &QFileSystemWatcher::fileChanged, this, &GitService::scheduleRefresh);
-	connect(&m_watcher, &QFileSystemWatcher::directoryChanged, this, &GitService::scheduleRefresh);
+	connect(&m_watcher, &QFileSystemWatcher::fileChanged, this, [this] {
+		if (Settings::boolValue("git.autoRefresh")) {
+			scheduleRefresh();
+		}
+	});
+	connect(&m_watcher, &QFileSystemWatcher::directoryChanged, this, [this] {
+		if (Settings::boolValue("git.autoRefresh")) {
+			scheduleRefresh();
+		}
+	});
+	connect(&m_fetchTimer, &QTimer::timeout, this, [this] {
+		if (m_isRepo && !m_upstream.isEmpty()) {
+			run({ QStringLiteral("fetch"), QStringLiteral("--prune") }, [this](bool, const QString &) { refresh(); }, true);
+		}
+	});
+	connect(Settings::notifier(), &Settings::Notifier::changed, this, [this](const QString &key) {
+		if (key.startsWith(QLatin1String("git."))) {
+			applySettings();
+		}
+	});
+	applySettings();
+}
+
+void GitService::applySettings()
+{
+	if (Settings::boolValue("git.autofetch")) {
+		m_fetchTimer.start(qMax(30, Settings::intValue("git.autofetchPeriod")) * 1000);
+	} else {
+		m_fetchTimer.stop();
+	}
+	refresh();
+}
+
+QString GitService::gitExecutable() const
+{
+	if (!Settings::boolValue("git.enabled")) {
+		return QString();
+	}
+	const QString configured = Settings::stringValue("git.path");
+	if (!configured.isEmpty() && QFileInfo::exists(configured)) {
+		return configured;
+	}
+	return Env::findTool(QStringLiteral("git"));
 }
 
 bool GitService::gitAvailable() const
 {
-	return !Env::findTool(QStringLiteral("git")).isEmpty();
+	return !gitExecutable().isEmpty();
 }
 
 void GitService::setRoot(const QString &path)
@@ -76,7 +119,7 @@ QChar GitService::statusFor(const QString &absolutePath) const
 
 void GitService::run(const QStringList &args, Callback callback, bool quiet)
 {
-	const QString git = Env::findTool(QStringLiteral("git"));
+	const QString git = gitExecutable();
 	if (git.isEmpty() || m_root.isEmpty()) {
 		if (callback) {
 			callback(false, tr("git was not found on PATH"));
@@ -122,7 +165,8 @@ void GitService::refresh()
 		return;
 	}
 	// --no-optional-locks keeps status from rewriting .git/index, which would re-trigger the watcher.
-	run({ QStringLiteral("--no-optional-locks"), QStringLiteral("status"), QStringLiteral("--porcelain=v1"), QStringLiteral("-b"), QStringLiteral("-z"), QStringLiteral("--untracked-files=all") },
+	run({ QStringLiteral("--no-optional-locks"), QStringLiteral("status"), QStringLiteral("--porcelain=v1"), QStringLiteral("-b"), QStringLiteral("-z"),
+			Settings::stringValue("git.untrackedChanges") == QLatin1String("hidden") ? QStringLiteral("--untracked-files=no") : QStringLiteral("--untracked-files=all") },
 		[this](bool ok, const QString &out) {
 			const bool wasRepo = m_isRepo;
 			m_isRepo = ok;
@@ -241,6 +285,12 @@ void GitService::commit(const QString &message, bool amend)
 	run(args, [this](bool ok, const QString &out) {
 		emit operationFinished(tr("Commit"), ok, out.trimmed().section(QLatin1Char('\n'), 0, 0));
 		refresh();
+		const QString after = Settings::stringValue("git.postCommitCommand");
+		if (ok && after == QLatin1String("push")) {
+			push();
+		} else if (ok && after == QLatin1String("sync")) {
+			pullThenPush();
+		}
 	});
 }
 
@@ -258,9 +308,21 @@ void GitService::push()
 
 void GitService::pull()
 {
-	run({ QStringLiteral("pull"), QStringLiteral("--ff-only") }, [this](bool ok, const QString &out) {
+	run({ QStringLiteral("pull"), Settings::boolValue("git.pullRebase") ? QStringLiteral("--rebase") : QStringLiteral("--ff-only") }, [this](bool ok, const QString &out) {
 		emit operationFinished(tr("Pull"), ok, out.trimmed().section(QLatin1Char('\n'), -1));
 		refresh();
+	});
+}
+
+void GitService::pullThenPush()
+{
+	run({ QStringLiteral("pull"), Settings::boolValue("git.pullRebase") ? QStringLiteral("--rebase") : QStringLiteral("--ff-only") }, [this](bool ok, const QString &out) {
+		if (!ok) {
+			emit operationFinished(tr("Pull"), false, out.trimmed().section(QLatin1Char('\n'), -1));
+			refresh();
+			return;
+		}
+		push();
 	});
 }
 

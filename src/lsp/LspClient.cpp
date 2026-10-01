@@ -225,9 +225,9 @@ void LspClient::handleMessage(const QJsonObject &message)
 		QJsonValue result;
 		if (method == QLatin1String("workspace/configuration")) {
 			QJsonArray items;
-			const int count = message.value("params").toObject().value("items").toArray().size();
-			for (int i = 0; i < count; ++i) {
-				items.append(QJsonValue());
+			for (const QJsonValue &item : message.value("params").toObject().value("items").toArray()) {
+				const QString section = item.toObject().value("section").toString();
+				items.append(m_configProvider ? m_configProvider(section) : QJsonValue());
 			}
 			result = items;
 		} else if (method == QLatin1String("workspace/applyEdit")) {
@@ -587,4 +587,13 @@ void LspClient::executeCommandWithResult(const QString &command, const QJsonArra
 {
 	sendRequest(QStringLiteral("workspace/executeCommand"), QJsonObject { { "command", command }, { "arguments", arguments } },
 		[callback](const QJsonValue &result) { callback(result); });
+}
+
+void LspClient::notifyConfigurationChanged()
+{
+	if (m_initialized) {
+		// Servers that pull settings re-request them; others read "settings" directly.
+		const QJsonValue settings = m_configProvider ? m_configProvider(QString()) : QJsonValue(QJsonObject());
+		sendNotification(QStringLiteral("workspace/didChangeConfiguration"), QJsonObject { { "settings", settings.isNull() ? QJsonValue(QJsonObject()) : settings } });
+	}
 }

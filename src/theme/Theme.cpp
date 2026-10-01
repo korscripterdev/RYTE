@@ -93,6 +93,11 @@ const QList<ThemeColorKey> &Theme::colorKeys()
 	return keys;
 }
 
+QColor Theme::parseColor(const QString &text)
+{
+	return colorFromString(text);
+}
+
 QStringList Theme::easingNames()
 {
 	return { "Linear", "OutCubic", "OutQuart", "OutQuint", "OutExpo", "OutBack", "InOutCubic", "InOutSine", "OutElastic" };

@@ -1,6 +1,8 @@
 #include "project/ProjectTools.h"
 
 #include "core/Env.h"
+#include "core/Settings.h"
+#include "python/PythonEnv.h"
 #include "editor/Languages.h"
 
 #include <QCoreApplication>
@@ -8,6 +10,7 @@
 #include <QDir>
 #include <QDirIterator>
 #include <QFileInfo>
+#include <QRegularExpression>
 
 namespace ProjectTools {
 
@@ -25,10 +28,9 @@ bool hasGlob(const QString &root, const QStringList &globs)
 
 QString python()
 {
-	const QString found = Env::findFirstTool(Env::isWindows()
-			? QStringList { QStringLiteral("python"), QStringLiteral("py"), QStringLiteral("python3") }
-			: QStringList { QStringLiteral("python3"), QStringLiteral("python") });
-	return found.isEmpty() ? QStringLiteral("python") : QFileInfo(found).completeBaseName();
+	// The interpreter selected with "Python: Select Interpreter" (or the best guess).
+	const QString found = PythonEnv::interpreter();
+	return found.isEmpty() ? QStringLiteral("python") : quote(QDir::toNativeSeparators(found));
 }
 
 bool isGradle(const QString &root)
@@ -96,6 +98,9 @@ QStringList detectSystems(const QString &root)
 
 QString gradleCommand(const QString &root)
 {
+	if (!Settings::boolValue("run.gradle.useWrapper")) {
+		return QStringLiteral("gradle");
+	}
 	if (Env::isWindows() && exists(root, QStringLiteral("gradlew.bat"))) {
 		return QStringLiteral("gradlew.bat");
 	}
@@ -114,25 +119,40 @@ QString commandFor(const QString &root, Action action, QString *cwd)
 		return {};
 	}
 	if (exists(root, QStringLiteral("CMakeLists.txt"))) {
-		const QString configure = QStringLiteral("cmake -S . -B build %1-DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON")
-			.arg(useNinja() ? QStringLiteral("-G Ninja ") : QString());
+		const QString generator = Settings::stringValue("run.cmake.generator");
+		const bool ninja = generator == QLatin1String("ninja") || (generator == QLatin1String("auto") && useNinja());
+		const QString type = Settings::stringValue("run.cmake.buildType");
+		QString dir = Settings::stringValue("run.cmake.buildDirectory").trimmed();
+		if (dir.isEmpty()) {
+			dir = QStringLiteral("build");
+		}
+		const QString qdir = quote(dir);
+		QString extra;
+		for (const QString &arg : Settings::listValue("run.cmake.configureArgs")) {
+			extra += QLatin1Char(' ') + arg;
+		}
+		const QString configure = QStringLiteral("cmake -S . -B %1 %2-DCMAKE_BUILD_TYPE=%3 -DCMAKE_EXPORT_COMPILE_COMMANDS=ON%4")
+			.arg(qdir, ninja ? QStringLiteral("-G Ninja ") : QString(), type, extra);
+		const QString build = QStringLiteral("cmake --build %1 --config %2").arg(qdir, type);
 		switch (action) {
 		case Action::Build:
 		case Action::Run:
-			return configure + QStringLiteral(" && cmake --build build --config Debug");
+			return configure + QStringLiteral(" && ") + build;
 		case Action::Test:
-			return configure + QStringLiteral(" && cmake --build build --config Debug && ctest --test-dir build -C Debug --output-on-failure");
+			return configure + QStringLiteral(" && ") + build + QStringLiteral(" && ctest --test-dir %1 -C %2 --output-on-failure").arg(qdir, type);
 		case Action::Clean:
-			return QStringLiteral("cmake --build build --target clean");
+			return QStringLiteral("cmake --build %1 --target clean").arg(qdir);
 		}
 	}
 	if (isGradle(root)) {
-		const QString gradle = gradleCommand(root);
+		QString gradle = gradleCommand(root);
+		const QStringList extra = Settings::listValue("run.gradle.extraArgs");
+		const QString args = extra.isEmpty() ? QString() : QLatin1Char(' ') + extra.join(QLatin1Char(' '));
 		switch (action) {
-		case Action::Build: return gradle + QStringLiteral(" build");
-		case Action::Run: return gradle + QStringLiteral(" run");
-		case Action::Test: return gradle + QStringLiteral(" test");
-		case Action::Clean: return gradle + QStringLiteral(" clean");
+		case Action::Build: return gradle + QStringLiteral(" build") + args;
+		case Action::Run: return gradle + QStringLiteral(" run") + args;
+		case Action::Test: return gradle + QStringLiteral(" test") + args;
+		case Action::Clean: return gradle + QStringLiteral(" clean") + args;
 		}
 	}
 	if (exists(root, QStringLiteral("pom.xml"))) {
@@ -145,9 +165,9 @@ QString commandFor(const QString &root, Action action, QString *cwd)
 	}
 	if (isDotNet(root)) {
 		switch (action) {
-		case Action::Build: return QStringLiteral("dotnet build");
-		case Action::Run: return QStringLiteral("dotnet run");
-		case Action::Test: return QStringLiteral("dotnet test");
+		case Action::Build: return QStringLiteral("dotnet build -c ") + Settings::stringValue("run.dotnet.configuration");
+		case Action::Run: return QStringLiteral("dotnet run -c ") + Settings::stringValue("run.dotnet.configuration");
+		case Action::Test: return QStringLiteral("dotnet test -c ") + Settings::stringValue("run.dotnet.configuration");
 		case Action::Clean: return QStringLiteral("dotnet clean");
 		}
 	}
@@ -195,7 +215,7 @@ QString runFileCommand(const QString &filePath, const QString &root, QString *cw
 		command.replace(QStringLiteral("${fileBase}"), fi.completeBaseName());
 		command.replace(QStringLiteral("${outDir}"), quote(outDir));
 		command.replace(QStringLiteral("${exe}"), quote(exe));
-		command.replace(QStringLiteral("${python}"), python());
+		command = applySettingsVariables(command);
 		command.replace(QStringLiteral("${jar}"), quote(outDir + QLatin1Char('/') + fi.completeBaseName() + QStringLiteral(".jar")));
 		return command;
 	}
@@ -203,9 +223,30 @@ QString runFileCommand(const QString &filePath, const QString &root, QString *cw
 }
 
 
+QString applySettingsVariables(QString command)
+{
+	if (command.contains(QLatin1String("${python}"))) {
+		QString py = python();
+		const QStringList launch = Settings::listValue("python.terminal.launchArgs");
+		if (!launch.isEmpty()) {
+			py += QLatin1Char(' ') + launch.join(QLatin1Char(' '));
+		}
+		command.replace(QStringLiteral("${python}"), py);
+	}
+	const QString std = Settings::stringValue("run.cpp.standard");
+	command.replace(QStringLiteral("${cppStd}"), std);
+	command.replace(QStringLiteral("${cppStdMsvc}"), std == QLatin1String("c++23") ? QStringLiteral("c++latest") : std);
+	command.replace(QStringLiteral("${cflags}"), Settings::listValue("run.cpp.extraFlags").join(QLatin1Char(' ')));
+	// Collapse the double spaces left by empty variables.
+	static const QRegularExpression spaces(QStringLiteral("  +"));
+	command.replace(spaces, QStringLiteral(" "));
+	return command;
+}
+
 QString findBuiltExecutable(const QString &root)
 {
-	const QString buildDir = root + QStringLiteral("/build");
+	QString dirName = Settings::stringValue("run.cmake.buildDirectory").trimmed();
+	const QString buildDir = QDir(root).filePath(dirName.isEmpty() ? QStringLiteral("build") : dirName);
 	QString best;
 	QDateTime newest;
 	QDirIterator it(buildDir, QDir::Files | QDir::Executable, QDirIterator::Subdirectories);

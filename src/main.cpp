@@ -1,11 +1,16 @@
 #include "core/Env.h"
 #include "core/I18n.h"
+#include "core/Settings.h"
 #include "theme/ThemeManager.h"
 #include "ui/MainWindow.h"
 
 #include <QApplication>
 #include <QCommandLineParser>
+#include <QFile>
 #include <QFileInfo>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QStandardPaths>
 #include <QMenu>
 #include <QProxyStyle>
 #include <QStyleFactory>
@@ -45,8 +50,24 @@ public:
 
 } // namespace
 
+// window.zoomLevel must be applied before QApplication exists, so read it straight from settings.json.
+static void applyZoomBeforeStartup()
+{
+	QCoreApplication::setOrganizationName(QStringLiteral("korscripterdev"));
+	QCoreApplication::setApplicationName(QStringLiteral("RYTE"));
+	QFile f(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QStringLiteral("/settings.json"));
+	if (!f.open(QIODevice::ReadOnly)) {
+		return;
+	}
+	const double zoom = QJsonDocument::fromJson(f.readAll()).object().value(QStringLiteral("window.zoomLevel")).toDouble(1.0);
+	if (zoom > 0.4 && zoom < 3.1 && qAbs(zoom - 1.0) > 0.001 && qEnvironmentVariableIsEmpty("QT_SCALE_FACTOR")) {
+		qputenv("QT_SCALE_FACTOR", QByteArray::number(zoom));
+	}
+}
+
 int main(int argc, char *argv[])
 {
+	applyZoomBeforeStartup();
 	QApplication::setHighDpiScaleFactorRoundingPolicy(Qt::HighDpiScaleFactorRoundingPolicy::PassThrough);
 	QApplication app(argc, argv);
 	QApplication::setApplicationName(QStringLiteral("RYTE"));
@@ -56,6 +77,7 @@ int main(int argc, char *argv[])
 	QApplication::setApplicationVersion(QStringLiteral(RYTE_VERSION));
 	QApplication::setWindowIcon(QIcon(QStringLiteral(":/icons/app-256.png")));
 	QApplication::setStyle(new RyteStyle);
+	Settings::load();
 	I18n::install(app);
 
 	Env::initialize();

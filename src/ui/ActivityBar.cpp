@@ -1,5 +1,6 @@
 #include "ui/ActivityBar.h"
 
+#include "core/Settings.h"
 #include "theme/ThemeManager.h"
 
 #include <QPainter>
@@ -89,7 +90,7 @@ void ActivityBar::setCurrent(int index, bool animate)
 		m_items[i]->setChecked(i == index && m_expanded);
 	}
 	const QRectF target = targetRect();
-	const int ms = animate ? RYTE_THEME.duration(260) : 0;
+	const int ms = animate && Settings::boolValue("animation.activityIndicator") ? RYTE_THEME.duration(260) : 0;
 	m_animation->stop();
 	if (ms <= 0 || m_indicator.isNull() || target.isNull()) {
 		m_indicator = target;

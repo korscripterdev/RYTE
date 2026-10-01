@@ -25,6 +25,9 @@ public:
 	void stop();
 	void clear();
 	void focusInput();
+	// Sends a line of input to the running program (e.g. code to a Python REPL).
+	bool sendInput(const QString &text);
+	QString currentCommand() const { return isBusy() ? m_currentCommand : QString(); }
 
 signals:
 	void commandFinished(const QString &command, int exitCode);
@@ -35,9 +38,12 @@ protected:
 private:
 	void submit();
 	void appendAnsi(const QString &text);
+	QString decodeOutput(const QByteArray &bytes);
 	void appendLine(const QString &text, const QColor &color);
 	void updatePrompt();
 	void applyTheme();
+	void applySettings();
+	QByteArray encodeInput(const QString &text) const;
 	QColor ansiColor(int code, bool bright) const;
 
 	QPlainTextEdit *m_output;
@@ -51,4 +57,5 @@ private:
 	int m_historyIndex = -1;
 	QTextCharFormat m_format;
 	QString m_pendingEscape;
+	QByteArray m_pendingBytes;
 };

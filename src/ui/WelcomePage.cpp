@@ -1,5 +1,6 @@
 #include "ui/WelcomePage.h"
 
+#include "core/Settings.h"
 #include "theme/ThemeManager.h"
 #include "ui/Animations.h"
 
@@ -153,7 +154,7 @@ WelcomePage::WelcomePage(QWidget *parent)
 	connect(palette, &QPushButton::clicked, this, &WelcomePage::openCommandPalette);
 
 	refreshRecent();
-	QTimer::singleShot(0, content, [content] { Anim::fadeIn(content, 420); });
+	QTimer::singleShot(0, content, [content] { Anim::fadeIn(content, Anim::ms("animation.welcome", 420)); });
 }
 
 void WelcomePage::refreshRecent()
@@ -169,7 +170,7 @@ void WelcomePage::refreshRecent()
 		m_recent->addWidget(none);
 		return;
 	}
-	for (const QString &path : recent.mid(0, 8)) {
+	for (const QString &path : recent.mid(0, Settings::intValue("workbench.welcome.showRecent"))) {
 		auto *b = linkButton(QStringLiteral("folder"), QFileInfo(path).fileName() + QStringLiteral("   ") + QDir::toNativeSeparators(path), this);
 		b->setToolTip(path);
 		connect(b, &QPushButton::clicked, this, [this, path] { emit openRecent(path); });

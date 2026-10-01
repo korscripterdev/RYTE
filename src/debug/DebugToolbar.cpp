@@ -1,5 +1,6 @@
 #include "debug/DebugToolbar.h"
 
+#include "core/Settings.h"
 #include "debug/DebugManager.h"
 #include "theme/ThemeManager.h"
 #include "ui/Animations.h"
@@ -82,12 +83,14 @@ void DebugToolbar::refresh()
 	m_stepOut->setEnabled(stopped);
 	m_continue->setEnabled(stopped || running);
 
-	if (d.isActive() && !isVisible()) {
+	if (d.isActive() && Settings::stringValue("debug.toolbarLocation") == QLatin1String("hidden")) {
+		hide();
+	} else if (d.isActive() && !isVisible()) {
 		adjustSize();
 		reposition();
-		Anim::popIn(this, -12, 220);
+		Anim::popIn(this, -12, Anim::ms("animation.debugToolbar", 220));
 	} else if (!d.isActive() && isVisible()) {
-		Anim::fadeOut(this, 160);
+		Anim::fadeOut(this, Anim::ms("animation.debugToolbar", 160));
 	}
 }
 

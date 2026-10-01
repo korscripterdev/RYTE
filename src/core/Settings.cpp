@@ -1,0 +1,397 @@
+#include "core/Settings.h"
+
+#include <QCoreApplication>
+#include <QDir>
+#include <QFile>
+#include <QFileSystemWatcher>
+#include <QHash>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QSaveFile>
+#include <QSettings>
+#include <QStandardPaths>
+#include <QTimer>
+
+namespace Settings {
+
+namespace {
+
+struct State {
+	QList<Definition> definitions;
+	QHash<QString, int> index;
+	QStringList categories;
+	QJsonObject values;            // contents of settings.json
+	Notifier notifier;
+	QFileSystemWatcher watcher;
+	bool loaded = false;
+	bool writing = false;
+};
+
+State &state()
+{
+	static State s;
+	return s;
+}
+
+QVariant fromJson(const QJsonValue &v, const QString &type)
+{
+	if (type == QLatin1String("bool")) {
+		return v.toBool();
+	}
+	if (type == QLatin1String("int")) {
+		return v.toInt();
+	}
+	if (type == QLatin1String("double")) {
+		return v.toDouble();
+	}
+	if (type == QLatin1String("list")) {
+		QStringList out;
+		if (v.isArray()) {
+			for (const QJsonValue &item : v.toArray()) {
+				out << item.toString();
+			}
+		} else if (v.isString() && !v.toString().isEmpty()) {
+			out = v.toString().split(QLatin1Char(','), Qt::SkipEmptyParts);
+			for (QString &s : out) {
+				s = s.trimmed();
+			}
+		}
+		return out;
+	}
+	if (v.isDouble()) {
+		return QString::number(v.toDouble());
+	}
+	return v.toString();
+}
+
+QJsonValue toJson(const QVariant &v, const QString &type)
+{
+	if (type == QLatin1String("bool")) {
+		return v.toBool();
+	}
+	if (type == QLatin1String("int")) {
+		return v.toInt();
+	}
+	if (type == QLatin1String("double")) {
+		return v.toDouble();
+	}
+	if (type == QLatin1String("list")) {
+		return QJsonArray::fromStringList(v.toStringList());
+	}
+	return v.toString();
+}
+
+void write()
+{
+	State &s = state();
+	s.writing = true;
+	QSaveFile f(filePath());
+	if (f.open(QIODevice::WriteOnly)) {
+		f.write(QJsonDocument(s.values).toJson(QJsonDocument::Indented));
+		f.commit();
+	}
+	QTimer::singleShot(400, [] {
+		State &st = state();
+		st.writing = false;
+		if (!st.watcher.files().contains(filePath()) && QFile::exists(filePath())) {
+			st.watcher.addPath(filePath());
+		}
+	});
+}
+
+// Older versions stored a few preferences in QSettings; carry them over once.
+void migrate()
+{
+	QSettings old;
+	const QList<QPair<const char *, const char *>> map = {
+		{ "editor/tabSize", "editor.tabSize" },
+		{ "editor/insertSpaces", "editor.insertSpaces" },
+		{ "editor/wordWrap", "editor.wordWrap" },
+		{ "editor/autoClose", "editor.autoClosingBrackets" },
+		{ "editor/indentGuides", "editor.guides.indentation" },
+		{ "editor/minimap", "editor.minimap.enabled" },
+		{ "editor/wordHighlight", "editor.occurrencesHighlight" },
+		{ "editor/trimTrailingWhitespace", "files.trimTrailingWhitespace" },
+		{ "editor/autoSave", "files.autoSave" },
+		{ "terminal/shell", "terminal.integrated.shell" },
+		{ "lsp/autoInstall", "languageServers.autoInstall" },
+	};
+	State &s = state();
+	for (const auto &[from, to] : map) {
+		const QString oldKey = QString::fromLatin1(from);
+		if (!old.contains(oldKey)) {
+			continue;
+		}
+		const Definition *def = definition(QString::fromLatin1(to));
+		if (!def) {
+			continue;
+		}
+		QVariant v = old.value(oldKey);
+		if (def->type == QLatin1String("bool")) {
+			v = v.toBool();
+		} else if (def->type == QLatin1String("int")) {
+			v = v.toInt();
+		} else if (def->type == QLatin1String("enum") && v.typeId() == QMetaType::Bool) {
+			v = v.toBool() ? def->options.value(0).value : QStringLiteral("never");
+		}
+		if (v != def->defaultValue) {
+			s.values.insert(def->key, toJson(v, def->type));
+		}
+		old.remove(oldKey);
+	}
+	for (const char *id : { "clangd", "python", "csharp", "java", "kotlin" }) {
+		const QString oldKey = QStringLiteral("lsp/%1/path").arg(QString::fromLatin1(id));
+		if (old.contains(oldKey)) {
+			const QString path = old.value(oldKey).toString();
+			if (!path.isEmpty()) {
+				s.values.insert(QStringLiteral("languageServers.%1.path").arg(QString::fromLatin1(id)), path);
+			}
+			old.remove(oldKey);
+		}
+	}
+}
+
+} // namespace
+
+QString filePath()
+{
+	const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+	QDir().mkpath(dir);
+	return dir + QStringLiteral("/settings.json");
+}
+
+void load()
+{
+	State &s = state();
+	if (s.loaded) {
+		return;
+	}
+	s.loaded = true;
+
+	QFile schemaFile(QStringLiteral(":/settings/schema.json"));
+	if (schemaFile.open(QIODevice::ReadOnly)) {
+		const QJsonObject root = QJsonDocument::fromJson(schemaFile.readAll()).object();
+		for (const QJsonValue &c : root.value(QStringLiteral("categories")).toArray()) {
+			const QJsonObject cat = c.toObject();
+			const QString category = cat.value(QStringLiteral("name")).toString();
+			s.categories << category;
+			for (const QJsonValue &v : cat.value(QStringLiteral("settings")).toArray()) {
+				const QJsonObject o = v.toObject();
+				Definition d;
+				d.key = o.value(QStringLiteral("key")).toString();
+				d.type = o.value(QStringLiteral("type")).toString(QStringLiteral("string"));
+				d.category = category;
+				d.title = o.value(QStringLiteral("title")).toString();
+				d.description = o.value(QStringLiteral("description")).toString();
+				d.defaultValue = fromJson(o.value(QStringLiteral("default")), d.type);
+				d.minimum = o.value(QStringLiteral("min")).toDouble();
+				d.maximum = o.value(QStringLiteral("max")).toDouble();
+				d.step = o.value(QStringLiteral("step")).toDouble(1);
+				d.restart = o.value(QStringLiteral("restart")).toBool();
+				d.perLanguage = o.value(QStringLiteral("perLanguage")).toBool();
+				for (const QJsonValue &opt : o.value(QStringLiteral("options")).toArray()) {
+					if (opt.isString()) {
+						d.options << Option { opt.toString(), opt.toString() };
+					} else {
+						d.options << Option { opt.toObject().value(QStringLiteral("value")).toString(), opt.toObject().value(QStringLiteral("label")).toString() };
+					}
+				}
+				s.index.insert(d.key, int(s.definitions.size()));
+				s.definitions << d;
+			}
+		}
+	}
+
+	QFile f(filePath());
+	const bool existed = f.exists();
+	if (f.open(QIODevice::ReadOnly)) {
+		s.values = QJsonDocument::fromJson(f.readAll()).object();
+		f.close();
+	}
+	if (!existed) {
+		migrate();
+		write();
+	}
+	s.watcher.addPath(filePath());
+	QObject::connect(&s.watcher, &QFileSystemWatcher::fileChanged, &s.notifier, [] {
+		if (!state().writing) {
+			QTimer::singleShot(150, [] { reloadFromDisk(); });
+		}
+	});
+}
+
+void reloadFromDisk()
+{
+	State &s = state();
+	QFile f(filePath());
+	if (!f.open(QIODevice::ReadOnly)) {
+		return;
+	}
+	QJsonParseError error;
+	const QJsonDocument doc = QJsonDocument::fromJson(f.readAll(), &error);
+	if (!doc.isObject()) {
+		return; // keep the last good values while the user is mid-edit
+	}
+	const QJsonObject old = s.values;
+	s.values = doc.object();
+	if (!s.watcher.files().contains(filePath())) {
+		s.watcher.addPath(filePath());
+	}
+	for (const Definition &d : s.definitions) {
+		if (old.value(d.key) != s.values.value(d.key)) {
+			emit s.notifier.changed(d.key);
+		}
+	}
+	for (auto it = s.values.constBegin(); it != s.values.constEnd(); ++it) {
+		if (it.key().startsWith(QLatin1Char('[')) && old.value(it.key()) != it.value()) {
+			for (const QString &k : it.value().toObject().keys()) {
+				emit s.notifier.changed(k);
+			}
+		}
+	}
+}
+
+Notifier *notifier()
+{
+	return &state().notifier;
+}
+
+const QList<Definition> &definitions()
+{
+	return state().definitions;
+}
+
+const Definition *definition(const QString &key)
+{
+	State &s = state();
+	const auto it = s.index.constFind(key);
+	return it == s.index.constEnd() ? nullptr : &s.definitions.at(*it);
+}
+
+QStringList categories()
+{
+	return state().categories;
+}
+
+QVariant value(const QString &key, const QString &languageId)
+{
+	State &s = state();
+	const Definition *def = definition(key);
+	const QString type = def ? def->type : QStringLiteral("string");
+	if (!languageId.isEmpty()) {
+		const QJsonObject lang = s.values.value(QStringLiteral("[%1]").arg(languageId)).toObject();
+		if (lang.contains(key)) {
+			return fromJson(lang.value(key), type);
+		}
+	}
+	if (s.values.contains(key)) {
+		return fromJson(s.values.value(key), type);
+	}
+	return def ? def->defaultValue : QVariant();
+}
+
+bool boolValue(const char *key, const QString &languageId)
+{
+	return value(QString::fromLatin1(key), languageId).toBool();
+}
+
+int intValue(const char *key, const QString &languageId)
+{
+	return value(QString::fromLatin1(key), languageId).toInt();
+}
+
+double doubleValue(const char *key, const QString &languageId)
+{
+	return value(QString::fromLatin1(key), languageId).toDouble();
+}
+
+QString stringValue(const char *key, const QString &languageId)
+{
+	return value(QString::fromLatin1(key), languageId).toString();
+}
+
+QStringList listValue(const char *key, const QString &languageId)
+{
+	return value(QString::fromLatin1(key), languageId).toStringList();
+}
+
+void setValue(const QString &key, const QVariant &v, const QString &languageId)
+{
+	State &s = state();
+	const Definition *def = definition(key);
+	const QString type = def ? def->type : QStringLiteral("string");
+	// Skip writes that change nothing (avoids feedback loops between UI state and settings).
+	if (languageId.isEmpty()) {
+		const QJsonValue current = s.values.value(key);
+		if ((current.isUndefined() && def && v == def->defaultValue) || (!current.isUndefined() && current == toJson(v, type))) {
+			return;
+		}
+	} else if (s.values.value(QStringLiteral("[%1]").arg(languageId)).toObject().value(key) == toJson(v, type)) {
+		return;
+	}
+	if (languageId.isEmpty()) {
+		if (def && v == def->defaultValue) {
+			s.values.remove(key);
+		} else {
+			s.values.insert(key, toJson(v, type));
+		}
+	} else {
+		const QString section = QStringLiteral("[%1]").arg(languageId);
+		QJsonObject lang = s.values.value(section).toObject();
+		lang.insert(key, toJson(v, type));
+		s.values.insert(section, lang);
+	}
+	write();
+	emit s.notifier.changed(key);
+}
+
+void reset(const QString &key, const QString &languageId)
+{
+	State &s = state();
+	if (languageId.isEmpty()) {
+		s.values.remove(key);
+	} else {
+		const QString section = QStringLiteral("[%1]").arg(languageId);
+		QJsonObject lang = s.values.value(section).toObject();
+		lang.remove(key);
+		if (lang.isEmpty()) {
+			s.values.remove(section);
+		} else {
+			s.values.insert(section, lang);
+		}
+	}
+	write();
+	emit s.notifier.changed(key);
+}
+
+bool isModified(const QString &key, const QString &languageId)
+{
+	State &s = state();
+	if (!languageId.isEmpty()) {
+		return s.values.value(QStringLiteral("[%1]").arg(languageId)).toObject().contains(key);
+	}
+	return s.values.contains(key);
+}
+
+QString displayTitle(const Definition &def)
+{
+	return QCoreApplication::translate("Settings", def.title.toUtf8().constData());
+}
+
+QString displayDescription(const Definition &def)
+{
+	return QCoreApplication::translate("Settings", def.description.toUtf8().constData());
+}
+
+QString displayCategory(const QString &category)
+{
+	return QCoreApplication::translate("Settings", category.toUtf8().constData());
+}
+
+QString displayOption(const Option &option)
+{
+	return QCoreApplication::translate("Settings", option.label.toUtf8().constData());
+}
+
+}

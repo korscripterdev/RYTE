@@ -1,5 +1,6 @@
 #include "debug/DebugConsole.h"
 
+#include "core/Settings.h"
 #include "debug/DebugManager.h"
 #include "theme/ThemeManager.h"
 
@@ -38,12 +39,18 @@ DebugConsole::DebugConsole(QWidget *parent)
 
 	const auto applyFont = [this] {
 		QFont f = RYTE_THEME.editorFont();
-		f.setPixelSize(qMax(10, RYTE_THEME.theme().editorFontSize - 1));
+		const int size = Settings::intValue("debug.console.fontSize");
+		f.setPixelSize(size > 0 ? size : qMax(10, RYTE_THEME.theme().editorFontSize - 1));
 		m_output->setFont(f);
 		m_input->setFont(f);
 	};
 	applyFont();
 	connect(&RYTE_THEME, &ThemeManager::themeChanged, this, applyFont);
+	connect(Settings::notifier(), &Settings::Notifier::changed, this, [applyFont](const QString &key) {
+		if (key == QLatin1String("debug.console.fontSize")) {
+			applyFont();
+		}
+	});
 	connect(m_input, &QLineEdit::returnPressed, this, &DebugConsole::submit);
 	connect(clearButton, &QToolButton::clicked, this, &DebugConsole::clear);
 	connect(&DebugManager::instance(), &DebugManager::output, this, &DebugConsole::append);
@@ -83,6 +90,9 @@ void DebugConsole::submit()
 		return;
 	}
 	m_history << expression;
+	while (m_history.size() > qMax(10, Settings::intValue("debug.console.historySize"))) {
+		m_history.removeFirst();
+	}
 	m_historyIndex = -1;
 	m_input->clear();
 	append(QStringLiteral("console"), QStringLiteral("> %1\n").arg(expression));

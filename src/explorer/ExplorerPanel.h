@@ -1,9 +1,10 @@
 #pragma once
 
 #include <QFileSystemModel>
+#include <QSortFilterProxyModel>
 #include <QWidget>
 
-class QTreeView;
+class AnimatedTree;
 class QLabel;
 class QStackedWidget;
 
@@ -14,6 +15,27 @@ class ExplorerModel : public QFileSystemModel
 public:
 	using QFileSystemModel::QFileSystemModel;
 	QVariant data(const QModelIndex &index, int role) const override;
+};
+
+// Hides excluded / hidden entries and applies the configured sort order.
+class ExplorerFilter : public QSortFilterProxyModel
+{
+	Q_OBJECT
+
+public:
+	explicit ExplorerFilter(ExplorerModel *source, QObject *parent = nullptr);
+	void reload();
+	bool dropMimeData(const QMimeData *data, Qt::DropAction action, int row, int column, const QModelIndex &parent) override;
+
+protected:
+	bool filterAcceptsRow(int sourceRow, const QModelIndex &sourceParent) const override;
+	bool lessThan(const QModelIndex &left, const QModelIndex &right) const override;
+
+private:
+	ExplorerModel *m_source;
+	QList<QRegularExpression> m_exclude;
+	bool m_showHidden = true;
+	QString m_sort;
 };
 
 class ExplorerPanel : public QWidget
@@ -37,10 +59,14 @@ private:
 	void showContextMenu(const QPoint &pos);
 	void createEntry(const QString &directory, bool folder);
 	QString directoryFor(const QModelIndex &index) const;
+	QString pathOf(const QModelIndex &index) const;
+	bool isDir(const QModelIndex &index) const;
+	void applySettings();
 
 	QString m_root;
 	QLabel *m_title;
 	QStackedWidget *m_stack;
 	ExplorerModel *m_model;
-	QTreeView *m_tree;
+	ExplorerFilter *m_filter;
+	AnimatedTree *m_tree;
 };

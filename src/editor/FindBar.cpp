@@ -1,5 +1,7 @@
 #include "editor/FindBar.h"
 
+#include "core/Settings.h"
+
 #include "editor/CodeEditor.h"
 #include "theme/ThemeManager.h"
 #include "ui/Animations.h"
@@ -84,8 +86,13 @@ FindBar::FindBar(CodeEditor *editor, QWidget *parent)
 void FindBar::open(bool replace)
 {
 	m_replaceRow->setVisible(replace);
+	const bool wasOpen = isVisible();
+	if (!wasOpen) {
+		m_case->setChecked(Settings::boolValue("editor.find.caseSensitive"));
+		m_regex->setChecked(Settings::boolValue("editor.find.regex"));
+	}
 	const QString selected = m_editor->textCursor().selectedText();
-	if (!selected.isEmpty() && !selected.contains(QChar::ParagraphSeparator)) {
+	if (Settings::boolValue("editor.find.seedSearchStringFromSelection") && !selected.isEmpty() && !selected.contains(QChar::ParagraphSeparator)) {
 		m_find->setText(selected);
 	}
 	const bool wasVisible = isVisible();
@@ -121,7 +128,7 @@ void FindBar::keyPressEvent(QKeyEvent *event)
 void FindBar::refresh()
 {
 	const QString term = m_find->text();
-	m_editor->setFindHighlights(term, m_case->isChecked(), m_regex->isChecked());
+	m_editor->setFindHighlights(Settings::boolValue("editor.find.highlightAll") ? term : QString(), m_case->isChecked(), m_regex->isChecked());
 	if (term.isEmpty()) {
 		m_count->clear();
 		return;
@@ -166,7 +173,7 @@ void FindBar::find(bool backwards)
 		return doc->find(term, from, flags);
 	};
 	QTextCursor c = search(m_editor->textCursor());
-	if (c.isNull()) {
+	if (c.isNull() && Settings::boolValue("editor.find.loop")) {
 		QTextCursor wrap(doc);
 		if (backwards) {
 			wrap.movePosition(QTextCursor::End);

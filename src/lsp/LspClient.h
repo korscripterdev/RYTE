@@ -109,6 +109,10 @@ public:
 	void executeCommand(const QJsonObject &command);
 	void executeCommandWithResult(const QString &command, const QJsonArray &arguments, std::function<void(const QJsonValue &)> callback);
 	void setInitializationOptions(const QJsonObject &options) { m_initializationOptions = options; }
+	// Answers workspace/configuration requests: section name -> settings object.
+	void setConfigurationProvider(std::function<QJsonValue(const QString &section)> provider) { m_configProvider = std::move(provider); }
+	// Tells the server to pull its configuration again.
+	void notifyConfigurationChanged();
 
 	static QList<LspTextEdit> parseTextEdits(const QJsonValue &value);
 	static LspWorkspaceEdit parseWorkspaceEdit(const QJsonObject &edit);
@@ -141,4 +145,5 @@ private:
 	QList<QJsonObject> m_queue; // messages sent before the server finished initializing
 	QHash<QString, int> m_versions;
 	QJsonObject m_initializationOptions;
+	std::function<QJsonValue(const QString &)> m_configProvider;
 };

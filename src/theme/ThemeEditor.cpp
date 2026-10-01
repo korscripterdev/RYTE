@@ -198,7 +198,7 @@ ThemeEditor::ThemeEditor(QWidget *parent)
 	connect(exportButton, &QPushButton::clicked, this, &ThemeEditor::exportTheme);
 	connect(deleteButton, &QPushButton::clicked, this, &ThemeEditor::deleteTheme);
 
-	loadTheme(RYTE_THEME.theme());
+	loadTheme(RYTE_THEME.baseTheme());
 }
 
 void ThemeEditor::reloadThemeList(const QString &selectId)

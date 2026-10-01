@@ -1,5 +1,6 @@
 #include "editor/MarkdownPreview.h"
 
+#include "core/Settings.h"
 #include "editor/CodeEditor.h"
 #include "editor/CodeEditorTab.h"
 #include "theme/ThemeManager.h"
@@ -21,7 +22,13 @@ MarkdownPreview::MarkdownPreview(CodeEditorTab *source, QWidget *parent)
 	m_view = new QTextBrowser(this);
 	m_view->setFrameShape(QFrame::NoFrame);
 	m_view->setOpenLinks(false);
-	m_view->setStyleSheet(QStringLiteral("QTextBrowser { background: transparent; padding: 24px 40px; }"));
+	m_view->setStyleSheet(QStringLiteral("QTextBrowser { background: transparent; padding: 24px %1px; }").arg(Settings::intValue("markdown.preview.padding")));
+	connect(Settings::notifier(), &Settings::Notifier::changed, this, [this](const QString &key) {
+		if (key.startsWith(QLatin1String("markdown.preview."))) {
+			m_view->setStyleSheet(QStringLiteral("QTextBrowser { background: transparent; padding: 24px %1px; }").arg(Settings::intValue("markdown.preview.padding")));
+			render();
+		}
+	});
 	layout->addWidget(m_view);
 
 	m_timer.setSingleShot(true);
@@ -56,7 +63,11 @@ void MarkdownPreview::render()
 		"blockquote { color: %5; } th { background: %4; }")
 			.arg(t.color("text").name(), t.color("accent").name(), t.color("syntaxString").name(), t.color("surfaceAlt").name(), t.color("textMuted").name()));
 	QFont f = font();
-	f.setPixelSize(15);
+	const QString family = Settings::stringValue("markdown.preview.fontFamily");
+	if (!family.isEmpty()) {
+		f.setFamily(family);
+	}
+	f.setPixelSize(qMax(8, Settings::intValue("markdown.preview.fontSize")));
 	doc->setDefaultFont(f);
 	if (!m_source->filePath().isEmpty()) {
 		doc->setBaseUrl(QUrl::fromLocalFile(QFileInfo(m_source->filePath()).absolutePath() + QLatin1Char('/')));

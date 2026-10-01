@@ -1,5 +1,5 @@
 {
-	"$comment": "Editor behaviour per language. Keys are KSyntaxHighlighting definition names. Every language that has a syntax definition works without an entry here; entries only add language-server, run, outline and editing details. Run command variables: ${file} ${fileDir} ${fileBase} ${outDir} ${exe} ${jar} ${python} (all quoted where they are paths). Debug: \"debug\" picks an adapter (native, debugpy, netcoredbg, java, kotlin), optional \"prepare\" build steps (same form as run) and the DAP launch arguments; ${program} ${file} ${cwd} ${root} ${pythonPath} ${mainClass} are filled in.",
+	"$comment": "Editor behaviour per language. Keys are KSyntaxHighlighting definition names. Every language that has a syntax definition works without an entry here; entries only add language-server, run, outline and editing details. Run command variables: ${file} ${fileDir} ${fileBase} ${outDir} ${exe} ${jar} ${python} ${cppStd} ${cppStdMsvc} ${cflags} (paths are quoted; compiler variables come from the Run & Build settings). Debug: \"debug\" picks an adapter (native, debugpy, netcoredbg, java, kotlin), optional \"prepare\" build steps (same form as run) and the DAP launch arguments; ${program} ${file} ${cwd} ${root} ${pythonPath} ${mainClass} are filled in.",
 	"defaults": {
 		"autoClose": [
 			"()",
@@ -60,16 +60,16 @@
 			"run": [
 				{
 					"requires": "clang++",
-					"command": "clang++ -std=c++20 -g -O0 ${file} -o ${exe} && ${exe}"
+					"command": "clang++ -std=${cppStd} ${cflags} -g -O0 ${file} -o ${exe} && ${exe}"
 				},
 				{
 					"requires": "g++",
-					"command": "g++ -std=c++20 -g -O0 ${file} -o ${exe} && ${exe}"
+					"command": "g++ -std=${cppStd} ${cflags} -g -O0 ${file} -o ${exe} && ${exe}"
 				},
 				{
 					"requires": "cl",
 					"platform": "windows",
-					"command": "cl /nologo /EHsc /std:c++20 /Zi ${file} /Fo${outDir}\\ /Fe${exe} && ${exe}"
+					"command": "cl /nologo /EHsc /std:${cppStdMsvc} ${cflags} /Zi ${file} /Fo${outDir}\\ /Fe${exe} && ${exe}"
 				}
 			],
 			"debug": {
@@ -77,16 +77,16 @@
 				"prepare": [
 					{
 						"requires": "clang++",
-						"command": "clang++ -std=c++20 -g -O0 ${file} -o ${exe}"
+						"command": "clang++ -std=${cppStd} ${cflags} -g -O0 ${file} -o ${exe}"
 					},
 					{
 						"requires": "g++",
-						"command": "g++ -std=c++20 -g -O0 ${file} -o ${exe}"
+						"command": "g++ -std=${cppStd} ${cflags} -g -O0 ${file} -o ${exe}"
 					},
 					{
 						"requires": "cl",
 						"platform": "windows",
-						"command": "cl /nologo /EHsc /std:c++20 /Zi /Od ${file} /Fo${outDir}\\ /Fd${outDir}\\ /Fe${exe}"
+						"command": "cl /nologo /EHsc /std:${cppStdMsvc} ${cflags} /Zi /Od ${file} /Fo${outDir}\\ /Fd${outDir}\\ /Fe${exe}"
 					}
 				],
 				"launch": {
@@ -119,11 +119,11 @@
 			"run": [
 				{
 					"requires": "clang",
-					"command": "clang -std=c17 -g -O0 ${file} -o ${exe} && ${exe}"
+					"command": "clang -std=c17 ${cflags} -g -O0 ${file} -o ${exe} && ${exe}"
 				},
 				{
 					"requires": "gcc",
-					"command": "gcc -std=c17 -g -O0 ${file} -o ${exe} && ${exe}"
+					"command": "gcc -std=c17 ${cflags} -g -O0 ${file} -o ${exe} && ${exe}"
 				},
 				{
 					"requires": "cl",
@@ -136,11 +136,11 @@
 				"prepare": [
 					{
 						"requires": "clang",
-						"command": "clang -std=c17 -g -O0 ${file} -o ${exe}"
+						"command": "clang -std=c17 ${cflags} -g -O0 ${file} -o ${exe}"
 					},
 					{
 						"requires": "gcc",
-						"command": "gcc -std=c17 -g -O0 ${file} -o ${exe}"
+						"command": "gcc -std=c17 ${cflags} -g -O0 ${file} -o ${exe}"
 					},
 					{
 						"requires": "cl",

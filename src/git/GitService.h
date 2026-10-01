@@ -49,6 +49,7 @@ public:
 	void commit(const QString &message, bool amend = false);
 	void push();
 	void pull();
+	void pullThenPush();
 	void fetch();
 	void init();
 	void clone(const QString &url, const QString &directory, Callback callback);
@@ -78,6 +79,9 @@ private:
 	QList<GitFileStatus> m_files;
 	QHash<QString, QChar> m_statusByPath;
 	QTimer m_refreshTimer;
+	QTimer m_fetchTimer;
+	void applySettings();
+	QString gitExecutable() const;
 	QFileSystemWatcher m_watcher;
 	int m_running = 0;
 };

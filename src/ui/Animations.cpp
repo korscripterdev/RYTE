@@ -1,5 +1,6 @@
 #include "ui/Animations.h"
 
+#include "core/Settings.h"
 #include "theme/ThemeManager.h"
 
 #include <QGraphicsOpacityEffect>
@@ -29,6 +30,11 @@ void clearEffect(QPointer<QWidget> widget)
 }
 
 } // namespace
+
+int ms(const char *settingKey, int baseMs)
+{
+	return Settings::boolValue(settingKey) ? baseMs : 0;
+}
 
 void fadeIn(QWidget *widget, int baseMs)
 {

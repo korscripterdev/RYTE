@@ -49,6 +49,12 @@
 #include <QPushButton>
 #include <QScreen>
 #include <QSettings>
+#include <climits>
+#include <QtConcurrent>
+
+#include "core/Env.h"
+#include "core/Settings.h"
+#include "python/PythonEnv.h"
 #include <QSplitter>
 #include <QStackedWidget>
 #include <QTabBar>
@@ -105,14 +111,14 @@ MainWindow::MainWindow(QWidget *parent)
 	}
 
 	QSettings s;
-	m_sidebarSide = s.value(QStringLiteral("layout/sidebar"), QStringLiteral("left")).toString() == QLatin1String("right") ? Side::Right : Side::Left;
-	const QString panel = s.value(QStringLiteral("layout/panel"), QStringLiteral("bottom")).toString();
+	m_sidebarSide = Settings::stringValue("workbench.sideBar.location") == QLatin1String("right") ? Side::Right : Side::Left;
+	const QString panel = Settings::stringValue("workbench.panel.defaultLocation");
 	m_panelPosition = panel == QLatin1String("left") ? PanelPosition::Left : panel == QLatin1String("right") ? PanelPosition::Right : PanelPosition::Bottom;
 	m_sidebarVisible = s.value(QStringLiteral("layout/sidebarVisible"), true).toBool();
 	m_secondaryVisible = s.value(QStringLiteral("layout/secondaryVisible"), false).toBool();
-	m_panelVisible = s.value(QStringLiteral("layout/panelVisible"), true).toBool();
-	m_activityVisible = s.value(QStringLiteral("layout/activityBar"), true).toBool();
-	m_statusVisible = s.value(QStringLiteral("layout/statusBar"), true).toBool();
+	m_panelVisible = Settings::boolValue("workbench.panel.openOnStart") || s.value(QStringLiteral("layout/panelVisible"), true).toBool();
+	m_activityVisible = Settings::boolValue("workbench.activityBar.visible");
+	m_statusVisible = Settings::boolValue("workbench.statusBar.visible");
 	m_sidebarWidth = s.value(QStringLiteral("layout/sidebarWidth"), 280).toInt();
 	m_secondaryWidth = s.value(QStringLiteral("layout/secondaryWidth"), 260).toInt();
 	m_panelSize = s.value(QStringLiteral("layout/panelSize"), 260).toInt();
@@ -166,6 +172,15 @@ MainWindow::MainWindow(QWidget *parent)
 		}
 	});
 
+	connect(Settings::notifier(), &Settings::Notifier::changed, this, &MainWindow::applyWorkbenchSettings);
+	connect(m_problems, &ProblemsPanel::countsChanged, this, [this] {
+		const int errors = m_problems->errorCount();
+		if (Settings::boolValue("problems.autoReveal") && errors > m_lastErrorCount) {
+			showBottomTab(ProblemsTab);
+		}
+		m_lastErrorCount = errors;
+	});
+
 	m_autoSaveTimer.setSingleShot(true);
 	m_autoSaveTimer.setInterval(1000);
 	connect(&m_autoSaveTimer, &QTimer::timeout, this, [this] {
@@ -176,7 +191,8 @@ MainWindow::MainWindow(QWidget *parent)
 		}
 	});
 	connect(qApp, &QApplication::applicationStateChanged, this, [this](Qt::ApplicationState state) {
-		if (state != Qt::ApplicationActive && QSettings().value(QStringLiteral("editor/autoSave")).toString() == QLatin1String("onFocusChange")) {
+		const QString autoSave = Settings::stringValue("files.autoSave");
+		if (state != Qt::ApplicationActive && (autoSave == QLatin1String("onFocusChange") || autoSave == QLatin1String("onWindowChange"))) {
 			m_autoSaveTimer.start(0);
 		}
 		if (state == Qt::ApplicationActive) {
@@ -184,11 +200,22 @@ MainWindow::MainWindow(QWidget *parent)
 		}
 	});
 
+	connect(qApp, &QApplication::focusChanged, this, [this](QWidget *old, QWidget *) {
+		// "onFocusChange": save when an editor loses focus.
+		if (qobject_cast<CodeEditor *>(old) && Settings::stringValue("files.autoSave") == QLatin1String("onFocusChange")) {
+			m_autoSaveTimer.start(0);
+		}
+	});
+
 	const QByteArray geometry = s.value(QStringLiteral("window/geometry")).toByteArray();
 	if (!geometry.isEmpty()) {
 		restoreGeometry(geometry);
 	}
+	if (Settings::boolValue("window.restoreFullscreen") && s.value(QStringLiteral("window/fullscreen")).toBool()) {
+		QTimer::singleShot(0, this, [this] { showFullScreen(); });
+	}
 	setWindowOpacity(RYTE_THEME.theme().windowOpacity);
+	applyWorkbenchSettings(QString());
 }
 
 // ---------------------------------------------------------------------------
@@ -334,12 +361,25 @@ void MainWindow::buildLayout()
 	connect(m_project, &ProjectPanel::runInTerminal, this, &MainWindow::runInTerminal);
 	connect(m_project, &ProjectPanel::runCurrentFile, this, &MainWindow::runCurrentFile);
 	connect(m_terminal, &TerminalWidget::commandFinished, this, [this](const QString &, int code) {
+		if (!m_pendingVenv.isEmpty()) {
+			const QString venv = m_pendingVenv;
+			m_pendingVenv.clear();
+			const QString python = venv + (Env::isWindows() ? QStringLiteral("/Scripts/python.exe") : QStringLiteral("/bin/python"));
+			if (code == 0 && QFileInfo::exists(python)) {
+				PythonEnv::select(m_root, python);
+				notify(tr("Created and selected %1").arg(QDir::toNativeSeparators(venv)), Toast::Success);
+			} else {
+				notify(tr("Could not create the virtual environment"), Toast::Error);
+			}
+		}
 		if (!m_runAfterBuild) {
 			return;
 		}
 		m_runAfterBuild = false;
 		if (code != 0) {
-			notify(tr("Build failed"), Toast::Error);
+			if (Settings::boolValue("run.notifyOnFinish")) {
+				notify(tr("Build failed"), Toast::Error);
+			}
 			return;
 		}
 		const QString exe = ProjectTools::findBuiltExecutable(m_root);
@@ -453,24 +493,10 @@ void MainWindow::showLayoutMenu()
 	check(tr("Primary Side Bar"), m_sidebarVisible, [this] { setSidebarVisible(!m_sidebarVisible); });
 	check(tr("Secondary Side Bar (Outline)"), m_secondaryVisible, [this] { setSecondaryVisible(!m_secondaryVisible); });
 	check(tr("Panel (Terminal, Output, Problems)"), m_panelVisible, [this] { setPanelVisible(!m_panelVisible); });
-	check(tr("Activity Bar"), m_activityVisible, [this] {
-		m_activityVisible = !m_activityVisible;
-		m_activityBar->setVisible(m_activityVisible);
-		saveLayoutState();
-	});
-	check(tr("Status Bar"), m_statusVisible, [this] {
-		m_statusVisible = !m_statusVisible;
-		m_statusBar->setVisible(m_statusVisible);
-		saveLayoutState();
-	});
-	check(tr("Minimap"), QSettings().value(QStringLiteral("editor/minimap"), true).toBool(), [this] {
-		const bool on = !QSettings().value(QStringLiteral("editor/minimap"), true).toBool();
-		QSettings().setValue(QStringLiteral("editor/minimap"), on);
-		for (EditorTab *tab : allTabs()) {
-			if (auto *code = qobject_cast<CodeEditorTab *>(tab)) {
-				code->editor()->setMinimapVisible(on);
-			}
-		}
+	check(tr("Activity Bar"), m_activityVisible, [this] { Settings::setValue(QStringLiteral("workbench.activityBar.visible"), !m_activityVisible); });
+	check(tr("Status Bar"), m_statusVisible, [this] { Settings::setValue(QStringLiteral("workbench.statusBar.visible"), !m_statusVisible); });
+	check(tr("Minimap"), Settings::boolValue("editor.minimap.enabled"), [] {
+		Settings::setValue(QStringLiteral("editor.minimap.enabled"), !Settings::boolValue("editor.minimap.enabled"));
 	});
 	section(tr("Primary Side Bar Position"));
 	check(tr("Left"), m_sidebarSide == Side::Left, [this] { setSidebarSide(Side::Left); });
@@ -554,14 +580,12 @@ void MainWindow::applyLayout()
 void MainWindow::saveLayoutState()
 {
 	QSettings s;
-	s.setValue(QStringLiteral("layout/sidebar"), m_sidebarSide == Side::Left ? QStringLiteral("left") : QStringLiteral("right"));
-	s.setValue(QStringLiteral("layout/panel"), m_panelPosition == PanelPosition::Bottom ? QStringLiteral("bottom")
+	Settings::setValue(QStringLiteral("workbench.sideBar.location"), m_sidebarSide == Side::Left ? QStringLiteral("left") : QStringLiteral("right"));
+	Settings::setValue(QStringLiteral("workbench.panel.defaultLocation"), m_panelPosition == PanelPosition::Bottom ? QStringLiteral("bottom")
 			: m_panelPosition == PanelPosition::Left ? QStringLiteral("left") : QStringLiteral("right"));
 	s.setValue(QStringLiteral("layout/sidebarVisible"), m_sidebarVisible);
 	s.setValue(QStringLiteral("layout/secondaryVisible"), m_secondaryVisible);
 	s.setValue(QStringLiteral("layout/panelVisible"), m_panelVisible);
-	s.setValue(QStringLiteral("layout/activityBar"), m_activityVisible);
-	s.setValue(QStringLiteral("layout/statusBar"), m_statusVisible);
 	s.setValue(QStringLiteral("layout/sidebarWidth"), m_sidebarWidth);
 	s.setValue(QStringLiteral("layout/secondaryWidth"), m_secondaryWidth);
 	s.setValue(QStringLiteral("layout/panelSize"), m_panelSize);
@@ -620,6 +644,12 @@ void MainWindow::buildMenus()
 	addCommand(file, tr("Close Folder"), QKeySequence(), [this] { openFolder(QString()); });
 	file->addSeparator();
 	addCommand(file, tr("Settings"), QKeySequence(tr("Ctrl+,")), [this] { openSettings(); }, QStringLiteral("settings"));
+	addCommand(file, tr("Open Settings (JSON)"), QKeySequence(), [this] {
+		openSettings();
+		if (auto *page = qobject_cast<SettingsPage *>(currentTab())) {
+			emit page->openFileRequested(Settings::filePath());
+		}
+	}, QStringLiteral("settings"));
 	addCommand(file, tr("Theme Studio"), QKeySequence(tr("Ctrl+K, Ctrl+T")), [this] { openThemeStudio(); }, QStringLiteral("palette"));
 	file->addSeparator();
 	QAction *quit = addCommand(file, tr("Exit"), QKeySequence::Quit, [this] { close(); });
@@ -695,22 +725,11 @@ void MainWindow::buildMenus()
 	view->addSeparator();
 	addCommand(view, tr("Split Editor"), QKeySequence(tr("Ctrl+\\")), [this] { splitEditor(); }, QStringLiteral("split"));
 	addCommand(view, tr("Open Markdown Preview"), QKeySequence(tr("Ctrl+Shift+V")), [this] { openMarkdownPreview(); }, QStringLiteral("eye"));
-	addCommand(view, tr("Toggle Minimap"), QKeySequence(), [this] {
-		const bool on = !QSettings().value(QStringLiteral("editor/minimap"), true).toBool();
-		QSettings().setValue(QStringLiteral("editor/minimap"), on);
-		for (EditorTab *tab : allTabs()) {
-			if (auto *code = qobject_cast<CodeEditorTab *>(tab)) {
-				code->editor()->setMinimapVisible(on);
-			}
-		}
+	addCommand(view, tr("Toggle Minimap"), QKeySequence(), [] {
+		Settings::setValue(QStringLiteral("editor.minimap.enabled"), !Settings::boolValue("editor.minimap.enabled"));
 	});
-	addCommand(view, tr("Toggle Word Wrap"), QKeySequence(tr("Alt+Z")), [this] {
-		QSettings().setValue(QStringLiteral("editor/wordWrap"), !QSettings().value(QStringLiteral("editor/wordWrap"), false).toBool());
-		for (EditorTab *tab : allTabs()) {
-			if (auto *code = qobject_cast<CodeEditorTab *>(tab)) {
-				code->editor()->applySettings();
-			}
-		}
+	addCommand(view, tr("Toggle Word Wrap"), QKeySequence(tr("Alt+Z")), [] {
+		Settings::setValue(QStringLiteral("editor.wordWrap"), Settings::stringValue("editor.wordWrap") == QLatin1String("off") ? QStringLiteral("on") : QStringLiteral("off"));
 	});
 	addCommand(view, tr("Zen Mode"), QKeySequence(tr("Ctrl+K, Z")), [this] { toggleZenMode(); });
 	addCommand(view, tr("Toggle Full Screen"), QKeySequence(tr("F11")), [this] {
@@ -721,15 +740,12 @@ void MainWindow::buildMenus()
 		isFullScreen() ? showNormal() : showFullScreen();
 	});
 	addCommand(view, tr("Zoom In (Editor Font)"), QKeySequence(tr("Ctrl+=")), [] {
-		Theme t = RYTE_THEME.theme();
-		t.editorFontSize = qMin(48, t.editorFontSize + 1);
-		RYTE_THEME.setTheme(t, false);
+		Settings::setValue(QStringLiteral("editor.fontSize"), qMin(72, RYTE_THEME.theme().editorFontSize + 1));
 	});
 	addCommand(view, tr("Zoom Out (Editor Font)"), QKeySequence(tr("Ctrl+-")), [] {
-		Theme t = RYTE_THEME.theme();
-		t.editorFontSize = qMax(8, t.editorFontSize - 1);
-		RYTE_THEME.setTheme(t, false);
+		Settings::setValue(QStringLiteral("editor.fontSize"), qMax(8, RYTE_THEME.theme().editorFontSize - 1));
 	});
+	addCommand(view, tr("Reset Zoom (Editor Font)"), QKeySequence(tr("Ctrl+0")), [] { Settings::reset(QStringLiteral("editor.fontSize")); });
 	addCommand(view, tr("Change Language Mode…"), QKeySequence(tr("Ctrl+K, M")), [this] { languagePicker(); }, QStringLiteral("file-code"));
 	addCommand(view, tr("Color Theme…"), QKeySequence(tr("Ctrl+K, Ctrl+Shift+T")), [this] { themePicker(); }, QStringLiteral("palette"));
 
@@ -800,6 +816,13 @@ void MainWindow::buildMenus()
 			m_terminal->stop();
 		}
 	}, QStringLiteral("stop"));
+	run->addSeparator();
+	addCommand(run, tr("Python: Select Interpreter"), QKeySequence(), [this] { pythonInterpreterPicker(); }, QStringLiteral("file-code"));
+	addCommand(run, tr("Python: Start REPL"), QKeySequence(), [this] { startPythonRepl(); }, QStringLiteral("terminal"));
+	// Shift+Enter in a Python editor is handled by the editor itself (see CodeEditor::replRequested).
+	addCommand(run, hint(tr("Python: Run Selection/Line in Python REPL"), "Shift+Return"), QKeySequence(), [this] { runSelectionInPythonRepl(); },
+		QStringLiteral("play"));
+	addCommand(run, tr("Python: Create Environment"), QKeySequence(), [this] { createPythonEnvironment(); }, QStringLiteral("plus"));
 	run->addSeparator();
 	addCommand(run, tr("Restart Language Server"), QKeySequence(), [this] {
 		if (auto *tab = currentCodeTab()) {
@@ -879,7 +902,11 @@ void MainWindow::buildStatusBar()
 	m_themeStatus = new QToolButton(m_statusBar);
 	m_themeStatus->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
 	m_themeStatus->setIconSize(QSize(14, 14));
-	auto *encoding = new QLabel(QStringLiteral("UTF-8"), m_statusBar);
+	m_pythonStatus = new QToolButton(m_statusBar);
+	m_pythonStatus->setToolTip(tr("Select Python Interpreter"));
+	m_pythonStatus->hide();
+	m_encodingStatus = new QLabel(QStringLiteral("UTF-8"), m_statusBar);
+	auto *encoding = m_encodingStatus;
 
 	m_debugStatus = new QLabel(m_statusBar);
 	m_debugStatus->setStyleSheet(QStringLiteral("color: %1;").arg(RYTE_THEME.theme().color("warning").name()));
@@ -892,6 +919,7 @@ void MainWindow::buildStatusBar()
 	layout->addWidget(m_indentStatus);
 	layout->addWidget(encoding);
 	layout->addWidget(m_languageStatus);
+	layout->addWidget(m_pythonStatus);
 	layout->addWidget(m_lspStatus);
 	layout->addWidget(m_themeStatus);
 	static_cast<QVBoxLayout *>(m_backdrop->layout())->addWidget(m_statusBar);
@@ -901,6 +929,8 @@ void MainWindow::buildStatusBar()
 	connect(m_problemStatus, &QToolButton::clicked, this, [this] { showBottomTab(ProblemsTab); });
 	connect(m_themeStatus, &QToolButton::clicked, this, &MainWindow::themePicker);
 	connect(m_languageStatus, &QToolButton::clicked, this, &MainWindow::languagePicker);
+	connect(m_pythonStatus, &QToolButton::clicked, this, &MainWindow::pythonInterpreterPicker);
+	connect(PythonEnv::notifier(), &PythonEnv::Notifier::interpreterChanged, this, &MainWindow::updateStatus);
 	updateStatus();
 }
 
@@ -908,12 +938,12 @@ void MainWindow::applyWindowChrome()
 {
 #ifdef Q_OS_WIN
 	const HWND hwnd = reinterpret_cast<HWND>(winId());
-	const BOOL dark = RYTE_THEME.theme().dark ? TRUE : FALSE;
+	const BOOL dark = RYTE_THEME.theme().dark && Settings::boolValue("window.nativeTitleBar") ? TRUE : FALSE;
 	DwmSetWindowAttribute(hwnd, 20 /* DWMWA_USE_IMMERSIVE_DARK_MODE */, &dark, sizeof(dark));
 	const int round = 2; /* DWMWCP_ROUND */
 	DwmSetWindowAttribute(hwnd, 33 /* DWMWA_WINDOW_CORNER_PREFERENCE */, &round, sizeof(round));
 	const QColor bg = RYTE_THEME.theme().color("background");
-	const COLORREF caption = RGB(bg.red(), bg.green(), bg.blue());
+	const COLORREF caption = Settings::boolValue("window.nativeTitleBar") ? RGB(bg.red(), bg.green(), bg.blue()) : 0xFFFFFFFF /* DWMWA_COLOR_DEFAULT */;
 	DwmSetWindowAttribute(hwnd, 35 /* DWMWA_CAPTION_COLOR */, &caption, sizeof(caption));
 #endif
 }
@@ -939,9 +969,8 @@ void MainWindow::changeEvent(QEvent *event)
 QTabWidget *MainWindow::createGroup()
 {
 	auto *group = new QTabWidget(m_editorSplit);
-	group->setTabsClosable(true);
-	group->setMovable(true);
 	group->setDocumentMode(true);
+	applyGroupSettings(group);
 	group->setElideMode(Qt::ElideMiddle);
 	group->tabBar()->setExpanding(false);
 	group->tabBar()->setUsesScrollButtons(true);
@@ -972,7 +1001,7 @@ QTabWidget *MainWindow::createGroup()
 	connect(group, &QTabWidget::tabCloseRequested, this, [this, group](int index) { closeTab(group, index); });
 	connect(group, &QTabWidget::currentChanged, this, [this, group](int index) {
 		if (index >= 0) {
-			Anim::fadeIn(group->widget(index), 170);
+			Anim::fadeIn(group->widget(index), Anim::ms("animation.tabs", 170));
 		}
 		if (group == m_activeGroup) {
 			onCurrentTabChanged();
@@ -1050,7 +1079,7 @@ void MainWindow::splitEditor()
 	const int index = int(m_groups.indexOf(m_activeGroup));
 	QTabWidget *target = index + 1 < m_groups.size() ? m_groups.at(index + 1) : nullptr;
 	if (!target) {
-		target = m_groups.size() >= 4 ? m_groups.last() : createGroup();
+		target = m_groups.size() >= qMax(1, Settings::intValue("workbench.editor.maxGroups")) ? m_groups.last() : createGroup();
 	}
 	EditorTab *copy = nullptr;
 	auto *source = qobject_cast<CodeEditorTab *>(tab);
@@ -1096,12 +1125,11 @@ void MainWindow::openFolder(const QString &path)
 	if (!m_root.isEmpty()) {
 		m_terminal->setWorkingDirectory(m_root);
 		addRecentFolder(m_root);
-		setWindowTitle(QStringLiteral("%1 — RYTE").arg(QFileInfo(m_root).fileName()));
 		QSettings().setValue(QStringLiteral("session/folder"), m_root);
 	} else {
-		setWindowTitle(QStringLiteral("RYTE"));
 		QSettings().remove(QStringLiteral("session/folder"));
 	}
+	updateWindowTitle();
 	for (EditorTab *t : allTabs()) {
 		if (auto *tab = qobject_cast<CodeEditorTab *>(t)) {
 			const bool primaryView = !tab->editor()->isDocumentShared() || tab->editor()->property("ryteAnnounced").toBool();
@@ -1139,13 +1167,19 @@ void MainWindow::wireCodeTab(CodeEditorTab *code)
 		m_cursorStatus->setText(text);
 	});
 	connect(editor, &CodeEditor::statusMessage, this, [this](const QString &m) { notify(m); });
+	connect(editor, &CodeEditor::replRequested, this, &MainWindow::runSelectionInPythonRepl);
 	connect(code, &CodeEditorTab::breadcrumbFileClicked, this, [this](const QString &path) {
 		showSidePanel(ExplorerPanelIndex);
 		m_explorer->revealFile(path);
 	});
 	connect(editor->document(), &QTextDocument::contentsChanged, this, [this] {
-		if (QSettings().value(QStringLiteral("editor/autoSave")).toString() == QLatin1String("afterDelay")) {
-			m_autoSaveTimer.start(1000);
+		if (Settings::stringValue("files.autoSave") == QLatin1String("afterDelay")) {
+			m_autoSaveTimer.start(qMax(100, Settings::intValue("files.autoSaveDelay")));
+		}
+	});
+	connect(code, &CodeEditorTab::fileDeleted, this, [this, code] {
+		if (Settings::boolValue("workbench.editor.closeOnFileDelete") && !code->isModified()) {
+			closeTab(code);
 		}
 	});
 }
@@ -1190,8 +1224,9 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 	} else if (Languages::isImageFile(abs)) {
 		tab = new ImageViewer(abs, m_activeGroup);
 	} else {
-		if (fi.size() > 50 * 1024 * 1024) {
-			notify(tr("%1 is too large to open (over 50 MB)").arg(fi.fileName()), Toast::Warning);
+		const int maxMb = qMax(1, Settings::intValue("files.maxSizeMB"));
+		if (fi.size() > qint64(maxMb) * 1024 * 1024) {
+			notify(tr("%1 is too large to open (over %2 MB)").arg(fi.fileName()).arg(maxMb), Toast::Warning);
 			return nullptr;
 		}
 		auto *code = new CodeEditorTab(abs, m_activeGroup);
@@ -1210,7 +1245,7 @@ void MainWindow::addTab(EditorTab *tab, bool focus, QTabWidget *group)
 	if (!group) {
 		group = m_activeGroup;
 	}
-	const int index = group->addTab(tab, RYTE_THEME.icon(tab->iconName()), tab->title());
+	const int index = group->addTab(tab, Settings::boolValue("workbench.editor.showIcons") ? RYTE_THEME.icon(tab->iconName()) : QIcon(), tab->title());
 	group->setTabToolTip(index, tab->filePath().isEmpty() ? tab->title() : QDir::toNativeSeparators(tab->filePath()));
 	connect(tab, &EditorTab::titleChanged, this, [this, tab] { updateTabTitle(tab); });
 	connect(tab, &EditorTab::modificationChanged, this, [this, tab] { updateTabTitle(tab); });
@@ -1233,7 +1268,11 @@ void MainWindow::updateTabTitle(EditorTab *tab)
 		return;
 	}
 	const int index = g->indexOf(tab);
-	g->setTabText(index, tab->isModified() ? QStringLiteral("● ") + tab->title() : tab->title());
+	const bool mark = tab->isModified() && Settings::boolValue("workbench.editor.highlightModifiedTabs");
+	g->setTabText(index, mark ? QStringLiteral("● ") + tab->title() : tab->title());
+	if (tab == currentTab()) {
+		updateWindowTitle();
+	}
 	g->setTabToolTip(index, tab->filePath().isEmpty() ? tab->title() : QDir::toNativeSeparators(tab->filePath()));
 }
 
@@ -1256,11 +1295,12 @@ void MainWindow::onCurrentTabChanged()
 	if (code) {
 		const QTextCursor c = code->editor()->textCursor();
 		m_cursorStatus->setText(tr("Ln %1, Col %2").arg(c.blockNumber() + 1).arg(c.positionInBlock() + 1));
-		if (!code->filePath().isEmpty()) {
+		if (!code->filePath().isEmpty() && Settings::boolValue("explorer.autoReveal")) {
 			m_explorer->revealFile(code->filePath());
 		}
 	}
 	m_outline->setSource(code);
+	updateWindowTitle();
 	if (m_debugPanel) {
 		const QString file = code ? code->filePath() : QString();
 		const bool debuggable = !file.isEmpty() && DebugManager::instance().canDebug(file);
@@ -1373,6 +1413,10 @@ void MainWindow::closeOtherTabs()
 void MainWindow::newUntitled()
 {
 	auto *tab = CodeEditorTab::untitled(tr("Untitled-%1").arg(++m_untitledCounter), m_activeGroup);
+	const QString defaultLanguage = Settings::stringValue("files.defaultLanguage");
+	if (!defaultLanguage.isEmpty()) {
+		tab->editor()->setLanguage(Languages::byId(defaultLanguage));
+	}
 	wireCodeTab(tab);
 	addTab(tab);
 }
@@ -1423,13 +1467,17 @@ void MainWindow::openSettings()
 			QProcess::startDetached(program, {});
 		}
 	});
-	connect(page, &SettingsPage::settingsChanged, this, [this] {
-		for (EditorTab *tab : allTabs()) {
-			if (auto *code = qobject_cast<CodeEditorTab *>(tab)) {
-				code->editor()->applySettings();
+	// Editors and panels follow Settings::notifier() themselves.
+	connect(page, &SettingsPage::settingsChanged, this, &MainWindow::updateStatus);
+	connect(page, &SettingsPage::openFileRequested, this, [this](const QString &path) {
+		if (!QFileInfo::exists(path)) {
+			QDir().mkpath(QFileInfo(path).absolutePath());
+			QFile f(path);
+			if (f.open(QIODevice::WriteOnly)) {
+				f.write("{\n}\n");
 			}
 		}
-		updateStatus();
+		openFile(path);
 	});
 	addTab(page);
 }
@@ -1441,8 +1489,13 @@ void MainWindow::openMarkdownPreview()
 		notify(tr("Open a Markdown file to preview it"), Toast::Warning);
 		return;
 	}
+	if (!Settings::boolValue("markdown.preview.openToSide")) {
+		addTab(new MarkdownPreview(code, m_activeGroup));
+		return;
+	}
 	const int index = int(m_groups.indexOf(m_activeGroup));
-	QTabWidget *target = index + 1 < m_groups.size() ? m_groups.at(index + 1) : createGroup();
+	QTabWidget *target = index + 1 < m_groups.size() ? m_groups.at(index + 1)
+		: m_groups.size() >= qMax(1, Settings::intValue("workbench.editor.maxGroups")) ? m_groups.last() : createGroup();
 	addTab(new MarkdownPreview(code, target), true, target);
 	QList<int> sizes;
 	for (int i = 0; i < m_groups.size(); ++i) {
@@ -1484,7 +1537,8 @@ void MainWindow::applyWorkspaceEdit(const LspWorkspaceEdit &edit)
 
 void MainWindow::animateCard(QFrame *card, bool visible, bool horizontal, int *size, int minimum, bool animate)
 {
-	const int ms = animate ? 230 : 0;
+	const bool sideCard = card == m_sideCard || card == m_secondaryCard;
+	const int ms = animate ? Anim::ms(sideCard ? "animation.sideBar" : "animation.panel", 230) : 0;
 	if (visible) {
 		const int target = qMax(minimum, *size);
 		if (horizontal) {
@@ -1634,16 +1688,26 @@ void MainWindow::quickOpen()
 		}
 	}
 	if (!m_root.isEmpty()) {
-		static const QStringList skip = { ".git", "node_modules", "build", "out", ".gradle", ".idea", "bin", "obj", "__pycache__", ".venv", "venv", "target" };
+		const QStringList skip = Settings::listValue("search.exclude") + Settings::listValue("files.exclude");
+		QList<QRegularExpression> skipPatterns;
+		for (const QString &pattern : skip) {
+			skipPatterns << QRegularExpression(QRegularExpression::wildcardToRegularExpression(pattern.trimmed()), QRegularExpression::CaseInsensitiveOption);
+		}
 		QDirIterator it(m_root, QDir::Files | QDir::Hidden, QDirIterator::Subdirectories);
 		const QDir root(m_root);
-		while (it.hasNext() && items.size() < 30000) {
+		const int limit = qMax(1000, Settings::intValue("quickOpen.maxFiles"));
+		while (it.hasNext() && items.size() < limit) {
 			const QString path = it.next();
 			const QString rel = root.relativeFilePath(path);
 			bool skipped = false;
 			for (const QString &part : rel.split(QLatin1Char('/'))) {
-				if (skip.contains(part)) {
-					skipped = true;
+				for (const QRegularExpression &re : skipPatterns) {
+					if (re.match(part).hasMatch()) {
+						skipped = true;
+						break;
+					}
+				}
+				if (skipped) {
 					break;
 				}
 			}
@@ -1761,7 +1825,9 @@ void MainWindow::cloneRepository()
 	if (!ok || url.isEmpty()) {
 		return;
 	}
-	const QString parent = QFileDialog::getExistingDirectory(this, tr("Choose a folder to clone into"), QDir::homePath());
+	const QString cloneDir = Settings::stringValue("git.defaultCloneDirectory");
+	const QString parent = QFileDialog::getExistingDirectory(this, tr("Choose a folder to clone into"),
+		!cloneDir.isEmpty() && QDir(cloneDir).exists() ? cloneDir : QDir::homePath());
 	if (parent.isEmpty()) {
 		return;
 	}
@@ -1775,7 +1841,9 @@ void MainWindow::cloneRepository()
 	GitService::instance().clone(url, target, [this, target](bool success, const QString &out) {
 		if (success) {
 			notify(tr("Cloned into %1").arg(target), Toast::Success);
-			openFolder(target);
+			if (Settings::boolValue("git.openAfterClone")) {
+				openFolder(target);
+			}
 		} else {
 			notify(tr("Clone failed: %1").arg(out.trimmed().section(QLatin1Char('\n'), -1)), Toast::Error);
 		}
@@ -1801,7 +1869,9 @@ void MainWindow::runProject(int action)
 		}
 		return;
 	}
-	saveAll();
+	if (Settings::boolValue("run.saveBeforeRun")) {
+		saveAll();
+	}
 	const bool cmake = QFileInfo::exists(m_root + QStringLiteral("/CMakeLists.txt"));
 	m_runAfterBuild = cmake && act == ProjectTools::Action::Run;
 	runInTerminal(command, cwd);
@@ -1814,7 +1884,9 @@ void MainWindow::runCurrentFile()
 		notify(tr("Open a source file to run it"), Toast::Warning);
 		return;
 	}
-	saveTab(tab);
+	if (Settings::boolValue("run.saveBeforeRun")) {
+		saveTab(tab);
+	}
 	QString cwd;
 	const QString command = ProjectTools::runFileCommand(tab->filePath(), m_root, &cwd);
 	if (command.isEmpty()) {
@@ -1841,10 +1913,16 @@ void MainWindow::startDebugging()
 		notify(tr("Debugging isn't available for %1 files yet").arg(tab->editor()->language().name), Toast::Warning);
 		return;
 	}
-	saveAll();
+	if (Settings::boolValue("debug.saveBeforeStart")) {
+		saveAll();
+	}
 	m_debugConsole->clear();
-	showSidePanel(DebugPanelIndex);
-	showBottomTab(DebugConsoleTab);
+	if (Settings::boolValue("debug.openDebugView")) {
+		showSidePanel(DebugPanelIndex);
+	}
+	if (Settings::boolValue("debug.openDebugConsole")) {
+		showBottomTab(DebugConsoleTab);
+	}
 	debug.start(tab->filePath(), m_root);
 }
 
@@ -1863,8 +1941,10 @@ void MainWindow::wireDebugger()
 		if (auto *code = qobject_cast<CodeEditorTab *>(openFile(path))) {
 			code->editor()->setExecutionLine(line);
 		}
-		raise();
-		activateWindow();
+		if (Settings::boolValue("debug.focusWindowOnBreak")) {
+			raise();
+			activateWindow();
+		}
 	});
 	connect(&debug, &DebugManager::executionCleared, this, [this] {
 		for (EditorTab *t : allTabs()) {
@@ -1878,7 +1958,7 @@ void MainWindow::wireDebugger()
 			return;
 		}
 		const auto &d = DebugManager::instance();
-		m_debugStatus->setVisible(state != DebugManager::State::Idle);
+		m_debugStatus->setVisible(state != DebugManager::State::Idle && Settings::boolValue("debug.showInStatusBar"));
 		const QString what = state == DebugManager::State::Preparing ? tr("preparing") : state == DebugManager::State::Stopped ? tr("paused") : tr("running");
 		m_debugStatus->setText(tr("Debugging %1 (%2)").arg(d.sessionName(), what));
 	});
@@ -1886,8 +1966,177 @@ void MainWindow::wireDebugger()
 
 void MainWindow::runInTerminal(const QString &command, const QString &cwd)
 {
-	showBottomTab(TerminalTab);
+	if (Settings::boolValue("run.focusTerminal")) {
+		showBottomTab(TerminalTab);
+	}
+	if (Settings::boolValue("run.clearTerminal")) {
+		m_terminal->clear();
+	}
 	m_terminal->runCommand(command, cwd.isEmpty() ? m_root : cwd);
+}
+
+// ---------------------------------------------------------------------------
+// Python
+// ---------------------------------------------------------------------------
+
+void MainWindow::pythonInterpreterPicker()
+{
+	const QString root = m_root;
+	const QString current = PythonEnv::interpreter(root);
+	notify(tr("Looking for Python interpreters…"));
+	QPointer<MainWindow> self(this);
+	(void)QtConcurrent::run([self, root, current] {
+		const QList<PythonEnv::Interpreter> found = PythonEnv::discover(root, true);
+		QMetaObject::invokeMethod(qApp, [self, root, current, found] {
+			if (!self) {
+				return;
+			}
+			QList<PaletteItem> items;
+			for (const PythonEnv::Interpreter &i : found) {
+				QString label = QStringLiteral("Python ") + i.version;
+				if (!i.name.isEmpty()) {
+					label += QStringLiteral(" ('%1')").arg(i.name);
+				}
+				QString detail = i.kind + QStringLiteral("  ·  ") + QDir::toNativeSeparators(i.path);
+				if (CodeEditorTab::samePath(i.path, current)) {
+					detail = self->tr("current") + QStringLiteral("  ·  ") + detail;
+				}
+				const QString path = i.path;
+				items << PaletteItem { label, detail, QStringLiteral("file-code"), [root, path] { PythonEnv::select(root, path); } };
+			}
+			items << PaletteItem { self->tr("Enter interpreter path…"), QString(), QStringLiteral("folder"), [self, root] {
+				if (!self) {
+					return;
+				}
+				const QString path = QFileDialog::getOpenFileName(self, self->tr("Select Python Interpreter"), root,
+					Env::isWindows() ? QStringLiteral("python*.exe") : QString());
+				if (!path.isEmpty()) {
+					PythonEnv::select(root, path);
+				}
+			} };
+			if (!root.isEmpty()) {
+				items << PaletteItem { self->tr("Create Virtual Environment (.venv)…"), QString(), QStringLiteral("plus"), [self] {
+					if (self) {
+						self->createPythonEnvironment();
+					}
+				} };
+			}
+			self->m_palette->open(items, self->tr("Select Python interpreter (%n found)", nullptr, int(found.size())));
+		}, Qt::QueuedConnection);
+	});
+}
+
+void MainWindow::createPythonEnvironment()
+{
+	if (m_root.isEmpty()) {
+		notify(tr("Open a folder first"), Toast::Warning);
+		return;
+	}
+	const QString base = PythonEnv::interpreter(m_root);
+	if (base.isEmpty()) {
+		notify(tr("Python was not found on PATH"), Toast::Error);
+		return;
+	}
+	const QString venv = QDir(m_root).filePath(QStringLiteral(".venv"));
+	QString command = ProjectTools::quote(QDir::toNativeSeparators(base)) + QStringLiteral(" -m venv .venv");
+	if (QFileInfo::exists(QDir(m_root).filePath(QStringLiteral("requirements.txt")))) {
+		const QString venvPython = venv + (Env::isWindows() ? QStringLiteral("/Scripts/python.exe") : QStringLiteral("/bin/python"));
+		command += QStringLiteral(" && ") + ProjectTools::quote(QDir::toNativeSeparators(venvPython)) + QStringLiteral(" -m pip install -r requirements.txt");
+	}
+	m_pendingVenv = venv;
+	runInTerminal(command, m_root);
+}
+
+void MainWindow::startPythonRepl(const QString &thenSend)
+{
+	const QString python = PythonEnv::interpreter(m_root);
+	if (python.isEmpty()) {
+		notify(tr("Python was not found on PATH"), Toast::Error);
+		return;
+	}
+	QString command = ProjectTools::quote(QDir::toNativeSeparators(python)) + QStringLiteral(" -i -u");
+	const QString startup = Settings::stringValue("python.repl.startupCommand").trimmed();
+	if (!startup.isEmpty()) {
+		QString escaped = startup;
+		escaped.replace(QLatin1Char('"'), QLatin1String("\\\""));
+		command += QStringLiteral(" -c \"%1\"").arg(escaped);
+	}
+	m_replCommand = command;
+	showBottomTab(TerminalTab);
+	m_terminal->runCommand(command, m_root.isEmpty() ? QString() : m_root);
+	m_terminal->focusInput();
+	if (!thenSend.isEmpty()) {
+		m_terminal->sendInput(thenSend);
+	}
+}
+
+void MainWindow::runSelectionInPythonRepl()
+{
+	auto *tab = currentCodeTab();
+	if (!tab) {
+		return;
+	}
+	CodeEditor *editor = tab->editor();
+	QTextCursor c = editor->textCursor();
+	QString code;
+	if (c.hasSelection()) {
+		code = c.selectedText().replace(QChar::ParagraphSeparator, QLatin1Char('\n'));
+	} else {
+		// The current line; a line opening a block ("def f():", "for ...:") takes the whole block.
+		QTextBlock block = c.block();
+		code = block.text();
+		const auto indentOf = [](const QString &s) {
+			int n = 0;
+			while (n < s.size() && s[n].isSpace()) {
+				++n;
+			}
+			return n;
+		};
+		const int baseIndent = indentOf(code);
+		if (code.trimmed().endsWith(QLatin1Char(':'))) {
+			QTextBlock next = block.next();
+			while (next.isValid() && (next.text().trimmed().isEmpty() || indentOf(next.text()) > baseIndent)) {
+				code += QLatin1Char('\n') + next.text();
+				block = next;
+				next = next.next();
+			}
+		}
+		// Like VS Code: move past what was sent so Shift+Enter walks through the file.
+		c.setPosition(block.position());
+		c.movePosition(QTextCursor::NextBlock);
+		editor->setTextCursor(c);
+	}
+	// Strip the common indentation so a nested block can be sent on its own.
+	QStringList lines = code.split(QLatin1Char('\n'));
+	int common = INT_MAX;
+	for (const QString &l : lines) {
+		if (!l.trimmed().isEmpty()) {
+			int n = 0;
+			while (n < l.size() && l[n].isSpace()) {
+				++n;
+			}
+			common = qMin(common, n);
+		}
+	}
+	if (common != INT_MAX && common > 0) {
+		for (QString &l : lines) {
+			l = l.mid(qMin(common, int(l.size())));
+		}
+	}
+	lines.erase(std::remove_if(lines.begin(), lines.end(), [](const QString &l) { return l.trimmed().isEmpty(); }), lines.end());
+	if (lines.isEmpty()) {
+		return;
+	}
+	QString payload = lines.join(QLatin1Char('\n')) + QLatin1Char('\n');
+	if (lines.size() > 1) {
+		payload += QLatin1Char('\n'); // end the compound statement
+	}
+	showBottomTab(TerminalTab);
+	if (!m_replCommand.isEmpty() && m_terminal->currentCommand() == m_replCommand) {
+		m_terminal->sendInput(payload);
+	} else {
+		startPythonRepl(payload);
+	}
 }
 
 void MainWindow::appendOutput(const QString &text)
@@ -1906,7 +2155,7 @@ void MainWindow::addRecentFolder(const QString &path)
 	QStringList recent = s.value(QStringLiteral("recentFolders")).toStringList();
 	recent.removeAll(path);
 	recent.prepend(path);
-	while (recent.size() > 12) {
+	while (recent.size() > qMax(1, Settings::intValue("workbench.recentLimit"))) {
 		recent.removeLast();
 	}
 	s.setValue(QStringLiteral("recentFolders"), recent);
@@ -1959,6 +2208,10 @@ void MainWindow::updateStatus()
 		m_branchStatus->hide();
 	}
 
+	m_problemStatus->setVisible(Settings::boolValue("problems.showInStatusBar"));
+	m_themeStatus->setVisible(Settings::boolValue("workbench.statusBar.showTheme"));
+	m_encodingStatus->setVisible(currentCodeTab() && Settings::boolValue("workbench.statusBar.showEncoding"));
+	m_lspStatus->setVisible(Settings::boolValue("workbench.statusBar.showLanguageServer"));
 	const int errors = m_problems->errorCount();
 	const int warnings = m_problems->warningCount();
 	m_problemStatus->setIcon(RYTE_THEME.icon(QStringLiteral("error"), errors ? t.color("error") : t.color("statusBarText")));
@@ -1970,9 +2223,31 @@ void MainWindow::updateStatus()
 	if (auto *code = currentCodeTab()) {
 		const LanguageDef &lang = code->editor()->language();
 		m_languageStatus->setText(lang.name);
-		QSettings s;
-		const int tabSize = s.value(QStringLiteral("editor/tabSize"), 4).toInt();
-		m_indentStatus->setText(s.value(QStringLiteral("editor/insertSpaces"), true).toBool() ? tr("Spaces: %1").arg(tabSize) : tr("Tab Size: %1").arg(tabSize));
+		const bool python = lang.id == QLatin1String("python") && Settings::boolValue("python.showInterpreterInStatusBar");
+		m_pythonStatus->setVisible(python);
+		if (python) {
+			const QString interpreter = PythonEnv::interpreter(m_root);
+			if (interpreter.isEmpty()) {
+				m_pythonStatus->setText(tr("Select Interpreter"));
+			} else {
+				m_pythonStatus->setText(PythonEnv::label(interpreter));
+				m_pythonStatus->setToolTip(QDir::toNativeSeparators(interpreter));
+				if (PythonEnv::label(interpreter) == QLatin1String("Python")) {
+					// Probe the version off the UI thread, then refresh.
+					QPointer<MainWindow> self(this);
+					(void)QtConcurrent::run([self, interpreter] {
+						PythonEnv::version(interpreter);
+						QMetaObject::invokeMethod(qApp, [self] {
+							if (self) {
+								self->updateStatus();
+							}
+						}, Qt::QueuedConnection);
+					});
+				}
+			}
+		}
+		const EditorOptions &opt = code->editor()->options();
+		m_indentStatus->setText(opt.insertSpaces ? tr("Spaces: %1").arg(opt.tabSize) : tr("Tab Size: %1").arg(opt.tabSize));
 		const QString serverId = LanguageServers::serverForLanguage(lang.id);
 		if (serverId.isEmpty()) {
 			m_lspStatus->clear();
@@ -1981,10 +2256,11 @@ void MainWindow::updateStatus()
 			m_lspStatus->setText(QStringLiteral("{ } %1").arg(status == QLatin1String("ready") ? serverId
 																								 : serverId + QStringLiteral(": ") + LanguageServers::instance().statusText(serverId)));
 		}
-		m_cursorStatus->show();
-		m_indentStatus->show();
+		m_cursorStatus->setVisible(Settings::boolValue("workbench.statusBar.showCursorPosition"));
+		m_indentStatus->setVisible(Settings::boolValue("workbench.statusBar.showIndentation"));
 	} else {
 		m_languageStatus->setText(QString());
+		m_pythonStatus->hide();
 		m_lspStatus->clear();
 		m_cursorStatus->hide();
 		m_indentStatus->hide();
@@ -2010,6 +2286,10 @@ void MainWindow::showAbout()
 
 void MainWindow::restoreSession()
 {
+	if (!Settings::boolValue("workbench.restoreSession")) {
+		ensureWelcome();
+		return;
+	}
 	QSettings s;
 	const QString folder = s.value(QStringLiteral("session/folder")).toString();
 	if (!folder.isEmpty() && QDir(folder).exists()) {
@@ -2031,7 +2311,12 @@ void MainWindow::restoreSession()
 void MainWindow::ensureWelcome()
 {
 	if (allTabs().isEmpty()) {
-		showWelcome();
+		const QString startup = Settings::stringValue("workbench.startupEditor");
+		if (startup == QLatin1String("newUntitledFile")) {
+			newUntitled();
+		} else if (startup != QLatin1String("none")) {
+			showWelcome();
+		}
 	}
 	if (m_panelVisible) {
 		m_bottomTabs->setCurrentIndex(TerminalTab);
@@ -2064,8 +2349,13 @@ void MainWindow::closeEvent(QCloseEvent *event)
 		if (answer == QMessageBox::SaveAll) {
 			saveAll();
 		}
+	} else if (Settings::boolValue("window.confirmBeforeClose")
+		&& QMessageBox::question(this, tr("Quit RYTE"), tr("Close the window?")) != QMessageBox::Yes) {
+		event->ignore();
+		return;
 	}
 	QSettings s;
+	s.setValue(QStringLiteral("window/fullscreen"), isFullScreen());
 	QStringList files;
 	for (EditorTab *tab : allTabs()) {
 		if (!tab->filePath().isEmpty() && !qobject_cast<MarkdownPreview *>(tab) && !files.contains(tab->filePath())) {
@@ -2096,5 +2386,116 @@ void MainWindow::dropEvent(QDropEvent *event)
 		} else {
 			openFile(path);
 		}
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Settings
+// ---------------------------------------------------------------------------
+
+void MainWindow::applyGroupSettings(QTabWidget *group)
+{
+	group->setTabsClosable(Settings::stringValue("workbench.editor.tabCloseButton") != QLatin1String("off"));
+	group->setMovable(Settings::boolValue("workbench.editor.tabsMovable"));
+	group->tabBar()->setVisible(Settings::boolValue("workbench.editor.showTabs"));
+	group->tabBar()->setSelectionBehaviorOnRemove(Settings::boolValue("workbench.editor.focusRecentOnClose") ? QTabBar::SelectPreviousTab : QTabBar::SelectRightTab);
+}
+
+void MainWindow::updateWindowTitle()
+{
+	QString title = Settings::stringValue("window.title");
+	if (title.trimmed().isEmpty()) {
+		title = QStringLiteral("${folder} — RYTE");
+	}
+	EditorTab *tab = currentTab();
+	const QString folder = m_root.isEmpty() ? QString() : QFileInfo(m_root).fileName();
+	const QString file = tab ? tab->title() : QString();
+	title.replace(QLatin1String("${folder}"), folder);
+	title.replace(QLatin1String("${file}"), file);
+	title.replace(QLatin1String("${dirty}"), tab && tab->isModified() ? QStringLiteral("●") : QString());
+	// Tidy separators left over by empty variables.
+	title = title.trimmed();
+	for (const QString &sep : { QStringLiteral("—"), QStringLiteral("-"), QStringLiteral("·"), QStringLiteral("|") }) {
+		while (title.startsWith(sep)) {
+			title = title.mid(sep.size()).trimmed();
+		}
+		while (title.endsWith(sep)) {
+			title.chop(sep.size());
+			title = title.trimmed();
+		}
+	}
+	setWindowTitle(title.isEmpty() ? QStringLiteral("RYTE") : title);
+}
+
+void MainWindow::applyWorkbenchSettings(const QString &key)
+{
+	const bool all = key.isEmpty();
+	const auto is = [&](const char *prefix) { return all || key.startsWith(QLatin1String(prefix)); };
+
+	if (is("workbench.sideBar.location")) {
+		const Side side = Settings::stringValue("workbench.sideBar.location") == QLatin1String("right") ? Side::Right : Side::Left;
+		if (side != m_sidebarSide) {
+			setSidebarSide(side);
+		}
+	}
+	if (is("workbench.panel.defaultLocation") && !all) {
+		const QString v = Settings::stringValue("workbench.panel.defaultLocation");
+		const PanelPosition position = v == QLatin1String("left") ? PanelPosition::Left : v == QLatin1String("right") ? PanelPosition::Right : PanelPosition::Bottom;
+		if (position != m_panelPosition) {
+			setPanelPosition(position);
+		}
+	}
+	if (is("workbench.activityBar.visible")) {
+		m_activityVisible = Settings::boolValue("workbench.activityBar.visible");
+		m_activityBar->setVisible(m_activityVisible && !m_zen);
+	}
+	if (is("workbench.statusBar")) {
+		m_statusVisible = Settings::boolValue("workbench.statusBar.visible");
+		m_statusBar->setVisible(m_statusVisible && !m_zen);
+		updateStatus();
+	}
+	if (is("problems.") || is("workbench.statusBar")) {
+		updateStatus();
+	}
+	if (is("workbench.commandCenter")) {
+		m_commandCenter->setVisible(Settings::boolValue("workbench.commandCenter"));
+	}
+	if (is("workbench.layoutControl")) {
+		const bool on = Settings::boolValue("workbench.layoutControl");
+		for (QToolButton *b : { m_layoutButton, m_primaryButton, m_panelButton, m_secondaryButton }) {
+			b->setVisible(on);
+		}
+	}
+	if (is("workbench.editor.")) {
+		for (QTabWidget *g : m_groups) {
+			applyGroupSettings(g);
+			for (int i = 0; i < g->count(); ++i) {
+				if (auto *tab = qobject_cast<EditorTab *>(g->widget(i))) {
+					g->setTabIcon(i, Settings::boolValue("workbench.editor.showIcons") ? RYTE_THEME.icon(tab->iconName()) : QIcon());
+					updateTabTitle(tab);
+				}
+			}
+		}
+	}
+	if (is("window.title")) {
+		updateWindowTitle();
+	}
+	if (is("window.nativeTitleBar") && !all) {
+		applyWindowChrome();
+	}
+	if (is("window.menuBarVisibility")) {
+#ifndef Q_OS_MACOS
+		menuBar()->setVisible(Settings::stringValue("window.menuBarVisibility") != QLatin1String("hidden"));
+#endif
+	}
+	if (is("workbench.recentLimit") && !all) {
+		QSettings s;
+		QStringList recent = s.value(QStringLiteral("recentFolders")).toStringList();
+		recent = recent.mid(0, qMax(1, Settings::intValue("workbench.recentLimit")));
+		s.setValue(QStringLiteral("recentFolders"), recent);
+		rebuildRecentMenu();
+	}
+	if (is("workbench.welcome") && m_welcome) {
+		m_welcome->refreshRecent();
 	}
 }

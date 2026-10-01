@@ -42,6 +42,7 @@ public:
 	static bool samePath(const QString &a, const QString &b);
 
 signals:
+	void fileDeleted();
 	void symbolsChanged();
 	void breadcrumbFileClicked(const QString &path);
 
@@ -66,6 +67,8 @@ private:
 	bool m_crlf = false;
 	bool m_bom = false;
 	bool m_saving = false;
+	bool m_formatPass = false;
+	bool m_tooLarge = false;
 	QFileSystemWatcher m_watcher;
 	QList<LspSymbol> m_symbols;
 	QTimer m_symbolTimer;

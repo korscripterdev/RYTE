@@ -1,41 +1,48 @@
 #include "ui/SettingsPage.h"
 
 #include "core/I18n.h"
-#include "lsp/LanguageServers.h"
+#include "core/Settings.h"
+#include "editor/Languages.h"
+#include "theme/ThemeManager.h"
 
 #include <QCheckBox>
+#include <QColorDialog>
 #include <QComboBox>
-#include <QFileDialog>
-#include <QFormLayout>
+#include <QDoubleSpinBox>
+#include <QFontDatabase>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QLineEdit>
+#include <QListWidget>
 #include <QMessageBox>
+#include <QPlainTextEdit>
 #include <QPushButton>
 #include <QScrollArea>
-#include <QSettings>
+#include <QScrollBar>
 #include <QSpinBox>
+#include <QSplitter>
+#include <QTimer>
+#include <QToolButton>
 #include <QVBoxLayout>
 
 namespace {
 
-QFrame *card(QVBoxLayout *parent, const QString &title, QFormLayout **form)
+constexpr int kControlWidth = 380;
+
+QString listToText(const QStringList &list)
 {
-	auto *c = new QFrame;
-	c->setObjectName(QStringLiteral("Card"));
-	auto *layout = new QVBoxLayout(c);
-	layout->setContentsMargins(18, 14, 18, 16);
-	auto *heading = new QLabel(title, c);
-	QFont f = heading->font();
-	f.setBold(true);
-	heading->setFont(f);
-	layout->addWidget(heading);
-	*form = new QFormLayout;
-	(*form)->setHorizontalSpacing(24);
-	(*form)->setVerticalSpacing(10);
-	layout->addLayout(*form);
-	parent->addWidget(c);
-	return c;
+	return list.join(QLatin1Char('\n'));
+}
+
+QStringList textToList(const QString &text)
+{
+	QStringList out;
+	for (const QString &line : text.split(QLatin1Char('\n'))) {
+		if (!line.trimmed().isEmpty()) {
+			out << line.trimmed();
+		}
+	}
+	return out;
 }
 
 } // namespace
@@ -44,44 +51,55 @@ SettingsPage::SettingsPage(QWidget *parent)
 	: EditorTab(parent)
 {
 	auto *outer = new QVBoxLayout(this);
-	outer->setContentsMargins(0, 0, 0, 0);
-	auto *scroll = new QScrollArea(this);
-	scroll->setWidgetResizable(true);
-	scroll->setFrameShape(QFrame::NoFrame);
-	outer->addWidget(scroll);
-	auto *content = new QWidget(scroll);
-	scroll->setWidget(content);
-	auto *root = new QVBoxLayout(content);
-	root->setContentsMargins(32, 24, 32, 32);
-	root->setSpacing(14);
+	outer->setContentsMargins(24, 18, 24, 0);
+	outer->setSpacing(10);
 
-	auto *title = new QLabel(tr("Settings"), content);
+	// Header: search, scope and actions.
+	auto *title = new QLabel(tr("Settings"), this);
 	title->setObjectName(QStringLiteral("Heading"));
-	root->addWidget(title);
-	auto *hint = new QLabel(tr("Visual settings (colors, fonts, corners, transparency, animation) live in the Theme Studio."), content);
-	hint->setObjectName(QStringLiteral("Muted"));
-	root->addWidget(hint);
+	auto *header = new QHBoxLayout;
+	header->setSpacing(8);
+	m_search = new QLineEdit(this);
+	m_search->setPlaceholderText(tr("Search settings (name, key or description; @modified for changed ones)"));
+	m_search->setClearButtonEnabled(true);
+	m_scope = new QComboBox(this);
+	m_scope->addItem(tr("User"), QString());
+	QStringList languageIds;
+	for (const LanguageDef *lang : Languages::all()) {
+		if (!lang->id.isEmpty() && !languageIds.contains(lang->id) && lang->id != QLatin1String("plaintext")) {
+			languageIds << lang->id;
+			m_scope->addItem(tr("Language: %1").arg(lang->name), lang->id);
+		}
+	}
+	m_scope->setToolTip(tr("Settings can be overridden for a single language."));
+	m_scope->setMaximumWidth(260);
+	m_scope->setMaxVisibleItems(20);
+	m_modifiedOnly = new QCheckBox(tr("Modified only"), this);
+	auto *openJson = new QPushButton(tr("Open settings.json"), this);
+	header->addWidget(title);
+	header->addSpacing(12);
+	header->addWidget(m_search, 1);
+	header->addWidget(m_scope);
+	header->addWidget(m_modifiedOnly);
+	header->addWidget(openJson);
+	outer->addLayout(header);
 
-	QSettings s;
-	auto bindCheck = [this, &s](QFormLayout *form, const QString &key, const QString &label, bool def) {
-		auto *box = new QCheckBox(label);
-		box->setChecked(s.value(key, def).toBool());
-		form->addRow(QString(), box);
-		connect(box, &QCheckBox::toggled, this, [this, key](bool v) {
-			QSettings().setValue(key, v);
-			emit settingsChanged();
-		});
-	};
-
-	QFormLayout *form = nullptr;
-	card(root, tr("Language"), &form);
-	auto *language = new QComboBox;
+	// Display language (UI translations) sits above the schema settings.
+	auto *languageRow = new QHBoxLayout;
+	auto *languageLabel = new QLabel(tr("Display language"), this);
+	auto *language = new QComboBox(this);
 	language->addItem(tr("System default (%1)").arg(I18n::displayName(I18n::effectiveLanguage())), QString());
 	for (const QString &code : I18n::availableLanguages()) {
 		language->addItem(I18n::displayName(code), code);
 	}
 	language->setCurrentIndex(qMax(0, language->findData(I18n::configuredLanguage())));
-	form->addRow(tr("Display language"), language);
+	m_count = new QLabel(this);
+	m_count->setObjectName(QStringLiteral("Muted"));
+	languageRow->addWidget(languageLabel);
+	languageRow->addWidget(language);
+	languageRow->addStretch();
+	languageRow->addWidget(m_count);
+	outer->addLayout(languageRow);
 	connect(language, &QComboBox::currentIndexChanged, this, [this, language] {
 		I18n::setConfiguredLanguage(language->currentData().toString());
 		if (QMessageBox::question(this, tr("Display language"), tr("Restart RYTE now to use the new language?")) == QMessageBox::Yes) {
@@ -89,67 +107,364 @@ SettingsPage::SettingsPage(QWidget *parent)
 		}
 	});
 
-	card(root, tr("Editor"), &form);
-	auto *tabSize = new QSpinBox;
-	tabSize->setRange(1, 16);
-	tabSize->setValue(s.value(QStringLiteral("editor/tabSize"), 4).toInt());
-	form->addRow(tr("Tab size"), tabSize);
-	connect(tabSize, &QSpinBox::valueChanged, this, [this](int v) {
-		QSettings().setValue(QStringLiteral("editor/tabSize"), v);
-		emit settingsChanged();
-	});
-	bindCheck(form, QStringLiteral("editor/insertSpaces"), tr("Insert spaces when pressing Tab"), true);
-	bindCheck(form, QStringLiteral("editor/wordWrap"), tr("Word wrap"), false);
-	bindCheck(form, QStringLiteral("editor/autoClose"), tr("Auto-close brackets and quotes"), true);
-	bindCheck(form, QStringLiteral("editor/indentGuides"), tr("Show indent guides"), true);
-	bindCheck(form, QStringLiteral("editor/minimap"), tr("Show minimap"), true);
-	bindCheck(form, QStringLiteral("editor/wordHighlight"), tr("Highlight occurrences of the word under the cursor"), true);
-	bindCheck(form, QStringLiteral("editor/trimTrailingWhitespace"), tr("Trim trailing whitespace on save"), true);
-	auto *autoSave = new QComboBox;
-	autoSave->addItem(tr("Off"), QStringLiteral("off"));
-	autoSave->addItem(tr("After a delay"), QStringLiteral("afterDelay"));
-	autoSave->addItem(tr("When focus changes"), QStringLiteral("onFocusChange"));
-	autoSave->setCurrentIndex(qMax(0, autoSave->findData(s.value(QStringLiteral("editor/autoSave"), QStringLiteral("off")).toString())));
-	form->addRow(tr("Auto save"), autoSave);
-	connect(autoSave, &QComboBox::currentIndexChanged, this, [this, autoSave] {
-		QSettings().setValue(QStringLiteral("editor/autoSave"), autoSave->currentData());
-		emit settingsChanged();
-	});
+	// Body: categories on the left, settings on the right.
+	auto *split = new QSplitter(Qt::Horizontal, this);
+	split->setChildrenCollapsible(false);
+	m_categories = new QListWidget(split);
+	m_categories->setObjectName(QStringLiteral("SettingsCategories"));
+	m_categories->setFrameShape(QFrame::NoFrame);
+	m_categories->setMinimumWidth(170);
+	m_categories->setMaximumWidth(280);
+	m_scroll = new QScrollArea(split);
+	m_scroll->setWidgetResizable(true);
+	m_scroll->setFrameShape(QFrame::NoFrame);
+	auto *content = new QWidget(m_scroll);
+	m_scroll->setWidget(content);
+	auto *list = new QVBoxLayout(content);
+	list->setContentsMargins(8, 0, 16, 24);
+	list->setSpacing(4);
+	buildRows(list);
+	list->addStretch();
+	split->addWidget(m_categories);
+	split->addWidget(m_scroll);
+	split->setStretchFactor(1, 1);
+	split->setSizes({ 210, 900 });
+	outer->addWidget(split, 1);
 
-	card(root, tr("Terminal"), &form);
-	auto *shell = new QComboBox;
-	shell->setEditable(true);
-#ifdef Q_OS_WIN
-	shell->addItems({ QString(), QStringLiteral("powershell.exe"), QStringLiteral("pwsh.exe") });
-#else
-	shell->addItems({ QString(), QStringLiteral("/bin/zsh"), QStringLiteral("/bin/bash") });
-#endif
-	shell->setCurrentText(s.value(QStringLiteral("terminal/shell")).toString());
-	form->addRow(tr("Shell (empty = default)"), shell);
-	connect(shell, &QComboBox::currentTextChanged, this, [](const QString &v) { QSettings().setValue(QStringLiteral("terminal/shell"), v); });
-
-	card(root, tr("Language servers"), &form);
-	bindCheck(form, QStringLiteral("lsp/autoInstall"), tr("Download language servers automatically on first use"), true);
-	for (const ServerSpec &spec : LanguageServers::specs()) {
-		auto *row = new QWidget;
-		auto *rowLayout = new QHBoxLayout(row);
-		rowLayout->setContentsMargins(0, 0, 0, 0);
-		auto *path = new QLineEdit(s.value(QStringLiteral("lsp/%1/path").arg(spec.id)).toString(), row);
-		path->setPlaceholderText(tr("Automatic"));
-		auto *browse = new QPushButton(tr("Browse…"), row);
-		rowLayout->addWidget(path, 1);
-		rowLayout->addWidget(browse);
-		form->addRow(spec.name, row);
-		const QString key = QStringLiteral("lsp/%1/path").arg(spec.id);
-		connect(path, &QLineEdit::editingFinished, this, [path, key] { QSettings().setValue(key, path->text().trimmed()); });
-		connect(browse, &QPushButton::clicked, this, [this, path, key] {
-			const QString file = QFileDialog::getOpenFileName(this, tr("Language server executable"));
-			if (!file.isEmpty()) {
-				path->setText(file);
-				QSettings().setValue(key, file);
-			}
-		});
+	for (const QString &category : Settings::categories()) {
+		auto *item = new QListWidgetItem(Settings::displayCategory(category), m_categories);
+		item->setData(Qt::UserRole, category);
 	}
 
-	root->addStretch();
+	auto *filterTimer = new QTimer(this);
+	filterTimer->setSingleShot(true);
+	filterTimer->setInterval(120);
+	connect(filterTimer, &QTimer::timeout, this, &SettingsPage::applyFilter);
+	connect(m_search, &QLineEdit::textChanged, filterTimer, qOverload<>(&QTimer::start));
+	connect(m_modifiedOnly, &QCheckBox::toggled, this, &SettingsPage::applyFilter);
+	connect(m_scope, &QComboBox::currentIndexChanged, this, [this] {
+		m_updating = true;
+		for (Row &row : m_rows) {
+			refreshRow(row);
+		}
+		m_updating = false;
+		applyFilter();
+	});
+	connect(m_categories, &QListWidget::itemClicked, this, [this](QListWidgetItem *item) {
+		if (QWidget *h = m_headers.value(item->data(Qt::UserRole).toString())) {
+			m_scroll->verticalScrollBar()->setValue(h->y());
+		}
+	});
+	connect(openJson, &QPushButton::clicked, this, [this] { emit openFileRequested(Settings::filePath()); });
+	connect(Settings::notifier(), &Settings::Notifier::changed, this, [this](const QString &key) {
+		if (m_updating) {
+			return;
+		}
+		m_updating = true;
+		for (Row &row : m_rows) {
+			if (key.isEmpty() || row.key == key) {
+				refreshRow(row);
+			}
+		}
+		m_updating = false;
+		if (m_modifiedOnly->isChecked()) {
+			applyFilter();
+		}
+	});
+	applyFilter();
+}
+
+QString SettingsPage::scope() const
+{
+	return m_scope->currentData().toString();
+}
+
+void SettingsPage::search(const QString &text)
+{
+	m_search->setText(text);
+	applyFilter();
+}
+
+void SettingsPage::buildRows(QVBoxLayout *layout)
+{
+	const Theme &t = RYTE_THEME.theme();
+	QString currentCategory;
+	for (const Settings::Definition &def : Settings::definitions()) {
+		if (def.category != currentCategory) {
+			currentCategory = def.category;
+			auto *heading = new QLabel(Settings::displayCategory(def.category));
+			heading->setObjectName(QStringLiteral("Heading"));
+			heading->setContentsMargins(0, 18, 0, 6);
+			layout->addWidget(heading);
+			m_headers.insert(def.category, heading);
+		}
+		Row row;
+		row.key = def.key;
+		row.category = def.category;
+		row.perLanguage = def.perLanguage;
+		const QString displayTitle = Settings::displayTitle(def);
+		const QString displayDescription = Settings::displayDescription(def);
+		row.haystack = (displayTitle + QLatin1Char(' ') + def.key + QLatin1Char(' ') + displayDescription + QLatin1Char(' ') + def.title
+			+ QLatin1Char(' ') + def.description + QLatin1Char(' ') + Settings::displayCategory(def.category)).toLower();
+
+		auto *w = new QFrame;
+		w->setObjectName(QStringLiteral("SettingRow"));
+		auto *v = new QVBoxLayout(w);
+		v->setContentsMargins(12, 8, 12, 10);
+		v->setSpacing(4);
+
+		auto *top = new QHBoxLayout;
+		top->setSpacing(6);
+		auto *modified = new QLabel(QStringLiteral("●"), w);
+		modified->setStyleSheet(QStringLiteral("color: %1;").arg(t.color("accent").name()));
+		modified->setToolTip(tr("Modified"));
+		auto *name = new QLabel(QStringLiteral("<b>%1</b>").arg(displayTitle.toHtmlEscaped()), w);
+		auto *key = new QLabel(def.key, w);
+		key->setObjectName(QStringLiteral("Muted"));
+		key->setTextInteractionFlags(Qt::TextSelectableByMouse);
+		top->addWidget(modified);
+		top->addWidget(name);
+		top->addWidget(key);
+		if (def.perLanguage) {
+			auto *badge = new QLabel(tr("per language"), w);
+			badge->setObjectName(QStringLiteral("Muted"));
+			badge->setToolTip(tr("Can be overridden for a single language with the scope selector."));
+			top->addWidget(badge);
+		}
+		if (def.restart) {
+			auto *badge = new QLabel(tr("requires restart"), w);
+			badge->setStyleSheet(QStringLiteral("color: %1;").arg(t.color("warning").name()));
+			top->addWidget(badge);
+		}
+		top->addStretch();
+		auto *reset = new QToolButton(w);
+		reset->setIcon(RYTE_THEME.icon(QStringLiteral("undo")));
+		reset->setToolTip(tr("Reset to default"));
+		reset->setAutoRaise(true);
+		top->addWidget(reset);
+		v->addLayout(top);
+
+		if (!displayDescription.isEmpty()) {
+			auto *desc = new QLabel(displayDescription, w);
+			desc->setObjectName(QStringLiteral("Muted"));
+			desc->setWordWrap(true);
+			v->addWidget(desc);
+		}
+
+		row.widget = w;
+		row.modified = modified;
+		row.reset = reset;
+		m_rows << row;
+		Row &stored = m_rows.last();
+		QWidget *control = createControl(stored);
+		stored.control = control;
+		auto *controlRow = new QHBoxLayout;
+		controlRow->addWidget(control);
+		controlRow->addStretch();
+		v->addLayout(controlRow);
+		layout->addWidget(w);
+
+		const QString k = def.key;
+		connect(reset, &QToolButton::clicked, this, [this, k] { Settings::reset(k, scope()); });
+		refreshRow(stored);
+	}
+}
+
+QWidget *SettingsPage::createControl(Row &row)
+{
+	const Settings::Definition *def = Settings::definition(row.key);
+	const QString key = row.key;
+	auto commit = [this, key](const QVariant &value) {
+		if (m_updating) {
+			return;
+		}
+		m_updating = true;
+		Settings::setValue(key, value, scope());
+		m_updating = false;
+		for (Row &r : m_rows) {
+			if (r.key == key) {
+				refreshRow(r);
+			}
+		}
+		emit settingsChanged();
+		if (const Settings::Definition *d = Settings::definition(key); d && d->restart
+			&& QMessageBox::question(this, tr("Restart required"), tr("This setting takes effect after restarting RYTE. Restart now?")) == QMessageBox::Yes) {
+			emit restartRequested();
+		}
+	};
+
+	if (def->type == QLatin1String("bool")) {
+		auto *box = new QCheckBox(tr("Enabled"));
+		connect(box, &QCheckBox::toggled, this, [commit](bool on) { commit(on); });
+		row.refresh = [this, box, key] { box->setChecked(Settings::value(key, scope()).toBool()); };
+		return box;
+	}
+	if (def->type == QLatin1String("int")) {
+		auto *spin = new QSpinBox;
+		spin->setRange(int(def->minimum), def->maximum > def->minimum ? int(def->maximum) : 1000000);
+		spin->setSingleStep(qMax(1, int(def->step)));
+		spin->setFixedWidth(160);
+		spin->setKeyboardTracking(false);
+		connect(spin, &QSpinBox::valueChanged, this, [commit](int v) { commit(v); });
+		row.refresh = [this, spin, key] { spin->setValue(Settings::value(key, scope()).toInt()); };
+		return spin;
+	}
+	if (def->type == QLatin1String("double")) {
+		auto *spin = new QDoubleSpinBox;
+		spin->setRange(def->minimum, def->maximum > def->minimum ? def->maximum : 1000000.0);
+		spin->setSingleStep(def->step > 0 ? def->step : 0.1);
+		spin->setDecimals(def->step > 0 && def->step < 0.1 ? 2 : 1);
+		spin->setFixedWidth(160);
+		spin->setKeyboardTracking(false);
+		connect(spin, &QDoubleSpinBox::valueChanged, this, [commit](double v) { commit(v); });
+		row.refresh = [this, spin, key] { spin->setValue(Settings::value(key, scope()).toDouble()); };
+		return spin;
+	}
+	if (def->type == QLatin1String("enum")) {
+		auto *combo = new QComboBox;
+		for (const Settings::Option &o : def->options) {
+			combo->addItem(Settings::displayOption(o), o.value);
+		}
+		combo->setMinimumWidth(220);
+		connect(combo, &QComboBox::currentIndexChanged, this, [commit, combo] { commit(combo->currentData()); });
+		row.refresh = [this, combo, key] { combo->setCurrentIndex(qMax(0, combo->findData(Settings::value(key, scope()).toString()))); };
+		return combo;
+	}
+	if (def->type == QLatin1String("font")) {
+		auto *combo = new QComboBox;
+		combo->setEditable(true);
+		static const QStringList families = QFontDatabase::families();
+		combo->addItem(QString());
+		combo->addItems(families);
+		combo->setFixedWidth(kControlWidth);
+		combo->lineEdit()->setPlaceholderText(tr("Default"));
+		connect(combo->lineEdit(), &QLineEdit::editingFinished, this, [commit, combo] { commit(combo->currentText().trimmed()); });
+		connect(combo, &QComboBox::activated, this, [commit, combo] { commit(combo->currentText().trimmed()); });
+		row.refresh = [this, combo, key] { combo->setCurrentText(Settings::value(key, scope()).toString()); };
+		return combo;
+	}
+	if (def->type == QLatin1String("color")) {
+		auto *box = new QWidget;
+		auto *h = new QHBoxLayout(box);
+		h->setContentsMargins(0, 0, 0, 0);
+		auto *swatch = new QToolButton(box);
+		swatch->setFixedSize(28, 24);
+		auto *edit = new QLineEdit(box);
+		edit->setPlaceholderText(tr("Theme default"));
+		edit->setFixedWidth(160);
+		h->addWidget(swatch);
+		h->addWidget(edit);
+		const auto paint = [swatch, edit] {
+			const QColor c = Theme::parseColor(edit->text().trimmed());
+			swatch->setStyleSheet(c.isValid() ? QStringLiteral("QToolButton { background: %1; border-radius: 4px; }").arg(c.name(QColor::HexArgb))
+											  : QStringLiteral("QToolButton { border: 1px dashed gray; border-radius: 4px; }"));
+		};
+		connect(edit, &QLineEdit::editingFinished, this, [commit, edit, paint] {
+			paint();
+			commit(edit->text().trimmed());
+		});
+		connect(swatch, &QToolButton::clicked, this, [this, commit, edit, paint] {
+			const QColor start = Theme::parseColor(edit->text().trimmed());
+			const QColor c = QColorDialog::getColor(start.isValid() ? start : Qt::white, this, QString(), QColorDialog::ShowAlphaChannel);
+			if (c.isValid()) {
+				edit->setText(c.alpha() == 255 ? c.name() : c.name(QColor::HexArgb));
+				paint();
+				commit(edit->text());
+			}
+		});
+		row.refresh = [this, edit, paint, key] {
+			edit->setText(Settings::value(key, scope()).toString());
+			paint();
+		};
+		return box;
+	}
+	if (def->type == QLatin1String("list")) {
+		auto *edit = new QPlainTextEdit;
+		edit->setPlaceholderText(tr("One entry per line"));
+		edit->setFixedWidth(kControlWidth);
+		edit->setFixedHeight(qMax(56, edit->fontMetrics().lineSpacing() * 4 + 12));
+		auto *timer = new QTimer(edit);
+		timer->setSingleShot(true);
+		timer->setInterval(600);
+		connect(edit, &QPlainTextEdit::textChanged, timer, [this, timer] {
+			if (!m_updating) {
+				timer->start();
+			}
+		});
+		connect(timer, &QTimer::timeout, this, [commit, edit] { commit(textToList(edit->toPlainText())); });
+		row.refresh = [this, edit, key] {
+			const QString text = listToText(Settings::value(key, scope()).toStringList());
+			if (edit->toPlainText() != text) {
+				edit->setPlainText(text);
+			}
+		};
+		return edit;
+	}
+	// string
+	auto *edit = new QLineEdit;
+	edit->setFixedWidth(kControlWidth);
+	connect(edit, &QLineEdit::editingFinished, this, [commit, edit] { commit(edit->text()); });
+	row.refresh = [this, edit, key] { edit->setText(Settings::value(key, scope()).toString()); };
+	return edit;
+}
+
+void SettingsPage::refreshRow(Row &row)
+{
+	const bool wasUpdating = m_updating;
+	m_updating = true;
+	if (row.control) {
+		row.control->setEnabled(scope().isEmpty() || row.perLanguage);
+	}
+	if (row.refresh) {
+		row.refresh();
+	}
+	const bool modified = Settings::isModified(row.key, scope());
+	row.modified->setVisible(modified);
+	row.reset->setVisible(modified);
+	m_updating = wasUpdating;
+}
+
+void SettingsPage::applyFilter()
+{
+	QString query = m_search->text().trimmed().toLower();
+	bool modifiedOnly = m_modifiedOnly->isChecked();
+	if (query.contains(QLatin1String("@modified"))) {
+		modifiedOnly = true;
+		query.remove(QLatin1String("@modified"));
+		query = query.trimmed();
+	}
+	const QStringList words = query.split(QLatin1Char(' '), Qt::SkipEmptyParts);
+	const bool languageScope = !scope().isEmpty();
+	QHash<QString, int> perCategory;
+	int shown = 0;
+	for (Row &row : m_rows) {
+		bool visible = true;
+		for (const QString &w : words) {
+			if (!row.haystack.contains(w)) {
+				visible = false;
+				break;
+			}
+		}
+		if (visible && languageScope && !row.perLanguage) {
+			visible = false;
+		}
+		if (visible && modifiedOnly && !Settings::isModified(row.key, scope())) {
+			visible = false;
+		}
+		row.widget->setVisible(visible);
+		if (visible) {
+			++perCategory[row.category];
+			++shown;
+		}
+	}
+	for (auto it = m_headers.constBegin(); it != m_headers.constEnd(); ++it) {
+		it.value()->setVisible(perCategory.value(it.key()) > 0);
+	}
+	for (int i = 0; i < m_categories->count(); ++i) {
+		QListWidgetItem *item = m_categories->item(i);
+		const int n = perCategory.value(item->data(Qt::UserRole).toString());
+		item->setHidden(n == 0);
+		item->setText(QStringLiteral("%1  (%2)").arg(Settings::displayCategory(item->data(Qt::UserRole).toString())).arg(n));
+	}
+	m_count->setText(tr("%n setting(s)", nullptr, shown));
 }

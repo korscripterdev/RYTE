@@ -15,7 +15,8 @@ class ThemeManager : public QObject
 public:
 	static ThemeManager &instance();
 
-	const Theme &theme() const { return m_theme; }
+	const Theme &theme() const { return m_theme; }       // with settings overrides applied
+	const Theme &baseTheme() const { return m_base; }    // as chosen / edited in the Theme Studio
 	QList<Theme> availableThemes() const;
 
 	// Applies a theme to the whole application and remembers it.
@@ -46,7 +47,12 @@ Q_SIGNALS:
 
 private:
 	ThemeManager();
+	Theme withOverrides(Theme theme) const;
+	void scheduleReapply();
+
+	Theme m_base;
 	Theme m_theme;
+	bool m_reapplyPending = false;
 	mutable QHash<QString, QIcon> m_iconCache;
 };
 

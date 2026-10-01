@@ -1,5 +1,6 @@
 #include "editor/ImageViewer.h"
 
+#include "core/Settings.h"
 #include "theme/ThemeManager.h"
 
 #include <QFileInfo>
@@ -21,6 +22,7 @@ QString ImageViewer::title() const
 void ImageViewer::reload()
 {
 	m_image = QPixmap(m_path);
+	m_zoom = Settings::boolValue("imageViewer.fitOnOpen") ? -1 : 1.0;
 	update();
 }
 
@@ -40,7 +42,7 @@ void ImageViewer::paintEvent(QPaintEvent *)
 {
 	const Theme &t = RYTE_THEME.theme();
 	QPainter p(this);
-	p.setRenderHint(QPainter::SmoothPixmapTransform);
+	p.setRenderHint(QPainter::SmoothPixmapTransform, Settings::boolValue("imageViewer.smoothScaling"));
 	if (m_image.isNull()) {
 		p.setPen(t.color("textMuted"));
 		p.drawText(rect(), Qt::AlignCenter, tr("Cannot display this image"));
@@ -53,9 +55,10 @@ void ImageViewer::paintEvent(QPaintEvent *)
 
 	// Checkerboard for transparency.
 	const int cell = 10;
+	const bool checker = Settings::boolValue("imageViewer.checkerboard");
 	p.save();
 	p.setClipRect(target);
-	for (int y = int(target.top()); y < target.bottom(); y += cell) {
+	for (int y = int(target.top()); checker && y < target.bottom(); y += cell) {
 		for (int x = int(target.left()); x < target.right(); x += cell) {
 			const bool dark = ((x - int(target.left())) / cell + (y - int(target.top())) / cell) % 2;
 			p.fillRect(QRect(x, y, cell, cell), dark ? t.color("surfaceAlt") : t.color("hover"));

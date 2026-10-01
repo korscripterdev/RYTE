@@ -1,5 +1,6 @@
 #include "ui/CommandPalette.h"
 
+#include "core/Settings.h"
 #include "theme/ThemeManager.h"
 #include "ui/Animations.h"
 
@@ -76,7 +77,7 @@ void CommandPalette::open(const QList<PaletteItem> &items, const QString &placeh
 	const bool wasVisible = isVisible();
 	raise();
 	if (!wasVisible) {
-		Anim::popIn(this, -14, 200);
+		Anim::popIn(this, -14, Anim::ms("animation.palette", 200));
 	}
 	m_input->setFocus();
 }
@@ -92,7 +93,7 @@ void CommandPalette::reposition()
 void CommandPalette::dismiss()
 {
 	if (isVisible()) {
-		Anim::fadeOut(this, 120);
+		Anim::fadeOut(this, Anim::ms("animation.palette", 120));
 	}
 }
 
@@ -117,7 +118,7 @@ void CommandPalette::filter(const QString &text)
 		std::stable_sort(scored.begin(), scored.end(), [](const auto &a, const auto &b) { return a.first > b.first; });
 	}
 	const Theme &t = RYTE_THEME.theme();
-	for (int n = 0; n < scored.size() && n < 400; ++n) {
+	for (int n = 0; n < scored.size() && n < Settings::intValue("workbench.commandPalette.maxItems"); ++n) {
 		const PaletteItem &item = m_items.at(scored.at(n).second);
 		auto *row = new QListWidgetItem(item.detail.isEmpty() ? item.label : item.label + QStringLiteral("    ") + item.detail, m_list);
 		row->setData(Qt::UserRole, scored.at(n).second);

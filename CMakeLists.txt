@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(RYTE
-	VERSION 0.1.0
+	VERSION 0.4.0
 	DESCRIPTION "RYTE - a fast, native code editor"
 	LANGUAGES C CXX)
 
@@ -126,6 +126,10 @@ qt_add_resources(ryte "ryte_languages"
 	PREFIX "/languages"
 	BASE ${CMAKE_CURRENT_SOURCE_DIR}/resources/languages
 	FILES ${RYTE_LANGUAGE_DATA})
+qt_add_resources(ryte "ryte_settings"
+	PREFIX "/settings"
+	BASE ${CMAKE_CURRENT_SOURCE_DIR}/resources/settings
+	FILES ${CMAKE_CURRENT_SOURCE_DIR}/resources/settings/schema.json)
 file(GLOB RYTE_SNIPPETS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/resources/snippets/*.json)
 qt_add_resources(ryte "ryte_snippets"
 	PREFIX "/snippets"

@@ -14,11 +14,11 @@ class Minimap : public QWidget
 
 public:
 	explicit Minimap(QPlainTextEdit *editor);
-	static constexpr int kWidth = 96;
 	void scheduleRender();
 
 protected:
 	void paintEvent(QPaintEvent *event) override;
+	void resizeEvent(QResizeEvent *event) override;
 	void mousePressEvent(QMouseEvent *event) override;
 	void mouseMoveEvent(QMouseEvent *event) override;
 	void mouseReleaseEvent(QMouseEvent *event) override;

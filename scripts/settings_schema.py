@@ -1,0 +1,477 @@
+"""Single source of truth for RYTE's settings.
+
+    python scripts/settings_schema.py
+
+writes resources/settings/schema.json (read by the app) and
+src/core/SettingsStrings.cpp (lets lupdate pick up titles/descriptions for translation).
+
+To add a setting for a new feature: add one S(...) line in the right category,
+re-run this script, and read it in code with Settings::value("key").
+"""
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+CATEGORIES = []
+
+
+def category(name):
+	CATEGORIES.append({"name": name, "settings": []})
+
+
+def S(key, type_, default, title, description, **extra):
+	entry = {"key": key, "type": type_, "default": default, "title": title, "description": description}
+	if "options" in extra:
+		opts = []
+		for o in extra.pop("options"):
+			opts.append({"value": o[0], "label": o[1]} if isinstance(o, tuple) else {"value": o, "label": o})
+		entry["options"] = opts
+	entry.update(extra)
+	CATEGORIES[-1]["settings"].append(entry)
+
+
+ON_OFF = [("on", "On"), ("off", "Off")]
+
+# ---------------------------------------------------------------------------
+category("Editor: Font & Display")
+S("editor.fontFamily", "font", "", "Font Family", "Editor font. Empty uses the theme's editor font.")
+S("editor.fontSize", "int", 0, "Font Size", "Editor font size in pixels. 0 uses the theme's size.", min=0, max=72)
+S("editor.fontWeight", "enum", "normal", "Font Weight", "Weight of the editor font.",
+  options=[("light", "Light"), ("normal", "Normal"), ("medium", "Medium"), ("bold", "Bold")])
+S("editor.letterSpacing", "double", 0.0, "Letter Spacing", "Extra space between characters, in pixels.", min=-2, max=10, step=0.1)
+S("editor.fontLigatures", "bool", True, "Font Ligatures", "Use the font's programming ligatures (e.g. => and !=).")
+S("editor.lineNumbers", "enum", "on", "Line Numbers", "How line numbers are shown.",
+  options=[("on", "On"), ("off", "Off"), ("relative", "Relative"), ("interval", "Every 10 lines")])
+S("editor.renderLineHighlight", "enum", "line", "Highlight Current Line", "How the current line is highlighted.",
+  options=[("none", "None"), ("line", "Line"), ("gutter", "Gutter only"), ("all", "Line and gutter")])
+S("editor.renderWhitespace", "enum", "none", "Render Whitespace", "Show spaces and tabs as visible marks.",
+  options=[("none", "None"), ("all", "All")])
+S("editor.renderControlCharacters", "bool", False, "Render Control Characters", "Show line and paragraph separators.")
+S("editor.rulers", "list", [], "Rulers", "Columns at which to draw vertical rulers, e.g. 80, 120.")
+S("editor.guides.indentation", "bool", True, "Indent Guides", "Draw vertical guides at each indentation level.", perLanguage=True)
+S("editor.guides.highlightActiveIndentation", "bool", True, "Highlight Active Indent Guide", "Make the guide of the current block brighter.")
+S("editor.glyphMargin", "bool", True, "Breakpoint Margin", "Show the margin used for breakpoints, git changes and problems.")
+S("editor.folding", "bool", True, "Code Folding", "Allow collapsing code regions.", perLanguage=True)
+S("editor.showFoldingControls", "enum", "mouseover", "Show Folding Controls", "When the fold arrows in the gutter are visible.",
+  options=[("always", "Always"), ("mouseover", "On hover"), ("never", "Never")])
+S("editor.foldingStrategy", "enum", "auto", "Folding Strategy", "How fold regions are found.",
+  options=[("auto", "Language syntax"), ("indentation", "Indentation")], perLanguage=True)
+S("editor.matchBrackets", "enum", "always", "Highlight Matching Brackets", "Highlight the bracket matching the one at the cursor.",
+  options=[("always", "Always"), ("never", "Never")])
+S("editor.occurrencesHighlight", "bool", True, "Highlight Occurrences", "Highlight other occurrences of the word under the cursor.")
+S("editor.selectionHighlight", "bool", True, "Highlight Selection Matches", "Highlight other occurrences of the selected text.")
+S("editor.wordWrap", "enum", "off", "Word Wrap", "How long lines are wrapped.",
+  options=[("off", "Off"), ("on", "Wrap at window edge"), ("wordWrapColumn", "Wrap at column"), ("bounded", "Window edge or column")], perLanguage=True)
+S("editor.wordWrapColumn", "int", 80, "Word Wrap Column", "Column used by the column-based word wrap modes.", min=20, max=400, perLanguage=True)
+S("editor.padding.top", "int", 4, "Top Padding", "Space above the first line, in pixels.", min=0, max=100)
+S("editor.breadcrumbs", "bool", True, "Breadcrumbs", "Show the path and symbol bar above the editor.")
+S("editor.breadcrumbs.symbols", "bool", True, "Breadcrumb Symbols", "Include the symbol under the cursor in the breadcrumbs.")
+S("editor.breadcrumbs.icons", "bool", True, "Breadcrumb Icons", "Show icons in the breadcrumbs.")
+S("editor.diagnostics.underline", "bool", True, "Squiggly Underlines", "Underline problems reported by language servers.")
+S("editor.diagnostics.gutter", "bool", True, "Problem Dots in Gutter", "Mark lines with problems in the gutter.")
+S("editor.gitDecorations", "bool", True, "Git Change Bars", "Show added, modified and deleted lines in the gutter.")
+
+# ---------------------------------------------------------------------------
+category("Editor: Cursor & Selection")
+S("editor.cursorStyle", "enum", "line", "Cursor Style", "Shape of the text cursor.",
+  options=[("line", "Line"), ("line-thin", "Thin line"), ("block", "Block"), ("underline", "Underline")])
+S("editor.cursorWidth", "int", 2, "Cursor Width", "Width of the line cursor in pixels.", min=1, max=8)
+S("editor.cursorBlinking", "enum", "smooth", "Cursor Blinking", "How the cursor blinks.",
+  options=[("blink", "Blink"), ("smooth", "Smooth fade"), ("solid", "Solid")])
+S("editor.cursorBlinkInterval", "int", 530, "Cursor Blink Interval", "Milliseconds between blinks.", min=200, max=2000)
+S("editor.cursorSmoothCaretAnimation", "enum", "theme", "Smooth Caret Animation", "Animate the cursor when it moves.",
+  options=[("theme", "Use theme"), ("on", "On"), ("off", "Off")])
+S("editor.cursorSurroundingLines", "int", 0, "Cursor Surrounding Lines", "Minimum number of lines kept visible above and below the cursor.", min=0, max=30)
+S("editor.multiCursorModifier", "enum", "alt", "Multi-Cursor Modifier", "Modifier key held while clicking to add a cursor.",
+  options=[("alt", "Alt"), ("ctrlCmd", "Ctrl / Cmd")])
+S("editor.multiCursorMergeOverlapping", "bool", True, "Merge Overlapping Cursors", "Combine cursors that end up at the same place.")
+S("editor.columnSelection", "bool", True, "Column Selection", "Alt+Shift+drag selects a rectangular block.")
+S("editor.emptySelectionClipboard", "bool", True, "Copy Line Without Selection", "Copy or cut the whole line when nothing is selected.")
+S("editor.selectionClipboard", "bool", False, "Select to Copy", "Copy selected text to the clipboard automatically.")
+S("editor.doubleClickSelectsWord", "bool", True, "Double-Click Selects Word", "Double-clicking selects the word under the mouse.")
+
+# ---------------------------------------------------------------------------
+category("Editor: Editing")
+S("editor.tabSize", "int", 4, "Tab Size", "Number of spaces a tab is equal to.", min=1, max=16, perLanguage=True)
+S("editor.insertSpaces", "bool", True, "Insert Spaces", "Insert spaces when pressing Tab.", perLanguage=True)
+S("editor.detectIndentation", "bool", True, "Detect Indentation", "Use the indentation style found in the opened file.", perLanguage=True)
+S("editor.autoIndent", "bool", True, "Auto Indent", "Keep and adjust indentation when pressing Enter.", perLanguage=True)
+S("editor.autoClosingBrackets", "enum", "always", "Auto Close Brackets", "Insert the closing bracket automatically.",
+  options=[("always", "Always"), ("beforeWhitespace", "Before whitespace"), ("never", "Never")], perLanguage=True)
+S("editor.autoClosingQuotes", "enum", "always", "Auto Close Quotes", "Insert the closing quote automatically.",
+  options=[("always", "Always"), ("beforeWhitespace", "Before whitespace"), ("never", "Never")], perLanguage=True)
+S("editor.autoClosingOvertype", "bool", True, "Type Over Closing Characters", "Typing a closing character steps over an auto-inserted one.")
+S("editor.autoClosingDelete", "bool", True, "Delete Pairs Together", "Backspace between a pair removes both characters.")
+S("editor.autoSurround", "bool", True, "Surround Selection", "Typing a bracket or quote with a selection wraps it.")
+S("editor.outdentOnCloseBrace", "bool", True, "Outdent Closing Brace", "Move a closing brace back to the block's indentation.")
+S("editor.smartBackspace", "bool", True, "Smart Backspace", "Backspace in leading whitespace removes a whole indentation level.")
+S("editor.formatOnSave", "bool", False, "Format On Save", "Format the document with its language server when saving.", perLanguage=True)
+S("editor.formatOnSaveTimeout", "int", 1500, "Format On Save Timeout", "Milliseconds to wait for the formatter before saving anyway.", min=200, max=10000)
+S("editor.snippets", "bool", True, "Snippets", "Expand snippet prefixes with Tab and offer snippets in suggestions.", perLanguage=True)
+S("editor.commentAddSpace", "bool", True, "Space After Comment Marker", "Insert a space after the comment marker when commenting lines.")
+S("editor.find.seedSearchStringFromSelection", "bool", True, "Find Uses Selection", "Fill the find box with the selected text.")
+S("editor.find.caseSensitive", "bool", False, "Find: Match Case by Default", "Start the find bar with Match Case enabled.")
+S("editor.find.regex", "bool", False, "Find: Regex by Default", "Start the find bar with regular expressions enabled.")
+S("editor.find.highlightAll", "bool", True, "Find: Highlight All Matches", "Highlight every match while the find bar is open.")
+S("editor.find.loop", "bool", True, "Find: Wrap Around", "Continue from the start after the last match.")
+
+# ---------------------------------------------------------------------------
+category("Editor: Suggestions")
+S("editor.quickSuggestions", "bool", True, "Suggest While Typing", "Show completions automatically while typing.", perLanguage=True)
+S("editor.quickSuggestionsDelay", "int", 10, "Suggestion Delay", "Milliseconds to wait before showing completions.", min=0, max=2000)
+S("editor.quickSuggestionsMinChars", "int", 2, "Minimum Characters", "Characters to type before completions appear.", min=1, max=10)
+S("editor.suggestOnTriggerCharacters", "bool", True, "Suggest on Trigger Characters", "Show completions after '.', '->' and '::'.")
+S("editor.acceptSuggestionOnEnter", "bool", True, "Accept Suggestion With Enter", "Enter accepts the highlighted completion (Tab always does).")
+S("editor.suggest.maxVisible", "int", 12, "Visible Suggestions", "Number of completion items shown at once.", min=3, max=40)
+S("editor.suggest.showIcons", "bool", True, "Suggestion Icons", "Show kind icons next to completion items.")
+S("editor.suggest.filter", "enum", "prefix", "Suggestion Filtering", "How typed text filters completion items.",
+  options=[("prefix", "Starts with"), ("contains", "Contains")])
+S("editor.snippetSuggestions", "enum", "top", "Snippet Suggestions", "Where snippets appear in the suggestion list.",
+  options=[("top", "Top"), ("bottom", "Bottom"), ("none", "Hidden")])
+S("editor.wordBasedSuggestions", "bool", True, "Word-Based Suggestions", "Suggest words from the document when no language server is running.")
+S("editor.parameterHints.enabled", "bool", True, "Parameter Hints", "Show function signatures while typing arguments.")
+S("editor.hover.enabled", "bool", True, "Hover", "Show information when the mouse rests on code.")
+S("editor.hover.delay", "int", 450, "Hover Delay", "Milliseconds before the hover appears.", min=0, max=3000)
+S("editor.gotoDefinitionWithCtrlClick", "bool", True, "Ctrl+Click Goes to Definition", "Ctrl/Cmd+click a symbol to jump to its definition.")
+
+# ---------------------------------------------------------------------------
+category("Editor: Minimap & Scrolling")
+S("editor.minimap.enabled", "bool", True, "Minimap", "Show the zoomed-out document map.")
+S("editor.minimap.width", "int", 96, "Minimap Width", "Width of the minimap in pixels.", min=40, max=240)
+S("editor.minimap.scale", "int", 2, "Minimap Line Height", "Pixel height of one line in the minimap.", min=1, max=4)
+S("editor.minimap.showSlider", "enum", "always", "Minimap Slider", "When to show the visible-area slider.",
+  options=[("always", "Always"), ("mouseover", "On hover")])
+S("editor.minimap.opacity", "int", 75, "Minimap Opacity", "Opacity of the minimap text, in percent.", min=10, max=100)
+S("editor.smoothScrolling", "enum", "theme", "Smooth Scrolling", "Animate scrolling with the mouse wheel.",
+  options=[("theme", "Use theme"), ("on", "On"), ("off", "Off")])
+S("editor.mouseWheelScrollSensitivity", "double", 1.0, "Scroll Sensitivity", "Multiplier for mouse wheel scrolling.", min=0.1, max=5, step=0.1)
+S("editor.fastScrollSensitivity", "double", 5.0, "Fast Scroll Sensitivity", "Multiplier when holding Alt while scrolling.", min=1, max=20, step=0.5)
+S("editor.mouseWheelZoom", "bool", True, "Ctrl+Wheel Zoom", "Change the editor font size with Ctrl/Cmd and the mouse wheel.")
+S("editor.scrollBeyondLastLine", "bool", True, "Scroll Beyond Last Line", "Allow scrolling so the last line can reach the top.")
+S("editor.horizontalScrollbar", "enum", "auto", "Horizontal Scrollbar", "When the horizontal scrollbar is shown.",
+  options=[("auto", "When needed"), ("visible", "Always"), ("hidden", "Never")])
+S("editor.verticalScrollbar", "enum", "auto", "Vertical Scrollbar", "When the vertical scrollbar is shown.",
+  options=[("auto", "When needed"), ("visible", "Always"), ("hidden", "Never")])
+
+# ---------------------------------------------------------------------------
+category("Files")
+S("files.autoSave", "enum", "off", "Auto Save", "When modified files are saved automatically.",
+  options=[("off", "Off"), ("afterDelay", "After a delay"), ("onFocusChange", "When focus changes"), ("onWindowChange", "When the window loses focus")])
+S("files.autoSaveDelay", "int", 1000, "Auto Save Delay", "Milliseconds after the last edit before saving.", min=100, max=60000)
+S("files.trimTrailingWhitespace", "bool", True, "Trim Trailing Whitespace", "Remove spaces at the ends of lines when saving.", perLanguage=True)
+S("files.insertFinalNewline", "bool", False, "Insert Final Newline", "Make sure the file ends with a newline when saving.", perLanguage=True)
+S("files.trimFinalNewlines", "bool", False, "Trim Final Newlines", "Remove extra empty lines at the end when saving.", perLanguage=True)
+S("files.eol", "enum", "auto", "End of Line", "Line endings for new files and saving.",
+  options=[("auto", "Keep the file's"), ("lf", "LF (\\n)"), ("crlf", "CRLF (\\r\\n)")])
+S("files.encodingBom", "enum", "auto", "UTF-8 BOM", "Whether saved files start with a byte order mark.",
+  options=[("auto", "Keep the file's"), ("never", "Never"), ("always", "Always")])
+S("files.maxSizeMB", "int", 50, "Largest File to Open", "Files larger than this (MB) are not opened in the editor.", min=1, max=2048)
+S("files.reloadOnExternalChange", "bool", True, "Reload Changed Files", "Reload files changed outside RYTE when they have no unsaved edits.")
+S("files.defaultLanguage", "string", "", "Default Language", "Language mode for new untitled files (e.g. python). Empty means plain text.")
+S("files.confirmDelete", "bool", True, "Confirm Delete", "Ask before moving files to the trash.")
+S("files.exclude", "list", [".git", ".DS_Store", "Thumbs.db", "__pycache__"], "Exclude", "File and folder names hidden from the explorer and quick open (wildcards allowed).")
+
+# ---------------------------------------------------------------------------
+category("Explorer")
+S("explorer.openOnSingleClick", "bool", True, "Open on Single Click", "Open files with one click instead of a double click.")
+S("explorer.showHiddenFiles", "bool", True, "Show Hidden Files", "Show files and folders whose names start with a dot.")
+S("explorer.autoReveal", "bool", True, "Auto Reveal", "Select the active file in the explorer.")
+S("explorer.sortOrder", "enum", "default", "Sort Order", "How files and folders are ordered.",
+  options=[("default", "Folders first, by name"), ("mixed", "By name"), ("type", "By type"), ("modified", "By date modified")])
+S("explorer.decorations.colors", "bool", True, "Git Colors", "Color file names by their git status.")
+S("explorer.fileIcons", "bool", True, "File Icons", "Show icons next to file names.")
+S("explorer.confirmDragAndDrop", "bool", True, "Confirm Drag and Drop", "Ask before moving files by dragging.")
+S("explorer.dragAndDrop", "bool", True, "Drag and Drop", "Move files and folders by dragging them.")
+S("workbench.tree.indent", "int", 14, "Tree Indent", "Indentation of nested items in trees, in pixels.", min=6, max=40)
+S("workbench.tree.animateArrows", "bool", True, "Animated Folder Arrows", "Rotate the folder arrow when opening and closing folders.")
+S("workbench.tree.rowHeight", "int", 0, "Tree Row Spacing", "Extra vertical padding for tree rows, in pixels.", min=0, max=12)
+
+# ---------------------------------------------------------------------------
+category("Search")
+S("search.exclude", "list", ["node_modules", "build", "out", ".gradle", ".idea", "bin", "obj", "__pycache__", ".venv", "venv", "target", "_deps"],
+  "Exclude Folders", "Folder names skipped by search in files and quick open.")
+S("search.maxResults", "int", 5000, "Maximum Results", "Stop searching after this many matches.", min=100, max=100000)
+S("search.maxFileSizeKB", "int", 2048, "Largest File to Search", "Files larger than this (KB) are skipped.", min=16, max=102400)
+S("search.caseSensitive", "bool", False, "Match Case by Default", "Start search with Match Case enabled.")
+S("search.useRegex", "bool", False, "Regex by Default", "Start search with regular expressions enabled.")
+S("search.smartCase", "bool", False, "Smart Case", "Match case only when the query contains capital letters.")
+S("search.followSymlinks", "bool", True, "Follow Symlinks", "Search inside symbolic links.")
+S("search.searchOnType", "bool", True, "Search While Typing", "Run the search as you type.")
+S("search.searchOnTypeDelay", "int", 300, "Search Delay", "Milliseconds after typing before searching.", min=0, max=3000)
+S("search.collapseResults", "bool", False, "Collapse Results", "Show results collapsed per file.")
+S("quickOpen.maxFiles", "int", 30000, "Quick Open File Limit", "Maximum number of files listed by Quick Open.", min=1000, max=500000)
+
+# ---------------------------------------------------------------------------
+category("Workbench")
+S("workbench.startupEditor", "enum", "welcomePage", "Startup Editor", "What to show when RYTE starts without files.",
+  options=[("welcomePage", "Welcome page"), ("newUntitledFile", "New untitled file"), ("none", "Nothing")])
+S("workbench.restoreSession", "bool", True, "Restore Session", "Reopen the last folder and files on start.")
+S("workbench.editor.showTabs", "bool", True, "Show Tabs", "Show the tab bar above editors.")
+S("workbench.editor.tabCloseButton", "enum", "right", "Tab Close Button", "Where the close button appears on tabs.",
+  options=[("right", "Right"), ("off", "Hidden")])
+S("workbench.editor.showIcons", "bool", True, "Tab Icons", "Show file icons on tabs.")
+S("workbench.editor.highlightModifiedTabs", "bool", True, "Mark Modified Tabs", "Put a dot in front of tabs with unsaved changes.")
+S("workbench.editor.tabsMovable", "bool", True, "Reorder Tabs", "Drag tabs to reorder them.")
+S("workbench.editor.closeOnFileDelete", "bool", False, "Close Deleted Files", "Close editors whose file was deleted on disk.")
+S("workbench.editor.maxGroups", "int", 4, "Maximum Editor Groups", "Maximum number of side-by-side editor groups.", min=1, max=8)
+S("workbench.editor.focusRecentOnClose", "bool", True, "Focus Recent Tab on Close", "Activate the most recently used tab after closing one.")
+S("workbench.statusBar.visible", "bool", True, "Status Bar", "Show the status bar.")
+S("workbench.activityBar.visible", "bool", True, "Activity Bar", "Show the activity bar.")
+S("workbench.sideBar.location", "enum", "left", "Primary Side Bar Position", "Side of the window for the primary side bar.",
+  options=[("left", "Left"), ("right", "Right")])
+S("workbench.panel.defaultLocation", "enum", "bottom", "Panel Position", "Where the terminal / output panel sits.",
+  options=[("bottom", "Bottom"), ("left", "Left"), ("right", "Right")])
+S("workbench.panel.openOnStart", "bool", True, "Show Panel on Start", "Show the terminal panel when RYTE starts.")
+S("workbench.commandCenter", "bool", True, "Command Center", "Show the search box at the top of the window.")
+S("workbench.layoutControl", "bool", True, "Layout Buttons", "Show the layout buttons in the top-right corner.")
+S("workbench.statusBar.showTheme", "bool", True, "Theme in Status Bar", "Show the active theme in the status bar.")
+S("workbench.statusBar.showLanguageServer", "bool", True, "Language Server in Status Bar", "Show the language server state in the status bar.")
+S("workbench.statusBar.showEncoding", "bool", True, "Encoding in Status Bar", "Show the file encoding in the status bar.")
+S("workbench.statusBar.showIndentation", "bool", True, "Indentation in Status Bar", "Show the indentation setting in the status bar.")
+S("workbench.statusBar.showCursorPosition", "bool", True, "Cursor Position in Status Bar", "Show line and column in the status bar.")
+S("workbench.welcome.showRecent", "int", 8, "Recent Folders on Welcome", "Number of recent folders on the welcome page.", min=0, max=30)
+S("workbench.recentLimit", "int", 12, "Recent Folder History", "Number of folders remembered in Open Recent.", min=1, max=50)
+S("workbench.commandPalette.maxItems", "int", 400, "Palette Results", "Maximum number of items listed in the command palette.", min=20, max=5000)
+S("notifications.enabled", "bool", True, "Notifications", "Show notification toasts.")
+S("notifications.duration", "int", 3800, "Notification Duration", "Milliseconds a notification stays visible.", min=1000, max=30000)
+S("notifications.position", "enum", "bottomRight", "Notification Position", "Corner where notifications appear.",
+  options=[("bottomRight", "Bottom right"), ("bottomLeft", "Bottom left"), ("topRight", "Top right")])
+S("outline.followCursor", "bool", True, "Outline Follows Cursor", "Select the symbol under the cursor in the outline.")
+S("outline.showDetails", "bool", True, "Outline Details", "Show symbol details (types, signatures) in the outline.")
+S("outline.sortOrder", "enum", "position", "Outline Sort Order", "Order of symbols in the outline.",
+  options=[("position", "Position"), ("name", "Name"), ("kind", "Kind")])
+S("problems.showInStatusBar", "bool", True, "Problems in Status Bar", "Show error and warning counts in the status bar.")
+S("problems.autoReveal", "bool", False, "Reveal Problems Panel", "Open the Problems panel when errors appear.")
+
+# ---------------------------------------------------------------------------
+category("Window")
+S("window.title", "string", "${folder} — RYTE", "Window Title", "Window title. Variables: ${folder}, ${file}, ${dirty} (● when unsaved).")
+S("window.zoomLevel", "double", 1.0, "Zoom", "Scale of the whole interface (1.0 = 100%).", min=0.5, max=3.0, step=0.05, restart=True)
+S("window.restoreFullscreen", "bool", False, "Restore Full Screen", "Start in full screen if RYTE was closed in full screen.")
+S("window.confirmBeforeClose", "bool", False, "Confirm Before Closing", "Ask before closing the window even without unsaved changes.")
+S("window.nativeTitleBar", "bool", True, "Dark Title Bar", "Tint the system title bar to match dark themes (Windows).")
+S("window.menuBarVisibility", "enum", "visible", "Menu Bar", "Visibility of the menu bar (Windows).",
+  options=[("visible", "Visible"), ("hidden", "Hidden")])
+
+# ---------------------------------------------------------------------------
+category("Appearance")
+S("workbench.colorTheme", "string", "", "Color Theme", "Theme id to use. Empty keeps the theme chosen in the Theme Studio.")
+S("workbench.uiFontFamily", "font", "", "Interface Font", "Font for menus and panels. Empty uses the theme's.")
+S("workbench.uiFontSize", "int", 0, "Interface Font Size", "Font size for menus and panels in pixels. 0 uses the theme's.", min=0, max=32)
+S("workbench.radius.small", "int", -1, "Small Corner Radius", "Corner radius of buttons and inputs. -1 uses the theme's.", min=-1, max=30)
+S("workbench.radius.medium", "int", -1, "Medium Corner Radius", "Corner radius of tabs and cards. -1 uses the theme's.", min=-1, max=40)
+S("workbench.radius.large", "int", -1, "Large Corner Radius", "Corner radius of panels and popups. -1 uses the theme's.", min=-1, max=50)
+S("workbench.borderWidth", "int", -1, "Border Width", "Width of panel borders. -1 uses the theme's.", min=-1, max=4)
+S("workbench.panelGap", "int", -1, "Panel Gap", "Space between panels. -1 uses the theme's.", min=-1, max=24)
+S("workbench.windowOpacity", "int", 0, "Window Opacity", "Window opacity in percent. 0 uses the theme's.", min=0, max=100)
+S("workbench.panelOpacity", "int", -1, "Panel Opacity", "Panel background opacity in percent. -1 uses the theme's.", min=-1, max=100)
+S("workbench.backgroundImage", "string", "", "Background Image", "Image shown behind the panels. Empty uses the theme's.")
+S("workbench.backgroundOpacity", "int", -1, "Background Image Opacity", "Opacity of the background image in percent. -1 uses the theme's.", min=-1, max=100)
+S("workbench.iconSize", "int", 0, "Activity Bar Icon Size", "Size of activity bar icons. 0 uses the theme's.", min=0, max=40)
+S("workbench.iconTheme", "enum", "theme", "Icon Colors", "Color icons by file type or keep them monochrome.",
+  options=[("theme", "By file type"), ("mono", "Monochrome")])
+
+# ---------------------------------------------------------------------------
+category("Animations")
+S("workbench.motion.enabled", "enum", "theme", "Animations", "Turn interface animations on or off.",
+  options=[("theme", "Use theme"), ("on", "On"), ("off", "Off")])
+S("workbench.motion.speed", "double", 1.0, "Animation Speed", "Multiplier for all animation durations (lower is faster).", min=0.25, max=3.0, step=0.05)
+S("animation.sideBar", "bool", True, "Side Bar Slide", "Animate showing and hiding side bars.")
+S("animation.panel", "bool", True, "Panel Slide", "Animate showing and hiding the panel.")
+S("animation.tabs", "bool", True, "Tab Fade", "Fade in editors when switching tabs.")
+S("animation.palette", "bool", True, "Popup Pop-In", "Animate the command palette, find bar and other popups.")
+S("animation.notifications", "bool", True, "Notification Slide", "Slide notifications in and out.")
+S("animation.activityIndicator", "bool", True, "Activity Indicator Glide", "Glide the active marker in the activity bar.")
+S("animation.welcome", "bool", True, "Welcome Fade", "Fade in the welcome page.")
+S("animation.debugToolbar", "bool", True, "Debug Toolbar Pop-In", "Animate the debug toolbar.")
+
+# ---------------------------------------------------------------------------
+category("Terminal")
+S("terminal.integrated.shell", "string", "", "Shell", "Program used to run terminal commands. Empty uses cmd.exe (Windows) or your login shell.")
+S("terminal.integrated.shellArgs", "list", [], "Shell Arguments", "Extra arguments passed to the shell.")
+S("terminal.integrated.cwd", "string", "", "Starting Folder", "Folder new terminals start in. Empty uses the open folder.")
+S("terminal.integrated.fontFamily", "font", "", "Font Family", "Terminal font. Empty uses the editor font.")
+S("terminal.integrated.fontSize", "int", 0, "Font Size", "Terminal font size. 0 is one pixel smaller than the editor's.", min=0, max=48)
+S("terminal.integrated.scrollback", "int", 20000, "Scrollback", "Maximum number of lines kept in the terminal.", min=500, max=500000)
+S("terminal.integrated.env", "list", [], "Environment", "Extra environment variables as NAME=value.")
+S("terminal.integrated.forceColor", "bool", True, "Force Colors", "Ask programs to print colored output.")
+S("terminal.integrated.showExitCode", "bool", True, "Show Exit Code", "Print the exit code and duration after each command.")
+S("terminal.integrated.utf8", "bool", True, "UTF-8 Code Page", "Switch the Windows console to UTF-8 before each command.")
+S("terminal.integrated.copyOnSelection", "bool", False, "Copy on Selection", "Copy terminal text to the clipboard when selected.")
+S("terminal.integrated.confirmOnStop", "bool", False, "Confirm Stop", "Ask before stopping a running command.")
+S("terminal.integrated.historySize", "int", 500, "Command History", "Number of commands remembered for the Up/Down keys.", min=10, max=10000)
+S("terminal.integrated.ansiColors", "bool", True, "ANSI Colors", "Show colors and bold text from program output.")
+
+# ---------------------------------------------------------------------------
+category("Git")
+S("git.enabled", "bool", True, "Git", "Enable Git integration.")
+S("git.path", "string", "", "Git Executable", "Path to git. Empty finds it on PATH.")
+S("git.autofetch", "bool", False, "Auto Fetch", "Fetch from the remote periodically.")
+S("git.autofetchPeriod", "int", 180, "Auto Fetch Period", "Seconds between automatic fetches.", min=30, max=3600)
+S("git.autoRefresh", "bool", True, "Auto Refresh", "Refresh git status when files change.")
+S("git.enableSmartCommit", "bool", True, "Smart Commit", "Commit all changes when nothing is staged.")
+S("git.confirmSmartCommit", "bool", False, "Confirm Smart Commit", "Ask before committing all changes.")
+S("git.postCommitCommand", "enum", "none", "After Commit", "Run a command after committing.",
+  options=[("none", "Nothing"), ("push", "Push"), ("sync", "Pull and push")])
+S("git.pullRebase", "bool", False, "Pull With Rebase", "Rebase instead of fast-forward only when pulling.")
+S("git.confirmDiscard", "bool", True, "Confirm Discard", "Ask before discarding changes.")
+S("git.inputValidationLength", "int", 72, "Subject Length Warning", "Warn when the first line of a commit message is longer than this.", min=0, max=200)
+S("git.defaultCloneDirectory", "string", "", "Clone Directory", "Default folder for Clone Repository. Empty uses your home folder.")
+S("git.openAfterClone", "bool", True, "Open After Clone", "Open the folder after cloning.")
+S("git.untrackedChanges", "enum", "mixed", "Untracked Files", "How untracked files are shown.",
+  options=[("mixed", "With changes"), ("hidden", "Hidden")])
+
+# ---------------------------------------------------------------------------
+category("Language Servers")
+S("languageServers.autoInstall", "bool", True, "Download Automatically", "Download language servers on first use.")
+for sid, name in (("clangd", "clangd (C/C++)"), ("python", "basedpyright (Python)"), ("csharp", "csharp-ls (C#)"),
+				  ("java", "JDT LS (Java)"), ("kotlin", "Kotlin LS")):
+	S(f"languageServers.{sid}.enabled", "bool", True, f"{name}: Enabled", f"Start {name} for matching files.")
+	S(f"languageServers.{sid}.path", "string", "", f"{name}: Executable", f"Path to {name}. Empty finds or downloads it.")
+	S(f"languageServers.{sid}.args", "list", [], f"{name}: Extra Arguments", f"Additional command-line arguments for {name}.")
+S("clangd.backgroundIndex", "bool", True, "clangd: Background Index", "Index the whole project in the background.")
+S("clangd.clangTidy", "bool", True, "clangd: clang-tidy", "Show clang-tidy diagnostics.")
+S("clangd.completionStyle", "enum", "detailed", "clangd: Completion Style", "How overloads appear in completions.",
+  options=[("detailed", "One item per overload"), ("bundled", "Bundled")])
+S("clangd.headerInsertion", "enum", "iwyu", "clangd: Header Insertion", "Insert #include lines for completed symbols.",
+  options=[("iwyu", "Include what you use"), ("never", "Never")])
+S("clangd.compileCommandsDir", "string", "", "clangd: compile_commands.json Folder", "Folder with compile_commands.json. Empty searches build/.")
+S("python.analysis.typeCheckingMode", "enum", "standard", "Python: Type Checking", "Strictness of type checking.",
+  options=[("off", "Off"), ("basic", "Basic"), ("standard", "Standard"), ("strict", "Strict"), ("all", "All")])
+S("python.analysis.diagnosticMode", "enum", "openFilesOnly", "Python: Diagnostics Scope", "Which files are analyzed.",
+  options=[("openFilesOnly", "Open files"), ("workspace", "Whole workspace")])
+S("python.analysis.autoImportCompletions", "bool", True, "Python: Auto-Import Completions", "Offer completions that add imports.")
+S("python.analysis.inlayHints", "bool", False, "Python: Inlay Hints", "Ask the server for inline type hints.")
+S("python.analysis.extraPaths", "list", [], "Python: Extra Paths", "Additional import search paths.")
+S("java.format.enabled", "bool", True, "Java: Formatter", "Enable the Java formatter.")
+S("java.import.gradle.enabled", "bool", True, "Java: Import Gradle Projects", "Import Gradle builds.")
+S("java.import.maven.enabled", "bool", True, "Java: Import Maven Projects", "Import Maven builds.")
+S("java.memory", "int", 1024, "Java: Server Memory (MB)", "Maximum heap for the Java language server.", min=256, max=16384)
+S("java.home", "string", "", "Java: JDK", "JDK used to run the Java language server and programs. Empty uses JAVA_HOME / PATH.")
+
+# ---------------------------------------------------------------------------
+category("Python")
+S("python.defaultInterpreterPath", "string", "", "Interpreter", "Python interpreter for running, debugging and analysis. Empty picks one automatically (workspace venv first).")
+S("python.venvFolders", "list", [".venv", "venv", "env", ".env"], "Virtual Environment Folders", "Folder names searched for virtual environments in the workspace.")
+S("python.searchConda", "bool", True, "Find Conda Environments", "List conda environments in the interpreter picker.")
+S("python.terminal.activateEnvironment", "bool", True, "Use Interpreter in Terminal", "Put the selected environment first on PATH for terminal commands.")
+S("python.terminal.launchArgs", "list", ["-u"], "Run Arguments", "Arguments passed to Python when running a file.")
+S("python.repl.startupCommand", "string", "", "REPL Startup Code", "Python code executed when the REPL starts.")
+S("python.showInterpreterInStatusBar", "bool", True, "Interpreter in Status Bar", "Show the selected interpreter in the status bar.")
+
+# ---------------------------------------------------------------------------
+category("Run & Build")
+S("run.saveBeforeRun", "bool", True, "Save Before Run", "Save all files before running or building.")
+S("run.clearTerminal", "bool", False, "Clear Terminal Before Run", "Clear the terminal before each run.")
+S("run.focusTerminal", "bool", True, "Show Terminal on Run", "Show the terminal panel when a run starts.")
+S("run.cmake.generator", "enum", "auto", "CMake Generator", "Build system generator used for CMake projects.",
+  options=[("auto", "Ninja if available"), ("ninja", "Ninja"), ("default", "CMake default")])
+S("run.cmake.buildType", "enum", "Debug", "CMake Build Type", "Build configuration for CMake projects.",
+  options=["Debug", "Release", "RelWithDebInfo", "MinSizeRel"])
+S("run.cmake.buildDirectory", "string", "build", "CMake Build Folder", "Build folder relative to the project.")
+S("run.cmake.configureArgs", "list", [], "CMake Configure Arguments", "Extra arguments for the CMake configure step.")
+S("run.gradle.useWrapper", "bool", True, "Use Gradle Wrapper", "Prefer ./gradlew over a global gradle.")
+S("run.gradle.extraArgs", "list", [], "Gradle Arguments", "Extra arguments for Gradle commands.")
+S("run.dotnet.configuration", "enum", "Debug", ".NET Configuration", "Configuration used by dotnet build and run.",
+  options=["Debug", "Release"])
+S("run.cpp.standard", "enum", "c++20", "C++ Standard (single file)", "Language standard when compiling a single C++ file.",
+  options=["c++17", "c++20", "c++23"])
+S("run.cpp.extraFlags", "list", [], "Compiler Flags (single file)", "Extra flags when compiling a single C/C++ file.")
+S("run.notifyOnFinish", "bool", True, "Notify When Finished", "Show a notification when a build or run fails.")
+
+# ---------------------------------------------------------------------------
+category("Debug")
+S("debug.saveBeforeStart", "bool", True, "Save Before Debugging", "Save all files before starting a debug session.")
+S("debug.openDebugConsole", "bool", True, "Open Debug Console", "Show the Debug Console when a session starts.")
+S("debug.openDebugView", "bool", True, "Open Run and Debug View", "Show the Run and Debug view when a session starts.")
+S("debug.toolbarLocation", "enum", "floating", "Debug Toolbar", "Where the debug controls appear.",
+  options=[("floating", "Floating"), ("hidden", "Hidden")])
+S("debug.focusWindowOnBreak", "bool", True, "Focus on Break", "Bring RYTE to the front when execution stops.")
+S("debug.showInStatusBar", "bool", True, "Status Bar Indicator", "Show the debug state in the status bar.")
+S("debug.hoverEvaluation", "bool", True, "Evaluate on Hover", "Show variable values when hovering while paused.")
+S("debug.stopOnEntry", "bool", False, "Stop on Entry", "Pause at the first line of the program.")
+S("debug.justMyCode", "bool", True, "Just My Code (Python)", "Step only through your own code with debugpy.")
+S("debug.console.fontSize", "int", 0, "Console Font Size", "Debug Console font size. 0 follows the editor.", min=0, max=48)
+S("debug.console.historySize", "int", 200, "Console History", "Number of evaluated expressions remembered.", min=10, max=5000)
+S("debug.stackFrames", "int", 64, "Stack Depth", "Number of stack frames loaded when paused.", min=8, max=1000)
+
+# ---------------------------------------------------------------------------
+category("Font Viewer")
+S("fontViewer.defaultSize", "int", 48, "Default Size", "Preview size when a font is opened.", min=8, max=240)
+S("fontViewer.sampleText", "string", "", "Sample Text", "Text shown in the type tester and waterfall. Empty uses the preset.")
+S("fontViewer.waterfallSizes", "list", ["10", "12", "14", "16", "20", "24", "32", "40", "48", "64", "80", "96", "128"], "Waterfall Sizes", "Pixel sizes shown in the waterfall.")
+S("fontViewer.glyphCellSize", "int", 72, "Glyph Cell Size", "Size of each cell in the glyph grid.", min=40, max=200)
+S("fontViewer.showCodepoints", "bool", True, "Show Code Points", "Label glyph cells with their code point.")
+S("fontViewer.defaultTab", "enum", "tester", "Default Tab", "Tab shown when a font is opened.",
+  options=[("tester", "Type tester"), ("waterfall", "Waterfall"), ("glyphs", "Glyphs"), ("info", "Info")])
+
+# ---------------------------------------------------------------------------
+category("Markdown")
+S("markdown.preview.fontSize", "int", 15, "Preview Font Size", "Font size in the Markdown preview.", min=8, max=40)
+S("markdown.preview.fontFamily", "font", "", "Preview Font", "Font for the Markdown preview. Empty uses the interface font.")
+S("markdown.preview.padding", "int", 40, "Preview Margins", "Horizontal margins in the preview, in pixels.", min=0, max=200)
+S("markdown.preview.openToSide", "bool", True, "Open Preview to the Side", "Open the preview in a new editor group.")
+
+# ---------------------------------------------------------------------------
+category("Image Viewer")
+S("imageViewer.checkerboard", "bool", True, "Transparency Grid", "Show a checkerboard behind transparent images.")
+S("imageViewer.smoothScaling", "bool", True, "Smooth Scaling", "Smooth images when zoomed.")
+S("imageViewer.fitOnOpen", "bool", True, "Fit on Open", "Fit large images to the window when opened.")
+
+# Theme color overrides (one per color in the theme schema).
+category("Theme Colors")
+COLOR_KEYS = [
+	("background", "Window background"), ("surface", "Panels"), ("surfaceAlt", "Inputs & wells"), ("elevated", "Popups & menus"),
+	("border", "Borders"), ("hover", "Hover"), ("text", "Text"), ("textMuted", "Muted text"), ("accent", "Accent"),
+	("accentText", "Text on accent"), ("selection", "Selection"), ("activityBar", "Activity bar"), ("statusBar", "Status bar"),
+	("statusBarText", "Status bar text"), ("tabActive", "Active tab"), ("tabInactive", "Inactive tab"), ("scrollbar", "Scrollbar"),
+	("scrollbarHover", "Scrollbar (hover)"), ("icon", "Icons"), ("iconActive", "Icons (active)"),
+	("editorBackground", "Editor background"), ("editorText", "Editor text"), ("editorLineHighlight", "Current line"),
+	("editorLineNumber", "Line numbers"), ("editorLineNumberActive", "Active line number"), ("editorCursor", "Cursor"),
+	("editorSelection", "Selection"), ("editorBracketMatch", "Bracket match"), ("editorFindMatch", "Find match"),
+	("syntaxKeyword", "Keywords"), ("syntaxType", "Types"), ("syntaxFunction", "Functions"), ("syntaxString", "Strings"),
+	("syntaxNumber", "Numbers"), ("syntaxComment", "Comments"), ("syntaxPreprocessor", "Preprocessor"), ("syntaxOperator", "Operators"),
+	("syntaxConstant", "Constants"), ("syntaxAnnotation", "Annotations"), ("syntaxTag", "Tags / keys"),
+	("error", "Error"), ("warning", "Warning"), ("info", "Info"), ("success", "Success"), ("gitAdded", "Git added"),
+	("gitModified", "Git modified"), ("gitDeleted", "Git deleted"), ("gitUntracked", "Git untracked"),
+	("debugBreakpoint", "Breakpoint"), ("debugCurrentLine", "Debug current line"),
+]
+for key, label in COLOR_KEYS:
+	S(f"workbench.colors.{key}", "color", "", label, "Overrides this theme color. Empty uses the theme.")
+
+
+def main():
+	total = sum(len(c["settings"]) for c in CATEGORIES)
+	out = os.path.join(ROOT, "resources", "settings")
+	os.makedirs(out, exist_ok=True)
+	with open(os.path.join(out, "schema.json"), "w", encoding="utf-8", newline="\n") as f:
+		json.dump({"version": 1, "categories": CATEGORIES}, f, ensure_ascii=False, indent="\t")
+		f.write("\n")
+
+	strings = []
+	for c in CATEGORIES:
+		strings.append(c["name"])
+		for s in c["settings"]:
+			strings += [s["title"], s["description"]]
+			strings += [o["label"] for o in s.get("options", [])]
+	seen = []
+	for s in strings:
+		if s not in seen:
+			seen.append(s)
+
+	def cstr(s):
+		return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+	lines = ["// Generated by scripts/settings_schema.py — do not edit.",
+			 "// Lists every setting title, description and option label so lupdate can translate them.",
+			 "#include <QtGlobal>", "", "[[maybe_unused]] static const char *const kSettingsStrings[] = {"]
+	lines += [f"\tQT_TRANSLATE_NOOP(\"Settings\", {cstr(s)})," for s in seen]
+	lines += ["};", ""]
+	with open(os.path.join(ROOT, "src", "core", "SettingsStrings.cpp"), "w", encoding="utf-8", newline="\n") as f:
+		f.write("\n".join(lines))
+	print(f"{total} settings in {len(CATEGORIES)} categories, {len(seen)} strings")
+
+
+if __name__ == "__main__":
+	main()

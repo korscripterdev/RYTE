@@ -16,6 +16,8 @@
 #include <QPointer>
 #include <QRegularExpression>
 #include <QSaveFile>
+#include "core/Settings.h"
+
 #include <QSettings>
 #include <QTextBlock>
 #include <QToolButton>
@@ -39,8 +41,9 @@ QToolButton *crumbButton(const QString &text, const QString &icon, QWidget *pare
 {
 	auto *b = new QToolButton(parent);
 	b->setText(text);
-	b->setToolButtonStyle(icon.isEmpty() ? Qt::ToolButtonTextOnly : Qt::ToolButtonTextBesideIcon);
-	if (!icon.isEmpty()) {
+	const bool showIcon = !icon.isEmpty() && Settings::boolValue("editor.breadcrumbs.icons");
+	b->setToolButtonStyle(showIcon ? Qt::ToolButtonTextBesideIcon : Qt::ToolButtonTextOnly);
+	if (showIcon) {
 		b->setIcon(RYTE_THEME.icon(icon));
 		b->setIconSize(QSize(14, 14));
 	}
@@ -66,10 +69,14 @@ CodeEditorTab::CodeEditorTab(const QString &filePath, QWidget *parent)
 		}
 		// Editors often replace files atomically; re-arm the watcher.
 		QTimer::singleShot(150, this, [this] {
-			if (!m_watcher.files().contains(m_path) && QFileInfo::exists(m_path)) {
+			if (!QFileInfo::exists(m_path)) {
+				emit fileDeleted();
+				return;
+			}
+			if (!m_watcher.files().contains(m_path)) {
 				m_watcher.addPath(m_path);
 			}
-			if (!isModified()) {
+			if (!isModified() && Settings::boolValue("files.reloadOnExternalChange")) {
 				reload();
 			}
 		});
@@ -189,6 +196,14 @@ void CodeEditorTab::setupEditor()
 		m_lastCrumbSymbol = QStringLiteral("\x01");
 		updateBreadcrumbs();
 	});
+	connect(Settings::notifier(), &Settings::Notifier::changed, this, [this](const QString &key) {
+		if (key.startsWith(QLatin1String("editor.breadcrumbs"))) {
+			m_lastCrumbSymbol = QStringLiteral("\x01");
+			updateBreadcrumbs();
+		} else if (key == QLatin1String("editor.gitDecorations")) {
+			refreshGitGutter();
+		}
+	});
 	QTimer::singleShot(0, this, [this] {
 		refreshSymbols();
 		updateBreadcrumbs();
@@ -253,6 +268,15 @@ bool CodeEditorTab::load()
 		m_editor->setPlainText(QString());
 		return false;
 	}
+	const qint64 limit = qint64(qMax(1, Settings::intValue("files.maxSizeMB"))) * 1024 * 1024;
+	m_tooLarge = f.size() > limit;
+	if (m_tooLarge) {
+		m_editor->setPlainText(tr("This file is %1 MB, larger than the limit set in Settings (Files > Largest File to Open).")
+				.arg(QString::number(f.size() / 1048576.0, 'f', 1)));
+		m_editor->setReadOnly(true);
+		m_editor->document()->setModified(false);
+		return false;
+	}
 	QByteArray data = f.readAll();
 	m_bom = data.startsWith("\xEF\xBB\xBF");
 	if (m_bom) {
@@ -261,7 +285,52 @@ bool CodeEditorTab::load()
 	QString text = QString::fromUtf8(data);
 	m_crlf = text.contains(QLatin1String("\r\n"));
 	text.replace(QLatin1String("\r\n"), QLatin1String("\n"));
+
+	// Detect the file's indentation so editing keeps its style.
+	int tabLines = 0;
+	int spaceLines = 0;
+	QHash<int, int> widths;
+	int previous = 0;
+	int scanned = 0;
+	for (const QStringView line : QStringView(text).split(QLatin1Char('\n'))) {
+		if (++scanned > 4000) {
+			break;
+		}
+		if (line.trimmed().isEmpty()) {
+			continue;
+		}
+		if (line.startsWith(QLatin1Char('\t'))) {
+			++tabLines;
+			previous = 0;
+			continue;
+		}
+		int spaces = 0;
+		while (spaces < line.size() && line[spaces] == QLatin1Char(' ')) {
+			++spaces;
+		}
+		if (spaces > 0) {
+			++spaceLines;
+		}
+		const int delta = qAbs(spaces - previous);
+		if (delta >= 2 && delta <= 8) {
+			widths[delta]++;
+		}
+		previous = spaces;
+	}
+	if (tabLines + spaceLines >= 3) {
+		int best = 4;
+		int bestCount = -1;
+		for (auto it = widths.cbegin(); it != widths.cend(); ++it) {
+			if (it.value() > bestCount) {
+				best = it.key();
+				bestCount = it.value();
+			}
+		}
+		m_editor->setProperty("ryteDetectedSpaces", spaceLines >= tabLines);
+		m_editor->setProperty("ryteDetectedTab", spaceLines >= tabLines ? best : Settings::intValue("editor.tabSize", m_editor->language().id));
+	}
 	m_editor->setPlainText(text);
+	m_editor->applySettings();
 	m_editor->document()->setModified(false);
 	return true;
 }
@@ -289,11 +358,24 @@ void CodeEditorTab::reload()
 
 bool CodeEditorTab::save()
 {
-	if (m_path.isEmpty()) {
+	if (m_path.isEmpty() || m_tooLarge) {
 		return false;
 	}
+	const QString lang = m_editor->language().id;
+	if (!m_formatPass && Settings::boolValue("editor.formatOnSave", lang) && m_editor->lspClient() && m_editor->lspClient()->isReady()) {
+		// Format first, then save; formatDocument() calls back even on timeout.
+		m_formatPass = true;
+		QPointer<CodeEditorTab> self(this);
+		m_editor->formatDocument([self] {
+			if (self) {
+				self->save();
+				self->m_formatPass = false;
+			}
+		});
+		return true;
+	}
 	QString text = m_editor->toPlainText();
-	if (QSettings().value(QStringLiteral("editor/trimTrailingWhitespace"), true).toBool()) {
+	if (Settings::boolValue("files.trimTrailingWhitespace", lang)) {
 		QStringList lines = text.split(QLatin1Char('\n'));
 		for (QString &l : lines) {
 			qsizetype end = l.size();
@@ -323,6 +405,45 @@ bool CodeEditorTab::save()
 			c.endEditBlock();
 			text = m_editor->toPlainText();
 		}
+	}
+	const bool trimFinal = Settings::boolValue("files.trimFinalNewlines", lang);
+	const bool insertFinal = Settings::boolValue("files.insertFinalNewline", lang);
+	if (trimFinal || insertFinal) {
+		QString fixed = text;
+		if (trimFinal) {
+			while (fixed.endsWith(QLatin1String("\n\n"))) {
+				fixed.chop(1);
+			}
+		}
+		if (insertFinal && !fixed.isEmpty() && !fixed.endsWith(QLatin1Char('\n'))) {
+			fixed += QLatin1Char('\n');
+		}
+		if (fixed != text) {
+			QTextCursor c(m_editor->document());
+			c.beginEditBlock();
+			if (fixed.size() < text.size()) {
+				c.setPosition(int(fixed.size()));
+				c.movePosition(QTextCursor::End, QTextCursor::KeepAnchor);
+				c.removeSelectedText();
+			} else {
+				c.movePosition(QTextCursor::End);
+				c.insertText(fixed.mid(text.size()));
+			}
+			c.endEditBlock();
+			text = fixed;
+		}
+	}
+	const QString eol = Settings::stringValue("files.eol");
+	if (eol == QLatin1String("lf")) {
+		m_crlf = false;
+	} else if (eol == QLatin1String("crlf")) {
+		m_crlf = true;
+	}
+	const QString bom = Settings::stringValue("files.encodingBom");
+	if (bom == QLatin1String("never")) {
+		m_bom = false;
+	} else if (bom == QLatin1String("always")) {
+		m_bom = true;
 	}
 	if (m_crlf) {
 		text.replace(QLatin1Char('\n'), QLatin1String("\r\n"));
@@ -432,14 +553,17 @@ void CodeEditorTab::refreshSymbols()
 
 void CodeEditorTab::updateBreadcrumbs()
 {
-	if (!m_breadcrumbs || m_path.isEmpty()) {
+	if (!m_breadcrumbs || m_path.isEmpty() || !Settings::boolValue("editor.breadcrumbs")) {
 		if (m_breadcrumbs) {
+			m_lastCrumbSymbol.clear();
 			m_breadcrumbs->setVisible(false);
 		}
 		return;
 	}
 	QList<LspSymbol> chain;
-	symbolPath(m_symbols, m_editor->textCursor().blockNumber(), &chain);
+	if (Settings::boolValue("editor.breadcrumbs.symbols")) {
+		symbolPath(m_symbols, m_editor->textCursor().blockNumber(), &chain);
+	}
 	QStringList names;
 	for (const LspSymbol &s : chain) {
 		names << s.name;
@@ -500,7 +624,7 @@ void CodeEditorTab::updateBreadcrumbs()
 void CodeEditorTab::refreshGitGutter()
 {
 	auto &git = GitService::instance();
-	if (m_path.isEmpty() || !git.isRepository()) {
+	if (m_path.isEmpty() || !git.isRepository() || !Settings::boolValue("editor.gitDecorations")) {
 		m_editor->setLineChanges({});
 		return;
 	}

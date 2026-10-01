@@ -24,6 +24,8 @@ QString runFileCommand(const QString &filePath, const QString &root, QString *cw
 QString gradleCommand(const QString &root);
 QString findBuiltExecutable(const QString &root);
 QString quote(const QString &path);
+// Fills ${cppStd}, ${cppStdMsvc}, ${cflags} and ${python} from the settings.
+QString applySettingsVariables(QString command);
 
 QList<ToolInfo> knownTools();
 

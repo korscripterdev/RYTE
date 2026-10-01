@@ -7,6 +7,9 @@
 // complete instantly when animations are turned off.
 namespace Anim {
 
+// Returns baseMs when the animation switch (e.g. "animation.panel") is on, else 0.
+int ms(const char *settingKey, int baseMs);
+
 void fadeIn(QWidget *widget, int baseMs = 200);
 void fadeOut(QWidget *widget, int baseMs = 160, std::function<void()> done = {});
 void popIn(QWidget *widget, int offsetY = -10, int baseMs = 220);

@@ -1,10 +1,13 @@
 #include "ui/OutlinePanel.h"
 
+#include "core/Settings.h"
 #include "editor/CodeEditor.h"
 #include "editor/CodeEditorTab.h"
 #include "theme/ThemeManager.h"
 
 #include <QLabel>
+
+#include <algorithm>
 #include <QLineEdit>
 #include <QTreeWidget>
 #include <QVBoxLayout>
@@ -40,6 +43,11 @@ OutlinePanel::OutlinePanel(QWidget *parent)
 	});
 	connect(&RYTE_THEME, &ThemeManager::themeChanged, this, &OutlinePanel::rebuild);
 	rebuild();
+	connect(Settings::notifier(), &Settings::Notifier::changed, this, [this](const QString &key) {
+		if (key.startsWith(QLatin1String("outline."))) {
+			rebuild();
+		}
+	});
 }
 
 QString OutlinePanel::kindIcon(int kind)
@@ -72,10 +80,18 @@ void OutlinePanel::setSource(CodeEditorTab *tab)
 void OutlinePanel::addSymbols(QTreeWidgetItem *parent, const QList<LspSymbol> &symbols, const QString &filter)
 {
 	const Theme &t = RYTE_THEME.theme();
-	for (const LspSymbol &s : symbols) {
+	QList<LspSymbol> ordered = symbols;
+	const QString order = Settings::stringValue("outline.sortOrder");
+	if (order == QLatin1String("name")) {
+		std::stable_sort(ordered.begin(), ordered.end(), [](const LspSymbol &a, const LspSymbol &b) { return a.name.compare(b.name, Qt::CaseInsensitive) < 0; });
+	} else if (order == QLatin1String("kind")) {
+		std::stable_sort(ordered.begin(), ordered.end(), [](const LspSymbol &a, const LspSymbol &b) { return a.kind < b.kind; });
+	}
+	const bool details = Settings::boolValue("outline.showDetails");
+	for (const LspSymbol &s : ordered) {
 		const bool matches = filter.isEmpty() || s.name.contains(filter, Qt::CaseInsensitive);
 		auto *item = parent ? new QTreeWidgetItem(parent) : new QTreeWidgetItem(m_tree);
-		item->setText(0, s.detail.isEmpty() || s.detail.size() > 40 ? s.name : s.name + QStringLiteral("  ") + s.detail);
+		item->setText(0, !details || s.detail.isEmpty() || s.detail.size() > 40 ? s.name : s.name + QStringLiteral("  ") + s.detail);
 		item->setIcon(0, RYTE_THEME.icon(kindIcon(s.kind), s.kind == 5 || s.kind == 23 ? t.color("syntaxType") : t.color("syntaxFunction")));
 		item->setData(0, Qt::UserRole, s.line);
 		item->setData(0, Qt::UserRole + 1, s.character);
@@ -100,7 +116,7 @@ void OutlinePanel::rebuild()
 
 void OutlinePanel::syncSelection()
 {
-	if (!m_source) {
+	if (!m_source || !Settings::boolValue("outline.followCursor")) {
 		return;
 	}
 	const int line = m_source->editor()->textCursor().blockNumber();

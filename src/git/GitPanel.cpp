@@ -1,5 +1,7 @@
 #include "git/GitPanel.h"
 
+#include "core/Settings.h"
+
 #include "git/GitService.h"
 #include "theme/ThemeManager.h"
 
@@ -268,6 +270,18 @@ void GitPanel::commit()
 	for (const GitFileStatus &st : git.files()) {
 		anyStaged |= st.isStaged();
 	}
+	if (!anyStaged && !Settings::boolValue("git.enableSmartCommit")) {
+		m_message->setPlaceholderText(tr("Stage changes first (smart commit is off)"));
+		return;
+	}
+	if (!anyStaged && Settings::boolValue("git.confirmSmartCommit")
+		&& QMessageBox::question(this, tr("Commit All"), tr("There are no staged changes. Stage all changes and commit them?")) != QMessageBox::Yes) {
+		return;
+	}
+	const int limit = Settings::intValue("git.inputValidationLength");
+	if (limit > 0 && message.section(QLatin1Char('\n'), 0, 0).size() > limit) {
+		emit GitService::instance().operationFinished(tr("Commit"), true, tr("Note: the subject line is longer than %1 characters").arg(limit));
+	}
 	m_message->clear();
 	if (!anyStaged) {
 		git.run({ QStringLiteral("add"), QStringLiteral("-A") }, [message](bool ok, const QString &) {
@@ -360,7 +374,7 @@ void GitPanel::showItemMenu(const QPoint &pos)
 	} else {
 		menu.addAction(RYTE_THEME.icon(QStringLiteral("plus")), tr("Stage"), this, [paths] { GitService::instance().stage(paths); });
 		menu.addAction(RYTE_THEME.icon(QStringLiteral("undo")), tr("Discard Changes…"), this, [this, paths, &git] {
-			if (QMessageBox::question(this, tr("Discard changes"),
+			if (!Settings::boolValue("git.confirmDiscard") || QMessageBox::question(this, tr("Discard changes"),
 					tr("Discard changes in %n file(s)? This cannot be undone.", nullptr, paths.size())) == QMessageBox::Yes) {
 				git.discard(paths);
 			}

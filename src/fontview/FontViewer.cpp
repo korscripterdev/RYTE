@@ -1,5 +1,6 @@
 #include "fontview/FontViewer.h"
 
+#include "core/Settings.h"
 #include "theme/ThemeManager.h"
 #include "ui/Animations.h"
 
@@ -233,8 +234,10 @@ void GlyphGrid::paintEvent(QPaintEvent *)
 				p.drawPath(path);
 			}
 			p.setFont(labelFont);
-			p.setPen(t.color("textMuted"));
-			p.drawText(cell.adjusted(0, 0, 0, -3), Qt::AlignHCenter | Qt::AlignBottom, codepointLabel(cp));
+			if (Settings::boolValue("fontViewer.showCodepoints")) {
+				p.setPen(t.color("textMuted"));
+				p.drawText(cell.adjusted(0, 0, 0, -3), Qt::AlignHCenter | Qt::AlignBottom, codepointLabel(cp));
+			}
 		}
 	}
 }
@@ -505,7 +508,8 @@ void FontViewer::build()
 
 void FontViewer::applySample()
 {
-	const QString text = m_presets->currentData().toString();
+	const QString custom = Settings::stringValue("fontViewer.sampleText");
+	const QString text = custom.isEmpty() || m_presets->currentIndex() > 0 ? m_presets->currentData().toString() : custom;
 	m_tester->setPlainText(text);
 	if (m_sample->text().isEmpty()) {
 		m_waterfall->setText(text);
@@ -581,15 +585,29 @@ void FontViewer::reload()
 			m_codepoints << cp;
 		}
 	}
+	m_grid->setCellSize(qBound(40, Settings::intValue("fontViewer.glyphCellSize"), 200));
 	m_grid->setFont(m_raw, m_codepoints);
+	QList<int> sizes;
+	for (const QString &s : Settings::listValue("fontViewer.waterfallSizes")) {
+		const int v = s.trimmed().toInt();
+		if (v >= 4 && v <= 512) {
+			sizes << v;
+		}
+	}
+	if (!sizes.isEmpty()) {
+		m_waterfall->setSizes(sizes);
+	}
 	m_glyphLabel->setText(tr("%n mapped character(s)", nullptr, m_codepoints.size()));
 
 	m_waterfall->setFont(m_info.sfnt);
 	if (m_tester->toPlainText().isEmpty()) {
 		applySample();
 	}
-	m_sizeSlider->setValue(48);
-	m_sizeSpin->setValue(48);
+	const int size = qBound(8, Settings::intValue("fontViewer.defaultSize"), 240);
+	m_sizeSlider->setValue(size);
+	m_sizeSpin->setValue(size);
+	static const QStringList tabs = { QStringLiteral("tester"), QStringLiteral("waterfall"), QStringLiteral("glyphs"), QStringLiteral("info") };
+	m_tabs->setCurrentIndex(qMax(0, int(tabs.indexOf(Settings::stringValue("fontViewer.defaultTab")))));
 	static_cast<QTextBrowser *>(m_tabs->widget(3))->setHtml(infoHtml());
 }
 

@@ -66,4 +66,5 @@ struct Theme {
 
 	static const QList<ThemeColorKey> &colorKeys();
 	static QStringList easingNames();
+	static QColor parseColor(const QString &text); // #RRGGBB, #RRGGBBAA or a color name
 };

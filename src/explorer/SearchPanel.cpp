@@ -4,6 +4,8 @@
 
 #include <QDir>
 #include <QDirIterator>
+
+#include "core/Settings.h"
 #include <QFile>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -17,13 +19,31 @@
 
 namespace {
 
-QList<SearchHit> searchFiles(const QString &root, const QString &query, bool caseSensitive, bool regex, const QString &include)
+struct SearchOptions {
+	QStringList skipDirs;
+	int maxResults = 5000;
+	qint64 maxFileSize = 2 * 1024 * 1024;
+	bool followSymlinks = true;
+};
+
+SearchOptions currentOptions()
+{
+	SearchOptions o;
+	o.skipDirs = Settings::listValue("search.exclude") + Settings::listValue("files.exclude");
+	o.maxResults = qMax(100, Settings::intValue("search.maxResults"));
+	o.maxFileSize = qint64(qMax(16, Settings::intValue("search.maxFileSizeKB"))) * 1024;
+	o.followSymlinks = Settings::boolValue("search.followSymlinks");
+	return o;
+}
+
+QList<SearchHit> searchFiles(const QString &root, const QString &query, bool caseSensitive, bool regex, const QString &include, const SearchOptions &options)
 {
 	QList<SearchHit> hits;
 	if (root.isEmpty() || query.isEmpty()) {
 		return hits;
 	}
-	static const QStringList skipDirs = { ".git", "node_modules", "build", "out", ".gradle", ".idea", "bin", "obj", "__pycache__", ".venv", "venv", "target", "_deps" };
+	const QStringList &skipDirs = options.skipDirs;
+	const int maxResults = options.maxResults;
 	QRegularExpression re;
 	if (regex) {
 		re = QRegularExpression(query, caseSensitive ? QRegularExpression::NoPatternOption : QRegularExpression::CaseInsensitiveOption);
@@ -36,8 +56,9 @@ QList<SearchHit> searchFiles(const QString &root, const QString &query, bool cas
 		g = g.trimmed();
 	}
 
-	QDirIterator it(root, includeGlobs, QDir::Files | QDir::Hidden, QDirIterator::Subdirectories);
-	while (it.hasNext() && hits.size() < 5000) {
+	QDirIterator it(root, includeGlobs, QDir::Files | QDir::Hidden,
+		options.followSymlinks ? QDirIterator::Subdirectories | QDirIterator::FollowSymlinks : QDirIterator::Subdirectories);
+	while (it.hasNext() && hits.size() < maxResults) {
 		const QString path = it.next();
 		const QString rel = QDir(root).relativeFilePath(path);
 		bool skip = false;
@@ -47,7 +68,7 @@ QList<SearchHit> searchFiles(const QString &root, const QString &query, bool cas
 				break;
 			}
 		}
-		if (skip || it.fileInfo().size() > 2 * 1024 * 1024) {
+		if (skip || it.fileInfo().size() > options.maxFileSize) {
 			continue;
 		}
 		QFile f(path);
@@ -70,7 +91,7 @@ QList<SearchHit> searchFiles(const QString &root, const QString &query, bool cas
 			}
 			if (col >= 0) {
 				hits << SearchHit { path, i, col, line.trimmed().left(240) };
-				if (hits.size() >= 5000) {
+				if (hits.size() >= maxResults) {
 					break;
 				}
 			}
@@ -122,9 +143,17 @@ SearchPanel::SearchPanel(QWidget *parent)
 
 	auto *debounce = new QTimer(this);
 	debounce->setSingleShot(true);
-	debounce->setInterval(300);
-	connect(m_query, &QLineEdit::textChanged, debounce, qOverload<>(&QTimer::start));
-	connect(m_include, &QLineEdit::textChanged, debounce, qOverload<>(&QTimer::start));
+	debounce->setInterval(qMax(0, Settings::intValue("search.searchOnTypeDelay")));
+	m_case->setChecked(Settings::boolValue("search.caseSensitive"));
+	m_regex->setChecked(Settings::boolValue("search.useRegex"));
+	const auto typed = [debounce] {
+		if (Settings::boolValue("search.searchOnType")) {
+			debounce->setInterval(qMax(0, Settings::intValue("search.searchOnTypeDelay")));
+			debounce->start();
+		}
+	};
+	connect(m_query, &QLineEdit::textChanged, debounce, typed);
+	connect(m_include, &QLineEdit::textChanged, debounce, typed);
 	connect(m_case, &QToolButton::toggled, this, &SearchPanel::runSearch);
 	connect(m_regex, &QToolButton::toggled, this, &SearchPanel::runSearch);
 	connect(m_query, &QLineEdit::returnPressed, this, &SearchPanel::runSearch);
@@ -155,7 +184,11 @@ void SearchPanel::runSearch()
 	}
 	m_summary->setText(tr("Searching…"));
 	++m_generation;
-	m_watcher.setFuture(QtConcurrent::run(searchFiles, m_root, query, m_case->isChecked(), m_regex->isChecked(), m_include->text()));
+	bool caseSensitive = m_case->isChecked();
+	if (!caseSensitive && Settings::boolValue("search.smartCase") && query != query.toLower()) {
+		caseSensitive = true;
+	}
+	m_watcher.setFuture(QtConcurrent::run(searchFiles, m_root, query, caseSensitive, m_regex->isChecked(), m_include->text(), currentOptions()));
 }
 
 void SearchPanel::showResults()
@@ -181,6 +214,10 @@ void SearchPanel::showResults()
 		item->setData(0, Qt::UserRole + 1, hit.line);
 		item->setData(0, Qt::UserRole + 2, hit.column);
 	}
-	m_results->expandAll();
+	if (Settings::boolValue("search.collapseResults")) {
+		m_results->collapseAll();
+	} else {
+		m_results->expandAll();
+	}
 	m_summary->setText(hits.isEmpty() ? tr("No results") : tr("%1 results in %2 files").arg(hits.size()).arg(files.size()));
 }

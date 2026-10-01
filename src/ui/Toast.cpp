@@ -1,5 +1,6 @@
 #include "ui/Toast.h"
 
+#include "core/Settings.h"
 #include "theme/ThemeManager.h"
 #include "ui/Animations.h"
 
@@ -46,7 +47,10 @@ Toast::Toast(QWidget *host, const QString &message, Kind kind)
 
 void Toast::relayout(QWidget *host)
 {
-	int bottom = host->height() - 44;
+	const QString position = Settings::stringValue("notifications.position");
+	const bool top = position == QLatin1String("topRight");
+	const bool left = position == QLatin1String("bottomLeft");
+	int y = top ? 52 : host->height() - 44;
 	const QList<Toast *> toasts = host->findChildren<Toast *>(QString(), Qt::FindDirectChildrenOnly);
 	for (int i = toasts.size() - 1; i >= 0; --i) {
 		Toast *toast = toasts.at(i);
@@ -54,16 +58,25 @@ void Toast::relayout(QWidget *host)
 			continue;
 		}
 		toast->adjustSize();
-		bottom -= toast->height();
-		toast->move(host->width() - toast->width() - 20, bottom);
-		bottom -= 8;
+		const int x = left ? 20 : host->width() - toast->width() - 20;
+		if (top) {
+			toast->move(x, y);
+			y += toast->height() + 8;
+		} else {
+			y -= toast->height();
+			toast->move(x, y);
+			y -= 8;
+		}
 	}
 }
 
 void Toast::notify(QWidget *host, const QString &message, Kind kind, int ms)
 {
-	if (!host) {
+	if (!host || (!Settings::boolValue("notifications.enabled") && kind != Error)) {
 		return;
+	}
+	if (ms == 3800) {
+		ms = Settings::intValue("notifications.duration");
 	}
 	auto *toast = new Toast(host, message, kind);
 	toast->adjustSize();
@@ -71,7 +84,8 @@ void Toast::notify(QWidget *host, const QString &message, Kind kind, int ms)
 	relayout(host);
 	const QPoint end = toast->pos();
 	toast->move(end);
-	Anim::slideIn(toast, end + QPoint(40, 0), 280);
+	Anim::slideIn(toast, end + QPoint(Settings::stringValue("notifications.position") == QLatin1String("bottomLeft") ? -40 : 40, 0),
+		Anim::ms("animation.notifications", 280));
 
 	QPointer<Toast> guard(toast);
 	QTimer::singleShot(ms, host, [guard, host] {

@@ -4,6 +4,7 @@
 
 #include <QHash>
 #include <QNetworkAccessManager>
+#include <QJsonValue>
 #include <QObject>
 #include <QPointer>
 #include <QSet>
@@ -41,6 +42,8 @@ public:
 	bool autoInstall() const;
 	void setAutoInstall(bool enabled);
 
+	// Settings a server asks for through workspace/configuration.
+	QJsonValue configurationFor(const QString &serverId, const QString &section) const;
 	// Resolves the command line for a server; false if it is not available yet.
 	bool resolve(const QString &serverId, QString *program, QStringList *arguments) const;
 
@@ -52,6 +55,7 @@ signals:
 	void notify(const QString &message);
 
 private:
+	void connectSettings();
 	LanguageServers();
 	void startServer(const QString &serverId);
 	void setStatus(const QString &serverId, const QString &status, const QString &detail = QString());

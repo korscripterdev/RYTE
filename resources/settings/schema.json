@@ -1,0 +1,3258 @@
+{
+	"version": 1,
+	"categories": [
+		{
+			"name": "Editor: Font & Display",
+			"settings": [
+				{
+					"key": "editor.fontFamily",
+					"type": "font",
+					"default": "",
+					"title": "Font Family",
+					"description": "Editor font. Empty uses the theme's editor font."
+				},
+				{
+					"key": "editor.fontSize",
+					"type": "int",
+					"default": 0,
+					"title": "Font Size",
+					"description": "Editor font size in pixels. 0 uses the theme's size.",
+					"min": 0,
+					"max": 72
+				},
+				{
+					"key": "editor.fontWeight",
+					"type": "enum",
+					"default": "normal",
+					"title": "Font Weight",
+					"description": "Weight of the editor font.",
+					"options": [
+						{
+							"value": "light",
+							"label": "Light"
+						},
+						{
+							"value": "normal",
+							"label": "Normal"
+						},
+						{
+							"value": "medium",
+							"label": "Medium"
+						},
+						{
+							"value": "bold",
+							"label": "Bold"
+						}
+					]
+				},
+				{
+					"key": "editor.letterSpacing",
+					"type": "double",
+					"default": 0.0,
+					"title": "Letter Spacing",
+					"description": "Extra space between characters, in pixels.",
+					"min": -2,
+					"max": 10,
+					"step": 0.1
+				},
+				{
+					"key": "editor.fontLigatures",
+					"type": "bool",
+					"default": true,
+					"title": "Font Ligatures",
+					"description": "Use the font's programming ligatures (e.g. => and !=)."
+				},
+				{
+					"key": "editor.lineNumbers",
+					"type": "enum",
+					"default": "on",
+					"title": "Line Numbers",
+					"description": "How line numbers are shown.",
+					"options": [
+						{
+							"value": "on",
+							"label": "On"
+						},
+						{
+							"value": "off",
+							"label": "Off"
+						},
+						{
+							"value": "relative",
+							"label": "Relative"
+						},
+						{
+							"value": "interval",
+							"label": "Every 10 lines"
+						}
+					]
+				},
+				{
+					"key": "editor.renderLineHighlight",
+					"type": "enum",
+					"default": "line",
+					"title": "Highlight Current Line",
+					"description": "How the current line is highlighted.",
+					"options": [
+						{
+							"value": "none",
+							"label": "None"
+						},
+						{
+							"value": "line",
+							"label": "Line"
+						},
+						{
+							"value": "gutter",
+							"label": "Gutter only"
+						},
+						{
+							"value": "all",
+							"label": "Line and gutter"
+						}
+					]
+				},
+				{
+					"key": "editor.renderWhitespace",
+					"type": "enum",
+					"default": "none",
+					"title": "Render Whitespace",
+					"description": "Show spaces and tabs as visible marks.",
+					"options": [
+						{
+							"value": "none",
+							"label": "None"
+						},
+						{
+							"value": "all",
+							"label": "All"
+						}
+					]
+				},
+				{
+					"key": "editor.renderControlCharacters",
+					"type": "bool",
+					"default": false,
+					"title": "Render Control Characters",
+					"description": "Show line and paragraph separators."
+				},
+				{
+					"key": "editor.rulers",
+					"type": "list",
+					"default": [],
+					"title": "Rulers",
+					"description": "Columns at which to draw vertical rulers, e.g. 80, 120."
+				},
+				{
+					"key": "editor.guides.indentation",
+					"type": "bool",
+					"default": true,
+					"title": "Indent Guides",
+					"description": "Draw vertical guides at each indentation level.",
+					"perLanguage": true
+				},
+				{
+					"key": "editor.guides.highlightActiveIndentation",
+					"type": "bool",
+					"default": true,
+					"title": "Highlight Active Indent Guide",
+					"description": "Make the guide of the current block brighter."
+				},
+				{
+					"key": "editor.glyphMargin",
+					"type": "bool",
+					"default": true,
+					"title": "Breakpoint Margin",
+					"description": "Show the margin used for breakpoints, git changes and problems."
+				},
+				{
+					"key": "editor.folding",
+					"type": "bool",
+					"default": true,
+					"title": "Code Folding",
+					"description": "Allow collapsing code regions.",
+					"perLanguage": true
+				},
+				{
+					"key": "editor.showFoldingControls",
+					"type": "enum",
+					"default": "mouseover",
+					"title": "Show Folding Controls",
+					"description": "When the fold arrows in the gutter are visible.",
+					"options": [
+						{
+							"value": "always",
+							"label": "Always"
+						},
+						{
+							"value": "mouseover",
+							"label": "On hover"
+						},
+						{
+							"value": "never",
+							"label": "Never"
+						}
+					]
+				},
+				{
+					"key": "editor.foldingStrategy",
+					"type": "enum",
+					"default": "auto",
+					"title": "Folding Strategy",
+					"description": "How fold regions are found.",
+					"options": [
+						{
+							"value": "auto",
+							"label": "Language syntax"
+						},
+						{
+							"value": "indentation",
+							"label": "Indentation"
+						}
+					],
+					"perLanguage": true
+				},
+				{
+					"key": "editor.matchBrackets",
+					"type": "enum",
+					"default": "always",
+					"title": "Highlight Matching Brackets",
+					"description": "Highlight the bracket matching the one at the cursor.",
+					"options": [
+						{
+							"value": "always",
+							"label": "Always"
+						},
+						{
+							"value": "never",
+							"label": "Never"
+						}
+					]
+				},
+				{
+					"key": "editor.occurrencesHighlight",
+					"type": "bool",
+					"default": true,
+					"title": "Highlight Occurrences",
+					"description": "Highlight other occurrences of the word under the cursor."
+				},
+				{
+					"key": "editor.selectionHighlight",
+					"type": "bool",
+					"default": true,
+					"title": "Highlight Selection Matches",
+					"description": "Highlight other occurrences of the selected text."
+				},
+				{
+					"key": "editor.wordWrap",
+					"type": "enum",
+					"default": "off",
+					"title": "Word Wrap",
+					"description": "How long lines are wrapped.",
+					"options": [
+						{
+							"value": "off",
+							"label": "Off"
+						},
+						{
+							"value": "on",
+							"label": "Wrap at window edge"
+						},
+						{
+							"value": "wordWrapColumn",
+							"label": "Wrap at column"
+						},
+						{
+							"value": "bounded",
+							"label": "Window edge or column"
+						}
+					],
+					"perLanguage": true
+				},
+				{
+					"key": "editor.wordWrapColumn",
+					"type": "int",
+					"default": 80,
+					"title": "Word Wrap Column",
+					"description": "Column used by the column-based word wrap modes.",
+					"min": 20,
+					"max": 400,
+					"perLanguage": true
+				},
+				{
+					"key": "editor.padding.top",
+					"type": "int",
+					"default": 4,
+					"title": "Top Padding",
+					"description": "Space above the first line, in pixels.",
+					"min": 0,
+					"max": 100
+				},
+				{
+					"key": "editor.breadcrumbs",
+					"type": "bool",
+					"default": true,
+					"title": "Breadcrumbs",
+					"description": "Show the path and symbol bar above the editor."
+				},
+				{
+					"key": "editor.breadcrumbs.symbols",
+					"type": "bool",
+					"default": true,
+					"title": "Breadcrumb Symbols",
+					"description": "Include the symbol under the cursor in the breadcrumbs."
+				},
+				{
+					"key": "editor.breadcrumbs.icons",
+					"type": "bool",
+					"default": true,
+					"title": "Breadcrumb Icons",
+					"description": "Show icons in the breadcrumbs."
+				},
+				{
+					"key": "editor.diagnostics.underline",
+					"type": "bool",
+					"default": true,
+					"title": "Squiggly Underlines",
+					"description": "Underline problems reported by language servers."
+				},
+				{
+					"key": "editor.diagnostics.gutter",
+					"type": "bool",
+					"default": true,
+					"title": "Problem Dots in Gutter",
+					"description": "Mark lines with problems in the gutter."
+				},
+				{
+					"key": "editor.gitDecorations",
+					"type": "bool",
+					"default": true,
+					"title": "Git Change Bars",
+					"description": "Show added, modified and deleted lines in the gutter."
+				}
+			]
+		},
+		{
+			"name": "Editor: Cursor & Selection",
+			"settings": [
+				{
+					"key": "editor.cursorStyle",
+					"type": "enum",
+					"default": "line",
+					"title": "Cursor Style",
+					"description": "Shape of the text cursor.",
+					"options": [
+						{
+							"value": "line",
+							"label": "Line"
+						},
+						{
+							"value": "line-thin",
+							"label": "Thin line"
+						},
+						{
+							"value": "block",
+							"label": "Block"
+						},
+						{
+							"value": "underline",
+							"label": "Underline"
+						}
+					]
+				},
+				{
+					"key": "editor.cursorWidth",
+					"type": "int",
+					"default": 2,
+					"title": "Cursor Width",
+					"description": "Width of the line cursor in pixels.",
+					"min": 1,
+					"max": 8
+				},
+				{
+					"key": "editor.cursorBlinking",
+					"type": "enum",
+					"default": "smooth",
+					"title": "Cursor Blinking",
+					"description": "How the cursor blinks.",
+					"options": [
+						{
+							"value": "blink",
+							"label": "Blink"
+						},
+						{
+							"value": "smooth",
+							"label": "Smooth fade"
+						},
+						{
+							"value": "solid",
+							"label": "Solid"
+						}
+					]
+				},
+				{
+					"key": "editor.cursorBlinkInterval",
+					"type": "int",
+					"default": 530,
+					"title": "Cursor Blink Interval",
+					"description": "Milliseconds between blinks.",
+					"min": 200,
+					"max": 2000
+				},
+				{
+					"key": "editor.cursorSmoothCaretAnimation",
+					"type": "enum",
+					"default": "theme",
+					"title": "Smooth Caret Animation",
+					"description": "Animate the cursor when it moves.",
+					"options": [
+						{
+							"value": "theme",
+							"label": "Use theme"
+						},
+						{
+							"value": "on",
+							"label": "On"
+						},
+						{
+							"value": "off",
+							"label": "Off"
+						}
+					]
+				},
+				{
+					"key": "editor.cursorSurroundingLines",
+					"type": "int",
+					"default": 0,
+					"title": "Cursor Surrounding Lines",
+					"description": "Minimum number of lines kept visible above and below the cursor.",
+					"min": 0,
+					"max": 30
+				},
+				{
+					"key": "editor.multiCursorModifier",
+					"type": "enum",
+					"default": "alt",
+					"title": "Multi-Cursor Modifier",
+					"description": "Modifier key held while clicking to add a cursor.",
+					"options": [
+						{
+							"value": "alt",
+							"label": "Alt"
+						},
+						{
+							"value": "ctrlCmd",
+							"label": "Ctrl / Cmd"
+						}
+					]
+				},
+				{
+					"key": "editor.multiCursorMergeOverlapping",
+					"type": "bool",
+					"default": true,
+					"title": "Merge Overlapping Cursors",
+					"description": "Combine cursors that end up at the same place."
+				},
+				{
+					"key": "editor.columnSelection",
+					"type": "bool",
+					"default": true,
+					"title": "Column Selection",
+					"description": "Alt+Shift+drag selects a rectangular block."
+				},
+				{
+					"key": "editor.emptySelectionClipboard",
+					"type": "bool",
+					"default": true,
+					"title": "Copy Line Without Selection",
+					"description": "Copy or cut the whole line when nothing is selected."
+				},
+				{
+					"key": "editor.selectionClipboard",
+					"type": "bool",
+					"default": false,
+					"title": "Select to Copy",
+					"description": "Copy selected text to the clipboard automatically."
+				},
+				{
+					"key": "editor.doubleClickSelectsWord",
+					"type": "bool",
+					"default": true,
+					"title": "Double-Click Selects Word",
+					"description": "Double-clicking selects the word under the mouse."
+				}
+			]
+		},
+		{
+			"name": "Editor: Editing",
+			"settings": [
+				{
+					"key": "editor.tabSize",
+					"type": "int",
+					"default": 4,
+					"title": "Tab Size",
+					"description": "Number of spaces a tab is equal to.",
+					"min": 1,
+					"max": 16,
+					"perLanguage": true
+				},
+				{
+					"key": "editor.insertSpaces",
+					"type": "bool",
+					"default": true,
+					"title": "Insert Spaces",
+					"description": "Insert spaces when pressing Tab.",
+					"perLanguage": true
+				},
+				{
+					"key": "editor.detectIndentation",
+					"type": "bool",
+					"default": true,
+					"title": "Detect Indentation",
+					"description": "Use the indentation style found in the opened file.",
+					"perLanguage": true
+				},
+				{
+					"key": "editor.autoIndent",
+					"type": "bool",
+					"default": true,
+					"title": "Auto Indent",
+					"description": "Keep and adjust indentation when pressing Enter.",
+					"perLanguage": true
+				},
+				{
+					"key": "editor.autoClosingBrackets",
+					"type": "enum",
+					"default": "always",
+					"title": "Auto Close Brackets",
+					"description": "Insert the closing bracket automatically.",
+					"options": [
+						{
+							"value": "always",
+							"label": "Always"
+						},
+						{
+							"value": "beforeWhitespace",
+							"label": "Before whitespace"
+						},
+						{
+							"value": "never",
+							"label": "Never"
+						}
+					],
+					"perLanguage": true
+				},
+				{
+					"key": "editor.autoClosingQuotes",
+					"type": "enum",
+					"default": "always",
+					"title": "Auto Close Quotes",
+					"description": "Insert the closing quote automatically.",
+					"options": [
+						{
+							"value": "always",
+							"label": "Always"
+						},
+						{
+							"value": "beforeWhitespace",
+							"label": "Before whitespace"
+						},
+						{
+							"value": "never",
+							"label": "Never"
+						}
+					],
+					"perLanguage": true
+				},
+				{
+					"key": "editor.autoClosingOvertype",
+					"type": "bool",
+					"default": true,
+					"title": "Type Over Closing Characters",
+					"description": "Typing a closing character steps over an auto-inserted one."
+				},
+				{
+					"key": "editor.autoClosingDelete",
+					"type": "bool",
+					"default": true,
+					"title": "Delete Pairs Together",
+					"description": "Backspace between a pair removes both characters."
+				},
+				{
+					"key": "editor.autoSurround",
+					"type": "bool",
+					"default": true,
+					"title": "Surround Selection",
+					"description": "Typing a bracket or quote with a selection wraps it."
+				},
+				{
+					"key": "editor.outdentOnCloseBrace",
+					"type": "bool",
+					"default": true,
+					"title": "Outdent Closing Brace",
+					"description": "Move a closing brace back to the block's indentation."
+				},
+				{
+					"key": "editor.smartBackspace",
+					"type": "bool",
+					"default": true,
+					"title": "Smart Backspace",
+					"description": "Backspace in leading whitespace removes a whole indentation level."
+				},
+				{
+					"key": "editor.formatOnSave",
+					"type": "bool",
+					"default": false,
+					"title": "Format On Save",
+					"description": "Format the document with its language server when saving.",
+					"perLanguage": true
+				},
+				{
+					"key": "editor.formatOnSaveTimeout",
+					"type": "int",
+					"default": 1500,
+					"title": "Format On Save Timeout",
+					"description": "Milliseconds to wait for the formatter before saving anyway.",
+					"min": 200,
+					"max": 10000
+				},
+				{
+					"key": "editor.snippets",
+					"type": "bool",
+					"default": true,
+					"title": "Snippets",
+					"description": "Expand snippet prefixes with Tab and offer snippets in suggestions.",
+					"perLanguage": true
+				},
+				{
+					"key": "editor.commentAddSpace",
+					"type": "bool",
+					"default": true,
+					"title": "Space After Comment Marker",
+					"description": "Insert a space after the comment marker when commenting lines."
+				},
+				{
+					"key": "editor.find.seedSearchStringFromSelection",
+					"type": "bool",
+					"default": true,
+					"title": "Find Uses Selection",
+					"description": "Fill the find box with the selected text."
+				},
+				{
+					"key": "editor.find.caseSensitive",
+					"type": "bool",
+					"default": false,
+					"title": "Find: Match Case by Default",
+					"description": "Start the find bar with Match Case enabled."
+				},
+				{
+					"key": "editor.find.regex",
+					"type": "bool",
+					"default": false,
+					"title": "Find: Regex by Default",
+					"description": "Start the find bar with regular expressions enabled."
+				},
+				{
+					"key": "editor.find.highlightAll",
+					"type": "bool",
+					"default": true,
+					"title": "Find: Highlight All Matches",
+					"description": "Highlight every match while the find bar is open."
+				},
+				{
+					"key": "editor.find.loop",
+					"type": "bool",
+					"default": true,
+					"title": "Find: Wrap Around",
+					"description": "Continue from the start after the last match."
+				}
+			]
+		},
+		{
+			"name": "Editor: Suggestions",
+			"settings": [
+				{
+					"key": "editor.quickSuggestions",
+					"type": "bool",
+					"default": true,
+					"title": "Suggest While Typing",
+					"description": "Show completions automatically while typing.",
+					"perLanguage": true
+				},
+				{
+					"key": "editor.quickSuggestionsDelay",
+					"type": "int",
+					"default": 10,
+					"title": "Suggestion Delay",
+					"description": "Milliseconds to wait before showing completions.",
+					"min": 0,
+					"max": 2000
+				},
+				{
+					"key": "editor.quickSuggestionsMinChars",
+					"type": "int",
+					"default": 2,
+					"title": "Minimum Characters",
+					"description": "Characters to type before completions appear.",
+					"min": 1,
+					"max": 10
+				},
+				{
+					"key": "editor.suggestOnTriggerCharacters",
+					"type": "bool",
+					"default": true,
+					"title": "Suggest on Trigger Characters",
+					"description": "Show completions after '.', '->' and '::'."
+				},
+				{
+					"key": "editor.acceptSuggestionOnEnter",
+					"type": "bool",
+					"default": true,
+					"title": "Accept Suggestion With Enter",
+					"description": "Enter accepts the highlighted completion (Tab always does)."
+				},
+				{
+					"key": "editor.suggest.maxVisible",
+					"type": "int",
+					"default": 12,
+					"title": "Visible Suggestions",
+					"description": "Number of completion items shown at once.",
+					"min": 3,
+					"max": 40
+				},
+				{
+					"key": "editor.suggest.showIcons",
+					"type": "bool",
+					"default": true,
+					"title": "Suggestion Icons",
+					"description": "Show kind icons next to completion items."
+				},
+				{
+					"key": "editor.suggest.filter",
+					"type": "enum",
+					"default": "prefix",
+					"title": "Suggestion Filtering",
+					"description": "How typed text filters completion items.",
+					"options": [
+						{
+							"value": "prefix",
+							"label": "Starts with"
+						},
+						{
+							"value": "contains",
+							"label": "Contains"
+						}
+					]
+				},
+				{
+					"key": "editor.snippetSuggestions",
+					"type": "enum",
+					"default": "top",
+					"title": "Snippet Suggestions",
+					"description": "Where snippets appear in the suggestion list.",
+					"options": [
+						{
+							"value": "top",
+							"label": "Top"
+						},
+						{
+							"value": "bottom",
+							"label": "Bottom"
+						},
+						{
+							"value": "none",
+							"label": "Hidden"
+						}
+					]
+				},
+				{
+					"key": "editor.wordBasedSuggestions",
+					"type": "bool",
+					"default": true,
+					"title": "Word-Based Suggestions",
+					"description": "Suggest words from the document when no language server is running."
+				},
+				{
+					"key": "editor.parameterHints.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Parameter Hints",
+					"description": "Show function signatures while typing arguments."
+				},
+				{
+					"key": "editor.hover.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Hover",
+					"description": "Show information when the mouse rests on code."
+				},
+				{
+					"key": "editor.hover.delay",
+					"type": "int",
+					"default": 450,
+					"title": "Hover Delay",
+					"description": "Milliseconds before the hover appears.",
+					"min": 0,
+					"max": 3000
+				},
+				{
+					"key": "editor.gotoDefinitionWithCtrlClick",
+					"type": "bool",
+					"default": true,
+					"title": "Ctrl+Click Goes to Definition",
+					"description": "Ctrl/Cmd+click a symbol to jump to its definition."
+				}
+			]
+		},
+		{
+			"name": "Editor: Minimap & Scrolling",
+			"settings": [
+				{
+					"key": "editor.minimap.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Minimap",
+					"description": "Show the zoomed-out document map."
+				},
+				{
+					"key": "editor.minimap.width",
+					"type": "int",
+					"default": 96,
+					"title": "Minimap Width",
+					"description": "Width of the minimap in pixels.",
+					"min": 40,
+					"max": 240
+				},
+				{
+					"key": "editor.minimap.scale",
+					"type": "int",
+					"default": 2,
+					"title": "Minimap Line Height",
+					"description": "Pixel height of one line in the minimap.",
+					"min": 1,
+					"max": 4
+				},
+				{
+					"key": "editor.minimap.showSlider",
+					"type": "enum",
+					"default": "always",
+					"title": "Minimap Slider",
+					"description": "When to show the visible-area slider.",
+					"options": [
+						{
+							"value": "always",
+							"label": "Always"
+						},
+						{
+							"value": "mouseover",
+							"label": "On hover"
+						}
+					]
+				},
+				{
+					"key": "editor.minimap.opacity",
+					"type": "int",
+					"default": 75,
+					"title": "Minimap Opacity",
+					"description": "Opacity of the minimap text, in percent.",
+					"min": 10,
+					"max": 100
+				},
+				{
+					"key": "editor.smoothScrolling",
+					"type": "enum",
+					"default": "theme",
+					"title": "Smooth Scrolling",
+					"description": "Animate scrolling with the mouse wheel.",
+					"options": [
+						{
+							"value": "theme",
+							"label": "Use theme"
+						},
+						{
+							"value": "on",
+							"label": "On"
+						},
+						{
+							"value": "off",
+							"label": "Off"
+						}
+					]
+				},
+				{
+					"key": "editor.mouseWheelScrollSensitivity",
+					"type": "double",
+					"default": 1.0,
+					"title": "Scroll Sensitivity",
+					"description": "Multiplier for mouse wheel scrolling.",
+					"min": 0.1,
+					"max": 5,
+					"step": 0.1
+				},
+				{
+					"key": "editor.fastScrollSensitivity",
+					"type": "double",
+					"default": 5.0,
+					"title": "Fast Scroll Sensitivity",
+					"description": "Multiplier when holding Alt while scrolling.",
+					"min": 1,
+					"max": 20,
+					"step": 0.5
+				},
+				{
+					"key": "editor.mouseWheelZoom",
+					"type": "bool",
+					"default": true,
+					"title": "Ctrl+Wheel Zoom",
+					"description": "Change the editor font size with Ctrl/Cmd and the mouse wheel."
+				},
+				{
+					"key": "editor.scrollBeyondLastLine",
+					"type": "bool",
+					"default": true,
+					"title": "Scroll Beyond Last Line",
+					"description": "Allow scrolling so the last line can reach the top."
+				},
+				{
+					"key": "editor.horizontalScrollbar",
+					"type": "enum",
+					"default": "auto",
+					"title": "Horizontal Scrollbar",
+					"description": "When the horizontal scrollbar is shown.",
+					"options": [
+						{
+							"value": "auto",
+							"label": "When needed"
+						},
+						{
+							"value": "visible",
+							"label": "Always"
+						},
+						{
+							"value": "hidden",
+							"label": "Never"
+						}
+					]
+				},
+				{
+					"key": "editor.verticalScrollbar",
+					"type": "enum",
+					"default": "auto",
+					"title": "Vertical Scrollbar",
+					"description": "When the vertical scrollbar is shown.",
+					"options": [
+						{
+							"value": "auto",
+							"label": "When needed"
+						},
+						{
+							"value": "visible",
+							"label": "Always"
+						},
+						{
+							"value": "hidden",
+							"label": "Never"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Files",
+			"settings": [
+				{
+					"key": "files.autoSave",
+					"type": "enum",
+					"default": "off",
+					"title": "Auto Save",
+					"description": "When modified files are saved automatically.",
+					"options": [
+						{
+							"value": "off",
+							"label": "Off"
+						},
+						{
+							"value": "afterDelay",
+							"label": "After a delay"
+						},
+						{
+							"value": "onFocusChange",
+							"label": "When focus changes"
+						},
+						{
+							"value": "onWindowChange",
+							"label": "When the window loses focus"
+						}
+					]
+				},
+				{
+					"key": "files.autoSaveDelay",
+					"type": "int",
+					"default": 1000,
+					"title": "Auto Save Delay",
+					"description": "Milliseconds after the last edit before saving.",
+					"min": 100,
+					"max": 60000
+				},
+				{
+					"key": "files.trimTrailingWhitespace",
+					"type": "bool",
+					"default": true,
+					"title": "Trim Trailing Whitespace",
+					"description": "Remove spaces at the ends of lines when saving.",
+					"perLanguage": true
+				},
+				{
+					"key": "files.insertFinalNewline",
+					"type": "bool",
+					"default": false,
+					"title": "Insert Final Newline",
+					"description": "Make sure the file ends with a newline when saving.",
+					"perLanguage": true
+				},
+				{
+					"key": "files.trimFinalNewlines",
+					"type": "bool",
+					"default": false,
+					"title": "Trim Final Newlines",
+					"description": "Remove extra empty lines at the end when saving.",
+					"perLanguage": true
+				},
+				{
+					"key": "files.eol",
+					"type": "enum",
+					"default": "auto",
+					"title": "End of Line",
+					"description": "Line endings for new files and saving.",
+					"options": [
+						{
+							"value": "auto",
+							"label": "Keep the file's"
+						},
+						{
+							"value": "lf",
+							"label": "LF (\\n)"
+						},
+						{
+							"value": "crlf",
+							"label": "CRLF (\\r\\n)"
+						}
+					]
+				},
+				{
+					"key": "files.encodingBom",
+					"type": "enum",
+					"default": "auto",
+					"title": "UTF-8 BOM",
+					"description": "Whether saved files start with a byte order mark.",
+					"options": [
+						{
+							"value": "auto",
+							"label": "Keep the file's"
+						},
+						{
+							"value": "never",
+							"label": "Never"
+						},
+						{
+							"value": "always",
+							"label": "Always"
+						}
+					]
+				},
+				{
+					"key": "files.maxSizeMB",
+					"type": "int",
+					"default": 50,
+					"title": "Largest File to Open",
+					"description": "Files larger than this (MB) are not opened in the editor.",
+					"min": 1,
+					"max": 2048
+				},
+				{
+					"key": "files.reloadOnExternalChange",
+					"type": "bool",
+					"default": true,
+					"title": "Reload Changed Files",
+					"description": "Reload files changed outside RYTE when they have no unsaved edits."
+				},
+				{
+					"key": "files.defaultLanguage",
+					"type": "string",
+					"default": "",
+					"title": "Default Language",
+					"description": "Language mode for new untitled files (e.g. python). Empty means plain text."
+				},
+				{
+					"key": "files.confirmDelete",
+					"type": "bool",
+					"default": true,
+					"title": "Confirm Delete",
+					"description": "Ask before moving files to the trash."
+				},
+				{
+					"key": "files.exclude",
+					"type": "list",
+					"default": [
+						".git",
+						".DS_Store",
+						"Thumbs.db",
+						"__pycache__"
+					],
+					"title": "Exclude",
+					"description": "File and folder names hidden from the explorer and quick open (wildcards allowed)."
+				}
+			]
+		},
+		{
+			"name": "Explorer",
+			"settings": [
+				{
+					"key": "explorer.openOnSingleClick",
+					"type": "bool",
+					"default": true,
+					"title": "Open on Single Click",
+					"description": "Open files with one click instead of a double click."
+				},
+				{
+					"key": "explorer.showHiddenFiles",
+					"type": "bool",
+					"default": true,
+					"title": "Show Hidden Files",
+					"description": "Show files and folders whose names start with a dot."
+				},
+				{
+					"key": "explorer.autoReveal",
+					"type": "bool",
+					"default": true,
+					"title": "Auto Reveal",
+					"description": "Select the active file in the explorer."
+				},
+				{
+					"key": "explorer.sortOrder",
+					"type": "enum",
+					"default": "default",
+					"title": "Sort Order",
+					"description": "How files and folders are ordered.",
+					"options": [
+						{
+							"value": "default",
+							"label": "Folders first, by name"
+						},
+						{
+							"value": "mixed",
+							"label": "By name"
+						},
+						{
+							"value": "type",
+							"label": "By type"
+						},
+						{
+							"value": "modified",
+							"label": "By date modified"
+						}
+					]
+				},
+				{
+					"key": "explorer.decorations.colors",
+					"type": "bool",
+					"default": true,
+					"title": "Git Colors",
+					"description": "Color file names by their git status."
+				},
+				{
+					"key": "explorer.fileIcons",
+					"type": "bool",
+					"default": true,
+					"title": "File Icons",
+					"description": "Show icons next to file names."
+				},
+				{
+					"key": "explorer.confirmDragAndDrop",
+					"type": "bool",
+					"default": true,
+					"title": "Confirm Drag and Drop",
+					"description": "Ask before moving files by dragging."
+				},
+				{
+					"key": "explorer.dragAndDrop",
+					"type": "bool",
+					"default": true,
+					"title": "Drag and Drop",
+					"description": "Move files and folders by dragging them."
+				},
+				{
+					"key": "workbench.tree.indent",
+					"type": "int",
+					"default": 14,
+					"title": "Tree Indent",
+					"description": "Indentation of nested items in trees, in pixels.",
+					"min": 6,
+					"max": 40
+				},
+				{
+					"key": "workbench.tree.animateArrows",
+					"type": "bool",
+					"default": true,
+					"title": "Animated Folder Arrows",
+					"description": "Rotate the folder arrow when opening and closing folders."
+				},
+				{
+					"key": "workbench.tree.rowHeight",
+					"type": "int",
+					"default": 0,
+					"title": "Tree Row Spacing",
+					"description": "Extra vertical padding for tree rows, in pixels.",
+					"min": 0,
+					"max": 12
+				}
+			]
+		},
+		{
+			"name": "Search",
+			"settings": [
+				{
+					"key": "search.exclude",
+					"type": "list",
+					"default": [
+						"node_modules",
+						"build",
+						"out",
+						".gradle",
+						".idea",
+						"bin",
+						"obj",
+						"__pycache__",
+						".venv",
+						"venv",
+						"target",
+						"_deps"
+					],
+					"title": "Exclude Folders",
+					"description": "Folder names skipped by search in files and quick open."
+				},
+				{
+					"key": "search.maxResults",
+					"type": "int",
+					"default": 5000,
+					"title": "Maximum Results",
+					"description": "Stop searching after this many matches.",
+					"min": 100,
+					"max": 100000
+				},
+				{
+					"key": "search.maxFileSizeKB",
+					"type": "int",
+					"default": 2048,
+					"title": "Largest File to Search",
+					"description": "Files larger than this (KB) are skipped.",
+					"min": 16,
+					"max": 102400
+				},
+				{
+					"key": "search.caseSensitive",
+					"type": "bool",
+					"default": false,
+					"title": "Match Case by Default",
+					"description": "Start search with Match Case enabled."
+				},
+				{
+					"key": "search.useRegex",
+					"type": "bool",
+					"default": false,
+					"title": "Regex by Default",
+					"description": "Start search with regular expressions enabled."
+				},
+				{
+					"key": "search.smartCase",
+					"type": "bool",
+					"default": false,
+					"title": "Smart Case",
+					"description": "Match case only when the query contains capital letters."
+				},
+				{
+					"key": "search.followSymlinks",
+					"type": "bool",
+					"default": true,
+					"title": "Follow Symlinks",
+					"description": "Search inside symbolic links."
+				},
+				{
+					"key": "search.searchOnType",
+					"type": "bool",
+					"default": true,
+					"title": "Search While Typing",
+					"description": "Run the search as you type."
+				},
+				{
+					"key": "search.searchOnTypeDelay",
+					"type": "int",
+					"default": 300,
+					"title": "Search Delay",
+					"description": "Milliseconds after typing before searching.",
+					"min": 0,
+					"max": 3000
+				},
+				{
+					"key": "search.collapseResults",
+					"type": "bool",
+					"default": false,
+					"title": "Collapse Results",
+					"description": "Show results collapsed per file."
+				},
+				{
+					"key": "quickOpen.maxFiles",
+					"type": "int",
+					"default": 30000,
+					"title": "Quick Open File Limit",
+					"description": "Maximum number of files listed by Quick Open.",
+					"min": 1000,
+					"max": 500000
+				}
+			]
+		},
+		{
+			"name": "Workbench",
+			"settings": [
+				{
+					"key": "workbench.startupEditor",
+					"type": "enum",
+					"default": "welcomePage",
+					"title": "Startup Editor",
+					"description": "What to show when RYTE starts without files.",
+					"options": [
+						{
+							"value": "welcomePage",
+							"label": "Welcome page"
+						},
+						{
+							"value": "newUntitledFile",
+							"label": "New untitled file"
+						},
+						{
+							"value": "none",
+							"label": "Nothing"
+						}
+					]
+				},
+				{
+					"key": "workbench.restoreSession",
+					"type": "bool",
+					"default": true,
+					"title": "Restore Session",
+					"description": "Reopen the last folder and files on start."
+				},
+				{
+					"key": "workbench.editor.showTabs",
+					"type": "bool",
+					"default": true,
+					"title": "Show Tabs",
+					"description": "Show the tab bar above editors."
+				},
+				{
+					"key": "workbench.editor.tabCloseButton",
+					"type": "enum",
+					"default": "right",
+					"title": "Tab Close Button",
+					"description": "Where the close button appears on tabs.",
+					"options": [
+						{
+							"value": "right",
+							"label": "Right"
+						},
+						{
+							"value": "off",
+							"label": "Hidden"
+						}
+					]
+				},
+				{
+					"key": "workbench.editor.showIcons",
+					"type": "bool",
+					"default": true,
+					"title": "Tab Icons",
+					"description": "Show file icons on tabs."
+				},
+				{
+					"key": "workbench.editor.highlightModifiedTabs",
+					"type": "bool",
+					"default": true,
+					"title": "Mark Modified Tabs",
+					"description": "Put a dot in front of tabs with unsaved changes."
+				},
+				{
+					"key": "workbench.editor.tabsMovable",
+					"type": "bool",
+					"default": true,
+					"title": "Reorder Tabs",
+					"description": "Drag tabs to reorder them."
+				},
+				{
+					"key": "workbench.editor.closeOnFileDelete",
+					"type": "bool",
+					"default": false,
+					"title": "Close Deleted Files",
+					"description": "Close editors whose file was deleted on disk."
+				},
+				{
+					"key": "workbench.editor.maxGroups",
+					"type": "int",
+					"default": 4,
+					"title": "Maximum Editor Groups",
+					"description": "Maximum number of side-by-side editor groups.",
+					"min": 1,
+					"max": 8
+				},
+				{
+					"key": "workbench.editor.focusRecentOnClose",
+					"type": "bool",
+					"default": true,
+					"title": "Focus Recent Tab on Close",
+					"description": "Activate the most recently used tab after closing one."
+				},
+				{
+					"key": "workbench.statusBar.visible",
+					"type": "bool",
+					"default": true,
+					"title": "Status Bar",
+					"description": "Show the status bar."
+				},
+				{
+					"key": "workbench.activityBar.visible",
+					"type": "bool",
+					"default": true,
+					"title": "Activity Bar",
+					"description": "Show the activity bar."
+				},
+				{
+					"key": "workbench.sideBar.location",
+					"type": "enum",
+					"default": "left",
+					"title": "Primary Side Bar Position",
+					"description": "Side of the window for the primary side bar.",
+					"options": [
+						{
+							"value": "left",
+							"label": "Left"
+						},
+						{
+							"value": "right",
+							"label": "Right"
+						}
+					]
+				},
+				{
+					"key": "workbench.panel.defaultLocation",
+					"type": "enum",
+					"default": "bottom",
+					"title": "Panel Position",
+					"description": "Where the terminal / output panel sits.",
+					"options": [
+						{
+							"value": "bottom",
+							"label": "Bottom"
+						},
+						{
+							"value": "left",
+							"label": "Left"
+						},
+						{
+							"value": "right",
+							"label": "Right"
+						}
+					]
+				},
+				{
+					"key": "workbench.panel.openOnStart",
+					"type": "bool",
+					"default": true,
+					"title": "Show Panel on Start",
+					"description": "Show the terminal panel when RYTE starts."
+				},
+				{
+					"key": "workbench.commandCenter",
+					"type": "bool",
+					"default": true,
+					"title": "Command Center",
+					"description": "Show the search box at the top of the window."
+				},
+				{
+					"key": "workbench.layoutControl",
+					"type": "bool",
+					"default": true,
+					"title": "Layout Buttons",
+					"description": "Show the layout buttons in the top-right corner."
+				},
+				{
+					"key": "workbench.statusBar.showTheme",
+					"type": "bool",
+					"default": true,
+					"title": "Theme in Status Bar",
+					"description": "Show the active theme in the status bar."
+				},
+				{
+					"key": "workbench.statusBar.showLanguageServer",
+					"type": "bool",
+					"default": true,
+					"title": "Language Server in Status Bar",
+					"description": "Show the language server state in the status bar."
+				},
+				{
+					"key": "workbench.statusBar.showEncoding",
+					"type": "bool",
+					"default": true,
+					"title": "Encoding in Status Bar",
+					"description": "Show the file encoding in the status bar."
+				},
+				{
+					"key": "workbench.statusBar.showIndentation",
+					"type": "bool",
+					"default": true,
+					"title": "Indentation in Status Bar",
+					"description": "Show the indentation setting in the status bar."
+				},
+				{
+					"key": "workbench.statusBar.showCursorPosition",
+					"type": "bool",
+					"default": true,
+					"title": "Cursor Position in Status Bar",
+					"description": "Show line and column in the status bar."
+				},
+				{
+					"key": "workbench.welcome.showRecent",
+					"type": "int",
+					"default": 8,
+					"title": "Recent Folders on Welcome",
+					"description": "Number of recent folders on the welcome page.",
+					"min": 0,
+					"max": 30
+				},
+				{
+					"key": "workbench.recentLimit",
+					"type": "int",
+					"default": 12,
+					"title": "Recent Folder History",
+					"description": "Number of folders remembered in Open Recent.",
+					"min": 1,
+					"max": 50
+				},
+				{
+					"key": "workbench.commandPalette.maxItems",
+					"type": "int",
+					"default": 400,
+					"title": "Palette Results",
+					"description": "Maximum number of items listed in the command palette.",
+					"min": 20,
+					"max": 5000
+				},
+				{
+					"key": "notifications.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Notifications",
+					"description": "Show notification toasts."
+				},
+				{
+					"key": "notifications.duration",
+					"type": "int",
+					"default": 3800,
+					"title": "Notification Duration",
+					"description": "Milliseconds a notification stays visible.",
+					"min": 1000,
+					"max": 30000
+				},
+				{
+					"key": "notifications.position",
+					"type": "enum",
+					"default": "bottomRight",
+					"title": "Notification Position",
+					"description": "Corner where notifications appear.",
+					"options": [
+						{
+							"value": "bottomRight",
+							"label": "Bottom right"
+						},
+						{
+							"value": "bottomLeft",
+							"label": "Bottom left"
+						},
+						{
+							"value": "topRight",
+							"label": "Top right"
+						}
+					]
+				},
+				{
+					"key": "outline.followCursor",
+					"type": "bool",
+					"default": true,
+					"title": "Outline Follows Cursor",
+					"description": "Select the symbol under the cursor in the outline."
+				},
+				{
+					"key": "outline.showDetails",
+					"type": "bool",
+					"default": true,
+					"title": "Outline Details",
+					"description": "Show symbol details (types, signatures) in the outline."
+				},
+				{
+					"key": "outline.sortOrder",
+					"type": "enum",
+					"default": "position",
+					"title": "Outline Sort Order",
+					"description": "Order of symbols in the outline.",
+					"options": [
+						{
+							"value": "position",
+							"label": "Position"
+						},
+						{
+							"value": "name",
+							"label": "Name"
+						},
+						{
+							"value": "kind",
+							"label": "Kind"
+						}
+					]
+				},
+				{
+					"key": "problems.showInStatusBar",
+					"type": "bool",
+					"default": true,
+					"title": "Problems in Status Bar",
+					"description": "Show error and warning counts in the status bar."
+				},
+				{
+					"key": "problems.autoReveal",
+					"type": "bool",
+					"default": false,
+					"title": "Reveal Problems Panel",
+					"description": "Open the Problems panel when errors appear."
+				}
+			]
+		},
+		{
+			"name": "Window",
+			"settings": [
+				{
+					"key": "window.title",
+					"type": "string",
+					"default": "${folder} — RYTE",
+					"title": "Window Title",
+					"description": "Window title. Variables: ${folder}, ${file}, ${dirty} (● when unsaved)."
+				},
+				{
+					"key": "window.zoomLevel",
+					"type": "double",
+					"default": 1.0,
+					"title": "Zoom",
+					"description": "Scale of the whole interface (1.0 = 100%).",
+					"min": 0.5,
+					"max": 3.0,
+					"step": 0.05,
+					"restart": true
+				},
+				{
+					"key": "window.restoreFullscreen",
+					"type": "bool",
+					"default": false,
+					"title": "Restore Full Screen",
+					"description": "Start in full screen if RYTE was closed in full screen."
+				},
+				{
+					"key": "window.confirmBeforeClose",
+					"type": "bool",
+					"default": false,
+					"title": "Confirm Before Closing",
+					"description": "Ask before closing the window even without unsaved changes."
+				},
+				{
+					"key": "window.nativeTitleBar",
+					"type": "bool",
+					"default": true,
+					"title": "Dark Title Bar",
+					"description": "Tint the system title bar to match dark themes (Windows)."
+				},
+				{
+					"key": "window.menuBarVisibility",
+					"type": "enum",
+					"default": "visible",
+					"title": "Menu Bar",
+					"description": "Visibility of the menu bar (Windows).",
+					"options": [
+						{
+							"value": "visible",
+							"label": "Visible"
+						},
+						{
+							"value": "hidden",
+							"label": "Hidden"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Appearance",
+			"settings": [
+				{
+					"key": "workbench.colorTheme",
+					"type": "string",
+					"default": "",
+					"title": "Color Theme",
+					"description": "Theme id to use. Empty keeps the theme chosen in the Theme Studio."
+				},
+				{
+					"key": "workbench.uiFontFamily",
+					"type": "font",
+					"default": "",
+					"title": "Interface Font",
+					"description": "Font for menus and panels. Empty uses the theme's."
+				},
+				{
+					"key": "workbench.uiFontSize",
+					"type": "int",
+					"default": 0,
+					"title": "Interface Font Size",
+					"description": "Font size for menus and panels in pixels. 0 uses the theme's.",
+					"min": 0,
+					"max": 32
+				},
+				{
+					"key": "workbench.radius.small",
+					"type": "int",
+					"default": -1,
+					"title": "Small Corner Radius",
+					"description": "Corner radius of buttons and inputs. -1 uses the theme's.",
+					"min": -1,
+					"max": 30
+				},
+				{
+					"key": "workbench.radius.medium",
+					"type": "int",
+					"default": -1,
+					"title": "Medium Corner Radius",
+					"description": "Corner radius of tabs and cards. -1 uses the theme's.",
+					"min": -1,
+					"max": 40
+				},
+				{
+					"key": "workbench.radius.large",
+					"type": "int",
+					"default": -1,
+					"title": "Large Corner Radius",
+					"description": "Corner radius of panels and popups. -1 uses the theme's.",
+					"min": -1,
+					"max": 50
+				},
+				{
+					"key": "workbench.borderWidth",
+					"type": "int",
+					"default": -1,
+					"title": "Border Width",
+					"description": "Width of panel borders. -1 uses the theme's.",
+					"min": -1,
+					"max": 4
+				},
+				{
+					"key": "workbench.panelGap",
+					"type": "int",
+					"default": -1,
+					"title": "Panel Gap",
+					"description": "Space between panels. -1 uses the theme's.",
+					"min": -1,
+					"max": 24
+				},
+				{
+					"key": "workbench.windowOpacity",
+					"type": "int",
+					"default": 0,
+					"title": "Window Opacity",
+					"description": "Window opacity in percent. 0 uses the theme's.",
+					"min": 0,
+					"max": 100
+				},
+				{
+					"key": "workbench.panelOpacity",
+					"type": "int",
+					"default": -1,
+					"title": "Panel Opacity",
+					"description": "Panel background opacity in percent. -1 uses the theme's.",
+					"min": -1,
+					"max": 100
+				},
+				{
+					"key": "workbench.backgroundImage",
+					"type": "string",
+					"default": "",
+					"title": "Background Image",
+					"description": "Image shown behind the panels. Empty uses the theme's."
+				},
+				{
+					"key": "workbench.backgroundOpacity",
+					"type": "int",
+					"default": -1,
+					"title": "Background Image Opacity",
+					"description": "Opacity of the background image in percent. -1 uses the theme's.",
+					"min": -1,
+					"max": 100
+				},
+				{
+					"key": "workbench.iconSize",
+					"type": "int",
+					"default": 0,
+					"title": "Activity Bar Icon Size",
+					"description": "Size of activity bar icons. 0 uses the theme's.",
+					"min": 0,
+					"max": 40
+				},
+				{
+					"key": "workbench.iconTheme",
+					"type": "enum",
+					"default": "theme",
+					"title": "Icon Colors",
+					"description": "Color icons by file type or keep them monochrome.",
+					"options": [
+						{
+							"value": "theme",
+							"label": "By file type"
+						},
+						{
+							"value": "mono",
+							"label": "Monochrome"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Animations",
+			"settings": [
+				{
+					"key": "workbench.motion.enabled",
+					"type": "enum",
+					"default": "theme",
+					"title": "Animations",
+					"description": "Turn interface animations on or off.",
+					"options": [
+						{
+							"value": "theme",
+							"label": "Use theme"
+						},
+						{
+							"value": "on",
+							"label": "On"
+						},
+						{
+							"value": "off",
+							"label": "Off"
+						}
+					]
+				},
+				{
+					"key": "workbench.motion.speed",
+					"type": "double",
+					"default": 1.0,
+					"title": "Animation Speed",
+					"description": "Multiplier for all animation durations (lower is faster).",
+					"min": 0.25,
+					"max": 3.0,
+					"step": 0.05
+				},
+				{
+					"key": "animation.sideBar",
+					"type": "bool",
+					"default": true,
+					"title": "Side Bar Slide",
+					"description": "Animate showing and hiding side bars."
+				},
+				{
+					"key": "animation.panel",
+					"type": "bool",
+					"default": true,
+					"title": "Panel Slide",
+					"description": "Animate showing and hiding the panel."
+				},
+				{
+					"key": "animation.tabs",
+					"type": "bool",
+					"default": true,
+					"title": "Tab Fade",
+					"description": "Fade in editors when switching tabs."
+				},
+				{
+					"key": "animation.palette",
+					"type": "bool",
+					"default": true,
+					"title": "Popup Pop-In",
+					"description": "Animate the command palette, find bar and other popups."
+				},
+				{
+					"key": "animation.notifications",
+					"type": "bool",
+					"default": true,
+					"title": "Notification Slide",
+					"description": "Slide notifications in and out."
+				},
+				{
+					"key": "animation.activityIndicator",
+					"type": "bool",
+					"default": true,
+					"title": "Activity Indicator Glide",
+					"description": "Glide the active marker in the activity bar."
+				},
+				{
+					"key": "animation.welcome",
+					"type": "bool",
+					"default": true,
+					"title": "Welcome Fade",
+					"description": "Fade in the welcome page."
+				},
+				{
+					"key": "animation.debugToolbar",
+					"type": "bool",
+					"default": true,
+					"title": "Debug Toolbar Pop-In",
+					"description": "Animate the debug toolbar."
+				}
+			]
+		},
+		{
+			"name": "Terminal",
+			"settings": [
+				{
+					"key": "terminal.integrated.shell",
+					"type": "string",
+					"default": "",
+					"title": "Shell",
+					"description": "Program used to run terminal commands. Empty uses cmd.exe (Windows) or your login shell."
+				},
+				{
+					"key": "terminal.integrated.shellArgs",
+					"type": "list",
+					"default": [],
+					"title": "Shell Arguments",
+					"description": "Extra arguments passed to the shell."
+				},
+				{
+					"key": "terminal.integrated.cwd",
+					"type": "string",
+					"default": "",
+					"title": "Starting Folder",
+					"description": "Folder new terminals start in. Empty uses the open folder."
+				},
+				{
+					"key": "terminal.integrated.fontFamily",
+					"type": "font",
+					"default": "",
+					"title": "Font Family",
+					"description": "Terminal font. Empty uses the editor font."
+				},
+				{
+					"key": "terminal.integrated.fontSize",
+					"type": "int",
+					"default": 0,
+					"title": "Font Size",
+					"description": "Terminal font size. 0 is one pixel smaller than the editor's.",
+					"min": 0,
+					"max": 48
+				},
+				{
+					"key": "terminal.integrated.scrollback",
+					"type": "int",
+					"default": 20000,
+					"title": "Scrollback",
+					"description": "Maximum number of lines kept in the terminal.",
+					"min": 500,
+					"max": 500000
+				},
+				{
+					"key": "terminal.integrated.env",
+					"type": "list",
+					"default": [],
+					"title": "Environment",
+					"description": "Extra environment variables as NAME=value."
+				},
+				{
+					"key": "terminal.integrated.forceColor",
+					"type": "bool",
+					"default": true,
+					"title": "Force Colors",
+					"description": "Ask programs to print colored output."
+				},
+				{
+					"key": "terminal.integrated.showExitCode",
+					"type": "bool",
+					"default": true,
+					"title": "Show Exit Code",
+					"description": "Print the exit code and duration after each command."
+				},
+				{
+					"key": "terminal.integrated.utf8",
+					"type": "bool",
+					"default": true,
+					"title": "UTF-8 Code Page",
+					"description": "Switch the Windows console to UTF-8 before each command."
+				},
+				{
+					"key": "terminal.integrated.copyOnSelection",
+					"type": "bool",
+					"default": false,
+					"title": "Copy on Selection",
+					"description": "Copy terminal text to the clipboard when selected."
+				},
+				{
+					"key": "terminal.integrated.confirmOnStop",
+					"type": "bool",
+					"default": false,
+					"title": "Confirm Stop",
+					"description": "Ask before stopping a running command."
+				},
+				{
+					"key": "terminal.integrated.historySize",
+					"type": "int",
+					"default": 500,
+					"title": "Command History",
+					"description": "Number of commands remembered for the Up/Down keys.",
+					"min": 10,
+					"max": 10000
+				},
+				{
+					"key": "terminal.integrated.ansiColors",
+					"type": "bool",
+					"default": true,
+					"title": "ANSI Colors",
+					"description": "Show colors and bold text from program output."
+				}
+			]
+		},
+		{
+			"name": "Git",
+			"settings": [
+				{
+					"key": "git.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Git",
+					"description": "Enable Git integration."
+				},
+				{
+					"key": "git.path",
+					"type": "string",
+					"default": "",
+					"title": "Git Executable",
+					"description": "Path to git. Empty finds it on PATH."
+				},
+				{
+					"key": "git.autofetch",
+					"type": "bool",
+					"default": false,
+					"title": "Auto Fetch",
+					"description": "Fetch from the remote periodically."
+				},
+				{
+					"key": "git.autofetchPeriod",
+					"type": "int",
+					"default": 180,
+					"title": "Auto Fetch Period",
+					"description": "Seconds between automatic fetches.",
+					"min": 30,
+					"max": 3600
+				},
+				{
+					"key": "git.autoRefresh",
+					"type": "bool",
+					"default": true,
+					"title": "Auto Refresh",
+					"description": "Refresh git status when files change."
+				},
+				{
+					"key": "git.enableSmartCommit",
+					"type": "bool",
+					"default": true,
+					"title": "Smart Commit",
+					"description": "Commit all changes when nothing is staged."
+				},
+				{
+					"key": "git.confirmSmartCommit",
+					"type": "bool",
+					"default": false,
+					"title": "Confirm Smart Commit",
+					"description": "Ask before committing all changes."
+				},
+				{
+					"key": "git.postCommitCommand",
+					"type": "enum",
+					"default": "none",
+					"title": "After Commit",
+					"description": "Run a command after committing.",
+					"options": [
+						{
+							"value": "none",
+							"label": "Nothing"
+						},
+						{
+							"value": "push",
+							"label": "Push"
+						},
+						{
+							"value": "sync",
+							"label": "Pull and push"
+						}
+					]
+				},
+				{
+					"key": "git.pullRebase",
+					"type": "bool",
+					"default": false,
+					"title": "Pull With Rebase",
+					"description": "Rebase instead of fast-forward only when pulling."
+				},
+				{
+					"key": "git.confirmDiscard",
+					"type": "bool",
+					"default": true,
+					"title": "Confirm Discard",
+					"description": "Ask before discarding changes."
+				},
+				{
+					"key": "git.inputValidationLength",
+					"type": "int",
+					"default": 72,
+					"title": "Subject Length Warning",
+					"description": "Warn when the first line of a commit message is longer than this.",
+					"min": 0,
+					"max": 200
+				},
+				{
+					"key": "git.defaultCloneDirectory",
+					"type": "string",
+					"default": "",
+					"title": "Clone Directory",
+					"description": "Default folder for Clone Repository. Empty uses your home folder."
+				},
+				{
+					"key": "git.openAfterClone",
+					"type": "bool",
+					"default": true,
+					"title": "Open After Clone",
+					"description": "Open the folder after cloning."
+				},
+				{
+					"key": "git.untrackedChanges",
+					"type": "enum",
+					"default": "mixed",
+					"title": "Untracked Files",
+					"description": "How untracked files are shown.",
+					"options": [
+						{
+							"value": "mixed",
+							"label": "With changes"
+						},
+						{
+							"value": "hidden",
+							"label": "Hidden"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Language Servers",
+			"settings": [
+				{
+					"key": "languageServers.autoInstall",
+					"type": "bool",
+					"default": true,
+					"title": "Download Automatically",
+					"description": "Download language servers on first use."
+				},
+				{
+					"key": "languageServers.clangd.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "clangd (C/C++): Enabled",
+					"description": "Start clangd (C/C++) for matching files."
+				},
+				{
+					"key": "languageServers.clangd.path",
+					"type": "string",
+					"default": "",
+					"title": "clangd (C/C++): Executable",
+					"description": "Path to clangd (C/C++). Empty finds or downloads it."
+				},
+				{
+					"key": "languageServers.clangd.args",
+					"type": "list",
+					"default": [],
+					"title": "clangd (C/C++): Extra Arguments",
+					"description": "Additional command-line arguments for clangd (C/C++)."
+				},
+				{
+					"key": "languageServers.python.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "basedpyright (Python): Enabled",
+					"description": "Start basedpyright (Python) for matching files."
+				},
+				{
+					"key": "languageServers.python.path",
+					"type": "string",
+					"default": "",
+					"title": "basedpyright (Python): Executable",
+					"description": "Path to basedpyright (Python). Empty finds or downloads it."
+				},
+				{
+					"key": "languageServers.python.args",
+					"type": "list",
+					"default": [],
+					"title": "basedpyright (Python): Extra Arguments",
+					"description": "Additional command-line arguments for basedpyright (Python)."
+				},
+				{
+					"key": "languageServers.csharp.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "csharp-ls (C#): Enabled",
+					"description": "Start csharp-ls (C#) for matching files."
+				},
+				{
+					"key": "languageServers.csharp.path",
+					"type": "string",
+					"default": "",
+					"title": "csharp-ls (C#): Executable",
+					"description": "Path to csharp-ls (C#). Empty finds or downloads it."
+				},
+				{
+					"key": "languageServers.csharp.args",
+					"type": "list",
+					"default": [],
+					"title": "csharp-ls (C#): Extra Arguments",
+					"description": "Additional command-line arguments for csharp-ls (C#)."
+				},
+				{
+					"key": "languageServers.java.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "JDT LS (Java): Enabled",
+					"description": "Start JDT LS (Java) for matching files."
+				},
+				{
+					"key": "languageServers.java.path",
+					"type": "string",
+					"default": "",
+					"title": "JDT LS (Java): Executable",
+					"description": "Path to JDT LS (Java). Empty finds or downloads it."
+				},
+				{
+					"key": "languageServers.java.args",
+					"type": "list",
+					"default": [],
+					"title": "JDT LS (Java): Extra Arguments",
+					"description": "Additional command-line arguments for JDT LS (Java)."
+				},
+				{
+					"key": "languageServers.kotlin.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Kotlin LS: Enabled",
+					"description": "Start Kotlin LS for matching files."
+				},
+				{
+					"key": "languageServers.kotlin.path",
+					"type": "string",
+					"default": "",
+					"title": "Kotlin LS: Executable",
+					"description": "Path to Kotlin LS. Empty finds or downloads it."
+				},
+				{
+					"key": "languageServers.kotlin.args",
+					"type": "list",
+					"default": [],
+					"title": "Kotlin LS: Extra Arguments",
+					"description": "Additional command-line arguments for Kotlin LS."
+				},
+				{
+					"key": "clangd.backgroundIndex",
+					"type": "bool",
+					"default": true,
+					"title": "clangd: Background Index",
+					"description": "Index the whole project in the background."
+				},
+				{
+					"key": "clangd.clangTidy",
+					"type": "bool",
+					"default": true,
+					"title": "clangd: clang-tidy",
+					"description": "Show clang-tidy diagnostics."
+				},
+				{
+					"key": "clangd.completionStyle",
+					"type": "enum",
+					"default": "detailed",
+					"title": "clangd: Completion Style",
+					"description": "How overloads appear in completions.",
+					"options": [
+						{
+							"value": "detailed",
+							"label": "One item per overload"
+						},
+						{
+							"value": "bundled",
+							"label": "Bundled"
+						}
+					]
+				},
+				{
+					"key": "clangd.headerInsertion",
+					"type": "enum",
+					"default": "iwyu",
+					"title": "clangd: Header Insertion",
+					"description": "Insert #include lines for completed symbols.",
+					"options": [
+						{
+							"value": "iwyu",
+							"label": "Include what you use"
+						},
+						{
+							"value": "never",
+							"label": "Never"
+						}
+					]
+				},
+				{
+					"key": "clangd.compileCommandsDir",
+					"type": "string",
+					"default": "",
+					"title": "clangd: compile_commands.json Folder",
+					"description": "Folder with compile_commands.json. Empty searches build/."
+				},
+				{
+					"key": "python.analysis.typeCheckingMode",
+					"type": "enum",
+					"default": "standard",
+					"title": "Python: Type Checking",
+					"description": "Strictness of type checking.",
+					"options": [
+						{
+							"value": "off",
+							"label": "Off"
+						},
+						{
+							"value": "basic",
+							"label": "Basic"
+						},
+						{
+							"value": "standard",
+							"label": "Standard"
+						},
+						{
+							"value": "strict",
+							"label": "Strict"
+						},
+						{
+							"value": "all",
+							"label": "All"
+						}
+					]
+				},
+				{
+					"key": "python.analysis.diagnosticMode",
+					"type": "enum",
+					"default": "openFilesOnly",
+					"title": "Python: Diagnostics Scope",
+					"description": "Which files are analyzed.",
+					"options": [
+						{
+							"value": "openFilesOnly",
+							"label": "Open files"
+						},
+						{
+							"value": "workspace",
+							"label": "Whole workspace"
+						}
+					]
+				},
+				{
+					"key": "python.analysis.autoImportCompletions",
+					"type": "bool",
+					"default": true,
+					"title": "Python: Auto-Import Completions",
+					"description": "Offer completions that add imports."
+				},
+				{
+					"key": "python.analysis.inlayHints",
+					"type": "bool",
+					"default": false,
+					"title": "Python: Inlay Hints",
+					"description": "Ask the server for inline type hints."
+				},
+				{
+					"key": "python.analysis.extraPaths",
+					"type": "list",
+					"default": [],
+					"title": "Python: Extra Paths",
+					"description": "Additional import search paths."
+				},
+				{
+					"key": "java.format.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Java: Formatter",
+					"description": "Enable the Java formatter."
+				},
+				{
+					"key": "java.import.gradle.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Java: Import Gradle Projects",
+					"description": "Import Gradle builds."
+				},
+				{
+					"key": "java.import.maven.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Java: Import Maven Projects",
+					"description": "Import Maven builds."
+				},
+				{
+					"key": "java.memory",
+					"type": "int",
+					"default": 1024,
+					"title": "Java: Server Memory (MB)",
+					"description": "Maximum heap for the Java language server.",
+					"min": 256,
+					"max": 16384
+				},
+				{
+					"key": "java.home",
+					"type": "string",
+					"default": "",
+					"title": "Java: JDK",
+					"description": "JDK used to run the Java language server and programs. Empty uses JAVA_HOME / PATH."
+				}
+			]
+		},
+		{
+			"name": "Python",
+			"settings": [
+				{
+					"key": "python.defaultInterpreterPath",
+					"type": "string",
+					"default": "",
+					"title": "Interpreter",
+					"description": "Python interpreter for running, debugging and analysis. Empty picks one automatically (workspace venv first)."
+				},
+				{
+					"key": "python.venvFolders",
+					"type": "list",
+					"default": [
+						".venv",
+						"venv",
+						"env",
+						".env"
+					],
+					"title": "Virtual Environment Folders",
+					"description": "Folder names searched for virtual environments in the workspace."
+				},
+				{
+					"key": "python.searchConda",
+					"type": "bool",
+					"default": true,
+					"title": "Find Conda Environments",
+					"description": "List conda environments in the interpreter picker."
+				},
+				{
+					"key": "python.terminal.activateEnvironment",
+					"type": "bool",
+					"default": true,
+					"title": "Use Interpreter in Terminal",
+					"description": "Put the selected environment first on PATH for terminal commands."
+				},
+				{
+					"key": "python.terminal.launchArgs",
+					"type": "list",
+					"default": [
+						"-u"
+					],
+					"title": "Run Arguments",
+					"description": "Arguments passed to Python when running a file."
+				},
+				{
+					"key": "python.repl.startupCommand",
+					"type": "string",
+					"default": "",
+					"title": "REPL Startup Code",
+					"description": "Python code executed when the REPL starts."
+				},
+				{
+					"key": "python.showInterpreterInStatusBar",
+					"type": "bool",
+					"default": true,
+					"title": "Interpreter in Status Bar",
+					"description": "Show the selected interpreter in the status bar."
+				}
+			]
+		},
+		{
+			"name": "Run & Build",
+			"settings": [
+				{
+					"key": "run.saveBeforeRun",
+					"type": "bool",
+					"default": true,
+					"title": "Save Before Run",
+					"description": "Save all files before running or building."
+				},
+				{
+					"key": "run.clearTerminal",
+					"type": "bool",
+					"default": false,
+					"title": "Clear Terminal Before Run",
+					"description": "Clear the terminal before each run."
+				},
+				{
+					"key": "run.focusTerminal",
+					"type": "bool",
+					"default": true,
+					"title": "Show Terminal on Run",
+					"description": "Show the terminal panel when a run starts."
+				},
+				{
+					"key": "run.cmake.generator",
+					"type": "enum",
+					"default": "auto",
+					"title": "CMake Generator",
+					"description": "Build system generator used for CMake projects.",
+					"options": [
+						{
+							"value": "auto",
+							"label": "Ninja if available"
+						},
+						{
+							"value": "ninja",
+							"label": "Ninja"
+						},
+						{
+							"value": "default",
+							"label": "CMake default"
+						}
+					]
+				},
+				{
+					"key": "run.cmake.buildType",
+					"type": "enum",
+					"default": "Debug",
+					"title": "CMake Build Type",
+					"description": "Build configuration for CMake projects.",
+					"options": [
+						{
+							"value": "Debug",
+							"label": "Debug"
+						},
+						{
+							"value": "Release",
+							"label": "Release"
+						},
+						{
+							"value": "RelWithDebInfo",
+							"label": "RelWithDebInfo"
+						},
+						{
+							"value": "MinSizeRel",
+							"label": "MinSizeRel"
+						}
+					]
+				},
+				{
+					"key": "run.cmake.buildDirectory",
+					"type": "string",
+					"default": "build",
+					"title": "CMake Build Folder",
+					"description": "Build folder relative to the project."
+				},
+				{
+					"key": "run.cmake.configureArgs",
+					"type": "list",
+					"default": [],
+					"title": "CMake Configure Arguments",
+					"description": "Extra arguments for the CMake configure step."
+				},
+				{
+					"key": "run.gradle.useWrapper",
+					"type": "bool",
+					"default": true,
+					"title": "Use Gradle Wrapper",
+					"description": "Prefer ./gradlew over a global gradle."
+				},
+				{
+					"key": "run.gradle.extraArgs",
+					"type": "list",
+					"default": [],
+					"title": "Gradle Arguments",
+					"description": "Extra arguments for Gradle commands."
+				},
+				{
+					"key": "run.dotnet.configuration",
+					"type": "enum",
+					"default": "Debug",
+					"title": ".NET Configuration",
+					"description": "Configuration used by dotnet build and run.",
+					"options": [
+						{
+							"value": "Debug",
+							"label": "Debug"
+						},
+						{
+							"value": "Release",
+							"label": "Release"
+						}
+					]
+				},
+				{
+					"key": "run.cpp.standard",
+					"type": "enum",
+					"default": "c++20",
+					"title": "C++ Standard (single file)",
+					"description": "Language standard when compiling a single C++ file.",
+					"options": [
+						{
+							"value": "c++17",
+							"label": "c++17"
+						},
+						{
+							"value": "c++20",
+							"label": "c++20"
+						},
+						{
+							"value": "c++23",
+							"label": "c++23"
+						}
+					]
+				},
+				{
+					"key": "run.cpp.extraFlags",
+					"type": "list",
+					"default": [],
+					"title": "Compiler Flags (single file)",
+					"description": "Extra flags when compiling a single C/C++ file."
+				},
+				{
+					"key": "run.notifyOnFinish",
+					"type": "bool",
+					"default": true,
+					"title": "Notify When Finished",
+					"description": "Show a notification when a build or run fails."
+				}
+			]
+		},
+		{
+			"name": "Debug",
+			"settings": [
+				{
+					"key": "debug.saveBeforeStart",
+					"type": "bool",
+					"default": true,
+					"title": "Save Before Debugging",
+					"description": "Save all files before starting a debug session."
+				},
+				{
+					"key": "debug.openDebugConsole",
+					"type": "bool",
+					"default": true,
+					"title": "Open Debug Console",
+					"description": "Show the Debug Console when a session starts."
+				},
+				{
+					"key": "debug.openDebugView",
+					"type": "bool",
+					"default": true,
+					"title": "Open Run and Debug View",
+					"description": "Show the Run and Debug view when a session starts."
+				},
+				{
+					"key": "debug.toolbarLocation",
+					"type": "enum",
+					"default": "floating",
+					"title": "Debug Toolbar",
+					"description": "Where the debug controls appear.",
+					"options": [
+						{
+							"value": "floating",
+							"label": "Floating"
+						},
+						{
+							"value": "hidden",
+							"label": "Hidden"
+						}
+					]
+				},
+				{
+					"key": "debug.focusWindowOnBreak",
+					"type": "bool",
+					"default": true,
+					"title": "Focus on Break",
+					"description": "Bring RYTE to the front when execution stops."
+				},
+				{
+					"key": "debug.showInStatusBar",
+					"type": "bool",
+					"default": true,
+					"title": "Status Bar Indicator",
+					"description": "Show the debug state in the status bar."
+				},
+				{
+					"key": "debug.hoverEvaluation",
+					"type": "bool",
+					"default": true,
+					"title": "Evaluate on Hover",
+					"description": "Show variable values when hovering while paused."
+				},
+				{
+					"key": "debug.stopOnEntry",
+					"type": "bool",
+					"default": false,
+					"title": "Stop on Entry",
+					"description": "Pause at the first line of the program."
+				},
+				{
+					"key": "debug.justMyCode",
+					"type": "bool",
+					"default": true,
+					"title": "Just My Code (Python)",
+					"description": "Step only through your own code with debugpy."
+				},
+				{
+					"key": "debug.console.fontSize",
+					"type": "int",
+					"default": 0,
+					"title": "Console Font Size",
+					"description": "Debug Console font size. 0 follows the editor.",
+					"min": 0,
+					"max": 48
+				},
+				{
+					"key": "debug.console.historySize",
+					"type": "int",
+					"default": 200,
+					"title": "Console History",
+					"description": "Number of evaluated expressions remembered.",
+					"min": 10,
+					"max": 5000
+				},
+				{
+					"key": "debug.stackFrames",
+					"type": "int",
+					"default": 64,
+					"title": "Stack Depth",
+					"description": "Number of stack frames loaded when paused.",
+					"min": 8,
+					"max": 1000
+				}
+			]
+		},
+		{
+			"name": "Font Viewer",
+			"settings": [
+				{
+					"key": "fontViewer.defaultSize",
+					"type": "int",
+					"default": 48,
+					"title": "Default Size",
+					"description": "Preview size when a font is opened.",
+					"min": 8,
+					"max": 240
+				},
+				{
+					"key": "fontViewer.sampleText",
+					"type": "string",
+					"default": "",
+					"title": "Sample Text",
+					"description": "Text shown in the type tester and waterfall. Empty uses the preset."
+				},
+				{
+					"key": "fontViewer.waterfallSizes",
+					"type": "list",
+					"default": [
+						"10",
+						"12",
+						"14",
+						"16",
+						"20",
+						"24",
+						"32",
+						"40",
+						"48",
+						"64",
+						"80",
+						"96",
+						"128"
+					],
+					"title": "Waterfall Sizes",
+					"description": "Pixel sizes shown in the waterfall."
+				},
+				{
+					"key": "fontViewer.glyphCellSize",
+					"type": "int",
+					"default": 72,
+					"title": "Glyph Cell Size",
+					"description": "Size of each cell in the glyph grid.",
+					"min": 40,
+					"max": 200
+				},
+				{
+					"key": "fontViewer.showCodepoints",
+					"type": "bool",
+					"default": true,
+					"title": "Show Code Points",
+					"description": "Label glyph cells with their code point."
+				},
+				{
+					"key": "fontViewer.defaultTab",
+					"type": "enum",
+					"default": "tester",
+					"title": "Default Tab",
+					"description": "Tab shown when a font is opened.",
+					"options": [
+						{
+							"value": "tester",
+							"label": "Type tester"
+						},
+						{
+							"value": "waterfall",
+							"label": "Waterfall"
+						},
+						{
+							"value": "glyphs",
+							"label": "Glyphs"
+						},
+						{
+							"value": "info",
+							"label": "Info"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Markdown",
+			"settings": [
+				{
+					"key": "markdown.preview.fontSize",
+					"type": "int",
+					"default": 15,
+					"title": "Preview Font Size",
+					"description": "Font size in the Markdown preview.",
+					"min": 8,
+					"max": 40
+				},
+				{
+					"key": "markdown.preview.fontFamily",
+					"type": "font",
+					"default": "",
+					"title": "Preview Font",
+					"description": "Font for the Markdown preview. Empty uses the interface font."
+				},
+				{
+					"key": "markdown.preview.padding",
+					"type": "int",
+					"default": 40,
+					"title": "Preview Margins",
+					"description": "Horizontal margins in the preview, in pixels.",
+					"min": 0,
+					"max": 200
+				},
+				{
+					"key": "markdown.preview.openToSide",
+					"type": "bool",
+					"default": true,
+					"title": "Open Preview to the Side",
+					"description": "Open the preview in a new editor group."
+				}
+			]
+		},
+		{
+			"name": "Image Viewer",
+			"settings": [
+				{
+					"key": "imageViewer.checkerboard",
+					"type": "bool",
+					"default": true,
+					"title": "Transparency Grid",
+					"description": "Show a checkerboard behind transparent images."
+				},
+				{
+					"key": "imageViewer.smoothScaling",
+					"type": "bool",
+					"default": true,
+					"title": "Smooth Scaling",
+					"description": "Smooth images when zoomed."
+				},
+				{
+					"key": "imageViewer.fitOnOpen",
+					"type": "bool",
+					"default": true,
+					"title": "Fit on Open",
+					"description": "Fit large images to the window when opened."
+				}
+			]
+		},
+		{
+			"name": "Theme Colors",
+			"settings": [
+				{
+					"key": "workbench.colors.background",
+					"type": "color",
+					"default": "",
+					"title": "Window background",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.surface",
+					"type": "color",
+					"default": "",
+					"title": "Panels",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.surfaceAlt",
+					"type": "color",
+					"default": "",
+					"title": "Inputs & wells",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.elevated",
+					"type": "color",
+					"default": "",
+					"title": "Popups & menus",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.border",
+					"type": "color",
+					"default": "",
+					"title": "Borders",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.hover",
+					"type": "color",
+					"default": "",
+					"title": "Hover",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.text",
+					"type": "color",
+					"default": "",
+					"title": "Text",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.textMuted",
+					"type": "color",
+					"default": "",
+					"title": "Muted text",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.accent",
+					"type": "color",
+					"default": "",
+					"title": "Accent",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.accentText",
+					"type": "color",
+					"default": "",
+					"title": "Text on accent",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.selection",
+					"type": "color",
+					"default": "",
+					"title": "Selection",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.activityBar",
+					"type": "color",
+					"default": "",
+					"title": "Activity bar",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.statusBar",
+					"type": "color",
+					"default": "",
+					"title": "Status bar",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.statusBarText",
+					"type": "color",
+					"default": "",
+					"title": "Status bar text",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.tabActive",
+					"type": "color",
+					"default": "",
+					"title": "Active tab",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.tabInactive",
+					"type": "color",
+					"default": "",
+					"title": "Inactive tab",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.scrollbar",
+					"type": "color",
+					"default": "",
+					"title": "Scrollbar",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.scrollbarHover",
+					"type": "color",
+					"default": "",
+					"title": "Scrollbar (hover)",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.icon",
+					"type": "color",
+					"default": "",
+					"title": "Icons",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.iconActive",
+					"type": "color",
+					"default": "",
+					"title": "Icons (active)",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.editorBackground",
+					"type": "color",
+					"default": "",
+					"title": "Editor background",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.editorText",
+					"type": "color",
+					"default": "",
+					"title": "Editor text",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.editorLineHighlight",
+					"type": "color",
+					"default": "",
+					"title": "Current line",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.editorLineNumber",
+					"type": "color",
+					"default": "",
+					"title": "Line numbers",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.editorLineNumberActive",
+					"type": "color",
+					"default": "",
+					"title": "Active line number",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.editorCursor",
+					"type": "color",
+					"default": "",
+					"title": "Cursor",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.editorSelection",
+					"type": "color",
+					"default": "",
+					"title": "Selection",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.editorBracketMatch",
+					"type": "color",
+					"default": "",
+					"title": "Bracket match",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.editorFindMatch",
+					"type": "color",
+					"default": "",
+					"title": "Find match",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.syntaxKeyword",
+					"type": "color",
+					"default": "",
+					"title": "Keywords",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.syntaxType",
+					"type": "color",
+					"default": "",
+					"title": "Types",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.syntaxFunction",
+					"type": "color",
+					"default": "",
+					"title": "Functions",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.syntaxString",
+					"type": "color",
+					"default": "",
+					"title": "Strings",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.syntaxNumber",
+					"type": "color",
+					"default": "",
+					"title": "Numbers",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.syntaxComment",
+					"type": "color",
+					"default": "",
+					"title": "Comments",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.syntaxPreprocessor",
+					"type": "color",
+					"default": "",
+					"title": "Preprocessor",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.syntaxOperator",
+					"type": "color",
+					"default": "",
+					"title": "Operators",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.syntaxConstant",
+					"type": "color",
+					"default": "",
+					"title": "Constants",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.syntaxAnnotation",
+					"type": "color",
+					"default": "",
+					"title": "Annotations",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.syntaxTag",
+					"type": "color",
+					"default": "",
+					"title": "Tags / keys",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.error",
+					"type": "color",
+					"default": "",
+					"title": "Error",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.warning",
+					"type": "color",
+					"default": "",
+					"title": "Warning",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.info",
+					"type": "color",
+					"default": "",
+					"title": "Info",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.success",
+					"type": "color",
+					"default": "",
+					"title": "Success",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.gitAdded",
+					"type": "color",
+					"default": "",
+					"title": "Git added",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.gitModified",
+					"type": "color",
+					"default": "",
+					"title": "Git modified",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.gitDeleted",
+					"type": "color",
+					"default": "",
+					"title": "Git deleted",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.gitUntracked",
+					"type": "color",
+					"default": "",
+					"title": "Git untracked",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.debugBreakpoint",
+					"type": "color",
+					"default": "",
+					"title": "Breakpoint",
+					"description": "Overrides this theme color. Empty uses the theme."
+				},
+				{
+					"key": "workbench.colors.debugCurrentLine",
+					"type": "color",
+					"default": "",
+					"title": "Debug current line",
+					"description": "Overrides this theme color. Empty uses the theme."
+				}
+			]
+		}
+	]
+}

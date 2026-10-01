@@ -20,6 +20,10 @@ It has no extension system: language support, build tools, Git and the font view
 | Theme Studio | Edit every color (UI, editor, syntax), corner radius, border width, panel gaps, window & panel opacity, background image, icon size and per-icon replacements, fonts and animation — live, then save / import / export as JSON |
 | Motion | Gliding activity indicator, animated side bar and panel, tab fade, popup pop-in, toast slide-in, smooth caret, fading caret blink, smooth scrolling (all adjustable or off) |
 | Workbench | Command center, command palette (Ctrl+Shift+P), quick open (Ctrl+P), go to symbol (Ctrl+Shift+O), explorer, search in files, terminal, output, problems, references, outline, welcome page, settings, zen mode, session restore, drag & drop |
+| Settings | 337 settings in 22 categories, defined once in `resources/settings/schema.json` and stored in a VS Code–style `settings.json` (with `"[python]": { … }` per-language overrides). Searchable settings page with per-language scope, modified markers and reset, or edit the JSON directly |
+| Python | Interpreter picker (workspace venvs, conda, pyenv, `py` launcher, PATH) used for run, debug, the language server and the terminal; REPL with Shift+Enter to run the selection or line; create a `.venv` in one step |
+| Debugging | Debug Adapter Protocol: conditional breakpoints, stepping, call stack, variables, watch, debug console, hover evaluation — lldb-dap/GDB, debugpy, netcoredbg, java-debug, kotlin-debug-adapter |
+| Languages | 350+ languages highlighted (KSyntaxHighlighting); UI in English, 한국어, 日本語, 简体中文, 繁體中文, Español, Français, Deutsch, Русский and Português (Brasil) |
 | Layout | Buttons in the top-right corner toggle the primary side bar, panel and secondary side bar; the side bar can sit left or right and the panel bottom, left or right |
 
 ## Building
@@ -50,7 +54,7 @@ Pushing a `v*` tag attaches both to a GitHub release.
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md) for the phased plan toward full VS Code feature coverage.
+See [ROADMAP.md](ROADMAP.md) for the phased plan toward full VS Code feature coverage, and [changelogs.md](changelogs.md) for what changed in each version.
 
 ## Themes
 

@@ -1,5 +1,9 @@
 #include "theme/ThemeManager.h"
 
+#include "core/Settings.h"
+
+#include <QTimer>
+
 #include <QApplication>
 #include <QDir>
 #include <QFile>
@@ -49,9 +53,106 @@ ThemeManager &ThemeManager::instance()
 }
 
 ThemeManager::ThemeManager()
-	: m_theme(Theme::oledDefaults())
+	: m_base(Theme::oledDefaults())
+	, m_theme(Theme::oledDefaults())
 {
+	m_base.builtIn = true;
 	m_theme.builtIn = true;
+	// Appearance settings are layered on top of the theme; re-apply when one changes.
+	connect(Settings::notifier(), &Settings::Notifier::changed, this, [this](const QString &key) {
+		static const QStringList prefixes = { "workbench.colors.", "workbench.radius.", "workbench.borderWidth", "workbench.panelGap",
+			"workbench.windowOpacity", "workbench.panelOpacity", "workbench.background", "workbench.iconSize", "workbench.uiFont",
+			"workbench.motion.", "editor.font", "editor.letterSpacing", "editor.cursorSmoothCaretAnimation", "editor.smoothScrolling",
+			"editor.cursorBlinking", "workbench.colorTheme" };
+		for (const QString &p : prefixes) {
+			if (key.startsWith(p)) {
+				if (key == QLatin1String("workbench.colorTheme")) {
+					loadInitialTheme();
+				} else {
+					scheduleReapply();
+				}
+				return;
+			}
+		}
+	});
+}
+
+void ThemeManager::scheduleReapply()
+{
+	if (m_reapplyPending) {
+		return;
+	}
+	m_reapplyPending = true;
+	QTimer::singleShot(30, this, [this] {
+		m_reapplyPending = false;
+		setTheme(m_base, false);
+	});
+}
+
+Theme ThemeManager::withOverrides(Theme t) const
+{
+	for (const ThemeColorKey &k : Theme::colorKeys()) {
+		const QString value = Settings::value(QStringLiteral("workbench.colors.") + k.key).toString().trimmed();
+		const QColor c = value.isEmpty() ? QColor() : Theme::parseColor(value);
+		if (c.isValid()) {
+			t.colors[k.key] = c;
+		}
+	}
+	const auto overrideInt = [](const char *key, int &field, int unset) {
+		const int v = Settings::intValue(key);
+		if (v != unset) {
+			field = v;
+		}
+	};
+	overrideInt("workbench.radius.small", t.radiusSmall, -1);
+	overrideInt("workbench.radius.medium", t.radiusMedium, -1);
+	overrideInt("workbench.radius.large", t.radiusLarge, -1);
+	overrideInt("workbench.borderWidth", t.borderWidth, -1);
+	overrideInt("workbench.panelGap", t.panelGap, -1);
+	overrideInt("workbench.iconSize", t.iconSize, 0);
+	overrideInt("workbench.uiFontSize", t.uiFontSize, 0);
+	const int window = Settings::intValue("workbench.windowOpacity");
+	if (window > 0) {
+		t.windowOpacity = qBound(0.2, window / 100.0, 1.0);
+	}
+	const int panels = Settings::intValue("workbench.panelOpacity");
+	if (panels >= 0) {
+		t.panelOpacity = panels / 100.0;
+	}
+	const QString image = Settings::stringValue("workbench.backgroundImage");
+	if (!image.isEmpty()) {
+		t.backgroundImage = image;
+	}
+	const int imageOpacity = Settings::intValue("workbench.backgroundOpacity");
+	if (imageOpacity >= 0) {
+		t.backgroundOpacity = imageOpacity / 100.0;
+	}
+	const QString uiFont = Settings::stringValue("workbench.uiFontFamily");
+	if (!uiFont.isEmpty()) {
+		t.uiFontFamily = uiFont;
+	}
+	const QString motion = Settings::stringValue("workbench.motion.enabled");
+	if (motion != QLatin1String("theme")) {
+		t.animations = motion == QLatin1String("on");
+	}
+	const QString caret = Settings::stringValue("editor.cursorSmoothCaretAnimation");
+	if (caret != QLatin1String("theme")) {
+		t.smoothCaret = caret == QLatin1String("on");
+	}
+	const QString scroll = Settings::stringValue("editor.smoothScrolling");
+	if (scroll != QLatin1String("theme")) {
+		t.smoothScroll = scroll == QLatin1String("on");
+	}
+	t.caretFade = Settings::stringValue("editor.cursorBlinking") == QLatin1String("smooth");
+	const int fontSize = Settings::intValue("editor.fontSize");
+	if (fontSize > 0) {
+		t.editorFontSize = fontSize;
+	}
+	const QString fontFamily = Settings::stringValue("editor.fontFamily");
+	if (!fontFamily.isEmpty()) {
+		t.editorFontFamily = fontFamily;
+	}
+	return t;
 }
 
 QString ThemeManager::userThemesDir()
@@ -88,23 +189,28 @@ QList<Theme> ThemeManager::availableThemes() const
 void ThemeManager::loadInitialTheme()
 {
 	QSettings s;
-	const QString id = s.value(QStringLiteral("theme/id"), QStringLiteral("ryte-oled")).toString();
+	QString id = Settings::stringValue("workbench.colorTheme");
+	if (id.isEmpty()) {
+		id = s.value(QStringLiteral("theme/id"), QStringLiteral("ryte-oled")).toString();
+	}
 	for (const Theme &t : availableThemes()) {
 		if (t.id == id) {
 			setTheme(t, false);
 			return;
 		}
 	}
-	setTheme(m_theme, false);
+	setTheme(m_base, false);
 }
 
-void ThemeManager::setTheme(const Theme &theme, bool persist)
+void ThemeManager::setTheme(const Theme &chosen, bool persist)
 {
-	m_theme = theme;
+	m_base = chosen;
+	m_theme = withOverrides(chosen);
+	const Theme &theme = m_theme;
 	m_iconCache.clear();
 
 	if (persist) {
-		QSettings().setValue(QStringLiteral("theme/id"), theme.id);
+		QSettings().setValue(QStringLiteral("theme/id"), chosen.id);
 	}
 
 	auto *app = qobject_cast<QApplication *>(QCoreApplication::instance());
@@ -311,7 +417,8 @@ int ThemeManager::duration(int base) const
 	if (!m_theme.animations) {
 		return 0;
 	}
-	return base < 0 ? m_theme.animationMs : base * m_theme.animationMs / 200;
+	const double speed = qMax(0.05, Settings::doubleValue("workbench.motion.speed"));
+	return int((base < 0 ? m_theme.animationMs : base * m_theme.animationMs / 200) * speed);
 }
 
 QFont ThemeManager::editorFont() const
@@ -331,6 +438,14 @@ QFont ThemeManager::editorFont() const
 	}
 	f.setStyleHint(QFont::Monospace);
 	f.setPixelSize(qMax(8, m_theme.editorFontSize));
+	const QString weight = Settings::stringValue("editor.fontWeight");
+	f.setWeight(weight == QLatin1String("light") ? QFont::Light : weight == QLatin1String("medium") ? QFont::Medium
+			: weight == QLatin1String("bold") ? QFont::Bold : QFont::Normal);
+	f.setLetterSpacing(QFont::AbsoluteSpacing, Settings::doubleValue("editor.letterSpacing"));
+	if (!Settings::boolValue("editor.fontLigatures")) {
+		f.setFeature(QFont::Tag("liga"), 0);
+		f.setFeature(QFont::Tag("calt"), 0);
+	}
 	return f;
 }
 

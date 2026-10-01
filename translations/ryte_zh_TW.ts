@@ -1306,6 +1306,30 @@ Decimal: %3</source>
             <source>Open as Code</source>
             <translation>以程式碼開啟</translation>
         </message>
+        <message>
+            <source>Frame %1/%2</source>
+            <translation>影格 %1/%2</translation>
+        </message>
+        <message>
+            <source>Copy Current Frame</source>
+            <translation>複製目前畫格</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>暫停</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>播放</translation>
+        </message>
+        <message>
+            <source>Previous Frame</source>
+            <translation>上一個影格</translation>
+        </message>
+        <message>
+            <source>Next Frame</source>
+            <translation>下一個影格</translation>
+        </message>
     </context>
     <context>
         <name>Language</name>
@@ -2708,6 +2732,93 @@ Decimal: %3</source>
         <message>
             <source>No symbols in the active editor.</source>
             <translation>使用中的編輯器沒有符號。</translation>
+        </message>
+    </context>
+    <context>
+        <name>PdfViewer</name>
+        <message>
+            <source>Page Thumbnails</source>
+            <translation>頁面縮圖</translation>
+        </message>
+        <message>
+            <source>Previous Page (Page Up)</source>
+            <translation>上一頁 (Page Up)</translation>
+        </message>
+        <message>
+            <source>Next Page (Page Down)</source>
+            <translation>下一頁 (Page Down)</translation>
+        </message>
+        <message>
+            <source>Go to page</source>
+            <translation>前往頁面</translation>
+        </message>
+        <message>
+            <source>Zoom Out (Ctrl+-)</source>
+            <translation>縮小 (Ctrl+-)</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>縮放</translation>
+        </message>
+        <message>
+            <source>Zoom In (Ctrl++)</source>
+            <translation>放大 (Ctrl++)</translation>
+        </message>
+        <message>
+            <source>Find in document</source>
+            <translation>在文件中尋找</translation>
+        </message>
+        <message>
+            <source>Previous Match (Shift+Enter)</source>
+            <translation>上一個相符 (Shift+Enter)</translation>
+        </message>
+        <message>
+            <source>Next Match (Enter)</source>
+            <translation>下一個相符 (Enter)</translation>
+        </message>
+        <message>
+            <source>Open in System Viewer</source>
+            <translation>在系統檢視器中開啟</translation>
+        </message>
+        <message>
+            <source>Fit Width</source>
+            <translation>符合寬度</translation>
+        </message>
+        <message>
+            <source>Fit Page</source>
+            <translation>符合頁面</translation>
+        </message>
+        <message>
+            <source>Password Required</source>
+            <translation>需要密碼</translation>
+        </message>
+        <message>
+            <source>%1 is protected. Enter the password to open it:</source>
+            <translation>%1 受到保護。請輸入密碼以開啟：</translation>
+        </message>
+        <message>
+            <source>This PDF is protected with a password.</source>
+            <translation>此 PDF 受密碼保護。</translation>
+        </message>
+        <message>
+            <source>This PDF could not be opened.</source>
+            <translation>無法開啟此 PDF。</translation>
+        </message>
+        <message>
+            <source>No results</source>
+            <translation>沒有結果</translation>
+        </message>
+        <message>
+            <source>Copy Page Text</source>
+            <translation>複製頁面文字</translation>
+        </message>
+        <message>
+            <source>Actual Size (100%)</source>
+            <translation>實際大小 (100%)</translation>
+        </message>
+        <message>
+            <source>Dark Pages</source>
+            <translation>深色頁面</translation>
         </message>
     </context>
     <context>
@@ -6009,6 +6120,62 @@ Requires %1</source>
         <message>
             <source>Open links that would open a new window in a new RYTE browser tab.</source>
             <translation>將會在新視窗開啟的連結改在新的 RYTE 瀏覽器分頁中開啟。</translation>
+        </message>
+        <message>
+            <source>Play Animations</source>
+            <translation>播放動畫</translation>
+        </message>
+        <message>
+            <source>Play animated GIF, WebP and APNG images. Space or K pauses, comma and period step through frames.</source>
+            <translation>播放 GIF、WebP 和 APNG 動畫。按空白鍵或 K 暫停，用逗號和句號逐格切換。</translation>
+        </message>
+        <message>
+            <source>PDF Viewer</source>
+            <translation>PDF 檢視器</translation>
+        </message>
+        <message>
+            <source>Initial Zoom</source>
+            <translation>初始縮放</translation>
+        </message>
+        <message>
+            <source>How PDF pages are sized when a document opens.</source>
+            <translation>開啟 PDF 時頁面的大小。</translation>
+        </message>
+        <message>
+            <source>Fit Width</source>
+            <translation>符合寬度</translation>
+        </message>
+        <message>
+            <source>Fit Page</source>
+            <translation>符合頁面</translation>
+        </message>
+        <message>
+            <source>Actual Size</source>
+            <translation>實際大小</translation>
+        </message>
+        <message>
+            <source>Page Thumbnails</source>
+            <translation>頁面縮圖</translation>
+        </message>
+        <message>
+            <source>Show page thumbnails beside the document.</source>
+            <translation>在文件旁顯示頁面縮圖。</translation>
+        </message>
+        <message>
+            <source>Dark Pages</source>
+            <translation>深色頁面</translation>
+        </message>
+        <message>
+            <source>Invert page colors when a dark theme is active, for reading at night.</source>
+            <translation>使用深色主題時反轉頁面色彩，方便夜間閱讀。</translation>
+        </message>
+        <message>
+            <source>Page Gap</source>
+            <translation>頁面間距</translation>
+        </message>
+        <message>
+            <source>Space between pages in pixels.</source>
+            <translation>頁面之間的間距（像素）。</translation>
         </message>
     </context>
     <context>

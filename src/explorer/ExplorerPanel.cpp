@@ -55,9 +55,13 @@ QVariant ExplorerModel::data(const QModelIndex &index, int role) const
 		if (isDir(index)) {
 			return mono ? RYTE_THEME.icon(QStringLiteral("folder")) : RYTE_THEME.icon(QStringLiteral("folder"), RYTE_THEME.theme().color("accent"));
 		}
+		const bool pdf = path.endsWith(QLatin1String(".pdf"), Qt::CaseInsensitive);
 		if (mono) {
-			return RYTE_THEME.icon(Languages::isFontFile(path) ? QStringLiteral("font") : Languages::isImageFile(path) ? QStringLiteral("image")
+			return RYTE_THEME.icon(pdf ? QStringLiteral("pdf") : Languages::isFontFile(path) ? QStringLiteral("font") : Languages::isImageFile(path) ? QStringLiteral("image")
 				: Languages::isAudioFile(path) ? QStringLiteral("music") : Languages::isVideoFile(path) ? QStringLiteral("video") : QStringLiteral("file"));
+		}
+		if (pdf) {
+			return RYTE_THEME.icon(QStringLiteral("pdf"), RYTE_THEME.theme().color("error"));
 		}
 		if (Languages::isFontFile(path)) {
 			return RYTE_THEME.icon(QStringLiteral("font"), RYTE_THEME.theme().color("syntaxConstant"));

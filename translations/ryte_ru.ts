@@ -1324,6 +1324,30 @@ Decimal: %3</source>
             <source>Open as Code</source>
             <translation>Открыть как код</translation>
         </message>
+        <message>
+            <source>Frame %1/%2</source>
+            <translation>Кадр %1/%2</translation>
+        </message>
+        <message>
+            <source>Copy Current Frame</source>
+            <translation>Копировать текущий кадр</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Пауза</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Воспроизвести</translation>
+        </message>
+        <message>
+            <source>Previous Frame</source>
+            <translation>Предыдущий кадр</translation>
+        </message>
+        <message>
+            <source>Next Frame</source>
+            <translation>Следующий кадр</translation>
+        </message>
     </context>
     <context>
         <name>Language</name>
@@ -2730,6 +2754,93 @@ Decimal: %3</source>
         <message>
             <source>No symbols in the active editor.</source>
             <translation>В активном редакторе нет символов.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PdfViewer</name>
+        <message>
+            <source>Page Thumbnails</source>
+            <translation>Миниатюры страниц</translation>
+        </message>
+        <message>
+            <source>Previous Page (Page Up)</source>
+            <translation>Предыдущая страница (Page Up)</translation>
+        </message>
+        <message>
+            <source>Next Page (Page Down)</source>
+            <translation>Следующая страница (Page Down)</translation>
+        </message>
+        <message>
+            <source>Go to page</source>
+            <translation>Перейти к странице</translation>
+        </message>
+        <message>
+            <source>Zoom Out (Ctrl+-)</source>
+            <translation>Уменьшить (Ctrl+-)</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Масштаб</translation>
+        </message>
+        <message>
+            <source>Zoom In (Ctrl++)</source>
+            <translation>Увеличить (Ctrl++)</translation>
+        </message>
+        <message>
+            <source>Find in document</source>
+            <translation>Найти в документе</translation>
+        </message>
+        <message>
+            <source>Previous Match (Shift+Enter)</source>
+            <translation>Предыдущее совпадение (Shift+Enter)</translation>
+        </message>
+        <message>
+            <source>Next Match (Enter)</source>
+            <translation>Следующее совпадение (Enter)</translation>
+        </message>
+        <message>
+            <source>Open in System Viewer</source>
+            <translation>Открыть в системном просмотрщике</translation>
+        </message>
+        <message>
+            <source>Fit Width</source>
+            <translation>По ширине</translation>
+        </message>
+        <message>
+            <source>Fit Page</source>
+            <translation>По странице</translation>
+        </message>
+        <message>
+            <source>Password Required</source>
+            <translation>Нужен пароль</translation>
+        </message>
+        <message>
+            <source>%1 is protected. Enter the password to open it:</source>
+            <translation>%1 защищён. Введите пароль, чтобы открыть его:</translation>
+        </message>
+        <message>
+            <source>This PDF is protected with a password.</source>
+            <translation>Этот PDF защищён паролем.</translation>
+        </message>
+        <message>
+            <source>This PDF could not be opened.</source>
+            <translation>Не удалось открыть этот PDF.</translation>
+        </message>
+        <message>
+            <source>No results</source>
+            <translation>Нет результатов</translation>
+        </message>
+        <message>
+            <source>Copy Page Text</source>
+            <translation>Копировать текст страницы</translation>
+        </message>
+        <message>
+            <source>Actual Size (100%)</source>
+            <translation>Реальный размер (100%)</translation>
+        </message>
+        <message>
+            <source>Dark Pages</source>
+            <translation>Тёмные страницы</translation>
         </message>
     </context>
     <context>
@@ -6033,6 +6144,62 @@ Requires %1</source>
         <message>
             <source>Open links that would open a new window in a new RYTE browser tab.</source>
             <translation>Открывает ссылки, которые открылись бы в новом окне, в новой вкладке браузера RYTE.</translation>
+        </message>
+        <message>
+            <source>Play Animations</source>
+            <translation>Воспроизводить анимацию</translation>
+        </message>
+        <message>
+            <source>Play animated GIF, WebP and APNG images. Space or K pauses, comma and period step through frames.</source>
+            <translation>Воспроизводит анимированные GIF, WebP и APNG. Пробел или K — пауза, запятая и точка — покадрово.</translation>
+        </message>
+        <message>
+            <source>PDF Viewer</source>
+            <translation>Просмотр PDF</translation>
+        </message>
+        <message>
+            <source>Initial Zoom</source>
+            <translation>Начальный масштаб</translation>
+        </message>
+        <message>
+            <source>How PDF pages are sized when a document opens.</source>
+            <translation>Размер страниц при открытии PDF.</translation>
+        </message>
+        <message>
+            <source>Fit Width</source>
+            <translation>По ширине</translation>
+        </message>
+        <message>
+            <source>Fit Page</source>
+            <translation>По странице</translation>
+        </message>
+        <message>
+            <source>Actual Size</source>
+            <translation>Реальный размер</translation>
+        </message>
+        <message>
+            <source>Page Thumbnails</source>
+            <translation>Миниатюры страниц</translation>
+        </message>
+        <message>
+            <source>Show page thumbnails beside the document.</source>
+            <translation>Показывает миниатюры страниц рядом с документом.</translation>
+        </message>
+        <message>
+            <source>Dark Pages</source>
+            <translation>Тёмные страницы</translation>
+        </message>
+        <message>
+            <source>Invert page colors when a dark theme is active, for reading at night.</source>
+            <translation>Инвертирует цвета страниц при тёмной теме, для чтения ночью.</translation>
+        </message>
+        <message>
+            <source>Page Gap</source>
+            <translation>Промежуток между страницами</translation>
+        </message>
+        <message>
+            <source>Space between pages in pixels.</source>
+            <translation>Расстояние между страницами в пикселях.</translation>
         </message>
     </context>
     <context>

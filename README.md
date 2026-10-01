@@ -18,6 +18,7 @@ It has no extension system: language support, build tools, Git and the font view
 | Media | Audio (mp3, wav, ogg, flac, m4a…) and video (mp4, mkv, webm, avi, mov…) playback with seek, loop, speed, volume and full screen; image viewer with smooth zoom, sharp pixels and a pixel grid, Space+drag panning, pixel color readout |
 | Web | Live HTML preview rendered by Chromium (Qt WebEngine) that follows the HTML and its linked CSS/JS/images, with a toggle for the live link, JavaScript and DevTools; a built-in web browser in RYTE's style with Google search, find in page and DevTools, running on the system web view (Edge WebView2 on Windows, WKWebView on macOS) |
 | File associations | Register .py, .js, .ts and other types so File Explorer opens them in RYTE (per user, plus an optional "Open with RYTE" context menu); files go to the running window |
+| Documents | PDF viewer with thumbnails, page field, fit width / fit page / zoom, find and dark pages; animated GIF/WebP/APNG playback with pause and frame stepping |
 | Help | Built-in guide (F1) in all ten UI languages, plus command/shortcut and settings references generated from the running program |
 | Font viewer | Click any `.ttf`, `.otf`, `.ttc`, `.woff` or `.woff2` file: type-tester you can write in directly, size slider, waterfall, full glyph grid with details, and all name-table metadata |
 | Git | Status colors in the explorer, stage/unstage, commit, discard, branches, push/pull/fetch, remotes, diff view, init and clone |
@@ -30,10 +31,17 @@ It has no extension system: language support, build tools, Git and the font view
 | Languages | 350+ languages highlighted (KSyntaxHighlighting); UI in English, 한국어, 日本語, 简体中文, 繁體中文, Español, Français, Deutsch, Русский and Português (Brasil) |
 | Layout | Buttons in the top-right corner toggle the primary side bar, panel and secondary side bar; the side bar can sit left or right and the panel bottom, left or right |
 
+## Installing
+
+- **Windows**: run `RYTE-Setup-<version>-x64.exe` (per-user, no administrator rights; options for shortcuts, File Explorer integration and PATH). A portable zip is published as well.
+- **macOS**: open `RYTE-macOS-universal.dmg` and drag RYTE onto Applications.
+
+To build the Windows installer yourself: `.\scripts\package-windows.ps1` (writes `dist\RYTE-Setup-<version>-x64.exe`).
+
 ## Building
 
 Requirements: CMake ≥ 3.21, Ninja, Qt ≥ 6.5 (6.8 recommended), and a C++20 compiler (MSVC 2022 or Xcode clang).
-Optional Qt modules: Qt Multimedia (audio/video), Qt Image Formats, and Qt WebEngine with Qt WebChannel and Qt Positioning (HTML preview and web browser). Features whose module is missing are left out of the build.
+Optional Qt modules: Qt Multimedia (audio/video), Qt Image Formats, Qt PDF (PDF viewer), and Qt WebEngine with Qt WebChannel and Qt Positioning (HTML preview and web browser). Features whose module is missing are left out of the build.
 The first configure downloads brotli and woff2 (for `.woff2` support); pass `-DRYTE_WOFF2=OFF` to skip them.
 
 **Windows** (sets up the MSVC environment for you):

@@ -6,11 +6,13 @@
 #include <QPixmap>
 #include <QPointF>
 
+class QMovie;
 class QVariantAnimation;
 class QSvgRenderer;
 
 // Image tab: smooth zoom toward the mouse, sharp pixels and a pixel grid when
 // zoomed in far, Space+drag (or middle-drag) to pan, click / Alt+click to zoom.
+// Animated images (GIF, WebP, APNG) play, with pause and frame stepping.
 class ImageViewer : public EditorTab
 {
 	Q_OBJECT
@@ -28,6 +30,9 @@ public:
 	void zoomToFit();
 	void zoomToActualSize();
 	bool isSvg() const { return m_svg != nullptr; }
+	bool isAnimated() const { return m_movie != nullptr; }
+	void togglePlayback();
+	void stepFrame(int delta);
 
 signals:
 	void openAsCodeRequested(const QString &path);
@@ -54,6 +59,8 @@ private:
 	void setScaleAround(qreal scale, const QPointF &anchorView, const QPointF &anchorImage);
 	void clampCenter();
 	void updateCursorShape();
+	QRect playButtonRect() const;
+	void showFrame();
 
 	QString m_path;
 	QImage m_image;
@@ -75,4 +82,6 @@ private:
 	QPointF m_mouse{ -1, -1 };
 	QPixmap m_checker;
 	QSvgRenderer *m_svg = nullptr; // vector images are drawn sharp at every zoom
+	QMovie *m_movie = nullptr;     // animated images
+	bool m_spaceUsed = false;      // Space was held for panning, so releasing it doesn't pause
 };

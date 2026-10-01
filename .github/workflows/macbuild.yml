@@ -28,7 +28,7 @@ jobs:
           host: mac
           target: desktop
           arch: clang_64
-          modules: 'qtmultimedia qtimageformats qtwebengine qtwebchannel qtpositioning'
+          modules: 'qtmultimedia qtimageformats qtwebengine qtwebchannel qtpositioning qtpdf'
           cache: true
 
       - name: Install Ninja
@@ -54,12 +54,24 @@ jobs:
           codesign --force --deep --sign - "$APP"
           lipo -info "$APP/Contents/MacOS/RYTE"
 
-      - name: Create DMG
+      - name: Create DMG (RYTE-styled installer window)
         run: |
+          brew install create-dmg
           mkdir -p dist/staging
           cp -R build/macos-universal/RYTE.app dist/staging/
-          ln -s /Applications dist/staging/Applications
-          hdiutil create -volname RYTE -srcfolder dist/staging -ov -format UDZO dist/RYTE-macOS-universal.dmg
+          # One TIFF with the 1x and 2x backgrounds so the window is sharp on Retina screens.
+          tiffutil -cathidpicheck resources/installer/dmg-background.png resources/installer/dmg-background@2x.png -out dist/dmg-background.tiff
+          DMG=dist/RYTE-macOS-universal.dmg
+          # Icon positions match scripts/generate_dmg_background.py.
+          if ! create-dmg --volname "RYTE" --volicon resources/app/ryte.icns --background dist/dmg-background.tiff \
+              --window-pos 200 120 --window-size 660 420 --icon-size 112 --text-size 12 \
+              --icon "RYTE.app" 165 205 --hide-extension "RYTE.app" --app-drop-link 495 205 \
+              "$DMG" dist/staging/; then
+            echo "create-dmg failed; making a plain disk image instead"
+            rm -f "$DMG"
+            ln -s /Applications dist/staging/Applications
+            hdiutil create -volname RYTE -srcfolder dist/staging -ov -format UDZO "$DMG"
+          fi
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4

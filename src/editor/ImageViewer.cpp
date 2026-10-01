@@ -11,6 +11,7 @@
 #include <QImageReader>
 #include <QKeyEvent>
 #include <QMenu>
+#include <QMovie>
 #include <QPainter>
 #include <QSvgRenderer>
 #include <QVariantAnimation>
@@ -64,6 +65,8 @@ void ImageViewer::reload()
 {
 	delete m_svg;
 	m_svg = nullptr;
+	delete m_movie;
+	m_movie = nullptr;
 	const QString suffix = QFileInfo(m_path).suffix().toLower();
 	if (suffix == QLatin1String("svg") || suffix == QLatin1String("svgz")) {
 		m_svg = new QSvgRenderer(m_path, this);
@@ -84,13 +87,79 @@ void ImageViewer::reload()
 	} else {
 		QImageReader reader(m_path);
 		reader.setAutoTransform(true);
+		// imageCount() is 0 when the format doesn't know the count up front (GIF).
+		const bool animated = reader.supportsAnimation() && reader.imageCount() != 1;
 		m_image = reader.read();
+		if (animated && !m_image.isNull()) {
+			m_movie = new QMovie(m_path, QByteArray(), this);
+			m_movie->setCacheMode(QMovie::CacheAll); // allows stepping backwards
+			connect(m_movie, &QMovie::frameChanged, this, &ImageViewer::showFrame);
+			connect(m_movie, &QMovie::stateChanged, this, qOverload<>(&QWidget::update));
+			if (m_movie->frameCount() == 1) {
+				delete m_movie;
+				m_movie = nullptr;
+			} else if (Settings::boolValue("imageViewer.playAnimations")) {
+				m_movie->start();
+			} else {
+				m_movie->jumpToFrame(0);
+			}
+		}
 	}
 	m_pixmap = QPixmap::fromImage(m_image);
 	m_center = QPointF(m_image.width() / 2.0, m_image.height() / 2.0);
 	m_fit = Settings::boolValue("imageViewer.fitOnOpen");
 	m_scale = m_fit ? fitScale() : 1.0;
 	update();
+}
+
+void ImageViewer::showFrame()
+{
+	const QImage frame = m_movie->currentImage();
+	if (frame.isNull()) {
+		return;
+	}
+	m_image = frame;
+	m_pixmap = QPixmap::fromImage(m_image);
+	update();
+}
+
+void ImageViewer::togglePlayback()
+{
+	if (!m_movie) {
+		return;
+	}
+	if (m_movie->state() == QMovie::NotRunning) {
+		m_movie->start();
+	} else {
+		m_movie->setPaused(m_movie->state() == QMovie::Running);
+	}
+	update();
+}
+
+void ImageViewer::stepFrame(int delta)
+{
+	if (!m_movie) {
+		return;
+	}
+	if (m_movie->state() == QMovie::Running) {
+		m_movie->setPaused(true);
+	}
+	const int count = m_movie->frameCount();
+	int target = m_movie->currentFrameNumber() + delta;
+	if (count > 0) {
+		target = (target % count + count) % count;
+	}
+	if (delta > 0 && count <= 0) {
+		m_movie->jumpToNextFrame();
+	} else {
+		m_movie->jumpToFrame(qMax(0, target));
+	}
+	showFrame();
+}
+
+QRect ImageViewer::playButtonRect() const
+{
+	return m_movie ? QRect(10, height() - kInfoHeight + 2, kInfoHeight - 4, kInfoHeight - 6) : QRect();
 }
 
 qreal ImageViewer::fitScale() const
@@ -269,6 +338,18 @@ void ImageViewer::paintEvent(QPaintEvent *)
 			info += QStringLiteral("  ·  (%1, %2)  %3").arg(px).arg(py).arg(c.alpha() == 255 ? c.name().toUpper() : c.name(QColor::HexArgb).toUpper());
 		}
 	}
+	if (m_movie) {
+		const int count = m_movie->frameCount();
+		info += QStringLiteral("  ·  ") + tr("Frame %1/%2").arg(m_movie->currentFrameNumber() + 1).arg(count > 0 ? QString::number(count) : QStringLiteral("?"));
+		// Play/pause button at the left of the info bar.
+		const QRect button = playButtonRect();
+		const bool playing = m_movie->state() == QMovie::Running;
+		p.setRenderHint(QPainter::Antialiasing);
+		p.setPen(Qt::NoPen);
+		p.setBrush(t.color("hover"));
+		p.drawRoundedRect(button, 5, 5);
+		p.drawPixmap(button.center() - QPoint(7, 7), RYTE_THEME.pixmap(playing ? QStringLiteral("pause") : QStringLiteral("play"), 14, t.color("text")));
+	}
 	p.setPen(t.color("textMuted"));
 	p.drawText(QRect(0, height() - kInfoHeight, width(), kInfoHeight - 4), Qt::AlignCenter, info);
 }
@@ -290,6 +371,10 @@ void ImageViewer::wheelEvent(QWheelEvent *event)
 void ImageViewer::mousePressEvent(QMouseEvent *event)
 {
 	setFocus();
+	if (event->button() == Qt::LeftButton && playButtonRect().contains(event->position().toPoint())) {
+		togglePlayback();
+		return;
+	}
 	m_pressPos = event->position();
 	m_lastPos = event->position();
 	m_dragged = false;
@@ -316,6 +401,7 @@ void ImageViewer::mouseMoveEvent(QMouseEvent *event)
 		updateCursorShape();
 	}
 	if (m_panning) {
+		m_spaceUsed = m_spaceUsed || m_spaceHeld;
 		m_zoomAnimation->stop();
 		m_fit = false;
 		m_center -= delta / m_scale;
@@ -341,8 +427,18 @@ void ImageViewer::keyPressEvent(QKeyEvent *event)
 	case Qt::Key_Space:
 		if (!event->isAutoRepeat()) {
 			m_spaceHeld = true;
+			m_spaceUsed = false;
 			updateCursorShape();
 		}
+		return;
+	case Qt::Key_K:
+		togglePlayback();
+		return;
+	case Qt::Key_Comma:
+		stepFrame(-1);
+		return;
+	case Qt::Key_Period:
+		stepFrame(1);
 		return;
 	case Qt::Key_Plus:
 	case Qt::Key_Equal:
@@ -379,6 +475,10 @@ void ImageViewer::keyReleaseEvent(QKeyEvent *event)
 {
 	if (event->key() == Qt::Key_Space && !event->isAutoRepeat()) {
 		m_spaceHeld = false;
+		// A tap (no drag) pauses or plays an animation, like the video player.
+		if (!m_spaceUsed) {
+			togglePlayback();
+		}
 		updateCursorShape();
 		return;
 	}
@@ -427,6 +527,15 @@ void ImageViewer::contextMenuEvent(QContextMenuEvent *event)
 		QApplication::clipboard()->setImage(m_image);
 	});
 	copy->setEnabled(!m_image.isNull());
+	if (m_movie) {
+		copy->setText(tr("Copy Current Frame"));
+		menu.addSeparator();
+		const bool playing = m_movie->state() == QMovie::Running;
+		menu.addAction(RYTE_THEME.icon(playing ? QStringLiteral("pause") : QStringLiteral("play")),
+			(playing ? tr("Pause") : tr("Play")) + QStringLiteral("	Space"), this, &ImageViewer::togglePlayback);
+		menu.addAction(tr("Previous Frame") + QStringLiteral("	,"), this, [this] { stepFrame(-1); });
+		menu.addAction(tr("Next Frame") + QStringLiteral("	."), this, [this] { stepFrame(1); });
+	}
 	const QPointF ip = viewToImage(event->pos());
 	const QPoint pixel(int(std::floor(ip.x())), int(std::floor(ip.y())));
 	if (m_image.rect().contains(pixel)) {

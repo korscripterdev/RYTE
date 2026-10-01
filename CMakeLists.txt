@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(RYTE
-	VERSION 0.6.0
+	VERSION 0.7.0
 	DESCRIPTION "RYTE - a fast, native code editor"
 	LANGUAGES C CXX)
 
@@ -23,6 +23,8 @@ find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui Widgets Network Svg Concurrent
 find_package(Qt6 6.7 QUIET COMPONENTS Multimedia MultimediaWidgets)
 # HTML preview and the built-in web browser (Chromium). Optional as well.
 find_package(Qt6 6.7 QUIET COMPONENTS WebEngineWidgets)
+# PDF viewer (PDFium). Optional too.
+find_package(Qt6 6.7 QUIET COMPONENTS PdfWidgets)
 
 qt_standard_project_setup()
 
@@ -101,6 +103,10 @@ if(NOT TARGET Qt6::WebEngineWidgets)
 	list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/web/")
 	message(STATUS "Qt WebEngine not found: HTML preview and web browser disabled")
 endif()
+if(NOT TARGET Qt6::PdfWidgets)
+	list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/pdf/")
+	message(STATUS "Qt PDF not found: PDF viewer disabled")
+endif()
 if(NOT TARGET Qt6::MultimediaWidgets)
 	list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/media/")
 	message(STATUS "Qt Multimedia not found: audio/video playback disabled")
@@ -124,6 +130,7 @@ qt_add_executable(ryte WIN32 MACOSX_BUNDLE
 target_include_directories(ryte PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_compile_definitions(ryte PRIVATE
 	RYTE_VERSION="${PROJECT_VERSION}"
+	RYTE_VERSION_MAJOR=${PROJECT_VERSION_MAJOR} RYTE_VERSION_MINOR=${PROJECT_VERSION_MINOR} RYTE_VERSION_PATCH=${PROJECT_VERSION_PATCH}
 	QT_NO_KEYWORDS_DEPRECATED)
 
 target_link_libraries(ryte PRIVATE
@@ -158,7 +165,7 @@ qt_add_resources(ryte "ryte_snippets"
 
 # Bundled fonts (SIL Open Font License): Pretendard for the interface, D2Coding for Hangul in code.
 file(GLOB RYTE_FONTS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/resources/fonts/*.ttf)
-qt_add_resources(ryte "ryte_fonts"
+qt_add_resources(ryte "ryte_fonts" BIG_RESOURCES
 	PREFIX "/fonts"
 	BASE ${CMAKE_CURRENT_SOURCE_DIR}/resources/fonts
 	FILES ${RYTE_FONTS})
@@ -196,6 +203,11 @@ if(TARGET Qt6::WebEngineWidgets)
 	elseif(APPLE)
 		target_link_libraries(ryte PRIVATE "-framework WebKit" "-framework AppKit")
 	endif()
+endif()
+
+if(TARGET Qt6::PdfWidgets)
+	target_link_libraries(ryte PRIVATE Qt6::Pdf Qt6::PdfWidgets)
+	target_compile_definitions(ryte PRIVATE RYTE_HAS_PDF=1)
 endif()
 
 if(TARGET Qt6::MultimediaWidgets)
@@ -254,6 +266,14 @@ if(RYTE_QT_QM_FILES)
 		PREFIX "/i18n"
 		BASE "${RYTE_QT_PREFIX}/translations"
 		FILES ${RYTE_QT_QM_FILES})
+endif()
+
+# Windows installer (RYTE-Setup.exe), built with scripts/package-windows.ps1.
+if(WIN32 AND MSVC)
+	option(RYTE_INSTALLER "Build the RYTE-Setup.exe installer tools" ON)
+	if(RYTE_INSTALLER)
+		add_subdirectory(installer)
+	endif()
 endif()
 
 install(TARGETS ryte

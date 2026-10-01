@@ -38,6 +38,9 @@
 #include "core/FileAssociations.h"
 #include "editor/BinaryNotice.h"
 #include "editor/OpenAsNotice.h"
+#ifdef RYTE_HAS_PDF
+#include "pdf/PdfViewer.h"
+#endif
 #ifdef RYTE_HAS_MULTIMEDIA
 #include "media/MediaViewer.h"
 #endif
@@ -690,6 +693,12 @@ void MainWindow::buildMenus()
 	addCommand(edit, hint(tr("Paste"), "Ctrl+V"), QKeySequence(), withEditor([](CodeEditor *e) { e->paste(); }));
 	edit->addSeparator();
 	addCommand(edit, tr("Find"), QKeySequence::Find, [this] {
+#ifdef RYTE_HAS_PDF
+		if (auto *pdf = qobject_cast<PdfViewer *>(currentTab())) {
+			pdf->showFind();
+			return;
+		}
+#endif
 #ifdef RYTE_HAS_WEBENGINE
 		if (auto *browser = qobject_cast<BrowserTab *>(currentTab())) {
 			browser->showFind();
@@ -786,13 +795,46 @@ void MainWindow::buildMenus()
 		}
 		isFullScreen() ? showNormal() : showFullScreen();
 	});
-	addCommand(view, tr("Zoom In (Editor Font)"), QKeySequence(tr("Ctrl+=")), [] {
+	// In image and PDF tabs these zoom the document instead of the editor font.
+	addCommand(view, tr("Zoom In (Editor Font)"), QKeySequence(tr("Ctrl+=")), [this] {
+		if (auto *image = qobject_cast<ImageViewer *>(currentTab())) {
+			image->zoomIn();
+			return;
+		}
+#ifdef RYTE_HAS_PDF
+		if (auto *pdf = qobject_cast<PdfViewer *>(currentTab())) {
+			pdf->zoomBy(1.2);
+			return;
+		}
+#endif
 		Settings::setValue(QStringLiteral("editor.fontSize"), qMin(72, RYTE_THEME.theme().editorFontSize + 1));
 	});
-	addCommand(view, tr("Zoom Out (Editor Font)"), QKeySequence(tr("Ctrl+-")), [] {
+	addCommand(view, tr("Zoom Out (Editor Font)"), QKeySequence(tr("Ctrl+-")), [this] {
+		if (auto *image = qobject_cast<ImageViewer *>(currentTab())) {
+			image->zoomOut();
+			return;
+		}
+#ifdef RYTE_HAS_PDF
+		if (auto *pdf = qobject_cast<PdfViewer *>(currentTab())) {
+			pdf->zoomBy(1 / 1.2);
+			return;
+		}
+#endif
 		Settings::setValue(QStringLiteral("editor.fontSize"), qMax(8, RYTE_THEME.theme().editorFontSize - 1));
 	});
-	addCommand(view, tr("Reset Zoom (Editor Font)"), QKeySequence(tr("Ctrl+0")), [] { Settings::reset(QStringLiteral("editor.fontSize")); });
+	addCommand(view, tr("Reset Zoom (Editor Font)"), QKeySequence(tr("Ctrl+0")), [this] {
+		if (auto *image = qobject_cast<ImageViewer *>(currentTab())) {
+			image->zoomToFit();
+			return;
+		}
+#ifdef RYTE_HAS_PDF
+		if (auto *pdf = qobject_cast<PdfViewer *>(currentTab())) {
+			pdf->resetZoom();
+			return;
+		}
+#endif
+		Settings::reset(QStringLiteral("editor.fontSize"));
+	});
 	addCommand(view, tr("Change Language Mode…"), QKeySequence(tr("Ctrl+K, M")), [this] { languagePicker(); }, QStringLiteral("file-code"));
 	addCommand(view, tr("Color Theme…"), QKeySequence(tr("Ctrl+K, Ctrl+Shift+T")), [this] { themePicker(); }, QStringLiteral("palette"));
 
@@ -1328,6 +1370,10 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 		tab = new FontViewer(abs, m_activeGroup);
 	} else if (svgAsImage || Languages::isImageFile(abs)) {
 		tab = createImageViewer(abs, m_activeGroup);
+#ifdef RYTE_HAS_PDF
+	} else if (suffix == QLatin1String("pdf")) {
+		tab = new PdfViewer(abs, m_activeGroup);
+#endif
 #ifdef RYTE_HAS_MULTIMEDIA
 	} else if (Languages::isAudioFile(abs) || Languages::isVideoFile(abs)) {
 		tab = new MediaViewer(abs, Languages::isVideoFile(abs), m_activeGroup);

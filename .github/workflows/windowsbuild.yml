@@ -28,7 +28,7 @@ jobs:
           host: windows
           target: desktop
           arch: win64_msvc2022_64
-          modules: 'qtmultimedia qtimageformats qtwebengine qtwebchannel qtpositioning'
+          modules: 'qtmultimedia qtimageformats qtwebengine qtwebchannel qtpositioning qtpdf'
           cache: true
 
       - name: MSVC developer environment
@@ -40,21 +40,23 @@ jobs:
       - name: Build
         run: cmake --build --preset release
 
-      - name: Bundle Qt runtime
+      - name: Installer (RYTE-Setup.exe) and portable zip
         run: |
-          New-Item -ItemType Directory -Force dist/RYTE | Out-Null
-          Copy-Item build/release/RYTE.exe dist/RYTE/
-          windeployqt --no-translations --no-system-d3d-compiler --no-opengl-sw dist/RYTE/RYTE.exe
-          Compress-Archive -Path dist/RYTE/* -DestinationPath dist/RYTE-windows-x64.zip
+          ./scripts/package-windows.ps1 -SkipBuild -QtDir "$env:QT_ROOT_DIR"
+          Compress-Archive -Path dist/stage/app/* -DestinationPath dist/RYTE-windows-x64.zip
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: RYTE-windows-x64
-          path: dist/RYTE-windows-x64.zip
+          path: |
+            dist/RYTE-Setup-*-x64.exe
+            dist/RYTE-windows-x64.zip
 
       - name: Publish release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/RYTE-windows-x64.zip
+          files: |
+            dist/RYTE-Setup-*-x64.exe
+            dist/RYTE-windows-x64.zip

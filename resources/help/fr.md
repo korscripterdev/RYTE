@@ -15,6 +15,7 @@ RYTE est un éditeur de code natif. Tout est intégré : aucune extension à ins
 | Code source et texte | L’éditeur de code, avec coloration pour plus de 350 langages |
 | Images (png, jpg, gif, bmp, webp, ico, icns, tiff, tga…) | La visionneuse d’images |
 | SVG | Au choix : la visionneuse d'images ou l'éditeur de code (*Fichiers › Ouvrir les fichiers SVG*). Le clic droit bascule avec **Ouvrir comme code** / **Ouvrir comme image** |
+| PDF | La visionneuse PDF |
 | Polices (ttf, otf, ttc, woff, woff2) | La visionneuse de polices |
 | Audio (mp3, wav, ogg, opus, flac, aac, m4a, wma, aiff…) | Le lecteur audio |
 | Vidéo (mp4, mkv, webm, avi, mov, wmv, flv, mpg…) | Le lecteur vidéo |
@@ -172,6 +173,17 @@ Rechercher (Ctrl+Shift+F) parcourt tous les fichiers du dossier. Activez la cass
 - En fort zoom, les pixels restent nets et une grille de pixels apparaît pour les inspecter un par un. La barre du bas affiche la taille, le zoom, ainsi que la position et la couleur du pixel sous la souris.
 - Touches : + et − zoom, 0 ajuste à la fenêtre, 1 taille réelle, flèches pour se déplacer.
 - Clic droit : Copier l’image, Copier la couleur, zoom, Copier le chemin, Enregistrer une copie sous… et Afficher dans l’Explorateur de fichiers.
+- Les images animées GIF, WebP et APNG sont lues. Espace (un appui, sans glisser) ou K met en pause, virgule et point avancent d'une image, et le bouton en bas à gauche lit et met en pause. *Paramètres › Visionneuse d'images › Lire les animations*.
+
+# Visionneuse PDF
+
+Les fichiers PDF s'ouvrent dans la visionneuse PDF de RYTE.
+
+- La barre propose les miniatures des pages, page précédente/suivante, un champ de numéro de page (un nombre ou une étiquette imprimée comme `iv`), le zoom (Ajuster à la largeur, Ajuster à la page ou un pourcentage) et la recherche dans le document.
+- Ctrl+molette ou Ctrl+= / Ctrl+- zooment, Ctrl+0 ajuste à la largeur. Ctrl+F recherche ; Entrée et Maj+Entrée vont au résultat suivant et précédent.
+- Les documents protégés demandent le mot de passe.
+- Clic droit : Copier le texte de la page, zoom, **Pages sombres** (inverse les pages avec un thème sombre) et les actions sur le fichier.
+- Le zoom initial, les miniatures, les pages sombres et l'espacement sont dans Paramètres › Visionneuse PDF.
 
 # Visionneuse de polices
 
@@ -249,6 +261,11 @@ Paramètres (Ctrl+,) liste toutes les options par catégorie. Tapez dans la zone
 - **Langue d’affichage** : English, 한국어, 日本語, 简体中文, 繁體中文, Español, Français, Deutsch, Русский et Português (Brasil). RYTE redémarre pour l’appliquer.
 
 La liste complète des paramètres, avec description et valeur par défaut, se trouve à la fin de cette aide.
+
+# Installer et mettre à jour
+
+- **Windows** : lancez `RYTE-Setup-<version>-x64.exe`. RYTE s'installe pour votre compte, sans droits administrateur (dans `%LOCALAPPDATA%\Programs\RYTE`) ; Options permet de choisir le dossier, les raccourcis du menu Démarrer et du bureau, l'ouverture des fichiers de code depuis l'Explorateur et l'ajout au PATH. Lancer un programme d'installation plus récent met RYTE à jour en gardant vos paramètres. Désinstallez depuis *Paramètres › Applications* ou avec *Uninstall RYTE.exe* ; les paramètres ne sont supprimés que si vous cochez la case. `--silent` installe sans questions.
+- **macOS** : ouvrez `RYTE-macOS-universal.dmg` et faites glisser RYTE dans Applications.
 
 # Fichiers et dossiers sur le disque
 

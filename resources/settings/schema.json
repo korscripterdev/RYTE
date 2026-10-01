@@ -2977,6 +2977,62 @@
 					"default": true,
 					"title": "Click to Zoom",
 					"description": "Click zooms in, Alt+click zooms out."
+				},
+				{
+					"key": "imageViewer.playAnimations",
+					"type": "bool",
+					"default": true,
+					"title": "Play Animations",
+					"description": "Play animated GIF, WebP and APNG images. Space or K pauses, comma and period step through frames."
+				}
+			]
+		},
+		{
+			"name": "PDF Viewer",
+			"settings": [
+				{
+					"key": "pdf.zoomMode",
+					"type": "enum",
+					"default": "fitWidth",
+					"title": "Initial Zoom",
+					"description": "How PDF pages are sized when a document opens.",
+					"options": [
+						{
+							"value": "fitWidth",
+							"label": "Fit Width"
+						},
+						{
+							"value": "fitPage",
+							"label": "Fit Page"
+						},
+						{
+							"value": "actual",
+							"label": "Actual Size"
+						}
+					]
+				},
+				{
+					"key": "pdf.showThumbnails",
+					"type": "bool",
+					"default": true,
+					"title": "Page Thumbnails",
+					"description": "Show page thumbnails beside the document."
+				},
+				{
+					"key": "pdf.darkPages",
+					"type": "bool",
+					"default": false,
+					"title": "Dark Pages",
+					"description": "Invert page colors when a dark theme is active, for reading at night."
+				},
+				{
+					"key": "pdf.pageGap",
+					"type": "int",
+					"default": 14,
+					"title": "Page Gap",
+					"description": "Space between pages in pixels.",
+					"min": 0,
+					"max": 80
 				}
 			]
 		},

@@ -15,6 +15,7 @@ RYTE is a native code editor. Everything is built in — there are no extensions
 | Source code and text | The code editor with syntax highlighting for 350+ languages |
 | Images (png, jpg, gif, bmp, webp, ico, icns, tiff, tga…) | The image viewer |
 | SVG | You choose: the image viewer or the code editor (*Files › Open SVG Files*). Right-click switches with **Open as Code** / **Open as Image** |
+| PDF | The PDF viewer |
 | Fonts (ttf, otf, ttc, woff, woff2) | The font viewer |
 | Audio (mp3, wav, ogg, opus, flac, aac, m4a, wma, aiff…) | The audio player |
 | Video (mp4, mkv, webm, avi, mov, wmv, flv, mpg…) | The video player |
@@ -172,6 +173,17 @@ Search (Ctrl+Shift+F) looks through every file in the folder. Toggle match case 
 - At high zoom the pixels stay sharp and a pixel grid appears, so single pixels can be inspected. The bar at the bottom shows the size, the zoom and the position and color of the pixel under the mouse.
 - Keys: + and − zoom, 0 fits the window, 1 shows the actual size, arrow keys move.
 - Right-click: Copy Image, Copy Color, zoom commands, Copy Path, Save a Copy As… and Reveal in File Explorer.
+- Animated GIF, WebP and APNG images play. Space (a tap, not a drag) or K pauses, comma and period step one frame, and the button at the bottom left plays and pauses. *Settings › Image Viewer › Play Animations*.
+
+# PDF Viewer
+
+PDF files open in RYTE's PDF viewer.
+
+- The bar has page thumbnails, previous/next page, a page number field (type a number or a printed label such as `iv`), zoom (Fit Width, Fit Page or a percentage) and find in document.
+- Ctrl+wheel or Ctrl+= / Ctrl+- zoom, Ctrl+0 fits the width. Ctrl+F finds; Enter and Shift+Enter go to the next and previous match.
+- Password-protected documents ask for the password.
+- Right-click: Copy Page Text, zoom, **Dark Pages** (inverts the pages with a dark theme) and the file actions.
+- Initial zoom, thumbnails, dark pages and the page gap are in Settings › PDF Viewer.
 
 # Font Viewer
 
@@ -249,6 +261,11 @@ Settings (Ctrl+,) lists every option by category. Type in the search box to find
 - **Display language**: English, 한국어, 日本語, 简体中文, 繁體中文, Español, Français, Deutsch, Русский and Português (Brasil). RYTE restarts to apply it.
 
 The complete list of settings with descriptions and default values is at the end of this help.
+
+# Installing and Updating
+
+- **Windows**: run `RYTE-Setup-<version>-x64.exe`. RYTE installs for your user account without administrator rights (to `%LOCALAPPDATA%\Programs\RYTE`); Options chooses the folder, Start menu and desktop shortcuts, opening code files from File Explorer and adding RYTE to PATH. Running a newer setup updates RYTE and keeps your settings. Uninstall from *Settings › Apps* or with *Uninstall RYTE.exe*; settings are removed only if you tick that box. `--silent` installs without questions.
+- **macOS**: open `RYTE-macOS-universal.dmg` and drag RYTE onto Applications.
 
 # Files and Folders on Disk
 

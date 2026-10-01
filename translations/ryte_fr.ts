@@ -1315,6 +1315,30 @@ Décimal : %3</translation>
             <source>Open as Code</source>
             <translation>Ouvrir comme code</translation>
         </message>
+        <message>
+            <source>Frame %1/%2</source>
+            <translation>Image %1/%2</translation>
+        </message>
+        <message>
+            <source>Copy Current Frame</source>
+            <translation>Copier l’image actuelle</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Pause</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Lecture</translation>
+        </message>
+        <message>
+            <source>Previous Frame</source>
+            <translation>Image précédente</translation>
+        </message>
+        <message>
+            <source>Next Frame</source>
+            <translation>Image suivante</translation>
+        </message>
     </context>
     <context>
         <name>Language</name>
@@ -2719,6 +2743,93 @@ Décimal : %3</translation>
         <message>
             <source>No symbols in the active editor.</source>
             <translation>Aucun symbole dans l’éditeur actif.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PdfViewer</name>
+        <message>
+            <source>Page Thumbnails</source>
+            <translation>Miniatures des pages</translation>
+        </message>
+        <message>
+            <source>Previous Page (Page Up)</source>
+            <translation>Page précédente (Pg préc)</translation>
+        </message>
+        <message>
+            <source>Next Page (Page Down)</source>
+            <translation>Page suivante (Pg suiv)</translation>
+        </message>
+        <message>
+            <source>Go to page</source>
+            <translation>Aller à la page</translation>
+        </message>
+        <message>
+            <source>Zoom Out (Ctrl+-)</source>
+            <translation>Zoom arrière (Ctrl+-)</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Zoom</translation>
+        </message>
+        <message>
+            <source>Zoom In (Ctrl++)</source>
+            <translation>Zoom avant (Ctrl++)</translation>
+        </message>
+        <message>
+            <source>Find in document</source>
+            <translation>Rechercher dans le document</translation>
+        </message>
+        <message>
+            <source>Previous Match (Shift+Enter)</source>
+            <translation>Résultat précédent (Maj+Entrée)</translation>
+        </message>
+        <message>
+            <source>Next Match (Enter)</source>
+            <translation>Résultat suivant (Entrée)</translation>
+        </message>
+        <message>
+            <source>Open in System Viewer</source>
+            <translation>Ouvrir dans la visionneuse du système</translation>
+        </message>
+        <message>
+            <source>Fit Width</source>
+            <translation>Ajuster à la largeur</translation>
+        </message>
+        <message>
+            <source>Fit Page</source>
+            <translation>Ajuster à la page</translation>
+        </message>
+        <message>
+            <source>Password Required</source>
+            <translation>Mot de passe requis</translation>
+        </message>
+        <message>
+            <source>%1 is protected. Enter the password to open it:</source>
+            <translation>%1 est protégé. Saisissez le mot de passe pour l'ouvrir :</translation>
+        </message>
+        <message>
+            <source>This PDF is protected with a password.</source>
+            <translation>Ce PDF est protégé par un mot de passe.</translation>
+        </message>
+        <message>
+            <source>This PDF could not be opened.</source>
+            <translation>Impossible d'ouvrir ce PDF.</translation>
+        </message>
+        <message>
+            <source>No results</source>
+            <translation>Aucun résultat</translation>
+        </message>
+        <message>
+            <source>Copy Page Text</source>
+            <translation>Copier le texte de la page</translation>
+        </message>
+        <message>
+            <source>Actual Size (100%)</source>
+            <translation>Taille réelle (100 %)</translation>
+        </message>
+        <message>
+            <source>Dark Pages</source>
+            <translation>Pages sombres</translation>
         </message>
     </context>
     <context>
@@ -6021,6 +6132,62 @@ Nécessite %1</translation>
         <message>
             <source>Open links that would open a new window in a new RYTE browser tab.</source>
             <translation>Ouvre les liens qui ouvriraient une nouvelle fenêtre dans un nouvel onglet du navigateur RYTE.</translation>
+        </message>
+        <message>
+            <source>Play Animations</source>
+            <translation>Lire les animations</translation>
+        </message>
+        <message>
+            <source>Play animated GIF, WebP and APNG images. Space or K pauses, comma and period step through frames.</source>
+            <translation>Lit les images animées GIF, WebP et APNG. Espace ou K met en pause ; virgule et point avancent image par image.</translation>
+        </message>
+        <message>
+            <source>PDF Viewer</source>
+            <translation>Visionneuse PDF</translation>
+        </message>
+        <message>
+            <source>Initial Zoom</source>
+            <translation>Zoom initial</translation>
+        </message>
+        <message>
+            <source>How PDF pages are sized when a document opens.</source>
+            <translation>Taille des pages à l'ouverture d'un PDF.</translation>
+        </message>
+        <message>
+            <source>Fit Width</source>
+            <translation>Ajuster à la largeur</translation>
+        </message>
+        <message>
+            <source>Fit Page</source>
+            <translation>Ajuster à la page</translation>
+        </message>
+        <message>
+            <source>Actual Size</source>
+            <translation>Taille réelle</translation>
+        </message>
+        <message>
+            <source>Page Thumbnails</source>
+            <translation>Miniatures des pages</translation>
+        </message>
+        <message>
+            <source>Show page thumbnails beside the document.</source>
+            <translation>Affiche les miniatures des pages à côté du document.</translation>
+        </message>
+        <message>
+            <source>Dark Pages</source>
+            <translation>Pages sombres</translation>
+        </message>
+        <message>
+            <source>Invert page colors when a dark theme is active, for reading at night.</source>
+            <translation>Inverse les couleurs des pages avec un thème sombre, pour lire la nuit.</translation>
+        </message>
+        <message>
+            <source>Page Gap</source>
+            <translation>Espacement des pages</translation>
+        </message>
+        <message>
+            <source>Space between pages in pixels.</source>
+            <translation>Espace entre les pages en pixels.</translation>
         </message>
     </context>
     <context>

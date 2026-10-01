@@ -10,6 +10,7 @@
   <file alias="icons/check.svg">icons/check.svg</file>
   <file alias="icons/chevron-down.svg">icons/chevron-down.svg</file>
   <file alias="icons/chevron-right.svg">icons/chevron-right.svg</file>
+  <file alias="icons/chevron-up.svg">icons/chevron-up.svg</file>
   <file alias="icons/close-muted.svg">icons/close-muted.svg</file>
   <file alias="icons/close.svg">icons/close.svg</file>
   <file alias="icons/code-js.svg">icons/code-js.svg</file>
@@ -23,6 +24,8 @@
   <file alias="icons/file-code.svg">icons/file-code.svg</file>
   <file alias="icons/file.svg">icons/file.svg</file>
   <file alias="icons/files.svg">icons/files.svg</file>
+  <file alias="icons/fit-page.svg">icons/fit-page.svg</file>
+  <file alias="icons/fit-width.svg">icons/fit-width.svg</file>
   <file alias="icons/folder-open.svg">icons/folder-open.svg</file>
   <file alias="icons/folder.svg">icons/folder.svg</file>
   <file alias="icons/font.svg">icons/font.svg</file>
@@ -45,6 +48,7 @@
   <file alias="icons/panel-bottom.svg">icons/panel-bottom.svg</file>
   <file alias="icons/panel.svg">icons/panel.svg</file>
   <file alias="icons/pause.svg">icons/pause.svg</file>
+  <file alias="icons/pdf.svg">icons/pdf.svg</file>
   <file alias="icons/pipette.svg">icons/pipette.svg</file>
   <file alias="icons/play.svg">icons/play.svg</file>
   <file alias="icons/plus.svg">icons/plus.svg</file>
@@ -66,6 +70,7 @@
   <file alias="icons/step-over.svg">icons/step-over.svg</file>
   <file alias="icons/stop.svg">icons/stop.svg</file>
   <file alias="icons/terminal.svg">icons/terminal.svg</file>
+  <file alias="icons/thumbnails.svg">icons/thumbnails.svg</file>
   <file alias="icons/trash.svg">icons/trash.svg</file>
   <file alias="icons/undo.svg">icons/undo.svg</file>
   <file alias="icons/upload.svg">icons/upload.svg</file>

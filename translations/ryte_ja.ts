@@ -1306,6 +1306,30 @@ Decimal: %3</source>
             <source>Open as Code</source>
             <translation>コードとして開く</translation>
         </message>
+        <message>
+            <source>Frame %1/%2</source>
+            <translation>フレーム %1/%2</translation>
+        </message>
+        <message>
+            <source>Copy Current Frame</source>
+            <translation>現在のフレームをコピー</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>一時停止</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>再生</translation>
+        </message>
+        <message>
+            <source>Previous Frame</source>
+            <translation>前のフレーム</translation>
+        </message>
+        <message>
+            <source>Next Frame</source>
+            <translation>次のフレーム</translation>
+        </message>
     </context>
     <context>
         <name>Language</name>
@@ -2708,6 +2732,93 @@ Decimal: %3</source>
         <message>
             <source>No symbols in the active editor.</source>
             <translation>アクティブなエディターにシンボルがありません。</translation>
+        </message>
+    </context>
+    <context>
+        <name>PdfViewer</name>
+        <message>
+            <source>Page Thumbnails</source>
+            <translation>ページのサムネイル</translation>
+        </message>
+        <message>
+            <source>Previous Page (Page Up)</source>
+            <translation>前のページ (Page Up)</translation>
+        </message>
+        <message>
+            <source>Next Page (Page Down)</source>
+            <translation>次のページ (Page Down)</translation>
+        </message>
+        <message>
+            <source>Go to page</source>
+            <translation>ページへ移動</translation>
+        </message>
+        <message>
+            <source>Zoom Out (Ctrl+-)</source>
+            <translation>縮小 (Ctrl+-)</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>ズーム</translation>
+        </message>
+        <message>
+            <source>Zoom In (Ctrl++)</source>
+            <translation>拡大 (Ctrl++)</translation>
+        </message>
+        <message>
+            <source>Find in document</source>
+            <translation>ドキュメント内を検索</translation>
+        </message>
+        <message>
+            <source>Previous Match (Shift+Enter)</source>
+            <translation>前の一致 (Shift+Enter)</translation>
+        </message>
+        <message>
+            <source>Next Match (Enter)</source>
+            <translation>次の一致 (Enter)</translation>
+        </message>
+        <message>
+            <source>Open in System Viewer</source>
+            <translation>システムのビューアーで開く</translation>
+        </message>
+        <message>
+            <source>Fit Width</source>
+            <translation>幅に合わせる</translation>
+        </message>
+        <message>
+            <source>Fit Page</source>
+            <translation>ページに合わせる</translation>
+        </message>
+        <message>
+            <source>Password Required</source>
+            <translation>パスワードが必要です</translation>
+        </message>
+        <message>
+            <source>%1 is protected. Enter the password to open it:</source>
+            <translation>%1 は保護されています。開くにはパスワードを入力してください:</translation>
+        </message>
+        <message>
+            <source>This PDF is protected with a password.</source>
+            <translation>この PDF はパスワードで保護されています。</translation>
+        </message>
+        <message>
+            <source>This PDF could not be opened.</source>
+            <translation>この PDF を開けませんでした。</translation>
+        </message>
+        <message>
+            <source>No results</source>
+            <translation>結果なし</translation>
+        </message>
+        <message>
+            <source>Copy Page Text</source>
+            <translation>ページのテキストをコピー</translation>
+        </message>
+        <message>
+            <source>Actual Size (100%)</source>
+            <translation>実際のサイズ (100%)</translation>
+        </message>
+        <message>
+            <source>Dark Pages</source>
+            <translation>ダーク ページ</translation>
         </message>
     </context>
     <context>
@@ -6009,6 +6120,62 @@ Requires %1</source>
         <message>
             <source>Open links that would open a new window in a new RYTE browser tab.</source>
             <translation>新しいウィンドウで開くリンクを RYTE の新しいブラウザー タブで開きます。</translation>
+        </message>
+        <message>
+            <source>Play Animations</source>
+            <translation>アニメーションを再生</translation>
+        </message>
+        <message>
+            <source>Play animated GIF, WebP and APNG images. Space or K pauses, comma and period step through frames.</source>
+            <translation>アニメーション GIF、WebP、APNG を再生します。Space か K で一時停止、カンマとピリオドでコマ送りします。</translation>
+        </message>
+        <message>
+            <source>PDF Viewer</source>
+            <translation>PDF ビューアー</translation>
+        </message>
+        <message>
+            <source>Initial Zoom</source>
+            <translation>初期ズーム</translation>
+        </message>
+        <message>
+            <source>How PDF pages are sized when a document opens.</source>
+            <translation>PDF を開いたときのページの大きさです。</translation>
+        </message>
+        <message>
+            <source>Fit Width</source>
+            <translation>幅に合わせる</translation>
+        </message>
+        <message>
+            <source>Fit Page</source>
+            <translation>ページに合わせる</translation>
+        </message>
+        <message>
+            <source>Actual Size</source>
+            <translation>実際のサイズ</translation>
+        </message>
+        <message>
+            <source>Page Thumbnails</source>
+            <translation>ページのサムネイル</translation>
+        </message>
+        <message>
+            <source>Show page thumbnails beside the document.</source>
+            <translation>ドキュメントの横にページのサムネイルを表示します。</translation>
+        </message>
+        <message>
+            <source>Dark Pages</source>
+            <translation>ダーク ページ</translation>
+        </message>
+        <message>
+            <source>Invert page colors when a dark theme is active, for reading at night.</source>
+            <translation>ダーク テーマのときページの色を反転し、夜に読みやすくします。</translation>
+        </message>
+        <message>
+            <source>Page Gap</source>
+            <translation>ページの間隔</translation>
+        </message>
+        <message>
+            <source>Space between pages in pixels.</source>
+            <translation>ページ間のスペース (ピクセル) です。</translation>
         </message>
     </context>
     <context>

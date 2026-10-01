@@ -1306,6 +1306,30 @@ Decimal: %3</source>
             <source>Open as Code</source>
             <translation>코드로 열기</translation>
         </message>
+        <message>
+            <source>Frame %1/%2</source>
+            <translation>프레임 %1/%2</translation>
+        </message>
+        <message>
+            <source>Copy Current Frame</source>
+            <translation>현재 프레임 복사</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>일시 중지</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>재생</translation>
+        </message>
+        <message>
+            <source>Previous Frame</source>
+            <translation>이전 프레임</translation>
+        </message>
+        <message>
+            <source>Next Frame</source>
+            <translation>다음 프레임</translation>
+        </message>
     </context>
     <context>
         <name>Language</name>
@@ -2708,6 +2732,93 @@ Decimal: %3</source>
         <message>
             <source>No symbols in the active editor.</source>
             <translation>활성 에디터에 심볼이 없습니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PdfViewer</name>
+        <message>
+            <source>Page Thumbnails</source>
+            <translation>페이지 미리 보기</translation>
+        </message>
+        <message>
+            <source>Previous Page (Page Up)</source>
+            <translation>이전 페이지(Page Up)</translation>
+        </message>
+        <message>
+            <source>Next Page (Page Down)</source>
+            <translation>다음 페이지(Page Down)</translation>
+        </message>
+        <message>
+            <source>Go to page</source>
+            <translation>페이지로 이동</translation>
+        </message>
+        <message>
+            <source>Zoom Out (Ctrl+-)</source>
+            <translation>축소(Ctrl+-)</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>확대/축소</translation>
+        </message>
+        <message>
+            <source>Zoom In (Ctrl++)</source>
+            <translation>확대(Ctrl++)</translation>
+        </message>
+        <message>
+            <source>Find in document</source>
+            <translation>문서에서 찾기</translation>
+        </message>
+        <message>
+            <source>Previous Match (Shift+Enter)</source>
+            <translation>이전 결과(Shift+Enter)</translation>
+        </message>
+        <message>
+            <source>Next Match (Enter)</source>
+            <translation>다음 결과(Enter)</translation>
+        </message>
+        <message>
+            <source>Open in System Viewer</source>
+            <translation>시스템 뷰어에서 열기</translation>
+        </message>
+        <message>
+            <source>Fit Width</source>
+            <translation>너비에 맞추기</translation>
+        </message>
+        <message>
+            <source>Fit Page</source>
+            <translation>페이지에 맞추기</translation>
+        </message>
+        <message>
+            <source>Password Required</source>
+            <translation>암호 필요</translation>
+        </message>
+        <message>
+            <source>%1 is protected. Enter the password to open it:</source>
+            <translation>%1 파일은 보호되어 있습니다. 열려면 암호를 입력하세요:</translation>
+        </message>
+        <message>
+            <source>This PDF is protected with a password.</source>
+            <translation>이 PDF는 암호로 보호되어 있습니다.</translation>
+        </message>
+        <message>
+            <source>This PDF could not be opened.</source>
+            <translation>이 PDF를 열 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>No results</source>
+            <translation>결과 없음</translation>
+        </message>
+        <message>
+            <source>Copy Page Text</source>
+            <translation>페이지 텍스트 복사</translation>
+        </message>
+        <message>
+            <source>Actual Size (100%)</source>
+            <translation>실제 크기(100%)</translation>
+        </message>
+        <message>
+            <source>Dark Pages</source>
+            <translation>어두운 페이지</translation>
         </message>
     </context>
     <context>
@@ -6009,6 +6120,62 @@ Requires %1</source>
         <message>
             <source>Open links that would open a new window in a new RYTE browser tab.</source>
             <translation>새 창으로 열리는 링크를 새 RYTE 브라우저 탭에서 엽니다.</translation>
+        </message>
+        <message>
+            <source>Play Animations</source>
+            <translation>애니메이션 재생</translation>
+        </message>
+        <message>
+            <source>Play animated GIF, WebP and APNG images. Space or K pauses, comma and period step through frames.</source>
+            <translation>움직이는 GIF, WebP, APNG 이미지를 재생합니다. 스페이스바나 K로 일시 중지하고, 쉼표와 마침표로 프레임을 넘깁니다.</translation>
+        </message>
+        <message>
+            <source>PDF Viewer</source>
+            <translation>PDF 뷰어</translation>
+        </message>
+        <message>
+            <source>Initial Zoom</source>
+            <translation>처음 배율</translation>
+        </message>
+        <message>
+            <source>How PDF pages are sized when a document opens.</source>
+            <translation>PDF 문서를 열 때 페이지 크기를 정하는 방식입니다.</translation>
+        </message>
+        <message>
+            <source>Fit Width</source>
+            <translation>너비에 맞추기</translation>
+        </message>
+        <message>
+            <source>Fit Page</source>
+            <translation>페이지에 맞추기</translation>
+        </message>
+        <message>
+            <source>Actual Size</source>
+            <translation>실제 크기</translation>
+        </message>
+        <message>
+            <source>Page Thumbnails</source>
+            <translation>페이지 미리 보기</translation>
+        </message>
+        <message>
+            <source>Show page thumbnails beside the document.</source>
+            <translation>문서 옆에 페이지 미리 보기를 표시합니다.</translation>
+        </message>
+        <message>
+            <source>Dark Pages</source>
+            <translation>어두운 페이지</translation>
+        </message>
+        <message>
+            <source>Invert page colors when a dark theme is active, for reading at night.</source>
+            <translation>어두운 테마일 때 페이지 색을 반전해 밤에 읽기 편하게 합니다.</translation>
+        </message>
+        <message>
+            <source>Page Gap</source>
+            <translation>페이지 간격</translation>
+        </message>
+        <message>
+            <source>Space between pages in pixels.</source>
+            <translation>페이지 사이의 간격(픽셀)입니다.</translation>
         </message>
     </context>
     <context>

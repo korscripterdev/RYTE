@@ -428,6 +428,15 @@ S("imageViewer.pixelGrid", "bool", True, "Pixel Grid", "Draw a grid between pixe
 S("imageViewer.pixelGridZoom", "int", 800, "Pixel Grid From", "Zoom level (%) from which the pixel grid appears.", min=200, max=6400)
 S("imageViewer.animateZoom", "bool", True, "Smooth Zoom", "Animate zooming in and out.")
 S("imageViewer.clickToZoom", "bool", True, "Click to Zoom", "Click zooms in, Alt+click zooms out.")
+S("imageViewer.playAnimations", "bool", True, "Play Animations", "Play animated GIF, WebP and APNG images. Space or K pauses, comma and period step through frames.")
+
+# ---------------------------------------------------------------------------
+category("PDF Viewer")
+S("pdf.zoomMode", "enum", "fitWidth", "Initial Zoom", "How PDF pages are sized when a document opens.",
+  options=[("fitWidth", "Fit Width"), ("fitPage", "Fit Page"), ("actual", "Actual Size")])
+S("pdf.showThumbnails", "bool", True, "Page Thumbnails", "Show page thumbnails beside the document.")
+S("pdf.darkPages", "bool", False, "Dark Pages", "Invert page colors when a dark theme is active, for reading at night.")
+S("pdf.pageGap", "int", 14, "Page Gap", "Space between pages in pixels.", min=0, max=80)
 
 # ---------------------------------------------------------------------------
 category("Audio & Video")

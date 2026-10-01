@@ -1,0 +1,26 @@
+#include <winver.h>
+
+1 ICON "../../resources/app/ryte.ico"
+
+1 VERSIONINFO
+FILEVERSION RYTE_VERSION_MAJOR,RYTE_VERSION_MINOR,RYTE_VERSION_PATCH,0
+PRODUCTVERSION RYTE_VERSION_MAJOR,RYTE_VERSION_MINOR,RYTE_VERSION_PATCH,0
+BEGIN
+	BLOCK "StringFileInfo"
+	BEGIN
+		BLOCK "040904b0"
+		BEGIN
+			VALUE "CompanyName", "korscripterdev"
+			VALUE "FileDescription", "RYTE Setup"
+			VALUE "FileVersion", RYTE_VERSION_STRING
+			VALUE "InternalName", "RYTE-Setup"
+			VALUE "OriginalFilename", "RYTE-Setup.exe"
+			VALUE "ProductName", "RYTE"
+			VALUE "ProductVersion", RYTE_VERSION_STRING
+		END
+	END
+	BLOCK "VarFileInfo"
+	BEGIN
+		VALUE "Translation", 0x409, 1200
+	END
+END

@@ -15,6 +15,7 @@ RYTE ist ein nativer Code-Editor. Alles ist eingebaut – es gibt keine Erweiter
 | Quellcode und Text | Der Code-Editor mit Hervorhebung für über 350 Sprachen |
 | Bilder (png, jpg, gif, bmp, webp, ico, icns, tiff, tga…) | Die Bildanzeige |
 | SVG | Du wählst: Bildbetrachter oder Code-Editor (*Dateien › SVG-Dateien öffnen*). Per Rechtsklick wechselst du mit **Als Code öffnen** / **Als Bild öffnen** |
+| PDF | Der PDF-Betrachter |
 | Schriftarten (ttf, otf, ttc, woff, woff2) | Die Schriftartenanzeige |
 | Audio (mp3, wav, ogg, opus, flac, aac, m4a, wma, aiff…) | Der Audioplayer |
 | Video (mp4, mkv, webm, avi, mov, wmv, flv, mpg…) | Der Videoplayer |
@@ -172,6 +173,17 @@ Suchen (Strg+Umschalt+F) durchsucht alle Dateien im Ordner. Groß-/Kleinschreibu
 - Bei starkem Zoom bleiben Pixel scharf und ein Pixelraster erscheint, sodass einzelne Pixel geprüft werden können. Die untere Leiste zeigt Größe, Zoom sowie Position und Farbe des Pixels unter der Maus.
 - Tasten: + und − zoomen, 0 passt an das Fenster an, 1 zeigt die Originalgröße, Pfeiltasten verschieben.
 - Rechtsklick: Bild kopieren, Farbe kopieren, Zoom-Befehle, Pfad kopieren, Kopie speichern unter… und Im Datei-Explorer anzeigen.
+- Animierte GIF-, WebP- und APNG-Bilder werden abgespielt. Leertaste (kurz drücken, nicht ziehen) oder K pausiert, Komma und Punkt schalten ein Bild weiter, die Schaltfläche unten links spielt und pausiert. *Einstellungen › Bildbetrachter › Animationen abspielen*.
+
+# PDF-Betrachter
+
+PDF-Dateien öffnen sich im PDF-Betrachter von RYTE.
+
+- Die Leiste bietet Seitenminiaturen, vorherige/nächste Seite, ein Seitenzahlfeld (eine Zahl oder eine gedruckte Bezeichnung wie `iv`), Zoom (Breite anpassen, Seite anpassen oder Prozent) und Suche im Dokument.
+- Ctrl+Mausrad oder Ctrl+= / Ctrl+- zoomen, Ctrl+0 passt die Breite an. Ctrl+F sucht; Enter und Umschalt+Enter springen zum nächsten und vorherigen Treffer.
+- Passwortgeschützte Dokumente fragen nach dem Passwort.
+- Rechtsklick: Seitentext kopieren, Zoom, **Dunkle Seiten** (kehrt die Seiten bei dunklem Design um) und die Dateiaktionen.
+- Anfangszoom, Miniaturen, dunkle Seiten und Seitenabstand findest du unter Einstellungen › PDF-Betrachter.
 
 # Schriftartenanzeige
 
@@ -249,6 +261,11 @@ Einstellungen (Strg+,) listet alle Optionen nach Kategorien. Suchen Sie nach Nam
 - **Anzeigesprache**: English, 한국어, 日本語, 简体中文, 繁體中文, Español, Français, Deutsch, Русский und Português (Brasil). RYTE startet zum Übernehmen neu.
 
 Die vollständige Liste aller Einstellungen mit Beschreibung und Standardwert steht am Ende dieser Hilfe.
+
+# Installieren und aktualisieren
+
+- **Windows**: Starte `RYTE-Setup-<Version>-x64.exe`. RYTE wird ohne Administratorrechte für dein Konto installiert (nach `%LOCALAPPDATA%\Programs\RYTE`); unter Optionen wählst du Ordner, Startmenü- und Desktop-Verknüpfung, das Öffnen von Codedateien aus dem Datei-Explorer und den Eintrag im PATH. Ein neueres Setup aktualisiert RYTE und behält deine Einstellungen. Deinstalliert wird über *Einstellungen › Apps* oder *Uninstall RYTE.exe*; Einstellungen werden nur gelöscht, wenn du das Kästchen anhakst. `--silent` installiert ohne Rückfragen.
+- **macOS**: Öffne `RYTE-macOS-universal.dmg` und ziehe RYTE in den Ordner Programme.
 
 # Dateien und Ordner auf dem Datenträger
 

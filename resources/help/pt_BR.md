@@ -15,6 +15,7 @@ O RYTE é um editor de código nativo. Tudo já vem integrado: não há extensõ
 | Código-fonte e texto | O editor de código com destaque para mais de 350 linguagens |
 | Imagens (png, jpg, gif, bmp, webp, ico, icns, tiff, tga…) | O visualizador de imagens |
 | SVG | Você escolhe: o visualizador de imagens ou o editor de código (*Arquivos › Abrir arquivos SVG*). O clique direito alterna com **Abrir como código** / **Abrir como imagem** |
+| PDF | O visualizador de PDF |
 | Fontes (ttf, otf, ttc, woff, woff2) | O visualizador de fontes |
 | Áudio (mp3, wav, ogg, opus, flac, aac, m4a, wma, aiff…) | O player de áudio |
 | Vídeo (mp4, mkv, webm, avi, mov, wmv, flv, mpg…) | O player de vídeo |
@@ -172,6 +173,17 @@ Pesquisar (Ctrl+Shift+F) procura em todos os arquivos da pasta. Ative maiúscula
 - Com zoom alto os pixels ficam nítidos e aparece uma grade de pixels para inspecioná-los um a um. A barra inferior mostra o tamanho, o zoom e a posição e a cor do pixel sob o mouse.
 - Teclas: + e − zoom, 0 ajusta à janela, 1 tamanho real, setas movem.
 - Botão direito: Copiar imagem, Copiar cor, zoom, Copiar caminho, Salvar uma cópia como… e Revelar no Explorador de Arquivos.
+- Imagens animadas GIF, WebP e APNG são reproduzidas. Espaço (um toque, sem arrastar) ou K pausa, vírgula e ponto avançam um quadro, e o botão no canto inferior esquerdo reproduz e pausa. *Configurações › Visualizador de imagens › Reproduzir animações*.
+
+# Visualizador de PDF
+
+Arquivos PDF abrem no visualizador de PDF do RYTE.
+
+- A barra tem miniaturas das páginas, página anterior/próxima, um campo de número de página (um número ou um rótulo impresso como `iv`), zoom (Ajustar à largura, Ajustar à página ou porcentagem) e busca no documento.
+- Ctrl+roda ou Ctrl+= / Ctrl+- fazem zoom, Ctrl+0 ajusta à largura. Ctrl+F localiza; Enter e Shift+Enter vão ao próximo e ao anterior.
+- Documentos protegidos por senha pedem a senha.
+- Clique direito: Copiar texto da página, zoom, **Páginas escuras** (inverte as páginas com um tema escuro) e as ações de arquivo.
+- Zoom inicial, miniaturas, páginas escuras e espaço entre páginas ficam em Configurações › Visualizador de PDF.
 
 # Visualizador de fontes
 
@@ -249,6 +261,11 @@ Configurações (Ctrl+,) lista todas as opções por categoria. Digite na caixa 
 - **Idioma da interface**: English, 한국어, 日本語, 简体中文, 繁體中文, Español, Français, Deutsch, Русский e Português (Brasil). O RYTE reinicia para aplicar.
 
 A lista completa de configurações com descrições e valores padrão está no final desta ajuda.
+
+# Instalar e atualizar
+
+- **Windows**: execute `RYTE-Setup-<versão>-x64.exe`. O RYTE é instalado para o seu usuário sem permissão de administrador (em `%LOCALAPPDATA%\Programs\RYTE`); em Opções você escolhe a pasta, os atalhos do menu Iniciar e da área de trabalho, abrir arquivos de código pelo Explorador e adicionar o RYTE ao PATH. Executar um instalador mais novo atualiza o RYTE e mantém as configurações. Desinstale em *Configurações › Aplicativos* ou com *Uninstall RYTE.exe*; as configurações só são apagadas se você marcar a caixa. `--silent` instala sem perguntas.
+- **macOS**: abra `RYTE-macOS-universal.dmg` e arraste o RYTE para Aplicativos.
 
 # Arquivos e pastas no disco
 

@@ -1,8 +1,8 @@
 IDI_ICON1 ICON "ryte.ico"
 
 1 VERSIONINFO
-FILEVERSION 0,1,0,0
-PRODUCTVERSION 0,1,0,0
+FILEVERSION RYTE_VERSION_MAJOR,RYTE_VERSION_MINOR,RYTE_VERSION_PATCH,0
+PRODUCTVERSION RYTE_VERSION_MAJOR,RYTE_VERSION_MINOR,RYTE_VERSION_PATCH,0
 BEGIN
 	BLOCK "StringFileInfo"
 	BEGIN
@@ -10,11 +10,11 @@ BEGIN
 		BEGIN
 			VALUE "CompanyName", "korscripterdev"
 			VALUE "FileDescription", "RYTE by korscripterdev"
-			VALUE "FileVersion", "0.1.0"
+			VALUE "FileVersion", RYTE_VERSION
 			VALUE "InternalName", "RYTE"
 			VALUE "OriginalFilename", "RYTE.exe"
 			VALUE "ProductName", "RYTE"
-			VALUE "ProductVersion", "0.1.0"
+			VALUE "ProductVersion", RYTE_VERSION
 		END
 	END
 	BLOCK "VarFileInfo"

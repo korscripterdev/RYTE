@@ -37,6 +37,9 @@ QString workspaceSnippetsDir();
 void setWorkspaceRoot(const QString &root);
 // Drop cached files so the next lookup re-reads them (after saving a snippet file).
 void invalidate();
+// Snippet files contributed by extensions: language id (or "*" for every language,
+// then the snippets' own "scope" applies) and the file.
+void setExtensionSnippets(const QList<QPair<QString, QString>> &files);
 bool isSnippetFile(const QString &path);
 
 // Resolves $TM_FILENAME and friends; return a null QString for unknown variables.

@@ -11,7 +11,7 @@ param(
 )
 $ErrorActionPreference = 'Continue' # native tools write warnings to stderr; rely on exit codes
 $root = Split-Path -Parent $PSScriptRoot
-$build = Join-Path $root 'build\release'
+$build = Join-Path $root 'build\Windows\release'
 $dist = Join-Path $root 'dist'
 
 if (-not $QtDir) {
@@ -47,6 +47,9 @@ Write-Host 'Staging RYTE...'
 Copy-Item (Join-Path $build 'RYTE.exe') $app
 & "$QtDir\bin\windeployqt.exe" @deployArgs (Join-Path $app 'RYTE.exe') 2>&1 | Out-Null
 if ($LASTEXITCODE) { throw 'windeployqt failed for RYTE' }
+# The extension host (runs JavaScript extensions); it needs only Qt Core, already deployed.
+$exthost = Join-Path $build 'ryte-exthost.exe'
+if (Test-Path $exthost) { Copy-Item $exthost $app }
 Copy-Item "$($crt.FullName)\*.dll" $app
 
 Write-Host 'Staging the setup window...'

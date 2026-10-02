@@ -17,6 +17,7 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
 option(RYTE_WOFF2 "Fetch brotli + woff2 to support .woff2 fonts in the font viewer" ON)
+option(RYTE_EXTENSION_HOST "Fetch QuickJS and build ryte-exthost, which runs JavaScript extensions" ON)
 
 find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui Widgets Network Svg Concurrent LinguistTools)
 # Audio / video playback (FFmpeg backend). Optional: without it media files open with a notice.
@@ -99,6 +100,7 @@ if(APPLE)
 	file(GLOB_RECURSE RYTE_OBJC_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/*.mm)
 	list(APPEND RYTE_SOURCES ${RYTE_OBJC_SOURCES})
 endif()
+list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/exthost/")
 if(NOT TARGET Qt6::WebEngineWidgets)
 	list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/web/")
 	message(STATUS "Qt WebEngine not found: HTML preview and web browser disabled")
@@ -176,6 +178,13 @@ qt_add_resources(ryte "ryte_help"
 	BASE ${CMAKE_CURRENT_SOURCE_DIR}/resources/help
 	FILES ${RYTE_HELP})
 
+# Extension templates for Extensions › New Extension (copied, with names filled in).
+file(GLOB_RECURSE RYTE_EXTENSION_TEMPLATES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/resources/extension-templates/*)
+qt_add_resources(ryte "ryte_extension_templates"
+	PREFIX "/extension-templates"
+	BASE ${CMAKE_CURRENT_SOURCE_DIR}/resources/extension-templates
+	FILES ${RYTE_EXTENSION_TEMPLATES})
+
 if(TARGET Qt6::WebEngineWidgets)
 	target_link_libraries(ryte PRIVATE Qt6::WebEngineWidgets)
 	target_compile_definitions(ryte PRIVATE RYTE_HAS_WEBENGINE=1)
@@ -240,6 +249,61 @@ set_target_properties(ryte PROPERTIES
 	MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
 	MACOSX_BUNDLE_ICON_FILE "ryte.icns"
 	MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/resources/app/Info.plist.in)
+
+# ---------------------------------------------------------------------------
+# Extension host: a separate process so a broken extension can't take RYTE down.
+# It sits next to RYTE.exe (Windows) or in RYTE.app/Contents/MacOS (macOS).
+# ---------------------------------------------------------------------------
+if(RYTE_EXTENSION_HOST)
+	include(FetchContent)
+	# QuickJS (MIT): a small engine with modern JavaScript (async/await, classes,
+	# spread, modules). Only its sources are used; its own CMake project is skipped.
+	FetchContent_Declare(quickjs
+		GIT_REPOSITORY https://github.com/quickjs-ng/quickjs.git
+		GIT_TAG v0.17.0
+		GIT_SHALLOW TRUE
+		SOURCE_SUBDIR _ryte_do_not_add)
+	FetchContent_MakeAvailable(quickjs)
+	add_library(ryte_quickjs STATIC
+		${quickjs_SOURCE_DIR}/dtoa.c
+		${quickjs_SOURCE_DIR}/libregexp.c
+		${quickjs_SOURCE_DIR}/libunicode.c
+		${quickjs_SOURCE_DIR}/quickjs.c)
+	target_include_directories(ryte_quickjs PUBLIC ${quickjs_SOURCE_DIR})
+	set_target_properties(ryte_quickjs PROPERTIES C_STANDARD 11 C_EXTENSIONS ON AUTOMOC OFF)
+	target_compile_definitions(ryte_quickjs PRIVATE _GNU_SOURCE)
+	if(WIN32)
+		target_compile_definitions(ryte_quickjs PRIVATE WIN32_LEAN_AND_MEAN _WIN32_WINNT=0x0601)
+	else()
+		target_link_libraries(ryte_quickjs PUBLIC m ${CMAKE_DL_LIBS})
+	endif()
+	if(MSVC)
+		target_compile_options(ryte_quickjs PRIVATE /experimental:c11atomics /w)
+	else()
+		target_compile_options(ryte_quickjs PRIVATE -w)
+	endif()
+
+	qt_add_executable(ryte-exthost src/exthost/main.cpp)
+	qt_add_resources(ryte-exthost "exthost_prelude"
+		PREFIX "/exthost"
+		BASE "${CMAKE_CURRENT_SOURCE_DIR}/src/exthost"
+		FILES src/exthost/prelude.js)
+	target_link_libraries(ryte-exthost PRIVATE Qt6::Core ryte_quickjs)
+	set_target_properties(ryte-exthost PROPERTIES WIN32_EXECUTABLE OFF MACOSX_BUNDLE OFF)
+	if(MSVC)
+		target_compile_options(ryte-exthost PRIVATE /W3 /utf-8 /permissive-)
+		target_link_options(ryte-exthost PRIVATE /STACK:8388608) # QuickJS uses up to 4 MB of stack
+	endif()
+	add_dependencies(ryte ryte-exthost)
+	target_compile_definitions(ryte PRIVATE RYTE_HAS_EXTHOST)
+	if(APPLE)
+		add_custom_command(TARGET ryte POST_BUILD
+			COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:ryte-exthost> $<TARGET_FILE_DIR:ryte>/
+			VERBATIM)
+	else()
+		install(TARGETS ryte-exthost RUNTIME DESTINATION bin)
+	endif()
+endif()
 
 # ---------------------------------------------------------------------------
 # UI translations: translations/ryte_<lang>.ts -> :/i18n/ryte_<lang>.qm

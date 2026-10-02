@@ -1,0 +1,12 @@
+# An example file of the ${displayName} language.
+fn greet(name) {
+	let message = "Hello, " + name
+	if message != nil {
+		return message
+	}
+	return false
+}
+
+/* Block comments
+   work too. */
+greet("RYTE")

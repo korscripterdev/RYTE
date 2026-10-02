@@ -2,6 +2,8 @@
 <qresource prefix="/">
   <file alias="icons/app-256.png">icons/app-256.png</file>
   <file alias="icons/arrow-left.svg">icons/arrow-left.svg</file>
+  <file alias="icons/extensions.svg">icons/extensions.svg</file>
+  <file alias="icons/package.svg">icons/package.svg</file>
   <file alias="icons/arrow-right.svg">icons/arrow-right.svg</file>
   <file alias="icons/branch.svg">icons/branch.svg</file>
   <file alias="icons/breakpoint.svg">icons/breakpoint.svg</file>

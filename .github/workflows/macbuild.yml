@@ -37,7 +37,7 @@ jobs:
       - name: Cache FetchContent downloads
         uses: actions/cache@v4
         with:
-          path: build/macos-universal/_deps
+          path: build/Darwin/macos-universal/_deps
           key: deps-macos-${{ hashFiles('CMakeLists.txt') }}
 
       - name: Configure (CMake + Ninja)
@@ -48,8 +48,8 @@ jobs:
 
       - name: Bundle Qt frameworks
         run: |
-          APP=build/macos-universal/RYTE.app
-          macdeployqt "$APP" -always-overwrite
+          APP=build/Darwin/macos-universal/RYTE.app
+          macdeployqt "$APP" -always-overwrite -executable="$APP/Contents/MacOS/ryte-exthost"
           # Ad-hoc signature so the universal binary launches on Apple silicon.
           codesign --force --deep --sign - "$APP"
           lipo -info "$APP/Contents/MacOS/RYTE"
@@ -58,7 +58,7 @@ jobs:
         run: |
           brew install create-dmg
           mkdir -p dist/staging
-          cp -R build/macos-universal/RYTE.app dist/staging/
+          cp -R build/Darwin/macos-universal/RYTE.app dist/staging/
           # One TIFF with the 1x and 2x backgrounds so the window is sharp on Retina screens.
           tiffutil -cathidpicheck resources/installer/dmg-background.png resources/installer/dmg-background@2x.png -out dist/dmg-background.tiff
           DMG=dist/RYTE-macOS-universal.dmg

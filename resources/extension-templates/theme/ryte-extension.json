@@ -1,0 +1,15 @@
+{
+	"name": "${name}",
+	"publisher": "${publisher}",
+	"displayName": "${displayName}",
+	"description": "Color themes.",
+	"version": "0.0.1",
+	"engines": { "ryte": "^${ryteVersion}" },
+	"categories": ["Themes"],
+	"contributes": {
+		"themes": [
+			{ "label": "${displayName} Dark", "uiTheme": "vs-dark", "path": "./themes/dark-color-theme.json" },
+			{ "label": "${displayName} Light", "uiTheme": "vs", "path": "./themes/light-color-theme.json" }
+		]
+	}
+}

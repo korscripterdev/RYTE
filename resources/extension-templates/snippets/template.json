@@ -1,0 +1,27 @@
+{
+	"code": false,
+	"name": {
+		"en": "Snippets",
+		"ko": "스니펫",
+		"ja": "スニペット",
+		"zh_CN": "代码片段",
+		"zh_TW": "程式碼片段",
+		"es": "Fragmentos de código",
+		"fr": "Extraits de code",
+		"de": "Codeausschnitte",
+		"ru": "Фрагменты кода",
+		"pt_BR": "Snippets"
+	},
+	"description": {
+		"en": "Code snippets for one or more languages (no code): prefix, Tab, fill in the placeholders.",
+		"ko": "하나 이상의 언어용 코드 스니펫 (코드 없음): 접두사 입력, Tab, 자리 표시자 채우기.",
+		"ja": "1 つ以上の言語用のコード スニペット (コード不要): プレフィックス、Tab、プレースホルダーの入力。",
+		"zh_CN": "一种或多种语言的代码片段（无需代码）：输入前缀，按 Tab，填写占位符。",
+		"zh_TW": "一種或多種語言的程式碼片段（無需程式碼）：輸入前綴，按 Tab，填寫預留位置。",
+		"es": "Fragmentos para uno o más lenguajes (sin código): prefijo, Tab y rellenar los marcadores.",
+		"fr": "Des extraits pour un ou plusieurs langages (sans code) : préfixe, Tab, puis les espaces réservés.",
+		"de": "Codeausschnitte für eine oder mehrere Sprachen (ohne Code): Präfix, Tab, Platzhalter ausfüllen.",
+		"ru": "Фрагменты кода для одного или нескольких языков (без кода): префикс, Tab, заполнители.",
+		"pt_BR": "Snippets para uma ou mais linguagens (sem código): prefixo, Tab e preencher os espaços."
+	}
+}

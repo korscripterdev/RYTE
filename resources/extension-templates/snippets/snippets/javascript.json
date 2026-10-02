@@ -1,0 +1,19 @@
+{
+	"Fetch JSON": {
+		"prefix": "fetchj",
+		"body": [
+			"const ${1:response} = await fetch(${2:'https://example.com/api'});",
+			"if (!${1:response}.ok) {",
+			"\tthrow new Error(`HTTP ${${1:response}.status}`);",
+			"}",
+			"const ${3:data} = await ${1:response}.json();",
+			"$0"
+		],
+		"description": "Fetch and parse JSON"
+	},
+	"Async arrow function": {
+		"prefix": "aaf",
+		"body": ["const ${1:name} = async (${2:args}) => {", "\t$0", "};"],
+		"description": "Async arrow function"
+	}
+}

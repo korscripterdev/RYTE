@@ -5,6 +5,8 @@
 #include "lsp/LspClient.h"
 
 #include <QHash>
+#include <QJsonArray>
+#include <QJsonObject>
 #include <QMainWindow>
 #include <QPointer>
 #include <QTimer>
@@ -40,6 +42,10 @@ class TerminalPanel;
 class WelcomePage;
 class OpenEditorsView;
 class TimelineView;
+class ExtensionsPanel;
+class ExtensionTreeView;
+class TerminalWidget;
+class QComboBox;
 
 class MainWindow : public QMainWindow
 {
@@ -86,6 +92,53 @@ private:
 	void pasteFromHistory();
 	void insertSymbol();
 	void showBookmarks();
+
+	// Extensions (MainWindowExtensions.cpp).
+	using ExtensionReply = std::function<void(const QJsonValue &result, const QString &error)>;
+	void setupExtensions();
+	void rebuildExtensionContributions();
+	bool handleExtensionRequest(const QString &method, const QJsonObject &params, const ExtensionReply &reply);
+	void executeAnyCommand(const QString &command, const QJsonArray &args, const ExtensionReply &reply);
+	QJsonObject extensionEditorState(CodeEditorTab *tab) const;
+	CodeEditorTab *codeTabForPath(const QString &path) const;
+	QString extensionPathOf(CodeEditorTab *tab) const;
+	QVariant extensionContextKey(const QString &key) const;
+	// run: how a chosen command runs (default: with args).
+	void populateExtensionMenu(QMenu *menu, const QString &menuId, const QJsonArray &args, const std::function<void(const QString &)> &run = {});
+	void runExtensionAction(const QString &action);
+	void showExtensionsPanel();
+	void newExtension();
+	void packageExtension(const QString &folder = QString());
+	void appendExtensionOutput(const QString &channel, const QString &text, bool newline, bool clear, bool show);
+	void wireExtensionEditorEvents(CodeEditorTab *tab);
+	void layoutExtensionStatusItems();
+	void openExtensionDetails(const QString &id);
+	ExtensionsPanel *m_extensionsPanel = nullptr;
+	int m_extensionsPanelIndex = -1;
+	QList<QAction *> m_extensionActions;
+	struct ExtensionStatusItem {
+		QPointer<QToolButton> button;
+		bool left = true;
+		int priority = 0;
+	};
+	QHash<QString, ExtensionStatusItem> m_extensionStatusItems;
+	QHash<QString, QPointer<ExtensionTreeView>> m_extensionTrees;
+	QList<QPointer<QWidget>> m_extensionSections; // explorer sections and panel tabs from extensions
+	struct ExtensionContainer {
+		int index = -1; // activity bar and side stack index
+		QPointer<QWidget> page;
+	};
+	QHash<QString, ExtensionContainer> m_extensionContainers;
+	QHash<QString, QPointer<TerminalWidget>> m_extensionTerminals;
+	QHash<QString, QPointer<EditorTab>> m_extensionWebviews;
+	QHash<QString, QPointer<QLabel>> m_extensionProgress;
+	QHash<QString, QVariant> m_extensionContext;      // setContext keys from extensions
+	QHash<QString, QVariant> m_menuContext;           // view / viewItem / resource keys while a menu is built
+	QComboBox *m_outputChannel = nullptr;
+	QStackedWidget *m_outputStack = nullptr;
+	QHash<QString, QPlainTextEdit *> m_outputChannels;
+	QLabel *m_extensionMessage = nullptr;
+	QTimer m_extensionMessageTimer;
 	QList<QPair<QString, int>> m_navBack;
 	QList<QPair<QString, int>> m_navForward;
 	QString m_navPath;

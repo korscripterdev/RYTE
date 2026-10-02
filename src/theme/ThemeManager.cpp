@@ -2,6 +2,10 @@
 
 #include "core/Fonts.h"
 #include "core/Settings.h"
+#include "core/Workspace.h"
+#include "theme/VsCodeTheme.h"
+
+#include <algorithm>
 
 #include <QTimer>
 
@@ -184,7 +188,69 @@ QList<Theme> ThemeManager::availableThemes() const
 			themes << t;
 		}
 	}
+	for (const ExtensionTheme &e : m_extensionThemes) {
+		QFile f(e.path);
+		if (!f.open(QIODevice::ReadOnly)) {
+			continue;
+		}
+		QJsonObject o = QJsonDocument::fromJson(Workspace::stripJsonComments(f.readAll())).object();
+		const bool vscode = VsCodeTheme::isVsCodeTheme(o);
+		if (vscode) {
+			o = VsCodeTheme::toRyteTheme(e.path, e.id, e.label, e.uiTheme);
+		}
+		Theme base = Theme::oledDefaults();
+		if (vscode && !o.value(QStringLiteral("dark")).toBool()) {
+			for (const Theme &t : std::as_const(themes)) {
+				if (t.id == QLatin1String("ryte-daylight")) {
+					base = t;
+				}
+			}
+		}
+		// Relative paths in a RYTE theme (background image, icons) are relative to the theme file.
+		const QDir dir = QFileInfo(e.path).dir();
+		Theme t = Theme::fromJson(o, base);
+		if (!t.backgroundImage.isEmpty() && QFileInfo(t.backgroundImage).isRelative()) {
+			t.backgroundImage = dir.filePath(t.backgroundImage);
+		}
+		for (auto it = t.iconOverrides.begin(); it != t.iconOverrides.end(); ++it) {
+			if (QFileInfo(it.value()).isRelative()) {
+				it.value() = dir.filePath(it.value());
+			}
+		}
+		t.id = e.id;
+		t.name = e.label.isEmpty() ? t.name : e.label;
+		if (t.author.isEmpty()) {
+			t.author = e.author;
+		}
+		t.builtIn = true; // read-only: Theme Studio saves a copy
+		themes << t;
+	}
 	return themes;
+}
+
+void ThemeManager::setExtensionThemes(const QList<ExtensionTheme> &themes)
+{
+	const auto fromExtension = [](const QList<ExtensionTheme> &list, const QString &id) {
+		return std::any_of(list.cbegin(), list.cend(), [&id](const ExtensionTheme &e) { return e.id == id; });
+	};
+	const bool wasExtension = fromExtension(m_extensionThemes, m_base.id);
+	m_extensionThemes = themes;
+	const QString wanted = Settings::stringValue("workbench.colorTheme");
+	if (wasExtension || fromExtension(themes, wanted)) {
+		for (const Theme &t : availableThemes()) {
+			if (t.id == wanted) {
+				setTheme(t, false);
+				return;
+			}
+		}
+	}
+}
+
+void ThemeManager::setExtensionIcons(const QHash<QString, QString> &icons)
+{
+	m_extensionIcons = icons;
+	m_iconCache.clear();
+	emit themeChanged();
 }
 
 void ThemeManager::loadInitialTheme()
@@ -336,10 +402,22 @@ QPixmap ThemeManager::pixmap(const QString &name, int size, const QColor &color)
 	pm.fill(Qt::transparent);
 	pm.setDevicePixelRatio(dpr);
 
-	const QString overridePath = m_theme.iconOverrides.value(name);
+	QString overridePath = m_theme.iconOverrides.value(name);
+	if (overridePath.isEmpty()) {
+		overridePath = m_extensionIcons.value(name);
+	}
+	if (overridePath.isEmpty() && (name.endsWith(QLatin1String(".svg"), Qt::CaseInsensitive) || name.endsWith(QLatin1String(".png"), Qt::CaseInsensitive))
+		&& QFileInfo(name).isAbsolute()) {
+		overridePath = name; // a file path (extension icons)
+	}
 	if (!overridePath.isEmpty() && QFileInfo::exists(overridePath)) {
 		if (overridePath.endsWith(QLatin1String(".svg"), Qt::CaseInsensitive)) {
-			QSvgRenderer renderer(overridePath);
+			// Single-color SVGs (fill="currentColor") follow the theme like RYTE's own icons.
+			QFile svgFile(overridePath);
+			QByteArray svg = svgFile.open(QIODevice::ReadOnly) ? svgFile.readAll() : QByteArray();
+			const QColor c = color.isValid() ? color : m_theme.color("icon");
+			svg.replace("currentColor", c.name(QColor::HexRgb).toLatin1());
+			QSvgRenderer renderer(svg);
 			QPainter p(&pm);
 			renderer.render(&p, QRectF(0, 0, size, size));
 		} else {

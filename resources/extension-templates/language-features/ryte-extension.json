@@ -1,0 +1,22 @@
+{
+	"name": "${name}",
+	"publisher": "${publisher}",
+	"displayName": "${displayName}",
+	"description": "IntelliSense for .env files: completions, hovers, diagnostics and formatting.",
+	"version": "0.0.1",
+	"engines": { "ryte": "^${ryteVersion}" },
+	"main": "./extension.js",
+	"activationEvents": ["onLanguage:dotenv"],
+	"contributes": {
+		"languages": [
+			{ "id": "dotenv", "aliases": ["Environment (.env)"], "extensions": [".env"], "filenames": [".env", ".env.local", ".env.example"],
+				"configuration": "./language-configuration.json" }
+		],
+		"configuration": {
+			"title": "${displayName}",
+			"properties": {
+				"${name}.warnOnLowercase": { "type": "boolean", "default": true, "description": "Warn about variable names that are not UPPER_CASE." }
+			}
+		}
+	}
+}

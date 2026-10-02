@@ -1,0 +1,16 @@
+{
+	"name": "${name}",
+	"publisher": "${publisher}",
+	"displayName": "${displayName}",
+	"description": "Code snippets.",
+	"version": "0.0.1",
+	"engines": { "ryte": "^${ryteVersion}" },
+	"categories": ["Snippets"],
+	"contributes": {
+		"snippets": [
+			{ "language": "javascript", "path": "./snippets/javascript.json" },
+			{ "language": "python", "path": "./snippets/python.json" },
+			{ "language": "*", "path": "./snippets/everywhere.code-snippets" }
+		]
+	}
+}

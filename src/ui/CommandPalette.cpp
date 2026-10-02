@@ -95,6 +95,9 @@ int CommandPalette::fuzzyScore(const QString &pattern, const QString &text)
 
 void CommandPalette::openDynamic(const QString &placeholder, Provider provider, const QString &initialText)
 {
+	if (auto cancel = std::exchange(m_cancel, nullptr)) {
+		cancel(); // an earlier question was not answered
+	}
 	open({}, placeholder, initialText);
 	m_provider = std::move(provider);
 	m_providerTimer->start(0);
@@ -102,6 +105,9 @@ void CommandPalette::openDynamic(const QString &placeholder, Provider provider, 
 
 void CommandPalette::open(const QList<PaletteItem> &items, const QString &placeholder, const QString &initialText)
 {
+	if (auto cancel = std::exchange(m_cancel, nullptr)) {
+		cancel(); // an earlier question was not answered
+	}
 	m_provider = nullptr;
 	m_items = items;
 	m_input->setPlaceholderText(placeholder);
@@ -124,6 +130,14 @@ void CommandPalette::reposition()
 	const int w = qMin(640, host->width() - 60);
 	const int h = qMin(420, host->height() - 120);
 	setGeometry((host->width() - w) / 2, 56, w, h);
+}
+
+void CommandPalette::hideEvent(QHideEvent *event)
+{
+	QFrame::hideEvent(event);
+	if (auto cancel = std::exchange(m_cancel, nullptr)) {
+		QTimer::singleShot(0, this, cancel);
+	}
 }
 
 void CommandPalette::dismiss()
@@ -181,6 +195,7 @@ void CommandPalette::accept()
 		return;
 	}
 	const int index = current->data(Qt::UserRole).toInt();
+	m_cancel = nullptr;
 	hide();
 	if (index >= 0 && index < m_items.size() && m_items.at(index).run) {
 		m_items.at(index).run();

@@ -46,6 +46,7 @@ private:
 	};
 
 	void buildRows(QVBoxLayout *layout);
+	void rebuildRows(); // extensions added or removed settings
 	QWidget *createControl(Row &row);
 	void refreshRow(Row &row);
 	void applyFilter();

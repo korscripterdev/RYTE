@@ -1,0 +1,14 @@
+{
+	"name": "${name}",
+	"publisher": "${publisher}",
+	"displayName": "${displayName}",
+	"description": "A webview panel.",
+	"version": "0.0.1",
+	"engines": { "ryte": "^${ryteVersion}" },
+	"main": "./extension.js",
+	"contributes": {
+		"commands": [
+			{ "command": "${name}.open", "title": "Open Panel", "category": "${displayName}", "icon": "globe" }
+		]
+	}
+}

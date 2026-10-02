@@ -20,6 +20,9 @@ public:
 	int addItem(const QString &icon, const QString &tooltip);
 	void addBottomItem(const QString &icon, const QString &tooltip, std::function<void()> action);
 	void setCurrent(int index, bool animate = true);
+	// Items contributed by extensions come and go.
+	void setItemVisible(int index, bool visible);
+	void setItem(int index, const QString &icon, const QString &tooltip);
 	int current() const { return m_current; }
 	void setExpanded(bool expanded);
 

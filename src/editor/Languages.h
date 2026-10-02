@@ -53,6 +53,22 @@ struct LanguageDef {
 	bool autoCloses(QChar ch) const;
 };
 
+// A language contributed by an extension ("contributes.languages"). With the id of a
+// known language it adds file extensions and comment / bracket settings to it;
+// otherwise it is a new language (highlighted when its grammar is a KSyntaxHighlighting
+// definition, see addSyntaxFolder).
+struct ExtensionLanguage {
+	QString id;
+	QString name;
+	QStringList extensions; // without the dot
+	QStringList filenames;
+	QStringList lineComments;
+	QString blockCommentStart;
+	QString blockCommentEnd;
+	QStringList autoClosePairs;
+	QString definitionName; // KSyntaxHighlighting definition from the extension's grammar
+};
+
 namespace Languages {
 
 KSyntaxHighlighting::Repository &repository();
@@ -63,6 +79,11 @@ QList<const LanguageDef *> all(); // every visible language, sorted by name
 int count();
 const QSet<QString> &keywords(const LanguageDef &language); // for completion without a language server
 int symbolKindForWord(const QString &word);                // "class" -> LSP SymbolKind
+
+// Extensions
+void setExtensionLanguages(const QList<ExtensionLanguage> &languages);
+// A folder with syntax/*.xml grammars (KSyntaxHighlighting format); call before editors open.
+void addSyntaxFolder(const QString &folder);
 
 bool isFontFile(const QString &filePath);
 bool isImageFile(const QString &filePath);

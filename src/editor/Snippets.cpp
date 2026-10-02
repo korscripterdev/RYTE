@@ -22,6 +22,7 @@ namespace {
 
 QString g_workspaceRoot;
 QHash<QString, QList<Snippet>> g_cache;
+QList<QPair<QString, QString>> g_extensionFiles;
 QElapsedTimer g_cacheAge;
 
 // VS Code's JSON allows comments and trailing commas in snippet files.
@@ -559,6 +560,12 @@ void setWorkspaceRoot(const QString &root)
 	}
 }
 
+void setExtensionSnippets(const QList<QPair<QString, QString>> &files)
+{
+	g_extensionFiles = files;
+	g_cache.clear();
+}
+
 void invalidate()
 {
 	g_cache.clear();
@@ -588,6 +595,13 @@ QList<Snippet> forLanguage(const QString &languageId)
 	loadFile(userSnippetsDir() + QStringLiteral("/%1.json").arg(languageId), languageId, false, &list);
 	loadCodeSnippets(userSnippetsDir(), languageId, &list);
 	loadCodeSnippets(workspaceSnippetsDir(), languageId, &list);
+	for (const auto &file : std::as_const(g_extensionFiles)) {
+		if (file.first == languageId) {
+			loadFile(file.second, languageId, false, &list);
+		} else if (file.first == QLatin1String("*")) {
+			loadFile(file.second, languageId, true, &list);
+		}
+	}
 	g_cache.insert(languageId, list);
 	return list;
 }

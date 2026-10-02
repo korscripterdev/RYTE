@@ -1,6 +1,7 @@
 #include "core/Env.h"
 #include "core/FileAssociations.h"
 #include "core/SingleInstance.h"
+#include "extensions/ExtensionManager.h"
 #include "core/TestDriver.h"
 #ifdef RYTE_HAS_WEBENGINE
 #include "web/WebEngine.h"
@@ -14,6 +15,7 @@
 
 #include <QApplication>
 #include <QCommandLineParser>
+#include <QTimer>
 #include <QFile>
 #include <QFileInfo>
 #include <QFileOpenEvent>
@@ -74,6 +76,45 @@ static void applyZoomBeforeStartup()
 	}
 }
 
+// TEMP-DIAG: prints the main thread's stack when shutdown hangs (test runs only).
+#ifdef Q_OS_WIN
+#include <windows.h>
+#include <thread>
+static void diagWatchdog()
+{
+	HANDLE thread = OpenThread(THREAD_ALL_ACCESS, FALSE, GetCurrentThreadId());
+	std::thread([thread] {
+		HANDLE out = CreateFileW(L"C:\\Users\\kwond\\AppData\\Local\\Temp\\ryte_diag.txt", GENERIC_WRITE, FILE_SHARE_READ, nullptr, CREATE_ALWAYS, 0, nullptr);
+		const auto put = [out](const char *text) {
+			DWORD written = 0;
+			WriteFile(out, text, DWORD(strlen(text)), &written, nullptr);
+		};
+		put("started\n");
+		Sleep(6000);
+		static unsigned long long words[6000];
+		SuspendThread(thread);
+		CONTEXT ctx {};
+		ctx.ContextFlags = CONTEXT_FULL;
+		GetThreadContext(thread, &ctx);
+		MEMORY_BASIC_INFORMATION mbi {};
+		VirtualQuery(reinterpret_cast<void *>(ctx.Rsp), &mbi, sizeof(mbi));
+		const unsigned long long top = reinterpret_cast<unsigned long long>(mbi.BaseAddress) + mbi.RegionSize;
+		const size_t n = size_t(qMin<unsigned long long>((top - ctx.Rsp) / 8, 6000));
+		memcpy(words, reinterpret_cast<void *>(ctx.Rsp), n * 8);
+		const unsigned long long rip = ctx.Rip;
+		ResumeThread(thread);
+		char line[64];
+		snprintf(line, sizeof(line), "rip %llx\n", rip);
+		put(line);
+		for (size_t i = 0; i < n; ++i) {
+			snprintf(line, sizeof(line), "  %llx\n", words[i]);
+			put(line);
+		}
+		CloseHandle(out);
+	}).detach();
+}
+#endif
+
 int main(int argc, char *argv[])
 {
 	const bool testRun = TestDriver::enabledEarly();
@@ -85,6 +126,8 @@ int main(int argc, char *argv[])
 	QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
 #endif
 	QApplication::setHighDpiScaleFactorRoundingPolicy(Qt::HighDpiScaleFactorRoundingPolicy::PassThrough);
+	struct DiagGuard { const char *what; ~DiagGuard() { fprintf(stderr, "[diag] %s\n", what); fflush(stderr); } };
+	DiagGuard appGuard { "app destroyed" };
 	QApplication app(argc, argv);
 	QApplication::setApplicationName(QStringLiteral("RYTE"));
 	QApplication::setApplicationDisplayName(QStringLiteral("RYTE"));
@@ -100,6 +143,8 @@ int main(int argc, char *argv[])
 
 	Env::initialize();
 	RYTE_THEME.loadInitialTheme();
+	// Extensions' themes, languages, snippets and settings, before any window exists.
+	ExtensionManager::instance().initialize();
 
 	QCommandLineParser parser;
 	parser.setApplicationDescription(QCoreApplication::translate("main", "RYTE code editor by korscripterdev"));
@@ -139,6 +184,7 @@ int main(int argc, char *argv[])
 		return 0;
 	}
 
+	DiagGuard windowGuard { "window destroyed" };
 	MainWindow window;
 	SingleInstance::Server server;
 	if (single) {
@@ -167,8 +213,17 @@ int main(int argc, char *argv[])
 	}
 	window.ensureWelcome();
 	window.show();
+	// Extension code starts once the window is up.
+	QTimer::singleShot(0, &window, [] { ExtensionManager::instance().startup(); });
 	if (testRun) {
 		TestDriver::start(&window);
 	}
-	return app.exec();
+	const int code = app.exec();
+	fprintf(stderr, "[diag] exec returned\n");
+	ExtensionManager::instance().shutdown();
+	fprintf(stderr, "[diag] shutdown done\n");
+#ifdef Q_OS_WIN
+	diagWatchdog();
+#endif
+	return code;
 }

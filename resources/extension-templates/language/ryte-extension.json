@@ -1,0 +1,25 @@
+{
+	"name": "${name}",
+	"publisher": "${publisher}",
+	"displayName": "${displayName}",
+	"description": "Support for the ${displayName} language.",
+	"version": "0.0.1",
+	"engines": { "ryte": "^${ryteVersion}" },
+	"categories": ["Programming Languages"],
+	"contributes": {
+		"languages": [
+			{
+				"id": "${name}",
+				"aliases": ["${displayName}"],
+				"extensions": [".${name}"],
+				"configuration": "./language-configuration.json"
+			}
+		],
+		"grammars": [
+			{ "language": "${name}", "path": "./syntaxes/${name}.xml" }
+		],
+		"snippets": [
+			{ "language": "${name}", "path": "./snippets.json" }
+		]
+	}
+}

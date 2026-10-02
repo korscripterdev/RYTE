@@ -1,0 +1,27 @@
+{
+	"code": false,
+	"name": {
+		"en": "Language Support",
+		"ko": "언어 지원",
+		"ja": "言語サポート",
+		"zh_CN": "语言支持",
+		"zh_TW": "語言支援",
+		"es": "Soporte de lenguaje",
+		"fr": "Prise en charge d'un langage",
+		"de": "Sprachunterstützung",
+		"ru": "Поддержка языка",
+		"pt_BR": "Suporte a linguagem"
+	},
+	"description": {
+		"en": "A new language: file extensions, syntax highlighting (KSyntaxHighlighting XML), comments, brackets and snippets.",
+		"ko": "새 언어: 파일 확장자, 구문 강조(KSyntaxHighlighting XML), 주석, 괄호, 스니펫.",
+		"ja": "新しい言語: ファイル拡張子、構文の強調表示 (KSyntaxHighlighting XML)、コメント、かっこ、スニペット。",
+		"zh_CN": "新语言：文件扩展名、语法高亮（KSyntaxHighlighting XML）、注释、括号和代码片段。",
+		"zh_TW": "新語言：副檔名、語法醒目提示（KSyntaxHighlighting XML）、註解、括號與程式碼片段。",
+		"es": "Un lenguaje nuevo: extensiones de archivo, resaltado de sintaxis (XML de KSyntaxHighlighting), comentarios, corchetes y fragmentos.",
+		"fr": "Un nouveau langage : extensions de fichier, coloration syntaxique (XML KSyntaxHighlighting), commentaires, crochets et extraits.",
+		"de": "Eine neue Sprache: Dateiendungen, Syntaxhervorhebung (KSyntaxHighlighting-XML), Kommentare, Klammern und Codeausschnitte.",
+		"ru": "Новый язык: расширения файлов, подсветка синтаксиса (XML KSyntaxHighlighting), комментарии, скобки и фрагменты.",
+		"pt_BR": "Uma linguagem nova: extensões de arquivo, realce de sintaxe (XML do KSyntaxHighlighting), comentários, colchetes e snippets."
+	}
+}

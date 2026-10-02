@@ -393,6 +393,25 @@ void GitService::diff(const QString &path, bool staged, std::function<void(QStri
 	}, true);
 }
 
+void GitService::showFile(const QString &revision, const QString &absolutePath, std::function<void(bool, QByteArray)> callback)
+{
+	const QString git = gitExecutable();
+	if (git.isEmpty() || m_root.isEmpty()) {
+		callback(false, {});
+		return;
+	}
+	const QString relative = QDir(m_root).relativeFilePath(absolutePath);
+	auto *proc = new QProcess(this);
+	proc->setProcessEnvironment(Env::environment());
+	proc->setWorkingDirectory(m_root);
+	connect(proc, &QProcess::finished, this, [proc, callback](int code, QProcess::ExitStatus status) {
+		const bool ok = status == QProcess::NormalExit && code == 0;
+		callback(ok, ok ? proc->readAllStandardOutput() : QByteArray());
+		proc->deleteLater();
+	});
+	proc->start(git, { QStringLiteral("show"), revision + QLatin1Char(':') + relative });
+}
+
 void GitService::remotes(std::function<void(QString)> callback)
 {
 	run({ QStringLiteral("remote"), QStringLiteral("-v") }, [callback](bool, const QString &out) { callback(out); }, true);

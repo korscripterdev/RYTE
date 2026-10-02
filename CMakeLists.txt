@@ -222,6 +222,8 @@ endif()
 
 if(WIN32)
 	target_link_libraries(ryte PRIVATE dwmapi shell32)
+elseif(APPLE)
+	target_link_libraries(ryte PRIVATE iconv) # legacy text encodings (TextCodec)
 endif()
 
 if(MSVC)

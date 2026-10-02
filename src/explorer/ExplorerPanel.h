@@ -55,6 +55,7 @@ signals:
 	void openTerminalAt(const QString &path);
 	void fileRenamed(const QString &from, const QString &to);
 	void previewRequested(const QString &path);
+	void compareRequested(const QString &left, const QString &right);
 
 private:
 	void showContextMenu(const QPoint &pos);
@@ -65,6 +66,7 @@ private:
 	void applySettings();
 
 	QString m_root;
+	QString m_compareWith; // "Select for Compare"
 	QLabel *m_title;
 	QStackedWidget *m_stack;
 	ExplorerModel *m_model;

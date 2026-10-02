@@ -19,6 +19,7 @@ public:
 
 signals:
 	void openDiff(const QString &title, const QString &diff);
+	void openChanges(const QString &absolutePath, bool staged);
 	void openFile(const QString &path);
 	void cloneRequested();
 

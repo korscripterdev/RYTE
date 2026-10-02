@@ -4,6 +4,7 @@
 
 #include "definition.h"
 #include "repository.h"
+#include "format.h"
 #include "theme.h"
 
 #include <QJsonDocument>
@@ -116,4 +117,80 @@ void CodeHighlighter::reloadTheme()
 {
 	setTheme(currentTheme());
 	rehighlight();
+}
+
+void CodeHighlighter::setBracketPairColors(bool enabled)
+{
+	if (m_bracketColors != enabled) {
+		m_bracketColors = enabled;
+		rehighlight();
+	}
+}
+
+void CodeHighlighter::applyFormat(int offset, int length, const KSyntaxHighlighting::Format &format)
+{
+	using Style = KSyntaxHighlighting::Theme::TextStyle;
+	switch (format.textStyle()) {
+	case Style::Comment:
+	case Style::Documentation:
+	case Style::CommentVar:
+	case Style::String:
+	case Style::VerbatimString:
+	case Style::SpecialString:
+	case Style::Char:
+	case Style::SpecialChar:
+	case Style::Alert:
+		m_nonCode << qMakePair(offset, offset + length);
+		break;
+	default:
+		break;
+	}
+	SyntaxHighlighter::applyFormat(offset, length, format);
+}
+
+void CodeHighlighter::highlightBlock(const QString &text)
+{
+	m_nonCode.clear();
+	SyntaxHighlighter::highlightBlock(text);
+	if (!m_bracketColors) {
+		setCurrentBlockState(-1);
+		return;
+	}
+	// The nesting depth carries over from the previous line through the block state.
+	int depth = qMax(0, previousBlockState());
+	const bool dark = RYTE_THEME.theme().dark;
+	static const QColor darkColors[] = { QColor("#ffd700"), QColor("#da70d6"), QColor("#179fff") };
+	static const QColor lightColors[] = { QColor("#0431fa"), QColor("#319331"), QColor("#7b3814") };
+	const QColor *colors = dark ? darkColors : lightColors;
+	const QColor unmatched = RYTE_THEME.theme().color("error");
+	for (int i = 0; i < text.size(); ++i) {
+		const QChar ch = text[i];
+		const bool open = ch == QLatin1Char('(') || ch == QLatin1Char('[') || ch == QLatin1Char('{');
+		const bool close = ch == QLatin1Char(')') || ch == QLatin1Char(']') || ch == QLatin1Char('}');
+		if (!open && !close) {
+			continue;
+		}
+		bool inside = false;
+		for (const auto &r : std::as_const(m_nonCode)) {
+			if (i >= r.first && i < r.second) {
+				inside = true;
+				break;
+			}
+		}
+		if (inside) {
+			continue;
+		}
+		QTextCharFormat f = format(i);
+		if (open) {
+			f.setForeground(colors[depth % 3]);
+			++depth;
+		} else if (depth == 0) {
+			f.setForeground(unmatched); // a closing bracket without an opening one
+		} else {
+			--depth;
+			f.setForeground(colors[depth % 3]);
+		}
+		setFormat(i, 1, f);
+	}
+	setCurrentBlockState(depth);
 }

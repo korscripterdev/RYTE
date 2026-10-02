@@ -144,7 +144,6 @@ BrowserTab::BrowserTab(const QUrl &url, QWidget *parent)
 		s->setContext(Qt::WidgetWithChildrenShortcut);
 		connect(s, &QShortcut::activated, this, fn);
 	};
-	shortcut(QKeySequence(Qt::CTRL | Qt::Key_R), [this] { reload(); });
 	shortcut(QKeySequence(Qt::Key_F12), [this] { toggleDevTools(m_devButton->isCheckable() ? !m_devButton->isChecked() : true); });
 	shortcut(QKeySequence(Qt::CTRL | Qt::Key_L), [this] { focusAddressBar(); });
 	shortcut(QKeySequence(Qt::ALT | Qt::Key_Left), [this] { m_view->back(); });

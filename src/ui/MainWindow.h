@@ -65,7 +65,8 @@ private:
 	void buildTitleStrip(QHBoxLayout *layout);
 	void buildMenus();
 	void buildStatusBar();
-	QAction *addCommand(QMenu *menu, const QString &text, const QKeySequence &shortcut, std::function<void()> fn, const QString &icon = QString());
+	QAction *addCommand(QMenu *menu, const char *id, const QKeySequence &shortcut, std::function<void()> fn, const QString &icon = QString());
+	QAction *addEditorCommand(QMenu *menu, const char *id, const char *editorKeys, std::function<void()> fn, const QString &icon = QString());
 	void applyWindowChrome();
 
 	// Layout
@@ -97,8 +98,15 @@ private:
 	void showWelcome();
 	void openThemeStudio();
 	void openSettings();
+	void openKeybindings();
 	void openMarkdownPreview();
 	void openPreviewFor(const QString &path);
+	// Diff editor: right side live when the file is open in an editor.
+	void openDiff(const QString &title, const QString &leftLabel, const QString &leftText, const QString &path, const QString &rightLabel,
+		const QString &rightText, bool liveRight);
+	void compareFiles(const QString &left, const QString &right);
+	void openGitChanges(const QString &path, bool staged);
+	void compareActiveFile(int with); // 0 saved, 1 clipboard, 2 another file
 	void openBrowser(const QUrl &url = QUrl(), bool focusAddress = false);
 	void openHtmlPreview(CodeEditorTab *source, const QString &path);
 	void newUntitled();
@@ -122,6 +130,9 @@ private:
 	void themePicker();
 	void languagePicker();
 	void pythonInterpreterPicker();
+	void indentationPicker();
+	void lineEndingPicker();
+	void encodingPicker();
 	void startPythonRepl(const QString &thenSend = QString());
 	void runSelectionInPythonRepl();
 	void createPythonEnvironment();
@@ -136,6 +147,10 @@ private:
 	void notify(const QString &message, int kind = 0);
 	void addRecentFolder(const QString &path);
 	void rebuildRecentMenu();
+	void addRecentFile(const QString &path);
+	void openRecentPicker();
+	void closeAllTabs(bool savedOnly);
+	void reopenClosedEditor();
 	void updateStatus();
 	void showAbout();
 	void openHelp(const QString &section = QString());
@@ -188,11 +203,12 @@ private:
 	QToolButton *m_branchStatus = nullptr;
 	QToolButton *m_problemStatus = nullptr;
 	QLabel *m_cursorStatus = nullptr;
-	QLabel *m_indentStatus = nullptr;
+	QToolButton *m_indentStatus = nullptr;
+	QToolButton *m_eolStatus = nullptr;
 	QToolButton *m_languageStatus = nullptr;
 	QLabel *m_lspStatus = nullptr;
 	QToolButton *m_themeStatus = nullptr;
-	QLabel *m_encodingStatus = nullptr;
+	QToolButton *m_encodingStatus = nullptr;
 	QToolButton *m_pythonStatus = nullptr;
 	QString m_replCommand;
 	QString m_pendingVenv;
@@ -201,6 +217,7 @@ private:
 	void updateWindowTitle();
 	void applyGroupSettings(QTabWidget *group);
 	QMenu *m_recentMenu = nullptr;
+	QStringList m_closedEditors;
 
 	QList<QAction *> m_commands;
 	Side m_sidebarSide = Side::Left;

@@ -17,6 +17,7 @@
 #include <QRegularExpression>
 #include <QSaveFile>
 #include "core/Settings.h"
+#include "core/TextCodec.h"
 
 #include <QSettings>
 #include <QTextBlock>
@@ -104,7 +105,7 @@ CodeEditorTab::CodeEditorTab(CodeEditorTab *source, QWidget *parent)
 	, m_path(source->m_path)
 	, m_virtualTitle(source->m_virtualTitle)
 	, m_crlf(source->m_crlf)
-	, m_bom(source->m_bom)
+	, m_encoding(source->m_encoding)
 {
 	setupEditor();
 	m_editor->shareDocumentWith(source->editor());
@@ -261,6 +262,38 @@ bool CodeEditorTab::isReadOnlyView() const
 	return m_editor->isReadOnly();
 }
 
+void CodeEditorTab::setLineEnding(bool crlf)
+{
+	if (m_crlf == crlf) {
+		return;
+	}
+	m_crlf = crlf;
+	// Like VS Code, the file needs saving to apply the new line endings.
+	QTextCursor c(m_editor->document());
+	c.joinPreviousEditBlock();
+	m_editor->document()->setModified(true);
+	c.endEditBlock();
+	emit modificationChanged(isModified());
+}
+
+bool CodeEditorTab::reopenWithEncoding(const QString &encoding)
+{
+	if (m_path.isEmpty()) {
+		return false;
+	}
+	m_forcedEncoding = encoding;
+	const bool ok = load();
+	emit modificationChanged(isModified());
+	return ok;
+}
+
+bool CodeEditorTab::saveWithEncoding(const QString &encoding)
+{
+	m_encoding = encoding;
+	m_editor->document()->setModified(true);
+	return save();
+}
+
 bool CodeEditorTab::load()
 {
 	QFile f(m_path);
@@ -277,12 +310,20 @@ bool CodeEditorTab::load()
 		m_editor->document()->setModified(false);
 		return false;
 	}
-	QByteArray data = f.readAll();
-	m_bom = data.startsWith("\xEF\xBB\xBF");
-	if (m_bom) {
-		data.remove(0, 3);
+	const QByteArray data = f.readAll();
+	if (m_forcedEncoding.isEmpty()) {
+		// A BOM, else UTF-8 when the bytes are valid UTF-8, else the configured or guessed encoding.
+		m_encoding = TextCodec::detect(data, Settings::boolValue("files.autoGuessEncoding"));
+		const QString configured = Settings::stringValue("files.encoding");
+		if (m_encoding == QLatin1String("utf8") && !configured.isEmpty() && configured != QLatin1String("utf8")
+			&& TextCodec::detect(data, true) != QLatin1String("utf8")) {
+			m_encoding = configured;
+		}
+	} else {
+		m_encoding = m_forcedEncoding;
+		m_forcedEncoding.clear();
 	}
-	QString text = QString::fromUtf8(data);
+	QString text = TextCodec::decode(data, m_encoding);
 	m_crlf = text.contains(QLatin1String("\r\n"));
 	text.replace(QLatin1String("\r\n"), QLatin1String("\n"));
 
@@ -440,10 +481,10 @@ bool CodeEditorTab::save()
 		m_crlf = true;
 	}
 	const QString bom = Settings::stringValue("files.encodingBom");
-	if (bom == QLatin1String("never")) {
-		m_bom = false;
-	} else if (bom == QLatin1String("always")) {
-		m_bom = true;
+	if (bom == QLatin1String("never") && m_encoding == QLatin1String("utf8bom")) {
+		m_encoding = QStringLiteral("utf8");
+	} else if (bom == QLatin1String("always") && m_encoding == QLatin1String("utf8")) {
+		m_encoding = QStringLiteral("utf8bom");
 	}
 	if (m_crlf) {
 		text.replace(QLatin1Char('\n'), QLatin1String("\r\n"));
@@ -452,10 +493,7 @@ bool CodeEditorTab::save()
 	QSaveFile f(m_path);
 	bool ok = f.open(QIODevice::WriteOnly);
 	if (ok) {
-		if (m_bom) {
-			f.write("\xEF\xBB\xBF");
-		}
-		f.write(text.toUtf8());
+		f.write(TextCodec::encode(text, m_encoding));
 		ok = f.commit();
 	}
 	QTimer::singleShot(300, this, [this] {

@@ -27,6 +27,12 @@ public:
 	bool isReadOnlyView() const;
 
 	CodeEditor *editor() const { return m_editor; }
+	// Line endings and encoding (status bar pickers).
+	bool isCrlf() const { return m_crlf; }
+	void setLineEnding(bool crlf);
+	QString encoding() const { return m_encoding; }
+	bool reopenWithEncoding(const QString &encoding);
+	bool saveWithEncoding(const QString &encoding);
 	QString filePath() const override { return m_path; }
 	QString title() const override;
 	QString iconName() const override { return QStringLiteral("file-code"); }
@@ -65,7 +71,8 @@ private:
 	QString m_path;
 	QString m_virtualTitle;
 	bool m_crlf = false;
-	bool m_bom = false;
+	QString m_encoding = QStringLiteral("utf8"); // TextCodec id
+	QString m_forcedEncoding;                     // set by reopenWithEncoding for the next load
 	bool m_saving = false;
 	bool m_formatPass = false;
 	bool m_tooLarge = false;

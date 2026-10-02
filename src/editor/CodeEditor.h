@@ -4,6 +4,7 @@
 #include "lsp/LspClient.h"
 
 #include <QHash>
+#include <functional>
 #include <QPlainTextEdit>
 #include <QPointer>
 #include <QTimer>
@@ -122,8 +123,22 @@ public:
 	void renameSymbol();
 	void showCodeActions();
 	void applyEdits(QList<LspTextEdit> edits);
-	void transformSelection(int mode); // 0 upper, 1 lower, 2 title
+	enum Transform { Upper, Lower, Title, Snake, Camel, Kebab, Pascal };
+	void transformSelection(int mode); // Transform
 	void sortLines();
+	// Line and selection commands (CodeEditorCommands.cpp).
+	void sortLinesDescending();
+	void reverseLines();
+	void deleteDuplicateLines();
+	void joinLines();
+	void trimTrailingWhitespace();
+	void convertIndentation(bool toTabs);
+	void selectLine();                 // Ctrl+L, again to extend
+	void insertLine(bool above);       // Ctrl+Enter / Ctrl+Shift+Enter
+	void expandSelection();            // Shift+Alt+Right
+	void shrinkSelection();            // Shift+Alt+Left
+	void jumpToBracket(bool select);   // Ctrl+Shift+Backslash
+	void copyLines(bool up);           // Shift+Alt+Up / Down
 
 	// Multi-cursor
 	void addCursorVertical(int direction);
@@ -140,6 +155,18 @@ public:
 	void foldAtCursor(bool fold);
 
 	int gutterWidth() const;
+	// Backgrounds painted under the text (diff editor): whole lines and character ranges.
+	struct RangeMark
+	{
+		int position;
+		int length;
+		QColor color;
+	};
+	void setDecorations(const QHash<int, QColor> &lines, const QList<RangeMark> &ranges);
+	// Sticky scroll: the lines that open the scopes around the top of the view.
+	void paintStickyScroll(QWidget *widget, QPaintEvent *event);
+	void stickyScrollClicked(int y);
+	void updateStickyScroll();
 	void paintGutter(QPaintEvent *event);
 	void gutterClicked(const QPoint &pos);
 	void setMinimapVisible(bool visible);
@@ -197,6 +224,18 @@ private:
 	bool isFolded(const QTextBlock &block) const;
 	void relayoutAfterFold(const QTextBlock &from);
 	void syncLsp();
+	// Lines touched by the selection (or the whole document); fn edits them as a list.
+	void editSelectedLines(const std::function<QStringList(const QStringList &)> &fn, bool wholeDocumentWithoutSelection);
+	bool enclosingBrackets(int start, int end, int *open, int *close) const;
+	QList<QTextBlock> stickyHeaders(int y) const;
+	QWidget *m_sticky = nullptr;
+	QHash<int, QColor> m_lineMarks;
+	QList<RangeMark> m_rangeMarks;
+	QList<QTextBlock> m_stickyBlocks;
+	bool m_stickyEnabled = true;
+	int m_stickyMax = 5;
+	QList<QPair<int, int>> m_selectionHistory; // selections before each expandSelection step
+	QPair<int, int> m_expandedSelection { -1, -1 };
 	void updateColumnSelection(const QPoint &pos);
 	void keepSurroundingLines();
 	int wrapMargin() const;

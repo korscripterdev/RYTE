@@ -138,6 +138,9 @@ S("editor.gotoDefinitionWithCtrlClick", "bool", True, "Ctrl+Click Goes to Defini
 
 # ---------------------------------------------------------------------------
 category("Editor: Minimap & Scrolling")
+S("editor.stickyScroll.enabled", "bool", True, "Sticky Scroll", "Keep the lines that open the current scopes (class, function, block) at the top while scrolling.", perLanguage=True)
+S("editor.stickyScroll.maxLineCount", "int", 5, "Sticky Scroll Lines", "The most lines sticky scroll shows.", min=1, max=20)
+S("editor.bracketPairColorization.enabled", "bool", True, "Bracket Pair Colorization", "Color (), [] and {} by how deeply they are nested; unmatched closing brackets are shown as errors.", perLanguage=True)
 S("editor.minimap.enabled", "bool", True, "Minimap", "Show the zoomed-out document map.")
 S("editor.minimap.width", "int", 96, "Minimap Width", "Width of the minimap in pixels.", min=40, max=240)
 S("editor.minimap.scale", "int", 2, "Minimap Line Height", "Pixel height of one line in the minimap.", min=1, max=4)
@@ -165,6 +168,11 @@ S("files.insertFinalNewline", "bool", False, "Insert Final Newline", "Make sure 
 S("files.trimFinalNewlines", "bool", False, "Trim Final Newlines", "Remove extra empty lines at the end when saving.", perLanguage=True)
 S("files.eol", "enum", "auto", "End of Line", "Line endings for new files and saving.",
   options=[("auto", "Keep the file's"), ("lf", "LF (\\n)"), ("crlf", "CRLF (\\r\\n)")])
+S("files.encoding", "enum", "utf8", "Default Encoding", "Encoding used for files without a byte order mark that are not valid UTF-8.",
+  options=[("utf8", "UTF-8"), ("windows1252", "Western (Windows 1252)"), ("iso88591", "Western (ISO 8859-1)"), ("cp949", "Korean (EUC-KR / CP949)"),
+           ("shiftjis", "Japanese (Shift JIS)"), ("eucjp", "Japanese (EUC-JP)"), ("gbk", "Simplified Chinese (GBK)"), ("gb18030", "Simplified Chinese (GB 18030)"),
+           ("big5", "Traditional Chinese (Big5)"), ("windows1251", "Cyrillic (Windows 1251)"), ("koi8r", "Cyrillic (KOI8-R)"), ("windows1250", "Central European (Windows 1250)")])
+S("files.autoGuessEncoding", "bool", True, "Guess Encoding", "Open files that are not valid UTF-8 with the system's legacy encoding (for example EUC-KR on Korean Windows).")
 S("files.encodingBom", "enum", "auto", "UTF-8 BOM", "Whether saved files start with a byte order mark.",
   options=[("auto", "Keep the file's"), ("never", "Never"), ("always", "Always")])
 S("files.maxSizeMB", "int", 50, "Largest File to Open", "Files larger than this (MB) are not opened in the editor.", min=1, max=2048)
@@ -444,6 +452,10 @@ S("media.autoplay", "bool", False, "Autoplay", "Start playing audio and video fi
 S("media.loop", "bool", False, "Loop", "Repeat audio and video from the start when they end.")
 S("media.volume", "int", 80, "Volume", "Initial playback volume in percent.", min=0, max=100)
 S("media.seekStep", "int", 5, "Seek Step", "Seconds skipped with the Left/Right arrow keys.", min=1, max=60)
+
+# ---------------------------------------------------------------------------
+category("Diff Editor")
+S("diffEditor.ignoreTrimWhitespace", "bool", False, "Ignore Leading/Trailing Whitespace", "Lines that differ only in leading or trailing whitespace count as unchanged.")
 
 # ---------------------------------------------------------------------------
 category("HTML Preview")

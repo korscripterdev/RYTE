@@ -109,7 +109,7 @@ void CommandPalette::filter(const QString &text)
 	QList<QPair<int, int>> scored;
 	for (int i = 0; i < m_items.size(); ++i) {
 		const PaletteItem &item = m_items.at(i);
-		const int s = qMax(fuzzyScore(text, item.label), fuzzyScore(text, item.detail) / 2);
+		const int s = qMax(qMax(fuzzyScore(text, item.label), fuzzyScore(text, item.alias)), fuzzyScore(text, item.detail) / 2);
 		if (s > 0) {
 			scored << qMakePair(s, i);
 		}

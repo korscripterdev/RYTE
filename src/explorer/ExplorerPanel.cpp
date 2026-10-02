@@ -357,6 +357,14 @@ void ExplorerPanel::showContextMenu(const QPoint &pos)
 		});
 		menu.addSeparator();
 	}
+	if (index.isValid() && !isDir(index)) {
+		menu.addAction(tr("Select for Compare"), this, [this, path] { m_compareWith = path; });
+		if (!m_compareWith.isEmpty() && m_compareWith != path && QFileInfo::exists(m_compareWith)) {
+			menu.addAction(RYTE_THEME.icon(QStringLiteral("split")), tr("Compare with '%1'").arg(QFileInfo(m_compareWith).fileName()), this,
+				[this, path] { emit compareRequested(m_compareWith, path); });
+		}
+		menu.addSeparator();
+	}
 	const QString suffix = QFileInfo(path).suffix().toLower();
 	if (suffix == QLatin1String("html") || suffix == QLatin1String("htm") || suffix == QLatin1String("xhtml") || suffix == QLatin1String("md")) {
 		menu.addAction(RYTE_THEME.icon(QStringLiteral("eye")), tr("Open Preview"), this, [this, path] { emit previewRequested(path); });

@@ -2,6 +2,7 @@
 
 #include "editor/Minimap.h"
 #include "editor/Snippets.h"
+#include "core/Keybindings.h"
 #include "core/Settings.h"
 #include "debug/DebugManager.h"
 #include "editor/CodeHighlighter.h"
@@ -43,6 +44,27 @@ public:
 protected:
 	void paintEvent(QPaintEvent *event) override { m_editor->paintGutter(event); }
 	void mousePressEvent(QMouseEvent *event) override { m_editor->gutterClicked(event->position().toPoint()); }
+
+private:
+	CodeEditor *m_editor;
+};
+
+// The scope lines pinned to the top of the editor while scrolling.
+class StickyScroll : public QWidget
+{
+public:
+	explicit StickyScroll(CodeEditor *editor)
+		: QWidget(editor)
+		, m_editor(editor)
+	{
+		setCursor(Qt::PointingHandCursor);
+		hide();
+	}
+
+protected:
+	void paintEvent(QPaintEvent *event) override { m_editor->paintStickyScroll(this, event); }
+	void mousePressEvent(QMouseEvent *event) override { m_editor->stickyScrollClicked(int(event->position().y())); }
+	void wheelEvent(QWheelEvent *event) override { QCoreApplication::sendEvent(m_editor->viewport(), event); }
 
 private:
 	CodeEditor *m_editor;
@@ -121,6 +143,7 @@ CodeEditor::CodeEditor(QWidget *parent)
 
 	m_gutter = new Gutter(this);
 	m_minimap = new Minimap(this);
+	m_sticky = new StickyScroll(this);
 	m_highlighter = new CodeHighlighter(document(), *m_lang);
 
 	connect(this, &QPlainTextEdit::blockCountChanged, this, &CodeEditor::updateGutterWidth);
@@ -134,7 +157,16 @@ CodeEditor::CodeEditor(QWidget *parent)
 	connect(this, &QPlainTextEdit::updateRequest, this, &CodeEditor::updateGutter);
 	connect(this, &QPlainTextEdit::cursorPositionChanged, this, &CodeEditor::onCursorMoved);
 	connect(this, &QPlainTextEdit::selectionChanged, this, &CodeEditor::onCursorMoved);
-	connect(verticalScrollBar(), &QScrollBar::valueChanged, this, [this] { moveCaret(false); updateExtraSelections(); });
+	connect(verticalScrollBar(), &QScrollBar::valueChanged, this, [this] {
+		moveCaret(false);
+		updateExtraSelections();
+		updateStickyScroll();
+	});
+	connect(horizontalScrollBar(), &QScrollBar::valueChanged, this, [this] {
+		if (m_sticky->isVisible()) {
+			m_sticky->update();
+		}
+	});
 	connect(horizontalScrollBar(), &QScrollBar::valueChanged, this, [this] { moveCaret(false); });
 
 	m_changeTimer.setSingleShot(true);
@@ -336,6 +368,11 @@ void CodeEditor::applySettings()
 		o.tabSize = property("ryteDetectedTab").toInt();
 		o.insertSpaces = property("ryteDetectedSpaces").toBool();
 	}
+	if (property("ryteIndentTab").isValid()) {
+		// Chosen for this file in the status bar's indentation picker.
+		o.tabSize = property("ryteIndentTab").toInt();
+		o.insertSpaces = property("ryteIndentSpaces").toBool();
+	}
 	o.autoIndent = Settings::boolValue("editor.autoIndent", lang);
 	o.autoCloseBrackets = Settings::stringValue("editor.autoClosingBrackets", lang);
 	o.autoCloseQuotes = Settings::stringValue("editor.autoClosingQuotes", lang);
@@ -399,6 +436,9 @@ void CodeEditor::applySettings()
 	o.fastScroll = Settings::doubleValue("editor.fastScrollSensitivity");
 	o.wheelZoom = Settings::boolValue("editor.mouseWheelZoom");
 	o.debugHover = Settings::boolValue("debug.hoverEvaluation");
+	m_stickyEnabled = Settings::boolValue("editor.stickyScroll.enabled", lang);
+	m_stickyMax = qMax(1, Settings::intValue("editor.stickyScroll.maxLineCount"));
+	m_highlighter->setBracketPairColors(Settings::boolValue("editor.bracketPairColorization.enabled", lang));
 
 	m_tabSize = o.tabSize;
 	m_insertSpaces = o.insertSpaces;
@@ -429,6 +469,7 @@ void CodeEditor::applySettings()
 	setTabStopDistance(QFontMetricsF(font()).horizontalAdvance(QLatin1Char(' ')) * m_tabSize);
 	setMinimapVisible(o.minimap);
 	m_minimap->scheduleRender();
+	updateStickyScroll();
 	restartBlink();
 	updateExtraSelections();
 	m_gutter->update();
@@ -505,6 +546,9 @@ void CodeEditor::updateGutterWidth()
 
 void CodeEditor::updateGutter(const QRect &rect, int dy)
 {
+	if (!dy && m_sticky->isVisible()) {
+		m_sticky->update(); // text edits may change the pinned lines
+	}
 	if (dy) {
 		m_gutter->scroll(0, dy);
 	} else {
@@ -520,6 +564,136 @@ void CodeEditor::resizeEvent(QResizeEvent *event)
 	QPlainTextEdit::resizeEvent(event);
 	updateGutterWidth();
 	moveCaret(false);
+	updateStickyScroll();
+}
+
+// ---------------------------------------------------------------------------
+// Sticky scroll
+// ---------------------------------------------------------------------------
+
+QList<QTextBlock> CodeEditor::stickyHeaders(int y) const
+{
+	// The line at y (just below the pinned lines) and the scopes that contain it,
+	// found by walking up through lines that are indented less.
+	const QTextBlock line = cursorForPosition(QPoint(0, y + 1)).block();
+	QList<QTextBlock> headers;
+	if (!line.isValid()) {
+		return headers;
+	}
+	int limit = indentWidth(line.text(), m_tabSize);
+	if (line.text().trimmed().isEmpty()) {
+		limit = INT_MAX;
+	}
+	int steps = 0;
+	for (QTextBlock b = line.previous(); b.isValid() && limit > 0 && steps < 4000; b = b.previous(), ++steps) {
+		const QString text = b.text();
+		if (text.trimmed().isEmpty()) {
+			continue;
+		}
+		const int indent = indentWidth(text, m_tabSize);
+		if (indent >= limit) {
+			continue;
+		}
+		const QTextBlock end = foldEnd(b);
+		if (end.isValid() && end.blockNumber() >= line.blockNumber()) {
+			// With the brace on its own line, show the line that names the scope.
+			QTextBlock header = b;
+			if (text.trimmed().startsWith(QLatin1Char('{')) && b.previous().isValid() && !b.previous().text().trimmed().isEmpty()) {
+				header = b.previous();
+				b = header;
+			}
+			headers.prepend(header);
+			limit = indent;
+		}
+	}
+	while (headers.size() > m_stickyMax) {
+		headers.removeFirst();
+	}
+	return headers;
+}
+
+void CodeEditor::updateStickyScroll()
+{
+	if (!m_sticky) {
+		return;
+	}
+	QList<QTextBlock> blocks;
+	if (m_stickyEnabled && verticalScrollBar()->value() > 0) {
+		// Pinning lines covers the top lines, so look again below them.
+		const int lineHeight = fontMetrics().height();
+		blocks = stickyHeaders(0);
+		const QList<QTextBlock> below = stickyHeaders(int(blocks.size()) * lineHeight);
+		if (below.size() > blocks.size()) {
+			blocks = stickyHeaders(int(below.size()) * lineHeight);
+		} else {
+			blocks = below;
+		}
+	}
+	m_stickyBlocks = blocks;
+	if (blocks.isEmpty()) {
+		m_sticky->hide();
+		return;
+	}
+	const QRect vp = viewport()->geometry();
+	const int height = int(blocks.size()) * fontMetrics().height() + 1;
+	m_sticky->setGeometry(QRect(contentsRect().left(), vp.top(), gutterWidth() + vp.width(), height));
+	m_sticky->show();
+	m_sticky->raise();
+	m_sticky->update();
+}
+
+void CodeEditor::paintStickyScroll(QWidget *widget, QPaintEvent *)
+{
+	const Theme &t = RYTE_THEME.theme();
+	QPainter p(widget);
+	const int lineHeight = fontMetrics().height();
+	const int gutter = gutterWidth();
+	const int foldZone = (m_opt.folding && m_opt.foldControls != QLatin1String("never")) ? kFoldZone : 8;
+	QColor background = t.color("editorBackground");
+	if (background.alpha() < 255) {
+		background = t.color("surface");
+	}
+	background.setAlpha(255);
+	p.fillRect(widget->rect(), background);
+	p.setFont(font());
+	p.setClipRect(QRect(gutter, 0, widget->width() - gutter, widget->height()));
+	const qreal x = gutter + contentOffset().x() + document()->documentMargin();
+	for (int i = 0; i < m_stickyBlocks.size(); ++i) {
+		const QTextBlock block = m_stickyBlocks[i];
+		QTextLayout *layout = block.layout();
+		if (!layout || layout->lineCount() == 0) {
+			continue;
+		}
+		// Only the first visual line of a wrapped line; colors come from the highlighter.
+		p.save();
+		p.setClipRect(QRect(gutter, i * lineHeight, widget->width() - gutter, lineHeight));
+		layout->draw(&p, QPointF(x, i * lineHeight - layout->lineAt(0).y()));
+		p.restore();
+	}
+	p.setClipping(false);
+	if (m_opt.lineNumbers != QLatin1String("off")) {
+		p.setPen(t.color("editorLineNumber"));
+		for (int i = 0; i < m_stickyBlocks.size(); ++i) {
+			p.drawText(QRectF(0, i * lineHeight, gutter - foldZone, lineHeight), Qt::AlignRight | Qt::AlignVCenter,
+				QString::number(m_stickyBlocks[i].blockNumber() + 1));
+		}
+	}
+	// A soft line under the pinned lines separates them from the scrolling text.
+	QColor shadow = t.color("border");
+	p.fillRect(QRect(0, widget->height() - 1, widget->width(), 1), shadow);
+}
+
+void CodeEditor::stickyScrollClicked(int y)
+{
+	const int index = y / qMax(1, fontMetrics().height());
+	if (index < 0 || index >= m_stickyBlocks.size()) {
+		return;
+	}
+	const QTextBlock block = m_stickyBlocks[index];
+	setTextCursor(QTextCursor(block));
+	// Scroll so the clicked line sits just below the lines that stay pinned above it.
+	verticalScrollBar()->setValue(qMax(0, block.firstLineNumber() - index));
+	setFocus();
 }
 
 void CodeEditor::paintGutter(QPaintEvent *event)
@@ -1035,8 +1209,41 @@ void CodeEditor::setFindHighlights(const QString &term, bool caseSensitive, bool
 // Painting: indent guides, fold markers, carets
 // ---------------------------------------------------------------------------
 
+void CodeEditor::setDecorations(const QHash<int, QColor> &lines, const QList<RangeMark> &ranges)
+{
+	m_lineMarks = lines;
+	m_rangeMarks = ranges;
+	viewport()->update();
+}
+
 void CodeEditor::paintEvent(QPaintEvent *event)
 {
+	if (!m_lineMarks.isEmpty() || !m_rangeMarks.isEmpty()) {
+		// Under the text: the base class paints the text over these.
+		QPainter bg(viewport());
+		const QRect area = event->rect();
+		QTextBlock block = firstVisibleBlock();
+		qreal top = blockBoundingGeometry(block).translated(contentOffset()).top();
+		while (block.isValid() && top <= area.bottom()) {
+			const qreal height = blockBoundingRect(block).height();
+			if (block.isVisible() && m_lineMarks.contains(block.blockNumber())) {
+				bg.fillRect(QRectF(0, top, viewport()->width(), height), m_lineMarks.value(block.blockNumber()));
+			}
+			block = block.next();
+			top += height;
+		}
+		for (const RangeMark &r : std::as_const(m_rangeMarks)) {
+			QTextCursor c(document());
+			c.setPosition(qMin(r.position, document()->characterCount() - 1));
+			const QRect a = cursorRect(c);
+			c.setPosition(qMin(r.position + r.length, document()->characterCount() - 1));
+			const QRect b = cursorRect(c);
+			if (a.bottom() < area.top() || a.top() > area.bottom() || a.top() != b.top()) {
+				continue;
+			}
+			bg.fillRect(QRect(QPoint(a.left(), a.top()), QPoint(qMax(b.left(), a.left() + 2), a.bottom())), r.color);
+		}
+	}
 	QPlainTextEdit::paintEvent(event);
 
 	const Theme &t = RYTE_THEME.theme();
@@ -1523,6 +1730,14 @@ bool CodeEditor::handleAutoClose(QKeyEvent *event)
 
 void CodeEditor::keyPressEvent(QKeyEvent *event)
 {
+	// A built-in editor key the user removed in Keyboard Shortcuts does nothing special.
+	if (event->modifiers() & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier)) {
+		const QKeySequence pressed(QKeyCombination(event->modifiers() & ~Qt::KeypadModifier, Qt::Key(event->key())));
+		if (Keybindings::isEditorKeySuppressed(pressed)) {
+			QPlainTextEdit::keyPressEvent(event);
+			return;
+		}
+	}
 	QAbstractItemView *popup = m_completer->popup();
 	if ((event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) && event->modifiers() == Qt::ShiftModifier
 		&& !popup->isVisible() && m_lang && m_lang->id == QLatin1String("python")) {
@@ -1586,6 +1801,26 @@ void CodeEditor::keyPressEvent(QKeyEvent *event)
 		QToolTip::hideText();
 	}
 
+	if (ctrl && !shift && !alt && key == Qt::Key_L) {
+		selectLine();
+		return;
+	}
+	if (ctrl && !alt && (key == Qt::Key_Return || key == Qt::Key_Enter) && !m_completer->popup()->isVisible()) {
+		insertLine(shift);
+		return;
+	}
+	if (shift && alt && !ctrl && (key == Qt::Key_Right || key == Qt::Key_Left)) {
+		key == Qt::Key_Right ? expandSelection() : shrinkSelection();
+		return;
+	}
+	if (ctrl && shift && (key == Qt::Key_Backslash || key == Qt::Key_Bar)) {
+		jumpToBracket(false);
+		return;
+	}
+	if (ctrl && !shift && !alt && (key == Qt::Key_BracketRight || key == Qt::Key_BracketLeft)) {
+		indentSelection(key == Qt::Key_BracketLeft);
+		return;
+	}
 	if (ctrl && key == Qt::Key_Space) {
 		shift ? requestSignatureHelp() : triggerCompletion(true);
 		return;
@@ -1598,8 +1833,12 @@ void CodeEditor::keyPressEvent(QKeyEvent *event)
 		toggleBlockComment();
 		return;
 	}
-	if ((ctrl && shift && key == Qt::Key_D) || (shift && alt && (key == Qt::Key_Down || key == Qt::Key_Up))) {
+	if (ctrl && shift && key == Qt::Key_D) {
 		duplicateLines();
+		return;
+	}
+	if (shift && alt && !ctrl && (key == Qt::Key_Down || key == Qt::Key_Up)) {
+		copyLines(key == Qt::Key_Up);
 		return;
 	}
 	if (ctrl && shift && key == Qt::Key_K) {
@@ -1910,48 +2149,6 @@ void CodeEditor::moveLines(int direction)
 	nc.setPosition(newStart + anchorOffset);
 	nc.setPosition(newStart + posOffset, QTextCursor::KeepAnchor);
 	setTextCursor(nc);
-}
-
-void CodeEditor::transformSelection(int mode)
-{
-	QTextCursor c = textCursor();
-	if (!c.hasSelection()) {
-		wordUnderCursor(&c);
-	}
-	QString text = c.selectedText();
-	if (mode == 0) {
-		text = text.toUpper();
-	} else if (mode == 1) {
-		text = text.toLower();
-	} else {
-		bool start = true;
-		for (QChar &ch : text) {
-			ch = start ? ch.toUpper() : ch.toLower();
-			start = !ch.isLetterOrNumber();
-		}
-	}
-	const int a = c.anchor();
-	const int p = c.position();
-	c.insertText(text);
-	c.setPosition(a);
-	c.setPosition(p, QTextCursor::KeepAnchor);
-	setTextCursor(c);
-}
-
-void CodeEditor::sortLines()
-{
-	QTextCursor c = textCursor();
-	const QTextBlock first = document()->findBlock(c.selectionStart());
-	const QTextBlock last = document()->findBlock(c.selectionEnd());
-	if (first == last) {
-		return;
-	}
-	QTextCursor sel(document());
-	sel.setPosition(first.position());
-	sel.setPosition(last.position() + last.length() - 1, QTextCursor::KeepAnchor);
-	QStringList lines = sel.selectedText().split(QChar::ParagraphSeparator);
-	std::sort(lines.begin(), lines.end(), [](const QString &a, const QString &b) { return a.localeAwareCompare(b) < 0; });
-	sel.insertText(lines.join(QLatin1Char('\n')));
 }
 
 void CodeEditor::goToLine(int line, int column)

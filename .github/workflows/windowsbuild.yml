@@ -1,10 +1,8 @@
 name: Windows build
 
+# Runs only when started by hand: Actions › this workflow › Run workflow.
+# Run it on a v* tag to also publish the files to a GitHub release.
 on:
-  push:
-    branches: [main, master]
-    tags: ['v*']
-  pull_request:
   workflow_dispatch:
 
 permissions:

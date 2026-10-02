@@ -120,9 +120,7 @@ HtmlPreview::HtmlPreview(const QString &filePath, CodeEditorTab *source, QWidget
 	auto *devShortcut = new QShortcut(QKeySequence(Qt::Key_F12), this);
 	devShortcut->setContext(Qt::WidgetWithChildrenShortcut);
 	connect(devShortcut, &QShortcut::activated, m_devButton, &QToolButton::toggle);
-	auto *reloadShortcut = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_R), this);
-	reloadShortcut->setContext(Qt::WidgetWithChildrenShortcut);
-	connect(reloadShortcut, &QShortcut::activated, this, &HtmlPreview::render);
+	// Ctrl+R and F5 reload through MainWindow's commands.
 
 	m_view->page()->settings()->setAttribute(QWebEngineSettings::JavascriptEnabled, m_js->isChecked());
 	render();

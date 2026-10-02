@@ -815,6 +815,31 @@
 			"name": "Editor: Minimap & Scrolling",
 			"settings": [
 				{
+					"key": "editor.stickyScroll.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Sticky Scroll",
+					"description": "Keep the lines that open the current scopes (class, function, block) at the top while scrolling.",
+					"perLanguage": true
+				},
+				{
+					"key": "editor.stickyScroll.maxLineCount",
+					"type": "int",
+					"default": 5,
+					"title": "Sticky Scroll Lines",
+					"description": "The most lines sticky scroll shows.",
+					"min": 1,
+					"max": 20
+				},
+				{
+					"key": "editor.bracketPairColorization.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Bracket Pair Colorization",
+					"description": "Color (), [] and {} by how deeply they are nested; unmatched closing brackets are shown as errors.",
+					"perLanguage": true
+				},
+				{
 					"key": "editor.minimap.enabled",
 					"type": "bool",
 					"default": true,
@@ -1045,6 +1070,70 @@
 							"label": "CRLF (\\r\\n)"
 						}
 					]
+				},
+				{
+					"key": "files.encoding",
+					"type": "enum",
+					"default": "utf8",
+					"title": "Default Encoding",
+					"description": "Encoding used for files without a byte order mark that are not valid UTF-8.",
+					"options": [
+						{
+							"value": "utf8",
+							"label": "UTF-8"
+						},
+						{
+							"value": "windows1252",
+							"label": "Western (Windows 1252)"
+						},
+						{
+							"value": "iso88591",
+							"label": "Western (ISO 8859-1)"
+						},
+						{
+							"value": "cp949",
+							"label": "Korean (EUC-KR / CP949)"
+						},
+						{
+							"value": "shiftjis",
+							"label": "Japanese (Shift JIS)"
+						},
+						{
+							"value": "eucjp",
+							"label": "Japanese (EUC-JP)"
+						},
+						{
+							"value": "gbk",
+							"label": "Simplified Chinese (GBK)"
+						},
+						{
+							"value": "gb18030",
+							"label": "Simplified Chinese (GB 18030)"
+						},
+						{
+							"value": "big5",
+							"label": "Traditional Chinese (Big5)"
+						},
+						{
+							"value": "windows1251",
+							"label": "Cyrillic (Windows 1251)"
+						},
+						{
+							"value": "koi8r",
+							"label": "Cyrillic (KOI8-R)"
+						},
+						{
+							"value": "windows1250",
+							"label": "Central European (Windows 1250)"
+						}
+					]
+				},
+				{
+					"key": "files.autoGuessEncoding",
+					"type": "bool",
+					"default": true,
+					"title": "Guess Encoding",
+					"description": "Open files that are not valid UTF-8 with the system's legacy encoding (for example EUC-KR on Korean Windows)."
 				},
 				{
 					"key": "files.encodingBom",
@@ -3070,6 +3159,18 @@
 					"description": "Seconds skipped with the Left/Right arrow keys.",
 					"min": 1,
 					"max": 60
+				}
+			]
+		},
+		{
+			"name": "Diff Editor",
+			"settings": [
+				{
+					"key": "diffEditor.ignoreTrimWhitespace",
+					"type": "bool",
+					"default": false,
+					"title": "Ignore Leading/Trailing Whitespace",
+					"description": "Lines that differ only in leading or trailing whitespace count as unchanged."
 				}
 			]
 		},

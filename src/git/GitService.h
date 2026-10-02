@@ -56,6 +56,8 @@ public:
 	void checkout(const QString &branch, bool create = false);
 	void branches(std::function<void(QStringList, QString)> callback);
 	void diff(const QString &path, bool staged, std::function<void(QString)> callback);
+	// The bytes of a file at a revision ("HEAD", or "" for the staged version); ok is false when it isn't there.
+	void showFile(const QString &revision, const QString &absolutePath, std::function<void(bool ok, QByteArray data)> callback);
 	void remotes(std::function<void(QString)> callback);
 	void addRemote(const QString &name, const QString &url);
 

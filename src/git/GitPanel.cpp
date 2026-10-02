@@ -154,10 +154,7 @@ GitPanel::GitPanel(QWidget *parent)
 		if (path.isEmpty()) {
 			return;
 		}
-		const bool staged = item->data(0, StagedRole).toBool();
-		GitService::instance().diff(path, staged, [this, path](QString diff) {
-			emit openDiff(QFileInfo(path).fileName() + tr(" (diff)"), diff);
-		});
+		emit openChanges(QDir(GitService::instance().root()).absoluteFilePath(path), item->data(0, StagedRole).toBool());
 	});
 	connect(&RYTE_THEME, &ThemeManager::themeChanged, this, &GitPanel::rebuild);
 

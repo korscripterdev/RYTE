@@ -11,6 +11,7 @@ struct PaletteItem {
 	QString detail;
 	QString icon;
 	std::function<void()> run;
+	QString alias; // also searched: the English name of a command in a translated UI
 };
 
 class CommandPalette : public QFrame

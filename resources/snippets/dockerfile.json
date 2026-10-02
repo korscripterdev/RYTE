@@ -1,0 +1,42 @@
+{
+	"Base Image": {
+		"prefix": "from",
+		"body": [
+			"FROM ${1:node:20-alpine}"
+		],
+		"description": "Base Image"
+	},
+	"Node.js Image": {
+		"prefix": "node",
+		"body": [
+			"FROM node:${1:20}-alpine",
+			"WORKDIR /app",
+			"COPY package*.json ./",
+			"RUN npm ci",
+			"COPY . .",
+			"CMD [\"${2:npm}\", \"${3:start}\"]"
+		],
+		"description": "Node.js Image"
+	},
+	"Run Command": {
+		"prefix": "run",
+		"body": [
+			"RUN ${0:command}"
+		],
+		"description": "Run Command"
+	},
+	"Copy Files": {
+		"prefix": "copy",
+		"body": [
+			"COPY ${1:src} ${2:dest}"
+		],
+		"description": "Copy Files"
+	},
+	"Environment Variable": {
+		"prefix": "env",
+		"body": [
+			"ENV ${1:NAME}=${0:value}"
+		],
+		"description": "Environment Variable"
+	}
+}

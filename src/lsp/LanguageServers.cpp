@@ -58,6 +58,78 @@ QString platformTag()
 	return QStringLiteral("linux");
 }
 
+// Servers that need nothing special: found on PATH, or installed with npm / go,
+// or downloaded from a GitHub release.
+struct GenericServer
+{
+	const char *id;
+	const char *name;
+	const char *requirement;
+	QStringList commands;  // executable names to look for
+	QStringList arguments;
+	QStringList npm;       // packages for "npm install"
+	QString goPackage;     // for "go install"
+	QString release;       // "rust-analyzer" / "lua-language-server": GitHub release download
+	QString installDir;    // shared install folder (several servers from one npm package)
+};
+
+const QList<GenericServer> &genericServers()
+{
+	static const QList<GenericServer> servers = {
+		{ "typescript", "typescript-language-server (JavaScript / TypeScript)", "Node.js 18+", { QStringLiteral("typescript-language-server") },
+			{ QStringLiteral("--stdio") }, { QStringLiteral("typescript-language-server"), QStringLiteral("typescript") }, {}, {}, {} },
+		{ "html", "vscode-html-language-server (HTML)", "Node.js 18+", { QStringLiteral("vscode-html-language-server") }, { QStringLiteral("--stdio") },
+			{ QStringLiteral("vscode-langservers-extracted") }, {}, {}, QStringLiteral("web") },
+		{ "css", "vscode-css-language-server (CSS / SCSS)", "Node.js 18+", { QStringLiteral("vscode-css-language-server") }, { QStringLiteral("--stdio") },
+			{ QStringLiteral("vscode-langservers-extracted") }, {}, {}, QStringLiteral("web") },
+		{ "json", "vscode-json-language-server (JSON)", "Node.js 18+", { QStringLiteral("vscode-json-language-server") }, { QStringLiteral("--stdio") },
+			{ QStringLiteral("vscode-langservers-extracted") }, {}, {}, QStringLiteral("web") },
+		{ "bash", "bash-language-server (Bash / Zsh)", "Node.js 18+", { QStringLiteral("bash-language-server") }, { QStringLiteral("start") },
+			{ QStringLiteral("bash-language-server") }, {}, {}, {} },
+		{ "yaml", "yaml-language-server (YAML)", "Node.js 18+", { QStringLiteral("yaml-language-server") }, { QStringLiteral("--stdio") },
+			{ QStringLiteral("yaml-language-server") }, {}, {}, {} },
+		{ "php", "Intelephense (PHP)", "Node.js 18+", { QStringLiteral("intelephense") }, { QStringLiteral("--stdio") }, { QStringLiteral("intelephense") }, {}, {}, {} },
+		{ "dockerfile", "dockerfile-language-server (Dockerfile)", "Node.js 18+", { QStringLiteral("docker-langserver") }, { QStringLiteral("--stdio") },
+			{ QStringLiteral("dockerfile-language-server-nodejs") }, {}, {}, {} },
+		{ "go", "gopls (Go)", "Go 1.21+", { QStringLiteral("gopls") }, {}, {}, QStringLiteral("golang.org/x/tools/gopls@latest"), {}, {} },
+		{ "rust", "rust-analyzer (Rust)", "Rust (rustup / cargo)", { QStringLiteral("rust-analyzer") }, {}, {}, {}, QStringLiteral("rust-analyzer"), {} },
+		{ "lua", "lua-language-server (Lua)", "", { QStringLiteral("lua-language-server") }, {}, {}, {}, QStringLiteral("lua-language-server"), {} },
+		{ "swift", "SourceKit-LSP (Swift)", "Xcode or the Swift toolchain", { QStringLiteral("sourcekit-lsp") }, {}, {}, {}, {}, {} },
+		{ "dart", "Dart Analysis Server (Dart / Flutter)", "Dart or Flutter SDK", { QStringLiteral("dart") },
+			{ QStringLiteral("language-server"), QStringLiteral("--protocol=lsp") }, {}, {}, {}, {} },
+		{ "zig", "ZLS (Zig)", "zls on PATH", { QStringLiteral("zls") }, {}, {}, {}, {}, {} },
+	};
+	return servers;
+}
+
+const GenericServer *genericServer(const QString &id)
+{
+	for (const GenericServer &g : genericServers()) {
+		if (id == QLatin1String(g.id)) {
+			return &g;
+		}
+	}
+	return nullptr;
+}
+
+// Where a generic server's files are (or will be) installed.
+QString genericDir(const GenericServer &g)
+{
+	return LanguageServers::installRoot() + QLatin1Char('/') + (g.installDir.isEmpty() ? QString::fromLatin1(g.id) : g.installDir);
+}
+
+QString rustTarget()
+{
+	const QString arch = QSysInfo::currentCpuArchitecture().contains(QLatin1String("arm")) ? QStringLiteral("aarch64") : QStringLiteral("x86_64");
+	if (Env::isWindows()) {
+		return arch + QStringLiteral("-pc-windows-msvc");
+	}
+	if (Env::isMac()) {
+		return arch + QStringLiteral("-apple-darwin");
+	}
+	return arch + QStringLiteral("-unknown-linux-gnu");
+}
+
 } // namespace
 
 LanguageServers &LanguageServers::instance()
@@ -73,13 +145,17 @@ LanguageServers::LanguageServers()
 
 QList<ServerSpec> LanguageServers::specs()
 {
-	return {
+	QList<ServerSpec> specs {
 		{ "clangd", "clangd (C / C++ / Objective-C)", "" },
 		{ "python", "basedpyright (Python)", "Python 3.8+" },
 		{ "csharp", "csharp-ls (C#)", ".NET SDK 8+" },
 		{ "java", "Eclipse JDT Language Server (Java / Gradle / Maven)", "Java 21+" },
 		{ "kotlin", "Kotlin Language Server (Kotlin / Gradle KTS)", "Java 11+" },
 	};
+	for (const GenericServer &g : genericServers()) {
+		specs << ServerSpec { QString::fromLatin1(g.id), QString::fromLatin1(g.name), QString::fromLatin1(g.requirement) };
+	}
+	return specs;
 }
 
 QString LanguageServers::serverForLanguage(const QString &languageId)
@@ -166,6 +242,43 @@ bool LanguageServers::resolve(const QString &serverId, QString *program, QString
 {
 	const QString dir = installRoot() + QLatin1Char('/') + serverId;
 	const QString custom = Settings::stringValue(QStringLiteral("languageServers.%1.path").arg(serverId).toUtf8().constData());
+
+	if (const GenericServer *g = genericServer(serverId)) {
+		QString path = custom;
+		if (path.isEmpty()) {
+			path = Env::findFirstTool(g->commands);
+		}
+		const QString gdir = genericDir(*g);
+		if (path.isEmpty() && !g->npm.isEmpty()) {
+			const QString bin = gdir + QStringLiteral("/node_modules/.bin/") + g->commands.first() + (Env::isWindows() ? QStringLiteral(".cmd") : QString());
+			if (QFileInfo::exists(bin)) {
+				path = bin;
+			}
+		}
+		if (path.isEmpty() && (!g->goPackage.isEmpty() || g->release == QLatin1String("rust-analyzer"))) {
+			const QString bin = gdir + QLatin1Char('/') + exe(g->commands.first());
+			if (QFileInfo::exists(bin)) {
+				path = bin;
+			}
+		}
+		if (path.isEmpty() && g->release == QLatin1String("lua-language-server")) {
+			const QString bin = gdir + QStringLiteral("/bin/") + exe(g->commands.first());
+			if (QFileInfo::exists(bin)) {
+				path = bin;
+			}
+		}
+		if (path.isEmpty()) {
+			return false;
+		}
+		if (path.endsWith(QLatin1String(".cmd"), Qt::CaseInsensitive) || path.endsWith(QLatin1String(".bat"), Qt::CaseInsensitive)) {
+			*program = QStringLiteral("cmd.exe");
+			*arguments = QStringList { QStringLiteral("/c"), QDir::toNativeSeparators(path) } + g->arguments;
+		} else {
+			*program = path;
+			*arguments = g->arguments;
+		}
+		return true;
+	}
 
 	if (serverId == QLatin1String("clangd")) {
 		QString path = custom;
@@ -449,8 +562,18 @@ void LanguageServers::download(const QUrl &url, const QString &destination, std:
 
 void LanguageServers::runStep(const QString &program, const QStringList &args, const QString &cwd, std::function<void(bool, QString)> done)
 {
+	runStepWith(program, args, cwd, {}, std::move(done));
+}
+
+void LanguageServers::runStepWith(const QString &program, const QStringList &args, const QString &cwd, const QHash<QString, QString> &extraEnv,
+	std::function<void(bool, QString)> done)
+{
 	auto *proc = new QProcess(this);
-	proc->setProcessEnvironment(Env::environment());
+	QProcessEnvironment env = Env::environment();
+	for (auto it = extraEnv.constBegin(); it != extraEnv.constEnd(); ++it) {
+		env.insert(it.key(), it.value());
+	}
+	proc->setProcessEnvironment(env);
 	proc->setWorkingDirectory(cwd);
 	proc->setProcessChannelMode(QProcess::MergedChannels);
 	emit logMessage(QStringLiteral("> %1 %2").arg(program, args.join(QLatin1Char(' '))));
@@ -509,6 +632,91 @@ void LanguageServers::install(const QString &serverId)
 	setStatus(serverId, QStringLiteral("installing"));
 	emit notify(tr("Installing %1 language server…").arg(serverId));
 	auto finish = [this, serverId](bool ok, QString err) { installFinished(serverId, ok, err); };
+
+	if (const GenericServer *g = genericServer(serverId)) {
+		const QString gdir = genericDir(*g);
+		QDir().mkpath(gdir);
+		if (!g->npm.isEmpty()) {
+			const QString npm = Env::findFirstTool({ QStringLiteral("npm") });
+			if (npm.isEmpty()) {
+				finish(false, tr("Node.js (npm) was not found on PATH"));
+				return;
+			}
+			QString program = npm;
+			QStringList args = QStringList { QStringLiteral("install"), QStringLiteral("--prefix"), gdir, QStringLiteral("--no-audit"), QStringLiteral("--no-fund") } + g->npm;
+			if (npm.endsWith(QLatin1String(".cmd"), Qt::CaseInsensitive)) {
+				program = QStringLiteral("cmd.exe");
+				args.prepend(QDir::toNativeSeparators(npm));
+				args.prepend(QStringLiteral("/c"));
+			}
+			runStep(program, args, gdir, finish);
+			return;
+		}
+		if (!g->goPackage.isEmpty()) {
+			const QString go = Env::findTool(QStringLiteral("go"));
+			if (go.isEmpty()) {
+				finish(false, tr("Go was not found on PATH"));
+				return;
+			}
+			runStepWith(go, { QStringLiteral("install"), g->goPackage }, gdir, { { QStringLiteral("GOBIN"), gdir } }, finish);
+			return;
+		}
+		if (g->release == QLatin1String("rust-analyzer")) {
+			const QString asset = QStringLiteral("rust-analyzer-") + rustTarget() + (Env::isWindows() ? QStringLiteral(".zip") : QStringLiteral(".gz"));
+			const QString archive = gdir + QLatin1Char('/') + asset;
+			download(QUrl(QStringLiteral("https://github.com/rust-lang/rust-analyzer/releases/latest/download/") + asset), archive,
+				[this, archive, gdir, finish](bool ok, QString err) {
+					if (!ok) {
+						finish(false, err);
+						return;
+					}
+					if (Env::isWindows()) {
+						extract(archive, gdir, finish);
+						return;
+					}
+					runStep(QStringLiteral("gunzip"), { QStringLiteral("-f"), archive }, gdir, [gdir, finish](bool ok, QString err) {
+						const QString bin = gdir + QStringLiteral("/rust-analyzer-") + rustTarget();
+						if (ok && QFile::exists(bin)) {
+							QFile::remove(gdir + QStringLiteral("/rust-analyzer"));
+							QFile::rename(bin, gdir + QStringLiteral("/rust-analyzer"));
+							QFile::setPermissions(gdir + QStringLiteral("/rust-analyzer"), QFile::permissions(gdir + QStringLiteral("/rust-analyzer")) | QFileDevice::ExeOwner | QFileDevice::ExeUser);
+						}
+						finish(ok, err);
+					});
+				});
+			return;
+		}
+		if (g->release == QLatin1String("lua-language-server")) {
+			fetchJson(QUrl(QStringLiteral("https://api.github.com/repos/LuaLS/lua-language-server/releases/latest")), [this, gdir, finish](QJsonDocument doc) {
+				const bool arm = QSysInfo::currentCpuArchitecture().contains(QLatin1String("arm"));
+				const QString platform = Env::isWindows() ? QStringLiteral("win32-x64.zip")
+					: Env::isMac() ? (arm ? QStringLiteral("darwin-arm64.tar.gz") : QStringLiteral("darwin-x64.tar.gz"))
+								   : (arm ? QStringLiteral("linux-arm64.tar.gz") : QStringLiteral("linux-x64.tar.gz"));
+				QString url;
+				for (const QJsonValue &v : doc.object().value("assets").toArray()) {
+					if (v.toObject().value("name").toString().endsWith(platform)) {
+						url = v.toObject().value("browser_download_url").toString();
+						break;
+					}
+				}
+				if (url.isEmpty()) {
+					finish(false, tr("no release found for this platform"));
+					return;
+				}
+				const QString archive = gdir + QStringLiteral("/lua-language-server.") + (platform.endsWith(QLatin1String(".zip")) ? QStringLiteral("zip") : QStringLiteral("tar.gz"));
+				download(QUrl(url), archive, [this, archive, gdir, finish](bool ok, QString err) {
+					if (!ok) {
+						finish(false, err);
+						return;
+					}
+					extract(archive, gdir, finish);
+				});
+			});
+			return;
+		}
+		finish(false, tr("install %1 and make sure it is on PATH").arg(QString::fromLatin1(g->requirement)));
+		return;
+	}
 
 	if (serverId == QLatin1String("clangd")) {
 		fetchJson(QUrl(QStringLiteral("https://api.github.com/repos/clangd/clangd/releases/latest")), [this, dir, finish](QJsonDocument doc) {

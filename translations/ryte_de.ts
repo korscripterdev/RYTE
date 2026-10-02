@@ -199,6 +199,54 @@ Strg+. für Schnellkorrekturen</translation>
             <source>Compare Changes</source>
             <translation>Änderungen vergleichen</translation>
         </message>
+        <message>
+            <source>Could not read %1</source>
+            <translation>%1 konnte nicht gelesen werden</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Öffnen</translation>
+        </message>
+        <message>
+            <source>Open the definition (Enter)</source>
+            <translation>Definition öffnen (Enter)</translation>
+        </message>
+        <message>
+            <source>Close (Escape)</source>
+            <translation>Schließen (Escape)</translation>
+        </message>
+        <message>
+            <source>This language server cannot format a selection; use Format Document.</source>
+            <translation>Dieser Sprachserver kann keine Auswahl formatieren; verwende „Dokument formatieren“.</translation>
+        </message>
+        <message>
+            <source>Selection formatted</source>
+            <translation>Auswahl formatiert</translation>
+        </message>
+        <message>
+            <source>Imports organized</source>
+            <translation>Importe organisiert</translation>
+        </message>
+        <message>
+            <source>The language server has nothing to organize.</source>
+            <translation>Der Sprachserver hat keine Importe zu organisieren.</translation>
+        </message>
+        <message>
+            <source>Inline suggestion %1/%2</source>
+            <translation>Inline-Vorschlag %1/%2</translation>
+        </message>
+        <message>
+            <source>No bookmarks in this file. Ctrl+Alt+K adds one.</source>
+            <translation>Keine Lesezeichen in dieser Datei. Ctrl+Alt+K fügt eines hinzu.</translation>
+        </message>
+        <message>
+            <source>No number at the cursor.</source>
+            <translation>Keine Zahl am Cursor.</translation>
+        </message>
+        <message>
+            <source>Nothing has been edited in this file yet.</source>
+            <translation>In dieser Datei wurde noch nichts bearbeitet.</translation>
+        </message>
     </context>
     <context>
         <name>CodeEditorTab</name>
@@ -616,6 +664,22 @@ Strg+. für Schnellkorrekturen</translation>
             <translation>Neuer Ordner…</translation>
         </message>
         <message>
+            <source>Find in Folder…</source>
+            <translation>In Ordner suchen…</translation>
+        </message>
+        <message>
+            <source>Add Folder to Workspace…</source>
+            <translation>Ordner zum Arbeitsbereich hinzufügen…</translation>
+        </message>
+        <message>
+            <source>Remove Folder from Workspace</source>
+            <translation>Ordner aus dem Arbeitsbereich entfernen</translation>
+        </message>
+        <message>
+            <source>Untitled (Workspace)</source>
+            <translation>Unbenannt (Arbeitsbereich)</translation>
+        </message>
+        <message>
             <source>Rename</source>
             <translation>Umbenennen</translation>
         </message>
@@ -772,6 +836,63 @@ Strg+. für Schnellkorrekturen</translation>
             <translation>
                 <numerusform>%n Dateityp ausgewählt</numerusform>
                 <numerusform>%n Dateitypen ausgewählt</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>FileDecorations</name>
+        <message>
+            <source>Modified</source>
+            <translation>Geändert</translation>
+        </message>
+        <message>
+            <source>Index Added</source>
+            <translation>Index hinzugefügt</translation>
+        </message>
+        <message>
+            <source>Deleted</source>
+            <translation>Gelöscht</translation>
+        </message>
+        <message>
+            <source>Renamed</source>
+            <translation>Umbenannt</translation>
+        </message>
+        <message>
+            <source>Copied</source>
+            <translation>Kopiert</translation>
+        </message>
+        <message>
+            <source>Untracked</source>
+            <translation>Nicht verfolgt</translation>
+        </message>
+        <message>
+            <source>Conflict</source>
+            <translation>Konflikt</translation>
+        </message>
+        <message>
+            <source>Contains changes</source>
+            <translation>Enthält Änderungen</translation>
+        </message>
+        <message>
+            <source>Contains problems</source>
+            <translation>Enthält Probleme</translation>
+        </message>
+        <message>
+            <source>%1 errors, %2 warnings</source>
+            <translation>%1 Fehler, %2 Warnungen</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n error(s)</source>
+            <translation>
+                <numerusform>%n Fehler</numerusform>
+                <numerusform>%n Fehler</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n warning(s)</source>
+            <translation>
+                <numerusform>%n Warnung</numerusform>
+                <numerusform>%n Warnungen</numerusform>
             </translation>
         </message>
     </context>
@@ -1335,6 +1456,57 @@ Dezimal: %3</translation>
         </message>
     </context>
     <context>
+        <name>HierarchyPanel</name>
+        <message>
+            <source>Run Show Call Hierarchy (Shift+Alt+H) or Show Type Hierarchy on a symbol.</source>
+            <translation>Führen Sie „Aufrufhierarchie anzeigen“ (Umschalt+Alt+H) oder „Typhierarchie anzeigen“ auf einem Symbol aus.</translation>
+        </message>
+        <message>
+            <source>Callers of %1</source>
+            <translation>Aufrufer von %1</translation>
+        </message>
+        <message>
+            <source>Show Outgoing Calls</source>
+            <translation>Ausgehende Aufrufe anzeigen</translation>
+        </message>
+        <message>
+            <source>Calls from %1</source>
+            <translation>Aufrufe aus %1</translation>
+        </message>
+        <message>
+            <source>Show Incoming Calls</source>
+            <translation>Eingehende Aufrufe anzeigen</translation>
+        </message>
+        <message>
+            <source>Supertypes of %1</source>
+            <translation>Obertypen von %1</translation>
+        </message>
+        <message>
+            <source>Show Subtypes</source>
+            <translation>Untertypen anzeigen</translation>
+        </message>
+        <message>
+            <source>Subtypes of %1</source>
+            <translation>Untertypen von %1</translation>
+        </message>
+        <message>
+            <source>Show Supertypes</source>
+            <translation>Obertypen anzeigen</translation>
+        </message>
+        <message>
+            <source>line %1</source>
+            <translation>Zeile %1</translation>
+        </message>
+        <message>
+            <source>Loading…</source>
+            <translation>Wird geladen…</translation>
+        </message>
+        <message>
+            <source>No results</source>
+            <translation>Keine Ergebnisse</translation>
+        </message>
+    </context>
+    <context>
         <name>HtmlPreview</name>
         <message>
             <source>Live: reload when the HTML, CSS, JavaScript or images change</source>
@@ -1422,6 +1594,17 @@ Dezimal: %3</translation>
         <message>
             <source>Next Frame</source>
             <translation>Nächstes Bild</translation>
+        </message>
+    </context>
+    <context>
+        <name>InlineCompletion::AiProvider</name>
+        <message>
+            <source>Add an Anthropic API key in Settings › AI to use Claude for inline suggestions.</source>
+            <translation>Füge unter Einstellungen › KI einen Anthropic-API-Schlüssel hinzu, um Claude für Inline-Vorschläge zu nutzen.</translation>
+        </message>
+        <message>
+            <source>Asking %1…</source>
+            <translation>%1 wird gefragt…</translation>
         </message>
     </context>
     <context>
@@ -1595,6 +1778,22 @@ Dezimal: %3</translation>
             <source>idle</source>
             <translation>inaktiv</translation>
         </message>
+        <message>
+            <source>Node.js (npm) was not found on PATH</source>
+            <translation>Node.js (npm) wurde im PATH nicht gefunden</translation>
+        </message>
+        <message>
+            <source>Go was not found on PATH</source>
+            <translation>Go wurde im PATH nicht gefunden</translation>
+        </message>
+        <message>
+            <source>no release found for this platform</source>
+            <translation>keine Version für diese Plattform gefunden</translation>
+        </message>
+        <message>
+            <source>install %1 and make sure it is on PATH</source>
+            <translation>installiere %1 und stelle sicher, dass es im PATH ist</translation>
+        </message>
     </context>
     <context>
         <name>Languages</name>
@@ -1669,6 +1868,10 @@ Dezimal: %3</translation>
             <translation>Verweise</translation>
         </message>
         <message>
+            <source>Hierarchy</source>
+            <translation>Hierarchie</translation>
+        </message>
+        <message>
             <source>Hide panel (Ctrl+J)</source>
             <translation>Panel ausblenden (Ctrl+J)</translation>
         </message>
@@ -1699,6 +1902,14 @@ Dezimal: %3</translation>
         <message>
             <source>Toggle Secondary Side Bar (Ctrl+Alt+B)</source>
             <translation>Sekundäre Seitenleiste umschalten (Ctrl+Alt+B)</translation>
+        </message>
+        <message>
+            <source>Untitled (Workspace)</source>
+            <translation>Unbenannt (Arbeitsbereich)</translation>
+        </message>
+        <message>
+            <source>%1 (Workspace)</source>
+            <translation>%1 (Arbeitsbereich)</translation>
         </message>
         <message>
             <source>Visibility</source>
@@ -1781,6 +1992,30 @@ Dezimal: %3</translation>
             <translation>Ctrl+K, Ctrl+O</translation>
         </message>
         <message>
+            <source>Open Workspace from File…</source>
+            <translation>Arbeitsbereich aus Datei öffnen…</translation>
+        </message>
+        <message>
+            <source>Open Workspace from File</source>
+            <translation>Arbeitsbereich aus Datei öffnen</translation>
+        </message>
+        <message>
+            <source>Workspaces (*.code-workspace)</source>
+            <translation>Arbeitsbereiche (*.code-workspace)</translation>
+        </message>
+        <message>
+            <source>Add Folder to Workspace…</source>
+            <translation>Ordner zum Arbeitsbereich hinzufügen…</translation>
+        </message>
+        <message>
+            <source>Remove Folder from Workspace…</source>
+            <translation>Ordner aus dem Arbeitsbereich entfernen…</translation>
+        </message>
+        <message>
+            <source>Save Workspace As…</source>
+            <translation>Arbeitsbereich speichern unter…</translation>
+        </message>
+        <message>
             <source>Open Recent</source>
             <translation>Zuletzt geöffnet</translation>
         </message>
@@ -1831,6 +2066,10 @@ Dezimal: %3</translation>
         <message>
             <source>Ctrl+,</source>
             <translation>Ctrl+,</translation>
+        </message>
+        <message>
+            <source>Configure User Snippets</source>
+            <translation>Benutzer-Snippets konfigurieren</translation>
         </message>
         <message>
             <source>Ctrl+K, Ctrl+T</source>
@@ -2003,6 +2242,18 @@ Dezimal: %3</translation>
         <message>
             <source>Ctrl+P</source>
             <translation>Ctrl+P</translation>
+        </message>
+        <message>
+            <source>New Search Editor</source>
+            <translation>Neuer Such-Editor</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+J</source>
+            <translation>Ctrl+Shift+J</translation>
+        </message>
+        <message>
+            <source>Open Search in Editor</source>
+            <translation>Suche im Editor öffnen</translation>
         </message>
         <message>
             <source>Explorer</source>
@@ -2183,6 +2434,42 @@ Dezimal: %3</translation>
         <message>
             <source>Find All References</source>
             <translation>Alle Verweise suchen</translation>
+        </message>
+        <message>
+            <source>Go to Symbol in Workspace…</source>
+            <translation>Zu Symbol im Arbeitsbereich wechseln…</translation>
+        </message>
+        <message>
+            <source>Ctrl+T</source>
+            <translation>Ctrl+T</translation>
+        </message>
+        <message>
+            <source>Show Call Hierarchy</source>
+            <translation>Aufrufhierarchie anzeigen</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+H</source>
+            <translation>Shift+Alt+H</translation>
+        </message>
+        <message>
+            <source>Show Incoming Calls</source>
+            <translation>Eingehende Aufrufe anzeigen</translation>
+        </message>
+        <message>
+            <source>Show Outgoing Calls</source>
+            <translation>Ausgehende Aufrufe anzeigen</translation>
+        </message>
+        <message>
+            <source>Show Type Hierarchy</source>
+            <translation>Typhierarchie anzeigen</translation>
+        </message>
+        <message>
+            <source>Show Supertypes</source>
+            <translation>Obertypen anzeigen</translation>
+        </message>
+        <message>
+            <source>Show Subtypes</source>
+            <translation>Untertypen anzeigen</translation>
         </message>
         <message>
             <source>Rename Symbol</source>
@@ -2712,21 +2999,6 @@ Dezimal: %3</translation>
             <translation>Python-Interpreter werden gesucht…</translation>
         </message>
         <message>
-            <source>Enter interpreter path…</source>
-            <translation>Interpreterpfad eingeben…</translation>
-        </message>
-        <message>
-            <source>Create Virtual Environment (.venv)…</source>
-            <translation>Virtuelle Umgebung erstellen (.venv)…</translation>
-        </message>
-        <message numerus="yes">
-            <source>Select Python interpreter (%n found)</source>
-            <translation>
-                <numerusform>Python-Interpreter auswählen (%n gefunden)</numerusform>
-                <numerusform>Python-Interpreter auswählen (%n gefunden)</numerusform>
-            </translation>
-        </message>
-        <message>
             <source>Open a folder first</source>
             <translation>Öffne zuerst einen Ordner</translation>
         </message>
@@ -3206,6 +3478,26 @@ Dezimal: %3</translation>
             <translation>Codierung auswählen</translation>
         </message>
         <message>
+            <source>Could not open the workspace: %1</source>
+            <translation>Arbeitsbereich konnte nicht geöffnet werden: %1</translation>
+        </message>
+        <message>
+            <source>Add Folder to Workspace</source>
+            <translation>Ordner zum Arbeitsbereich hinzufügen</translation>
+        </message>
+        <message>
+            <source>Select a folder to remove from the workspace</source>
+            <translation>Ordner zum Entfernen aus dem Arbeitsbereich auswählen</translation>
+        </message>
+        <message>
+            <source>Save Workspace As</source>
+            <translation>Arbeitsbereich speichern unter</translation>
+        </message>
+        <message>
+            <source>Could not save the workspace: %1</source>
+            <translation>Arbeitsbereich konnte nicht gespeichert werden: %1</translation>
+        </message>
+        <message>
             <source>%1: Current ↔ Incoming</source>
             <translation>%1: Aktuell ↔ Eingehend</translation>
         </message>
@@ -3216,6 +3508,10 @@ Dezimal: %3</translation>
         <message>
             <source>Incoming Change</source>
             <translation>Eingehende Änderung</translation>
+        </message>
+        <message>
+            <source>Search results (*.code-search)</source>
+            <translation>Suchergebnisse (*.code-search)</translation>
         </message>
         <message>
             <source>%1 (Working Tree)</source>
@@ -3258,6 +3554,66 @@ Dezimal: %3</translation>
             <translation>Vergleichen mit</translation>
         </message>
         <message>
+            <source>The language server has no type hierarchy for this file</source>
+            <translation>Der Sprachserver bietet für diese Datei keine Typhierarchie</translation>
+        </message>
+        <message>
+            <source>The language server has no call hierarchy for this file</source>
+            <translation>Der Sprachserver bietet für diese Datei keine Aufrufhierarchie</translation>
+        </message>
+        <message>
+            <source>No symbol at the cursor</source>
+            <translation>Kein Symbol am Cursor</translation>
+        </message>
+        <message>
+            <source>Open a file with a language server to search its symbols</source>
+            <translation>Öffnen Sie eine Datei mit Sprachserver, um ihre Symbole zu suchen</translation>
+        </message>
+        <message>
+            <source>Search symbols in the workspace</source>
+            <translation>Symbole im Arbeitsbereich suchen</translation>
+        </message>
+        <message>
+            <source>Place your %1 snippets here. Each snippet has a name, a "prefix" that triggers it with Tab or in the suggestion list, a "body" and a "description". Use $1, $2 for tab stops, $0 for the final caret position, ${1:label} for placeholders (the same number is edited together) and ${1|one,two|} for choices.</source>
+            <translation>Legen Sie hier Ihre %1-Snippets ab. Jedes Snippet hat einen Namen, ein "prefix", das es mit Tab oder in der Vorschlagsliste auslöst, einen "body" und eine "description". $1, $2 sind Tabstopps, $0 ist die letzte Cursorposition, ${1:label} sind Platzhalter (gleiche Nummern werden zusammen bearbeitet) und ${1|eins,zwei|} sind Auswahlen.</translation>
+        </message>
+        <message>
+            <source>New Global Snippets file…</source>
+            <translation>Neue globale Snippet-Datei…</translation>
+        </message>
+        <message>
+            <source>for every language</source>
+            <translation>für alle Sprachen</translation>
+        </message>
+        <message>
+            <source>New Global Snippets file</source>
+            <translation>Neue globale Snippet-Datei</translation>
+        </message>
+        <message>
+            <source>File name</source>
+            <translation>Dateiname</translation>
+        </message>
+        <message>
+            <source>global</source>
+            <translation>global</translation>
+        </message>
+        <message>
+            <source>New Snippets file for '%1'…</source>
+            <translation>Neue Snippet-Datei für '%1'…</translation>
+        </message>
+        <message>
+            <source>New Snippets file</source>
+            <translation>Neue Snippet-Datei</translation>
+        </message>
+        <message>
+            <source>existing snippets</source>
+            <translation>vorhandene Snippets</translation>
+        </message>
+        <message>
+            <source>Select snippets file or create snippets</source>
+            <translation>Snippet-Datei auswählen oder Snippets erstellen</translation>
+        </message>
+        <message>
             <source>tasks.json has an error: %1</source>
             <translation>tasks.json enthält einen Fehler: %1</translation>
         </message>
@@ -3266,12 +3622,35 @@ Dezimal: %3</translation>
             <translation>Aufgabe: %1</translation>
         </message>
         <message>
+            <source>Problem matcher: %1</source>
+            <translation>Problem-Matcher: %1</translation>
+        </message>
+        <message>
             <source>Open a folder to run its tasks</source>
             <translation>Öffne einen Ordner, um seine Aufgaben auszuführen</translation>
         </message>
         <message>
             <source>Select the task to run</source>
             <translation>Auszuführende Aufgabe auswählen</translation>
+        </message>
+        <message>
+            <source>%1: %2 errors, %3 warnings</source>
+            <translation>%1: %2 Fehler, %3 Warnungen</translation>
+        </message>
+        <message>
+            <source>Enter interpreter path…</source>
+            <translation>Interpreterpfad eingeben…</translation>
+        </message>
+        <message>
+            <source>Create Virtual Environment (.venv)…</source>
+            <translation>Virtuelle Umgebung erstellen (.venv)…</translation>
+        </message>
+        <message numerus="yes">
+            <source>Select Python interpreter (%n found)</source>
+            <translation>
+                <numerusform>Python-Interpreter auswählen (%n gefunden)</numerusform>
+                <numerusform>Python-Interpreter auswählen (%n gefunden)</numerusform>
+            </translation>
         </message>
         <message>
             <source>More…</source>
@@ -3332,6 +3711,1304 @@ Dezimal: %3</translation>
         <message>
             <source>Save with Encoding</source>
             <translation>Mit Codierung speichern</translation>
+        </message>
+        <message>
+            <source>Text Case</source>
+            <translation>Groß-/Kleinschreibung</translation>
+        </message>
+        <message>
+            <source>Encode / Decode</source>
+            <translation>Kodieren / Dekodieren</translation>
+        </message>
+        <message>
+            <source>Hash</source>
+            <translation>Hash</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Einfügen</translation>
+        </message>
+        <message>
+            <source>Whitespace &amp; Unicode</source>
+            <translation>Leerzeichen und Unicode</translation>
+        </message>
+        <message>
+            <source>JSON / CSV / XML</source>
+            <translation>JSON / CSV / XML</translation>
+        </message>
+        <message>
+            <source>Numbers &amp; Units</source>
+            <translation>Zahlen und Einheiten</translation>
+        </message>
+        <message>
+            <source>Markdown</source>
+            <translation>Markdown</translation>
+        </message>
+        <message>
+            <source>Transform to Constant Case</source>
+            <translation>In CONSTANT_CASE umwandeln</translation>
+        </message>
+        <message>
+            <source>Transform to Dot Case</source>
+            <translation>In dot.case umwandeln</translation>
+        </message>
+        <message>
+            <source>Transform to Path Case</source>
+            <translation>In path/case umwandeln</translation>
+        </message>
+        <message>
+            <source>Transform to Train Case</source>
+            <translation>In Train-Case umwandeln</translation>
+        </message>
+        <message>
+            <source>Transform to Flat Case</source>
+            <translation>In flatcase umwandeln</translation>
+        </message>
+        <message>
+            <source>Transform to Sentence Case</source>
+            <translation>In Satzschreibweise umwandeln</translation>
+        </message>
+        <message>
+            <source>Swap Case</source>
+            <translation>Groß-/Kleinschreibung tauschen</translation>
+        </message>
+        <message>
+            <source>Capitalize First Letter</source>
+            <translation>Ersten Buchstaben groß</translation>
+        </message>
+        <message>
+            <source>Lowercase First Letter</source>
+            <translation>Ersten Buchstaben klein</translation>
+        </message>
+        <message>
+            <source>Base64 Encode</source>
+            <translation>Base64 kodieren</translation>
+        </message>
+        <message>
+            <source>Base64 Decode</source>
+            <translation>Base64 dekodieren</translation>
+        </message>
+        <message>
+            <source>URL Encode</source>
+            <translation>URL kodieren</translation>
+        </message>
+        <message>
+            <source>URL Decode</source>
+            <translation>URL dekodieren</translation>
+        </message>
+        <message>
+            <source>HTML Escape</source>
+            <translation>HTML maskieren</translation>
+        </message>
+        <message>
+            <source>HTML Unescape</source>
+            <translation>HTML-Maskierung aufheben</translation>
+        </message>
+        <message>
+            <source>Escape as JSON String</source>
+            <translation>Als JSON-Zeichenfolge maskieren</translation>
+        </message>
+        <message>
+            <source>Unescape JSON String</source>
+            <translation>JSON-Zeichenfolge demaskieren</translation>
+        </message>
+        <message>
+            <source>Escape Unicode (\uXXXX)</source>
+            <translation>Unicode maskieren (\uXXXX)</translation>
+        </message>
+        <message>
+            <source>Unescape Unicode (\uXXXX)</source>
+            <translation>Unicode demaskieren (\uXXXX)</translation>
+        </message>
+        <message>
+            <source>Hex Encode</source>
+            <translation>Hexadezimal kodieren</translation>
+        </message>
+        <message>
+            <source>Hex Decode</source>
+            <translation>Hexadezimal dekodieren</translation>
+        </message>
+        <message>
+            <source>ROT13</source>
+            <translation>ROT13</translation>
+        </message>
+        <message>
+            <source>Escape Regular Expression</source>
+            <translation>Regulären Ausdruck maskieren</translation>
+        </message>
+        <message>
+            <source>Decode JWT</source>
+            <translation>JWT dekodieren</translation>
+        </message>
+        <message>
+            <source>MD5 Hash</source>
+            <translation>MD5-Hash</translation>
+        </message>
+        <message>
+            <source>SHA-1 Hash</source>
+            <translation>SHA-1-Hash</translation>
+        </message>
+        <message>
+            <source>SHA-256 Hash</source>
+            <translation>SHA-256-Hash</translation>
+        </message>
+        <message>
+            <source>SHA-512 Hash</source>
+            <translation>SHA-512-Hash</translation>
+        </message>
+        <message>
+            <source>SHA3-256 Hash</source>
+            <translation>SHA3-256-Hash</translation>
+        </message>
+        <message>
+            <source>CRC32 Checksum</source>
+            <translation>CRC32-Prüfsumme</translation>
+        </message>
+        <message>
+            <source>Insert UUID</source>
+            <translation>UUID einfügen</translation>
+        </message>
+        <message>
+            <source>Insert Date and Time (ISO 8601)</source>
+            <translation>Datum und Uhrzeit einfügen (ISO 8601)</translation>
+        </message>
+        <message>
+            <source>Insert Date</source>
+            <translation>Datum einfügen</translation>
+        </message>
+        <message>
+            <source>Insert Time</source>
+            <translation>Uhrzeit einfügen</translation>
+        </message>
+        <message>
+            <source>Insert Unix Timestamp</source>
+            <translation>Unix-Zeitstempel einfügen</translation>
+        </message>
+        <message>
+            <source>Insert Unix Timestamp (Milliseconds)</source>
+            <translation>Unix-Zeitstempel einfügen (Millisekunden)</translation>
+        </message>
+        <message>
+            <source>Insert Random Number</source>
+            <translation>Zufallszahl einfügen</translation>
+        </message>
+        <message>
+            <source>Insert Random String</source>
+            <translation>Zufällige Zeichenfolge einfügen</translation>
+        </message>
+        <message>
+            <source>Insert Strong Password</source>
+            <translation>Sicheres Passwort einfügen</translation>
+        </message>
+        <message>
+            <source>Insert Lorem Ipsum Sentence</source>
+            <translation>Lorem-Ipsum-Satz einfügen</translation>
+        </message>
+        <message>
+            <source>Insert Lorem Ipsum Paragraph</source>
+            <translation>Lorem-Ipsum-Absatz einfügen</translation>
+        </message>
+        <message>
+            <source>Insert Sequence Numbers</source>
+            <translation>Laufende Nummern einfügen</translation>
+        </message>
+        <message>
+            <source>Insert File Name</source>
+            <translation>Dateinamen einfügen</translation>
+        </message>
+        <message>
+            <source>Insert File Path</source>
+            <translation>Dateipfad einfügen</translation>
+        </message>
+        <message>
+            <source>Unix Timestamp to Date</source>
+            <translation>Unix-Zeitstempel in Datum</translation>
+        </message>
+        <message>
+            <source>Date to Unix Timestamp</source>
+            <translation>Datum in Unix-Zeitstempel</translation>
+        </message>
+        <message>
+            <source>Sort Lines (Ignore Case)</source>
+            <translation>Zeilen sortieren (Groß-/Kleinschreibung ignorieren)</translation>
+        </message>
+        <message>
+            <source>Sort Lines Naturally (Numbers in Order)</source>
+            <translation>Zeilen natürlich sortieren (Zahlen in Reihenfolge)</translation>
+        </message>
+        <message>
+            <source>Sort Lines by Length</source>
+            <translation>Zeilen nach Länge sortieren</translation>
+        </message>
+        <message>
+            <source>Shuffle Lines</source>
+            <translation>Zeilen mischen</translation>
+        </message>
+        <message>
+            <source>Remove Empty Lines</source>
+            <translation>Leere Zeilen entfernen</translation>
+        </message>
+        <message>
+            <source>Collapse Blank Lines</source>
+            <translation>Aufeinanderfolgende Leerzeilen zusammenfassen</translation>
+        </message>
+        <message>
+            <source>Number Lines</source>
+            <translation>Zeilen nummerieren</translation>
+        </message>
+        <message>
+            <source>Add Prefix to Lines…</source>
+            <translation>Präfix zu Zeilen hinzufügen…</translation>
+        </message>
+        <message>
+            <source>Add Suffix to Lines…</source>
+            <translation>Suffix zu Zeilen hinzufügen…</translation>
+        </message>
+        <message>
+            <source>Wrap Lines in Quotes</source>
+            <translation>Zeilen in Anführungszeichen setzen</translation>
+        </message>
+        <message>
+            <source>Join Lines With…</source>
+            <translation>Zeilen verbinden mit…</translation>
+        </message>
+        <message>
+            <source>Split Line At…</source>
+            <translation>Zeile teilen bei…</translation>
+        </message>
+        <message>
+            <source>Delete Lines Containing…</source>
+            <translation>Zeilen löschen, die … enthalten</translation>
+        </message>
+        <message>
+            <source>Keep Lines Containing…</source>
+            <translation>Nur Zeilen behalten, die … enthalten</translation>
+        </message>
+        <message>
+            <source>Delete Debug Statements</source>
+            <translation>Debug-Anweisungen löschen</translation>
+        </message>
+        <message>
+            <source>Count Duplicate Lines</source>
+            <translation>Doppelte Zeilen zählen</translation>
+        </message>
+        <message>
+            <source>Align by Equals Sign</source>
+            <translation>Am Gleichheitszeichen ausrichten</translation>
+        </message>
+        <message>
+            <source>Align by…</source>
+            <translation>Ausrichten an…</translation>
+        </message>
+        <message>
+            <source>Reverse Characters</source>
+            <translation>Zeichen umkehren</translation>
+        </message>
+        <message>
+            <source>Reverse Words</source>
+            <translation>Wörter umkehren</translation>
+        </message>
+        <message>
+            <source>Sort Words</source>
+            <translation>Wörter sortieren</translation>
+        </message>
+        <message>
+            <source>Wrap Paragraphs at Ruler</source>
+            <translation>Absätze am Lineal umbrechen</translation>
+        </message>
+        <message>
+            <source>Unwrap Paragraphs</source>
+            <translation>Absatzumbruch aufheben</translation>
+        </message>
+        <message>
+            <source>Trim Leading Whitespace</source>
+            <translation>Führende Leerzeichen entfernen</translation>
+        </message>
+        <message>
+            <source>Trim Whitespace on Both Sides</source>
+            <translation>Leerzeichen an beiden Seiten entfernen</translation>
+        </message>
+        <message>
+            <source>Collapse Spaces</source>
+            <translation>Leerzeichen zusammenfassen</translation>
+        </message>
+        <message>
+            <source>Normalize Unicode (NFC)</source>
+            <translation>Unicode normalisieren (NFC)</translation>
+        </message>
+        <message>
+            <source>Remove Accents</source>
+            <translation>Akzente entfernen</translation>
+        </message>
+        <message>
+            <source>Full-Width to Half-Width</source>
+            <translation>Vollbreite in Halbbreite</translation>
+        </message>
+        <message>
+            <source>Half-Width to Full-Width</source>
+            <translation>Halbbreite in Vollbreite</translation>
+        </message>
+        <message>
+            <source>Straighten Quotes</source>
+            <translation>Anführungszeichen begradigen</translation>
+        </message>
+        <message>
+            <source>Remove Invisible Characters</source>
+            <translation>Unsichtbare Zeichen entfernen</translation>
+        </message>
+        <message>
+            <source>Show Character Codes</source>
+            <translation>Zeichencodes anzeigen</translation>
+        </message>
+        <message>
+            <source>Selection Statistics</source>
+            <translation>Auswahlstatistik</translation>
+        </message>
+        <message>
+            <source>Format JSON</source>
+            <translation>JSON formatieren</translation>
+        </message>
+        <message>
+            <source>Minify JSON</source>
+            <translation>JSON minimieren</translation>
+        </message>
+        <message>
+            <source>Sort JSON Keys</source>
+            <translation>JSON-Schlüssel sortieren</translation>
+        </message>
+        <message>
+            <source>JSON to YAML</source>
+            <translation>JSON in YAML</translation>
+        </message>
+        <message>
+            <source>CSV to Markdown Table</source>
+            <translation>CSV in Markdown-Tabelle</translation>
+        </message>
+        <message>
+            <source>CSV to JSON</source>
+            <translation>CSV in JSON</translation>
+        </message>
+        <message>
+            <source>JSON to CSV</source>
+            <translation>JSON in CSV</translation>
+        </message>
+        <message>
+            <source>TSV to CSV</source>
+            <translation>TSV in CSV</translation>
+        </message>
+        <message>
+            <source>CSV to TSV</source>
+            <translation>CSV in TSV</translation>
+        </message>
+        <message>
+            <source>Format XML</source>
+            <translation>XML formatieren</translation>
+        </message>
+        <message>
+            <source>Minify XML</source>
+            <translation>XML minimieren</translation>
+        </message>
+        <message>
+            <source>Format CSS</source>
+            <translation>CSS formatieren</translation>
+        </message>
+        <message>
+            <source>Minify CSS</source>
+            <translation>CSS minimieren</translation>
+        </message>
+        <message>
+            <source>Uppercase SQL Keywords</source>
+            <translation>SQL-Schlüsselwörter großschreiben</translation>
+        </message>
+        <message>
+            <source>Query String to JSON</source>
+            <translation>Abfragezeichenfolge in JSON</translation>
+        </message>
+        <message>
+            <source>Evaluate Math Expression</source>
+            <translation>Mathematischen Ausdruck berechnen</translation>
+        </message>
+        <message>
+            <source>Sum and Average of Numbers</source>
+            <translation>Summe und Durchschnitt der Zahlen</translation>
+        </message>
+        <message>
+            <source>Decimal to Hexadecimal</source>
+            <translation>Dezimal in Hexadezimal</translation>
+        </message>
+        <message>
+            <source>Hexadecimal to Decimal</source>
+            <translation>Hexadezimal in Dezimal</translation>
+        </message>
+        <message>
+            <source>Decimal to Binary</source>
+            <translation>Dezimal in Binär</translation>
+        </message>
+        <message>
+            <source>Binary to Decimal</source>
+            <translation>Binär in Dezimal</translation>
+        </message>
+        <message>
+            <source>Decimal to Octal</source>
+            <translation>Dezimal in Oktal</translation>
+        </message>
+        <message>
+            <source>Octal to Decimal</source>
+            <translation>Oktal in Dezimal</translation>
+        </message>
+        <message>
+            <source>Pixels to rem</source>
+            <translation>Pixel in rem</translation>
+        </message>
+        <message>
+            <source>rem to Pixels</source>
+            <translation>rem in Pixel</translation>
+        </message>
+        <message>
+            <source>Hex Color to RGB</source>
+            <translation>Hex-Farbe in RGB</translation>
+        </message>
+        <message>
+            <source>RGB to Hex Color</source>
+            <translation>RGB in Hex-Farbe</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Bold</source>
+            <translation>Markdown: Fett umschalten</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Italic</source>
+            <translation>Markdown: Kursiv umschalten</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Strikethrough</source>
+            <translation>Markdown: Durchgestrichen umschalten</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Inline Code</source>
+            <translation>Markdown: Inline-Code umschalten</translation>
+        </message>
+        <message>
+            <source>Markdown: Insert Link</source>
+            <translation>Markdown: Link einfügen</translation>
+        </message>
+        <message>
+            <source>Markdown: Insert Image</source>
+            <translation>Markdown: Bild einfügen</translation>
+        </message>
+        <message>
+            <source>Markdown: Increase Heading Level</source>
+            <translation>Markdown: Überschriftsebene erhöhen</translation>
+        </message>
+        <message>
+            <source>Markdown: Decrease Heading Level</source>
+            <translation>Markdown: Überschriftsebene verringern</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Bullet List</source>
+            <translation>Markdown: Aufzählung umschalten</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Numbered List</source>
+            <translation>Markdown: Nummerierte Liste umschalten</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Task List</source>
+            <translation>Markdown: Aufgabenliste umschalten</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Task Done</source>
+            <translation>Markdown: Aufgabe erledigt umschalten</translation>
+        </message>
+        <message>
+            <source>Markdown: Insert Table…</source>
+            <translation>Markdown: Tabelle einfügen…</translation>
+        </message>
+        <message>
+            <source>Markdown: Format Table</source>
+            <translation>Markdown: Tabelle formatieren</translation>
+        </message>
+        <message>
+            <source>Markdown: Insert Table of Contents</source>
+            <translation>Markdown: Inhaltsverzeichnis einfügen</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Quote</source>
+            <translation>Markdown: Zitat umschalten</translation>
+        </message>
+        <message>
+            <source>Markdown: Wrap in Code Block</source>
+            <translation>Markdown: In Codeblock einschließen</translation>
+        </message>
+        <message>
+            <source>Insert Comment Banner</source>
+            <translation>Kommentarbanner einfügen</translation>
+        </message>
+        <message>
+            <source>Open Workspace Settings (JSON)</source>
+            <translation>Arbeitsbereichseinstellungen öffnen (JSON)</translation>
+        </message>
+        <message>
+            <source>Open a folder first: workspace settings live in its .vscode folder.</source>
+            <translation>Öffne zuerst einen Ordner: Arbeitsbereichseinstellungen liegen in seinem .vscode-Ordner.</translation>
+        </message>
+        <message>
+            <source>Format Selection</source>
+            <translation>Auswahl formatieren</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+F</source>
+            <translation>Ctrl+K, Ctrl+F</translation>
+        </message>
+        <message>
+            <source>Organize Imports</source>
+            <translation>Importe organisieren</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+O</source>
+            <translation>Shift+Alt+O</translation>
+        </message>
+        <message>
+            <source>Peek Definition</source>
+            <translation>Definition einsehen</translation>
+        </message>
+        <message numerus="yes">
+            <source>  ·  %n word(s)</source>
+            <translation>
+                <numerusform>  ·  %n Wort</numerusform>
+                <numerusform>  ·  %n Wörter</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>recently used</source>
+            <translation>zuletzt verwendet</translation>
+        </message>
+        <message>
+            <source>RYTE</source>
+            <translation>RYTE</translation>
+        </message>
+        <message>
+            <source>Open a folder that is a Git repository first.</source>
+            <translation>Öffne zuerst einen Ordner, der ein Git-Repository ist.</translation>
+        </message>
+        <message>
+            <source>T&amp;ools</source>
+            <translation>&amp;Werkzeuge</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>Bearbeitung</translation>
+        </message>
+        <message>
+            <source>Increment Number</source>
+            <translation>Zahl erhöhen</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+=</source>
+            <translation>Ctrl+Alt+=</translation>
+        </message>
+        <message>
+            <source>Decrement Number</source>
+            <translation>Zahl verringern</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+-</source>
+            <translation>Ctrl+Alt+-</translation>
+        </message>
+        <message>
+            <source>Increment Number by 10</source>
+            <translation>Zahl um 10 erhöhen</translation>
+        </message>
+        <message>
+            <source>Decrement Number by 10</source>
+            <translation>Zahl um 10 verringern</translation>
+        </message>
+        <message>
+            <source>Increment Number by 0.1</source>
+            <translation>Zahl um 0,1 erhöhen</translation>
+        </message>
+        <message>
+            <source>Decrement Number by 0.1</source>
+            <translation>Zahl um 0,1 verringern</translation>
+        </message>
+        <message>
+            <source>Add Cursors to Line Ends</source>
+            <translation>Cursor an Zeilenenden hinzufügen</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+I</source>
+            <translation>Shift+Alt+I</translation>
+        </message>
+        <message>
+            <source>Cursor Undo</source>
+            <translation>Cursor rückgängig</translation>
+        </message>
+        <message>
+            <source>Ctrl+U</source>
+            <translation>Ctrl+U</translation>
+        </message>
+        <message>
+            <source>Select Word</source>
+            <translation>Wort auswählen</translation>
+        </message>
+        <message>
+            <source>Select Paragraph</source>
+            <translation>Absatz auswählen</translation>
+        </message>
+        <message>
+            <source>Delete All Left</source>
+            <translation>Alles links löschen</translation>
+        </message>
+        <message>
+            <source>Delete All Right</source>
+            <translation>Alles rechts löschen</translation>
+        </message>
+        <message>
+            <source>Transpose Characters</source>
+            <translation>Zeichen vertauschen</translation>
+        </message>
+        <message>
+            <source>Insert Documentation Comment</source>
+            <translation>Dokumentationskommentar einfügen</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+D</source>
+            <translation>Ctrl+Alt+D</translation>
+        </message>
+        <message>
+            <source>Pick Color…</source>
+            <translation>Farbe wählen…</translation>
+        </message>
+        <message>
+            <source>Paste from Clipboard History…</source>
+            <translation>Aus Zwischenablageverlauf einfügen…</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+V</source>
+            <translation>Ctrl+Alt+V</translation>
+        </message>
+        <message>
+            <source>Paste as JSON String</source>
+            <translation>Als JSON-Zeichenfolge einfügen</translation>
+        </message>
+        <message>
+            <source>Insert Symbol…</source>
+            <translation>Symbol einfügen…</translation>
+        </message>
+        <message>
+            <source>Trigger Inline Suggestion</source>
+            <translation>Inline-Vorschlag auslösen</translation>
+        </message>
+        <message>
+            <source>Show Next Inline Suggestion</source>
+            <translation>Nächsten Inline-Vorschlag anzeigen</translation>
+        </message>
+        <message>
+            <source>Show Previous Inline Suggestion</source>
+            <translation>Vorherigen Inline-Vorschlag anzeigen</translation>
+        </message>
+        <message>
+            <source>Accept Next Word of Inline Suggestion</source>
+            <translation>Nächstes Wort des Inline-Vorschlags annehmen</translation>
+        </message>
+        <message>
+            <source>Accept Next Line of Inline Suggestion</source>
+            <translation>Nächste Zeile des Inline-Vorschlags annehmen</translation>
+        </message>
+        <message>
+            <source>Bookmarks</source>
+            <translation>Lesezeichen</translation>
+        </message>
+        <message>
+            <source>Toggle Bookmark</source>
+            <translation>Lesezeichen umschalten</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+K</source>
+            <translation>Ctrl+Alt+K</translation>
+        </message>
+        <message>
+            <source>Next Bookmark</source>
+            <translation>Nächstes Lesezeichen</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+L</source>
+            <translation>Ctrl+Alt+L</translation>
+        </message>
+        <message>
+            <source>Previous Bookmark</source>
+            <translation>Vorheriges Lesezeichen</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+J</source>
+            <translation>Ctrl+Alt+J</translation>
+        </message>
+        <message>
+            <source>List Bookmarks…</source>
+            <translation>Lesezeichen auflisten…</translation>
+        </message>
+        <message>
+            <source>Clear Bookmarks</source>
+            <translation>Lesezeichen löschen</translation>
+        </message>
+        <message>
+            <source>HTML &amp;&amp; Emmet</source>
+            <translation>HTML &amp;&amp; Emmet</translation>
+        </message>
+        <message>
+            <source>Emmet: Wrap with Abbreviation…</source>
+            <translation>Emmet: Mit Abkürzung umschließen…</translation>
+        </message>
+        <message>
+            <source>Abbreviation (for example div.box or ul&gt;li*):</source>
+            <translation>Abkürzung (zum Beispiel div.box oder ul&gt;li*):</translation>
+        </message>
+        <message>
+            <source>"%1" is not an abbreviation RYTE understands.</source>
+            <translation>„%1“ ist keine Abkürzung, die RYTE versteht.</translation>
+        </message>
+        <message>
+            <source>Emmet: Remove Tag</source>
+            <translation>Emmet: Tag entfernen</translation>
+        </message>
+        <message>
+            <source>Emmet: Go to Matching Pair</source>
+            <translation>Emmet: Zum passenden Paar</translation>
+        </message>
+        <message>
+            <source>Emmet: Update Tag…</source>
+            <translation>Emmet: Tag aktualisieren…</translation>
+        </message>
+        <message>
+            <source>New tag name:</source>
+            <translation>Neuer Tag-Name:</translation>
+        </message>
+        <message>
+            <source>Navigation</source>
+            <translation>Navigation</translation>
+        </message>
+        <message>
+            <source>Go Back</source>
+            <translation>Zurück</translation>
+        </message>
+        <message>
+            <source>Alt+Left</source>
+            <translation>Alt+Left</translation>
+        </message>
+        <message>
+            <source>Go Forward</source>
+            <translation>Vorwärts</translation>
+        </message>
+        <message>
+            <source>Alt+Right</source>
+            <translation>Alt+Right</translation>
+        </message>
+        <message>
+            <source>Go to Last Edit Location</source>
+            <translation>Zur letzten Bearbeitungsposition</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+Q</source>
+            <translation>Ctrl+K, Ctrl+Q</translation>
+        </message>
+        <message>
+            <source>Find Next Selection</source>
+            <translation>Nächste Auswahl suchen</translation>
+        </message>
+        <message>
+            <source>Ctrl+F3</source>
+            <translation>Ctrl+F3</translation>
+        </message>
+        <message>
+            <source>Find Previous Selection</source>
+            <translation>Vorherige Auswahl suchen</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+F3</source>
+            <translation>Ctrl+Shift+F3</translation>
+        </message>
+        <message>
+            <source>Open Path or Link at Cursor</source>
+            <translation>Pfad oder Link am Cursor öffnen</translation>
+        </message>
+        <message>
+            <source>There is no file path or link at the cursor.</source>
+            <translation>Am Cursor gibt es keinen Dateipfad und keinen Link.</translation>
+        </message>
+        <message>
+            <source>Find TODO and FIXME Comments</source>
+            <translation>TODO- und FIXME-Kommentare suchen</translation>
+        </message>
+        <message>
+            <source>Editor Tabs</source>
+            <translation>Editor-Tabs</translation>
+        </message>
+        <message>
+            <source>Close Editors to the Right</source>
+            <translation>Editoren rechts schließen</translation>
+        </message>
+        <message>
+            <source>Close Editors to the Left</source>
+            <translation>Editoren links schließen</translation>
+        </message>
+        <message>
+            <source>Pin / Unpin Editor</source>
+            <translation>Editor anheften / lösen</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Shift+Enter</source>
+            <translation>Ctrl+K, Shift+Enter</translation>
+        </message>
+        <message>
+            <source>Move Editor Left</source>
+            <translation>Editor nach links verschieben</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+PgUp</source>
+            <translation>Ctrl+Shift+PgUp</translation>
+        </message>
+        <message>
+            <source>Move Editor Right</source>
+            <translation>Editor nach rechts verschieben</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+PgDown</source>
+            <translation>Ctrl+Shift+PgDown</translation>
+        </message>
+        <message>
+            <source>Toggle Maximized Editor</source>
+            <translation>Maximierten Editor umschalten</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+M</source>
+            <translation>Ctrl+K, Ctrl+M</translation>
+        </message>
+        <message>
+            <source>Files</source>
+            <translation>Dateien</translation>
+        </message>
+        <message>
+            <source>Duplicate File</source>
+            <translation>Datei duplizieren</translation>
+        </message>
+        <message>
+            <source>Could not copy the file.</source>
+            <translation>Die Datei konnte nicht kopiert werden.</translation>
+        </message>
+        <message>
+            <source>New File from Selection</source>
+            <translation>Neue Datei aus Auswahl</translation>
+        </message>
+        <message>
+            <source>New Untitled File with Language…</source>
+            <translation>Neue unbenannte Datei mit Sprache…</translation>
+        </message>
+        <message>
+            <source>Rename Active File…</source>
+            <translation>Aktive Datei umbenennen…</translation>
+        </message>
+        <message>
+            <source>New name:</source>
+            <translation>Neuer Name:</translation>
+        </message>
+        <message>
+            <source>Could not rename to %1.</source>
+            <translation>Umbenennen in %1 nicht möglich.</translation>
+        </message>
+        <message>
+            <source>Delete Active File</source>
+            <translation>Aktive Datei löschen</translation>
+        </message>
+        <message>
+            <source>Delete File</source>
+            <translation>Datei löschen</translation>
+        </message>
+        <message>
+            <source>Move %1 to the trash?</source>
+            <translation>%1 in den Papierkorb verschieben?</translation>
+        </message>
+        <message>
+            <source>Could not move the file to the trash.</source>
+            <translation>Die Datei konnte nicht in den Papierkorb verschoben werden.</translation>
+        </message>
+        <message>
+            <source>Save without Formatting</source>
+            <translation>Ohne Formatierung speichern</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, S</source>
+            <translation>Ctrl+K, S</translation>
+        </message>
+        <message>
+            <source>Copy File Name</source>
+            <translation>Dateinamen kopieren</translation>
+        </message>
+        <message>
+            <source>Copy Line Reference</source>
+            <translation>Zeilenverweis kopieren</translation>
+        </message>
+        <message>
+            <source>Copy as Markdown Code Block</source>
+            <translation>Als Markdown-Codeblock kopieren</translation>
+        </message>
+        <message>
+            <source>File Statistics</source>
+            <translation>Dateistatistik</translation>
+        </message>
+        <message>
+            <source>%1: %2 lines, %3 words, %4 characters, %5 on disk</source>
+            <translation>%1: %2 Zeilen, %3 Wörter, %4 Zeichen, %5 auf dem Datenträger</translation>
+        </message>
+        <message>
+            <source>not saved</source>
+            <translation>nicht gespeichert</translation>
+        </message>
+        <message>
+            <source>Git</source>
+            <translation>Git</translation>
+        </message>
+        <message>
+            <source>Git: Copy Branch Name</source>
+            <translation>Git: Branch-Namen kopieren</translation>
+        </message>
+        <message>
+            <source>Copied %1</source>
+            <translation>%1 kopiert</translation>
+        </message>
+        <message>
+            <source>Open a file of a Git repository first.</source>
+            <translation>Öffne zuerst eine Datei eines Git-Repositorys.</translation>
+        </message>
+        <message>
+            <source>This repository has no 'origin' remote.</source>
+            <translation>Dieses Repository hat kein Remote 'origin'.</translation>
+        </message>
+        <message>
+            <source>Git: Copy Remote File URL</source>
+            <translation>Git: Remote-URL der Datei kopieren</translation>
+        </message>
+        <message>
+            <source>Git: Open File on Remote</source>
+            <translation>Git: Datei im Remote öffnen</translation>
+        </message>
+        <message>
+            <source>Git: Stage All Changes</source>
+            <translation>Git: Alle Änderungen stagen</translation>
+        </message>
+        <message>
+            <source>Staged all changes.</source>
+            <translation>Alle Änderungen wurden gestaged.</translation>
+        </message>
+        <message>
+            <source>Git: Unstage All Changes</source>
+            <translation>Git: Alle Änderungen unstagen</translation>
+        </message>
+        <message>
+            <source>Unstaged all changes.</source>
+            <translation>Alle Änderungen wurden unstaged.</translation>
+        </message>
+        <message>
+            <source>Git: Discard All Changes</source>
+            <translation>Git: Alle Änderungen verwerfen</translation>
+        </message>
+        <message>
+            <source>Discard All Changes</source>
+            <translation>Alle Änderungen verwerfen</translation>
+        </message>
+        <message>
+            <source>Discard every change in tracked files? This cannot be undone.</source>
+            <translation>Alle Änderungen in nachverfolgten Dateien verwerfen? Das kann nicht rückgängig gemacht werden.</translation>
+        </message>
+        <message>
+            <source>Discarded all changes.</source>
+            <translation>Alle Änderungen wurden verworfen.</translation>
+        </message>
+        <message>
+            <source>Git: Undo Last Commit</source>
+            <translation>Git: Letzten Commit rückgängig machen</translation>
+        </message>
+        <message>
+            <source>Undo Last Commit</source>
+            <translation>Letzten Commit rückgängig machen</translation>
+        </message>
+        <message>
+            <source>Undo the last commit and keep its changes staged?</source>
+            <translation>Letzten Commit rückgängig machen und seine Änderungen gestaged lassen?</translation>
+        </message>
+        <message>
+            <source>The last commit was undone; its changes are staged.</source>
+            <translation>Der letzte Commit wurde rückgängig gemacht; seine Änderungen sind gestaged.</translation>
+        </message>
+        <message>
+            <source>Git: Amend Last Commit (Staged Changes)</source>
+            <translation>Git: Letzten Commit ergänzen (gestagte Änderungen)</translation>
+        </message>
+        <message>
+            <source>Added the staged changes to the last commit.</source>
+            <translation>Die gestagten Änderungen wurden dem letzten Commit hinzugefügt.</translation>
+        </message>
+        <message>
+            <source>Git: Sync (Pull and Push)</source>
+            <translation>Git: Synchronisieren (Pull und Push)</translation>
+        </message>
+        <message>
+            <source>Git: Fetch and Prune</source>
+            <translation>Git: Fetch und Prune</translation>
+        </message>
+        <message>
+            <source>Fetched.</source>
+            <translation>Abgerufen.</translation>
+        </message>
+        <message>
+            <source>Git: Create Tag…</source>
+            <translation>Git: Tag erstellen…</translation>
+        </message>
+        <message>
+            <source>Tag name:</source>
+            <translation>Tag-Name:</translation>
+        </message>
+        <message>
+            <source>Created tag %1.</source>
+            <translation>Tag %1 erstellt.</translation>
+        </message>
+        <message>
+            <source>Git: Delete Tag…</source>
+            <translation>Git: Tag löschen…</translation>
+        </message>
+        <message>
+            <source>Deleted tag %1.</source>
+            <translation>Tag %1 gelöscht.</translation>
+        </message>
+        <message>
+            <source>There are no tags.</source>
+            <translation>Es gibt keine Tags.</translation>
+        </message>
+        <message>
+            <source>Pick a tag to delete</source>
+            <translation>Zu löschendes Tag auswählen</translation>
+        </message>
+        <message>
+            <source>Git: Push Tags</source>
+            <translation>Git: Tags pushen</translation>
+        </message>
+        <message>
+            <source>Pushed the tags.</source>
+            <translation>Die Tags wurden gepusht.</translation>
+        </message>
+        <message>
+            <source>Git: Merge Branch…</source>
+            <translation>Git: Branch mergen…</translation>
+        </message>
+        <message>
+            <source>Select a branch to merge into the current one</source>
+            <translation>Branch zum Mergen in den aktuellen auswählen</translation>
+        </message>
+        <message>
+            <source>Merged %1.</source>
+            <translation>%1 gemergt.</translation>
+        </message>
+        <message>
+            <source>Git: Rebase onto Branch…</source>
+            <translation>Git: Auf Branch rebasen…</translation>
+        </message>
+        <message>
+            <source>Select a branch to rebase onto</source>
+            <translation>Branch zum Rebasen auswählen</translation>
+        </message>
+        <message>
+            <source>Rebased onto %1.</source>
+            <translation>Auf %1 rebased.</translation>
+        </message>
+        <message>
+            <source>Git: Delete Branch…</source>
+            <translation>Git: Branch löschen…</translation>
+        </message>
+        <message>
+            <source>Select a branch to delete</source>
+            <translation>Zu löschenden Branch auswählen</translation>
+        </message>
+        <message>
+            <source>Deleted branch %1.</source>
+            <translation>Branch %1 gelöscht.</translation>
+        </message>
+        <message>
+            <source>Git: Rename Branch…</source>
+            <translation>Git: Branch umbenennen…</translation>
+        </message>
+        <message>
+            <source>New name for the current branch:</source>
+            <translation>Neuer Name für den aktuellen Branch:</translation>
+        </message>
+        <message>
+            <source>Renamed the branch to %1.</source>
+            <translation>Branch in %1 umbenannt.</translation>
+        </message>
+        <message>
+            <source>Git: Add File to .gitignore</source>
+            <translation>Git: Datei zu .gitignore hinzufügen</translation>
+        </message>
+        <message>
+            <source>Added to .gitignore.</source>
+            <translation>Zu .gitignore hinzugefügt.</translation>
+        </message>
+        <message>
+            <source>Git: Open .gitignore</source>
+            <translation>Git: .gitignore öffnen</translation>
+        </message>
+        <message>
+            <source>Git: Show Commit Graph</source>
+            <translation>Git: Commit-Graph anzeigen</translation>
+        </message>
+        <message>
+            <source>Git Graph</source>
+            <translation>Git-Graph</translation>
+        </message>
+        <message>
+            <source>Git: Show File History</source>
+            <translation>Git: Dateiverlauf anzeigen</translation>
+        </message>
+        <message>
+            <source>History of %1</source>
+            <translation>Verlauf von %1</translation>
+        </message>
+        <message>
+            <source>Toggles</source>
+            <translation>Umschalter</translation>
+        </message>
+        <message>
+            <source>%1: on</source>
+            <translation>%1: ein</translation>
+        </message>
+        <message>
+            <source>%1: off</source>
+            <translation>%1: aus</translation>
+        </message>
+        <message>
+            <source>Toggle Render Whitespace</source>
+            <translation>Leerzeichen-Anzeige umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle Line Numbers</source>
+            <translation>Zeilennummern umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle Inlay Hints</source>
+            <translation>Inlay-Hinweise umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle Auto Save</source>
+            <translation>Automatisches Speichern umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle Sticky Scroll</source>
+            <translation>Fixierten Bildlauf umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle Bracket Pair Colorization</source>
+            <translation>Farbgebung für Klammerpaare umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle Inline Suggestions</source>
+            <translation>Inline-Vorschläge umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle Code Lens</source>
+            <translation>CodeLens umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle Semantic Highlighting</source>
+            <translation>Semantische Hervorhebung umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle Indent Guides</source>
+            <translation>Einzugsführungslinien umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle Rainbow Indent Guides</source>
+            <translation>Regenbogen-Einzugsführungslinien umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle Color Decorators</source>
+            <translation>Farbdekoratoren umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle Trailing Whitespace Highlight</source>
+            <translation>Hervorhebung nachgestellter Leerzeichen umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle TODO Highlight</source>
+            <translation>TODO-Hervorhebung umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle Typewriter Scrolling</source>
+            <translation>Schreibmaschinen-Bildlauf umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle Format on Save</source>
+            <translation>Formatieren beim Speichern umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle Control Characters</source>
+            <translation>Steuerzeichen umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle Suggestion Preview</source>
+            <translation>Vorschlagsvorschau umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle Auto Closing Tags</source>
+            <translation>Automatisches Schließen von Tags umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle Linked Tag Editing</source>
+            <translation>Verknüpfte Tag-Bearbeitung umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle Word Count in Status Bar</source>
+            <translation>Wortanzahl in der Statusleiste umschalten</translation>
+        </message>
+        <message>
+            <source>Toggle Read-Only Editor</source>
+            <translation>Schreibgeschützten Editor umschalten</translation>
+        </message>
+        <message>
+            <source>The editor is read-only.</source>
+            <translation>Der Editor ist schreibgeschützt.</translation>
+        </message>
+        <message>
+            <source>The editor can be edited.</source>
+            <translation>Der Editor kann bearbeitet werden.</translation>
+        </message>
+        <message>
+            <source>Nothing has been copied yet.</source>
+            <translation>Es wurde noch nichts kopiert.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n lines</source>
+            <translation>
+                <numerusform>%n Zeile</numerusform>
+                <numerusform>%n Zeilen</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Paste from clipboard history</source>
+            <translation>Aus Zwischenablageverlauf einfügen</translation>
+        </message>
+        <message>
+            <source>Insert a symbol (type its code, like 2192)</source>
+            <translation>Symbol einfügen (Code eingeben, z. B. 2192)</translation>
+        </message>
+        <message>
+            <source>(empty line)</source>
+            <translation>(leere Zeile)</translation>
+        </message>
+        <message>
+            <source>No bookmarks. Ctrl+Alt+K adds one.</source>
+            <translation>Keine Lesezeichen. Ctrl+Alt+K fügt eines hinzu.</translation>
+        </message>
+        <message>
+            <source>Go to a bookmark</source>
+            <translation>Zu einem Lesezeichen</translation>
         </message>
     </context>
     <context>
@@ -3673,6 +5350,29 @@ Erfordert %1</translation>
         </message>
     </context>
     <context>
+        <name>Pty</name>
+        <message>
+            <source>This version of Windows has no pseudo console (ConPTY).</source>
+            <translation>Diese Windows-Version hat keine Pseudokonsole (ConPTY).</translation>
+        </message>
+        <message>
+            <source>Could not create pipes.</source>
+            <translation>Pipes konnten nicht erstellt werden.</translation>
+        </message>
+        <message>
+            <source>Could not create the pseudo console.</source>
+            <translation>Die Pseudokonsole konnte nicht erstellt werden.</translation>
+        </message>
+        <message>
+            <source>Could not start %1 (error %2).</source>
+            <translation>%1 konnte nicht gestartet werden (Fehler %2).</translation>
+        </message>
+        <message>
+            <source>Could not create a pseudo terminal: %1</source>
+            <translation>Pseudoterminal konnte nicht erstellt werden: %1</translation>
+        </message>
+    </context>
+    <context>
         <name>QObject</name>
         <message>
             <source>found</source>
@@ -3702,6 +5402,73 @@ Erfordert %1</translation>
         <message>
             <source>New Tab</source>
             <translation>Neuer Tab</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchEditorTab</name>
+        <message>
+            <source>Search (Enter to search)</source>
+            <translation>Suchen (Enter zum Suchen)</translation>
+        </message>
+        <message>
+            <source>Match Case</source>
+            <translation>Groß-/Kleinschreibung beachten</translation>
+        </message>
+        <message>
+            <source>Match Whole Word</source>
+            <translation>Nur ganzes Wort suchen</translation>
+        </message>
+        <message>
+            <source>Use Regular Expression</source>
+            <translation>Regulären Ausdruck verwenden</translation>
+        </message>
+        <message>
+            <source>Context: </source>
+            <translation>Kontext: </translation>
+        </message>
+        <message>
+            <source>Lines of context around each result</source>
+            <translation>Kontextzeilen um jedes Ergebnis</translation>
+        </message>
+        <message>
+            <source>Files to include, e.g. *.cpp, ./src/**</source>
+            <translation>Einzuschließende Dateien, z. B. *.cpp, ./src/**</translation>
+        </message>
+        <message>
+            <source>Files to exclude, e.g. build/*, *.min.js</source>
+            <translation>Auszuschließende Dateien, z. B. build/*, *.min.js</translation>
+        </message>
+        <message>
+            <source>Search</source>
+            <translation>Suchen</translation>
+        </message>
+        <message>
+            <source>Search: %1</source>
+            <translation>Suche: %1</translation>
+        </message>
+        <message>
+            <source>Open a folder to search</source>
+            <translation>Öffne einen Ordner, um zu suchen</translation>
+        </message>
+        <message>
+            <source>Invalid regular expression: %1</source>
+            <translation>Ungültiger regulärer Ausdruck: %1</translation>
+        </message>
+        <message>
+            <source>Searching…</source>
+            <translation>Suche läuft…</translation>
+        </message>
+        <message>
+            <source>%1 results - %2 files</source>
+            <translation>%1 Ergebnisse - %2 Dateien</translation>
+        </message>
+        <message>
+            <source>No results</source>
+            <translation>Keine Ergebnisse</translation>
+        </message>
+        <message>
+            <source>%1 results in %2 files</source>
+            <translation>%1 Ergebnisse in %2 Dateien</translation>
         </message>
     </context>
     <context>
@@ -3737,6 +5504,10 @@ Erfordert %1</translation>
         <message>
             <source>Toggle Replace</source>
             <translation>Ersetzen umschalten</translation>
+        </message>
+        <message>
+            <source>Open in Editor</source>
+            <translation>Im Editor öffnen</translation>
         </message>
         <message>
             <source>Match Case</source>
@@ -4101,6 +5872,54 @@ Erfordert %1</translation>
             <translation>Zeigt hinzugefügte, geänderte und gelöschte Zeilen am Rand.</translation>
         </message>
         <message>
+            <source>Semantic Highlighting</source>
+            <translation>Semantische Hervorhebung</translation>
+        </message>
+        <message>
+            <source>Color code with the language server's knowledge of each name (types, functions, parameters, macros, deprecated symbols).</source>
+            <translation>Färbt Code nach dem Wissen des Sprachservers über jeden Namen (Typen, Funktionen, Parameter, Makros, veraltete Symbole).</translation>
+        </message>
+        <message>
+            <source>Italic Parameters</source>
+            <translation>Kursive Parameter</translation>
+        </message>
+        <message>
+            <source>Show function parameters in italics (semantic highlighting).</source>
+            <translation>Zeigt Funktionsparameter kursiv an (semantische Hervorhebung).</translation>
+        </message>
+        <message>
+            <source>Inlay Hints</source>
+            <translation>Inlay-Hinweise</translation>
+        </message>
+        <message>
+            <source>Show parameter names and inferred types from the language server inside the code.</source>
+            <translation>Zeigt Parameternamen und abgeleitete Typen des Sprachservers im Code an.</translation>
+        </message>
+        <message>
+            <source>Inlay Hints: Parameter Names</source>
+            <translation>Inlay-Hinweise: Parameternamen</translation>
+        </message>
+        <message>
+            <source>Show parameter names before call arguments.</source>
+            <translation>Zeigt Parameternamen vor Aufrufargumenten.</translation>
+        </message>
+        <message>
+            <source>Inlay Hints: Types</source>
+            <translation>Inlay-Hinweise: Typen</translation>
+        </message>
+        <message>
+            <source>Show inferred types of variables and return values.</source>
+            <translation>Zeigt abgeleitete Typen von Variablen und Rückgabewerten.</translation>
+        </message>
+        <message>
+            <source>Code Lens</source>
+            <translation>CodeLens</translation>
+        </message>
+        <message>
+            <source>Show actionable information from the language server (references, implementations, run / debug) at the end of declarations.</source>
+            <translation>Zeigt verwertbare Informationen des Sprachservers (Verweise, Implementierungen, Ausführen / Debuggen) am Ende von Deklarationen.</translation>
+        </message>
+        <message>
             <source>Editor: Cursor &amp; Selection</source>
             <translation>Editor: Cursor und Auswahl</translation>
         </message>
@@ -4355,6 +6174,34 @@ Erfordert %1</translation>
         <message>
             <source>Expand snippet prefixes with Tab and offer snippets in suggestions.</source>
             <translation>Erweitert Snippet-Präfixe mit Tab und bietet Snippets in Vorschlägen an.</translation>
+        </message>
+        <message>
+            <source>Tab Completion</source>
+            <translation>Tab-Vervollständigung</translation>
+        </message>
+        <message>
+            <source>What Tab does after a word when no suggestion list is open.</source>
+            <translation>Was Tab nach einem Wort macht, wenn keine Vorschlagsliste geöffnet ist.</translation>
+        </message>
+        <message>
+            <source>Insert the best matching suggestion</source>
+            <translation>Besten passenden Vorschlag einfügen</translation>
+        </message>
+        <message>
+            <source>Expand snippet prefixes only</source>
+            <translation>Nur Snippet-Präfixe erweitern</translation>
+        </message>
+        <message>
+            <source>Insert a tab</source>
+            <translation>Tabulator einfügen</translation>
+        </message>
+        <message>
+            <source>Highlight Snippet Placeholders</source>
+            <translation>Snippet-Platzhalter hervorheben</translation>
+        </message>
+        <message>
+            <source>Shade the placeholders of an inserted snippet; Tab and Shift+Tab move between them, Escape leaves the snippet.</source>
+            <translation>Hinterlegt die Platzhalter eines eingefügten Snippets; Tab und Umschalt+Tab wechseln zwischen ihnen, Escape verlässt das Snippet.</translation>
         </message>
         <message>
             <source>Space After Comment Marker</source>
@@ -4829,6 +6676,14 @@ Erfordert %1</translation>
             <translation>Färbt Dateinamen nach ihrem Git-Status ein.</translation>
         </message>
         <message>
+            <source>Decoration Badges</source>
+            <translation>Dekorations-Badges</translation>
+        </message>
+        <message>
+            <source>Show a letter after changed file names (M modified, U untracked, A added, D deleted, ! conflict) and the number of problems.</source>
+            <translation>Zeigt nach geänderten Dateinamen einen Buchstaben (M geändert, U nicht verfolgt, A hinzugefügt, D gelöscht, ! Konflikt) und die Anzahl der Probleme.</translation>
+        </message>
+        <message>
             <source>File Icons</source>
             <translation>Dateisymbole</translation>
         </message>
@@ -4919,6 +6774,14 @@ Erfordert %1</translation>
         <message>
             <source>Start search with regular expressions enabled.</source>
             <translation>Startet die Suche mit aktivierten regulären Ausdrücken.</translation>
+        </message>
+        <message>
+            <source>Search Editor Context Lines</source>
+            <translation>Kontextzeilen im Such-Editor</translation>
+        </message>
+        <message>
+            <source>Lines of context shown around each result in a new search editor.</source>
+            <translation>Kontextzeilen um jedes Ergebnis in einem neuen Such-Editor.</translation>
         </message>
         <message>
             <source>Smart Case</source>
@@ -5067,6 +6930,22 @@ Erfordert %1</translation>
         <message>
             <source>Activate the most recently used tab after closing one.</source>
             <translation>Aktiviert nach dem Schließen eines Tabs den zuletzt verwendeten Tab.</translation>
+        </message>
+        <message>
+            <source>Tab Decoration Colors</source>
+            <translation>Dekorationsfarben für Tabs</translation>
+        </message>
+        <message>
+            <source>Color editor tab titles by problems and git status, like the explorer.</source>
+            <translation>Färbt Editor-Tab-Titel nach Problemen und Git-Status, wie im Explorer.</translation>
+        </message>
+        <message>
+            <source>Tab Decoration Badges</source>
+            <translation>Dekorations-Badges für Tabs</translation>
+        </message>
+        <message>
+            <source>Show the M / U letter and problem count on editor tabs.</source>
+            <translation>Zeigt den Buchstaben M / U und die Anzahl der Probleme auf Editor-Tabs.</translation>
         </message>
         <message>
             <source>Status Bar</source>
@@ -5279,6 +7158,22 @@ Erfordert %1</translation>
         <message>
             <source>Open the Problems panel when errors appear.</source>
             <translation>Öffnet das Problems-Panel, wenn Fehler auftreten.</translation>
+        </message>
+        <message>
+            <source>Problems from Output</source>
+            <translation>Probleme aus der Ausgabe</translation>
+        </message>
+        <message>
+            <source>Read errors and warnings from the output of Run, build and tasks without a problemMatcher (gcc, clang, MSVC, tsc, rustc, Python, javac, kotlinc, go, CMake).</source>
+            <translation>Liest Fehler und Warnungen aus der Ausgabe von Ausführen, Builds und Aufgaben ohne problemMatcher (gcc, clang, MSVC, tsc, rustc, Python, javac, kotlinc, go, CMake).</translation>
+        </message>
+        <message>
+            <source>Problems on File Names</source>
+            <translation>Probleme an Dateinamen</translation>
+        </message>
+        <message>
+            <source>Color files with errors red and files with warnings yellow in the explorer, open editors and tabs. Folders take the color of what they contain.</source>
+            <translation>Färbt Dateien mit Fehlern rot und Dateien mit Warnungen gelb im Explorer, in geöffneten Editoren und Tabs. Ordner übernehmen die Farbe ihres Inhalts.</translation>
         </message>
         <message>
             <source>Window</source>
@@ -5545,12 +7440,24 @@ Erfordert %1</translation>
             <translation>Terminal</translation>
         </message>
         <message>
-            <source>Shell</source>
-            <translation>Shell</translation>
+            <source>Terminal Type</source>
+            <translation>Terminaltyp</translation>
         </message>
         <message>
-            <source>Program used to run terminal commands. Empty uses cmd.exe (Windows) or your login shell.</source>
-            <translation>Programm zum Ausführen von Terminalbefehlen. Leer verwendet cmd.exe (Windows) oder deine Login-Shell.</translation>
+            <source>How the terminal runs programs.</source>
+            <translation>Wie das Terminal Programme ausführt.</translation>
+        </message>
+        <message>
+            <source>Real terminal (pseudo console)</source>
+            <translation>Echtes Terminal (Pseudokonsole)</translation>
+        </message>
+        <message>
+            <source>Simple command runner</source>
+            <translation>Einfacher Befehlsausführer</translation>
+        </message>
+        <message>
+            <source>Shell</source>
+            <translation>Shell</translation>
         </message>
         <message>
             <source>Shell Arguments</source>
@@ -5647,6 +7554,106 @@ Erfordert %1</translation>
         <message>
             <source>Show colors and bold text from program output.</source>
             <translation>Zeigt Farben und Fettdruck aus der Programmausgabe.</translation>
+        </message>
+        <message>
+            <source>Shell Integration</source>
+            <translation>Shell-Integration</translation>
+        </message>
+        <message>
+            <source>Let zsh, bash and PowerShell tell RYTE the current folder, when commands start and finish, and their exit codes.</source>
+            <translation>zsh, bash und PowerShell teilen RYTE den aktuellen Ordner, Beginn und Ende von Befehlen und deren Exit-Codes mit.</translation>
+        </message>
+        <message>
+            <source>Login Shell</source>
+            <translation>Login-Shell</translation>
+        </message>
+        <message>
+            <source>Start new terminals as login shells on Linux (always on macOS).</source>
+            <translation>Startet neue Terminals unter Linux als Login-Shell (unter macOS immer).</translation>
+        </message>
+        <message>
+            <source>Shape of the terminal cursor (programs can change it).</source>
+            <translation>Form des Terminal-Cursors (Programme können sie ändern).</translation>
+        </message>
+        <message>
+            <source>Line Height</source>
+            <translation>Zeilenhöhe</translation>
+        </message>
+        <message>
+            <source>Height of terminal lines relative to the font.</source>
+            <translation>Höhe der Terminalzeilen relativ zur Schrift.</translation>
+        </message>
+        <message>
+            <source>Bold in Bright Colors</source>
+            <translation>Fett in hellen Farben</translation>
+        </message>
+        <message>
+            <source>Show bold text in the bright variant of its color.</source>
+            <translation>Zeigt fetten Text in der hellen Variante seiner Farbe.</translation>
+        </message>
+        <message>
+            <source>Option Key as Meta</source>
+            <translation>Wahltaste als Meta</translation>
+        </message>
+        <message>
+            <source>On macOS, send Option+key as Esc+key (Meta) instead of typing special characters.</source>
+            <translation>Unter macOS Wahltaste+Taste als Esc+Taste (Meta) senden statt Sonderzeichen zu tippen.</translation>
+        </message>
+        <message>
+            <source>Send Shortcuts to Shell</source>
+            <translation>Tastenkürzel an die Shell senden</translation>
+        </message>
+        <message>
+            <source>Give every key to the terminal, including RYTE's shortcuts such as Ctrl+P.</source>
+            <translation>Sendet alle Tasten an das Terminal, auch RYTE-Tastenkürzel wie Strg+P.</translation>
+        </message>
+        <message>
+            <source>Right Click</source>
+            <translation>Rechtsklick</translation>
+        </message>
+        <message>
+            <source>What right-clicking the terminal does.</source>
+            <translation>Was ein Rechtsklick ins Terminal bewirkt.</translation>
+        </message>
+        <message>
+            <source>Show a menu</source>
+            <translation>Menü anzeigen</translation>
+        </message>
+        <message>
+            <source>Copy the selection, or paste</source>
+            <translation>Auswahl kopieren oder einfügen</translation>
+        </message>
+        <message>
+            <source>Open Links Without Modifier</source>
+            <translation>Links ohne Zusatztaste öffnen</translation>
+        </message>
+        <message>
+            <source>Open file paths and web addresses with a plain click instead of Ctrl/Cmd+click.</source>
+            <translation>Öffnet Dateipfade und Webadressen mit einem einfachen Klick statt Strg/Cmd+Klick.</translation>
+        </message>
+        <message>
+            <source>Wheel Sensitivity</source>
+            <translation>Mausrad-Empfindlichkeit</translation>
+        </message>
+        <message>
+            <source>Multiplier for scrolling the terminal with the mouse wheel.</source>
+            <translation>Faktor beim Scrollen des Terminals mit dem Mausrad.</translation>
+        </message>
+        <message>
+            <source>Scroll on Input</source>
+            <translation>Bei Eingabe scrollen</translation>
+        </message>
+        <message>
+            <source>Jump to the bottom when typing.</source>
+            <translation>Springt beim Tippen nach unten.</translation>
+        </message>
+        <message>
+            <source>Bell</source>
+            <translation>Glocke</translation>
+        </message>
+        <message>
+            <source>Play the system sound when a program rings the bell.</source>
+            <translation>Spielt den Systemton ab, wenn ein Programm die Glocke läutet.</translation>
         </message>
         <message>
             <source>Git</source>
@@ -7109,6 +9116,10 @@ Erfordert %1</translation>
             <translation>Zeigt den Abschnitt ZEITACHSE (lokaler Verlauf und Git-Commits der aktiven Datei) unter dem Ordner.</translation>
         </message>
         <message>
+            <source>Shell program. Empty uses PowerShell for new terminals and cmd.exe for commands on Windows, and your login shell on macOS.</source>
+            <translation>Shell-Programm. Leer verwendet unter Windows PowerShell für neue Terminals und cmd.exe für Befehle, unter macOS Ihre Login-Shell.</translation>
+        </message>
+        <message>
             <source>Blame Annotations</source>
             <translation>Blame-Anmerkungen</translation>
         </message>
@@ -7127,6 +9138,706 @@ Erfordert %1</translation>
         <message>
             <source>Lines that differ only in leading or trailing whitespace count as unchanged.</source>
             <translation>Zeilen, die sich nur in führenden oder nachgestellten Leerzeichen unterscheiden, gelten als unverändert.</translation>
+        </message>
+        <message>
+            <source>Rainbow Indent Guides</source>
+            <translation>Regenbogen-Einzugsführungslinien</translation>
+        </message>
+        <message>
+            <source>Give each indentation level's guide its own color.</source>
+            <translation>Gibt der Führungslinie jeder Einzugsebene eine eigene Farbe.</translation>
+        </message>
+        <message>
+            <source>Color Decorators</source>
+            <translation>Farbdekoratoren</translation>
+        </message>
+        <message>
+            <source>Underline #hex and rgb() colors in their own color; Tools › Editing › Pick Color changes them.</source>
+            <translation>Unterstreicht #hex- und rgb()-Farben in ihrer eigenen Farbe; Werkzeuge › Bearbeitung › Farbe wählen ändert sie.</translation>
+        </message>
+        <message>
+            <source>Highlight Trailing Whitespace</source>
+            <translation>Nachgestellte Leerzeichen hervorheben</translation>
+        </message>
+        <message>
+            <source>Shade spaces and tabs at the end of lines (not on the line being edited).</source>
+            <translation>Schattiert Leerzeichen und Tabs am Zeilenende (nicht in der Zeile, die bearbeitet wird).</translation>
+        </message>
+        <message>
+            <source>Ignore Blank Lines</source>
+            <translation>Leerzeilen ignorieren</translation>
+        </message>
+        <message>
+            <source>Lines with only whitespace are not shaded as trailing whitespace.</source>
+            <translation>Zeilen nur aus Leerzeichen werden nicht als nachgestellte Leerzeichen schattiert.</translation>
+        </message>
+        <message>
+            <source>Highlight TODO Comments</source>
+            <translation>TODO-Kommentare hervorheben</translation>
+        </message>
+        <message>
+            <source>Highlight TODO, FIXME, HACK, XXX, BUG and NOTE in comments.</source>
+            <translation>Hebt TODO, FIXME, HACK, XXX, BUG und NOTE in Kommentaren hervor.</translation>
+        </message>
+        <message>
+            <source>Typewriter Scrolling</source>
+            <translation>Schreibmaschinen-Bildlauf</translation>
+        </message>
+        <message>
+            <source>Keep the line with the cursor in the middle of the editor.</source>
+            <translation>Hält die Zeile mit dem Cursor in der Mitte des Editors.</translation>
+        </message>
+        <message>
+            <source>Word Suggestions From</source>
+            <translation>Wortvorschläge aus</translation>
+        </message>
+        <message>
+            <source>Which open documents word-based suggestions come from.</source>
+            <translation>Aus welchen geöffneten Dokumenten wortbasierte Vorschläge stammen.</translation>
+        </message>
+        <message>
+            <source>The current document</source>
+            <translation>Dem aktuellen Dokument</translation>
+        </message>
+        <message>
+            <source>Open documents of the same language</source>
+            <translation>Geöffneten Dokumenten derselben Sprache</translation>
+        </message>
+        <message>
+            <source>All open documents</source>
+            <translation>Allen geöffneten Dokumenten</translation>
+        </message>
+        <message>
+            <source>Suggestion Selection</source>
+            <translation>Vorschlagsauswahl</translation>
+        </message>
+        <message>
+            <source>Which suggestion is selected when the list opens.</source>
+            <translation>Welcher Vorschlag beim Öffnen der Liste ausgewählt ist.</translation>
+        </message>
+        <message>
+            <source>The best match</source>
+            <translation>Der beste Treffer</translation>
+        </message>
+        <message>
+            <source>The most recently used</source>
+            <translation>Der zuletzt verwendete</translation>
+        </message>
+        <message>
+            <source>The one last used for the same typed text</source>
+            <translation>Der zuletzt für denselben Text verwendete</translation>
+        </message>
+        <message>
+            <source>Preview Suggestion</source>
+            <translation>Vorschlagsvorschau</translation>
+        </message>
+        <message>
+            <source>Show the rest of the selected suggestion as ghost text in the editor.</source>
+            <translation>Zeigt den Rest des ausgewählten Vorschlags als Geistertext im Editor.</translation>
+        </message>
+        <message>
+            <source>Details on Every Row</source>
+            <translation>Details in jeder Zeile</translation>
+        </message>
+        <message>
+            <source>Show the type or signature on every suggestion row, not only the selected one.</source>
+            <translation>Zeigt Typ oder Signatur in jeder Vorschlagszeile, nicht nur in der ausgewählten.</translation>
+        </message>
+        <message>
+            <source>Suggestion Insert Mode</source>
+            <translation>Einfügemodus für Vorschläge</translation>
+        </message>
+        <message>
+            <source>What accepting a suggestion in the middle of a word does.</source>
+            <translation>Was beim Annehmen eines Vorschlags mitten in einem Wort passiert.</translation>
+        </message>
+        <message>
+            <source>Insert, keeping the text after the caret</source>
+            <translation>Einfügen, Text nach dem Cursor behalten</translation>
+        </message>
+        <message>
+            <source>Replace the rest of the word</source>
+            <translation>Den Rest des Wortes ersetzen</translation>
+        </message>
+        <message>
+            <source>Accept on Commit Characters</source>
+            <translation>Mit Commit-Zeichen annehmen</translation>
+        </message>
+        <message>
+            <source>Characters the language server names (such as '.' or '(') accept the selected suggestion and are typed after it.</source>
+            <translation>Vom Sprachserver genannte Zeichen (wie '.' oder '(') nehmen den ausgewählten Vorschlag an und werden danach eingegeben.</translation>
+        </message>
+        <message>
+            <source>Path Suggestions</source>
+            <translation>Pfadvorschläge</translation>
+        </message>
+        <message>
+            <source>Inside a string that looks like a path (./, ../, folder/), suggest the files and folders there.</source>
+            <translation>In einer Zeichenfolge, die wie ein Pfad aussieht (./, ../, ordner/), werden die Dateien und Ordner dort vorgeschlagen.</translation>
+        </message>
+        <message>
+            <source>Nearby Words First</source>
+            <translation>Nahe Wörter zuerst</translation>
+        </message>
+        <message>
+            <source>Rank words that appear close to the caret higher.</source>
+            <translation>Wörter nahe am Cursor werden höher eingestuft.</translation>
+        </message>
+        <message>
+            <source>Inline Suggestions</source>
+            <translation>Inline-Vorschläge</translation>
+        </message>
+        <message>
+            <source>Show what probably comes next as grey ghost text; Tab accepts, Ctrl+Right accepts one word, Escape hides it, Alt+] and Alt+[ show other suggestions, Alt+\ asks for one.</source>
+            <translation>Zeigt, was wahrscheinlich als Nächstes kommt, als grauen Geistertext; Tab nimmt an, Ctrl+Rechts nimmt ein Wort an, Escape blendet aus, Alt+] und Alt+[ zeigen andere Vorschläge, Alt+\ fordert einen an.</translation>
+        </message>
+        <message>
+            <source>Inline Suggestion Delay</source>
+            <translation>Verzögerung für Inline-Vorschläge</translation>
+        </message>
+        <message>
+            <source>Milliseconds after typing before an inline suggestion appears.</source>
+            <translation>Millisekunden nach der Eingabe, bevor ein Inline-Vorschlag erscheint.</translation>
+        </message>
+        <message>
+            <source>Local Inline Suggestions</source>
+            <translation>Lokale Inline-Vorschläge</translation>
+        </message>
+        <message>
+            <source>Suggest from patterns in the open files (repeated lines with the names changed, and a model of the code you write). Works offline.</source>
+            <translation>Schlägt anhand von Mustern in den geöffneten Dateien vor (wiederholte Zeilen mit geänderten Namen und ein Modell deines Codes). Funktioniert offline.</translation>
+        </message>
+        <message>
+            <source>Language Server Inline Suggestions</source>
+            <translation>Inline-Vorschläge des Sprachservers</translation>
+        </message>
+        <message>
+            <source>Ask the language server for inline completions when it offers them.</source>
+            <translation>Fragt den Sprachserver nach Inline-Vervollständigungen, wenn er sie anbietet.</translation>
+        </message>
+        <message>
+            <source>Inline Suggestion Lines</source>
+            <translation>Zeilen eines Inline-Vorschlags</translation>
+        </message>
+        <message>
+            <source>The most lines an inline suggestion shows.</source>
+            <translation>Höchstzahl der Zeilen, die ein Inline-Vorschlag zeigt.</translation>
+        </message>
+        <message>
+            <source>AI</source>
+            <translation>KI</translation>
+        </message>
+        <message>
+            <source>AI Inline Suggestions</source>
+            <translation>KI-Inline-Vorschläge</translation>
+        </message>
+        <message>
+            <source>Ask an AI model for inline suggestions as well. Claude sends the code around the caret to Anthropic; Ollama runs a model on this computer.</source>
+            <translation>Fragt zusätzlich ein KI-Modell nach Inline-Vorschlägen. Claude sendet den Code um den Cursor an Anthropic; Ollama führt ein Modell auf diesem Computer aus.</translation>
+        </message>
+        <message>
+            <source>Claude (Anthropic API)</source>
+            <translation>Claude (Anthropic-API)</translation>
+        </message>
+        <message>
+            <source>Ollama (local model)</source>
+            <translation>Ollama (lokales Modell)</translation>
+        </message>
+        <message>
+            <source>Anthropic API Key</source>
+            <translation>Anthropic-API-Schlüssel</translation>
+        </message>
+        <message>
+            <source>Key for the Claude API (console.anthropic.com). When empty, the ANTHROPIC_API_KEY environment variable is used.</source>
+            <translation>Schlüssel für die Claude-API (console.anthropic.com). Leer wird die Umgebungsvariable ANTHROPIC_API_KEY verwendet.</translation>
+        </message>
+        <message>
+            <source>Claude Model</source>
+            <translation>Claude-Modell</translation>
+        </message>
+        <message>
+            <source>Model used for Claude inline suggestions. Haiku answers fastest; Opus writes the best code.</source>
+            <translation>Modell für Claude-Inline-Vorschläge. Haiku antwortet am schnellsten; Opus schreibt den besten Code.</translation>
+        </message>
+        <message>
+            <source>Claude Opus 5.5</source>
+            <translation>Claude Opus 5.5</translation>
+        </message>
+        <message>
+            <source>Claude Sonnet 5.5</source>
+            <translation>Claude Sonnet 5.5</translation>
+        </message>
+        <message>
+            <source>Claude Haiku 4.5</source>
+            <translation>Claude Haiku 4.5</translation>
+        </message>
+        <message>
+            <source>Ollama Address</source>
+            <translation>Ollama-Adresse</translation>
+        </message>
+        <message>
+            <source>Where the Ollama server runs.</source>
+            <translation>Wo der Ollama-Server läuft.</translation>
+        </message>
+        <message>
+            <source>Ollama Model</source>
+            <translation>Ollama-Modell</translation>
+        </message>
+        <message>
+            <source>A code model that supports fill-in-the-middle, installed with 'ollama pull'.</source>
+            <translation>Ein Code-Modell mit Fill-in-the-Middle-Unterstützung, installiert mit 'ollama pull'.</translation>
+        </message>
+        <message>
+            <source>AI Suggestion Delay</source>
+            <translation>Verzögerung für KI-Vorschläge</translation>
+        </message>
+        <message>
+            <source>Milliseconds after typing before the AI model is asked.</source>
+            <translation>Millisekunden nach der Eingabe, bevor das KI-Modell gefragt wird.</translation>
+        </message>
+        <message>
+            <source>AI Context Lines</source>
+            <translation>KI-Kontextzeilen</translation>
+        </message>
+        <message>
+            <source>Lines before the caret sent to the model (40 lines after it are sent too).</source>
+            <translation>Zeilen vor dem Cursor, die an das Modell gesendet werden (40 Zeilen danach werden ebenfalls gesendet).</translation>
+        </message>
+        <message>
+            <source>Text Tools</source>
+            <translation>Textwerkzeuge</translation>
+        </message>
+        <message>
+            <source>Date Format</source>
+            <translation>Datumsformat</translation>
+        </message>
+        <message>
+            <source>Format of Insert Date (yyyy year, MM month, dd day, ddd weekday).</source>
+            <translation>Format von „Datum einfügen“ (yyyy Jahr, MM Monat, dd Tag, ddd Wochentag).</translation>
+        </message>
+        <message>
+            <source>Time Format</source>
+            <translation>Uhrzeitformat</translation>
+        </message>
+        <message>
+            <source>Format of Insert Time (HH hours, mm minutes, ss seconds, AP am/pm).</source>
+            <translation>Format von „Uhrzeit einfügen“ (HH Stunden, mm Minuten, ss Sekunden, AP vormittags/nachmittags).</translation>
+        </message>
+        <message>
+            <source>Uppercase UUIDs</source>
+            <translation>UUIDs in Großbuchstaben</translation>
+        </message>
+        <message>
+            <source>Insert UUID writes uppercase letters.</source>
+            <translation>„UUID einfügen“ schreibt Großbuchstaben.</translation>
+        </message>
+        <message>
+            <source>Random Number From</source>
+            <translation>Zufallszahl von</translation>
+        </message>
+        <message>
+            <source>Smallest number Insert Random Number writes.</source>
+            <translation>Kleinste Zahl, die „Zufallszahl einfügen“ schreibt.</translation>
+        </message>
+        <message>
+            <source>Random Number To</source>
+            <translation>Zufallszahl bis</translation>
+        </message>
+        <message>
+            <source>Largest number Insert Random Number writes.</source>
+            <translation>Größte Zahl, die „Zufallszahl einfügen“ schreibt.</translation>
+        </message>
+        <message>
+            <source>Random String Length</source>
+            <translation>Länge der Zufallszeichenfolge</translation>
+        </message>
+        <message>
+            <source>Length of Insert Random String and Insert Strong Password.</source>
+            <translation>Länge von „Zufällige Zeichenfolge einfügen“ und „Sicheres Passwort einfügen“.</translation>
+        </message>
+        <message>
+            <source>rem Size in Pixels</source>
+            <translation>rem-Größe in Pixeln</translation>
+        </message>
+        <message>
+            <source>Root font size used by Pixels to rem and rem to Pixels.</source>
+            <translation>Basis-Schriftgröße für „Pixel in rem“ und „rem in Pixel“.</translation>
+        </message>
+        <message>
+            <source>Auto Closing Tags</source>
+            <translation>Tags automatisch schließen</translation>
+        </message>
+        <message>
+            <source>Typing '&gt;' after an opening tag adds its closing tag, and '&lt;/' finishes the closing tag (HTML, XML, JSX, Vue, PHP).</source>
+            <translation>Die Eingabe von '&gt;' nach einem öffnenden Tag fügt den schließenden Tag hinzu, und '&lt;/' vervollständigt den schließenden Tag (HTML, XML, JSX, Vue, PHP).</translation>
+        </message>
+        <message>
+            <source>Linked Tag Editing</source>
+            <translation>Verknüpfte Tag-Bearbeitung</translation>
+        </message>
+        <message>
+            <source>Renaming an opening HTML/XML tag renames its closing tag as you type.</source>
+            <translation>Das Umbenennen eines öffnenden HTML/XML-Tags benennt den schließenden Tag beim Tippen mit um.</translation>
+        </message>
+        <message>
+            <source>Clipboard History Size</source>
+            <translation>Größe des Zwischenablageverlaufs</translation>
+        </message>
+        <message>
+            <source>How many copied texts Paste from Clipboard History (Ctrl+Alt+V) remembers.</source>
+            <translation>Wie viele kopierte Texte „Aus Zwischenablageverlauf einfügen“ (Ctrl+Alt+V) speichert.</translation>
+        </message>
+        <message>
+            <source>Word Count in Status Bar</source>
+            <translation>Wortanzahl in der Statusleiste</translation>
+        </message>
+        <message>
+            <source>Show the number of words for Markdown and plain text files.</source>
+            <translation>Zeigt die Wortanzahl von Markdown- und Textdateien.</translation>
+        </message>
+        <message>
+            <source>Recent Commands First</source>
+            <translation>Zuletzt verwendete Befehle zuerst</translation>
+        </message>
+        <message>
+            <source>List the commands you ran recently at the top of the command palette.</source>
+            <translation>Listet zuletzt ausgeführte Befehle oben in der Befehlspalette auf.</translation>
+        </message>
+        <message>
+            <source>TypeScript LS (JS/TS): Enabled</source>
+            <translation>TypeScript LS (JS/TS): aktiviert</translation>
+        </message>
+        <message>
+            <source>Start TypeScript LS (JS/TS) for matching files.</source>
+            <translation>Startet TypeScript LS (JS/TS) für passende Dateien.</translation>
+        </message>
+        <message>
+            <source>TypeScript LS (JS/TS): Executable</source>
+            <translation>TypeScript LS (JS/TS): Programm</translation>
+        </message>
+        <message>
+            <source>Path to TypeScript LS (JS/TS). Empty finds or downloads it.</source>
+            <translation>Pfad zu TypeScript LS (JS/TS). Leer sucht oder lädt herunter.</translation>
+        </message>
+        <message>
+            <source>TypeScript LS (JS/TS): Extra Arguments</source>
+            <translation>TypeScript LS (JS/TS): zusätzliche Argumente</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for TypeScript LS (JS/TS).</source>
+            <translation>Zusätzliche Befehlszeilenargumente für TypeScript LS (JS/TS).</translation>
+        </message>
+        <message>
+            <source>HTML LS: Enabled</source>
+            <translation>HTML LS: aktiviert</translation>
+        </message>
+        <message>
+            <source>Start HTML LS for matching files.</source>
+            <translation>Startet HTML LS für passende Dateien.</translation>
+        </message>
+        <message>
+            <source>HTML LS: Executable</source>
+            <translation>HTML LS: Programm</translation>
+        </message>
+        <message>
+            <source>Path to HTML LS. Empty finds or downloads it.</source>
+            <translation>Pfad zu HTML LS. Leer sucht oder lädt herunter.</translation>
+        </message>
+        <message>
+            <source>HTML LS: Extra Arguments</source>
+            <translation>HTML LS: zusätzliche Argumente</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for HTML LS.</source>
+            <translation>Zusätzliche Befehlszeilenargumente für HTML LS.</translation>
+        </message>
+        <message>
+            <source>CSS LS: Enabled</source>
+            <translation>CSS LS: aktiviert</translation>
+        </message>
+        <message>
+            <source>Start CSS LS for matching files.</source>
+            <translation>Startet CSS LS für passende Dateien.</translation>
+        </message>
+        <message>
+            <source>CSS LS: Executable</source>
+            <translation>CSS LS: Programm</translation>
+        </message>
+        <message>
+            <source>Path to CSS LS. Empty finds or downloads it.</source>
+            <translation>Pfad zu CSS LS. Leer sucht oder lädt herunter.</translation>
+        </message>
+        <message>
+            <source>CSS LS: Extra Arguments</source>
+            <translation>CSS LS: zusätzliche Argumente</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for CSS LS.</source>
+            <translation>Zusätzliche Befehlszeilenargumente für CSS LS.</translation>
+        </message>
+        <message>
+            <source>JSON LS: Enabled</source>
+            <translation>JSON LS: aktiviert</translation>
+        </message>
+        <message>
+            <source>Start JSON LS for matching files.</source>
+            <translation>Startet JSON LS für passende Dateien.</translation>
+        </message>
+        <message>
+            <source>JSON LS: Executable</source>
+            <translation>JSON LS: Programm</translation>
+        </message>
+        <message>
+            <source>Path to JSON LS. Empty finds or downloads it.</source>
+            <translation>Pfad zu JSON LS. Leer sucht oder lädt herunter.</translation>
+        </message>
+        <message>
+            <source>JSON LS: Extra Arguments</source>
+            <translation>JSON LS: zusätzliche Argumente</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for JSON LS.</source>
+            <translation>Zusätzliche Befehlszeilenargumente für JSON LS.</translation>
+        </message>
+        <message>
+            <source>Bash LS: Enabled</source>
+            <translation>Bash LS: aktiviert</translation>
+        </message>
+        <message>
+            <source>Start Bash LS for matching files.</source>
+            <translation>Startet Bash LS für passende Dateien.</translation>
+        </message>
+        <message>
+            <source>Bash LS: Executable</source>
+            <translation>Bash LS: Programm</translation>
+        </message>
+        <message>
+            <source>Path to Bash LS. Empty finds or downloads it.</source>
+            <translation>Pfad zu Bash LS. Leer sucht oder lädt herunter.</translation>
+        </message>
+        <message>
+            <source>Bash LS: Extra Arguments</source>
+            <translation>Bash LS: zusätzliche Argumente</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Bash LS.</source>
+            <translation>Zusätzliche Befehlszeilenargumente für Bash LS.</translation>
+        </message>
+        <message>
+            <source>YAML LS: Enabled</source>
+            <translation>YAML LS: aktiviert</translation>
+        </message>
+        <message>
+            <source>Start YAML LS for matching files.</source>
+            <translation>Startet YAML LS für passende Dateien.</translation>
+        </message>
+        <message>
+            <source>YAML LS: Executable</source>
+            <translation>YAML LS: Programm</translation>
+        </message>
+        <message>
+            <source>Path to YAML LS. Empty finds or downloads it.</source>
+            <translation>Pfad zu YAML LS. Leer sucht oder lädt herunter.</translation>
+        </message>
+        <message>
+            <source>YAML LS: Extra Arguments</source>
+            <translation>YAML LS: zusätzliche Argumente</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for YAML LS.</source>
+            <translation>Zusätzliche Befehlszeilenargumente für YAML LS.</translation>
+        </message>
+        <message>
+            <source>Intelephense (PHP): Enabled</source>
+            <translation>Intelephense (PHP): aktiviert</translation>
+        </message>
+        <message>
+            <source>Start Intelephense (PHP) for matching files.</source>
+            <translation>Startet Intelephense (PHP) für passende Dateien.</translation>
+        </message>
+        <message>
+            <source>Intelephense (PHP): Executable</source>
+            <translation>Intelephense (PHP): Programm</translation>
+        </message>
+        <message>
+            <source>Path to Intelephense (PHP). Empty finds or downloads it.</source>
+            <translation>Pfad zu Intelephense (PHP). Leer sucht oder lädt herunter.</translation>
+        </message>
+        <message>
+            <source>Intelephense (PHP): Extra Arguments</source>
+            <translation>Intelephense (PHP): zusätzliche Argumente</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Intelephense (PHP).</source>
+            <translation>Zusätzliche Befehlszeilenargumente für Intelephense (PHP).</translation>
+        </message>
+        <message>
+            <source>Dockerfile LS: Enabled</source>
+            <translation>Dockerfile LS: aktiviert</translation>
+        </message>
+        <message>
+            <source>Start Dockerfile LS for matching files.</source>
+            <translation>Startet Dockerfile LS für passende Dateien.</translation>
+        </message>
+        <message>
+            <source>Dockerfile LS: Executable</source>
+            <translation>Dockerfile LS: Programm</translation>
+        </message>
+        <message>
+            <source>Path to Dockerfile LS. Empty finds or downloads it.</source>
+            <translation>Pfad zu Dockerfile LS. Leer sucht oder lädt herunter.</translation>
+        </message>
+        <message>
+            <source>Dockerfile LS: Extra Arguments</source>
+            <translation>Dockerfile LS: zusätzliche Argumente</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Dockerfile LS.</source>
+            <translation>Zusätzliche Befehlszeilenargumente für Dockerfile LS.</translation>
+        </message>
+        <message>
+            <source>gopls (Go): Enabled</source>
+            <translation>gopls (Go): aktiviert</translation>
+        </message>
+        <message>
+            <source>Start gopls (Go) for matching files.</source>
+            <translation>Startet gopls (Go) für passende Dateien.</translation>
+        </message>
+        <message>
+            <source>gopls (Go): Executable</source>
+            <translation>gopls (Go): Programm</translation>
+        </message>
+        <message>
+            <source>Path to gopls (Go). Empty finds or downloads it.</source>
+            <translation>Pfad zu gopls (Go). Leer sucht oder lädt herunter.</translation>
+        </message>
+        <message>
+            <source>gopls (Go): Extra Arguments</source>
+            <translation>gopls (Go): zusätzliche Argumente</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for gopls (Go).</source>
+            <translation>Zusätzliche Befehlszeilenargumente für gopls (Go).</translation>
+        </message>
+        <message>
+            <source>rust-analyzer (Rust): Enabled</source>
+            <translation>rust-analyzer (Rust): aktiviert</translation>
+        </message>
+        <message>
+            <source>Start rust-analyzer (Rust) for matching files.</source>
+            <translation>Startet rust-analyzer (Rust) für passende Dateien.</translation>
+        </message>
+        <message>
+            <source>rust-analyzer (Rust): Executable</source>
+            <translation>rust-analyzer (Rust): Programm</translation>
+        </message>
+        <message>
+            <source>Path to rust-analyzer (Rust). Empty finds or downloads it.</source>
+            <translation>Pfad zu rust-analyzer (Rust). Leer sucht oder lädt herunter.</translation>
+        </message>
+        <message>
+            <source>rust-analyzer (Rust): Extra Arguments</source>
+            <translation>rust-analyzer (Rust): zusätzliche Argumente</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for rust-analyzer (Rust).</source>
+            <translation>Zusätzliche Befehlszeilenargumente für rust-analyzer (Rust).</translation>
+        </message>
+        <message>
+            <source>Lua LS: Enabled</source>
+            <translation>Lua LS: aktiviert</translation>
+        </message>
+        <message>
+            <source>Start Lua LS for matching files.</source>
+            <translation>Startet Lua LS für passende Dateien.</translation>
+        </message>
+        <message>
+            <source>Lua LS: Executable</source>
+            <translation>Lua LS: Programm</translation>
+        </message>
+        <message>
+            <source>Path to Lua LS. Empty finds or downloads it.</source>
+            <translation>Pfad zu Lua LS. Leer sucht oder lädt herunter.</translation>
+        </message>
+        <message>
+            <source>Lua LS: Extra Arguments</source>
+            <translation>Lua LS: zusätzliche Argumente</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Lua LS.</source>
+            <translation>Zusätzliche Befehlszeilenargumente für Lua LS.</translation>
+        </message>
+        <message>
+            <source>SourceKit-LSP (Swift): Enabled</source>
+            <translation>SourceKit-LSP (Swift): aktiviert</translation>
+        </message>
+        <message>
+            <source>Start SourceKit-LSP (Swift) for matching files.</source>
+            <translation>Startet SourceKit-LSP (Swift) für passende Dateien.</translation>
+        </message>
+        <message>
+            <source>SourceKit-LSP (Swift): Executable</source>
+            <translation>SourceKit-LSP (Swift): Programm</translation>
+        </message>
+        <message>
+            <source>Path to SourceKit-LSP (Swift). Empty finds or downloads it.</source>
+            <translation>Pfad zu SourceKit-LSP (Swift). Leer sucht oder lädt herunter.</translation>
+        </message>
+        <message>
+            <source>SourceKit-LSP (Swift): Extra Arguments</source>
+            <translation>SourceKit-LSP (Swift): zusätzliche Argumente</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for SourceKit-LSP (Swift).</source>
+            <translation>Zusätzliche Befehlszeilenargumente für SourceKit-LSP (Swift).</translation>
+        </message>
+        <message>
+            <source>Dart LS: Enabled</source>
+            <translation>Dart LS: aktiviert</translation>
+        </message>
+        <message>
+            <source>Start Dart LS for matching files.</source>
+            <translation>Startet Dart LS für passende Dateien.</translation>
+        </message>
+        <message>
+            <source>Dart LS: Executable</source>
+            <translation>Dart LS: Programm</translation>
+        </message>
+        <message>
+            <source>Path to Dart LS. Empty finds or downloads it.</source>
+            <translation>Pfad zu Dart LS. Leer sucht oder lädt herunter.</translation>
+        </message>
+        <message>
+            <source>Dart LS: Extra Arguments</source>
+            <translation>Dart LS: zusätzliche Argumente</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Dart LS.</source>
+            <translation>Zusätzliche Befehlszeilenargumente für Dart LS.</translation>
+        </message>
+        <message>
+            <source>ZLS (Zig): Enabled</source>
+            <translation>ZLS (Zig): aktiviert</translation>
+        </message>
+        <message>
+            <source>Start ZLS (Zig) for matching files.</source>
+            <translation>Startet ZLS (Zig) für passende Dateien.</translation>
+        </message>
+        <message>
+            <source>ZLS (Zig): Executable</source>
+            <translation>ZLS (Zig): Programm</translation>
+        </message>
+        <message>
+            <source>Path to ZLS (Zig). Empty finds or downloads it.</source>
+            <translation>Pfad zu ZLS (Zig). Leer sucht oder lädt herunter.</translation>
+        </message>
+        <message>
+            <source>ZLS (Zig): Extra Arguments</source>
+            <translation>ZLS (Zig): zusätzliche Argumente</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for ZLS (Zig).</source>
+            <translation>Zusätzliche Befehlszeilenargumente für ZLS (Zig).</translation>
         </message>
     </context>
     <context>
@@ -7224,6 +9935,668 @@ Erfordert %1</translation>
         </message>
     </context>
     <context>
+        <name>SimpleTerminal</name>
+        <message>
+            <source>Stop (Ctrl+C)</source>
+            <translation>Beenden (Ctrl+C)</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>Löschen</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Beenden</translation>
+        </message>
+        <message>
+            <source>Stop '%1'?</source>
+            <translation>„%1“ beenden?</translation>
+        </message>
+        <message>
+            <source>^C</source>
+            <translation>^C</translation>
+        </message>
+        <message>
+            <source>cd: no such directory: %1</source>
+            <translation>cd: Verzeichnis nicht gefunden: %1</translation>
+        </message>
+        <message>
+            <source>● exited with code %1 in %2 s</source>
+            <translation>● mit Code %1 nach %2 s beendet</translation>
+        </message>
+        <message>
+            <source>Failed to start: %1</source>
+            <translation>Start fehlgeschlagen: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>Snippets</name>
+        <message>
+            <source>Allocate Memory</source>
+            <translation>Speicher reservieren</translation>
+        </message>
+        <message>
+            <source>Arrow Function</source>
+            <translation>Pfeilfunktion</translation>
+        </message>
+        <message>
+            <source>Async Function</source>
+            <translation>Asynchrone Funktion</translation>
+        </message>
+        <message>
+            <source>Async Method</source>
+            <translation>Asynchrone Methode</translation>
+        </message>
+        <message>
+            <source>Base Image</source>
+            <translation>Basis-Image</translation>
+        </message>
+        <message>
+            <source>Begin-Rescue</source>
+            <translation>begin-rescue</translation>
+        </message>
+        <message>
+            <source>CMake Minimum Version</source>
+            <translation>CMake-Mindestversion</translation>
+        </message>
+        <message>
+            <source>Case Class</source>
+            <translation>Case-Klasse</translation>
+        </message>
+        <message>
+            <source>Case Label</source>
+            <translation>case-Marke</translation>
+        </message>
+        <message>
+            <source>Center Content</source>
+            <translation>Inhalt zentrieren</translation>
+        </message>
+        <message>
+            <source>Class</source>
+            <translation>Klasse</translation>
+        </message>
+        <message>
+            <source>Code Block</source>
+            <translation>Codeblock</translation>
+        </message>
+        <message>
+            <source>Collapsible Section</source>
+            <translation>Ausklappbarer Abschnitt</translation>
+        </message>
+        <message>
+            <source>Command-Line Arguments</source>
+            <translation>Befehlszeilenargumente</translation>
+        </message>
+        <message>
+            <source>Comment</source>
+            <translation>Kommentar</translation>
+        </message>
+        <message>
+            <source>Conditional Expression</source>
+            <translation>Bedingter Ausdruck</translation>
+        </message>
+        <message>
+            <source>Console.WriteLine</source>
+            <translation>Console.WriteLine</translation>
+        </message>
+        <message>
+            <source>Constant</source>
+            <translation>Konstante</translation>
+        </message>
+        <message>
+            <source>Constructor</source>
+            <translation>Konstruktor</translation>
+        </message>
+        <message>
+            <source>Copy Files</source>
+            <translation>Dateien kopieren</translation>
+        </message>
+        <message>
+            <source>Create Index</source>
+            <translation>Index erstellen</translation>
+        </message>
+        <message>
+            <source>Create Table</source>
+            <translation>Tabelle erstellen</translation>
+        </message>
+        <message>
+            <source>Custom Property</source>
+            <translation>Benutzerdefinierte Eigenschaft</translation>
+        </message>
+        <message>
+            <source>Data Class</source>
+            <translation>Datenklasse</translation>
+        </message>
+        <message>
+            <source>Data Type</source>
+            <translation>Datentyp</translation>
+        </message>
+        <message>
+            <source>Define Macro</source>
+            <translation>Makro definieren</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Löschen</translation>
+        </message>
+        <message>
+            <source>Dependency</source>
+            <translation>Abhängigkeit</translation>
+        </message>
+        <message>
+            <source>Dictionary Comprehension</source>
+            <translation>Dictionary-Comprehension</translation>
+        </message>
+        <message>
+            <source>Do-While Loop</source>
+            <translation>do-while-Schleife</translation>
+        </message>
+        <message>
+            <source>Docker Compose Service</source>
+            <translation>Docker-Compose-Dienst</translation>
+        </message>
+        <message>
+            <source>Dump Variable</source>
+            <translation>Variable ausgeben</translation>
+        </message>
+        <message>
+            <source>Else If</source>
+            <translation>else if</translation>
+        </message>
+        <message>
+            <source>Enhanced For</source>
+            <translation>Erweitertes for</translation>
+        </message>
+        <message>
+            <source>Enum</source>
+            <translation>Aufzählung</translation>
+        </message>
+        <message>
+            <source>Environment Variable</source>
+            <translation>Umgebungsvariable</translation>
+        </message>
+        <message>
+            <source>Export Default</source>
+            <translation>Standardexport</translation>
+        </message>
+        <message>
+            <source>Fetch Request</source>
+            <translation>Fetch-Anfrage</translation>
+        </message>
+        <message>
+            <source>Find Package</source>
+            <translation>Paket suchen</translation>
+        </message>
+        <message>
+            <source>Flex Container</source>
+            <translation>Flex-Container</translation>
+        </message>
+        <message>
+            <source>Font Face</source>
+            <translation>Schriftdefinition</translation>
+        </message>
+        <message>
+            <source>For Loop</source>
+            <translation>for-Schleife</translation>
+        </message>
+        <message>
+            <source>For Loop with Index</source>
+            <translation>for-Schleife mit Index</translation>
+        </message>
+        <message>
+            <source>For Range Loop</source>
+            <translation>for-Schleife über Bereich</translation>
+        </message>
+        <message>
+            <source>For-Each Loop</source>
+            <translation>for-each-Schleife</translation>
+        </message>
+        <message>
+            <source>For-In Loop</source>
+            <translation>for-in-Schleife</translation>
+        </message>
+        <message>
+            <source>For-Of Loop</source>
+            <translation>for-of-Schleife</translation>
+        </message>
+        <message>
+            <source>Foreach</source>
+            <translation>foreach</translation>
+        </message>
+        <message>
+            <source>Form</source>
+            <translation>Formular</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>Funktion</translation>
+        </message>
+        <message>
+            <source>GitHub Actions Workflow</source>
+            <translation>GitHub-Actions-Workflow</translation>
+        </message>
+        <message>
+            <source>Goroutine</source>
+            <translation>Goroutine</translation>
+        </message>
+        <message>
+            <source>Gradle Task</source>
+            <translation>Gradle-Aufgabe</translation>
+        </message>
+        <message>
+            <source>Grid Container</source>
+            <translation>Grid-Container</translation>
+        </message>
+        <message>
+            <source>Guard</source>
+            <translation>guard</translation>
+        </message>
+        <message>
+            <source>HTML Document</source>
+            <translation>HTML-Dokument</translation>
+        </message>
+        <message>
+            <source>If</source>
+            <translation>if</translation>
+        </message>
+        <message>
+            <source>If / Else</source>
+            <translation>if / else</translation>
+        </message>
+        <message>
+            <source>If Let</source>
+            <translation>if let</translation>
+        </message>
+        <message>
+            <source>If Statement</source>
+            <translation>if-Anweisung</translation>
+        </message>
+        <message>
+            <source>If-Else Statement</source>
+            <translation>if-else-Anweisung</translation>
+        </message>
+        <message>
+            <source>Image</source>
+            <translation>Bild</translation>
+        </message>
+        <message>
+            <source>Implementation</source>
+            <translation>Implementierung</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>Import</translation>
+        </message>
+        <message>
+            <source>Import Default</source>
+            <translation>Standardimport</translation>
+        </message>
+        <message>
+            <source>Import From</source>
+            <translation>Import aus</translation>
+        </message>
+        <message>
+            <source>Include</source>
+            <translation>include</translation>
+        </message>
+        <message>
+            <source>Include Directories</source>
+            <translation>Include-Verzeichnisse</translation>
+        </message>
+        <message>
+            <source>Include Guard</source>
+            <translation>Include-Guard</translation>
+        </message>
+        <message>
+            <source>Include Mixin</source>
+            <translation>Mixin einbinden</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Einfügen</translation>
+        </message>
+        <message>
+            <source>Interface</source>
+            <translation>Schnittstelle</translation>
+        </message>
+        <message>
+            <source>Join</source>
+            <translation>Join</translation>
+        </message>
+        <message>
+            <source>Keyframes</source>
+            <translation>Keyframes</translation>
+        </message>
+        <message>
+            <source>Lambda</source>
+            <translation>Lambda</translation>
+        </message>
+        <message>
+            <source>Link</source>
+            <translation>Link</translation>
+        </message>
+        <message>
+            <source>Link Libraries</source>
+            <translation>Bibliotheken verknüpfen</translation>
+        </message>
+        <message>
+            <source>List Comprehension</source>
+            <translation>List-Comprehension</translation>
+        </message>
+        <message>
+            <source>Main</source>
+            <translation>main</translation>
+        </message>
+        <message>
+            <source>Main Function</source>
+            <translation>main-Funktion</translation>
+        </message>
+        <message>
+            <source>Main Guard</source>
+            <translation>main-Guard</translation>
+        </message>
+        <message>
+            <source>Match Expression</source>
+            <translation>match-Ausdruck</translation>
+        </message>
+        <message>
+            <source>Media Query</source>
+            <translation>Media Query</translation>
+        </message>
+        <message>
+            <source>Method</source>
+            <translation>Methode</translation>
+        </message>
+        <message>
+            <source>Mixin</source>
+            <translation>Mixin</translation>
+        </message>
+        <message>
+            <source>Module</source>
+            <translation>Modul</translation>
+        </message>
+        <message>
+            <source>Namespace</source>
+            <translation>Namespace</translation>
+        </message>
+        <message>
+            <source>Node.js Image</source>
+            <translation>Node.js-Image</translation>
+        </message>
+        <message>
+            <source>Note</source>
+            <translation>Hinweis</translation>
+        </message>
+        <message>
+            <source>Object</source>
+            <translation>object</translation>
+        </message>
+        <message>
+            <source>Open File</source>
+            <translation>Datei öffnen</translation>
+        </message>
+        <message>
+            <source>PHP Tag</source>
+            <translation>PHP-Tag</translation>
+        </message>
+        <message>
+            <source>Phony Target</source>
+            <translation>Phony-Ziel</translation>
+        </message>
+        <message>
+            <source>Pragma Once</source>
+            <translation>pragma once</translation>
+        </message>
+        <message>
+            <source>Print Error to Console</source>
+            <translation>Fehler in der Konsole ausgeben</translation>
+        </message>
+        <message>
+            <source>Print Formatted</source>
+            <translation>Formatiert ausgeben</translation>
+        </message>
+        <message>
+            <source>Print to Console</source>
+            <translation>In der Konsole ausgeben</translation>
+        </message>
+        <message>
+            <source>Project Skeleton</source>
+            <translation>Projektgerüst</translation>
+        </message>
+        <message>
+            <source>Promise</source>
+            <translation>Promise</translation>
+        </message>
+        <message>
+            <source>Property</source>
+            <translation>Eigenschaft</translation>
+        </message>
+        <message>
+            <source>Public Function</source>
+            <translation>Öffentliche Funktion</translation>
+        </message>
+        <message>
+            <source>Range-based For</source>
+            <translation>Bereichsbasiertes for</translation>
+        </message>
+        <message>
+            <source>React Function Component</source>
+            <translation>React-Funktionskomponente</translation>
+        </message>
+        <message>
+            <source>Read Lines</source>
+            <translation>Zeilen lesen</translation>
+        </message>
+        <message>
+            <source>Record</source>
+            <translation>Record</translation>
+        </message>
+        <message>
+            <source>Return Error</source>
+            <translation>Fehler zurückgeben</translation>
+        </message>
+        <message>
+            <source>Reverse For Loop</source>
+            <translation>Rückwärts-for-Schleife</translation>
+        </message>
+        <message>
+            <source>Run Command</source>
+            <translation>Befehl ausführen</translation>
+        </message>
+        <message>
+            <source>Script Tag</source>
+            <translation>Script-Tag</translation>
+        </message>
+        <message>
+            <source>Select</source>
+            <translation>SELECT</translation>
+        </message>
+        <message>
+            <source>Set Interval</source>
+            <translation>setInterval</translation>
+        </message>
+        <message>
+            <source>Set Timeout</source>
+            <translation>setTimeout</translation>
+        </message>
+        <message>
+            <source>Shared Pointer</source>
+            <translation>Gemeinsamer Zeiger</translation>
+        </message>
+        <message>
+            <source>Shebang</source>
+            <translation>Shebang</translation>
+        </message>
+        <message>
+            <source>Stateless Widget</source>
+            <translation>Zustandsloses Widget</translation>
+        </message>
+        <message>
+            <source>Struct</source>
+            <translation>Struktur</translation>
+        </message>
+        <message>
+            <source>Stylesheet Link</source>
+            <translation>Stylesheet-Link</translation>
+        </message>
+        <message>
+            <source>Switch</source>
+            <translation>switch</translation>
+        </message>
+        <message>
+            <source>Switch Statement</source>
+            <translation>switch-Anweisung</translation>
+        </message>
+        <message>
+            <source>System.out.println</source>
+            <translation>System.out.println</translation>
+        </message>
+        <message>
+            <source>TODO Comment</source>
+            <translation>TODO-Kommentar</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>Tabelle</translation>
+        </message>
+        <message>
+            <source>Target</source>
+            <translation>Ziel</translation>
+        </message>
+        <message>
+            <source>Task List</source>
+            <translation>Aufgabenliste</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>Vorlage</translation>
+        </message>
+        <message>
+            <source>Test Case</source>
+            <translation>Testfall</translation>
+        </message>
+        <message>
+            <source>Test Function</source>
+            <translation>Testfunktion</translation>
+        </message>
+        <message>
+            <source>Test Module</source>
+            <translation>Testmodul</translation>
+        </message>
+        <message>
+            <source>Test Suite</source>
+            <translation>Testsuite</translation>
+        </message>
+        <message>
+            <source>Trait</source>
+            <translation>Trait</translation>
+        </message>
+        <message>
+            <source>Try / Catch</source>
+            <translation>try / catch</translation>
+        </message>
+        <message>
+            <source>Try / Except</source>
+            <translation>try / except</translation>
+        </message>
+        <message>
+            <source>Try-Catch</source>
+            <translation>try-catch</translation>
+        </message>
+        <message>
+            <source>Try-Catch-Finally</source>
+            <translation>try-catch-finally</translation>
+        </message>
+        <message>
+            <source>Try-Except-Finally</source>
+            <translation>try-except-finally</translation>
+        </message>
+        <message>
+            <source>Type Alias</source>
+            <translation>Typalias</translation>
+        </message>
+        <message>
+            <source>Typed Function</source>
+            <translation>Typisierte Funktion</translation>
+        </message>
+        <message>
+            <source>Unique Pointer</source>
+            <translation>Eindeutiger Zeiger</translation>
+        </message>
+        <message>
+            <source>Unless</source>
+            <translation>unless</translation>
+        </message>
+        <message>
+            <source>Update</source>
+            <translation>UPDATE</translation>
+        </message>
+        <message>
+            <source>Using Statement</source>
+            <translation>using-Anweisung</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>Variable</translation>
+        </message>
+        <message>
+            <source>Vector</source>
+            <translation>Vector</translation>
+        </message>
+        <message>
+            <source>Vue Component</source>
+            <translation>Vue-Komponente</translation>
+        </message>
+        <message>
+            <source>When</source>
+            <translation>when</translation>
+        </message>
+        <message>
+            <source>While Loop</source>
+            <translation>while-Schleife</translation>
+        </message>
+        <message>
+            <source>With</source>
+            <translation>with</translation>
+        </message>
+        <message>
+            <source>add_executable</source>
+            <translation>add_executable</translation>
+        </message>
+        <message>
+            <source>add_library</source>
+            <translation>add_library</translation>
+        </message>
+        <message>
+            <source>printf</source>
+            <translation>printf</translation>
+        </message>
+        <message>
+            <source>println</source>
+            <translation>println</translation>
+        </message>
+        <message>
+            <source>std::cout</source>
+            <translation>std::cout</translation>
+        </message>
+        <message>
+            <source>useEffect Hook</source>
+            <translation>useEffect-Hook</translation>
+        </message>
+        <message>
+            <source>useMemo Hook</source>
+            <translation>useMemo-Hook</translation>
+        </message>
+        <message>
+            <source>useRef Hook</source>
+            <translation>useRef-Hook</translation>
+        </message>
+        <message>
+            <source>useState Hook</source>
+            <translation>useState-Hook</translation>
+        </message>
+    </context>
+    <context>
         <name>TerminalPanel</name>
         <message>
             <source>New Terminal (Ctrl+Shift+`)</source>
@@ -7261,28 +10634,8 @@ Erfordert %1</translation>
     <context>
         <name>TerminalWidget</name>
         <message>
-            <source>Stop (Ctrl+C)</source>
-            <translation>Beenden (Ctrl+C)</translation>
-        </message>
-        <message>
-            <source>Clear</source>
-            <translation>Löschen</translation>
-        </message>
-        <message>
-            <source>^C</source>
-            <translation>^C</translation>
-        </message>
-        <message>
-            <source>cd: no such directory: %1</source>
-            <translation>cd: Verzeichnis nicht gefunden: %1</translation>
-        </message>
-        <message>
             <source>● exited with code %1 in %2 s</source>
             <translation>● mit Code %1 nach %2 s beendet</translation>
-        </message>
-        <message>
-            <source>Failed to start: %1</source>
-            <translation>Start fehlgeschlagen: %1</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -7291,6 +10644,34 @@ Erfordert %1</translation>
         <message>
             <source>Stop '%1'?</source>
             <translation>„%1“ beenden?</translation>
+        </message>
+        <message>
+            <source>Reused by the next task or run. Press any key to open a shell here.</source>
+            <translation>Wird von der nächsten Aufgabe oder Ausführung wiederverwendet. Drücken Sie eine Taste, um hier eine Shell zu öffnen.</translation>
+        </message>
+        <message>
+            <source>The shell exited with code %1. Press any key to start a new one.</source>
+            <translation>Die Shell wurde mit Code %1 beendet. Drücken Sie eine Taste, um eine neue zu starten.</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Kopieren</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>Einfügen</translation>
+        </message>
+        <message>
+            <source>Select All</source>
+            <translation>Alles auswählen</translation>
+        </message>
+        <message>
+            <source>Clear Terminal</source>
+            <translation>Terminal leeren</translation>
+        </message>
+        <message>
+            <source>Start Shell</source>
+            <translation>Shell starten</translation>
         </message>
     </context>
     <context>
@@ -7370,6 +10751,155 @@ Erfordert %1</translation>
         <message>
             <source>UTF-8 with BOM</source>
             <translation>UTF-8 mit BOM</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextTools</name>
+        <message>
+            <source>Select some text first.</source>
+            <translation>Wähle zuerst Text aus.</translation>
+        </message>
+        <message>
+            <source>Select a Markdown table first.</source>
+            <translation>Wähle zuerst eine Markdown-Tabelle aus.</translation>
+        </message>
+        <message>
+            <source>Invalid XML: %1 (line %2)</source>
+            <translation>Ungültiges XML: %1 (Zeile %2)</translation>
+        </message>
+        <message>
+            <source>The text is not valid Base64.</source>
+            <translation>Der Text ist kein gültiges Base64.</translation>
+        </message>
+        <message>
+            <source>The text is not a valid JSON string.</source>
+            <translation>Der Text ist keine gültige JSON-Zeichenfolge.</translation>
+        </message>
+        <message>
+            <source>The text is not valid hexadecimal.</source>
+            <translation>Der Text ist kein gültiges Hexadezimal.</translation>
+        </message>
+        <message>
+            <source>The text is not a JSON Web Token.</source>
+            <translation>Der Text ist kein JSON Web Token.</translation>
+        </message>
+        <message>
+            <source>First number (and optional step, like 10 5):</source>
+            <translation>Erste Zahl (und optional die Schrittweite, z. B. 10 5):</translation>
+        </message>
+        <message>
+            <source>Select a Unix timestamp first.</source>
+            <translation>Wähle zuerst einen Unix-Zeitstempel aus.</translation>
+        </message>
+        <message>
+            <source>Select a date like 2026-10-02T12:30:00 first.</source>
+            <translation>Wähle zuerst ein Datum wie 2026-10-02T12:30:00 aus.</translation>
+        </message>
+        <message>
+            <source>Text to add at the start of each line:</source>
+            <translation>Text am Anfang jeder Zeile:</translation>
+        </message>
+        <message>
+            <source>Text to add at the end of each line:</source>
+            <translation>Text am Ende jeder Zeile:</translation>
+        </message>
+        <message>
+            <source>Separator:</source>
+            <translation>Trennzeichen:</translation>
+        </message>
+        <message>
+            <source>Split at:</source>
+            <translation>Teilen bei:</translation>
+        </message>
+        <message>
+            <source>Delete the lines that contain:</source>
+            <translation>Zeilen löschen, die Folgendes enthalten:</translation>
+        </message>
+        <message>
+            <source>Keep only the lines that contain:</source>
+            <translation>Nur Zeilen behalten, die Folgendes enthalten:</translation>
+        </message>
+        <message numerus="yes">
+            <source>Deleted %n line(s).</source>
+            <translation>
+                <numerusform>%n Zeile gelöscht.</numerusform>
+                <numerusform>%n Zeilen gelöscht.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Align the lines at:</source>
+            <translation>Zeilen ausrichten an:</translation>
+        </message>
+        <message numerus="yes">
+            <source>Removed %n invisible character(s).</source>
+            <translation>
+                <numerusform>%n unsichtbares Zeichen entfernt.</numerusform>
+                <numerusform>%n unsichtbare Zeichen entfernt.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>%1 lines, %2 words, %3 characters, %4 bytes (UTF-8)</source>
+            <translation>%1 Zeilen, %2 Wörter, %3 Zeichen, %4 Bytes (UTF-8)</translation>
+        </message>
+        <message>
+            <source>Invalid JSON: %1</source>
+            <translation>Ungültiges JSON: %1</translation>
+        </message>
+        <message>
+            <source>The CSV needs a header row and at least one data row.</source>
+            <translation>Die CSV braucht eine Kopfzeile und mindestens eine Datenzeile.</translation>
+        </message>
+        <message>
+            <source>Select a JSON array of objects first.</source>
+            <translation>Wähle zuerst ein JSON-Array aus Objekten aus.</translation>
+        </message>
+        <message>
+            <source>Could not calculate "%1".</source>
+            <translation>„%1“ konnte nicht berechnet werden.</translation>
+        </message>
+        <message>
+            <source>No numbers in the selection.</source>
+            <translation>Keine Zahlen in der Auswahl.</translation>
+        </message>
+        <message>
+            <source>%1 numbers: sum %2, average %3, min %4, max %5</source>
+            <translation>%1 Zahlen: Summe %2, Durchschnitt %3, Minimum %4, Maximum %5</translation>
+        </message>
+        <message>
+            <source>Select a color like #1e90ff first.</source>
+            <translation>Wähle zuerst eine Farbe wie #1e90ff aus.</translation>
+        </message>
+        <message>
+            <source>Select a color like rgb(30, 144, 255) first.</source>
+            <translation>Wähle zuerst eine Farbe wie rgb(30, 144, 255) aus.</translation>
+        </message>
+        <message>
+            <source>Link address:</source>
+            <translation>Linkadresse:</translation>
+        </message>
+        <message>
+            <source>Image path or address:</source>
+            <translation>Bildpfad oder -adresse:</translation>
+        </message>
+        <message>
+            <source>Columns and rows (for example 3x2):</source>
+            <translation>Spalten und Zeilen (zum Beispiel 3x2):</translation>
+        </message>
+        <message>
+            <source>Column %1</source>
+            <translation>Spalte %1</translation>
+        </message>
+        <message>
+            <source>The document has no ## headings yet.</source>
+            <translation>Das Dokument hat noch keine ##-Überschriften.</translation>
+        </message>
+        <message>
+            <source>Language of the code (optional):</source>
+            <translation>Sprache des Codes (optional):</translation>
+        </message>
+        <message>
+            <source>Banner text:</source>
+            <translation>Bannertext:</translation>
         </message>
     </context>
     <context>

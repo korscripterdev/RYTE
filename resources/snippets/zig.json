@@ -1,0 +1,40 @@
+{
+	"Main Function": {
+		"prefix": "main",
+		"body": [
+			"const std = @import(\"std\");",
+			"",
+			"pub fn main() !void {",
+			"\t$0",
+			"}"
+		],
+		"description": "Main Function"
+	},
+	"Function": {
+		"prefix": "fn",
+		"body": [
+			"fn ${1:name}(${2}) ${3:void} {",
+			"\t$0",
+			"}"
+		],
+		"description": "Function"
+	},
+	"For Loop": {
+		"prefix": "for",
+		"body": [
+			"for (${1:items}) |${2:item}| {",
+			"\t$0",
+			"}"
+		],
+		"description": "For Loop"
+	},
+	"Test Function": {
+		"prefix": "test",
+		"body": [
+			"test \"${1:name}\" {",
+			"\t$0",
+			"}"
+		],
+		"description": "Test Function"
+	}
+}

@@ -1,5 +1,8 @@
 #include "editor/CodeHighlighter.h"
 
+#include <QTextBlock>
+#include <QTextDocument>
+
 #include "theme/ThemeManager.h"
 
 #include "definition.h"
@@ -152,8 +155,34 @@ void CodeHighlighter::highlightBlock(const QString &text)
 {
 	m_nonCode.clear();
 	SyntaxHighlighter::highlightBlock(text);
+	const int line = currentBlock().blockNumber();
+	// Semantic tokens and inlay hint gaps go on top of the syntax colors.
+	const auto applyOverlays = [&] {
+		for (const SemanticSpan &span : m_semantic.value(line)) {
+			if (span.start < 0 || span.start >= text.size()) {
+				continue;
+			}
+			const int length = qMin(span.length, int(text.size()) - span.start);
+			for (int i = span.start; i < span.start + length; ++i) {
+				QTextCharFormat f = format(i);
+				f.merge(span.format);
+				setFormat(i, 1, f);
+			}
+		}
+		for (const InlayGap &gap : m_gaps.value(line)) {
+			const int at = qMin(gap.position, int(text.size())) - 1;
+			if (at < 0) {
+				continue;
+			}
+			QTextCharFormat f = format(at);
+			f.setFontLetterSpacingType(QFont::AbsoluteSpacing);
+			f.setFontLetterSpacing(document()->defaultFont().letterSpacing() + gap.width);
+			setFormat(at, 1, f);
+		}
+	};
 	if (!m_bracketColors) {
 		setCurrentBlockState(-1);
+		applyOverlays();
 		return;
 	}
 	// The nesting depth carries over from the previous line through the block state.
@@ -193,4 +222,85 @@ void CodeHighlighter::highlightBlock(const QString &text)
 		setFormat(i, 1, f);
 	}
 	setCurrentBlockState(depth);
+	applyOverlays();
+}
+
+void CodeHighlighter::rehighlightLines(const QSet<int> &lines)
+{
+	for (int line : lines) {
+		const QTextBlock block = document()->findBlockByNumber(line);
+		if (block.isValid()) {
+			rehighlightBlock(block);
+		}
+	}
+}
+
+void CodeHighlighter::setSemanticSpans(const QHash<int, QList<SemanticSpan>> &byLine)
+{
+	QSet<int> changed;
+	for (auto it = m_semantic.constBegin(); it != m_semantic.constEnd(); ++it) {
+		changed.insert(it.key());
+	}
+	for (auto it = byLine.constBegin(); it != byLine.constEnd(); ++it) {
+		changed.insert(it.key());
+	}
+	// Lines whose spans are identical need no work.
+	for (auto it = changed.begin(); it != changed.end();) {
+		const QList<SemanticSpan> a = m_semantic.value(*it);
+		const QList<SemanticSpan> b = byLine.value(*it);
+		bool same = a.size() == b.size();
+		for (int i = 0; same && i < a.size(); ++i) {
+			same = a.at(i).start == b.at(i).start && a.at(i).length == b.at(i).length && a.at(i).format == b.at(i).format;
+		}
+		it = same ? changed.erase(it) : std::next(it);
+	}
+	m_semantic = byLine;
+	rehighlightLines(changed);
+}
+
+void CodeHighlighter::setInlayGaps(const QHash<int, QList<InlayGap>> &byLine)
+{
+	QSet<int> changed;
+	for (auto it = m_gaps.constBegin(); it != m_gaps.constEnd(); ++it) {
+		changed.insert(it.key());
+	}
+	for (auto it = byLine.constBegin(); it != byLine.constEnd(); ++it) {
+		changed.insert(it.key());
+	}
+	for (auto it = changed.begin(); it != changed.end();) {
+		const QList<InlayGap> a = m_gaps.value(*it);
+		const QList<InlayGap> b = byLine.value(*it);
+		bool same = a.size() == b.size();
+		for (int i = 0; same && i < a.size(); ++i) {
+			same = a.at(i).position == b.at(i).position && qFuzzyCompare(a.at(i).width, b.at(i).width);
+		}
+		it = same ? changed.erase(it) : std::next(it);
+	}
+	m_gaps = byLine;
+	rehighlightLines(changed);
+}
+
+void CodeHighlighter::adjustForEdit(int line, int lineDelta)
+{
+	auto shift = [line, lineDelta](auto &map) {
+		std::remove_reference_t<decltype(map)> moved;
+		for (auto it = map.constBegin(); it != map.constEnd(); ++it) {
+			if (it.key() < line) {
+				moved.insert(it.key(), it.value());
+			} else if (it.key() > line) {
+				moved.insert(it.key() + lineDelta, it.value());
+			}
+		}
+		map = moved;
+	};
+	const bool hadGaps = m_gaps.contains(line);
+	shift(m_semantic);
+	shift(m_gaps);
+	// The edited line no longer has a gap; lay it out again.
+	if (hadGaps && lineDelta == 0) {
+		const QTextBlock block = document()->findBlockByNumber(line);
+		if (block.isValid()) {
+			QMetaObject::invokeMethod(this, [this, line] { rehighlightLines({ line }); }, Qt::QueuedConnection);
+		}
+	}
 }

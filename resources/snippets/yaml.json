@@ -1,0 +1,27 @@
+{
+	"GitHub Actions Workflow": {
+		"prefix": "gha",
+		"body": [
+			"name: ${1:CI}",
+			"on: [push, pull_request]",
+			"jobs:",
+			"  ${2:build}:",
+			"    runs-on: ${3:ubuntu-latest}",
+			"    steps:",
+			"      - uses: actions/checkout@v4",
+			"      - run: ${0:echo hello}"
+		],
+		"description": "GitHub Actions Workflow"
+	},
+	"Docker Compose Service": {
+		"prefix": "compose",
+		"body": [
+			"services:",
+			"  ${1:app}:",
+			"    image: ${2:image}",
+			"    ports:",
+			"      - \"${3:8080}:${4:8080}\""
+		],
+		"description": "Docker Compose Service"
+	}
+}

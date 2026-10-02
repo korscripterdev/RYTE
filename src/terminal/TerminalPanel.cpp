@@ -120,7 +120,13 @@ TerminalWidget *TerminalPanel::newTerminal(bool split)
 		child->installEventFilter(this);
 	}
 	connect(terminal, &TerminalWidget::commandFinished, this, &TerminalPanel::commandFinished);
+	connect(terminal, &TerminalWidget::commandFinished, this, [this, terminal](const QString &command, int code) {
+		emit commandCompleted(command, code, terminal->lastCommandOutput());
+	});
 	connect(terminal, &TerminalWidget::commandFinished, this, &TerminalPanel::rebuildList);
+	connect(terminal, &TerminalWidget::titleChanged, this, &TerminalPanel::rebuildList);
+	connect(terminal, &TerminalWidget::openFileRequested, this, &TerminalPanel::openFileRequested);
+	connect(terminal, &TerminalWidget::openUrlRequested, this, &TerminalPanel::openUrlRequested);
 	m_entries << Entry { terminal, group, tr("Terminal %1").arg(++m_counter) };
 	setActive(terminal);
 	return terminal;
@@ -236,14 +242,14 @@ QString TerminalPanel::workingDirectory() const
 	return m_active ? m_active->workingDirectory() : m_cwd;
 }
 
-void TerminalPanel::runCommand(const QString &command, const QString &cwd)
+void TerminalPanel::runCommand(const QString &command, const QString &cwd, bool clearFirst)
 {
-	// A busy terminal keeps running; the new command gets a terminal of its own.
-	TerminalWidget *target = m_active;
-	if (!target || target->isBusy()) {
-		target = nullptr;
+	// Commands never interrupt a running program or type into an interactive shell:
+	// they reuse a finished command's terminal, or get a terminal of their own.
+	TerminalWidget *target = m_active && m_active->canRunCommand() ? m_active.data() : nullptr;
+	if (!target) {
 		for (const Entry &e : std::as_const(m_entries)) {
-			if (e.terminal && !e.terminal->isBusy()) {
+			if (e.terminal && e.terminal->canRunCommand()) {
 				target = e.terminal;
 				break;
 			}
@@ -252,6 +258,9 @@ void TerminalPanel::runCommand(const QString &command, const QString &cwd)
 			target = newTerminal(false);
 		}
 		setActive(target);
+	}
+	if (clearFirst) {
+		target->clear();
 	}
 	target->runCommand(command, cwd);
 	rebuildList();

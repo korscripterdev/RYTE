@@ -119,6 +119,9 @@ void apply(Task &task, const QJsonObject &o)
 	if (o.contains(QStringLiteral("detail"))) {
 		task.detail = o.value(QStringLiteral("detail")).toString();
 	}
+	if (o.contains(QStringLiteral("problemMatcher"))) {
+		task.problemMatcher = o.value(QStringLiteral("problemMatcher"));
+	}
 }
 
 QString quoteArg(const QString &arg)
@@ -253,6 +256,20 @@ QString substitute(const QString &text, const Context &c)
 	QRegularExpressionMatch m;
 	while ((m = env.match(out)).hasMatch()) {
 		out.replace(m.capturedStart(), m.capturedLength(), QProcessEnvironment::systemEnvironment().value(m.captured(1)));
+	}
+	return out;
+}
+
+QList<QJsonValue> problemMatchers(const QList<Task> &tasks, const Task &task)
+{
+	QList<const Task *> order;
+	QStringList visiting;
+	collect(tasks, task, order, visiting);
+	QList<QJsonValue> out;
+	for (const Task *t : order) {
+		if (!t->problemMatcher.isNull() && !t->problemMatcher.isUndefined()) {
+			out << t->problemMatcher;
+		}
 	}
 	return out;
 }

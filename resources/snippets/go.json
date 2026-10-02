@@ -1,0 +1,130 @@
+{
+	"Main Function": {
+		"prefix": "main",
+		"body": [
+			"package main",
+			"",
+			"import \"fmt\"",
+			"",
+			"func main() {",
+			"\t${0:fmt.Println(\"Hello\")}",
+			"}"
+		],
+		"description": "Main Function"
+	},
+	"Function": {
+		"prefix": "func",
+		"body": [
+			"func ${1:name}(${2}) ${3:error} {",
+			"\t$0",
+			"}"
+		],
+		"description": "Function"
+	},
+	"Method": {
+		"prefix": "meth",
+		"body": [
+			"func (${1:r} *${2:Type}) ${3:name}(${4}) ${5:error} {",
+			"\t$0",
+			"}"
+		],
+		"description": "Method"
+	},
+	"For Loop": {
+		"prefix": "for",
+		"body": [
+			"for ${1:i} := 0; $1 < ${2:n}; $1++ {",
+			"\t$0",
+			"}"
+		],
+		"description": "For Loop"
+	},
+	"For Range Loop": {
+		"prefix": "forr",
+		"body": [
+			"for ${1:_}, ${2:v} := range ${3:items} {",
+			"\t$0",
+			"}"
+		],
+		"description": "For Range Loop"
+	},
+	"If Statement": {
+		"prefix": "if",
+		"body": [
+			"if ${1:condition} {",
+			"\t$0",
+			"}"
+		],
+		"description": "If Statement"
+	},
+	"Return Error": {
+		"prefix": "iferr",
+		"body": [
+			"if err != nil {",
+			"\treturn ${1:err}",
+			"}"
+		],
+		"description": "Return Error"
+	},
+	"Switch Statement": {
+		"prefix": "switch",
+		"body": [
+			"switch ${1:value} {",
+			"case ${2:x}:",
+			"\t$0",
+			"default:",
+			"}"
+		],
+		"description": "Switch Statement"
+	},
+	"Struct": {
+		"prefix": "struct",
+		"body": [
+			"type ${1:Name} struct {",
+			"\t${0:Field string}",
+			"}"
+		],
+		"description": "Struct"
+	},
+	"Interface": {
+		"prefix": "interface",
+		"body": [
+			"type ${1:Name} interface {",
+			"\t${0:Method() error}",
+			"}"
+		],
+		"description": "Interface"
+	},
+	"Print Formatted": {
+		"prefix": "pf",
+		"body": [
+			"fmt.Printf(\"${1:%v}\\n\", ${2:value})"
+		],
+		"description": "Print Formatted"
+	},
+	"Print to Console": {
+		"prefix": "pl",
+		"body": [
+			"fmt.Println($0)"
+		],
+		"description": "Print to Console"
+	},
+	"Goroutine": {
+		"prefix": "go",
+		"body": [
+			"go func() {",
+			"\t$0",
+			"}()"
+		],
+		"description": "Goroutine"
+	},
+	"Test Function": {
+		"prefix": "test",
+		"body": [
+			"func Test${1:Name}(t *testing.T) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Test Function"
+	}
+}

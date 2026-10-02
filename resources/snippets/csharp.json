@@ -86,5 +86,111 @@
 			"}"
 		],
 		"description": "Main"
+	},
+	"While Loop": {
+		"prefix": "while",
+		"body": [
+			"while (${1:condition})",
+			"{",
+			"\t$0",
+			"}"
+		],
+		"description": "While Loop"
+	},
+	"If-Else Statement": {
+		"prefix": "ifelse",
+		"body": [
+			"if (${1:condition})",
+			"{",
+			"\t$2",
+			"}",
+			"else",
+			"{",
+			"\t$0",
+			"}"
+		],
+		"description": "If-Else Statement"
+	},
+	"Switch Statement": {
+		"prefix": "switch",
+		"body": [
+			"switch (${1:value})",
+			"{",
+			"\tcase ${2:value}:",
+			"\t\t$0",
+			"\t\tbreak;",
+			"\tdefault:",
+			"\t\tbreak;",
+			"}"
+		],
+		"description": "Switch Statement"
+	},
+	"Interface": {
+		"prefix": "interface",
+		"body": [
+			"public interface ${1:IName}",
+			"{",
+			"\t$0",
+			"}"
+		],
+		"description": "Interface"
+	},
+	"Enum": {
+		"prefix": "enum",
+		"body": [
+			"public enum ${1:Name}",
+			"{",
+			"\t${0:Value}",
+			"}"
+		],
+		"description": "Enum"
+	},
+	"Record": {
+		"prefix": "record",
+		"body": [
+			"public record ${1:Name}(${0:string Value});"
+		],
+		"description": "Record"
+	},
+	"Method": {
+		"prefix": "method",
+		"body": [
+			"public ${1:void} ${2:Name}(${3})",
+			"{",
+			"\t$0",
+			"}"
+		],
+		"description": "Method"
+	},
+	"Using Statement": {
+		"prefix": "using",
+		"body": [
+			"using (var ${1:resource} = ${2:new Resource()})",
+			"{",
+			"\t$0",
+			"}"
+		],
+		"description": "Using Statement"
+	},
+	"Async Method": {
+		"prefix": "async",
+		"body": [
+			"public async Task${1:<T>} ${2:Name}Async(${3})",
+			"{",
+			"\t$0",
+			"}"
+		],
+		"description": "Async Method"
+	},
+	"Test Function": {
+		"prefix": "test",
+		"body": [
+			"[Fact]",
+			"public void ${1:Name}()",
+			"{",
+			"\t$0",
+			"}"
+		],
+		"description": "Test Function"
 	}
 }

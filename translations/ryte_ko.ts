@@ -197,6 +197,54 @@ Ctrl+. 로 빠른 수정</translation>
             <source>Compare Changes</source>
             <translation>변경 사항 비교</translation>
         </message>
+        <message>
+            <source>Could not read %1</source>
+            <translation>%1을(를) 읽을 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>열기</translation>
+        </message>
+        <message>
+            <source>Open the definition (Enter)</source>
+            <translation>정의 열기(Enter)</translation>
+        </message>
+        <message>
+            <source>Close (Escape)</source>
+            <translation>닫기(Esc)</translation>
+        </message>
+        <message>
+            <source>This language server cannot format a selection; use Format Document.</source>
+            <translation>이 언어 서버는 선택 영역을 서식 지정할 수 없습니다. 문서 서식을 사용하세요.</translation>
+        </message>
+        <message>
+            <source>Selection formatted</source>
+            <translation>선택 영역 서식 지정됨</translation>
+        </message>
+        <message>
+            <source>Imports organized</source>
+            <translation>가져오기 정리됨</translation>
+        </message>
+        <message>
+            <source>The language server has nothing to organize.</source>
+            <translation>언어 서버에 정리할 가져오기가 없습니다.</translation>
+        </message>
+        <message>
+            <source>Inline suggestion %1/%2</source>
+            <translation>인라인 제안 %1/%2</translation>
+        </message>
+        <message>
+            <source>No bookmarks in this file. Ctrl+Alt+K adds one.</source>
+            <translation>이 파일에 책갈피가 없습니다. Ctrl+Alt+K로 추가합니다.</translation>
+        </message>
+        <message>
+            <source>No number at the cursor.</source>
+            <translation>커서 위치에 숫자가 없습니다.</translation>
+        </message>
+        <message>
+            <source>Nothing has been edited in this file yet.</source>
+            <translation>이 파일에서 아직 편집한 내용이 없습니다.</translation>
+        </message>
     </context>
     <context>
         <name>CodeEditorTab</name>
@@ -611,6 +659,22 @@ Ctrl+. 로 빠른 수정</translation>
             <translation>새 폴더…</translation>
         </message>
         <message>
+            <source>Find in Folder…</source>
+            <translation>폴더에서 찾기…</translation>
+        </message>
+        <message>
+            <source>Add Folder to Workspace…</source>
+            <translation>작업 영역에 폴더 추가…</translation>
+        </message>
+        <message>
+            <source>Remove Folder from Workspace</source>
+            <translation>작업 영역에서 폴더 제거</translation>
+        </message>
+        <message>
+            <source>Untitled (Workspace)</source>
+            <translation>제목 없음(작업 영역)</translation>
+        </message>
+        <message>
             <source>Rename</source>
             <translation>이름 바꾸기</translation>
         </message>
@@ -765,6 +829,61 @@ Ctrl+. 로 빠른 수정</translation>
             <source>%n file type(s) selected</source>
             <translation>
                 <numerusform>파일 형식 %n개 선택됨</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>FileDecorations</name>
+        <message>
+            <source>Modified</source>
+            <translation>수정됨</translation>
+        </message>
+        <message>
+            <source>Index Added</source>
+            <translation>인덱스에 추가됨</translation>
+        </message>
+        <message>
+            <source>Deleted</source>
+            <translation>삭제됨</translation>
+        </message>
+        <message>
+            <source>Renamed</source>
+            <translation>이름 바뀜</translation>
+        </message>
+        <message>
+            <source>Copied</source>
+            <translation>복사됨</translation>
+        </message>
+        <message>
+            <source>Untracked</source>
+            <translation>추적되지 않음</translation>
+        </message>
+        <message>
+            <source>Conflict</source>
+            <translation>충돌</translation>
+        </message>
+        <message>
+            <source>Contains changes</source>
+            <translation>변경 사항 포함</translation>
+        </message>
+        <message>
+            <source>Contains problems</source>
+            <translation>문제 포함</translation>
+        </message>
+        <message>
+            <source>%1 errors, %2 warnings</source>
+            <translation>오류 %1개, 경고 %2개</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n error(s)</source>
+            <translation>
+                <numerusform>오류 %n개</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n warning(s)</source>
+            <translation>
+                <numerusform>경고 %n개</numerusform>
             </translation>
         </message>
     </context>
@@ -1323,6 +1442,57 @@ Decimal: %3</source>
         </message>
     </context>
     <context>
+        <name>HierarchyPanel</name>
+        <message>
+            <source>Run Show Call Hierarchy (Shift+Alt+H) or Show Type Hierarchy on a symbol.</source>
+            <translation>심볼에서 호출 계층 표시(Shift+Alt+H)나 형식 계층 표시를 실행하세요.</translation>
+        </message>
+        <message>
+            <source>Callers of %1</source>
+            <translation>%1을(를) 호출하는 곳</translation>
+        </message>
+        <message>
+            <source>Show Outgoing Calls</source>
+            <translation>나가는 호출 표시</translation>
+        </message>
+        <message>
+            <source>Calls from %1</source>
+            <translation>%1에서 하는 호출</translation>
+        </message>
+        <message>
+            <source>Show Incoming Calls</source>
+            <translation>들어오는 호출 표시</translation>
+        </message>
+        <message>
+            <source>Supertypes of %1</source>
+            <translation>%1의 상위 형식</translation>
+        </message>
+        <message>
+            <source>Show Subtypes</source>
+            <translation>하위 형식 표시</translation>
+        </message>
+        <message>
+            <source>Subtypes of %1</source>
+            <translation>%1의 하위 형식</translation>
+        </message>
+        <message>
+            <source>Show Supertypes</source>
+            <translation>상위 형식 표시</translation>
+        </message>
+        <message>
+            <source>line %1</source>
+            <translation>%1번 줄</translation>
+        </message>
+        <message>
+            <source>Loading…</source>
+            <translation>불러오는 중…</translation>
+        </message>
+        <message>
+            <source>No results</source>
+            <translation>결과 없음</translation>
+        </message>
+    </context>
+    <context>
         <name>HtmlPreview</name>
         <message>
             <source>Live: reload when the HTML, CSS, JavaScript or images change</source>
@@ -1410,6 +1580,17 @@ Decimal: %3</source>
         <message>
             <source>Next Frame</source>
             <translation>다음 프레임</translation>
+        </message>
+    </context>
+    <context>
+        <name>InlineCompletion::AiProvider</name>
+        <message>
+            <source>Add an Anthropic API key in Settings › AI to use Claude for inline suggestions.</source>
+            <translation>Claude로 인라인 제안을 받으려면 설정 › AI에 Anthropic API 키를 추가하세요.</translation>
+        </message>
+        <message>
+            <source>Asking %1…</source>
+            <translation>%1에 묻는 중…</translation>
         </message>
     </context>
     <context>
@@ -1582,6 +1763,22 @@ Decimal: %3</source>
             <source>idle</source>
             <translation>대기</translation>
         </message>
+        <message>
+            <source>Node.js (npm) was not found on PATH</source>
+            <translation>Node.js(npm)를 PATH에서 찾을 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Go was not found on PATH</source>
+            <translation>Go를 PATH에서 찾을 수 없습니다</translation>
+        </message>
+        <message>
+            <source>no release found for this platform</source>
+            <translation>이 플랫폼용 릴리스를 찾을 수 없습니다</translation>
+        </message>
+        <message>
+            <source>install %1 and make sure it is on PATH</source>
+            <translation>%1을(를) 설치하고 PATH에 있는지 확인하세요</translation>
+        </message>
     </context>
     <context>
         <name>Languages</name>
@@ -1656,6 +1853,10 @@ Decimal: %3</source>
             <translation>참조</translation>
         </message>
         <message>
+            <source>Hierarchy</source>
+            <translation>계층</translation>
+        </message>
+        <message>
             <source>Hide panel (Ctrl+J)</source>
             <translation>패널 숨기기(Ctrl+J)</translation>
         </message>
@@ -1686,6 +1887,14 @@ Decimal: %3</source>
         <message>
             <source>Toggle Secondary Side Bar (Ctrl+Alt+B)</source>
             <translation>보조 사이드바 전환(Ctrl+Alt+B)</translation>
+        </message>
+        <message>
+            <source>Untitled (Workspace)</source>
+            <translation>제목 없음(작업 영역)</translation>
+        </message>
+        <message>
+            <source>%1 (Workspace)</source>
+            <translation>%1(작업 영역)</translation>
         </message>
         <message>
             <source>Visibility</source>
@@ -1768,6 +1977,30 @@ Decimal: %3</source>
             <translation>Ctrl+K, Ctrl+O</translation>
         </message>
         <message>
+            <source>Open Workspace from File…</source>
+            <translation>파일에서 작업 영역 열기…</translation>
+        </message>
+        <message>
+            <source>Open Workspace from File</source>
+            <translation>파일에서 작업 영역 열기</translation>
+        </message>
+        <message>
+            <source>Workspaces (*.code-workspace)</source>
+            <translation>작업 영역(*.code-workspace)</translation>
+        </message>
+        <message>
+            <source>Add Folder to Workspace…</source>
+            <translation>작업 영역에 폴더 추가…</translation>
+        </message>
+        <message>
+            <source>Remove Folder from Workspace…</source>
+            <translation>작업 영역에서 폴더 제거…</translation>
+        </message>
+        <message>
+            <source>Save Workspace As…</source>
+            <translation>다른 이름으로 작업 영역 저장…</translation>
+        </message>
+        <message>
             <source>Open Recent</source>
             <translation>최근 항목 열기</translation>
         </message>
@@ -1818,6 +2051,10 @@ Decimal: %3</source>
         <message>
             <source>Ctrl+,</source>
             <translation>Ctrl+,</translation>
+        </message>
+        <message>
+            <source>Configure User Snippets</source>
+            <translation>사용자 스니펫 구성</translation>
         </message>
         <message>
             <source>Ctrl+K, Ctrl+T</source>
@@ -1990,6 +2227,18 @@ Decimal: %3</source>
         <message>
             <source>Ctrl+P</source>
             <translation>Ctrl+P</translation>
+        </message>
+        <message>
+            <source>New Search Editor</source>
+            <translation>새 검색 에디터</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+J</source>
+            <translation>Ctrl+Shift+J</translation>
+        </message>
+        <message>
+            <source>Open Search in Editor</source>
+            <translation>검색을 에디터에서 열기</translation>
         </message>
         <message>
             <source>Explorer</source>
@@ -2170,6 +2419,42 @@ Decimal: %3</source>
         <message>
             <source>Find All References</source>
             <translation>모든 참조 찾기</translation>
+        </message>
+        <message>
+            <source>Go to Symbol in Workspace…</source>
+            <translation>작업 영역에서 심볼로 이동…</translation>
+        </message>
+        <message>
+            <source>Ctrl+T</source>
+            <translation>Ctrl+T</translation>
+        </message>
+        <message>
+            <source>Show Call Hierarchy</source>
+            <translation>호출 계층 표시</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+H</source>
+            <translation>Shift+Alt+H</translation>
+        </message>
+        <message>
+            <source>Show Incoming Calls</source>
+            <translation>들어오는 호출 표시</translation>
+        </message>
+        <message>
+            <source>Show Outgoing Calls</source>
+            <translation>나가는 호출 표시</translation>
+        </message>
+        <message>
+            <source>Show Type Hierarchy</source>
+            <translation>형식 계층 표시</translation>
+        </message>
+        <message>
+            <source>Show Supertypes</source>
+            <translation>상위 형식 표시</translation>
+        </message>
+        <message>
+            <source>Show Subtypes</source>
+            <translation>하위 형식 표시</translation>
         </message>
         <message>
             <source>Rename Symbol</source>
@@ -2698,20 +2983,6 @@ Decimal: %3</source>
             <translation>Python 인터프리터를 찾는 중…</translation>
         </message>
         <message>
-            <source>Enter interpreter path…</source>
-            <translation>인터프리터 경로 입력…</translation>
-        </message>
-        <message>
-            <source>Create Virtual Environment (.venv)…</source>
-            <translation>가상 환경 만들기(.venv)…</translation>
-        </message>
-        <message numerus="yes">
-            <source>Select Python interpreter (%n found)</source>
-            <translation>
-                <numerusform>Python 인터프리터 선택(%n개 찾음)</numerusform>
-            </translation>
-        </message>
-        <message>
             <source>Open a folder first</source>
             <translation>먼저 폴더를 여세요</translation>
         </message>
@@ -3190,6 +3461,26 @@ Decimal: %3</source>
             <translation>인코딩 선택</translation>
         </message>
         <message>
+            <source>Could not open the workspace: %1</source>
+            <translation>작업 영역을 열 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>Add Folder to Workspace</source>
+            <translation>작업 영역에 폴더 추가</translation>
+        </message>
+        <message>
+            <source>Select a folder to remove from the workspace</source>
+            <translation>작업 영역에서 제거할 폴더 선택</translation>
+        </message>
+        <message>
+            <source>Save Workspace As</source>
+            <translation>다른 이름으로 작업 영역 저장</translation>
+        </message>
+        <message>
+            <source>Could not save the workspace: %1</source>
+            <translation>작업 영역을 저장할 수 없습니다: %1</translation>
+        </message>
+        <message>
             <source>%1: Current ↔ Incoming</source>
             <translation>%1: 현재 ↔ 수신</translation>
         </message>
@@ -3200,6 +3491,10 @@ Decimal: %3</source>
         <message>
             <source>Incoming Change</source>
             <translation>수신 변경 사항</translation>
+        </message>
+        <message>
+            <source>Search results (*.code-search)</source>
+            <translation>검색 결과(*.code-search)</translation>
         </message>
         <message>
             <source>%1 (Working Tree)</source>
@@ -3242,6 +3537,66 @@ Decimal: %3</source>
             <translation>비교 대상</translation>
         </message>
         <message>
+            <source>The language server has no type hierarchy for this file</source>
+            <translation>이 파일의 언어 서버는 형식 계층을 제공하지 않습니다</translation>
+        </message>
+        <message>
+            <source>The language server has no call hierarchy for this file</source>
+            <translation>이 파일의 언어 서버는 호출 계층을 제공하지 않습니다</translation>
+        </message>
+        <message>
+            <source>No symbol at the cursor</source>
+            <translation>커서 위치에 심볼이 없습니다</translation>
+        </message>
+        <message>
+            <source>Open a file with a language server to search its symbols</source>
+            <translation>심볼을 검색하려면 언어 서버가 있는 파일을 여세요</translation>
+        </message>
+        <message>
+            <source>Search symbols in the workspace</source>
+            <translation>작업 영역에서 심볼 검색</translation>
+        </message>
+        <message>
+            <source>Place your %1 snippets here. Each snippet has a name, a "prefix" that triggers it with Tab or in the suggestion list, a "body" and a "description". Use $1, $2 for tab stops, $0 for the final caret position, ${1:label} for placeholders (the same number is edited together) and ${1|one,two|} for choices.</source>
+            <translation>여기에 %1 스니펫을 넣습니다. 각 스니펫에는 이름, Tab이나 제안 목록에서 불러오는 "prefix", "body", "description"이 있습니다. $1, $2는 탭 정지, $0은 마지막 커서 위치, ${1:label}은 자리 표시자(같은 번호는 함께 바뀜), ${1|one,two|}는 선택지입니다.</translation>
+        </message>
+        <message>
+            <source>New Global Snippets file…</source>
+            <translation>새 전역 스니펫 파일…</translation>
+        </message>
+        <message>
+            <source>for every language</source>
+            <translation>모든 언어</translation>
+        </message>
+        <message>
+            <source>New Global Snippets file</source>
+            <translation>새 전역 스니펫 파일</translation>
+        </message>
+        <message>
+            <source>File name</source>
+            <translation>파일 이름</translation>
+        </message>
+        <message>
+            <source>global</source>
+            <translation>전역</translation>
+        </message>
+        <message>
+            <source>New Snippets file for '%1'…</source>
+            <translation>'%1'용 새 스니펫 파일…</translation>
+        </message>
+        <message>
+            <source>New Snippets file</source>
+            <translation>새 스니펫 파일</translation>
+        </message>
+        <message>
+            <source>existing snippets</source>
+            <translation>기존 스니펫</translation>
+        </message>
+        <message>
+            <source>Select snippets file or create snippets</source>
+            <translation>스니펫 파일을 고르거나 새로 만들기</translation>
+        </message>
+        <message>
             <source>tasks.json has an error: %1</source>
             <translation>tasks.json에 오류가 있습니다: %1</translation>
         </message>
@@ -3250,12 +3605,34 @@ Decimal: %3</source>
             <translation>작업: %1</translation>
         </message>
         <message>
+            <source>Problem matcher: %1</source>
+            <translation>문제 매처: %1</translation>
+        </message>
+        <message>
             <source>Open a folder to run its tasks</source>
             <translation>작업을 실행하려면 폴더를 여세요</translation>
         </message>
         <message>
             <source>Select the task to run</source>
             <translation>실행할 작업 선택</translation>
+        </message>
+        <message>
+            <source>%1: %2 errors, %3 warnings</source>
+            <translation>%1: 오류 %2개, 경고 %3개</translation>
+        </message>
+        <message>
+            <source>Enter interpreter path…</source>
+            <translation>인터프리터 경로 입력…</translation>
+        </message>
+        <message>
+            <source>Create Virtual Environment (.venv)…</source>
+            <translation>가상 환경 만들기(.venv)…</translation>
+        </message>
+        <message numerus="yes">
+            <source>Select Python interpreter (%n found)</source>
+            <translation>
+                <numerusform>Python 인터프리터 선택(%n개 찾음)</numerusform>
+            </translation>
         </message>
         <message>
             <source>More…</source>
@@ -3316,6 +3693,1302 @@ Decimal: %3</source>
         <message>
             <source>Save with Encoding</source>
             <translation>인코딩하여 저장</translation>
+        </message>
+        <message>
+            <source>Text Case</source>
+            <translation>대소문자</translation>
+        </message>
+        <message>
+            <source>Encode / Decode</source>
+            <translation>인코딩 / 디코딩</translation>
+        </message>
+        <message>
+            <source>Hash</source>
+            <translation>해시</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>삽입</translation>
+        </message>
+        <message>
+            <source>Whitespace &amp; Unicode</source>
+            <translation>공백과 유니코드</translation>
+        </message>
+        <message>
+            <source>JSON / CSV / XML</source>
+            <translation>JSON / CSV / XML</translation>
+        </message>
+        <message>
+            <source>Numbers &amp; Units</source>
+            <translation>숫자와 단위</translation>
+        </message>
+        <message>
+            <source>Markdown</source>
+            <translation>Markdown</translation>
+        </message>
+        <message>
+            <source>Transform to Constant Case</source>
+            <translation>상수 표기법으로 변환</translation>
+        </message>
+        <message>
+            <source>Transform to Dot Case</source>
+            <translation>점 표기법으로 변환</translation>
+        </message>
+        <message>
+            <source>Transform to Path Case</source>
+            <translation>경로 표기법으로 변환</translation>
+        </message>
+        <message>
+            <source>Transform to Train Case</source>
+            <translation>트레인 표기법으로 변환</translation>
+        </message>
+        <message>
+            <source>Transform to Flat Case</source>
+            <translation>붙여 쓰기 소문자로 변환</translation>
+        </message>
+        <message>
+            <source>Transform to Sentence Case</source>
+            <translation>문장 표기법으로 변환</translation>
+        </message>
+        <message>
+            <source>Swap Case</source>
+            <translation>대소문자 바꾸기</translation>
+        </message>
+        <message>
+            <source>Capitalize First Letter</source>
+            <translation>첫 글자 대문자로</translation>
+        </message>
+        <message>
+            <source>Lowercase First Letter</source>
+            <translation>첫 글자 소문자로</translation>
+        </message>
+        <message>
+            <source>Base64 Encode</source>
+            <translation>Base64 인코딩</translation>
+        </message>
+        <message>
+            <source>Base64 Decode</source>
+            <translation>Base64 디코딩</translation>
+        </message>
+        <message>
+            <source>URL Encode</source>
+            <translation>URL 인코딩</translation>
+        </message>
+        <message>
+            <source>URL Decode</source>
+            <translation>URL 디코딩</translation>
+        </message>
+        <message>
+            <source>HTML Escape</source>
+            <translation>HTML 이스케이프</translation>
+        </message>
+        <message>
+            <source>HTML Unescape</source>
+            <translation>HTML 이스케이프 해제</translation>
+        </message>
+        <message>
+            <source>Escape as JSON String</source>
+            <translation>JSON 문자열로 이스케이프</translation>
+        </message>
+        <message>
+            <source>Unescape JSON String</source>
+            <translation>JSON 문자열 이스케이프 해제</translation>
+        </message>
+        <message>
+            <source>Escape Unicode (\uXXXX)</source>
+            <translation>유니코드 이스케이프(\uXXXX)</translation>
+        </message>
+        <message>
+            <source>Unescape Unicode (\uXXXX)</source>
+            <translation>유니코드 이스케이프 해제(\uXXXX)</translation>
+        </message>
+        <message>
+            <source>Hex Encode</source>
+            <translation>16진수 인코딩</translation>
+        </message>
+        <message>
+            <source>Hex Decode</source>
+            <translation>16진수 디코딩</translation>
+        </message>
+        <message>
+            <source>ROT13</source>
+            <translation>ROT13</translation>
+        </message>
+        <message>
+            <source>Escape Regular Expression</source>
+            <translation>정규식 이스케이프</translation>
+        </message>
+        <message>
+            <source>Decode JWT</source>
+            <translation>JWT 디코딩</translation>
+        </message>
+        <message>
+            <source>MD5 Hash</source>
+            <translation>MD5 해시</translation>
+        </message>
+        <message>
+            <source>SHA-1 Hash</source>
+            <translation>SHA-1 해시</translation>
+        </message>
+        <message>
+            <source>SHA-256 Hash</source>
+            <translation>SHA-256 해시</translation>
+        </message>
+        <message>
+            <source>SHA-512 Hash</source>
+            <translation>SHA-512 해시</translation>
+        </message>
+        <message>
+            <source>SHA3-256 Hash</source>
+            <translation>SHA3-256 해시</translation>
+        </message>
+        <message>
+            <source>CRC32 Checksum</source>
+            <translation>CRC32 체크섬</translation>
+        </message>
+        <message>
+            <source>Insert UUID</source>
+            <translation>UUID 삽입</translation>
+        </message>
+        <message>
+            <source>Insert Date and Time (ISO 8601)</source>
+            <translation>날짜와 시간 삽입(ISO 8601)</translation>
+        </message>
+        <message>
+            <source>Insert Date</source>
+            <translation>날짜 삽입</translation>
+        </message>
+        <message>
+            <source>Insert Time</source>
+            <translation>시간 삽입</translation>
+        </message>
+        <message>
+            <source>Insert Unix Timestamp</source>
+            <translation>Unix 타임스탬프 삽입</translation>
+        </message>
+        <message>
+            <source>Insert Unix Timestamp (Milliseconds)</source>
+            <translation>Unix 타임스탬프 삽입(밀리초)</translation>
+        </message>
+        <message>
+            <source>Insert Random Number</source>
+            <translation>임의의 숫자 삽입</translation>
+        </message>
+        <message>
+            <source>Insert Random String</source>
+            <translation>임의의 문자열 삽입</translation>
+        </message>
+        <message>
+            <source>Insert Strong Password</source>
+            <translation>강력한 암호 삽입</translation>
+        </message>
+        <message>
+            <source>Insert Lorem Ipsum Sentence</source>
+            <translation>Lorem Ipsum 문장 삽입</translation>
+        </message>
+        <message>
+            <source>Insert Lorem Ipsum Paragraph</source>
+            <translation>Lorem Ipsum 단락 삽입</translation>
+        </message>
+        <message>
+            <source>Insert Sequence Numbers</source>
+            <translation>일련번호 삽입</translation>
+        </message>
+        <message>
+            <source>Insert File Name</source>
+            <translation>파일 이름 삽입</translation>
+        </message>
+        <message>
+            <source>Insert File Path</source>
+            <translation>파일 경로 삽입</translation>
+        </message>
+        <message>
+            <source>Unix Timestamp to Date</source>
+            <translation>Unix 타임스탬프를 날짜로</translation>
+        </message>
+        <message>
+            <source>Date to Unix Timestamp</source>
+            <translation>날짜를 Unix 타임스탬프로</translation>
+        </message>
+        <message>
+            <source>Sort Lines (Ignore Case)</source>
+            <translation>줄 정렬(대/소문자 무시)</translation>
+        </message>
+        <message>
+            <source>Sort Lines Naturally (Numbers in Order)</source>
+            <translation>줄 자연 정렬(숫자 순서대로)</translation>
+        </message>
+        <message>
+            <source>Sort Lines by Length</source>
+            <translation>길이순으로 줄 정렬</translation>
+        </message>
+        <message>
+            <source>Shuffle Lines</source>
+            <translation>줄 섞기</translation>
+        </message>
+        <message>
+            <source>Remove Empty Lines</source>
+            <translation>빈 줄 제거</translation>
+        </message>
+        <message>
+            <source>Collapse Blank Lines</source>
+            <translation>연속된 빈 줄 합치기</translation>
+        </message>
+        <message>
+            <source>Number Lines</source>
+            <translation>줄 번호 매기기</translation>
+        </message>
+        <message>
+            <source>Add Prefix to Lines…</source>
+            <translation>줄 앞에 텍스트 추가…</translation>
+        </message>
+        <message>
+            <source>Add Suffix to Lines…</source>
+            <translation>줄 뒤에 텍스트 추가…</translation>
+        </message>
+        <message>
+            <source>Wrap Lines in Quotes</source>
+            <translation>줄을 따옴표로 감싸기</translation>
+        </message>
+        <message>
+            <source>Join Lines With…</source>
+            <translation>구분자로 줄 연결…</translation>
+        </message>
+        <message>
+            <source>Split Line At…</source>
+            <translation>구분자로 줄 나누기…</translation>
+        </message>
+        <message>
+            <source>Delete Lines Containing…</source>
+            <translation>포함된 줄 삭제…</translation>
+        </message>
+        <message>
+            <source>Keep Lines Containing…</source>
+            <translation>포함된 줄만 남기기…</translation>
+        </message>
+        <message>
+            <source>Delete Debug Statements</source>
+            <translation>디버그 출력문 삭제</translation>
+        </message>
+        <message>
+            <source>Count Duplicate Lines</source>
+            <translation>중복 줄 개수 세기</translation>
+        </message>
+        <message>
+            <source>Align by Equals Sign</source>
+            <translation>등호로 정렬</translation>
+        </message>
+        <message>
+            <source>Align by…</source>
+            <translation>문자로 정렬…</translation>
+        </message>
+        <message>
+            <source>Reverse Characters</source>
+            <translation>문자 순서 뒤집기</translation>
+        </message>
+        <message>
+            <source>Reverse Words</source>
+            <translation>단어 순서 뒤집기</translation>
+        </message>
+        <message>
+            <source>Sort Words</source>
+            <translation>단어 정렬</translation>
+        </message>
+        <message>
+            <source>Wrap Paragraphs at Ruler</source>
+            <translation>눈금자에서 단락 줄 바꿈</translation>
+        </message>
+        <message>
+            <source>Unwrap Paragraphs</source>
+            <translation>단락 줄 바꿈 해제</translation>
+        </message>
+        <message>
+            <source>Trim Leading Whitespace</source>
+            <translation>앞쪽 공백 제거</translation>
+        </message>
+        <message>
+            <source>Trim Whitespace on Both Sides</source>
+            <translation>앞뒤 공백 제거</translation>
+        </message>
+        <message>
+            <source>Collapse Spaces</source>
+            <translation>공백 합치기</translation>
+        </message>
+        <message>
+            <source>Normalize Unicode (NFC)</source>
+            <translation>유니코드 정규화(NFC)</translation>
+        </message>
+        <message>
+            <source>Remove Accents</source>
+            <translation>악센트 제거</translation>
+        </message>
+        <message>
+            <source>Full-Width to Half-Width</source>
+            <translation>전각을 반각으로</translation>
+        </message>
+        <message>
+            <source>Half-Width to Full-Width</source>
+            <translation>반각을 전각으로</translation>
+        </message>
+        <message>
+            <source>Straighten Quotes</source>
+            <translation>따옴표를 곧은 따옴표로</translation>
+        </message>
+        <message>
+            <source>Remove Invisible Characters</source>
+            <translation>보이지 않는 문자 제거</translation>
+        </message>
+        <message>
+            <source>Show Character Codes</source>
+            <translation>문자 코드 보기</translation>
+        </message>
+        <message>
+            <source>Selection Statistics</source>
+            <translation>선택 영역 통계</translation>
+        </message>
+        <message>
+            <source>Format JSON</source>
+            <translation>JSON 서식 지정</translation>
+        </message>
+        <message>
+            <source>Minify JSON</source>
+            <translation>JSON 압축</translation>
+        </message>
+        <message>
+            <source>Sort JSON Keys</source>
+            <translation>JSON 키 정렬</translation>
+        </message>
+        <message>
+            <source>JSON to YAML</source>
+            <translation>JSON을 YAML로</translation>
+        </message>
+        <message>
+            <source>CSV to Markdown Table</source>
+            <translation>CSV를 Markdown 표로</translation>
+        </message>
+        <message>
+            <source>CSV to JSON</source>
+            <translation>CSV를 JSON으로</translation>
+        </message>
+        <message>
+            <source>JSON to CSV</source>
+            <translation>JSON을 CSV로</translation>
+        </message>
+        <message>
+            <source>TSV to CSV</source>
+            <translation>TSV를 CSV로</translation>
+        </message>
+        <message>
+            <source>CSV to TSV</source>
+            <translation>CSV를 TSV로</translation>
+        </message>
+        <message>
+            <source>Format XML</source>
+            <translation>XML 서식 지정</translation>
+        </message>
+        <message>
+            <source>Minify XML</source>
+            <translation>XML 압축</translation>
+        </message>
+        <message>
+            <source>Format CSS</source>
+            <translation>CSS 서식 지정</translation>
+        </message>
+        <message>
+            <source>Minify CSS</source>
+            <translation>CSS 압축</translation>
+        </message>
+        <message>
+            <source>Uppercase SQL Keywords</source>
+            <translation>SQL 키워드 대문자로</translation>
+        </message>
+        <message>
+            <source>Query String to JSON</source>
+            <translation>쿼리 문자열을 JSON으로</translation>
+        </message>
+        <message>
+            <source>Evaluate Math Expression</source>
+            <translation>수식 계산</translation>
+        </message>
+        <message>
+            <source>Sum and Average of Numbers</source>
+            <translation>숫자의 합계와 평균</translation>
+        </message>
+        <message>
+            <source>Decimal to Hexadecimal</source>
+            <translation>10진수를 16진수로</translation>
+        </message>
+        <message>
+            <source>Hexadecimal to Decimal</source>
+            <translation>16진수를 10진수로</translation>
+        </message>
+        <message>
+            <source>Decimal to Binary</source>
+            <translation>10진수를 2진수로</translation>
+        </message>
+        <message>
+            <source>Binary to Decimal</source>
+            <translation>2진수를 10진수로</translation>
+        </message>
+        <message>
+            <source>Decimal to Octal</source>
+            <translation>10진수를 8진수로</translation>
+        </message>
+        <message>
+            <source>Octal to Decimal</source>
+            <translation>8진수를 10진수로</translation>
+        </message>
+        <message>
+            <source>Pixels to rem</source>
+            <translation>픽셀을 rem으로</translation>
+        </message>
+        <message>
+            <source>rem to Pixels</source>
+            <translation>rem을 픽셀로</translation>
+        </message>
+        <message>
+            <source>Hex Color to RGB</source>
+            <translation>Hex 색을 RGB로</translation>
+        </message>
+        <message>
+            <source>RGB to Hex Color</source>
+            <translation>RGB를 Hex 색으로</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Bold</source>
+            <translation>Markdown: 굵게 전환</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Italic</source>
+            <translation>Markdown: 기울임꼴 전환</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Strikethrough</source>
+            <translation>Markdown: 취소선 전환</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Inline Code</source>
+            <translation>Markdown: 인라인 코드 전환</translation>
+        </message>
+        <message>
+            <source>Markdown: Insert Link</source>
+            <translation>Markdown: 링크 삽입</translation>
+        </message>
+        <message>
+            <source>Markdown: Insert Image</source>
+            <translation>Markdown: 이미지 삽입</translation>
+        </message>
+        <message>
+            <source>Markdown: Increase Heading Level</source>
+            <translation>Markdown: 제목 수준 올리기</translation>
+        </message>
+        <message>
+            <source>Markdown: Decrease Heading Level</source>
+            <translation>Markdown: 제목 수준 내리기</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Bullet List</source>
+            <translation>Markdown: 글머리 기호 목록 전환</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Numbered List</source>
+            <translation>Markdown: 번호 목록 전환</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Task List</source>
+            <translation>Markdown: 작업 목록 전환</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Task Done</source>
+            <translation>Markdown: 작업 완료 전환</translation>
+        </message>
+        <message>
+            <source>Markdown: Insert Table…</source>
+            <translation>Markdown: 표 삽입…</translation>
+        </message>
+        <message>
+            <source>Markdown: Format Table</source>
+            <translation>Markdown: 표 서식 지정</translation>
+        </message>
+        <message>
+            <source>Markdown: Insert Table of Contents</source>
+            <translation>Markdown: 목차 삽입</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Quote</source>
+            <translation>Markdown: 인용 전환</translation>
+        </message>
+        <message>
+            <source>Markdown: Wrap in Code Block</source>
+            <translation>Markdown: 코드 블록으로 감싸기</translation>
+        </message>
+        <message>
+            <source>Insert Comment Banner</source>
+            <translation>주석 배너 삽입</translation>
+        </message>
+        <message>
+            <source>Open Workspace Settings (JSON)</source>
+            <translation>작업 영역 설정 열기(JSON)</translation>
+        </message>
+        <message>
+            <source>Open a folder first: workspace settings live in its .vscode folder.</source>
+            <translation>먼저 폴더를 여세요. 작업 영역 설정은 폴더의 .vscode에 있습니다.</translation>
+        </message>
+        <message>
+            <source>Format Selection</source>
+            <translation>선택 영역 서식 지정</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+F</source>
+            <translation>Ctrl+K, Ctrl+F</translation>
+        </message>
+        <message>
+            <source>Organize Imports</source>
+            <translation>가져오기 정리</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+O</source>
+            <translation>Shift+Alt+O</translation>
+        </message>
+        <message>
+            <source>Peek Definition</source>
+            <translation>정의 미리 보기</translation>
+        </message>
+        <message numerus="yes">
+            <source>  ·  %n word(s)</source>
+            <translation>
+                <numerusform>  ·  단어 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>recently used</source>
+            <translation>최근에 사용함</translation>
+        </message>
+        <message>
+            <source>RYTE</source>
+            <translation>RYTE</translation>
+        </message>
+        <message>
+            <source>Open a folder that is a Git repository first.</source>
+            <translation>먼저 Git 저장소인 폴더를 여세요.</translation>
+        </message>
+        <message>
+            <source>T&amp;ools</source>
+            <translation>도구(&amp;O)</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>편집</translation>
+        </message>
+        <message>
+            <source>Increment Number</source>
+            <translation>숫자 증가</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+=</source>
+            <translation>Ctrl+Alt+=</translation>
+        </message>
+        <message>
+            <source>Decrement Number</source>
+            <translation>숫자 감소</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+-</source>
+            <translation>Ctrl+Alt+-</translation>
+        </message>
+        <message>
+            <source>Increment Number by 10</source>
+            <translation>숫자 10 증가</translation>
+        </message>
+        <message>
+            <source>Decrement Number by 10</source>
+            <translation>숫자 10 감소</translation>
+        </message>
+        <message>
+            <source>Increment Number by 0.1</source>
+            <translation>숫자 0.1 증가</translation>
+        </message>
+        <message>
+            <source>Decrement Number by 0.1</source>
+            <translation>숫자 0.1 감소</translation>
+        </message>
+        <message>
+            <source>Add Cursors to Line Ends</source>
+            <translation>줄 끝에 커서 추가</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+I</source>
+            <translation>Shift+Alt+I</translation>
+        </message>
+        <message>
+            <source>Cursor Undo</source>
+            <translation>커서 실행 취소</translation>
+        </message>
+        <message>
+            <source>Ctrl+U</source>
+            <translation>Ctrl+U</translation>
+        </message>
+        <message>
+            <source>Select Word</source>
+            <translation>단어 선택</translation>
+        </message>
+        <message>
+            <source>Select Paragraph</source>
+            <translation>단락 선택</translation>
+        </message>
+        <message>
+            <source>Delete All Left</source>
+            <translation>왼쪽 모두 삭제</translation>
+        </message>
+        <message>
+            <source>Delete All Right</source>
+            <translation>오른쪽 모두 삭제</translation>
+        </message>
+        <message>
+            <source>Transpose Characters</source>
+            <translation>문자 바꾸기</translation>
+        </message>
+        <message>
+            <source>Insert Documentation Comment</source>
+            <translation>문서 주석 삽입</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+D</source>
+            <translation>Ctrl+Alt+D</translation>
+        </message>
+        <message>
+            <source>Pick Color…</source>
+            <translation>색 선택…</translation>
+        </message>
+        <message>
+            <source>Paste from Clipboard History…</source>
+            <translation>클립보드 기록에서 붙여넣기…</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+V</source>
+            <translation>Ctrl+Alt+V</translation>
+        </message>
+        <message>
+            <source>Paste as JSON String</source>
+            <translation>JSON 문자열로 붙여넣기</translation>
+        </message>
+        <message>
+            <source>Insert Symbol…</source>
+            <translation>기호 삽입…</translation>
+        </message>
+        <message>
+            <source>Trigger Inline Suggestion</source>
+            <translation>인라인 제안 요청</translation>
+        </message>
+        <message>
+            <source>Show Next Inline Suggestion</source>
+            <translation>다음 인라인 제안 보기</translation>
+        </message>
+        <message>
+            <source>Show Previous Inline Suggestion</source>
+            <translation>이전 인라인 제안 보기</translation>
+        </message>
+        <message>
+            <source>Accept Next Word of Inline Suggestion</source>
+            <translation>인라인 제안의 다음 단어 수락</translation>
+        </message>
+        <message>
+            <source>Accept Next Line of Inline Suggestion</source>
+            <translation>인라인 제안의 다음 줄 수락</translation>
+        </message>
+        <message>
+            <source>Bookmarks</source>
+            <translation>책갈피</translation>
+        </message>
+        <message>
+            <source>Toggle Bookmark</source>
+            <translation>책갈피 전환</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+K</source>
+            <translation>Ctrl+Alt+K</translation>
+        </message>
+        <message>
+            <source>Next Bookmark</source>
+            <translation>다음 책갈피</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+L</source>
+            <translation>Ctrl+Alt+L</translation>
+        </message>
+        <message>
+            <source>Previous Bookmark</source>
+            <translation>이전 책갈피</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+J</source>
+            <translation>Ctrl+Alt+J</translation>
+        </message>
+        <message>
+            <source>List Bookmarks…</source>
+            <translation>책갈피 목록…</translation>
+        </message>
+        <message>
+            <source>Clear Bookmarks</source>
+            <translation>책갈피 모두 지우기</translation>
+        </message>
+        <message>
+            <source>HTML &amp;&amp; Emmet</source>
+            <translation>HTML &amp;&amp; Emmet</translation>
+        </message>
+        <message>
+            <source>Emmet: Wrap with Abbreviation…</source>
+            <translation>Emmet: 약어로 감싸기…</translation>
+        </message>
+        <message>
+            <source>Abbreviation (for example div.box or ul&gt;li*):</source>
+            <translation>약어(예: div.box 또는 ul&gt;li*):</translation>
+        </message>
+        <message>
+            <source>"%1" is not an abbreviation RYTE understands.</source>
+            <translation>"%1"은(는) RYTE가 이해하는 약어가 아닙니다.</translation>
+        </message>
+        <message>
+            <source>Emmet: Remove Tag</source>
+            <translation>Emmet: 태그 제거</translation>
+        </message>
+        <message>
+            <source>Emmet: Go to Matching Pair</source>
+            <translation>Emmet: 짝 태그로 이동</translation>
+        </message>
+        <message>
+            <source>Emmet: Update Tag…</source>
+            <translation>Emmet: 태그 이름 바꾸기…</translation>
+        </message>
+        <message>
+            <source>New tag name:</source>
+            <translation>새 태그 이름:</translation>
+        </message>
+        <message>
+            <source>Navigation</source>
+            <translation>탐색</translation>
+        </message>
+        <message>
+            <source>Go Back</source>
+            <translation>뒤로 이동</translation>
+        </message>
+        <message>
+            <source>Alt+Left</source>
+            <translation>Alt+Left</translation>
+        </message>
+        <message>
+            <source>Go Forward</source>
+            <translation>앞으로 이동</translation>
+        </message>
+        <message>
+            <source>Alt+Right</source>
+            <translation>Alt+Right</translation>
+        </message>
+        <message>
+            <source>Go to Last Edit Location</source>
+            <translation>마지막 편집 위치로 이동</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+Q</source>
+            <translation>Ctrl+K, Ctrl+Q</translation>
+        </message>
+        <message>
+            <source>Find Next Selection</source>
+            <translation>다음 선택 항목 찾기</translation>
+        </message>
+        <message>
+            <source>Ctrl+F3</source>
+            <translation>Ctrl+F3</translation>
+        </message>
+        <message>
+            <source>Find Previous Selection</source>
+            <translation>이전 선택 항목 찾기</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+F3</source>
+            <translation>Ctrl+Shift+F3</translation>
+        </message>
+        <message>
+            <source>Open Path or Link at Cursor</source>
+            <translation>커서 위치의 경로나 링크 열기</translation>
+        </message>
+        <message>
+            <source>There is no file path or link at the cursor.</source>
+            <translation>커서 위치에 파일 경로나 링크가 없습니다.</translation>
+        </message>
+        <message>
+            <source>Find TODO and FIXME Comments</source>
+            <translation>TODO와 FIXME 주석 찾기</translation>
+        </message>
+        <message>
+            <source>Editor Tabs</source>
+            <translation>에디터 탭</translation>
+        </message>
+        <message>
+            <source>Close Editors to the Right</source>
+            <translation>오른쪽 에디터 닫기</translation>
+        </message>
+        <message>
+            <source>Close Editors to the Left</source>
+            <translation>왼쪽 에디터 닫기</translation>
+        </message>
+        <message>
+            <source>Pin / Unpin Editor</source>
+            <translation>에디터 고정 / 고정 해제</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Shift+Enter</source>
+            <translation>Ctrl+K, Shift+Enter</translation>
+        </message>
+        <message>
+            <source>Move Editor Left</source>
+            <translation>에디터를 왼쪽으로 이동</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+PgUp</source>
+            <translation>Ctrl+Shift+PgUp</translation>
+        </message>
+        <message>
+            <source>Move Editor Right</source>
+            <translation>에디터를 오른쪽으로 이동</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+PgDown</source>
+            <translation>Ctrl+Shift+PgDown</translation>
+        </message>
+        <message>
+            <source>Toggle Maximized Editor</source>
+            <translation>에디터 최대화 전환</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+M</source>
+            <translation>Ctrl+K, Ctrl+M</translation>
+        </message>
+        <message>
+            <source>Files</source>
+            <translation>파일</translation>
+        </message>
+        <message>
+            <source>Duplicate File</source>
+            <translation>파일 복제</translation>
+        </message>
+        <message>
+            <source>Could not copy the file.</source>
+            <translation>파일을 복사할 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>New File from Selection</source>
+            <translation>선택 영역으로 새 파일</translation>
+        </message>
+        <message>
+            <source>New Untitled File with Language…</source>
+            <translation>언어를 지정해 새 제목 없는 파일…</translation>
+        </message>
+        <message>
+            <source>Rename Active File…</source>
+            <translation>활성 파일 이름 바꾸기…</translation>
+        </message>
+        <message>
+            <source>New name:</source>
+            <translation>새 이름:</translation>
+        </message>
+        <message>
+            <source>Could not rename to %1.</source>
+            <translation>%1(으)로 이름을 바꿀 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Delete Active File</source>
+            <translation>활성 파일 삭제</translation>
+        </message>
+        <message>
+            <source>Delete File</source>
+            <translation>파일 삭제</translation>
+        </message>
+        <message>
+            <source>Move %1 to the trash?</source>
+            <translation>%1을(를) 휴지통으로 옮길까요?</translation>
+        </message>
+        <message>
+            <source>Could not move the file to the trash.</source>
+            <translation>파일을 휴지통으로 옮길 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Save without Formatting</source>
+            <translation>서식 지정 없이 저장</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, S</source>
+            <translation>Ctrl+K, S</translation>
+        </message>
+        <message>
+            <source>Copy File Name</source>
+            <translation>파일 이름 복사</translation>
+        </message>
+        <message>
+            <source>Copy Line Reference</source>
+            <translation>줄 참조 복사</translation>
+        </message>
+        <message>
+            <source>Copy as Markdown Code Block</source>
+            <translation>Markdown 코드 블록으로 복사</translation>
+        </message>
+        <message>
+            <source>File Statistics</source>
+            <translation>파일 통계</translation>
+        </message>
+        <message>
+            <source>%1: %2 lines, %3 words, %4 characters, %5 on disk</source>
+            <translation>%1: %2줄, 단어 %3개, %4자, 디스크 %5</translation>
+        </message>
+        <message>
+            <source>not saved</source>
+            <translation>저장 안 됨</translation>
+        </message>
+        <message>
+            <source>Git</source>
+            <translation>Git</translation>
+        </message>
+        <message>
+            <source>Git: Copy Branch Name</source>
+            <translation>Git: 브랜치 이름 복사</translation>
+        </message>
+        <message>
+            <source>Copied %1</source>
+            <translation>%1 복사됨</translation>
+        </message>
+        <message>
+            <source>Open a file of a Git repository first.</source>
+            <translation>먼저 Git 저장소의 파일을 여세요.</translation>
+        </message>
+        <message>
+            <source>This repository has no 'origin' remote.</source>
+            <translation>이 저장소에는 'origin' 원격이 없습니다.</translation>
+        </message>
+        <message>
+            <source>Git: Copy Remote File URL</source>
+            <translation>Git: 원격 파일 URL 복사</translation>
+        </message>
+        <message>
+            <source>Git: Open File on Remote</source>
+            <translation>Git: 원격에서 파일 열기</translation>
+        </message>
+        <message>
+            <source>Git: Stage All Changes</source>
+            <translation>Git: 모든 변경 사항 스테이징</translation>
+        </message>
+        <message>
+            <source>Staged all changes.</source>
+            <translation>모든 변경 사항을 스테이징했습니다.</translation>
+        </message>
+        <message>
+            <source>Git: Unstage All Changes</source>
+            <translation>Git: 모든 변경 사항 스테이징 취소</translation>
+        </message>
+        <message>
+            <source>Unstaged all changes.</source>
+            <translation>모든 변경 사항의 스테이징을 취소했습니다.</translation>
+        </message>
+        <message>
+            <source>Git: Discard All Changes</source>
+            <translation>Git: 모든 변경 사항 취소</translation>
+        </message>
+        <message>
+            <source>Discard All Changes</source>
+            <translation>모든 변경 사항 취소</translation>
+        </message>
+        <message>
+            <source>Discard every change in tracked files? This cannot be undone.</source>
+            <translation>추적 중인 파일의 모든 변경 사항을 취소할까요? 되돌릴 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Discarded all changes.</source>
+            <translation>모든 변경 사항을 취소했습니다.</translation>
+        </message>
+        <message>
+            <source>Git: Undo Last Commit</source>
+            <translation>Git: 마지막 커밋 실행 취소</translation>
+        </message>
+        <message>
+            <source>Undo Last Commit</source>
+            <translation>마지막 커밋 실행 취소</translation>
+        </message>
+        <message>
+            <source>Undo the last commit and keep its changes staged?</source>
+            <translation>마지막 커밋을 취소하고 변경 사항은 스테이징된 상태로 둘까요?</translation>
+        </message>
+        <message>
+            <source>The last commit was undone; its changes are staged.</source>
+            <translation>마지막 커밋을 취소했습니다. 변경 사항은 스테이징되어 있습니다.</translation>
+        </message>
+        <message>
+            <source>Git: Amend Last Commit (Staged Changes)</source>
+            <translation>Git: 마지막 커밋 수정(스테이징된 변경 사항)</translation>
+        </message>
+        <message>
+            <source>Added the staged changes to the last commit.</source>
+            <translation>스테이징된 변경 사항을 마지막 커밋에 추가했습니다.</translation>
+        </message>
+        <message>
+            <source>Git: Sync (Pull and Push)</source>
+            <translation>Git: 동기화(풀 및 푸시)</translation>
+        </message>
+        <message>
+            <source>Git: Fetch and Prune</source>
+            <translation>Git: 가져오기 및 정리(prune)</translation>
+        </message>
+        <message>
+            <source>Fetched.</source>
+            <translation>가져왔습니다.</translation>
+        </message>
+        <message>
+            <source>Git: Create Tag…</source>
+            <translation>Git: 태그 만들기…</translation>
+        </message>
+        <message>
+            <source>Tag name:</source>
+            <translation>태그 이름:</translation>
+        </message>
+        <message>
+            <source>Created tag %1.</source>
+            <translation>%1 태그를 만들었습니다.</translation>
+        </message>
+        <message>
+            <source>Git: Delete Tag…</source>
+            <translation>Git: 태그 삭제…</translation>
+        </message>
+        <message>
+            <source>Deleted tag %1.</source>
+            <translation>%1 태그를 삭제했습니다.</translation>
+        </message>
+        <message>
+            <source>There are no tags.</source>
+            <translation>태그가 없습니다.</translation>
+        </message>
+        <message>
+            <source>Pick a tag to delete</source>
+            <translation>삭제할 태그 선택</translation>
+        </message>
+        <message>
+            <source>Git: Push Tags</source>
+            <translation>Git: 태그 푸시</translation>
+        </message>
+        <message>
+            <source>Pushed the tags.</source>
+            <translation>태그를 푸시했습니다.</translation>
+        </message>
+        <message>
+            <source>Git: Merge Branch…</source>
+            <translation>Git: 브랜치 병합…</translation>
+        </message>
+        <message>
+            <source>Select a branch to merge into the current one</source>
+            <translation>현재 브랜치에 병합할 브랜치 선택</translation>
+        </message>
+        <message>
+            <source>Merged %1.</source>
+            <translation>%1을(를) 병합했습니다.</translation>
+        </message>
+        <message>
+            <source>Git: Rebase onto Branch…</source>
+            <translation>Git: 브랜치로 리베이스…</translation>
+        </message>
+        <message>
+            <source>Select a branch to rebase onto</source>
+            <translation>리베이스할 대상 브랜치 선택</translation>
+        </message>
+        <message>
+            <source>Rebased onto %1.</source>
+            <translation>%1(으)로 리베이스했습니다.</translation>
+        </message>
+        <message>
+            <source>Git: Delete Branch…</source>
+            <translation>Git: 브랜치 삭제…</translation>
+        </message>
+        <message>
+            <source>Select a branch to delete</source>
+            <translation>삭제할 브랜치 선택</translation>
+        </message>
+        <message>
+            <source>Deleted branch %1.</source>
+            <translation>%1 브랜치를 삭제했습니다.</translation>
+        </message>
+        <message>
+            <source>Git: Rename Branch…</source>
+            <translation>Git: 브랜치 이름 바꾸기…</translation>
+        </message>
+        <message>
+            <source>New name for the current branch:</source>
+            <translation>현재 브랜치의 새 이름:</translation>
+        </message>
+        <message>
+            <source>Renamed the branch to %1.</source>
+            <translation>브랜치 이름을 %1(으)로 바꿨습니다.</translation>
+        </message>
+        <message>
+            <source>Git: Add File to .gitignore</source>
+            <translation>Git: .gitignore에 파일 추가</translation>
+        </message>
+        <message>
+            <source>Added to .gitignore.</source>
+            <translation>.gitignore에 추가했습니다.</translation>
+        </message>
+        <message>
+            <source>Git: Open .gitignore</source>
+            <translation>Git: .gitignore 열기</translation>
+        </message>
+        <message>
+            <source>Git: Show Commit Graph</source>
+            <translation>Git: 커밋 그래프 보기</translation>
+        </message>
+        <message>
+            <source>Git Graph</source>
+            <translation>Git 그래프</translation>
+        </message>
+        <message>
+            <source>Git: Show File History</source>
+            <translation>Git: 파일 기록 보기</translation>
+        </message>
+        <message>
+            <source>History of %1</source>
+            <translation>%1의 기록</translation>
+        </message>
+        <message>
+            <source>Toggles</source>
+            <translation>전환</translation>
+        </message>
+        <message>
+            <source>%1: on</source>
+            <translation>%1: 켜짐</translation>
+        </message>
+        <message>
+            <source>%1: off</source>
+            <translation>%1: 꺼짐</translation>
+        </message>
+        <message>
+            <source>Toggle Render Whitespace</source>
+            <translation>공백 표시 전환</translation>
+        </message>
+        <message>
+            <source>Toggle Line Numbers</source>
+            <translation>줄 번호 전환</translation>
+        </message>
+        <message>
+            <source>Toggle Inlay Hints</source>
+            <translation>인레이 힌트 전환</translation>
+        </message>
+        <message>
+            <source>Toggle Auto Save</source>
+            <translation>자동 저장 전환</translation>
+        </message>
+        <message>
+            <source>Toggle Sticky Scroll</source>
+            <translation>고정 스크롤 전환</translation>
+        </message>
+        <message>
+            <source>Toggle Bracket Pair Colorization</source>
+            <translation>대괄호 쌍 색 지정 전환</translation>
+        </message>
+        <message>
+            <source>Toggle Inline Suggestions</source>
+            <translation>인라인 제안 전환</translation>
+        </message>
+        <message>
+            <source>Toggle Code Lens</source>
+            <translation>코드 렌즈 전환</translation>
+        </message>
+        <message>
+            <source>Toggle Semantic Highlighting</source>
+            <translation>시맨틱 강조 전환</translation>
+        </message>
+        <message>
+            <source>Toggle Indent Guides</source>
+            <translation>들여쓰기 안내선 전환</translation>
+        </message>
+        <message>
+            <source>Toggle Rainbow Indent Guides</source>
+            <translation>무지개 들여쓰기 안내선 전환</translation>
+        </message>
+        <message>
+            <source>Toggle Color Decorators</source>
+            <translation>색 표시 전환</translation>
+        </message>
+        <message>
+            <source>Toggle Trailing Whitespace Highlight</source>
+            <translation>후행 공백 강조 전환</translation>
+        </message>
+        <message>
+            <source>Toggle TODO Highlight</source>
+            <translation>TODO 강조 전환</translation>
+        </message>
+        <message>
+            <source>Toggle Typewriter Scrolling</source>
+            <translation>타자기 스크롤 전환</translation>
+        </message>
+        <message>
+            <source>Toggle Format on Save</source>
+            <translation>저장 시 서식 지정 전환</translation>
+        </message>
+        <message>
+            <source>Toggle Control Characters</source>
+            <translation>제어 문자 전환</translation>
+        </message>
+        <message>
+            <source>Toggle Suggestion Preview</source>
+            <translation>제안 미리 보기 전환</translation>
+        </message>
+        <message>
+            <source>Toggle Auto Closing Tags</source>
+            <translation>태그 자동 닫기 전환</translation>
+        </message>
+        <message>
+            <source>Toggle Linked Tag Editing</source>
+            <translation>연결된 태그 편집 전환</translation>
+        </message>
+        <message>
+            <source>Toggle Word Count in Status Bar</source>
+            <translation>상태 표시줄 단어 수 전환</translation>
+        </message>
+        <message>
+            <source>Toggle Read-Only Editor</source>
+            <translation>에디터 읽기 전용 전환</translation>
+        </message>
+        <message>
+            <source>The editor is read-only.</source>
+            <translation>에디터가 읽기 전용입니다.</translation>
+        </message>
+        <message>
+            <source>The editor can be edited.</source>
+            <translation>에디터를 편집할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Nothing has been copied yet.</source>
+            <translation>아직 복사한 내용이 없습니다.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n lines</source>
+            <translation>
+                <numerusform>%n줄</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Paste from clipboard history</source>
+            <translation>클립보드 기록에서 붙여넣기</translation>
+        </message>
+        <message>
+            <source>Insert a symbol (type its code, like 2192)</source>
+            <translation>기호 삽입(2192처럼 코드로 검색)</translation>
+        </message>
+        <message>
+            <source>(empty line)</source>
+            <translation>(빈 줄)</translation>
+        </message>
+        <message>
+            <source>No bookmarks. Ctrl+Alt+K adds one.</source>
+            <translation>책갈피가 없습니다. Ctrl+Alt+K로 추가합니다.</translation>
+        </message>
+        <message>
+            <source>Go to a bookmark</source>
+            <translation>책갈피로 이동</translation>
         </message>
     </context>
     <context>
@@ -3657,6 +5330,29 @@ Requires %1</source>
         </message>
     </context>
     <context>
+        <name>Pty</name>
+        <message>
+            <source>This version of Windows has no pseudo console (ConPTY).</source>
+            <translation>이 Windows 버전에는 의사 콘솔(ConPTY)이 없습니다.</translation>
+        </message>
+        <message>
+            <source>Could not create pipes.</source>
+            <translation>파이프를 만들 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Could not create the pseudo console.</source>
+            <translation>의사 콘솔을 만들 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Could not start %1 (error %2).</source>
+            <translation>%1을(를) 시작할 수 없습니다(오류 %2).</translation>
+        </message>
+        <message>
+            <source>Could not create a pseudo terminal: %1</source>
+            <translation>의사 터미널을 만들 수 없습니다: %1</translation>
+        </message>
+    </context>
+    <context>
         <name>QObject</name>
         <message>
             <source>found</source>
@@ -3685,6 +5381,73 @@ Requires %1</source>
         <message>
             <source>New Tab</source>
             <translation>새 탭</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchEditorTab</name>
+        <message>
+            <source>Search (Enter to search)</source>
+            <translation>검색(Enter로 검색)</translation>
+        </message>
+        <message>
+            <source>Match Case</source>
+            <translation>대/소문자 구분</translation>
+        </message>
+        <message>
+            <source>Match Whole Word</source>
+            <translation>단어 단위로</translation>
+        </message>
+        <message>
+            <source>Use Regular Expression</source>
+            <translation>정규식 사용</translation>
+        </message>
+        <message>
+            <source>Context: </source>
+            <translation>문맥: </translation>
+        </message>
+        <message>
+            <source>Lines of context around each result</source>
+            <translation>각 결과 주변에 보여 줄 줄 수</translation>
+        </message>
+        <message>
+            <source>Files to include, e.g. *.cpp, ./src/**</source>
+            <translation>포함할 파일, 예: *.cpp, ./src/**</translation>
+        </message>
+        <message>
+            <source>Files to exclude, e.g. build/*, *.min.js</source>
+            <translation>제외할 파일(예: build/*, *.min.js)</translation>
+        </message>
+        <message>
+            <source>Search</source>
+            <translation>검색</translation>
+        </message>
+        <message>
+            <source>Search: %1</source>
+            <translation>검색: %1</translation>
+        </message>
+        <message>
+            <source>Open a folder to search</source>
+            <translation>검색하려면 폴더를 여세요</translation>
+        </message>
+        <message>
+            <source>Invalid regular expression: %1</source>
+            <translation>잘못된 정규식: %1</translation>
+        </message>
+        <message>
+            <source>Searching…</source>
+            <translation>검색 중…</translation>
+        </message>
+        <message>
+            <source>%1 results - %2 files</source>
+            <translation>결과 %1개 - 파일 %2개</translation>
+        </message>
+        <message>
+            <source>No results</source>
+            <translation>결과 없음</translation>
+        </message>
+        <message>
+            <source>%1 results in %2 files</source>
+            <translation>%2개 파일에서 결과 %1개</translation>
         </message>
     </context>
     <context>
@@ -3720,6 +5483,10 @@ Requires %1</source>
         <message>
             <source>Toggle Replace</source>
             <translation>바꾸기 전환</translation>
+        </message>
+        <message>
+            <source>Open in Editor</source>
+            <translation>에디터에서 열기</translation>
         </message>
         <message>
             <source>Match Case</source>
@@ -4083,6 +5850,54 @@ Requires %1</source>
             <translation>추가, 수정, 삭제된 줄을 여백에 표시합니다.</translation>
         </message>
         <message>
+            <source>Semantic Highlighting</source>
+            <translation>시맨틱 강조</translation>
+        </message>
+        <message>
+            <source>Color code with the language server's knowledge of each name (types, functions, parameters, macros, deprecated symbols).</source>
+            <translation>언어 서버가 아는 이름의 종류(형식, 함수, 매개변수, 매크로, 사용 중단된 심볼)에 따라 코드에 색을 입힙니다.</translation>
+        </message>
+        <message>
+            <source>Italic Parameters</source>
+            <translation>매개변수 기울임</translation>
+        </message>
+        <message>
+            <source>Show function parameters in italics (semantic highlighting).</source>
+            <translation>함수 매개변수를 기울임꼴로 표시합니다(시맨틱 강조).</translation>
+        </message>
+        <message>
+            <source>Inlay Hints</source>
+            <translation>인레이 힌트</translation>
+        </message>
+        <message>
+            <source>Show parameter names and inferred types from the language server inside the code.</source>
+            <translation>언어 서버가 알려 주는 매개변수 이름과 추론된 형식을 코드 안에 표시합니다.</translation>
+        </message>
+        <message>
+            <source>Inlay Hints: Parameter Names</source>
+            <translation>인레이 힌트: 매개변수 이름</translation>
+        </message>
+        <message>
+            <source>Show parameter names before call arguments.</source>
+            <translation>호출 인수 앞에 매개변수 이름을 표시합니다.</translation>
+        </message>
+        <message>
+            <source>Inlay Hints: Types</source>
+            <translation>인레이 힌트: 형식</translation>
+        </message>
+        <message>
+            <source>Show inferred types of variables and return values.</source>
+            <translation>변수와 반환 값의 추론된 형식을 표시합니다.</translation>
+        </message>
+        <message>
+            <source>Code Lens</source>
+            <translation>코드 렌즈</translation>
+        </message>
+        <message>
+            <source>Show actionable information from the language server (references, implementations, run / debug) at the end of declarations.</source>
+            <translation>선언 끝에 언어 서버의 정보(참조, 구현, 실행/디버그)를 클릭할 수 있게 표시합니다.</translation>
+        </message>
+        <message>
             <source>Editor: Cursor &amp; Selection</source>
             <translation>에디터: 커서 및 선택</translation>
         </message>
@@ -4337,6 +6152,34 @@ Requires %1</source>
         <message>
             <source>Expand snippet prefixes with Tab and offer snippets in suggestions.</source>
             <translation>Tab으로 스니펫 접두사를 펼치고 제안 목록에 스니펫을 표시합니다.</translation>
+        </message>
+        <message>
+            <source>Tab Completion</source>
+            <translation>Tab 자동완성</translation>
+        </message>
+        <message>
+            <source>What Tab does after a word when no suggestion list is open.</source>
+            <translation>제안 목록이 닫혀 있을 때 단어 뒤에서 Tab을 누르면 할 일입니다.</translation>
+        </message>
+        <message>
+            <source>Insert the best matching suggestion</source>
+            <translation>가장 잘 맞는 제안 넣기</translation>
+        </message>
+        <message>
+            <source>Expand snippet prefixes only</source>
+            <translation>스니펫 접두사만 확장</translation>
+        </message>
+        <message>
+            <source>Insert a tab</source>
+            <translation>탭 넣기</translation>
+        </message>
+        <message>
+            <source>Highlight Snippet Placeholders</source>
+            <translation>스니펫 자리 표시자 강조</translation>
+        </message>
+        <message>
+            <source>Shade the placeholders of an inserted snippet; Tab and Shift+Tab move between them, Escape leaves the snippet.</source>
+            <translation>삽입한 스니펫의 자리 표시자를 옅게 칠합니다. Tab과 Shift+Tab으로 이동하고 Esc로 스니펫에서 빠져나옵니다.</translation>
         </message>
         <message>
             <source>Space After Comment Marker</source>
@@ -4811,6 +6654,14 @@ Requires %1</source>
             <translation>파일 이름을 Git 상태에 따라 색칠합니다.</translation>
         </message>
         <message>
+            <source>Decoration Badges</source>
+            <translation>장식 배지</translation>
+        </message>
+        <message>
+            <source>Show a letter after changed file names (M modified, U untracked, A added, D deleted, ! conflict) and the number of problems.</source>
+            <translation>바뀐 파일 이름 뒤에 글자(M 수정됨, U 추적 안 됨, A 추가됨, D 삭제됨, ! 충돌)와 문제 개수를 표시합니다.</translation>
+        </message>
+        <message>
             <source>File Icons</source>
             <translation>파일 아이콘</translation>
         </message>
@@ -4901,6 +6752,14 @@ Requires %1</source>
         <message>
             <source>Start search with regular expressions enabled.</source>
             <translation>정규식을 켠 상태로 검색을 시작합니다.</translation>
+        </message>
+        <message>
+            <source>Search Editor Context Lines</source>
+            <translation>검색 에디터 문맥 줄 수</translation>
+        </message>
+        <message>
+            <source>Lines of context shown around each result in a new search editor.</source>
+            <translation>새 검색 에디터에서 각 결과 주변에 보여 줄 줄 수입니다.</translation>
         </message>
         <message>
             <source>Smart Case</source>
@@ -5049,6 +6908,22 @@ Requires %1</source>
         <message>
             <source>Activate the most recently used tab after closing one.</source>
             <translation>탭을 닫은 뒤 가장 최근에 사용한 탭을 활성화합니다.</translation>
+        </message>
+        <message>
+            <source>Tab Decoration Colors</source>
+            <translation>탭 장식 색</translation>
+        </message>
+        <message>
+            <source>Color editor tab titles by problems and git status, like the explorer.</source>
+            <translation>탐색기처럼 문제와 Git 상태에 따라 에디터 탭 제목에 색을 입힙니다.</translation>
+        </message>
+        <message>
+            <source>Tab Decoration Badges</source>
+            <translation>탭 장식 배지</translation>
+        </message>
+        <message>
+            <source>Show the M / U letter and problem count on editor tabs.</source>
+            <translation>에디터 탭에 M / U 글자와 문제 개수를 표시합니다.</translation>
         </message>
         <message>
             <source>Status Bar</source>
@@ -5261,6 +7136,22 @@ Requires %1</source>
         <message>
             <source>Open the Problems panel when errors appear.</source>
             <translation>오류가 생기면 문제 패널을 엽니다.</translation>
+        </message>
+        <message>
+            <source>Problems from Output</source>
+            <translation>출력에서 문제 찾기</translation>
+        </message>
+        <message>
+            <source>Read errors and warnings from the output of Run, build and tasks without a problemMatcher (gcc, clang, MSVC, tsc, rustc, Python, javac, kotlinc, go, CMake).</source>
+            <translation>problemMatcher가 없는 실행, 빌드, 작업의 출력에서 오류와 경고를 읽습니다(gcc, clang, MSVC, tsc, rustc, Python, javac, kotlinc, go, CMake).</translation>
+        </message>
+        <message>
+            <source>Problems on File Names</source>
+            <translation>파일 이름에 문제 표시</translation>
+        </message>
+        <message>
+            <source>Color files with errors red and files with warnings yellow in the explorer, open editors and tabs. Folders take the color of what they contain.</source>
+            <translation>탐색기, 열린 에디터, 탭에서 오류가 있는 파일은 빨간색, 경고가 있는 파일은 노란색으로 표시합니다. 폴더는 안에 있는 파일의 색을 따릅니다.</translation>
         </message>
         <message>
             <source>Window</source>
@@ -5527,12 +7418,24 @@ Requires %1</source>
             <translation>터미널</translation>
         </message>
         <message>
-            <source>Shell</source>
-            <translation>셸</translation>
+            <source>Terminal Type</source>
+            <translation>터미널 종류</translation>
         </message>
         <message>
-            <source>Program used to run terminal commands. Empty uses cmd.exe (Windows) or your login shell.</source>
-            <translation>터미널 명령을 실행할 프로그램입니다. 비워 두면 cmd.exe(Windows) 또는 로그인 셸을 사용합니다.</translation>
+            <source>How the terminal runs programs.</source>
+            <translation>터미널이 프로그램을 실행하는 방식입니다.</translation>
+        </message>
+        <message>
+            <source>Real terminal (pseudo console)</source>
+            <translation>진짜 터미널(의사 콘솔)</translation>
+        </message>
+        <message>
+            <source>Simple command runner</source>
+            <translation>간단한 명령 실행기</translation>
+        </message>
+        <message>
+            <source>Shell</source>
+            <translation>셸</translation>
         </message>
         <message>
             <source>Shell Arguments</source>
@@ -5629,6 +7532,106 @@ Requires %1</source>
         <message>
             <source>Show colors and bold text from program output.</source>
             <translation>프로그램 출력의 색상과 굵은 글씨를 표시합니다.</translation>
+        </message>
+        <message>
+            <source>Shell Integration</source>
+            <translation>셸 통합</translation>
+        </message>
+        <message>
+            <source>Let zsh, bash and PowerShell tell RYTE the current folder, when commands start and finish, and their exit codes.</source>
+            <translation>zsh, bash, PowerShell이 현재 폴더, 명령의 시작과 끝, 종료 코드를 RYTE에 알려 줍니다.</translation>
+        </message>
+        <message>
+            <source>Login Shell</source>
+            <translation>로그인 셸</translation>
+        </message>
+        <message>
+            <source>Start new terminals as login shells on Linux (always on macOS).</source>
+            <translation>Linux에서 새 터미널을 로그인 셸로 시작합니다(macOS는 항상).</translation>
+        </message>
+        <message>
+            <source>Shape of the terminal cursor (programs can change it).</source>
+            <translation>터미널 커서 모양입니다(프로그램이 바꿀 수 있음).</translation>
+        </message>
+        <message>
+            <source>Line Height</source>
+            <translation>줄 높이</translation>
+        </message>
+        <message>
+            <source>Height of terminal lines relative to the font.</source>
+            <translation>글꼴에 대한 터미널 줄의 높이입니다.</translation>
+        </message>
+        <message>
+            <source>Bold in Bright Colors</source>
+            <translation>굵은 글자를 밝은 색으로</translation>
+        </message>
+        <message>
+            <source>Show bold text in the bright variant of its color.</source>
+            <translation>굵은 글자를 그 색의 밝은 버전으로 표시합니다.</translation>
+        </message>
+        <message>
+            <source>Option Key as Meta</source>
+            <translation>Option 키를 Meta로</translation>
+        </message>
+        <message>
+            <source>On macOS, send Option+key as Esc+key (Meta) instead of typing special characters.</source>
+            <translation>macOS에서 Option+키를 특수 문자 대신 Esc+키(Meta)로 보냅니다.</translation>
+        </message>
+        <message>
+            <source>Send Shortcuts to Shell</source>
+            <translation>단축키를 셸로 보내기</translation>
+        </message>
+        <message>
+            <source>Give every key to the terminal, including RYTE's shortcuts such as Ctrl+P.</source>
+            <translation>Ctrl+P 같은 RYTE 단축키를 포함해 모든 키를 터미널에 보냅니다.</translation>
+        </message>
+        <message>
+            <source>Right Click</source>
+            <translation>오른쪽 클릭</translation>
+        </message>
+        <message>
+            <source>What right-clicking the terminal does.</source>
+            <translation>터미널을 오른쪽 클릭했을 때 할 일입니다.</translation>
+        </message>
+        <message>
+            <source>Show a menu</source>
+            <translation>메뉴 표시</translation>
+        </message>
+        <message>
+            <source>Copy the selection, or paste</source>
+            <translation>선택 영역 복사 또는 붙여넣기</translation>
+        </message>
+        <message>
+            <source>Open Links Without Modifier</source>
+            <translation>수정 키 없이 링크 열기</translation>
+        </message>
+        <message>
+            <source>Open file paths and web addresses with a plain click instead of Ctrl/Cmd+click.</source>
+            <translation>Ctrl/Cmd+클릭 대신 그냥 클릭해서 파일 경로와 웹 주소를 엽니다.</translation>
+        </message>
+        <message>
+            <source>Wheel Sensitivity</source>
+            <translation>휠 감도</translation>
+        </message>
+        <message>
+            <source>Multiplier for scrolling the terminal with the mouse wheel.</source>
+            <translation>마우스 휠로 터미널을 스크롤할 때의 배율입니다.</translation>
+        </message>
+        <message>
+            <source>Scroll on Input</source>
+            <translation>입력하면 스크롤</translation>
+        </message>
+        <message>
+            <source>Jump to the bottom when typing.</source>
+            <translation>입력하면 맨 아래로 이동합니다.</translation>
+        </message>
+        <message>
+            <source>Bell</source>
+            <translation>벨</translation>
+        </message>
+        <message>
+            <source>Play the system sound when a program rings the bell.</source>
+            <translation>프로그램이 벨을 울리면 시스템 소리를 냅니다.</translation>
         </message>
         <message>
             <source>Git</source>
@@ -7091,6 +9094,10 @@ Requires %1</source>
             <translation>폴더 아래에 타임라인 섹션(활성 파일의 로컬 기록과 Git 커밋)을 표시합니다.</translation>
         </message>
         <message>
+            <source>Shell program. Empty uses PowerShell for new terminals and cmd.exe for commands on Windows, and your login shell on macOS.</source>
+            <translation>셸 프로그램입니다. 비워 두면 Windows에서는 새 터미널에 PowerShell, 명령에 cmd.exe를 쓰고 macOS에서는 로그인 셸을 씁니다.</translation>
+        </message>
+        <message>
             <source>Blame Annotations</source>
             <translation>Blame 주석</translation>
         </message>
@@ -7109,6 +9116,706 @@ Requires %1</source>
         <message>
             <source>Lines that differ only in leading or trailing whitespace count as unchanged.</source>
             <translation>앞뒤 공백만 다른 줄은 바뀌지 않은 것으로 봅니다.</translation>
+        </message>
+        <message>
+            <source>Rainbow Indent Guides</source>
+            <translation>무지개 들여쓰기 안내선</translation>
+        </message>
+        <message>
+            <source>Give each indentation level's guide its own color.</source>
+            <translation>들여쓰기 수준마다 안내선 색을 다르게 합니다.</translation>
+        </message>
+        <message>
+            <source>Color Decorators</source>
+            <translation>색 표시</translation>
+        </message>
+        <message>
+            <source>Underline #hex and rgb() colors in their own color; Tools › Editing › Pick Color changes them.</source>
+            <translation>#hex와 rgb() 색에 그 색으로 밑줄을 긋습니다. 도구 › 편집 › 색 선택으로 바꿀 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Highlight Trailing Whitespace</source>
+            <translation>후행 공백 강조</translation>
+        </message>
+        <message>
+            <source>Shade spaces and tabs at the end of lines (not on the line being edited).</source>
+            <translation>줄 끝의 공백과 탭에 음영을 넣습니다(편집 중인 줄 제외).</translation>
+        </message>
+        <message>
+            <source>Ignore Blank Lines</source>
+            <translation>빈 줄 무시</translation>
+        </message>
+        <message>
+            <source>Lines with only whitespace are not shaded as trailing whitespace.</source>
+            <translation>공백만 있는 줄은 후행 공백으로 표시하지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Highlight TODO Comments</source>
+            <translation>TODO 주석 강조</translation>
+        </message>
+        <message>
+            <source>Highlight TODO, FIXME, HACK, XXX, BUG and NOTE in comments.</source>
+            <translation>주석의 TODO, FIXME, HACK, XXX, BUG, NOTE를 강조합니다.</translation>
+        </message>
+        <message>
+            <source>Typewriter Scrolling</source>
+            <translation>타자기 스크롤</translation>
+        </message>
+        <message>
+            <source>Keep the line with the cursor in the middle of the editor.</source>
+            <translation>커서가 있는 줄을 에디터 가운데에 유지합니다.</translation>
+        </message>
+        <message>
+            <source>Word Suggestions From</source>
+            <translation>단어 제안 출처</translation>
+        </message>
+        <message>
+            <source>Which open documents word-based suggestions come from.</source>
+            <translation>단어 기반 제안을 가져올 열린 문서입니다.</translation>
+        </message>
+        <message>
+            <source>The current document</source>
+            <translation>현재 문서</translation>
+        </message>
+        <message>
+            <source>Open documents of the same language</source>
+            <translation>같은 언어의 열린 문서</translation>
+        </message>
+        <message>
+            <source>All open documents</source>
+            <translation>모든 열린 문서</translation>
+        </message>
+        <message>
+            <source>Suggestion Selection</source>
+            <translation>제안 선택</translation>
+        </message>
+        <message>
+            <source>Which suggestion is selected when the list opens.</source>
+            <translation>목록이 열릴 때 선택되는 제안입니다.</translation>
+        </message>
+        <message>
+            <source>The best match</source>
+            <translation>가장 잘 맞는 제안</translation>
+        </message>
+        <message>
+            <source>The most recently used</source>
+            <translation>가장 최근에 사용한 제안</translation>
+        </message>
+        <message>
+            <source>The one last used for the same typed text</source>
+            <translation>같은 입력에 마지막으로 사용한 제안</translation>
+        </message>
+        <message>
+            <source>Preview Suggestion</source>
+            <translation>제안 미리 보기</translation>
+        </message>
+        <message>
+            <source>Show the rest of the selected suggestion as ghost text in the editor.</source>
+            <translation>선택한 제안의 나머지를 에디터에 회색 글씨(고스트 텍스트)로 보여 줍니다.</translation>
+        </message>
+        <message>
+            <source>Details on Every Row</source>
+            <translation>모든 행에 세부 정보</translation>
+        </message>
+        <message>
+            <source>Show the type or signature on every suggestion row, not only the selected one.</source>
+            <translation>선택한 행뿐 아니라 모든 제안 행에 형식이나 시그니처를 표시합니다.</translation>
+        </message>
+        <message>
+            <source>Suggestion Insert Mode</source>
+            <translation>제안 삽입 방식</translation>
+        </message>
+        <message>
+            <source>What accepting a suggestion in the middle of a word does.</source>
+            <translation>단어 중간에서 제안을 수락할 때의 동작입니다.</translation>
+        </message>
+        <message>
+            <source>Insert, keeping the text after the caret</source>
+            <translation>삽입(커서 뒤 텍스트 유지)</translation>
+        </message>
+        <message>
+            <source>Replace the rest of the word</source>
+            <translation>단어의 나머지를 바꾸기</translation>
+        </message>
+        <message>
+            <source>Accept on Commit Characters</source>
+            <translation>커밋 문자로 수락</translation>
+        </message>
+        <message>
+            <source>Characters the language server names (such as '.' or '(') accept the selected suggestion and are typed after it.</source>
+            <translation>언어 서버가 지정한 문자('.'나 '(' 등)를 입력하면 선택한 제안을 수락하고 그 문자를 이어서 입력합니다.</translation>
+        </message>
+        <message>
+            <source>Path Suggestions</source>
+            <translation>경로 제안</translation>
+        </message>
+        <message>
+            <source>Inside a string that looks like a path (./, ../, folder/), suggest the files and folders there.</source>
+            <translation>경로처럼 보이는 문자열(./, ../, folder/) 안에서 그 위치의 파일과 폴더를 제안합니다.</translation>
+        </message>
+        <message>
+            <source>Nearby Words First</source>
+            <translation>가까운 단어 먼저</translation>
+        </message>
+        <message>
+            <source>Rank words that appear close to the caret higher.</source>
+            <translation>커서 가까이에 있는 단어를 더 위에 보여 줍니다.</translation>
+        </message>
+        <message>
+            <source>Inline Suggestions</source>
+            <translation>인라인 제안</translation>
+        </message>
+        <message>
+            <source>Show what probably comes next as grey ghost text; Tab accepts, Ctrl+Right accepts one word, Escape hides it, Alt+] and Alt+[ show other suggestions, Alt+\ asks for one.</source>
+            <translation>다음에 올 코드를 회색 고스트 텍스트로 보여 줍니다. Tab으로 수락, Ctrl+Right로 한 단어 수락, Esc로 숨기기, Alt+]와 Alt+[로 다른 제안 보기, Alt+\로 제안을 요청합니다.</translation>
+        </message>
+        <message>
+            <source>Inline Suggestion Delay</source>
+            <translation>인라인 제안 지연 시간</translation>
+        </message>
+        <message>
+            <source>Milliseconds after typing before an inline suggestion appears.</source>
+            <translation>입력 후 인라인 제안이 나타나기까지의 밀리초입니다.</translation>
+        </message>
+        <message>
+            <source>Local Inline Suggestions</source>
+            <translation>로컬 인라인 제안</translation>
+        </message>
+        <message>
+            <source>Suggest from patterns in the open files (repeated lines with the names changed, and a model of the code you write). Works offline.</source>
+            <translation>열린 파일의 패턴(이름만 바뀌어 반복되는 줄, 내가 쓰는 코드를 학습한 모델)으로 제안합니다. 오프라인에서도 동작합니다.</translation>
+        </message>
+        <message>
+            <source>Language Server Inline Suggestions</source>
+            <translation>언어 서버 인라인 제안</translation>
+        </message>
+        <message>
+            <source>Ask the language server for inline completions when it offers them.</source>
+            <translation>언어 서버가 인라인 완성을 지원하면 요청합니다.</translation>
+        </message>
+        <message>
+            <source>Inline Suggestion Lines</source>
+            <translation>인라인 제안 줄 수</translation>
+        </message>
+        <message>
+            <source>The most lines an inline suggestion shows.</source>
+            <translation>인라인 제안이 보여 주는 최대 줄 수입니다.</translation>
+        </message>
+        <message>
+            <source>AI</source>
+            <translation>AI</translation>
+        </message>
+        <message>
+            <source>AI Inline Suggestions</source>
+            <translation>AI 인라인 제안</translation>
+        </message>
+        <message>
+            <source>Ask an AI model for inline suggestions as well. Claude sends the code around the caret to Anthropic; Ollama runs a model on this computer.</source>
+            <translation>AI 모델에도 인라인 제안을 요청합니다. Claude는 커서 주변 코드를 Anthropic으로 보내고, Ollama는 이 컴퓨터에서 모델을 실행합니다.</translation>
+        </message>
+        <message>
+            <source>Claude (Anthropic API)</source>
+            <translation>Claude(Anthropic API)</translation>
+        </message>
+        <message>
+            <source>Ollama (local model)</source>
+            <translation>Ollama(로컬 모델)</translation>
+        </message>
+        <message>
+            <source>Anthropic API Key</source>
+            <translation>Anthropic API 키</translation>
+        </message>
+        <message>
+            <source>Key for the Claude API (console.anthropic.com). When empty, the ANTHROPIC_API_KEY environment variable is used.</source>
+            <translation>Claude API 키입니다(console.anthropic.com). 비워 두면 ANTHROPIC_API_KEY 환경 변수를 사용합니다.</translation>
+        </message>
+        <message>
+            <source>Claude Model</source>
+            <translation>Claude 모델</translation>
+        </message>
+        <message>
+            <source>Model used for Claude inline suggestions. Haiku answers fastest; Opus writes the best code.</source>
+            <translation>Claude 인라인 제안에 쓸 모델입니다. Haiku가 가장 빠르고 Opus가 코드를 가장 잘 씁니다.</translation>
+        </message>
+        <message>
+            <source>Claude Opus 5.5</source>
+            <translation>Claude Opus 5.5</translation>
+        </message>
+        <message>
+            <source>Claude Sonnet 5.5</source>
+            <translation>Claude Sonnet 5.5</translation>
+        </message>
+        <message>
+            <source>Claude Haiku 4.5</source>
+            <translation>Claude Haiku 4.5</translation>
+        </message>
+        <message>
+            <source>Ollama Address</source>
+            <translation>Ollama 주소</translation>
+        </message>
+        <message>
+            <source>Where the Ollama server runs.</source>
+            <translation>Ollama 서버가 실행되는 주소입니다.</translation>
+        </message>
+        <message>
+            <source>Ollama Model</source>
+            <translation>Ollama 모델</translation>
+        </message>
+        <message>
+            <source>A code model that supports fill-in-the-middle, installed with 'ollama pull'.</source>
+            <translation>중간 채우기(FIM)를 지원하는 코드 모델이며 'ollama pull'로 설치합니다.</translation>
+        </message>
+        <message>
+            <source>AI Suggestion Delay</source>
+            <translation>AI 제안 지연 시간</translation>
+        </message>
+        <message>
+            <source>Milliseconds after typing before the AI model is asked.</source>
+            <translation>입력 후 AI 모델에 요청하기까지의 밀리초입니다.</translation>
+        </message>
+        <message>
+            <source>AI Context Lines</source>
+            <translation>AI 문맥 줄 수</translation>
+        </message>
+        <message>
+            <source>Lines before the caret sent to the model (40 lines after it are sent too).</source>
+            <translation>모델에 보낼 커서 앞쪽 줄 수입니다(뒤쪽 40줄도 함께 보냅니다).</translation>
+        </message>
+        <message>
+            <source>Text Tools</source>
+            <translation>텍스트 도구</translation>
+        </message>
+        <message>
+            <source>Date Format</source>
+            <translation>날짜 형식</translation>
+        </message>
+        <message>
+            <source>Format of Insert Date (yyyy year, MM month, dd day, ddd weekday).</source>
+            <translation>날짜 삽입 형식입니다(yyyy 연도, MM 월, dd 일, ddd 요일).</translation>
+        </message>
+        <message>
+            <source>Time Format</source>
+            <translation>시간 형식</translation>
+        </message>
+        <message>
+            <source>Format of Insert Time (HH hours, mm minutes, ss seconds, AP am/pm).</source>
+            <translation>시간 삽입 형식입니다(HH 시, mm 분, ss 초, AP 오전/오후).</translation>
+        </message>
+        <message>
+            <source>Uppercase UUIDs</source>
+            <translation>UUID 대문자</translation>
+        </message>
+        <message>
+            <source>Insert UUID writes uppercase letters.</source>
+            <translation>UUID 삽입 시 대문자로 씁니다.</translation>
+        </message>
+        <message>
+            <source>Random Number From</source>
+            <translation>임의 숫자 최솟값</translation>
+        </message>
+        <message>
+            <source>Smallest number Insert Random Number writes.</source>
+            <translation>임의의 숫자 삽입이 쓰는 가장 작은 수입니다.</translation>
+        </message>
+        <message>
+            <source>Random Number To</source>
+            <translation>임의 숫자 최댓값</translation>
+        </message>
+        <message>
+            <source>Largest number Insert Random Number writes.</source>
+            <translation>임의의 숫자 삽입이 쓰는 가장 큰 수입니다.</translation>
+        </message>
+        <message>
+            <source>Random String Length</source>
+            <translation>임의 문자열 길이</translation>
+        </message>
+        <message>
+            <source>Length of Insert Random String and Insert Strong Password.</source>
+            <translation>임의의 문자열 삽입과 강력한 암호 삽입의 길이입니다.</translation>
+        </message>
+        <message>
+            <source>rem Size in Pixels</source>
+            <translation>rem 크기(픽셀)</translation>
+        </message>
+        <message>
+            <source>Root font size used by Pixels to rem and rem to Pixels.</source>
+            <translation>픽셀을 rem으로, rem을 픽셀로 변환할 때 쓰는 루트 글꼴 크기입니다.</translation>
+        </message>
+        <message>
+            <source>Auto Closing Tags</source>
+            <translation>태그 자동 닫기</translation>
+        </message>
+        <message>
+            <source>Typing '&gt;' after an opening tag adds its closing tag, and '&lt;/' finishes the closing tag (HTML, XML, JSX, Vue, PHP).</source>
+            <translation>여는 태그 뒤에 '&gt;'를 입력하면 닫는 태그를 추가하고, '&lt;/'를 입력하면 닫는 태그를 완성합니다(HTML, XML, JSX, Vue, PHP).</translation>
+        </message>
+        <message>
+            <source>Linked Tag Editing</source>
+            <translation>연결된 태그 편집</translation>
+        </message>
+        <message>
+            <source>Renaming an opening HTML/XML tag renames its closing tag as you type.</source>
+            <translation>HTML/XML 여는 태그 이름을 바꾸면 입력하는 동안 닫는 태그 이름도 바뀝니다.</translation>
+        </message>
+        <message>
+            <source>Clipboard History Size</source>
+            <translation>클립보드 기록 크기</translation>
+        </message>
+        <message>
+            <source>How many copied texts Paste from Clipboard History (Ctrl+Alt+V) remembers.</source>
+            <translation>클립보드 기록에서 붙여넣기(Ctrl+Alt+V)가 기억하는 복사 항목 수입니다.</translation>
+        </message>
+        <message>
+            <source>Word Count in Status Bar</source>
+            <translation>상태 표시줄 단어 수</translation>
+        </message>
+        <message>
+            <source>Show the number of words for Markdown and plain text files.</source>
+            <translation>Markdown과 일반 텍스트 파일의 단어 수를 보여 줍니다.</translation>
+        </message>
+        <message>
+            <source>Recent Commands First</source>
+            <translation>최근 명령 먼저</translation>
+        </message>
+        <message>
+            <source>List the commands you ran recently at the top of the command palette.</source>
+            <translation>최근에 실행한 명령을 명령 팔레트 맨 위에 보여 줍니다.</translation>
+        </message>
+        <message>
+            <source>TypeScript LS (JS/TS): Enabled</source>
+            <translation>TypeScript LS (JS/TS): 사용</translation>
+        </message>
+        <message>
+            <source>Start TypeScript LS (JS/TS) for matching files.</source>
+            <translation>해당 파일에 TypeScript LS (JS/TS)을(를) 시작합니다.</translation>
+        </message>
+        <message>
+            <source>TypeScript LS (JS/TS): Executable</source>
+            <translation>TypeScript LS (JS/TS): 실행 파일</translation>
+        </message>
+        <message>
+            <source>Path to TypeScript LS (JS/TS). Empty finds or downloads it.</source>
+            <translation>TypeScript LS (JS/TS) 경로입니다. 비워 두면 찾거나 다운로드합니다.</translation>
+        </message>
+        <message>
+            <source>TypeScript LS (JS/TS): Extra Arguments</source>
+            <translation>TypeScript LS (JS/TS): 추가 인수</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for TypeScript LS (JS/TS).</source>
+            <translation>TypeScript LS (JS/TS)에 전달할 추가 명령줄 인수입니다.</translation>
+        </message>
+        <message>
+            <source>HTML LS: Enabled</source>
+            <translation>HTML LS: 사용</translation>
+        </message>
+        <message>
+            <source>Start HTML LS for matching files.</source>
+            <translation>해당 파일에 HTML LS을(를) 시작합니다.</translation>
+        </message>
+        <message>
+            <source>HTML LS: Executable</source>
+            <translation>HTML LS: 실행 파일</translation>
+        </message>
+        <message>
+            <source>Path to HTML LS. Empty finds or downloads it.</source>
+            <translation>HTML LS 경로입니다. 비워 두면 찾거나 다운로드합니다.</translation>
+        </message>
+        <message>
+            <source>HTML LS: Extra Arguments</source>
+            <translation>HTML LS: 추가 인수</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for HTML LS.</source>
+            <translation>HTML LS에 전달할 추가 명령줄 인수입니다.</translation>
+        </message>
+        <message>
+            <source>CSS LS: Enabled</source>
+            <translation>CSS LS: 사용</translation>
+        </message>
+        <message>
+            <source>Start CSS LS for matching files.</source>
+            <translation>해당 파일에 CSS LS을(를) 시작합니다.</translation>
+        </message>
+        <message>
+            <source>CSS LS: Executable</source>
+            <translation>CSS LS: 실행 파일</translation>
+        </message>
+        <message>
+            <source>Path to CSS LS. Empty finds or downloads it.</source>
+            <translation>CSS LS 경로입니다. 비워 두면 찾거나 다운로드합니다.</translation>
+        </message>
+        <message>
+            <source>CSS LS: Extra Arguments</source>
+            <translation>CSS LS: 추가 인수</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for CSS LS.</source>
+            <translation>CSS LS에 전달할 추가 명령줄 인수입니다.</translation>
+        </message>
+        <message>
+            <source>JSON LS: Enabled</source>
+            <translation>JSON LS: 사용</translation>
+        </message>
+        <message>
+            <source>Start JSON LS for matching files.</source>
+            <translation>해당 파일에 JSON LS을(를) 시작합니다.</translation>
+        </message>
+        <message>
+            <source>JSON LS: Executable</source>
+            <translation>JSON LS: 실행 파일</translation>
+        </message>
+        <message>
+            <source>Path to JSON LS. Empty finds or downloads it.</source>
+            <translation>JSON LS 경로입니다. 비워 두면 찾거나 다운로드합니다.</translation>
+        </message>
+        <message>
+            <source>JSON LS: Extra Arguments</source>
+            <translation>JSON LS: 추가 인수</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for JSON LS.</source>
+            <translation>JSON LS에 전달할 추가 명령줄 인수입니다.</translation>
+        </message>
+        <message>
+            <source>Bash LS: Enabled</source>
+            <translation>Bash LS: 사용</translation>
+        </message>
+        <message>
+            <source>Start Bash LS for matching files.</source>
+            <translation>해당 파일에 Bash LS을(를) 시작합니다.</translation>
+        </message>
+        <message>
+            <source>Bash LS: Executable</source>
+            <translation>Bash LS: 실행 파일</translation>
+        </message>
+        <message>
+            <source>Path to Bash LS. Empty finds or downloads it.</source>
+            <translation>Bash LS 경로입니다. 비워 두면 찾거나 다운로드합니다.</translation>
+        </message>
+        <message>
+            <source>Bash LS: Extra Arguments</source>
+            <translation>Bash LS: 추가 인수</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Bash LS.</source>
+            <translation>Bash LS에 전달할 추가 명령줄 인수입니다.</translation>
+        </message>
+        <message>
+            <source>YAML LS: Enabled</source>
+            <translation>YAML LS: 사용</translation>
+        </message>
+        <message>
+            <source>Start YAML LS for matching files.</source>
+            <translation>해당 파일에 YAML LS을(를) 시작합니다.</translation>
+        </message>
+        <message>
+            <source>YAML LS: Executable</source>
+            <translation>YAML LS: 실행 파일</translation>
+        </message>
+        <message>
+            <source>Path to YAML LS. Empty finds or downloads it.</source>
+            <translation>YAML LS 경로입니다. 비워 두면 찾거나 다운로드합니다.</translation>
+        </message>
+        <message>
+            <source>YAML LS: Extra Arguments</source>
+            <translation>YAML LS: 추가 인수</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for YAML LS.</source>
+            <translation>YAML LS에 전달할 추가 명령줄 인수입니다.</translation>
+        </message>
+        <message>
+            <source>Intelephense (PHP): Enabled</source>
+            <translation>Intelephense (PHP): 사용</translation>
+        </message>
+        <message>
+            <source>Start Intelephense (PHP) for matching files.</source>
+            <translation>해당 파일에 Intelephense (PHP)을(를) 시작합니다.</translation>
+        </message>
+        <message>
+            <source>Intelephense (PHP): Executable</source>
+            <translation>Intelephense (PHP): 실행 파일</translation>
+        </message>
+        <message>
+            <source>Path to Intelephense (PHP). Empty finds or downloads it.</source>
+            <translation>Intelephense (PHP) 경로입니다. 비워 두면 찾거나 다운로드합니다.</translation>
+        </message>
+        <message>
+            <source>Intelephense (PHP): Extra Arguments</source>
+            <translation>Intelephense (PHP): 추가 인수</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Intelephense (PHP).</source>
+            <translation>Intelephense (PHP)에 전달할 추가 명령줄 인수입니다.</translation>
+        </message>
+        <message>
+            <source>Dockerfile LS: Enabled</source>
+            <translation>Dockerfile LS: 사용</translation>
+        </message>
+        <message>
+            <source>Start Dockerfile LS for matching files.</source>
+            <translation>해당 파일에 Dockerfile LS을(를) 시작합니다.</translation>
+        </message>
+        <message>
+            <source>Dockerfile LS: Executable</source>
+            <translation>Dockerfile LS: 실행 파일</translation>
+        </message>
+        <message>
+            <source>Path to Dockerfile LS. Empty finds or downloads it.</source>
+            <translation>Dockerfile LS 경로입니다. 비워 두면 찾거나 다운로드합니다.</translation>
+        </message>
+        <message>
+            <source>Dockerfile LS: Extra Arguments</source>
+            <translation>Dockerfile LS: 추가 인수</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Dockerfile LS.</source>
+            <translation>Dockerfile LS에 전달할 추가 명령줄 인수입니다.</translation>
+        </message>
+        <message>
+            <source>gopls (Go): Enabled</source>
+            <translation>gopls (Go): 사용</translation>
+        </message>
+        <message>
+            <source>Start gopls (Go) for matching files.</source>
+            <translation>해당 파일에 gopls (Go)을(를) 시작합니다.</translation>
+        </message>
+        <message>
+            <source>gopls (Go): Executable</source>
+            <translation>gopls (Go): 실행 파일</translation>
+        </message>
+        <message>
+            <source>Path to gopls (Go). Empty finds or downloads it.</source>
+            <translation>gopls (Go) 경로입니다. 비워 두면 찾거나 다운로드합니다.</translation>
+        </message>
+        <message>
+            <source>gopls (Go): Extra Arguments</source>
+            <translation>gopls (Go): 추가 인수</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for gopls (Go).</source>
+            <translation>gopls (Go)에 전달할 추가 명령줄 인수입니다.</translation>
+        </message>
+        <message>
+            <source>rust-analyzer (Rust): Enabled</source>
+            <translation>rust-analyzer (Rust): 사용</translation>
+        </message>
+        <message>
+            <source>Start rust-analyzer (Rust) for matching files.</source>
+            <translation>해당 파일에 rust-analyzer (Rust)을(를) 시작합니다.</translation>
+        </message>
+        <message>
+            <source>rust-analyzer (Rust): Executable</source>
+            <translation>rust-analyzer (Rust): 실행 파일</translation>
+        </message>
+        <message>
+            <source>Path to rust-analyzer (Rust). Empty finds or downloads it.</source>
+            <translation>rust-analyzer (Rust) 경로입니다. 비워 두면 찾거나 다운로드합니다.</translation>
+        </message>
+        <message>
+            <source>rust-analyzer (Rust): Extra Arguments</source>
+            <translation>rust-analyzer (Rust): 추가 인수</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for rust-analyzer (Rust).</source>
+            <translation>rust-analyzer (Rust)에 전달할 추가 명령줄 인수입니다.</translation>
+        </message>
+        <message>
+            <source>Lua LS: Enabled</source>
+            <translation>Lua LS: 사용</translation>
+        </message>
+        <message>
+            <source>Start Lua LS for matching files.</source>
+            <translation>해당 파일에 Lua LS을(를) 시작합니다.</translation>
+        </message>
+        <message>
+            <source>Lua LS: Executable</source>
+            <translation>Lua LS: 실행 파일</translation>
+        </message>
+        <message>
+            <source>Path to Lua LS. Empty finds or downloads it.</source>
+            <translation>Lua LS 경로입니다. 비워 두면 찾거나 다운로드합니다.</translation>
+        </message>
+        <message>
+            <source>Lua LS: Extra Arguments</source>
+            <translation>Lua LS: 추가 인수</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Lua LS.</source>
+            <translation>Lua LS에 전달할 추가 명령줄 인수입니다.</translation>
+        </message>
+        <message>
+            <source>SourceKit-LSP (Swift): Enabled</source>
+            <translation>SourceKit-LSP (Swift): 사용</translation>
+        </message>
+        <message>
+            <source>Start SourceKit-LSP (Swift) for matching files.</source>
+            <translation>해당 파일에 SourceKit-LSP (Swift)을(를) 시작합니다.</translation>
+        </message>
+        <message>
+            <source>SourceKit-LSP (Swift): Executable</source>
+            <translation>SourceKit-LSP (Swift): 실행 파일</translation>
+        </message>
+        <message>
+            <source>Path to SourceKit-LSP (Swift). Empty finds or downloads it.</source>
+            <translation>SourceKit-LSP (Swift) 경로입니다. 비워 두면 찾거나 다운로드합니다.</translation>
+        </message>
+        <message>
+            <source>SourceKit-LSP (Swift): Extra Arguments</source>
+            <translation>SourceKit-LSP (Swift): 추가 인수</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for SourceKit-LSP (Swift).</source>
+            <translation>SourceKit-LSP (Swift)에 전달할 추가 명령줄 인수입니다.</translation>
+        </message>
+        <message>
+            <source>Dart LS: Enabled</source>
+            <translation>Dart LS: 사용</translation>
+        </message>
+        <message>
+            <source>Start Dart LS for matching files.</source>
+            <translation>해당 파일에 Dart LS을(를) 시작합니다.</translation>
+        </message>
+        <message>
+            <source>Dart LS: Executable</source>
+            <translation>Dart LS: 실행 파일</translation>
+        </message>
+        <message>
+            <source>Path to Dart LS. Empty finds or downloads it.</source>
+            <translation>Dart LS 경로입니다. 비워 두면 찾거나 다운로드합니다.</translation>
+        </message>
+        <message>
+            <source>Dart LS: Extra Arguments</source>
+            <translation>Dart LS: 추가 인수</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Dart LS.</source>
+            <translation>Dart LS에 전달할 추가 명령줄 인수입니다.</translation>
+        </message>
+        <message>
+            <source>ZLS (Zig): Enabled</source>
+            <translation>ZLS (Zig): 사용</translation>
+        </message>
+        <message>
+            <source>Start ZLS (Zig) for matching files.</source>
+            <translation>해당 파일에 ZLS (Zig)을(를) 시작합니다.</translation>
+        </message>
+        <message>
+            <source>ZLS (Zig): Executable</source>
+            <translation>ZLS (Zig): 실행 파일</translation>
+        </message>
+        <message>
+            <source>Path to ZLS (Zig). Empty finds or downloads it.</source>
+            <translation>ZLS (Zig) 경로입니다. 비워 두면 찾거나 다운로드합니다.</translation>
+        </message>
+        <message>
+            <source>ZLS (Zig): Extra Arguments</source>
+            <translation>ZLS (Zig): 추가 인수</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for ZLS (Zig).</source>
+            <translation>ZLS (Zig)에 전달할 추가 명령줄 인수입니다.</translation>
         </message>
     </context>
     <context>
@@ -7205,6 +9912,668 @@ Requires %1</source>
         </message>
     </context>
     <context>
+        <name>SimpleTerminal</name>
+        <message>
+            <source>Stop (Ctrl+C)</source>
+            <translation>중지(Ctrl+C)</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>지우기</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>중지</translation>
+        </message>
+        <message>
+            <source>Stop '%1'?</source>
+            <translation>'%1'을(를) 중지할까요?</translation>
+        </message>
+        <message>
+            <source>^C</source>
+            <translation>^C</translation>
+        </message>
+        <message>
+            <source>cd: no such directory: %1</source>
+            <translation>cd: 해당 디렉터리가 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>● exited with code %1 in %2 s</source>
+            <translation>● 코드 %1(으)로 종료됨, %2초 소요</translation>
+        </message>
+        <message>
+            <source>Failed to start: %1</source>
+            <translation>시작 실패: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>Snippets</name>
+        <message>
+            <source>Allocate Memory</source>
+            <translation>메모리 할당</translation>
+        </message>
+        <message>
+            <source>Arrow Function</source>
+            <translation>화살표 함수</translation>
+        </message>
+        <message>
+            <source>Async Function</source>
+            <translation>비동기 함수</translation>
+        </message>
+        <message>
+            <source>Async Method</source>
+            <translation>비동기 메서드</translation>
+        </message>
+        <message>
+            <source>Base Image</source>
+            <translation>기본 이미지</translation>
+        </message>
+        <message>
+            <source>Begin-Rescue</source>
+            <translation>Begin-Rescue</translation>
+        </message>
+        <message>
+            <source>CMake Minimum Version</source>
+            <translation>CMake 최소 버전</translation>
+        </message>
+        <message>
+            <source>Case Class</source>
+            <translation>케이스 클래스</translation>
+        </message>
+        <message>
+            <source>Case Label</source>
+            <translation>case 레이블</translation>
+        </message>
+        <message>
+            <source>Center Content</source>
+            <translation>가운데 정렬</translation>
+        </message>
+        <message>
+            <source>Class</source>
+            <translation>클래스</translation>
+        </message>
+        <message>
+            <source>Code Block</source>
+            <translation>코드 블록</translation>
+        </message>
+        <message>
+            <source>Collapsible Section</source>
+            <translation>접을 수 있는 섹션</translation>
+        </message>
+        <message>
+            <source>Command-Line Arguments</source>
+            <translation>명령줄 인수</translation>
+        </message>
+        <message>
+            <source>Comment</source>
+            <translation>주석</translation>
+        </message>
+        <message>
+            <source>Conditional Expression</source>
+            <translation>조건 연산자</translation>
+        </message>
+        <message>
+            <source>Console.WriteLine</source>
+            <translation>Console.WriteLine</translation>
+        </message>
+        <message>
+            <source>Constant</source>
+            <translation>상수</translation>
+        </message>
+        <message>
+            <source>Constructor</source>
+            <translation>생성자</translation>
+        </message>
+        <message>
+            <source>Copy Files</source>
+            <translation>파일 복사</translation>
+        </message>
+        <message>
+            <source>Create Index</source>
+            <translation>인덱스 만들기</translation>
+        </message>
+        <message>
+            <source>Create Table</source>
+            <translation>테이블 만들기</translation>
+        </message>
+        <message>
+            <source>Custom Property</source>
+            <translation>사용자 지정 속성</translation>
+        </message>
+        <message>
+            <source>Data Class</source>
+            <translation>데이터 클래스</translation>
+        </message>
+        <message>
+            <source>Data Type</source>
+            <translation>데이터 형식</translation>
+        </message>
+        <message>
+            <source>Define Macro</source>
+            <translation>매크로 정의</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>삭제</translation>
+        </message>
+        <message>
+            <source>Dependency</source>
+            <translation>종속성</translation>
+        </message>
+        <message>
+            <source>Dictionary Comprehension</source>
+            <translation>딕셔너리 컴프리헨션</translation>
+        </message>
+        <message>
+            <source>Do-While Loop</source>
+            <translation>do-while 루프</translation>
+        </message>
+        <message>
+            <source>Docker Compose Service</source>
+            <translation>Docker Compose 서비스</translation>
+        </message>
+        <message>
+            <source>Dump Variable</source>
+            <translation>변수 덤프</translation>
+        </message>
+        <message>
+            <source>Else If</source>
+            <translation>else if</translation>
+        </message>
+        <message>
+            <source>Enhanced For</source>
+            <translation>향상된 for</translation>
+        </message>
+        <message>
+            <source>Enum</source>
+            <translation>열거형</translation>
+        </message>
+        <message>
+            <source>Environment Variable</source>
+            <translation>환경 변수</translation>
+        </message>
+        <message>
+            <source>Export Default</source>
+            <translation>기본 내보내기</translation>
+        </message>
+        <message>
+            <source>Fetch Request</source>
+            <translation>Fetch 요청</translation>
+        </message>
+        <message>
+            <source>Find Package</source>
+            <translation>패키지 찾기</translation>
+        </message>
+        <message>
+            <source>Flex Container</source>
+            <translation>Flex 컨테이너</translation>
+        </message>
+        <message>
+            <source>Font Face</source>
+            <translation>글꼴 정의</translation>
+        </message>
+        <message>
+            <source>For Loop</source>
+            <translation>for 루프</translation>
+        </message>
+        <message>
+            <source>For Loop with Index</source>
+            <translation>인덱스가 있는 for 루프</translation>
+        </message>
+        <message>
+            <source>For Range Loop</source>
+            <translation>범위 for 루프</translation>
+        </message>
+        <message>
+            <source>For-Each Loop</source>
+            <translation>for-each 루프</translation>
+        </message>
+        <message>
+            <source>For-In Loop</source>
+            <translation>for-in 루프</translation>
+        </message>
+        <message>
+            <source>For-Of Loop</source>
+            <translation>for-of 루프</translation>
+        </message>
+        <message>
+            <source>Foreach</source>
+            <translation>foreach</translation>
+        </message>
+        <message>
+            <source>Form</source>
+            <translation>양식</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>함수</translation>
+        </message>
+        <message>
+            <source>GitHub Actions Workflow</source>
+            <translation>GitHub Actions 워크플로</translation>
+        </message>
+        <message>
+            <source>Goroutine</source>
+            <translation>고루틴</translation>
+        </message>
+        <message>
+            <source>Gradle Task</source>
+            <translation>Gradle 작업</translation>
+        </message>
+        <message>
+            <source>Grid Container</source>
+            <translation>Grid 컨테이너</translation>
+        </message>
+        <message>
+            <source>Guard</source>
+            <translation>guard</translation>
+        </message>
+        <message>
+            <source>HTML Document</source>
+            <translation>HTML 문서</translation>
+        </message>
+        <message>
+            <source>If</source>
+            <translation>if</translation>
+        </message>
+        <message>
+            <source>If / Else</source>
+            <translation>if / else</translation>
+        </message>
+        <message>
+            <source>If Let</source>
+            <translation>if let</translation>
+        </message>
+        <message>
+            <source>If Statement</source>
+            <translation>if 문</translation>
+        </message>
+        <message>
+            <source>If-Else Statement</source>
+            <translation>if-else 문</translation>
+        </message>
+        <message>
+            <source>Image</source>
+            <translation>이미지</translation>
+        </message>
+        <message>
+            <source>Implementation</source>
+            <translation>구현</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>가져오기</translation>
+        </message>
+        <message>
+            <source>Import Default</source>
+            <translation>기본 가져오기</translation>
+        </message>
+        <message>
+            <source>Import From</source>
+            <translation>from 가져오기</translation>
+        </message>
+        <message>
+            <source>Include</source>
+            <translation>include</translation>
+        </message>
+        <message>
+            <source>Include Directories</source>
+            <translation>include 디렉터리</translation>
+        </message>
+        <message>
+            <source>Include Guard</source>
+            <translation>include 가드</translation>
+        </message>
+        <message>
+            <source>Include Mixin</source>
+            <translation>믹스인 포함</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>삽입</translation>
+        </message>
+        <message>
+            <source>Interface</source>
+            <translation>인터페이스</translation>
+        </message>
+        <message>
+            <source>Join</source>
+            <translation>조인</translation>
+        </message>
+        <message>
+            <source>Keyframes</source>
+            <translation>키프레임</translation>
+        </message>
+        <message>
+            <source>Lambda</source>
+            <translation>람다</translation>
+        </message>
+        <message>
+            <source>Link</source>
+            <translation>링크</translation>
+        </message>
+        <message>
+            <source>Link Libraries</source>
+            <translation>라이브러리 연결</translation>
+        </message>
+        <message>
+            <source>List Comprehension</source>
+            <translation>리스트 컴프리헨션</translation>
+        </message>
+        <message>
+            <source>Main</source>
+            <translation>main</translation>
+        </message>
+        <message>
+            <source>Main Function</source>
+            <translation>main 함수</translation>
+        </message>
+        <message>
+            <source>Main Guard</source>
+            <translation>main 가드</translation>
+        </message>
+        <message>
+            <source>Match Expression</source>
+            <translation>match 식</translation>
+        </message>
+        <message>
+            <source>Media Query</source>
+            <translation>미디어 쿼리</translation>
+        </message>
+        <message>
+            <source>Method</source>
+            <translation>메서드</translation>
+        </message>
+        <message>
+            <source>Mixin</source>
+            <translation>믹스인</translation>
+        </message>
+        <message>
+            <source>Module</source>
+            <translation>모듈</translation>
+        </message>
+        <message>
+            <source>Namespace</source>
+            <translation>네임스페이스</translation>
+        </message>
+        <message>
+            <source>Node.js Image</source>
+            <translation>Node.js 이미지</translation>
+        </message>
+        <message>
+            <source>Note</source>
+            <translation>참고</translation>
+        </message>
+        <message>
+            <source>Object</source>
+            <translation>object</translation>
+        </message>
+        <message>
+            <source>Open File</source>
+            <translation>파일 열기</translation>
+        </message>
+        <message>
+            <source>PHP Tag</source>
+            <translation>PHP 태그</translation>
+        </message>
+        <message>
+            <source>Phony Target</source>
+            <translation>Phony 대상</translation>
+        </message>
+        <message>
+            <source>Pragma Once</source>
+            <translation>pragma once</translation>
+        </message>
+        <message>
+            <source>Print Error to Console</source>
+            <translation>콘솔에 오류 출력</translation>
+        </message>
+        <message>
+            <source>Print Formatted</source>
+            <translation>서식 지정 출력</translation>
+        </message>
+        <message>
+            <source>Print to Console</source>
+            <translation>콘솔에 출력</translation>
+        </message>
+        <message>
+            <source>Project Skeleton</source>
+            <translation>프로젝트 뼈대</translation>
+        </message>
+        <message>
+            <source>Promise</source>
+            <translation>Promise</translation>
+        </message>
+        <message>
+            <source>Property</source>
+            <translation>속성</translation>
+        </message>
+        <message>
+            <source>Public Function</source>
+            <translation>공개 함수</translation>
+        </message>
+        <message>
+            <source>Range-based For</source>
+            <translation>범위 기반 for</translation>
+        </message>
+        <message>
+            <source>React Function Component</source>
+            <translation>React 함수 컴포넌트</translation>
+        </message>
+        <message>
+            <source>Read Lines</source>
+            <translation>줄 단위로 읽기</translation>
+        </message>
+        <message>
+            <source>Record</source>
+            <translation>레코드</translation>
+        </message>
+        <message>
+            <source>Return Error</source>
+            <translation>오류 반환</translation>
+        </message>
+        <message>
+            <source>Reverse For Loop</source>
+            <translation>역순 for 루프</translation>
+        </message>
+        <message>
+            <source>Run Command</source>
+            <translation>명령 실행</translation>
+        </message>
+        <message>
+            <source>Script Tag</source>
+            <translation>스크립트 태그</translation>
+        </message>
+        <message>
+            <source>Select</source>
+            <translation>SELECT</translation>
+        </message>
+        <message>
+            <source>Set Interval</source>
+            <translation>setInterval</translation>
+        </message>
+        <message>
+            <source>Set Timeout</source>
+            <translation>setTimeout</translation>
+        </message>
+        <message>
+            <source>Shared Pointer</source>
+            <translation>공유 포인터</translation>
+        </message>
+        <message>
+            <source>Shebang</source>
+            <translation>셔뱅</translation>
+        </message>
+        <message>
+            <source>Stateless Widget</source>
+            <translation>Stateless 위젯</translation>
+        </message>
+        <message>
+            <source>Struct</source>
+            <translation>구조체</translation>
+        </message>
+        <message>
+            <source>Stylesheet Link</source>
+            <translation>스타일시트 링크</translation>
+        </message>
+        <message>
+            <source>Switch</source>
+            <translation>switch</translation>
+        </message>
+        <message>
+            <source>Switch Statement</source>
+            <translation>switch 문</translation>
+        </message>
+        <message>
+            <source>System.out.println</source>
+            <translation>System.out.println</translation>
+        </message>
+        <message>
+            <source>TODO Comment</source>
+            <translation>TODO 주석</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>표</translation>
+        </message>
+        <message>
+            <source>Target</source>
+            <translation>대상</translation>
+        </message>
+        <message>
+            <source>Task List</source>
+            <translation>작업 목록</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>템플릿</translation>
+        </message>
+        <message>
+            <source>Test Case</source>
+            <translation>테스트 케이스</translation>
+        </message>
+        <message>
+            <source>Test Function</source>
+            <translation>테스트 함수</translation>
+        </message>
+        <message>
+            <source>Test Module</source>
+            <translation>테스트 모듈</translation>
+        </message>
+        <message>
+            <source>Test Suite</source>
+            <translation>테스트 묶음</translation>
+        </message>
+        <message>
+            <source>Trait</source>
+            <translation>트레이트</translation>
+        </message>
+        <message>
+            <source>Try / Catch</source>
+            <translation>try / catch</translation>
+        </message>
+        <message>
+            <source>Try / Except</source>
+            <translation>try / except</translation>
+        </message>
+        <message>
+            <source>Try-Catch</source>
+            <translation>try-catch</translation>
+        </message>
+        <message>
+            <source>Try-Catch-Finally</source>
+            <translation>try-catch-finally</translation>
+        </message>
+        <message>
+            <source>Try-Except-Finally</source>
+            <translation>try-except-finally</translation>
+        </message>
+        <message>
+            <source>Type Alias</source>
+            <translation>형식 별칭</translation>
+        </message>
+        <message>
+            <source>Typed Function</source>
+            <translation>형식이 지정된 함수</translation>
+        </message>
+        <message>
+            <source>Unique Pointer</source>
+            <translation>고유 포인터</translation>
+        </message>
+        <message>
+            <source>Unless</source>
+            <translation>unless</translation>
+        </message>
+        <message>
+            <source>Update</source>
+            <translation>UPDATE</translation>
+        </message>
+        <message>
+            <source>Using Statement</source>
+            <translation>using 문</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>변수</translation>
+        </message>
+        <message>
+            <source>Vector</source>
+            <translation>벡터</translation>
+        </message>
+        <message>
+            <source>Vue Component</source>
+            <translation>Vue 컴포넌트</translation>
+        </message>
+        <message>
+            <source>When</source>
+            <translation>when</translation>
+        </message>
+        <message>
+            <source>While Loop</source>
+            <translation>while 루프</translation>
+        </message>
+        <message>
+            <source>With</source>
+            <translation>with</translation>
+        </message>
+        <message>
+            <source>add_executable</source>
+            <translation>add_executable</translation>
+        </message>
+        <message>
+            <source>add_library</source>
+            <translation>add_library</translation>
+        </message>
+        <message>
+            <source>printf</source>
+            <translation>printf</translation>
+        </message>
+        <message>
+            <source>println</source>
+            <translation>println</translation>
+        </message>
+        <message>
+            <source>std::cout</source>
+            <translation>std::cout</translation>
+        </message>
+        <message>
+            <source>useEffect Hook</source>
+            <translation>useEffect 훅</translation>
+        </message>
+        <message>
+            <source>useMemo Hook</source>
+            <translation>useMemo 훅</translation>
+        </message>
+        <message>
+            <source>useRef Hook</source>
+            <translation>useRef 훅</translation>
+        </message>
+        <message>
+            <source>useState Hook</source>
+            <translation>useState 훅</translation>
+        </message>
+    </context>
+    <context>
         <name>TerminalPanel</name>
         <message>
             <source>New Terminal (Ctrl+Shift+`)</source>
@@ -7242,28 +10611,8 @@ Requires %1</source>
     <context>
         <name>TerminalWidget</name>
         <message>
-            <source>Stop (Ctrl+C)</source>
-            <translation>중지(Ctrl+C)</translation>
-        </message>
-        <message>
-            <source>Clear</source>
-            <translation>지우기</translation>
-        </message>
-        <message>
-            <source>^C</source>
-            <translation>^C</translation>
-        </message>
-        <message>
-            <source>cd: no such directory: %1</source>
-            <translation>cd: 해당 디렉터리가 없습니다: %1</translation>
-        </message>
-        <message>
             <source>● exited with code %1 in %2 s</source>
             <translation>● 코드 %1(으)로 종료됨, %2초 소요</translation>
-        </message>
-        <message>
-            <source>Failed to start: %1</source>
-            <translation>시작 실패: %1</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -7272,6 +10621,34 @@ Requires %1</source>
         <message>
             <source>Stop '%1'?</source>
             <translation>'%1'을(를) 중지할까요?</translation>
+        </message>
+        <message>
+            <source>Reused by the next task or run. Press any key to open a shell here.</source>
+            <translation>다음 작업이나 실행에 다시 쓰입니다. 아무 키나 누르면 여기서 셸을 엽니다.</translation>
+        </message>
+        <message>
+            <source>The shell exited with code %1. Press any key to start a new one.</source>
+            <translation>셸이 코드 %1(으)로 종료되었습니다. 아무 키나 누르면 새 셸을 시작합니다.</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>복사</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>붙여넣기</translation>
+        </message>
+        <message>
+            <source>Select All</source>
+            <translation>모두 선택</translation>
+        </message>
+        <message>
+            <source>Clear Terminal</source>
+            <translation>터미널 지우기</translation>
+        </message>
+        <message>
+            <source>Start Shell</source>
+            <translation>셸 시작</translation>
         </message>
     </context>
     <context>
@@ -7351,6 +10728,153 @@ Requires %1</source>
         <message>
             <source>UTF-8 with BOM</source>
             <translation>UTF-8(BOM 포함)</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextTools</name>
+        <message>
+            <source>Select some text first.</source>
+            <translation>먼저 텍스트를 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Select a Markdown table first.</source>
+            <translation>먼저 Markdown 표를 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Invalid XML: %1 (line %2)</source>
+            <translation>잘못된 XML: %1(%2번째 줄)</translation>
+        </message>
+        <message>
+            <source>The text is not valid Base64.</source>
+            <translation>올바른 Base64가 아닙니다.</translation>
+        </message>
+        <message>
+            <source>The text is not a valid JSON string.</source>
+            <translation>올바른 JSON 문자열이 아닙니다.</translation>
+        </message>
+        <message>
+            <source>The text is not valid hexadecimal.</source>
+            <translation>올바른 16진수가 아닙니다.</translation>
+        </message>
+        <message>
+            <source>The text is not a JSON Web Token.</source>
+            <translation>JSON 웹 토큰이 아닙니다.</translation>
+        </message>
+        <message>
+            <source>First number (and optional step, like 10 5):</source>
+            <translation>첫 번호(증가 폭도 지정 가능, 예: 10 5):</translation>
+        </message>
+        <message>
+            <source>Select a Unix timestamp first.</source>
+            <translation>먼저 Unix 타임스탬프를 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Select a date like 2026-10-02T12:30:00 first.</source>
+            <translation>먼저 2026-10-02T12:30:00 같은 날짜를 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Text to add at the start of each line:</source>
+            <translation>각 줄 앞에 추가할 텍스트:</translation>
+        </message>
+        <message>
+            <source>Text to add at the end of each line:</source>
+            <translation>각 줄 뒤에 추가할 텍스트:</translation>
+        </message>
+        <message>
+            <source>Separator:</source>
+            <translation>구분자:</translation>
+        </message>
+        <message>
+            <source>Split at:</source>
+            <translation>나눌 기준:</translation>
+        </message>
+        <message>
+            <source>Delete the lines that contain:</source>
+            <translation>다음을 포함하는 줄 삭제:</translation>
+        </message>
+        <message>
+            <source>Keep only the lines that contain:</source>
+            <translation>다음을 포함하는 줄만 남기기:</translation>
+        </message>
+        <message numerus="yes">
+            <source>Deleted %n line(s).</source>
+            <translation>
+                <numerusform>%n줄을 삭제했습니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Align the lines at:</source>
+            <translation>정렬 기준 문자:</translation>
+        </message>
+        <message numerus="yes">
+            <source>Removed %n invisible character(s).</source>
+            <translation>
+                <numerusform>보이지 않는 문자 %n개를 제거했습니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>%1 lines, %2 words, %3 characters, %4 bytes (UTF-8)</source>
+            <translation>%1줄, 단어 %2개, %3자, %4바이트(UTF-8)</translation>
+        </message>
+        <message>
+            <source>Invalid JSON: %1</source>
+            <translation>잘못된 JSON: %1</translation>
+        </message>
+        <message>
+            <source>The CSV needs a header row and at least one data row.</source>
+            <translation>CSV에 머리글 행과 데이터 행이 하나 이상 있어야 합니다.</translation>
+        </message>
+        <message>
+            <source>Select a JSON array of objects first.</source>
+            <translation>먼저 객체로 된 JSON 배열을 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Could not calculate "%1".</source>
+            <translation>"%1"을(를) 계산할 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>No numbers in the selection.</source>
+            <translation>선택 영역에 숫자가 없습니다.</translation>
+        </message>
+        <message>
+            <source>%1 numbers: sum %2, average %3, min %4, max %5</source>
+            <translation>숫자 %1개: 합계 %2, 평균 %3, 최솟값 %4, 최댓값 %5</translation>
+        </message>
+        <message>
+            <source>Select a color like #1e90ff first.</source>
+            <translation>먼저 #1e90ff 같은 색을 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Select a color like rgb(30, 144, 255) first.</source>
+            <translation>먼저 rgb(30, 144, 255) 같은 색을 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Link address:</source>
+            <translation>링크 주소:</translation>
+        </message>
+        <message>
+            <source>Image path or address:</source>
+            <translation>이미지 경로나 주소:</translation>
+        </message>
+        <message>
+            <source>Columns and rows (for example 3x2):</source>
+            <translation>열과 행 수(예: 3x2):</translation>
+        </message>
+        <message>
+            <source>Column %1</source>
+            <translation>열 %1</translation>
+        </message>
+        <message>
+            <source>The document has no ## headings yet.</source>
+            <translation>문서에 아직 ## 제목이 없습니다.</translation>
+        </message>
+        <message>
+            <source>Language of the code (optional):</source>
+            <translation>코드 언어(선택 사항):</translation>
+        </message>
+        <message>
+            <source>Banner text:</source>
+            <translation>배너 텍스트:</translation>
         </message>
     </context>
     <context>

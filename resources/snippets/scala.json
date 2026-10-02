@@ -1,0 +1,42 @@
+{
+	"Main Function": {
+		"prefix": "main",
+		"body": [
+			"@main def ${1:run}(): Unit =",
+			"\t$0"
+		],
+		"description": "Main Function"
+	},
+	"Function": {
+		"prefix": "def",
+		"body": [
+			"def ${1:name}(${2}): ${3:Unit} =",
+			"\t$0"
+		],
+		"description": "Function"
+	},
+	"Class": {
+		"prefix": "class",
+		"body": [
+			"class ${1:Name}(${2}):",
+			"\t$0"
+		],
+		"description": "Class"
+	},
+	"Case Class": {
+		"prefix": "case",
+		"body": [
+			"case class ${1:Name}(${0:value: Int})"
+		],
+		"description": "Case Class"
+	},
+	"Match Expression": {
+		"prefix": "match",
+		"body": [
+			"${1:value} match",
+			"\tcase ${2:x} => $3",
+			"\tcase _ => $0"
+		],
+		"description": "Match Expression"
+	}
+}

@@ -1,5 +1,6 @@
 #include "editor/CodeEditorTab.h"
 
+#include "core/Diagnostics.h"
 #include "editor/CodeEditor.h"
 #include "debug/DebugManager.h"
 #include "editor/FindBar.h"
@@ -115,7 +116,7 @@ CodeEditorTab::CodeEditorTab(CodeEditorTab *source, QWidget *parent)
 	if (auto *client = source->editor()->lspClient()) {
 		m_editor->setLspClient(client, false);
 	}
-	connect(&LanguageServers::instance(), &LanguageServers::diagnosticsChanged, this, [this](const QString &path, const QList<LspDiagnostic> &diags) {
+	connect(&Diagnostics::instance(), &Diagnostics::changed, this, [this](const QString &path, const QList<LspDiagnostic> &diags) {
 		if (samePath(path, m_path)) {
 			m_editor->setDiagnostics(diags);
 		}
@@ -229,7 +230,7 @@ void CodeEditorTab::attachLanguageServer()
 			QTimer::singleShot(600, this, &CodeEditorTab::refreshSymbols);
 		}
 	});
-	connect(&servers, &LanguageServers::diagnosticsChanged, this, [this](const QString &path, const QList<LspDiagnostic> &diags) {
+	connect(&Diagnostics::instance(), &Diagnostics::changed, this, [this](const QString &path, const QList<LspDiagnostic> &diags) {
 		if (samePath(path, m_path)) {
 			m_editor->setDiagnostics(diags);
 		}
@@ -408,6 +409,15 @@ void CodeEditorTab::reload()
 		lsp->changeDocument(m_path, m_editor->toPlainText());
 	}
 	refreshGitGutter();
+}
+
+bool CodeEditorTab::saveWithoutFormatting()
+{
+	const bool before = m_formatPass;
+	m_formatPass = true;
+	const bool ok = save();
+	m_formatPass = before;
+	return ok;
 }
 
 bool CodeEditorTab::save()

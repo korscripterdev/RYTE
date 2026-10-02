@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QHash>
+#include <QJsonValue>
 #include <QList>
 #include <QString>
 #include <QStringList>
@@ -24,6 +25,7 @@ struct Task
 	QStringList dependsOn;
 	bool parallel = false;
 	QString detail;
+	QJsonValue problemMatcher; // as written in tasks.json (see ProblemMatchers)
 };
 
 QString filePath(const QString &root);   // the tasks.json in use (may not exist yet)
@@ -44,6 +46,9 @@ QString substitute(const QString &text, const Context &context);
 
 // The shell command line for a task and everything it depends on, in order.
 QString commandLine(const QList<Task> &tasks, const Task &task, const Context &context, QString *cwd);
+
+// The "problemMatcher" values of a task and everything it depends on.
+QList<QJsonValue> problemMatchers(const QList<Task> &tasks, const Task &task);
 
 QByteArray templateJson(); // for "Configure Tasks…"
 

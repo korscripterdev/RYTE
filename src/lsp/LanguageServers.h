@@ -64,6 +64,8 @@ private:
 	void download(const QUrl &url, const QString &destination, std::function<void(bool, QString)> done);
 	void fetchJson(const QUrl &url, std::function<void(QJsonDocument)> done);
 	void runStep(const QString &program, const QStringList &args, const QString &cwd, std::function<void(bool, QString)> done);
+	void runStepWith(const QString &program, const QStringList &args, const QString &cwd, const QHash<QString, QString> &extraEnv,
+		std::function<void(bool, QString)> done);
 	void extract(const QString &archive, const QString &destination, std::function<void(bool, QString)> done);
 	void installFinished(const QString &serverId, bool ok, const QString &error);
 

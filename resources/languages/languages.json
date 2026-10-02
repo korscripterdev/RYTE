@@ -404,7 +404,8 @@
 					"requires": "node",
 					"command": "node ${file}"
 				}
-			]
+			],
+			"server": "typescript"
 		},
 		"JavaScript React (JSX)": {
 			"id": "javascriptreact",
@@ -417,7 +418,8 @@
 				"\"\"",
 				"''",
 				"``"
-			]
+			],
+			"server": "typescript"
 		},
 		"TypeScript": {
 			"id": "typescript",
@@ -435,7 +437,8 @@
 					"requires": "npx",
 					"command": "npx --yes tsx ${file}"
 				}
-			]
+			],
+			"server": "typescript"
 		},
 		"TypeScript React (TSX)": {
 			"id": "typescriptreact",
@@ -448,7 +451,8 @@
 				"\"\"",
 				"''",
 				"``"
-			]
+			],
+			"server": "typescript"
 		},
 		"Go": {
 			"id": "go",
@@ -466,7 +470,8 @@
 					"requires": "go",
 					"command": "go run ${file}"
 				}
-			]
+			],
+			"server": "go"
 		},
 		"Rust": {
 			"id": "rust",
@@ -500,7 +505,8 @@
 						"command": "rustc -g ${file} -o ${exe}"
 					}
 				]
-			}
+			},
+			"server": "rust"
 		},
 		"Swift": {
 			"id": "swift",
@@ -510,7 +516,8 @@
 					"requires": "swift",
 					"command": "swift ${file}"
 				}
-			]
+			],
+			"server": "swift"
 		},
 		"Dart": {
 			"id": "dart",
@@ -520,7 +527,8 @@
 					"requires": "dart",
 					"command": "dart run ${file}"
 				}
-			]
+			],
+			"server": "dart"
 		},
 		"Lua": {
 			"id": "lua",
@@ -530,7 +538,8 @@
 					"requires": "lua",
 					"command": "lua ${file}"
 				}
-			]
+			],
+			"server": "lua"
 		},
 		"Ruby": {
 			"id": "ruby",
@@ -560,7 +569,8 @@
 					"requires": "php",
 					"command": "php ${file}"
 				}
-			]
+			],
+			"server": "php"
 		},
 		"R Script": {
 			"id": "r",
@@ -608,7 +618,8 @@
 						"command": "zig build-exe -O Debug ${file} -femit-bin=${exe}"
 					}
 				]
-			}
+			},
+			"server": "zig"
 		},
 		"Nim": {
 			"id": "nim",
@@ -658,7 +669,8 @@
 					"requires": "bash",
 					"command": "bash ${file}"
 				}
-			]
+			],
+			"server": "bash"
 		},
 		"Zsh": {
 			"id": "zsh",
@@ -668,7 +680,8 @@
 					"requires": "zsh",
 					"command": "zsh ${file}"
 				}
-			]
+			],
+			"server": "bash"
 		},
 		"Fish": {
 			"id": "fish",
@@ -722,11 +735,13 @@
 				"[]",
 				"{}",
 				"\"\""
-			]
+			],
+			"server": "json"
 		},
 		"YAML": {
 			"id": "yaml",
-			"icon": "syntaxConstant"
+			"icon": "syntaxConstant",
+			"server": "yaml"
 		},
 		"TOML": {
 			"id": "toml",
@@ -756,7 +771,8 @@
 				"\"\"",
 				"''",
 				"<>"
-			]
+			],
+			"server": "html"
 		},
 		"Vue": {
 			"id": "vue",
@@ -765,11 +781,13 @@
 		},
 		"CSS": {
 			"id": "css",
-			"icon": "syntaxType"
+			"icon": "syntaxType",
+			"server": "css"
 		},
 		"SCSS": {
 			"id": "scss",
-			"icon": "syntaxType"
+			"icon": "syntaxType",
+			"server": "css"
 		},
 		"CMake": {
 			"id": "cmake",
@@ -789,7 +807,8 @@
 		},
 		"Dockerfile": {
 			"id": "dockerfile",
-			"icon": "syntaxType"
+			"icon": "syntaxType",
+			"server": "dockerfile"
 		},
 		"SQL": {
 			"id": "sql",

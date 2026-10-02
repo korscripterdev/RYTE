@@ -408,6 +408,9 @@ QWidget *SettingsPage::createControl(Row &row)
 	// string
 	auto *edit = new QLineEdit;
 	edit->setFixedWidth(kControlWidth);
+	if (def->secret) {
+		edit->setEchoMode(QLineEdit::PasswordEchoOnEdit);
+	}
 	connect(edit, &QLineEdit::editingFinished, this, [commit, edit] { commit(edit->text()); });
 	row.refresh = [this, edit, key] { edit->setText(Settings::value(key, scope()).toString()); };
 	return edit;

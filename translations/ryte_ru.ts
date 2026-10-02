@@ -201,6 +201,54 @@ Ctrl+. — быстрые исправления</translation>
             <source>Compare Changes</source>
             <translation>Сравнить изменения</translation>
         </message>
+        <message>
+            <source>Could not read %1</source>
+            <translation>Не удалось прочитать %1</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Открыть</translation>
+        </message>
+        <message>
+            <source>Open the definition (Enter)</source>
+            <translation>Открыть определение (Enter)</translation>
+        </message>
+        <message>
+            <source>Close (Escape)</source>
+            <translation>Закрыть (Escape)</translation>
+        </message>
+        <message>
+            <source>This language server cannot format a selection; use Format Document.</source>
+            <translation>Этот языковой сервер не умеет форматировать выделенный фрагмент; используйте «Форматировать документ».</translation>
+        </message>
+        <message>
+            <source>Selection formatted</source>
+            <translation>Выделенный фрагмент отформатирован</translation>
+        </message>
+        <message>
+            <source>Imports organized</source>
+            <translation>Импорты упорядочены</translation>
+        </message>
+        <message>
+            <source>The language server has nothing to organize.</source>
+            <translation>Языковому серверу нечего упорядочивать.</translation>
+        </message>
+        <message>
+            <source>Inline suggestion %1/%2</source>
+            <translation>Встроенное предложение %1/%2</translation>
+        </message>
+        <message>
+            <source>No bookmarks in this file. Ctrl+Alt+K adds one.</source>
+            <translation>В этом файле нет закладок. Ctrl+Alt+K добавляет закладку.</translation>
+        </message>
+        <message>
+            <source>No number at the cursor.</source>
+            <translation>У курсора нет числа.</translation>
+        </message>
+        <message>
+            <source>Nothing has been edited in this file yet.</source>
+            <translation>В этом файле ещё ничего не изменялось.</translation>
+        </message>
     </context>
     <context>
         <name>CodeEditorTab</name>
@@ -621,6 +669,22 @@ Ctrl+. — быстрые исправления</translation>
             <translation>Новая папка…</translation>
         </message>
         <message>
+            <source>Find in Folder…</source>
+            <translation>Найти в папке…</translation>
+        </message>
+        <message>
+            <source>Add Folder to Workspace…</source>
+            <translation>Добавить папку в рабочую область…</translation>
+        </message>
+        <message>
+            <source>Remove Folder from Workspace</source>
+            <translation>Удалить папку из рабочей области</translation>
+        </message>
+        <message>
+            <source>Untitled (Workspace)</source>
+            <translation>Без названия (рабочая область)</translation>
+        </message>
+        <message>
             <source>Rename</source>
             <translation>Переименовать</translation>
         </message>
@@ -779,6 +843,65 @@ Ctrl+. — быстрые исправления</translation>
                 <numerusform>Выбран %n тип файлов</numerusform>
                 <numerusform>Выбрано %n типа файлов</numerusform>
                 <numerusform>Выбрано %n типов файлов</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>FileDecorations</name>
+        <message>
+            <source>Modified</source>
+            <translation>Изменено</translation>
+        </message>
+        <message>
+            <source>Index Added</source>
+            <translation>Добавлено в индекс</translation>
+        </message>
+        <message>
+            <source>Deleted</source>
+            <translation>Удалено</translation>
+        </message>
+        <message>
+            <source>Renamed</source>
+            <translation>Переименовано</translation>
+        </message>
+        <message>
+            <source>Copied</source>
+            <translation>Скопировано</translation>
+        </message>
+        <message>
+            <source>Untracked</source>
+            <translation>Не отслеживается</translation>
+        </message>
+        <message>
+            <source>Conflict</source>
+            <translation>Конфликт</translation>
+        </message>
+        <message>
+            <source>Contains changes</source>
+            <translation>Содержит изменения</translation>
+        </message>
+        <message>
+            <source>Contains problems</source>
+            <translation>Содержит проблемы</translation>
+        </message>
+        <message>
+            <source>%1 errors, %2 warnings</source>
+            <translation>Ошибок: %1, предупреждений: %2</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n error(s)</source>
+            <translation>
+                <numerusform>%n ошибка</numerusform>
+                <numerusform>%n ошибки</numerusform>
+                <numerusform>%n ошибок</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n warning(s)</source>
+            <translation>
+                <numerusform>%n предупреждение</numerusform>
+                <numerusform>%n предупреждения</numerusform>
+                <numerusform>%n предупреждений</numerusform>
             </translation>
         </message>
     </context>
@@ -1347,6 +1470,57 @@ Decimal: %3</source>
         </message>
     </context>
     <context>
+        <name>HierarchyPanel</name>
+        <message>
+            <source>Run Show Call Hierarchy (Shift+Alt+H) or Show Type Hierarchy on a symbol.</source>
+            <translation>Выполните «Показать иерархию вызовов» (Shift+Alt+H) или «Показать иерархию типов» на символе.</translation>
+        </message>
+        <message>
+            <source>Callers of %1</source>
+            <translation>Вызывающие %1</translation>
+        </message>
+        <message>
+            <source>Show Outgoing Calls</source>
+            <translation>Показать исходящие вызовы</translation>
+        </message>
+        <message>
+            <source>Calls from %1</source>
+            <translation>Вызовы из %1</translation>
+        </message>
+        <message>
+            <source>Show Incoming Calls</source>
+            <translation>Показать входящие вызовы</translation>
+        </message>
+        <message>
+            <source>Supertypes of %1</source>
+            <translation>Супертипы %1</translation>
+        </message>
+        <message>
+            <source>Show Subtypes</source>
+            <translation>Показать подтипы</translation>
+        </message>
+        <message>
+            <source>Subtypes of %1</source>
+            <translation>Подтипы %1</translation>
+        </message>
+        <message>
+            <source>Show Supertypes</source>
+            <translation>Показать супертипы</translation>
+        </message>
+        <message>
+            <source>line %1</source>
+            <translation>строка %1</translation>
+        </message>
+        <message>
+            <source>Loading…</source>
+            <translation>Загрузка…</translation>
+        </message>
+        <message>
+            <source>No results</source>
+            <translation>Нет результатов</translation>
+        </message>
+    </context>
+    <context>
         <name>HtmlPreview</name>
         <message>
             <source>Live: reload when the HTML, CSS, JavaScript or images change</source>
@@ -1434,6 +1608,17 @@ Decimal: %3</source>
         <message>
             <source>Next Frame</source>
             <translation>Следующий кадр</translation>
+        </message>
+    </context>
+    <context>
+        <name>InlineCompletion::AiProvider</name>
+        <message>
+            <source>Add an Anthropic API key in Settings › AI to use Claude for inline suggestions.</source>
+            <translation>Добавьте ключ API Anthropic в Параметры › ИИ, чтобы получать встроенные предложения от Claude.</translation>
+        </message>
+        <message>
+            <source>Asking %1…</source>
+            <translation>Запрос к %1…</translation>
         </message>
     </context>
     <context>
@@ -1608,6 +1793,22 @@ Decimal: %3</source>
             <source>idle</source>
             <translation>ожидание</translation>
         </message>
+        <message>
+            <source>Node.js (npm) was not found on PATH</source>
+            <translation>Node.js (npm) не найден в PATH</translation>
+        </message>
+        <message>
+            <source>Go was not found on PATH</source>
+            <translation>Go не найден в PATH</translation>
+        </message>
+        <message>
+            <source>no release found for this platform</source>
+            <translation>для этой платформы нет выпуска</translation>
+        </message>
+        <message>
+            <source>install %1 and make sure it is on PATH</source>
+            <translation>установите %1 и убедитесь, что он есть в PATH</translation>
+        </message>
     </context>
     <context>
         <name>Languages</name>
@@ -1682,6 +1883,10 @@ Decimal: %3</source>
             <translation>Ссылки</translation>
         </message>
         <message>
+            <source>Hierarchy</source>
+            <translation>Иерархия</translation>
+        </message>
+        <message>
             <source>Hide panel (Ctrl+J)</source>
             <translation>Скрыть панель (Ctrl+J)</translation>
         </message>
@@ -1712,6 +1917,14 @@ Decimal: %3</source>
         <message>
             <source>Toggle Secondary Side Bar (Ctrl+Alt+B)</source>
             <translation>Переключить дополнительную боковую панель (Ctrl+Alt+B)</translation>
+        </message>
+        <message>
+            <source>Untitled (Workspace)</source>
+            <translation>Без названия (рабочая область)</translation>
+        </message>
+        <message>
+            <source>%1 (Workspace)</source>
+            <translation>%1 (рабочая область)</translation>
         </message>
         <message>
             <source>Visibility</source>
@@ -1794,6 +2007,30 @@ Decimal: %3</source>
             <translation>Ctrl+K, Ctrl+O</translation>
         </message>
         <message>
+            <source>Open Workspace from File…</source>
+            <translation>Открыть рабочую область из файла…</translation>
+        </message>
+        <message>
+            <source>Open Workspace from File</source>
+            <translation>Открыть рабочую область из файла</translation>
+        </message>
+        <message>
+            <source>Workspaces (*.code-workspace)</source>
+            <translation>Рабочие области (*.code-workspace)</translation>
+        </message>
+        <message>
+            <source>Add Folder to Workspace…</source>
+            <translation>Добавить папку в рабочую область…</translation>
+        </message>
+        <message>
+            <source>Remove Folder from Workspace…</source>
+            <translation>Удалить папку из рабочей области…</translation>
+        </message>
+        <message>
+            <source>Save Workspace As…</source>
+            <translation>Сохранить рабочую область как…</translation>
+        </message>
+        <message>
             <source>Open Recent</source>
             <translation>Открыть недавние</translation>
         </message>
@@ -1844,6 +2081,10 @@ Decimal: %3</source>
         <message>
             <source>Ctrl+,</source>
             <translation>Ctrl+,</translation>
+        </message>
+        <message>
+            <source>Configure User Snippets</source>
+            <translation>Настроить пользовательские фрагменты</translation>
         </message>
         <message>
             <source>Ctrl+K, Ctrl+T</source>
@@ -2016,6 +2257,18 @@ Decimal: %3</source>
         <message>
             <source>Ctrl+P</source>
             <translation>Ctrl+P</translation>
+        </message>
+        <message>
+            <source>New Search Editor</source>
+            <translation>Новый редактор поиска</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+J</source>
+            <translation>Ctrl+Shift+J</translation>
+        </message>
+        <message>
+            <source>Open Search in Editor</source>
+            <translation>Открыть поиск в редакторе</translation>
         </message>
         <message>
             <source>Explorer</source>
@@ -2196,6 +2449,42 @@ Decimal: %3</source>
         <message>
             <source>Find All References</source>
             <translation>Найти все ссылки</translation>
+        </message>
+        <message>
+            <source>Go to Symbol in Workspace…</source>
+            <translation>Перейти к символу в рабочей области…</translation>
+        </message>
+        <message>
+            <source>Ctrl+T</source>
+            <translation>Ctrl+T</translation>
+        </message>
+        <message>
+            <source>Show Call Hierarchy</source>
+            <translation>Показать иерархию вызовов</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+H</source>
+            <translation>Shift+Alt+H</translation>
+        </message>
+        <message>
+            <source>Show Incoming Calls</source>
+            <translation>Показать входящие вызовы</translation>
+        </message>
+        <message>
+            <source>Show Outgoing Calls</source>
+            <translation>Показать исходящие вызовы</translation>
+        </message>
+        <message>
+            <source>Show Type Hierarchy</source>
+            <translation>Показать иерархию типов</translation>
+        </message>
+        <message>
+            <source>Show Supertypes</source>
+            <translation>Показать супертипы</translation>
+        </message>
+        <message>
+            <source>Show Subtypes</source>
+            <translation>Показать подтипы</translation>
         </message>
         <message>
             <source>Rename Symbol</source>
@@ -2726,22 +3015,6 @@ Decimal: %3</source>
             <translation>Поиск интерпретаторов Python…</translation>
         </message>
         <message>
-            <source>Enter interpreter path…</source>
-            <translation>Указать путь к интерпретатору…</translation>
-        </message>
-        <message>
-            <source>Create Virtual Environment (.venv)…</source>
-            <translation>Создать виртуальное окружение (.venv)…</translation>
-        </message>
-        <message numerus="yes">
-            <source>Select Python interpreter (%n found)</source>
-            <translation>
-                <numerusform>Выберите интерпретатор Python (найден %n)</numerusform>
-                <numerusform>Выберите интерпретатор Python (найдено %n)</numerusform>
-                <numerusform>Выберите интерпретатор Python (найдено %n)</numerusform>
-            </translation>
-        </message>
-        <message>
             <source>Open a folder first</source>
             <translation>Сначала откройте папку</translation>
         </message>
@@ -3222,6 +3495,26 @@ Decimal: %3</source>
             <translation>Выбрать кодировку</translation>
         </message>
         <message>
+            <source>Could not open the workspace: %1</source>
+            <translation>Не удалось открыть рабочую область: %1</translation>
+        </message>
+        <message>
+            <source>Add Folder to Workspace</source>
+            <translation>Добавить папку в рабочую область</translation>
+        </message>
+        <message>
+            <source>Select a folder to remove from the workspace</source>
+            <translation>Выберите папку для удаления из рабочей области</translation>
+        </message>
+        <message>
+            <source>Save Workspace As</source>
+            <translation>Сохранить рабочую область как</translation>
+        </message>
+        <message>
+            <source>Could not save the workspace: %1</source>
+            <translation>Не удалось сохранить рабочую область: %1</translation>
+        </message>
+        <message>
             <source>%1: Current ↔ Incoming</source>
             <translation>%1: текущее ↔ входящее</translation>
         </message>
@@ -3232,6 +3525,10 @@ Decimal: %3</source>
         <message>
             <source>Incoming Change</source>
             <translation>Входящее изменение</translation>
+        </message>
+        <message>
+            <source>Search results (*.code-search)</source>
+            <translation>Результаты поиска (*.code-search)</translation>
         </message>
         <message>
             <source>%1 (Working Tree)</source>
@@ -3274,6 +3571,66 @@ Decimal: %3</source>
             <translation>Сравнить с</translation>
         </message>
         <message>
+            <source>The language server has no type hierarchy for this file</source>
+            <translation>Языковой сервер не предоставляет иерархию типов для этого файла</translation>
+        </message>
+        <message>
+            <source>The language server has no call hierarchy for this file</source>
+            <translation>Языковой сервер не предоставляет иерархию вызовов для этого файла</translation>
+        </message>
+        <message>
+            <source>No symbol at the cursor</source>
+            <translation>Под курсором нет символа</translation>
+        </message>
+        <message>
+            <source>Open a file with a language server to search its symbols</source>
+            <translation>Откройте файл с языковым сервером, чтобы искать его символы</translation>
+        </message>
+        <message>
+            <source>Search symbols in the workspace</source>
+            <translation>Поиск символов в рабочей области</translation>
+        </message>
+        <message>
+            <source>Place your %1 snippets here. Each snippet has a name, a "prefix" that triggers it with Tab or in the suggestion list, a "body" and a "description". Use $1, $2 for tab stops, $0 for the final caret position, ${1:label} for placeholders (the same number is edited together) and ${1|one,two|} for choices.</source>
+            <translation>Поместите сюда фрагменты для %1. У каждого фрагмента есть имя, "prefix", вызывающий его по Tab или из списка подсказок, "body" и "description". $1, $2 — позиции табуляции, $0 — итоговая позиция курсора, ${1:метка} — заполнители (одинаковые номера редактируются вместе), ${1|один,два|} — варианты.</translation>
+        </message>
+        <message>
+            <source>New Global Snippets file…</source>
+            <translation>Новый глобальный файл фрагментов…</translation>
+        </message>
+        <message>
+            <source>for every language</source>
+            <translation>для всех языков</translation>
+        </message>
+        <message>
+            <source>New Global Snippets file</source>
+            <translation>Новый глобальный файл фрагментов</translation>
+        </message>
+        <message>
+            <source>File name</source>
+            <translation>Имя файла</translation>
+        </message>
+        <message>
+            <source>global</source>
+            <translation>глобальный</translation>
+        </message>
+        <message>
+            <source>New Snippets file for '%1'…</source>
+            <translation>Новый файл фрагментов для «%1»…</translation>
+        </message>
+        <message>
+            <source>New Snippets file</source>
+            <translation>Новый файл фрагментов</translation>
+        </message>
+        <message>
+            <source>existing snippets</source>
+            <translation>существующие фрагменты</translation>
+        </message>
+        <message>
+            <source>Select snippets file or create snippets</source>
+            <translation>Выберите файл фрагментов или создайте фрагменты</translation>
+        </message>
+        <message>
             <source>tasks.json has an error: %1</source>
             <translation>В tasks.json ошибка: %1</translation>
         </message>
@@ -3282,12 +3639,36 @@ Decimal: %3</source>
             <translation>Задача: %1</translation>
         </message>
         <message>
+            <source>Problem matcher: %1</source>
+            <translation>Сопоставитель проблем: %1</translation>
+        </message>
+        <message>
             <source>Open a folder to run its tasks</source>
             <translation>Откройте папку, чтобы запускать её задачи</translation>
         </message>
         <message>
             <source>Select the task to run</source>
             <translation>Выберите задачу для запуска</translation>
+        </message>
+        <message>
+            <source>%1: %2 errors, %3 warnings</source>
+            <translation>%1: ошибок: %2, предупреждений: %3</translation>
+        </message>
+        <message>
+            <source>Enter interpreter path…</source>
+            <translation>Указать путь к интерпретатору…</translation>
+        </message>
+        <message>
+            <source>Create Virtual Environment (.venv)…</source>
+            <translation>Создать виртуальное окружение (.venv)…</translation>
+        </message>
+        <message numerus="yes">
+            <source>Select Python interpreter (%n found)</source>
+            <translation>
+                <numerusform>Выберите интерпретатор Python (найден %n)</numerusform>
+                <numerusform>Выберите интерпретатор Python (найдено %n)</numerusform>
+                <numerusform>Выберите интерпретатор Python (найдено %n)</numerusform>
+            </translation>
         </message>
         <message>
             <source>More…</source>
@@ -3348,6 +3729,1306 @@ Decimal: %3</source>
         <message>
             <source>Save with Encoding</source>
             <translation>Сохранить с кодировкой</translation>
+        </message>
+        <message>
+            <source>Text Case</source>
+            <translation>Регистр</translation>
+        </message>
+        <message>
+            <source>Encode / Decode</source>
+            <translation>Кодирование / декодирование</translation>
+        </message>
+        <message>
+            <source>Hash</source>
+            <translation>Хеш</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Вставка</translation>
+        </message>
+        <message>
+            <source>Whitespace &amp; Unicode</source>
+            <translation>Пробелы и Юникод</translation>
+        </message>
+        <message>
+            <source>JSON / CSV / XML</source>
+            <translation>JSON / CSV / XML</translation>
+        </message>
+        <message>
+            <source>Numbers &amp; Units</source>
+            <translation>Числа и единицы</translation>
+        </message>
+        <message>
+            <source>Markdown</source>
+            <translation>Markdown</translation>
+        </message>
+        <message>
+            <source>Transform to Constant Case</source>
+            <translation>Преобразовать в CONSTANT_CASE</translation>
+        </message>
+        <message>
+            <source>Transform to Dot Case</source>
+            <translation>Преобразовать в dot.case</translation>
+        </message>
+        <message>
+            <source>Transform to Path Case</source>
+            <translation>Преобразовать в path/case</translation>
+        </message>
+        <message>
+            <source>Transform to Train Case</source>
+            <translation>Преобразовать в Train-Case</translation>
+        </message>
+        <message>
+            <source>Transform to Flat Case</source>
+            <translation>Преобразовать в flatcase</translation>
+        </message>
+        <message>
+            <source>Transform to Sentence Case</source>
+            <translation>Преобразовать в регистр предложения</translation>
+        </message>
+        <message>
+            <source>Swap Case</source>
+            <translation>Поменять регистр</translation>
+        </message>
+        <message>
+            <source>Capitalize First Letter</source>
+            <translation>Первая буква заглавная</translation>
+        </message>
+        <message>
+            <source>Lowercase First Letter</source>
+            <translation>Первая буква строчная</translation>
+        </message>
+        <message>
+            <source>Base64 Encode</source>
+            <translation>Кодировать в Base64</translation>
+        </message>
+        <message>
+            <source>Base64 Decode</source>
+            <translation>Декодировать Base64</translation>
+        </message>
+        <message>
+            <source>URL Encode</source>
+            <translation>Кодировать URL</translation>
+        </message>
+        <message>
+            <source>URL Decode</source>
+            <translation>Декодировать URL</translation>
+        </message>
+        <message>
+            <source>HTML Escape</source>
+            <translation>Экранировать HTML</translation>
+        </message>
+        <message>
+            <source>HTML Unescape</source>
+            <translation>Снять экранирование HTML</translation>
+        </message>
+        <message>
+            <source>Escape as JSON String</source>
+            <translation>Экранировать как строку JSON</translation>
+        </message>
+        <message>
+            <source>Unescape JSON String</source>
+            <translation>Снять экранирование строки JSON</translation>
+        </message>
+        <message>
+            <source>Escape Unicode (\uXXXX)</source>
+            <translation>Экранировать Юникод (\uXXXX)</translation>
+        </message>
+        <message>
+            <source>Unescape Unicode (\uXXXX)</source>
+            <translation>Снять экранирование Юникода (\uXXXX)</translation>
+        </message>
+        <message>
+            <source>Hex Encode</source>
+            <translation>Кодировать в шестнадцатеричный вид</translation>
+        </message>
+        <message>
+            <source>Hex Decode</source>
+            <translation>Декодировать шестнадцатеричный вид</translation>
+        </message>
+        <message>
+            <source>ROT13</source>
+            <translation>ROT13</translation>
+        </message>
+        <message>
+            <source>Escape Regular Expression</source>
+            <translation>Экранировать регулярное выражение</translation>
+        </message>
+        <message>
+            <source>Decode JWT</source>
+            <translation>Декодировать JWT</translation>
+        </message>
+        <message>
+            <source>MD5 Hash</source>
+            <translation>Хеш MD5</translation>
+        </message>
+        <message>
+            <source>SHA-1 Hash</source>
+            <translation>Хеш SHA-1</translation>
+        </message>
+        <message>
+            <source>SHA-256 Hash</source>
+            <translation>Хеш SHA-256</translation>
+        </message>
+        <message>
+            <source>SHA-512 Hash</source>
+            <translation>Хеш SHA-512</translation>
+        </message>
+        <message>
+            <source>SHA3-256 Hash</source>
+            <translation>Хеш SHA3-256</translation>
+        </message>
+        <message>
+            <source>CRC32 Checksum</source>
+            <translation>Контрольная сумма CRC32</translation>
+        </message>
+        <message>
+            <source>Insert UUID</source>
+            <translation>Вставить UUID</translation>
+        </message>
+        <message>
+            <source>Insert Date and Time (ISO 8601)</source>
+            <translation>Вставить дату и время (ISO 8601)</translation>
+        </message>
+        <message>
+            <source>Insert Date</source>
+            <translation>Вставить дату</translation>
+        </message>
+        <message>
+            <source>Insert Time</source>
+            <translation>Вставить время</translation>
+        </message>
+        <message>
+            <source>Insert Unix Timestamp</source>
+            <translation>Вставить метку времени Unix</translation>
+        </message>
+        <message>
+            <source>Insert Unix Timestamp (Milliseconds)</source>
+            <translation>Вставить метку времени Unix (миллисекунды)</translation>
+        </message>
+        <message>
+            <source>Insert Random Number</source>
+            <translation>Вставить случайное число</translation>
+        </message>
+        <message>
+            <source>Insert Random String</source>
+            <translation>Вставить случайную строку</translation>
+        </message>
+        <message>
+            <source>Insert Strong Password</source>
+            <translation>Вставить надёжный пароль</translation>
+        </message>
+        <message>
+            <source>Insert Lorem Ipsum Sentence</source>
+            <translation>Вставить предложение Lorem Ipsum</translation>
+        </message>
+        <message>
+            <source>Insert Lorem Ipsum Paragraph</source>
+            <translation>Вставить абзац Lorem Ipsum</translation>
+        </message>
+        <message>
+            <source>Insert Sequence Numbers</source>
+            <translation>Вставить порядковые номера</translation>
+        </message>
+        <message>
+            <source>Insert File Name</source>
+            <translation>Вставить имя файла</translation>
+        </message>
+        <message>
+            <source>Insert File Path</source>
+            <translation>Вставить путь к файлу</translation>
+        </message>
+        <message>
+            <source>Unix Timestamp to Date</source>
+            <translation>Метка времени Unix в дату</translation>
+        </message>
+        <message>
+            <source>Date to Unix Timestamp</source>
+            <translation>Дата в метку времени Unix</translation>
+        </message>
+        <message>
+            <source>Sort Lines (Ignore Case)</source>
+            <translation>Сортировать строки (без учёта регистра)</translation>
+        </message>
+        <message>
+            <source>Sort Lines Naturally (Numbers in Order)</source>
+            <translation>Сортировать строки естественно (числа по порядку)</translation>
+        </message>
+        <message>
+            <source>Sort Lines by Length</source>
+            <translation>Сортировать строки по длине</translation>
+        </message>
+        <message>
+            <source>Shuffle Lines</source>
+            <translation>Перемешать строки</translation>
+        </message>
+        <message>
+            <source>Remove Empty Lines</source>
+            <translation>Удалить пустые строки</translation>
+        </message>
+        <message>
+            <source>Collapse Blank Lines</source>
+            <translation>Объединить подряд идущие пустые строки</translation>
+        </message>
+        <message>
+            <source>Number Lines</source>
+            <translation>Пронумеровать строки</translation>
+        </message>
+        <message>
+            <source>Add Prefix to Lines…</source>
+            <translation>Добавить префикс к строкам…</translation>
+        </message>
+        <message>
+            <source>Add Suffix to Lines…</source>
+            <translation>Добавить суффикс к строкам…</translation>
+        </message>
+        <message>
+            <source>Wrap Lines in Quotes</source>
+            <translation>Заключить строки в кавычки</translation>
+        </message>
+        <message>
+            <source>Join Lines With…</source>
+            <translation>Объединить строки через…</translation>
+        </message>
+        <message>
+            <source>Split Line At…</source>
+            <translation>Разделить строку по…</translation>
+        </message>
+        <message>
+            <source>Delete Lines Containing…</source>
+            <translation>Удалить строки, содержащие…</translation>
+        </message>
+        <message>
+            <source>Keep Lines Containing…</source>
+            <translation>Оставить строки, содержащие…</translation>
+        </message>
+        <message>
+            <source>Delete Debug Statements</source>
+            <translation>Удалить отладочный вывод</translation>
+        </message>
+        <message>
+            <source>Count Duplicate Lines</source>
+            <translation>Посчитать повторяющиеся строки</translation>
+        </message>
+        <message>
+            <source>Align by Equals Sign</source>
+            <translation>Выровнять по знаку равенства</translation>
+        </message>
+        <message>
+            <source>Align by…</source>
+            <translation>Выровнять по…</translation>
+        </message>
+        <message>
+            <source>Reverse Characters</source>
+            <translation>Обратить порядок символов</translation>
+        </message>
+        <message>
+            <source>Reverse Words</source>
+            <translation>Обратить порядок слов</translation>
+        </message>
+        <message>
+            <source>Sort Words</source>
+            <translation>Сортировать слова</translation>
+        </message>
+        <message>
+            <source>Wrap Paragraphs at Ruler</source>
+            <translation>Перенести абзацы по линейке</translation>
+        </message>
+        <message>
+            <source>Unwrap Paragraphs</source>
+            <translation>Убрать перенос абзацев</translation>
+        </message>
+        <message>
+            <source>Trim Leading Whitespace</source>
+            <translation>Удалить начальные пробелы</translation>
+        </message>
+        <message>
+            <source>Trim Whitespace on Both Sides</source>
+            <translation>Удалить пробелы с обеих сторон</translation>
+        </message>
+        <message>
+            <source>Collapse Spaces</source>
+            <translation>Сжать пробелы</translation>
+        </message>
+        <message>
+            <source>Normalize Unicode (NFC)</source>
+            <translation>Нормализовать Юникод (NFC)</translation>
+        </message>
+        <message>
+            <source>Remove Accents</source>
+            <translation>Удалить диакритические знаки</translation>
+        </message>
+        <message>
+            <source>Full-Width to Half-Width</source>
+            <translation>Полноширинные в полуширинные</translation>
+        </message>
+        <message>
+            <source>Half-Width to Full-Width</source>
+            <translation>Полуширинные в полноширинные</translation>
+        </message>
+        <message>
+            <source>Straighten Quotes</source>
+            <translation>Выпрямить кавычки</translation>
+        </message>
+        <message>
+            <source>Remove Invisible Characters</source>
+            <translation>Удалить невидимые символы</translation>
+        </message>
+        <message>
+            <source>Show Character Codes</source>
+            <translation>Показать коды символов</translation>
+        </message>
+        <message>
+            <source>Selection Statistics</source>
+            <translation>Статистика выделения</translation>
+        </message>
+        <message>
+            <source>Format JSON</source>
+            <translation>Форматировать JSON</translation>
+        </message>
+        <message>
+            <source>Minify JSON</source>
+            <translation>Сжать JSON</translation>
+        </message>
+        <message>
+            <source>Sort JSON Keys</source>
+            <translation>Сортировать ключи JSON</translation>
+        </message>
+        <message>
+            <source>JSON to YAML</source>
+            <translation>JSON в YAML</translation>
+        </message>
+        <message>
+            <source>CSV to Markdown Table</source>
+            <translation>CSV в таблицу Markdown</translation>
+        </message>
+        <message>
+            <source>CSV to JSON</source>
+            <translation>CSV в JSON</translation>
+        </message>
+        <message>
+            <source>JSON to CSV</source>
+            <translation>JSON в CSV</translation>
+        </message>
+        <message>
+            <source>TSV to CSV</source>
+            <translation>TSV в CSV</translation>
+        </message>
+        <message>
+            <source>CSV to TSV</source>
+            <translation>CSV в TSV</translation>
+        </message>
+        <message>
+            <source>Format XML</source>
+            <translation>Форматировать XML</translation>
+        </message>
+        <message>
+            <source>Minify XML</source>
+            <translation>Сжать XML</translation>
+        </message>
+        <message>
+            <source>Format CSS</source>
+            <translation>Форматировать CSS</translation>
+        </message>
+        <message>
+            <source>Minify CSS</source>
+            <translation>Сжать CSS</translation>
+        </message>
+        <message>
+            <source>Uppercase SQL Keywords</source>
+            <translation>Ключевые слова SQL в верхний регистр</translation>
+        </message>
+        <message>
+            <source>Query String to JSON</source>
+            <translation>Строка запроса в JSON</translation>
+        </message>
+        <message>
+            <source>Evaluate Math Expression</source>
+            <translation>Вычислить математическое выражение</translation>
+        </message>
+        <message>
+            <source>Sum and Average of Numbers</source>
+            <translation>Сумма и среднее чисел</translation>
+        </message>
+        <message>
+            <source>Decimal to Hexadecimal</source>
+            <translation>Десятичное в шестнадцатеричное</translation>
+        </message>
+        <message>
+            <source>Hexadecimal to Decimal</source>
+            <translation>Шестнадцатеричное в десятичное</translation>
+        </message>
+        <message>
+            <source>Decimal to Binary</source>
+            <translation>Десятичное в двоичное</translation>
+        </message>
+        <message>
+            <source>Binary to Decimal</source>
+            <translation>Двоичное в десятичное</translation>
+        </message>
+        <message>
+            <source>Decimal to Octal</source>
+            <translation>Десятичное в восьмеричное</translation>
+        </message>
+        <message>
+            <source>Octal to Decimal</source>
+            <translation>Восьмеричное в десятичное</translation>
+        </message>
+        <message>
+            <source>Pixels to rem</source>
+            <translation>Пиксели в rem</translation>
+        </message>
+        <message>
+            <source>rem to Pixels</source>
+            <translation>rem в пиксели</translation>
+        </message>
+        <message>
+            <source>Hex Color to RGB</source>
+            <translation>Шестнадцатеричный цвет в RGB</translation>
+        </message>
+        <message>
+            <source>RGB to Hex Color</source>
+            <translation>RGB в шестнадцатеричный цвет</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Bold</source>
+            <translation>Markdown: переключить полужирный</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Italic</source>
+            <translation>Markdown: переключить курсив</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Strikethrough</source>
+            <translation>Markdown: переключить зачёркивание</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Inline Code</source>
+            <translation>Markdown: переключить встроенный код</translation>
+        </message>
+        <message>
+            <source>Markdown: Insert Link</source>
+            <translation>Markdown: вставить ссылку</translation>
+        </message>
+        <message>
+            <source>Markdown: Insert Image</source>
+            <translation>Markdown: вставить изображение</translation>
+        </message>
+        <message>
+            <source>Markdown: Increase Heading Level</source>
+            <translation>Markdown: повысить уровень заголовка</translation>
+        </message>
+        <message>
+            <source>Markdown: Decrease Heading Level</source>
+            <translation>Markdown: понизить уровень заголовка</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Bullet List</source>
+            <translation>Markdown: переключить маркированный список</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Numbered List</source>
+            <translation>Markdown: переключить нумерованный список</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Task List</source>
+            <translation>Markdown: переключить список задач</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Task Done</source>
+            <translation>Markdown: переключить выполнение задачи</translation>
+        </message>
+        <message>
+            <source>Markdown: Insert Table…</source>
+            <translation>Markdown: вставить таблицу…</translation>
+        </message>
+        <message>
+            <source>Markdown: Format Table</source>
+            <translation>Markdown: форматировать таблицу</translation>
+        </message>
+        <message>
+            <source>Markdown: Insert Table of Contents</source>
+            <translation>Markdown: вставить оглавление</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Quote</source>
+            <translation>Markdown: переключить цитату</translation>
+        </message>
+        <message>
+            <source>Markdown: Wrap in Code Block</source>
+            <translation>Markdown: обернуть в блок кода</translation>
+        </message>
+        <message>
+            <source>Insert Comment Banner</source>
+            <translation>Вставить баннер-комментарий</translation>
+        </message>
+        <message>
+            <source>Open Workspace Settings (JSON)</source>
+            <translation>Открыть параметры рабочей области (JSON)</translation>
+        </message>
+        <message>
+            <source>Open a folder first: workspace settings live in its .vscode folder.</source>
+            <translation>Сначала откройте папку: параметры рабочей области хранятся в её папке .vscode.</translation>
+        </message>
+        <message>
+            <source>Format Selection</source>
+            <translation>Форматировать выделенный фрагмент</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+F</source>
+            <translation>Ctrl+K, Ctrl+F</translation>
+        </message>
+        <message>
+            <source>Organize Imports</source>
+            <translation>Упорядочить импорты</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+O</source>
+            <translation>Shift+Alt+O</translation>
+        </message>
+        <message>
+            <source>Peek Definition</source>
+            <translation>Просмотреть определение</translation>
+        </message>
+        <message numerus="yes">
+            <source>  ·  %n word(s)</source>
+            <translation>
+                <numerusform>  ·  %n слово</numerusform>
+                <numerusform>  ·  %n слова</numerusform>
+                <numerusform>  ·  %n слов</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>recently used</source>
+            <translation>недавно использовалось</translation>
+        </message>
+        <message>
+            <source>RYTE</source>
+            <translation>RYTE</translation>
+        </message>
+        <message>
+            <source>Open a folder that is a Git repository first.</source>
+            <translation>Сначала откройте папку с репозиторием Git.</translation>
+        </message>
+        <message>
+            <source>T&amp;ools</source>
+            <translation>&amp;Инструменты</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>Правка</translation>
+        </message>
+        <message>
+            <source>Increment Number</source>
+            <translation>Увеличить число</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+=</source>
+            <translation>Ctrl+Alt+=</translation>
+        </message>
+        <message>
+            <source>Decrement Number</source>
+            <translation>Уменьшить число</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+-</source>
+            <translation>Ctrl+Alt+-</translation>
+        </message>
+        <message>
+            <source>Increment Number by 10</source>
+            <translation>Увеличить число на 10</translation>
+        </message>
+        <message>
+            <source>Decrement Number by 10</source>
+            <translation>Уменьшить число на 10</translation>
+        </message>
+        <message>
+            <source>Increment Number by 0.1</source>
+            <translation>Увеличить число на 0,1</translation>
+        </message>
+        <message>
+            <source>Decrement Number by 0.1</source>
+            <translation>Уменьшить число на 0,1</translation>
+        </message>
+        <message>
+            <source>Add Cursors to Line Ends</source>
+            <translation>Добавить курсоры в конец строк</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+I</source>
+            <translation>Shift+Alt+I</translation>
+        </message>
+        <message>
+            <source>Cursor Undo</source>
+            <translation>Отменить курсор</translation>
+        </message>
+        <message>
+            <source>Ctrl+U</source>
+            <translation>Ctrl+U</translation>
+        </message>
+        <message>
+            <source>Select Word</source>
+            <translation>Выделить слово</translation>
+        </message>
+        <message>
+            <source>Select Paragraph</source>
+            <translation>Выделить абзац</translation>
+        </message>
+        <message>
+            <source>Delete All Left</source>
+            <translation>Удалить всё слева</translation>
+        </message>
+        <message>
+            <source>Delete All Right</source>
+            <translation>Удалить всё справа</translation>
+        </message>
+        <message>
+            <source>Transpose Characters</source>
+            <translation>Поменять символы местами</translation>
+        </message>
+        <message>
+            <source>Insert Documentation Comment</source>
+            <translation>Вставить документирующий комментарий</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+D</source>
+            <translation>Ctrl+Alt+D</translation>
+        </message>
+        <message>
+            <source>Pick Color…</source>
+            <translation>Выбрать цвет…</translation>
+        </message>
+        <message>
+            <source>Paste from Clipboard History…</source>
+            <translation>Вставить из журнала буфера обмена…</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+V</source>
+            <translation>Ctrl+Alt+V</translation>
+        </message>
+        <message>
+            <source>Paste as JSON String</source>
+            <translation>Вставить как строку JSON</translation>
+        </message>
+        <message>
+            <source>Insert Symbol…</source>
+            <translation>Вставить символ…</translation>
+        </message>
+        <message>
+            <source>Trigger Inline Suggestion</source>
+            <translation>Запросить встроенное предложение</translation>
+        </message>
+        <message>
+            <source>Show Next Inline Suggestion</source>
+            <translation>Показать следующее встроенное предложение</translation>
+        </message>
+        <message>
+            <source>Show Previous Inline Suggestion</source>
+            <translation>Показать предыдущее встроенное предложение</translation>
+        </message>
+        <message>
+            <source>Accept Next Word of Inline Suggestion</source>
+            <translation>Принять следующее слово встроенного предложения</translation>
+        </message>
+        <message>
+            <source>Accept Next Line of Inline Suggestion</source>
+            <translation>Принять следующую строку встроенного предложения</translation>
+        </message>
+        <message>
+            <source>Bookmarks</source>
+            <translation>Закладки</translation>
+        </message>
+        <message>
+            <source>Toggle Bookmark</source>
+            <translation>Переключить закладку</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+K</source>
+            <translation>Ctrl+Alt+K</translation>
+        </message>
+        <message>
+            <source>Next Bookmark</source>
+            <translation>Следующая закладка</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+L</source>
+            <translation>Ctrl+Alt+L</translation>
+        </message>
+        <message>
+            <source>Previous Bookmark</source>
+            <translation>Предыдущая закладка</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+J</source>
+            <translation>Ctrl+Alt+J</translation>
+        </message>
+        <message>
+            <source>List Bookmarks…</source>
+            <translation>Список закладок…</translation>
+        </message>
+        <message>
+            <source>Clear Bookmarks</source>
+            <translation>Удалить закладки</translation>
+        </message>
+        <message>
+            <source>HTML &amp;&amp; Emmet</source>
+            <translation>HTML &amp;&amp; Emmet</translation>
+        </message>
+        <message>
+            <source>Emmet: Wrap with Abbreviation…</source>
+            <translation>Emmet: обернуть сокращением…</translation>
+        </message>
+        <message>
+            <source>Abbreviation (for example div.box or ul&gt;li*):</source>
+            <translation>Сокращение (например, div.box или ul&gt;li*):</translation>
+        </message>
+        <message>
+            <source>"%1" is not an abbreviation RYTE understands.</source>
+            <translation>«%1» — не сокращение, которое понимает RYTE.</translation>
+        </message>
+        <message>
+            <source>Emmet: Remove Tag</source>
+            <translation>Emmet: удалить тег</translation>
+        </message>
+        <message>
+            <source>Emmet: Go to Matching Pair</source>
+            <translation>Emmet: перейти к парному тегу</translation>
+        </message>
+        <message>
+            <source>Emmet: Update Tag…</source>
+            <translation>Emmet: изменить тег…</translation>
+        </message>
+        <message>
+            <source>New tag name:</source>
+            <translation>Новое имя тега:</translation>
+        </message>
+        <message>
+            <source>Navigation</source>
+            <translation>Навигация</translation>
+        </message>
+        <message>
+            <source>Go Back</source>
+            <translation>Назад</translation>
+        </message>
+        <message>
+            <source>Alt+Left</source>
+            <translation>Alt+Left</translation>
+        </message>
+        <message>
+            <source>Go Forward</source>
+            <translation>Вперёд</translation>
+        </message>
+        <message>
+            <source>Alt+Right</source>
+            <translation>Alt+Right</translation>
+        </message>
+        <message>
+            <source>Go to Last Edit Location</source>
+            <translation>Перейти к месту последней правки</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+Q</source>
+            <translation>Ctrl+K, Ctrl+Q</translation>
+        </message>
+        <message>
+            <source>Find Next Selection</source>
+            <translation>Найти следующее выделение</translation>
+        </message>
+        <message>
+            <source>Ctrl+F3</source>
+            <translation>Ctrl+F3</translation>
+        </message>
+        <message>
+            <source>Find Previous Selection</source>
+            <translation>Найти предыдущее выделение</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+F3</source>
+            <translation>Ctrl+Shift+F3</translation>
+        </message>
+        <message>
+            <source>Open Path or Link at Cursor</source>
+            <translation>Открыть путь или ссылку у курсора</translation>
+        </message>
+        <message>
+            <source>There is no file path or link at the cursor.</source>
+            <translation>У курсора нет пути к файлу или ссылки.</translation>
+        </message>
+        <message>
+            <source>Find TODO and FIXME Comments</source>
+            <translation>Найти комментарии TODO и FIXME</translation>
+        </message>
+        <message>
+            <source>Editor Tabs</source>
+            <translation>Вкладки редактора</translation>
+        </message>
+        <message>
+            <source>Close Editors to the Right</source>
+            <translation>Закрыть редакторы справа</translation>
+        </message>
+        <message>
+            <source>Close Editors to the Left</source>
+            <translation>Закрыть редакторы слева</translation>
+        </message>
+        <message>
+            <source>Pin / Unpin Editor</source>
+            <translation>Закрепить / открепить редактор</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Shift+Enter</source>
+            <translation>Ctrl+K, Shift+Enter</translation>
+        </message>
+        <message>
+            <source>Move Editor Left</source>
+            <translation>Переместить редактор влево</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+PgUp</source>
+            <translation>Ctrl+Shift+PgUp</translation>
+        </message>
+        <message>
+            <source>Move Editor Right</source>
+            <translation>Переместить редактор вправо</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+PgDown</source>
+            <translation>Ctrl+Shift+PgDown</translation>
+        </message>
+        <message>
+            <source>Toggle Maximized Editor</source>
+            <translation>Переключить развёрнутый редактор</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+M</source>
+            <translation>Ctrl+K, Ctrl+M</translation>
+        </message>
+        <message>
+            <source>Files</source>
+            <translation>Файлы</translation>
+        </message>
+        <message>
+            <source>Duplicate File</source>
+            <translation>Дублировать файл</translation>
+        </message>
+        <message>
+            <source>Could not copy the file.</source>
+            <translation>Не удалось скопировать файл.</translation>
+        </message>
+        <message>
+            <source>New File from Selection</source>
+            <translation>Новый файл из выделения</translation>
+        </message>
+        <message>
+            <source>New Untitled File with Language…</source>
+            <translation>Новый файл без имени с языком…</translation>
+        </message>
+        <message>
+            <source>Rename Active File…</source>
+            <translation>Переименовать активный файл…</translation>
+        </message>
+        <message>
+            <source>New name:</source>
+            <translation>Новое имя:</translation>
+        </message>
+        <message>
+            <source>Could not rename to %1.</source>
+            <translation>Не удалось переименовать в %1.</translation>
+        </message>
+        <message>
+            <source>Delete Active File</source>
+            <translation>Удалить активный файл</translation>
+        </message>
+        <message>
+            <source>Delete File</source>
+            <translation>Удалить файл</translation>
+        </message>
+        <message>
+            <source>Move %1 to the trash?</source>
+            <translation>Переместить %1 в корзину?</translation>
+        </message>
+        <message>
+            <source>Could not move the file to the trash.</source>
+            <translation>Не удалось переместить файл в корзину.</translation>
+        </message>
+        <message>
+            <source>Save without Formatting</source>
+            <translation>Сохранить без форматирования</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, S</source>
+            <translation>Ctrl+K, S</translation>
+        </message>
+        <message>
+            <source>Copy File Name</source>
+            <translation>Копировать имя файла</translation>
+        </message>
+        <message>
+            <source>Copy Line Reference</source>
+            <translation>Копировать ссылку на строку</translation>
+        </message>
+        <message>
+            <source>Copy as Markdown Code Block</source>
+            <translation>Копировать как блок кода Markdown</translation>
+        </message>
+        <message>
+            <source>File Statistics</source>
+            <translation>Статистика файла</translation>
+        </message>
+        <message>
+            <source>%1: %2 lines, %3 words, %4 characters, %5 on disk</source>
+            <translation>%1: строк %2, слов %3, символов %4, на диске %5</translation>
+        </message>
+        <message>
+            <source>not saved</source>
+            <translation>не сохранён</translation>
+        </message>
+        <message>
+            <source>Git</source>
+            <translation>Git</translation>
+        </message>
+        <message>
+            <source>Git: Copy Branch Name</source>
+            <translation>Git: копировать имя ветви</translation>
+        </message>
+        <message>
+            <source>Copied %1</source>
+            <translation>Скопировано: %1</translation>
+        </message>
+        <message>
+            <source>Open a file of a Git repository first.</source>
+            <translation>Сначала откройте файл из репозитория Git.</translation>
+        </message>
+        <message>
+            <source>This repository has no 'origin' remote.</source>
+            <translation>У этого репозитория нет удалённого репозитория 'origin'.</translation>
+        </message>
+        <message>
+            <source>Git: Copy Remote File URL</source>
+            <translation>Git: копировать URL файла в удалённом репозитории</translation>
+        </message>
+        <message>
+            <source>Git: Open File on Remote</source>
+            <translation>Git: открыть файл в удалённом репозитории</translation>
+        </message>
+        <message>
+            <source>Git: Stage All Changes</source>
+            <translation>Git: проиндексировать все изменения</translation>
+        </message>
+        <message>
+            <source>Staged all changes.</source>
+            <translation>Все изменения проиндексированы.</translation>
+        </message>
+        <message>
+            <source>Git: Unstage All Changes</source>
+            <translation>Git: отменить индексирование всех изменений</translation>
+        </message>
+        <message>
+            <source>Unstaged all changes.</source>
+            <translation>Индексирование всех изменений отменено.</translation>
+        </message>
+        <message>
+            <source>Git: Discard All Changes</source>
+            <translation>Git: отменить все изменения</translation>
+        </message>
+        <message>
+            <source>Discard All Changes</source>
+            <translation>Отменить все изменения</translation>
+        </message>
+        <message>
+            <source>Discard every change in tracked files? This cannot be undone.</source>
+            <translation>Отменить все изменения в отслеживаемых файлах? Это нельзя отменить.</translation>
+        </message>
+        <message>
+            <source>Discarded all changes.</source>
+            <translation>Все изменения отменены.</translation>
+        </message>
+        <message>
+            <source>Git: Undo Last Commit</source>
+            <translation>Git: отменить последний коммит</translation>
+        </message>
+        <message>
+            <source>Undo Last Commit</source>
+            <translation>Отменить последний коммит</translation>
+        </message>
+        <message>
+            <source>Undo the last commit and keep its changes staged?</source>
+            <translation>Отменить последний коммит, оставив его изменения проиндексированными?</translation>
+        </message>
+        <message>
+            <source>The last commit was undone; its changes are staged.</source>
+            <translation>Последний коммит отменён; его изменения проиндексированы.</translation>
+        </message>
+        <message>
+            <source>Git: Amend Last Commit (Staged Changes)</source>
+            <translation>Git: дополнить последний коммит (проиндексированные изменения)</translation>
+        </message>
+        <message>
+            <source>Added the staged changes to the last commit.</source>
+            <translation>Проиндексированные изменения добавлены в последний коммит.</translation>
+        </message>
+        <message>
+            <source>Git: Sync (Pull and Push)</source>
+            <translation>Git: синхронизировать (pull и push)</translation>
+        </message>
+        <message>
+            <source>Git: Fetch and Prune</source>
+            <translation>Git: fetch с очисткой (prune)</translation>
+        </message>
+        <message>
+            <source>Fetched.</source>
+            <translation>Получено.</translation>
+        </message>
+        <message>
+            <source>Git: Create Tag…</source>
+            <translation>Git: создать тег…</translation>
+        </message>
+        <message>
+            <source>Tag name:</source>
+            <translation>Имя тега:</translation>
+        </message>
+        <message>
+            <source>Created tag %1.</source>
+            <translation>Тег %1 создан.</translation>
+        </message>
+        <message>
+            <source>Git: Delete Tag…</source>
+            <translation>Git: удалить тег…</translation>
+        </message>
+        <message>
+            <source>Deleted tag %1.</source>
+            <translation>Тег %1 удалён.</translation>
+        </message>
+        <message>
+            <source>There are no tags.</source>
+            <translation>Тегов нет.</translation>
+        </message>
+        <message>
+            <source>Pick a tag to delete</source>
+            <translation>Выберите тег для удаления</translation>
+        </message>
+        <message>
+            <source>Git: Push Tags</source>
+            <translation>Git: отправить теги</translation>
+        </message>
+        <message>
+            <source>Pushed the tags.</source>
+            <translation>Теги отправлены.</translation>
+        </message>
+        <message>
+            <source>Git: Merge Branch…</source>
+            <translation>Git: слить ветвь…</translation>
+        </message>
+        <message>
+            <source>Select a branch to merge into the current one</source>
+            <translation>Выберите ветвь для слияния с текущей</translation>
+        </message>
+        <message>
+            <source>Merged %1.</source>
+            <translation>%1 слита.</translation>
+        </message>
+        <message>
+            <source>Git: Rebase onto Branch…</source>
+            <translation>Git: перебазировать на ветвь…</translation>
+        </message>
+        <message>
+            <source>Select a branch to rebase onto</source>
+            <translation>Выберите ветвь, на которую перебазировать</translation>
+        </message>
+        <message>
+            <source>Rebased onto %1.</source>
+            <translation>Перебазировано на %1.</translation>
+        </message>
+        <message>
+            <source>Git: Delete Branch…</source>
+            <translation>Git: удалить ветвь…</translation>
+        </message>
+        <message>
+            <source>Select a branch to delete</source>
+            <translation>Выберите ветвь для удаления</translation>
+        </message>
+        <message>
+            <source>Deleted branch %1.</source>
+            <translation>Ветвь %1 удалена.</translation>
+        </message>
+        <message>
+            <source>Git: Rename Branch…</source>
+            <translation>Git: переименовать ветвь…</translation>
+        </message>
+        <message>
+            <source>New name for the current branch:</source>
+            <translation>Новое имя текущей ветви:</translation>
+        </message>
+        <message>
+            <source>Renamed the branch to %1.</source>
+            <translation>Ветвь переименована в %1.</translation>
+        </message>
+        <message>
+            <source>Git: Add File to .gitignore</source>
+            <translation>Git: добавить файл в .gitignore</translation>
+        </message>
+        <message>
+            <source>Added to .gitignore.</source>
+            <translation>Добавлено в .gitignore.</translation>
+        </message>
+        <message>
+            <source>Git: Open .gitignore</source>
+            <translation>Git: открыть .gitignore</translation>
+        </message>
+        <message>
+            <source>Git: Show Commit Graph</source>
+            <translation>Git: показать граф коммитов</translation>
+        </message>
+        <message>
+            <source>Git Graph</source>
+            <translation>Граф Git</translation>
+        </message>
+        <message>
+            <source>Git: Show File History</source>
+            <translation>Git: показать историю файла</translation>
+        </message>
+        <message>
+            <source>History of %1</source>
+            <translation>История %1</translation>
+        </message>
+        <message>
+            <source>Toggles</source>
+            <translation>Переключатели</translation>
+        </message>
+        <message>
+            <source>%1: on</source>
+            <translation>%1: вкл.</translation>
+        </message>
+        <message>
+            <source>%1: off</source>
+            <translation>%1: выкл.</translation>
+        </message>
+        <message>
+            <source>Toggle Render Whitespace</source>
+            <translation>Переключить отображение пробелов</translation>
+        </message>
+        <message>
+            <source>Toggle Line Numbers</source>
+            <translation>Переключить номера строк</translation>
+        </message>
+        <message>
+            <source>Toggle Inlay Hints</source>
+            <translation>Переключить встроенные подсказки</translation>
+        </message>
+        <message>
+            <source>Toggle Auto Save</source>
+            <translation>Переключить автосохранение</translation>
+        </message>
+        <message>
+            <source>Toggle Sticky Scroll</source>
+            <translation>Переключить залипание прокрутки</translation>
+        </message>
+        <message>
+            <source>Toggle Bracket Pair Colorization</source>
+            <translation>Переключить раскраску парных скобок</translation>
+        </message>
+        <message>
+            <source>Toggle Inline Suggestions</source>
+            <translation>Переключить встроенные предложения</translation>
+        </message>
+        <message>
+            <source>Toggle Code Lens</source>
+            <translation>Переключить CodeLens</translation>
+        </message>
+        <message>
+            <source>Toggle Semantic Highlighting</source>
+            <translation>Переключить семантическое выделение</translation>
+        </message>
+        <message>
+            <source>Toggle Indent Guides</source>
+            <translation>Переключить направляющие отступов</translation>
+        </message>
+        <message>
+            <source>Toggle Rainbow Indent Guides</source>
+            <translation>Переключить радужные направляющие отступов</translation>
+        </message>
+        <message>
+            <source>Toggle Color Decorators</source>
+            <translation>Переключить цветовые декораторы</translation>
+        </message>
+        <message>
+            <source>Toggle Trailing Whitespace Highlight</source>
+            <translation>Переключить выделение конечных пробелов</translation>
+        </message>
+        <message>
+            <source>Toggle TODO Highlight</source>
+            <translation>Переключить выделение TODO</translation>
+        </message>
+        <message>
+            <source>Toggle Typewriter Scrolling</source>
+            <translation>Переключить прокрутку «пишущая машинка»</translation>
+        </message>
+        <message>
+            <source>Toggle Format on Save</source>
+            <translation>Переключить форматирование при сохранении</translation>
+        </message>
+        <message>
+            <source>Toggle Control Characters</source>
+            <translation>Переключить управляющие символы</translation>
+        </message>
+        <message>
+            <source>Toggle Suggestion Preview</source>
+            <translation>Переключить предпросмотр предложений</translation>
+        </message>
+        <message>
+            <source>Toggle Auto Closing Tags</source>
+            <translation>Переключить автозакрытие тегов</translation>
+        </message>
+        <message>
+            <source>Toggle Linked Tag Editing</source>
+            <translation>Переключить связанное редактирование тегов</translation>
+        </message>
+        <message>
+            <source>Toggle Word Count in Status Bar</source>
+            <translation>Переключить число слов в строке состояния</translation>
+        </message>
+        <message>
+            <source>Toggle Read-Only Editor</source>
+            <translation>Переключить режим только для чтения</translation>
+        </message>
+        <message>
+            <source>The editor is read-only.</source>
+            <translation>Редактор только для чтения.</translation>
+        </message>
+        <message>
+            <source>The editor can be edited.</source>
+            <translation>Редактор можно изменять.</translation>
+        </message>
+        <message>
+            <source>Nothing has been copied yet.</source>
+            <translation>Ещё ничего не скопировано.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n lines</source>
+            <translation>
+                <numerusform>%n строка</numerusform>
+                <numerusform>%n строки</numerusform>
+                <numerusform>%n строк</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Paste from clipboard history</source>
+            <translation>Вставить из журнала буфера обмена</translation>
+        </message>
+        <message>
+            <source>Insert a symbol (type its code, like 2192)</source>
+            <translation>Вставить символ (введите его код, например 2192)</translation>
+        </message>
+        <message>
+            <source>(empty line)</source>
+            <translation>(пустая строка)</translation>
+        </message>
+        <message>
+            <source>No bookmarks. Ctrl+Alt+K adds one.</source>
+            <translation>Закладок нет. Ctrl+Alt+K добавляет закладку.</translation>
+        </message>
+        <message>
+            <source>Go to a bookmark</source>
+            <translation>Перейти к закладке</translation>
         </message>
     </context>
     <context>
@@ -3689,6 +5370,29 @@ Requires %1</source>
         </message>
     </context>
     <context>
+        <name>Pty</name>
+        <message>
+            <source>This version of Windows has no pseudo console (ConPTY).</source>
+            <translation>В этой версии Windows нет псевдоконсоли (ConPTY).</translation>
+        </message>
+        <message>
+            <source>Could not create pipes.</source>
+            <translation>Не удалось создать каналы.</translation>
+        </message>
+        <message>
+            <source>Could not create the pseudo console.</source>
+            <translation>Не удалось создать псевдоконсоль.</translation>
+        </message>
+        <message>
+            <source>Could not start %1 (error %2).</source>
+            <translation>Не удалось запустить %1 (ошибка %2).</translation>
+        </message>
+        <message>
+            <source>Could not create a pseudo terminal: %1</source>
+            <translation>Не удалось создать псевдотерминал: %1</translation>
+        </message>
+    </context>
+    <context>
         <name>QObject</name>
         <message>
             <source>found</source>
@@ -3719,6 +5423,73 @@ Requires %1</source>
         <message>
             <source>New Tab</source>
             <translation>Новая вкладка</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchEditorTab</name>
+        <message>
+            <source>Search (Enter to search)</source>
+            <translation>Поиск (Enter — искать)</translation>
+        </message>
+        <message>
+            <source>Match Case</source>
+            <translation>С учётом регистра</translation>
+        </message>
+        <message>
+            <source>Match Whole Word</source>
+            <translation>Слово целиком</translation>
+        </message>
+        <message>
+            <source>Use Regular Expression</source>
+            <translation>Использовать регулярное выражение</translation>
+        </message>
+        <message>
+            <source>Context: </source>
+            <translation>Контекст: </translation>
+        </message>
+        <message>
+            <source>Lines of context around each result</source>
+            <translation>Строк контекста вокруг каждого результата</translation>
+        </message>
+        <message>
+            <source>Files to include, e.g. *.cpp, ./src/**</source>
+            <translation>Включаемые файлы, например *.cpp, ./src/**</translation>
+        </message>
+        <message>
+            <source>Files to exclude, e.g. build/*, *.min.js</source>
+            <translation>Исключаемые файлы, например build/*, *.min.js</translation>
+        </message>
+        <message>
+            <source>Search</source>
+            <translation>Поиск</translation>
+        </message>
+        <message>
+            <source>Search: %1</source>
+            <translation>Поиск: %1</translation>
+        </message>
+        <message>
+            <source>Open a folder to search</source>
+            <translation>Откройте папку для поиска</translation>
+        </message>
+        <message>
+            <source>Invalid regular expression: %1</source>
+            <translation>Недопустимое регулярное выражение: %1</translation>
+        </message>
+        <message>
+            <source>Searching…</source>
+            <translation>Поиск…</translation>
+        </message>
+        <message>
+            <source>%1 results - %2 files</source>
+            <translation>Результатов: %1 - файлов: %2</translation>
+        </message>
+        <message>
+            <source>No results</source>
+            <translation>Нет результатов</translation>
+        </message>
+        <message>
+            <source>%1 results in %2 files</source>
+            <translation>Результатов: %1 в файлах: %2</translation>
         </message>
     </context>
     <context>
@@ -3754,6 +5525,10 @@ Requires %1</source>
         <message>
             <source>Toggle Replace</source>
             <translation>Переключить замену</translation>
+        </message>
+        <message>
+            <source>Open in Editor</source>
+            <translation>Открыть в редакторе</translation>
         </message>
         <message>
             <source>Match Case</source>
@@ -4119,6 +5894,54 @@ Requires %1</source>
             <translation>Показывает на поле добавленные, изменённые и удалённые строки.</translation>
         </message>
         <message>
+            <source>Semantic Highlighting</source>
+            <translation>Семантическая подсветка</translation>
+        </message>
+        <message>
+            <source>Color code with the language server's knowledge of each name (types, functions, parameters, macros, deprecated symbols).</source>
+            <translation>Окрашивает код по тому, что языковой сервер знает о каждом имени (типы, функции, параметры, макросы, устаревшие символы).</translation>
+        </message>
+        <message>
+            <source>Italic Parameters</source>
+            <translation>Параметры курсивом</translation>
+        </message>
+        <message>
+            <source>Show function parameters in italics (semantic highlighting).</source>
+            <translation>Показывать параметры функций курсивом (семантическая подсветка).</translation>
+        </message>
+        <message>
+            <source>Inlay Hints</source>
+            <translation>Встроенные подсказки</translation>
+        </message>
+        <message>
+            <source>Show parameter names and inferred types from the language server inside the code.</source>
+            <translation>Показывать в коде имена параметров и выведенные типы от языкового сервера.</translation>
+        </message>
+        <message>
+            <source>Inlay Hints: Parameter Names</source>
+            <translation>Подсказки: имена параметров</translation>
+        </message>
+        <message>
+            <source>Show parameter names before call arguments.</source>
+            <translation>Показывать имена параметров перед аргументами вызова.</translation>
+        </message>
+        <message>
+            <source>Inlay Hints: Types</source>
+            <translation>Подсказки: типы</translation>
+        </message>
+        <message>
+            <source>Show inferred types of variables and return values.</source>
+            <translation>Показывать выведенные типы переменных и возвращаемых значений.</translation>
+        </message>
+        <message>
+            <source>Code Lens</source>
+            <translation>CodeLens</translation>
+        </message>
+        <message>
+            <source>Show actionable information from the language server (references, implementations, run / debug) at the end of declarations.</source>
+            <translation>Показывать в конце объявлений полезную информацию языкового сервера (ссылки, реализации, запуск / отладка).</translation>
+        </message>
+        <message>
             <source>Editor: Cursor &amp; Selection</source>
             <translation>Редактор: курсор и выделение</translation>
         </message>
@@ -4373,6 +6196,34 @@ Requires %1</source>
         <message>
             <source>Expand snippet prefixes with Tab and offer snippets in suggestions.</source>
             <translation>Разворачивает префиксы фрагментов по Tab и предлагает фрагменты в подсказках.</translation>
+        </message>
+        <message>
+            <source>Tab Completion</source>
+            <translation>Автодополнение по Tab</translation>
+        </message>
+        <message>
+            <source>What Tab does after a word when no suggestion list is open.</source>
+            <translation>Что делает Tab после слова, когда список подсказок закрыт.</translation>
+        </message>
+        <message>
+            <source>Insert the best matching suggestion</source>
+            <translation>Вставить наиболее подходящую подсказку</translation>
+        </message>
+        <message>
+            <source>Expand snippet prefixes only</source>
+            <translation>Раскрывать только префиксы фрагментов</translation>
+        </message>
+        <message>
+            <source>Insert a tab</source>
+            <translation>Вставить табуляцию</translation>
+        </message>
+        <message>
+            <source>Highlight Snippet Placeholders</source>
+            <translation>Выделять заполнители фрагментов</translation>
+        </message>
+        <message>
+            <source>Shade the placeholders of an inserted snippet; Tab and Shift+Tab move between them, Escape leaves the snippet.</source>
+            <translation>Подсвечивает заполнители вставленного фрагмента; Tab и Shift+Tab переходят между ними, Escape завершает фрагмент.</translation>
         </message>
         <message>
             <source>Space After Comment Marker</source>
@@ -4847,6 +6698,14 @@ Requires %1</source>
             <translation>Окрашивает имена файлов по их состоянию в Git.</translation>
         </message>
         <message>
+            <source>Decoration Badges</source>
+            <translation>Значки оформления</translation>
+        </message>
+        <message>
+            <source>Show a letter after changed file names (M modified, U untracked, A added, D deleted, ! conflict) and the number of problems.</source>
+            <translation>Показывает букву после имён изменённых файлов (M изменён, U не отслеживается, A добавлен, D удалён, ! конфликт) и число проблем.</translation>
+        </message>
+        <message>
             <source>File Icons</source>
             <translation>Значки файлов</translation>
         </message>
@@ -4937,6 +6796,14 @@ Requires %1</source>
         <message>
             <source>Start search with regular expressions enabled.</source>
             <translation>Начинает поиск с включёнными регулярными выражениями.</translation>
+        </message>
+        <message>
+            <source>Search Editor Context Lines</source>
+            <translation>Строки контекста в редакторе поиска</translation>
+        </message>
+        <message>
+            <source>Lines of context shown around each result in a new search editor.</source>
+            <translation>Строки контекста вокруг каждого результата в новом редакторе поиска.</translation>
         </message>
         <message>
             <source>Smart Case</source>
@@ -5085,6 +6952,22 @@ Requires %1</source>
         <message>
             <source>Activate the most recently used tab after closing one.</source>
             <translation>После закрытия вкладки активирует последнюю использованную.</translation>
+        </message>
+        <message>
+            <source>Tab Decoration Colors</source>
+            <translation>Цвета оформления вкладок</translation>
+        </message>
+        <message>
+            <source>Color editor tab titles by problems and git status, like the explorer.</source>
+            <translation>Окрашивает заголовки вкладок редактора по проблемам и состоянию git, как в проводнике.</translation>
+        </message>
+        <message>
+            <source>Tab Decoration Badges</source>
+            <translation>Значки оформления вкладок</translation>
+        </message>
+        <message>
+            <source>Show the M / U letter and problem count on editor tabs.</source>
+            <translation>Показывает букву M / U и число проблем на вкладках редактора.</translation>
         </message>
         <message>
             <source>Status Bar</source>
@@ -5297,6 +7180,22 @@ Requires %1</source>
         <message>
             <source>Open the Problems panel when errors appear.</source>
             <translation>Открывает панель «Проблемы» при появлении ошибок.</translation>
+        </message>
+        <message>
+            <source>Problems from Output</source>
+            <translation>Проблемы из вывода</translation>
+        </message>
+        <message>
+            <source>Read errors and warnings from the output of Run, build and tasks without a problemMatcher (gcc, clang, MSVC, tsc, rustc, Python, javac, kotlinc, go, CMake).</source>
+            <translation>Читает ошибки и предупреждения из вывода запуска, сборки и задач без problemMatcher (gcc, clang, MSVC, tsc, rustc, Python, javac, kotlinc, go, CMake).</translation>
+        </message>
+        <message>
+            <source>Problems on File Names</source>
+            <translation>Проблемы в именах файлов</translation>
+        </message>
+        <message>
+            <source>Color files with errors red and files with warnings yellow in the explorer, open editors and tabs. Folders take the color of what they contain.</source>
+            <translation>Окрашивает файлы с ошибками в красный, а с предупреждениями — в жёлтый в проводнике, открытых редакторах и вкладках. Папки принимают цвет своего содержимого.</translation>
         </message>
         <message>
             <source>Window</source>
@@ -5563,12 +7462,24 @@ Requires %1</source>
             <translation>Терминал</translation>
         </message>
         <message>
-            <source>Shell</source>
-            <translation>Оболочка</translation>
+            <source>Terminal Type</source>
+            <translation>Тип терминала</translation>
         </message>
         <message>
-            <source>Program used to run terminal commands. Empty uses cmd.exe (Windows) or your login shell.</source>
-            <translation>Программа для выполнения команд терминала. Пусто — cmd.exe (Windows) или ваша оболочка входа.</translation>
+            <source>How the terminal runs programs.</source>
+            <translation>Как терминал запускает программы.</translation>
+        </message>
+        <message>
+            <source>Real terminal (pseudo console)</source>
+            <translation>Настоящий терминал (псевдоконсоль)</translation>
+        </message>
+        <message>
+            <source>Simple command runner</source>
+            <translation>Простой запуск команд</translation>
+        </message>
+        <message>
+            <source>Shell</source>
+            <translation>Оболочка</translation>
         </message>
         <message>
             <source>Shell Arguments</source>
@@ -5665,6 +7576,106 @@ Requires %1</source>
         <message>
             <source>Show colors and bold text from program output.</source>
             <translation>Показывает цвета и жирный текст из вывода программ.</translation>
+        </message>
+        <message>
+            <source>Shell Integration</source>
+            <translation>Интеграция с оболочкой</translation>
+        </message>
+        <message>
+            <source>Let zsh, bash and PowerShell tell RYTE the current folder, when commands start and finish, and their exit codes.</source>
+            <translation>zsh, bash и PowerShell сообщают RYTE текущую папку, начало и конец команд и их коды выхода.</translation>
+        </message>
+        <message>
+            <source>Login Shell</source>
+            <translation>Оболочка входа</translation>
+        </message>
+        <message>
+            <source>Start new terminals as login shells on Linux (always on macOS).</source>
+            <translation>Запускать новые терминалы как оболочку входа в Linux (в macOS всегда).</translation>
+        </message>
+        <message>
+            <source>Shape of the terminal cursor (programs can change it).</source>
+            <translation>Форма курсора терминала (программы могут её менять).</translation>
+        </message>
+        <message>
+            <source>Line Height</source>
+            <translation>Высота строки</translation>
+        </message>
+        <message>
+            <source>Height of terminal lines relative to the font.</source>
+            <translation>Высота строк терминала относительно шрифта.</translation>
+        </message>
+        <message>
+            <source>Bold in Bright Colors</source>
+            <translation>Жирный — яркими цветами</translation>
+        </message>
+        <message>
+            <source>Show bold text in the bright variant of its color.</source>
+            <translation>Показывать жирный текст яркой версией его цвета.</translation>
+        </message>
+        <message>
+            <source>Option Key as Meta</source>
+            <translation>Option как Meta</translation>
+        </message>
+        <message>
+            <source>On macOS, send Option+key as Esc+key (Meta) instead of typing special characters.</source>
+            <translation>В macOS отправлять Option+клавишу как Esc+клавишу (Meta) вместо ввода специальных символов.</translation>
+        </message>
+        <message>
+            <source>Send Shortcuts to Shell</source>
+            <translation>Отправлять сочетания в оболочку</translation>
+        </message>
+        <message>
+            <source>Give every key to the terminal, including RYTE's shortcuts such as Ctrl+P.</source>
+            <translation>Отправлять в терминал все клавиши, включая сочетания RYTE, например Ctrl+P.</translation>
+        </message>
+        <message>
+            <source>Right Click</source>
+            <translation>Правый щелчок</translation>
+        </message>
+        <message>
+            <source>What right-clicking the terminal does.</source>
+            <translation>Что делает правый щелчок в терминале.</translation>
+        </message>
+        <message>
+            <source>Show a menu</source>
+            <translation>Показать меню</translation>
+        </message>
+        <message>
+            <source>Copy the selection, or paste</source>
+            <translation>Копировать выделение или вставить</translation>
+        </message>
+        <message>
+            <source>Open Links Without Modifier</source>
+            <translation>Открывать ссылки без модификатора</translation>
+        </message>
+        <message>
+            <source>Open file paths and web addresses with a plain click instead of Ctrl/Cmd+click.</source>
+            <translation>Открывать пути к файлам и веб-адреса обычным щелчком вместо Ctrl/Cmd+щелчка.</translation>
+        </message>
+        <message>
+            <source>Wheel Sensitivity</source>
+            <translation>Чувствительность колеса</translation>
+        </message>
+        <message>
+            <source>Multiplier for scrolling the terminal with the mouse wheel.</source>
+            <translation>Множитель прокрутки терминала колесом мыши.</translation>
+        </message>
+        <message>
+            <source>Scroll on Input</source>
+            <translation>Прокрутка при вводе</translation>
+        </message>
+        <message>
+            <source>Jump to the bottom when typing.</source>
+            <translation>Переходить вниз при вводе.</translation>
+        </message>
+        <message>
+            <source>Bell</source>
+            <translation>Звонок</translation>
+        </message>
+        <message>
+            <source>Play the system sound when a program rings the bell.</source>
+            <translation>Воспроизводить системный звук, когда программа подаёт звонок.</translation>
         </message>
         <message>
             <source>Git</source>
@@ -7127,6 +9138,10 @@ Requires %1</source>
             <translation>Показывать раздел ВРЕМЕННАЯ ШКАЛА (локальная история и коммиты Git активного файла) под папкой.</translation>
         </message>
         <message>
+            <source>Shell program. Empty uses PowerShell for new terminals and cmd.exe for commands on Windows, and your login shell on macOS.</source>
+            <translation>Программа оболочки. Пусто — PowerShell для новых терминалов и cmd.exe для команд в Windows, оболочка входа в macOS.</translation>
+        </message>
+        <message>
             <source>Blame Annotations</source>
             <translation>Аннотации Blame</translation>
         </message>
@@ -7145,6 +9160,706 @@ Requires %1</source>
         <message>
             <source>Lines that differ only in leading or trailing whitespace count as unchanged.</source>
             <translation>Строки, отличающиеся только начальными или конечными пробелами, считаются неизменёнными.</translation>
+        </message>
+        <message>
+            <source>Rainbow Indent Guides</source>
+            <translation>Радужные направляющие отступов</translation>
+        </message>
+        <message>
+            <source>Give each indentation level's guide its own color.</source>
+            <translation>Даёт направляющей каждого уровня отступа свой цвет.</translation>
+        </message>
+        <message>
+            <source>Color Decorators</source>
+            <translation>Цветовые декораторы</translation>
+        </message>
+        <message>
+            <source>Underline #hex and rgb() colors in their own color; Tools › Editing › Pick Color changes them.</source>
+            <translation>Подчёркивает цвета #hex и rgb() их собственным цветом; Инструменты › Правка › Выбрать цвет изменяет их.</translation>
+        </message>
+        <message>
+            <source>Highlight Trailing Whitespace</source>
+            <translation>Выделять конечные пробелы</translation>
+        </message>
+        <message>
+            <source>Shade spaces and tabs at the end of lines (not on the line being edited).</source>
+            <translation>Затеняет пробелы и табуляции в конце строк (кроме редактируемой строки).</translation>
+        </message>
+        <message>
+            <source>Ignore Blank Lines</source>
+            <translation>Игнорировать пустые строки</translation>
+        </message>
+        <message>
+            <source>Lines with only whitespace are not shaded as trailing whitespace.</source>
+            <translation>Строки только из пробелов не затеняются как конечные пробелы.</translation>
+        </message>
+        <message>
+            <source>Highlight TODO Comments</source>
+            <translation>Выделять комментарии TODO</translation>
+        </message>
+        <message>
+            <source>Highlight TODO, FIXME, HACK, XXX, BUG and NOTE in comments.</source>
+            <translation>Выделяет TODO, FIXME, HACK, XXX, BUG и NOTE в комментариях.</translation>
+        </message>
+        <message>
+            <source>Typewriter Scrolling</source>
+            <translation>Прокрутка «пишущая машинка»</translation>
+        </message>
+        <message>
+            <source>Keep the line with the cursor in the middle of the editor.</source>
+            <translation>Держит строку с курсором в середине редактора.</translation>
+        </message>
+        <message>
+            <source>Word Suggestions From</source>
+            <translation>Слова для предложений из</translation>
+        </message>
+        <message>
+            <source>Which open documents word-based suggestions come from.</source>
+            <translation>Из каких открытых документов берутся предложения на основе слов.</translation>
+        </message>
+        <message>
+            <source>The current document</source>
+            <translation>Текущего документа</translation>
+        </message>
+        <message>
+            <source>Open documents of the same language</source>
+            <translation>Открытых документов того же языка</translation>
+        </message>
+        <message>
+            <source>All open documents</source>
+            <translation>Всех открытых документов</translation>
+        </message>
+        <message>
+            <source>Suggestion Selection</source>
+            <translation>Выбор предложения</translation>
+        </message>
+        <message>
+            <source>Which suggestion is selected when the list opens.</source>
+            <translation>Какое предложение выбрано при открытии списка.</translation>
+        </message>
+        <message>
+            <source>The best match</source>
+            <translation>Лучшее совпадение</translation>
+        </message>
+        <message>
+            <source>The most recently used</source>
+            <translation>Последнее использованное</translation>
+        </message>
+        <message>
+            <source>The one last used for the same typed text</source>
+            <translation>Последнее использованное для того же текста</translation>
+        </message>
+        <message>
+            <source>Preview Suggestion</source>
+            <translation>Предпросмотр предложения</translation>
+        </message>
+        <message>
+            <source>Show the rest of the selected suggestion as ghost text in the editor.</source>
+            <translation>Показывает остаток выбранного предложения серым «призрачным» текстом в редакторе.</translation>
+        </message>
+        <message>
+            <source>Details on Every Row</source>
+            <translation>Подробности в каждой строке</translation>
+        </message>
+        <message>
+            <source>Show the type or signature on every suggestion row, not only the selected one.</source>
+            <translation>Показывать тип или сигнатуру в каждой строке предложений, а не только в выбранной.</translation>
+        </message>
+        <message>
+            <source>Suggestion Insert Mode</source>
+            <translation>Режим вставки предложений</translation>
+        </message>
+        <message>
+            <source>What accepting a suggestion in the middle of a word does.</source>
+            <translation>Что происходит при принятии предложения посреди слова.</translation>
+        </message>
+        <message>
+            <source>Insert, keeping the text after the caret</source>
+            <translation>Вставить, сохранив текст после курсора</translation>
+        </message>
+        <message>
+            <source>Replace the rest of the word</source>
+            <translation>Заменить остаток слова</translation>
+        </message>
+        <message>
+            <source>Accept on Commit Characters</source>
+            <translation>Принимать символами фиксации</translation>
+        </message>
+        <message>
+            <source>Characters the language server names (such as '.' or '(') accept the selected suggestion and are typed after it.</source>
+            <translation>Символы, указанные языковым сервером (например '.' или '('), принимают выбранное предложение и вводятся после него.</translation>
+        </message>
+        <message>
+            <source>Path Suggestions</source>
+            <translation>Предложения путей</translation>
+        </message>
+        <message>
+            <source>Inside a string that looks like a path (./, ../, folder/), suggest the files and folders there.</source>
+            <translation>Внутри строки, похожей на путь (./, ../, папка/), предлагать файлы и папки в этом месте.</translation>
+        </message>
+        <message>
+            <source>Nearby Words First</source>
+            <translation>Сначала близкие слова</translation>
+        </message>
+        <message>
+            <source>Rank words that appear close to the caret higher.</source>
+            <translation>Слова рядом с курсором ранжируются выше.</translation>
+        </message>
+        <message>
+            <source>Inline Suggestions</source>
+            <translation>Встроенные предложения</translation>
+        </message>
+        <message>
+            <source>Show what probably comes next as grey ghost text; Tab accepts, Ctrl+Right accepts one word, Escape hides it, Alt+] and Alt+[ show other suggestions, Alt+\ asks for one.</source>
+            <translation>Показывает вероятное продолжение серым «призрачным» текстом; Tab принимает, Ctrl+Вправо принимает одно слово, Escape скрывает, Alt+] и Alt+[ показывают другие предложения, Alt+\ запрашивает предложение.</translation>
+        </message>
+        <message>
+            <source>Inline Suggestion Delay</source>
+            <translation>Задержка встроенных предложений</translation>
+        </message>
+        <message>
+            <source>Milliseconds after typing before an inline suggestion appears.</source>
+            <translation>Миллисекунды после ввода до появления встроенного предложения.</translation>
+        </message>
+        <message>
+            <source>Local Inline Suggestions</source>
+            <translation>Локальные встроенные предложения</translation>
+        </message>
+        <message>
+            <source>Suggest from patterns in the open files (repeated lines with the names changed, and a model of the code you write). Works offline.</source>
+            <translation>Предлагает по шаблонам в открытых файлах (повторяющиеся строки с другими именами и модель вашего кода). Работает без сети.</translation>
+        </message>
+        <message>
+            <source>Language Server Inline Suggestions</source>
+            <translation>Встроенные предложения языкового сервера</translation>
+        </message>
+        <message>
+            <source>Ask the language server for inline completions when it offers them.</source>
+            <translation>Запрашивать у языкового сервера встроенные дополнения, если он их поддерживает.</translation>
+        </message>
+        <message>
+            <source>Inline Suggestion Lines</source>
+            <translation>Строки встроенного предложения</translation>
+        </message>
+        <message>
+            <source>The most lines an inline suggestion shows.</source>
+            <translation>Максимальное число строк во встроенном предложении.</translation>
+        </message>
+        <message>
+            <source>AI</source>
+            <translation>ИИ</translation>
+        </message>
+        <message>
+            <source>AI Inline Suggestions</source>
+            <translation>Встроенные предложения ИИ</translation>
+        </message>
+        <message>
+            <source>Ask an AI model for inline suggestions as well. Claude sends the code around the caret to Anthropic; Ollama runs a model on this computer.</source>
+            <translation>Запрашивать встроенные предложения также у модели ИИ. Claude отправляет код вокруг курсора в Anthropic; Ollama запускает модель на этом компьютере.</translation>
+        </message>
+        <message>
+            <source>Claude (Anthropic API)</source>
+            <translation>Claude (API Anthropic)</translation>
+        </message>
+        <message>
+            <source>Ollama (local model)</source>
+            <translation>Ollama (локальная модель)</translation>
+        </message>
+        <message>
+            <source>Anthropic API Key</source>
+            <translation>Ключ API Anthropic</translation>
+        </message>
+        <message>
+            <source>Key for the Claude API (console.anthropic.com). When empty, the ANTHROPIC_API_KEY environment variable is used.</source>
+            <translation>Ключ для API Claude (console.anthropic.com). Если пусто, используется переменная среды ANTHROPIC_API_KEY.</translation>
+        </message>
+        <message>
+            <source>Claude Model</source>
+            <translation>Модель Claude</translation>
+        </message>
+        <message>
+            <source>Model used for Claude inline suggestions. Haiku answers fastest; Opus writes the best code.</source>
+            <translation>Модель для встроенных предложений Claude. Haiku отвечает быстрее всех; Opus пишет лучший код.</translation>
+        </message>
+        <message>
+            <source>Claude Opus 5.5</source>
+            <translation>Claude Opus 5.5</translation>
+        </message>
+        <message>
+            <source>Claude Sonnet 5.5</source>
+            <translation>Claude Sonnet 5.5</translation>
+        </message>
+        <message>
+            <source>Claude Haiku 4.5</source>
+            <translation>Claude Haiku 4.5</translation>
+        </message>
+        <message>
+            <source>Ollama Address</source>
+            <translation>Адрес Ollama</translation>
+        </message>
+        <message>
+            <source>Where the Ollama server runs.</source>
+            <translation>Где работает сервер Ollama.</translation>
+        </message>
+        <message>
+            <source>Ollama Model</source>
+            <translation>Модель Ollama</translation>
+        </message>
+        <message>
+            <source>A code model that supports fill-in-the-middle, installed with 'ollama pull'.</source>
+            <translation>Модель для кода с поддержкой заполнения середины (FIM), устанавливается командой 'ollama pull'.</translation>
+        </message>
+        <message>
+            <source>AI Suggestion Delay</source>
+            <translation>Задержка предложений ИИ</translation>
+        </message>
+        <message>
+            <source>Milliseconds after typing before the AI model is asked.</source>
+            <translation>Миллисекунды после ввода до запроса к модели ИИ.</translation>
+        </message>
+        <message>
+            <source>AI Context Lines</source>
+            <translation>Строки контекста для ИИ</translation>
+        </message>
+        <message>
+            <source>Lines before the caret sent to the model (40 lines after it are sent too).</source>
+            <translation>Число строк перед курсором, отправляемых модели (40 строк после него тоже отправляются).</translation>
+        </message>
+        <message>
+            <source>Text Tools</source>
+            <translation>Текстовые инструменты</translation>
+        </message>
+        <message>
+            <source>Date Format</source>
+            <translation>Формат даты</translation>
+        </message>
+        <message>
+            <source>Format of Insert Date (yyyy year, MM month, dd day, ddd weekday).</source>
+            <translation>Формат команды «Вставить дату» (yyyy год, MM месяц, dd день, ddd день недели).</translation>
+        </message>
+        <message>
+            <source>Time Format</source>
+            <translation>Формат времени</translation>
+        </message>
+        <message>
+            <source>Format of Insert Time (HH hours, mm minutes, ss seconds, AP am/pm).</source>
+            <translation>Формат команды «Вставить время» (HH часы, mm минуты, ss секунды, AP до/после полудня).</translation>
+        </message>
+        <message>
+            <source>Uppercase UUIDs</source>
+            <translation>UUID в верхнем регистре</translation>
+        </message>
+        <message>
+            <source>Insert UUID writes uppercase letters.</source>
+            <translation>«Вставить UUID» пишет заглавные буквы.</translation>
+        </message>
+        <message>
+            <source>Random Number From</source>
+            <translation>Случайное число от</translation>
+        </message>
+        <message>
+            <source>Smallest number Insert Random Number writes.</source>
+            <translation>Наименьшее число для «Вставить случайное число».</translation>
+        </message>
+        <message>
+            <source>Random Number To</source>
+            <translation>Случайное число до</translation>
+        </message>
+        <message>
+            <source>Largest number Insert Random Number writes.</source>
+            <translation>Наибольшее число для «Вставить случайное число».</translation>
+        </message>
+        <message>
+            <source>Random String Length</source>
+            <translation>Длина случайной строки</translation>
+        </message>
+        <message>
+            <source>Length of Insert Random String and Insert Strong Password.</source>
+            <translation>Длина для «Вставить случайную строку» и «Вставить надёжный пароль».</translation>
+        </message>
+        <message>
+            <source>rem Size in Pixels</source>
+            <translation>Размер rem в пикселях</translation>
+        </message>
+        <message>
+            <source>Root font size used by Pixels to rem and rem to Pixels.</source>
+            <translation>Корневой размер шрифта для «Пиксели в rem» и «rem в пиксели».</translation>
+        </message>
+        <message>
+            <source>Auto Closing Tags</source>
+            <translation>Автозакрытие тегов</translation>
+        </message>
+        <message>
+            <source>Typing '&gt;' after an opening tag adds its closing tag, and '&lt;/' finishes the closing tag (HTML, XML, JSX, Vue, PHP).</source>
+            <translation>Ввод '&gt;' после открывающего тега добавляет закрывающий тег, а '&lt;/' дополняет закрывающий тег (HTML, XML, JSX, Vue, PHP).</translation>
+        </message>
+        <message>
+            <source>Linked Tag Editing</source>
+            <translation>Связанное редактирование тегов</translation>
+        </message>
+        <message>
+            <source>Renaming an opening HTML/XML tag renames its closing tag as you type.</source>
+            <translation>При переименовании открывающего тега HTML/XML закрывающий тег переименовывается по мере ввода.</translation>
+        </message>
+        <message>
+            <source>Clipboard History Size</source>
+            <translation>Размер журнала буфера обмена</translation>
+        </message>
+        <message>
+            <source>How many copied texts Paste from Clipboard History (Ctrl+Alt+V) remembers.</source>
+            <translation>Сколько скопированных фрагментов помнит «Вставить из журнала буфера обмена» (Ctrl+Alt+V).</translation>
+        </message>
+        <message>
+            <source>Word Count in Status Bar</source>
+            <translation>Число слов в строке состояния</translation>
+        </message>
+        <message>
+            <source>Show the number of words for Markdown and plain text files.</source>
+            <translation>Показывать число слов для файлов Markdown и обычного текста.</translation>
+        </message>
+        <message>
+            <source>Recent Commands First</source>
+            <translation>Недавние команды сначала</translation>
+        </message>
+        <message>
+            <source>List the commands you ran recently at the top of the command palette.</source>
+            <translation>Показывать недавно выполненные команды вверху палитры команд.</translation>
+        </message>
+        <message>
+            <source>TypeScript LS (JS/TS): Enabled</source>
+            <translation>TypeScript LS (JS/TS): включено</translation>
+        </message>
+        <message>
+            <source>Start TypeScript LS (JS/TS) for matching files.</source>
+            <translation>Запускает TypeScript LS (JS/TS) для подходящих файлов.</translation>
+        </message>
+        <message>
+            <source>TypeScript LS (JS/TS): Executable</source>
+            <translation>TypeScript LS (JS/TS): исполняемый файл</translation>
+        </message>
+        <message>
+            <source>Path to TypeScript LS (JS/TS). Empty finds or downloads it.</source>
+            <translation>Путь к TypeScript LS (JS/TS). Пусто — найти или скачать.</translation>
+        </message>
+        <message>
+            <source>TypeScript LS (JS/TS): Extra Arguments</source>
+            <translation>TypeScript LS (JS/TS): дополнительные аргументы</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for TypeScript LS (JS/TS).</source>
+            <translation>Дополнительные аргументы командной строки для TypeScript LS (JS/TS).</translation>
+        </message>
+        <message>
+            <source>HTML LS: Enabled</source>
+            <translation>HTML LS: включено</translation>
+        </message>
+        <message>
+            <source>Start HTML LS for matching files.</source>
+            <translation>Запускает HTML LS для подходящих файлов.</translation>
+        </message>
+        <message>
+            <source>HTML LS: Executable</source>
+            <translation>HTML LS: исполняемый файл</translation>
+        </message>
+        <message>
+            <source>Path to HTML LS. Empty finds or downloads it.</source>
+            <translation>Путь к HTML LS. Пусто — найти или скачать.</translation>
+        </message>
+        <message>
+            <source>HTML LS: Extra Arguments</source>
+            <translation>HTML LS: дополнительные аргументы</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for HTML LS.</source>
+            <translation>Дополнительные аргументы командной строки для HTML LS.</translation>
+        </message>
+        <message>
+            <source>CSS LS: Enabled</source>
+            <translation>CSS LS: включено</translation>
+        </message>
+        <message>
+            <source>Start CSS LS for matching files.</source>
+            <translation>Запускает CSS LS для подходящих файлов.</translation>
+        </message>
+        <message>
+            <source>CSS LS: Executable</source>
+            <translation>CSS LS: исполняемый файл</translation>
+        </message>
+        <message>
+            <source>Path to CSS LS. Empty finds or downloads it.</source>
+            <translation>Путь к CSS LS. Пусто — найти или скачать.</translation>
+        </message>
+        <message>
+            <source>CSS LS: Extra Arguments</source>
+            <translation>CSS LS: дополнительные аргументы</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for CSS LS.</source>
+            <translation>Дополнительные аргументы командной строки для CSS LS.</translation>
+        </message>
+        <message>
+            <source>JSON LS: Enabled</source>
+            <translation>JSON LS: включено</translation>
+        </message>
+        <message>
+            <source>Start JSON LS for matching files.</source>
+            <translation>Запускает JSON LS для подходящих файлов.</translation>
+        </message>
+        <message>
+            <source>JSON LS: Executable</source>
+            <translation>JSON LS: исполняемый файл</translation>
+        </message>
+        <message>
+            <source>Path to JSON LS. Empty finds or downloads it.</source>
+            <translation>Путь к JSON LS. Пусто — найти или скачать.</translation>
+        </message>
+        <message>
+            <source>JSON LS: Extra Arguments</source>
+            <translation>JSON LS: дополнительные аргументы</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for JSON LS.</source>
+            <translation>Дополнительные аргументы командной строки для JSON LS.</translation>
+        </message>
+        <message>
+            <source>Bash LS: Enabled</source>
+            <translation>Bash LS: включено</translation>
+        </message>
+        <message>
+            <source>Start Bash LS for matching files.</source>
+            <translation>Запускает Bash LS для подходящих файлов.</translation>
+        </message>
+        <message>
+            <source>Bash LS: Executable</source>
+            <translation>Bash LS: исполняемый файл</translation>
+        </message>
+        <message>
+            <source>Path to Bash LS. Empty finds or downloads it.</source>
+            <translation>Путь к Bash LS. Пусто — найти или скачать.</translation>
+        </message>
+        <message>
+            <source>Bash LS: Extra Arguments</source>
+            <translation>Bash LS: дополнительные аргументы</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Bash LS.</source>
+            <translation>Дополнительные аргументы командной строки для Bash LS.</translation>
+        </message>
+        <message>
+            <source>YAML LS: Enabled</source>
+            <translation>YAML LS: включено</translation>
+        </message>
+        <message>
+            <source>Start YAML LS for matching files.</source>
+            <translation>Запускает YAML LS для подходящих файлов.</translation>
+        </message>
+        <message>
+            <source>YAML LS: Executable</source>
+            <translation>YAML LS: исполняемый файл</translation>
+        </message>
+        <message>
+            <source>Path to YAML LS. Empty finds or downloads it.</source>
+            <translation>Путь к YAML LS. Пусто — найти или скачать.</translation>
+        </message>
+        <message>
+            <source>YAML LS: Extra Arguments</source>
+            <translation>YAML LS: дополнительные аргументы</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for YAML LS.</source>
+            <translation>Дополнительные аргументы командной строки для YAML LS.</translation>
+        </message>
+        <message>
+            <source>Intelephense (PHP): Enabled</source>
+            <translation>Intelephense (PHP): включено</translation>
+        </message>
+        <message>
+            <source>Start Intelephense (PHP) for matching files.</source>
+            <translation>Запускает Intelephense (PHP) для подходящих файлов.</translation>
+        </message>
+        <message>
+            <source>Intelephense (PHP): Executable</source>
+            <translation>Intelephense (PHP): исполняемый файл</translation>
+        </message>
+        <message>
+            <source>Path to Intelephense (PHP). Empty finds or downloads it.</source>
+            <translation>Путь к Intelephense (PHP). Пусто — найти или скачать.</translation>
+        </message>
+        <message>
+            <source>Intelephense (PHP): Extra Arguments</source>
+            <translation>Intelephense (PHP): дополнительные аргументы</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Intelephense (PHP).</source>
+            <translation>Дополнительные аргументы командной строки для Intelephense (PHP).</translation>
+        </message>
+        <message>
+            <source>Dockerfile LS: Enabled</source>
+            <translation>Dockerfile LS: включено</translation>
+        </message>
+        <message>
+            <source>Start Dockerfile LS for matching files.</source>
+            <translation>Запускает Dockerfile LS для подходящих файлов.</translation>
+        </message>
+        <message>
+            <source>Dockerfile LS: Executable</source>
+            <translation>Dockerfile LS: исполняемый файл</translation>
+        </message>
+        <message>
+            <source>Path to Dockerfile LS. Empty finds or downloads it.</source>
+            <translation>Путь к Dockerfile LS. Пусто — найти или скачать.</translation>
+        </message>
+        <message>
+            <source>Dockerfile LS: Extra Arguments</source>
+            <translation>Dockerfile LS: дополнительные аргументы</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Dockerfile LS.</source>
+            <translation>Дополнительные аргументы командной строки для Dockerfile LS.</translation>
+        </message>
+        <message>
+            <source>gopls (Go): Enabled</source>
+            <translation>gopls (Go): включено</translation>
+        </message>
+        <message>
+            <source>Start gopls (Go) for matching files.</source>
+            <translation>Запускает gopls (Go) для подходящих файлов.</translation>
+        </message>
+        <message>
+            <source>gopls (Go): Executable</source>
+            <translation>gopls (Go): исполняемый файл</translation>
+        </message>
+        <message>
+            <source>Path to gopls (Go). Empty finds or downloads it.</source>
+            <translation>Путь к gopls (Go). Пусто — найти или скачать.</translation>
+        </message>
+        <message>
+            <source>gopls (Go): Extra Arguments</source>
+            <translation>gopls (Go): дополнительные аргументы</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for gopls (Go).</source>
+            <translation>Дополнительные аргументы командной строки для gopls (Go).</translation>
+        </message>
+        <message>
+            <source>rust-analyzer (Rust): Enabled</source>
+            <translation>rust-analyzer (Rust): включено</translation>
+        </message>
+        <message>
+            <source>Start rust-analyzer (Rust) for matching files.</source>
+            <translation>Запускает rust-analyzer (Rust) для подходящих файлов.</translation>
+        </message>
+        <message>
+            <source>rust-analyzer (Rust): Executable</source>
+            <translation>rust-analyzer (Rust): исполняемый файл</translation>
+        </message>
+        <message>
+            <source>Path to rust-analyzer (Rust). Empty finds or downloads it.</source>
+            <translation>Путь к rust-analyzer (Rust). Пусто — найти или скачать.</translation>
+        </message>
+        <message>
+            <source>rust-analyzer (Rust): Extra Arguments</source>
+            <translation>rust-analyzer (Rust): дополнительные аргументы</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for rust-analyzer (Rust).</source>
+            <translation>Дополнительные аргументы командной строки для rust-analyzer (Rust).</translation>
+        </message>
+        <message>
+            <source>Lua LS: Enabled</source>
+            <translation>Lua LS: включено</translation>
+        </message>
+        <message>
+            <source>Start Lua LS for matching files.</source>
+            <translation>Запускает Lua LS для подходящих файлов.</translation>
+        </message>
+        <message>
+            <source>Lua LS: Executable</source>
+            <translation>Lua LS: исполняемый файл</translation>
+        </message>
+        <message>
+            <source>Path to Lua LS. Empty finds or downloads it.</source>
+            <translation>Путь к Lua LS. Пусто — найти или скачать.</translation>
+        </message>
+        <message>
+            <source>Lua LS: Extra Arguments</source>
+            <translation>Lua LS: дополнительные аргументы</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Lua LS.</source>
+            <translation>Дополнительные аргументы командной строки для Lua LS.</translation>
+        </message>
+        <message>
+            <source>SourceKit-LSP (Swift): Enabled</source>
+            <translation>SourceKit-LSP (Swift): включено</translation>
+        </message>
+        <message>
+            <source>Start SourceKit-LSP (Swift) for matching files.</source>
+            <translation>Запускает SourceKit-LSP (Swift) для подходящих файлов.</translation>
+        </message>
+        <message>
+            <source>SourceKit-LSP (Swift): Executable</source>
+            <translation>SourceKit-LSP (Swift): исполняемый файл</translation>
+        </message>
+        <message>
+            <source>Path to SourceKit-LSP (Swift). Empty finds or downloads it.</source>
+            <translation>Путь к SourceKit-LSP (Swift). Пусто — найти или скачать.</translation>
+        </message>
+        <message>
+            <source>SourceKit-LSP (Swift): Extra Arguments</source>
+            <translation>SourceKit-LSP (Swift): дополнительные аргументы</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for SourceKit-LSP (Swift).</source>
+            <translation>Дополнительные аргументы командной строки для SourceKit-LSP (Swift).</translation>
+        </message>
+        <message>
+            <source>Dart LS: Enabled</source>
+            <translation>Dart LS: включено</translation>
+        </message>
+        <message>
+            <source>Start Dart LS for matching files.</source>
+            <translation>Запускает Dart LS для подходящих файлов.</translation>
+        </message>
+        <message>
+            <source>Dart LS: Executable</source>
+            <translation>Dart LS: исполняемый файл</translation>
+        </message>
+        <message>
+            <source>Path to Dart LS. Empty finds or downloads it.</source>
+            <translation>Путь к Dart LS. Пусто — найти или скачать.</translation>
+        </message>
+        <message>
+            <source>Dart LS: Extra Arguments</source>
+            <translation>Dart LS: дополнительные аргументы</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Dart LS.</source>
+            <translation>Дополнительные аргументы командной строки для Dart LS.</translation>
+        </message>
+        <message>
+            <source>ZLS (Zig): Enabled</source>
+            <translation>ZLS (Zig): включено</translation>
+        </message>
+        <message>
+            <source>Start ZLS (Zig) for matching files.</source>
+            <translation>Запускает ZLS (Zig) для подходящих файлов.</translation>
+        </message>
+        <message>
+            <source>ZLS (Zig): Executable</source>
+            <translation>ZLS (Zig): исполняемый файл</translation>
+        </message>
+        <message>
+            <source>Path to ZLS (Zig). Empty finds or downloads it.</source>
+            <translation>Путь к ZLS (Zig). Пусто — найти или скачать.</translation>
+        </message>
+        <message>
+            <source>ZLS (Zig): Extra Arguments</source>
+            <translation>ZLS (Zig): дополнительные аргументы</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for ZLS (Zig).</source>
+            <translation>Дополнительные аргументы командной строки для ZLS (Zig).</translation>
         </message>
     </context>
     <context>
@@ -7243,6 +9958,668 @@ Requires %1</source>
         </message>
     </context>
     <context>
+        <name>SimpleTerminal</name>
+        <message>
+            <source>Stop (Ctrl+C)</source>
+            <translation>Остановить (Ctrl+C)</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>Очистить</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Остановить</translation>
+        </message>
+        <message>
+            <source>Stop '%1'?</source>
+            <translation>Остановить «%1»?</translation>
+        </message>
+        <message>
+            <source>^C</source>
+            <translation>^C</translation>
+        </message>
+        <message>
+            <source>cd: no such directory: %1</source>
+            <translation>cd: нет такого каталога: %1</translation>
+        </message>
+        <message>
+            <source>● exited with code %1 in %2 s</source>
+            <translation>● завершено с кодом %1 за %2 с</translation>
+        </message>
+        <message>
+            <source>Failed to start: %1</source>
+            <translation>Ошибка запуска: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>Snippets</name>
+        <message>
+            <source>Allocate Memory</source>
+            <translation>Выделить память</translation>
+        </message>
+        <message>
+            <source>Arrow Function</source>
+            <translation>Стрелочная функция</translation>
+        </message>
+        <message>
+            <source>Async Function</source>
+            <translation>Асинхронная функция</translation>
+        </message>
+        <message>
+            <source>Async Method</source>
+            <translation>Асинхронный метод</translation>
+        </message>
+        <message>
+            <source>Base Image</source>
+            <translation>Базовый образ</translation>
+        </message>
+        <message>
+            <source>Begin-Rescue</source>
+            <translation>begin-rescue</translation>
+        </message>
+        <message>
+            <source>CMake Minimum Version</source>
+            <translation>Минимальная версия CMake</translation>
+        </message>
+        <message>
+            <source>Case Class</source>
+            <translation>Case-класс</translation>
+        </message>
+        <message>
+            <source>Case Label</source>
+            <translation>Метка case</translation>
+        </message>
+        <message>
+            <source>Center Content</source>
+            <translation>Выровнять по центру</translation>
+        </message>
+        <message>
+            <source>Class</source>
+            <translation>Класс</translation>
+        </message>
+        <message>
+            <source>Code Block</source>
+            <translation>Блок кода</translation>
+        </message>
+        <message>
+            <source>Collapsible Section</source>
+            <translation>Сворачиваемый раздел</translation>
+        </message>
+        <message>
+            <source>Command-Line Arguments</source>
+            <translation>Аргументы командной строки</translation>
+        </message>
+        <message>
+            <source>Comment</source>
+            <translation>Комментарий</translation>
+        </message>
+        <message>
+            <source>Conditional Expression</source>
+            <translation>Условное выражение</translation>
+        </message>
+        <message>
+            <source>Console.WriteLine</source>
+            <translation>Console.WriteLine</translation>
+        </message>
+        <message>
+            <source>Constant</source>
+            <translation>Константа</translation>
+        </message>
+        <message>
+            <source>Constructor</source>
+            <translation>Конструктор</translation>
+        </message>
+        <message>
+            <source>Copy Files</source>
+            <translation>Копировать файлы</translation>
+        </message>
+        <message>
+            <source>Create Index</source>
+            <translation>Создать индекс</translation>
+        </message>
+        <message>
+            <source>Create Table</source>
+            <translation>Создать таблицу</translation>
+        </message>
+        <message>
+            <source>Custom Property</source>
+            <translation>Пользовательское свойство</translation>
+        </message>
+        <message>
+            <source>Data Class</source>
+            <translation>Класс данных</translation>
+        </message>
+        <message>
+            <source>Data Type</source>
+            <translation>Тип данных</translation>
+        </message>
+        <message>
+            <source>Define Macro</source>
+            <translation>Определить макрос</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Удалить</translation>
+        </message>
+        <message>
+            <source>Dependency</source>
+            <translation>Зависимость</translation>
+        </message>
+        <message>
+            <source>Dictionary Comprehension</source>
+            <translation>Генератор словаря</translation>
+        </message>
+        <message>
+            <source>Do-While Loop</source>
+            <translation>Цикл do-while</translation>
+        </message>
+        <message>
+            <source>Docker Compose Service</source>
+            <translation>Сервис Docker Compose</translation>
+        </message>
+        <message>
+            <source>Dump Variable</source>
+            <translation>Вывести переменную</translation>
+        </message>
+        <message>
+            <source>Else If</source>
+            <translation>else if</translation>
+        </message>
+        <message>
+            <source>Enhanced For</source>
+            <translation>Расширенный for</translation>
+        </message>
+        <message>
+            <source>Enum</source>
+            <translation>Перечисление</translation>
+        </message>
+        <message>
+            <source>Environment Variable</source>
+            <translation>Переменная среды</translation>
+        </message>
+        <message>
+            <source>Export Default</source>
+            <translation>Экспорт по умолчанию</translation>
+        </message>
+        <message>
+            <source>Fetch Request</source>
+            <translation>Запрос fetch</translation>
+        </message>
+        <message>
+            <source>Find Package</source>
+            <translation>Найти пакет</translation>
+        </message>
+        <message>
+            <source>Flex Container</source>
+            <translation>Flex-контейнер</translation>
+        </message>
+        <message>
+            <source>Font Face</source>
+            <translation>Определение шрифта</translation>
+        </message>
+        <message>
+            <source>For Loop</source>
+            <translation>Цикл for</translation>
+        </message>
+        <message>
+            <source>For Loop with Index</source>
+            <translation>Цикл for с индексом</translation>
+        </message>
+        <message>
+            <source>For Range Loop</source>
+            <translation>Цикл for по диапазону</translation>
+        </message>
+        <message>
+            <source>For-Each Loop</source>
+            <translation>Цикл for-each</translation>
+        </message>
+        <message>
+            <source>For-In Loop</source>
+            <translation>Цикл for-in</translation>
+        </message>
+        <message>
+            <source>For-Of Loop</source>
+            <translation>Цикл for-of</translation>
+        </message>
+        <message>
+            <source>Foreach</source>
+            <translation>foreach</translation>
+        </message>
+        <message>
+            <source>Form</source>
+            <translation>Форма</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>Функция</translation>
+        </message>
+        <message>
+            <source>GitHub Actions Workflow</source>
+            <translation>Рабочий процесс GitHub Actions</translation>
+        </message>
+        <message>
+            <source>Goroutine</source>
+            <translation>Горутина</translation>
+        </message>
+        <message>
+            <source>Gradle Task</source>
+            <translation>Задача Gradle</translation>
+        </message>
+        <message>
+            <source>Grid Container</source>
+            <translation>Grid-контейнер</translation>
+        </message>
+        <message>
+            <source>Guard</source>
+            <translation>guard</translation>
+        </message>
+        <message>
+            <source>HTML Document</source>
+            <translation>HTML-документ</translation>
+        </message>
+        <message>
+            <source>If</source>
+            <translation>if</translation>
+        </message>
+        <message>
+            <source>If / Else</source>
+            <translation>if / else</translation>
+        </message>
+        <message>
+            <source>If Let</source>
+            <translation>if let</translation>
+        </message>
+        <message>
+            <source>If Statement</source>
+            <translation>Оператор if</translation>
+        </message>
+        <message>
+            <source>If-Else Statement</source>
+            <translation>Оператор if-else</translation>
+        </message>
+        <message>
+            <source>Image</source>
+            <translation>Изображение</translation>
+        </message>
+        <message>
+            <source>Implementation</source>
+            <translation>Реализация</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>Импорт</translation>
+        </message>
+        <message>
+            <source>Import Default</source>
+            <translation>Импорт по умолчанию</translation>
+        </message>
+        <message>
+            <source>Import From</source>
+            <translation>Импорт из</translation>
+        </message>
+        <message>
+            <source>Include</source>
+            <translation>include</translation>
+        </message>
+        <message>
+            <source>Include Directories</source>
+            <translation>Каталоги включаемых файлов</translation>
+        </message>
+        <message>
+            <source>Include Guard</source>
+            <translation>Защита от повторного включения</translation>
+        </message>
+        <message>
+            <source>Include Mixin</source>
+            <translation>Подключить миксин</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Вставка</translation>
+        </message>
+        <message>
+            <source>Interface</source>
+            <translation>Интерфейс</translation>
+        </message>
+        <message>
+            <source>Join</source>
+            <translation>Соединение</translation>
+        </message>
+        <message>
+            <source>Keyframes</source>
+            <translation>Ключевые кадры</translation>
+        </message>
+        <message>
+            <source>Lambda</source>
+            <translation>Лямбда</translation>
+        </message>
+        <message>
+            <source>Link</source>
+            <translation>Ссылка</translation>
+        </message>
+        <message>
+            <source>Link Libraries</source>
+            <translation>Подключить библиотеки</translation>
+        </message>
+        <message>
+            <source>List Comprehension</source>
+            <translation>Генератор списка</translation>
+        </message>
+        <message>
+            <source>Main</source>
+            <translation>main</translation>
+        </message>
+        <message>
+            <source>Main Function</source>
+            <translation>Функция main</translation>
+        </message>
+        <message>
+            <source>Main Guard</source>
+            <translation>Защита main</translation>
+        </message>
+        <message>
+            <source>Match Expression</source>
+            <translation>Выражение match</translation>
+        </message>
+        <message>
+            <source>Media Query</source>
+            <translation>Медиазапрос</translation>
+        </message>
+        <message>
+            <source>Method</source>
+            <translation>Метод</translation>
+        </message>
+        <message>
+            <source>Mixin</source>
+            <translation>Миксин</translation>
+        </message>
+        <message>
+            <source>Module</source>
+            <translation>Модуль</translation>
+        </message>
+        <message>
+            <source>Namespace</source>
+            <translation>Пространство имён</translation>
+        </message>
+        <message>
+            <source>Node.js Image</source>
+            <translation>Образ Node.js</translation>
+        </message>
+        <message>
+            <source>Note</source>
+            <translation>Примечание</translation>
+        </message>
+        <message>
+            <source>Object</source>
+            <translation>object</translation>
+        </message>
+        <message>
+            <source>Open File</source>
+            <translation>Открыть файл</translation>
+        </message>
+        <message>
+            <source>PHP Tag</source>
+            <translation>Тег PHP</translation>
+        </message>
+        <message>
+            <source>Phony Target</source>
+            <translation>Фиктивная цель</translation>
+        </message>
+        <message>
+            <source>Pragma Once</source>
+            <translation>pragma once</translation>
+        </message>
+        <message>
+            <source>Print Error to Console</source>
+            <translation>Вывести ошибку в консоль</translation>
+        </message>
+        <message>
+            <source>Print Formatted</source>
+            <translation>Форматированный вывод</translation>
+        </message>
+        <message>
+            <source>Print to Console</source>
+            <translation>Вывести в консоль</translation>
+        </message>
+        <message>
+            <source>Project Skeleton</source>
+            <translation>Каркас проекта</translation>
+        </message>
+        <message>
+            <source>Promise</source>
+            <translation>Promise</translation>
+        </message>
+        <message>
+            <source>Property</source>
+            <translation>Свойство</translation>
+        </message>
+        <message>
+            <source>Public Function</source>
+            <translation>Публичная функция</translation>
+        </message>
+        <message>
+            <source>Range-based For</source>
+            <translation>for по диапазону</translation>
+        </message>
+        <message>
+            <source>React Function Component</source>
+            <translation>Функциональный компонент React</translation>
+        </message>
+        <message>
+            <source>Read Lines</source>
+            <translation>Читать строки</translation>
+        </message>
+        <message>
+            <source>Record</source>
+            <translation>Запись</translation>
+        </message>
+        <message>
+            <source>Return Error</source>
+            <translation>Вернуть ошибку</translation>
+        </message>
+        <message>
+            <source>Reverse For Loop</source>
+            <translation>Обратный цикл for</translation>
+        </message>
+        <message>
+            <source>Run Command</source>
+            <translation>Выполнить команду</translation>
+        </message>
+        <message>
+            <source>Script Tag</source>
+            <translation>Тег script</translation>
+        </message>
+        <message>
+            <source>Select</source>
+            <translation>SELECT</translation>
+        </message>
+        <message>
+            <source>Set Interval</source>
+            <translation>setInterval</translation>
+        </message>
+        <message>
+            <source>Set Timeout</source>
+            <translation>setTimeout</translation>
+        </message>
+        <message>
+            <source>Shared Pointer</source>
+            <translation>Общий указатель</translation>
+        </message>
+        <message>
+            <source>Shebang</source>
+            <translation>Шебанг</translation>
+        </message>
+        <message>
+            <source>Stateless Widget</source>
+            <translation>Виджет без состояния</translation>
+        </message>
+        <message>
+            <source>Struct</source>
+            <translation>Структура</translation>
+        </message>
+        <message>
+            <source>Stylesheet Link</source>
+            <translation>Ссылка на таблицу стилей</translation>
+        </message>
+        <message>
+            <source>Switch</source>
+            <translation>switch</translation>
+        </message>
+        <message>
+            <source>Switch Statement</source>
+            <translation>Оператор switch</translation>
+        </message>
+        <message>
+            <source>System.out.println</source>
+            <translation>System.out.println</translation>
+        </message>
+        <message>
+            <source>TODO Comment</source>
+            <translation>Комментарий TODO</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>Таблица</translation>
+        </message>
+        <message>
+            <source>Target</source>
+            <translation>Цель</translation>
+        </message>
+        <message>
+            <source>Task List</source>
+            <translation>Список задач</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>Шаблон</translation>
+        </message>
+        <message>
+            <source>Test Case</source>
+            <translation>Тестовый случай</translation>
+        </message>
+        <message>
+            <source>Test Function</source>
+            <translation>Тестовая функция</translation>
+        </message>
+        <message>
+            <source>Test Module</source>
+            <translation>Тестовый модуль</translation>
+        </message>
+        <message>
+            <source>Test Suite</source>
+            <translation>Набор тестов</translation>
+        </message>
+        <message>
+            <source>Trait</source>
+            <translation>Трейт</translation>
+        </message>
+        <message>
+            <source>Try / Catch</source>
+            <translation>try / catch</translation>
+        </message>
+        <message>
+            <source>Try / Except</source>
+            <translation>try / except</translation>
+        </message>
+        <message>
+            <source>Try-Catch</source>
+            <translation>try-catch</translation>
+        </message>
+        <message>
+            <source>Try-Catch-Finally</source>
+            <translation>try-catch-finally</translation>
+        </message>
+        <message>
+            <source>Try-Except-Finally</source>
+            <translation>try-except-finally</translation>
+        </message>
+        <message>
+            <source>Type Alias</source>
+            <translation>Псевдоним типа</translation>
+        </message>
+        <message>
+            <source>Typed Function</source>
+            <translation>Типизированная функция</translation>
+        </message>
+        <message>
+            <source>Unique Pointer</source>
+            <translation>Уникальный указатель</translation>
+        </message>
+        <message>
+            <source>Unless</source>
+            <translation>unless</translation>
+        </message>
+        <message>
+            <source>Update</source>
+            <translation>UPDATE</translation>
+        </message>
+        <message>
+            <source>Using Statement</source>
+            <translation>Оператор using</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>Переменная</translation>
+        </message>
+        <message>
+            <source>Vector</source>
+            <translation>Вектор</translation>
+        </message>
+        <message>
+            <source>Vue Component</source>
+            <translation>Компонент Vue</translation>
+        </message>
+        <message>
+            <source>When</source>
+            <translation>when</translation>
+        </message>
+        <message>
+            <source>While Loop</source>
+            <translation>Цикл while</translation>
+        </message>
+        <message>
+            <source>With</source>
+            <translation>with</translation>
+        </message>
+        <message>
+            <source>add_executable</source>
+            <translation>add_executable</translation>
+        </message>
+        <message>
+            <source>add_library</source>
+            <translation>add_library</translation>
+        </message>
+        <message>
+            <source>printf</source>
+            <translation>printf</translation>
+        </message>
+        <message>
+            <source>println</source>
+            <translation>println</translation>
+        </message>
+        <message>
+            <source>std::cout</source>
+            <translation>std::cout</translation>
+        </message>
+        <message>
+            <source>useEffect Hook</source>
+            <translation>Хук useEffect</translation>
+        </message>
+        <message>
+            <source>useMemo Hook</source>
+            <translation>Хук useMemo</translation>
+        </message>
+        <message>
+            <source>useRef Hook</source>
+            <translation>Хук useRef</translation>
+        </message>
+        <message>
+            <source>useState Hook</source>
+            <translation>Хук useState</translation>
+        </message>
+    </context>
+    <context>
         <name>TerminalPanel</name>
         <message>
             <source>New Terminal (Ctrl+Shift+`)</source>
@@ -7280,28 +10657,8 @@ Requires %1</source>
     <context>
         <name>TerminalWidget</name>
         <message>
-            <source>Stop (Ctrl+C)</source>
-            <translation>Остановить (Ctrl+C)</translation>
-        </message>
-        <message>
-            <source>Clear</source>
-            <translation>Очистить</translation>
-        </message>
-        <message>
-            <source>^C</source>
-            <translation>^C</translation>
-        </message>
-        <message>
-            <source>cd: no such directory: %1</source>
-            <translation>cd: нет такого каталога: %1</translation>
-        </message>
-        <message>
             <source>● exited with code %1 in %2 s</source>
             <translation>● завершено с кодом %1 за %2 с</translation>
-        </message>
-        <message>
-            <source>Failed to start: %1</source>
-            <translation>Ошибка запуска: %1</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -7310,6 +10667,34 @@ Requires %1</source>
         <message>
             <source>Stop '%1'?</source>
             <translation>Остановить «%1»?</translation>
+        </message>
+        <message>
+            <source>Reused by the next task or run. Press any key to open a shell here.</source>
+            <translation>Будет использован следующей задачей или запуском. Нажмите любую клавишу, чтобы открыть здесь оболочку.</translation>
+        </message>
+        <message>
+            <source>The shell exited with code %1. Press any key to start a new one.</source>
+            <translation>Оболочка завершилась с кодом %1. Нажмите любую клавишу, чтобы запустить новую.</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Копировать</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>Вставить</translation>
+        </message>
+        <message>
+            <source>Select All</source>
+            <translation>Выделить всё</translation>
+        </message>
+        <message>
+            <source>Clear Terminal</source>
+            <translation>Очистить терминал</translation>
+        </message>
+        <message>
+            <source>Start Shell</source>
+            <translation>Запустить оболочку</translation>
         </message>
     </context>
     <context>
@@ -7389,6 +10774,157 @@ Requires %1</source>
         <message>
             <source>UTF-8 with BOM</source>
             <translation>UTF-8 с BOM</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextTools</name>
+        <message>
+            <source>Select some text first.</source>
+            <translation>Сначала выделите текст.</translation>
+        </message>
+        <message>
+            <source>Select a Markdown table first.</source>
+            <translation>Сначала выделите таблицу Markdown.</translation>
+        </message>
+        <message>
+            <source>Invalid XML: %1 (line %2)</source>
+            <translation>Недопустимый XML: %1 (строка %2)</translation>
+        </message>
+        <message>
+            <source>The text is not valid Base64.</source>
+            <translation>Текст не является допустимым Base64.</translation>
+        </message>
+        <message>
+            <source>The text is not a valid JSON string.</source>
+            <translation>Текст не является допустимой строкой JSON.</translation>
+        </message>
+        <message>
+            <source>The text is not valid hexadecimal.</source>
+            <translation>Текст не является допустимым шестнадцатеричным значением.</translation>
+        </message>
+        <message>
+            <source>The text is not a JSON Web Token.</source>
+            <translation>Текст не является JSON Web Token.</translation>
+        </message>
+        <message>
+            <source>First number (and optional step, like 10 5):</source>
+            <translation>Первое число (и необязательный шаг, например 10 5):</translation>
+        </message>
+        <message>
+            <source>Select a Unix timestamp first.</source>
+            <translation>Сначала выделите метку времени Unix.</translation>
+        </message>
+        <message>
+            <source>Select a date like 2026-10-02T12:30:00 first.</source>
+            <translation>Сначала выделите дату вроде 2026-10-02T12:30:00.</translation>
+        </message>
+        <message>
+            <source>Text to add at the start of each line:</source>
+            <translation>Текст в начало каждой строки:</translation>
+        </message>
+        <message>
+            <source>Text to add at the end of each line:</source>
+            <translation>Текст в конец каждой строки:</translation>
+        </message>
+        <message>
+            <source>Separator:</source>
+            <translation>Разделитель:</translation>
+        </message>
+        <message>
+            <source>Split at:</source>
+            <translation>Разделить по:</translation>
+        </message>
+        <message>
+            <source>Delete the lines that contain:</source>
+            <translation>Удалить строки, содержащие:</translation>
+        </message>
+        <message>
+            <source>Keep only the lines that contain:</source>
+            <translation>Оставить только строки, содержащие:</translation>
+        </message>
+        <message numerus="yes">
+            <source>Deleted %n line(s).</source>
+            <translation>
+                <numerusform>Удалена %n строка.</numerusform>
+                <numerusform>Удалены %n строки.</numerusform>
+                <numerusform>Удалено %n строк.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Align the lines at:</source>
+            <translation>Выровнять строки по:</translation>
+        </message>
+        <message numerus="yes">
+            <source>Removed %n invisible character(s).</source>
+            <translation>
+                <numerusform>Удалён %n невидимый символ.</numerusform>
+                <numerusform>Удалены %n невидимых символа.</numerusform>
+                <numerusform>Удалено %n невидимых символов.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>%1 lines, %2 words, %3 characters, %4 bytes (UTF-8)</source>
+            <translation>Строк %1, слов %2, символов %3, байт %4 (UTF-8)</translation>
+        </message>
+        <message>
+            <source>Invalid JSON: %1</source>
+            <translation>Недопустимый JSON: %1</translation>
+        </message>
+        <message>
+            <source>The CSV needs a header row and at least one data row.</source>
+            <translation>В CSV нужна строка заголовков и хотя бы одна строка данных.</translation>
+        </message>
+        <message>
+            <source>Select a JSON array of objects first.</source>
+            <translation>Сначала выделите массив JSON из объектов.</translation>
+        </message>
+        <message>
+            <source>Could not calculate "%1".</source>
+            <translation>Не удалось вычислить «%1».</translation>
+        </message>
+        <message>
+            <source>No numbers in the selection.</source>
+            <translation>В выделении нет чисел.</translation>
+        </message>
+        <message>
+            <source>%1 numbers: sum %2, average %3, min %4, max %5</source>
+            <translation>Чисел %1: сумма %2, среднее %3, минимум %4, максимум %5</translation>
+        </message>
+        <message>
+            <source>Select a color like #1e90ff first.</source>
+            <translation>Сначала выделите цвет вроде #1e90ff.</translation>
+        </message>
+        <message>
+            <source>Select a color like rgb(30, 144, 255) first.</source>
+            <translation>Сначала выделите цвет вроде rgb(30, 144, 255).</translation>
+        </message>
+        <message>
+            <source>Link address:</source>
+            <translation>Адрес ссылки:</translation>
+        </message>
+        <message>
+            <source>Image path or address:</source>
+            <translation>Путь или адрес изображения:</translation>
+        </message>
+        <message>
+            <source>Columns and rows (for example 3x2):</source>
+            <translation>Столбцы и строки (например 3x2):</translation>
+        </message>
+        <message>
+            <source>Column %1</source>
+            <translation>Столбец %1</translation>
+        </message>
+        <message>
+            <source>The document has no ## headings yet.</source>
+            <translation>В документе пока нет заголовков ##.</translation>
+        </message>
+        <message>
+            <source>Language of the code (optional):</source>
+            <translation>Язык кода (необязательно):</translation>
+        </message>
+        <message>
+            <source>Banner text:</source>
+            <translation>Текст баннера:</translation>
         </message>
     </context>
     <context>

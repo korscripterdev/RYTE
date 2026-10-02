@@ -1,0 +1,95 @@
+{
+	"Function": {
+		"prefix": "func",
+		"body": [
+			"func ${1:name}(${2}) ${3:-> Void }{",
+			"\t$0",
+			"}"
+		],
+		"description": "Function"
+	},
+	"Class": {
+		"prefix": "class",
+		"body": [
+			"class ${1:Name} {",
+			"\tinit(${2}) {",
+			"\t\t$0",
+			"\t}",
+			"}"
+		],
+		"description": "Class"
+	},
+	"Struct": {
+		"prefix": "struct",
+		"body": [
+			"struct ${1:Name} {",
+			"\t$0",
+			"}"
+		],
+		"description": "Struct"
+	},
+	"Enum": {
+		"prefix": "enum",
+		"body": [
+			"enum ${1:Name} {",
+			"\tcase ${0:value}",
+			"}"
+		],
+		"description": "Enum"
+	},
+	"For-In Loop": {
+		"prefix": "for",
+		"body": [
+			"for ${1:item} in ${2:items} {",
+			"\t$0",
+			"}"
+		],
+		"description": "For-In Loop"
+	},
+	"If Statement": {
+		"prefix": "if",
+		"body": [
+			"if ${1:condition} {",
+			"\t$0",
+			"}"
+		],
+		"description": "If Statement"
+	},
+	"If Let": {
+		"prefix": "iflet",
+		"body": [
+			"if let ${1:value} = ${2:optional} {",
+			"\t$0",
+			"}"
+		],
+		"description": "If Let"
+	},
+	"Guard": {
+		"prefix": "guard",
+		"body": [
+			"guard ${1:condition} else {",
+			"\t${0:return}",
+			"}"
+		],
+		"description": "Guard"
+	},
+	"Switch Statement": {
+		"prefix": "switch",
+		"body": [
+			"switch ${1:value} {",
+			"case ${2:pattern}:",
+			"\t$0",
+			"default:",
+			"\tbreak",
+			"}"
+		],
+		"description": "Switch Statement"
+	},
+	"Print to Console": {
+		"prefix": "print",
+		"body": [
+			"print($0)"
+		],
+		"description": "Print to Console"
+	}
+}

@@ -51,6 +51,12 @@ S("editor.renderWhitespace", "enum", "none", "Render Whitespace", "Show spaces a
 S("editor.renderControlCharacters", "bool", False, "Render Control Characters", "Show line and paragraph separators.")
 S("editor.rulers", "list", [], "Rulers", "Columns at which to draw vertical rulers, e.g. 80, 120.")
 S("editor.guides.indentation", "bool", True, "Indent Guides", "Draw vertical guides at each indentation level.", perLanguage=True)
+S("editor.guides.rainbow", "bool", False, "Rainbow Indent Guides", "Give each indentation level's guide its own color.")
+S("editor.colorDecorators", "bool", True, "Color Decorators", "Underline #hex and rgb() colors in their own color; Tools › Editing › Pick Color changes them.", perLanguage=True)
+S("editor.renderTrailingWhitespace", "bool", False, "Highlight Trailing Whitespace", "Shade spaces and tabs at the end of lines (not on the line being edited).", perLanguage=True)
+S("editor.trailingWhitespace.ignoreBlankLines", "bool", True, "Ignore Blank Lines", "Lines with only whitespace are not shaded as trailing whitespace.")
+S("editor.highlightTodo", "bool", True, "Highlight TODO Comments", "Highlight TODO, FIXME, HACK, XXX, BUG and NOTE in comments.", perLanguage=True)
+S("editor.typewriterScrolling", "bool", False, "Typewriter Scrolling", "Keep the line with the cursor in the middle of the editor.")
 S("editor.guides.highlightActiveIndentation", "bool", True, "Highlight Active Indent Guide", "Make the guide of the current block brighter.")
 S("editor.glyphMargin", "bool", True, "Breakpoint Margin", "Show the margin used for breakpoints, git changes and problems.")
 S("editor.folding", "bool", True, "Code Folding", "Allow collapsing code regions.", perLanguage=True)
@@ -72,6 +78,13 @@ S("editor.breadcrumbs.icons", "bool", True, "Breadcrumb Icons", "Show icons in t
 S("editor.diagnostics.underline", "bool", True, "Squiggly Underlines", "Underline problems reported by language servers.")
 S("editor.diagnostics.gutter", "bool", True, "Problem Dots in Gutter", "Mark lines with problems in the gutter.")
 S("editor.gitDecorations", "bool", True, "Git Change Bars", "Show added, modified and deleted lines in the gutter.")
+S("editor.semanticHighlighting.enabled", "bool", True, "Semantic Highlighting", "Color code with the language server's knowledge of each name (types, functions, parameters, macros, deprecated symbols).")
+S("editor.semanticHighlighting.italicParameters", "bool", False, "Italic Parameters", "Show function parameters in italics (semantic highlighting).")
+S("editor.inlayHints.enabled", "enum", "on", "Inlay Hints", "Show parameter names and inferred types from the language server inside the code.",
+  options=[("on", "On"), ("off", "Off")])
+S("editor.inlayHints.parameterNames", "bool", True, "Inlay Hints: Parameter Names", "Show parameter names before call arguments.")
+S("editor.inlayHints.types", "bool", True, "Inlay Hints: Types", "Show inferred types of variables and return values.")
+S("editor.codeLens", "bool", True, "Code Lens", "Show actionable information from the language server (references, implementations, run / debug) at the end of declarations.")
 
 # ---------------------------------------------------------------------------
 category("Editor: Cursor & Selection")
@@ -111,6 +124,9 @@ S("editor.formatOnSave", "bool", False, "Format On Save", "Format the document w
 S("editor.formatOnSaveTimeout", "int", 1500, "Format On Save Timeout", "Milliseconds to wait for the formatter before saving anyway.", min=200, max=10000)
 S("emmet.triggerExpansionOnTab", "bool", True, "Emmet: Expand on Tab", "Expand Emmet abbreviations (ul>li*3, .box, m10…) with Tab in HTML, CSS and similar files.", perLanguage=True)
 S("editor.snippets", "bool", True, "Snippets", "Expand snippet prefixes with Tab and offer snippets in suggestions.", perLanguage=True)
+S("editor.tabCompletion", "enum", "on", "Tab Completion", "What Tab does after a word when no suggestion list is open.",
+  options=[("on", "Insert the best matching suggestion"), ("onlySnippets", "Expand snippet prefixes only"), ("off", "Insert a tab")])
+S("editor.snippets.highlightPlaceholders", "bool", True, "Highlight Snippet Placeholders", "Shade the placeholders of an inserted snippet; Tab and Shift+Tab move between them, Escape leaves the snippet.")
 S("editor.commentAddSpace", "bool", True, "Space After Comment Marker", "Insert a space after the comment marker when commenting lines.")
 S("editor.find.seedSearchStringFromSelection", "bool", True, "Find Uses Selection", "Fill the find box with the selected text.")
 S("editor.find.caseSensitive", "bool", False, "Find: Match Case by Default", "Start the find bar with Match Case enabled.")
@@ -132,16 +148,57 @@ S("editor.suggest.filter", "enum", "prefix", "Suggestion Filtering", "How typed 
 S("editor.snippetSuggestions", "enum", "top", "Snippet Suggestions", "Where snippets appear in the suggestion list.",
   options=[("top", "Top"), ("bottom", "Bottom"), ("none", "Hidden")])
 S("editor.wordBasedSuggestions", "bool", True, "Word-Based Suggestions", "Suggest words from the document when no language server is running.")
+S("editor.wordBasedSuggestionsMode", "enum", "matchingDocuments", "Word Suggestions From", "Which open documents word-based suggestions come from.",
+  options=[("currentDocument", "The current document"), ("matchingDocuments", "Open documents of the same language"), ("allDocuments", "All open documents")])
+S("editor.suggestSelection", "enum", "first", "Suggestion Selection", "Which suggestion is selected when the list opens.",
+  options=[("first", "The best match"), ("recentlyUsed", "The most recently used"), ("recentlyUsedByPrefix", "The one last used for the same typed text")])
+S("editor.suggest.preview", "bool", True, "Preview Suggestion", "Show the rest of the selected suggestion as ghost text in the editor.")
+S("editor.suggest.showInlineDetails", "bool", False, "Details on Every Row", "Show the type or signature on every suggestion row, not only the selected one.")
+S("editor.suggest.insertMode", "enum", "insert", "Suggestion Insert Mode", "What accepting a suggestion in the middle of a word does.",
+  options=[("insert", "Insert, keeping the text after the caret"), ("replace", "Replace the rest of the word")])
+S("editor.acceptSuggestionOnCommitCharacter", "bool", True, "Accept on Commit Characters", "Characters the language server names (such as '.' or '(') accept the selected suggestion and are typed after it.")
+S("editor.suggest.paths", "bool", True, "Path Suggestions", "Inside a string that looks like a path (./, ../, folder/), suggest the files and folders there.")
+S("editor.suggest.localityBonus", "bool", True, "Nearby Words First", "Rank words that appear close to the caret higher.")
+S("editor.inlineSuggest.enabled", "bool", True, "Inline Suggestions", "Show what probably comes next as grey ghost text; Tab accepts, Ctrl+Right accepts one word, Escape hides it, Alt+] and Alt+[ show other suggestions, Alt+\\ asks for one.")
+S("editor.inlineSuggest.delay", "int", 250, "Inline Suggestion Delay", "Milliseconds after typing before an inline suggestion appears.", min=0, max=3000)
+S("editor.inlineSuggest.local", "bool", True, "Local Inline Suggestions", "Suggest from patterns in the open files (repeated lines with the names changed, and a model of the code you write). Works offline.")
+S("editor.inlineSuggest.languageServer", "bool", True, "Language Server Inline Suggestions", "Ask the language server for inline completions when it offers them.")
+S("editor.inlineSuggest.maxLines", "int", 8, "Inline Suggestion Lines", "The most lines an inline suggestion shows.", min=1, max=40)
 S("editor.parameterHints.enabled", "bool", True, "Parameter Hints", "Show function signatures while typing arguments.")
 S("editor.hover.enabled", "bool", True, "Hover", "Show information when the mouse rests on code.")
 S("editor.hover.delay", "int", 450, "Hover Delay", "Milliseconds before the hover appears.", min=0, max=3000)
 S("editor.gotoDefinitionWithCtrlClick", "bool", True, "Ctrl+Click Goes to Definition", "Ctrl/Cmd+click a symbol to jump to its definition.")
 
 # ---------------------------------------------------------------------------
+category("AI")
+S("ai.inlineSuggest.provider", "enum", "off", "AI Inline Suggestions", "Ask an AI model for inline suggestions as well. Claude sends the code around the caret to Anthropic; Ollama runs a model on this computer.",
+  options=[("off", "Off"), ("anthropic", "Claude (Anthropic API)"), ("ollama", "Ollama (local model)")])
+S("ai.anthropic.apiKey", "string", "", "Anthropic API Key", "Key for the Claude API (console.anthropic.com). When empty, the ANTHROPIC_API_KEY environment variable is used.", secret=True)
+S("ai.anthropic.model", "enum", "claude-opus-5-5", "Claude Model", "Model used for Claude inline suggestions. Haiku answers fastest; Opus writes the best code.",
+  options=[("claude-opus-5-5", "Claude Opus 5.5"), ("claude-sonnet-5-5", "Claude Sonnet 5.5"), ("claude-haiku-4-5", "Claude Haiku 4.5")])
+S("ai.ollama.url", "string", "http://localhost:11434", "Ollama Address", "Where the Ollama server runs.")
+S("ai.ollama.model", "string", "qwen2.5-coder:1.5b", "Ollama Model", "A code model that supports fill-in-the-middle, installed with 'ollama pull'.")
+S("ai.inlineSuggest.delay", "int", 700, "AI Suggestion Delay", "Milliseconds after typing before the AI model is asked.", min=100, max=5000)
+S("ai.inlineSuggest.contextLines", "int", 150, "AI Context Lines", "Lines before the caret sent to the model (40 lines after it are sent too).", min=10, max=2000)
+
+# ---------------------------------------------------------------------------
+category("Text Tools")
+S("textTools.dateFormat", "string", "yyyy-MM-dd", "Date Format", "Format of Insert Date (yyyy year, MM month, dd day, ddd weekday).")
+S("textTools.timeFormat", "string", "HH:mm:ss", "Time Format", "Format of Insert Time (HH hours, mm minutes, ss seconds, AP am/pm).")
+S("textTools.uuidUppercase", "bool", False, "Uppercase UUIDs", "Insert UUID writes uppercase letters.")
+S("textTools.randomMin", "int", 1, "Random Number From", "Smallest number Insert Random Number writes.", min=-1000000000, max=1000000000)
+S("textTools.randomMax", "int", 100, "Random Number To", "Largest number Insert Random Number writes.", min=-1000000000, max=1000000000)
+S("textTools.randomLength", "int", 16, "Random String Length", "Length of Insert Random String and Insert Strong Password.", min=1, max=512)
+S("textTools.remBase", "double", 16.0, "rem Size in Pixels", "Root font size used by Pixels to rem and rem to Pixels.", min=1, max=100, step=1)
+
+# ---------------------------------------------------------------------------
 category("Editor: Minimap & Scrolling")
 S("editor.stickyScroll.enabled", "bool", True, "Sticky Scroll", "Keep the lines that open the current scopes (class, function, block) at the top while scrolling.", perLanguage=True)
 S("editor.stickyScroll.maxLineCount", "int", 5, "Sticky Scroll Lines", "The most lines sticky scroll shows.", min=1, max=20)
 S("editor.bracketPairColorization.enabled", "bool", True, "Bracket Pair Colorization", "Color (), [] and {} by how deeply they are nested; unmatched closing brackets are shown as errors.", perLanguage=True)
+S("html.autoClosingTags", "bool", True, "Auto Closing Tags", "Typing '>' after an opening tag adds its closing tag, and '</' finishes the closing tag (HTML, XML, JSX, Vue, PHP).", perLanguage=True)
+S("editor.linkedEditing", "bool", True, "Linked Tag Editing", "Renaming an opening HTML/XML tag renames its closing tag as you type.", perLanguage=True)
+S("editor.clipboardHistorySize", "int", 30, "Clipboard History Size", "How many copied texts Paste from Clipboard History (Ctrl+Alt+V) remembers.", min=1, max=200)
 S("editor.minimap.enabled", "bool", True, "Minimap", "Show the zoomed-out document map.")
 S("editor.minimap.width", "int", 96, "Minimap Width", "Width of the minimap in pixels.", min=40, max=240)
 S("editor.minimap.scale", "int", 2, "Minimap Line Height", "Pixel height of one line in the minimap.", min=1, max=4)
@@ -198,6 +255,7 @@ S("explorer.timeline.visible", "bool", True, "Timeline", "Show the TIMELINE sect
 S("explorer.sortOrder", "enum", "default", "Sort Order", "How files and folders are ordered.",
   options=[("default", "Folders first, by name"), ("mixed", "By name"), ("type", "By type"), ("modified", "By date modified")])
 S("explorer.decorations.colors", "bool", True, "Git Colors", "Color file names by their git status.")
+S("explorer.decorations.badges", "bool", True, "Decoration Badges", "Show a letter after changed file names (M modified, U untracked, A added, D deleted, ! conflict) and the number of problems.")
 S("explorer.fileIcons", "bool", True, "File Icons", "Show icons next to file names.")
 S("explorer.confirmDragAndDrop", "bool", True, "Confirm Drag and Drop", "Ask before moving files by dragging.")
 S("explorer.dragAndDrop", "bool", True, "Drag and Drop", "Move files and folders by dragging them.")
@@ -213,6 +271,7 @@ S("search.maxResults", "int", 5000, "Maximum Results", "Stop searching after thi
 S("search.maxFileSizeKB", "int", 2048, "Largest File to Search", "Files larger than this (KB) are skipped.", min=16, max=102400)
 S("search.caseSensitive", "bool", False, "Match Case by Default", "Start search with Match Case enabled.")
 S("search.useRegex", "bool", False, "Regex by Default", "Start search with regular expressions enabled.")
+S("search.searchEditor.defaultContextLines", "int", 1, "Search Editor Context Lines", "Lines of context shown around each result in a new search editor.", min=0, max=20)
 S("search.smartCase", "bool", False, "Smart Case", "Match case only when the query contains capital letters.")
 S("search.followSymlinks", "bool", True, "Follow Symlinks", "Search inside symbolic links.")
 S("search.searchOnType", "bool", True, "Search While Typing", "Run the search as you type.")
@@ -234,6 +293,8 @@ S("workbench.editor.tabsMovable", "bool", True, "Reorder Tabs", "Drag tabs to re
 S("workbench.editor.closeOnFileDelete", "bool", False, "Close Deleted Files", "Close editors whose file was deleted on disk.")
 S("workbench.editor.maxGroups", "int", 4, "Maximum Editor Groups", "Maximum number of side-by-side editor groups.", min=1, max=8)
 S("workbench.editor.focusRecentOnClose", "bool", True, "Focus Recent Tab on Close", "Activate the most recently used tab after closing one.")
+S("workbench.editor.decorations.colors", "bool", True, "Tab Decoration Colors", "Color editor tab titles by problems and git status, like the explorer.")
+S("workbench.editor.decorations.badges", "bool", False, "Tab Decoration Badges", "Show the M / U letter and problem count on editor tabs.")
 S("workbench.statusBar.visible", "bool", True, "Status Bar", "Show the status bar.")
 S("workbench.activityBar.visible", "bool", True, "Activity Bar", "Show the activity bar.")
 S("workbench.sideBar.location", "enum", "left", "Primary Side Bar Position", "Side of the window for the primary side bar.",
@@ -248,6 +309,8 @@ S("workbench.statusBar.showLanguageServer", "bool", True, "Language Server in St
 S("workbench.statusBar.showEncoding", "bool", True, "Encoding in Status Bar", "Show the file encoding in the status bar.")
 S("workbench.statusBar.showIndentation", "bool", True, "Indentation in Status Bar", "Show the indentation setting in the status bar.")
 S("workbench.statusBar.showCursorPosition", "bool", True, "Cursor Position in Status Bar", "Show line and column in the status bar.")
+S("workbench.statusBar.showWordCount", "bool", True, "Word Count in Status Bar", "Show the number of words for Markdown and plain text files.")
+S("workbench.commandPalette.recentFirst", "bool", True, "Recent Commands First", "List the commands you ran recently at the top of the command palette.")
 S("workbench.welcome.showRecent", "int", 8, "Recent Folders on Welcome", "Number of recent folders on the welcome page.", min=0, max=30)
 S("workbench.recentLimit", "int", 12, "Recent Folder History", "Number of folders remembered in Open Recent.", min=1, max=50)
 S("workbench.wheelChangesValues", "bool", False, "Wheel Changes Values", "Let the mouse wheel change number boxes, sliders and lists. When off the wheel scrolls the page instead.")
@@ -262,6 +325,8 @@ S("outline.sortOrder", "enum", "position", "Outline Sort Order", "Order of symbo
   options=[("position", "Position"), ("name", "Name"), ("kind", "Kind")])
 S("problems.showInStatusBar", "bool", True, "Problems in Status Bar", "Show error and warning counts in the status bar.")
 S("problems.autoReveal", "bool", False, "Reveal Problems Panel", "Open the Problems panel when errors appear.")
+S("problems.detectInOutput", "bool", True, "Problems from Output", "Read errors and warnings from the output of Run, build and tasks without a problemMatcher (gcc, clang, MSVC, tsc, rustc, Python, javac, kotlinc, go, CMake).")
+S("problems.decorations.enabled", "bool", True, "Problems on File Names", "Color files with errors red and files with warnings yellow in the explorer, open editors and tabs. Folders take the color of what they contain.")
 
 # ---------------------------------------------------------------------------
 category("Window")
@@ -308,7 +373,9 @@ S("animation.debugToolbar", "bool", True, "Debug Toolbar Pop-In", "Animate the d
 
 # ---------------------------------------------------------------------------
 category("Terminal")
-S("terminal.integrated.shell", "string", "", "Shell", "Program used to run terminal commands. Empty uses cmd.exe (Windows) or your login shell.")
+S("terminal.integrated.mode", "enum", "pty", "Terminal Type", "How the terminal runs programs.",
+  options=[("pty", "Real terminal (pseudo console)"), ("simple", "Simple command runner")], restart=True)
+S("terminal.integrated.shell", "string", "", "Shell", "Shell program. Empty uses PowerShell for new terminals and cmd.exe for commands on Windows, and your login shell on macOS.")
 S("terminal.integrated.shellArgs", "list", [], "Shell Arguments", "Extra arguments passed to the shell.")
 S("terminal.integrated.cwd", "string", "", "Starting Folder", "Folder new terminals start in. Empty uses the open folder.")
 S("terminal.integrated.fontFamily", "font", "", "Font Family", "Terminal font. Empty uses the editor font.")
@@ -322,6 +389,20 @@ S("terminal.integrated.copyOnSelection", "bool", False, "Copy on Selection", "Co
 S("terminal.integrated.confirmOnStop", "bool", False, "Confirm Stop", "Ask before stopping a running command.")
 S("terminal.integrated.historySize", "int", 500, "Command History", "Number of commands remembered for the Up/Down keys.", min=10, max=10000)
 S("terminal.integrated.ansiColors", "bool", True, "ANSI Colors", "Show colors and bold text from program output.")
+S("terminal.integrated.shellIntegration.enabled", "bool", True, "Shell Integration", "Let zsh, bash and PowerShell tell RYTE the current folder, when commands start and finish, and their exit codes.")
+S("terminal.integrated.loginShell", "bool", False, "Login Shell", "Start new terminals as login shells on Linux (always on macOS).")
+S("terminal.integrated.cursorStyle", "enum", "block", "Cursor Style", "Shape of the terminal cursor (programs can change it).",
+  options=[("block", "Block"), ("line", "Line"), ("underline", "Underline")])
+S("terminal.integrated.lineHeight", "double", 1.0, "Line Height", "Height of terminal lines relative to the font.", min=0.8, max=3.0, step=0.05)
+S("terminal.integrated.drawBoldTextInBrightColors", "bool", True, "Bold in Bright Colors", "Show bold text in the bright variant of its color.")
+S("terminal.integrated.macOptionIsMeta", "bool", False, "Option Key as Meta", "On macOS, send Option+key as Esc+key (Meta) instead of typing special characters.")
+S("terminal.integrated.sendKeybindingsToShell", "bool", False, "Send Shortcuts to Shell", "Give every key to the terminal, including RYTE's shortcuts such as Ctrl+P.")
+S("terminal.integrated.rightClickBehavior", "enum", "menu", "Right Click", "What right-clicking the terminal does.",
+  options=[("menu", "Show a menu"), ("copyPaste", "Copy the selection, or paste")])
+S("terminal.integrated.openLinksWithoutModifier", "bool", False, "Open Links Without Modifier", "Open file paths and web addresses with a plain click instead of Ctrl/Cmd+click.")
+S("terminal.integrated.mouseWheelScrollSensitivity", "double", 1.0, "Wheel Sensitivity", "Multiplier for scrolling the terminal with the mouse wheel.", min=0.1, max=10, step=0.1)
+S("terminal.integrated.scrollOnInput", "bool", True, "Scroll on Input", "Jump to the bottom when typing.")
+S("terminal.integrated.enableBell", "bool", False, "Bell", "Play the system sound when a program rings the bell.")
 
 # ---------------------------------------------------------------------------
 category("Git")
@@ -347,7 +428,10 @@ S("git.untrackedChanges", "enum", "mixed", "Untracked Files", "How untracked fil
 category("Language Servers")
 S("languageServers.autoInstall", "bool", True, "Download Automatically", "Download language servers on first use.")
 for sid, name in (("clangd", "clangd (C/C++)"), ("python", "basedpyright (Python)"), ("csharp", "csharp-ls (C#)"),
-				  ("java", "JDT LS (Java)"), ("kotlin", "Kotlin LS")):
+				  ("java", "JDT LS (Java)"), ("kotlin", "Kotlin LS"), ("typescript", "TypeScript LS (JS/TS)"), ("html", "HTML LS"),
+				  ("css", "CSS LS"), ("json", "JSON LS"), ("bash", "Bash LS"), ("yaml", "YAML LS"), ("php", "Intelephense (PHP)"),
+				  ("dockerfile", "Dockerfile LS"), ("go", "gopls (Go)"), ("rust", "rust-analyzer (Rust)"), ("lua", "Lua LS"),
+				  ("swift", "SourceKit-LSP (Swift)"), ("dart", "Dart LS"), ("zig", "ZLS (Zig)")):
 	S(f"languageServers.{sid}.enabled", "bool", True, f"{name}: Enabled", f"Start {name} for matching files.")
 	S(f"languageServers.{sid}.path", "string", "", f"{name}: Executable", f"Path to {name}. Empty finds or downloads it.")
 	S(f"languageServers.{sid}.args", "list", [], f"{name}: Extra Arguments", f"Additional command-line arguments for {name}.")

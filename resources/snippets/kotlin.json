@@ -57,5 +57,85 @@
 			"println($0)"
 		],
 		"description": "println"
+	},
+	"If Statement": {
+		"prefix": "if",
+		"body": [
+			"if (${1:condition}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "If Statement"
+	},
+	"While Loop": {
+		"prefix": "while",
+		"body": [
+			"while (${1:condition}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "While Loop"
+	},
+	"Try-Catch": {
+		"prefix": "try",
+		"body": [
+			"try {",
+			"\t$1",
+			"} catch (${2:e}: ${3:Exception}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Try-Catch"
+	},
+	"Interface": {
+		"prefix": "interface",
+		"body": [
+			"interface ${1:Name} {",
+			"\t$0",
+			"}"
+		],
+		"description": "Interface"
+	},
+	"Enum": {
+		"prefix": "enum",
+		"body": [
+			"enum class ${1:Name} {",
+			"\t${0:VALUE}",
+			"}"
+		],
+		"description": "Enum"
+	},
+	"Object": {
+		"prefix": "object",
+		"body": [
+			"object ${1:Name} {",
+			"\t$0",
+			"}"
+		],
+		"description": "Object"
+	},
+	"Constant": {
+		"prefix": "val",
+		"body": [
+			"val ${1:name} = ${0:value}"
+		],
+		"description": "Constant"
+	},
+	"Variable": {
+		"prefix": "var",
+		"body": [
+			"var ${1:name} = ${0:value}"
+		],
+		"description": "Variable"
+	},
+	"Test Function": {
+		"prefix": "test",
+		"body": [
+			"@Test",
+			"fun ${1:name}() {",
+			"\t$0",
+			"}"
+		],
+		"description": "Test Function"
 	}
 }

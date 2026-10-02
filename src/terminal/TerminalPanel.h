@@ -29,7 +29,7 @@ public:
 	// The active terminal's API.
 	void setWorkingDirectory(const QString &dir);
 	QString workingDirectory() const;
-	void runCommand(const QString &command, const QString &cwd = QString());
+	void runCommand(const QString &command, const QString &cwd = QString(), bool clearFirst = false);
 	bool isBusy() const;
 	void stop();
 	void clear();
@@ -39,6 +39,10 @@ public:
 
 signals:
 	void commandFinished(const QString &command, int exitCode);
+	// The same, with the command's output as plain text (for problem matchers).
+	void commandCompleted(const QString &command, int exitCode, const QString &output);
+	void openFileRequested(const QString &path, int line, int column);
+	void openUrlRequested(const QString &url);
 
 protected:
 	bool eventFilter(QObject *watched, QEvent *event) override;

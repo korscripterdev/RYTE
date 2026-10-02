@@ -13,7 +13,6 @@
 #include <QApplication>
 #include <QClipboard>
 #include <QFileInfo>
-#include <QCompleter>
 #include <QInputDialog>
 #include <QMenu>
 #include <QPainter>
@@ -21,7 +20,6 @@
 #include <QRegularExpression>
 #include <QScrollBar>
 #include <QSettings>
-#include <QStandardItemModel>
 #include <QTextBlock>
 #include <QToolTip>
 #include <QVariantAnimation>
@@ -177,23 +175,21 @@ CodeEditor::CodeEditor(QWidget *parent)
 	m_changeTimer.setSingleShot(true);
 	m_changeTimer.setInterval(250);
 	connect(&m_changeTimer, &QTimer::timeout, this, &CodeEditor::syncLsp);
-	connect(document(), &QTextDocument::contentsChange, this, [this](int, int removed, int added) {
-		if (removed || added) {
+	m_decorationTimer.setSingleShot(true);
+	m_decorationTimer.setInterval(350);
+	connect(&m_decorationTimer, &QTimer::timeout, this, &CodeEditor::refreshLspDecorations);
+	connect(document(), &QTextDocument::contentsChange, this, [this](int position, int removed, int added) {
+		// Highlighting reports (pos, n, n) without changing the text; only real edits count.
+		if ((removed || added) && document()->revision() != m_syncedRevision) {
+			m_syncedRevision = document()->revision();
+			++m_editSerial;
+			documentEdited(position);
 			m_changeTimer.start();
 		}
 	});
 
-	// Completion popup.
-	m_completionModel = new QStandardItemModel(this);
-	m_completer = new QCompleter(m_completionModel, this);
-	m_completer->setWidget(this);
-	m_completer->setCompletionMode(QCompleter::PopupCompletion);
-	m_completer->setCaseSensitivity(Qt::CaseInsensitive);
-	m_completer->setFilterMode(Qt::MatchStartsWith);
-	m_completer->setCompletionRole(FilterRole);
-	m_completer->setMaxVisibleItems(12);
-	m_completer->popup()->setObjectName(QStringLiteral("CompletionPopup"));
-	connect(m_completer, qOverload<const QModelIndex &>(&QCompleter::activated), this, &CodeEditor::insertCompletion);
+	// IntelliSense list and inline suggestions.
+	setupSuggest();
 
 	// Smooth caret.
 	m_caretAnimation = new QVariantAnimation(this);
@@ -263,6 +259,8 @@ CodeEditor::CodeEditor(QWidget *parent)
 
 CodeEditor::~CodeEditor()
 {
+	registerEditor(false);
+	InlineCompletion::AiProvider::instance().cancel(this);
 	QTextDocument *doc = document();
 	bool lastReference = true;
 	if (m_sharedDocument) {
@@ -295,8 +293,11 @@ void CodeEditor::shareDocumentWith(CodeEditor *other)
 	m_filePath = other->m_filePath;
 	setDocument(doc);
 	connect(doc, &QTextDocument::contentsChanged, &m_conflictTimer, qOverload<>(&QTimer::start));
-	connect(doc, &QTextDocument::contentsChange, this, [this](int, int removed, int added) {
-		if (removed || added) {
+	connect(doc, &QTextDocument::contentsChange, this, [this](int position, int removed, int added) {
+		if ((removed || added) && document()->revision() != m_syncedRevision) {
+			m_syncedRevision = document()->revision();
+			++m_editSerial;
+			documentEdited(position);
 			m_changeTimer.start();
 		}
 	});
@@ -323,18 +324,29 @@ void CodeEditor::setLspClient(LspClient *client, bool announce)
 	if (m_lsp == client) {
 		return;
 	}
+	disconnect(m_refreshConnection);
+	disconnect(m_readyConnection);
 	m_lsp = client;
 	setProperty("ryteAnnounced", false);
 	if (m_lsp && !m_filePath.isEmpty() && announce) {
 		m_lsp->openDocument(m_filePath, m_lang->id, toPlainText());
 		setProperty("ryteAnnounced", true);
 	}
+	if (!m_lsp) {
+		clearLspDecorations();
+		return;
+	}
+	m_refreshConnection = connect(m_lsp, &LspClient::refreshRequested, this, &CodeEditor::scheduleLspDecorations);
+	m_readyConnection = connect(m_lsp, &LspClient::ready, this, &CodeEditor::scheduleLspDecorations);
+	m_lastBlockCount = blockCount();
+	scheduleLspDecorations();
 }
 
 void CodeEditor::syncLsp()
 {
 	if (m_lsp && m_lsp->isReady() && !m_filePath.isEmpty() && property("ryteAnnounced").toBool()) {
 		m_lsp->changeDocument(m_filePath, toPlainText());
+		scheduleLspDecorations();
 	}
 }
 
@@ -443,9 +455,17 @@ void CodeEditor::applySettings()
 	o.wheelZoom = Settings::boolValue("editor.mouseWheelZoom");
 	o.debugHover = Settings::boolValue("debug.hoverEvaluation");
 	o.emmet = Settings::boolValue("emmet.triggerExpansionOnTab", lang);
+	o.colorDecorators = Settings::boolValue("editor.colorDecorators", lang);
+	o.trailingWhitespace = Settings::boolValue("editor.renderTrailingWhitespace", lang);
+	o.highlightTodo = Settings::boolValue("editor.highlightTodo", lang);
+	o.rainbowGuides = Settings::boolValue("editor.guides.rainbow");
+	o.typewriter = Settings::boolValue("editor.typewriterScrolling");
+	o.autoCloseTags = Settings::boolValue("html.autoClosingTags", lang);
+	o.linkedEditing = Settings::boolValue("editor.linkedEditing", lang);
 	m_stickyEnabled = Settings::boolValue("editor.stickyScroll.enabled", lang);
 	m_stickyMax = qMax(1, Settings::intValue("editor.stickyScroll.maxLineCount"));
 	m_highlighter->setBracketPairColors(Settings::boolValue("editor.bracketPairColorization.enabled", lang));
+	scheduleLspDecorations();
 
 	m_tabSize = o.tabSize;
 	m_insertSpaces = o.insertSpaces;
@@ -468,8 +488,6 @@ void CodeEditor::applySettings()
 	setHorizontalScrollBarPolicy(policy(Settings::stringValue("editor.horizontalScrollbar")));
 	setVerticalScrollBarPolicy(policy(Settings::stringValue("editor.verticalScrollbar")));
 
-	m_completer->setMaxVisibleItems(Settings::intValue("editor.suggest.maxVisible"));
-	m_completer->setFilterMode(Settings::stringValue("editor.suggest.filter") == QLatin1String("contains") ? Qt::MatchContains : Qt::MatchStartsWith);
 	m_blinkTimer.setInterval(qMax(100, o.blinkInterval));
 	m_hoverTimer.setInterval(qMax(0, Settings::intValue("editor.hover.delay")));
 	m_suggestTimer.setInterval(qMax(0, o.suggestDelay));
@@ -520,6 +538,7 @@ void CodeEditor::applyTheme()
 
 	setCursorWidth(0); // the caret is painted by RYTE (shape, width, animation)
 	m_highlighter->reloadTheme();
+	scheduleLspDecorations(); // semantic colors come from the theme
 	updateGutterWidth();
 	updateExtraSelections();
 	moveCaret(false);
@@ -705,6 +724,7 @@ void CodeEditor::stickyScrollClicked(int y)
 
 void CodeEditor::paintGutter(QPaintEvent *event)
 {
+	const QSet<int> bookmarks = bookmarkLineSet();
 	const Theme &t = RYTE_THEME.theme();
 	QPainter p(m_gutter);
 	p.setRenderHint(QPainter::Antialiasing);
@@ -768,6 +788,20 @@ void CodeEditor::paintGutter(QPaintEvent *event)
 				p.setPen(Qt::NoPen);
 				p.setBrush(severityColor(lineSeverity.value(number)));
 				p.drawEllipse(QPointF(11.5, top + lineHeight / 2.0), 3.0, 3.0);
+			}
+			if (bookmarks.contains(number) && !(data && data->breakpoint) && m_opt.glyphMargin) {
+				// Bookmark ribbon.
+				QPainterPath ribbon;
+				const qreal cy = top + lineHeight / 2.0;
+				ribbon.moveTo(7, cy - 5.5);
+				ribbon.lineTo(15, cy - 5.5);
+				ribbon.lineTo(15, cy + 5.5);
+				ribbon.lineTo(11, cy + 2.5);
+				ribbon.lineTo(7, cy + 5.5);
+				ribbon.closeSubpath();
+				p.setPen(Qt::NoPen);
+				p.setBrush(t.color("accent"));
+				p.drawPath(ribbon);
 			}
 			if (number == m_executionLine) {
 				QPainterPath arrow;
@@ -983,6 +1017,17 @@ void CodeEditor::unfoldAll()
 
 void CodeEditor::onCursorMoved()
 {
+	if (m_opt.typewriter && !textCursor().hasSelection() && m_extraCursors.isEmpty()) {
+		centerCursor();
+	}
+	if (!m_inKeyPress && !m_ghostAccepting) {
+		if (m_ghost.position >= 0 && m_ghost.position != textCursor().position()) {
+			clearGhost();
+		}
+		if (isSuggestOpen() && !m_snippetChoice) {
+			refilterSuggest();
+		}
+	}
 	if (!m_annotations.isEmpty()) {
 		viewport()->update();
 	}
@@ -1181,6 +1226,7 @@ void CodeEditor::updateExtraSelections()
 		selections << sel;
 	}
 
+	appendSnippetSelections(selections);
 	setExtraSelections(selections);
 }
 
@@ -1263,11 +1309,18 @@ void CodeEditor::paintEvent(QPaintEvent *event)
 			bg.fillRect(QRect(QPoint(a.left(), a.top()), QPoint(qMax(b.left(), a.left() + 2), a.bottom())), r.color);
 		}
 	}
+	{
+		QPainter under(viewport());
+		paintTextDecorations(under, event->rect(), true);
+	}
 	QPlainTextEdit::paintEvent(event);
 
 	const Theme &t = RYTE_THEME.theme();
 	QPainter p(viewport());
+	paintTextDecorations(p, event->rect(), false);
 	paintConflictActions(p);
+	paintLspDecorations(p);
+	paintGhost(p);
 	// Git blame of the cursor line, muted, after its text. Edits shift lines, so only while saved.
 	if (!m_annotations.isEmpty() && !document()->isModified() && m_conflicts.isEmpty()) {
 		const QTextCursor caret = textCursor();
@@ -1324,7 +1377,7 @@ void CodeEditor::paintEvent(QPaintEvent *event)
 				p.setPen(QPen(guide, 1));
 				for (int level = m_tabSize; level <= indent - (blank ? 0 : 1) && level < 400; level += m_tabSize) {
 					const qreal x = qRound(left + (level - m_tabSize) * space) + 0.5;
-					p.setPen(QPen(level == activeLevel ? activeGuide : guide, 1));
+					p.setPen(QPen(level == activeLevel ? activeGuide : guideColor(level / qMax(1, m_tabSize) - 1, guide), 1));
 					p.drawLine(QPointF(x, top), QPointF(x, top + height));
 				}
 				if (!blank) {
@@ -1422,6 +1475,12 @@ void CodeEditor::focusInEvent(QFocusEvent *event)
 void CodeEditor::focusOutEvent(QFocusEvent *event)
 {
 	QPlainTextEdit::focusOutEvent(event);
+	QTimer::singleShot(0, this, [this] {
+		if (!hasFocus() && !(m_suggest && m_suggest->underMouse())) {
+			dismissSuggest();
+			clearGhost();
+		}
+	});
 	m_blinkTimer.stop();
 	viewport()->update();
 }
@@ -1776,14 +1835,31 @@ void CodeEditor::keyPressEvent(QKeyEvent *event)
 			return;
 		}
 	}
-	QAbstractItemView *popup = m_completer->popup();
-	if ((event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) && event->modifiers() == Qt::ShiftModifier
-		&& !popup->isVisible() && m_lang && m_lang->id == QLatin1String("python")) {
-		emit replRequested();
+	// After the key: keep the ghost text in step with what was typed.
+	struct KeyScope
+	{
+		CodeEditor *editor;
+		int revision;
+		QString typed;
+		~KeyScope()
+		{
+			editor->m_inKeyPress = false;
+			if (editor->document()->revision() != revision) {
+				editor->ghostAfterTyping(typed);
+			} else if (editor->m_ghost.position >= 0 && editor->m_ghost.position != editor->textCursor().position()) {
+				editor->clearGhost();
+			}
+		}
+	} keyScope { this, document()->revision(), event->text() };
+	m_inKeyPress = true;
+	if (handleGhostKey(event) || handleSuggestKey(event)) {
 		return;
 	}
-	if (popup->isVisible() && !m_opt.acceptOnEnter && (event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter)) {
-		popup->hide();
+	htmlBeforeKey(event);
+	if ((event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) && event->modifiers() == Qt::ShiftModifier
+		&& !isSuggestOpen() && m_lang && m_lang->id == QLatin1String("python")) {
+		emit replRequested();
+		return;
 	}
 	if (m_opt.emptySelectionClipboard && !textCursor().hasSelection() && (event->matches(QKeySequence::Copy) || event->matches(QKeySequence::Cut))) {
 		// No selection: copy / cut the whole line.
@@ -1796,25 +1872,27 @@ void CodeEditor::keyPressEvent(QKeyEvent *event)
 		}
 		return;
 	}
-	if (popup->isVisible()) {
-		switch (event->key()) {
-		case Qt::Key_Enter:
-		case Qt::Key_Return:
-		case Qt::Key_Escape:
-		case Qt::Key_Tab:
-		case Qt::Key_Backtab:
-			event->ignore();
-			return;
-		default:
-			break;
-		}
-	}
 
 	const Qt::KeyboardModifiers mods = event->modifiers();
 	const bool ctrl = mods & Qt::ControlModifier;
 	const bool shift = mods & Qt::ShiftModifier;
 	const bool alt = mods & Qt::AltModifier;
 	const int key = event->key();
+
+	// Snippet placeholders: Tab / Shift+Tab move between them, Escape leaves the snippet.
+	if (inSnippet() && !isSuggestOpen()) {
+		if (key == Qt::Key_Tab && !ctrl && !alt && snippetJump(1)) {
+			return;
+		}
+		if (key == Qt::Key_Backtab && !ctrl && !alt && snippetJump(-1)) {
+			return;
+		}
+		if (key == Qt::Key_Escape) {
+			endSnippet();
+			clearExtraCursors();
+			return;
+		}
+	}
 
 	if (ctrl && alt && (key == Qt::Key_Up || key == Qt::Key_Down)) {
 		addCursorVertical(key == Qt::Key_Up ? -1 : 1);
@@ -1843,7 +1921,7 @@ void CodeEditor::keyPressEvent(QKeyEvent *event)
 		selectLine();
 		return;
 	}
-	if (ctrl && !alt && (key == Qt::Key_Return || key == Qt::Key_Enter) && !m_completer->popup()->isVisible()) {
+	if (ctrl && !alt && (key == Qt::Key_Return || key == Qt::Key_Enter) && !isSuggestOpen()) {
 		insertLine(shift);
 		return;
 	}
@@ -1896,7 +1974,11 @@ void CodeEditor::keyPressEvent(QKeyEvent *event)
 		return;
 	}
 	if (key == Qt::Key_F12) {
-		shift ? findReferences() : goToDefinition();
+		alt ? peekDefinition() : shift ? findReferences() : goToDefinition();
+		return;
+	}
+	if (key == Qt::Key_Escape && m_peek) {
+		closePeek();
 		return;
 	}
 	if (key == Qt::Key_F2) {
@@ -1922,6 +2004,9 @@ void CodeEditor::keyPressEvent(QKeyEvent *event)
 				}
 			}
 			if (m_opt.emmet && !textCursor().hasSelection() && expandEmmet()) {
+				return;
+			}
+			if (tabComplete()) {
 				return;
 			}
 			const int col = textCursor().positionInBlock();
@@ -1986,33 +2071,15 @@ void CodeEditor::keyPressEvent(QKeyEvent *event)
 	const QString typed = event->text();
 	if (!typed.isEmpty() && !ctrl && !isReadOnly()) {
 		const QChar ch = typed.back();
-		const QString before = textCursor().block().text().left(textCursor().positionInBlock());
-		const bool trigger = m_opt.triggerCharacters
-			&& (ch == QLatin1Char('.') || before.endsWith(QLatin1String("->")) || before.endsWith(QLatin1String("::")));
 		if (m_opt.parameterHints && (ch == QLatin1Char(',') || ch == QLatin1Char('('))) {
 			requestSignatureHelp();
 		} else if (ch == QLatin1Char(')')) {
 			QToolTip::hideText();
 		}
-		if (trigger) {
-			m_suggestTimer.start();
-		} else if (m_opt.quickSuggestions && isWordChar(ch) && wordPrefix().size() >= m_opt.suggestMinChars) {
-			if (popup->isVisible()) {
-				m_completer->setCompletionPrefix(wordPrefix());
-			}
-			m_suggestTimer.start();
-		} else if (popup->isVisible() && !isWordChar(ch)) {
-			popup->hide();
-		} else if (popup->isVisible()) {
-			m_completer->setCompletionPrefix(wordPrefix());
-		}
-	} else if (key == Qt::Key_Backspace && popup->isVisible()) {
-		const QString prefix = wordPrefix();
-		if (prefix.isEmpty()) {
-			popup->hide();
-		} else {
-			m_completer->setCompletionPrefix(prefix);
-		}
+		htmlAfterKey(typed);
+		suggestAfterTyping(typed);
+	} else if (key == Qt::Key_Backspace && isSuggestOpen()) {
+		refilterSuggest();
 	}
 }
 
@@ -2248,164 +2315,6 @@ QString CodeEditor::wordPrefix() const
 	return text.mid(i, end - i);
 }
 
-void CodeEditor::triggerCompletion(bool explicitRequest)
-{
-	const QString prefix = wordPrefix();
-	const int requestId = ++m_completionRequest;
-	if (m_lsp && m_lsp->isReady() && !m_filePath.isEmpty()) {
-		if (m_changeTimer.isActive()) {
-			m_changeTimer.stop();
-			syncLsp();
-		}
-		const QTextCursor c = textCursor();
-		QPointer<CodeEditor> self(this);
-		m_lsp->requestCompletion(m_filePath, c.blockNumber(), c.positionInBlock(), [self, requestId, explicitRequest](QList<LspCompletionItem> items) {
-			if (!self || requestId != self->m_completionRequest) {
-				return;
-			}
-			self->showCompletions(items, self->wordPrefix(), explicitRequest);
-		});
-		return;
-	}
-
-	QSet<QString> seen;
-	QList<LspCompletionItem> items;
-	auto add = [&](const QString &w, int kind) {
-		if (w.size() < 2 || seen.contains(w) || w == prefix) {
-			return;
-		}
-		seen.insert(w);
-		LspCompletionItem item;
-		item.label = item.insertText = item.filterText = w;
-		item.kind = kind;
-		items << item;
-	};
-	for (const QString &k : Languages::keywords(*m_lang)) {
-		add(k, 14);
-	}
-	if (m_opt.wordBased) {
-		static const QRegularExpression wordRe(QStringLiteral("[A-Za-z_][A-Za-z0-9_]{2,}"));
-		auto it = wordRe.globalMatch(toPlainText());
-		while (it.hasNext() && items.size() < 3000) {
-			add(it.next().captured(), 1);
-		}
-	}
-	showCompletions(items, prefix, explicitRequest);
-}
-
-void CodeEditor::showCompletions(const QList<LspCompletionItem> &items, const QString &prefix, bool explicitRequest)
-{
-	m_completionModel->clear();
-	const Theme &t = RYTE_THEME.theme();
-	auto dot = [](const QColor &color, bool square) {
-		QPixmap pm(12, 12);
-		pm.fill(Qt::transparent);
-		QPainter p(&pm);
-		p.setRenderHint(QPainter::Antialiasing);
-		p.setBrush(color);
-		p.setPen(Qt::NoPen);
-		square ? p.drawRoundedRect(QRectF(1.5, 1.5, 9, 9), 2.5, 2.5) : p.drawEllipse(QRectF(2, 2, 8, 8));
-		return QIcon(pm);
-	};
-	const auto addSnippets = [&] {
-		if (!m_opt.snippets || m_opt.snippetSuggestions == QLatin1String("none")) {
-			return;
-		}
-		for (const Snippet &s : Snippets::forLanguage(m_lang->id)) {
-			auto *row = new QStandardItem(s.prefix + QStringLiteral("  — ") + s.description);
-			row->setData(s.body, InsertTextRole);
-			row->setData(s.prefix, FilterRole);
-			row->setData(true, SnippetRole);
-			if (m_opt.suggestIcons) {
-				row->setIcon(dot(t.color("syntaxString"), false));
-			}
-			row->setToolTip(QString(s.body).replace(QStringLiteral("\t"), QStringLiteral("    ")));
-			m_completionModel->appendRow(row);
-		}
-	};
-	if (m_opt.snippetSuggestions == QLatin1String("top")) {
-		addSnippets();
-	}
-	for (const LspCompletionItem &item : items) {
-		auto *row = new QStandardItem(item.label);
-		row->setData(item.insertText, InsertTextRole);
-		row->setData(item.filterText.isEmpty() ? item.label : item.filterText, FilterRole);
-		row->setData(item.detail, DetailRole);
-		row->setData(item.isSnippet, SnippetRole);
-		if (!item.detail.isEmpty()) {
-			row->setToolTip(item.detail);
-		}
-		QColor kindColor = t.color("syntaxFunction");
-		if (item.kind == 14) {
-			kindColor = t.color("syntaxKeyword");
-		} else if (item.kind == 7 || item.kind == 22 || item.kind == 8 || item.kind == 13) {
-			kindColor = t.color("syntaxType");
-		} else if (item.kind == 6 || item.kind == 5 || item.kind == 10) {
-			kindColor = t.color("syntaxConstant");
-		} else if (item.kind == 1) {
-			kindColor = t.color("textMuted");
-		}
-		if (m_opt.suggestIcons) {
-			row->setIcon(dot(kindColor, true));
-		}
-		m_completionModel->appendRow(row);
-	}
-	if (m_opt.snippetSuggestions == QLatin1String("bottom")) {
-		addSnippets();
-	}
-	m_completer->setCompletionPrefix(prefix);
-	if (m_completer->completionCount() == 0 || (!explicitRequest && prefix.isEmpty() && items.isEmpty())) {
-		m_completer->popup()->hide();
-		return;
-	}
-	QRect cr = cursorRect();
-	cr.translate(viewportMargins().left(), 4);
-	cr.setWidth(qMin(560, qMax(280, m_completer->popup()->sizeHintForColumn(0) + 40)));
-	m_completer->complete(cr);
-	m_completer->popup()->setCurrentIndex(m_completer->completionModel()->index(0, 0));
-}
-
-void CodeEditor::insertSnippet(const QString &body, int prefixLength)
-{
-	QTextCursor c = textCursor();
-	const QString indent = lineIndent(c.block());
-	QString normalized = body;
-	normalized.replace(QLatin1Char('\t'), indentUnit());
-	int caret = 0;
-	int select = 0;
-	const QString text = Snippets::expand(normalized, indent, &caret, &select);
-	c.beginEditBlock();
-	c.movePosition(QTextCursor::Left, QTextCursor::KeepAnchor, prefixLength);
-	const int start = c.selectionStart();
-	c.insertText(text);
-	c.endEditBlock();
-	c.setPosition(start + caret);
-	c.setPosition(start + caret + select, QTextCursor::KeepAnchor);
-	setTextCursor(c);
-}
-
-void CodeEditor::insertCompletion(const QModelIndex &index)
-{
-	QString insert = index.data(InsertTextRole).toString();
-	if (insert.isEmpty()) {
-		insert = index.data(Qt::DisplayRole).toString();
-	}
-	const int prefixLength = int(wordPrefix().size());
-	if (index.data(SnippetRole).toBool() || insert.contains(QLatin1String("${")) || insert.contains(QLatin1String("$0"))) {
-		insertSnippet(insert, prefixLength);
-		return;
-	}
-	QTextCursor c = textCursor();
-	c.beginEditBlock();
-	c.movePosition(QTextCursor::Left, QTextCursor::KeepAnchor, prefixLength);
-	c.insertText(insert);
-	c.endEditBlock();
-	setTextCursor(c);
-	if (insert.endsWith(QLatin1Char('(')) && m_opt.parameterHints) {
-		requestSignatureHelp();
-	}
-}
-
 void CodeEditor::requestSignatureHelp()
 {
 	if (!m_lsp || !m_lsp->isReady() || m_filePath.isEmpty()) {
@@ -2446,6 +2355,10 @@ void CodeEditor::mouseMoveEvent(QMouseEvent *event)
 {
 	QPlainTextEdit::mouseMoveEvent(event);
 	m_hoverPos = event->position().toPoint();
+	if (!m_lensRects.isEmpty()) {
+		viewport()->setCursor(lspDecorationHovered(m_hoverPos) ? Qt::PointingHandCursor : Qt::IBeamCursor);
+		viewport()->update();
+	}
 	if (!m_conflictLinks.isEmpty()) {
 		bool overLink = false;
 		for (const ConflictLink &link : std::as_const(m_conflictLinks)) {
@@ -2539,6 +2452,9 @@ void CodeEditor::keepSurroundingLines()
 void CodeEditor::mousePressEvent(QMouseEvent *event)
 {
 	if (event->button() == Qt::LeftButton && !m_conflictLinks.isEmpty() && conflictLinkClicked(event->position().toPoint())) {
+		return;
+	}
+	if (event->button() == Qt::LeftButton && !m_lensRects.isEmpty() && lspDecorationClicked(event->position().toPoint())) {
 		return;
 	}
 	if (m_opt.columnSelection && (event->modifiers() & Qt::AltModifier) && (event->modifiers() & Qt::ShiftModifier) && event->button() == Qt::LeftButton) {

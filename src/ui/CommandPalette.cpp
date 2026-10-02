@@ -4,9 +4,14 @@
 #include "theme/ThemeManager.h"
 #include "ui/Animations.h"
 
+#include <QApplication>
 #include <QKeyEvent>
+#include <QScrollBar>
+#include <QWheelEvent>
 #include <QLineEdit>
 #include <QListWidget>
+#include <QPointer>
+#include <QTimer>
 #include <QVBoxLayout>
 
 #include <algorithm>
@@ -28,7 +33,30 @@ CommandPalette::CommandPalette(QWidget *parent)
 
 	m_input->installEventFilter(this);
 	parent->installEventFilter(this);
+	// Wheel over the palette must scroll its list, never the editor underneath.
+	qApp->installEventFilter(this);
 	connect(m_input, &QLineEdit::textChanged, this, &CommandPalette::filter);
+	m_providerTimer = new QTimer(this);
+	m_providerTimer->setSingleShot(true);
+	m_providerTimer->setInterval(150);
+	connect(m_providerTimer, &QTimer::timeout, this, [this] {
+		if (!m_provider) {
+			return;
+		}
+		const int generation = ++m_providerGeneration;
+		const QString text = m_input->text();
+		QPointer<CommandPalette> self(this);
+		m_provider(text, [self, generation, text](QList<PaletteItem> items) {
+			if (!self || generation != self->m_providerGeneration || !self->isVisible()) {
+				return;
+			}
+			self->m_items = items;
+			const Provider keep = self->m_provider;
+			self->m_provider = nullptr; // filter() below must not query again
+			self->filter(text);
+			self->m_provider = keep;
+		});
+	});
 	connect(m_list, &QListWidget::itemClicked, this, [this] { accept(); });
 	hide();
 }
@@ -65,8 +93,16 @@ int CommandPalette::fuzzyScore(const QString &pattern, const QString &text)
 	return score + qMax(0, 40 - text.size() / 2);
 }
 
+void CommandPalette::openDynamic(const QString &placeholder, Provider provider, const QString &initialText)
+{
+	open({}, placeholder, initialText);
+	m_provider = std::move(provider);
+	m_providerTimer->start(0);
+}
+
 void CommandPalette::open(const QList<PaletteItem> &items, const QString &placeholder, const QString &initialText)
 {
+	m_provider = nullptr;
 	m_items = items;
 	m_input->setPlaceholderText(placeholder);
 	m_input->blockSignals(true);
@@ -99,6 +135,9 @@ void CommandPalette::dismiss()
 
 void CommandPalette::filter(const QString &text)
 {
+	if (m_provider) {
+		m_providerTimer->start();
+	}
 	m_list->clear();
 	if (text.startsWith(QLatin1Char(':')) && m_textHandler) {
 		auto *hint = new QListWidgetItem(tr("Go to line %1").arg(text.mid(1)), m_list);
@@ -150,6 +189,21 @@ void CommandPalette::accept()
 
 bool CommandPalette::eventFilter(QObject *watched, QEvent *event)
 {
+	if (event->type() == QEvent::Wheel && isVisible() && watched->isWidgetType()) {
+		auto *wheel = static_cast<QWheelEvent *>(event);
+		auto *target = static_cast<QWidget *>(watched);
+		const bool inside = rect().contains(mapFromGlobal(wheel->globalPosition().toPoint()));
+		const bool ours = target == m_list->viewport() || target == m_list->verticalScrollBar() || m_list->verticalScrollBar()->isAncestorOf(target);
+		if (inside && !ours) {
+			if (target->window() == window()) {
+				QApplication::sendEvent(m_list->verticalScrollBar(), event);
+			}
+			return true;
+		}
+		if (inside) {
+			return false;
+		}
+	}
 	if (watched == parentWidget() && event->type() == QEvent::Resize && isVisible()) {
 		reposition();
 	}

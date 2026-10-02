@@ -5,6 +5,7 @@
 #include "explorer/AnimatedTree.h"
 #include "git/GitService.h"
 #include "theme/ThemeManager.h"
+#include "ui/FileDecorations.h"
 
 #include <QApplication>
 #include <QClipboard>
@@ -21,7 +22,9 @@
 #include <QMessageBox>
 #include <QProcess>
 #include <QPushButton>
+#include <QSplitter>
 #include <QStackedWidget>
+#include <QStyledItemDelegate>
 #include <QSettings>
 #include <QToolButton>
 #include <QTreeView>
@@ -30,21 +33,13 @@
 
 QVariant ExplorerModel::data(const QModelIndex &index, int role) const
 {
-	if (index.column() == 0 && role == Qt::ForegroundRole && Settings::boolValue("explorer.decorations.colors")) {
-		const QChar status = GitService::instance().statusFor(filePath(index));
-		const Theme &t = RYTE_THEME.theme();
-		switch (status.unicode()) {
-		case 'M': return t.color("gitModified");
-		case 'A': return t.color("gitAdded");
-		case '?': return t.color("gitUntracked");
-		case 'D': return t.color("gitDeleted");
-		case 'U': return t.color("error");
-		case '*': return t.color("gitModified");
-		default: break;
+	if (index.column() == 0 && role == Qt::ForegroundRole) {
+		const FileDecorations::Decoration d = FileDecorations::instance().forPath(filePath(index), isDir(index));
+		if (d.color.isValid()) {
+			return d.color;
 		}
-		const QString name = fileName(index);
-		if (name.startsWith(QLatin1Char('.'))) {
-			return t.color("textMuted");
+		if (fileName(index).startsWith(QLatin1Char('.'))) {
+			return RYTE_THEME.theme().color("textMuted");
 		}
 	}
 	if (index.column() == 0 && role == Qt::DecorationRole) {
@@ -83,10 +78,58 @@ QVariant ExplorerModel::data(const QModelIndex &index, int role) const
 		return RYTE_THEME.icon(QStringLiteral("file"));
 	}
 	if (index.column() == 0 && role == Qt::ToolTipRole) {
-		return filePath(index);
+		const QString tip = FileDecorations::instance().forPath(filePath(index), isDir(index)).tooltip;
+		return tip.isEmpty() ? filePath(index) : filePath(index) + QStringLiteral(" • ") + tip;
 	}
 	return QFileSystemModel::data(index, role);
 }
+
+namespace {
+
+// Draws the decoration badge ("2, M", "●") after the file name, like VS Code.
+class DecorationDelegate : public QStyledItemDelegate
+{
+public:
+	DecorationDelegate(ExplorerModel *model, QSortFilterProxyModel *filter, QObject *parent)
+		: QStyledItemDelegate(parent)
+		, m_model(model)
+		, m_filter(filter)
+	{
+	}
+
+	void paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const override
+	{
+		if (!Settings::boolValue("explorer.decorations.badges")) {
+			QStyledItemDelegate::paint(painter, option, index);
+			return;
+		}
+		const QModelIndex source = m_filter->mapToSource(index);
+		const FileDecorations::Decoration d = FileDecorations::instance().forPath(m_model->filePath(source), m_model->isDir(source));
+		const int width = FileDecorations::badgeWidth(d, option.font);
+		if (width == 0) {
+			QStyledItemDelegate::paint(painter, option, index);
+			return;
+		}
+		// Shrink the text so it is elided before the badge, but keep the full-width hover/selection background.
+		QStyleOptionViewItem opt = option;
+		initStyleOption(&opt, index);
+		const QWidget *view = opt.widget;
+		QStyle *style = view ? view->style() : QApplication::style();
+		style->drawPrimitive(QStyle::PE_PanelItemViewItem, &opt, painter, view);
+		QStyleOptionViewItem textOpt = opt;
+		textOpt.rect.setRight(textOpt.rect.right() - width);
+		textOpt.backgroundBrush = Qt::NoBrush;
+		textOpt.state &= ~(QStyle::State_MouseOver | QStyle::State_Selected | QStyle::State_HasFocus);
+		style->drawControl(QStyle::CE_ItemViewItem, &textOpt, painter, view);
+		FileDecorations::paintBadge(painter, opt.rect.adjusted(0, 0, -6, 0), d, opt.font);
+	}
+
+private:
+	ExplorerModel *m_model;
+	QSortFilterProxyModel *m_filter;
+};
+
+} // namespace
 
 ExplorerFilter::ExplorerFilter(ExplorerModel *source, QObject *parent)
 	: QSortFilterProxyModel(parent)
@@ -206,58 +249,193 @@ ExplorerPanel::ExplorerPanel(QWidget *parent)
 	emptyLayout->addStretch();
 	m_stack->addWidget(empty);
 
-	m_model = new ExplorerModel(this);
-	m_model->setReadOnly(false);
-	m_model->setFilter(QDir::AllEntries | QDir::NoDotAndDotDot | QDir::Hidden);
-	m_filter = new ExplorerFilter(m_model, this);
-	m_tree = new AnimatedTree(m_stack);
-	m_tree->setModel(m_filter);
-	m_tree->setHeaderHidden(true);
-	for (int c = 1; c < 4; ++c) {
-		m_tree->hideColumn(c);
-	}
-	m_tree->setAnimated(true);
-	m_tree->setIconSize(QSize(16, 16));
-	m_tree->setUniformRowHeights(true);
-	m_tree->setEditTriggers(QAbstractItemView::EditKeyPressed);
-	m_tree->setDefaultDropAction(Qt::MoveAction);
-	applySettings();
+	// One tree per workspace folder.
+	m_rootsHost = new QSplitter(Qt::Vertical, m_stack);
+	m_rootsHost->setChildrenCollapsible(false);
+	m_rootsHost->setHandleWidth(4);
+	m_stack->addWidget(m_rootsHost);
+	layout->addWidget(m_stack, 1);
+
 	connect(Settings::notifier(), &Settings::Notifier::changed, this, [this](const QString &key) {
 		if (key.startsWith(QLatin1String("explorer.")) || key.startsWith(QLatin1String("workbench.tree.")) || key == QLatin1String("files.exclude")
 			|| key == QLatin1String("workbench.iconTheme")) {
 			applySettings();
 		}
 	});
-	m_tree->setContextMenuPolicy(Qt::CustomContextMenu);
-	m_stack->addWidget(m_tree);
-	layout->addWidget(m_stack, 1);
-
 	connect(openButton, &QPushButton::clicked, this, &ExplorerPanel::openFolderRequested);
-	connect(m_tree, &QTreeView::doubleClicked, this, [this](const QModelIndex &index) {
-		if (!isDir(index) && !Settings::boolValue("explorer.openOnSingleClick")) {
-			emit fileActivated(pathOf(index));
+	connect(newFile, &QToolButton::clicked, this, [this] {
+		if (Root *r = activeRoot()) {
+			createEntry(directoryFor(r, r->tree->currentIndex()), false);
 		}
 	});
-	connect(m_tree, &QTreeView::clicked, this, [this](const QModelIndex &index) {
-		if (!isDir(index) && Settings::boolValue("explorer.openOnSingleClick")) {
-			emit fileActivated(pathOf(index));
+	connect(newFolder, &QToolButton::clicked, this, [this] {
+		if (Root *r = activeRoot()) {
+			createEntry(directoryFor(r, r->tree->currentIndex()), true);
 		}
 	});
-	connect(m_tree, &QTreeView::activated, this, [this](const QModelIndex &index) {
+	connect(refresh, &QToolButton::clicked, this, [this] {
+		GitService::instance().refresh();
+		for (const Root &r : std::as_const(m_roots)) {
+			r.tree->viewport()->update();
+		}
+	});
+	const auto repaint = [this] {
+		for (const Root &r : std::as_const(m_roots)) {
+			r.tree->viewport()->update();
+		}
+	};
+	connect(&GitService::instance(), &GitService::statusChanged, this, repaint);
+	connect(&FileDecorations::instance(), &FileDecorations::changed, this, repaint);
+	connect(&RYTE_THEME, &ThemeManager::themeChanged, this, repaint);
+}
+
+ExplorerPanel::Root *ExplorerPanel::createRoot(const QString &path, const QString &name, bool withHeader)
+{
+	Root r;
+	r.path = path;
+	r.box = new QWidget(m_rootsHost);
+	auto *box = new QVBoxLayout(r.box);
+	box->setContentsMargins(0, 0, 0, 0);
+	box->setSpacing(0);
+	if (withHeader) {
+		r.header = new QToolButton(r.box);
+		r.header->setObjectName(QStringLiteral("SectionHeader"));
+		r.header->setText((name.isEmpty() ? QFileInfo(path).fileName() : name).toUpper());
+		r.header->setToolTip(QDir::toNativeSeparators(path));
+		r.header->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+		r.header->setIcon(RYTE_THEME.icon(QStringLiteral("chevron-down")));
+		r.header->setIconSize(QSize(12, 12));
+		r.header->setAutoRaise(true);
+		r.header->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+		r.header->setContextMenuPolicy(Qt::CustomContextMenu);
+		r.header->setStyleSheet(QStringLiteral("QToolButton#SectionHeader { text-align: left; font-weight: 600; padding: 3px 2px; color: %1; }")
+									.arg(RYTE_THEME.theme().color("textMuted").name()));
+		box->addWidget(r.header);
+	}
+	r.model = new ExplorerModel(r.box);
+	r.model->setReadOnly(false);
+	r.model->setFilter(QDir::AllEntries | QDir::NoDotAndDotDot | QDir::Hidden);
+	r.filter = new ExplorerFilter(r.model, r.box);
+	r.tree = new AnimatedTree(r.box);
+	r.tree->setModel(r.filter);
+	r.tree->setHeaderHidden(true);
+	for (int c = 1; c < 4; ++c) {
+		r.tree->hideColumn(c);
+	}
+	r.tree->setAnimated(true);
+	r.tree->setIconSize(QSize(16, 16));
+	r.tree->setUniformRowHeights(true);
+	r.tree->setEditTriggers(QAbstractItemView::EditKeyPressed);
+	r.tree->setDefaultDropAction(Qt::MoveAction);
+	r.tree->setItemDelegate(new DecorationDelegate(r.model, r.filter, r.tree));
+	r.tree->setContextMenuPolicy(Qt::CustomContextMenu);
+	box->addWidget(r.tree, 1);
+	r.model->setRootPath(path);
+	m_rootsHost->addWidget(r.box);
+	m_roots << r;
+	Root *root = &m_roots.last();
+	applySettings(root);
+
+	AnimatedTree *tree = r.tree;
+	const QString rootPath = path;
+	auto findRoot = [this, tree]() -> Root * {
+		for (Root &x : m_roots) {
+			if (x.tree == tree) {
+				return &x;
+			}
+		}
+		return nullptr;
+	};
+	connect(tree, &QTreeView::doubleClicked, this, [this, findRoot](const QModelIndex &index) {
+		Root *x = findRoot();
+		if (x && !isDir(x, index) && !Settings::boolValue("explorer.openOnSingleClick")) {
+			emit fileActivated(pathOf(x, index));
+		}
+	});
+	connect(tree, &QTreeView::clicked, this, [this, findRoot](const QModelIndex &index) {
+		Root *x = findRoot();
+		if (x && !isDir(x, index) && Settings::boolValue("explorer.openOnSingleClick")) {
+			emit fileActivated(pathOf(x, index));
+		}
+	});
+	connect(tree, &QTreeView::activated, this, [this, findRoot, tree](const QModelIndex &index) {
 		// Keyboard activation (Enter); mouse clicks are handled above.
-		if (!isDir(index) && QApplication::mouseButtons() == Qt::NoButton && m_tree->hasFocus()) {
-			emit fileActivated(pathOf(index));
+		Root *x = findRoot();
+		if (x && !isDir(x, index) && QApplication::mouseButtons() == Qt::NoButton && tree->hasFocus()) {
+			emit fileActivated(pathOf(x, index));
 		}
 	});
-	connect(m_tree, &QTreeView::customContextMenuRequested, this, &ExplorerPanel::showContextMenu);
-	connect(m_model, &QFileSystemModel::fileRenamed, this, [this](const QString &dir, const QString &from, const QString &to) {
+	connect(tree, &QTreeView::customContextMenuRequested, this, [this, findRoot](const QPoint &pos) {
+		if (Root *x = findRoot()) {
+			showContextMenu(x, pos);
+		}
+	});
+	tree->installEventFilter(this);
+	connect(r.model, &QFileSystemModel::fileRenamed, this, [this](const QString &dir, const QString &from, const QString &to) {
 		emit fileRenamed(dir + QLatin1Char('/') + from, dir + QLatin1Char('/') + to);
 	});
-	connect(newFile, &QToolButton::clicked, this, [this] { createEntry(directoryFor(m_tree->currentIndex()), false); });
-	connect(newFolder, &QToolButton::clicked, this, [this] { createEntry(directoryFor(m_tree->currentIndex()), true); });
-	connect(refresh, &QToolButton::clicked, this, [this] { GitService::instance().refresh(); m_tree->viewport()->update(); });
-	connect(&GitService::instance(), &GitService::statusChanged, m_tree->viewport(), qOverload<>(&QWidget::update));
-	connect(&RYTE_THEME, &ThemeManager::themeChanged, m_tree->viewport(), qOverload<>(&QWidget::update));
+	if (r.header) {
+		QToolButton *headerButton = r.header;
+		connect(headerButton, &QToolButton::clicked, this, [tree, headerButton] {
+			tree->setVisible(!tree->isVisible());
+			headerButton->setIcon(RYTE_THEME.icon(tree->isVisible() ? QStringLiteral("chevron-down") : QStringLiteral("chevron-right")));
+		});
+		connect(headerButton, &QToolButton::customContextMenuRequested, this, [this, headerButton, rootPath](const QPoint &pos) {
+			QMenu menu(this);
+			menu.addAction(RYTE_THEME.icon(QStringLiteral("plus")), tr("New File…"), this, [this, rootPath] { createEntry(rootPath, false); });
+			menu.addAction(RYTE_THEME.icon(QStringLiteral("folder")), tr("New Folder…"), this, [this, rootPath] { createEntry(rootPath, true); });
+			menu.addAction(RYTE_THEME.icon(QStringLiteral("search")), tr("Find in Folder…"), this, [this, rootPath] { emit findInFolderRequested(rootPath); });
+			menu.addAction(RYTE_THEME.icon(QStringLiteral("terminal")), tr("Open in Terminal"), this, [this, rootPath] { emit openTerminalAt(rootPath); });
+			menu.addSeparator();
+			menu.addAction(RYTE_THEME.icon(QStringLiteral("folder-open")), tr("Add Folder to Workspace…"), this, &ExplorerPanel::addFolderRequested);
+			menu.addAction(RYTE_THEME.icon(QStringLiteral("close")), tr("Remove Folder from Workspace"), this, [this, rootPath] { emit removeFolderRequested(rootPath); });
+			menu.exec(headerButton->mapToGlobal(pos));
+		});
+	}
+	return root;
+}
+
+void ExplorerPanel::clearRoots()
+{
+	for (Root &r : m_roots) {
+		r.box->hide();
+		r.box->deleteLater();
+	}
+	m_roots.clear();
+	m_activeRoot = 0;
+}
+
+ExplorerPanel::Root *ExplorerPanel::activeRoot()
+{
+	if (m_roots.isEmpty()) {
+		return nullptr;
+	}
+	return &m_roots[qBound(0, m_activeRoot, int(m_roots.size()) - 1)];
+}
+
+ExplorerPanel::Root *ExplorerPanel::rootFor(const QString &path)
+{
+	Root *best = nullptr;
+	const QString clean = QDir::cleanPath(path);
+	for (Root &r : m_roots) {
+		const bool inside = clean == r.path || clean.startsWith(r.path + QLatin1Char('/'));
+		if (inside && (!best || r.path.size() > best->path.size())) {
+			best = &r;
+		}
+	}
+	return best;
+}
+
+bool ExplorerPanel::eventFilter(QObject *watched, QEvent *event)
+{
+	if (event->type() == QEvent::FocusIn) {
+		for (int i = 0; i < m_roots.size(); ++i) {
+			if (watched == m_roots[i].tree) {
+				m_activeRoot = i;
+			}
+		}
+	}
+	return QWidget::eventFilter(watched, event);
 }
 
 QWidget *ExplorerPanel::addSection(const QString &id, const QString &title, QWidget *content, bool above, int height)
@@ -296,57 +474,75 @@ QWidget *ExplorerPanel::addSection(const QString &id, const QString &title, QWid
 
 void ExplorerPanel::setRoot(const QString &path)
 {
-	m_root = path;
-	if (path.isEmpty()) {
+	setRoots(path.isEmpty() ? QStringList() : QStringList { path }, {}, QString());
+}
+
+void ExplorerPanel::setRoots(const QStringList &folders, const QStringList &names, const QString &title)
+{
+	clearRoots();
+	if (folders.isEmpty()) {
 		m_stack->setCurrentIndex(0);
 		m_title->setText(tr("EXPLORER"));
 		return;
 	}
-	m_model->setRootPath(path);
-	m_tree->setRootIndex(m_filter->mapFromSource(m_model->index(path)));
-	m_title->setText(QFileInfo(path).fileName().toUpper());
+	const bool multi = folders.size() > 1;
+	for (int i = 0; i < folders.size(); ++i) {
+		createRoot(QDir::cleanPath(folders.at(i)), names.value(i), multi);
+	}
+	m_title->setText((multi ? (title.isEmpty() ? tr("Untitled (Workspace)") : title) : QFileInfo(folders.first()).fileName()).toUpper());
 	m_stack->setCurrentIndex(1);
 }
 
 void ExplorerPanel::revealFile(const QString &path)
 {
-	const QModelIndex index = m_filter->mapFromSource(m_model->index(path));
+	Root *r = rootFor(path);
+	if (!r) {
+		return;
+	}
+	const QModelIndex index = r->filter->mapFromSource(r->model->index(path));
 	if (index.isValid()) {
-		m_tree->scrollTo(index);
-		m_tree->setCurrentIndex(index);
+		r->tree->setVisible(true);
+		r->tree->scrollTo(index);
+		r->tree->setCurrentIndex(index);
 	}
 }
 
-QString ExplorerPanel::directoryFor(const QModelIndex &index) const
+QString ExplorerPanel::directoryFor(const Root *root, const QModelIndex &index) const
 {
 	if (!index.isValid()) {
-		return m_root;
+		return root ? root->path : QString();
 	}
-	return isDir(index) ? pathOf(index) : QFileInfo(pathOf(index)).absolutePath();
+	return isDir(root, index) ? pathOf(root, index) : QFileInfo(pathOf(root, index)).absolutePath();
 }
 
-QString ExplorerPanel::pathOf(const QModelIndex &index) const
+QString ExplorerPanel::pathOf(const Root *root, const QModelIndex &index) const
 {
-	return m_model->filePath(m_filter->mapToSource(index));
+	return root->model->filePath(root->filter->mapToSource(index));
 }
 
-bool ExplorerPanel::isDir(const QModelIndex &index) const
+bool ExplorerPanel::isDir(const Root *root, const QModelIndex &index) const
 {
-	return m_model->isDir(m_filter->mapToSource(index));
+	return root->model->isDir(root->filter->mapToSource(index));
 }
 
 void ExplorerPanel::applySettings()
 {
-	m_tree->setIndentation(Settings::intValue("workbench.tree.indent"));
-	const bool drag = Settings::boolValue("explorer.dragAndDrop");
-	m_tree->setDragDropMode(drag ? QAbstractItemView::DragDrop : QAbstractItemView::NoDragDrop);
-	const int pad = Settings::intValue("workbench.tree.rowHeight");
-	m_tree->setStyleSheet(pad > 0 ? QStringLiteral("QTreeView::item { padding-top: %1px; padding-bottom: %1px; }").arg(pad / 2 + pad % 2) : QString());
-	m_filter->reload();
-	if (!m_root.isEmpty()) {
-		m_tree->setRootIndex(m_filter->mapFromSource(m_model->index(m_root)));
+	for (Root &r : m_roots) {
+		applySettings(&r);
 	}
-	m_tree->viewport()->update();
+}
+
+void ExplorerPanel::applySettings(Root *root)
+{
+	AnimatedTree *tree = root->tree;
+	tree->setIndentation(Settings::intValue("workbench.tree.indent"));
+	const bool drag = Settings::boolValue("explorer.dragAndDrop");
+	tree->setDragDropMode(drag ? QAbstractItemView::DragDrop : QAbstractItemView::NoDragDrop);
+	const int pad = Settings::intValue("workbench.tree.rowHeight");
+	tree->setStyleSheet(pad > 0 ? QStringLiteral("QTreeView::item { padding-top: %1px; padding-bottom: %1px; }").arg(pad / 2 + pad % 2) : QString());
+	root->filter->reload();
+	tree->setRootIndex(root->filter->mapFromSource(root->model->index(root->path)));
+	tree->viewport()->update();
 }
 
 void ExplorerPanel::createEntry(const QString &directory, bool folder)
@@ -373,17 +569,19 @@ void ExplorerPanel::createEntry(const QString &directory, bool folder)
 	revealFile(path);
 }
 
-void ExplorerPanel::showContextMenu(const QPoint &pos)
+void ExplorerPanel::showContextMenu(Root *root, const QPoint &pos)
 {
-	const QModelIndex index = m_tree->indexAt(pos);
-	const QString path = index.isValid() ? pathOf(index) : m_root;
-	const QString dir = directoryFor(index);
+	AnimatedTree *tree = root->tree;
+	const QModelIndex index = tree->indexAt(pos);
+	const QString path = index.isValid() ? pathOf(root, index) : root->path;
+	const QString dir = directoryFor(root, index);
+	const QString rootPath = root->path;
 	QMenu menu(this);
 	menu.addAction(RYTE_THEME.icon(QStringLiteral("plus")), tr("New File…"), this, [this, dir] { createEntry(dir, false); });
 	menu.addAction(RYTE_THEME.icon(QStringLiteral("folder")), tr("New Folder…"), this, [this, dir] { createEntry(dir, true); });
 	menu.addSeparator();
 	if (index.isValid()) {
-		menu.addAction(tr("Rename"), this, [this, index] { m_tree->edit(index); });
+		menu.addAction(tr("Rename"), this, [tree, index] { tree->edit(index); });
 		menu.addAction(RYTE_THEME.icon(QStringLiteral("trash")), tr("Move to Trash"), this, [this, path] {
 			if (!Settings::boolValue("files.confirmDelete")
 				|| QMessageBox::question(this, tr("Move to Trash"), tr("Move '%1' to the trash?").arg(QFileInfo(path).fileName())) == QMessageBox::Yes) {
@@ -392,7 +590,7 @@ void ExplorerPanel::showContextMenu(const QPoint &pos)
 		});
 		menu.addSeparator();
 	}
-	if (index.isValid() && !isDir(index)) {
+	if (index.isValid() && !isDir(root, index)) {
 		menu.addAction(tr("Select for Compare"), this, [this, path] { m_compareWith = path; });
 		if (!m_compareWith.isEmpty() && m_compareWith != path && QFileInfo::exists(m_compareWith)) {
 			menu.addAction(RYTE_THEME.icon(QStringLiteral("split")), tr("Compare with '%1'").arg(QFileInfo(m_compareWith).fileName()), this,
@@ -406,7 +604,7 @@ void ExplorerPanel::showContextMenu(const QPoint &pos)
 		menu.addSeparator();
 	}
 	menu.addAction(tr("Copy Path"), this, [path] { QApplication::clipboard()->setText(QDir::toNativeSeparators(path)); });
-	menu.addAction(tr("Copy Relative Path"), this, [this, path] { QApplication::clipboard()->setText(QDir(m_root).relativeFilePath(path)); });
+	menu.addAction(tr("Copy Relative Path"), this, [rootPath, path] { QApplication::clipboard()->setText(QDir(rootPath).relativeFilePath(path)); });
 #ifdef Q_OS_MACOS
 	menu.addAction(tr("Reveal in Finder"), this, [path] { QProcess::startDetached(QStringLiteral("open"), { QStringLiteral("-R"), path }); });
 #elif defined(Q_OS_WIN)
@@ -417,5 +615,8 @@ void ExplorerPanel::showContextMenu(const QPoint &pos)
 	menu.addAction(tr("Open Containing Folder"), this, [dir] { QDesktopServices::openUrl(QUrl::fromLocalFile(dir)); });
 #endif
 	menu.addAction(RYTE_THEME.icon(QStringLiteral("terminal")), tr("Open in Terminal"), this, [this, dir] { emit openTerminalAt(dir); });
-	menu.exec(m_tree->viewport()->mapToGlobal(pos));
+	if (isDir(root, index) || !index.isValid()) {
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("search")), tr("Find in Folder…"), this, [this, dir] { emit findInFolderRequested(dir); });
+	}
+	menu.exec(tree->viewport()->mapToGlobal(pos));
 }

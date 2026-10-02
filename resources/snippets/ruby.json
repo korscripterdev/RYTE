@@ -1,0 +1,76 @@
+{
+	"Method": {
+		"prefix": "def",
+		"body": [
+			"def ${1:name}${2:(args)}",
+			"\t$0",
+			"end"
+		],
+		"description": "Method"
+	},
+	"Class": {
+		"prefix": "class",
+		"body": [
+			"class ${1:Name}",
+			"\tdef initialize(${2})",
+			"\t\t$0",
+			"\tend",
+			"end"
+		],
+		"description": "Class"
+	},
+	"Module": {
+		"prefix": "module",
+		"body": [
+			"module ${1:Name}",
+			"\t$0",
+			"end"
+		],
+		"description": "Module"
+	},
+	"For-Each Loop": {
+		"prefix": "each",
+		"body": [
+			"${1:items}.each do |${2:item}|",
+			"\t$0",
+			"end"
+		],
+		"description": "For-Each Loop"
+	},
+	"If Statement": {
+		"prefix": "if",
+		"body": [
+			"if ${1:condition}",
+			"\t$0",
+			"end"
+		],
+		"description": "If Statement"
+	},
+	"Unless": {
+		"prefix": "unless",
+		"body": [
+			"unless ${1:condition}",
+			"\t$0",
+			"end"
+		],
+		"description": "Unless"
+	},
+	"Begin-Rescue": {
+		"prefix": "begin",
+		"body": [
+			"begin",
+			"\t$1",
+			"rescue ${2:StandardError} => ${3:e}",
+			"\t$0",
+			"end"
+		],
+		"description": "Begin-Rescue"
+	},
+	"Print to Console": {
+		"prefix": "puts",
+		"body": [
+			"puts $0"
+		],
+		"description": "Print to Console"
+	}
+}

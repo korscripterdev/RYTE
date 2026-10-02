@@ -197,6 +197,54 @@ Ctrl+. for quick fixes</source>
             <source>Compare Changes</source>
             <translation>比較變更</translation>
         </message>
+        <message>
+            <source>Could not read %1</source>
+            <translation>無法讀取 %1</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>開啟</translation>
+        </message>
+        <message>
+            <source>Open the definition (Enter)</source>
+            <translation>開啟定義 (Enter)</translation>
+        </message>
+        <message>
+            <source>Close (Escape)</source>
+            <translation>關閉 (Esc)</translation>
+        </message>
+        <message>
+            <source>This language server cannot format a selection; use Format Document.</source>
+            <translation>此語言伺服器無法格式化選取範圍；請使用「格式化文件」。</translation>
+        </message>
+        <message>
+            <source>Selection formatted</source>
+            <translation>已格式化選取範圍</translation>
+        </message>
+        <message>
+            <source>Imports organized</source>
+            <translation>已整理匯入</translation>
+        </message>
+        <message>
+            <source>The language server has nothing to organize.</source>
+            <translation>語言伺服器沒有可整理的匯入。</translation>
+        </message>
+        <message>
+            <source>Inline suggestion %1/%2</source>
+            <translation>內嵌建議 %1/%2</translation>
+        </message>
+        <message>
+            <source>No bookmarks in this file. Ctrl+Alt+K adds one.</source>
+            <translation>此檔案中沒有書籤。按 Ctrl+Alt+K 新增。</translation>
+        </message>
+        <message>
+            <source>No number at the cursor.</source>
+            <translation>游標處沒有數字。</translation>
+        </message>
+        <message>
+            <source>Nothing has been edited in this file yet.</source>
+            <translation>此檔案中還沒有編輯過的內容。</translation>
+        </message>
     </context>
     <context>
         <name>CodeEditorTab</name>
@@ -611,6 +659,22 @@ Ctrl+. for quick fixes</source>
             <translation>新增資料夾…</translation>
         </message>
         <message>
+            <source>Find in Folder…</source>
+            <translation>在資料夾中尋找…</translation>
+        </message>
+        <message>
+            <source>Add Folder to Workspace…</source>
+            <translation>將資料夾新增至工作區…</translation>
+        </message>
+        <message>
+            <source>Remove Folder from Workspace</source>
+            <translation>從工作區移除資料夾</translation>
+        </message>
+        <message>
+            <source>Untitled (Workspace)</source>
+            <translation>未命名 (工作區)</translation>
+        </message>
+        <message>
             <source>Rename</source>
             <translation>重新命名</translation>
         </message>
@@ -765,6 +829,61 @@ Ctrl+. for quick fixes</source>
             <source>%n file type(s) selected</source>
             <translation>
                 <numerusform>已選取 %n 種檔案類型</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>FileDecorations</name>
+        <message>
+            <source>Modified</source>
+            <translation>已修改</translation>
+        </message>
+        <message>
+            <source>Index Added</source>
+            <translation>已新增至索引</translation>
+        </message>
+        <message>
+            <source>Deleted</source>
+            <translation>已刪除</translation>
+        </message>
+        <message>
+            <source>Renamed</source>
+            <translation>已重新命名</translation>
+        </message>
+        <message>
+            <source>Copied</source>
+            <translation>已複製</translation>
+        </message>
+        <message>
+            <source>Untracked</source>
+            <translation>未追蹤</translation>
+        </message>
+        <message>
+            <source>Conflict</source>
+            <translation>衝突</translation>
+        </message>
+        <message>
+            <source>Contains changes</source>
+            <translation>包含變更</translation>
+        </message>
+        <message>
+            <source>Contains problems</source>
+            <translation>包含問題</translation>
+        </message>
+        <message>
+            <source>%1 errors, %2 warnings</source>
+            <translation>%1 個錯誤，%2 個警告</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n error(s)</source>
+            <translation>
+                <numerusform>%n 個錯誤</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n warning(s)</source>
+            <translation>
+                <numerusform>%n 個警告</numerusform>
             </translation>
         </message>
     </context>
@@ -1323,6 +1442,57 @@ Decimal: %3</source>
         </message>
     </context>
     <context>
+        <name>HierarchyPanel</name>
+        <message>
+            <source>Run Show Call Hierarchy (Shift+Alt+H) or Show Type Hierarchy on a symbol.</source>
+            <translation>在符號上執行「顯示呼叫階層」(Shift+Alt+H) 或「顯示型別階層」。</translation>
+        </message>
+        <message>
+            <source>Callers of %1</source>
+            <translation>%1 的呼叫端</translation>
+        </message>
+        <message>
+            <source>Show Outgoing Calls</source>
+            <translation>顯示撥出呼叫</translation>
+        </message>
+        <message>
+            <source>Calls from %1</source>
+            <translation>%1 發出的呼叫</translation>
+        </message>
+        <message>
+            <source>Show Incoming Calls</source>
+            <translation>顯示來電呼叫</translation>
+        </message>
+        <message>
+            <source>Supertypes of %1</source>
+            <translation>%1 的超型別</translation>
+        </message>
+        <message>
+            <source>Show Subtypes</source>
+            <translation>顯示子型別</translation>
+        </message>
+        <message>
+            <source>Subtypes of %1</source>
+            <translation>%1 的子型別</translation>
+        </message>
+        <message>
+            <source>Show Supertypes</source>
+            <translation>顯示超型別</translation>
+        </message>
+        <message>
+            <source>line %1</source>
+            <translation>第 %1 行</translation>
+        </message>
+        <message>
+            <source>Loading…</source>
+            <translation>正在載入…</translation>
+        </message>
+        <message>
+            <source>No results</source>
+            <translation>沒有結果</translation>
+        </message>
+    </context>
+    <context>
         <name>HtmlPreview</name>
         <message>
             <source>Live: reload when the HTML, CSS, JavaScript or images change</source>
@@ -1410,6 +1580,17 @@ Decimal: %3</source>
         <message>
             <source>Next Frame</source>
             <translation>下一個影格</translation>
+        </message>
+    </context>
+    <context>
+        <name>InlineCompletion::AiProvider</name>
+        <message>
+            <source>Add an Anthropic API key in Settings › AI to use Claude for inline suggestions.</source>
+            <translation>若要使用 Claude 提供內嵌建議，請在 設定 › AI 中新增 Anthropic API 金鑰。</translation>
+        </message>
+        <message>
+            <source>Asking %1…</source>
+            <translation>正在詢問 %1…</translation>
         </message>
     </context>
     <context>
@@ -1582,6 +1763,22 @@ Decimal: %3</source>
             <source>idle</source>
             <translation>閒置</translation>
         </message>
+        <message>
+            <source>Node.js (npm) was not found on PATH</source>
+            <translation>在 PATH 中找不到 Node.js (npm)</translation>
+        </message>
+        <message>
+            <source>Go was not found on PATH</source>
+            <translation>在 PATH 中找不到 Go</translation>
+        </message>
+        <message>
+            <source>no release found for this platform</source>
+            <translation>找不到適用於此平台的發行版本</translation>
+        </message>
+        <message>
+            <source>install %1 and make sure it is on PATH</source>
+            <translation>請安裝 %1 並確認它在 PATH 中</translation>
+        </message>
     </context>
     <context>
         <name>Languages</name>
@@ -1656,6 +1853,10 @@ Decimal: %3</source>
             <translation>參考</translation>
         </message>
         <message>
+            <source>Hierarchy</source>
+            <translation>階層</translation>
+        </message>
+        <message>
             <source>Hide panel (Ctrl+J)</source>
             <translation>隱藏面板 (Ctrl+J)</translation>
         </message>
@@ -1686,6 +1887,14 @@ Decimal: %3</source>
         <message>
             <source>Toggle Secondary Side Bar (Ctrl+Alt+B)</source>
             <translation>切換次要側邊欄 (Ctrl+Alt+B)</translation>
+        </message>
+        <message>
+            <source>Untitled (Workspace)</source>
+            <translation>未命名 (工作區)</translation>
+        </message>
+        <message>
+            <source>%1 (Workspace)</source>
+            <translation>%1 (工作區)</translation>
         </message>
         <message>
             <source>Visibility</source>
@@ -1768,6 +1977,30 @@ Decimal: %3</source>
             <translation>Ctrl+K, Ctrl+O</translation>
         </message>
         <message>
+            <source>Open Workspace from File…</source>
+            <translation>從檔案開啟工作區…</translation>
+        </message>
+        <message>
+            <source>Open Workspace from File</source>
+            <translation>從檔案開啟工作區</translation>
+        </message>
+        <message>
+            <source>Workspaces (*.code-workspace)</source>
+            <translation>工作區 (*.code-workspace)</translation>
+        </message>
+        <message>
+            <source>Add Folder to Workspace…</source>
+            <translation>將資料夾新增至工作區…</translation>
+        </message>
+        <message>
+            <source>Remove Folder from Workspace…</source>
+            <translation>從工作區移除資料夾…</translation>
+        </message>
+        <message>
+            <source>Save Workspace As…</source>
+            <translation>另存工作區…</translation>
+        </message>
+        <message>
             <source>Open Recent</source>
             <translation>開啟最近使用的項目</translation>
         </message>
@@ -1818,6 +2051,10 @@ Decimal: %3</source>
         <message>
             <source>Ctrl+,</source>
             <translation>Ctrl+,</translation>
+        </message>
+        <message>
+            <source>Configure User Snippets</source>
+            <translation>設定使用者程式碼片段</translation>
         </message>
         <message>
             <source>Ctrl+K, Ctrl+T</source>
@@ -1990,6 +2227,18 @@ Decimal: %3</source>
         <message>
             <source>Ctrl+P</source>
             <translation>Ctrl+P</translation>
+        </message>
+        <message>
+            <source>New Search Editor</source>
+            <translation>新增搜尋編輯器</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+J</source>
+            <translation>Ctrl+Shift+J</translation>
+        </message>
+        <message>
+            <source>Open Search in Editor</source>
+            <translation>在編輯器中開啟搜尋</translation>
         </message>
         <message>
             <source>Explorer</source>
@@ -2170,6 +2419,42 @@ Decimal: %3</source>
         <message>
             <source>Find All References</source>
             <translation>尋找所有參考</translation>
+        </message>
+        <message>
+            <source>Go to Symbol in Workspace…</source>
+            <translation>移至工作區中的符號…</translation>
+        </message>
+        <message>
+            <source>Ctrl+T</source>
+            <translation>Ctrl+T</translation>
+        </message>
+        <message>
+            <source>Show Call Hierarchy</source>
+            <translation>顯示呼叫階層</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+H</source>
+            <translation>Shift+Alt+H</translation>
+        </message>
+        <message>
+            <source>Show Incoming Calls</source>
+            <translation>顯示來電呼叫</translation>
+        </message>
+        <message>
+            <source>Show Outgoing Calls</source>
+            <translation>顯示撥出呼叫</translation>
+        </message>
+        <message>
+            <source>Show Type Hierarchy</source>
+            <translation>顯示型別階層</translation>
+        </message>
+        <message>
+            <source>Show Supertypes</source>
+            <translation>顯示超型別</translation>
+        </message>
+        <message>
+            <source>Show Subtypes</source>
+            <translation>顯示子型別</translation>
         </message>
         <message>
             <source>Rename Symbol</source>
@@ -2698,20 +2983,6 @@ Decimal: %3</source>
             <translation>正在尋找 Python 直譯器…</translation>
         </message>
         <message>
-            <source>Enter interpreter path…</source>
-            <translation>輸入直譯器路徑…</translation>
-        </message>
-        <message>
-            <source>Create Virtual Environment (.venv)…</source>
-            <translation>建立虛擬環境 (.venv)…</translation>
-        </message>
-        <message numerus="yes">
-            <source>Select Python interpreter (%n found)</source>
-            <translation>
-                <numerusform>選取 Python 直譯器(找到 %n 個)</numerusform>
-            </translation>
-        </message>
-        <message>
             <source>Open a folder first</source>
             <translation>請先開啟資料夾</translation>
         </message>
@@ -3190,6 +3461,26 @@ Decimal: %3</source>
             <translation>選取編碼</translation>
         </message>
         <message>
+            <source>Could not open the workspace: %1</source>
+            <translation>無法開啟工作區: %1</translation>
+        </message>
+        <message>
+            <source>Add Folder to Workspace</source>
+            <translation>將資料夾新增至工作區</translation>
+        </message>
+        <message>
+            <source>Select a folder to remove from the workspace</source>
+            <translation>選取要從工作區移除的資料夾</translation>
+        </message>
+        <message>
+            <source>Save Workspace As</source>
+            <translation>另存工作區</translation>
+        </message>
+        <message>
+            <source>Could not save the workspace: %1</source>
+            <translation>無法儲存工作區: %1</translation>
+        </message>
+        <message>
             <source>%1: Current ↔ Incoming</source>
             <translation>%1: 目前 ↔ 傳入</translation>
         </message>
@@ -3200,6 +3491,10 @@ Decimal: %3</source>
         <message>
             <source>Incoming Change</source>
             <translation>傳入變更</translation>
+        </message>
+        <message>
+            <source>Search results (*.code-search)</source>
+            <translation>搜尋結果 (*.code-search)</translation>
         </message>
         <message>
             <source>%1 (Working Tree)</source>
@@ -3242,6 +3537,66 @@ Decimal: %3</source>
             <translation>比較對象</translation>
         </message>
         <message>
+            <source>The language server has no type hierarchy for this file</source>
+            <translation>此檔案的語言伺服器不提供型別階層</translation>
+        </message>
+        <message>
+            <source>The language server has no call hierarchy for this file</source>
+            <translation>此檔案的語言伺服器不提供呼叫階層</translation>
+        </message>
+        <message>
+            <source>No symbol at the cursor</source>
+            <translation>游標處沒有符號</translation>
+        </message>
+        <message>
+            <source>Open a file with a language server to search its symbols</source>
+            <translation>開啟有語言伺服器的檔案以搜尋其符號</translation>
+        </message>
+        <message>
+            <source>Search symbols in the workspace</source>
+            <translation>在工作區中搜尋符號</translation>
+        </message>
+        <message>
+            <source>Place your %1 snippets here. Each snippet has a name, a "prefix" that triggers it with Tab or in the suggestion list, a "body" and a "description". Use $1, $2 for tab stops, $0 for the final caret position, ${1:label} for placeholders (the same number is edited together) and ${1|one,two|} for choices.</source>
+            <translation>在此放置 %1 程式碼片段。每個程式碼片段都有名稱、以 Tab 或建議清單觸發的 "prefix"、"body" 和 "description"。$1、$2 是定位停駐點，$0 是最後的游標位置，${1:label} 是預留位置 (相同編號會一起編輯)，${1|one,two|} 是選項。</translation>
+        </message>
+        <message>
+            <source>New Global Snippets file…</source>
+            <translation>新增全域程式碼片段檔案…</translation>
+        </message>
+        <message>
+            <source>for every language</source>
+            <translation>適用於所有語言</translation>
+        </message>
+        <message>
+            <source>New Global Snippets file</source>
+            <translation>新增全域程式碼片段檔案</translation>
+        </message>
+        <message>
+            <source>File name</source>
+            <translation>檔案名稱</translation>
+        </message>
+        <message>
+            <source>global</source>
+            <translation>全域</translation>
+        </message>
+        <message>
+            <source>New Snippets file for '%1'…</source>
+            <translation>為「%1」新增程式碼片段檔案…</translation>
+        </message>
+        <message>
+            <source>New Snippets file</source>
+            <translation>新增程式碼片段檔案</translation>
+        </message>
+        <message>
+            <source>existing snippets</source>
+            <translation>現有的程式碼片段</translation>
+        </message>
+        <message>
+            <source>Select snippets file or create snippets</source>
+            <translation>選取或建立程式碼片段檔案</translation>
+        </message>
+        <message>
             <source>tasks.json has an error: %1</source>
             <translation>tasks.json 有錯誤: %1</translation>
         </message>
@@ -3250,12 +3605,34 @@ Decimal: %3</source>
             <translation>工作: %1</translation>
         </message>
         <message>
+            <source>Problem matcher: %1</source>
+            <translation>問題比對器: %1</translation>
+        </message>
+        <message>
             <source>Open a folder to run its tasks</source>
             <translation>開啟資料夾以執行其工作</translation>
         </message>
         <message>
             <source>Select the task to run</source>
             <translation>選取要執行的工作</translation>
+        </message>
+        <message>
+            <source>%1: %2 errors, %3 warnings</source>
+            <translation>%1: %2 個錯誤，%3 個警告</translation>
+        </message>
+        <message>
+            <source>Enter interpreter path…</source>
+            <translation>輸入直譯器路徑…</translation>
+        </message>
+        <message>
+            <source>Create Virtual Environment (.venv)…</source>
+            <translation>建立虛擬環境 (.venv)…</translation>
+        </message>
+        <message numerus="yes">
+            <source>Select Python interpreter (%n found)</source>
+            <translation>
+                <numerusform>選取 Python 直譯器(找到 %n 個)</numerusform>
+            </translation>
         </message>
         <message>
             <source>More…</source>
@@ -3316,6 +3693,1302 @@ Decimal: %3</source>
         <message>
             <source>Save with Encoding</source>
             <translation>以編碼儲存</translation>
+        </message>
+        <message>
+            <source>Text Case</source>
+            <translation>大小寫</translation>
+        </message>
+        <message>
+            <source>Encode / Decode</source>
+            <translation>編碼 / 解碼</translation>
+        </message>
+        <message>
+            <source>Hash</source>
+            <translation>雜湊</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>插入</translation>
+        </message>
+        <message>
+            <source>Whitespace &amp; Unicode</source>
+            <translation>空白與 Unicode</translation>
+        </message>
+        <message>
+            <source>JSON / CSV / XML</source>
+            <translation>JSON / CSV / XML</translation>
+        </message>
+        <message>
+            <source>Numbers &amp; Units</source>
+            <translation>數字與單位</translation>
+        </message>
+        <message>
+            <source>Markdown</source>
+            <translation>Markdown</translation>
+        </message>
+        <message>
+            <source>Transform to Constant Case</source>
+            <translation>轉換為常數命名法</translation>
+        </message>
+        <message>
+            <source>Transform to Dot Case</source>
+            <translation>轉換為點分命名法</translation>
+        </message>
+        <message>
+            <source>Transform to Path Case</source>
+            <translation>轉換為路徑命名法</translation>
+        </message>
+        <message>
+            <source>Transform to Train Case</source>
+            <translation>轉換為連字號首字大寫命名法</translation>
+        </message>
+        <message>
+            <source>Transform to Flat Case</source>
+            <translation>轉換為全小寫連寫</translation>
+        </message>
+        <message>
+            <source>Transform to Sentence Case</source>
+            <translation>轉換為句子大小寫</translation>
+        </message>
+        <message>
+            <source>Swap Case</source>
+            <translation>交換大小寫</translation>
+        </message>
+        <message>
+            <source>Capitalize First Letter</source>
+            <translation>首字母大寫</translation>
+        </message>
+        <message>
+            <source>Lowercase First Letter</source>
+            <translation>首字母小寫</translation>
+        </message>
+        <message>
+            <source>Base64 Encode</source>
+            <translation>Base64 編碼</translation>
+        </message>
+        <message>
+            <source>Base64 Decode</source>
+            <translation>Base64 解碼</translation>
+        </message>
+        <message>
+            <source>URL Encode</source>
+            <translation>URL 編碼</translation>
+        </message>
+        <message>
+            <source>URL Decode</source>
+            <translation>URL 解碼</translation>
+        </message>
+        <message>
+            <source>HTML Escape</source>
+            <translation>HTML 逸出</translation>
+        </message>
+        <message>
+            <source>HTML Unescape</source>
+            <translation>HTML 取消逸出</translation>
+        </message>
+        <message>
+            <source>Escape as JSON String</source>
+            <translation>逸出為 JSON 字串</translation>
+        </message>
+        <message>
+            <source>Unescape JSON String</source>
+            <translation>取消逸出 JSON 字串</translation>
+        </message>
+        <message>
+            <source>Escape Unicode (\uXXXX)</source>
+            <translation>Unicode 逸出 (\uXXXX)</translation>
+        </message>
+        <message>
+            <source>Unescape Unicode (\uXXXX)</source>
+            <translation>Unicode 取消逸出 (\uXXXX)</translation>
+        </message>
+        <message>
+            <source>Hex Encode</source>
+            <translation>十六進位編碼</translation>
+        </message>
+        <message>
+            <source>Hex Decode</source>
+            <translation>十六進位解碼</translation>
+        </message>
+        <message>
+            <source>ROT13</source>
+            <translation>ROT13</translation>
+        </message>
+        <message>
+            <source>Escape Regular Expression</source>
+            <translation>逸出規則運算式</translation>
+        </message>
+        <message>
+            <source>Decode JWT</source>
+            <translation>解碼 JWT</translation>
+        </message>
+        <message>
+            <source>MD5 Hash</source>
+            <translation>MD5 雜湊</translation>
+        </message>
+        <message>
+            <source>SHA-1 Hash</source>
+            <translation>SHA-1 雜湊</translation>
+        </message>
+        <message>
+            <source>SHA-256 Hash</source>
+            <translation>SHA-256 雜湊</translation>
+        </message>
+        <message>
+            <source>SHA-512 Hash</source>
+            <translation>SHA-512 雜湊</translation>
+        </message>
+        <message>
+            <source>SHA3-256 Hash</source>
+            <translation>SHA3-256 雜湊</translation>
+        </message>
+        <message>
+            <source>CRC32 Checksum</source>
+            <translation>CRC32 總和檢查碼</translation>
+        </message>
+        <message>
+            <source>Insert UUID</source>
+            <translation>插入 UUID</translation>
+        </message>
+        <message>
+            <source>Insert Date and Time (ISO 8601)</source>
+            <translation>插入日期和時間 (ISO 8601)</translation>
+        </message>
+        <message>
+            <source>Insert Date</source>
+            <translation>插入日期</translation>
+        </message>
+        <message>
+            <source>Insert Time</source>
+            <translation>插入時間</translation>
+        </message>
+        <message>
+            <source>Insert Unix Timestamp</source>
+            <translation>插入 Unix 時間戳記</translation>
+        </message>
+        <message>
+            <source>Insert Unix Timestamp (Milliseconds)</source>
+            <translation>插入 Unix 時間戳記 (毫秒)</translation>
+        </message>
+        <message>
+            <source>Insert Random Number</source>
+            <translation>插入隨機數字</translation>
+        </message>
+        <message>
+            <source>Insert Random String</source>
+            <translation>插入隨機字串</translation>
+        </message>
+        <message>
+            <source>Insert Strong Password</source>
+            <translation>插入強式密碼</translation>
+        </message>
+        <message>
+            <source>Insert Lorem Ipsum Sentence</source>
+            <translation>插入 Lorem Ipsum 句子</translation>
+        </message>
+        <message>
+            <source>Insert Lorem Ipsum Paragraph</source>
+            <translation>插入 Lorem Ipsum 段落</translation>
+        </message>
+        <message>
+            <source>Insert Sequence Numbers</source>
+            <translation>插入序號</translation>
+        </message>
+        <message>
+            <source>Insert File Name</source>
+            <translation>插入檔案名稱</translation>
+        </message>
+        <message>
+            <source>Insert File Path</source>
+            <translation>插入檔案路徑</translation>
+        </message>
+        <message>
+            <source>Unix Timestamp to Date</source>
+            <translation>Unix 時間戳記轉日期</translation>
+        </message>
+        <message>
+            <source>Date to Unix Timestamp</source>
+            <translation>日期轉 Unix 時間戳記</translation>
+        </message>
+        <message>
+            <source>Sort Lines (Ignore Case)</source>
+            <translation>排序行 (忽略大小寫)</translation>
+        </message>
+        <message>
+            <source>Sort Lines Naturally (Numbers in Order)</source>
+            <translation>自然排序行 (依數字順序)</translation>
+        </message>
+        <message>
+            <source>Sort Lines by Length</source>
+            <translation>依長度排序行</translation>
+        </message>
+        <message>
+            <source>Shuffle Lines</source>
+            <translation>隨機排列行</translation>
+        </message>
+        <message>
+            <source>Remove Empty Lines</source>
+            <translation>移除空白行</translation>
+        </message>
+        <message>
+            <source>Collapse Blank Lines</source>
+            <translation>合併連續空白行</translation>
+        </message>
+        <message>
+            <source>Number Lines</source>
+            <translation>為行編號</translation>
+        </message>
+        <message>
+            <source>Add Prefix to Lines…</source>
+            <translation>在行首新增文字…</translation>
+        </message>
+        <message>
+            <source>Add Suffix to Lines…</source>
+            <translation>在行尾新增文字…</translation>
+        </message>
+        <message>
+            <source>Wrap Lines in Quotes</source>
+            <translation>以引號括住行</translation>
+        </message>
+        <message>
+            <source>Join Lines With…</source>
+            <translation>以分隔符號合併行…</translation>
+        </message>
+        <message>
+            <source>Split Line At…</source>
+            <translation>依分隔符號分割行…</translation>
+        </message>
+        <message>
+            <source>Delete Lines Containing…</source>
+            <translation>刪除包含…的行</translation>
+        </message>
+        <message>
+            <source>Keep Lines Containing…</source>
+            <translation>只保留包含…的行</translation>
+        </message>
+        <message>
+            <source>Delete Debug Statements</source>
+            <translation>刪除偵錯陳述式</translation>
+        </message>
+        <message>
+            <source>Count Duplicate Lines</source>
+            <translation>計算重複行</translation>
+        </message>
+        <message>
+            <source>Align by Equals Sign</source>
+            <translation>依等號對齊</translation>
+        </message>
+        <message>
+            <source>Align by…</source>
+            <translation>依字元對齊…</translation>
+        </message>
+        <message>
+            <source>Reverse Characters</source>
+            <translation>反轉字元</translation>
+        </message>
+        <message>
+            <source>Reverse Words</source>
+            <translation>反轉單字</translation>
+        </message>
+        <message>
+            <source>Sort Words</source>
+            <translation>排序單字</translation>
+        </message>
+        <message>
+            <source>Wrap Paragraphs at Ruler</source>
+            <translation>在尺規處換行段落</translation>
+        </message>
+        <message>
+            <source>Unwrap Paragraphs</source>
+            <translation>取消段落換行</translation>
+        </message>
+        <message>
+            <source>Trim Leading Whitespace</source>
+            <translation>移除行首空白</translation>
+        </message>
+        <message>
+            <source>Trim Whitespace on Both Sides</source>
+            <translation>移除兩端空白</translation>
+        </message>
+        <message>
+            <source>Collapse Spaces</source>
+            <translation>合併空格</translation>
+        </message>
+        <message>
+            <source>Normalize Unicode (NFC)</source>
+            <translation>Unicode 正規化 (NFC)</translation>
+        </message>
+        <message>
+            <source>Remove Accents</source>
+            <translation>移除重音符號</translation>
+        </message>
+        <message>
+            <source>Full-Width to Half-Width</source>
+            <translation>全形轉半形</translation>
+        </message>
+        <message>
+            <source>Half-Width to Full-Width</source>
+            <translation>半形轉全形</translation>
+        </message>
+        <message>
+            <source>Straighten Quotes</source>
+            <translation>將引號改為直引號</translation>
+        </message>
+        <message>
+            <source>Remove Invisible Characters</source>
+            <translation>移除不可見字元</translation>
+        </message>
+        <message>
+            <source>Show Character Codes</source>
+            <translation>顯示字元碼</translation>
+        </message>
+        <message>
+            <source>Selection Statistics</source>
+            <translation>選取範圍統計</translation>
+        </message>
+        <message>
+            <source>Format JSON</source>
+            <translation>格式化 JSON</translation>
+        </message>
+        <message>
+            <source>Minify JSON</source>
+            <translation>壓縮 JSON</translation>
+        </message>
+        <message>
+            <source>Sort JSON Keys</source>
+            <translation>排序 JSON 索引鍵</translation>
+        </message>
+        <message>
+            <source>JSON to YAML</source>
+            <translation>JSON 轉 YAML</translation>
+        </message>
+        <message>
+            <source>CSV to Markdown Table</source>
+            <translation>CSV 轉 Markdown 表格</translation>
+        </message>
+        <message>
+            <source>CSV to JSON</source>
+            <translation>CSV 轉 JSON</translation>
+        </message>
+        <message>
+            <source>JSON to CSV</source>
+            <translation>JSON 轉 CSV</translation>
+        </message>
+        <message>
+            <source>TSV to CSV</source>
+            <translation>TSV 轉 CSV</translation>
+        </message>
+        <message>
+            <source>CSV to TSV</source>
+            <translation>CSV 轉 TSV</translation>
+        </message>
+        <message>
+            <source>Format XML</source>
+            <translation>格式化 XML</translation>
+        </message>
+        <message>
+            <source>Minify XML</source>
+            <translation>壓縮 XML</translation>
+        </message>
+        <message>
+            <source>Format CSS</source>
+            <translation>格式化 CSS</translation>
+        </message>
+        <message>
+            <source>Minify CSS</source>
+            <translation>壓縮 CSS</translation>
+        </message>
+        <message>
+            <source>Uppercase SQL Keywords</source>
+            <translation>SQL 關鍵字轉大寫</translation>
+        </message>
+        <message>
+            <source>Query String to JSON</source>
+            <translation>查詢字串轉 JSON</translation>
+        </message>
+        <message>
+            <source>Evaluate Math Expression</source>
+            <translation>計算數學運算式</translation>
+        </message>
+        <message>
+            <source>Sum and Average of Numbers</source>
+            <translation>數字的總和與平均</translation>
+        </message>
+        <message>
+            <source>Decimal to Hexadecimal</source>
+            <translation>十進位轉十六進位</translation>
+        </message>
+        <message>
+            <source>Hexadecimal to Decimal</source>
+            <translation>十六進位轉十進位</translation>
+        </message>
+        <message>
+            <source>Decimal to Binary</source>
+            <translation>十進位轉二進位</translation>
+        </message>
+        <message>
+            <source>Binary to Decimal</source>
+            <translation>二進位轉十進位</translation>
+        </message>
+        <message>
+            <source>Decimal to Octal</source>
+            <translation>十進位轉八進位</translation>
+        </message>
+        <message>
+            <source>Octal to Decimal</source>
+            <translation>八進位轉十進位</translation>
+        </message>
+        <message>
+            <source>Pixels to rem</source>
+            <translation>像素轉 rem</translation>
+        </message>
+        <message>
+            <source>rem to Pixels</source>
+            <translation>rem 轉像素</translation>
+        </message>
+        <message>
+            <source>Hex Color to RGB</source>
+            <translation>十六進位色彩轉 RGB</translation>
+        </message>
+        <message>
+            <source>RGB to Hex Color</source>
+            <translation>RGB 轉十六進位色彩</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Bold</source>
+            <translation>Markdown: 切換粗體</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Italic</source>
+            <translation>Markdown: 切換斜體</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Strikethrough</source>
+            <translation>Markdown: 切換刪除線</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Inline Code</source>
+            <translation>Markdown: 切換內嵌程式碼</translation>
+        </message>
+        <message>
+            <source>Markdown: Insert Link</source>
+            <translation>Markdown: 插入連結</translation>
+        </message>
+        <message>
+            <source>Markdown: Insert Image</source>
+            <translation>Markdown: 插入影像</translation>
+        </message>
+        <message>
+            <source>Markdown: Increase Heading Level</source>
+            <translation>Markdown: 提高標題層級</translation>
+        </message>
+        <message>
+            <source>Markdown: Decrease Heading Level</source>
+            <translation>Markdown: 降低標題層級</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Bullet List</source>
+            <translation>Markdown: 切換項目符號清單</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Numbered List</source>
+            <translation>Markdown: 切換編號清單</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Task List</source>
+            <translation>Markdown: 切換工作清單</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Task Done</source>
+            <translation>Markdown: 切換工作完成</translation>
+        </message>
+        <message>
+            <source>Markdown: Insert Table…</source>
+            <translation>Markdown: 插入表格…</translation>
+        </message>
+        <message>
+            <source>Markdown: Format Table</source>
+            <translation>Markdown: 格式化表格</translation>
+        </message>
+        <message>
+            <source>Markdown: Insert Table of Contents</source>
+            <translation>Markdown: 插入目錄</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Quote</source>
+            <translation>Markdown: 切換引文</translation>
+        </message>
+        <message>
+            <source>Markdown: Wrap in Code Block</source>
+            <translation>Markdown: 以程式碼區塊包住</translation>
+        </message>
+        <message>
+            <source>Insert Comment Banner</source>
+            <translation>插入註解橫幅</translation>
+        </message>
+        <message>
+            <source>Open Workspace Settings (JSON)</source>
+            <translation>開啟工作區設定 (JSON)</translation>
+        </message>
+        <message>
+            <source>Open a folder first: workspace settings live in its .vscode folder.</source>
+            <translation>請先開啟資料夾：工作區設定位於其 .vscode 資料夾中。</translation>
+        </message>
+        <message>
+            <source>Format Selection</source>
+            <translation>格式化選取範圍</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+F</source>
+            <translation>Ctrl+K, Ctrl+F</translation>
+        </message>
+        <message>
+            <source>Organize Imports</source>
+            <translation>整理匯入</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+O</source>
+            <translation>Shift+Alt+O</translation>
+        </message>
+        <message>
+            <source>Peek Definition</source>
+            <translation>查看定義</translation>
+        </message>
+        <message numerus="yes">
+            <source>  ·  %n word(s)</source>
+            <translation>
+                <numerusform>  ·  %n 個單字</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>recently used</source>
+            <translation>最近使用</translation>
+        </message>
+        <message>
+            <source>RYTE</source>
+            <translation>RYTE</translation>
+        </message>
+        <message>
+            <source>Open a folder that is a Git repository first.</source>
+            <translation>請先開啟 Git 存放庫資料夾。</translation>
+        </message>
+        <message>
+            <source>T&amp;ools</source>
+            <translation>工具(&amp;O)</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>編輯</translation>
+        </message>
+        <message>
+            <source>Increment Number</source>
+            <translation>遞增數字</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+=</source>
+            <translation>Ctrl+Alt+=</translation>
+        </message>
+        <message>
+            <source>Decrement Number</source>
+            <translation>遞減數字</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+-</source>
+            <translation>Ctrl+Alt+-</translation>
+        </message>
+        <message>
+            <source>Increment Number by 10</source>
+            <translation>數字加 10</translation>
+        </message>
+        <message>
+            <source>Decrement Number by 10</source>
+            <translation>數字減 10</translation>
+        </message>
+        <message>
+            <source>Increment Number by 0.1</source>
+            <translation>數字加 0.1</translation>
+        </message>
+        <message>
+            <source>Decrement Number by 0.1</source>
+            <translation>數字減 0.1</translation>
+        </message>
+        <message>
+            <source>Add Cursors to Line Ends</source>
+            <translation>在行尾新增游標</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+I</source>
+            <translation>Shift+Alt+I</translation>
+        </message>
+        <message>
+            <source>Cursor Undo</source>
+            <translation>游標復原</translation>
+        </message>
+        <message>
+            <source>Ctrl+U</source>
+            <translation>Ctrl+U</translation>
+        </message>
+        <message>
+            <source>Select Word</source>
+            <translation>選取單字</translation>
+        </message>
+        <message>
+            <source>Select Paragraph</source>
+            <translation>選取段落</translation>
+        </message>
+        <message>
+            <source>Delete All Left</source>
+            <translation>刪除左側全部</translation>
+        </message>
+        <message>
+            <source>Delete All Right</source>
+            <translation>刪除右側全部</translation>
+        </message>
+        <message>
+            <source>Transpose Characters</source>
+            <translation>交換字元</translation>
+        </message>
+        <message>
+            <source>Insert Documentation Comment</source>
+            <translation>插入文件註解</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+D</source>
+            <translation>Ctrl+Alt+D</translation>
+        </message>
+        <message>
+            <source>Pick Color…</source>
+            <translation>選擇色彩…</translation>
+        </message>
+        <message>
+            <source>Paste from Clipboard History…</source>
+            <translation>從剪貼簿歷程記錄貼上…</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+V</source>
+            <translation>Ctrl+Alt+V</translation>
+        </message>
+        <message>
+            <source>Paste as JSON String</source>
+            <translation>貼上為 JSON 字串</translation>
+        </message>
+        <message>
+            <source>Insert Symbol…</source>
+            <translation>插入符號…</translation>
+        </message>
+        <message>
+            <source>Trigger Inline Suggestion</source>
+            <translation>觸發內嵌建議</translation>
+        </message>
+        <message>
+            <source>Show Next Inline Suggestion</source>
+            <translation>顯示下一個內嵌建議</translation>
+        </message>
+        <message>
+            <source>Show Previous Inline Suggestion</source>
+            <translation>顯示上一個內嵌建議</translation>
+        </message>
+        <message>
+            <source>Accept Next Word of Inline Suggestion</source>
+            <translation>接受內嵌建議的下一個單字</translation>
+        </message>
+        <message>
+            <source>Accept Next Line of Inline Suggestion</source>
+            <translation>接受內嵌建議的下一行</translation>
+        </message>
+        <message>
+            <source>Bookmarks</source>
+            <translation>書籤</translation>
+        </message>
+        <message>
+            <source>Toggle Bookmark</source>
+            <translation>切換書籤</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+K</source>
+            <translation>Ctrl+Alt+K</translation>
+        </message>
+        <message>
+            <source>Next Bookmark</source>
+            <translation>下一個書籤</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+L</source>
+            <translation>Ctrl+Alt+L</translation>
+        </message>
+        <message>
+            <source>Previous Bookmark</source>
+            <translation>上一個書籤</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+J</source>
+            <translation>Ctrl+Alt+J</translation>
+        </message>
+        <message>
+            <source>List Bookmarks…</source>
+            <translation>列出書籤…</translation>
+        </message>
+        <message>
+            <source>Clear Bookmarks</source>
+            <translation>清除書籤</translation>
+        </message>
+        <message>
+            <source>HTML &amp;&amp; Emmet</source>
+            <translation>HTML &amp;&amp; Emmet</translation>
+        </message>
+        <message>
+            <source>Emmet: Wrap with Abbreviation…</source>
+            <translation>Emmet: 以縮寫包裝…</translation>
+        </message>
+        <message>
+            <source>Abbreviation (for example div.box or ul&gt;li*):</source>
+            <translation>縮寫 (例如 div.box 或 ul&gt;li*):</translation>
+        </message>
+        <message>
+            <source>"%1" is not an abbreviation RYTE understands.</source>
+            <translation>「%1」不是 RYTE 能理解的縮寫。</translation>
+        </message>
+        <message>
+            <source>Emmet: Remove Tag</source>
+            <translation>Emmet: 移除標籤</translation>
+        </message>
+        <message>
+            <source>Emmet: Go to Matching Pair</source>
+            <translation>Emmet: 移至對應組</translation>
+        </message>
+        <message>
+            <source>Emmet: Update Tag…</source>
+            <translation>Emmet: 更新標籤…</translation>
+        </message>
+        <message>
+            <source>New tag name:</source>
+            <translation>新標籤名稱:</translation>
+        </message>
+        <message>
+            <source>Navigation</source>
+            <translation>瀏覽</translation>
+        </message>
+        <message>
+            <source>Go Back</source>
+            <translation>返回</translation>
+        </message>
+        <message>
+            <source>Alt+Left</source>
+            <translation>Alt+Left</translation>
+        </message>
+        <message>
+            <source>Go Forward</source>
+            <translation>前進</translation>
+        </message>
+        <message>
+            <source>Alt+Right</source>
+            <translation>Alt+Right</translation>
+        </message>
+        <message>
+            <source>Go to Last Edit Location</source>
+            <translation>移至上次編輯位置</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+Q</source>
+            <translation>Ctrl+K, Ctrl+Q</translation>
+        </message>
+        <message>
+            <source>Find Next Selection</source>
+            <translation>尋找下一個選取項目</translation>
+        </message>
+        <message>
+            <source>Ctrl+F3</source>
+            <translation>Ctrl+F3</translation>
+        </message>
+        <message>
+            <source>Find Previous Selection</source>
+            <translation>尋找上一個選取項目</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+F3</source>
+            <translation>Ctrl+Shift+F3</translation>
+        </message>
+        <message>
+            <source>Open Path or Link at Cursor</source>
+            <translation>開啟游標處的路徑或連結</translation>
+        </message>
+        <message>
+            <source>There is no file path or link at the cursor.</source>
+            <translation>游標處沒有檔案路徑或連結。</translation>
+        </message>
+        <message>
+            <source>Find TODO and FIXME Comments</source>
+            <translation>尋找 TODO 和 FIXME 註解</translation>
+        </message>
+        <message>
+            <source>Editor Tabs</source>
+            <translation>編輯器索引標籤</translation>
+        </message>
+        <message>
+            <source>Close Editors to the Right</source>
+            <translation>關閉右側的編輯器</translation>
+        </message>
+        <message>
+            <source>Close Editors to the Left</source>
+            <translation>關閉左側的編輯器</translation>
+        </message>
+        <message>
+            <source>Pin / Unpin Editor</source>
+            <translation>釘選 / 取消釘選編輯器</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Shift+Enter</source>
+            <translation>Ctrl+K, Shift+Enter</translation>
+        </message>
+        <message>
+            <source>Move Editor Left</source>
+            <translation>將編輯器向左移</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+PgUp</source>
+            <translation>Ctrl+Shift+PgUp</translation>
+        </message>
+        <message>
+            <source>Move Editor Right</source>
+            <translation>將編輯器向右移</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+PgDown</source>
+            <translation>Ctrl+Shift+PgDown</translation>
+        </message>
+        <message>
+            <source>Toggle Maximized Editor</source>
+            <translation>切換最大化編輯器</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+M</source>
+            <translation>Ctrl+K, Ctrl+M</translation>
+        </message>
+        <message>
+            <source>Files</source>
+            <translation>檔案</translation>
+        </message>
+        <message>
+            <source>Duplicate File</source>
+            <translation>複製檔案副本</translation>
+        </message>
+        <message>
+            <source>Could not copy the file.</source>
+            <translation>無法複製檔案。</translation>
+        </message>
+        <message>
+            <source>New File from Selection</source>
+            <translation>從選取範圍新增檔案</translation>
+        </message>
+        <message>
+            <source>New Untitled File with Language…</source>
+            <translation>新增指定語言的未命名檔案…</translation>
+        </message>
+        <message>
+            <source>Rename Active File…</source>
+            <translation>重新命名使用中的檔案…</translation>
+        </message>
+        <message>
+            <source>New name:</source>
+            <translation>新名稱:</translation>
+        </message>
+        <message>
+            <source>Could not rename to %1.</source>
+            <translation>無法重新命名為 %1。</translation>
+        </message>
+        <message>
+            <source>Delete Active File</source>
+            <translation>刪除使用中的檔案</translation>
+        </message>
+        <message>
+            <source>Delete File</source>
+            <translation>刪除檔案</translation>
+        </message>
+        <message>
+            <source>Move %1 to the trash?</source>
+            <translation>要將 %1 移至資源回收筒嗎?</translation>
+        </message>
+        <message>
+            <source>Could not move the file to the trash.</source>
+            <translation>無法將檔案移至資源回收筒。</translation>
+        </message>
+        <message>
+            <source>Save without Formatting</source>
+            <translation>儲存但不格式化</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, S</source>
+            <translation>Ctrl+K, S</translation>
+        </message>
+        <message>
+            <source>Copy File Name</source>
+            <translation>複製檔案名稱</translation>
+        </message>
+        <message>
+            <source>Copy Line Reference</source>
+            <translation>複製行參考</translation>
+        </message>
+        <message>
+            <source>Copy as Markdown Code Block</source>
+            <translation>複製為 Markdown 程式碼區塊</translation>
+        </message>
+        <message>
+            <source>File Statistics</source>
+            <translation>檔案統計</translation>
+        </message>
+        <message>
+            <source>%1: %2 lines, %3 words, %4 characters, %5 on disk</source>
+            <translation>%1: %2 行，%3 個單字，%4 個字元，磁碟上 %5</translation>
+        </message>
+        <message>
+            <source>not saved</source>
+            <translation>未儲存</translation>
+        </message>
+        <message>
+            <source>Git</source>
+            <translation>Git</translation>
+        </message>
+        <message>
+            <source>Git: Copy Branch Name</source>
+            <translation>Git: 複製分支名稱</translation>
+        </message>
+        <message>
+            <source>Copied %1</source>
+            <translation>已複製 %1</translation>
+        </message>
+        <message>
+            <source>Open a file of a Git repository first.</source>
+            <translation>請先開啟 Git 存放庫中的檔案。</translation>
+        </message>
+        <message>
+            <source>This repository has no 'origin' remote.</source>
+            <translation>此存放庫沒有 'origin' 遠端。</translation>
+        </message>
+        <message>
+            <source>Git: Copy Remote File URL</source>
+            <translation>Git: 複製遠端檔案 URL</translation>
+        </message>
+        <message>
+            <source>Git: Open File on Remote</source>
+            <translation>Git: 在遠端開啟檔案</translation>
+        </message>
+        <message>
+            <source>Git: Stage All Changes</source>
+            <translation>Git: 暫存所有變更</translation>
+        </message>
+        <message>
+            <source>Staged all changes.</source>
+            <translation>已暫存所有變更。</translation>
+        </message>
+        <message>
+            <source>Git: Unstage All Changes</source>
+            <translation>Git: 取消暫存所有變更</translation>
+        </message>
+        <message>
+            <source>Unstaged all changes.</source>
+            <translation>已取消暫存所有變更。</translation>
+        </message>
+        <message>
+            <source>Git: Discard All Changes</source>
+            <translation>Git: 捨棄所有變更</translation>
+        </message>
+        <message>
+            <source>Discard All Changes</source>
+            <translation>捨棄所有變更</translation>
+        </message>
+        <message>
+            <source>Discard every change in tracked files? This cannot be undone.</source>
+            <translation>要捨棄已追蹤檔案中的所有變更嗎? 此動作無法復原。</translation>
+        </message>
+        <message>
+            <source>Discarded all changes.</source>
+            <translation>已捨棄所有變更。</translation>
+        </message>
+        <message>
+            <source>Git: Undo Last Commit</source>
+            <translation>Git: 復原上次認可</translation>
+        </message>
+        <message>
+            <source>Undo Last Commit</source>
+            <translation>復原上次認可</translation>
+        </message>
+        <message>
+            <source>Undo the last commit and keep its changes staged?</source>
+            <translation>要復原上次認可並將其變更保持在暫存狀態嗎?</translation>
+        </message>
+        <message>
+            <source>The last commit was undone; its changes are staged.</source>
+            <translation>已復原上次認可；其變更已暫存。</translation>
+        </message>
+        <message>
+            <source>Git: Amend Last Commit (Staged Changes)</source>
+            <translation>Git: 修改上次認可 (已暫存的變更)</translation>
+        </message>
+        <message>
+            <source>Added the staged changes to the last commit.</source>
+            <translation>已將暫存的變更加入上次認可。</translation>
+        </message>
+        <message>
+            <source>Git: Sync (Pull and Push)</source>
+            <translation>Git: 同步 (提取並推送)</translation>
+        </message>
+        <message>
+            <source>Git: Fetch and Prune</source>
+            <translation>Git: 擷取並清理 (prune)</translation>
+        </message>
+        <message>
+            <source>Fetched.</source>
+            <translation>已擷取。</translation>
+        </message>
+        <message>
+            <source>Git: Create Tag…</source>
+            <translation>Git: 建立標籤…</translation>
+        </message>
+        <message>
+            <source>Tag name:</source>
+            <translation>標籤名稱:</translation>
+        </message>
+        <message>
+            <source>Created tag %1.</source>
+            <translation>已建立標籤 %1。</translation>
+        </message>
+        <message>
+            <source>Git: Delete Tag…</source>
+            <translation>Git: 刪除標籤…</translation>
+        </message>
+        <message>
+            <source>Deleted tag %1.</source>
+            <translation>已刪除標籤 %1。</translation>
+        </message>
+        <message>
+            <source>There are no tags.</source>
+            <translation>沒有標籤。</translation>
+        </message>
+        <message>
+            <source>Pick a tag to delete</source>
+            <translation>選擇要刪除的標籤</translation>
+        </message>
+        <message>
+            <source>Git: Push Tags</source>
+            <translation>Git: 推送標籤</translation>
+        </message>
+        <message>
+            <source>Pushed the tags.</source>
+            <translation>已推送標籤。</translation>
+        </message>
+        <message>
+            <source>Git: Merge Branch…</source>
+            <translation>Git: 合併分支…</translation>
+        </message>
+        <message>
+            <source>Select a branch to merge into the current one</source>
+            <translation>選取要合併到目前分支的分支</translation>
+        </message>
+        <message>
+            <source>Merged %1.</source>
+            <translation>已合併 %1。</translation>
+        </message>
+        <message>
+            <source>Git: Rebase onto Branch…</source>
+            <translation>Git: 重定基底到分支…</translation>
+        </message>
+        <message>
+            <source>Select a branch to rebase onto</source>
+            <translation>選取要重定基底的目標分支</translation>
+        </message>
+        <message>
+            <source>Rebased onto %1.</source>
+            <translation>已重定基底到 %1。</translation>
+        </message>
+        <message>
+            <source>Git: Delete Branch…</source>
+            <translation>Git: 刪除分支…</translation>
+        </message>
+        <message>
+            <source>Select a branch to delete</source>
+            <translation>選取要刪除的分支</translation>
+        </message>
+        <message>
+            <source>Deleted branch %1.</source>
+            <translation>已刪除分支 %1。</translation>
+        </message>
+        <message>
+            <source>Git: Rename Branch…</source>
+            <translation>Git: 重新命名分支…</translation>
+        </message>
+        <message>
+            <source>New name for the current branch:</source>
+            <translation>目前分支的新名稱:</translation>
+        </message>
+        <message>
+            <source>Renamed the branch to %1.</source>
+            <translation>已將分支重新命名為 %1。</translation>
+        </message>
+        <message>
+            <source>Git: Add File to .gitignore</source>
+            <translation>Git: 將檔案新增到 .gitignore</translation>
+        </message>
+        <message>
+            <source>Added to .gitignore.</source>
+            <translation>已新增到 .gitignore。</translation>
+        </message>
+        <message>
+            <source>Git: Open .gitignore</source>
+            <translation>Git: 開啟 .gitignore</translation>
+        </message>
+        <message>
+            <source>Git: Show Commit Graph</source>
+            <translation>Git: 顯示認可圖</translation>
+        </message>
+        <message>
+            <source>Git Graph</source>
+            <translation>Git 圖</translation>
+        </message>
+        <message>
+            <source>Git: Show File History</source>
+            <translation>Git: 顯示檔案歷程記錄</translation>
+        </message>
+        <message>
+            <source>History of %1</source>
+            <translation>%1 的歷程記錄</translation>
+        </message>
+        <message>
+            <source>Toggles</source>
+            <translation>切換</translation>
+        </message>
+        <message>
+            <source>%1: on</source>
+            <translation>%1: 開</translation>
+        </message>
+        <message>
+            <source>%1: off</source>
+            <translation>%1: 關</translation>
+        </message>
+        <message>
+            <source>Toggle Render Whitespace</source>
+            <translation>切換轉譯空白字元</translation>
+        </message>
+        <message>
+            <source>Toggle Line Numbers</source>
+            <translation>切換行號</translation>
+        </message>
+        <message>
+            <source>Toggle Inlay Hints</source>
+            <translation>切換內嵌提示</translation>
+        </message>
+        <message>
+            <source>Toggle Auto Save</source>
+            <translation>切換自動儲存</translation>
+        </message>
+        <message>
+            <source>Toggle Sticky Scroll</source>
+            <translation>切換自黏捲動</translation>
+        </message>
+        <message>
+            <source>Toggle Bracket Pair Colorization</source>
+            <translation>切換括號配對著色</translation>
+        </message>
+        <message>
+            <source>Toggle Inline Suggestions</source>
+            <translation>切換內嵌建議</translation>
+        </message>
+        <message>
+            <source>Toggle Code Lens</source>
+            <translation>切換 CodeLens</translation>
+        </message>
+        <message>
+            <source>Toggle Semantic Highlighting</source>
+            <translation>切換語意醒目提示</translation>
+        </message>
+        <message>
+            <source>Toggle Indent Guides</source>
+            <translation>切換縮排輔助線</translation>
+        </message>
+        <message>
+            <source>Toggle Rainbow Indent Guides</source>
+            <translation>切換彩虹縮排輔助線</translation>
+        </message>
+        <message>
+            <source>Toggle Color Decorators</source>
+            <translation>切換色彩裝飾項目</translation>
+        </message>
+        <message>
+            <source>Toggle Trailing Whitespace Highlight</source>
+            <translation>切換尾端空白醒目提示</translation>
+        </message>
+        <message>
+            <source>Toggle TODO Highlight</source>
+            <translation>切換 TODO 醒目提示</translation>
+        </message>
+        <message>
+            <source>Toggle Typewriter Scrolling</source>
+            <translation>切換打字機捲動</translation>
+        </message>
+        <message>
+            <source>Toggle Format on Save</source>
+            <translation>切換儲存時格式化</translation>
+        </message>
+        <message>
+            <source>Toggle Control Characters</source>
+            <translation>切換控制字元</translation>
+        </message>
+        <message>
+            <source>Toggle Suggestion Preview</source>
+            <translation>切換建議預覽</translation>
+        </message>
+        <message>
+            <source>Toggle Auto Closing Tags</source>
+            <translation>切換自動關閉標籤</translation>
+        </message>
+        <message>
+            <source>Toggle Linked Tag Editing</source>
+            <translation>切換連結標籤編輯</translation>
+        </message>
+        <message>
+            <source>Toggle Word Count in Status Bar</source>
+            <translation>切換狀態列字數</translation>
+        </message>
+        <message>
+            <source>Toggle Read-Only Editor</source>
+            <translation>切換唯讀編輯器</translation>
+        </message>
+        <message>
+            <source>The editor is read-only.</source>
+            <translation>編輯器為唯讀。</translation>
+        </message>
+        <message>
+            <source>The editor can be edited.</source>
+            <translation>編輯器可以編輯。</translation>
+        </message>
+        <message>
+            <source>Nothing has been copied yet.</source>
+            <translation>還沒有複製任何內容。</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n lines</source>
+            <translation>
+                <numerusform>%n 行</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Paste from clipboard history</source>
+            <translation>從剪貼簿歷程記錄貼上</translation>
+        </message>
+        <message>
+            <source>Insert a symbol (type its code, like 2192)</source>
+            <translation>插入符號 (輸入代碼，如 2192)</translation>
+        </message>
+        <message>
+            <source>(empty line)</source>
+            <translation>(空白行)</translation>
+        </message>
+        <message>
+            <source>No bookmarks. Ctrl+Alt+K adds one.</source>
+            <translation>沒有書籤。按 Ctrl+Alt+K 新增。</translation>
+        </message>
+        <message>
+            <source>Go to a bookmark</source>
+            <translation>移至書籤</translation>
         </message>
     </context>
     <context>
@@ -3657,6 +5330,29 @@ Requires %1</source>
         </message>
     </context>
     <context>
+        <name>Pty</name>
+        <message>
+            <source>This version of Windows has no pseudo console (ConPTY).</source>
+            <translation>此版本的 Windows 沒有虛擬主控台 (ConPTY)。</translation>
+        </message>
+        <message>
+            <source>Could not create pipes.</source>
+            <translation>無法建立管道。</translation>
+        </message>
+        <message>
+            <source>Could not create the pseudo console.</source>
+            <translation>無法建立虛擬主控台。</translation>
+        </message>
+        <message>
+            <source>Could not start %1 (error %2).</source>
+            <translation>無法啟動 %1 (錯誤 %2)。</translation>
+        </message>
+        <message>
+            <source>Could not create a pseudo terminal: %1</source>
+            <translation>無法建立虛擬終端機: %1</translation>
+        </message>
+    </context>
+    <context>
         <name>QObject</name>
         <message>
             <source>found</source>
@@ -3685,6 +5381,73 @@ Requires %1</source>
         <message>
             <source>New Tab</source>
             <translation>新分頁</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchEditorTab</name>
+        <message>
+            <source>Search (Enter to search)</source>
+            <translation>搜尋 (按 Enter 搜尋)</translation>
+        </message>
+        <message>
+            <source>Match Case</source>
+            <translation>大小寫須相符</translation>
+        </message>
+        <message>
+            <source>Match Whole Word</source>
+            <translation>全字拼寫須相符</translation>
+        </message>
+        <message>
+            <source>Use Regular Expression</source>
+            <translation>使用規則運算式</translation>
+        </message>
+        <message>
+            <source>Context: </source>
+            <translation>前後文: </translation>
+        </message>
+        <message>
+            <source>Lines of context around each result</source>
+            <translation>每個結果周圍顯示的行數</translation>
+        </message>
+        <message>
+            <source>Files to include, e.g. *.cpp, ./src/**</source>
+            <translation>要包含的檔案，例如 *.cpp, ./src/**</translation>
+        </message>
+        <message>
+            <source>Files to exclude, e.g. build/*, *.min.js</source>
+            <translation>要排除的檔案，例如 build/*, *.min.js</translation>
+        </message>
+        <message>
+            <source>Search</source>
+            <translation>搜尋</translation>
+        </message>
+        <message>
+            <source>Search: %1</source>
+            <translation>搜尋: %1</translation>
+        </message>
+        <message>
+            <source>Open a folder to search</source>
+            <translation>開啟資料夾以搜尋</translation>
+        </message>
+        <message>
+            <source>Invalid regular expression: %1</source>
+            <translation>無效的規則運算式: %1</translation>
+        </message>
+        <message>
+            <source>Searching…</source>
+            <translation>正在搜尋…</translation>
+        </message>
+        <message>
+            <source>%1 results - %2 files</source>
+            <translation>%1 個結果 - %2 個檔案</translation>
+        </message>
+        <message>
+            <source>No results</source>
+            <translation>沒有結果</translation>
+        </message>
+        <message>
+            <source>%1 results in %2 files</source>
+            <translation>%2 個檔案中有 %1 個結果</translation>
         </message>
     </context>
     <context>
@@ -3720,6 +5483,10 @@ Requires %1</source>
         <message>
             <source>Toggle Replace</source>
             <translation>切換取代</translation>
+        </message>
+        <message>
+            <source>Open in Editor</source>
+            <translation>在編輯器中開啟</translation>
         </message>
         <message>
             <source>Match Case</source>
@@ -4083,6 +5850,54 @@ Requires %1</source>
             <translation>在邊界顯示新增、修改和刪除的行。</translation>
         </message>
         <message>
+            <source>Semantic Highlighting</source>
+            <translation>語意醒目提示</translation>
+        </message>
+        <message>
+            <source>Color code with the language server's knowledge of each name (types, functions, parameters, macros, deprecated symbols).</source>
+            <translation>依語言伺服器對每個名稱的了解 (型別、函式、參數、巨集、已淘汰的符號) 為程式碼上色。</translation>
+        </message>
+        <message>
+            <source>Italic Parameters</source>
+            <translation>參數使用斜體</translation>
+        </message>
+        <message>
+            <source>Show function parameters in italics (semantic highlighting).</source>
+            <translation>以斜體顯示函式參數 (語意醒目提示)。</translation>
+        </message>
+        <message>
+            <source>Inlay Hints</source>
+            <translation>內嵌提示</translation>
+        </message>
+        <message>
+            <source>Show parameter names and inferred types from the language server inside the code.</source>
+            <translation>在程式碼中顯示語言伺服器提供的參數名稱和推斷型別。</translation>
+        </message>
+        <message>
+            <source>Inlay Hints: Parameter Names</source>
+            <translation>內嵌提示: 參數名稱</translation>
+        </message>
+        <message>
+            <source>Show parameter names before call arguments.</source>
+            <translation>在呼叫引數前顯示參數名稱。</translation>
+        </message>
+        <message>
+            <source>Inlay Hints: Types</source>
+            <translation>內嵌提示: 型別</translation>
+        </message>
+        <message>
+            <source>Show inferred types of variables and return values.</source>
+            <translation>顯示變數和傳回值的推斷型別。</translation>
+        </message>
+        <message>
+            <source>Code Lens</source>
+            <translation>CodeLens</translation>
+        </message>
+        <message>
+            <source>Show actionable information from the language server (references, implementations, run / debug) at the end of declarations.</source>
+            <translation>在宣告結尾顯示來自語言伺服器的可操作資訊 (參考、實作、執行/偵錯)。</translation>
+        </message>
+        <message>
             <source>Editor: Cursor &amp; Selection</source>
             <translation>編輯器：游標與選取</translation>
         </message>
@@ -4337,6 +6152,34 @@ Requires %1</source>
         <message>
             <source>Expand snippet prefixes with Tab and offer snippets in suggestions.</source>
             <translation>用 Tab 展開程式碼片段前置詞，並在建議中提供程式碼片段。</translation>
+        </message>
+        <message>
+            <source>Tab Completion</source>
+            <translation>Tab 完成</translation>
+        </message>
+        <message>
+            <source>What Tab does after a word when no suggestion list is open.</source>
+            <translation>建議清單關閉時，在單字後按 Tab 的行為。</translation>
+        </message>
+        <message>
+            <source>Insert the best matching suggestion</source>
+            <translation>插入最相符的建議</translation>
+        </message>
+        <message>
+            <source>Expand snippet prefixes only</source>
+            <translation>僅展開程式碼片段前置詞</translation>
+        </message>
+        <message>
+            <source>Insert a tab</source>
+            <translation>插入定位字元</translation>
+        </message>
+        <message>
+            <source>Highlight Snippet Placeholders</source>
+            <translation>醒目提示程式碼片段預留位置</translation>
+        </message>
+        <message>
+            <source>Shade the placeholders of an inserted snippet; Tab and Shift+Tab move between them, Escape leaves the snippet.</source>
+            <translation>為插入的程式碼片段預留位置加上淡色底紋；Tab 和 Shift+Tab 在預留位置間移動，Esc 離開程式碼片段。</translation>
         </message>
         <message>
             <source>Space After Comment Marker</source>
@@ -4811,6 +6654,14 @@ Requires %1</source>
             <translation>依 Git 狀態為檔案名稱上色。</translation>
         </message>
         <message>
+            <source>Decoration Badges</source>
+            <translation>裝飾徽章</translation>
+        </message>
+        <message>
+            <source>Show a letter after changed file names (M modified, U untracked, A added, D deleted, ! conflict) and the number of problems.</source>
+            <translation>在已變更的檔案名稱後顯示字母（M 已修改、U 未追蹤、A 已新增、D 已刪除、! 衝突）和問題數量。</translation>
+        </message>
+        <message>
             <source>File Icons</source>
             <translation>檔案圖示</translation>
         </message>
@@ -4901,6 +6752,14 @@ Requires %1</source>
         <message>
             <source>Start search with regular expressions enabled.</source>
             <translation>開始搜尋時啟用規則運算式。</translation>
+        </message>
+        <message>
+            <source>Search Editor Context Lines</source>
+            <translation>搜尋編輯器前後文行數</translation>
+        </message>
+        <message>
+            <source>Lines of context shown around each result in a new search editor.</source>
+            <translation>新搜尋編輯器中每個結果周圍顯示的行數。</translation>
         </message>
         <message>
             <source>Smart Case</source>
@@ -5049,6 +6908,22 @@ Requires %1</source>
         <message>
             <source>Activate the most recently used tab after closing one.</source>
             <translation>關閉索引標籤後啟用最近使用的索引標籤。</translation>
+        </message>
+        <message>
+            <source>Tab Decoration Colors</source>
+            <translation>索引標籤裝飾色彩</translation>
+        </message>
+        <message>
+            <source>Color editor tab titles by problems and git status, like the explorer.</source>
+            <translation>像檔案總管一樣，依問題和 Git 狀態為編輯器索引標籤標題上色。</translation>
+        </message>
+        <message>
+            <source>Tab Decoration Badges</source>
+            <translation>索引標籤裝飾徽章</translation>
+        </message>
+        <message>
+            <source>Show the M / U letter and problem count on editor tabs.</source>
+            <translation>在編輯器索引標籤上顯示 M / U 字母和問題數量。</translation>
         </message>
         <message>
             <source>Status Bar</source>
@@ -5261,6 +7136,22 @@ Requires %1</source>
         <message>
             <source>Open the Problems panel when errors appear.</source>
             <translation>發生錯誤時開啟問題面板。</translation>
+        </message>
+        <message>
+            <source>Problems from Output</source>
+            <translation>從輸出中尋找問題</translation>
+        </message>
+        <message>
+            <source>Read errors and warnings from the output of Run, build and tasks without a problemMatcher (gcc, clang, MSVC, tsc, rustc, Python, javac, kotlinc, go, CMake).</source>
+            <translation>從沒有 problemMatcher 的執行、建置和工作的輸出中讀取錯誤和警告 (gcc、clang、MSVC、tsc、rustc、Python、javac、kotlinc、go、CMake)。</translation>
+        </message>
+        <message>
+            <source>Problems on File Names</source>
+            <translation>在檔案名稱上顯示問題</translation>
+        </message>
+        <message>
+            <source>Color files with errors red and files with warnings yellow in the explorer, open editors and tabs. Folders take the color of what they contain.</source>
+            <translation>在檔案總管、開啟的編輯器和索引標籤中，有錯誤的檔案顯示為紅色，有警告的檔案顯示為黃色。資料夾採用其內容的色彩。</translation>
         </message>
         <message>
             <source>Window</source>
@@ -5527,12 +7418,24 @@ Requires %1</source>
             <translation>終端機</translation>
         </message>
         <message>
-            <source>Shell</source>
-            <translation>Shell</translation>
+            <source>Terminal Type</source>
+            <translation>終端機類型</translation>
         </message>
         <message>
-            <source>Program used to run terminal commands. Empty uses cmd.exe (Windows) or your login shell.</source>
-            <translation>用來執行終端機命令的程式。空白則使用 cmd.exe (Windows) 或登入 shell。</translation>
+            <source>How the terminal runs programs.</source>
+            <translation>終端機執行程式的方式。</translation>
+        </message>
+        <message>
+            <source>Real terminal (pseudo console)</source>
+            <translation>真正的終端機 (虛擬主控台)</translation>
+        </message>
+        <message>
+            <source>Simple command runner</source>
+            <translation>簡單命令執行器</translation>
+        </message>
+        <message>
+            <source>Shell</source>
+            <translation>Shell</translation>
         </message>
         <message>
             <source>Shell Arguments</source>
@@ -5629,6 +7532,106 @@ Requires %1</source>
         <message>
             <source>Show colors and bold text from program output.</source>
             <translation>顯示程式輸出中的色彩和粗體。</translation>
+        </message>
+        <message>
+            <source>Shell Integration</source>
+            <translation>Shell 整合</translation>
+        </message>
+        <message>
+            <source>Let zsh, bash and PowerShell tell RYTE the current folder, when commands start and finish, and their exit codes.</source>
+            <translation>讓 zsh、bash 和 PowerShell 告訴 RYTE 目前的資料夾、命令的開始與結束以及結束代碼。</translation>
+        </message>
+        <message>
+            <source>Login Shell</source>
+            <translation>登入 Shell</translation>
+        </message>
+        <message>
+            <source>Start new terminals as login shells on Linux (always on macOS).</source>
+            <translation>在 Linux 上以登入 Shell 啟動新的終端機 (macOS 上一律如此)。</translation>
+        </message>
+        <message>
+            <source>Shape of the terminal cursor (programs can change it).</source>
+            <translation>終端機游標的形狀 (程式可以變更)。</translation>
+        </message>
+        <message>
+            <source>Line Height</source>
+            <translation>行高</translation>
+        </message>
+        <message>
+            <source>Height of terminal lines relative to the font.</source>
+            <translation>終端機行相對於字型的高度。</translation>
+        </message>
+        <message>
+            <source>Bold in Bright Colors</source>
+            <translation>粗體使用亮色</translation>
+        </message>
+        <message>
+            <source>Show bold text in the bright variant of its color.</source>
+            <translation>以色彩的亮色版本顯示粗體文字。</translation>
+        </message>
+        <message>
+            <source>Option Key as Meta</source>
+            <translation>Option 鍵作為 Meta</translation>
+        </message>
+        <message>
+            <source>On macOS, send Option+key as Esc+key (Meta) instead of typing special characters.</source>
+            <translation>在 macOS 上，將 Option+鍵以 Esc+鍵 (Meta) 傳送，而不是輸入特殊字元。</translation>
+        </message>
+        <message>
+            <source>Send Shortcuts to Shell</source>
+            <translation>將快速鍵傳送到 Shell</translation>
+        </message>
+        <message>
+            <source>Give every key to the terminal, including RYTE's shortcuts such as Ctrl+P.</source>
+            <translation>將所有按鍵傳送到終端機，包括 Ctrl+P 等 RYTE 快速鍵。</translation>
+        </message>
+        <message>
+            <source>Right Click</source>
+            <translation>按右鍵</translation>
+        </message>
+        <message>
+            <source>What right-clicking the terminal does.</source>
+            <translation>在終端機上按右鍵時的動作。</translation>
+        </message>
+        <message>
+            <source>Show a menu</source>
+            <translation>顯示功能表</translation>
+        </message>
+        <message>
+            <source>Copy the selection, or paste</source>
+            <translation>複製選取範圍或貼上</translation>
+        </message>
+        <message>
+            <source>Open Links Without Modifier</source>
+            <translation>不按修飾鍵開啟連結</translation>
+        </message>
+        <message>
+            <source>Open file paths and web addresses with a plain click instead of Ctrl/Cmd+click.</source>
+            <translation>直接按一下 (而不是 Ctrl/Cmd+按一下) 開啟檔案路徑和網址。</translation>
+        </message>
+        <message>
+            <source>Wheel Sensitivity</source>
+            <translation>滾輪靈敏度</translation>
+        </message>
+        <message>
+            <source>Multiplier for scrolling the terminal with the mouse wheel.</source>
+            <translation>用滑鼠滾輪捲動終端機時的倍率。</translation>
+        </message>
+        <message>
+            <source>Scroll on Input</source>
+            <translation>輸入時捲動</translation>
+        </message>
+        <message>
+            <source>Jump to the bottom when typing.</source>
+            <translation>輸入時跳到最底部。</translation>
+        </message>
+        <message>
+            <source>Bell</source>
+            <translation>響鈴</translation>
+        </message>
+        <message>
+            <source>Play the system sound when a program rings the bell.</source>
+            <translation>程式響鈴時播放系統音效。</translation>
         </message>
         <message>
             <source>Git</source>
@@ -7091,6 +9094,10 @@ Requires %1</source>
             <translation>在資料夾下方顯示「時間軸」區段 (使用中檔案的本機記錄與 Git 認可)。</translation>
         </message>
         <message>
+            <source>Shell program. Empty uses PowerShell for new terminals and cmd.exe for commands on Windows, and your login shell on macOS.</source>
+            <translation>Shell 程式。留白時，Windows 上新終端機使用 PowerShell、命令使用 cmd.exe，macOS 上使用登入 Shell。</translation>
+        </message>
+        <message>
             <source>Blame Annotations</source>
             <translation>Blame 註解</translation>
         </message>
@@ -7109,6 +9116,706 @@ Requires %1</source>
         <message>
             <source>Lines that differ only in leading or trailing whitespace count as unchanged.</source>
             <translation>只有開頭或結尾空白不同的行視為未變更。</translation>
+        </message>
+        <message>
+            <source>Rainbow Indent Guides</source>
+            <translation>彩虹縮排輔助線</translation>
+        </message>
+        <message>
+            <source>Give each indentation level's guide its own color.</source>
+            <translation>為每個縮排層級的輔助線使用不同色彩。</translation>
+        </message>
+        <message>
+            <source>Color Decorators</source>
+            <translation>色彩裝飾項目</translation>
+        </message>
+        <message>
+            <source>Underline #hex and rgb() colors in their own color; Tools › Editing › Pick Color changes them.</source>
+            <translation>以色彩本身為 #hex 和 rgb() 色彩加底線；可透過 工具 › 編輯 › 選擇色彩 變更。</translation>
+        </message>
+        <message>
+            <source>Highlight Trailing Whitespace</source>
+            <translation>醒目提示尾端空白</translation>
+        </message>
+        <message>
+            <source>Shade spaces and tabs at the end of lines (not on the line being edited).</source>
+            <translation>為行尾的空格和定位字元加上網底 (正在編輯的行除外)。</translation>
+        </message>
+        <message>
+            <source>Ignore Blank Lines</source>
+            <translation>忽略空白行</translation>
+        </message>
+        <message>
+            <source>Lines with only whitespace are not shaded as trailing whitespace.</source>
+            <translation>只有空白的行不視為尾端空白。</translation>
+        </message>
+        <message>
+            <source>Highlight TODO Comments</source>
+            <translation>醒目提示 TODO 註解</translation>
+        </message>
+        <message>
+            <source>Highlight TODO, FIXME, HACK, XXX, BUG and NOTE in comments.</source>
+            <translation>醒目提示註解中的 TODO、FIXME、HACK、XXX、BUG 和 NOTE。</translation>
+        </message>
+        <message>
+            <source>Typewriter Scrolling</source>
+            <translation>打字機捲動</translation>
+        </message>
+        <message>
+            <source>Keep the line with the cursor in the middle of the editor.</source>
+            <translation>讓游標所在行保持在編輯器中央。</translation>
+        </message>
+        <message>
+            <source>Word Suggestions From</source>
+            <translation>單字建議來源</translation>
+        </message>
+        <message>
+            <source>Which open documents word-based suggestions come from.</source>
+            <translation>單字建議來自哪些開啟的文件。</translation>
+        </message>
+        <message>
+            <source>The current document</source>
+            <translation>目前的文件</translation>
+        </message>
+        <message>
+            <source>Open documents of the same language</source>
+            <translation>相同語言的開啟文件</translation>
+        </message>
+        <message>
+            <source>All open documents</source>
+            <translation>所有開啟的文件</translation>
+        </message>
+        <message>
+            <source>Suggestion Selection</source>
+            <translation>建議選取</translation>
+        </message>
+        <message>
+            <source>Which suggestion is selected when the list opens.</source>
+            <translation>清單開啟時選取哪個建議。</translation>
+        </message>
+        <message>
+            <source>The best match</source>
+            <translation>最符合的項目</translation>
+        </message>
+        <message>
+            <source>The most recently used</source>
+            <translation>最近使用的項目</translation>
+        </message>
+        <message>
+            <source>The one last used for the same typed text</source>
+            <translation>上次對相同輸入使用的項目</translation>
+        </message>
+        <message>
+            <source>Preview Suggestion</source>
+            <translation>預覽建議</translation>
+        </message>
+        <message>
+            <source>Show the rest of the selected suggestion as ghost text in the editor.</source>
+            <translation>在編輯器中以灰色的幽靈文字顯示所選建議的其餘部分。</translation>
+        </message>
+        <message>
+            <source>Details on Every Row</source>
+            <translation>每一列都顯示詳細資料</translation>
+        </message>
+        <message>
+            <source>Show the type or signature on every suggestion row, not only the selected one.</source>
+            <translation>在每個建議列 (而不只是選取列) 顯示類型或簽章。</translation>
+        </message>
+        <message>
+            <source>Suggestion Insert Mode</source>
+            <translation>建議插入模式</translation>
+        </message>
+        <message>
+            <source>What accepting a suggestion in the middle of a word does.</source>
+            <translation>在單字中間接受建議時的行為。</translation>
+        </message>
+        <message>
+            <source>Insert, keeping the text after the caret</source>
+            <translation>插入，保留游標後的文字</translation>
+        </message>
+        <message>
+            <source>Replace the rest of the word</source>
+            <translation>取代單字的其餘部分</translation>
+        </message>
+        <message>
+            <source>Accept on Commit Characters</source>
+            <translation>以認可字元接受</translation>
+        </message>
+        <message>
+            <source>Characters the language server names (such as '.' or '(') accept the selected suggestion and are typed after it.</source>
+            <translation>輸入語言伺服器指定的字元 (例如 '.' 或 '(') 會接受所選建議並接著輸入該字元。</translation>
+        </message>
+        <message>
+            <source>Path Suggestions</source>
+            <translation>路徑建議</translation>
+        </message>
+        <message>
+            <source>Inside a string that looks like a path (./, ../, folder/), suggest the files and folders there.</source>
+            <translation>在看起來像路徑的字串 (./、../、folder/) 中，建議該位置的檔案和資料夾。</translation>
+        </message>
+        <message>
+            <source>Nearby Words First</source>
+            <translation>優先附近的單字</translation>
+        </message>
+        <message>
+            <source>Rank words that appear close to the caret higher.</source>
+            <translation>離游標較近的單字排名較高。</translation>
+        </message>
+        <message>
+            <source>Inline Suggestions</source>
+            <translation>內嵌建議</translation>
+        </message>
+        <message>
+            <source>Show what probably comes next as grey ghost text; Tab accepts, Ctrl+Right accepts one word, Escape hides it, Alt+] and Alt+[ show other suggestions, Alt+\ asks for one.</source>
+            <translation>以灰色幽靈文字顯示接下來可能的內容；Tab 接受，Ctrl+Right 接受一個單字，Esc 隱藏，Alt+] 和 Alt+[ 顯示其他建議，Alt+\ 要求建議。</translation>
+        </message>
+        <message>
+            <source>Inline Suggestion Delay</source>
+            <translation>內嵌建議延遲</translation>
+        </message>
+        <message>
+            <source>Milliseconds after typing before an inline suggestion appears.</source>
+            <translation>輸入後顯示內嵌建議前等待的毫秒數。</translation>
+        </message>
+        <message>
+            <source>Local Inline Suggestions</source>
+            <translation>本機內嵌建議</translation>
+        </message>
+        <message>
+            <source>Suggest from patterns in the open files (repeated lines with the names changed, and a model of the code you write). Works offline.</source>
+            <translation>依據開啟檔案中的模式 (僅名稱不同的重複行，以及從您撰寫的程式碼學到的模型) 提供建議。可離線使用。</translation>
+        </message>
+        <message>
+            <source>Language Server Inline Suggestions</source>
+            <translation>語言伺服器內嵌建議</translation>
+        </message>
+        <message>
+            <source>Ask the language server for inline completions when it offers them.</source>
+            <translation>語言伺服器支援時要求內嵌完成。</translation>
+        </message>
+        <message>
+            <source>Inline Suggestion Lines</source>
+            <translation>內嵌建議行數</translation>
+        </message>
+        <message>
+            <source>The most lines an inline suggestion shows.</source>
+            <translation>內嵌建議最多顯示的行數。</translation>
+        </message>
+        <message>
+            <source>AI</source>
+            <translation>AI</translation>
+        </message>
+        <message>
+            <source>AI Inline Suggestions</source>
+            <translation>AI 內嵌建議</translation>
+        </message>
+        <message>
+            <source>Ask an AI model for inline suggestions as well. Claude sends the code around the caret to Anthropic; Ollama runs a model on this computer.</source>
+            <translation>也向 AI 模型要求內嵌建議。Claude 會將游標附近的程式碼傳送給 Anthropic；Ollama 在這台電腦上執行模型。</translation>
+        </message>
+        <message>
+            <source>Claude (Anthropic API)</source>
+            <translation>Claude (Anthropic API)</translation>
+        </message>
+        <message>
+            <source>Ollama (local model)</source>
+            <translation>Ollama (本機模型)</translation>
+        </message>
+        <message>
+            <source>Anthropic API Key</source>
+            <translation>Anthropic API 金鑰</translation>
+        </message>
+        <message>
+            <source>Key for the Claude API (console.anthropic.com). When empty, the ANTHROPIC_API_KEY environment variable is used.</source>
+            <translation>Claude API 的金鑰 (console.anthropic.com)。空白時使用 ANTHROPIC_API_KEY 環境變數。</translation>
+        </message>
+        <message>
+            <source>Claude Model</source>
+            <translation>Claude 模型</translation>
+        </message>
+        <message>
+            <source>Model used for Claude inline suggestions. Haiku answers fastest; Opus writes the best code.</source>
+            <translation>Claude 內嵌建議使用的模型。Haiku 回應最快；Opus 寫出的程式碼最好。</translation>
+        </message>
+        <message>
+            <source>Claude Opus 5.5</source>
+            <translation>Claude Opus 5.5</translation>
+        </message>
+        <message>
+            <source>Claude Sonnet 5.5</source>
+            <translation>Claude Sonnet 5.5</translation>
+        </message>
+        <message>
+            <source>Claude Haiku 4.5</source>
+            <translation>Claude Haiku 4.5</translation>
+        </message>
+        <message>
+            <source>Ollama Address</source>
+            <translation>Ollama 位址</translation>
+        </message>
+        <message>
+            <source>Where the Ollama server runs.</source>
+            <translation>Ollama 伺服器執行的位置。</translation>
+        </message>
+        <message>
+            <source>Ollama Model</source>
+            <translation>Ollama 模型</translation>
+        </message>
+        <message>
+            <source>A code model that supports fill-in-the-middle, installed with 'ollama pull'.</source>
+            <translation>支援中間填入 (FIM) 的程式碼模型，以 'ollama pull' 安裝。</translation>
+        </message>
+        <message>
+            <source>AI Suggestion Delay</source>
+            <translation>AI 建議延遲</translation>
+        </message>
+        <message>
+            <source>Milliseconds after typing before the AI model is asked.</source>
+            <translation>輸入後向 AI 模型要求前等待的毫秒數。</translation>
+        </message>
+        <message>
+            <source>AI Context Lines</source>
+            <translation>AI 內容行數</translation>
+        </message>
+        <message>
+            <source>Lines before the caret sent to the model (40 lines after it are sent too).</source>
+            <translation>傳送給模型的游標前行數 (游標後的 40 行也會傳送)。</translation>
+        </message>
+        <message>
+            <source>Text Tools</source>
+            <translation>文字工具</translation>
+        </message>
+        <message>
+            <source>Date Format</source>
+            <translation>日期格式</translation>
+        </message>
+        <message>
+            <source>Format of Insert Date (yyyy year, MM month, dd day, ddd weekday).</source>
+            <translation>插入日期的格式 (yyyy 年、MM 月、dd 日、ddd 星期)。</translation>
+        </message>
+        <message>
+            <source>Time Format</source>
+            <translation>時間格式</translation>
+        </message>
+        <message>
+            <source>Format of Insert Time (HH hours, mm minutes, ss seconds, AP am/pm).</source>
+            <translation>插入時間的格式 (HH 時、mm 分、ss 秒、AP 上午/下午)。</translation>
+        </message>
+        <message>
+            <source>Uppercase UUIDs</source>
+            <translation>大寫 UUID</translation>
+        </message>
+        <message>
+            <source>Insert UUID writes uppercase letters.</source>
+            <translation>插入 UUID 時使用大寫字母。</translation>
+        </message>
+        <message>
+            <source>Random Number From</source>
+            <translation>隨機數字最小值</translation>
+        </message>
+        <message>
+            <source>Smallest number Insert Random Number writes.</source>
+            <translation>插入隨機數字的最小值。</translation>
+        </message>
+        <message>
+            <source>Random Number To</source>
+            <translation>隨機數字最大值</translation>
+        </message>
+        <message>
+            <source>Largest number Insert Random Number writes.</source>
+            <translation>插入隨機數字的最大值。</translation>
+        </message>
+        <message>
+            <source>Random String Length</source>
+            <translation>隨機字串長度</translation>
+        </message>
+        <message>
+            <source>Length of Insert Random String and Insert Strong Password.</source>
+            <translation>插入隨機字串和插入強式密碼的長度。</translation>
+        </message>
+        <message>
+            <source>rem Size in Pixels</source>
+            <translation>rem 像素大小</translation>
+        </message>
+        <message>
+            <source>Root font size used by Pixels to rem and rem to Pixels.</source>
+            <translation>像素與 rem 互轉時使用的根字型大小。</translation>
+        </message>
+        <message>
+            <source>Auto Closing Tags</source>
+            <translation>自動關閉標籤</translation>
+        </message>
+        <message>
+            <source>Typing '&gt;' after an opening tag adds its closing tag, and '&lt;/' finishes the closing tag (HTML, XML, JSX, Vue, PHP).</source>
+            <translation>在開始標籤後輸入 '&gt;' 會新增結束標籤，輸入 '&lt;/' 會完成結束標籤 (HTML、XML、JSX、Vue、PHP)。</translation>
+        </message>
+        <message>
+            <source>Linked Tag Editing</source>
+            <translation>連結標籤編輯</translation>
+        </message>
+        <message>
+            <source>Renaming an opening HTML/XML tag renames its closing tag as you type.</source>
+            <translation>重新命名 HTML/XML 開始標籤時，輸入的同時結束標籤也會重新命名。</translation>
+        </message>
+        <message>
+            <source>Clipboard History Size</source>
+            <translation>剪貼簿歷程記錄大小</translation>
+        </message>
+        <message>
+            <source>How many copied texts Paste from Clipboard History (Ctrl+Alt+V) remembers.</source>
+            <translation>「從剪貼簿歷程記錄貼上」(Ctrl+Alt+V) 記住的複製項目數。</translation>
+        </message>
+        <message>
+            <source>Word Count in Status Bar</source>
+            <translation>狀態列字數</translation>
+        </message>
+        <message>
+            <source>Show the number of words for Markdown and plain text files.</source>
+            <translation>顯示 Markdown 和純文字檔案的單字數。</translation>
+        </message>
+        <message>
+            <source>Recent Commands First</source>
+            <translation>最近的命令優先</translation>
+        </message>
+        <message>
+            <source>List the commands you ran recently at the top of the command palette.</source>
+            <translation>在命令選擇區頂端列出最近執行的命令。</translation>
+        </message>
+        <message>
+            <source>TypeScript LS (JS/TS): Enabled</source>
+            <translation>TypeScript LS (JS/TS)：啟用</translation>
+        </message>
+        <message>
+            <source>Start TypeScript LS (JS/TS) for matching files.</source>
+            <translation>為相符的檔案啟動 TypeScript LS (JS/TS)。</translation>
+        </message>
+        <message>
+            <source>TypeScript LS (JS/TS): Executable</source>
+            <translation>TypeScript LS (JS/TS)：執行檔</translation>
+        </message>
+        <message>
+            <source>Path to TypeScript LS (JS/TS). Empty finds or downloads it.</source>
+            <translation>TypeScript LS (JS/TS) 的路徑。空白則自動尋找或下載。</translation>
+        </message>
+        <message>
+            <source>TypeScript LS (JS/TS): Extra Arguments</source>
+            <translation>TypeScript LS (JS/TS)：額外引數</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for TypeScript LS (JS/TS).</source>
+            <translation>傳給 TypeScript LS (JS/TS) 的額外命令列引數。</translation>
+        </message>
+        <message>
+            <source>HTML LS: Enabled</source>
+            <translation>HTML LS：啟用</translation>
+        </message>
+        <message>
+            <source>Start HTML LS for matching files.</source>
+            <translation>為相符的檔案啟動 HTML LS。</translation>
+        </message>
+        <message>
+            <source>HTML LS: Executable</source>
+            <translation>HTML LS：執行檔</translation>
+        </message>
+        <message>
+            <source>Path to HTML LS. Empty finds or downloads it.</source>
+            <translation>HTML LS 的路徑。空白則自動尋找或下載。</translation>
+        </message>
+        <message>
+            <source>HTML LS: Extra Arguments</source>
+            <translation>HTML LS：額外引數</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for HTML LS.</source>
+            <translation>傳給 HTML LS 的額外命令列引數。</translation>
+        </message>
+        <message>
+            <source>CSS LS: Enabled</source>
+            <translation>CSS LS：啟用</translation>
+        </message>
+        <message>
+            <source>Start CSS LS for matching files.</source>
+            <translation>為相符的檔案啟動 CSS LS。</translation>
+        </message>
+        <message>
+            <source>CSS LS: Executable</source>
+            <translation>CSS LS：執行檔</translation>
+        </message>
+        <message>
+            <source>Path to CSS LS. Empty finds or downloads it.</source>
+            <translation>CSS LS 的路徑。空白則自動尋找或下載。</translation>
+        </message>
+        <message>
+            <source>CSS LS: Extra Arguments</source>
+            <translation>CSS LS：額外引數</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for CSS LS.</source>
+            <translation>傳給 CSS LS 的額外命令列引數。</translation>
+        </message>
+        <message>
+            <source>JSON LS: Enabled</source>
+            <translation>JSON LS：啟用</translation>
+        </message>
+        <message>
+            <source>Start JSON LS for matching files.</source>
+            <translation>為相符的檔案啟動 JSON LS。</translation>
+        </message>
+        <message>
+            <source>JSON LS: Executable</source>
+            <translation>JSON LS：執行檔</translation>
+        </message>
+        <message>
+            <source>Path to JSON LS. Empty finds or downloads it.</source>
+            <translation>JSON LS 的路徑。空白則自動尋找或下載。</translation>
+        </message>
+        <message>
+            <source>JSON LS: Extra Arguments</source>
+            <translation>JSON LS：額外引數</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for JSON LS.</source>
+            <translation>傳給 JSON LS 的額外命令列引數。</translation>
+        </message>
+        <message>
+            <source>Bash LS: Enabled</source>
+            <translation>Bash LS：啟用</translation>
+        </message>
+        <message>
+            <source>Start Bash LS for matching files.</source>
+            <translation>為相符的檔案啟動 Bash LS。</translation>
+        </message>
+        <message>
+            <source>Bash LS: Executable</source>
+            <translation>Bash LS：執行檔</translation>
+        </message>
+        <message>
+            <source>Path to Bash LS. Empty finds or downloads it.</source>
+            <translation>Bash LS 的路徑。空白則自動尋找或下載。</translation>
+        </message>
+        <message>
+            <source>Bash LS: Extra Arguments</source>
+            <translation>Bash LS：額外引數</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Bash LS.</source>
+            <translation>傳給 Bash LS 的額外命令列引數。</translation>
+        </message>
+        <message>
+            <source>YAML LS: Enabled</source>
+            <translation>YAML LS：啟用</translation>
+        </message>
+        <message>
+            <source>Start YAML LS for matching files.</source>
+            <translation>為相符的檔案啟動 YAML LS。</translation>
+        </message>
+        <message>
+            <source>YAML LS: Executable</source>
+            <translation>YAML LS：執行檔</translation>
+        </message>
+        <message>
+            <source>Path to YAML LS. Empty finds or downloads it.</source>
+            <translation>YAML LS 的路徑。空白則自動尋找或下載。</translation>
+        </message>
+        <message>
+            <source>YAML LS: Extra Arguments</source>
+            <translation>YAML LS：額外引數</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for YAML LS.</source>
+            <translation>傳給 YAML LS 的額外命令列引數。</translation>
+        </message>
+        <message>
+            <source>Intelephense (PHP): Enabled</source>
+            <translation>Intelephense (PHP)：啟用</translation>
+        </message>
+        <message>
+            <source>Start Intelephense (PHP) for matching files.</source>
+            <translation>為相符的檔案啟動 Intelephense (PHP)。</translation>
+        </message>
+        <message>
+            <source>Intelephense (PHP): Executable</source>
+            <translation>Intelephense (PHP)：執行檔</translation>
+        </message>
+        <message>
+            <source>Path to Intelephense (PHP). Empty finds or downloads it.</source>
+            <translation>Intelephense (PHP) 的路徑。空白則自動尋找或下載。</translation>
+        </message>
+        <message>
+            <source>Intelephense (PHP): Extra Arguments</source>
+            <translation>Intelephense (PHP)：額外引數</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Intelephense (PHP).</source>
+            <translation>傳給 Intelephense (PHP) 的額外命令列引數。</translation>
+        </message>
+        <message>
+            <source>Dockerfile LS: Enabled</source>
+            <translation>Dockerfile LS：啟用</translation>
+        </message>
+        <message>
+            <source>Start Dockerfile LS for matching files.</source>
+            <translation>為相符的檔案啟動 Dockerfile LS。</translation>
+        </message>
+        <message>
+            <source>Dockerfile LS: Executable</source>
+            <translation>Dockerfile LS：執行檔</translation>
+        </message>
+        <message>
+            <source>Path to Dockerfile LS. Empty finds or downloads it.</source>
+            <translation>Dockerfile LS 的路徑。空白則自動尋找或下載。</translation>
+        </message>
+        <message>
+            <source>Dockerfile LS: Extra Arguments</source>
+            <translation>Dockerfile LS：額外引數</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Dockerfile LS.</source>
+            <translation>傳給 Dockerfile LS 的額外命令列引數。</translation>
+        </message>
+        <message>
+            <source>gopls (Go): Enabled</source>
+            <translation>gopls (Go)：啟用</translation>
+        </message>
+        <message>
+            <source>Start gopls (Go) for matching files.</source>
+            <translation>為相符的檔案啟動 gopls (Go)。</translation>
+        </message>
+        <message>
+            <source>gopls (Go): Executable</source>
+            <translation>gopls (Go)：執行檔</translation>
+        </message>
+        <message>
+            <source>Path to gopls (Go). Empty finds or downloads it.</source>
+            <translation>gopls (Go) 的路徑。空白則自動尋找或下載。</translation>
+        </message>
+        <message>
+            <source>gopls (Go): Extra Arguments</source>
+            <translation>gopls (Go)：額外引數</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for gopls (Go).</source>
+            <translation>傳給 gopls (Go) 的額外命令列引數。</translation>
+        </message>
+        <message>
+            <source>rust-analyzer (Rust): Enabled</source>
+            <translation>rust-analyzer (Rust)：啟用</translation>
+        </message>
+        <message>
+            <source>Start rust-analyzer (Rust) for matching files.</source>
+            <translation>為相符的檔案啟動 rust-analyzer (Rust)。</translation>
+        </message>
+        <message>
+            <source>rust-analyzer (Rust): Executable</source>
+            <translation>rust-analyzer (Rust)：執行檔</translation>
+        </message>
+        <message>
+            <source>Path to rust-analyzer (Rust). Empty finds or downloads it.</source>
+            <translation>rust-analyzer (Rust) 的路徑。空白則自動尋找或下載。</translation>
+        </message>
+        <message>
+            <source>rust-analyzer (Rust): Extra Arguments</source>
+            <translation>rust-analyzer (Rust)：額外引數</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for rust-analyzer (Rust).</source>
+            <translation>傳給 rust-analyzer (Rust) 的額外命令列引數。</translation>
+        </message>
+        <message>
+            <source>Lua LS: Enabled</source>
+            <translation>Lua LS：啟用</translation>
+        </message>
+        <message>
+            <source>Start Lua LS for matching files.</source>
+            <translation>為相符的檔案啟動 Lua LS。</translation>
+        </message>
+        <message>
+            <source>Lua LS: Executable</source>
+            <translation>Lua LS：執行檔</translation>
+        </message>
+        <message>
+            <source>Path to Lua LS. Empty finds or downloads it.</source>
+            <translation>Lua LS 的路徑。空白則自動尋找或下載。</translation>
+        </message>
+        <message>
+            <source>Lua LS: Extra Arguments</source>
+            <translation>Lua LS：額外引數</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Lua LS.</source>
+            <translation>傳給 Lua LS 的額外命令列引數。</translation>
+        </message>
+        <message>
+            <source>SourceKit-LSP (Swift): Enabled</source>
+            <translation>SourceKit-LSP (Swift)：啟用</translation>
+        </message>
+        <message>
+            <source>Start SourceKit-LSP (Swift) for matching files.</source>
+            <translation>為相符的檔案啟動 SourceKit-LSP (Swift)。</translation>
+        </message>
+        <message>
+            <source>SourceKit-LSP (Swift): Executable</source>
+            <translation>SourceKit-LSP (Swift)：執行檔</translation>
+        </message>
+        <message>
+            <source>Path to SourceKit-LSP (Swift). Empty finds or downloads it.</source>
+            <translation>SourceKit-LSP (Swift) 的路徑。空白則自動尋找或下載。</translation>
+        </message>
+        <message>
+            <source>SourceKit-LSP (Swift): Extra Arguments</source>
+            <translation>SourceKit-LSP (Swift)：額外引數</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for SourceKit-LSP (Swift).</source>
+            <translation>傳給 SourceKit-LSP (Swift) 的額外命令列引數。</translation>
+        </message>
+        <message>
+            <source>Dart LS: Enabled</source>
+            <translation>Dart LS：啟用</translation>
+        </message>
+        <message>
+            <source>Start Dart LS for matching files.</source>
+            <translation>為相符的檔案啟動 Dart LS。</translation>
+        </message>
+        <message>
+            <source>Dart LS: Executable</source>
+            <translation>Dart LS：執行檔</translation>
+        </message>
+        <message>
+            <source>Path to Dart LS. Empty finds or downloads it.</source>
+            <translation>Dart LS 的路徑。空白則自動尋找或下載。</translation>
+        </message>
+        <message>
+            <source>Dart LS: Extra Arguments</source>
+            <translation>Dart LS：額外引數</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Dart LS.</source>
+            <translation>傳給 Dart LS 的額外命令列引數。</translation>
+        </message>
+        <message>
+            <source>ZLS (Zig): Enabled</source>
+            <translation>ZLS (Zig)：啟用</translation>
+        </message>
+        <message>
+            <source>Start ZLS (Zig) for matching files.</source>
+            <translation>為相符的檔案啟動 ZLS (Zig)。</translation>
+        </message>
+        <message>
+            <source>ZLS (Zig): Executable</source>
+            <translation>ZLS (Zig)：執行檔</translation>
+        </message>
+        <message>
+            <source>Path to ZLS (Zig). Empty finds or downloads it.</source>
+            <translation>ZLS (Zig) 的路徑。空白則自動尋找或下載。</translation>
+        </message>
+        <message>
+            <source>ZLS (Zig): Extra Arguments</source>
+            <translation>ZLS (Zig)：額外引數</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for ZLS (Zig).</source>
+            <translation>傳給 ZLS (Zig) 的額外命令列引數。</translation>
         </message>
     </context>
     <context>
@@ -7205,6 +9912,668 @@ Requires %1</source>
         </message>
     </context>
     <context>
+        <name>SimpleTerminal</name>
+        <message>
+            <source>Stop (Ctrl+C)</source>
+            <translation>停止 (Ctrl+C)</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>清除</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>Stop '%1'?</source>
+            <translation>要停止「%1」嗎？</translation>
+        </message>
+        <message>
+            <source>^C</source>
+            <translation>^C</translation>
+        </message>
+        <message>
+            <source>cd: no such directory: %1</source>
+            <translation>cd：沒有此目錄：%1</translation>
+        </message>
+        <message>
+            <source>● exited with code %1 in %2 s</source>
+            <translation>● 已結束，代碼 %1，耗時 %2 秒</translation>
+        </message>
+        <message>
+            <source>Failed to start: %1</source>
+            <translation>啟動失敗：%1</translation>
+        </message>
+    </context>
+    <context>
+        <name>Snippets</name>
+        <message>
+            <source>Allocate Memory</source>
+            <translation>配置記憶體</translation>
+        </message>
+        <message>
+            <source>Arrow Function</source>
+            <translation>箭號函式</translation>
+        </message>
+        <message>
+            <source>Async Function</source>
+            <translation>非同步函式</translation>
+        </message>
+        <message>
+            <source>Async Method</source>
+            <translation>非同步方法</translation>
+        </message>
+        <message>
+            <source>Base Image</source>
+            <translation>基礎映像</translation>
+        </message>
+        <message>
+            <source>Begin-Rescue</source>
+            <translation>begin-rescue</translation>
+        </message>
+        <message>
+            <source>CMake Minimum Version</source>
+            <translation>CMake 最低版本</translation>
+        </message>
+        <message>
+            <source>Case Class</source>
+            <translation>案例類別</translation>
+        </message>
+        <message>
+            <source>Case Label</source>
+            <translation>case 標籤</translation>
+        </message>
+        <message>
+            <source>Center Content</source>
+            <translation>置中內容</translation>
+        </message>
+        <message>
+            <source>Class</source>
+            <translation>類別</translation>
+        </message>
+        <message>
+            <source>Code Block</source>
+            <translation>程式碼區塊</translation>
+        </message>
+        <message>
+            <source>Collapsible Section</source>
+            <translation>可摺疊區段</translation>
+        </message>
+        <message>
+            <source>Command-Line Arguments</source>
+            <translation>命令列引數</translation>
+        </message>
+        <message>
+            <source>Comment</source>
+            <translation>註解</translation>
+        </message>
+        <message>
+            <source>Conditional Expression</source>
+            <translation>條件運算式</translation>
+        </message>
+        <message>
+            <source>Console.WriteLine</source>
+            <translation>Console.WriteLine</translation>
+        </message>
+        <message>
+            <source>Constant</source>
+            <translation>常數</translation>
+        </message>
+        <message>
+            <source>Constructor</source>
+            <translation>建構函式</translation>
+        </message>
+        <message>
+            <source>Copy Files</source>
+            <translation>複製檔案</translation>
+        </message>
+        <message>
+            <source>Create Index</source>
+            <translation>建立索引</translation>
+        </message>
+        <message>
+            <source>Create Table</source>
+            <translation>建立資料表</translation>
+        </message>
+        <message>
+            <source>Custom Property</source>
+            <translation>自訂屬性</translation>
+        </message>
+        <message>
+            <source>Data Class</source>
+            <translation>資料類別</translation>
+        </message>
+        <message>
+            <source>Data Type</source>
+            <translation>資料類型</translation>
+        </message>
+        <message>
+            <source>Define Macro</source>
+            <translation>定義巨集</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>刪除</translation>
+        </message>
+        <message>
+            <source>Dependency</source>
+            <translation>相依性</translation>
+        </message>
+        <message>
+            <source>Dictionary Comprehension</source>
+            <translation>字典推導式</translation>
+        </message>
+        <message>
+            <source>Do-While Loop</source>
+            <translation>do-while 迴圈</translation>
+        </message>
+        <message>
+            <source>Docker Compose Service</source>
+            <translation>Docker Compose 服務</translation>
+        </message>
+        <message>
+            <source>Dump Variable</source>
+            <translation>傾印變數</translation>
+        </message>
+        <message>
+            <source>Else If</source>
+            <translation>else if</translation>
+        </message>
+        <message>
+            <source>Enhanced For</source>
+            <translation>增強型 for</translation>
+        </message>
+        <message>
+            <source>Enum</source>
+            <translation>列舉</translation>
+        </message>
+        <message>
+            <source>Environment Variable</source>
+            <translation>環境變數</translation>
+        </message>
+        <message>
+            <source>Export Default</source>
+            <translation>預設匯出</translation>
+        </message>
+        <message>
+            <source>Fetch Request</source>
+            <translation>Fetch 要求</translation>
+        </message>
+        <message>
+            <source>Find Package</source>
+            <translation>尋找套件</translation>
+        </message>
+        <message>
+            <source>Flex Container</source>
+            <translation>Flex 容器</translation>
+        </message>
+        <message>
+            <source>Font Face</source>
+            <translation>字型定義</translation>
+        </message>
+        <message>
+            <source>For Loop</source>
+            <translation>for 迴圈</translation>
+        </message>
+        <message>
+            <source>For Loop with Index</source>
+            <translation>含索引的 for 迴圈</translation>
+        </message>
+        <message>
+            <source>For Range Loop</source>
+            <translation>範圍 for 迴圈</translation>
+        </message>
+        <message>
+            <source>For-Each Loop</source>
+            <translation>for-each 迴圈</translation>
+        </message>
+        <message>
+            <source>For-In Loop</source>
+            <translation>for-in 迴圈</translation>
+        </message>
+        <message>
+            <source>For-Of Loop</source>
+            <translation>for-of 迴圈</translation>
+        </message>
+        <message>
+            <source>Foreach</source>
+            <translation>foreach</translation>
+        </message>
+        <message>
+            <source>Form</source>
+            <translation>表單</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>函式</translation>
+        </message>
+        <message>
+            <source>GitHub Actions Workflow</source>
+            <translation>GitHub Actions 工作流程</translation>
+        </message>
+        <message>
+            <source>Goroutine</source>
+            <translation>goroutine</translation>
+        </message>
+        <message>
+            <source>Gradle Task</source>
+            <translation>Gradle 工作</translation>
+        </message>
+        <message>
+            <source>Grid Container</source>
+            <translation>Grid 容器</translation>
+        </message>
+        <message>
+            <source>Guard</source>
+            <translation>guard</translation>
+        </message>
+        <message>
+            <source>HTML Document</source>
+            <translation>HTML 文件</translation>
+        </message>
+        <message>
+            <source>If</source>
+            <translation>if</translation>
+        </message>
+        <message>
+            <source>If / Else</source>
+            <translation>if / else</translation>
+        </message>
+        <message>
+            <source>If Let</source>
+            <translation>if let</translation>
+        </message>
+        <message>
+            <source>If Statement</source>
+            <translation>if 陳述式</translation>
+        </message>
+        <message>
+            <source>If-Else Statement</source>
+            <translation>if-else 陳述式</translation>
+        </message>
+        <message>
+            <source>Image</source>
+            <translation>影像</translation>
+        </message>
+        <message>
+            <source>Implementation</source>
+            <translation>實作</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>匯入</translation>
+        </message>
+        <message>
+            <source>Import Default</source>
+            <translation>預設匯入</translation>
+        </message>
+        <message>
+            <source>Import From</source>
+            <translation>from 匯入</translation>
+        </message>
+        <message>
+            <source>Include</source>
+            <translation>include</translation>
+        </message>
+        <message>
+            <source>Include Directories</source>
+            <translation>包含目錄</translation>
+        </message>
+        <message>
+            <source>Include Guard</source>
+            <translation>包含保護</translation>
+        </message>
+        <message>
+            <source>Include Mixin</source>
+            <translation>包含混入</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>插入</translation>
+        </message>
+        <message>
+            <source>Interface</source>
+            <translation>介面</translation>
+        </message>
+        <message>
+            <source>Join</source>
+            <translation>聯結</translation>
+        </message>
+        <message>
+            <source>Keyframes</source>
+            <translation>主要畫面格</translation>
+        </message>
+        <message>
+            <source>Lambda</source>
+            <translation>Lambda</translation>
+        </message>
+        <message>
+            <source>Link</source>
+            <translation>連結</translation>
+        </message>
+        <message>
+            <source>Link Libraries</source>
+            <translation>連結程式庫</translation>
+        </message>
+        <message>
+            <source>List Comprehension</source>
+            <translation>串列推導式</translation>
+        </message>
+        <message>
+            <source>Main</source>
+            <translation>main</translation>
+        </message>
+        <message>
+            <source>Main Function</source>
+            <translation>main 函式</translation>
+        </message>
+        <message>
+            <source>Main Guard</source>
+            <translation>main 保護</translation>
+        </message>
+        <message>
+            <source>Match Expression</source>
+            <translation>match 運算式</translation>
+        </message>
+        <message>
+            <source>Media Query</source>
+            <translation>媒體查詢</translation>
+        </message>
+        <message>
+            <source>Method</source>
+            <translation>方法</translation>
+        </message>
+        <message>
+            <source>Mixin</source>
+            <translation>混入</translation>
+        </message>
+        <message>
+            <source>Module</source>
+            <translation>模組</translation>
+        </message>
+        <message>
+            <source>Namespace</source>
+            <translation>命名空間</translation>
+        </message>
+        <message>
+            <source>Node.js Image</source>
+            <translation>Node.js 映像</translation>
+        </message>
+        <message>
+            <source>Note</source>
+            <translation>注意</translation>
+        </message>
+        <message>
+            <source>Object</source>
+            <translation>object</translation>
+        </message>
+        <message>
+            <source>Open File</source>
+            <translation>開啟檔案</translation>
+        </message>
+        <message>
+            <source>PHP Tag</source>
+            <translation>PHP 標籤</translation>
+        </message>
+        <message>
+            <source>Phony Target</source>
+            <translation>虛擬目標</translation>
+        </message>
+        <message>
+            <source>Pragma Once</source>
+            <translation>pragma once</translation>
+        </message>
+        <message>
+            <source>Print Error to Console</source>
+            <translation>輸出錯誤到主控台</translation>
+        </message>
+        <message>
+            <source>Print Formatted</source>
+            <translation>格式化輸出</translation>
+        </message>
+        <message>
+            <source>Print to Console</source>
+            <translation>輸出到主控台</translation>
+        </message>
+        <message>
+            <source>Project Skeleton</source>
+            <translation>專案骨架</translation>
+        </message>
+        <message>
+            <source>Promise</source>
+            <translation>Promise</translation>
+        </message>
+        <message>
+            <source>Property</source>
+            <translation>屬性</translation>
+        </message>
+        <message>
+            <source>Public Function</source>
+            <translation>公用函式</translation>
+        </message>
+        <message>
+            <source>Range-based For</source>
+            <translation>範圍型 for</translation>
+        </message>
+        <message>
+            <source>React Function Component</source>
+            <translation>React 函式元件</translation>
+        </message>
+        <message>
+            <source>Read Lines</source>
+            <translation>逐行讀取</translation>
+        </message>
+        <message>
+            <source>Record</source>
+            <translation>記錄</translation>
+        </message>
+        <message>
+            <source>Return Error</source>
+            <translation>傳回錯誤</translation>
+        </message>
+        <message>
+            <source>Reverse For Loop</source>
+            <translation>反向 for 迴圈</translation>
+        </message>
+        <message>
+            <source>Run Command</source>
+            <translation>執行命令</translation>
+        </message>
+        <message>
+            <source>Script Tag</source>
+            <translation>script 標籤</translation>
+        </message>
+        <message>
+            <source>Select</source>
+            <translation>SELECT</translation>
+        </message>
+        <message>
+            <source>Set Interval</source>
+            <translation>setInterval</translation>
+        </message>
+        <message>
+            <source>Set Timeout</source>
+            <translation>setTimeout</translation>
+        </message>
+        <message>
+            <source>Shared Pointer</source>
+            <translation>共用指標</translation>
+        </message>
+        <message>
+            <source>Shebang</source>
+            <translation>Shebang</translation>
+        </message>
+        <message>
+            <source>Stateless Widget</source>
+            <translation>無狀態元件</translation>
+        </message>
+        <message>
+            <source>Struct</source>
+            <translation>結構</translation>
+        </message>
+        <message>
+            <source>Stylesheet Link</source>
+            <translation>樣式表連結</translation>
+        </message>
+        <message>
+            <source>Switch</source>
+            <translation>switch</translation>
+        </message>
+        <message>
+            <source>Switch Statement</source>
+            <translation>switch 陳述式</translation>
+        </message>
+        <message>
+            <source>System.out.println</source>
+            <translation>System.out.println</translation>
+        </message>
+        <message>
+            <source>TODO Comment</source>
+            <translation>TODO 註解</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>表格</translation>
+        </message>
+        <message>
+            <source>Target</source>
+            <translation>目標</translation>
+        </message>
+        <message>
+            <source>Task List</source>
+            <translation>工作清單</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>範本</translation>
+        </message>
+        <message>
+            <source>Test Case</source>
+            <translation>測試案例</translation>
+        </message>
+        <message>
+            <source>Test Function</source>
+            <translation>測試函式</translation>
+        </message>
+        <message>
+            <source>Test Module</source>
+            <translation>測試模組</translation>
+        </message>
+        <message>
+            <source>Test Suite</source>
+            <translation>測試套件</translation>
+        </message>
+        <message>
+            <source>Trait</source>
+            <translation>trait</translation>
+        </message>
+        <message>
+            <source>Try / Catch</source>
+            <translation>try / catch</translation>
+        </message>
+        <message>
+            <source>Try / Except</source>
+            <translation>try / except</translation>
+        </message>
+        <message>
+            <source>Try-Catch</source>
+            <translation>try-catch</translation>
+        </message>
+        <message>
+            <source>Try-Catch-Finally</source>
+            <translation>try-catch-finally</translation>
+        </message>
+        <message>
+            <source>Try-Except-Finally</source>
+            <translation>try-except-finally</translation>
+        </message>
+        <message>
+            <source>Type Alias</source>
+            <translation>類型別名</translation>
+        </message>
+        <message>
+            <source>Typed Function</source>
+            <translation>具類型的函式</translation>
+        </message>
+        <message>
+            <source>Unique Pointer</source>
+            <translation>唯一指標</translation>
+        </message>
+        <message>
+            <source>Unless</source>
+            <translation>unless</translation>
+        </message>
+        <message>
+            <source>Update</source>
+            <translation>UPDATE</translation>
+        </message>
+        <message>
+            <source>Using Statement</source>
+            <translation>using 陳述式</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>變數</translation>
+        </message>
+        <message>
+            <source>Vector</source>
+            <translation>vector</translation>
+        </message>
+        <message>
+            <source>Vue Component</source>
+            <translation>Vue 元件</translation>
+        </message>
+        <message>
+            <source>When</source>
+            <translation>when</translation>
+        </message>
+        <message>
+            <source>While Loop</source>
+            <translation>while 迴圈</translation>
+        </message>
+        <message>
+            <source>With</source>
+            <translation>with</translation>
+        </message>
+        <message>
+            <source>add_executable</source>
+            <translation>add_executable</translation>
+        </message>
+        <message>
+            <source>add_library</source>
+            <translation>add_library</translation>
+        </message>
+        <message>
+            <source>printf</source>
+            <translation>printf</translation>
+        </message>
+        <message>
+            <source>println</source>
+            <translation>println</translation>
+        </message>
+        <message>
+            <source>std::cout</source>
+            <translation>std::cout</translation>
+        </message>
+        <message>
+            <source>useEffect Hook</source>
+            <translation>useEffect Hook</translation>
+        </message>
+        <message>
+            <source>useMemo Hook</source>
+            <translation>useMemo Hook</translation>
+        </message>
+        <message>
+            <source>useRef Hook</source>
+            <translation>useRef Hook</translation>
+        </message>
+        <message>
+            <source>useState Hook</source>
+            <translation>useState Hook</translation>
+        </message>
+    </context>
+    <context>
         <name>TerminalPanel</name>
         <message>
             <source>New Terminal (Ctrl+Shift+`)</source>
@@ -7242,28 +10611,8 @@ Requires %1</source>
     <context>
         <name>TerminalWidget</name>
         <message>
-            <source>Stop (Ctrl+C)</source>
-            <translation>停止 (Ctrl+C)</translation>
-        </message>
-        <message>
-            <source>Clear</source>
-            <translation>清除</translation>
-        </message>
-        <message>
-            <source>^C</source>
-            <translation>^C</translation>
-        </message>
-        <message>
-            <source>cd: no such directory: %1</source>
-            <translation>cd：沒有此目錄：%1</translation>
-        </message>
-        <message>
             <source>● exited with code %1 in %2 s</source>
             <translation>● 已結束，代碼 %1，耗時 %2 秒</translation>
-        </message>
-        <message>
-            <source>Failed to start: %1</source>
-            <translation>啟動失敗：%1</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -7272,6 +10621,34 @@ Requires %1</source>
         <message>
             <source>Stop '%1'?</source>
             <translation>要停止「%1」嗎？</translation>
+        </message>
+        <message>
+            <source>Reused by the next task or run. Press any key to open a shell here.</source>
+            <translation>將由下一個工作或執行重複使用。按任意鍵在此開啟 Shell。</translation>
+        </message>
+        <message>
+            <source>The shell exited with code %1. Press any key to start a new one.</source>
+            <translation>Shell 已結束，代碼為 %1。按任意鍵啟動新的 Shell。</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>複製</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>貼上</translation>
+        </message>
+        <message>
+            <source>Select All</source>
+            <translation>全選</translation>
+        </message>
+        <message>
+            <source>Clear Terminal</source>
+            <translation>清除終端機</translation>
+        </message>
+        <message>
+            <source>Start Shell</source>
+            <translation>啟動 Shell</translation>
         </message>
     </context>
     <context>
@@ -7351,6 +10728,153 @@ Requires %1</source>
         <message>
             <source>UTF-8 with BOM</source>
             <translation>UTF-8 (含 BOM)</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextTools</name>
+        <message>
+            <source>Select some text first.</source>
+            <translation>請先選取一些文字。</translation>
+        </message>
+        <message>
+            <source>Select a Markdown table first.</source>
+            <translation>請先選取一個 Markdown 表格。</translation>
+        </message>
+        <message>
+            <source>Invalid XML: %1 (line %2)</source>
+            <translation>無效的 XML: %1 (第 %2 行)</translation>
+        </message>
+        <message>
+            <source>The text is not valid Base64.</source>
+            <translation>不是有效的 Base64。</translation>
+        </message>
+        <message>
+            <source>The text is not a valid JSON string.</source>
+            <translation>不是有效的 JSON 字串。</translation>
+        </message>
+        <message>
+            <source>The text is not valid hexadecimal.</source>
+            <translation>不是有效的十六進位數。</translation>
+        </message>
+        <message>
+            <source>The text is not a JSON Web Token.</source>
+            <translation>不是 JSON Web Token。</translation>
+        </message>
+        <message>
+            <source>First number (and optional step, like 10 5):</source>
+            <translation>起始數字 (可加上間距，如 10 5):</translation>
+        </message>
+        <message>
+            <source>Select a Unix timestamp first.</source>
+            <translation>請先選取 Unix 時間戳記。</translation>
+        </message>
+        <message>
+            <source>Select a date like 2026-10-02T12:30:00 first.</source>
+            <translation>請先選取類似 2026-10-02T12:30:00 的日期。</translation>
+        </message>
+        <message>
+            <source>Text to add at the start of each line:</source>
+            <translation>要新增到每行開頭的文字:</translation>
+        </message>
+        <message>
+            <source>Text to add at the end of each line:</source>
+            <translation>要新增到每行結尾的文字:</translation>
+        </message>
+        <message>
+            <source>Separator:</source>
+            <translation>分隔符號:</translation>
+        </message>
+        <message>
+            <source>Split at:</source>
+            <translation>分割依據:</translation>
+        </message>
+        <message>
+            <source>Delete the lines that contain:</source>
+            <translation>刪除包含下列內容的行:</translation>
+        </message>
+        <message>
+            <source>Keep only the lines that contain:</source>
+            <translation>只保留包含下列內容的行:</translation>
+        </message>
+        <message numerus="yes">
+            <source>Deleted %n line(s).</source>
+            <translation>
+                <numerusform>已刪除 %n 行。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Align the lines at:</source>
+            <translation>對齊依據:</translation>
+        </message>
+        <message numerus="yes">
+            <source>Removed %n invisible character(s).</source>
+            <translation>
+                <numerusform>已移除 %n 個不可見字元。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>%1 lines, %2 words, %3 characters, %4 bytes (UTF-8)</source>
+            <translation>%1 行，%2 個單字，%3 個字元，%4 位元組 (UTF-8)</translation>
+        </message>
+        <message>
+            <source>Invalid JSON: %1</source>
+            <translation>無效的 JSON: %1</translation>
+        </message>
+        <message>
+            <source>The CSV needs a header row and at least one data row.</source>
+            <translation>CSV 需要一個標題列和至少一個資料列。</translation>
+        </message>
+        <message>
+            <source>Select a JSON array of objects first.</source>
+            <translation>請先選取由物件組成的 JSON 陣列。</translation>
+        </message>
+        <message>
+            <source>Could not calculate "%1".</source>
+            <translation>無法計算「%1」。</translation>
+        </message>
+        <message>
+            <source>No numbers in the selection.</source>
+            <translation>選取範圍中沒有數字。</translation>
+        </message>
+        <message>
+            <source>%1 numbers: sum %2, average %3, min %4, max %5</source>
+            <translation>%1 個數字: 總和 %2，平均 %3，最小 %4，最大 %5</translation>
+        </message>
+        <message>
+            <source>Select a color like #1e90ff first.</source>
+            <translation>請先選取類似 #1e90ff 的色彩。</translation>
+        </message>
+        <message>
+            <source>Select a color like rgb(30, 144, 255) first.</source>
+            <translation>請先選取類似 rgb(30, 144, 255) 的色彩。</translation>
+        </message>
+        <message>
+            <source>Link address:</source>
+            <translation>連結位址:</translation>
+        </message>
+        <message>
+            <source>Image path or address:</source>
+            <translation>影像路徑或位址:</translation>
+        </message>
+        <message>
+            <source>Columns and rows (for example 3x2):</source>
+            <translation>欄數與列數 (例如 3x2):</translation>
+        </message>
+        <message>
+            <source>Column %1</source>
+            <translation>第 %1 欄</translation>
+        </message>
+        <message>
+            <source>The document has no ## headings yet.</source>
+            <translation>文件中還沒有 ## 標題。</translation>
+        </message>
+        <message>
+            <source>Language of the code (optional):</source>
+            <translation>程式碼的語言 (選擇性):</translation>
+        </message>
+        <message>
+            <source>Banner text:</source>
+            <translation>橫幅文字:</translation>
         </message>
     </context>
     <context>

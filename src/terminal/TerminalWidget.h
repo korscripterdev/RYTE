@@ -1,61 +1,71 @@
 #pragma once
 
-#include <QProcess>
-#include <QTextCharFormat>
+#include <QElapsedTimer>
+#include <QPointer>
 #include <QWidget>
 
-class QLabel;
-class QLineEdit;
-class QPlainTextEdit;
-class QToolButton;
+class Pty;
+class SimpleTerminal;
+class TerminalView;
 
-// Command runner with a shell-like prompt. Each command runs in its own shell
-// process, so builds and scripts stream their output (with ANSI colors) here.
+// One terminal in the panel. Normally a real pseudo terminal (ConPTY on
+// Windows, forkpty on macOS) drawn by TerminalView, running either:
+//  - an interactive shell (New Terminal), with shell integration for zsh, bash
+//    and PowerShell so RYTE knows the folder and when commands finish, or
+//  - one command (runCommand: tasks, Run, build), which reports its exit code;
+//    afterwards the terminal is reused by the next command, and a key starts a shell.
+// With terminal.integrated.mode = "simple" the old line-based runner is used instead.
 class TerminalWidget : public QWidget
 {
 	Q_OBJECT
 
 public:
 	explicit TerminalWidget(QWidget *parent = nullptr);
+	~TerminalWidget() override;
 
 	void setWorkingDirectory(const QString &dir);
-	QString workingDirectory() const { return m_cwd; }
+	QString workingDirectory() const;
 	void runCommand(const QString &command, const QString &cwd = QString());
 	bool isBusy() const;
+	// True when runCommand would not interrupt an interactive shell.
+	bool canRunCommand() const;
 	void stop();
 	void clear();
 	void focusInput();
-	// Sends a line of input to the running program (e.g. code to a Python REPL).
 	bool sendInput(const QString &text);
-	QString currentCommand() const { return isBusy() ? m_currentCommand : QString(); }
+	QString currentCommand() const;
+	// Output of the last command run with runCommand (plain text, for problem matchers).
+	QString lastCommandOutput() const { return m_lastOutput; }
+	QString title() const { return m_title; }
+	void startShell();
 
 signals:
 	void commandFinished(const QString &command, int exitCode);
+	void titleChanged(const QString &title);
+	void openFileRequested(const QString &path, int line, int column);
+	void openUrlRequested(const QString &url);
 
 protected:
-	bool eventFilter(QObject *watched, QEvent *event) override;
+	void showEvent(QShowEvent *event) override;
 
 private:
-	void submit();
-	void appendAnsi(const QString &text);
-	QString decodeOutput(const QByteArray &bytes);
-	void appendLine(const QString &text, const QColor &color);
-	void updatePrompt();
-	void applyTheme();
-	void applySettings();
-	QByteArray encodeInput(const QString &text) const;
-	QColor ansiColor(int code, bool bright) const;
+	enum class Session { None, Shell, Command };
+	bool startSession(Session kind, const QString &command);
+	void sessionFinished(int exitCode);
+	void showContextMenu(const QPoint &globalPos);
+	QString captureOutput() const;
 
-	QPlainTextEdit *m_output;
-	QLineEdit *m_input;
-	QLabel *m_prompt;
-	QToolButton *m_stop;
-	QProcess *m_process = nullptr;
+	TerminalView *m_view = nullptr;
+	SimpleTerminal *m_simple = nullptr;
+	Pty *m_pty = nullptr;
+	Session m_session = Session::None;
 	QString m_cwd;
-	QString m_currentCommand;
-	QStringList m_history;
-	int m_historyIndex = -1;
-	QTextCharFormat m_format;
-	QString m_pendingEscape;
-	QByteArray m_pendingBytes;
+	QString m_command;      // command session: what runs
+	QString m_shellCommand; // shell session: the command line the shell is running (integration)
+	bool m_shellRunning = false;
+	QString m_lastOutput;
+	int m_outputStart = 0;  // first line of the command's output
+	QElapsedTimer m_timer;
+	QString m_title;
+	bool m_reservedForCommand = false;
 };

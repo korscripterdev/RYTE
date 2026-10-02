@@ -560,9 +560,11 @@ QHeaderView::section { background: transparent; border: none; color: %5; padding
 	qss += QStringLiteral(R"(
 QTabWidget::pane { border: none; background: transparent; }
 QTabBar { background: transparent; qproperty-drawBase: 0; }
-QTabBar::tab { background: %1; color: %2; border: %3 solid transparent; border-radius: %4; padding: 6px 12px; margin: 5px 2px 5px 0; min-width: 60px; }
-QTabBar::tab:hover { background: %5; color: %6; }
-QTabBar::tab:selected { background: %7; color: %6; border-color: %8; }
+QTabBar::tab { background: %1; border: %3 solid transparent; border-radius: %4; padding: 6px 12px; margin: 5px 2px 5px 0; min-width: 60px; }
+QTabBar::tab:hover { background: %5; }
+QTabBar::tab:selected { background: %7; border-color: %8; }
+.QTabBar::tab { color: %2; }
+.QTabBar::tab:hover, .QTabBar::tab:selected { color: %6; }
 QTabBar::close-button { image: url(:/icons/close-muted.svg); subcontrol-position: right; margin-left: 4px; border-radius: 4px; }
 QTabBar::close-button:hover { background: %5; }
 QTabWidget#PanelTabs QTabBar::tab { min-width: 40px; padding: 4px 10px; }

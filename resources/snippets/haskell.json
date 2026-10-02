@@ -1,0 +1,26 @@
+{
+	"Main Function": {
+		"prefix": "main",
+		"body": [
+			"main :: IO ()",
+			"main = do",
+			"\t$0"
+		],
+		"description": "Main Function"
+	},
+	"Function": {
+		"prefix": "fn",
+		"body": [
+			"${1:name} :: ${2:Int -> Int}",
+			"$1 ${3:x} = ${0:x}"
+		],
+		"description": "Function"
+	},
+	"Data Type": {
+		"prefix": "data",
+		"body": [
+			"data ${1:Name} = ${0:Constructor}"
+		],
+		"description": "Data Type"
+	}
+}

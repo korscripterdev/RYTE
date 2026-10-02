@@ -1,0 +1,29 @@
+{
+	"Gradle Task": {
+		"prefix": "task",
+		"body": [
+			"tasks.register('${1:name}') {",
+			"\tdoLast {",
+			"\t\t$0",
+			"\t}",
+			"}"
+		],
+		"description": "Gradle Task"
+	},
+	"Dependency": {
+		"prefix": "dep",
+		"body": [
+			"implementation '${0:group:name:version}'"
+		],
+		"description": "Dependency"
+	},
+	"Function": {
+		"prefix": "def",
+		"body": [
+			"def ${1:name}(${2}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Function"
+	}
+}

@@ -1,0 +1,37 @@
+{
+	"Function": {
+		"prefix": "sub",
+		"body": [
+			"sub ${1:name} {",
+			"\tmy (${2:\\$arg}) = @_;",
+			"\t$0",
+			"}"
+		],
+		"description": "Function"
+	},
+	"For-Each Loop": {
+		"prefix": "for",
+		"body": [
+			"foreach my \\$${1:item} (@${2:items}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "For-Each Loop"
+	},
+	"If Statement": {
+		"prefix": "if",
+		"body": [
+			"if (${1:condition}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "If Statement"
+	},
+	"Print to Console": {
+		"prefix": "print",
+		"body": [
+			"print \"$0\\n\";"
+		],
+		"description": "Print to Console"
+	}
+}

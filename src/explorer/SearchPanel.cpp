@@ -1,6 +1,8 @@
 #include "explorer/SearchPanel.h"
 
+#include "core/FileSearch.h"
 #include "core/Settings.h"
+#include "core/Workspace.h"
 #include "core/TextCodec.h"
 #include "theme/ThemeManager.h"
 
@@ -19,110 +21,8 @@
 #include <QVBoxLayout>
 #include <QtConcurrent/QtConcurrentRun>
 
+
 namespace {
-
-struct SearchOptions {
-	QStringList skipDirs;
-	QList<QRegularExpression> exclude;
-	int maxResults = 5000;
-	qint64 maxFileSize = 2 * 1024 * 1024;
-	bool followSymlinks = true;
-};
-
-QList<QRegularExpression> globs(const QString &text)
-{
-	QList<QRegularExpression> out;
-	for (QString g : text.split(QLatin1Char(','), Qt::SkipEmptyParts)) {
-		g = g.trimmed();
-		if (!g.isEmpty()) {
-			out << QRegularExpression(QRegularExpression::wildcardToRegularExpression(g, QRegularExpression::UnanchoredWildcardConversion),
-				QRegularExpression::CaseInsensitiveOption);
-		}
-	}
-	return out;
-}
-
-SearchOptions currentOptions(const QString &exclude)
-{
-	SearchOptions o;
-	o.skipDirs = Settings::listValue("search.exclude") + Settings::listValue("files.exclude");
-	o.exclude = globs(exclude);
-	o.maxResults = qMax(100, Settings::intValue("search.maxResults"));
-	o.maxFileSize = qint64(qMax(16, Settings::intValue("search.maxFileSizeKB"))) * 1024;
-	o.followSymlinks = Settings::boolValue("search.followSymlinks");
-	return o;
-}
-
-QString decodeFile(const QByteArray &data)
-{
-	return TextCodec::decode(data, TextCodec::detect(data, true));
-}
-
-QList<SearchHit> searchFiles(const QString &root, const QRegularExpression &re, const QString &include, const SearchOptions &options,
-	const QHash<QString, QString> &openTexts)
-{
-	QList<SearchHit> hits;
-	if (root.isEmpty() || !re.isValid() || re.pattern().isEmpty()) {
-		return hits;
-	}
-	QStringList includeGlobs = include.split(QLatin1Char(','), Qt::SkipEmptyParts);
-	for (QString &g : includeGlobs) {
-		g = g.trimmed();
-	}
-	QDirIterator it(root, includeGlobs, QDir::Files | QDir::Hidden,
-		options.followSymlinks ? QDirIterator::Subdirectories | QDirIterator::FollowSymlinks : QDirIterator::Subdirectories);
-	const QDir base(root);
-	while (it.hasNext() && hits.size() < options.maxResults) {
-		const QString path = it.next();
-		const QString rel = base.relativeFilePath(path);
-		bool skip = false;
-		for (const QString &part : rel.split(QLatin1Char('/'))) {
-			if (options.skipDirs.contains(part)) {
-				skip = true;
-				break;
-			}
-		}
-		for (const QRegularExpression &ex : options.exclude) {
-			if (ex.match(rel).hasMatch()) {
-				skip = true;
-				break;
-			}
-		}
-		if (skip || it.fileInfo().size() > options.maxFileSize) {
-			continue;
-		}
-		QString text;
-		if (openTexts.contains(path)) {
-			text = openTexts.value(path); // unsaved edits count, like VS Code
-		} else {
-			QFile f(path);
-			if (!f.open(QIODevice::ReadOnly)) {
-				continue;
-			}
-			const QByteArray data = f.readAll();
-			if (data.left(8000).contains('\0')) {
-				continue; // binary
-			}
-			text = decodeFile(data);
-		}
-		const QStringList lines = text.split(QLatin1Char('\n'));
-		for (int i = 0; i < lines.size() && hits.size() < options.maxResults; ++i) {
-			QString line = lines.at(i);
-			if (line.endsWith(QLatin1Char('\r'))) {
-				line.chop(1);
-			}
-			auto matches = re.globalMatch(line);
-			while (matches.hasNext()) {
-				const QRegularExpressionMatch m = matches.next();
-				if (m.capturedLength() == 0) {
-					break;
-				}
-				hits << SearchHit { path, i, int(m.capturedStart()), int(m.capturedLength()), line };
-			}
-		}
-	}
-	return hits;
-}
 
 QToolButton *toggle(const QString &text, const QString &tip, QWidget *parent)
 {
@@ -141,9 +41,17 @@ SearchPanel::SearchPanel(QWidget *parent)
 	auto *layout = new QVBoxLayout(this);
 	layout->setContentsMargins(10, 8, 10, 8);
 	layout->setSpacing(6);
+	auto *titleRow = new QHBoxLayout;
 	auto *title = new QLabel(tr("SEARCH"), this);
 	title->setObjectName(QStringLiteral("PanelTitle"));
-	layout->addWidget(title);
+	auto *openEditor = new QToolButton(this);
+	openEditor->setIcon(RYTE_THEME.icon(QStringLiteral("file-code")));
+	openEditor->setToolTip(tr("Open in Editor"));
+	openEditor->setAutoRaise(true);
+	titleRow->addWidget(title, 1);
+	titleRow->addWidget(openEditor);
+	layout->addLayout(titleRow);
+	connect(openEditor, &QToolButton::clicked, this, &SearchPanel::openSearchEditorRequested);
 
 	auto *grid = new QHBoxLayout;
 	grid->setSpacing(4);
@@ -237,6 +145,47 @@ SearchPanel::SearchPanel(QWidget *parent)
 	connect(m_results, &QTreeWidget::customContextMenuRequested, this, &SearchPanel::showMenu);
 }
 
+void SearchPanel::searchInFolder(const QString &folder)
+{
+	const QString root = Workspace::folderFor(folder);
+	QString rel = root.isEmpty() ? folder : QDir(root).relativeFilePath(folder);
+	if (rel == QLatin1String(".")) {
+		rel.clear();
+	}
+	m_include->setText(rel.isEmpty() ? QString() : QStringLiteral("./%1/**").arg(rel));
+	focusSearch();
+}
+
+QString SearchPanel::includeText() const
+{
+	return m_include->text();
+}
+
+QString SearchPanel::excludeText() const
+{
+	return m_exclude->text();
+}
+
+QString SearchPanel::queryText() const
+{
+	return m_query->text();
+}
+
+bool SearchPanel::matchCase() const
+{
+	return m_case->isChecked();
+}
+
+bool SearchPanel::wholeWord() const
+{
+	return m_word->isChecked();
+}
+
+bool SearchPanel::useRegex() const
+{
+	return m_regex->isChecked();
+}
+
 void SearchPanel::focusSearch()
 {
 	m_query->setFocus();
@@ -303,8 +252,8 @@ void SearchPanel::runSearch()
 	const QString query = m_query->text();
 	m_results->clear();
 	m_resultFiles.clear();
-	if (query.isEmpty() || m_root.isEmpty()) {
-		m_summary->setText(m_root.isEmpty() ? tr("Open a folder to search") : QString());
+	if (query.isEmpty() || m_roots.isEmpty()) {
+		m_summary->setText(m_roots.isEmpty() ? tr("Open a folder to search") : QString());
 		return;
 	}
 	const QRegularExpression re = pattern();
@@ -314,7 +263,14 @@ void SearchPanel::runSearch()
 	}
 	m_summary->setText(tr("Searching…"));
 	const QHash<QString, QString> openTexts = m_openTexts ? m_openTexts() : QHash<QString, QString>();
-	m_watcher.setFuture(QtConcurrent::run(searchFiles, m_root, re, m_include->text(), currentOptions(m_exclude->text()), openTexts));
+	FileSearch::Query q;
+	q.roots = m_roots;
+	q.pattern = re;
+	q.include = m_include->text();
+	q.exclude = m_exclude->text();
+	q.openTexts = openTexts;
+	FileSearch::prepare(q);
+	m_watcher.setFuture(QtConcurrent::run(&FileSearch::search, q));
 }
 
 void SearchPanel::showResults()
@@ -328,7 +284,7 @@ void SearchPanel::showResults()
 		QTreeWidgetItem *parent = files.value(hit.path);
 		if (!parent) {
 			parent = new QTreeWidgetItem(m_results);
-			parent->setText(0, QDir(m_root).relativeFilePath(hit.path));
+			parent->setText(0, FileSearch::displayPath(hit.path));
 			parent->setIcon(0, RYTE_THEME.icon(QStringLiteral("file-code")));
 			parent->setData(0, Qt::UserRole, hit.path);
 			files.insert(hit.path, parent);
@@ -374,7 +330,8 @@ void SearchPanel::replace(const QStringList &paths, int onlyLine, int onlyColumn
 			if (!f.open(QIODevice::ReadOnly)) {
 				continue;
 			}
-			text = decodeFile(f.readAll());
+			const QByteArray data = f.readAll();
+			text = TextCodec::decode(data, TextCodec::detect(data, true));
 		}
 		QStringList lines = text.split(QLatin1Char('\n'));
 		bool changed = false;
@@ -430,4 +387,9 @@ void SearchPanel::showMenu(const QPoint &pos)
 	}
 	menu.addAction(tr("Dismiss"), this, [item] { delete item; });
 	menu.exec(m_results->viewport()->mapToGlobal(pos));
+}
+
+void SearchPanel::setRegex(bool on)
+{
+	m_regex->setChecked(on);
 }

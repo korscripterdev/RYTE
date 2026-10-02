@@ -5,6 +5,8 @@
 #include <QFileInfo>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QPointer>
+#include <memory>
 #include <QUrl>
 
 LspClient::LspClient(const QString &serverId, const QString &program, const QStringList &arguments,
@@ -62,9 +64,22 @@ void LspClient::start()
 			{ "synchronization", QJsonObject { { "didSave", true }, { "dynamicRegistration", false } } },
 			{ "completion", QJsonObject {
 				{ "completionItem", QJsonObject {
-					{ "snippetSupport", false },
+					{ "snippetSupport", true },
 					{ "documentationFormat", QJsonArray { "plaintext", "markdown" } },
+					{ "commitCharactersSupport", true },
+					{ "deprecatedSupport", true },
+					{ "preselectSupport", true },
+					{ "labelDetailsSupport", true },
+					{ "insertReplaceSupport", true },
+					{ "resolveSupport", QJsonObject { { "properties", QJsonArray { "documentation", "detail", "additionalTextEdits" } } } },
 				} },
+				{ "completionItemKind", QJsonObject { { "valueSet", [] {
+					QJsonArray kinds;
+					for (int i = 1; i <= 25; ++i) {
+						kinds << i;
+					}
+					return kinds;
+				}() } } },
 				{ "contextSupport", true },
 			} },
 			{ "hover", QJsonObject { { "contentFormat", QJsonArray { "plaintext", "markdown" } } } },
@@ -83,12 +98,32 @@ void LspClient::start()
 				{ "codeActionKind", QJsonObject { { "valueSet", QJsonArray { "", "quickfix", "refactor", "refactor.extract",
 					"refactor.inline", "refactor.rewrite", "source", "source.organizeImports" } } } } } } } },
 			{ "publishDiagnostics", QJsonObject { { "relatedInformation", false } } },
+			{ "semanticTokens", QJsonObject {
+				{ "requests", QJsonObject { { "full", true }, { "range", false } } },
+				{ "tokenTypes", QJsonArray { "namespace", "type", "class", "enum", "interface", "struct", "typeParameter", "parameter", "variable",
+					"property", "enumMember", "event", "function", "method", "macro", "keyword", "modifier", "comment", "string", "number", "regexp",
+					"operator", "decorator", "label", "concept" } },
+				{ "tokenModifiers", QJsonArray { "declaration", "definition", "readonly", "static", "deprecated", "abstract", "async", "modification",
+					"documentation", "defaultLibrary" } },
+				{ "formats", QJsonArray { "relative" } },
+				{ "overlappingTokenSupport", false },
+				{ "multilineTokenSupport", false },
+			} },
+			{ "inlayHint", QJsonObject { { "dynamicRegistration", false } } },
+			{ "codeLens", QJsonObject { { "dynamicRegistration", false } } },
+			{ "callHierarchy", QJsonObject { { "dynamicRegistration", false } } },
+			{ "typeHierarchy", QJsonObject { { "dynamicRegistration", false } } },
+			{ "inlineCompletion", QJsonObject { { "dynamicRegistration", false } } },
 		} },
 		{ "workspace", QJsonObject {
 			{ "configuration", true },
 			{ "applyEdit", true },
 			{ "workspaceEdit", QJsonObject { { "documentChanges", true } } },
 			{ "workspaceFolders", true },
+			{ "symbol", QJsonObject { { "dynamicRegistration", false } } },
+			{ "semanticTokens", QJsonObject { { "refreshSupport", true } } },
+			{ "inlayHint", QJsonObject { { "refreshSupport", true } } },
+			{ "codeLens", QJsonObject { { "refreshSupport", true } } },
 		} },
 		{ "window", QJsonObject { { "workDoneProgress", true } } },
 		{ "general", QJsonObject { { "positionEncodings", QJsonArray { "utf-16" } } } },
@@ -107,7 +142,17 @@ void LspClient::start()
 		initParams["initializationOptions"] = m_initializationOptions;
 	}
 
-	sendRequest(QStringLiteral("initialize"), initParams, [this](const QJsonValue &) {
+	sendRequest(QStringLiteral("initialize"), initParams, [this](const QJsonValue &result) {
+		m_serverCapabilities = result.toObject().value(QStringLiteral("capabilities")).toObject();
+		const QJsonObject legend = m_serverCapabilities.value(QStringLiteral("semanticTokensProvider")).toObject().value(QStringLiteral("legend")).toObject();
+		m_tokenTypes.clear();
+		m_tokenModifiers.clear();
+		for (const QJsonValue &v : legend.value(QStringLiteral("tokenTypes")).toArray()) {
+			m_tokenTypes << v.toString();
+		}
+		for (const QJsonValue &v : legend.value(QStringLiteral("tokenModifiers")).toArray()) {
+			m_tokenModifiers << v.toString();
+		}
 		m_initialized = true;
 		sendMessage(QJsonObject { { "jsonrpc", "2.0" }, { "method", "initialized" }, { "params", QJsonObject() } });
 		const QList<QJsonObject> queued = m_queue;
@@ -236,6 +281,12 @@ void LspClient::handleMessage(const QJsonObject &message)
 		} else if (method == QLatin1String("workspace/applyEdit")) {
 			emit applyEditRequested(parseWorkspaceEdit(message.value("params").toObject().value("edit").toObject()));
 			result = QJsonObject { { "applied", true } };
+		} else if (method == QLatin1String("workspace/semanticTokens/refresh")) {
+			emit refreshRequested(QStringLiteral("semanticTokens"));
+		} else if (method == QLatin1String("workspace/inlayHint/refresh")) {
+			emit refreshRequested(QStringLiteral("inlayHint"));
+		} else if (method == QLatin1String("workspace/codeLens/refresh")) {
+			emit refreshRequested(QStringLiteral("codeLens"));
 		} else if (method == QLatin1String("workspace/workspaceFolders")) {
 			result = QJsonArray { QJsonObject { { "uri", toUri(m_rootPath) }, { "name", QFileInfo(m_rootPath).fileName() } } };
 		}
@@ -327,36 +378,170 @@ QList<LspTextEdit> LspClient::parseTextEdits(const QJsonValue &value)
 	return edits;
 }
 
+namespace {
+QString markupText(const QJsonValue &value)
+{
+	if (value.isString()) {
+		return value.toString();
+	}
+	return value.toObject().value("value").toString();
+}
+
+LspTextEdit rangeEdit(const QJsonObject &range)
+{
+	LspTextEdit e;
+	e.startLine = range.value("start").toObject().value("line").toInt();
+	e.startCharacter = range.value("start").toObject().value("character").toInt();
+	e.endLine = range.value("end").toObject().value("line").toInt();
+	e.endCharacter = range.value("end").toObject().value("character").toInt();
+	return e;
+}
+} // namespace
+
+LspCompletionItem LspClient::parseCompletionItem(const QJsonObject &o)
+{
+	LspCompletionItem item;
+	item.raw = o;
+	item.label = o.value("label").toString().trimmed();
+	item.detail = o.value("detail").toString();
+	const QJsonObject labelDetails = o.value("labelDetails").toObject();
+	item.labelDetail = (labelDetails.value("detail").toString() + QLatin1Char(' ') + labelDetails.value("description").toString()).trimmed();
+	item.kind = o.value("kind").toInt();
+	item.filterText = o.value("filterText").toString(item.label);
+	item.insertText = o.value("insertText").toString(item.label);
+	item.isSnippet = o.value("insertTextFormat").toInt() == 2;
+	item.sortText = o.value("sortText").toString();
+	item.documentation = markupText(o.value("documentation"));
+	item.preselect = o.value("preselect").toBool();
+	item.deprecated = o.value("deprecated").toBool();
+	for (const QJsonValue &tag : o.value("tags").toArray()) {
+		if (tag.toInt() == 1) {
+			item.deprecated = true;
+		}
+	}
+	for (const QJsonValue &c : o.value("commitCharacters").toArray()) {
+		item.commitCharacters << c.toString();
+	}
+	item.additionalEdits = parseTextEdits(o.value("additionalTextEdits"));
+	const QJsonObject textEdit = o.value("textEdit").toObject();
+	if (!textEdit.isEmpty()) {
+		QJsonObject range = textEdit.value("range").toObject();
+		if (range.isEmpty()) {
+			// InsertReplaceEdit: replace the whole word like VS Code's default.
+			range = textEdit.value("replace").toObject();
+		}
+		item.hasEdit = true;
+		item.edit = rangeEdit(range);
+		item.edit.newText = textEdit.value("newText").toString();
+		item.insertText = item.edit.newText;
+	}
+	return item;
+}
+
 void LspClient::requestCompletion(const QString &path, int line, int character, std::function<void(QList<LspCompletionItem>)> callback)
 {
-	sendRequest(QStringLiteral("textDocument/completion"), textDocumentPosition(path, line, character), [callback](const QJsonValue &result) {
-		QJsonArray items = result.isArray() ? result.toArray() : result.toObject().value("items").toArray();
+	requestCompletionList(path, line, character, QString(), [callback](QList<LspCompletionItem> items, bool) { callback(items); });
+}
+
+void LspClient::requestCompletionList(const QString &path, int line, int character, const QString &triggerCharacter,
+	std::function<void(QList<LspCompletionItem>, bool)> callback)
+{
+	QJsonObject params = textDocumentPosition(path, line, character);
+	params["context"] = triggerCharacter.isEmpty() ? QJsonObject { { "triggerKind", 1 } }
+												   : QJsonObject { { "triggerKind", 2 }, { "triggerCharacter", triggerCharacter } };
+	sendRequest(QStringLiteral("textDocument/completion"), params, [callback](const QJsonValue &result) {
+		const QJsonObject list = result.toObject();
+		const QJsonArray items = result.isArray() ? result.toArray() : list.value("items").toArray();
+		// CompletionList.itemDefaults (LSP 3.17): commit characters and edit ranges shared by every item.
+		const QJsonObject defaults = list.value("itemDefaults").toObject();
 		QList<LspCompletionItem> out;
 		out.reserve(items.size());
 		for (const QJsonValue &v : items) {
-			const QJsonObject o = v.toObject();
-			LspCompletionItem item;
-			item.label = o.value("label").toString().trimmed();
-			item.detail = o.value("detail").toString();
-			item.kind = o.value("kind").toInt();
-			item.filterText = o.value("filterText").toString(item.label);
-			item.insertText = o.value("insertText").toString(item.label);
-			item.isSnippet = o.value("insertTextFormat").toInt() == 2;
-			const QJsonObject textEdit = o.value("textEdit").toObject();
-			if (!textEdit.isEmpty()) {
-				QJsonObject range = textEdit.value("range").toObject();
-				if (range.isEmpty()) {
-					range = textEdit.value("replace").toObject();
+			QJsonObject o = v.toObject();
+			if (!defaults.isEmpty()) {
+				if (!o.contains("commitCharacters") && defaults.contains("commitCharacters")) {
+					o["commitCharacters"] = defaults.value("commitCharacters");
 				}
-				item.hasEdit = true;
-				item.edit.startLine = range.value("start").toObject().value("line").toInt();
-				item.edit.startCharacter = range.value("start").toObject().value("character").toInt();
-				item.edit.endLine = range.value("end").toObject().value("line").toInt();
-				item.edit.endCharacter = range.value("end").toObject().value("character").toInt();
-				item.edit.newText = textEdit.value("newText").toString();
-				item.insertText = item.edit.newText;
+				if (!o.contains("insertTextFormat") && defaults.contains("insertTextFormat")) {
+					o["insertTextFormat"] = defaults.value("insertTextFormat");
+				}
+				if (!o.contains("textEdit") && defaults.contains("editRange")) {
+					QJsonObject range = defaults.value("editRange").toObject();
+					if (range.contains("replace")) {
+						range = range.value("replace").toObject();
+					}
+					o["textEdit"] = QJsonObject { { "range", range }, { "newText", o.value("textEditText").toString(o.value("insertText").toString(o.value("label").toString())) } };
+				}
 			}
-			out << item;
+			out << parseCompletionItem(o);
+		}
+		callback(out, list.value("isIncomplete").toBool());
+	});
+}
+
+void LspClient::resolveCompletion(const LspCompletionItem &item, std::function<void(LspCompletionItem)> callback)
+{
+	const QJsonObject provider = m_serverCapabilities.value(QStringLiteral("completionProvider")).toObject();
+	if (!provider.value(QStringLiteral("resolveProvider")).toBool() || item.raw.isEmpty()) {
+		callback(item);
+		return;
+	}
+	sendRequest(QStringLiteral("completionItem/resolve"), item.raw, [item, callback](const QJsonValue &result) {
+		const QJsonObject o = result.toObject();
+		if (o.isEmpty()) {
+			callback(item);
+			return;
+		}
+		LspCompletionItem resolved = item;
+		const LspCompletionItem fresh = parseCompletionItem(o);
+		if (!fresh.detail.isEmpty()) {
+			resolved.detail = fresh.detail;
+		}
+		if (!fresh.documentation.isEmpty()) {
+			resolved.documentation = fresh.documentation;
+		}
+		if (!fresh.additionalEdits.isEmpty()) {
+			resolved.additionalEdits = fresh.additionalEdits;
+		}
+		resolved.raw = o;
+		callback(resolved);
+	});
+}
+
+QStringList LspClient::completionTriggerCharacters() const
+{
+	QStringList out;
+	const QJsonObject provider = m_serverCapabilities.value(QStringLiteral("completionProvider")).toObject();
+	for (const QJsonValue &v : provider.value(QStringLiteral("triggerCharacters")).toArray()) {
+		out << v.toString();
+	}
+	return out;
+}
+
+void LspClient::requestInlineCompletion(const QString &path, int line, int character, bool explicitRequest,
+	std::function<void(QList<LspInlineCompletion>)> callback)
+{
+	if (!hasCapability(QStringLiteral("inlineCompletionProvider"))) {
+		callback({});
+		return;
+	}
+	QJsonObject params = textDocumentPosition(path, line, character);
+	params["context"] = QJsonObject { { "triggerKind", explicitRequest ? 1 : 2 } };
+	sendRequest(QStringLiteral("textDocument/inlineCompletion"), params, [callback](const QJsonValue &result) {
+		const QJsonArray items = result.isArray() ? result.toArray() : result.toObject().value("items").toArray();
+		QList<LspInlineCompletion> out;
+		for (const QJsonValue &v : items) {
+			const QJsonObject o = v.toObject();
+			LspInlineCompletion c;
+			const QJsonValue insert = o.value("insertText");
+			c.text = insert.isString() ? insert.toString() : insert.toObject().value("value").toString();
+			if (o.contains("range")) {
+				c.hasRange = true;
+				c.range = rangeEdit(o.value("range").toObject());
+			}
+			if (!c.text.isEmpty()) {
+				out << c;
+			}
 		}
 		callback(out);
 	});
@@ -411,6 +596,21 @@ void LspClient::requestFormatting(const QString &path, int tabSize, bool insertS
 		{ "options", QJsonObject { { "tabSize", tabSize }, { "insertSpaces", insertSpaces } } },
 	};
 	sendRequest(QStringLiteral("textDocument/formatting"), params, [callback](const QJsonValue &result) {
+		callback(parseTextEdits(result));
+	});
+}
+
+void LspClient::requestRangeFormatting(const QString &path, int startLine, int startCharacter, int endLine, int endCharacter, int tabSize,
+	bool insertSpaces, std::function<void(QList<LspTextEdit>)> callback)
+{
+	const QJsonObject params {
+		{ "textDocument", QJsonObject { { "uri", toUri(path) } } },
+		{ "range", QJsonObject {
+			{ "start", QJsonObject { { "line", startLine }, { "character", startCharacter } } },
+			{ "end", QJsonObject { { "line", endLine }, { "character", endCharacter } } } } },
+		{ "options", QJsonObject { { "tabSize", tabSize }, { "insertSpaces", insertSpaces } } },
+	};
+	sendRequest(QStringLiteral("textDocument/rangeFormatting"), params, [callback](const QJsonValue &result) {
 		callback(parseTextEdits(result));
 	});
 }
@@ -573,6 +773,207 @@ void LspClient::requestCodeActions(const QString &path, int line, int character,
 			out << a;
 		}
 		callback(out);
+	});
+}
+
+namespace {
+
+LspHierarchyItem parseHierarchyItem(const QJsonObject &o)
+{
+	LspHierarchyItem item;
+	item.name = o.value(QStringLiteral("name")).toString();
+	item.detail = o.value(QStringLiteral("detail")).toString();
+	item.kind = o.value(QStringLiteral("kind")).toInt();
+	item.path = LspClient::toPath(o.value(QStringLiteral("uri")).toString());
+	const QJsonObject start = o.value(QStringLiteral("selectionRange")).toObject().value(QStringLiteral("start")).toObject();
+	item.line = start.value(QStringLiteral("line")).toInt();
+	item.character = start.value(QStringLiteral("character")).toInt();
+	item.raw = o;
+	return item;
+}
+
+QString labelText(const QJsonValue &label)
+{
+	if (label.isString()) {
+		return label.toString();
+	}
+	QString out;
+	for (const QJsonValue &part : label.toArray()) {
+		out += part.toObject().value(QStringLiteral("value")).toString();
+	}
+	return out;
+}
+
+} // namespace
+
+void LspClient::requestSemanticTokens(const QString &path, std::function<void(QList<LspSemanticToken>)> callback)
+{
+	const QJsonObject params { { "textDocument", QJsonObject { { "uri", toUri(path) } } } };
+	sendRequest(QStringLiteral("textDocument/semanticTokens/full"), params, [this, callback](const QJsonValue &result) {
+		QList<LspSemanticToken> tokens;
+		const QJsonArray data = result.toObject().value(QStringLiteral("data")).toArray();
+		int line = 0;
+		int start = 0;
+		for (int i = 0; i + 4 < data.size(); i += 5) {
+			const int deltaLine = data.at(i).toInt();
+			const int deltaStart = data.at(i + 1).toInt();
+			line += deltaLine;
+			start = deltaLine == 0 ? start + deltaStart : deltaStart;
+			LspSemanticToken t;
+			t.line = line;
+			t.start = start;
+			t.length = data.at(i + 2).toInt();
+			t.type = m_tokenTypes.value(data.at(i + 3).toInt());
+			const int mods = data.at(i + 4).toInt();
+			for (int b = 0; b < m_tokenModifiers.size() && b < 31; ++b) {
+				if (mods & (1 << b)) {
+					t.modifiers << m_tokenModifiers.at(b);
+				}
+			}
+			tokens << t;
+		}
+		callback(tokens);
+	});
+}
+
+void LspClient::requestInlayHints(const QString &path, int startLine, int endLine, std::function<void(QList<LspInlayHint>)> callback)
+{
+	const QJsonObject params { { "textDocument", QJsonObject { { "uri", toUri(path) } } },
+		{ "range", QJsonObject { { "start", QJsonObject { { "line", startLine }, { "character", 0 } } }, { "end", QJsonObject { { "line", endLine }, { "character", 0 } } } } } };
+	sendRequest(QStringLiteral("textDocument/inlayHint"), params, [callback](const QJsonValue &result) {
+		QList<LspInlayHint> hints;
+		for (const QJsonValue &v : result.toArray()) {
+			const QJsonObject o = v.toObject();
+			LspInlayHint h;
+			const QJsonObject pos = o.value(QStringLiteral("position")).toObject();
+			h.line = pos.value(QStringLiteral("line")).toInt();
+			h.character = pos.value(QStringLiteral("character")).toInt();
+			h.label = labelText(o.value(QStringLiteral("label")));
+			h.kind = o.value(QStringLiteral("kind")).toInt();
+			h.paddingLeft = o.value(QStringLiteral("paddingLeft")).toBool();
+			h.paddingRight = o.value(QStringLiteral("paddingRight")).toBool();
+			const QJsonValue tip = o.value(QStringLiteral("tooltip"));
+			h.tooltip = tip.isString() ? tip.toString() : tip.toObject().value(QStringLiteral("value")).toString();
+			if (!h.label.isEmpty()) {
+				hints << h;
+			}
+		}
+		callback(hints);
+	});
+}
+
+void LspClient::requestCodeLenses(const QString &path, std::function<void(QList<LspCodeLens>)> callback)
+{
+	const QJsonObject params { { "textDocument", QJsonObject { { "uri", toUri(path) } } } };
+	const bool canResolve = m_serverCapabilities.value(QStringLiteral("codeLensProvider")).toObject().value(QStringLiteral("resolveProvider")).toBool();
+	QPointer<LspClient> self(this);
+	sendRequest(QStringLiteral("textDocument/codeLens"), params, [self, callback, canResolve](const QJsonValue &result) {
+		if (!self) {
+			return;
+		}
+		auto lenses = std::make_shared<QList<LspCodeLens>>();
+		auto pending = std::make_shared<int>(0);
+		auto finish = [lenses, callback] {
+			QList<LspCodeLens> done;
+			for (const LspCodeLens &l : std::as_const(*lenses)) {
+				if (!l.title.isEmpty()) {
+					done << l;
+				}
+			}
+			callback(done);
+		};
+		for (const QJsonValue &v : result.toArray()) {
+			const QJsonObject o = v.toObject();
+			LspCodeLens lens;
+			const QJsonObject start = o.value(QStringLiteral("range")).toObject().value(QStringLiteral("start")).toObject();
+			lens.line = start.value(QStringLiteral("line")).toInt();
+			lens.character = start.value(QStringLiteral("character")).toInt();
+			lens.command = o.value(QStringLiteral("command")).toObject();
+			lens.title = lens.command.value(QStringLiteral("title")).toString();
+			lens.raw = o;
+			lenses->append(lens);
+		}
+		// Lenses without a command are filled in by codeLens/resolve.
+		for (int i = 0; i < lenses->size(); ++i) {
+			if (!(*lenses)[i].command.isEmpty() || !canResolve) {
+				continue;
+			}
+			++*pending;
+			self->sendRequest(QStringLiteral("codeLens/resolve"), (*lenses)[i].raw, [lenses, pending, i, finish](const QJsonValue &resolved) {
+				const QJsonObject command = resolved.toObject().value(QStringLiteral("command")).toObject();
+				(*lenses)[i].command = command;
+				(*lenses)[i].title = command.value(QStringLiteral("title")).toString();
+				if (--*pending == 0) {
+					finish();
+				}
+			});
+		}
+		if (*pending == 0) {
+			finish();
+		}
+	});
+}
+
+void LspClient::prepareHierarchy(const QString &kind, const QString &path, int line, int character, std::function<void(QList<LspHierarchyItem>)> callback)
+{
+	const QString method = kind == QLatin1String("type") ? QStringLiteral("textDocument/prepareTypeHierarchy") : QStringLiteral("textDocument/prepareCallHierarchy");
+	sendRequest(method, textDocumentPosition(path, line, character), [callback](const QJsonValue &result) {
+		QList<LspHierarchyItem> items;
+		for (const QJsonValue &v : result.toArray()) {
+			items << parseHierarchyItem(v.toObject());
+		}
+		callback(items);
+	});
+}
+
+void LspClient::requestHierarchy(const QString &direction, const LspHierarchyItem &item, std::function<void(QList<QPair<LspHierarchyItem, QList<LspLocation>>>)> callback)
+{
+	const bool calls = direction.endsWith(QLatin1String("Calls"));
+	const QString method = (calls ? QStringLiteral("callHierarchy/") : QStringLiteral("typeHierarchy/")) + direction;
+	sendRequest(method, QJsonObject { { "item", item.raw } }, [direction, item, callback](const QJsonValue &result) {
+		QList<QPair<LspHierarchyItem, QList<LspLocation>>> out;
+		for (const QJsonValue &v : result.toArray()) {
+			const QJsonObject o = v.toObject();
+			if (direction == QLatin1String("incomingCalls") || direction == QLatin1String("outgoingCalls")) {
+				const LspHierarchyItem other = parseHierarchyItem(o.value(direction == QLatin1String("incomingCalls") ? QStringLiteral("from") : QStringLiteral("to")).toObject());
+				QList<LspLocation> sites;
+				// Incoming: the ranges are in the caller; outgoing: in the item itself.
+				const QString sitePath = direction == QLatin1String("incomingCalls") ? other.path : item.path;
+				for (const QJsonValue &r : o.value(QStringLiteral("fromRanges")).toArray()) {
+					const QJsonObject start = r.toObject().value(QStringLiteral("start")).toObject();
+					LspLocation loc;
+					loc.path = sitePath;
+					loc.line = start.value(QStringLiteral("line")).toInt();
+					loc.character = start.value(QStringLiteral("character")).toInt();
+					sites << loc;
+				}
+				out << qMakePair(other, sites);
+			} else {
+				out << qMakePair(parseHierarchyItem(o), QList<LspLocation>());
+			}
+		}
+		callback(out);
+	});
+}
+
+void LspClient::requestWorkspaceSymbols(const QString &query, std::function<void(QList<LspHierarchyItem>)> callback)
+{
+	sendRequest(QStringLiteral("workspace/symbol"), QJsonObject { { "query", query } }, [callback](const QJsonValue &result) {
+		QList<LspHierarchyItem> items;
+		for (const QJsonValue &v : result.toArray()) {
+			const QJsonObject o = v.toObject();
+			LspHierarchyItem item;
+			item.name = o.value(QStringLiteral("name")).toString();
+			item.detail = o.value(QStringLiteral("containerName")).toString();
+			item.kind = o.value(QStringLiteral("kind")).toInt();
+			const QJsonObject location = o.value(QStringLiteral("location")).toObject();
+			item.path = LspClient::toPath(location.value(QStringLiteral("uri")).toString());
+			const QJsonObject start = location.value(QStringLiteral("range")).toObject().value(QStringLiteral("start")).toObject();
+			item.line = start.value(QStringLiteral("line")).toInt();
+			item.character = start.value(QStringLiteral("character")).toInt();
+			items << item;
+		}
+		callback(items);
 	});
 }
 

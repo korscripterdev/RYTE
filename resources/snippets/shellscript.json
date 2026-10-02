@@ -1,0 +1,97 @@
+{
+	"Shebang": {
+		"prefix": "bash",
+		"body": [
+			"#!/usr/bin/env bash",
+			"set -euo pipefail",
+			"",
+			"$0"
+		],
+		"description": "Shebang"
+	},
+	"If Statement": {
+		"prefix": "if",
+		"body": [
+			"if [[ ${1:condition} ]]; then",
+			"\t$0",
+			"fi"
+		],
+		"description": "If Statement"
+	},
+	"If-Else Statement": {
+		"prefix": "ifelse",
+		"body": [
+			"if [[ ${1:condition} ]]; then",
+			"\t$2",
+			"else",
+			"\t$0",
+			"fi"
+		],
+		"description": "If-Else Statement"
+	},
+	"For Loop": {
+		"prefix": "for",
+		"body": [
+			"for ${1:item} in ${2:items}; do",
+			"\t$0",
+			"done"
+		],
+		"description": "For Loop"
+	},
+	"For Range Loop": {
+		"prefix": "fori",
+		"body": [
+			"for ((${1:i} = 0; $1 < ${2:10}; $1++)); do",
+			"\t$0",
+			"done"
+		],
+		"description": "For Range Loop"
+	},
+	"While Loop": {
+		"prefix": "while",
+		"body": [
+			"while ${1:condition}; do",
+			"\t$0",
+			"done"
+		],
+		"description": "While Loop"
+	},
+	"Function": {
+		"prefix": "fn",
+		"body": [
+			"${1:name}() {",
+			"\t$0",
+			"}"
+		],
+		"description": "Function"
+	},
+	"Switch Statement": {
+		"prefix": "case",
+		"body": [
+			"case \"${1:\\$value}\" in",
+			"\t${2:pattern})",
+			"\t\t$0",
+			"\t\t;;",
+			"\t*)",
+			"\t\t;;",
+			"esac"
+		],
+		"description": "Switch Statement"
+	},
+	"Read Lines": {
+		"prefix": "readlines",
+		"body": [
+			"while IFS= read -r ${1:line}; do",
+			"\t$0",
+			"done < \"${2:file}\""
+		],
+		"description": "Read Lines"
+	},
+	"Print to Console": {
+		"prefix": "echo",
+		"body": [
+			"echo \"$0\""
+		],
+		"description": "Print to Console"
+	}
+}

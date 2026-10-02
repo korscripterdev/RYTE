@@ -39,6 +39,7 @@ public:
 	QString iconName() const override { return QStringLiteral("file-code"); }
 	bool isModified() const override;
 	bool save() override;
+	bool saveWithoutFormatting();
 	bool saveAs(const QString &path) override;
 	void reload() override;
 

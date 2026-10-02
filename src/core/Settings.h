@@ -27,6 +27,7 @@ struct Definition {
 	QList<Option> options;
 	bool restart = false;    // takes effect after restarting RYTE
 	bool perLanguage = false; // can be overridden in "[language]" blocks
+	bool secret = false;      // API keys: shown masked
 };
 
 class Notifier : public QObject
@@ -54,6 +55,11 @@ void reset(const QString &key, const QString &languageId = QString());
 bool isModified(const QString &key, const QString &languageId = QString());
 
 QString filePath();
+// Workspace settings: .vscode/settings.json of each folder and the "settings" of a
+// .code-workspace file. They override the user's settings (language blocks too).
+void setWorkspace(const QStringList &folders, const QString &workspaceFile);
+QString workspaceSettingsPath(); // .vscode/settings.json of the first folder, or empty
+bool isSetInWorkspace(const QString &key, const QString &languageId = QString());
 void reloadFromDisk();
 
 // Display strings (translated)

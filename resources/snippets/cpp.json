@@ -135,5 +135,125 @@
 			"}"
 		],
 		"description": "Lambda"
+	},
+	"Do-While Loop": {
+		"prefix": "do",
+		"body": [
+			"do {",
+			"\t$0",
+			"} while (${1:condition});"
+		],
+		"description": "Do-While Loop"
+	},
+	"Else If": {
+		"prefix": "elif",
+		"body": [
+			"else if (${1:condition}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Else If"
+	},
+	"Case Label": {
+		"prefix": "case",
+		"body": [
+			"case ${1:value}:",
+			"\t$0",
+			"\tbreak;"
+		],
+		"description": "Case Label"
+	},
+	"Conditional Expression": {
+		"prefix": "ternary",
+		"body": [
+			"${1:condition} ? ${2:yes} : ${3:no}"
+		],
+		"description": "Conditional Expression"
+	},
+	"Try-Catch": {
+		"prefix": "try",
+		"body": [
+			"try {",
+			"\t$1",
+			"} catch (const ${2:std::exception} &${3:e}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Try-Catch"
+	},
+	"Enum": {
+		"prefix": "enum",
+		"body": [
+			"enum class ${1:Name} {",
+			"\t${0:Value},",
+			"};"
+		],
+		"description": "Enum"
+	},
+	"Function": {
+		"prefix": "fn",
+		"body": [
+			"${1:void} ${2:name}(${3}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Function"
+	},
+	"Template": {
+		"prefix": "tmpl",
+		"body": [
+			"template <typename ${1:T}>",
+			"$0"
+		],
+		"description": "Template"
+	},
+	"Include Guard": {
+		"prefix": "guard",
+		"body": [
+			"#ifndef ${1:${TM_FILENAME_BASE/(.*)/${1:/upcase}/}_H}",
+			"#define $1",
+			"",
+			"$0",
+			"",
+			"#endif // $1"
+		],
+		"description": "Include Guard"
+	},
+	"Unique Pointer": {
+		"prefix": "uptr",
+		"body": [
+			"auto ${1:ptr} = std::make_unique<${2:Type}>(${0});"
+		],
+		"description": "Unique Pointer"
+	},
+	"Shared Pointer": {
+		"prefix": "sptr",
+		"body": [
+			"auto ${1:ptr} = std::make_shared<${2:Type}>(${0});"
+		],
+		"description": "Shared Pointer"
+	},
+	"Vector": {
+		"prefix": "vec",
+		"body": [
+			"std::vector<${1:int}> ${0:values};"
+		],
+		"description": "Vector"
+	},
+	"Print Error to Console": {
+		"prefix": "cerr",
+		"body": [
+			"std::cerr << ${0} << '\\n';"
+		],
+		"description": "Print Error to Console"
+	},
+	"Test Case": {
+		"prefix": "test",
+		"body": [
+			"TEST(${1:Suite}, ${2:Name}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Test Case"
 	}
 }

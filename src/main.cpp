@@ -1,6 +1,7 @@
 #include "core/Env.h"
 #include "core/FileAssociations.h"
 #include "core/SingleInstance.h"
+#include "core/TestDriver.h"
 #ifdef RYTE_HAS_WEBENGINE
 #include "web/WebEngine.h"
 #endif
@@ -75,6 +76,7 @@ static void applyZoomBeforeStartup()
 
 int main(int argc, char *argv[])
 {
+	const bool testRun = TestDriver::enabledEarly();
 	applyZoomBeforeStartup();
 #ifdef RYTE_HAS_WEBENGINE
 	RyteWeb::registerSchemes();
@@ -132,7 +134,7 @@ int main(int argc, char *argv[])
 		paths << (web ? p : QFileInfo(p).absoluteFilePath());
 	}
 	// A second launch (e.g. a file double-clicked in File Explorer) goes to the running window.
-	const bool single = Settings::boolValue("window.singleInstance") && !parser.isSet(newWindow);
+	const bool single = Settings::boolValue("window.singleInstance") && !parser.isSet(newWindow) && !testRun;
 	if (single && SingleInstance::forward(paths)) {
 		return 0;
 	}
@@ -165,5 +167,8 @@ int main(int argc, char *argv[])
 	}
 	window.ensureWelcome();
 	window.show();
+	if (testRun) {
+		TestDriver::start(&window);
+	}
 	return app.exec();
 }

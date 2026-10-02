@@ -59,12 +59,14 @@ The search box at the top of the window (the *command center*) opens Quick Open 
 - Single click opens a file (or double click, see *Explorer › Open on Single Click*).
 - Right-click for New File, New Folder, Rename, Move to Trash, Copy Path, Copy Relative Path, Reveal in File Explorer/Finder and Open in Terminal.
 - Drag files and folders to move them (with a confirmation you can turn off).
-- File names are colored by their Git status: modified, added, untracked, deleted.
+- File names show their state like in VS Code: **red** when the file has errors, **yellow** when it has warnings, otherwise the Git color. A badge after the name shows the number of problems and the Git letter — **M** modified, **U** untracked, **A** added, **D** deleted, **R** renamed, **!** conflict (e.g. `2, M`). Folders get a dot and the color of what they contain. Open Editors and editor tabs use the same colors (*Explorer › Decoration Badges*, *Problems › Problems on File Names*, *Workbench › Tab Decoration Colors / Badges*).
 - Hidden files, excluded names (*Files › Exclude*, wildcards allowed), sort order, icons, indentation and row spacing are all in Settings › Explorer.
 
 - **OPEN EDITORS** (above the folder) lists the open files by editor group; ● marks unsaved ones and × closes them.
 - **TIMELINE** (below the folder) shows the active file's Local History and Git commits. Click an entry to compare it with the current file; right-click to restore it.
 - Right-click a file › **Select for Compare**, then right-click another › **Compare with '…'** to open them in the diff editor.
+
+**Multi-root workspaces**: *File › Add Folder to Workspace…* puts several folders in one window (or open several folders at once, or a VS Code `.code-workspace` file with *Open Workspace from File…*). Each folder gets its own tree with a header; right-click the header to add or remove folders, find in the folder or open a terminal. *Save Workspace As…* writes a `.code-workspace` file; search, Quick Open and the search editor cover every folder.
 
 # Editing Code
 
@@ -124,6 +126,30 @@ While you scroll, the lines that open the current class, function and blocks sta
 - Click LF/CRLF to change the line endings and the indentation item to switch between tabs and spaces, change the size or detect it again.
 - **.editorconfig** files are followed: `indent_style`, `indent_size`, `tab_width`, `end_of_line`, `charset`, `trim_trailing_whitespace` and `insert_final_newline` (*Files › EditorConfig*).
 
+# Tools Menu
+
+The **Tools** menu collects more than 200 utilities. Most of them work on the selection; without one they use the word, the line or the whole document as fits the tool. Every tool is also in the command palette (Ctrl+Shift+P) and can get a shortcut in Keyboard Shortcuts.
+
+- **Text Case**: CONSTANT_CASE, dot.case, path/case, Train-Case, flatcase, sentence case, swap case, first letter upper or lower (the Edit › Transform menu has the common ones).
+- **Encode / Decode**: Base64, URL, HTML entities, JSON strings, `\uXXXX`, hexadecimal, ROT13, regular-expression escaping and JWT decoding.
+- **Hash**: MD5, SHA-1, SHA-256, SHA-512, SHA3-256 and CRC32 of the selection.
+- **Insert**: UUID, date and time, Unix timestamps, random numbers, strings and passwords, Lorem Ipsum, sequence numbers (one per cursor), the file name or path, comment banners; timestamp ↔ date conversion.
+- **Lines**: sort (ignoring case, naturally with numbers, by length), shuffle, remove empty lines, number lines, add a prefix or suffix, join or split with a separator, keep or delete lines containing text, delete debug statements (`console.log`, `print`…), count duplicates, align on `=` or any text, reverse, sort words, wrap or unwrap paragraphs at the ruler.
+- **Whitespace & Unicode**: trim, collapse spaces, NFC normalization, remove accents or invisible characters, full-width ↔ half-width, straight quotes, character codes and selection statistics.
+- **JSON / CSV / XML**: format, minify or sort JSON (key order kept when formatting), JSON → YAML, CSV ↔ JSON, CSV → Markdown table, TSV ↔ CSV, format or minify XML and CSS, uppercase SQL keywords, query string → JSON.
+- **Numbers & Units**: evaluate a math expression (`2*(3+4)` or `sqrt(2)`), sum and average, decimal ↔ hexadecimal / binary / octal, px ↔ rem, hex color ↔ rgb().
+- **Markdown**: bold, italic, strikethrough and code toggles, links, images, headings, lists, task lists, quotes, tables (insert and format) and a table of contents.
+- **Editing**: increment or decrement the number at the cursor (Ctrl+Alt+= / Ctrl+Alt+-), add cursors to line ends (Shift+Alt+I), cursor undo (Ctrl+U), select word or paragraph, delete all left or right, transpose characters, insert a documentation comment for the function below (Ctrl+Alt+D), pick a color, **paste from clipboard history** (Ctrl+Alt+V), paste as a JSON string and insert a symbol.
+- **Bookmarks**: toggle (Ctrl+Alt+K), next (Ctrl+Alt+L), previous (Ctrl+Alt+J), list all and clear. Bookmarks show as a ribbon in the gutter and move with the text.
+- **HTML & Emmet**: wrap the selection with an abbreviation (`ul>li*` wraps each line), remove a tag, go to the matching tag and rename a tag pair. Typing `>` closes the tag and renaming an opening tag renames its closing tag as you type.
+- **Navigation**: Go Back / Go Forward (Alt+Left / Alt+Right) through the places you jumped to, the last edit location (Ctrl+K Ctrl+Q), find the next / previous occurrence of the selection (Ctrl+F3 / Ctrl+Shift+F3), open the path or link at the cursor and find TODO / FIXME comments.
+- **Editor Tabs**: close editors to the right or left, pin a tab (pinned tabs stay when others are closed), move tabs, maximize the editor.
+- **Files**: duplicate, rename or delete the active file, a new file from the selection or with a language, save without formatting (Ctrl+K S), copy the file name, a line reference (`path:line`) or a Markdown code block, file statistics.
+- **Git**: copy the branch name, copy or open the file's URL on GitHub / GitLab, stage, unstage or discard all, undo or amend the last commit, sync, fetch and prune, create, delete and push tags, merge, rebase, delete or rename branches, add to `.gitignore`, the commit graph and a file's history.
+- **Toggles**: quickly switch whitespace, line numbers, inlay hints, auto save, sticky scroll, bracket colors, inline suggestions, code lens, semantic highlighting, indent guides, color decorators, trailing-whitespace and TODO highlighting, typewriter scrolling, format on save, auto closing tags, linked tag editing, the word count and read-only mode.
+
+**Decorations** (Settings › Editor): `#hex` and `rgb()` colors are underlined in their color, TODO / FIXME / NOTE in comments are highlighted, trailing whitespace can be shaded, indent guides can be rainbow-colored and typewriter scrolling keeps the cursor line in the middle.
+
 # Comparing Files
 
 The diff editor shows two versions side by side with changed lines and characters highlighted; F7 and Shift+F7 go to the next and previous change. The right side is editable when it is a file. Open it from:
@@ -167,9 +193,47 @@ The status bar shows each server's state. *Run › Restart Language Server* rest
 
 - **Go to Declaration**, **Go to Type Definition** and **Go to Implementations** (Ctrl+F12) are in the Go menu and the editor's context menu.
 
+**Semantic highlighting, inlay hints and code lens**: with a language server, names are colored by what they are (types, functions, macros, deprecated symbols struck through), parameter names and inferred types appear inside the code as small gray hints, and code lenses (references, implementations, run) appear after declarations — click one to use it. **Call and type hierarchy**: *Go › Show Call Hierarchy* (Shift+Alt+H) lists the callers of the function under the cursor in the *Hierarchy* panel; the button switches to the calls it makes. *Show Type Hierarchy* does the same for supertypes and subtypes. *Go to Symbol in Workspace…* (Ctrl+T) searches every symbol the language server knows. Each can be turned off in Settings › Editor.
+
+## IntelliSense
+
+The suggestion list opens while you type (or with Ctrl+Space) and **matches loosely**: type the letters of a name in order — `gEBI` finds `getElementById`, `calT` finds `calculateTotal`. Matched letters are highlighted and the best match comes first.
+
+- An icon shows what each suggestion is: **m** method, **f** function, **v** variable, **C** class, **I** interface, **k** keyword, **s** snippet, **p** property and so on.
+- The panel next to the list shows the signature and documentation of the selected item; Ctrl+Space shows or hides it.
+- **Tab** or **Enter** inserts the selection; Escape closes the list. Characters the language server names (such as `.` or `(`) insert it too and are typed after it.
+- Suggestions that need an import add the import line as well (auto-import).
+- The rest of the selected suggestion is shown in gray in the editor (*Preview Suggestion*); *Suggestion Selection* can pick the one you used most recently.
+- Inside a string that looks like a path (`"./"`, `"../src/"`), the files and folders there are suggested.
+- Without a language server, RYTE suggests names from the open files of the same language, guessing whether each is a function, class, variable or property; after `.` members come first.
+
+Language servers are now available for JavaScript and TypeScript (typescript-language-server), HTML, CSS / SCSS and JSON (vscode-langservers-extracted), Bash, YAML, PHP (Intelephense) and Dockerfile — these need Node.js — plus Go (gopls, needs Go), Rust (rust-analyzer), Lua (lua-language-server), and Swift, Dart and Zig when their tools are installed. Like the others they are found on PATH or downloaded on first use.
+
+**Peek Definition** (Alt+F12) shows the definition in a box under the line without leaving the file; Enter opens it, Escape closes the box. **Format Selection** (Ctrl+K Ctrl+F) and **Organize Imports** (Shift+Alt+O) use the language server.
+
+## Inline suggestions
+
+While you type, RYTE shows what probably comes next as **gray ghost text** after the cursor:
+
+- **Tab** accepts it, **Ctrl+Right** accepts the next word, **Escape** hides it.
+- **Alt+]** and **Alt+[** switch between suggestions when there are several (shown as 1/3); **Alt+\\** asks for a suggestion right away.
+- Typing the same characters keeps the rest of the suggestion.
+
+The suggestions come from the code itself — no internet needed: a line that repeats a nearby pattern with the names changed (`user.age = 4;` above, typing `user.email =` suggests ` 4;`), whole blocks that repeat, and a small model learned from the open files. Language servers that offer inline completions are asked too.
+
+**AI suggestions (optional)**: in Settings › AI, choose **Claude** (enter an Anthropic API key; the code around the cursor is sent to Anthropic) or **Ollama** (a code model running on your computer, nothing leaves it). AI suggestions appear after a short pause and are listed first.
+
 ## Languages and snippets
 
 Syntax highlighting covers more than 350 languages. Change the language of the current file with Ctrl+K M or by clicking the language in the status bar. Snippets for common constructs are offered in the completion list and expand with Tab.
+
+After a snippet is inserted, **Tab** and **Shift+Tab** move between its placeholders (`$1`, `$2` … `$0`) and **Escape** leaves it; a placeholder used several times changes everywhere at once, and `${1|a,b|}` choices open a list. Snippets can use variables such as `$TM_FILENAME`, `$TM_SELECTED_TEXT`, `$CLIPBOARD`, `$CURRENT_YEAR` and `$UUID`.
+
+**Tab completion**: with no suggestion list open, Tab after a word inserts the best match — an exact snippet prefix, else a language-server suggestion, a nearby word in the file or a keyword (*Editor › Tab Completion*: best match / snippets only / off).
+
+**Your own snippets**: put VS Code snippet files in the `snippets` folder next to `settings.json` — `<language>.json`, or `*.code-snippets` with an optional `"scope": "cpp,python"` — or in the project's `.vscode` folder. Changes are picked up within a few seconds. *File › Configure User Snippets* opens or creates these files: one per language, a global `.code-snippets` file or one for the project.
+
+RYTE ships about 470 snippets for some 40 languages — C, C++, C#, Java, Kotlin, Python, JavaScript, TypeScript, React (JSX / TSX), Go, Rust, Swift, Dart, Lua, Ruby, PHP, shell, PowerShell, HTML, CSS, SCSS, SQL, Markdown, Dockerfile, CMake, YAML, Vue and more. Common prefixes: `for`, `forr`, `while`, `if`, `ifelse`, `switch`, `try`, `fn` / `def` / `func`, `class`, `main`, `import`, `log` / `print`, `test`. Type the prefix and press Tab, then Tab through the placeholders.
 
 # Running and Building
 
@@ -178,7 +242,7 @@ Syntax highlighting covers more than 350 languages. Change the language of the c
 - **Run Current File** compiles and runs a single file: C, C++, C#, Java, Kotlin, Python, JavaScript, Go, Rust and more.
 - Output appears in the terminal. Build type, build folder, extra CMake/Gradle arguments, the C++ standard and compiler flags for single files are in Settings › Run & Build.
 
-- **Tasks**: Terminal › Run Task… runs a task from `.vscode/tasks.json` (VS Code format: `command`, `args`, `options.cwd`, `env`, per-OS settings, `${workspaceFolder}`-style variables and `dependsOn`). The default build task runs with Ctrl+Shift+B and the default test task with *Run Test Task*. *Configure Tasks…* creates the file.
+- **Tasks**: Terminal › Run Task… runs a task from `.vscode/tasks.json` (VS Code format: `command`, `args`, `options.cwd`, `env`, per-OS settings, `${workspaceFolder}`-style variables and `dependsOn`). The default build task runs with Ctrl+Shift+B and the default test task with *Run Test Task*. *Configure Tasks…* creates the file. A task's `problemMatcher` (`$gcc`, `$msCompile`, `$tsc`, `$eslint-stylish`, `$rustc`, `$python`, `$javac`, `$kotlinc`, `$go`, `$cmake` or your own `pattern` regexps, multi-line with `loop`) turns its output into problems: they appear in the Problems panel, as squiggles in the editor and as red / yellow file names. Without a matcher, the output of Run, build and tasks is still checked for common compiler errors (*Problems › Problems from Output*).
 
 # Debugging
 
@@ -198,9 +262,9 @@ Syntax highlighting covers more than 350 languages. Change the language of the c
 
 # Terminal
 
-The terminal panel (Ctrl+`) runs commands in your shell: cmd.exe on Windows by default, or PowerShell, Git Bash or any shell set in *Terminal › Shell*. Up and Down recall earlier commands, Ctrl+C stops the running command and `cd` changes the folder. Programs that read input (Python `input()`, the REPL) receive what you type. Colors, progress bars and UTF-8 output (including Korean Windows messages) are displayed correctly. Font, scrollback, extra environment variables and more are in Settings › Terminal.
+The terminal (Ctrl+`) is a real terminal: a pseudo console (ConPTY) on Windows and a pseudo terminal on macOS, running your shell — PowerShell on Windows and your login shell (zsh) on macOS by default, or any shell set in *Terminal › Shell*. Full-screen programs (vim, htop, less), colors, mouse, Korean input (IME) and wide characters work as in a normal terminal. Select to copy (Ctrl+Shift+C / ⌘C), paste with Ctrl+Shift+V / ⌘V, and Ctrl/⌘+click a file path (`src/main.cpp:12:5`) or web address to open it. With shell integration (zsh, bash, PowerShell) RYTE follows the current folder and knows when commands finish. *Terminal › Terminal Type* switches back to the simple command runner.
 
-Open several terminals with **Ctrl+Shift+`** (New Terminal) and split one with **Ctrl+Shift+5**. The list on the right switches between terminals; right-click to rename or kill one. When the active terminal is busy, Run and Build use another terminal.
+Open several terminals with **Ctrl+Shift+`** (New Terminal) and split one with **Ctrl+Shift+5**. The list on the right switches between terminals; right-click to rename or kill one. Run, build and tasks never type into your shell: each runs in a terminal of its own, shows the exit code when it finishes, and that terminal is reused by the next run (press a key in it to open a shell instead).
 
 # Source Control (Git)
 
@@ -224,6 +288,8 @@ Auto fetch, pull with rebase, commit message length warnings and more are in Set
 Search (Ctrl+Shift+F) looks through every file in the folder. Toggle match case and regular expressions, and limit the search to files such as `*.cpp, *.h`. Results are grouped by file; click a result to open it at that line. Excluded folders (node_modules, build…), the maximum number of results and the largest file to search are in Settings › Search.
 
 Click the arrow to the left of the search box (or press Ctrl+Shift+H) to **replace in files**. Regular expressions can use `$1` groups. Replace one result, all in a file or everything; open files are changed in the editor (one undo step) and unsaved text is searched too. *Match Whole Word* and a *files to exclude* field narrow the search.
+
+**Search editor**: *Open in Editor* (the button next to the SEARCH title) or *View › New Search Editor* (Ctrl+Shift+J) shows results in an editor tab with lines of context around each match. Change the query, files to include and context there and press Enter to search again; double-click, Enter or F12 on a line opens it. Save the tab as a `.code-search` file to keep the search and run it again later. Right-click a folder in the explorer › *Find in Folder…* limits a search to that folder (`./src/**` style include patterns work everywhere).
 
 # Image Viewer
 
@@ -320,6 +386,8 @@ Settings (Ctrl+,) lists every option by category. Type in the search box to find
 - **Display language**: English, 한국어, 日本語, 简体中文, 繁體中文, Español, Français, Deutsch, Русский and Português (Brasil). RYTE restarts to apply it.
 
 The complete list of settings with descriptions and default values is at the end of this help.
+
+**Workspace settings**: a folder can have its own `.vscode/settings.json` (and a `.code-workspace` file its `"settings"` block), like in VS Code. Values there override your user settings for that folder, including `"[python]": { … }` language blocks. *File › Open Workspace Settings (JSON)* creates the file.
 
 # Installing and Updating
 

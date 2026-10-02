@@ -197,6 +197,54 @@ Ctrl+. でクイック修正</translation>
             <source>Compare Changes</source>
             <translation>変更の比較</translation>
         </message>
+        <message>
+            <source>Could not read %1</source>
+            <translation>%1 を読み取れませんでした</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>開く</translation>
+        </message>
+        <message>
+            <source>Open the definition (Enter)</source>
+            <translation>定義を開く (Enter)</translation>
+        </message>
+        <message>
+            <source>Close (Escape)</source>
+            <translation>閉じる (Esc)</translation>
+        </message>
+        <message>
+            <source>This language server cannot format a selection; use Format Document.</source>
+            <translation>この言語サーバーは選択範囲をフォーマットできません。ドキュメントのフォーマットを使ってください。</translation>
+        </message>
+        <message>
+            <source>Selection formatted</source>
+            <translation>選択範囲をフォーマットしました</translation>
+        </message>
+        <message>
+            <source>Imports organized</source>
+            <translation>インポートを整理しました</translation>
+        </message>
+        <message>
+            <source>The language server has nothing to organize.</source>
+            <translation>言語サーバーで整理するインポートはありません。</translation>
+        </message>
+        <message>
+            <source>Inline suggestion %1/%2</source>
+            <translation>インライン候補 %1/%2</translation>
+        </message>
+        <message>
+            <source>No bookmarks in this file. Ctrl+Alt+K adds one.</source>
+            <translation>このファイルにブックマークはありません。Ctrl+Alt+K で追加します。</translation>
+        </message>
+        <message>
+            <source>No number at the cursor.</source>
+            <translation>カーソル位置に数値がありません。</translation>
+        </message>
+        <message>
+            <source>Nothing has been edited in this file yet.</source>
+            <translation>このファイルはまだ編集されていません。</translation>
+        </message>
     </context>
     <context>
         <name>CodeEditorTab</name>
@@ -611,6 +659,22 @@ Ctrl+. でクイック修正</translation>
             <translation>新しいフォルダー…</translation>
         </message>
         <message>
+            <source>Find in Folder…</source>
+            <translation>フォルダー内を検索…</translation>
+        </message>
+        <message>
+            <source>Add Folder to Workspace…</source>
+            <translation>ワークスペースにフォルダーを追加…</translation>
+        </message>
+        <message>
+            <source>Remove Folder from Workspace</source>
+            <translation>ワークスペースからフォルダーを削除</translation>
+        </message>
+        <message>
+            <source>Untitled (Workspace)</source>
+            <translation>無題 (ワークスペース)</translation>
+        </message>
+        <message>
             <source>Rename</source>
             <translation>名前の変更</translation>
         </message>
@@ -765,6 +829,61 @@ Ctrl+. でクイック修正</translation>
             <source>%n file type(s) selected</source>
             <translation>
                 <numerusform>%n 種類のファイルを選択中</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>FileDecorations</name>
+        <message>
+            <source>Modified</source>
+            <translation>変更あり</translation>
+        </message>
+        <message>
+            <source>Index Added</source>
+            <translation>インデックスに追加済み</translation>
+        </message>
+        <message>
+            <source>Deleted</source>
+            <translation>削除済み</translation>
+        </message>
+        <message>
+            <source>Renamed</source>
+            <translation>名前変更済み</translation>
+        </message>
+        <message>
+            <source>Copied</source>
+            <translation>コピー済み</translation>
+        </message>
+        <message>
+            <source>Untracked</source>
+            <translation>未追跡</translation>
+        </message>
+        <message>
+            <source>Conflict</source>
+            <translation>競合</translation>
+        </message>
+        <message>
+            <source>Contains changes</source>
+            <translation>変更を含む</translation>
+        </message>
+        <message>
+            <source>Contains problems</source>
+            <translation>問題を含む</translation>
+        </message>
+        <message>
+            <source>%1 errors, %2 warnings</source>
+            <translation>エラー %1 件、警告 %2 件</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n error(s)</source>
+            <translation>
+                <numerusform>エラー %n 件</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n warning(s)</source>
+            <translation>
+                <numerusform>警告 %n 件</numerusform>
             </translation>
         </message>
     </context>
@@ -1323,6 +1442,57 @@ Decimal: %3</source>
         </message>
     </context>
     <context>
+        <name>HierarchyPanel</name>
+        <message>
+            <source>Run Show Call Hierarchy (Shift+Alt+H) or Show Type Hierarchy on a symbol.</source>
+            <translation>シンボル上で「呼び出し階層の表示」(Shift+Alt+H) または「型階層の表示」を実行してください。</translation>
+        </message>
+        <message>
+            <source>Callers of %1</source>
+            <translation>%1 の呼び出し元</translation>
+        </message>
+        <message>
+            <source>Show Outgoing Calls</source>
+            <translation>発信呼び出しを表示</translation>
+        </message>
+        <message>
+            <source>Calls from %1</source>
+            <translation>%1 からの呼び出し</translation>
+        </message>
+        <message>
+            <source>Show Incoming Calls</source>
+            <translation>着信呼び出しを表示</translation>
+        </message>
+        <message>
+            <source>Supertypes of %1</source>
+            <translation>%1 のスーパータイプ</translation>
+        </message>
+        <message>
+            <source>Show Subtypes</source>
+            <translation>サブタイプを表示</translation>
+        </message>
+        <message>
+            <source>Subtypes of %1</source>
+            <translation>%1 のサブタイプ</translation>
+        </message>
+        <message>
+            <source>Show Supertypes</source>
+            <translation>スーパータイプを表示</translation>
+        </message>
+        <message>
+            <source>line %1</source>
+            <translation>%1 行目</translation>
+        </message>
+        <message>
+            <source>Loading…</source>
+            <translation>読み込み中…</translation>
+        </message>
+        <message>
+            <source>No results</source>
+            <translation>結果なし</translation>
+        </message>
+    </context>
+    <context>
         <name>HtmlPreview</name>
         <message>
             <source>Live: reload when the HTML, CSS, JavaScript or images change</source>
@@ -1410,6 +1580,17 @@ Decimal: %3</source>
         <message>
             <source>Next Frame</source>
             <translation>次のフレーム</translation>
+        </message>
+    </context>
+    <context>
+        <name>InlineCompletion::AiProvider</name>
+        <message>
+            <source>Add an Anthropic API key in Settings › AI to use Claude for inline suggestions.</source>
+            <translation>Claude でインライン候補を使うには、設定 › AI に Anthropic API キーを追加してください。</translation>
+        </message>
+        <message>
+            <source>Asking %1…</source>
+            <translation>%1 に問い合わせ中…</translation>
         </message>
     </context>
     <context>
@@ -1582,6 +1763,22 @@ Decimal: %3</source>
             <source>idle</source>
             <translation>待機中</translation>
         </message>
+        <message>
+            <source>Node.js (npm) was not found on PATH</source>
+            <translation>Node.js (npm) が PATH に見つかりません</translation>
+        </message>
+        <message>
+            <source>Go was not found on PATH</source>
+            <translation>Go が PATH に見つかりません</translation>
+        </message>
+        <message>
+            <source>no release found for this platform</source>
+            <translation>このプラットフォーム用のリリースが見つかりません</translation>
+        </message>
+        <message>
+            <source>install %1 and make sure it is on PATH</source>
+            <translation>%1 をインストールして PATH にあることを確認してください</translation>
+        </message>
     </context>
     <context>
         <name>Languages</name>
@@ -1656,6 +1853,10 @@ Decimal: %3</source>
             <translation>参照</translation>
         </message>
         <message>
+            <source>Hierarchy</source>
+            <translation>階層</translation>
+        </message>
+        <message>
             <source>Hide panel (Ctrl+J)</source>
             <translation>パネルを非表示 (Ctrl+J)</translation>
         </message>
@@ -1686,6 +1887,14 @@ Decimal: %3</source>
         <message>
             <source>Toggle Secondary Side Bar (Ctrl+Alt+B)</source>
             <translation>セカンダリサイドバーの切り替え (Ctrl+Alt+B)</translation>
+        </message>
+        <message>
+            <source>Untitled (Workspace)</source>
+            <translation>無題 (ワークスペース)</translation>
+        </message>
+        <message>
+            <source>%1 (Workspace)</source>
+            <translation>%1 (ワークスペース)</translation>
         </message>
         <message>
             <source>Visibility</source>
@@ -1768,6 +1977,30 @@ Decimal: %3</source>
             <translation>Ctrl+K, Ctrl+O</translation>
         </message>
         <message>
+            <source>Open Workspace from File…</source>
+            <translation>ファイルからワークスペースを開く…</translation>
+        </message>
+        <message>
+            <source>Open Workspace from File</source>
+            <translation>ファイルからワークスペースを開く</translation>
+        </message>
+        <message>
+            <source>Workspaces (*.code-workspace)</source>
+            <translation>ワークスペース (*.code-workspace)</translation>
+        </message>
+        <message>
+            <source>Add Folder to Workspace…</source>
+            <translation>ワークスペースにフォルダーを追加…</translation>
+        </message>
+        <message>
+            <source>Remove Folder from Workspace…</source>
+            <translation>ワークスペースからフォルダーを削除…</translation>
+        </message>
+        <message>
+            <source>Save Workspace As…</source>
+            <translation>名前を付けてワークスペースを保存…</translation>
+        </message>
+        <message>
             <source>Open Recent</source>
             <translation>最近使った項目を開く</translation>
         </message>
@@ -1818,6 +2051,10 @@ Decimal: %3</source>
         <message>
             <source>Ctrl+,</source>
             <translation>Ctrl+,</translation>
+        </message>
+        <message>
+            <source>Configure User Snippets</source>
+            <translation>ユーザースニペットの構成</translation>
         </message>
         <message>
             <source>Ctrl+K, Ctrl+T</source>
@@ -1990,6 +2227,18 @@ Decimal: %3</source>
         <message>
             <source>Ctrl+P</source>
             <translation>Ctrl+P</translation>
+        </message>
+        <message>
+            <source>New Search Editor</source>
+            <translation>新しい検索エディター</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+J</source>
+            <translation>Ctrl+Shift+J</translation>
+        </message>
+        <message>
+            <source>Open Search in Editor</source>
+            <translation>検索をエディターで開く</translation>
         </message>
         <message>
             <source>Explorer</source>
@@ -2170,6 +2419,42 @@ Decimal: %3</source>
         <message>
             <source>Find All References</source>
             <translation>すべての参照を検索</translation>
+        </message>
+        <message>
+            <source>Go to Symbol in Workspace…</source>
+            <translation>ワークスペース内のシンボルへ移動…</translation>
+        </message>
+        <message>
+            <source>Ctrl+T</source>
+            <translation>Ctrl+T</translation>
+        </message>
+        <message>
+            <source>Show Call Hierarchy</source>
+            <translation>呼び出し階層の表示</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+H</source>
+            <translation>Shift+Alt+H</translation>
+        </message>
+        <message>
+            <source>Show Incoming Calls</source>
+            <translation>着信呼び出しを表示</translation>
+        </message>
+        <message>
+            <source>Show Outgoing Calls</source>
+            <translation>発信呼び出しを表示</translation>
+        </message>
+        <message>
+            <source>Show Type Hierarchy</source>
+            <translation>型階層の表示</translation>
+        </message>
+        <message>
+            <source>Show Supertypes</source>
+            <translation>スーパータイプを表示</translation>
+        </message>
+        <message>
+            <source>Show Subtypes</source>
+            <translation>サブタイプを表示</translation>
         </message>
         <message>
             <source>Rename Symbol</source>
@@ -2698,20 +2983,6 @@ Decimal: %3</source>
             <translation>Python インタープリターを探しています…</translation>
         </message>
         <message>
-            <source>Enter interpreter path…</source>
-            <translation>インタープリターのパスを入力…</translation>
-        </message>
-        <message>
-            <source>Create Virtual Environment (.venv)…</source>
-            <translation>仮想環境を作成 (.venv)…</translation>
-        </message>
-        <message numerus="yes">
-            <source>Select Python interpreter (%n found)</source>
-            <translation>
-                <numerusform>Python インタープリターを選択 (%n 個見つかりました)</numerusform>
-            </translation>
-        </message>
-        <message>
             <source>Open a folder first</source>
             <translation>先にフォルダーを開いてください</translation>
         </message>
@@ -3190,6 +3461,26 @@ Decimal: %3</source>
             <translation>エンコードの選択</translation>
         </message>
         <message>
+            <source>Could not open the workspace: %1</source>
+            <translation>ワークスペースを開けません: %1</translation>
+        </message>
+        <message>
+            <source>Add Folder to Workspace</source>
+            <translation>ワークスペースにフォルダーを追加</translation>
+        </message>
+        <message>
+            <source>Select a folder to remove from the workspace</source>
+            <translation>ワークスペースから削除するフォルダーを選択</translation>
+        </message>
+        <message>
+            <source>Save Workspace As</source>
+            <translation>名前を付けてワークスペースを保存</translation>
+        </message>
+        <message>
+            <source>Could not save the workspace: %1</source>
+            <translation>ワークスペースを保存できません: %1</translation>
+        </message>
+        <message>
             <source>%1: Current ↔ Incoming</source>
             <translation>%1: 現在 ↔ 入力側</translation>
         </message>
@@ -3200,6 +3491,10 @@ Decimal: %3</source>
         <message>
             <source>Incoming Change</source>
             <translation>入力側の変更</translation>
+        </message>
+        <message>
+            <source>Search results (*.code-search)</source>
+            <translation>検索結果 (*.code-search)</translation>
         </message>
         <message>
             <source>%1 (Working Tree)</source>
@@ -3242,6 +3537,66 @@ Decimal: %3</source>
             <translation>比較対象</translation>
         </message>
         <message>
+            <source>The language server has no type hierarchy for this file</source>
+            <translation>このファイルの言語サーバーは型階層を提供していません</translation>
+        </message>
+        <message>
+            <source>The language server has no call hierarchy for this file</source>
+            <translation>このファイルの言語サーバーは呼び出し階層を提供していません</translation>
+        </message>
+        <message>
+            <source>No symbol at the cursor</source>
+            <translation>カーソル位置にシンボルがありません</translation>
+        </message>
+        <message>
+            <source>Open a file with a language server to search its symbols</source>
+            <translation>シンボルを検索するには言語サーバーのあるファイルを開いてください</translation>
+        </message>
+        <message>
+            <source>Search symbols in the workspace</source>
+            <translation>ワークスペース内のシンボルを検索</translation>
+        </message>
+        <message>
+            <source>Place your %1 snippets here. Each snippet has a name, a "prefix" that triggers it with Tab or in the suggestion list, a "body" and a "description". Use $1, $2 for tab stops, $0 for the final caret position, ${1:label} for placeholders (the same number is edited together) and ${1|one,two|} for choices.</source>
+            <translation>ここに %1 のスニペットを置きます。各スニペットには名前、Tab や候補一覧で呼び出す "prefix"、"body"、"description" があります。$1、$2 はタブストップ、$0 は最終的なカーソル位置、${1:label} はプレースホルダー (同じ番号は同時に編集)、${1|one,two|} は選択肢です。</translation>
+        </message>
+        <message>
+            <source>New Global Snippets file…</source>
+            <translation>新しいグローバル スニペット ファイル…</translation>
+        </message>
+        <message>
+            <source>for every language</source>
+            <translation>すべての言語</translation>
+        </message>
+        <message>
+            <source>New Global Snippets file</source>
+            <translation>新しいグローバル スニペット ファイル</translation>
+        </message>
+        <message>
+            <source>File name</source>
+            <translation>ファイル名</translation>
+        </message>
+        <message>
+            <source>global</source>
+            <translation>グローバル</translation>
+        </message>
+        <message>
+            <source>New Snippets file for '%1'…</source>
+            <translation>'%1' 用の新しいスニペット ファイル…</translation>
+        </message>
+        <message>
+            <source>New Snippets file</source>
+            <translation>新しいスニペット ファイル</translation>
+        </message>
+        <message>
+            <source>existing snippets</source>
+            <translation>既存のスニペット</translation>
+        </message>
+        <message>
+            <source>Select snippets file or create snippets</source>
+            <translation>スニペット ファイルを選択または作成</translation>
+        </message>
+        <message>
             <source>tasks.json has an error: %1</source>
             <translation>tasks.json にエラーがあります: %1</translation>
         </message>
@@ -3250,12 +3605,34 @@ Decimal: %3</source>
             <translation>タスク: %1</translation>
         </message>
         <message>
+            <source>Problem matcher: %1</source>
+            <translation>問題マッチャー: %1</translation>
+        </message>
+        <message>
             <source>Open a folder to run its tasks</source>
             <translation>タスクを実行するにはフォルダーを開いてください</translation>
         </message>
         <message>
             <source>Select the task to run</source>
             <translation>実行するタスクを選択</translation>
+        </message>
+        <message>
+            <source>%1: %2 errors, %3 warnings</source>
+            <translation>%1: エラー %2 件、警告 %3 件</translation>
+        </message>
+        <message>
+            <source>Enter interpreter path…</source>
+            <translation>インタープリターのパスを入力…</translation>
+        </message>
+        <message>
+            <source>Create Virtual Environment (.venv)…</source>
+            <translation>仮想環境を作成 (.venv)…</translation>
+        </message>
+        <message numerus="yes">
+            <source>Select Python interpreter (%n found)</source>
+            <translation>
+                <numerusform>Python インタープリターを選択 (%n 個見つかりました)</numerusform>
+            </translation>
         </message>
         <message>
             <source>More…</source>
@@ -3316,6 +3693,1302 @@ Decimal: %3</source>
         <message>
             <source>Save with Encoding</source>
             <translation>エンコード付きで保存</translation>
+        </message>
+        <message>
+            <source>Text Case</source>
+            <translation>大文字と小文字</translation>
+        </message>
+        <message>
+            <source>Encode / Decode</source>
+            <translation>エンコード / デコード</translation>
+        </message>
+        <message>
+            <source>Hash</source>
+            <translation>ハッシュ</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>挿入</translation>
+        </message>
+        <message>
+            <source>Whitespace &amp; Unicode</source>
+            <translation>空白と Unicode</translation>
+        </message>
+        <message>
+            <source>JSON / CSV / XML</source>
+            <translation>JSON / CSV / XML</translation>
+        </message>
+        <message>
+            <source>Numbers &amp; Units</source>
+            <translation>数値と単位</translation>
+        </message>
+        <message>
+            <source>Markdown</source>
+            <translation>Markdown</translation>
+        </message>
+        <message>
+            <source>Transform to Constant Case</source>
+            <translation>定数ケースに変換</translation>
+        </message>
+        <message>
+            <source>Transform to Dot Case</source>
+            <translation>ドット ケースに変換</translation>
+        </message>
+        <message>
+            <source>Transform to Path Case</source>
+            <translation>パス ケースに変換</translation>
+        </message>
+        <message>
+            <source>Transform to Train Case</source>
+            <translation>トレイン ケースに変換</translation>
+        </message>
+        <message>
+            <source>Transform to Flat Case</source>
+            <translation>フラット ケースに変換</translation>
+        </message>
+        <message>
+            <source>Transform to Sentence Case</source>
+            <translation>文の先頭を大文字に変換</translation>
+        </message>
+        <message>
+            <source>Swap Case</source>
+            <translation>大文字と小文字を入れ替え</translation>
+        </message>
+        <message>
+            <source>Capitalize First Letter</source>
+            <translation>先頭文字を大文字に</translation>
+        </message>
+        <message>
+            <source>Lowercase First Letter</source>
+            <translation>先頭文字を小文字に</translation>
+        </message>
+        <message>
+            <source>Base64 Encode</source>
+            <translation>Base64 エンコード</translation>
+        </message>
+        <message>
+            <source>Base64 Decode</source>
+            <translation>Base64 デコード</translation>
+        </message>
+        <message>
+            <source>URL Encode</source>
+            <translation>URL エンコード</translation>
+        </message>
+        <message>
+            <source>URL Decode</source>
+            <translation>URL デコード</translation>
+        </message>
+        <message>
+            <source>HTML Escape</source>
+            <translation>HTML エスケープ</translation>
+        </message>
+        <message>
+            <source>HTML Unescape</source>
+            <translation>HTML エスケープ解除</translation>
+        </message>
+        <message>
+            <source>Escape as JSON String</source>
+            <translation>JSON 文字列としてエスケープ</translation>
+        </message>
+        <message>
+            <source>Unescape JSON String</source>
+            <translation>JSON 文字列のエスケープ解除</translation>
+        </message>
+        <message>
+            <source>Escape Unicode (\uXXXX)</source>
+            <translation>Unicode エスケープ (\uXXXX)</translation>
+        </message>
+        <message>
+            <source>Unescape Unicode (\uXXXX)</source>
+            <translation>Unicode エスケープ解除 (\uXXXX)</translation>
+        </message>
+        <message>
+            <source>Hex Encode</source>
+            <translation>16 進エンコード</translation>
+        </message>
+        <message>
+            <source>Hex Decode</source>
+            <translation>16 進デコード</translation>
+        </message>
+        <message>
+            <source>ROT13</source>
+            <translation>ROT13</translation>
+        </message>
+        <message>
+            <source>Escape Regular Expression</source>
+            <translation>正規表現のエスケープ</translation>
+        </message>
+        <message>
+            <source>Decode JWT</source>
+            <translation>JWT のデコード</translation>
+        </message>
+        <message>
+            <source>MD5 Hash</source>
+            <translation>MD5 ハッシュ</translation>
+        </message>
+        <message>
+            <source>SHA-1 Hash</source>
+            <translation>SHA-1 ハッシュ</translation>
+        </message>
+        <message>
+            <source>SHA-256 Hash</source>
+            <translation>SHA-256 ハッシュ</translation>
+        </message>
+        <message>
+            <source>SHA-512 Hash</source>
+            <translation>SHA-512 ハッシュ</translation>
+        </message>
+        <message>
+            <source>SHA3-256 Hash</source>
+            <translation>SHA3-256 ハッシュ</translation>
+        </message>
+        <message>
+            <source>CRC32 Checksum</source>
+            <translation>CRC32 チェックサム</translation>
+        </message>
+        <message>
+            <source>Insert UUID</source>
+            <translation>UUID の挿入</translation>
+        </message>
+        <message>
+            <source>Insert Date and Time (ISO 8601)</source>
+            <translation>日時の挿入 (ISO 8601)</translation>
+        </message>
+        <message>
+            <source>Insert Date</source>
+            <translation>日付の挿入</translation>
+        </message>
+        <message>
+            <source>Insert Time</source>
+            <translation>時刻の挿入</translation>
+        </message>
+        <message>
+            <source>Insert Unix Timestamp</source>
+            <translation>Unix タイムスタンプの挿入</translation>
+        </message>
+        <message>
+            <source>Insert Unix Timestamp (Milliseconds)</source>
+            <translation>Unix タイムスタンプの挿入 (ミリ秒)</translation>
+        </message>
+        <message>
+            <source>Insert Random Number</source>
+            <translation>乱数の挿入</translation>
+        </message>
+        <message>
+            <source>Insert Random String</source>
+            <translation>ランダムな文字列の挿入</translation>
+        </message>
+        <message>
+            <source>Insert Strong Password</source>
+            <translation>強力なパスワードの挿入</translation>
+        </message>
+        <message>
+            <source>Insert Lorem Ipsum Sentence</source>
+            <translation>Lorem Ipsum の文を挿入</translation>
+        </message>
+        <message>
+            <source>Insert Lorem Ipsum Paragraph</source>
+            <translation>Lorem Ipsum の段落を挿入</translation>
+        </message>
+        <message>
+            <source>Insert Sequence Numbers</source>
+            <translation>連番の挿入</translation>
+        </message>
+        <message>
+            <source>Insert File Name</source>
+            <translation>ファイル名の挿入</translation>
+        </message>
+        <message>
+            <source>Insert File Path</source>
+            <translation>ファイル パスの挿入</translation>
+        </message>
+        <message>
+            <source>Unix Timestamp to Date</source>
+            <translation>Unix タイムスタンプを日付に</translation>
+        </message>
+        <message>
+            <source>Date to Unix Timestamp</source>
+            <translation>日付を Unix タイムスタンプに</translation>
+        </message>
+        <message>
+            <source>Sort Lines (Ignore Case)</source>
+            <translation>行の並べ替え (大文字と小文字を区別しない)</translation>
+        </message>
+        <message>
+            <source>Sort Lines Naturally (Numbers in Order)</source>
+            <translation>行の自然順並べ替え (数値順)</translation>
+        </message>
+        <message>
+            <source>Sort Lines by Length</source>
+            <translation>長さで行を並べ替え</translation>
+        </message>
+        <message>
+            <source>Shuffle Lines</source>
+            <translation>行をシャッフル</translation>
+        </message>
+        <message>
+            <source>Remove Empty Lines</source>
+            <translation>空行を削除</translation>
+        </message>
+        <message>
+            <source>Collapse Blank Lines</source>
+            <translation>連続する空行をまとめる</translation>
+        </message>
+        <message>
+            <source>Number Lines</source>
+            <translation>行番号を付ける</translation>
+        </message>
+        <message>
+            <source>Add Prefix to Lines…</source>
+            <translation>行頭にテキストを追加…</translation>
+        </message>
+        <message>
+            <source>Add Suffix to Lines…</source>
+            <translation>行末にテキストを追加…</translation>
+        </message>
+        <message>
+            <source>Wrap Lines in Quotes</source>
+            <translation>行を引用符で囲む</translation>
+        </message>
+        <message>
+            <source>Join Lines With…</source>
+            <translation>区切り文字で行を結合…</translation>
+        </message>
+        <message>
+            <source>Split Line At…</source>
+            <translation>区切り文字で行を分割…</translation>
+        </message>
+        <message>
+            <source>Delete Lines Containing…</source>
+            <translation>含む行を削除…</translation>
+        </message>
+        <message>
+            <source>Keep Lines Containing…</source>
+            <translation>含む行だけを残す…</translation>
+        </message>
+        <message>
+            <source>Delete Debug Statements</source>
+            <translation>デバッグ出力文を削除</translation>
+        </message>
+        <message>
+            <source>Count Duplicate Lines</source>
+            <translation>重複行を数える</translation>
+        </message>
+        <message>
+            <source>Align by Equals Sign</source>
+            <translation>等号で揃える</translation>
+        </message>
+        <message>
+            <source>Align by…</source>
+            <translation>文字で揃える…</translation>
+        </message>
+        <message>
+            <source>Reverse Characters</source>
+            <translation>文字を逆順にする</translation>
+        </message>
+        <message>
+            <source>Reverse Words</source>
+            <translation>単語を逆順にする</translation>
+        </message>
+        <message>
+            <source>Sort Words</source>
+            <translation>単語を並べ替え</translation>
+        </message>
+        <message>
+            <source>Wrap Paragraphs at Ruler</source>
+            <translation>ルーラー位置で段落を折り返す</translation>
+        </message>
+        <message>
+            <source>Unwrap Paragraphs</source>
+            <translation>段落の折り返しを解除</translation>
+        </message>
+        <message>
+            <source>Trim Leading Whitespace</source>
+            <translation>先頭の空白を削除</translation>
+        </message>
+        <message>
+            <source>Trim Whitespace on Both Sides</source>
+            <translation>前後の空白を削除</translation>
+        </message>
+        <message>
+            <source>Collapse Spaces</source>
+            <translation>空白をまとめる</translation>
+        </message>
+        <message>
+            <source>Normalize Unicode (NFC)</source>
+            <translation>Unicode 正規化 (NFC)</translation>
+        </message>
+        <message>
+            <source>Remove Accents</source>
+            <translation>アクセント記号を削除</translation>
+        </message>
+        <message>
+            <source>Full-Width to Half-Width</source>
+            <translation>全角を半角に</translation>
+        </message>
+        <message>
+            <source>Half-Width to Full-Width</source>
+            <translation>半角を全角に</translation>
+        </message>
+        <message>
+            <source>Straighten Quotes</source>
+            <translation>引用符をまっすぐに</translation>
+        </message>
+        <message>
+            <source>Remove Invisible Characters</source>
+            <translation>不可視文字を削除</translation>
+        </message>
+        <message>
+            <source>Show Character Codes</source>
+            <translation>文字コードを表示</translation>
+        </message>
+        <message>
+            <source>Selection Statistics</source>
+            <translation>選択範囲の統計</translation>
+        </message>
+        <message>
+            <source>Format JSON</source>
+            <translation>JSON のフォーマット</translation>
+        </message>
+        <message>
+            <source>Minify JSON</source>
+            <translation>JSON の最小化</translation>
+        </message>
+        <message>
+            <source>Sort JSON Keys</source>
+            <translation>JSON キーの並べ替え</translation>
+        </message>
+        <message>
+            <source>JSON to YAML</source>
+            <translation>JSON を YAML に</translation>
+        </message>
+        <message>
+            <source>CSV to Markdown Table</source>
+            <translation>CSV を Markdown の表に</translation>
+        </message>
+        <message>
+            <source>CSV to JSON</source>
+            <translation>CSV を JSON に</translation>
+        </message>
+        <message>
+            <source>JSON to CSV</source>
+            <translation>JSON を CSV に</translation>
+        </message>
+        <message>
+            <source>TSV to CSV</source>
+            <translation>TSV を CSV に</translation>
+        </message>
+        <message>
+            <source>CSV to TSV</source>
+            <translation>CSV を TSV に</translation>
+        </message>
+        <message>
+            <source>Format XML</source>
+            <translation>XML のフォーマット</translation>
+        </message>
+        <message>
+            <source>Minify XML</source>
+            <translation>XML の最小化</translation>
+        </message>
+        <message>
+            <source>Format CSS</source>
+            <translation>CSS のフォーマット</translation>
+        </message>
+        <message>
+            <source>Minify CSS</source>
+            <translation>CSS の最小化</translation>
+        </message>
+        <message>
+            <source>Uppercase SQL Keywords</source>
+            <translation>SQL キーワードを大文字に</translation>
+        </message>
+        <message>
+            <source>Query String to JSON</source>
+            <translation>クエリ文字列を JSON に</translation>
+        </message>
+        <message>
+            <source>Evaluate Math Expression</source>
+            <translation>数式を計算</translation>
+        </message>
+        <message>
+            <source>Sum and Average of Numbers</source>
+            <translation>数値の合計と平均</translation>
+        </message>
+        <message>
+            <source>Decimal to Hexadecimal</source>
+            <translation>10 進数を 16 進数に</translation>
+        </message>
+        <message>
+            <source>Hexadecimal to Decimal</source>
+            <translation>16 進数を 10 進数に</translation>
+        </message>
+        <message>
+            <source>Decimal to Binary</source>
+            <translation>10 進数を 2 進数に</translation>
+        </message>
+        <message>
+            <source>Binary to Decimal</source>
+            <translation>2 進数を 10 進数に</translation>
+        </message>
+        <message>
+            <source>Decimal to Octal</source>
+            <translation>10 進数を 8 進数に</translation>
+        </message>
+        <message>
+            <source>Octal to Decimal</source>
+            <translation>8 進数を 10 進数に</translation>
+        </message>
+        <message>
+            <source>Pixels to rem</source>
+            <translation>ピクセルを rem に</translation>
+        </message>
+        <message>
+            <source>rem to Pixels</source>
+            <translation>rem をピクセルに</translation>
+        </message>
+        <message>
+            <source>Hex Color to RGB</source>
+            <translation>16 進カラーを RGB に</translation>
+        </message>
+        <message>
+            <source>RGB to Hex Color</source>
+            <translation>RGB を 16 進カラーに</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Bold</source>
+            <translation>Markdown: 太字の切り替え</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Italic</source>
+            <translation>Markdown: 斜体の切り替え</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Strikethrough</source>
+            <translation>Markdown: 取り消し線の切り替え</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Inline Code</source>
+            <translation>Markdown: インライン コードの切り替え</translation>
+        </message>
+        <message>
+            <source>Markdown: Insert Link</source>
+            <translation>Markdown: リンクの挿入</translation>
+        </message>
+        <message>
+            <source>Markdown: Insert Image</source>
+            <translation>Markdown: 画像の挿入</translation>
+        </message>
+        <message>
+            <source>Markdown: Increase Heading Level</source>
+            <translation>Markdown: 見出しレベルを上げる</translation>
+        </message>
+        <message>
+            <source>Markdown: Decrease Heading Level</source>
+            <translation>Markdown: 見出しレベルを下げる</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Bullet List</source>
+            <translation>Markdown: 箇条書きの切り替え</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Numbered List</source>
+            <translation>Markdown: 番号付きリストの切り替え</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Task List</source>
+            <translation>Markdown: タスク リストの切り替え</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Task Done</source>
+            <translation>Markdown: タスク完了の切り替え</translation>
+        </message>
+        <message>
+            <source>Markdown: Insert Table…</source>
+            <translation>Markdown: 表の挿入…</translation>
+        </message>
+        <message>
+            <source>Markdown: Format Table</source>
+            <translation>Markdown: 表のフォーマット</translation>
+        </message>
+        <message>
+            <source>Markdown: Insert Table of Contents</source>
+            <translation>Markdown: 目次の挿入</translation>
+        </message>
+        <message>
+            <source>Markdown: Toggle Quote</source>
+            <translation>Markdown: 引用の切り替え</translation>
+        </message>
+        <message>
+            <source>Markdown: Wrap in Code Block</source>
+            <translation>Markdown: コード ブロックで囲む</translation>
+        </message>
+        <message>
+            <source>Insert Comment Banner</source>
+            <translation>コメント バナーの挿入</translation>
+        </message>
+        <message>
+            <source>Open Workspace Settings (JSON)</source>
+            <translation>ワークスペース設定を開く (JSON)</translation>
+        </message>
+        <message>
+            <source>Open a folder first: workspace settings live in its .vscode folder.</source>
+            <translation>先にフォルダーを開いてください。ワークスペース設定はその .vscode フォルダーにあります。</translation>
+        </message>
+        <message>
+            <source>Format Selection</source>
+            <translation>選択範囲のフォーマット</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+F</source>
+            <translation>Ctrl+K, Ctrl+F</translation>
+        </message>
+        <message>
+            <source>Organize Imports</source>
+            <translation>インポートの整理</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+O</source>
+            <translation>Shift+Alt+O</translation>
+        </message>
+        <message>
+            <source>Peek Definition</source>
+            <translation>定義をここに表示</translation>
+        </message>
+        <message numerus="yes">
+            <source>  ·  %n word(s)</source>
+            <translation>
+                <numerusform>  ·  %n 語</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>recently used</source>
+            <translation>最近使用したもの</translation>
+        </message>
+        <message>
+            <source>RYTE</source>
+            <translation>RYTE</translation>
+        </message>
+        <message>
+            <source>Open a folder that is a Git repository first.</source>
+            <translation>先に Git リポジトリのフォルダーを開いてください。</translation>
+        </message>
+        <message>
+            <source>T&amp;ools</source>
+            <translation>ツール(&amp;O)</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>編集</translation>
+        </message>
+        <message>
+            <source>Increment Number</source>
+            <translation>数値を増やす</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+=</source>
+            <translation>Ctrl+Alt+=</translation>
+        </message>
+        <message>
+            <source>Decrement Number</source>
+            <translation>数値を減らす</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+-</source>
+            <translation>Ctrl+Alt+-</translation>
+        </message>
+        <message>
+            <source>Increment Number by 10</source>
+            <translation>数値を 10 増やす</translation>
+        </message>
+        <message>
+            <source>Decrement Number by 10</source>
+            <translation>数値を 10 減らす</translation>
+        </message>
+        <message>
+            <source>Increment Number by 0.1</source>
+            <translation>数値を 0.1 増やす</translation>
+        </message>
+        <message>
+            <source>Decrement Number by 0.1</source>
+            <translation>数値を 0.1 減らす</translation>
+        </message>
+        <message>
+            <source>Add Cursors to Line Ends</source>
+            <translation>行末にカーソルを追加</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+I</source>
+            <translation>Shift+Alt+I</translation>
+        </message>
+        <message>
+            <source>Cursor Undo</source>
+            <translation>カーソルを元に戻す</translation>
+        </message>
+        <message>
+            <source>Ctrl+U</source>
+            <translation>Ctrl+U</translation>
+        </message>
+        <message>
+            <source>Select Word</source>
+            <translation>単語を選択</translation>
+        </message>
+        <message>
+            <source>Select Paragraph</source>
+            <translation>段落を選択</translation>
+        </message>
+        <message>
+            <source>Delete All Left</source>
+            <translation>左側をすべて削除</translation>
+        </message>
+        <message>
+            <source>Delete All Right</source>
+            <translation>右側をすべて削除</translation>
+        </message>
+        <message>
+            <source>Transpose Characters</source>
+            <translation>文字を入れ替え</translation>
+        </message>
+        <message>
+            <source>Insert Documentation Comment</source>
+            <translation>ドキュメント コメントを挿入</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+D</source>
+            <translation>Ctrl+Alt+D</translation>
+        </message>
+        <message>
+            <source>Pick Color…</source>
+            <translation>色を選択…</translation>
+        </message>
+        <message>
+            <source>Paste from Clipboard History…</source>
+            <translation>クリップボード履歴から貼り付け…</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+V</source>
+            <translation>Ctrl+Alt+V</translation>
+        </message>
+        <message>
+            <source>Paste as JSON String</source>
+            <translation>JSON 文字列として貼り付け</translation>
+        </message>
+        <message>
+            <source>Insert Symbol…</source>
+            <translation>記号を挿入…</translation>
+        </message>
+        <message>
+            <source>Trigger Inline Suggestion</source>
+            <translation>インライン候補を要求</translation>
+        </message>
+        <message>
+            <source>Show Next Inline Suggestion</source>
+            <translation>次のインライン候補を表示</translation>
+        </message>
+        <message>
+            <source>Show Previous Inline Suggestion</source>
+            <translation>前のインライン候補を表示</translation>
+        </message>
+        <message>
+            <source>Accept Next Word of Inline Suggestion</source>
+            <translation>インライン候補の次の単語を確定</translation>
+        </message>
+        <message>
+            <source>Accept Next Line of Inline Suggestion</source>
+            <translation>インライン候補の次の行を確定</translation>
+        </message>
+        <message>
+            <source>Bookmarks</source>
+            <translation>ブックマーク</translation>
+        </message>
+        <message>
+            <source>Toggle Bookmark</source>
+            <translation>ブックマークの切り替え</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+K</source>
+            <translation>Ctrl+Alt+K</translation>
+        </message>
+        <message>
+            <source>Next Bookmark</source>
+            <translation>次のブックマーク</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+L</source>
+            <translation>Ctrl+Alt+L</translation>
+        </message>
+        <message>
+            <source>Previous Bookmark</source>
+            <translation>前のブックマーク</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+J</source>
+            <translation>Ctrl+Alt+J</translation>
+        </message>
+        <message>
+            <source>List Bookmarks…</source>
+            <translation>ブックマークの一覧…</translation>
+        </message>
+        <message>
+            <source>Clear Bookmarks</source>
+            <translation>ブックマークをすべてクリア</translation>
+        </message>
+        <message>
+            <source>HTML &amp;&amp; Emmet</source>
+            <translation>HTML &amp;&amp; Emmet</translation>
+        </message>
+        <message>
+            <source>Emmet: Wrap with Abbreviation…</source>
+            <translation>Emmet: 略語で囲む…</translation>
+        </message>
+        <message>
+            <source>Abbreviation (for example div.box or ul&gt;li*):</source>
+            <translation>略語 (例: div.box や ul&gt;li*):</translation>
+        </message>
+        <message>
+            <source>"%1" is not an abbreviation RYTE understands.</source>
+            <translation>"%1" は RYTE が解釈できる略語ではありません。</translation>
+        </message>
+        <message>
+            <source>Emmet: Remove Tag</source>
+            <translation>Emmet: タグを削除</translation>
+        </message>
+        <message>
+            <source>Emmet: Go to Matching Pair</source>
+            <translation>Emmet: 対応するペアへ移動</translation>
+        </message>
+        <message>
+            <source>Emmet: Update Tag…</source>
+            <translation>Emmet: タグを更新…</translation>
+        </message>
+        <message>
+            <source>New tag name:</source>
+            <translation>新しいタグ名:</translation>
+        </message>
+        <message>
+            <source>Navigation</source>
+            <translation>移動</translation>
+        </message>
+        <message>
+            <source>Go Back</source>
+            <translation>戻る</translation>
+        </message>
+        <message>
+            <source>Alt+Left</source>
+            <translation>Alt+Left</translation>
+        </message>
+        <message>
+            <source>Go Forward</source>
+            <translation>進む</translation>
+        </message>
+        <message>
+            <source>Alt+Right</source>
+            <translation>Alt+Right</translation>
+        </message>
+        <message>
+            <source>Go to Last Edit Location</source>
+            <translation>最後の編集位置へ移動</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+Q</source>
+            <translation>Ctrl+K, Ctrl+Q</translation>
+        </message>
+        <message>
+            <source>Find Next Selection</source>
+            <translation>次の選択項目を検索</translation>
+        </message>
+        <message>
+            <source>Ctrl+F3</source>
+            <translation>Ctrl+F3</translation>
+        </message>
+        <message>
+            <source>Find Previous Selection</source>
+            <translation>前の選択項目を検索</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+F3</source>
+            <translation>Ctrl+Shift+F3</translation>
+        </message>
+        <message>
+            <source>Open Path or Link at Cursor</source>
+            <translation>カーソル位置のパスまたはリンクを開く</translation>
+        </message>
+        <message>
+            <source>There is no file path or link at the cursor.</source>
+            <translation>カーソル位置にファイル パスやリンクがありません。</translation>
+        </message>
+        <message>
+            <source>Find TODO and FIXME Comments</source>
+            <translation>TODO と FIXME コメントを検索</translation>
+        </message>
+        <message>
+            <source>Editor Tabs</source>
+            <translation>エディター タブ</translation>
+        </message>
+        <message>
+            <source>Close Editors to the Right</source>
+            <translation>右側のエディターを閉じる</translation>
+        </message>
+        <message>
+            <source>Close Editors to the Left</source>
+            <translation>左側のエディターを閉じる</translation>
+        </message>
+        <message>
+            <source>Pin / Unpin Editor</source>
+            <translation>エディターのピン留め / 解除</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Shift+Enter</source>
+            <translation>Ctrl+K, Shift+Enter</translation>
+        </message>
+        <message>
+            <source>Move Editor Left</source>
+            <translation>エディターを左へ移動</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+PgUp</source>
+            <translation>Ctrl+Shift+PgUp</translation>
+        </message>
+        <message>
+            <source>Move Editor Right</source>
+            <translation>エディターを右へ移動</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+PgDown</source>
+            <translation>Ctrl+Shift+PgDown</translation>
+        </message>
+        <message>
+            <source>Toggle Maximized Editor</source>
+            <translation>エディターの最大化の切り替え</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+M</source>
+            <translation>Ctrl+K, Ctrl+M</translation>
+        </message>
+        <message>
+            <source>Files</source>
+            <translation>ファイル</translation>
+        </message>
+        <message>
+            <source>Duplicate File</source>
+            <translation>ファイルを複製</translation>
+        </message>
+        <message>
+            <source>Could not copy the file.</source>
+            <translation>ファイルをコピーできませんでした。</translation>
+        </message>
+        <message>
+            <source>New File from Selection</source>
+            <translation>選択範囲から新しいファイル</translation>
+        </message>
+        <message>
+            <source>New Untitled File with Language…</source>
+            <translation>言語を指定して新しい無題ファイル…</translation>
+        </message>
+        <message>
+            <source>Rename Active File…</source>
+            <translation>アクティブ ファイルの名前変更…</translation>
+        </message>
+        <message>
+            <source>New name:</source>
+            <translation>新しい名前:</translation>
+        </message>
+        <message>
+            <source>Could not rename to %1.</source>
+            <translation>%1 に名前を変更できませんでした。</translation>
+        </message>
+        <message>
+            <source>Delete Active File</source>
+            <translation>アクティブ ファイルを削除</translation>
+        </message>
+        <message>
+            <source>Delete File</source>
+            <translation>ファイルの削除</translation>
+        </message>
+        <message>
+            <source>Move %1 to the trash?</source>
+            <translation>%1 をごみ箱に移動しますか?</translation>
+        </message>
+        <message>
+            <source>Could not move the file to the trash.</source>
+            <translation>ファイルをごみ箱に移動できませんでした。</translation>
+        </message>
+        <message>
+            <source>Save without Formatting</source>
+            <translation>フォーマットせずに保存</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, S</source>
+            <translation>Ctrl+K, S</translation>
+        </message>
+        <message>
+            <source>Copy File Name</source>
+            <translation>ファイル名をコピー</translation>
+        </message>
+        <message>
+            <source>Copy Line Reference</source>
+            <translation>行の参照をコピー</translation>
+        </message>
+        <message>
+            <source>Copy as Markdown Code Block</source>
+            <translation>Markdown のコード ブロックとしてコピー</translation>
+        </message>
+        <message>
+            <source>File Statistics</source>
+            <translation>ファイルの統計</translation>
+        </message>
+        <message>
+            <source>%1: %2 lines, %3 words, %4 characters, %5 on disk</source>
+            <translation>%1: %2 行、%3 語、%4 文字、ディスク上 %5</translation>
+        </message>
+        <message>
+            <source>not saved</source>
+            <translation>未保存</translation>
+        </message>
+        <message>
+            <source>Git</source>
+            <translation>Git</translation>
+        </message>
+        <message>
+            <source>Git: Copy Branch Name</source>
+            <translation>Git: ブランチ名をコピー</translation>
+        </message>
+        <message>
+            <source>Copied %1</source>
+            <translation>%1 をコピーしました</translation>
+        </message>
+        <message>
+            <source>Open a file of a Git repository first.</source>
+            <translation>先に Git リポジトリのファイルを開いてください。</translation>
+        </message>
+        <message>
+            <source>This repository has no 'origin' remote.</source>
+            <translation>このリポジトリには 'origin' リモートがありません。</translation>
+        </message>
+        <message>
+            <source>Git: Copy Remote File URL</source>
+            <translation>Git: リモート ファイルの URL をコピー</translation>
+        </message>
+        <message>
+            <source>Git: Open File on Remote</source>
+            <translation>Git: リモートでファイルを開く</translation>
+        </message>
+        <message>
+            <source>Git: Stage All Changes</source>
+            <translation>Git: すべての変更をステージ</translation>
+        </message>
+        <message>
+            <source>Staged all changes.</source>
+            <translation>すべての変更をステージしました。</translation>
+        </message>
+        <message>
+            <source>Git: Unstage All Changes</source>
+            <translation>Git: すべての変更のステージを解除</translation>
+        </message>
+        <message>
+            <source>Unstaged all changes.</source>
+            <translation>すべての変更のステージを解除しました。</translation>
+        </message>
+        <message>
+            <source>Git: Discard All Changes</source>
+            <translation>Git: すべての変更を破棄</translation>
+        </message>
+        <message>
+            <source>Discard All Changes</source>
+            <translation>すべての変更を破棄</translation>
+        </message>
+        <message>
+            <source>Discard every change in tracked files? This cannot be undone.</source>
+            <translation>追跡中のファイルの変更をすべて破棄しますか? 元に戻せません。</translation>
+        </message>
+        <message>
+            <source>Discarded all changes.</source>
+            <translation>すべての変更を破棄しました。</translation>
+        </message>
+        <message>
+            <source>Git: Undo Last Commit</source>
+            <translation>Git: 最後のコミットを元に戻す</translation>
+        </message>
+        <message>
+            <source>Undo Last Commit</source>
+            <translation>最後のコミットを元に戻す</translation>
+        </message>
+        <message>
+            <source>Undo the last commit and keep its changes staged?</source>
+            <translation>最後のコミットを取り消し、変更はステージしたままにしますか?</translation>
+        </message>
+        <message>
+            <source>The last commit was undone; its changes are staged.</source>
+            <translation>最後のコミットを取り消しました。変更はステージされています。</translation>
+        </message>
+        <message>
+            <source>Git: Amend Last Commit (Staged Changes)</source>
+            <translation>Git: 最後のコミットを修正 (ステージ済みの変更)</translation>
+        </message>
+        <message>
+            <source>Added the staged changes to the last commit.</source>
+            <translation>ステージ済みの変更を最後のコミットに追加しました。</translation>
+        </message>
+        <message>
+            <source>Git: Sync (Pull and Push)</source>
+            <translation>Git: 同期 (プルとプッシュ)</translation>
+        </message>
+        <message>
+            <source>Git: Fetch and Prune</source>
+            <translation>Git: フェッチと削除 (prune)</translation>
+        </message>
+        <message>
+            <source>Fetched.</source>
+            <translation>フェッチしました。</translation>
+        </message>
+        <message>
+            <source>Git: Create Tag…</source>
+            <translation>Git: タグの作成…</translation>
+        </message>
+        <message>
+            <source>Tag name:</source>
+            <translation>タグ名:</translation>
+        </message>
+        <message>
+            <source>Created tag %1.</source>
+            <translation>タグ %1 を作成しました。</translation>
+        </message>
+        <message>
+            <source>Git: Delete Tag…</source>
+            <translation>Git: タグの削除…</translation>
+        </message>
+        <message>
+            <source>Deleted tag %1.</source>
+            <translation>タグ %1 を削除しました。</translation>
+        </message>
+        <message>
+            <source>There are no tags.</source>
+            <translation>タグはありません。</translation>
+        </message>
+        <message>
+            <source>Pick a tag to delete</source>
+            <translation>削除するタグを選択</translation>
+        </message>
+        <message>
+            <source>Git: Push Tags</source>
+            <translation>Git: タグをプッシュ</translation>
+        </message>
+        <message>
+            <source>Pushed the tags.</source>
+            <translation>タグをプッシュしました。</translation>
+        </message>
+        <message>
+            <source>Git: Merge Branch…</source>
+            <translation>Git: ブランチをマージ…</translation>
+        </message>
+        <message>
+            <source>Select a branch to merge into the current one</source>
+            <translation>現在のブランチにマージするブランチを選択</translation>
+        </message>
+        <message>
+            <source>Merged %1.</source>
+            <translation>%1 をマージしました。</translation>
+        </message>
+        <message>
+            <source>Git: Rebase onto Branch…</source>
+            <translation>Git: ブランチにリベース…</translation>
+        </message>
+        <message>
+            <source>Select a branch to rebase onto</source>
+            <translation>リベース先のブランチを選択</translation>
+        </message>
+        <message>
+            <source>Rebased onto %1.</source>
+            <translation>%1 にリベースしました。</translation>
+        </message>
+        <message>
+            <source>Git: Delete Branch…</source>
+            <translation>Git: ブランチの削除…</translation>
+        </message>
+        <message>
+            <source>Select a branch to delete</source>
+            <translation>削除するブランチを選択</translation>
+        </message>
+        <message>
+            <source>Deleted branch %1.</source>
+            <translation>ブランチ %1 を削除しました。</translation>
+        </message>
+        <message>
+            <source>Git: Rename Branch…</source>
+            <translation>Git: ブランチ名の変更…</translation>
+        </message>
+        <message>
+            <source>New name for the current branch:</source>
+            <translation>現在のブランチの新しい名前:</translation>
+        </message>
+        <message>
+            <source>Renamed the branch to %1.</source>
+            <translation>ブランチ名を %1 に変更しました。</translation>
+        </message>
+        <message>
+            <source>Git: Add File to .gitignore</source>
+            <translation>Git: ファイルを .gitignore に追加</translation>
+        </message>
+        <message>
+            <source>Added to .gitignore.</source>
+            <translation>.gitignore に追加しました。</translation>
+        </message>
+        <message>
+            <source>Git: Open .gitignore</source>
+            <translation>Git: .gitignore を開く</translation>
+        </message>
+        <message>
+            <source>Git: Show Commit Graph</source>
+            <translation>Git: コミット グラフを表示</translation>
+        </message>
+        <message>
+            <source>Git Graph</source>
+            <translation>Git グラフ</translation>
+        </message>
+        <message>
+            <source>Git: Show File History</source>
+            <translation>Git: ファイルの履歴を表示</translation>
+        </message>
+        <message>
+            <source>History of %1</source>
+            <translation>%1 の履歴</translation>
+        </message>
+        <message>
+            <source>Toggles</source>
+            <translation>切り替え</translation>
+        </message>
+        <message>
+            <source>%1: on</source>
+            <translation>%1: オン</translation>
+        </message>
+        <message>
+            <source>%1: off</source>
+            <translation>%1: オフ</translation>
+        </message>
+        <message>
+            <source>Toggle Render Whitespace</source>
+            <translation>空白の表示の切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle Line Numbers</source>
+            <translation>行番号の切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle Inlay Hints</source>
+            <translation>インレイ ヒントの切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle Auto Save</source>
+            <translation>自動保存の切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle Sticky Scroll</source>
+            <translation>スティッキー スクロールの切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle Bracket Pair Colorization</source>
+            <translation>ブラケット ペアの色分けの切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle Inline Suggestions</source>
+            <translation>インライン候補の切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle Code Lens</source>
+            <translation>CodeLens の切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle Semantic Highlighting</source>
+            <translation>セマンティック強調表示の切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle Indent Guides</source>
+            <translation>インデント ガイドの切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle Rainbow Indent Guides</source>
+            <translation>レインボー インデント ガイドの切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle Color Decorators</source>
+            <translation>カラー デコレーターの切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle Trailing Whitespace Highlight</source>
+            <translation>末尾の空白の強調表示の切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle TODO Highlight</source>
+            <translation>TODO の強調表示の切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle Typewriter Scrolling</source>
+            <translation>タイプライター スクロールの切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle Format on Save</source>
+            <translation>保存時のフォーマットの切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle Control Characters</source>
+            <translation>制御文字の切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle Suggestion Preview</source>
+            <translation>候補のプレビューの切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle Auto Closing Tags</source>
+            <translation>タグの自動クローズの切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle Linked Tag Editing</source>
+            <translation>リンクされたタグ編集の切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle Word Count in Status Bar</source>
+            <translation>ステータス バーの単語数の切り替え</translation>
+        </message>
+        <message>
+            <source>Toggle Read-Only Editor</source>
+            <translation>エディターの読み取り専用の切り替え</translation>
+        </message>
+        <message>
+            <source>The editor is read-only.</source>
+            <translation>エディターは読み取り専用です。</translation>
+        </message>
+        <message>
+            <source>The editor can be edited.</source>
+            <translation>エディターは編集できます。</translation>
+        </message>
+        <message>
+            <source>Nothing has been copied yet.</source>
+            <translation>まだ何もコピーされていません。</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n lines</source>
+            <translation>
+                <numerusform>%n 行</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Paste from clipboard history</source>
+            <translation>クリップボード履歴から貼り付け</translation>
+        </message>
+        <message>
+            <source>Insert a symbol (type its code, like 2192)</source>
+            <translation>記号を挿入 (2192 のようにコードで検索)</translation>
+        </message>
+        <message>
+            <source>(empty line)</source>
+            <translation>(空行)</translation>
+        </message>
+        <message>
+            <source>No bookmarks. Ctrl+Alt+K adds one.</source>
+            <translation>ブックマークはありません。Ctrl+Alt+K で追加します。</translation>
+        </message>
+        <message>
+            <source>Go to a bookmark</source>
+            <translation>ブックマークへ移動</translation>
         </message>
     </context>
     <context>
@@ -3657,6 +5330,29 @@ Requires %1</source>
         </message>
     </context>
     <context>
+        <name>Pty</name>
+        <message>
+            <source>This version of Windows has no pseudo console (ConPTY).</source>
+            <translation>このバージョンの Windows には疑似コンソール (ConPTY) がありません。</translation>
+        </message>
+        <message>
+            <source>Could not create pipes.</source>
+            <translation>パイプを作成できません。</translation>
+        </message>
+        <message>
+            <source>Could not create the pseudo console.</source>
+            <translation>疑似コンソールを作成できません。</translation>
+        </message>
+        <message>
+            <source>Could not start %1 (error %2).</source>
+            <translation>%1 を開始できません (エラー %2)。</translation>
+        </message>
+        <message>
+            <source>Could not create a pseudo terminal: %1</source>
+            <translation>疑似端末を作成できません: %1</translation>
+        </message>
+    </context>
+    <context>
         <name>QObject</name>
         <message>
             <source>found</source>
@@ -3685,6 +5381,73 @@ Requires %1</source>
         <message>
             <source>New Tab</source>
             <translation>新しいタブ</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchEditorTab</name>
+        <message>
+            <source>Search (Enter to search)</source>
+            <translation>検索 (Enter で検索)</translation>
+        </message>
+        <message>
+            <source>Match Case</source>
+            <translation>大文字と小文字を区別する</translation>
+        </message>
+        <message>
+            <source>Match Whole Word</source>
+            <translation>単語単位で検索する</translation>
+        </message>
+        <message>
+            <source>Use Regular Expression</source>
+            <translation>正規表現を使用する</translation>
+        </message>
+        <message>
+            <source>Context: </source>
+            <translation>前後の行: </translation>
+        </message>
+        <message>
+            <source>Lines of context around each result</source>
+            <translation>各結果の前後に表示する行数</translation>
+        </message>
+        <message>
+            <source>Files to include, e.g. *.cpp, ./src/**</source>
+            <translation>含めるファイル (例: *.cpp, ./src/**)</translation>
+        </message>
+        <message>
+            <source>Files to exclude, e.g. build/*, *.min.js</source>
+            <translation>除外するファイル (例: build/*, *.min.js)</translation>
+        </message>
+        <message>
+            <source>Search</source>
+            <translation>検索</translation>
+        </message>
+        <message>
+            <source>Search: %1</source>
+            <translation>検索: %1</translation>
+        </message>
+        <message>
+            <source>Open a folder to search</source>
+            <translation>検索するにはフォルダーを開いてください</translation>
+        </message>
+        <message>
+            <source>Invalid regular expression: %1</source>
+            <translation>無効な正規表現: %1</translation>
+        </message>
+        <message>
+            <source>Searching…</source>
+            <translation>検索中…</translation>
+        </message>
+        <message>
+            <source>%1 results - %2 files</source>
+            <translation>%1 件の結果 - %2 ファイル</translation>
+        </message>
+        <message>
+            <source>No results</source>
+            <translation>結果なし</translation>
+        </message>
+        <message>
+            <source>%1 results in %2 files</source>
+            <translation>%2 ファイルに %1 件の結果</translation>
         </message>
     </context>
     <context>
@@ -3720,6 +5483,10 @@ Requires %1</source>
         <message>
             <source>Toggle Replace</source>
             <translation>置換の切り替え</translation>
+        </message>
+        <message>
+            <source>Open in Editor</source>
+            <translation>エディターで開く</translation>
         </message>
         <message>
             <source>Match Case</source>
@@ -4083,6 +5850,54 @@ Requires %1</source>
             <translation>追加・変更・削除された行を余白に表示します。</translation>
         </message>
         <message>
+            <source>Semantic Highlighting</source>
+            <translation>セマンティック強調表示</translation>
+        </message>
+        <message>
+            <source>Color code with the language server's knowledge of each name (types, functions, parameters, macros, deprecated symbols).</source>
+            <translation>言語サーバーが把握している名前の種類 (型、関数、パラメーター、マクロ、非推奨シンボル) に基づいてコードに色を付けます。</translation>
+        </message>
+        <message>
+            <source>Italic Parameters</source>
+            <translation>パラメーターを斜体に</translation>
+        </message>
+        <message>
+            <source>Show function parameters in italics (semantic highlighting).</source>
+            <translation>関数パラメーターを斜体で表示します (セマンティック強調表示)。</translation>
+        </message>
+        <message>
+            <source>Inlay Hints</source>
+            <translation>インレイ ヒント</translation>
+        </message>
+        <message>
+            <source>Show parameter names and inferred types from the language server inside the code.</source>
+            <translation>言語サーバーからのパラメーター名と推論された型をコード内に表示します。</translation>
+        </message>
+        <message>
+            <source>Inlay Hints: Parameter Names</source>
+            <translation>インレイ ヒント: パラメーター名</translation>
+        </message>
+        <message>
+            <source>Show parameter names before call arguments.</source>
+            <translation>呼び出し引数の前にパラメーター名を表示します。</translation>
+        </message>
+        <message>
+            <source>Inlay Hints: Types</source>
+            <translation>インレイ ヒント: 型</translation>
+        </message>
+        <message>
+            <source>Show inferred types of variables and return values.</source>
+            <translation>変数と戻り値の推論された型を表示します。</translation>
+        </message>
+        <message>
+            <source>Code Lens</source>
+            <translation>CodeLens</translation>
+        </message>
+        <message>
+            <source>Show actionable information from the language server (references, implementations, run / debug) at the end of declarations.</source>
+            <translation>宣言の末尾に言語サーバーからの操作可能な情報 (参照、実装、実行/デバッグ) を表示します。</translation>
+        </message>
+        <message>
             <source>Editor: Cursor &amp; Selection</source>
             <translation>エディター: カーソルと選択</translation>
         </message>
@@ -4337,6 +6152,34 @@ Requires %1</source>
         <message>
             <source>Expand snippet prefixes with Tab and offer snippets in suggestions.</source>
             <translation>Tab でスニペットのプレフィックスを展開し、候補にスニペットを表示します。</translation>
+        </message>
+        <message>
+            <source>Tab Completion</source>
+            <translation>Tab 補完</translation>
+        </message>
+        <message>
+            <source>What Tab does after a word when no suggestion list is open.</source>
+            <translation>候補リストが閉じているとき、単語の後で Tab を押したときの動作です。</translation>
+        </message>
+        <message>
+            <source>Insert the best matching suggestion</source>
+            <translation>最も一致する候補を挿入</translation>
+        </message>
+        <message>
+            <source>Expand snippet prefixes only</source>
+            <translation>スニペットのプレフィックスのみ展開</translation>
+        </message>
+        <message>
+            <source>Insert a tab</source>
+            <translation>タブを挿入</translation>
+        </message>
+        <message>
+            <source>Highlight Snippet Placeholders</source>
+            <translation>スニペットのプレースホルダーを強調</translation>
+        </message>
+        <message>
+            <source>Shade the placeholders of an inserted snippet; Tab and Shift+Tab move between them, Escape leaves the snippet.</source>
+            <translation>挿入したスニペットのプレースホルダーに薄く色を付けます。Tab と Shift+Tab で移動し、Esc でスニペットを終了します。</translation>
         </message>
         <message>
             <source>Space After Comment Marker</source>
@@ -4811,6 +6654,14 @@ Requires %1</source>
             <translation>Git の状態でファイル名に色を付けます。</translation>
         </message>
         <message>
+            <source>Decoration Badges</source>
+            <translation>装飾バッジ</translation>
+        </message>
+        <message>
+            <source>Show a letter after changed file names (M modified, U untracked, A added, D deleted, ! conflict) and the number of problems.</source>
+            <translation>変更されたファイル名の後に文字（M 変更、U 未追跡、A 追加、D 削除、! 競合）と問題の数を表示します。</translation>
+        </message>
+        <message>
             <source>File Icons</source>
             <translation>ファイルアイコン</translation>
         </message>
@@ -4901,6 +6752,14 @@ Requires %1</source>
         <message>
             <source>Start search with regular expressions enabled.</source>
             <translation>正規表現をオンにして検索を始めます。</translation>
+        </message>
+        <message>
+            <source>Search Editor Context Lines</source>
+            <translation>検索エディターの前後の行数</translation>
+        </message>
+        <message>
+            <source>Lines of context shown around each result in a new search editor.</source>
+            <translation>新しい検索エディターで各結果の前後に表示する行数です。</translation>
         </message>
         <message>
             <source>Smart Case</source>
@@ -5049,6 +6908,22 @@ Requires %1</source>
         <message>
             <source>Activate the most recently used tab after closing one.</source>
             <translation>タブを閉じた後、最近使ったタブをアクティブにします。</translation>
+        </message>
+        <message>
+            <source>Tab Decoration Colors</source>
+            <translation>タブの装飾色</translation>
+        </message>
+        <message>
+            <source>Color editor tab titles by problems and git status, like the explorer.</source>
+            <translation>エクスプローラーと同様に、問題と Git の状態でエディタータブのタイトルに色を付けます。</translation>
+        </message>
+        <message>
+            <source>Tab Decoration Badges</source>
+            <translation>タブの装飾バッジ</translation>
+        </message>
+        <message>
+            <source>Show the M / U letter and problem count on editor tabs.</source>
+            <translation>エディタータブに M / U の文字と問題の数を表示します。</translation>
         </message>
         <message>
             <source>Status Bar</source>
@@ -5261,6 +7136,22 @@ Requires %1</source>
         <message>
             <source>Open the Problems panel when errors appear.</source>
             <translation>エラーが出たら問題パネルを開きます。</translation>
+        </message>
+        <message>
+            <source>Problems from Output</source>
+            <translation>出力から問題を検出</translation>
+        </message>
+        <message>
+            <source>Read errors and warnings from the output of Run, build and tasks without a problemMatcher (gcc, clang, MSVC, tsc, rustc, Python, javac, kotlinc, go, CMake).</source>
+            <translation>problemMatcher のない実行、ビルド、タスクの出力からエラーと警告を読み取ります (gcc、clang、MSVC、tsc、rustc、Python、javac、kotlinc、go、CMake)。</translation>
+        </message>
+        <message>
+            <source>Problems on File Names</source>
+            <translation>ファイル名に問題を表示</translation>
+        </message>
+        <message>
+            <source>Color files with errors red and files with warnings yellow in the explorer, open editors and tabs. Folders take the color of what they contain.</source>
+            <translation>エクスプローラー、開いているエディター、タブで、エラーのあるファイルを赤、警告のあるファイルを黄色で表示します。フォルダーは中身の色になります。</translation>
         </message>
         <message>
             <source>Window</source>
@@ -5527,12 +7418,24 @@ Requires %1</source>
             <translation>ターミナル</translation>
         </message>
         <message>
-            <source>Shell</source>
-            <translation>シェル</translation>
+            <source>Terminal Type</source>
+            <translation>ターミナルの種類</translation>
         </message>
         <message>
-            <source>Program used to run terminal commands. Empty uses cmd.exe (Windows) or your login shell.</source>
-            <translation>ターミナルのコマンドを実行するプログラム。空の場合は cmd.exe (Windows) またはログインシェルを使います。</translation>
+            <source>How the terminal runs programs.</source>
+            <translation>ターミナルがプログラムを実行する方法です。</translation>
+        </message>
+        <message>
+            <source>Real terminal (pseudo console)</source>
+            <translation>本物のターミナル (疑似コンソール)</translation>
+        </message>
+        <message>
+            <source>Simple command runner</source>
+            <translation>シンプルなコマンド実行</translation>
+        </message>
+        <message>
+            <source>Shell</source>
+            <translation>シェル</translation>
         </message>
         <message>
             <source>Shell Arguments</source>
@@ -5629,6 +7532,106 @@ Requires %1</source>
         <message>
             <source>Show colors and bold text from program output.</source>
             <translation>プログラム出力の色と太字を表示します。</translation>
+        </message>
+        <message>
+            <source>Shell Integration</source>
+            <translation>シェル統合</translation>
+        </message>
+        <message>
+            <source>Let zsh, bash and PowerShell tell RYTE the current folder, when commands start and finish, and their exit codes.</source>
+            <translation>zsh、bash、PowerShell が現在のフォルダー、コマンドの開始と終了、終了コードを RYTE に伝えます。</translation>
+        </message>
+        <message>
+            <source>Login Shell</source>
+            <translation>ログインシェル</translation>
+        </message>
+        <message>
+            <source>Start new terminals as login shells on Linux (always on macOS).</source>
+            <translation>Linux で新しいターミナルをログインシェルとして起動します (macOS では常に)。</translation>
+        </message>
+        <message>
+            <source>Shape of the terminal cursor (programs can change it).</source>
+            <translation>ターミナルのカーソルの形です (プログラムが変更できます)。</translation>
+        </message>
+        <message>
+            <source>Line Height</source>
+            <translation>行の高さ</translation>
+        </message>
+        <message>
+            <source>Height of terminal lines relative to the font.</source>
+            <translation>フォントに対するターミナルの行の高さです。</translation>
+        </message>
+        <message>
+            <source>Bold in Bright Colors</source>
+            <translation>太字を明るい色で</translation>
+        </message>
+        <message>
+            <source>Show bold text in the bright variant of its color.</source>
+            <translation>太字をその色の明るいバリエーションで表示します。</translation>
+        </message>
+        <message>
+            <source>Option Key as Meta</source>
+            <translation>Option キーを Meta に</translation>
+        </message>
+        <message>
+            <source>On macOS, send Option+key as Esc+key (Meta) instead of typing special characters.</source>
+            <translation>macOS で Option+キーを特殊文字の代わりに Esc+キー (Meta) として送ります。</translation>
+        </message>
+        <message>
+            <source>Send Shortcuts to Shell</source>
+            <translation>ショートカットをシェルに送る</translation>
+        </message>
+        <message>
+            <source>Give every key to the terminal, including RYTE's shortcuts such as Ctrl+P.</source>
+            <translation>Ctrl+P などの RYTE のショートカットも含め、すべてのキーをターミナルに送ります。</translation>
+        </message>
+        <message>
+            <source>Right Click</source>
+            <translation>右クリック</translation>
+        </message>
+        <message>
+            <source>What right-clicking the terminal does.</source>
+            <translation>ターミナルを右クリックしたときの動作です。</translation>
+        </message>
+        <message>
+            <source>Show a menu</source>
+            <translation>メニューを表示</translation>
+        </message>
+        <message>
+            <source>Copy the selection, or paste</source>
+            <translation>選択範囲をコピー、または貼り付け</translation>
+        </message>
+        <message>
+            <source>Open Links Without Modifier</source>
+            <translation>修飾キーなしでリンクを開く</translation>
+        </message>
+        <message>
+            <source>Open file paths and web addresses with a plain click instead of Ctrl/Cmd+click.</source>
+            <translation>Ctrl/Cmd+クリックではなく普通のクリックでファイルパスと Web アドレスを開きます。</translation>
+        </message>
+        <message>
+            <source>Wheel Sensitivity</source>
+            <translation>ホイールの感度</translation>
+        </message>
+        <message>
+            <source>Multiplier for scrolling the terminal with the mouse wheel.</source>
+            <translation>マウスホイールでターミナルをスクロールするときの倍率です。</translation>
+        </message>
+        <message>
+            <source>Scroll on Input</source>
+            <translation>入力でスクロール</translation>
+        </message>
+        <message>
+            <source>Jump to the bottom when typing.</source>
+            <translation>入力すると一番下に移動します。</translation>
+        </message>
+        <message>
+            <source>Bell</source>
+            <translation>ベル</translation>
+        </message>
+        <message>
+            <source>Play the system sound when a program rings the bell.</source>
+            <translation>プログラムがベルを鳴らしたときにシステムサウンドを再生します。</translation>
         </message>
         <message>
             <source>Git</source>
@@ -7091,6 +9094,10 @@ Requires %1</source>
             <translation>フォルダーの下に [タイムライン] セクション (アクティブ ファイルのローカル履歴と Git コミット) を表示します。</translation>
         </message>
         <message>
+            <source>Shell program. Empty uses PowerShell for new terminals and cmd.exe for commands on Windows, and your login shell on macOS.</source>
+            <translation>シェルプログラムです。空の場合、Windows では新しいターミナルに PowerShell、コマンドに cmd.exe を使い、macOS ではログインシェルを使います。</translation>
+        </message>
+        <message>
             <source>Blame Annotations</source>
             <translation>Blame 注釈</translation>
         </message>
@@ -7109,6 +9116,706 @@ Requires %1</source>
         <message>
             <source>Lines that differ only in leading or trailing whitespace count as unchanged.</source>
             <translation>先頭または末尾の空白だけが異なる行は、変更なしとみなします。</translation>
+        </message>
+        <message>
+            <source>Rainbow Indent Guides</source>
+            <translation>レインボー インデント ガイド</translation>
+        </message>
+        <message>
+            <source>Give each indentation level's guide its own color.</source>
+            <translation>インデント レベルごとにガイドの色を変えます。</translation>
+        </message>
+        <message>
+            <source>Color Decorators</source>
+            <translation>カラー デコレーター</translation>
+        </message>
+        <message>
+            <source>Underline #hex and rgb() colors in their own color; Tools › Editing › Pick Color changes them.</source>
+            <translation>#hex と rgb() の色にその色で下線を引きます。ツール › 編集 › 色を選択 で変更できます。</translation>
+        </message>
+        <message>
+            <source>Highlight Trailing Whitespace</source>
+            <translation>末尾の空白を強調表示</translation>
+        </message>
+        <message>
+            <source>Shade spaces and tabs at the end of lines (not on the line being edited).</source>
+            <translation>行末のスペースとタブに網掛けします (編集中の行を除く)。</translation>
+        </message>
+        <message>
+            <source>Ignore Blank Lines</source>
+            <translation>空行を無視</translation>
+        </message>
+        <message>
+            <source>Lines with only whitespace are not shaded as trailing whitespace.</source>
+            <translation>空白だけの行は末尾の空白として網掛けしません。</translation>
+        </message>
+        <message>
+            <source>Highlight TODO Comments</source>
+            <translation>TODO コメントを強調表示</translation>
+        </message>
+        <message>
+            <source>Highlight TODO, FIXME, HACK, XXX, BUG and NOTE in comments.</source>
+            <translation>コメント内の TODO、FIXME、HACK、XXX、BUG、NOTE を強調表示します。</translation>
+        </message>
+        <message>
+            <source>Typewriter Scrolling</source>
+            <translation>タイプライター スクロール</translation>
+        </message>
+        <message>
+            <source>Keep the line with the cursor in the middle of the editor.</source>
+            <translation>カーソルのある行をエディターの中央に保ちます。</translation>
+        </message>
+        <message>
+            <source>Word Suggestions From</source>
+            <translation>単語候補の取得元</translation>
+        </message>
+        <message>
+            <source>Which open documents word-based suggestions come from.</source>
+            <translation>単語ベースの候補を取得する開いているドキュメントです。</translation>
+        </message>
+        <message>
+            <source>The current document</source>
+            <translation>現在のドキュメント</translation>
+        </message>
+        <message>
+            <source>Open documents of the same language</source>
+            <translation>同じ言語の開いているドキュメント</translation>
+        </message>
+        <message>
+            <source>All open documents</source>
+            <translation>開いているすべてのドキュメント</translation>
+        </message>
+        <message>
+            <source>Suggestion Selection</source>
+            <translation>候補の選択</translation>
+        </message>
+        <message>
+            <source>Which suggestion is selected when the list opens.</source>
+            <translation>一覧を開いたときに選択される候補です。</translation>
+        </message>
+        <message>
+            <source>The best match</source>
+            <translation>最も一致する候補</translation>
+        </message>
+        <message>
+            <source>The most recently used</source>
+            <translation>最近使用した候補</translation>
+        </message>
+        <message>
+            <source>The one last used for the same typed text</source>
+            <translation>同じ入力で最後に使用した候補</translation>
+        </message>
+        <message>
+            <source>Preview Suggestion</source>
+            <translation>候補のプレビュー</translation>
+        </message>
+        <message>
+            <source>Show the rest of the selected suggestion as ghost text in the editor.</source>
+            <translation>選択した候補の残りをエディターに灰色のゴースト テキストで表示します。</translation>
+        </message>
+        <message>
+            <source>Details on Every Row</source>
+            <translation>すべての行に詳細を表示</translation>
+        </message>
+        <message>
+            <source>Show the type or signature on every suggestion row, not only the selected one.</source>
+            <translation>選択した行だけでなく、すべての候補行に型やシグネチャを表示します。</translation>
+        </message>
+        <message>
+            <source>Suggestion Insert Mode</source>
+            <translation>候補の挿入モード</translation>
+        </message>
+        <message>
+            <source>What accepting a suggestion in the middle of a word does.</source>
+            <translation>単語の途中で候補を確定したときの動作です。</translation>
+        </message>
+        <message>
+            <source>Insert, keeping the text after the caret</source>
+            <translation>挿入 (カーソルの後のテキストを残す)</translation>
+        </message>
+        <message>
+            <source>Replace the rest of the word</source>
+            <translation>単語の残りを置換</translation>
+        </message>
+        <message>
+            <source>Accept on Commit Characters</source>
+            <translation>コミット文字で確定</translation>
+        </message>
+        <message>
+            <source>Characters the language server names (such as '.' or '(') accept the selected suggestion and are typed after it.</source>
+            <translation>言語サーバーが指定する文字 ('.' や '(' など) を入力すると、選択した候補を確定してその文字を続けて入力します。</translation>
+        </message>
+        <message>
+            <source>Path Suggestions</source>
+            <translation>パスの候補</translation>
+        </message>
+        <message>
+            <source>Inside a string that looks like a path (./, ../, folder/), suggest the files and folders there.</source>
+            <translation>パスのような文字列 (./、../、folder/) の中で、その場所のファイルとフォルダーを候補に表示します。</translation>
+        </message>
+        <message>
+            <source>Nearby Words First</source>
+            <translation>近くの単語を優先</translation>
+        </message>
+        <message>
+            <source>Rank words that appear close to the caret higher.</source>
+            <translation>カーソルの近くにある単語を上位に表示します。</translation>
+        </message>
+        <message>
+            <source>Inline Suggestions</source>
+            <translation>インライン候補</translation>
+        </message>
+        <message>
+            <source>Show what probably comes next as grey ghost text; Tab accepts, Ctrl+Right accepts one word, Escape hides it, Alt+] and Alt+[ show other suggestions, Alt+\ asks for one.</source>
+            <translation>次に来そうなコードを灰色のゴースト テキストで表示します。Tab で確定、Ctrl+Right で 1 語確定、Esc で非表示、Alt+] と Alt+[ で別の候補、Alt+\ で候補を要求します。</translation>
+        </message>
+        <message>
+            <source>Inline Suggestion Delay</source>
+            <translation>インライン候補の遅延</translation>
+        </message>
+        <message>
+            <source>Milliseconds after typing before an inline suggestion appears.</source>
+            <translation>入力後、インライン候補が表示されるまでのミリ秒数です。</translation>
+        </message>
+        <message>
+            <source>Local Inline Suggestions</source>
+            <translation>ローカルのインライン候補</translation>
+        </message>
+        <message>
+            <source>Suggest from patterns in the open files (repeated lines with the names changed, and a model of the code you write). Works offline.</source>
+            <translation>開いているファイルのパターン (名前だけが変わって繰り返される行や、書いたコードから学習したモデル) から候補を表示します。オフラインでも動作します。</translation>
+        </message>
+        <message>
+            <source>Language Server Inline Suggestions</source>
+            <translation>言語サーバーのインライン候補</translation>
+        </message>
+        <message>
+            <source>Ask the language server for inline completions when it offers them.</source>
+            <translation>言語サーバーが対応していればインライン補完を要求します。</translation>
+        </message>
+        <message>
+            <source>Inline Suggestion Lines</source>
+            <translation>インライン候補の行数</translation>
+        </message>
+        <message>
+            <source>The most lines an inline suggestion shows.</source>
+            <translation>インライン候補に表示する最大行数です。</translation>
+        </message>
+        <message>
+            <source>AI</source>
+            <translation>AI</translation>
+        </message>
+        <message>
+            <source>AI Inline Suggestions</source>
+            <translation>AI のインライン候補</translation>
+        </message>
+        <message>
+            <source>Ask an AI model for inline suggestions as well. Claude sends the code around the caret to Anthropic; Ollama runs a model on this computer.</source>
+            <translation>AI モデルにもインライン候補を要求します。Claude はカーソル周辺のコードを Anthropic に送信し、Ollama はこのコンピューター上でモデルを実行します。</translation>
+        </message>
+        <message>
+            <source>Claude (Anthropic API)</source>
+            <translation>Claude (Anthropic API)</translation>
+        </message>
+        <message>
+            <source>Ollama (local model)</source>
+            <translation>Ollama (ローカル モデル)</translation>
+        </message>
+        <message>
+            <source>Anthropic API Key</source>
+            <translation>Anthropic API キー</translation>
+        </message>
+        <message>
+            <source>Key for the Claude API (console.anthropic.com). When empty, the ANTHROPIC_API_KEY environment variable is used.</source>
+            <translation>Claude API のキー (console.anthropic.com)。空の場合は環境変数 ANTHROPIC_API_KEY を使います。</translation>
+        </message>
+        <message>
+            <source>Claude Model</source>
+            <translation>Claude のモデル</translation>
+        </message>
+        <message>
+            <source>Model used for Claude inline suggestions. Haiku answers fastest; Opus writes the best code.</source>
+            <translation>Claude のインライン候補に使うモデルです。Haiku が最も速く、Opus が最も良いコードを書きます。</translation>
+        </message>
+        <message>
+            <source>Claude Opus 5.5</source>
+            <translation>Claude Opus 5.5</translation>
+        </message>
+        <message>
+            <source>Claude Sonnet 5.5</source>
+            <translation>Claude Sonnet 5.5</translation>
+        </message>
+        <message>
+            <source>Claude Haiku 4.5</source>
+            <translation>Claude Haiku 4.5</translation>
+        </message>
+        <message>
+            <source>Ollama Address</source>
+            <translation>Ollama のアドレス</translation>
+        </message>
+        <message>
+            <source>Where the Ollama server runs.</source>
+            <translation>Ollama サーバーが動作している場所です。</translation>
+        </message>
+        <message>
+            <source>Ollama Model</source>
+            <translation>Ollama のモデル</translation>
+        </message>
+        <message>
+            <source>A code model that supports fill-in-the-middle, installed with 'ollama pull'.</source>
+            <translation>中間補完 (FIM) に対応したコード モデル。'ollama pull' でインストールします。</translation>
+        </message>
+        <message>
+            <source>AI Suggestion Delay</source>
+            <translation>AI 候補の遅延</translation>
+        </message>
+        <message>
+            <source>Milliseconds after typing before the AI model is asked.</source>
+            <translation>入力後、AI モデルに問い合わせるまでのミリ秒数です。</translation>
+        </message>
+        <message>
+            <source>AI Context Lines</source>
+            <translation>AI のコンテキスト行数</translation>
+        </message>
+        <message>
+            <source>Lines before the caret sent to the model (40 lines after it are sent too).</source>
+            <translation>モデルに送るカーソル前の行数です (カーソル後の 40 行も送ります)。</translation>
+        </message>
+        <message>
+            <source>Text Tools</source>
+            <translation>テキスト ツール</translation>
+        </message>
+        <message>
+            <source>Date Format</source>
+            <translation>日付の書式</translation>
+        </message>
+        <message>
+            <source>Format of Insert Date (yyyy year, MM month, dd day, ddd weekday).</source>
+            <translation>日付の挿入の書式です (yyyy 年、MM 月、dd 日、ddd 曜日)。</translation>
+        </message>
+        <message>
+            <source>Time Format</source>
+            <translation>時刻の書式</translation>
+        </message>
+        <message>
+            <source>Format of Insert Time (HH hours, mm minutes, ss seconds, AP am/pm).</source>
+            <translation>時刻の挿入の書式です (HH 時、mm 分、ss 秒、AP 午前/午後)。</translation>
+        </message>
+        <message>
+            <source>Uppercase UUIDs</source>
+            <translation>UUID を大文字に</translation>
+        </message>
+        <message>
+            <source>Insert UUID writes uppercase letters.</source>
+            <translation>UUID の挿入で大文字を使います。</translation>
+        </message>
+        <message>
+            <source>Random Number From</source>
+            <translation>乱数の最小値</translation>
+        </message>
+        <message>
+            <source>Smallest number Insert Random Number writes.</source>
+            <translation>乱数の挿入で書く最小の数です。</translation>
+        </message>
+        <message>
+            <source>Random Number To</source>
+            <translation>乱数の最大値</translation>
+        </message>
+        <message>
+            <source>Largest number Insert Random Number writes.</source>
+            <translation>乱数の挿入で書く最大の数です。</translation>
+        </message>
+        <message>
+            <source>Random String Length</source>
+            <translation>ランダムな文字列の長さ</translation>
+        </message>
+        <message>
+            <source>Length of Insert Random String and Insert Strong Password.</source>
+            <translation>ランダムな文字列の挿入と強力なパスワードの挿入の長さです。</translation>
+        </message>
+        <message>
+            <source>rem Size in Pixels</source>
+            <translation>rem のピクセル数</translation>
+        </message>
+        <message>
+            <source>Root font size used by Pixels to rem and rem to Pixels.</source>
+            <translation>ピクセルと rem の変換に使うルートのフォント サイズです。</translation>
+        </message>
+        <message>
+            <source>Auto Closing Tags</source>
+            <translation>タグの自動クローズ</translation>
+        </message>
+        <message>
+            <source>Typing '&gt;' after an opening tag adds its closing tag, and '&lt;/' finishes the closing tag (HTML, XML, JSX, Vue, PHP).</source>
+            <translation>開始タグの後に '&gt;' を入力すると終了タグを追加し、'&lt;/' で終了タグを補完します (HTML、XML、JSX、Vue、PHP)。</translation>
+        </message>
+        <message>
+            <source>Linked Tag Editing</source>
+            <translation>リンクされたタグの編集</translation>
+        </message>
+        <message>
+            <source>Renaming an opening HTML/XML tag renames its closing tag as you type.</source>
+            <translation>HTML/XML の開始タグ名を変更すると、入力中に終了タグ名も変わります。</translation>
+        </message>
+        <message>
+            <source>Clipboard History Size</source>
+            <translation>クリップボード履歴のサイズ</translation>
+        </message>
+        <message>
+            <source>How many copied texts Paste from Clipboard History (Ctrl+Alt+V) remembers.</source>
+            <translation>クリップボード履歴から貼り付け (Ctrl+Alt+V) が記憶するコピーの数です。</translation>
+        </message>
+        <message>
+            <source>Word Count in Status Bar</source>
+            <translation>ステータス バーの単語数</translation>
+        </message>
+        <message>
+            <source>Show the number of words for Markdown and plain text files.</source>
+            <translation>Markdown とプレーン テキスト ファイルの単語数を表示します。</translation>
+        </message>
+        <message>
+            <source>Recent Commands First</source>
+            <translation>最近のコマンドを先頭に</translation>
+        </message>
+        <message>
+            <source>List the commands you ran recently at the top of the command palette.</source>
+            <translation>最近実行したコマンドをコマンド パレットの先頭に表示します。</translation>
+        </message>
+        <message>
+            <source>TypeScript LS (JS/TS): Enabled</source>
+            <translation>TypeScript LS (JS/TS): 有効</translation>
+        </message>
+        <message>
+            <source>Start TypeScript LS (JS/TS) for matching files.</source>
+            <translation>対象ファイルで TypeScript LS (JS/TS) を起動します。</translation>
+        </message>
+        <message>
+            <source>TypeScript LS (JS/TS): Executable</source>
+            <translation>TypeScript LS (JS/TS): 実行ファイル</translation>
+        </message>
+        <message>
+            <source>Path to TypeScript LS (JS/TS). Empty finds or downloads it.</source>
+            <translation>TypeScript LS (JS/TS) のパス。空の場合は検索またはダウンロードします。</translation>
+        </message>
+        <message>
+            <source>TypeScript LS (JS/TS): Extra Arguments</source>
+            <translation>TypeScript LS (JS/TS): 追加引数</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for TypeScript LS (JS/TS).</source>
+            <translation>TypeScript LS (JS/TS) に渡す追加のコマンドライン引数。</translation>
+        </message>
+        <message>
+            <source>HTML LS: Enabled</source>
+            <translation>HTML LS: 有効</translation>
+        </message>
+        <message>
+            <source>Start HTML LS for matching files.</source>
+            <translation>対象ファイルで HTML LS を起動します。</translation>
+        </message>
+        <message>
+            <source>HTML LS: Executable</source>
+            <translation>HTML LS: 実行ファイル</translation>
+        </message>
+        <message>
+            <source>Path to HTML LS. Empty finds or downloads it.</source>
+            <translation>HTML LS のパス。空の場合は検索またはダウンロードします。</translation>
+        </message>
+        <message>
+            <source>HTML LS: Extra Arguments</source>
+            <translation>HTML LS: 追加引数</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for HTML LS.</source>
+            <translation>HTML LS に渡す追加のコマンドライン引数。</translation>
+        </message>
+        <message>
+            <source>CSS LS: Enabled</source>
+            <translation>CSS LS: 有効</translation>
+        </message>
+        <message>
+            <source>Start CSS LS for matching files.</source>
+            <translation>対象ファイルで CSS LS を起動します。</translation>
+        </message>
+        <message>
+            <source>CSS LS: Executable</source>
+            <translation>CSS LS: 実行ファイル</translation>
+        </message>
+        <message>
+            <source>Path to CSS LS. Empty finds or downloads it.</source>
+            <translation>CSS LS のパス。空の場合は検索またはダウンロードします。</translation>
+        </message>
+        <message>
+            <source>CSS LS: Extra Arguments</source>
+            <translation>CSS LS: 追加引数</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for CSS LS.</source>
+            <translation>CSS LS に渡す追加のコマンドライン引数。</translation>
+        </message>
+        <message>
+            <source>JSON LS: Enabled</source>
+            <translation>JSON LS: 有効</translation>
+        </message>
+        <message>
+            <source>Start JSON LS for matching files.</source>
+            <translation>対象ファイルで JSON LS を起動します。</translation>
+        </message>
+        <message>
+            <source>JSON LS: Executable</source>
+            <translation>JSON LS: 実行ファイル</translation>
+        </message>
+        <message>
+            <source>Path to JSON LS. Empty finds or downloads it.</source>
+            <translation>JSON LS のパス。空の場合は検索またはダウンロードします。</translation>
+        </message>
+        <message>
+            <source>JSON LS: Extra Arguments</source>
+            <translation>JSON LS: 追加引数</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for JSON LS.</source>
+            <translation>JSON LS に渡す追加のコマンドライン引数。</translation>
+        </message>
+        <message>
+            <source>Bash LS: Enabled</source>
+            <translation>Bash LS: 有効</translation>
+        </message>
+        <message>
+            <source>Start Bash LS for matching files.</source>
+            <translation>対象ファイルで Bash LS を起動します。</translation>
+        </message>
+        <message>
+            <source>Bash LS: Executable</source>
+            <translation>Bash LS: 実行ファイル</translation>
+        </message>
+        <message>
+            <source>Path to Bash LS. Empty finds or downloads it.</source>
+            <translation>Bash LS のパス。空の場合は検索またはダウンロードします。</translation>
+        </message>
+        <message>
+            <source>Bash LS: Extra Arguments</source>
+            <translation>Bash LS: 追加引数</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Bash LS.</source>
+            <translation>Bash LS に渡す追加のコマンドライン引数。</translation>
+        </message>
+        <message>
+            <source>YAML LS: Enabled</source>
+            <translation>YAML LS: 有効</translation>
+        </message>
+        <message>
+            <source>Start YAML LS for matching files.</source>
+            <translation>対象ファイルで YAML LS を起動します。</translation>
+        </message>
+        <message>
+            <source>YAML LS: Executable</source>
+            <translation>YAML LS: 実行ファイル</translation>
+        </message>
+        <message>
+            <source>Path to YAML LS. Empty finds or downloads it.</source>
+            <translation>YAML LS のパス。空の場合は検索またはダウンロードします。</translation>
+        </message>
+        <message>
+            <source>YAML LS: Extra Arguments</source>
+            <translation>YAML LS: 追加引数</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for YAML LS.</source>
+            <translation>YAML LS に渡す追加のコマンドライン引数。</translation>
+        </message>
+        <message>
+            <source>Intelephense (PHP): Enabled</source>
+            <translation>Intelephense (PHP): 有効</translation>
+        </message>
+        <message>
+            <source>Start Intelephense (PHP) for matching files.</source>
+            <translation>対象ファイルで Intelephense (PHP) を起動します。</translation>
+        </message>
+        <message>
+            <source>Intelephense (PHP): Executable</source>
+            <translation>Intelephense (PHP): 実行ファイル</translation>
+        </message>
+        <message>
+            <source>Path to Intelephense (PHP). Empty finds or downloads it.</source>
+            <translation>Intelephense (PHP) のパス。空の場合は検索またはダウンロードします。</translation>
+        </message>
+        <message>
+            <source>Intelephense (PHP): Extra Arguments</source>
+            <translation>Intelephense (PHP): 追加引数</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Intelephense (PHP).</source>
+            <translation>Intelephense (PHP) に渡す追加のコマンドライン引数。</translation>
+        </message>
+        <message>
+            <source>Dockerfile LS: Enabled</source>
+            <translation>Dockerfile LS: 有効</translation>
+        </message>
+        <message>
+            <source>Start Dockerfile LS for matching files.</source>
+            <translation>対象ファイルで Dockerfile LS を起動します。</translation>
+        </message>
+        <message>
+            <source>Dockerfile LS: Executable</source>
+            <translation>Dockerfile LS: 実行ファイル</translation>
+        </message>
+        <message>
+            <source>Path to Dockerfile LS. Empty finds or downloads it.</source>
+            <translation>Dockerfile LS のパス。空の場合は検索またはダウンロードします。</translation>
+        </message>
+        <message>
+            <source>Dockerfile LS: Extra Arguments</source>
+            <translation>Dockerfile LS: 追加引数</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Dockerfile LS.</source>
+            <translation>Dockerfile LS に渡す追加のコマンドライン引数。</translation>
+        </message>
+        <message>
+            <source>gopls (Go): Enabled</source>
+            <translation>gopls (Go): 有効</translation>
+        </message>
+        <message>
+            <source>Start gopls (Go) for matching files.</source>
+            <translation>対象ファイルで gopls (Go) を起動します。</translation>
+        </message>
+        <message>
+            <source>gopls (Go): Executable</source>
+            <translation>gopls (Go): 実行ファイル</translation>
+        </message>
+        <message>
+            <source>Path to gopls (Go). Empty finds or downloads it.</source>
+            <translation>gopls (Go) のパス。空の場合は検索またはダウンロードします。</translation>
+        </message>
+        <message>
+            <source>gopls (Go): Extra Arguments</source>
+            <translation>gopls (Go): 追加引数</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for gopls (Go).</source>
+            <translation>gopls (Go) に渡す追加のコマンドライン引数。</translation>
+        </message>
+        <message>
+            <source>rust-analyzer (Rust): Enabled</source>
+            <translation>rust-analyzer (Rust): 有効</translation>
+        </message>
+        <message>
+            <source>Start rust-analyzer (Rust) for matching files.</source>
+            <translation>対象ファイルで rust-analyzer (Rust) を起動します。</translation>
+        </message>
+        <message>
+            <source>rust-analyzer (Rust): Executable</source>
+            <translation>rust-analyzer (Rust): 実行ファイル</translation>
+        </message>
+        <message>
+            <source>Path to rust-analyzer (Rust). Empty finds or downloads it.</source>
+            <translation>rust-analyzer (Rust) のパス。空の場合は検索またはダウンロードします。</translation>
+        </message>
+        <message>
+            <source>rust-analyzer (Rust): Extra Arguments</source>
+            <translation>rust-analyzer (Rust): 追加引数</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for rust-analyzer (Rust).</source>
+            <translation>rust-analyzer (Rust) に渡す追加のコマンドライン引数。</translation>
+        </message>
+        <message>
+            <source>Lua LS: Enabled</source>
+            <translation>Lua LS: 有効</translation>
+        </message>
+        <message>
+            <source>Start Lua LS for matching files.</source>
+            <translation>対象ファイルで Lua LS を起動します。</translation>
+        </message>
+        <message>
+            <source>Lua LS: Executable</source>
+            <translation>Lua LS: 実行ファイル</translation>
+        </message>
+        <message>
+            <source>Path to Lua LS. Empty finds or downloads it.</source>
+            <translation>Lua LS のパス。空の場合は検索またはダウンロードします。</translation>
+        </message>
+        <message>
+            <source>Lua LS: Extra Arguments</source>
+            <translation>Lua LS: 追加引数</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Lua LS.</source>
+            <translation>Lua LS に渡す追加のコマンドライン引数。</translation>
+        </message>
+        <message>
+            <source>SourceKit-LSP (Swift): Enabled</source>
+            <translation>SourceKit-LSP (Swift): 有効</translation>
+        </message>
+        <message>
+            <source>Start SourceKit-LSP (Swift) for matching files.</source>
+            <translation>対象ファイルで SourceKit-LSP (Swift) を起動します。</translation>
+        </message>
+        <message>
+            <source>SourceKit-LSP (Swift): Executable</source>
+            <translation>SourceKit-LSP (Swift): 実行ファイル</translation>
+        </message>
+        <message>
+            <source>Path to SourceKit-LSP (Swift). Empty finds or downloads it.</source>
+            <translation>SourceKit-LSP (Swift) のパス。空の場合は検索またはダウンロードします。</translation>
+        </message>
+        <message>
+            <source>SourceKit-LSP (Swift): Extra Arguments</source>
+            <translation>SourceKit-LSP (Swift): 追加引数</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for SourceKit-LSP (Swift).</source>
+            <translation>SourceKit-LSP (Swift) に渡す追加のコマンドライン引数。</translation>
+        </message>
+        <message>
+            <source>Dart LS: Enabled</source>
+            <translation>Dart LS: 有効</translation>
+        </message>
+        <message>
+            <source>Start Dart LS for matching files.</source>
+            <translation>対象ファイルで Dart LS を起動します。</translation>
+        </message>
+        <message>
+            <source>Dart LS: Executable</source>
+            <translation>Dart LS: 実行ファイル</translation>
+        </message>
+        <message>
+            <source>Path to Dart LS. Empty finds or downloads it.</source>
+            <translation>Dart LS のパス。空の場合は検索またはダウンロードします。</translation>
+        </message>
+        <message>
+            <source>Dart LS: Extra Arguments</source>
+            <translation>Dart LS: 追加引数</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for Dart LS.</source>
+            <translation>Dart LS に渡す追加のコマンドライン引数。</translation>
+        </message>
+        <message>
+            <source>ZLS (Zig): Enabled</source>
+            <translation>ZLS (Zig): 有効</translation>
+        </message>
+        <message>
+            <source>Start ZLS (Zig) for matching files.</source>
+            <translation>対象ファイルで ZLS (Zig) を起動します。</translation>
+        </message>
+        <message>
+            <source>ZLS (Zig): Executable</source>
+            <translation>ZLS (Zig): 実行ファイル</translation>
+        </message>
+        <message>
+            <source>Path to ZLS (Zig). Empty finds or downloads it.</source>
+            <translation>ZLS (Zig) のパス。空の場合は検索またはダウンロードします。</translation>
+        </message>
+        <message>
+            <source>ZLS (Zig): Extra Arguments</source>
+            <translation>ZLS (Zig): 追加引数</translation>
+        </message>
+        <message>
+            <source>Additional command-line arguments for ZLS (Zig).</source>
+            <translation>ZLS (Zig) に渡す追加のコマンドライン引数。</translation>
         </message>
     </context>
     <context>
@@ -7205,6 +9912,668 @@ Requires %1</source>
         </message>
     </context>
     <context>
+        <name>SimpleTerminal</name>
+        <message>
+            <source>Stop (Ctrl+C)</source>
+            <translation>停止 (Ctrl+C)</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>クリア</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>Stop '%1'?</source>
+            <translation>'%1' を停止しますか?</translation>
+        </message>
+        <message>
+            <source>^C</source>
+            <translation>^C</translation>
+        </message>
+        <message>
+            <source>cd: no such directory: %1</source>
+            <translation>cd: そのディレクトリはありません: %1</translation>
+        </message>
+        <message>
+            <source>● exited with code %1 in %2 s</source>
+            <translation>● コード %1 で終了 (%2 秒)</translation>
+        </message>
+        <message>
+            <source>Failed to start: %1</source>
+            <translation>起動に失敗しました: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>Snippets</name>
+        <message>
+            <source>Allocate Memory</source>
+            <translation>メモリの確保</translation>
+        </message>
+        <message>
+            <source>Arrow Function</source>
+            <translation>アロー関数</translation>
+        </message>
+        <message>
+            <source>Async Function</source>
+            <translation>非同期関数</translation>
+        </message>
+        <message>
+            <source>Async Method</source>
+            <translation>非同期メソッド</translation>
+        </message>
+        <message>
+            <source>Base Image</source>
+            <translation>ベース イメージ</translation>
+        </message>
+        <message>
+            <source>Begin-Rescue</source>
+            <translation>begin-rescue</translation>
+        </message>
+        <message>
+            <source>CMake Minimum Version</source>
+            <translation>CMake の最小バージョン</translation>
+        </message>
+        <message>
+            <source>Case Class</source>
+            <translation>ケース クラス</translation>
+        </message>
+        <message>
+            <source>Case Label</source>
+            <translation>case ラベル</translation>
+        </message>
+        <message>
+            <source>Center Content</source>
+            <translation>中央揃え</translation>
+        </message>
+        <message>
+            <source>Class</source>
+            <translation>クラス</translation>
+        </message>
+        <message>
+            <source>Code Block</source>
+            <translation>コード ブロック</translation>
+        </message>
+        <message>
+            <source>Collapsible Section</source>
+            <translation>折りたたみセクション</translation>
+        </message>
+        <message>
+            <source>Command-Line Arguments</source>
+            <translation>コマンド ライン引数</translation>
+        </message>
+        <message>
+            <source>Comment</source>
+            <translation>コメント</translation>
+        </message>
+        <message>
+            <source>Conditional Expression</source>
+            <translation>条件演算子</translation>
+        </message>
+        <message>
+            <source>Console.WriteLine</source>
+            <translation>Console.WriteLine</translation>
+        </message>
+        <message>
+            <source>Constant</source>
+            <translation>定数</translation>
+        </message>
+        <message>
+            <source>Constructor</source>
+            <translation>コンストラクター</translation>
+        </message>
+        <message>
+            <source>Copy Files</source>
+            <translation>ファイルのコピー</translation>
+        </message>
+        <message>
+            <source>Create Index</source>
+            <translation>インデックスの作成</translation>
+        </message>
+        <message>
+            <source>Create Table</source>
+            <translation>テーブルの作成</translation>
+        </message>
+        <message>
+            <source>Custom Property</source>
+            <translation>カスタム プロパティ</translation>
+        </message>
+        <message>
+            <source>Data Class</source>
+            <translation>データ クラス</translation>
+        </message>
+        <message>
+            <source>Data Type</source>
+            <translation>データ型</translation>
+        </message>
+        <message>
+            <source>Define Macro</source>
+            <translation>マクロの定義</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>削除</translation>
+        </message>
+        <message>
+            <source>Dependency</source>
+            <translation>依存関係</translation>
+        </message>
+        <message>
+            <source>Dictionary Comprehension</source>
+            <translation>辞書内包表記</translation>
+        </message>
+        <message>
+            <source>Do-While Loop</source>
+            <translation>do-while ループ</translation>
+        </message>
+        <message>
+            <source>Docker Compose Service</source>
+            <translation>Docker Compose サービス</translation>
+        </message>
+        <message>
+            <source>Dump Variable</source>
+            <translation>変数のダンプ</translation>
+        </message>
+        <message>
+            <source>Else If</source>
+            <translation>else if</translation>
+        </message>
+        <message>
+            <source>Enhanced For</source>
+            <translation>拡張 for</translation>
+        </message>
+        <message>
+            <source>Enum</source>
+            <translation>列挙型</translation>
+        </message>
+        <message>
+            <source>Environment Variable</source>
+            <translation>環境変数</translation>
+        </message>
+        <message>
+            <source>Export Default</source>
+            <translation>既定のエクスポート</translation>
+        </message>
+        <message>
+            <source>Fetch Request</source>
+            <translation>fetch リクエスト</translation>
+        </message>
+        <message>
+            <source>Find Package</source>
+            <translation>パッケージの検索</translation>
+        </message>
+        <message>
+            <source>Flex Container</source>
+            <translation>Flex コンテナー</translation>
+        </message>
+        <message>
+            <source>Font Face</source>
+            <translation>フォントの定義</translation>
+        </message>
+        <message>
+            <source>For Loop</source>
+            <translation>for ループ</translation>
+        </message>
+        <message>
+            <source>For Loop with Index</source>
+            <translation>インデックス付き for ループ</translation>
+        </message>
+        <message>
+            <source>For Range Loop</source>
+            <translation>範囲 for ループ</translation>
+        </message>
+        <message>
+            <source>For-Each Loop</source>
+            <translation>for-each ループ</translation>
+        </message>
+        <message>
+            <source>For-In Loop</source>
+            <translation>for-in ループ</translation>
+        </message>
+        <message>
+            <source>For-Of Loop</source>
+            <translation>for-of ループ</translation>
+        </message>
+        <message>
+            <source>Foreach</source>
+            <translation>foreach</translation>
+        </message>
+        <message>
+            <source>Form</source>
+            <translation>フォーム</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>関数</translation>
+        </message>
+        <message>
+            <source>GitHub Actions Workflow</source>
+            <translation>GitHub Actions ワークフロー</translation>
+        </message>
+        <message>
+            <source>Goroutine</source>
+            <translation>ゴルーチン</translation>
+        </message>
+        <message>
+            <source>Gradle Task</source>
+            <translation>Gradle タスク</translation>
+        </message>
+        <message>
+            <source>Grid Container</source>
+            <translation>Grid コンテナー</translation>
+        </message>
+        <message>
+            <source>Guard</source>
+            <translation>guard</translation>
+        </message>
+        <message>
+            <source>HTML Document</source>
+            <translation>HTML ドキュメント</translation>
+        </message>
+        <message>
+            <source>If</source>
+            <translation>if</translation>
+        </message>
+        <message>
+            <source>If / Else</source>
+            <translation>if / else</translation>
+        </message>
+        <message>
+            <source>If Let</source>
+            <translation>if let</translation>
+        </message>
+        <message>
+            <source>If Statement</source>
+            <translation>if 文</translation>
+        </message>
+        <message>
+            <source>If-Else Statement</source>
+            <translation>if-else 文</translation>
+        </message>
+        <message>
+            <source>Image</source>
+            <translation>画像</translation>
+        </message>
+        <message>
+            <source>Implementation</source>
+            <translation>実装</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>インポート</translation>
+        </message>
+        <message>
+            <source>Import Default</source>
+            <translation>既定のインポート</translation>
+        </message>
+        <message>
+            <source>Import From</source>
+            <translation>from インポート</translation>
+        </message>
+        <message>
+            <source>Include</source>
+            <translation>include</translation>
+        </message>
+        <message>
+            <source>Include Directories</source>
+            <translation>インクルード ディレクトリ</translation>
+        </message>
+        <message>
+            <source>Include Guard</source>
+            <translation>インクルード ガード</translation>
+        </message>
+        <message>
+            <source>Include Mixin</source>
+            <translation>ミックスインの読み込み</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>挿入</translation>
+        </message>
+        <message>
+            <source>Interface</source>
+            <translation>インターフェイス</translation>
+        </message>
+        <message>
+            <source>Join</source>
+            <translation>結合</translation>
+        </message>
+        <message>
+            <source>Keyframes</source>
+            <translation>キーフレーム</translation>
+        </message>
+        <message>
+            <source>Lambda</source>
+            <translation>ラムダ</translation>
+        </message>
+        <message>
+            <source>Link</source>
+            <translation>リンク</translation>
+        </message>
+        <message>
+            <source>Link Libraries</source>
+            <translation>ライブラリのリンク</translation>
+        </message>
+        <message>
+            <source>List Comprehension</source>
+            <translation>リスト内包表記</translation>
+        </message>
+        <message>
+            <source>Main</source>
+            <translation>main</translation>
+        </message>
+        <message>
+            <source>Main Function</source>
+            <translation>main 関数</translation>
+        </message>
+        <message>
+            <source>Main Guard</source>
+            <translation>main ガード</translation>
+        </message>
+        <message>
+            <source>Match Expression</source>
+            <translation>match 式</translation>
+        </message>
+        <message>
+            <source>Media Query</source>
+            <translation>メディア クエリ</translation>
+        </message>
+        <message>
+            <source>Method</source>
+            <translation>メソッド</translation>
+        </message>
+        <message>
+            <source>Mixin</source>
+            <translation>ミックスイン</translation>
+        </message>
+        <message>
+            <source>Module</source>
+            <translation>モジュール</translation>
+        </message>
+        <message>
+            <source>Namespace</source>
+            <translation>名前空間</translation>
+        </message>
+        <message>
+            <source>Node.js Image</source>
+            <translation>Node.js イメージ</translation>
+        </message>
+        <message>
+            <source>Note</source>
+            <translation>注記</translation>
+        </message>
+        <message>
+            <source>Object</source>
+            <translation>object</translation>
+        </message>
+        <message>
+            <source>Open File</source>
+            <translation>ファイルを開く</translation>
+        </message>
+        <message>
+            <source>PHP Tag</source>
+            <translation>PHP タグ</translation>
+        </message>
+        <message>
+            <source>Phony Target</source>
+            <translation>phony ターゲット</translation>
+        </message>
+        <message>
+            <source>Pragma Once</source>
+            <translation>pragma once</translation>
+        </message>
+        <message>
+            <source>Print Error to Console</source>
+            <translation>コンソールにエラーを出力</translation>
+        </message>
+        <message>
+            <source>Print Formatted</source>
+            <translation>書式付き出力</translation>
+        </message>
+        <message>
+            <source>Print to Console</source>
+            <translation>コンソールに出力</translation>
+        </message>
+        <message>
+            <source>Project Skeleton</source>
+            <translation>プロジェクトのひな形</translation>
+        </message>
+        <message>
+            <source>Promise</source>
+            <translation>Promise</translation>
+        </message>
+        <message>
+            <source>Property</source>
+            <translation>プロパティ</translation>
+        </message>
+        <message>
+            <source>Public Function</source>
+            <translation>公開関数</translation>
+        </message>
+        <message>
+            <source>Range-based For</source>
+            <translation>範囲ベースの for</translation>
+        </message>
+        <message>
+            <source>React Function Component</source>
+            <translation>React 関数コンポーネント</translation>
+        </message>
+        <message>
+            <source>Read Lines</source>
+            <translation>行ごとに読み取る</translation>
+        </message>
+        <message>
+            <source>Record</source>
+            <translation>レコード</translation>
+        </message>
+        <message>
+            <source>Return Error</source>
+            <translation>エラーを返す</translation>
+        </message>
+        <message>
+            <source>Reverse For Loop</source>
+            <translation>逆順 for ループ</translation>
+        </message>
+        <message>
+            <source>Run Command</source>
+            <translation>コマンドを実行</translation>
+        </message>
+        <message>
+            <source>Script Tag</source>
+            <translation>script タグ</translation>
+        </message>
+        <message>
+            <source>Select</source>
+            <translation>SELECT</translation>
+        </message>
+        <message>
+            <source>Set Interval</source>
+            <translation>setInterval</translation>
+        </message>
+        <message>
+            <source>Set Timeout</source>
+            <translation>setTimeout</translation>
+        </message>
+        <message>
+            <source>Shared Pointer</source>
+            <translation>共有ポインター</translation>
+        </message>
+        <message>
+            <source>Shebang</source>
+            <translation>シバン</translation>
+        </message>
+        <message>
+            <source>Stateless Widget</source>
+            <translation>Stateless ウィジェット</translation>
+        </message>
+        <message>
+            <source>Struct</source>
+            <translation>構造体</translation>
+        </message>
+        <message>
+            <source>Stylesheet Link</source>
+            <translation>スタイルシートのリンク</translation>
+        </message>
+        <message>
+            <source>Switch</source>
+            <translation>switch</translation>
+        </message>
+        <message>
+            <source>Switch Statement</source>
+            <translation>switch 文</translation>
+        </message>
+        <message>
+            <source>System.out.println</source>
+            <translation>System.out.println</translation>
+        </message>
+        <message>
+            <source>TODO Comment</source>
+            <translation>TODO コメント</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>表</translation>
+        </message>
+        <message>
+            <source>Target</source>
+            <translation>ターゲット</translation>
+        </message>
+        <message>
+            <source>Task List</source>
+            <translation>タスク リスト</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>テンプレート</translation>
+        </message>
+        <message>
+            <source>Test Case</source>
+            <translation>テスト ケース</translation>
+        </message>
+        <message>
+            <source>Test Function</source>
+            <translation>テスト関数</translation>
+        </message>
+        <message>
+            <source>Test Module</source>
+            <translation>テスト モジュール</translation>
+        </message>
+        <message>
+            <source>Test Suite</source>
+            <translation>テスト スイート</translation>
+        </message>
+        <message>
+            <source>Trait</source>
+            <translation>トレイト</translation>
+        </message>
+        <message>
+            <source>Try / Catch</source>
+            <translation>try / catch</translation>
+        </message>
+        <message>
+            <source>Try / Except</source>
+            <translation>try / except</translation>
+        </message>
+        <message>
+            <source>Try-Catch</source>
+            <translation>try-catch</translation>
+        </message>
+        <message>
+            <source>Try-Catch-Finally</source>
+            <translation>try-catch-finally</translation>
+        </message>
+        <message>
+            <source>Try-Except-Finally</source>
+            <translation>try-except-finally</translation>
+        </message>
+        <message>
+            <source>Type Alias</source>
+            <translation>型エイリアス</translation>
+        </message>
+        <message>
+            <source>Typed Function</source>
+            <translation>型付き関数</translation>
+        </message>
+        <message>
+            <source>Unique Pointer</source>
+            <translation>ユニーク ポインター</translation>
+        </message>
+        <message>
+            <source>Unless</source>
+            <translation>unless</translation>
+        </message>
+        <message>
+            <source>Update</source>
+            <translation>UPDATE</translation>
+        </message>
+        <message>
+            <source>Using Statement</source>
+            <translation>using ステートメント</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>変数</translation>
+        </message>
+        <message>
+            <source>Vector</source>
+            <translation>ベクター</translation>
+        </message>
+        <message>
+            <source>Vue Component</source>
+            <translation>Vue コンポーネント</translation>
+        </message>
+        <message>
+            <source>When</source>
+            <translation>when</translation>
+        </message>
+        <message>
+            <source>While Loop</source>
+            <translation>while ループ</translation>
+        </message>
+        <message>
+            <source>With</source>
+            <translation>with</translation>
+        </message>
+        <message>
+            <source>add_executable</source>
+            <translation>add_executable</translation>
+        </message>
+        <message>
+            <source>add_library</source>
+            <translation>add_library</translation>
+        </message>
+        <message>
+            <source>printf</source>
+            <translation>printf</translation>
+        </message>
+        <message>
+            <source>println</source>
+            <translation>println</translation>
+        </message>
+        <message>
+            <source>std::cout</source>
+            <translation>std::cout</translation>
+        </message>
+        <message>
+            <source>useEffect Hook</source>
+            <translation>useEffect フック</translation>
+        </message>
+        <message>
+            <source>useMemo Hook</source>
+            <translation>useMemo フック</translation>
+        </message>
+        <message>
+            <source>useRef Hook</source>
+            <translation>useRef フック</translation>
+        </message>
+        <message>
+            <source>useState Hook</source>
+            <translation>useState フック</translation>
+        </message>
+    </context>
+    <context>
         <name>TerminalPanel</name>
         <message>
             <source>New Terminal (Ctrl+Shift+`)</source>
@@ -7242,28 +10611,8 @@ Requires %1</source>
     <context>
         <name>TerminalWidget</name>
         <message>
-            <source>Stop (Ctrl+C)</source>
-            <translation>停止 (Ctrl+C)</translation>
-        </message>
-        <message>
-            <source>Clear</source>
-            <translation>クリア</translation>
-        </message>
-        <message>
-            <source>^C</source>
-            <translation>^C</translation>
-        </message>
-        <message>
-            <source>cd: no such directory: %1</source>
-            <translation>cd: そのディレクトリはありません: %1</translation>
-        </message>
-        <message>
             <source>● exited with code %1 in %2 s</source>
             <translation>● コード %1 で終了 (%2 秒)</translation>
-        </message>
-        <message>
-            <source>Failed to start: %1</source>
-            <translation>起動に失敗しました: %1</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -7272,6 +10621,34 @@ Requires %1</source>
         <message>
             <source>Stop '%1'?</source>
             <translation>'%1' を停止しますか?</translation>
+        </message>
+        <message>
+            <source>Reused by the next task or run. Press any key to open a shell here.</source>
+            <translation>次のタスクや実行で再利用されます。キーを押すとここでシェルを開きます。</translation>
+        </message>
+        <message>
+            <source>The shell exited with code %1. Press any key to start a new one.</source>
+            <translation>シェルがコード %1 で終了しました。キーを押すと新しいシェルを開始します。</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>コピー</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>貼り付け</translation>
+        </message>
+        <message>
+            <source>Select All</source>
+            <translation>すべて選択</translation>
+        </message>
+        <message>
+            <source>Clear Terminal</source>
+            <translation>ターミナルをクリア</translation>
+        </message>
+        <message>
+            <source>Start Shell</source>
+            <translation>シェルを開始</translation>
         </message>
     </context>
     <context>
@@ -7351,6 +10728,153 @@ Requires %1</source>
         <message>
             <source>UTF-8 with BOM</source>
             <translation>UTF-8 (BOM 付き)</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextTools</name>
+        <message>
+            <source>Select some text first.</source>
+            <translation>先にテキストを選択してください。</translation>
+        </message>
+        <message>
+            <source>Select a Markdown table first.</source>
+            <translation>先に Markdown の表を選択してください。</translation>
+        </message>
+        <message>
+            <source>Invalid XML: %1 (line %2)</source>
+            <translation>無効な XML: %1 (%2 行目)</translation>
+        </message>
+        <message>
+            <source>The text is not valid Base64.</source>
+            <translation>有効な Base64 ではありません。</translation>
+        </message>
+        <message>
+            <source>The text is not a valid JSON string.</source>
+            <translation>有効な JSON 文字列ではありません。</translation>
+        </message>
+        <message>
+            <source>The text is not valid hexadecimal.</source>
+            <translation>有効な 16 進数ではありません。</translation>
+        </message>
+        <message>
+            <source>The text is not a JSON Web Token.</source>
+            <translation>JSON Web Token ではありません。</translation>
+        </message>
+        <message>
+            <source>First number (and optional step, like 10 5):</source>
+            <translation>最初の番号 (増分も指定可能。例: 10 5):</translation>
+        </message>
+        <message>
+            <source>Select a Unix timestamp first.</source>
+            <translation>先に Unix タイムスタンプを選択してください。</translation>
+        </message>
+        <message>
+            <source>Select a date like 2026-10-02T12:30:00 first.</source>
+            <translation>先に 2026-10-02T12:30:00 のような日付を選択してください。</translation>
+        </message>
+        <message>
+            <source>Text to add at the start of each line:</source>
+            <translation>各行の先頭に追加するテキスト:</translation>
+        </message>
+        <message>
+            <source>Text to add at the end of each line:</source>
+            <translation>各行の末尾に追加するテキスト:</translation>
+        </message>
+        <message>
+            <source>Separator:</source>
+            <translation>区切り文字:</translation>
+        </message>
+        <message>
+            <source>Split at:</source>
+            <translation>分割する文字:</translation>
+        </message>
+        <message>
+            <source>Delete the lines that contain:</source>
+            <translation>次を含む行を削除:</translation>
+        </message>
+        <message>
+            <source>Keep only the lines that contain:</source>
+            <translation>次を含む行だけを残す:</translation>
+        </message>
+        <message numerus="yes">
+            <source>Deleted %n line(s).</source>
+            <translation>
+                <numerusform>%n 行を削除しました。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Align the lines at:</source>
+            <translation>揃える文字:</translation>
+        </message>
+        <message numerus="yes">
+            <source>Removed %n invisible character(s).</source>
+            <translation>
+                <numerusform>不可視文字を %n 個削除しました。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>%1 lines, %2 words, %3 characters, %4 bytes (UTF-8)</source>
+            <translation>%1 行、%2 語、%3 文字、%4 バイト (UTF-8)</translation>
+        </message>
+        <message>
+            <source>Invalid JSON: %1</source>
+            <translation>無効な JSON: %1</translation>
+        </message>
+        <message>
+            <source>The CSV needs a header row and at least one data row.</source>
+            <translation>CSV にはヘッダー行と 1 行以上のデータ行が必要です。</translation>
+        </message>
+        <message>
+            <source>Select a JSON array of objects first.</source>
+            <translation>先にオブジェクトの JSON 配列を選択してください。</translation>
+        </message>
+        <message>
+            <source>Could not calculate "%1".</source>
+            <translation>"%1" を計算できませんでした。</translation>
+        </message>
+        <message>
+            <source>No numbers in the selection.</source>
+            <translation>選択範囲に数値がありません。</translation>
+        </message>
+        <message>
+            <source>%1 numbers: sum %2, average %3, min %4, max %5</source>
+            <translation>数値 %1 個: 合計 %2、平均 %3、最小 %4、最大 %5</translation>
+        </message>
+        <message>
+            <source>Select a color like #1e90ff first.</source>
+            <translation>先に #1e90ff のような色を選択してください。</translation>
+        </message>
+        <message>
+            <source>Select a color like rgb(30, 144, 255) first.</source>
+            <translation>先に rgb(30, 144, 255) のような色を選択してください。</translation>
+        </message>
+        <message>
+            <source>Link address:</source>
+            <translation>リンク先:</translation>
+        </message>
+        <message>
+            <source>Image path or address:</source>
+            <translation>画像のパスまたはアドレス:</translation>
+        </message>
+        <message>
+            <source>Columns and rows (for example 3x2):</source>
+            <translation>列数と行数 (例: 3x2):</translation>
+        </message>
+        <message>
+            <source>Column %1</source>
+            <translation>列 %1</translation>
+        </message>
+        <message>
+            <source>The document has no ## headings yet.</source>
+            <translation>ドキュメントにはまだ ## 見出しがありません。</translation>
+        </message>
+        <message>
+            <source>Language of the code (optional):</source>
+            <translation>コードの言語 (省略可):</translation>
+        </message>
+        <message>
+            <source>Banner text:</source>
+            <translation>バナーのテキスト:</translation>
         </message>
     </context>
     <context>

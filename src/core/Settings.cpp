@@ -1,8 +1,12 @@
 #include "core/Settings.h"
 
+#include "core/Workspace.h"
+
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
+#include <QSet>
 #include <QFileSystemWatcher>
 #include <QHash>
 #include <QJsonArray>
@@ -22,6 +26,11 @@ struct State {
 	QHash<QString, int> index;
 	QStringList categories;
 	QJsonObject values;            // contents of settings.json
+	QJsonObject workspace;         // merged workspace settings
+	QStringList workspaceFiles;
+	QStringList workspaceFolders;
+	QString workspaceFile;
+	QFileSystemWatcher workspaceWatcher;
 	Notifier notifier;
 	QFileSystemWatcher watcher;
 	bool loaded = false;
@@ -154,6 +163,111 @@ void migrate()
 
 } // namespace
 
+namespace {
+
+QJsonObject readJsonc(const QString &path)
+{
+	QFile f(path);
+	if (!f.open(QIODevice::ReadOnly)) {
+		return QJsonObject();
+	}
+	return QJsonDocument::fromJson(Workspace::stripJsonComments(f.readAll())).object();
+}
+
+void mergeInto(QJsonObject &target, const QJsonObject &source)
+{
+	for (auto it = source.constBegin(); it != source.constEnd(); ++it) {
+		if (it.key().startsWith(QLatin1Char('[')) && target.value(it.key()).isObject()) {
+			QJsonObject merged = target.value(it.key()).toObject();
+			const QJsonObject add = it.value().toObject();
+			for (auto a = add.constBegin(); a != add.constEnd(); ++a) {
+				if (!merged.contains(a.key())) {
+					merged.insert(a.key(), a.value());
+				}
+			}
+			target.insert(it.key(), merged);
+		} else if (!target.contains(it.key())) {
+			target.insert(it.key(), it.value());
+		}
+	}
+}
+
+void reloadWorkspace()
+{
+	State &s = state();
+	QJsonObject merged;
+	// The first folder wins over later ones; the .code-workspace file comes last.
+	s.workspaceFiles.clear();
+	for (const QString &folder : std::as_const(s.workspaceFolders)) {
+		const QString path = QDir(folder).filePath(QStringLiteral(".vscode/settings.json"));
+		s.workspaceFiles << path;
+		mergeInto(merged, readJsonc(path));
+	}
+	if (!s.workspaceFile.isEmpty()) {
+		s.workspaceFiles << s.workspaceFile;
+		mergeInto(merged, readJsonc(s.workspaceFile).value(QStringLiteral("settings")).toObject());
+	}
+	const QJsonObject old = s.workspace;
+	s.workspace = merged;
+	if (!s.workspaceWatcher.files().isEmpty()) {
+		s.workspaceWatcher.removePaths(s.workspaceWatcher.files());
+	}
+	for (const QString &f : std::as_const(s.workspaceFiles)) {
+		if (QFileInfo::exists(f)) {
+			s.workspaceWatcher.addPath(f);
+		}
+	}
+	QSet<QString> changed;
+	for (const Definition &d : std::as_const(s.definitions)) {
+		if (old.value(d.key) != merged.value(d.key)) {
+			changed.insert(d.key);
+		}
+	}
+	const QJsonObject *both[] = { &old, &merged };
+	for (const QJsonObject *o : both) {
+		for (auto it = o->constBegin(); it != o->constEnd(); ++it) {
+			if (it.key().startsWith(QLatin1Char('[')) && old.value(it.key()) != merged.value(it.key())) {
+				for (const QString &k : it.value().toObject().keys()) {
+					changed.insert(k);
+				}
+			}
+		}
+	}
+	for (const QString &k : std::as_const(changed)) {
+		emit s.notifier.changed(k);
+	}
+}
+
+} // namespace
+
+void setWorkspace(const QStringList &folders, const QString &workspaceFile)
+{
+	State &s = state();
+	static bool connected = false;
+	if (!connected) {
+		connected = true;
+		QObject::connect(&s.workspaceWatcher, &QFileSystemWatcher::fileChanged, &s.notifier, [] { QTimer::singleShot(150, [] { reloadWorkspace(); }); });
+	}
+	s.workspaceFolders = folders;
+	s.workspaceFile = workspaceFile;
+	reloadWorkspace();
+}
+
+QString workspaceSettingsPath()
+{
+	const State &s = state();
+	return s.workspaceFolders.isEmpty() ? QString() : QDir(s.workspaceFolders.first()).filePath(QStringLiteral(".vscode/settings.json"));
+}
+
+bool isSetInWorkspace(const QString &key, const QString &languageId)
+{
+	const State &s = state();
+	if (!languageId.isEmpty() && s.workspace.value(QStringLiteral("[%1]").arg(languageId)).toObject().contains(key)) {
+		return true;
+	}
+	return s.workspace.contains(key);
+}
+
 QString filePath()
 {
 	const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
@@ -190,6 +304,7 @@ void load()
 				d.step = o.value(QStringLiteral("step")).toDouble(1);
 				d.restart = o.value(QStringLiteral("restart")).toBool();
 				d.perLanguage = o.value(QStringLiteral("perLanguage")).toBool();
+				d.secret = o.value(QStringLiteral("secret")).toBool();
 				for (const QJsonValue &opt : o.value(QStringLiteral("options")).toArray()) {
 					if (opt.isString()) {
 						d.options << Option { opt.toString(), opt.toString() };
@@ -279,11 +394,20 @@ QVariant value(const QString &key, const QString &languageId)
 	State &s = state();
 	const Definition *def = definition(key);
 	const QString type = def ? def->type : QStringLiteral("string");
+	// Language blocks beat plain values; the workspace beats the user.
 	if (!languageId.isEmpty()) {
-		const QJsonObject lang = s.values.value(QStringLiteral("[%1]").arg(languageId)).toObject();
+		const QString block = QStringLiteral("[%1]").arg(languageId);
+		const QJsonObject workspaceLang = s.workspace.value(block).toObject();
+		if (workspaceLang.contains(key)) {
+			return fromJson(workspaceLang.value(key), type);
+		}
+		const QJsonObject lang = s.values.value(block).toObject();
 		if (lang.contains(key)) {
 			return fromJson(lang.value(key), type);
 		}
+	}
+	if (s.workspace.contains(key)) {
+		return fromJson(s.workspace.value(key), type);
 	}
 	if (s.values.contains(key)) {
 		return fromJson(s.values.value(key), type);

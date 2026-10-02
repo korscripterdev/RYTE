@@ -1,0 +1,19 @@
+{
+	"Target": {
+		"prefix": "target",
+		"body": [
+			"${1:target}: ${2:dependencies}",
+			"\t$0"
+		],
+		"description": "Target"
+	},
+	"Phony Target": {
+		"prefix": "phony",
+		"body": [
+			".PHONY: ${1:clean}",
+			"$1:",
+			"\t$0"
+		],
+		"description": "Phony Target"
+	}
+}

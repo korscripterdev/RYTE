@@ -1,0 +1,77 @@
+{
+	"HTML Document": {
+		"prefix": "html5",
+		"body": [
+			"<!DOCTYPE html>",
+			"<html lang=\"${1:en}\">",
+			"<head>",
+			"\t<meta charset=\"UTF-8\">",
+			"\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+			"\t<title>${2:Document}</title>",
+			"</head>",
+			"<body>",
+			"\t$0",
+			"</body>",
+			"</html>"
+		],
+		"description": "HTML Document"
+	},
+	"Stylesheet Link": {
+		"prefix": "link:css",
+		"body": [
+			"<link rel=\"stylesheet\" href=\"${1:style.css}\">"
+		],
+		"description": "Stylesheet Link"
+	},
+	"Script Tag": {
+		"prefix": "script:src",
+		"body": [
+			"<script src=\"${1:script.js}\"></script>"
+		],
+		"description": "Script Tag"
+	},
+	"Form": {
+		"prefix": "form",
+		"body": [
+			"<form action=\"${1}\" method=\"${2|post,get|}\">",
+			"\t$0",
+			"</form>"
+		],
+		"description": "Form"
+	},
+	"Table": {
+		"prefix": "table",
+		"body": [
+			"<table>",
+			"\t<thead>",
+			"\t\t<tr><th>${1:Header}</th></tr>",
+			"\t</thead>",
+			"\t<tbody>",
+			"\t\t<tr><td>$0</td></tr>",
+			"\t</tbody>",
+			"</table>"
+		],
+		"description": "Table"
+	},
+	"Image": {
+		"prefix": "img",
+		"body": [
+			"<img src=\"${1}\" alt=\"${2}\">"
+		],
+		"description": "Image"
+	},
+	"Link": {
+		"prefix": "a",
+		"body": [
+			"<a href=\"${1}\">$0</a>"
+		],
+		"description": "Link"
+	},
+	"Comment": {
+		"prefix": "comment",
+		"body": [
+			"<!-- $0 -->"
+		],
+		"description": "Comment"
+	}
+}

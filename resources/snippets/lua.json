@@ -1,0 +1,81 @@
+{
+	"Function": {
+		"prefix": "fn",
+		"body": [
+			"local function ${1:name}(${2})",
+			"\t$0",
+			"end"
+		],
+		"description": "Function"
+	},
+	"For Loop": {
+		"prefix": "for",
+		"body": [
+			"for ${1:i} = ${2:1}, ${3:10} do",
+			"\t$0",
+			"end"
+		],
+		"description": "For Loop"
+	},
+	"For-Each Loop": {
+		"prefix": "forp",
+		"body": [
+			"for ${1:key}, ${2:value} in pairs(${3:t}) do",
+			"\t$0",
+			"end"
+		],
+		"description": "For-Each Loop"
+	},
+	"For Loop with Index": {
+		"prefix": "fori",
+		"body": [
+			"for ${1:i}, ${2:v} in ipairs(${3:t}) do",
+			"\t$0",
+			"end"
+		],
+		"description": "For Loop with Index"
+	},
+	"If Statement": {
+		"prefix": "if",
+		"body": [
+			"if ${1:condition} then",
+			"\t$0",
+			"end"
+		],
+		"description": "If Statement"
+	},
+	"If-Else Statement": {
+		"prefix": "ifelse",
+		"body": [
+			"if ${1:condition} then",
+			"\t$2",
+			"else",
+			"\t$0",
+			"end"
+		],
+		"description": "If-Else Statement"
+	},
+	"While Loop": {
+		"prefix": "while",
+		"body": [
+			"while ${1:condition} do",
+			"\t$0",
+			"end"
+		],
+		"description": "While Loop"
+	},
+	"Variable": {
+		"prefix": "local",
+		"body": [
+			"local ${1:name} = ${0:value}"
+		],
+		"description": "Variable"
+	},
+	"Print to Console": {
+		"prefix": "print",
+		"body": [
+			"print($0)"
+		],
+		"description": "Print to Console"
+	}
+}

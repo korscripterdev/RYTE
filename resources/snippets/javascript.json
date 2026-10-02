@@ -1,0 +1,256 @@
+{
+	"For Loop": {
+		"prefix": "for",
+		"body": [
+			"for (let ${1:i} = 0; $1 < ${2:array}.length; $1++) {",
+			"\tconst ${3:item} = $2[$1];",
+			"\t$0",
+			"}"
+		],
+		"description": "For Loop"
+	},
+	"For-Of Loop": {
+		"prefix": "forof",
+		"body": [
+			"for (const ${1:item} of ${2:items}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "For-Of Loop"
+	},
+	"For-In Loop": {
+		"prefix": "forin",
+		"body": [
+			"for (const ${1:key} in ${2:object}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "For-In Loop"
+	},
+	"For-Each Loop": {
+		"prefix": "foreach",
+		"body": [
+			"${1:items}.forEach((${2:item}) => {",
+			"\t$0",
+			"});"
+		],
+		"description": "For-Each Loop"
+	},
+	"While Loop": {
+		"prefix": "while",
+		"body": [
+			"while (${1:condition}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "While Loop"
+	},
+	"If Statement": {
+		"prefix": "if",
+		"body": [
+			"if (${1:condition}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "If Statement"
+	},
+	"If-Else Statement": {
+		"prefix": "ifelse",
+		"body": [
+			"if (${1:condition}) {",
+			"\t$2",
+			"} else {",
+			"\t$0",
+			"}"
+		],
+		"description": "If-Else Statement"
+	},
+	"Switch Statement": {
+		"prefix": "switch",
+		"body": [
+			"switch (${1:value}) {",
+			"\tcase ${2:value}:",
+			"\t\t$0",
+			"\t\tbreak;",
+			"\tdefault:",
+			"\t\tbreak;",
+			"}"
+		],
+		"description": "Switch Statement"
+	},
+	"Try-Catch": {
+		"prefix": "try",
+		"body": [
+			"try {",
+			"\t$1",
+			"} catch (${2:error}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Try-Catch"
+	},
+	"Try-Catch-Finally": {
+		"prefix": "tryf",
+		"body": [
+			"try {",
+			"\t$1",
+			"} catch (${2:error}) {",
+			"\t$3",
+			"} finally {",
+			"\t$0",
+			"}"
+		],
+		"description": "Try-Catch-Finally"
+	},
+	"Function": {
+		"prefix": "fn",
+		"body": [
+			"function ${1:name}(${2:params}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Function"
+	},
+	"Async Function": {
+		"prefix": "afn",
+		"body": [
+			"async function ${1:name}(${2:params}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Async Function"
+	},
+	"Arrow Function": {
+		"prefix": "arrow",
+		"body": [
+			"const ${1:name} = (${2:params}) => {",
+			"\t$0",
+			"};"
+		],
+		"description": "Arrow Function"
+	},
+	"Class": {
+		"prefix": "class",
+		"body": [
+			"class ${1:Name} {",
+			"\tconstructor(${2:params}) {",
+			"\t\t$0",
+			"\t}",
+			"}"
+		],
+		"description": "Class"
+	},
+	"Method": {
+		"prefix": "method",
+		"body": [
+			"${1:name}(${2:params}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Method"
+	},
+	"Import": {
+		"prefix": "import",
+		"body": [
+			"import { $2 } from '${1:module}';"
+		],
+		"description": "Import"
+	},
+	"Import Default": {
+		"prefix": "importd",
+		"body": [
+			"import ${2:name} from '${1:module}';"
+		],
+		"description": "Import Default"
+	},
+	"Export Default": {
+		"prefix": "export",
+		"body": [
+			"export default ${1:name};"
+		],
+		"description": "Export Default"
+	},
+	"Print to Console": {
+		"prefix": "log",
+		"body": [
+			"console.log($1);"
+		],
+		"description": "Print to Console"
+	},
+	"Print Error to Console": {
+		"prefix": "loge",
+		"body": [
+			"console.error($1);"
+		],
+		"description": "Print Error to Console"
+	},
+	"Promise": {
+		"prefix": "promise",
+		"body": [
+			"new Promise((resolve, reject) => {",
+			"\t$0",
+			"});"
+		],
+		"description": "Promise"
+	},
+	"Fetch Request": {
+		"prefix": "fetch",
+		"body": [
+			"const ${1:response} = await fetch(${2:url});",
+			"const ${3:data} = await $1.json();"
+		],
+		"description": "Fetch Request"
+	},
+	"Set Timeout": {
+		"prefix": "timeout",
+		"body": [
+			"setTimeout(() => {",
+			"\t$0",
+			"}, ${1:1000});"
+		],
+		"description": "Set Timeout"
+	},
+	"Set Interval": {
+		"prefix": "interval",
+		"body": [
+			"setInterval(() => {",
+			"\t$0",
+			"}, ${1:1000});"
+		],
+		"description": "Set Interval"
+	},
+	"Test Suite": {
+		"prefix": "desc",
+		"body": [
+			"describe('${1:subject}', () => {",
+			"\t$0",
+			"});"
+		],
+		"description": "Test Suite"
+	},
+	"Test Case": {
+		"prefix": "it",
+		"body": [
+			"it('${1:does something}', () => {",
+			"\t$0",
+			"});"
+		],
+		"description": "Test Case"
+	},
+	"Test Case 2": {
+		"prefix": "test",
+		"body": [
+			"test('${1:does something}', () => {",
+			"\t$0",
+			"});"
+		],
+		"description": "Test Case"
+	},
+	"TODO Comment": {
+		"prefix": "todo",
+		"body": [
+			"// TODO: $0"
+		],
+		"description": "TODO Comment"
+	}
+}

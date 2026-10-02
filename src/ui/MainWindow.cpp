@@ -1,5 +1,10 @@
 #include "ui/MainWindow.h"
 
+#include "core/Diagnostics.h"
+#include "core/FileSearch.h"
+#include "core/Workspace.h"
+#include "editor/Snippets.h"
+#include "explorer/SearchEditorTab.h"
 #include "debug/DebugConsole.h"
 #include "debug/DebugManager.h"
 #include "debug/DebugPanel.h"
@@ -25,6 +30,8 @@
 #include "ui/Animations.h"
 #include "ui/Backdrop.h"
 #include "ui/CommandPalette.h"
+#include "ui/EditorGroup.h"
+#include "ui/HierarchyPanel.h"
 #include "ui/OutlinePanel.h"
 #include "ui/OpenEditorsView.h"
 #include "ui/TimelineView.h"
@@ -57,6 +64,7 @@
 #include <QCheckBox>
 #include <QClipboard>
 #include <QCloseEvent>
+#include <QDesktopServices>
 #include <QDir>
 #include <QDirIterator>
 #include <QFileDialog>
@@ -100,7 +108,7 @@
 namespace {
 
 enum SidePanels { ExplorerPanelIndex, SearchPanelIndex, GitPanelIndex, ProjectPanelIndex, DebugPanelIndex };
-enum BottomTabs { TerminalTab, OutputTab, ProblemsTab, ReferencesTab, DebugConsoleTab };
+enum BottomTabs { TerminalTab, OutputTab, ProblemsTab, ReferencesTab, DebugConsoleTab, HierarchyTab };
 
 QFrame *makeCard(const QString &name, QWidget *parent)
 {
@@ -158,7 +166,7 @@ MainWindow::MainWindow(QWidget *parent)
 	auto &servers = LanguageServers::instance();
 	connect(&servers, &LanguageServers::logMessage, this, &MainWindow::appendOutput);
 	connect(&servers, &LanguageServers::notify, this, [this](const QString &m) { notify(m); });
-	connect(&servers, &LanguageServers::diagnosticsChanged, m_problems, &ProblemsPanel::setDiagnostics);
+	connect(&Diagnostics::instance(), &Diagnostics::changed, m_problems, &ProblemsPanel::setDiagnostics);
 	connect(&servers, &LanguageServers::statusChanged, this, &MainWindow::updateStatus);
 	connect(&servers, &LanguageServers::clientReady, this, [this](const QString &, LspClient *client) {
 		connect(client, &LspClient::applyEditRequested, this, &MainWindow::applyWorkspaceEdit, Qt::UniqueConnection);
@@ -380,6 +388,8 @@ void MainWindow::buildLayout()
 	m_bottomTabs->addTab(m_references, RYTE_THEME.icon(QStringLiteral("search")), tr("References"));
 	m_debugConsole = new DebugConsole(m_bottomTabs);
 	m_bottomTabs->addTab(m_debugConsole, RYTE_THEME.icon(QStringLiteral("bug")), tr("Debug Console"));
+	m_hierarchy = new HierarchyPanel(m_bottomTabs);
+	m_bottomTabs->addTab(m_hierarchy, RYTE_THEME.icon(QStringLiteral("list-tree")), tr("Hierarchy"));
 	auto *closePanel = new QToolButton(m_bottomTabs);
 	closePanel->setIcon(RYTE_THEME.icon(QStringLiteral("close")));
 	closePanel->setToolTip(tr("Hide panel (Ctrl+J)"));
@@ -426,6 +436,13 @@ void MainWindow::buildLayout()
 		}
 	});
 	connect(m_search, &SearchPanel::openLocation, this, [this](const QString &p, int l, int c) { openFile(p, l, c); });
+	connect(m_search, &SearchPanel::openSearchEditorRequested, this, [this] { newSearchEditor(true); });
+	connect(m_explorer, &ExplorerPanel::findInFolderRequested, this, [this](const QString &folder) {
+		showSidePanel(SearchPanelIndex);
+		m_search->searchInFolder(folder);
+	});
+	connect(m_explorer, &ExplorerPanel::addFolderRequested, this, [this] { addFolderToWorkspace(); });
+	connect(m_explorer, &ExplorerPanel::removeFolderRequested, this, [this](const QString &folder) { removeFolderFromWorkspace(folder); });
 	m_search->setOpenTextsProvider([this] {
 		QHash<QString, QString> texts;
 		for (EditorTab *tab : allTabs()) {
@@ -482,6 +499,7 @@ void MainWindow::buildLayout()
 	connect(m_problems, &ProblemsPanel::openLocation, this, [this](const QString &p, int l, int c) { openFile(p, l, c); });
 	connect(m_problems, &ProblemsPanel::countsChanged, this, &MainWindow::updateStatus);
 	connect(m_references, &ReferencesPanel::openLocation, this, [this](const QString &p, int l, int c) { openFile(p, l, c); });
+	connect(m_hierarchy, &HierarchyPanel::openLocation, this, [this](const QString &p, int l, int c) { openFile(p, l, c); });
 	connect(m_git, &GitPanel::openDiff, this, [this](const QString &title, const QString &diff) {
 		addTab(new CodeEditorTab(title, diff, QStringLiteral("diff"), m_activeGroup));
 	});
@@ -491,6 +509,11 @@ void MainWindow::buildLayout()
 	connect(m_git, &GitPanel::cloneRequested, this, &MainWindow::cloneRepository);
 	connect(m_project, &ProjectPanel::runInTerminal, this, &MainWindow::runInTerminal);
 	connect(m_project, &ProjectPanel::runCurrentFile, this, &MainWindow::runCurrentFile);
+	connect(m_terminal, &TerminalPanel::commandCompleted, this, &MainWindow::publishProblems);
+	connect(m_terminal, &TerminalPanel::openFileRequested, this, [this](const QString &path, int line, int column) {
+		openFile(path, qMax(0, line - 1), qMax(0, column - 1));
+	});
+	connect(m_terminal, &TerminalPanel::openUrlRequested, this, [](const QString &url) { QDesktopServices::openUrl(QUrl(url)); });
 	connect(m_terminal, &TerminalPanel::commandFinished, this, [this](const QString &, int code) {
 		if (!m_pendingVenv.isEmpty()) {
 			const QString venv = m_pendingVenv;
@@ -591,7 +614,9 @@ void MainWindow::updateLayoutButtons()
 	m_secondaryButton->setIcon(RYTE_THEME.icon(m_secondaryVisible ? secondary + QStringLiteral("-on") : secondary, m_secondaryVisible ? on : off));
 
 	m_commandCenter->setIcon(RYTE_THEME.icon(QStringLiteral("search"), t.color("textMuted")));
-	m_commandCenter->setText(m_root.isEmpty() ? QStringLiteral("RYTE") : QFileInfo(m_root).fileName());
+	m_commandCenter->setText(m_root.isEmpty() ? QStringLiteral("RYTE")
+			: Workspace::isMultiRoot()     ? (Workspace::title().isEmpty() ? tr("Untitled (Workspace)") : tr("%1 (Workspace)").arg(Workspace::title()))
+										   : QFileInfo(m_root).fileName());
 	m_commandCenter->setStyleSheet(QStringLiteral(
 		"QToolButton#CommandCenter { background: %1; border: 1px solid %2; border-radius: %3px; color: %4; padding: 0 12px; }"
 		"QToolButton#CommandCenter:hover { background: %5; border-color: %6; }")
@@ -732,7 +757,14 @@ QAction *MainWindow::addCommand(QMenu *menu, const char *id, const QKeySequence 
 	if (!icon.isEmpty()) {
 		action->setData(icon);
 	}
-	connect(action, &QAction::triggered, this, [fn] { fn(); });
+	connect(action, &QAction::triggered, this, [this, fn, id] {
+		m_recentCommands.removeAll(QString::fromUtf8(id));
+		m_recentCommands.prepend(QString::fromUtf8(id));
+		while (m_recentCommands.size() > 8) {
+			m_recentCommands.removeLast();
+		}
+		fn();
+	});
 	addAction(action);
 	m_commands << action;
 	Keybindings::apply(action);
@@ -763,6 +795,15 @@ void MainWindow::buildMenus()
 	addCommand(file, QT_TR_NOOP("New File"), QKeySequence::New, [this] { newUntitled(); }, QStringLiteral("file"));
 	addCommand(file, QT_TR_NOOP("Open File…"), QKeySequence::Open, [this] { openFileDialog(); }, QStringLiteral("file-code"));
 	addCommand(file, QT_TR_NOOP("Open Folder…"), QKeySequence(tr("Ctrl+K, Ctrl+O")), [this] { openFolderDialog(); }, QStringLiteral("folder-open"));
+	addCommand(file, QT_TR_NOOP("Open Workspace from File…"), QKeySequence(), [this] {
+		const QString path = QFileDialog::getOpenFileName(this, tr("Open Workspace from File"), m_root, tr("Workspaces (*.code-workspace)"));
+		if (!path.isEmpty()) {
+			openWorkspaceFile(path);
+		}
+	}, QStringLiteral("folder-open"));
+	addCommand(file, QT_TR_NOOP("Add Folder to Workspace…"), QKeySequence(), [this] { addFolderToWorkspace(); }, QStringLiteral("folder"));
+	addCommand(file, QT_TR_NOOP("Remove Folder from Workspace…"), QKeySequence(), [this] { removeFolderFromWorkspace(); });
+	addCommand(file, QT_TR_NOOP("Save Workspace As…"), QKeySequence(), [this] { saveWorkspaceAs(); });
 	m_recentMenu = file->addMenu(tr("Open Recent"));
 	rebuildRecentMenu();
 	// Ctrl+R also reloads a browser or HTML preview tab, like in a browser.
@@ -823,6 +864,7 @@ void MainWindow::buildMenus()
 	addCommand(file, QT_TR_NOOP("Close Folder"), QKeySequence(), [this] { openFolder(QString()); });
 	file->addSeparator();
 	addCommand(file, QT_TR_NOOP("Settings"), QKeySequence(tr("Ctrl+,")), [this] { openSettings(); }, QStringLiteral("settings"));
+	addCommand(file, QT_TR_NOOP("Configure User Snippets"), QKeySequence(), [this] { configureUserSnippets(); }, QStringLiteral("file-code"));
 	if (FileAssociations::supported()) {
 		addCommand(file, QT_TR_NOOP("File Associations…"), QKeySequence(), [this] {
 			FileAssociationsDialog dialog(this);
@@ -834,6 +876,21 @@ void MainWindow::buildMenus()
 		if (auto *page = qobject_cast<SettingsPage *>(currentTab())) {
 			emit page->openFileRequested(Settings::filePath());
 		}
+	}, QStringLiteral("settings"));
+	addCommand(file, QT_TR_NOOP("Open Workspace Settings (JSON)"), QKeySequence(), [this] {
+		const QString path = Settings::workspaceSettingsPath();
+		if (path.isEmpty()) {
+			notify(tr("Open a folder first: workspace settings live in its .vscode folder."), 1);
+			return;
+		}
+		if (!QFileInfo::exists(path)) {
+			QDir().mkpath(QFileInfo(path).absolutePath());
+			QFile f(path);
+			if (f.open(QIODevice::WriteOnly)) {
+				f.write("{\n\t// Settings for this folder only. They override your user settings, like in VS Code.\n\t// \"editor.tabSize\": 2,\n}\n");
+			}
+		}
+		openFile(path);
 	}, QStringLiteral("settings"));
 	addCommand(file, QT_TR_NOOP("Open Keyboard Shortcuts"), QKeySequence(tr("Ctrl+K, Ctrl+S")), [this] { openKeybindings(); }, QStringLiteral("settings"));
 	addCommand(file, QT_TR_NOOP("Open Keyboard Shortcuts (JSON)"), QKeySequence(), [this] { openFile(Keybindings::filePath()); }, QStringLiteral("settings"));
@@ -884,6 +941,8 @@ void MainWindow::buildMenus()
 	addEditorCommand(edit, QT_TR_NOOP("Toggle Line Comment"), "Ctrl+/", withEditor([](CodeEditor *e) { e->toggleLineComment(); }));
 	addEditorCommand(edit, QT_TR_NOOP("Toggle Block Comment"), "Shift+Alt+A", withEditor([](CodeEditor *e) { e->toggleBlockComment(); }));
 	addCommand(edit, QT_TR_NOOP("Format Document"), QKeySequence(tr("Shift+Alt+F")), withEditor([](CodeEditor *e) { e->formatDocument(); }));
+	addCommand(edit, QT_TR_NOOP("Format Selection"), QKeySequence(tr("Ctrl+K, Ctrl+F")), withEditor([](CodeEditor *e) { e->formatSelection(); }));
+	addCommand(edit, QT_TR_NOOP("Organize Imports"), QKeySequence(tr("Shift+Alt+O")), withEditor([](CodeEditor *e) { e->organizeImports(); }));
 	addCommand(edit, QT_TR_NOOP("Emmet: Expand Abbreviation"), QKeySequence(), withEditor([](CodeEditor *e) { e->expandEmmet(); }));
 	addEditorCommand(edit, QT_TR_NOOP("Trigger Suggest"), "Ctrl+Space", withEditor([](CodeEditor *e) { e->triggerCompletion(true); }));
 	QMenu *transform = edit->addMenu(tr("Transform"));
@@ -938,6 +997,8 @@ void MainWindow::buildMenus()
 	QMenu *view = bar->addMenu(tr("&View"));
 	addCommand(view, QT_TR_NOOP("Command Palette…"), QKeySequence(tr("Ctrl+Shift+P")), [this] { commandPalette(); }, QStringLiteral("search"));
 	addCommand(view, QT_TR_NOOP("Quick Open File…"), QKeySequence(tr("Ctrl+P")), [this] { quickOpen(); }, QStringLiteral("file"));
+	addCommand(view, QT_TR_NOOP("New Search Editor"), QKeySequence(tr("Ctrl+Shift+J")), [this] { newSearchEditor(false); }, QStringLiteral("search"));
+	addCommand(view, QT_TR_NOOP("Open Search in Editor"), QKeySequence(), [this] { newSearchEditor(true); }, QStringLiteral("search"));
 	view->addSeparator();
 	addCommand(view, QT_TR_NOOP("Explorer"), QKeySequence(tr("Ctrl+Shift+E")), [this] { showSidePanel(ExplorerPanelIndex); }, QStringLiteral("files"));
 	addCommand(view, QT_TR_NOOP("Source Control"), QKeySequence(tr("Ctrl+Shift+G")), [this] { showSidePanel(GitPanelIndex); }, QStringLiteral("git"));
@@ -1040,7 +1101,15 @@ void MainWindow::buildMenus()
 	addCommand(go, QT_TR_NOOP("Go to Declaration"), QKeySequence(), withEditor([](CodeEditor *e) { e->goTo(CodeEditor::Navigation::Declaration); }));
 	addCommand(go, QT_TR_NOOP("Go to Type Definition"), QKeySequence(), withEditor([](CodeEditor *e) { e->goTo(CodeEditor::Navigation::TypeDefinition); }));
 	addCommand(go, QT_TR_NOOP("Go to Implementations"), QKeySequence(tr("Ctrl+F12")), withEditor([](CodeEditor *e) { e->goTo(CodeEditor::Navigation::Implementation); }));
+	addEditorCommand(go, QT_TR_NOOP("Peek Definition"), "Alt+F12", withEditor([](CodeEditor *e) { e->peekDefinition(); }));
 	addEditorCommand(go, QT_TR_NOOP("Find All References"), "Shift+F12", withEditor([](CodeEditor *e) { e->findReferences(); }));
+	addCommand(go, QT_TR_NOOP("Go to Symbol in Workspace…"), QKeySequence(tr("Ctrl+T")), [this] { workspaceSymbols(); }, QStringLiteral("search"));
+	addCommand(go, QT_TR_NOOP("Show Call Hierarchy"), QKeySequence(tr("Shift+Alt+H")), [this] { showHierarchy(QStringLiteral("call"), QStringLiteral("incomingCalls")); }, QStringLiteral("list-tree"));
+	addCommand(go, QT_TR_NOOP("Show Incoming Calls"), QKeySequence(), [this] { showHierarchy(QStringLiteral("call"), QStringLiteral("incomingCalls")); });
+	addCommand(go, QT_TR_NOOP("Show Outgoing Calls"), QKeySequence(), [this] { showHierarchy(QStringLiteral("call"), QStringLiteral("outgoingCalls")); });
+	addCommand(go, QT_TR_NOOP("Show Type Hierarchy"), QKeySequence(), [this] { showHierarchy(QStringLiteral("type"), QStringLiteral("supertypes")); }, QStringLiteral("list-tree"));
+	addCommand(go, QT_TR_NOOP("Show Supertypes"), QKeySequence(), [this] { showHierarchy(QStringLiteral("type"), QStringLiteral("supertypes")); });
+	addCommand(go, QT_TR_NOOP("Show Subtypes"), QKeySequence(), [this] { showHierarchy(QStringLiteral("type"), QStringLiteral("subtypes")); });
 	addEditorCommand(go, QT_TR_NOOP("Rename Symbol"), "F2", withEditor([](CodeEditor *e) { e->renameSymbol(); }));
 	addEditorCommand(go, QT_TR_NOOP("Quick Fix"), "Ctrl+.", withEditor([](CodeEditor *e) { e->showCodeActions(); }));
 	addEditorCommand(go, QT_TR_NOOP("Go to Bracket"), "Ctrl+Shift+\\", withEditor([](CodeEditor *e) { e->jumpToBracket(false); }));
@@ -1263,6 +1332,7 @@ void MainWindow::buildMenus()
 		openGitChanges(tab->filePath(), false);
 	}, QStringLiteral("git"));
 
+	buildToolsMenu(bar);
 	QMenu *help = bar->addMenu(tr("&Help"));
 	addCommand(help, QT_TR_NOOP("RYTE Help"), QKeySequence(tr("F1")), [this] { openHelp(); }, QStringLiteral("help"));
 	addCommand(help, QT_TR_NOOP("Keyboard Shortcuts"), QKeySequence(), [this] { openHelp(tr("Commands and Keyboard Shortcuts")); });
@@ -1372,7 +1442,7 @@ void MainWindow::changeEvent(QEvent *event)
 
 QTabWidget *MainWindow::createGroup()
 {
-	auto *group = new QTabWidget(m_editorSplit);
+	auto *group = new EditorGroup(m_editorSplit);
 	group->setDocumentMode(true);
 	applyGroupSettings(group);
 	group->setElideMode(Qt::ElideMiddle);
@@ -1518,20 +1588,117 @@ void MainWindow::splitEditor()
 
 void MainWindow::openFolder(const QString &path)
 {
-	m_root = path.isEmpty() ? QString() : QDir::cleanPath(QFileInfo(path).absoluteFilePath());
-	m_explorer->setRoot(m_root);
-	m_search->setRoot(m_root);
+	if (!path.isEmpty() && Workspace::isWorkspaceFile(path)) {
+		openWorkspaceFile(path);
+		return;
+	}
+	QList<Workspace::Folder> folders;
+	if (!path.isEmpty()) {
+		folders << Workspace::Folder { QFileInfo(path).absoluteFilePath(), QString() };
+	}
+	Workspace::setFolders(folders);
+	applyWorkspace();
+}
+
+void MainWindow::openWorkspaceFile(const QString &path)
+{
+	QString error;
+	if (!Workspace::load(path, &error)) {
+		notify(tr("Could not open the workspace: %1").arg(error), Toast::Error);
+		return;
+	}
+	applyWorkspace();
+}
+
+void MainWindow::addFolderToWorkspace(const QString &folder)
+{
+	const QString path = folder.isEmpty() ? QFileDialog::getExistingDirectory(this, tr("Add Folder to Workspace"), m_root) : folder;
+	if (path.isEmpty()) {
+		return;
+	}
+	if (Workspace::paths().isEmpty()) {
+		openFolder(path);
+		return;
+	}
+	if (Workspace::addFolder(path)) {
+		if (!Workspace::file().isEmpty()) {
+			QString error;
+			Workspace::save(Workspace::file(), &error);
+		}
+		applyWorkspace();
+	}
+}
+
+void MainWindow::removeFolderFromWorkspace(const QString &folder)
+{
+	if (folder.isEmpty()) {
+		QList<PaletteItem> items;
+		for (const Workspace::Folder &f : Workspace::folders()) {
+			const QString path = f.path;
+			items << PaletteItem { Workspace::displayName(path), QDir::toNativeSeparators(path), QStringLiteral("folder"),
+				[this, path] { removeFolderFromWorkspace(path); } };
+		}
+		m_palette->open(items, tr("Select a folder to remove from the workspace"));
+		return;
+	}
+	if (Workspace::removeFolder(folder)) {
+		if (!Workspace::file().isEmpty()) {
+			QString error;
+			Workspace::save(Workspace::file(), &error);
+		}
+		applyWorkspace();
+	}
+}
+
+void MainWindow::saveWorkspaceAs()
+{
+	const QString start = Workspace::file().isEmpty() ? (m_root.isEmpty() ? QDir::homePath() : m_root) + QStringLiteral("/workspace.code-workspace") : Workspace::file();
+	QString path = QFileDialog::getSaveFileName(this, tr("Save Workspace As"), start, tr("Workspaces (*.code-workspace)"));
+	if (path.isEmpty()) {
+		return;
+	}
+	if (!Workspace::isWorkspaceFile(path)) {
+		path += QStringLiteral(".code-workspace");
+	}
+	QString error;
+	if (!Workspace::save(path, &error)) {
+		notify(tr("Could not save the workspace: %1").arg(error), Toast::Error);
+		return;
+	}
+	applyWorkspace();
+}
+
+void MainWindow::applyWorkspace()
+{
+	m_root = Workspace::primary();
+	Settings::setWorkspace(Workspace::paths(), Workspace::file());
+	QStringList names;
+	for (const Workspace::Folder &f : Workspace::folders()) {
+		names << f.name;
+	}
+	m_explorer->setRoots(Workspace::paths(), names, Workspace::title());
+	m_search->setRoots(Workspace::paths());
 	m_project->setRoot(m_root);
 	m_problems->setRoot(m_root);
 	m_references->setRoot(m_root);
 	GitService::instance().setRoot(m_root);
 	LanguageServers::instance().setWorkspace(m_root);
+	Snippets::setWorkspaceRoot(m_root);
+	QSettings session;
+	session.remove(QStringLiteral("session/folder"));
+	session.remove(QStringLiteral("session/folders"));
+	session.remove(QStringLiteral("session/workspace"));
 	if (!m_root.isEmpty()) {
 		m_terminal->setWorkingDirectory(m_root);
-		addRecentFolder(m_root);
-		QSettings().setValue(QStringLiteral("session/folder"), m_root);
-	} else {
-		QSettings().remove(QStringLiteral("session/folder"));
+		if (!Workspace::file().isEmpty()) {
+			addRecentFolder(Workspace::file());
+			session.setValue(QStringLiteral("session/workspace"), Workspace::file());
+		} else if (Workspace::folders().size() > 1) {
+			session.setValue(QStringLiteral("session/folders"), Workspace::paths());
+		} else {
+			addRecentFolder(m_root);
+			session.setValue(QStringLiteral("session/folder"), m_root);
+		}
 	}
 	updateWindowTitle();
 	for (EditorTab *t : allTabs()) {
@@ -1571,7 +1738,14 @@ void MainWindow::wireCodeTab(CodeEditorTab *code)
 		if (cursors > 1) {
 			text += tr("  ·  %1 cursors").arg(cursors);
 		}
+		const QString language = code->editor()->language().id;
+		if (Settings::boolValue("workbench.statusBar.showWordCount") && (language == QLatin1String("markdown") || language == QLatin1String("plaintext"))
+			&& code->editor()->document()->characterCount() < 400000) {
+			static const QRegularExpression space(QStringLiteral("\\s+"));
+			text += tr("  ·  %n word(s)", nullptr, int(code->editor()->toPlainText().split(space, Qt::SkipEmptyParts).size()));
+		}
 		m_cursorStatus->setText(text);
+		recordNavigation(code->filePath(), l);
 	});
 	connect(editor, &CodeEditor::statusMessage, this, [this](const QString &m) { notify(m); });
 	connect(editor, &CodeEditor::replRequested, this, &MainWindow::runSelectionInPythonRepl);
@@ -1679,6 +1853,11 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 		connect(notice, &OpenAsNotice::openAsImageRequested, this, [choose](const QString &path) { choose(path, true); });
 		connect(notice, &OpenAsNotice::openAsCodeRequested, this, [choose](const QString &path) { choose(path, false); });
 		tab = notice;
+	} else if (SearchEditorTab::isSearchFile(abs)) {
+		auto *search = new SearchEditorTab(m_activeGroup);
+		connect(search, &SearchEditorTab::openLocation, this, [this](const QString &p, int l, int c) { openFile(p, l, c); });
+		search->load(abs);
+		tab = search;
 	} else if (Languages::isFontFile(abs)) {
 		tab = new FontViewer(abs, m_activeGroup);
 	} else if (svgAsImage || Languages::isImageFile(abs)) {
@@ -1744,7 +1923,7 @@ void MainWindow::updateTabTitle(EditorTab *tab)
 	}
 	const int index = g->indexOf(tab);
 	const bool mark = tab->isModified() && Settings::boolValue("workbench.editor.highlightModifiedTabs");
-	g->setTabText(index, mark ? QStringLiteral("● ") + tab->title() : tab->title());
+	g->setTabText(index, (isPinned(tab) ? QStringLiteral("📌 ") : QString()) + (mark ? QStringLiteral("● ") + tab->title() : tab->title()));
 	if (tab == currentTab()) {
 		updateWindowTitle();
 	}
@@ -1842,6 +2021,20 @@ bool MainWindow::saveTab(EditorTab *tab, bool forceDialog)
 	if (!tab) {
 		return false;
 	}
+	if (auto *search = qobject_cast<SearchEditorTab *>(tab); search && (forceDialog || search->filePath().isEmpty())) {
+		const QString name = search->title().remove(QLatin1Char(':')).remove(QLatin1Char('/')).simplified();
+		QString path = QFileDialog::getSaveFileName(this, tr("Save As"), (m_root.isEmpty() ? QDir::homePath() : m_root) + QLatin1Char('/') + name + QStringLiteral(".code-search"),
+			tr("Search results (*.code-search)"));
+		if (path.isEmpty()) {
+			return false;
+		}
+		if (!SearchEditorTab::isSearchFile(path)) {
+			path += QStringLiteral(".code-search");
+		}
+		const bool ok = search->saveAs(path);
+		updateTabTitle(search);
+		return ok;
+	}
 	auto *code = qobject_cast<CodeEditorTab *>(tab);
 	if (code && (forceDialog || code->isUntitled())) {
 		const QString start = code->filePath().isEmpty() ? m_root : code->filePath();
@@ -1860,6 +2053,9 @@ bool MainWindow::saveTab(EditorTab *tab, bool forceDialog)
 		return false;
 	}
 	GitService::instance().scheduleRefresh();
+	if (Snippets::isSnippetFile(tab->filePath())) {
+		Snippets::invalidate(); // new snippets work right away
+	}
 	return true;
 }
 
@@ -1936,7 +2132,7 @@ void MainWindow::closeOtherTabs()
 {
 	EditorTab *keep = currentTab();
 	for (EditorTab *tab : allTabs()) {
-		if (tab != keep && groupOf(tab) == m_activeGroup && !closeTab(tab)) {
+		if (tab != keep && groupOf(tab) == m_activeGroup && !isPinned(tab) && !closeTab(tab)) {
 			return;
 		}
 	}
@@ -2063,14 +2259,14 @@ void MainWindow::openGitChanges(const QString &path, bool staged)
 		}
 		const QString left = TextCodec::decode(before, TextCodec::detect(before, true)).replace(QLatin1String("\r\n"), QLatin1String("\n"));
 		if (!staged) {
-			self->openDiff(self->tr("%1 (Working Tree)").arg(name), self->tr("%1 (Index)").arg(name), left, path, self->tr("%1 (Working Tree)").arg(name),
+			self->openDiff(MainWindow::tr("%1 (Working Tree)").arg(name), MainWindow::tr("%1 (Index)").arg(name), left, path, MainWindow::tr("%1 (Working Tree)").arg(name),
 				QString(), true);
 			return;
 		}
 		GitService::instance().showFile(QString(), path, [self, path, name, left](bool, QByteArray after) {
 			if (self) {
 				const QString right = TextCodec::decode(after, TextCodec::detect(after, true)).replace(QLatin1String("\r\n"), QLatin1String("\n"));
-				self->openDiff(self->tr("%1 (Staged)").arg(name), self->tr("%1 (HEAD)").arg(name), left, path, self->tr("%1 (Index)").arg(name), right, false);
+				self->openDiff(MainWindow::tr("%1 (Staged)").arg(name), MainWindow::tr("%1 (HEAD)").arg(name), left, path, MainWindow::tr("%1 (Index)").arg(name), right, false);
 			}
 		});
 	});
@@ -2360,6 +2556,171 @@ void MainWindow::openFileDialog()
 	}
 }
 
+void MainWindow::showHierarchy(const QString &kind, const QString &direction)
+{
+	CodeEditorTab *tab = currentCodeTab();
+	LspClient *client = tab ? tab->editor()->lspClient() : nullptr;
+	const QString capability = kind == QLatin1String("type") ? QStringLiteral("typeHierarchyProvider") : QStringLiteral("callHierarchyProvider");
+	if (!client || !client->isReady() || !client->hasCapability(capability)) {
+		notify(kind == QLatin1String("type") ? tr("The language server has no type hierarchy for this file") : tr("The language server has no call hierarchy for this file"),
+			Toast::Warning);
+		return;
+	}
+	const QTextCursor c = tab->editor()->textCursor();
+	QPointer<MainWindow> self(this);
+	QPointer<LspClient> guard(client);
+	client->prepareHierarchy(kind, tab->filePath(), c.blockNumber(), c.positionInBlock(), [self, guard, kind, direction](QList<LspHierarchyItem> items) {
+		if (!self || !guard) {
+			return;
+		}
+		if (items.isEmpty()) {
+			self->notify(tr("No symbol at the cursor"), Toast::Info);
+			return;
+		}
+		self->m_hierarchy->showHierarchy(guard, kind, direction, items);
+		self->showBottomTab(HierarchyTab);
+	});
+}
+
+void MainWindow::workspaceSymbols()
+{
+	CodeEditorTab *tab = currentCodeTab();
+	LspClient *client = tab ? tab->editor()->lspClient() : nullptr;
+	if (!client || !client->hasCapability(QStringLiteral("workspaceSymbolProvider"))) {
+		notify(tr("Open a file with a language server to search its symbols"), Toast::Info);
+		return;
+	}
+	QPointer<LspClient> guard(client);
+	QPointer<MainWindow> self(this);
+	m_palette->openDynamic(tr("Search symbols in the workspace"), [guard, self](const QString &query, std::function<void(QList<PaletteItem>)> done) {
+		if (!guard || query.trimmed().isEmpty()) {
+			done({});
+			return;
+		}
+		guard->requestWorkspaceSymbols(query.trimmed(), [self, done](QList<LspHierarchyItem> symbols) {
+			QList<PaletteItem> items;
+			for (const LspHierarchyItem &s : std::as_const(symbols)) {
+				const QString path = s.path;
+				const int line = s.line;
+				const int column = s.character;
+				const QString detail = (s.detail.isEmpty() ? QString() : s.detail + QStringLiteral("  ·  ")) + FileSearch::displayPath(path);
+				items << PaletteItem { s.name, detail, s.kind == 12 || s.kind == 6 ? QStringLiteral("play") : QStringLiteral("list-tree"),
+					[self, path, line, column] {
+						if (self) {
+							self->openFile(path, line, column);
+						}
+					} };
+			}
+			done(items);
+		});
+	});
+}
+
+void MainWindow::newSearchEditor(bool fromSearchView)
+{
+	auto *tab = new SearchEditorTab(m_activeGroup);
+	tab->setOpenTextsProvider([this] {
+		QHash<QString, QString> texts;
+		for (EditorTab *t : allTabs()) {
+			auto *code = qobject_cast<CodeEditorTab *>(t);
+			if (code && !code->filePath().isEmpty() && code->isModified()) {
+				texts.insert(QDir::cleanPath(code->filePath()), code->editor()->toPlainText());
+			}
+		}
+		return texts;
+	});
+	connect(tab, &SearchEditorTab::openLocation, this, [this](const QString &p, int l, int c) { openFile(p, l, c); });
+	SearchEditorTab::Settings s;
+	s.contextLines = qBound(0, Settings::intValue("search.searchEditor.defaultContextLines"), 20);
+	if (fromSearchView) {
+		s.query = m_search->queryText();
+		s.include = m_search->includeText();
+		s.exclude = m_search->excludeText();
+		s.matchCase = m_search->matchCase();
+		s.wholeWord = m_search->wholeWord();
+		s.regex = m_search->useRegex();
+	} else if (auto *code = currentCodeTab()) {
+		const QString selected = code->editor()->textCursor().selectedText();
+		if (!selected.contains(QChar::ParagraphSeparator)) {
+			s.query = selected;
+		}
+	}
+	addTab(tab);
+	tab->setSearch(s, !s.query.isEmpty());
+	tab->focusQuery();
+}
+
+void MainWindow::configureUserSnippets()
+{
+	const auto openOrCreate = [this](const QString &path, const QString &languageName) {
+		if (!QFileInfo::exists(path)) {
+			QDir().mkpath(QFileInfo(path).absolutePath());
+			QFile f(path);
+			if (f.open(QIODevice::WriteOnly)) {
+				QString help = tr("Place your %1 snippets here. Each snippet has a name, a \"prefix\" that triggers it with Tab or in the suggestion list, a \"body\" and a \"description\". "
+								  "Use $1, $2 for tab stops, $0 for the final caret position, ${1:label} for placeholders (the same number is edited together) and ${1|one,two|} for choices.")
+								   .arg(languageName);
+				QStringList comment;
+				QString line;
+				for (const QString &word : help.split(QLatin1Char(' '))) {
+					if (line.size() + word.size() > 100) {
+						comment << QStringLiteral("\t// ") + line.trimmed();
+						line.clear();
+					}
+					line += word + QLatin1Char(' ');
+				}
+				comment << QStringLiteral("\t// ") + line.trimmed();
+				const QString text = QStringLiteral("{\n%1\n\t//\n\t// \"Print to console\": {\n\t// \t\"prefix\": \"log\",\n\t// \t\"body\": [\n\t// \t\t\"console.log('$1');\",\n\t// \t\t\"$2\"\n\t// \t],\n\t// \t\"description\": \"Log output to console\"\n\t// }\n}\n")
+										 .arg(comment.join(QLatin1Char('\n')));
+				f.write(text.toUtf8());
+			}
+		}
+		Snippets::invalidate();
+		openFile(path);
+	};
+	QList<PaletteItem> items;
+	items << PaletteItem { tr("New Global Snippets file…"), tr("for every language"), QStringLiteral("plus"), [this, openOrCreate] {
+		bool ok = false;
+		const QString name = QInputDialog::getText(this, tr("New Global Snippets file"), tr("File name"), QLineEdit::Normal, QStringLiteral("global"), &ok).trimmed();
+		if (ok && !name.isEmpty()) {
+			openOrCreate(Snippets::userSnippetsDir() + QLatin1Char('/') + name + QStringLiteral(".code-snippets"), tr("global"));
+		}
+	} };
+	if (!m_root.isEmpty()) {
+		const QString root = m_root;
+		items << PaletteItem { tr("New Snippets file for '%1'…").arg(QFileInfo(root).fileName()), QDir::toNativeSeparators(root + QStringLiteral("/.vscode")), QStringLiteral("plus"),
+			[this, openOrCreate, root] {
+				bool ok = false;
+				const QString name = QInputDialog::getText(this, tr("New Snippets file"), tr("File name"), QLineEdit::Normal, QFileInfo(root).fileName(), &ok).trimmed();
+				if (ok && !name.isEmpty()) {
+					openOrCreate(root + QStringLiteral("/.vscode/") + name + QStringLiteral(".code-snippets"), QFileInfo(root).fileName());
+				}
+			} };
+	}
+	// Existing snippet files.
+	QStringList existing;
+	for (const QFileInfo &fi : QDir(Snippets::userSnippetsDir()).entryInfoList({ QStringLiteral("*.json"), QStringLiteral("*.code-snippets") }, QDir::Files)) {
+		existing << fi.absoluteFilePath();
+	}
+	if (!m_root.isEmpty()) {
+		for (const QFileInfo &fi : QDir(m_root + QStringLiteral("/.vscode")).entryInfoList({ QStringLiteral("*.code-snippets") }, QDir::Files)) {
+			existing << fi.absoluteFilePath();
+		}
+	}
+	for (const QString &path : std::as_const(existing)) {
+		items << PaletteItem { QFileInfo(path).fileName(), tr("existing snippets"), QStringLiteral("file-code"), [this, path] { openFile(path); } };
+	}
+	for (const LanguageDef *lang : Languages::all()) {
+		const QString path = Snippets::userSnippetsDir() + QLatin1Char('/') + lang->id + QStringLiteral(".json");
+		if (existing.contains(path)) {
+			continue;
+		}
+		const QString name = lang->name;
+		items << PaletteItem { name, QStringLiteral("(%1)").arg(lang->id), QStringLiteral("file-code"), [openOrCreate, path, name] { openOrCreate(path, name); } };
+	}
+	m_palette->open(items, tr("Select snippets file or create snippets"));
+}
+
 void MainWindow::quickOpen()
 {
 	QList<PaletteItem> items;
@@ -2369,14 +2730,14 @@ void MainWindow::quickOpen()
 			items << PaletteItem { tab->title(), tr("open editor"), tab->iconName(), [this, path] { openFile(path); } };
 		}
 	}
-	if (!m_root.isEmpty()) {
+	for (const QString &folderRoot : Workspace::paths()) {
 		const QStringList skip = Settings::listValue("search.exclude") + Settings::listValue("files.exclude");
 		QList<QRegularExpression> skipPatterns;
 		for (const QString &pattern : skip) {
 			skipPatterns << QRegularExpression(QRegularExpression::wildcardToRegularExpression(pattern.trimmed()), QRegularExpression::CaseInsensitiveOption);
 		}
-		QDirIterator it(m_root, QDir::Files | QDir::Hidden, QDirIterator::Subdirectories);
-		const QDir root(m_root);
+		QDirIterator it(folderRoot, QDir::Files | QDir::Hidden, QDirIterator::Subdirectories);
+		const QDir root(folderRoot);
 		const int limit = qMax(1000, Settings::intValue("quickOpen.maxFiles"));
 		while (it.hasNext() && items.size() < limit) {
 			const QString path = it.next();
@@ -2397,7 +2758,7 @@ void MainWindow::quickOpen()
 				continue;
 			}
 			const QString icon = Languages::isFontFile(path) ? QStringLiteral("font") : QStringLiteral("file-code");
-			items << PaletteItem { QFileInfo(path).fileName(), rel, icon, [this, path] { openFile(path); } };
+			items << PaletteItem { QFileInfo(path).fileName(), Workspace::folders().size() > 1 ? FileSearch::displayPath(path) : rel, icon, [this, path] { openFile(path); } };
 		}
 	}
 	items << PaletteItem { tr("> Show All Commands"), QKeySequence(tr("Ctrl+Shift+P")).toString(QKeySequence::NativeText), QStringLiteral("search"),
@@ -2423,6 +2784,21 @@ void MainWindow::commandPalette()
 				action->trigger();
 			}
 		}, id == text ? QString() : id };
+	}
+	// Recently used commands first.
+	if (Settings::boolValue("workbench.commandPalette.recentFirst")) {
+		QList<PaletteItem> recent;
+		for (const QString &id : std::as_const(m_recentCommands)) {
+			for (int i = 0; i < items.size(); ++i) {
+				if (items.at(i).alias == id || (items.at(i).alias.isEmpty() && items.at(i).label == tr(id.toUtf8().constData()))) {
+					PaletteItem item = items.takeAt(i);
+					item.detail = item.detail.isEmpty() ? tr("recently used") : item.detail + QStringLiteral("  ·  ") + tr("recently used");
+					recent << item;
+					break;
+				}
+			}
+		}
+		items = recent + items;
 	}
 	m_palette->open(items, tr("Type a command"));
 }
@@ -2597,6 +2973,23 @@ bool MainWindow::runTask(const QString &label)
 		return false;
 	}
 	appendOutput(tr("Task: %1").arg(task->label));
+	// Problems from the task's output (its problemMatcher, or the built-in ones).
+	PendingMatch pending;
+	QString matcherError;
+	for (const QJsonValue &value : Tasks::problemMatchers(tasks, *task)) {
+		pending.matchers += ProblemMatchers::parse(value, m_root, &matcherError);
+	}
+	if (!matcherError.isEmpty()) {
+		appendOutput(tr("Problem matcher: %1").arg(matcherError));
+	}
+	if (pending.matchers.isEmpty() && Settings::boolValue("problems.detectInOutput")) {
+		pending.matchers = ProblemMatchers::autoDetect();
+	}
+	pending.cwd = cwd.isEmpty() ? m_root : cwd;
+	pending.owner = QStringLiteral("task:") + task->label;
+	pending.label = task->label;
+	Diagnostics::instance().clearOwner(pending.owner);
+	m_pendingMatchers.insert(command, pending);
 	runInTerminal(command, cwd);
 	return true;
 }
@@ -2734,15 +3127,50 @@ void MainWindow::wireDebugger()
 	});
 }
 
+void MainWindow::publishProblems(const QString &command, int exitCode, const QString &output)
+{
+	Q_UNUSED(exitCode);
+	const auto it = m_pendingMatchers.constFind(command);
+	if (it == m_pendingMatchers.constEnd()) {
+		return;
+	}
+	const PendingMatch pending = it.value();
+	m_pendingMatchers.erase(it);
+	const QList<ProblemMatchers::Problem> problems = ProblemMatchers::match(pending.matchers, output, pending.cwd);
+	QHash<QString, QList<LspDiagnostic>> byPath;
+	int errors = 0;
+	int warnings = 0;
+	for (const ProblemMatchers::Problem &p : problems) {
+		byPath[p.path] << p.diagnostic;
+		errors += p.diagnostic.severity == 1;
+		warnings += p.diagnostic.severity == 2;
+	}
+	for (auto p = byPath.constBegin(); p != byPath.constEnd(); ++p) {
+		Diagnostics::instance().set(pending.owner, p.key(), p.value());
+	}
+	if (errors + warnings > 0) {
+		const QString what = pending.label.isEmpty() ? tr("Output") : pending.label;
+		notify(tr("%1: %2 errors, %3 warnings").arg(what).arg(errors).arg(warnings), errors > 0 ? Toast::Error : Toast::Warning);
+		if (errors > 0 && Settings::boolValue("problems.autoReveal")) {
+			showBottomTab(ProblemsTab);
+		}
+	}
+}
+
 void MainWindow::runInTerminal(const QString &command, const QString &cwd)
 {
+	if (!m_pendingMatchers.contains(command) && Settings::boolValue("problems.detectInOutput")) {
+		PendingMatch pending;
+		pending.matchers = ProblemMatchers::autoDetect();
+		pending.cwd = cwd.isEmpty() ? m_root : cwd;
+		pending.owner = QStringLiteral("run");
+		Diagnostics::instance().clearOwner(pending.owner);
+		m_pendingMatchers.insert(command, pending);
+	}
 	if (Settings::boolValue("run.focusTerminal")) {
 		showBottomTab(TerminalTab);
 	}
-	if (Settings::boolValue("run.clearTerminal")) {
-		m_terminal->clear();
-	}
-	m_terminal->runCommand(command, cwd.isEmpty() ? m_root : cwd);
+	m_terminal->runCommand(command, cwd.isEmpty() ? m_root : cwd, Settings::boolValue("run.clearTerminal"));
 }
 
 // ---------------------------------------------------------------------------
@@ -2769,29 +3197,29 @@ void MainWindow::pythonInterpreterPicker()
 				}
 				QString detail = i.kind + QStringLiteral("  ·  ") + QDir::toNativeSeparators(i.path);
 				if (CodeEditorTab::samePath(i.path, current)) {
-					detail = self->tr("current") + QStringLiteral("  ·  ") + detail;
+					detail = MainWindow::tr("current") + QStringLiteral("  ·  ") + detail;
 				}
 				const QString path = i.path;
 				items << PaletteItem { label, detail, QStringLiteral("file-code"), [root, path] { PythonEnv::select(root, path); } };
 			}
-			items << PaletteItem { self->tr("Enter interpreter path…"), QString(), QStringLiteral("folder"), [self, root] {
+			items << PaletteItem { MainWindow::tr("Enter interpreter path…"), QString(), QStringLiteral("folder"), [self, root] {
 				if (!self) {
 					return;
 				}
-				const QString path = QFileDialog::getOpenFileName(self, self->tr("Select Python Interpreter"), root,
+				const QString path = QFileDialog::getOpenFileName(self, MainWindow::tr("Select Python Interpreter"), root,
 					Env::isWindows() ? QStringLiteral("python*.exe") : QString());
 				if (!path.isEmpty()) {
 					PythonEnv::select(root, path);
 				}
 			} };
 			if (!root.isEmpty()) {
-				items << PaletteItem { self->tr("Create Virtual Environment (.venv)…"), QString(), QStringLiteral("plus"), [self] {
+				items << PaletteItem { MainWindow::tr("Create Virtual Environment (.venv)…"), QString(), QStringLiteral("plus"), [self] {
 					if (self) {
 						self->createPythonEnvironment();
 					}
 				} };
 			}
-			self->m_palette->open(items, self->tr("Select Python interpreter (%n found)", nullptr, int(found.size())));
+			self->m_palette->open(items, MainWindow::tr("Select Python interpreter (%n found)", nullptr, int(found.size())));
 		}, Qt::QueuedConnection);
 	});
 }
@@ -2993,7 +3421,7 @@ void MainWindow::openRecentPicker()
 void MainWindow::closeAllTabs(bool savedOnly)
 {
 	for (EditorTab *tab : allTabs()) {
-		if (savedOnly && tab->isModified()) {
+		if ((savedOnly && tab->isModified()) || isPinned(tab)) {
 			continue;
 		}
 		if (!closeTab(tab)) {
@@ -3298,8 +3726,21 @@ void MainWindow::restoreSession()
 		return;
 	}
 	QSettings s;
+	const QString workspaceFile = s.value(QStringLiteral("session/workspace")).toString();
+	const QStringList folders = s.value(QStringLiteral("session/folders")).toStringList();
 	const QString folder = s.value(QStringLiteral("session/folder")).toString();
-	if (!folder.isEmpty() && QDir(folder).exists()) {
+	if (!workspaceFile.isEmpty() && QFileInfo::exists(workspaceFile)) {
+		openWorkspaceFile(workspaceFile);
+	} else if (folders.size() > 1) {
+		QList<Workspace::Folder> list;
+		for (const QString &f : folders) {
+			if (QDir(f).exists()) {
+				list << Workspace::Folder { f, QString() };
+			}
+		}
+		Workspace::setFolders(list);
+		applyWorkspace();
+	} else if (!folder.isEmpty() && QDir(folder).exists()) {
 		openFolder(folder);
 	}
 	// Files that open more than one way (SVG) come back the way they were open.
@@ -3431,7 +3872,10 @@ void MainWindow::updateWindowTitle()
 		title = QStringLiteral("${folder} — RYTE");
 	}
 	EditorTab *tab = currentTab();
-	const QString folder = m_root.isEmpty() ? QString() : QFileInfo(m_root).fileName();
+	QString folder = m_root.isEmpty() ? QString() : QFileInfo(m_root).fileName();
+	if (Workspace::isMultiRoot()) {
+		folder = Workspace::title().isEmpty() ? tr("Untitled (Workspace)") : tr("%1 (Workspace)").arg(Workspace::title());
+	}
 	const QString file = tab ? tab->title() : QString();
 	title.replace(QLatin1String("${folder}"), folder);
 	title.replace(QLatin1String("${file}"), file);
@@ -3535,9 +3979,14 @@ void MainWindow::openPaths(const QStringList &paths)
 			continue;
 		}
 		const QFileInfo fi(p);
-		if (fi.isDir() && !openedFolder) {
+		if (fi.isFile() && Workspace::isWorkspaceFile(p)) {
+			openWorkspaceFile(fi.absoluteFilePath());
+			openedFolder = true;
+		} else if (fi.isDir() && !openedFolder) {
 			openFolder(fi.absoluteFilePath());
 			openedFolder = true;
+		} else if (fi.isDir()) {
+			addFolderToWorkspace(fi.absoluteFilePath()); // several folders: a multi-root workspace
 		} else if (fi.isFile()) {
 			openFile(fi.absoluteFilePath());
 		}

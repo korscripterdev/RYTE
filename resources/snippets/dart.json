@@ -1,0 +1,78 @@
+{
+	"Main Function": {
+		"prefix": "main",
+		"body": [
+			"void main() {",
+			"\t$0",
+			"}"
+		],
+		"description": "Main Function"
+	},
+	"Function": {
+		"prefix": "fn",
+		"body": [
+			"${1:void} ${2:name}(${3}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Function"
+	},
+	"Class": {
+		"prefix": "class",
+		"body": [
+			"class ${1:Name} {",
+			"\t${1}(${2});",
+			"\t$0",
+			"}"
+		],
+		"description": "Class"
+	},
+	"For Loop": {
+		"prefix": "for",
+		"body": [
+			"for (var ${1:i} = 0; $1 < ${2:count}; $1++) {",
+			"\t$0",
+			"}"
+		],
+		"description": "For Loop"
+	},
+	"For-In Loop": {
+		"prefix": "forin",
+		"body": [
+			"for (final ${1:item} in ${2:items}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "For-In Loop"
+	},
+	"If Statement": {
+		"prefix": "if",
+		"body": [
+			"if (${1:condition}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "If Statement"
+	},
+	"Stateless Widget": {
+		"prefix": "stless",
+		"body": [
+			"class ${1:Name} extends StatelessWidget {",
+			"\tconst $1({super.key});",
+			"",
+			"\t@override",
+			"\tWidget build(BuildContext context) {",
+			"\t\treturn ${0:const Placeholder()};",
+			"\t}",
+			"}"
+		],
+		"description": "Stateless Widget"
+	},
+	"Print to Console": {
+		"prefix": "print",
+		"body": [
+			"print($0);"
+		],
+		"description": "Print to Console"
+	}
+}

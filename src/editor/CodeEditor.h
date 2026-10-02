@@ -1,9 +1,14 @@
 #pragma once
 
+#include "editor/InlineCompletion.h"
 #include "editor/Languages.h"
+#include "editor/SuggestWidget.h"
+#include "editor/TextTools.h"
 #include "lsp/LspClient.h"
 
 #include <QHash>
+#include <QSet>
+#include <QTextCursor>
 #include <functional>
 #include <QPlainTextEdit>
 #include <QPointer>
@@ -73,6 +78,13 @@ struct EditorOptions {
 	double fastScroll = 5.0;
 	bool wheelZoom = true;
 	bool debugHover = true;
+	bool colorDecorators = true;
+	bool trailingWhitespace = false;
+	bool highlightTodo = true;
+	bool rainbowGuides = false;
+	bool typewriter = false;
+	bool autoCloseTags = true;
+	bool linkedEditing = true;
 };
 
 class QCompleter;
@@ -117,6 +129,45 @@ public:
 	void deleteLines();
 	void indentSelection(bool unindent);
 	void triggerCompletion(bool explicitRequest);
+	bool isSuggestOpen() const;
+	void dismissSuggest();
+	// Inline suggestions (ghost text): Alt+\\ asks, Tab accepts, Ctrl+Right accepts a word, Alt+] / Alt+[ cycle.
+	void triggerInlineSuggestion();
+	void cycleInlineSuggestion(int direction);
+	void acceptGhost(int mode); // 0 all, 1 next word, 2 next line
+	bool ghostVisible() const;
+	void clearGhost();
+	// Every editor (for word suggestions and the inline suggestion model).
+	static QList<CodeEditor *> openEditors();
+
+	// Utilities (CodeEditorTools.cpp).
+	void applyTextTool(const TextTools::Tool &tool, TextTools::Context &ctx);
+	void toggleBookmark();
+	void goToBookmark(int direction);
+	void clearBookmarks();
+	QList<int> bookmarkLines() const;
+	void incrementNumber(double delta);
+	void addCursorsToLineEnds();
+	void removeLastCursor();
+	void selectWord();
+	void selectParagraph();
+	void deleteAllLeft();
+	void deleteAllRight();
+	void transposeCharacters();
+	void goToLastEdit();
+	void findSelection(int direction);
+	QString pathOrUrlAtCursor(int *line = nullptr) const;
+	void insertDocComment();
+	bool emmetWrap(const QString &abbreviation);
+	void htmlRemoveTag();
+	void htmlGoToMatchingTag();
+	bool htmlRenameTag(const QString &name);
+	void pickColorAtCursor();
+	// CodeEditorPeek.cpp
+	void peekDefinition(); // Alt+F12
+	void closePeek();
+	void formatSelection();
+	void organizeImports();
 	void formatDocument();
 	void formatDocument(std::function<void()> done);
 	const EditorOptions &options() const { return m_opt; }
@@ -200,6 +251,7 @@ signals:
 	void cursorInfoChanged(int line, int column, int selected, int cursors);
 	void statusMessage(const QString &message);
 	void breakpointsEdited(const QList<int> &lines);
+	void bookmarksChanged();
 
 protected:
 	void resizeEvent(QResizeEvent *event) override;
@@ -219,9 +271,131 @@ private:
 	void updateGutter(const QRect &rect, int dy);
 	void updateExtraSelections();
 	void onCursorMoved();
-	void insertCompletion(const QModelIndex &index);
 	void showCompletions(const QList<LspCompletionItem> &items, const QString &prefix, bool explicitRequest);
+	// Suggest widget and ghost text (CodeEditorSuggest.cpp).
+	void setupSuggest();
+	void registerEditor(bool add);
+	QList<SuggestWidget::Entry> snippetEntries() const;
+	QList<SuggestWidget::Entry> wordEntries(const QString &prefix) const;
+	void openSuggest(const QList<SuggestWidget::Entry> &entries, bool explicitRequest, bool serverItems);
+	void positionSuggest();
+	void refilterSuggest();
+	bool handleSuggestKey(QKeyEvent *event);
+	void acceptSuggestion();
+	void updateSuggestPreview();
+	void suggestAfterTyping(const QString &typed);
+	QString ghostText() const;
+	void setGhost(int position, const QStringList &texts, bool preview);
+	void scheduleInlineSuggest();
+	InlineCompletion::Context inlineContext() const;
+	void requestInlineSuggest(bool explicitRequest);
+	void requestAiSuggest();
+	bool handleGhostKey(QKeyEvent *event);
+	void ghostAfterTyping(const QString &typed);
+	void paintGhost(QPainter &p);
+	SuggestWidget *m_suggest = nullptr;
+	void showPeek(const QString &path, int line, int column);
+	QPointer<QWidget> m_peek;
+	// Path completion inside strings.
+	bool m_pathMode = false;
+	QList<SuggestWidget::Entry> pathEntries();
+	QString suggestPrefix() const; // text from where the suggestion starts to the caret
+	// Utilities (CodeEditorTools.cpp).
+	struct TagPair
+	{
+		int openStart = -1;
+		int openEnd = -1;
+		int closeStart = -1; // -1: self-closing / void element
+		int closeEnd = -1;
+		QString name;
+	};
+	bool findTagPair(int position, TagPair *pair) const;
+	struct LinkedTag
+	{
+		bool active = false;
+		QTextCursor open;  // at '<'
+		QTextCursor close; // at the closing tag's name
+		QString oldName;
+	};
+	LinkedTag m_linkedTag;
+	void htmlBeforeKey(QKeyEvent *event);
+	void htmlAfterKey(const QString &typed);
+	void paintTextDecorations(QPainter &p, const QRect &area, bool under);
+	QColor guideColor(int level, const QColor &base) const;
+	QSet<int> bookmarkLineSet() const;
+	QList<QTextCursor> m_bookmarks;
+	QTextCursor m_lastEdit;
+	int m_suggestStart = -1;
+	bool m_suggestIncomplete = false;
+	bool m_suggestExplicit = false;
+	QTimer m_resolveTimer;
+	QTimer m_requeryTimer;
+	struct Ghost
+	{
+		int position = -1;
+		QStringList alternatives;
+		int index = 0;
+		bool preview = false; // the selected suggestion, shown in place
+	};
+	Ghost m_ghost;
+	QTimer m_inlineTimer;
+	QTimer m_aiTimer;
+	int m_inlineSerial = 0;
+	bool m_ghostAccepting = false;
+	bool m_inKeyPress = false;
 	void insertSnippet(const QString &body, int prefixLength);
+	// Snippet sessions and Tab completion (CodeEditorSnippets.cpp).
+	QString snippetVariable(const QString &name) const;
+	void selectSnippetStop();
+	bool snippetJump(int direction);
+	void endSnippet();
+	bool inSnippet() const;
+	void snippetContentsChanged(int from, int removed, int added);
+	void appendSnippetSelections(QList<QTextEdit::ExtraSelection> &selections) const;
+	bool tabComplete();
+	// Language server decorations (CodeEditorLsp.cpp).
+	void scheduleLspDecorations();
+	void refreshLspDecorations();
+	void clearLspDecorations();
+	void requestSemanticTokens();
+	void requestInlayHints();
+	void requestCodeLenses();
+	void paintLspDecorations(QPainter &p);
+	bool lspDecorationClicked(const QPoint &pos);
+	bool lspDecorationHovered(const QPoint &pos);
+	void documentEdited(int position);
+	QTimer m_decorationTimer;
+	QList<LspInlayHint> m_inlayHints;
+	QList<LspCodeLens> m_codeLenses;
+	struct LensRect
+	{
+		QRect rect;
+		int index;
+	};
+	QList<LensRect> m_lensRects;
+	int m_lastBlockCount = 1;
+	int m_syncedRevision = -1;
+	int m_editSerial = 0; // real edits; answers for an older serial are out of date
+	QMetaObject::Connection m_refreshConnection;
+	QMetaObject::Connection m_readyConnection;
+	struct SnippetRange
+	{
+		int start;
+		int end;
+	};
+	struct SnippetStop
+	{
+		int index = 0;
+		QList<SnippetRange> ranges;
+		QStringList choices;
+	};
+	QList<SnippetStop> m_snippetStops; // 1, 2, ... then 0
+	int m_snippetActive = -1;
+	int m_snippetStart = 0;
+	int m_snippetEnd = 0;
+	bool m_snippetChoice = false;
+	QString m_snippetSelection; // $TM_SELECTED_TEXT while expanding
+	QStringList m_lastCompletionLabels;
 	void requestSignatureHelp();
 	QString wordPrefix() const;
 	QString wordUnderCursor(QTextCursor *range = nullptr) const;
@@ -294,8 +468,6 @@ private:
 	QHash<int, QChar> m_lineChanges;
 	QList<QTextCursor> m_extraCursors;
 
-	QCompleter *m_completer = nullptr;
-	QStandardItemModel *m_completionModel = nullptr;
 	int m_completionRequest = 0;
 	int m_signatureDepth = 0;
 

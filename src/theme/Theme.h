@@ -45,9 +45,9 @@ struct Theme {
 
 	// Fonts
 	QString uiFontFamily;
-	int uiFontSize = 10;
+	int uiFontSize = 12;
 	QString editorFontFamily;
-	int editorFontSize = 14;
+	int editorFontSize = 12;
 
 	// Motion
 	bool animations = true;

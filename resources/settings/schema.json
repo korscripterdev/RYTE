@@ -159,6 +159,51 @@
 					"perLanguage": true
 				},
 				{
+					"key": "editor.guides.rainbow",
+					"type": "bool",
+					"default": false,
+					"title": "Rainbow Indent Guides",
+					"description": "Give each indentation level's guide its own color."
+				},
+				{
+					"key": "editor.colorDecorators",
+					"type": "bool",
+					"default": true,
+					"title": "Color Decorators",
+					"description": "Underline #hex and rgb() colors in their own color; Tools › Editing › Pick Color changes them.",
+					"perLanguage": true
+				},
+				{
+					"key": "editor.renderTrailingWhitespace",
+					"type": "bool",
+					"default": false,
+					"title": "Highlight Trailing Whitespace",
+					"description": "Shade spaces and tabs at the end of lines (not on the line being edited).",
+					"perLanguage": true
+				},
+				{
+					"key": "editor.trailingWhitespace.ignoreBlankLines",
+					"type": "bool",
+					"default": true,
+					"title": "Ignore Blank Lines",
+					"description": "Lines with only whitespace are not shaded as trailing whitespace."
+				},
+				{
+					"key": "editor.highlightTodo",
+					"type": "bool",
+					"default": true,
+					"title": "Highlight TODO Comments",
+					"description": "Highlight TODO, FIXME, HACK, XXX, BUG and NOTE in comments.",
+					"perLanguage": true
+				},
+				{
+					"key": "editor.typewriterScrolling",
+					"type": "bool",
+					"default": false,
+					"title": "Typewriter Scrolling",
+					"description": "Keep the line with the cursor in the middle of the editor."
+				},
+				{
 					"key": "editor.guides.highlightActiveIndentation",
 					"type": "bool",
 					"default": true,
@@ -336,6 +381,58 @@
 					"default": true,
 					"title": "Git Change Bars",
 					"description": "Show added, modified and deleted lines in the gutter."
+				},
+				{
+					"key": "editor.semanticHighlighting.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Semantic Highlighting",
+					"description": "Color code with the language server's knowledge of each name (types, functions, parameters, macros, deprecated symbols)."
+				},
+				{
+					"key": "editor.semanticHighlighting.italicParameters",
+					"type": "bool",
+					"default": false,
+					"title": "Italic Parameters",
+					"description": "Show function parameters in italics (semantic highlighting)."
+				},
+				{
+					"key": "editor.inlayHints.enabled",
+					"type": "enum",
+					"default": "on",
+					"title": "Inlay Hints",
+					"description": "Show parameter names and inferred types from the language server inside the code.",
+					"options": [
+						{
+							"value": "on",
+							"label": "On"
+						},
+						{
+							"value": "off",
+							"label": "Off"
+						}
+					]
+				},
+				{
+					"key": "editor.inlayHints.parameterNames",
+					"type": "bool",
+					"default": true,
+					"title": "Inlay Hints: Parameter Names",
+					"description": "Show parameter names before call arguments."
+				},
+				{
+					"key": "editor.inlayHints.types",
+					"type": "bool",
+					"default": true,
+					"title": "Inlay Hints: Types",
+					"description": "Show inferred types of variables and return values."
+				},
+				{
+					"key": "editor.codeLens",
+					"type": "bool",
+					"default": true,
+					"title": "Code Lens",
+					"description": "Show actionable information from the language server (references, implementations, run / debug) at the end of declarations."
 				}
 			]
 		},
@@ -640,6 +737,34 @@
 					"perLanguage": true
 				},
 				{
+					"key": "editor.tabCompletion",
+					"type": "enum",
+					"default": "on",
+					"title": "Tab Completion",
+					"description": "What Tab does after a word when no suggestion list is open.",
+					"options": [
+						{
+							"value": "on",
+							"label": "Insert the best matching suggestion"
+						},
+						{
+							"value": "onlySnippets",
+							"label": "Expand snippet prefixes only"
+						},
+						{
+							"value": "off",
+							"label": "Insert a tab"
+						}
+					]
+				},
+				{
+					"key": "editor.snippets.highlightPlaceholders",
+					"type": "bool",
+					"default": true,
+					"title": "Highlight Snippet Placeholders",
+					"description": "Shade the placeholders of an inserted snippet; Tab and Shift+Tab move between them, Escape leaves the snippet."
+				},
+				{
 					"key": "editor.commentAddSpace",
 					"type": "bool",
 					"default": true,
@@ -788,6 +913,139 @@
 					"description": "Suggest words from the document when no language server is running."
 				},
 				{
+					"key": "editor.wordBasedSuggestionsMode",
+					"type": "enum",
+					"default": "matchingDocuments",
+					"title": "Word Suggestions From",
+					"description": "Which open documents word-based suggestions come from.",
+					"options": [
+						{
+							"value": "currentDocument",
+							"label": "The current document"
+						},
+						{
+							"value": "matchingDocuments",
+							"label": "Open documents of the same language"
+						},
+						{
+							"value": "allDocuments",
+							"label": "All open documents"
+						}
+					]
+				},
+				{
+					"key": "editor.suggestSelection",
+					"type": "enum",
+					"default": "first",
+					"title": "Suggestion Selection",
+					"description": "Which suggestion is selected when the list opens.",
+					"options": [
+						{
+							"value": "first",
+							"label": "The best match"
+						},
+						{
+							"value": "recentlyUsed",
+							"label": "The most recently used"
+						},
+						{
+							"value": "recentlyUsedByPrefix",
+							"label": "The one last used for the same typed text"
+						}
+					]
+				},
+				{
+					"key": "editor.suggest.preview",
+					"type": "bool",
+					"default": true,
+					"title": "Preview Suggestion",
+					"description": "Show the rest of the selected suggestion as ghost text in the editor."
+				},
+				{
+					"key": "editor.suggest.showInlineDetails",
+					"type": "bool",
+					"default": false,
+					"title": "Details on Every Row",
+					"description": "Show the type or signature on every suggestion row, not only the selected one."
+				},
+				{
+					"key": "editor.suggest.insertMode",
+					"type": "enum",
+					"default": "insert",
+					"title": "Suggestion Insert Mode",
+					"description": "What accepting a suggestion in the middle of a word does.",
+					"options": [
+						{
+							"value": "insert",
+							"label": "Insert, keeping the text after the caret"
+						},
+						{
+							"value": "replace",
+							"label": "Replace the rest of the word"
+						}
+					]
+				},
+				{
+					"key": "editor.acceptSuggestionOnCommitCharacter",
+					"type": "bool",
+					"default": true,
+					"title": "Accept on Commit Characters",
+					"description": "Characters the language server names (such as '.' or '(') accept the selected suggestion and are typed after it."
+				},
+				{
+					"key": "editor.suggest.paths",
+					"type": "bool",
+					"default": true,
+					"title": "Path Suggestions",
+					"description": "Inside a string that looks like a path (./, ../, folder/), suggest the files and folders there."
+				},
+				{
+					"key": "editor.suggest.localityBonus",
+					"type": "bool",
+					"default": true,
+					"title": "Nearby Words First",
+					"description": "Rank words that appear close to the caret higher."
+				},
+				{
+					"key": "editor.inlineSuggest.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Inline Suggestions",
+					"description": "Show what probably comes next as grey ghost text; Tab accepts, Ctrl+Right accepts one word, Escape hides it, Alt+] and Alt+[ show other suggestions, Alt+\\ asks for one."
+				},
+				{
+					"key": "editor.inlineSuggest.delay",
+					"type": "int",
+					"default": 250,
+					"title": "Inline Suggestion Delay",
+					"description": "Milliseconds after typing before an inline suggestion appears.",
+					"min": 0,
+					"max": 3000
+				},
+				{
+					"key": "editor.inlineSuggest.local",
+					"type": "bool",
+					"default": true,
+					"title": "Local Inline Suggestions",
+					"description": "Suggest from patterns in the open files (repeated lines with the names changed, and a model of the code you write). Works offline."
+				},
+				{
+					"key": "editor.inlineSuggest.languageServer",
+					"type": "bool",
+					"default": true,
+					"title": "Language Server Inline Suggestions",
+					"description": "Ask the language server for inline completions when it offers them."
+				},
+				{
+					"key": "editor.inlineSuggest.maxLines",
+					"type": "int",
+					"default": 8,
+					"title": "Inline Suggestion Lines",
+					"description": "The most lines an inline suggestion shows.",
+					"min": 1,
+					"max": 40
+				},
+				{
 					"key": "editor.parameterHints.enabled",
 					"type": "bool",
 					"default": true,
@@ -820,6 +1078,156 @@
 			]
 		},
 		{
+			"name": "AI",
+			"settings": [
+				{
+					"key": "ai.inlineSuggest.provider",
+					"type": "enum",
+					"default": "off",
+					"title": "AI Inline Suggestions",
+					"description": "Ask an AI model for inline suggestions as well. Claude sends the code around the caret to Anthropic; Ollama runs a model on this computer.",
+					"options": [
+						{
+							"value": "off",
+							"label": "Off"
+						},
+						{
+							"value": "anthropic",
+							"label": "Claude (Anthropic API)"
+						},
+						{
+							"value": "ollama",
+							"label": "Ollama (local model)"
+						}
+					]
+				},
+				{
+					"key": "ai.anthropic.apiKey",
+					"type": "string",
+					"default": "",
+					"title": "Anthropic API Key",
+					"description": "Key for the Claude API (console.anthropic.com). When empty, the ANTHROPIC_API_KEY environment variable is used.",
+					"secret": true
+				},
+				{
+					"key": "ai.anthropic.model",
+					"type": "enum",
+					"default": "claude-opus-5-5",
+					"title": "Claude Model",
+					"description": "Model used for Claude inline suggestions. Haiku answers fastest; Opus writes the best code.",
+					"options": [
+						{
+							"value": "claude-opus-5-5",
+							"label": "Claude Opus 5.5"
+						},
+						{
+							"value": "claude-sonnet-5-5",
+							"label": "Claude Sonnet 5.5"
+						},
+						{
+							"value": "claude-haiku-4-5",
+							"label": "Claude Haiku 4.5"
+						}
+					]
+				},
+				{
+					"key": "ai.ollama.url",
+					"type": "string",
+					"default": "http://localhost:11434",
+					"title": "Ollama Address",
+					"description": "Where the Ollama server runs."
+				},
+				{
+					"key": "ai.ollama.model",
+					"type": "string",
+					"default": "qwen2.5-coder:1.5b",
+					"title": "Ollama Model",
+					"description": "A code model that supports fill-in-the-middle, installed with 'ollama pull'."
+				},
+				{
+					"key": "ai.inlineSuggest.delay",
+					"type": "int",
+					"default": 700,
+					"title": "AI Suggestion Delay",
+					"description": "Milliseconds after typing before the AI model is asked.",
+					"min": 100,
+					"max": 5000
+				},
+				{
+					"key": "ai.inlineSuggest.contextLines",
+					"type": "int",
+					"default": 150,
+					"title": "AI Context Lines",
+					"description": "Lines before the caret sent to the model (40 lines after it are sent too).",
+					"min": 10,
+					"max": 2000
+				}
+			]
+		},
+		{
+			"name": "Text Tools",
+			"settings": [
+				{
+					"key": "textTools.dateFormat",
+					"type": "string",
+					"default": "yyyy-MM-dd",
+					"title": "Date Format",
+					"description": "Format of Insert Date (yyyy year, MM month, dd day, ddd weekday)."
+				},
+				{
+					"key": "textTools.timeFormat",
+					"type": "string",
+					"default": "HH:mm:ss",
+					"title": "Time Format",
+					"description": "Format of Insert Time (HH hours, mm minutes, ss seconds, AP am/pm)."
+				},
+				{
+					"key": "textTools.uuidUppercase",
+					"type": "bool",
+					"default": false,
+					"title": "Uppercase UUIDs",
+					"description": "Insert UUID writes uppercase letters."
+				},
+				{
+					"key": "textTools.randomMin",
+					"type": "int",
+					"default": 1,
+					"title": "Random Number From",
+					"description": "Smallest number Insert Random Number writes.",
+					"min": -1000000000,
+					"max": 1000000000
+				},
+				{
+					"key": "textTools.randomMax",
+					"type": "int",
+					"default": 100,
+					"title": "Random Number To",
+					"description": "Largest number Insert Random Number writes.",
+					"min": -1000000000,
+					"max": 1000000000
+				},
+				{
+					"key": "textTools.randomLength",
+					"type": "int",
+					"default": 16,
+					"title": "Random String Length",
+					"description": "Length of Insert Random String and Insert Strong Password.",
+					"min": 1,
+					"max": 512
+				},
+				{
+					"key": "textTools.remBase",
+					"type": "double",
+					"default": 16.0,
+					"title": "rem Size in Pixels",
+					"description": "Root font size used by Pixels to rem and rem to Pixels.",
+					"min": 1,
+					"max": 100,
+					"step": 1
+				}
+			]
+		},
+		{
 			"name": "Editor: Minimap & Scrolling",
 			"settings": [
 				{
@@ -846,6 +1254,31 @@
 					"title": "Bracket Pair Colorization",
 					"description": "Color (), [] and {} by how deeply they are nested; unmatched closing brackets are shown as errors.",
 					"perLanguage": true
+				},
+				{
+					"key": "html.autoClosingTags",
+					"type": "bool",
+					"default": true,
+					"title": "Auto Closing Tags",
+					"description": "Typing '>' after an opening tag adds its closing tag, and '</' finishes the closing tag (HTML, XML, JSX, Vue, PHP).",
+					"perLanguage": true
+				},
+				{
+					"key": "editor.linkedEditing",
+					"type": "bool",
+					"default": true,
+					"title": "Linked Tag Editing",
+					"description": "Renaming an opening HTML/XML tag renames its closing tag as you type.",
+					"perLanguage": true
+				},
+				{
+					"key": "editor.clipboardHistorySize",
+					"type": "int",
+					"default": 30,
+					"title": "Clipboard History Size",
+					"description": "How many copied texts Paste from Clipboard History (Ctrl+Alt+V) remembers.",
+					"min": 1,
+					"max": 200
 				},
 				{
 					"key": "editor.minimap.enabled",
@@ -1332,6 +1765,13 @@
 					"description": "Color file names by their git status."
 				},
 				{
+					"key": "explorer.decorations.badges",
+					"type": "bool",
+					"default": true,
+					"title": "Decoration Badges",
+					"description": "Show a letter after changed file names (M modified, U untracked, A added, D deleted, ! conflict) and the number of problems."
+				},
+				{
 					"key": "explorer.fileIcons",
 					"type": "bool",
 					"default": true,
@@ -1433,6 +1873,15 @@
 					"default": false,
 					"title": "Regex by Default",
 					"description": "Start search with regular expressions enabled."
+				},
+				{
+					"key": "search.searchEditor.defaultContextLines",
+					"type": "int",
+					"default": 1,
+					"title": "Search Editor Context Lines",
+					"description": "Lines of context shown around each result in a new search editor.",
+					"min": 0,
+					"max": 20
 				},
 				{
 					"key": "search.smartCase",
@@ -1582,6 +2031,20 @@
 					"description": "Activate the most recently used tab after closing one."
 				},
 				{
+					"key": "workbench.editor.decorations.colors",
+					"type": "bool",
+					"default": true,
+					"title": "Tab Decoration Colors",
+					"description": "Color editor tab titles by problems and git status, like the explorer."
+				},
+				{
+					"key": "workbench.editor.decorations.badges",
+					"type": "bool",
+					"default": false,
+					"title": "Tab Decoration Badges",
+					"description": "Show the M / U letter and problem count on editor tabs."
+				},
+				{
 					"key": "workbench.statusBar.visible",
 					"type": "bool",
 					"default": true,
@@ -1688,6 +2151,20 @@
 					"default": true,
 					"title": "Cursor Position in Status Bar",
 					"description": "Show line and column in the status bar."
+				},
+				{
+					"key": "workbench.statusBar.showWordCount",
+					"type": "bool",
+					"default": true,
+					"title": "Word Count in Status Bar",
+					"description": "Show the number of words for Markdown and plain text files."
+				},
+				{
+					"key": "workbench.commandPalette.recentFirst",
+					"type": "bool",
+					"default": true,
+					"title": "Recent Commands First",
+					"description": "List the commands you ran recently at the top of the command palette."
 				},
 				{
 					"key": "workbench.welcome.showRecent",
@@ -1808,6 +2285,20 @@
 					"default": false,
 					"title": "Reveal Problems Panel",
 					"description": "Open the Problems panel when errors appear."
+				},
+				{
+					"key": "problems.detectInOutput",
+					"type": "bool",
+					"default": true,
+					"title": "Problems from Output",
+					"description": "Read errors and warnings from the output of Run, build and tasks without a problemMatcher (gcc, clang, MSVC, tsc, rustc, Python, javac, kotlinc, go, CMake)."
+				},
+				{
+					"key": "problems.decorations.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Problems on File Names",
+					"description": "Color files with errors red and files with warnings yellow in the explorer, open editors and tabs. Folders take the color of what they contain."
 				}
 			]
 		},
@@ -2108,11 +2599,29 @@
 			"name": "Terminal",
 			"settings": [
 				{
+					"key": "terminal.integrated.mode",
+					"type": "enum",
+					"default": "pty",
+					"title": "Terminal Type",
+					"description": "How the terminal runs programs.",
+					"options": [
+						{
+							"value": "pty",
+							"label": "Real terminal (pseudo console)"
+						},
+						{
+							"value": "simple",
+							"label": "Simple command runner"
+						}
+					],
+					"restart": true
+				},
+				{
 					"key": "terminal.integrated.shell",
 					"type": "string",
 					"default": "",
 					"title": "Shell",
-					"description": "Program used to run terminal commands. Empty uses cmd.exe (Windows) or your login shell."
+					"description": "Shell program. Empty uses PowerShell for new terminals and cmd.exe for commands on Windows, and your login shell on macOS."
 				},
 				{
 					"key": "terminal.integrated.shellArgs",
@@ -2210,6 +2719,120 @@
 					"default": true,
 					"title": "ANSI Colors",
 					"description": "Show colors and bold text from program output."
+				},
+				{
+					"key": "terminal.integrated.shellIntegration.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Shell Integration",
+					"description": "Let zsh, bash and PowerShell tell RYTE the current folder, when commands start and finish, and their exit codes."
+				},
+				{
+					"key": "terminal.integrated.loginShell",
+					"type": "bool",
+					"default": false,
+					"title": "Login Shell",
+					"description": "Start new terminals as login shells on Linux (always on macOS)."
+				},
+				{
+					"key": "terminal.integrated.cursorStyle",
+					"type": "enum",
+					"default": "block",
+					"title": "Cursor Style",
+					"description": "Shape of the terminal cursor (programs can change it).",
+					"options": [
+						{
+							"value": "block",
+							"label": "Block"
+						},
+						{
+							"value": "line",
+							"label": "Line"
+						},
+						{
+							"value": "underline",
+							"label": "Underline"
+						}
+					]
+				},
+				{
+					"key": "terminal.integrated.lineHeight",
+					"type": "double",
+					"default": 1.0,
+					"title": "Line Height",
+					"description": "Height of terminal lines relative to the font.",
+					"min": 0.8,
+					"max": 3.0,
+					"step": 0.05
+				},
+				{
+					"key": "terminal.integrated.drawBoldTextInBrightColors",
+					"type": "bool",
+					"default": true,
+					"title": "Bold in Bright Colors",
+					"description": "Show bold text in the bright variant of its color."
+				},
+				{
+					"key": "terminal.integrated.macOptionIsMeta",
+					"type": "bool",
+					"default": false,
+					"title": "Option Key as Meta",
+					"description": "On macOS, send Option+key as Esc+key (Meta) instead of typing special characters."
+				},
+				{
+					"key": "terminal.integrated.sendKeybindingsToShell",
+					"type": "bool",
+					"default": false,
+					"title": "Send Shortcuts to Shell",
+					"description": "Give every key to the terminal, including RYTE's shortcuts such as Ctrl+P."
+				},
+				{
+					"key": "terminal.integrated.rightClickBehavior",
+					"type": "enum",
+					"default": "menu",
+					"title": "Right Click",
+					"description": "What right-clicking the terminal does.",
+					"options": [
+						{
+							"value": "menu",
+							"label": "Show a menu"
+						},
+						{
+							"value": "copyPaste",
+							"label": "Copy the selection, or paste"
+						}
+					]
+				},
+				{
+					"key": "terminal.integrated.openLinksWithoutModifier",
+					"type": "bool",
+					"default": false,
+					"title": "Open Links Without Modifier",
+					"description": "Open file paths and web addresses with a plain click instead of Ctrl/Cmd+click."
+				},
+				{
+					"key": "terminal.integrated.mouseWheelScrollSensitivity",
+					"type": "double",
+					"default": 1.0,
+					"title": "Wheel Sensitivity",
+					"description": "Multiplier for scrolling the terminal with the mouse wheel.",
+					"min": 0.1,
+					"max": 10,
+					"step": 0.1
+				},
+				{
+					"key": "terminal.integrated.scrollOnInput",
+					"type": "bool",
+					"default": true,
+					"title": "Scroll on Input",
+					"description": "Jump to the bottom when typing."
+				},
+				{
+					"key": "terminal.integrated.enableBell",
+					"type": "bool",
+					"default": false,
+					"title": "Bell",
+					"description": "Play the system sound when a program rings the bell."
 				}
 			]
 		},
@@ -2465,6 +3088,300 @@
 					"default": [],
 					"title": "Kotlin LS: Extra Arguments",
 					"description": "Additional command-line arguments for Kotlin LS."
+				},
+				{
+					"key": "languageServers.typescript.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "TypeScript LS (JS/TS): Enabled",
+					"description": "Start TypeScript LS (JS/TS) for matching files."
+				},
+				{
+					"key": "languageServers.typescript.path",
+					"type": "string",
+					"default": "",
+					"title": "TypeScript LS (JS/TS): Executable",
+					"description": "Path to TypeScript LS (JS/TS). Empty finds or downloads it."
+				},
+				{
+					"key": "languageServers.typescript.args",
+					"type": "list",
+					"default": [],
+					"title": "TypeScript LS (JS/TS): Extra Arguments",
+					"description": "Additional command-line arguments for TypeScript LS (JS/TS)."
+				},
+				{
+					"key": "languageServers.html.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "HTML LS: Enabled",
+					"description": "Start HTML LS for matching files."
+				},
+				{
+					"key": "languageServers.html.path",
+					"type": "string",
+					"default": "",
+					"title": "HTML LS: Executable",
+					"description": "Path to HTML LS. Empty finds or downloads it."
+				},
+				{
+					"key": "languageServers.html.args",
+					"type": "list",
+					"default": [],
+					"title": "HTML LS: Extra Arguments",
+					"description": "Additional command-line arguments for HTML LS."
+				},
+				{
+					"key": "languageServers.css.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "CSS LS: Enabled",
+					"description": "Start CSS LS for matching files."
+				},
+				{
+					"key": "languageServers.css.path",
+					"type": "string",
+					"default": "",
+					"title": "CSS LS: Executable",
+					"description": "Path to CSS LS. Empty finds or downloads it."
+				},
+				{
+					"key": "languageServers.css.args",
+					"type": "list",
+					"default": [],
+					"title": "CSS LS: Extra Arguments",
+					"description": "Additional command-line arguments for CSS LS."
+				},
+				{
+					"key": "languageServers.json.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "JSON LS: Enabled",
+					"description": "Start JSON LS for matching files."
+				},
+				{
+					"key": "languageServers.json.path",
+					"type": "string",
+					"default": "",
+					"title": "JSON LS: Executable",
+					"description": "Path to JSON LS. Empty finds or downloads it."
+				},
+				{
+					"key": "languageServers.json.args",
+					"type": "list",
+					"default": [],
+					"title": "JSON LS: Extra Arguments",
+					"description": "Additional command-line arguments for JSON LS."
+				},
+				{
+					"key": "languageServers.bash.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Bash LS: Enabled",
+					"description": "Start Bash LS for matching files."
+				},
+				{
+					"key": "languageServers.bash.path",
+					"type": "string",
+					"default": "",
+					"title": "Bash LS: Executable",
+					"description": "Path to Bash LS. Empty finds or downloads it."
+				},
+				{
+					"key": "languageServers.bash.args",
+					"type": "list",
+					"default": [],
+					"title": "Bash LS: Extra Arguments",
+					"description": "Additional command-line arguments for Bash LS."
+				},
+				{
+					"key": "languageServers.yaml.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "YAML LS: Enabled",
+					"description": "Start YAML LS for matching files."
+				},
+				{
+					"key": "languageServers.yaml.path",
+					"type": "string",
+					"default": "",
+					"title": "YAML LS: Executable",
+					"description": "Path to YAML LS. Empty finds or downloads it."
+				},
+				{
+					"key": "languageServers.yaml.args",
+					"type": "list",
+					"default": [],
+					"title": "YAML LS: Extra Arguments",
+					"description": "Additional command-line arguments for YAML LS."
+				},
+				{
+					"key": "languageServers.php.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Intelephense (PHP): Enabled",
+					"description": "Start Intelephense (PHP) for matching files."
+				},
+				{
+					"key": "languageServers.php.path",
+					"type": "string",
+					"default": "",
+					"title": "Intelephense (PHP): Executable",
+					"description": "Path to Intelephense (PHP). Empty finds or downloads it."
+				},
+				{
+					"key": "languageServers.php.args",
+					"type": "list",
+					"default": [],
+					"title": "Intelephense (PHP): Extra Arguments",
+					"description": "Additional command-line arguments for Intelephense (PHP)."
+				},
+				{
+					"key": "languageServers.dockerfile.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Dockerfile LS: Enabled",
+					"description": "Start Dockerfile LS for matching files."
+				},
+				{
+					"key": "languageServers.dockerfile.path",
+					"type": "string",
+					"default": "",
+					"title": "Dockerfile LS: Executable",
+					"description": "Path to Dockerfile LS. Empty finds or downloads it."
+				},
+				{
+					"key": "languageServers.dockerfile.args",
+					"type": "list",
+					"default": [],
+					"title": "Dockerfile LS: Extra Arguments",
+					"description": "Additional command-line arguments for Dockerfile LS."
+				},
+				{
+					"key": "languageServers.go.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "gopls (Go): Enabled",
+					"description": "Start gopls (Go) for matching files."
+				},
+				{
+					"key": "languageServers.go.path",
+					"type": "string",
+					"default": "",
+					"title": "gopls (Go): Executable",
+					"description": "Path to gopls (Go). Empty finds or downloads it."
+				},
+				{
+					"key": "languageServers.go.args",
+					"type": "list",
+					"default": [],
+					"title": "gopls (Go): Extra Arguments",
+					"description": "Additional command-line arguments for gopls (Go)."
+				},
+				{
+					"key": "languageServers.rust.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "rust-analyzer (Rust): Enabled",
+					"description": "Start rust-analyzer (Rust) for matching files."
+				},
+				{
+					"key": "languageServers.rust.path",
+					"type": "string",
+					"default": "",
+					"title": "rust-analyzer (Rust): Executable",
+					"description": "Path to rust-analyzer (Rust). Empty finds or downloads it."
+				},
+				{
+					"key": "languageServers.rust.args",
+					"type": "list",
+					"default": [],
+					"title": "rust-analyzer (Rust): Extra Arguments",
+					"description": "Additional command-line arguments for rust-analyzer (Rust)."
+				},
+				{
+					"key": "languageServers.lua.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Lua LS: Enabled",
+					"description": "Start Lua LS for matching files."
+				},
+				{
+					"key": "languageServers.lua.path",
+					"type": "string",
+					"default": "",
+					"title": "Lua LS: Executable",
+					"description": "Path to Lua LS. Empty finds or downloads it."
+				},
+				{
+					"key": "languageServers.lua.args",
+					"type": "list",
+					"default": [],
+					"title": "Lua LS: Extra Arguments",
+					"description": "Additional command-line arguments for Lua LS."
+				},
+				{
+					"key": "languageServers.swift.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "SourceKit-LSP (Swift): Enabled",
+					"description": "Start SourceKit-LSP (Swift) for matching files."
+				},
+				{
+					"key": "languageServers.swift.path",
+					"type": "string",
+					"default": "",
+					"title": "SourceKit-LSP (Swift): Executable",
+					"description": "Path to SourceKit-LSP (Swift). Empty finds or downloads it."
+				},
+				{
+					"key": "languageServers.swift.args",
+					"type": "list",
+					"default": [],
+					"title": "SourceKit-LSP (Swift): Extra Arguments",
+					"description": "Additional command-line arguments for SourceKit-LSP (Swift)."
+				},
+				{
+					"key": "languageServers.dart.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Dart LS: Enabled",
+					"description": "Start Dart LS for matching files."
+				},
+				{
+					"key": "languageServers.dart.path",
+					"type": "string",
+					"default": "",
+					"title": "Dart LS: Executable",
+					"description": "Path to Dart LS. Empty finds or downloads it."
+				},
+				{
+					"key": "languageServers.dart.args",
+					"type": "list",
+					"default": [],
+					"title": "Dart LS: Extra Arguments",
+					"description": "Additional command-line arguments for Dart LS."
+				},
+				{
+					"key": "languageServers.zig.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "ZLS (Zig): Enabled",
+					"description": "Start ZLS (Zig) for matching files."
+				},
+				{
+					"key": "languageServers.zig.path",
+					"type": "string",
+					"default": "",
+					"title": "ZLS (Zig): Executable",
+					"description": "Path to ZLS (Zig). Empty finds or downloads it."
+				},
+				{
+					"key": "languageServers.zig.args",
+					"type": "list",
+					"default": [],
+					"title": "ZLS (Zig): Extra Arguments",
+					"description": "Additional command-line arguments for ZLS (Zig)."
 				},
 				{
 					"key": "clangd.backgroundIndex",

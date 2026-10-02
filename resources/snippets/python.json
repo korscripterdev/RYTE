@@ -57,5 +57,192 @@
 			"\t${0:pass}"
 		],
 		"description": "With"
+	},
+	"Async Function": {
+		"prefix": "adef",
+		"body": [
+			"async def ${1:name}(${2}):",
+			"\t${0:pass}"
+		],
+		"description": "Async Function"
+	},
+	"Typed Function": {
+		"prefix": "deft",
+		"body": [
+			"def ${1:name}(${2:arg}: ${3:str}) -> ${4:None}:",
+			"\t${0:pass}"
+		],
+		"description": "Typed Function"
+	},
+	"Data Class": {
+		"prefix": "dataclass",
+		"body": [
+			"@dataclass",
+			"class ${1:Name}:",
+			"\t${2:field}: ${3:int}$0"
+		],
+		"description": "Data Class"
+	},
+	"Method": {
+		"prefix": "method",
+		"body": [
+			"def ${1:name}(self${2}):",
+			"\t${0:pass}"
+		],
+		"description": "Method"
+	},
+	"For Range Loop": {
+		"prefix": "forr",
+		"body": [
+			"for ${1:i} in range(${2:10}):",
+			"\t${0:pass}"
+		],
+		"description": "For Range Loop"
+	},
+	"For Loop with Index": {
+		"prefix": "fore",
+		"body": [
+			"for ${1:i}, ${2:item} in enumerate(${3:items}):",
+			"\t${0:pass}"
+		],
+		"description": "For Loop with Index"
+	},
+	"While Loop": {
+		"prefix": "while",
+		"body": [
+			"while ${1:condition}:",
+			"\t${0:pass}"
+		],
+		"description": "While Loop"
+	},
+	"If-Else Statement": {
+		"prefix": "ifelse",
+		"body": [
+			"if ${1:condition}:",
+			"\t${2:pass}",
+			"else:",
+			"\t${0:pass}"
+		],
+		"description": "If-Else Statement"
+	},
+	"Else If": {
+		"prefix": "elif",
+		"body": [
+			"elif ${1:condition}:",
+			"\t${0:pass}"
+		],
+		"description": "Else If"
+	},
+	"Try-Except-Finally": {
+		"prefix": "tryf",
+		"body": [
+			"try:",
+			"\t${1:pass}",
+			"except ${2:Exception} as ${3:error}:",
+			"\t${4:raise}",
+			"finally:",
+			"\t${0:pass}"
+		],
+		"description": "Try-Except-Finally"
+	},
+	"Open File": {
+		"prefix": "withopen",
+		"body": [
+			"with open(${1:path}, '${2|r,w,a,rb,wb|}', encoding='utf-8') as ${3:f}:",
+			"\t${0:data = f.read()}"
+		],
+		"description": "Open File"
+	},
+	"Lambda": {
+		"prefix": "lambda",
+		"body": [
+			"lambda ${1:x}: ${0:x}"
+		],
+		"description": "Lambda"
+	},
+	"List Comprehension": {
+		"prefix": "lc",
+		"body": [
+			"[${1:x} for ${2:x} in ${3:items}${4: if ${5:condition}}]"
+		],
+		"description": "List Comprehension"
+	},
+	"Dictionary Comprehension": {
+		"prefix": "dc",
+		"body": [
+			"{${1:key}: ${2:value} for ${3:item} in ${4:items}}"
+		],
+		"description": "Dictionary Comprehension"
+	},
+	"Print to Console": {
+		"prefix": "print",
+		"body": [
+			"print($0)"
+		],
+		"description": "Print to Console"
+	},
+	"Print Formatted": {
+		"prefix": "pf",
+		"body": [
+			"print(f\"${1:{value}}\")"
+		],
+		"description": "Print Formatted"
+	},
+	"Import": {
+		"prefix": "import",
+		"body": [
+			"import ${0:module}"
+		],
+		"description": "Import"
+	},
+	"Import From": {
+		"prefix": "from",
+		"body": [
+			"from ${1:module} import ${0:name}"
+		],
+		"description": "Import From"
+	},
+	"Property": {
+		"prefix": "prop",
+		"body": [
+			"@property",
+			"def ${1:name}(self):",
+			"\treturn self._$1"
+		],
+		"description": "Property"
+	},
+	"Test Function": {
+		"prefix": "test",
+		"body": [
+			"def test_${1:name}():",
+			"\t${0:assert True}"
+		],
+		"description": "Test Function"
+	},
+	"Test Case": {
+		"prefix": "pytest",
+		"body": [
+			"def test_${1:name}(${2:fixture}):",
+			"\tassert ${0:result}"
+		],
+		"description": "Test Case"
+	},
+	"Command-Line Arguments": {
+		"prefix": "argparse",
+		"body": [
+			"import argparse",
+			"",
+			"parser = argparse.ArgumentParser(description='${1:description}')",
+			"parser.add_argument('${2:name}')",
+			"args = parser.parse_args()$0"
+		],
+		"description": "Command-Line Arguments"
+	},
+	"TODO Comment": {
+		"prefix": "todo",
+		"body": [
+			"# TODO: $0"
+		],
+		"description": "TODO Comment"
 	}
 }

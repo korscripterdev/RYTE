@@ -35,6 +35,20 @@ struct LspCompletionItem {
 	bool hasEdit = false;
 	LspTextEdit edit;
 	bool isSnippet = false;
+	QString sortText;
+	QString labelDetail;              // labelDetails.detail + description, shown after the label
+	QString documentation;            // plain text or markdown
+	QList<LspTextEdit> additionalEdits; // auto-imports and similar
+	QStringList commitCharacters;
+	bool preselect = false;
+	bool deprecated = false;
+	QJsonObject raw;                  // the server's item, for completionItem/resolve
+};
+
+struct LspInlineCompletion {
+	QString text;
+	bool hasRange = false;
+	LspTextEdit range; // text replaces this range (newText unused)
 };
 
 struct LspLocation {
@@ -63,6 +77,43 @@ struct LspSignature {
 };
 
 using LspWorkspaceEdit = QHash<QString, QList<LspTextEdit>>; // path -> edits
+
+struct LspSemanticToken {
+	int line = 0;
+	int start = 0;  // UTF-16 offset in the line
+	int length = 0;
+	QString type;   // "function", "variable", ... (from the server's legend)
+	QStringList modifiers;
+};
+
+struct LspInlayHint {
+	int line = 0;
+	int character = 0;
+	QString label;
+	int kind = 0; // 1 type, 2 parameter
+	bool paddingLeft = false;
+	bool paddingRight = false;
+	QString tooltip;
+};
+
+struct LspCodeLens {
+	int line = 0;
+	int character = 0;
+	QString title;
+	QJsonObject command; // { title, command, arguments }
+	QJsonObject raw;     // for codeLens/resolve
+};
+
+// An item of a call or type hierarchy; raw is sent back for incoming / outgoing calls etc.
+struct LspHierarchyItem {
+	QString name;
+	QString detail;
+	int kind = 0;
+	QString path;
+	int line = 0;
+	int character = 0;
+	QJsonObject raw;
+};
 
 struct LspCodeAction {
 	QString title;
@@ -96,11 +147,23 @@ public:
 	void closeDocument(const QString &path);
 
 	void requestCompletion(const QString &path, int line, int character, std::function<void(QList<LspCompletionItem>)> callback);
+	// triggerCharacter empty: invoked. incomplete: the list must be asked again as the word grows.
+	void requestCompletionList(const QString &path, int line, int character, const QString &triggerCharacter,
+		std::function<void(QList<LspCompletionItem>, bool incomplete)> callback);
+	// Fills documentation / detail / additional edits of an item (completionItem/resolve).
+	void resolveCompletion(const LspCompletionItem &item, std::function<void(LspCompletionItem)> callback);
+	QStringList completionTriggerCharacters() const;
+	// textDocument/inlineCompletion (LSP 3.18): ghost text proposals.
+	void requestInlineCompletion(const QString &path, int line, int character, bool explicitRequest,
+		std::function<void(QList<LspInlineCompletion>)> callback);
+	static LspCompletionItem parseCompletionItem(const QJsonObject &o);
 	void requestHover(const QString &path, int line, int character, std::function<void(QString)> callback);
 	// method: textDocument/definition, /declaration, /typeDefinition or /implementation.
 	void requestDefinition(const QString &path, int line, int character, std::function<void(QList<LspLocation>)> callback,
 		const QString &method = QStringLiteral("textDocument/definition"));
 	void requestFormatting(const QString &path, int tabSize, bool insertSpaces, std::function<void(QList<LspTextEdit>)> callback);
+	void requestRangeFormatting(const QString &path, int startLine, int startCharacter, int endLine, int endCharacter, int tabSize,
+		bool insertSpaces, std::function<void(QList<LspTextEdit>)> callback);
 
 	void requestSymbols(const QString &path, std::function<void(QList<LspSymbol>)> callback);
 	void requestSignatureHelp(const QString &path, int line, int character, std::function<void(QList<LspSignature>, int)> callback);
@@ -109,6 +172,18 @@ public:
 	void requestCodeActions(const QString &path, int line, int character, int endLine, int endCharacter,
 		const QList<LspDiagnostic> &diagnostics, std::function<void(QList<LspCodeAction>)> callback);
 	void executeCommand(const QJsonObject &command);
+	// What the server offers (from its initialize answer).
+	bool hasCapability(const QString &name) const { return m_serverCapabilities.contains(name) && !m_serverCapabilities.value(name).isNull()
+		&& m_serverCapabilities.value(name) != QJsonValue(false); }
+	void requestSemanticTokens(const QString &path, std::function<void(QList<LspSemanticToken>)> callback);
+	void requestInlayHints(const QString &path, int startLine, int endLine, std::function<void(QList<LspInlayHint>)> callback);
+	void requestCodeLenses(const QString &path, std::function<void(QList<LspCodeLens>)> callback);
+	// kind: "call" or "type". direction: "incomingCalls" / "outgoingCalls" / "supertypes" / "subtypes".
+	void prepareHierarchy(const QString &kind, const QString &path, int line, int character, std::function<void(QList<LspHierarchyItem>)> callback);
+	// Children of an item; ranges are the call sites (for calls).
+	void requestHierarchy(const QString &direction, const LspHierarchyItem &item,
+		std::function<void(QList<QPair<LspHierarchyItem, QList<LspLocation>>>)> callback);
+	void requestWorkspaceSymbols(const QString &query, std::function<void(QList<LspHierarchyItem>)> callback);
 	void executeCommandWithResult(const QString &command, const QJsonArray &arguments, std::function<void(const QJsonValue &)> callback);
 	void setInitializationOptions(const QJsonObject &options) { m_initializationOptions = options; }
 	// Answers workspace/configuration requests: section name -> settings object.
@@ -125,6 +200,8 @@ signals:
 	void diagnosticsPublished(const QString &path, const QList<LspDiagnostic> &diagnostics);
 	void logMessage(const QString &message);
 	void stopped(const QString &reason);
+	// The server asks to fetch semantic tokens / inlay hints / code lenses again.
+	void refreshRequested(const QString &what);
 
 private:
 	void sendMessage(const QJsonObject &message);
@@ -147,5 +224,8 @@ private:
 	QList<QJsonObject> m_queue; // messages sent before the server finished initializing
 	QHash<QString, int> m_versions;
 	QJsonObject m_initializationOptions;
+	QJsonObject m_serverCapabilities;
+	QStringList m_tokenTypes;
+	QStringList m_tokenModifiers;
 	std::function<QJsonValue(const QString &)> m_configProvider;
 };

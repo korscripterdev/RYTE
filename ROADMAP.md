@@ -29,18 +29,24 @@ Work is split into phases; each phase ships as a buildable app.
 ## Phase 4 — Workspace & settings
 - ✅ 337 schema-driven settings, `settings.json` (with per-language overrides) alongside a searchable settings UI
 - ✅ Python interpreter selection, environment activation, REPL
-- ✅ Multiple and split terminals; still open: real PTY (ConPTY / forkpty)
+- ✅ Multiple and split terminals, real PTY terminal (ConPTY / forkpty) with a VT emulator and shell integration
 - ✅ Keyboard shortcuts editor with `keybindings.json`
-- ✅ `tasks.json` tasks (dependsOn, per-OS, variables); still open: problem matchers
-- ✅ Search & replace across files, include/exclude globs; still open: search editor
+- ✅ `tasks.json` tasks (dependsOn, per-OS, variables) with problem matchers
+- ✅ Search & replace across files, include/exclude globs, search editor (`.code-search`)
 - ✅ File compare (side-by-side diff editor), Local History, Open Editors, EditorConfig, file encodings
-- User snippets, multi-root workspaces
+- ✅ Snippet tab stops, choices, variables; user / workspace `.code-snippets`
+- ✅ Multi-root workspaces (`.code-workspace`), Configure User Snippets
+- ✅ Workspace-level settings (`.vscode/settings.json`, workspace `settings`)
 
 ## Phase 5 — Advanced language features
+- ✅ IntelliSense rebuilt (fuzzy matching, kind icons, documentation, auto-imports, path completion) and inline suggestions (ghost text; local engine, LSP inlineCompletion, optional Claude / Ollama)
+- ✅ Language servers for JS/TS, HTML, CSS, JSON, Bash, YAML, PHP, Dockerfile, Go, Rust, Lua, Swift, Dart, Zig; peek definition, format selection, organize imports
+- ✅ 470+ bundled snippets for ~40 languages; Tools menu with 220+ utilities
 - ✅ Sticky scroll, bracket pair colorization, Emmet for HTML/CSS, go to declaration / type definition / implementation
 - ✅ Expand/shrink selection, line and case transforms, go to bracket, column selection mode
-- Semantic highlighting, inlay hints, code lens
-- Call/type hierarchy, workspace symbols, document highlights, linked editing
+- ✅ Semantic highlighting, inlay hints, code lens
+- ✅ Call/type hierarchy, workspace symbols
+- Document highlights from the server, linked editing
 
 ## Phase 6 — Git & collaboration
 - ✅ Blame annotations, timeline, merge conflict actions, stash, checkout to branch

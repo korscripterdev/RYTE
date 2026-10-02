@@ -38,6 +38,9 @@ private:
 	QString m_sort;
 };
 
+class QSplitter;
+class QToolButton;
+
 class ExplorerPanel : public QWidget
 {
 	Q_OBJECT
@@ -46,10 +49,15 @@ public:
 	explicit ExplorerPanel(QWidget *parent = nullptr);
 
 	void setRoot(const QString &path);
-	QString root() const { return m_root; }
+	// Several folders (a multi-root workspace); names may be empty to use the folder names.
+	void setRoots(const QStringList &folders, const QStringList &names, const QString &title);
+	QString root() const { return m_roots.isEmpty() ? QString() : m_roots.first().path; }
 	void revealFile(const QString &path);
 	// Collapsible sections around the folder tree, like VS Code's OPEN EDITORS and TIMELINE.
 	QWidget *addSection(const QString &id, const QString &title, QWidget *content, bool above, int height);
+
+protected:
+	bool eventFilter(QObject *watched, QEvent *event) override;
 
 signals:
 	void fileActivated(const QString &path);
@@ -58,20 +66,35 @@ signals:
 	void fileRenamed(const QString &from, const QString &to);
 	void previewRequested(const QString &path);
 	void compareRequested(const QString &left, const QString &right);
+	void addFolderRequested();
+	void removeFolderRequested(const QString &folder);
+	void findInFolderRequested(const QString &folder);
 
 private:
-	void showContextMenu(const QPoint &pos);
+	struct Root {
+		QString path;
+		ExplorerModel *model = nullptr;
+		ExplorerFilter *filter = nullptr;
+		AnimatedTree *tree = nullptr;
+		QToolButton *header = nullptr;
+		QWidget *box = nullptr;
+	};
+	Root *createRoot(const QString &path, const QString &name, bool withHeader);
+	void clearRoots();
+	Root *activeRoot();
+	Root *rootFor(const QString &path);
+	void showContextMenu(Root *root, const QPoint &pos);
 	void createEntry(const QString &directory, bool folder);
-	QString directoryFor(const QModelIndex &index) const;
-	QString pathOf(const QModelIndex &index) const;
-	bool isDir(const QModelIndex &index) const;
+	QString directoryFor(const Root *root, const QModelIndex &index) const;
+	QString pathOf(const Root *root, const QModelIndex &index) const;
+	bool isDir(const Root *root, const QModelIndex &index) const;
 	void applySettings();
+	void applySettings(Root *root);
 
-	QString m_root;
+	QList<Root> m_roots;
 	QString m_compareWith; // "Select for Compare"
 	QLabel *m_title;
 	QStackedWidget *m_stack;
-	ExplorerModel *m_model;
-	ExplorerFilter *m_filter;
-	AnimatedTree *m_tree;
+	QSplitter *m_rootsHost;
+	int m_activeRoot = 0;
 };

@@ -1,0 +1,61 @@
+{
+	"Link": {
+		"prefix": "link",
+		"body": [
+			"[${1:text}](${2:https://})"
+		],
+		"description": "Link"
+	},
+	"Image": {
+		"prefix": "img",
+		"body": [
+			"![${1:alt}](${2:path})"
+		],
+		"description": "Image"
+	},
+	"Code Block": {
+		"prefix": "code",
+		"body": [
+			"```${1:language}",
+			"$0",
+			"```"
+		],
+		"description": "Code Block"
+	},
+	"Table": {
+		"prefix": "table",
+		"body": [
+			"| ${1:Column} | ${2:Column} |",
+			"| --- | --- |",
+			"| $3 | $0 |"
+		],
+		"description": "Table"
+	},
+	"Task List": {
+		"prefix": "task",
+		"body": [
+			"- [ ] $0"
+		],
+		"description": "Task List"
+	},
+	"Collapsible Section": {
+		"prefix": "details",
+		"body": [
+			"<details>",
+			"<summary>${1:Summary}</summary>",
+			"",
+			"$0",
+			"",
+			"</details>"
+		],
+		"description": "Collapsible Section"
+	},
+	"Note": {
+		"prefix": "note",
+		"body": [
+			"> [!NOTE]",
+			"> $0"
+		],
+		"description": "Note"
+	}
+}

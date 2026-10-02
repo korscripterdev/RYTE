@@ -61,5 +61,95 @@
 			"}"
 		],
 		"description": "Try / Catch"
+	},
+	"While Loop": {
+		"prefix": "while",
+		"body": [
+			"while (${1:condition}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "While Loop"
+	},
+	"If-Else Statement": {
+		"prefix": "ifelse",
+		"body": [
+			"if (${1:condition}) {",
+			"\t$2",
+			"} else {",
+			"\t$0",
+			"}"
+		],
+		"description": "If-Else Statement"
+	},
+	"Switch Statement": {
+		"prefix": "switch",
+		"body": [
+			"switch (${1:value}) {",
+			"\tcase ${2:value} -> $3;",
+			"\tdefault -> $0;",
+			"}"
+		],
+		"description": "Switch Statement"
+	},
+	"Method": {
+		"prefix": "method",
+		"body": [
+			"${1:public} ${2:void} ${3:name}(${4}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Method"
+	},
+	"Constructor": {
+		"prefix": "ctor",
+		"body": [
+			"public ${1:$TM_FILENAME_BASE}(${2}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Constructor"
+	},
+	"Interface": {
+		"prefix": "interface",
+		"body": [
+			"public interface ${1:$TM_FILENAME_BASE} {",
+			"\t$0",
+			"}"
+		],
+		"description": "Interface"
+	},
+	"Enum": {
+		"prefix": "enum",
+		"body": [
+			"public enum ${1:$TM_FILENAME_BASE} {",
+			"\t${0:VALUE}",
+			"}"
+		],
+		"description": "Enum"
+	},
+	"Record": {
+		"prefix": "record",
+		"body": [
+			"public record ${1:$TM_FILENAME_BASE}(${0:String name}) {}"
+		],
+		"description": "Record"
+	},
+	"Test Function": {
+		"prefix": "test",
+		"body": [
+			"@Test",
+			"void ${1:name}() {",
+			"\t$0",
+			"}"
+		],
+		"description": "Test Function"
+	},
+	"Lambda": {
+		"prefix": "lambda",
+		"body": [
+			"(${1:x}) -> ${0:x}"
+		],
+		"description": "Lambda"
 	}
 }

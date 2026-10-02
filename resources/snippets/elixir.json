@@ -1,0 +1,36 @@
+{
+	"Function": {
+		"prefix": "def",
+		"body": [
+			"def ${1:name}(${2}) do",
+			"\t$0",
+			"end"
+		],
+		"description": "Function"
+	},
+	"Module": {
+		"prefix": "defmodule",
+		"body": [
+			"defmodule ${1:Name} do",
+			"\t$0",
+			"end"
+		],
+		"description": "Module"
+	},
+	"Switch Statement": {
+		"prefix": "case",
+		"body": [
+			"case ${1:value} do",
+			"\t${2:pattern} -> $0",
+			"end"
+		],
+		"description": "Switch Statement"
+	},
+	"Print to Console": {
+		"prefix": "io",
+		"body": [
+			"IO.puts($0)"
+		],
+		"description": "Print to Console"
+	}
+}

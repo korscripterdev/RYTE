@@ -1,8 +1,10 @@
 #include "ui/OpenEditorsView.h"
 
+#include "core/Settings.h"
 #include "editor/EditorTab.h"
 #include "theme/ThemeManager.h"
 #include "ui/FileActions.h"
+#include "ui/FileDecorations.h"
 
 #include <QContextMenuEvent>
 #include <QMenu>
@@ -12,7 +14,7 @@
 
 namespace {
 
-enum Roles { TabRole = Qt::UserRole + 1, DetailRole, ModifiedRole, HeaderRole };
+enum Roles { TabRole = Qt::UserRole + 1, DetailRole, ModifiedRole, HeaderRole, PathRole };
 
 constexpr int kCloseZone = 22;
 
@@ -38,11 +40,17 @@ public:
 			return;
 		}
 		QRect r = opt.rect.adjusted(6, 0, -kCloseZone, 0);
+		// Problems / git status: colored title and a badge before the close mark.
+		const QString path = index.data(PathRole).toString();
+		const FileDecorations::Decoration d = FileDecorations::instance().forPath(path, false);
+		if (Settings::boolValue("explorer.decorations.badges")) {
+			r.setRight(r.right() - FileDecorations::paintBadge(p, r, d, opt.font));
+		}
 		const QIcon icon = qvariant_cast<QIcon>(index.data(Qt::DecorationRole));
 		icon.paint(p, QRect(r.left(), r.center().y() - 8, 16, 16));
 		r.setLeft(r.left() + 22);
 		p->setFont(opt.font);
-		p->setPen(t.color("text"));
+		p->setPen(d.color.isValid() ? d.color : t.color("text"));
 		const QString title = opt.text;
 		const QFontMetrics fm(opt.font);
 		const QString shownTitle = fm.elidedText(title, Qt::ElideRight, r.width());
@@ -83,6 +91,7 @@ OpenEditorsView::OpenEditorsView(QWidget *parent)
 	setItemDelegate(new Delegate(this));
 	setMouseTracking(true);
 	setUniformItemSizes(true);
+	connect(&FileDecorations::instance(), &FileDecorations::changed, viewport(), qOverload<>(&QWidget::update));
 	connect(this, &QListWidget::itemClicked, this, [this](QListWidgetItem *item) {
 		if (auto *tab = reinterpret_cast<EditorTab *>(item->data(TabRole).value<quintptr>())) {
 			emit activateRequested(tab);
@@ -105,6 +114,7 @@ void OpenEditorsView::setItems(const QList<Item> &items, int groupCount)
 		item->setData(TabRole, QVariant::fromValue(quintptr(i.tab)));
 		item->setData(DetailRole, i.detail);
 		item->setData(ModifiedRole, i.modified);
+		item->setData(PathRole, i.tab ? i.tab->filePath() : QString());
 		item->setToolTip(i.detail);
 		if (i.active) {
 			setCurrentItem(item);

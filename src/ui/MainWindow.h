@@ -1,5 +1,7 @@
 #pragma once
 
+#include "core/ProblemMatchers.h"
+
 #include "lsp/LspClient.h"
 
 #include <QHash>
@@ -25,12 +27,14 @@ class QFrame;
 class QHBoxLayout;
 class QLabel;
 class QMenu;
+class QMenuBar;
 class QPlainTextEdit;
 class QSplitter;
 class QStackedWidget;
 class QTabWidget;
 class QToolButton;
 class ReferencesPanel;
+class HierarchyPanel;
 class SearchPanel;
 class TerminalPanel;
 class WelcomePage;
@@ -45,6 +49,11 @@ public:
 	explicit MainWindow(QWidget *parent = nullptr);
 
 	void openFolder(const QString &path);
+	// Multi-root workspaces (.code-workspace).
+	void openWorkspaceFile(const QString &path);
+	void addFolderToWorkspace(const QString &folder = QString());
+	void removeFolderFromWorkspace(const QString &folder = QString());
+	void saveWorkspaceAs();
 	// Files and folders handed over by the system or a second launch.
 	void openPaths(const QStringList &paths);
 	EditorTab *openFile(const QString &path, int line = -1, int column = 0);
@@ -66,6 +75,28 @@ private:
 	void buildLayout();
 	void buildTitleStrip(QHBoxLayout *layout);
 	void buildMenus();
+	// Tools menu (MainWindowTools.cpp).
+	void buildToolsMenu(QMenuBar *bar);
+	QString askText(const QString &label, const QString &initial);
+	bool isPinned(EditorTab *tab) const;
+	void togglePinned(EditorTab *tab);
+	void recordNavigation(const QString &path, int line);
+	void navigate(int direction);
+	void runGit(const QStringList &args, const QString &doneMessage);
+	void pasteFromHistory();
+	void insertSymbol();
+	void showBookmarks();
+	QList<QPair<QString, int>> m_navBack;
+	QList<QPair<QString, int>> m_navForward;
+	QString m_navPath;
+	int m_navLine = -1;
+	bool m_navigating = false;
+	QStringList m_clipboardHistory;
+	QStringList m_recentCommands;
+	bool m_editorMaximized = false;
+	bool m_restoreSidebar = true;
+	bool m_restorePanel = true;
+	bool m_restoreSecondary = false;
 	void buildStatusBar();
 	QAction *addCommand(QMenu *menu, const char *id, const QKeySequence &shortcut, std::function<void()> fn, const QString &icon = QString());
 	QAction *addEditorCommand(QMenu *menu, const char *id, const char *editorKeys, std::function<void()> fn, const QString &icon = QString());
@@ -127,6 +158,11 @@ private:
 	void openFolderDialog();
 	void openFileDialog();
 	void quickOpen();
+	void newSearchEditor(bool fromSearchView);
+	void showHierarchy(const QString &kind, const QString &direction);
+	void workspaceSymbols();
+	void configureUserSnippets();
+	void applyWorkspace();
 	void commandPalette();
 	void goToSymbol();
 	void themePicker();
@@ -205,6 +241,7 @@ private:
 	QPlainTextEdit *m_output = nullptr;
 	ProblemsPanel *m_problems = nullptr;
 	ReferencesPanel *m_references = nullptr;
+	HierarchyPanel *m_hierarchy = nullptr;
 	CommandPalette *m_palette = nullptr;
 	QPointer<WelcomePage> m_welcome;
 
@@ -226,6 +263,16 @@ private:
 	QToolButton *m_pythonStatus = nullptr;
 	QString m_replCommand;
 	QString m_pendingVenv;
+	// Problem matchers waiting for a command's output (by command line).
+	struct PendingMatch
+	{
+		QList<ProblemMatchers::Matcher> matchers;
+		QString cwd;
+		QString owner; // Diagnostics owner
+		QString label;
+	};
+	QHash<QString, PendingMatch> m_pendingMatchers;
+	void publishProblems(const QString &command, int exitCode, const QString &output);
 	int m_lastErrorCount = 0;
 	void applyWorkbenchSettings(const QString &key);
 	void updateWindowTitle();

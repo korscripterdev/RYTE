@@ -59,12 +59,14 @@ El cuadro de búsqueda de la parte superior (*centro de comandos*) también abre
 - Un clic abre un archivo (o doble clic, ver *Explorador › Abrir con un clic*).
 - Clic derecho: Archivo nuevo, Carpeta nueva, Renombrar, Mover a la papelera, Copiar ruta, Copiar ruta relativa, Mostrar en el Explorador de archivos/Finder y Abrir en terminal.
 - Arrastra archivos y carpetas para moverlos (con una confirmación que puedes desactivar).
-- Los nombres se colorean según su estado en Git: modificado, agregado, sin seguimiento, eliminado.
+- Los nombres de archivo muestran su estado como en VS Code: **rojo** si el archivo tiene errores, **amarillo** si tiene advertencias y, si no, el color de Git. Un distintivo tras el nombre muestra el número de problemas y la letra de Git — **M** modificado, **U** sin seguimiento, **A** agregado, **D** eliminado, **R** renombrado, **!** conflicto (p. ej. `2, M`). Las carpetas muestran un punto y el color de su contenido. Los editores abiertos y las pestañas usan los mismos colores (*Explorador › Distintivos de decoración*, *Problemas › Problemas en nombres de archivo*, *Área de trabajo › Colores / Distintivos de decoración en pestañas*).
 - Archivos ocultos, nombres excluidos (*Archivos › Excluir*, admite comodines), orden, iconos, sangría y espaciado están en Configuración › Explorador.
 
 - **EDITORES ABIERTOS** (encima de la carpeta) lista los archivos abiertos por grupo de editores; ● marca los no guardados y × los cierra.
 - **ESCALA DE TIEMPO** (debajo de la carpeta) muestra el historial local y los commits de Git del archivo activo. Haz clic en una entrada para compararla con el archivo actual; clic derecho para restaurarla.
 - Clic derecho en un archivo › **Seleccionar para comparar** y luego clic derecho en otro › **Comparar con '…'** para abrirlos en el editor de diferencias.
+
+**Áreas de trabajo con varias carpetas**: *Archivo › Agregar carpeta al área de trabajo…* pone varias carpetas en una ventana (o abre varias carpetas a la vez, o un archivo `.code-workspace` de VS Code con *Abrir área de trabajo desde archivo…*). Cada carpeta tiene su propio árbol con encabezado; haz clic derecho en el encabezado para agregar o quitar carpetas, buscar en la carpeta o abrir un terminal. *Guardar área de trabajo como…* escribe un archivo `.code-workspace`; la búsqueda, Apertura rápida y el editor de búsqueda abarcan todas las carpetas.
 
 # Editar código
 
@@ -124,6 +126,30 @@ Al desplazarte, las líneas que abren la clase, la función y los bloques actual
 - Haz clic en LF/CRLF para cambiar el fin de línea y en la sangría para cambiar entre tabulaciones y espacios, cambiar el tamaño o volver a detectarla.
 - Se siguen los archivos **.editorconfig**: `indent_style`, `indent_size`, `tab_width`, `end_of_line`, `charset`, `trim_trailing_whitespace` e `insert_final_newline` (*Archivos › EditorConfig*).
 
+# Menú Herramientas
+
+El menú **Herramientas** reúne más de 200 utilidades. La mayoría actúan sobre la selección; sin selección usan la palabra, la línea o el documento completo según la herramienta. Todas están también en la paleta de comandos (Ctrl+Mayús+P) y pueden tener un atajo en Métodos abreviados de teclado.
+
+- **Mayúsculas y minúsculas**: CONSTANT_CASE, dot.case, path/case, Train-Case, flatcase, mayúscula de oración, intercambiar, primera letra mayúscula o minúscula (las más comunes están en Editar › Transformar).
+- **Codificar / decodificar**: Base64, URL, entidades HTML, cadenas JSON, `\uXXXX`, hexadecimal, ROT13, escape de expresiones regulares y decodificación de JWT.
+- **Hash**: MD5, SHA-1, SHA-256, SHA-512, SHA3-256 y CRC32 de la selección.
+- **Insertar**: UUID, fecha y hora, marcas de tiempo Unix, números, cadenas y contraseñas aleatorias, Lorem Ipsum, números de secuencia (uno por cursor), el nombre o la ruta del archivo, banners de comentario; conversión marca de tiempo ↔ fecha.
+- **Líneas**: ordenar (sin distinguir mayúsculas, de forma natural con números, por longitud), mezclar, quitar líneas vacías, numerar, agregar prefijo o sufijo, unir o dividir con un separador, conservar o eliminar líneas con un texto, eliminar instrucciones de depuración (`console.log`, `print`…), contar duplicados, alinear por `=` o cualquier texto, invertir, ordenar palabras, ajustar o desajustar párrafos en la regla.
+- **Espacios y Unicode**: recortar, reducir espacios, normalización NFC, quitar acentos o caracteres invisibles, ancho completo ↔ medio ancho, comillas rectas, códigos de caracteres y estadísticas de la selección.
+- **JSON / CSV / XML**: dar formato, minimizar u ordenar JSON (el formato conserva el orden de las claves), JSON → YAML, CSV ↔ JSON, CSV → tabla Markdown, TSV ↔ CSV, dar formato o minimizar XML y CSS, palabras clave SQL en mayúsculas, cadena de consulta → JSON.
+- **Números y unidades**: evaluar una expresión (`2*(3+4)` o `sqrt(2)`), suma y promedio, decimal ↔ hexadecimal / binario / octal, px ↔ rem, color hexadecimal ↔ rgb().
+- **Markdown**: negrita, cursiva, tachado y código, vínculos, imágenes, encabezados, listas, listas de tareas, citas, tablas (insertar y dar formato) y tabla de contenido.
+- **Edición**: incrementar o decrementar el número del cursor (Ctrl+Alt+= / Ctrl+Alt+-), cursores al final de las líneas (Mayús+Alt+I), deshacer cursor (Ctrl+U), seleccionar palabra o párrafo, eliminar todo a la izquierda o derecha, transponer caracteres, insertar un comentario de documentación para la función de abajo (Ctrl+Alt+D), elegir un color, **pegar desde el historial del portapapeles** (Ctrl+Alt+V), pegar como cadena JSON e insertar un símbolo.
+- **Marcadores**: alternar (Ctrl+Alt+K), siguiente (Ctrl+Alt+L), anterior (Ctrl+Alt+J), listar y borrar. Los marcadores se ven como una cinta en el margen y se mueven con el texto.
+- **HTML y Emmet**: rodear la selección con una abreviatura (`ul>li*` rodea cada línea), quitar una etiqueta, ir a la etiqueta pareja y cambiar el nombre de un par de etiquetas. Escribir `>` cierra la etiqueta, y al renombrar una etiqueta de apertura la de cierre cambia mientras escribes.
+- **Navegación**: Atrás / Adelante (Alt+Izquierda / Alt+Derecha) por los lugares a los que saltaste, la última ubicación editada (Ctrl+K Ctrl+Q), buscar la siguiente o anterior aparición de la selección (Ctrl+F3 / Ctrl+Mayús+F3), abrir la ruta o el vínculo del cursor y buscar comentarios TODO / FIXME.
+- **Pestañas del editor**: cerrar editores a la derecha o izquierda, anclar una pestaña (se queda al cerrar las demás), mover pestañas, maximizar el editor.
+- **Archivos**: duplicar, cambiar de nombre o eliminar el archivo activo, un archivo nuevo a partir de la selección o con un lenguaje, guardar sin formato (Ctrl+K S), copiar el nombre del archivo, una referencia de línea (`ruta:línea`) o un bloque de código Markdown, estadísticas del archivo.
+- **Git**: copiar el nombre de la rama, copiar o abrir la URL del archivo en GitHub / GitLab, almacenar, quitar o descartar todo, deshacer o enmendar el último commit, sincronizar, fetch y prune, crear, eliminar y enviar etiquetas, combinar, hacer rebase, eliminar o renombrar ramas, agregar a `.gitignore`, el grafo de commits y el historial de un archivo.
+- **Alternancias**: cambia rápidamente espacios, números de línea, sugerencias insertadas, guardado automático, desplazamiento fijo, colores de corchetes, sugerencias en línea, CodeLens, resaltado semántico, guías de sangría, decoradores de color, resaltado de espacios finales y TODO, desplazamiento de máquina de escribir, formato al guardar, cierre automático de etiquetas, edición vinculada de etiquetas, recuento de palabras y solo lectura.
+
+**Decoraciones** (Configuración › Editor): los colores `#hex` y `rgb()` se subrayan con su color, TODO / FIXME / NOTE en los comentarios se resaltan, los espacios finales pueden sombrearse, las guías de sangría pueden ser arcoíris y el desplazamiento de máquina de escribir mantiene la línea del cursor en el centro.
+
 # Comparar archivos
 
 El editor de diferencias muestra dos versiones lado a lado y resalta las líneas y caracteres cambiados; F7 y Shift+F7 van al cambio siguiente y anterior. El lado derecho se puede editar cuando es un archivo. Ábrelo desde:
@@ -167,9 +193,47 @@ La barra de estado muestra el estado de cada servidor. *Ejecutar › Reiniciar s
 
 - **Ir a la declaración**, **Ir a la definición de tipo** e **Ir a implementaciones** (Ctrl+F12) están en el menú Ir y en el menú contextual del editor.
 
+**Resaltado semántico, sugerencias insertadas y CodeLens**: con un servidor de lenguaje, los nombres se colorean según lo que son (tipos, funciones, macros, símbolos obsoletos tachados), los nombres de parámetros y los tipos deducidos aparecen dentro del código como pequeñas sugerencias grises, y los CodeLens (referencias, implementaciones, ejecutar) aparecen tras las declaraciones: haz clic para usarlos. **Jerarquía de llamadas y de tipos**: *Ir › Mostrar jerarquía de llamadas* (Shift+Alt+H) lista los llamadores de la función bajo el cursor en el panel *Jerarquía*; el botón cambia a las llamadas que hace. *Mostrar jerarquía de tipos* hace lo mismo con supertipos y subtipos. *Ir a símbolo en el área de trabajo…* (Ctrl+T) busca todos los símbolos que conoce el servidor de lenguaje. Cada uno se puede desactivar en Configuración › Editor.
+
+## IntelliSense
+
+La lista de sugerencias se abre al escribir (o con Ctrl+Espacio) y **coincide de forma flexible**: escribe las letras de un nombre en orden — `gEBI` encuentra `getElementById` y `calT` encuentra `calculateTotal`. Las letras coincidentes se resaltan y la mejor coincidencia va primero.
+
+- Un icono muestra qué es cada sugerencia: **m** método, **f** función, **v** variable, **C** clase, **I** interfaz, **k** palabra clave, **s** fragmento, **p** propiedad, etc.
+- El panel junto a la lista muestra la firma y la documentación del elemento seleccionado; Ctrl+Espacio lo muestra u oculta.
+- **Tab** o **Entrar** inserta la selección; Escape cierra la lista. Los caracteres que indica el servidor de lenguaje (como `.` o `(`) también la insertan y se escriben después.
+- Las sugerencias que necesitan una importación agregan también la línea de importación (importación automática).
+- El resto de la sugerencia seleccionada se ve en gris en el editor (*Vista previa de sugerencia*); *Selección de sugerencia* puede elegir la usada más recientemente.
+- Dentro de una cadena que parece una ruta (`"./"`, `"../src/"`) se sugieren los archivos y carpetas de ese lugar.
+- Sin servidor de lenguaje, RYTE sugiere nombres de los archivos abiertos del mismo lenguaje y adivina si cada uno es una función, clase, variable o propiedad; después de `.` van primero los miembros.
+
+Ahora hay servidores de lenguaje para JavaScript y TypeScript (typescript-language-server), HTML, CSS / SCSS y JSON (vscode-langservers-extracted), Bash, YAML, PHP (Intelephense) y Dockerfile —que necesitan Node.js—, además de Go (gopls, necesita Go), Rust (rust-analyzer), Lua (lua-language-server), y Swift, Dart y Zig cuando sus herramientas están instaladas. Como los demás, se buscan en el PATH o se descargan la primera vez.
+
+**Ver definición** (Alt+F12) muestra la definición en un cuadro bajo la línea sin salir del archivo; Entrar la abre y Escape cierra el cuadro. **Dar formato a la selección** (Ctrl+K Ctrl+F) y **Organizar importaciones** (Mayús+Alt+O) usan el servidor de lenguaje.
+
+## Sugerencias en línea
+
+Mientras escribes, RYTE muestra lo que probablemente sigue como **texto fantasma gris** después del cursor:
+
+- **Tab** lo acepta, **Ctrl+Derecha** acepta la siguiente palabra y **Escape** lo oculta.
+- **Alt+]** y **Alt+[** cambian entre sugerencias cuando hay varias (se muestra 1/3); **Alt+\\** pide una sugerencia al momento.
+- Escribir los mismos caracteres conserva el resto de la sugerencia.
+
+Las sugerencias salen del propio código, sin internet: una línea que repite un patrón cercano con los nombres cambiados (con `user.age = 4;` arriba, al escribir `user.email =` se sugiere ` 4;`), bloques enteros que se repiten y un pequeño modelo aprendido de los archivos abiertos. También se consulta a los servidores de lenguaje que ofrecen completados en línea.
+
+**Sugerencias con IA (opcional)**: en Configuración › IA elige **Claude** (introduce una clave de API de Anthropic; el código alrededor del cursor se envía a Anthropic) u **Ollama** (un modelo de código en tu equipo; nada sale de él). Las sugerencias de IA aparecen tras una breve pausa y van primero.
+
 ## Lenguajes y fragmentos
 
 El resaltado cubre más de 350 lenguajes. Cambia el lenguaje del archivo con Ctrl+K M o haciendo clic en el lenguaje de la barra de estado. Los fragmentos aparecen en la lista de sugerencias y se expanden con Tab.
+
+Después de insertar un fragmento, **Tab** y **Mayús+Tab** se mueven entre sus marcadores (`$1`, `$2` … `$0`) y **Escape** sale; un marcador usado varias veces cambia en todas partes a la vez y las opciones `${1|a,b|}` abren una lista. Los fragmentos pueden usar variables como `$TM_FILENAME`, `$TM_SELECTED_TEXT`, `$CLIPBOARD`, `$CURRENT_YEAR` y `$UUID`.
+
+**Completado con Tab**: sin lista de sugerencias abierta, Tab después de una palabra inserta la mejor coincidencia: un prefijo de fragmento exacto o, si no, una sugerencia del servidor de lenguaje, una palabra cercana del archivo o una palabra clave (*Editor › Completado con Tab*: mejor coincidencia / solo fragmentos / desactivado).
+
+**Tus propios fragmentos**: coloca archivos de fragmentos de VS Code en la carpeta `snippets` junto a `settings.json` — `<lenguaje>.json` o `*.code-snippets` con un `"scope": "cpp,python"` opcional — o en la carpeta `.vscode` del proyecto. Los cambios se aplican en unos segundos. *Archivo › Configurar fragmentos de usuario* abre o crea estos archivos: uno por lenguaje, un archivo `.code-snippets` global o uno para el proyecto.
+
+RYTE incluye unos 470 fragmentos para unos 40 lenguajes: C, C++, C#, Java, Kotlin, Python, JavaScript, TypeScript, React (JSX / TSX), Go, Rust, Swift, Dart, Lua, Ruby, PHP, shell, PowerShell, HTML, CSS, SCSS, SQL, Markdown, Dockerfile, CMake, YAML, Vue y más. Prefijos comunes: `for`, `forr`, `while`, `if`, `ifelse`, `switch`, `try`, `fn` / `def` / `func`, `class`, `main`, `import`, `log` / `print`, `test`. Escribe el prefijo, pulsa Tab y luego Tab para recorrer los marcadores de posición.
 
 # Ejecutar y compilar
 
@@ -178,7 +242,7 @@ El resaltado cubre más de 350 lenguajes. Cambia el lenguaje del archivo con Ctr
 - **Ejecutar archivo actual** compila y ejecuta un único archivo: C, C++, C#, Java, Kotlin, Python, JavaScript, Go, Rust y más.
 - La salida aparece en el terminal. Tipo y carpeta de compilación, argumentos de CMake/Gradle, el estándar de C++ y las opciones del compilador están en Configuración › Ejecución y compilación.
 
-- **Tareas**: Terminal › Ejecutar tarea… ejecuta una tarea de `.vscode/tasks.json` (formato de VS Code: `command`, `args`, `options.cwd`, `env`, ajustes por sistema operativo, variables como `${workspaceFolder}` y `dependsOn`). La tarea de compilación predeterminada se ejecuta con Ctrl+Shift+B y la de prueba con *Ejecutar tarea de prueba*. *Configurar tareas…* crea el archivo.
+- **Tareas**: Terminal › Ejecutar tarea… ejecuta una tarea de `.vscode/tasks.json` (formato de VS Code: `command`, `args`, `options.cwd`, `env`, ajustes por sistema operativo, variables como `${workspaceFolder}` y `dependsOn`). La tarea de compilación predeterminada se ejecuta con Ctrl+Shift+B y la de prueba con *Ejecutar tarea de prueba*. *Configurar tareas…* crea el archivo. El `problemMatcher` de una tarea (`$gcc`, `$msCompile`, `$tsc`, `$eslint-stylish`, `$rustc`, `$python`, `$javac`, `$kotlinc`, `$go`, `$cmake` o tus propias expresiones `pattern`, de varias líneas con `loop`) convierte su salida en problemas: aparecen en el panel Problemas, como subrayados en el editor y como nombres de archivo en rojo o amarillo. Sin buscador, la salida de Ejecutar, compilaciones y tareas se revisa igualmente en busca de errores comunes de compilador (*Problemas › Problemas en la salida*).
 
 # Depuración
 
@@ -198,9 +262,9 @@ El resaltado cubre más de 350 lenguajes. Cambia el lenguaje del archivo con Ctr
 
 # Terminal
 
-El panel del terminal (Ctrl+`) ejecuta comandos en tu shell: cmd.exe en Windows por defecto, o PowerShell, Git Bash o el que pongas en *Terminal › Shell*. Arriba y Abajo recuperan comandos anteriores, Ctrl+C detiene el comando y `cd` cambia de carpeta. Los programas que leen entrada (`input()` de Python, el REPL) reciben lo que escribes. Colores, barras de progreso y salida UTF-8 se muestran correctamente. Fuente, historial, variables de entorno y más están en Configuración › Terminal.
+El terminal (Ctrl+`) es un terminal real: una pseudoconsola (ConPTY) en Windows y un pseudoterminal en macOS que ejecutan tu shell — PowerShell en Windows y tu shell de inicio de sesión (zsh) en macOS por defecto, o cualquier shell indicado en *Terminal › Shell*. Los programas a pantalla completa (vim, htop, less), los colores, el ratón, la escritura con IME y los caracteres anchos funcionan como en un terminal normal. Selecciona para copiar (Ctrl+Shift+C / ⌘C), pega con Ctrl+Shift+V / ⌘V y usa Ctrl/⌘+clic en una ruta (`src/main.cpp:12:5`) o dirección web para abrirla. Con la integración del shell (zsh, bash, PowerShell), RYTE sigue la carpeta actual y sabe cuándo terminan los comandos. *Terminal › Tipo de terminal* vuelve al ejecutor de comandos simple.
 
-Abre varios terminales con **Ctrl+Shift+`** (Nuevo terminal) y divide uno con **Ctrl+Shift+5**. La lista de la derecha cambia de terminal; clic derecho para cambiar el nombre o terminarlo. Si el terminal activo está ocupado, Ejecutar y Compilar usan otro terminal.
+Abre varios terminales con **Ctrl+Shift+`** (Nuevo terminal) y divide uno con **Ctrl+Shift+5**. La lista de la derecha cambia de terminal; clic derecho para cambiar el nombre o terminarlo. Ejecutar, compilar y las tareas nunca escriben en tu shell: cada uno se ejecuta en un terminal propio, muestra el código de salida al terminar y ese terminal se reutiliza en la siguiente ejecución (pulsa una tecla en él para abrir un shell).
 
 # Control de código fuente (Git)
 
@@ -224,6 +288,8 @@ Recuperación automática, extraer con rebase, aviso de longitud del mensaje y m
 Buscar (Ctrl+Shift+F) recorre todos los archivos de la carpeta. Activa mayúsculas y expresiones regulares y limita a archivos como `*.cpp, *.h`. Los resultados se agrupan por archivo; haz clic para abrirlo en esa línea. Carpetas excluidas, máximo de resultados y tamaño máximo están en Configuración › Buscar.
 
 Haz clic en la flecha a la izquierda del cuadro de búsqueda (o pulsa Ctrl+Shift+H) para **reemplazar en archivos**. Las expresiones regulares pueden usar grupos `$1`. Reemplaza un resultado, todo un archivo o todo; los archivos abiertos se cambian en el editor (un solo paso de deshacer) y también se busca el texto sin guardar. *Solo palabras completas* y el campo *archivos para excluir* acotan la búsqueda.
+
+**Editor de búsqueda**: *Abrir en el editor* (el botón junto al título BUSCAR) o *Ver › Nuevo editor de búsqueda* (Ctrl+Shift+J) muestra los resultados en una pestaña con líneas de contexto alrededor de cada coincidencia. Cambia allí la consulta, los archivos a incluir y el contexto y pulsa Enter para volver a buscar; doble clic, Enter o F12 en una línea la abre. Guarda la pestaña como archivo `.code-search` para conservar la búsqueda y repetirla más tarde. Clic derecho en una carpeta del explorador › *Buscar en la carpeta…* limita la búsqueda a esa carpeta (los patrones como `./src/**` funcionan en todas partes).
 
 # Visor de imágenes
 
@@ -320,6 +386,8 @@ Configuración (Ctrl+,) muestra todas las opciones por categoría. Escribe en el
 - **Idioma de la interfaz**: English, 한국어, 日本語, 简体中文, 繁體中文, Español, Français, Deutsch, Русский y Português (Brasil). RYTE se reinicia para aplicarlo.
 
 La lista completa de ajustes con descripción y valor predeterminado está al final de esta ayuda.
+
+**Configuración del área de trabajo**: una carpeta puede tener su propio `.vscode/settings.json` (y un archivo `.code-workspace` su bloque `"settings"`), como en VS Code. Esos valores reemplazan tu configuración de usuario en esa carpeta, incluidos los bloques de lenguaje `"[python]": { … }`. *Archivo › Abrir configuración del área de trabajo (JSON)* crea el archivo.
 
 # Instalar y actualizar
 

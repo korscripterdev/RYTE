@@ -42,6 +42,8 @@ Die vier Schaltflächen oben rechts blenden die primäre Seitenleiste (Strg+B), 
 
 Tabs lassen sich per Ziehen umsortieren. Rechtsklick: Schließen, Andere schließen, Rechts teilen, Pfad kopieren und Im Explorer anzeigen. Ein Punkt (●) markiert ungespeicherte Änderungen. Strg+Tab und Strg+Umschalt+Tab wechseln, Strg+W schließt.
 
+Ctrl+K Ctrl+W schließt alle Editoren, Ctrl+K U die gespeicherten. **Ctrl+Shift+T** öffnet den zuletzt geschlossenen Editor erneut. **Ctrl+R** (Zuletzt geöffnet) listet zuletzt verwendete Ordner und Dateien; Datei › Neues Fenster (Ctrl+Shift+N) öffnet ein weiteres Fenster.
+
 ## Befehlspalette und Schnell öffnen
 
 - **Strg+P** — Datei nach Namen finden. `:` und eine Zahl springen zu einer Zeile.
@@ -59,6 +61,10 @@ Das Suchfeld oben im Fenster (*Befehlscenter*) öffnet ebenfalls Schnell öffnen
 - Dateien und Ordner per Ziehen verschieben (mit abschaltbarer Bestätigung).
 - Dateinamen werden nach Git-Status eingefärbt: geändert, hinzugefügt, nicht verfolgt, gelöscht.
 - Versteckte Dateien, ausgeschlossene Namen (*Dateien › Ausschließen*, Platzhalter erlaubt), Sortierung, Symbole, Einrückung und Zeilenabstand: Einstellungen › Explorer.
+
+- **GEÖFFNETE EDITOREN** (über dem Ordner) listet die geöffneten Dateien nach Editorgruppe; ● kennzeichnet ungespeicherte, × schließt sie.
+- **ZEITACHSE** (unter dem Ordner) zeigt den lokalen Verlauf und die Git-Commits der aktiven Datei. Klicke auf einen Eintrag, um ihn mit der aktuellen Datei zu vergleichen; Rechtsklick stellt ihn wieder her.
+- Rechtsklick auf eine Datei › **Für Vergleich auswählen**, dann Rechtsklick auf eine andere › **Mit '…' vergleichen** öffnet beide im Diff-Editor.
 
 # Code bearbeiten
 
@@ -96,6 +102,46 @@ Strg+F öffnet die Suchleiste, Strg+H fügt Ersetzen hinzu. *Groß-/Kleinschreib
 
 Strg+= und Strg+- ändern die Schriftgröße des Editors, Strg+0 setzt sie zurück. Strg+Mausrad tut dasselbe. Alt+Mausrad scrollt schneller.
 
+## Auswahl, Zeilen und Klammern
+
+- **Auswahl erweitern / verkleinern** (Shift+Alt+Right / Left) vergrößert die Auswahl auf Wort, Zeichenfolge, Klammern, Zeile und Block. **Zeile auswählen** ist Ctrl+L.
+- **Zeile nach oben / unten kopieren** (Shift+Alt+Up / Down), **Zeile unterhalb / oberhalb einfügen** (Ctrl+Enter / Ctrl+Shift+Enter), **Zeilen verknüpfen**, **Auswahl duplizieren**.
+- Bearbeiten › **Zeilen**: auf- oder absteigend sortieren, umkehren, Duplikate löschen, nachgestellte Leerzeichen entfernen, Einzug in Leerzeichen oder Tabstopps konvertieren.
+- Bearbeiten › **Umwandeln**: GROSS, klein, Titel, snake_case, camelCase, PascalCase und kebab-case.
+- **Gehe zu Klammer** (Ctrl+Shift+\) springt zur passenden Klammer; *Bis zur Klammer auswählen* markiert ihren Inhalt. *Spaltenauswahlmodus umschalten* macht Maus- und Umschalt+Pfeil-Auswahlen rechteckig.
+
+## Emmet
+
+Tippe in HTML-, CSS- und ähnlichen Dateien eine Abkürzung und drücke **Tab**: `ul>li.item$*3` wird zu einer Liste mit drei Einträgen, `!` zu einer HTML-Seite, `.box` zu einem div, `m10` zu `margin: 10px;`. Unterstützt `>`, `+`, `^`, `*N`, `$`-Nummerierung, `#id`, `.class`, `[attr]`, `{text}`, Gruppen und `lorem`. Abschalten mit *Emmet: Mit Tab erweitern*.
+
+## Fixierter Bildlauf und Klammerfarben
+
+Beim Scrollen bleiben die Zeilen, die die aktuelle Klasse, Funktion und Blöcke öffnen, oben im Editor stehen; ein Klick springt dorthin (*Fixierter Bildlauf*). Klammern werden nach Verschachtelungstiefe gefärbt, schließende Klammern ohne Gegenstück als Fehler angezeigt (*Farbgebung für Klammerpaare*).
+
+## Codierungen, Zeilenenden und EditorConfig
+
+- Klicke in der Statusleiste auf die Codierung für **Mit Codierung erneut öffnen** oder **Mit Codierung speichern**: UTF-8, UTF-8 mit BOM, UTF-16, Windows 1252, ISO 8859-1/15, EUC-KR, Shift JIS, GBK, Big5 und mehr. Mit *Codierung erraten* werden Dateien, die kein gültiges UTF-8 sind, mit der Systemcodierung geöffnet.
+- Klicke auf LF/CRLF, um die Zeilenenden zu ändern, und auf den Einzug, um zwischen Tabstopps und Leerzeichen zu wechseln, die Größe zu ändern oder ihn neu zu erkennen.
+- **.editorconfig**-Dateien werden befolgt: `indent_style`, `indent_size`, `tab_width`, `end_of_line`, `charset`, `trim_trailing_whitespace` und `insert_final_newline` (*Dateien › EditorConfig*).
+
+# Dateien vergleichen
+
+Der Diff-Editor zeigt zwei Versionen nebeneinander und hebt geänderte Zeilen und Zeichen hervor; F7 und Umschalt+F7 springen zur nächsten und vorherigen Änderung. Die rechte Seite ist bearbeitbar, wenn sie eine Datei ist. Öffnen über:
+
+- Datei › **Vergleichen**: die aktive Datei mit ihrer gespeicherten Version (Ctrl+K D), mit der Zwischenablage (Ctrl+K C) oder mit einer anderen Datei.
+- Quellcodeverwaltung: Klick auf eine geänderte Datei (Arbeitsstruktur oder gestaged).
+- Explorer: *Für Vergleich auswählen* und *Mit '…' vergleichen*; Einträge der Zeitachse.
+
+*Diff-Editor › Führende/nachgestellte Leerzeichen ignorieren* blendet reine Leerzeichenänderungen aus.
+
+# Tastenkombinationen
+
+**Ctrl+K Ctrl+S** öffnet den Editor für Tastenkombinationen. Suche nach Befehlsname oder Taste, oder klicke auf **Tasten aufzeichnen** und drücke eine Kombination, um zu sehen, was sie verwendet. Doppelklicke auf einen Befehl (oder Rechtsklick › Tastenzuordnung ändern) und drücke bis zu zwei Akkorde wie Ctrl+K Ctrl+X; Konflikte werden vor dem Bestätigen angezeigt. Per Rechtsklick kannst du Zuordnungen hinzufügen, entfernen, zurücksetzen oder die Befehls-ID kopieren. Deine Zuordnungen werden in `keybindings.json` gespeichert (*Tastenkombinationen öffnen (JSON)*), im selben Format wie VS Code; ein `-` vor dem Befehl entfernt eine eingebaute Taste.
+
+# Lokaler Verlauf
+
+Bei jedem Speichern behält RYTE eine Kopie der Datei. Der Abschnitt ZEITACHSE im Explorer listet diese Kopien zusammen mit den Git-Commits der Datei: Klick vergleicht, Rechtsklick stellt wieder her oder löscht den Verlauf. Anzahl der Kopien und maximale Dateigröße findest du unter Einstellungen › Dateien (*Lokaler Verlauf*).
+
 # Code-Intelligenz
 
 RYTE startet für bekannte Sprachen einen Sprachserver und lädt ihn beim ersten Bedarf herunter:
@@ -119,6 +165,8 @@ Mit laufendem Server erhalten Sie:
 
 Die Statusleiste zeigt den Zustand jedes Servers. *Ausführen › Sprachserver neu starten* startet ihn neu. Unter Einstellungen › Sprachserver lassen sich Server abschalten, eigene Programme angeben oder Argumente übergeben. Ohne Server schlägt RYTE trotzdem Wörter aus dem Dokument und Schlüsselwörter vor.
 
+- **Gehe zu Deklaration**, **Gehe zu Typdefinition** und **Gehe zu Implementierungen** (Ctrl+F12) stehen im Menü Gehe zu und im Kontextmenü des Editors.
+
 ## Sprachen und Snippets
 
 Die Hervorhebung umfasst über 350 Sprachen. Die Sprache der aktuellen Datei ändern Sie mit Strg+K M oder per Klick auf die Sprache in der Statusleiste. Snippets erscheinen in der Vorschlagsliste und werden mit Tab erweitert.
@@ -129,6 +177,8 @@ Die Hervorhebung umfasst über 350 Sprachen. Die Sprache der aktuellen Datei än
 - RYTE erkennt das Build-System des Ordners: CMake (mit Ninja, falls vorhanden), Gradle (Groovy und Kotlin DSL), Maven, .NET und Python. Die Ansicht **Projekt** zeigt erkannte Werkzeuge und Gradle-Tasks.
 - **Aktuelle Datei ausführen** kompiliert und startet eine einzelne Datei: C, C++, C#, Java, Kotlin, Python, JavaScript, Go, Rust und mehr.
 - Die Ausgabe erscheint im Terminal. Build-Typ, Build-Ordner, zusätzliche CMake-/Gradle-Argumente, der C++-Standard und Compiler-Flags: Einstellungen › Ausführen und Erstellen.
+
+- **Aufgaben**: Terminal › Aufgabe ausführen… führt eine Aufgabe aus `.vscode/tasks.json` aus (VS-Code-Format: `command`, `args`, `options.cwd`, `env`, Einstellungen je Betriebssystem, Variablen wie `${workspaceFolder}` und `dependsOn`). Die Standard-Buildaufgabe läuft mit Ctrl+Shift+B, die Standard-Testaufgabe mit *Testaufgabe ausführen*. *Aufgaben konfigurieren…* legt die Datei an.
 
 # Debuggen
 
@@ -150,6 +200,8 @@ Die Hervorhebung umfasst über 350 Sprachen. Die Sprache der aktuellen Datei än
 
 Das Terminal-Panel (Strg+`) führt Befehle in Ihrer Shell aus: unter Windows standardmäßig cmd.exe, alternativ PowerShell, Git Bash oder was unter *Terminal › Shell* eingestellt ist. Oben/Unten holen frühere Befehle, Strg+C beendet den laufenden Befehl und `cd` wechselt den Ordner. Programme, die Eingaben lesen (Pythons `input()`, die REPL), erhalten Ihre Eingabe. Farben, Fortschrittsbalken und UTF-8-Ausgabe werden korrekt dargestellt. Schrift, Scrollpuffer, Umgebungsvariablen und mehr: Einstellungen › Terminal.
 
+Öffne mehrere Terminals mit **Ctrl+Shift+`** (Neues Terminal) und teile eines mit **Ctrl+Shift+5**. Die Liste rechts wechselt zwischen Terminals; Rechtsklick zum Umbenennen oder Beenden. Ist das aktive Terminal beschäftigt, verwenden Ausführen und Build ein anderes Terminal.
+
 # Quellcodeverwaltung (Git)
 
 Die Ansicht Quellcodeverwaltung (Strg+Umschalt+G) zeigt gestagte Änderungen und Änderungen:
@@ -162,9 +214,16 @@ Die Ansicht Quellcodeverwaltung (Strg+Umschalt+G) zeigt gestagte Änderungen und
 
 Automatisches Fetch, Pull mit Rebase, Warnung zur Länge der Commit-Nachricht und mehr: Einstellungen › Git.
 
+- **Blame**: Hinter der Cursorzeile steht, wer sie zuletzt geändert hat, wann und die Commit-Nachricht (*Git › Blame-Anmerkungen*, umschaltbar mit *Git: Blame-Anmerkungen umschalten*).
+- **Stash**: Git-Menü › Stash, Stash (einschließlich nicht nachverfolgter Dateien), Letzten Stash anwenden und löschen sowie Stash anwenden / anwenden und löschen / verwerfen… zur Auswahl. *Git: Auschecken an…* wechselt zu einem Branch oder erstellt einen neuen.
+- **Mergekonflikte**: Konfliktblöcke werden hervorgehoben, darüber stehen *Aktuelle Änderung akzeptieren | Eingehende Änderung akzeptieren | Beide Änderungen akzeptieren | Änderungen vergleichen*. Im Git-Menü lässt sich auch eine Seite komplett akzeptieren und zum nächsten oder vorherigen Konflikt springen.
+- Klicke auf eine geänderte Datei, um sie im Diff-Editor zu öffnen.
+
 # Suche
 
 Suchen (Strg+Umschalt+F) durchsucht alle Dateien im Ordner. Groß-/Kleinschreibung und reguläre Ausdrücke lassen sich umschalten, Dateien mit `*.cpp, *.h` einschränken. Treffer werden nach Datei gruppiert; ein Klick öffnet die Zeile. Ausgeschlossene Ordner, maximale Ergebnisse und größte Datei: Einstellungen › Suchen.
+
+Klicke auf den Pfeil links neben dem Suchfeld (oder drücke Ctrl+Shift+H), um **in Dateien zu ersetzen**. Reguläre Ausdrücke können Gruppen wie `$1` verwenden. Ersetze einen Treffer, alle in einer Datei oder alles; geöffnete Dateien werden im Editor geändert (ein Rückgängig-Schritt), und ungespeicherter Text wird mit durchsucht. *Nur ganzes Wort suchen* und das Feld *auszuschließende Dateien* grenzen die Suche ein.
 
 # Bildanzeige
 

@@ -173,12 +173,62 @@ Ctrl+. for quick fixes</source>
             <source>Open as Image</source>
             <translation>以影像開啟</translation>
         </message>
+        <message>
+            <source>This needs a running language server</source>
+            <translation>需要執行中的語言伺服器</translation>
+        </message>
+        <message>
+            <source>No results</source>
+            <translation>沒有結果</translation>
+        </message>
+        <message>
+            <source>Accept Current Change</source>
+            <translation>接受目前變更</translation>
+        </message>
+        <message>
+            <source>Accept Incoming Change</source>
+            <translation>接受傳入變更</translation>
+        </message>
+        <message>
+            <source>Accept Both Changes</source>
+            <translation>接受兩者變更</translation>
+        </message>
+        <message>
+            <source>Compare Changes</source>
+            <translation>比較變更</translation>
+        </message>
     </context>
     <context>
         <name>CodeEditorTab</name>
         <message>
             <source>This file is %1 MB, larger than the limit set in Settings (Files &gt; Largest File to Open).</source>
             <translation>此檔案大小為 %1 MB，超過設定中的限制(檔案 &gt; 可開啟的最大檔案)。</translation>
+        </message>
+        <message>
+            <source>You, Uncommitted changes</source>
+            <translation>您，未認可的變更</translation>
+        </message>
+        <message>
+            <source>today</source>
+            <translation>今天</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n day(s) ago</source>
+            <translation>
+                <numerusform>%n 天前</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n month(s) ago</source>
+            <translation>
+                <numerusform>%n 個月前</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n year(s) ago</source>
+            <translation>
+                <numerusform>%n 年前</numerusform>
+            </translation>
         </message>
     </context>
     <context>
@@ -489,6 +539,29 @@ Ctrl+. for quick fixes</source>
         </message>
     </context>
     <context>
+        <name>DiffView</name>
+        <message>
+            <source>Previous Change (Shift+F7)</source>
+            <translation>上一個變更 (Shift+F7)</translation>
+        </message>
+        <message>
+            <source>Next Change (F7)</source>
+            <translation>下一個變更 (F7)</translation>
+        </message>
+        <message>
+            <source>Open File</source>
+            <translation>開啟檔案</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>沒有變更</translation>
+        </message>
+        <message>
+            <source>%1 change(s)  +%2 −%3</source>
+            <translation>%1 處變更  +%2 −%3</translation>
+        </message>
+    </context>
+    <context>
         <name>ExplorerFilter</name>
         <message>
             <source>Move Files</source>
@@ -576,6 +649,14 @@ Ctrl+. for quick fixes</source>
         <message>
             <source>Open Preview</source>
             <translation>開啟預覽</translation>
+        </message>
+        <message>
+            <source>Select for Compare</source>
+            <translation>選取以進行比較</translation>
+        </message>
+        <message>
+            <source>Compare with '%1'</source>
+            <translation>與「%1」比較</translation>
         </message>
     </context>
     <context>
@@ -1011,10 +1092,6 @@ Ctrl+. for quick fixes</source>
             <translation>全部取消暫存</translation>
         </message>
         <message>
-            <source> (diff)</source>
-            <translation> (差異)</translation>
-        </message>
-        <message>
             <source>(no branch)</source>
             <translation>(無分支)</translation>
         </message>
@@ -1166,6 +1243,10 @@ Ctrl+. for quick fixes</source>
         <message>
             <source>Added remote %1</source>
             <translation>已新增遠端 %1</translation>
+        </message>
+        <message>
+            <source>Stash</source>
+            <translation>隱藏</translation>
         </message>
     </context>
     <context>
@@ -1329,6 +1410,91 @@ Decimal: %3</source>
         <message>
             <source>Next Frame</source>
             <translation>下一個影格</translation>
+        </message>
+    </context>
+    <context>
+        <name>KeybindingsPage</name>
+        <message>
+            <source>Keyboard Shortcut</source>
+            <translation>鍵盤快速鍵</translation>
+        </message>
+        <message>
+            <source>Press the keys (up to two chords, like Ctrl+K Ctrl+X), then Enter. Escape cancels.</source>
+            <translation>按下按鍵（最多兩組，例如 Ctrl+K Ctrl+X），然後按 Enter。按 Esc 取消。</translation>
+        </message>
+        <message>
+            <source>Also used by: %1</source>
+            <translation>也由下列項目使用: %1</translation>
+        </message>
+        <message>
+            <source>Keyboard Shortcuts</source>
+            <translation>鍵盤快速鍵</translation>
+        </message>
+        <message>
+            <source>Type to search in commands and keys</source>
+            <translation>輸入以在命令和按鍵中搜尋</translation>
+        </message>
+        <message>
+            <source>Record Keys</source>
+            <translation>錄製按鍵</translation>
+        </message>
+        <message>
+            <source>Search by pressing a key combination</source>
+            <translation>按下按鍵組合進行搜尋</translation>
+        </message>
+        <message>
+            <source>Open keybindings.json</source>
+            <translation>開啟 keybindings.json</translation>
+        </message>
+        <message>
+            <source>Command</source>
+            <translation>命令</translation>
+        </message>
+        <message>
+            <source>Keybinding</source>
+            <translation>按鍵繫結關係</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>來源</translation>
+        </message>
+        <message>
+            <source>Press a key combination</source>
+            <translation>請按下按鍵組合</translation>
+        </message>
+        <message>
+            <source>User</source>
+            <translation>使用者</translation>
+        </message>
+        <message>
+            <source>Default</source>
+            <translation>預設</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n command(s)</source>
+            <translation>
+                <numerusform>%n 個命令</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Change Keybinding…</source>
+            <translation>變更按鍵繫結關係…</translation>
+        </message>
+        <message>
+            <source>Add Keybinding…</source>
+            <translation>新增按鍵繫結關係…</translation>
+        </message>
+        <message>
+            <source>Remove Keybinding</source>
+            <translation>移除按鍵繫結關係</translation>
+        </message>
+        <message>
+            <source>Reset Keybinding</source>
+            <translation>重設按鍵繫結關係</translation>
+        </message>
+        <message>
+            <source>Copy Command ID</source>
+            <translation>複製命令 ID</translation>
         </message>
     </context>
     <context>
@@ -2154,10 +2320,6 @@ Decimal: %3</source>
             <translation>Git：開啟變更(目前檔案)</translation>
         </message>
         <message>
-            <source> (diff)</source>
-            <translation> (差異)</translation>
-        </message>
-        <message>
             <source>&amp;Help</source>
             <translation>說明(&amp;H)</translation>
         </message>
@@ -2625,6 +2787,536 @@ Decimal: %3</source>
             <source>Open a Markdown or HTML file to preview it</source>
             <translation>請開啟 Markdown 或 HTML 檔案以預覽</translation>
         </message>
+        <message>
+            <source>OPEN EDITORS</source>
+            <translation>已開啟的編輯器</translation>
+        </message>
+        <message>
+            <source>TIMELINE</source>
+            <translation>時間軸</translation>
+        </message>
+        <message>
+            <source>Restored an earlier version of %1. Save to keep it.</source>
+            <translation>已還原 %1 的較早版本。儲存以保留它。</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replaced in %n file(s)</source>
+            <translation>
+                <numerusform>已在 %n 個檔案中取代</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Open Recent…</source>
+            <translation>開啟最近使用的檔案…</translation>
+        </message>
+        <message>
+            <source>Ctrl+R</source>
+            <translation>Ctrl+R</translation>
+        </message>
+        <message>
+            <source>New Window</source>
+            <translation>開新視窗</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+N</source>
+            <translation>Ctrl+Shift+N</translation>
+        </message>
+        <message>
+            <source>Copy Path of Active File</source>
+            <translation>複製使用中檔案的路徑</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+C</source>
+            <translation>Shift+Alt+C</translation>
+        </message>
+        <message>
+            <source>Copy Relative Path of Active File</source>
+            <translation>複製使用中檔案的相對路徑</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+Shift+C</source>
+            <translation>Ctrl+K, Ctrl+Shift+C</translation>
+        </message>
+        <message>
+            <source>Reveal Active File in File Explorer</source>
+            <translation>在檔案總管中顯示使用中檔案</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+R</source>
+            <translation>Shift+Alt+R</translation>
+        </message>
+        <message>
+            <source>Reveal Active File in Explorer View</source>
+            <translation>在總管檢視中顯示使用中檔案</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>比較</translation>
+        </message>
+        <message>
+            <source>Compare Active File with Saved</source>
+            <translation>比較使用中檔案與已儲存的檔案</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, D</source>
+            <translation>Ctrl+K, D</translation>
+        </message>
+        <message>
+            <source>Compare Active File with Clipboard</source>
+            <translation>比較使用中檔案與剪貼簿</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, C</source>
+            <translation>Ctrl+K, C</translation>
+        </message>
+        <message>
+            <source>Compare Active File With…</source>
+            <translation>比較使用中檔案與…</translation>
+        </message>
+        <message>
+            <source>Close All Editors</source>
+            <translation>關閉所有編輯器</translation>
+        </message>
+        <message>
+            <source>Close Saved Editors</source>
+            <translation>關閉已儲存的編輯器</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, U</source>
+            <translation>Ctrl+K, U</translation>
+        </message>
+        <message>
+            <source>Reopen Closed Editor</source>
+            <translation>重新開啟已關閉的編輯器</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+T</source>
+            <translation>Ctrl+Shift+T</translation>
+        </message>
+        <message>
+            <source>Open Keyboard Shortcuts</source>
+            <translation>開啟鍵盤快速鍵</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+S</source>
+            <translation>Ctrl+K, Ctrl+S</translation>
+        </message>
+        <message>
+            <source>Open Keyboard Shortcuts (JSON)</source>
+            <translation>開啟鍵盤快速鍵 (JSON)</translation>
+        </message>
+        <message>
+            <source>Replace in Files</source>
+            <translation>在檔案中取代</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+H</source>
+            <translation>Ctrl+Shift+H</translation>
+        </message>
+        <message>
+            <source>Emmet: Expand Abbreviation</source>
+            <translation>Emmet: 展開縮寫</translation>
+        </message>
+        <message>
+            <source>Transform</source>
+            <translation>轉換</translation>
+        </message>
+        <message>
+            <source>Transform to Snake Case</source>
+            <translation>轉換為蛇形命名法</translation>
+        </message>
+        <message>
+            <source>Transform to Camel Case</source>
+            <translation>轉換為駝峰式命名法</translation>
+        </message>
+        <message>
+            <source>Transform to Pascal Case</source>
+            <translation>轉換為帕斯卡命名法</translation>
+        </message>
+        <message>
+            <source>Transform to Kebab Case</source>
+            <translation>轉換為串燒式命名法</translation>
+        </message>
+        <message>
+            <source>Lines</source>
+            <translation>行</translation>
+        </message>
+        <message>
+            <source>Sort Lines Descending</source>
+            <translation>依遞減排序行</translation>
+        </message>
+        <message>
+            <source>Reverse Lines</source>
+            <translation>反轉行</translation>
+        </message>
+        <message>
+            <source>Delete Duplicate Lines</source>
+            <translation>刪除重複的行</translation>
+        </message>
+        <message>
+            <source>Join Lines</source>
+            <translation>聯結行</translation>
+        </message>
+        <message>
+            <source>Trim Trailing Whitespace</source>
+            <translation>移除行尾空白</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+X</source>
+            <translation>Ctrl+K, Ctrl+X</translation>
+        </message>
+        <message>
+            <source>Indent Line</source>
+            <translation>縮排行</translation>
+        </message>
+        <message>
+            <source>Outdent Line</source>
+            <translation>凸排行</translation>
+        </message>
+        <message>
+            <source>Insert Line Below</source>
+            <translation>在下方插入行</translation>
+        </message>
+        <message>
+            <source>Insert Line Above</source>
+            <translation>在上方插入行</translation>
+        </message>
+        <message>
+            <source>Convert Indentation to Spaces</source>
+            <translation>將縮排轉換為空格</translation>
+        </message>
+        <message>
+            <source>Convert Indentation to Tabs</source>
+            <translation>將縮排轉換為定位點</translation>
+        </message>
+        <message>
+            <source>Expand Selection</source>
+            <translation>展開選取範圍</translation>
+        </message>
+        <message>
+            <source>Shrink Selection</source>
+            <translation>縮小選取範圍</translation>
+        </message>
+        <message>
+            <source>Select Line</source>
+            <translation>選取行</translation>
+        </message>
+        <message>
+            <source>Copy Line Up</source>
+            <translation>向上複製行</translation>
+        </message>
+        <message>
+            <source>Duplicate Selection</source>
+            <translation>複製選取範圍</translation>
+        </message>
+        <message>
+            <source>Toggle Column Selection Mode</source>
+            <translation>切換資料行選取模式</translation>
+        </message>
+        <message>
+            <source>Go to Declaration</source>
+            <translation>移至宣告</translation>
+        </message>
+        <message>
+            <source>Go to Type Definition</source>
+            <translation>移至類型定義</translation>
+        </message>
+        <message>
+            <source>Go to Implementations</source>
+            <translation>前往實作</translation>
+        </message>
+        <message>
+            <source>Ctrl+F12</source>
+            <translation>Ctrl+F12</translation>
+        </message>
+        <message>
+            <source>Go to Bracket</source>
+            <translation>移至括號</translation>
+        </message>
+        <message>
+            <source>Select to Bracket</source>
+            <translation>選取至括號</translation>
+        </message>
+        <message>
+            <source>New Terminal</source>
+            <translation>新增終端機</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+`</source>
+            <translation>Ctrl+Shift+`</translation>
+        </message>
+        <message>
+            <source>Split Terminal</source>
+            <translation>分割終端機</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+5</source>
+            <translation>Ctrl+Shift+5</translation>
+        </message>
+        <message>
+            <source>Kill the Active Terminal</source>
+            <translation>終止使用中的終端機</translation>
+        </message>
+        <message>
+            <source>Rename Terminal…</source>
+            <translation>重新命名終端機…</translation>
+        </message>
+        <message>
+            <source>Focus Next Terminal</source>
+            <translation>聚焦下一個終端機</translation>
+        </message>
+        <message>
+            <source>Focus Previous Terminal</source>
+            <translation>聚焦上一個終端機</translation>
+        </message>
+        <message>
+            <source>Run Task…</source>
+            <translation>執行工作…</translation>
+        </message>
+        <message>
+            <source>Run Build Task</source>
+            <translation>執行建置工作</translation>
+        </message>
+        <message>
+            <source>Run Test Task</source>
+            <translation>執行測試工作</translation>
+        </message>
+        <message>
+            <source>Configure Tasks…</source>
+            <translation>設定工作…</translation>
+        </message>
+        <message>
+            <source>Git: Checkout to…</source>
+            <translation>Git: 簽出至…</translation>
+        </message>
+        <message>
+            <source>+ Create New Branch…</source>
+            <translation>+ 建立新分支…</translation>
+        </message>
+        <message>
+            <source>Create Branch</source>
+            <translation>建立分支</translation>
+        </message>
+        <message>
+            <source>Branch name</source>
+            <translation>分支名稱</translation>
+        </message>
+        <message>
+            <source>Select a branch to checkout</source>
+            <translation>選取要簽出的分支</translation>
+        </message>
+        <message>
+            <source>Git: Stash</source>
+            <translation>Git: 隱藏</translation>
+        </message>
+        <message>
+            <source>Stash</source>
+            <translation>隱藏</translation>
+        </message>
+        <message>
+            <source>Message (optional)</source>
+            <translation>訊息 (選擇性)</translation>
+        </message>
+        <message>
+            <source>Git: Stash (Include Untracked)</source>
+            <translation>Git: 隱藏 (包含未追蹤的檔案)</translation>
+        </message>
+        <message>
+            <source>Git: Pop Latest Stash</source>
+            <translation>Git: 快顯最新的隱藏</translation>
+        </message>
+        <message>
+            <source>There are no stashes</source>
+            <translation>沒有任何隱藏</translation>
+        </message>
+        <message>
+            <source>Pick a stash to apply</source>
+            <translation>選擇要套用的隱藏</translation>
+        </message>
+        <message>
+            <source>Pick a stash to pop</source>
+            <translation>選擇要快顯的隱藏</translation>
+        </message>
+        <message>
+            <source>Pick a stash to drop</source>
+            <translation>選擇要捨棄的隱藏</translation>
+        </message>
+        <message>
+            <source>Git: Apply Stash…</source>
+            <translation>Git: 套用隱藏…</translation>
+        </message>
+        <message>
+            <source>Git: Pop Stash…</source>
+            <translation>Git: 快顯隱藏…</translation>
+        </message>
+        <message>
+            <source>Git: Drop Stash…</source>
+            <translation>Git: 捨棄隱藏…</translation>
+        </message>
+        <message>
+            <source>Git: Toggle Blame Annotations</source>
+            <translation>Git: 切換 Blame 註解</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Accept All Current</source>
+            <translation>合併衝突: 全部接受目前項目</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Accept All Incoming</source>
+            <translation>合併衝突: 全部接受傳入項目</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Accept All Both</source>
+            <translation>合併衝突: 全部接受兩者</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Next Conflict</source>
+            <translation>合併衝突: 下一個衝突</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Previous Conflict</source>
+            <translation>合併衝突: 上一個衝突</translation>
+        </message>
+        <message>
+            <source>Select Indentation</source>
+            <translation>選取縮排</translation>
+        </message>
+        <message>
+            <source>Select End of Line Sequence</source>
+            <translation>選取行尾順序</translation>
+        </message>
+        <message>
+            <source>Select Encoding</source>
+            <translation>選取編碼</translation>
+        </message>
+        <message>
+            <source>%1: Current ↔ Incoming</source>
+            <translation>%1: 目前 ↔ 傳入</translation>
+        </message>
+        <message>
+            <source>Current Change</source>
+            <translation>目前變更</translation>
+        </message>
+        <message>
+            <source>Incoming Change</source>
+            <translation>傳入變更</translation>
+        </message>
+        <message>
+            <source>%1 (Working Tree)</source>
+            <translation>%1 (工作樹)</translation>
+        </message>
+        <message>
+            <source>%1 (Index)</source>
+            <translation>%1 (索引)</translation>
+        </message>
+        <message>
+            <source>%1 (Staged)</source>
+            <translation>%1 (已暫存)</translation>
+        </message>
+        <message>
+            <source>%1 (HEAD)</source>
+            <translation>%1 (HEAD)</translation>
+        </message>
+        <message>
+            <source>%1 (Saved ↔ Editor)</source>
+            <translation>%1 (已儲存 ↔ 編輯器)</translation>
+        </message>
+        <message>
+            <source>%1 (Saved)</source>
+            <translation>%1 (已儲存)</translation>
+        </message>
+        <message>
+            <source>%1 (Editor)</source>
+            <translation>%1 (編輯器)</translation>
+        </message>
+        <message>
+            <source>Clipboard ↔ %1</source>
+            <translation>剪貼簿 ↔ %1</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>剪貼簿</translation>
+        </message>
+        <message>
+            <source>Compare With</source>
+            <translation>比較對象</translation>
+        </message>
+        <message>
+            <source>tasks.json has an error: %1</source>
+            <translation>tasks.json 有錯誤: %1</translation>
+        </message>
+        <message>
+            <source>Task: %1</source>
+            <translation>工作: %1</translation>
+        </message>
+        <message>
+            <source>Open a folder to run its tasks</source>
+            <translation>開啟資料夾以執行其工作</translation>
+        </message>
+        <message>
+            <source>Select the task to run</source>
+            <translation>選取要執行的工作</translation>
+        </message>
+        <message>
+            <source>More…</source>
+            <translation>更多…</translation>
+        </message>
+        <message>
+            <source>Open recent folder or file</source>
+            <translation>開啟最近使用的資料夾或檔案</translation>
+        </message>
+        <message>
+            <source>Select tab size</source>
+            <translation>選取定位點大小</translation>
+        </message>
+        <message>
+            <source>Indent Using Spaces</source>
+            <translation>使用空格縮排</translation>
+        </message>
+        <message>
+            <source>Indent Using Tabs</source>
+            <translation>使用定位點縮排</translation>
+        </message>
+        <message>
+            <source>Change Tab Display Size</source>
+            <translation>變更定位點顯示大小</translation>
+        </message>
+        <message>
+            <source>Detect Indentation from Content</source>
+            <translation>從內容偵測縮排</translation>
+        </message>
+        <message>
+            <source>Select action</source>
+            <translation>選取動作</translation>
+        </message>
+        <message>
+            <source>Select end of line sequence</source>
+            <translation>選取行尾順序</translation>
+        </message>
+        <message>
+            <source>Reopen with Encoding</source>
+            <translation>以編碼重新開啟</translation>
+        </message>
+        <message>
+            <source>Reopening discards the unsaved changes in %1. Continue?</source>
+            <translation>重新開啟會捨棄 %1 中未儲存的變更。要繼續嗎?</translation>
+        </message>
+        <message>
+            <source>Some characters can't be written in %1 and were replaced.</source>
+            <translation>部分字元無法以 %1 寫入，已被取代。</translation>
+        </message>
+        <message>
+            <source>Select file encoding to reopen with</source>
+            <translation>選取重新開啟時使用的檔案編碼</translation>
+        </message>
+        <message>
+            <source>Select file encoding to save with</source>
+            <translation>選取儲存時使用的檔案編碼</translation>
+        </message>
+        <message>
+            <source>Save with Encoding</source>
+            <translation>以編碼儲存</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownPreview</name>
@@ -2717,6 +3409,33 @@ Decimal: %3</source>
         <message>
             <source>Remember my choice</source>
             <translation>記住我的選擇</translation>
+        </message>
+    </context>
+    <context>
+        <name>OpenEditorsView</name>
+        <message>
+            <source>GROUP %1</source>
+            <translation>群組 %1</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>儲存</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>關閉</translation>
+        </message>
+        <message>
+            <source>Close Others</source>
+            <translation>關閉其他</translation>
+        </message>
+        <message>
+            <source>Close All</source>
+            <translation>全部關閉</translation>
+        </message>
+        <message>
+            <source>Copy Path</source>
+            <translation>複製路徑</translation>
         </message>
     </context>
     <context>
@@ -2997,6 +3716,56 @@ Requires %1</source>
         <message>
             <source>%1 results in %2 files</source>
             <translation>%2 個檔案中有 %1 個結果</translation>
+        </message>
+        <message>
+            <source>Toggle Replace</source>
+            <translation>切換取代</translation>
+        </message>
+        <message>
+            <source>Match Case</source>
+            <translation>大小寫須相符</translation>
+        </message>
+        <message>
+            <source>Match Whole Word</source>
+            <translation>全字拼寫須相符</translation>
+        </message>
+        <message>
+            <source>Use Regular Expression</source>
+            <translation>使用規則運算式</translation>
+        </message>
+        <message>
+            <source>Replace</source>
+            <translation>取代</translation>
+        </message>
+        <message>
+            <source>Replace All</source>
+            <translation>全部取代</translation>
+        </message>
+        <message>
+            <source>Replace All (Ctrl+Alt+Enter)</source>
+            <translation>全部取代 (Ctrl+Alt+Enter)</translation>
+        </message>
+        <message>
+            <source>Files to exclude, e.g. build/*, *.min.js</source>
+            <translation>要排除的檔案，例如 build/*, *.min.js</translation>
+        </message>
+        <message>
+            <source>Invalid regular expression: %1</source>
+            <translation>無效的規則運算式: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replace all matches in %n file(s) with '%1'?</source>
+            <translation>
+                <numerusform>要將 %n 個檔案中的所有相符項目取代為「%1」嗎?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Replace All in File</source>
+            <translation>在檔案中全部取代</translation>
+        </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>關閉</translation>
         </message>
     </context>
     <context>
@@ -6177,6 +6946,170 @@ Requires %1</source>
             <source>Space between pages in pixels.</source>
             <translation>頁面之間的間距（像素）。</translation>
         </message>
+        <message>
+            <source>Emmet: Expand on Tab</source>
+            <translation>Emmet: 按 Tab 展開</translation>
+        </message>
+        <message>
+            <source>Expand Emmet abbreviations (ul&gt;li*3, .box, m10…) with Tab in HTML, CSS and similar files.</source>
+            <translation>在 HTML、CSS 等檔案中按 Tab 展開 Emmet 縮寫 (ul&gt;li*3、.box、m10…)。</translation>
+        </message>
+        <message>
+            <source>Sticky Scroll</source>
+            <translation>自黏捲動</translation>
+        </message>
+        <message>
+            <source>Keep the lines that open the current scopes (class, function, block) at the top while scrolling.</source>
+            <translation>捲動時，將開啟目前範圍 (類別、函式、區塊) 的行固定在頂端。</translation>
+        </message>
+        <message>
+            <source>Sticky Scroll Lines</source>
+            <translation>自黏捲動行數</translation>
+        </message>
+        <message>
+            <source>The most lines sticky scroll shows.</source>
+            <translation>自黏捲動最多顯示的行數。</translation>
+        </message>
+        <message>
+            <source>Bracket Pair Colorization</source>
+            <translation>括號配對著色</translation>
+        </message>
+        <message>
+            <source>Color (), [] and {} by how deeply they are nested; unmatched closing brackets are shown as errors.</source>
+            <translation>依巢狀深度為 ()、[] 和 {} 著色；不成對的右括號會顯示為錯誤。</translation>
+        </message>
+        <message>
+            <source>Local History</source>
+            <translation>本機記錄</translation>
+        </message>
+        <message>
+            <source>Keep a copy of a file every time it is saved, shown in the Timeline.</source>
+            <translation>每次儲存檔案時保留一份複本，並顯示在時間軸中。</translation>
+        </message>
+        <message>
+            <source>Local History Entries</source>
+            <translation>本機記錄項目數</translation>
+        </message>
+        <message>
+            <source>The most saved copies kept per file.</source>
+            <translation>每個檔案最多保留的複本數。</translation>
+        </message>
+        <message>
+            <source>Local History File Size</source>
+            <translation>本機記錄檔案大小</translation>
+        </message>
+        <message>
+            <source>Files larger than this (KB) are not kept in Local History.</source>
+            <translation>大於此大小 (KB) 的檔案不會保留在本機記錄中。</translation>
+        </message>
+        <message>
+            <source>EditorConfig</source>
+            <translation>EditorConfig</translation>
+        </message>
+        <message>
+            <source>Follow .editorconfig files: indentation, line endings, charset, trailing whitespace and final newline.</source>
+            <translation>遵循 .editorconfig 檔案：縮排、行尾、字元集、尾端空白與最後一行的換行。</translation>
+        </message>
+        <message>
+            <source>Default Encoding</source>
+            <translation>預設編碼</translation>
+        </message>
+        <message>
+            <source>Encoding used for files without a byte order mark that are not valid UTF-8.</source>
+            <translation>用於沒有位元組順序標記且不是有效 UTF-8 之檔案的編碼。</translation>
+        </message>
+        <message>
+            <source>UTF-8</source>
+            <translation>UTF-8</translation>
+        </message>
+        <message>
+            <source>Western (Windows 1252)</source>
+            <translation>西歐語系 (Windows 1252)</translation>
+        </message>
+        <message>
+            <source>Western (ISO 8859-1)</source>
+            <translation>西歐語系 (ISO 8859-1)</translation>
+        </message>
+        <message>
+            <source>Korean (EUC-KR / CP949)</source>
+            <translation>韓文 (EUC-KR / CP949)</translation>
+        </message>
+        <message>
+            <source>Japanese (Shift JIS)</source>
+            <translation>日文 (Shift JIS)</translation>
+        </message>
+        <message>
+            <source>Japanese (EUC-JP)</source>
+            <translation>日文 (EUC-JP)</translation>
+        </message>
+        <message>
+            <source>Simplified Chinese (GBK)</source>
+            <translation>簡體中文 (GBK)</translation>
+        </message>
+        <message>
+            <source>Simplified Chinese (GB 18030)</source>
+            <translation>簡體中文 (GB 18030)</translation>
+        </message>
+        <message>
+            <source>Traditional Chinese (Big5)</source>
+            <translation>繁體中文 (Big5)</translation>
+        </message>
+        <message>
+            <source>Cyrillic (Windows 1251)</source>
+            <translation>斯拉夫語系 (Windows 1251)</translation>
+        </message>
+        <message>
+            <source>Cyrillic (KOI8-R)</source>
+            <translation>斯拉夫語系 (KOI8-R)</translation>
+        </message>
+        <message>
+            <source>Central European (Windows 1250)</source>
+            <translation>中歐語系 (Windows 1250)</translation>
+        </message>
+        <message>
+            <source>Guess Encoding</source>
+            <translation>猜測編碼</translation>
+        </message>
+        <message>
+            <source>Open files that are not valid UTF-8 with the system's legacy encoding (for example EUC-KR on Korean Windows).</source>
+            <translation>以系統的舊版編碼 (例如繁體中文 Windows 上的 Big5) 開啟不是有效 UTF-8 的檔案。</translation>
+        </message>
+        <message>
+            <source>Open Editors</source>
+            <translation>已開啟的編輯器</translation>
+        </message>
+        <message>
+            <source>Show the OPEN EDITORS section above the folder.</source>
+            <translation>在資料夾上方顯示「已開啟的編輯器」區段。</translation>
+        </message>
+        <message>
+            <source>Timeline</source>
+            <translation>時間軸</translation>
+        </message>
+        <message>
+            <source>Show the TIMELINE section (Local History and Git commits of the active file) below the folder.</source>
+            <translation>在資料夾下方顯示「時間軸」區段 (使用中檔案的本機記錄與 Git 認可)。</translation>
+        </message>
+        <message>
+            <source>Blame Annotations</source>
+            <translation>Blame 註解</translation>
+        </message>
+        <message>
+            <source>Show who last changed the line with the cursor, when, and the commit message, after the line.</source>
+            <translation>在游標所在行之後顯示最後變更該行的人、時間與認可訊息。</translation>
+        </message>
+        <message>
+            <source>Diff Editor</source>
+            <translation>Diff 編輯器</translation>
+        </message>
+        <message>
+            <source>Ignore Leading/Trailing Whitespace</source>
+            <translation>忽略開頭/結尾空白</translation>
+        </message>
+        <message>
+            <source>Lines that differ only in leading or trailing whitespace count as unchanged.</source>
+            <translation>只有開頭或結尾空白不同的行視為未變更。</translation>
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -6272,6 +7205,41 @@ Requires %1</source>
         </message>
     </context>
     <context>
+        <name>TerminalPanel</name>
+        <message>
+            <source>New Terminal (Ctrl+Shift+`)</source>
+            <translation>新增終端機 (Ctrl+Shift+`)</translation>
+        </message>
+        <message>
+            <source>Split Terminal (Ctrl+Shift+5)</source>
+            <translation>分割終端機 (Ctrl+Shift+5)</translation>
+        </message>
+        <message>
+            <source>Kill Terminal</source>
+            <translation>終止終端機</translation>
+        </message>
+        <message>
+            <source>Rename…</source>
+            <translation>重新命名…</translation>
+        </message>
+        <message>
+            <source>Split Terminal</source>
+            <translation>分割終端機</translation>
+        </message>
+        <message>
+            <source>Terminal %1</source>
+            <translation>終端機 %1</translation>
+        </message>
+        <message>
+            <source>Rename Terminal</source>
+            <translation>重新命名終端機</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名稱</translation>
+        </message>
+    </context>
+    <context>
         <name>TerminalWidget</name>
         <message>
             <source>Stop (Ctrl+C)</source>
@@ -6304,6 +7272,85 @@ Requires %1</source>
         <message>
             <source>Stop '%1'?</source>
             <translation>要停止「%1」嗎？</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextCodec</name>
+        <message>
+            <source>Western (Windows 1252)</source>
+            <translation>西歐語系 (Windows 1252)</translation>
+        </message>
+        <message>
+            <source>Western (ISO 8859-1)</source>
+            <translation>西歐語系 (ISO 8859-1)</translation>
+        </message>
+        <message>
+            <source>Western (ISO 8859-15)</source>
+            <translation>西歐語系 (ISO 8859-15)</translation>
+        </message>
+        <message>
+            <source>Korean (EUC-KR / CP949)</source>
+            <translation>韓文 (EUC-KR / CP949)</translation>
+        </message>
+        <message>
+            <source>Japanese (Shift JIS)</source>
+            <translation>日文 (Shift JIS)</translation>
+        </message>
+        <message>
+            <source>Japanese (EUC-JP)</source>
+            <translation>日文 (EUC-JP)</translation>
+        </message>
+        <message>
+            <source>Simplified Chinese (GBK)</source>
+            <translation>簡體中文 (GBK)</translation>
+        </message>
+        <message>
+            <source>Simplified Chinese (GB 18030)</source>
+            <translation>簡體中文 (GB 18030)</translation>
+        </message>
+        <message>
+            <source>Traditional Chinese (Big5)</source>
+            <translation>繁體中文 (Big5)</translation>
+        </message>
+        <message>
+            <source>Cyrillic (Windows 1251)</source>
+            <translation>斯拉夫語系 (Windows 1251)</translation>
+        </message>
+        <message>
+            <source>Cyrillic (KOI8-R)</source>
+            <translation>斯拉夫語系 (KOI8-R)</translation>
+        </message>
+        <message>
+            <source>Central European (Windows 1250)</source>
+            <translation>中歐語系 (Windows 1250)</translation>
+        </message>
+        <message>
+            <source>Greek (Windows 1253)</source>
+            <translation>希臘文 (Windows 1253)</translation>
+        </message>
+        <message>
+            <source>Turkish (Windows 1254)</source>
+            <translation>土耳其文 (Windows 1254)</translation>
+        </message>
+        <message>
+            <source>Hebrew (Windows 1255)</source>
+            <translation>希伯來文 (Windows 1255)</translation>
+        </message>
+        <message>
+            <source>Arabic (Windows 1256)</source>
+            <translation>阿拉伯文 (Windows 1256)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (Windows 1258)</source>
+            <translation>越南文 (Windows 1258)</translation>
+        </message>
+        <message>
+            <source>Thai (Windows 874)</source>
+            <translation>泰文 (Windows 874)</translation>
+        </message>
+        <message>
+            <source>UTF-8 with BOM</source>
+            <translation>UTF-8 (含 BOM)</translation>
         </message>
     </context>
     <context>
@@ -6818,6 +7865,55 @@ Requires %1</source>
         <message>
             <source>Delete “%1”?</source>
             <translation>要刪除「%1」嗎？</translation>
+        </message>
+    </context>
+    <context>
+        <name>TimelineView</name>
+        <message>
+            <source>now</source>
+            <translation>現在</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n min ago</source>
+            <translation>
+                <numerusform>%n 分鐘前</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n hr ago</source>
+            <translation>
+                <numerusform>%n 小時前</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n day(s) ago</source>
+            <translation>
+                <numerusform>%n 天前</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>File Restored</source>
+            <translation>檔案已還原</translation>
+        </message>
+        <message>
+            <source>File Saved</source>
+            <translation>檔案已儲存</translation>
+        </message>
+        <message>
+            <source>Restore Contents</source>
+            <translation>還原內容</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>刪除</translation>
+        </message>
+        <message>
+            <source>Delete All Local History of This File</source>
+            <translation>刪除此檔案的所有本機記錄</translation>
+        </message>
+        <message>
+            <source>Copy Commit ID</source>
+            <translation>複製認可 ID</translation>
         </message>
     </context>
     <context>

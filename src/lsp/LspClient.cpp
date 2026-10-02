@@ -69,6 +69,9 @@ void LspClient::start()
 			} },
 			{ "hover", QJsonObject { { "contentFormat", QJsonArray { "plaintext", "markdown" } } } },
 			{ "definition", QJsonObject { { "linkSupport", false } } },
+			{ "declaration", QJsonObject { { "linkSupport", false } } },
+			{ "typeDefinition", QJsonObject { { "linkSupport", false } } },
+			{ "implementation", QJsonObject { { "linkSupport", false } } },
 			{ "formatting", QJsonObject { { "dynamicRegistration", false } } },
 			{ "documentSymbol", QJsonObject { { "hierarchicalDocumentSymbolSupport", true } } },
 			{ "signatureHelp", QJsonObject { { "signatureInformation", QJsonObject {
@@ -379,9 +382,9 @@ void LspClient::requestHover(const QString &path, int line, int character, std::
 	});
 }
 
-void LspClient::requestDefinition(const QString &path, int line, int character, std::function<void(QList<LspLocation>)> callback)
+void LspClient::requestDefinition(const QString &path, int line, int character, std::function<void(QList<LspLocation>)> callback, const QString &method)
 {
-	sendRequest(QStringLiteral("textDocument/definition"), textDocumentPosition(path, line, character), [callback](const QJsonValue &result) {
+	sendRequest(method, textDocumentPosition(path, line, character), [callback](const QJsonValue &result) {
 		QList<LspLocation> out;
 		QJsonArray arr = result.isArray() ? result.toArray() : QJsonArray { result };
 		for (const QJsonValue &v : arr) {

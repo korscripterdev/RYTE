@@ -42,6 +42,8 @@ Los cuatro botones de arriba a la derecha muestran u ocultan la barra lateral pr
 
 Arrastra las pestañas para reordenarlas. Con clic derecho: Cerrar, Cerrar los demás, Dividir a la derecha, Copiar ruta y Mostrar en el explorador. Un punto (●) indica cambios sin guardar. Ctrl+Tab y Ctrl+Shift+Tab cambian de pestaña; Ctrl+W cierra una.
 
+Ctrl+K Ctrl+W cierra todos los editores y Ctrl+K U cierra los guardados. **Ctrl+Shift+T** vuelve a abrir el último editor cerrado. **Ctrl+R** (Abrir reciente) muestra las carpetas y archivos recientes; Archivo › Nueva ventana (Ctrl+Shift+N) abre otra ventana.
+
 ## Paleta de comandos y apertura rápida
 
 - **Ctrl+P** — busca un archivo por nombre. Escribe `:` y un número para ir a una línea.
@@ -59,6 +61,10 @@ El cuadro de búsqueda de la parte superior (*centro de comandos*) también abre
 - Arrastra archivos y carpetas para moverlos (con una confirmación que puedes desactivar).
 - Los nombres se colorean según su estado en Git: modificado, agregado, sin seguimiento, eliminado.
 - Archivos ocultos, nombres excluidos (*Archivos › Excluir*, admite comodines), orden, iconos, sangría y espaciado están en Configuración › Explorador.
+
+- **EDITORES ABIERTOS** (encima de la carpeta) lista los archivos abiertos por grupo de editores; ● marca los no guardados y × los cierra.
+- **ESCALA DE TIEMPO** (debajo de la carpeta) muestra el historial local y los commits de Git del archivo activo. Haz clic en una entrada para compararla con el archivo actual; clic derecho para restaurarla.
+- Clic derecho en un archivo › **Seleccionar para comparar** y luego clic derecho en otro › **Comparar con '…'** para abrirlos en el editor de diferencias.
 
 # Editar código
 
@@ -96,6 +102,46 @@ Ctrl+F abre la barra de búsqueda y Ctrl+H añade Reemplazar. Activa *Coincidir 
 
 Ctrl+= y Ctrl+- cambian el tamaño de la fuente del editor; Ctrl+0 lo restablece. Ctrl+rueda hace lo mismo. Alt+rueda desplaza más rápido.
 
+## Selecciones, líneas y corchetes
+
+- **Expandir / Reducir selección** (Shift+Alt+Right / Left) amplía la selección a la palabra, la cadena, los corchetes, la línea y el bloque. **Seleccionar línea** es Ctrl+L.
+- **Copiar línea arriba / abajo** (Shift+Alt+Up / Down), **Insertar línea debajo / arriba** (Ctrl+Enter / Ctrl+Shift+Enter), **Unir líneas**, **Duplicar selección**.
+- Editar › **Líneas**: ordenar ascendente o descendente, invertir, eliminar duplicadas, recortar espacios finales, convertir la sangría en espacios o tabulaciones.
+- Editar › **Transformar**: MAYÚSCULAS, minúsculas, Título, snake_case, camelCase, PascalCase y kebab-case.
+- **Ir al corchete** (Ctrl+Shift+\) salta al corchete correspondiente; *Seleccionar hasta el corchete* selecciona su contenido. *Alternar modo de selección de columna* hace rectangulares las selecciones con el ratón y Shift+flechas.
+
+## Emmet
+
+En archivos HTML, CSS y similares, escribe una abreviatura y pulsa **Tab**: `ul>li.item$*3` se convierte en una lista de tres elementos, `!` en una página HTML, `.box` en un div y `m10` en `margin: 10px;`. Admite `>`, `+`, `^`, `*N`, numeración con `$`, `#id`, `.class`, `[attr]`, `{text}`, grupos y `lorem`. Desactívalo con *Emmet: Expandir con Tab*.
+
+## Desplazamiento fijo y colores de corchetes
+
+Al desplazarte, las líneas que abren la clase, la función y los bloques actuales se quedan arriba del editor; haz clic en una para ir a ella (*Desplazamiento fijo*). Los corchetes se colorean por nivel de anidamiento y los de cierre sin pareja se muestran como errores (*Colorización de pares de corchetes*).
+
+## Codificaciones, fin de línea y EditorConfig
+
+- Haz clic en la codificación de la barra de estado para **Volver a abrir con codificación** o **Guardar con codificación**: UTF-8, UTF-8 con BOM, UTF-16, Windows 1252, ISO 8859-1/15, EUC-KR, Shift JIS, GBK, Big5 y más. Con *Adivinar codificación* activado, los archivos que no son UTF-8 válido se abren con la codificación del sistema.
+- Haz clic en LF/CRLF para cambiar el fin de línea y en la sangría para cambiar entre tabulaciones y espacios, cambiar el tamaño o volver a detectarla.
+- Se siguen los archivos **.editorconfig**: `indent_style`, `indent_size`, `tab_width`, `end_of_line`, `charset`, `trim_trailing_whitespace` e `insert_final_newline` (*Archivos › EditorConfig*).
+
+# Comparar archivos
+
+El editor de diferencias muestra dos versiones lado a lado y resalta las líneas y caracteres cambiados; F7 y Shift+F7 van al cambio siguiente y anterior. El lado derecho se puede editar cuando es un archivo. Ábrelo desde:
+
+- Archivo › **Comparar**: el archivo activo con su versión guardada (Ctrl+K D), con el portapapeles (Ctrl+K C) o con otro archivo.
+- Control de código fuente: haz clic en un archivo cambiado (árbol de trabajo o almacenado provisionalmente).
+- Explorador: *Seleccionar para comparar* y *Comparar con '…'*; entradas de la escala de tiempo.
+
+*Editor de diferencias › Ignorar espacios iniciales y finales* oculta los cambios solo de espacios.
+
+# Métodos abreviados de teclado
+
+**Ctrl+K Ctrl+S** abre el editor de métodos abreviados. Busca por nombre de comando o tecla, o pulsa **Grabar teclas** y una combinación para ver qué la usa. Haz doble clic en un comando (o clic derecho › Cambiar enlace de teclado) y pulsa hasta dos acordes como Ctrl+K Ctrl+X; los conflictos se muestran antes de aceptar. Con clic derecho puedes agregar, quitar o restablecer un enlace, o copiar el id. del comando. Tus enlaces se guardan en `keybindings.json` (*Abrir métodos abreviados de teclado (JSON)*), con el mismo formato que VS Code; un `-` delante del comando quita una tecla predefinida.
+
+# Historial local
+
+Cada vez que guardas, RYTE conserva una copia del archivo. La sección ESCALA DE TIEMPO del Explorador muestra esas copias junto con los commits de Git del archivo: haz clic en una para comparar y clic derecho para restaurarla o eliminar el historial. El número de copias y el tamaño máximo de archivo están en Configuración › Archivos (*Historial local*).
+
 # Inteligencia de código
 
 RYTE inicia un servidor de lenguaje para los lenguajes que conoce y lo descarga la primera vez que hace falta:
@@ -119,6 +165,8 @@ Con el servidor en marcha tienes:
 
 La barra de estado muestra el estado de cada servidor. *Ejecutar › Reiniciar servidor de lenguaje* lo reinicia. En Configuración › Servidores de lenguaje puedes desactivarlos, indicar tu propio ejecutable o pasar argumentos. Sin servidor, RYTE sigue sugiriendo palabras del documento y palabras clave.
 
+- **Ir a la declaración**, **Ir a la definición de tipo** e **Ir a implementaciones** (Ctrl+F12) están en el menú Ir y en el menú contextual del editor.
+
 ## Lenguajes y fragmentos
 
 El resaltado cubre más de 350 lenguajes. Cambia el lenguaje del archivo con Ctrl+K M o haciendo clic en el lenguaje de la barra de estado. Los fragmentos aparecen en la lista de sugerencias y se expanden con Tab.
@@ -129,6 +177,8 @@ El resaltado cubre más de 350 lenguajes. Cambia el lenguaje del archivo con Ctr
 - RYTE detecta el sistema de compilación de la carpeta: CMake (con Ninja si está disponible), Gradle (Groovy y Kotlin DSL), Maven, .NET y Python. La vista **Proyecto** muestra las herramientas detectadas y las tareas de Gradle.
 - **Ejecutar archivo actual** compila y ejecuta un único archivo: C, C++, C#, Java, Kotlin, Python, JavaScript, Go, Rust y más.
 - La salida aparece en el terminal. Tipo y carpeta de compilación, argumentos de CMake/Gradle, el estándar de C++ y las opciones del compilador están en Configuración › Ejecución y compilación.
+
+- **Tareas**: Terminal › Ejecutar tarea… ejecuta una tarea de `.vscode/tasks.json` (formato de VS Code: `command`, `args`, `options.cwd`, `env`, ajustes por sistema operativo, variables como `${workspaceFolder}` y `dependsOn`). La tarea de compilación predeterminada se ejecuta con Ctrl+Shift+B y la de prueba con *Ejecutar tarea de prueba*. *Configurar tareas…* crea el archivo.
 
 # Depuración
 
@@ -150,6 +200,8 @@ El resaltado cubre más de 350 lenguajes. Cambia el lenguaje del archivo con Ctr
 
 El panel del terminal (Ctrl+`) ejecuta comandos en tu shell: cmd.exe en Windows por defecto, o PowerShell, Git Bash o el que pongas en *Terminal › Shell*. Arriba y Abajo recuperan comandos anteriores, Ctrl+C detiene el comando y `cd` cambia de carpeta. Los programas que leen entrada (`input()` de Python, el REPL) reciben lo que escribes. Colores, barras de progreso y salida UTF-8 se muestran correctamente. Fuente, historial, variables de entorno y más están en Configuración › Terminal.
 
+Abre varios terminales con **Ctrl+Shift+`** (Nuevo terminal) y divide uno con **Ctrl+Shift+5**. La lista de la derecha cambia de terminal; clic derecho para cambiar el nombre o terminarlo. Si el terminal activo está ocupado, Ejecutar y Compilar usan otro terminal.
+
 # Control de código fuente (Git)
 
 La vista Control de código fuente (Ctrl+Shift+G) muestra los cambios preparados y los cambios:
@@ -162,9 +214,16 @@ La vista Control de código fuente (Ctrl+Shift+G) muestra los cambios preparados
 
 Recuperación automática, extraer con rebase, aviso de longitud del mensaje y más en Configuración › Git.
 
+- **Blame**: la línea del cursor muestra quién la cambió por última vez, cuándo y el mensaje del commit (*Git › Anotaciones de Blame*, se alterna con *Git: Alternar anotaciones de Blame*).
+- **Guardado provisional (stash)**: menú Git › Guardar provisionalmente, Guardar provisionalmente (incluir sin seguimiento), Aplicar y quitar el último, y Aplicar / Aplicar y quitar / Descartar… para elegir uno. *Git: Desproteger en…* cambia a una rama o crea una nueva.
+- **Conflictos de fusión**: los bloques en conflicto se resaltan con *Aceptar cambio actual | Aceptar cambio entrante | Aceptar ambos cambios | Comparar cambios* encima. El menú Git también acepta todo un lado y va al conflicto siguiente o anterior.
+- Haz clic en un archivo cambiado para abrirlo en el editor de diferencias.
+
 # Búsqueda
 
 Buscar (Ctrl+Shift+F) recorre todos los archivos de la carpeta. Activa mayúsculas y expresiones regulares y limita a archivos como `*.cpp, *.h`. Los resultados se agrupan por archivo; haz clic para abrirlo en esa línea. Carpetas excluidas, máximo de resultados y tamaño máximo están en Configuración › Buscar.
+
+Haz clic en la flecha a la izquierda del cuadro de búsqueda (o pulsa Ctrl+Shift+H) para **reemplazar en archivos**. Las expresiones regulares pueden usar grupos `$1`. Reemplaza un resultado, todo un archivo o todo; los archivos abiertos se cambian en el editor (un solo paso de deshacer) y también se busca el texto sin guardar. *Solo palabras completas* y el campo *archivos para excluir* acotan la búsqueda.
 
 # Visor de imágenes
 

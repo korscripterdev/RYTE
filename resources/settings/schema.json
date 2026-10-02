@@ -624,6 +624,14 @@
 					"max": 10000
 				},
 				{
+					"key": "emmet.triggerExpansionOnTab",
+					"type": "bool",
+					"default": true,
+					"title": "Emmet: Expand on Tab",
+					"description": "Expand Emmet abbreviations (ul>li*3, .box, m10…) with Tab in HTML, CSS and similar files.",
+					"perLanguage": true
+				},
+				{
 					"key": "editor.snippets",
 					"type": "bool",
 					"default": true,
@@ -1072,6 +1080,38 @@
 					]
 				},
 				{
+					"key": "workbench.localHistory.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Local History",
+					"description": "Keep a copy of a file every time it is saved, shown in the Timeline."
+				},
+				{
+					"key": "workbench.localHistory.maxFileEntries",
+					"type": "int",
+					"default": 50,
+					"title": "Local History Entries",
+					"description": "The most saved copies kept per file.",
+					"min": 1,
+					"max": 1000
+				},
+				{
+					"key": "workbench.localHistory.maxFileSize",
+					"type": "int",
+					"default": 256,
+					"title": "Local History File Size",
+					"description": "Files larger than this (KB) are not kept in Local History.",
+					"min": 1,
+					"max": 10240
+				},
+				{
+					"key": "files.editorConfig",
+					"type": "bool",
+					"default": true,
+					"title": "EditorConfig",
+					"description": "Follow .editorconfig files: indentation, line endings, charset, trailing whitespace and final newline."
+				},
+				{
 					"key": "files.encoding",
 					"type": "enum",
 					"default": "utf8",
@@ -1244,6 +1284,20 @@
 					"default": true,
 					"title": "Auto Reveal",
 					"description": "Select the active file in the explorer."
+				},
+				{
+					"key": "explorer.openEditors.visible",
+					"type": "bool",
+					"default": true,
+					"title": "Open Editors",
+					"description": "Show the OPEN EDITORS section above the folder."
+				},
+				{
+					"key": "explorer.timeline.visible",
+					"type": "bool",
+					"default": true,
+					"title": "Timeline",
+					"description": "Show the TIMELINE section (Local History and Git commits of the active file) below the folder."
 				},
 				{
 					"key": "explorer.sortOrder",
@@ -2175,6 +2229,13 @@
 					"default": "",
 					"title": "Git Executable",
 					"description": "Path to git. Empty finds it on PATH."
+				},
+				{
+					"key": "git.blame.editorDecoration.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Blame Annotations",
+					"description": "Show who last changed the line with the cursor, when, and the commit message, after the line."
 				},
 				{
 					"key": "git.autofetch",

@@ -42,6 +42,8 @@ Les quatre boutons en haut à droite affichent ou masquent la barre latérale pr
 
 Glissez les onglets pour les réorganiser. Clic droit : Fermer, Fermer les autres, Fractionner à droite, Copier le chemin et Révéler dans l’explorateur. Un point (●) signale des modifications non enregistrées. Ctrl+Tab et Ctrl+Shift+Tab changent d’onglet ; Ctrl+W en ferme un.
 
+Ctrl+K Ctrl+W ferme tous les éditeurs et Ctrl+K U ferme ceux qui sont enregistrés. **Ctrl+Shift+T** rouvre le dernier éditeur fermé. **Ctrl+R** (Ouvrir les éléments récents) liste les dossiers et fichiers récents ; Fichier › Nouvelle fenêtre (Ctrl+Shift+N) ouvre une autre fenêtre.
+
 ## Palette de commandes et ouverture rapide
 
 - **Ctrl+P** — trouver un fichier par son nom. Tapez `:` suivi d’un nombre pour aller à une ligne.
@@ -59,6 +61,10 @@ La zone de recherche en haut de la fenêtre (*centre de commandes*) ouvre aussi 
 - Glissez fichiers et dossiers pour les déplacer (avec une confirmation désactivable).
 - Les noms sont colorés selon leur état Git : modifié, ajouté, non suivi, supprimé.
 - Fichiers cachés, noms exclus (*Fichiers › Exclure*, caractères génériques acceptés), tri, icônes, retrait et espacement : Paramètres › Explorateur.
+
+- **ÉDITEURS OUVERTS** (au-dessus du dossier) liste les fichiers ouverts par groupe d'éditeurs ; ● marque ceux non enregistrés et × les ferme.
+- **CHRONOLOGIE** (sous le dossier) affiche l'historique local et les commits Git du fichier actif. Cliquez sur une entrée pour la comparer au fichier actuel ; clic droit pour la restaurer.
+- Clic droit sur un fichier › **Sélectionner pour comparer**, puis clic droit sur un autre › **Comparer avec '…'** pour les ouvrir dans l'éditeur de différences.
 
 # Modifier du code
 
@@ -96,6 +102,46 @@ Ctrl+F ouvre la barre de recherche et Ctrl+H ajoute Remplacer. Activez *Respecte
 
 Ctrl+= et Ctrl+- changent la taille de police de l’éditeur, Ctrl+0 la réinitialise. Ctrl+molette fait de même. Alt+molette défile plus vite.
 
+## Sélections, lignes et crochets
+
+- **Développer / Réduire la sélection** (Shift+Alt+Right / Left) étend la sélection au mot, à la chaîne, aux crochets, à la ligne et au bloc. **Sélectionner la ligne** : Ctrl+L.
+- **Copier la ligne au-dessus / en dessous** (Shift+Alt+Up / Down), **Insérer une ligne en dessous / au-dessus** (Ctrl+Enter / Ctrl+Shift+Enter), **Joindre les lignes**, **Dupliquer la sélection**.
+- Édition › **Lignes** : trier par ordre croissant ou décroissant, inverser, supprimer les doublons, supprimer les espaces de fin, convertir la mise en retrait en espaces ou en tabulations.
+- Édition › **Transformer** : MAJUSCULES, minuscules, Titre, snake_case, camelCase, PascalCase et kebab-case.
+- **Atteindre le crochet** (Ctrl+Shift+\) saute au crochet correspondant ; *Sélectionner jusqu'au crochet* sélectionne son contenu. *Mode de sélection de colonne* rend rectangulaires les sélections à la souris et avec Maj+flèches.
+
+## Emmet
+
+Dans les fichiers HTML, CSS et similaires, tapez une abréviation puis **Tab** : `ul>li.item$*3` devient une liste de trois éléments, `!` une page HTML, `.box` un div, `m10` `margin: 10px;`. Prend en charge `>`, `+`, `^`, `*N`, la numérotation `$`, `#id`, `.class`, `[attr]`, `{text}`, les groupes et `lorem`. Désactivez-le avec *Emmet : Développer avec Tab*.
+
+## Défilement adhérent et couleurs des crochets
+
+Pendant le défilement, les lignes qui ouvrent la classe, la fonction et les blocs actuels restent en haut de l'éditeur ; cliquez sur l'une pour y aller (*Défilement adhérent*). Les crochets sont colorés selon leur imbrication et les crochets fermants sans paire sont signalés comme erreurs (*Colorisation des paires de crochets*).
+
+## Encodages, fins de ligne et EditorConfig
+
+- Cliquez sur l'encodage dans la barre d'état pour **Rouvrir avec l'encodage** ou **Enregistrer avec l'encodage** : UTF-8, UTF-8 avec BOM, UTF-16, Windows 1252, ISO 8859-1/15, EUC-KR, Shift JIS, GBK, Big5 et d'autres. Avec *Deviner l'encodage*, les fichiers qui ne sont pas de l'UTF-8 valide s'ouvrent avec l'encodage du système.
+- Cliquez sur LF/CRLF pour changer les fins de ligne et sur la mise en retrait pour passer des tabulations aux espaces, changer la taille ou la redétecter.
+- Les fichiers **.editorconfig** sont respectés : `indent_style`, `indent_size`, `tab_width`, `end_of_line`, `charset`, `trim_trailing_whitespace` et `insert_final_newline` (*Fichiers › EditorConfig*).
+
+# Comparer des fichiers
+
+L'éditeur de différences affiche deux versions côte à côte en surlignant les lignes et caractères modifiés ; F7 et Maj+F7 passent à la modification suivante et précédente. Le côté droit est modifiable quand c'est un fichier. Ouvrez-le depuis :
+
+- Fichier › **Comparer** : le fichier actif avec sa version enregistrée (Ctrl+K D), avec le presse-papiers (Ctrl+K C) ou avec un autre fichier.
+- Contrôle de code source : cliquez sur un fichier modifié (arbre de travail ou indexé).
+- Explorateur : *Sélectionner pour comparer* et *Comparer avec '…'* ; entrées de la chronologie.
+
+*Éditeur de différences › Ignorer les espaces de début et de fin* masque les modifications d'espaces uniquement.
+
+# Raccourcis clavier
+
+**Ctrl+K Ctrl+S** ouvre l'éditeur de raccourcis clavier. Recherchez par nom de commande ou par touche, ou cliquez sur **Enregistrer les touches** et appuyez sur une combinaison pour voir ce qui l'utilise. Double-cliquez sur une commande (ou clic droit › Modifier la combinaison de touches) et appuyez sur jusqu'à deux combinaisons comme Ctrl+K Ctrl+X ; les conflits s'affichent avant validation. Le clic droit permet d'ajouter, supprimer ou réinitialiser une combinaison, ou de copier l'ID de la commande. Vos combinaisons sont enregistrées dans `keybindings.json` (*Ouvrir les raccourcis clavier (JSON)*), au même format que VS Code ; un `-` devant la commande supprime une touche intégrée.
+
+# Historique local
+
+À chaque enregistrement, RYTE conserve une copie du fichier. La section CHRONOLOGIE de l'Explorateur liste ces copies avec les commits Git du fichier : cliquez pour comparer, clic droit pour restaurer ou supprimer l'historique. Le nombre de copies et la taille maximale des fichiers sont dans Paramètres › Fichiers (*Historique local*).
+
 # Intelligence du code
 
 RYTE démarre un serveur de langage pour les langages qu’il connaît et le télécharge la première fois qu’il est nécessaire :
@@ -119,6 +165,8 @@ Avec un serveur actif vous obtenez :
 
 La barre d’état indique l’état de chaque serveur. *Exécuter › Redémarrer le serveur de langage* le redémarre. Dans Paramètres › Serveurs de langage, vous pouvez les désactiver, indiquer votre propre exécutable ou ajouter des arguments. Sans serveur, RYTE propose quand même les mots du document et les mots-clés.
 
+- **Atteindre la déclaration**, **Atteindre la définition de type** et **Atteindre les implémentations** (Ctrl+F12) sont dans le menu Atteindre et le menu contextuel de l'éditeur.
+
 ## Langages et extraits
 
 La coloration couvre plus de 350 langages. Changez le langage du fichier avec Ctrl+K M ou en cliquant sur le langage dans la barre d’état. Les extraits apparaissent dans les suggestions et se développent avec Tab.
@@ -129,6 +177,8 @@ La coloration couvre plus de 350 langages. Changez le langage du fichier avec Ct
 - RYTE détecte le système de compilation du dossier : CMake (avec Ninja si disponible), Gradle (Groovy et Kotlin DSL), Maven, .NET et Python. La vue **Projet** affiche les outils détectés et les tâches Gradle.
 - **Exécuter le fichier actuel** compile et exécute un seul fichier : C, C++, C#, Java, Kotlin, Python, JavaScript, Go, Rust et d’autres.
 - La sortie s’affiche dans le terminal. Type et dossier de compilation, arguments CMake/Gradle, norme C++ et options du compilateur : Paramètres › Exécution et compilation.
+
+- **Tâches** : Terminal › Exécuter la tâche… exécute une tâche de `.vscode/tasks.json` (format VS Code : `command`, `args`, `options.cwd`, `env`, réglages par système, variables comme `${workspaceFolder}` et `dependsOn`). La tâche de génération par défaut se lance avec Ctrl+Shift+B et la tâche de test par défaut avec *Exécuter la tâche de test*. *Configurer les tâches…* crée le fichier.
 
 # Débogage
 
@@ -150,6 +200,8 @@ La coloration couvre plus de 350 langages. Changez le langage du fichier avec Ct
 
 Le panneau du terminal (Ctrl+`) exécute des commandes dans votre shell : cmd.exe sous Windows par défaut, ou PowerShell, Git Bash ou celui défini dans *Terminal › Shell*. Haut et Bas rappellent les commandes, Ctrl+C arrête la commande et `cd` change de dossier. Les programmes qui lisent une saisie (`input()` de Python, le REPL) reçoivent ce que vous tapez. Couleurs, barres de progression et sortie UTF-8 s’affichent correctement. Police, historique, variables d’environnement et plus : Paramètres › Terminal.
 
+Ouvrez plusieurs terminaux avec **Ctrl+Shift+`** (Nouveau terminal) et divisez-en un avec **Ctrl+Shift+5**. La liste de droite permet de changer de terminal ; clic droit pour le renommer ou le tuer. Quand le terminal actif est occupé, Exécuter et Générer utilisent un autre terminal.
+
 # Contrôle de code source (Git)
 
 La vue Contrôle de code source (Ctrl+Shift+G) affiche les modifications indexées et les modifications :
@@ -162,9 +214,16 @@ La vue Contrôle de code source (Ctrl+Shift+G) affiche les modifications indexé
 
 Récupération automatique, tirage avec rebase, avertissement de longueur du message et plus : Paramètres › Git.
 
+- **Blame** : la ligne du curseur affiche qui l'a modifiée en dernier, quand, et le message du commit (*Git › Annotations Blame*, à basculer avec *Git : Afficher/masquer les annotations Blame*).
+- **Remise (stash)** : menu Git › Remiser, Remiser (avec les fichiers non suivis), Appliquer et supprimer la dernière remise, et Appliquer / Appliquer et supprimer / Supprimer une remise… pour en choisir une. *Git : Extraire vers…* passe à une branche ou en crée une.
+- **Conflits de fusion** : les blocs en conflit sont surlignés avec *Accepter la modification actuelle | Accepter la modification entrante | Accepter les deux modifications | Comparer les modifications* au-dessus. Le menu Git accepte aussi tout un côté et passe au conflit suivant ou précédent.
+- Cliquez sur un fichier modifié pour l'ouvrir dans l'éditeur de différences.
+
 # Recherche
 
 Rechercher (Ctrl+Shift+F) parcourt tous les fichiers du dossier. Activez la casse et les expressions régulières, et limitez à des fichiers comme `*.cpp, *.h`. Les résultats sont groupés par fichier ; cliquez pour ouvrir à la bonne ligne. Dossiers exclus, nombre maximal de résultats et taille maximale : Paramètres › Recherche.
+
+Cliquez sur la flèche à gauche du champ de recherche (ou Ctrl+Shift+H) pour **remplacer dans les fichiers**. Les expressions régulières peuvent utiliser des groupes `$1`. Remplacez un résultat, tout un fichier ou tout ; les fichiers ouverts sont modifiés dans l'éditeur (une seule annulation) et le texte non enregistré est aussi recherché. *Mot entier* et le champ *fichiers à exclure* affinent la recherche.
 
 # Visionneuse d’images
 

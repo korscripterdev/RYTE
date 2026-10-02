@@ -412,6 +412,102 @@ void GitService::showFile(const QString &revision, const QString &absolutePath, 
 	proc->start(git, { QStringLiteral("show"), revision + QLatin1Char(':') + relative });
 }
 
+void GitService::blame(const QString &absolutePath, std::function<void(QHash<int, GitBlameLine>)> callback)
+{
+	const QString relative = QDir(m_root).relativeFilePath(absolutePath);
+	run({ QStringLiteral("--no-optional-locks"), QStringLiteral("blame"), QStringLiteral("--porcelain"), QStringLiteral("--"), relative },
+		[callback](bool ok, const QString &out) {
+			QHash<int, GitBlameLine> lines;
+			if (!ok) {
+				callback(lines);
+				return;
+			}
+			// Porcelain: "<hash> <orig> <final> [<count>]", then headers the first time a commit appears, then "\t<line>".
+			QHash<QString, GitBlameLine> commits;
+			QString hash;
+			int finalLine = 0;
+			for (const QString &row : out.split(QLatin1Char('\n'))) {
+				if (row.startsWith(QLatin1Char('\t'))) {
+					lines.insert(finalLine - 1, commits.value(hash));
+					continue;
+				}
+				const QStringList parts = row.split(QLatin1Char(' '));
+				if (parts.size() >= 3 && parts[0].size() == 40) {
+					hash = parts[0];
+					finalLine = parts[2].toInt();
+					if (!commits.contains(hash)) {
+						commits[hash].hash = hash;
+					}
+				} else if (row.startsWith(QLatin1String("author "))) {
+					commits[hash].author = row.mid(7);
+				} else if (row.startsWith(QLatin1String("author-time "))) {
+					commits[hash].time = QDateTime::fromSecsSinceEpoch(row.mid(12).toLongLong());
+				} else if (row.startsWith(QLatin1String("summary "))) {
+					commits[hash].summary = row.mid(8);
+				}
+			}
+			callback(lines);
+		},
+		true);
+}
+
+void GitService::stash(const QString &message, bool includeUntracked)
+{
+	QStringList args { QStringLiteral("stash"), QStringLiteral("push") };
+	if (includeUntracked) {
+		args << QStringLiteral("--include-untracked");
+	}
+	if (!message.isEmpty()) {
+		args << QStringLiteral("-m") << message;
+	}
+	run(args, [this](bool ok, const QString &out) {
+		emit operationFinished(tr("Stash"), ok, out.trimmed());
+		refresh();
+	});
+}
+
+void GitService::stashList(std::function<void(QStringList)> callback)
+{
+	run({ QStringLiteral("stash"), QStringLiteral("list") }, [callback](bool, const QString &out) {
+		callback(out.split(QLatin1Char('\n'), Qt::SkipEmptyParts));
+	}, true);
+}
+
+void GitService::stashApply(const QString &ref, bool pop)
+{
+	run({ QStringLiteral("stash"), pop ? QStringLiteral("pop") : QStringLiteral("apply"), ref }, [this](bool ok, const QString &out) {
+		emit operationFinished(tr("Stash"), ok, out.trimmed());
+		refresh();
+	});
+}
+
+void GitService::stashDrop(const QString &ref)
+{
+	run({ QStringLiteral("stash"), QStringLiteral("drop"), ref }, [this](bool ok, const QString &out) {
+		emit operationFinished(tr("Stash"), ok, out.trimmed());
+	});
+}
+
+void GitService::log(const QString &absolutePath, int count, std::function<void(QList<GitCommit>)> callback)
+{
+	const QString relative = QDir(m_root).relativeFilePath(absolutePath);
+	run({ QStringLiteral("log"), QStringLiteral("--follow"), QStringLiteral("-n"), QString::number(count),
+			QStringLiteral("--format=%H%x1f%an%x1f%at%x1f%s"), QStringLiteral("--"), relative },
+		[callback](bool ok, const QString &out) {
+			QList<GitCommit> commits;
+			if (ok) {
+				for (const QString &line : out.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+					const QStringList f = line.split(QChar(0x1f));
+					if (f.size() >= 4) {
+						commits << GitCommit { f[0], f[1], QDateTime::fromSecsSinceEpoch(f[2].toLongLong()), f[3] };
+					}
+				}
+			}
+			callback(commits);
+		},
+		true);
+}
+
 void GitService::remotes(std::function<void(QString)> callback)
 {
 	run({ QStringLiteral("remote"), QStringLiteral("-v") }, [callback](bool, const QString &out) { callback(out); }, true);

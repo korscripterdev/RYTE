@@ -29,22 +29,26 @@ Work is split into phases; each phase ships as a buildable app.
 ## Phase 4 — Workspace & settings
 - ✅ 337 schema-driven settings, `settings.json` (with per-language overrides) alongside a searchable settings UI
 - ✅ Python interpreter selection, environment activation, REPL
-- Real PTY terminal (ConPTY / forkpty) with multiple and split terminals
-- Keyboard shortcuts editor
-- `tasks.json` tasks, problem matchers
-- Search & replace across files, include/exclude globs, search editor
-- User snippets, multi-root workspaces, file/folder compare (diff editor side by side)
+- ✅ Multiple and split terminals; still open: real PTY (ConPTY / forkpty)
+- ✅ Keyboard shortcuts editor with `keybindings.json`
+- ✅ `tasks.json` tasks (dependsOn, per-OS, variables); still open: problem matchers
+- ✅ Search & replace across files, include/exclude globs; still open: search editor
+- ✅ File compare (side-by-side diff editor), Local History, Open Editors, EditorConfig, file encodings
+- User snippets, multi-root workspaces
 
 ## Phase 5 — Advanced language features
-- Semantic highlighting, inlay hints, code lens, sticky scroll
+- ✅ Sticky scroll, bracket pair colorization, Emmet for HTML/CSS, go to declaration / type definition / implementation
+- ✅ Expand/shrink selection, line and case transforms, go to bracket, column selection mode
+- Semantic highlighting, inlay hints, code lens
 - Call/type hierarchy, workspace symbols, document highlights, linked editing
-- Bracket pair colorization, emmet for HTML/CSS
 
 ## Phase 6 — Git & collaboration
-- Blame, file history / timeline, merge conflict editor, stash, tags, graph view
+- ✅ Blame annotations, timeline, merge conflict actions, stash, checkout to branch
+- Tags, graph view
 - GitHub pull requests & issues (optional)
 
 ## Phase 7 — Polish
 - ✅ UI translations: English + 9 languages (ko, ja, zh_CN, zh_TW, es, fr, de, ru, pt_BR)
 - Accessibility, auto-update, crash reporting
-- Signed & notarized macOS builds, Windows installer
+- ✅ Windows installer and macOS DMG
+- Signed & notarized macOS builds

@@ -17,6 +17,7 @@
 #include <QRegularExpression>
 #include <QSaveFile>
 #include "core/Settings.h"
+#include "core/LocalHistory.h"
 #include "core/TextCodec.h"
 
 #include <QSettings>
@@ -201,7 +202,7 @@ void CodeEditorTab::setupEditor()
 		if (key.startsWith(QLatin1String("editor.breadcrumbs"))) {
 			m_lastCrumbSymbol = QStringLiteral("\x01");
 			updateBreadcrumbs();
-		} else if (key == QLatin1String("editor.gitDecorations")) {
+		} else if (key == QLatin1String("editor.gitDecorations") || key == QLatin1String("git.blame.editorDecoration.enabled")) {
 			refreshGitGutter();
 		}
 	});
@@ -371,6 +372,18 @@ bool CodeEditorTab::load()
 		m_editor->setProperty("ryteDetectedTab", spaceLines >= tabLines ? best : Settings::intValue("editor.tabSize", m_editor->language().id));
 	}
 	m_editor->setPlainText(text);
+	// .editorconfig: indentation now, line endings / charset / whitespace rules when saving.
+	m_editorConfig = Settings::boolValue("files.editorConfig") ? EditorConfig::forFile(m_path) : EditorConfig::Properties();
+	if (m_editorConfig.endOfLine == QLatin1String("crlf") || m_editorConfig.endOfLine == QLatin1String("lf")) {
+		m_crlf = m_editorConfig.endOfLine == QLatin1String("crlf");
+	}
+	if (!m_editorConfig.indentStyle.isEmpty() || m_editorConfig.indentSize > 0) {
+		const bool spaces = m_editorConfig.indentStyle.isEmpty() ? m_editor->options().insertSpaces : m_editorConfig.indentStyle != QLatin1String("tab");
+		const int size = spaces ? (m_editorConfig.indentSize > 0 ? m_editorConfig.indentSize : m_editor->options().tabSize)
+								: (m_editorConfig.tabWidth > 0 ? m_editorConfig.tabWidth : m_editor->options().tabSize);
+		m_editor->setProperty("ryteIndentTab", size);
+		m_editor->setProperty("ryteIndentSpaces", spaces);
+	}
 	m_editor->applySettings();
 	m_editor->document()->setModified(false);
 	return true;
@@ -416,7 +429,9 @@ bool CodeEditorTab::save()
 		return true;
 	}
 	QString text = m_editor->toPlainText();
-	if (Settings::boolValue("files.trimTrailingWhitespace", lang)) {
+	const bool trimTrailing = m_editorConfig.trimTrailingWhitespace >= 0 ? m_editorConfig.trimTrailingWhitespace == 1
+																		 : Settings::boolValue("files.trimTrailingWhitespace", lang);
+	if (trimTrailing) {
 		QStringList lines = text.split(QLatin1Char('\n'));
 		for (QString &l : lines) {
 			qsizetype end = l.size();
@@ -448,7 +463,8 @@ bool CodeEditorTab::save()
 		}
 	}
 	const bool trimFinal = Settings::boolValue("files.trimFinalNewlines", lang);
-	const bool insertFinal = Settings::boolValue("files.insertFinalNewline", lang);
+	const bool insertFinal = m_editorConfig.insertFinalNewline >= 0 ? m_editorConfig.insertFinalNewline == 1
+																	 : Settings::boolValue("files.insertFinalNewline", lang);
 	if (trimFinal || insertFinal) {
 		QString fixed = text;
 		if (trimFinal) {
@@ -480,6 +496,17 @@ bool CodeEditorTab::save()
 	} else if (eol == QLatin1String("crlf")) {
 		m_crlf = true;
 	}
+	if (m_editorConfig.endOfLine == QLatin1String("crlf")) {
+		m_crlf = true;
+	} else if (m_editorConfig.endOfLine == QLatin1String("lf")) {
+		m_crlf = false;
+	}
+	static const QHash<QString, QString> charsets = { { QStringLiteral("utf-8"), QStringLiteral("utf8") },
+		{ QStringLiteral("utf-8-bom"), QStringLiteral("utf8bom") }, { QStringLiteral("latin1"), QStringLiteral("iso88591") },
+		{ QStringLiteral("utf-16le"), QStringLiteral("utf16le") }, { QStringLiteral("utf-16be"), QStringLiteral("utf16be") } };
+	if (charsets.contains(m_editorConfig.charset)) {
+		m_encoding = charsets.value(m_editorConfig.charset);
+	}
 	const QString bom = Settings::stringValue("files.encodingBom");
 	if (bom == QLatin1String("never") && m_encoding == QLatin1String("utf8bom")) {
 		m_encoding = QStringLiteral("utf8");
@@ -492,9 +519,13 @@ bool CodeEditorTab::save()
 	m_saving = true;
 	QSaveFile f(m_path);
 	bool ok = f.open(QIODevice::WriteOnly);
+	const QByteArray bytes = TextCodec::encode(text, m_encoding);
 	if (ok) {
-		f.write(TextCodec::encode(text, m_encoding));
+		f.write(bytes);
 		ok = f.commit();
+	}
+	if (ok) {
+		LocalHistory::record(m_path, bytes);
 	}
 	QTimer::singleShot(300, this, [this] {
 		m_saving = false;
@@ -662,11 +693,34 @@ void CodeEditorTab::updateBreadcrumbs()
 void CodeEditorTab::refreshGitGutter()
 {
 	auto &git = GitService::instance();
+	QPointer<CodeEditorTab> self(this);
+	if (!m_path.isEmpty() && git.isRepository() && Settings::boolValue("git.blame.editorDecoration.enabled")) {
+		git.blame(m_path, [self](QHash<int, GitBlameLine> lines) {
+			if (!self) {
+				return;
+			}
+			QHash<int, QString> annotations;
+			const QDateTime now = QDateTime::currentDateTime();
+			for (auto it = lines.constBegin(); it != lines.constEnd(); ++it) {
+				const GitBlameLine &b = it.value();
+				if (b.uncommitted()) {
+					annotations.insert(it.key(), tr("You, Uncommitted changes"));
+					continue;
+				}
+				const qint64 days = b.time.daysTo(now);
+				const QString when = days < 1 ? tr("today") : days < 30 ? tr("%n day(s) ago", nullptr, int(days))
+					: days < 365 ? tr("%n month(s) ago", nullptr, int(days / 30)) : tr("%n year(s) ago", nullptr, int(days / 365));
+				annotations.insert(it.key(), QStringLiteral("%1, %2 • %3").arg(b.author, when, b.summary));
+			}
+			self->m_editor->setLineAnnotations(annotations);
+		});
+	} else {
+		m_editor->setLineAnnotations({});
+	}
 	if (m_path.isEmpty() || !git.isRepository() || !Settings::boolValue("editor.gitDecorations")) {
 		m_editor->setLineChanges({});
 		return;
 	}
-	QPointer<CodeEditorTab> self(this);
 	git.run({ QStringLiteral("--no-optional-locks"), QStringLiteral("diff"), QStringLiteral("-U0"), QStringLiteral("--no-color"),
 				QStringLiteral("--no-ext-diff"), QStringLiteral("--"), m_path },
 		[self](bool ok, const QString &out) {

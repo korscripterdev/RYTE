@@ -32,8 +32,10 @@ class QTabWidget;
 class QToolButton;
 class ReferencesPanel;
 class SearchPanel;
-class TerminalWidget;
+class TerminalPanel;
 class WelcomePage;
+class OpenEditorsView;
+class TimelineView;
 
 class MainWindow : public QMainWindow
 {
@@ -140,6 +142,11 @@ private:
 	void cloneRepository();
 	void runProject(int action);
 	void runCurrentFile();
+	// tasks.json
+	void taskPicker();
+	bool runTask(const QString &label);
+	bool runDefaultTask(const QString &group);
+	void configureTasks();
 	void startDebugging();
 	void wireDebugger();
 	void runInTerminal(const QString &command, const QString &cwd);
@@ -179,6 +186,13 @@ private:
 	QWidget *m_titleStrip = nullptr;
 
 	ExplorerPanel *m_explorer = nullptr;
+	OpenEditorsView *m_openEditors = nullptr;
+	QWidget *m_openEditorsHeader = nullptr;
+	TimelineView *m_timeline = nullptr;
+	QWidget *m_timelineHeader = nullptr;
+	QTimer m_openEditorsTimer;
+	void refreshOpenEditors();
+	void applyExplorerSections();
 	SearchPanel *m_search = nullptr;
 	GitPanel *m_git = nullptr;
 	ProjectPanel *m_project = nullptr;
@@ -187,7 +201,7 @@ private:
 	DebugConsole *m_debugConsole = nullptr;
 	DebugToolbar *m_debugToolbar = nullptr;
 	QLabel *m_debugStatus = nullptr;
-	TerminalWidget *m_terminal = nullptr;
+	TerminalPanel *m_terminal = nullptr;
 	QPlainTextEdit *m_output = nullptr;
 	ProblemsPanel *m_problems = nullptr;
 	ReferencesPanel *m_references = nullptr;

@@ -109,6 +109,7 @@ S("editor.outdentOnCloseBrace", "bool", True, "Outdent Closing Brace", "Move a c
 S("editor.smartBackspace", "bool", True, "Smart Backspace", "Backspace in leading whitespace removes a whole indentation level.")
 S("editor.formatOnSave", "bool", False, "Format On Save", "Format the document with its language server when saving.", perLanguage=True)
 S("editor.formatOnSaveTimeout", "int", 1500, "Format On Save Timeout", "Milliseconds to wait for the formatter before saving anyway.", min=200, max=10000)
+S("emmet.triggerExpansionOnTab", "bool", True, "Emmet: Expand on Tab", "Expand Emmet abbreviations (ul>li*3, .box, m10…) with Tab in HTML, CSS and similar files.", perLanguage=True)
 S("editor.snippets", "bool", True, "Snippets", "Expand snippet prefixes with Tab and offer snippets in suggestions.", perLanguage=True)
 S("editor.commentAddSpace", "bool", True, "Space After Comment Marker", "Insert a space after the comment marker when commenting lines.")
 S("editor.find.seedSearchStringFromSelection", "bool", True, "Find Uses Selection", "Fill the find box with the selected text.")
@@ -168,6 +169,10 @@ S("files.insertFinalNewline", "bool", False, "Insert Final Newline", "Make sure 
 S("files.trimFinalNewlines", "bool", False, "Trim Final Newlines", "Remove extra empty lines at the end when saving.", perLanguage=True)
 S("files.eol", "enum", "auto", "End of Line", "Line endings for new files and saving.",
   options=[("auto", "Keep the file's"), ("lf", "LF (\\n)"), ("crlf", "CRLF (\\r\\n)")])
+S("workbench.localHistory.enabled", "bool", True, "Local History", "Keep a copy of a file every time it is saved, shown in the Timeline.")
+S("workbench.localHistory.maxFileEntries", "int", 50, "Local History Entries", "The most saved copies kept per file.", min=1, max=1000)
+S("workbench.localHistory.maxFileSize", "int", 256, "Local History File Size", "Files larger than this (KB) are not kept in Local History.", min=1, max=10240)
+S("files.editorConfig", "bool", True, "EditorConfig", "Follow .editorconfig files: indentation, line endings, charset, trailing whitespace and final newline.")
 S("files.encoding", "enum", "utf8", "Default Encoding", "Encoding used for files without a byte order mark that are not valid UTF-8.",
   options=[("utf8", "UTF-8"), ("windows1252", "Western (Windows 1252)"), ("iso88591", "Western (ISO 8859-1)"), ("cp949", "Korean (EUC-KR / CP949)"),
            ("shiftjis", "Japanese (Shift JIS)"), ("eucjp", "Japanese (EUC-JP)"), ("gbk", "Simplified Chinese (GBK)"), ("gb18030", "Simplified Chinese (GB 18030)"),
@@ -188,6 +193,8 @@ category("Explorer")
 S("explorer.openOnSingleClick", "bool", True, "Open on Single Click", "Open files with one click instead of a double click.")
 S("explorer.showHiddenFiles", "bool", True, "Show Hidden Files", "Show files and folders whose names start with a dot.")
 S("explorer.autoReveal", "bool", True, "Auto Reveal", "Select the active file in the explorer.")
+S("explorer.openEditors.visible", "bool", True, "Open Editors", "Show the OPEN EDITORS section above the folder.")
+S("explorer.timeline.visible", "bool", True, "Timeline", "Show the TIMELINE section (Local History and Git commits of the active file) below the folder.")
 S("explorer.sortOrder", "enum", "default", "Sort Order", "How files and folders are ordered.",
   options=[("default", "Folders first, by name"), ("mixed", "By name"), ("type", "By type"), ("modified", "By date modified")])
 S("explorer.decorations.colors", "bool", True, "Git Colors", "Color file names by their git status.")
@@ -320,6 +327,7 @@ S("terminal.integrated.ansiColors", "bool", True, "ANSI Colors", "Show colors an
 category("Git")
 S("git.enabled", "bool", True, "Git", "Enable Git integration.")
 S("git.path", "string", "", "Git Executable", "Path to git. Empty finds it on PATH.")
+S("git.blame.editorDecoration.enabled", "bool", True, "Blame Annotations", "Show who last changed the line with the cursor, when, and the commit message, after the line.")
 S("git.autofetch", "bool", False, "Auto Fetch", "Fetch from the remote periodically.")
 S("git.autofetchPeriod", "int", 180, "Auto Fetch Period", "Seconds between automatic fetches.", min=30, max=3600)
 S("git.autoRefresh", "bool", True, "Auto Refresh", "Refresh git status when files change.")

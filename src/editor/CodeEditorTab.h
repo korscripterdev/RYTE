@@ -1,5 +1,6 @@
 #pragma once
 
+#include "core/EditorConfig.h"
 #include "editor/EditorTab.h"
 #include "lsp/LspClient.h"
 
@@ -72,6 +73,7 @@ private:
 	QString m_virtualTitle;
 	bool m_crlf = false;
 	QString m_encoding = QStringLiteral("utf8"); // TextCodec id
+	EditorConfig::Properties m_editorConfig;      // .editorconfig rules for this file
 	QString m_forcedEncoding;                     // set by reopenWithEncoding for the next load
 	bool m_saving = false;
 	bool m_formatPass = false;

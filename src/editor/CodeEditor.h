@@ -37,6 +37,7 @@ struct EditorOptions {
 	QString foldControls = QStringLiteral("mouseover");
 	bool foldByIndentation = false;
 	bool matchBrackets = true;
+	bool emmet = true;
 	bool occurrences = true;
 	bool selectionHighlight = true;
 	QString wordWrap = QStringLiteral("off");
@@ -102,6 +103,7 @@ public:
 	void setDiagnostics(const QList<LspDiagnostic> &diagnostics);
 	const QList<LspDiagnostic> &diagnostics() const { return m_diagnostics; }
 	void setLineChanges(const QHash<int, QChar> &changes); // git gutter: line -> A/M/D
+	void setLineAnnotations(const QHash<int, QString> &annotations); // shown after the cursor line (git blame)
 
 	void setFindHighlights(const QString &term, bool caseSensitive, bool regex);
 	void applyTheme();
@@ -119,6 +121,8 @@ public:
 	void formatDocument(std::function<void()> done);
 	const EditorOptions &options() const { return m_opt; }
 	void goToDefinition();
+	enum class Navigation { Definition, Declaration, TypeDefinition, Implementation };
+	void goTo(Navigation kind);
 	void findReferences();
 	void renameSymbol();
 	void showCodeActions();
@@ -139,6 +143,13 @@ public:
 	void shrinkSelection();            // Shift+Alt+Left
 	void jumpToBracket(bool select);   // Ctrl+Shift+Backslash
 	void copyLines(bool up);           // Shift+Alt+Up / Down
+	bool expandEmmet();                // HTML/CSS abbreviation before the caret
+	// Merge conflicts (CodeEditorConflicts.cpp).
+	enum ConflictMode { AcceptCurrent, AcceptIncoming, AcceptBoth };
+	int conflictCount() const { return int(m_conflicts.size()); }
+	void resolveConflict(int index, int mode);
+	void resolveAllConflicts(int mode);
+	void goToConflict(int direction);
 
 	// Multi-cursor
 	void addCursorVertical(int direction);
@@ -179,6 +190,8 @@ public:
 
 signals:
 	void replRequested(); // Shift+Enter in a Python file
+	void conflictsChanged(int count);
+	void compareConflictRequested(const QString &current, const QString &incoming);
 	void openAsImageRequested(const QString &path);
 	void searchWebRequested(const QString &text);
 	void definitionRequested(const QString &path, int line, int column);
@@ -229,6 +242,28 @@ private:
 	bool enclosingBrackets(int start, int end, int *open, int *close) const;
 	QList<QTextBlock> stickyHeaders(int y) const;
 	QWidget *m_sticky = nullptr;
+	QHash<int, QString> m_annotations;
+	struct Conflict
+	{
+		int start = -1;
+		int base = -1;
+		int middle = -1;
+		int end = -1;
+	};
+	struct ConflictLink
+	{
+		QRect rect;
+		int conflict;
+		int action; // ConflictMode, or 3 for Compare Changes
+	};
+	void scanConflicts();
+	QString conflictPart(int index, bool incoming) const;
+	void paintConflictBackgrounds(QPainter &p, const QRect &area);
+	void paintConflictActions(QPainter &p);
+	bool conflictLinkClicked(const QPoint &pos);
+	QList<Conflict> m_conflicts;
+	QList<ConflictLink> m_conflictLinks;
+	QTimer m_conflictTimer;
 	QHash<int, QColor> m_lineMarks;
 	QList<RangeMark> m_rangeMarks;
 	QList<QTextBlock> m_stickyBlocks;

@@ -175,12 +175,65 @@ Ctrl+. para correcciones rápidas</translation>
             <source>Open as Image</source>
             <translation>Abrir como imagen</translation>
         </message>
+        <message>
+            <source>This needs a running language server</source>
+            <translation>Esto requiere un servidor de lenguaje en ejecución</translation>
+        </message>
+        <message>
+            <source>No results</source>
+            <translation>Sin resultados</translation>
+        </message>
+        <message>
+            <source>Accept Current Change</source>
+            <translation>Aceptar cambio actual</translation>
+        </message>
+        <message>
+            <source>Accept Incoming Change</source>
+            <translation>Aceptar cambio entrante</translation>
+        </message>
+        <message>
+            <source>Accept Both Changes</source>
+            <translation>Aceptar ambos cambios</translation>
+        </message>
+        <message>
+            <source>Compare Changes</source>
+            <translation>Comparar cambios</translation>
+        </message>
     </context>
     <context>
         <name>CodeEditorTab</name>
         <message>
             <source>This file is %1 MB, larger than the limit set in Settings (Files &gt; Largest File to Open).</source>
             <translation>Este archivo ocupa %1 MB, más que el límite de la configuración (Archivos &gt; Archivo más grande que abrir).</translation>
+        </message>
+        <message>
+            <source>You, Uncommitted changes</source>
+            <translation>Tú, cambios sin confirmar</translation>
+        </message>
+        <message>
+            <source>today</source>
+            <translation>hoy</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n day(s) ago</source>
+            <translation>
+                <numerusform>hace %n día</numerusform>
+                <numerusform>hace %n días</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n month(s) ago</source>
+            <translation>
+                <numerusform>hace %n mes</numerusform>
+                <numerusform>hace %n meses</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n year(s) ago</source>
+            <translation>
+                <numerusform>hace %n año</numerusform>
+                <numerusform>hace %n años</numerusform>
+            </translation>
         </message>
     </context>
     <context>
@@ -491,6 +544,29 @@ Ctrl+. para correcciones rápidas</translation>
         </message>
     </context>
     <context>
+        <name>DiffView</name>
+        <message>
+            <source>Previous Change (Shift+F7)</source>
+            <translation>Cambio anterior (Mayús+F7)</translation>
+        </message>
+        <message>
+            <source>Next Change (F7)</source>
+            <translation>Cambio siguiente (F7)</translation>
+        </message>
+        <message>
+            <source>Open File</source>
+            <translation>Abrir archivo</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>Sin cambios</translation>
+        </message>
+        <message>
+            <source>%1 change(s)  +%2 −%3</source>
+            <translation>%1 cambio(s)  +%2 −%3</translation>
+        </message>
+    </context>
+    <context>
         <name>ExplorerFilter</name>
         <message>
             <source>Move Files</source>
@@ -578,6 +654,14 @@ Ctrl+. para correcciones rápidas</translation>
         <message>
             <source>Open Preview</source>
             <translation>Abrir vista previa</translation>
+        </message>
+        <message>
+            <source>Select for Compare</source>
+            <translation>Seleccionar para comparar</translation>
+        </message>
+        <message>
+            <source>Compare with '%1'</source>
+            <translation>Comparar con '%1'</translation>
         </message>
     </context>
     <context>
@@ -1019,10 +1103,6 @@ Ctrl+. para correcciones rápidas</translation>
             <translation>Quitar todo del área de preparación</translation>
         </message>
         <message>
-            <source> (diff)</source>
-            <translation> (diferencias)</translation>
-        </message>
-        <message>
             <source>(no branch)</source>
             <translation>(sin rama)</translation>
         </message>
@@ -1175,6 +1255,10 @@ Ctrl+. para correcciones rápidas</translation>
         <message>
             <source>Added remote %1</source>
             <translation>Remoto %1 agregado</translation>
+        </message>
+        <message>
+            <source>Stash</source>
+            <translation>Guardar provisionalmente</translation>
         </message>
     </context>
     <context>
@@ -1338,6 +1422,92 @@ Decimal: %3</translation>
         <message>
             <source>Next Frame</source>
             <translation>Fotograma siguiente</translation>
+        </message>
+    </context>
+    <context>
+        <name>KeybindingsPage</name>
+        <message>
+            <source>Keyboard Shortcut</source>
+            <translation>Método abreviado de teclado</translation>
+        </message>
+        <message>
+            <source>Press the keys (up to two chords, like Ctrl+K Ctrl+X), then Enter. Escape cancels.</source>
+            <translation>Pulsa las teclas (hasta dos acordes, como Ctrl+K Ctrl+X) y luego Entrar. Escape cancela.</translation>
+        </message>
+        <message>
+            <source>Also used by: %1</source>
+            <translation>También usado por: %1</translation>
+        </message>
+        <message>
+            <source>Keyboard Shortcuts</source>
+            <translation>Atajos de teclado</translation>
+        </message>
+        <message>
+            <source>Type to search in commands and keys</source>
+            <translation>Escribe para buscar en comandos y teclas</translation>
+        </message>
+        <message>
+            <source>Record Keys</source>
+            <translation>Grabar teclas</translation>
+        </message>
+        <message>
+            <source>Search by pressing a key combination</source>
+            <translation>Buscar pulsando una combinación de teclas</translation>
+        </message>
+        <message>
+            <source>Open keybindings.json</source>
+            <translation>Abrir keybindings.json</translation>
+        </message>
+        <message>
+            <source>Command</source>
+            <translation>Comando</translation>
+        </message>
+        <message>
+            <source>Keybinding</source>
+            <translation>Enlace de teclado</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>Origen</translation>
+        </message>
+        <message>
+            <source>Press a key combination</source>
+            <translation>Pulsa una combinación de teclas</translation>
+        </message>
+        <message>
+            <source>User</source>
+            <translation>Usuario</translation>
+        </message>
+        <message>
+            <source>Default</source>
+            <translation>Predeterminado</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n command(s)</source>
+            <translation>
+                <numerusform>%n comando</numerusform>
+                <numerusform>%n comandos</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Change Keybinding…</source>
+            <translation>Cambiar enlace de teclado…</translation>
+        </message>
+        <message>
+            <source>Add Keybinding…</source>
+            <translation>Agregar enlace de teclado…</translation>
+        </message>
+        <message>
+            <source>Remove Keybinding</source>
+            <translation>Quitar enlace de teclado</translation>
+        </message>
+        <message>
+            <source>Reset Keybinding</source>
+            <translation>Restablecer enlace de teclado</translation>
+        </message>
+        <message>
+            <source>Copy Command ID</source>
+            <translation>Copiar id. de comando</translation>
         </message>
     </context>
     <context>
@@ -2163,10 +2333,6 @@ Decimal: %3</translation>
             <translation>Git: Abrir cambios (archivo actual)</translation>
         </message>
         <message>
-            <source> (diff)</source>
-            <translation> (diferencias)</translation>
-        </message>
-        <message>
             <source>&amp;Help</source>
             <translation>A&amp;yuda</translation>
         </message>
@@ -2636,6 +2802,537 @@ Decimal: %3</translation>
             <source>Open a Markdown or HTML file to preview it</source>
             <translation>Abre un archivo Markdown o HTML para previsualizarlo</translation>
         </message>
+        <message>
+            <source>OPEN EDITORS</source>
+            <translation>EDITORES ABIERTOS</translation>
+        </message>
+        <message>
+            <source>TIMELINE</source>
+            <translation>ESCALA DE TIEMPO</translation>
+        </message>
+        <message>
+            <source>Restored an earlier version of %1. Save to keep it.</source>
+            <translation>Se restauró una versión anterior de %1. Guarda para conservarla.</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replaced in %n file(s)</source>
+            <translation>
+                <numerusform>Reemplazado en %n archivo</numerusform>
+                <numerusform>Reemplazado en %n archivos</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Open Recent…</source>
+            <translation>Abrir reciente…</translation>
+        </message>
+        <message>
+            <source>Ctrl+R</source>
+            <translation>Ctrl+R</translation>
+        </message>
+        <message>
+            <source>New Window</source>
+            <translation>Nueva ventana</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+N</source>
+            <translation>Ctrl+Shift+N</translation>
+        </message>
+        <message>
+            <source>Copy Path of Active File</source>
+            <translation>Copiar ruta del archivo activo</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+C</source>
+            <translation>Shift+Alt+C</translation>
+        </message>
+        <message>
+            <source>Copy Relative Path of Active File</source>
+            <translation>Copiar ruta relativa del archivo activo</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+Shift+C</source>
+            <translation>Ctrl+K, Ctrl+Shift+C</translation>
+        </message>
+        <message>
+            <source>Reveal Active File in File Explorer</source>
+            <translation>Mostrar archivo activo en el Explorador de archivos</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+R</source>
+            <translation>Shift+Alt+R</translation>
+        </message>
+        <message>
+            <source>Reveal Active File in Explorer View</source>
+            <translation>Mostrar archivo activo en la vista Explorador</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>Comparar</translation>
+        </message>
+        <message>
+            <source>Compare Active File with Saved</source>
+            <translation>Comparar archivo activo con el guardado</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, D</source>
+            <translation>Ctrl+K, D</translation>
+        </message>
+        <message>
+            <source>Compare Active File with Clipboard</source>
+            <translation>Comparar archivo activo con el portapapeles</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, C</source>
+            <translation>Ctrl+K, C</translation>
+        </message>
+        <message>
+            <source>Compare Active File With…</source>
+            <translation>Comparar archivo activo con…</translation>
+        </message>
+        <message>
+            <source>Close All Editors</source>
+            <translation>Cerrar todos los editores</translation>
+        </message>
+        <message>
+            <source>Close Saved Editors</source>
+            <translation>Cerrar editores guardados</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, U</source>
+            <translation>Ctrl+K, U</translation>
+        </message>
+        <message>
+            <source>Reopen Closed Editor</source>
+            <translation>Volver a abrir el editor cerrado</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+T</source>
+            <translation>Ctrl+Shift+T</translation>
+        </message>
+        <message>
+            <source>Open Keyboard Shortcuts</source>
+            <translation>Abrir métodos abreviados de teclado</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+S</source>
+            <translation>Ctrl+K, Ctrl+S</translation>
+        </message>
+        <message>
+            <source>Open Keyboard Shortcuts (JSON)</source>
+            <translation>Abrir métodos abreviados de teclado (JSON)</translation>
+        </message>
+        <message>
+            <source>Replace in Files</source>
+            <translation>Reemplazar en archivos</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+H</source>
+            <translation>Ctrl+Shift+H</translation>
+        </message>
+        <message>
+            <source>Emmet: Expand Abbreviation</source>
+            <translation>Emmet: Expandir abreviatura</translation>
+        </message>
+        <message>
+            <source>Transform</source>
+            <translation>Transformar</translation>
+        </message>
+        <message>
+            <source>Transform to Snake Case</source>
+            <translation>Transformar a snake_case</translation>
+        </message>
+        <message>
+            <source>Transform to Camel Case</source>
+            <translation>Transformar a camelCase</translation>
+        </message>
+        <message>
+            <source>Transform to Pascal Case</source>
+            <translation>Transformar a PascalCase</translation>
+        </message>
+        <message>
+            <source>Transform to Kebab Case</source>
+            <translation>Transformar a kebab-case</translation>
+        </message>
+        <message>
+            <source>Lines</source>
+            <translation>Líneas</translation>
+        </message>
+        <message>
+            <source>Sort Lines Descending</source>
+            <translation>Ordenar líneas descendente</translation>
+        </message>
+        <message>
+            <source>Reverse Lines</source>
+            <translation>Invertir líneas</translation>
+        </message>
+        <message>
+            <source>Delete Duplicate Lines</source>
+            <translation>Eliminar líneas duplicadas</translation>
+        </message>
+        <message>
+            <source>Join Lines</source>
+            <translation>Unir líneas</translation>
+        </message>
+        <message>
+            <source>Trim Trailing Whitespace</source>
+            <translation>Recortar espacios finales</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+X</source>
+            <translation>Ctrl+K, Ctrl+X</translation>
+        </message>
+        <message>
+            <source>Indent Line</source>
+            <translation>Aplicar sangría a la línea</translation>
+        </message>
+        <message>
+            <source>Outdent Line</source>
+            <translation>Anular sangría de la línea</translation>
+        </message>
+        <message>
+            <source>Insert Line Below</source>
+            <translation>Insertar línea debajo</translation>
+        </message>
+        <message>
+            <source>Insert Line Above</source>
+            <translation>Insertar línea arriba</translation>
+        </message>
+        <message>
+            <source>Convert Indentation to Spaces</source>
+            <translation>Convertir sangría en espacios</translation>
+        </message>
+        <message>
+            <source>Convert Indentation to Tabs</source>
+            <translation>Convertir sangría en tabulaciones</translation>
+        </message>
+        <message>
+            <source>Expand Selection</source>
+            <translation>Expandir selección</translation>
+        </message>
+        <message>
+            <source>Shrink Selection</source>
+            <translation>Reducir selección</translation>
+        </message>
+        <message>
+            <source>Select Line</source>
+            <translation>Seleccionar línea</translation>
+        </message>
+        <message>
+            <source>Copy Line Up</source>
+            <translation>Copiar línea arriba</translation>
+        </message>
+        <message>
+            <source>Duplicate Selection</source>
+            <translation>Duplicar selección</translation>
+        </message>
+        <message>
+            <source>Toggle Column Selection Mode</source>
+            <translation>Alternar modo de selección de columna</translation>
+        </message>
+        <message>
+            <source>Go to Declaration</source>
+            <translation>Ir a la declaración</translation>
+        </message>
+        <message>
+            <source>Go to Type Definition</source>
+            <translation>Ir a la definición de tipo</translation>
+        </message>
+        <message>
+            <source>Go to Implementations</source>
+            <translation>Ir a implementaciones</translation>
+        </message>
+        <message>
+            <source>Ctrl+F12</source>
+            <translation>Ctrl+F12</translation>
+        </message>
+        <message>
+            <source>Go to Bracket</source>
+            <translation>Ir al corchete</translation>
+        </message>
+        <message>
+            <source>Select to Bracket</source>
+            <translation>Seleccionar hasta el corchete</translation>
+        </message>
+        <message>
+            <source>New Terminal</source>
+            <translation>Nuevo terminal</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+`</source>
+            <translation>Ctrl+Shift+`</translation>
+        </message>
+        <message>
+            <source>Split Terminal</source>
+            <translation>Dividir terminal</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+5</source>
+            <translation>Ctrl+Shift+5</translation>
+        </message>
+        <message>
+            <source>Kill the Active Terminal</source>
+            <translation>Terminar el terminal activo</translation>
+        </message>
+        <message>
+            <source>Rename Terminal…</source>
+            <translation>Cambiar nombre del terminal…</translation>
+        </message>
+        <message>
+            <source>Focus Next Terminal</source>
+            <translation>Enfocar el siguiente terminal</translation>
+        </message>
+        <message>
+            <source>Focus Previous Terminal</source>
+            <translation>Enfocar el terminal anterior</translation>
+        </message>
+        <message>
+            <source>Run Task…</source>
+            <translation>Ejecutar tarea…</translation>
+        </message>
+        <message>
+            <source>Run Build Task</source>
+            <translation>Ejecutar tarea de compilación</translation>
+        </message>
+        <message>
+            <source>Run Test Task</source>
+            <translation>Ejecutar tarea de prueba</translation>
+        </message>
+        <message>
+            <source>Configure Tasks…</source>
+            <translation>Configurar tareas…</translation>
+        </message>
+        <message>
+            <source>Git: Checkout to…</source>
+            <translation>Git: Desproteger en…</translation>
+        </message>
+        <message>
+            <source>+ Create New Branch…</source>
+            <translation>+ Crear nueva rama…</translation>
+        </message>
+        <message>
+            <source>Create Branch</source>
+            <translation>Crear rama</translation>
+        </message>
+        <message>
+            <source>Branch name</source>
+            <translation>Nombre de la rama</translation>
+        </message>
+        <message>
+            <source>Select a branch to checkout</source>
+            <translation>Selecciona una rama para desproteger</translation>
+        </message>
+        <message>
+            <source>Git: Stash</source>
+            <translation>Git: Guardar provisionalmente</translation>
+        </message>
+        <message>
+            <source>Stash</source>
+            <translation>Guardar provisionalmente</translation>
+        </message>
+        <message>
+            <source>Message (optional)</source>
+            <translation>Mensaje (opcional)</translation>
+        </message>
+        <message>
+            <source>Git: Stash (Include Untracked)</source>
+            <translation>Git: Guardar provisionalmente (incluir sin seguimiento)</translation>
+        </message>
+        <message>
+            <source>Git: Pop Latest Stash</source>
+            <translation>Git: Aplicar y quitar el último guardado provisional</translation>
+        </message>
+        <message>
+            <source>There are no stashes</source>
+            <translation>No hay guardados provisionales</translation>
+        </message>
+        <message>
+            <source>Pick a stash to apply</source>
+            <translation>Elige un guardado provisional para aplicar</translation>
+        </message>
+        <message>
+            <source>Pick a stash to pop</source>
+            <translation>Elige un guardado provisional para aplicar y quitar</translation>
+        </message>
+        <message>
+            <source>Pick a stash to drop</source>
+            <translation>Elige un guardado provisional para descartar</translation>
+        </message>
+        <message>
+            <source>Git: Apply Stash…</source>
+            <translation>Git: Aplicar guardado provisional…</translation>
+        </message>
+        <message>
+            <source>Git: Pop Stash…</source>
+            <translation>Git: Aplicar y quitar guardado provisional…</translation>
+        </message>
+        <message>
+            <source>Git: Drop Stash…</source>
+            <translation>Git: Descartar guardado provisional…</translation>
+        </message>
+        <message>
+            <source>Git: Toggle Blame Annotations</source>
+            <translation>Git: Alternar anotaciones de Blame</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Accept All Current</source>
+            <translation>Conflicto de fusión: Aceptar todos los actuales</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Accept All Incoming</source>
+            <translation>Conflicto de fusión: Aceptar todos los entrantes</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Accept All Both</source>
+            <translation>Conflicto de fusión: Aceptar todos ambos</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Next Conflict</source>
+            <translation>Conflicto de fusión: Conflicto siguiente</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Previous Conflict</source>
+            <translation>Conflicto de fusión: Conflicto anterior</translation>
+        </message>
+        <message>
+            <source>Select Indentation</source>
+            <translation>Seleccionar sangría</translation>
+        </message>
+        <message>
+            <source>Select End of Line Sequence</source>
+            <translation>Seleccionar secuencia de fin de línea</translation>
+        </message>
+        <message>
+            <source>Select Encoding</source>
+            <translation>Seleccionar codificación</translation>
+        </message>
+        <message>
+            <source>%1: Current ↔ Incoming</source>
+            <translation>%1: Actual ↔ Entrante</translation>
+        </message>
+        <message>
+            <source>Current Change</source>
+            <translation>Cambio actual</translation>
+        </message>
+        <message>
+            <source>Incoming Change</source>
+            <translation>Cambio entrante</translation>
+        </message>
+        <message>
+            <source>%1 (Working Tree)</source>
+            <translation>%1 (Árbol de trabajo)</translation>
+        </message>
+        <message>
+            <source>%1 (Index)</source>
+            <translation>%1 (Índice)</translation>
+        </message>
+        <message>
+            <source>%1 (Staged)</source>
+            <translation>%1 (Almacenado provisionalmente)</translation>
+        </message>
+        <message>
+            <source>%1 (HEAD)</source>
+            <translation>%1 (HEAD)</translation>
+        </message>
+        <message>
+            <source>%1 (Saved ↔ Editor)</source>
+            <translation>%1 (Guardado ↔ Editor)</translation>
+        </message>
+        <message>
+            <source>%1 (Saved)</source>
+            <translation>%1 (Guardado)</translation>
+        </message>
+        <message>
+            <source>%1 (Editor)</source>
+            <translation>%1 (Editor)</translation>
+        </message>
+        <message>
+            <source>Clipboard ↔ %1</source>
+            <translation>Portapapeles ↔ %1</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Portapapeles</translation>
+        </message>
+        <message>
+            <source>Compare With</source>
+            <translation>Comparar con</translation>
+        </message>
+        <message>
+            <source>tasks.json has an error: %1</source>
+            <translation>tasks.json tiene un error: %1</translation>
+        </message>
+        <message>
+            <source>Task: %1</source>
+            <translation>Tarea: %1</translation>
+        </message>
+        <message>
+            <source>Open a folder to run its tasks</source>
+            <translation>Abre una carpeta para ejecutar sus tareas</translation>
+        </message>
+        <message>
+            <source>Select the task to run</source>
+            <translation>Selecciona la tarea que se va a ejecutar</translation>
+        </message>
+        <message>
+            <source>More…</source>
+            <translation>Más…</translation>
+        </message>
+        <message>
+            <source>Open recent folder or file</source>
+            <translation>Abrir carpeta o archivo reciente</translation>
+        </message>
+        <message>
+            <source>Select tab size</source>
+            <translation>Seleccionar tamaño de tabulación</translation>
+        </message>
+        <message>
+            <source>Indent Using Spaces</source>
+            <translation>Aplicar sangría con espacios</translation>
+        </message>
+        <message>
+            <source>Indent Using Tabs</source>
+            <translation>Aplicar sangría con tabulaciones</translation>
+        </message>
+        <message>
+            <source>Change Tab Display Size</source>
+            <translation>Cambiar tamaño de visualización de tabulación</translation>
+        </message>
+        <message>
+            <source>Detect Indentation from Content</source>
+            <translation>Detectar sangría a partir del contenido</translation>
+        </message>
+        <message>
+            <source>Select action</source>
+            <translation>Seleccionar acción</translation>
+        </message>
+        <message>
+            <source>Select end of line sequence</source>
+            <translation>Seleccionar secuencia de fin de línea</translation>
+        </message>
+        <message>
+            <source>Reopen with Encoding</source>
+            <translation>Volver a abrir con codificación</translation>
+        </message>
+        <message>
+            <source>Reopening discards the unsaved changes in %1. Continue?</source>
+            <translation>Al volver a abrir se descartan los cambios sin guardar de %1. ¿Continuar?</translation>
+        </message>
+        <message>
+            <source>Some characters can't be written in %1 and were replaced.</source>
+            <translation>Algunos caracteres no se pueden escribir en %1 y se reemplazaron.</translation>
+        </message>
+        <message>
+            <source>Select file encoding to reopen with</source>
+            <translation>Selecciona la codificación con la que volver a abrir el archivo</translation>
+        </message>
+        <message>
+            <source>Select file encoding to save with</source>
+            <translation>Selecciona la codificación con la que guardar el archivo</translation>
+        </message>
+        <message>
+            <source>Save with Encoding</source>
+            <translation>Guardar con codificación</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownPreview</name>
@@ -2728,6 +3425,33 @@ Decimal: %3</translation>
         <message>
             <source>Remember my choice</source>
             <translation>Recordar mi elección</translation>
+        </message>
+    </context>
+    <context>
+        <name>OpenEditorsView</name>
+        <message>
+            <source>GROUP %1</source>
+            <translation>GRUPO %1</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Guardar</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Cerrar</translation>
+        </message>
+        <message>
+            <source>Close Others</source>
+            <translation>Cerrar los demás</translation>
+        </message>
+        <message>
+            <source>Close All</source>
+            <translation>Cerrar todo</translation>
+        </message>
+        <message>
+            <source>Copy Path</source>
+            <translation>Copiar ruta</translation>
         </message>
     </context>
     <context>
@@ -3009,6 +3733,57 @@ Requiere %1</translation>
         <message>
             <source>%1 results in %2 files</source>
             <translation>%1 resultados en %2 archivos</translation>
+        </message>
+        <message>
+            <source>Toggle Replace</source>
+            <translation>Alternar reemplazo</translation>
+        </message>
+        <message>
+            <source>Match Case</source>
+            <translation>Coincidir mayúsculas y minúsculas</translation>
+        </message>
+        <message>
+            <source>Match Whole Word</source>
+            <translation>Solo palabras completas</translation>
+        </message>
+        <message>
+            <source>Use Regular Expression</source>
+            <translation>Usar expresión regular</translation>
+        </message>
+        <message>
+            <source>Replace</source>
+            <translation>Reemplazar</translation>
+        </message>
+        <message>
+            <source>Replace All</source>
+            <translation>Reemplazar todo</translation>
+        </message>
+        <message>
+            <source>Replace All (Ctrl+Alt+Enter)</source>
+            <translation>Reemplazar todo (Ctrl+Alt+Entrar)</translation>
+        </message>
+        <message>
+            <source>Files to exclude, e.g. build/*, *.min.js</source>
+            <translation>Archivos para excluir, p. ej. build/*, *.min.js</translation>
+        </message>
+        <message>
+            <source>Invalid regular expression: %1</source>
+            <translation>Expresión regular no válida: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replace all matches in %n file(s) with '%1'?</source>
+            <translation>
+                <numerusform>¿Reemplazar todas las coincidencias en %n archivo por '%1'?</numerusform>
+                <numerusform>¿Reemplazar todas las coincidencias en %n archivos por '%1'?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Replace All in File</source>
+            <translation>Reemplazar todo en el archivo</translation>
+        </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>Descartar</translation>
         </message>
     </context>
     <context>
@@ -6189,6 +6964,170 @@ Requiere %1</translation>
             <source>Space between pages in pixels.</source>
             <translation>Espacio entre páginas en píxeles.</translation>
         </message>
+        <message>
+            <source>Emmet: Expand on Tab</source>
+            <translation>Emmet: Expandir con Tab</translation>
+        </message>
+        <message>
+            <source>Expand Emmet abbreviations (ul&gt;li*3, .box, m10…) with Tab in HTML, CSS and similar files.</source>
+            <translation>Expande abreviaturas de Emmet (ul&gt;li*3, .box, m10…) con Tab en archivos HTML, CSS y similares.</translation>
+        </message>
+        <message>
+            <source>Sticky Scroll</source>
+            <translation>Desplazamiento fijo</translation>
+        </message>
+        <message>
+            <source>Keep the lines that open the current scopes (class, function, block) at the top while scrolling.</source>
+            <translation>Mantiene arriba, al desplazarse, las líneas que abren los ámbitos actuales (clase, función, bloque).</translation>
+        </message>
+        <message>
+            <source>Sticky Scroll Lines</source>
+            <translation>Líneas del desplazamiento fijo</translation>
+        </message>
+        <message>
+            <source>The most lines sticky scroll shows.</source>
+            <translation>Máximo de líneas que muestra el desplazamiento fijo.</translation>
+        </message>
+        <message>
+            <source>Bracket Pair Colorization</source>
+            <translation>Colorización de pares de corchetes</translation>
+        </message>
+        <message>
+            <source>Color (), [] and {} by how deeply they are nested; unmatched closing brackets are shown as errors.</source>
+            <translation>Colorea (), [] y {} según su nivel de anidamiento; los corchetes de cierre sin pareja se muestran como errores.</translation>
+        </message>
+        <message>
+            <source>Local History</source>
+            <translation>Historial local</translation>
+        </message>
+        <message>
+            <source>Keep a copy of a file every time it is saved, shown in the Timeline.</source>
+            <translation>Guarda una copia del archivo cada vez que se guarda, mostrada en la escala de tiempo.</translation>
+        </message>
+        <message>
+            <source>Local History Entries</source>
+            <translation>Entradas del historial local</translation>
+        </message>
+        <message>
+            <source>The most saved copies kept per file.</source>
+            <translation>Máximo de copias guardadas por archivo.</translation>
+        </message>
+        <message>
+            <source>Local History File Size</source>
+            <translation>Tamaño de archivo del historial local</translation>
+        </message>
+        <message>
+            <source>Files larger than this (KB) are not kept in Local History.</source>
+            <translation>Los archivos mayores que esto (KB) no se guardan en el historial local.</translation>
+        </message>
+        <message>
+            <source>EditorConfig</source>
+            <translation>EditorConfig</translation>
+        </message>
+        <message>
+            <source>Follow .editorconfig files: indentation, line endings, charset, trailing whitespace and final newline.</source>
+            <translation>Seguir los archivos .editorconfig: sangría, fin de línea, juego de caracteres, espacios finales y nueva línea final.</translation>
+        </message>
+        <message>
+            <source>Default Encoding</source>
+            <translation>Codificación predeterminada</translation>
+        </message>
+        <message>
+            <source>Encoding used for files without a byte order mark that are not valid UTF-8.</source>
+            <translation>Codificación usada para archivos sin marca de orden de bytes que no son UTF-8 válido.</translation>
+        </message>
+        <message>
+            <source>UTF-8</source>
+            <translation>UTF-8</translation>
+        </message>
+        <message>
+            <source>Western (Windows 1252)</source>
+            <translation>Occidental (Windows 1252)</translation>
+        </message>
+        <message>
+            <source>Western (ISO 8859-1)</source>
+            <translation>Occidental (ISO 8859-1)</translation>
+        </message>
+        <message>
+            <source>Korean (EUC-KR / CP949)</source>
+            <translation>Coreano (EUC-KR / CP949)</translation>
+        </message>
+        <message>
+            <source>Japanese (Shift JIS)</source>
+            <translation>Japonés (Shift JIS)</translation>
+        </message>
+        <message>
+            <source>Japanese (EUC-JP)</source>
+            <translation>Japonés (EUC-JP)</translation>
+        </message>
+        <message>
+            <source>Simplified Chinese (GBK)</source>
+            <translation>Chino simplificado (GBK)</translation>
+        </message>
+        <message>
+            <source>Simplified Chinese (GB 18030)</source>
+            <translation>Chino simplificado (GB 18030)</translation>
+        </message>
+        <message>
+            <source>Traditional Chinese (Big5)</source>
+            <translation>Chino tradicional (Big5)</translation>
+        </message>
+        <message>
+            <source>Cyrillic (Windows 1251)</source>
+            <translation>Cirílico (Windows 1251)</translation>
+        </message>
+        <message>
+            <source>Cyrillic (KOI8-R)</source>
+            <translation>Cirílico (KOI8-R)</translation>
+        </message>
+        <message>
+            <source>Central European (Windows 1250)</source>
+            <translation>Centroeuropeo (Windows 1250)</translation>
+        </message>
+        <message>
+            <source>Guess Encoding</source>
+            <translation>Adivinar codificación</translation>
+        </message>
+        <message>
+            <source>Open files that are not valid UTF-8 with the system's legacy encoding (for example EUC-KR on Korean Windows).</source>
+            <translation>Abre los archivos que no son UTF-8 válido con la codificación heredada del sistema (por ejemplo, Windows 1252 en Windows en español).</translation>
+        </message>
+        <message>
+            <source>Open Editors</source>
+            <translation>Editores abiertos</translation>
+        </message>
+        <message>
+            <source>Show the OPEN EDITORS section above the folder.</source>
+            <translation>Muestra la sección EDITORES ABIERTOS encima de la carpeta.</translation>
+        </message>
+        <message>
+            <source>Timeline</source>
+            <translation>Escala de tiempo</translation>
+        </message>
+        <message>
+            <source>Show the TIMELINE section (Local History and Git commits of the active file) below the folder.</source>
+            <translation>Muestra la sección ESCALA DE TIEMPO (historial local y commits de Git del archivo activo) debajo de la carpeta.</translation>
+        </message>
+        <message>
+            <source>Blame Annotations</source>
+            <translation>Anotaciones de Blame</translation>
+        </message>
+        <message>
+            <source>Show who last changed the line with the cursor, when, and the commit message, after the line.</source>
+            <translation>Muestra, al final de la línea del cursor, quién la cambió por última vez, cuándo y el mensaje del commit.</translation>
+        </message>
+        <message>
+            <source>Diff Editor</source>
+            <translation>Editor de diferencias</translation>
+        </message>
+        <message>
+            <source>Ignore Leading/Trailing Whitespace</source>
+            <translation>Ignorar espacios iniciales y finales</translation>
+        </message>
+        <message>
+            <source>Lines that differ only in leading or trailing whitespace count as unchanged.</source>
+            <translation>Las líneas que solo difieren en espacios iniciales o finales se consideran sin cambios.</translation>
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -6285,6 +7224,41 @@ Requiere %1</translation>
         </message>
     </context>
     <context>
+        <name>TerminalPanel</name>
+        <message>
+            <source>New Terminal (Ctrl+Shift+`)</source>
+            <translation>Nuevo terminal (Ctrl+Mayús+`)</translation>
+        </message>
+        <message>
+            <source>Split Terminal (Ctrl+Shift+5)</source>
+            <translation>Dividir terminal (Ctrl+Mayús+5)</translation>
+        </message>
+        <message>
+            <source>Kill Terminal</source>
+            <translation>Terminar terminal</translation>
+        </message>
+        <message>
+            <source>Rename…</source>
+            <translation>Cambiar nombre…</translation>
+        </message>
+        <message>
+            <source>Split Terminal</source>
+            <translation>Dividir terminal</translation>
+        </message>
+        <message>
+            <source>Terminal %1</source>
+            <translation>Terminal %1</translation>
+        </message>
+        <message>
+            <source>Rename Terminal</source>
+            <translation>Cambiar nombre del terminal</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Nombre</translation>
+        </message>
+    </context>
+    <context>
         <name>TerminalWidget</name>
         <message>
             <source>Stop (Ctrl+C)</source>
@@ -6317,6 +7291,85 @@ Requiere %1</translation>
         <message>
             <source>Stop '%1'?</source>
             <translation>¿Detener '%1'?</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextCodec</name>
+        <message>
+            <source>Western (Windows 1252)</source>
+            <translation>Occidental (Windows 1252)</translation>
+        </message>
+        <message>
+            <source>Western (ISO 8859-1)</source>
+            <translation>Occidental (ISO 8859-1)</translation>
+        </message>
+        <message>
+            <source>Western (ISO 8859-15)</source>
+            <translation>Occidental (ISO 8859-15)</translation>
+        </message>
+        <message>
+            <source>Korean (EUC-KR / CP949)</source>
+            <translation>Coreano (EUC-KR / CP949)</translation>
+        </message>
+        <message>
+            <source>Japanese (Shift JIS)</source>
+            <translation>Japonés (Shift JIS)</translation>
+        </message>
+        <message>
+            <source>Japanese (EUC-JP)</source>
+            <translation>Japonés (EUC-JP)</translation>
+        </message>
+        <message>
+            <source>Simplified Chinese (GBK)</source>
+            <translation>Chino simplificado (GBK)</translation>
+        </message>
+        <message>
+            <source>Simplified Chinese (GB 18030)</source>
+            <translation>Chino simplificado (GB 18030)</translation>
+        </message>
+        <message>
+            <source>Traditional Chinese (Big5)</source>
+            <translation>Chino tradicional (Big5)</translation>
+        </message>
+        <message>
+            <source>Cyrillic (Windows 1251)</source>
+            <translation>Cirílico (Windows 1251)</translation>
+        </message>
+        <message>
+            <source>Cyrillic (KOI8-R)</source>
+            <translation>Cirílico (KOI8-R)</translation>
+        </message>
+        <message>
+            <source>Central European (Windows 1250)</source>
+            <translation>Centroeuropeo (Windows 1250)</translation>
+        </message>
+        <message>
+            <source>Greek (Windows 1253)</source>
+            <translation>Griego (Windows 1253)</translation>
+        </message>
+        <message>
+            <source>Turkish (Windows 1254)</source>
+            <translation>Turco (Windows 1254)</translation>
+        </message>
+        <message>
+            <source>Hebrew (Windows 1255)</source>
+            <translation>Hebreo (Windows 1255)</translation>
+        </message>
+        <message>
+            <source>Arabic (Windows 1256)</source>
+            <translation>Árabe (Windows 1256)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (Windows 1258)</source>
+            <translation>Vietnamita (Windows 1258)</translation>
+        </message>
+        <message>
+            <source>Thai (Windows 874)</source>
+            <translation>Tailandés (Windows 874)</translation>
+        </message>
+        <message>
+            <source>UTF-8 with BOM</source>
+            <translation>UTF-8 con BOM</translation>
         </message>
     </context>
     <context>
@@ -6831,6 +7884,58 @@ Requiere %1</translation>
         <message>
             <source>Delete “%1”?</source>
             <translation>¿Eliminar “%1”?</translation>
+        </message>
+    </context>
+    <context>
+        <name>TimelineView</name>
+        <message>
+            <source>now</source>
+            <translation>ahora</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n min ago</source>
+            <translation>
+                <numerusform>hace %n min</numerusform>
+                <numerusform>hace %n min</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n hr ago</source>
+            <translation>
+                <numerusform>hace %n h</numerusform>
+                <numerusform>hace %n h</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n day(s) ago</source>
+            <translation>
+                <numerusform>hace %n día</numerusform>
+                <numerusform>hace %n días</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>File Restored</source>
+            <translation>Archivo restaurado</translation>
+        </message>
+        <message>
+            <source>File Saved</source>
+            <translation>Archivo guardado</translation>
+        </message>
+        <message>
+            <source>Restore Contents</source>
+            <translation>Restaurar contenido</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Eliminar</translation>
+        </message>
+        <message>
+            <source>Delete All Local History of This File</source>
+            <translation>Eliminar todo el historial local de este archivo</translation>
+        </message>
+        <message>
+            <source>Copy Commit ID</source>
+            <translation>Copiar id. de commit</translation>
         </message>
     </context>
     <context>

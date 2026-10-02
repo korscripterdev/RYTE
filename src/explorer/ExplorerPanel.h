@@ -48,6 +48,8 @@ public:
 	void setRoot(const QString &path);
 	QString root() const { return m_root; }
 	void revealFile(const QString &path);
+	// Collapsible sections around the folder tree, like VS Code's OPEN EDITORS and TIMELINE.
+	QWidget *addSection(const QString &id, const QString &title, QWidget *content, bool above, int height);
 
 signals:
 	void fileActivated(const QString &path);

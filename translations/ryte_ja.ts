@@ -173,12 +173,62 @@ Ctrl+. でクイック修正</translation>
             <source>Open as Image</source>
             <translation>画像として開く</translation>
         </message>
+        <message>
+            <source>This needs a running language server</source>
+            <translation>言語サーバーが実行中である必要があります</translation>
+        </message>
+        <message>
+            <source>No results</source>
+            <translation>結果なし</translation>
+        </message>
+        <message>
+            <source>Accept Current Change</source>
+            <translation>現在の変更を取り込む</translation>
+        </message>
+        <message>
+            <source>Accept Incoming Change</source>
+            <translation>入力側の変更を取り込む</translation>
+        </message>
+        <message>
+            <source>Accept Both Changes</source>
+            <translation>両方の変更を取り込む</translation>
+        </message>
+        <message>
+            <source>Compare Changes</source>
+            <translation>変更の比較</translation>
+        </message>
     </context>
     <context>
         <name>CodeEditorTab</name>
         <message>
             <source>This file is %1 MB, larger than the limit set in Settings (Files &gt; Largest File to Open).</source>
             <translation>このファイルは %1 MB で、設定の上限 (ファイル &gt; 開く最大ファイルサイズ) を超えています。</translation>
+        </message>
+        <message>
+            <source>You, Uncommitted changes</source>
+            <translation>あなた、コミットされていない変更</translation>
+        </message>
+        <message>
+            <source>today</source>
+            <translation>今日</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n day(s) ago</source>
+            <translation>
+                <numerusform>%n 日前</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n month(s) ago</source>
+            <translation>
+                <numerusform>%n か月前</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n year(s) ago</source>
+            <translation>
+                <numerusform>%n 年前</numerusform>
+            </translation>
         </message>
     </context>
     <context>
@@ -489,6 +539,29 @@ Ctrl+. でクイック修正</translation>
         </message>
     </context>
     <context>
+        <name>DiffView</name>
+        <message>
+            <source>Previous Change (Shift+F7)</source>
+            <translation>前の変更 (Shift+F7)</translation>
+        </message>
+        <message>
+            <source>Next Change (F7)</source>
+            <translation>次の変更 (F7)</translation>
+        </message>
+        <message>
+            <source>Open File</source>
+            <translation>ファイルを開く</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>変更はありません</translation>
+        </message>
+        <message>
+            <source>%1 change(s)  +%2 −%3</source>
+            <translation>%1 件の変更  +%2 −%3</translation>
+        </message>
+    </context>
+    <context>
         <name>ExplorerFilter</name>
         <message>
             <source>Move Files</source>
@@ -576,6 +649,14 @@ Ctrl+. でクイック修正</translation>
         <message>
             <source>Open Preview</source>
             <translation>プレビューを開く</translation>
+        </message>
+        <message>
+            <source>Select for Compare</source>
+            <translation>比較対象の選択</translation>
+        </message>
+        <message>
+            <source>Compare with '%1'</source>
+            <translation>'%1' と比較</translation>
         </message>
     </context>
     <context>
@@ -1011,10 +1092,6 @@ Ctrl+. でクイック修正</translation>
             <translation>すべてステージ解除</translation>
         </message>
         <message>
-            <source> (diff)</source>
-            <translation> (差分)</translation>
-        </message>
-        <message>
             <source>(no branch)</source>
             <translation>(ブランチなし)</translation>
         </message>
@@ -1166,6 +1243,10 @@ Ctrl+. でクイック修正</translation>
         <message>
             <source>Added remote %1</source>
             <translation>リモート %1 を追加しました</translation>
+        </message>
+        <message>
+            <source>Stash</source>
+            <translation>スタッシュ</translation>
         </message>
     </context>
     <context>
@@ -1329,6 +1410,91 @@ Decimal: %3</source>
         <message>
             <source>Next Frame</source>
             <translation>次のフレーム</translation>
+        </message>
+    </context>
+    <context>
+        <name>KeybindingsPage</name>
+        <message>
+            <source>Keyboard Shortcut</source>
+            <translation>キーボード ショートカット</translation>
+        </message>
+        <message>
+            <source>Press the keys (up to two chords, like Ctrl+K Ctrl+X), then Enter. Escape cancels.</source>
+            <translation>キーを押してから (Ctrl+K Ctrl+X のように 2 つまで) Enter を押します。Esc でキャンセルします。</translation>
+        </message>
+        <message>
+            <source>Also used by: %1</source>
+            <translation>次でも使用中: %1</translation>
+        </message>
+        <message>
+            <source>Keyboard Shortcuts</source>
+            <translation>キーボードショートカット</translation>
+        </message>
+        <message>
+            <source>Type to search in commands and keys</source>
+            <translation>コマンドとキーを検索するには入力します</translation>
+        </message>
+        <message>
+            <source>Record Keys</source>
+            <translation>キーを記録</translation>
+        </message>
+        <message>
+            <source>Search by pressing a key combination</source>
+            <translation>キーの組み合わせを押して検索</translation>
+        </message>
+        <message>
+            <source>Open keybindings.json</source>
+            <translation>keybindings.json を開く</translation>
+        </message>
+        <message>
+            <source>Command</source>
+            <translation>コマンド</translation>
+        </message>
+        <message>
+            <source>Keybinding</source>
+            <translation>キー バインド</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>ソース</translation>
+        </message>
+        <message>
+            <source>Press a key combination</source>
+            <translation>キーの組み合わせを押してください</translation>
+        </message>
+        <message>
+            <source>User</source>
+            <translation>ユーザー</translation>
+        </message>
+        <message>
+            <source>Default</source>
+            <translation>既定</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n command(s)</source>
+            <translation>
+                <numerusform>%n 個のコマンド</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Change Keybinding…</source>
+            <translation>キー バインドの変更…</translation>
+        </message>
+        <message>
+            <source>Add Keybinding…</source>
+            <translation>キー バインドの追加…</translation>
+        </message>
+        <message>
+            <source>Remove Keybinding</source>
+            <translation>キー バインドの削除</translation>
+        </message>
+        <message>
+            <source>Reset Keybinding</source>
+            <translation>キー バインドのリセット</translation>
+        </message>
+        <message>
+            <source>Copy Command ID</source>
+            <translation>コマンド ID のコピー</translation>
         </message>
     </context>
     <context>
@@ -2154,10 +2320,6 @@ Decimal: %3</source>
             <translation>Git: 変更を開く (現在のファイル)</translation>
         </message>
         <message>
-            <source> (diff)</source>
-            <translation> (差分)</translation>
-        </message>
-        <message>
             <source>&amp;Help</source>
             <translation>ヘルプ(&amp;H)</translation>
         </message>
@@ -2625,6 +2787,536 @@ Decimal: %3</source>
             <source>Open a Markdown or HTML file to preview it</source>
             <translation>プレビューするには Markdown または HTML ファイルを開いてください</translation>
         </message>
+        <message>
+            <source>OPEN EDITORS</source>
+            <translation>開いているエディター</translation>
+        </message>
+        <message>
+            <source>TIMELINE</source>
+            <translation>タイムライン</translation>
+        </message>
+        <message>
+            <source>Restored an earlier version of %1. Save to keep it.</source>
+            <translation>%1 の以前のバージョンを復元しました。保持するには保存してください。</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replaced in %n file(s)</source>
+            <translation>
+                <numerusform>%n 個のファイルで置換しました</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Open Recent…</source>
+            <translation>最近使用した項目を開く…</translation>
+        </message>
+        <message>
+            <source>Ctrl+R</source>
+            <translation>Ctrl+R</translation>
+        </message>
+        <message>
+            <source>New Window</source>
+            <translation>新しいウィンドウ</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+N</source>
+            <translation>Ctrl+Shift+N</translation>
+        </message>
+        <message>
+            <source>Copy Path of Active File</source>
+            <translation>アクティブ ファイルのパスのコピー</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+C</source>
+            <translation>Shift+Alt+C</translation>
+        </message>
+        <message>
+            <source>Copy Relative Path of Active File</source>
+            <translation>アクティブ ファイルの相対パスのコピー</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+Shift+C</source>
+            <translation>Ctrl+K, Ctrl+Shift+C</translation>
+        </message>
+        <message>
+            <source>Reveal Active File in File Explorer</source>
+            <translation>アクティブ ファイルをファイル エクスプローラーで表示</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+R</source>
+            <translation>Shift+Alt+R</translation>
+        </message>
+        <message>
+            <source>Reveal Active File in Explorer View</source>
+            <translation>アクティブ ファイルをエクスプローラー ビューで表示</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>比較</translation>
+        </message>
+        <message>
+            <source>Compare Active File with Saved</source>
+            <translation>アクティブ ファイルを保存済みと比較</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, D</source>
+            <translation>Ctrl+K, D</translation>
+        </message>
+        <message>
+            <source>Compare Active File with Clipboard</source>
+            <translation>アクティブ ファイルをクリップボードと比較</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, C</source>
+            <translation>Ctrl+K, C</translation>
+        </message>
+        <message>
+            <source>Compare Active File With…</source>
+            <translation>アクティブ ファイルを比較…</translation>
+        </message>
+        <message>
+            <source>Close All Editors</source>
+            <translation>すべてのエディターを閉じる</translation>
+        </message>
+        <message>
+            <source>Close Saved Editors</source>
+            <translation>保存済みエディターを閉じる</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, U</source>
+            <translation>Ctrl+K, U</translation>
+        </message>
+        <message>
+            <source>Reopen Closed Editor</source>
+            <translation>閉じたエディターを再び開く</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+T</source>
+            <translation>Ctrl+Shift+T</translation>
+        </message>
+        <message>
+            <source>Open Keyboard Shortcuts</source>
+            <translation>キーボード ショートカットを開く</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+S</source>
+            <translation>Ctrl+K, Ctrl+S</translation>
+        </message>
+        <message>
+            <source>Open Keyboard Shortcuts (JSON)</source>
+            <translation>キーボード ショートカットを開く (JSON)</translation>
+        </message>
+        <message>
+            <source>Replace in Files</source>
+            <translation>複数のファイルで置換</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+H</source>
+            <translation>Ctrl+Shift+H</translation>
+        </message>
+        <message>
+            <source>Emmet: Expand Abbreviation</source>
+            <translation>Emmet: 略語の展開</translation>
+        </message>
+        <message>
+            <source>Transform</source>
+            <translation>変換</translation>
+        </message>
+        <message>
+            <source>Transform to Snake Case</source>
+            <translation>スネーク ケースに変換</translation>
+        </message>
+        <message>
+            <source>Transform to Camel Case</source>
+            <translation>キャメル ケースに変換</translation>
+        </message>
+        <message>
+            <source>Transform to Pascal Case</source>
+            <translation>パスカル ケースに変換</translation>
+        </message>
+        <message>
+            <source>Transform to Kebab Case</source>
+            <translation>ケバブ ケースに変換</translation>
+        </message>
+        <message>
+            <source>Lines</source>
+            <translation>行</translation>
+        </message>
+        <message>
+            <source>Sort Lines Descending</source>
+            <translation>行を降順に並べ替え</translation>
+        </message>
+        <message>
+            <source>Reverse Lines</source>
+            <translation>行を逆順にする</translation>
+        </message>
+        <message>
+            <source>Delete Duplicate Lines</source>
+            <translation>重複行を削除</translation>
+        </message>
+        <message>
+            <source>Join Lines</source>
+            <translation>行の結合</translation>
+        </message>
+        <message>
+            <source>Trim Trailing Whitespace</source>
+            <translation>行末の空白を削除</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+X</source>
+            <translation>Ctrl+K, Ctrl+X</translation>
+        </message>
+        <message>
+            <source>Indent Line</source>
+            <translation>行のインデント</translation>
+        </message>
+        <message>
+            <source>Outdent Line</source>
+            <translation>行のインデント解除</translation>
+        </message>
+        <message>
+            <source>Insert Line Below</source>
+            <translation>下に行を挿入</translation>
+        </message>
+        <message>
+            <source>Insert Line Above</source>
+            <translation>上に行を挿入</translation>
+        </message>
+        <message>
+            <source>Convert Indentation to Spaces</source>
+            <translation>インデントをスペースに変換</translation>
+        </message>
+        <message>
+            <source>Convert Indentation to Tabs</source>
+            <translation>インデントをタブに変換</translation>
+        </message>
+        <message>
+            <source>Expand Selection</source>
+            <translation>選択範囲を拡張</translation>
+        </message>
+        <message>
+            <source>Shrink Selection</source>
+            <translation>選択範囲を縮小</translation>
+        </message>
+        <message>
+            <source>Select Line</source>
+            <translation>行の選択</translation>
+        </message>
+        <message>
+            <source>Copy Line Up</source>
+            <translation>行を上にコピー</translation>
+        </message>
+        <message>
+            <source>Duplicate Selection</source>
+            <translation>選択範囲の複製</translation>
+        </message>
+        <message>
+            <source>Toggle Column Selection Mode</source>
+            <translation>列の選択モードを切り替える</translation>
+        </message>
+        <message>
+            <source>Go to Declaration</source>
+            <translation>宣言へ移動</translation>
+        </message>
+        <message>
+            <source>Go to Type Definition</source>
+            <translation>型定義へ移動</translation>
+        </message>
+        <message>
+            <source>Go to Implementations</source>
+            <translation>実装へ移動</translation>
+        </message>
+        <message>
+            <source>Ctrl+F12</source>
+            <translation>Ctrl+F12</translation>
+        </message>
+        <message>
+            <source>Go to Bracket</source>
+            <translation>ブラケットへ移動</translation>
+        </message>
+        <message>
+            <source>Select to Bracket</source>
+            <translation>ブラケットまで選択</translation>
+        </message>
+        <message>
+            <source>New Terminal</source>
+            <translation>新しいターミナル</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+`</source>
+            <translation>Ctrl+Shift+`</translation>
+        </message>
+        <message>
+            <source>Split Terminal</source>
+            <translation>ターミナルの分割</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+5</source>
+            <translation>Ctrl+Shift+5</translation>
+        </message>
+        <message>
+            <source>Kill the Active Terminal</source>
+            <translation>アクティブなターミナルを強制終了</translation>
+        </message>
+        <message>
+            <source>Rename Terminal…</source>
+            <translation>ターミナルの名前変更…</translation>
+        </message>
+        <message>
+            <source>Focus Next Terminal</source>
+            <translation>次のターミナルにフォーカス</translation>
+        </message>
+        <message>
+            <source>Focus Previous Terminal</source>
+            <translation>前のターミナルにフォーカス</translation>
+        </message>
+        <message>
+            <source>Run Task…</source>
+            <translation>タスクの実行…</translation>
+        </message>
+        <message>
+            <source>Run Build Task</source>
+            <translation>ビルド タスクの実行</translation>
+        </message>
+        <message>
+            <source>Run Test Task</source>
+            <translation>テスト タスクの実行</translation>
+        </message>
+        <message>
+            <source>Configure Tasks…</source>
+            <translation>タスクの構成…</translation>
+        </message>
+        <message>
+            <source>Git: Checkout to…</source>
+            <translation>Git: チェックアウト先…</translation>
+        </message>
+        <message>
+            <source>+ Create New Branch…</source>
+            <translation>+ 新しいブランチを作成…</translation>
+        </message>
+        <message>
+            <source>Create Branch</source>
+            <translation>ブランチの作成</translation>
+        </message>
+        <message>
+            <source>Branch name</source>
+            <translation>ブランチ名</translation>
+        </message>
+        <message>
+            <source>Select a branch to checkout</source>
+            <translation>チェックアウトするブランチを選択</translation>
+        </message>
+        <message>
+            <source>Git: Stash</source>
+            <translation>Git: スタッシュ</translation>
+        </message>
+        <message>
+            <source>Stash</source>
+            <translation>スタッシュ</translation>
+        </message>
+        <message>
+            <source>Message (optional)</source>
+            <translation>メッセージ (省略可能)</translation>
+        </message>
+        <message>
+            <source>Git: Stash (Include Untracked)</source>
+            <translation>Git: スタッシュ (未追跡ファイルを含む)</translation>
+        </message>
+        <message>
+            <source>Git: Pop Latest Stash</source>
+            <translation>Git: 最新のスタッシュを pop</translation>
+        </message>
+        <message>
+            <source>There are no stashes</source>
+            <translation>スタッシュはありません</translation>
+        </message>
+        <message>
+            <source>Pick a stash to apply</source>
+            <translation>適用するスタッシュを選択</translation>
+        </message>
+        <message>
+            <source>Pick a stash to pop</source>
+            <translation>pop するスタッシュを選択</translation>
+        </message>
+        <message>
+            <source>Pick a stash to drop</source>
+            <translation>削除するスタッシュを選択</translation>
+        </message>
+        <message>
+            <source>Git: Apply Stash…</source>
+            <translation>Git: スタッシュの適用…</translation>
+        </message>
+        <message>
+            <source>Git: Pop Stash…</source>
+            <translation>Git: スタッシュの pop…</translation>
+        </message>
+        <message>
+            <source>Git: Drop Stash…</source>
+            <translation>Git: スタッシュの削除…</translation>
+        </message>
+        <message>
+            <source>Git: Toggle Blame Annotations</source>
+            <translation>Git: Blame 注釈の切り替え</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Accept All Current</source>
+            <translation>マージの競合: すべて現在の変更を取り込む</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Accept All Incoming</source>
+            <translation>マージの競合: すべて入力側の変更を取り込む</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Accept All Both</source>
+            <translation>マージの競合: すべて両方を取り込む</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Next Conflict</source>
+            <translation>マージの競合: 次の競合</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Previous Conflict</source>
+            <translation>マージの競合: 前の競合</translation>
+        </message>
+        <message>
+            <source>Select Indentation</source>
+            <translation>インデントの選択</translation>
+        </message>
+        <message>
+            <source>Select End of Line Sequence</source>
+            <translation>行の終わりのシーケンスの選択</translation>
+        </message>
+        <message>
+            <source>Select Encoding</source>
+            <translation>エンコードの選択</translation>
+        </message>
+        <message>
+            <source>%1: Current ↔ Incoming</source>
+            <translation>%1: 現在 ↔ 入力側</translation>
+        </message>
+        <message>
+            <source>Current Change</source>
+            <translation>現在の変更</translation>
+        </message>
+        <message>
+            <source>Incoming Change</source>
+            <translation>入力側の変更</translation>
+        </message>
+        <message>
+            <source>%1 (Working Tree)</source>
+            <translation>%1 (作業ツリー)</translation>
+        </message>
+        <message>
+            <source>%1 (Index)</source>
+            <translation>%1 (インデックス)</translation>
+        </message>
+        <message>
+            <source>%1 (Staged)</source>
+            <translation>%1 (ステージ済み)</translation>
+        </message>
+        <message>
+            <source>%1 (HEAD)</source>
+            <translation>%1 (HEAD)</translation>
+        </message>
+        <message>
+            <source>%1 (Saved ↔ Editor)</source>
+            <translation>%1 (保存済み ↔ エディター)</translation>
+        </message>
+        <message>
+            <source>%1 (Saved)</source>
+            <translation>%1 (保存済み)</translation>
+        </message>
+        <message>
+            <source>%1 (Editor)</source>
+            <translation>%1 (エディター)</translation>
+        </message>
+        <message>
+            <source>Clipboard ↔ %1</source>
+            <translation>クリップボード ↔ %1</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>クリップボード</translation>
+        </message>
+        <message>
+            <source>Compare With</source>
+            <translation>比較対象</translation>
+        </message>
+        <message>
+            <source>tasks.json has an error: %1</source>
+            <translation>tasks.json にエラーがあります: %1</translation>
+        </message>
+        <message>
+            <source>Task: %1</source>
+            <translation>タスク: %1</translation>
+        </message>
+        <message>
+            <source>Open a folder to run its tasks</source>
+            <translation>タスクを実行するにはフォルダーを開いてください</translation>
+        </message>
+        <message>
+            <source>Select the task to run</source>
+            <translation>実行するタスクを選択</translation>
+        </message>
+        <message>
+            <source>More…</source>
+            <translation>その他…</translation>
+        </message>
+        <message>
+            <source>Open recent folder or file</source>
+            <translation>最近使用したフォルダーまたはファイルを開く</translation>
+        </message>
+        <message>
+            <source>Select tab size</source>
+            <translation>タブのサイズを選択</translation>
+        </message>
+        <message>
+            <source>Indent Using Spaces</source>
+            <translation>スペースによるインデント</translation>
+        </message>
+        <message>
+            <source>Indent Using Tabs</source>
+            <translation>タブによるインデント</translation>
+        </message>
+        <message>
+            <source>Change Tab Display Size</source>
+            <translation>タブの表示サイズの変更</translation>
+        </message>
+        <message>
+            <source>Detect Indentation from Content</source>
+            <translation>内容からインデントを検出</translation>
+        </message>
+        <message>
+            <source>Select action</source>
+            <translation>アクションの選択</translation>
+        </message>
+        <message>
+            <source>Select end of line sequence</source>
+            <translation>行の終わりのシーケンスを選択</translation>
+        </message>
+        <message>
+            <source>Reopen with Encoding</source>
+            <translation>エンコード付きで再度開く</translation>
+        </message>
+        <message>
+            <source>Reopening discards the unsaved changes in %1. Continue?</source>
+            <translation>再度開くと %1 の保存されていない変更は破棄されます。続行しますか?</translation>
+        </message>
+        <message>
+            <source>Some characters can't be written in %1 and were replaced.</source>
+            <translation>%1 で書き込めない文字があったため置き換えられました。</translation>
+        </message>
+        <message>
+            <source>Select file encoding to reopen with</source>
+            <translation>再度開くときのファイルのエンコードを選択</translation>
+        </message>
+        <message>
+            <source>Select file encoding to save with</source>
+            <translation>保存するときのファイルのエンコードを選択</translation>
+        </message>
+        <message>
+            <source>Save with Encoding</source>
+            <translation>エンコード付きで保存</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownPreview</name>
@@ -2717,6 +3409,33 @@ Decimal: %3</source>
         <message>
             <source>Remember my choice</source>
             <translation>選択を記憶する</translation>
+        </message>
+    </context>
+    <context>
+        <name>OpenEditorsView</name>
+        <message>
+            <source>GROUP %1</source>
+            <translation>グループ %1</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>閉じる</translation>
+        </message>
+        <message>
+            <source>Close Others</source>
+            <translation>その他を閉じる</translation>
+        </message>
+        <message>
+            <source>Close All</source>
+            <translation>すべて閉じる</translation>
+        </message>
+        <message>
+            <source>Copy Path</source>
+            <translation>パスをコピー</translation>
         </message>
     </context>
     <context>
@@ -2997,6 +3716,56 @@ Requires %1</source>
         <message>
             <source>%1 results in %2 files</source>
             <translation>%2 ファイルに %1 件の結果</translation>
+        </message>
+        <message>
+            <source>Toggle Replace</source>
+            <translation>置換の切り替え</translation>
+        </message>
+        <message>
+            <source>Match Case</source>
+            <translation>大文字と小文字を区別する</translation>
+        </message>
+        <message>
+            <source>Match Whole Word</source>
+            <translation>単語単位で検索する</translation>
+        </message>
+        <message>
+            <source>Use Regular Expression</source>
+            <translation>正規表現を使用する</translation>
+        </message>
+        <message>
+            <source>Replace</source>
+            <translation>置換</translation>
+        </message>
+        <message>
+            <source>Replace All</source>
+            <translation>すべて置換</translation>
+        </message>
+        <message>
+            <source>Replace All (Ctrl+Alt+Enter)</source>
+            <translation>すべて置換 (Ctrl+Alt+Enter)</translation>
+        </message>
+        <message>
+            <source>Files to exclude, e.g. build/*, *.min.js</source>
+            <translation>除外するファイル (例: build/*, *.min.js)</translation>
+        </message>
+        <message>
+            <source>Invalid regular expression: %1</source>
+            <translation>無効な正規表現: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replace all matches in %n file(s) with '%1'?</source>
+            <translation>
+                <numerusform>%n 個のファイルのすべての一致を '%1' に置換しますか?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Replace All in File</source>
+            <translation>ファイル内のすべてを置換</translation>
+        </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>無視</translation>
         </message>
     </context>
     <context>
@@ -6177,6 +6946,170 @@ Requires %1</source>
             <source>Space between pages in pixels.</source>
             <translation>ページ間のスペース (ピクセル) です。</translation>
         </message>
+        <message>
+            <source>Emmet: Expand on Tab</source>
+            <translation>Emmet: Tab で展開</translation>
+        </message>
+        <message>
+            <source>Expand Emmet abbreviations (ul&gt;li*3, .box, m10…) with Tab in HTML, CSS and similar files.</source>
+            <translation>HTML、CSS などのファイルで、Tab により Emmet 略語 (ul&gt;li*3、.box、m10…) を展開します。</translation>
+        </message>
+        <message>
+            <source>Sticky Scroll</source>
+            <translation>スティッキー スクロール</translation>
+        </message>
+        <message>
+            <source>Keep the lines that open the current scopes (class, function, block) at the top while scrolling.</source>
+            <translation>スクロール中、現在のスコープ (クラス、関数、ブロック) を開始する行を上部に固定します。</translation>
+        </message>
+        <message>
+            <source>Sticky Scroll Lines</source>
+            <translation>スティッキー スクロールの行数</translation>
+        </message>
+        <message>
+            <source>The most lines sticky scroll shows.</source>
+            <translation>スティッキー スクロールに表示する最大行数です。</translation>
+        </message>
+        <message>
+            <source>Bracket Pair Colorization</source>
+            <translation>ブラケット ペアの色分け</translation>
+        </message>
+        <message>
+            <source>Color (), [] and {} by how deeply they are nested; unmatched closing brackets are shown as errors.</source>
+            <translation>()、[]、{} を入れ子の深さで色分けします。対応のない閉じかっこはエラーとして表示されます。</translation>
+        </message>
+        <message>
+            <source>Local History</source>
+            <translation>ローカル履歴</translation>
+        </message>
+        <message>
+            <source>Keep a copy of a file every time it is saved, shown in the Timeline.</source>
+            <translation>ファイルを保存するたびにコピーを保持し、タイムラインに表示します。</translation>
+        </message>
+        <message>
+            <source>Local History Entries</source>
+            <translation>ローカル履歴のエントリ数</translation>
+        </message>
+        <message>
+            <source>The most saved copies kept per file.</source>
+            <translation>ファイルごとに保持するコピーの最大数です。</translation>
+        </message>
+        <message>
+            <source>Local History File Size</source>
+            <translation>ローカル履歴のファイル サイズ</translation>
+        </message>
+        <message>
+            <source>Files larger than this (KB) are not kept in Local History.</source>
+            <translation>これより大きいファイル (KB) はローカル履歴に保持しません。</translation>
+        </message>
+        <message>
+            <source>EditorConfig</source>
+            <translation>EditorConfig</translation>
+        </message>
+        <message>
+            <source>Follow .editorconfig files: indentation, line endings, charset, trailing whitespace and final newline.</source>
+            <translation>.editorconfig ファイルに従います: インデント、改行コード、文字セット、末尾の空白、最終行の改行。</translation>
+        </message>
+        <message>
+            <source>Default Encoding</source>
+            <translation>既定のエンコード</translation>
+        </message>
+        <message>
+            <source>Encoding used for files without a byte order mark that are not valid UTF-8.</source>
+            <translation>バイト オーダー マークがなく、有効な UTF-8 でもないファイルに使用するエンコードです。</translation>
+        </message>
+        <message>
+            <source>UTF-8</source>
+            <translation>UTF-8</translation>
+        </message>
+        <message>
+            <source>Western (Windows 1252)</source>
+            <translation>西ヨーロッパ言語 (Windows 1252)</translation>
+        </message>
+        <message>
+            <source>Western (ISO 8859-1)</source>
+            <translation>西ヨーロッパ言語 (ISO 8859-1)</translation>
+        </message>
+        <message>
+            <source>Korean (EUC-KR / CP949)</source>
+            <translation>韓国語 (EUC-KR / CP949)</translation>
+        </message>
+        <message>
+            <source>Japanese (Shift JIS)</source>
+            <translation>日本語 (Shift JIS)</translation>
+        </message>
+        <message>
+            <source>Japanese (EUC-JP)</source>
+            <translation>日本語 (EUC-JP)</translation>
+        </message>
+        <message>
+            <source>Simplified Chinese (GBK)</source>
+            <translation>簡体字中国語 (GBK)</translation>
+        </message>
+        <message>
+            <source>Simplified Chinese (GB 18030)</source>
+            <translation>簡体字中国語 (GB 18030)</translation>
+        </message>
+        <message>
+            <source>Traditional Chinese (Big5)</source>
+            <translation>繁体字中国語 (Big5)</translation>
+        </message>
+        <message>
+            <source>Cyrillic (Windows 1251)</source>
+            <translation>キリル言語 (Windows 1251)</translation>
+        </message>
+        <message>
+            <source>Cyrillic (KOI8-R)</source>
+            <translation>キリル言語 (KOI8-R)</translation>
+        </message>
+        <message>
+            <source>Central European (Windows 1250)</source>
+            <translation>中央ヨーロッパ言語 (Windows 1250)</translation>
+        </message>
+        <message>
+            <source>Guess Encoding</source>
+            <translation>エンコードの推測</translation>
+        </message>
+        <message>
+            <source>Open files that are not valid UTF-8 with the system's legacy encoding (for example EUC-KR on Korean Windows).</source>
+            <translation>有効な UTF-8 でないファイルを、システムの従来のエンコード (例: 日本語 Windows では Shift JIS) で開きます。</translation>
+        </message>
+        <message>
+            <source>Open Editors</source>
+            <translation>開いているエディター</translation>
+        </message>
+        <message>
+            <source>Show the OPEN EDITORS section above the folder.</source>
+            <translation>フォルダーの上に [開いているエディター] セクションを表示します。</translation>
+        </message>
+        <message>
+            <source>Timeline</source>
+            <translation>タイムライン</translation>
+        </message>
+        <message>
+            <source>Show the TIMELINE section (Local History and Git commits of the active file) below the folder.</source>
+            <translation>フォルダーの下に [タイムライン] セクション (アクティブ ファイルのローカル履歴と Git コミット) を表示します。</translation>
+        </message>
+        <message>
+            <source>Blame Annotations</source>
+            <translation>Blame 注釈</translation>
+        </message>
+        <message>
+            <source>Show who last changed the line with the cursor, when, and the commit message, after the line.</source>
+            <translation>カーソルのある行を最後に変更した人、日時、コミット メッセージを行の後ろに表示します。</translation>
+        </message>
+        <message>
+            <source>Diff Editor</source>
+            <translation>差分エディター</translation>
+        </message>
+        <message>
+            <source>Ignore Leading/Trailing Whitespace</source>
+            <translation>先頭と末尾の空白を無視</translation>
+        </message>
+        <message>
+            <source>Lines that differ only in leading or trailing whitespace count as unchanged.</source>
+            <translation>先頭または末尾の空白だけが異なる行は、変更なしとみなします。</translation>
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -6272,6 +7205,41 @@ Requires %1</source>
         </message>
     </context>
     <context>
+        <name>TerminalPanel</name>
+        <message>
+            <source>New Terminal (Ctrl+Shift+`)</source>
+            <translation>新しいターミナル (Ctrl+Shift+`)</translation>
+        </message>
+        <message>
+            <source>Split Terminal (Ctrl+Shift+5)</source>
+            <translation>ターミナルの分割 (Ctrl+Shift+5)</translation>
+        </message>
+        <message>
+            <source>Kill Terminal</source>
+            <translation>ターミナルを強制終了</translation>
+        </message>
+        <message>
+            <source>Rename…</source>
+            <translation>名前の変更…</translation>
+        </message>
+        <message>
+            <source>Split Terminal</source>
+            <translation>ターミナルの分割</translation>
+        </message>
+        <message>
+            <source>Terminal %1</source>
+            <translation>ターミナル %1</translation>
+        </message>
+        <message>
+            <source>Rename Terminal</source>
+            <translation>ターミナルの名前変更</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名前</translation>
+        </message>
+    </context>
+    <context>
         <name>TerminalWidget</name>
         <message>
             <source>Stop (Ctrl+C)</source>
@@ -6304,6 +7272,85 @@ Requires %1</source>
         <message>
             <source>Stop '%1'?</source>
             <translation>'%1' を停止しますか?</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextCodec</name>
+        <message>
+            <source>Western (Windows 1252)</source>
+            <translation>西ヨーロッパ言語 (Windows 1252)</translation>
+        </message>
+        <message>
+            <source>Western (ISO 8859-1)</source>
+            <translation>西ヨーロッパ言語 (ISO 8859-1)</translation>
+        </message>
+        <message>
+            <source>Western (ISO 8859-15)</source>
+            <translation>西ヨーロッパ言語 (ISO 8859-15)</translation>
+        </message>
+        <message>
+            <source>Korean (EUC-KR / CP949)</source>
+            <translation>韓国語 (EUC-KR / CP949)</translation>
+        </message>
+        <message>
+            <source>Japanese (Shift JIS)</source>
+            <translation>日本語 (Shift JIS)</translation>
+        </message>
+        <message>
+            <source>Japanese (EUC-JP)</source>
+            <translation>日本語 (EUC-JP)</translation>
+        </message>
+        <message>
+            <source>Simplified Chinese (GBK)</source>
+            <translation>簡体字中国語 (GBK)</translation>
+        </message>
+        <message>
+            <source>Simplified Chinese (GB 18030)</source>
+            <translation>簡体字中国語 (GB 18030)</translation>
+        </message>
+        <message>
+            <source>Traditional Chinese (Big5)</source>
+            <translation>繁体字中国語 (Big5)</translation>
+        </message>
+        <message>
+            <source>Cyrillic (Windows 1251)</source>
+            <translation>キリル言語 (Windows 1251)</translation>
+        </message>
+        <message>
+            <source>Cyrillic (KOI8-R)</source>
+            <translation>キリル言語 (KOI8-R)</translation>
+        </message>
+        <message>
+            <source>Central European (Windows 1250)</source>
+            <translation>中央ヨーロッパ言語 (Windows 1250)</translation>
+        </message>
+        <message>
+            <source>Greek (Windows 1253)</source>
+            <translation>ギリシャ語 (Windows 1253)</translation>
+        </message>
+        <message>
+            <source>Turkish (Windows 1254)</source>
+            <translation>トルコ語 (Windows 1254)</translation>
+        </message>
+        <message>
+            <source>Hebrew (Windows 1255)</source>
+            <translation>ヘブライ語 (Windows 1255)</translation>
+        </message>
+        <message>
+            <source>Arabic (Windows 1256)</source>
+            <translation>アラビア語 (Windows 1256)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (Windows 1258)</source>
+            <translation>ベトナム語 (Windows 1258)</translation>
+        </message>
+        <message>
+            <source>Thai (Windows 874)</source>
+            <translation>タイ語 (Windows 874)</translation>
+        </message>
+        <message>
+            <source>UTF-8 with BOM</source>
+            <translation>UTF-8 (BOM 付き)</translation>
         </message>
     </context>
     <context>
@@ -6818,6 +7865,55 @@ Requires %1</source>
         <message>
             <source>Delete “%1”?</source>
             <translation>“%1” を削除しますか?</translation>
+        </message>
+    </context>
+    <context>
+        <name>TimelineView</name>
+        <message>
+            <source>now</source>
+            <translation>今</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n min ago</source>
+            <translation>
+                <numerusform>%n 分前</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n hr ago</source>
+            <translation>
+                <numerusform>%n 時間前</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n day(s) ago</source>
+            <translation>
+                <numerusform>%n 日前</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>File Restored</source>
+            <translation>ファイルを復元しました</translation>
+        </message>
+        <message>
+            <source>File Saved</source>
+            <translation>ファイルを保存しました</translation>
+        </message>
+        <message>
+            <source>Restore Contents</source>
+            <translation>内容を復元</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>削除</translation>
+        </message>
+        <message>
+            <source>Delete All Local History of This File</source>
+            <translation>このファイルのローカル履歴をすべて削除</translation>
+        </message>
+        <message>
+            <source>Copy Commit ID</source>
+            <translation>コミット ID のコピー</translation>
         </message>
     </context>
     <context>

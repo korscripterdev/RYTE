@@ -42,6 +42,8 @@ The four buttons at the top right toggle the primary side bar (Ctrl+B), the pane
 
 Drag tabs to reorder them. Right-click a tab for Close, Close Others, Split Right, Copy Path and Reveal in Explorer. A dot (●) marks unsaved changes. Ctrl+Tab and Ctrl+Shift+Tab switch tabs; Ctrl+W closes one.
 
+Ctrl+K Ctrl+W closes all editors and Ctrl+K U closes the saved ones. **Ctrl+Shift+T** reopens the editor you closed last. **Ctrl+R** (Open Recent) lists recent folders and files; File › New Window (Ctrl+Shift+N) opens another window.
+
 ## Command Palette and Quick Open
 
 - **Ctrl+P** — find a file by name. Type `:` followed by a number to jump to a line.
@@ -59,6 +61,10 @@ The search box at the top of the window (the *command center*) opens Quick Open 
 - Drag files and folders to move them (with a confirmation you can turn off).
 - File names are colored by their Git status: modified, added, untracked, deleted.
 - Hidden files, excluded names (*Files › Exclude*, wildcards allowed), sort order, icons, indentation and row spacing are all in Settings › Explorer.
+
+- **OPEN EDITORS** (above the folder) lists the open files by editor group; ● marks unsaved ones and × closes them.
+- **TIMELINE** (below the folder) shows the active file's Local History and Git commits. Click an entry to compare it with the current file; right-click to restore it.
+- Right-click a file › **Select for Compare**, then right-click another › **Compare with '…'** to open them in the diff editor.
 
 # Editing Code
 
@@ -96,6 +102,46 @@ Ctrl+F opens the find bar and Ctrl+H adds Replace. Toggle *Match case* (Aa) and 
 
 Ctrl+= and Ctrl+- change the editor font size, Ctrl+0 resets it. Ctrl+mouse wheel does the same. Alt+mouse wheel scrolls faster.
 
+## Selections, lines and brackets
+
+- **Expand / Shrink Selection** (Shift+Alt+Right / Left) grows the selection to the word, string, brackets, line and block. **Select Line** is Ctrl+L.
+- **Copy Line Up / Down** (Shift+Alt+Up / Down), **Insert Line Below / Above** (Ctrl+Enter / Ctrl+Shift+Enter), **Join Lines**, **Duplicate Selection**.
+- Edit › **Lines**: sort ascending or descending, reverse, delete duplicates, trim trailing whitespace, convert indentation to spaces or tabs.
+- Edit › **Transform**: UPPER, lower, Title, snake_case, camelCase, PascalCase and kebab-case.
+- **Go to Bracket** (Ctrl+Shift+\) jumps to the matching bracket; *Select to Bracket* selects its contents. *Toggle Column Selection Mode* makes mouse and Shift+arrow selections rectangular.
+
+## Emmet
+
+In HTML, CSS and similar files, type an abbreviation and press **Tab**: `ul>li.item$*3` becomes a list of three items, `!` an HTML page, `.box` a div, `m10` `margin: 10px;`. Supports `>`, `+`, `^`, `*N`, `$` numbering, `#id`, `.class`, `[attr]`, `{text}`, groups and `lorem`. Turn it off with *Emmet: Expand on Tab*.
+
+## Sticky scroll and bracket colors
+
+While you scroll, the lines that open the current class, function and blocks stay at the top of the editor; click one to jump to it (*Sticky Scroll*). Brackets are colored by nesting depth, and unmatched closing brackets are shown as errors (*Bracket Pair Colorization*).
+
+## Encodings, line endings and EditorConfig
+
+- Click the encoding in the status bar to **Reopen with Encoding** or **Save with Encoding**: UTF-8, UTF-8 with BOM, UTF-16, EUC-KR/CP949, Shift JIS, GBK, Big5, Windows code pages and more. Files that are not valid UTF-8 open with the system's encoding when *Guess Encoding* is on.
+- Click LF/CRLF to change the line endings and the indentation item to switch between tabs and spaces, change the size or detect it again.
+- **.editorconfig** files are followed: `indent_style`, `indent_size`, `tab_width`, `end_of_line`, `charset`, `trim_trailing_whitespace` and `insert_final_newline` (*Files › EditorConfig*).
+
+# Comparing Files
+
+The diff editor shows two versions side by side with changed lines and characters highlighted; F7 and Shift+F7 go to the next and previous change. The right side is editable when it is a file. Open it from:
+
+- File › **Compare**: the active file with its saved version (Ctrl+K D), with the clipboard (Ctrl+K C) or with another file.
+- Source Control: click a changed file (working tree or staged).
+- Explorer: *Select for Compare* and *Compare with '…'*; Timeline entries.
+
+*Diff Editor › Ignore Leading/Trailing Whitespace* hides whitespace-only changes.
+
+# Keyboard Shortcuts
+
+**Ctrl+K Ctrl+S** opens the Keyboard Shortcuts editor. Search by command name or key, or click **Record Keys** and press a combination to find what uses it. Double-click a command (or right-click › Change Keybinding) and press up to two chords such as Ctrl+K Ctrl+X; conflicts are shown before you accept. Right-click to add, remove or reset a keybinding, or copy the command ID. Your keybindings are saved in `keybindings.json` (*Open Keyboard Shortcuts (JSON)*), in the same format as VS Code; a `-` before the command removes a built-in key.
+
+# Local History
+
+Every time you save, RYTE keeps a copy of the file. The TIMELINE section in the Explorer lists these copies with the Git commits of the file: click one to compare, right-click to restore it or delete the history. The number of copies and the largest file kept are in Settings › Files (*Local History*).
+
 # Code Intelligence
 
 RYTE starts a language server for the languages it knows and downloads it the first time it is needed:
@@ -119,6 +165,8 @@ With a running server you get:
 
 The status bar shows each server's state. *Run › Restart Language Server* restarts it. In Settings › Language Servers you can turn servers off, point to your own executable or pass extra arguments. Without a server, RYTE still offers words from the document and keywords as completions.
 
+- **Go to Declaration**, **Go to Type Definition** and **Go to Implementations** (Ctrl+F12) are in the Go menu and the editor's context menu.
+
 ## Languages and snippets
 
 Syntax highlighting covers more than 350 languages. Change the language of the current file with Ctrl+K M or by clicking the language in the status bar. Snippets for common constructs are offered in the completion list and expand with Tab.
@@ -129,6 +177,8 @@ Syntax highlighting covers more than 350 languages. Change the language of the c
 - RYTE detects the build system of the open folder: CMake (with Ninja when available), Gradle (Groovy and Kotlin DSL), Maven, .NET and Python projects. The **Project** view in the activity bar shows the detected tools and Gradle tasks.
 - **Run Current File** compiles and runs a single file: C, C++, C#, Java, Kotlin, Python, JavaScript, Go, Rust and more.
 - Output appears in the terminal. Build type, build folder, extra CMake/Gradle arguments, the C++ standard and compiler flags for single files are in Settings › Run & Build.
+
+- **Tasks**: Terminal › Run Task… runs a task from `.vscode/tasks.json` (VS Code format: `command`, `args`, `options.cwd`, `env`, per-OS settings, `${workspaceFolder}`-style variables and `dependsOn`). The default build task runs with Ctrl+Shift+B and the default test task with *Run Test Task*. *Configure Tasks…* creates the file.
 
 # Debugging
 
@@ -150,6 +200,8 @@ Syntax highlighting covers more than 350 languages. Change the language of the c
 
 The terminal panel (Ctrl+`) runs commands in your shell: cmd.exe on Windows by default, or PowerShell, Git Bash or any shell set in *Terminal › Shell*. Up and Down recall earlier commands, Ctrl+C stops the running command and `cd` changes the folder. Programs that read input (Python `input()`, the REPL) receive what you type. Colors, progress bars and UTF-8 output (including Korean Windows messages) are displayed correctly. Font, scrollback, extra environment variables and more are in Settings › Terminal.
 
+Open several terminals with **Ctrl+Shift+`** (New Terminal) and split one with **Ctrl+Shift+5**. The list on the right switches between terminals; right-click to rename or kill one. When the active terminal is busy, Run and Build use another terminal.
+
 # Source Control (Git)
 
 The Source Control view (Ctrl+Shift+G) shows staged changes and changes:
@@ -162,9 +214,16 @@ The Source Control view (Ctrl+Shift+G) shows staged changes and changes:
 
 Auto fetch, pull with rebase, commit message length warnings and more are in Settings › Git.
 
+- **Blame**: the line with the cursor shows who changed it last, when, and the commit message (*Git › Blame Annotations*, toggled with *Git: Toggle Blame Annotations*).
+- **Stash**: Git menu › Stash, Stash (Include Untracked), Pop Latest Stash, and Apply / Pop / Drop Stash… to pick one. *Git: Checkout to…* switches to a branch or creates a new one.
+- **Merge conflicts**: conflict blocks are highlighted with *Accept Current Change | Accept Incoming Change | Accept Both Changes | Compare Changes* above them. The Git menu also accepts all of one side and goes to the next or previous conflict.
+- Click a changed file to open it in the diff editor.
+
 # Search
 
 Search (Ctrl+Shift+F) looks through every file in the folder. Toggle match case and regular expressions, and limit the search to files such as `*.cpp, *.h`. Results are grouped by file; click a result to open it at that line. Excluded folders (node_modules, build…), the maximum number of results and the largest file to search are in Settings › Search.
+
+Click the arrow to the left of the search box (or press Ctrl+Shift+H) to **replace in files**. Regular expressions can use `$1` groups. Replace one result, all in a file or everything; open files are changed in the editor (one undo step) and unsaved text is searched too. *Match Whole Word* and a *files to exclude* field narrow the search.
 
 # Image Viewer
 

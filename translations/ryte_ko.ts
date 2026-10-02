@@ -173,12 +173,62 @@ Ctrl+. 로 빠른 수정</translation>
             <source>Open as Image</source>
             <translation>이미지로 열기</translation>
         </message>
+        <message>
+            <source>This needs a running language server</source>
+            <translation>언어 서버가 실행 중이어야 합니다</translation>
+        </message>
+        <message>
+            <source>No results</source>
+            <translation>결과 없음</translation>
+        </message>
+        <message>
+            <source>Accept Current Change</source>
+            <translation>현재 변경 사항 수락</translation>
+        </message>
+        <message>
+            <source>Accept Incoming Change</source>
+            <translation>수신 변경 사항 수락</translation>
+        </message>
+        <message>
+            <source>Accept Both Changes</source>
+            <translation>두 변경 사항 모두 수락</translation>
+        </message>
+        <message>
+            <source>Compare Changes</source>
+            <translation>변경 사항 비교</translation>
+        </message>
     </context>
     <context>
         <name>CodeEditorTab</name>
         <message>
             <source>This file is %1 MB, larger than the limit set in Settings (Files &gt; Largest File to Open).</source>
             <translation>이 파일은 %1MB로, 설정의 한도(파일 &gt; 열 수 있는 최대 파일 크기)보다 큽니다.</translation>
+        </message>
+        <message>
+            <source>You, Uncommitted changes</source>
+            <translation>나, 커밋되지 않은 변경 사항</translation>
+        </message>
+        <message>
+            <source>today</source>
+            <translation>오늘</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n day(s) ago</source>
+            <translation>
+                <numerusform>%n일 전</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n month(s) ago</source>
+            <translation>
+                <numerusform>%n개월 전</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n year(s) ago</source>
+            <translation>
+                <numerusform>%n년 전</numerusform>
+            </translation>
         </message>
     </context>
     <context>
@@ -489,6 +539,29 @@ Ctrl+. 로 빠른 수정</translation>
         </message>
     </context>
     <context>
+        <name>DiffView</name>
+        <message>
+            <source>Previous Change (Shift+F7)</source>
+            <translation>이전 변경(Shift+F7)</translation>
+        </message>
+        <message>
+            <source>Next Change (F7)</source>
+            <translation>다음 변경(F7)</translation>
+        </message>
+        <message>
+            <source>Open File</source>
+            <translation>파일 열기</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>변경 사항 없음</translation>
+        </message>
+        <message>
+            <source>%1 change(s)  +%2 −%3</source>
+            <translation>변경 %1개  +%2 −%3</translation>
+        </message>
+    </context>
+    <context>
         <name>ExplorerFilter</name>
         <message>
             <source>Move Files</source>
@@ -576,6 +649,14 @@ Ctrl+. 로 빠른 수정</translation>
         <message>
             <source>Open Preview</source>
             <translation>미리 보기 열기</translation>
+        </message>
+        <message>
+            <source>Select for Compare</source>
+            <translation>비교할 항목 선택</translation>
+        </message>
+        <message>
+            <source>Compare with '%1'</source>
+            <translation>'%1'과(와) 비교</translation>
         </message>
     </context>
     <context>
@@ -1011,10 +1092,6 @@ Ctrl+. 로 빠른 수정</translation>
             <translation>모두 스테이징 취소</translation>
         </message>
         <message>
-            <source> (diff)</source>
-            <translation> (차이)</translation>
-        </message>
-        <message>
             <source>(no branch)</source>
             <translation>(브랜치 없음)</translation>
         </message>
@@ -1166,6 +1243,10 @@ Ctrl+. 로 빠른 수정</translation>
         <message>
             <source>Added remote %1</source>
             <translation>원격 %1 추가됨</translation>
+        </message>
+        <message>
+            <source>Stash</source>
+            <translation>스태시</translation>
         </message>
     </context>
     <context>
@@ -1329,6 +1410,91 @@ Decimal: %3</source>
         <message>
             <source>Next Frame</source>
             <translation>다음 프레임</translation>
+        </message>
+    </context>
+    <context>
+        <name>KeybindingsPage</name>
+        <message>
+            <source>Keyboard Shortcut</source>
+            <translation>단축키</translation>
+        </message>
+        <message>
+            <source>Press the keys (up to two chords, like Ctrl+K Ctrl+X), then Enter. Escape cancels.</source>
+            <translation>키를 누른 다음(Ctrl+K Ctrl+X처럼 최대 두 번) Enter를 누르세요. Esc를 누르면 취소됩니다.</translation>
+        </message>
+        <message>
+            <source>Also used by: %1</source>
+            <translation>다음에서도 사용: %1</translation>
+        </message>
+        <message>
+            <source>Keyboard Shortcuts</source>
+            <translation>단축키</translation>
+        </message>
+        <message>
+            <source>Type to search in commands and keys</source>
+            <translation>명령과 키에서 검색하려면 입력하세요</translation>
+        </message>
+        <message>
+            <source>Record Keys</source>
+            <translation>키 기록</translation>
+        </message>
+        <message>
+            <source>Search by pressing a key combination</source>
+            <translation>키 조합을 눌러 검색</translation>
+        </message>
+        <message>
+            <source>Open keybindings.json</source>
+            <translation>keybindings.json 열기</translation>
+        </message>
+        <message>
+            <source>Command</source>
+            <translation>명령</translation>
+        </message>
+        <message>
+            <source>Keybinding</source>
+            <translation>키 바인딩</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>원본</translation>
+        </message>
+        <message>
+            <source>Press a key combination</source>
+            <translation>키 조합을 누르세요</translation>
+        </message>
+        <message>
+            <source>User</source>
+            <translation>사용자</translation>
+        </message>
+        <message>
+            <source>Default</source>
+            <translation>기본값</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n command(s)</source>
+            <translation>
+                <numerusform>명령 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Change Keybinding…</source>
+            <translation>키 바인딩 변경…</translation>
+        </message>
+        <message>
+            <source>Add Keybinding…</source>
+            <translation>키 바인딩 추가…</translation>
+        </message>
+        <message>
+            <source>Remove Keybinding</source>
+            <translation>키 바인딩 제거</translation>
+        </message>
+        <message>
+            <source>Reset Keybinding</source>
+            <translation>키 바인딩 초기화</translation>
+        </message>
+        <message>
+            <source>Copy Command ID</source>
+            <translation>명령 ID 복사</translation>
         </message>
     </context>
     <context>
@@ -2154,10 +2320,6 @@ Decimal: %3</source>
             <translation>Git: 변경 사항 열기(현재 파일)</translation>
         </message>
         <message>
-            <source> (diff)</source>
-            <translation> (차이)</translation>
-        </message>
-        <message>
             <source>&amp;Help</source>
             <translation>도움말(&amp;H)</translation>
         </message>
@@ -2625,6 +2787,536 @@ Decimal: %3</source>
             <source>Open a Markdown or HTML file to preview it</source>
             <translation>미리 보려면 Markdown 또는 HTML 파일을 여세요</translation>
         </message>
+        <message>
+            <source>OPEN EDITORS</source>
+            <translation>열린 에디터</translation>
+        </message>
+        <message>
+            <source>TIMELINE</source>
+            <translation>타임라인</translation>
+        </message>
+        <message>
+            <source>Restored an earlier version of %1. Save to keep it.</source>
+            <translation>%1의 이전 버전을 복원했습니다. 유지하려면 저장하세요.</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replaced in %n file(s)</source>
+            <translation>
+                <numerusform>파일 %n개에서 바꿨습니다</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Open Recent…</source>
+            <translation>최근 항목 열기…</translation>
+        </message>
+        <message>
+            <source>Ctrl+R</source>
+            <translation>Ctrl+R</translation>
+        </message>
+        <message>
+            <source>New Window</source>
+            <translation>새 창</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+N</source>
+            <translation>Ctrl+Shift+N</translation>
+        </message>
+        <message>
+            <source>Copy Path of Active File</source>
+            <translation>활성 파일 경로 복사</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+C</source>
+            <translation>Shift+Alt+C</translation>
+        </message>
+        <message>
+            <source>Copy Relative Path of Active File</source>
+            <translation>활성 파일 상대 경로 복사</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+Shift+C</source>
+            <translation>Ctrl+K, Ctrl+Shift+C</translation>
+        </message>
+        <message>
+            <source>Reveal Active File in File Explorer</source>
+            <translation>파일 탐색기에서 활성 파일 표시</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+R</source>
+            <translation>Shift+Alt+R</translation>
+        </message>
+        <message>
+            <source>Reveal Active File in Explorer View</source>
+            <translation>탐색기 뷰에서 활성 파일 표시</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>비교</translation>
+        </message>
+        <message>
+            <source>Compare Active File with Saved</source>
+            <translation>활성 파일을 저장된 파일과 비교</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, D</source>
+            <translation>Ctrl+K, D</translation>
+        </message>
+        <message>
+            <source>Compare Active File with Clipboard</source>
+            <translation>활성 파일을 클립보드와 비교</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, C</source>
+            <translation>Ctrl+K, C</translation>
+        </message>
+        <message>
+            <source>Compare Active File With…</source>
+            <translation>활성 파일을 다음과 비교…</translation>
+        </message>
+        <message>
+            <source>Close All Editors</source>
+            <translation>모든 에디터 닫기</translation>
+        </message>
+        <message>
+            <source>Close Saved Editors</source>
+            <translation>저장된 에디터 닫기</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, U</source>
+            <translation>Ctrl+K, U</translation>
+        </message>
+        <message>
+            <source>Reopen Closed Editor</source>
+            <translation>닫은 에디터 다시 열기</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+T</source>
+            <translation>Ctrl+Shift+T</translation>
+        </message>
+        <message>
+            <source>Open Keyboard Shortcuts</source>
+            <translation>단축키 열기</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+S</source>
+            <translation>Ctrl+K, Ctrl+S</translation>
+        </message>
+        <message>
+            <source>Open Keyboard Shortcuts (JSON)</source>
+            <translation>단축키 열기(JSON)</translation>
+        </message>
+        <message>
+            <source>Replace in Files</source>
+            <translation>파일에서 바꾸기</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+H</source>
+            <translation>Ctrl+Shift+H</translation>
+        </message>
+        <message>
+            <source>Emmet: Expand Abbreviation</source>
+            <translation>Emmet: 약어 확장</translation>
+        </message>
+        <message>
+            <source>Transform</source>
+            <translation>변환</translation>
+        </message>
+        <message>
+            <source>Transform to Snake Case</source>
+            <translation>스네이크 표기법으로 변환</translation>
+        </message>
+        <message>
+            <source>Transform to Camel Case</source>
+            <translation>카멜 표기법으로 변환</translation>
+        </message>
+        <message>
+            <source>Transform to Pascal Case</source>
+            <translation>파스칼 표기법으로 변환</translation>
+        </message>
+        <message>
+            <source>Transform to Kebab Case</source>
+            <translation>케밥 표기법으로 변환</translation>
+        </message>
+        <message>
+            <source>Lines</source>
+            <translation>줄</translation>
+        </message>
+        <message>
+            <source>Sort Lines Descending</source>
+            <translation>줄 내림차순 정렬</translation>
+        </message>
+        <message>
+            <source>Reverse Lines</source>
+            <translation>줄 순서 뒤집기</translation>
+        </message>
+        <message>
+            <source>Delete Duplicate Lines</source>
+            <translation>중복 줄 삭제</translation>
+        </message>
+        <message>
+            <source>Join Lines</source>
+            <translation>줄 연결</translation>
+        </message>
+        <message>
+            <source>Trim Trailing Whitespace</source>
+            <translation>줄 끝 공백 제거</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+X</source>
+            <translation>Ctrl+K, Ctrl+X</translation>
+        </message>
+        <message>
+            <source>Indent Line</source>
+            <translation>줄 들여쓰기</translation>
+        </message>
+        <message>
+            <source>Outdent Line</source>
+            <translation>줄 내어쓰기</translation>
+        </message>
+        <message>
+            <source>Insert Line Below</source>
+            <translation>아래에 줄 삽입</translation>
+        </message>
+        <message>
+            <source>Insert Line Above</source>
+            <translation>위에 줄 삽입</translation>
+        </message>
+        <message>
+            <source>Convert Indentation to Spaces</source>
+            <translation>들여쓰기를 공백으로 변환</translation>
+        </message>
+        <message>
+            <source>Convert Indentation to Tabs</source>
+            <translation>들여쓰기를 탭으로 변환</translation>
+        </message>
+        <message>
+            <source>Expand Selection</source>
+            <translation>선택 영역 확장</translation>
+        </message>
+        <message>
+            <source>Shrink Selection</source>
+            <translation>선택 영역 축소</translation>
+        </message>
+        <message>
+            <source>Select Line</source>
+            <translation>줄 선택</translation>
+        </message>
+        <message>
+            <source>Copy Line Up</source>
+            <translation>줄 위로 복사</translation>
+        </message>
+        <message>
+            <source>Duplicate Selection</source>
+            <translation>선택 영역 복제</translation>
+        </message>
+        <message>
+            <source>Toggle Column Selection Mode</source>
+            <translation>열 선택 모드 전환</translation>
+        </message>
+        <message>
+            <source>Go to Declaration</source>
+            <translation>선언으로 이동</translation>
+        </message>
+        <message>
+            <source>Go to Type Definition</source>
+            <translation>형식 정의로 이동</translation>
+        </message>
+        <message>
+            <source>Go to Implementations</source>
+            <translation>구현으로 이동</translation>
+        </message>
+        <message>
+            <source>Ctrl+F12</source>
+            <translation>Ctrl+F12</translation>
+        </message>
+        <message>
+            <source>Go to Bracket</source>
+            <translation>대괄호로 이동</translation>
+        </message>
+        <message>
+            <source>Select to Bracket</source>
+            <translation>대괄호까지 선택</translation>
+        </message>
+        <message>
+            <source>New Terminal</source>
+            <translation>새 터미널</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+`</source>
+            <translation>Ctrl+Shift+`</translation>
+        </message>
+        <message>
+            <source>Split Terminal</source>
+            <translation>터미널 분할</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+5</source>
+            <translation>Ctrl+Shift+5</translation>
+        </message>
+        <message>
+            <source>Kill the Active Terminal</source>
+            <translation>활성 터미널 종료</translation>
+        </message>
+        <message>
+            <source>Rename Terminal…</source>
+            <translation>터미널 이름 바꾸기…</translation>
+        </message>
+        <message>
+            <source>Focus Next Terminal</source>
+            <translation>다음 터미널에 포커스</translation>
+        </message>
+        <message>
+            <source>Focus Previous Terminal</source>
+            <translation>이전 터미널에 포커스</translation>
+        </message>
+        <message>
+            <source>Run Task…</source>
+            <translation>작업 실행…</translation>
+        </message>
+        <message>
+            <source>Run Build Task</source>
+            <translation>빌드 작업 실행</translation>
+        </message>
+        <message>
+            <source>Run Test Task</source>
+            <translation>테스트 작업 실행</translation>
+        </message>
+        <message>
+            <source>Configure Tasks…</source>
+            <translation>작업 구성…</translation>
+        </message>
+        <message>
+            <source>Git: Checkout to…</source>
+            <translation>Git: 체크아웃…</translation>
+        </message>
+        <message>
+            <source>+ Create New Branch…</source>
+            <translation>+ 새 브랜치 만들기…</translation>
+        </message>
+        <message>
+            <source>Create Branch</source>
+            <translation>브랜치 만들기</translation>
+        </message>
+        <message>
+            <source>Branch name</source>
+            <translation>브랜치 이름</translation>
+        </message>
+        <message>
+            <source>Select a branch to checkout</source>
+            <translation>체크아웃할 브랜치 선택</translation>
+        </message>
+        <message>
+            <source>Git: Stash</source>
+            <translation>Git: 스태시</translation>
+        </message>
+        <message>
+            <source>Stash</source>
+            <translation>스태시</translation>
+        </message>
+        <message>
+            <source>Message (optional)</source>
+            <translation>메시지(선택 사항)</translation>
+        </message>
+        <message>
+            <source>Git: Stash (Include Untracked)</source>
+            <translation>Git: 스태시(추적되지 않는 파일 포함)</translation>
+        </message>
+        <message>
+            <source>Git: Pop Latest Stash</source>
+            <translation>Git: 최근 스태시 꺼내기</translation>
+        </message>
+        <message>
+            <source>There are no stashes</source>
+            <translation>스태시가 없습니다</translation>
+        </message>
+        <message>
+            <source>Pick a stash to apply</source>
+            <translation>적용할 스태시 선택</translation>
+        </message>
+        <message>
+            <source>Pick a stash to pop</source>
+            <translation>꺼낼 스태시 선택</translation>
+        </message>
+        <message>
+            <source>Pick a stash to drop</source>
+            <translation>삭제할 스태시 선택</translation>
+        </message>
+        <message>
+            <source>Git: Apply Stash…</source>
+            <translation>Git: 스태시 적용…</translation>
+        </message>
+        <message>
+            <source>Git: Pop Stash…</source>
+            <translation>Git: 스태시 꺼내기…</translation>
+        </message>
+        <message>
+            <source>Git: Drop Stash…</source>
+            <translation>Git: 스태시 삭제…</translation>
+        </message>
+        <message>
+            <source>Git: Toggle Blame Annotations</source>
+            <translation>Git: Blame 주석 전환</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Accept All Current</source>
+            <translation>병합 충돌: 모두 현재 항목 수락</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Accept All Incoming</source>
+            <translation>병합 충돌: 모두 수신 항목 수락</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Accept All Both</source>
+            <translation>병합 충돌: 모두 둘 다 수락</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Next Conflict</source>
+            <translation>병합 충돌: 다음 충돌</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Previous Conflict</source>
+            <translation>병합 충돌: 이전 충돌</translation>
+        </message>
+        <message>
+            <source>Select Indentation</source>
+            <translation>들여쓰기 선택</translation>
+        </message>
+        <message>
+            <source>Select End of Line Sequence</source>
+            <translation>줄 끝 시퀀스 선택</translation>
+        </message>
+        <message>
+            <source>Select Encoding</source>
+            <translation>인코딩 선택</translation>
+        </message>
+        <message>
+            <source>%1: Current ↔ Incoming</source>
+            <translation>%1: 현재 ↔ 수신</translation>
+        </message>
+        <message>
+            <source>Current Change</source>
+            <translation>현재 변경 사항</translation>
+        </message>
+        <message>
+            <source>Incoming Change</source>
+            <translation>수신 변경 사항</translation>
+        </message>
+        <message>
+            <source>%1 (Working Tree)</source>
+            <translation>%1(작업 트리)</translation>
+        </message>
+        <message>
+            <source>%1 (Index)</source>
+            <translation>%1(인덱스)</translation>
+        </message>
+        <message>
+            <source>%1 (Staged)</source>
+            <translation>%1(스테이징됨)</translation>
+        </message>
+        <message>
+            <source>%1 (HEAD)</source>
+            <translation>%1(HEAD)</translation>
+        </message>
+        <message>
+            <source>%1 (Saved ↔ Editor)</source>
+            <translation>%1(저장됨 ↔ 에디터)</translation>
+        </message>
+        <message>
+            <source>%1 (Saved)</source>
+            <translation>%1(저장됨)</translation>
+        </message>
+        <message>
+            <source>%1 (Editor)</source>
+            <translation>%1(에디터)</translation>
+        </message>
+        <message>
+            <source>Clipboard ↔ %1</source>
+            <translation>클립보드 ↔ %1</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>클립보드</translation>
+        </message>
+        <message>
+            <source>Compare With</source>
+            <translation>비교 대상</translation>
+        </message>
+        <message>
+            <source>tasks.json has an error: %1</source>
+            <translation>tasks.json에 오류가 있습니다: %1</translation>
+        </message>
+        <message>
+            <source>Task: %1</source>
+            <translation>작업: %1</translation>
+        </message>
+        <message>
+            <source>Open a folder to run its tasks</source>
+            <translation>작업을 실행하려면 폴더를 여세요</translation>
+        </message>
+        <message>
+            <source>Select the task to run</source>
+            <translation>실행할 작업 선택</translation>
+        </message>
+        <message>
+            <source>More…</source>
+            <translation>더 보기…</translation>
+        </message>
+        <message>
+            <source>Open recent folder or file</source>
+            <translation>최근 폴더 또는 파일 열기</translation>
+        </message>
+        <message>
+            <source>Select tab size</source>
+            <translation>탭 크기 선택</translation>
+        </message>
+        <message>
+            <source>Indent Using Spaces</source>
+            <translation>공백을 사용한 들여쓰기</translation>
+        </message>
+        <message>
+            <source>Indent Using Tabs</source>
+            <translation>탭을 사용한 들여쓰기</translation>
+        </message>
+        <message>
+            <source>Change Tab Display Size</source>
+            <translation>탭 표시 크기 변경</translation>
+        </message>
+        <message>
+            <source>Detect Indentation from Content</source>
+            <translation>내용에서 들여쓰기 감지</translation>
+        </message>
+        <message>
+            <source>Select action</source>
+            <translation>동작 선택</translation>
+        </message>
+        <message>
+            <source>Select end of line sequence</source>
+            <translation>줄 끝 시퀀스 선택</translation>
+        </message>
+        <message>
+            <source>Reopen with Encoding</source>
+            <translation>인코딩하여 다시 열기</translation>
+        </message>
+        <message>
+            <source>Reopening discards the unsaved changes in %1. Continue?</source>
+            <translation>다시 열면 %1의 저장되지 않은 변경 사항이 사라집니다. 계속할까요?</translation>
+        </message>
+        <message>
+            <source>Some characters can't be written in %1 and were replaced.</source>
+            <translation>일부 문자를 %1(으)로 쓸 수 없어 대체되었습니다.</translation>
+        </message>
+        <message>
+            <source>Select file encoding to reopen with</source>
+            <translation>다시 열 때 사용할 파일 인코딩 선택</translation>
+        </message>
+        <message>
+            <source>Select file encoding to save with</source>
+            <translation>저장할 때 사용할 파일 인코딩 선택</translation>
+        </message>
+        <message>
+            <source>Save with Encoding</source>
+            <translation>인코딩하여 저장</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownPreview</name>
@@ -2717,6 +3409,33 @@ Decimal: %3</source>
         <message>
             <source>Remember my choice</source>
             <translation>선택 기억하기</translation>
+        </message>
+    </context>
+    <context>
+        <name>OpenEditorsView</name>
+        <message>
+            <source>GROUP %1</source>
+            <translation>그룹 %1</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>저장</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>닫기</translation>
+        </message>
+        <message>
+            <source>Close Others</source>
+            <translation>다른 항목 닫기</translation>
+        </message>
+        <message>
+            <source>Close All</source>
+            <translation>모두 닫기</translation>
+        </message>
+        <message>
+            <source>Copy Path</source>
+            <translation>경로 복사</translation>
         </message>
     </context>
     <context>
@@ -2997,6 +3716,56 @@ Requires %1</source>
         <message>
             <source>%1 results in %2 files</source>
             <translation>%2개 파일에서 결과 %1개</translation>
+        </message>
+        <message>
+            <source>Toggle Replace</source>
+            <translation>바꾸기 전환</translation>
+        </message>
+        <message>
+            <source>Match Case</source>
+            <translation>대/소문자 구분</translation>
+        </message>
+        <message>
+            <source>Match Whole Word</source>
+            <translation>단어 단위로</translation>
+        </message>
+        <message>
+            <source>Use Regular Expression</source>
+            <translation>정규식 사용</translation>
+        </message>
+        <message>
+            <source>Replace</source>
+            <translation>바꾸기</translation>
+        </message>
+        <message>
+            <source>Replace All</source>
+            <translation>모두 바꾸기</translation>
+        </message>
+        <message>
+            <source>Replace All (Ctrl+Alt+Enter)</source>
+            <translation>모두 바꾸기(Ctrl+Alt+Enter)</translation>
+        </message>
+        <message>
+            <source>Files to exclude, e.g. build/*, *.min.js</source>
+            <translation>제외할 파일(예: build/*, *.min.js)</translation>
+        </message>
+        <message>
+            <source>Invalid regular expression: %1</source>
+            <translation>잘못된 정규식: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replace all matches in %n file(s) with '%1'?</source>
+            <translation>
+                <numerusform>파일 %n개의 모든 일치 항목을 '%1'(으)로 바꿀까요?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Replace All in File</source>
+            <translation>파일에서 모두 바꾸기</translation>
+        </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>무시</translation>
         </message>
     </context>
     <context>
@@ -6177,6 +6946,170 @@ Requires %1</source>
             <source>Space between pages in pixels.</source>
             <translation>페이지 사이의 간격(픽셀)입니다.</translation>
         </message>
+        <message>
+            <source>Emmet: Expand on Tab</source>
+            <translation>Emmet: Tab으로 확장</translation>
+        </message>
+        <message>
+            <source>Expand Emmet abbreviations (ul&gt;li*3, .box, m10…) with Tab in HTML, CSS and similar files.</source>
+            <translation>HTML, CSS 등의 파일에서 Tab으로 Emmet 약어(ul&gt;li*3, .box, m10…)를 확장합니다.</translation>
+        </message>
+        <message>
+            <source>Sticky Scroll</source>
+            <translation>고정 스크롤</translation>
+        </message>
+        <message>
+            <source>Keep the lines that open the current scopes (class, function, block) at the top while scrolling.</source>
+            <translation>스크롤하는 동안 현재 범위(클래스, 함수, 블록)를 여는 줄을 맨 위에 고정합니다.</translation>
+        </message>
+        <message>
+            <source>Sticky Scroll Lines</source>
+            <translation>고정 스크롤 줄 수</translation>
+        </message>
+        <message>
+            <source>The most lines sticky scroll shows.</source>
+            <translation>고정 스크롤에 표시할 최대 줄 수입니다.</translation>
+        </message>
+        <message>
+            <source>Bracket Pair Colorization</source>
+            <translation>대괄호 쌍 색 지정</translation>
+        </message>
+        <message>
+            <source>Color (), [] and {} by how deeply they are nested; unmatched closing brackets are shown as errors.</source>
+            <translation>(), [], {}를 중첩 깊이에 따라 다른 색으로 표시합니다. 짝이 없는 닫는 괄호는 오류로 표시됩니다.</translation>
+        </message>
+        <message>
+            <source>Local History</source>
+            <translation>로컬 기록</translation>
+        </message>
+        <message>
+            <source>Keep a copy of a file every time it is saved, shown in the Timeline.</source>
+            <translation>파일을 저장할 때마다 사본을 보관하고 타임라인에 표시합니다.</translation>
+        </message>
+        <message>
+            <source>Local History Entries</source>
+            <translation>로컬 기록 항목 수</translation>
+        </message>
+        <message>
+            <source>The most saved copies kept per file.</source>
+            <translation>파일마다 보관할 최대 사본 수입니다.</translation>
+        </message>
+        <message>
+            <source>Local History File Size</source>
+            <translation>로컬 기록 파일 크기</translation>
+        </message>
+        <message>
+            <source>Files larger than this (KB) are not kept in Local History.</source>
+            <translation>이보다 큰 파일(KB)은 로컬 기록에 보관하지 않습니다.</translation>
+        </message>
+        <message>
+            <source>EditorConfig</source>
+            <translation>EditorConfig</translation>
+        </message>
+        <message>
+            <source>Follow .editorconfig files: indentation, line endings, charset, trailing whitespace and final newline.</source>
+            <translation>.editorconfig 파일을 따릅니다: 들여쓰기, 줄 끝, 문자 집합, 후행 공백, 마지막 줄 바꿈.</translation>
+        </message>
+        <message>
+            <source>Default Encoding</source>
+            <translation>기본 인코딩</translation>
+        </message>
+        <message>
+            <source>Encoding used for files without a byte order mark that are not valid UTF-8.</source>
+            <translation>바이트 순서 표시(BOM)가 없고 올바른 UTF-8도 아닌 파일에 사용할 인코딩입니다.</translation>
+        </message>
+        <message>
+            <source>UTF-8</source>
+            <translation>UTF-8</translation>
+        </message>
+        <message>
+            <source>Western (Windows 1252)</source>
+            <translation>서유럽어(Windows 1252)</translation>
+        </message>
+        <message>
+            <source>Western (ISO 8859-1)</source>
+            <translation>서유럽어(ISO 8859-1)</translation>
+        </message>
+        <message>
+            <source>Korean (EUC-KR / CP949)</source>
+            <translation>한국어(EUC-KR / CP949)</translation>
+        </message>
+        <message>
+            <source>Japanese (Shift JIS)</source>
+            <translation>일본어(Shift JIS)</translation>
+        </message>
+        <message>
+            <source>Japanese (EUC-JP)</source>
+            <translation>일본어(EUC-JP)</translation>
+        </message>
+        <message>
+            <source>Simplified Chinese (GBK)</source>
+            <translation>중국어 간체(GBK)</translation>
+        </message>
+        <message>
+            <source>Simplified Chinese (GB 18030)</source>
+            <translation>중국어 간체(GB 18030)</translation>
+        </message>
+        <message>
+            <source>Traditional Chinese (Big5)</source>
+            <translation>중국어 번체(Big5)</translation>
+        </message>
+        <message>
+            <source>Cyrillic (Windows 1251)</source>
+            <translation>키릴 문자(Windows 1251)</translation>
+        </message>
+        <message>
+            <source>Cyrillic (KOI8-R)</source>
+            <translation>키릴 문자(KOI8-R)</translation>
+        </message>
+        <message>
+            <source>Central European (Windows 1250)</source>
+            <translation>중앙 유럽어(Windows 1250)</translation>
+        </message>
+        <message>
+            <source>Guess Encoding</source>
+            <translation>인코딩 추측</translation>
+        </message>
+        <message>
+            <source>Open files that are not valid UTF-8 with the system's legacy encoding (for example EUC-KR on Korean Windows).</source>
+            <translation>올바른 UTF-8이 아닌 파일을 시스템의 레거시 인코딩(예: 한국어 Windows의 EUC-KR)으로 엽니다.</translation>
+        </message>
+        <message>
+            <source>Open Editors</source>
+            <translation>열린 에디터</translation>
+        </message>
+        <message>
+            <source>Show the OPEN EDITORS section above the folder.</source>
+            <translation>폴더 위에 열린 에디터 섹션을 표시합니다.</translation>
+        </message>
+        <message>
+            <source>Timeline</source>
+            <translation>타임라인</translation>
+        </message>
+        <message>
+            <source>Show the TIMELINE section (Local History and Git commits of the active file) below the folder.</source>
+            <translation>폴더 아래에 타임라인 섹션(활성 파일의 로컬 기록과 Git 커밋)을 표시합니다.</translation>
+        </message>
+        <message>
+            <source>Blame Annotations</source>
+            <translation>Blame 주석</translation>
+        </message>
+        <message>
+            <source>Show who last changed the line with the cursor, when, and the commit message, after the line.</source>
+            <translation>커서가 있는 줄을 마지막으로 바꾼 사람과 시점, 커밋 메시지를 줄 뒤에 표시합니다.</translation>
+        </message>
+        <message>
+            <source>Diff Editor</source>
+            <translation>Diff 에디터</translation>
+        </message>
+        <message>
+            <source>Ignore Leading/Trailing Whitespace</source>
+            <translation>앞뒤 공백 무시</translation>
+        </message>
+        <message>
+            <source>Lines that differ only in leading or trailing whitespace count as unchanged.</source>
+            <translation>앞뒤 공백만 다른 줄은 바뀌지 않은 것으로 봅니다.</translation>
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -6272,6 +7205,41 @@ Requires %1</source>
         </message>
     </context>
     <context>
+        <name>TerminalPanel</name>
+        <message>
+            <source>New Terminal (Ctrl+Shift+`)</source>
+            <translation>새 터미널(Ctrl+Shift+`)</translation>
+        </message>
+        <message>
+            <source>Split Terminal (Ctrl+Shift+5)</source>
+            <translation>터미널 분할(Ctrl+Shift+5)</translation>
+        </message>
+        <message>
+            <source>Kill Terminal</source>
+            <translation>터미널 종료</translation>
+        </message>
+        <message>
+            <source>Rename…</source>
+            <translation>이름 바꾸기…</translation>
+        </message>
+        <message>
+            <source>Split Terminal</source>
+            <translation>터미널 분할</translation>
+        </message>
+        <message>
+            <source>Terminal %1</source>
+            <translation>터미널 %1</translation>
+        </message>
+        <message>
+            <source>Rename Terminal</source>
+            <translation>터미널 이름 바꾸기</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>이름</translation>
+        </message>
+    </context>
+    <context>
         <name>TerminalWidget</name>
         <message>
             <source>Stop (Ctrl+C)</source>
@@ -6304,6 +7272,85 @@ Requires %1</source>
         <message>
             <source>Stop '%1'?</source>
             <translation>'%1'을(를) 중지할까요?</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextCodec</name>
+        <message>
+            <source>Western (Windows 1252)</source>
+            <translation>서유럽어(Windows 1252)</translation>
+        </message>
+        <message>
+            <source>Western (ISO 8859-1)</source>
+            <translation>서유럽어(ISO 8859-1)</translation>
+        </message>
+        <message>
+            <source>Western (ISO 8859-15)</source>
+            <translation>서유럽어(ISO 8859-15)</translation>
+        </message>
+        <message>
+            <source>Korean (EUC-KR / CP949)</source>
+            <translation>한국어(EUC-KR / CP949)</translation>
+        </message>
+        <message>
+            <source>Japanese (Shift JIS)</source>
+            <translation>일본어(Shift JIS)</translation>
+        </message>
+        <message>
+            <source>Japanese (EUC-JP)</source>
+            <translation>일본어(EUC-JP)</translation>
+        </message>
+        <message>
+            <source>Simplified Chinese (GBK)</source>
+            <translation>중국어 간체(GBK)</translation>
+        </message>
+        <message>
+            <source>Simplified Chinese (GB 18030)</source>
+            <translation>중국어 간체(GB 18030)</translation>
+        </message>
+        <message>
+            <source>Traditional Chinese (Big5)</source>
+            <translation>중국어 번체(Big5)</translation>
+        </message>
+        <message>
+            <source>Cyrillic (Windows 1251)</source>
+            <translation>키릴 문자(Windows 1251)</translation>
+        </message>
+        <message>
+            <source>Cyrillic (KOI8-R)</source>
+            <translation>키릴 문자(KOI8-R)</translation>
+        </message>
+        <message>
+            <source>Central European (Windows 1250)</source>
+            <translation>중앙 유럽어(Windows 1250)</translation>
+        </message>
+        <message>
+            <source>Greek (Windows 1253)</source>
+            <translation>그리스어(Windows 1253)</translation>
+        </message>
+        <message>
+            <source>Turkish (Windows 1254)</source>
+            <translation>터키어(Windows 1254)</translation>
+        </message>
+        <message>
+            <source>Hebrew (Windows 1255)</source>
+            <translation>히브리어(Windows 1255)</translation>
+        </message>
+        <message>
+            <source>Arabic (Windows 1256)</source>
+            <translation>아랍어(Windows 1256)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (Windows 1258)</source>
+            <translation>베트남어(Windows 1258)</translation>
+        </message>
+        <message>
+            <source>Thai (Windows 874)</source>
+            <translation>태국어(Windows 874)</translation>
+        </message>
+        <message>
+            <source>UTF-8 with BOM</source>
+            <translation>UTF-8(BOM 포함)</translation>
         </message>
     </context>
     <context>
@@ -6818,6 +7865,55 @@ Requires %1</source>
         <message>
             <source>Delete “%1”?</source>
             <translation>“%1”을(를) 삭제할까요?</translation>
+        </message>
+    </context>
+    <context>
+        <name>TimelineView</name>
+        <message>
+            <source>now</source>
+            <translation>지금</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n min ago</source>
+            <translation>
+                <numerusform>%n분 전</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n hr ago</source>
+            <translation>
+                <numerusform>%n시간 전</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n day(s) ago</source>
+            <translation>
+                <numerusform>%n일 전</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>File Restored</source>
+            <translation>파일 복원됨</translation>
+        </message>
+        <message>
+            <source>File Saved</source>
+            <translation>파일 저장됨</translation>
+        </message>
+        <message>
+            <source>Restore Contents</source>
+            <translation>내용 복원</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>삭제</translation>
+        </message>
+        <message>
+            <source>Delete All Local History of This File</source>
+            <translation>이 파일의 로컬 기록 모두 삭제</translation>
+        </message>
+        <message>
+            <source>Copy Commit ID</source>
+            <translation>커밋 ID 복사</translation>
         </message>
     </context>
     <context>

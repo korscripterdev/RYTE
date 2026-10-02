@@ -177,12 +177,68 @@ Ctrl+. — быстрые исправления</translation>
             <source>Open as Image</source>
             <translation>Открыть как изображение</translation>
         </message>
+        <message>
+            <source>This needs a running language server</source>
+            <translation>Для этого нужен запущенный языковой сервер</translation>
+        </message>
+        <message>
+            <source>No results</source>
+            <translation>Нет результатов</translation>
+        </message>
+        <message>
+            <source>Accept Current Change</source>
+            <translation>Принять текущее изменение</translation>
+        </message>
+        <message>
+            <source>Accept Incoming Change</source>
+            <translation>Принять входящее изменение</translation>
+        </message>
+        <message>
+            <source>Accept Both Changes</source>
+            <translation>Принять оба изменения</translation>
+        </message>
+        <message>
+            <source>Compare Changes</source>
+            <translation>Сравнить изменения</translation>
+        </message>
     </context>
     <context>
         <name>CodeEditorTab</name>
         <message>
             <source>This file is %1 MB, larger than the limit set in Settings (Files &gt; Largest File to Open).</source>
             <translation>Размер файла — %1 МБ, это больше лимита в параметрах (Файлы &gt; Максимальный размер открываемого файла).</translation>
+        </message>
+        <message>
+            <source>You, Uncommitted changes</source>
+            <translation>Вы, незафиксированные изменения</translation>
+        </message>
+        <message>
+            <source>today</source>
+            <translation>сегодня</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n day(s) ago</source>
+            <translation>
+                <numerusform>%n день назад</numerusform>
+                <numerusform>%n дня назад</numerusform>
+                <numerusform>%n дней назад</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n month(s) ago</source>
+            <translation>
+                <numerusform>%n месяц назад</numerusform>
+                <numerusform>%n месяца назад</numerusform>
+                <numerusform>%n месяцев назад</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n year(s) ago</source>
+            <translation>
+                <numerusform>%n год назад</numerusform>
+                <numerusform>%n года назад</numerusform>
+                <numerusform>%n лет назад</numerusform>
+            </translation>
         </message>
     </context>
     <context>
@@ -493,6 +549,29 @@ Ctrl+. — быстрые исправления</translation>
         </message>
     </context>
     <context>
+        <name>DiffView</name>
+        <message>
+            <source>Previous Change (Shift+F7)</source>
+            <translation>Предыдущее изменение (Shift+F7)</translation>
+        </message>
+        <message>
+            <source>Next Change (F7)</source>
+            <translation>Следующее изменение (F7)</translation>
+        </message>
+        <message>
+            <source>Open File</source>
+            <translation>Открыть файл</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>Нет изменений</translation>
+        </message>
+        <message>
+            <source>%1 change(s)  +%2 −%3</source>
+            <translation>Изменений: %1  +%2 −%3</translation>
+        </message>
+    </context>
+    <context>
         <name>ExplorerFilter</name>
         <message>
             <source>Move Files</source>
@@ -580,6 +659,14 @@ Ctrl+. — быстрые исправления</translation>
         <message>
             <source>Open Preview</source>
             <translation>Открыть предпросмотр</translation>
+        </message>
+        <message>
+            <source>Select for Compare</source>
+            <translation>Выбрать для сравнения</translation>
+        </message>
+        <message>
+            <source>Compare with '%1'</source>
+            <translation>Сравнить с '%1'</translation>
         </message>
     </context>
     <context>
@@ -1027,10 +1114,6 @@ Ctrl+. — быстрые исправления</translation>
             <translation>Убрать всё из индекса</translation>
         </message>
         <message>
-            <source> (diff)</source>
-            <translation> (различия)</translation>
-        </message>
-        <message>
             <source>(no branch)</source>
             <translation>(нет ветки)</translation>
         </message>
@@ -1184,6 +1267,10 @@ Ctrl+. — быстрые исправления</translation>
         <message>
             <source>Added remote %1</source>
             <translation>Удалённый репозиторий %1 добавлен</translation>
+        </message>
+        <message>
+            <source>Stash</source>
+            <translation>Спрятать</translation>
         </message>
     </context>
     <context>
@@ -1347,6 +1434,93 @@ Decimal: %3</source>
         <message>
             <source>Next Frame</source>
             <translation>Следующий кадр</translation>
+        </message>
+    </context>
+    <context>
+        <name>KeybindingsPage</name>
+        <message>
+            <source>Keyboard Shortcut</source>
+            <translation>Сочетание клавиш</translation>
+        </message>
+        <message>
+            <source>Press the keys (up to two chords, like Ctrl+K Ctrl+X), then Enter. Escape cancels.</source>
+            <translation>Нажмите клавиши (до двух аккордов, например Ctrl+K Ctrl+X), затем Enter. Escape — отмена.</translation>
+        </message>
+        <message>
+            <source>Also used by: %1</source>
+            <translation>Также используется: %1</translation>
+        </message>
+        <message>
+            <source>Keyboard Shortcuts</source>
+            <translation>Сочетания клавиш</translation>
+        </message>
+        <message>
+            <source>Type to search in commands and keys</source>
+            <translation>Введите текст для поиска по командам и клавишам</translation>
+        </message>
+        <message>
+            <source>Record Keys</source>
+            <translation>Записать клавиши</translation>
+        </message>
+        <message>
+            <source>Search by pressing a key combination</source>
+            <translation>Искать нажатием сочетания клавиш</translation>
+        </message>
+        <message>
+            <source>Open keybindings.json</source>
+            <translation>Открыть keybindings.json</translation>
+        </message>
+        <message>
+            <source>Command</source>
+            <translation>Команда</translation>
+        </message>
+        <message>
+            <source>Keybinding</source>
+            <translation>Назначение клавиш</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>Источник</translation>
+        </message>
+        <message>
+            <source>Press a key combination</source>
+            <translation>Нажмите сочетание клавиш</translation>
+        </message>
+        <message>
+            <source>User</source>
+            <translation>Пользователь</translation>
+        </message>
+        <message>
+            <source>Default</source>
+            <translation>По умолчанию</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n command(s)</source>
+            <translation>
+                <numerusform>%n команда</numerusform>
+                <numerusform>%n команды</numerusform>
+                <numerusform>%n команд</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Change Keybinding…</source>
+            <translation>Изменить назначение клавиш…</translation>
+        </message>
+        <message>
+            <source>Add Keybinding…</source>
+            <translation>Добавить назначение клавиш…</translation>
+        </message>
+        <message>
+            <source>Remove Keybinding</source>
+            <translation>Удалить назначение клавиш</translation>
+        </message>
+        <message>
+            <source>Reset Keybinding</source>
+            <translation>Сбросить назначение клавиш</translation>
+        </message>
+        <message>
+            <source>Copy Command ID</source>
+            <translation>Копировать идентификатор команды</translation>
         </message>
     </context>
     <context>
@@ -2172,10 +2346,6 @@ Decimal: %3</source>
             <translation>Git: открыть изменения (текущий файл)</translation>
         </message>
         <message>
-            <source> (diff)</source>
-            <translation> (различия)</translation>
-        </message>
-        <message>
             <source>&amp;Help</source>
             <translation>&amp;Справка</translation>
         </message>
@@ -2647,6 +2817,538 @@ Decimal: %3</source>
             <source>Open a Markdown or HTML file to preview it</source>
             <translation>Откройте файл Markdown или HTML для предпросмотра</translation>
         </message>
+        <message>
+            <source>OPEN EDITORS</source>
+            <translation>ОТКРЫТЫЕ РЕДАКТОРЫ</translation>
+        </message>
+        <message>
+            <source>TIMELINE</source>
+            <translation>ВРЕМЕННАЯ ШКАЛА</translation>
+        </message>
+        <message>
+            <source>Restored an earlier version of %1. Save to keep it.</source>
+            <translation>Восстановлена более ранняя версия %1. Сохраните, чтобы оставить её.</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replaced in %n file(s)</source>
+            <translation>
+                <numerusform>Заменено в %n файле</numerusform>
+                <numerusform>Заменено в %n файлах</numerusform>
+                <numerusform>Заменено в %n файлах</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Open Recent…</source>
+            <translation>Открыть последние…</translation>
+        </message>
+        <message>
+            <source>Ctrl+R</source>
+            <translation>Ctrl+R</translation>
+        </message>
+        <message>
+            <source>New Window</source>
+            <translation>Новое окно</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+N</source>
+            <translation>Ctrl+Shift+N</translation>
+        </message>
+        <message>
+            <source>Copy Path of Active File</source>
+            <translation>Копировать путь активного файла</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+C</source>
+            <translation>Shift+Alt+C</translation>
+        </message>
+        <message>
+            <source>Copy Relative Path of Active File</source>
+            <translation>Копировать относительный путь активного файла</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+Shift+C</source>
+            <translation>Ctrl+K, Ctrl+Shift+C</translation>
+        </message>
+        <message>
+            <source>Reveal Active File in File Explorer</source>
+            <translation>Показать активный файл в проводнике</translation>
+        </message>
+        <message>
+            <source>Shift+Alt+R</source>
+            <translation>Shift+Alt+R</translation>
+        </message>
+        <message>
+            <source>Reveal Active File in Explorer View</source>
+            <translation>Показать активный файл в представлении проводника</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>Сравнить</translation>
+        </message>
+        <message>
+            <source>Compare Active File with Saved</source>
+            <translation>Сравнить активный файл с сохранённым</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, D</source>
+            <translation>Ctrl+K, D</translation>
+        </message>
+        <message>
+            <source>Compare Active File with Clipboard</source>
+            <translation>Сравнить активный файл с буфером обмена</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, C</source>
+            <translation>Ctrl+K, C</translation>
+        </message>
+        <message>
+            <source>Compare Active File With…</source>
+            <translation>Сравнить активный файл с…</translation>
+        </message>
+        <message>
+            <source>Close All Editors</source>
+            <translation>Закрыть все редакторы</translation>
+        </message>
+        <message>
+            <source>Close Saved Editors</source>
+            <translation>Закрыть сохранённые редакторы</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, U</source>
+            <translation>Ctrl+K, U</translation>
+        </message>
+        <message>
+            <source>Reopen Closed Editor</source>
+            <translation>Снова открыть закрытый редактор</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+T</source>
+            <translation>Ctrl+Shift+T</translation>
+        </message>
+        <message>
+            <source>Open Keyboard Shortcuts</source>
+            <translation>Открыть сочетания клавиш</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+S</source>
+            <translation>Ctrl+K, Ctrl+S</translation>
+        </message>
+        <message>
+            <source>Open Keyboard Shortcuts (JSON)</source>
+            <translation>Открыть сочетания клавиш (JSON)</translation>
+        </message>
+        <message>
+            <source>Replace in Files</source>
+            <translation>Заменить в файлах</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+H</source>
+            <translation>Ctrl+Shift+H</translation>
+        </message>
+        <message>
+            <source>Emmet: Expand Abbreviation</source>
+            <translation>Emmet: развернуть сокращение</translation>
+        </message>
+        <message>
+            <source>Transform</source>
+            <translation>Преобразовать</translation>
+        </message>
+        <message>
+            <source>Transform to Snake Case</source>
+            <translation>Преобразовать в snake_case</translation>
+        </message>
+        <message>
+            <source>Transform to Camel Case</source>
+            <translation>Преобразовать в camelCase</translation>
+        </message>
+        <message>
+            <source>Transform to Pascal Case</source>
+            <translation>Преобразовать в PascalCase</translation>
+        </message>
+        <message>
+            <source>Transform to Kebab Case</source>
+            <translation>Преобразовать в kebab-case</translation>
+        </message>
+        <message>
+            <source>Lines</source>
+            <translation>Строки</translation>
+        </message>
+        <message>
+            <source>Sort Lines Descending</source>
+            <translation>Сортировать строки по убыванию</translation>
+        </message>
+        <message>
+            <source>Reverse Lines</source>
+            <translation>Обратить порядок строк</translation>
+        </message>
+        <message>
+            <source>Delete Duplicate Lines</source>
+            <translation>Удалить повторяющиеся строки</translation>
+        </message>
+        <message>
+            <source>Join Lines</source>
+            <translation>Объединить строки</translation>
+        </message>
+        <message>
+            <source>Trim Trailing Whitespace</source>
+            <translation>Удалять конечные пробелы</translation>
+        </message>
+        <message>
+            <source>Ctrl+K, Ctrl+X</source>
+            <translation>Ctrl+K, Ctrl+X</translation>
+        </message>
+        <message>
+            <source>Indent Line</source>
+            <translation>Увеличить отступ строки</translation>
+        </message>
+        <message>
+            <source>Outdent Line</source>
+            <translation>Уменьшить отступ строки</translation>
+        </message>
+        <message>
+            <source>Insert Line Below</source>
+            <translation>Вставить строку ниже</translation>
+        </message>
+        <message>
+            <source>Insert Line Above</source>
+            <translation>Вставить строку выше</translation>
+        </message>
+        <message>
+            <source>Convert Indentation to Spaces</source>
+            <translation>Преобразовать отступы в пробелы</translation>
+        </message>
+        <message>
+            <source>Convert Indentation to Tabs</source>
+            <translation>Преобразовать отступы в табуляции</translation>
+        </message>
+        <message>
+            <source>Expand Selection</source>
+            <translation>Расширить выделение</translation>
+        </message>
+        <message>
+            <source>Shrink Selection</source>
+            <translation>Сжать выделение</translation>
+        </message>
+        <message>
+            <source>Select Line</source>
+            <translation>Выделить строку</translation>
+        </message>
+        <message>
+            <source>Copy Line Up</source>
+            <translation>Копировать строку вверх</translation>
+        </message>
+        <message>
+            <source>Duplicate Selection</source>
+            <translation>Дублировать выделенный фрагмент</translation>
+        </message>
+        <message>
+            <source>Toggle Column Selection Mode</source>
+            <translation>Переключить режим выделения столбцов</translation>
+        </message>
+        <message>
+            <source>Go to Declaration</source>
+            <translation>Перейти к объявлению</translation>
+        </message>
+        <message>
+            <source>Go to Type Definition</source>
+            <translation>Перейти к определению типа</translation>
+        </message>
+        <message>
+            <source>Go to Implementations</source>
+            <translation>Перейти к реализациям</translation>
+        </message>
+        <message>
+            <source>Ctrl+F12</source>
+            <translation>Ctrl+F12</translation>
+        </message>
+        <message>
+            <source>Go to Bracket</source>
+            <translation>Перейти к скобке</translation>
+        </message>
+        <message>
+            <source>Select to Bracket</source>
+            <translation>Выделить до скобки</translation>
+        </message>
+        <message>
+            <source>New Terminal</source>
+            <translation>Новый терминал</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+`</source>
+            <translation>Ctrl+Shift+`</translation>
+        </message>
+        <message>
+            <source>Split Terminal</source>
+            <translation>Разделить терминал</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+5</source>
+            <translation>Ctrl+Shift+5</translation>
+        </message>
+        <message>
+            <source>Kill the Active Terminal</source>
+            <translation>Завершить активный терминал</translation>
+        </message>
+        <message>
+            <source>Rename Terminal…</source>
+            <translation>Переименовать терминал…</translation>
+        </message>
+        <message>
+            <source>Focus Next Terminal</source>
+            <translation>Перейти к следующему терминалу</translation>
+        </message>
+        <message>
+            <source>Focus Previous Terminal</source>
+            <translation>Перейти к предыдущему терминалу</translation>
+        </message>
+        <message>
+            <source>Run Task…</source>
+            <translation>Запустить задачу…</translation>
+        </message>
+        <message>
+            <source>Run Build Task</source>
+            <translation>Запустить задачу сборки</translation>
+        </message>
+        <message>
+            <source>Run Test Task</source>
+            <translation>Запустить задачу тестирования</translation>
+        </message>
+        <message>
+            <source>Configure Tasks…</source>
+            <translation>Настроить задачи…</translation>
+        </message>
+        <message>
+            <source>Git: Checkout to…</source>
+            <translation>Git: извлечь в…</translation>
+        </message>
+        <message>
+            <source>+ Create New Branch…</source>
+            <translation>+ Создать ветвь…</translation>
+        </message>
+        <message>
+            <source>Create Branch</source>
+            <translation>Создать ветвь</translation>
+        </message>
+        <message>
+            <source>Branch name</source>
+            <translation>Имя ветки</translation>
+        </message>
+        <message>
+            <source>Select a branch to checkout</source>
+            <translation>Выберите ветвь для извлечения</translation>
+        </message>
+        <message>
+            <source>Git: Stash</source>
+            <translation>Git: спрятать</translation>
+        </message>
+        <message>
+            <source>Stash</source>
+            <translation>Спрятать</translation>
+        </message>
+        <message>
+            <source>Message (optional)</source>
+            <translation>Сообщение (необязательно)</translation>
+        </message>
+        <message>
+            <source>Git: Stash (Include Untracked)</source>
+            <translation>Git: спрятать (включая неотслеживаемые)</translation>
+        </message>
+        <message>
+            <source>Git: Pop Latest Stash</source>
+            <translation>Git: извлечь последнее спрятанное</translation>
+        </message>
+        <message>
+            <source>There are no stashes</source>
+            <translation>Нет спрятанных изменений</translation>
+        </message>
+        <message>
+            <source>Pick a stash to apply</source>
+            <translation>Выберите спрятанное для применения</translation>
+        </message>
+        <message>
+            <source>Pick a stash to pop</source>
+            <translation>Выберите спрятанное для извлечения</translation>
+        </message>
+        <message>
+            <source>Pick a stash to drop</source>
+            <translation>Выберите спрятанное для удаления</translation>
+        </message>
+        <message>
+            <source>Git: Apply Stash…</source>
+            <translation>Git: применить спрятанное…</translation>
+        </message>
+        <message>
+            <source>Git: Pop Stash…</source>
+            <translation>Git: извлечь спрятанное…</translation>
+        </message>
+        <message>
+            <source>Git: Drop Stash…</source>
+            <translation>Git: удалить спрятанное…</translation>
+        </message>
+        <message>
+            <source>Git: Toggle Blame Annotations</source>
+            <translation>Git: переключить аннотации Blame</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Accept All Current</source>
+            <translation>Конфликт слияния: принять все текущие</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Accept All Incoming</source>
+            <translation>Конфликт слияния: принять все входящие</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Accept All Both</source>
+            <translation>Конфликт слияния: принять все оба</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Next Conflict</source>
+            <translation>Конфликт слияния: следующий конфликт</translation>
+        </message>
+        <message>
+            <source>Merge Conflict: Previous Conflict</source>
+            <translation>Конфликт слияния: предыдущий конфликт</translation>
+        </message>
+        <message>
+            <source>Select Indentation</source>
+            <translation>Выбрать отступ</translation>
+        </message>
+        <message>
+            <source>Select End of Line Sequence</source>
+            <translation>Выбрать последовательность конца строки</translation>
+        </message>
+        <message>
+            <source>Select Encoding</source>
+            <translation>Выбрать кодировку</translation>
+        </message>
+        <message>
+            <source>%1: Current ↔ Incoming</source>
+            <translation>%1: текущее ↔ входящее</translation>
+        </message>
+        <message>
+            <source>Current Change</source>
+            <translation>Текущее изменение</translation>
+        </message>
+        <message>
+            <source>Incoming Change</source>
+            <translation>Входящее изменение</translation>
+        </message>
+        <message>
+            <source>%1 (Working Tree)</source>
+            <translation>%1 (рабочее дерево)</translation>
+        </message>
+        <message>
+            <source>%1 (Index)</source>
+            <translation>%1 (индекс)</translation>
+        </message>
+        <message>
+            <source>%1 (Staged)</source>
+            <translation>%1 (проиндексировано)</translation>
+        </message>
+        <message>
+            <source>%1 (HEAD)</source>
+            <translation>%1 (HEAD)</translation>
+        </message>
+        <message>
+            <source>%1 (Saved ↔ Editor)</source>
+            <translation>%1 (сохранённый ↔ редактор)</translation>
+        </message>
+        <message>
+            <source>%1 (Saved)</source>
+            <translation>%1 (сохранённый)</translation>
+        </message>
+        <message>
+            <source>%1 (Editor)</source>
+            <translation>%1 (редактор)</translation>
+        </message>
+        <message>
+            <source>Clipboard ↔ %1</source>
+            <translation>Буфер обмена ↔ %1</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Буфер обмена</translation>
+        </message>
+        <message>
+            <source>Compare With</source>
+            <translation>Сравнить с</translation>
+        </message>
+        <message>
+            <source>tasks.json has an error: %1</source>
+            <translation>В tasks.json ошибка: %1</translation>
+        </message>
+        <message>
+            <source>Task: %1</source>
+            <translation>Задача: %1</translation>
+        </message>
+        <message>
+            <source>Open a folder to run its tasks</source>
+            <translation>Откройте папку, чтобы запускать её задачи</translation>
+        </message>
+        <message>
+            <source>Select the task to run</source>
+            <translation>Выберите задачу для запуска</translation>
+        </message>
+        <message>
+            <source>More…</source>
+            <translation>Ещё…</translation>
+        </message>
+        <message>
+            <source>Open recent folder or file</source>
+            <translation>Открыть последнюю папку или файл</translation>
+        </message>
+        <message>
+            <source>Select tab size</source>
+            <translation>Выберите размер табуляции</translation>
+        </message>
+        <message>
+            <source>Indent Using Spaces</source>
+            <translation>Отступ с помощью пробелов</translation>
+        </message>
+        <message>
+            <source>Indent Using Tabs</source>
+            <translation>Отступ с помощью табуляций</translation>
+        </message>
+        <message>
+            <source>Change Tab Display Size</source>
+            <translation>Изменить отображаемый размер табуляции</translation>
+        </message>
+        <message>
+            <source>Detect Indentation from Content</source>
+            <translation>Определить отступ по содержимому</translation>
+        </message>
+        <message>
+            <source>Select action</source>
+            <translation>Выберите действие</translation>
+        </message>
+        <message>
+            <source>Select end of line sequence</source>
+            <translation>Выберите последовательность конца строки</translation>
+        </message>
+        <message>
+            <source>Reopen with Encoding</source>
+            <translation>Открыть повторно с кодировкой</translation>
+        </message>
+        <message>
+            <source>Reopening discards the unsaved changes in %1. Continue?</source>
+            <translation>При повторном открытии несохранённые изменения в %1 будут потеряны. Продолжить?</translation>
+        </message>
+        <message>
+            <source>Some characters can't be written in %1 and were replaced.</source>
+            <translation>Некоторые символы нельзя записать в %1, они были заменены.</translation>
+        </message>
+        <message>
+            <source>Select file encoding to reopen with</source>
+            <translation>Выберите кодировку для повторного открытия файла</translation>
+        </message>
+        <message>
+            <source>Select file encoding to save with</source>
+            <translation>Выберите кодировку для сохранения файла</translation>
+        </message>
+        <message>
+            <source>Save with Encoding</source>
+            <translation>Сохранить с кодировкой</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownPreview</name>
@@ -2739,6 +3441,33 @@ Decimal: %3</source>
         <message>
             <source>Remember my choice</source>
             <translation>Запомнить выбор</translation>
+        </message>
+    </context>
+    <context>
+        <name>OpenEditorsView</name>
+        <message>
+            <source>GROUP %1</source>
+            <translation>ГРУППА %1</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Сохранить</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Закрыть</translation>
+        </message>
+        <message>
+            <source>Close Others</source>
+            <translation>Закрыть другие</translation>
+        </message>
+        <message>
+            <source>Close All</source>
+            <translation>Закрыть все</translation>
+        </message>
+        <message>
+            <source>Copy Path</source>
+            <translation>Копировать путь</translation>
         </message>
     </context>
     <context>
@@ -3021,6 +3750,58 @@ Requires %1</source>
         <message>
             <source>%1 results in %2 files</source>
             <translation>Результатов: %1 в файлах: %2</translation>
+        </message>
+        <message>
+            <source>Toggle Replace</source>
+            <translation>Переключить замену</translation>
+        </message>
+        <message>
+            <source>Match Case</source>
+            <translation>С учётом регистра</translation>
+        </message>
+        <message>
+            <source>Match Whole Word</source>
+            <translation>Слово целиком</translation>
+        </message>
+        <message>
+            <source>Use Regular Expression</source>
+            <translation>Использовать регулярное выражение</translation>
+        </message>
+        <message>
+            <source>Replace</source>
+            <translation>Заменить</translation>
+        </message>
+        <message>
+            <source>Replace All</source>
+            <translation>Заменить все</translation>
+        </message>
+        <message>
+            <source>Replace All (Ctrl+Alt+Enter)</source>
+            <translation>Заменить все (Ctrl+Alt+Enter)</translation>
+        </message>
+        <message>
+            <source>Files to exclude, e.g. build/*, *.min.js</source>
+            <translation>Исключаемые файлы, например build/*, *.min.js</translation>
+        </message>
+        <message>
+            <source>Invalid regular expression: %1</source>
+            <translation>Недопустимое регулярное выражение: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replace all matches in %n file(s) with '%1'?</source>
+            <translation>
+                <numerusform>Заменить все совпадения в %n файле на '%1'?</numerusform>
+                <numerusform>Заменить все совпадения в %n файлах на '%1'?</numerusform>
+                <numerusform>Заменить все совпадения в %n файлах на '%1'?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Replace All in File</source>
+            <translation>Заменить все в файле</translation>
+        </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>Скрыть</translation>
         </message>
     </context>
     <context>
@@ -6201,6 +6982,170 @@ Requires %1</source>
             <source>Space between pages in pixels.</source>
             <translation>Расстояние между страницами в пикселях.</translation>
         </message>
+        <message>
+            <source>Emmet: Expand on Tab</source>
+            <translation>Emmet: разворачивать по Tab</translation>
+        </message>
+        <message>
+            <source>Expand Emmet abbreviations (ul&gt;li*3, .box, m10…) with Tab in HTML, CSS and similar files.</source>
+            <translation>Разворачивает сокращения Emmet (ul&gt;li*3, .box, m10…) по Tab в файлах HTML, CSS и похожих.</translation>
+        </message>
+        <message>
+            <source>Sticky Scroll</source>
+            <translation>Залипание прокрутки</translation>
+        </message>
+        <message>
+            <source>Keep the lines that open the current scopes (class, function, block) at the top while scrolling.</source>
+            <translation>При прокрутке закрепляет вверху строки, открывающие текущие области (класс, функция, блок).</translation>
+        </message>
+        <message>
+            <source>Sticky Scroll Lines</source>
+            <translation>Строки залипания прокрутки</translation>
+        </message>
+        <message>
+            <source>The most lines sticky scroll shows.</source>
+            <translation>Максимальное число строк в залипании прокрутки.</translation>
+        </message>
+        <message>
+            <source>Bracket Pair Colorization</source>
+            <translation>Раскраска парных скобок</translation>
+        </message>
+        <message>
+            <source>Color (), [] and {} by how deeply they are nested; unmatched closing brackets are shown as errors.</source>
+            <translation>Раскрашивает (), [] и {} по глубине вложенности; непарные закрывающие скобки показываются как ошибки.</translation>
+        </message>
+        <message>
+            <source>Local History</source>
+            <translation>Локальная история</translation>
+        </message>
+        <message>
+            <source>Keep a copy of a file every time it is saved, shown in the Timeline.</source>
+            <translation>Сохраняет копию файла при каждом сохранении и показывает её на временной шкале.</translation>
+        </message>
+        <message>
+            <source>Local History Entries</source>
+            <translation>Записи локальной истории</translation>
+        </message>
+        <message>
+            <source>The most saved copies kept per file.</source>
+            <translation>Максимальное число копий на файл.</translation>
+        </message>
+        <message>
+            <source>Local History File Size</source>
+            <translation>Размер файла в локальной истории</translation>
+        </message>
+        <message>
+            <source>Files larger than this (KB) are not kept in Local History.</source>
+            <translation>Файлы больше этого размера (КБ) не сохраняются в локальной истории.</translation>
+        </message>
+        <message>
+            <source>EditorConfig</source>
+            <translation>EditorConfig</translation>
+        </message>
+        <message>
+            <source>Follow .editorconfig files: indentation, line endings, charset, trailing whitespace and final newline.</source>
+            <translation>Следовать файлам .editorconfig: отступы, концы строк, кодировка, конечные пробелы и завершающая новая строка.</translation>
+        </message>
+        <message>
+            <source>Default Encoding</source>
+            <translation>Кодировка по умолчанию</translation>
+        </message>
+        <message>
+            <source>Encoding used for files without a byte order mark that are not valid UTF-8.</source>
+            <translation>Кодировка для файлов без метки порядка байтов, не являющихся допустимым UTF-8.</translation>
+        </message>
+        <message>
+            <source>UTF-8</source>
+            <translation>UTF-8</translation>
+        </message>
+        <message>
+            <source>Western (Windows 1252)</source>
+            <translation>Западноевропейская (Windows 1252)</translation>
+        </message>
+        <message>
+            <source>Western (ISO 8859-1)</source>
+            <translation>Западноевропейская (ISO 8859-1)</translation>
+        </message>
+        <message>
+            <source>Korean (EUC-KR / CP949)</source>
+            <translation>Корейская (EUC-KR / CP949)</translation>
+        </message>
+        <message>
+            <source>Japanese (Shift JIS)</source>
+            <translation>Японская (Shift JIS)</translation>
+        </message>
+        <message>
+            <source>Japanese (EUC-JP)</source>
+            <translation>Японская (EUC-JP)</translation>
+        </message>
+        <message>
+            <source>Simplified Chinese (GBK)</source>
+            <translation>Китайская упрощённая (GBK)</translation>
+        </message>
+        <message>
+            <source>Simplified Chinese (GB 18030)</source>
+            <translation>Китайская упрощённая (GB 18030)</translation>
+        </message>
+        <message>
+            <source>Traditional Chinese (Big5)</source>
+            <translation>Китайская традиционная (Big5)</translation>
+        </message>
+        <message>
+            <source>Cyrillic (Windows 1251)</source>
+            <translation>Кириллица (Windows 1251)</translation>
+        </message>
+        <message>
+            <source>Cyrillic (KOI8-R)</source>
+            <translation>Кириллица (KOI8-R)</translation>
+        </message>
+        <message>
+            <source>Central European (Windows 1250)</source>
+            <translation>Центральноевропейская (Windows 1250)</translation>
+        </message>
+        <message>
+            <source>Guess Encoding</source>
+            <translation>Угадывать кодировку</translation>
+        </message>
+        <message>
+            <source>Open files that are not valid UTF-8 with the system's legacy encoding (for example EUC-KR on Korean Windows).</source>
+            <translation>Открывает файлы, не являющиеся допустимым UTF-8, в устаревшей кодировке системы (например, Windows 1251 в русской Windows).</translation>
+        </message>
+        <message>
+            <source>Open Editors</source>
+            <translation>Открытые редакторы</translation>
+        </message>
+        <message>
+            <source>Show the OPEN EDITORS section above the folder.</source>
+            <translation>Показывать раздел ОТКРЫТЫЕ РЕДАКТОРЫ над папкой.</translation>
+        </message>
+        <message>
+            <source>Timeline</source>
+            <translation>Временная шкала</translation>
+        </message>
+        <message>
+            <source>Show the TIMELINE section (Local History and Git commits of the active file) below the folder.</source>
+            <translation>Показывать раздел ВРЕМЕННАЯ ШКАЛА (локальная история и коммиты Git активного файла) под папкой.</translation>
+        </message>
+        <message>
+            <source>Blame Annotations</source>
+            <translation>Аннотации Blame</translation>
+        </message>
+        <message>
+            <source>Show who last changed the line with the cursor, when, and the commit message, after the line.</source>
+            <translation>Показывает после строки с курсором, кто и когда изменил её последним, и сообщение коммита.</translation>
+        </message>
+        <message>
+            <source>Diff Editor</source>
+            <translation>Редактор различий</translation>
+        </message>
+        <message>
+            <source>Ignore Leading/Trailing Whitespace</source>
+            <translation>Игнорировать начальные и конечные пробелы</translation>
+        </message>
+        <message>
+            <source>Lines that differ only in leading or trailing whitespace count as unchanged.</source>
+            <translation>Строки, отличающиеся только начальными или конечными пробелами, считаются неизменёнными.</translation>
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -6298,6 +7243,41 @@ Requires %1</source>
         </message>
     </context>
     <context>
+        <name>TerminalPanel</name>
+        <message>
+            <source>New Terminal (Ctrl+Shift+`)</source>
+            <translation>Новый терминал (Ctrl+Shift+`)</translation>
+        </message>
+        <message>
+            <source>Split Terminal (Ctrl+Shift+5)</source>
+            <translation>Разделить терминал (Ctrl+Shift+5)</translation>
+        </message>
+        <message>
+            <source>Kill Terminal</source>
+            <translation>Завершить терминал</translation>
+        </message>
+        <message>
+            <source>Rename…</source>
+            <translation>Переименовать…</translation>
+        </message>
+        <message>
+            <source>Split Terminal</source>
+            <translation>Разделить терминал</translation>
+        </message>
+        <message>
+            <source>Terminal %1</source>
+            <translation>Терминал %1</translation>
+        </message>
+        <message>
+            <source>Rename Terminal</source>
+            <translation>Переименовать терминал</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Имя</translation>
+        </message>
+    </context>
+    <context>
         <name>TerminalWidget</name>
         <message>
             <source>Stop (Ctrl+C)</source>
@@ -6330,6 +7310,85 @@ Requires %1</source>
         <message>
             <source>Stop '%1'?</source>
             <translation>Остановить «%1»?</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextCodec</name>
+        <message>
+            <source>Western (Windows 1252)</source>
+            <translation>Западноевропейская (Windows 1252)</translation>
+        </message>
+        <message>
+            <source>Western (ISO 8859-1)</source>
+            <translation>Западноевропейская (ISO 8859-1)</translation>
+        </message>
+        <message>
+            <source>Western (ISO 8859-15)</source>
+            <translation>Западноевропейская (ISO 8859-15)</translation>
+        </message>
+        <message>
+            <source>Korean (EUC-KR / CP949)</source>
+            <translation>Корейская (EUC-KR / CP949)</translation>
+        </message>
+        <message>
+            <source>Japanese (Shift JIS)</source>
+            <translation>Японская (Shift JIS)</translation>
+        </message>
+        <message>
+            <source>Japanese (EUC-JP)</source>
+            <translation>Японская (EUC-JP)</translation>
+        </message>
+        <message>
+            <source>Simplified Chinese (GBK)</source>
+            <translation>Китайская упрощённая (GBK)</translation>
+        </message>
+        <message>
+            <source>Simplified Chinese (GB 18030)</source>
+            <translation>Китайская упрощённая (GB 18030)</translation>
+        </message>
+        <message>
+            <source>Traditional Chinese (Big5)</source>
+            <translation>Китайская традиционная (Big5)</translation>
+        </message>
+        <message>
+            <source>Cyrillic (Windows 1251)</source>
+            <translation>Кириллица (Windows 1251)</translation>
+        </message>
+        <message>
+            <source>Cyrillic (KOI8-R)</source>
+            <translation>Кириллица (KOI8-R)</translation>
+        </message>
+        <message>
+            <source>Central European (Windows 1250)</source>
+            <translation>Центральноевропейская (Windows 1250)</translation>
+        </message>
+        <message>
+            <source>Greek (Windows 1253)</source>
+            <translation>Греческая (Windows 1253)</translation>
+        </message>
+        <message>
+            <source>Turkish (Windows 1254)</source>
+            <translation>Турецкая (Windows 1254)</translation>
+        </message>
+        <message>
+            <source>Hebrew (Windows 1255)</source>
+            <translation>Иврит (Windows 1255)</translation>
+        </message>
+        <message>
+            <source>Arabic (Windows 1256)</source>
+            <translation>Арабская (Windows 1256)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (Windows 1258)</source>
+            <translation>Вьетнамская (Windows 1258)</translation>
+        </message>
+        <message>
+            <source>Thai (Windows 874)</source>
+            <translation>Тайская (Windows 874)</translation>
+        </message>
+        <message>
+            <source>UTF-8 with BOM</source>
+            <translation>UTF-8 с BOM</translation>
         </message>
     </context>
     <context>
@@ -6844,6 +7903,61 @@ Requires %1</source>
         <message>
             <source>Delete “%1”?</source>
             <translation>Удалить «%1»?</translation>
+        </message>
+    </context>
+    <context>
+        <name>TimelineView</name>
+        <message>
+            <source>now</source>
+            <translation>сейчас</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n min ago</source>
+            <translation>
+                <numerusform>%n мин назад</numerusform>
+                <numerusform>%n мин назад</numerusform>
+                <numerusform>%n мин назад</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n hr ago</source>
+            <translation>
+                <numerusform>%n ч назад</numerusform>
+                <numerusform>%n ч назад</numerusform>
+                <numerusform>%n ч назад</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n day(s) ago</source>
+            <translation>
+                <numerusform>%n день назад</numerusform>
+                <numerusform>%n дня назад</numerusform>
+                <numerusform>%n дней назад</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>File Restored</source>
+            <translation>Файл восстановлен</translation>
+        </message>
+        <message>
+            <source>File Saved</source>
+            <translation>Файл сохранён</translation>
+        </message>
+        <message>
+            <source>Restore Contents</source>
+            <translation>Восстановить содержимое</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Удалить</translation>
+        </message>
+        <message>
+            <source>Delete All Local History of This File</source>
+            <translation>Удалить всю локальную историю этого файла</translation>
+        </message>
+        <message>
+            <source>Copy Commit ID</source>
+            <translation>Копировать идентификатор коммита</translation>
         </message>
     </context>
     <context>

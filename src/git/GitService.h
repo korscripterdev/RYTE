@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QDateTime>
 #include <QFileSystemWatcher>
 #include <QHash>
 #include <QObject>
@@ -16,6 +17,21 @@ struct GitFileStatus {
 	bool isStaged() const { return !isUntracked() && index != QLatin1Char(' '); }
 	bool isUnstaged() const { return isUntracked() || worktree != QLatin1Char(' '); }
 	bool isConflicted() const { return index == QLatin1Char('U') || worktree == QLatin1Char('U'); }
+};
+
+struct GitCommit {
+	QString hash;
+	QString author;
+	QDateTime date;
+	QString subject;
+};
+
+struct GitBlameLine {
+	QString hash;
+	QString author;
+	QDateTime time;
+	QString summary;
+	bool uncommitted() const { return hash.startsWith(QLatin1String("0000000")); }
 };
 
 class GitService : public QObject
@@ -59,6 +75,14 @@ public:
 	// The bytes of a file at a revision ("HEAD", or "" for the staged version); ok is false when it isn't there.
 	void showFile(const QString &revision, const QString &absolutePath, std::function<void(bool ok, QByteArray data)> callback);
 	void remotes(std::function<void(QString)> callback);
+	// Who last changed each line (0-based line -> commit).
+	void blame(const QString &absolutePath, std::function<void(QHash<int, GitBlameLine>)> callback);
+	void stash(const QString &message, bool includeUntracked);
+	void stashList(std::function<void(QStringList)> callback); // "stash@{0}: On main: message"
+	void stashApply(const QString &ref, bool pop);
+	void stashDrop(const QString &ref);
+	// Commits that changed a file, newest first (follows renames).
+	void log(const QString &absolutePath, int count, std::function<void(QList<GitCommit>)> callback);
 	void addRemote(const QString &name, const QString &url);
 
 signals:

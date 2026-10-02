@@ -1,6 +1,7 @@
 #include "editor/CodeEditor.h"
 
 #include "editor/Minimap.h"
+#include "editor/Emmet.h"
 #include "editor/Snippets.h"
 #include "core/Keybindings.h"
 #include "core/Settings.h"
@@ -169,6 +170,10 @@ CodeEditor::CodeEditor(QWidget *parent)
 	});
 	connect(horizontalScrollBar(), &QScrollBar::valueChanged, this, [this] { moveCaret(false); });
 
+	m_conflictTimer.setSingleShot(true);
+	m_conflictTimer.setInterval(300);
+	connect(&m_conflictTimer, &QTimer::timeout, this, &CodeEditor::scanConflicts);
+	connect(document(), &QTextDocument::contentsChanged, &m_conflictTimer, qOverload<>(&QTimer::start));
 	m_changeTimer.setSingleShot(true);
 	m_changeTimer.setInterval(250);
 	connect(&m_changeTimer, &QTimer::timeout, this, &CodeEditor::syncLsp);
@@ -289,6 +294,7 @@ void CodeEditor::shareDocumentWith(CodeEditor *other)
 	m_lang = other->m_lang;
 	m_filePath = other->m_filePath;
 	setDocument(doc);
+	connect(doc, &QTextDocument::contentsChanged, &m_conflictTimer, qOverload<>(&QTimer::start));
 	connect(doc, &QTextDocument::contentsChange, this, [this](int, int removed, int added) {
 		if (removed || added) {
 			m_changeTimer.start();
@@ -436,6 +442,7 @@ void CodeEditor::applySettings()
 	o.fastScroll = Settings::doubleValue("editor.fastScrollSensitivity");
 	o.wheelZoom = Settings::boolValue("editor.mouseWheelZoom");
 	o.debugHover = Settings::boolValue("debug.hoverEvaluation");
+	o.emmet = Settings::boolValue("emmet.triggerExpansionOnTab", lang);
 	m_stickyEnabled = Settings::boolValue("editor.stickyScroll.enabled", lang);
 	m_stickyMax = qMax(1, Settings::intValue("editor.stickyScroll.maxLineCount"));
 	m_highlighter->setBracketPairColors(Settings::boolValue("editor.bracketPairColorization.enabled", lang));
@@ -976,6 +983,9 @@ void CodeEditor::unfoldAll()
 
 void CodeEditor::onCursorMoved()
 {
+	if (!m_annotations.isEmpty()) {
+		viewport()->update();
+	}
 	updateExtraSelections();
 	keepSurroundingLines();
 	moveCaret(true);
@@ -1209,6 +1219,12 @@ void CodeEditor::setFindHighlights(const QString &term, bool caseSensitive, bool
 // Painting: indent guides, fold markers, carets
 // ---------------------------------------------------------------------------
 
+void CodeEditor::setLineAnnotations(const QHash<int, QString> &annotations)
+{
+	m_annotations = annotations;
+	viewport()->update();
+}
+
 void CodeEditor::setDecorations(const QHash<int, QColor> &lines, const QList<RangeMark> &ranges)
 {
 	m_lineMarks = lines;
@@ -1218,10 +1234,13 @@ void CodeEditor::setDecorations(const QHash<int, QColor> &lines, const QList<Ran
 
 void CodeEditor::paintEvent(QPaintEvent *event)
 {
-	if (!m_lineMarks.isEmpty() || !m_rangeMarks.isEmpty()) {
+	if (!m_lineMarks.isEmpty() || !m_rangeMarks.isEmpty() || !m_conflicts.isEmpty()) {
 		// Under the text: the base class paints the text over these.
 		QPainter bg(viewport());
 		const QRect area = event->rect();
+		if (!m_conflicts.isEmpty()) {
+			paintConflictBackgrounds(bg, area);
+		}
 		QTextBlock block = firstVisibleBlock();
 		qreal top = blockBoundingGeometry(block).translated(contentOffset()).top();
 		while (block.isValid() && top <= area.bottom()) {
@@ -1248,6 +1267,25 @@ void CodeEditor::paintEvent(QPaintEvent *event)
 
 	const Theme &t = RYTE_THEME.theme();
 	QPainter p(viewport());
+	paintConflictActions(p);
+	// Git blame of the cursor line, muted, after its text. Edits shift lines, so only while saved.
+	if (!m_annotations.isEmpty() && !document()->isModified() && m_conflicts.isEmpty()) {
+		const QTextCursor caret = textCursor();
+		const auto annotation = m_annotations.constFind(caret.blockNumber());
+		if (annotation != m_annotations.constEnd()) {
+			QTextCursor end(caret.block());
+			end.movePosition(QTextCursor::EndOfBlock);
+			const QRect r = cursorRect(end);
+			QColor muted = t.color("textMuted");
+			muted.setAlpha(170);
+			p.setPen(muted);
+			QFont f = font();
+			f.setItalic(true);
+			p.setFont(f);
+			p.drawText(QRect(r.right() + 40, r.top(), viewport()->width(), r.height()), Qt::AlignVCenter | Qt::AlignLeft, annotation.value());
+			p.setFont(font());
+		}
+	}
 	const qreal space = QFontMetricsF(font()).horizontalAdvance(QLatin1Char(' '));
 	const qreal left = contentOffset().x() + document()->documentMargin();
 
@@ -1883,6 +1921,9 @@ void CodeEditor::keyPressEvent(QKeyEvent *event)
 					}
 				}
 			}
+			if (m_opt.emmet && !textCursor().hasSelection() && expandEmmet()) {
+				return;
+			}
 			const int col = textCursor().positionInBlock();
 			insertPlainText(m_insertSpaces ? QString(m_tabSize - (col % m_tabSize), QLatin1Char(' ')) : QStringLiteral("\t"));
 		}
@@ -2405,6 +2446,14 @@ void CodeEditor::mouseMoveEvent(QMouseEvent *event)
 {
 	QPlainTextEdit::mouseMoveEvent(event);
 	m_hoverPos = event->position().toPoint();
+	if (!m_conflictLinks.isEmpty()) {
+		bool overLink = false;
+		for (const ConflictLink &link : std::as_const(m_conflictLinks)) {
+			overLink = overLink || link.rect.contains(m_hoverPos);
+		}
+		viewport()->setCursor(overLink ? Qt::PointingHandCursor : Qt::IBeamCursor);
+		viewport()->update();
+	}
 	if (m_columnSelecting && (event->buttons() & Qt::LeftButton)) {
 		updateColumnSelection(m_hoverPos);
 		return;
@@ -2489,6 +2538,9 @@ void CodeEditor::keepSurroundingLines()
 
 void CodeEditor::mousePressEvent(QMouseEvent *event)
 {
+	if (event->button() == Qt::LeftButton && !m_conflictLinks.isEmpty() && conflictLinkClicked(event->position().toPoint())) {
+		return;
+	}
 	if (m_opt.columnSelection && (event->modifiers() & Qt::AltModifier) && (event->modifiers() & Qt::ShiftModifier) && event->button() == Qt::LeftButton) {
 		m_columnSelecting = true;
 		const QTextCursor anchor = cursorForPosition(event->position().toPoint());
@@ -2612,6 +2664,38 @@ void CodeEditor::showHover()
 // ---------------------------------------------------------------------------
 // Language server navigation and refactoring
 // ---------------------------------------------------------------------------
+
+void CodeEditor::goTo(Navigation kind)
+{
+	if (kind == Navigation::Definition) {
+		goToDefinition();
+		return;
+	}
+	if (!m_lsp || !m_lsp->isReady() || m_filePath.isEmpty()) {
+		emit statusMessage(tr("This needs a running language server"));
+		return;
+	}
+	syncLsp();
+	const QString method = kind == Navigation::Declaration ? QStringLiteral("textDocument/declaration")
+		: kind == Navigation::TypeDefinition			   ? QStringLiteral("textDocument/typeDefinition")
+														   : QStringLiteral("textDocument/implementation");
+	const QTextCursor c = textCursor();
+	const QString symbol = wordUnderCursor();
+	QPointer<CodeEditor> self(this);
+	m_lsp->requestDefinition(m_filePath, c.blockNumber(), c.positionInBlock(), [self, symbol](QList<LspLocation> locations) {
+		if (!self) {
+			return;
+		}
+		if (locations.isEmpty()) {
+			emit self->statusMessage(tr("No results"));
+		} else if (locations.size() == 1) {
+			emit self->definitionRequested(locations.first().path, locations.first().line, locations.first().character);
+		} else {
+			// Several implementations: list them like references.
+			emit self->referencesFound(symbol, locations);
+		}
+	}, method);
+}
 
 void CodeEditor::goToDefinition()
 {

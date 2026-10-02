@@ -1,6 +1,8 @@
 // Line and selection commands of the code editor (Selection / Edit menus).
 #include "editor/CodeEditor.h"
 
+#include "editor/Emmet.h"
+
 #include <QRegularExpression>
 #include <QSet>
 #include <QTextBlock>
@@ -467,6 +469,38 @@ void CodeEditor::shrinkSelection()
 	result.setPosition(previous.first);
 	result.setPosition(previous.second, QTextCursor::KeepAnchor);
 	setTextCursor(result);
+}
+
+bool CodeEditor::expandEmmet()
+{
+	const QString id = m_lang ? m_lang->id : QString();
+	const bool css = Emmet::isCssLanguage(id);
+	if (isReadOnly() || (!css && !Emmet::isHtmlLanguage(id))) {
+		return false;
+	}
+	QTextCursor c = textCursor();
+	const QString line = c.block().text();
+	const int column = c.positionInBlock();
+	// Only at the end of a word: not in the middle of text.
+	if (column < line.size() && !line[column].isSpace() && line[column] != QLatin1Char('<')) {
+		return false;
+	}
+	const QString abbreviation = Emmet::abbreviationBefore(line.left(column), css);
+	if (abbreviation.isEmpty()) {
+		return false;
+	}
+	const Emmet::Expansion e = css ? Emmet::expandCss(abbreviation) : Emmet::expandHtml(abbreviation, indentUnit(), lineIndent(c.block()));
+	if (!e.ok) {
+		return false;
+	}
+	c.beginEditBlock();
+	c.movePosition(QTextCursor::Left, QTextCursor::KeepAnchor, int(abbreviation.size()));
+	const int start = c.selectionStart();
+	c.insertText(e.text);
+	c.endEditBlock();
+	c.setPosition(start + e.cursor);
+	setTextCursor(c);
+	return true;
 }
 
 void CodeEditor::jumpToBracket(bool select)

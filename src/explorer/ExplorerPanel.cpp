@@ -22,6 +22,7 @@
 #include <QProcess>
 #include <QPushButton>
 #include <QStackedWidget>
+#include <QSettings>
 #include <QToolButton>
 #include <QTreeView>
 #include <QUrl>
@@ -257,6 +258,40 @@ ExplorerPanel::ExplorerPanel(QWidget *parent)
 	connect(refresh, &QToolButton::clicked, this, [this] { GitService::instance().refresh(); m_tree->viewport()->update(); });
 	connect(&GitService::instance(), &GitService::statusChanged, m_tree->viewport(), qOverload<>(&QWidget::update));
 	connect(&RYTE_THEME, &ThemeManager::themeChanged, m_tree->viewport(), qOverload<>(&QWidget::update));
+}
+
+QWidget *ExplorerPanel::addSection(const QString &id, const QString &title, QWidget *content, bool above, int height)
+{
+	auto *box = qobject_cast<QVBoxLayout *>(layout());
+	auto *header = new QToolButton(this);
+	header->setObjectName(QStringLiteral("SectionHeader"));
+	header->setText(title);
+	header->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+	header->setIconSize(QSize(12, 12));
+	header->setAutoRaise(true);
+	header->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+	header->setStyleSheet(QStringLiteral("QToolButton#SectionHeader { text-align: left; font-weight: 600; padding: 3px 2px; color: %1; }")
+							  .arg(RYTE_THEME.theme().color("textMuted").name()));
+	content->setParent(this);
+	content->setFixedHeight(height);
+	const QString key = QStringLiteral("explorer/collapsed/") + id;
+	const auto apply = [header, content, key](bool collapsed) {
+		content->setVisible(!collapsed);
+		header->setIcon(RYTE_THEME.icon(collapsed ? QStringLiteral("chevron-right") : QStringLiteral("chevron-down")));
+		QSettings().setValue(key, collapsed);
+	};
+	apply(QSettings().value(key, false).toBool());
+	connect(header, &QToolButton::clicked, this, [content, apply] { apply(content->isVisible()); });
+	if (above) {
+		// Between the panel title and the folder tree.
+		const int at = box->indexOf(m_stack);
+		box->insertWidget(at, header);
+		box->insertWidget(at + 1, content);
+	} else {
+		box->addWidget(header);
+		box->addWidget(content);
+	}
+	return header;
 }
 
 void ExplorerPanel::setRoot(const QString &path)

@@ -97,7 +97,9 @@ public:
 
 	void requestCompletion(const QString &path, int line, int character, std::function<void(QList<LspCompletionItem>)> callback);
 	void requestHover(const QString &path, int line, int character, std::function<void(QString)> callback);
-	void requestDefinition(const QString &path, int line, int character, std::function<void(QList<LspLocation>)> callback);
+	// method: textDocument/definition, /declaration, /typeDefinition or /implementation.
+	void requestDefinition(const QString &path, int line, int character, std::function<void(QList<LspLocation>)> callback,
+		const QString &method = QStringLiteral("textDocument/definition"));
 	void requestFormatting(const QString &path, int tabSize, bool insertSpaces, std::function<void(QList<LspTextEdit>)> callback);
 
 	void requestSymbols(const QString &path, std::function<void(QList<LspSymbol>)> callback);

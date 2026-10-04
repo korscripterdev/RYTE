@@ -1,0 +1,68 @@
+/* RYTE sets these variables from the current theme (and VS Code's --vscode-* names). */
+body {
+	background: var(--ryte-background);
+	color: var(--ryte-foreground);
+	font-family: system-ui, sans-serif;
+	font-size: 13px;
+	margin: 0;
+	padding: 16px 24px;
+}
+
+header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+h1 {
+	font-size: 20px;
+	font-weight: 600;
+	margin: 0 auto 0 0;
+}
+
+button {
+	background: var(--ryte-button);
+	color: var(--ryte-accent-text);
+	border: none;
+	border-radius: 6px;
+	padding: 6px 12px;
+	cursor: pointer;
+}
+
+button.secondary {
+	background: var(--ryte-elevated);
+	color: var(--ryte-text);
+}
+
+input {
+	width: 100%;
+	box-sizing: border-box;
+	margin: 14px 0 8px;
+	padding: 7px 10px;
+	border-radius: 6px;
+	border: 1px solid var(--ryte-border);
+	background: var(--ryte-input);
+	color: var(--ryte-text);
+	outline: none;
+}
+
+input:focus {
+	border-color: var(--ryte-accent);
+}
+
+ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+li {
+	padding: 5px 8px;
+	border-radius: 5px;
+	cursor: pointer;
+	font-family: var(--ryte-editor-font);
+}
+
+li:hover {
+	background: var(--ryte-hover);
+}

@@ -1,0 +1,14 @@
+{
+	// Without "scope" a snippet works in every language; with it, only in those listed.
+	"Today": {
+		"prefix": "today",
+		"body": "$CURRENT_YEAR-$CURRENT_MONTH-$CURRENT_DATE",
+		"description": "Today's date"
+	},
+	"TODO with name": {
+		"prefix": "todo",
+		"scope": "javascript,typescript,python,c,cpp,java,go,rust",
+		"body": "${LINE_COMMENT} TODO(${1:${publisher}}): ${2:what}",
+		"description": "A TODO comment"
+	}
+}

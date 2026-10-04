@@ -1,5 +1,7 @@
 #include "ui/MainWindow.h"
 
+#include "extensions/ExtensionManager.h"
+
 #include "core/Diagnostics.h"
 #include "core/FileSearch.h"
 #include "core/Workspace.h"
@@ -161,6 +163,7 @@ MainWindow::MainWindow(QWidget *parent)
 	buildLayout();
 	buildMenus();
 	buildStatusBar();
+	setupExtensions();
 	applyLayout();
 
 	auto &servers = LanguageServers::instance();
@@ -1684,6 +1687,7 @@ void MainWindow::applyWorkspace()
 	GitService::instance().setRoot(m_root);
 	LanguageServers::instance().setWorkspace(m_root);
 	Snippets::setWorkspaceRoot(m_root);
+	ExtensionManager::instance().setWorkspaceFolders(Workspace::paths());
 	QSettings session;
 	session.remove(QStringLiteral("session/folder"));
 	session.remove(QStringLiteral("session/folders"));
@@ -1718,6 +1722,7 @@ void MainWindow::applyWorkspace()
 void MainWindow::wireCodeTab(CodeEditorTab *code)
 {
 	CodeEditor *editor = code->editor();
+	wireExtensionEditorEvents(code);
 	connect(editor, &CodeEditor::definitionRequested, this, [this](const QString &p, int l, int c) { openFile(p, l, c); });
 	connect(editor, &CodeEditor::referencesFound, this, [this](const QString &symbol, const QList<LspLocation> &locations) {
 		m_references->showReferences(symbol, locations);
@@ -1992,6 +1997,9 @@ void MainWindow::refreshOpenEditors()
 void MainWindow::onCurrentTabChanged()
 {
 	m_openEditorsTimer.start();
+	if (ExtensionManager::instance().host()->isReady()) {
+		ExtensionManager::instance().sendEvent(QStringLiteral("activeEditor"), currentCodeTab() ? extensionEditorState(currentCodeTab()) : QJsonObject());
+	}
 	if (!m_cursorStatus || !m_outline) {
 		return;
 	}
@@ -2770,6 +2778,9 @@ void MainWindow::commandPalette()
 {
 	QList<PaletteItem> items;
 	for (QAction *a : m_commands) {
+		if (a->property("paletteHidden").toBool()) {
+			continue;
+		}
 		QString text = a->text().section(QLatin1Char('\t'), 0, 0);
 		text.remove(QLatin1Char('&'));
 		text.remove(QStringLiteral("…"));
@@ -2781,7 +2792,12 @@ void MainWindow::commandPalette()
 		const QString id = a->property("commandId").toString();
 		items << PaletteItem { text, shortcut, a->data().toString(), [action] {
 			if (action) {
+				// Extension commands skip their key bindings' when-clauses when chosen here.
+				action->setProperty("fromPalette", true);
 				action->trigger();
+				if (action) {
+					action->setProperty("fromPalette", false);
+				}
 			}
 		}, id == text ? QString() : id };
 	}

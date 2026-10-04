@@ -407,3 +407,14 @@ Die vollständige Liste aller Einstellungen mit Beschreibung und Standardwert st
 - **Ausführen tut nichts**: Ordner mit Build-Datei öffnen oder für einzelne Dateien *Aktuelle Datei ausführen* verwenden. Compiler-Meldungen stehen im Terminal.
 - **Datei als unlesbarer Text geöffnet**: schließen und neu öffnen; Binärdateien zeigen einen Hinweis. **Trotzdem öffnen** nur für Textdateien mit ungewöhnlicher Codierung verwenden.
 - **Alles zu klein oder zu groß**: *Schriftgröße der Oberfläche* unter Einstellungen › Darstellung oder den Zoom unter Einstellungen › Fenster ändern.
+
+# Erweiterungen
+
+Erweiterungen fügen RYTE Befehle, Tastenkürzel, Menüs, Einstellungen, Farbdesigns, Codeausschnitte, Sprachen, Sprachserver, Seitenleistenansichten, Statusleisteneinträge und Webseiten hinzu. Sie verwenden dasselbe Format und dieselben API-Namen wie VS-Code-Erweiterungen. **RYTE bringt keine Erweiterungen mit**: Die Ansicht „Erweiterungen“ (Strg+Umschalt+X) bleibt leer, bis Sie eigene hinzufügen.
+
+- **Installieren**: In der Ansicht „Erweiterungen“ oder im Menü *Erweiterungen*: *Aus Datei installieren* (.rytex oder .vsix), *Aus Ordner installieren* oder *Über Download-Link installieren* (eine von Ihnen veröffentlichte .rytex, z. B. auf GitHub). Aus einem Skript: `RYTE --install-extension datei.rytex`, `--uninstall-extension publisher.name`, `--list-extensions`.
+- **Verwalten**: Das Zahnrad neben einer Erweiterung aktiviert oder deaktiviert sie, lädt sie neu, deinstalliert sie oder öffnet ihre Einstellungen. Ein Klick auf eine Erweiterung öffnet ihre Seite: README, Beiträge, Änderungsprotokoll und Protokoll.
+- **Eigene erstellen**: *Erweiterungen › Neue Erweiterung…* erstellt aus einer Vorlage (Befehl, Farbdesign, Codeausschnitte, Sprachunterstützung, Webview-Bereich, Baumansicht, Sprachfunktionen, Sprachserver) eine lauffähige Erweiterung. Sie wird aus ihrem Ordner geladen und bei jedem Speichern neu geladen; Fehler erscheinen als Benachrichtigung und unter *Ausgabe › Erweiterungshost*. `types/ryte.d.ts` schlägt beim Tippen die ganze API vor.
+- **Teilen**: *Erweiterungen › Erweiterung verpacken…* erzeugt eine `.rytex`-Datei, die andere mit *Aus Datei installieren* installieren.
+- **Code**: Erweiterungen laufen in einem eigenen Prozess (`ryte-exthost`), daher kann eine fehlerhafte Erweiterung RYTE nicht einfrieren. `require('ryte')` (oder `require('vscode')`) liefert die API; modernes JavaScript funktioniert, Node.js-Module außer `path`, `os` und `events` nicht.
+- **Berechtigungen**: Bevor eine Erweiterung eine Internetverbindung herstellt, ein Programm ausführt oder Dateien außerhalb des Arbeitsbereichs berührt, fragt RYTE nach. Unter Einstellungen › Erweiterungen lässt sich das Ausführen von Erweiterungen ausschalten oder dies ändern.

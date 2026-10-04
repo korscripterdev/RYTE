@@ -407,3 +407,14 @@ La liste complète des paramètres, avec description et valeur par défaut, se t
 - **Exécuter ne fait rien** : ouvrez un dossier avec un fichier de compilation, ou utilisez *Exécuter le fichier actuel* pour un fichier seul. Lisez les messages du compilateur dans le terminal.
 - **Un fichier s’est ouvert en texte illisible** : fermez-le et rouvrez-le ; les fichiers binaires affichent un avertissement. N’utilisez **Ouvrir quand même** que pour des fichiers texte dans un encodage inhabituel.
 - **Tout paraît trop petit ou trop grand** : changez *Taille de police de l’interface* dans Paramètres › Apparence ou le zoom dans Paramètres › Fenêtre.
+
+# Extensions
+
+Les extensions ajoutent à RYTE des commandes, raccourcis, menus, paramètres, thèmes de couleurs, extraits, langages, serveurs de langage, vues de la barre latérale, éléments de barre d'état et pages web. Elles utilisent le même format et les mêmes noms d'API que les extensions VS Code. **RYTE n'est livré avec aucune extension** : la vue Extensions (Ctrl+Shift+X) reste vide tant que vous n'ajoutez pas les vôtres.
+
+- **Installer** : dans la vue Extensions ou le menu *Extensions*, *Installer depuis un fichier* (.rytex ou .vsix), *Installer depuis un dossier* ou *Installer depuis un lien de téléchargement* (un .rytex que vous avez publié, par exemple sur GitHub). Depuis un script : `RYTE --install-extension fichier.rytex`, `--uninstall-extension publisher.name`, `--list-extensions`.
+- **Gérer** : la roue dentée à côté d'une extension l'active ou la désactive, la recharge, la désinstalle ou ouvre ses paramètres. Cliquez sur une extension pour sa page : README, ce qu'elle apporte, journal des modifications et son journal.
+- **Créer la vôtre** : *Extensions › Nouvelle extension…* crée une extension prête à l'emploi depuis un modèle (commande, thème de couleurs, extraits, prise en charge d'un langage, panneau webview, arborescence, fonctionnalités de langage, serveur de langage). Elle est chargée depuis son dossier et se recharge à chaque enregistrement ; les erreurs s'affichent en notification et dans *Sortie › Hôte d'extensions*. `types/ryte.d.ts` propose toute l'API pendant la saisie.
+- **Partager** : *Extensions › Empaqueter l'extension…* crée un fichier `.rytex` que d'autres installent avec *Installer depuis un fichier*.
+- **Code** : les extensions s'exécutent dans un processus séparé (`ryte-exthost`) : une extension défaillante ne peut pas figer RYTE. `require('ryte')` (ou `require('vscode')`) donne l'API ; le JavaScript moderne fonctionne, les modules Node.js autres que `path`, `os` et `events`, non.
+- **Autorisations** : avant qu'une extension se connecte à Internet, exécute un programme ou touche des fichiers hors de l'espace de travail, RYTE vous le demande. Paramètres › Extensions désactive l'exécution des extensions ou change ce comportement.

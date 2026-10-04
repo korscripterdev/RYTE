@@ -618,5 +618,10 @@ void ExplorerPanel::showContextMenu(Root *root, const QPoint &pos)
 	if (isDir(root, index) || !index.isValid()) {
 		menu.addAction(RYTE_THEME.icon(QStringLiteral("search")), tr("Find in Folder…"), this, [this, dir] { emit findInFolderRequested(dir); });
 	}
+	if (contextMenuHook) {
+		contextMenuHook(&menu, path, isDir(root, index) || !index.isValid());
+	}
 	menu.exec(tree->viewport()->mapToGlobal(pos));
 }
+
+std::function<void(QMenu *menu, const QString &path, bool folder)> ExplorerPanel::contextMenuHook;

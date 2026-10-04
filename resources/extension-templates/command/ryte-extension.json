@@ -1,0 +1,52 @@
+{
+	"name": "${name}",
+	"publisher": "${publisher}",
+	"displayName": "${displayName}",
+	"description": "Says hello, counts words and shows it in the status bar.",
+	"version": "0.0.1",
+	"engines": { "ryte": "^${ryteVersion}" },
+	"main": "./extension.js",
+	"activationEvents": ["onStartupFinished"],
+	"l10n": "./l10n",
+	"contributes": {
+		"commands": [
+			{ "command": "${name}.helloWorld", "title": "Hello World", "category": "${displayName}", "icon": "info" },
+			{ "command": "${name}.insertDate", "title": "Insert Date", "category": "${displayName}" },
+			{ "command": "${name}.countWords", "title": "Count Words in Selection", "category": "${displayName}" }
+		],
+		"keybindings": [
+			{ "command": "${name}.helloWorld", "key": "ctrl+alt+h", "mac": "cmd+alt+h" },
+			{ "command": "${name}.insertDate", "key": "ctrl+alt+d ctrl+alt+t", "when": "editorTextFocus" }
+		],
+		"menus": {
+			"editor/context": [
+				{ "command": "${name}.countWords", "when": "editorHasSelection", "group": "9_${name}" }
+			],
+			"explorer/context": [
+				{ "command": "${name}.helloWorld", "group": "9_${name}" }
+			]
+		},
+		"configuration": {
+			"title": "${displayName}",
+			"properties": {
+				"${name}.greeting": {
+					"type": "string",
+					"default": "Hello",
+					"description": "The word used to greet."
+				},
+				"${name}.showWordCount": {
+					"type": "boolean",
+					"default": true,
+					"description": "Show the word count of the active file in the status bar."
+				},
+				"${name}.dateFormat": {
+					"type": "string",
+					"enum": ["iso", "local"],
+					"enumDescriptions": ["2026-01-31", "Your system's format"],
+					"default": "iso",
+					"description": "How Insert Date writes the date."
+				}
+			}
+		}
+	}
+}

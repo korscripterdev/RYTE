@@ -15,6 +15,15 @@ struct ServerSpec {
 	QString requirement; // runtime the user must have, e.g. "Java 21+"
 };
 
+// A language server contributed by an extension ("contributes.languageServers").
+struct ExtensionServer {
+	QString id;
+	QString name;
+	QStringList languages;
+	QString program; // absolute, or a command on PATH
+	QStringList arguments;
+};
+
 // Finds, installs (on first use) and runs language servers for the open workspace.
 class LanguageServers : public QObject
 {
@@ -26,6 +35,7 @@ public:
 	static QList<ServerSpec> specs();
 	static QString serverForLanguage(const QString &languageId);
 	static QString installRoot();
+	static void setExtensionServers(const QList<ExtensionServer> &servers);
 
 	void setWorkspace(const QString &rootPath);
 	QString workspace() const { return m_root; }

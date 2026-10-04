@@ -1,0 +1,19 @@
+{
+	"name": "${name}",
+	"publisher": "${publisher}",
+	"displayName": "${displayName}",
+	"description": "Connects a language server to RYTE.",
+	"version": "0.0.1",
+	"engines": { "ryte": "^${ryteVersion}" },
+	"categories": ["Programming Languages"],
+	"contributes": {
+		"languageServers": [
+			{
+				"id": "${name}",
+				"languages": ["markdown"],
+				"command": "marksman",
+				"args": ["server"]
+			}
+		]
+	}
+}

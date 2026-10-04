@@ -1,0 +1,27 @@
+{
+	"code": false,
+	"name": {
+		"en": "Language Server",
+		"ko": "언어 서버",
+		"ja": "言語サーバー",
+		"zh_CN": "语言服务器",
+		"zh_TW": "語言伺服器",
+		"es": "Servidor de lenguaje",
+		"fr": "Serveur de langage",
+		"de": "Sprachserver",
+		"ru": "Языковой сервер",
+		"pt_BR": "Servidor de linguagem"
+	},
+	"description": {
+		"en": "Connects an existing language server (LSP) to RYTE: completions, diagnostics, go to definition, rename … for any language.",
+		"ko": "기존 언어 서버(LSP)를 RYTE에 연결합니다: 어떤 언어든 자동 완성, 진단, 정의로 이동, 이름 바꾸기 등.",
+		"ja": "既存の言語サーバー (LSP) を RYTE に接続: あらゆる言語で補完、診断、定義へ移動、名前の変更など。",
+		"zh_CN": "将现有语言服务器（LSP）接入 RYTE：任意语言的补全、诊断、转到定义、重命名等。",
+		"zh_TW": "將現有的語言伺服器（LSP）接入 RYTE：任何語言的完成、診斷、移至定義、重新命名等。",
+		"es": "Conecta un servidor de lenguaje (LSP) existente a RYTE: autocompletado, diagnósticos, ir a definición, renombrar… para cualquier lenguaje.",
+		"fr": "Branche un serveur de langage (LSP) existant sur RYTE : complétions, diagnostics, définition, renommage… pour tout langage.",
+		"de": "Bindet einen vorhandenen Sprachserver (LSP) an RYTE an: Vervollständigung, Diagnosen, Definition, Umbenennen … für jede Sprache.",
+		"ru": "Подключает готовый языковой сервер (LSP) к RYTE: автодополнение, диагностика, переход к определению, переименование… для любого языка.",
+		"pt_BR": "Conecta um servidor de linguagem (LSP) existente ao RYTE: conclusões, diagnósticos, ir para definição, renomear… para qualquer linguagem."
+	}
+}

@@ -724,6 +724,549 @@ Ctrl+. for quick fixes</source>
         </message>
     </context>
     <context>
+        <name>ExtensionDetails</name>
+        <message>
+            <source>Extension: %1</source>
+            <translation>扩展: %1</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>详细信息</translation>
+        </message>
+        <message>
+            <source>Features</source>
+            <translation>功能</translation>
+        </message>
+        <message>
+            <source>Changelog</source>
+            <translation>更新日志</translation>
+        </message>
+        <message>
+            <source>Runtime Status</source>
+            <translation>运行状态</translation>
+        </message>
+        <message>
+            <source>Repository</source>
+            <translation>存储库</translation>
+        </message>
+        <message>
+            <source>Disable</source>
+            <translation>禁用</translation>
+        </message>
+        <message>
+            <source>Enable</source>
+            <translation>启用</translation>
+        </message>
+        <message>
+            <source>Uninstall</source>
+            <translation>卸载</translation>
+        </message>
+        <message>
+            <source>Reload</source>
+            <translation>重新加载</translation>
+        </message>
+        <message>
+            <source>Settings</source>
+            <translation>设置</translation>
+        </message>
+        <message>
+            <source>Open Folder</source>
+            <translation>打开文件夹</translation>
+        </message>
+        <message>
+            <source>This extension has no README.</source>
+            <translation>此扩展没有 README。</translation>
+        </message>
+        <message>
+            <source>No changelog.</source>
+            <translation>没有更新日志。</translation>
+        </message>
+        <message>
+            <source>Commands</source>
+            <translation>命令</translation>
+        </message>
+        <message>
+            <source>ID</source>
+            <translation>ID</translation>
+        </message>
+        <message>
+            <source>Title</source>
+            <translation>标题</translation>
+        </message>
+        <message>
+            <source>Keyboard Shortcuts</source>
+            <translation>键盘快捷键</translation>
+        </message>
+        <message>
+            <source>Command</source>
+            <translation>命令</translation>
+        </message>
+        <message>
+            <source>Key</source>
+            <translation>键</translation>
+        </message>
+        <message>
+            <source>macOS</source>
+            <translation>macOS</translation>
+        </message>
+        <message>
+            <source>When</source>
+            <translation>when</translation>
+        </message>
+        <message>
+            <source>Description</source>
+            <translation>描述</translation>
+        </message>
+        <message>
+            <source>Color Themes</source>
+            <translation>颜色主题</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名称</translation>
+        </message>
+        <message>
+            <source>Base</source>
+            <translation>基础</translation>
+        </message>
+        <message>
+            <source>Languages</source>
+            <translation>语言</translation>
+        </message>
+        <message>
+            <source>File Extensions</source>
+            <translation>文件扩展名</translation>
+        </message>
+        <message>
+            <source>Snippets</source>
+            <translation>代码片段</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>语言</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>文件</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>视图</translation>
+        </message>
+        <message>
+            <source>Container</source>
+            <translation>容器</translation>
+        </message>
+        <message>
+            <source>Language Servers</source>
+            <translation>语言服务器</translation>
+        </message>
+        <message>
+            <source>This extension contributes nothing declaratively; everything it adds comes from its code.</source>
+            <translation>此扩展没有声明式贡献，它添加的一切都来自代码。</translation>
+        </message>
+        <message>
+            <source>Development folder</source>
+            <translation>开发文件夹</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>工作区</translation>
+        </message>
+        <message>
+            <source>Installed</source>
+            <translation>已安装</translation>
+        </message>
+        <message>
+            <source>Location:</source>
+            <translation>位置:</translation>
+        </message>
+        <message>
+            <source>Folder:</source>
+            <translation>文件夹:</translation>
+        </message>
+        <message>
+            <source>Status:</source>
+            <translation>状态:</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>错误</translation>
+        </message>
+        <message>
+            <source>Disabled</source>
+            <translation>已禁用</translation>
+        </message>
+        <message>
+            <source>Failed to activate</source>
+            <translation>激活失败</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>运行中</translation>
+        </message>
+        <message>
+            <source>Active</source>
+            <translation>已激活</translation>
+        </message>
+        <message>
+            <source>Not activated yet</source>
+            <translation>尚未激活</translation>
+        </message>
+        <message>
+            <source>Error:</source>
+            <translation>错误:</translation>
+        </message>
+        <message>
+            <source>Activation error:</source>
+            <translation>激活错误:</translation>
+        </message>
+        <message>
+            <source>Entry script:</source>
+            <translation>入口脚本:</translation>
+        </message>
+        <message>
+            <source>none (declarative extension)</source>
+            <translation>无（声明式扩展）</translation>
+        </message>
+        <message>
+            <source>Activation events:</source>
+            <translation>激活事件:</translation>
+        </message>
+        <message>
+            <source>Requested permissions:</source>
+            <translation>请求的权限:</translation>
+        </message>
+        <message>
+            <source>none</source>
+            <translation>无</translation>
+        </message>
+        <message>
+            <source>Granted permissions:</source>
+            <translation>已授予的权限:</translation>
+        </message>
+        <message>
+            <source>This is a VS Code extension. RYTE runs its code with the RYTE API, which has the same names as VS Code's; parts that need Node.js modules are not available.</source>
+            <translation>这是一个 VS Code 扩展。RYTE 使用与 VS Code 同名的 RYTE API 运行其代码；需要 Node.js 模块的部分不可用。</translation>
+        </message>
+        <message>
+            <source>Log</source>
+            <translation>日志</translation>
+        </message>
+        <message>
+            <source>This extension is not installed.</source>
+            <translation>此扩展未安装。</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionHost</name>
+        <message>
+            <source>The extension host (ryte-exthost) is missing, so JavaScript extensions can't run.</source>
+            <translation>缺少扩展宿主 (ryte-exthost)，无法运行 JavaScript 扩展。</translation>
+        </message>
+        <message>
+            <source>The extension host stopped.</source>
+            <translation>扩展宿主已停止。</translation>
+        </message>
+        <message>
+            <source>The extension host stopped unexpectedly; restarting it.</source>
+            <translation>扩展宿主意外停止，正在重新启动。</translation>
+        </message>
+        <message>
+            <source>The extension host crashed repeatedly and was not restarted. Disable the extension at fault, then reload extensions.</source>
+            <translation>扩展宿主反复崩溃，未再重新启动。请禁用出问题的扩展，然后重新加载扩展。</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>错误</translation>
+        </message>
+        <message>
+            <source>Not available</source>
+            <translation>不可用</translation>
+        </message>
+        <message>
+            <source>The extension host stopped responding (an extension may be stuck in a loop); restarting it.</source>
+            <translation>扩展宿主没有响应（某个扩展可能陷入了死循环），正在重新启动。</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionManager</name>
+        <message>
+            <source>Grammar %1 was skipped: RYTE highlights with KSyntaxHighlighting (.xml) definitions, not TextMate grammars.</source>
+            <translation>已跳过语法 %1: RYTE 使用 KSyntaxHighlighting (.xml) 定义进行高亮，而不是 TextMate 语法。</translation>
+        </message>
+        <message>
+            <source>New syntax highlighting definitions are used after restarting RYTE.</source>
+            <translation>新的语法高亮定义将在重新启动 RYTE 后使用。</translation>
+        </message>
+        <message>
+            <source>Only installed extensions can be uninstalled. Remove development and workspace extensions from their folder or the extension settings.</source>
+            <translation>只能卸载已安装的扩展。请从对应文件夹或扩展设置中移除开发扩展和工作区扩展。</translation>
+        </message>
+        <message>
+            <source>Could not delete %1.</source>
+            <translation>无法删除 %1。</translation>
+        </message>
+        <message>
+            <source>Could not unpack %1: %2</source>
+            <translation>无法解压 %1: %2</translation>
+        </message>
+        <message>
+            <source>Could not copy the extension to %1.</source>
+            <translation>无法将扩展复制到 %1。</translation>
+        </message>
+        <message>
+            <source>The entry script %1 does not exist.</source>
+            <translation>入口脚本 %1 不存在。</translation>
+        </message>
+        <message>
+            <source>Reloaded.</source>
+            <translation>已重新加载。</translation>
+        </message>
+        <message>
+            <source>Activation failed: %1</source>
+            <translation>激活失败: %1</translation>
+        </message>
+        <message>
+            <source>Command %1 not found</source>
+            <translation>找不到命令 %1</translation>
+        </message>
+        <message>
+            <source>The extension could not be activated.</source>
+            <translation>无法激活扩展。</translation>
+        </message>
+        <message>
+            <source>Command %1 failed: %2</source>
+            <translation>命令 %1 失败: %2</translation>
+        </message>
+        <message>
+            <source>Only http, https and mailto links can be opened.</source>
+            <translation>只能打开 http、https 和 mailto 链接。</translation>
+        </message>
+        <message>
+            <source>Access to %1 was not allowed.</source>
+            <translation>不允许访问 %1。</translation>
+        </message>
+        <message>
+            <source>Could not create %1</source>
+            <translation>无法创建 %1</translation>
+        </message>
+        <message>
+            <source>Could not delete %1</source>
+            <translation>无法删除 %1</translation>
+        </message>
+        <message>
+            <source>Could not copy or move %1</source>
+            <translation>无法复制或移动 %1</translation>
+        </message>
+        <message>
+            <source>Unknown file operation</source>
+            <translation>未知的文件操作</translation>
+        </message>
+        <message>
+            <source>%1 is not supported</source>
+            <translation>不支持 %1</translation>
+        </message>
+        <message>
+            <source>Only http and https URLs can be fetched.</source>
+            <translation>只能获取 http 和 https URL。</translation>
+        </message>
+        <message>
+            <source>Network access was not allowed.</source>
+            <translation>不允许访问网络。</translation>
+        </message>
+        <message>
+            <source>Running programs was not allowed.</source>
+            <translation>不允许运行程序。</translation>
+        </message>
+    </context>
+    <context>
+        <name>Extensions</name>
+        <message>
+            <source>tar did not finish.</source>
+            <translation>tar 未完成。</translation>
+        </message>
+        <message>
+            <source>tar failed.</source>
+            <translation>tar 失败。</translation>
+        </message>
+        <message>
+            <source>%1 already exists and is not empty.</source>
+            <translation>%1 已存在且不为空。</translation>
+        </message>
+        <message>
+            <source>Unknown template %1.</source>
+            <translation>未知模板 %1。</translation>
+        </message>
+        <message>
+            <source>No ryte-extension.json or package.json found.</source>
+            <translation>未找到 ryte-extension.json 或 package.json。</translation>
+        </message>
+        <message>
+            <source>%1 is not valid JSON: %2</source>
+            <translation>%1 不是有效的 JSON: %2</translation>
+        </message>
+        <message>
+            <source>package.json has no "engines" field, so it is not an extension.</source>
+            <translation>package.json 没有 "engines" 字段，因此不是扩展。</translation>
+        </message>
+        <message>
+            <source>The manifest has no "name".</source>
+            <translation>清单中没有 "name"。</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionsPanel</name>
+        <message>
+            <source>EXTENSIONS</source>
+            <translation>扩展</translation>
+        </message>
+        <message>
+            <source>Reload Extensions</source>
+            <translation>重新加载扩展</translation>
+        </message>
+        <message>
+            <source>New Extension…</source>
+            <translation>新建扩展…</translation>
+        </message>
+        <message>
+            <source>More Actions</source>
+            <translation>更多操作</translation>
+        </message>
+        <message>
+            <source>Install from File (.rytex, .vsix)…</source>
+            <translation>从文件安装 (.rytex, .vsix)…</translation>
+        </message>
+        <message>
+            <source>Install from Folder…</source>
+            <translation>从文件夹安装…</translation>
+        </message>
+        <message>
+            <source>Add Development Folder…</source>
+            <translation>添加开发文件夹…</translation>
+        </message>
+        <message>
+            <source>Package Extension…</source>
+            <translation>打包扩展…</translation>
+        </message>
+        <message>
+            <source>Show Extension Host Log</source>
+            <translation>显示扩展宿主日志</translation>
+        </message>
+        <message>
+            <source>Open Extensions Folder</source>
+            <translation>打开扩展文件夹</translation>
+        </message>
+        <message>
+            <source>Error: %1</source>
+            <translation>错误: %1</translation>
+        </message>
+        <message>
+            <source>Disabled</source>
+            <translation>已禁用</translation>
+        </message>
+        <message>
+            <source>Failed to activate</source>
+            <translation>激活失败</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>运行中</translation>
+        </message>
+        <message>
+            <source>Development</source>
+            <translation>开发</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>工作区</translation>
+        </message>
+        <message>
+            <source>Manage</source>
+            <translation>管理</translation>
+        </message>
+        <message>
+            <source>Disable</source>
+            <translation>禁用</translation>
+        </message>
+        <message>
+            <source>Enable</source>
+            <translation>启用</translation>
+        </message>
+        <message>
+            <source>Reload Extension</source>
+            <translation>重新加载扩展</translation>
+        </message>
+        <message>
+            <source>Uninstall</source>
+            <translation>卸载</translation>
+        </message>
+        <message>
+            <source>Uninstalled %1.</source>
+            <translation>已卸载 %1。</translation>
+        </message>
+        <message>
+            <source>Remove Development Folder</source>
+            <translation>移除开发文件夹</translation>
+        </message>
+        <message>
+            <source>Extension Settings</source>
+            <translation>扩展设置</translation>
+        </message>
+        <message>
+            <source>Copy Extension ID</source>
+            <translation>复制扩展 ID</translation>
+        </message>
+        <message>
+            <source>Open Extension Folder</source>
+            <translation>打开扩展文件夹</translation>
+        </message>
+        <message>
+            <source>DEVELOPMENT</source>
+            <translation>开发</translation>
+        </message>
+        <message>
+            <source>INSTALLED</source>
+            <translation>已安装</translation>
+        </message>
+        <message>
+            <source>WORKSPACE</source>
+            <translation>工作区</translation>
+        </message>
+        <message>
+            <source>The extension host is not installed: only themes, snippets, languages and other declarative parts of extensions work.</source>
+            <translation>未安装扩展宿主: 只有主题、代码片段、语言等扩展的声明式部分可用。</translation>
+        </message>
+        <message>
+            <source>Running extensions is turned off in Settings › Extensions.</source>
+            <translation>已在 设置 › 扩展 中关闭运行扩展。</translation>
+        </message>
+        <message>
+            <source>Install Extension</source>
+            <translation>安装扩展</translation>
+        </message>
+        <message>
+            <source>Install from Download Link…</source>
+            <translation>从下载链接安装…</translation>
+        </message>
+        <message>
+            <source>Filter extensions (@enabled, @disabled, @dev)</source>
+            <translation>筛选扩展 (@enabled, @disabled, @dev)</translation>
+        </message>
+        <message>
+            <source>No extensions are installed. Install an extension you made from a .rytex file or a download link, or create one with New Extension.</source>
+            <translation>未安装任何扩展。可从 .rytex 文件或下载链接安装您自己制作的扩展，或使用“新建扩展”创建一个。</translation>
+        </message>
+        <message>
+            <source>Install from File…</source>
+            <translation>从文件安装…</translation>
+        </message>
+        <message>
+            <source>No installed extension matches.</source>
+            <translation>没有匹配的已安装扩展。</translation>
+        </message>
+    </context>
+    <context>
         <name>FileActions</name>
         <message>
             <source>Reveal in Finder</source>
@@ -1785,6 +2328,10 @@ Decimal: %3</source>
         <message>
             <source>Plain Text</source>
             <translation>纯文本</translation>
+        </message>
+        <message>
+            <source>Extensions</source>
+            <translation>扩展</translation>
         </message>
     </context>
     <context>
@@ -4990,6 +5537,226 @@ Decimal: %3</source>
             <source>Go to a bookmark</source>
             <translation>转到书签</translation>
         </message>
+        <message>
+            <source>Extensions (Ctrl+Shift+X)</source>
+            <translation>扩展 (Ctrl+Shift+X)</translation>
+        </message>
+        <message>
+            <source>Clear Output</source>
+            <translation>清除输出</translation>
+        </message>
+        <message>
+            <source>Extension Host</source>
+            <translation>扩展宿主</translation>
+        </message>
+        <message>
+            <source>connect to the internet (%1)</source>
+            <translation>连接互联网 (%1)</translation>
+        </message>
+        <message>
+            <source>run programs on this computer (%1)</source>
+            <translation>在此计算机上运行程序 (%1)</translation>
+        </message>
+        <message>
+            <source>read or change files outside the workspace (%1)</source>
+            <translation>读取或修改工作区以外的文件 (%1)</translation>
+        </message>
+        <message>
+            <source>Extension permission</source>
+            <translation>扩展权限</translation>
+        </message>
+        <message>
+            <source>The extension "%1" (%2) wants to %3.</source>
+            <translation>扩展 "%1" (%2) 想要%3。</translation>
+        </message>
+        <message>
+            <source>Allow only extensions you trust. You can change this later by reinstalling the extension.</source>
+            <translation>只允许您信任的扩展。以后可以通过重新安装扩展来更改。</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>允许</translation>
+        </message>
+        <message>
+            <source>Deny</source>
+            <translation>拒绝</translation>
+        </message>
+        <message>
+            <source>E&amp;xtensions</source>
+            <translation>扩展(&amp;X)</translation>
+        </message>
+        <message>
+            <source>Extensions</source>
+            <translation>扩展</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+X</source>
+            <translation>Ctrl+Shift+X</translation>
+        </message>
+        <message>
+            <source>Extensions: New Extension…</source>
+            <translation>扩展: 新建扩展…</translation>
+        </message>
+        <message>
+            <source>Extensions: Install from File…</source>
+            <translation>扩展: 从文件安装…</translation>
+        </message>
+        <message>
+            <source>Extensions: Install from Folder…</source>
+            <translation>扩展: 从文件夹安装…</translation>
+        </message>
+        <message>
+            <source>Extensions: Add Development Folder…</source>
+            <translation>扩展: 添加开发文件夹…</translation>
+        </message>
+        <message>
+            <source>Extensions: Package Extension…</source>
+            <translation>扩展: 打包扩展…</translation>
+        </message>
+        <message>
+            <source>Reload Extensions</source>
+            <translation>重新加载扩展</translation>
+        </message>
+        <message>
+            <source>Extensions: Show Extension Host Log</source>
+            <translation>扩展: 显示扩展宿主日志</translation>
+        </message>
+        <message>
+            <source>Extensions: Open Extensions Folder</source>
+            <translation>扩展: 打开扩展文件夹</translation>
+        </message>
+        <message>
+            <source>%1: %2</source>
+            <translation>%1: %2</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>刷新</translation>
+        </message>
+        <message>
+            <source>command '%1' not found</source>
+            <translation>找不到命令 '%1'</translation>
+        </message>
+        <message>
+            <source>Install Extension</source>
+            <translation>安装扩展</translation>
+        </message>
+        <message>
+            <source>Extensions (*.rytex *.vsix *.zip)</source>
+            <translation>扩展 (*.rytex *.vsix *.zip)</translation>
+        </message>
+        <message>
+            <source>Installed %1.</source>
+            <translation>已安装 %1。</translation>
+        </message>
+        <message>
+            <source>Install Extension from Folder</source>
+            <translation>从文件夹安装扩展</translation>
+        </message>
+        <message>
+            <source>Add Development Folder</source>
+            <translation>添加开发文件夹</translation>
+        </message>
+        <message>
+            <source>%1 has no ryte-extension.json or package.json.</source>
+            <translation>%1 中没有 ryte-extension.json 或 package.json。</translation>
+        </message>
+        <message>
+            <source>Loaded the extension in %1. It reloads whenever its files change.</source>
+            <translation>已加载 %1 中的扩展。其文件更改时会自动重新加载。</translation>
+        </message>
+        <message>
+            <source>Extensions reloaded.</source>
+            <translation>扩展已重新加载。</translation>
+        </message>
+        <message>
+            <source>Created %1. Edit and save: the extension reloads by itself.</source>
+            <translation>已创建 %1。编辑并保存后扩展会自动重新加载。</translation>
+        </message>
+        <message>
+            <source>Package Extension</source>
+            <translation>打包扩展</translation>
+        </message>
+        <message>
+            <source>RYTE extension (*.rytex)</source>
+            <translation>RYTE 扩展 (*.rytex)</translation>
+        </message>
+        <message>
+            <source>Packaged %1. Share the file; RYTE installs it with Extensions › Install from File.</source>
+            <translation>已打包 %1。分享此文件，RYTE 可通过 扩展 › 从文件安装 进行安装。</translation>
+        </message>
+        <message>
+            <source>Packaging failed: %1</source>
+            <translation>打包失败: %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>Select</source>
+            <translation>SELECT</translation>
+        </message>
+        <message>
+            <source>Select an item</source>
+            <translation>选择一项</translation>
+        </message>
+        <message>
+            <source>Could not open %1</source>
+            <translation>无法打开 %1</translation>
+        </message>
+        <message>
+            <source>The editor is closed</source>
+            <translation>编辑器已关闭</translation>
+        </message>
+        <message>
+            <source>Could not read %1</source>
+            <translation>无法读取 %1</translation>
+        </message>
+        <message>
+            <source>%1 does not exist</source>
+            <translation>%1 不存在</translation>
+        </message>
+        <message>
+            <source>Could not create a document</source>
+            <translation>无法创建文档</translation>
+        </message>
+        <message>
+            <source>The document is not open</source>
+            <translation>文档未打开</translation>
+        </message>
+        <message>
+            <source>Webviews need Qt WebEngine, which this build of RYTE does not have.</source>
+            <translation>Webview 需要 Qt WebEngine，而此 RYTE 版本没有。</translation>
+        </message>
+        <message>
+            <source>Webviews are not available</source>
+            <translation>Webview 不可用</translation>
+        </message>
+        <message>
+            <source>Extensions: Install from Download Link…</source>
+            <translation>扩展: 从下载链接安装…</translation>
+        </message>
+        <message>
+            <source>Install from Download Link</source>
+            <translation>从下载链接安装</translation>
+        </message>
+        <message>
+            <source>Address of the extension file (.rytex or .vsix):</source>
+            <translation>扩展文件地址 (.rytex 或 .vsix):</translation>
+        </message>
+        <message>
+            <source>Enter an http or https address.</source>
+            <translation>请输入 http 或 https 地址。</translation>
+        </message>
+        <message>
+            <source>Downloading %1…</source>
+            <translation>正在下载 %1…</translation>
+        </message>
+        <message>
+            <source>Could not install: %1</source>
+            <translation>无法安装: %1</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownPreview</name>
@@ -5063,6 +5830,65 @@ Decimal: %3</source>
         <message>
             <source>Full Screen</source>
             <translation>全屏</translation>
+        </message>
+    </context>
+    <context>
+        <name>NewExtensionDialog</name>
+        <message>
+            <source>New Extension</source>
+            <translation>新建扩展</translation>
+        </message>
+        <message>
+            <source>Pick a template. RYTE creates a ready-to-run extension, adds it as a development folder (it reloads whenever you save) and opens it.</source>
+            <translation>选择一个模板。RYTE 会创建可直接运行的扩展，将其添加为开发文件夹（每次保存都会重新加载）并打开它。</translation>
+        </message>
+        <message>
+            <source>My Extension</source>
+            <translation>我的扩展</translation>
+        </message>
+        <message>
+            <source>Add to this window's workspace</source>
+            <translation>添加到此窗口的工作区</translation>
+        </message>
+        <message>
+            <source>Open in a new window</source>
+            <translation>在新窗口中打开</translation>
+        </message>
+        <message>
+            <source>Display name</source>
+            <translation>显示名称</translation>
+        </message>
+        <message>
+            <source>Name (ID)</source>
+            <translation>名称 (ID)</translation>
+        </message>
+        <message>
+            <source>Publisher</source>
+            <translation>发布者</translation>
+        </message>
+        <message>
+            <source>Location</source>
+            <translation>位置</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>打开</translation>
+        </message>
+        <message>
+            <source>Create</source>
+            <translation>创建</translation>
+        </message>
+        <message>
+            <source>The name may only use lower-case letters, digits and dashes.</source>
+            <translation>名称只能使用小写字母、数字和短划线。</translation>
+        </message>
+        <message>
+            <source>The publisher may only use letters, digits and dashes.</source>
+            <translation>发布者只能使用字母、数字和短划线。</translation>
+        </message>
+        <message>
+            <source>Creates %1 (ID %2).</source>
+            <translation>将创建 %1 (ID %2)。</translation>
         </message>
     </context>
     <context>
@@ -9816,6 +10642,50 @@ Requires %1</source>
         <message>
             <source>Additional command-line arguments for ZLS (Zig).</source>
             <translation>传给 ZLS (Zig) 的额外命令行参数。</translation>
+        </message>
+        <message>
+            <source>Extensions</source>
+            <translation>扩展</translation>
+        </message>
+        <message>
+            <source>Run Extensions</source>
+            <translation>运行扩展</translation>
+        </message>
+        <message>
+            <source>Run the JavaScript code of extensions (in a separate process). Off keeps only declarative contributions such as themes, snippets and languages.</source>
+            <translation>在单独的进程中运行扩展的 JavaScript 代码。关闭后只保留主题、代码片段、语言等声明式贡献。</translation>
+        </message>
+        <message>
+            <source>Reload Development Extensions</source>
+            <translation>重新加载开发中的扩展</translation>
+        </message>
+        <message>
+            <source>Reload an extension from a development folder as soon as one of its files changes.</source>
+            <translation>开发文件夹中的扩展文件一有更改就重新加载。</translation>
+        </message>
+        <message>
+            <source>Development Folders</source>
+            <translation>开发文件夹</translation>
+        </message>
+        <message>
+            <source>Extension folders loaded from source (extensions you are writing). One folder per line.</source>
+            <translation>从源代码加载的扩展文件夹（您正在编写的扩展）。每行一个文件夹。</translation>
+        </message>
+        <message>
+            <source>Workspace Extensions</source>
+            <translation>工作区扩展</translation>
+        </message>
+        <message>
+            <source>Load extensions from the .ryte/extensions folder of the open workspace. Only turn this on for projects you trust.</source>
+            <translation>从打开的工作区的 .ryte/extensions 文件夹加载扩展。仅对信任的项目开启。</translation>
+        </message>
+        <message>
+            <source>Ask Before Granting Permissions</source>
+            <translation>授予权限前询问</translation>
+        </message>
+        <message>
+            <source>Ask before an extension uses the network, runs programs or touches files outside the workspace. Off grants the permissions an extension declares.</source>
+            <translation>扩展使用网络、运行程序或访问工作区以外的文件前询问。关闭后将授予扩展声明的权限。</translation>
         </message>
     </context>
     <context>

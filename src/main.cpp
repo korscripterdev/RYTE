@@ -1,6 +1,7 @@
 #include "core/Env.h"
 #include "core/FileAssociations.h"
 #include "core/SingleInstance.h"
+#include "extensions/ExtensionManager.h"
 #include "core/TestDriver.h"
 #ifdef RYTE_HAS_WEBENGINE
 #include "web/WebEngine.h"
@@ -14,6 +15,7 @@
 
 #include <QApplication>
 #include <QCommandLineParser>
+#include <QTimer>
 #include <QFile>
 #include <QFileInfo>
 #include <QFileOpenEvent>
@@ -74,6 +76,7 @@ static void applyZoomBeforeStartup()
 	}
 }
 
+
 int main(int argc, char *argv[])
 {
 	const bool testRun = TestDriver::enabledEarly();
@@ -100,6 +103,8 @@ int main(int argc, char *argv[])
 
 	Env::initialize();
 	RYTE_THEME.loadInitialTheme();
+	// Extensions' themes, languages, snippets and settings, before any window exists.
+	ExtensionManager::instance().initialize();
 
 	QCommandLineParser parser;
 	parser.setApplicationDescription(QCoreApplication::translate("main", "RYTE code editor by korscripterdev"));
@@ -114,9 +119,48 @@ int main(int argc, char *argv[])
 	parser.addOption(registerTypes);
 	parser.addOption(unregisterTypes);
 	parser.addOption(newWindow);
+	const QCommandLineOption installExtension(QStringLiteral("install-extension"),
+		QCoreApplication::translate("main", "Install an extension (.rytex / .vsix file or folder), then exit"), QStringLiteral("file"));
+	const QCommandLineOption uninstallExtension(QStringLiteral("uninstall-extension"),
+		QCoreApplication::translate("main", "Uninstall an extension by its id (publisher.name), then exit"), QStringLiteral("id"));
+	const QCommandLineOption listExtensions(QStringLiteral("list-extensions"), QCoreApplication::translate("main", "List the installed extensions, then exit"));
+	parser.addOption(installExtension);
+	parser.addOption(uninstallExtension);
+	parser.addOption(listExtensions);
 	parser.process(app);
 
 	// Installers and scripts can set up "Open with RYTE" without showing the window.
+	// Extension management from scripts, like VS Code's code --install-extension.
+	if (parser.isSet(installExtension) || parser.isSet(uninstallExtension) || parser.isSet(listExtensions)) {
+		auto &extensions = ExtensionManager::instance();
+		int result = 0;
+		for (const QString &file : parser.values(installExtension)) {
+			QString id;
+			QString error;
+			if (extensions.install(QFileInfo(file).absoluteFilePath(), &id, &error)) {
+				fprintf(stdout, "%s\n", qPrintable(QCoreApplication::translate("main", "Installed %1").arg(id)));
+			} else {
+				fprintf(stderr, "%s\n", qPrintable(error));
+				result = 1;
+			}
+		}
+		for (const QString &id : parser.values(uninstallExtension)) {
+			QString error;
+			if (extensions.uninstall(id.toLower(), &error)) {
+				fprintf(stdout, "%s\n", qPrintable(QCoreApplication::translate("main", "Uninstalled %1").arg(id)));
+			} else {
+				fprintf(stderr, "%s\n", qPrintable(error.isEmpty() ? QCoreApplication::translate("main", "%1 is not installed").arg(id) : error));
+				result = 1;
+			}
+		}
+		if (parser.isSet(listExtensions)) {
+			for (const ExtensionInfo &e : extensions.extensions()) {
+				fprintf(stdout, "%s@%s%s\n", qPrintable(e.manifest.id), qPrintable(e.manifest.version), e.enabled ? "" : " (disabled)");
+			}
+		}
+		fflush(stdout);
+		return result;
+	}
 	if (parser.isSet(unregisterTypes)) {
 		FileAssociations::unregisterAll();
 		return 0;
@@ -167,8 +211,12 @@ int main(int argc, char *argv[])
 	}
 	window.ensureWelcome();
 	window.show();
+	// Extension code starts once the window is up.
+	QTimer::singleShot(0, &window, [] { ExtensionManager::instance().startup(); });
 	if (testRun) {
 		TestDriver::start(&window);
 	}
-	return app.exec();
+	const int code = app.exec();
+	ExtensionManager::instance().shutdown();
+	return code;
 }

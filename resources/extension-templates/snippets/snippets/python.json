@@ -1,0 +1,17 @@
+{
+	"Dataclass": {
+		"prefix": "dc",
+		"body": [
+			"@dataclass",
+			"class ${1:Name}:",
+			"\t${2:field}: ${3|int,str,float,bool,list|}${4: = ${5:None}}",
+			"$0"
+		],
+		"description": "A dataclass with one field"
+	},
+	"Main guard": {
+		"prefix": "ifmain",
+		"body": ["def main() -> None:", "\t${1:pass}", "", "", "if __name__ == \"__main__\":", "\tmain()"],
+		"description": "main() and the __main__ guard"
+	}
+}

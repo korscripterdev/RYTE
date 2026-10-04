@@ -143,6 +143,34 @@ LanguageServers::LanguageServers()
 	connectSettings();
 }
 
+namespace {
+QHash<QString, ExtensionServer> &extensionServers()
+{
+	static QHash<QString, ExtensionServer> servers;
+	return servers;
+}
+}
+
+void LanguageServers::setExtensionServers(const QList<ExtensionServer> &servers)
+{
+	QHash<QString, ExtensionServer> &all = extensionServers();
+	QStringList changed;
+	for (const ExtensionServer &s : servers) {
+		if (!all.contains(s.id) || all.value(s.id).program != s.program || all.value(s.id).arguments != s.arguments) {
+			changed << s.id;
+		}
+	}
+	all.clear();
+	for (const ExtensionServer &s : servers) {
+		all.insert(s.id, s);
+	}
+	for (const QString &id : changed) {
+		if (instance().m_clients.value(id)) {
+			instance().restart(id);
+		}
+	}
+}
+
 QList<ServerSpec> LanguageServers::specs()
 {
 	QList<ServerSpec> specs {
@@ -155,11 +183,19 @@ QList<ServerSpec> LanguageServers::specs()
 	for (const GenericServer &g : genericServers()) {
 		specs << ServerSpec { QString::fromLatin1(g.id), QString::fromLatin1(g.name), QString::fromLatin1(g.requirement) };
 	}
+	for (const ExtensionServer &s : std::as_const(extensionServers())) {
+		specs << ServerSpec { s.id, s.name, QString() };
+	}
 	return specs;
 }
 
 QString LanguageServers::serverForLanguage(const QString &languageId)
 {
+	for (const ExtensionServer &s : std::as_const(extensionServers())) {
+		if (s.languages.contains(languageId)) {
+			return s.id;
+		}
+	}
 	return Languages::byId(languageId).server;
 }
 
@@ -240,6 +276,12 @@ void LanguageServers::setStatus(const QString &serverId, const QString &status, 
 
 bool LanguageServers::resolve(const QString &serverId, QString *program, QStringList *arguments) const
 {
+	if (extensionServers().contains(serverId)) {
+		const ExtensionServer &s = extensionServers()[serverId];
+		*program = QFileInfo(s.program).isAbsolute() ? s.program : Env::findTool(s.program);
+		*arguments = s.arguments;
+		return !program->isEmpty() && QFileInfo::exists(*program);
+	}
 	const QString dir = installRoot() + QLatin1Char('/') + serverId;
 	const QString custom = Settings::stringValue(QStringLiteral("languageServers.%1.path").arg(serverId).toUtf8().constData());
 

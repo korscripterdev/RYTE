@@ -724,6 +724,549 @@ Ctrl+. でクイック修正</translation>
         </message>
     </context>
     <context>
+        <name>ExtensionDetails</name>
+        <message>
+            <source>Extension: %1</source>
+            <translation>拡張機能: %1</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>詳細</translation>
+        </message>
+        <message>
+            <source>Features</source>
+            <translation>機能</translation>
+        </message>
+        <message>
+            <source>Changelog</source>
+            <translation>変更履歴</translation>
+        </message>
+        <message>
+            <source>Runtime Status</source>
+            <translation>実行状態</translation>
+        </message>
+        <message>
+            <source>Repository</source>
+            <translation>リポジトリ</translation>
+        </message>
+        <message>
+            <source>Disable</source>
+            <translation>無効にする</translation>
+        </message>
+        <message>
+            <source>Enable</source>
+            <translation>有効にする</translation>
+        </message>
+        <message>
+            <source>Uninstall</source>
+            <translation>アンインストール</translation>
+        </message>
+        <message>
+            <source>Reload</source>
+            <translation>再読み込み</translation>
+        </message>
+        <message>
+            <source>Settings</source>
+            <translation>設定</translation>
+        </message>
+        <message>
+            <source>Open Folder</source>
+            <translation>フォルダーを開く</translation>
+        </message>
+        <message>
+            <source>This extension has no README.</source>
+            <translation>この拡張機能には README がありません。</translation>
+        </message>
+        <message>
+            <source>No changelog.</source>
+            <translation>変更履歴はありません。</translation>
+        </message>
+        <message>
+            <source>Commands</source>
+            <translation>コマンド</translation>
+        </message>
+        <message>
+            <source>ID</source>
+            <translation>ID</translation>
+        </message>
+        <message>
+            <source>Title</source>
+            <translation>タイトル</translation>
+        </message>
+        <message>
+            <source>Keyboard Shortcuts</source>
+            <translation>キーボードショートカット</translation>
+        </message>
+        <message>
+            <source>Command</source>
+            <translation>コマンド</translation>
+        </message>
+        <message>
+            <source>Key</source>
+            <translation>キー</translation>
+        </message>
+        <message>
+            <source>macOS</source>
+            <translation>macOS</translation>
+        </message>
+        <message>
+            <source>When</source>
+            <translation>when</translation>
+        </message>
+        <message>
+            <source>Description</source>
+            <translation>説明</translation>
+        </message>
+        <message>
+            <source>Color Themes</source>
+            <translation>配色テーマ</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名前</translation>
+        </message>
+        <message>
+            <source>Base</source>
+            <translation>ベース</translation>
+        </message>
+        <message>
+            <source>Languages</source>
+            <translation>言語</translation>
+        </message>
+        <message>
+            <source>File Extensions</source>
+            <translation>ファイル拡張子</translation>
+        </message>
+        <message>
+            <source>Snippets</source>
+            <translation>スニペット</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>言語</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>ファイル</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>ビュー</translation>
+        </message>
+        <message>
+            <source>Container</source>
+            <translation>コンテナー</translation>
+        </message>
+        <message>
+            <source>Language Servers</source>
+            <translation>言語サーバー</translation>
+        </message>
+        <message>
+            <source>This extension contributes nothing declaratively; everything it adds comes from its code.</source>
+            <translation>この拡張機能は宣言的な提供を行いません。追加されるものはすべてコードから来ます。</translation>
+        </message>
+        <message>
+            <source>Development folder</source>
+            <translation>開発フォルダー</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>ワークスペース</translation>
+        </message>
+        <message>
+            <source>Installed</source>
+            <translation>インストール済み</translation>
+        </message>
+        <message>
+            <source>Location:</source>
+            <translation>場所:</translation>
+        </message>
+        <message>
+            <source>Folder:</source>
+            <translation>フォルダー:</translation>
+        </message>
+        <message>
+            <source>Status:</source>
+            <translation>状態:</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>エラー</translation>
+        </message>
+        <message>
+            <source>Disabled</source>
+            <translation>無効</translation>
+        </message>
+        <message>
+            <source>Failed to activate</source>
+            <translation>アクティブ化に失敗</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>実行中</translation>
+        </message>
+        <message>
+            <source>Active</source>
+            <translation>アクティブ</translation>
+        </message>
+        <message>
+            <source>Not activated yet</source>
+            <translation>まだアクティブ化されていません</translation>
+        </message>
+        <message>
+            <source>Error:</source>
+            <translation>エラー:</translation>
+        </message>
+        <message>
+            <source>Activation error:</source>
+            <translation>アクティブ化エラー:</translation>
+        </message>
+        <message>
+            <source>Entry script:</source>
+            <translation>エントリ スクリプト:</translation>
+        </message>
+        <message>
+            <source>none (declarative extension)</source>
+            <translation>なし (宣言的な拡張機能)</translation>
+        </message>
+        <message>
+            <source>Activation events:</source>
+            <translation>アクティブ化イベント:</translation>
+        </message>
+        <message>
+            <source>Requested permissions:</source>
+            <translation>要求された権限:</translation>
+        </message>
+        <message>
+            <source>none</source>
+            <translation>なし</translation>
+        </message>
+        <message>
+            <source>Granted permissions:</source>
+            <translation>許可された権限:</translation>
+        </message>
+        <message>
+            <source>This is a VS Code extension. RYTE runs its code with the RYTE API, which has the same names as VS Code's; parts that need Node.js modules are not available.</source>
+            <translation>これは VS Code 拡張機能です。RYTE は VS Code と同じ名前の RYTE API でコードを実行します。Node.js モジュールが必要な部分は使えません。</translation>
+        </message>
+        <message>
+            <source>Log</source>
+            <translation>ログ</translation>
+        </message>
+        <message>
+            <source>This extension is not installed.</source>
+            <translation>この拡張機能はインストールされていません。</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionHost</name>
+        <message>
+            <source>The extension host (ryte-exthost) is missing, so JavaScript extensions can't run.</source>
+            <translation>拡張機能ホスト (ryte-exthost) が見つからないため、JavaScript 拡張機能を実行できません。</translation>
+        </message>
+        <message>
+            <source>The extension host stopped.</source>
+            <translation>拡張機能ホストが停止しました。</translation>
+        </message>
+        <message>
+            <source>The extension host stopped unexpectedly; restarting it.</source>
+            <translation>拡張機能ホストが予期せず停止したため再起動します。</translation>
+        </message>
+        <message>
+            <source>The extension host crashed repeatedly and was not restarted. Disable the extension at fault, then reload extensions.</source>
+            <translation>拡張機能ホストが繰り返しクラッシュしたため再起動しませんでした。原因の拡張機能を無効にしてから拡張機能を再読み込みしてください。</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>エラー</translation>
+        </message>
+        <message>
+            <source>Not available</source>
+            <translation>利用できません</translation>
+        </message>
+        <message>
+            <source>The extension host stopped responding (an extension may be stuck in a loop); restarting it.</source>
+            <translation>拡張機能ホストが応答しません (拡張機能が無限ループしている可能性があります)。再起動します。</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionManager</name>
+        <message>
+            <source>Grammar %1 was skipped: RYTE highlights with KSyntaxHighlighting (.xml) definitions, not TextMate grammars.</source>
+            <translation>文法 %1 をスキップしました: RYTE は TextMate 文法ではなく KSyntaxHighlighting (.xml) 定義で強調表示します。</translation>
+        </message>
+        <message>
+            <source>New syntax highlighting definitions are used after restarting RYTE.</source>
+            <translation>新しい構文強調表示の定義は RYTE の再起動後に使われます。</translation>
+        </message>
+        <message>
+            <source>Only installed extensions can be uninstalled. Remove development and workspace extensions from their folder or the extension settings.</source>
+            <translation>アンインストールできるのはインストール済みの拡張機能だけです。開発・ワークスペースの拡張機能はそのフォルダーか拡張機能の設定から削除してください。</translation>
+        </message>
+        <message>
+            <source>Could not delete %1.</source>
+            <translation>%1 を削除できません。</translation>
+        </message>
+        <message>
+            <source>Could not unpack %1: %2</source>
+            <translation>%1 を展開できません: %2</translation>
+        </message>
+        <message>
+            <source>Could not copy the extension to %1.</source>
+            <translation>拡張機能を %1 にコピーできません。</translation>
+        </message>
+        <message>
+            <source>The entry script %1 does not exist.</source>
+            <translation>エントリ スクリプト %1 が存在しません。</translation>
+        </message>
+        <message>
+            <source>Reloaded.</source>
+            <translation>再読み込みしました。</translation>
+        </message>
+        <message>
+            <source>Activation failed: %1</source>
+            <translation>アクティブ化に失敗しました: %1</translation>
+        </message>
+        <message>
+            <source>Command %1 not found</source>
+            <translation>コマンド %1 が見つかりません</translation>
+        </message>
+        <message>
+            <source>The extension could not be activated.</source>
+            <translation>拡張機能をアクティブ化できませんでした。</translation>
+        </message>
+        <message>
+            <source>Command %1 failed: %2</source>
+            <translation>コマンド %1 が失敗しました: %2</translation>
+        </message>
+        <message>
+            <source>Only http, https and mailto links can be opened.</source>
+            <translation>開けるのは http、https、mailto のリンクだけです。</translation>
+        </message>
+        <message>
+            <source>Access to %1 was not allowed.</source>
+            <translation>%1 へのアクセスは許可されませんでした。</translation>
+        </message>
+        <message>
+            <source>Could not create %1</source>
+            <translation>%1 を作成できません</translation>
+        </message>
+        <message>
+            <source>Could not delete %1</source>
+            <translation>%1 を削除できません</translation>
+        </message>
+        <message>
+            <source>Could not copy or move %1</source>
+            <translation>%1 をコピーまたは移動できません</translation>
+        </message>
+        <message>
+            <source>Unknown file operation</source>
+            <translation>不明なファイル操作</translation>
+        </message>
+        <message>
+            <source>%1 is not supported</source>
+            <translation>%1 はサポートされていません</translation>
+        </message>
+        <message>
+            <source>Only http and https URLs can be fetched.</source>
+            <translation>取得できるのは http と https の URL だけです。</translation>
+        </message>
+        <message>
+            <source>Network access was not allowed.</source>
+            <translation>ネットワーク アクセスは許可されませんでした。</translation>
+        </message>
+        <message>
+            <source>Running programs was not allowed.</source>
+            <translation>プログラムの実行は許可されませんでした。</translation>
+        </message>
+    </context>
+    <context>
+        <name>Extensions</name>
+        <message>
+            <source>tar did not finish.</source>
+            <translation>tar が終了しませんでした。</translation>
+        </message>
+        <message>
+            <source>tar failed.</source>
+            <translation>tar が失敗しました。</translation>
+        </message>
+        <message>
+            <source>%1 already exists and is not empty.</source>
+            <translation>%1 は既に存在し、空ではありません。</translation>
+        </message>
+        <message>
+            <source>Unknown template %1.</source>
+            <translation>不明なテンプレート %1。</translation>
+        </message>
+        <message>
+            <source>No ryte-extension.json or package.json found.</source>
+            <translation>ryte-extension.json も package.json も見つかりません。</translation>
+        </message>
+        <message>
+            <source>%1 is not valid JSON: %2</source>
+            <translation>%1 は正しい JSON ではありません: %2</translation>
+        </message>
+        <message>
+            <source>package.json has no "engines" field, so it is not an extension.</source>
+            <translation>package.json に "engines" フィールドがないため、拡張機能ではありません。</translation>
+        </message>
+        <message>
+            <source>The manifest has no "name".</source>
+            <translation>マニフェストに "name" がありません。</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionsPanel</name>
+        <message>
+            <source>EXTENSIONS</source>
+            <translation>拡張機能</translation>
+        </message>
+        <message>
+            <source>Reload Extensions</source>
+            <translation>拡張機能の再読み込み</translation>
+        </message>
+        <message>
+            <source>New Extension…</source>
+            <translation>新しい拡張機能…</translation>
+        </message>
+        <message>
+            <source>More Actions</source>
+            <translation>その他の操作</translation>
+        </message>
+        <message>
+            <source>Install from File (.rytex, .vsix)…</source>
+            <translation>ファイルからインストール (.rytex、.vsix)…</translation>
+        </message>
+        <message>
+            <source>Install from Folder…</source>
+            <translation>フォルダーからインストール…</translation>
+        </message>
+        <message>
+            <source>Add Development Folder…</source>
+            <translation>開発フォルダーを追加…</translation>
+        </message>
+        <message>
+            <source>Package Extension…</source>
+            <translation>拡張機能をパッケージ化…</translation>
+        </message>
+        <message>
+            <source>Show Extension Host Log</source>
+            <translation>拡張機能ホストのログを表示</translation>
+        </message>
+        <message>
+            <source>Open Extensions Folder</source>
+            <translation>拡張機能フォルダーを開く</translation>
+        </message>
+        <message>
+            <source>Error: %1</source>
+            <translation>エラー: %1</translation>
+        </message>
+        <message>
+            <source>Disabled</source>
+            <translation>無効</translation>
+        </message>
+        <message>
+            <source>Failed to activate</source>
+            <translation>アクティブ化に失敗</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>実行中</translation>
+        </message>
+        <message>
+            <source>Development</source>
+            <translation>開発</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>ワークスペース</translation>
+        </message>
+        <message>
+            <source>Manage</source>
+            <translation>管理</translation>
+        </message>
+        <message>
+            <source>Disable</source>
+            <translation>無効にする</translation>
+        </message>
+        <message>
+            <source>Enable</source>
+            <translation>有効にする</translation>
+        </message>
+        <message>
+            <source>Reload Extension</source>
+            <translation>拡張機能を再読み込み</translation>
+        </message>
+        <message>
+            <source>Uninstall</source>
+            <translation>アンインストール</translation>
+        </message>
+        <message>
+            <source>Uninstalled %1.</source>
+            <translation>%1 をアンインストールしました。</translation>
+        </message>
+        <message>
+            <source>Remove Development Folder</source>
+            <translation>開発フォルダーを削除</translation>
+        </message>
+        <message>
+            <source>Extension Settings</source>
+            <translation>拡張機能の設定</translation>
+        </message>
+        <message>
+            <source>Copy Extension ID</source>
+            <translation>拡張機能 ID をコピー</translation>
+        </message>
+        <message>
+            <source>Open Extension Folder</source>
+            <translation>拡張機能フォルダーを開く</translation>
+        </message>
+        <message>
+            <source>DEVELOPMENT</source>
+            <translation>開発</translation>
+        </message>
+        <message>
+            <source>INSTALLED</source>
+            <translation>インストール済み</translation>
+        </message>
+        <message>
+            <source>WORKSPACE</source>
+            <translation>ワークスペース</translation>
+        </message>
+        <message>
+            <source>The extension host is not installed: only themes, snippets, languages and other declarative parts of extensions work.</source>
+            <translation>拡張機能ホストがインストールされていません: テーマ、スニペット、言語など拡張機能の宣言的な部分だけが動作します。</translation>
+        </message>
+        <message>
+            <source>Running extensions is turned off in Settings › Extensions.</source>
+            <translation>拡張機能の実行は 設定 › 拡張機能 でオフになっています。</translation>
+        </message>
+        <message>
+            <source>Install Extension</source>
+            <translation>拡張機能のインストール</translation>
+        </message>
+        <message>
+            <source>Install from Download Link…</source>
+            <translation>ダウンロード リンクからインストール…</translation>
+        </message>
+        <message>
+            <source>Filter extensions (@enabled, @disabled, @dev)</source>
+            <translation>拡張機能を絞り込む (@enabled、@disabled、@dev)</translation>
+        </message>
+        <message>
+            <source>No extensions are installed. Install an extension you made from a .rytex file or a download link, or create one with New Extension.</source>
+            <translation>拡張機能はインストールされていません。自作の拡張機能を .rytex ファイルかダウンロード リンクからインストールするか、新しい拡張機能で作成してください。</translation>
+        </message>
+        <message>
+            <source>Install from File…</source>
+            <translation>ファイルからインストール…</translation>
+        </message>
+        <message>
+            <source>No installed extension matches.</source>
+            <translation>一致するインストール済み拡張機能はありません。</translation>
+        </message>
+    </context>
+    <context>
         <name>FileActions</name>
         <message>
             <source>Reveal in Finder</source>
@@ -1785,6 +2328,10 @@ Decimal: %3</source>
         <message>
             <source>Plain Text</source>
             <translation>プレーンテキスト</translation>
+        </message>
+        <message>
+            <source>Extensions</source>
+            <translation>拡張機能</translation>
         </message>
     </context>
     <context>
@@ -4990,6 +5537,226 @@ Decimal: %3</source>
             <source>Go to a bookmark</source>
             <translation>ブックマークへ移動</translation>
         </message>
+        <message>
+            <source>Extensions (Ctrl+Shift+X)</source>
+            <translation>拡張機能 (Ctrl+Shift+X)</translation>
+        </message>
+        <message>
+            <source>Clear Output</source>
+            <translation>出力をクリア</translation>
+        </message>
+        <message>
+            <source>Extension Host</source>
+            <translation>拡張機能ホスト</translation>
+        </message>
+        <message>
+            <source>connect to the internet (%1)</source>
+            <translation>インターネットに接続する (%1)</translation>
+        </message>
+        <message>
+            <source>run programs on this computer (%1)</source>
+            <translation>このコンピューターでプログラムを実行する (%1)</translation>
+        </message>
+        <message>
+            <source>read or change files outside the workspace (%1)</source>
+            <translation>ワークスペース外のファイルを読み書きする (%1)</translation>
+        </message>
+        <message>
+            <source>Extension permission</source>
+            <translation>拡張機能の権限</translation>
+        </message>
+        <message>
+            <source>The extension "%1" (%2) wants to %3.</source>
+            <translation>拡張機能「%1」(%2) が次の操作を求めています: %3。</translation>
+        </message>
+        <message>
+            <source>Allow only extensions you trust. You can change this later by reinstalling the extension.</source>
+            <translation>信頼できる拡張機能だけを許可してください。拡張機能を再インストールすると後で変更できます。</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>許可</translation>
+        </message>
+        <message>
+            <source>Deny</source>
+            <translation>拒否</translation>
+        </message>
+        <message>
+            <source>E&amp;xtensions</source>
+            <translation>拡張機能(&amp;X)</translation>
+        </message>
+        <message>
+            <source>Extensions</source>
+            <translation>拡張機能</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+X</source>
+            <translation>Ctrl+Shift+X</translation>
+        </message>
+        <message>
+            <source>Extensions: New Extension…</source>
+            <translation>拡張機能: 新しい拡張機能…</translation>
+        </message>
+        <message>
+            <source>Extensions: Install from File…</source>
+            <translation>拡張機能: ファイルからインストール…</translation>
+        </message>
+        <message>
+            <source>Extensions: Install from Folder…</source>
+            <translation>拡張機能: フォルダーからインストール…</translation>
+        </message>
+        <message>
+            <source>Extensions: Add Development Folder…</source>
+            <translation>拡張機能: 開発フォルダーを追加…</translation>
+        </message>
+        <message>
+            <source>Extensions: Package Extension…</source>
+            <translation>拡張機能: 拡張機能をパッケージ化…</translation>
+        </message>
+        <message>
+            <source>Reload Extensions</source>
+            <translation>拡張機能の再読み込み</translation>
+        </message>
+        <message>
+            <source>Extensions: Show Extension Host Log</source>
+            <translation>拡張機能: 拡張機能ホストのログを表示</translation>
+        </message>
+        <message>
+            <source>Extensions: Open Extensions Folder</source>
+            <translation>拡張機能: 拡張機能フォルダーを開く</translation>
+        </message>
+        <message>
+            <source>%1: %2</source>
+            <translation>%1: %2</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>最新の情報に更新</translation>
+        </message>
+        <message>
+            <source>command '%1' not found</source>
+            <translation>コマンド '%1' が見つかりません</translation>
+        </message>
+        <message>
+            <source>Install Extension</source>
+            <translation>拡張機能のインストール</translation>
+        </message>
+        <message>
+            <source>Extensions (*.rytex *.vsix *.zip)</source>
+            <translation>拡張機能 (*.rytex *.vsix *.zip)</translation>
+        </message>
+        <message>
+            <source>Installed %1.</source>
+            <translation>%1 をインストールしました。</translation>
+        </message>
+        <message>
+            <source>Install Extension from Folder</source>
+            <translation>フォルダーから拡張機能をインストール</translation>
+        </message>
+        <message>
+            <source>Add Development Folder</source>
+            <translation>開発フォルダーを追加</translation>
+        </message>
+        <message>
+            <source>%1 has no ryte-extension.json or package.json.</source>
+            <translation>%1 に ryte-extension.json も package.json もありません。</translation>
+        </message>
+        <message>
+            <source>Loaded the extension in %1. It reloads whenever its files change.</source>
+            <translation>%1 の拡張機能を読み込みました。ファイルが変わるたびに再読み込みします。</translation>
+        </message>
+        <message>
+            <source>Extensions reloaded.</source>
+            <translation>拡張機能を再読み込みしました。</translation>
+        </message>
+        <message>
+            <source>Created %1. Edit and save: the extension reloads by itself.</source>
+            <translation>%1 を作成しました。編集して保存すると拡張機能が自動で再読み込みされます。</translation>
+        </message>
+        <message>
+            <source>Package Extension</source>
+            <translation>拡張機能のパッケージ化</translation>
+        </message>
+        <message>
+            <source>RYTE extension (*.rytex)</source>
+            <translation>RYTE 拡張機能 (*.rytex)</translation>
+        </message>
+        <message>
+            <source>Packaged %1. Share the file; RYTE installs it with Extensions › Install from File.</source>
+            <translation>%1 をパッケージ化しました。このファイルを共有すれば 拡張機能 › ファイルからインストール でインストールできます。</translation>
+        </message>
+        <message>
+            <source>Packaging failed: %1</source>
+            <translation>パッケージ化に失敗しました: %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>キャンセル</translation>
+        </message>
+        <message>
+            <source>Select</source>
+            <translation>SELECT</translation>
+        </message>
+        <message>
+            <source>Select an item</source>
+            <translation>項目を選択</translation>
+        </message>
+        <message>
+            <source>Could not open %1</source>
+            <translation>%1 を開けません</translation>
+        </message>
+        <message>
+            <source>The editor is closed</source>
+            <translation>エディターは閉じられています</translation>
+        </message>
+        <message>
+            <source>Could not read %1</source>
+            <translation>%1 を読み取れませんでした</translation>
+        </message>
+        <message>
+            <source>%1 does not exist</source>
+            <translation>%1 は存在しません</translation>
+        </message>
+        <message>
+            <source>Could not create a document</source>
+            <translation>ドキュメントを作成できません</translation>
+        </message>
+        <message>
+            <source>The document is not open</source>
+            <translation>ドキュメントが開かれていません</translation>
+        </message>
+        <message>
+            <source>Webviews need Qt WebEngine, which this build of RYTE does not have.</source>
+            <translation>Webview には Qt WebEngine が必要ですが、この RYTE ビルドにはありません。</translation>
+        </message>
+        <message>
+            <source>Webviews are not available</source>
+            <translation>Webview は利用できません</translation>
+        </message>
+        <message>
+            <source>Extensions: Install from Download Link…</source>
+            <translation>拡張機能: ダウンロード リンクからインストール…</translation>
+        </message>
+        <message>
+            <source>Install from Download Link</source>
+            <translation>ダウンロード リンクからインストール</translation>
+        </message>
+        <message>
+            <source>Address of the extension file (.rytex or .vsix):</source>
+            <translation>拡張機能ファイルのアドレス (.rytex または .vsix):</translation>
+        </message>
+        <message>
+            <source>Enter an http or https address.</source>
+            <translation>http または https のアドレスを入力してください。</translation>
+        </message>
+        <message>
+            <source>Downloading %1…</source>
+            <translation>%1 をダウンロード中…</translation>
+        </message>
+        <message>
+            <source>Could not install: %1</source>
+            <translation>インストールできません: %1</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownPreview</name>
@@ -5063,6 +5830,65 @@ Decimal: %3</source>
         <message>
             <source>Full Screen</source>
             <translation>全画面表示</translation>
+        </message>
+    </context>
+    <context>
+        <name>NewExtensionDialog</name>
+        <message>
+            <source>New Extension</source>
+            <translation>新しい拡張機能</translation>
+        </message>
+        <message>
+            <source>Pick a template. RYTE creates a ready-to-run extension, adds it as a development folder (it reloads whenever you save) and opens it.</source>
+            <translation>テンプレートを選んでください。RYTE がすぐ動く拡張機能を作成し、開発フォルダーとして追加して (保存するたびに再読み込み) 開きます。</translation>
+        </message>
+        <message>
+            <source>My Extension</source>
+            <translation>マイ拡張機能</translation>
+        </message>
+        <message>
+            <source>Add to this window's workspace</source>
+            <translation>このウィンドウのワークスペースに追加</translation>
+        </message>
+        <message>
+            <source>Open in a new window</source>
+            <translation>新しいウィンドウで開く</translation>
+        </message>
+        <message>
+            <source>Display name</source>
+            <translation>表示名</translation>
+        </message>
+        <message>
+            <source>Name (ID)</source>
+            <translation>名前 (ID)</translation>
+        </message>
+        <message>
+            <source>Publisher</source>
+            <translation>発行者</translation>
+        </message>
+        <message>
+            <source>Location</source>
+            <translation>場所</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>開く</translation>
+        </message>
+        <message>
+            <source>Create</source>
+            <translation>作成</translation>
+        </message>
+        <message>
+            <source>The name may only use lower-case letters, digits and dashes.</source>
+            <translation>名前に使えるのは英小文字、数字、ダッシュだけです。</translation>
+        </message>
+        <message>
+            <source>The publisher may only use letters, digits and dashes.</source>
+            <translation>発行者に使えるのは英字、数字、ダッシュだけです。</translation>
+        </message>
+        <message>
+            <source>Creates %1 (ID %2).</source>
+            <translation>%1 を作成します (ID %2)。</translation>
         </message>
     </context>
     <context>
@@ -9816,6 +10642,50 @@ Requires %1</source>
         <message>
             <source>Additional command-line arguments for ZLS (Zig).</source>
             <translation>ZLS (Zig) に渡す追加のコマンドライン引数。</translation>
+        </message>
+        <message>
+            <source>Extensions</source>
+            <translation>拡張機能</translation>
+        </message>
+        <message>
+            <source>Run Extensions</source>
+            <translation>拡張機能を実行</translation>
+        </message>
+        <message>
+            <source>Run the JavaScript code of extensions (in a separate process). Off keeps only declarative contributions such as themes, snippets and languages.</source>
+            <translation>拡張機能の JavaScript コードを別プロセスで実行します。オフにするとテーマ、スニペット、言語などの宣言的な提供だけが残ります。</translation>
+        </message>
+        <message>
+            <source>Reload Development Extensions</source>
+            <translation>開発中の拡張機能を再読み込み</translation>
+        </message>
+        <message>
+            <source>Reload an extension from a development folder as soon as one of its files changes.</source>
+            <translation>開発フォルダーの拡張機能はファイルが変わるとすぐ再読み込みします。</translation>
+        </message>
+        <message>
+            <source>Development Folders</source>
+            <translation>開発フォルダー</translation>
+        </message>
+        <message>
+            <source>Extension folders loaded from source (extensions you are writing). One folder per line.</source>
+            <translation>ソースから読み込む拡張機能フォルダー (作成中の拡張機能)。1 行に 1 フォルダー。</translation>
+        </message>
+        <message>
+            <source>Workspace Extensions</source>
+            <translation>ワークスペースの拡張機能</translation>
+        </message>
+        <message>
+            <source>Load extensions from the .ryte/extensions folder of the open workspace. Only turn this on for projects you trust.</source>
+            <translation>開いているワークスペースの .ryte/extensions フォルダーから拡張機能を読み込みます。信頼できるプロジェクトでのみオンにしてください。</translation>
+        </message>
+        <message>
+            <source>Ask Before Granting Permissions</source>
+            <translation>権限を許可する前に確認</translation>
+        </message>
+        <message>
+            <source>Ask before an extension uses the network, runs programs or touches files outside the workspace. Off grants the permissions an extension declares.</source>
+            <translation>拡張機能がネットワークを使う、プログラムを実行する、ワークスペース外のファイルに触れる前に確認します。オフにすると拡張機能が宣言した権限を許可します。</translation>
         </message>
     </context>
     <context>

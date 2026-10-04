@@ -1,0 +1,26 @@
+{
+	"name": {
+		"en": "Webview Panel",
+		"ko": "웹뷰 패널",
+		"ja": "Webview パネル",
+		"zh_CN": "Webview 面板",
+		"zh_TW": "Webview 面板",
+		"es": "Panel webview",
+		"fr": "Panneau webview",
+		"de": "Webview-Bereich",
+		"ru": "Панель webview",
+		"pt_BR": "Painel webview"
+	},
+	"description": {
+		"en": "Your own HTML / CSS / JavaScript page in an editor tab, talking to the extension both ways, in RYTE's theme colors.",
+		"ko": "에디터 탭 안의 나만의 HTML / CSS / JavaScript 페이지. 확장과 양방향으로 메시지를 주고받고 RYTE 테마 색을 씁니다.",
+		"ja": "エディター タブ内の独自の HTML / CSS / JavaScript ページ。拡張機能と双方向にやり取りし、RYTE のテーマ色を使います。",
+		"zh_CN": "在编辑器标签页中的自定义 HTML / CSS / JavaScript 页面，与扩展双向通信，使用 RYTE 主题颜色。",
+		"zh_TW": "在編輯器分頁中的自訂 HTML / CSS / JavaScript 頁面，與擴充功能雙向通訊，使用 RYTE 主題色彩。",
+		"es": "Tu propia página HTML / CSS / JavaScript en una pestaña, comunicada en ambos sentidos con la extensión y con los colores del tema de RYTE.",
+		"fr": "Votre propre page HTML / CSS / JavaScript dans un onglet, qui échange avec l'extension dans les deux sens, aux couleurs du thème RYTE.",
+		"de": "Eine eigene HTML-/CSS-/JavaScript-Seite in einem Editor-Tab, die in beide Richtungen mit der Erweiterung spricht – in RYTEs Designfarben.",
+		"ru": "Своя страница HTML / CSS / JavaScript во вкладке редактора с обменом сообщениями с расширением и цветами темы RYTE.",
+		"pt_BR": "Sua própria página HTML / CSS / JavaScript em uma aba, conversando com a extensão nos dois sentidos, nas cores do tema do RYTE."
+	}
+}

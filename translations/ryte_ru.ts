@@ -734,6 +734,549 @@ Ctrl+. — быстрые исправления</translation>
         </message>
     </context>
     <context>
+        <name>ExtensionDetails</name>
+        <message>
+            <source>Extension: %1</source>
+            <translation>Расширение: %1</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Подробности</translation>
+        </message>
+        <message>
+            <source>Features</source>
+            <translation>Возможности</translation>
+        </message>
+        <message>
+            <source>Changelog</source>
+            <translation>Журнал изменений</translation>
+        </message>
+        <message>
+            <source>Runtime Status</source>
+            <translation>Состояние выполнения</translation>
+        </message>
+        <message>
+            <source>Repository</source>
+            <translation>Репозиторий</translation>
+        </message>
+        <message>
+            <source>Disable</source>
+            <translation>Отключить</translation>
+        </message>
+        <message>
+            <source>Enable</source>
+            <translation>Включить</translation>
+        </message>
+        <message>
+            <source>Uninstall</source>
+            <translation>Удалить</translation>
+        </message>
+        <message>
+            <source>Reload</source>
+            <translation>Обновить</translation>
+        </message>
+        <message>
+            <source>Settings</source>
+            <translation>Параметры</translation>
+        </message>
+        <message>
+            <source>Open Folder</source>
+            <translation>Открыть папку</translation>
+        </message>
+        <message>
+            <source>This extension has no README.</source>
+            <translation>У этого расширения нет README.</translation>
+        </message>
+        <message>
+            <source>No changelog.</source>
+            <translation>Журнала изменений нет.</translation>
+        </message>
+        <message>
+            <source>Commands</source>
+            <translation>Команды</translation>
+        </message>
+        <message>
+            <source>ID</source>
+            <translation>ID</translation>
+        </message>
+        <message>
+            <source>Title</source>
+            <translation>Название</translation>
+        </message>
+        <message>
+            <source>Keyboard Shortcuts</source>
+            <translation>Сочетания клавиш</translation>
+        </message>
+        <message>
+            <source>Command</source>
+            <translation>Команда</translation>
+        </message>
+        <message>
+            <source>Key</source>
+            <translation>Ключ</translation>
+        </message>
+        <message>
+            <source>macOS</source>
+            <translation>macOS</translation>
+        </message>
+        <message>
+            <source>When</source>
+            <translation>when</translation>
+        </message>
+        <message>
+            <source>Description</source>
+            <translation>Описание</translation>
+        </message>
+        <message>
+            <source>Color Themes</source>
+            <translation>Цветовые темы</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Имя</translation>
+        </message>
+        <message>
+            <source>Base</source>
+            <translation>Основа</translation>
+        </message>
+        <message>
+            <source>Languages</source>
+            <translation>Языки</translation>
+        </message>
+        <message>
+            <source>File Extensions</source>
+            <translation>Расширения файлов</translation>
+        </message>
+        <message>
+            <source>Snippets</source>
+            <translation>Фрагменты кода</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>Язык</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Файл</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>Представления</translation>
+        </message>
+        <message>
+            <source>Container</source>
+            <translation>Контейнер</translation>
+        </message>
+        <message>
+            <source>Language Servers</source>
+            <translation>Языковые серверы</translation>
+        </message>
+        <message>
+            <source>This extension contributes nothing declaratively; everything it adds comes from its code.</source>
+            <translation>Это расширение ничего не добавляет декларативно; всё, что оно добавляет, берётся из его кода.</translation>
+        </message>
+        <message>
+            <source>Development folder</source>
+            <translation>Папка разработки</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>Рабочая область</translation>
+        </message>
+        <message>
+            <source>Installed</source>
+            <translation>Установлено</translation>
+        </message>
+        <message>
+            <source>Location:</source>
+            <translation>Расположение:</translation>
+        </message>
+        <message>
+            <source>Folder:</source>
+            <translation>Папка:</translation>
+        </message>
+        <message>
+            <source>Status:</source>
+            <translation>Состояние:</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>Ошибка</translation>
+        </message>
+        <message>
+            <source>Disabled</source>
+            <translation>Отключено</translation>
+        </message>
+        <message>
+            <source>Failed to activate</source>
+            <translation>Не удалось активировать</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>Работает</translation>
+        </message>
+        <message>
+            <source>Active</source>
+            <translation>Активно</translation>
+        </message>
+        <message>
+            <source>Not activated yet</source>
+            <translation>Ещё не активировано</translation>
+        </message>
+        <message>
+            <source>Error:</source>
+            <translation>Ошибка:</translation>
+        </message>
+        <message>
+            <source>Activation error:</source>
+            <translation>Ошибка активации:</translation>
+        </message>
+        <message>
+            <source>Entry script:</source>
+            <translation>Входной скрипт:</translation>
+        </message>
+        <message>
+            <source>none (declarative extension)</source>
+            <translation>нет (декларативное расширение)</translation>
+        </message>
+        <message>
+            <source>Activation events:</source>
+            <translation>События активации:</translation>
+        </message>
+        <message>
+            <source>Requested permissions:</source>
+            <translation>Запрошенные разрешения:</translation>
+        </message>
+        <message>
+            <source>none</source>
+            <translation>нет</translation>
+        </message>
+        <message>
+            <source>Granted permissions:</source>
+            <translation>Выданные разрешения:</translation>
+        </message>
+        <message>
+            <source>This is a VS Code extension. RYTE runs its code with the RYTE API, which has the same names as VS Code's; parts that need Node.js modules are not available.</source>
+            <translation>Это расширение VS Code. RYTE запускает его код с API RYTE, где те же имена, что и в VS Code; части, которым нужны модули Node.js, недоступны.</translation>
+        </message>
+        <message>
+            <source>Log</source>
+            <translation>Журнал</translation>
+        </message>
+        <message>
+            <source>This extension is not installed.</source>
+            <translation>Это расширение не установлено.</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionHost</name>
+        <message>
+            <source>The extension host (ryte-exthost) is missing, so JavaScript extensions can't run.</source>
+            <translation>Нет хоста расширений (ryte-exthost), поэтому расширения JavaScript не могут работать.</translation>
+        </message>
+        <message>
+            <source>The extension host stopped.</source>
+            <translation>Хост расширений остановлен.</translation>
+        </message>
+        <message>
+            <source>The extension host stopped unexpectedly; restarting it.</source>
+            <translation>Хост расширений неожиданно остановился; перезапуск.</translation>
+        </message>
+        <message>
+            <source>The extension host crashed repeatedly and was not restarted. Disable the extension at fault, then reload extensions.</source>
+            <translation>Хост расширений многократно падал и не был перезапущен. Отключите проблемное расширение и перезагрузите расширения.</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>Ошибка</translation>
+        </message>
+        <message>
+            <source>Not available</source>
+            <translation>Недоступно</translation>
+        </message>
+        <message>
+            <source>The extension host stopped responding (an extension may be stuck in a loop); restarting it.</source>
+            <translation>Хост расширений перестал отвечать (возможно, расширение зациклилось); перезапуск.</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionManager</name>
+        <message>
+            <source>Grammar %1 was skipped: RYTE highlights with KSyntaxHighlighting (.xml) definitions, not TextMate grammars.</source>
+            <translation>Грамматика %1 пропущена: RYTE подсвечивает по определениям KSyntaxHighlighting (.xml), а не по грамматикам TextMate.</translation>
+        </message>
+        <message>
+            <source>New syntax highlighting definitions are used after restarting RYTE.</source>
+            <translation>Новые определения подсветки синтаксиса применяются после перезапуска RYTE.</translation>
+        </message>
+        <message>
+            <source>Only installed extensions can be uninstalled. Remove development and workspace extensions from their folder or the extension settings.</source>
+            <translation>Удалить можно только установленные расширения. Расширения разработки и рабочей области убирайте из их папки или параметров расширений.</translation>
+        </message>
+        <message>
+            <source>Could not delete %1.</source>
+            <translation>Не удалось удалить %1.</translation>
+        </message>
+        <message>
+            <source>Could not unpack %1: %2</source>
+            <translation>Не удалось распаковать %1: %2</translation>
+        </message>
+        <message>
+            <source>Could not copy the extension to %1.</source>
+            <translation>Не удалось скопировать расширение в %1.</translation>
+        </message>
+        <message>
+            <source>The entry script %1 does not exist.</source>
+            <translation>Входной скрипт %1 не существует.</translation>
+        </message>
+        <message>
+            <source>Reloaded.</source>
+            <translation>Перезагружено.</translation>
+        </message>
+        <message>
+            <source>Activation failed: %1</source>
+            <translation>Не удалось активировать: %1</translation>
+        </message>
+        <message>
+            <source>Command %1 not found</source>
+            <translation>Команда %1 не найдена</translation>
+        </message>
+        <message>
+            <source>The extension could not be activated.</source>
+            <translation>Не удалось активировать расширение.</translation>
+        </message>
+        <message>
+            <source>Command %1 failed: %2</source>
+            <translation>Команда %1 завершилась с ошибкой: %2</translation>
+        </message>
+        <message>
+            <source>Only http, https and mailto links can be opened.</source>
+            <translation>Открывать можно только ссылки http, https и mailto.</translation>
+        </message>
+        <message>
+            <source>Access to %1 was not allowed.</source>
+            <translation>Доступ к %1 не разрешён.</translation>
+        </message>
+        <message>
+            <source>Could not create %1</source>
+            <translation>Не удалось создать %1</translation>
+        </message>
+        <message>
+            <source>Could not delete %1</source>
+            <translation>Не удалось удалить %1</translation>
+        </message>
+        <message>
+            <source>Could not copy or move %1</source>
+            <translation>Не удалось скопировать или переместить %1</translation>
+        </message>
+        <message>
+            <source>Unknown file operation</source>
+            <translation>Неизвестная файловая операция</translation>
+        </message>
+        <message>
+            <source>%1 is not supported</source>
+            <translation>%1 не поддерживается</translation>
+        </message>
+        <message>
+            <source>Only http and https URLs can be fetched.</source>
+            <translation>Загружать можно только URL http и https.</translation>
+        </message>
+        <message>
+            <source>Network access was not allowed.</source>
+            <translation>Доступ к сети не разрешён.</translation>
+        </message>
+        <message>
+            <source>Running programs was not allowed.</source>
+            <translation>Запуск программ не разрешён.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Extensions</name>
+        <message>
+            <source>tar did not finish.</source>
+            <translation>tar не завершился.</translation>
+        </message>
+        <message>
+            <source>tar failed.</source>
+            <translation>Ошибка tar.</translation>
+        </message>
+        <message>
+            <source>%1 already exists and is not empty.</source>
+            <translation>%1 уже существует и не пуста.</translation>
+        </message>
+        <message>
+            <source>Unknown template %1.</source>
+            <translation>Неизвестный шаблон %1.</translation>
+        </message>
+        <message>
+            <source>No ryte-extension.json or package.json found.</source>
+            <translation>Не найден ryte-extension.json или package.json.</translation>
+        </message>
+        <message>
+            <source>%1 is not valid JSON: %2</source>
+            <translation>%1 — некорректный JSON: %2</translation>
+        </message>
+        <message>
+            <source>package.json has no "engines" field, so it is not an extension.</source>
+            <translation>В package.json нет поля "engines", поэтому это не расширение.</translation>
+        </message>
+        <message>
+            <source>The manifest has no "name".</source>
+            <translation>В манифесте нет "name".</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionsPanel</name>
+        <message>
+            <source>EXTENSIONS</source>
+            <translation>РАСШИРЕНИЯ</translation>
+        </message>
+        <message>
+            <source>Reload Extensions</source>
+            <translation>Перезагрузить расширения</translation>
+        </message>
+        <message>
+            <source>New Extension…</source>
+            <translation>Новое расширение…</translation>
+        </message>
+        <message>
+            <source>More Actions</source>
+            <translation>Другие действия</translation>
+        </message>
+        <message>
+            <source>Install from File (.rytex, .vsix)…</source>
+            <translation>Установить из файла (.rytex, .vsix)…</translation>
+        </message>
+        <message>
+            <source>Install from Folder…</source>
+            <translation>Установить из папки…</translation>
+        </message>
+        <message>
+            <source>Add Development Folder…</source>
+            <translation>Добавить папку разработки…</translation>
+        </message>
+        <message>
+            <source>Package Extension…</source>
+            <translation>Упаковать расширение…</translation>
+        </message>
+        <message>
+            <source>Show Extension Host Log</source>
+            <translation>Показать журнал хоста расширений</translation>
+        </message>
+        <message>
+            <source>Open Extensions Folder</source>
+            <translation>Открыть папку расширений</translation>
+        </message>
+        <message>
+            <source>Error: %1</source>
+            <translation>Ошибка: %1</translation>
+        </message>
+        <message>
+            <source>Disabled</source>
+            <translation>Отключено</translation>
+        </message>
+        <message>
+            <source>Failed to activate</source>
+            <translation>Не удалось активировать</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>Работает</translation>
+        </message>
+        <message>
+            <source>Development</source>
+            <translation>Разработка</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>Рабочая область</translation>
+        </message>
+        <message>
+            <source>Manage</source>
+            <translation>Управление</translation>
+        </message>
+        <message>
+            <source>Disable</source>
+            <translation>Отключить</translation>
+        </message>
+        <message>
+            <source>Enable</source>
+            <translation>Включить</translation>
+        </message>
+        <message>
+            <source>Reload Extension</source>
+            <translation>Перезагрузить расширение</translation>
+        </message>
+        <message>
+            <source>Uninstall</source>
+            <translation>Удалить</translation>
+        </message>
+        <message>
+            <source>Uninstalled %1.</source>
+            <translation>%1 удалено.</translation>
+        </message>
+        <message>
+            <source>Remove Development Folder</source>
+            <translation>Убрать папку разработки</translation>
+        </message>
+        <message>
+            <source>Extension Settings</source>
+            <translation>Параметры расширения</translation>
+        </message>
+        <message>
+            <source>Copy Extension ID</source>
+            <translation>Копировать ID расширения</translation>
+        </message>
+        <message>
+            <source>Open Extension Folder</source>
+            <translation>Открыть папку расширения</translation>
+        </message>
+        <message>
+            <source>DEVELOPMENT</source>
+            <translation>РАЗРАБОТКА</translation>
+        </message>
+        <message>
+            <source>INSTALLED</source>
+            <translation>УСТАНОВЛЕННЫЕ</translation>
+        </message>
+        <message>
+            <source>WORKSPACE</source>
+            <translation>РАБОЧАЯ ОБЛАСТЬ</translation>
+        </message>
+        <message>
+            <source>The extension host is not installed: only themes, snippets, languages and other declarative parts of extensions work.</source>
+            <translation>Хост расширений не установлен: работают только темы, фрагменты, языки и другие декларативные части расширений.</translation>
+        </message>
+        <message>
+            <source>Running extensions is turned off in Settings › Extensions.</source>
+            <translation>Запуск расширений выключен в разделе Параметры › Расширения.</translation>
+        </message>
+        <message>
+            <source>Install Extension</source>
+            <translation>Установить расширение</translation>
+        </message>
+        <message>
+            <source>Install from Download Link…</source>
+            <translation>Установить по ссылке для загрузки…</translation>
+        </message>
+        <message>
+            <source>Filter extensions (@enabled, @disabled, @dev)</source>
+            <translation>Фильтр расширений (@enabled, @disabled, @dev)</translation>
+        </message>
+        <message>
+            <source>No extensions are installed. Install an extension you made from a .rytex file or a download link, or create one with New Extension.</source>
+            <translation>Расширения не установлены. Установите своё расширение из файла .rytex или по ссылке для загрузки либо создайте его командой «Новое расширение».</translation>
+        </message>
+        <message>
+            <source>Install from File…</source>
+            <translation>Установить из файла…</translation>
+        </message>
+        <message>
+            <source>No installed extension matches.</source>
+            <translation>Нет подходящих установленных расширений.</translation>
+        </message>
+    </context>
+    <context>
         <name>FileActions</name>
         <message>
             <source>Reveal in Finder</source>
@@ -1815,6 +2358,10 @@ Decimal: %3</source>
         <message>
             <source>Plain Text</source>
             <translation>Обычный текст</translation>
+        </message>
+        <message>
+            <source>Extensions</source>
+            <translation>Расширения</translation>
         </message>
     </context>
     <context>
@@ -5030,6 +5577,226 @@ Decimal: %3</source>
             <source>Go to a bookmark</source>
             <translation>Перейти к закладке</translation>
         </message>
+        <message>
+            <source>Extensions (Ctrl+Shift+X)</source>
+            <translation>Расширения (Ctrl+Shift+X)</translation>
+        </message>
+        <message>
+            <source>Clear Output</source>
+            <translation>Очистить вывод</translation>
+        </message>
+        <message>
+            <source>Extension Host</source>
+            <translation>Хост расширений</translation>
+        </message>
+        <message>
+            <source>connect to the internet (%1)</source>
+            <translation>подключаться к интернету (%1)</translation>
+        </message>
+        <message>
+            <source>run programs on this computer (%1)</source>
+            <translation>запускать программы на этом компьютере (%1)</translation>
+        </message>
+        <message>
+            <source>read or change files outside the workspace (%1)</source>
+            <translation>читать или изменять файлы вне рабочей области (%1)</translation>
+        </message>
+        <message>
+            <source>Extension permission</source>
+            <translation>Разрешение расширения</translation>
+        </message>
+        <message>
+            <source>The extension "%1" (%2) wants to %3.</source>
+            <translation>Расширение «%1» (%2) хочет %3.</translation>
+        </message>
+        <message>
+            <source>Allow only extensions you trust. You can change this later by reinstalling the extension.</source>
+            <translation>Разрешайте только расширениям, которым доверяете. Изменить это можно позже, переустановив расширение.</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>Разрешить</translation>
+        </message>
+        <message>
+            <source>Deny</source>
+            <translation>Запретить</translation>
+        </message>
+        <message>
+            <source>E&amp;xtensions</source>
+            <translation>Р&amp;асширения</translation>
+        </message>
+        <message>
+            <source>Extensions</source>
+            <translation>Расширения</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+X</source>
+            <translation>Ctrl+Shift+X</translation>
+        </message>
+        <message>
+            <source>Extensions: New Extension…</source>
+            <translation>Расширения: новое расширение…</translation>
+        </message>
+        <message>
+            <source>Extensions: Install from File…</source>
+            <translation>Расширения: установить из файла…</translation>
+        </message>
+        <message>
+            <source>Extensions: Install from Folder…</source>
+            <translation>Расширения: установить из папки…</translation>
+        </message>
+        <message>
+            <source>Extensions: Add Development Folder…</source>
+            <translation>Расширения: добавить папку разработки…</translation>
+        </message>
+        <message>
+            <source>Extensions: Package Extension…</source>
+            <translation>Расширения: упаковать расширение…</translation>
+        </message>
+        <message>
+            <source>Reload Extensions</source>
+            <translation>Перезагрузить расширения</translation>
+        </message>
+        <message>
+            <source>Extensions: Show Extension Host Log</source>
+            <translation>Расширения: показать журнал хоста расширений</translation>
+        </message>
+        <message>
+            <source>Extensions: Open Extensions Folder</source>
+            <translation>Расширения: открыть папку расширений</translation>
+        </message>
+        <message>
+            <source>%1: %2</source>
+            <translation>%1: %2</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>Обновить</translation>
+        </message>
+        <message>
+            <source>command '%1' not found</source>
+            <translation>команда '%1' не найдена</translation>
+        </message>
+        <message>
+            <source>Install Extension</source>
+            <translation>Установить расширение</translation>
+        </message>
+        <message>
+            <source>Extensions (*.rytex *.vsix *.zip)</source>
+            <translation>Расширения (*.rytex *.vsix *.zip)</translation>
+        </message>
+        <message>
+            <source>Installed %1.</source>
+            <translation>%1 установлено.</translation>
+        </message>
+        <message>
+            <source>Install Extension from Folder</source>
+            <translation>Установить расширение из папки</translation>
+        </message>
+        <message>
+            <source>Add Development Folder</source>
+            <translation>Добавить папку разработки</translation>
+        </message>
+        <message>
+            <source>%1 has no ryte-extension.json or package.json.</source>
+            <translation>В %1 нет ryte-extension.json или package.json.</translation>
+        </message>
+        <message>
+            <source>Loaded the extension in %1. It reloads whenever its files change.</source>
+            <translation>Расширение из %1 загружено. Оно перезагружается при каждом изменении файлов.</translation>
+        </message>
+        <message>
+            <source>Extensions reloaded.</source>
+            <translation>Расширения перезагружены.</translation>
+        </message>
+        <message>
+            <source>Created %1. Edit and save: the extension reloads by itself.</source>
+            <translation>%1 создано. Редактируйте и сохраняйте: расширение перезагружается само.</translation>
+        </message>
+        <message>
+            <source>Package Extension</source>
+            <translation>Упаковать расширение</translation>
+        </message>
+        <message>
+            <source>RYTE extension (*.rytex)</source>
+            <translation>Расширение RYTE (*.rytex)</translation>
+        </message>
+        <message>
+            <source>Packaged %1. Share the file; RYTE installs it with Extensions › Install from File.</source>
+            <translation>%1 упаковано. Поделитесь файлом; RYTE устанавливает его через Расширения › Установить из файла.</translation>
+        </message>
+        <message>
+            <source>Packaging failed: %1</source>
+            <translation>Не удалось упаковать: %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отмена</translation>
+        </message>
+        <message>
+            <source>Select</source>
+            <translation>SELECT</translation>
+        </message>
+        <message>
+            <source>Select an item</source>
+            <translation>Выберите элемент</translation>
+        </message>
+        <message>
+            <source>Could not open %1</source>
+            <translation>Не удалось открыть %1</translation>
+        </message>
+        <message>
+            <source>The editor is closed</source>
+            <translation>Редактор закрыт</translation>
+        </message>
+        <message>
+            <source>Could not read %1</source>
+            <translation>Не удалось прочитать %1</translation>
+        </message>
+        <message>
+            <source>%1 does not exist</source>
+            <translation>%1 не существует</translation>
+        </message>
+        <message>
+            <source>Could not create a document</source>
+            <translation>Не удалось создать документ</translation>
+        </message>
+        <message>
+            <source>The document is not open</source>
+            <translation>Документ не открыт</translation>
+        </message>
+        <message>
+            <source>Webviews need Qt WebEngine, which this build of RYTE does not have.</source>
+            <translation>Для webview нужен Qt WebEngine, которого нет в этой сборке RYTE.</translation>
+        </message>
+        <message>
+            <source>Webviews are not available</source>
+            <translation>Webview недоступны</translation>
+        </message>
+        <message>
+            <source>Extensions: Install from Download Link…</source>
+            <translation>Расширения: установить по ссылке для загрузки…</translation>
+        </message>
+        <message>
+            <source>Install from Download Link</source>
+            <translation>Установить по ссылке для загрузки</translation>
+        </message>
+        <message>
+            <source>Address of the extension file (.rytex or .vsix):</source>
+            <translation>Адрес файла расширения (.rytex или .vsix):</translation>
+        </message>
+        <message>
+            <source>Enter an http or https address.</source>
+            <translation>Введите адрес http или https.</translation>
+        </message>
+        <message>
+            <source>Downloading %1…</source>
+            <translation>Скачивание %1…</translation>
+        </message>
+        <message>
+            <source>Could not install: %1</source>
+            <translation>Не удалось установить: %1</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownPreview</name>
@@ -5103,6 +5870,65 @@ Decimal: %3</source>
         <message>
             <source>Full Screen</source>
             <translation>Полноэкранный режим</translation>
+        </message>
+    </context>
+    <context>
+        <name>NewExtensionDialog</name>
+        <message>
+            <source>New Extension</source>
+            <translation>Новое расширение</translation>
+        </message>
+        <message>
+            <source>Pick a template. RYTE creates a ready-to-run extension, adds it as a development folder (it reloads whenever you save) and opens it.</source>
+            <translation>Выберите шаблон. RYTE создаст готовое к запуску расширение, добавит его как папку разработки (перезагружается при каждом сохранении) и откроет.</translation>
+        </message>
+        <message>
+            <source>My Extension</source>
+            <translation>Моё расширение</translation>
+        </message>
+        <message>
+            <source>Add to this window's workspace</source>
+            <translation>Добавить в рабочую область этого окна</translation>
+        </message>
+        <message>
+            <source>Open in a new window</source>
+            <translation>Открыть в новом окне</translation>
+        </message>
+        <message>
+            <source>Display name</source>
+            <translation>Отображаемое имя</translation>
+        </message>
+        <message>
+            <source>Name (ID)</source>
+            <translation>Имя (ID)</translation>
+        </message>
+        <message>
+            <source>Publisher</source>
+            <translation>Издатель</translation>
+        </message>
+        <message>
+            <source>Location</source>
+            <translation>Расположение</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Открыть</translation>
+        </message>
+        <message>
+            <source>Create</source>
+            <translation>Создать</translation>
+        </message>
+        <message>
+            <source>The name may only use lower-case letters, digits and dashes.</source>
+            <translation>В имени допустимы только строчные латинские буквы, цифры и дефисы.</translation>
+        </message>
+        <message>
+            <source>The publisher may only use letters, digits and dashes.</source>
+            <translation>В имени издателя допустимы только латинские буквы, цифры и дефисы.</translation>
+        </message>
+        <message>
+            <source>Creates %1 (ID %2).</source>
+            <translation>Будет создано %1 (ID %2).</translation>
         </message>
     </context>
     <context>
@@ -9860,6 +10686,50 @@ Requires %1</source>
         <message>
             <source>Additional command-line arguments for ZLS (Zig).</source>
             <translation>Дополнительные аргументы командной строки для ZLS (Zig).</translation>
+        </message>
+        <message>
+            <source>Extensions</source>
+            <translation>Расширения</translation>
+        </message>
+        <message>
+            <source>Run Extensions</source>
+            <translation>Запускать расширения</translation>
+        </message>
+        <message>
+            <source>Run the JavaScript code of extensions (in a separate process). Off keeps only declarative contributions such as themes, snippets and languages.</source>
+            <translation>Запускает JavaScript-код расширений (в отдельном процессе). Если выключено, остаются только декларативные части: темы, фрагменты, языки.</translation>
+        </message>
+        <message>
+            <source>Reload Development Extensions</source>
+            <translation>Перезагружать расширения в разработке</translation>
+        </message>
+        <message>
+            <source>Reload an extension from a development folder as soon as one of its files changes.</source>
+            <translation>Перезагружает расширение из папки разработки, как только меняется любой его файл.</translation>
+        </message>
+        <message>
+            <source>Development Folders</source>
+            <translation>Папки разработки</translation>
+        </message>
+        <message>
+            <source>Extension folders loaded from source (extensions you are writing). One folder per line.</source>
+            <translation>Папки расширений, загружаемых из исходников (расширения, которые вы пишете). По одной папке в строке.</translation>
+        </message>
+        <message>
+            <source>Workspace Extensions</source>
+            <translation>Расширения рабочей области</translation>
+        </message>
+        <message>
+            <source>Load extensions from the .ryte/extensions folder of the open workspace. Only turn this on for projects you trust.</source>
+            <translation>Загружает расширения из папки .ryte/extensions открытой рабочей области. Включайте только для проектов, которым доверяете.</translation>
+        </message>
+        <message>
+            <source>Ask Before Granting Permissions</source>
+            <translation>Спрашивать перед выдачей разрешений</translation>
+        </message>
+        <message>
+            <source>Ask before an extension uses the network, runs programs or touches files outside the workspace. Off grants the permissions an extension declares.</source>
+            <translation>Спрашивать, прежде чем расширение воспользуется сетью, запустит программы или затронет файлы вне рабочей области. Если выключено, выдаются разрешения, заявленные расширением.</translation>
         </message>
     </context>
     <context>

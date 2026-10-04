@@ -9,4 +9,4 @@ ARGS=()
 if [[ -n "$QT_DIR" ]]; then ARGS+=("-DCMAKE_PREFIX_PATH=$QT_DIR"); fi
 cmake --preset "$PRESET" -S "$ROOT" "${ARGS[@]}"
 cmake --build --preset "$PRESET"
-echo "Built into $ROOT/build/$PRESET"
+echo "Built into $ROOT/build/$(uname -s)/$PRESET"

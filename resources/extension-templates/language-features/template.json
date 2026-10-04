@@ -1,0 +1,26 @@
+{
+	"name": {
+		"en": "Language Features (IntelliSense in JavaScript)",
+		"ko": "언어 기능 (JavaScript로 만드는 IntelliSense)",
+		"ja": "言語機能 (JavaScript で作る IntelliSense)",
+		"zh_CN": "语言功能（用 JavaScript 实现 IntelliSense）",
+		"zh_TW": "語言功能（用 JavaScript 實作 IntelliSense）",
+		"es": "Funciones de lenguaje (IntelliSense en JavaScript)",
+		"fr": "Fonctionnalités de langage (IntelliSense en JavaScript)",
+		"de": "Sprachfunktionen (IntelliSense in JavaScript)",
+		"ru": "Языковые функции (IntelliSense на JavaScript)",
+		"pt_BR": "Recursos de linguagem (IntelliSense em JavaScript)"
+	},
+	"description": {
+		"en": "Completions, hovers, go to definition, diagnostics, formatting, inline suggestions and decorations written in JavaScript.",
+		"ko": "자동 완성, 호버, 정의로 이동, 진단, 서식, 인라인 제안, 데코레이션을 JavaScript로 작성합니다.",
+		"ja": "補完、ホバー、定義へ移動、診断、書式設定、インライン候補、装飾を JavaScript で記述します。",
+		"zh_CN": "用 JavaScript 编写补全、悬停、转到定义、诊断、格式化、内联建议和装饰。",
+		"zh_TW": "用 JavaScript 撰寫完成、暫留、移至定義、診斷、格式化、內嵌建議與裝飾。",
+		"es": "Autocompletado, información al pasar, ir a definición, diagnósticos, formato, sugerencias en línea y decoraciones en JavaScript.",
+		"fr": "Complétions, survols, atteindre la définition, diagnostics, mise en forme, suggestions en ligne et décorations en JavaScript.",
+		"de": "Vervollständigung, Hover, Gehe zu Definition, Diagnosen, Formatierung, Inline-Vorschläge und Dekorationen in JavaScript.",
+		"ru": "Автодополнение, подсказки, переход к определению, диагностика, форматирование, встроенные предложения и оформление на JavaScript.",
+		"pt_BR": "Conclusões, dicas ao passar o mouse, ir para definição, diagnósticos, formatação, sugestões embutidas e decorações em JavaScript."
+	}
+}

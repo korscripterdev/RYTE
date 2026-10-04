@@ -8,6 +8,15 @@
 #include <QObject>
 #include <QPixmap>
 
+// A color theme contributed by an extension (RYTE or VS Code format).
+struct ExtensionTheme {
+	QString id;
+	QString label;
+	QString path;
+	QString uiTheme; // vs, vs-dark, hc-black, hc-light
+	QString author;
+};
+
 class ThemeManager : public QObject
 {
 	Q_OBJECT
@@ -28,6 +37,10 @@ public:
 	bool exportTheme(const Theme &theme, const QString &filePath, QString *errorMessage = nullptr);
 	bool importTheme(const QString &filePath, Theme *out, QString *errorMessage = nullptr);
 	static QString userThemesDir();
+	// Themes from extensions; re-applies the current one if it came from an extension.
+	void setExtensionThemes(const QList<ExtensionTheme> &themes);
+	// Icons contributed by extensions ("name" -> svg/png file), usable wherever RYTE takes an icon name.
+	void setExtensionIcons(const QHash<QString, QString> &icons);
 
 	// Icons are single-color SVGs recolored at runtime; themes can replace any of them.
 	QIcon icon(const QString &name, const QColor &color = QColor()) const;
@@ -52,6 +65,8 @@ private:
 
 	Theme m_base;
 	Theme m_theme;
+	QList<ExtensionTheme> m_extensionThemes;
+	QHash<QString, QString> m_extensionIcons;
 	bool m_reapplyPending = false;
 	mutable QHash<QString, QIcon> m_iconCache;
 };

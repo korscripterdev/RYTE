@@ -1,0 +1,11 @@
+{
+	"compilerOptions": {
+		"module": "commonjs",
+		"target": "ES2022",
+		"checkJs": true,
+		"lib": ["ES2022"],
+		"types": []
+	},
+	"include": ["*.js", "src/**/*.js", "types/ryte.d.ts"],
+	"exclude": ["node_modules"]
+}

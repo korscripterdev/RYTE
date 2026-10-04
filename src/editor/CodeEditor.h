@@ -7,6 +7,7 @@
 #include "lsp/LspClient.h"
 
 #include <QHash>
+#include <QJsonObject>
 #include <QSet>
 #include <QTextCursor>
 #include <functional>
@@ -88,6 +89,7 @@ struct EditorOptions {
 };
 
 class QCompleter;
+class QMenu;
 class QStandardItemModel;
 class QVariantAnimation;
 class CodeHighlighter;
@@ -235,6 +237,19 @@ public:
 
 	// Debugging
 	void setBreakpointLines(const QList<int> &lines); // does not emit breakpointsEdited
+
+	// Decorations from extensions (TextEditor.setDecorations), by decoration type.
+	struct ExtensionDecoration {
+		QTextCursor range; // follows edits
+		QString hover;
+		QString after;     // text shown after the range
+	};
+	void setExtensionDecorations(const QString &type, const QJsonObject &style, const QList<ExtensionDecoration> &ranges);
+	void removeExtensionDecorations(const QString &type); // a type, or "<extension>#" for all of an extension
+	int positionAt(int line, int character) const { return positionFor(line, character); }
+	void insertSnippetText(const QString &body) { insertSnippet(body, 0); }
+	// Adds extension menu items to the editor's context menu (set by the main window).
+	static std::function<void(CodeEditor *editor, QMenu *menu)> contextMenuHook;
 	QList<int> breakpointLines() const;
 	void toggleBreakpointAtCursor();
 	void setExecutionLine(int line); // -1 clears
@@ -498,4 +513,15 @@ private:
 	bool m_settingsQueued = false;
 	int m_executionLine = -1;
 	int m_breakpointCount = 0;
+
+	struct ExtensionDecorationSet {
+		QJsonObject style;
+		QList<ExtensionDecoration> ranges;
+	};
+	QHash<QString, ExtensionDecorationSet> m_extensionDecorations;
+	void appendExtensionSelections(QList<QTextEdit::ExtraSelection> &selections) const;
+	void paintExtensionDecorations(QPainter &p);
+	void completeWith(const QList<SuggestWidget::Entry> &extensionEntries, bool extensionIncomplete, bool explicitRequest,
+		const QString &triggerCharacter, int requestId);
+	void showInlineItems(const QList<LspInlineCompletion> &items, int serial, int position);
 };

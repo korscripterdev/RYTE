@@ -407,3 +407,14 @@ The complete list of settings with descriptions and default values is at the end
 - **Nothing happens on Run**: open a folder with a build file, or use *Run Current File* for single files. Read the terminal for the compiler's messages.
 - **A file opened as unreadable text**: close it and reopen; binary files show a notice instead. Use **Open Anyway** only for text files in an unusual encoding.
 - **Everything looks too small or too large**: change *Interface Font Size* in Settings › Appearance or the zoom in Settings › Window.
+
+# Extensions
+
+Extensions add commands, key bindings, menus, settings, color themes, snippets, languages, language servers, side bar views, status bar items and web pages to RYTE. They use the same format and API names as VS Code extensions. **RYTE comes with no extensions**: the Extensions view (Ctrl+Shift+X) stays empty until you add your own.
+
+- **Install**: in the Extensions view or the *Extensions* menu, *Install from File* (.rytex or .vsix), *Install from Folder* or *Install from Download Link* (a .rytex you published, e.g. on GitHub). From a script: `RYTE --install-extension file.rytex`, `--uninstall-extension publisher.name`, `--list-extensions`.
+- **Manage**: the gear next to an extension enables or disables it, reloads it, uninstalls it or opens its settings. Click an extension for its page: README, what it contributes, changelog and its log.
+- **Make your own**: *Extensions › New Extension…* creates a ready-to-run extension from a template (command, color theme, snippets, language support, webview panel, tree view, language features, language server). It is loaded from its folder and reloads every time you save; errors appear as notifications and in *Output › Extension Host*. `types/ryte.d.ts` gives suggestions for the whole API while you type.
+- **Share**: *Extensions › Package Extension…* makes a `.rytex` file that others install with *Install from File*.
+- **Code**: extensions run in a separate process (`ryte-exthost`), so a broken extension cannot freeze RYTE. `require('ryte')` (or `require('vscode')`) gives the API; modern JavaScript works, Node.js modules other than `path`, `os` and `events` do not.
+- **Permissions**: before an extension connects to the internet, runs a program or touches files outside the workspace, RYTE asks you. Settings › Extensions turns running extensions off or changes this.

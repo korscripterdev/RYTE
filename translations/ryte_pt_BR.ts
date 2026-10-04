@@ -729,6 +729,549 @@ Ctrl+. para correções rápidas</translation>
         </message>
     </context>
     <context>
+        <name>ExtensionDetails</name>
+        <message>
+            <source>Extension: %1</source>
+            <translation>Extensão: %1</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Detalhes</translation>
+        </message>
+        <message>
+            <source>Features</source>
+            <translation>Recursos</translation>
+        </message>
+        <message>
+            <source>Changelog</source>
+            <translation>Registro de alterações</translation>
+        </message>
+        <message>
+            <source>Runtime Status</source>
+            <translation>Status de execução</translation>
+        </message>
+        <message>
+            <source>Repository</source>
+            <translation>Repositório</translation>
+        </message>
+        <message>
+            <source>Disable</source>
+            <translation>Desativar</translation>
+        </message>
+        <message>
+            <source>Enable</source>
+            <translation>Ativar</translation>
+        </message>
+        <message>
+            <source>Uninstall</source>
+            <translation>Desinstalar</translation>
+        </message>
+        <message>
+            <source>Reload</source>
+            <translation>Recarregar</translation>
+        </message>
+        <message>
+            <source>Settings</source>
+            <translation>Configurações</translation>
+        </message>
+        <message>
+            <source>Open Folder</source>
+            <translation>Abrir pasta</translation>
+        </message>
+        <message>
+            <source>This extension has no README.</source>
+            <translation>Esta extensão não tem README.</translation>
+        </message>
+        <message>
+            <source>No changelog.</source>
+            <translation>Sem registro de alterações.</translation>
+        </message>
+        <message>
+            <source>Commands</source>
+            <translation>Comandos</translation>
+        </message>
+        <message>
+            <source>ID</source>
+            <translation>ID</translation>
+        </message>
+        <message>
+            <source>Title</source>
+            <translation>Título</translation>
+        </message>
+        <message>
+            <source>Keyboard Shortcuts</source>
+            <translation>Atalhos de teclado</translation>
+        </message>
+        <message>
+            <source>Command</source>
+            <translation>Comando</translation>
+        </message>
+        <message>
+            <source>Key</source>
+            <translation>Chave</translation>
+        </message>
+        <message>
+            <source>macOS</source>
+            <translation>macOS</translation>
+        </message>
+        <message>
+            <source>When</source>
+            <translation>when</translation>
+        </message>
+        <message>
+            <source>Description</source>
+            <translation>Descrição</translation>
+        </message>
+        <message>
+            <source>Color Themes</source>
+            <translation>Temas de cores</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Nome</translation>
+        </message>
+        <message>
+            <source>Base</source>
+            <translation>Base</translation>
+        </message>
+        <message>
+            <source>Languages</source>
+            <translation>Linguagens</translation>
+        </message>
+        <message>
+            <source>File Extensions</source>
+            <translation>Extensões de arquivo</translation>
+        </message>
+        <message>
+            <source>Snippets</source>
+            <translation>Snippets</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>Linguagem</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Arquivo</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>Visualizações</translation>
+        </message>
+        <message>
+            <source>Container</source>
+            <translation>Contêiner</translation>
+        </message>
+        <message>
+            <source>Language Servers</source>
+            <translation>Servidores de linguagem</translation>
+        </message>
+        <message>
+            <source>This extension contributes nothing declaratively; everything it adds comes from its code.</source>
+            <translation>Esta extensão não contribui nada de forma declarativa; tudo o que ela adiciona vem do código.</translation>
+        </message>
+        <message>
+            <source>Development folder</source>
+            <translation>Pasta de desenvolvimento</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>Workspace</translation>
+        </message>
+        <message>
+            <source>Installed</source>
+            <translation>Instalada</translation>
+        </message>
+        <message>
+            <source>Location:</source>
+            <translation>Local:</translation>
+        </message>
+        <message>
+            <source>Folder:</source>
+            <translation>Pasta:</translation>
+        </message>
+        <message>
+            <source>Status:</source>
+            <translation>Status:</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>Erro</translation>
+        </message>
+        <message>
+            <source>Disabled</source>
+            <translation>Desativada</translation>
+        </message>
+        <message>
+            <source>Failed to activate</source>
+            <translation>Falha ao ativar</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>Em execução</translation>
+        </message>
+        <message>
+            <source>Active</source>
+            <translation>Ativa</translation>
+        </message>
+        <message>
+            <source>Not activated yet</source>
+            <translation>Ainda não ativada</translation>
+        </message>
+        <message>
+            <source>Error:</source>
+            <translation>Erro:</translation>
+        </message>
+        <message>
+            <source>Activation error:</source>
+            <translation>Erro de ativação:</translation>
+        </message>
+        <message>
+            <source>Entry script:</source>
+            <translation>Script de entrada:</translation>
+        </message>
+        <message>
+            <source>none (declarative extension)</source>
+            <translation>nenhum (extensão declarativa)</translation>
+        </message>
+        <message>
+            <source>Activation events:</source>
+            <translation>Eventos de ativação:</translation>
+        </message>
+        <message>
+            <source>Requested permissions:</source>
+            <translation>Permissões solicitadas:</translation>
+        </message>
+        <message>
+            <source>none</source>
+            <translation>nenhuma</translation>
+        </message>
+        <message>
+            <source>Granted permissions:</source>
+            <translation>Permissões concedidas:</translation>
+        </message>
+        <message>
+            <source>This is a VS Code extension. RYTE runs its code with the RYTE API, which has the same names as VS Code's; parts that need Node.js modules are not available.</source>
+            <translation>Esta é uma extensão do VS Code. O RYTE executa o código dela com a API do RYTE, que tem os mesmos nomes da do VS Code; partes que precisam de módulos do Node.js não estão disponíveis.</translation>
+        </message>
+        <message>
+            <source>Log</source>
+            <translation>Log</translation>
+        </message>
+        <message>
+            <source>This extension is not installed.</source>
+            <translation>Esta extensão não está instalada.</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionHost</name>
+        <message>
+            <source>The extension host (ryte-exthost) is missing, so JavaScript extensions can't run.</source>
+            <translation>O host de extensões (ryte-exthost) está faltando, então extensões JavaScript não podem rodar.</translation>
+        </message>
+        <message>
+            <source>The extension host stopped.</source>
+            <translation>O host de extensões parou.</translation>
+        </message>
+        <message>
+            <source>The extension host stopped unexpectedly; restarting it.</source>
+            <translation>O host de extensões parou inesperadamente; reiniciando.</translation>
+        </message>
+        <message>
+            <source>The extension host crashed repeatedly and was not restarted. Disable the extension at fault, then reload extensions.</source>
+            <translation>O host de extensões travou repetidamente e não foi reiniciado. Desative a extensão culpada e recarregue as extensões.</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>Erro</translation>
+        </message>
+        <message>
+            <source>Not available</source>
+            <translation>Indisponível</translation>
+        </message>
+        <message>
+            <source>The extension host stopped responding (an extension may be stuck in a loop); restarting it.</source>
+            <translation>O host de extensões parou de responder (uma extensão pode estar em loop); reiniciando.</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionManager</name>
+        <message>
+            <source>Grammar %1 was skipped: RYTE highlights with KSyntaxHighlighting (.xml) definitions, not TextMate grammars.</source>
+            <translation>Gramática %1 ignorada: o RYTE realça com definições do KSyntaxHighlighting (.xml), não com gramáticas TextMate.</translation>
+        </message>
+        <message>
+            <source>New syntax highlighting definitions are used after restarting RYTE.</source>
+            <translation>Novas definições de realce de sintaxe são usadas depois de reiniciar o RYTE.</translation>
+        </message>
+        <message>
+            <source>Only installed extensions can be uninstalled. Remove development and workspace extensions from their folder or the extension settings.</source>
+            <translation>Só extensões instaladas podem ser desinstaladas. Remova extensões de desenvolvimento e de workspace pela pasta delas ou pelas configurações de extensões.</translation>
+        </message>
+        <message>
+            <source>Could not delete %1.</source>
+            <translation>Não foi possível excluir %1.</translation>
+        </message>
+        <message>
+            <source>Could not unpack %1: %2</source>
+            <translation>Não foi possível descompactar %1: %2</translation>
+        </message>
+        <message>
+            <source>Could not copy the extension to %1.</source>
+            <translation>Não foi possível copiar a extensão para %1.</translation>
+        </message>
+        <message>
+            <source>The entry script %1 does not exist.</source>
+            <translation>O script de entrada %1 não existe.</translation>
+        </message>
+        <message>
+            <source>Reloaded.</source>
+            <translation>Recarregada.</translation>
+        </message>
+        <message>
+            <source>Activation failed: %1</source>
+            <translation>Falha ao ativar: %1</translation>
+        </message>
+        <message>
+            <source>Command %1 not found</source>
+            <translation>Comando %1 não encontrado</translation>
+        </message>
+        <message>
+            <source>The extension could not be activated.</source>
+            <translation>Não foi possível ativar a extensão.</translation>
+        </message>
+        <message>
+            <source>Command %1 failed: %2</source>
+            <translation>O comando %1 falhou: %2</translation>
+        </message>
+        <message>
+            <source>Only http, https and mailto links can be opened.</source>
+            <translation>Só links http, https e mailto podem ser abertos.</translation>
+        </message>
+        <message>
+            <source>Access to %1 was not allowed.</source>
+            <translation>O acesso a %1 não foi permitido.</translation>
+        </message>
+        <message>
+            <source>Could not create %1</source>
+            <translation>Não foi possível criar %1</translation>
+        </message>
+        <message>
+            <source>Could not delete %1</source>
+            <translation>Não foi possível excluir %1</translation>
+        </message>
+        <message>
+            <source>Could not copy or move %1</source>
+            <translation>Não foi possível copiar ou mover %1</translation>
+        </message>
+        <message>
+            <source>Unknown file operation</source>
+            <translation>Operação de arquivo desconhecida</translation>
+        </message>
+        <message>
+            <source>%1 is not supported</source>
+            <translation>%1 não é suportado</translation>
+        </message>
+        <message>
+            <source>Only http and https URLs can be fetched.</source>
+            <translation>Só URLs http e https podem ser buscadas.</translation>
+        </message>
+        <message>
+            <source>Network access was not allowed.</source>
+            <translation>O acesso à rede não foi permitido.</translation>
+        </message>
+        <message>
+            <source>Running programs was not allowed.</source>
+            <translation>A execução de programas não foi permitida.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Extensions</name>
+        <message>
+            <source>tar did not finish.</source>
+            <translation>O tar não terminou.</translation>
+        </message>
+        <message>
+            <source>tar failed.</source>
+            <translation>O tar falhou.</translation>
+        </message>
+        <message>
+            <source>%1 already exists and is not empty.</source>
+            <translation>%1 já existe e não está vazia.</translation>
+        </message>
+        <message>
+            <source>Unknown template %1.</source>
+            <translation>Modelo desconhecido %1.</translation>
+        </message>
+        <message>
+            <source>No ryte-extension.json or package.json found.</source>
+            <translation>Nenhum ryte-extension.json ou package.json encontrado.</translation>
+        </message>
+        <message>
+            <source>%1 is not valid JSON: %2</source>
+            <translation>%1 não é um JSON válido: %2</translation>
+        </message>
+        <message>
+            <source>package.json has no "engines" field, so it is not an extension.</source>
+            <translation>O package.json não tem o campo "engines", então não é uma extensão.</translation>
+        </message>
+        <message>
+            <source>The manifest has no "name".</source>
+            <translation>O manifesto não tem "name".</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionsPanel</name>
+        <message>
+            <source>EXTENSIONS</source>
+            <translation>EXTENSÕES</translation>
+        </message>
+        <message>
+            <source>Reload Extensions</source>
+            <translation>Recarregar extensões</translation>
+        </message>
+        <message>
+            <source>New Extension…</source>
+            <translation>Nova extensão…</translation>
+        </message>
+        <message>
+            <source>More Actions</source>
+            <translation>Mais ações</translation>
+        </message>
+        <message>
+            <source>Install from File (.rytex, .vsix)…</source>
+            <translation>Instalar de arquivo (.rytex, .vsix)…</translation>
+        </message>
+        <message>
+            <source>Install from Folder…</source>
+            <translation>Instalar de pasta…</translation>
+        </message>
+        <message>
+            <source>Add Development Folder…</source>
+            <translation>Adicionar pasta de desenvolvimento…</translation>
+        </message>
+        <message>
+            <source>Package Extension…</source>
+            <translation>Empacotar extensão…</translation>
+        </message>
+        <message>
+            <source>Show Extension Host Log</source>
+            <translation>Mostrar log do host de extensões</translation>
+        </message>
+        <message>
+            <source>Open Extensions Folder</source>
+            <translation>Abrir pasta de extensões</translation>
+        </message>
+        <message>
+            <source>Error: %1</source>
+            <translation>Erro: %1</translation>
+        </message>
+        <message>
+            <source>Disabled</source>
+            <translation>Desativada</translation>
+        </message>
+        <message>
+            <source>Failed to activate</source>
+            <translation>Falha ao ativar</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>Em execução</translation>
+        </message>
+        <message>
+            <source>Development</source>
+            <translation>Desenvolvimento</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>Workspace</translation>
+        </message>
+        <message>
+            <source>Manage</source>
+            <translation>Gerenciar</translation>
+        </message>
+        <message>
+            <source>Disable</source>
+            <translation>Desativar</translation>
+        </message>
+        <message>
+            <source>Enable</source>
+            <translation>Ativar</translation>
+        </message>
+        <message>
+            <source>Reload Extension</source>
+            <translation>Recarregar extensão</translation>
+        </message>
+        <message>
+            <source>Uninstall</source>
+            <translation>Desinstalar</translation>
+        </message>
+        <message>
+            <source>Uninstalled %1.</source>
+            <translation>%1 desinstalada.</translation>
+        </message>
+        <message>
+            <source>Remove Development Folder</source>
+            <translation>Remover pasta de desenvolvimento</translation>
+        </message>
+        <message>
+            <source>Extension Settings</source>
+            <translation>Configurações da extensão</translation>
+        </message>
+        <message>
+            <source>Copy Extension ID</source>
+            <translation>Copiar ID da extensão</translation>
+        </message>
+        <message>
+            <source>Open Extension Folder</source>
+            <translation>Abrir pasta da extensão</translation>
+        </message>
+        <message>
+            <source>DEVELOPMENT</source>
+            <translation>DESENVOLVIMENTO</translation>
+        </message>
+        <message>
+            <source>INSTALLED</source>
+            <translation>INSTALADAS</translation>
+        </message>
+        <message>
+            <source>WORKSPACE</source>
+            <translation>WORKSPACE</translation>
+        </message>
+        <message>
+            <source>The extension host is not installed: only themes, snippets, languages and other declarative parts of extensions work.</source>
+            <translation>O host de extensões não está instalado: só temas, snippets, linguagens e outras partes declarativas das extensões funcionam.</translation>
+        </message>
+        <message>
+            <source>Running extensions is turned off in Settings › Extensions.</source>
+            <translation>A execução de extensões está desligada em Configurações › Extensões.</translation>
+        </message>
+        <message>
+            <source>Install Extension</source>
+            <translation>Instalar extensão</translation>
+        </message>
+        <message>
+            <source>Install from Download Link…</source>
+            <translation>Instalar de link de download…</translation>
+        </message>
+        <message>
+            <source>Filter extensions (@enabled, @disabled, @dev)</source>
+            <translation>Filtrar extensões (@enabled, @disabled, @dev)</translation>
+        </message>
+        <message>
+            <source>No extensions are installed. Install an extension you made from a .rytex file or a download link, or create one with New Extension.</source>
+            <translation>Nenhuma extensão instalada. Instale uma extensão feita por você a partir de um arquivo .rytex ou de um link de download, ou crie uma com Nova extensão.</translation>
+        </message>
+        <message>
+            <source>Install from File…</source>
+            <translation>Instalar de arquivo…</translation>
+        </message>
+        <message>
+            <source>No installed extension matches.</source>
+            <translation>Nenhuma extensão instalada corresponde.</translation>
+        </message>
+    </context>
+    <context>
         <name>FileActions</name>
         <message>
             <source>Reveal in Finder</source>
@@ -1800,6 +2343,10 @@ Decimal: %3</translation>
         <message>
             <source>Plain Text</source>
             <translation>Texto simples</translation>
+        </message>
+        <message>
+            <source>Extensions</source>
+            <translation>Extensões</translation>
         </message>
     </context>
     <context>
@@ -5010,6 +5557,226 @@ Decimal: %3</translation>
             <source>Go to a bookmark</source>
             <translation>Ir para um marcador</translation>
         </message>
+        <message>
+            <source>Extensions (Ctrl+Shift+X)</source>
+            <translation>Extensões (Ctrl+Shift+X)</translation>
+        </message>
+        <message>
+            <source>Clear Output</source>
+            <translation>Limpar saída</translation>
+        </message>
+        <message>
+            <source>Extension Host</source>
+            <translation>Host de extensões</translation>
+        </message>
+        <message>
+            <source>connect to the internet (%1)</source>
+            <translation>conectar à internet (%1)</translation>
+        </message>
+        <message>
+            <source>run programs on this computer (%1)</source>
+            <translation>executar programas neste computador (%1)</translation>
+        </message>
+        <message>
+            <source>read or change files outside the workspace (%1)</source>
+            <translation>ler ou alterar arquivos fora do workspace (%1)</translation>
+        </message>
+        <message>
+            <source>Extension permission</source>
+            <translation>Permissão de extensão</translation>
+        </message>
+        <message>
+            <source>The extension "%1" (%2) wants to %3.</source>
+            <translation>A extensão "%1" (%2) quer %3.</translation>
+        </message>
+        <message>
+            <source>Allow only extensions you trust. You can change this later by reinstalling the extension.</source>
+            <translation>Permita apenas extensões confiáveis. Você pode mudar isso depois reinstalando a extensão.</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>Permitir</translation>
+        </message>
+        <message>
+            <source>Deny</source>
+            <translation>Negar</translation>
+        </message>
+        <message>
+            <source>E&amp;xtensions</source>
+            <translation>Exte&amp;nsões</translation>
+        </message>
+        <message>
+            <source>Extensions</source>
+            <translation>Extensões</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+X</source>
+            <translation>Ctrl+Shift+X</translation>
+        </message>
+        <message>
+            <source>Extensions: New Extension…</source>
+            <translation>Extensões: Nova extensão…</translation>
+        </message>
+        <message>
+            <source>Extensions: Install from File…</source>
+            <translation>Extensões: Instalar de arquivo…</translation>
+        </message>
+        <message>
+            <source>Extensions: Install from Folder…</source>
+            <translation>Extensões: Instalar de pasta…</translation>
+        </message>
+        <message>
+            <source>Extensions: Add Development Folder…</source>
+            <translation>Extensões: Adicionar pasta de desenvolvimento…</translation>
+        </message>
+        <message>
+            <source>Extensions: Package Extension…</source>
+            <translation>Extensões: Empacotar extensão…</translation>
+        </message>
+        <message>
+            <source>Reload Extensions</source>
+            <translation>Recarregar extensões</translation>
+        </message>
+        <message>
+            <source>Extensions: Show Extension Host Log</source>
+            <translation>Extensões: Mostrar log do host de extensões</translation>
+        </message>
+        <message>
+            <source>Extensions: Open Extensions Folder</source>
+            <translation>Extensões: Abrir pasta de extensões</translation>
+        </message>
+        <message>
+            <source>%1: %2</source>
+            <translation>%1: %2</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>Atualizar</translation>
+        </message>
+        <message>
+            <source>command '%1' not found</source>
+            <translation>comando '%1' não encontrado</translation>
+        </message>
+        <message>
+            <source>Install Extension</source>
+            <translation>Instalar extensão</translation>
+        </message>
+        <message>
+            <source>Extensions (*.rytex *.vsix *.zip)</source>
+            <translation>Extensões (*.rytex *.vsix *.zip)</translation>
+        </message>
+        <message>
+            <source>Installed %1.</source>
+            <translation>%1 instalada.</translation>
+        </message>
+        <message>
+            <source>Install Extension from Folder</source>
+            <translation>Instalar extensão de pasta</translation>
+        </message>
+        <message>
+            <source>Add Development Folder</source>
+            <translation>Adicionar pasta de desenvolvimento</translation>
+        </message>
+        <message>
+            <source>%1 has no ryte-extension.json or package.json.</source>
+            <translation>%1 não tem ryte-extension.json nem package.json.</translation>
+        </message>
+        <message>
+            <source>Loaded the extension in %1. It reloads whenever its files change.</source>
+            <translation>Extensão de %1 carregada. Ela recarrega sempre que seus arquivos mudam.</translation>
+        </message>
+        <message>
+            <source>Extensions reloaded.</source>
+            <translation>Extensões recarregadas.</translation>
+        </message>
+        <message>
+            <source>Created %1. Edit and save: the extension reloads by itself.</source>
+            <translation>%1 criada. Edite e salve: a extensão recarrega sozinha.</translation>
+        </message>
+        <message>
+            <source>Package Extension</source>
+            <translation>Empacotar extensão</translation>
+        </message>
+        <message>
+            <source>RYTE extension (*.rytex)</source>
+            <translation>Extensão do RYTE (*.rytex)</translation>
+        </message>
+        <message>
+            <source>Packaged %1. Share the file; RYTE installs it with Extensions › Install from File.</source>
+            <translation>%1 empacotada. Compartilhe o arquivo; o RYTE a instala com Extensões › Instalar de arquivo.</translation>
+        </message>
+        <message>
+            <source>Packaging failed: %1</source>
+            <translation>Falha ao empacotar: %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancelar</translation>
+        </message>
+        <message>
+            <source>Select</source>
+            <translation>SELECT</translation>
+        </message>
+        <message>
+            <source>Select an item</source>
+            <translation>Selecione um item</translation>
+        </message>
+        <message>
+            <source>Could not open %1</source>
+            <translation>Não foi possível abrir %1</translation>
+        </message>
+        <message>
+            <source>The editor is closed</source>
+            <translation>O editor está fechado</translation>
+        </message>
+        <message>
+            <source>Could not read %1</source>
+            <translation>Não foi possível ler %1</translation>
+        </message>
+        <message>
+            <source>%1 does not exist</source>
+            <translation>%1 não existe</translation>
+        </message>
+        <message>
+            <source>Could not create a document</source>
+            <translation>Não foi possível criar um documento</translation>
+        </message>
+        <message>
+            <source>The document is not open</source>
+            <translation>O documento não está aberto</translation>
+        </message>
+        <message>
+            <source>Webviews need Qt WebEngine, which this build of RYTE does not have.</source>
+            <translation>Webviews precisam do Qt WebEngine, que esta compilação do RYTE não tem.</translation>
+        </message>
+        <message>
+            <source>Webviews are not available</source>
+            <translation>Webviews não estão disponíveis</translation>
+        </message>
+        <message>
+            <source>Extensions: Install from Download Link…</source>
+            <translation>Extensões: Instalar de link de download…</translation>
+        </message>
+        <message>
+            <source>Install from Download Link</source>
+            <translation>Instalar de link de download</translation>
+        </message>
+        <message>
+            <source>Address of the extension file (.rytex or .vsix):</source>
+            <translation>Endereço do arquivo da extensão (.rytex ou .vsix):</translation>
+        </message>
+        <message>
+            <source>Enter an http or https address.</source>
+            <translation>Digite um endereço http ou https.</translation>
+        </message>
+        <message>
+            <source>Downloading %1…</source>
+            <translation>Baixando %1…</translation>
+        </message>
+        <message>
+            <source>Could not install: %1</source>
+            <translation>Não foi possível instalar: %1</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownPreview</name>
@@ -5083,6 +5850,65 @@ Decimal: %3</translation>
         <message>
             <source>Full Screen</source>
             <translation>Tela cheia</translation>
+        </message>
+    </context>
+    <context>
+        <name>NewExtensionDialog</name>
+        <message>
+            <source>New Extension</source>
+            <translation>Nova extensão</translation>
+        </message>
+        <message>
+            <source>Pick a template. RYTE creates a ready-to-run extension, adds it as a development folder (it reloads whenever you save) and opens it.</source>
+            <translation>Escolha um modelo. O RYTE cria uma extensão pronta para rodar, adiciona como pasta de desenvolvimento (recarrega sempre que você salva) e a abre.</translation>
+        </message>
+        <message>
+            <source>My Extension</source>
+            <translation>Minha extensão</translation>
+        </message>
+        <message>
+            <source>Add to this window's workspace</source>
+            <translation>Adicionar ao workspace desta janela</translation>
+        </message>
+        <message>
+            <source>Open in a new window</source>
+            <translation>Abrir em uma nova janela</translation>
+        </message>
+        <message>
+            <source>Display name</source>
+            <translation>Nome de exibição</translation>
+        </message>
+        <message>
+            <source>Name (ID)</source>
+            <translation>Nome (ID)</translation>
+        </message>
+        <message>
+            <source>Publisher</source>
+            <translation>Publicador</translation>
+        </message>
+        <message>
+            <source>Location</source>
+            <translation>Local</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Abrir</translation>
+        </message>
+        <message>
+            <source>Create</source>
+            <translation>Criar</translation>
+        </message>
+        <message>
+            <source>The name may only use lower-case letters, digits and dashes.</source>
+            <translation>O nome só pode usar letras minúsculas, dígitos e hifens.</translation>
+        </message>
+        <message>
+            <source>The publisher may only use letters, digits and dashes.</source>
+            <translation>O publicador só pode usar letras, dígitos e hifens.</translation>
+        </message>
+        <message>
+            <source>Creates %1 (ID %2).</source>
+            <translation>Cria %1 (ID %2).</translation>
         </message>
     </context>
     <context>
@@ -9838,6 +10664,50 @@ Requer %1</translation>
         <message>
             <source>Additional command-line arguments for ZLS (Zig).</source>
             <translation>Argumentos de linha de comando adicionais para o ZLS (Zig).</translation>
+        </message>
+        <message>
+            <source>Extensions</source>
+            <translation>Extensões</translation>
+        </message>
+        <message>
+            <source>Run Extensions</source>
+            <translation>Executar extensões</translation>
+        </message>
+        <message>
+            <source>Run the JavaScript code of extensions (in a separate process). Off keeps only declarative contributions such as themes, snippets and languages.</source>
+            <translation>Executa o código JavaScript das extensões (em um processo separado). Desligado mantém só contribuições declarativas como temas, snippets e linguagens.</translation>
+        </message>
+        <message>
+            <source>Reload Development Extensions</source>
+            <translation>Recarregar extensões em desenvolvimento</translation>
+        </message>
+        <message>
+            <source>Reload an extension from a development folder as soon as one of its files changes.</source>
+            <translation>Recarrega uma extensão de uma pasta de desenvolvimento assim que um de seus arquivos muda.</translation>
+        </message>
+        <message>
+            <source>Development Folders</source>
+            <translation>Pastas de desenvolvimento</translation>
+        </message>
+        <message>
+            <source>Extension folders loaded from source (extensions you are writing). One folder per line.</source>
+            <translation>Pastas de extensões carregadas do código-fonte (extensões que você está escrevendo). Uma pasta por linha.</translation>
+        </message>
+        <message>
+            <source>Workspace Extensions</source>
+            <translation>Extensões do workspace</translation>
+        </message>
+        <message>
+            <source>Load extensions from the .ryte/extensions folder of the open workspace. Only turn this on for projects you trust.</source>
+            <translation>Carrega extensões da pasta .ryte/extensions do workspace aberto. Ative só em projetos confiáveis.</translation>
+        </message>
+        <message>
+            <source>Ask Before Granting Permissions</source>
+            <translation>Perguntar antes de conceder permissões</translation>
+        </message>
+        <message>
+            <source>Ask before an extension uses the network, runs programs or touches files outside the workspace. Off grants the permissions an extension declares.</source>
+            <translation>Pergunta antes que uma extensão use a rede, execute programas ou mexa em arquivos fora do workspace. Desligado concede as permissões que a extensão declara.</translation>
         </message>
     </context>
     <context>

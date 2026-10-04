@@ -9,9 +9,62 @@
 
 ---
 
+## 0.10.0 — 2026-10-04
+
+**확장(Extension) 시스템**을 넣었습니다. VS Code 확장과 같은 형식·같은 API 이름으로, RYTE에 명령, 단축키, 메뉴, 설정, 색 테마, 스니펫, 언어, 언어 서버, 사이드바 뷰, 상태 표시줄 항목, 웹 페이지를 더할 수 있습니다. **기본으로 깔린 확장은 없고 확장 목록도 보여 주지 않습니다.** 직접 만든 확장을 설치하고, 켜고 끄고, 제거만 합니다. 자세한 내용은 `docs/EXTENSIONS.md`에 있습니다.
+
+### 설치와 관리
+- 확장 뷰(Ctrl+Shift+X)와 **확장** 메뉴를 추가했습니다. 설치된 확장이 없으면 설치·만들기 버튼만 보입니다.
+- 설치 방법은 세 가지입니다: **파일에서 설치**(.rytex, .vsix), **폴더에서 설치**, **다운로드 링크에서 설치**(GitHub 등에 올린 .rytex).
+- 각 확장에서 사용/사용 안 함, 다시 불러오기, 제거, 확장 설정, 폴더 열기를 할 수 있습니다.
+- 상세 페이지에서는 README, 기여 내용(명령·단축키·설정·테마·언어·뷰·언어 서버), 변경 로그, 실행 상태와 로그를 봅니다.
+- 명령줄 옵션을 추가했습니다: `--install-extension <파일>`, `--uninstall-extension <id>`, `--list-extensions`.
+- 확장 폴더(`<AppData>/extensions`)는 첫 확장을 설치할 때 만들어집니다.
+
+### 확장 만들기
+- **새 확장…**으로 IDE에 내장된 템플릿 8종을 골라 바로 실행되는 확장을 만듭니다.
+  - 템플릿: 명령(Hello World), 색 테마, 스니펫, 언어 지원(KSyntaxHighlighting 문법), 웹뷰 패널, 트리 뷰, 언어 기능(JavaScript로 만드는 IntelliSense), 언어 서버
+  - 템플릿 이름과 설명은 10개 언어로 나옵니다.
+- 만든 확장은 **개발 폴더**로 등록되어 소스에서 바로 불러옵니다.
+  - 파일을 저장할 때마다 그 확장만 다시 불러옵니다.
+  - 오류는 알림과 **출력 › 확장 호스트**에 나옵니다.
+- 템플릿에 `types/ryte.d.ts`와 `jsconfig.json`이 들어 있어 확장 API 전체가 자동 완성됩니다.
+- **확장 패키지 만들기**로 공유용 `.rytex`(zip)를 만듭니다.
+
+### 확장 호스트와 API
+- 확장 코드는 별도 프로세스 **`ryte-exthost`**에서 실행되며, JavaScript 엔진은 QuickJS-ng(빌드 때 FetchContent로 받음)입니다.
+  - async/await, 클래스, 스프레드 같은 최신 JavaScript를 쓸 수 있습니다.
+  - 확장이 멈추거나 죽어도 RYTE는 영향을 받지 않습니다. 응답이 없으면 호스트를 다시 시작합니다.
+- `require('ryte')`와 `require('vscode')`는 같은 API를 돌려줍니다.
+  - `commands`, `window`(메시지, 빠른 선택, 입력 상자, 출력 채널, 상태 표시줄, 터미널, 진행률, 트리 뷰, 웹뷰, 데코레이션), `workspace`(설정, 문서 이벤트, findFiles, applyEdit, fs), `languages`(자동 완성, 호버, 정의, 서식, 인라인 제안, 진단), `env`, `l10n`, `extensions`
+  - RYTE 전용: `theme`, `net.fetch`, `process.exec`
+  - `globalState`, `workspaceState`, `secrets`(Windows는 DPAPI 암호화)
+- 확장의 언어 기능은 언어 서버 결과와 합쳐집니다.
+- 기여 지점과 활성화 이벤트:
+  - 기여 지점: `commands`, `keybindings`(when 절), `menus`(에디터·탐색기 컨텍스트, 뷰 제목·항목, 명령 팔레트), `configuration`(설정 페이지에 카테고리로 표시, JSON 값 편집기), `themes`(VS Code 색 테마 자동 변환), `snippets`, `languages`, `grammars`(.xml), `languageServers`, `viewsContainers`/`views`, `icons`
+  - 활성화 이벤트: `*`, `onStartupFinished`, `onCommand`, `onLanguage`, `onView`, `workspaceContains`
+- 웹뷰 패널은 Qt WebEngine으로 띄웁니다.
+  - 페이지에서 `acquireRyteApi()`(`acquireVsCodeApi()`)로 확장과 양방향 메시지를 주고받습니다.
+  - 테마 색은 CSS 변수로 들어갑니다.
+- 권한: 네트워크, 프로그램 실행, 작업 영역 밖 파일 접근은 처음 쓸 때 사용자에게 묻고 결과를 기억합니다.
+- 출력 탭에 채널 선택 상자를 넣었습니다(RYTE, 확장 호스트, 확장이 만든 채널).
+
+### 설정
+- **확장** 카테고리를 추가했습니다: 확장 실행, 개발 확장 다시 불러오기, 개발 폴더, 작업 영역 확장, 권한을 허용하기 전에 묻기.
+
+### 빌드
+- 빌드 폴더를 OS별로 나눴습니다: Windows는 `build/Windows/<debug|release>`, macOS는 `build/Darwin/<preset>`.
+- `ryte-exthost` 타깃을 추가했습니다.
+  - Windows: 설치 프로그램에 함께 들어갑니다.
+  - macOS: `RYTE.app/Contents/MacOS`에 들어가며 `macdeployqt`에도 포함됩니다.
+  - `-DRYTE_EXTENSION_HOST=OFF`로 끌 수 있습니다.
+- `scripts/build.ps1`을 어느 폴더에서 실행해도 빌드되도록 고쳤습니다.
+
+---
+
 ## 0.9.0 — 2026-10-02
 
-VS Code 기능 2차 업데이트입니다. 진짜 터미널(ConPTY / 의사 터미널)과 문제 매처, 멀티 루트 작업 영역, 검색 에디터, 사용자 스니펫 구성, 시맨틱 강조·인레이 힌트·코드 렌즈·호출/형식 계층, 파일 이름에 문제·Git 상태 표시, 스니펫 자리 표시자 이동, Tab 자동완성을 넣고 기본 글꼴 크기를 바꿨습니다. 플러그인 시스템 설계 문서도 추가했습니다.
+VS Code 기능 2차 업데이트입니다. 진짜 터미널(ConPTY / 의사 터미널)과 문제 매처, 멀티 루트 작업 영역, 검색 에디터, 사용자 스니펫 구성, 시맨틱 강조·인레이 힌트·코드 렌즈·호출/형식 계층, 파일 이름에 문제·Git 상태 표시, 스니펫 자리 표시자 이동, Tab 자동완성을 넣고 기본 글꼴 크기를 바꿨습니다. 확장 시스템 설계 문서도 추가했습니다.
 
 이어서 **IntelliSense를 새로 만들고**(퍼지 검색, 종류 아이콘, 문서 패널, 자동 가져오기), 다음 코드를 회색으로 미리 보여 주는 **인라인 제안(고스트 텍스트)**, 약 40개 언어의 **스니펫 470개**, **언어 서버 14종**, 작업 영역 설정, 그리고 **도구 메뉴의 유틸리티 220여 개**를 넣었습니다.
 
@@ -113,7 +166,7 @@ VS Code 기능 2차 업데이트입니다. 진짜 터미널(ConPTY / 의사 터�
 - 새 설정: 장식 배지(`explorer.decorations.badges`), 파일 이름에 문제 표시(`problems.decorations.enabled`), 탭 장식 색(`workbench.editor.decorations.colors`), 탭 장식 배지(`workbench.editor.decorations.badges`, 기본 꺼짐), Tab 자동완성(`editor.tabCompletion`: 최적 제안 / 스니펫만 / 끄기), 스니펫 자리 표시자 강조(`editor.snippets.highlightPlaceholders`), 출력에서 문제 찾기(`problems.detectInOutput`), 터미널: 종류, 셸 통합, 로그인 셸, 커서 모양, 줄 높이, 굵은 글자 밝은 색, Option 키를 Meta로, 단축키를 셸로 보내기, 오른쪽 클릭, 수정 키 없이 링크 열기, 휠 감도, 입력하면 스크롤, 벨, 검색 에디터 문맥 줄 수(`search.searchEditor.defaultContextLines`), 시맨틱 강조, 매개변수 기울임, 인레이 힌트(켜기·매개변수 이름·형식), 코드 렌즈.
 
 ### 문서
-- `docs/PLUGINS.md`: 마인크래프트처럼 `plugins` 폴더에 넣어서 쓰는 VS Code 확장 방식 플러그인 시스템의 설계 문서(매니페스트, 기여 지점, 스크립트 API, 권한, 번역, 관리자 UI, 단계별 계획).
+- `docs/EXTENSIONS.md`(당시 이름 `PLUGINS.md`): VS Code 확장 방식의 확장 시스템 설계 문서(매니페스트, 기여 지점, 스크립트 API, 권한, 번역, 관리자 UI, 단계별 계획).
 
 ### 개발
 - 개발용 테스트 실행기: `RYTE_TEST_SCRIPT` 환경 변수로 스크립트(키 입력, 명령 실행, 휠, 스크린샷)를 실행합니다. 설정과 세션은 Qt 테스트 폴더를 쓰므로 사용자 데이터에 영향이 없고, `QT_QPA_PLATFORM=offscreen`과 함께 쓰면 화면에 창이 뜨지 않습니다.

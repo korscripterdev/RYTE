@@ -1,0 +1,26 @@
+{
+	"name": {
+		"en": "Tree View (Side Bar)",
+		"ko": "트리 뷰 (사이드바)",
+		"ja": "ツリー ビュー (サイド バー)",
+		"zh_CN": "树视图（侧边栏）",
+		"zh_TW": "樹狀檢視（側邊欄）",
+		"es": "Vista de árbol (barra lateral)",
+		"fr": "Arborescence (barre latérale)",
+		"de": "Baumansicht (Seitenleiste)",
+		"ru": "Дерево (боковая панель)",
+		"pt_BR": "Visualização em árvore (barra lateral)"
+	},
+	"description": {
+		"en": "A new activity bar icon with your own tree, title buttons and item context menus — plus a view in the Explorer.",
+		"ko": "나만의 트리, 제목 버튼, 항목 컨텍스트 메뉴가 있는 새 액티비티 바 아이콘 — 그리고 탐색기 안의 뷰.",
+		"ja": "独自のツリー、タイトル ボタン、項目のコンテキスト メニューを持つ新しいアクティビティ バー アイコンと、エクスプローラー内のビュー。",
+		"zh_CN": "新的活动栏图标，带自定义树、标题按钮和项目上下文菜单，以及资源管理器中的视图。",
+		"zh_TW": "新的活動列圖示，含自訂樹、標題按鈕與項目操作功能表，以及檔案總管中的檢視。",
+		"es": "Un icono nuevo en la barra de actividad con tu propio árbol, botones de título y menús contextuales, y una vista en el Explorador.",
+		"fr": "Une nouvelle icône dans la barre d'activité avec votre arbre, des boutons de titre et des menus contextuels, plus une vue dans l'Explorateur.",
+		"de": "Ein neues Symbol in der Aktivitätsleiste mit eigenem Baum, Titelschaltflächen und Kontextmenüs – plus eine Ansicht im Explorer.",
+		"ru": "Новый значок на панели действий с собственным деревом, кнопками заголовка и контекстными меню, а также вид в проводнике.",
+		"pt_BR": "Um novo ícone na barra de atividades com sua própria árvore, botões de título e menus de contexto, e uma visualização no Explorador."
+	}
+}

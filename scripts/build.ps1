@@ -31,14 +31,17 @@ if (-not (Get-Command cl.exe -ErrorAction SilentlyContinue)) {
 $preset = $Config.ToLower()
 cmake --preset $preset -S $root "-DCMAKE_PREFIX_PATH=$QtDir"
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
+Push-Location $root # build presets are found relative to the current folder
 cmake --build --preset $preset
-if ($LASTEXITCODE) { exit $LASTEXITCODE }
+$code = $LASTEXITCODE
+Pop-Location
+if ($code) { exit $code }
 
 if (-not $NoDeploy) {
 	# Copy every Qt DLL and plugin RYTE needs (Multimedia, FFmpeg, image formats…) next to RYTE.exe.
-	$out = Join-Path $root "build\$preset"
+	$out = Join-Path $root "build\Windows\$preset"
 	$mode = if ($Config -eq 'Debug') { '--debug' } else { '--release' }
 	& "$QtDir\bin\windeployqt.exe" $mode --no-translations --no-system-d3d-compiler --no-opengl-sw --skip-plugin-types position "$out\RYTE.exe" 2>&1 | Out-Null
 	if ($LASTEXITCODE) { exit $LASTEXITCODE }
 }
-Write-Host "Built $root\build\$preset\RYTE.exe"
+Write-Host "Built $root\build\Windows\$preset\RYTE.exe"

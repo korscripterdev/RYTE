@@ -28,11 +28,14 @@ public:
 	// Called for text that starts with ':' (go to line) etc. Return true if handled.
 	void setTextHandler(std::function<bool(const QString &)> handler) { m_textHandler = std::move(handler); }
 	void dismiss();
+	// Called once when the palette closes without a choice (set after open()).
+	void setCancelHandler(std::function<void()> handler) { m_cancel = std::move(handler); }
 
 	static int fuzzyScore(const QString &pattern, const QString &text);
 
 protected:
 	bool eventFilter(QObject *watched, QEvent *event) override;
+	void hideEvent(QHideEvent *event) override;
 
 private:
 	void filter(const QString &text);
@@ -43,6 +46,7 @@ private:
 	QListWidget *m_list;
 	QList<PaletteItem> m_items;
 	std::function<bool(const QString &)> m_textHandler;
+	std::function<void()> m_cancel;
 	Provider m_provider;
 	int m_providerGeneration = 0;
 	class QTimer *m_providerTimer = nullptr;

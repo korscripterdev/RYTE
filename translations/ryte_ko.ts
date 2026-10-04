@@ -724,6 +724,549 @@ Ctrl+. 로 빠른 수정</translation>
         </message>
     </context>
     <context>
+        <name>ExtensionDetails</name>
+        <message>
+            <source>Extension: %1</source>
+            <translation>확장: %1</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>세부 정보</translation>
+        </message>
+        <message>
+            <source>Features</source>
+            <translation>기능</translation>
+        </message>
+        <message>
+            <source>Changelog</source>
+            <translation>변경 로그</translation>
+        </message>
+        <message>
+            <source>Runtime Status</source>
+            <translation>실행 상태</translation>
+        </message>
+        <message>
+            <source>Repository</source>
+            <translation>저장소</translation>
+        </message>
+        <message>
+            <source>Disable</source>
+            <translation>사용 안 함</translation>
+        </message>
+        <message>
+            <source>Enable</source>
+            <translation>사용</translation>
+        </message>
+        <message>
+            <source>Uninstall</source>
+            <translation>제거</translation>
+        </message>
+        <message>
+            <source>Reload</source>
+            <translation>새로고침</translation>
+        </message>
+        <message>
+            <source>Settings</source>
+            <translation>설정</translation>
+        </message>
+        <message>
+            <source>Open Folder</source>
+            <translation>폴더 열기</translation>
+        </message>
+        <message>
+            <source>This extension has no README.</source>
+            <translation>이 확장에는 README가 없습니다.</translation>
+        </message>
+        <message>
+            <source>No changelog.</source>
+            <translation>변경 로그가 없습니다.</translation>
+        </message>
+        <message>
+            <source>Commands</source>
+            <translation>명령</translation>
+        </message>
+        <message>
+            <source>ID</source>
+            <translation>ID</translation>
+        </message>
+        <message>
+            <source>Title</source>
+            <translation>제목</translation>
+        </message>
+        <message>
+            <source>Keyboard Shortcuts</source>
+            <translation>단축키</translation>
+        </message>
+        <message>
+            <source>Command</source>
+            <translation>명령</translation>
+        </message>
+        <message>
+            <source>Key</source>
+            <translation>키</translation>
+        </message>
+        <message>
+            <source>macOS</source>
+            <translation>macOS</translation>
+        </message>
+        <message>
+            <source>When</source>
+            <translation>when</translation>
+        </message>
+        <message>
+            <source>Description</source>
+            <translation>설명</translation>
+        </message>
+        <message>
+            <source>Color Themes</source>
+            <translation>색 테마</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>이름</translation>
+        </message>
+        <message>
+            <source>Base</source>
+            <translation>기반</translation>
+        </message>
+        <message>
+            <source>Languages</source>
+            <translation>언어</translation>
+        </message>
+        <message>
+            <source>File Extensions</source>
+            <translation>파일 확장자</translation>
+        </message>
+        <message>
+            <source>Snippets</source>
+            <translation>스니펫</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>언어</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>파일</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>뷰</translation>
+        </message>
+        <message>
+            <source>Container</source>
+            <translation>컨테이너</translation>
+        </message>
+        <message>
+            <source>Language Servers</source>
+            <translation>언어 서버</translation>
+        </message>
+        <message>
+            <source>This extension contributes nothing declaratively; everything it adds comes from its code.</source>
+            <translation>이 확장은 선언적으로 기여하는 것이 없습니다. 추가하는 모든 것은 코드에서 나옵니다.</translation>
+        </message>
+        <message>
+            <source>Development folder</source>
+            <translation>개발 폴더</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>작업 영역</translation>
+        </message>
+        <message>
+            <source>Installed</source>
+            <translation>설치됨</translation>
+        </message>
+        <message>
+            <source>Location:</source>
+            <translation>위치:</translation>
+        </message>
+        <message>
+            <source>Folder:</source>
+            <translation>폴더:</translation>
+        </message>
+        <message>
+            <source>Status:</source>
+            <translation>상태:</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>오류</translation>
+        </message>
+        <message>
+            <source>Disabled</source>
+            <translation>사용 안 함</translation>
+        </message>
+        <message>
+            <source>Failed to activate</source>
+            <translation>활성화 실패</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>실행 중</translation>
+        </message>
+        <message>
+            <source>Active</source>
+            <translation>활성</translation>
+        </message>
+        <message>
+            <source>Not activated yet</source>
+            <translation>아직 활성화되지 않음</translation>
+        </message>
+        <message>
+            <source>Error:</source>
+            <translation>오류:</translation>
+        </message>
+        <message>
+            <source>Activation error:</source>
+            <translation>활성화 오류:</translation>
+        </message>
+        <message>
+            <source>Entry script:</source>
+            <translation>진입 스크립트:</translation>
+        </message>
+        <message>
+            <source>none (declarative extension)</source>
+            <translation>없음 (선언적 확장)</translation>
+        </message>
+        <message>
+            <source>Activation events:</source>
+            <translation>활성화 이벤트:</translation>
+        </message>
+        <message>
+            <source>Requested permissions:</source>
+            <translation>요청한 권한:</translation>
+        </message>
+        <message>
+            <source>none</source>
+            <translation>없음</translation>
+        </message>
+        <message>
+            <source>Granted permissions:</source>
+            <translation>허용된 권한:</translation>
+        </message>
+        <message>
+            <source>This is a VS Code extension. RYTE runs its code with the RYTE API, which has the same names as VS Code's; parts that need Node.js modules are not available.</source>
+            <translation>VS Code 확장입니다. RYTE는 VS Code와 이름이 같은 RYTE API로 코드를 실행합니다. Node.js 모듈이 필요한 부분은 쓸 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Log</source>
+            <translation>로그</translation>
+        </message>
+        <message>
+            <source>This extension is not installed.</source>
+            <translation>이 확장은 설치되어 있지 않습니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionHost</name>
+        <message>
+            <source>The extension host (ryte-exthost) is missing, so JavaScript extensions can't run.</source>
+            <translation>확장 호스트(ryte-exthost)가 없어 JavaScript 확장을 실행할 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>The extension host stopped.</source>
+            <translation>확장 호스트가 중지되었습니다.</translation>
+        </message>
+        <message>
+            <source>The extension host stopped unexpectedly; restarting it.</source>
+            <translation>확장 호스트가 예기치 않게 중지되어 다시 시작합니다.</translation>
+        </message>
+        <message>
+            <source>The extension host crashed repeatedly and was not restarted. Disable the extension at fault, then reload extensions.</source>
+            <translation>확장 호스트가 반복해서 충돌하여 다시 시작하지 않았습니다. 문제가 된 확장을 끈 다음 확장을 다시 불러오세요.</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>오류</translation>
+        </message>
+        <message>
+            <source>Not available</source>
+            <translation>사용할 수 없음</translation>
+        </message>
+        <message>
+            <source>The extension host stopped responding (an extension may be stuck in a loop); restarting it.</source>
+            <translation>확장 호스트가 응답하지 않아(확장이 무한 루프에 빠졌을 수 있음) 다시 시작합니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionManager</name>
+        <message>
+            <source>Grammar %1 was skipped: RYTE highlights with KSyntaxHighlighting (.xml) definitions, not TextMate grammars.</source>
+            <translation>문법 %1을(를) 건너뛰었습니다: RYTE는 TextMate 문법이 아니라 KSyntaxHighlighting(.xml) 정의로 강조 표시합니다.</translation>
+        </message>
+        <message>
+            <source>New syntax highlighting definitions are used after restarting RYTE.</source>
+            <translation>새 구문 강조 정의는 RYTE를 다시 시작한 뒤에 사용됩니다.</translation>
+        </message>
+        <message>
+            <source>Only installed extensions can be uninstalled. Remove development and workspace extensions from their folder or the extension settings.</source>
+            <translation>설치된 확장만 제거할 수 있습니다. 개발 확장과 작업 영역 확장은 해당 폴더나 확장 설정에서 제거하세요.</translation>
+        </message>
+        <message>
+            <source>Could not delete %1.</source>
+            <translation>%1을(를) 삭제할 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Could not unpack %1: %2</source>
+            <translation>%1의 압축을 풀 수 없습니다: %2</translation>
+        </message>
+        <message>
+            <source>Could not copy the extension to %1.</source>
+            <translation>확장을 %1(으)로 복사할 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>The entry script %1 does not exist.</source>
+            <translation>진입 스크립트 %1이(가) 없습니다.</translation>
+        </message>
+        <message>
+            <source>Reloaded.</source>
+            <translation>다시 불러왔습니다.</translation>
+        </message>
+        <message>
+            <source>Activation failed: %1</source>
+            <translation>활성화 실패: %1</translation>
+        </message>
+        <message>
+            <source>Command %1 not found</source>
+            <translation>명령 %1을(를) 찾을 수 없습니다</translation>
+        </message>
+        <message>
+            <source>The extension could not be activated.</source>
+            <translation>확장을 활성화할 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Command %1 failed: %2</source>
+            <translation>명령 %1 실패: %2</translation>
+        </message>
+        <message>
+            <source>Only http, https and mailto links can be opened.</source>
+            <translation>http, https, mailto 링크만 열 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Access to %1 was not allowed.</source>
+            <translation>%1에 대한 접근이 허용되지 않았습니다.</translation>
+        </message>
+        <message>
+            <source>Could not create %1</source>
+            <translation>%1을(를) 만들 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Could not delete %1</source>
+            <translation>%1을(를) 삭제할 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Could not copy or move %1</source>
+            <translation>%1을(를) 복사하거나 이동할 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Unknown file operation</source>
+            <translation>알 수 없는 파일 작업</translation>
+        </message>
+        <message>
+            <source>%1 is not supported</source>
+            <translation>%1은(는) 지원되지 않습니다</translation>
+        </message>
+        <message>
+            <source>Only http and https URLs can be fetched.</source>
+            <translation>http와 https URL만 가져올 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Network access was not allowed.</source>
+            <translation>네트워크 접근이 허용되지 않았습니다.</translation>
+        </message>
+        <message>
+            <source>Running programs was not allowed.</source>
+            <translation>프로그램 실행이 허용되지 않았습니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Extensions</name>
+        <message>
+            <source>tar did not finish.</source>
+            <translation>tar가 끝나지 않았습니다.</translation>
+        </message>
+        <message>
+            <source>tar failed.</source>
+            <translation>tar가 실패했습니다.</translation>
+        </message>
+        <message>
+            <source>%1 already exists and is not empty.</source>
+            <translation>%1이(가) 이미 있으며 비어 있지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Unknown template %1.</source>
+            <translation>알 수 없는 템플릿 %1.</translation>
+        </message>
+        <message>
+            <source>No ryte-extension.json or package.json found.</source>
+            <translation>ryte-extension.json 또는 package.json이 없습니다.</translation>
+        </message>
+        <message>
+            <source>%1 is not valid JSON: %2</source>
+            <translation>%1은(는) 올바른 JSON이 아닙니다: %2</translation>
+        </message>
+        <message>
+            <source>package.json has no "engines" field, so it is not an extension.</source>
+            <translation>package.json에 "engines" 필드가 없어 확장이 아닙니다.</translation>
+        </message>
+        <message>
+            <source>The manifest has no "name".</source>
+            <translation>매니페스트에 "name"이 없습니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionsPanel</name>
+        <message>
+            <source>EXTENSIONS</source>
+            <translation>확장</translation>
+        </message>
+        <message>
+            <source>Reload Extensions</source>
+            <translation>확장 다시 불러오기</translation>
+        </message>
+        <message>
+            <source>New Extension…</source>
+            <translation>새 확장…</translation>
+        </message>
+        <message>
+            <source>More Actions</source>
+            <translation>추가 작업</translation>
+        </message>
+        <message>
+            <source>Install from File (.rytex, .vsix)…</source>
+            <translation>파일에서 설치 (.rytex, .vsix)…</translation>
+        </message>
+        <message>
+            <source>Install from Folder…</source>
+            <translation>폴더에서 설치…</translation>
+        </message>
+        <message>
+            <source>Add Development Folder…</source>
+            <translation>개발 폴더 추가…</translation>
+        </message>
+        <message>
+            <source>Package Extension…</source>
+            <translation>확장 패키지 만들기…</translation>
+        </message>
+        <message>
+            <source>Show Extension Host Log</source>
+            <translation>확장 호스트 로그 보기</translation>
+        </message>
+        <message>
+            <source>Open Extensions Folder</source>
+            <translation>확장 폴더 열기</translation>
+        </message>
+        <message>
+            <source>Error: %1</source>
+            <translation>오류: %1</translation>
+        </message>
+        <message>
+            <source>Disabled</source>
+            <translation>사용 안 함</translation>
+        </message>
+        <message>
+            <source>Failed to activate</source>
+            <translation>활성화 실패</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>실행 중</translation>
+        </message>
+        <message>
+            <source>Development</source>
+            <translation>개발</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>작업 영역</translation>
+        </message>
+        <message>
+            <source>Manage</source>
+            <translation>관리</translation>
+        </message>
+        <message>
+            <source>Disable</source>
+            <translation>사용 안 함</translation>
+        </message>
+        <message>
+            <source>Enable</source>
+            <translation>사용</translation>
+        </message>
+        <message>
+            <source>Reload Extension</source>
+            <translation>확장 다시 불러오기</translation>
+        </message>
+        <message>
+            <source>Uninstall</source>
+            <translation>제거</translation>
+        </message>
+        <message>
+            <source>Uninstalled %1.</source>
+            <translation>%1을(를) 제거했습니다.</translation>
+        </message>
+        <message>
+            <source>Remove Development Folder</source>
+            <translation>개발 폴더 제거</translation>
+        </message>
+        <message>
+            <source>Extension Settings</source>
+            <translation>확장 설정</translation>
+        </message>
+        <message>
+            <source>Copy Extension ID</source>
+            <translation>확장 ID 복사</translation>
+        </message>
+        <message>
+            <source>Open Extension Folder</source>
+            <translation>확장 폴더 열기</translation>
+        </message>
+        <message>
+            <source>DEVELOPMENT</source>
+            <translation>개발</translation>
+        </message>
+        <message>
+            <source>INSTALLED</source>
+            <translation>설치됨</translation>
+        </message>
+        <message>
+            <source>WORKSPACE</source>
+            <translation>작업 영역</translation>
+        </message>
+        <message>
+            <source>The extension host is not installed: only themes, snippets, languages and other declarative parts of extensions work.</source>
+            <translation>확장 호스트가 설치되어 있지 않습니다: 테마, 스니펫, 언어 등 확장의 선언적 부분만 동작합니다.</translation>
+        </message>
+        <message>
+            <source>Running extensions is turned off in Settings › Extensions.</source>
+            <translation>설정 › 확장에서 확장 실행이 꺼져 있습니다.</translation>
+        </message>
+        <message>
+            <source>Install Extension</source>
+            <translation>확장 설치</translation>
+        </message>
+        <message>
+            <source>Install from Download Link…</source>
+            <translation>다운로드 링크에서 설치…</translation>
+        </message>
+        <message>
+            <source>Filter extensions (@enabled, @disabled, @dev)</source>
+            <translation>확장 필터 (@enabled, @disabled, @dev)</translation>
+        </message>
+        <message>
+            <source>No extensions are installed. Install an extension you made from a .rytex file or a download link, or create one with New Extension.</source>
+            <translation>설치된 확장이 없습니다. 직접 만든 확장을 .rytex 파일이나 다운로드 링크에서 설치하거나, 새 확장으로 만드세요.</translation>
+        </message>
+        <message>
+            <source>Install from File…</source>
+            <translation>파일에서 설치…</translation>
+        </message>
+        <message>
+            <source>No installed extension matches.</source>
+            <translation>일치하는 설치된 확장이 없습니다.</translation>
+        </message>
+    </context>
+    <context>
         <name>FileActions</name>
         <message>
             <source>Reveal in Finder</source>
@@ -1785,6 +2328,10 @@ Decimal: %3</source>
         <message>
             <source>Plain Text</source>
             <translation>일반 텍스트</translation>
+        </message>
+        <message>
+            <source>Extensions</source>
+            <translation>확장</translation>
         </message>
     </context>
     <context>
@@ -4990,6 +5537,226 @@ Decimal: %3</source>
             <source>Go to a bookmark</source>
             <translation>책갈피로 이동</translation>
         </message>
+        <message>
+            <source>Extensions (Ctrl+Shift+X)</source>
+            <translation>확장 (Ctrl+Shift+X)</translation>
+        </message>
+        <message>
+            <source>Clear Output</source>
+            <translation>출력 지우기</translation>
+        </message>
+        <message>
+            <source>Extension Host</source>
+            <translation>확장 호스트</translation>
+        </message>
+        <message>
+            <source>connect to the internet (%1)</source>
+            <translation>인터넷에 연결 (%1)</translation>
+        </message>
+        <message>
+            <source>run programs on this computer (%1)</source>
+            <translation>이 컴퓨터에서 프로그램 실행 (%1)</translation>
+        </message>
+        <message>
+            <source>read or change files outside the workspace (%1)</source>
+            <translation>작업 영역 밖의 파일 읽기 또는 변경 (%1)</translation>
+        </message>
+        <message>
+            <source>Extension permission</source>
+            <translation>확장 권한</translation>
+        </message>
+        <message>
+            <source>The extension "%1" (%2) wants to %3.</source>
+            <translation>확장 "%1"(%2)이(가) %3하려고 합니다.</translation>
+        </message>
+        <message>
+            <source>Allow only extensions you trust. You can change this later by reinstalling the extension.</source>
+            <translation>신뢰하는 확장만 허용하세요. 나중에 확장을 다시 설치하면 바꿀 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>허용</translation>
+        </message>
+        <message>
+            <source>Deny</source>
+            <translation>거부</translation>
+        </message>
+        <message>
+            <source>E&amp;xtensions</source>
+            <translation>확장(&amp;X)</translation>
+        </message>
+        <message>
+            <source>Extensions</source>
+            <translation>확장</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+X</source>
+            <translation>Ctrl+Shift+X</translation>
+        </message>
+        <message>
+            <source>Extensions: New Extension…</source>
+            <translation>확장: 새 확장…</translation>
+        </message>
+        <message>
+            <source>Extensions: Install from File…</source>
+            <translation>확장: 파일에서 설치…</translation>
+        </message>
+        <message>
+            <source>Extensions: Install from Folder…</source>
+            <translation>확장: 폴더에서 설치…</translation>
+        </message>
+        <message>
+            <source>Extensions: Add Development Folder…</source>
+            <translation>확장: 개발 폴더 추가…</translation>
+        </message>
+        <message>
+            <source>Extensions: Package Extension…</source>
+            <translation>확장: 확장 패키지 만들기…</translation>
+        </message>
+        <message>
+            <source>Reload Extensions</source>
+            <translation>확장 다시 불러오기</translation>
+        </message>
+        <message>
+            <source>Extensions: Show Extension Host Log</source>
+            <translation>확장: 확장 호스트 로그 보기</translation>
+        </message>
+        <message>
+            <source>Extensions: Open Extensions Folder</source>
+            <translation>확장: 확장 폴더 열기</translation>
+        </message>
+        <message>
+            <source>%1: %2</source>
+            <translation>%1: %2</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>새로 고침</translation>
+        </message>
+        <message>
+            <source>command '%1' not found</source>
+            <translation>'%1' 명령을 찾을 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Install Extension</source>
+            <translation>확장 설치</translation>
+        </message>
+        <message>
+            <source>Extensions (*.rytex *.vsix *.zip)</source>
+            <translation>확장 (*.rytex *.vsix *.zip)</translation>
+        </message>
+        <message>
+            <source>Installed %1.</source>
+            <translation>%1을(를) 설치했습니다.</translation>
+        </message>
+        <message>
+            <source>Install Extension from Folder</source>
+            <translation>폴더에서 확장 설치</translation>
+        </message>
+        <message>
+            <source>Add Development Folder</source>
+            <translation>개발 폴더 추가</translation>
+        </message>
+        <message>
+            <source>%1 has no ryte-extension.json or package.json.</source>
+            <translation>%1에 ryte-extension.json 또는 package.json이 없습니다.</translation>
+        </message>
+        <message>
+            <source>Loaded the extension in %1. It reloads whenever its files change.</source>
+            <translation>%1의 확장을 불러왔습니다. 파일이 바뀔 때마다 다시 불러옵니다.</translation>
+        </message>
+        <message>
+            <source>Extensions reloaded.</source>
+            <translation>확장을 다시 불러왔습니다.</translation>
+        </message>
+        <message>
+            <source>Created %1. Edit and save: the extension reloads by itself.</source>
+            <translation>%1을(를) 만들었습니다. 편집하고 저장하면 확장이 자동으로 다시 불러와집니다.</translation>
+        </message>
+        <message>
+            <source>Package Extension</source>
+            <translation>확장 패키지 만들기</translation>
+        </message>
+        <message>
+            <source>RYTE extension (*.rytex)</source>
+            <translation>RYTE 확장 (*.rytex)</translation>
+        </message>
+        <message>
+            <source>Packaged %1. Share the file; RYTE installs it with Extensions › Install from File.</source>
+            <translation>%1 패키지를 만들었습니다. 파일을 공유하면 확장 › 파일에서 설치로 설치할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Packaging failed: %1</source>
+            <translation>패키지 만들기 실패: %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>취소</translation>
+        </message>
+        <message>
+            <source>Select</source>
+            <translation>SELECT</translation>
+        </message>
+        <message>
+            <source>Select an item</source>
+            <translation>항목 선택</translation>
+        </message>
+        <message>
+            <source>Could not open %1</source>
+            <translation>%1을(를) 열 수 없습니다</translation>
+        </message>
+        <message>
+            <source>The editor is closed</source>
+            <translation>에디터가 닫혔습니다</translation>
+        </message>
+        <message>
+            <source>Could not read %1</source>
+            <translation>%1을(를) 읽을 수 없습니다</translation>
+        </message>
+        <message>
+            <source>%1 does not exist</source>
+            <translation>%1이(가) 없습니다</translation>
+        </message>
+        <message>
+            <source>Could not create a document</source>
+            <translation>문서를 만들 수 없습니다</translation>
+        </message>
+        <message>
+            <source>The document is not open</source>
+            <translation>문서가 열려 있지 않습니다</translation>
+        </message>
+        <message>
+            <source>Webviews need Qt WebEngine, which this build of RYTE does not have.</source>
+            <translation>웹뷰에는 Qt WebEngine이 필요한데 이 RYTE 빌드에는 없습니다.</translation>
+        </message>
+        <message>
+            <source>Webviews are not available</source>
+            <translation>웹뷰를 사용할 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Extensions: Install from Download Link…</source>
+            <translation>확장: 다운로드 링크에서 설치…</translation>
+        </message>
+        <message>
+            <source>Install from Download Link</source>
+            <translation>다운로드 링크에서 설치</translation>
+        </message>
+        <message>
+            <source>Address of the extension file (.rytex or .vsix):</source>
+            <translation>확장 파일 주소 (.rytex 또는 .vsix):</translation>
+        </message>
+        <message>
+            <source>Enter an http or https address.</source>
+            <translation>http 또는 https 주소를 입력하세요.</translation>
+        </message>
+        <message>
+            <source>Downloading %1…</source>
+            <translation>%1 다운로드 중…</translation>
+        </message>
+        <message>
+            <source>Could not install: %1</source>
+            <translation>설치할 수 없습니다: %1</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownPreview</name>
@@ -5063,6 +5830,65 @@ Decimal: %3</source>
         <message>
             <source>Full Screen</source>
             <translation>전체 화면</translation>
+        </message>
+    </context>
+    <context>
+        <name>NewExtensionDialog</name>
+        <message>
+            <source>New Extension</source>
+            <translation>새 확장</translation>
+        </message>
+        <message>
+            <source>Pick a template. RYTE creates a ready-to-run extension, adds it as a development folder (it reloads whenever you save) and opens it.</source>
+            <translation>템플릿을 고르세요. RYTE가 바로 실행되는 확장을 만들고, 개발 폴더로 추가하고(저장할 때마다 다시 불러옴) 엽니다.</translation>
+        </message>
+        <message>
+            <source>My Extension</source>
+            <translation>내 확장</translation>
+        </message>
+        <message>
+            <source>Add to this window's workspace</source>
+            <translation>이 창의 작업 영역에 추가</translation>
+        </message>
+        <message>
+            <source>Open in a new window</source>
+            <translation>새 창에서 열기</translation>
+        </message>
+        <message>
+            <source>Display name</source>
+            <translation>표시 이름</translation>
+        </message>
+        <message>
+            <source>Name (ID)</source>
+            <translation>이름 (ID)</translation>
+        </message>
+        <message>
+            <source>Publisher</source>
+            <translation>게시자</translation>
+        </message>
+        <message>
+            <source>Location</source>
+            <translation>위치</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>열기</translation>
+        </message>
+        <message>
+            <source>Create</source>
+            <translation>만들기</translation>
+        </message>
+        <message>
+            <source>The name may only use lower-case letters, digits and dashes.</source>
+            <translation>이름에는 영어 소문자, 숫자, 대시만 쓸 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>The publisher may only use letters, digits and dashes.</source>
+            <translation>게시자에는 영문자, 숫자, 대시만 쓸 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Creates %1 (ID %2).</source>
+            <translation>%1을(를) 만듭니다 (ID %2).</translation>
         </message>
     </context>
     <context>
@@ -9816,6 +10642,50 @@ Requires %1</source>
         <message>
             <source>Additional command-line arguments for ZLS (Zig).</source>
             <translation>ZLS (Zig)에 전달할 추가 명령줄 인수입니다.</translation>
+        </message>
+        <message>
+            <source>Extensions</source>
+            <translation>확장</translation>
+        </message>
+        <message>
+            <source>Run Extensions</source>
+            <translation>확장 실행</translation>
+        </message>
+        <message>
+            <source>Run the JavaScript code of extensions (in a separate process). Off keeps only declarative contributions such as themes, snippets and languages.</source>
+            <translation>확장의 JavaScript 코드를 별도 프로세스에서 실행합니다. 끄면 테마, 스니펫, 언어 같은 선언적 기여만 남습니다.</translation>
+        </message>
+        <message>
+            <source>Reload Development Extensions</source>
+            <translation>개발 확장 다시 불러오기</translation>
+        </message>
+        <message>
+            <source>Reload an extension from a development folder as soon as one of its files changes.</source>
+            <translation>개발 폴더의 확장 파일이 바뀌면 바로 다시 불러옵니다.</translation>
+        </message>
+        <message>
+            <source>Development Folders</source>
+            <translation>개발 폴더</translation>
+        </message>
+        <message>
+            <source>Extension folders loaded from source (extensions you are writing). One folder per line.</source>
+            <translation>소스에서 불러올 확장 폴더(작성 중인 확장). 한 줄에 하나씩.</translation>
+        </message>
+        <message>
+            <source>Workspace Extensions</source>
+            <translation>작업 영역 확장</translation>
+        </message>
+        <message>
+            <source>Load extensions from the .ryte/extensions folder of the open workspace. Only turn this on for projects you trust.</source>
+            <translation>열린 작업 영역의 .ryte/extensions 폴더에서 확장을 불러옵니다. 신뢰하는 프로젝트에서만 켜세요.</translation>
+        </message>
+        <message>
+            <source>Ask Before Granting Permissions</source>
+            <translation>권한을 허용하기 전에 묻기</translation>
+        </message>
+        <message>
+            <source>Ask before an extension uses the network, runs programs or touches files outside the workspace. Off grants the permissions an extension declares.</source>
+            <translation>확장이 네트워크를 쓰거나, 프로그램을 실행하거나, 작업 영역 밖의 파일을 건드리기 전에 묻습니다. 끄면 확장이 선언한 권한을 허용합니다.</translation>
         </message>
     </context>
     <context>

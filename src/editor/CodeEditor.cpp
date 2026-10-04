@@ -1,4 +1,5 @@
 #include "editor/CodeEditor.h"
+#include "extensions/ExtensionManager.h"
 
 #include "editor/Minimap.h"
 #include "editor/Emmet.h"
@@ -129,6 +130,8 @@ int indentWidth(const QString &text, int tabSize)
 }
 
 } // namespace
+
+std::function<void(CodeEditor *editor, QMenu *menu)> CodeEditor::contextMenuHook;
 
 CodeEditor::CodeEditor(QWidget *parent)
 	: QPlainTextEdit(parent)
@@ -1226,8 +1229,112 @@ void CodeEditor::updateExtraSelections()
 		selections << sel;
 	}
 
+	appendExtensionSelections(selections);
 	appendSnippetSelections(selections);
 	setExtraSelections(selections);
+}
+
+void CodeEditor::setExtensionDecorations(const QString &type, const QJsonObject &style, const QList<ExtensionDecoration> &ranges)
+{
+	if (ranges.isEmpty()) {
+		m_extensionDecorations.remove(type);
+	} else {
+		m_extensionDecorations.insert(type, ExtensionDecorationSet { style, ranges });
+	}
+	updateExtraSelections();
+	viewport()->update();
+}
+
+void CodeEditor::removeExtensionDecorations(const QString &type)
+{
+	bool changed = false;
+	for (auto it = m_extensionDecorations.begin(); it != m_extensionDecorations.end();) {
+		if (it.key() == type || (type.endsWith(QLatin1Char('#')) && it.key().startsWith(type))) {
+			it = m_extensionDecorations.erase(it);
+			changed = true;
+		} else {
+			++it;
+		}
+	}
+	if (changed) {
+		updateExtraSelections();
+		viewport()->update();
+	}
+}
+
+void CodeEditor::appendExtensionSelections(QList<QTextEdit::ExtraSelection> &selections) const
+{
+	for (const ExtensionDecorationSet &set : m_extensionDecorations) {
+		const QJsonObject &s = set.style;
+		QTextCharFormat format;
+		const QColor bg = Theme::parseColor(s.value(QStringLiteral("backgroundColor")).toString());
+		const QColor fg = Theme::parseColor(s.value(QStringLiteral("color")).toString());
+		if (bg.isValid()) {
+			format.setBackground(bg);
+		}
+		if (fg.isValid()) {
+			format.setForeground(fg);
+		}
+		const QString weight = s.value(QStringLiteral("fontWeight")).toString();
+		if (weight == QLatin1String("bold") || weight.toInt() >= 600) {
+			format.setFontWeight(QFont::Bold);
+		}
+		if (s.value(QStringLiteral("fontStyle")).toString() == QLatin1String("italic")) {
+			format.setFontItalic(true);
+		}
+		const QString decoration = s.value(QStringLiteral("textDecoration")).toString();
+		if (decoration.contains(QLatin1String("line-through"))) {
+			format.setFontStrikeOut(true);
+		}
+		const QColor border = Theme::parseColor(s.value(QStringLiteral("borderColor")).toString());
+		if (decoration.contains(QLatin1String("underline")) || !s.value(QStringLiteral("border")).toString().isEmpty() || border.isValid()) {
+			format.setUnderlineStyle(decoration.contains(QLatin1String("wavy")) ? QTextCharFormat::WaveUnderline : QTextCharFormat::SingleUnderline);
+			format.setUnderlineColor(border.isValid() ? border : fg);
+		}
+		const bool wholeLine = s.value(QStringLiteral("isWholeLine")).toBool();
+		if (wholeLine) {
+			format.setProperty(QTextFormat::FullWidthSelection, true);
+		}
+		for (const ExtensionDecoration &d : set.ranges) {
+			QTextEdit::ExtraSelection sel;
+			sel.format = format;
+			sel.cursor = d.range;
+			if (wholeLine) {
+				sel.cursor.clearSelection();
+			}
+			selections << sel;
+		}
+	}
+}
+
+void CodeEditor::paintExtensionDecorations(QPainter &p)
+{
+	if (m_extensionDecorations.isEmpty()) {
+		return;
+	}
+	const QRect area = viewport()->rect();
+	QFont font = this->font();
+	font.setItalic(true);
+	p.setFont(font);
+	for (const ExtensionDecorationSet &set : std::as_const(m_extensionDecorations)) {
+		const QColor styleColor = Theme::parseColor(set.style.value(QStringLiteral("afterColor")).toString());
+		const QColor color = styleColor.isValid() ? styleColor : RYTE_THEME.theme().color("textMuted");
+		const QString styleAfter = set.style.value(QStringLiteral("after")).toString();
+		for (const ExtensionDecoration &d : set.ranges) {
+			const QString text = d.after.isEmpty() ? styleAfter : d.after;
+			if (text.isEmpty()) {
+				continue;
+			}
+			QTextCursor end(document());
+			end.setPosition(d.range.selectionEnd());
+			const QRect r = cursorRect(end);
+			if (r.bottom() < area.top() || r.top() > area.bottom()) {
+				continue;
+			}
+			p.setPen(color);
+			p.drawText(QRect(r.right() + 6, r.top(), area.width(), r.height()), Qt::AlignVCenter | Qt::AlignLeft, text);
+		}
+	}
 }
 
 int CodeEditor::positionFor(int line, int character) const
@@ -1320,6 +1427,7 @@ void CodeEditor::paintEvent(QPaintEvent *event)
 	paintTextDecorations(p, event->rect(), false);
 	paintConflictActions(p);
 	paintLspDecorations(p);
+	paintExtensionDecorations(p);
 	paintGhost(p);
 	// Git blame of the cursor line, muted, after its text. Edits shift lines, so only while saved.
 	if (!m_annotations.isEmpty() && !document()->isModified() && m_conflicts.isEmpty()) {
@@ -2518,6 +2626,9 @@ void CodeEditor::contextMenuEvent(QContextMenuEvent *event)
 		menu.addSeparator();
 		menu.addAction(RYTE_THEME.icon(QStringLiteral("image")), tr("Open as Image"), this, [this] { emit openAsImageRequested(m_filePath); });
 	}
+	if (contextMenuHook) {
+		contextMenuHook(this, &menu);
+	}
 	menu.exec(event->globalPos());
 }
 
@@ -2561,19 +2672,54 @@ void CodeEditor::showHover()
 			return;
 		}
 	}
-	if (m_lsp && m_lsp->isReady() && !m_filePath.isEmpty()) {
-		QPointer<CodeEditor> self(this);
-		const QPoint pos = m_hoverPos;
-		m_lsp->requestHover(m_filePath, line, ch, [self, pos, global](QString text) {
-			if (!self || text.isEmpty() || (self->m_hoverPos - pos).manhattanLength() > 6) {
-				return;
+	// Hover messages of extension decorations.
+	const int hoverPosition = c.position();
+	QStringList decorationHovers;
+	for (const ExtensionDecorationSet &set : std::as_const(m_extensionDecorations)) {
+		for (const ExtensionDecoration &d : set.ranges) {
+			if (!d.hover.isEmpty() && hoverPosition >= d.range.selectionStart() && hoverPosition <= d.range.selectionEnd()) {
+				decorationHovers << d.hover;
 			}
+		}
+	}
+	auto &extensions = ExtensionManager::instance();
+	const bool extensionHover = !m_filePath.isEmpty() && extensions.hasProviders(QStringLiteral("hover"), m_lang->id);
+	const bool serverHover = m_lsp && m_lsp->isReady() && !m_filePath.isEmpty();
+	if (!serverHover && !extensionHover) {
+		if (!decorationHovers.isEmpty()) {
+			QToolTip::showText(global, decorationHovers.join(QStringLiteral("\n\n")), this);
+		}
+		return;
+	}
+	// Collects the server's and the extensions' answers, then shows them together.
+	struct Pending {
+		QStringList parts;
+		int remaining = 0;
+	};
+	auto pending = std::make_shared<Pending>();
+	pending->parts = decorationHovers;
+	pending->remaining = (serverHover ? 1 : 0) + (extensionHover ? 1 : 0);
+	QPointer<CodeEditor> self(this);
+	const QPoint pos = m_hoverPos;
+	const auto add = [self, pos, global, pending](QString text) {
+		if (!text.trimmed().isEmpty()) {
 			text.replace(QStringLiteral("```"), QString());
-			if (text.size() > 1500) {
-				text = text.left(1500) + QStringLiteral("…");
-			}
-			QToolTip::showText(global, text.trimmed(), self);
-		});
+			pending->parts << text.trimmed();
+		}
+		if (--pending->remaining > 0 || !self || pending->parts.isEmpty() || (self->m_hoverPos - pos).manhattanLength() > 6) {
+			return;
+		}
+		QString all = pending->parts.join(QStringLiteral("\n\n"));
+		if (all.size() > 1500) {
+			all = all.left(1500) + QStringLiteral("…");
+		}
+		QToolTip::showText(global, all, self);
+	};
+	if (serverHover) {
+		m_lsp->requestHover(m_filePath, line, ch, add);
+	}
+	if (extensionHover) {
+		extensions.hover(m_filePath, m_lang->id, line, ch, add);
 	}
 }
 
@@ -2615,18 +2761,45 @@ void CodeEditor::goTo(Navigation kind)
 
 void CodeEditor::goToDefinition()
 {
+	const QTextCursor c = textCursor();
+	auto &extensions = ExtensionManager::instance();
+	const bool extensionDefinitions = !m_filePath.isEmpty() && extensions.hasProviders(QStringLiteral("definition"), m_lang->id);
+	QPointer<CodeEditor> self(this);
+	const int line = c.blockNumber();
+	const int column = c.positionInBlock();
+	const auto askExtensions = [self, line, column] {
+		if (!self) {
+			return;
+		}
+		ExtensionManager::instance().definitions(self->m_filePath, self->m_lang->id, line, column, [self](QList<LspLocation> locations) {
+			if (!self) {
+				return;
+			}
+			if (locations.isEmpty()) {
+				emit self->statusMessage(tr("No definition found"));
+				return;
+			}
+			emit self->definitionRequested(locations.first().path, locations.first().line, locations.first().character);
+		});
+	};
 	if (!m_lsp || !m_lsp->isReady() || m_filePath.isEmpty()) {
+		if (extensionDefinitions) {
+			askExtensions();
+			return;
+		}
 		emit statusMessage(tr("Go to definition needs a running language server"));
 		return;
 	}
 	syncLsp();
-	const QTextCursor c = textCursor();
-	QPointer<CodeEditor> self(this);
-	m_lsp->requestDefinition(m_filePath, c.blockNumber(), c.positionInBlock(), [self](QList<LspLocation> locations) {
+	m_lsp->requestDefinition(m_filePath, line, column, [self, extensionDefinitions, askExtensions](QList<LspLocation> locations) {
 		if (!self) {
 			return;
 		}
 		if (locations.isEmpty()) {
+			if (extensionDefinitions) {
+				askExtensions();
+				return;
+			}
 			emit self->statusMessage(tr("No definition found"));
 			return;
 		}
@@ -2763,6 +2936,25 @@ void CodeEditor::formatDocument()
 
 void CodeEditor::formatDocument(std::function<void()> done)
 {
+	auto &extensions = ExtensionManager::instance();
+	if ((!m_lsp || !m_lsp->isReady()) && !m_filePath.isEmpty() && extensions.hasProviders(QStringLiteral("formatting"), m_lang->id)) {
+		QPointer<CodeEditor> self(this);
+		extensions.formatting(m_filePath, m_lang->id, m_tabSize, m_insertSpaces, [self, done](QList<LspTextEdit> edits) {
+			if (self && !edits.isEmpty()) {
+				const int keepLine = self->textCursor().blockNumber();
+				const int keepCol = self->textCursor().positionInBlock();
+				self->applyEdits(edits);
+				self->goToLine(keepLine, keepCol);
+				if (!done) {
+					emit self->statusMessage(tr("Document formatted"));
+				}
+			}
+			if (done) {
+				done();
+			}
+		});
+		return;
+	}
 	if (!m_lsp || !m_lsp->isReady() || m_filePath.isEmpty()) {
 		if (done) {
 			done();

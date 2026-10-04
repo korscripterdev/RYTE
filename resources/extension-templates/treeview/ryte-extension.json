@@ -1,0 +1,47 @@
+{
+	"name": "${name}",
+	"publisher": "${publisher}",
+	"displayName": "${displayName}",
+	"description": "Bookmarks of files, in the side bar.",
+	"version": "0.0.1",
+	"engines": { "ryte": "^${ryteVersion}" },
+	"main": "./extension.js",
+	"contributes": {
+		"viewsContainers": {
+			"activitybar": [
+				{ "id": "${name}", "title": "${displayName}", "icon": "$(list-tree)" }
+			]
+		},
+		"views": {
+			"${name}": [
+				{ "id": "${name}.bookmarks", "name": "Bookmarks" },
+				{ "id": "${name}.todos", "name": "TODO Comments" }
+			],
+			"explorer": [
+				{ "id": "${name}.recent", "name": "Recently Opened" }
+			]
+		},
+		"commands": [
+			{ "command": "${name}.add", "title": "Bookmark Active File", "category": "${displayName}", "icon": "plus" },
+			{ "command": "${name}.remove", "title": "Remove Bookmark", "category": "${displayName}", "icon": "trash" },
+			{ "command": "${name}.clear", "title": "Clear Bookmarks", "category": "${displayName}", "icon": "close" },
+			{ "command": "${name}.open", "title": "Open", "category": "${displayName}" }
+		],
+		"menus": {
+			"view/title": [
+				{ "command": "${name}.add", "when": "view == ${name}.bookmarks" },
+				{ "command": "${name}.clear", "when": "view == ${name}.bookmarks" }
+			],
+			"view/item/context": [
+				{ "command": "${name}.remove", "when": "view == ${name}.bookmarks && viewItem == bookmark" }
+			],
+			"explorer/context": [
+				{ "command": "${name}.add", "when": "!explorerResourceIsFolder" }
+			],
+			"commandPalette": [
+				{ "command": "${name}.open", "when": "false" },
+				{ "command": "${name}.remove", "when": "false" }
+			]
+		}
+	}
+}

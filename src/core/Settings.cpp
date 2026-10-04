@@ -68,6 +68,9 @@ QVariant fromJson(const QJsonValue &v, const QString &type)
 		}
 		return out;
 	}
+	if (type == QLatin1String("json")) {
+		return v.toVariant();
+	}
 	if (v.isDouble()) {
 		return QString::number(v.toDouble());
 	}
@@ -87,6 +90,9 @@ QJsonValue toJson(const QVariant &v, const QString &type)
 	}
 	if (type == QLatin1String("list")) {
 		return QJsonArray::fromStringList(v.toStringList());
+	}
+	if (type == QLatin1String("json")) {
+		return QJsonValue::fromVariant(v);
 	}
 	return v.toString();
 }
@@ -372,6 +378,115 @@ Notifier *notifier()
 	return &state().notifier;
 }
 
+void setExtensionDefinitions(const QString &owner, const QList<Definition> &definitions)
+{
+	State &s = state();
+	bool changed = false;
+	for (qsizetype i = s.definitions.size() - 1; i >= 0; --i) {
+		if (!owner.isEmpty() && s.definitions.at(i).owner == owner) {
+			s.definitions.removeAt(i);
+			changed = true;
+		}
+	}
+	for (Definition d : definitions) {
+		d.owner = owner;
+		if (s.index.contains(d.key) && definition(d.key) && definition(d.key)->owner.isEmpty()) {
+			continue; // never replace RYTE's own settings
+		}
+		s.definitions << d;
+		changed = true;
+	}
+	if (!changed) {
+		return;
+	}
+	s.index.clear();
+	QStringList categories;
+	for (int i = 0; i < s.definitions.size(); ++i) {
+		const Definition &d = s.definitions.at(i);
+		s.index.insert(d.key, i);
+		if (!categories.contains(d.category)) {
+			categories << d.category;
+		}
+	}
+	s.categories = categories;
+	emit s.notifier.definitionsChanged();
+}
+
+QJsonValue rawValue(const QString &key, const QString &languageId)
+{
+	State &s = state();
+	if (!languageId.isEmpty()) {
+		const QString block = QStringLiteral("[%1]").arg(languageId);
+		if (s.workspace.value(block).toObject().contains(key)) {
+			return s.workspace.value(block).toObject().value(key);
+		}
+		if (s.values.value(block).toObject().contains(key)) {
+			return s.values.value(block).toObject().value(key);
+		}
+	}
+	if (s.workspace.contains(key)) {
+		return s.workspace.value(key);
+	}
+	if (s.values.contains(key)) {
+		return s.values.value(key);
+	}
+	if (const Definition *def = definition(key)) {
+		return toJson(def->defaultValue, def->type);
+	}
+	return QJsonValue(QJsonValue::Undefined);
+}
+
+void setRawValue(const QString &key, const QJsonValue &v, bool workspace)
+{
+	State &s = state();
+	if (workspace) {
+		const QString path = workspaceSettingsPath();
+		if (path.isEmpty()) {
+			return;
+		}
+		QJsonObject o;
+		QFile in(path);
+		if (in.open(QIODevice::ReadOnly)) {
+			o = QJsonDocument::fromJson(Workspace::stripJsonComments(in.readAll())).object();
+			in.close();
+		}
+		if (v.isUndefined() || v.isNull()) {
+			o.remove(key);
+		} else {
+			o.insert(key, v);
+		}
+		QDir().mkpath(QFileInfo(path).absolutePath());
+		QSaveFile f(path);
+		if (f.open(QIODevice::WriteOnly)) {
+			f.write(QJsonDocument(o).toJson(QJsonDocument::Indented));
+			f.commit();
+		}
+		return; // the workspace watcher reloads and notifies
+	}
+	if (s.values.value(key) == v) {
+		return;
+	}
+	if (v.isUndefined() || v.isNull()) {
+		s.values.remove(key);
+	} else {
+		s.values.insert(key, v);
+	}
+	write();
+	emit s.notifier.changed(key);
+}
+
+QStringList userKeys()
+{
+	State &s = state();
+	QStringList keys = s.values.keys();
+	for (const QString &k : s.workspace.keys()) {
+		if (!keys.contains(k)) {
+			keys << k;
+		}
+	}
+	return keys;
+}
+
 const QList<Definition> &definitions()
 {
 	return state().definitions;
@@ -500,11 +615,17 @@ bool isModified(const QString &key, const QString &languageId)
 
 QString displayTitle(const Definition &def)
 {
+	if (!def.owner.isEmpty()) {
+		return def.title.isEmpty() ? def.key : def.title;
+	}
 	return QCoreApplication::translate("Settings", def.title.toUtf8().constData());
 }
 
 QString displayDescription(const Definition &def)
 {
+	if (!def.owner.isEmpty()) {
+		return def.description;
+	}
 	return QCoreApplication::translate("Settings", def.description.toUtf8().constData());
 }
 

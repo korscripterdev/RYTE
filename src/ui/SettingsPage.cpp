@@ -11,6 +11,9 @@
 #include <QDoubleSpinBox>
 #include <QFontDatabase>
 #include <QHBoxLayout>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
@@ -119,23 +122,12 @@ SettingsPage::SettingsPage(QWidget *parent)
 	m_scroll = new QScrollArea(split);
 	m_scroll->setWidgetResizable(true);
 	m_scroll->setFrameShape(QFrame::NoFrame);
-	auto *content = new QWidget(m_scroll);
-	m_scroll->setWidget(content);
-	auto *list = new QVBoxLayout(content);
-	list->setContentsMargins(8, 0, 16, 24);
-	list->setSpacing(4);
-	buildRows(list);
-	list->addStretch();
+	rebuildRows();
 	split->addWidget(m_categories);
 	split->addWidget(m_scroll);
 	split->setStretchFactor(1, 1);
 	split->setSizes({ 210, 900 });
 	outer->addWidget(split, 1);
-
-	for (const QString &category : Settings::categories()) {
-		auto *item = new QListWidgetItem(Settings::displayCategory(category), m_categories);
-		item->setData(Qt::UserRole, category);
-	}
 
 	auto *filterTimer = new QTimer(this);
 	filterTimer->setSingleShot(true);
@@ -176,7 +168,34 @@ SettingsPage::SettingsPage(QWidget *parent)
 			applyFilter();
 		}
 	});
+	connect(Settings::notifier(), &Settings::Notifier::definitionsChanged, this, [this] {
+		const int y = m_scroll->verticalScrollBar()->value();
+		rebuildRows();
+		applyFilter();
+		m_scroll->verticalScrollBar()->setValue(y);
+	});
 	applyFilter();
+}
+
+void SettingsPage::rebuildRows()
+{
+	m_rows.clear();
+	m_headers.clear();
+	if (QWidget *old = m_scroll->takeWidget()) {
+		old->deleteLater();
+	}
+	auto *content = new QWidget(m_scroll);
+	auto *list = new QVBoxLayout(content);
+	list->setContentsMargins(8, 0, 16, 24);
+	list->setSpacing(4);
+	buildRows(list);
+	list->addStretch();
+	m_scroll->setWidget(content);
+	m_categories->clear();
+	for (const QString &category : Settings::categories()) {
+		auto *item = new QListWidgetItem(Settings::displayCategory(category), m_categories);
+		item->setData(Qt::UserRole, category);
+	}
 }
 
 QString SettingsPage::scope() const
@@ -304,6 +323,38 @@ QWidget *SettingsPage::createControl(Row &row)
 		row.refresh = [this, box, key] { box->setChecked(Settings::value(key, scope()).toBool()); };
 		return box;
 	}
+	if (def->type == QLatin1String("json")) {
+		// Objects and arrays (extension settings): edited as JSON text.
+		auto *edit = new QPlainTextEdit;
+		edit->setFixedWidth(kControlWidth);
+		edit->setFixedHeight(qMax(72, edit->fontMetrics().lineSpacing() * 5 + 12));
+		edit->setFont(RYTE_THEME.editorFont());
+		auto *timer = new QTimer(edit);
+		timer->setSingleShot(true);
+		timer->setInterval(800);
+		connect(edit, &QPlainTextEdit::textChanged, timer, [this, timer] {
+			if (!m_updating) {
+				timer->start();
+			}
+		});
+		connect(timer, &QTimer::timeout, this, [commit, edit] {
+			QJsonParseError error;
+			const QJsonDocument doc = QJsonDocument::fromJson("[" + edit->toPlainText().toUtf8() + "]", &error);
+			if (error.error == QJsonParseError::NoError && doc.array().size() == 1) {
+				commit(doc.array().first().toVariant());
+			}
+		});
+		row.refresh = [this, edit, key] {
+			const QJsonValue v = QJsonValue::fromVariant(Settings::value(key, scope()));
+			const QString text = v.isObject() ? QString::fromUtf8(QJsonDocument(v.toObject()).toJson(QJsonDocument::Indented)).trimmed()
+				: v.isArray() ? QString::fromUtf8(QJsonDocument(v.toArray()).toJson(QJsonDocument::Indented)).trimmed()
+							  : QString::fromUtf8(QJsonDocument(QJsonArray { v }).toJson(QJsonDocument::Compact)).mid(1).chopped(1);
+			if (edit->toPlainText() != text) {
+				edit->setPlainText(text);
+			}
+		};
+		return edit;
+	}
 	if (def->type == QLatin1String("int")) {
 		auto *spin = new QSpinBox;
 		spin->setRange(int(def->minimum), def->maximum > def->minimum ? int(def->maximum) : 1000000);
@@ -329,6 +380,10 @@ QWidget *SettingsPage::createControl(Row &row)
 		auto *combo = new QComboBox;
 		for (const Settings::Option &o : def->options) {
 			combo->addItem(Settings::displayOption(o), o.value);
+			const int i = combo->count() - 1;
+			if (i < def->optionDescriptions.size() && !def->optionDescriptions.at(i).isEmpty()) {
+				combo->setItemData(i, def->optionDescriptions.at(i), Qt::ToolTipRole);
+			}
 		}
 		combo->setMinimumWidth(220);
 		connect(combo, &QComboBox::currentIndexChanged, this, [commit, combo] { commit(combo->currentData()); });

@@ -123,6 +123,31 @@ struct Registry {
 		}
 	}
 
+	// Extension languages: by lower-case file extension / file name, and by id.
+	QHash<QString, QString> extensionByFileExt;
+	QHash<QString, QString> extensionByFileName;
+	QHash<QString, ExtensionLanguage> extensionLanguages;
+	QHash<QString, LanguageDef *> extensionDefs; // languages that exist only through extensions
+
+	void applyExtension(LanguageDef &l, const ExtensionLanguage &e)
+	{
+		for (const QString &ext : e.extensions) {
+			if (!l.extensions.contains(ext)) {
+				l.extensions << ext;
+			}
+		}
+		if (!e.lineComments.isEmpty()) {
+			l.lineComments = e.lineComments;
+		}
+		if (!e.blockCommentStart.isEmpty()) {
+			l.blockCommentStart = e.blockCommentStart;
+			l.blockCommentEnd = e.blockCommentEnd;
+		}
+		if (!e.autoClosePairs.isEmpty()) {
+			l.autoClosePairs = e.autoClosePairs;
+		}
+	}
+
 	LanguageDef *build(const KSyntaxHighlighting::Definition &def)
 	{
 		if (auto *existing = byDefinition.value(def.name())) {
@@ -164,6 +189,9 @@ struct Registry {
 				o.value(QStringLiteral("extension")).toString(), o.value(QStringLiteral("command")).toString() };
 		}
 		l.debug = cfg.value(QStringLiteral("debug")).toObject();
+		if (extensionLanguages.contains(l.id)) {
+			applyExtension(l, extensionLanguages.value(l.id));
+		}
 		byDefinition.insert(def.name(), &l);
 		idToDefinition.insert(l.id, def.name());
 		return &l;
@@ -196,6 +224,23 @@ const LanguageDef &plainText()
 
 const LanguageDef &forFile(const QString &filePath)
 {
+	Registry &r = registry();
+	if (!r.extensionLanguages.isEmpty()) {
+		const QFileInfo info(filePath);
+		QString id = r.extensionByFileName.value(info.fileName().toLower());
+		if (id.isEmpty()) {
+			id = r.extensionByFileExt.value(info.suffix().toLower());
+		}
+		if (id.isEmpty() && !info.completeSuffix().isEmpty()) {
+			id = r.extensionByFileExt.value(info.completeSuffix().toLower());
+		}
+		if (!id.isEmpty()) {
+			const LanguageDef &l = byId(id);
+			if (&l != &plainText()) {
+				return l;
+			}
+		}
+	}
 	const KSyntaxHighlighting::Definition def = repository().definitionForFileName(QFileInfo(filePath).fileName());
 	if (!def.isValid()) {
 		return plainText();
@@ -209,6 +254,9 @@ const LanguageDef &byId(const QString &idOrName)
 		return plainText();
 	}
 	Registry &r = registry();
+	if (LanguageDef *l = r.extensionDefs.value(idOrName)) {
+		return *l;
+	}
 	QString name = r.idToDefinition.value(idOrName, idOrName);
 	KSyntaxHighlighting::Definition def = repository().definitionForName(name);
 	if (!def.isValid()) {
@@ -231,8 +279,85 @@ QList<const LanguageDef *> all()
 			out << registry().build(d);
 		}
 	}
+	for (const LanguageDef *l : std::as_const(registry().extensionDefs)) {
+		out << l;
+	}
 	std::sort(out.begin(), out.end(), [](const LanguageDef *a, const LanguageDef *b) { return a->name.localeAwareCompare(b->name) < 0; });
 	return out;
+}
+
+void setExtensionLanguages(const QList<ExtensionLanguage> &languages)
+{
+	Registry &r = registry();
+	r.extensionByFileExt.clear();
+	r.extensionByFileName.clear();
+	r.extensionLanguages.clear();
+	r.extensionDefs.clear(); // the LanguageDefs stay in storage: open editors may still use them
+	for (const ExtensionLanguage &e : languages) {
+		if (e.id.isEmpty()) {
+			continue;
+		}
+		ExtensionLanguage merged = r.extensionLanguages.value(e.id);
+		merged.id = e.id;
+		if (!e.name.isEmpty()) {
+			merged.name = e.name;
+		}
+		merged.extensions += e.extensions;
+		merged.filenames += e.filenames;
+		if (!e.lineComments.isEmpty()) {
+			merged.lineComments = e.lineComments;
+		}
+		if (!e.blockCommentStart.isEmpty()) {
+			merged.blockCommentStart = e.blockCommentStart;
+			merged.blockCommentEnd = e.blockCommentEnd;
+		}
+		if (!e.autoClosePairs.isEmpty()) {
+			merged.autoClosePairs = e.autoClosePairs;
+		}
+		if (!e.definitionName.isEmpty()) {
+			merged.definitionName = e.definitionName;
+		}
+		r.extensionLanguages.insert(e.id, merged);
+		for (const QString &ext : e.extensions) {
+			r.extensionByFileExt.insert(ext.toLower(), e.id);
+		}
+		for (const QString &name : e.filenames) {
+			r.extensionByFileName.insert(name.toLower(), e.id);
+		}
+	}
+	for (const ExtensionLanguage &e : std::as_const(r.extensionLanguages)) {
+		// A grammar from the extension, or a language RYTE already knows by this id.
+		KSyntaxHighlighting::Definition def;
+		if (!e.definitionName.isEmpty()) {
+			def = repository().definitionForName(e.definitionName);
+		}
+		if (!def.isValid()) {
+			const QString name = r.idToDefinition.value(e.id, e.id);
+			def = repository().definitionForName(name);
+		}
+		if (def.isValid()) {
+			LanguageDef *l = r.build(def);
+			if (l->id != e.id) {
+				r.extensionDefs.insert(e.id, l);
+			}
+			r.applyExtension(*l, e);
+			continue;
+		}
+		LanguageDef &l = r.storage.emplace_back();
+		l.id = e.id;
+		l.name = e.name.isEmpty() ? e.id : e.name;
+		l.section = QCoreApplication::translate("Languages", "Extensions");
+		l.autoClosePairs = r.plain.autoClosePairs;
+		r.applyExtension(l, e);
+		r.extensionDefs.insert(e.id, &l);
+	}
+}
+
+void addSyntaxFolder(const QString &folder)
+{
+	if (!repository().customSearchPaths().contains(folder)) {
+		repository().addCustomSearchPath(folder);
+	}
 }
 
 int count()

@@ -3545,6 +3545,46 @@
 			]
 		},
 		{
+			"name": "Extensions",
+			"settings": [
+				{
+					"key": "extensions.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Run Extensions",
+					"description": "Run the JavaScript code of extensions (in a separate process). Off keeps only declarative contributions such as themes, snippets and languages."
+				},
+				{
+					"key": "extensions.autoReload",
+					"type": "bool",
+					"default": true,
+					"title": "Reload Development Extensions",
+					"description": "Reload an extension from a development folder as soon as one of its files changes."
+				},
+				{
+					"key": "extensions.developmentFolders",
+					"type": "list",
+					"default": [],
+					"title": "Development Folders",
+					"description": "Extension folders loaded from source (extensions you are writing). One folder per line."
+				},
+				{
+					"key": "extensions.allowWorkspaceExtensions",
+					"type": "bool",
+					"default": false,
+					"title": "Workspace Extensions",
+					"description": "Load extensions from the .ryte/extensions folder of the open workspace. Only turn this on for projects you trust."
+				},
+				{
+					"key": "extensions.confirmPermissions",
+					"type": "bool",
+					"default": true,
+					"title": "Ask Before Granting Permissions",
+					"description": "Ask before an extension uses the network, runs programs or touches files outside the workspace. Off grants the permissions an extension declares."
+				}
+			]
+		},
+		{
 			"name": "Python",
 			"settings": [
 				{

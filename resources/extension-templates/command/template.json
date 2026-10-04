@@ -1,0 +1,26 @@
+{
+	"name": {
+		"en": "Command (Hello World)",
+		"ko": "명령 (Hello World)",
+		"ja": "コマンド (Hello World)",
+		"zh_CN": "命令 (Hello World)",
+		"zh_TW": "命令 (Hello World)",
+		"es": "Comando (Hola mundo)",
+		"fr": "Commande (Hello World)",
+		"de": "Befehl (Hello World)",
+		"ru": "Команда (Hello World)",
+		"pt_BR": "Comando (Olá, mundo)"
+	},
+	"description": {
+		"en": "A command with a key binding, a setting, a status bar item and an editor action. The best start.",
+		"ko": "단축키, 설정, 상태 표시줄 항목, 에디터 동작이 있는 명령. 처음 시작하기에 가장 좋습니다.",
+		"ja": "キー割り当て、設定、ステータス バー項目、エディター操作を持つコマンド。最初の一歩に最適です。",
+		"zh_CN": "带快捷键、设置、状态栏项和编辑器操作的命令。最适合入门。",
+		"zh_TW": "帶有快捷鍵、設定、狀態列項目與編輯器動作的命令。最適合入門。",
+		"es": "Un comando con atajo de teclado, un ajuste, un elemento en la barra de estado y una acción del editor. El mejor punto de partida.",
+		"fr": "Une commande avec un raccourci clavier, un paramètre, un élément de barre d'état et une action d'éditeur. Le meilleur point de départ.",
+		"de": "Ein Befehl mit Tastenkürzel, Einstellung, Statusleisteneintrag und Editoraktion. Der beste Einstieg.",
+		"ru": "Команда с сочетанием клавиш, параметром, элементом строки состояния и действием редактора. Лучший старт.",
+		"pt_BR": "Um comando com atalho de teclado, uma configuração, um item na barra de status e uma ação do editor. O melhor começo."
+	}
+}

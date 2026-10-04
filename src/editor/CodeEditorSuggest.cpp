@@ -1,5 +1,6 @@
 // IntelliSense (the suggest widget) and inline suggestions (ghost text).
 #include "editor/CodeEditor.h"
+#include "extensions/ExtensionManager.h"
 
 #include "core/Settings.h"
 #include "editor/CodeHighlighter.h"
@@ -394,6 +395,34 @@ void CodeEditor::triggerCompletion(bool explicitRequest)
 	if (prefix.isEmpty() && !before.isEmpty()) {
 		triggerCharacter = before.right(1);
 	}
+	// Extensions' completion providers answer first; their items join the server's.
+	auto &extensions = ExtensionManager::instance();
+	if (!m_filePath.isEmpty() && extensions.hasProviders(QStringLiteral("completion"), m_lang->id)) {
+		QPointer<CodeEditor> self(this);
+		extensions.completions(m_filePath, m_lang->id, caret.blockNumber(), caret.positionInBlock(), triggerCharacter,
+			[self, requestId, explicitRequest, triggerCharacter](QList<LspCompletionItem> items, bool incomplete) {
+				if (!self || requestId != self->m_completionRequest) {
+					return;
+				}
+				QList<SuggestWidget::Entry> entries;
+				for (const LspCompletionItem &item : items) {
+					SuggestWidget::Entry e;
+					e.item = item;
+					e.source = QStringLiteral("extension");
+					entries << e;
+				}
+				self->completeWith(entries, incomplete, explicitRequest, triggerCharacter, requestId);
+			});
+		return;
+	}
+	completeWith({}, false, explicitRequest, triggerCharacter, requestId);
+}
+
+void CodeEditor::completeWith(const QList<SuggestWidget::Entry> &extensionEntries, bool extensionIncomplete, bool explicitRequest,
+	const QString &triggerCharacter, int requestId)
+{
+	const QTextCursor caret = textCursor();
+	const QString prefix = wordPrefix();
 	if (m_lsp && m_lsp->isReady() && !m_filePath.isEmpty()) {
 		if (m_changeTimer.isActive()) {
 			m_changeTimer.stop();
@@ -403,19 +432,19 @@ void CodeEditor::triggerCompletion(bool explicitRequest)
 		const QStringList triggers = m_lsp->completionTriggerCharacters();
 		m_lsp->requestCompletionList(m_filePath, caret.blockNumber(), caret.positionInBlock(),
 			triggers.contains(triggerCharacter) ? triggerCharacter : QString(),
-			[self, requestId, explicitRequest](QList<LspCompletionItem> items, bool incomplete) {
+			[self, requestId, explicitRequest, extensionEntries, extensionIncomplete](QList<LspCompletionItem> items, bool incomplete) {
 				if (!self || requestId != self->m_completionRequest) {
 					return;
 				}
-				self->m_suggestIncomplete = incomplete;
-				QList<SuggestWidget::Entry> entries;
+				self->m_suggestIncomplete = incomplete || extensionIncomplete;
+				QList<SuggestWidget::Entry> entries = extensionEntries;
 				for (const LspCompletionItem &item : items) {
 					SuggestWidget::Entry e;
 					e.item = item;
 					e.source = QStringLiteral("lsp");
 					entries << e;
 				}
-				const bool serverHasItems = !items.isEmpty();
+				const bool serverHasItems = !items.isEmpty() || !extensionEntries.isEmpty();
 				entries += self->snippetEntries();
 				if (!serverHasItems && Settings::boolValue("editor.wordBasedSuggestions")) {
 					entries += self->wordEntries(self->wordPrefix());
@@ -424,10 +453,13 @@ void CodeEditor::triggerCompletion(bool explicitRequest)
 			});
 		return;
 	}
-	m_suggestIncomplete = false;
-	QList<SuggestWidget::Entry> entries = snippetEntries();
-	entries += wordEntries(prefix);
-	openSuggest(entries, explicitRequest, false);
+	m_suggestIncomplete = extensionIncomplete;
+	QList<SuggestWidget::Entry> entries = extensionEntries;
+	entries += snippetEntries();
+	if (extensionEntries.isEmpty() || Settings::boolValue("editor.wordBasedSuggestions")) {
+		entries += wordEntries(prefix);
+	}
+	openSuggest(entries, explicitRequest, !extensionEntries.isEmpty());
 }
 
 void CodeEditor::showCompletions(const QList<LspCompletionItem> &items, const QString &prefix, bool explicitRequest)
@@ -844,38 +876,64 @@ void CodeEditor::requestInlineSuggest(bool explicitRequest)
 		QPointer<CodeEditor> self(this);
 		m_lsp->requestInlineCompletion(m_filePath, c.blockNumber(), c.positionInBlock(), explicitRequest,
 			[self, serial, position](QList<LspInlineCompletion> items) {
-				if (!self || serial != self->m_inlineSerial || self->textCursor().position() != position || items.isEmpty()) {
-					return;
+				if (self) {
+					self->showInlineItems(items, serial, position);
 				}
-				QStringList server;
-				const QTextCursor caret = self->textCursor();
-				for (const LspInlineCompletion &item : items) {
-					QString text = item.text;
-					if (item.hasRange) {
-						// The proposal replaces the range: keep what goes after the caret.
-						const int start = self->positionFor(item.range.startLine, item.range.startCharacter);
-						const int typedLength = position - start;
-						if (typedLength < 0 || typedLength > text.size()) {
-							continue;
-						}
-						QTextCursor typed(self->document());
-						typed.setPosition(start);
-						typed.setPosition(position, QTextCursor::KeepAnchor);
-						if (!text.startsWith(typed.selectedText())) {
-							continue;
-						}
-						text = text.mid(typedLength);
-					}
-					server << text;
-				}
-				Q_UNUSED(caret)
-				QStringList all = server;
-				if (self->m_ghost.position == position && !self->m_ghost.preview) {
-					all += self->m_ghost.alternatives;
-				}
-				self->setGhost(position, all, false);
 			});
 	}
+	// Extensions' inline completion providers.
+	auto &extensions = ExtensionManager::instance();
+	if (!m_filePath.isEmpty() && extensions.hasProviders(QStringLiteral("inlineCompletion"), m_lang->id)) {
+		const QTextCursor c = textCursor();
+		QPointer<CodeEditor> self(this);
+		extensions.inlineCompletions(m_filePath, m_lang->id, c.blockNumber(), c.positionInBlock(), explicitRequest,
+			[self, serial, position](QList<LspInlineCompletion> items) {
+				if (self) {
+					self->showInlineItems(items, serial, position);
+				}
+			});
+	}
+}
+
+void CodeEditor::showInlineItems(const QList<LspInlineCompletion> &items, int serial, int position)
+{
+	if (serial != m_inlineSerial || textCursor().position() != position || items.isEmpty()) {
+		return;
+	}
+	QStringList proposals;
+	for (const LspInlineCompletion &item : items) {
+		QString text = item.text;
+		if (item.hasRange) {
+			// The proposal replaces the range: keep what goes after the caret.
+			const int start = positionFor(item.range.startLine, item.range.startCharacter);
+			const int typedLength = position - start;
+			if (typedLength < 0 || typedLength > text.size()) {
+				continue;
+			}
+			QTextCursor typed(document());
+			typed.setPosition(start);
+			typed.setPosition(position, QTextCursor::KeepAnchor);
+			if (!text.startsWith(typed.selectedText())) {
+				continue;
+			}
+			text = text.mid(typedLength);
+		}
+		if (!text.isEmpty()) {
+			proposals << text;
+		}
+	}
+	if (proposals.isEmpty()) {
+		return;
+	}
+	QStringList all = proposals;
+	if (m_ghost.position == position && !m_ghost.preview) {
+		for (const QString &t : std::as_const(m_ghost.alternatives)) {
+			if (!all.contains(t)) {
+				all << t;
+			}
+		}
+	}
+	setGhost(position, all, false);
 }
 
 void CodeEditor::requestAiSuggest()

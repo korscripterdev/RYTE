@@ -456,6 +456,14 @@ S("java.memory", "int", 1024, "Java: Server Memory (MB)", "Maximum heap for the 
 S("java.home", "string", "", "Java: JDK", "JDK used to run the Java language server and programs. Empty uses JAVA_HOME / PATH.")
 
 # ---------------------------------------------------------------------------
+category("Extensions")
+S("extensions.enabled", "bool", True, "Run Extensions", "Run the JavaScript code of extensions (in a separate process). Off keeps only declarative contributions such as themes, snippets and languages.")
+S("extensions.autoReload", "bool", True, "Reload Development Extensions", "Reload an extension from a development folder as soon as one of its files changes.")
+S("extensions.developmentFolders", "list", [], "Development Folders", "Extension folders loaded from source (extensions you are writing). One folder per line.")
+S("extensions.allowWorkspaceExtensions", "bool", False, "Workspace Extensions", "Load extensions from the .ryte/extensions folder of the open workspace. Only turn this on for projects you trust.")
+S("extensions.confirmPermissions", "bool", True, "Ask Before Granting Permissions", "Ask before an extension uses the network, runs programs or touches files outside the workspace. Off grants the permissions an extension declares.")
+
+# ---------------------------------------------------------------------------
 category("Python")
 S("python.defaultInterpreterPath", "string", "", "Interpreter", "Python interpreter for running, debugging and analysis. Empty picks one automatically (workspace venv first).")
 S("python.venvFolders", "list", [".venv", "venv", "env", ".env"], "Virtual Environment Folders", "Folder names searched for virtual environments in the workspace.")

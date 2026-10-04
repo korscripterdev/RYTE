@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<!-- KSyntaxHighlighting definition: https://docs.kde.org/stable5/en/kate/katepart/highlight.html
+     itemDatas use RYTE's theme colors: dsKeyword, dsDataType, dsFunction, dsString, dsDecVal,
+     dsComment, dsPreprocessor, dsOperator, dsConstant, dsAnnotation … -->
+<language name="${displayName}" section="Sources" extensions="*.${name}" version="1" kateversion="5.0" author="${publisher}" license="MIT">
+	<highlighting>
+		<list name="keywords">
+			<item>if</item>
+			<item>else</item>
+			<item>while</item>
+			<item>for</item>
+			<item>return</item>
+			<item>fn</item>
+			<item>let</item>
+		</list>
+		<list name="constants">
+			<item>true</item>
+			<item>false</item>
+			<item>nil</item>
+		</list>
+		<contexts>
+			<context name="Normal" attribute="Normal Text" lineEndContext="#stay">
+				<keyword attribute="Keyword" context="#stay" String="keywords"/>
+				<keyword attribute="Constant" context="#stay" String="constants"/>
+				<DetectChar attribute="Comment" context="LineComment" char="#"/>
+				<Detect2Chars attribute="Comment" context="BlockComment" char="/" char1="*" beginRegion="Comment"/>
+				<DetectChar attribute="String" context="String" char="&quot;"/>
+				<Float attribute="Number" context="#stay"/>
+				<Int attribute="Number" context="#stay"/>
+				<RegExpr attribute="Function" context="#stay" String="\b[A-Za-z_][A-Za-z0-9_]*(?=\s*\()"/>
+				<AnyChar attribute="Operator" context="#stay" String="+-*/=&lt;&gt;!&amp;|%"/>
+				<DetectChar attribute="Normal Text" context="#stay" char="{" beginRegion="Brace"/>
+				<DetectChar attribute="Normal Text" context="#stay" char="}" endRegion="Brace"/>
+			</context>
+			<context name="LineComment" attribute="Comment" lineEndContext="#pop">
+				<DetectSpaces/>
+				<IncludeRules context="##Comments"/>
+			</context>
+			<context name="BlockComment" attribute="Comment" lineEndContext="#stay">
+				<Detect2Chars attribute="Comment" context="#pop" char="*" char1="/" endRegion="Comment"/>
+			</context>
+			<context name="String" attribute="String" lineEndContext="#pop">
+				<HlCStringChar attribute="Escape" context="#stay"/>
+				<DetectChar attribute="String" context="#pop" char="&quot;"/>
+			</context>
+		</contexts>
+		<itemDatas>
+			<itemData name="Normal Text" defStyleNum="dsNormal"/>
+			<itemData name="Keyword" defStyleNum="dsKeyword"/>
+			<itemData name="Constant" defStyleNum="dsConstant"/>
+			<itemData name="Function" defStyleNum="dsFunction"/>
+			<itemData name="Number" defStyleNum="dsDecVal"/>
+			<itemData name="String" defStyleNum="dsString"/>
+			<itemData name="Escape" defStyleNum="dsSpecialChar"/>
+			<itemData name="Comment" defStyleNum="dsComment"/>
+			<itemData name="Operator" defStyleNum="dsOperator"/>
+		</itemDatas>
+	</highlighting>
+	<general>
+		<comments>
+			<comment name="singleLine" start="#"/>
+			<comment name="multiLine" start="/*" end="*/" region="Comment"/>
+		</comments>
+		<keywords casesensitive="1"/>
+	</general>
+</language>

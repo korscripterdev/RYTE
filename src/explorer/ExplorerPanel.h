@@ -1,5 +1,7 @@
 #pragma once
 
+#include <functional>
+
 #include <QFileSystemModel>
 #include <QSortFilterProxyModel>
 #include <QWidget>
@@ -38,6 +40,7 @@ private:
 	QString m_sort;
 };
 
+class QMenu;
 class QSplitter;
 class QToolButton;
 
@@ -55,6 +58,8 @@ public:
 	void revealFile(const QString &path);
 	// Collapsible sections around the folder tree, like VS Code's OPEN EDITORS and TIMELINE.
 	QWidget *addSection(const QString &id, const QString &title, QWidget *content, bool above, int height);
+	// Adds extension menu items to the context menu of a file or folder (set by the main window).
+	static std::function<void(QMenu *menu, const QString &path, bool folder)> contextMenuHook;
 
 protected:
 	bool eventFilter(QObject *watched, QEvent *event) override;

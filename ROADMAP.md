@@ -53,6 +53,12 @@ Work is split into phases; each phase ships as a buildable app.
 - Tags, graph view
 - GitHub pull requests & issues (optional)
 
+## ✅ Extensions
+- ✅ Extension host process (QuickJS) with the `ryte` / `vscode` API, contribution points and activation events
+- ✅ Install from file / folder / download link, enable, disable, uninstall, package as `.rytex`
+- ✅ Built-in templates, New Extension wizard, development folders with live reload
+- TextMate grammars, icon themes, sidebar webview views
+
 ## Phase 7 — Polish
 - ✅ UI translations: English + 9 languages (ko, ja, zh_CN, zh_TW, es, fr, de, ru, pt_BR)
 - Accessibility, auto-update, crash reporting

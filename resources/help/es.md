@@ -407,3 +407,14 @@ La lista completa de ajustes con descripción y valor predeterminado está al fi
 - **Ejecutar no hace nada**: abre una carpeta con un archivo de compilación o usa *Ejecutar archivo actual* para archivos sueltos. Lee los mensajes del compilador en el terminal.
 - **Un archivo se abrió como texto ilegible**: ciérralo y vuelve a abrirlo; los binarios muestran un aviso. Usa **Abrir de todos modos** solo con archivos de texto en una codificación inusual.
 - **Todo se ve muy pequeño o grande**: cambia *Tamaño de fuente de la interfaz* en Configuración › Apariencia o el zoom en Configuración › Ventana.
+
+# Extensiones
+
+Las extensiones añaden a RYTE comandos, atajos, menús, ajustes, temas de color, fragmentos, lenguajes, servidores de lenguaje, vistas de la barra lateral, elementos de la barra de estado y páginas web. Usan el mismo formato y los mismos nombres de API que las extensiones de VS Code. **RYTE no trae ninguna extensión**: la vista Extensiones (Ctrl+Shift+X) está vacía hasta que añadas las tuyas.
+
+- **Instalar**: en la vista Extensiones o el menú *Extensiones*, *Instalar desde archivo* (.rytex o .vsix), *Instalar desde carpeta* o *Instalar desde enlace de descarga* (un .rytex que publicaste, p. ej. en GitHub). Desde un script: `RYTE --install-extension archivo.rytex`, `--uninstall-extension publisher.name`, `--list-extensions`.
+- **Administrar**: el engranaje junto a una extensión la habilita o deshabilita, la recarga, la desinstala o abre sus ajustes. Haz clic en una extensión para ver su página: README, lo que aporta, registro de cambios y su registro.
+- **Crea la tuya**: *Extensiones › Nueva extensión…* crea una extensión lista para ejecutarse desde una plantilla (comando, tema de color, fragmentos, soporte de lenguaje, panel webview, vista de árbol, funciones de lenguaje, servidor de lenguaje). Se carga desde su carpeta y se recarga cada vez que guardas; los errores aparecen como notificaciones y en *Salida › Host de extensiones*. `types/ryte.d.ts` sugiere toda la API mientras escribes.
+- **Compartir**: *Extensiones › Empaquetar extensión…* crea un archivo `.rytex` que otros instalan con *Instalar desde archivo*.
+- **Código**: las extensiones se ejecutan en un proceso aparte (`ryte-exthost`), así que una extensión rota no puede congelar RYTE. `require('ryte')` (o `require('vscode')`) da la API; funciona JavaScript moderno, no los módulos de Node.js salvo `path`, `os` y `events`.
+- **Permisos**: antes de que una extensión se conecte a Internet, ejecute un programa o toque archivos fuera del área de trabajo, RYTE te pregunta. Configuración › Extensiones desactiva la ejecución de extensiones o cambia esto.

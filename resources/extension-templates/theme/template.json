@@ -1,0 +1,26 @@
+{
+	"name": {
+		"en": "Color Theme",
+		"ko": "색 테마",
+		"ja": "配色テーマ",
+		"zh_CN": "颜色主题",
+		"zh_TW": "色彩主題",
+		"es": "Tema de color",
+		"fr": "Thème de couleurs",
+		"de": "Farbdesign",
+		"ru": "Цветовая тема",
+		"pt_BR": "Tema de cores"
+	},
+	"description": {
+		"en": "A dark and a light color theme in VS Code's format (no code). Change a color, save, and see it at once.",
+		"ko": "VS Code 형식의 어두운 테마와 밝은 테마 (코드 없음). 색을 바꾸고 저장하면 바로 보입니다.",
+		"ja": "VS Code 形式のダーク / ライト テーマ (コード不要)。色を変えて保存するとすぐ反映されます。",
+		"zh_CN": "VS Code 格式的深色和浅色主题（无需代码）。改颜色并保存即可看到效果。",
+		"zh_TW": "VS Code 格式的深色與淺色主題（無需程式碼）。修改顏色並儲存即可看到效果。",
+		"es": "Un tema oscuro y uno claro en el formato de VS Code (sin código). Cambia un color, guarda y lo ves al instante.",
+		"fr": "Un thème sombre et un thème clair au format VS Code (sans code). Changez une couleur, enregistrez, c'est visible aussitôt.",
+		"de": "Ein dunkles und ein helles Farbdesign im VS-Code-Format (ohne Code). Farbe ändern, speichern, sofort sehen.",
+		"ru": "Тёмная и светлая темы в формате VS Code (без кода). Измените цвет, сохраните — и сразу увидите.",
+		"pt_BR": "Um tema escuro e um claro no formato do VS Code (sem código). Mude uma cor, salve e veja na hora."
+	}
+}

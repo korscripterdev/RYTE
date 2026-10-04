@@ -1,5 +1,7 @@
 #include "ui/ActivityBar.h"
 
+#include <QTimer>
+
 #include "core/Settings.h"
 #include "theme/ThemeManager.h"
 
@@ -81,6 +83,31 @@ QRectF ActivityBar::targetRect() const
 	}
 	const QRect g = m_items.at(m_current)->geometry();
 	return QRectF(1.5, g.top() + 9, 3, g.height() - 18);
+}
+
+void ActivityBar::setItemVisible(int index, bool visible)
+{
+	if (index >= 0 && index < m_items.size()) {
+		m_items[index]->setVisible(visible);
+		QTimer::singleShot(0, this, [this] {
+			m_indicator = targetRect();
+			update();
+		});
+	}
+}
+
+void ActivityBar::setItem(int index, const QString &icon, const QString &tooltip)
+{
+	if (index < 0 || index >= m_items.size()) {
+		return;
+	}
+	m_items[index]->setToolTip(tooltip);
+	for (auto &pair : m_icons) {
+		if (pair.first == m_items[index]) {
+			pair.second = icon;
+		}
+	}
+	refreshIcons();
 }
 
 void ActivityBar::setCurrent(int index, bool animate)

@@ -421,8 +421,10 @@ QString cleanAiText(QString text, const QString &before, const QString &after)
 
 AiProvider &AiProvider::instance()
 {
-	static AiProvider provider;
-	return provider;
+	// Owned by the application (its QObject parent), so it must live on the heap: a static
+	// object would be deleted again by ~QCoreApplication, which aborted on quit.
+	static AiProvider *provider = new AiProvider;
+	return *provider;
 }
 
 AiProvider::AiProvider()

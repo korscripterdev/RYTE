@@ -3679,6 +3679,7 @@
 	"Text to add at the start of each line:": "Текст в начало каждой строки:",
 	"Thai (Windows 874)": "Тайская (Windows 874)",
 	"The CSV needs a header row and at least one data row.": "В CSV нужна строка заголовков и хотя бы одна строка данных.",
+	"The JSON is nested more than %1 levels deep": "JSON вложен глубже %1 уровней",
 	"The Java debug server did not start": "Сервер отладки Java не запустился",
 	"The SCRIPTS section lists npm, make, just, task, cargo and more; double-click to run. The Testing panel finds pytest, Go, Rust, Jest / Vitest and CTest tests, runs all or only failed ones and shows the output. Save the open tabs as a named session, and tabs follow the Git branch you switch to.": "Раздел СКРИПТЫ показывает npm, make, just, task, cargo и другие; двойной щелчок запускает. Панель тестов находит тесты pytest, Go, Rust, Jest / Vitest и CTest, запускает все или только проваленные и показывает вывод. Открытые вкладки можно сохранить как именованный сеанс, а вкладки следуют за выбранной веткой Git.",
 	"The active editor has no file on disk": "У активного редактора нет файла на диске",

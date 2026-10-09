@@ -3600,6 +3600,7 @@
 	"Text to add at the start of each line:": "Texte à ajouter au début de chaque ligne :",
 	"Thai (Windows 874)": "Thaï (Windows 874)",
 	"The CSV needs a header row and at least one data row.": "Le CSV doit avoir une ligne d'en-tête et au moins une ligne de données.",
+	"The JSON is nested more than %1 levels deep": "Le JSON est imbriqué sur plus de %1 niveaux",
 	"The Java debug server did not start": "Le serveur de débogage Java n’a pas démarré",
 	"The SCRIPTS section lists npm, make, just, task, cargo and more; double-click to run. The Testing panel finds pytest, Go, Rust, Jest / Vitest and CTest tests, runs all or only failed ones and shows the output. Save the open tabs as a named session, and tabs follow the Git branch you switch to.": "La section SCRIPTS liste npm, make, just, task, cargo et d’autres ; double-cliquez pour lancer. Le panneau Tests trouve les tests pytest, Go, Rust, Jest / Vitest et CTest, lance tout ou seulement les échecs et affiche la sortie. Enregistrez les onglets ouverts en session nommée ; les onglets suivent la branche Git choisie.",
 	"The active editor has no file on disk": "L'éditeur actif n'a pas de fichier sur le disque",

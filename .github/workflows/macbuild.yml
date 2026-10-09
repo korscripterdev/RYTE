@@ -46,6 +46,9 @@ jobs:
       - name: Build
         run: cmake --build --preset macos-universal
 
+      - name: Unit tests
+        run: ctest --preset macos-universal --output-on-failure
+
       - name: Bundle Qt frameworks
         run: |
           APP=build/Darwin/macos-universal/RYTE.app

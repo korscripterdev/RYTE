@@ -3308,6 +3308,7 @@
 	"Text to add at the start of each line:": false,
 	"Thai (Windows 874)": false,
 	"The CSV needs a header row and at least one data row.": false,
+	"The JSON is nested more than %1 levels deep": false,
 	"The Java debug server did not start": false,
 	"The SCRIPTS section lists npm, make, just, task, cargo and more; double-click to run. The Testing panel finds pytest, Go, Rust, Jest / Vitest and CTest tests, runs all or only failed ones and shows the output. Save the open tabs as a named session, and tabs follow the Git branch you switch to.": false,
 	"The active editor has no file on disk": false,

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "editor/EditorTab.h"
+#include "git/GitGraphLayout.h"
 
 #include <QAbstractScrollArea>
 #include <QDateTime>
@@ -10,20 +11,6 @@ class QLabel;
 class QLineEdit;
 class QTextBrowser;
 class QTreeWidget;
-
-struct GraphCommit
-{
-	QString hash;
-	QStringList parents;
-	QString author;
-	QString email;
-	QDateTime date;
-	QStringList refs; // "HEAD -> main", "origin/main", "tag: v1.0"
-	QString subject;
-	int lane = 0;
-	QStringList before; // what each lane is waiting for above this row
-	QStringList after;  // and below it
-};
 
 // The commits as rows with the branch lines drawn on the left.
 class GraphList : public QAbstractScrollArea

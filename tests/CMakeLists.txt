@@ -1,0 +1,42 @@
+# Unit tests for RYTE's pure logic (parsers, text algorithms, project scanning).
+# Each test compiles only the sources it needs, so the tests build in seconds and don't need
+# the whole application. Run them with: ctest --test-dir build/<os>/<preset> --output-on-failure
+
+set(RYTE_SRC ${CMAKE_SOURCE_DIR}/src)
+
+function(ryte_add_test name)
+	cmake_parse_arguments(T "" "" "SOURCES;LIBS" ${ARGN})
+	qt_add_executable(${name} ${name}.cpp ${T_SOURCES})
+	set_target_properties(${name} PROPERTIES MACOSX_BUNDLE OFF WIN32_EXECUTABLE OFF)
+	target_include_directories(${name} PRIVATE ${RYTE_SRC})
+	target_link_libraries(${name} PRIVATE Qt6::Core Qt6::Test ${T_LIBS})
+	if(MSVC)
+		target_compile_options(${name} PRIVATE /W3 /utf-8 /permissive-)
+	endif()
+	add_test(NAME ${name} COMMAND ${name})
+	set_tests_properties(${name} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endfunction()
+
+ryte_add_test(tst_dataparsers SOURCES
+	${RYTE_SRC}/data/CsvData.cpp
+	${RYTE_SRC}/data/JsonNode.cpp
+	${RYTE_SRC}/http/HttpRequest.cpp
+	${RYTE_SRC}/git/GitGraphLayout.cpp)
+
+set(RYTE_TEXT_LIBS Qt6::Gui)
+if(APPLE)
+	list(APPEND RYTE_TEXT_LIBS iconv)
+endif()
+ryte_add_test(tst_text SOURCES
+	${RYTE_SRC}/core/Diff.cpp
+	${RYTE_SRC}/core/Hangul.cpp
+	${RYTE_SRC}/editor/Fuzzy.cpp
+	${RYTE_SRC}/editor/Emmet.cpp
+	${RYTE_SRC}/editor/CssColor.cpp
+	${RYTE_SRC}/editor/JsonToCode.cpp
+	${RYTE_SRC}/core/TextCodec.cpp
+	LIBS ${RYTE_TEXT_LIBS})
+
+ryte_add_test(tst_project SOURCES
+	${RYTE_SRC}/project/ProjectScripts.cpp
+	${RYTE_SRC}/core/EditorConfig.cpp)

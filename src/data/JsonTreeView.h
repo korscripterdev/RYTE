@@ -1,5 +1,6 @@
 #pragma once
 
+#include "data/JsonNode.h"
 #include "editor/EditorTab.h"
 
 #include <QPointer>
@@ -10,21 +11,6 @@ class QLabel;
 class QLineEdit;
 class QTreeWidget;
 class QTreeWidgetItem;
-
-// A JSON value with where it sits in the text (comments and trailing commas are allowed, like
-// in VS Code's settings files).
-struct JsonNode
-{
-	enum Type { Object, Array, String, Number, Bool, Null };
-	Type type = Null;
-	QString key;      // member name, or the index in an array
-	QString scalar;   // decoded string / the number, true, false or null as written
-	int start = 0;    // the value's characters in the document
-	int end = 0;
-	int line = 0;
-	QList<JsonNode> children;
-	static bool parse(const QString &text, JsonNode *root, QString *error, int *errorPosition);
-};
 
 // The JSON document of an editor as a tree that follows edits: search keys and values, copy a
 // value's path ($.a[0].b) or JSON, edit a scalar in place, jump to it in the source.

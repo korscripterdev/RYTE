@@ -3521,6 +3521,7 @@
 	"Text to add at the start of each line:": "각 줄 앞에 추가할 텍스트:",
 	"Thai (Windows 874)": "태국어(Windows 874)",
 	"The CSV needs a header row and at least one data row.": "CSV에 머리글 행과 데이터 행이 하나 이상 있어야 합니다.",
+	"The JSON is nested more than %1 levels deep": "JSON이 %1단계보다 깊게 중첩되어 있습니다",
 	"The Java debug server did not start": "Java 디버그 서버가 시작되지 않았습니다",
 	"The SCRIPTS section lists npm, make, just, task, cargo and more; double-click to run. The Testing panel finds pytest, Go, Rust, Jest / Vitest and CTest tests, runs all or only failed ones and shows the output. Save the open tabs as a named session, and tabs follow the Git branch you switch to.": "스크립트 섹션에 npm, make, just, task, cargo 등이 나오고 더블 클릭하면 실행됩니다. 테스트 패널은 pytest, Go, Rust, Jest / Vitest, CTest 테스트를 찾아 전부 또는 실패한 것만 실행하고 출력을 보여 줍니다. 열린 탭을 이름 붙인 세션으로 저장할 수 있고, 탭은 바꾼 Git 브랜치를 따라갑니다.",
 	"The active editor has no file on disk": "활성 에디터의 파일이 디스크에 없습니다",

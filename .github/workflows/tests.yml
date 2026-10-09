@@ -1,0 +1,60 @@
+name: Unit tests
+
+# Builds only the test executables (tests/), so it takes a few minutes on every push.
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  QT_VERSION: '6.8.3'
+
+jobs:
+  tests:
+    name: Tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            host: mac
+            arch: clang_64
+          - os: windows-latest
+            host: windows
+            arch: win64_msvc2022_64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: ${{ matrix.host }}
+          target: desktop
+          arch: ${{ matrix.arch }}
+          cache: true
+
+      - name: MSVC developer environment
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Install Ninja
+        if: runner.os == 'macOS'
+        run: brew install ninja
+
+      - name: Configure
+        run: cmake --preset release -DRYTE_WOFF2=OFF -DRYTE_EXTENSION_HOST=OFF -DCMAKE_PREFIX_PATH="${{ env.QT_ROOT_DIR }}"
+
+      - name: Build tests
+        run: cmake --build --preset release --target tst_dataparsers tst_text tst_project
+
+      - name: Run tests
+        run: ctest --preset release --output-on-failure
+
+      - name: Settings schema is up to date
+        run: |
+          python3 scripts/settings_schema.py
+          git diff --exit-code -- resources/settings

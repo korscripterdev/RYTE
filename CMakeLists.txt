@@ -17,6 +17,7 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
 option(RYTE_WOFF2 "Fetch brotli + woff2 to support .woff2 fonts in the font viewer" ON)
+option(RYTE_TESTS "Build the unit tests (ctest)" ON)
 option(RYTE_EXTENSION_HOST "Fetch QuickJS and build ryte-exthost, which runs JavaScript extensions" ON)
 
 find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui Widgets Network Svg Concurrent LinguistTools)
@@ -30,6 +31,8 @@ find_package(Qt6 6.7 QUIET COMPONENTS PdfWidgets)
 find_package(Qt6 6.7 QUIET COMPONENTS PrintSupport)
 # SQLite browser for .db / .sqlite files (Qt SQL with its SQLite driver). Optional.
 find_package(Qt6 6.7 QUIET COMPONENTS Sql)
+# Unit tests (tests/). Optional.
+find_package(Qt6 6.7 QUIET COMPONENTS Test)
 
 qt_standard_project_setup()
 
@@ -363,3 +366,11 @@ endif()
 install(TARGETS ryte
 	BUNDLE DESTINATION .
 	RUNTIME DESTINATION bin)
+
+# ---------------------------------------------------------------------------
+# Unit tests: ctest --test-dir build/<os>/<preset> --output-on-failure
+# ---------------------------------------------------------------------------
+if(RYTE_TESTS AND TARGET Qt6::Test)
+	enable_testing()
+	add_subdirectory(tests)
+endif()

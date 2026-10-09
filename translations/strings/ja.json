@@ -3521,6 +3521,7 @@
 	"Text to add at the start of each line:": "各行の先頭に追加するテキスト:",
 	"Thai (Windows 874)": "タイ語 (Windows 874)",
 	"The CSV needs a header row and at least one data row.": "CSV にはヘッダー行と 1 行以上のデータ行が必要です。",
+	"The JSON is nested more than %1 levels deep": "JSON の入れ子が %1 階層を超えています",
 	"The Java debug server did not start": "Java デバッグサーバーが起動しませんでした",
 	"The SCRIPTS section lists npm, make, just, task, cargo and more; double-click to run. The Testing panel finds pytest, Go, Rust, Jest / Vitest and CTest tests, runs all or only failed ones and shows the output. Save the open tabs as a named session, and tabs follow the Git branch you switch to.": "スクリプトセクションに npm、make、just、task、cargo などが並び、ダブルクリックで実行できます。テストパネルは pytest、Go、Rust、Jest / Vitest、CTest のテストを見つけ、すべてまたは失敗したものだけを実行して出力を表示します。開いているタブを名前付きセッションとして保存でき、タブは切り替えた Git ブランチに追従します。",
 	"The active editor has no file on disk": "アクティブなエディターにはディスク上のファイルがありません",

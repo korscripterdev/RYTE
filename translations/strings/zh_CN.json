@@ -3521,6 +3521,7 @@
 	"Text to add at the start of each line:": "要添加到每行开头的文本:",
 	"Thai (Windows 874)": "泰语 (Windows 874)",
 	"The CSV needs a header row and at least one data row.": "CSV 需要一个标题行和至少一个数据行。",
+	"The JSON is nested more than %1 levels deep": "JSON 嵌套超过 %1 层",
 	"The Java debug server did not start": "Java 调试服务器未启动",
 	"The SCRIPTS section lists npm, make, just, task, cargo and more; double-click to run. The Testing panel finds pytest, Go, Rust, Jest / Vitest and CTest tests, runs all or only failed ones and shows the output. Save the open tabs as a named session, and tabs follow the Git branch you switch to.": "脚本部分列出 npm、make、just、task、cargo 等，双击即可运行。测试面板会查找 pytest、Go、Rust、Jest / Vitest 和 CTest 测试，运行全部或仅失败的测试并显示输出。可将打开的标签页保存为命名会话，标签页还会跟随切换的 Git 分支。",
 	"The active editor has no file on disk": "当前编辑器没有磁盘上的文件",

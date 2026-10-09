@@ -480,7 +480,18 @@ private:
 	bool lspDecorationClicked(const QPoint &pos);
 	bool lspDecorationHovered(const QPoint &pos);
 	void documentEdited(int position);
+	// Occurrences of the symbol at the cursor from the language server (documentHighlight);
+	// without a server the word under the cursor is highlighted by matching text.
+	void scheduleServerHighlights();
+	void requestServerHighlights();
+	bool hasServerHighlights() const;
 	QTimer m_decorationTimer;
+	QTimer m_highlightTimer;
+	struct ServerHighlight {
+		QTextCursor range; // follows edits
+		bool write = false;
+	};
+	QList<ServerHighlight> m_serverHighlights;
 	QList<LspInlayHint> m_inlayHints;
 	QList<LspCodeLens> m_codeLenses;
 	struct LensRect

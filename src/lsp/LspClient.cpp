@@ -93,6 +93,7 @@ void LspClient::start()
 				{ "parameterInformation", QJsonObject { { "labelOffsetSupport", true } } },
 				{ "documentationFormat", QJsonArray { "plaintext", "markdown" } } } } } },
 			{ "references", QJsonObject {} },
+			{ "documentHighlight", QJsonObject { { "dynamicRegistration", false } } },
 			{ "rename", QJsonObject { { "prepareSupport", false } } },
 			{ "codeAction", QJsonObject { { "codeActionLiteralSupport", QJsonObject {
 				{ "codeActionKind", QJsonObject { { "valueSet", QJsonArray { "", "quickfix", "refactor", "refactor.extract",
@@ -720,6 +721,21 @@ void LspClient::requestReferences(const QString &path, int line, int character, 
 	QJsonObject params = textDocumentPosition(path, line, character);
 	params["context"] = QJsonObject { { "includeDeclaration", true } };
 	sendRequest(QStringLiteral("textDocument/references"), params, [callback](const QJsonValue &result) { callback(parseLocations(result)); });
+}
+
+void LspClient::requestDocumentHighlights(const QString &path, int line, int character, std::function<void(QList<LspHighlight>)> callback)
+{
+	sendRequest(QStringLiteral("textDocument/documentHighlight"), textDocumentPosition(path, line, character), [callback](const QJsonValue &result) {
+		QList<LspHighlight> out;
+		for (const QJsonValue &v : result.toArray()) {
+			const QJsonObject range = v.toObject().value(QStringLiteral("range")).toObject();
+			const QJsonObject start = range.value(QStringLiteral("start")).toObject();
+			const QJsonObject end = range.value(QStringLiteral("end")).toObject();
+			out << LspHighlight { start.value(QStringLiteral("line")).toInt(), start.value(QStringLiteral("character")).toInt(),
+				end.value(QStringLiteral("line")).toInt(), end.value(QStringLiteral("character")).toInt(), v.toObject().value(QStringLiteral("kind")).toInt(1) };
+		}
+		callback(out);
+	});
 }
 
 void LspClient::requestRename(const QString &path, int line, int character, const QString &newName, std::function<void(LspWorkspaceEdit, QString)> callback)

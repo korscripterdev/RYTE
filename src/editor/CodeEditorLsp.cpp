@@ -86,6 +86,58 @@ void CodeEditor::refreshLspDecorations()
 	requestCodeLenses();
 }
 
+void CodeEditor::scheduleServerHighlights()
+{
+	// Keep the current ones while the cursor stays inside one of them (moving within the word).
+	const int pos = textCursor().position();
+	for (const ServerHighlight &h : std::as_const(m_serverHighlights)) {
+		if (pos >= h.range.selectionStart() && pos <= h.range.selectionEnd() && !textCursor().hasSelection()) {
+			return;
+		}
+	}
+	m_serverHighlights.clear();
+	if (m_wordHighlight && m_lsp && !m_filePath.isEmpty() && m_lsp->hasCapability(QStringLiteral("documentHighlightProvider"))
+		&& !textCursor().hasSelection() && m_extraCursors.isEmpty()) {
+		m_highlightTimer.start();
+	}
+}
+
+void CodeEditor::requestServerHighlights()
+{
+	if (!m_lsp || !m_lsp->isReady() || m_filePath.isEmpty() || textCursor().hasSelection()) {
+		return;
+	}
+	if (m_changeTimer.isActive()) {
+		// The server must have the text the positions refer to.
+		m_changeTimer.stop();
+		syncLsp();
+	}
+	const QTextCursor c = textCursor();
+	const int position = c.position();
+	const int serial = m_editSerial;
+	QPointer<CodeEditor> self(this);
+	m_lsp->requestDocumentHighlights(m_filePath, c.blockNumber(), c.positionInBlock(), [self, position, serial](QList<LspHighlight> highlights) {
+		if (!self || self->m_editSerial != serial || self->textCursor().position() != position) {
+			return; // the text or the cursor moved on
+		}
+		self->m_serverHighlights.clear();
+		for (const LspHighlight &h : std::as_const(highlights)) {
+			QTextCursor range(self->document());
+			range.setPosition(self->positionFor(h.line, h.character));
+			range.setPosition(self->positionFor(h.endLine, h.endCharacter), QTextCursor::KeepAnchor);
+			if (range.hasSelection()) {
+				self->m_serverHighlights << ServerHighlight { range, h.kind == 3 };
+			}
+		}
+		self->updateExtraSelections();
+	});
+}
+
+bool CodeEditor::hasServerHighlights() const
+{
+	return !m_serverHighlights.isEmpty();
+}
+
 void CodeEditor::clearLspDecorations()
 {
 	m_inlayHints.clear();
@@ -184,6 +236,7 @@ void CodeEditor::requestCodeLenses()
 
 void CodeEditor::documentEdited(int position)
 {
+	m_serverHighlights.clear(); // positions from before the edit
 	m_lastEdit = QTextCursor(document());
 	m_lastEdit.setPosition(qBound(0, position, document()->characterCount() - 1));
 	const int count = blockCount();

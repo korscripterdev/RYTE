@@ -59,6 +59,15 @@ struct LspLocation {
 	int endCharacter = 0;
 };
 
+// textDocument/documentHighlight: where the symbol at a position is used (kind 2 read, 3 write).
+struct LspHighlight {
+	int line = 0;
+	int character = 0;
+	int endLine = 0;
+	int endCharacter = 0;
+	int kind = 1;
+};
+
 struct LspSymbol {
 	QString name;
 	QString detail;
@@ -168,6 +177,8 @@ public:
 	void requestSymbols(const QString &path, std::function<void(QList<LspSymbol>)> callback);
 	void requestSignatureHelp(const QString &path, int line, int character, std::function<void(QList<LspSignature>, int)> callback);
 	void requestReferences(const QString &path, int line, int character, std::function<void(QList<LspLocation>)> callback);
+	void requestDocumentHighlights(const QString &path, int line, int character, std::function<void(QList<LspHighlight>)> callback);
+
 	void requestRename(const QString &path, int line, int character, const QString &newName, std::function<void(LspWorkspaceEdit, QString)> callback);
 	void requestCodeActions(const QString &path, int line, int character, int endLine, int endCharacter,
 		const QList<LspDiagnostic> &diagnostics, std::function<void(QList<LspCodeAction>)> callback);

@@ -194,6 +194,9 @@ CodeEditor::CodeEditor(QWidget *parent)
 	m_changeTimer.setSingleShot(true);
 	m_changeTimer.setInterval(250);
 	connect(&m_changeTimer, &QTimer::timeout, this, &CodeEditor::syncLsp);
+	m_highlightTimer.setSingleShot(true);
+	m_highlightTimer.setInterval(220);
+	connect(&m_highlightTimer, &QTimer::timeout, this, &CodeEditor::requestServerHighlights);
 	m_decorationTimer.setSingleShot(true);
 	m_decorationTimer.setInterval(350);
 	connect(&m_decorationTimer, &QTimer::timeout, this, &CodeEditor::refreshLspDecorations);
@@ -1118,6 +1121,7 @@ void CodeEditor::onCursorMoved()
 	if (!m_annotations.isEmpty()) {
 		viewport()->update();
 	}
+	scheduleServerHighlights();
 	updateExtraSelections();
 	keepSurroundingLines();
 	if (m_focusMode) {
@@ -1192,8 +1196,26 @@ void CodeEditor::updateExtraSelections()
 		}
 	}
 
-	// Occurrences of the word under the cursor (visible area only).
-	if (m_wordHighlight && !textCursor().hasSelection() && m_extraCursors.isEmpty()) {
+	// Occurrences of the symbol from the language server, reads and writes told apart.
+	if (m_wordHighlight && hasServerHighlights()) {
+		QColor read = t.color("selection");
+		read.setAlpha(qMax(24, read.alpha() / 2));
+		QColor write = t.color("selection");
+		write.setAlpha(qMin(255, qMax(48, int(write.alpha() * 0.9))));
+		for (const ServerHighlight &h : std::as_const(m_serverHighlights)) {
+			QTextEdit::ExtraSelection sel;
+			sel.format.setBackground(h.write ? write : read);
+			if (h.write) {
+				sel.format.setFontUnderline(true);
+				sel.format.setUnderlineColor(t.color("accent"));
+			}
+			sel.cursor = h.range;
+			selections << sel;
+		}
+	}
+	// Occurrences of the word under the cursor (visible area only), when no server answers that.
+	if (m_wordHighlight && !hasServerHighlights() && !(m_lsp && m_lsp->hasCapability(QStringLiteral("documentHighlightProvider")))
+		&& !textCursor().hasSelection() && m_extraCursors.isEmpty()) {
 		const QString word = wordUnderCursor();
 		if (word.size() >= 2 && (word.at(0).isLetter() || word.at(0) == QLatin1Char('_'))) {
 			const QRegularExpression re(QStringLiteral("\\b%1\\b").arg(QRegularExpression::escape(word)));

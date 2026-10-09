@@ -17,6 +17,49 @@
         </message>
     </context>
     <context>
+        <name>BreakpointDialog</name>
+        <message>
+            <source>Breakpoint on Line %1</source>
+            <translation>%1행의 중단점</translation>
+        </message>
+        <message>
+            <source>Expression</source>
+            <translation>식</translation>
+        </message>
+        <message>
+            <source>Hit Count</source>
+            <translation>적중 횟수</translation>
+        </message>
+        <message>
+            <source>Log Message</source>
+            <translation>로그 메시지</translation>
+        </message>
+        <message>
+            <source>Break when the expression is true, e.g. count &gt; 10</source>
+            <translation>식이 참일 때 멈춤, 예: count &gt; 10</translation>
+        </message>
+        <message>
+            <source>The expression is evaluated by the debugger in the program's language.</source>
+            <translation>식은 디버거가 프로그램의 언어로 계산합니다.</translation>
+        </message>
+        <message>
+            <source>Break after this many hits, e.g. 5</source>
+            <translation>이만큼 도달한 뒤 멈춤, 예: 5</translation>
+        </message>
+        <message>
+            <source>debugpy and lldb-dap also accept forms like &gt;= 10 or % 3 (every third hit).</source>
+            <translation>debugpy와 lldb-dap은 &gt;= 10, % 3(세 번째마다) 같은 형식도 받습니다.</translation>
+        </message>
+        <message>
+            <source>Message to log, e.g. i = {i}, name = {user.name}</source>
+            <translation>출력할 메시지, 예: i = {i}, name = {user.name}</translation>
+        </message>
+        <message>
+            <source>A logpoint prints to the Debug Console instead of stopping; expressions in { } are filled in.</source>
+            <translation>로그 지점은 멈추지 않고 디버그 콘솔에 출력합니다. { } 안의 식은 값으로 바뀝니다.</translation>
+        </message>
+    </context>
+    <context>
         <name>BrowserTab</name>
         <message>
             <source>Back (Alt+Left)</source>
@@ -397,6 +440,38 @@ Ctrl+. 로 빠른 수정</translation>
             <translation>디스크 버전 사용</translation>
         </message>
         <message>
+            <source>Edit Logpoint…</source>
+            <translation>로그 지점 편집…</translation>
+        </message>
+        <message>
+            <source>Edit Breakpoint…</source>
+            <translation>중단점 편집…</translation>
+        </message>
+        <message>
+            <source>Disable Breakpoint</source>
+            <translation>중단점 사용 안 함</translation>
+        </message>
+        <message>
+            <source>Enable Breakpoint</source>
+            <translation>중단점 사용</translation>
+        </message>
+        <message>
+            <source>Remove Breakpoint</source>
+            <translation>중단점 제거</translation>
+        </message>
+        <message>
+            <source>Add Breakpoint</source>
+            <translation>중단점 추가</translation>
+        </message>
+        <message>
+            <source>Add Conditional Breakpoint…</source>
+            <translation>조건부 중단점 추가…</translation>
+        </message>
+        <message>
+            <source>Add Logpoint…</source>
+            <translation>로그 지점 추가…</translation>
+        </message>
+        <message>
             <source>This file is %1 MB, larger than the limit set in Settings (Files &gt; Largest File to Open).</source>
             <translation>이 파일은 %1MB로, 설정의 한도(파일 &gt; 열 수 있는 최대 파일 크기)보다 큽니다.</translation>
         </message>
@@ -607,8 +682,16 @@ Ctrl+. 로 빠른 수정</translation>
             <translation>알 수 없는 디버그 어댑터: %1</translation>
         </message>
         <message>
+            <source>RYTE can't debug "%1" configurations yet (supported: python / debugpy, lldb-dap / cppdbg / gdb, coreclr)</source>
+            <translation>RYTE는 아직 "%1" 구성을 디버깅할 수 없습니다(지원: python / debugpy, lldb-dap / cppdbg / gdb, coreclr)</translation>
+        </message>
+        <message>
             <source>No native debugger found. Install LLVM (lldb-dap) or GDB 14 or newer and make sure it is on PATH.</source>
             <translation>네이티브 디버거를 찾을 수 없습니다. LLVM(lldb-dap) 또는 GDB 14 이상을 설치하고 PATH에 있는지 확인하세요.</translation>
+        </message>
+        <message>
+            <source>The program to debug does not exist: %1 (build it first, or set "preLaunchTask")</source>
+            <translation>디버깅할 프로그램이 없습니다: %1 (먼저 빌드하거나 "preLaunchTask"를 설정하세요)</translation>
         </message>
         <message>
             <source>No compiler found to build %1 for debugging</source>
@@ -742,16 +825,12 @@ Ctrl+. 로 빠른 수정</translation>
             <translation>조사식</translation>
         </message>
         <message>
-            <source>Edit Condition…</source>
-            <translation>조건 편집…</translation>
+            <source>Edit Breakpoint…</source>
+            <translation>중단점 편집…</translation>
         </message>
         <message>
-            <source>Breakpoint Condition</source>
-            <translation>중단점 조건</translation>
-        </message>
-        <message>
-            <source>Break when this expression is true</source>
-            <translation>이 식이 참일 때 중단</translation>
+            <source>hit %1</source>
+            <translation>적중 %1</translation>
         </message>
         <message>
             <source>Remove Breakpoint</source>
@@ -780,6 +859,10 @@ Ctrl+. 로 빠른 수정</translation>
         <message>
             <source>paused</source>
             <translation>일시 중지됨</translation>
+        </message>
+        <message>
+            <source>log: %1</source>
+            <translation>로그: %1</translation>
         </message>
         <message>
             <source>when %1</source>
@@ -4415,6 +4498,14 @@ Decimal: %3</source>
             <translation>F5</translation>
         </message>
         <message>
+            <source>Debug: Select and Start Debugging…</source>
+            <translation>디버그: 구성 선택 후 디버깅 시작…</translation>
+        </message>
+        <message>
+            <source>Debug: Open launch.json</source>
+            <translation>디버그: launch.json 열기</translation>
+        </message>
+        <message>
             <source>Run Current File</source>
             <translation>현재 파일 실행</translation>
         </message>
@@ -5003,6 +5094,46 @@ Decimal: %3</source>
             <translation>%1 파일은 아직 디버깅할 수 없습니다</translation>
         </message>
         <message>
+            <source>launch.json has an error: %1</source>
+            <translation>launch.json에 오류가 있습니다: %1</translation>
+        </message>
+        <message>
+            <source>There is no debug configuration named "%1" in launch.json</source>
+            <translation>launch.json에 "%1" 디버그 구성이 없습니다</translation>
+        </message>
+        <message>
+            <source>preLaunchTask "%1" was not found in tasks.json</source>
+            <translation>tasks.json에서 preLaunchTask "%1"을(를) 찾지 못했습니다</translation>
+        </message>
+        <message>
+            <source>Running "%1" before debugging…</source>
+            <translation>디버깅 전에 "%1" 실행 중…</translation>
+        </message>
+        <message>
+            <source>Open a folder to use its launch.json</source>
+            <translation>launch.json을 쓰려면 폴더를 여세요</translation>
+        </message>
+        <message>
+            <source> · attach</source>
+            <translation> · 연결</translation>
+        </message>
+        <message>
+            <source> · last used</source>
+            <translation> · 마지막 사용</translation>
+        </message>
+        <message>
+            <source>Current File</source>
+            <translation>현재 파일</translation>
+        </message>
+        <message>
+            <source>Add Configuration…</source>
+            <translation>구성 추가…</translation>
+        </message>
+        <message>
+            <source>Select the debug configuration to start</source>
+            <translation>시작할 디버그 구성을 선택하세요</translation>
+        </message>
+        <message>
             <source>preparing</source>
             <translation>준비 중</translation>
         </message>
@@ -5017,6 +5148,10 @@ Decimal: %3</source>
         <message>
             <source>Debugging %1 (%2)</source>
             <translation>%1 디버깅 중(%2)</translation>
+        </message>
+        <message>
+            <source>preLaunchTask "%1" failed (exit code %2); debugging was not started</source>
+            <translation>preLaunchTask "%1"이(가) 실패해(종료 코드 %2) 디버깅을 시작하지 않았습니다</translation>
         </message>
         <message>
             <source>Looking for Python interpreters…</source>
@@ -13673,6 +13808,14 @@ Requires %1</source>
         <message>
             <source>Step only through your own code with debugpy.</source>
             <translation>debugpy로 내 코드만 단계 실행합니다.</translation>
+        </message>
+        <message>
+            <source>Inline Values</source>
+            <translation>인라인 값</translation>
+        </message>
+        <message>
+            <source>While paused, show the values of local variables at the end of the lines that use them.</source>
+            <translation>일시 중지된 동안 지역 변수의 값을 그 변수를 쓰는 줄 끝에 보여 줍니다.</translation>
         </message>
         <message>
             <source>Console Font Size</source>

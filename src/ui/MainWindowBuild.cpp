@@ -12,6 +12,7 @@
 #include "debug/DebugManager.h"
 #include "debug/DebugPanel.h"
 #include "debug/DebugToolbar.h"
+#include "debug/LaunchConfig.h"
 #include "editor/CodeEditor.h"
 #include "editor/CodeEditorTab.h"
 #include "editor/ImageViewer.h"
@@ -74,6 +75,7 @@
 #include <QCheckBox>
 #include <QClipboard>
 #include <QCloseEvent>
+#include <QCryptographicHash>
 #include <QDesktopServices>
 #include <QDir>
 #include <QDirIterator>
@@ -150,6 +152,12 @@ void MainWindow::runProject(int action)
 }
 
 namespace {
+
+// Where the last launch.json configuration picked in a folder is remembered.
+QString debugConfigurationKey(const QString &root)
+{
+	return QStringLiteral("debug/configuration/") + QString::fromLatin1(QCryptographicHash::hash(root.toUtf8(), QCryptographicHash::Sha1).toHex());
+}
 
 Tasks::Context taskContext(const QString &root, CodeEditorTab *tab)
 {
@@ -280,6 +288,12 @@ void MainWindow::startDebugging()
 		debug.continueExecution();
 		return;
 	}
+	// The launch.json configuration picked last in this folder, when it still exists.
+	const QString remembered = QSettings().value(debugConfigurationKey(m_root)).toString();
+	if (!m_root.isEmpty() && !remembered.isEmpty() && LaunchConfig::find(LaunchConfig::load(m_root), remembered)) {
+		startDebugConfiguration(remembered);
+		return;
+	}
 	auto *tab = currentCodeTab();
 	if (!tab || tab->filePath().isEmpty()) {
 		showSidePanel(DebugPanelIndex);
@@ -290,6 +304,12 @@ void MainWindow::startDebugging()
 		notify(tr("Debugging isn't available for %1 files yet").arg(tab->editor()->language().name), Toast::Warning);
 		return;
 	}
+	prepareDebugView();
+	debug.start(tab->filePath(), m_root);
+}
+
+void MainWindow::prepareDebugView()
+{
 	if (Settings::boolValue("debug.saveBeforeStart")) {
 		saveAll();
 	}
@@ -300,7 +320,78 @@ void MainWindow::startDebugging()
 	if (Settings::boolValue("debug.openDebugConsole")) {
 		showBottomTab(DebugConsoleTab);
 	}
-	debug.start(tab->filePath(), m_root);
+}
+
+void MainWindow::startDebugConfiguration(const QString &name)
+{
+	QString error;
+	const QList<LaunchConfig::Configuration> configurations = LaunchConfig::load(m_root, &error);
+	if (!error.isEmpty()) {
+		notify(tr("launch.json has an error: %1").arg(error), Toast::Error);
+		return;
+	}
+	const LaunchConfig::Configuration *config = LaunchConfig::find(configurations, name);
+	if (!config) {
+		notify(tr("There is no debug configuration named \"%1\" in launch.json").arg(name), Toast::Warning);
+		return;
+	}
+	QSettings().setValue(debugConfigurationKey(m_root), name);
+	const QString preLaunchTask = config->raw.value(QStringLiteral("preLaunchTask")).toString();
+	if (!preLaunchTask.isEmpty()) {
+		// Debugging starts when the task's command finishes without an error (publishProblems).
+		if (!runTask(preLaunchTask)) {
+			notify(tr("preLaunchTask \"%1\" was not found in tasks.json").arg(preLaunchTask), Toast::Error);
+			return;
+		}
+		m_debugAfterTask = { preLaunchTask, name };
+		notify(tr("Running \"%1\" before debugging…").arg(preLaunchTask));
+		return;
+	}
+	prepareDebugView();
+	DebugManager::instance().startConfiguration(LaunchConfig::substitute(config->raw, taskContext(m_root, currentCodeTab())), m_root);
+}
+
+void MainWindow::debugConfigurationPicker()
+{
+	if (m_root.isEmpty()) {
+		notify(tr("Open a folder to use its launch.json"), Toast::Warning);
+		return;
+	}
+	QList<PaletteItem> items;
+	const QString remembered = QSettings().value(debugConfigurationKey(m_root)).toString();
+	for (const LaunchConfig::Configuration &c : LaunchConfig::load(m_root)) {
+		const QString name = c.name;
+		const QString detail = c.type + (c.request == QLatin1String("attach") ? tr(" · attach") : QString()) + (name == remembered ? tr(" · last used") : QString());
+		items << PaletteItem { name, detail, QStringLiteral("bug"), [this, name] { startDebugConfiguration(name); } };
+	}
+	if (auto *tab = currentCodeTab(); tab && !tab->filePath().isEmpty()) {
+		items << PaletteItem { tr("Current File"), QFileInfo(tab->filePath()).fileName(), QStringLiteral("play"), [this] {
+			QSettings().remove(debugConfigurationKey(m_root));
+			startDebugging();
+		} };
+	}
+	items << PaletteItem { tr("Add Configuration…"), LaunchConfig::filePath(m_root), QStringLiteral("settings"), [this] { openLaunchJson(); } };
+	m_palette->open(items, tr("Select the debug configuration to start"));
+}
+
+void MainWindow::openLaunchJson()
+{
+	if (m_root.isEmpty()) {
+		notify(tr("Open a folder to use its launch.json"), Toast::Warning);
+		return;
+	}
+	const QString path = LaunchConfig::filePath(m_root);
+	if (!QFileInfo::exists(path)) {
+		QDir().mkpath(QFileInfo(path).absolutePath());
+		QFile f(path);
+		if (!f.open(QIODevice::WriteOnly)) {
+			notify(tr("Could not create %1").arg(path), Toast::Error);
+			return;
+		}
+		auto *tab = currentCodeTab();
+		f.write(LaunchConfig::templateJson(tab ? tab->editor()->language().id : QString()));
+	}
+	openFile(path);
 }
 
 void MainWindow::wireDebugger()
@@ -343,13 +434,29 @@ void MainWindow::wireDebugger()
 
 void MainWindow::publishProblems(const QString &command, int exitCode, const QString &output)
 {
-	Q_UNUSED(exitCode);
 	const auto it = m_pendingMatchers.constFind(command);
 	if (it == m_pendingMatchers.constEnd()) {
 		return;
 	}
 	const PendingMatch pending = it.value();
 	m_pendingMatchers.erase(it);
+	if (!m_debugAfterTask.first.isEmpty() && pending.label == m_debugAfterTask.first) {
+		const QString name = m_debugAfterTask.second;
+		m_debugAfterTask = {};
+		if (exitCode == 0) {
+			QTimer::singleShot(0, this, [this, name] {
+				const LaunchConfig::Configuration *config = nullptr;
+				const QList<LaunchConfig::Configuration> configurations = LaunchConfig::load(m_root);
+				config = LaunchConfig::find(configurations, name);
+				if (config) {
+					prepareDebugView();
+					DebugManager::instance().startConfiguration(LaunchConfig::substitute(config->raw, taskContext(m_root, currentCodeTab())), m_root);
+				}
+			});
+		} else {
+			notify(tr("preLaunchTask \"%1\" failed (exit code %2); debugging was not started").arg(pending.label).arg(exitCode), Toast::Error);
+		}
+	}
 	const QList<ProblemMatchers::Problem> problems = ProblemMatchers::match(pending.matchers, output, pending.cwd);
 	QHash<QString, QList<LspDiagnostic>> byPath;
 	int errors = 0;

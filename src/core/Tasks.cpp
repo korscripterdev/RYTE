@@ -11,9 +11,6 @@
 
 namespace Tasks {
 
-namespace {
-
-// tasks.json is JSON with comments and trailing commas (JSONC).
 QByteArray stripJsonc(const QByteArray &in)
 {
 	QByteArray out;
@@ -52,6 +49,8 @@ QByteArray stripJsonc(const QByteArray &in)
 	static const QRegularExpression trailing(QStringLiteral(",(\\s*[}\\]])"));
 	return QString::fromUtf8(out).replace(trailing, QStringLiteral("\\1")).toUtf8();
 }
+
+namespace {
 
 QString osKey()
 {

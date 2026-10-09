@@ -636,6 +636,8 @@ void MainWindow::buildMenus()
 		}
 		startDebugging();
 	}, QStringLiteral("bug"));
+	addCommand(run, QT_TR_NOOP("Debug: Select and Start Debugging…"), QKeySequence(), [this] { debugConfigurationPicker(); }, QStringLiteral("bug"));
+	addCommand(run, QT_TR_NOOP("Debug: Open launch.json"), QKeySequence(), [this] { openLaunchJson(); }, QStringLiteral("settings"));
 	addCommand(run, QT_TR_NOOP("Run Without Debugging"), QKeySequence(tr("Ctrl+F5")), [this] { runProject(int(ProjectTools::Action::Run)); }, QStringLiteral("play"));
 	addCommand(run, QT_TR_NOOP("Run Current File"), QKeySequence(), [this] { runCurrentFile(); }, QStringLiteral("play"));
 	addCommand(run, QT_TR_NOOP("Run Current File with Options…"), QKeySequence(), [this] { editRunOptions(); }, QStringLiteral("settings"));

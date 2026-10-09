@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QHash>
 #include <QJsonObject>
 #include <QMap>
 #include <QNetworkAccessManager>
@@ -12,9 +13,12 @@ class LspClient;
 
 struct Breakpoint {
 	int line = 0;         // 0-based
-	QString condition;
+	QString condition;    // stop only when this expression is true
+	QString hitCondition; // stop only on these hits ("5", ">= 10", "% 3"), as the adapter reads it
+	QString logMessage;   // a logpoint: print this ({expressions} filled in) instead of stopping
 	bool enabled = true;
 	bool verified = false;
+	bool isLogpoint() const { return !logMessage.isEmpty(); }
 };
 
 struct StackFrame {
@@ -67,11 +71,16 @@ public:
 	void toggleBreakpoint(const QString &path, int line);
 	void setBreakpointEnabled(const QString &path, int line, bool enabled);
 	void setBreakpointCondition(const QString &path, int line, const QString &condition);
+	// Adds the breakpoint at bp.line, or replaces the condition, hit count and log message of the
+	// one already there.
+	void setBreakpoint(const QString &path, const Breakpoint &bp);
 	void removeAllBreakpoints();
 
 	// Session
 	bool canDebug(const QString &filePath) const;
 	void start(const QString &filePath, const QString &workspaceRoot);
+	// A configuration from launch.json, variables already filled in (LaunchConfig::substitute).
+	void startConfiguration(const QJsonObject &configuration, const QString &workspaceRoot);
 	void stop();
 	void restart();
 	void continueExecution();
@@ -105,6 +114,9 @@ signals:
 	void watchesChanged();
 	void output(const QString &category, const QString &text);
 	void notify(const QString &message, bool error);
+	// Values of the stopped frame's local variables, by name, for showing next to the code.
+	// Empty when execution continues or the session ends.
+	void inlineValuesChanged(const QString &path, int line, const QHash<QString, QString> &values);
 
 private:
 	DebugManager();
@@ -120,6 +132,7 @@ private:
 	void onStopped(const QJsonObject &body);
 	void loadStack();
 	void loadScopes();
+	void loadInlineValues();
 	void endSession();
 
 	// Adapter preparation
@@ -128,6 +141,9 @@ private:
 	void startDotnet(const QJsonObject &cfg, const QString &file, const QString &root);
 	void startJava(const QJsonObject &cfg, const QString &file, const QString &root);
 	void startKotlin(const QJsonObject &cfg, const QString &file, const QString &root);
+	QString findNativeAdapter(QString *program, QStringList *args) const; // "lldb", "gdb" or ""
+	void ensureDebugpy(std::function<void(QString venvPython)> ready);
+	void ensureNetcoredbg(std::function<void(QString adapter)> ready);
 	void ensureGithubRelease(const QString &id, const QString &repo, const QStringList &assetHints, const QString &executable,
 		std::function<void(QString path)> done);
 	QString expand(QString text, const QHash<QString, QString> &vars) const;
@@ -137,6 +153,7 @@ private:
 	QString m_sessionName;
 	QString m_lastFile;
 	QString m_lastRoot;
+	QJsonObject m_lastConfiguration; // restart() starts this one again when set
 	QPointer<DapClient> m_client;
 	QJsonObject m_launch;
 	QString m_launchCommand = QStringLiteral("launch");
@@ -151,5 +168,6 @@ private:
 	int m_frameId = 0;
 	QList<DebugScope> m_scopes;
 	QStringList m_watches;
+	int m_inlineRequest = 0; // newer stops make older inline value answers stale
 	QNetworkAccessManager m_network;
 };

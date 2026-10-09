@@ -1,5 +1,6 @@
 #include "debug/DebugPanel.h"
 
+#include "debug/BreakpointDialog.h"
 #include "debug/DebugManager.h"
 #include "theme/ThemeManager.h"
 
@@ -120,18 +121,15 @@ DebugPanel::DebugPanel(QWidget *parent)
 		const QString path = item->data(0, PathRole).toString();
 		const int line = item->data(0, LineRole).toInt();
 		QMenu menu(this);
-		menu.addAction(tr("Edit Condition…"), this, [this, path, line] {
-			QString current;
+		menu.addAction(tr("Edit Breakpoint…"), this, [this, path, line] {
 			for (const Breakpoint &bp : DebugManager::instance().breakpoints(path)) {
 				if (bp.line == line) {
-					current = bp.condition;
+					BreakpointDialog dialog(bp, bp.isLogpoint() ? BreakpointDialog::LogMessage : BreakpointDialog::Expression, this);
+					if (dialog.exec() == QDialog::Accepted) {
+						DebugManager::instance().setBreakpoint(path, dialog.breakpoint());
+					}
+					return;
 				}
-			}
-			bool ok = false;
-			const QString condition = QInputDialog::getText(this, tr("Breakpoint Condition"), tr("Break when this expression is true"),
-				QLineEdit::Normal, current, &ok);
-			if (ok) {
-				DebugManager::instance().setBreakpointCondition(path, line, condition.trimmed());
 			}
 		});
 		menu.addAction(tr("Remove Breakpoint"), this, [path, line] { DebugManager::instance().toggleBreakpoint(path, line); });
@@ -313,11 +311,21 @@ void DebugPanel::rebuildBreakpoints()
 		for (const Breakpoint &bp : d.breakpoints(path)) {
 			auto *item = new QTreeWidgetItem(m_breakpoints);
 			item->setText(0, QStringLiteral("%1:%2").arg(QFileInfo(path).fileName()).arg(bp.line + 1));
-			item->setText(1, bp.condition.isEmpty() ? QString() : tr("when %1").arg(bp.condition));
-			item->setToolTip(0, path);
+			QStringList details;
+			if (bp.isLogpoint()) {
+				details << tr("log: %1").arg(bp.logMessage);
+			}
+			if (!bp.condition.isEmpty()) {
+				details << tr("when %1").arg(bp.condition);
+			}
+			if (!bp.hitCondition.isEmpty()) {
+				details << tr("hit %1").arg(bp.hitCondition);
+			}
+			item->setText(1, details.join(QStringLiteral(" · ")));
+			item->setToolTip(0, details.isEmpty() ? path : path + QLatin1Char('\n') + details.join(QLatin1Char('\n')));
 			item->setFlags(item->flags() | Qt::ItemIsUserCheckable);
 			item->setCheckState(0, bp.enabled ? Qt::Checked : Qt::Unchecked);
-			item->setIcon(0, RYTE_THEME.icon(QStringLiteral("breakpoint"),
+			item->setIcon(0, RYTE_THEME.icon(bp.isLogpoint() ? QStringLiteral("diamond") : QStringLiteral("breakpoint"),
 				bp.enabled ? RYTE_THEME.theme().color("debugBreakpoint") : RYTE_THEME.theme().color("textMuted")));
 			item->setData(0, PathRole, path);
 			item->setData(0, LineRole, bp.line);

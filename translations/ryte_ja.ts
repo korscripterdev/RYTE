@@ -17,6 +17,49 @@
         </message>
     </context>
     <context>
+        <name>BreakpointDialog</name>
+        <message>
+            <source>Breakpoint on Line %1</source>
+            <translation>%1 行目のブレークポイント</translation>
+        </message>
+        <message>
+            <source>Expression</source>
+            <translation>式</translation>
+        </message>
+        <message>
+            <source>Hit Count</source>
+            <translation>ヒット数</translation>
+        </message>
+        <message>
+            <source>Log Message</source>
+            <translation>ログ メッセージ</translation>
+        </message>
+        <message>
+            <source>Break when the expression is true, e.g. count &gt; 10</source>
+            <translation>式が真のときに停止 (例: count &gt; 10)</translation>
+        </message>
+        <message>
+            <source>The expression is evaluated by the debugger in the program's language.</source>
+            <translation>式はデバッガーがプログラムの言語で評価します。</translation>
+        </message>
+        <message>
+            <source>Break after this many hits, e.g. 5</source>
+            <translation>この回数ヒットしたら停止 (例: 5)</translation>
+        </message>
+        <message>
+            <source>debugpy and lldb-dap also accept forms like &gt;= 10 or % 3 (every third hit).</source>
+            <translation>debugpy と lldb-dap は &gt;= 10 や % 3 (3 回ごと) のような形式も使えます。</translation>
+        </message>
+        <message>
+            <source>Message to log, e.g. i = {i}, name = {user.name}</source>
+            <translation>出力するメッセージ (例: i = {i}, name = {user.name})</translation>
+        </message>
+        <message>
+            <source>A logpoint prints to the Debug Console instead of stopping; expressions in { } are filled in.</source>
+            <translation>ログポイントは停止せずにデバッグ コンソールへ出力します。{ } 内の式は値に置き換わります。</translation>
+        </message>
+    </context>
+    <context>
         <name>BrowserTab</name>
         <message>
             <source>Back (Alt+Left)</source>
@@ -397,6 +440,38 @@ Ctrl+. でクイック修正</translation>
             <translation>ディスクの内容を使う</translation>
         </message>
         <message>
+            <source>Edit Logpoint…</source>
+            <translation>ログポイントを編集…</translation>
+        </message>
+        <message>
+            <source>Edit Breakpoint…</source>
+            <translation>ブレークポイントを編集…</translation>
+        </message>
+        <message>
+            <source>Disable Breakpoint</source>
+            <translation>ブレークポイントを無効化</translation>
+        </message>
+        <message>
+            <source>Enable Breakpoint</source>
+            <translation>ブレークポイントを有効化</translation>
+        </message>
+        <message>
+            <source>Remove Breakpoint</source>
+            <translation>ブレークポイントを削除</translation>
+        </message>
+        <message>
+            <source>Add Breakpoint</source>
+            <translation>ブレークポイントを追加</translation>
+        </message>
+        <message>
+            <source>Add Conditional Breakpoint…</source>
+            <translation>条件付きブレークポイントを追加…</translation>
+        </message>
+        <message>
+            <source>Add Logpoint…</source>
+            <translation>ログポイントを追加…</translation>
+        </message>
+        <message>
             <source>This file is %1 MB, larger than the limit set in Settings (Files &gt; Largest File to Open).</source>
             <translation>このファイルは %1 MB で、設定の上限 (ファイル &gt; 開く最大ファイルサイズ) を超えています。</translation>
         </message>
@@ -607,8 +682,16 @@ Ctrl+. でクイック修正</translation>
             <translation>不明なデバッグアダプター: %1</translation>
         </message>
         <message>
+            <source>RYTE can't debug "%1" configurations yet (supported: python / debugpy, lldb-dap / cppdbg / gdb, coreclr)</source>
+            <translation>RYTE はまだ "%1" 構成をデバッグできません (対応: python / debugpy、lldb-dap / cppdbg / gdb、coreclr)</translation>
+        </message>
+        <message>
             <source>No native debugger found. Install LLVM (lldb-dap) or GDB 14 or newer and make sure it is on PATH.</source>
             <translation>ネイティブデバッガーが見つかりません。LLVM (lldb-dap) または GDB 14 以降をインストールし、PATH に含めてください。</translation>
+        </message>
+        <message>
+            <source>The program to debug does not exist: %1 (build it first, or set "preLaunchTask")</source>
+            <translation>デバッグするプログラムがありません: %1 (先にビルドするか "preLaunchTask" を設定してください)</translation>
         </message>
         <message>
             <source>No compiler found to build %1 for debugging</source>
@@ -742,16 +825,12 @@ Ctrl+. でクイック修正</translation>
             <translation>ウォッチ式</translation>
         </message>
         <message>
-            <source>Edit Condition…</source>
-            <translation>条件を編集…</translation>
+            <source>Edit Breakpoint…</source>
+            <translation>ブレークポイントを編集…</translation>
         </message>
         <message>
-            <source>Breakpoint Condition</source>
-            <translation>ブレークポイントの条件</translation>
-        </message>
-        <message>
-            <source>Break when this expression is true</source>
-            <translation>この式が true のときに停止</translation>
+            <source>hit %1</source>
+            <translation>ヒット %1</translation>
         </message>
         <message>
             <source>Remove Breakpoint</source>
@@ -780,6 +859,10 @@ Ctrl+. でクイック修正</translation>
         <message>
             <source>paused</source>
             <translation>一時停止中</translation>
+        </message>
+        <message>
+            <source>log: %1</source>
+            <translation>ログ: %1</translation>
         </message>
         <message>
             <source>when %1</source>
@@ -4415,6 +4498,14 @@ Decimal: %3</source>
             <translation>F5</translation>
         </message>
         <message>
+            <source>Debug: Select and Start Debugging…</source>
+            <translation>デバッグ: 構成を選んでデバッグを開始…</translation>
+        </message>
+        <message>
+            <source>Debug: Open launch.json</source>
+            <translation>デバッグ: launch.json を開く</translation>
+        </message>
+        <message>
             <source>Run Current File</source>
             <translation>現在のファイルを実行</translation>
         </message>
@@ -5003,6 +5094,46 @@ Decimal: %3</source>
             <translation>%1 ファイルのデバッグにはまだ対応していません</translation>
         </message>
         <message>
+            <source>launch.json has an error: %1</source>
+            <translation>launch.json にエラーがあります: %1</translation>
+        </message>
+        <message>
+            <source>There is no debug configuration named "%1" in launch.json</source>
+            <translation>launch.json に "%1" という名前のデバッグ構成がありません</translation>
+        </message>
+        <message>
+            <source>preLaunchTask "%1" was not found in tasks.json</source>
+            <translation>tasks.json に preLaunchTask "%1" が見つかりません</translation>
+        </message>
+        <message>
+            <source>Running "%1" before debugging…</source>
+            <translation>デバッグ前に "%1" を実行中…</translation>
+        </message>
+        <message>
+            <source>Open a folder to use its launch.json</source>
+            <translation>launch.json を使うにはフォルダーを開いてください</translation>
+        </message>
+        <message>
+            <source> · attach</source>
+            <translation> · アタッチ</translation>
+        </message>
+        <message>
+            <source> · last used</source>
+            <translation> · 前回使用</translation>
+        </message>
+        <message>
+            <source>Current File</source>
+            <translation>現在のファイル</translation>
+        </message>
+        <message>
+            <source>Add Configuration…</source>
+            <translation>構成を追加…</translation>
+        </message>
+        <message>
+            <source>Select the debug configuration to start</source>
+            <translation>開始するデバッグ構成を選択</translation>
+        </message>
+        <message>
             <source>preparing</source>
             <translation>準備中</translation>
         </message>
@@ -5017,6 +5148,10 @@ Decimal: %3</source>
         <message>
             <source>Debugging %1 (%2)</source>
             <translation>%1 をデバッグ中 (%2)</translation>
+        </message>
+        <message>
+            <source>preLaunchTask "%1" failed (exit code %2); debugging was not started</source>
+            <translation>preLaunchTask "%1" が失敗したため (終了コード %2)、デバッグを開始しませんでした</translation>
         </message>
         <message>
             <source>Looking for Python interpreters…</source>
@@ -13673,6 +13808,14 @@ Requires %1</source>
         <message>
             <source>Step only through your own code with debugpy.</source>
             <translation>debugpy で自分のコードだけをステップ実行します。</translation>
+        </message>
+        <message>
+            <source>Inline Values</source>
+            <translation>インライン値</translation>
+        </message>
+        <message>
+            <source>While paused, show the values of local variables at the end of the lines that use them.</source>
+            <translation>一時停止中、ローカル変数の値をそれを使う行の末尾に表示します。</translation>
         </message>
         <message>
             <source>Console Font Size</source>

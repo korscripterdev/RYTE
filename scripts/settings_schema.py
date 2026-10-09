@@ -615,6 +615,7 @@ S("debug.showInStatusBar", "bool", True, "Status Bar Indicator", "Show the debug
 S("debug.hoverEvaluation", "bool", True, "Evaluate on Hover", "Show variable values when hovering while paused.")
 S("debug.stopOnEntry", "bool", False, "Stop on Entry", "Pause at the first line of the program.")
 S("debug.justMyCode", "bool", True, "Just My Code (Python)", "Step only through your own code with debugpy.")
+S("debug.inlineValues", "bool", True, "Inline Values", "While paused, show the values of local variables at the end of the lines that use them.")
 S("debug.console.fontSize", "int", 0, "Console Font Size", "Debug Console font size. 0 follows the editor.", min=0, max=48)
 S("debug.console.historySize", "int", 200, "Console History", "Number of evaluated expressions remembered.", min=10, max=5000)
 S("debug.stackFrames", "int", 64, "Stack Depth", "Number of stack frames loaded when paused.", min=8, max=1000)

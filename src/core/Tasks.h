@@ -52,4 +52,7 @@ QList<QJsonValue> problemMatchers(const QList<Task> &tasks, const Task &task);
 
 QByteArray templateJson(); // for "Configure Tasks…"
 
+// tasks.json and launch.json are JSON with comments and trailing commas (JSONC): both removed.
+QByteArray stripJsonc(const QByteArray &json);
+
 } // namespace Tasks

@@ -52,7 +52,14 @@ public:
 
 protected:
 	void paintEvent(QPaintEvent *event) override { m_editor->paintGutter(event); }
-	void mousePressEvent(QMouseEvent *event) override { m_editor->gutterClicked(event->position().toPoint()); }
+	void mousePressEvent(QMouseEvent *event) override
+	{
+		if (event->button() == Qt::RightButton) {
+			m_editor->gutterMenu(event->position().toPoint());
+		} else {
+			m_editor->gutterClicked(event->position().toPoint());
+		}
+	}
 
 private:
 	CodeEditor *m_editor;
@@ -824,9 +831,41 @@ void CodeEditor::paintGutter(QPaintEvent *event)
 			// Breakpoint / execution arrow.
 			const auto *data = dynamic_cast<FoldData *>(block.userData());
 			if (data && data->breakpoint && m_opt.glyphMargin) {
-				p.setPen(Qt::NoPen);
-				p.setBrush(t.color("debugBreakpoint"));
-				p.drawEllipse(QPointF(10.5, top + lineHeight / 2.0), 4.6, 4.6);
+				const QPointF center(10.5, top + lineHeight / 2.0);
+				const QColor red = t.color("debugBreakpoint");
+				switch (m_breakpointStyles.value(number, BreakpointStyle::Normal)) {
+				case BreakpointStyle::Normal:
+					p.setPen(Qt::NoPen);
+					p.setBrush(red);
+					p.drawEllipse(center, 4.6, 4.6);
+					break;
+				case BreakpointStyle::Conditional:
+					// A dot with an "=" cut out, like VS Code.
+					p.setPen(Qt::NoPen);
+					p.setBrush(red);
+					p.drawEllipse(center, 4.6, 4.6);
+					p.setPen(QPen(t.color("editorBackground"), 1.2));
+					p.drawLine(QPointF(center.x() - 2.4, center.y() - 1.2), QPointF(center.x() + 2.4, center.y() - 1.2));
+					p.drawLine(QPointF(center.x() - 2.4, center.y() + 1.2), QPointF(center.x() + 2.4, center.y() + 1.2));
+					break;
+				case BreakpointStyle::Logpoint: {
+					QPainterPath diamond;
+					diamond.moveTo(center.x(), center.y() - 5);
+					diamond.lineTo(center.x() + 5, center.y());
+					diamond.lineTo(center.x(), center.y() + 5);
+					diamond.lineTo(center.x() - 5, center.y());
+					diamond.closeSubpath();
+					p.setPen(Qt::NoPen);
+					p.setBrush(red);
+					p.drawPath(diamond);
+					break;
+				}
+				case BreakpointStyle::Disabled:
+					p.setPen(QPen(t.color("editorLineNumber"), 1.3));
+					p.setBrush(Qt::NoBrush);
+					p.drawEllipse(center, 4.0, 4.0);
+					break;
+				}
 			} else if (m_opt.diagGutter && m_opt.glyphMargin && lineSeverity.contains(number)) {
 				p.setPen(Qt::NoPen);
 				p.setBrush(severityColor(lineSeverity.value(number)));
@@ -1495,6 +1534,38 @@ void CodeEditor::paintEvent(QPaintEvent *event)
 			p.drawText(QRect(r.right() + 40, r.top(), viewport()->width(), r.height()), Qt::AlignVCenter | Qt::AlignLeft, annotation.value());
 			p.setFont(font());
 		}
+	}
+	// Debugger inline values, muted after the end of each line.
+	if (!m_inlineValues.isEmpty()) {
+		QFont f = font();
+		f.setItalic(true);
+		p.setFont(f);
+		const QFontMetricsF fm(f);
+		QColor fg = t.color("accent");
+		fg.setAlpha(200);
+		QColor bg = t.color("accent");
+		bg.setAlpha(28);
+		for (QTextBlock b = firstVisibleBlock(); b.isValid(); b = b.next()) {
+			const QRectF box = blockBoundingGeometry(b).translated(contentOffset());
+			if (box.top() > event->rect().bottom()) {
+				break;
+			}
+			const auto value = m_inlineValues.constFind(b.blockNumber());
+			if (!b.isVisible() || value == m_inlineValues.constEnd()) {
+				continue;
+			}
+			QTextCursor end(b);
+			end.movePosition(QTextCursor::EndOfBlock);
+			const QRect r = cursorRect(end);
+			const QString text = fm.elidedText(value.value(), Qt::ElideRight, qMax(60.0, viewport()->width() - r.right() - 40.0));
+			const QRectF pill(r.right() + 24, r.top() + 1, fm.horizontalAdvance(text) + 10, r.height() - 2);
+			p.setPen(Qt::NoPen);
+			p.setBrush(bg);
+			p.drawRoundedRect(pill, 3, 3);
+			p.setPen(fg);
+			p.drawText(pill, Qt::AlignCenter, text);
+		}
+		p.setFont(font());
 	}
 	const qreal space = QFontMetricsF(font()).horizontalAdvance(QLatin1Char(' '));
 	const qreal left = contentOffset().x() + document()->documentMargin();
@@ -3368,6 +3439,30 @@ void CodeEditor::toggleBreakpointAtCursor()
 	const QList<int> lines = breakpointLines();
 	m_breakpointCount = int(lines.size());
 	emit breakpointsEdited(lines);
+}
+
+void CodeEditor::setBreakpointStyles(const QHash<int, BreakpointStyle> &styles)
+{
+	m_breakpointStyles = styles;
+	m_gutter->update();
+}
+
+void CodeEditor::setInlineValues(const QHash<int, QString> &byLine)
+{
+	if (m_inlineValues != byLine) {
+		m_inlineValues = byLine;
+		viewport()->update();
+	}
+}
+
+void CodeEditor::gutterMenu(const QPoint &pos)
+{
+	const QTextBlock block = cursorForPosition(QPoint(0, pos.y())).block();
+	if (m_opt.glyphMargin && pos.x() < kLeftZone && block.isValid()) {
+		emit breakpointMenuRequested(block.blockNumber(), m_gutter->mapToGlobal(pos));
+		return;
+	}
+	gutterClicked(pos);
 }
 
 void CodeEditor::setExecutionLine(int line)

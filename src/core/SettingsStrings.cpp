@@ -1155,6 +1155,8 @@
 	QT_TRANSLATE_NOOP("Settings", "Pause at the first line of the program."),
 	QT_TRANSLATE_NOOP("Settings", "Just My Code (Python)"),
 	QT_TRANSLATE_NOOP("Settings", "Step only through your own code with debugpy."),
+	QT_TRANSLATE_NOOP("Settings", "Inline Values"),
+	QT_TRANSLATE_NOOP("Settings", "While paused, show the values of local variables at the end of the lines that use them."),
 	QT_TRANSLATE_NOOP("Settings", "Console Font Size"),
 	QT_TRANSLATE_NOOP("Settings", "Debug Console font size. 0 follows the editor."),
 	QT_TRANSLATE_NOOP("Settings", "Console History"),

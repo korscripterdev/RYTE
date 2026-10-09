@@ -339,6 +339,10 @@ private:
 	bool runDefaultTask(const QString &group);
 	void configureTasks();
 	void startDebugging();
+	void prepareDebugView();
+	void startDebugConfiguration(const QString &name); // from launch.json, after its preLaunchTask
+	void debugConfigurationPicker();
+	void openLaunchJson();
 	void wireDebugger();
 	void runInTerminal(const QString &command, const QString &cwd);
 	void appendOutput(const QString &text);
@@ -623,6 +627,7 @@ private:
 		QString label;
 	};
 	QHash<QString, PendingMatch> m_pendingMatchers;
+	QPair<QString, QString> m_debugAfterTask; // preLaunchTask label, configuration to start when it succeeds
 	void publishProblems(const QString &command, int exitCode, const QString &output);
 	int m_lastErrorCount = 0;
 	void applyWorkbenchSettings(const QString &key);

@@ -39,4 +39,6 @@ ryte_add_test(tst_text SOURCES
 
 ryte_add_test(tst_project SOURCES
 	${RYTE_SRC}/project/ProjectScripts.cpp
-	${RYTE_SRC}/core/EditorConfig.cpp)
+	${RYTE_SRC}/core/EditorConfig.cpp
+	${RYTE_SRC}/core/Tasks.cpp
+	${RYTE_SRC}/debug/LaunchConfig.cpp)

@@ -265,6 +265,7 @@ public:
 	void updateStickyScroll();
 	void paintGutter(QPaintEvent *event);
 	void gutterClicked(const QPoint &pos);
+	void gutterMenu(const QPoint &pos); // right click: breakpoint menu in the glyph margin
 	void setMinimapVisible(bool visible);
 
 	// Debugging
@@ -285,6 +286,11 @@ public:
 	QList<int> breakpointLines() const;
 	void toggleBreakpointAtCursor();
 	void setExecutionLine(int line); // -1 clears
+	// How each breakpoint is drawn (lines without an entry: a plain red dot).
+	enum class BreakpointStyle { Normal, Conditional, Logpoint, Disabled };
+	void setBreakpointStyles(const QHash<int, BreakpointStyle> &styles);
+	// Debugger values shown muted after the end of lines ("x = 1, name = 'a'"); empty clears.
+	void setInlineValues(const QHash<int, QString> &byLine);
 
 	// Convenience edits and moves, part 3 (CodeEditorExtras.cpp).
 	void cycleQuotes();                       // '…' → "…" → `…` around the cursor
@@ -336,6 +342,7 @@ signals:
 	void cursorInfoChanged(int line, int column, int selected, int cursors);
 	void statusMessage(const QString &message);
 	void breakpointsEdited(const QList<int> &lines);
+	void breakpointMenuRequested(int line, const QPoint &globalPos);
 	void bookmarksChanged();
 	// The git change bar of a line was clicked (left edge of the gutter).
 	void gitChangeClicked(int line, const QPoint &globalPos);
@@ -533,6 +540,8 @@ private:
 	QList<QTextBlock> stickyHeaders(int y) const;
 	QWidget *m_sticky = nullptr;
 	QHash<int, QString> m_annotations;
+	QHash<int, BreakpointStyle> m_breakpointStyles;
+	QHash<int, QString> m_inlineValues;
 	struct Conflict
 	{
 		int start = -1;

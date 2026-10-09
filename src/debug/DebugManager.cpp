@@ -3,6 +3,7 @@
 #include "core/Env.h"
 #include "core/Settings.h"
 #include "debug/DapClient.h"
+#include "debug/LaunchConfig.h"
 #include "editor/Languages.h"
 #include "lsp/LanguageServers.h"
 #include "project/ProjectTools.h"
@@ -22,6 +23,8 @@
 #include <QStandardPaths>
 #include <QSysInfo>
 #include <QTimer>
+
+#include <memory>
 
 namespace {
 
@@ -68,6 +71,8 @@ DebugManager::DebugManager()
 			Breakpoint bp;
 			bp.line = m.value(QStringLiteral("line")).toInt();
 			bp.condition = m.value(QStringLiteral("condition")).toString();
+			bp.hitCondition = m.value(QStringLiteral("hitCondition")).toString();
+			bp.logMessage = m.value(QStringLiteral("logMessage")).toString();
 			bp.enabled = m.value(QStringLiteral("enabled"), true).toBool();
 			list << bp;
 		}
@@ -119,7 +124,8 @@ static void saveBreakpoints(const QMap<QString, QList<Breakpoint>> &all, const Q
 		}
 		QVariantList list;
 		for (const Breakpoint &bp : it.value()) {
-			list << QVariantMap { { QStringLiteral("line"), bp.line }, { QStringLiteral("condition"), bp.condition }, { QStringLiteral("enabled"), bp.enabled } };
+			list << QVariantMap { { QStringLiteral("line"), bp.line }, { QStringLiteral("condition"), bp.condition },
+				{ QStringLiteral("hitCondition"), bp.hitCondition }, { QStringLiteral("logMessage"), bp.logMessage }, { QStringLiteral("enabled"), bp.enabled } };
 		}
 		saved.insert(paths.value(it.key(), it.key()), list);
 	}
@@ -200,6 +206,30 @@ void DebugManager::setBreakpointCondition(const QString &path, int line, const Q
 	emit breakpointsChanged(path);
 }
 
+void DebugManager::setBreakpoint(const QString &path, const Breakpoint &bp)
+{
+	const QString k = key(path);
+	auto &list = m_breakpoints[k];
+	bool found = false;
+	for (Breakpoint &existing : list) {
+		if (existing.line == bp.line) {
+			existing.condition = bp.condition;
+			existing.hitCondition = bp.hitCondition;
+			existing.logMessage = bp.logMessage;
+			existing.enabled = bp.enabled;
+			found = true;
+		}
+	}
+	if (!found) {
+		list << bp;
+		std::sort(list.begin(), list.end(), [](const Breakpoint &a, const Breakpoint &b) { return a.line < b.line; });
+	}
+	m_originalPaths.insert(k, QDir::cleanPath(path));
+	saveBreakpoints(m_breakpoints, m_originalPaths);
+	sendBreakpoints(path);
+	emit breakpointsChanged(path);
+}
+
 void DebugManager::removeAllBreakpoints()
 {
 	const QStringList files = breakpointFiles();
@@ -225,6 +255,12 @@ void DebugManager::sendBreakpoints(const QString &path)
 		QJsonObject o { { "line", bp.line + 1 } };
 		if (!bp.condition.isEmpty()) {
 			o["condition"] = bp.condition;
+		}
+		if (!bp.hitCondition.isEmpty()) {
+			o["hitCondition"] = bp.hitCondition;
+		}
+		if (!bp.logMessage.isEmpty()) {
+			o["logMessage"] = bp.logMessage;
 		}
 		bps.append(o);
 		lines.append(bp.line + 1);
@@ -350,6 +386,8 @@ void DebugManager::start(const QString &filePath, const QString &workspaceRoot)
 	}
 	m_lastFile = filePath;
 	m_lastRoot = workspaceRoot.isEmpty() ? QFileInfo(filePath).absolutePath() : workspaceRoot;
+	m_lastConfiguration = QJsonObject();
+	m_launchCommand = QStringLiteral("launch");
 	m_sessionName = QFileInfo(filePath).fileName();
 	m_configured = false;
 	setState(State::Preparing);
@@ -368,6 +406,65 @@ void DebugManager::start(const QString &filePath, const QString &workspaceRoot)
 		startKotlin(cfg, filePath, m_lastRoot);
 	} else {
 		fail(tr("Unknown debug adapter: %1").arg(adapter));
+	}
+}
+
+void DebugManager::startConfiguration(const QJsonObject &configuration, const QString &workspaceRoot)
+{
+	if (isActive()) {
+		if (m_state == State::Stopped) {
+			continueExecution();
+		}
+		return;
+	}
+	const QString type = configuration.value(QStringLiteral("type")).toString();
+	const QString adapter = LaunchConfig::adapterFor(type);
+	if (adapter.isEmpty()) {
+		emit notify(tr("RYTE can't debug \"%1\" configurations yet (supported: python / debugpy, lldb-dap / cppdbg / gdb, coreclr)").arg(type), true);
+		return;
+	}
+	m_lastConfiguration = configuration;
+	m_lastFile.clear();
+	m_lastRoot = workspaceRoot;
+	m_sessionName = configuration.value(QStringLiteral("name")).toString();
+	m_configured = false;
+	m_launchCommand = configuration.value(QStringLiteral("request")).toString() == QLatin1String("attach") ? QStringLiteral("attach") : QStringLiteral("launch");
+	setState(State::Preparing);
+	emit output(QStringLiteral("console"), tr("Starting debug session for %1\n").arg(m_sessionName));
+	const QString cwd = configuration.value(QStringLiteral("cwd")).toString(workspaceRoot);
+
+	if (adapter == QLatin1String("debugpy")) {
+		ensureDebugpy([=](const QString &venvPython) {
+			QJsonObject args = LaunchConfig::requestArguments(configuration);
+			// RYTE shows the program's output in the Debug Console.
+			args.insert(QStringLiteral("console"), QStringLiteral("internalConsole"));
+			if (!args.contains(QStringLiteral("python")) && m_launchCommand == QLatin1String("launch")) {
+				args.insert(QStringLiteral("python"), QDir::toNativeSeparators(userPython()));
+			}
+			if (!args.contains(QStringLiteral("justMyCode"))) {
+				args.insert(QStringLiteral("justMyCode"), Settings::boolValue("debug.justMyCode"));
+			}
+			launchWith(QStringLiteral("debugpy"), venvPython, { QStringLiteral("-m"), QStringLiteral("debugpy.adapter") }, args, cwd);
+		});
+	} else if (adapter == QLatin1String("native")) {
+		QString program;
+		QStringList adapterArgs;
+		const QString kind = findNativeAdapter(&program, &adapterArgs);
+		if (kind.isEmpty()) {
+			fail(tr("No native debugger found. Install LLVM (lldb-dap) or GDB 14 or newer and make sure it is on PATH."));
+			return;
+		}
+		const QJsonObject args = LaunchConfig::requestArguments(configuration, kind);
+		const QString target = args.value(QStringLiteral("program")).toString();
+		if (m_launchCommand == QLatin1String("launch") && !QFileInfo::exists(target)) {
+			fail(tr("The program to debug does not exist: %1 (build it first, or set \"preLaunchTask\")").arg(target));
+			return;
+		}
+		launchWith(QStringLiteral("native"), program, adapterArgs, args, cwd);
+	} else {
+		ensureNetcoredbg([=](const QString &netcoredbg) {
+			launchWith(QStringLiteral("netcoredbg"), netcoredbg, { QStringLiteral("--interpreter=vscode") }, LaunchConfig::requestArguments(configuration), cwd);
+		});
 	}
 }
 
@@ -395,23 +492,31 @@ static QStringList prepareCommands(const QJsonObject &cfg, const QString &file)
 	return out;
 }
 
-void DebugManager::startNative(const QJsonObject &cfg, const QString &file, const QString &root)
+QString DebugManager::findNativeAdapter(QString *program, QStringList *args) const
 {
-	// Adapter: lldb-dap (LLVM / Xcode) or GDB 14+ in DAP mode.
-	QString adapter = Env::findFirstTool({ QStringLiteral("lldb-dap"), QStringLiteral("lldb-vscode") });
-	QStringList adapterArgs;
-	if (adapter.isEmpty() && Env::isMac()) {
+	// lldb-dap (LLVM / Xcode) or GDB 14+ in DAP mode.
+	*program = Env::findFirstTool({ QStringLiteral("lldb-dap"), QStringLiteral("lldb-vscode") });
+	args->clear();
+	if (program->isEmpty() && Env::isMac()) {
 		QProcess xcrun;
 		xcrun.start(QStringLiteral("xcrun"), { QStringLiteral("-f"), QStringLiteral("lldb-dap") });
 		if (xcrun.waitForFinished(3000) && xcrun.exitCode() == 0) {
-			adapter = QString::fromLocal8Bit(xcrun.readAllStandardOutput()).trimmed();
+			*program = QString::fromLocal8Bit(xcrun.readAllStandardOutput()).trimmed();
 		}
 	}
-	if (adapter.isEmpty()) {
-		adapter = Env::findTool(QStringLiteral("gdb"));
-		adapterArgs = { QStringLiteral("-i"), QStringLiteral("dap") };
+	if (!program->isEmpty()) {
+		return QStringLiteral("lldb");
 	}
-	if (adapter.isEmpty()) {
+	*program = Env::findTool(QStringLiteral("gdb"));
+	*args = { QStringLiteral("-i"), QStringLiteral("dap") };
+	return program->isEmpty() ? QString() : QStringLiteral("gdb");
+}
+
+void DebugManager::startNative(const QJsonObject &cfg, const QString &file, const QString &root)
+{
+	QString adapter;
+	QStringList adapterArgs;
+	if (findNativeAdapter(&adapter, &adapterArgs).isEmpty()) {
 		fail(tr("No native debugger found. Install LLVM (lldb-dap) or GDB 14 or newer and make sure it is on PATH."));
 		return;
 	}
@@ -465,10 +570,7 @@ void DebugManager::startPython(const QJsonObject &cfg, const QString &file, cons
 		fail(tr("Python was not found on PATH"));
 		return;
 	}
-	// debugpy lives in RYTE's own environment so the user's interpreter stays untouched.
-	const QString venv = LanguageServers::installRoot() + QStringLiteral("/python/venv");
-	const QString venvPython = venv + (Env::isWindows() ? QStringLiteral("/Scripts/python.exe") : QStringLiteral("/bin/python"));
-	const auto launch = [=] {
+	ensureDebugpy([=](const QString &venvPython) {
 		const QJsonObject args = expandObject(cfg.value(QStringLiteral("launch")).toObject(), {
 			{ QStringLiteral("file"), QDir::toNativeSeparators(file) },
 			{ QStringLiteral("cwd"), QDir::toNativeSeparators(QFileInfo(file).absolutePath()) },
@@ -489,9 +591,21 @@ void DebugManager::startPython(const QJsonObject &cfg, const QString &file, cons
 			}
 			launchArgs.insert(QStringLiteral("env"), envObject);
 		}
-		const QJsonObject args2 = launchArgs;
-		launchWith(QStringLiteral("debugpy"), venvPython, { QStringLiteral("-m"), QStringLiteral("debugpy.adapter") }, args2, root);
-	};
+		launchWith(QStringLiteral("debugpy"), venvPython, { QStringLiteral("-m"), QStringLiteral("debugpy.adapter") }, launchArgs, root);
+	});
+}
+
+void DebugManager::ensureDebugpy(std::function<void(QString venvPython)> ready)
+{
+	const QString python = userPython();
+	if (python.isEmpty()) {
+		fail(tr("Python was not found on PATH"));
+		return;
+	}
+	// debugpy lives in RYTE's own environment so the user's interpreter stays untouched.
+	const QString venv = LanguageServers::installRoot() + QStringLiteral("/python/venv");
+	const QString venvPython = venv + (Env::isWindows() ? QStringLiteral("/Scripts/python.exe") : QStringLiteral("/bin/python"));
+	const auto launch = [=] { ready(venvPython); };
 	const auto install = [=] {
 		emit notify(tr("Installing debugpy…"), false);
 		runStep(ProjectTools::quote(venvPython) + QStringLiteral(" -m pip install --upgrade debugpy"), venv, [=](bool ok) {
@@ -578,7 +692,7 @@ void DebugManager::ensureGithubRelease(const QString &id, const QString &repo, c
 	});
 }
 
-void DebugManager::startDotnet(const QJsonObject &cfg, const QString &file, const QString &root)
+void DebugManager::ensureNetcoredbg(std::function<void(QString adapter)> ready)
 {
 	const QString arch = QSysInfo::currentCpuArchitecture().contains(QLatin1String("arm")) ? QStringLiteral("arm64") : QStringLiteral("amd64");
 	QStringList hints;
@@ -594,6 +708,13 @@ void DebugManager::startDotnet(const QJsonObject &cfg, const QString &file, cons
 			fail(tr("Could not download netcoredbg"));
 			return;
 		}
+		ready(adapter);
+	});
+}
+
+void DebugManager::startDotnet(const QJsonObject &cfg, const QString &file, const QString &root)
+{
+	ensureNetcoredbg([=](const QString &adapter) {
 		const QStringList cmds = prepareCommands(cfg, file);
 		runStep(cmds.value(0, QStringLiteral("dotnet build -c Debug")), root, [=](bool ok) {
 			if (!ok) {
@@ -948,7 +1069,51 @@ void DebugManager::loadScopes()
 		}
 		emit scopesChanged();
 		emit watchesChanged();
+		loadInlineValues();
 	});
+}
+
+void DebugManager::loadInlineValues()
+{
+	const int request = ++m_inlineRequest;
+	if (!Settings::boolValue("debug.inlineValues")) {
+		return;
+	}
+	const StackFrame *frame = nullptr;
+	for (const StackFrame &f : m_frames) {
+		if (f.id == m_frameId) {
+			frame = &f;
+		}
+	}
+	if (!frame || frame->path.isEmpty()) {
+		return;
+	}
+	const QString path = frame->path;
+	const int line = frame->line;
+	// Locals (and arguments) of the frame: the scopes that are cheap to read, at most three.
+	QList<int> references;
+	for (const DebugScope &scope : std::as_const(m_scopes)) {
+		if (!scope.expensive && scope.variablesReference > 0 && references.size() < 3) {
+			references << scope.variablesReference;
+		}
+	}
+	if (references.isEmpty()) {
+		return;
+	}
+	auto values = std::make_shared<QHash<QString, QString>>();
+	auto pending = std::make_shared<int>(int(references.size()));
+	for (int reference : references) {
+		variables(reference, [this, request, path, line, values, pending](const QList<DebugVariable> &vars) {
+			for (const DebugVariable &v : vars) {
+				if (!values->contains(v.name) && values->size() < 200) {
+					values->insert(v.name, v.value);
+				}
+			}
+			if (--*pending == 0 && request == m_inlineRequest && m_state == State::Stopped) {
+				emit inlineValuesChanged(path, line, *values);
+			}
+		});
+	}
 }
 
 void DebugManager::variables(int reference, std::function<void(QList<DebugVariable>)> callback)
@@ -1011,6 +1176,7 @@ void DebugManager::removeWatch(int index)
 
 void DebugManager::continueExecution()
 {
+	++m_inlineRequest;
 	if (m_client && m_state == State::Stopped) {
 		m_client->request(QStringLiteral("continue"), QJsonObject { { "threadId", m_threadId } });
 		setState(State::Running);
@@ -1074,10 +1240,16 @@ void DebugManager::restart()
 {
 	const QString file = m_lastFile;
 	const QString root = m_lastRoot;
-	if (!isActive()) {
-		if (!file.isEmpty()) {
+	const QJsonObject configuration = m_lastConfiguration;
+	const auto again = [this, file, root, configuration] {
+		if (!configuration.isEmpty()) {
+			startConfiguration(configuration, root);
+		} else if (!file.isEmpty()) {
 			start(file, root);
 		}
+	};
+	if (!isActive()) {
+		again();
 		return;
 	}
 	auto *conn = new QMetaObject::Connection;
@@ -1085,7 +1257,7 @@ void DebugManager::restart()
 		if (s == State::Idle) {
 			disconnect(*conn);
 			delete conn;
-			QTimer::singleShot(200, this, [=] { start(file, root); });
+			QTimer::singleShot(200, this, again);
 		}
 	});
 	stop();

@@ -4,6 +4,7 @@
 #include "core/Diff.h"
 #include "editor/CodeEditor.h"
 #include "editor/CodeHighlighter.h"
+#include "debug/BreakpointDialog.h"
 #include "debug/DebugManager.h"
 #include "editor/FindBar.h"
 #include "git/GitService.h"
@@ -272,7 +273,112 @@ void CodeEditorTab::wireBreakpoints()
 		if (current != m_editor->breakpointLines()) {
 			m_editor->setBreakpointLines(current);
 		}
+		updateBreakpointStyles();
 	});
+	updateBreakpointStyles();
+	connect(m_editor, &CodeEditor::breakpointMenuRequested, this, &CodeEditorTab::showBreakpointMenu);
+	// Values of local variables next to the code while paused.
+	connect(&debug, &DebugManager::inlineValuesChanged, this, [this](const QString &path, int line, const QHash<QString, QString> &values) {
+		m_editor->setInlineValues(samePath(path, m_path) ? inlineValueLines(line, values) : QHash<int, QString>());
+	});
+	connect(&debug, &DebugManager::stateChanged, this, [this](DebugManager::State state) {
+		if (state != DebugManager::State::Stopped) {
+			m_editor->setInlineValues({});
+		}
+	});
+}
+
+void CodeEditorTab::updateBreakpointStyles()
+{
+	QHash<int, CodeEditor::BreakpointStyle> styles;
+	for (const Breakpoint &bp : DebugManager::instance().breakpoints(m_path)) {
+		styles.insert(bp.line, !bp.enabled ? CodeEditor::BreakpointStyle::Disabled
+				: bp.isLogpoint()          ? CodeEditor::BreakpointStyle::Logpoint
+				: !bp.condition.isEmpty() || !bp.hitCondition.isEmpty() ? CodeEditor::BreakpointStyle::Conditional
+																		: CodeEditor::BreakpointStyle::Normal);
+	}
+	m_editor->setBreakpointStyles(styles);
+}
+
+void CodeEditorTab::showBreakpointMenu(int line, const QPoint &globalPos)
+{
+	if (m_path.isEmpty()) {
+		return;
+	}
+	auto &debug = DebugManager::instance();
+	Breakpoint existing;
+	existing.line = line;
+	bool has = false;
+	for (const Breakpoint &bp : debug.breakpoints(m_path)) {
+		if (bp.line == line) {
+			existing = bp;
+			has = true;
+		}
+	}
+	const auto edit = [this, existing](BreakpointDialog::Field field) {
+		BreakpointDialog dialog(existing, field, this);
+		if (dialog.exec() == QDialog::Accepted) {
+			DebugManager::instance().setBreakpoint(m_path, dialog.breakpoint());
+		}
+	};
+	QMenu menu(this);
+	if (has) {
+		menu.addAction(existing.isLogpoint() ? tr("Edit Logpoint…") : tr("Edit Breakpoint…"), this,
+			[edit, existing] { edit(existing.isLogpoint() ? BreakpointDialog::LogMessage : BreakpointDialog::Expression); });
+		menu.addAction(existing.enabled ? tr("Disable Breakpoint") : tr("Enable Breakpoint"), this,
+			[this, line, existing] { DebugManager::instance().setBreakpointEnabled(m_path, line, !existing.enabled); });
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("trash")), tr("Remove Breakpoint"), this,
+			[this, line] { DebugManager::instance().toggleBreakpoint(m_path, line); });
+	} else {
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("breakpoint")), tr("Add Breakpoint"), this,
+			[this, line] { DebugManager::instance().toggleBreakpoint(m_path, line); });
+		menu.addAction(tr("Add Conditional Breakpoint…"), this, [edit] { edit(BreakpointDialog::Expression); });
+		menu.addAction(tr("Add Logpoint…"), this, [edit] { edit(BreakpointDialog::LogMessage); });
+	}
+	menu.exec(globalPos);
+}
+
+QHash<int, QString> CodeEditorTab::inlineValueLines(int stoppedLine, const QHash<QString, QString> &values) const
+{
+	// Like VS Code: the lines from the start of the current function down to where execution
+	// stopped, each with the variables it mentions (first mention per line, at most 5).
+	QHash<int, QString> out;
+	if (values.isEmpty()) {
+		return out;
+	}
+	static const QRegularExpression identifier(QStringLiteral("[A-Za-z_][A-Za-z0-9_]*"));
+	QTextBlock block = m_editor->document()->findBlockByNumber(stoppedLine);
+	const int stopIndent = block.isValid() ? int(block.text().size() - block.text().trimmed().size()) : 0;
+	for (int i = 0; block.isValid() && i < 60; ++i, block = block.previous()) {
+		const QString text = block.text();
+		QStringList parts;
+		QSet<QString> seen;
+		auto it = identifier.globalMatch(text);
+		while (it.hasNext() && parts.size() < 5) {
+			const QString name = it.next().captured();
+			if (seen.contains(name) || !values.contains(name)) {
+				continue;
+			}
+			seen.insert(name);
+			QString value = values.value(name).simplified();
+			if (value.size() > 40) {
+				value = value.left(39) + QStringLiteral("…");
+			}
+			parts << name + QStringLiteral(" = ") + value;
+		}
+		if (!parts.isEmpty()) {
+			out.insert(block.blockNumber(), parts.join(QStringLiteral(", ")));
+		}
+		// Stop at the line that opens the function (less indented than the stopped line).
+		const QString trimmed = text.trimmed();
+		const int indent = int(text.size() - text.trimmed().size());
+		if (i > 0 && !trimmed.isEmpty() && indent < stopIndent
+			&& (trimmed.startsWith(QLatin1String("def ")) || trimmed.startsWith(QLatin1String("async def ")) || trimmed.startsWith(QLatin1String("fn "))
+				|| trimmed.startsWith(QLatin1String("func ")) || trimmed.endsWith(QLatin1Char('{')) || trimmed.endsWith(QLatin1Char(':')))) {
+			break;
+		}
+	}
+	return out;
 }
 
 CodeEditorTab *CodeEditorTab::untitled(const QString &title, QWidget *parent)

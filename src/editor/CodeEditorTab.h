@@ -70,6 +70,9 @@ protected:
 private:
 	void setupEditor();
 	void wireBreakpoints();
+	void updateBreakpointStyles();
+	void showBreakpointMenu(int line, const QPoint &globalPos);
+	QHash<int, QString> inlineValueLines(int stoppedLine, const QHash<QString, QString> &values) const;
 	void attachLanguageServer();
 	bool load();
 	void positionFindBar();

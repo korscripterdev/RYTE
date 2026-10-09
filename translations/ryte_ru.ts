@@ -17,6 +17,49 @@
         </message>
     </context>
     <context>
+        <name>BreakpointDialog</name>
+        <message>
+            <source>Breakpoint on Line %1</source>
+            <translation>Точка останова в строке %1</translation>
+        </message>
+        <message>
+            <source>Expression</source>
+            <translation>Выражение</translation>
+        </message>
+        <message>
+            <source>Hit Count</source>
+            <translation>Число попаданий</translation>
+        </message>
+        <message>
+            <source>Log Message</source>
+            <translation>Сообщение журнала</translation>
+        </message>
+        <message>
+            <source>Break when the expression is true, e.g. count &gt; 10</source>
+            <translation>Остановиться, когда выражение истинно, например count &gt; 10</translation>
+        </message>
+        <message>
+            <source>The expression is evaluated by the debugger in the program's language.</source>
+            <translation>Отладчик вычисляет выражение на языке программы.</translation>
+        </message>
+        <message>
+            <source>Break after this many hits, e.g. 5</source>
+            <translation>Остановиться после стольких попаданий, например 5</translation>
+        </message>
+        <message>
+            <source>debugpy and lldb-dap also accept forms like &gt;= 10 or % 3 (every third hit).</source>
+            <translation>debugpy и lldb-dap также понимают формы вроде &gt;= 10 или % 3 (каждое третье попадание).</translation>
+        </message>
+        <message>
+            <source>Message to log, e.g. i = {i}, name = {user.name}</source>
+            <translation>Сообщение для журнала, например i = {i}, name = {user.name}</translation>
+        </message>
+        <message>
+            <source>A logpoint prints to the Debug Console instead of stopping; expressions in { } are filled in.</source>
+            <translation>Точка журнала пишет в консоль отладки вместо остановки; выражения в { } подставляются.</translation>
+        </message>
+    </context>
+    <context>
         <name>BrowserTab</name>
         <message>
             <source>Back (Alt+Left)</source>
@@ -405,6 +448,38 @@ Ctrl+. — быстрые исправления</translation>
             <translation>Взять версию с диска</translation>
         </message>
         <message>
+            <source>Edit Logpoint…</source>
+            <translation>Изменить точку журнала…</translation>
+        </message>
+        <message>
+            <source>Edit Breakpoint…</source>
+            <translation>Изменить точку останова…</translation>
+        </message>
+        <message>
+            <source>Disable Breakpoint</source>
+            <translation>Отключить точку останова</translation>
+        </message>
+        <message>
+            <source>Enable Breakpoint</source>
+            <translation>Включить точку останова</translation>
+        </message>
+        <message>
+            <source>Remove Breakpoint</source>
+            <translation>Удалить точку останова</translation>
+        </message>
+        <message>
+            <source>Add Breakpoint</source>
+            <translation>Добавить точку останова</translation>
+        </message>
+        <message>
+            <source>Add Conditional Breakpoint…</source>
+            <translation>Добавить условную точку останова…</translation>
+        </message>
+        <message>
+            <source>Add Logpoint…</source>
+            <translation>Добавить точку журнала…</translation>
+        </message>
+        <message>
             <source>This file is %1 MB, larger than the limit set in Settings (Files &gt; Largest File to Open).</source>
             <translation>Размер файла — %1 МБ, это больше лимита в параметрах (Файлы &gt; Максимальный размер открываемого файла).</translation>
         </message>
@@ -621,8 +696,16 @@ Ctrl+. — быстрые исправления</translation>
             <translation>Неизвестный адаптер отладки: %1</translation>
         </message>
         <message>
+            <source>RYTE can't debug "%1" configurations yet (supported: python / debugpy, lldb-dap / cppdbg / gdb, coreclr)</source>
+            <translation>RYTE пока не умеет отлаживать конфигурации «%1» (поддерживаются: python / debugpy, lldb-dap / cppdbg / gdb, coreclr)</translation>
+        </message>
+        <message>
             <source>No native debugger found. Install LLVM (lldb-dap) or GDB 14 or newer and make sure it is on PATH.</source>
             <translation>Нативный отладчик не найден. Установите LLVM (lldb-dap) или GDB 14 и новее и убедитесь, что он есть в PATH.</translation>
+        </message>
+        <message>
+            <source>The program to debug does not exist: %1 (build it first, or set "preLaunchTask")</source>
+            <translation>Программа для отладки не найдена: %1 (сначала соберите её или задайте «preLaunchTask»)</translation>
         </message>
         <message>
             <source>No compiler found to build %1 for debugging</source>
@@ -756,16 +839,12 @@ Ctrl+. — быстрые исправления</translation>
             <translation>Выражение для наблюдения</translation>
         </message>
         <message>
-            <source>Edit Condition…</source>
-            <translation>Изменить условие…</translation>
+            <source>Edit Breakpoint…</source>
+            <translation>Изменить точку останова…</translation>
         </message>
         <message>
-            <source>Breakpoint Condition</source>
-            <translation>Условие точки останова</translation>
-        </message>
-        <message>
-            <source>Break when this expression is true</source>
-            <translation>Остановиться, когда это выражение истинно</translation>
+            <source>hit %1</source>
+            <translation>попадания %1</translation>
         </message>
         <message>
             <source>Remove Breakpoint</source>
@@ -794,6 +873,10 @@ Ctrl+. — быстрые исправления</translation>
         <message>
             <source>paused</source>
             <translation>пауза</translation>
+        </message>
+        <message>
+            <source>log: %1</source>
+            <translation>журнал: %1</translation>
         </message>
         <message>
             <source>when %1</source>
@@ -4483,6 +4566,14 @@ Decimal: %3</source>
             <translation>F5</translation>
         </message>
         <message>
+            <source>Debug: Select and Start Debugging…</source>
+            <translation>Отладка: выбрать и начать отладку…</translation>
+        </message>
+        <message>
+            <source>Debug: Open launch.json</source>
+            <translation>Отладка: открыть launch.json</translation>
+        </message>
+        <message>
             <source>Run Current File</source>
             <translation>Запустить текущий файл</translation>
         </message>
@@ -5087,6 +5178,46 @@ Decimal: %3</source>
             <translation>Отладка файлов %1 пока недоступна</translation>
         </message>
         <message>
+            <source>launch.json has an error: %1</source>
+            <translation>В launch.json ошибка: %1</translation>
+        </message>
+        <message>
+            <source>There is no debug configuration named "%1" in launch.json</source>
+            <translation>В launch.json нет конфигурации отладки «%1»</translation>
+        </message>
+        <message>
+            <source>preLaunchTask "%1" was not found in tasks.json</source>
+            <translation>preLaunchTask «%1» не найдена в tasks.json</translation>
+        </message>
+        <message>
+            <source>Running "%1" before debugging…</source>
+            <translation>Выполняется «%1» перед отладкой…</translation>
+        </message>
+        <message>
+            <source>Open a folder to use its launch.json</source>
+            <translation>Откройте папку, чтобы использовать её launch.json</translation>
+        </message>
+        <message>
+            <source> · attach</source>
+            <translation> · подключение</translation>
+        </message>
+        <message>
+            <source> · last used</source>
+            <translation> · последняя</translation>
+        </message>
+        <message>
+            <source>Current File</source>
+            <translation>Текущий файл</translation>
+        </message>
+        <message>
+            <source>Add Configuration…</source>
+            <translation>Добавить конфигурацию…</translation>
+        </message>
+        <message>
+            <source>Select the debug configuration to start</source>
+            <translation>Выберите конфигурацию отладки</translation>
+        </message>
+        <message>
             <source>preparing</source>
             <translation>подготовка</translation>
         </message>
@@ -5101,6 +5232,10 @@ Decimal: %3</source>
         <message>
             <source>Debugging %1 (%2)</source>
             <translation>Отладка %1 (%2)</translation>
+        </message>
+        <message>
+            <source>preLaunchTask "%1" failed (exit code %2); debugging was not started</source>
+            <translation>preLaunchTask «%1» завершилась ошибкой (код %2); отладка не запущена</translation>
         </message>
         <message>
             <source>Looking for Python interpreters…</source>
@@ -13831,6 +13966,14 @@ Requires %1</source>
         <message>
             <source>Step only through your own code with debugpy.</source>
             <translation>Проходит по шагам только ваш собственный код с debugpy.</translation>
+        </message>
+        <message>
+            <source>Inline Values</source>
+            <translation>Значения в строке</translation>
+        </message>
+        <message>
+            <source>While paused, show the values of local variables at the end of the lines that use them.</source>
+            <translation>Во время паузы показывать значения локальных переменных в конце строк, где они используются.</translation>
         </message>
         <message>
             <source>Console Font Size</source>

@@ -17,6 +17,49 @@
         </message>
     </context>
     <context>
+        <name>BreakpointDialog</name>
+        <message>
+            <source>Breakpoint on Line %1</source>
+            <translation>第 %1 行的中斷點</translation>
+        </message>
+        <message>
+            <source>Expression</source>
+            <translation>運算式</translation>
+        </message>
+        <message>
+            <source>Hit Count</source>
+            <translation>叫用次數</translation>
+        </message>
+        <message>
+            <source>Log Message</source>
+            <translation>記錄訊息</translation>
+        </message>
+        <message>
+            <source>Break when the expression is true, e.g. count &gt; 10</source>
+            <translation>運算式為 true 時中斷，例如 count &gt; 10</translation>
+        </message>
+        <message>
+            <source>The expression is evaluated by the debugger in the program's language.</source>
+            <translation>運算式由偵錯工具以程式的語言求值。</translation>
+        </message>
+        <message>
+            <source>Break after this many hits, e.g. 5</source>
+            <translation>命中這麼多次後中斷，例如 5</translation>
+        </message>
+        <message>
+            <source>debugpy and lldb-dap also accept forms like &gt;= 10 or % 3 (every third hit).</source>
+            <translation>debugpy 和 lldb-dap 也接受 &gt;= 10 或 % 3 (每第三次) 這樣的形式。</translation>
+        </message>
+        <message>
+            <source>Message to log, e.g. i = {i}, name = {user.name}</source>
+            <translation>要記錄的訊息，例如 i = {i}, name = {user.name}</translation>
+        </message>
+        <message>
+            <source>A logpoint prints to the Debug Console instead of stopping; expressions in { } are filled in.</source>
+            <translation>記錄點不會暫停，而是輸出到偵錯主控台；{ } 中的運算式會替換為值。</translation>
+        </message>
+    </context>
+    <context>
         <name>BrowserTab</name>
         <message>
             <source>Back (Alt+Left)</source>
@@ -397,6 +440,38 @@ Ctrl+. for quick fixes</source>
             <translation>使用磁碟版本</translation>
         </message>
         <message>
+            <source>Edit Logpoint…</source>
+            <translation>編輯記錄點…</translation>
+        </message>
+        <message>
+            <source>Edit Breakpoint…</source>
+            <translation>編輯中斷點…</translation>
+        </message>
+        <message>
+            <source>Disable Breakpoint</source>
+            <translation>停用中斷點</translation>
+        </message>
+        <message>
+            <source>Enable Breakpoint</source>
+            <translation>啟用中斷點</translation>
+        </message>
+        <message>
+            <source>Remove Breakpoint</source>
+            <translation>移除中斷點</translation>
+        </message>
+        <message>
+            <source>Add Breakpoint</source>
+            <translation>新增中斷點</translation>
+        </message>
+        <message>
+            <source>Add Conditional Breakpoint…</source>
+            <translation>新增條件式中斷點…</translation>
+        </message>
+        <message>
+            <source>Add Logpoint…</source>
+            <translation>新增記錄點…</translation>
+        </message>
+        <message>
             <source>This file is %1 MB, larger than the limit set in Settings (Files &gt; Largest File to Open).</source>
             <translation>此檔案大小為 %1 MB，超過設定中的限制(檔案 &gt; 可開啟的最大檔案)。</translation>
         </message>
@@ -607,8 +682,16 @@ Ctrl+. for quick fixes</source>
             <translation>未知的偵錯配接器：%1</translation>
         </message>
         <message>
+            <source>RYTE can't debug "%1" configurations yet (supported: python / debugpy, lldb-dap / cppdbg / gdb, coreclr)</source>
+            <translation>RYTE 還無法偵錯「%1」設定 (支援: python / debugpy、lldb-dap / cppdbg / gdb、coreclr)</translation>
+        </message>
+        <message>
             <source>No native debugger found. Install LLVM (lldb-dap) or GDB 14 or newer and make sure it is on PATH.</source>
             <translation>找不到原生偵錯工具。請安裝 LLVM (lldb-dap) 或 GDB 14 以上版本，並確認它在 PATH 中。</translation>
+        </message>
+        <message>
+            <source>The program to debug does not exist: %1 (build it first, or set "preLaunchTask")</source>
+            <translation>要偵錯的程式不存在: %1 (請先建置，或設定「preLaunchTask」)</translation>
         </message>
         <message>
             <source>No compiler found to build %1 for debugging</source>
@@ -742,16 +825,12 @@ Ctrl+. for quick fixes</source>
             <translation>要監看的運算式</translation>
         </message>
         <message>
-            <source>Edit Condition…</source>
-            <translation>編輯條件…</translation>
+            <source>Edit Breakpoint…</source>
+            <translation>編輯中斷點…</translation>
         </message>
         <message>
-            <source>Breakpoint Condition</source>
-            <translation>中斷點條件</translation>
-        </message>
-        <message>
-            <source>Break when this expression is true</source>
-            <translation>此運算式為 true 時中斷</translation>
+            <source>hit %1</source>
+            <translation>叫用 %1</translation>
         </message>
         <message>
             <source>Remove Breakpoint</source>
@@ -780,6 +859,10 @@ Ctrl+. for quick fixes</source>
         <message>
             <source>paused</source>
             <translation>已暫停</translation>
+        </message>
+        <message>
+            <source>log: %1</source>
+            <translation>記錄: %1</translation>
         </message>
         <message>
             <source>when %1</source>
@@ -4415,6 +4498,14 @@ Decimal: %3</source>
             <translation>F5</translation>
         </message>
         <message>
+            <source>Debug: Select and Start Debugging…</source>
+            <translation>偵錯: 選取並開始偵錯…</translation>
+        </message>
+        <message>
+            <source>Debug: Open launch.json</source>
+            <translation>偵錯: 開啟 launch.json</translation>
+        </message>
+        <message>
             <source>Run Current File</source>
             <translation>執行目前檔案</translation>
         </message>
@@ -5003,6 +5094,46 @@ Decimal: %3</source>
             <translation>尚不支援偵錯 %1 檔案</translation>
         </message>
         <message>
+            <source>launch.json has an error: %1</source>
+            <translation>launch.json 有錯誤: %1</translation>
+        </message>
+        <message>
+            <source>There is no debug configuration named "%1" in launch.json</source>
+            <translation>launch.json 中沒有名為「%1」的偵錯設定</translation>
+        </message>
+        <message>
+            <source>preLaunchTask "%1" was not found in tasks.json</source>
+            <translation>在 tasks.json 中找不到 preLaunchTask「%1」</translation>
+        </message>
+        <message>
+            <source>Running "%1" before debugging…</source>
+            <translation>偵錯前正在執行「%1」…</translation>
+        </message>
+        <message>
+            <source>Open a folder to use its launch.json</source>
+            <translation>開啟資料夾以使用其 launch.json</translation>
+        </message>
+        <message>
+            <source> · attach</source>
+            <translation> · 附加</translation>
+        </message>
+        <message>
+            <source> · last used</source>
+            <translation> · 上次使用</translation>
+        </message>
+        <message>
+            <source>Current File</source>
+            <translation>目前的檔案</translation>
+        </message>
+        <message>
+            <source>Add Configuration…</source>
+            <translation>新增設定…</translation>
+        </message>
+        <message>
+            <source>Select the debug configuration to start</source>
+            <translation>選取要啟動的偵錯設定</translation>
+        </message>
+        <message>
             <source>preparing</source>
             <translation>準備中</translation>
         </message>
@@ -5017,6 +5148,10 @@ Decimal: %3</source>
         <message>
             <source>Debugging %1 (%2)</source>
             <translation>正在偵錯 %1 (%2)</translation>
+        </message>
+        <message>
+            <source>preLaunchTask "%1" failed (exit code %2); debugging was not started</source>
+            <translation>preLaunchTask「%1」失敗 (結束代碼 %2)；未開始偵錯</translation>
         </message>
         <message>
             <source>Looking for Python interpreters…</source>
@@ -13673,6 +13808,14 @@ Requires %1</source>
         <message>
             <source>Step only through your own code with debugpy.</source>
             <translation>使用 debugpy 時只逐步執行你自己的程式碼。</translation>
+        </message>
+        <message>
+            <source>Inline Values</source>
+            <translation>內嵌值</translation>
+        </message>
+        <message>
+            <source>While paused, show the values of local variables at the end of the lines that use them.</source>
+            <translation>暫停時，在使用區域變數的行尾顯示其值。</translation>
         </message>
         <message>
             <source>Console Font Size</source>

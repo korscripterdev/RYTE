@@ -4717,6 +4717,13 @@
 					"description": "Step only through your own code with debugpy."
 				},
 				{
+					"key": "debug.inlineValues",
+					"type": "bool",
+					"default": true,
+					"title": "Inline Values",
+					"description": "While paused, show the values of local variables at the end of the lines that use them."
+				},
+				{
 					"key": "debug.console.fontSize",
 					"type": "int",
 					"default": 0,

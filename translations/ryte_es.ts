@@ -17,6 +17,49 @@
         </message>
     </context>
     <context>
+        <name>BreakpointDialog</name>
+        <message>
+            <source>Breakpoint on Line %1</source>
+            <translation>Punto de interrupción en la línea %1</translation>
+        </message>
+        <message>
+            <source>Expression</source>
+            <translation>Expresión</translation>
+        </message>
+        <message>
+            <source>Hit Count</source>
+            <translation>Número de aciertos</translation>
+        </message>
+        <message>
+            <source>Log Message</source>
+            <translation>Mensaje de registro</translation>
+        </message>
+        <message>
+            <source>Break when the expression is true, e.g. count &gt; 10</source>
+            <translation>Detener cuando la expresión sea verdadera, p. ej. count &gt; 10</translation>
+        </message>
+        <message>
+            <source>The expression is evaluated by the debugger in the program's language.</source>
+            <translation>El depurador evalúa la expresión en el lenguaje del programa.</translation>
+        </message>
+        <message>
+            <source>Break after this many hits, e.g. 5</source>
+            <translation>Detener tras este número de aciertos, p. ej. 5</translation>
+        </message>
+        <message>
+            <source>debugpy and lldb-dap also accept forms like &gt;= 10 or % 3 (every third hit).</source>
+            <translation>debugpy y lldb-dap también aceptan formas como &gt;= 10 o % 3 (cada tercer acierto).</translation>
+        </message>
+        <message>
+            <source>Message to log, e.g. i = {i}, name = {user.name}</source>
+            <translation>Mensaje que registrar, p. ej. i = {i}, name = {user.name}</translation>
+        </message>
+        <message>
+            <source>A logpoint prints to the Debug Console instead of stopping; expressions in { } are filled in.</source>
+            <translation>Un punto de registro escribe en la consola de depuración en lugar de detenerse; las expresiones entre { } se sustituyen.</translation>
+        </message>
+    </context>
+    <context>
         <name>BrowserTab</name>
         <message>
             <source>Back (Alt+Left)</source>
@@ -401,6 +444,38 @@ Ctrl+. para correcciones rápidas</translation>
             <translation>Usar la versión del disco</translation>
         </message>
         <message>
+            <source>Edit Logpoint…</source>
+            <translation>Editar punto de registro…</translation>
+        </message>
+        <message>
+            <source>Edit Breakpoint…</source>
+            <translation>Editar punto de interrupción…</translation>
+        </message>
+        <message>
+            <source>Disable Breakpoint</source>
+            <translation>Deshabilitar punto de interrupción</translation>
+        </message>
+        <message>
+            <source>Enable Breakpoint</source>
+            <translation>Habilitar punto de interrupción</translation>
+        </message>
+        <message>
+            <source>Remove Breakpoint</source>
+            <translation>Quitar punto de interrupción</translation>
+        </message>
+        <message>
+            <source>Add Breakpoint</source>
+            <translation>Agregar punto de interrupción</translation>
+        </message>
+        <message>
+            <source>Add Conditional Breakpoint…</source>
+            <translation>Agregar punto de interrupción condicional…</translation>
+        </message>
+        <message>
+            <source>Add Logpoint…</source>
+            <translation>Agregar punto de registro…</translation>
+        </message>
+        <message>
             <source>This file is %1 MB, larger than the limit set in Settings (Files &gt; Largest File to Open).</source>
             <translation>Este archivo ocupa %1 MB, más que el límite de la configuración (Archivos &gt; Archivo más grande que abrir).</translation>
         </message>
@@ -614,8 +689,16 @@ Ctrl+. para correcciones rápidas</translation>
             <translation>Adaptador de depuración desconocido: %1</translation>
         </message>
         <message>
+            <source>RYTE can't debug "%1" configurations yet (supported: python / debugpy, lldb-dap / cppdbg / gdb, coreclr)</source>
+            <translation>RYTE aún no puede depurar configuraciones "%1" (compatibles: python / debugpy, lldb-dap / cppdbg / gdb, coreclr)</translation>
+        </message>
+        <message>
             <source>No native debugger found. Install LLVM (lldb-dap) or GDB 14 or newer and make sure it is on PATH.</source>
             <translation>No se encontró un depurador nativo. Instala LLVM (lldb-dap) o GDB 14 o posterior y asegúrate de que esté en el PATH.</translation>
+        </message>
+        <message>
+            <source>The program to debug does not exist: %1 (build it first, or set "preLaunchTask")</source>
+            <translation>El programa que depurar no existe: %1 (compílalo antes o define "preLaunchTask")</translation>
         </message>
         <message>
             <source>No compiler found to build %1 for debugging</source>
@@ -749,16 +832,12 @@ Ctrl+. para correcciones rápidas</translation>
             <translation>Expresión que inspeccionar</translation>
         </message>
         <message>
-            <source>Edit Condition…</source>
-            <translation>Editar condición…</translation>
+            <source>Edit Breakpoint…</source>
+            <translation>Editar punto de interrupción…</translation>
         </message>
         <message>
-            <source>Breakpoint Condition</source>
-            <translation>Condición del punto de interrupción</translation>
-        </message>
-        <message>
-            <source>Break when this expression is true</source>
-            <translation>Detener cuando esta expresión sea verdadera</translation>
+            <source>hit %1</source>
+            <translation>aciertos %1</translation>
         </message>
         <message>
             <source>Remove Breakpoint</source>
@@ -787,6 +866,10 @@ Ctrl+. para correcciones rápidas</translation>
         <message>
             <source>paused</source>
             <translation>en pausa</translation>
+        </message>
+        <message>
+            <source>log: %1</source>
+            <translation>registro: %1</translation>
         </message>
         <message>
             <source>when %1</source>
@@ -4449,6 +4532,14 @@ Decimal: %3</translation>
             <translation>F5</translation>
         </message>
         <message>
+            <source>Debug: Select and Start Debugging…</source>
+            <translation>Depurar: seleccionar e iniciar la depuración…</translation>
+        </message>
+        <message>
+            <source>Debug: Open launch.json</source>
+            <translation>Depurar: abrir launch.json</translation>
+        </message>
+        <message>
             <source>Run Current File</source>
             <translation>Ejecutar archivo actual</translation>
         </message>
@@ -5045,6 +5136,46 @@ Decimal: %3</translation>
             <translation>Todavía no se pueden depurar archivos %1</translation>
         </message>
         <message>
+            <source>launch.json has an error: %1</source>
+            <translation>launch.json tiene un error: %1</translation>
+        </message>
+        <message>
+            <source>There is no debug configuration named "%1" in launch.json</source>
+            <translation>No hay ninguna configuración de depuración llamada "%1" en launch.json</translation>
+        </message>
+        <message>
+            <source>preLaunchTask "%1" was not found in tasks.json</source>
+            <translation>No se encontró preLaunchTask "%1" en tasks.json</translation>
+        </message>
+        <message>
+            <source>Running "%1" before debugging…</source>
+            <translation>Ejecutando "%1" antes de depurar…</translation>
+        </message>
+        <message>
+            <source>Open a folder to use its launch.json</source>
+            <translation>Abre una carpeta para usar su launch.json</translation>
+        </message>
+        <message>
+            <source> · attach</source>
+            <translation> · adjuntar</translation>
+        </message>
+        <message>
+            <source> · last used</source>
+            <translation> · usada la última vez</translation>
+        </message>
+        <message>
+            <source>Current File</source>
+            <translation>Archivo actual</translation>
+        </message>
+        <message>
+            <source>Add Configuration…</source>
+            <translation>Agregar configuración…</translation>
+        </message>
+        <message>
+            <source>Select the debug configuration to start</source>
+            <translation>Selecciona la configuración de depuración que iniciar</translation>
+        </message>
+        <message>
             <source>preparing</source>
             <translation>preparando</translation>
         </message>
@@ -5059,6 +5190,10 @@ Decimal: %3</translation>
         <message>
             <source>Debugging %1 (%2)</source>
             <translation>Depurando %1 (%2)</translation>
+        </message>
+        <message>
+            <source>preLaunchTask "%1" failed (exit code %2); debugging was not started</source>
+            <translation>preLaunchTask "%1" falló (código de salida %2); no se inició la depuración</translation>
         </message>
         <message>
             <source>Looking for Python interpreters…</source>
@@ -13752,6 +13887,14 @@ Requiere %1</translation>
         <message>
             <source>Step only through your own code with debugpy.</source>
             <translation>Recorre solo tu propio código con debugpy.</translation>
+        </message>
+        <message>
+            <source>Inline Values</source>
+            <translation>Valores en línea</translation>
+        </message>
+        <message>
+            <source>While paused, show the values of local variables at the end of the lines that use them.</source>
+            <translation>Mientras está en pausa, muestra el valor de las variables locales al final de las líneas que las usan.</translation>
         </message>
         <message>
             <source>Console Font Size</source>

@@ -479,6 +479,7 @@ void CodeEditor::applySettings()
 	o.linkedEditing = Settings::boolValue("editor.linkedEditing", lang);
 	m_stickyEnabled = Settings::boolValue("editor.stickyScroll.enabled", lang);
 	m_stickyMax = qMax(1, Settings::intValue("editor.stickyScroll.maxLineCount"));
+	m_highlighter->setMaxLineLength(qMax(0, Settings::intValue("editor.maxTokenizationLineLength")));
 	m_highlighter->setBracketPairColors(Settings::boolValue("editor.bracketPairColorization.enabled", lang));
 	m_highlighter->setColorSwatches(o.colorDecorators && Settings::boolValue("editor.colorSwatches", lang), QFontMetricsF(font()).height() * 0.72 + 8);
 	scheduleLspDecorations();
@@ -493,8 +494,11 @@ void CodeEditor::applySettings()
 	QTextOption::Flags flags = textOption.flags();
 	flags.setFlag(QTextOption::ShowTabsAndSpaces, o.whitespace);
 	flags.setFlag(QTextOption::ShowLineAndParagraphSeparators, o.controlChars);
-	textOption.setFlags(flags);
-	document()->setDefaultTextOption(textOption);
+	// Setting the option re-lays out the whole document, even when nothing changed.
+	if (flags != textOption.flags()) {
+		textOption.setFlags(flags);
+		document()->setDefaultTextOption(textOption);
+	}
 
 	setLineWrapMode(o.wordWrap == QLatin1String("off") ? QPlainTextEdit::NoWrap : QPlainTextEdit::WidgetWidth);
 	setCenterOnScroll(Settings::boolValue("editor.scrollBeyondLastLine"));
@@ -507,7 +511,10 @@ void CodeEditor::applySettings()
 	m_blinkTimer.setInterval(qMax(100, o.blinkInterval));
 	m_hoverTimer.setInterval(qMax(0, Settings::intValue("editor.hover.delay")));
 	m_suggestTimer.setInterval(qMax(0, o.suggestDelay));
-	setTabStopDistance(QFontMetricsF(font()).horizontalAdvance(QLatin1Char(' ')) * m_tabSize);
+	const qreal tabStop = QFontMetricsF(font()).horizontalAdvance(QLatin1Char(' ')) * m_tabSize;
+	if (!qFuzzyCompare(tabStopDistance(), tabStop)) {
+		setTabStopDistance(tabStop);
+	}
 	setMinimapVisible(o.minimap);
 	m_minimap->scheduleRender();
 	updateStickyScroll();
@@ -1225,7 +1232,7 @@ void CodeEditor::updateExtraSelections()
 		int i = at;
 		while (b.isValid() && steps < 50000) {
 			const QString bt = b.text();
-			for (; i >= 0 && i < bt.size(); i += dir, ++steps) {
+			for (; i >= 0 && i < bt.size() && steps < 50000; i += dir, ++steps) { // a minified line can be megabytes
 				if (bt[i] == open) {
 					depth += dir;
 				} else if (bt[i] == close) {

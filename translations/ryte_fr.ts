@@ -11726,6 +11726,14 @@ Nécessite %1</translation>
             <translation>Survoler un nombre l’affiche en décimal, hexadécimal, binaire et octal, avec le caractère qu’il représente.</translation>
         </message>
         <message>
+            <source>Longest Line to Highlight</source>
+            <translation>Ligne la plus longue à colorer</translation>
+        </message>
+        <message>
+            <source>Lines longer than this many characters are not syntax highlighted, so minified files stay fast to open and scroll (0: highlight every line).</source>
+            <translation>Les lignes plus longues que ce nombre de caractères ne sont pas colorées, pour que les fichiers minifiés s’ouvrent et défilent vite (0 : colorer toutes les lignes).</translation>
+        </message>
+        <message>
             <source>Trim Only Lines You Changed</source>
             <translation>Nettoyer uniquement les lignes modifiées</translation>
         </message>

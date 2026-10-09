@@ -11726,6 +11726,14 @@ Requer %1</translation>
             <translation>Passar o mouse sobre um número mostra-o em decimal, hexadecimal, binário e octal, e o caractere que ele representa.</translation>
         </message>
         <message>
+            <source>Longest Line to Highlight</source>
+            <translation>Linha mais longa para destacar</translation>
+        </message>
+        <message>
+            <source>Lines longer than this many characters are not syntax highlighted, so minified files stay fast to open and scroll (0: highlight every line).</source>
+            <translation>Linhas com mais caracteres que isso não são destacadas, para que arquivos minificados abram e rolem rápido (0: destacar todas as linhas).</translation>
+        </message>
+        <message>
             <source>Trim Only Lines You Changed</source>
             <translation>Aparar só as linhas alteradas</translation>
         </message>

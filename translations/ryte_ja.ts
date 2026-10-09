@@ -11647,6 +11647,14 @@ Requires %1</source>
             <translation>数値にマウスを置くと、10 進数・16 進数・2 進数・8 進数と、その値が表す文字を表示します。</translation>
         </message>
         <message>
+            <source>Longest Line to Highlight</source>
+            <translation>ハイライトする最長の行</translation>
+        </message>
+        <message>
+            <source>Lines longer than this many characters are not syntax highlighted, so minified files stay fast to open and scroll (0: highlight every line).</source>
+            <translation>この文字数より長い行は構文ハイライトしないため、圧縮 (minify) されたファイルもすばやく開いてスクロールできます (0: すべての行をハイライト)。</translation>
+        </message>
+        <message>
             <source>Trim Only Lines You Changed</source>
             <translation>変更した行だけ削除</translation>
         </message>

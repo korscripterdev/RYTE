@@ -3,6 +3,7 @@
 #include "core/Diagnostics.h"
 #include "core/Diff.h"
 #include "editor/CodeEditor.h"
+#include "editor/CodeHighlighter.h"
 #include "debug/DebugManager.h"
 #include "editor/FindBar.h"
 #include "git/GitService.h"
@@ -497,8 +498,6 @@ bool CodeEditorTab::load()
 		m_editor->setProperty("ryteDetectedSpaces", spaceLines >= tabLines);
 		m_editor->setProperty("ryteDetectedTab", spaceLines >= tabLines ? best : Settings::intValue("editor.tabSize", m_editor->language().id));
 	}
-	m_editor->setPlainText(text);
-	m_editor->markSessionStart(); // "edited this session" marks count from here
 	// .editorconfig: indentation now, line endings / charset / whitespace rules when saving.
 	m_editorConfig = Settings::boolValue("files.editorConfig") ? EditorConfig::forFile(m_path) : EditorConfig::Properties();
 	if (m_editorConfig.endOfLine == QLatin1String("crlf") || m_editorConfig.endOfLine == QLatin1String("lf")) {
@@ -511,7 +510,14 @@ bool CodeEditorTab::load()
 		m_editor->setProperty("ryteIndentTab", size);
 		m_editor->setProperty("ryteIndentSpaces", spaces);
 	}
+	// Settings first: a tab width or option applied after the text re-lays out every line,
+	// which takes seconds for a large or minified file.
 	m_editor->applySettings();
+	if (text.size() > 2 * 1024 * 1024) {
+		m_editor->highlighter()->colorProgressively();
+	}
+	m_editor->setPlainText(text);
+	m_editor->markSessionStart(); // "edited this session" marks count from here
 	m_editor->document()->setModified(false);
 	return true;
 }
@@ -716,7 +722,9 @@ QList<LspSymbol> CodeEditorTab::fallbackSymbols() const
 	if (lang.outline.isEmpty()) {
 		return out;
 	}
-	for (QTextBlock b = m_editor->document()->begin(); b.isValid() && out.size() < 2000; b = b.next()) {
+	// Bounded both ways: a huge data file with few matches would otherwise be scanned on every edit.
+	int scanned = 0;
+	for (QTextBlock b = m_editor->document()->begin(); b.isValid() && out.size() < 2000 && ++scanned <= 100000; b = b.next()) {
 		const QString text = b.text();
 		for (const OutlineRule &rule : lang.outline) {
 			const QRegularExpressionMatch m = rule.pattern.match(text);

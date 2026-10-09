@@ -11726,6 +11726,14 @@ Requiere %1</translation>
             <translation>Al pasar el ratón sobre un número se muestra en decimal, hexadecimal, binario y octal, y el carácter que representa.</translation>
         </message>
         <message>
+            <source>Longest Line to Highlight</source>
+            <translation>Línea más larga para resaltar</translation>
+        </message>
+        <message>
+            <source>Lines longer than this many characters are not syntax highlighted, so minified files stay fast to open and scroll (0: highlight every line).</source>
+            <translation>Las líneas con más caracteres que este número no se resaltan, para que los archivos minificados se abran y desplacen rápido (0: resaltar todas).</translation>
+        </message>
+        <message>
             <source>Trim Only Lines You Changed</source>
             <translation>Recortar solo las líneas cambiadas</translation>
         </message>

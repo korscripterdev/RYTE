@@ -357,6 +357,8 @@
 	QT_TRANSLATE_NOOP("Settings", "Keep the lines that open the current scopes (class, function, block) at the top while scrolling."),
 	QT_TRANSLATE_NOOP("Settings", "Sticky Scroll Lines"),
 	QT_TRANSLATE_NOOP("Settings", "The most lines sticky scroll shows."),
+	QT_TRANSLATE_NOOP("Settings", "Longest Line to Highlight"),
+	QT_TRANSLATE_NOOP("Settings", "Lines longer than this many characters are not syntax highlighted, so minified files stay fast to open and scroll (0: highlight every line)."),
 	QT_TRANSLATE_NOOP("Settings", "Bracket Pair Colorization"),
 	QT_TRANSLATE_NOOP("Settings", "Color (), [] and {} by how deeply they are nested; unmatched closing brackets are shown as errors."),
 	QT_TRANSLATE_NOOP("Settings", "Auto Closing Tags"),

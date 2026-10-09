@@ -16,6 +16,8 @@
 #include <QElapsedTimer>
 #include <QJsonObject>
 
+#include <algorithm>
+
 namespace {
 
 QString hex(const QColor &c)
@@ -117,6 +119,8 @@ CodeHighlighter::CodeHighlighter(QTextDocument *document, const LanguageDef &lan
 {
 	m_recolorTimer.setInterval(0);
 	connect(&m_recolorTimer, &QTimer::timeout, this, &CodeHighlighter::recolorSlice);
+	m_colorTimer.setInterval(0);
+	connect(&m_colorTimer, &QTimer::timeout, this, &CodeHighlighter::colorSlice);
 	m_themeKey = themeKey();
 	setTheme(currentTheme());
 	setLanguage(language);
@@ -163,6 +167,46 @@ void CodeHighlighter::recolorSlice()
 	}
 }
 
+namespace {
+
+// The block state of a line still waiting to be colored. Real states are -1 and up, so the
+// first colored line always differs from it and QSyntaxHighlighter carries on to the next line,
+// stopping at the first line that is still waiting.
+constexpr int kWaiting = -2;
+constexpr int kFirstLines = 3000;
+
+} // namespace
+
+void CodeHighlighter::colorProgressively()
+{
+	m_colorLimit = kFirstLines;
+	m_colorTimer.start();
+}
+
+void CodeHighlighter::colorSlice()
+{
+	const QTextBlock first = document()->findBlockByNumber(m_colorLimit + 1);
+	if (!first.isValid()) {
+		m_colorLimit = INT_MAX;
+		m_colorTimer.stop();
+		return;
+	}
+	// About 8 ms of work per slice keeps typing and scrolling smooth meanwhile.
+	QElapsedTimer budget;
+	budget.start();
+	QTextBlock block = first;
+	while (block.isValid() && budget.elapsed() < 8) {
+		const int from = block.blockNumber();
+		m_colorLimit = from + 499;
+		rehighlightBlock(block); // carries on through the waiting lines up to the limit
+		block = document()->findBlockByNumber(m_colorLimit + 1);
+	}
+	if (!block.isValid()) {
+		m_colorLimit = INT_MAX;
+		m_colorTimer.stop();
+	}
+}
+
 void CodeHighlighter::setBracketPairColors(bool enabled)
 {
 	if (m_bracketColors != enabled) {
@@ -176,6 +220,14 @@ void CodeHighlighter::setColorSwatches(bool enabled, qreal width)
 	if (m_swatches != enabled || !qFuzzyCompare(m_swatchWidth + 1, width + 1)) {
 		m_swatches = enabled;
 		m_swatchWidth = width;
+		rehighlight();
+	}
+}
+
+void CodeHighlighter::setMaxLineLength(int length)
+{
+	if (m_maxLineLength != length) {
+		m_maxLineLength = length;
 		rehighlight();
 	}
 }
@@ -204,6 +256,15 @@ void CodeHighlighter::applyFormat(int offset, int length, const KSyntaxHighlight
 void CodeHighlighter::highlightBlock(const QString &text)
 {
 	m_nonCode.clear();
+	if (m_colorLimit != INT_MAX && currentBlock().blockNumber() > m_colorLimit) {
+		setCurrentBlockState(kWaiting);
+		return;
+	}
+	if (m_maxLineLength > 0 && text.size() > m_maxLineLength) {
+		// Too long to color (minified code): plain text, and the next line starts fresh.
+		setCurrentBlockState(-1);
+		return;
+	}
 	SyntaxHighlighter::highlightBlock(text);
 	const int line = currentBlock().blockNumber();
 	// Semantic tokens and inlay hint gaps go on top of the syntax colors.
@@ -230,7 +291,9 @@ void CodeHighlighter::highlightBlock(const QString &text)
 			setFormat(at, 1, f);
 		}
 		// Room for a color swatch before each color code (CodeEditor paints it).
-		if (m_swatches && text.size() < 2000 && text.contains(QRegularExpression(QStringLiteral("#|rgb|hsl")))) {
+		// Plain substring checks: building a QRegularExpression here compiled one per line.
+		if (m_swatches && text.size() < 2000
+			&& (text.contains(QLatin1Char('#')) || text.contains(QLatin1String("rgb")) || text.contains(QLatin1String("hsl")))) {
 			auto it = CssColor::pattern().globalMatch(text);
 			while (it.hasNext()) {
 				const QRegularExpressionMatch m = it.next();
@@ -258,6 +321,10 @@ void CodeHighlighter::highlightBlock(const QString &text)
 	static const QColor lightColors[] = { QColor("#0431fa"), QColor("#319331"), QColor("#7b3814") };
 	const QColor *colors = dark ? darkColors : lightColors;
 	const QColor unmatched = RYTE_THEME.theme().color("error");
+	// Walk the comment / string ranges alongside the text instead of searching them for each
+	// bracket: a minified file has one line with hundreds of thousands of both.
+	std::sort(m_nonCode.begin(), m_nonCode.end());
+	qsizetype range = 0;
 	for (int i = 0; i < text.size(); ++i) {
 		const QChar ch = text[i];
 		const bool open = ch == QLatin1Char('(') || ch == QLatin1Char('[') || ch == QLatin1Char('{');
@@ -265,14 +332,10 @@ void CodeHighlighter::highlightBlock(const QString &text)
 		if (!open && !close) {
 			continue;
 		}
-		bool inside = false;
-		for (const auto &r : std::as_const(m_nonCode)) {
-			if (i >= r.first && i < r.second) {
-				inside = true;
-				break;
-			}
+		while (range < m_nonCode.size() && m_nonCode.at(range).second <= i) {
+			++range;
 		}
-		if (inside) {
+		if (range < m_nonCode.size() && i >= m_nonCode.at(range).first) {
 			continue;
 		}
 		QTextCharFormat f = format(i);

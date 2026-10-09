@@ -223,6 +223,7 @@ S("textTools.remBase", "double", 16.0, "rem Size in Pixels", "Root font size use
 category("Editor: Minimap & Scrolling")
 S("editor.stickyScroll.enabled", "bool", True, "Sticky Scroll", "Keep the lines that open the current scopes (class, function, block) at the top while scrolling.", perLanguage=True)
 S("editor.stickyScroll.maxLineCount", "int", 5, "Sticky Scroll Lines", "The most lines sticky scroll shows.", min=1, max=20)
+S("editor.maxTokenizationLineLength", "int", 20000, "Longest Line to Highlight", "Lines longer than this many characters are not syntax highlighted, so minified files stay fast to open and scroll (0: highlight every line).", min=0, max=1000000)
 S("editor.bracketPairColorization.enabled", "bool", True, "Bracket Pair Colorization", "Color (), [] and {} by how deeply they are nested; unmatched closing brackets are shown as errors.", perLanguage=True)
 S("html.autoClosingTags", "bool", True, "Auto Closing Tags", "Typing '>' after an opening tag adds its closing tag, and '</' finishes the closing tag (HTML, XML, JSX, Vue, PHP).", perLanguage=True)
 S("editor.linkedEditing", "bool", True, "Linked Tag Editing", "Renaming an opening HTML/XML tag renames its closing tag as you type.", perLanguage=True)

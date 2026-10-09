@@ -1456,6 +1456,15 @@
 					"max": 20
 				},
 				{
+					"key": "editor.maxTokenizationLineLength",
+					"type": "int",
+					"default": 20000,
+					"title": "Longest Line to Highlight",
+					"description": "Lines longer than this many characters are not syntax highlighted, so minified files stay fast to open and scroll (0: highlight every line).",
+					"min": 0,
+					"max": 1000000
+				},
+				{
 					"key": "editor.bracketPairColorization.enabled",
 					"type": "bool",
 					"default": true,

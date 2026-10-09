@@ -11805,6 +11805,14 @@ Requires %1</source>
             <translation>При наведении на число показывает его в десятичной, шестнадцатеричной, двоичной и восьмеричной форме и соответствующий символ.</translation>
         </message>
         <message>
+            <source>Longest Line to Highlight</source>
+            <translation>Самая длинная подсвечиваемая строка</translation>
+        </message>
+        <message>
+            <source>Lines longer than this many characters are not syntax highlighted, so minified files stay fast to open and scroll (0: highlight every line).</source>
+            <translation>Строки длиннее этого числа символов не подсвечиваются, чтобы минифицированные файлы быстро открывались и прокручивались (0: подсвечивать все строки).</translation>
+        </message>
+        <message>
             <source>Trim Only Lines You Changed</source>
             <translation>Обрезать только изменённые строки</translation>
         </message>

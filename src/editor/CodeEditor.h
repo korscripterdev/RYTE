@@ -138,6 +138,7 @@ public:
 
 	void setLanguage(const LanguageDef &language);
 	const LanguageDef &language() const { return *m_lang; }
+	CodeHighlighter *highlighter() const { return m_highlighter; }
 
 	// Split view: show another editor's document (text, undo stack and highlighting are shared).
 	void shareDocumentWith(CodeEditor *other);

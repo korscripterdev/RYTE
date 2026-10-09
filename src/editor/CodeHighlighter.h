@@ -11,6 +11,8 @@
 #include <QPair>
 #include <QTimer>
 
+#include <climits>
+
 // Highlights a document with the KSyntaxHighlighting definition that matches the
 // language, colored from the active RYTE theme.
 class CodeHighlighter : public KSyntaxHighlighting::SyntaxHighlighter
@@ -34,7 +36,15 @@ public:
 	void setBracketPairColors(bool enabled);
 	// Color codes (#rgb, rgb(), hsl() …) get room for a color swatch in front of them.
 	void setColorSwatches(bool enabled, qreal width);
+	// Lines longer than this are left uncolored (0: no limit): coloring a minified line adds
+	// hundreds of thousands of format ranges that Qt has to shape again.
+	void setMaxLineLength(int length);
 	qreal colorSwatchWidth() const { return m_swatches ? m_swatchWidth : 0; }
+	// For a large document about to be loaded: only the first lines are colored while the text
+	// goes in, the rest a slice at a time afterwards (each line needs the state of the one
+	// before, so coloring always moves down from the top).
+	void colorProgressively();
+	bool isColoring() const { return m_colorLimit != INT_MAX; }
 
 	// Semantic highlighting from the language server, drawn over the syntax colors.
 	struct SemanticSpan {
@@ -63,6 +73,7 @@ private:
 	const LanguageDef *m_lang;
 	bool m_bracketColors = true;
 	bool m_swatches = false;
+	int m_maxLineLength = 20000;
 	qreal m_swatchWidth = 0;
 	QList<QPair<int, int>> m_nonCode; // comment and string ranges of the current line
 	QHash<int, QList<SemanticSpan>> m_semantic;
@@ -73,4 +84,7 @@ private:
 	QByteArray m_themeKey;
 	int m_recolorNext = -1; // next line still showing the previous theme's colors
 	QTimer m_recolorTimer;
+	void colorSlice();
+	int m_colorLimit = INT_MAX; // lines after this one wait for colorSlice()
+	QTimer m_colorTimer;
 };

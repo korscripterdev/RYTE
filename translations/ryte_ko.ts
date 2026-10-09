@@ -11647,6 +11647,14 @@ Requires %1</source>
             <translation>숫자에 마우스를 올리면 10진수, 16진수, 2진수, 8진수와 그 숫자가 나타내는 문자를 보여 줍니다.</translation>
         </message>
         <message>
+            <source>Longest Line to Highlight</source>
+            <translation>강조할 최대 줄 길이</translation>
+        </message>
+        <message>
+            <source>Lines longer than this many characters are not syntax highlighted, so minified files stay fast to open and scroll (0: highlight every line).</source>
+            <translation>이보다 많은 문자가 있는 줄은 구문 강조를 하지 않아 압축(minify)된 파일도 빠르게 열고 스크롤할 수 있습니다(0: 모든 줄 강조).</translation>
+        </message>
+        <message>
             <source>Trim Only Lines You Changed</source>
             <translation>고친 줄만 정리</translation>
         </message>

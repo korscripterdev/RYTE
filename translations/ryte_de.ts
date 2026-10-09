@@ -11726,6 +11726,14 @@ Erfordert %1</translation>
             <translation>Beim Darüberfahren über eine Zahl wird sie dezimal, hexadezimal, binär und oktal angezeigt, dazu das Zeichen, für das sie steht.</translation>
         </message>
         <message>
+            <source>Longest Line to Highlight</source>
+            <translation>Längste hervorgehobene Zeile</translation>
+        </message>
+        <message>
+            <source>Lines longer than this many characters are not syntax highlighted, so minified files stay fast to open and scroll (0: highlight every line).</source>
+            <translation>Zeilen mit mehr Zeichen werden nicht hervorgehoben, damit minifizierte Dateien schnell öffnen und scrollen (0: alle Zeilen hervorheben).</translation>
+        </message>
+        <message>
             <source>Trim Only Lines You Changed</source>
             <translation>Nur geänderte Zeilen kürzen</translation>
         </message>

@@ -11647,6 +11647,14 @@ Requires %1</source>
             <translation>滑鼠停在數字上時，顯示其十進位、十六進位、二進位、八進位以及對應的字元。</translation>
         </message>
         <message>
+            <source>Longest Line to Highlight</source>
+            <translation>醒目提示的最長行</translation>
+        </message>
+        <message>
+            <source>Lines longer than this many characters are not syntax highlighted, so minified files stay fast to open and scroll (0: highlight every line).</source>
+            <translation>超過此字元數的行不做語法醒目提示，讓壓縮 (minify) 檔案也能快速開啟和捲動 (0: 醒目提示每一行)。</translation>
+        </message>
+        <message>
             <source>Trim Only Lines You Changed</source>
             <translation>僅修剪修改過的行</translation>
         </message>

@@ -11647,6 +11647,14 @@ Requires %1</source>
             <translation>鼠标悬停在数字上时，显示其十进制、十六进制、二进制、八进制以及对应的字符。</translation>
         </message>
         <message>
+            <source>Longest Line to Highlight</source>
+            <translation>高亮显示的最长行</translation>
+        </message>
+        <message>
+            <source>Lines longer than this many characters are not syntax highlighted, so minified files stay fast to open and scroll (0: highlight every line).</source>
+            <translation>超过此字符数的行不做语法高亮，使压缩 (minify) 文件也能快速打开和滚动 (0: 高亮每一行)。</translation>
+        </message>
+        <message>
             <source>Trim Only Lines You Changed</source>
             <translation>仅修剪修改过的行</translation>
         </message>

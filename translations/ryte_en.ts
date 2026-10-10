@@ -568,6 +568,13 @@
             <numerusform>%n tabs</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source>%n commit(s) on %1 are not on GitHub yet. Push them and open the pull request page?</source>
+        <translation>
+            <numerusform>%n commit on %1 is not on GitHub yet. Push it and open the pull request page?</numerusform>
+            <numerusform>%n commits on %1 are not on GitHub yet. Push them and open the pull request page?</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>RebaseDialog</name>

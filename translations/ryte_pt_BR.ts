@@ -2450,6 +2450,80 @@ Ctrl+. para correções rápidas</translation>
         </message>
     </context>
     <context>
+        <name>GitHub</name>
+        <message>
+            <source>Not found (a private repository needs a token: GH_TOKEN or `gh auth login`)</source>
+            <translation>Não encontrado (um repositório privado precisa de token: GH_TOKEN ou `gh auth login`)</translation>
+        </message>
+        <message>
+            <source>GitHub's rate limit for requests without a token was reached; set GH_TOKEN or run `gh auth login`</source>
+            <translation>O limite do GitHub para requisições sem token foi atingido; defina GH_TOKEN ou execute `gh auth login`</translation>
+        </message>
+    </context>
+    <context>
+        <name>GitHubView</name>
+        <message>
+            <source>Open in Browser</source>
+            <translation>Abrir no navegador</translation>
+        </message>
+        <message>
+            <source>Check Out</source>
+            <translation>Fazer checkout</translation>
+        </message>
+        <message>
+            <source>Fetch the pull request's commits into a local branch pr-N and switch to it</source>
+            <translation>Busca os commits do pull request num branch local pr-N e muda para ele</translation>
+        </message>
+        <message>
+            <source>Copy Link</source>
+            <translation>Copiar link</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>Atualizar</translation>
+        </message>
+        <message>
+            <source>Loading #%1…</source>
+            <translation>Carregando #%1…</translation>
+        </message>
+        <message>
+            <source>Could not load #%1</source>
+            <translation>Não foi possível carregar #%1</translation>
+        </message>
+        <message>
+            <source>Merged</source>
+            <translation>Mesclado</translation>
+        </message>
+        <message>
+            <source>Closed</source>
+            <translation>Fechado</translation>
+        </message>
+        <message>
+            <source>Draft</source>
+            <translation>Rascunho</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Abrir</translation>
+        </message>
+        <message>
+            <source>by %1</source>
+            <translation>por %1</translation>
+        </message>
+        <message>
+            <source>%1 → %2</source>
+            <translation>%1 → %2</translation>
+        </message>
+        <message>
+            <source>updated %1</source>
+            <translation>atualizado %1</translation>
+        </message>
+        <message>
+            <source>No description.</source>
+            <translation>Sem descrição.</translation>
+        </message>
+    </context>
+    <context>
         <name>GitPanel</name>
         <message>
             <source>SOURCE CONTROL</source>
@@ -9468,6 +9542,105 @@ Máx.: %4</translation>
         <message>
             <source>Reopen</source>
             <translation>Reabrir</translation>
+        </message>
+        <message>
+            <source>GitHub</source>
+            <translation>GitHub</translation>
+        </message>
+        <message>
+            <source>GitHub: Pull Requests…</source>
+            <translation>GitHub: pull requests…</translation>
+        </message>
+        <message>
+            <source>GitHub: Issues…</source>
+            <translation>GitHub: issues…</translation>
+        </message>
+        <message>
+            <source>GitHub: Open Pull Request or Issue by Number…</source>
+            <translation>GitHub: abrir pull request ou issue por número…</translation>
+        </message>
+        <message>
+            <source>Open Pull Request or Issue</source>
+            <translation>Abrir pull request ou issue</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>Número</translation>
+        </message>
+        <message>
+            <source>GitHub: Create Pull Request…</source>
+            <translation>GitHub: criar pull request…</translation>
+        </message>
+        <message>
+            <source>GitHub: Open Repository in Browser</source>
+            <translation>GitHub: abrir o repositório no navegador</translation>
+        </message>
+        <message>
+            <source>The 'origin' remote is not a GitHub repository</source>
+            <translation>O remoto 'origin' não é um repositório do GitHub</translation>
+        </message>
+        <message>
+            <source>Loading pull requests of %1/%2…</source>
+            <translation>Carregando pull requests de %1/%2…</translation>
+        </message>
+        <message>
+            <source>Loading issues of %1/%2…</source>
+            <translation>Carregando issues de %1/%2…</translation>
+        </message>
+        <message>
+            <source>GitHub: %1</source>
+            <translation>GitHub: %1</translation>
+        </message>
+        <message>
+            <source>%1/%2 has no open pull requests</source>
+            <translation>%1/%2 não tem pull requests abertos</translation>
+        </message>
+        <message>
+            <source>%1/%2 has no open issues</source>
+            <translation>%1/%2 não tem issues abertas</translation>
+        </message>
+        <message>
+            <source>draft</source>
+            <translation>rascunho</translation>
+        </message>
+        <message>
+            <source>Pull requests of %1/%2</source>
+            <translation>Pull requests de %1/%2</translation>
+        </message>
+        <message>
+            <source>Issues of %1/%2</source>
+            <translation>Issues de %1/%2</translation>
+        </message>
+        <message>
+            <source>Updated %1</source>
+            <translation>%1 atualizado</translation>
+        </message>
+        <message>
+            <source>Fetching pull request #%1…</source>
+            <translation>Buscando o pull request #%1…</translation>
+        </message>
+        <message>
+            <source>Switch to a branch first; a pull request needs one</source>
+            <translation>Mude para um branch primeiro; um pull request precisa de um</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n commit(s) on %1 are not on GitHub yet. Push them and open the pull request page?</source>
+            <translation>
+                <numerusform>%n commit em %1 ainda não está no GitHub. Enviar e abrir a página do pull request?</numerusform>
+                <numerusform>%n commits em %1 ainda não estão no GitHub. Enviar e abrir a página do pull request?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>%1 is not on GitHub yet. Push it to origin and open the pull request page?</source>
+            <translation>%1 ainda não está no GitHub. Enviar para origin e abrir a página do pull request?</translation>
+        </message>
+        <message>
+            <source>Create Pull Request</source>
+            <translation>Criar pull request</translation>
+        </message>
+        <message>
+            <source>Pushing %1…</source>
+            <translation>Enviando %1…</translation>
         </message>
     </context>
     <context>

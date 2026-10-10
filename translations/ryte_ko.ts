@@ -2425,6 +2425,80 @@ Ctrl+. 로 빠른 수정</translation>
         </message>
     </context>
     <context>
+        <name>GitHub</name>
+        <message>
+            <source>Not found (a private repository needs a token: GH_TOKEN or `gh auth login`)</source>
+            <translation>찾을 수 없습니다(비공개 저장소는 토큰이 필요합니다: GH_TOKEN 또는 `gh auth login`)</translation>
+        </message>
+        <message>
+            <source>GitHub's rate limit for requests without a token was reached; set GH_TOKEN or run `gh auth login`</source>
+            <translation>토큰 없는 요청의 GitHub 한도에 도달했습니다. GH_TOKEN을 설정하거나 `gh auth login`을 실행하세요</translation>
+        </message>
+    </context>
+    <context>
+        <name>GitHubView</name>
+        <message>
+            <source>Open in Browser</source>
+            <translation>브라우저에서 열기</translation>
+        </message>
+        <message>
+            <source>Check Out</source>
+            <translation>체크아웃</translation>
+        </message>
+        <message>
+            <source>Fetch the pull request's commits into a local branch pr-N and switch to it</source>
+            <translation>풀 리퀘스트의 커밋을 로컬 브랜치 pr-N으로 가져와 전환합니다</translation>
+        </message>
+        <message>
+            <source>Copy Link</source>
+            <translation>링크 복사</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>새로 고침</translation>
+        </message>
+        <message>
+            <source>Loading #%1…</source>
+            <translation>#%1 불러오는 중…</translation>
+        </message>
+        <message>
+            <source>Could not load #%1</source>
+            <translation>#%1을(를) 불러오지 못했습니다</translation>
+        </message>
+        <message>
+            <source>Merged</source>
+            <translation>병합됨</translation>
+        </message>
+        <message>
+            <source>Closed</source>
+            <translation>닫힘</translation>
+        </message>
+        <message>
+            <source>Draft</source>
+            <translation>초안</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>열기</translation>
+        </message>
+        <message>
+            <source>by %1</source>
+            <translation>작성자 %1</translation>
+        </message>
+        <message>
+            <source>%1 → %2</source>
+            <translation>%1 → %2</translation>
+        </message>
+        <message>
+            <source>updated %1</source>
+            <translation>%1 업데이트</translation>
+        </message>
+        <message>
+            <source>No description.</source>
+            <translation>설명이 없습니다.</translation>
+        </message>
+    </context>
+    <context>
         <name>GitPanel</name>
         <message>
             <source>SOURCE CONTROL</source>
@@ -9392,6 +9466,104 @@ Max: %4</source>
         <message>
             <source>Reopen</source>
             <translation>다시 열기</translation>
+        </message>
+        <message>
+            <source>GitHub</source>
+            <translation>GitHub</translation>
+        </message>
+        <message>
+            <source>GitHub: Pull Requests…</source>
+            <translation>GitHub: 풀 리퀘스트…</translation>
+        </message>
+        <message>
+            <source>GitHub: Issues…</source>
+            <translation>GitHub: 이슈…</translation>
+        </message>
+        <message>
+            <source>GitHub: Open Pull Request or Issue by Number…</source>
+            <translation>GitHub: 번호로 풀 리퀘스트·이슈 열기…</translation>
+        </message>
+        <message>
+            <source>Open Pull Request or Issue</source>
+            <translation>풀 리퀘스트·이슈 열기</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>번호</translation>
+        </message>
+        <message>
+            <source>GitHub: Create Pull Request…</source>
+            <translation>GitHub: 풀 리퀘스트 만들기…</translation>
+        </message>
+        <message>
+            <source>GitHub: Open Repository in Browser</source>
+            <translation>GitHub: 브라우저에서 저장소 열기</translation>
+        </message>
+        <message>
+            <source>The 'origin' remote is not a GitHub repository</source>
+            <translation>'origin' 원격이 GitHub 저장소가 아닙니다</translation>
+        </message>
+        <message>
+            <source>Loading pull requests of %1/%2…</source>
+            <translation>%1/%2의 풀 리퀘스트 불러오는 중…</translation>
+        </message>
+        <message>
+            <source>Loading issues of %1/%2…</source>
+            <translation>%1/%2의 이슈 불러오는 중…</translation>
+        </message>
+        <message>
+            <source>GitHub: %1</source>
+            <translation>GitHub: %1</translation>
+        </message>
+        <message>
+            <source>%1/%2 has no open pull requests</source>
+            <translation>%1/%2에 열린 풀 리퀘스트가 없습니다</translation>
+        </message>
+        <message>
+            <source>%1/%2 has no open issues</source>
+            <translation>%1/%2에 열린 이슈가 없습니다</translation>
+        </message>
+        <message>
+            <source>draft</source>
+            <translation>초안</translation>
+        </message>
+        <message>
+            <source>Pull requests of %1/%2</source>
+            <translation>%1/%2의 풀 리퀘스트</translation>
+        </message>
+        <message>
+            <source>Issues of %1/%2</source>
+            <translation>%1/%2의 이슈</translation>
+        </message>
+        <message>
+            <source>Updated %1</source>
+            <translation>%1을(를) 업데이트했습니다</translation>
+        </message>
+        <message>
+            <source>Fetching pull request #%1…</source>
+            <translation>풀 리퀘스트 #%1 가져오는 중…</translation>
+        </message>
+        <message>
+            <source>Switch to a branch first; a pull request needs one</source>
+            <translation>먼저 브랜치로 전환하세요. 풀 리퀘스트에는 브랜치가 필요합니다</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n commit(s) on %1 are not on GitHub yet. Push them and open the pull request page?</source>
+            <translation>
+                <numerusform>%1의 커밋 %n개가 아직 GitHub에 없습니다. 푸시하고 풀 리퀘스트 페이지를 열까요?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>%1 is not on GitHub yet. Push it to origin and open the pull request page?</source>
+            <translation>%1 브랜치가 아직 GitHub에 없습니다. origin에 푸시하고 풀 리퀘스트 페이지를 열까요?</translation>
+        </message>
+        <message>
+            <source>Create Pull Request</source>
+            <translation>풀 리퀘스트 만들기</translation>
+        </message>
+        <message>
+            <source>Pushing %1…</source>
+            <translation>%1 푸시 중…</translation>
         </message>
     </context>
     <context>

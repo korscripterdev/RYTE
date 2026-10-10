@@ -2425,6 +2425,80 @@ Ctrl+. for quick fixes</source>
         </message>
     </context>
     <context>
+        <name>GitHub</name>
+        <message>
+            <source>Not found (a private repository needs a token: GH_TOKEN or `gh auth login`)</source>
+            <translation>找不到 (私人存放庫需要權杖: GH_TOKEN 或 `gh auth login`)</translation>
+        </message>
+        <message>
+            <source>GitHub's rate limit for requests without a token was reached; set GH_TOKEN or run `gh auth login`</source>
+            <translation>已達 GitHub 對無權杖要求的速率限制；請設定 GH_TOKEN 或執行 `gh auth login`</translation>
+        </message>
+    </context>
+    <context>
+        <name>GitHubView</name>
+        <message>
+            <source>Open in Browser</source>
+            <translation>在瀏覽器中開啟</translation>
+        </message>
+        <message>
+            <source>Check Out</source>
+            <translation>簽出</translation>
+        </message>
+        <message>
+            <source>Fetch the pull request's commits into a local branch pr-N and switch to it</source>
+            <translation>將提取要求的認可擷取到本機分支 pr-N 並切換過去</translation>
+        </message>
+        <message>
+            <source>Copy Link</source>
+            <translation>複製連結</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>重新整理</translation>
+        </message>
+        <message>
+            <source>Loading #%1…</source>
+            <translation>正在載入 #%1…</translation>
+        </message>
+        <message>
+            <source>Could not load #%1</source>
+            <translation>無法載入 #%1</translation>
+        </message>
+        <message>
+            <source>Merged</source>
+            <translation>已合併</translation>
+        </message>
+        <message>
+            <source>Closed</source>
+            <translation>已關閉</translation>
+        </message>
+        <message>
+            <source>Draft</source>
+            <translation>草稿</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>開啟</translation>
+        </message>
+        <message>
+            <source>by %1</source>
+            <translation>作者 %1</translation>
+        </message>
+        <message>
+            <source>%1 → %2</source>
+            <translation>%1 → %2</translation>
+        </message>
+        <message>
+            <source>updated %1</source>
+            <translation>%1 更新</translation>
+        </message>
+        <message>
+            <source>No description.</source>
+            <translation>沒有描述。</translation>
+        </message>
+    </context>
+    <context>
         <name>GitPanel</name>
         <message>
             <source>SOURCE CONTROL</source>
@@ -9392,6 +9466,104 @@ Max: %4</source>
         <message>
             <source>Reopen</source>
             <translation>重新開啟</translation>
+        </message>
+        <message>
+            <source>GitHub</source>
+            <translation>GitHub</translation>
+        </message>
+        <message>
+            <source>GitHub: Pull Requests…</source>
+            <translation>GitHub: 提取要求…</translation>
+        </message>
+        <message>
+            <source>GitHub: Issues…</source>
+            <translation>GitHub: 議題…</translation>
+        </message>
+        <message>
+            <source>GitHub: Open Pull Request or Issue by Number…</source>
+            <translation>GitHub: 依編號開啟提取要求或議題…</translation>
+        </message>
+        <message>
+            <source>Open Pull Request or Issue</source>
+            <translation>開啟提取要求或議題</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>編號</translation>
+        </message>
+        <message>
+            <source>GitHub: Create Pull Request…</source>
+            <translation>GitHub: 建立提取要求…</translation>
+        </message>
+        <message>
+            <source>GitHub: Open Repository in Browser</source>
+            <translation>GitHub: 在瀏覽器中開啟存放庫</translation>
+        </message>
+        <message>
+            <source>The 'origin' remote is not a GitHub repository</source>
+            <translation>'origin' 遠端不是 GitHub 存放庫</translation>
+        </message>
+        <message>
+            <source>Loading pull requests of %1/%2…</source>
+            <translation>正在載入 %1/%2 的提取要求…</translation>
+        </message>
+        <message>
+            <source>Loading issues of %1/%2…</source>
+            <translation>正在載入 %1/%2 的議題…</translation>
+        </message>
+        <message>
+            <source>GitHub: %1</source>
+            <translation>GitHub: %1</translation>
+        </message>
+        <message>
+            <source>%1/%2 has no open pull requests</source>
+            <translation>%1/%2 沒有開啟的提取要求</translation>
+        </message>
+        <message>
+            <source>%1/%2 has no open issues</source>
+            <translation>%1/%2 沒有開啟的議題</translation>
+        </message>
+        <message>
+            <source>draft</source>
+            <translation>草稿</translation>
+        </message>
+        <message>
+            <source>Pull requests of %1/%2</source>
+            <translation>%1/%2 的提取要求</translation>
+        </message>
+        <message>
+            <source>Issues of %1/%2</source>
+            <translation>%1/%2 的議題</translation>
+        </message>
+        <message>
+            <source>Updated %1</source>
+            <translation>已更新 %1</translation>
+        </message>
+        <message>
+            <source>Fetching pull request #%1…</source>
+            <translation>正在擷取提取要求 #%1…</translation>
+        </message>
+        <message>
+            <source>Switch to a branch first; a pull request needs one</source>
+            <translation>請先切換到一個分支；提取要求需要分支</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n commit(s) on %1 are not on GitHub yet. Push them and open the pull request page?</source>
+            <translation>
+                <numerusform>%1 上有 %n 個認可尚未推送到 GitHub。推送並開啟提取要求頁面嗎?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>%1 is not on GitHub yet. Push it to origin and open the pull request page?</source>
+            <translation>%1 尚未推送到 GitHub。推送到 origin 並開啟提取要求頁面嗎?</translation>
+        </message>
+        <message>
+            <source>Create Pull Request</source>
+            <translation>建立提取要求</translation>
+        </message>
+        <message>
+            <source>Pushing %1…</source>
+            <translation>正在推送 %1…</translation>
         </message>
     </context>
     <context>

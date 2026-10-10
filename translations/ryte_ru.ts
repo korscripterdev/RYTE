@@ -2475,6 +2475,80 @@ Ctrl+. — быстрые исправления</translation>
         </message>
     </context>
     <context>
+        <name>GitHub</name>
+        <message>
+            <source>Not found (a private repository needs a token: GH_TOKEN or `gh auth login`)</source>
+            <translation>Не найдено (для закрытого репозитория нужен токен: GH_TOKEN или `gh auth login`)</translation>
+        </message>
+        <message>
+            <source>GitHub's rate limit for requests without a token was reached; set GH_TOKEN or run `gh auth login`</source>
+            <translation>Достигнут лимит GitHub для запросов без токена; задайте GH_TOKEN или выполните `gh auth login`</translation>
+        </message>
+    </context>
+    <context>
+        <name>GitHubView</name>
+        <message>
+            <source>Open in Browser</source>
+            <translation>Открыть в браузере</translation>
+        </message>
+        <message>
+            <source>Check Out</source>
+            <translation>Переключиться</translation>
+        </message>
+        <message>
+            <source>Fetch the pull request's commits into a local branch pr-N and switch to it</source>
+            <translation>Загрузить коммиты pull request в локальную ветку pr-N и переключиться на неё</translation>
+        </message>
+        <message>
+            <source>Copy Link</source>
+            <translation>Копировать ссылку</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>Обновить</translation>
+        </message>
+        <message>
+            <source>Loading #%1…</source>
+            <translation>Загрузка #%1…</translation>
+        </message>
+        <message>
+            <source>Could not load #%1</source>
+            <translation>Не удалось загрузить #%1</translation>
+        </message>
+        <message>
+            <source>Merged</source>
+            <translation>Слито</translation>
+        </message>
+        <message>
+            <source>Closed</source>
+            <translation>Закрыто</translation>
+        </message>
+        <message>
+            <source>Draft</source>
+            <translation>Черновик</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Открыть</translation>
+        </message>
+        <message>
+            <source>by %1</source>
+            <translation>автор %1</translation>
+        </message>
+        <message>
+            <source>%1 → %2</source>
+            <translation>%1 → %2</translation>
+        </message>
+        <message>
+            <source>updated %1</source>
+            <translation>обновлено %1</translation>
+        </message>
+        <message>
+            <source>No description.</source>
+            <translation>Нет описания.</translation>
+        </message>
+    </context>
+    <context>
         <name>GitPanel</name>
         <message>
             <source>SOURCE CONTROL</source>
@@ -9544,6 +9618,106 @@ Max: %4</source>
         <message>
             <source>Reopen</source>
             <translation>Открыть снова</translation>
+        </message>
+        <message>
+            <source>GitHub</source>
+            <translation>GitHub</translation>
+        </message>
+        <message>
+            <source>GitHub: Pull Requests…</source>
+            <translation>GitHub: pull request…</translation>
+        </message>
+        <message>
+            <source>GitHub: Issues…</source>
+            <translation>GitHub: задачи…</translation>
+        </message>
+        <message>
+            <source>GitHub: Open Pull Request or Issue by Number…</source>
+            <translation>GitHub: открыть pull request или задачу по номеру…</translation>
+        </message>
+        <message>
+            <source>Open Pull Request or Issue</source>
+            <translation>Открыть pull request или задачу</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>Номер</translation>
+        </message>
+        <message>
+            <source>GitHub: Create Pull Request…</source>
+            <translation>GitHub: создать pull request…</translation>
+        </message>
+        <message>
+            <source>GitHub: Open Repository in Browser</source>
+            <translation>GitHub: открыть репозиторий в браузере</translation>
+        </message>
+        <message>
+            <source>The 'origin' remote is not a GitHub repository</source>
+            <translation>Удалённый репозиторий 'origin' — не репозиторий GitHub</translation>
+        </message>
+        <message>
+            <source>Loading pull requests of %1/%2…</source>
+            <translation>Загрузка pull request %1/%2…</translation>
+        </message>
+        <message>
+            <source>Loading issues of %1/%2…</source>
+            <translation>Загрузка задач %1/%2…</translation>
+        </message>
+        <message>
+            <source>GitHub: %1</source>
+            <translation>GitHub: %1</translation>
+        </message>
+        <message>
+            <source>%1/%2 has no open pull requests</source>
+            <translation>В %1/%2 нет открытых pull request</translation>
+        </message>
+        <message>
+            <source>%1/%2 has no open issues</source>
+            <translation>В %1/%2 нет открытых задач</translation>
+        </message>
+        <message>
+            <source>draft</source>
+            <translation>черновик</translation>
+        </message>
+        <message>
+            <source>Pull requests of %1/%2</source>
+            <translation>Pull request %1/%2</translation>
+        </message>
+        <message>
+            <source>Issues of %1/%2</source>
+            <translation>Задачи %1/%2</translation>
+        </message>
+        <message>
+            <source>Updated %1</source>
+            <translation>%1 обновлена</translation>
+        </message>
+        <message>
+            <source>Fetching pull request #%1…</source>
+            <translation>Загрузка pull request #%1…</translation>
+        </message>
+        <message>
+            <source>Switch to a branch first; a pull request needs one</source>
+            <translation>Сначала переключитесь на ветку; для pull request она нужна</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n commit(s) on %1 are not on GitHub yet. Push them and open the pull request page?</source>
+            <translation>
+                <numerusform>%n коммит в %1 ещё не на GitHub. Отправить и открыть страницу pull request?</numerusform>
+                <numerusform>%n коммита в %1 ещё не на GitHub. Отправить и открыть страницу pull request?</numerusform>
+                <numerusform>%n коммитов в %1 ещё не на GitHub. Отправить и открыть страницу pull request?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>%1 is not on GitHub yet. Push it to origin and open the pull request page?</source>
+            <translation>Ветки %1 ещё нет на GitHub. Отправить её в origin и открыть страницу pull request?</translation>
+        </message>
+        <message>
+            <source>Create Pull Request</source>
+            <translation>Создать pull request</translation>
+        </message>
+        <message>
+            <source>Pushing %1…</source>
+            <translation>Отправка %1…</translation>
         </message>
     </context>
     <context>

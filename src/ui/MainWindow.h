@@ -1,6 +1,7 @@
 #pragma once
 
 #include "core/ProblemMatchers.h"
+#include "git/GitHub.h"
 #include "git/GitService.h"
 
 #include "lsp/LspClient.h"
@@ -510,6 +511,14 @@ private:
 	// Big features (MainWindowBig.cpp): data views (CSV table, JSON tree, hex editor, SQLite),
 	// the HTTP client, Git graph and interactive rebase, scripts, tests and tab sessions.
 	void buildBigCommands(const ExtraMenus &menus);
+	// GitHub (MainWindowGitHub.cpp)
+	void buildGitHubCommands(QMenu *git);
+	void withGitHubRepo(std::function<void(GitHub::Repo)> then);
+	void gitHubPicker(bool pullRequests);
+	void openGitHubItem(const GitHub::Repo &repo, int number, bool pullRequest = false);
+	void checkoutPullRequest(int number, const QString &headRef);
+	void createPullRequest();
+	GitHub::Client *m_github = nullptr;
 	void wireBig();
 	void openToSide(EditorTab *tab);
 	void openDataView(int kind); // 0 table, 1 tree

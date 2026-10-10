@@ -149,6 +149,7 @@ void MainWindow::buildBigCommands(const ExtraMenus &menus)
 
 	// Git
 	addCommand(menus.git, QT_TR_NOOP("Git: Show Graph"), QKeySequence(), [this] { openGitGraph(); }, QStringLiteral("branch"));
+	buildGitHubCommands(menus.git);
 	addCommand(menus.git, QT_TR_NOOP("Git: Interactive Rebase…"), QKeySequence(), [this] {
 		auto &git = GitService::instance();
 		if (!git.isRepository()) {

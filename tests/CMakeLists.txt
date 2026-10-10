@@ -42,3 +42,8 @@ ryte_add_test(tst_project SOURCES
 	${RYTE_SRC}/core/EditorConfig.cpp
 	${RYTE_SRC}/core/Tasks.cpp
 	${RYTE_SRC}/debug/LaunchConfig.cpp)
+
+ryte_add_test(tst_github SOURCES
+	${RYTE_SRC}/git/GitHub.cpp
+	${RYTE_SRC}/core/Env.cpp
+	LIBS Qt6::Network)

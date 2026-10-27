@@ -49,41 +49,53 @@ jobs:
       - name: Unit tests
         run: ctest --preset macos-universal --output-on-failure
 
-      - name: Bundle Qt frameworks
+      # Optional: with these repository secrets the app is signed with a Developer ID and notarized,
+      # so it opens on other Macs without Gatekeeper's warning. Without them it is signed ad hoc.
+      #   MACOS_CERTIFICATE (base64 .p12), MACOS_CERTIFICATE_PASSWORD, MACOS_SIGN_IDENTITY,
+      #   APPLE_ID, APPLE_TEAM_ID, APPLE_APP_PASSWORD (an app-specific password)
+      - name: Signing keychain
+        env:
+          MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+          MACOS_SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
         run: |
-          APP=build/Darwin/macos-universal/RYTE.app
-          macdeployqt "$APP" -always-overwrite -executable="$APP/Contents/MacOS/ryte-exthost"
-          # Ad-hoc signature so the universal binary launches on Apple silicon.
-          codesign --force --deep --sign - "$APP"
-          lipo -info "$APP/Contents/MacOS/RYTE"
+          if [ -z "$MACOS_CERTIFICATE" ]; then
+            echo "No signing certificate in the secrets: the app is signed ad hoc"
+            exit 0
+          fi
+          KEYCHAIN="$RUNNER_TEMP/ryte.keychain-db"
+          KEYCHAIN_PASSWORD="$(uuidgen)"
+          echo "$MACOS_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/cert.p12" -P "$MACOS_CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" >/dev/null
+          security list-keychain -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/cert.p12"
+          echo "RYTE_SIGN_IDENTITY=$MACOS_SIGN_IDENTITY" >> "$GITHUB_ENV"
+          if [ -n "$APPLE_ID" ]; then
+            xcrun notarytool store-credentials ryte-notary --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --keychain "$KEYCHAIN"
+            echo "RYTE_NOTARY_PROFILE=ryte-notary" >> "$GITHUB_ENV"
+          fi
 
-      - name: Create DMG (RYTE-styled installer window)
+      - name: Bundle, sign and make the disk image
         run: |
           brew install create-dmg
-          mkdir -p dist/staging
-          cp -R build/Darwin/macos-universal/RYTE.app dist/staging/
-          # One TIFF with the 1x and 2x backgrounds so the window is sharp on Retina screens.
-          tiffutil -cathidpicheck resources/installer/dmg-background.png resources/installer/dmg-background@2x.png -out dist/dmg-background.tiff
-          DMG=dist/RYTE-macOS-universal.dmg
-          # Icon positions match scripts/generate_dmg_background.py.
-          if ! create-dmg --volname "RYTE" --volicon resources/app/ryte.icns --background dist/dmg-background.tiff \
-              --window-pos 200 120 --window-size 660 420 --icon-size 112 --text-size 12 \
-              --icon "RYTE.app" 165 205 --hide-extension "RYTE.app" --app-drop-link 495 205 \
-              "$DMG" dist/staging/; then
-            echo "create-dmg failed; making a plain disk image instead"
-            rm -f "$DMG"
-            ln -s /Applications dist/staging/Applications
-            hdiutil create -volname RYTE -srcfolder dist/staging -ov -format UDZO "$DMG"
-          fi
+          scripts/package-macos.sh --skip-build --preset macos-universal --qt "$QT_ROOT_DIR"
+          lipo -info build/Darwin/macos-universal/RYTE.app/Contents/MacOS/RYTE
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: RYTE-macOS-universal
-          path: dist/RYTE-macOS-universal.dmg
+          path: dist/RYTE-*-macOS.dmg
 
       - name: Publish release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/RYTE-macOS-universal.dmg
+          files: dist/RYTE-*-macOS.dmg

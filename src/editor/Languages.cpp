@@ -333,6 +333,9 @@ void setExtensionLanguages(const QList<ExtensionLanguage> &languages)
 		if (!e.definitionName.isEmpty()) {
 			merged.definitionName = e.definitionName;
 		}
+		if (!e.textMateScope.isEmpty()) {
+			merged.textMateScope = e.textMateScope;
+		}
 		r.extensionLanguages.insert(e.id, merged);
 		for (const QString &ext : e.extensions) {
 			r.extensionByFileExt.insert(ext.toLower(), e.id);
@@ -364,6 +367,7 @@ void setExtensionLanguages(const QList<ExtensionLanguage> &languages)
 		l.name = e.name.isEmpty() ? e.id : e.name;
 		l.section = QCoreApplication::translate("Languages", "Extensions");
 		l.autoClosePairs = r.plain.autoClosePairs;
+		l.textMateScope = e.textMateScope; // highlighted by its TextMate grammar
 		r.applyExtension(l, e);
 		r.extensionDefs.insert(e.id, &l);
 	}

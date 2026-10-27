@@ -1,6 +1,7 @@
 #pragma once
 
 #include "editor/Languages.h"
+#include "editor/TextMate.h"
 
 #include "syntaxhighlighter.h"
 
@@ -87,4 +88,13 @@ private:
 	void colorSlice();
 	int m_colorLimit = INT_MAX; // lines after this one wait for colorSlice()
 	QTimer m_colorTimer;
+	// TextMate grammar (languages without a KSyntaxHighlighting definition). A line's state is
+	// (index into m_tmStates << 10) | bracket depth; equal stacks share an index so an edit stops
+	// re-highlighting as soon as the following lines end the same way.
+	int highlightTextMate(const QString &text, int stateIn);
+	QTextCharFormat textMateFormat(const QStringList &scopes);
+	std::shared_ptr<const TextMate::Grammar> m_textMate;
+	QList<TextMate::Stack> m_tmStates;
+	QHash<QString, int> m_tmIndex;
+	QHash<int, QTextCharFormat> m_tmFormats; // by KSyntaxHighlighting text style, for the current theme
 };

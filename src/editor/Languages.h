@@ -32,6 +32,7 @@ struct LanguageDef {
 	QString id;             // LSP languageId / stable slug
 	QString name;           // display name
 	QString definitionName; // KSyntaxHighlighting definition
+	QString textMateScope;  // TextMate grammar, used when there is no KSyntaxHighlighting definition
 	QString section;
 	QString server;         // language server id, if any
 	QString iconColorKey;   // theme color used for file icons
@@ -67,6 +68,7 @@ struct ExtensionLanguage {
 	QString blockCommentEnd;
 	QStringList autoClosePairs;
 	QString definitionName; // KSyntaxHighlighting definition from the extension's grammar
+	QString textMateScope;  // or a TextMate grammar's scope name (source.x)
 };
 
 namespace Languages {

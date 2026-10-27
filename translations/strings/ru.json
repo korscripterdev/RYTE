@@ -1797,6 +1797,7 @@
 	"Goroutine": "Горутина",
 	"Gradle Arguments": "Аргументы Gradle",
 	"Gradle Task": "Задача Gradle",
+	"Grammar %1 could not be read: %2": "Не удалось прочитать грамматику %1: %2",
 	"Grammar %1 was skipped: RYTE highlights with KSyntaxHighlighting (.xml) definitions, not TextMate grammars.": "Грамматика %1 пропущена: RYTE подсвечивает по определениям KSyntaxHighlighting (.xml), а не по грамматикам TextMate.",
 	"Granted permissions:": "Выданные разрешения:",
 	"Greek (Windows 1253)": "Греческая (Windows 1253)",

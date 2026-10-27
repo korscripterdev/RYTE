@@ -1671,6 +1671,7 @@
 	"Goroutine": "goroutine",
 	"Gradle Arguments": "Gradle 参数",
 	"Gradle Task": "Gradle 任务",
+	"Grammar %1 could not be read: %2": "无法读取语法 %1: %2",
 	"Grammar %1 was skipped: RYTE highlights with KSyntaxHighlighting (.xml) definitions, not TextMate grammars.": "已跳过语法 %1: RYTE 使用 KSyntaxHighlighting (.xml) 定义进行高亮，而不是 TextMate 语法。",
 	"Granted permissions:": "已授予的权限:",
 	"Greek (Windows 1253)": "希腊语 (Windows 1253)",

@@ -1713,8 +1713,8 @@ Strg+. für Schnellkorrekturen</translation>
     <context>
         <name>ExtensionManager</name>
         <message>
-            <source>Grammar %1 was skipped: RYTE highlights with KSyntaxHighlighting (.xml) definitions, not TextMate grammars.</source>
-            <translation>Grammatik %1 übersprungen: RYTE hebt mit KSyntaxHighlighting-Definitionen (.xml) hervor, nicht mit TextMate-Grammatiken.</translation>
+            <source>Grammar %1 could not be read: %2</source>
+            <translation>Grammatik %1 konnte nicht gelesen werden: %2</translation>
         </message>
         <message>
             <source>New syntax highlighting definitions are used after restarting RYTE.</source>

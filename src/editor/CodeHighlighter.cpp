@@ -129,8 +129,141 @@ CodeHighlighter::CodeHighlighter(QTextDocument *document, const LanguageDef &lan
 void CodeHighlighter::setLanguage(const LanguageDef &language)
 {
 	m_lang = &language;
+	m_textMate = language.definitionName.isEmpty() && !language.textMateScope.isEmpty()
+		? TextMate::Registry::instance().grammar(language.textMateScope)
+		: nullptr;
+	m_tmStates = { TextMate::Stack() };
+	m_tmIndex = { { TextMate::stackKey(TextMate::Stack()), 0 } };
 	setDefinition(Languages::repository().definitionForName(language.definitionName));
 	rehighlight();
+}
+
+namespace {
+
+using Style = KSyntaxHighlighting::Theme::TextStyle;
+
+// TextMate scope → the KSyntaxHighlighting style whose theme color it gets. The innermost scope
+// that has an entry wins; an entry matches the scope itself and everything below it.
+Style styleForScopes(const QStringList &scopes)
+{
+	static const QList<QPair<QString, Style>> table = {
+		{ QStringLiteral("invalid"), Style::Error },
+		{ QStringLiteral("comment.block.documentation"), Style::Documentation },
+		{ QStringLiteral("punctuation.definition.comment"), Style::Comment },
+		{ QStringLiteral("comment"), Style::Comment },
+		{ QStringLiteral("string.regexp"), Style::SpecialString },
+		{ QStringLiteral("constant.character.escape"), Style::SpecialChar },
+		{ QStringLiteral("punctuation.definition.string"), Style::String },
+		{ QStringLiteral("string"), Style::String },
+		{ QStringLiteral("constant.numeric"), Style::DecVal },
+		{ QStringLiteral("constant.language"), Style::Constant },
+		{ QStringLiteral("constant.character"), Style::Char },
+		{ QStringLiteral("constant"), Style::Constant },
+		{ QStringLiteral("keyword.control.import"), Style::Import },
+		{ QStringLiteral("keyword.control.directive"), Style::Preprocessor },
+		{ QStringLiteral("meta.preprocessor"), Style::Preprocessor },
+		{ QStringLiteral("keyword.control"), Style::ControlFlow },
+		{ QStringLiteral("keyword.operator"), Style::Operator },
+		{ QStringLiteral("keyword"), Style::Keyword },
+		{ QStringLiteral("storage.type.annotation"), Style::Annotation },
+		{ QStringLiteral("meta.annotation"), Style::Annotation },
+		{ QStringLiteral("storage.type"), Style::DataType },
+		{ QStringLiteral("storage"), Style::Keyword },
+		{ QStringLiteral("entity.name.function"), Style::Function },
+		{ QStringLiteral("support.function"), Style::BuiltIn },
+		{ QStringLiteral("entity.name.type"), Style::DataType },
+		{ QStringLiteral("entity.name.class"), Style::DataType },
+		{ QStringLiteral("entity.other.inherited-class"), Style::DataType },
+		{ QStringLiteral("support.type"), Style::DataType },
+		{ QStringLiteral("support.class"), Style::DataType },
+		{ QStringLiteral("entity.name.tag"), Style::Keyword },
+		{ QStringLiteral("entity.other.attribute-name"), Style::Attribute },
+		{ QStringLiteral("entity.name.section"), Style::Keyword },
+		{ QStringLiteral("markup.heading"), Style::Keyword },
+		{ QStringLiteral("markup.inline.raw"), Style::VerbatimString },
+		{ QStringLiteral("markup.fenced_code"), Style::VerbatimString },
+		{ QStringLiteral("markup.underline.link"), Style::Others },
+		{ QStringLiteral("variable.language"), Style::Keyword },
+		{ QStringLiteral("variable.other.constant"), Style::Constant },
+		{ QStringLiteral("variable.parameter"), Style::Variable },
+		{ QStringLiteral("variable"), Style::Variable },
+		{ QStringLiteral("support.constant"), Style::Constant },
+		{ QStringLiteral("support.variable"), Style::Variable },
+	};
+	for (auto scope = scopes.crbegin(); scope != scopes.crend(); ++scope) {
+		for (const auto &entry : table) {
+			if (scope->startsWith(entry.first) && (scope->size() == entry.first.size() || scope->at(entry.first.size()) == QLatin1Char('.'))) {
+				return entry.second;
+			}
+		}
+	}
+	return Style::Normal;
+}
+
+} // namespace
+
+QTextCharFormat CodeHighlighter::textMateFormat(const QStringList &scopes)
+{
+	const Style style = styleForScopes(scopes);
+	bool bold = false;
+	bool italic = false;
+	for (const QString &s : scopes) {
+		bold |= s.startsWith(QLatin1String("markup.bold"));
+		italic |= s.startsWith(QLatin1String("markup.italic"));
+	}
+	const int key = int(style) | (bold ? 0x1000 : 0) | (italic ? 0x2000 : 0);
+	auto it = m_tmFormats.find(key);
+	if (it == m_tmFormats.end()) {
+		const KSyntaxHighlighting::Theme theme = currentTheme();
+		QTextCharFormat f;
+		if (style != Style::Normal) {
+			if (const QRgb color = theme.textColor(style)) {
+				f.setForeground(QColor::fromRgba(color));
+			}
+			if (theme.isBold(style)) {
+				f.setFontWeight(QFont::Bold);
+			}
+			if (theme.isItalic(style)) {
+				f.setFontItalic(true);
+			}
+		}
+		if (bold) {
+			f.setFontWeight(QFont::Bold);
+		}
+		if (italic) {
+			f.setFontItalic(true);
+		}
+		it = m_tmFormats.insert(key, f);
+	}
+	return it.value();
+}
+
+int CodeHighlighter::highlightTextMate(const QString &text, int stateIn)
+{
+	TextMate::Stack stack = m_tmStates.value(stateIn);
+	for (const TextMate::Token &t : m_textMate->tokenizeLine(text, stack)) {
+		const QTextCharFormat f = textMateFormat(t.scopes);
+		if (!f.properties().isEmpty()) {
+			setFormat(t.start, t.length, f);
+		}
+		for (const QString &s : t.scopes) {
+			if (s.startsWith(QLatin1String("comment")) || s.startsWith(QLatin1String("string"))) {
+				m_nonCode << qMakePair(t.start, t.start + t.length); // for bracket colors
+				break;
+			}
+		}
+	}
+	const QString key = TextMate::stackKey(stack);
+	int index = m_tmIndex.value(key, -1);
+	if (index < 0) {
+		if (m_tmStates.size() >= (1 << 20)) {
+			return 0; // absurdly many distinct states: start the next line fresh
+		}
+		index = int(m_tmStates.size());
+		m_tmStates << stack;
+		m_tmIndex.insert(key, index);
+	}
+	return index;
 }
 
 void CodeHighlighter::reloadTheme(int firstLine, int lastLine)
@@ -140,6 +273,7 @@ void CodeHighlighter::reloadTheme(int firstLine, int lastLine)
 		return;
 	}
 	m_themeKey = key;
+	m_tmFormats.clear();
 	setTheme(currentTheme());
 	// Only colors change, so every line keeps its parse state and can be redone on its own:
 	// a full rehighlight() of every open file is what made theme changes freeze the app.
@@ -265,7 +399,16 @@ void CodeHighlighter::highlightBlock(const QString &text)
 		setCurrentBlockState(-1);
 		return;
 	}
-	SyntaxHighlighter::highlightBlock(text);
+	const int previous = previousBlockState();
+	int textMateOut = 0;
+	int depthIn = qMax(0, previous);
+	if (m_textMate) {
+		depthIn = previous >= 0 ? (previous & 1023) : 0;
+		textMateOut = highlightTextMate(text, previous >= 0 ? (previous >> 10) : 0);
+	} else {
+		SyntaxHighlighter::highlightBlock(text);
+	}
+	const auto blockState = [&](int depth) { return m_textMate ? (textMateOut << 10) | qMin(depth, 1023) : depth; };
 	const int line = currentBlock().blockNumber();
 	// Semantic tokens and inlay hint gaps go on top of the syntax colors.
 	const auto applyOverlays = [&] {
@@ -310,12 +453,12 @@ void CodeHighlighter::highlightBlock(const QString &text)
 		}
 	};
 	if (!m_bracketColors) {
-		setCurrentBlockState(-1);
+		setCurrentBlockState(m_textMate ? blockState(0) : -1);
 		applyOverlays();
 		return;
 	}
 	// The nesting depth carries over from the previous line through the block state.
-	int depth = qMax(0, previousBlockState());
+	int depth = depthIn;
 	const bool dark = RYTE_THEME.theme().dark;
 	static const QColor darkColors[] = { QColor("#ffd700"), QColor("#da70d6"), QColor("#179fff") };
 	static const QColor lightColors[] = { QColor("#0431fa"), QColor("#319331"), QColor("#7b3814") };
@@ -350,7 +493,7 @@ void CodeHighlighter::highlightBlock(const QString &text)
 		}
 		setFormat(i, 1, f);
 	}
-	setCurrentBlockState(depth);
+	setCurrentBlockState(blockState(depth));
 	applyOverlays();
 }
 

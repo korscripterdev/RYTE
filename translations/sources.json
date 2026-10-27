@@ -1517,7 +1517,7 @@
 	"Goroutine": false,
 	"Gradle Arguments": false,
 	"Gradle Task": false,
-	"Grammar %1 was skipped: RYTE highlights with KSyntaxHighlighting (.xml) definitions, not TextMate grammars.": false,
+	"Grammar %1 could not be read: %2": false,
 	"Granted permissions:": false,
 	"Greek (Windows 1253)": false,
 	"Green": false,

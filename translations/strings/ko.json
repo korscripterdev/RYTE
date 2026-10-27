@@ -1671,6 +1671,7 @@
 	"Goroutine": "고루틴",
 	"Gradle Arguments": "Gradle 인수",
 	"Gradle Task": "Gradle 작업",
+	"Grammar %1 could not be read: %2": "문법 %1을(를) 읽지 못했습니다: %2",
 	"Grammar %1 was skipped: RYTE highlights with KSyntaxHighlighting (.xml) definitions, not TextMate grammars.": "문법 %1을(를) 건너뛰었습니다: RYTE는 TextMate 문법이 아니라 KSyntaxHighlighting(.xml) 정의로 강조 표시합니다.",
 	"Granted permissions:": "허용된 권한:",
 	"Greek (Windows 1253)": "그리스어(Windows 1253)",

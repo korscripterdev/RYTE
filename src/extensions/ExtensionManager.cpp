@@ -6,6 +6,7 @@
 #include "core/Settings.h"
 #include "core/Workspace.h"
 #include "editor/Languages.h"
+#include "editor/TextMate.h"
 #include "editor/Snippets.h"
 #include "extensions/WhenClause.h"
 #include "lsp/LanguageServers.h"
@@ -544,13 +545,22 @@ void ExtensionManager::applyContributions()
 			snippets << qMakePair(s.value(QStringLiteral("language")).toString(QStringLiteral("*")), QDir::cleanPath(dir.filePath(s.value(QStringLiteral("path")).toString())));
 		}
 		QHash<QString, QString> grammarByLanguage;
+		QHash<QString, QString> textMateByLanguage;
 		for (const QJsonValue &v : m.grammars) {
 			const QJsonObject g = v.toObject();
 			const QString path = QDir::cleanPath(dir.filePath(g.value(QStringLiteral("path")).toString()));
-			if (!path.endsWith(QLatin1String(".xml"), Qt::CaseInsensitive) || !QFileInfo::exists(path)) {
-				if (!path.isEmpty()) {
-					emit log(QStringLiteral("warning"), m.id,
-						tr("Grammar %1 was skipped: RYTE highlights with KSyntaxHighlighting (.xml) definitions, not TextMate grammars.").arg(QFileInfo(path).fileName()));
+			if (!QFileInfo::exists(path)) {
+				continue;
+			}
+			if (!path.endsWith(QLatin1String(".xml"), Qt::CaseInsensitive)) {
+				// A TextMate grammar (VS Code's format). Ones without a language are embedded in
+				// others through "include", so they are loaded too.
+				QString error;
+				const QString scope = TextMate::Registry::instance().addFile(path, &error);
+				if (scope.isEmpty()) {
+					emit log(QStringLiteral("warning"), m.id, tr("Grammar %1 could not be read: %2").arg(QFileInfo(path).fileName(), error));
+				} else if (const QString language = g.value(QStringLiteral("language")).toString(); !language.isEmpty()) {
+					textMateByLanguage.insert(language, scope);
 				}
 				continue;
 			}
@@ -612,6 +622,7 @@ void ExtensionManager::applyContributions()
 				}
 			}
 			lang.definitionName = grammarByLanguage.value(lang.id);
+			lang.textMateScope = textMateByLanguage.value(lang.id);
 			languages << lang;
 		}
 		for (const ExtensionLanguageServer &s : m.languageServers) {

@@ -53,3 +53,7 @@ ryte_add_test(tst_security SOURCES
 	${RYTE_SRC}/security/CodeRules.cpp
 	${RYTE_SRC}/security/Dependencies.cpp
 	LIBS Qt6::Network)
+
+ryte_add_test(tst_textmate SOURCES
+	textmate_fixtures.cpp
+	${RYTE_SRC}/editor/TextMate.cpp)

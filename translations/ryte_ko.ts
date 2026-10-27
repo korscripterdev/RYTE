@@ -1696,8 +1696,8 @@ Ctrl+. 로 빠른 수정</translation>
     <context>
         <name>ExtensionManager</name>
         <message>
-            <source>Grammar %1 was skipped: RYTE highlights with KSyntaxHighlighting (.xml) definitions, not TextMate grammars.</source>
-            <translation>문법 %1을(를) 건너뛰었습니다: RYTE는 TextMate 문법이 아니라 KSyntaxHighlighting(.xml) 정의로 강조 표시합니다.</translation>
+            <source>Grammar %1 could not be read: %2</source>
+            <translation>문법 %1을(를) 읽지 못했습니다: %2</translation>
         </message>
         <message>
             <source>New syntax highlighting definitions are used after restarting RYTE.</source>

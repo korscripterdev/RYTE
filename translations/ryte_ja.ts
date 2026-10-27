@@ -4586,6 +4586,10 @@ Decimal: %3</source>
             <translation>Ctrl+K, Ctrl+Shift+T</translation>
         </message>
         <message>
+            <source>Preferences: File Icon Theme…</source>
+            <translation>基本設定: ファイル アイコンのテーマ…</translation>
+        </message>
+        <message>
             <source>&amp;Go</source>
             <translation>移動(&amp;G)</translation>
         </message>
@@ -6174,6 +6178,22 @@ Decimal: %3</source>
         <message>
             <source>Go to symbol in editor (type : to group by kind)</source>
             <translation>エディターのシンボルへ移動 (: で種類ごとにまとめる)</translation>
+        </message>
+        <message>
+            <source>RYTE (built-in)</source>
+            <translation>RYTE (組み込み)</translation>
+        </message>
+        <message>
+            <source>Find File Icon Themes in Extensions…</source>
+            <translation>拡張機能でファイル アイコンのテーマを探す…</translation>
+        </message>
+        <message>
+            <source>install one, then pick it here</source>
+            <translation>インストールしてからここで選択</translation>
+        </message>
+        <message>
+            <source>Select file icon theme</source>
+            <translation>ファイル アイコンのテーマを選択</translation>
         </message>
         <message>
             <source>tasks.json has an error: %1</source>
@@ -13355,6 +13375,14 @@ Requires %1</source>
         <message>
             <source>Size of activity bar icons. 0 uses the theme's.</source>
             <translation>アクティビティバーのアイコンサイズ。0 でテーマの値を使います。</translation>
+        </message>
+        <message>
+            <source>File Icon Theme</source>
+            <translation>ファイル アイコンのテーマ</translation>
+        </message>
+        <message>
+            <source>The id of a file icon theme from an extension; empty uses RYTE's own icons. Pick one with Preferences: File Icon Theme….</source>
+            <translation>拡張機能のファイル アイコンのテーマの ID。空なら RYTE のアイコンを使います。「基本設定: ファイル アイコンのテーマ…」で選べます。</translation>
         </message>
         <message>
             <source>Icon Colors</source>

@@ -4586,6 +4586,10 @@ Decimal: %3</source>
             <translation>Ctrl+K, Ctrl+Shift+T</translation>
         </message>
         <message>
+            <source>Preferences: File Icon Theme…</source>
+            <translation>기본 설정: 파일 아이콘 테마…</translation>
+        </message>
+        <message>
             <source>&amp;Go</source>
             <translation>이동(&amp;G)</translation>
         </message>
@@ -6174,6 +6178,22 @@ Decimal: %3</source>
         <message>
             <source>Go to symbol in editor (type : to group by kind)</source>
             <translation>에디터에서 심볼로 이동(:로 종류별 묶기)</translation>
+        </message>
+        <message>
+            <source>RYTE (built-in)</source>
+            <translation>RYTE (기본 제공)</translation>
+        </message>
+        <message>
+            <source>Find File Icon Themes in Extensions…</source>
+            <translation>확장에서 파일 아이콘 테마 찾기…</translation>
+        </message>
+        <message>
+            <source>install one, then pick it here</source>
+            <translation>하나를 설치한 뒤 여기서 고르세요</translation>
+        </message>
+        <message>
+            <source>Select file icon theme</source>
+            <translation>파일 아이콘 테마를 선택하세요</translation>
         </message>
         <message>
             <source>tasks.json has an error: %1</source>
@@ -13355,6 +13375,14 @@ Requires %1</source>
         <message>
             <source>Size of activity bar icons. 0 uses the theme's.</source>
             <translation>활동 막대 아이콘 크기입니다. 0이면 테마 값을 사용합니다.</translation>
+        </message>
+        <message>
+            <source>File Icon Theme</source>
+            <translation>파일 아이콘 테마</translation>
+        </message>
+        <message>
+            <source>The id of a file icon theme from an extension; empty uses RYTE's own icons. Pick one with Preferences: File Icon Theme….</source>
+            <translation>확장이 제공하는 파일 아이콘 테마의 ID입니다. 비우면 RYTE 자체 아이콘을 씁니다. 기본 설정: 파일 아이콘 테마…로 고르세요.</translation>
         </message>
         <message>
             <source>Icon Colors</source>

@@ -232,6 +232,7 @@ bool ExtensionManifest::load(const QString &folder, const QString &uiLanguage, E
 	m.snippets = c.value(QStringLiteral("snippets")).toArray();
 	m.languages = c.value(QStringLiteral("languages")).toArray();
 	m.grammars = c.value(QStringLiteral("grammars")).toArray();
+	m.iconThemes = c.value(QStringLiteral("iconThemes")).toArray();
 	const QJsonObject icons = c.value(QStringLiteral("icons")).toObject();
 	for (auto it = icons.constBegin(); it != icons.constEnd(); ++it) {
 		// RYTE: "name": "icons/x.svg". VS Code icon fonts ({ default: { fontPath } }) are not supported.

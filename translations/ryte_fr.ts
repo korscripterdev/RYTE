@@ -4626,6 +4626,10 @@ Décimal : %3</translation>
             <translation>Ctrl+K, Ctrl+Shift+T</translation>
         </message>
         <message>
+            <source>Preferences: File Icon Theme…</source>
+            <translation>Préférences : thème d’icônes de fichiers…</translation>
+        </message>
+        <message>
             <source>&amp;Go</source>
             <translation>&amp;Atteindre</translation>
         </message>
@@ -6223,6 +6227,22 @@ Décimal : %3</translation>
         <message>
             <source>Go to symbol in editor (type : to group by kind)</source>
             <translation>Aller à un symbole de l’éditeur (: regroupe par type)</translation>
+        </message>
+        <message>
+            <source>RYTE (built-in)</source>
+            <translation>RYTE (intégré)</translation>
+        </message>
+        <message>
+            <source>Find File Icon Themes in Extensions…</source>
+            <translation>Chercher des thèmes d’icônes dans les extensions…</translation>
+        </message>
+        <message>
+            <source>install one, then pick it here</source>
+            <translation>installez-en un, puis choisissez-le ici</translation>
+        </message>
+        <message>
+            <source>Select file icon theme</source>
+            <translation>Choisissez le thème d’icônes de fichiers</translation>
         </message>
         <message>
             <source>tasks.json has an error: %1</source>
@@ -13448,6 +13468,14 @@ Nécessite %1</translation>
         <message>
             <source>Size of activity bar icons. 0 uses the theme's.</source>
             <translation>Taille des icônes de la barre d’activité. 0 utilise celle du thème.</translation>
+        </message>
+        <message>
+            <source>File Icon Theme</source>
+            <translation>Thème d’icônes de fichiers</translation>
+        </message>
+        <message>
+            <source>The id of a file icon theme from an extension; empty uses RYTE's own icons. Pick one with Preferences: File Icon Theme….</source>
+            <translation>L’identifiant d’un thème d’icônes d’une extension ; vide utilise les icônes de RYTE. Choisissez-en un avec Préférences : thème d’icônes de fichiers….</translation>
         </message>
         <message>
             <source>Icon Colors</source>

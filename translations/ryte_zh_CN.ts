@@ -4586,6 +4586,10 @@ Decimal: %3</source>
             <translation>Ctrl+K, Ctrl+Shift+T</translation>
         </message>
         <message>
+            <source>Preferences: File Icon Theme…</source>
+            <translation>首选项: 文件图标主题…</translation>
+        </message>
+        <message>
             <source>&amp;Go</source>
             <translation>转到(&amp;G)</translation>
         </message>
@@ -6174,6 +6178,22 @@ Decimal: %3</source>
         <message>
             <source>Go to symbol in editor (type : to group by kind)</source>
             <translation>转到编辑器中的符号 (输入 : 按类型分组)</translation>
+        </message>
+        <message>
+            <source>RYTE (built-in)</source>
+            <translation>RYTE (内置)</translation>
+        </message>
+        <message>
+            <source>Find File Icon Themes in Extensions…</source>
+            <translation>在扩展中查找文件图标主题…</translation>
+        </message>
+        <message>
+            <source>install one, then pick it here</source>
+            <translation>安装后在这里选择</translation>
+        </message>
+        <message>
+            <source>Select file icon theme</source>
+            <translation>选择文件图标主题</translation>
         </message>
         <message>
             <source>tasks.json has an error: %1</source>
@@ -13355,6 +13375,14 @@ Requires %1</source>
         <message>
             <source>Size of activity bar icons. 0 uses the theme's.</source>
             <translation>活动栏图标大小。0 表示使用主题的值。</translation>
+        </message>
+        <message>
+            <source>File Icon Theme</source>
+            <translation>文件图标主题</translation>
+        </message>
+        <message>
+            <source>The id of a file icon theme from an extension; empty uses RYTE's own icons. Pick one with Preferences: File Icon Theme….</source>
+            <translation>扩展提供的文件图标主题 ID；留空则使用 RYTE 自带图标。用“首选项: 文件图标主题…”选择。</translation>
         </message>
         <message>
             <source>Icon Colors</source>

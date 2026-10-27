@@ -4666,6 +4666,10 @@ Decimal: %3</source>
             <translation>Ctrl+K, Ctrl+Shift+T</translation>
         </message>
         <message>
+            <source>Preferences: File Icon Theme…</source>
+            <translation>Параметры: тема значков файлов…</translation>
+        </message>
+        <message>
             <source>&amp;Go</source>
             <translation>П&amp;ереход</translation>
         </message>
@@ -6272,6 +6276,22 @@ Decimal: %3</source>
         <message>
             <source>Go to symbol in editor (type : to group by kind)</source>
             <translation>Перейти к символу в редакторе (: — по видам)</translation>
+        </message>
+        <message>
+            <source>RYTE (built-in)</source>
+            <translation>RYTE (встроенная)</translation>
+        </message>
+        <message>
+            <source>Find File Icon Themes in Extensions…</source>
+            <translation>Найти темы значков в расширениях…</translation>
+        </message>
+        <message>
+            <source>install one, then pick it here</source>
+            <translation>установите и выберите здесь</translation>
+        </message>
+        <message>
+            <source>Select file icon theme</source>
+            <translation>Выберите тему значков файлов</translation>
         </message>
         <message>
             <source>tasks.json has an error: %1</source>
@@ -13541,6 +13561,14 @@ Requires %1</source>
         <message>
             <source>Size of activity bar icons. 0 uses the theme's.</source>
             <translation>Размер значков панели действий. 0 — из темы.</translation>
+        </message>
+        <message>
+            <source>File Icon Theme</source>
+            <translation>Тема значков файлов</translation>
+        </message>
+        <message>
+            <source>The id of a file icon theme from an extension; empty uses RYTE's own icons. Pick one with Preferences: File Icon Theme….</source>
+            <translation>ID темы значков файлов из расширения; пусто — значки RYTE. Выберите через «Параметры: тема значков файлов…».</translation>
         </message>
         <message>
             <source>Icon Colors</source>

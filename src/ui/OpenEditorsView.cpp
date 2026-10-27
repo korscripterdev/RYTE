@@ -110,7 +110,7 @@ void OpenEditorsView::setItems(const QList<Item> &items, int groupCount)
 			header->setData(HeaderRole, true);
 			header->setFlags(Qt::ItemIsEnabled);
 		}
-		auto *item = new QListWidgetItem(RYTE_THEME.icon(i.icon), i.title, this);
+		auto *item = new QListWidgetItem(i.themedIcon.isNull() ? RYTE_THEME.icon(i.icon) : i.themedIcon, i.title, this);
 		item->setData(TabRole, QVariant::fromValue(quintptr(i.tab)));
 		item->setData(DetailRole, i.detail);
 		item->setData(ModifiedRole, i.modified);

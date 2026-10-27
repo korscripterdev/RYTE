@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QIcon>
 #include <QListWidget>
 #include <QPointer>
 
@@ -18,6 +19,7 @@ public:
 		QString title;
 		QString detail; // folder of the file, muted
 		QString icon;
+		QIcon themedIcon; // from a file icon theme; wins over icon when set
 		bool modified = false;
 		bool active = false;
 		int group = 0;

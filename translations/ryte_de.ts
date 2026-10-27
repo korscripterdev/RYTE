@@ -4626,6 +4626,10 @@ Dezimal: %3</translation>
             <translation>Ctrl+K, Ctrl+Shift+T</translation>
         </message>
         <message>
+            <source>Preferences: File Icon Theme…</source>
+            <translation>Einstellungen: Dateisymboldesign…</translation>
+        </message>
+        <message>
             <source>&amp;Go</source>
             <translation>&amp;Gehe zu</translation>
         </message>
@@ -6223,6 +6227,22 @@ Dezimal: %3</translation>
         <message>
             <source>Go to symbol in editor (type : to group by kind)</source>
             <translation>Gehe zu Symbol im Editor (: gruppiert nach Art)</translation>
+        </message>
+        <message>
+            <source>RYTE (built-in)</source>
+            <translation>RYTE (integriert)</translation>
+        </message>
+        <message>
+            <source>Find File Icon Themes in Extensions…</source>
+            <translation>Dateisymboldesigns in Erweiterungen suchen…</translation>
+        </message>
+        <message>
+            <source>install one, then pick it here</source>
+            <translation>eines installieren, dann hier auswählen</translation>
+        </message>
+        <message>
+            <source>Select file icon theme</source>
+            <translation>Dateisymboldesign auswählen</translation>
         </message>
         <message>
             <source>tasks.json has an error: %1</source>
@@ -13448,6 +13468,14 @@ Erfordert %1</translation>
         <message>
             <source>Size of activity bar icons. 0 uses the theme's.</source>
             <translation>Größe der Symbole in der Aktivitätsleiste. 0 verwendet die des Designs.</translation>
+        </message>
+        <message>
+            <source>File Icon Theme</source>
+            <translation>Dateisymboldesign</translation>
+        </message>
+        <message>
+            <source>The id of a file icon theme from an extension; empty uses RYTE's own icons. Pick one with Preferences: File Icon Theme….</source>
+            <translation>Die ID eines Dateisymboldesigns aus einer Erweiterung; leer verwendet die eigenen Symbole von RYTE. Auswahl mit Einstellungen: Dateisymboldesign….</translation>
         </message>
         <message>
             <source>Icon Colors</source>

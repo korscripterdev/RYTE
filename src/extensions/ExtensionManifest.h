@@ -86,7 +86,8 @@ struct ExtensionManifest {
 	QJsonArray themes;        // [{ id, label, uiTheme, path }]
 	QJsonArray snippets;      // [{ language, path }]
 	QJsonArray languages;     // [{ id, aliases, extensions, filenames, configuration }]
-	QJsonArray grammars;      // [{ language, path }] (.xml KSyntaxHighlighting definitions)
+	QJsonArray grammars;      // [{ language, scopeName, path }] (.xml KSyntaxHighlighting definitions or TextMate grammars)
+	QJsonArray iconThemes;    // [{ id, label, path }] (file icon themes)
 	QJsonObject icons;        // name -> file
 	QList<ExtensionViewContainer> viewContainers;
 	QList<ExtensionView> views;

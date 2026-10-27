@@ -457,6 +457,7 @@ S("workbench.panelOpacity", "int", -1, "Panel Opacity", "Panel background opacit
 S("workbench.backgroundImage", "string", "", "Background Image", "Image shown behind the panels. Empty uses the theme's.")
 S("workbench.backgroundOpacity", "int", -1, "Background Image Opacity", "Opacity of the background image in percent. -1 uses the theme's.", min=-1, max=100)
 S("workbench.iconSize", "int", 0, "Activity Bar Icon Size", "Size of activity bar icons. 0 uses the theme's.", min=0, max=40)
+S("workbench.fileIconTheme", "string", "", "File Icon Theme", "The id of a file icon theme from an extension; empty uses RYTE's own icons. Pick one with Preferences: File Icon Theme….")
 S("workbench.iconTheme", "enum", "theme", "Icon Colors", "Color icons by file type or keep them monochrome.",
   options=[("theme", "By file type"), ("mono", "Monochrome")])
 

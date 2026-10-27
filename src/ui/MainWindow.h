@@ -203,6 +203,7 @@ private:
 	void updateTabTitle(EditorTab *tab);
 	void onCurrentTabChanged();
 	void wireCodeTab(CodeEditorTab *tab);
+	QIcon tabIcon(EditorTab *tab) const; // the file icon theme's icon for file tabs
 	void splitEditor();
 	void splitEditorTo(int zone); // DropZone: a new group on that side with a second view
 	void showSecondView(EditorTab *tab, QTabWidget *target);
@@ -327,6 +328,7 @@ private:
 	void commandPalette();
 	void goToSymbol();
 	void themePicker();
+	void fileIconThemePicker();
 	void languagePicker();
 	void pythonInterpreterPicker();
 	void indentationPicker();

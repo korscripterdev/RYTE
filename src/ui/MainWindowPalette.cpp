@@ -28,6 +28,7 @@
 #include "terminal/TerminalPanel.h"
 #include "terminal/TerminalWidget.h"
 #include "theme/ThemeEditor.h"
+#include "theme/FileIconTheme.h"
 #include "theme/ThemeManager.h"
 #include "ui/ActivityBar.h"
 #include "ui/Animations.h"
@@ -486,6 +487,33 @@ void MainWindow::themePicker()
 	}
 	items << PaletteItem { tr("Create or edit a theme…"), tr("Theme Studio"), QStringLiteral("plus"), [this] { openThemeStudio(); } };
 	m_palette->open(items, tr("Select color theme"));
+}
+
+void MainWindow::fileIconThemePicker()
+{
+	const QString current = Settings::stringValue("workbench.fileIconTheme");
+	const auto choose = [this](const QString &id) {
+		Settings::setValue(QStringLiteral("workbench.fileIconTheme"), id);
+		FileIconTheme::reload();
+		for (QTabWidget *g : std::as_const(m_groups)) {
+			for (int i = 0; i < g->count(); ++i) {
+				if (auto *tab = qobject_cast<EditorTab *>(g->widget(i)); tab && Settings::boolValue("workbench.editor.showIcons")) {
+					g->setTabIcon(i, tabIcon(tab));
+				}
+			}
+		}
+	};
+	QList<PaletteItem> items;
+	items << PaletteItem { tr("RYTE (built-in)"), current.isEmpty() ? tr("current") : tr("built-in"), QStringLiteral("file-code"), [choose] { choose(QString()); } };
+	for (const FileIconTheme::Contribution &c : FileIconTheme::contributions()) {
+		const QString id = c.id;
+		items << PaletteItem { c.label.isEmpty() ? c.id : c.label, c.id == current ? tr("current") : c.extension, QStringLiteral("file"), [choose, id] { choose(id); } };
+	}
+	if (items.size() == 1) {
+		items << PaletteItem { tr("Find File Icon Themes in Extensions…"), tr("install one, then pick it here"), QStringLiteral("extensions"),
+			[this] { showExtensionsPanel(); } };
+	}
+	m_palette->open(items, tr("Select file icon theme"));
 }
 
 void MainWindow::languagePicker()

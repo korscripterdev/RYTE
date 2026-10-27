@@ -1,4 +1,5 @@
 #include "explorer/ExplorerPanel.h"
+#include "theme/FileIconTheme.h"
 
 #include "core/Hangul.h"
 #include "core/Settings.h"
@@ -56,6 +57,11 @@ QVariant ExplorerModel::data(const QModelIndex &index, int role) const
 			return QVariant();
 		}
 		const QString path = filePath(index);
+		if (FileIconTheme::isActive()) {
+			if (const QIcon themed = FileIconTheme::icon(path, isDir(index)); !themed.isNull()) {
+				return themed;
+			}
+		}
 		const bool mono = Settings::stringValue("workbench.iconTheme") == QLatin1String("mono");
 		if (isDir(index)) {
 			return mono ? RYTE_THEME.icon(QStringLiteral("folder")) : RYTE_THEME.icon(QStringLiteral("folder"), RYTE_THEME.theme().color("accent"));
@@ -405,7 +411,7 @@ ExplorerPanel::ExplorerPanel(QWidget *parent)
 			m_revealToggle->setChecked(Settings::boolValue("explorer.autoReveal"));
 		}
 		if (key.startsWith(QLatin1String("explorer.")) || key.startsWith(QLatin1String("workbench.tree.")) || key == QLatin1String("files.exclude")
-			|| key == QLatin1String("workbench.iconTheme")) {
+			|| key == QLatin1String("workbench.iconTheme") || key == QLatin1String("workbench.fileIconTheme")) {
 			applySettings();
 		}
 	});

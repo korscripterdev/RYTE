@@ -57,3 +57,7 @@ ryte_add_test(tst_security SOURCES
 ryte_add_test(tst_textmate SOURCES
 	textmate_fixtures.cpp
 	${RYTE_SRC}/editor/TextMate.cpp)
+
+ryte_add_test(tst_icontheme SOURCES
+	${RYTE_SRC}/theme/FileIconDefinitions.cpp
+	LIBS Qt6::Gui)

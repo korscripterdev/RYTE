@@ -28,6 +28,7 @@
 #include "terminal/TerminalPanel.h"
 #include "terminal/TerminalWidget.h"
 #include "theme/ThemeEditor.h"
+#include "theme/FileIconTheme.h"
 #include "theme/ThemeManager.h"
 #include "ui/ActivityBar.h"
 #include "ui/Animations.h"
@@ -199,7 +200,7 @@ MainWindow::MainWindow(QWidget *parent)
 		setWindowOpacity(RYTE_THEME.theme().windowOpacity);
 		for (EditorTab *tab : allTabs()) {
 			if (QTabWidget *g = groupOf(tab)) {
-				g->setTabIcon(g->indexOf(tab), RYTE_THEME.icon(tab->iconName()));
+				g->setTabIcon(g->indexOf(tab), tabIcon(tab));
 			}
 		}
 		updateLayoutButtons();
@@ -760,6 +761,17 @@ void MainWindow::applyWorkspace()
 	updateStatus();
 }
 
+QIcon MainWindow::tabIcon(EditorTab *tab) const
+{
+	// A file icon theme from an extension decides the icons of file tabs; RYTE's own otherwise.
+	if (auto *code = qobject_cast<CodeEditorTab *>(tab); code && !code->filePath().isEmpty() && FileIconTheme::isActive()) {
+		if (const QIcon themed = FileIconTheme::icon(code->filePath(), false); !themed.isNull()) {
+			return themed;
+		}
+	}
+	return RYTE_THEME.icon(tab->iconName());
+}
+
 void MainWindow::wireCodeTab(CodeEditorTab *code)
 {
 	CodeEditor *editor = code->editor();
@@ -1011,7 +1023,7 @@ void MainWindow::addTab(EditorTab *tab, bool focus, QTabWidget *group)
 			setActiveGroup(group);
 		}
 	}
-	const int index = group->addTab(tab, Settings::boolValue("workbench.editor.showIcons") ? RYTE_THEME.icon(tab->iconName()) : QIcon(), tab->title());
+	const int index = group->addTab(tab, Settings::boolValue("workbench.editor.showIcons") ? tabIcon(tab) : QIcon(), tab->title());
 	group->setTabToolTip(index, tab->filePath().isEmpty() ? tab->title() : QDir::toNativeSeparators(tab->filePath()));
 	connect(tab, &EditorTab::titleChanged, this, [this] { refreshTabLabels(); });
 	connect(tab, &EditorTab::modificationChanged, this, [this, tab](bool modified) {
@@ -1105,6 +1117,9 @@ void MainWindow::refreshOpenEditors()
 				item.detail.clear();
 			}
 			item.icon = tab->iconName();
+			if (FileIconTheme::isActive()) {
+				item.themedIcon = tabIcon(tab);
+			}
 			item.modified = tab->isModified();
 			item.active = group == m_activeGroup && group->currentWidget() == tab;
 			item.group = g;
@@ -2266,7 +2281,7 @@ void MainWindow::applyWorkbenchSettings(const QString &key)
 			applyGroupSettings(g);
 			for (int i = 0; i < g->count(); ++i) {
 				if (auto *tab = qobject_cast<EditorTab *>(g->widget(i))) {
-					g->setTabIcon(i, Settings::boolValue("workbench.editor.showIcons") ? RYTE_THEME.icon(tab->iconName()) : QIcon());
+					g->setTabIcon(i, Settings::boolValue("workbench.editor.showIcons") ? tabIcon(tab) : QIcon());
 					updateTabTitle(tab);
 				}
 			}

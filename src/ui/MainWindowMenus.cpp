@@ -508,6 +508,7 @@ void MainWindow::buildMenus()
 	});
 	addCommand(view, QT_TR_NOOP("Change Language Mode…"), QKeySequence(tr("Ctrl+K, M")), [this] { languagePicker(); }, QStringLiteral("file-code"));
 	addCommand(view, QT_TR_NOOP("Color Theme…"), QKeySequence(tr("Ctrl+K, Ctrl+Shift+T")), [this] { themePicker(); }, QStringLiteral("palette"));
+	addCommand(view, QT_TR_NOOP("Preferences: File Icon Theme…"), QKeySequence(), [this] { fileIconThemePicker(); }, QStringLiteral("file"));
 
 	QMenu *go = bar->addMenu(tr("&Go"));
 	addCommand(go, QT_TR_NOOP("Go to File…"), QKeySequence(), [this] { quickOpen(); });

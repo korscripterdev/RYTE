@@ -7,6 +7,7 @@
 #include "core/Workspace.h"
 #include "editor/Languages.h"
 #include "editor/TextMate.h"
+#include "theme/FileIconTheme.h"
 #include "editor/Snippets.h"
 #include "extensions/WhenClause.h"
 #include "lsp/LanguageServers.h"
@@ -441,6 +442,7 @@ void ExtensionManager::watchDevelopmentFolders()
 void ExtensionManager::applyContributions()
 {
 	QList<ExtensionTheme> themes;
+	QList<FileIconTheme::Contribution> iconThemes;
 	QHash<QString, QString> icons;
 	QList<QPair<QString, QString>> snippets;
 	QList<ExtensionLanguage> languages;
@@ -539,6 +541,11 @@ void ExtensionManager::applyContributions()
 		}
 		for (auto it = m.icons.constBegin(); it != m.icons.constEnd(); ++it) {
 			icons.insert(it.key(), it.value().toString());
+		}
+		for (const QJsonValue &v : m.iconThemes) {
+			const QJsonObject t = v.toObject();
+			iconThemes << FileIconTheme::Contribution { t.value(QStringLiteral("id")).toString(), t.value(QStringLiteral("label")).toString(),
+				QDir::cleanPath(dir.filePath(t.value(QStringLiteral("path")).toString())), m.id };
 		}
 		for (const QJsonValue &v : m.snippets) {
 			const QJsonObject s = v.toObject();
@@ -663,6 +670,7 @@ void ExtensionManager::applyContributions()
 	Snippets::setExtensionSnippets(snippets);
 	ThemeManager::instance().setExtensionThemes(themes);
 	ThemeManager::instance().setExtensionIcons(icons);
+	FileIconTheme::setContributions(iconThemes);
 	LanguageServers::setExtensionServers(servers);
 	emit contributionsChanged();
 	emit extensionsChanged();

@@ -4586,6 +4586,10 @@ Decimal: %3</source>
             <translation>Ctrl+K, Ctrl+Shift+T</translation>
         </message>
         <message>
+            <source>Preferences: File Icon Theme…</source>
+            <translation>喜好設定: 檔案圖示佈景主題…</translation>
+        </message>
+        <message>
             <source>&amp;Go</source>
             <translation>移至(&amp;G)</translation>
         </message>
@@ -6174,6 +6178,22 @@ Decimal: %3</source>
         <message>
             <source>Go to symbol in editor (type : to group by kind)</source>
             <translation>移至編輯器中的符號 (輸入 : 依種類分組)</translation>
+        </message>
+        <message>
+            <source>RYTE (built-in)</source>
+            <translation>RYTE (內建)</translation>
+        </message>
+        <message>
+            <source>Find File Icon Themes in Extensions…</source>
+            <translation>在延伸模組中尋找檔案圖示佈景主題…</translation>
+        </message>
+        <message>
+            <source>install one, then pick it here</source>
+            <translation>安裝後在這裡選取</translation>
+        </message>
+        <message>
+            <source>Select file icon theme</source>
+            <translation>選取檔案圖示佈景主題</translation>
         </message>
         <message>
             <source>tasks.json has an error: %1</source>
@@ -13355,6 +13375,14 @@ Requires %1</source>
         <message>
             <source>Size of activity bar icons. 0 uses the theme's.</source>
             <translation>活動列圖示大小。0 表示使用佈景主題的值。</translation>
+        </message>
+        <message>
+            <source>File Icon Theme</source>
+            <translation>檔案圖示佈景主題</translation>
+        </message>
+        <message>
+            <source>The id of a file icon theme from an extension; empty uses RYTE's own icons. Pick one with Preferences: File Icon Theme….</source>
+            <translation>延伸模組提供的檔案圖示佈景主題 ID；留空則使用 RYTE 自帶圖示。用「喜好設定: 檔案圖示佈景主題…」選取。</translation>
         </message>
         <message>
             <source>Icon Colors</source>

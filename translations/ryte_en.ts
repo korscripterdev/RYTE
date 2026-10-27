@@ -57,6 +57,51 @@
     </message>
 </context>
 <context>
+    <name>DependencyReport</name>
+    <message numerus="yes">
+        <source>Checking %n package(s) on OSV.dev…</source>
+        <translation>
+            <numerusform>Checking %n package on OSV.dev…</numerusform>
+            <numerusform>Checking %n packages on OSV.dev…</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>(%n lock file(s))</source>
+        <translation>
+            <numerusform>(%n lock file)</numerusform>
+            <numerusform>(%n lock files)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>No known vulnerabilities in %n package(s).</source>
+        <translation>
+            <numerusform>No known vulnerabilities in %n package.</numerusform>
+            <numerusform>No known vulnerabilities in %n packages.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n known vulnerability(ies)</source>
+        <translation>
+            <numerusform>%n known vulnerability</numerusform>
+            <numerusform>%n known vulnerabilities</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>in %n of the packages</source>
+        <translation>
+            <numerusform>in %n of the packages</numerusform>
+            <numerusform>in %n of the packages</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n package(s) checked</source>
+        <translation>
+            <numerusform>%n package checked</numerusform>
+            <numerusform>%n packages checked</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>ExplorerPanel</name>
     <message numerus="yes">
         <source>%n selected</source>
@@ -573,6 +618,55 @@
         <translation>
             <numerusform>%n commit on %1 is not on GitHub yet. Push it and open the pull request page?</numerusform>
             <numerusform>%n commits on %1 are not on GitHub yet. Push them and open the pull request page?</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The staged changes look like they contain %n secret(s).</source>
+        <translation>
+            <numerusform>The staged changes look like they contain %n secret.</numerusform>
+            <numerusform>The staged changes look like they contain %n secrets.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Found %n possible secret(s) in %1 file(s); see Problems</source>
+        <translation>
+            <numerusform>Found %n possible secret in %1 file(s); see Problems</numerusform>
+            <numerusform>Found %n possible secrets in %1 file(s); see Problems</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n secret(s) found in the Git history; see Output</source>
+        <translation>
+            <numerusform>%n secret found in the Git history; see Output</numerusform>
+            <numerusform>%n secrets found in the Git history; see Output</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Semgrep: %n finding(s); see Problems</source>
+        <translation>
+            <numerusform>Semgrep: %n finding; see Problems</numerusform>
+            <numerusform>Semgrep: %n findings; see Problems</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n known vulnerability(ies) in the dependencies</source>
+        <translation>
+            <numerusform>%n known vulnerability in the dependencies</numerusform>
+            <numerusform>%n known vulnerabilities in the dependencies</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source> (%n high or critical)</source>
+        <translation>
+            <numerusform> (%n high or critical)</numerusform>
+            <numerusform> (%n high or critical)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>No known vulnerabilities in %n package(s)</source>
+        <translation>
+            <numerusform>No known vulnerabilities in %n package</numerusform>
+            <numerusform>No known vulnerabilities in %n packages</numerusform>
         </translation>
     </message>
 </context>

@@ -518,6 +518,89 @@ Strg+. für Schnellkorrekturen</translation>
         </message>
     </context>
     <context>
+        <name>CodeRules</name>
+        <message>
+            <source>SQL built from strings</source>
+            <translation>SQL aus Strings zusammengesetzt</translation>
+        </message>
+        <message>
+            <source>Values put into the SQL text can change the query (SQL injection).</source>
+            <translation>In den SQL-Text eingefügte Werte können die Abfrage ändern (SQL-Injection).</translation>
+        </message>
+        <message>
+            <source>eval / exec</source>
+            <translation>eval / exec</translation>
+        </message>
+        <message>
+            <source>Running text as code runs whatever an attacker manages to put in it.</source>
+            <translation>Text als Code auszuführen führt alles aus, was ein Angreifer hineinbringt.</translation>
+        </message>
+        <message>
+            <source>eval / new Function</source>
+            <translation>eval / new Function</translation>
+        </message>
+        <message>
+            <source>Unpickling data</source>
+            <translation>Daten entpicklen</translation>
+        </message>
+        <message>
+            <source>Loading a pickle can run any code the data asks for; never load one from an untrusted source.</source>
+            <translation>Ein Pickle zu laden kann beliebigen Code ausführen, den die Daten verlangen; nie aus nicht vertrauenswürdiger Quelle laden.</translation>
+        </message>
+        <message>
+            <source>yaml.load without the safe loader</source>
+            <translation>yaml.load ohne den sicheren Loader</translation>
+        </message>
+        <message>
+            <source>The full loader can build arbitrary Python objects from the document.</source>
+            <translation>Der volle Loader kann beliebige Python-Objekte aus dem Dokument erzeugen.</translation>
+        </message>
+        <message>
+            <source>shell=True</source>
+            <translation>shell=True</translation>
+        </message>
+        <message>
+            <source>The command goes through the shell, so a value with ; or $( ) in it runs other commands.</source>
+            <translation>Der Befehl läuft über die Shell, ein Wert mit ; oder $( ) führt also andere Befehle aus.</translation>
+        </message>
+        <message>
+            <source>os.system / os.popen</source>
+            <translation>os.system / os.popen</translation>
+        </message>
+        <message>
+            <source>HTML from a string</source>
+            <translation>HTML aus einem String</translation>
+        </message>
+        <message>
+            <source>Text that reaches the page as HTML can run script in it (cross-site scripting).</source>
+            <translation>Text, der als HTML in die Seite gelangt, kann Skripte ausführen (Cross-Site-Scripting).</translation>
+        </message>
+        <message>
+            <source>Unbounded string function</source>
+            <translation>Unbegrenzte String-Funktion</translation>
+        </message>
+        <message>
+            <source>It writes past the end of the buffer when the text is longer than expected (buffer overflow).</source>
+            <translation>Schreibt über das Pufferende hinaus, wenn der Text länger ist als erwartet (Pufferüberlauf).</translation>
+        </message>
+        <message>
+            <source>Fast hash for a password</source>
+            <translation>Schneller Hash für ein Passwort</translation>
+        </message>
+        <message>
+            <source>MD5 and SHA-1 are fast to brute-force; stolen password hashes are cracked quickly.</source>
+            <translation>MD5 und SHA-1 sind schnell per Brute Force zu knacken; gestohlene Passwort-Hashes fallen schnell.</translation>
+        </message>
+        <message>
+            <source>Certificate checks turned off</source>
+            <translation>Zertifikatsprüfung ausgeschaltet</translation>
+        </message>
+        <message>
+            <source>Without checking the certificate anyone on the network can read and change the traffic.</source>
+            <translation>Ohne Zertifikatsprüfung kann jeder im Netzwerk den Verkehr lesen und ändern.</translation>
+        </message>
+    </context>
+    <context>
         <name>ColorPicker</name>
         <message>
             <source>Choose Color</source>
@@ -909,6 +992,131 @@ Strg+. für Schnellkorrekturen</translation>
         <message>
             <source>Pause (F6)</source>
             <translation>Anhalten (F6)</translation>
+        </message>
+    </context>
+    <context>
+        <name>DependencyReport</name>
+        <message>
+            <source>Critical</source>
+            <translation>Kritisch</translation>
+        </message>
+        <message>
+            <source>High</source>
+            <translation>Hoch</translation>
+        </message>
+        <message>
+            <source>Moderate</source>
+            <translation>Mittel</translation>
+        </message>
+        <message>
+            <source>Low</source>
+            <translation>Niedrig</translation>
+        </message>
+        <message>
+            <source>Unrated</source>
+            <translation>Nicht bewertet</translation>
+        </message>
+        <message>
+            <source>Check Again</source>
+            <translation>Erneut prüfen</translation>
+        </message>
+        <message>
+            <source>Package</source>
+            <translation>Paket</translation>
+        </message>
+        <message>
+            <source>Advisory</source>
+            <translation>Hinweis</translation>
+        </message>
+        <message>
+            <source>Summary</source>
+            <translation>Zusammenfassung</translation>
+        </message>
+        <message>
+            <source>Fixed In</source>
+            <translation>Behoben in</translation>
+        </message>
+        <message>
+            <source>Lock File</source>
+            <translation>Lock-Datei</translation>
+        </message>
+        <message>
+            <source>Package names and versions from the lock files are looked up on OSV.dev; nothing else is sent.</source>
+            <translation>Nur Paketnamen und Versionen aus den Lock-Dateien werden auf OSV.dev nachgeschlagen; sonst wird nichts gesendet.</translation>
+        </message>
+        <message>
+            <source>Open Advisory</source>
+            <translation>Hinweis öffnen</translation>
+        </message>
+        <message>
+            <source>Show in Lock File</source>
+            <translation>In der Lock-Datei zeigen</translation>
+        </message>
+        <message>
+            <source>Upgrade in Terminal: %1</source>
+            <translation>Im Terminal aktualisieren: %1</translation>
+        </message>
+        <message>
+            <source>Copy Upgrade Command</source>
+            <translation>Upgrade-Befehl kopieren</translation>
+        </message>
+        <message>
+            <source>Copy Advisory ID</source>
+            <translation>Hinweis-ID kopieren</translation>
+        </message>
+        <message numerus="yes">
+            <source>Checking %n package(s) on OSV.dev…</source>
+            <translation>
+                <numerusform>%n Paket wird auf OSV.dev geprüft…</numerusform>
+                <numerusform>%n Pakete werden auf OSV.dev geprüft…</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>(%n lock file(s))</source>
+            <translation>
+                <numerusform>(%n Lock-Datei)</numerusform>
+                <numerusform>(%n Lock-Dateien)</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Could not reach OSV.dev: %1</source>
+            <translation>OSV.dev nicht erreichbar: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>No known vulnerabilities in %n package(s).</source>
+            <translation>
+                <numerusform>Keine bekannten Schwachstellen in %n Paket.</numerusform>
+                <numerusform>Keine bekannten Schwachstellen in %n Paketen.</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n known vulnerability(ies)</source>
+            <translation>
+                <numerusform>%n bekannte Schwachstelle</numerusform>
+                <numerusform>%n bekannte Schwachstellen</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>in %n of the packages</source>
+            <translation>
+                <numerusform>in %n der Pakete</numerusform>
+                <numerusform>in %n der Pakete</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n package(s) checked</source>
+            <translation>
+                <numerusform>%n Paket geprüft</numerusform>
+                <numerusform>%n Pakete geprüft</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source> (indirect)</source>
+            <translation> (indirekt)</translation>
+        </message>
+        <message>
+            <source>Dependency Vulnerabilities</source>
+            <translation>Schwachstellen der Abhängigkeiten</translation>
         </message>
     </context>
     <context>
@@ -9642,6 +9850,191 @@ Max.: %4</translation>
             <source>Pushing %1…</source>
             <translation>%1 wird gepusht…</translation>
         </message>
+        <message>
+            <source>%1 in the source. Anyone who can read the file or the Git history can use it: move it to an environment variable or a secrets manager, and replace the key if it was ever pushed. (Mark a false alarm with ryte:ignore-secret.)</source>
+            <translation>%1 im Quelltext. Jeder, der die Datei oder den Git-Verlauf lesen kann, kann es verwenden: in eine Umgebungsvariable oder einen Secret-Manager verschieben und den Schlüssel ersetzen, falls er je gepusht wurde. (Fehlalarm mit ryte:ignore-secret markieren.)</translation>
+        </message>
+        <message>
+            <source>Instead:</source>
+            <translation>Stattdessen:</translation>
+        </message>
+        <message>
+            <source>Security</source>
+            <translation>Sicherheit</translation>
+        </message>
+        <message>
+            <source>Security: Check Dependencies for Vulnerabilities</source>
+            <translation>Sicherheit: Abhängigkeiten auf Schwachstellen prüfen</translation>
+        </message>
+        <message>
+            <source>Security: Scan Workspace for Secrets</source>
+            <translation>Sicherheit: Arbeitsbereich nach Secrets durchsuchen</translation>
+        </message>
+        <message>
+            <source>Security: Scan Git History for Secrets</source>
+            <translation>Sicherheit: Git-Verlauf nach Secrets durchsuchen</translation>
+        </message>
+        <message>
+            <source>Security: Move Secret to .env</source>
+            <translation>Sicherheit: Secret nach .env verschieben</translation>
+        </message>
+        <message>
+            <source>Security: Run Semgrep on Workspace</source>
+            <translation>Sicherheit: Semgrep für Arbeitsbereich ausführen</translation>
+        </message>
+        <message>
+            <source>Security: Run Semgrep on Current File</source>
+            <translation>Sicherheit: Semgrep für aktuelle Datei ausführen</translation>
+        </message>
+        <message>
+            <source>Security: Clear Security Problems</source>
+            <translation>Sicherheit: Sicherheitsprobleme löschen</translation>
+        </message>
+        <message>
+            <source>Secrets in This Commit</source>
+            <translation>Secrets in diesem Commit</translation>
+        </message>
+        <message numerus="yes">
+            <source>The staged changes look like they contain %n secret(s).</source>
+            <translation>
+                <numerusform>Die gestagten Änderungen scheinen %n Secret zu enthalten.</numerusform>
+                <numerusform>Die gestagten Änderungen scheinen %n Secrets zu enthalten.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Once committed, a secret stays in the Git history even after it is removed. Move it to an environment variable (Security: Move Secret to .env), or mark a false alarm with ryte:ignore-secret.</source>
+            <translation>Einmal committet, bleibt ein Secret im Git-Verlauf, auch wenn es entfernt wird. In eine Umgebungsvariable verschieben (Sicherheit: Secret nach .env verschieben) oder Fehlalarm mit ryte:ignore-secret markieren.</translation>
+        </message>
+        <message>
+            <source>Commit Anyway</source>
+            <translation>Trotzdem committen</translation>
+        </message>
+        <message>
+            <source>Open a folder to scan it</source>
+            <translation>Öffnen Sie einen Ordner, um ihn zu prüfen</translation>
+        </message>
+        <message>
+            <source>Scanning %1 for secrets…</source>
+            <translation>%1 wird nach Secrets durchsucht…</translation>
+        </message>
+        <message>
+            <source>No secrets found</source>
+            <translation>Keine Secrets gefunden</translation>
+        </message>
+        <message numerus="yes">
+            <source>Found %n possible secret(s) in %1 file(s); see Problems</source>
+            <translation>
+                <numerusform>%n mögliches Secret in %1 Datei(en) gefunden; siehe Probleme</numerusform>
+                <numerusform>%n mögliche Secrets in %1 Datei(en) gefunden; siehe Probleme</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Searching the last 500 commits for secrets…</source>
+            <translation>Die letzten 500 Commits werden nach Secrets durchsucht…</translation>
+        </message>
+        <message>
+            <source>No secrets found in the last 500 commits</source>
+            <translation>Keine Secrets in den letzten 500 Commits</translation>
+        </message>
+        <message>
+            <source>Secrets in the Git history (commit, date, file, kind):</source>
+            <translation>Secrets im Git-Verlauf (Commit, Datum, Datei, Art):</translation>
+        </message>
+        <message>
+            <source>Removing them from the files does not remove them from the history: replace (rotate) these keys, then rewrite the history (git filter-repo) only if the repository is not shared yet.</source>
+            <translation>Aus den Dateien entfernen entfernt sie nicht aus dem Verlauf: diese Schlüssel ersetzen (rotieren) und den Verlauf (git filter-repo) nur umschreiben, wenn das Repository noch nicht geteilt ist.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n secret(s) found in the Git history; see Output</source>
+            <translation>
+                <numerusform>%n Secret im Git-Verlauf gefunden; siehe Ausgabe</numerusform>
+                <numerusform>%n Secrets im Git-Verlauf gefunden; siehe Ausgabe</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>There is no secret on this line</source>
+            <translation>In dieser Zeile ist kein Secret</translation>
+        </message>
+        <message>
+            <source>RYTE doesn't know how %1 reads environment variables; move the value to .env by hand</source>
+            <translation>RYTE weiß nicht, wie %1 Umgebungsvariablen liest; Wert von Hand nach .env verschieben</translation>
+        </message>
+        <message>
+            <source>%1 is already in .env; change the code by hand or rename the variable</source>
+            <translation>%1 steht schon in .env; Code von Hand ändern oder Variable umbenennen</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>%1 konnte nicht geschrieben werden</translation>
+        </message>
+        <message>
+            <source>Moved the value to .env as %1; load .env when the program starts (python-dotenv, dotenv, direnv …)</source>
+            <translation>Wert als %1 nach .env verschoben; .env beim Programmstart laden (python-dotenv, dotenv, direnv …)</translation>
+        </message>
+        <message>
+            <source>Semgrep is not installed (pip install semgrep, or brew install semgrep); the built-in security rules still run</source>
+            <translation>Semgrep ist nicht installiert (pip install semgrep oder brew install semgrep); die eingebauten Sicherheitsregeln laufen weiter</translation>
+        </message>
+        <message>
+            <source>Running Semgrep on %1…</source>
+            <translation>Semgrep läuft auf %1…</translation>
+        </message>
+        <message>
+            <source>Semgrep failed: %1</source>
+            <translation>Semgrep fehlgeschlagen: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Semgrep: %n finding(s); see Problems</source>
+            <translation>
+                <numerusform>Semgrep: %n Fund; siehe Probleme</numerusform>
+                <numerusform>Semgrep: %n Funde; siehe Probleme</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Semgrep found nothing</source>
+            <translation>Semgrep hat nichts gefunden</translation>
+        </message>
+        <message>
+            <source>Open a folder to check its dependencies</source>
+            <translation>Öffnen Sie einen Ordner, um seine Abhängigkeiten zu prüfen</translation>
+        </message>
+        <message>
+            <source>No lock file with exact versions was found (package-lock.json, pnpm-lock.yaml, yarn.lock, requirements.txt with ==, poetry.lock, Pipfile.lock, Cargo.lock, go.sum, composer.lock)</source>
+            <translation>Keine Lock-Datei mit genauen Versionen gefunden (package-lock.json, pnpm-lock.yaml, yarn.lock, requirements.txt mit ==, poetry.lock, Pipfile.lock, Cargo.lock, go.sum, composer.lock)</translation>
+        </message>
+        <message>
+            <source>Could not reach OSV.dev: %1</source>
+            <translation>OSV.dev nicht erreichbar: %1</translation>
+        </message>
+        <message>
+            <source>no fixed version yet</source>
+            <translation>noch keine behobene Version</translation>
+        </message>
+        <message>
+            <source>fixed in %1</source>
+            <translation>behoben in %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n known vulnerability(ies) in the dependencies</source>
+            <translation>
+                <numerusform>%n bekannte Schwachstelle in den Abhängigkeiten</numerusform>
+                <numerusform>%n bekannte Schwachstellen in den Abhängigkeiten</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source> (%n high or critical)</source>
+            <translation>
+                <numerusform> (%n hoch oder kritisch)</numerusform>
+                <numerusform> (%n hoch oder kritisch)</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>No known vulnerabilities in %n package(s)</source>
+            <translation>
+                <numerusform>Keine bekannten Schwachstellen in %n Paket</numerusform>
+                <numerusform>Keine bekannten Schwachstellen in %n Paketen</numerusform>
+            </translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -10417,6 +10810,73 @@ Erfordert %1</translation>
         <message>
             <source>Dismiss</source>
             <translation>Verwerfen</translation>
+        </message>
+    </context>
+    <context>
+        <name>SecretScanner</name>
+        <message>
+            <source>Private key</source>
+            <translation>Privater Schlüssel</translation>
+        </message>
+        <message>
+            <source>AWS access key</source>
+            <translation>AWS-Zugriffsschlüssel</translation>
+        </message>
+        <message>
+            <source>AWS secret key</source>
+            <translation>AWS-Geheimschlüssel</translation>
+        </message>
+        <message>
+            <source>GitHub token</source>
+            <translation>GitHub-Token</translation>
+        </message>
+        <message>
+            <source>GitLab token</source>
+            <translation>GitLab-Token</translation>
+        </message>
+        <message>
+            <source>Slack token</source>
+            <translation>Slack-Token</translation>
+        </message>
+        <message>
+            <source>Slack webhook</source>
+            <translation>Slack-Webhook</translation>
+        </message>
+        <message>
+            <source>Stripe key</source>
+            <translation>Stripe-Schlüssel</translation>
+        </message>
+        <message>
+            <source>Google API key</source>
+            <translation>Google-API-Schlüssel</translation>
+        </message>
+        <message>
+            <source>Anthropic API key</source>
+            <translation>Anthropic-API-Schlüssel</translation>
+        </message>
+        <message>
+            <source>OpenAI API key</source>
+            <translation>OpenAI-API-Schlüssel</translation>
+        </message>
+        <message>
+            <source>npm token</source>
+            <translation>npm-Token</translation>
+        </message>
+        <message>
+            <source>PyPI token</source>
+            <translation>PyPI-Token</translation>
+        </message>
+        <message>
+            <source>JSON Web Token</source>
+            <translation>JSON Web Token</translation>
+        </message>
+        <message>
+            <source>Password in a URL</source>
+            <translation>Passwort in einer URL</translation>
+        </message>
+        <message>
+            <source>Hard-coded secret</source>
+            <translation>Fest eingetragenes Secret</translation>
         </message>
     </context>
     <context>
@@ -12060,6 +12520,74 @@ Erfordert %1</translation>
         <message>
             <source>Ask before moving files to the trash. When off, a notification offers Undo instead.</source>
             <translation>Vor dem Verschieben von Dateien in den Papierkorb fragen. Ausgeschaltet bietet stattdessen eine Benachrichtigung „Rückgängig“ an.</translation>
+        </message>
+        <message>
+            <source>Security</source>
+            <translation>Sicherheit</translation>
+        </message>
+        <message>
+            <source>Find Secrets in Code</source>
+            <translation>Secrets im Code finden</translation>
+        </message>
+        <message>
+            <source>Mark API keys, tokens, private keys and passwords written into files as warnings. A line with ryte:ignore-secret is skipped, and .ryte/secrets-ignore lists paths to skip.</source>
+            <translation>API-Schlüssel, Tokens, private Schlüssel und Passwörter in Dateien als Warnungen markieren. Zeilen mit ryte:ignore-secret werden übersprungen, .ryte/secrets-ignore listet zu überspringende Pfade.</translation>
+        </message>
+        <message>
+            <source>Check Commits for Secrets</source>
+            <translation>Commits auf Secrets prüfen</translation>
+        </message>
+        <message>
+            <source>Before committing, look for secrets in the staged lines and ask before they go into the history.</source>
+            <translation>Vor dem Commit nach Secrets in den gestagten Zeilen suchen und nachfragen, bevor sie in den Verlauf gelangen.</translation>
+        </message>
+        <message>
+            <source>Hide Secrets on Screen</source>
+            <translation>Secrets auf dem Bildschirm verbergen</translation>
+        </message>
+        <message>
+            <source>Draw found secrets as •••• until the cursor or mouse is on their line (for screen sharing and streams).</source>
+            <translation>Gefundene Secrets als •••• zeigen, bis Cursor oder Maus auf ihrer Zeile ist (für Bildschirmfreigabe und Streams).</translation>
+        </message>
+        <message>
+            <source>Check Dependencies When a Folder Opens</source>
+            <translation>Abhängigkeiten beim Öffnen eines Ordners prüfen</translation>
+        </message>
+        <message>
+            <source>Look up the packages in lock files on OSV.dev when a folder opens and when a lock file changes. Package names and versions are sent to osv.dev.</source>
+            <translation>Pakete aus Lock-Dateien beim Öffnen eines Ordners und bei Änderungen auf OSV.dev nachschlagen. Paketnamen und Versionen werden an osv.dev gesendet.</translation>
+        </message>
+        <message>
+            <source>Built-in Security Rules</source>
+            <translation>Eingebaute Sicherheitsregeln</translation>
+        </message>
+        <message>
+            <source>Warn about risky code such as SQL built from strings, eval, shell=True, innerHTML and disabled TLS checks.</source>
+            <translation>Vor riskantem Code warnen, etwa SQL aus Strings, eval, shell=True, innerHTML und ausgeschalteten TLS-Prüfungen.</translation>
+        </message>
+        <message>
+            <source>Turned-off Security Rules</source>
+            <translation>Ausgeschaltete Sicherheitsregeln</translation>
+        </message>
+        <message>
+            <source>Ids of built-in security rules not to report, e.g. python-shell-true.</source>
+            <translation>IDs eingebauter Sicherheitsregeln, die nicht gemeldet werden, z. B. python-shell-true.</translation>
+        </message>
+        <message>
+            <source>Run Semgrep on Save</source>
+            <translation>Semgrep beim Speichern ausführen</translation>
+        </message>
+        <message>
+            <source>Run Semgrep on a file when it is saved (Semgrep must be installed).</source>
+            <translation>Semgrep beim Speichern einer Datei ausführen (Semgrep muss installiert sein).</translation>
+        </message>
+        <message>
+            <source>Semgrep Rules</source>
+            <translation>Semgrep-Regeln</translation>
+        </message>
+        <message>
+            <source>The --config passed to Semgrep: a registry ruleset such as p/owasp-top-ten, or a rules file of the project.</source>
+            <translation>Das an Semgrep übergebene --config: ein Registry-Regelsatz wie p/owasp-top-ten oder eine Regeldatei des Projekts.</translation>
         </message>
         <message>
             <source>Natural Sort</source>

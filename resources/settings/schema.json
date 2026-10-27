@@ -2009,6 +2009,67 @@
 			]
 		},
 		{
+			"name": "Security",
+			"settings": [
+				{
+					"key": "security.secrets.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Find Secrets in Code",
+					"description": "Mark API keys, tokens, private keys and passwords written into files as warnings. A line with ryte:ignore-secret is skipped, and .ryte/secrets-ignore lists paths to skip."
+				},
+				{
+					"key": "security.secrets.checkCommits",
+					"type": "bool",
+					"default": true,
+					"title": "Check Commits for Secrets",
+					"description": "Before committing, look for secrets in the staged lines and ask before they go into the history."
+				},
+				{
+					"key": "security.secrets.mask",
+					"type": "bool",
+					"default": true,
+					"title": "Hide Secrets on Screen",
+					"description": "Draw found secrets as •••• until the cursor or mouse is on their line (for screen sharing and streams)."
+				},
+				{
+					"key": "security.dependencies.checkOnOpen",
+					"type": "bool",
+					"default": false,
+					"title": "Check Dependencies When a Folder Opens",
+					"description": "Look up the packages in lock files on OSV.dev when a folder opens and when a lock file changes. Package names and versions are sent to osv.dev."
+				},
+				{
+					"key": "security.codeRules.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Built-in Security Rules",
+					"description": "Warn about risky code such as SQL built from strings, eval, shell=True, innerHTML and disabled TLS checks."
+				},
+				{
+					"key": "security.disabledRules",
+					"type": "list",
+					"default": [],
+					"title": "Turned-off Security Rules",
+					"description": "Ids of built-in security rules not to report, e.g. python-shell-true."
+				},
+				{
+					"key": "security.semgrep.onSave",
+					"type": "bool",
+					"default": false,
+					"title": "Run Semgrep on Save",
+					"description": "Run Semgrep on a file when it is saved (Semgrep must be installed)."
+				},
+				{
+					"key": "security.semgrep.config",
+					"type": "string",
+					"default": "p/security-audit",
+					"title": "Semgrep Rules",
+					"description": "The --config passed to Semgrep: a registry ruleset such as p/owasp-top-ten, or a rules file of the project."
+				}
+			]
+		},
+		{
 			"name": "Explorer",
 			"settings": [
 				{

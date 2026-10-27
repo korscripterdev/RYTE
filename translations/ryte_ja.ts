@@ -511,6 +511,89 @@ Ctrl+. でクイック修正</translation>
         </message>
     </context>
     <context>
+        <name>CodeRules</name>
+        <message>
+            <source>SQL built from strings</source>
+            <translation>文字列から組み立てた SQL</translation>
+        </message>
+        <message>
+            <source>Values put into the SQL text can change the query (SQL injection).</source>
+            <translation>SQL 文字列に入れた値がクエリを変えてしまいます (SQL インジェクション)。</translation>
+        </message>
+        <message>
+            <source>eval / exec</source>
+            <translation>eval / exec</translation>
+        </message>
+        <message>
+            <source>Running text as code runs whatever an attacker manages to put in it.</source>
+            <translation>テキストをコードとして実行すると、攻撃者が入れたものが何でも実行されます。</translation>
+        </message>
+        <message>
+            <source>eval / new Function</source>
+            <translation>eval / new Function</translation>
+        </message>
+        <message>
+            <source>Unpickling data</source>
+            <translation>データの unpickle</translation>
+        </message>
+        <message>
+            <source>Loading a pickle can run any code the data asks for; never load one from an untrusted source.</source>
+            <translation>pickle を読み込むとデータが求める任意のコードが実行されます。信頼できない出所のものは決して読み込まないでください。</translation>
+        </message>
+        <message>
+            <source>yaml.load without the safe loader</source>
+            <translation>セーフ ローダーなしの yaml.load</translation>
+        </message>
+        <message>
+            <source>The full loader can build arbitrary Python objects from the document.</source>
+            <translation>フル ローダーは文書から任意の Python オブジェクトを作れます。</translation>
+        </message>
+        <message>
+            <source>shell=True</source>
+            <translation>shell=True</translation>
+        </message>
+        <message>
+            <source>The command goes through the shell, so a value with ; or $( ) in it runs other commands.</source>
+            <translation>コマンドがシェルを通るので、; や $( ) を含む値は別のコマンドを実行します。</translation>
+        </message>
+        <message>
+            <source>os.system / os.popen</source>
+            <translation>os.system / os.popen</translation>
+        </message>
+        <message>
+            <source>HTML from a string</source>
+            <translation>文字列から作った HTML</translation>
+        </message>
+        <message>
+            <source>Text that reaches the page as HTML can run script in it (cross-site scripting).</source>
+            <translation>HTML としてページに入ったテキストはスクリプトを実行できます (クロスサイト スクリプティング)。</translation>
+        </message>
+        <message>
+            <source>Unbounded string function</source>
+            <translation>長さ制限のない文字列関数</translation>
+        </message>
+        <message>
+            <source>It writes past the end of the buffer when the text is longer than expected (buffer overflow).</source>
+            <translation>テキストが想定より長いとバッファの終わりを越えて書き込みます (バッファ オーバーフロー)。</translation>
+        </message>
+        <message>
+            <source>Fast hash for a password</source>
+            <translation>パスワードに高速なハッシュ</translation>
+        </message>
+        <message>
+            <source>MD5 and SHA-1 are fast to brute-force; stolen password hashes are cracked quickly.</source>
+            <translation>MD5 と SHA-1 は総当たりが速く、盗まれたパスワード ハッシュはすぐに破られます。</translation>
+        </message>
+        <message>
+            <source>Certificate checks turned off</source>
+            <translation>証明書の確認が無効</translation>
+        </message>
+        <message>
+            <source>Without checking the certificate anyone on the network can read and change the traffic.</source>
+            <translation>証明書を確認しないと、ネットワーク上の誰でも通信を読み書きできます。</translation>
+        </message>
+    </context>
+    <context>
         <name>ColorPicker</name>
         <message>
             <source>Choose Color</source>
@@ -902,6 +985,125 @@ Ctrl+. でクイック修正</translation>
         <message>
             <source>Pause (F6)</source>
             <translation>一時停止 (F6)</translation>
+        </message>
+    </context>
+    <context>
+        <name>DependencyReport</name>
+        <message>
+            <source>Critical</source>
+            <translation>重大</translation>
+        </message>
+        <message>
+            <source>High</source>
+            <translation>高</translation>
+        </message>
+        <message>
+            <source>Moderate</source>
+            <translation>中</translation>
+        </message>
+        <message>
+            <source>Low</source>
+            <translation>低</translation>
+        </message>
+        <message>
+            <source>Unrated</source>
+            <translation>評価なし</translation>
+        </message>
+        <message>
+            <source>Check Again</source>
+            <translation>再確認</translation>
+        </message>
+        <message>
+            <source>Package</source>
+            <translation>パッケージ</translation>
+        </message>
+        <message>
+            <source>Advisory</source>
+            <translation>アドバイザリ</translation>
+        </message>
+        <message>
+            <source>Summary</source>
+            <translation>概要</translation>
+        </message>
+        <message>
+            <source>Fixed In</source>
+            <translation>修正版</translation>
+        </message>
+        <message>
+            <source>Lock File</source>
+            <translation>ロック ファイル</translation>
+        </message>
+        <message>
+            <source>Package names and versions from the lock files are looked up on OSV.dev; nothing else is sent.</source>
+            <translation>ロック ファイルのパッケージ名とバージョンだけを OSV.dev で調べます。それ以外は送りません。</translation>
+        </message>
+        <message>
+            <source>Open Advisory</source>
+            <translation>アドバイザリを開く</translation>
+        </message>
+        <message>
+            <source>Show in Lock File</source>
+            <translation>ロック ファイルで表示</translation>
+        </message>
+        <message>
+            <source>Upgrade in Terminal: %1</source>
+            <translation>ターミナルでアップグレード: %1</translation>
+        </message>
+        <message>
+            <source>Copy Upgrade Command</source>
+            <translation>アップグレード コマンドをコピー</translation>
+        </message>
+        <message>
+            <source>Copy Advisory ID</source>
+            <translation>アドバイザリ ID をコピー</translation>
+        </message>
+        <message numerus="yes">
+            <source>Checking %n package(s) on OSV.dev…</source>
+            <translation>
+                <numerusform>OSV.dev でパッケージ %n 個を確認中…</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>(%n lock file(s))</source>
+            <translation>
+                <numerusform>(ロック ファイル %n 個)</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Could not reach OSV.dev: %1</source>
+            <translation>OSV.dev に接続できませんでした: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>No known vulnerabilities in %n package(s).</source>
+            <translation>
+                <numerusform>パッケージ %n 個に既知の脆弱性はありません。</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n known vulnerability(ies)</source>
+            <translation>
+                <numerusform>既知の脆弱性 %n 件</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>in %n of the packages</source>
+            <translation>
+                <numerusform>パッケージ %n 個で</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n package(s) checked</source>
+            <translation>
+                <numerusform>パッケージ %n 個を確認</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source> (indirect)</source>
+            <translation> (間接)</translation>
+        </message>
+        <message>
+            <source>Dependency Vulnerabilities</source>
+            <translation>依存関係の脆弱性</translation>
         </message>
     </context>
     <context>
@@ -9565,6 +9767,184 @@ Max: %4</source>
             <source>Pushing %1…</source>
             <translation>%1 をプッシュ中…</translation>
         </message>
+        <message>
+            <source>%1 in the source. Anyone who can read the file or the Git history can use it: move it to an environment variable or a secrets manager, and replace the key if it was ever pushed. (Mark a false alarm with ryte:ignore-secret.)</source>
+            <translation>ソースに %1 があります。ファイルや Git の履歴を読める人なら誰でも使えます。環境変数かシークレット管理ツールに移し、一度でもプッシュしたならキーを再発行してください。(誤検出なら ryte:ignore-secret で印を付けてください。)</translation>
+        </message>
+        <message>
+            <source>Instead:</source>
+            <translation>代わりに:</translation>
+        </message>
+        <message>
+            <source>Security</source>
+            <translation>セキュリティ</translation>
+        </message>
+        <message>
+            <source>Security: Check Dependencies for Vulnerabilities</source>
+            <translation>セキュリティ: 依存関係の脆弱性を確認</translation>
+        </message>
+        <message>
+            <source>Security: Scan Workspace for Secrets</source>
+            <translation>セキュリティ: ワークスペースのシークレットを探す</translation>
+        </message>
+        <message>
+            <source>Security: Scan Git History for Secrets</source>
+            <translation>セキュリティ: Git の履歴のシークレットを探す</translation>
+        </message>
+        <message>
+            <source>Security: Move Secret to .env</source>
+            <translation>セキュリティ: シークレットを .env に移動</translation>
+        </message>
+        <message>
+            <source>Security: Run Semgrep on Workspace</source>
+            <translation>セキュリティ: ワークスペースで Semgrep を実行</translation>
+        </message>
+        <message>
+            <source>Security: Run Semgrep on Current File</source>
+            <translation>セキュリティ: 現在のファイルで Semgrep を実行</translation>
+        </message>
+        <message>
+            <source>Security: Clear Security Problems</source>
+            <translation>セキュリティ: セキュリティの問題を消去</translation>
+        </message>
+        <message>
+            <source>Secrets in This Commit</source>
+            <translation>このコミットのシークレット</translation>
+        </message>
+        <message numerus="yes">
+            <source>The staged changes look like they contain %n secret(s).</source>
+            <translation>
+                <numerusform>ステージした変更にシークレットが %n 件含まれているようです。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Once committed, a secret stays in the Git history even after it is removed. Move it to an environment variable (Security: Move Secret to .env), or mark a false alarm with ryte:ignore-secret.</source>
+            <translation>一度コミットしたシークレットは削除しても Git の履歴に残ります。環境変数に移すか (セキュリティ: シークレットを .env に移動)、誤検出なら ryte:ignore-secret で印を付けてください。</translation>
+        </message>
+        <message>
+            <source>Commit Anyway</source>
+            <translation>それでもコミット</translation>
+        </message>
+        <message>
+            <source>Open a folder to scan it</source>
+            <translation>スキャンするにはフォルダーを開いてください</translation>
+        </message>
+        <message>
+            <source>Scanning %1 for secrets…</source>
+            <translation>%1 のシークレットを探しています…</translation>
+        </message>
+        <message>
+            <source>No secrets found</source>
+            <translation>シークレットは見つかりませんでした</translation>
+        </message>
+        <message numerus="yes">
+            <source>Found %n possible secret(s) in %1 file(s); see Problems</source>
+            <translation>
+                <numerusform>ファイル %1 個でシークレットらしきものを %n 件見つけました。問題を見てください</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Searching the last 500 commits for secrets…</source>
+            <translation>直近 500 コミットのシークレットを探しています…</translation>
+        </message>
+        <message>
+            <source>No secrets found in the last 500 commits</source>
+            <translation>直近 500 コミットにシークレットはありません</translation>
+        </message>
+        <message>
+            <source>Secrets in the Git history (commit, date, file, kind):</source>
+            <translation>Git の履歴のシークレット (コミット、日付、ファイル、種類):</translation>
+        </message>
+        <message>
+            <source>Removing them from the files does not remove them from the history: replace (rotate) these keys, then rewrite the history (git filter-repo) only if the repository is not shared yet.</source>
+            <translation>ファイルから消しても履歴からは消えません。これらのキーを再発行 (ローテーション) し、リポジトリをまだ共有していない場合に限り履歴を書き換えてください (git filter-repo)。</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n secret(s) found in the Git history; see Output</source>
+            <translation>
+                <numerusform>Git の履歴にシークレットが %n 件あります。出力を見てください</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>There is no secret on this line</source>
+            <translation>この行にシークレットはありません</translation>
+        </message>
+        <message>
+            <source>RYTE doesn't know how %1 reads environment variables; move the value to .env by hand</source>
+            <translation>RYTE は %1 で環境変数を読む方法を知りません。値を手で .env に移してください</translation>
+        </message>
+        <message>
+            <source>%1 is already in .env; change the code by hand or rename the variable</source>
+            <translation>%1 はすでに .env にあります。コードを手で直すか変数名を変えてください</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>%1 に書き込めませんでした</translation>
+        </message>
+        <message>
+            <source>Moved the value to .env as %1; load .env when the program starts (python-dotenv, dotenv, direnv …)</source>
+            <translation>値を .env の %1 に移しました。プログラムの起動時に .env を読み込んでください (python-dotenv、dotenv、direnv …)</translation>
+        </message>
+        <message>
+            <source>Semgrep is not installed (pip install semgrep, or brew install semgrep); the built-in security rules still run</source>
+            <translation>Semgrep がインストールされていません (pip install semgrep または brew install semgrep)。組み込みのセキュリティ規則は引き続き動作します</translation>
+        </message>
+        <message>
+            <source>Running Semgrep on %1…</source>
+            <translation>%1 で Semgrep を実行中…</translation>
+        </message>
+        <message>
+            <source>Semgrep failed: %1</source>
+            <translation>Semgrep が失敗しました: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Semgrep: %n finding(s); see Problems</source>
+            <translation>
+                <numerusform>Semgrep: 検出 %n 件。問題を見てください</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Semgrep found nothing</source>
+            <translation>Semgrep は何も見つけませんでした</translation>
+        </message>
+        <message>
+            <source>Open a folder to check its dependencies</source>
+            <translation>依存関係を確認するにはフォルダーを開いてください</translation>
+        </message>
+        <message>
+            <source>No lock file with exact versions was found (package-lock.json, pnpm-lock.yaml, yarn.lock, requirements.txt with ==, poetry.lock, Pipfile.lock, Cargo.lock, go.sum, composer.lock)</source>
+            <translation>正確なバージョンが書かれたロック ファイルが見つかりません (package-lock.json、pnpm-lock.yaml、yarn.lock、== のある requirements.txt、poetry.lock、Pipfile.lock、Cargo.lock、go.sum、composer.lock)</translation>
+        </message>
+        <message>
+            <source>Could not reach OSV.dev: %1</source>
+            <translation>OSV.dev に接続できませんでした: %1</translation>
+        </message>
+        <message>
+            <source>no fixed version yet</source>
+            <translation>修正版はまだありません</translation>
+        </message>
+        <message>
+            <source>fixed in %1</source>
+            <translation>%1 で修正</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n known vulnerability(ies) in the dependencies</source>
+            <translation>
+                <numerusform>依存関係に既知の脆弱性 %n 件</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source> (%n high or critical)</source>
+            <translation>
+                <numerusform> (高・重大 %n 件)</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>No known vulnerabilities in %n package(s)</source>
+            <translation>
+                <numerusform>パッケージ %n 個に既知の脆弱性はありません</numerusform>
+            </translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -10337,6 +10717,73 @@ Requires %1</source>
         <message>
             <source>Dismiss</source>
             <translation>無視</translation>
+        </message>
+    </context>
+    <context>
+        <name>SecretScanner</name>
+        <message>
+            <source>Private key</source>
+            <translation>秘密鍵</translation>
+        </message>
+        <message>
+            <source>AWS access key</source>
+            <translation>AWS アクセス キー</translation>
+        </message>
+        <message>
+            <source>AWS secret key</source>
+            <translation>AWS シークレット キー</translation>
+        </message>
+        <message>
+            <source>GitHub token</source>
+            <translation>GitHub トークン</translation>
+        </message>
+        <message>
+            <source>GitLab token</source>
+            <translation>GitLab トークン</translation>
+        </message>
+        <message>
+            <source>Slack token</source>
+            <translation>Slack トークン</translation>
+        </message>
+        <message>
+            <source>Slack webhook</source>
+            <translation>Slack Webhook</translation>
+        </message>
+        <message>
+            <source>Stripe key</source>
+            <translation>Stripe キー</translation>
+        </message>
+        <message>
+            <source>Google API key</source>
+            <translation>Google API キー</translation>
+        </message>
+        <message>
+            <source>Anthropic API key</source>
+            <translation>Anthropic API キー</translation>
+        </message>
+        <message>
+            <source>OpenAI API key</source>
+            <translation>OpenAI API キー</translation>
+        </message>
+        <message>
+            <source>npm token</source>
+            <translation>npm トークン</translation>
+        </message>
+        <message>
+            <source>PyPI token</source>
+            <translation>PyPI トークン</translation>
+        </message>
+        <message>
+            <source>JSON Web Token</source>
+            <translation>JSON Web Token</translation>
+        </message>
+        <message>
+            <source>Password in a URL</source>
+            <translation>URL 内のパスワード</translation>
+        </message>
+        <message>
+            <source>Hard-coded secret</source>
+            <translation>ハードコードされたシークレット</translation>
         </message>
     </context>
     <context>
@@ -11980,6 +12427,74 @@ Requires %1</source>
         <message>
             <source>Ask before moving files to the trash. When off, a notification offers Undo instead.</source>
             <translation>ファイルをごみ箱に移す前に確認します。オフにすると代わりに「元に戻す」付きの通知を表示します。</translation>
+        </message>
+        <message>
+            <source>Security</source>
+            <translation>セキュリティ</translation>
+        </message>
+        <message>
+            <source>Find Secrets in Code</source>
+            <translation>コードのシークレットを探す</translation>
+        </message>
+        <message>
+            <source>Mark API keys, tokens, private keys and passwords written into files as warnings. A line with ryte:ignore-secret is skipped, and .ryte/secrets-ignore lists paths to skip.</source>
+            <translation>ファイルに書かれた API キー、トークン、秘密鍵、パスワードを警告として示します。ryte:ignore-secret のある行は飛ばし、.ryte/secrets-ignore に飛ばすパスを書きます。</translation>
+        </message>
+        <message>
+            <source>Check Commits for Secrets</source>
+            <translation>コミットのシークレットを確認</translation>
+        </message>
+        <message>
+            <source>Before committing, look for secrets in the staged lines and ask before they go into the history.</source>
+            <translation>コミット前にステージした行のシークレットを探し、履歴に入る前に確認します。</translation>
+        </message>
+        <message>
+            <source>Hide Secrets on Screen</source>
+            <translation>画面上のシークレットを隠す</translation>
+        </message>
+        <message>
+            <source>Draw found secrets as •••• until the cursor or mouse is on their line (for screen sharing and streams).</source>
+            <translation>見つかったシークレットを、カーソルかマウスがその行に来るまで •••• で表示します (画面共有や配信向け)。</translation>
+        </message>
+        <message>
+            <source>Check Dependencies When a Folder Opens</source>
+            <translation>フォルダーを開いたときに依存関係を確認</translation>
+        </message>
+        <message>
+            <source>Look up the packages in lock files on OSV.dev when a folder opens and when a lock file changes. Package names and versions are sent to osv.dev.</source>
+            <translation>フォルダーを開いたときとロック ファイルが変わったときに OSV.dev でパッケージを調べます。パッケージ名とバージョンが osv.dev に送られます。</translation>
+        </message>
+        <message>
+            <source>Built-in Security Rules</source>
+            <translation>組み込みのセキュリティ規則</translation>
+        </message>
+        <message>
+            <source>Warn about risky code such as SQL built from strings, eval, shell=True, innerHTML and disabled TLS checks.</source>
+            <translation>文字列から作る SQL、eval、shell=True、innerHTML、無効にした TLS 確認など危険なコードを警告します。</translation>
+        </message>
+        <message>
+            <source>Turned-off Security Rules</source>
+            <translation>無効にしたセキュリティ規則</translation>
+        </message>
+        <message>
+            <source>Ids of built-in security rules not to report, e.g. python-shell-true.</source>
+            <translation>報告しない組み込みセキュリティ規則の ID (例: python-shell-true)。</translation>
+        </message>
+        <message>
+            <source>Run Semgrep on Save</source>
+            <translation>保存時に Semgrep を実行</translation>
+        </message>
+        <message>
+            <source>Run Semgrep on a file when it is saved (Semgrep must be installed).</source>
+            <translation>ファイルの保存時に Semgrep を実行します (Semgrep のインストールが必要です)。</translation>
+        </message>
+        <message>
+            <source>Semgrep Rules</source>
+            <translation>Semgrep の規則</translation>
+        </message>
+        <message>
+            <source>The --config passed to Semgrep: a registry ruleset such as p/owasp-top-ten, or a rules file of the project.</source>
+            <translation>Semgrep に渡す --config。p/owasp-top-ten のようなレジストリのルール セットか、プロジェクトのルール ファイル。</translation>
         </message>
         <message>
             <source>Natural Sort</source>

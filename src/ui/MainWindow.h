@@ -33,6 +33,11 @@ struct PaletteItem;
 class SettingsPage;
 class EditorTab;
 class ExplorerPanel;
+class DependencyReport;
+class QFileSystemWatcher;
+namespace Dependencies {
+class Checker;
+}
 class GitPanel;
 class OutlinePanel;
 class ProblemsPanel;
@@ -511,6 +516,18 @@ private:
 	// Big features (MainWindowBig.cpp): data views (CSV table, JSON tree, hex editor, SQLite),
 	// the HTTP client, Git graph and interactive rebase, scripts, tests and tab sessions.
 	void buildBigCommands(const ExtraMenus &menus);
+	// Security (MainWindowSecurity.cpp)
+	void buildSecurityCommands(QMenu *tools);
+	void wireSecurity(CodeEditorTab *code);
+	void scanTabSecurity(CodeEditorTab *tab);
+	void scanWorkspaceSecrets();
+	void scanHistorySecrets();
+	void moveSecretToEnv();
+	void runSemgrep(const QString &file); // empty: the whole folder
+	void checkDependencies(bool automatic);
+	QPointer<DependencyReport> m_dependencyReport;
+	Dependencies::Checker *m_dependencyChecker = nullptr;
+	QFileSystemWatcher *m_lockWatcher = nullptr;
 	// GitHub (MainWindowGitHub.cpp)
 	void buildGitHubCommands(QMenu *git);
 	void withGitHubRepo(std::function<void(GitHub::Repo)> then);

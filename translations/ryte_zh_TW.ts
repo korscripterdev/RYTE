@@ -511,6 +511,89 @@ Ctrl+. for quick fixes</source>
         </message>
     </context>
     <context>
+        <name>CodeRules</name>
+        <message>
+            <source>SQL built from strings</source>
+            <translation>由字串拼接的 SQL</translation>
+        </message>
+        <message>
+            <source>Values put into the SQL text can change the query (SQL injection).</source>
+            <translation>放入 SQL 文字的值可能改變查詢 (SQL 插入式攻擊)。</translation>
+        </message>
+        <message>
+            <source>eval / exec</source>
+            <translation>eval / exec</translation>
+        </message>
+        <message>
+            <source>Running text as code runs whatever an attacker manages to put in it.</source>
+            <translation>把文字當作程式碼執行，會執行攻擊者放進去的任何內容。</translation>
+        </message>
+        <message>
+            <source>eval / new Function</source>
+            <translation>eval / new Function</translation>
+        </message>
+        <message>
+            <source>Unpickling data</source>
+            <translation>還原 pickle 資料</translation>
+        </message>
+        <message>
+            <source>Loading a pickle can run any code the data asks for; never load one from an untrusted source.</source>
+            <translation>載入 pickle 可能執行資料要求的任意程式碼；切勿載入不可信來源的 pickle。</translation>
+        </message>
+        <message>
+            <source>yaml.load without the safe loader</source>
+            <translation>未使用安全載入器的 yaml.load</translation>
+        </message>
+        <message>
+            <source>The full loader can build arbitrary Python objects from the document.</source>
+            <translation>完整載入器可以從文件建構任意 Python 物件。</translation>
+        </message>
+        <message>
+            <source>shell=True</source>
+            <translation>shell=True</translation>
+        </message>
+        <message>
+            <source>The command goes through the shell, so a value with ; or $( ) in it runs other commands.</source>
+            <translation>命令經過 shell，因此含 ; 或 $( ) 的值會執行其他命令。</translation>
+        </message>
+        <message>
+            <source>os.system / os.popen</source>
+            <translation>os.system / os.popen</translation>
+        </message>
+        <message>
+            <source>HTML from a string</source>
+            <translation>由字串產生的 HTML</translation>
+        </message>
+        <message>
+            <source>Text that reaches the page as HTML can run script in it (cross-site scripting).</source>
+            <translation>作為 HTML 進入頁面的文字可以在其中執行指令碼 (跨網站指令碼)。</translation>
+        </message>
+        <message>
+            <source>Unbounded string function</source>
+            <translation>無邊界的字串函式</translation>
+        </message>
+        <message>
+            <source>It writes past the end of the buffer when the text is longer than expected (buffer overflow).</source>
+            <translation>文字比預期長時會寫到緩衝區結尾之外 (緩衝區溢位)。</translation>
+        </message>
+        <message>
+            <source>Fast hash for a password</source>
+            <translation>密碼使用了快速雜湊</translation>
+        </message>
+        <message>
+            <source>MD5 and SHA-1 are fast to brute-force; stolen password hashes are cracked quickly.</source>
+            <translation>MD5 和 SHA-1 暴力破解很快；被盜的密碼雜湊很快就會被破解。</translation>
+        </message>
+        <message>
+            <source>Certificate checks turned off</source>
+            <translation>憑證檢查已關閉</translation>
+        </message>
+        <message>
+            <source>Without checking the certificate anyone on the network can read and change the traffic.</source>
+            <translation>不檢查憑證，網路上的任何人都能讀取並竄改流量。</translation>
+        </message>
+    </context>
+    <context>
         <name>ColorPicker</name>
         <message>
             <source>Choose Color</source>
@@ -902,6 +985,125 @@ Ctrl+. for quick fixes</source>
         <message>
             <source>Pause (F6)</source>
             <translation>暫停 (F6)</translation>
+        </message>
+    </context>
+    <context>
+        <name>DependencyReport</name>
+        <message>
+            <source>Critical</source>
+            <translation>嚴重</translation>
+        </message>
+        <message>
+            <source>High</source>
+            <translation>高</translation>
+        </message>
+        <message>
+            <source>Moderate</source>
+            <translation>中</translation>
+        </message>
+        <message>
+            <source>Low</source>
+            <translation>低</translation>
+        </message>
+        <message>
+            <source>Unrated</source>
+            <translation>未評級</translation>
+        </message>
+        <message>
+            <source>Check Again</source>
+            <translation>重新檢查</translation>
+        </message>
+        <message>
+            <source>Package</source>
+            <translation>套件</translation>
+        </message>
+        <message>
+            <source>Advisory</source>
+            <translation>公告</translation>
+        </message>
+        <message>
+            <source>Summary</source>
+            <translation>摘要</translation>
+        </message>
+        <message>
+            <source>Fixed In</source>
+            <translation>修正版本</translation>
+        </message>
+        <message>
+            <source>Lock File</source>
+            <translation>鎖定檔</translation>
+        </message>
+        <message>
+            <source>Package names and versions from the lock files are looked up on OSV.dev; nothing else is sent.</source>
+            <translation>僅在 OSV.dev 上查詢鎖定檔中的套件名稱和版本；不傳送其他內容。</translation>
+        </message>
+        <message>
+            <source>Open Advisory</source>
+            <translation>開啟公告</translation>
+        </message>
+        <message>
+            <source>Show in Lock File</source>
+            <translation>在鎖定檔中顯示</translation>
+        </message>
+        <message>
+            <source>Upgrade in Terminal: %1</source>
+            <translation>在終端機中升級: %1</translation>
+        </message>
+        <message>
+            <source>Copy Upgrade Command</source>
+            <translation>複製升級命令</translation>
+        </message>
+        <message>
+            <source>Copy Advisory ID</source>
+            <translation>複製公告 ID</translation>
+        </message>
+        <message numerus="yes">
+            <source>Checking %n package(s) on OSV.dev…</source>
+            <translation>
+                <numerusform>正在 OSV.dev 上檢查 %n 個套件…</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>(%n lock file(s))</source>
+            <translation>
+                <numerusform>(%n 個鎖定檔)</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Could not reach OSV.dev: %1</source>
+            <translation>無法連線 OSV.dev: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>No known vulnerabilities in %n package(s).</source>
+            <translation>
+                <numerusform>%n 個套件中沒有已知弱點。</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n known vulnerability(ies)</source>
+            <translation>
+                <numerusform>已知弱點 %n 個</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>in %n of the packages</source>
+            <translation>
+                <numerusform>涉及 %n 個套件</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n package(s) checked</source>
+            <translation>
+                <numerusform>已檢查 %n 個套件</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source> (indirect)</source>
+            <translation> (間接)</translation>
+        </message>
+        <message>
+            <source>Dependency Vulnerabilities</source>
+            <translation>相依性弱點</translation>
         </message>
     </context>
     <context>
@@ -9565,6 +9767,184 @@ Max: %4</source>
             <source>Pushing %1…</source>
             <translation>正在推送 %1…</translation>
         </message>
+        <message>
+            <source>%1 in the source. Anyone who can read the file or the Git history can use it: move it to an environment variable or a secrets manager, and replace the key if it was ever pushed. (Mark a false alarm with ryte:ignore-secret.)</source>
+            <translation>原始碼中有 %1。任何能讀取該檔案或 Git 記錄的人都能使用它：請移到環境變數或祕密管理工具中，如果曾經推送過請更換金鑰。(誤報可用 ryte:ignore-secret 標記。)</translation>
+        </message>
+        <message>
+            <source>Instead:</source>
+            <translation>改為:</translation>
+        </message>
+        <message>
+            <source>Security</source>
+            <translation>安全性</translation>
+        </message>
+        <message>
+            <source>Security: Check Dependencies for Vulnerabilities</source>
+            <translation>安全性: 檢查相依性弱點</translation>
+        </message>
+        <message>
+            <source>Security: Scan Workspace for Secrets</source>
+            <translation>安全性: 在工作區中尋找祕密</translation>
+        </message>
+        <message>
+            <source>Security: Scan Git History for Secrets</source>
+            <translation>安全性: 在 Git 記錄中尋找祕密</translation>
+        </message>
+        <message>
+            <source>Security: Move Secret to .env</source>
+            <translation>安全性: 將祕密移到 .env</translation>
+        </message>
+        <message>
+            <source>Security: Run Semgrep on Workspace</source>
+            <translation>安全性: 對工作區執行 Semgrep</translation>
+        </message>
+        <message>
+            <source>Security: Run Semgrep on Current File</source>
+            <translation>安全性: 對目前檔案執行 Semgrep</translation>
+        </message>
+        <message>
+            <source>Security: Clear Security Problems</source>
+            <translation>安全性: 清除安全性問題</translation>
+        </message>
+        <message>
+            <source>Secrets in This Commit</source>
+            <translation>此認可中的祕密</translation>
+        </message>
+        <message numerus="yes">
+            <source>The staged changes look like they contain %n secret(s).</source>
+            <translation>
+                <numerusform>已暫存的變更中似乎含有 %n 個祕密。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Once committed, a secret stays in the Git history even after it is removed. Move it to an environment variable (Security: Move Secret to .env), or mark a false alarm with ryte:ignore-secret.</source>
+            <translation>祕密一旦認可，即使刪除也會留在 Git 記錄中。請移到環境變數 (安全性: 將祕密移到 .env)，或用 ryte:ignore-secret 標記誤報。</translation>
+        </message>
+        <message>
+            <source>Commit Anyway</source>
+            <translation>仍然認可</translation>
+        </message>
+        <message>
+            <source>Open a folder to scan it</source>
+            <translation>開啟資料夾以掃描</translation>
+        </message>
+        <message>
+            <source>Scanning %1 for secrets…</source>
+            <translation>正在掃描 %1 中的祕密…</translation>
+        </message>
+        <message>
+            <source>No secrets found</source>
+            <translation>未發現祕密</translation>
+        </message>
+        <message numerus="yes">
+            <source>Found %n possible secret(s) in %1 file(s); see Problems</source>
+            <translation>
+                <numerusform>在 %1 個檔案中找到 %n 個疑似祕密；請查看問題</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Searching the last 500 commits for secrets…</source>
+            <translation>正在搜尋最近 500 個認可中的祕密…</translation>
+        </message>
+        <message>
+            <source>No secrets found in the last 500 commits</source>
+            <translation>最近 500 個認可中未發現祕密</translation>
+        </message>
+        <message>
+            <source>Secrets in the Git history (commit, date, file, kind):</source>
+            <translation>Git 記錄中的祕密 (認可、日期、檔案、類型):</translation>
+        </message>
+        <message>
+            <source>Removing them from the files does not remove them from the history: replace (rotate) these keys, then rewrite the history (git filter-repo) only if the repository is not shared yet.</source>
+            <translation>從檔案中刪除並不會從記錄中刪除：請更換 (輪替) 這些金鑰，僅在存放庫尚未共用時才重寫記錄 (git filter-repo)。</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n secret(s) found in the Git history; see Output</source>
+            <translation>
+                <numerusform>在 Git 記錄中找到 %n 個祕密；請查看輸出</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>There is no secret on this line</source>
+            <translation>此行沒有祕密</translation>
+        </message>
+        <message>
+            <source>RYTE doesn't know how %1 reads environment variables; move the value to .env by hand</source>
+            <translation>RYTE 不知道 %1 如何讀取環境變數；請手動將值移到 .env</translation>
+        </message>
+        <message>
+            <source>%1 is already in .env; change the code by hand or rename the variable</source>
+            <translation>%1 已在 .env 中；請手動修改程式碼或重新命名變數</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>無法寫入 %1</translation>
+        </message>
+        <message>
+            <source>Moved the value to .env as %1; load .env when the program starts (python-dotenv, dotenv, direnv …)</source>
+            <translation>已將值移到 .env 的 %1；請在程式啟動時載入 .env (python-dotenv、dotenv、direnv …)</translation>
+        </message>
+        <message>
+            <source>Semgrep is not installed (pip install semgrep, or brew install semgrep); the built-in security rules still run</source>
+            <translation>未安裝 Semgrep (pip install semgrep 或 brew install semgrep)；內建安全性規則仍會執行</translation>
+        </message>
+        <message>
+            <source>Running Semgrep on %1…</source>
+            <translation>正在對 %1 執行 Semgrep…</translation>
+        </message>
+        <message>
+            <source>Semgrep failed: %1</source>
+            <translation>Semgrep 失敗: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Semgrep: %n finding(s); see Problems</source>
+            <translation>
+                <numerusform>Semgrep: %n 個結果；請查看問題</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Semgrep found nothing</source>
+            <translation>Semgrep 未發現問題</translation>
+        </message>
+        <message>
+            <source>Open a folder to check its dependencies</source>
+            <translation>開啟資料夾以檢查其相依性</translation>
+        </message>
+        <message>
+            <source>No lock file with exact versions was found (package-lock.json, pnpm-lock.yaml, yarn.lock, requirements.txt with ==, poetry.lock, Pipfile.lock, Cargo.lock, go.sum, composer.lock)</source>
+            <translation>找不到含確切版本的鎖定檔 (package-lock.json、pnpm-lock.yaml、yarn.lock、含 == 的 requirements.txt、poetry.lock、Pipfile.lock、Cargo.lock、go.sum、composer.lock)</translation>
+        </message>
+        <message>
+            <source>Could not reach OSV.dev: %1</source>
+            <translation>無法連線 OSV.dev: %1</translation>
+        </message>
+        <message>
+            <source>no fixed version yet</source>
+            <translation>尚無修正版本</translation>
+        </message>
+        <message>
+            <source>fixed in %1</source>
+            <translation>已在 %1 中修正</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n known vulnerability(ies) in the dependencies</source>
+            <translation>
+                <numerusform>相依性中有已知弱點 %n 個</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source> (%n high or critical)</source>
+            <translation>
+                <numerusform> (高或嚴重 %n 個)</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>No known vulnerabilities in %n package(s)</source>
+            <translation>
+                <numerusform>%n 個套件中沒有已知弱點</numerusform>
+            </translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -10337,6 +10717,73 @@ Requires %1</source>
         <message>
             <source>Dismiss</source>
             <translation>關閉</translation>
+        </message>
+    </context>
+    <context>
+        <name>SecretScanner</name>
+        <message>
+            <source>Private key</source>
+            <translation>私密金鑰</translation>
+        </message>
+        <message>
+            <source>AWS access key</source>
+            <translation>AWS 存取金鑰</translation>
+        </message>
+        <message>
+            <source>AWS secret key</source>
+            <translation>AWS 祕密金鑰</translation>
+        </message>
+        <message>
+            <source>GitHub token</source>
+            <translation>GitHub 權杖</translation>
+        </message>
+        <message>
+            <source>GitLab token</source>
+            <translation>GitLab 權杖</translation>
+        </message>
+        <message>
+            <source>Slack token</source>
+            <translation>Slack 權杖</translation>
+        </message>
+        <message>
+            <source>Slack webhook</source>
+            <translation>Slack Webhook</translation>
+        </message>
+        <message>
+            <source>Stripe key</source>
+            <translation>Stripe 金鑰</translation>
+        </message>
+        <message>
+            <source>Google API key</source>
+            <translation>Google API 金鑰</translation>
+        </message>
+        <message>
+            <source>Anthropic API key</source>
+            <translation>Anthropic API 金鑰</translation>
+        </message>
+        <message>
+            <source>OpenAI API key</source>
+            <translation>OpenAI API 金鑰</translation>
+        </message>
+        <message>
+            <source>npm token</source>
+            <translation>npm 權杖</translation>
+        </message>
+        <message>
+            <source>PyPI token</source>
+            <translation>PyPI 權杖</translation>
+        </message>
+        <message>
+            <source>JSON Web Token</source>
+            <translation>JSON Web Token</translation>
+        </message>
+        <message>
+            <source>Password in a URL</source>
+            <translation>URL 中的密碼</translation>
+        </message>
+        <message>
+            <source>Hard-coded secret</source>
+            <translation>硬式編碼的祕密</translation>
         </message>
     </context>
     <context>
@@ -11980,6 +12427,74 @@ Requires %1</source>
         <message>
             <source>Ask before moving files to the trash. When off, a notification offers Undo instead.</source>
             <translation>將檔案移至垃圾桶前詢問。關閉後改為顯示可復原的通知。</translation>
+        </message>
+        <message>
+            <source>Security</source>
+            <translation>安全性</translation>
+        </message>
+        <message>
+            <source>Find Secrets in Code</source>
+            <translation>尋找程式碼中的祕密</translation>
+        </message>
+        <message>
+            <source>Mark API keys, tokens, private keys and passwords written into files as warnings. A line with ryte:ignore-secret is skipped, and .ryte/secrets-ignore lists paths to skip.</source>
+            <translation>將寫入檔案的 API 金鑰、權杖、私密金鑰和密碼標為警告。含 ryte:ignore-secret 的行會略過，.ryte/secrets-ignore 列出要略過的路徑。</translation>
+        </message>
+        <message>
+            <source>Check Commits for Secrets</source>
+            <translation>檢查認可中的祕密</translation>
+        </message>
+        <message>
+            <source>Before committing, look for secrets in the staged lines and ask before they go into the history.</source>
+            <translation>認可前在已暫存的行中尋找祕密，並在寫入記錄前詢問。</translation>
+        </message>
+        <message>
+            <source>Hide Secrets on Screen</source>
+            <translation>在螢幕上隱藏祕密</translation>
+        </message>
+        <message>
+            <source>Draw found secrets as •••• until the cursor or mouse is on their line (for screen sharing and streams).</source>
+            <translation>在游標或滑鼠移到所在行之前，將找到的祕密顯示為 •••• (用於螢幕分享和直播)。</translation>
+        </message>
+        <message>
+            <source>Check Dependencies When a Folder Opens</source>
+            <translation>開啟資料夾時檢查相依性</translation>
+        </message>
+        <message>
+            <source>Look up the packages in lock files on OSV.dev when a folder opens and when a lock file changes. Package names and versions are sent to osv.dev.</source>
+            <translation>開啟資料夾和鎖定檔變更時在 OSV.dev 上查詢套件。套件名稱和版本會傳送到 osv.dev。</translation>
+        </message>
+        <message>
+            <source>Built-in Security Rules</source>
+            <translation>內建安全性規則</translation>
+        </message>
+        <message>
+            <source>Warn about risky code such as SQL built from strings, eval, shell=True, innerHTML and disabled TLS checks.</source>
+            <translation>對危險程式碼發出警告，如字串拼接的 SQL、eval、shell=True、innerHTML 和關閉的 TLS 檢查。</translation>
+        </message>
+        <message>
+            <source>Turned-off Security Rules</source>
+            <translation>已關閉的安全性規則</translation>
+        </message>
+        <message>
+            <source>Ids of built-in security rules not to report, e.g. python-shell-true.</source>
+            <translation>不回報的內建安全性規則 ID，例如 python-shell-true。</translation>
+        </message>
+        <message>
+            <source>Run Semgrep on Save</source>
+            <translation>儲存時執行 Semgrep</translation>
+        </message>
+        <message>
+            <source>Run Semgrep on a file when it is saved (Semgrep must be installed).</source>
+            <translation>儲存檔案時執行 Semgrep (需要已安裝 Semgrep)。</translation>
+        </message>
+        <message>
+            <source>Semgrep Rules</source>
+            <translation>Semgrep 規則</translation>
+        </message>
+        <message>
+            <source>The --config passed to Semgrep: a registry ruleset such as p/owasp-top-ten, or a rules file of the project.</source>
+            <translation>傳給 Semgrep 的 --config：如 p/owasp-top-ten 這樣的登錄規則集，或專案的規則檔。</translation>
         </message>
         <message>
             <source>Natural Sort</source>

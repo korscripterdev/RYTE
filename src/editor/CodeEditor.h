@@ -291,6 +291,8 @@ public:
 	void setBreakpointStyles(const QHash<int, BreakpointStyle> &styles);
 	// Debugger values shown muted after the end of lines ("x = 1, name = 'a'"); empty clears.
 	void setInlineValues(const QHash<int, QString> &byLine);
+	// Secrets drawn as •••• (document position, length) unless the cursor or mouse is on their line.
+	void setMaskedRanges(const QList<QPair<int, int>> &ranges);
 
 	// Convenience edits and moves, part 3 (CodeEditorExtras.cpp).
 	void cycleQuotes();                       // '…' → "…" → `…` around the cursor
@@ -553,6 +555,8 @@ private:
 	QHash<int, QString> m_annotations;
 	QHash<int, BreakpointStyle> m_breakpointStyles;
 	QHash<int, QString> m_inlineValues;
+	QList<QTextCursor> m_masked;
+	int m_maskHoverLine = -1;
 	struct Conflict
 	{
 		int start = -1;

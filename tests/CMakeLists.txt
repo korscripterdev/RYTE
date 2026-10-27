@@ -47,3 +47,9 @@ ryte_add_test(tst_github SOURCES
 	${RYTE_SRC}/git/GitHub.cpp
 	${RYTE_SRC}/core/Env.cpp
 	LIBS Qt6::Network)
+
+ryte_add_test(tst_security SOURCES
+	${RYTE_SRC}/security/SecretScanner.cpp
+	${RYTE_SRC}/security/CodeRules.cpp
+	${RYTE_SRC}/security/Dependencies.cpp
+	LIBS Qt6::Network)

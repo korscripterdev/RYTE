@@ -576,6 +576,7 @@ void MainWindow::buildToolsMenu(QMenuBar *bar)
 	});
 
 	// View toggles (settings)
+	buildSecurityCommands(tools);
 	QMenu *toggles = tools->addMenu(tr("Toggles"));
 	const auto title = [](const char *key) {
 		const Settings::Definition *def = Settings::definition(QString::fromLatin1(key));

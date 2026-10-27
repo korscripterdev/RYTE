@@ -719,6 +719,9 @@ void MainWindow::applyWorkspace()
 	m_search->setRoots(Workspace::paths());
 	m_project->setRoot(m_root);
 	m_testing->setRoot(m_root);
+	if (Settings::boolValue("security.dependencies.checkOnOpen")) {
+		QTimer::singleShot(4000, this, [this] { checkDependencies(true); });
+	}
 	m_problems->setRoot(m_root);
 	m_references->setRoot(m_root);
 	GitService::instance().setRoot(m_root);
@@ -762,6 +765,7 @@ void MainWindow::wireCodeTab(CodeEditorTab *code)
 	CodeEditor *editor = code->editor();
 	wireExtensionEditorEvents(code);
 	addHttpButton(code);
+	wireSecurity(code);
 	connect(editor, &CodeEditor::definitionRequested, this, [this, code](const QString &p, int l, int c) {
 		// "← where you were" in the status bar for a few seconds after jumping.
 		const QString fromPath = code->filePath();

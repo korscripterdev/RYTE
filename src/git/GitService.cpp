@@ -3,6 +3,7 @@
 #include "core/Settings.h"
 
 #include "core/Env.h"
+#include "security/SecretScanner.h"
 
 #include <QDir>
 #include <QFileInfo>
@@ -299,6 +300,24 @@ void GitService::discard(const QStringList &paths)
 }
 
 void GitService::commit(const QString &message, bool amend)
+{
+	if (!Settings::boolValue("security.secrets.checkCommits")) {
+		commitUnchecked(message, amend);
+		return;
+	}
+	// Look at what is about to be committed: only the added lines of the staged changes.
+	run({ QStringLiteral("diff"), QStringLiteral("--cached"), QStringLiteral("-U0"), QStringLiteral("--no-color"), QStringLiteral("--no-ext-diff") },
+		[this, message, amend](bool ok, const QString &diff) {
+			const QStringList findings = ok ? SecretScanner::scanDiff(diff, SecretScanner::ignoreGlobs(m_root)) : QStringList();
+			if (findings.isEmpty()) {
+				commitUnchecked(message, amend);
+			} else {
+				emit commitHasSecrets(message, amend, findings);
+			}
+		}, true);
+}
+
+void GitService::commitUnchecked(const QString &message, bool amend)
 {
 	QStringList args { QStringLiteral("commit"), QStringLiteral("-m"), message };
 	if (amend) {

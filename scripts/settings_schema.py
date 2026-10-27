@@ -286,6 +286,17 @@ S("files.confirmDelete", "bool", False, "Confirm Delete", "Ask before moving fil
 S("files.exclude", "list", [".git", ".DS_Store", "Thumbs.db", "__pycache__"], "Exclude", "File and folder names hidden from the explorer and quick open (wildcards allowed).")
 
 # ---------------------------------------------------------------------------
+category("Security")
+S("security.secrets.enabled", "bool", True, "Find Secrets in Code", "Mark API keys, tokens, private keys and passwords written into files as warnings. A line with ryte:ignore-secret is skipped, and .ryte/secrets-ignore lists paths to skip.")
+S("security.secrets.checkCommits", "bool", True, "Check Commits for Secrets", "Before committing, look for secrets in the staged lines and ask before they go into the history.")
+S("security.secrets.mask", "bool", True, "Hide Secrets on Screen", "Draw found secrets as •••• until the cursor or mouse is on their line (for screen sharing and streams).")
+S("security.dependencies.checkOnOpen", "bool", False, "Check Dependencies When a Folder Opens", "Look up the packages in lock files on OSV.dev when a folder opens and when a lock file changes. Package names and versions are sent to osv.dev.")
+S("security.codeRules.enabled", "bool", True, "Built-in Security Rules", "Warn about risky code such as SQL built from strings, eval, shell=True, innerHTML and disabled TLS checks.")
+S("security.disabledRules", "list", [], "Turned-off Security Rules", "Ids of built-in security rules not to report, e.g. python-shell-true.")
+S("security.semgrep.onSave", "bool", False, "Run Semgrep on Save", "Run Semgrep on a file when it is saved (Semgrep must be installed).")
+S("security.semgrep.config", "string", "p/security-audit", "Semgrep Rules", "The --config passed to Semgrep: a registry ruleset such as p/owasp-top-ten, or a rules file of the project.")
+
+# ---------------------------------------------------------------------------
 category("Explorer")
 S("explorer.openOnSingleClick", "bool", True, "Open on Single Click", "Open files with one click instead of a double click.")
 S("explorer.showHiddenFiles", "bool", True, "Show Hidden Files", "Show files and folders whose names start with a dot.")

@@ -511,6 +511,89 @@ Ctrl+. 로 빠른 수정</translation>
         </message>
     </context>
     <context>
+        <name>CodeRules</name>
+        <message>
+            <source>SQL built from strings</source>
+            <translation>문자열로 만든 SQL</translation>
+        </message>
+        <message>
+            <source>Values put into the SQL text can change the query (SQL injection).</source>
+            <translation>SQL 문자열에 넣은 값이 쿼리를 바꿀 수 있습니다(SQL 인젝션).</translation>
+        </message>
+        <message>
+            <source>eval / exec</source>
+            <translation>eval / exec</translation>
+        </message>
+        <message>
+            <source>Running text as code runs whatever an attacker manages to put in it.</source>
+            <translation>텍스트를 코드로 실행하면 공격자가 넣은 무엇이든 실행됩니다.</translation>
+        </message>
+        <message>
+            <source>eval / new Function</source>
+            <translation>eval / new Function</translation>
+        </message>
+        <message>
+            <source>Unpickling data</source>
+            <translation>데이터 unpickle</translation>
+        </message>
+        <message>
+            <source>Loading a pickle can run any code the data asks for; never load one from an untrusted source.</source>
+            <translation>pickle을 불러오면 데이터가 시키는 어떤 코드든 실행될 수 있습니다. 믿을 수 없는 출처의 pickle은 절대 불러오지 마세요.</translation>
+        </message>
+        <message>
+            <source>yaml.load without the safe loader</source>
+            <translation>안전 로더 없는 yaml.load</translation>
+        </message>
+        <message>
+            <source>The full loader can build arbitrary Python objects from the document.</source>
+            <translation>전체 로더는 문서로부터 임의의 Python 객체를 만들 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>shell=True</source>
+            <translation>shell=True</translation>
+        </message>
+        <message>
+            <source>The command goes through the shell, so a value with ; or $( ) in it runs other commands.</source>
+            <translation>명령이 셸을 거치므로 ;나 $( )가 든 값은 다른 명령을 실행합니다.</translation>
+        </message>
+        <message>
+            <source>os.system / os.popen</source>
+            <translation>os.system / os.popen</translation>
+        </message>
+        <message>
+            <source>HTML from a string</source>
+            <translation>문자열로 만든 HTML</translation>
+        </message>
+        <message>
+            <source>Text that reaches the page as HTML can run script in it (cross-site scripting).</source>
+            <translation>HTML로 페이지에 들어간 텍스트 안의 스크립트가 실행될 수 있습니다(크로스 사이트 스크립팅).</translation>
+        </message>
+        <message>
+            <source>Unbounded string function</source>
+            <translation>길이 제한 없는 문자열 함수</translation>
+        </message>
+        <message>
+            <source>It writes past the end of the buffer when the text is longer than expected (buffer overflow).</source>
+            <translation>텍스트가 예상보다 길면 버퍼 끝을 넘어 씁니다(버퍼 오버플로).</translation>
+        </message>
+        <message>
+            <source>Fast hash for a password</source>
+            <translation>비밀번호에 빠른 해시 사용</translation>
+        </message>
+        <message>
+            <source>MD5 and SHA-1 are fast to brute-force; stolen password hashes are cracked quickly.</source>
+            <translation>MD5와 SHA-1은 무차별 대입이 빨라서 유출된 비밀번호 해시가 금방 풀립니다.</translation>
+        </message>
+        <message>
+            <source>Certificate checks turned off</source>
+            <translation>인증서 확인 꺼짐</translation>
+        </message>
+        <message>
+            <source>Without checking the certificate anyone on the network can read and change the traffic.</source>
+            <translation>인증서를 확인하지 않으면 네트워크의 누구나 통신을 읽고 바꿀 수 있습니다.</translation>
+        </message>
+    </context>
+    <context>
         <name>ColorPicker</name>
         <message>
             <source>Choose Color</source>
@@ -902,6 +985,125 @@ Ctrl+. 로 빠른 수정</translation>
         <message>
             <source>Pause (F6)</source>
             <translation>일시 중지(F6)</translation>
+        </message>
+    </context>
+    <context>
+        <name>DependencyReport</name>
+        <message>
+            <source>Critical</source>
+            <translation>치명</translation>
+        </message>
+        <message>
+            <source>High</source>
+            <translation>높음</translation>
+        </message>
+        <message>
+            <source>Moderate</source>
+            <translation>중간</translation>
+        </message>
+        <message>
+            <source>Low</source>
+            <translation>낮음</translation>
+        </message>
+        <message>
+            <source>Unrated</source>
+            <translation>등급 없음</translation>
+        </message>
+        <message>
+            <source>Check Again</source>
+            <translation>다시 검사</translation>
+        </message>
+        <message>
+            <source>Package</source>
+            <translation>패키지</translation>
+        </message>
+        <message>
+            <source>Advisory</source>
+            <translation>권고</translation>
+        </message>
+        <message>
+            <source>Summary</source>
+            <translation>요약</translation>
+        </message>
+        <message>
+            <source>Fixed In</source>
+            <translation>수정된 버전</translation>
+        </message>
+        <message>
+            <source>Lock File</source>
+            <translation>lock 파일</translation>
+        </message>
+        <message>
+            <source>Package names and versions from the lock files are looked up on OSV.dev; nothing else is sent.</source>
+            <translation>lock 파일의 패키지 이름과 버전만 OSV.dev에서 조회하며, 그 밖의 것은 보내지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Open Advisory</source>
+            <translation>권고 열기</translation>
+        </message>
+        <message>
+            <source>Show in Lock File</source>
+            <translation>lock 파일에서 보기</translation>
+        </message>
+        <message>
+            <source>Upgrade in Terminal: %1</source>
+            <translation>터미널에서 업그레이드: %1</translation>
+        </message>
+        <message>
+            <source>Copy Upgrade Command</source>
+            <translation>업그레이드 명령 복사</translation>
+        </message>
+        <message>
+            <source>Copy Advisory ID</source>
+            <translation>권고 ID 복사</translation>
+        </message>
+        <message numerus="yes">
+            <source>Checking %n package(s) on OSV.dev…</source>
+            <translation>
+                <numerusform>OSV.dev에서 패키지 %n개 검사 중…</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>(%n lock file(s))</source>
+            <translation>
+                <numerusform>(lock 파일 %n개)</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Could not reach OSV.dev: %1</source>
+            <translation>OSV.dev에 연결하지 못했습니다: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>No known vulnerabilities in %n package(s).</source>
+            <translation>
+                <numerusform>패키지 %n개에 알려진 취약점이 없습니다.</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n known vulnerability(ies)</source>
+            <translation>
+                <numerusform>알려진 취약점 %n개</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>in %n of the packages</source>
+            <translation>
+                <numerusform>패키지 %n개에서</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n package(s) checked</source>
+            <translation>
+                <numerusform>패키지 %n개 검사함</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source> (indirect)</source>
+            <translation> (간접)</translation>
+        </message>
+        <message>
+            <source>Dependency Vulnerabilities</source>
+            <translation>의존성 취약점</translation>
         </message>
     </context>
     <context>
@@ -9565,6 +9767,184 @@ Max: %4</source>
             <source>Pushing %1…</source>
             <translation>%1 푸시 중…</translation>
         </message>
+        <message>
+            <source>%1 in the source. Anyone who can read the file or the Git history can use it: move it to an environment variable or a secrets manager, and replace the key if it was ever pushed. (Mark a false alarm with ryte:ignore-secret.)</source>
+            <translation>소스에 %1이(가) 있습니다. 파일이나 Git 기록을 읽을 수 있는 누구나 쓸 수 있습니다. 환경 변수나 시크릿 관리 도구로 옮기고, 한 번이라도 푸시했다면 키를 새로 발급하세요. (오탐이면 ryte:ignore-secret으로 표시하세요.)</translation>
+        </message>
+        <message>
+            <source>Instead:</source>
+            <translation>대신:</translation>
+        </message>
+        <message>
+            <source>Security</source>
+            <translation>보안</translation>
+        </message>
+        <message>
+            <source>Security: Check Dependencies for Vulnerabilities</source>
+            <translation>보안: 의존성 취약점 검사</translation>
+        </message>
+        <message>
+            <source>Security: Scan Workspace for Secrets</source>
+            <translation>보안: 작업 영역에서 시크릿 찾기</translation>
+        </message>
+        <message>
+            <source>Security: Scan Git History for Secrets</source>
+            <translation>보안: Git 기록에서 시크릿 찾기</translation>
+        </message>
+        <message>
+            <source>Security: Move Secret to .env</source>
+            <translation>보안: 시크릿을 .env로 옮기기</translation>
+        </message>
+        <message>
+            <source>Security: Run Semgrep on Workspace</source>
+            <translation>보안: 작업 영역에 Semgrep 실행</translation>
+        </message>
+        <message>
+            <source>Security: Run Semgrep on Current File</source>
+            <translation>보안: 현재 파일에 Semgrep 실행</translation>
+        </message>
+        <message>
+            <source>Security: Clear Security Problems</source>
+            <translation>보안: 보안 문제 지우기</translation>
+        </message>
+        <message>
+            <source>Secrets in This Commit</source>
+            <translation>이 커밋의 시크릿</translation>
+        </message>
+        <message numerus="yes">
+            <source>The staged changes look like they contain %n secret(s).</source>
+            <translation>
+                <numerusform>스테이징된 변경에 시크릿 %n개가 들어 있는 것 같습니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Once committed, a secret stays in the Git history even after it is removed. Move it to an environment variable (Security: Move Secret to .env), or mark a false alarm with ryte:ignore-secret.</source>
+            <translation>한 번 커밋한 시크릿은 지운 뒤에도 Git 기록에 남습니다. 환경 변수로 옮기거나(보안: 시크릿을 .env로 옮기기) 오탐이면 ryte:ignore-secret으로 표시하세요.</translation>
+        </message>
+        <message>
+            <source>Commit Anyway</source>
+            <translation>그래도 커밋</translation>
+        </message>
+        <message>
+            <source>Open a folder to scan it</source>
+            <translation>검사하려면 폴더를 여세요</translation>
+        </message>
+        <message>
+            <source>Scanning %1 for secrets…</source>
+            <translation>%1에서 시크릿 찾는 중…</translation>
+        </message>
+        <message>
+            <source>No secrets found</source>
+            <translation>시크릿을 찾지 못했습니다</translation>
+        </message>
+        <message numerus="yes">
+            <source>Found %n possible secret(s) in %1 file(s); see Problems</source>
+            <translation>
+                <numerusform>파일 %1개에서 시크릿으로 보이는 것 %n개를 찾았습니다. 문제를 보세요</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Searching the last 500 commits for secrets…</source>
+            <translation>최근 커밋 500개에서 시크릿 찾는 중…</translation>
+        </message>
+        <message>
+            <source>No secrets found in the last 500 commits</source>
+            <translation>최근 커밋 500개에서 시크릿을 찾지 못했습니다</translation>
+        </message>
+        <message>
+            <source>Secrets in the Git history (commit, date, file, kind):</source>
+            <translation>Git 기록의 시크릿(커밋, 날짜, 파일, 종류):</translation>
+        </message>
+        <message>
+            <source>Removing them from the files does not remove them from the history: replace (rotate) these keys, then rewrite the history (git filter-repo) only if the repository is not shared yet.</source>
+            <translation>파일에서 지워도 기록에서는 지워지지 않습니다. 이 키들을 새로 발급(교체)하고, 저장소를 아직 공유하지 않았다면 그때만 기록을 다시 쓰세요(git filter-repo).</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n secret(s) found in the Git history; see Output</source>
+            <translation>
+                <numerusform>Git 기록에서 시크릿 %n개를 찾았습니다. 출력을 보세요</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>There is no secret on this line</source>
+            <translation>이 줄에는 시크릿이 없습니다</translation>
+        </message>
+        <message>
+            <source>RYTE doesn't know how %1 reads environment variables; move the value to .env by hand</source>
+            <translation>RYTE는 %1에서 환경 변수를 읽는 방법을 모릅니다. 값을 직접 .env로 옮기세요</translation>
+        </message>
+        <message>
+            <source>%1 is already in .env; change the code by hand or rename the variable</source>
+            <translation>%1이(가) 이미 .env에 있습니다. 코드를 직접 고치거나 변수 이름을 바꾸세요</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>%1에 쓰지 못했습니다</translation>
+        </message>
+        <message>
+            <source>Moved the value to .env as %1; load .env when the program starts (python-dotenv, dotenv, direnv …)</source>
+            <translation>값을 .env의 %1(으)로 옮겼습니다. 프로그램이 시작할 때 .env를 읽게 하세요(python-dotenv, dotenv, direnv …)</translation>
+        </message>
+        <message>
+            <source>Semgrep is not installed (pip install semgrep, or brew install semgrep); the built-in security rules still run</source>
+            <translation>Semgrep이 설치되어 있지 않습니다(pip install semgrep 또는 brew install semgrep). 내장 보안 규칙은 계속 동작합니다</translation>
+        </message>
+        <message>
+            <source>Running Semgrep on %1…</source>
+            <translation>%1에 Semgrep 실행 중…</translation>
+        </message>
+        <message>
+            <source>Semgrep failed: %1</source>
+            <translation>Semgrep 실패: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Semgrep: %n finding(s); see Problems</source>
+            <translation>
+                <numerusform>Semgrep: 결과 %n개, 문제를 보세요</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Semgrep found nothing</source>
+            <translation>Semgrep이 아무것도 찾지 못했습니다</translation>
+        </message>
+        <message>
+            <source>Open a folder to check its dependencies</source>
+            <translation>의존성을 검사하려면 폴더를 여세요</translation>
+        </message>
+        <message>
+            <source>No lock file with exact versions was found (package-lock.json, pnpm-lock.yaml, yarn.lock, requirements.txt with ==, poetry.lock, Pipfile.lock, Cargo.lock, go.sum, composer.lock)</source>
+            <translation>정확한 버전이 적힌 lock 파일을 찾지 못했습니다(package-lock.json, pnpm-lock.yaml, yarn.lock, ==가 있는 requirements.txt, poetry.lock, Pipfile.lock, Cargo.lock, go.sum, composer.lock)</translation>
+        </message>
+        <message>
+            <source>Could not reach OSV.dev: %1</source>
+            <translation>OSV.dev에 연결하지 못했습니다: %1</translation>
+        </message>
+        <message>
+            <source>no fixed version yet</source>
+            <translation>아직 수정된 버전 없음</translation>
+        </message>
+        <message>
+            <source>fixed in %1</source>
+            <translation>%1에서 수정됨</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n known vulnerability(ies) in the dependencies</source>
+            <translation>
+                <numerusform>의존성에 알려진 취약점 %n개</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source> (%n high or critical)</source>
+            <translation>
+                <numerusform> (높음·치명 %n개)</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>No known vulnerabilities in %n package(s)</source>
+            <translation>
+                <numerusform>패키지 %n개에 알려진 취약점이 없습니다</numerusform>
+            </translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -10337,6 +10717,73 @@ Requires %1</source>
         <message>
             <source>Dismiss</source>
             <translation>무시</translation>
+        </message>
+    </context>
+    <context>
+        <name>SecretScanner</name>
+        <message>
+            <source>Private key</source>
+            <translation>개인 키</translation>
+        </message>
+        <message>
+            <source>AWS access key</source>
+            <translation>AWS 액세스 키</translation>
+        </message>
+        <message>
+            <source>AWS secret key</source>
+            <translation>AWS 비밀 키</translation>
+        </message>
+        <message>
+            <source>GitHub token</source>
+            <translation>GitHub 토큰</translation>
+        </message>
+        <message>
+            <source>GitLab token</source>
+            <translation>GitLab 토큰</translation>
+        </message>
+        <message>
+            <source>Slack token</source>
+            <translation>Slack 토큰</translation>
+        </message>
+        <message>
+            <source>Slack webhook</source>
+            <translation>Slack 웹훅</translation>
+        </message>
+        <message>
+            <source>Stripe key</source>
+            <translation>Stripe 키</translation>
+        </message>
+        <message>
+            <source>Google API key</source>
+            <translation>Google API 키</translation>
+        </message>
+        <message>
+            <source>Anthropic API key</source>
+            <translation>Anthropic API 키</translation>
+        </message>
+        <message>
+            <source>OpenAI API key</source>
+            <translation>OpenAI API 키</translation>
+        </message>
+        <message>
+            <source>npm token</source>
+            <translation>npm 토큰</translation>
+        </message>
+        <message>
+            <source>PyPI token</source>
+            <translation>PyPI 토큰</translation>
+        </message>
+        <message>
+            <source>JSON Web Token</source>
+            <translation>JSON Web Token</translation>
+        </message>
+        <message>
+            <source>Password in a URL</source>
+            <translation>URL 안의 비밀번호</translation>
+        </message>
+        <message>
+            <source>Hard-coded secret</source>
+            <translation>코드에 넣은 시크릿</translation>
         </message>
     </context>
     <context>
@@ -11980,6 +12427,74 @@ Requires %1</source>
         <message>
             <source>Ask before moving files to the trash. When off, a notification offers Undo instead.</source>
             <translation>파일을 휴지통으로 옮기기 전에 묻습니다. 끄면 대신 되돌리기 알림을 띄웁니다.</translation>
+        </message>
+        <message>
+            <source>Security</source>
+            <translation>보안</translation>
+        </message>
+        <message>
+            <source>Find Secrets in Code</source>
+            <translation>코드의 시크릿 찾기</translation>
+        </message>
+        <message>
+            <source>Mark API keys, tokens, private keys and passwords written into files as warnings. A line with ryte:ignore-secret is skipped, and .ryte/secrets-ignore lists paths to skip.</source>
+            <translation>파일에 적힌 API 키, 토큰, 개인 키, 비밀번호를 경고로 표시합니다. ryte:ignore-secret이 있는 줄은 건너뛰고, .ryte/secrets-ignore에 건너뛸 경로를 적습니다.</translation>
+        </message>
+        <message>
+            <source>Check Commits for Secrets</source>
+            <translation>커밋에서 시크릿 검사</translation>
+        </message>
+        <message>
+            <source>Before committing, look for secrets in the staged lines and ask before they go into the history.</source>
+            <translation>커밋 전에 스테이징된 줄에서 시크릿을 찾아 기록에 남기 전에 확인을 받습니다.</translation>
+        </message>
+        <message>
+            <source>Hide Secrets on Screen</source>
+            <translation>화면에서 시크릿 가리기</translation>
+        </message>
+        <message>
+            <source>Draw found secrets as •••• until the cursor or mouse is on their line (for screen sharing and streams).</source>
+            <translation>찾은 시크릿을 커서나 마우스가 그 줄에 올 때까지 ••••로 표시합니다(화면 공유·방송 대비).</translation>
+        </message>
+        <message>
+            <source>Check Dependencies When a Folder Opens</source>
+            <translation>폴더를 열 때 의존성 검사</translation>
+        </message>
+        <message>
+            <source>Look up the packages in lock files on OSV.dev when a folder opens and when a lock file changes. Package names and versions are sent to osv.dev.</source>
+            <translation>폴더를 열 때와 lock 파일이 바뀔 때 OSV.dev에서 패키지를 조회합니다. 패키지 이름과 버전이 osv.dev로 전송됩니다.</translation>
+        </message>
+        <message>
+            <source>Built-in Security Rules</source>
+            <translation>내장 보안 규칙</translation>
+        </message>
+        <message>
+            <source>Warn about risky code such as SQL built from strings, eval, shell=True, innerHTML and disabled TLS checks.</source>
+            <translation>문자열로 만든 SQL, eval, shell=True, innerHTML, 꺼 둔 TLS 확인처럼 위험한 코드를 경고합니다.</translation>
+        </message>
+        <message>
+            <source>Turned-off Security Rules</source>
+            <translation>끈 보안 규칙</translation>
+        </message>
+        <message>
+            <source>Ids of built-in security rules not to report, e.g. python-shell-true.</source>
+            <translation>보고하지 않을 내장 보안 규칙 ID입니다. 예: python-shell-true</translation>
+        </message>
+        <message>
+            <source>Run Semgrep on Save</source>
+            <translation>저장할 때 Semgrep 실행</translation>
+        </message>
+        <message>
+            <source>Run Semgrep on a file when it is saved (Semgrep must be installed).</source>
+            <translation>파일을 저장하면 Semgrep을 실행합니다(Semgrep이 설치되어 있어야 합니다).</translation>
+        </message>
+        <message>
+            <source>Semgrep Rules</source>
+            <translation>Semgrep 규칙</translation>
+        </message>
+        <message>
+            <source>The --config passed to Semgrep: a registry ruleset such as p/owasp-top-ten, or a rules file of the project.</source>
+            <translation>Semgrep에 넘기는 --config입니다. p/owasp-top-ten 같은 레지스트리 규칙 모음이나 프로젝트의 규칙 파일을 씁니다.</translation>
         </message>
         <message>
             <source>Natural Sort</source>

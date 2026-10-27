@@ -63,7 +63,10 @@ public:
 	void stage(const QStringList &paths);
 	void unstage(const QStringList &paths);
 	void discard(const QStringList &paths);
+	// Checks the staged lines for secrets first (security.secrets.checkCommits): when some are found
+	// commitHasSecrets is emitted instead and commitUnchecked() commits anyway.
 	void commit(const QString &message, bool amend = false);
+	void commitUnchecked(const QString &message, bool amend = false);
 	void push();
 	void pull();
 	void pullThenPush();
@@ -102,6 +105,7 @@ signals:
 	void busyChanged(bool busy);
 	void operationFinished(const QString &operation, bool ok, const QString &message);
 	void committed(const QString &subject);
+	void commitHasSecrets(const QString &message, bool amend, const QStringList &findings);
 	// A pull brought new commits: from and to are commit ids.
 	void pulled(const QString &from, const QString &to);
 	// Local changes would be overwritten by switching to branch.

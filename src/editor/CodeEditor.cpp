@@ -1557,6 +1557,33 @@ void CodeEditor::paintEvent(QPaintEvent *event)
 			p.setFont(font());
 		}
 	}
+	// Secrets covered with dots, except on the cursor's line and the line under the mouse.
+	if (!m_masked.isEmpty()) {
+		const int cursorLine = textCursor().blockNumber();
+		const QColor cover = t.color("editorBackground").alpha() > 0 ? t.color("editorBackground") : QColor(Qt::black);
+		QColor dots = t.color("textMuted");
+		for (const QTextCursor &range : std::as_const(m_masked)) {
+			QTextCursor start(document());
+			start.setPosition(range.selectionStart());
+			QTextCursor end(document());
+			end.setPosition(range.selectionEnd());
+			const int line = start.blockNumber();
+			if (!range.hasSelection() || line != end.blockNumber() || line == cursorLine || line == m_maskHoverLine) {
+				continue;
+			}
+			const QRect a = cursorRect(start);
+			const QRect b = cursorRect(end);
+			if (a.bottom() < event->rect().top() || a.top() > event->rect().bottom()) {
+				continue;
+			}
+			const QRect area(QPoint(a.left(), a.top()), QPoint(b.left(), a.bottom()));
+			p.fillRect(area, cover);
+			p.setPen(dots);
+			const QFontMetrics fm(font());
+			const QString bullets = QString(qMax(1, area.width() / qMax(1, fm.horizontalAdvance(QChar(0x2022)))), QChar(0x2022));
+			p.drawText(area, Qt::AlignLeft | Qt::AlignVCenter, bullets);
+		}
+	}
 	// Debugger inline values, muted after the end of each line.
 	if (!m_inlineValues.isEmpty()) {
 		QFont f = font();
@@ -2831,6 +2858,13 @@ void CodeEditor::mouseMoveEvent(QMouseEvent *event)
 {
 	QPlainTextEdit::mouseMoveEvent(event);
 	m_hoverPos = event->position().toPoint();
+	if (!m_masked.isEmpty()) {
+		const int line = cursorForPosition(m_hoverPos).blockNumber();
+		if (line != m_maskHoverLine) {
+			m_maskHoverLine = line; // reveal the secret under the mouse
+			viewport()->update();
+		}
+	}
 	if (!m_colorSwatches.isEmpty() && event->buttons() == Qt::NoButton) {
 		viewport()->setCursor(colorSwatchAt(m_hoverPos) >= 0 ? Qt::PointingHandCursor : Qt::IBeamCursor);
 	}
@@ -3467,6 +3501,20 @@ void CodeEditor::setBreakpointStyles(const QHash<int, BreakpointStyle> &styles)
 {
 	m_breakpointStyles = styles;
 	m_gutter->update();
+}
+
+void CodeEditor::setMaskedRanges(const QList<QPair<int, int>> &ranges)
+{
+	m_masked.clear();
+	for (const auto &r : ranges) {
+		QTextCursor c(document());
+		c.setPosition(qBound(0, r.first, document()->characterCount() - 1));
+		c.setPosition(qBound(0, r.first + r.second, document()->characterCount() - 1), QTextCursor::KeepAnchor);
+		if (c.hasSelection()) {
+			m_masked << c;
+		}
+	}
+	viewport()->update();
 }
 
 void CodeEditor::setInlineValues(const QHash<int, QString> &byLine)

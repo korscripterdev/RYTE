@@ -1,8 +1,11 @@
 #include "editor/CodeEditor.h"
+
+#include "core/Hangul.h"
 #include "extensions/ExtensionManager.h"
 
 #include "editor/Minimap.h"
 #include "editor/Emmet.h"
+#include "editor/MarkdownAssets.h"
 #include "editor/Snippets.h"
 #include "core/Keybindings.h"
 #include "core/Settings.h"
@@ -13,8 +16,14 @@
 #include <QAbstractItemView>
 #include <QApplication>
 #include <QClipboard>
+#include <QDateTime>
 #include <QFileInfo>
+#include <QGuiApplication>
+#include <QInputMethod>
+#include <QInputMethodEvent>
 #include <QInputDialog>
+#include <QImage>
+#include <QMimeData>
 #include <QMenu>
 #include <QPainter>
 #include <QPainterPath>
@@ -256,6 +265,8 @@ CodeEditor::CodeEditor(QWidget *parent)
 
 	applySettings();
 	applyTheme();
+	setupConvenience();
+	setupNavigation();
 	updateGutterWidth();
 	onCursorMoved();
 }
@@ -382,6 +393,7 @@ void CodeEditor::applySettings()
 {
 	const QString lang = m_lang ? m_lang->id : QString();
 	EditorOptions &o = m_opt;
+	m_focusMode = Settings::boolValue("editor.focusMode");
 	o.tabSize = qBound(1, Settings::intValue("editor.tabSize", lang), 16);
 	o.insertSpaces = Settings::boolValue("editor.insertSpaces", lang);
 	// Detected indentation (set when the file was loaded) wins over the defaults.
@@ -468,6 +480,7 @@ void CodeEditor::applySettings()
 	m_stickyEnabled = Settings::boolValue("editor.stickyScroll.enabled", lang);
 	m_stickyMax = qMax(1, Settings::intValue("editor.stickyScroll.maxLineCount"));
 	m_highlighter->setBracketPairColors(Settings::boolValue("editor.bracketPairColorization.enabled", lang));
+	m_highlighter->setColorSwatches(o.colorDecorators && Settings::boolValue("editor.colorSwatches", lang), QFontMetricsF(font()).height() * 0.72 + 8);
 	scheduleLspDecorations();
 
 	m_tabSize = o.tabSize;
@@ -526,8 +539,12 @@ void CodeEditor::setMinimapVisible(bool visible)
 void CodeEditor::applyTheme()
 {
 	const Theme &t = RYTE_THEME.theme();
-	setFont(RYTE_THEME.editorFont());
-	setTabStopDistance(QFontMetricsF(font()).horizontalAdvance(QLatin1Char(' ')) * m_tabSize);
+	// A font change re-lays out the whole document; most theme edits leave it alone.
+	const QFont editorFont = RYTE_THEME.editorFont();
+	if (font() != editorFont) {
+		setFont(editorFont);
+		setTabStopDistance(QFontMetricsF(font()).horizontalAdvance(QLatin1Char(' ')) * m_tabSize);
+	}
 
 	QPalette pal = palette();
 	pal.setColor(QPalette::Base, Qt::transparent);
@@ -535,12 +552,13 @@ void CodeEditor::applyTheme()
 	pal.setColor(QPalette::Highlight, t.color("editorSelection"));
 	pal.setColor(QPalette::HighlightedText, QColor());
 	setPalette(pal);
-	const QColor sel = t.color("editorSelection");
-	setStyleSheet(QStringLiteral("QPlainTextEdit#CodeEditor { background: transparent; border: none; selection-background-color: rgba(%1,%2,%3,%4); }")
-		.arg(sel.red()).arg(sel.green()).arg(sel.blue()).arg(sel.alpha()));
+	// Background, border and selection color come from the application style sheet
+	// (QPlainTextEdit#CodeEditor): a style sheet per editor made every theme change repolish each one.
 
 	setCursorWidth(0); // the caret is painted by RYTE (shape, width, animation)
-	m_highlighter->reloadTheme();
+	const int firstLine = firstVisibleBlock().blockNumber();
+	const int lastLine = cursorForPosition(QPoint(0, viewport()->height())).blockNumber();
+	m_highlighter->reloadTheme(firstLine, lastLine);
 	scheduleLspDecorations(); // semantic colors come from the theme
 	updateGutterWidth();
 	updateExtraSelections();
@@ -719,6 +737,15 @@ void CodeEditor::stickyScrollClicked(int y)
 		return;
 	}
 	const QTextBlock block = m_stickyBlocks[index];
+	// A click goes to the end of that block; Ctrl+click to its first line (the declaration).
+	if (!(QApplication::keyboardModifiers() & Qt::ControlModifier)) {
+		QTextCursor end(document());
+		end.setPosition(stickyBlockEnd(block));
+		setTextCursor(end);
+		centerCursor();
+		setFocus();
+		return;
+	}
 	setTextCursor(QTextCursor(block));
 	// Scroll so the clicked line sits just below the lines that stay pinned above it.
 	verticalScrollBar()->setValue(qMax(0, block.firstLineNumber() - index));
@@ -765,6 +792,12 @@ void CodeEditor::paintGutter(QPaintEvent *event)
 				p.drawText(QRectF(0, top, w - foldZone, lineHeight), Qt::AlignRight | Qt::AlignVCenter, label);
 			}
 
+			// Lines changed since the file was opened (this session), left of the git bar.
+			if (m_opt.glyphMargin && Settings::boolValue("editor.sessionEditMarks") && isSessionEdited(block)) {
+				QColor edited = t.color("accent");
+				edited.setAlpha(150);
+				p.fillRect(QRectF(0, top + 2, 1.5, height - 4), edited);
+			}
 			// Git change bar.
 			if (m_opt.gitDecorations && m_opt.glyphMargin && m_lineChanges.contains(number)) {
 				const QChar kind = m_lineChanges.value(number);
@@ -841,6 +874,11 @@ void CodeEditor::gutterClicked(const QPoint &pos)
 {
 	QTextCursor c = cursorForPosition(QPoint(0, pos.y()));
 	const QTextBlock block = c.block();
+	// The thin git bar at the very left: what changed there (revert it, see it).
+	if (m_opt.gitDecorations && m_opt.glyphMargin && pos.x() < 7 && m_lineChanges.contains(block.blockNumber())) {
+		emit gitChangeClicked(block.blockNumber(), m_gutter->mapToGlobal(pos));
+		return;
+	}
 	if (m_opt.glyphMargin && pos.x() < kLeftZone) {
 		FoldData *data = blockData(block, true);
 		data->breakpoint = !data->breakpoint;
@@ -1036,6 +1074,9 @@ void CodeEditor::onCursorMoved()
 	}
 	updateExtraSelections();
 	keepSurroundingLines();
+	if (m_focusMode) {
+		viewport()->update(); // the dimmed part follows the cursor's block
+	}
 	moveCaret(true);
 	restartBlink();
 	const QTextCursor c = textCursor();
@@ -1231,6 +1272,7 @@ void CodeEditor::updateExtraSelections()
 
 	appendExtensionSelections(selections);
 	appendSnippetSelections(selections);
+	addConvenienceSelections(selections);
 	setExtraSelections(selections);
 }
 
@@ -1511,13 +1553,33 @@ void CodeEditor::paintEvent(QPaintEvent *event)
 		top += height;
 	}
 
+	// The text an input method is composing: a light box with an underline, the same on
+	// Windows and macOS (outside the caret block so it does not blink).
+	const QRectF composing = composingRect();
+	if (!composing.isNull()) {
+		QColor box = t.color("editorSelection");
+		box.setAlphaF(box.alphaF() * 0.6);
+		p.fillRect(composing, box);
+		p.fillRect(QRectF(composing.left(), composing.bottom() - 2, composing.width(), 2), t.color("editorCursor"));
+	}
+
 	if (hasFocus() && !isReadOnly() && m_caretOpacity > 0.01) {
 		QColor c = t.color("editorCursor");
 		c.setAlphaF(c.alphaF() * m_caretOpacity);
 		p.setRenderHint(QPainter::Antialiasing);
 		p.setPen(Qt::NoPen);
 		p.setBrush(c);
-		const qreal charWidth = QFontMetricsF(font()).horizontalAdvance(QLatin1Char('M'));
+		const QFontMetricsF metrics(font());
+		const qreal mWidth = metrics.horizontalAdvance(QLatin1Char('M'));
+		// Block and underline carets cover the character after them; Hangul and other wide
+		// characters are wider than 'M'.
+		const auto widthAt = [&](const QTextCursor &cursor) {
+			const QString text = cursor.block().text();
+			const int col = cursor.positionInBlock();
+			const QChar ch = col < text.size() ? text.at(col) : QChar();
+			return ch.isPrint() && !ch.isSpace() && !ch.isSurrogate() ? qMax(mWidth, metrics.horizontalAdvance(ch)) : mWidth;
+		};
+		qreal charWidth = composing.isNull() ? widthAt(textCursor()) : mWidth;
 		const auto caretShape = [&](const QRectF &r) {
 			if (m_opt.cursorStyle == QLatin1String("block")) {
 				QColor block = c;
@@ -1534,8 +1596,27 @@ void CodeEditor::paintEvent(QPaintEvent *event)
 		};
 		caretShape(m_caretRect);
 		for (const QTextCursor &extra : m_extraCursors) {
+			charWidth = widthAt(extra);
 			caretShape(QRectF(cursorRect(extra)));
 		}
+	}
+	// The syllable being composed appears faintly at the other cursors, where it will land.
+	if (!m_preeditText.isEmpty() && !m_extraCursors.isEmpty() && isComposing()) {
+		QPainter p(viewport());
+		QColor faint = RYTE_THEME.theme().color("editorText");
+		faint.setAlphaF(0.45);
+		p.setPen(faint);
+		p.setFont(font());
+		const QFontMetricsF fm(font());
+		for (const QTextCursor &extra : m_extraCursors) {
+			const QRect r = cursorRect(extra);
+			p.drawText(QPointF(r.left() + 1, r.top() + (r.height() - fm.height()) / 2 + fm.ascent()), m_preeditText);
+			p.drawLine(QPointF(r.left() + 1, r.bottom()), QPointF(r.left() + 1 + fm.horizontalAdvance(m_preeditText), r.bottom()));
+		}
+	}
+	if (m_focusMode) {
+		QPainter p(viewport());
+		paintFocusDim(p);
 	}
 }
 
@@ -1570,6 +1651,82 @@ void CodeEditor::restartBlink()
 	} else {
 		m_blinkTimer.stop();
 	}
+	viewport()->update();
+}
+
+bool CodeEditor::isComposing() const
+{
+	const QTextLayout *layout = textCursor().block().layout();
+	return layout && !layout->preeditAreaText().isEmpty();
+}
+
+void CodeEditor::commitComposition()
+{
+	if (isComposing()) {
+		QGuiApplication::inputMethod()->commit();
+	}
+}
+
+QRectF CodeEditor::composingRect() const
+{
+	const QTextBlock block = textCursor().block();
+	const QTextLayout *layout = block.layout();
+	if (!layout || layout->preeditAreaText().isEmpty()) {
+		return QRectF();
+	}
+	const int start = layout->preeditAreaPosition();
+	const int end = start + int(layout->preeditAreaText().size());
+	const QTextLine line = layout->lineForTextPosition(start);
+	if (!line.isValid()) {
+		return QRectF();
+	}
+	const QPointF origin = blockBoundingGeometry(block).translated(contentOffset()).topLeft();
+	const qreal x1 = line.cursorToX(start);
+	const qreal x2 = line.cursorToX(end);
+	return QRectF(origin.x() + x1, origin.y() + line.y(), x2 - x1, line.height());
+}
+
+bool CodeEditor::event(QEvent *event)
+{
+	// Ctrl+S / Ctrl+Z while a syllable is being composed: finish it first, so it is saved
+	// (or undone) too instead of being lost or landing after the command.
+	if (event->type() == QEvent::ShortcutOverride && isComposing() && Settings::boolValue("editor.commitCompositionOnShortcut")) {
+		const auto *key = static_cast<QKeyEvent *>(event);
+		if (key->modifiers() & (Qt::ControlModifier | Qt::MetaModifier | Qt::AltModifier)) {
+			commitComposition();
+		}
+	}
+	return QPlainTextEdit::event(event);
+}
+
+void CodeEditor::inputMethodEvent(QInputMethodEvent *event)
+{
+	const QString commit = event->commitString();
+	m_preeditText = event->preeditString();
+	recordMacroText(commit);
+	// Suggestions and ghost text would sit on top of the syllable being composed, and the
+	// Enter that ends a Korean syllable would pick the suggestion instead of a new line.
+	if (!event->preeditString().isEmpty() || !commit.isEmpty()) {
+		clearGhost();
+		dismissSuggest();
+	}
+	QPlainTextEdit::inputMethodEvent(event);
+	// Multiple cursors get the committed text too, like typed text.
+	if (!commit.isEmpty() && event->replacementLength() == 0 && !m_extraCursors.isEmpty() && !isReadOnly()) {
+		for (QTextCursor &c : m_extraCursors) {
+			c.insertText(commit);
+		}
+		updateExtraSelections();
+	}
+	// Korean words in the suggestions: typing Hangul opens them like typing Latin letters does.
+	if (!commit.isEmpty() && Hangul::hasHangul(commit) && m_opt.quickSuggestions && Settings::boolValue("editor.suggest.hangulWords")
+		&& m_extraCursors.isEmpty() && wordPrefix().size() >= qMax(2, m_opt.suggestMinChars)) {
+		m_suggestTimer.start();
+	}
+	// Composing changes what is shown without moving the text cursor, so cursorPositionChanged
+	// never comes: put the caret after the composed text and keep it lit while typing.
+	moveCaret(false);
+	restartBlink();
 	viewport()->update();
 }
 
@@ -1744,6 +1901,20 @@ bool CodeEditor::handleMultiCursorKey(QKeyEvent *event)
 			c.movePosition(op, mode);
 		}
 	};
+	// Copy and paste with several cursors: one line per cursor, like VS Code.
+	if (event->matches(QKeySequence::Paste)) {
+		return pasteIntoCursors();
+	}
+	if (event->matches(QKeySequence::Copy)) {
+		QList<QTextCursor> ordered = all;
+		std::sort(ordered.begin(), ordered.end(), [](const QTextCursor &a, const QTextCursor &b) { return a.position() < b.position(); });
+		QStringList parts;
+		for (const QTextCursor &c : std::as_const(ordered)) {
+			parts << (c.hasSelection() ? c.selectedText().replace(QChar::ParagraphSeparator, QLatin1Char('\n')) : c.block().text());
+		}
+		QApplication::clipboard()->setText(parts.join(QLatin1Char('\n')));
+		return true;
+	}
 	QTextCursor group(document());
 	bool handled = true;
 	const QString text = event->text();
@@ -1891,6 +2062,7 @@ bool CodeEditor::handleAutoClose(QKeyEvent *event)
 		isCloser |= pair.size() == 2 && pair.at(1) == ch;
 	}
 	if (m_opt.overtype && !c.hasSelection() && next == ch && isCloser) {
+		m_autoClosed.removeIf([&](const QTextCursor &closer) { return closer.selectionStart() == c.position(); });
 		c.movePosition(QTextCursor::NextCharacter);
 		setTextCursor(c);
 		return true;
@@ -1930,11 +2102,19 @@ bool CodeEditor::handleAutoClose(QKeyEvent *event)
 	c.movePosition(QTextCursor::PreviousCharacter);
 	c.endEditBlock();
 	setTextCursor(c);
+	rememberAutoClosed(c.position());
 	return true;
 }
 
 void CodeEditor::keyPressEvent(QKeyEvent *event)
 {
+	// A key the input method did not take while a syllable is still being composed: finish the
+	// syllable first, so the key acts after it instead of around text that is not there yet.
+	const int pressed = event->key();
+	if (pressed != Qt::Key_Shift && pressed != Qt::Key_Control && pressed != Qt::Key_Alt && pressed != Qt::Key_Meta) {
+		commitComposition();
+	}
+	recordMacroKey(event);
 	// A built-in editor key the user removed in Keyboard Shortcuts does nothing special.
 	if (event->modifiers() & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier)) {
 		const QKeySequence pressed(QKeyCombination(event->modifiers() & ~Qt::KeypadModifier, Qt::Key(event->key())));
@@ -1963,6 +2143,16 @@ void CodeEditor::keyPressEvent(QKeyEvent *event)
 	if (handleGhostKey(event) || handleSuggestKey(event)) {
 		return;
 	}
+	// Ctrl+← / Ctrl+→ (⌥ on macOS) stop between a Korean word and its particle.
+	if (m_extraCursors.isEmpty() && Settings::boolValue("editor.hangulWordStops")) {
+		if ((event->matches(QKeySequence::MoveToNextWord) && hangulWordMove(true, false)) || (event->matches(QKeySequence::MoveToPreviousWord) && hangulWordMove(false, false))
+			|| (event->matches(QKeySequence::SelectNextWord) && hangulWordMove(true, true)) || (event->matches(QKeySequence::SelectPreviousWord) && hangulWordMove(false, true))) {
+			return;
+		}
+	}
+	if (markdownPunctuation(event)) {
+		return;
+	}
 	htmlBeforeKey(event);
 	if ((event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) && event->modifiers() == Qt::ShiftModifier
 		&& !isSuggestOpen() && m_lang && m_lang->id == QLatin1String("python")) {
@@ -1974,7 +2164,16 @@ void CodeEditor::keyPressEvent(QKeyEvent *event)
 		QTextCursor line = textCursor();
 		line.movePosition(QTextCursor::StartOfBlock);
 		line.movePosition(QTextCursor::EndOfBlock, QTextCursor::KeepAnchor);
-		QApplication::clipboard()->setText(line.selectedText() + QLatin1Char('\n'));
+		auto *data = new QMimeData;
+		data->setText(line.selectedText() + QLatin1Char('\n'));
+		data->setData(QStringLiteral("application/x-ryte-code"), QByteArray("1"));
+		if (Settings::boolValue("editor.copyWithSyntaxHighlighting")) {
+			data->setHtml(htmlForRange(line.selectionStart(), line.selectionEnd()));
+		}
+		QApplication::clipboard()->setMimeData(data);
+		if (event->matches(QKeySequence::Copy)) {
+			flashRange(line.selectionStart(), line.selectionEnd()); // shows what went to the clipboard
+		}
 		if (event->matches(QKeySequence::Cut) && !isReadOnly()) {
 			deleteLines();
 		}
@@ -2021,8 +2220,44 @@ void CodeEditor::keyPressEvent(QKeyEvent *event)
 		m_extraCursors.clear();
 		updateExtraSelections();
 	}
+	// Parts of camelCase and snake_case words: Ctrl+Alt+← / → (⌃⌥ on macOS), Shift selects,
+	// Ctrl+Alt+Backspace / Delete deletes.
+#ifdef Q_OS_MACOS
+	const bool subwordKeys = (mods & Qt::MetaModifier) && alt && !ctrl;
+#else
+	const bool subwordKeys = ctrl && alt && !(mods & Qt::MetaModifier);
+#endif
+	if (subwordKeys && (key == Qt::Key_Left || key == Qt::Key_Right)) {
+		moveSubword(key == Qt::Key_Right, shift);
+		return;
+	}
+	if (subwordKeys && !shift && (key == Qt::Key_Backspace || key == Qt::Key_Delete)) {
+		deleteSubword(key == Qt::Key_Delete);
+		return;
+	}
+	// The view one line up or down, the cursor stays: Ctrl+↑ / Ctrl+↓ (⌃PageUp / ⌃PageDown on macOS).
+#ifdef Q_OS_MACOS
+	if ((mods & Qt::MetaModifier) && !alt && !ctrl && !shift && (key == Qt::Key_PageUp || key == Qt::Key_PageDown)) {
+		scrollByLines(key == Qt::Key_PageUp ? -1 : 1);
+		return;
+	}
+#else
+	if (ctrl && !alt && !shift && (key == Qt::Key_Up || key == Qt::Key_Down)) {
+		scrollByLines(key == Qt::Key_Up ? -1 : 1);
+		return;
+	}
+#endif
 	if (key == Qt::Key_Escape) {
 		QToolTip::hideText();
+		hideProblemPeek();
+		// Escape twice in a row clears find and other highlights.
+		const qint64 now = QDateTime::currentMSecsSinceEpoch();
+		if (now - m_lastEscape < 600) {
+			setFindHighlights(QString(), false, false);
+			m_lastEscape = 0;
+		} else {
+			m_lastEscape = now;
+		}
 	}
 
 	if (ctrl && !shift && !alt && key == Qt::Key_L) {
@@ -2127,7 +2362,10 @@ void CodeEditor::keyPressEvent(QKeyEvent *event)
 		return;
 	}
 	if ((key == Qt::Key_Return || key == Qt::Key_Enter) && !shift && !isReadOnly()) {
-		handleNewline();
+		applyAutoCorrect();
+		if (!handleSmartNewline()) {
+			handleNewline();
+		}
 		return;
 	}
 	if (key == Qt::Key_Backspace && !textCursor().hasSelection() && !isReadOnly()) {
@@ -2147,6 +2385,10 @@ void CodeEditor::keyPressEvent(QKeyEvent *event)
 			return;
 		}
 	}
+	// A word just ended: fix a known typo in it first (teh → the).
+	if (!ctrl && !isReadOnly() && event->text().size() == 1 && !isWordChar(event->text().at(0)) && event->text().at(0).isPrint()) {
+		applyAutoCorrect();
+	}
 	if (!ctrl && !isReadOnly() && handleAutoClose(event)) {
 		const QChar typed = event->text().isEmpty() ? QChar() : event->text().at(0);
 		if (typed == QLatin1Char('(') && m_opt.parameterHints) {
@@ -2155,7 +2397,27 @@ void CodeEditor::keyPressEvent(QKeyEvent *event)
 		return;
 	}
 
+	// editor.undoGrouping: start a new undo step at word ends or after a pause.
+	const bool breakUndo = !ctrl && !isReadOnly() && breaksUndoGroup(event);
+	QTextCursor undoGroup(document());
+	if (breakUndo) {
+		undoGroup.beginEditBlock();
+	}
+	// Up / Down keep the horizontal scroll while the cursor stays in view (no jumping left).
+	const bool vertical = (key == Qt::Key_Up || key == Qt::Key_Down || key == Qt::Key_PageUp || key == Qt::Key_PageDown) && !ctrl && !alt;
+	const int hscroll = horizontalScrollBar()->value();
 	QPlainTextEdit::keyPressEvent(event);
+	if (vertical && horizontalScrollBar()->value() != hscroll) {
+		const int moved = horizontalScrollBar()->value();
+		horizontalScrollBar()->setValue(hscroll);
+		const QRect caret = cursorRect();
+		if (caret.left() < 0 || caret.right() > viewport()->width()) {
+			horizontalScrollBar()->setValue(moved);
+		}
+	}
+	if (breakUndo) {
+		undoGroup.endEditBlock();
+	}
 
 	// Closing brace on an otherwise blank line: outdent.
 	if (m_opt.outdentBrace && event->text() == QLatin1String("}")) {
@@ -2271,6 +2533,12 @@ void CodeEditor::toggleLineComment()
 		}
 	}
 	c.endEditBlock();
+	// Without a selection, Ctrl+/ again and again comments the following lines too.
+	if (!c.hasSelection() && m_extraCursors.isEmpty() && Settings::boolValue("editor.commentMovesDown") && last.next().isValid()) {
+		QTextCursor down = textCursor();
+		down.movePosition(QTextCursor::NextBlock);
+		setTextCursor(down);
+	}
 }
 
 void CodeEditor::toggleBlockComment()
@@ -2463,6 +2731,9 @@ void CodeEditor::mouseMoveEvent(QMouseEvent *event)
 {
 	QPlainTextEdit::mouseMoveEvent(event);
 	m_hoverPos = event->position().toPoint();
+	if (!m_colorSwatches.isEmpty() && event->buttons() == Qt::NoButton) {
+		viewport()->setCursor(colorSwatchAt(m_hoverPos) >= 0 ? Qt::PointingHandCursor : Qt::IBeamCursor);
+	}
 	if (!m_lensRects.isEmpty()) {
 		viewport()->setCursor(lspDecorationHovered(m_hoverPos) ? Qt::PointingHandCursor : Qt::IBeamCursor);
 		viewport()->update();
@@ -2480,7 +2751,8 @@ void CodeEditor::mouseMoveEvent(QMouseEvent *event)
 		return;
 	}
 	if (event->buttons() == Qt::NoButton && m_opt.hover) {
-		m_hoverTimer.start();
+		// With Ctrl held the hover (definition preview) shows at once.
+		m_hoverTimer.start((event->modifiers() & Qt::ControlModifier) ? 0 : m_hoverTimer.interval());
 	}
 	const Qt::KeyboardModifier gotoModifier = m_opt.cursorModifierAlt ? Qt::ControlModifier : Qt::AltModifier;
 	viewport()->setCursor((m_opt.ctrlClickDefinition && (event->modifiers() & gotoModifier)) ? Qt::PointingHandCursor : Qt::IBeamCursor);
@@ -2502,6 +2774,9 @@ void CodeEditor::mouseDoubleClickEvent(QMouseEvent *event)
 		return;
 	}
 	QPlainTextEdit::mouseDoubleClickEvent(event);
+	if (Settings::boolValue("editor.hangulDoubleClickWithoutParticle")) {
+		trimParticleFromSelection();
+	}
 }
 
 void CodeEditor::updateColumnSelection(const QPoint &pos)
@@ -2559,11 +2834,20 @@ void CodeEditor::keepSurroundingLines()
 
 void CodeEditor::mousePressEvent(QMouseEvent *event)
 {
+	commitComposition(); // the shortcuts below move the cursor without QPlainTextEdit's own commit
 	if (event->button() == Qt::LeftButton && !m_conflictLinks.isEmpty() && conflictLinkClicked(event->position().toPoint())) {
 		return;
 	}
 	if (event->button() == Qt::LeftButton && !m_lensRects.isEmpty() && lspDecorationClicked(event->position().toPoint())) {
 		return;
+	}
+	if (event->button() == Qt::LeftButton && !m_colorSwatches.isEmpty()) {
+		const int swatch = colorSwatchAt(event->position().toPoint());
+		if (swatch >= 0) {
+			const ColorSwatch s = m_colorSwatches.at(swatch);
+			editColorCode(s.start, s.length);
+			return;
+		}
 	}
 	if (m_opt.columnSelection && (event->modifiers() & Qt::AltModifier) && (event->modifiers() & Qt::ShiftModifier) && event->button() == Qt::LeftButton) {
 		m_columnSelecting = true;
@@ -2592,6 +2876,30 @@ void CodeEditor::mousePressEvent(QMouseEvent *event)
 		m_extraCursors.clear();
 	}
 	QPlainTextEdit::mousePressEvent(event);
+}
+
+namespace {
+
+bool isMarkdownFile(const CodeEditor *editor)
+{
+	return !editor->filePath().isEmpty() && editor->language().id == QLatin1String("markdown");
+}
+
+} // namespace
+
+bool CodeEditor::insertImageLinks(const QStringList &images)
+{
+	if (!isMarkdownFile(this) || images.isEmpty() || isReadOnly()) {
+		return false;
+	}
+	QString error;
+	const QString links = MarkdownAssets::linksForFiles(m_filePath, images, &error);
+	if (links.isEmpty()) {
+		emit statusMessage(error);
+		return false;
+	}
+	textCursor().insertText(links);
+	return true;
 }
 
 void CodeEditor::contextMenuEvent(QContextMenuEvent *event)
@@ -2680,6 +2988,13 @@ void CodeEditor::showHover()
 			if (!d.hover.isEmpty() && hoverPosition >= d.range.selectionStart() && hoverPosition <= d.range.selectionEnd()) {
 				decorationHovers << d.hover;
 			}
+		}
+	}
+	// A number literal: its value in hex, binary, octal and as a character.
+	if (Settings::boolValue("editor.hover.numbers")) {
+		const QString number = numberInfo(c);
+		if (!number.isEmpty()) {
+			decorationHovers.prepend(number);
 		}
 	}
 	auto &extensions = ExtensionManager::instance();
@@ -2972,10 +3287,25 @@ void CodeEditor::formatDocument(std::function<void()> done)
 		}
 		*finished = true;
 		if (self && !edits.isEmpty()) {
-			const int keepLine = self->textCursor().blockNumber();
-			const int keepCol = self->textCursor().positionInBlock();
+			// Keep the cursor on the same code: count the non-space characters before it,
+			// which formatting doesn't change, and find that spot again afterwards.
+			const QString before = self->toPlainText();
+			const int position = self->textCursor().position();
+			int solid = 0;
+			for (int i = 0; i < position && i < before.size(); ++i) {
+				solid += before[i].isSpace() ? 0 : 1;
+			}
+			const int scroll = self->verticalScrollBar()->value() - self->textCursor().blockNumber();
 			self->applyEdits(edits);
-			self->goToLine(keepLine, keepCol);
+			const QString after = self->toPlainText();
+			int target = 0;
+			for (int seen = 0; target < after.size() && seen < solid; ++target) {
+				seen += after[target].isSpace() ? 0 : 1;
+			}
+			QTextCursor keep = self->textCursor();
+			keep.setPosition(qMin(target, int(self->document()->characterCount()) - 1));
+			self->setTextCursor(keep);
+			self->verticalScrollBar()->setValue(keep.blockNumber() + scroll);
 			if (!done) {
 				emit self->statusMessage(tr("Document formatted"));
 			}

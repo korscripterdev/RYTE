@@ -42,6 +42,9 @@ public:
 
 	// The text of files open in editors (with unsaved edits), searched instead of the disk.
 	void setOpenTextsProvider(std::function<QHash<QString, QString>()> provider) { m_openTexts = std::move(provider); }
+	// For the scope chips: the files open in editors and the active file.
+	void setOpenFilesProvider(std::function<QStringList()> provider) { m_openFiles = std::move(provider); }
+	void setActiveFile(const QString &path) { m_activeFile = path; }
 
 signals:
 	void openLocation(const QString &path, int line, int column);
@@ -57,6 +60,8 @@ private:
 	QString replacementFor(const QRegularExpressionMatch &match) const;
 	void replace(const QStringList &paths, int onlyLine = -1, int onlyColumn = -1);
 	void showMenu(const QPoint &pos);
+	void editResultLine(QTreeWidgetItem *item); // change a found line right in the results
+	bool inScope(const QString &path) const;
 
 	QStringList m_roots;
 	QLineEdit *m_query;
@@ -73,5 +78,10 @@ private:
 	QTreeWidget *m_results;
 	QFutureWatcher<QList<SearchHit>> m_watcher;
 	std::function<QHash<QString, QString>()> m_openTexts;
+	std::function<QStringList()> m_openFiles;
+	QString m_activeFile;
+	QToolButton *m_scopeOpen;
+	QToolButton *m_scopeChanged;
+	QToolButton *m_scopeFolder;
 	QStringList m_resultFiles;
 };

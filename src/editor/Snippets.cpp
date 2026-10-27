@@ -621,6 +621,27 @@ QString standardVariable(const QString &name)
 	if (name == QLatin1String("CURRENT_YEAR")) {
 		return now.toString(QStringLiteral("yyyy"));
 	}
+	// Korean forms: 2026년 10월 4일 (토), 오후 3:07, 토요일.
+	if (name.endsWith(QLatin1String("_KO"))) {
+		const QLocale ko(QLocale::Korean, QLocale::SouthKorea);
+		const QString day = ko.dayName(now.date().dayOfWeek(), QLocale::ShortFormat);
+		if (name == QLatin1String("CURRENT_DATE_KO")) {
+			return QStringLiteral("%1년 %2월 %3일 (%4)").arg(now.date().year()).arg(now.date().month()).arg(now.date().day()).arg(day);
+		}
+		if (name == QLatin1String("CURRENT_DATE_SHORT_KO")) {
+			return QStringLiteral("%1. %2. %3.").arg(now.date().year()).arg(now.date().month()).arg(now.date().day());
+		}
+		if (name == QLatin1String("CURRENT_TIME_KO")) {
+			const int hour = now.time().hour();
+			return QStringLiteral("%1 %2:%3").arg(hour < 12 ? QStringLiteral("오전") : QStringLiteral("오후")).arg(hour % 12 == 0 ? 12 : hour % 12).arg(now.time().minute(), 2, 10, QLatin1Char('0'));
+		}
+		if (name == QLatin1String("CURRENT_DAY_NAME_KO")) {
+			return ko.dayName(now.date().dayOfWeek());
+		}
+		if (name == QLatin1String("CURRENT_DATETIME_KO")) {
+			return standardVariable(QStringLiteral("CURRENT_DATE_KO")) + QLatin1Char(' ') + standardVariable(QStringLiteral("CURRENT_TIME_KO"));
+		}
+	}
 	if (name == QLatin1String("CURRENT_YEAR_SHORT")) {
 		return now.toString(QStringLiteral("yy"));
 	}

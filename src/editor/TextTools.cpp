@@ -529,6 +529,60 @@ QString alignOn(const QString &text, const QString &sep)
 	return lines.join(QLatin1Char('\n'));
 }
 
+// Comments after code start in one column; Hangul and other wide characters count as two columns,
+// so the comments line up in a monospace font with Korean in the code.
+QString alignTrailingComments(const QString &text, const QString &languageId)
+{
+	static const QStringList hash = { QStringLiteral("python"), QStringLiteral("shellscript"), QStringLiteral("ruby"), QStringLiteral("yaml"), QStringLiteral("toml"),
+		QStringLiteral("perl"), QStringLiteral("r"), QStringLiteral("makefile"), QStringLiteral("dockerfile"), QStringLiteral("powershell"), QStringLiteral("cmake") };
+	static const QStringList dash = { QStringLiteral("sql"), QStringLiteral("lua"), QStringLiteral("haskell"), QStringLiteral("elm") };
+	const QString marker = hash.contains(languageId) ? QStringLiteral("#") : dash.contains(languageId) ? QStringLiteral("--")
+		: (languageId == QLatin1String("ini") || languageId == QLatin1String("asm")) ? QStringLiteral(";") : QStringLiteral("//");
+	QStringList lines = splitLines(text);
+	// Where the comment starts on each line (outside strings), -1 for none.
+	QList<int> at;
+	int column = 0;
+	for (const QString &l : std::as_const(lines)) {
+		int found = -1;
+		QChar quote;
+		for (int i = 0; i < l.size(); ++i) {
+			const QChar c = l[i];
+			if (!quote.isNull()) {
+				if (c == QLatin1Char('\\')) {
+					++i;
+				} else if (c == quote) {
+					quote = QChar();
+				}
+				continue;
+			}
+			if (c == QLatin1Char('"') || c == QLatin1Char('\'') || c == QLatin1Char('`')) {
+				quote = c;
+				continue;
+			}
+			if (l.mid(i, marker.size()) == marker) {
+				found = i;
+				break;
+			}
+		}
+		const QString code = found > 0 ? QString(l.left(found)).remove(QRegularExpression(QStringLiteral("\\s+$"))) : QString();
+		if (found > 0 && !code.trimmed().isEmpty()) {
+			at << found;
+			column = qMax(column, displayWidth(code));
+		} else {
+			at << -1;
+		}
+	}
+	for (int i = 0; i < lines.size(); ++i) {
+		if (at[i] < 0) {
+			continue;
+		}
+		QString code = lines[i].left(at[i]);
+		code.remove(QRegularExpression(QStringLiteral("\\s+$")));
+		lines[i] = padTo(code, column) + QLatin1Char(' ') + lines[i].mid(at[i]);
+	}
+	return lines.join(QLatin1Char('\n'));
+}
+
 QString wrapParagraphs(const QString &text, int column)
 {
 	QStringList out;
@@ -1033,7 +1087,7 @@ const QList<Tool> &all()
 		t << Tool { QT_TRANSLATE_NOOP("MainWindow", "Escape Unicode (\\uXXXX)"), kEncode, S::SelectionOrLine, [](const QString &s, Context &) {
 			QString out;
 			for (const QChar c : s) {
-				out += c.unicode() < 0x80 ? QString(c) : QStringLiteral("\\u%1").arg(c.unicode(), 4, 16, QLatin1Char('0'));
+				out += c.unicode() < 0x80 ? QString(c) : QStringLiteral("\\u%1").arg(uint(c.unicode()), 4, 16, QLatin1Char('0'));
 			}
 			return out;
 		} };
@@ -1361,6 +1415,9 @@ const QList<Tool> &all()
 			return out.join(QLatin1Char('\n'));
 		} };
 		t << Tool { QT_TRANSLATE_NOOP("MainWindow", "Align by Equals Sign"), kLines, S::Lines, [](const QString &s, Context &) { return alignOn(s, QStringLiteral("=")); } };
+		t << Tool { QT_TRANSLATE_NOOP("MainWindow", "Align Trailing Comments"), kLines, S::Lines, [](const QString &s, Context &ctx) {
+			return alignTrailingComments(s, ctx.languageId);
+		} };
 		t << Tool { QT_TRANSLATE_NOOP("MainWindow", "Align by…"), kLines, S::Lines, [](const QString &s, Context &ctx) {
 			const QString sep = ctx.ask(QCoreApplication::translate("TextTools", "Align the lines at:"), QStringLiteral(":"));
 			if (sep.isNull() || sep.isEmpty()) {

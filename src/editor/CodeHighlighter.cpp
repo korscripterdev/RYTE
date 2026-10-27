@@ -1,5 +1,7 @@
 #include "editor/CodeHighlighter.h"
 
+#include "editor/CssColor.h"
+
 #include <QTextBlock>
 #include <QTextDocument>
 
@@ -11,6 +13,7 @@
 #include "theme.h"
 
 #include <QJsonDocument>
+#include <QElapsedTimer>
 #include <QJsonObject>
 
 namespace {
@@ -101,10 +104,20 @@ KSyntaxHighlighting::Theme CodeHighlighter::currentTheme()
 	return cached;
 }
 
+QByteArray CodeHighlighter::themeKey()
+{
+	// Everything highlightBlock reads from the theme: the syntax colors plus the bracket colors.
+	const Theme &t = RYTE_THEME.theme();
+	return themeJson(t) + (t.dark ? "d" : "l") + t.color("error").name(QColor::HexArgb).toLatin1();
+}
+
 CodeHighlighter::CodeHighlighter(QTextDocument *document, const LanguageDef &language)
 	: KSyntaxHighlighting::SyntaxHighlighter(document)
 	, m_lang(&language)
 {
+	m_recolorTimer.setInterval(0);
+	connect(&m_recolorTimer, &QTimer::timeout, this, &CodeHighlighter::recolorSlice);
+	m_themeKey = themeKey();
 	setTheme(currentTheme());
 	setLanguage(language);
 }
@@ -116,16 +129,53 @@ void CodeHighlighter::setLanguage(const LanguageDef &language)
 	rehighlight();
 }
 
-void CodeHighlighter::reloadTheme()
+void CodeHighlighter::reloadTheme(int firstLine, int lastLine)
 {
+	const QByteArray key = themeKey();
+	if (key == m_themeKey) {
+		return;
+	}
+	m_themeKey = key;
 	setTheme(currentTheme());
-	rehighlight();
+	// Only colors change, so every line keeps its parse state and can be redone on its own:
+	// a full rehighlight() of every open file is what made theme changes freeze the app.
+	QTextBlock block = document()->findBlockByNumber(qMax(0, firstLine));
+	for (int line = firstLine; block.isValid() && line <= lastLine; ++line, block = block.next()) {
+		rehighlightBlock(block);
+	}
+	m_recolorNext = 0;
+	m_recolorTimer.start();
+}
+
+void CodeHighlighter::recolorSlice()
+{
+	QElapsedTimer budget;
+	budget.start();
+	QTextBlock block = document()->findBlockByNumber(m_recolorNext);
+	while (block.isValid() && budget.elapsed() < 8) {
+		for (int i = 0; i < 32 && block.isValid(); ++i, block = block.next()) {
+			rehighlightBlock(block);
+		}
+	}
+	m_recolorNext = block.isValid() ? block.blockNumber() : -1;
+	if (m_recolorNext < 0) {
+		m_recolorTimer.stop();
+	}
 }
 
 void CodeHighlighter::setBracketPairColors(bool enabled)
 {
 	if (m_bracketColors != enabled) {
 		m_bracketColors = enabled;
+		rehighlight();
+	}
+}
+
+void CodeHighlighter::setColorSwatches(bool enabled, qreal width)
+{
+	if (m_swatches != enabled || !qFuzzyCompare(m_swatchWidth + 1, width + 1)) {
+		m_swatches = enabled;
+		m_swatchWidth = width;
 		rehighlight();
 	}
 }
@@ -178,6 +228,22 @@ void CodeHighlighter::highlightBlock(const QString &text)
 			f.setFontLetterSpacingType(QFont::AbsoluteSpacing);
 			f.setFontLetterSpacing(document()->defaultFont().letterSpacing() + gap.width);
 			setFormat(at, 1, f);
+		}
+		// Room for a color swatch before each color code (CodeEditor paints it).
+		if (m_swatches && text.size() < 2000 && text.contains(QRegularExpression(QStringLiteral("#|rgb|hsl")))) {
+			auto it = CssColor::pattern().globalMatch(text);
+			while (it.hasNext()) {
+				const QRegularExpressionMatch m = it.next();
+				const int at = int(m.capturedStart()) - 1;
+				if (at < 0 || !CssColor::parse(m.captured()).isValid()) {
+					continue;
+				}
+				QTextCharFormat f = format(at);
+				const qreal current = f.fontLetterSpacingType() == QFont::AbsoluteSpacing ? f.fontLetterSpacing() : document()->defaultFont().letterSpacing();
+				f.setFontLetterSpacingType(QFont::AbsoluteSpacing);
+				f.setFontLetterSpacing(current + m_swatchWidth);
+				setFormat(at, 1, f);
+			}
 		}
 	};
 	if (!m_bracketColors) {

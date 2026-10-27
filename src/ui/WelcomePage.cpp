@@ -4,6 +4,7 @@
 #include "theme/ThemeManager.h"
 #include "ui/Animations.h"
 
+#include <QDate>
 #include <QDir>
 #include <QFileInfo>
 #include <QHBoxLayout>
@@ -15,6 +16,36 @@
 #include <QVBoxLayout>
 
 namespace {
+
+// A feature a day: each names the command "Try It" runs. Tips for commands already used are skipped.
+struct Tip
+{
+	const char *text;
+	const char *command;
+};
+
+const Tip kTips[] = {
+	{ QT_TRANSLATE_NOOP("WelcomePage", "Ctrl+Tab shows the places you edited lately with a preview; let go to jump there."), "Recent Locations" },
+	{ QT_TRANSLATE_NOOP("WelcomePage", "A scratch tab keeps notes and snippets without saving a file, even after a restart."), "New Scratch Tab…" },
+	{ QT_TRANSLATE_NOOP("WelcomePage", "Undo History lists every edit of the file; pick a moment to go back to it."), "Undo History…" },
+	{ QT_TRANSLATE_NOOP("WelcomePage", "Copy Reference copies file:line, a Markdown link or a GitHub link to where the cursor is."), "Copy Reference…" },
+	{ QT_TRANSLATE_NOOP("WelcomePage", "Everything you copied is kept: paste an older item from the clipboard history."), "Paste from Clipboard History…" },
+	{ QT_TRANSLATE_NOOP("WelcomePage", "Click the branch in the status bar to see every changed file with its added and removed lines."), "Git: Show Changed Files" },
+	{ QT_TRANSLATE_NOOP("WelcomePage", "Bookmarks mark lines to come back to; they move with the text."), "Toggle Bookmark" },
+	{ QT_TRANSLATE_NOOP("WelcomePage", "Flip Editor Layout turns side-by-side editors into top-and-bottom ones (and back)."), "Flip Editor Layout" },
+	{ QT_TRANSLATE_NOOP("WelcomePage", "Zen Mode hides everything but the editor. Ctrl+K Z again to come back."), "Zen Mode" },
+	{ QT_TRANSLATE_NOOP("WelcomePage", "Expand Selection grows the selection to the word, the string, the block … one step at a time (Shift+Alt+→)."), "Expand Selection" },
+	{ QT_TRANSLATE_NOOP("WelcomePage", "Select All Occurrences puts a cursor on every match of the selection (Ctrl+Shift+L)."), "Select All Occurrences" },
+	{ QT_TRANSLATE_NOOP("WelcomePage", "Compare the file with what is on the clipboard, side by side."), "Compare Active File with Clipboard" },
+	{ QT_TRANSLATE_NOOP("WelcomePage", "Theme Studio changes every color and the window's look, with a live preview."), "Theme Studio" },
+	{ QT_TRANSLATE_NOOP("WelcomePage", "Insert Symbol finds arrows, math signs and other characters by name."), "Insert Symbol…" },
+	{ QT_TRANSLATE_NOOP("WelcomePage", "Run Current File with Options remembers arguments, an input file and the expected output for each file."), "Run Current File with Options…" },
+	{ QT_TRANSLATE_NOOP("WelcomePage", "Run Again (Ctrl+Shift+F5) repeats whatever you ran last."), "Run Again" },
+	{ QT_TRANSLATE_NOOP("WelcomePage", "Typed Korean with the English layout (dkssud)? Convert it in place from Edit › Transform."), "Convert Text Typed in the Wrong Keyboard Layout (한/영)" },
+	{ QT_TRANSLATE_NOOP("WelcomePage", "Check Settings finds broken settings.json, missing fonts and shortcuts used twice."), "Preferences: Check Settings" },
+	{ QT_TRANSLATE_NOOP("WelcomePage", "In the command palette, type \"set\" and a setting with a value (set tab size 2) to change it right there."), "Command Palette…" },
+	{ QT_TRANSLATE_NOOP("WelcomePage", "Shift+click a menu item to read its help instead of running it."), "" },
+};
 
 QPushButton *linkButton(const QString &icon, const QString &text, QWidget *parent)
 {
@@ -69,6 +100,47 @@ WelcomePage::WelcomePage(QWidget *parent)
 	root->addWidget(recentTitle);
 	m_recent = new QVBoxLayout;
 	root->addLayout(m_recent);
+
+	// A tip a day, and what changed in this version.
+	root->addSpacing(24);
+	m_tipBox = new QWidget(content);
+	auto *tipLayout = new QVBoxLayout(m_tipBox);
+	tipLayout->setContentsMargins(0, 0, 0, 0);
+	tipLayout->setSpacing(6);
+	auto *tipTitle = new QLabel(tr("Tip"), m_tipBox);
+	tipTitle->setObjectName(QStringLiteral("Heading"));
+	m_tipText = new QLabel(m_tipBox);
+	m_tipText->setWordWrap(true);
+	m_tipText->setMaximumWidth(560);
+	auto *tipButtons = new QHBoxLayout;
+	m_tipTry = new QPushButton(tr("Try It"), m_tipBox);
+	auto *next = new QPushButton(tr("Next Tip"), m_tipBox);
+	auto *hide = new QPushButton(tr("Hide Tips"), m_tipBox);
+	hide->setFlat(true);
+	tipButtons->addWidget(m_tipTry);
+	tipButtons->addWidget(next);
+	tipButtons->addWidget(hide);
+	tipButtons->addStretch();
+	tipLayout->addWidget(tipTitle);
+	tipLayout->addWidget(m_tipText);
+	tipLayout->addLayout(tipButtons);
+	root->addWidget(m_tipBox);
+	m_tipBox->setVisible(Settings::boolValue("workbench.welcome.showTips"));
+	connect(next, &QPushButton::clicked, this, [this] { showTip(1); });
+	connect(hide, &QPushButton::clicked, this, [this] {
+		Settings::setValue(QStringLiteral("workbench.welcome.showTips"), false);
+		m_tipBox->hide();
+	});
+	connect(m_tipTry, &QPushButton::clicked, this, [this] {
+		if (m_tip >= 0) {
+			emit runCommand(QString::fromUtf8(kTips[m_tip].command));
+		}
+	});
+	showTip(0);
+	root->addSpacing(12);
+	auto *whatsNew = linkButton(QStringLiteral("info"), tr("What's New in RYTE %1").arg(QStringLiteral(RYTE_VERSION)), content);
+	root->addWidget(whatsNew, 0, Qt::AlignLeft);
+	connect(whatsNew, &QPushButton::clicked, this, &WelcomePage::openWhatsNew);
 	root->addStretch();
 
 	connect(newFile, &QPushButton::clicked, this, &WelcomePage::newFile);
@@ -98,4 +170,23 @@ void WelcomePage::refreshRecent()
 		connect(b, &QPushButton::clicked, this, [this, path] { emit openRecent(path); });
 		m_recent->addWidget(b);
 	}
+}
+
+// step 0: today's tip; 1: the next one. Tips whose command was already used are skipped.
+void WelcomePage::showTip(int step)
+{
+	constexpr int count = int(sizeof(kTips) / sizeof(kTips[0]));
+	const QStringList used = QSettings().value(QStringLiteral("commands/used")).toStringList();
+	int start = m_tip < 0 ? int(QDate::currentDate().toJulianDay() % count) : m_tip + step;
+	for (int i = 0; i < count; ++i) {
+		const int candidate = (start + i) % count;
+		const QString command = QString::fromUtf8(kTips[candidate].command);
+		if (!command.isEmpty() && used.contains(command) && i < count - 1) {
+			continue;
+		}
+		m_tip = candidate;
+		break;
+	}
+	m_tipText->setText(tr(kTips[m_tip].text));
+	m_tipTry->setVisible(kTips[m_tip].command[0] != '\0');
 }

@@ -9,6 +9,8 @@ class QWidget;
 //   wait 500             milliseconds
 //   keys Ctrl+Shift+P    key sequence sent to the focused widget
 //   type hello           text typed into the focused widget
+//   ime 한               input method: show 한 as the text being composed
+//   commit 한 ㄱ          input method: commit 한, then compose ㄱ (omit to end composing)
 //   click 400 200        left click at window coordinates (and focus that widget)
 //   focus                print the widget that gets keys
 //   editor               put the keyboard focus in the active code editor
@@ -19,6 +21,10 @@ class QWidget;
 //   open path            open a file or folder
 //   openat 3 5 path      open a file at line 3, column 5
 //   command Save         run a command by its id (untranslated menu text)
+//   clip a\tb\n1\t2    put text on the clipboard
+//   drop 400 200 a|b     drop files at window coordinates ("drop 400 200 shift a" holds Shift, "alt" Alt)
+//   droptab 400 200      drag the focused editor's tab and drop it at window coordinates
+//   close                close the window like the user (saves the session), then quit
 //   quit
 namespace TestDriver {
 

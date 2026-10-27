@@ -31,6 +31,10 @@ signals:
 	void settingsChanged();
 	void restartRequested();
 	void openFileRequested(const QString &path);
+	// "Where is this used?": the part of the window the setting changes.
+	void whereUsedRequested(const QString &key);
+	// A value was changed here; before is what it was (and whether it was set at all), for Undo.
+	void settingCommitted(const QString &key, const QVariant &before, bool wasSet, const QString &languageId);
 
 private:
 	struct Row {
@@ -63,4 +67,6 @@ private:
 	bool m_updating = false;
 	bool m_scrollingFromList = false;
 	void syncCategoryToScroll();
+	void rebuildRecent();
+	QWidget *m_recentBar = nullptr;
 };

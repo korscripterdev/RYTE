@@ -12,6 +12,7 @@
 #include "theme/ThemeManager.h"
 #include "ui/MainWindow.h"
 #include "ui/WheelGuard.h"
+#include "ui/ImeText.h"
 
 #include <QApplication>
 #include <QCommandLineParser>
@@ -100,6 +101,7 @@ int main(int argc, char *argv[])
 	Settings::load();
 	I18n::install(app);
 	app.installEventFilter(new WheelGuard(&app));
+	app.installEventFilter(new ImeText(&app));
 
 	Env::initialize();
 	RYTE_THEME.loadInitialTheme();

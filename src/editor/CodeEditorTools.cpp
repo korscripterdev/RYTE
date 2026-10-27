@@ -7,6 +7,8 @@
 #include "editor/TextTools.h"
 #include "theme/ThemeManager.h"
 #include "ui/ColorPicker.h"
+#include "editor/CssColor.h"
+#include "editor/CodeHighlighter.h"
 
 #include <QCoreApplication>
 #include <QDesktopServices>
@@ -15,6 +17,8 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QRegularExpression>
+
+#include <memory>
 #include <QTextBlock>
 #include <QTextDocument>
 #include <QUrl>
@@ -36,7 +40,8 @@ bool isNameChar(QChar c)
 bool isMarkupLanguage(const QString &id)
 {
 	static const QStringList ids = { QStringLiteral("html"), QStringLiteral("xml"), QStringLiteral("vue"), QStringLiteral("php"),
-		QStringLiteral("javascriptreact"), QStringLiteral("typescriptreact"), QStringLiteral("svg"), QStringLiteral("xhtml") };
+		QStringLiteral("javascriptreact"), QStringLiteral("typescriptreact"), QStringLiteral("svg"), QStringLiteral("xhtml"), QStringLiteral("svelte"),
+		QStringLiteral("astro"), QStringLiteral("xaml"), QStringLiteral("xslt"), QStringLiteral("xsl"), QStringLiteral("razor"), QStringLiteral("aspnetcorerazor") };
 	return ids.contains(id);
 }
 
@@ -48,26 +53,6 @@ bool isVoidElement(const QString &name)
 	return v.contains(name.toLower());
 }
 
-QColor cssColor(const QString &text)
-{
-	if (text.startsWith(QLatin1String("rgb"))) {
-		static const QRegularExpression parts(QStringLiteral("([\\d.]+)"));
-		QList<double> v;
-		auto it = parts.globalMatch(text);
-		while (it.hasNext()) {
-			v << it.next().captured(1).toDouble();
-		}
-		if (v.size() < 3) {
-			return QColor();
-		}
-		QColor c(qBound(0, int(v[0]), 255), qBound(0, int(v[1]), 255), qBound(0, int(v[2]), 255));
-		if (v.size() > 3) {
-			c.setAlphaF(qBound(0.0, v[3], 1.0));
-		}
-		return c;
-	}
-	return Theme::parseColor(text);
-}
 
 } // namespace
 
@@ -257,6 +242,11 @@ void CodeEditor::toggleBookmark()
 	for (int i = 0; i < m_bookmarks.size(); ++i) {
 		if (m_bookmarks.at(i).blockNumber() == line) {
 			m_bookmarks.removeAt(i);
+			for (int j = int(m_bookmarkLabels.size()) - 1; j >= 0; --j) {
+				if (m_bookmarkLabels.at(j).first.blockNumber() == line) {
+					m_bookmarkLabels.removeAt(j);
+				}
+			}
 			m_gutter->update();
 			emit bookmarksChanged();
 			return;
@@ -284,12 +274,13 @@ void CodeEditor::goToBookmark(int direction)
 			break;
 		}
 	}
-	goToLine(target + 1);
+	goToLine(target);
 }
 
 void CodeEditor::clearBookmarks()
 {
 	m_bookmarks.clear();
+	m_bookmarkLabels.clear();
 	m_gutter->update();
 	emit bookmarksChanged();
 }
@@ -951,7 +942,7 @@ void CodeEditor::pickColorAtCursor()
 	if (isReadOnly()) {
 		return;
 	}
-	static const QRegularExpression colorRe(QStringLiteral("#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\\b|rgba?\\([^)]*\\)"));
+	const QRegularExpression &colorRe = CssColor::pattern();
 	const QTextCursor c = textCursor();
 	const QString line = c.block().text();
 	QRegularExpressionMatch found;
@@ -963,16 +954,13 @@ void CodeEditor::pickColorAtCursor()
 			break;
 		}
 	}
-	const QColor initial = found.hasMatch() ? cssColor(found.captured()) : QColor(Qt::white);
+	const QColor initial = found.hasMatch() ? CssColor::parse(found.captured()) : QColor(Qt::white);
 	const QColor picked = ColorPicker::getColor(initial.isValid() ? initial : QColor(Qt::white), this);
 	if (!picked.isValid()) {
 		return;
 	}
-	QString text = picked.alpha() == 255 ? picked.name() : picked.name(QColor::HexArgb);
-	if (found.hasMatch() && found.captured().startsWith(QLatin1String("rgb"))) {
-		text = picked.alpha() == 255 ? QStringLiteral("rgb(%1, %2, %3)").arg(picked.red()).arg(picked.green()).arg(picked.blue())
-									 : QStringLiteral("rgba(%1, %2, %3, %4)").arg(picked.red()).arg(picked.green()).arg(picked.blue()).arg(picked.alphaF(), 0, 'g', 3);
-	}
+	// Written the way the code under the cursor was (hex, rgb(), hsl()); a new code is hex.
+	const QString text = CssColor::format(picked, found.hasMatch() ? found.captured() : QStringLiteral("#000000"));
 	QTextCursor edit = textCursor();
 	if (found.hasMatch()) {
 		edit.setPosition(c.block().position() + found.capturedStart());
@@ -982,14 +970,73 @@ void CodeEditor::pickColorAtCursor()
 	setTextCursor(edit);
 }
 
+int CodeEditor::colorSwatchAt(const QPoint &viewportPos) const
+{
+	for (int i = 0; i < m_colorSwatches.size(); ++i) {
+		if (m_colorSwatches.at(i).rect.contains(viewportPos)) {
+			return i;
+		}
+	}
+	return -1;
+}
+
+// Opens the color picker for a color code; the code follows the picker while you drag and
+// keeps its notation (#abc, rgb(), hsl() …). Cancel puts the old code back.
+void CodeEditor::editColorCode(int start, int length)
+{
+	if (isReadOnly()) {
+		return;
+	}
+	QTextCursor range(document());
+	range.setPosition(start);
+	range.setPosition(start + length, QTextCursor::KeepAnchor);
+	const QString original = range.selectedText();
+	const QColor initial = CssColor::parse(original);
+	if (!initial.isValid()) {
+		return;
+	}
+	auto current = std::make_shared<QTextCursor>(range);
+	auto changed = std::make_shared<bool>(false);
+	const auto apply = [this, current, changed, original](const QColor &color) {
+		const QString code = CssColor::format(color, original);
+		if (code == current->selectedText()) {
+			return;
+		}
+		const int from = current->selectionStart();
+		if (*changed) {
+			current->joinPreviousEditBlock(); // the whole pick is one undo step
+		} else {
+			current->beginEditBlock();
+		}
+		current->insertText(code);
+		current->endEditBlock();
+		*changed = true;
+		current->setPosition(from);
+		current->setPosition(from + int(code.size()), QTextCursor::KeepAnchor);
+	};
+	const QColor picked = ColorPicker::getColor(initial, this, tr("Color"), apply);
+	if (picked.isValid()) {
+		apply(picked);
+	} else if (*changed) {
+		const int from = current->selectionStart();
+		current->joinPreviousEditBlock();
+		current->insertText(original);
+		current->endEditBlock();
+		current->setPosition(from);
+	}
+	setFocus();
+}
+
 void CodeEditor::paintTextDecorations(QPainter &p, const QRect &area, bool under)
 {
+	if (!under) {
+		m_colorSwatches.clear();
+	}
 	if (!m_opt.colorDecorators && !m_opt.trailingWhitespace && !m_opt.highlightTodo) {
 		return;
 	}
 	const Theme &t = RYTE_THEME.theme();
 	const QPointF offset = contentOffset();
-	static const QRegularExpression colorRe(QStringLiteral("#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\\b|rgba?\\(\\s*\\d+\\s*,\\s*\\d+\\s*,\\s*\\d+\\s*(?:,\\s*[\\d.]+\\s*)?\\)"));
 	static const QRegularExpression todoRe(QStringLiteral("(?://|#|/\\*|\\*|--|<!--|;)\\s*.*?\\b(TODO|FIXME|HACK|XXX|BUG|NOTE)\\b"));
 	const int cursorLine = textCursor().blockNumber();
 	p.save();
@@ -1035,11 +1082,34 @@ void CodeEditor::paintTextDecorations(QPainter &p, const QRect &area, bool under
 			}
 		}
 		if (!under && m_opt.colorDecorators && text.size() < 2000) {
-			auto it = colorRe.globalMatch(text);
+			const qreal swatchWidth = m_highlighter ? m_highlighter->colorSwatchWidth() : 0;
+			auto it = CssColor::pattern().globalMatch(text);
 			while (it.hasNext()) {
 				const QRegularExpressionMatch m = it.next();
-				const QColor color = cssColor(m.captured());
+				const QColor color = CssColor::parse(m.captured());
 				if (!color.isValid()) {
+					continue;
+				}
+				// A swatch in the room CodeHighlighter left before the code, like VS Code.
+				const QTextLine line = layout->lineForTextPosition(int(m.capturedStart()));
+				if (swatchWidth > 0 && m.capturedStart() > 0 && line.isValid()) {
+					const qreal size = swatchWidth - 8;
+					const qreal x = rect.left() + line.cursorToX(int(m.capturedStart())) - size - 4;
+					const QRectF box(x, rect.top() + line.y() + (line.height() - size) / 2, size, size);
+					// Checkerboard under see-through colors.
+					if (color.alpha() < 255) {
+						p.fillRect(box, Qt::white);
+						const qreal half = size / 2;
+						p.fillRect(QRectF(box.left(), box.top(), half, half), QColor(0xcc, 0xcc, 0xcc));
+						p.fillRect(QRectF(box.left() + half, box.top() + half, half, half), QColor(0xcc, 0xcc, 0xcc));
+					}
+					p.fillRect(box, color);
+					QColor edge = t.color("textMuted");
+					edge.setAlpha(150);
+					p.setPen(QPen(edge, 1));
+					p.setBrush(Qt::NoBrush);
+					p.drawRect(box.adjusted(0.5, 0.5, -0.5, -0.5));
+					m_colorSwatches << ColorSwatch { box.adjusted(-2, -2, 2, 2), block.position() + int(m.capturedStart()), int(m.capturedLength()) };
 					continue;
 				}
 				// A thick underline in the color, outlined so dark colors show on a dark theme.

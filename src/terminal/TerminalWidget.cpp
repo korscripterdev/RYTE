@@ -14,7 +14,12 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QLocale>
+#include <QCheckBox>
 #include <QMenu>
+#include <QMouseEvent>
+#include <QPainter>
+#include <QPushButton>
+#include <QRegularExpression>
 #include <QMessageBox>
 #include <QStandardPaths>
 #include <QTimer>
@@ -43,6 +48,9 @@ if [[ "$HISTFILE" == "$RYTE_ZDOTDIR/.zsh_history" ]]; then HISTFILE="$RYTE_USER_
 ZDOTDIR="$RYTE_USER_ZDOTDIR"
 [[ -f "$ZDOTDIR/.zshrc" ]] && builtin source "$ZDOTDIR/.zshrc"
 ZDOTDIR="$RYTE_ZDOTDIR"
+# The workspace's Python environment, activated after the user's files (they may reorder PATH).
+if [[ -n "$RYTE_VENV_ACTIVATE" && -f "$RYTE_VENV_ACTIVATE" ]]; then builtin source "$RYTE_VENV_ACTIVATE"; fi
+unset RYTE_VENV_ACTIVATE
 __ryte_ran=""
 __ryte_precmd() {
 	local code=$?
@@ -75,6 +83,8 @@ else
 	[ -f ~/.bashrc ] && . ~/.bashrc
 fi
 unset RYTE_LOGIN
+if [ -n "$RYTE_VENV_ACTIVATE" ] && [ -f "$RYTE_VENV_ACTIVATE" ]; then . "$RYTE_VENV_ACTIVATE"; fi
+unset RYTE_VENV_ACTIVATE
 __ryte_prompt() {
 	local code=$?
 	if [ -n "$__ryte_ran" ]; then printf '\e]633;D;%s\a' "$code"; fi
@@ -92,6 +102,8 @@ PROMPT_COMMAND="__ryte_in_prompt=1; __ryte_prompt; ${PROMPT_COMMAND:+$PROMPT_COM
 )RYTE";
 
 const char *const kPowerShell = R"RYTE(# RYTE shell integration (PowerShell)
+if ($env:RYTE_VENV_ACTIVATE -and (Test-Path $env:RYTE_VENV_ACTIVATE)) { try { . $env:RYTE_VENV_ACTIVATE } catch {} }
+Remove-Item Env:RYTE_VENV_ACTIVATE -ErrorAction SilentlyContinue
 $Global:__RyteOriginalPrompt = $function:Prompt
 $Global:__RyteFirst = $true
 function Global:Prompt() {
@@ -178,7 +190,16 @@ QProcessEnvironment terminalEnvironment()
 		env.insert(QStringLiteral("PYTHONUTF8"), QStringLiteral("1"));
 	}
 	if (Settings::boolValue("python.terminal.activateEnvironment")) {
-		PythonEnv::activate(env, PythonEnv::interpreter());
+		const QString python = PythonEnv::interpreter();
+		PythonEnv::activate(env, python);
+		// A virtual environment's own activate script runs in new shells too: "(.venv)" in the prompt.
+		const QString envDir = QFileInfo(QFileInfo(python).absolutePath()).absolutePath();
+		if (!python.isEmpty() && Settings::boolValue("python.terminal.activateInShell") && QFileInfo::exists(envDir + QStringLiteral("/pyvenv.cfg"))) {
+			const QString script = envDir + (Env::isWindows() ? QStringLiteral("/Scripts/Activate.ps1") : QStringLiteral("/bin/activate"));
+			if (QFileInfo::exists(script)) {
+				env.insert(QStringLiteral("RYTE_VENV_ACTIVATE"), QDir::toNativeSeparators(script));
+			}
+		}
 	}
 	for (const QString &entry : Settings::listValue("terminal.integrated.env")) {
 		const qsizetype eq = entry.indexOf(QLatin1Char('='));
@@ -205,12 +226,17 @@ QString windowsShell()
 
 } // namespace
 
+QProcessEnvironment TerminalWidget::environment()
+{
+	return terminalEnvironment();
+}
+
 TerminalWidget::TerminalWidget(QWidget *parent)
 	: QWidget(parent)
 	, m_cwd(QDir::homePath())
 {
 	auto *layout = new QVBoxLayout(this);
-	layout->setContentsMargins(6, 4, 2, 4);
+	layout->setContentsMargins(11, 4, 2, 4); // the left margin holds the command marks
 	layout->setSpacing(0);
 	const QString startDir = Settings::stringValue("terminal.integrated.cwd");
 	if (!startDir.isEmpty() && QDir(startDir).exists()) {
@@ -230,6 +256,8 @@ TerminalWidget::TerminalWidget(QWidget *parent)
 
 	m_view = new TerminalView(this);
 	m_view->setAttached(false);
+	m_view->beforeEnter = [this] { return confirmDangerousCommand(); };
+	connect(m_view, &TerminalView::commandMarksChanged, this, [this] { update(QRect(0, 0, 11, height())); });
 	m_view->setWorkingDirectory(m_cwd);
 	layout->addWidget(m_view);
 	setFocusProxy(m_view);
@@ -268,14 +296,17 @@ TerminalWidget::TerminalWidget(QWidget *parent)
 			m_shellRunning = true;
 			m_outputStart = m_view->cursorLine();
 			m_timer.start();
+			emit busyChanged();
 			break;
 		case 'D':
 			if (m_shellRunning) {
 				m_shellRunning = false;
 				m_lastOutput = captureOutput();
-				emit commandFinished(m_shellCommand, data.toInt());
+				m_lastDuration = m_timer.elapsed();
+				emit commandFinished(m_shellCommand.isEmpty() && !m_view->commandMarks().isEmpty() ? m_view->commandMarks().last().command : m_shellCommand, data.toInt());
 			}
 			m_shellCommand.clear();
+			emit busyChanged();
 			break;
 		default:
 			break;
@@ -532,6 +563,9 @@ bool TerminalWidget::startSession(Session kind, const QString &command)
 		m_timer.start();
 	}
 	connect(m_pty, &Pty::dataReceived, m_view, &TerminalView::feed);
+	connect(m_pty, &Pty::dataReceived, this, &TerminalWidget::scanForServers);
+	m_announcedPorts.clear();
+	m_scanTail.clear();
 	connect(m_pty, &Pty::finished, this, &TerminalWidget::sessionFinished);
 	if (!m_pty->start(program, args, m_cwd, env, m_view->columns(), m_view->rows())) {
 		const QString error = m_pty->errorString();
@@ -547,6 +581,7 @@ bool TerminalWidget::startSession(Session kind, const QString &command)
 		return false;
 	}
 	m_view->setAttached(true);
+	emit busyChanged();
 	return true;
 }
 
@@ -568,6 +603,7 @@ void TerminalWidget::sessionFinished(int exitCode)
 	}
 	if (kind == Session::Command) {
 		m_lastOutput = captureOutput();
+		m_lastDuration = m_timer.elapsed();
 		const Theme &t = RYTE_THEME.theme();
 		if (Settings::boolValue("terminal.integrated.showExitCode")) {
 			const QColor c = exitCode == 0 ? t.color("success") : t.color("error");
@@ -580,6 +616,7 @@ void TerminalWidget::sessionFinished(int exitCode)
 	} else if (kind == Session::Shell) {
 		m_view->setReadOnlyMessage(tr("The shell exited with code %1. Press any key to start a new one.").arg(exitCode));
 	}
+	emit busyChanged();
 }
 
 void TerminalWidget::showContextMenu(const QPoint &globalPos)
@@ -597,5 +634,232 @@ void TerminalWidget::showContextMenu(const QPoint &globalPos)
 	if (!m_pty) {
 		menu.addAction(RYTE_THEME.icon(QStringLiteral("terminal")), tr("Start Shell"), this, &TerminalWidget::startShell);
 	}
+	// The command under the mouse, or the last one.
+	const QList<TerminalView::CommandMark> &marks = m_view->commandMarks();
+	int index = -1;
+	const QPoint local = m_view->viewport()->mapFromGlobal(globalPos);
+	for (const auto &[y, i] : m_view->visibleCommandRows()) {
+		if (y <= local.y()) {
+			index = i;
+		}
+	}
+	if (index < 0) {
+		for (int i = int(marks.size()) - 1; i >= 0; --i) {
+			if (marks.at(i).output >= 0) {
+				index = i;
+				break;
+			}
+		}
+	}
+	if (index >= 0) {
+		menu.addSeparator();
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("copy")), tr("Copy Command"), this, [this, index] { copyCommand(index, false); });
+		QAction *output = menu.addAction(tr("Copy Command Output"), this, [this, index] { copyCommand(index, true); });
+		output->setEnabled(marks.at(index).output >= 0);
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("repeat")), tr("Run Command Again"), this, [this, index] { rerunCommand(index); })->setEnabled(isShellIdle());
+	}
+	if (!marks.isEmpty()) {
+		menu.addSeparator();
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("chevron-up")), tr("Scroll to Previous Command"), this, [this] { scrollToCommand(-1); });
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("chevron-down")), tr("Scroll to Next Command"), this, [this] { scrollToCommand(1); });
+	}
 	menu.exec(globalPos);
+}
+
+// ---------------------------------------------------------------------------
+// Commands in the margin, dangerous commands, servers
+// ---------------------------------------------------------------------------
+
+QString TerminalWidget::programName() const
+{
+	const QString command = currentCommand().trimmed();
+	if (!command.isEmpty()) {
+		QString first = command.section(QLatin1Char(' '), 0, 0);
+		// "sudo npm run dev" names npm, "./build.sh" names build.sh
+		if ((first == QLatin1String("sudo") || first == QLatin1String("env") || first == QLatin1String("time")) && command.count(QLatin1Char(' ')) > 0) {
+			first = command.section(QLatin1Char(' '), 1, 1);
+		}
+		return QFileInfo(first).fileName();
+	}
+	if (m_session == Session::Shell) {
+		const QString shell = Settings::stringValue("terminal.integrated.shell");
+#ifdef Q_OS_WIN
+		return shell.isEmpty() ? QStringLiteral("pwsh") : QFileInfo(shell).baseName();
+#else
+		return QFileInfo(shell.isEmpty() ? Env::defaultShell() : shell).fileName();
+#endif
+	}
+	return QString();
+}
+
+bool TerminalWidget::isShellIdle() const
+{
+	return m_pty && m_pty->isRunning() && m_session == Session::Shell && !m_shellRunning && !m_pty->hasForegroundJob();
+}
+
+void TerminalWidget::copyCommand(int index, bool output)
+{
+	const QString text = output ? m_view->commandOutput(index) : m_view->commandLine(index);
+	if (!text.isEmpty()) {
+		QApplication::clipboard()->setText(text);
+	}
+}
+
+void TerminalWidget::rerunCommand(int index)
+{
+	const QString command = m_view->commandLine(index);
+	if (!command.isEmpty() && isShellIdle()) {
+		m_pty->write(command.toUtf8() + "\r");
+		m_view->scrollToBottom();
+	}
+}
+
+bool TerminalWidget::scrollToCommand(int direction)
+{
+	return m_view && m_view->scrollToCommand(direction);
+}
+
+void TerminalWidget::paintEvent(QPaintEvent *event)
+{
+	QWidget::paintEvent(event);
+	if (!m_view || !Settings::boolValue("terminal.integrated.shellIntegration.decorations")) {
+		return;
+	}
+	QPainter p(this);
+	p.setRenderHint(QPainter::Antialiasing);
+	const Theme &t = RYTE_THEME.theme();
+	const int top = m_view->viewport()->mapTo(this, QPoint(0, 0)).y();
+	const int bottom = top + m_view->viewport()->height();
+	const QList<TerminalView::CommandMark> &marks = m_view->commandMarks();
+	for (const auto &[y, index] : m_view->visibleCommandRows()) {
+		const TerminalView::CommandMark &m = marks.at(index);
+		const int cy = top + y + m_view->cellHeight() / 2;
+		if (cy > bottom) {
+			continue;
+		}
+		if (m.output < 0) {
+			continue; // a prompt with nothing run yet
+		}
+		const QColor c = m.exitCode < 0 ? t.color("textMuted") : m.exitCode == 0 ? t.color("success") : t.color("error");
+		p.setPen(Qt::NoPen);
+		p.setBrush(c);
+		p.drawEllipse(QPointF(5.5, cy), 3.0, 3.0);
+	}
+}
+
+void TerminalWidget::mousePressEvent(QMouseEvent *event)
+{
+	if (m_view && event->position().x() < 11) {
+		const int top = m_view->viewport()->mapTo(this, QPoint(0, 0)).y();
+		for (const auto &[y, index] : m_view->visibleCommandRows()) {
+			if (event->position().y() >= top + y && event->position().y() < top + y + m_view->cellHeight()) {
+				showCommandMenu(index, event->globalPosition().toPoint());
+				return;
+			}
+		}
+	}
+	QWidget::mousePressEvent(event);
+}
+
+void TerminalWidget::showCommandMenu(int index, const QPoint &globalPos)
+{
+	const TerminalView::CommandMark &m = m_view->commandMarks().at(index);
+	QMenu menu(this);
+	QString header = m_view->commandLine(index).left(60);
+	if (m.exitCode >= 0) {
+		header += QStringLiteral("  ·  ") + (m.exitCode == 0 ? tr("succeeded") : tr("exit code %1").arg(m.exitCode));
+	}
+	if (m.ms >= 0) {
+		header += QStringLiteral("  ·  ") + tr("%1 s").arg(m.ms / 1000.0, 0, 'f', 1);
+	}
+	menu.addAction(header)->setEnabled(false);
+	menu.addSeparator();
+	menu.addAction(RYTE_THEME.icon(QStringLiteral("copy")), tr("Copy Command"), this, [this, index] { copyCommand(index, false); });
+	menu.addAction(tr("Copy Command Output"), this, [this, index] { copyCommand(index, true); })->setEnabled(m.output >= 0);
+	menu.addAction(RYTE_THEME.icon(QStringLiteral("repeat")), tr("Run Command Again"), this, [this, index] { rerunCommand(index); })->setEnabled(isShellIdle());
+	menu.exec(globalPos);
+}
+
+bool TerminalWidget::confirmDangerousCommand()
+{
+	if (!Settings::boolValue("terminal.integrated.confirmDangerousCommands") || !isShellIdle()) {
+		return true;
+	}
+	static const QList<QRegularExpression> patterns = [] {
+		QList<QRegularExpression> list;
+		for (const char *p : {
+				 R"(\brm\s+(?:-[-\w]*\s+)*-[-\w]*[rRf][-\w]*(?:\s+-[-\w]*)*\s+(?:/|~/?|\*|\.\.?/?|/\*|\$HOME/?)(?:\s|$|;|&))",
+				 R"(\bgit\s+push\b[^;&|]*\s(?:-f|--force)(?:\s|$))",
+				 R"(\bgit\s+reset\s+--hard\b)",
+				 R"(\bgit\s+clean\s+-\w*[fdx]\w*)",
+				 R"(\bgit\s+checkout\s+(?:--\s+)?\.\s*$)",
+				 R"(\bdd\s+[^;&|]*\bof=/dev/)",
+				 R"(\bmkfs(?:\.\w+)?\b)",
+				 R"(:\(\)\s*\{\s*:\s*\|\s*:\s*&\s*\}\s*;\s*:)",
+				 R"(\bchmod\s+-R\s+0?777\s+/(?:\s|$))",
+				 R"(\b(?:shutdown|reboot|halt)\b)",
+				 R"(\bdrop\s+(?:database|table|schema)\b)",
+				 R"(>\s*/dev/(?:sd|disk|nvme)\w*)",
+				 R"(\bformat\s+[a-z]:)",
+				 R"(\b(?:rd|rmdir)\s+/s\b)",
+				 R"(\bdel\s+(?:/[sfq]\s*)+)",
+				 R"(\bRemove-Item\b[^;|]*-Recurse\b)" }) {
+			list << QRegularExpression(QString::fromLatin1(p), QRegularExpression::CaseInsensitiveOption);
+		}
+		return list;
+	}();
+	const QString line = m_view->currentInputLine();
+	for (const QRegularExpression &re : patterns) {
+		const QRegularExpressionMatch match = re.match(line);
+		if (!match.hasMatch()) {
+			continue;
+		}
+		QMessageBox box(QMessageBox::Warning, tr("Run This Command?"), tr("This command can delete or overwrite things that are hard to get back:"),
+			QMessageBox::NoButton, this);
+		box.setInformativeText(match.captured(0).trimmed());
+		QPushButton *run = box.addButton(tr("Run"), QMessageBox::DestructiveRole);
+		box.addButton(QMessageBox::Cancel);
+		box.setDefaultButton(QMessageBox::Cancel);
+		QCheckBox dontAsk(tr("Don't warn me about commands like this"));
+		box.setCheckBox(&dontAsk);
+		box.exec();
+		m_view->setFocus();
+		if (box.clickedButton() != run) {
+			return false;
+		}
+		if (dontAsk.isChecked()) {
+			Settings::setValue(QStringLiteral("terminal.integrated.confirmDangerousCommands"), false);
+		}
+		return true;
+	}
+	return true;
+}
+
+void TerminalWidget::scanForServers(const QByteArray &data)
+{
+	if (!Settings::boolValue("terminal.integrated.detectServers")) {
+		return;
+	}
+	QByteArray chunk = m_scanTail + data;
+	m_scanTail = chunk.right(160);
+	if (!chunk.contains(':')) {
+		return;
+	}
+	static const QRegularExpression ansi(QStringLiteral("\x1b\\[[0-9;?]*[ -/]*[@-~]|\x1b\\][^\x07\x1b]*(?:\x07|\x1b\\\\)"));
+	static const QRegularExpression address(QStringLiteral("\\b(?:https?://)?(localhost|127\\.0\\.0\\.1|0\\.0\\.0\\.0|\\[::1?\\]):(\\d{2,5})(/[^\\s'\"<>)\\]]*)?"));
+	const QString text = QString::fromUtf8(chunk).remove(ansi);
+	auto it = address.globalMatch(text);
+	while (it.hasNext()) {
+		const QRegularExpressionMatch m = it.next();
+		const int port = m.captured(2).toInt();
+		if (port < 80 || port > 65535 || m_announcedPorts.contains(port)) {
+			continue;
+		}
+		m_announcedPorts.insert(port);
+		QString path = m.captured(3);
+		while (path.endsWith(QLatin1Char('.')) || path.endsWith(QLatin1Char(','))) {
+			path.chop(1);
+		}
+		emit serverDetected(QStringLiteral("http://localhost:%1%2").arg(port).arg(path));
+	}
 }

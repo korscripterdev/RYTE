@@ -1,5 +1,9 @@
 #include "ui/KeybindingsPage.h"
 
+#include "core/Hangul.h"
+#include "core/InputSource.h"
+#include "ui/ImeText.h"
+
 #include "core/Keybindings.h"
 #include "theme/ThemeManager.h"
 
@@ -17,6 +21,9 @@
 #include <QPushButton>
 #include <QToolButton>
 #include <QTreeWidget>
+#include <QShortcut>
+#include <QSettings>
+#include <QFrame>
 #include <QVBoxLayout>
 
 namespace {
@@ -25,7 +32,7 @@ QString keysText(const QList<QKeySequence> &keys)
 {
 	QStringList parts;
 	for (const QKeySequence &k : keys) {
-		parts << k.toString(QKeySequence::NativeText);
+		parts << Keybindings::displayText(k);
 	}
 	return parts.join(QStringLiteral("   ·   "));
 }
@@ -35,11 +42,18 @@ QString plainText(const QAction *action)
 	return action->text().section(QLatin1Char('\t'), 0, 0).remove(QLatin1Char('&'));
 }
 
+// 한/영, 한자 and the Japanese input method keys switch the input method: never shortcuts.
+bool isInputMethodKey(int key)
+{
+	return (key >= Qt::Key_Kanji && key <= Qt::Key_Eisu_toggle) || (key >= Qt::Key_Hangul && key <= Qt::Key_Hangul_Special) || key == Qt::Key_Codeinput
+		|| key == Qt::Key_SingleCandidate || key == Qt::Key_MultipleCandidate || key == Qt::Key_PreviousCandidate || key == Qt::Key_Mode_switch;
+}
+
 // Turns a key press into one chord; modifier-only presses give an empty one.
 QKeyCombination chordOf(const QKeyEvent *event)
 {
 	const int key = event->key();
-	if (key == Qt::Key_Control || key == Qt::Key_Shift || key == Qt::Key_Alt || key == Qt::Key_Meta || key == Qt::Key_unknown) {
+	if (key == Qt::Key_Control || key == Qt::Key_Shift || key == Qt::Key_Alt || key == Qt::Key_Meta || key == Qt::Key_unknown || isInputMethodKey(key)) {
 		return QKeyCombination(Qt::Key_unknown);
 	}
 	return QKeyCombination(event->modifiers() & ~Qt::KeypadModifier, Qt::Key(key == Qt::Key_Backtab ? Qt::Key_Tab : key));
@@ -76,7 +90,7 @@ QKeySequence captureKeys(QWidget *parent, const QString &command, const QList<QA
 	QKeySequence result;
 	const auto update = [&] {
 		result = chords.size() == 2 ? QKeySequence(chords[0], chords[1]) : chords.size() == 1 ? QKeySequence(chords[0]) : QKeySequence();
-		field->setText(result.toString(QKeySequence::NativeText));
+		field->setText(Keybindings::displayText(result));
 		QStringList users;
 		for (const QAction *a : commands) {
 			if (a != self && !result.isEmpty() && Keybindings::effectiveKeys(a).contains(result)) {
@@ -113,6 +127,10 @@ QKeySequence captureKeys(QWidget *parent, const QString &command, const QList<QA
 			return true;
 		}
 		const QKeyCombination chord = chordOf(key);
+		if (isInputMethodKey(key->key())) {
+			conflict->setText(QCoreApplication::translate("KeybindingsPage", "The 한/영 and 한자 keys switch the input method, so they can't be used in shortcuts."));
+			return true;
+		}
 		if (chord.key() == Qt::Key_unknown) {
 			return true;
 		}
@@ -124,6 +142,8 @@ QKeySequence captureKeys(QWidget *parent, const QString &command, const QList<QA
 		return true;
 	};
 	field->installEventFilter(&filter);
+	// Letters typed with a Korean input method would arrive as Hangul, not as key A, B …
+	InputSource::englishWhileFocused(field, [] { return InputSource::wantedFor("shortcuts"); });
 	field->setFocus();
 	update();
 	return dialog.exec() == QDialog::Accepted ? result : QKeySequence();
@@ -145,8 +165,11 @@ KeybindingsPage::KeybindingsPage(const QList<QAction *> &commands, QWidget *pare
 	m_search->setClearButtonEnabled(true);
 	m_record = new QToolButton(this);
 	m_record->setText(tr("Record Keys"));
-	m_record->setToolTip(tr("Search by pressing a key combination"));
+	m_record->setToolTip(tr("Search by pressing a key combination (Alt+K)"));
 	m_record->setCheckable(true);
+	auto *recordKey = new QShortcut(QKeySequence(QStringLiteral("Alt+K")), this);
+	recordKey->setContext(Qt::WidgetWithChildrenShortcut);
+	connect(recordKey, &QShortcut::activated, m_record, &QToolButton::toggle);
 	auto *openJson = new QPushButton(tr("Open keybindings.json"), this);
 	header->addWidget(title);
 	header->addSpacing(12);
@@ -154,6 +177,30 @@ KeybindingsPage::KeybindingsPage(const QList<QAction *> &commands, QWidget *pare
 	header->addWidget(m_record);
 	header->addWidget(openJson);
 	outer->addLayout(header);
+
+	// "What does this key do?" is the usual question here: point at the recorder.
+	if (!QSettings().value(QStringLiteral("keybindings/recordHintClosed")).toBool()) {
+		auto *hint = new QFrame(this);
+		hint->setObjectName(QStringLiteral("SettingRow"));
+		auto *hintLayout = new QHBoxLayout(hint);
+		hintLayout->setContentsMargins(10, 6, 6, 6);
+		auto *text = new QLabel(tr("Tip: press Record Keys (Alt+K) and then the keys, to see which command they run and whether they are free."), hint);
+		text->setWordWrap(true);
+		auto *start = new QPushButton(tr("Record Keys"), hint);
+		start->setObjectName(QStringLiteral("Primary"));
+		auto *close = new QToolButton(hint);
+		close->setIcon(RYTE_THEME.icon(QStringLiteral("close")));
+		close->setAutoRaise(true);
+		hintLayout->addWidget(text, 1);
+		hintLayout->addWidget(start);
+		hintLayout->addWidget(close);
+		outer->addWidget(hint);
+		connect(start, &QPushButton::clicked, this, [this] { m_record->setChecked(true); });
+		connect(close, &QToolButton::clicked, hint, [hint] {
+			QSettings().setValue(QStringLiteral("keybindings/recordHintClosed"), true);
+			hint->hide();
+		});
+	}
 
 	m_count = new QLabel(this);
 	m_count->setObjectName(QStringLiteral("Muted"));
@@ -182,6 +229,12 @@ KeybindingsPage::KeybindingsPage(const QList<QAction *> &commands, QWidget *pare
 		}
 	});
 	connect(m_record, &QToolButton::toggled, this, [this](bool on) {
+		// The search field keeps the focus, so switch the input method here too.
+		if (on && InputSource::wantedFor("shortcuts")) {
+			InputSource::selectEnglish(m_search);
+		} else if (!on) {
+			InputSource::restore(m_search);
+		}
 		m_recorded = QKeySequence();
 		m_search->clear();
 		m_search->setPlaceholderText(on ? tr("Press a key combination") : tr("Type to search in commands and keys"));
@@ -189,6 +242,7 @@ KeybindingsPage::KeybindingsPage(const QList<QAction *> &commands, QWidget *pare
 		filter();
 	});
 	m_search->installEventFilter(this);
+	InputSource::englishWhileFocused(m_search, [this] { return m_record->isChecked() && InputSource::wantedFor("shortcuts"); });
 	connect(openJson, &QPushButton::clicked, this, [this] { emit openFileRequested(Keybindings::filePath()); });
 	connect(m_tree, &QTreeWidget::itemActivated, this, [this](QTreeWidgetItem *item) {
 		if (QAction *a = actionOf(item)) {
@@ -237,7 +291,7 @@ void KeybindingsPage::rebuild()
 
 void KeybindingsPage::filter()
 {
-	const QString text = m_search->text().trimmed();
+	const QString text = ImeText::liveText(m_search).trimmed();
 	int shown = 0;
 	for (int i = 0; i < m_tree->topLevelItemCount(); ++i) {
 		QTreeWidgetItem *item = m_tree->topLevelItem(i);
@@ -254,7 +308,7 @@ void KeybindingsPage::filter()
 				}
 			}
 		} else if (!text.isEmpty()) {
-			match = item->text(0).contains(text, Qt::CaseInsensitive) || item->text(1).contains(text, Qt::CaseInsensitive)
+			match = Hangul::contains(item->text(0), text) || item->text(1).contains(text, Qt::CaseInsensitive)
 				|| a->property("commandId").toString().contains(text, Qt::CaseInsensitive);
 		}
 		item->setHidden(!match);

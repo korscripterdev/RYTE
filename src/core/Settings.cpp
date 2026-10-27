@@ -12,6 +12,8 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QDateTime>
+#include <QDir>
 #include <QSaveFile>
 #include <QSettings>
 #include <QStandardPaths>
@@ -97,10 +99,30 @@ QJsonValue toJson(const QVariant &v, const QString &type)
 	return v.toString();
 }
 
+// Copies settings.json into SettingsBackups/settings-<time>.json before it changes, at most every
+// 30 seconds (a slider dragged through ten values is one change), keeping the last 10.
+void backupBeforeWrite()
+{
+	static qint64 last = 0;
+	const qint64 now = QDateTime::currentSecsSinceEpoch();
+	if (now - last < 30 || !QFile::exists(filePath())) {
+		return;
+	}
+	last = now;
+	const QString dir = backupFolder();
+	QDir().mkpath(dir);
+	QFile::copy(filePath(), QStringLiteral("%1/settings-%2.json").arg(dir, QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd-HHmmss"))));
+	QStringList files = QDir(dir).entryList({ QStringLiteral("settings-*.json") }, QDir::Files, QDir::Name);
+	while (files.size() > 10) {
+		QFile::remove(dir + QLatin1Char('/') + files.takeFirst());
+	}
+}
+
 void write()
 {
 	State &s = state();
 	s.writing = true;
+	backupBeforeWrite();
 	QSaveFile f(filePath());
 	if (f.open(QIODevice::WriteOnly)) {
 		f.write(QJsonDocument(s.values).toJson(QJsonDocument::Indented));
@@ -272,6 +294,11 @@ bool isSetInWorkspace(const QString &key, const QString &languageId)
 		return true;
 	}
 	return s.workspace.contains(key);
+}
+
+QString backupFolder()
+{
+	return QFileInfo(filePath()).absolutePath() + QStringLiteral("/SettingsBackups");
 }
 
 QString filePath()

@@ -29,7 +29,7 @@ La fenêtre est composée de panneaux arrondis :
 
 - **Barre d’activité** (à gauche) : Explorateur, Recherche, Contrôle de code source, Projet, Exécuter et déboguer, et en bas le Theme Studio et les Paramètres. Cliquez à nouveau sur l’icône active pour masquer la barre latérale.
 - **Barre latérale principale** : la vue choisie dans la barre d’activité.
-- **Zone d’édition** : les onglets des fichiers ouverts. Fractionnez-la avec Ctrl+\ pour voir des fichiers côte à côte ; chaque partie est un *groupe d’éditeurs*.
+- **Zone d’édition** : les onglets des fichiers ouverts. Fractionnez-la avec Ctrl+\ pour voir des fichiers côte à côte ; chaque partie est un *groupe d’éditeurs*. Faites glisser un onglet ou des fichiers vers le bord gauche, droit, haut ou bas d’un éditeur pour le fractionner de ce côté.
 - **Barre latérale secondaire** : le plan du fichier actuel.
 - **Panneau** : Terminal, Sortie, Problèmes, Références et Console de débogage.
 - **Barre d’état** : branche Git, problèmes, position du curseur, retrait, encodage, langage, interpréteur Python, état du serveur de langage et thème. Cliquez sur un élément pour agir.
@@ -40,9 +40,16 @@ Les quatre boutons en haut à droite affichent ou masquent la barre latérale pr
 
 ## Onglets
 
-Glissez les onglets pour les réorganiser. Clic droit : Fermer, Fermer les autres, Fractionner à droite, Copier le chemin et Révéler dans l’explorateur. Un point (●) signale des modifications non enregistrées. Ctrl+Tab et Ctrl+Shift+Tab changent d’onglet ; Ctrl+W en ferme un.
+Glissez les onglets pour les réorganiser ; sortis de la barre et déposés sur un autre groupe ils y sont déplacés, déposés sur le bord d’un éditeur ils le fractionnent. Clic droit : Fermer, Fermer les autres, Fractionner à droite, Copier le chemin et Révéler dans l’explorateur. Un point (●) signale des modifications non enregistrées. Ctrl+PgDown et Ctrl+PgUp changent d’onglet ; Ctrl+W en ferme un.
 
 Ctrl+K Ctrl+W ferme tous les éditeurs et Ctrl+K U ferme ceux qui sont enregistrés. **Ctrl+Shift+T** rouvre le dernier éditeur fermé. **Ctrl+R** (Ouvrir les éléments récents) liste les dossiers et fichiers récents ; Fichier › Nouvelle fenêtre (Ctrl+Shift+N) ouvre une autre fenêtre.
+
+## Emplacements récents, onglets de notes et modifications non enregistrées
+
+- **Ctrl+Tab** (Contrôle+Tab sur macOS) affiche les derniers endroits modifiés avec un aperçu du code. Gardez Ctrl enfoncé et appuyez sur Tab pour descendre (Maj+Tab pour monter) ; relâchez pour y aller.
+- Les **onglets de notes** (Fichier › Nouvel onglet de notes…) sont des notes que RYTE garde pour vous sans fichier. Choisissez un langage pour la coloration ; elles reviennent après un redémarrage. *Ouvrir un onglet de notes…* les liste et *Supprimer l’onglet de notes* en efface un.
+- **Hot exit** : RYTE se ferme sans demander pour les modifications non enregistrées et les restaure au prochain démarrage, fichiers sans titre compris (*Fichiers › Hot Exit*).
+- **Glisser-déposer** : déposez des fichiers sur un éditeur pour les ouvrir, sur un bord pour les ouvrir dans un nouveau fractionnement. Avec **Maj** enfoncée, leurs chemins (relatifs au fichier) sont insérés à cet endroit ; déposés sur le terminal, leurs chemins sont saisis entre guillemets.
 
 ## Palette de commandes et ouverture rapide
 
@@ -50,6 +57,8 @@ Ctrl+K Ctrl+W ferme tous les éditeurs et Ctrl+K U ferme ceux qui sont enregistr
 - **Ctrl+Shift+P** — exécuter n’importe quelle commande.
 - **Ctrl+Shift+O** — aller à un symbole (fonction, classe…) du fichier actuel.
 - **Ctrl+G** — aller à une ligne.
+- Le coréen se cherche avec les seules consonnes initiales : `ㅍㅇㅇㄱ` trouve *파일 열기* (palette de commandes, ouverture rapide et paramètres).
+- Pendant l’enregistrement d’un raccourci, et dans la palette de commandes quand l’interface n’est pas en coréen, la méthode de saisie passe en anglais puis revient (*Workbench › Passer en saisie anglaise*).
 
 La zone de recherche en haut de la fenêtre (*centre de commandes*) ouvre aussi l’ouverture rapide.
 
@@ -122,9 +131,107 @@ Pendant le défilement, les lignes qui ouvrent la classe, la fonction et les blo
 
 ## Encodages, fins de ligne et EditorConfig
 
-- Cliquez sur l'encodage dans la barre d'état pour **Rouvrir avec l'encodage** ou **Enregistrer avec l'encodage** : UTF-8, UTF-8 avec BOM, UTF-16, Windows 1252, ISO 8859-1/15, EUC-KR, Shift JIS, GBK, Big5 et d'autres. Avec *Deviner l'encodage*, les fichiers qui ne sont pas de l'UTF-8 valide s'ouvrent avec l'encodage du système.
+- Cliquez sur l'encodage dans la barre d'état pour **Rouvrir avec l'encodage** ou **Enregistrer avec l'encodage** : UTF-8, UTF-8 avec BOM, UTF-16, Windows 1252, ISO 8859-1/15, EUC-KR, Shift JIS, GBK, Big5 et d'autres. Avec *Deviner l'encodage*, un fichier qui n'est pas de l'UTF-8 valide s'ouvre dans l'encodage qui correspond le mieux à ses octets, et un avis l'indique.
 - Cliquez sur LF/CRLF pour changer les fins de ligne et sur la mise en retrait pour passer des tabulations aux espaces, changer la taille ou la redétecter.
 - Les fichiers **.editorconfig** sont respectés : `indent_style`, `indent_size`, `tab_width`, `end_of_line`, `charset`, `trim_trailing_whitespace` et `insert_final_newline` (*Fichiers › EditorConfig*).
+
+# Petits conforts
+
+## Onglets et groupes
+
+- Un clic dans l’explorateur ouvre un **onglet d’aperçu** (titre en italique) que le clic suivant réutilise ; double-cliquez, modifiez ou appuyez sur Ctrl+K Entrée pour le garder (*Workbench › Onglets d’aperçu*).
+- Le clic du milieu ferme un onglet ; un double-clic ou clic du milieu sur la zone vide de la barre crée un fichier. Ctrl/⌘+clic et Maj+clic sélectionnent plusieurs onglets à fermer ou glisser ensemble.
+- Les fichiers de même nom affichent le dossier qui les distingue (`index.ts · src`). Survolez un onglet pour voir les premières lignes du fichier.
+- Clic droit sur un onglet : **couleur d’onglet**, *Verrouiller le groupe* (les nouveaux éditeurs s’ouvrent ailleurs), *Ouvrir dans une nouvelle fenêtre* (ou faites glisser l’onglet hors de la fenêtre) et *Fractionner vers le bas*. Les onglets épinglés n’affichent que leur icône.
+- Le bouton ▾ liste les onglets d’un groupe. Ctrl+1…9 vont à un onglet (9 est le dernier). Double-cliquez sur la ligne entre groupes pour les égaliser ; *Inverser la disposition de l’éditeur* (Maj+Alt+0) échange lignes et colonnes.
+- Paramètres *Workbench* : onglets sur plusieurs lignes, onglets de même largeur, limite d’éditeurs ouverts, agrandir le groupe actif. La disposition revient après un redémarrage et Ctrl+Maj+T rouvre un groupe fermé.
+
+## Aides à la saisie
+
+- Les parenthèses et guillemets fermés pour vous restent pâles jusqu’à ce que vous les dépassiez ; le bouton { } de la barre d’état active ou désactive la fermeture automatique.
+- Entrée dans une chaîne la coupe comme le langage joint les chaînes ; Entrée dans un commentaire le prolonge. Les lignes vides perdent l’indentation laissée dessus.
+- Ctrl+; ajoute ou retire `;` en fin de ligne. *Ranger les virgules finales* et *Réindenter la sélection* rangent listes et blocs collés.
+- Les fautes de frappe courantes sont corrigées pendant la saisie (`teh` → `the`) ; Annuler rend ce que vous avez tapé. Ajoutez les vôtres dans *Éditeur › Corrections personnelles*.
+- *Éditeur › Étapes d’annulation* annule mot par mot ou par pause ; *Fichier › Historique d’annulation…* revient à n’importe quelle étape. *Rétablir le fichier* peut lui-même être annulé.
+- Le bouton **AB** du remplacement conserve la casse : `foo` → `bar`, `Foo` → `Bar`, `FOO` → `BAR`.
+
+## Copier et coller
+
+- Ctrl+C sans sélection fait clignoter la ligne copiée. Le code copié garde ses couleurs syntaxiques dans les documents et les mails. *Copier sans indentation* et *Copier une référence…* (chemin:ligne, Markdown, lien distant) sont dans Outils › Fichiers.
+- Après un collage, un petit bouton propose : texte brut, indentation ajustée ou d’origine, en chaîne ou **JSON en types** (TypeScript, Python, Go, Rust, C#, Java, Kotlin, Swift, C++).
+- En Markdown, coller un lien sur du texte sélectionné donne `[texte](lien)`, les cellules de tableur deviennent un tableau et le texte mis en forme du web devient du Markdown.
+- Les fichiers copiés dans le gestionnaire de fichiers se collent comme chemins relatifs dans l’éditeur et comme fichiers dans l’explorateur (Ctrl+C / Ctrl+V y copient des fichiers).
+
+## Copier, coller et glisser : la suite
+
+- Avec plusieurs curseurs, coller autant de lignes que de curseurs donne une ligne à chacun. Une capture collée dans Markdown demande un nom de fichier ; un texte collé qui ressemble à un mot de passe ou une clé d’API déclenche un avertissement.
+- **Alt+déposer** un fichier source sur du code insère sa ligne `#include` / `import` / `require` ; des images déposées sur du HTML ou du CSS deviennent `<img>` / `url()`. Glisser du texte sélectionné montre où il atterrit ; avec Alt il est copié au lieu d’être déplacé. Un onglet déposé sur le terminal tape son chemin, sur le Finder / l’Explorateur il copie le fichier. Du texte glissé sur un dossier de l’explorateur devient un nouveau fichier.
+- Les **codes couleur** (`#e53935`, `rgb()`, `hsl()`) ont une petite pastille devant ; un clic choisit une couleur et le code suit dans la même notation (*Éditeur › Pastilles de couleur*).
+
+## S’y retrouver
+
+- Ctrl+F avec plusieurs lignes sélectionnées ne cherche que dedans (≡). La barre de recherche affiche `3 / 27`, la barre de défilement marque les résultats et les problèmes et montre au survol le code à cet endroit. La barre de recherche se déplace et garde ses options par fichier. Deux fois Échap efface les surlignages.
+- Après « Aller à la définition », `← fichier:ligne` dans la barre d’état ramène en arrière ; un clic sur `Ligne, Col` ouvre Aller à la ligne. F8 / Maj+F8 affichent le problème sous sa ligne. Alt+F3 / Maj+Alt+F3 vont à l’occurrence suivante / précédente du mot.
+- Ctrl+P liste d’abord les fichiers récents et comprend `main.cpp:42`, `main.cpp@run` et des bouts de chemin comme `ui/main`. Dans Aller au symbole (Ctrl+Maj+O), `:` regroupe par type. Ctrl+Maj+; place le clavier dans le fil d’Ariane. Un clic sur une ligne figée va à la fin du bloc, Ctrl+clic à son début.
+- La recherche (Ctrl+Maj+F) a des puces pour les fichiers ouverts, les fichiers modifiés et le dossier actuel ; un double-clic sur un résultat modifie la ligne sur place. Les lignes modifiées depuis l’ouverture du fichier ont une fine marque dans la marge.
+
+## Fichiers
+
+- Dans l’explorateur, tapez pour aller à un nom (consonnes initiales coréennes comprises) et appuyez sur **Espace** pour un aperçu sans onglet. Les nouveaux fichiers proposent l’extension habituelle du dossier ; renommer sélectionne le nom sans l’extension. Clic droit : *Dupliquer*, *Tout déplier / replier*, *Ajouter aux favoris*, *Convertir* fins de ligne ou encodage. Les boutons du haut replient les dossiers, montrent les fichiers cachés et exclus, suivent le fichier actif et changent le tri (aussi par taille). Plusieurs fichiers sélectionnés font apparaître une barre Copier, Comparer, Indexer et Corbeille. Les fichiers modifiés depuis peu ont un point.
+- Renommer un fichier propose de mettre à jour les lignes d’import qui le nomment. Ouvrir un fichier hors de l’espace de travail propose d’ajouter son dossier. Les gros fichiers peuvent s’ouvrir en lecture seule. Les fichiers en lecture seule montrent 🔒 et s’enregistrent avec *Enregistrer sous*. Si un fichier change sur le disque alors que vous avez des modifications non enregistrées, une barre propose Comparer, Garder les miennes et Prendre la version du disque. L’enregistrement recrée un dossier supprimé.
+
+## Plus d’aides à l’édition
+
+- **Ctrl+Alt+'** fait tourner les guillemets de la chaîne sous le curseur (' → " → `) en corrigeant les échappements. *Changer les crochets ou guillemets autour…* remplace `( )` par `[ ]`, `" "`, etc. ; *Retirer les crochets ou guillemets autour* les supprime. **Ctrl+Alt+I** sélectionne l’intérieur des crochets ou guillemets les plus proches, et une seconde fois les inclut.
+- **Ctrl+Alt+T** (*Basculer la valeur*) inverse la valeur sous le curseur : `true` ↔ `false`, `on` ↔ `off`, `left` ↔ `right`, `==` ↔ `!=`, `&&` ↔ `||` … (ajoutez les vôtres dans *Éditeur › Valeurs à basculer personnelles*). *Dupliquer et commenter l’original* garde une copie commentée au-dessus. *Entourer avec…* encadre les lignes sélectionnées par `if`, `for`, `try`, une région ou une balise selon le langage du fichier.
+- **Macros** : Ctrl+Alt+R démarre et arrête l’enregistrement de la saisie dans l’éditeur (la barre d’état affiche ● pendant l’enregistrement), Ctrl+Alt+P la rejoue en une seule étape d’annulation.
+- Déplacements : Ctrl+Alt+← / → (⌃⌥ sur macOS) avancent par parties de mots camelCase et snake_case ; avec Maj ils sélectionnent, avec Retour arrière / Suppr ils effacent. Ctrl+↑ / ↓ (⌃Page préc. / ⌃Page suiv. sur macOS) font défiler d’une ligne sans bouger le curseur. Ctrl+K L place la ligne du curseur au centre, en haut puis en bas. Atteindre la ligne (Ctrl+G) accepte aussi `50%`, `+10`, `-5` et `$`.
+- Repli : Ctrl+K Ctrl+1 … 5 replient ce niveau, Ctrl+K Ctrl+/ replie les commentaires de bloc, Ctrl+K Ctrl+- replie tout sauf autour du curseur, Ctrl+K Ctrl+L bascule le repli sous le curseur. Ctrl+K Ctrl+P va à la ligne qui ouvre le bloc englobant.
+- Atteindre : Alt+F5 / Maj+Alt+F5 vers la modification suivante / précédente (Git), Ctrl+F8 / Ctrl+Maj+F8 vers l’erreur suivante / précédente seulement, **Alt+O** entre en-tête et source C/C++, *Atteindre le fichier de test ou d’implémentation* entre `foo.ts` et `foo.test.ts`, `util.py` et `test_util.py` …
+- Paramètres : *Descendre après avoir commenté*, *Mettre en forme au collage*, *Nettoyer uniquement les lignes modifiées*, *Conversions de nombres au survol* (hexadécimal, binaire, octal et caractère), *Mode concentration* (assombrit tout sauf le bloc du curseur).
+
+## Plus pour les fichiers, le terminal et Git
+
+- Menu Fichier : *Nouveau fichier depuis le presse-papiers* (le langage est deviné), *Nouveau fichier à côté du fichier actif…*, *Rouvrir un éditeur fermé…* (une liste), *Ouvrir avec l’application par défaut*, *Copier le contenu du fichier* (aussi sur les onglets et dans l’Explorateur), *Comparer la sélection avec le presse-papiers*, *Imprimer…* et *Exporter en HTML…*. Enregistrer un fichier sans titre propose un nom tiré de son premier titre, de sa classe ou de sa première ligne.
+- Édition › *Copier le code comme image* / *Enregistrer le code comme image…* dessinent la sélection (ou un fichier court) avec ses couleurs. Affichage › *Basculer toujours au premier plan*, *Basculer le panneau agrandi* (ou double-clic sur un onglet du panneau).
+- Dans le terminal, **Ctrl+F** recherche dans la sortie, historique compris. *Terminal : ouvrir la sortie dans l’éditeur*, *enregistrer la sortie sous…* et *insérer le chemin du fichier actif* sont dans le menu Terminal.
+- La barre d’état indique qui a modifié en dernier la ligne du curseur et quand (cliquez pour voir le commit). Menu Git : *afficher le commit de la ligne actuelle*, *copier le hash du commit*, *indexer / retirer de l’index le fichier actuel*, *abandonner les modifications du fichier actuel*, *indexer les lignes sélectionnées* (seulement les modifications touchant la sélection), *comparer le fichier avec une branche…*. Édition › *Tout corriger* demande au serveur de langage ses corrections automatiques.
+
+## Barre d’état, palette et panneaux
+
+- Sélectionner un mot affiche combien de fois il apparaît dans le fichier. *Minuteur de concentration : démarrer / arrêter* décompte 25 minutes de concentration puis une pause (durées dans *Workbench*) ; cliquez sur le temps pour les options.
+- Dans la palette de commandes, `=` suivi d’un calcul (`=1920/3`) affiche le résultat ; Entrée le copie.
+- Rechercher (Ctrl+F) : **Alt+Entrée** place un curseur sur chaque occurrence ; ⋯ copie les occurrences ou les lignes correspondantes. Le panneau Problèmes a un filtre, un bouton erreurs seulement et *Copier tous les problèmes* ; le menu contextuel du panneau Sortie l’ouvre dans un éditeur, copie tout, active le retour à la ligne ou l’efface.
+- *Atteindre › Nommer ce signet…* donne au signet un nom affiché dans la liste des signets.
+
+# Données, HTTP, tests et sessions
+
+## Tableaux, arbres JSON, octets et bases de données
+
+- *Affichage › Ouvrir comme tableau (CSV / TSV)* affiche le fichier actif en tableau à côté. Triez en cliquant sur un en-tête (les nombres sont triés comme des nombres), filtrez toutes les colonnes ou une seule, changez le séparateur et le fait que la première ligne soit un en-tête. Modifier une cellule ne change que ce champ dans le fichier ; l’état affiche la somme et la moyenne des nombres sélectionnés. *Copier en TSV* et *Afficher la ligne dans la source* sont dans le menu contextuel.
+- *Affichage › Ouvrir comme arbre (JSON)* affiche le JSON (commentaires et virgules finales acceptés) en arbre. Recherchez avec suivant / précédent, copiez le chemin (`$.items[0].name`), la valeur ou la clé, modifiez une valeur ou allez-y dans la source. Tant que le texte est invalide, le dernier arbre valide reste affiché avec l’erreur.
+- Les fichiers binaires s’ouvrent dans l’**éditeur hexa** (aussi *Ouvrir dans l’éditeur hexa* sur tout fichier). Tapez des chiffres hexa ou, après **Tab**, du texte ; les octets modifiés sont colorés jusqu’à l’enregistrement. Ctrl+F cherche de l’hexa ou du texte, Ctrl+G va à un décalage ; l’inspecteur lit les octets au curseur en entiers, flottants et UTF-8, petit ou gros boutiste. Les fichiers de plus de 512 Mo s’ouvrent en lecture seule.
+- Les fichiers `.db`, `.sqlite` et `.sqlite3` s’ouvrent comme **base de données** : tables, vues et index avec le nombre de lignes ; l’onglet Données filtre par clause WHERE et modifie les lignes (*Enregistrer les modifications* / *Rétablir*), Structure montre les colonnes et le SQL, et l’onglet SQL exécute l’instruction au curseur avec **Ctrl+Entrée**.
+
+## Requêtes HTTP
+
+- Dans un fichier `.http` ou `.rest`, écrivez `MÉTHODE URL`, les en-têtes, une ligne vide et le corps ; séparez les requêtes par `###`. `@nom = valeur` définit une variable utilisée comme `{{nom}}` ; `{{$uuid}}`, `{{$timestamp}}`, `{{$randomInt}}`, `{{$processEnv NOM}}` et `{{$dotenv NOM}}` sont intégrés, et `< fichier.json` envoie un fichier comme corps.
+- Cliquez sur ▶ en haut à droite de l’éditeur ou appuyez sur **Ctrl+Alt+Entrée** pour envoyer la requête au curseur. La réponse s’ouvre à côté avec statut, durée et taille ; le JSON est mis en forme et les images sont affichées. *Copier la requête en curl* et *Coller curl comme requête* convertissent dans les deux sens.
+
+## Graphe Git et rebase interactif
+
+- *Git › Afficher le graphe* dessine les branches en couloirs avec les étiquettes de branches et de tags. Recherchez, affichez toutes les branches ou seulement la courante, et choisissez un commit pour voir son message et ses fichiers modifiés (double-clic sur un fichier pour le diff). Clic droit sur un commit pour le checkout, créer une branche ou un tag, cherry-pick, revert, reset (soft / mixed / hard) ou lancer un rebase depuis là.
+- *Git › Rebase interactif…* liste les commits après la base choisie. Changez chaque action (pick, reword, squash, fixup, drop) avec la liste ou les touches p r s f d, et déplacez les commits avec **Alt+↑ / ↓**. Les modifications non commitées sont mises de côté puis restaurées. Si un conflit arrête le rebase, résolvez-le puis utilisez *Continuer le rebase*, *Ignorer le commit du rebase* ou *Abandonner le rebase*.
+
+## Scripts et tests
+
+- La section **SCRIPTS** de l’Explorateur liste les scripts de package.json (lancés avec npm, pnpm, yarn ou bun selon le fichier de verrouillage), Makefile, justfile, Taskfile, composer.json et deno.json, plus les commandes cargo et go. Double-cliquez pour lancer dans le terminal ; *Exécuter un script…* en choisit un dans la palette.
+- Le panneau **Tests** trouve les tests pytest, Go, Rust, Jest / Vitest et CTest. Lancez tout, un fichier ou un test, relancez avec *Relancer les tests en échec*, et sélectionnez un test pour voir sa sortie. À la fin, une notification donne les totaux.
+
+## Sessions
+
+- *Fichier › Sessions › Enregistrer les onglets sous…* enregistre les onglets ouverts et la disposition sous un nom ; *Changer…* ferme les onglets et ouvre ceux de la session, *Supprimer…* en efface une.
+- Avec *Les onglets suivent la branche Git* (activé par défaut), changer de branche garde les onglets de la branche quittée et rouvre ceux que vous aviez sur l’autre.
 
 # Menu Outils
 
@@ -282,6 +389,7 @@ Récupération automatique, tirage avec rebase, avertissement de longueur du mes
 - **Remise (stash)** : menu Git › Remiser, Remiser (avec les fichiers non suivis), Appliquer et supprimer la dernière remise, et Appliquer / Appliquer et supprimer / Supprimer une remise… pour en choisir une. *Git : Extraire vers…* passe à une branche ou en crée une.
 - **Conflits de fusion** : les blocs en conflit sont surlignés avec *Accepter la modification actuelle | Accepter la modification entrante | Accepter les deux modifications | Comparer les modifications* au-dessus. Le menu Git accepte aussi tout un côté et passe au conflit suivant ou précédent.
 - Cliquez sur un fichier modifié pour l'ouvrir dans l'éditeur de différences.
+- Cliquez sur la branche (par exemple `main*`) dans la barre d’état pour voir les fichiers modifiés avec les lignes ajoutées et supprimées ; cliquez sur l’un d’eux pour ouvrir ses différences.
 
 # Recherche
 
@@ -333,7 +441,7 @@ Les fichiers audio et vidéo se lisent dans RYTE.
 
 # Aperçu Markdown
 
-Avec un fichier Markdown ouvert, Ctrl+Shift+V ouvre un aperçu en direct à côté. Police, taille et marges : Paramètres › Markdown.
+Avec un fichier Markdown ouvert, Ctrl+Shift+V ouvre un aperçu en direct à côté. Police, taille et marges : Paramètres › Markdown. Collez une capture d’écran ou déposez des images dans un fichier Markdown pour les enregistrer dans un dossier `assets/` à côté et insérer des liens `![](assets/…)` (*Markdown › Dossier d’images*).
 
 # Aperçu HTML
 

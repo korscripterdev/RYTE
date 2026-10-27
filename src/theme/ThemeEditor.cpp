@@ -173,9 +173,11 @@ ThemeEditor::ThemeEditor(QWidget *parent)
 	split->setStretchFactor(1, 2);
 	root->addWidget(split, 1);
 
+	// At most one preview per frame while a slider or the color picker is dragged; the
+	// application style sheet catches up when the edits pause (see ThemeManager::setTheme).
 	m_applyTimer.setSingleShot(true);
-	m_applyTimer.setInterval(40);
-	connect(&m_applyTimer, &QTimer::timeout, this, [this] { RYTE_THEME.setTheme(m_working, false); });
+	m_applyTimer.setInterval(16);
+	connect(&m_applyTimer, &QTimer::timeout, this, [this] { RYTE_THEME.setTheme(m_working, false, true); });
 
 	connect(m_themes, &QComboBox::activated, this, [this](int index) {
 		const QString id = m_themes->itemData(index).toString();
@@ -236,7 +238,9 @@ void ThemeEditor::setDirty(bool dirty)
 void ThemeEditor::changed()
 {
 	setDirty(true);
-	m_applyTimer.start();
+	if (!m_applyTimer.isActive()) {
+		m_applyTimer.start();
+	}
 }
 
 QWidget *ThemeEditor::section(QVBoxLayout *parent, const QString &title, const QString &subtitle)

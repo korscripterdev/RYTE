@@ -139,6 +139,7 @@ void VtScreen::reset()
 
 void VtScreen::clearScrollback()
 {
+	m_dropped += m_scrollback.size();
 	m_scrollback.clear();
 }
 
@@ -147,6 +148,7 @@ void VtScreen::setScrollbackLimit(int lines)
 	m_scrollbackLimit = qMax(100, lines);
 	while (m_scrollback.size() > m_scrollbackLimit) {
 		m_scrollback.removeFirst();
+		++m_dropped;
 	}
 }
 
@@ -247,6 +249,7 @@ void VtScreen::resize(int columns, int rows)
 	}
 	while (m_scrollback.size() > m_scrollbackLimit) {
 		m_scrollback.removeFirst();
+		++m_dropped;
 	}
 }
 
@@ -590,6 +593,7 @@ void VtScreen::scrollUp(int top, int bottom, int count)
 			m_scrollback << removed;
 			if (m_scrollback.size() > m_scrollbackLimit) {
 				m_scrollback.removeFirst();
+				++m_dropped;
 			} else if (onLinesScrolledOff) {
 				onLinesScrolledOff(1);
 			}

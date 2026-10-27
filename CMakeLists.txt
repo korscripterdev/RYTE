@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(RYTE
-	VERSION 0.10.0
+	VERSION 0.16.0
 	DESCRIPTION "RYTE - a fast, native code editor"
 	LANGUAGES C CXX)
 
@@ -26,6 +26,10 @@ find_package(Qt6 6.7 QUIET COMPONENTS Multimedia MultimediaWidgets)
 find_package(Qt6 6.7 QUIET COMPONENTS WebEngineWidgets)
 # PDF viewer (PDFium). Optional too.
 find_package(Qt6 6.7 QUIET COMPONENTS PdfWidgets)
+# File › Print… (part of every Qt desktop install, but still optional).
+find_package(Qt6 6.7 QUIET COMPONENTS PrintSupport)
+# SQLite browser for .db / .sqlite files (Qt SQL with its SQLite driver). Optional.
+find_package(Qt6 6.7 QUIET COMPONENTS Sql)
 
 qt_standard_project_setup()
 
@@ -108,6 +112,10 @@ endif()
 if(NOT TARGET Qt6::PdfWidgets)
 	list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/pdf/")
 	message(STATUS "Qt PDF not found: PDF viewer disabled")
+endif()
+if(NOT TARGET Qt6::Sql)
+	list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/sql/")
+	message(STATUS "Qt SQL not found: SQLite browser disabled")
 endif()
 if(NOT TARGET Qt6::MultimediaWidgets)
 	list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/media/")
@@ -224,15 +232,25 @@ if(TARGET Qt6::MultimediaWidgets)
 	target_compile_definitions(ryte PRIVATE RYTE_HAS_MULTIMEDIA=1)
 endif()
 
+if(TARGET Qt6::Sql)
+	target_link_libraries(ryte PRIVATE Qt6::Sql)
+	target_compile_definitions(ryte PRIVATE RYTE_HAS_SQL=1)
+endif()
+
+if(TARGET Qt6::PrintSupport)
+	target_link_libraries(ryte PRIVATE Qt6::PrintSupport)
+	target_compile_definitions(ryte PRIVATE RYTE_HAS_PRINT=1)
+endif()
+
 if(RYTE_WOFF2)
 	target_link_libraries(ryte PRIVATE ryte_woff2 brotlidec)
 	target_compile_definitions(ryte PRIVATE RYTE_HAS_WOFF2=1)
 endif()
 
 if(WIN32)
-	target_link_libraries(ryte PRIVATE dwmapi shell32)
+	target_link_libraries(ryte PRIVATE dwmapi shell32 imm32) # imm32: English input switching (InputSource)
 elseif(APPLE)
-	target_link_libraries(ryte PRIVATE iconv) # legacy text encodings (TextCodec)
+	target_link_libraries(ryte PRIVATE iconv "-framework Carbon") # legacy text encodings (TextCodec), input sources (InputSource)
 endif()
 
 if(MSVC)

@@ -29,7 +29,7 @@ A janela é formada por painéis arredondados:
 
 - **Barra de atividades** (à esquerda): Explorador, Pesquisa, Controle do código-fonte, Projeto, Executar e Depurar, e embaixo o Theme Studio e as Configurações. Clique de novo no ícone ativo para ocultar a barra lateral.
 - **Barra lateral principal**: mostra a visão escolhida na barra de atividades.
-- **Área de edição**: abas dos arquivos abertos. Divida com Ctrl+\ para ver arquivos lado a lado; cada divisão é um *grupo de editores*.
+- **Área de edição**: abas dos arquivos abertos. Divida com Ctrl+\ para ver arquivos lado a lado; cada divisão é um *grupo de editores*. Arraste uma aba ou arquivos para a borda esquerda, direita, superior ou inferior de um editor para dividi-lo ali.
 - **Barra lateral secundária**: a estrutura do arquivo atual.
 - **Painel**: Terminal, Saída, Problemas, Referências e Console de Depuração.
 - **Barra de status**: branch do Git, problemas, posição do cursor, recuo, codificação, linguagem, interpretador Python, estado do servidor de linguagem e tema. Clique em um item para agir sobre ele.
@@ -40,9 +40,16 @@ Os quatro botões no canto superior direito alternam a barra lateral principal (
 
 ## Abas
 
-Arraste abas para reordená-las. Clique com o botão direito para Fechar, Fechar outros, Dividir à direita, Copiar caminho e Revelar no explorador. Um ponto (●) indica alterações não salvas. Ctrl+Tab e Ctrl+Shift+Tab trocam de aba; Ctrl+W fecha.
+Arraste abas para reordená-las; tire uma da barra e solte em outro grupo para movê-la, ou na borda de um editor para dividir. Clique com o botão direito para Fechar, Fechar outros, Dividir à direita, Copiar caminho e Revelar no explorador. Um ponto (●) indica alterações não salvas. Ctrl+PgDown e Ctrl+PgUp trocam de aba; Ctrl+W fecha.
 
 Ctrl+K Ctrl+W fecha todos os editores e Ctrl+K U fecha os salvos. **Ctrl+Shift+T** reabre o último editor fechado. **Ctrl+R** (Abrir recente) lista pastas e arquivos recentes; Arquivo › Nova janela (Ctrl+Shift+N) abre outra janela.
+
+## Locais recentes, abas de rascunho e alterações não salvas
+
+- **Ctrl+Tab** (Control+Tab no macOS) lista os últimos lugares que você editou, com uma prévia do código. Segure Ctrl e pressione Tab para descer (Shift+Tab para subir); solte para ir até lá.
+- **Abas de rascunho** (Arquivo › Nova aba de rascunho…) são notas que o RYTE guarda sem um arquivo. Escolha uma linguagem para ter cores de sintaxe; elas voltam depois de reiniciar. *Abrir aba de rascunho…* lista e *Excluir aba de rascunho* remove.
+- **Hot exit**: o RYTE fecha sem perguntar sobre alterações não salvas e as traz de volta na próxima inicialização, inclusive arquivos sem título (*Arquivos › Hot Exit*).
+- **Arrastar e soltar**: solte arquivos em um editor para abri-los, ou em uma borda para abri-los em uma nova divisão. Com **Shift** pressionado, os caminhos (relativos ao arquivo) são inseridos naquele ponto; soltos no terminal, os caminhos são digitados entre aspas.
 
 ## Paleta de comandos e abertura rápida
 
@@ -50,6 +57,8 @@ Ctrl+K Ctrl+W fecha todos os editores e Ctrl+K U fecha os salvos. **Ctrl+Shift+T
 - **Ctrl+Shift+P** — executa qualquer comando.
 - **Ctrl+Shift+O** — vai para um símbolo (função, classe…) do arquivo atual.
 - **Ctrl+G** — vai para uma linha.
+- O coreano pode ser buscado só pelas consoantes iniciais: `ㅍㅇㅇㄱ` encontra *파일 열기* (paleta de comandos, abertura rápida e configurações).
+- Ao gravar um atalho, e na paleta de comandos quando a interface não está em coreano, o método de entrada muda para inglês e volta depois (*Workbench › Mudar para entrada em inglês*).
 
 A caixa de pesquisa no topo da janela (*central de comandos*) também abre a abertura rápida.
 
@@ -122,9 +131,107 @@ Ao rolar, as linhas que abrem a classe, a função e os blocos atuais ficam no t
 
 ## Codificações, fim de linha e EditorConfig
 
-- Clique na codificação da barra de status para **Reabrir com codificação** ou **Salvar com codificação**: UTF-8, UTF-8 com BOM, UTF-16, Windows 1252, ISO 8859-1/15, EUC-KR, Shift JIS, GBK, Big5 e outras. Com *Adivinhar codificação* ativado, arquivos que não são UTF-8 válido abrem com a codificação do sistema.
+- Clique na codificação da barra de status para **Reabrir com codificação** ou **Salvar com codificação**: UTF-8, UTF-8 com BOM, UTF-16, Windows 1252, ISO 8859-1/15, EUC-KR, Shift JIS, GBK, Big5 e outras. Com *Adivinhar codificação* ativado, um arquivo que não é UTF-8 válido abre na codificação que melhor combina com os bytes, e um aviso informa qual.
 - Clique em LF/CRLF para mudar o fim de linha e no recuo para alternar entre tabulações e espaços, mudar o tamanho ou detectá-lo de novo.
 - Arquivos **.editorconfig** são seguidos: `indent_style`, `indent_size`, `tab_width`, `end_of_line`, `charset`, `trim_trailing_whitespace` e `insert_final_newline` (*Arquivos › EditorConfig*).
+
+# Conveniências
+
+## Abas e grupos
+
+- Um clique no explorador abre uma **aba de visualização** (título em itálico) que o próximo clique reutiliza; clique duplo, edição ou Ctrl+K Enter a mantêm (*Workbench › Abas de visualização*).
+- O clique do meio fecha uma aba; clique duplo ou do meio na área vazia da barra cria um arquivo novo. Ctrl/⌘+clique e Shift+clique selecionam várias abas para fechar ou arrastar juntas.
+- Arquivos com o mesmo nome mostram a pasta que os diferencia (`index.ts · src`). Passe o mouse sobre uma aba para ver as primeiras linhas do arquivo.
+- Clique com o botão direito numa aba: **cor da aba**, *Bloquear grupo* (editores novos abrem em outro), *Abrir em nova janela* (ou arraste a aba para fora da janela) e *Dividir para baixo*. Abas fixadas mostram só o ícone.
+- O botão ▾ lista as abas de um grupo. Ctrl+1…9 vão para uma aba (9 é a última). Clique duplo na linha entre grupos os iguala; *Inverter layout do editor* (Shift+Alt+0) troca linhas e colunas.
+- Configurações de *Workbench*: abas em várias linhas, abas da mesma largura, limite de editores abertos, ampliar o grupo ativo. A divisão volta após reiniciar e Ctrl+Shift+T reabre um grupo fechado.
+
+## Ajudas para digitar
+
+- Parênteses e aspas fechados para você ficam esmaecidos até você passar por eles; o botão { } da barra de status liga e desliga o fechamento automático.
+- Enter dentro de uma string a divide do jeito que a linguagem junta strings; Enter num comentário o continua. Linhas em branco perdem o recuo deixado nelas.
+- Ctrl+; põe ou tira `;` no fim das linhas. *Organizar vírgulas finais* e *Reindentar seleção* arrumam listas e blocos colados.
+- Erros de digitação conhecidos são corrigidos ao digitar (`teh` → `the`); Desfazer traz de volta o que você digitou. Adicione os seus em *Editor › Correções próprias*.
+- *Editor › Passos de desfazer* desfaz por palavra ou por pausa; *Arquivo › Histórico de desfazer…* volta a qualquer passo. *Reverter arquivo* também pode ser desfeito.
+- O botão **AB** de Substituir preserva maiúsculas: `foo` → `bar`, `Foo` → `Bar`, `FOO` → `BAR`.
+
+## Copiar e colar
+
+- Ctrl+C sem seleção faz a linha copiada piscar. O código copiado mantém as cores de sintaxe em documentos e e-mails. *Copiar sem recuo* e *Copiar referência…* (caminho:linha, Markdown, link remoto) ficam em Ferramentas › Arquivos.
+- Depois de colar, um botãozinho oferece: texto simples, recuo ajustado ou original, como string ou **JSON como tipos** (TypeScript, Python, Go, Rust, C#, Java, Kotlin, Swift, C++).
+- No Markdown, colar um link sobre texto selecionado cria `[texto](link)`, células de planilha viram tabela e texto formatado da web vira Markdown.
+- Arquivos copiados no gerenciador de arquivos são colados como caminhos relativos no editor e como arquivos no explorador (lá Ctrl+C / Ctrl+V copiam arquivos).
+
+## Mais copiar, colar e arrastar
+
+- Com vários cursores, colar tantas linhas quanto cursores dá a cada cursor sua linha. Uma captura colada no Markdown pede um nome de arquivo; texto colado que parece senha ou chave de API gera um aviso.
+- **Alt+soltar** um arquivo de código sobre o código insere a linha `#include` / `import` / `require`; imagens soltas em HTML ou CSS viram `<img>` / `url()`. Ao arrastar texto selecionado aparece onde ele cai; com Alt ele é copiado em vez de movido. Uma aba solta no terminal digita o caminho, no Finder / Explorador copia o arquivo. Texto arrastado para uma pasta do explorador vira um arquivo novo.
+- **Códigos de cor** (`#e53935`, `rgb()`, `hsl()`) têm uma pequena amostra na frente; clique para escolher uma cor e o código acompanha, na mesma notação (*Editor › Amostras de cor*).
+
+## Encontrando o caminho
+
+- Ctrl+F com várias linhas selecionadas busca só dentro delas (≡). A barra de busca mostra `3 / 27`, a barra de rolagem marca resultados e problemas e, ao passar o mouse, mostra o código naquela altura. A barra de busca pode ser arrastada e lembra suas opções por arquivo. Esc duas vezes limpa os destaques.
+- Depois de ir a uma definição, `← arquivo:linha` na barra de status leva de volta; clique em `Ln, Col` para ir a uma linha. F8 / Shift+F8 mostram o problema abaixo da linha. Alt+F3 / Shift+Alt+F3 vão para a próxima / anterior ocorrência da palavra.
+- Ctrl+P lista primeiro os arquivos recentes e entende `main.cpp:42`, `main.cpp@run` e pedaços de caminho como `ui/main`. Em Ir para símbolo (Ctrl+Shift+O), `:` agrupa por tipo. Ctrl+Shift+; leva o teclado à trilha de navegação. Um clique numa linha fixa vai ao fim do bloco; Ctrl+clique, ao início.
+- A Busca (Ctrl+Shift+F) tem chips para arquivos abertos, arquivos alterados e a pasta atual; clique duplo num resultado altera a linha ali mesmo. Linhas alteradas desde que o arquivo foi aberto têm uma marca fina na margem.
+
+## Arquivos
+
+- No explorador, digite para ir a um nome (consoantes iniciais coreanas também) e aperte **Espaço** para uma prévia sem abrir aba. Arquivos novos sugerem a extensão comum da pasta; renomear seleciona o nome sem a extensão. Clique direito: *Duplicar*, *Expandir / Recolher tudo*, *Adicionar aos favoritos*, *Converter* finais de linha ou codificação. Os botões no topo recolhem pastas, mostram arquivos ocultos e excluídos, seguem o arquivo ativo e mudam a ordem (também por tamanho). Com vários arquivos selecionados aparece uma barra com Copiar, Comparar, Preparar e Lixeira. Arquivos alterados há pouco ganham um ponto.
+- Renomear um arquivo oferece atualizar as linhas de import que o citam. Abrir um arquivo fora do workspace oferece adicionar a pasta dele. Arquivos grandes podem abrir somente leitura. Arquivos somente leitura mostram 🔒 e salvam com *Salvar como*. Se um arquivo muda no disco enquanto você tem alterações não salvas, uma barra oferece Comparar, Manter as minhas e Usar a versão do disco. Salvar recria uma pasta apagada.
+
+## Mais ajudas de edição
+
+- **Ctrl+Alt+'** alterna as aspas da string do cursor (' → " → `) e corrige os escapes. *Trocar os colchetes ou aspas ao redor…* troca `( )` por `[ ]`, `" "` etc.; *Remover os colchetes ou aspas ao redor* os tira. **Ctrl+Alt+I** seleciona dentro dos colchetes ou aspas mais próximos, e de novo inclui os colchetes.
+- **Ctrl+Alt+T** (*Alternar valor*) inverte o valor no cursor: `true` ↔ `false`, `on` ↔ `off`, `left` ↔ `right`, `==` ↔ `!=`, `&&` ↔ `||` … (adicione os seus em *Editor › Valores próprios para alternar*). *Duplicar e comentar o original* mantém uma cópia comentada acima. *Envolver com…* envolve as linhas selecionadas em `if`, `for`, `try`, uma região ou uma tag da linguagem do arquivo.
+- **Macros**: Ctrl+Alt+R inicia e para a gravação do que você digita no editor (a barra de status mostra ● durante a gravação), Ctrl+Alt+P a reproduz como um só passo de desfazer.
+- Movimento: Ctrl+Alt+← / → (⌃⌥ no macOS) andam por partes de palavras camelCase e snake_case; com Shift selecionam, com Backspace / Delete apagam. Ctrl+↑ / ↓ (⌃PageUp / ⌃PageDown no macOS) rolam uma linha sem mover o cursor. Ctrl+K L põe a linha do cursor no centro, no topo e na base. Ir para a linha (Ctrl+G) também aceita `50%`, `+10`, `-5` e `$`.
+- Recolhimento: Ctrl+K Ctrl+1 … 5 recolhem aquele nível, Ctrl+K Ctrl+/ recolhe comentários de bloco, Ctrl+K Ctrl+- recolhe tudo exceto em volta do cursor, Ctrl+K Ctrl+L alterna o recolhimento no cursor. Ctrl+K Ctrl+P vai para a linha que abre o bloco externo.
+- Ir: Alt+F5 / Shift+Alt+F5 para a próxima / anterior alteração (Git), Ctrl+F8 / Ctrl+Shift+F8 só para o próximo / anterior erro, **Alt+O** entre cabeçalho e fonte C/C++, *Ir para o arquivo de teste ou de implementação* entre `foo.ts` e `foo.test.ts`, `util.py` e `test_util.py` …
+- Configurações: *Descer depois de comentar*, *Formatar ao colar*, *Aparar só as linhas alteradas*, *Conversão de números ao passar o mouse* (hexadecimal, binário, octal e caractere), *Modo foco* (escurece tudo exceto o bloco do cursor).
+
+## Mais sobre arquivos, terminal e Git
+
+- Menu Arquivo: *Novo arquivo da área de transferência* (a linguagem é adivinhada), *Novo arquivo ao lado do arquivo ativo…*, *Reabrir editor fechado…* (uma lista), *Abrir com o aplicativo padrão*, *Copiar conteúdo do arquivo* (também nas abas e no Explorador), *Comparar seleção com a área de transferência*, *Imprimir…* e *Exportar como HTML…*. Ao salvar um arquivo sem título, é sugerido um nome a partir do primeiro título, classe ou linha.
+- Editar › *Copiar código como imagem* / *Salvar código como imagem…* desenham a seleção (ou um arquivo curto) com suas cores. Exibir › *Alternar sempre visível*, *Alternar painel maximizado* (ou clique duplo em uma guia do painel).
+- No terminal, **Ctrl+F** busca na saída, histórico incluído. *Terminal: abrir saída no editor*, *salvar saída como…* e *inserir caminho do arquivo ativo* ficam no menu Terminal.
+- A barra de status mostra quem alterou por último a linha do cursor e quando (clique para ver o commit). Menu Git: *mostrar o commit da linha atual*, *copiar hash do commit*, *preparar / remover da preparação o arquivo atual*, *descartar alterações do arquivo atual*, *preparar as linhas selecionadas* (só as alterações que tocam a seleção), *comparar arquivo com um branch…*. Editar › *Corrigir tudo* pede ao servidor de linguagem as correções automáticas.
+
+## Barra de status, paleta e painéis
+
+- Ao selecionar uma palavra, aparece quantas vezes ela ocorre no arquivo. *Temporizador de foco: iniciar / parar* conta 25 minutos de foco e depois uma pausa (durações em *Workbench*); clique no tempo para ver opções.
+- Na paleta de comandos, `=` e um cálculo (`=1920/3`) mostra o resultado; Enter o copia.
+- Localizar (Ctrl+F): **Alt+Enter** coloca um cursor em cada ocorrência; ⋯ copia as ocorrências ou as linhas correspondentes. O painel Problemas tem filtro, botão só erros e *Copiar todos os problemas*; o menu de contexto do painel Saída o abre no editor, copia tudo, quebra linhas ou limpa.
+- *Ir › Nomear este marcador…* dá ao marcador um nome que a lista de marcadores mostra.
+
+# Dados, HTTP, testes e sessões
+
+## Tabelas, árvores JSON, bytes e bancos de dados
+
+- *Exibir › Abrir como tabela (CSV / TSV)* mostra o arquivo ativo como tabela ao lado. Ordene clicando no cabeçalho (números ordenam como números), filtre todas as colunas ou uma, mude o delimitador e se a primeira linha é cabeçalho. Editar uma célula muda só aquele campo no arquivo; o status mostra a soma e a média dos números selecionados. *Copiar como TSV* e *Mostrar a linha no arquivo* ficam no menu de contexto.
+- *Exibir › Abrir como árvore (JSON)* mostra JSON (comentários e vírgulas finais permitidos) como árvore. Busque com próximo / anterior, copie o caminho (`$.items[0].name`), o valor ou a chave, edite um valor ou vá até ele no arquivo. Enquanto o texto é inválido, a última árvore válida fica e o erro é mostrado.
+- Arquivos binários abrem no **editor hex** (também *Abrir no editor hex* em qualquer arquivo). Digite dígitos hex ou, após **Tab**, texto; bytes alterados ficam coloridos até salvar. Ctrl+F busca hex ou texto, Ctrl+G vai a um deslocamento; o inspetor lê os bytes do cursor como inteiros, floats e UTF-8 em little ou big endian. Arquivos acima de 512 MB abrem somente leitura.
+- Arquivos `.db`, `.sqlite` e `.sqlite3` abrem como **banco de dados**: tabelas, views e índices com contagem de linhas; a aba Dados filtra com WHERE e edita linhas (*Salvar alterações* / *Reverter*), Estrutura mostra colunas e SQL, e a aba SQL executa a instrução do cursor com **Ctrl+Enter**.
+
+## Requisições HTTP
+
+- Num arquivo `.http` ou `.rest`, escreva `MÉTODO URL`, cabeçalhos, uma linha em branco e o corpo; separe requisições com `###`. `@nome = valor` define uma variável usada como `{{nome}}`; `{{$uuid}}`, `{{$timestamp}}`, `{{$randomInt}}`, `{{$processEnv NOME}}` e `{{$dotenv NOME}}` são embutidos, e `< arquivo.json` envia um arquivo como corpo.
+- Clique em ▶ no canto superior direito do editor ou use **Ctrl+Alt+Enter** para enviar a requisição do cursor. A resposta abre ao lado com status, tempo e tamanho; JSON é formatado e imagens são exibidas. *Copiar requisição como curl* e *Colar curl como requisição* convertem nos dois sentidos.
+
+## Grafo do Git e rebase interativo
+
+- *Git › Mostrar grafo* desenha os branches como faixas com rótulos de branches e tags. Busque, mostre todos os branches ou só o atual, e escolha um commit para ver a mensagem e os arquivos alterados (clique duplo num arquivo para o diff). Clique com o botão direito num commit para fazer checkout, criar branch ou tag, cherry-pick, revert, reset (soft / mixed / hard) ou iniciar um rebase dali.
+- *Git › Rebase interativo…* lista os commits após a base escolhida. Mude cada ação (pick, reword, squash, fixup, drop) pela caixa de seleção ou pelas teclas p r s f d, e mova commits com **Alt+↑ / ↓**. Alterações sem commit são guardadas e trazidas de volta. Se um conflito parar o rebase, resolva e use *Continuar rebase*, *Pular commit no rebase* ou *Abortar rebase*.
+
+## Scripts e testes
+
+- A seção **SCRIPTS** do Explorador lista os scripts de package.json (executados com npm, pnpm, yarn ou bun conforme o arquivo de lock), Makefile, justfile, Taskfile, composer.json e deno.json, além de comandos cargo e go. Clique duplo para executar no terminal; *Executar script…* escolhe um na paleta.
+- O painel **Testes** encontra testes de pytest, Go, Rust, Jest / Vitest e CTest. Execute todos, um arquivo ou um teste, repita com *Executar testes que falharam* e selecione um teste para ver sua saída. Ao terminar, uma notificação mostra os totais.
+
+## Sessões
+
+- *Arquivo › Sessões › Salvar abas como…* salva as abas abertas e o layout com um nome; *Trocar…* fecha as abas e abre as da sessão, *Excluir…* remove uma.
+- Com *Abas seguem o branch do Git* (ativado por padrão), trocar de branch guarda as abas do branch que você deixa e reabre as que você tinha no outro.
 
 # Menu Ferramentas
 
@@ -282,6 +389,7 @@ Fetch automático, pull com rebase, aviso de tamanho da mensagem e mais em Confi
 - **Stash**: menu Git › Stash, Stash (incluir não rastreados), Pop do último stash, e Aplicar / Pop / Descartar stash… para escolher um. *Git: Fazer checkout para…* muda para um branch ou cria um novo.
 - **Conflitos de mesclagem**: os blocos em conflito são destacados com *Aceitar alteração atual | Aceitar alteração de entrada | Aceitar ambas as alterações | Comparar alterações* acima. O menu Git também aceita todo um lado e vai para o próximo conflito ou o anterior.
 - Clique em um arquivo alterado para abri-lo no editor de diferenças.
+- Clique no branch (por exemplo `main*`) na barra de status para ver os arquivos alterados com as linhas adicionadas e removidas; clique em um para abrir as diferenças.
 
 # Pesquisa
 
@@ -333,7 +441,7 @@ Arquivos de áudio e vídeo tocam dentro do RYTE.
 
 # Visualização de Markdown
 
-Com um arquivo Markdown aberto, Ctrl+Shift+V abre uma visualização ao vivo ao lado. Fonte, tamanho e margens em Configurações › Markdown.
+Com um arquivo Markdown aberto, Ctrl+Shift+V abre uma visualização ao vivo ao lado. Fonte, tamanho e margens em Configurações › Markdown. Cole uma captura de tela ou solte arquivos de imagem em um arquivo Markdown para salvá-los em uma pasta `assets/` ao lado e inserir links `![](assets/…)` (*Markdown › Pasta de imagens*).
 
 # Visualização de HTML
 

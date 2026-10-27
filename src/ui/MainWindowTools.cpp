@@ -377,6 +377,12 @@ void MainWindow::buildToolsMenu(QMenuBar *bar)
 			QApplication::clipboard()->setText(tab->filePath().isEmpty() ? tab->title() : QFileInfo(tab->filePath()).fileName());
 		}
 	});
+	addCommand(files, QT_TR_NOOP("Copy Reference…"), QKeySequence(), [this] { copyReferencePicker(); }, QStringLiteral("copy"));
+	addCommand(files, QT_TR_NOOP("Copy Without Indentation"), QKeySequence(), [this] {
+		if (auto *code = currentCodeTab()) {
+			code->editor()->copyWithoutIndentation();
+		}
+	}, QStringLiteral("copy"));
 	addCommand(files, QT_TR_NOOP("Copy Line Reference"), QKeySequence(), [this] {
 		if (auto *code = currentCodeTab()) {
 			const QString path = code->filePath().isEmpty() ? code->title() : QDir::toNativeSeparators(code->filePath());
@@ -549,19 +555,7 @@ void MainWindow::buildToolsMenu(QMenuBar *bar)
 			openFile(path);
 		}
 	});
-	addCommand(git, QT_TR_NOOP("Git: Show Commit Graph"), QKeySequence(), [this] {
-		QPointer<MainWindow> self(this);
-		GitService::instance().run({ QStringLiteral("log"), QStringLiteral("--graph"), QStringLiteral("--oneline"), QStringLiteral("--decorate"),
-										QStringLiteral("--all"), QStringLiteral("-n"), QStringLiteral("400") },
-			[self](bool ok, const QString &out) {
-				if (!self || !ok) {
-					return;
-				}
-				auto *tab = new CodeEditorTab(tr("Git Graph"), out, QStringLiteral("plaintext"), self->m_activeGroup);
-				self->wireCodeTab(tab);
-				self->addTab(tab);
-			}, true);
-	}, QStringLiteral("branch"));
+	addCommand(git, QT_TR_NOOP("Git: Show Commit Graph"), QKeySequence(), [this] { openGitGraph(); }, QStringLiteral("branch"));
 	addCommand(git, QT_TR_NOOP("Git: Show File History"), QKeySequence(), [this] {
 		auto *code = currentCodeTab();
 		if (!code || code->filePath().isEmpty()) {
@@ -642,8 +636,15 @@ void MainWindow::buildToolsMenu(QMenuBar *bar)
 		}
 		m_clipboardHistory.removeAll(text);
 		m_clipboardHistory.prepend(text);
+		// Where it came from, when it was copied in an editor.
+		if (auto *editor = qobject_cast<CodeEditor *>(QApplication::focusWidget())) {
+			const QString file = editor->filePath().isEmpty() ? tr("untitled") : QFileInfo(editor->filePath()).fileName();
+			m_clipboardSources.insert(text, QStringLiteral("%1 · %2").arg(file, editor->language().name));
+		} else {
+			m_clipboardSources.remove(text);
+		}
 		while (m_clipboardHistory.size() > qMax(1, Settings::intValue("editor.clipboardHistorySize"))) {
-			m_clipboardHistory.removeLast();
+			m_clipboardSources.remove(m_clipboardHistory.takeLast());
 		}
 	});
 }
@@ -662,7 +663,11 @@ void MainWindow::pasteFromHistory()
 	QPointer<CodeEditorTab> target(code);
 	for (const QString &text : std::as_const(m_clipboardHistory)) {
 		const int lines = int(text.count(QLatin1Char('\n'))) + 1;
-		items << PaletteItem { text.simplified().left(90), lines > 1 ? tr("%n lines", nullptr, lines) : QString(), QStringLiteral("copy"), [target, text] {
+		QString detail = lines > 1 ? tr("%n lines", nullptr, lines) : QString();
+		if (const QString from = m_clipboardSources.value(text); !from.isEmpty()) {
+			detail = detail.isEmpty() ? from : detail + QStringLiteral("  ·  ") + from;
+		}
+		items << PaletteItem { text.simplified().left(90), detail, m_clipboardSources.contains(text) ? QStringLiteral("file-code") : QStringLiteral("copy"), [target, text] {
 			if (target) {
 				target->editor()->textCursor().insertText(text);
 				target->editor()->setFocus();
@@ -711,14 +716,18 @@ void MainWindow::showBookmarks()
 		QPointer<CodeEditorTab> target(code);
 		for (const int line : code->editor()->bookmarkLines()) {
 			const QString text = code->editor()->document()->findBlockByNumber(line).text().trimmed();
-			items << PaletteItem { text.isEmpty() ? tr("(empty line)") : text.left(100), QStringLiteral("%1:%2").arg(code->title()).arg(line + 1),
+			// Named bookmarks show their name, the line goes to the detail.
+			const QString label = code->editor()->bookmarkLabel(line);
+			const QString where = QStringLiteral("%1:%2").arg(code->title()).arg(line + 1);
+			items << PaletteItem { !label.isEmpty() ? label : text.isEmpty() ? tr("(empty line)") : text.left(100),
+				label.isEmpty() ? where : where + QStringLiteral("  ·  ") + text.left(60),
 				QStringLiteral("bookmark"), [this, target, line] {
 					if (target) {
 						if (QTabWidget *g = groupOf(target)) {
 							setActiveGroup(g);
 							g->setCurrentWidget(target);
 						}
-						target->editor()->goToLine(line + 1);
+						target->editor()->goToLine(line);
 						target->editor()->setFocus();
 					}
 				} };

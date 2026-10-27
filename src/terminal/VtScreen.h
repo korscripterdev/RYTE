@@ -59,6 +59,8 @@ public:
 	// Lines are addressed as scrollback first, then the screen: 0 .. lineCount()-1.
 	int lineCount() const { return int(m_scrollback.size()) + m_rows; }
 	int scrollbackSize() const { return int(m_scrollback.size()); }
+	// Lines dropped from the top of the scrollback so far (to keep line marks in place).
+	qint64 droppedLines() const { return m_dropped; }
 	const VtLine &line(int index) const;
 	int cursorX() const { return qMin(m_x, m_cols - 1); }
 	int cursorY() const { return m_y; }
@@ -127,6 +129,7 @@ private:
 	QList<VtLine> m_otherScreen; // the inactive one of normal / alternate
 	QList<VtLine> m_scrollback;
 	int m_scrollbackLimit = 10000;
+	qint64 m_dropped = 0;
 	int m_x = 0;
 	int m_y = 0;
 	bool m_wrapPending = false;

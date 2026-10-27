@@ -9,6 +9,7 @@
 #include <QSet>
 #include <QTextCharFormat>
 #include <QPair>
+#include <QTimer>
 
 // Highlights a document with the KSyntaxHighlighting definition that matches the
 // language, colored from the active RYTE theme.
@@ -21,13 +22,19 @@ public:
 
 	void setLanguage(const LanguageDef &language);
 	const LanguageDef &language() const { return *m_lang; }
-	void reloadTheme();
+	// Recolors after a theme change. Lines firstLine..lastLine (the visible ones) are redone
+	// right away, the rest of the document a slice at a time; nothing happens when the
+	// syntax colors did not change.
+	void reloadTheme(int firstLine = 0, int lastLine = -1);
 
 	// Theme built from the RYTE theme's syntax colors (cached until the theme changes).
 	static KSyntaxHighlighting::Theme currentTheme();
 
 	// Bracket pair colorization: (), [] and {} colored by nesting depth.
 	void setBracketPairColors(bool enabled);
+	// Color codes (#rgb, rgb(), hsl() …) get room for a color swatch in front of them.
+	void setColorSwatches(bool enabled, qreal width);
+	qreal colorSwatchWidth() const { return m_swatches ? m_swatchWidth : 0; }
 
 	// Semantic highlighting from the language server, drawn over the syntax colors.
 	struct SemanticSpan {
@@ -55,8 +62,15 @@ protected:
 private:
 	const LanguageDef *m_lang;
 	bool m_bracketColors = true;
+	bool m_swatches = false;
+	qreal m_swatchWidth = 0;
 	QList<QPair<int, int>> m_nonCode; // comment and string ranges of the current line
 	QHash<int, QList<SemanticSpan>> m_semantic;
 	QHash<int, QList<InlayGap>> m_gaps;
 	void rehighlightLines(const QSet<int> &lines);
+	void recolorSlice();
+	static QByteArray themeKey();
+	QByteArray m_themeKey;
+	int m_recolorNext = -1; // next line still showing the previous theme's colors
+	QTimer m_recolorTimer;
 };

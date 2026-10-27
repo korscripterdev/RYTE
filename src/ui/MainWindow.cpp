@@ -4,6 +4,7 @@
 
 #include "core/Diagnostics.h"
 #include "core/FileSearch.h"
+#include "core/Hangul.h"
 #include "core/Workspace.h"
 #include "editor/Snippets.h"
 #include "explorer/SearchEditorTab.h"
@@ -32,7 +33,9 @@
 #include "ui/Animations.h"
 #include "ui/Backdrop.h"
 #include "ui/CommandPalette.h"
+#include "ui/DropOverlay.h"
 #include "ui/EditorGroup.h"
+#include "ui/EditorSplitter.h"
 #include "ui/HierarchyPanel.h"
 #include "ui/OutlinePanel.h"
 #include "ui/OpenEditorsView.h"
@@ -51,6 +54,11 @@
 #include "ui/FileAssociationsDialog.h"
 #include "core/FileAssociations.h"
 #include "editor/BinaryNotice.h"
+#include "data/HexEditor.h"
+#include "testing/TestingPanel.h"
+#ifdef RYTE_HAS_SQL
+#include "sql/SqliteViewer.h"
+#endif
 #include "editor/OpenAsNotice.h"
 #include "editor/DiffView.h"
 #ifdef RYTE_HAS_PDF
@@ -77,6 +85,7 @@
 #include <QMenuBar>
 #include <QMessageBox>
 #include <QMimeData>
+#include <QPainter>
 #include <QPlainTextEdit>
 #include <QProcess>
 #include <QPushButton>
@@ -87,6 +96,7 @@
 #include <QtConcurrent>
 
 #include "core/Env.h"
+#include "core/InputSource.h"
 #include "core/Keybindings.h"
 #include "core/Settings.h"
 #include "core/Tasks.h"
@@ -107,10 +117,9 @@
 #include <windows.h>
 #endif
 
-namespace {
+#include "ui/MainWindowPanels.h"
 
-enum SidePanels { ExplorerPanelIndex, SearchPanelIndex, GitPanelIndex, ProjectPanelIndex, DebugPanelIndex };
-enum BottomTabs { TerminalTab, OutputTab, ProblemsTab, ReferencesTab, DebugConsoleTab, HierarchyTab };
+namespace {
 
 QFrame *makeCard(const QString &name, QWidget *parent)
 {
@@ -141,6 +150,13 @@ MainWindow::MainWindow(QWidget *parent)
 	setWindowTitle(QStringLiteral("RYTE"));
 	setWindowIcon(QIcon(QStringLiteral(":/icons/app-256.png")));
 	setAcceptDrops(true);
+	qApp->installEventFilter(this);
+	m_dropOverlay = new DropOverlay(this);
+	// Leaving one child widget for another inside the same group sends a leave right before the
+	// next enter; hiding a moment later avoids flicker.
+	m_dropOverlayHide.setSingleShot(true);
+	m_dropOverlayHide.setInterval(60);
+	connect(&m_dropOverlayHide, &QTimer::timeout, m_dropOverlay, &QWidget::hide);
 	if (const QScreen *screen = QGuiApplication::primaryScreen()) {
 		const QRect avail = screen->availableGeometry();
 		resize(qMin(1440, int(avail.width() * 0.88)), qMin(900, int(avail.height() * 0.88)));
@@ -160,9 +176,18 @@ MainWindow::MainWindow(QWidget *parent)
 	m_secondaryWidth = s.value(QStringLiteral("layout/secondaryWidth"), 260).toInt();
 	m_panelSize = s.value(QStringLiteral("layout/panelSize"), 260).toInt();
 
+	DecoratedTabBar::previewProvider() = [this](QWidget *page) { return tabPreviewHtml(page); };
 	buildLayout();
 	buildMenus();
 	buildStatusBar();
+	wireTerminalFeatures();
+	wireGitFeatures();
+	wireUndoToasts();
+	connect(m_problems, &ProblemsPanel::searchRequested, this, &MainWindow::searchErrorOnWeb);
+	wireHelpFeatures();
+	wireExtras();
+	wireBig();
+	QTimer::singleShot(3000, this, &MainWindow::recommendHangulFont);
 	setupExtensions();
 	applyLayout();
 
@@ -179,7 +204,7 @@ MainWindow::MainWindow(QWidget *parent)
 	connect(&git, &GitService::output, this, &MainWindow::appendOutput);
 	connect(&git, &GitService::statusChanged, this, &MainWindow::updateStatus);
 	connect(&git, &GitService::operationFinished, this, [this](const QString &op, bool ok, const QString &msg) {
-		notify(QStringLiteral("%1: %2").arg(op, msg.isEmpty() ? (ok ? tr("done") : tr("failed")) : msg), ok ? Toast::Success : Toast::Error);
+		gitOperationFinished(op, ok, msg);
 	});
 
 	connect(&RYTE_THEME, &ThemeManager::themeChanged, this, [this] {
@@ -190,6 +215,11 @@ MainWindow::MainWindow(QWidget *parent)
 		m_hSplit->setHandleWidth(gap);
 		m_vSplit->setHandleWidth(gap);
 		m_editorSplit->setHandleWidth(gap);
+		for (QSplitter *nested : m_editorSplit->findChildren<QSplitter *>()) {
+			if (dynamic_cast<EditorSplitter *>(nested)) {
+				nested->setHandleWidth(gap);
+			}
+		}
 		setWindowOpacity(RYTE_THEME.theme().windowOpacity);
 		for (EditorTab *tab : allTabs()) {
 			if (QTabWidget *g = groupOf(tab)) {
@@ -219,9 +249,24 @@ MainWindow::MainWindow(QWidget *parent)
 		m_lastErrorCount = errors;
 	});
 
+	m_backupTimer.setSingleShot(true);
+	m_backupTimer.setInterval(1500);
+	connect(&m_backupTimer, &QTimer::timeout, this, &MainWindow::writeBackups);
+	m_scratchTimer.setSingleShot(true);
+	m_scratchTimer.setInterval(700);
+	connect(&m_scratchTimer, &QTimer::timeout, this, &MainWindow::saveScratches);
+
 	m_autoSaveTimer.setSingleShot(true);
 	m_autoSaveTimer.setInterval(1000);
 	connect(&m_autoSaveTimer, &QTimer::timeout, this, [this] {
+		// Not in the middle of a Korean syllable or while picking a suggestion.
+		for (EditorTab *tab : allTabs()) {
+			if (auto *code = qobject_cast<CodeEditorTab *>(tab); code && code->editor()->hasFocus()
+				&& (code->editor()->isComposing() || code->editor()->isSuggestOpen())) {
+				m_autoSaveTimer.start(600);
+				return;
+			}
+		}
 		for (EditorTab *tab : allTabs()) {
 			if (tab->isModified() && !tab->filePath().isEmpty()) {
 				tab->save();
@@ -285,6 +330,7 @@ void MainWindow::buildLayout()
 	m_activityBar->addItem(QStringLiteral("git"), tr("Source Control (Ctrl+Shift+G)"));
 	m_activityBar->addItem(QStringLiteral("project"), tr("Project, Build & Run"));
 	m_activityBar->addItem(QStringLiteral("bug"), tr("Run and Debug (Ctrl+Shift+D)"));
+	m_activityBar->addItem(QStringLiteral("check"), tr("Testing"));
 #ifdef RYTE_HAS_WEBENGINE
 	m_activityBar->addBottomItem(QStringLiteral("globe"), tr("Web Browser"), [this] { openBrowser(QUrl(), true); });
 	// Links that open a new window become RYTE browser tabs.
@@ -356,6 +402,8 @@ void MainWindow::buildLayout()
 	m_sideStack->addWidget(m_project);
 	m_debugPanel = new DebugPanel(m_sideStack);
 	m_sideStack->addWidget(m_debugPanel);
+	m_testing = new TestingPanel(m_sideStack);
+	m_sideStack->addWidget(m_testing);
 	m_sideCard->setMinimumWidth(160);
 
 	// Editor + bottom panel.
@@ -365,7 +413,7 @@ void MainWindow::buildLayout()
 
 	m_editorCard = makeCard(QStringLiteral("EditorCard"), m_vSplit);
 	m_editorCard->layout()->setContentsMargins(6, 0, 6, 4);
-	m_editorSplit = new QSplitter(Qt::Horizontal, m_editorCard);
+	m_editorSplit = new EditorSplitter(Qt::Horizontal, m_editorCard);
 	m_editorSplit->setHandleWidth(gap);
 	m_editorSplit->setChildrenCollapsible(false);
 	m_editorCard->layout()->addWidget(m_editorSplit);
@@ -407,8 +455,21 @@ void MainWindow::buildLayout()
 	m_palette = new CommandPalette(m_backdrop);
 	m_palette->setTextHandler([this](const QString &text) {
 		if (auto *tab = currentCodeTab()) {
-			const QStringList parts = text.mid(1).split(QLatin1Char(':'));
-			tab->editor()->goToLine(parts.value(0).toInt() - 1, qMax(0, parts.value(1).toInt() - 1));
+			// ":42", ":42:7", ":50%" (half way), ":+10" / ":-5" (from the cursor line), ":$" (the end).
+			CodeEditor *editor = tab->editor();
+			const QStringList parts = text.mid(1).trimmed().split(QLatin1Char(':'));
+			const QString where = parts.value(0).trimmed();
+			const int lines = editor->blockCount();
+			const int current = editor->textCursor().blockNumber();
+			int line = where.toInt() - 1;
+			if (where == QLatin1String("$")) {
+				line = lines - 1;
+			} else if (where.endsWith(QLatin1Char('%'))) {
+				line = int(qRound(qBound(0.0, where.chopped(1).toDouble(), 100.0) / 100.0 * (lines - 1)));
+			} else if (where.startsWith(QLatin1Char('+')) || where.startsWith(QLatin1Char('-'))) {
+				line = current + where.toInt();
+			}
+			editor->goToLine(qBound(0, line, lines - 1), qMax(0, parts.value(1).toInt() - 1));
 		}
 		return true;
 	});
@@ -422,6 +483,7 @@ void MainWindow::buildLayout()
 	connect(closePanel, &QToolButton::clicked, this, [this] { setPanelVisible(false); });
 
 	connect(m_explorer, &ExplorerPanel::fileActivated, this, [this](const QString &p) { openFile(p); });
+	connect(m_explorer, &ExplorerPanel::filePreviewRequested, this, &MainWindow::openFilePreview);
 	connect(m_explorer, &ExplorerPanel::openFolderRequested, this, &MainWindow::openFolderDialog);
 	connect(m_explorer, &ExplorerPanel::previewRequested, this, &MainWindow::openPreviewFor);
 	connect(m_explorer, &ExplorerPanel::openTerminalAt, this, [this](const QString &dir) {
@@ -437,6 +499,7 @@ void MainWindow::buildLayout()
 				updateTabTitle(code);
 			}
 		}
+		QTimer::singleShot(0, this, [this, from, to] { updateImportsAfterRename(from, to); });
 	});
 	connect(m_search, &SearchPanel::openLocation, this, [this](const QString &p, int l, int c) { openFile(p, l, c); });
 	connect(m_search, &SearchPanel::openSearchEditorRequested, this, [this] { newSearchEditor(true); });
@@ -455,6 +518,15 @@ void MainWindow::buildLayout()
 			}
 		}
 		return texts;
+	});
+	m_search->setOpenFilesProvider([this] {
+		QStringList files;
+		for (EditorTab *tab : allTabs()) {
+			if (!tab->filePath().isEmpty()) {
+				files << tab->filePath();
+			}
+		}
+		return files;
 	});
 	connect(m_search, &SearchPanel::replaceRequested, this, [this](const QHash<QString, QString> &contents) {
 		int files = 0;
@@ -535,7 +607,7 @@ void MainWindow::buildLayout()
 		m_runAfterBuild = false;
 		if (code != 0) {
 			if (Settings::boolValue("run.notifyOnFinish")) {
-				notify(tr("Build failed"), Toast::Error);
+				notify(tr("Build failed"), Toast::Error, { { tr("Show Terminal"), [this] { showBottomTab(TerminalTab); } } });
 			}
 			return;
 		}
@@ -767,6 +839,7 @@ QAction *MainWindow::addCommand(QMenu *menu, const char *id, const QKeySequence 
 			m_recentCommands.removeLast();
 		}
 		fn();
+		noteCommandUsed(QString::fromUtf8(id));
 	});
 	addAction(action);
 	m_commands << action;
@@ -796,6 +869,9 @@ void MainWindow::buildMenus()
 
 	QMenu *file = bar->addMenu(tr("&File"));
 	addCommand(file, QT_TR_NOOP("New File"), QKeySequence::New, [this] { newUntitled(); }, QStringLiteral("file"));
+	addCommand(file, QT_TR_NOOP("New Scratch Tab…"), QKeySequence(), [this] { newScratchTab(); }, QStringLiteral("file-code"));
+	addCommand(file, QT_TR_NOOP("Open Scratch Tab…"), QKeySequence(), [this] { scratchPicker(); }, QStringLiteral("file-code"));
+	addCommand(file, QT_TR_NOOP("Delete Scratch Tab"), QKeySequence(), [this] { deleteScratch(currentCodeTab()); }, QStringLiteral("trash"));
 	addCommand(file, QT_TR_NOOP("Open File…"), QKeySequence::Open, [this] { openFileDialog(); }, QStringLiteral("file-code"));
 	addCommand(file, QT_TR_NOOP("Open Folder…"), QKeySequence(tr("Ctrl+K, Ctrl+O")), [this] { openFolderDialog(); }, QStringLiteral("folder-open"));
 	addCommand(file, QT_TR_NOOP("Open Workspace from File…"), QKeySequence(), [this] {
@@ -824,7 +900,12 @@ void MainWindow::buildMenus()
 	});
 	addCommand(file, QT_TR_NOOP("Clone Git Repository…"), QKeySequence(), [this] { cloneRepository(); }, QStringLiteral("git"));
 	file->addSeparator();
-	addCommand(file, QT_TR_NOOP("Save"), QKeySequence::Save, [this] { saveTab(currentTab()); }, QStringLiteral("check"));
+	addCommand(file, QT_TR_NOOP("Save"), QKeySequence::Save, [this] {
+		EditorTab *tab = currentTab();
+		if (tab && saveTab(tab)) {
+			saveFeedback(tab);
+		}
+	}, QStringLiteral("check"));
 	addCommand(file, QT_TR_NOOP("Save As…"), QKeySequence(tr("Ctrl+Shift+S")), [this] { saveTab(currentTab(), true); });
 	addCommand(file, QT_TR_NOOP("Save All"), QKeySequence(tr("Ctrl+Alt+S")), [this] { saveAll(); });
 	addCommand(file, QT_TR_NOOP("Copy Path of Active File"), QKeySequence(tr("Shift+Alt+C")), [this] {
@@ -854,10 +935,22 @@ void MainWindow::buildMenus()
 	addCommand(compare, QT_TR_NOOP("Compare Active File with Clipboard"), QKeySequence(tr("Ctrl+K, C")), [this] { compareActiveFile(1); }, QStringLiteral("split"));
 	addCommand(compare, QT_TR_NOOP("Compare Active File With…"), QKeySequence(), [this] { compareActiveFile(2); }, QStringLiteral("split"));
 	addCommand(file, QT_TR_NOOP("Revert File"), QKeySequence(), [this] {
+		// Text files go back to what is on disk as one edit, so Undo brings your changes back.
+		auto *code = currentCodeTab();
+		if (code && !code->filePath().isEmpty()) {
+			QFile f(code->filePath());
+			if (f.open(QIODevice::ReadOnly)) {
+				code->editor()->replaceAllText(TextCodec::decode(f.readAll(), code->encoding()).replace(QLatin1String("\r\n"), QLatin1String("\n")));
+				code->editor()->document()->setModified(false);
+				notify(tr("Reverted to the saved file. Undo (Ctrl+Z) brings your changes back."));
+				return;
+			}
+		}
 		if (auto *tab = currentTab()) {
 			tab->reload();
 		}
 	}, QStringLiteral("undo"));
+	addCommand(file, QT_TR_NOOP("Undo History…"), QKeySequence(), [this] { undoHistoryPicker(); }, QStringLiteral("undo"));
 	file->addSeparator();
 	addCommand(file, QT_TR_NOOP("Close Editor"), QKeySequence(tr("Ctrl+W")), [this] { closeTab(currentTab()); }, QStringLiteral("close"));
 	addCommand(file, QT_TR_NOOP("Close Other Editors"), QKeySequence(), [this] { closeOtherTabs(); });
@@ -868,6 +961,30 @@ void MainWindow::buildMenus()
 	file->addSeparator();
 	addCommand(file, QT_TR_NOOP("Settings"), QKeySequence(tr("Ctrl+,")), [this] { openSettings(); }, QStringLiteral("settings"));
 	addCommand(file, QT_TR_NOOP("Configure User Snippets"), QKeySequence(), [this] { configureUserSnippets(); }, QStringLiteral("file-code"));
+	QMenu *preferences = file->addMenu(tr("Preferences"));
+	addCommand(preferences, QT_TR_NOOP("Preferences: Change a Setting…"), QKeySequence(), [this] {
+		m_palette->setPrefixesNext(true);
+		m_palette->setHelpNext(paletteHelpItems());
+		m_palette->open({}, tr("Setting and value, e.g. tab size 2"), QStringLiteral("set "));
+	}, QStringLiteral("settings"));
+	addCommand(preferences, QT_TR_NOOP("Preferences: Check Settings"), QKeySequence(), [this] { checkSettings(); }, QStringLiteral("check"));
+	addCommand(preferences, QT_TR_NOOP("Preferences: Restore Settings Backup…"), QKeySequence(), [this] { restoreSettingsBackup(); }, QStringLiteral("undo"));
+	addCommand(preferences, QT_TR_NOOP("Preferences: Reset to Defaults…"), QKeySequence(), [this] { resetConfigurationDialog(); });
+	addCommand(preferences, QT_TR_NOOP("Notifications: Show"), QKeySequence(), [this] {
+		if (m_bellStatus && m_bellStatus->isVisible()) {
+			Toast::showCenter(m_bellStatus, [this] { openSettingsAt(QStringLiteral("notifications.")); });
+		} else {
+			Toast::showCenter(m_statusBar, [this] { openSettingsAt(QStringLiteral("notifications.")); });
+		}
+	}, QStringLiteral("bell"));
+	addCommand(preferences, QT_TR_NOOP("Notifications: Toggle Do Not Disturb"), QKeySequence(), [] {
+		Settings::setValue(QStringLiteral("notifications.doNotDisturb"), !Settings::boolValue("notifications.doNotDisturb"));
+		Toast::Center::instance().setDoNotDisturb(Settings::boolValue("notifications.doNotDisturb"));
+	}, QStringLiteral("bell-off"));
+	addCommand(preferences, QT_TR_NOOP("Notifications: Show Hidden Notifications Again"), QKeySequence(), [this] {
+		Toast::Center::instance().resetHidden();
+		notify(tr("Notifications you hid will show again."), Toast::Success);
+	});
 	if (FileAssociations::supported()) {
 		addCommand(file, QT_TR_NOOP("File Associations…"), QKeySequence(), [this] {
 			FileAssociationsDialog dialog(this);
@@ -911,6 +1028,10 @@ void MainWindow::buildMenus()
 	addEditorCommand(edit, QT_TR_NOOP("Paste"), "Ctrl+V", withEditor([](CodeEditor *e) { e->paste(); }));
 	edit->addSeparator();
 	addCommand(edit, QT_TR_NOOP("Find"), QKeySequence::Find, [this] {
+		if (auto *hex = qobject_cast<HexEditor *>(currentTab())) {
+			hex->showFind();
+			return;
+		}
 #ifdef RYTE_HAS_PDF
 		if (auto *pdf = qobject_cast<PdfViewer *>(currentTab())) {
 			pdf->showFind();
@@ -923,6 +1044,11 @@ void MainWindow::buildMenus()
 			return;
 		}
 #endif
+		// In the terminal, Ctrl+F searches its output.
+		if (QWidget *focus = QApplication::focusWidget(); focus && m_terminal->isAncestorOf(focus) && m_terminal->active()) {
+			m_terminal->showFind();
+			return;
+		}
 		if (auto *t = currentCodeTab()) {
 			t->showFind(false);
 		}
@@ -956,6 +1082,7 @@ void MainWindow::buildMenus()
 	addCommand(transform, QT_TR_NOOP("Transform to Camel Case"), QKeySequence(), withEditor([](CodeEditor *e) { e->transformSelection(CodeEditor::Camel); }));
 	addCommand(transform, QT_TR_NOOP("Transform to Pascal Case"), QKeySequence(), withEditor([](CodeEditor *e) { e->transformSelection(CodeEditor::Pascal); }));
 	addCommand(transform, QT_TR_NOOP("Transform to Kebab Case"), QKeySequence(), withEditor([](CodeEditor *e) { e->transformSelection(CodeEditor::Kebab); }));
+	buildKoreanCommands(transform);
 	QMenu *lines = edit->addMenu(tr("Lines"));
 	addCommand(lines, QT_TR_NOOP("Sort Lines Ascending"), QKeySequence(), withEditor([](CodeEditor *e) { e->sortLines(); }));
 	addCommand(lines, QT_TR_NOOP("Sort Lines Descending"), QKeySequence(), withEditor([](CodeEditor *e) { e->sortLinesDescending(); }));
@@ -967,6 +1094,9 @@ void MainWindow::buildMenus()
 	addEditorCommand(lines, QT_TR_NOOP("Outdent Line"), "Ctrl+[", withEditor([](CodeEditor *e) { e->indentSelection(true); }));
 	addEditorCommand(lines, QT_TR_NOOP("Insert Line Below"), "Ctrl+Return", withEditor([](CodeEditor *e) { e->insertLine(false); }));
 	addEditorCommand(lines, QT_TR_NOOP("Insert Line Above"), "Ctrl+Shift+Return", withEditor([](CodeEditor *e) { e->insertLine(true); }));
+	addCommand(lines, QT_TR_NOOP("Toggle Semicolon at End of Line"), QKeySequence(tr("Ctrl+;")), withEditor([](CodeEditor *e) { e->toggleLineEnding(QLatin1Char(';')); }));
+	addCommand(lines, QT_TR_NOOP("Toggle Trailing Commas"), QKeySequence(), withEditor([](CodeEditor *e) { e->toggleTrailingCommas(); }));
+	addCommand(lines, QT_TR_NOOP("Reindent Selection"), QKeySequence(), withEditor([](CodeEditor *e) { e->reindentSelection(); }));
 	addCommand(lines, QT_TR_NOOP("Convert Indentation to Spaces"), QKeySequence(), withEditor([](CodeEditor *e) { e->convertIndentation(false); }));
 	addCommand(lines, QT_TR_NOOP("Convert Indentation to Tabs"), QKeySequence(), withEditor([](CodeEditor *e) { e->convertIndentation(true); }));
 
@@ -1027,6 +1157,24 @@ void MainWindow::buildMenus()
 	addCommand(view, QT_TR_NOOP("References"), QKeySequence(), [this] { showBottomTab(ReferencesTab); }, QStringLiteral("search"));
 	view->addSeparator();
 	addCommand(view, QT_TR_NOOP("Split Editor"), QKeySequence(tr("Ctrl+\\")), [this] { splitEditor(); }, QStringLiteral("split"));
+	addCommand(view, QT_TR_NOOP("Split Editor Down"), QKeySequence(tr("Ctrl+K, Ctrl+\\")), [this] { splitEditorTo(int(DropZone::Bottom)); }, QStringLiteral("split"));
+	addCommand(view, QT_TR_NOOP("Split Editor Up"), QKeySequence(), [this] { splitEditorTo(int(DropZone::Top)); }, QStringLiteral("split"));
+	addCommand(view, QT_TR_NOOP("Split Editor Left"), QKeySequence(), [this] { splitEditorTo(int(DropZone::Left)); }, QStringLiteral("split"));
+	addCommand(view, QT_TR_NOOP("Flip Editor Layout"), QKeySequence(tr("Shift+Alt+0")), [this] { flipEditorLayout(); }, QStringLiteral("layout"));
+	addCommand(view, QT_TR_NOOP("Make Editor Groups Equal Size"), QKeySequence(), [this] {
+		static_cast<EditorSplitter *>(m_editorSplit)->equalize();
+		for (QSplitter *nested : m_editorSplit->findChildren<QSplitter *>()) {
+			if (auto *s = dynamic_cast<EditorSplitter *>(nested)) {
+				s->equalize();
+			}
+		}
+	}, QStringLiteral("layout"));
+	addCommand(view, QT_TR_NOOP("Lock / Unlock Editor Group"), QKeySequence(), [this] {
+		auto *g = qobject_cast<EditorGroup *>(m_activeGroup);
+		setGroupLocked(m_activeGroup, g && !g->isLocked());
+	});
+	addCommand(view, QT_TR_NOOP("Keep Editor Open"), QKeySequence(tr("Ctrl+K, Return")), [this] { keepTab(currentTab()); });
+	addCommand(view, QT_TR_NOOP("Show Editors in Group…"), QKeySequence(), [this] { tabListPicker(m_activeGroup); });
 	addCommand(view, QT_TR_NOOP("Open Preview (Markdown / HTML)"), QKeySequence(tr("Ctrl+Shift+V")), [this] { openMarkdownPreview(); }, QStringLiteral("eye"));
 #ifdef RYTE_HAS_WEBENGINE
 	addCommand(view, QT_TR_NOOP("Web Browser"), QKeySequence(), [this] { openBrowser(QUrl(), true); }, QStringLiteral("globe"));
@@ -1099,7 +1247,13 @@ void MainWindow::buildMenus()
 	QMenu *go = bar->addMenu(tr("&Go"));
 	addCommand(go, QT_TR_NOOP("Go to File…"), QKeySequence(), [this] { quickOpen(); });
 	addCommand(go, QT_TR_NOOP("Go to Symbol in Editor…"), QKeySequence(tr("Ctrl+Shift+O")), [this] { goToSymbol(); }, QStringLiteral("list-tree"));
-	addCommand(go, QT_TR_NOOP("Go to Line…"), QKeySequence(tr("Ctrl+G")), [this] { goToLine(); });
+	addCommand(go, QT_TR_NOOP("Go to Line…"), QKeySequence(tr("Ctrl+G")), [this] {
+		if (auto *hex = qobject_cast<HexEditor *>(currentTab())) {
+			hex->goToOffset();
+			return;
+		}
+		goToLine();
+	});
 	addEditorCommand(go, QT_TR_NOOP("Go to Definition"), "F12", withEditor([](CodeEditor *e) { e->goToDefinition(); }));
 	addCommand(go, QT_TR_NOOP("Go to Declaration"), QKeySequence(), withEditor([](CodeEditor *e) { e->goTo(CodeEditor::Navigation::Declaration); }));
 	addCommand(go, QT_TR_NOOP("Go to Type Definition"), QKeySequence(), withEditor([](CodeEditor *e) { e->goTo(CodeEditor::Navigation::TypeDefinition); }));
@@ -1129,17 +1283,69 @@ void MainWindow::buildMenus()
 		for (const LspDiagnostic &d : diags) {
 			if (d.line > line) {
 				tab->editor()->goToLine(d.line, d.character);
+				tab->editor()->showProblemPeek(d);
 				return;
 			}
 		}
 		tab->editor()->goToLine(diags.first().line, diags.first().character);
+		tab->editor()->showProblemPeek(diags.first());
 	}, QStringLiteral("warning"));
-	addCommand(go, QT_TR_NOOP("Next Editor"), QKeySequence(tr("Ctrl+Tab")), [this] {
+	addCommand(go, QT_TR_NOOP("Previous Problem"), QKeySequence(tr("Shift+F8")), [this] {
+		auto *tab = currentCodeTab();
+		if (!tab || tab->editor()->diagnostics().isEmpty()) {
+			return;
+		}
+		const int line = tab->editor()->textCursor().blockNumber();
+		QList<LspDiagnostic> diags = tab->editor()->diagnostics();
+		std::sort(diags.begin(), diags.end(), [](const LspDiagnostic &a, const LspDiagnostic &b) { return a.line > b.line; });
+		for (const LspDiagnostic &d : diags) {
+			if (d.line < line) {
+				tab->editor()->goToLine(d.line, d.character);
+				tab->editor()->showProblemPeek(d);
+				return;
+			}
+		}
+		tab->editor()->goToLine(diags.first().line, diags.first().character);
+		tab->editor()->showProblemPeek(diags.first());
+	}, QStringLiteral("warning"));
+	addCommand(go, QT_TR_NOOP("Next Occurrence of Word"), QKeySequence(tr("Alt+F3")), [this] {
+		if (auto *tab = currentCodeTab()) {
+			tab->editor()->goToWordOccurrence(1);
+		}
+	});
+	addCommand(go, QT_TR_NOOP("Previous Occurrence of Word"), QKeySequence(tr("Shift+Alt+F3")), [this] {
+		if (auto *tab = currentCodeTab()) {
+			tab->editor()->goToWordOccurrence(-1);
+		}
+	});
+	addCommand(go, QT_TR_NOOP("Focus Breadcrumbs"), QKeySequence(tr("Ctrl+Shift+;")), [this] {
+		if (auto *tab = currentCodeTab()) {
+			tab->focusBreadcrumbs();
+		}
+	});
+	// The Control key on macOS too (Cmd+Tab belongs to the system).
+#ifdef Q_OS_MACOS
+	const QKeySequence recentKeys(Qt::MetaModifier | Qt::Key_Tab);
+	const QKeySequence recentBackKeys(Qt::MetaModifier | Qt::ShiftModifier | Qt::Key_Tab);
+#else
+	const QKeySequence recentKeys(Qt::ControlModifier | Qt::Key_Tab);
+	const QKeySequence recentBackKeys(Qt::ControlModifier | Qt::ShiftModifier | Qt::Key_Tab);
+#endif
+	addCommand(go, QT_TR_NOOP("Recent Locations"), recentKeys, [this] { showRecentLocations(false); }, QStringLiteral("arrow-left"));
+	addCommand(go, QT_TR_NOOP("Recent Locations (Oldest First)"), recentBackKeys, [this] { showRecentLocations(true); }, QStringLiteral("arrow-left"));
+	static const char *const editorNumbers[] = { QT_TR_NOOP("Go to Editor 1"), QT_TR_NOOP("Go to Editor 2"), QT_TR_NOOP("Go to Editor 3"),
+		QT_TR_NOOP("Go to Editor 4"), QT_TR_NOOP("Go to Editor 5"), QT_TR_NOOP("Go to Editor 6"), QT_TR_NOOP("Go to Editor 7"),
+		QT_TR_NOOP("Go to Editor 8"), QT_TR_NOOP("Go to Last Editor") };
+	QMenu *numbers = go->addMenu(tr("Go to Editor"));
+	for (int n = 1; n <= 9; ++n) {
+		addCommand(numbers, editorNumbers[n - 1], QKeySequence(Qt::ControlModifier | Qt::Key(Qt::Key_0 + n)), [this, n] { goToEditorIndex(n); });
+	}
+	addCommand(go, QT_TR_NOOP("Next Editor"), QKeySequence(tr("Ctrl+PgDown")), [this] {
 		if (m_activeGroup->count()) {
 			m_activeGroup->setCurrentIndex((m_activeGroup->currentIndex() + 1) % m_activeGroup->count());
 		}
 	});
-	addCommand(go, QT_TR_NOOP("Previous Editor"), QKeySequence(tr("Ctrl+Shift+Tab")), [this] {
+	addCommand(go, QT_TR_NOOP("Previous Editor"), QKeySequence(tr("Ctrl+PgUp")), [this] {
 		if (m_activeGroup->count()) {
 			m_activeGroup->setCurrentIndex((m_activeGroup->currentIndex() - 1 + m_activeGroup->count()) % m_activeGroup->count());
 		}
@@ -1167,11 +1373,13 @@ void MainWindow::buildMenus()
 	}, QStringLiteral("bug"));
 	addCommand(run, QT_TR_NOOP("Run Without Debugging"), QKeySequence(tr("Ctrl+F5")), [this] { runProject(int(ProjectTools::Action::Run)); }, QStringLiteral("play"));
 	addCommand(run, QT_TR_NOOP("Run Current File"), QKeySequence(), [this] { runCurrentFile(); }, QStringLiteral("play"));
+	addCommand(run, QT_TR_NOOP("Run Current File with Options…"), QKeySequence(), [this] { editRunOptions(); }, QStringLiteral("settings"));
+	addCommand(run, QT_TR_NOOP("Run Again"), QKeySequence(tr("Ctrl+Shift+F5")), [this] { runAgain(); }, QStringLiteral("repeat"));
 	addCommand(run, QT_TR_NOOP("Pause"), QKeySequence(tr("F6")), [] { DebugManager::instance().pause(); }, QStringLiteral("pause"));
 	addCommand(run, QT_TR_NOOP("Step Over"), QKeySequence(tr("F10")), [] { DebugManager::instance().stepOver(); }, QStringLiteral("step-over"));
 	addEditorCommand(run, QT_TR_NOOP("Step Into"), "F11", [] { DebugManager::instance().stepInto(); }, QStringLiteral("step-into"));
 	addCommand(run, QT_TR_NOOP("Step Out"), QKeySequence(tr("Shift+F11")), [] { DebugManager::instance().stepOut(); }, QStringLiteral("step-out"));
-	addCommand(run, QT_TR_NOOP("Restart Debugging"), QKeySequence(tr("Ctrl+Shift+F5")), [] { DebugManager::instance().restart(); }, QStringLiteral("restart"));
+	addCommand(run, QT_TR_NOOP("Restart Debugging"), QKeySequence(), [] { DebugManager::instance().restart(); }, QStringLiteral("restart"));
 	addCommand(run, QT_TR_NOOP("Toggle Breakpoint"), QKeySequence(tr("F9")), withEditor([](CodeEditor *e) { e->toggleBreakpointAtCursor(); }), QStringLiteral("breakpoint"));
 	addCommand(run, QT_TR_NOOP("Remove All Breakpoints"), QKeySequence(), [] { DebugManager::instance().removeAllBreakpoints(); });
 	addCommand(run, QT_TR_NOOP("Run and Debug View"), QKeySequence(tr("Ctrl+Shift+D")), [this] { showSidePanel(DebugPanelIndex); }, QStringLiteral("bug"));
@@ -1230,6 +1438,17 @@ void MainWindow::buildMenus()
 	addCommand(terminal, QT_TR_NOOP("Rename Terminal…"), QKeySequence(), [this] { m_terminal->renameActive(); });
 	addCommand(terminal, QT_TR_NOOP("Focus Next Terminal"), QKeySequence(), [this] { showBottomTab(TerminalTab); m_terminal->focusNext(1); });
 	addCommand(terminal, QT_TR_NOOP("Focus Previous Terminal"), QKeySequence(), [this] { showBottomTab(TerminalTab); m_terminal->focusNext(-1); });
+	addCommand(terminal, QT_TR_NOOP("Terminal: Scroll to Previous Command"), QKeySequence(), [this] { showBottomTab(TerminalTab); m_terminal->scrollToCommand(-1); }, QStringLiteral("chevron-up"));
+	addCommand(terminal, QT_TR_NOOP("Terminal: Scroll to Next Command"), QKeySequence(), [this] { showBottomTab(TerminalTab); m_terminal->scrollToCommand(1); }, QStringLiteral("chevron-down"));
+	addCommand(terminal, QT_TR_NOOP("Terminal: Copy Last Command"), QKeySequence(), [this] { m_terminal->copyLastCommand(false); }, QStringLiteral("copy"));
+	addCommand(terminal, QT_TR_NOOP("Terminal: Copy Last Command Output"), QKeySequence(), [this] { m_terminal->copyLastCommand(true); }, QStringLiteral("copy"));
+	addCommand(terminal, QT_TR_NOOP("Terminal: Show Environment"), QKeySequence(), [this] { showTerminalEnvironment(); });
+	addCommand(terminal, QT_TR_NOOP("Terminal: Show Running Commands"), QKeySequence(), [this] { showRunningProcesses(); }, QStringLiteral("play"));
+	addCommand(terminal, QT_TR_NOOP("Open Active File's Folder in Terminal"), QKeySequence(), [this] {
+		if (EditorTab *tab = currentTab(); tab && !tab->filePath().isEmpty()) {
+			openTerminalHere(tab->filePath());
+		}
+	}, QStringLiteral("terminal"));
 	addCommand(terminal, QT_TR_NOOP("Run Command…"), QKeySequence(), [this] {
 		bool ok = false;
 		const QString cmd = QInputDialog::getText(this, tr("Run Command"), tr("Command"), QLineEdit::Normal, QString(), &ok);
@@ -1265,29 +1484,13 @@ void MainWindow::buildMenus()
 	addCommand(gitMenu, QT_TR_NOOP("Git: Refresh"), QKeySequence(), [&git] { git.refresh(); }, QStringLiteral("refresh"));
 	addCommand(gitMenu, QT_TR_NOOP("Git: Commit…"), QKeySequence(), [this] { showSidePanel(GitPanelIndex); }, QStringLiteral("check"));
 	addCommand(gitMenu, QT_TR_NOOP("Git: Pull"), QKeySequence(), [&git] { git.pull(); }, QStringLiteral("download"));
-	addCommand(gitMenu, QT_TR_NOOP("Git: Push"), QKeySequence(), [&git] { git.push(); }, QStringLiteral("upload"));
+	addCommand(gitMenu, QT_TR_NOOP("Git: Push"), QKeySequence(), [this] { pushWithSummary(); }, QStringLiteral("upload"));
 	addCommand(gitMenu, QT_TR_NOOP("Git: Fetch"), QKeySequence(), [&git] { git.fetch(); }, QStringLiteral("refresh"));
 	addCommand(gitMenu, QT_TR_NOOP("Git: Initialize Repository"), QKeySequence(), [&git] { git.init(); }, QStringLiteral("git"));
 	addCommand(gitMenu, QT_TR_NOOP("Git: Clone…"), QKeySequence(), [this] { cloneRepository(); }, QStringLiteral("git"));
-	addCommand(gitMenu, QT_TR_NOOP("Git: Checkout to…"), QKeySequence(), [this, &git] {
-		git.branches([this](QStringList branches, QString current) {
-			QList<PaletteItem> items;
-			items << PaletteItem { tr("+ Create New Branch…"), QString(), QStringLiteral("plus"), [this] {
-				bool ok = false;
-				const QString name = QInputDialog::getText(this, tr("Create Branch"), tr("Branch name"), QLineEdit::Normal, QString(), &ok);
-				if (ok && !name.trimmed().isEmpty()) {
-					GitService::instance().checkout(name.trimmed(), true);
-				}
-			} };
-			for (const QString &b : branches) {
-				const QString name = b.trimmed();
-				if (!name.isEmpty()) {
-					items << PaletteItem { name, name == current ? tr("current") : QString(), QStringLiteral("branch"), [name] { GitService::instance().checkout(name); } };
-				}
-			}
-			m_palette->open(items, tr("Select a branch to checkout"));
-		});
-	}, QStringLiteral("branch"));
+	addCommand(gitMenu, QT_TR_NOOP("Git: Show Changed Files"), QKeySequence(), [this] { showChangesPopup(); }, QStringLiteral("git"));
+	addCommand(gitMenu, QT_TR_NOOP("Git: Checkout to…"), QKeySequence(), [this] { checkoutPicker(); }, QStringLiteral("branch"));
+	addCommand(gitMenu, QT_TR_NOOP("Git: Show Stashes…"), QKeySequence(), [this] { showStashes(); });
 	addCommand(gitMenu, QT_TR_NOOP("Git: Stash"), QKeySequence(), [this, &git] {
 		bool ok = false;
 		const QString message = QInputDialog::getText(this, tr("Stash"), tr("Message (optional)"), QLineEdit::Normal, QString(), &ok);
@@ -1335,11 +1538,18 @@ void MainWindow::buildMenus()
 		openGitChanges(tab->filePath(), false);
 	}, QStringLiteral("git"));
 
+	buildExtraCommands({ file, edit, selection, view, go, run, terminal, gitMenu });
+	buildBigCommands({ file, edit, selection, view, go, run, terminal, gitMenu });
 	buildToolsMenu(bar);
 	QMenu *help = bar->addMenu(tr("&Help"));
 	addCommand(help, QT_TR_NOOP("RYTE Help"), QKeySequence(tr("F1")), [this] { openHelp(); }, QStringLiteral("help"));
 	addCommand(help, QT_TR_NOOP("Keyboard Shortcuts"), QKeySequence(), [this] { openHelp(tr("Commands and Keyboard Shortcuts")); });
 	addCommand(help, QT_TR_NOOP("Settings Reference"), QKeySequence(), [this] { openHelp(tr("All Settings")); });
+	help->addSeparator();
+	addCommand(help, QT_TR_NOOP("Help: What's New"), QKeySequence(), [this] { openWhatsNew(); }, QStringLiteral("info"));
+	addCommand(help, QT_TR_NOOP("Help: VS Code Shortcut Differences"), QKeySequence(), [this] { showVsCodeKeyDifferences(); }, QStringLiteral("keyboard"));
+	addCommand(help, QT_TR_NOOP("Help: Report a Problem…"), QKeySequence(), [this] { reportProblem(); }, QStringLiteral("bug"));
+	addCommand(help, QT_TR_NOOP("Install Language Servers for This Folder…"), QKeySequence(), [this] { installLanguageServersForFolder(); }, QStringLiteral("download"));
 	help->addSeparator();
 	addCommand(help, QT_TR_NOOP("Welcome"), QKeySequence(), [this] { showWelcome(); }, QStringLiteral("logo"));
 	addCommand(help, QT_TR_NOOP("Show All Commands"), QKeySequence(), [this] { commandPalette(); });
@@ -1376,6 +1586,21 @@ void MainWindow::buildStatusBar()
 	m_pythonStatus = new QToolButton(m_statusBar);
 	m_pythonStatus->setToolTip(tr("Select Python Interpreter"));
 	m_pythonStatus->hide();
+	m_backStatus = new QToolButton(m_statusBar);
+	m_backStatus->setToolTip(tr("Back to where you were before going to the definition"));
+	m_backStatus->hide();
+	m_backStatusTimer.setSingleShot(true);
+	m_backStatusTimer.setInterval(8000);
+	connect(&m_backStatusTimer, &QTimer::timeout, m_backStatus, &QWidget::hide);
+	connect(m_backStatus, &QToolButton::clicked, this, [this] {
+		m_backStatus->hide();
+		openFile(m_backStatus->property("rytePath").toString(), m_backStatus->property("ryteLine").toInt(), 0);
+	});
+	m_cursorStatus->setCursor(Qt::PointingHandCursor);
+	m_cursorStatus->setToolTip(tr("Go to Line (Ctrl+G)"));
+	m_autoCloseStatus = new QToolButton(m_statusBar);
+	m_autoCloseStatus->setCheckable(true);
+	m_autoCloseStatus->setText(QStringLiteral("{ }"));
 	m_encodingStatus = new QToolButton(m_statusBar);
 	m_encodingStatus->setText(QStringLiteral("UTF-8"));
 	m_encodingStatus->setToolTip(tr("Select Encoding"));
@@ -1387,8 +1612,10 @@ void MainWindow::buildStatusBar()
 	layout->addWidget(m_branchStatus);
 	layout->addWidget(m_problemStatus);
 	layout->addWidget(m_debugStatus);
+	layout->addWidget(m_backStatus);
 	layout->addStretch();
 	layout->addWidget(m_cursorStatus);
+	layout->addWidget(m_autoCloseStatus);
 	layout->addWidget(m_indentStatus);
 	layout->addWidget(encoding);
 	layout->addWidget(m_eolStatus);
@@ -1396,11 +1623,31 @@ void MainWindow::buildStatusBar()
 	layout->addWidget(m_pythonStatus);
 	layout->addWidget(m_lspStatus);
 	layout->addWidget(m_themeStatus);
+	buildStatusExtras(layout);
 	static_cast<QVBoxLayout *>(m_backdrop->layout())->addWidget(m_statusBar);
 	m_statusBar->setVisible(m_statusVisible);
 
-	connect(m_branchStatus, &QToolButton::clicked, this, [this] { showSidePanel(GitPanelIndex); });
-	connect(m_problemStatus, &QToolButton::clicked, this, [this] { showBottomTab(ProblemsTab); });
+	m_branchStatus->setToolTip(tr("Show changed files"));
+	connect(m_branchStatus, &QToolButton::clicked, this, &MainWindow::showChangesPopup);
+	connect(m_problemStatus, &QToolButton::clicked, this, &MainWindow::problemStatusClicked);
+	// Brackets and quotes closing themselves, on or off for a moment.
+	const auto syncAutoClose = [this] {
+		const bool on = Settings::stringValue("editor.autoClosingBrackets") != QLatin1String("never");
+		m_autoCloseStatus->setChecked(on);
+		m_autoCloseStatus->setToolTip(on ? tr("Auto-closing brackets and quotes: on (click to turn off)") : tr("Auto-closing brackets and quotes: off (click to turn on)"));
+		m_autoCloseStatus->setVisible(Settings::boolValue("workbench.statusBar.showAutoClose"));
+	};
+	syncAutoClose();
+	connect(Settings::notifier(), &Settings::Notifier::changed, this, [syncAutoClose](const QString &key) {
+		if (key.startsWith(QLatin1String("editor.autoClosing")) || key == QLatin1String("workbench.statusBar.showAutoClose")) {
+			syncAutoClose();
+		}
+	});
+	connect(m_autoCloseStatus, &QToolButton::clicked, this, [](bool on) {
+		const QString value = on ? QStringLiteral("always") : QStringLiteral("never");
+		Settings::setValue(QStringLiteral("editor.autoClosingBrackets"), value);
+		Settings::setValue(QStringLiteral("editor.autoClosingQuotes"), value);
+	});
 	connect(m_themeStatus, &QToolButton::clicked, this, &MainWindow::themePicker);
 	connect(m_languageStatus, &QToolButton::clicked, this, &MainWindow::languagePicker);
 	connect(m_pythonStatus, &QToolButton::clicked, this, &MainWindow::pythonInterpreterPicker);
@@ -1447,6 +1694,9 @@ QTabWidget *MainWindow::createGroup()
 {
 	auto *group = new EditorGroup(m_editorSplit);
 	group->setDocumentMode(true);
+	// Without this a group's tab bar asks for the width of all its tabs, so a new split
+	// next to a busy group came out narrow (and up/down splits need little height).
+	group->setMinimumSize(160, 110);
 	applyGroupSettings(group);
 	group->setElideMode(Qt::ElideMiddle);
 	group->tabBar()->setExpanding(false);
@@ -1460,12 +1710,42 @@ QTabWidget *MainWindow::createGroup()
 	auto *runButton = new QToolButton(actions);
 	runButton->setIcon(RYTE_THEME.icon(QStringLiteral("play"), RYTE_THEME.theme().color("success")));
 	runButton->setToolTip(tr("Run (F5)"));
+	// ▾ next to Run: other ways to run, recent runs and tasks.
+	auto *runMenu = new QMenu(runButton);
+	runButton->setMenu(runMenu);
+	runButton->setPopupMode(QToolButton::MenuButtonPopup);
+	connect(runMenu, &QMenu::aboutToShow, this, [this, runMenu, group] {
+		setActiveGroup(group);
+		fillRunMenu(runMenu);
+	});
 	auto *splitButton = new QToolButton(actions);
 	splitButton->setIcon(RYTE_THEME.icon(QStringLiteral("split")));
 	splitButton->setToolTip(tr("Split Editor Right (Ctrl+\\)"));
+	auto *lockButton = new QToolButton(actions);
+	lockButton->setObjectName(QStringLiteral("GroupLock"));
+	lockButton->setText(QStringLiteral("🔒"));
+	lockButton->setToolTip(tr("This group is locked: new editors open in another group. Click to unlock."));
+	lockButton->hide();
+	auto *listButton = new QToolButton(actions);
+	listButton->setIcon(RYTE_THEME.icon(QStringLiteral("chevron-down")));
+	listButton->setToolTip(tr("Show Opened Editors"));
+	actionsLayout->addWidget(lockButton);
 	actionsLayout->addWidget(runButton);
 	actionsLayout->addWidget(splitButton);
+	actionsLayout->addWidget(listButton);
 	group->setCornerWidget(actions, Qt::TopRightCorner);
+	connect(lockButton, &QToolButton::clicked, this, [this, group] { setGroupLocked(group, false); });
+	connect(listButton, &QToolButton::clicked, this, [this, group] { tabListPicker(group); });
+	connect(group, &EditorGroup::newTabRequested, this, [this, group] {
+		setActiveGroup(group);
+		newUntitled();
+	});
+	connect(group, &QTabWidget::tabBarDoubleClicked, this, [this, group](int index) {
+		if (auto *tab = qobject_cast<EditorTab *>(group->widget(index))) {
+			keepTab(tab);
+		}
+	});
+	connect(group, &EditorGroup::tabContextMenuRequested, this, [this, group](int index, const QPoint &global) { showTabMenu(group, index, global); });
 	connect(splitButton, &QToolButton::clicked, this, [this, group] {
 		setActiveGroup(group);
 		splitEditor();
@@ -1475,6 +1755,11 @@ QTabWidget *MainWindow::createGroup()
 		runProject(int(ProjectTools::Action::Run));
 	});
 
+	connect(group, &EditorGroup::tabDragRequested, this, [this](QWidget *page) {
+		if (auto *tab = qobject_cast<EditorTab *>(page)) {
+			dragTab(tab);
+		}
+	});
 	connect(group, &QTabWidget::tabCloseRequested, this, [this, group](int index) { closeTab(group, index); });
 	connect(group, &QTabWidget::currentChanged, this, [this, group](int index) {
 		if (index >= 0) {
@@ -1485,32 +1770,7 @@ QTabWidget *MainWindow::createGroup()
 		}
 	});
 	connect(group->tabBar(), &QTabBar::customContextMenuRequested, this, [this, group](const QPoint &pos) {
-		const int index = group->tabBar()->tabAt(pos);
-		auto *tab = qobject_cast<EditorTab *>(group->widget(index));
-		if (!tab) {
-			return;
-		}
-		QMenu menu(this);
-		menu.addAction(tr("Close"), this, [this, tab] { closeTab(tab); });
-		menu.addAction(tr("Close Others"), this, [this, group, tab] {
-			setActiveGroup(group);
-			group->setCurrentWidget(tab);
-			closeOtherTabs();
-		});
-		menu.addAction(RYTE_THEME.icon(QStringLiteral("split")), tr("Split Right"), this, [this, group, tab] {
-			setActiveGroup(group);
-			group->setCurrentWidget(tab);
-			splitEditor();
-		});
-		if (!tab->filePath().isEmpty()) {
-			menu.addSeparator();
-			menu.addAction(tr("Copy Path"), this, [tab] { QApplication::clipboard()->setText(QDir::toNativeSeparators(tab->filePath())); });
-			menu.addAction(tr("Reveal in Explorer"), this, [this, tab] {
-				showSidePanel(ExplorerPanelIndex);
-				m_explorer->revealFile(tab->filePath());
-			});
-		}
-		menu.exec(group->tabBar()->mapToGlobal(pos));
+		showTabMenu(group, group->tabBar()->tabAt(pos), group->tabBar()->mapToGlobal(pos));
 	});
 
 	m_editorSplit->addWidget(group);
@@ -1524,6 +1784,9 @@ void MainWindow::setActiveGroup(QTabWidget *group)
 		return;
 	}
 	m_activeGroup = group;
+	if (Settings::boolValue("workbench.editor.enlargeActiveGroup")) {
+		enlargeActiveGroup();
+	}
 	onCurrentTabChanged();
 }
 
@@ -1550,14 +1813,8 @@ QTabWidget *MainWindow::groupOf(EditorTab *tab) const
 	return nullptr;
 }
 
-void MainWindow::splitEditor()
+void MainWindow::showSecondView(EditorTab *tab, QTabWidget *target)
 {
-	EditorTab *tab = currentTab();
-	const int index = int(m_groups.indexOf(m_activeGroup));
-	QTabWidget *target = index + 1 < m_groups.size() ? m_groups.at(index + 1) : nullptr;
-	if (!target) {
-		target = m_groups.size() >= qMax(1, Settings::intValue("workbench.editor.maxGroups")) ? m_groups.last() : createGroup();
-	}
 	EditorTab *copy = nullptr;
 	auto *source = qobject_cast<CodeEditorTab *>(tab);
 	if (source) {
@@ -1578,6 +1835,27 @@ void MainWindow::splitEditor()
 			view->editor()->goToLine(source->editor()->textCursor().blockNumber(), source->editor()->textCursor().positionInBlock());
 		}
 	}
+}
+
+void MainWindow::splitEditorTo(int zone)
+{
+	if (m_groups.size() >= qMax(1, Settings::intValue("workbench.editor.maxGroups"))) {
+		splitEditor();
+		return;
+	}
+	EditorTab *tab = currentTab();
+	showSecondView(tab, splitGroup(m_activeGroup, zone));
+}
+
+void MainWindow::splitEditor()
+{
+	EditorTab *tab = currentTab();
+	const int index = int(m_groups.indexOf(m_activeGroup));
+	QTabWidget *target = index + 1 < m_groups.size() ? m_groups.at(index + 1) : nullptr;
+	if (!target) {
+		target = m_groups.size() >= qMax(1, Settings::intValue("workbench.editor.maxGroups")) ? m_groups.last() : createGroup();
+	}
+	showSecondView(tab, target);
 	QList<int> sizes;
 	for (int i = 0; i < m_groups.size(); ++i) {
 		sizes << 1000;
@@ -1682,9 +1960,11 @@ void MainWindow::applyWorkspace()
 	m_explorer->setRoots(Workspace::paths(), names, Workspace::title());
 	m_search->setRoots(Workspace::paths());
 	m_project->setRoot(m_root);
+	m_testing->setRoot(m_root);
 	m_problems->setRoot(m_root);
 	m_references->setRoot(m_root);
 	GitService::instance().setRoot(m_root);
+	QTimer::singleShot(2500, this, &MainWindow::suggestProjectSetup);
 	LanguageServers::instance().setWorkspace(m_root);
 	Snippets::setWorkspaceRoot(m_root);
 	ExtensionManager::instance().setWorkspaceFolders(Workspace::paths());
@@ -1723,7 +2003,20 @@ void MainWindow::wireCodeTab(CodeEditorTab *code)
 {
 	CodeEditor *editor = code->editor();
 	wireExtensionEditorEvents(code);
-	connect(editor, &CodeEditor::definitionRequested, this, [this](const QString &p, int l, int c) { openFile(p, l, c); });
+	addHttpButton(code);
+	connect(editor, &CodeEditor::definitionRequested, this, [this, code](const QString &p, int l, int c) {
+		// "← where you were" in the status bar for a few seconds after jumping.
+		const QString fromPath = code->filePath();
+		const int fromLine = code->editor()->textCursor().blockNumber();
+		openFile(p, l, c);
+		if (!fromPath.isEmpty() && !(CodeEditorTab::samePath(fromPath, p) && qAbs(fromLine - l) < 2)) {
+			m_backStatus->setText(QStringLiteral("← %1:%2").arg(QFileInfo(fromPath).fileName()).arg(fromLine + 1));
+			m_backStatus->setProperty("rytePath", fromPath);
+			m_backStatus->setProperty("ryteLine", fromLine);
+			m_backStatus->show();
+			m_backStatusTimer.start();
+		}
+	});
 	connect(editor, &CodeEditor::referencesFound, this, [this](const QString &symbol, const QList<LspLocation> &locations) {
 		m_references->showReferences(symbol, locations);
 		showBottomTab(ReferencesTab);
@@ -1744,20 +2037,32 @@ void MainWindow::wireCodeTab(CodeEditorTab *code)
 			text += tr("  ·  %1 cursors").arg(cursors);
 		}
 		const QString language = code->editor()->language().id;
+		QString countTip;
 		if (Settings::boolValue("workbench.statusBar.showWordCount") && (language == QLatin1String("markdown") || language == QLatin1String("plaintext"))
 			&& code->editor()->document()->characterCount() < 400000) {
-			static const QRegularExpression space(QStringLiteral("\\s+"));
-			text += tr("  ·  %n word(s)", nullptr, int(code->editor()->toPlainText().split(space, Qt::SkipEmptyParts).size()));
+			text += documentCountText(code, &countTip);
 		}
+		m_cursorStatus->setToolTip(countTip.isEmpty() ? tr("Go to Line (Ctrl+G)") : countTip + QStringLiteral("\n\n") + tr("Click to go to a line"));
 		m_cursorStatus->setText(text);
+		updateSelectionStatus(code);
+		extrasCursorMoved(code);
 		recordNavigation(code->filePath(), l);
 	});
 	connect(editor, &CodeEditor::statusMessage, this, [this](const QString &m) { notify(m); });
+	connect(editor, &CodeEditor::searchErrorRequested, this, &MainWindow::searchErrorOnWeb);
 	connect(editor, &CodeEditor::replRequested, this, &MainWindow::runSelectionInPythonRepl);
 	connect(editor, &CodeEditor::openAsImageRequested, this, [this, code](const QString &p) { openAsImage(code, p); });
 #ifdef RYTE_HAS_WEBENGINE
 	connect(editor, &CodeEditor::searchWebRequested, this, [this](const QString &text) { openBrowser(RyteWeb::searchUrl(text)); });
 #endif
+	connect(code, &CodeEditorTab::compareWithDiskRequested, this, [this, code] {
+		if (QTabWidget *g = groupOf(code)) {
+			setActiveGroup(g);
+			g->setCurrentWidget(code);
+		}
+		compareActiveFile(0);
+	});
+	connect(code, &CodeEditorTab::gitChangesRequested, this, [this](const QString &path) { openGitChanges(path, false); });
 	connect(code, &CodeEditorTab::breadcrumbFileClicked, this, [this](const QString &path) {
 		showSidePanel(ExplorerPanelIndex);
 		m_explorer->revealFile(path);
@@ -1765,6 +2070,15 @@ void MainWindow::wireCodeTab(CodeEditorTab *code)
 	connect(editor->document(), &QTextDocument::contentsChanged, this, [this] {
 		if (Settings::stringValue("files.autoSave") == QLatin1String("afterDelay")) {
 			m_autoSaveTimer.start(qMax(100, Settings::intValue("files.autoSaveDelay")));
+		}
+	});
+	// Unsaved text is backed up a moment after typing (hot exit) and saving drops the backup.
+	connect(editor->document(), &QTextDocument::contentsChanged, &m_backupTimer, qOverload<>(&QTimer::start));
+	connect(editor->document(), &QTextDocument::modificationChanged, &m_backupTimer, qOverload<>(&QTimer::start));
+	// Edits typed in this view go to the recent locations list (Ctrl+Tab).
+	connect(editor->document(), &QTextDocument::contentsChange, this, [this, code](int position, int, int added) {
+		if (code->editor()->hasFocus()) {
+			recordEditLocation(code, position + added);
 		}
 	});
 	connect(code, &CodeEditorTab::fileDeleted, this, [this, code] {
@@ -1822,6 +2136,9 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 				&& CodeEditorTab::samePath(tab->filePath(), fi.absoluteFilePath())) {
 				setActiveGroup(g);
 				g->setCurrentIndex(i);
+				if (!m_openTransient) {
+					keepTab(tab); // opened for real (double click, Ctrl+P …)
+				}
 				if (line >= 0) {
 					if (auto *code = qobject_cast<CodeEditorTab *>(tab)) {
 						code->editor()->goToLine(line, column);
@@ -1875,10 +2192,15 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 	} else if (Languages::isAudioFile(abs) || Languages::isVideoFile(abs)) {
 		tab = new MediaViewer(abs, Languages::isVideoFile(abs), m_activeGroup);
 #endif
+#ifdef RYTE_HAS_SQL
+	} else if (SqliteViewer::isDatabase(abs)) {
+		tab = new SqliteViewer(abs, m_activeGroup);
+#endif
 	} else if (Languages::looksBinary(abs)) {
 		// Like VS Code: don't dump binary data into the text editor unless asked to.
 		auto *notice = new BinaryNotice(abs, m_activeGroup);
 		connect(notice, &BinaryNotice::openAnywayRequested, this, [this, notice](const QString &path) { openAsText(notice, path); });
+		connect(notice, &BinaryNotice::openHexRequested, this, [this, notice](const QString &path) { replaceTab(notice, new HexEditor(path, groupOf(notice))); });
 		tab = notice;
 	} else {
 		const int maxMb = qMax(1, Settings::intValue("files.maxSizeMB"));
@@ -1886,12 +2208,29 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 			notify(tr("%1 is too large to open (over %2 MB)").arg(fi.fileName()).arg(maxMb), Toast::Warning);
 			return nullptr;
 		}
+		bool readOnly = false;
+		if (!confirmLargeFile(abs, &readOnly)) {
+			return nullptr;
+		}
 		auto *code = new CodeEditorTab(abs, m_activeGroup);
 		wireCodeTab(code);
 		tab = code;
+		if (readOnly) {
+			code->editor()->setReadOnly(true);
+			code->setProperty("ryteViewOnly", true);
+		}
+		QTimer::singleShot(0, this, [this, abs] { offerFolderOf(abs); });
 		if (line >= 0) {
 			code->editor()->goToLine(line, column);
 		}
+		if (!code->guessedEncoding().isEmpty() && Settings::boolValue("files.notifyGuessedEncoding")) {
+			notify(tr("%1 is not UTF-8, so it was opened as %2. Click the encoding in the status bar to change it.")
+					   .arg(fi.fileName(), TextCodec::label(code->guessedEncoding())),
+				Toast::Info, { { tr("Reopen with Encoding…"), [this] { encodingPicker(); } } });
+		}
+	}
+	if (m_openTransient && Settings::boolValue("workbench.editor.enablePreview")) {
+		tab->setProperty("ryteTransient", true);
 	}
 	addTab(tab);
 	addRecentFile(abs);
@@ -1900,13 +2239,25 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 
 void MainWindow::addTab(EditorTab *tab, bool focus, QTabWidget *group)
 {
+	if (m_panelMaximized) {
+		togglePanelMaximized(); // the new editor has to be seen
+	}
 	if (!group) {
-		group = m_activeGroup;
+		// A locked group keeps its editors; new ones go to another group.
+		group = groupForNewEditor();
+		if (group != m_activeGroup) {
+			setActiveGroup(group);
+		}
 	}
 	const int index = group->addTab(tab, Settings::boolValue("workbench.editor.showIcons") ? RYTE_THEME.icon(tab->iconName()) : QIcon(), tab->title());
 	group->setTabToolTip(index, tab->filePath().isEmpty() ? tab->title() : QDir::toNativeSeparators(tab->filePath()));
-	connect(tab, &EditorTab::titleChanged, this, [this, tab] { updateTabTitle(tab); });
-	connect(tab, &EditorTab::modificationChanged, this, [this, tab] { updateTabTitle(tab); });
+	connect(tab, &EditorTab::titleChanged, this, [this] { refreshTabLabels(); });
+	connect(tab, &EditorTab::modificationChanged, this, [this, tab](bool modified) {
+		if (modified) {
+			keepTab(tab); // a preview tab you start editing stays
+		}
+		updateTabTitle(tab);
+	});
 	if (focus) {
 		group->setCurrentIndex(index);
 	}
@@ -1916,6 +2267,9 @@ void MainWindow::addTab(EditorTab *tab, bool focus, QTabWidget *group)
 			m_welcome->deleteLater();
 		}
 	}
+	tab->setProperty("ryteActivated", ++m_activationCounter); // new tabs count as just used
+	refreshTabLabels();
+	enforceTabLimit(group);
 	onCurrentTabChanged();
 }
 
@@ -1928,9 +2282,19 @@ void MainWindow::updateTabTitle(EditorTab *tab)
 	}
 	const int index = g->indexOf(tab);
 	const bool mark = tab->isModified() && Settings::boolValue("workbench.editor.highlightModifiedTabs");
-	g->setTabText(index, (isPinned(tab) ? QStringLiteral("📌 ") : QString()) + (mark ? QStringLiteral("● ") + tab->title() : tab->title()));
+	// With auto save on, unsaved tabs get a hollow dot: RYTE saves them in a moment.
+	const bool autoSaves = Settings::stringValue("files.autoSave") != QLatin1String("off") && !tab->filePath().isEmpty();
+	const bool locked = isReadOnlyFile(tab) || tab->property("ryteViewOnly").toBool();
+	const QString label = (mark ? (autoSaves ? QStringLiteral("◌ ") : QStringLiteral("● ")) : QString()) + (locked ? QStringLiteral("🔒 ") : QString()) + tabLabel(tab);
+	if (isPinned(tab) && Settings::boolValue("workbench.editor.compactPinnedTabs") && Settings::boolValue("workbench.editor.showIcons")) {
+		g->setTabText(index, mark ? QStringLiteral("●") : QString()); // icon only
+	} else {
+		g->setTabText(index, (isPinned(tab) ? QStringLiteral("📌 ") : QString()) + label);
+	}
 	if (tab == currentTab()) {
 		updateWindowTitle();
+	} else {
+		updateDirtyIndicator();
 	}
 	g->setTabToolTip(index, tab->filePath().isEmpty() ? tab->title() : QDir::toNativeSeparators(tab->filePath()));
 }
@@ -1997,6 +2361,9 @@ void MainWindow::refreshOpenEditors()
 void MainWindow::onCurrentTabChanged()
 {
 	m_openEditorsTimer.start();
+	if (EditorTab *tab = currentTab()) {
+		tab->setProperty("ryteActivated", ++m_activationCounter); // for the editor limit
+	}
 	if (ExtensionManager::instance().host()->isReady()) {
 		ExtensionManager::instance().sendEvent(QStringLiteral("activeEditor"), currentCodeTab() ? extensionEditorState(currentCodeTab()) : QJsonObject());
 	}
@@ -2004,6 +2371,9 @@ void MainWindow::onCurrentTabChanged()
 		return;
 	}
 	auto *code = currentCodeTab();
+	if (m_search && currentTab()) {
+		m_search->setActiveFile(currentTab()->filePath());
+	}
 	if (code) {
 		const QTextCursor c = code->editor()->textCursor();
 		m_cursorStatus->setText(tr("Ln %1, Col %2").arg(c.blockNumber() + 1).arg(c.positionInBlock() + 1));
@@ -2013,6 +2383,10 @@ void MainWindow::onCurrentTabChanged()
 	}
 	m_outline->setSource(code);
 	updateWindowTitle();
+	if (m_terminal) {
+		const QString file = currentTab() ? currentTab()->filePath() : QString();
+		m_terminal->setSuggestedFolder(file.isEmpty() ? QString() : QFileInfo(file).absolutePath());
+	}
 	if (m_debugPanel) {
 		const QString file = code ? code->filePath() : QString();
 		const bool debuggable = !file.isEmpty() && DebugManager::instance().canDebug(file);
@@ -2044,8 +2418,22 @@ bool MainWindow::saveTab(EditorTab *tab, bool forceDialog)
 		return ok;
 	}
 	auto *code = qobject_cast<CodeEditorTab *>(tab);
+	if (code && !forceDialog && isReadOnlyFile(code)) {
+		if (QMessageBox::question(this, tr("Read-Only File"), tr("%1 can't be written (it is read-only). Save it under another name?").arg(code->title()))
+			!= QMessageBox::Yes) {
+			return false;
+		}
+		forceDialog = true;
+	}
 	if (code && (forceDialog || code->isUntitled())) {
-		const QString start = code->filePath().isEmpty() ? m_root : code->filePath();
+		QString start = code->filePath().isEmpty() ? m_root : code->filePath();
+		// Untitled: a name from the text (first heading, class or line) and the language's extension.
+		if (code->filePath().isEmpty()) {
+			const QString name = suggestedFileName(code);
+			if (!name.isEmpty()) {
+				start = (m_root.isEmpty() ? QDir::homePath() : m_root) + QLatin1Char('/') + name;
+			}
+		}
 		const QString path = QFileDialog::getSaveFileName(this, tr("Save As"), start);
 		if (path.isEmpty()) {
 			return false;
@@ -2095,6 +2483,9 @@ bool MainWindow::closeTab(QTabWidget *group, int index)
 	if (!tab) {
 		return true;
 	}
+	if (auto *code = qobject_cast<CodeEditorTab *>(tab); code && !code->scratchId().isEmpty()) {
+		saveScratches(); // the note stays; reopen it from Open Scratch Tab…
+	}
 	// A split view of a modified document only needs confirmation when it's the last view.
 	bool lastView = true;
 	if (auto *code = qobject_cast<CodeEditorTab *>(tab)) {
@@ -2117,6 +2508,9 @@ bool MainWindow::closeTab(QTabWidget *group, int index)
 		}
 	}
 	if (!tab->filePath().isEmpty() && !isPreviewTab(tab) && QFileInfo::exists(tab->filePath())) {
+		QStringList closedHere = group->property("ryteClosedFiles").toStringList();
+		closedHere << tab->filePath();
+		group->setProperty("ryteClosedFiles", closedHere);
 		m_closedEditors.removeAll(tab->filePath());
 		m_closedEditors << tab->filePath(); // for Reopen Closed Editor
 		while (m_closedEditors.size() > 50) {
@@ -2126,12 +2520,10 @@ bool MainWindow::closeTab(QTabWidget *group, int index)
 	group->removeTab(index);
 	tab->deleteLater();
 	if (group->count() == 0 && m_groups.size() > 1) {
-		m_groups.removeAll(group);
-		if (m_activeGroup == group) {
-			m_activeGroup = m_groups.last();
-		}
-		group->deleteLater();
+		removeGroup(group);
 	}
+	m_backupTimer.start();
+	refreshTabLabels();
 	onCurrentTabChanged();
 	return true;
 }
@@ -2139,11 +2531,17 @@ bool MainWindow::closeTab(QTabWidget *group, int index)
 void MainWindow::closeOtherTabs()
 {
 	EditorTab *keep = currentTab();
+	QStringList closed;
 	for (EditorTab *tab : allTabs()) {
-		if (tab != keep && groupOf(tab) == m_activeGroup && !isPinned(tab) && !closeTab(tab)) {
-			return;
+		if (tab != keep && groupOf(tab) == m_activeGroup && !isPinned(tab)) {
+			const QString path = tab->filePath();
+			if (!closeTab(tab)) {
+				break;
+			}
+			closed << path;
 		}
 	}
+	announceClosedTabs(closed);
 }
 
 void MainWindow::newUntitled()
@@ -2168,6 +2566,8 @@ void MainWindow::showWelcome()
 		connect(m_welcome, &WelcomePage::openRecent, this, &MainWindow::openFolder);
 		connect(m_welcome, &WelcomePage::openThemeStudio, this, &MainWindow::openThemeStudio);
 		connect(m_welcome, &WelcomePage::openCommandPalette, this, &MainWindow::commandPalette);
+		connect(m_welcome, &WelcomePage::runCommand, this, &MainWindow::runCommandById);
+		connect(m_welcome, &WelcomePage::openWhatsNew, this, &MainWindow::openWhatsNew);
 		const int index = m_activeGroup->addTab(m_welcome, RYTE_THEME.icon(m_welcome->iconName()), m_welcome->title());
 		m_activeGroup->setCurrentIndex(index);
 	} else if (QTabWidget *g = groupOf(m_welcome)) {
@@ -2211,6 +2611,7 @@ void MainWindow::openSettings()
 		}
 	}
 	auto *page = new SettingsPage(m_activeGroup);
+	wireSettingsPage(page);
 	connect(page, &SettingsPage::restartRequested, this, [this] {
 		const QString program = QCoreApplication::applicationFilePath();
 		if (close()) {
@@ -2371,8 +2772,17 @@ void MainWindow::openMarkdownPreview()
 		openHtmlPreview(code, code->filePath());
 		return;
 	}
+	// Data files: CSV / TSV as a table, JSON as a tree.
+	if (code && (suffix == QLatin1String("csv") || suffix == QLatin1String("tsv") || code->editor()->language().id == QLatin1String("csv"))) {
+		openDataView(0);
+		return;
+	}
+	if (code && (suffix == QLatin1String("json") || suffix == QLatin1String("jsonc") || code->editor()->language().id == QLatin1String("json"))) {
+		openDataView(1);
+		return;
+	}
 	if (!code || code->editor()->language().id != QLatin1String("markdown")) {
-		notify(tr("Open a Markdown or HTML file to preview it"), Toast::Warning);
+		notify(tr("Open a Markdown, HTML, CSV or JSON file to preview it"), Toast::Warning);
 		return;
 	}
 	if (!Settings::boolValue("markdown.preview.openToSide")) {
@@ -2509,6 +2919,9 @@ void MainWindow::setPanelVisible(bool visible, bool animate)
 		return;
 	}
 	m_panelVisible = visible;
+	if (!visible && m_panelMaximized) {
+		togglePanelMaximized();
+	}
 	const bool horizontal = m_panelPosition != PanelPosition::Bottom;
 	animateCard(m_bottomCard, visible, horizontal, &m_panelSize, horizontal ? 200 : 80, animate);
 	updateLayoutButtons();
@@ -2524,6 +2937,7 @@ void MainWindow::showBottomTab(int index)
 void MainWindow::toggleZenMode()
 {
 	m_zen = !m_zen;
+	Toast::Center::instance().setQuietReason(QStringLiteral("zen"), m_zen && Settings::boolValue("notifications.quietInZenMode"));
 	m_activityBar->setVisible(!m_zen && m_activityVisible);
 	m_statusBar->setVisible(!m_zen && m_statusVisible);
 	menuBar()->setVisible(!m_zen);
@@ -2732,11 +3146,32 @@ void MainWindow::configureUserSnippets()
 void MainWindow::quickOpen()
 {
 	QList<PaletteItem> items;
-	for (EditorTab *tab : allTabs()) {
-		if (!tab->filePath().isEmpty()) {
-			const QString path = tab->filePath();
-			items << PaletteItem { tab->title(), tr("open editor"), tab->iconName(), [this, path] { openFile(path); } };
+	QSet<QString> listed;
+	const auto relative = [](const QString &path) {
+		for (const QString &root : Workspace::paths()) {
+			if (QDir::cleanPath(path).startsWith(QDir::cleanPath(root) + QLatin1Char('/'))) {
+				return QDir(root).relativeFilePath(path);
+			}
 		}
+		return QDir::toNativeSeparators(path);
+	};
+	for (EditorTab *tab : allTabs()) {
+		if (!tab->filePath().isEmpty() && !listed.contains(tab->filePath())) {
+			const QString path = tab->filePath();
+			listed.insert(path);
+			items << PaletteItem { tab->title(), tr("open editor"), tab->iconName(), [this, path] { openQuickResult(path); }, relative(path) };
+		}
+	}
+	// Recently opened files next, so an empty Ctrl+P lists them first.
+	int recent = 0;
+	for (const QString &path : QSettings().value(QStringLiteral("recentFiles")).toStringList()) {
+		if (recent >= 10 || listed.contains(path) || !QFileInfo(path).isFile()) {
+			continue;
+		}
+		listed.insert(path);
+		++recent;
+		items << PaletteItem { QFileInfo(path).fileName(), tr("recently opened") + QStringLiteral("  ·  ") + relative(path), QStringLiteral("file-code"),
+			[this, path] { openQuickResult(path); }, relative(path) };
 	}
 	for (const QString &folderRoot : Workspace::paths()) {
 		const QStringList skip = Settings::listValue("search.exclude") + Settings::listValue("files.exclude");
@@ -2746,6 +3181,7 @@ void MainWindow::quickOpen()
 		}
 		QDirIterator it(folderRoot, QDir::Files | QDir::Hidden, QDirIterator::Subdirectories);
 		const QDir root(folderRoot);
+		const qsizetype firstFile = items.size();
 		const int limit = qMax(1000, Settings::intValue("quickOpen.maxFiles"));
 		while (it.hasNext() && items.size() < limit) {
 			const QString path = it.next();
@@ -2765,13 +3201,62 @@ void MainWindow::quickOpen()
 			if (skipped) {
 				continue;
 			}
+			if (listed.contains(path)) {
+				continue;
+			}
 			const QString icon = Languages::isFontFile(path) ? QStringLiteral("font") : QStringLiteral("file-code");
-			items << PaletteItem { QFileInfo(path).fileName(), Workspace::folders().size() > 1 ? FileSearch::displayPath(path) : rel, icon, [this, path] { openFile(path); } };
+			// The relative path is searched too: "ui/main" finds src/ui/MainWindow.cpp.
+			items << PaletteItem { QFileInfo(path).fileName(), Workspace::folders().size() > 1 ? FileSearch::displayPath(path) : rel, icon,
+				[this, path] { openQuickResult(path); }, rel };
+		}
+		// Folder order, files by name (가나다, file2 before file10) until something is typed.
+		if (Settings::boolValue("explorer.naturalSort")) {
+			std::stable_sort(items.begin() + firstFile, items.end(), [](const PaletteItem &x, const PaletteItem &y) {
+				return Hangul::naturalCompare(x.alias, y.alias) < 0;
+			});
 		}
 	}
 	items << PaletteItem { tr("> Show All Commands"), QKeySequence(tr("Ctrl+Shift+P")).toString(QKeySequence::NativeText), QStringLiteral("search"),
 		[this] { commandPalette(); } };
-	m_palette->open(items, tr("Search files by name (type : to go to a line)"));
+	m_palette->setLocationSuffixes(true);
+	m_palette->setHelpNext(paletteHelpItems());
+	m_palette->open(items, tr("Search files by name (file:line or file@symbol; type : to go to a line)"));
+}
+
+// Quick Open result, with "file:12:3" or "file@symbol" from what was typed.
+void MainWindow::openQuickResult(const QString &path)
+{
+	const QString suffix = m_palette->locationSuffix();
+	static const QRegularExpression lineCol(QStringLiteral("^:(\\d+)(?::(\\d+))?$"));
+	const QRegularExpressionMatch m = lineCol.match(suffix);
+	if (m.hasMatch()) {
+		openFile(path, m.captured(1).toInt() - 1, qMax(0, m.captured(2).toInt() - 1));
+		return;
+	}
+	auto *code = qobject_cast<CodeEditorTab *>(openFile(path));
+	const QString symbol = suffix.startsWith(QLatin1Char('@')) ? suffix.mid(1) : QString();
+	if (!code || symbol.isEmpty()) {
+		return;
+	}
+	// A symbol from the outline, else the first place the name appears.
+	std::function<bool(const QList<LspSymbol> &)> find = [&](const QList<LspSymbol> &symbols) {
+		for (const LspSymbol &s : symbols) {
+			if (s.name.compare(symbol, Qt::CaseInsensitive) == 0 || (s.name.startsWith(symbol, Qt::CaseInsensitive) && symbol.size() > 2)) {
+				code->editor()->goToLine(s.line, s.character);
+				return true;
+			}
+			if (find(s.children)) {
+				return true;
+			}
+		}
+		return false;
+	};
+	if (!find(code->symbols())) {
+		const QTextCursor hit = code->editor()->document()->find(QRegularExpression(QStringLiteral("\\b%1\\b").arg(QRegularExpression::escape(symbol))));
+		if (!hit.isNull()) {
+			code->editor()->goToLine(hit.blockNumber(), hit.positionInBlock() - int(symbol.size()));
+		}
+	}
 }
 
 void MainWindow::commandPalette()
@@ -2784,9 +3269,9 @@ void MainWindow::commandPalette()
 		QString text = a->text().section(QLatin1Char('\t'), 0, 0);
 		text.remove(QLatin1Char('&'));
 		text.remove(QStringLiteral("…"));
-		QString shortcut = a->shortcut().toString(QKeySequence::NativeText);
+		QString shortcut = Keybindings::displayText(a->shortcut());
 		if (shortcut.isEmpty()) {
-			shortcut = a->text().section(QLatin1Char('\t'), 1);
+			shortcut = Keybindings::displayText(a->text().section(QLatin1Char('\t'), 1));
 		}
 		QPointer<QAction> action(a);
 		const QString id = a->property("commandId").toString();
@@ -2816,7 +3301,10 @@ void MainWindow::commandPalette()
 		}
 		items = recent + items;
 	}
-	m_palette->open(items, tr("Type a command"));
+	m_palette->setEnglishInput(InputSource::wantedFor("palette"));
+	m_palette->setPrefixesNext(true);
+	m_palette->setHelpNext(paletteHelpItems());
+	m_palette->open(items, tr("Type a command (? for help, \"set\" to change a setting)"));
 }
 
 void MainWindow::goToSymbol()
@@ -2836,12 +3324,13 @@ void MainWindow::goToSymbol()
 					if (tab) {
 						tab->editor()->goToLine(line, col);
 					}
-				} };
+				}, QString(), OutlinePanel::kindName(s.kind) };
 			add(s.children, s.name);
 		}
 	};
 	add(code->symbols(), QString());
-	m_palette->open(items, tr("Go to symbol in editor"));
+	m_palette->setGroupWithColon(true);
+	m_palette->open(items, tr("Go to symbol in editor (type : to group by kind)"));
 }
 
 void MainWindow::themePicker()
@@ -2945,7 +3434,7 @@ void MainWindow::runProject(int action)
 		return;
 	}
 	if (Settings::boolValue("run.saveBeforeRun")) {
-		saveAll();
+		saveProjectFiles();
 	}
 	const bool cmake = QFileInfo::exists(m_root + QStringLiteral("/CMakeLists.txt"));
 	m_runAfterBuild = cmake && act == ProjectTools::Action::Run;
@@ -3067,11 +3556,12 @@ void MainWindow::runCurrentFile()
 		saveTab(tab);
 	}
 	QString cwd;
-	const QString command = ProjectTools::runFileCommand(tab->filePath(), m_root, &cwd);
+	QString command = ProjectTools::runFileCommand(tab->filePath(), m_root, &cwd);
 	if (command.isEmpty()) {
 		notify(tr("Don't know how to run %1 files").arg(QFileInfo(tab->filePath()).suffix()), Toast::Warning);
 		return;
 	}
+	command = applyRunFileOptions(tab->filePath(), command);
 	runInTerminal(command, cwd);
 }
 
@@ -3186,6 +3676,7 @@ void MainWindow::runInTerminal(const QString &command, const QString &cwd)
 	if (Settings::boolValue("run.focusTerminal")) {
 		showBottomTab(TerminalTab);
 	}
+	recordRun(command, cwd.isEmpty() ? m_root : cwd);
 	m_terminal->runCommand(command, cwd.isEmpty() ? m_root : cwd, Settings::boolValue("run.clearTerminal"));
 }
 
@@ -3436,19 +3927,26 @@ void MainWindow::openRecentPicker()
 
 void MainWindow::closeAllTabs(bool savedOnly)
 {
+	QStringList closed;
 	for (EditorTab *tab : allTabs()) {
 		if ((savedOnly && tab->isModified()) || isPinned(tab)) {
 			continue;
 		}
+		const QString path = tab->filePath();
 		if (!closeTab(tab)) {
-			return;
+			break;
 		}
+		closed << path;
 	}
+	announceClosedTabs(closed);
 	ensureWelcome();
 }
 
 void MainWindow::reopenClosedEditor()
 {
+	if (reopenClosedGroup()) {
+		return;
+	}
 	while (!m_closedEditors.isEmpty()) {
 		const QString path = m_closedEditors.takeLast();
 		if (QFileInfo::exists(path)) {
@@ -3544,6 +4042,7 @@ void MainWindow::updateStatus()
 		m_indentStatus->hide();
 		m_eolStatus->hide();
 	}
+	updateStatusExtras();
 }
 
 void MainWindow::indentationPicker()
@@ -3738,6 +4237,7 @@ void MainWindow::openAsImage(EditorTab *placeholder, const QString &path)
 void MainWindow::restoreSession()
 {
 	if (!Settings::boolValue("workbench.restoreSession")) {
+		restoreBackups(); // unsaved text is never dropped
 		ensureWelcome();
 		return;
 	}
@@ -3764,10 +4264,13 @@ void MainWindow::restoreSession()
 	for (auto it = modes.constBegin(); it != modes.constEnd(); ++it) {
 		m_sessionSvgModes.insert(it.key(), it.value().toString());
 	}
-	const QStringList files = s.value(QStringLiteral("session/files")).toStringList();
-	for (const QString &f : files) {
-		if (QFileInfo::exists(f)) {
-			openFile(f);
+	// Split editors come back in their groups; a single group from the plain list.
+	if (!restoreEditorLayout(s.value(QStringLiteral("session/layout")).toMap())) {
+		const QStringList files = s.value(QStringLiteral("session/files")).toStringList();
+		for (const QString &f : files) {
+			if (QFileInfo::exists(f)) {
+				openFile(f);
+			}
 		}
 	}
 	const QString current = s.value(QStringLiteral("session/current")).toString();
@@ -3775,6 +4278,8 @@ void MainWindow::restoreSession()
 		openFile(current);
 	}
 	m_sessionSvgModes.clear();
+	restoreScratches();
+	restoreBackups();
 	ensureWelcome();
 }
 
@@ -3795,9 +4300,16 @@ void MainWindow::ensureWelcome()
 
 void MainWindow::closeEvent(QCloseEvent *event)
 {
+	if (!confirmUncommittedOnClose()) {
+		event->ignore();
+		return;
+	}
 	QStringList unsaved;
 	QSet<QTextDocument *> seen;
 	for (EditorTab *tab : allTabs()) {
+		if (isHotExitTab(tab)) {
+			continue; // kept in Backups and brought back on the next start
+		}
 		if (auto *code = qobject_cast<CodeEditorTab *>(tab)) {
 			if (seen.contains(code->editor()->document())) {
 				continue;
@@ -3824,7 +4336,19 @@ void MainWindow::closeEvent(QCloseEvent *event)
 		event->ignore();
 		return;
 	}
+	m_backupTimer.stop();
+	writeBackups();
+	m_scratchTimer.stop();
+	saveScratches();
+	QStringList scratch;
+	for (EditorTab *tab : allTabs()) {
+		if (auto *code = qobject_cast<CodeEditorTab *>(tab); code && !code->scratchId().isEmpty()) {
+			scratch << code->scratchId();
+		}
+	}
 	QSettings s;
+	s.setValue(QStringLiteral("session/scratch"), scratch);
+	s.setValue(QStringLiteral("session/layout"), editorLayout(m_editorSplit));
 	s.setValue(QStringLiteral("window/fullscreen"), isFullScreen());
 	QStringList files;
 	QVariantMap openModes;
@@ -3850,25 +4374,6 @@ void MainWindow::closeEvent(QCloseEvent *event)
 	event->accept();
 }
 
-void MainWindow::dragEnterEvent(QDragEnterEvent *event)
-{
-	if (event->mimeData()->hasUrls()) {
-		event->acceptProposedAction();
-	}
-}
-
-void MainWindow::dropEvent(QDropEvent *event)
-{
-	for (const QUrl &url : event->mimeData()->urls()) {
-		const QString path = url.toLocalFile();
-		if (QFileInfo(path).isDir()) {
-			openFolder(path);
-		} else {
-			openFile(path);
-		}
-	}
-}
-
 // ---------------------------------------------------------------------------
 // Settings
 // ---------------------------------------------------------------------------
@@ -3877,7 +4382,12 @@ void MainWindow::applyGroupSettings(QTabWidget *group)
 {
 	group->setTabsClosable(Settings::stringValue("workbench.editor.tabCloseButton") != QLatin1String("off"));
 	group->setMovable(Settings::boolValue("workbench.editor.tabsMovable"));
-	group->tabBar()->setVisible(Settings::boolValue("workbench.editor.showTabs"));
+	if (auto *editorGroup = qobject_cast<EditorGroup *>(group)) {
+		editorGroup->setWrapTabs(Settings::boolValue("workbench.editor.wrapTabs"));
+		editorGroup->setTabsShown(Settings::boolValue("workbench.editor.showTabs"));
+	} else {
+		group->tabBar()->setVisible(Settings::boolValue("workbench.editor.showTabs"));
+	}
 	group->tabBar()->setSelectionBehaviorOnRemove(Settings::boolValue("workbench.editor.focusRecentOnClose") ? QTabBar::SelectPreviousTab : QTabBar::SelectRightTab);
 }
 
@@ -3908,6 +4418,7 @@ void MainWindow::updateWindowTitle()
 		}
 	}
 	setWindowTitle(title.isEmpty() ? QStringLiteral("RYTE") : title);
+	updateDirtyIndicator();
 }
 
 void MainWindow::applyWorkbenchSettings(const QString &key)

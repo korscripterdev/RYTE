@@ -174,6 +174,28 @@
 					"perLanguage": true
 				},
 				{
+					"key": "editor.colorSwatches",
+					"type": "bool",
+					"default": true,
+					"title": "Color Swatches",
+					"description": "Show a small color square in front of color codes (#rgb, rgb(), hsl()); click it to pick a new color and the code changes with it.",
+					"perLanguage": true
+				},
+				{
+					"key": "editor.scrollbarPreview",
+					"type": "bool",
+					"default": true,
+					"title": "Scroll Bar Preview",
+					"description": "Hovering the scroll bar shows the code at that height."
+				},
+				{
+					"key": "editor.sessionEditMarks",
+					"type": "bool",
+					"default": true,
+					"title": "Mark Lines Edited This Session",
+					"description": "A thin bar in the gutter marks the lines you changed since the file was opened (separate from the Git marks)."
+				},
+				{
 					"key": "editor.renderTrailingWhitespace",
 					"type": "bool",
 					"default": false,
@@ -572,6 +594,34 @@
 					"description": "Copy or cut the whole line when nothing is selected."
 				},
 				{
+					"key": "editor.copyWithSyntaxHighlighting",
+					"type": "bool",
+					"default": true,
+					"title": "Copy with Syntax Colors",
+					"description": "Copied code also carries its syntax colors, so it keeps them when pasted into documents and mail."
+				},
+				{
+					"key": "editor.copyFlash",
+					"type": "bool",
+					"default": true,
+					"title": "Flash Copied Line",
+					"description": "Briefly highlight what Ctrl+C copied when nothing was selected."
+				},
+				{
+					"key": "editor.pasteOptions",
+					"type": "bool",
+					"default": true,
+					"title": "Paste Options Button",
+					"description": "After pasting, show a small button to paste again as plain text, with adjusted indentation, as a string or (for JSON) as types."
+				},
+				{
+					"key": "editor.warnSecretPaste",
+					"type": "bool",
+					"default": true,
+					"title": "Warn When Pasting Secrets",
+					"description": "Show a warning when pasted text looks like a password, API key or private key."
+				},
+				{
 					"key": "editor.selectionClipboard",
 					"type": "bool",
 					"default": false,
@@ -584,6 +634,34 @@
 					"default": true,
 					"title": "Double-Click Selects Word",
 					"description": "Double-clicking selects the word under the mouse."
+				},
+				{
+					"key": "editor.hangulWordStops",
+					"type": "bool",
+					"default": true,
+					"title": "Stop Before Korean Particles",
+					"description": "Ctrl+← / Ctrl+→ (⌥ on macOS) stop between a Korean word and its particle: 파일|을, 폴더|에서."
+				},
+				{
+					"key": "editor.hangulDoubleClickWithoutParticle",
+					"type": "bool",
+					"default": false,
+					"title": "Double-Click Korean Word Without Particle",
+					"description": "Double-clicking 파일을 selects only 파일."
+				},
+				{
+					"key": "editor.commitCompositionOnShortcut",
+					"type": "bool",
+					"default": true,
+					"title": "Finish Composing Before Shortcuts",
+					"description": "When a Korean (or other) syllable is being composed, Ctrl+S, Ctrl+Z and other shortcuts finish it first, so it is saved or undone too."
+				},
+				{
+					"key": "editor.recommendHangulFont",
+					"type": "bool",
+					"default": true,
+					"title": "Suggest a Hangul Coding Font",
+					"description": "On the first start in Korean, suggest coding fonts with Hangul that are installed on this computer."
 				}
 			]
 		},
@@ -688,6 +766,108 @@
 					"default": true,
 					"title": "Surround Selection",
 					"description": "Typing a bracket or quote with a selection wraps it."
+				},
+				{
+					"key": "editor.fadeAutoClosed",
+					"type": "bool",
+					"default": true,
+					"title": "Fade Auto-Closed Characters",
+					"description": "Show closing brackets and quotes typed for you faded until you type past them."
+				},
+				{
+					"key": "editor.trimAutoWhitespace",
+					"type": "bool",
+					"default": true,
+					"title": "Trim Whitespace-Only Lines",
+					"description": "Remove the indentation left on a blank line when the cursor moves away."
+				},
+				{
+					"key": "editor.undoGrouping",
+					"type": "enum",
+					"default": "auto",
+					"title": "Undo Steps",
+					"description": "How much one Undo takes back while typing.",
+					"options": [
+						{
+							"value": "auto",
+							"label": "Everything typed in a row"
+						},
+						{
+							"value": "word",
+							"label": "One word at a time"
+						},
+						{
+							"value": "pause",
+							"label": "Until a pause of a second"
+						}
+					]
+				},
+				{
+					"key": "editor.splitStrings",
+					"type": "bool",
+					"default": true,
+					"title": "Split Strings on Enter",
+					"description": "Enter inside a string closes it and continues on the next line the way the language joins strings."
+				},
+				{
+					"key": "editor.continueComments",
+					"type": "bool",
+					"default": true,
+					"title": "Continue Comments on Enter",
+					"description": "Enter at the end of a line comment or doc comment starts the next line as a comment."
+				},
+				{
+					"key": "editor.autoCorrect",
+					"type": "bool",
+					"default": true,
+					"title": "Fix Common Typos",
+					"description": "Correct well-known typos (teh → the, fucntion → function) when a word ends. Undo keeps what you typed."
+				},
+				{
+					"key": "editor.autoCorrectWords",
+					"type": "list",
+					"default": [],
+					"title": "Own Typo Corrections",
+					"description": "More corrections as typo=word, one per entry (for example 'cosnole=console')."
+				},
+				{
+					"key": "editor.commentMovesDown",
+					"type": "bool",
+					"default": false,
+					"title": "Move Down After Commenting",
+					"description": "Toggle Line Comment without a selection moves the cursor to the next line, so pressing Ctrl+/ again comments the lines one after another."
+				},
+				{
+					"key": "editor.formatOnPaste",
+					"type": "bool",
+					"default": false,
+					"title": "Format on Paste",
+					"description": "Format pasted code with the language server (when it can format a range).",
+					"perLanguage": true
+				},
+				{
+					"key": "editor.toggleValues",
+					"type": "list",
+					"default": [],
+					"title": "Own Values to Toggle",
+					"description": "More values for Toggle Value (Ctrl+Alt+T), each entry a cycle like 'dev,staging,prod'. Built in: true/false, on/off, left/right, == / != and more."
+				},
+				{
+					"key": "editor.focusMode",
+					"type": "bool",
+					"default": false,
+					"title": "Focus Mode",
+					"description": "Dim everything except the block (or paragraph) the cursor is in."
+				},
+				{
+					"key": "editor.focusMode.dimming",
+					"type": "double",
+					"default": 0.6,
+					"title": "Focus Mode Dimming",
+					"description": "How much the rest of the code fades in focus mode (0.1 faint – 0.9 almost hidden).",
+					"min": 0.1,
+					"max": 0.9,
+					"step": 0.05
 				},
 				{
 					"key": "editor.outdentOnCloseBrace",
@@ -805,6 +985,20 @@
 					"default": true,
 					"title": "Find: Wrap Around",
 					"description": "Continue from the start after the last match."
+				},
+				{
+					"key": "editor.find.autoFindInSelection",
+					"type": "bool",
+					"default": true,
+					"title": "Find in Selection Automatically",
+					"description": "With several lines selected, Ctrl+F searches only inside them."
+				},
+				{
+					"key": "editor.find.preserveCase",
+					"type": "bool",
+					"default": false,
+					"title": "Replace: Preserve Case",
+					"description": "Replacing keeps the case of what was found: foo → bar, Foo → Bar, FOO → BAR."
 				}
 			]
 		},
@@ -1007,6 +1201,13 @@
 					"description": "Rank words that appear close to the caret higher."
 				},
 				{
+					"key": "editor.suggest.hangulWords",
+					"type": "bool",
+					"default": true,
+					"title": "Korean Words in Suggestions",
+					"description": "Typing Korean opens word suggestions too, with Korean words from comments and strings (파일을 also offers 파일). Off leaves Korean words out."
+				},
+				{
 					"key": "editor.inlineSuggest.enabled",
 					"type": "bool",
 					"default": true,
@@ -1067,6 +1268,13 @@
 					"description": "Milliseconds before the hover appears.",
 					"min": 0,
 					"max": 3000
+				},
+				{
+					"key": "editor.hover.numbers",
+					"type": "bool",
+					"default": true,
+					"title": "Number Conversions on Hover",
+					"description": "Hovering a number shows it in decimal, hex, binary and octal, and the character it stands for."
 				},
 				{
 					"key": "editor.gotoDefinitionWithCtrlClick",
@@ -1484,6 +1692,21 @@
 					"perLanguage": true
 				},
 				{
+					"key": "files.trimTrailingWhitespaceModifiedOnly",
+					"type": "bool",
+					"default": false,
+					"title": "Trim Only Lines You Changed",
+					"description": "With Trim Trailing Whitespace on, remove trailing spaces only on the lines you edited since opening the file, so diffs stay small.",
+					"perLanguage": true
+				},
+				{
+					"key": "files.suggestNameFromContent",
+					"type": "bool",
+					"default": true,
+					"title": "Name Untitled Files From Their Text",
+					"description": "Saving an untitled file suggests a name from its first heading, class or line, with the language's extension."
+				},
+				{
 					"key": "files.trimFinalNewlines",
 					"type": "bool",
 					"default": false,
@@ -1606,7 +1829,52 @@
 					"type": "bool",
 					"default": true,
 					"title": "Guess Encoding",
-					"description": "Open files that are not valid UTF-8 with the system's legacy encoding (for example EUC-KR on Korean Windows)."
+					"description": "Open files that are not valid UTF-8 in the legacy encoding their bytes fit best (EUC-KR / CP949, Shift JIS, GBK, Big5, Windows 1252 …)."
+				},
+				{
+					"key": "files.notifyGuessedEncoding",
+					"type": "bool",
+					"default": true,
+					"title": "Tell When an Encoding Was Guessed",
+					"description": "Show a notice when a file opens in a guessed legacy encoding."
+				},
+				{
+					"key": "files.saveFeedback",
+					"type": "enum",
+					"default": "none",
+					"title": "When Saving",
+					"description": "What Save (Ctrl+S) shows.",
+					"options": [
+						{
+							"value": "none",
+							"label": "Nothing"
+						},
+						{
+							"value": "flash",
+							"label": "Flash the tab"
+						},
+						{
+							"value": "sound",
+							"label": "Short sound"
+						}
+					]
+				},
+				{
+					"key": "files.hotExit",
+					"type": "enum",
+					"default": "onExit",
+					"title": "Hot Exit",
+					"description": "Close without asking about unsaved changes and bring them back on the next start, like VS Code.",
+					"options": [
+						{
+							"value": "onExit",
+							"label": "Keep unsaved changes"
+						},
+						{
+							"value": "off",
+							"label": "Ask to save"
+						}
+					]
 				},
 				{
 					"key": "files.encodingBom",
@@ -1637,6 +1905,43 @@
 					"description": "Files larger than this (MB) are not opened in the editor.",
 					"min": 1,
 					"max": 2048
+				},
+				{
+					"key": "files.largeFileWarningMB",
+					"type": "int",
+					"default": 10,
+					"title": "Large File Warning",
+					"description": "Before opening a text file larger than this (MB), offer to open it read-only.",
+					"min": 1,
+					"max": 2048
+				},
+				{
+					"key": "files.updateImportsOnRename",
+					"type": "enum",
+					"default": "ask",
+					"title": "Update Imports on Rename",
+					"description": "After renaming a file in the explorer, change the import / include lines that name it.",
+					"options": [
+						{
+							"value": "ask",
+							"label": "Ask"
+						},
+						{
+							"value": "always",
+							"label": "Always"
+						},
+						{
+							"value": "never",
+							"label": "Never"
+						}
+					]
+				},
+				{
+					"key": "files.offerOutsideFolder",
+					"type": "bool",
+					"default": true,
+					"title": "Offer to Add Outside Folders",
+					"description": "When a file outside the open folders is opened, offer once to add its folder to the workspace."
 				},
 				{
 					"key": "files.reloadOnExternalChange",
@@ -1676,9 +1981,9 @@
 				{
 					"key": "files.confirmDelete",
 					"type": "bool",
-					"default": true,
+					"default": false,
 					"title": "Confirm Delete",
-					"description": "Ask before moving files to the trash."
+					"description": "Ask before moving files to the trash. When off, a notification offers Undo instead."
 				},
 				{
 					"key": "files.exclude",
@@ -1719,6 +2024,13 @@
 					"description": "Select the active file in the explorer."
 				},
 				{
+					"key": "explorer.naturalSort",
+					"type": "bool",
+					"default": true,
+					"title": "Natural Sort",
+					"description": "Sort names naturally: file2 before file10, Korean names in 가나다 order (also in Quick Open)."
+				},
+				{
 					"key": "explorer.openEditors.visible",
 					"type": "bool",
 					"default": true,
@@ -1754,8 +2066,28 @@
 						{
 							"value": "modified",
 							"label": "By date modified"
+						},
+						{
+							"value": "size",
+							"label": "By size"
 						}
 					]
+				},
+				{
+					"key": "explorer.applyExcludes",
+					"type": "bool",
+					"default": true,
+					"title": "Hide Excluded Files",
+					"description": "Hide the files matched by Files › Exclude in the explorer (the eye button shows them)."
+				},
+				{
+					"key": "explorer.recentChangeMinutes",
+					"type": "int",
+					"default": 3,
+					"title": "Mark Recently Changed Files",
+					"description": "Files changed on disk in the last this many minutes get a dot in the explorer (0 turns it off).",
+					"min": 0,
+					"max": 120
 				},
 				{
 					"key": "explorer.decorations.colors",
@@ -2019,9 +2351,30 @@
 					"type": "int",
 					"default": 4,
 					"title": "Maximum Editor Groups",
-					"description": "Maximum number of side-by-side editor groups.",
+					"description": "Maximum number of editor groups. Drag a tab or file to an edge of an editor to split it.",
 					"min": 1,
 					"max": 8
+				},
+				{
+					"key": "workbench.input.englishInput",
+					"type": "enum",
+					"default": "auto",
+					"title": "Switch to English Input",
+					"description": "Switch the input method to English while recording a shortcut or typing in the command palette, and back afterwards.",
+					"options": [
+						{
+							"value": "auto",
+							"label": "Shortcuts, and the command palette when the UI is not Korean"
+						},
+						{
+							"value": "always",
+							"label": "Shortcuts and the command palette"
+						},
+						{
+							"value": "off",
+							"label": "Never"
+						}
+					]
 				},
 				{
 					"key": "workbench.editor.focusRecentOnClose",
@@ -2043,6 +2396,91 @@
 					"default": false,
 					"title": "Tab Decoration Badges",
 					"description": "Show the M / U letter and problem count on editor tabs."
+				},
+				{
+					"key": "workbench.editor.enablePreview",
+					"type": "bool",
+					"default": true,
+					"title": "Preview Tabs",
+					"description": "A click in the explorer opens the file in a preview tab (in italics) that the next click reuses. Double-click or edit to keep it."
+				},
+				{
+					"key": "workbench.editor.wrapTabs",
+					"type": "bool",
+					"default": false,
+					"title": "Wrap Tabs",
+					"description": "Show tabs on several rows instead of scrolling them."
+				},
+				{
+					"key": "workbench.editor.tabSizing",
+					"type": "enum",
+					"default": "fit",
+					"title": "Tab Width",
+					"description": "How wide editor tabs are.",
+					"options": [
+						{
+							"value": "fit",
+							"label": "Fit the title"
+						},
+						{
+							"value": "fixed",
+							"label": "All the same width"
+						}
+					]
+				},
+				{
+					"key": "workbench.editor.compactPinnedTabs",
+					"type": "bool",
+					"default": true,
+					"title": "Compact Pinned Tabs",
+					"description": "Pinned tabs show only their icon, at the front of the tab bar."
+				},
+				{
+					"key": "workbench.editor.hoverPreview",
+					"type": "bool",
+					"default": true,
+					"title": "Tab Hover Preview",
+					"description": "Hovering a tab shows the first lines of the file."
+				},
+				{
+					"key": "workbench.editor.limit.enabled",
+					"type": "bool",
+					"default": false,
+					"title": "Limit Open Editors",
+					"description": "Close the saved tab you used longest ago when a group has more tabs than the limit. Pinned and unsaved tabs stay."
+				},
+				{
+					"key": "workbench.editor.limit.value",
+					"type": "int",
+					"default": 10,
+					"title": "Open Editor Limit",
+					"description": "How many tabs a group keeps when the limit is on.",
+					"min": 1,
+					"max": 100
+				},
+				{
+					"key": "workbench.editor.enlargeActiveGroup",
+					"type": "bool",
+					"default": false,
+					"title": "Enlarge Active Group",
+					"description": "The editor group you work in takes more room than the others."
+				},
+				{
+					"key": "workbench.editor.numberKeys",
+					"type": "enum",
+					"default": "tabs",
+					"title": "Ctrl+1…9",
+					"description": "What Ctrl+1 to Ctrl+9 go to (9 is the last tab).",
+					"options": [
+						{
+							"value": "tabs",
+							"label": "Tabs of the group"
+						},
+						{
+							"value": "groups",
+							"label": "Editor groups"
+						}
+					]
 				},
 				{
 					"key": "workbench.statusBar.visible",
@@ -2139,6 +2577,13 @@
 					"description": "Show the file encoding in the status bar."
 				},
 				{
+					"key": "workbench.statusBar.showAutoClose",
+					"type": "bool",
+					"default": true,
+					"title": "Auto-Close Toggle in Status Bar",
+					"description": "Show the { } button that turns auto-closing brackets and quotes on and off."
+				},
+				{
 					"key": "workbench.statusBar.showIndentation",
 					"type": "bool",
 					"default": true,
@@ -2158,6 +2603,199 @@
 					"default": true,
 					"title": "Word Count in Status Bar",
 					"description": "Show the number of words for Markdown and plain text files."
+				},
+				{
+					"key": "workbench.statusBar.koreanCharacterCount",
+					"type": "bool",
+					"default": true,
+					"title": "Character Count for Korean",
+					"description": "For Korean documents, show the number of characters next to the words (the tooltip adds characters without spaces and 200-character manuscript pages)."
+				},
+				{
+					"key": "workbench.statusBar.showSelectionSum",
+					"type": "bool",
+					"default": true,
+					"title": "Sum of Selected Numbers",
+					"description": "When the selection holds several numbers, show their sum and average (the tooltip adds count, min and max)."
+				},
+				{
+					"key": "workbench.statusBar.showFileSize",
+					"type": "bool",
+					"default": false,
+					"title": "File Size and Lines",
+					"description": "Show the file's size on disk and its number of lines."
+				},
+				{
+					"key": "workbench.statusBar.warnIndentationMismatch",
+					"type": "bool",
+					"default": true,
+					"title": "Indentation Mismatch Warning",
+					"description": "Show the indentation item in yellow when the file is indented with tabs but new lines get spaces (or the other way)."
+				},
+				{
+					"key": "workbench.statusBar.showInputMethod",
+					"type": "enum",
+					"default": "auto",
+					"title": "Input Method in Status Bar",
+					"description": "Show whether the keyboard types Korean (한) or English (A). Click it to switch.",
+					"options": [
+						{
+							"value": "auto",
+							"label": "After a non-Latin input method is used"
+						},
+						{
+							"value": "on",
+							"label": "Always"
+						},
+						{
+							"value": "off",
+							"label": "Never"
+						}
+					]
+				},
+				{
+					"key": "workbench.statusBar.showLineBlame",
+					"type": "bool",
+					"default": true,
+					"title": "Blame of the Current Line",
+					"description": "Show who last changed the cursor's line and when (Git), unless blame annotations are on. Click it to see the commit."
+				},
+				{
+					"key": "workbench.statusBar.showMatchCount",
+					"type": "bool",
+					"default": true,
+					"title": "Occurrences of the Selection",
+					"description": "When a word or phrase is selected, show how many times it appears in the file."
+				},
+				{
+					"key": "workbench.focusTimer.minutes",
+					"type": "int",
+					"default": 25,
+					"title": "Focus Timer Length",
+					"description": "Minutes of a focus session of Focus Timer: Start / Stop.",
+					"min": 1,
+					"max": 240
+				},
+				{
+					"key": "workbench.focusTimer.breakMinutes",
+					"type": "int",
+					"default": 5,
+					"title": "Focus Timer Break",
+					"description": "Minutes of the break that follows a focus session.",
+					"min": 1,
+					"max": 120
+				},
+				{
+					"key": "workbench.sessions.followBranch",
+					"type": "bool",
+					"default": false,
+					"title": "Tabs Follow the Git Branch",
+					"description": "Switching branches keeps the open tabs of the branch you leave and opens the ones you had on the branch you switch to."
+				},
+				{
+					"key": "workbench.statusBar.showNotifications",
+					"type": "bool",
+					"default": true,
+					"title": "Notification Bell",
+					"description": "Show the bell with notifications you may have missed."
+				},
+				{
+					"key": "workbench.statusBar.showProgress",
+					"type": "bool",
+					"default": true,
+					"title": "Progress of Long Jobs",
+					"description": "Show language server downloads, cloning and Git operations as a progress bar."
+				},
+				{
+					"key": "workbench.statusBar.showOffline",
+					"type": "bool",
+					"default": true,
+					"title": "Offline Sign",
+					"description": "Show a sign when the network is down, with what doesn't work meanwhile."
+				},
+				{
+					"key": "workbench.statusBar.showRunning",
+					"type": "bool",
+					"default": true,
+					"title": "Running Commands",
+					"description": "Show how many commands run in terminals; click to show or stop them."
+				},
+				{
+					"key": "workbench.statusBar.hiddenItems",
+					"type": "list",
+					"default": [],
+					"title": "Hidden Status Bar Items",
+					"description": "Status bar items hidden with right-click (branch, problems, cursor, indent, encoding, eol, language, theme …)."
+				},
+				{
+					"key": "workbench.commandPalette.keyboardLayoutTypos",
+					"type": "bool",
+					"default": true,
+					"title": "Find Text Typed in the Wrong Layout",
+					"description": "In the command palette and Quick Open, vkdlf finds 파일 and ㅐㅔ두 finds open."
+				},
+				{
+					"key": "workbench.commandPalette.calculator",
+					"type": "bool",
+					"default": true,
+					"title": "Calculator",
+					"description": "Type = and a calculation in the command palette (=1920/3) to see the result; Enter copies it."
+				},
+				{
+					"key": "workbench.keyboard.koreanLabels",
+					"type": "bool",
+					"default": false,
+					"title": "Korean Keyboard Labels",
+					"description": "Show the backslash key as ₩ in shortcuts, as printed on Korean keyboards."
+				},
+				{
+					"key": "workbench.keyboard.vsCodeHints",
+					"type": "bool",
+					"default": true,
+					"title": "VS Code Shortcut Hints",
+					"description": "Pressing a VS Code shortcut that RYTE has on another key tells you the RYTE key (and can add it)."
+				},
+				{
+					"key": "workbench.settings.undoNotification",
+					"type": "bool",
+					"default": true,
+					"title": "Undo After Changing a Setting",
+					"description": "After a setting is changed in Settings or the command palette, a notification offers Undo for 5 seconds."
+				},
+				{
+					"key": "workbench.welcome.showTips",
+					"type": "bool",
+					"default": true,
+					"title": "Tips on Welcome",
+					"description": "Show a tip a day on the welcome page about a feature you haven't used yet."
+				},
+				{
+					"key": "workbench.tips.firstUse",
+					"type": "bool",
+					"default": true,
+					"title": "Notes on First Use",
+					"description": "The first time you use a feature such as split editors or scratch tabs, a short note explains it."
+				},
+				{
+					"key": "workbench.tips.versionTour",
+					"type": "bool",
+					"default": true,
+					"title": "What's New Tour",
+					"description": "After an update, show the new features in a few short cards."
+				},
+				{
+					"key": "workbench.suggestProjectSetup",
+					"type": "bool",
+					"default": true,
+					"title": "Suggest Project Setup",
+					"description": "When a Python project is opened for the first time, offer to create a virtual environment, pick an interpreter and install the requirements."
+				},
+				{
+					"key": "workbench.issueReportUrl",
+					"type": "string",
+					"default": "",
+					"title": "Issue Page",
+					"description": "Web page Help › Report a Problem opens (the report is copied first). Empty hides the button."
 				},
 				{
 					"key": "workbench.commandPalette.recentFirst",
@@ -2238,6 +2876,20 @@
 					]
 				},
 				{
+					"key": "notifications.doNotDisturb",
+					"type": "bool",
+					"default": false,
+					"title": "Do Not Disturb",
+					"description": "Only errors pop up; other notifications wait in the bell of the status bar."
+				},
+				{
+					"key": "notifications.quietInZenMode",
+					"type": "bool",
+					"default": true,
+					"title": "Quiet in Zen Mode",
+					"description": "Hold notifications (except errors) in Zen mode and show how many arrived afterwards."
+				},
+				{
 					"key": "outline.followCursor",
 					"type": "bool",
 					"default": true,
@@ -2299,6 +2951,44 @@
 					"default": true,
 					"title": "Problems on File Names",
 					"description": "Color files with errors red and files with warnings yellow in the explorer, open editors and tabs. Folders take the color of what they contain."
+				},
+				{
+					"key": "problems.statusBarClick",
+					"type": "enum",
+					"default": "panel",
+					"title": "Clicking the Problem Count",
+					"description": "What clicking the error and warning count in the status bar does.",
+					"options": [
+						{
+							"value": "panel",
+							"label": "Open the Problems panel"
+						},
+						{
+							"value": "next",
+							"label": "Go to the next problem"
+						}
+					]
+				},
+				{
+					"key": "problems.revealInTerminal",
+					"type": "bool",
+					"default": true,
+					"title": "Show Problems in the Terminal",
+					"description": "Clicking a problem also scrolls the terminal to where the build printed it and highlights the line."
+				},
+				{
+					"key": "problems.showSearchLink",
+					"type": "bool",
+					"default": true,
+					"title": "Search Link for Errors",
+					"description": "The problem box under a line (F8) has a link to search the web for the error."
+				},
+				{
+					"key": "problems.searchUrl",
+					"type": "string",
+					"default": "https://www.google.com/search?q=%s",
+					"title": "Error Search Address",
+					"description": "Web address for \"Search the web\" on errors; %s is the error message."
 				}
 			]
 		},
@@ -2311,6 +3001,13 @@
 					"default": "${folder} — RYTE",
 					"title": "Window Title",
 					"description": "Window title. Variables: ${folder}, ${file}, ${dirty} (● when unsaved)."
+				},
+				{
+					"key": "window.showUnsavedInTitle",
+					"type": "bool",
+					"default": true,
+					"title": "Unsaved Sign on the Window",
+					"description": "When any file has unsaved changes, show the dot in the macOS close button or * in the title (and the taskbar on Windows)."
 				},
 				{
 					"key": "window.zoomLevel",
@@ -2367,6 +3064,13 @@
 					"default": true,
 					"title": "Open Files in the Running Window",
 					"description": "Files opened from File Explorer, Finder or the command line go to the RYTE window that is already open."
+				},
+				{
+					"key": "window.alwaysOnTop",
+					"type": "bool",
+					"default": false,
+					"title": "Always on Top",
+					"description": "Keep the RYTE window above other windows."
 				}
 			]
 		},
@@ -2833,6 +3537,85 @@
 					"default": false,
 					"title": "Bell",
 					"description": "Play the system sound when a program rings the bell."
+				},
+				{
+					"key": "terminal.integrated.shellIntegration.decorations",
+					"type": "bool",
+					"default": true,
+					"title": "Command Marks",
+					"description": "A dot left of each command (green: succeeded, red: failed); click it to copy the command or its output, or to run it again."
+				},
+				{
+					"key": "terminal.integrated.showCommandDuration",
+					"type": "bool",
+					"default": true,
+					"title": "Command Duration",
+					"description": "Show how long each command took at the right end of its line."
+				},
+				{
+					"key": "terminal.integrated.confirmMultilinePaste",
+					"type": "bool",
+					"default": true,
+					"title": "Confirm Multi-Line Paste",
+					"description": "Ask before pasting several lines, which may run as several commands."
+				},
+				{
+					"key": "terminal.integrated.confirmDangerousCommands",
+					"type": "bool",
+					"default": true,
+					"title": "Confirm Dangerous Commands",
+					"description": "Ask before running commands like rm -rf /, git push --force or git reset --hard."
+				},
+				{
+					"key": "terminal.integrated.detectServers",
+					"type": "bool",
+					"default": true,
+					"title": "Announce Servers",
+					"description": "When a program prints a local address (localhost:3000), show a notification with Open in Browser."
+				},
+				{
+					"key": "terminal.integrated.autoNames",
+					"type": "bool",
+					"default": true,
+					"title": "Automatic Terminal Names",
+					"description": "Name terminals after the running program and folder (npm — web) unless you renamed them."
+				},
+				{
+					"key": "terminal.integrated.suggestCd",
+					"type": "bool",
+					"default": true,
+					"title": "Offer cd to the File's Folder",
+					"description": "When the active file is in another folder than the idle shell, show a cd button in the terminal panel."
+				},
+				{
+					"key": "terminal.integrated.mouseWheelZoom",
+					"type": "bool",
+					"default": true,
+					"title": "Ctrl+Wheel Zoom",
+					"description": "Ctrl+wheel changes the terminal font size (only the terminal's)."
+				},
+				{
+					"key": "terminal.integrated.zoomWithKeys",
+					"type": "bool",
+					"default": true,
+					"title": "⌘+ / ⌘- Zoom",
+					"description": "On macOS, ⌘+ and ⌘- in the terminal change the terminal font size."
+				},
+				{
+					"key": "terminal.integrated.notifyAfterSeconds",
+					"type": "int",
+					"default": 20,
+					"title": "Notify When a Long Command Ends",
+					"description": "A command that took at least this many seconds and ends while RYTE is in the background plays a sound and asks for attention. 0 turns it off.",
+					"min": 0,
+					"max": 3600
+				},
+				{
+					"key": "terminal.integrated.soundWhenDone",
+					"type": "bool",
+					"default": true,
+					"title": "Sound When a Long Command Ends",
+					"description": "Play the system sound for the notification above."
 				}
 			]
 		},
@@ -2893,9 +3676,9 @@
 				{
 					"key": "git.confirmSmartCommit",
 					"type": "bool",
-					"default": false,
-					"title": "Confirm Smart Commit",
-					"description": "Ask before committing all changes."
+					"default": true,
+					"title": "Choose Files When Nothing Is Staged",
+					"description": "When nothing is staged, show the changed files to pick from (all checked) instead of committing everything right away."
 				},
 				{
 					"key": "git.postCommitCommand",
@@ -2971,6 +3754,50 @@
 							"label": "Hidden"
 						}
 					]
+				},
+				{
+					"key": "git.commitGuides",
+					"type": "bool",
+					"default": true,
+					"title": "Commit Message Guides",
+					"description": "Show the 50-column subject and 72-column body guides and the subject length in the commit message box."
+				},
+				{
+					"key": "git.commitPrefixes",
+					"type": "list",
+					"default": [],
+					"title": "Commit Prefixes",
+					"description": "Prefixes offered by the ⌄ button of the commit box. Empty uses feat:, fix:, docs: … (기능:, 수정:, 문서: … in Korean)."
+				},
+				{
+					"key": "git.sortBranchesByRecentUse",
+					"type": "bool",
+					"default": true,
+					"title": "Recent Branches First",
+					"description": "List the branches you switched to lately first in branch pickers."
+				},
+				{
+					"key": "git.showPushSummary",
+					"type": "bool",
+					"default": true,
+					"title": "Show What Push Sends",
+					"description": "Before pushing, list the commits that will go up."
+				},
+				{
+					"key": "git.suggestAfterCommit",
+					"type": "bool",
+					"default": true,
+					"title": "Offer Push After Commit",
+					"description": "After a commit, show Push and Sync buttons (when After Commit is None)."
+				},
+				{
+					"key": "git.warnUncommittedFiles",
+					"type": "int",
+					"default": 20,
+					"title": "Warn About Uncommitted Changes",
+					"description": "When closing RYTE with at least this many changed files and no commit for a day, ask first. 0 turns it off.",
+					"min": 0,
+					"max": 10000
 				}
 			]
 		},
@@ -3642,6 +4469,13 @@
 					"default": true,
 					"title": "Interpreter in Status Bar",
 					"description": "Show the selected interpreter in the status bar."
+				},
+				{
+					"key": "python.terminal.activateInShell",
+					"type": "bool",
+					"default": true,
+					"title": "Activate Environment in Terminals",
+					"description": "New terminals run the virtual environment's activate script after your shell's own files, so (.venv) shows and its python comes first even when the profile changes PATH."
 				}
 			]
 		},
@@ -4019,6 +4853,41 @@
 					"default": true,
 					"title": "Open Preview to the Side",
 					"description": "Open the preview in a new editor group."
+				},
+				{
+					"key": "markdown.pasteImages",
+					"type": "bool",
+					"default": true,
+					"title": "Paste and Drop Images",
+					"description": "Pasting a screenshot or dropping image files into a Markdown file saves them in the image folder and inserts a link."
+				},
+				{
+					"key": "markdown.imageFolder",
+					"type": "string",
+					"default": "assets",
+					"title": "Image Folder",
+					"description": "Folder next to the Markdown file for pasted and dropped images."
+				},
+				{
+					"key": "markdown.askImageName",
+					"type": "bool",
+					"default": true,
+					"title": "Name Pasted Images",
+					"description": "After pasting a screenshot into Markdown, show a small field to rename the image file."
+				},
+				{
+					"key": "markdown.smartPaste",
+					"type": "bool",
+					"default": true,
+					"title": "Smart Paste",
+					"description": "In Markdown, pasting a link over selected text makes [text](link), spreadsheet cells become a table and formatted web text becomes Markdown."
+				},
+				{
+					"key": "markdown.smartPunctuation",
+					"type": "bool",
+					"default": false,
+					"title": "Typographic Punctuation",
+					"description": "In Markdown text (not code), ... becomes … and straight quotes become “ ” ‘ ’ as you type."
 				}
 			]
 		},

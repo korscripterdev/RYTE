@@ -1,24 +1,35 @@
 #pragma once
 
 #include "core/ProblemMatchers.h"
+#include "git/GitService.h"
 
 #include "lsp/LspClient.h"
+#include "ui/Toast.h"
 
 #include <QHash>
+#include <QMap>
+#include <QSet>
+#include <QLockFile>
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QMainWindow>
 #include <QPointer>
 #include <QTimer>
+#include <QVariant>
+
+#include <memory>
 
 class ActivityBar;
 class DebugConsole;
+class DropOverlay;
 class DebugPanel;
 class DebugToolbar;
 class Backdrop;
 class CodeEditorTab;
 class ImageViewer;
 class CommandPalette;
+struct PaletteItem;
+class SettingsPage;
 class EditorTab;
 class ExplorerPanel;
 class GitPanel;
@@ -46,6 +57,7 @@ class ExtensionsPanel;
 class ExtensionTreeView;
 class TerminalWidget;
 class QComboBox;
+class QProgressBar;
 
 class MainWindow : public QMainWindow
 {
@@ -64,6 +76,8 @@ public:
 	void openPaths(const QStringList &paths);
 	EditorTab *openFile(const QString &path, int line = -1, int column = 0);
 	void restoreSession();
+	// Moves the tab dropped during a tab drag (after QDrag::exec returns; the test driver too).
+	void applyPendingTabDrop();
 	void ensureWelcome(); // shows the welcome page when no editor is open
 
 protected:
@@ -72,6 +86,8 @@ protected:
 	void changeEvent(QEvent *event) override;
 	void dragEnterEvent(QDragEnterEvent *event) override;
 	void dropEvent(QDropEvent *event) override;
+	// Files dragged onto an editor group open there instead of being pasted as text.
+	bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
 	enum class Side { Left, Right };
@@ -145,6 +161,7 @@ private:
 	int m_navLine = -1;
 	bool m_navigating = false;
 	QStringList m_clipboardHistory;
+	QHash<QString, QString> m_clipboardSources; // copied text -> "file · language"
 	QStringList m_recentCommands;
 	bool m_editorMaximized = false;
 	bool m_restoreSidebar = true;
@@ -181,6 +198,91 @@ private:
 	void onCurrentTabChanged();
 	void wireCodeTab(CodeEditorTab *tab);
 	void splitEditor();
+	void splitEditorTo(int zone); // DropZone: a new group on that side with a second view
+	void showSecondView(EditorTab *tab, QTabWidget *target);
+	// Unsaved changes kept across restarts (hot exit), scratch tabs, recent edit locations
+	// and the changes popup of the branch button (MainWindowFeatures.cpp).
+	bool hotExitEnabled() const;
+	bool isHotExitTab(EditorTab *tab) const;
+	void writeBackups();
+	void restoreBackups();
+	QTimer m_backupTimer;
+	// Each window (process) keeps its own Backups/<id>.json, locked while it runs, so a
+	// second window neither overwrites nor restores the first one's unsaved text.
+	QString m_backupId;
+	std::unique_ptr<QLockFile> m_backupLock;
+	void newScratchTab();
+	void scratchPicker();
+	CodeEditorTab *openScratch(const QString &id);
+	void saveScratches();
+	void deleteScratch(CodeEditorTab *tab);
+	void restoreScratches();
+	QTimer m_scratchTimer;
+	struct EditLocation
+	{
+		QString path;
+		QPointer<CodeEditorTab> tab; // untitled and scratch tabs have no path
+		int line = 0;
+	};
+	QList<EditLocation> m_editLocations;
+	void recordEditLocation(CodeEditorTab *tab, int position);
+	void showRecentLocations(bool backwards);
+	class RecentLocationsPopup *m_recentLocations = nullptr;
+	void showChangesPopup();
+	// Tabs and editor groups (MainWindowTabs.cpp): preview tabs, tab menu, hover preview,
+	// labels for files with the same name, editor limit, locked groups, tear-off, the
+	// saved split layout and reopening a closed group.
+	void openFilePreview(const QString &path);
+	void keepTab(EditorTab *tab);
+	void showTabMenu(QTabWidget *group, int index, const QPoint &globalPos);
+	QString tabPreviewHtml(QWidget *page) const;
+	QString tabLabel(EditorTab *tab) const;
+	void refreshTabLabels();
+	void enforceTabLimit(QTabWidget *group);
+	void enlargeActiveGroup();
+	QTabWidget *groupForNewEditor();
+	void setGroupLocked(QTabWidget *group, bool locked, bool announce = true);
+	void tearOffTabs(const QList<EditorTab *> &tabs);
+	QVariantMap editorLayout(QWidget *node) const;
+	bool restoreEditorLayout(const QVariantMap &layout);
+	void restoreLayoutNode(const QVariantMap &node, QTabWidget *group);
+	void openInGroup(const QString &path, QTabWidget *group);
+	bool reopenClosedGroup();
+	void goToEditorIndex(int number);
+	void flipEditorLayout();
+	void tabListPicker(QTabWidget *group);
+	void openQuickResult(const QString &path);
+	// MainWindowFiles.cpp
+	void updateImportsAfterRename(const QString &from, const QString &to);
+	void offerFolderOf(const QString &path);
+	bool isReadOnlyFile(const EditorTab *tab) const;
+	bool confirmLargeFile(const QString &path, bool *readOnly);
+	QSet<QString> m_offeredFolders;
+	void undoHistoryPicker();
+	void copyReferencePicker();
+	bool m_openTransient = false;
+	quint64 m_activationCounter = 0;
+	struct ClosedGroup
+	{
+		QStringList files;
+		QPointer<QTabWidget> neighbor;
+		int zone = 0;
+	};
+	QList<ClosedGroup> m_closedGroups;
+	// Dragging tabs between groups and into splits (MainWindowDrag.cpp).
+	void dragTab(EditorTab *tab);
+	QList<EditorTab *> tabsToDrag(EditorTab *tab) const; // the tab, or every selected tab
+	QTabWidget *splitGroup(QTabWidget *beside, int edge); // edge: DropZone
+	void moveTabToGroup(EditorTab *tab, QTabWidget *target);
+	void removeGroup(QTabWidget *group);
+	bool handleDrag(QWidget *widget, QEvent *event);
+	struct PendingTabDrop
+	{
+		QList<QPointer<EditorTab>> tabs;
+		QPointer<QTabWidget> group;
+		int zone = 0;
+	};
+	PendingTabDrop m_pendingTabDrop;
 	void showWelcome();
 	void openThemeStudio();
 	void openSettings();
@@ -241,6 +343,197 @@ private:
 	void runInTerminal(const QString &command, const QString &cwd);
 	void appendOutput(const QString &text);
 	void notify(const QString &message, int kind = 0);
+
+	// Status bar extras and notifications (MainWindowStatus.cpp).
+	void notify(const QString &message, int kind, const QList<Toast::Action> &actions);
+	QString commandKeys(const QString &commandId) const; // the shortcut of a command, for tooltips
+	void runCommandById(const QString &commandId);
+	void buildStatusExtras(QHBoxLayout *layout);
+	QHash<QString, QWidget *> statusItems() const;
+	void showStatusBarMenu(QWidget *child, const QPoint &globalPos);
+	void updateStatusExtras();
+	QString indentationMismatch(CodeEditorTab *code) const;
+	void updateSelectionStatus(CodeEditorTab *code);
+	void updateInputMethodStatus();
+	void updateBell();
+	void updateStatusTooltips();
+	void beginProgress(const QString &id, const QString &text);
+	void setProgress(const QString &id, int percent, const QString &text = QString());
+	void endProgress(const QString &id);
+	void refreshProgress();
+	void problemStatusClicked();
+	void saveFeedback(EditorTab *tab);
+	void updateDirtyIndicator();
+	void commandEndedInBackground(const QString &command, int exitCode, qint64 ms);
+	void openSettingsAt(const QString &search);
+	// Reversible actions announce themselves with Undo instead of asking first.
+	void wireUndoToasts();
+	void announceClosedTabs(const QStringList &paths);
+	QWidget *m_progressBox = nullptr;
+	QLabel *m_progressLabel = nullptr;
+	QProgressBar *m_progressBar = nullptr;
+	QLabel *m_offlineStatus = nullptr;
+	QLabel *m_selectionStatus = nullptr;
+	QLabel *m_fileInfoStatus = nullptr;
+	QToolButton *m_imeStatus = nullptr;
+	QToolButton *m_bellStatus = nullptr;
+	QTimer m_imeTimer;
+	bool m_seenNonLatinInput = false;
+	QMap<QString, QPair<QString, int>> m_progress; // id -> (text, percent or -1)
+
+	// Terminal and run (MainWindowRun.cpp).
+	void wireTerminalFeatures();
+	void openTerminalHere(const QString &path);
+	void updateRunningStatus();
+	void showRunningProcesses();
+	void showTerminalEnvironment();
+	void fillRunMenu(QMenu *menu);
+	void recordRun(const QString &command, const QString &cwd);
+	void runAgain();
+	void saveProjectFiles();
+	struct RunFileOptions
+	{
+		QString arguments;
+		QString input;    // file for standard input, relative to the source file
+		QString expected; // file with the expected output
+	};
+	RunFileOptions runFileOptions(const QString &path) const;
+	void editRunOptions();
+	QString applyRunFileOptions(const QString &path, QString command);
+	void checkExpectedOutput(const QString &command, int exitCode, const QString &output);
+	struct RunRecord
+	{
+		QString command;
+		QString cwd;
+	};
+	QList<RunRecord> m_runHistory;
+	struct ExpectedCheck
+	{
+		QString command;
+		QString expectedPath;
+	};
+	ExpectedCheck m_expectedCheck;
+	QToolButton *m_runningStatus = nullptr;
+	QTimer m_runningTimer;
+
+	// Korean and input (MainWindowKorean.cpp).
+	void buildKoreanCommands(QMenu *transform);
+	void koreanIdentifierPicker();
+	QString documentCountText(CodeEditorTab *code, QString *tooltip) const;
+	void searchErrorOnWeb(const QString &message);
+	void recommendHangulFont();
+
+	// Settings, first steps and help (MainWindowHelp.cpp).
+	void wireHelpFeatures();
+	QList<PaletteItem> settingItems(const QString &rest);
+	QList<PaletteItem> paletteHelpItems();
+	void wireSettingsPage(SettingsPage *page);
+	void offerSettingUndo(const QString &key, const QVariant &before, bool wasSet, const QString &languageId);
+	void showWhereSettingIsUsed(const QString &key);
+	void flashWidget(QWidget *target);
+	void noteCommandUsed(const QString &commandId);
+	void showVersionTour();
+	void openWhatsNew();
+	bool menuHelpClick(QMenu *menu, QEvent *event);
+	void installVsCodeKeyHints();
+	void showVsCodeKeyDifferences();
+	void checkSettings();
+	void resetConfigurationDialog();
+	void restoreSettingsBackup();
+	void suggestProjectSetup();
+	void installLanguageServersForFolder();
+	void reportProblem();
+
+	// Convenience part 3 (MainWindowExtras.cpp): commands for editing, moving, files, the
+	// terminal, Git and language servers, plus status bar items (blame of the line, matches
+	// of the selection, focus timer), the palette calculator and the problems / output panels.
+	struct ExtraMenus
+	{
+		QMenu *file;
+		QMenu *edit;
+		QMenu *selection;
+		QMenu *view;
+		QMenu *go;
+		QMenu *run;
+		QMenu *terminal;
+		QMenu *git;
+	};
+	void buildExtraCommands(const ExtraMenus &menus);
+	void buildExtraStatusItems(QHBoxLayout *layout);
+	void wireExtras();
+	void extrasCursorMoved(CodeEditorTab *code);
+	void surroundPicker();
+	void changePairPicker();
+	void reopenClosedEditorPicker();
+	void newFileFromClipboard();
+	void newFileNextToActive();
+	QString suggestedFileName(CodeEditorTab *code) const;
+	void openWithDefaultApp(const QString &path);
+	void copyFileContents(const QString &path);
+	void compareSelectionWithClipboard();
+	void setAlwaysOnTop(bool on);
+	void togglePanelMaximized();
+	void copyCodeAsImage(bool save);
+	void printActiveFile();
+	void exportActiveFileAsHtml();
+	void terminalContentsToEditor(bool save);
+	void insertActiveFilePathInTerminal();
+	void updateLineBlame(CodeEditorTab *code);
+	void showLineCommit(bool copyHashOnly);
+	void stageSelectedRanges();
+	void stageActiveFile(int action); // 0 stage, 1 unstage, 2 discard
+	void compareWithBranch();
+	void updateMatchCount();
+	void toggleFocusTimer();
+	void updateFocusTimer();
+	QList<PaletteItem> calculatorItems(const QString &expression);
+	void labelBookmark();
+	void wireOutputPanel();
+	QToolButton *m_blameStatus = nullptr;
+	QLabel *m_matchStatus = nullptr;
+	QToolButton *m_timerStatus = nullptr;
+	QToolButton *m_macroStatus = nullptr;
+	QTimer m_focusTimer;
+	qint64 m_focusTimerEnd = 0; // ms since epoch, 0 when the timer is off
+	bool m_focusBreak = false;
+	QHash<QString, QHash<int, GitBlameLine>> m_blameCache; // by file, while the file is unchanged
+	QSet<QString> m_blamePending;
+	QTimer m_blameTimer;
+	QTimer m_matchTimer;
+	bool m_panelMaximized = false;
+	QList<int> m_panelRestoreSizes;
+
+	// Big features (MainWindowBig.cpp): data views (CSV table, JSON tree, hex editor, SQLite),
+	// the HTTP client, Git graph and interactive rebase, scripts, tests and tab sessions.
+	void buildBigCommands(const ExtraMenus &menus);
+	void wireBig();
+	void openToSide(EditorTab *tab);
+	void openDataView(int kind); // 0 table, 1 tree
+	void openHexEditor(const QString &path);
+	void openGitGraph();
+	void interactiveRebase(const QString &base);
+	void rebaseFinished(bool ok, const QString &output);
+	void sendHttpRequest();
+	void addHttpButton(CodeEditorTab *code);
+	void runScriptPicker();
+	void saveSessionAs();
+	void sessionPicker(bool remove);
+	void restoreSessionLayout(const QVariantMap &layout);
+	void followBranch();
+	class TestingPanel *m_testing = nullptr;
+	QPointer<class HttpResponseView> m_httpResponse;
+	QString m_sessionBranch;
+	QString m_sessionRoot;
+
+	// Git (MainWindowGit.cpp).
+	void wireGitFeatures();
+	void gitOperationFinished(const QString &operation, bool ok, const QString &message);
+	void showPullSummary(const QString &from, const QString &to);
+	void resolveBlockedCheckout(const QString &branch, const QString &message);
+	void pushWithSummary();
+	void checkoutPicker();
+	void showStashes();
+	bool confirmUncommittedOnClose();
 	void addRecentFolder(const QString &path);
 	void rebuildRecentMenu();
 	void addRecentFile(const QString &path);
@@ -269,6 +562,8 @@ private:
 	QList<QTabWidget *> m_groups;
 	QHash<QString, QString> m_sessionSvgModes; // path -> "image"/"code" while restoring the session
 	QTabWidget *m_activeGroup = nullptr;
+	DropOverlay *m_dropOverlay = nullptr; // shown over an editor group while files are dragged onto it
+	QTimer m_dropOverlayHide;
 	QFrame *m_bottomCard = nullptr;
 	QTabWidget *m_bottomTabs = nullptr;
 	QFrame *m_statusBar = nullptr;
@@ -313,6 +608,9 @@ private:
 	QLabel *m_lspStatus = nullptr;
 	QToolButton *m_themeStatus = nullptr;
 	QToolButton *m_encodingStatus = nullptr;
+	QToolButton *m_autoCloseStatus = nullptr;
+	QToolButton *m_backStatus = nullptr; // "← file:line" after going to a definition
+	QTimer m_backStatusTimer;
 	QToolButton *m_pythonStatus = nullptr;
 	QString m_replCommand;
 	QString m_pendingVenv;

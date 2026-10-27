@@ -63,6 +63,9 @@ ThemeManager::ThemeManager()
 {
 	m_base.builtIn = true;
 	m_theme.builtIn = true;
+	m_styleSheetTimer.setSingleShot(true);
+	m_styleSheetTimer.setInterval(400);
+	connect(&m_styleSheetTimer, &QTimer::timeout, this, &ThemeManager::applyStyleSheet);
 	// Appearance settings are layered on top of the theme; re-apply when one changes.
 	connect(Settings::notifier(), &Settings::Notifier::changed, this, [this](const QString &key) {
 		static const QStringList prefixes = { "workbench.colors.", "workbench.radius.", "workbench.borderWidth", "workbench.panelGap",
@@ -269,7 +272,16 @@ void ThemeManager::loadInitialTheme()
 	setTheme(m_base, false);
 }
 
-void ThemeManager::setTheme(const Theme &chosen, bool persist)
+void ThemeManager::applyStyleSheet()
+{
+	m_styleSheetTimer.stop();
+	auto *app = qobject_cast<QApplication *>(QCoreApplication::instance());
+	if (app && app->styleSheet() != m_pendingStyleSheet) {
+		app->setStyleSheet(m_pendingStyleSheet);
+	}
+}
+
+void ThemeManager::setTheme(const Theme &chosen, bool persist, bool live)
 {
 	m_base = chosen;
 	m_theme = withOverrides(chosen);
@@ -317,7 +329,15 @@ void ThemeManager::setTheme(const Theme &chosen, bool persist)
 	uiFont.setPixelSize(qMax(9, theme.uiFontSize));
 	app->setFont(uiFont);
 
-	app->setStyleSheet(styleSheet());
+	// Re-applying the application style sheet repolishes every widget (the slowest part of a
+	// theme change), so skip it when nothing in it changed and, while the Theme Studio is
+	// being dragged around, wait until the edits pause.
+	m_pendingStyleSheet = styleSheet();
+	if (live) {
+		m_styleSheetTimer.start();
+	} else {
+		applyStyleSheet();
+	}
 
 	for (QWidget *w : app->topLevelWidgets()) {
 		if (w->isWindow() && w->objectName() == QLatin1String("RyteMain")) {
@@ -683,6 +703,10 @@ QWidget#RyteMain > QMenu, QWidget#RyteMain > QFrame#Popup, QWidget#RyteMain > QF
 QWidget#RyteMain > QListView#CompletionPopup { background: %3; }
 QWidget#RyteMain > QDialog { background: %9; }
 )").arg(rs, hover, elevated, bw, border, rl, accent, accentText, rgba(t.color("background")), rm, muted);
+
+	// Code editors: the theme draws their background, the selection uses the editor color.
+	qss += QStringLiteral("QPlainTextEdit#CodeEditor { background: transparent; border: none; selection-background-color: %1; }\n")
+		.arg(rgba(t.color("editorSelection")));
 
 	return qss;
 }

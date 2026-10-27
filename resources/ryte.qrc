@@ -2,9 +2,10 @@
 <qresource prefix="/">
   <file alias="icons/app-256.png">icons/app-256.png</file>
   <file alias="icons/arrow-left.svg">icons/arrow-left.svg</file>
-  <file alias="icons/extensions.svg">icons/extensions.svg</file>
-  <file alias="icons/package.svg">icons/package.svg</file>
   <file alias="icons/arrow-right.svg">icons/arrow-right.svg</file>
+  <file alias="icons/bell-off.svg">icons/bell-off.svg</file>
+  <file alias="icons/bell.svg">icons/bell.svg</file>
+  <file alias="icons/bookmark.svg">icons/bookmark.svg</file>
   <file alias="icons/branch.svg">icons/branch.svg</file>
   <file alias="icons/breakpoint.svg">icons/breakpoint.svg</file>
   <file alias="icons/bug.svg">icons/bug.svg</file>
@@ -13,6 +14,7 @@
   <file alias="icons/chevron-down.svg">icons/chevron-down.svg</file>
   <file alias="icons/chevron-right.svg">icons/chevron-right.svg</file>
   <file alias="icons/chevron-up.svg">icons/chevron-up.svg</file>
+  <file alias="icons/clock.svg">icons/clock.svg</file>
   <file alias="icons/close-muted.svg">icons/close-muted.svg</file>
   <file alias="icons/close.svg">icons/close.svg</file>
   <file alias="icons/code-js.svg">icons/code-js.svg</file>
@@ -21,6 +23,7 @@
   <file alias="icons/devtools.svg">icons/devtools.svg</file>
   <file alias="icons/download.svg">icons/download.svg</file>
   <file alias="icons/error.svg">icons/error.svg</file>
+  <file alias="icons/extensions.svg">icons/extensions.svg</file>
   <file alias="icons/external.svg">icons/external.svg</file>
   <file alias="icons/eye.svg">icons/eye.svg</file>
   <file alias="icons/file-code.svg">icons/file-code.svg</file>
@@ -38,6 +41,7 @@
   <file alias="icons/home.svg">icons/home.svg</file>
   <file alias="icons/image.svg">icons/image.svg</file>
   <file alias="icons/info.svg">icons/info.svg</file>
+  <file alias="icons/keyboard.svg">icons/keyboard.svg</file>
   <file alias="icons/layout.svg">icons/layout.svg</file>
   <file alias="icons/list-tree.svg">icons/list-tree.svg</file>
   <file alias="icons/live.svg">icons/live.svg</file>
@@ -45,6 +49,7 @@
   <file alias="icons/logo.svg">icons/logo.svg</file>
   <file alias="icons/minus.svg">icons/minus.svg</file>
   <file alias="icons/music.svg">icons/music.svg</file>
+  <file alias="icons/package.svg">icons/package.svg</file>
   <file alias="icons/palette.svg">icons/palette.svg</file>
   <file alias="icons/panel-bottom-on.svg">icons/panel-bottom-on.svg</file>
   <file alias="icons/panel-bottom.svg">icons/panel-bottom.svg</file>
@@ -55,6 +60,7 @@
   <file alias="icons/play.svg">icons/play.svg</file>
   <file alias="icons/plus.svg">icons/plus.svg</file>
   <file alias="icons/project.svg">icons/project.svg</file>
+  <file alias="icons/record.svg">icons/record.svg</file>
   <file alias="icons/refresh.svg">icons/refresh.svg</file>
   <file alias="icons/repeat.svg">icons/repeat.svg</file>
   <file alias="icons/restart.svg">icons/restart.svg</file>
@@ -80,6 +86,7 @@
   <file alias="icons/volume-off.svg">icons/volume-off.svg</file>
   <file alias="icons/volume.svg">icons/volume.svg</file>
   <file alias="icons/warning.svg">icons/warning.svg</file>
+  <file alias="icons/wifi-off.svg">icons/wifi-off.svg</file>
   <file alias="icons/zoom-in.svg">icons/zoom-in.svg</file>
   <file alias="icons/zoom-out.svg">icons/zoom-out.svg</file>
   <file alias="themes/ryte-daylight.json">themes/ryte-daylight.json</file>

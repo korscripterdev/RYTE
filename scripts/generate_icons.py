@@ -88,6 +88,9 @@ ICON_BODIES = {
 	"devtools": f'<rect {STROKE} x="3" y="4.5" width="18" height="15" rx="3"/><path {STROKE} d="M3 9h18M9 13l-2 2 2 2M15 13l2 2-2 2"/>',
 	"live": f'<circle cx="12" cy="12" r="3" fill="currentColor"/><path {STROKE} d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/>',
 	"code-js": f'<rect {STROKE} x="3" y="3" width="18" height="18" rx="3"/><path {STROKE} d="M10 9v6a2 2 0 0 1-3.5 1.3M17 9.5a2 2 0 0 0-3.5.5c0 2.5 4 1.5 4 4a2 2 0 0 1-3.8.7"/>',
+	"clock": f'<circle {STROKE} cx="12" cy="12" r="8.5"/><path {STROKE} d="M12 7.5V12l3 2"/>',
+	"record": '<circle cx="12" cy="12" r="6.5" fill="currentColor"/>',
+	"bookmark": f'<path {STROKE} d="M7 3.5h10a1 1 0 0 1 1 1V20l-6-4-6 4V4.5a1 1 0 0 1 1-1z"/>',
 	"logo":'<rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" opacity="0.18"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 17.5V6.5h4.2a3.1 3.1 0 0 1 0 6.2H8.5M12.3 12.7l3.4 4.8"/>',
 }
 

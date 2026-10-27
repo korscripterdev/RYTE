@@ -1,6 +1,7 @@
 #include "editor/CodeEditorTab.h"
 
 #include "core/Diagnostics.h"
+#include "core/Diff.h"
 #include "editor/CodeEditor.h"
 #include "debug/DebugManager.h"
 #include "editor/FindBar.h"
@@ -14,6 +15,7 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMenu>
+#include <QPushButton>
 #include <QPointer>
 #include <QRegularExpression>
 #include <QSaveFile>
@@ -24,6 +26,9 @@
 #include <QSettings>
 #include <QTextBlock>
 #include <QToolButton>
+#include <algorithm>
+#include <QTimer>
+#include <QKeyEvent>
 #include <QVBoxLayout>
 
 namespace {
@@ -51,11 +56,119 @@ QToolButton *crumbButton(const QString &text, const QString &icon, QWidget *pare
 		b->setIconSize(QSize(14, 14));
 	}
 	b->setAutoRaise(true);
-	b->setStyleSheet(QStringLiteral("QToolButton { padding: 1px 4px; color: %1; }").arg(RYTE_THEME.theme().color("textMuted").name()));
+	b->setStyleSheet(QStringLiteral("QToolButton { padding: 1px 4px; color: %1; } QToolButton:focus { color: %2; border: 1px solid %3; border-radius: 4px; }")
+						 .arg(RYTE_THEME.theme().color("textMuted").name(), RYTE_THEME.theme().color("text").name(), RYTE_THEME.theme().color("accent").name()));
+	b->setFocusPolicy(Qt::TabFocus);
 	return b;
 }
 
+// Arrow keys between breadcrumb buttons.
+class CrumbKeys : public QObject
+{
+public:
+	CrumbKeys(QList<QToolButton *> buttons, QWidget *editor, QObject *parent)
+		: QObject(parent)
+		, m_buttons(std::move(buttons))
+		, m_editor(editor)
+	{
+		for (QToolButton *b : std::as_const(m_buttons)) {
+			b->installEventFilter(this);
+		}
+	}
+
+protected:
+	bool eventFilter(QObject *watched, QEvent *event) override
+	{
+		if (event->type() == QEvent::FocusOut && !std::any_of(m_buttons.begin(), m_buttons.end(), [](QToolButton *b) { return b->hasFocus(); })) {
+			QTimer::singleShot(0, this, [this] {
+				if (!std::any_of(m_buttons.begin(), m_buttons.end(), [](QToolButton *b) { return b->hasFocus(); })) {
+					deleteLater();
+				}
+			});
+		}
+		if (event->type() != QEvent::KeyPress) {
+			return false;
+		}
+		auto *key = static_cast<QKeyEvent *>(event);
+		const int i = int(m_buttons.indexOf(static_cast<QToolButton *>(watched)));
+		switch (key->key()) {
+		case Qt::Key_Left:
+			m_buttons.at(qMax(0, i - 1))->setFocus();
+			return true;
+		case Qt::Key_Right:
+			m_buttons.at(qMin(int(m_buttons.size()) - 1, i + 1))->setFocus();
+			return true;
+		case Qt::Key_Return:
+		case Qt::Key_Enter:
+		case Qt::Key_Down:
+		case Qt::Key_Space:
+			static_cast<QToolButton *>(watched)->click();
+			return true;
+		case Qt::Key_Escape:
+			m_editor->setFocus();
+			return true;
+		default:
+			return false;
+		}
+	}
+
+private:
+	QList<QToolButton *> m_buttons;
+	QWidget *m_editor;
+};
+
 } // namespace
+
+void CodeEditorTab::showConflictBar()
+{
+	if (m_conflictBar) {
+		m_conflictBar->show();
+		return;
+	}
+	const Theme &t = RYTE_THEME.theme();
+	m_conflictBar = new QWidget(this);
+	m_conflictBar->setObjectName(QStringLiteral("ConflictBar"));
+	m_conflictBar->setAttribute(Qt::WA_StyledBackground);
+	m_conflictBar->setStyleSheet(QStringLiteral("QWidget#ConflictBar { background: %1; border-bottom: 1px solid %2; }").arg(t.color("elevated").name(), t.color("warning").name()));
+	auto *row = new QHBoxLayout(m_conflictBar);
+	row->setContentsMargins(10, 4, 10, 4);
+	auto *text = new QLabel(tr("This file changed on disk, and you have unsaved changes."), m_conflictBar);
+	auto *compare = new QPushButton(tr("Compare"), m_conflictBar);
+	auto *mine = new QPushButton(tr("Keep Mine"), m_conflictBar);
+	auto *disk = new QPushButton(tr("Use Disk Version"), m_conflictBar);
+	row->addWidget(text, 1);
+	row->addWidget(compare);
+	row->addWidget(mine);
+	row->addWidget(disk);
+	connect(compare, &QPushButton::clicked, this, &CodeEditorTab::compareWithDiskRequested);
+	connect(mine, &QPushButton::clicked, m_conflictBar, &QWidget::hide);
+	connect(disk, &QPushButton::clicked, this, [this] {
+		m_conflictBar->hide();
+		reload();
+	});
+	connect(m_editor->document(), &QTextDocument::modificationChanged, m_conflictBar, [this](bool modified) {
+		if (!modified) {
+			m_conflictBar->hide(); // saved (yours won) or reloaded
+		}
+	});
+	if (auto *box = qobject_cast<QVBoxLayout *>(layout())) {
+		box->insertWidget(0, m_conflictBar);
+	}
+	m_conflictBar->show();
+}
+
+void CodeEditorTab::focusBreadcrumbs()
+{
+	if (!m_breadcrumbs || !m_breadcrumbs->isVisible()) {
+		return;
+	}
+	const QList<QToolButton *> buttons = m_breadcrumbs->findChildren<QToolButton *>(QString(), Qt::FindDirectChildrenOnly);
+	if (buttons.isEmpty()) {
+		return;
+	}
+	new CrumbKeys(buttons, m_editor, this);
+	buttons.last()->setFocus(Qt::ShortcutFocusReason);
+}
 
 CodeEditorTab::CodeEditorTab(const QString &filePath, QWidget *parent)
 	: EditorTab(parent)
@@ -81,6 +194,8 @@ CodeEditorTab::CodeEditorTab(const QString &filePath, QWidget *parent)
 			}
 			if (!isModified() && Settings::boolValue("files.reloadOnExternalChange")) {
 				reload();
+			} else if (isModified()) {
+				showConflictBar();
 			}
 		});
 	});
@@ -179,6 +294,7 @@ void CodeEditorTab::setupEditor()
 	layout->addWidget(m_breadcrumbs);
 
 	m_editor = new CodeEditor(this);
+	connect(m_editor, &CodeEditor::gitChangeClicked, this, &CodeEditorTab::showGitChangeMenu);
 	layout->addWidget(m_editor, 1);
 	m_findBar = new FindBar(m_editor, this);
 	connect(m_editor->document(), &QTextDocument::modificationChanged, this, [this](bool modified) {
@@ -254,9 +370,15 @@ QString CodeEditorTab::title() const
 	return m_virtualTitle.isEmpty() ? QFileInfo(m_path).fileName() : m_virtualTitle;
 }
 
+void CodeEditorTab::setTitle(const QString &title)
+{
+	m_virtualTitle = title;
+	emit titleChanged();
+}
+
 bool CodeEditorTab::isModified() const
 {
-	return !m_editor->isReadOnly() && m_editor->document()->isModified();
+	return !m_editor->isReadOnly() && m_editor->document()->isModified() && scratchId().isEmpty();
 }
 
 bool CodeEditorTab::isReadOnlyView() const
@@ -313,6 +435,7 @@ bool CodeEditorTab::load()
 		return false;
 	}
 	const QByteArray data = f.readAll();
+	m_guessedEncoding.clear();
 	if (m_forcedEncoding.isEmpty()) {
 		// A BOM, else UTF-8 when the bytes are valid UTF-8, else the configured or guessed encoding.
 		m_encoding = TextCodec::detect(data, Settings::boolValue("files.autoGuessEncoding"));
@@ -320,6 +443,8 @@ bool CodeEditorTab::load()
 		if (m_encoding == QLatin1String("utf8") && !configured.isEmpty() && configured != QLatin1String("utf8")
 			&& TextCodec::detect(data, true) != QLatin1String("utf8")) {
 			m_encoding = configured;
+		} else if (!m_encoding.startsWith(QLatin1String("utf"))) {
+			m_guessedEncoding = m_encoding;
 		}
 	} else {
 		m_encoding = m_forcedEncoding;
@@ -373,6 +498,7 @@ bool CodeEditorTab::load()
 		m_editor->setProperty("ryteDetectedTab", spaceLines >= tabLines ? best : Settings::intValue("editor.tabSize", m_editor->language().id));
 	}
 	m_editor->setPlainText(text);
+	m_editor->markSessionStart(); // "edited this session" marks count from here
 	// .editorconfig: indentation now, line endings / charset / whitespace rules when saving.
 	m_editorConfig = Settings::boolValue("files.editorConfig") ? EditorConfig::forFile(m_path) : EditorConfig::Properties();
 	if (m_editorConfig.endOfLine == QLatin1String("crlf") || m_editorConfig.endOfLine == QLatin1String("lf")) {
@@ -451,11 +577,17 @@ bool CodeEditorTab::save()
 			l.truncate(end);
 		}
 		const QString trimmed = lines.join(QLatin1Char('\n'));
+		// Only the lines you edited since opening the file, so diffs stay small in files that
+		// already had trailing spaces.
+		const bool modifiedOnly = Settings::boolValue("files.trimTrailingWhitespaceModifiedOnly", lang);
 		if (trimmed != text) {
 			// Only touch lines that changed so the undo history stays readable.
 			QTextCursor c(m_editor->document());
 			c.beginEditBlock();
 			for (QTextBlock b = m_editor->document()->begin(); b.isValid(); b = b.next()) {
+				if (modifiedOnly && !m_editor->isSessionEdited(b)) {
+					continue;
+				}
 				const QString t = b.text();
 				qsizetype end = t.size();
 				while (end > 0 && (t[end - 1] == QLatin1Char(' ') || t[end - 1] == QLatin1Char('\t'))) {
@@ -527,6 +659,7 @@ bool CodeEditorTab::save()
 		text.replace(QLatin1Char('\n'), QLatin1String("\r\n"));
 	}
 	m_saving = true;
+	QDir().mkpath(QFileInfo(m_path).absolutePath()); // the folder may have been deleted meanwhile
 	QSaveFile f(m_path);
 	bool ok = f.open(QIODevice::WriteOnly);
 	const QByteArray bytes = TextCodec::encode(text, m_encoding);
@@ -773,11 +906,82 @@ void CodeEditorTab::positionFindBar()
 	m_findBar->adjustSize();
 	const int w = qMin(520, width() - 40);
 	m_findBar->resize(w, m_findBar->sizeHint().height());
-	m_findBar->move(width() - w - 24 - 96, m_breadcrumbs->isVisible() ? m_breadcrumbs->height() + 6 : 8);
+	const QPoint home(width() - w - 24 - 96, m_breadcrumbs->isVisible() ? m_breadcrumbs->height() + 6 : 8);
+	const QPoint at = home + m_findBar->userOffset(); // where the user dragged it, kept inside the editor
+	m_findBar->move(qBound(0, at.x(), qMax(0, width() - w)), qBound(0, at.y(), qMax(0, height() - m_findBar->height())));
 }
 
 void CodeEditorTab::resizeEvent(QResizeEvent *event)
 {
 	EditorTab::resizeEvent(event);
 	positionFindBar();
+}
+
+// The git bar in the gutter: revert the change under it to the staged version (one undo step),
+// or open the file's changes.
+void CodeEditorTab::showGitChangeMenu(int line, const QPoint &globalPos)
+{
+	if (m_path.isEmpty()) {
+		return;
+	}
+	QMenu menu(this);
+	QAction *revert = menu.addAction(RYTE_THEME.icon(QStringLiteral("undo")), tr("Revert This Change"));
+	QAction *show = menu.addAction(RYTE_THEME.icon(QStringLiteral("split")), tr("Show Changes"));
+	QAction *chosen = menu.exec(globalPos);
+	if (chosen == show) {
+		emit gitChangesRequested(m_path);
+		return;
+	}
+	if (chosen != revert) {
+		return;
+	}
+	QPointer<CodeEditorTab> self(this);
+	GitService::instance().showFile(QString(), m_path, [self, line](bool ok, QByteArray data) {
+		if (!self) {
+			return;
+		}
+		// New files have no staged version: everything is the change.
+		const QStringList original = ok ? QString::fromUtf8(data).replace(QLatin1String("\r\n"), QLatin1String("\n")).split(QLatin1Char('\n')) : QStringList();
+		const QStringList current = self->m_editor->toPlainText().split(QLatin1Char('\n'));
+		for (const Diff::Hunk &h : Diff::lines(original, current)) {
+			const bool here = h.rightCount == 0 ? (line == qMax(0, h.rightStart - 1) || line == h.rightStart) : (line >= h.rightStart && line < h.rightStart + h.rightCount);
+			if (!here) {
+				continue;
+			}
+			QTextDocument *doc = self->m_editor->document();
+			QTextCursor c(doc);
+			c.beginEditBlock();
+			const QStringList oldLines = original.mid(h.leftStart, h.leftCount);
+			if (h.rightCount > 0) {
+				const QTextBlock first = doc->findBlockByNumber(h.rightStart);
+				const QTextBlock last = doc->findBlockByNumber(h.rightStart + h.rightCount - 1);
+				c.setPosition(first.position());
+				c.setPosition(last.position() + last.length() - 1, QTextCursor::KeepAnchor);
+				if (oldLines.isEmpty()) {
+					// Remove the added lines with their line break.
+					if (last.next().isValid()) {
+						c.setPosition(last.next().position(), QTextCursor::KeepAnchor);
+					} else if (first.previous().isValid()) {
+						c.setPosition(first.previous().position() + first.previous().length() - 1);
+						c.setPosition(last.position() + last.length() - 1, QTextCursor::KeepAnchor);
+					}
+					c.removeSelectedText();
+				} else {
+					c.insertText(oldLines.join(QLatin1Char('\n')));
+				}
+			} else {
+				// Deleted lines come back before the line that followed them.
+				const QTextBlock at = doc->findBlockByNumber(h.rightStart);
+				if (at.isValid()) {
+					c.setPosition(at.position());
+					c.insertText(oldLines.join(QLatin1Char('\n')) + QLatin1Char('\n'));
+				} else {
+					c.movePosition(QTextCursor::End);
+					c.insertText(QLatin1Char('\n') + oldLines.join(QLatin1Char('\n')));
+				}
+			}
+			c.endEditBlock();
+			return;
+		}
+	});
 }

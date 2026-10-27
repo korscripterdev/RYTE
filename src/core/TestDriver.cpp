@@ -1,10 +1,16 @@
 #include "core/TestDriver.h"
 
+#include "editor/EditorTab.h"
 #include "ui/MainWindow.h"
 
 #include <QAction>
 #include <QApplication>
+#include <QClipboard>
+#include <QDropEvent>
+#include <QMimeData>
+#include <QUrl>
 #include <QFile>
+#include <QInputMethodEvent>
 #include <QKeyEvent>
 #include <QKeySequence>
 #include <QMouseEvent>
@@ -97,6 +103,21 @@ void run(QWidget *window, QStringList lines)
 			sendKeys(arg);
 		} else if (cmd == QLatin1String("type")) {
 			typeText(QString(arg).replace(QStringLiteral("\\n"), QStringLiteral("\n")).replace(QStringLiteral("\\t"), QStringLiteral("\t")));
+		} else if (cmd == QLatin1String("ime") || cmd == QLatin1String("commit")) {
+			// What an input method (Korean, Japanese, Chinese) sends: "ime 한" shows 한 as the
+			// text being composed, "commit 한 ㄱ" commits 한 and starts composing ㄱ.
+			QWidget *target = QApplication::focusWidget();
+			if (target) {
+				const QString first = arg.section(QLatin1Char(' '), 0, 0);
+				const QString preedit = cmd == QLatin1String("ime") ? arg : arg.section(QLatin1Char(' '), 1);
+				QList<QInputMethodEvent::Attribute> attributes;
+				attributes << QInputMethodEvent::Attribute(QInputMethodEvent::Cursor, int(preedit.size()), 1);
+				QInputMethodEvent event(preedit, attributes);
+				if (cmd == QLatin1String("commit")) {
+					event.setCommitString(first);
+				}
+				QApplication::sendEvent(target, &event);
+			}
 		} else if (cmd == QLatin1String("click")) {
 			const QPoint pos(arg.section(QLatin1Char(' '), 0, 0).toInt(), arg.section(QLatin1Char(' '), 1, 1).toInt());
 			QWidget *target = window->childAt(pos);
@@ -167,8 +188,59 @@ void run(QWidget *window, QStringList lines)
 					break;
 				}
 			}
+		} else if (cmd == QLatin1String("drop") || cmd == QLatin1String("droptab")) {
+			// drop <x> <y> [shift] <path>|<path>…   files dragged from the file manager
+			// droptab <x> <y>                         the focused editor's tab
+			QStringList parts = arg.split(QLatin1Char(' '));
+			const QPoint pos(parts.value(0).toInt(), parts.value(1).toInt());
+			parts = parts.mid(2);
+			Qt::KeyboardModifiers modifiers = Qt::NoModifier;
+			if (parts.value(0) == QLatin1String("shift") || parts.value(0) == QLatin1String("alt")) {
+				modifiers = parts.value(0) == QLatin1String("shift") ? Qt::ShiftModifier : Qt::AltModifier;
+				parts.removeFirst();
+			}
+			auto *mime = new QMimeData;
+			if (cmd == QLatin1String("drop")) {
+				QList<QUrl> urls;
+				for (const QString &path : parts.join(QLatin1Char(' ')).split(QLatin1Char('|'))) {
+					urls << QUrl::fromLocalFile(path);
+				}
+				mime->setUrls(urls);
+			} else {
+				EditorTab *tab = nullptr;
+				for (QWidget *w = focusTarget(); w && !tab; w = w->parentWidget()) {
+					tab = qobject_cast<EditorTab *>(w);
+				}
+				mime->setData(QStringLiteral("application/x-ryte-editor-tab"), QByteArray::number(quintptr(tab)));
+			}
+			QWidget *target = window->childAt(pos);
+			if (target) {
+				const QPointF local = target->mapFrom(window, pos);
+				const Qt::DropActions actions = cmd == QLatin1String("drop") ? Qt::CopyAction | Qt::MoveAction : Qt::CopyAction;
+				QDragEnterEvent enter(local.toPoint(), actions, mime, Qt::LeftButton, modifiers);
+				QApplication::sendEvent(target, &enter);
+				QDragMoveEvent move(local.toPoint(), actions, mime, Qt::LeftButton, modifiers);
+				QApplication::sendEvent(target, &move);
+				QDropEvent drop(local, actions, mime, Qt::LeftButton, modifiers);
+				QApplication::sendEvent(target, &drop);
+				fprintf(stderr, "[test] drop on %s: %s\n", target->metaObject()->className(), drop.isAccepted() ? "accepted" : "ignored");
+				if (cmd == QLatin1String("droptab")) {
+					if (auto *main = qobject_cast<MainWindow *>(window)) {
+						main->applyPendingTabDrop();
+					}
+				}
+			}
+			delete mime;
+		} else if (cmd == QLatin1String("clip")) {
+			// Puts text on the clipboard (\n and \t escapes) for a following paste.
+			QApplication::clipboard()->setText(QString(arg).replace(QStringLiteral("\\n"), QStringLiteral("\n")).replace(QStringLiteral("\\t"), QStringLiteral("\t")));
 		} else if (cmd == QLatin1String("size")) {
 			window->resize(arg.section(QLatin1Char(' '), 0, 0).toInt(), arg.section(QLatin1Char(' '), 1, 1).toInt());
+		} else if (cmd == QLatin1String("close")) {
+			// Closes the window the way the user does (session, hot exit backups), then quits.
+			fprintf(stderr, "[test] close: %s\n", window->close() ? "closed" : "refused");
+			QApplication::exit(0);
+			return;
 		} else if (cmd == QLatin1String("quit")) {
 			QApplication::exit(0);
 			return;

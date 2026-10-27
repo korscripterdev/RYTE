@@ -117,7 +117,7 @@ QChar GitService::statusFor(const QString &absolutePath) const
 #endif
 }
 
-void GitService::run(const QStringList &args, Callback callback, bool quiet)
+void GitService::run(const QStringList &args, Callback callback, bool quiet, const QHash<QString, QString> &environment)
 {
 	const QString git = gitExecutable();
 	if (git.isEmpty() || m_root.isEmpty()) {
@@ -130,6 +130,9 @@ void GitService::run(const QStringList &args, Callback callback, bool quiet)
 	QProcessEnvironment env = Env::environment();
 	env.insert(QStringLiteral("GIT_TERMINAL_PROMPT"), QStringLiteral("0"));
 	env.insert(QStringLiteral("LC_ALL"), QStringLiteral("C"));
+	for (auto it = environment.constBegin(); it != environment.constEnd(); ++it) {
+		env.insert(it.key(), it.value());
+	}
 	proc->setProcessEnvironment(env);
 	proc->setWorkingDirectory(m_root);
 	if (!quiet) {
@@ -138,9 +141,28 @@ void GitService::run(const QStringList &args, Callback callback, bool quiet)
 			emit busyChanged(true);
 		}
 	}
+	if (args.contains(QStringLiteral("--progress"))) {
+		// "Receiving objects:  45% (450/1000)" on stderr, with \r between updates.
+		const QString operation = args.first();
+		proc->setProperty("ryteErr", QByteArray());
+		connect(proc, &QProcess::readyReadStandardError, this, [this, proc, operation] {
+			const QByteArray chunk = proc->readAllStandardError();
+			proc->setProperty("ryteErr", proc->property("ryteErr").toByteArray() + chunk);
+			static const QRegularExpression percent(QStringLiteral("(\\d+)%"));
+			const QString text = QString::fromUtf8(chunk);
+			QRegularExpressionMatchIterator it = percent.globalMatch(text);
+			int last = -1;
+			while (it.hasNext()) {
+				last = it.next().captured(1).toInt();
+			}
+			if (last >= 0) {
+				emit progress(operation, last);
+			}
+		});
+	}
 	connect(proc, &QProcess::finished, this, [this, proc, callback, quiet](int code, QProcess::ExitStatus status) {
 		const QByteArray out = proc->readAllStandardOutput();
-		const QString err = QString::fromUtf8(proc->readAllStandardError()).trimmed();
+		const QString err = QString::fromUtf8(proc->property("ryteErr").toByteArray() + proc->readAllStandardError()).trimmed();
 		const bool ok = status == QProcess::NormalExit && code == 0;
 		if (!quiet) {
 			const QString text = (QString::fromUtf8(out).trimmed() + QLatin1Char('\n') + err).trimmed();
@@ -282,8 +304,11 @@ void GitService::commit(const QString &message, bool amend)
 	if (amend) {
 		args << QStringLiteral("--amend");
 	}
-	run(args, [this](bool ok, const QString &out) {
+	run(args, [this, message](bool ok, const QString &out) {
 		emit operationFinished(tr("Commit"), ok, out.trimmed().section(QLatin1Char('\n'), 0, 0));
+		if (ok) {
+			emit committed(message.section(QLatin1Char('\n'), 0, 0));
+		}
 		refresh();
 		const QString after = Settings::stringValue("git.postCommitCommand");
 		if (ok && after == QLatin1String("push")) {
@@ -308,10 +333,26 @@ void GitService::push()
 
 void GitService::pull()
 {
-	run({ QStringLiteral("pull"), Settings::boolValue("git.pullRebase") ? QStringLiteral("--rebase") : QStringLiteral("--ff-only") }, [this](bool ok, const QString &out) {
-		emit operationFinished(tr("Pull"), ok, out.trimmed().section(QLatin1Char('\n'), -1));
-		refresh();
-	});
+	// Remember where HEAD was, to tell what the pull brought in.
+	run({ QStringLiteral("rev-parse"), QStringLiteral("HEAD") }, [this](bool, const QString &head) {
+		const QString before = head.trimmed();
+		run({ QStringLiteral("pull"), Settings::boolValue("git.pullRebase") ? QStringLiteral("--rebase") : QStringLiteral("--ff-only") }, [this, before](bool ok, const QString &out) {
+			if (!ok) {
+				emit operationFinished(tr("Pull"), ok, out.trimmed().section(QLatin1Char('\n'), -1));
+				refresh();
+				return;
+			}
+			run({ QStringLiteral("rev-parse"), QStringLiteral("HEAD") }, [this, before, out](bool, const QString &after) {
+				const QString now = after.trimmed();
+				if (!before.isEmpty() && !now.isEmpty() && before != now) {
+					emit pulled(before, now);
+				} else {
+					emit operationFinished(tr("Pull"), true, out.trimmed().section(QLatin1Char('\n'), -1));
+				}
+				refresh();
+			}, true);
+		});
+	}, true);
 }
 
 void GitService::pullThenPush()
@@ -362,17 +403,121 @@ void GitService::checkout(const QString &branch, bool create)
 		args << QStringLiteral("-b");
 	}
 	args << branch;
-	run(args, [this, branch](bool ok, const QString &out) {
+	run(args, [this, branch, create](bool ok, const QString &out) {
+		if (!ok && !create && (out.contains(QLatin1String("would be overwritten")) || out.contains(QLatin1String("Please commit your changes or stash them")))) {
+			emit checkoutBlocked(branch, out.trimmed());
+			refresh();
+			return;
+		}
 		emit operationFinished(tr("Checkout"), ok, ok ? tr("Switched to %1").arg(branch) : out.trimmed());
 		refresh();
 	});
 }
 
+void GitService::checkoutWith(const QString &branch, bool stashFirst)
+{
+	if (!stashFirst) {
+		// Carry the local changes over with a three-way merge.
+		run({ QStringLiteral("checkout"), QStringLiteral("--merge"), branch }, [this, branch](bool ok, const QString &out) {
+			emit operationFinished(tr("Checkout"), ok, ok ? tr("Switched to %1 with your changes").arg(branch) : out.trimmed());
+			refresh();
+		});
+		return;
+	}
+	const QString message = tr("Before switching to %1").arg(branch);
+	run({ QStringLiteral("stash"), QStringLiteral("push"), QStringLiteral("--include-untracked"), QStringLiteral("-m"), message }, [this, branch](bool ok, const QString &out) {
+		if (!ok) {
+			emit operationFinished(tr("Stash"), false, out.trimmed());
+			refresh();
+			return;
+		}
+		run({ QStringLiteral("checkout"), branch }, [this, branch](bool ok, const QString &out) {
+			emit operationFinished(tr("Checkout"), ok, ok ? tr("Switched to %1; your changes are in the stash").arg(branch) : out.trimmed());
+			refresh();
+		});
+	});
+}
+
+void GitService::checkoutRemote(const QString &remoteBranch)
+{
+	run({ QStringLiteral("checkout"), QStringLiteral("--track"), remoteBranch }, [this, remoteBranch](bool ok, const QString &out) {
+		const QString local = remoteBranch.section(QLatin1Char('/'), 1);
+		emit operationFinished(tr("Checkout"), ok, ok ? tr("Switched to %1 (tracking %2)").arg(local, remoteBranch) : out.trimmed());
+		refresh();
+	});
+}
+
+void GitService::remoteOnlyBranches(std::function<void(QStringList)> callback)
+{
+	run({ QStringLiteral("for-each-ref"), QStringLiteral("--sort=-committerdate"), QStringLiteral("--format=%(refname)"), QStringLiteral("refs/remotes"),
+			QStringLiteral("refs/heads") },
+		[callback](bool, const QString &out) {
+			QStringList local;
+			QStringList remote;
+			for (const QString &line : out.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+				const QString ref = line.trimmed();
+				if (ref.startsWith(QLatin1String("refs/heads/"))) {
+					local << ref.mid(11);
+				} else if (ref.startsWith(QLatin1String("refs/remotes/")) && !ref.endsWith(QLatin1String("/HEAD"))) {
+					remote << ref.mid(13);
+				}
+			}
+			QStringList result;
+			for (const QString &r : std::as_const(remote)) {
+				if (!local.contains(r.section(QLatin1Char('/'), 1))) {
+					result << r;
+				}
+			}
+			callback(result);
+		},
+		true);
+}
+
+void GitService::outgoing(std::function<void(QStringList, QString)> callback)
+{
+	const QString target = m_upstream.isEmpty() ? QStringLiteral("origin/") + m_branch : m_upstream;
+	// Without an upstream, everything not on any remote branch goes.
+	const QStringList range = m_upstream.isEmpty() ? QStringList { QStringLiteral("HEAD"), QStringLiteral("--not"), QStringLiteral("--remotes") }
+												   : QStringList { QStringLiteral("@{u}..HEAD") };
+	run(QStringList { QStringLiteral("log"), QStringLiteral("--format=%h %s"), QStringLiteral("-n"), QStringLiteral("50") } + range, [callback, target](bool, const QString &out) {
+		callback(out.split(QLatin1Char('\n'), Qt::SkipEmptyParts), target);
+	}, true);
+}
+
 void GitService::branches(std::function<void(QStringList, QString)> callback)
 {
-	run({ QStringLiteral("branch"), QStringLiteral("--format=%(refname:short)") }, [this, callback](bool, const QString &out) {
-		callback(out.split(QLatin1Char('\n'), Qt::SkipEmptyParts), m_branch);
-	}, true);
+	run({ QStringLiteral("for-each-ref"), QStringLiteral("--sort=-committerdate"), QStringLiteral("--format=%(refname:short)"), QStringLiteral("refs/heads") },
+		[this, callback](bool, const QString &out) {
+			QStringList byCommit = out.split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+			if (!Settings::boolValue("git.sortBranchesByRecentUse")) {
+				callback(byCommit, m_branch);
+				return;
+			}
+			// "checkout: moving from a to b" in the reflog: the branches switched to lately.
+			run({ QStringLiteral("reflog"), QStringLiteral("-n"), QStringLiteral("300"), QStringLiteral("--format=%gs") }, [this, callback, byCommit](bool, const QString &log) {
+				QStringList recent;
+				static const QRegularExpression moving(QStringLiteral("^checkout: moving from (\\S+) to (\\S+)"));
+				for (const QString &line : log.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+					const QRegularExpressionMatch m = moving.match(line);
+					if (!m.hasMatch()) {
+						continue;
+					}
+					for (const QString &name : { m.captured(2), m.captured(1) }) {
+						if (byCommit.contains(name) && !recent.contains(name)) {
+							recent << name;
+						}
+					}
+				}
+				QStringList ordered = recent;
+				for (const QString &b : byCommit) {
+					if (!ordered.contains(b)) {
+						ordered << b;
+					}
+				}
+				callback(ordered, m_branch);
+			}, true);
+		},
+		true);
 }
 
 void GitService::diff(const QString &path, bool staged, std::function<void(QString)> callback)
@@ -524,4 +669,40 @@ void GitService::addRemote(const QString &name, const QString &url)
 		}
 		emit operationFinished(tr("Remote"), ok, ok ? tr("Added remote %1").arg(name) : out);
 	});
+}
+
+void GitService::stageContent(const QString &absolutePath, const QByteArray &content, Callback callback)
+{
+	const QString git = gitExecutable();
+	if (git.isEmpty() || m_root.isEmpty()) {
+		callback(false, tr("git was not found on PATH"));
+		return;
+	}
+	const QString relative = QDir(m_root).relativeFilePath(absolutePath);
+	// The file's mode in the index (100755 for executables); new files get 100644.
+	run({ QStringLiteral("ls-files"), QStringLiteral("-s"), QStringLiteral("--"), relative }, [this, git, relative, content, callback](bool, const QString &listed) {
+		const QString mode = listed.section(QLatin1Char(' '), 0, 0).trimmed();
+		auto *hash = new QProcess(this);
+		hash->setProcessEnvironment(Env::environment());
+		hash->setWorkingDirectory(m_root);
+		connect(hash, &QProcess::finished, this, [this, hash, relative, mode, callback](int code, QProcess::ExitStatus status) {
+			const QString object = QString::fromUtf8(hash->readAllStandardOutput()).trimmed();
+			hash->deleteLater();
+			if (status != QProcess::NormalExit || code != 0 || object.isEmpty()) {
+				callback(false, tr("Could not store the staged text"));
+				return;
+			}
+			run({ QStringLiteral("update-index"), QStringLiteral("--add"), QStringLiteral("--cacheinfo"),
+					QStringLiteral("%1,%2,%3").arg(mode.isEmpty() ? QStringLiteral("100644") : mode, object, relative) },
+				[this, callback](bool ok, const QString &out) {
+					refresh();
+					callback(ok, out);
+				},
+				true);
+		});
+		// No --path: the bytes go into the index as they are (no line ending filters).
+		hash->start(git, { QStringLiteral("hash-object"), QStringLiteral("-w"), QStringLiteral("--stdin") });
+		hash->write(content);
+		hash->closeWriteChannel();
+	}, true);
 }

@@ -15,6 +15,9 @@ class AnimatedTree : public QTreeView
 public:
 	explicit AnimatedTree(QWidget *parent = nullptr);
 
+	// Typing jumps to a matching name; Korean initial consonants work too (ㅅㅈ → 설정.json).
+	void keyboardSearch(const QString &search) override;
+
 protected:
 	void drawBranches(QPainter *painter, const QRect &rect, const QModelIndex &index) const override;
 
@@ -23,4 +26,6 @@ private:
 
 	QHash<QPersistentModelIndex, qreal> m_angles;
 	QHash<QPersistentModelIndex, QVariantAnimation *> m_animations;
+	QString m_typed;
+	qint64 m_typedAt = 0;
 };

@@ -248,6 +248,22 @@ const LanguageDef &forFile(const QString &filePath)
 	return *registry().build(def);
 }
 
+QString iconColorKeyForFile(const QString &filePath)
+{
+	static QHash<QString, QString> byFileName;
+	const QString name = QFileInfo(filePath).fileName();
+	const auto it = byFileName.constFind(name);
+	if (it != byFileName.constEnd()) {
+		return *it;
+	}
+	const KSyntaxHighlighting::Definition def = repository().definitionForFileName(name);
+	const QString key = def.isValid()
+		? config().value(QStringLiteral("languages")).toObject().value(def.name()).toObject().value(QStringLiteral("icon")).toString()
+		: QString();
+	byFileName.insert(name, key);
+	return key;
+}
+
 const LanguageDef &byId(const QString &idOrName)
 {
 	if (idOrName.isEmpty() || idOrName == plainText().id) {

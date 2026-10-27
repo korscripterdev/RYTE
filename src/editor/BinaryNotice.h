@@ -17,6 +17,7 @@ public:
 
 signals:
 	void openAnywayRequested(const QString &path);
+	void openHexRequested(const QString &path);
 
 protected:
 	void contextMenuEvent(QContextMenuEvent *event) override;

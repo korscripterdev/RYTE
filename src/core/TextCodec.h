@@ -21,6 +21,9 @@ QString label(const QString &id);
 // Picks the encoding of file bytes: a BOM, valid UTF-8, or (when guessing is on)
 // the system's legacy code page; "utf8" otherwise.
 QString detect(const QByteArray &data, bool guess);
+// For bytes that are not UTF-8: which legacy encoding (EUC-KR / CP949, Shift JIS, GBK,
+// Big5, Windows 1252 …) decodes them without errors into the most natural text.
+QString guessLegacy(const QByteArray &data);
 
 QString decode(const QByteArray &data, const QString &id); // BOM already stripped or not, both work
 QByteArray encode(const QString &text, const QString &id); // includes the BOM for *bom / utf16 ids

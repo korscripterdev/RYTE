@@ -96,7 +96,7 @@ void LspClient::start()
 			{ "rename", QJsonObject { { "prepareSupport", false } } },
 			{ "codeAction", QJsonObject { { "codeActionLiteralSupport", QJsonObject {
 				{ "codeActionKind", QJsonObject { { "valueSet", QJsonArray { "", "quickfix", "refactor", "refactor.extract",
-					"refactor.inline", "refactor.rewrite", "source", "source.organizeImports" } } } } } } } },
+					"refactor.inline", "refactor.rewrite", "source", "source.organizeImports", "source.fixAll" } } } } } } } },
 			{ "publishDiagnostics", QJsonObject { { "relatedInformation", false } } },
 			{ "semanticTokens", QJsonObject {
 				{ "requests", QJsonObject { { "full", true }, { "range", false } } },

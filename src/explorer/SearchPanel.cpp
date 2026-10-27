@@ -1,4 +1,5 @@
 #include "explorer/SearchPanel.h"
+#include "ui/ImeText.h"
 
 #include "core/FileSearch.h"
 #include "core/Settings.h"
@@ -16,6 +17,10 @@
 #include <QMessageBox>
 #include <QPushButton>
 #include <QTimer>
+#include <QAction>
+#include <QPointer>
+#include "git/GitService.h"
+#include <QFileInfo>
 #include <QToolButton>
 #include <QTreeWidget>
 #include <QVBoxLayout>
@@ -95,6 +100,19 @@ SearchPanel::SearchPanel(QWidget *parent)
 	m_exclude->setPlaceholderText(tr("Files to exclude, e.g. build/*, *.min.js"));
 	layout->addWidget(m_include);
 	layout->addWidget(m_exclude);
+	// Scope chips: search only some of the files.
+	auto *chips = new QHBoxLayout;
+	chips->setSpacing(4);
+	m_scopeOpen = toggle(tr("Open files"), tr("Search only the files open in editors"), this);
+	m_scopeChanged = toggle(tr("Changed files"), tr("Search only files with Git changes"), this);
+	m_scopeFolder = toggle(tr("This folder"), tr("Search only the folder of the active file"), this);
+	for (QToolButton *chip : { m_scopeOpen, m_scopeChanged, m_scopeFolder }) {
+		chip->setObjectName(QStringLiteral("ScopeChip"));
+		chips->addWidget(chip);
+		connect(chip, &QToolButton::toggled, this, [this] { runSearch(); });
+	}
+	chips->addStretch(1);
+	layout->addLayout(chips);
 
 	m_summary = new QLabel(this);
 	m_summary->setObjectName(QStringLiteral("Muted"));
@@ -142,6 +160,11 @@ SearchPanel::SearchPanel(QWidget *parent)
 		}
 	});
 	connect(m_results, &QTreeWidget::itemClicked, m_results, &QTreeWidget::itemActivated);
+	connect(m_results, &QTreeWidget::itemDoubleClicked, this, [this](QTreeWidgetItem *item) {
+		if (item && item->parent()) {
+			editResultLine(item);
+		}
+	});
 	connect(m_results, &QTreeWidget::customContextMenuRequested, this, &SearchPanel::showMenu);
 }
 
@@ -168,7 +191,7 @@ QString SearchPanel::excludeText() const
 
 QString SearchPanel::queryText() const
 {
-	return m_query->text();
+	return ImeText::liveText(m_query);
 }
 
 bool SearchPanel::matchCase() const
@@ -207,7 +230,7 @@ void SearchPanel::setQuery(const QString &text)
 
 QRegularExpression SearchPanel::pattern() const
 {
-	const QString query = m_query->text();
+	const QString query = ImeText::liveText(m_query);
 	bool caseSensitive = m_case->isChecked();
 	if (!caseSensitive && Settings::boolValue("search.smartCase") && query != query.toLower()) {
 		caseSensitive = true;
@@ -249,7 +272,7 @@ QString SearchPanel::replacementFor(const QRegularExpressionMatch &match) const
 
 void SearchPanel::runSearch()
 {
-	const QString query = m_query->text();
+	const QString query = ImeText::liveText(m_query);
 	m_results->clear();
 	m_resultFiles.clear();
 	if (query.isEmpty() || m_roots.isEmpty()) {
@@ -281,6 +304,9 @@ void SearchPanel::showResults()
 	const Theme &t = RYTE_THEME.theme();
 	QHash<QString, QTreeWidgetItem *> files;
 	for (const SearchHit &hit : hits) {
+		if (!inScope(hit.path)) {
+			continue;
+		}
 		QTreeWidgetItem *parent = files.value(hit.path);
 		if (!parent) {
 			parent = new QTreeWidgetItem(m_results);
@@ -307,12 +333,16 @@ void SearchPanel::showResults()
 	} else {
 		m_results->expandAll();
 	}
-	m_summary->setText(hits.isEmpty() ? tr("No results") : tr("%1 results in %2 files").arg(hits.size()).arg(files.size()));
+	int shown = 0;
+	for (QTreeWidgetItem *parent : std::as_const(files)) {
+		shown += parent->childCount();
+	}
+	m_summary->setText(shown == 0 ? tr("No results") : tr("%1 results in %2 files").arg(shown).arg(files.size()));
 }
 
 void SearchPanel::replace(const QStringList &paths, int onlyLine, int onlyColumn)
 {
-	if (paths.isEmpty() || m_query->text().isEmpty()) {
+	if (paths.isEmpty() || ImeText::liveText(m_query).isEmpty()) {
 		return;
 	}
 	const QRegularExpression re = pattern();
@@ -392,4 +422,84 @@ void SearchPanel::showMenu(const QPoint &pos)
 void SearchPanel::setRegex(bool on)
 {
 	m_regex->setChecked(on);
+}
+
+bool SearchPanel::inScope(const QString &path) const
+{
+	const QString clean = QDir::cleanPath(path);
+	if (m_scopeOpen->isChecked() && m_openFiles) {
+		bool open = false;
+		for (const QString &f : m_openFiles()) {
+			open = open || QDir::cleanPath(f) == clean;
+		}
+		if (!open) {
+			return false;
+		}
+	}
+	if (m_scopeChanged->isChecked()) {
+		const GitService &git = GitService::instance();
+		bool changed = false;
+		for (const GitFileStatus &f : git.files()) {
+			changed = changed || QDir::cleanPath(QDir(git.root()).filePath(f.path)) == clean;
+		}
+		if (!changed) {
+			return false;
+		}
+	}
+	if (m_scopeFolder->isChecked() && !m_activeFile.isEmpty()) {
+		const QString folder = QFileInfo(m_activeFile).absolutePath();
+		if (!clean.startsWith(QDir::cleanPath(folder) + QLatin1Char('/'))) {
+			return false;
+		}
+	}
+	return true;
+}
+
+// Double-click a result: the whole line becomes editable in place; Enter writes it back
+// (into the open editor, or the file), Escape cancels.
+void SearchPanel::editResultLine(QTreeWidgetItem *item)
+{
+	const QString path = item->data(0, Qt::UserRole).toString();
+	const int line = item->data(0, Qt::UserRole + 1).toInt();
+	const QHash<QString, QString> openTexts = m_openTexts ? m_openTexts() : QHash<QString, QString>();
+	QString text = openTexts.value(QDir::cleanPath(path));
+	if (!openTexts.contains(QDir::cleanPath(path))) {
+		QFile f(path);
+		if (!f.open(QIODevice::ReadOnly)) {
+			return;
+		}
+		const QByteArray data = f.readAll();
+		text = TextCodec::decode(data, TextCodec::detect(data, true));
+	}
+	text.replace(QLatin1String("\r\n"), QLatin1String("\n"));
+	const QStringList lines = text.split(QLatin1Char('\n'));
+	if (line < 0 || line >= lines.size()) {
+		return;
+	}
+	auto *edit = new QLineEdit(lines.at(line), m_results);
+	edit->setFrame(false);
+	m_results->setItemWidget(item, 0, edit);
+	edit->setFocus();
+	QPointer<QLineEdit> guard(edit);
+	const auto finish = [this, guard, item, path, line, lines](bool save) {
+		if (!guard || guard->property("ryteDone").toBool()) {
+			return;
+		}
+		guard->setProperty("ryteDone", true);
+		const QString changed = guard->text();
+		m_results->removeItemWidget(item, 0);
+		if (save && changed != lines.at(line)) {
+			QStringList updated = lines;
+			updated[line] = changed;
+			emit replaceRequested({ { path, updated.join(QLatin1Char('\n')) } });
+			item->setText(0, QStringLiteral("%1  %2").arg(line + 1).arg(changed.trimmed().left(240)));
+		}
+	};
+	connect(edit, &QLineEdit::returnPressed, this, [finish] { finish(true); });
+	connect(edit, &QLineEdit::editingFinished, this, [finish] { finish(false); });
+	auto *escape = new QAction(edit);
+	escape->setShortcut(Qt::Key_Escape);
+	escape->setShortcutContext(Qt::WidgetShortcut);
+	edit->addAction(escape);
+	connect(escape, &QAction::triggered, this, [finish] { finish(false); });
 }

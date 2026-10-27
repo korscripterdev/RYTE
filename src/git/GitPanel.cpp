@@ -1,11 +1,20 @@
 #include "git/GitPanel.h"
 
+#include "core/I18n.h"
 #include "core/Settings.h"
 
 #include "git/GitService.h"
 #include "theme/ThemeManager.h"
 
+#include <QCheckBox>
+#include <QDialog>
+#include <QDialogButtonBox>
 #include <QDir>
+#include <QListWidget>
+#include <QLocale>
+#include <QPainter>
+#include <QSettings>
+#include <QTextBlock>
 #include <QFileInfo>
 #include <QHBoxLayout>
 #include <QHeaderView>
@@ -46,6 +55,60 @@ QToolButton *iconButton(const QString &icon, const QString &tip, QWidget *parent
 	return b;
 }
 
+// The commit message box with guides: the subject should stay within 50 columns and
+// the body within 72 (the usual Git convention), and a count of the subject's length.
+class CommitMessageEdit : public QPlainTextEdit
+{
+public:
+	using QPlainTextEdit::QPlainTextEdit;
+
+protected:
+	void paintEvent(QPaintEvent *event) override
+	{
+		QPlainTextEdit::paintEvent(event);
+		if (!Settings::boolValue("git.commitGuides")) {
+			return;
+		}
+		QPainter p(viewport());
+		const Theme &t = RYTE_THEME.theme();
+		const QFontMetricsF fm(font());
+		const qreal left = contentOffset().x() + document()->documentMargin();
+		const int subjectLimit = Settings::intValue("git.inputValidationLength") > 0 ? qMin(50, Settings::intValue("git.inputValidationLength")) : 50;
+		const QTextBlock first = document()->firstBlock();
+		const QRectF firstRect = blockBoundingGeometry(first).translated(contentOffset());
+		QColor guide = t.color("textMuted");
+		guide.setAlpha(70);
+		p.setPen(QPen(guide, 1, Qt::DashLine));
+		const qreal subjectX = left + fm.horizontalAdvance(QString(subjectLimit, QLatin1Char('x')));
+		p.drawLine(QPointF(subjectX, firstRect.top()), QPointF(subjectX, firstRect.bottom()));
+		const qreal bodyX = left + fm.horizontalAdvance(QString(72, QLatin1Char('x')));
+		if (firstRect.bottom() < viewport()->height()) {
+			p.drawLine(QPointF(bodyX, firstRect.bottom()), QPointF(bodyX, viewport()->height()));
+		}
+		// "37/50" in the corner, red past the limit.
+		const int length = int(first.text().size());
+		if (length > 0) {
+			QFont small = font();
+			small.setPointSizeF(qMax(7.0, small.pointSizeF() - 2));
+			p.setFont(small);
+			p.setPen(length > subjectLimit ? t.color("error") : t.color("textMuted"));
+			const QString count = QStringLiteral("%1/%2").arg(length).arg(subjectLimit);
+			const QFontMetrics sfm(small);
+			p.drawText(viewport()->width() - sfm.horizontalAdvance(count) - 6, viewport()->height() - 5, count);
+		}
+	}
+};
+
+QStringList defaultPrefixes()
+{
+	if (QLocale().language() == QLocale::Korean || I18n::effectiveLanguage().startsWith(QLatin1String("ko"))) {
+		return { QStringLiteral("기능: "), QStringLiteral("수정: "), QStringLiteral("문서: "), QStringLiteral("리팩터링: "), QStringLiteral("테스트: "), QStringLiteral("스타일: "),
+			QStringLiteral("빌드: "), QStringLiteral("기타: ") };
+	}
+	return { QStringLiteral("feat: "), QStringLiteral("fix: "), QStringLiteral("docs: "), QStringLiteral("refactor: "), QStringLiteral("test: "), QStringLiteral("style: "),
+		QStringLiteral("build: "), QStringLiteral("chore: ") };
+}
+
 } // namespace
 
 GitPanel::GitPanel(QWidget *parent)
@@ -71,10 +134,20 @@ GitPanel::GitPanel(QWidget *parent)
 	emptyText->setObjectName(QStringLiteral("Muted"));
 	auto *initButton = new QPushButton(tr("Initialize Repository"), empty);
 	initButton->setObjectName(QStringLiteral("Primary"));
+	auto *initHelp = new QLabel(tr("Starts tracking this folder with Git. Nothing is uploaded: your history stays on this computer until you add a remote and push."), empty);
+	initHelp->setWordWrap(true);
+	initHelp->setObjectName(QStringLiteral("Muted"));
 	auto *cloneButton = new QPushButton(tr("Clone Repository…"), empty);
+	auto *cloneHelp = new QLabel(tr("Downloads an existing repository (GitHub, GitLab …) into a new folder and opens it."), empty);
+	cloneHelp->setWordWrap(true);
+	cloneHelp->setObjectName(QStringLiteral("Muted"));
 	emptyLayout->addWidget(emptyText);
+	emptyLayout->addSpacing(6);
 	emptyLayout->addWidget(initButton);
+	emptyLayout->addWidget(initHelp);
+	emptyLayout->addSpacing(6);
 	emptyLayout->addWidget(cloneButton);
+	emptyLayout->addWidget(cloneHelp);
 	emptyLayout->addStretch();
 	m_stack->addWidget(empty);
 
@@ -105,12 +178,20 @@ GitPanel::GitPanel(QWidget *parent)
 	header->addWidget(more);
 	repoLayout->addLayout(header);
 
-	m_message = new QPlainTextEdit(repo);
+	m_message = new CommitMessageEdit(repo);
 	m_message->setObjectName(QStringLiteral("Input"));
-	m_message->setPlaceholderText(tr("Message (Ctrl+Enter to commit)"));
+	m_message->setPlaceholderText(tr("Message (Ctrl+Enter to commit, ↑ for earlier messages)"));
 	m_message->setFixedHeight(72);
 	m_message->installEventFilter(this);
+	// Commit type prefixes (feat:, fix: … or 기능:, 수정: …).
+	m_prefixButton = new QToolButton(m_message);
+	m_prefixButton->setText(QStringLiteral("⌄"));
+	m_prefixButton->setToolTip(tr("Insert a commit type prefix"));
+	m_prefixButton->setAutoRaise(true);
+	m_prefixButton->setCursor(Qt::PointingHandCursor);
+	connect(m_prefixButton, &QToolButton::clicked, this, &GitPanel::showPrefixMenu);
 	repoLayout->addWidget(m_message);
+	m_history = QSettings().value(QStringLiteral("git/commitMessages")).toStringList();
 
 	m_commit = new QPushButton(RYTE_THEME.icon(QStringLiteral("check"), RYTE_THEME.theme().color("accentText")), tr("Commit"), repo);
 	m_commit->setObjectName(QStringLiteral("Primary"));
@@ -142,7 +223,7 @@ GitPanel::GitPanel(QWidget *parent)
 	connect(cloneButton, &QPushButton::clicked, this, &GitPanel::cloneRequested);
 	connect(fetch, &QToolButton::clicked, &git, &GitService::fetch);
 	connect(pull, &QToolButton::clicked, &git, &GitService::pull);
-	connect(push, &QToolButton::clicked, &git, &GitService::push);
+	connect(push, &QToolButton::clicked, this, &GitPanel::pushRequested);
 	connect(more, &QToolButton::clicked, this, &GitPanel::showRemoteDialog);
 	connect(m_branchButton, &QToolButton::clicked, this, &GitPanel::showBranchMenu);
 	connect(m_commit, &QPushButton::clicked, this, &GitPanel::commit);
@@ -163,10 +244,29 @@ GitPanel::GitPanel(QWidget *parent)
 
 bool GitPanel::eventFilter(QObject *watched, QEvent *event)
 {
+	if (watched == m_message && event->type() == QEvent::Resize) {
+		m_prefixButton->move(m_message->width() - m_prefixButton->sizeHint().width() - 4, 2);
+	}
 	if (watched == m_message && event->type() == QEvent::KeyPress) {
 		auto *key = static_cast<QKeyEvent *>(event);
 		if ((key->key() == Qt::Key_Return || key->key() == Qt::Key_Enter) && (key->modifiers() & Qt::ControlModifier)) {
 			commit();
+			return true;
+		}
+		// ↑ on the first line brings back earlier messages, ↓ on the last line goes forward again.
+		const QTextCursor c = m_message->textCursor();
+		if (key->key() == Qt::Key_Up && key->modifiers() == Qt::NoModifier && c.blockNumber() == 0 && m_historyIndex + 1 < m_history.size()) {
+			if (m_historyIndex < 0) {
+				m_draft = m_message->toPlainText();
+			}
+			m_message->setPlainText(m_history.at(++m_historyIndex));
+			m_message->moveCursor(QTextCursor::Start);
+			return true;
+		}
+		if (key->key() == Qt::Key_Down && key->modifiers() == Qt::NoModifier && m_historyIndex >= 0 && c.blockNumber() == m_message->document()->blockCount() - 1) {
+			--m_historyIndex;
+			m_message->setPlainText(m_historyIndex < 0 ? m_draft : m_history.at(m_historyIndex));
+			m_message->moveCursor(QTextCursor::End);
 			return true;
 		}
 	}
@@ -271,14 +371,16 @@ void GitPanel::commit()
 		m_message->setPlaceholderText(tr("Stage changes first (smart commit is off)"));
 		return;
 	}
-	if (!anyStaged && Settings::boolValue("git.confirmSmartCommit")
-		&& QMessageBox::question(this, tr("Commit All"), tr("There are no staged changes. Stage all changes and commit them?")) != QMessageBox::Yes) {
-		return;
-	}
 	const int limit = Settings::intValue("git.inputValidationLength");
 	if (limit > 0 && message.section(QLatin1Char('\n'), 0, 0).size() > limit) {
 		emit GitService::instance().operationFinished(tr("Commit"), true, tr("Note: the subject line is longer than %1 characters").arg(limit));
 	}
+	// Nothing staged: pick the files to commit from the list (all are checked).
+	if (!anyStaged && Settings::boolValue("git.confirmSmartCommit")) {
+		chooseFilesToCommit(message);
+		return;
+	}
+	rememberMessage(message);
 	m_message->clear();
 	if (!anyStaged) {
 		git.run({ QStringLiteral("add"), QStringLiteral("-A") }, [message](bool ok, const QString &) {
@@ -294,12 +396,19 @@ void GitPanel::commit()
 void GitPanel::showBranchMenu()
 {
 	GitService::instance().branches([this](QStringList branches, QString current) {
+		GitService::instance().remoteOnlyBranches([this, branches, current](QStringList remotes) {
 		QMenu menu(this);
 		for (const QString &b : branches) {
 			QAction *a = menu.addAction(b);
 			a->setCheckable(true);
 			a->setChecked(b == current);
 			connect(a, &QAction::triggered, this, [b] { GitService::instance().checkout(b); });
+		}
+		if (!remotes.isEmpty()) {
+			QMenu *remote = menu.addMenu(RYTE_THEME.icon(QStringLiteral("download")), tr("Remote Branches"));
+			for (const QString &r : remotes) {
+				remote->addAction(r, this, [r] { GitService::instance().checkoutRemote(r); });
+			}
 		}
 		menu.addSeparator();
 		menu.addAction(tr("Create new branch…"), this, [this] {
@@ -310,6 +419,7 @@ void GitPanel::showBranchMenu()
 			}
 		});
 		menu.exec(m_branchButton->mapToGlobal(QPoint(0, m_branchButton->height())));
+		});
 	});
 }
 
@@ -382,4 +492,103 @@ void GitPanel::showItemMenu(const QPoint &pos)
 		emit openFile(QDir(git.root()).absoluteFilePath(path));
 	});
 	menu.exec(m_tree->viewport()->mapToGlobal(pos));
+}
+
+void GitPanel::rememberMessage(const QString &message)
+{
+	m_history.removeAll(message);
+	m_history.prepend(message);
+	while (m_history.size() > 30) {
+		m_history.removeLast();
+	}
+	QSettings().setValue(QStringLiteral("git/commitMessages"), m_history);
+	m_historyIndex = -1;
+	m_draft.clear();
+}
+
+bool GitPanel::chooseFilesToCommit(const QString &message)
+{
+	auto &git = GitService::instance();
+	QDialog dialog(this);
+	dialog.setWindowTitle(tr("Commit Changes"));
+	auto *layout = new QVBoxLayout(&dialog);
+	auto *text = new QLabel(tr("Nothing is staged. Choose the changes to commit:"), &dialog);
+	text->setWordWrap(true);
+	layout->addWidget(text);
+	auto *list = new QListWidget(&dialog);
+	for (const GitFileStatus &st : git.files()) {
+		const QChar status = st.isUntracked() ? QLatin1Char('U') : (st.worktree != QLatin1Char(' ') ? st.worktree : st.index);
+		auto *item = new QListWidgetItem(QStringLiteral("%1   %2").arg(status, st.path), list);
+		item->setFlags(item->flags() | Qt::ItemIsUserCheckable);
+		item->setCheckState(Qt::Checked);
+		item->setData(Qt::UserRole, st.path);
+		item->setForeground(statusColor(status == QLatin1Char('U') ? QLatin1Char('?') : status));
+	}
+	layout->addWidget(list, 1);
+	auto *all = new QCheckBox(tr("Select all"), &dialog);
+	all->setChecked(true);
+	layout->addWidget(all);
+	connect(all, &QCheckBox::toggled, list, [list](bool on) {
+		for (int i = 0; i < list->count(); ++i) {
+			list->item(i)->setCheckState(on ? Qt::Checked : Qt::Unchecked);
+		}
+	});
+	auto *subject = new QLabel(QStringLiteral("“%1”").arg(message.section(QLatin1Char('\n'), 0, 0).left(80)), &dialog);
+	subject->setObjectName(QStringLiteral("Muted"));
+	layout->addWidget(subject);
+	auto *buttons = new QDialogButtonBox(QDialogButtonBox::Cancel, &dialog);
+	buttons->addButton(tr("Commit Selected"), QDialogButtonBox::AcceptRole)->setDefault(true);
+	layout->addWidget(buttons);
+	connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+	connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+	dialog.resize(480, 380);
+	if (dialog.exec() != QDialog::Accepted) {
+		return false;
+	}
+	QStringList paths;
+	for (int i = 0; i < list->count(); ++i) {
+		if (list->item(i)->checkState() == Qt::Checked) {
+			paths << list->item(i)->data(Qt::UserRole).toString();
+		}
+	}
+	if (paths.isEmpty()) {
+		return false;
+	}
+	rememberMessage(message);
+	m_message->clear();
+	// "add -A --" with paths also records deletions of those paths.
+	git.run(QStringList { QStringLiteral("add"), QStringLiteral("-A"), QStringLiteral("--") } + paths, [message](bool ok, const QString &) {
+		if (ok) {
+			GitService::instance().commit(message);
+		}
+	});
+	return true;
+}
+
+void GitPanel::showPrefixMenu()
+{
+	QStringList prefixes = Settings::listValue("git.commitPrefixes");
+	if (prefixes.isEmpty()) {
+		prefixes = defaultPrefixes();
+	}
+	QMenu menu(this);
+	for (QString prefix : prefixes) {
+		if (!prefix.endsWith(QLatin1Char(' '))) {
+			prefix += QLatin1Char(' ');
+		}
+		menu.addAction(prefix.trimmed(), this, [this, prefix, prefixes] {
+			QString text = m_message->toPlainText();
+			// Replace a prefix that is already there.
+			for (const QString &p : prefixes) {
+				if (!p.trimmed().isEmpty() && text.startsWith(p.trimmed())) {
+					text = text.mid(p.trimmed().size()).trimmed();
+					break;
+				}
+			}
+			m_message->setPlainText(prefix + text);
+			m_message->moveCursor(QTextCursor::End);
+			m_message->setFocus();
+		});
+	}
+	menu.exec(m_prefixButton->mapToGlobal(QPoint(0, m_prefixButton->height())));
 }

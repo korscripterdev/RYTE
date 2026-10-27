@@ -1,4 +1,5 @@
 #include "ui/OutlinePanel.h"
+#include "ui/ImeText.h"
 
 #include "core/Settings.h"
 #include "editor/CodeEditor.h"
@@ -62,6 +63,22 @@ QString OutlinePanel::kindIcon(int kind)
 	}
 }
 
+QString OutlinePanel::kindName(int kind)
+{
+	switch (kind) {
+	case 5: case 23: return tr("Classes");
+	case 2: case 3: case 4: return tr("Modules");
+	case 6: case 9: return tr("Methods");
+	case 12: return tr("Functions");
+	case 7: case 8: return tr("Properties");
+	case 10: case 22: return tr("Enums");
+	case 11: return tr("Interfaces");
+	case 13: case 14: return tr("Variables");
+	case 15: return tr("Headings");
+	default: return tr("Other");
+	}
+}
+
 void OutlinePanel::setSource(CodeEditorTab *tab)
 {
 	if (m_source == tab) {
@@ -107,7 +124,7 @@ void OutlinePanel::rebuild()
 {
 	m_tree->clear();
 	if (m_source) {
-		addSymbols(nullptr, m_source->symbols(), m_filter->text().trimmed());
+		addSymbols(nullptr, m_source->symbols(), ImeText::liveText(m_filter).trimmed());
 	}
 	m_tree->expandAll();
 	m_empty->setVisible(m_tree->topLevelItemCount() == 0);

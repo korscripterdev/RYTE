@@ -20,6 +20,7 @@ public:
 	explicit OutlinePanel(QWidget *parent = nullptr);
 	void setSource(CodeEditorTab *tab);
 	static QString kindIcon(int kind);
+	static QString kindName(int kind); // "Classes", "Functions" … (LSP SymbolKind)
 
 private:
 	void rebuild();

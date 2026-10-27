@@ -18,9 +18,12 @@ public:
 	void setRoot(const QString &root);
 	void runAction(ProjectTools::Action action);
 
+	void refreshScripts();
+
 signals:
 	void runInTerminal(const QString &command, const QString &cwd);
 	void runCurrentFile();
+	void openFileRequested(const QString &path);
 
 private:
 	void refreshToolchains();
@@ -34,4 +37,8 @@ private:
 	QTreeWidget *m_tools;
 	QTreeWidget *m_servers;
 	QCheckBox *m_autoInstall;
+	QTreeWidget *m_scripts;
+	class QLineEdit *m_scriptFilter;
+	class QFileSystemWatcher *m_scriptWatcher;
+	class QTimer *m_scriptTimer;
 };

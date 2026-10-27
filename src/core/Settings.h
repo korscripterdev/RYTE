@@ -67,6 +67,8 @@ void setRawValue(const QString &key, const QJsonValue &value, bool workspace = f
 QStringList userKeys(); // keys present in settings.json (for extensions reading whole sections)
 
 QString filePath();
+// Earlier versions of settings.json (SettingsBackups/settings-<time>.json, newest last).
+QString backupFolder();
 // Workspace settings: .vscode/settings.json of each folder and the "settings" of a
 // .code-workspace file. They override the user's settings (language blocks too).
 void setWorkspace(const QStringList &folders, const QString &workspaceFile);

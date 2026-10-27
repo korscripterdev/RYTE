@@ -3,6 +3,7 @@
 #include <functional>
 
 #include <QFileSystemModel>
+#include <QPointer>
 #include <QSortFilterProxyModel>
 #include <QWidget>
 
@@ -66,6 +67,7 @@ protected:
 
 signals:
 	void fileActivated(const QString &path);
+	void filePreviewRequested(const QString &path); // single click: a preview tab
 	void openFolderRequested();
 	void openTerminalAt(const QString &path);
 	void fileRenamed(const QString &from, const QString &to);
@@ -74,6 +76,9 @@ signals:
 	void addFolderRequested();
 	void removeFolderRequested(const QString &folder);
 	void findInFolderRequested(const QString &folder);
+	void copyContentsRequested(const QString &path);
+	// Files moved to the trash (originals and where they are now), for Undo.
+	void movedToTrash(const QStringList &originals, const QStringList &inTrash);
 
 private:
 	struct Root {
@@ -89,7 +94,33 @@ private:
 	Root *activeRoot();
 	Root *rootFor(const QString &path);
 	void showContextMenu(Root *root, const QPoint &pos);
+	void trash(const QStringList &paths);
+	void addToGitIgnore(const QString &pattern);
 	void createEntry(const QString &directory, bool folder);
+	// Ctrl+C / Ctrl+V of files, also between RYTE and the file manager.
+	void copyFiles(Root *root);
+	void pasteFiles(const QString &directory);
+	void createFileWithText(const QString &directory, const QString &text);
+	// ExplorerExtras.cpp
+	void duplicateEntry(Root *root, const QString &path);
+	QStringList selectedPaths(Root *root) const;
+	void updateActionBar();
+	void rebuildFavorites();
+	void setFavorite(const QString &folder, bool on);
+	void showQuickLook(const QString &path);
+	void hideQuickLook();
+	void convertFiles(const QStringList &paths, const QString &lineEnding, const QString &encoding);
+	void setExpandedRecursively(Root *root, const QModelIndex &index, bool expand);
+	void showSortMenu();
+	QToolButton *m_hiddenToggle = nullptr;
+	QToolButton *m_revealToggle = nullptr;
+	QWidget *m_actionBar = nullptr;
+	QLabel *m_actionLabel = nullptr;
+	QToolButton *m_compareSelected = nullptr;
+	class QListWidget *m_favorites = nullptr;
+	QWidget *m_favoritesSection = nullptr;
+	QPointer<class QFrame> m_quickLook;
+	QString m_quickLookPath;
 	QString directoryFor(const Root *root, const QModelIndex &index) const;
 	QString pathOf(const Root *root, const QModelIndex &index) const;
 	bool isDir(const Root *root, const QModelIndex &index) const;

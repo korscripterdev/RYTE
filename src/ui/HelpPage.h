@@ -24,6 +24,8 @@ public:
 	QString iconName() const override { return QStringLiteral("help"); }
 
 	void showSection(const QString &anchor);
+	// Searches the help for text from the top (Shift+click on a menu item).
+	void findText(const QString &text);
 
 protected:
 	bool eventFilter(QObject *watched, QEvent *event) override;
@@ -36,6 +38,9 @@ private:
 	void find(bool backwards);
 	void applyStyle();
 
+	void updateCommandResults(const QString &text);
+	QList<QAction *> m_commandActions;
+	class QListWidget *m_commandResults = nullptr;
 	QLineEdit *m_search;
 	QTreeWidget *m_toc;
 	ReadableBrowser *m_view;

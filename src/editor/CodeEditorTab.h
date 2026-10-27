@@ -25,6 +25,10 @@ public:
 
 	static CodeEditorTab *untitled(const QString &title, QWidget *parent = nullptr);
 	bool isUntitled() const { return m_path.isEmpty() && !isReadOnlyView(); }
+	void setTitle(const QString &title);
+	// Scratch tabs: notes kept by RYTE itself, never "unsaved" (see MainWindowFeatures.cpp).
+	void setScratchId(const QString &id) { m_scratchId = id; }
+	QString scratchId() const { return m_path.isEmpty() ? m_scratchId : QString(); }
 	bool isReadOnlyView() const;
 
 	CodeEditor *editor() const { return m_editor; }
@@ -32,6 +36,8 @@ public:
 	bool isCrlf() const { return m_crlf; }
 	void setLineEnding(bool crlf);
 	QString encoding() const { return m_encoding; }
+	// Set when the file wasn't UTF-8 and its legacy encoding was worked out from its bytes.
+	QString guessedEncoding() const { return m_guessedEncoding; }
 	bool reopenWithEncoding(const QString &encoding);
 	bool saveWithEncoding(const QString &encoding);
 	QString filePath() const override { return m_path; }
@@ -44,6 +50,8 @@ public:
 	void reload() override;
 
 	void showFind(bool replace);
+	// Keyboard into the breadcrumbs: Left / Right to move, Enter to open, Escape back to the code.
+	void focusBreadcrumbs();
 	const QList<LspSymbol> &symbols() const { return m_symbols; }
 	void refreshSymbols();
 	void refreshGitGutter();
@@ -53,6 +61,8 @@ signals:
 	void fileDeleted();
 	void symbolsChanged();
 	void breadcrumbFileClicked(const QString &path);
+	void compareWithDiskRequested(); // the conflict bar's Compare button
+	void gitChangesRequested(const QString &path); // "Show Changes" from the git bar
 
 protected:
 	void resizeEvent(QResizeEvent *event) override;
@@ -63,6 +73,9 @@ private:
 	void attachLanguageServer();
 	bool load();
 	void positionFindBar();
+	void showConflictBar(); // the file changed on disk while you have unsaved edits
+	void showGitChangeMenu(int line, const QPoint &globalPos);
+	QWidget *m_conflictBar = nullptr;
 	void updateBreadcrumbs();
 	QList<LspSymbol> fallbackSymbols() const;
 
@@ -72,10 +85,12 @@ private:
 	QHBoxLayout *m_crumbLayout = nullptr;
 	QString m_path;
 	QString m_virtualTitle;
+	QString m_scratchId;
 	bool m_crlf = false;
 	QString m_encoding = QStringLiteral("utf8"); // TextCodec id
 	EditorConfig::Properties m_editorConfig;      // .editorconfig rules for this file
 	QString m_forcedEncoding;                     // set by reopenWithEncoding for the next load
+	QString m_guessedEncoding;
 	bool m_saving = false;
 	bool m_formatPass = false;
 	bool m_tooLarge = false;

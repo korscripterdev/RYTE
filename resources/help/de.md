@@ -29,7 +29,7 @@ Das Fenster besteht aus abgerundeten Panels:
 
 - **Aktivitätsleiste** (ganz links): Explorer, Suche, Quellcodeverwaltung, Projekt, Ausführen und Debuggen, unten Theme Studio und Einstellungen. Ein erneuter Klick auf das aktive Symbol blendet die Seitenleiste aus.
 - **Primäre Seitenleiste**: zeigt die in der Aktivitätsleiste gewählte Ansicht.
-- **Editorbereich**: Tabs der geöffneten Dateien. Mit Strg+\ teilen, um Dateien nebeneinander zu sehen; jeder Teil ist eine *Editorgruppe*.
+- **Editorbereich**: Tabs der geöffneten Dateien. Mit Strg+\ teilen, um Dateien nebeneinander zu sehen; jeder Teil ist eine *Editorgruppe*. Ziehen Sie einen Tab oder Dateien an den linken, rechten, oberen oder unteren Rand eines Editors, um ihn dort zu teilen.
 - **Sekundäre Seitenleiste**: die Gliederung der aktuellen Datei.
 - **Panel**: Terminal, Ausgabe, Probleme, Verweise und Debugkonsole.
 - **Statusleiste**: Git-Branch, Probleme, Cursorposition, Einrückung, Codierung, Sprache, Python-Interpreter, Sprachserverstatus und Design. Ein Klick auf einen Eintrag öffnet die passende Aktion.
@@ -40,9 +40,16 @@ Die vier Schaltflächen oben rechts blenden die primäre Seitenleiste (Strg+B), 
 
 ## Tabs
 
-Tabs lassen sich per Ziehen umsortieren. Rechtsklick: Schließen, Andere schließen, Rechts teilen, Pfad kopieren und Im Explorer anzeigen. Ein Punkt (●) markiert ungespeicherte Änderungen. Strg+Tab und Strg+Umschalt+Tab wechseln, Strg+W schließt.
+Tabs lassen sich per Ziehen umsortieren; aus der Tableiste auf eine andere Gruppe gezogen wandern sie dorthin, an den Rand eines Editors gezogen teilen sie ihn. Rechtsklick: Schließen, Andere schließen, Rechts teilen, Pfad kopieren und Im Explorer anzeigen. Ein Punkt (●) markiert ungespeicherte Änderungen. Strg+Bild ab und Strg+Bild auf wechseln, Strg+W schließt.
 
 Ctrl+K Ctrl+W schließt alle Editoren, Ctrl+K U die gespeicherten. **Ctrl+Shift+T** öffnet den zuletzt geschlossenen Editor erneut. **Ctrl+R** (Zuletzt geöffnet) listet zuletzt verwendete Ordner und Dateien; Datei › Neues Fenster (Ctrl+Shift+N) öffnet ein weiteres Fenster.
+
+## Letzte Orte, Notiz-Tabs und ungespeicherte Änderungen
+
+- **Strg+Tab** (unter macOS Control+Tab) zeigt die zuletzt bearbeiteten Stellen mit einer Codevorschau. Strg gedrückt halten und mit Tab nach unten (Umschalt+Tab nach oben) wählen; beim Loslassen springt RYTE dorthin.
+- **Notiz-Tabs** (Datei › Neuer Notiz-Tab…) sind Notizen, die RYTE ohne Datei für Sie aufbewahrt. Wählen Sie eine Sprache für Syntaxfarben; nach einem Neustart sind sie wieder da. *Notiz-Tab öffnen…* listet sie, *Notiz-Tab löschen* entfernt einen.
+- **Hot Exit**: RYTE schließt ohne Nachfrage zu ungespeicherten Änderungen und stellt sie beim nächsten Start wieder her, auch unbenannte Dateien (*Dateien › Hot Exit*).
+- **Ziehen und Ablegen**: Dateien auf einem Editor ablegen öffnet sie, am Rand in einer neuen Teilung. Mit gedrückter **Umschalttaste** werden stattdessen ihre (relativen) Pfade an der Stelle eingefügt; auf dem Terminal abgelegt werden die Pfade in Anführungszeichen eingetippt.
 
 ## Befehlspalette und Schnell öffnen
 
@@ -50,6 +57,8 @@ Ctrl+K Ctrl+W schließt alle Editoren, Ctrl+K U die gespeicherten. **Ctrl+Shift+
 - **Strg+Umschalt+P** — beliebigen Befehl ausführen.
 - **Strg+Umschalt+O** — zu einem Symbol (Funktion, Klasse…) der aktuellen Datei springen.
 - **Strg+G** — zu einer Zeile gehen.
+- Koreanisch lässt sich mit den Anfangskonsonanten suchen: `ㅍㅇㅇㄱ` findet *파일 열기* (Befehlspalette, Schnellöffnen und Einstellungen).
+- Beim Aufzeichnen eines Tastenkürzels und in der Befehlspalette (wenn die Oberfläche nicht Koreanisch ist) schaltet die Eingabemethode auf Englisch und danach zurück (*Workbench › Auf englische Eingabe umschalten*).
 
 Das Suchfeld oben im Fenster (*Befehlscenter*) öffnet ebenfalls Schnell öffnen.
 
@@ -122,9 +131,107 @@ Beim Scrollen bleiben die Zeilen, die die aktuelle Klasse, Funktion und Blöcke 
 
 ## Codierungen, Zeilenenden und EditorConfig
 
-- Klicke in der Statusleiste auf die Codierung für **Mit Codierung erneut öffnen** oder **Mit Codierung speichern**: UTF-8, UTF-8 mit BOM, UTF-16, Windows 1252, ISO 8859-1/15, EUC-KR, Shift JIS, GBK, Big5 und mehr. Mit *Codierung erraten* werden Dateien, die kein gültiges UTF-8 sind, mit der Systemcodierung geöffnet.
+- Klicke in der Statusleiste auf die Codierung für **Mit Codierung erneut öffnen** oder **Mit Codierung speichern**: UTF-8, UTF-8 mit BOM, UTF-16, Windows 1252, ISO 8859-1/15, EUC-KR, Shift JIS, GBK, Big5 und mehr. Mit *Codierung erraten* öffnen sich Dateien, die kein gültiges UTF-8 sind, in der Codierung, zu der ihre Bytes am besten passen, und ein Hinweis sagt welche.
 - Klicke auf LF/CRLF, um die Zeilenenden zu ändern, und auf den Einzug, um zwischen Tabstopps und Leerzeichen zu wechseln, die Größe zu ändern oder ihn neu zu erkennen.
 - **.editorconfig**-Dateien werden befolgt: `indent_style`, `indent_size`, `tab_width`, `end_of_line`, `charset`, `trim_trailing_whitespace` und `insert_final_newline` (*Dateien › EditorConfig*).
+
+# Komfortfunktionen
+
+## Tabs und Gruppen
+
+- Ein Klick im Explorer öffnet einen **Vorschau-Tab** (Titel kursiv), den der nächste Klick wiederverwendet; Doppelklick, Bearbeiten oder Strg+K Enter behält ihn (*Workbench › Vorschau-Tabs*).
+- Mittelklick schließt einen Tab; Doppel- oder Mittelklick auf die leere Tableiste legt eine neue Datei an. Strg/⌘+Klick und Umschalt+Klick wählen mehrere Tabs, die man zusammen schließt oder zieht.
+- Dateien mit gleichem Namen zeigen den Ordner, der sie unterscheidet (`index.ts · src`). Beim Überfahren eines Tabs erscheinen die ersten Zeilen der Datei.
+- Rechtsklick auf einen Tab: **Tabfarbe**, *Gruppe sperren* (neue Editoren öffnen woanders), *In neuem Fenster öffnen* (oder den Tab aus dem Fenster ziehen) und *Unten teilen*. Angeheftete Tabs zeigen nur ihr Symbol.
+- Die ▾-Schaltfläche listet die Tabs einer Gruppe. Strg+1…9 springen zu einem Tab (9 ist der letzte). Doppelklick auf die Linie zwischen Gruppen macht sie gleich groß; *Editor-Layout umkehren* (Umschalt+Alt+0) tauscht Zeilen und Spalten.
+- *Workbench*-Einstellungen: Tabs umbrechen, gleich breite Tabs, Grenze für offene Editoren, aktive Gruppe vergrößern. Die Teilung kommt nach einem Neustart zurück, und Strg+Umschalt+T öffnet eine geschlossene Gruppe wieder.
+
+## Tipphilfen
+
+- Automatisch geschlossene Klammern und Anführungszeichen sind blass, bis man sie übertippt; die { }-Schaltfläche in der Statusleiste schaltet das automatische Schließen ein und aus.
+- Enter in einem String teilt ihn so, wie die Sprache Strings verbindet; Enter in einem Kommentar setzt ihn fort. Leere Zeilen verlieren die Einrückung, die man dort gelassen hat.
+- Strg+; setzt oder entfernt `;` am Zeilenende. *Kommas am Ende ordnen* und *Auswahl neu einrücken* räumen Listen und eingefügte Blöcke auf.
+- Bekannte Tippfehler werden beim Tippen korrigiert (`teh` → `the`); Rückgängig bringt das Getippte zurück. Eigene Korrekturen unter *Editor › Eigene Tippfehler-Korrekturen*.
+- *Editor › Rückgängig-Schritte* macht wortweise oder nach Pausen rückgängig; *Datei › Rückgängig-Verlauf…* springt zu jedem Schritt. *Datei zurücksetzen* lässt sich selbst rückgängig machen.
+- Die **AB**-Schaltfläche beim Ersetzen erhält die Schreibweise: `foo` → `bar`, `Foo` → `Bar`, `FOO` → `BAR`.
+
+## Kopieren und Einfügen
+
+- Strg+C ohne Auswahl lässt die kopierte Zeile kurz aufleuchten. Kopierter Code behält in Dokumenten und Mails seine Syntaxfarben. *Ohne Einrückung kopieren* und *Verweis kopieren…* (Pfad:Zeile, Markdown, Remote-Link) stehen unter Werkzeuge › Dateien.
+- Nach dem Einfügen bietet eine kleine Schaltfläche: Nur-Text, angepasste oder ursprüngliche Einrückung, als String oder **JSON als Typen** (TypeScript, Python, Go, Rust, C#, Java, Kotlin, Swift, C++).
+- In Markdown wird ein über markiertem Text eingefügter Link zu `[Text](Link)`, Tabellenzellen werden zur Tabelle und formatierter Webtext zu Markdown.
+- Im Dateimanager kopierte Dateien werden im Editor als relative Pfade und im Explorer als Dateien eingefügt (Strg+C / Strg+V dort kopiert Dateien).
+
+## Mehr Kopieren, Einfügen und Ziehen
+
+- Mit mehreren Cursorn bekommt beim Einfügen von genauso vielen Zeilen jeder Cursor seine Zeile. Ein in Markdown eingefügter Screenshot fragt nach einem Dateinamen; eingefügter Text, der wie ein Passwort oder API-Schlüssel aussieht, löst eine Warnung aus.
+- **Alt+Ablegen** einer Quelldatei auf Code fügt ihre `#include`- / `import`- / `require`-Zeile ein; auf HTML oder CSS abgelegte Bilder werden zu `<img>` / `url()`. Beim Ziehen markierten Texts erscheint die Zielstelle; mit Alt wird kopiert statt verschoben. Ein Tab auf dem Terminal tippt seinen Pfad, im Finder / Explorer wird die Datei kopiert. Auf einen Explorer-Ordner gezogener Text wird zu einer neuen Datei.
+- **Farbcodes** (`#e53935`, `rgb()`, `hsl()`) haben davor ein kleines Farbfeld; ein Klick wählt eine Farbe und der Code folgt in derselben Schreibweise (*Editor › Farbfelder*).
+
+## Sich zurechtfinden
+
+- Strg+F mit mehreren markierten Zeilen sucht nur darin (≡). Die Suchleiste zeigt `3 / 27`, die Bildlaufleiste markiert Treffer und Probleme und zeigt beim Überfahren den Code an dieser Stelle. Die Suchleiste lässt sich ziehen und merkt sich ihre Optionen pro Datei. Zweimal Escape entfernt die Hervorhebungen.
+- Nach „Gehe zu Definition“ bringt `← Datei:Zeile` in der Statusleiste zurück; ein Klick auf `Zeile, Spalte` öffnet „Gehe zu Zeile“. F8 / Umschalt+F8 zeigen das Problem unter seiner Zeile. Alt+F3 / Umschalt+Alt+F3 springen zum nächsten / vorherigen Vorkommen des Wortes.
+- Strg+P zeigt zuerst die zuletzt geöffneten Dateien und versteht `main.cpp:42`, `main.cpp@run` und Pfadstücke wie `ui/main`. In „Gehe zu Symbol“ (Strg+Umschalt+O) gruppiert `:` nach Art. Strg+Umschalt+; bringt die Tastatur in die Breadcrumbs. Ein Klick auf eine Sticky-Scroll-Zeile springt ans Ende des Blocks, Strg+Klick an den Anfang.
+- Die Suche (Strg+Umschalt+F) hat Chips für geöffnete Dateien, geänderte Dateien und den aktuellen Ordner; ein Doppelklick auf ein Ergebnis ändert die Zeile direkt. Seit dem Öffnen geänderte Zeilen tragen eine dünne Markierung in der Randleiste.
+
+## Dateien
+
+- Im Explorer springt Tippen zu einem Namen (auch mit koreanischen Anfangskonsonanten), **Leertaste** zeigt eine Vorschau ohne Tab. Neue Dateien schlagen die übliche Endung des Ordners vor; Umbenennen markiert den Namen ohne Endung. Rechtsklick: *Duplizieren*, *Alle aufklappen / einklappen*, *Zu Favoriten hinzufügen*, Zeilenenden oder Codierung *umwandeln*. Die Schaltflächen oben klappen Ordner ein, zeigen versteckte und ausgeschlossene Dateien, folgen der aktiven Datei und ändern die Sortierung (auch nach Größe). Mehrere markierte Dateien zeigen eine Leiste mit Kopieren, Vergleichen, Stagen und Papierkorb. Kürzlich geänderte Dateien bekommen einen Punkt.
+- Beim Umbenennen einer Datei wird angeboten, die Importzeilen anzupassen, die sie nennen. Eine Datei außerhalb des Arbeitsbereichs bietet an, ihren Ordner hinzuzufügen. Große Dateien lassen sich schreibgeschützt öffnen. Schreibgeschützte Dateien zeigen 🔒 und speichern mit *Speichern unter*. Ändert sich eine Datei auf der Festplatte, während Sie ungespeicherte Änderungen haben, bietet eine Leiste Vergleichen, Meine behalten und Version von der Festplatte. Beim Speichern wird ein gelöschter Ordner neu angelegt.
+
+## Weitere Bearbeitungshilfen
+
+- **Strg+Alt+'** wechselt die Anführungszeichen der Zeichenkette am Cursor (' → " → `) und passt die Escapes an. *Umgebende Klammern oder Anführungszeichen ändern…* tauscht `( )` gegen `[ ]`, `" "` usw.; *Umgebende Klammern oder Anführungszeichen entfernen* löscht sie. **Strg+Alt+I** wählt den Inhalt der nächsten Klammern oder Anführungszeichen aus, ein zweites Mal samt Klammern.
+- **Strg+Alt+T** (*Wert umschalten*) dreht den Wert am Cursor um: `true` ↔ `false`, `on` ↔ `off`, `left` ↔ `right`, `==` ↔ `!=`, `&&` ↔ `||` … (eigene unter *Editor › Eigene Umschaltwerte*). *Duplizieren und Original auskommentieren* behält eine auskommentierte Kopie darüber. *Umschließen mit…* setzt die ausgewählten Zeilen in `if`, `for`, `try`, eine Region oder ein Tag der Dateisprache.
+- **Makros**: Strg+Alt+R startet und beendet die Aufnahme dessen, was du im Editor tippst (die Statusleiste zeigt dabei ●), Strg+Alt+P spielt es als ein Rückgängig-Schritt ab.
+- Bewegen: Strg+Alt+← / → (⌃⌥ unter macOS) springen um Teile von camelCase- und snake_case-Wörtern, mit Umschalt zum Auswählen, mit Rücktaste / Entf zum Löschen. Strg+↑ / ↓ (⌃Bild↑ / ⌃Bild↓ unter macOS) scrollen eine Zeile, ohne den Cursor zu bewegen. Strg+K L setzt die Cursorzeile mittig, dann oben, dann unten. „Gehe zu Zeile“ (Strg+G) versteht auch `50%`, `+10`, `-5` und `$`.
+- Einklappen: Strg+K Strg+1 … 5 klappen diese Ebene ein, Strg+K Strg+/ die Blockkommentare, Strg+K Strg+- alles außer um den Cursor, Strg+K Strg+L schaltet das Einklappen am Cursor um. Strg+K Strg+P springt zur Zeile, die den umschließenden Block öffnet.
+- Gehe zu: Alt+F5 / Umschalt+Alt+F5 zur nächsten / vorherigen Änderung (Git), Strg+F8 / Strg+Umschalt+F8 nur zum nächsten / vorherigen Fehler, **Alt+O** zwischen C/C++-Header und Quelle, *Gehe zur Test- oder Implementierungsdatei* zwischen `foo.ts` und `foo.test.ts`, `util.py` und `test_util.py` …
+- Einstellungen: *Nach dem Auskommentieren nach unten*, *Beim Einfügen formatieren*, *Nur geänderte Zeilen kürzen*, *Zahlenumrechnung beim Darüberfahren* (hexadezimal, binär, oktal und Zeichen), *Fokusmodus* (blendet alles außer dem Block am Cursor ab).
+
+## Mehr zu Dateien, Terminal und Git
+
+- Menü Datei: *Neue Datei aus der Zwischenablage* (die Sprache wird erraten), *Neue Datei neben der aktiven Datei…*, *Geschlossenen Editor erneut öffnen…* (eine Liste), *Mit Standardanwendung öffnen*, *Dateiinhalt kopieren* (auch auf Tabs und im Explorer), *Auswahl mit Zwischenablage vergleichen*, *Drucken…* und *Als HTML exportieren…*. Beim Speichern einer unbenannten Datei wird ein Name aus der ersten Überschrift, Klasse oder Zeile vorgeschlagen.
+- Bearbeiten › *Code als Bild kopieren* / *Code als Bild speichern…* zeichnen die Auswahl (oder eine kurze Datei) mit ihren Farben. Ansicht › *Immer im Vordergrund umschalten*, *Maximierten Bereich umschalten* (oder Doppelklick auf einen Bereichs-Tab).
+- Im Terminal sucht **Strg+F** in der Ausgabe, samt Verlauf. *Terminal: Ausgabe im Editor öffnen*, *Ausgabe speichern unter…* und *Pfad der aktiven Datei einfügen* stehen im Menü Terminal.
+- Die Statusleiste zeigt, wer die Cursorzeile zuletzt geändert hat und wann (Klick zeigt den Commit). Menü Git: *Commit der aktuellen Zeile anzeigen*, *Commit-Hash kopieren*, *Aktuelle Datei stagen / unstagen*, *Änderungen der aktuellen Datei verwerfen*, *Ausgewählte Zeilen stagen* (nur Änderungen, die die Auswahl berühren), *Datei mit Branch vergleichen…*. Bearbeiten › *Alles beheben* fragt den Sprachserver nach automatischen Korrekturen.
+
+## Statusleiste, Palette und Bereiche
+
+- Ist ein Wort ausgewählt, zeigt die Statusleiste, wie oft es in der Datei vorkommt. *Fokus-Timer: Start / Stopp* zählt 25 Minuten Fokus herunter, dann eine Pause (Dauer unter *Workbench*); Klick auf die Zeit zeigt Optionen.
+- In der Befehlspalette zeigt `=` mit einer Rechnung (`=1920/3`) das Ergebnis; Eingabe kopiert es.
+- Suchen (Strg+F): **Alt+Eingabe** setzt einen Cursor auf jeden Treffer; ⋯ kopiert die Treffer oder die passenden Zeilen. Der Bereich Probleme hat einen Filter, eine Nur-Fehler-Taste und *Alle Probleme kopieren*; das Kontextmenü der Ausgabe öffnet sie im Editor, kopiert alles, bricht Zeilen um oder leert sie.
+- *Gehe zu › Lesezeichen benennen…* gibt einem Lesezeichen einen Namen, den die Lesezeichenliste zeigt.
+
+# Daten, HTTP, Tests und Sitzungen
+
+## Tabellen, JSON-Bäume, Bytes und Datenbanken
+
+- *Ansicht › Als Tabelle öffnen (CSV / TSV)* zeigt die aktive Datei als Tabelle daneben. Sortieren per Klick auf eine Spaltenüberschrift (Zahlen numerisch), alle oder eine Spalte filtern, Trennzeichen und Kopfzeile umstellen. Das Bearbeiten einer Zelle ändert nur dieses Feld in der Datei; der Status zeigt Summe und Durchschnitt markierter Zahlen. *Als TSV kopieren* und *Zeile in der Quelle anzeigen* stehen im Kontextmenü.
+- *Ansicht › Als Baum öffnen (JSON)* zeigt JSON (Kommentare und abschließende Kommas erlaubt) als Baum. Suchen mit Weiter / Zurück, Pfad (`$.items[0].name`), Wert oder Schlüssel kopieren, Werte bearbeiten oder zur Quelle springen. Solange der Text ungültig ist, bleibt der letzte gültige Baum stehen und der Fehler wird angezeigt.
+- Binärdateien öffnen sich im **Hex-Editor** (auch *Im Hex-Editor öffnen* für jede Datei). Hex-Ziffern tippen oder nach **Tab** Text; geänderte Bytes bleiben bis zum Speichern farbig. Strg+F sucht Hex oder Text, Strg+G springt zu einem Offset; der Inspektor liest die Bytes am Cursor als Ganzzahlen, Gleitkommazahlen und UTF-8 in Little oder Big Endian. Dateien über 512 MB öffnen schreibgeschützt.
+- `.db`-, `.sqlite`- und `.sqlite3`-Dateien öffnen als **Datenbank**: Tabellen, Views und Indizes mit Zeilenzahl; der Tab Daten filtert per WHERE-Klausel und bearbeitet Zeilen (*Änderungen speichern* / *Verwerfen*), Struktur zeigt Spalten und SQL, und der SQL-Tab führt die Anweisung am Cursor mit **Strg+Eingabe** aus.
+
+## HTTP-Anfragen
+
+- In einer `.http`- oder `.rest`-Datei `METHODE URL`, Header, eine Leerzeile und den Body schreiben; Anfragen mit `###` trennen. `@name = wert` definiert eine Variable, genutzt als `{{name}}`; `{{$uuid}}`, `{{$timestamp}}`, `{{$randomInt}}`, `{{$processEnv NAME}}` und `{{$dotenv NAME}}` sind eingebaut, und `< datei.json` sendet eine Datei als Body.
+- ▶ oben rechts im Editor oder **Strg+Alt+Eingabe** sendet die Anfrage am Cursor. Die Antwort öffnet sich daneben mit Status, Dauer und Größe; JSON wird formatiert, Bilder werden angezeigt. *Anfrage als curl kopieren* und *curl als Anfrage einfügen* wandeln in beide Richtungen um.
+
+## Git-Graph und interaktiver Rebase
+
+- *Git › Graph anzeigen* zeichnet Branches als Bahnen mit Branch- und Tag-Labels. Suchen, alle Branches oder nur den aktuellen zeigen und einen Commit wählen, um Nachricht und geänderte Dateien zu sehen (Doppelklick auf eine Datei zeigt den Diff). Rechtsklick auf einen Commit: Checkout, Branch oder Tag anlegen, Cherry-Pick, Revert, Reset (soft / mixed / hard) oder Rebase ab hier.
+- *Git › Interaktiver Rebase…* listet die Commits nach der gewählten Basis. Jede Aktion (pick, reword, squash, fixup, drop) per Auswahlliste oder Tasten p r s f d ändern, Commits mit **Alt+↑ / ↓** verschieben. Nicht committete Änderungen werden beiseitegelegt und zurückgeholt. Stoppt ein Konflikt den Rebase, lösen und dann *Rebase fortsetzen*, *Commit im Rebase überspringen* oder *Rebase abbrechen*.
+
+## Skripte und Tests
+
+- Der Bereich **SKRIPTE** im Explorer listet die Skripte aus package.json (ausgeführt mit npm, pnpm, yarn oder bun passend zur Lock-Datei), Makefile, justfile, Taskfile, composer.json und deno.json sowie cargo- und go-Befehle. Doppelklick startet im Terminal; *Skript ausführen…* wählt eins in der Palette.
+- Das Panel **Tests** findet pytest-, Go-, Rust-, Jest- / Vitest- und CTest-Tests. Alle, eine Datei oder einen Test ausführen, mit *Fehlgeschlagene Tests ausführen* wiederholen und einen Test wählen, um seine Ausgabe zu sehen. Nach dem Lauf zeigt eine Benachrichtigung die Zahlen.
+
+## Sitzungen
+
+- *Datei › Sitzungen › Tabs speichern unter…* speichert offene Tabs und Layout unter einem Namen; *Wechseln…* schließt die Tabs und öffnet die der Sitzung, *Löschen…* entfernt eine.
+- Mit *Tabs folgen dem Git-Branch* (standardmäßig an) merkt sich ein Branch-Wechsel die Tabs des alten Branches und öffnet die des anderen wieder.
 
 # Menü Werkzeuge
 
@@ -282,6 +389,7 @@ Automatisches Fetch, Pull mit Rebase, Warnung zur Länge der Commit-Nachricht un
 - **Stash**: Git-Menü › Stash, Stash (einschließlich nicht nachverfolgter Dateien), Letzten Stash anwenden und löschen sowie Stash anwenden / anwenden und löschen / verwerfen… zur Auswahl. *Git: Auschecken an…* wechselt zu einem Branch oder erstellt einen neuen.
 - **Mergekonflikte**: Konfliktblöcke werden hervorgehoben, darüber stehen *Aktuelle Änderung akzeptieren | Eingehende Änderung akzeptieren | Beide Änderungen akzeptieren | Änderungen vergleichen*. Im Git-Menü lässt sich auch eine Seite komplett akzeptieren und zum nächsten oder vorherigen Konflikt springen.
 - Klicke auf eine geänderte Datei, um sie im Diff-Editor zu öffnen.
+- Ein Klick auf den Branch (z. B. `main*`) in der Statusleiste zeigt die geänderten Dateien mit hinzugefügten und entfernten Zeilen; ein Klick auf eine Datei öffnet ihren Diff.
 
 # Suche
 
@@ -333,7 +441,7 @@ Audio- und Videodateien werden direkt in RYTE abgespielt.
 
 # Markdown-Vorschau
 
-Bei geöffneter Markdown-Datei öffnet Strg+Umschalt+V daneben eine Live-Vorschau. Schrift, Größe und Ränder: Einstellungen › Markdown.
+Bei geöffneter Markdown-Datei öffnet Strg+Umschalt+V daneben eine Live-Vorschau. Schrift, Größe und Ränder: Einstellungen › Markdown. Fügen Sie einen Screenshot ein oder legen Sie Bilddateien in einer Markdown-Datei ab, um sie im Ordner `assets/` daneben zu speichern und `![](assets/…)`-Links einzufügen (*Markdown › Bildordner*).
 
 # HTML-Vorschau
 

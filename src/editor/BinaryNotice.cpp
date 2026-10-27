@@ -4,6 +4,7 @@
 #include "ui/FileActions.h"
 
 #include <QContextMenuEvent>
+#include <QHBoxLayout>
 #include <QFileInfo>
 #include <QLabel>
 #include <QLocale>
@@ -28,8 +29,10 @@ BinaryNotice::BinaryNotice(const QString &filePath, QWidget *parent)
 	auto *details = new QLabel(QStringLiteral("%1  ·  %2").arg(QFileInfo(m_path).fileName(), QLocale().formattedDataSize(QFileInfo(m_path).size())), this);
 	details->setObjectName(QStringLiteral("Muted"));
 	details->setAlignment(Qt::AlignCenter);
+	auto *hex = new QPushButton(tr("Open in Hex Editor"), this);
+	hex->setObjectName(QStringLiteral("Primary"));
+	hex->setCursor(Qt::PointingHandCursor);
 	auto *open = new QPushButton(tr("Open Anyway"), this);
-	open->setObjectName(QStringLiteral("Primary"));
 	open->setCursor(Qt::PointingHandCursor);
 
 	layout->addWidget(icon);
@@ -37,9 +40,15 @@ BinaryNotice::BinaryNotice(const QString &filePath, QWidget *parent)
 	layout->addWidget(message, 0, Qt::AlignHCenter);
 	layout->addWidget(details);
 	layout->addSpacing(12);
-	layout->addWidget(open, 0, Qt::AlignHCenter);
+	auto *buttons = new QHBoxLayout;
+	buttons->addStretch();
+	buttons->addWidget(hex);
+	buttons->addWidget(open);
+	buttons->addStretch();
+	layout->addLayout(buttons);
 	layout->addStretch();
 	connect(open, &QPushButton::clicked, this, [this] { emit openAnywayRequested(m_path); });
+	connect(hex, &QPushButton::clicked, this, [this] { emit openHexRequested(m_path); });
 }
 
 QString BinaryNotice::title() const
@@ -50,6 +59,7 @@ QString BinaryNotice::title() const
 void BinaryNotice::contextMenuEvent(QContextMenuEvent *event)
 {
 	QMenu menu(this);
+	menu.addAction(tr("Open in Hex Editor"), this, [this] { emit openHexRequested(m_path); });
 	menu.addAction(tr("Open Anyway"), this, [this] { emit openAnywayRequested(m_path); });
 	menu.addSeparator();
 	FileActions::addTo(&menu, this, m_path);

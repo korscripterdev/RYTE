@@ -1,5 +1,7 @@
 #include "core/Keybindings.h"
 
+#include "core/Settings.h"
+
 #include <QAction>
 #include <QApplication>
 #include <QDir>
@@ -266,6 +268,20 @@ bool isUserKey(const QKeySequence &key)
 		}
 	}
 	return false;
+}
+
+QString displayText(const QString &nativeText)
+{
+	if (nativeText.isEmpty() || !Settings::boolValue("workbench.keyboard.koreanLabels")) {
+		return nativeText;
+	}
+	QString text = nativeText;
+	return text.replace(QLatin1Char('\\'), QChar(0x20A9));
+}
+
+QString displayText(const QKeySequence &key)
+{
+	return displayText(key.toString(QKeySequence::NativeText));
 }
 
 } // namespace Keybindings

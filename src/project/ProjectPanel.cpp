@@ -1,10 +1,18 @@
 #include "project/ProjectPanel.h"
+#include "project/ProjectScripts.h"
 
 #include "core/Env.h"
 #include "lsp/LanguageServers.h"
 #include "theme/ThemeManager.h"
 
+#include <QApplication>
 #include <QCheckBox>
+#include <QClipboard>
+#include <QDir>
+#include <QFileInfo>
+#include <QFileSystemWatcher>
+#include <QLineEdit>
+#include <QTimer>
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QHeaderView>
@@ -80,6 +88,60 @@ ProjectPanel::ProjectPanel(QWidget *parent)
 	grid->addWidget(runFile, 2, 0, 1, 2);
 	layout->addLayout(grid);
 
+	// Scripts from package.json, Makefile, justfile, Cargo, Go … (double-click runs one).
+	layout->addWidget(sectionLabel(tr("SCRIPTS"), content));
+	m_scriptFilter = new QLineEdit(content);
+	m_scriptFilter->setPlaceholderText(tr("Filter scripts"));
+	m_scriptFilter->setClearButtonEnabled(true);
+	layout->addWidget(m_scriptFilter);
+	m_scripts = compactTree(content, 2);
+	m_scripts->setRootIsDecorated(true);
+	m_scripts->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+	m_scripts->setMaximumHeight(320);
+	m_scripts->setContextMenuPolicy(Qt::CustomContextMenu);
+	layout->addWidget(m_scripts);
+	m_scriptWatcher = new QFileSystemWatcher(this);
+	m_scriptTimer = new QTimer(this);
+	m_scriptTimer->setSingleShot(true);
+	m_scriptTimer->setInterval(500);
+	connect(m_scriptTimer, &QTimer::timeout, this, &ProjectPanel::refreshScripts);
+	connect(m_scriptWatcher, &QFileSystemWatcher::fileChanged, m_scriptTimer, qOverload<>(&QTimer::start));
+	connect(m_scriptFilter, &QLineEdit::textChanged, this, [this](const QString &text) {
+		for (int g = 0; g < m_scripts->topLevelItemCount(); ++g) {
+			QTreeWidgetItem *group = m_scripts->topLevelItem(g);
+			int shown = 0;
+			for (int i = 0; i < group->childCount(); ++i) {
+				QTreeWidgetItem *item = group->child(i);
+				const bool match = text.isEmpty() || item->text(0).contains(text, Qt::CaseInsensitive) || item->text(1).contains(text, Qt::CaseInsensitive);
+				item->setHidden(!match);
+				shown += match;
+			}
+			group->setHidden(shown == 0);
+		}
+	});
+	connect(m_scripts, &QTreeWidget::itemDoubleClicked, this, [this](QTreeWidgetItem *item) {
+		const QString command = item->data(0, Qt::UserRole).toString();
+		if (!command.isEmpty()) {
+			emit runInTerminal(command, item->data(0, Qt::UserRole + 1).toString());
+		}
+	});
+	connect(m_scripts, &QTreeWidget::customContextMenuRequested, this, [this](const QPoint &pos) {
+		QTreeWidgetItem *item = m_scripts->itemAt(pos);
+		if (!item || item->data(0, Qt::UserRole).toString().isEmpty()) {
+			return;
+		}
+		const QString command = item->data(0, Qt::UserRole).toString();
+		const QString folder = item->data(0, Qt::UserRole + 1).toString();
+		const QString manifest = item->data(0, Qt::UserRole + 2).toString();
+		QMenu menu(this);
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("play")), tr("Run"), this, [this, command, folder] { emit runInTerminal(command, folder); });
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("file-code")), tr("Open %1").arg(QFileInfo(manifest).fileName()), this, [this, manifest] {
+			emit openFileRequested(manifest);
+		});
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("copy")), tr("Copy Command"), this, [command] { QApplication::clipboard()->setText(command); });
+		menu.exec(m_scripts->viewport()->mapToGlobal(pos));
+	});
+
 	layout->addWidget(sectionLabel(tr("GRADLE TASKS"), content));
 	m_loadTasks = new QPushButton(tr("Load Gradle tasks"), content);
 	layout->addWidget(m_loadTasks);
@@ -146,6 +208,7 @@ ProjectPanel::ProjectPanel(QWidget *parent)
 void ProjectPanel::setRoot(const QString &root)
 {
 	m_root = root;
+	refreshScripts();
 	const QStringList systems = ProjectTools::detectSystems(root);
 	if (root.isEmpty()) {
 		m_systems->setText(tr("Open a folder to build and run projects."));
@@ -287,5 +350,49 @@ void ProjectPanel::refreshToolchains()
 		});
 		connect(proc, &QProcess::errorOccurred, this, [proc](QProcess::ProcessError) { proc->deleteLater(); });
 		proc->start(path, tool.versionArgs);
+	}
+}
+
+void ProjectPanel::refreshScripts()
+{
+	m_scripts->clear();
+	if (!m_scriptWatcher->files().isEmpty()) {
+		m_scriptWatcher->removePaths(m_scriptWatcher->files());
+	}
+	const QList<ProjectScripts::Script> scripts = ProjectScripts::find(m_root);
+	QHash<QString, QTreeWidgetItem *> groups;
+	QStringList manifests;
+	for (const ProjectScripts::Script &s : scripts) {
+		QTreeWidgetItem *group = groups.value(s.group);
+		if (!group) {
+			group = new QTreeWidgetItem(m_scripts);
+			group->setText(0, s.group);
+			group->setIcon(0, RYTE_THEME.icon(QStringLiteral("build")));
+			group->setExpanded(true);
+			groups.insert(s.group, group);
+		}
+		auto *item = new QTreeWidgetItem(group);
+		item->setText(0, s.name);
+		item->setText(1, s.detail);
+		item->setToolTip(0, s.command + QStringLiteral("\n") + QDir::toNativeSeparators(s.folder));
+		item->setToolTip(1, s.detail);
+		item->setIcon(0, RYTE_THEME.icon(QStringLiteral("play")));
+		item->setData(0, Qt::UserRole, s.command);
+		item->setData(0, Qt::UserRole + 1, s.folder);
+		item->setData(0, Qt::UserRole + 2, s.manifest);
+		if (!manifests.contains(s.manifest)) {
+			manifests << s.manifest;
+		}
+	}
+	if (!manifests.isEmpty()) {
+		m_scriptWatcher->addPaths(manifests);
+	}
+	if (scripts.isEmpty()) {
+		auto *none = new QTreeWidgetItem(m_scripts);
+		none->setText(0, tr("No scripts found (package.json, Makefile, justfile, Cargo.toml, go.mod …)"));
+		none->setDisabled(true);
+	}
+	if (!m_scriptFilter->text().isEmpty()) {
+		emit m_scriptFilter->textChanged(m_scriptFilter->text());
 	}
 }

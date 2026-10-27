@@ -1,5 +1,9 @@
 #include "explorer/AnimatedTree.h"
 
+#include "core/Hangul.h"
+
+#include <QDateTime>
+
 #include "core/Settings.h"
 #include "theme/ThemeManager.h"
 
@@ -65,4 +69,49 @@ void AnimatedTree::drawBranches(QPainter *painter, const QRect &rect, const QMod
 	painter->rotate(angle);
 	painter->drawPixmap(QRectF(-size / 2.0, -size / 2.0, size, size), chevron, QRectF(chevron.rect()));
 	painter->restore();
+}
+
+void AnimatedTree::keyboardSearch(const QString &search)
+{
+	if (search.isEmpty()) {
+		return;
+	}
+	const qint64 now = QDateTime::currentMSecsSinceEpoch();
+	const bool continuing = now - m_typedAt < 900;
+	m_typed = continuing ? m_typed + search : search;
+	m_typedAt = now;
+	const QString pattern = Hangul::normalizePattern(m_typed);
+	const auto matches = [&](const QModelIndex &index) {
+		// macOS file names may be decomposed (NFD); compare whole syllables.
+		const QString name = index.data(Qt::DisplayRole).toString().normalized(QString::NormalizationForm_C);
+		if (name.size() < pattern.size()) {
+			return false;
+		}
+		for (int i = 0; i < pattern.size(); ++i) {
+			if (!Hangul::matches(pattern[i], name[i])) {
+				return false;
+			}
+		}
+		return true;
+	};
+	// From the current row (so typing more letters stays on it), then down and around.
+	QModelIndex start = currentIndex().isValid() ? currentIndex() : model()->index(0, 0, rootIndex());
+	if (!continuing) {
+		start = indexBelow(start).isValid() ? indexBelow(start) : model()->index(0, 0, rootIndex());
+	}
+	QModelIndex at = start;
+	for (int guard = 0; at.isValid() && guard < 20000; ++guard) {
+		if (matches(at)) {
+			setCurrentIndex(at);
+			scrollTo(at);
+			return;
+		}
+		at = indexBelow(at);
+		if (!at.isValid()) {
+			at = model()->index(0, 0, rootIndex());
+		}
+		if (at == start) {
+			break;
+		}
+	}
 }

@@ -7,6 +7,7 @@
 #include <QIcon>
 #include <QObject>
 #include <QPixmap>
+#include <QTimer>
 
 // A color theme contributed by an extension (RYTE or VS Code format).
 struct ExtensionTheme {
@@ -28,8 +29,9 @@ public:
 	const Theme &baseTheme() const { return m_base; }    // as chosen / edited in the Theme Studio
 	QList<Theme> availableThemes() const;
 
-	// Applies a theme to the whole application and remembers it.
-	void setTheme(const Theme &theme, bool persist = true);
+	// Applies a theme to the whole application and remembers it. `live` is for previews that
+	// change many times a second: the application style sheet follows once the changes pause.
+	void setTheme(const Theme &theme, bool persist = true, bool live = false);
 	void loadInitialTheme();
 
 	bool saveUserTheme(const Theme &theme, QString *errorMessage = nullptr);
@@ -62,12 +64,15 @@ private:
 	ThemeManager();
 	Theme withOverrides(Theme theme) const;
 	void scheduleReapply();
+	void applyStyleSheet();
 
 	Theme m_base;
 	Theme m_theme;
 	QList<ExtensionTheme> m_extensionThemes;
 	QHash<QString, QString> m_extensionIcons;
 	bool m_reapplyPending = false;
+	QString m_pendingStyleSheet;
+	QTimer m_styleSheetTimer;
 	mutable QHash<QString, QIcon> m_iconCache;
 };
 

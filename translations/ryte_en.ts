@@ -17,28 +17,73 @@
             <numerusform>Renamed %n occurrences</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source>deleted %n character(s)</source>
+        <translation>
+            <numerusform>deleted %n character</numerusform>
+            <numerusform>deleted %n characters</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Nothing is nested %n level(s) deep here</source>
+        <translation>
+            <numerusform>Nothing is nested %n level deep here</numerusform>
+            <numerusform>Nothing is nested %n levels deep here</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>CodeEditorTab</name>
     <message numerus="yes">
         <source>%n day(s) ago</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n day ago</numerusform>
+            <numerusform>%n days ago</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n month(s) ago</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n month ago</numerusform>
+            <numerusform>%n months ago</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n year(s) ago</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n year ago</numerusform>
+            <numerusform>%n years ago</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerPanel</name>
+    <message numerus="yes">
+        <source>%n selected</source>
+        <translation>
+            <numerusform>%n selected</numerusform>
+            <numerusform>%n selected</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Converted %n file(s)</source>
+        <translation>
+            <numerusform>Converted %n file</numerusform>
+            <numerusform>Converted %n files</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Move %n item(s) to the trash?</source>
+        <translation>
+            <numerusform>Move %n item to the trash?</numerusform>
+            <numerusform>Move %n items to the trash?</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Convert %n File(s)</source>
+        <translation>
+            <numerusform>Convert %n File</numerusform>
+            <numerusform>Convert %n Files</numerusform>
         </translation>
     </message>
 </context>
@@ -46,16 +91,16 @@
     <name>FileAssociationsDialog</name>
     <message numerus="yes">
         <source>RYTE can now open %n file type(s).</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>RYTE can now open %n file type.</numerusform>
+            <numerusform>RYTE can now open %n file types.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n file type(s) selected</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n file type selected</numerusform>
+            <numerusform>%n file types selected</numerusform>
         </translation>
     </message>
 </context>
@@ -63,21 +108,35 @@
     <name>FileDecorations</name>
     <message numerus="yes">
         <source>%n error(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n error</numerusform>
+            <numerusform>%n errors</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n warning(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n warning</numerusform>
+            <numerusform>%n warnings</numerusform>
         </translation>
     </message>
 </context>
 <context>
     <name>FindBar</name>
+    <message numerus="yes">
+        <source>%n line(s) copied</source>
+        <translation>
+            <numerusform>%n line copied</numerusform>
+            <numerusform>%n lines copied</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n match(es) copied</source>
+        <translation>
+            <numerusform>%n match copied</numerusform>
+            <numerusform>%n matches copied</numerusform>
+        </translation>
+    </message>
     <message numerus="yes">
         <source>%n result(s)</source>
         <translation>
@@ -111,6 +170,37 @@
     </message>
 </context>
 <context>
+    <name>GitGraphView</name>
+    <message numerus="yes">
+        <source>%n minute(s) ago</source>
+        <translation>
+            <numerusform>%n minute ago</numerusform>
+            <numerusform>%n minutes ago</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n hour(s) ago</source>
+        <translation>
+            <numerusform>%n hour ago</numerusform>
+            <numerusform>%n hours ago</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n day(s) ago</source>
+        <translation>
+            <numerusform>%n day ago</numerusform>
+            <numerusform>%n days ago</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n commit(s)</source>
+        <translation>
+            <numerusform>%n commit</numerusform>
+            <numerusform>%n commits</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>GitPanel</name>
     <message numerus="yes">
         <source>Discard changes in %n file(s)? This cannot be undone.</source>
@@ -121,17 +211,69 @@
     </message>
 </context>
 <context>
+    <name>JsonTreeView</name>
+    <message numerus="yes">
+        <source>{%n member(s)}</source>
+        <translation>
+            <numerusform>{%n member}</numerusform>
+            <numerusform>{%n members}</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>[%n item(s)]</source>
+        <translation>
+            <numerusform>[%n item]</numerusform>
+            <numerusform>[%n items]</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>KeybindingsPage</name>
     <message numerus="yes">
         <source>%n command(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n command</numerusform>
+            <numerusform>%n commands</numerusform>
         </translation>
     </message>
 </context>
 <context>
     <name>MainWindow</name>
+    <message numerus="yes">
+        <source>%n editor(s)</source>
+        <translation>
+            <numerusform>%n editor</numerusform>
+            <numerusform>%n editors</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Insert %n path(s)</source>
+        <translation>
+            <numerusform>Insert %n path</numerusform>
+            <numerusform>Insert %n paths</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Insert %n import(s)</source>
+        <translation>
+            <numerusform>Insert %n import</numerusform>
+            <numerusform>Insert %n imports</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Insert %n image link(s)</source>
+        <translation>
+            <numerusform>Insert %n image link</numerusform>
+            <numerusform>Insert %n image links</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Open %n file(s)</source>
+        <translation>
+            <numerusform>Open %n file</numerusform>
+            <numerusform>Open %n files</numerusform>
+        </translation>
+    </message>
     <message numerus="yes">
         <source>Select language mode (%n languages)</source>
         <translation>
@@ -141,30 +283,299 @@
     </message>
     <message numerus="yes">
         <source>Select Python interpreter (%n found)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Select Python interpreter (%n found)</numerusform>
+            <numerusform>Select Python interpreter (%n found)</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Replaced in %n file(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Replaced in %n file</numerusform>
+            <numerusform>Replaced in %n files</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n word(s)</source>
+        <translation>
+            <numerusform>%n word</numerusform>
+            <numerusform>%n words</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n manuscript page(s) of 200 characters (원고지)</source>
+        <translation>
+            <numerusform>%n manuscript page of 200 characters (원고지)</numerusform>
+            <numerusform>%n manuscript pages of 200 characters (원고지)</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>  ·  %n word(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>  ·  %n word</numerusform>
+            <numerusform>  ·  %n words</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n lines</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n line</numerusform>
+            <numerusform>%n lines</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Restored unsaved changes in %n editor(s).</source>
+        <translation>
+            <numerusform>Restored unsaved changes in %n editor.</numerusform>
+            <numerusform>Restored unsaved changes in %n editors.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n second(s) ago</source>
+        <translation>
+            <numerusform>%n second ago</numerusform>
+            <numerusform>%n seconds ago</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n minute(s) ago</source>
+        <translation>
+            <numerusform>%n minute ago</numerusform>
+            <numerusform>%n minutes ago</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Undo history of %1 (%n step(s))</source>
+        <translation>
+            <numerusform>Undo history of %1 (%n step)</numerusform>
+            <numerusform>Undo history of %1 (%n steps)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Close %n Selected Editor(s)</source>
+        <translation>
+            <numerusform>Close %n Selected Editor</numerusform>
+            <numerusform>Close %n Selected Editors</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Editors in this group (%n)</source>
+        <translation>
+            <numerusform>Editors in this group (%n)</numerusform>
+            <numerusform>Editors in this group (%n)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Update %n import line(s) that name it?</source>
+        <translation>
+            <numerusform>Update %n import line that names it?</numerusform>
+            <numerusform>Update %n import lines that name it?</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Updated %n import line(s).</source>
+        <translation>
+            <numerusform>Updated %n import line.</numerusform>
+            <numerusform>Updated %n import lines.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Pulled %n commit(s)</source>
+        <translation>
+            <numerusform>Pulled %n commit</numerusform>
+            <numerusform>Pulled %n commits</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) changed</source>
+        <translation>
+            <numerusform>%n file changed</numerusform>
+            <numerusform>%n files changed</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Push %n commit(s) to %1?</source>
+        <translation>
+            <numerusform>Push %n commit to %1?</numerusform>
+            <numerusform>Push %n commits to %1?</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) have uncommitted changes, and the last commit was %1 day(s) ago.</source>
+        <translation>
+            <numerusform>%n file has uncommitted changes, and the last commit was %1 day(s) ago.</numerusform>
+            <numerusform>%n files have uncommitted changes, and the last commit was %1 day(s) ago.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) have uncommitted changes and nothing is committed yet.</source>
+        <translation>
+            <numerusform>%n file has uncommitted changes and nothing is committed yet.</numerusform>
+            <numerusform>%n files have uncommitted changes and nothing is committed yet.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Settings check: %n problem(s)</source>
+        <translation>
+            <numerusform>Settings check: %n problem</numerusform>
+            <numerusform>Settings check: %n problems</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n setting(s) changed from the defaults</source>
+        <translation>
+            <numerusform>%n setting changed from the defaults</numerusform>
+            <numerusform>%n settings changed from the defaults</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 — %n file(s)</source>
+        <translation>
+            <numerusform>%1 — %n file</numerusform>
+            <numerusform>%1 — %n files</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n command(s) running</source>
+        <translation>
+            <numerusform>%n command running</numerusform>
+            <numerusform>%n commands running</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n notification(s) arrived while notifications were paused.</source>
+        <translation>
+            <numerusform>%n notification arrived while notifications were paused.</numerusform>
+            <numerusform>%n notifications arrived while notifications were paused.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n line(s)</source>
+        <translation>
+            <numerusform>%n line</numerusform>
+            <numerusform>%n lines</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n number(s) selected</source>
+        <translation>
+            <numerusform>%n number selected</numerusform>
+            <numerusform>%n numbers selected</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new</source>
+        <translation>
+            <numerusform>%n new</numerusform>
+            <numerusform>%n new</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n items</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Closed %n editor(s)</source>
+        <translation>
+            <numerusform>Closed %n editor</numerusform>
+            <numerusform>Closed %n editors</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n day(s) ago</source>
+        <translation>
+            <numerusform>%n day ago</numerusform>
+            <numerusform>%n days ago</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n month(s) ago</source>
+        <translation>
+            <numerusform>%n month ago</numerusform>
+            <numerusform>%n months ago</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n year(s) ago</source>
+        <translation>
+            <numerusform>%n year ago</numerusform>
+            <numerusform>%n years ago</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Macro recorded (%n step(s)). %1 plays it.</source>
+        <translation>
+            <numerusform>Macro recorded (%n step). %1 plays it.</numerusform>
+            <numerusform>Macro recorded (%n steps). %1 plays it.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Staged %n change(s) from the selected lines</source>
+        <translation>
+            <numerusform>Staged %n change from the selected lines</numerusform>
+            <numerusform>Staged %n changes from the selected lines</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Start Focus (%n min)</source>
+        <translation>
+            <numerusform>Start Focus (%n min)</numerusform>
+            <numerusform>Start Focus (%n min)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Start Break (%n min)</source>
+        <translation>
+            <numerusform>Start Break (%n min)</numerusform>
+            <numerusform>Start Break (%n min)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n match(es)</source>
+        <translation>
+            <numerusform>%n match</numerusform>
+            <numerusform>%n matches</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>&quot;%1&quot; appears %n time(s) in this file (Ctrl+Shift+L selects them all)</source>
+        <translation>
+            <numerusform>&quot;%1&quot; appears %n time in this file (Ctrl+Shift+L selects them all)</numerusform>
+            <numerusform>&quot;%1&quot; appears %n times in this file (Ctrl+Shift+L selects them all)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Focus for %n minute(s). The time is in the status bar.</source>
+        <translation>
+            <numerusform>Focus for %n minute. The time is in the status bar.</numerusform>
+            <numerusform>Focus for %n minutes. The time is in the status bar.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Saved %n tab(s) as &quot;%1&quot;</source>
+        <translation>
+            <numerusform>Saved %n tab as &quot;%1&quot;</numerusform>
+            <numerusform>Saved %n tabs as &quot;%1&quot;</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n tab(s)</source>
+        <translation>
+            <numerusform>%n tab</numerusform>
+            <numerusform>%n tabs</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>RebaseDialog</name>
+    <message numerus="yes">
+        <source>%n merge commit(s) in this range will be left out (the history becomes a straight line).</source>
+        <translation>
+            <numerusform>%n merge commit in this range will be left out (the history becomes a straight line).</numerusform>
+            <numerusform>%n merge commits in this range will be left out (the history becomes a straight line).</numerusform>
         </translation>
     </message>
 </context>
@@ -182,9 +593,9 @@
     <name>SearchPanel</name>
     <message numerus="yes">
         <source>Replace all matches in %n file(s) with &apos;%1&apos;?</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Replace all matches in %n file with &apos;%1&apos;?</numerusform>
+            <numerusform>Replace all matches in %n files with &apos;%1&apos;?</numerusform>
         </translation>
     </message>
 </context>
@@ -199,19 +610,70 @@
     </message>
 </context>
 <context>
+    <name>SqliteViewer</name>
+    <message numerus="yes">
+        <source>%1 · %n table(s)</source>
+        <translation>
+            <numerusform>%1 · %n table</numerusform>
+            <numerusform>%1 · %n tables</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s)</source>
+        <translation>
+            <numerusform>%n row</numerusform>
+            <numerusform>%n rows</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s) changed</source>
+        <translation>
+            <numerusform>%n row changed</numerusform>
+            <numerusform>%n rows changed</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>TerminalView</name>
+    <message numerus="yes">
+        <source>Paste %n line(s) into the terminal?</source>
+        <translation>
+            <numerusform>Paste %n line into the terminal?</numerusform>
+            <numerusform>Paste %n lines into the terminal?</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>TestingPanel</name>
+    <message numerus="yes">
+        <source>Run %n Test(s)</source>
+        <translation>
+            <numerusform>Run %n Test</numerusform>
+            <numerusform>Run %n Tests</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n test(s)</source>
+        <translation>
+            <numerusform>%n test</numerusform>
+            <numerusform>%n tests</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>TextTools</name>
     <message numerus="yes">
         <source>Deleted %n line(s).</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Deleted %n line.</numerusform>
+            <numerusform>Deleted %n lines.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Removed %n invisible character(s).</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Removed %n invisible character.</numerusform>
+            <numerusform>Removed %n invisible characters.</numerusform>
         </translation>
     </message>
 </context>
@@ -219,23 +681,23 @@
     <name>TimelineView</name>
     <message numerus="yes">
         <source>%n min ago</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n min ago</numerusform>
+            <numerusform>%n min ago</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n hr ago</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n hr ago</numerusform>
+            <numerusform>%n hr ago</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n day(s) ago</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n day ago</numerusform>
+            <numerusform>%n days ago</numerusform>
         </translation>
     </message>
 </context>

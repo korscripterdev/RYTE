@@ -1,5 +1,8 @@
 #include "ui/SettingsPage.h"
 
+#include "core/Hangul.h"
+#include "ui/ImeText.h"
+
 #include "core/I18n.h"
 #include "core/Settings.h"
 #include "editor/Languages.h"
@@ -21,6 +24,7 @@
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QScrollArea>
+#include <QSettings>
 #include <QScrollBar>
 #include <QSignalBlocker>
 #include <QSpinBox>
@@ -104,6 +108,10 @@ SettingsPage::SettingsPage(QWidget *parent)
 	languageRow->addStretch();
 	languageRow->addWidget(m_count);
 	outer->addLayout(languageRow);
+	// The settings changed most recently, one click away.
+	m_recentBar = new QWidget(this);
+	outer->addWidget(m_recentBar);
+	rebuildRecent();
 	connect(language, &QComboBox::currentIndexChanged, this, [this, language] {
 		I18n::setConfiguredLanguage(language->currentData().toString());
 		if (QMessageBox::question(this, tr("Display language"), tr("Restart RYTE now to use the new language?")) == QMessageBox::Yes) {
@@ -154,6 +162,7 @@ SettingsPage::SettingsPage(QWidget *parent)
 	connect(m_scroll->verticalScrollBar(), &QScrollBar::valueChanged, this, &SettingsPage::syncCategoryToScroll);
 	connect(openJson, &QPushButton::clicked, this, [this] { emit openFileRequested(Settings::filePath()); });
 	connect(Settings::notifier(), &Settings::Notifier::changed, this, [this](const QString &key) {
+		QTimer::singleShot(0, this, &SettingsPage::rebuildRecent);
 		if (m_updating) {
 			return;
 		}
@@ -261,6 +270,12 @@ void SettingsPage::buildRows(QVBoxLayout *layout)
 			top->addWidget(badge);
 		}
 		top->addStretch();
+		auto *where = new QToolButton(w);
+		where->setIcon(RYTE_THEME.icon(QStringLiteral("eye")));
+		where->setToolTip(tr("Where is this used? Shows the part of the window this setting changes."));
+		where->setAutoRaise(true);
+		top->addWidget(where);
+		connect(where, &QToolButton::clicked, this, [this, k = def.key] { emit whereUsedRequested(k); });
 		auto *reset = new QToolButton(w);
 		reset->setIcon(RYTE_THEME.icon(QStringLiteral("undo")));
 		reset->setToolTip(tr("Reset to default"));
@@ -303,7 +318,12 @@ QWidget *SettingsPage::createControl(Row &row)
 			return;
 		}
 		m_updating = true;
+		const bool wasSet = Settings::isModified(key, scope());
+		const QVariant before = Settings::value(key, scope());
 		Settings::setValue(key, value, scope());
+		if (before != Settings::value(key, scope())) {
+			emit settingCommitted(key, before, wasSet, scope());
+		}
 		m_updating = false;
 		for (Row &r : m_rows) {
 			if (r.key == key) {
@@ -489,7 +509,7 @@ void SettingsPage::refreshRow(Row &row)
 
 void SettingsPage::applyFilter()
 {
-	QString query = m_search->text().trimmed().toLower();
+	QString query = ImeText::liveText(m_search).trimmed().toLower();
 	bool modifiedOnly = m_modifiedOnly->isChecked();
 	if (query.contains(QLatin1String("@modified"))) {
 		modifiedOnly = true;
@@ -497,13 +517,70 @@ void SettingsPage::applyFilter()
 		query = query.trimmed();
 	}
 	const QStringList words = query.split(QLatin1Char(' '), Qt::SkipEmptyParts);
+	// Other words people use for the same thing ("글씨 크기" finds 글꼴 크기, "autosave" finds Auto Save),
+	// and the query without spaces ("자동저장" finds 자동 저장).
+	static const QHash<QString, QStringList> synonyms = {
+		{ QStringLiteral("글씨"), { QStringLiteral("글꼴"), QStringLiteral("font") } },
+		{ QStringLiteral("폰트"), { QStringLiteral("글꼴"), QStringLiteral("font") } },
+		{ QStringLiteral("글자"), { QStringLiteral("글꼴"), QStringLiteral("문자"), QStringLiteral("font"), QStringLiteral("character") } },
+		{ QStringLiteral("서체"), { QStringLiteral("글꼴"), QStringLiteral("font") } },
+		{ QStringLiteral("자동완성"), { QStringLiteral("제안"), QStringLiteral("suggest"), QStringLiteral("intellisense"), QStringLiteral("completion") } },
+		{ QStringLiteral("자동 완성"), { QStringLiteral("제안"), QStringLiteral("suggest") } },
+		{ QStringLiteral("단축키"), { QStringLiteral("키"), QStringLiteral("key"), QStringLiteral("shortcut") } },
+		{ QStringLiteral("다크"), { QStringLiteral("어두운"), QStringLiteral("dark"), QStringLiteral("테마"), QStringLiteral("theme") } },
+		{ QStringLiteral("테마"), { QStringLiteral("theme"), QStringLiteral("색") } },
+		{ QStringLiteral("색깔"), { QStringLiteral("색"), QStringLiteral("color") } },
+		{ QStringLiteral("줄바꿈"), { QStringLiteral("줄 바꿈"), QStringLiteral("wrap") } },
+		{ QStringLiteral("투명"), { QStringLiteral("불투명"), QStringLiteral("opacity") } },
+		{ QStringLiteral("소리"), { QStringLiteral("bell"), QStringLiteral("sound"), QStringLiteral("벨") } },
+		{ QStringLiteral("깃"), { QStringLiteral("git") } },
+		{ QStringLiteral("깃허브"), { QStringLiteral("git") } },
+		{ QStringLiteral("파이썬"), { QStringLiteral("python") } },
+		{ QStringLiteral("터미널"), { QStringLiteral("terminal") } },
+		{ QStringLiteral("콘솔"), { QStringLiteral("terminal"), QStringLiteral("터미널") } },
+		{ QStringLiteral("알림"), { QStringLiteral("notification"), QStringLiteral("toast") } },
+		{ QStringLiteral("팝업"), { QStringLiteral("notification"), QStringLiteral("알림"), QStringLiteral("popup") } },
+		{ QStringLiteral("미니맵"), { QStringLiteral("minimap") } },
+		{ QStringLiteral("탭"), { QStringLiteral("tab") } },
+		{ QStringLiteral("글꼴"), { QStringLiteral("font") } },
+		{ QStringLiteral("font"), { QStringLiteral("글꼴"), QStringLiteral("typeface") } },
+		{ QStringLiteral("autosave"), { QStringLiteral("auto save"), QStringLiteral("autosave") } },
+		{ QStringLiteral("colour"), { QStringLiteral("color") } },
+		{ QStringLiteral("colours"), { QStringLiteral("colors") } },
+		{ QStringLiteral("dark"), { QStringLiteral("theme") } },
+		{ QStringLiteral("shortcut"), { QStringLiteral("key") } },
+		{ QStringLiteral("shortcuts"), { QStringLiteral("key") } },
+		{ QStringLiteral("autocomplete"), { QStringLiteral("suggest"), QStringLiteral("completion") } },
+		{ QStringLiteral("intellisense"), { QStringLiteral("suggest") } },
+		{ QStringLiteral("console"), { QStringLiteral("terminal") } },
+		{ QStringLiteral("wordwrap"), { QStringLiteral("word wrap") } },
+		{ QStringLiteral("linenumbers"), { QStringLiteral("line numbers") } },
+		{ QStringLiteral("fontsize"), { QStringLiteral("font size") } },
+		{ QStringLiteral("tabsize"), { QStringLiteral("tab size") } },
+		{ QStringLiteral("popup"), { QStringLiteral("notification") } },
+	};
+	const auto matches = [](const Row &row, const QString &w) {
+		if (Hangul::contains(row.haystack, w)) {
+			return true;
+		}
+		const QString compact = QString(w).remove(QLatin1Char(' '));
+		if (compact.size() >= 2 && QString(row.haystack).remove(QLatin1Char(' ')).contains(compact)) {
+			return true;
+		}
+		for (const QString &other : synonyms.value(w)) {
+			if (row.haystack.contains(other)) {
+				return true;
+			}
+		}
+		return false;
+	};
 	const bool languageScope = !scope().isEmpty();
 	QHash<QString, int> perCategory;
 	int shown = 0;
 	for (Row &row : m_rows) {
 		bool visible = true;
 		for (const QString &w : words) {
-			if (!row.haystack.contains(w)) {
+			if (!matches(row, w)) {
 				visible = false;
 				break;
 			}
@@ -564,4 +641,42 @@ void SettingsPage::syncCategoryToScroll()
 		m_categories->setCurrentRow(best);
 		m_categories->scrollToItem(m_categories->item(best));
 	}
+}
+
+// Chips for the settings changed last (QSettings "settings/recent", kept by MainWindow).
+void SettingsPage::rebuildRecent()
+{
+	if (QLayout *old = m_recentBar->layout()) {
+		QLayoutItem *item;
+		while ((item = old->takeAt(0))) {
+			delete item->widget();
+			delete item;
+		}
+		delete old;
+	}
+	auto *layout = new QHBoxLayout(m_recentBar);
+	layout->setContentsMargins(0, 0, 0, 0);
+	layout->setSpacing(6);
+	const QStringList recent = QSettings().value(QStringLiteral("settings/recent")).toStringList();
+	int shown = 0;
+	for (const QString &key : recent) {
+		const Settings::Definition *def = Settings::definition(key);
+		if (!def || shown >= 5) {
+			continue;
+		}
+		if (shown == 0) {
+			auto *label = new QLabel(tr("Recently changed:"), m_recentBar);
+			label->setObjectName(QStringLiteral("Muted"));
+			layout->addWidget(label);
+		}
+		auto *chip = new QToolButton(m_recentBar);
+		chip->setText(Settings::displayTitle(*def));
+		chip->setToolTip(key);
+		chip->setCursor(Qt::PointingHandCursor);
+		layout->addWidget(chip);
+		connect(chip, &QToolButton::clicked, this, [this, key] { search(key); });
+		++shown;
+	}
+	layout->addStretch();
+	m_recentBar->setVisible(shown > 0);
 }

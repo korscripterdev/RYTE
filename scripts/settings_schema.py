@@ -53,6 +53,9 @@ S("editor.rulers", "list", [], "Rulers", "Columns at which to draw vertical rule
 S("editor.guides.indentation", "bool", True, "Indent Guides", "Draw vertical guides at each indentation level.", perLanguage=True)
 S("editor.guides.rainbow", "bool", False, "Rainbow Indent Guides", "Give each indentation level's guide its own color.")
 S("editor.colorDecorators", "bool", True, "Color Decorators", "Underline #hex and rgb() colors in their own color; Tools › Editing › Pick Color changes them.", perLanguage=True)
+S("editor.colorSwatches", "bool", True, "Color Swatches", "Show a small color square in front of color codes (#rgb, rgb(), hsl()); click it to pick a new color and the code changes with it.", perLanguage=True)
+S("editor.scrollbarPreview", "bool", True, "Scroll Bar Preview", "Hovering the scroll bar shows the code at that height.")
+S("editor.sessionEditMarks", "bool", True, "Mark Lines Edited This Session", "A thin bar in the gutter marks the lines you changed since the file was opened (separate from the Git marks).")
 S("editor.renderTrailingWhitespace", "bool", False, "Highlight Trailing Whitespace", "Shade spaces and tabs at the end of lines (not on the line being edited).", perLanguage=True)
 S("editor.trailingWhitespace.ignoreBlankLines", "bool", True, "Ignore Blank Lines", "Lines with only whitespace are not shaded as trailing whitespace.")
 S("editor.highlightTodo", "bool", True, "Highlight TODO Comments", "Highlight TODO, FIXME, HACK, XXX, BUG and NOTE in comments.", perLanguage=True)
@@ -102,8 +105,16 @@ S("editor.multiCursorModifier", "enum", "alt", "Multi-Cursor Modifier", "Modifie
 S("editor.multiCursorMergeOverlapping", "bool", True, "Merge Overlapping Cursors", "Combine cursors that end up at the same place.")
 S("editor.columnSelection", "bool", True, "Column Selection", "Alt+Shift+drag selects a rectangular block.")
 S("editor.emptySelectionClipboard", "bool", True, "Copy Line Without Selection", "Copy or cut the whole line when nothing is selected.")
+S("editor.copyWithSyntaxHighlighting", "bool", True, "Copy with Syntax Colors", "Copied code also carries its syntax colors, so it keeps them when pasted into documents and mail.")
+S("editor.copyFlash", "bool", True, "Flash Copied Line", "Briefly highlight what Ctrl+C copied when nothing was selected.")
+S("editor.pasteOptions", "bool", True, "Paste Options Button", "After pasting, show a small button to paste again as plain text, with adjusted indentation, as a string or (for JSON) as types.")
+S("editor.warnSecretPaste", "bool", True, "Warn When Pasting Secrets", "Show a warning when pasted text looks like a password, API key or private key.")
 S("editor.selectionClipboard", "bool", False, "Select to Copy", "Copy selected text to the clipboard automatically.")
 S("editor.doubleClickSelectsWord", "bool", True, "Double-Click Selects Word", "Double-clicking selects the word under the mouse.")
+S("editor.hangulWordStops", "bool", True, "Stop Before Korean Particles", "Ctrl+← / Ctrl+→ (⌥ on macOS) stop between a Korean word and its particle: 파일|을, 폴더|에서.")
+S("editor.hangulDoubleClickWithoutParticle", "bool", False, "Double-Click Korean Word Without Particle", "Double-clicking 파일을 selects only 파일.")
+S("editor.commitCompositionOnShortcut", "bool", True, "Finish Composing Before Shortcuts", "When a Korean (or other) syllable is being composed, Ctrl+S, Ctrl+Z and other shortcuts finish it first, so it is saved or undone too.")
+S("editor.recommendHangulFont", "bool", True, "Suggest a Hangul Coding Font", "On the first start in Korean, suggest coding fonts with Hangul that are installed on this computer.")
 
 # ---------------------------------------------------------------------------
 category("Editor: Editing")
@@ -118,6 +129,19 @@ S("editor.autoClosingQuotes", "enum", "always", "Auto Close Quotes", "Insert the
 S("editor.autoClosingOvertype", "bool", True, "Type Over Closing Characters", "Typing a closing character steps over an auto-inserted one.")
 S("editor.autoClosingDelete", "bool", True, "Delete Pairs Together", "Backspace between a pair removes both characters.")
 S("editor.autoSurround", "bool", True, "Surround Selection", "Typing a bracket or quote with a selection wraps it.")
+S("editor.fadeAutoClosed", "bool", True, "Fade Auto-Closed Characters", "Show closing brackets and quotes typed for you faded until you type past them.")
+S("editor.trimAutoWhitespace", "bool", True, "Trim Whitespace-Only Lines", "Remove the indentation left on a blank line when the cursor moves away.")
+S("editor.undoGrouping", "enum", "auto", "Undo Steps", "How much one Undo takes back while typing.",
+  options=[("auto", "Everything typed in a row"), ("word", "One word at a time"), ("pause", "Until a pause of a second")])
+S("editor.splitStrings", "bool", True, "Split Strings on Enter", "Enter inside a string closes it and continues on the next line the way the language joins strings.")
+S("editor.continueComments", "bool", True, "Continue Comments on Enter", "Enter at the end of a line comment or doc comment starts the next line as a comment.")
+S("editor.autoCorrect", "bool", True, "Fix Common Typos", "Correct well-known typos (teh → the, fucntion → function) when a word ends. Undo keeps what you typed.")
+S("editor.autoCorrectWords", "list", [], "Own Typo Corrections", "More corrections as typo=word, one per entry (for example 'cosnole=console').")
+S("editor.commentMovesDown", "bool", False, "Move Down After Commenting", "Toggle Line Comment without a selection moves the cursor to the next line, so pressing Ctrl+/ again comments the lines one after another.")
+S("editor.formatOnPaste", "bool", False, "Format on Paste", "Format pasted code with the language server (when it can format a range).", perLanguage=True)
+S("editor.toggleValues", "list", [], "Own Values to Toggle", "More values for Toggle Value (Ctrl+Alt+T), each entry a cycle like 'dev,staging,prod'. Built in: true/false, on/off, left/right, == / != and more.")
+S("editor.focusMode", "bool", False, "Focus Mode", "Dim everything except the block (or paragraph) the cursor is in.")
+S("editor.focusMode.dimming", "double", 0.6, "Focus Mode Dimming", "How much the rest of the code fades in focus mode (0.1 faint – 0.9 almost hidden).", min=0.1, max=0.9, step=0.05)
 S("editor.outdentOnCloseBrace", "bool", True, "Outdent Closing Brace", "Move a closing brace back to the block's indentation.")
 S("editor.smartBackspace", "bool", True, "Smart Backspace", "Backspace in leading whitespace removes a whole indentation level.")
 S("editor.formatOnSave", "bool", False, "Format On Save", "Format the document with its language server when saving.", perLanguage=True)
@@ -133,6 +157,8 @@ S("editor.find.caseSensitive", "bool", False, "Find: Match Case by Default", "St
 S("editor.find.regex", "bool", False, "Find: Regex by Default", "Start the find bar with regular expressions enabled.")
 S("editor.find.highlightAll", "bool", True, "Find: Highlight All Matches", "Highlight every match while the find bar is open.")
 S("editor.find.loop", "bool", True, "Find: Wrap Around", "Continue from the start after the last match.")
+S("editor.find.autoFindInSelection", "bool", True, "Find in Selection Automatically", "With several lines selected, Ctrl+F searches only inside them.")
+S("editor.find.preserveCase", "bool", False, "Replace: Preserve Case", "Replacing keeps the case of what was found: foo → bar, Foo → Bar, FOO → BAR.")
 
 # ---------------------------------------------------------------------------
 category("Editor: Suggestions")
@@ -159,6 +185,7 @@ S("editor.suggest.insertMode", "enum", "insert", "Suggestion Insert Mode", "What
 S("editor.acceptSuggestionOnCommitCharacter", "bool", True, "Accept on Commit Characters", "Characters the language server names (such as '.' or '(') accept the selected suggestion and are typed after it.")
 S("editor.suggest.paths", "bool", True, "Path Suggestions", "Inside a string that looks like a path (./, ../, folder/), suggest the files and folders there.")
 S("editor.suggest.localityBonus", "bool", True, "Nearby Words First", "Rank words that appear close to the caret higher.")
+S("editor.suggest.hangulWords", "bool", True, "Korean Words in Suggestions", "Typing Korean opens word suggestions too, with Korean words from comments and strings (파일을 also offers 파일). Off leaves Korean words out.")
 S("editor.inlineSuggest.enabled", "bool", True, "Inline Suggestions", "Show what probably comes next as grey ghost text; Tab accepts, Ctrl+Right accepts one word, Escape hides it, Alt+] and Alt+[ show other suggestions, Alt+\\ asks for one.")
 S("editor.inlineSuggest.delay", "int", 250, "Inline Suggestion Delay", "Milliseconds after typing before an inline suggestion appears.", min=0, max=3000)
 S("editor.inlineSuggest.local", "bool", True, "Local Inline Suggestions", "Suggest from patterns in the open files (repeated lines with the names changed, and a model of the code you write). Works offline.")
@@ -167,6 +194,7 @@ S("editor.inlineSuggest.maxLines", "int", 8, "Inline Suggestion Lines", "The mos
 S("editor.parameterHints.enabled", "bool", True, "Parameter Hints", "Show function signatures while typing arguments.")
 S("editor.hover.enabled", "bool", True, "Hover", "Show information when the mouse rests on code.")
 S("editor.hover.delay", "int", 450, "Hover Delay", "Milliseconds before the hover appears.", min=0, max=3000)
+S("editor.hover.numbers", "bool", True, "Number Conversions on Hover", "Hovering a number shows it in decimal, hex, binary and octal, and the character it stands for.")
 S("editor.gotoDefinitionWithCtrlClick", "bool", True, "Ctrl+Click Goes to Definition", "Ctrl/Cmd+click a symbol to jump to its definition.")
 
 # ---------------------------------------------------------------------------
@@ -223,6 +251,8 @@ S("files.autoSave", "enum", "off", "Auto Save", "When modified files are saved a
 S("files.autoSaveDelay", "int", 1000, "Auto Save Delay", "Milliseconds after the last edit before saving.", min=100, max=60000)
 S("files.trimTrailingWhitespace", "bool", True, "Trim Trailing Whitespace", "Remove spaces at the ends of lines when saving.", perLanguage=True)
 S("files.insertFinalNewline", "bool", False, "Insert Final Newline", "Make sure the file ends with a newline when saving.", perLanguage=True)
+S("files.trimTrailingWhitespaceModifiedOnly", "bool", False, "Trim Only Lines You Changed", "With Trim Trailing Whitespace on, remove trailing spaces only on the lines you edited since opening the file, so diffs stay small.", perLanguage=True)
+S("files.suggestNameFromContent", "bool", True, "Name Untitled Files From Their Text", "Saving an untitled file suggests a name from its first heading, class or line, with the language's extension.")
 S("files.trimFinalNewlines", "bool", False, "Trim Final Newlines", "Remove extra empty lines at the end when saving.", perLanguage=True)
 S("files.eol", "enum", "auto", "End of Line", "Line endings for new files and saving.",
   options=[("auto", "Keep the file's"), ("lf", "LF (\\n)"), ("crlf", "CRLF (\\r\\n)")])
@@ -234,15 +264,24 @@ S("files.encoding", "enum", "utf8", "Default Encoding", "Encoding used for files
   options=[("utf8", "UTF-8"), ("windows1252", "Western (Windows 1252)"), ("iso88591", "Western (ISO 8859-1)"), ("cp949", "Korean (EUC-KR / CP949)"),
            ("shiftjis", "Japanese (Shift JIS)"), ("eucjp", "Japanese (EUC-JP)"), ("gbk", "Simplified Chinese (GBK)"), ("gb18030", "Simplified Chinese (GB 18030)"),
            ("big5", "Traditional Chinese (Big5)"), ("windows1251", "Cyrillic (Windows 1251)"), ("koi8r", "Cyrillic (KOI8-R)"), ("windows1250", "Central European (Windows 1250)")])
-S("files.autoGuessEncoding", "bool", True, "Guess Encoding", "Open files that are not valid UTF-8 with the system's legacy encoding (for example EUC-KR on Korean Windows).")
+S("files.autoGuessEncoding", "bool", True, "Guess Encoding", "Open files that are not valid UTF-8 in the legacy encoding their bytes fit best (EUC-KR / CP949, Shift JIS, GBK, Big5, Windows 1252 …).")
+S("files.notifyGuessedEncoding", "bool", True, "Tell When an Encoding Was Guessed", "Show a notice when a file opens in a guessed legacy encoding.")
+S("files.saveFeedback", "enum", "none", "When Saving", "What Save (Ctrl+S) shows.",
+  options=[("none", "Nothing"), ("flash", "Flash the tab"), ("sound", "Short sound")])
+S("files.hotExit", "enum", "onExit", "Hot Exit", "Close without asking about unsaved changes and bring them back on the next start, like VS Code.",
+  options=[("onExit", "Keep unsaved changes"), ("off", "Ask to save")])
 S("files.encodingBom", "enum", "auto", "UTF-8 BOM", "Whether saved files start with a byte order mark.",
   options=[("auto", "Keep the file's"), ("never", "Never"), ("always", "Always")])
 S("files.maxSizeMB", "int", 50, "Largest File to Open", "Files larger than this (MB) are not opened in the editor.", min=1, max=2048)
+S("files.largeFileWarningMB", "int", 10, "Large File Warning", "Before opening a text file larger than this (MB), offer to open it read-only.", min=1, max=2048)
+S("files.updateImportsOnRename", "enum", "ask", "Update Imports on Rename", "After renaming a file in the explorer, change the import / include lines that name it.",
+  options=[("ask", "Ask"), ("always", "Always"), ("never", "Never")])
+S("files.offerOutsideFolder", "bool", True, "Offer to Add Outside Folders", "When a file outside the open folders is opened, offer once to add its folder to the workspace.")
 S("files.reloadOnExternalChange", "bool", True, "Reload Changed Files", "Reload files changed outside RYTE when they have no unsaved edits.")
 S("files.defaultLanguage", "string", "", "Default Language", "Language mode for new untitled files (e.g. python). Empty means plain text.")
 S("files.svgOpenMode", "enum", "ask", "Open SVG Files", "How SVG files are opened.",
   options=[("ask", "Ask every time"), ("image", "As an image"), ("code", "As code")])
-S("files.confirmDelete", "bool", True, "Confirm Delete", "Ask before moving files to the trash.")
+S("files.confirmDelete", "bool", False, "Confirm Delete", "Ask before moving files to the trash. When off, a notification offers Undo instead.")
 S("files.exclude", "list", [".git", ".DS_Store", "Thumbs.db", "__pycache__"], "Exclude", "File and folder names hidden from the explorer and quick open (wildcards allowed).")
 
 # ---------------------------------------------------------------------------
@@ -250,10 +289,13 @@ category("Explorer")
 S("explorer.openOnSingleClick", "bool", True, "Open on Single Click", "Open files with one click instead of a double click.")
 S("explorer.showHiddenFiles", "bool", True, "Show Hidden Files", "Show files and folders whose names start with a dot.")
 S("explorer.autoReveal", "bool", True, "Auto Reveal", "Select the active file in the explorer.")
+S("explorer.naturalSort", "bool", True, "Natural Sort", "Sort names naturally: file2 before file10, Korean names in 가나다 order (also in Quick Open).")
 S("explorer.openEditors.visible", "bool", True, "Open Editors", "Show the OPEN EDITORS section above the folder.")
 S("explorer.timeline.visible", "bool", True, "Timeline", "Show the TIMELINE section (Local History and Git commits of the active file) below the folder.")
 S("explorer.sortOrder", "enum", "default", "Sort Order", "How files and folders are ordered.",
-  options=[("default", "Folders first, by name"), ("mixed", "By name"), ("type", "By type"), ("modified", "By date modified")])
+  options=[("default", "Folders first, by name"), ("mixed", "By name"), ("type", "By type"), ("modified", "By date modified"), ("size", "By size")])
+S("explorer.applyExcludes", "bool", True, "Hide Excluded Files", "Hide the files matched by Files › Exclude in the explorer (the eye button shows them).")
+S("explorer.recentChangeMinutes", "int", 3, "Mark Recently Changed Files", "Files changed on disk in the last this many minutes get a dot in the explorer (0 turns it off).", min=0, max=120)
 S("explorer.decorations.colors", "bool", True, "Git Colors", "Color file names by their git status.")
 S("explorer.decorations.badges", "bool", True, "Decoration Badges", "Show a letter after changed file names (M modified, U untracked, A added, D deleted, ! conflict) and the number of problems.")
 S("explorer.fileIcons", "bool", True, "File Icons", "Show icons next to file names.")
@@ -291,10 +333,23 @@ S("workbench.editor.showIcons", "bool", True, "Tab Icons", "Show file icons on t
 S("workbench.editor.highlightModifiedTabs", "bool", True, "Mark Modified Tabs", "Put a dot in front of tabs with unsaved changes.")
 S("workbench.editor.tabsMovable", "bool", True, "Reorder Tabs", "Drag tabs to reorder them.")
 S("workbench.editor.closeOnFileDelete", "bool", False, "Close Deleted Files", "Close editors whose file was deleted on disk.")
-S("workbench.editor.maxGroups", "int", 4, "Maximum Editor Groups", "Maximum number of side-by-side editor groups.", min=1, max=8)
+S("workbench.editor.maxGroups", "int", 4, "Maximum Editor Groups", "Maximum number of editor groups. Drag a tab or file to an edge of an editor to split it.", min=1, max=8)
+S("workbench.input.englishInput", "enum", "auto", "Switch to English Input", "Switch the input method to English while recording a shortcut or typing in the command palette, and back afterwards.",
+  options=[("auto", "Shortcuts, and the command palette when the UI is not Korean"), ("always", "Shortcuts and the command palette"), ("off", "Never")])
 S("workbench.editor.focusRecentOnClose", "bool", True, "Focus Recent Tab on Close", "Activate the most recently used tab after closing one.")
 S("workbench.editor.decorations.colors", "bool", True, "Tab Decoration Colors", "Color editor tab titles by problems and git status, like the explorer.")
 S("workbench.editor.decorations.badges", "bool", False, "Tab Decoration Badges", "Show the M / U letter and problem count on editor tabs.")
+S("workbench.editor.enablePreview", "bool", True, "Preview Tabs", "A click in the explorer opens the file in a preview tab (in italics) that the next click reuses. Double-click or edit to keep it.")
+S("workbench.editor.wrapTabs", "bool", False, "Wrap Tabs", "Show tabs on several rows instead of scrolling them.")
+S("workbench.editor.tabSizing", "enum", "fit", "Tab Width", "How wide editor tabs are.",
+  options=[("fit", "Fit the title"), ("fixed", "All the same width")])
+S("workbench.editor.compactPinnedTabs", "bool", True, "Compact Pinned Tabs", "Pinned tabs show only their icon, at the front of the tab bar.")
+S("workbench.editor.hoverPreview", "bool", True, "Tab Hover Preview", "Hovering a tab shows the first lines of the file.")
+S("workbench.editor.limit.enabled", "bool", False, "Limit Open Editors", "Close the saved tab you used longest ago when a group has more tabs than the limit. Pinned and unsaved tabs stay.")
+S("workbench.editor.limit.value", "int", 10, "Open Editor Limit", "How many tabs a group keeps when the limit is on.", min=1, max=100)
+S("workbench.editor.enlargeActiveGroup", "bool", False, "Enlarge Active Group", "The editor group you work in takes more room than the others.")
+S("workbench.editor.numberKeys", "enum", "tabs", "Ctrl+1…9", "What Ctrl+1 to Ctrl+9 go to (9 is the last tab).",
+  options=[("tabs", "Tabs of the group"), ("groups", "Editor groups")])
 S("workbench.statusBar.visible", "bool", True, "Status Bar", "Show the status bar.")
 S("workbench.activityBar.visible", "bool", True, "Activity Bar", "Show the activity bar.")
 S("workbench.sideBar.location", "enum", "left", "Primary Side Bar Position", "Side of the window for the primary side bar.",
@@ -307,9 +362,36 @@ S("workbench.layoutControl", "bool", True, "Layout Buttons", "Show the layout bu
 S("workbench.statusBar.showTheme", "bool", True, "Theme in Status Bar", "Show the active theme in the status bar.")
 S("workbench.statusBar.showLanguageServer", "bool", True, "Language Server in Status Bar", "Show the language server state in the status bar.")
 S("workbench.statusBar.showEncoding", "bool", True, "Encoding in Status Bar", "Show the file encoding in the status bar.")
+S("workbench.statusBar.showAutoClose", "bool", True, "Auto-Close Toggle in Status Bar", "Show the { } button that turns auto-closing brackets and quotes on and off.")
 S("workbench.statusBar.showIndentation", "bool", True, "Indentation in Status Bar", "Show the indentation setting in the status bar.")
 S("workbench.statusBar.showCursorPosition", "bool", True, "Cursor Position in Status Bar", "Show line and column in the status bar.")
 S("workbench.statusBar.showWordCount", "bool", True, "Word Count in Status Bar", "Show the number of words for Markdown and plain text files.")
+S("workbench.statusBar.koreanCharacterCount", "bool", True, "Character Count for Korean", "For Korean documents, show the number of characters next to the words (the tooltip adds characters without spaces and 200-character manuscript pages).")
+S("workbench.statusBar.showSelectionSum", "bool", True, "Sum of Selected Numbers", "When the selection holds several numbers, show their sum and average (the tooltip adds count, min and max).")
+S("workbench.statusBar.showFileSize", "bool", False, "File Size and Lines", "Show the file's size on disk and its number of lines.")
+S("workbench.statusBar.warnIndentationMismatch", "bool", True, "Indentation Mismatch Warning", "Show the indentation item in yellow when the file is indented with tabs but new lines get spaces (or the other way).")
+S("workbench.statusBar.showInputMethod", "enum", "auto", "Input Method in Status Bar", "Show whether the keyboard types Korean (한) or English (A). Click it to switch.",
+  options=[("auto", "After a non-Latin input method is used"), ("on", "Always"), ("off", "Never")])
+S("workbench.statusBar.showLineBlame", "bool", True, "Blame of the Current Line", "Show who last changed the cursor's line and when (Git), unless blame annotations are on. Click it to see the commit.")
+S("workbench.statusBar.showMatchCount", "bool", True, "Occurrences of the Selection", "When a word or phrase is selected, show how many times it appears in the file.")
+S("workbench.focusTimer.minutes", "int", 25, "Focus Timer Length", "Minutes of a focus session of Focus Timer: Start / Stop.", min=1, max=240)
+S("workbench.focusTimer.breakMinutes", "int", 5, "Focus Timer Break", "Minutes of the break that follows a focus session.", min=1, max=120)
+S("workbench.sessions.followBranch", "bool", False, "Tabs Follow the Git Branch", "Switching branches keeps the open tabs of the branch you leave and opens the ones you had on the branch you switch to.")
+S("workbench.statusBar.showNotifications", "bool", True, "Notification Bell", "Show the bell with notifications you may have missed.")
+S("workbench.statusBar.showProgress", "bool", True, "Progress of Long Jobs", "Show language server downloads, cloning and Git operations as a progress bar.")
+S("workbench.statusBar.showOffline", "bool", True, "Offline Sign", "Show a sign when the network is down, with what doesn't work meanwhile.")
+S("workbench.statusBar.showRunning", "bool", True, "Running Commands", "Show how many commands run in terminals; click to show or stop them.")
+S("workbench.statusBar.hiddenItems", "list", [], "Hidden Status Bar Items", "Status bar items hidden with right-click (branch, problems, cursor, indent, encoding, eol, language, theme …).")
+S("workbench.commandPalette.keyboardLayoutTypos", "bool", True, "Find Text Typed in the Wrong Layout", "In the command palette and Quick Open, vkdlf finds 파일 and ㅐㅔ두 finds open.")
+S("workbench.commandPalette.calculator", "bool", True, "Calculator", "Type = and a calculation in the command palette (=1920/3) to see the result; Enter copies it.")
+S("workbench.keyboard.koreanLabels", "bool", False, "Korean Keyboard Labels", "Show the backslash key as ₩ in shortcuts, as printed on Korean keyboards.")
+S("workbench.keyboard.vsCodeHints", "bool", True, "VS Code Shortcut Hints", "Pressing a VS Code shortcut that RYTE has on another key tells you the RYTE key (and can add it).")
+S("workbench.settings.undoNotification", "bool", True, "Undo After Changing a Setting", "After a setting is changed in Settings or the command palette, a notification offers Undo for 5 seconds.")
+S("workbench.welcome.showTips", "bool", True, "Tips on Welcome", "Show a tip a day on the welcome page about a feature you haven't used yet.")
+S("workbench.tips.firstUse", "bool", True, "Notes on First Use", "The first time you use a feature such as split editors or scratch tabs, a short note explains it.")
+S("workbench.tips.versionTour", "bool", True, "What's New Tour", "After an update, show the new features in a few short cards.")
+S("workbench.suggestProjectSetup", "bool", True, "Suggest Project Setup", "When a Python project is opened for the first time, offer to create a virtual environment, pick an interpreter and install the requirements.")
+S("workbench.issueReportUrl", "string", "", "Issue Page", "Web page Help › Report a Problem opens (the report is copied first). Empty hides the button.")
 S("workbench.commandPalette.recentFirst", "bool", True, "Recent Commands First", "List the commands you ran recently at the top of the command palette.")
 S("workbench.welcome.showRecent", "int", 8, "Recent Folders on Welcome", "Number of recent folders on the welcome page.", min=0, max=30)
 S("workbench.recentLimit", "int", 12, "Recent Folder History", "Number of folders remembered in Open Recent.", min=1, max=50)
@@ -319,6 +401,8 @@ S("notifications.enabled", "bool", True, "Notifications", "Show notification toa
 S("notifications.duration", "int", 3800, "Notification Duration", "Milliseconds a notification stays visible.", min=1000, max=30000)
 S("notifications.position", "enum", "bottomRight", "Notification Position", "Corner where notifications appear.",
   options=[("bottomRight", "Bottom right"), ("bottomLeft", "Bottom left"), ("topRight", "Top right")])
+S("notifications.doNotDisturb", "bool", False, "Do Not Disturb", "Only errors pop up; other notifications wait in the bell of the status bar.")
+S("notifications.quietInZenMode", "bool", True, "Quiet in Zen Mode", "Hold notifications (except errors) in Zen mode and show how many arrived afterwards.")
 S("outline.followCursor", "bool", True, "Outline Follows Cursor", "Select the symbol under the cursor in the outline.")
 S("outline.showDetails", "bool", True, "Outline Details", "Show symbol details (types, signatures) in the outline.")
 S("outline.sortOrder", "enum", "position", "Outline Sort Order", "Order of symbols in the outline.",
@@ -327,10 +411,16 @@ S("problems.showInStatusBar", "bool", True, "Problems in Status Bar", "Show erro
 S("problems.autoReveal", "bool", False, "Reveal Problems Panel", "Open the Problems panel when errors appear.")
 S("problems.detectInOutput", "bool", True, "Problems from Output", "Read errors and warnings from the output of Run, build and tasks without a problemMatcher (gcc, clang, MSVC, tsc, rustc, Python, javac, kotlinc, go, CMake).")
 S("problems.decorations.enabled", "bool", True, "Problems on File Names", "Color files with errors red and files with warnings yellow in the explorer, open editors and tabs. Folders take the color of what they contain.")
+S("problems.statusBarClick", "enum", "panel", "Clicking the Problem Count", "What clicking the error and warning count in the status bar does.",
+  options=[("panel", "Open the Problems panel"), ("next", "Go to the next problem")])
+S("problems.revealInTerminal", "bool", True, "Show Problems in the Terminal", "Clicking a problem also scrolls the terminal to where the build printed it and highlights the line.")
+S("problems.showSearchLink", "bool", True, "Search Link for Errors", "The problem box under a line (F8) has a link to search the web for the error.")
+S("problems.searchUrl", "string", "https://www.google.com/search?q=%s", "Error Search Address", "Web address for \"Search the web\" on errors; %s is the error message.")
 
 # ---------------------------------------------------------------------------
 category("Window")
 S("window.title", "string", "${folder} — RYTE", "Window Title", "Window title. Variables: ${folder}, ${file}, ${dirty} (● when unsaved).")
+S("window.showUnsavedInTitle", "bool", True, "Unsaved Sign on the Window", "When any file has unsaved changes, show the dot in the macOS close button or * in the title (and the taskbar on Windows).")
 S("window.zoomLevel", "double", 1.0, "Zoom", "Scale of the whole interface (1.0 = 100%).", min=0.5, max=3.0, step=0.05, restart=True)
 S("window.restoreFullscreen", "bool", False, "Restore Full Screen", "Start in full screen if RYTE was closed in full screen.")
 S("window.confirmBeforeClose", "bool", False, "Confirm Before Closing", "Ask before closing the window even without unsaved changes.")
@@ -338,6 +428,7 @@ S("window.nativeTitleBar", "bool", True, "Dark Title Bar", "Tint the system titl
 S("window.menuBarVisibility", "enum", "visible", "Menu Bar", "Visibility of the menu bar (Windows).",
   options=[("visible", "Visible"), ("hidden", "Hidden")])
 S("window.singleInstance", "bool", True, "Open Files in the Running Window", "Files opened from File Explorer, Finder or the command line go to the RYTE window that is already open.")
+S("window.alwaysOnTop", "bool", False, "Always on Top", "Keep the RYTE window above other windows.")
 
 # ---------------------------------------------------------------------------
 category("Appearance")
@@ -403,6 +494,17 @@ S("terminal.integrated.openLinksWithoutModifier", "bool", False, "Open Links Wit
 S("terminal.integrated.mouseWheelScrollSensitivity", "double", 1.0, "Wheel Sensitivity", "Multiplier for scrolling the terminal with the mouse wheel.", min=0.1, max=10, step=0.1)
 S("terminal.integrated.scrollOnInput", "bool", True, "Scroll on Input", "Jump to the bottom when typing.")
 S("terminal.integrated.enableBell", "bool", False, "Bell", "Play the system sound when a program rings the bell.")
+S("terminal.integrated.shellIntegration.decorations", "bool", True, "Command Marks", "A dot left of each command (green: succeeded, red: failed); click it to copy the command or its output, or to run it again.")
+S("terminal.integrated.showCommandDuration", "bool", True, "Command Duration", "Show how long each command took at the right end of its line.")
+S("terminal.integrated.confirmMultilinePaste", "bool", True, "Confirm Multi-Line Paste", "Ask before pasting several lines, which may run as several commands.")
+S("terminal.integrated.confirmDangerousCommands", "bool", True, "Confirm Dangerous Commands", "Ask before running commands like rm -rf /, git push --force or git reset --hard.")
+S("terminal.integrated.detectServers", "bool", True, "Announce Servers", "When a program prints a local address (localhost:3000), show a notification with Open in Browser.")
+S("terminal.integrated.autoNames", "bool", True, "Automatic Terminal Names", "Name terminals after the running program and folder (npm — web) unless you renamed them.")
+S("terminal.integrated.suggestCd", "bool", True, "Offer cd to the File's Folder", "When the active file is in another folder than the idle shell, show a cd button in the terminal panel.")
+S("terminal.integrated.mouseWheelZoom", "bool", True, "Ctrl+Wheel Zoom", "Ctrl+wheel changes the terminal font size (only the terminal's).")
+S("terminal.integrated.zoomWithKeys", "bool", True, "⌘+ / ⌘- Zoom", "On macOS, ⌘+ and ⌘- in the terminal change the terminal font size.")
+S("terminal.integrated.notifyAfterSeconds", "int", 20, "Notify When a Long Command Ends", "A command that took at least this many seconds and ends while RYTE is in the background plays a sound and asks for attention. 0 turns it off.", min=0, max=3600)
+S("terminal.integrated.soundWhenDone", "bool", True, "Sound When a Long Command Ends", "Play the system sound for the notification above.")
 
 # ---------------------------------------------------------------------------
 category("Git")
@@ -413,7 +515,7 @@ S("git.autofetch", "bool", False, "Auto Fetch", "Fetch from the remote periodica
 S("git.autofetchPeriod", "int", 180, "Auto Fetch Period", "Seconds between automatic fetches.", min=30, max=3600)
 S("git.autoRefresh", "bool", True, "Auto Refresh", "Refresh git status when files change.")
 S("git.enableSmartCommit", "bool", True, "Smart Commit", "Commit all changes when nothing is staged.")
-S("git.confirmSmartCommit", "bool", False, "Confirm Smart Commit", "Ask before committing all changes.")
+S("git.confirmSmartCommit", "bool", True, "Choose Files When Nothing Is Staged", "When nothing is staged, show the changed files to pick from (all checked) instead of committing everything right away.")
 S("git.postCommitCommand", "enum", "none", "After Commit", "Run a command after committing.",
   options=[("none", "Nothing"), ("push", "Push"), ("sync", "Pull and push")])
 S("git.pullRebase", "bool", False, "Pull With Rebase", "Rebase instead of fast-forward only when pulling.")
@@ -423,6 +525,12 @@ S("git.defaultCloneDirectory", "string", "", "Clone Directory", "Default folder 
 S("git.openAfterClone", "bool", True, "Open After Clone", "Open the folder after cloning.")
 S("git.untrackedChanges", "enum", "mixed", "Untracked Files", "How untracked files are shown.",
   options=[("mixed", "With changes"), ("hidden", "Hidden")])
+S("git.commitGuides", "bool", True, "Commit Message Guides", "Show the 50-column subject and 72-column body guides and the subject length in the commit message box.")
+S("git.commitPrefixes", "list", [], "Commit Prefixes", "Prefixes offered by the ⌄ button of the commit box. Empty uses feat:, fix:, docs: … (기능:, 수정:, 문서: … in Korean).")
+S("git.sortBranchesByRecentUse", "bool", True, "Recent Branches First", "List the branches you switched to lately first in branch pickers.")
+S("git.showPushSummary", "bool", True, "Show What Push Sends", "Before pushing, list the commits that will go up.")
+S("git.suggestAfterCommit", "bool", True, "Offer Push After Commit", "After a commit, show Push and Sync buttons (when After Commit is None).")
+S("git.warnUncommittedFiles", "int", 20, "Warn About Uncommitted Changes", "When closing RYTE with at least this many changed files and no commit for a day, ask first. 0 turns it off.", min=0, max=10000)
 
 # ---------------------------------------------------------------------------
 category("Language Servers")
@@ -472,6 +580,7 @@ S("python.terminal.activateEnvironment", "bool", True, "Use Interpreter in Termi
 S("python.terminal.launchArgs", "list", ["-u"], "Run Arguments", "Arguments passed to Python when running a file.")
 S("python.repl.startupCommand", "string", "", "REPL Startup Code", "Python code executed when the REPL starts.")
 S("python.showInterpreterInStatusBar", "bool", True, "Interpreter in Status Bar", "Show the selected interpreter in the status bar.")
+S("python.terminal.activateInShell", "bool", True, "Activate Environment in Terminals", "New terminals run the virtual environment's activate script after your shell's own files, so (.venv) shows and its python comes first even when the profile changes PATH.")
 
 # ---------------------------------------------------------------------------
 category("Run & Build")
@@ -525,6 +634,11 @@ S("markdown.preview.fontSize", "int", 15, "Preview Font Size", "Font size in the
 S("markdown.preview.fontFamily", "font", "", "Preview Font", "Font for the Markdown preview. Empty uses the interface font.")
 S("markdown.preview.padding", "int", 40, "Preview Margins", "Horizontal margins in the preview, in pixels.", min=0, max=200)
 S("markdown.preview.openToSide", "bool", True, "Open Preview to the Side", "Open the preview in a new editor group.")
+S("markdown.pasteImages", "bool", True, "Paste and Drop Images", "Pasting a screenshot or dropping image files into a Markdown file saves them in the image folder and inserts a link.")
+S("markdown.imageFolder", "string", "assets", "Image Folder", "Folder next to the Markdown file for pasted and dropped images.")
+S("markdown.askImageName", "bool", True, "Name Pasted Images", "After pasting a screenshot into Markdown, show a small field to rename the image file.")
+S("markdown.smartPaste", "bool", True, "Smart Paste", "In Markdown, pasting a link over selected text makes [text](link), spreadsheet cells become a table and formatted web text becomes Markdown.")
+S("markdown.smartPunctuation", "bool", False, "Typographic Punctuation", "In Markdown text (not code), ... becomes … and straight quotes become “ ” ‘ ’ as you type.")
 
 # ---------------------------------------------------------------------------
 category("Image Viewer")

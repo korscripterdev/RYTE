@@ -57,6 +57,20 @@ DiffView::DiffView(const QString &title, const Side &left, const Side &right, co
 	auto *prev = barButton(QStringLiteral("chevron-up"), tr("Previous Change (Shift+F7)"), bar);
 	auto *next = barButton(QStringLiteral("chevron-down"), tr("Next Change (F7)"), bar);
 	auto *open = barButton(QStringLiteral("file-code"), tr("Open File"), bar);
+	// Hide changes that are only spaces (indentation, line ends).
+	auto *whitespace = new QToolButton(bar);
+	whitespace->setText(QStringLiteral("␣"));
+	whitespace->setCheckable(true);
+	whitespace->setAutoRaise(true);
+	whitespace->setChecked(Settings::boolValue("diffEditor.ignoreTrimWhitespace"));
+	whitespace->setToolTip(tr("Ignore Whitespace Changes"));
+	connect(whitespace, &QToolButton::toggled, this, [](bool on) { Settings::setValue(QStringLiteral("diffEditor.ignoreTrimWhitespace"), on); });
+	connect(Settings::notifier(), &Settings::Notifier::changed, whitespace, [whitespace](const QString &key) {
+		if (key == QLatin1String("diffEditor.ignoreTrimWhitespace")) {
+			const QSignalBlocker block(whitespace);
+			whitespace->setChecked(Settings::boolValue("diffEditor.ignoreTrimWhitespace"));
+		}
+	});
 	open->setVisible(QFileInfo::exists(languagePath));
 	barLayout->addWidget(leftLabel);
 	barLayout->addWidget(arrow);
@@ -64,6 +78,7 @@ DiffView::DiffView(const QString &title, const Side &left, const Side &right, co
 	barLayout->addStretch();
 	barLayout->addWidget(m_stats);
 	barLayout->addSpacing(8);
+	barLayout->addWidget(whitespace);
 	barLayout->addWidget(prev);
 	barLayout->addWidget(next);
 	barLayout->addWidget(open);

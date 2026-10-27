@@ -105,6 +105,37 @@ public:
 	void setFilePath(const QString &path) { m_filePath = path; }
 	QString filePath() const { return m_filePath; }
 
+	// Markdown files: links image files (copied into the asset folder) at the cursor.
+	// Returns false when this isn't a saved Markdown file or nothing could be linked.
+	bool insertImageLinks(const QStringList &images);
+
+	// Navigation helpers (CodeEditorNavigation.cpp).
+	void markSessionStart();            // lines changed after this get the "edited" mark
+	bool isSessionEdited(const QTextBlock &block) const;
+	void goToWordOccurrence(int direction); // next / previous use of the word under the cursor
+	void showProblemPeek(const LspDiagnostic &diagnostic); // the message under the line (F8)
+	void hideProblemPeek();
+	int stickyBlockEnd(const QTextBlock &header) const;
+
+	// Convenience edits (CodeEditorConvenience.cpp).
+	bool isComposing() const; // an input method is composing a character
+	void toggleLineEnding(QChar ch); // Ctrl+; puts or takes away a ';' at the end of each line
+	void toggleTrailingCommas();
+	void reindentSelection();     // to the indentation of the code around it
+	void copyWithoutIndentation();
+	void replaceAllText(const QString &text); // one undoable edit
+	struct UndoStep
+	{
+		qint64 time = 0; // ms since epoch
+		int line = 0;
+		QString text;    // what changed (shortened)
+	};
+	QList<UndoStep> undoSteps() const { return m_undoSteps; }
+	int undoPosition() const; // steps that can be undone now
+	void goToUndoStep(int steps); // undo or redo until that many steps are undoable
+	// Rich text (HTML with the syntax colors) of a range, for the clipboard.
+	QString htmlForRange(int start, int end) const;
+
 	void setLanguage(const LanguageDef &language);
 	const LanguageDef &language() const { return *m_lang; }
 
@@ -254,6 +285,44 @@ public:
 	void toggleBreakpointAtCursor();
 	void setExecutionLine(int line); // -1 clears
 
+	// Convenience edits and moves, part 3 (CodeEditorExtras.cpp).
+	void cycleQuotes();                       // '…' → "…" → `…` around the cursor
+	bool changeSurroundingPair(const QString &pair); // "()", "[]", "\"\"" …; empty removes the pair
+	QString surroundingPair() const;          // the pair around the cursor, e.g. "()", or empty
+	void toggleValue();                       // true ↔ false, == ↔ !=, left ↔ right …
+	void duplicateAndComment();               // keeps a commented copy of the lines above them
+	struct SurroundTemplate
+	{
+		QString name;
+		QString body; // snippet; $SEL is the selected lines, indented one level
+	};
+	QList<SurroundTemplate> surroundTemplates() const;
+	void surroundWith(const SurroundTemplate &surround);
+	static bool toggleMacroRecording(); // true when recording starts
+	static bool isRecordingMacro();
+	static int macroLength();
+	void playMacro();
+	void moveSubword(bool forward, bool select);
+	void deleteSubword(bool forward);
+	void scrollByLines(int lines);            // the view only, like Ctrl+↑ / Ctrl+↓
+	void cycleCursorLinePosition();           // the cursor line to the center, top, then bottom
+	void selectInsidePair();                  // inside the nearest brackets or quotes, again to take them too
+	void foldLevel(int level);                // folds the regions nested that deep (1 = top level)
+	void foldBlockComments();
+	void foldAllExceptCursor();
+	void toggleFoldAtCursor();
+	void goToEnclosingBlock();
+	bool goToChange(int direction);           // next / previous changed lines (git gutter)
+	bool goToError(int direction);            // next / previous error, skipping warnings
+	const QHash<int, QChar> &lineChanges() const { return m_lineChanges; }
+	void setCursors(const QList<QTextCursor> &cursors); // the first becomes the main cursor
+	QImage codeImage(int start, int end) const; // the range drawn with its colors (Copy as Image)
+	QString bookmarkLabel(int line) const;
+	void setBookmarkLabel(int line, const QString &label);
+	// Hex, decimal, binary and character of the number literal at a position (hover).
+	QString numberInfo(const QTextCursor &at) const;
+	void fixAll(); // the language server's "source.fixAll" action for the whole file
+
 signals:
 	void replRequested(); // Shift+Enter in a Python file
 	void conflictsChanged(int count);
@@ -267,10 +336,15 @@ signals:
 	void statusMessage(const QString &message);
 	void breakpointsEdited(const QList<int> &lines);
 	void bookmarksChanged();
+	// The git change bar of a line was clicked (left edge of the gutter).
+	void gitChangeClicked(int line, const QPoint &globalPos);
+	void searchErrorRequested(const QString &message); // the problem box's "Search" link
 
 protected:
 	void resizeEvent(QResizeEvent *event) override;
 	void keyPressEvent(QKeyEvent *event) override;
+	void inputMethodEvent(QInputMethodEvent *event) override;
+	bool event(QEvent *event) override;
 	void paintEvent(QPaintEvent *event) override;
 	void wheelEvent(QWheelEvent *event) override;
 	void focusInEvent(QFocusEvent *event) override;
@@ -280,6 +354,15 @@ protected:
 	void mouseReleaseEvent(QMouseEvent *event) override;
 	void mouseDoubleClickEvent(QMouseEvent *event) override;
 	void contextMenuEvent(QContextMenuEvent *event) override;
+	// Pasting a screenshot or image files into Markdown inserts image links; tables,
+	// web pages and links become Markdown; copied files become paths (CodeEditorConvenience.cpp).
+	bool canInsertFromMimeData(const QMimeData *source) const override;
+	void insertFromMimeData(const QMimeData *source) override;
+	QMimeData *createMimeDataFromSelection() const override;
+	// Dragging selected text: Alt copies instead of moving, and a bar shows where it lands.
+	void dragMoveEvent(QDragMoveEvent *event) override;
+	void dragLeaveEvent(QDragLeaveEvent *event) override;
+	void dropEvent(QDropEvent *event) override;
 
 private:
 	void updateGutterWidth();
@@ -358,6 +441,16 @@ private:
 	int m_inlineSerial = 0;
 	bool m_ghostAccepting = false;
 	bool m_inKeyPress = false;
+	// Input methods (Korean, Japanese, Chinese): text being composed, shown in the line but not
+	// in the document yet.
+	QRectF composingRect() const;
+	void commitComposition();
+	// Korean (CodeEditorKorean.cpp): word moves that stop before particles (파일|을), double click
+	// without the particle, and Markdown punctuation (… “ ”).
+	bool hangulWordMove(bool forward, bool select);
+	void trimParticleFromSelection();
+	bool markdownPunctuation(QKeyEvent *event);
+	QString m_preeditText; // being composed (shown faintly at the other cursors)
 	void insertSnippet(const QString &body, int prefixLength);
 	// Snippet sessions and Tab completion (CodeEditorSnippets.cpp).
 	QString snippetVariable(const QString &name) const;
@@ -410,6 +503,13 @@ private:
 	int m_snippetEnd = 0;
 	bool m_snippetChoice = false;
 	QString m_snippetSelection; // $TM_SELECTED_TEXT while expanding
+public:
+	// Converts the selection (or the word before the caret) typed with the wrong keyboard layout:
+	// "dkssud" ↔ "안녕". Returns false when there is nothing to convert.
+	bool convertKeyboardLayout();
+	// The selection, else the Hangul / word run at the caret (for Korean → identifier).
+	QString selectionOrWord(QTextCursor *range) const;
+private:
 	QStringList m_lastCompletionLabels;
 	void requestSignatureHelp();
 	QString wordPrefix() const;
@@ -514,6 +614,52 @@ private:
 	int m_executionLine = -1;
 	int m_breakpointCount = 0;
 
+	// CodeEditorConvenience.cpp
+	void setupConvenience();
+	bool handleSmartNewline();          // inside a string or a comment
+	bool applyAutoCorrect();            // before a word-ending character is typed
+	bool breaksUndoGroup(const QKeyEvent *event); // editor.undoGrouping
+	void trimLeftWhitespaceLine(int blockNumber);
+	void flashRange(int start, int end);
+	void rememberAutoClosed(int closerPosition);
+	void addConvenienceSelections(QList<QTextEdit::ExtraSelection> &selections);
+	void showPasteOptions(const QString &raw, const QString &kind);
+	void hidePasteOptions();
+	void replacePasted(const QString &text);
+	QList<QTextCursor> m_autoClosed; // closing characters typed for you, shown faded
+	int m_lastCursorBlock = -1;
+	qint64 m_lastTypedAt = 0;
+	QList<UndoStep> m_undoSteps;
+	int m_lastChangeLine = 0;
+	QString m_lastChangeText;
+	QTextCursor m_lastEditEnd; // where the last edit ended (for trimming blank lines)
+	QTextCursor m_flash;
+	QTimer m_flashTimer;
+	QPointer<QWidget> m_pasteOptions;
+	QTextCursor m_pasteRange;
+	bool m_replacingPaste = false;
+	QPointer<QWidget> m_dropMarker;
+	void showDropMarker(const QPoint &viewportPos);
+	void askImageName(const QString &imagePath, int linkStart, int linkEnd);
+	bool pasteIntoCursors(); // one clipboard line per cursor
+	// Color swatches in front of color codes: click one to pick a new color.
+	struct ColorSwatch
+	{
+		QRectF rect;   // viewport coordinates
+		int start = 0; // document position of the color code
+		int length = 0;
+	};
+	QList<ColorSwatch> m_colorSwatches;
+	// CodeEditorNavigation.cpp
+	void setupNavigation();
+	void paintScrollMarks(QPainter &p, const QRect &area);
+	void showScrollPreview(const QPoint &scrollbarPos, const QPoint &globalPos);
+	QWidget *m_scrollMarks = nullptr;
+	int m_revisionBaseline = -1;
+	qint64 m_lastEscape = 0;
+	QPointer<QWidget> m_problemPeek;
+	int colorSwatchAt(const QPoint &viewportPos) const;
+	void editColorCode(int start, int length);
 	struct ExtensionDecorationSet {
 		QJsonObject style;
 		QList<ExtensionDecoration> ranges;
@@ -521,6 +667,22 @@ private:
 	QHash<QString, ExtensionDecorationSet> m_extensionDecorations;
 	void appendExtensionSelections(QList<QTextEdit::ExtraSelection> &selections) const;
 	void paintExtensionDecorations(QPainter &p);
+	// CodeEditorExtras.cpp
+	// The quoted string on one line around [start, end]; strict: it must contain the range,
+	// not just touch it.
+	bool quotesAround(int start, int end, int *open, int *close, bool strict = false) const;
+	bool pairAround(int start, int end, int *open, int *close, bool strict = false) const; // brackets or quotes
+	int subwordBoundary(int position, bool forward) const;
+	void recordMacroKey(const QKeyEvent *event);
+	void recordMacroText(const QString &text);
+	void paintFocusDim(QPainter &p);
+	bool focusRange(int *firstLine, int *lastLine) const;
+	void formatPastedRange(int start, int end);
+	bool m_focusMode = false;
+	bool m_playingMacro = false;
+	int m_cursorLinePosition = 0; // cycleCursorLinePosition: 0 center, 1 top, 2 bottom
+	qint64 m_cursorLinePositionAt = 0;
+	QList<QPair<QTextCursor, QString>> m_bookmarkLabels; // the cursors follow edits like m_bookmarks
 	void completeWith(const QList<SuggestWidget::Entry> &extensionEntries, bool extensionIncomplete, bool explicitRequest,
 		const QString &triggerCharacter, int requestId);
 	void showInlineItems(const QList<LspInlineCompletion> &items, int serial, int position);

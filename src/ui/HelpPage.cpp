@@ -1,4 +1,7 @@
 #include "ui/HelpPage.h"
+#include <algorithm>
+#include "ui/CommandPalette.h"
+#include <QListWidget>
 
 #include "core/I18n.h"
 #include "core/Settings.h"
@@ -54,6 +57,7 @@ QString defaultText(const Settings::Definition &def)
 
 HelpPage::HelpPage(const QList<QAction *> &commands, QWidget *parent)
 	: EditorTab(parent)
+	, m_commandActions(commands)
 {
 	auto *layout = new QVBoxLayout(this);
 	layout->setContentsMargins(0, 0, 0, 0);
@@ -72,8 +76,21 @@ HelpPage::HelpPage(const QList<QAction *> &commands, QWidget *parent)
 	m_toc->setHeaderHidden(true);
 	m_toc->setFrameShape(QFrame::NoFrame);
 	m_toc->setIndentation(14);
+	// Commands matching the search, to run right from here.
+	m_commandResults = new QListWidget(side);
+	m_commandResults->setFrameShape(QFrame::NoFrame);
+	m_commandResults->setToolTip(tr("Click to run the command"));
+	m_commandResults->setMaximumHeight(160);
+	m_commandResults->hide();
 	sideLayout->addWidget(m_search);
+	sideLayout->addWidget(m_commandResults);
 	sideLayout->addWidget(m_toc, 1);
+	connect(m_commandResults, &QListWidget::itemClicked, this, [this](QListWidgetItem *item) {
+		const int index = item->data(Qt::UserRole).toInt();
+		if (index >= 0 && index < m_commandActions.size() && m_commandActions.at(index)) {
+			m_commandActions.at(index)->trigger();
+		}
+	});
 
 	m_view = new ReadableBrowser(split);
 	m_view->setOpenLinks(false);
@@ -108,6 +125,7 @@ HelpPage::HelpPage(const QList<QAction *> &commands, QWidget *parent)
 	});
 	connect(m_search, &QLineEdit::returnPressed, this, [this] { find(false); });
 	connect(m_search, &QLineEdit::textChanged, this, [this](const QString &text) {
+		updateCommandResults(text);
 		// Filter the table of contents while typing.
 		const QString q = text.trimmed();
 		for (int i = 0; i < m_toc->topLevelItemCount(); ++i) {
@@ -290,4 +308,44 @@ void HelpPage::syncTocToScroll()
 	const QSignalBlocker blocker(m_toc);
 	m_toc->setCurrentItem(current);
 	m_toc->scrollToItem(current);
+}
+
+void HelpPage::findText(const QString &text)
+{
+	const QSignalBlocker block(m_search);
+	m_search->setText(text);
+	updateCommandResults(text);
+	m_view->moveCursor(QTextCursor::Start);
+	find(false);
+}
+
+void HelpPage::updateCommandResults(const QString &text)
+{
+	m_commandResults->clear();
+	const QString q = text.trimmed();
+	if (q.size() < 2) {
+		m_commandResults->hide();
+		return;
+	}
+	QList<QPair<int, int>> scored;
+	for (int i = 0; i < m_commandActions.size(); ++i) {
+		const QAction *a = m_commandActions.at(i);
+		if (!a || a->property("paletteHidden").toBool()) {
+			continue;
+		}
+		const QString name = a->text().section(QLatin1Char('\t'), 0, 0).remove(QLatin1Char('&'));
+		const int score = qMax(CommandPalette::fuzzyScore(q, name), CommandPalette::fuzzyScore(q, a->property("commandId").toString()));
+		if (score > 0) {
+			scored << qMakePair(score, i);
+		}
+	}
+	std::stable_sort(scored.begin(), scored.end(), [](const auto &a, const auto &b) { return a.first > b.first; });
+	for (int n = 0; n < scored.size() && n < 6; ++n) {
+		const QAction *a = m_commandActions.at(scored.at(n).second);
+		const QString name = a->text().section(QLatin1Char('\t'), 0, 0).remove(QLatin1Char('&'));
+		const QString keys = a->shortcut().toString(QKeySequence::NativeText);
+		auto *item = new QListWidgetItem(RYTE_THEME.icon(QStringLiteral("play")), keys.isEmpty() ? name : QStringLiteral("%1    %2").arg(name, keys), m_commandResults);
+		item->setData(Qt::UserRole, scored.at(n).second);
+	}
+	m_commandResults->setVisible(m_commandResults->count() > 0);
 }

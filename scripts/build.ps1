@@ -29,13 +29,17 @@ if (-not (Get-Command cl.exe -ErrorAction SilentlyContinue)) {
 }
 
 $preset = $Config.ToLower()
-cmake --preset $preset -S $root "-DCMAKE_PREFIX_PATH=$QtDir"
-if ($LASTEXITCODE) { exit $LASTEXITCODE }
-Push-Location $root # build presets are found relative to the current folder
-cmake --build --preset $preset
-$code = $LASTEXITCODE
-Pop-Location
-if ($code) { exit $code }
+# "cmake --build --preset" reads CMakePresets.json from the current folder: build from the
+# repository root wherever the script was started (e.g. from inside scripts\).
+Push-Location $root
+try {
+	cmake --preset $preset -S $root "-DCMAKE_PREFIX_PATH=$QtDir"
+	if ($LASTEXITCODE) { exit $LASTEXITCODE }
+	cmake --build --preset $preset
+	if ($LASTEXITCODE) { exit $LASTEXITCODE }
+} finally {
+	Pop-Location
+}
 
 if (-not $NoDeploy) {
 	# Copy every Qt DLL and plugin RYTE needs (Multimedia, FFmpeg, image formats…) next to RYTE.exe.

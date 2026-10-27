@@ -58,7 +58,8 @@ public:
 	void refresh();
 	void scheduleRefresh();
 
-	void run(const QStringList &args, Callback callback = {}, bool quiet = false);
+	// environment: extra variables for this git process (GIT_SEQUENCE_EDITOR for rebase …).
+	void run(const QStringList &args, Callback callback = {}, bool quiet = false, const QHash<QString, QString> &environment = {});
 	void stage(const QStringList &paths);
 	void unstage(const QStringList &paths);
 	void discard(const QStringList &paths);
@@ -70,7 +71,16 @@ public:
 	void init();
 	void clone(const QString &url, const QString &directory, Callback callback);
 	void checkout(const QString &branch, bool create = false);
+	// How to switch when local changes are in the way: stash them first, or carry them over (merge).
+	void checkoutWith(const QString &branch, bool stashFirst);
+	// A remote branch ("origin/feature"): a local branch of the same name that tracks it.
+	void checkoutRemote(const QString &remoteBranch);
+	// Local branches, the ones checked out most recently first, then by last commit.
 	void branches(std::function<void(QStringList, QString)> callback);
+	// Remote branches without a local branch of the same name.
+	void remoteOnlyBranches(std::function<void(QStringList)> callback);
+	// Commits push would send ("abc1234 subject"), and where to.
+	void outgoing(std::function<void(QStringList commits, QString target)> callback);
 	void diff(const QString &path, bool staged, std::function<void(QString)> callback);
 	// The bytes of a file at a revision ("HEAD", or "" for the staged version); ok is false when it isn't there.
 	void showFile(const QString &revision, const QString &absolutePath, std::function<void(bool ok, QByteArray data)> callback);
@@ -84,11 +94,20 @@ public:
 	// Commits that changed a file, newest first (follows renames).
 	void log(const QString &absolutePath, int count, std::function<void(QList<GitCommit>)> callback);
 	void addRemote(const QString &name, const QString &url);
+	// Puts content into the index as the staged version of a file (Stage Selected Ranges).
+	void stageContent(const QString &absolutePath, const QByteArray &content, Callback callback);
 
 signals:
 	void statusChanged();
 	void busyChanged(bool busy);
 	void operationFinished(const QString &operation, bool ok, const QString &message);
+	void committed(const QString &subject);
+	// A pull brought new commits: from and to are commit ids.
+	void pulled(const QString &from, const QString &to);
+	// Local changes would be overwritten by switching to branch.
+	void checkoutBlocked(const QString &branch, const QString &message);
+	// git clone / fetch / push with --progress: percent of the current phase.
+	void progress(const QString &operation, int percent);
 	void output(const QString &text);
 
 private:

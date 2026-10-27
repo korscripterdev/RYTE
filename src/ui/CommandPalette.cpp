@@ -1,8 +1,12 @@
 #include "ui/CommandPalette.h"
+#include "ui/ImeText.h"
 
+#include "core/Hangul.h"
+#include "core/InputSource.h"
 #include "core/Settings.h"
 #include "theme/ThemeManager.h"
 #include "ui/Animations.h"
+#include "ui/PopupGrip.h"
 
 #include <QApplication>
 #include <QKeyEvent>
@@ -11,10 +15,12 @@
 #include <QLineEdit>
 #include <QListWidget>
 #include <QPointer>
+#include <QRegularExpression>
 #include <QTimer>
 #include <QVBoxLayout>
 
 #include <algorithm>
+#include <utility>
 
 CommandPalette::CommandPalette(QWidget *parent)
 	: QFrame(parent)
@@ -44,13 +50,14 @@ CommandPalette::CommandPalette(QWidget *parent)
 			return;
 		}
 		const int generation = ++m_providerGeneration;
-		const QString text = m_input->text();
+		const QString text = ImeText::liveText(m_input);
 		QPointer<CommandPalette> self(this);
 		m_provider(text, [self, generation, text](QList<PaletteItem> items) {
 			if (!self || generation != self->m_providerGeneration || !self->isVisible()) {
 				return;
 			}
 			self->m_items = items;
+			self->m_baseItems = items;
 			const Provider keep = self->m_provider;
 			self->m_provider = nullptr; // filter() below must not query again
 			self->filter(text);
@@ -58,24 +65,27 @@ CommandPalette::CommandPalette(QWidget *parent)
 		});
 	});
 	connect(m_list, &QListWidget::itemClicked, this, [this] { accept(); });
+	PopupGrip::attach(this, QStringLiteral("palette"));
 	hide();
 }
 
-int CommandPalette::fuzzyScore(const QString &pattern, const QString &text)
+int CommandPalette::fuzzyScore(const QString &input, const QString &text)
 {
-	if (pattern.isEmpty()) {
+	if (input.isEmpty()) {
 		return 1;
 	}
+	// Consonants alone match syllables (ㅍㅇㅇㄱ finds "파일 열기").
+	const QString pattern = Hangul::normalizePattern(input);
 	int score = 0;
 	int ti = 0;
 	int streak = 0;
 	for (int pi = 0; pi < pattern.size(); ++pi) {
-		const QChar pc = pattern[pi].toLower();
+		const QChar pc = pattern[pi];
 		bool found = false;
 		while (ti < text.size()) {
-			const QChar tc = text[ti].toLower();
+			const QChar tc = text[ti];
 			++ti;
-			if (tc == pc) {
+			if (Hangul::matches(pc, tc)) {
 				found = true;
 				++streak;
 				score += 2 + streak * 3;
@@ -105,11 +115,20 @@ void CommandPalette::openDynamic(const QString &placeholder, Provider provider, 
 
 void CommandPalette::open(const QList<PaletteItem> &items, const QString &placeholder, const QString &initialText)
 {
+	m_suffixes = std::exchange(m_suffixNext, false);
+	m_group = std::exchange(m_groupNext, false);
+	m_suffix.clear();
 	if (auto cancel = std::exchange(m_cancel, nullptr)) {
 		cancel(); // an earlier question was not answered
 	}
 	m_provider = nullptr;
 	m_items = items;
+	m_baseItems = items;
+	m_prefixesOn = std::exchange(m_prefixesNext, false);
+	m_help = std::exchange(m_helpNext, {});
+	if (!m_help.isEmpty()) {
+		m_input->setToolTip(tr("Type ? to see what else you can type here"));
+	}
 	m_input->setPlaceholderText(placeholder);
 	m_input->blockSignals(true);
 	m_input->setText(initialText);
@@ -122,19 +141,27 @@ void CommandPalette::open(const QList<PaletteItem> &items, const QString &placeh
 		Anim::popIn(this, -14, Anim::ms("animation.palette", 200));
 	}
 	m_input->setFocus();
+	const bool english = std::exchange(m_englishNext, false);
+	if (english != m_english) {
+		english ? InputSource::selectEnglish(m_input) : InputSource::restore(m_input);
+		m_english = english;
+	}
 }
 
 void CommandPalette::reposition()
 {
 	QWidget *host = parentWidget();
-	const int w = qMin(640, host->width() - 60);
-	const int h = qMin(420, host->height() - 120);
-	setGeometry((host->width() - w) / 2, 56, w, h);
+	const QSize size = PopupGrip::remembered(QStringLiteral("palette"), QSize(640, 420), QSize(host->width() - 60, host->height() - 120));
+	setGeometry((host->width() - size.width()) / 2, 56, size.width(), size.height());
 }
 
 void CommandPalette::hideEvent(QHideEvent *event)
 {
 	QFrame::hideEvent(event);
+	if (m_english) {
+		InputSource::restore(m_input);
+		m_english = false;
+	}
 	if (auto cancel = std::exchange(m_cancel, nullptr)) {
 		QTimer::singleShot(0, this, cancel);
 	}
@@ -153,21 +180,100 @@ void CommandPalette::filter(const QString &text)
 		m_providerTimer->start();
 	}
 	m_list->clear();
+	if (!m_provider) {
+		// "?" lists the prefixes; a prefix ("set ") asks its provider; otherwise the list given to open().
+		const auto showFixed = [this](const QList<PaletteItem> &items) {
+			m_items = items;
+			for (int i = 0; i < m_items.size(); ++i) {
+				const PaletteItem &item = m_items.at(i);
+				auto *row = new QListWidgetItem(item.detail.isEmpty() ? item.label : item.label + QStringLiteral("    ") + item.detail, m_list);
+				row->setData(Qt::UserRole, i);
+				row->setIcon(RYTE_THEME.icon(item.icon.isEmpty() ? QStringLiteral("chevron-right") : item.icon));
+				row->setToolTip(item.detail);
+			}
+			m_list->setCurrentRow(0);
+		};
+		if (text.trimmed() == QLatin1String("?") && !m_help.isEmpty()) {
+			showFixed(m_help);
+			return;
+		}
+		if (m_prefixesOn) {
+			for (const auto &entry : std::as_const(m_prefixProviders)) {
+				for (const QString &prefix : entry.first) {
+					if (text.startsWith(prefix, Qt::CaseInsensitive)) {
+						showFixed(entry.second(text.mid(prefix.size())));
+						return;
+					}
+				}
+			}
+		}
+		m_items = m_baseItems;
+	}
+	if (m_group && text.startsWith(QLatin1Char(':'))) {
+		// ":" lists by group (kind), then by how well the rest matches.
+		const QString query = text.mid(1).trimmed();
+		QList<QPair<int, int>> scored;
+		QStringList order;
+		for (int i = 0; i < m_items.size(); ++i) {
+			const int s = fuzzyScore(query, m_items.at(i).label);
+			if (s > 0) {
+				scored << qMakePair(s, i);
+				if (!order.contains(m_items.at(i).group)) {
+					order << m_items.at(i).group;
+				}
+			}
+		}
+		std::sort(order.begin(), order.end());
+		std::stable_sort(scored.begin(), scored.end(), [&](const auto &a, const auto &b) {
+			const qsizetype ga = order.indexOf(m_items.at(a.second).group);
+			const qsizetype gb = order.indexOf(m_items.at(b.second).group);
+			return ga != gb ? ga < gb : a.first > b.first;
+		});
+		QString lastGroup;
+		for (int n = 0; n < scored.size() && n < Settings::intValue("workbench.commandPalette.maxItems"); ++n) {
+			const PaletteItem &item = m_items.at(scored.at(n).second);
+			const QString label = item.group != lastGroup ? QStringLiteral("%1    — %2").arg(item.label, item.group) : item.label;
+			lastGroup = item.group;
+			auto *row = new QListWidgetItem(item.detail.isEmpty() ? label : label + QStringLiteral("    ") + item.detail, m_list);
+			row->setData(Qt::UserRole, scored.at(n).second);
+			row->setIcon(RYTE_THEME.icon(item.icon.isEmpty() ? QStringLiteral("chevron-right") : item.icon));
+		}
+		m_list->setCurrentRow(0);
+		return;
+	}
 	if (text.startsWith(QLatin1Char(':')) && m_textHandler) {
 		auto *hint = new QListWidgetItem(tr("Go to line %1").arg(text.mid(1)), m_list);
 		hint->setIcon(RYTE_THEME.icon(QStringLiteral("chevron-right")));
 		m_list->setCurrentRow(0);
 		return;
 	}
+	QString suffix;
+	const QString query = m_suffixes ? splitSuffix(text, &suffix) : text;
+	// Typed with the other keyboard layout: "vkdlf dufrl" also finds "파일 열기", "ㅐㅔ두" finds "open".
+	QString other;
+	if (Settings::boolValue("workbench.commandPalette.keyboardLayoutTypos") && query.size() >= 2) {
+		if (Hangul::hasHangul(query)) {
+			other = Hangul::toQwerty(query);
+		} else if (Hangul::looksLikeQwertyKorean(query)) {
+			other = Hangul::fromQwerty(query);
+		}
+	}
 	QList<QPair<int, int>> scored;
 	for (int i = 0; i < m_items.size(); ++i) {
 		const PaletteItem &item = m_items.at(i);
-		const int s = qMax(qMax(fuzzyScore(text, item.label), fuzzyScore(text, item.alias)), fuzzyScore(text, item.detail) / 2);
+		int s = qMax(qMax(fuzzyScore(query, item.label), fuzzyScore(query, item.alias)), fuzzyScore(query, item.detail) / 2);
+		if (!other.isEmpty()) {
+			// A little below a match of what was typed.
+			const int converted = qMax(fuzzyScore(other, item.label), fuzzyScore(other, item.alias));
+			if (converted > 0) {
+				s = qMax(s, converted - 5);
+			}
+		}
 		if (s > 0) {
 			scored << qMakePair(s, i);
 		}
 	}
-	if (!text.isEmpty()) {
+	if (!query.isEmpty()) {
 		std::stable_sort(scored.begin(), scored.end(), [](const auto &a, const auto &b) { return a.first > b.first; });
 	}
 	const Theme &t = RYTE_THEME.theme();
@@ -182,10 +288,26 @@ void CommandPalette::filter(const QString &text)
 	m_list->setCurrentRow(0);
 }
 
+QString CommandPalette::splitSuffix(const QString &text, QString *suffix) const
+{
+	// "main.cpp:42", "main.cpp:42:7", "main.cpp@run"
+	static const QRegularExpression re(QStringLiteral("^(.*?)((?::\\d+(?::\\d+)?)|(?:@\\S*))$"));
+	const QRegularExpressionMatch m = re.match(text);
+	if (m.hasMatch() && !m.captured(1).isEmpty()) {
+		*suffix = m.captured(2);
+		return m.captured(1);
+	}
+	suffix->clear();
+	return text;
+}
+
 void CommandPalette::accept()
 {
-	const QString text = m_input->text();
-	if (text.startsWith(QLatin1Char(':')) && m_textHandler) {
+	const QString text = ImeText::liveText(m_input);
+	if (m_suffixes) {
+		splitSuffix(text, &m_suffix);
+	}
+	if (text.startsWith(QLatin1Char(':')) && m_textHandler && !m_group) {
 		hide();
 		m_textHandler(text);
 		return;

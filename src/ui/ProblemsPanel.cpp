@@ -2,7 +2,10 @@
 
 #include "theme/ThemeManager.h"
 
+#include <QApplication>
+#include <QClipboard>
 #include <QDir>
+#include <QMenu>
 #include <QFileInfo>
 
 ProblemsPanel::ProblemsPanel(QWidget *parent)
@@ -18,6 +21,23 @@ ProblemsPanel::ProblemsPanel(QWidget *parent)
 		}
 	});
 	connect(this, &QTreeWidget::itemClicked, this, &QTreeWidget::itemActivated);
+	setContextMenuPolicy(Qt::CustomContextMenu);
+	connect(this, &QWidget::customContextMenuRequested, this, [this](const QPoint &pos) {
+		QTreeWidgetItem *item = itemAt(pos);
+		QMenu menu(this);
+		if (item && !item->data(0, Qt::UserRole + 3).toString().isEmpty()) {
+			const QString message = item->data(0, Qt::UserRole + 3).toString();
+			menu.addAction(RYTE_THEME.icon(QStringLiteral("copy")), tr("Copy Message"), this, [message] { QApplication::clipboard()->setText(message); });
+			menu.addAction(RYTE_THEME.icon(QStringLiteral("search")), tr("Search the Web for This Error"), this, [this, message] { emit searchRequested(message); });
+			menu.addSeparator();
+		}
+		if (topLevelItemCount() > 0) {
+			menu.addAction(RYTE_THEME.icon(QStringLiteral("copy")), tr("Copy All Problems"), this, [this] { QApplication::clipboard()->setText(allProblemsText()); });
+		}
+		if (!menu.isEmpty()) {
+			menu.exec(viewport()->mapToGlobal(pos));
+		}
+	});
 	connect(&RYTE_THEME, &ThemeManager::themeChanged, this, &ProblemsPanel::rebuild);
 }
 
@@ -53,17 +73,60 @@ int ProblemsPanel::warningCount() const
 	return n;
 }
 
+void ProblemsPanel::setFilter(const QString &text, bool errorsOnly)
+{
+	m_filter = text.trimmed();
+	m_errorsOnly = errorsOnly;
+	rebuild();
+}
+
+bool ProblemsPanel::isShown(const QString &path, const LspDiagnostic &d) const
+{
+	if (m_errorsOnly && d.severity != 1) {
+		return false;
+	}
+	return m_filter.isEmpty() || d.message.contains(m_filter, Qt::CaseInsensitive) || d.source.contains(m_filter, Qt::CaseInsensitive)
+		|| QFileInfo(path).fileName().contains(m_filter, Qt::CaseInsensitive);
+}
+
+QString ProblemsPanel::allProblemsText() const
+{
+	QStringList lines;
+	for (auto it = m_diagnostics.constBegin(); it != m_diagnostics.constEnd(); ++it) {
+		const QString shownPath = m_root.isEmpty() ? it.key() : QDir(m_root).relativeFilePath(it.key());
+		for (const LspDiagnostic &d : it.value()) {
+			if (!isShown(it.key(), d)) {
+				continue;
+			}
+			const char *severity = d.severity == 1 ? "error" : d.severity == 2 ? "warning" : "info";
+			lines << QStringLiteral("%1:%2:%3: %4: %5%6").arg(shownPath).arg(d.line + 1).arg(d.character + 1).arg(QLatin1String(severity),
+				d.message.section(QLatin1Char('\n'), 0, 0), d.source.isEmpty() ? QString() : QStringLiteral(" [%1]").arg(d.source));
+		}
+	}
+	return lines.join(QLatin1Char('\n'));
+}
+
 void ProblemsPanel::rebuild()
 {
 	clear();
 	const Theme &t = RYTE_THEME.theme();
 	for (auto it = m_diagnostics.constBegin(); it != m_diagnostics.constEnd(); ++it) {
+		bool any = false;
+		for (const LspDiagnostic &d : it.value()) {
+			any = any || isShown(it.key(), d);
+		}
+		if (!any) {
+			continue;
+		}
 		auto *file = new QTreeWidgetItem(this);
 		const QString shown = m_root.isEmpty() ? it.key() : QDir(m_root).relativeFilePath(it.key());
 		file->setText(0, QStringLiteral("%1   %2").arg(QFileInfo(it.key()).fileName(), shown));
 		file->setIcon(0, RYTE_THEME.icon(QStringLiteral("file-code")));
 		file->setExpanded(true);
 		for (const LspDiagnostic &d : it.value()) {
+			if (!isShown(it.key(), d)) {
+				continue;
+			}
 			auto *item = new QTreeWidgetItem(file);
 			const char *icon = d.severity == 1 ? "error" : d.severity == 2 ? "warning" : "info";
 			const char *color = d.severity == 1 ? "error" : d.severity == 2 ? "warning" : "info";
@@ -74,6 +137,7 @@ void ProblemsPanel::rebuild()
 			item->setData(0, Qt::UserRole, it.key());
 			item->setData(0, Qt::UserRole + 1, d.line);
 			item->setData(0, Qt::UserRole + 2, d.character);
+			item->setData(0, Qt::UserRole + 3, d.message);
 		}
 	}
 	expandAll();

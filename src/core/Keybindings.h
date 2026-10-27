@@ -43,6 +43,11 @@ void reset(const QString &commandId);
 bool isEditorKeySuppressed(const QKeySequence &key);
 bool isUserKey(const QKeySequence &key);
 
+// A key sequence as shown to the user. With workbench.keyboard.koreanLabels the backslash key is
+// shown as ₩, as printed on Korean keyboards.
+QString displayText(const QKeySequence &key);
+QString displayText(const QString &nativeText);
+
 // Emits changed() after keybindings.json was edited (here or on disk).
 class Notifier : public QObject
 {

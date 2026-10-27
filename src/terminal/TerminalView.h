@@ -38,6 +38,43 @@ public:
 	int cursorLine() const { return m_screen.scrollbackSize() + m_screen.cursorY(); }
 	void setReadOnlyMessage(const QString &message); // shown dimmed when the process has ended
 
+	// Commands seen through shell integration: where their prompt and output are, the
+	// command line, exit code and how long they took.
+	struct CommandMark
+	{
+		qint64 prompt = -1; // absolute line numbers (dropped scrollback included)
+		qint64 output = -1;
+		qint64 end = -1;
+		QString command;
+		int exitCode = -1;
+		qint64 ms = -1;
+	};
+	const QList<CommandMark> &commandMarks() const { return m_marks; }
+	int lineOf(qint64 absolute) const; // -1 when it scrolled out of the scrollback
+	QString commandOutput(int index) const;
+	QString commandLine(int index) const; // the command (or, without one, its prompt line)
+	// Scrolls to the previous (-1) or next (+1) command's prompt; false when there is none.
+	bool scrollToCommand(int direction);
+	void scrollToLine(int line, bool flash, int flashMs = 1600);
+	// The last line (searching upward) that contains one of the texts, or -1.
+	int findLastLine(const QStringList &needles) const;
+	// The prompt rows on screen: (y in viewport, index in commandMarks()).
+	QList<QPair<int, int>> visibleCommandRows() const;
+	int cellHeight() const { return m_cellHeight; }
+	// The text typed after the last prompt (for the dangerous command check).
+	QString currentInputLine() const;
+	// Asked before Enter goes to the program; return false to keep the line unsent.
+	std::function<bool()> beforeEnter;
+	// A path quoted for a shell (NFC, so Korean names from macOS stay whole).
+	static QString quotePath(const QString &path);
+	// Ctrl+wheel and Ctrl+= / Ctrl+-: the terminal font only.
+	void zoom(int steps);
+	// Find in the output (scrollback included): highlights every match and returns how many.
+	int setSearch(const QString &term, bool caseSensitive);
+	void findNext(int direction);
+	int currentMatch() const { return m_searchCurrent; }
+	int matchCount() const { return int(m_matches.size()); }
+
 signals:
 	void input(const QByteArray &data);
 	void sizeChanged(int columns, int rows);
@@ -48,6 +85,7 @@ signals:
 	void openUrlRequested(const QString &url);
 	void keyPressedWhenIdle(); // a key arrived but nothing is attached (see TerminalWidget)
 	void contextMenuRequested(const QPoint &globalPos);
+	void commandMarksChanged(); // a mark was added or finished, or the view scrolled
 
 protected:
 	bool event(QEvent *event) override;
@@ -64,6 +102,10 @@ protected:
 	void focusInEvent(QFocusEvent *event) override;
 	void focusOutEvent(QFocusEvent *event) override;
 	void scrollContentsBy(int dx, int dy) override;
+	// Files dropped on the terminal are typed as quoted paths.
+	void dragEnterEvent(QDragEnterEvent *event) override;
+	void dragMoveEvent(QDragMoveEvent *event) override;
+	void dropEvent(QDropEvent *event) override;
 
 public:
 	void applyTheme();
@@ -126,4 +168,20 @@ private:
 	QString m_endMessage;
 	QTimer m_repaint;
 	int m_mouseButtonDown = -1;
+	QList<CommandMark> m_marks;
+	QElapsedTimer m_commandTimer;
+	int m_flashLine = -1;
+	QTimer m_flashTimer;
+	struct SearchMatch
+	{
+		int line;
+		int start; // cells
+		int end;
+	};
+	QList<SearchMatch> m_matches;
+	int m_searchCurrent = -1;
+	QString m_searchTerm;
+	bool m_searchCase = false;
+	void revealMatch();
+	int m_zoomDelta = 0;
 };

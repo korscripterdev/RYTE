@@ -1,5 +1,6 @@
 #include "explorer/ExplorerPanel.h"
 
+#include "core/Hangul.h"
 #include "core/Settings.h"
 #include "editor/Languages.h"
 #include "explorer/AnimatedTree.h"
@@ -11,6 +12,14 @@
 #include <QClipboard>
 #include <QDesktopServices>
 #include <QDir>
+#include <QPainter>
+#include <QLineEdit>
+#include <QItemSelectionModel>
+#include <QDateTime>
+#include <QDirIterator>
+#include <QDropEvent>
+#include <QKeyEvent>
+#include <QTimer>
 #include <QFile>
 #include <QHBoxLayout>
 #include <QHeaderView>
@@ -71,7 +80,7 @@ QVariant ExplorerModel::data(const QModelIndex &index, int role) const
 		if (Languages::isVideoFile(path)) {
 			return RYTE_THEME.icon(QStringLiteral("video"), RYTE_THEME.theme().color("syntaxKeyword"));
 		}
-		const QString colorKey = Languages::forFile(path).iconColorKey;
+		const QString colorKey = Languages::iconColorKeyForFile(path);
 		if (!colorKey.isEmpty()) {
 			return RYTE_THEME.icon(QStringLiteral("file-code"), RYTE_THEME.theme().color(colorKey));
 		}
@@ -97,7 +106,39 @@ public:
 	{
 	}
 
+	// Renaming selects the name without its extension (F2 on "main.cpp" selects "main").
+	void setEditorData(QWidget *editor, const QModelIndex &index) const override
+	{
+		QStyledItemDelegate::setEditorData(editor, index);
+		auto *line = qobject_cast<QLineEdit *>(editor);
+		const QModelIndex source = m_filter->mapToSource(index);
+		if (line && !m_model->isDir(source)) {
+			const int dot = int(line->text().lastIndexOf(QLatin1Char('.')));
+			if (dot > 0) {
+				QTimer::singleShot(0, line, [line, dot] { line->setSelection(0, dot); });
+			}
+		}
+	}
+
 	void paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const override
+	{
+		paintItem(painter, option, index);
+		// Files changed on disk in the last minutes get a small dot.
+		const QModelIndex source = m_filter->mapToSource(index);
+		const int minutes = Settings::intValue("explorer.recentChangeMinutes");
+		if (minutes > 0 && !m_model->isDir(source) && m_model->lastModified(source).secsTo(QDateTime::currentDateTime()) < minutes * 60) {
+			painter->save();
+			painter->setRenderHint(QPainter::Antialiasing);
+			painter->setPen(Qt::NoPen);
+			painter->setBrush(RYTE_THEME.theme().color("accent"));
+			const QRect r = option.rect;
+			const int x = r.left() + option.fontMetrics.horizontalAdvance(index.data().toString()) + 30;
+			painter->drawEllipse(QPointF(qMin(x, r.right() - 40), r.center().y() + 0.5), 2.5, 2.5);
+			painter->restore();
+		}
+	}
+
+	void paintItem(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const
 	{
 		if (!Settings::boolValue("explorer.decorations.badges")) {
 			QStyledItemDelegate::paint(painter, option, index);
@@ -144,7 +185,8 @@ ExplorerFilter::ExplorerFilter(ExplorerModel *source, QObject *parent)
 void ExplorerFilter::reload()
 {
 	m_exclude.clear();
-	for (const QString &pattern : Settings::listValue("files.exclude")) {
+	const QStringList excludes = Settings::boolValue("explorer.applyExcludes") ? Settings::listValue("files.exclude") : QStringList();
+	for (const QString &pattern : excludes) {
 		if (!pattern.trimmed().isEmpty()) {
 			m_exclude << QRegularExpression(QRegularExpression::wildcardToRegularExpression(pattern.trimmed(), QRegularExpression::UnanchoredWildcardConversion),
 				QRegularExpression::CaseInsensitiveOption);
@@ -185,12 +227,22 @@ bool ExplorerFilter::lessThan(const QModelIndex &left, const QModelIndex &right)
 			return bySuffix < 0;
 		}
 	}
+	if (m_sort == QLatin1String("size") && !leftDir && !rightDir) {
+		const qint64 a = m_source->size(left);
+		const qint64 b = m_source->size(right);
+		if (a != b) {
+			return a > b; // largest first
+		}
+	}
 	if (m_sort == QLatin1String("modified")) {
 		const QDateTime a = m_source->lastModified(left);
 		const QDateTime b = m_source->lastModified(right);
 		if (a != b) {
 			return a > b; // newest first
 		}
+	}
+	if (Settings::boolValue("explorer.naturalSort")) {
+		return Hangul::naturalCompare(m_source->fileName(left), m_source->fileName(right)) < 0;
 	}
 	return QString::compare(m_source->fileName(left), m_source->fileName(right), Qt::CaseInsensitive) < 0;
 }
@@ -231,11 +283,42 @@ ExplorerPanel::ExplorerPanel(QWidget *parent)
 	auto *refresh = new QToolButton(this);
 	refresh->setIcon(RYTE_THEME.icon(QStringLiteral("refresh")));
 	refresh->setToolTip(tr("Refresh"));
+	auto *collapse = new QToolButton(this);
+	collapse->setIcon(RYTE_THEME.icon(QStringLiteral("minus")));
+	collapse->setToolTip(tr("Collapse Folders"));
+	m_hiddenToggle = new QToolButton(this);
+	m_hiddenToggle->setIcon(RYTE_THEME.icon(QStringLiteral("eye")));
+	m_hiddenToggle->setCheckable(true);
+	m_hiddenToggle->setChecked(Settings::boolValue("explorer.showHiddenFiles") && !Settings::boolValue("explorer.applyExcludes"));
+	m_hiddenToggle->setToolTip(tr("Show Hidden and Excluded Files"));
+	m_revealToggle = new QToolButton(this);
+	m_revealToggle->setIcon(RYTE_THEME.icon(QStringLiteral("files")));
+	m_revealToggle->setCheckable(true);
+	m_revealToggle->setChecked(Settings::boolValue("explorer.autoReveal"));
+	m_revealToggle->setToolTip(tr("Show the Active File in the Explorer"));
+	auto *sort = new QToolButton(this);
+	sort->setIcon(RYTE_THEME.icon(QStringLiteral("list-tree")));
+	sort->setToolTip(tr("Sort By…"));
 	header->addWidget(m_title, 1);
 	header->addWidget(newFile);
 	header->addWidget(newFolder);
 	header->addWidget(refresh);
+	header->addWidget(collapse);
+	header->addWidget(m_hiddenToggle);
+	header->addWidget(m_revealToggle);
+	header->addWidget(sort);
 	layout->addLayout(header);
+	connect(collapse, &QToolButton::clicked, this, [this] {
+		for (const Root &r : std::as_const(m_roots)) {
+			r.tree->collapseAll();
+		}
+	});
+	connect(m_hiddenToggle, &QToolButton::toggled, this, [](bool on) {
+		Settings::setValue(QStringLiteral("explorer.showHiddenFiles"), on);
+		Settings::setValue(QStringLiteral("explorer.applyExcludes"), !on);
+	});
+	connect(m_revealToggle, &QToolButton::toggled, this, [](bool on) { Settings::setValue(QStringLiteral("explorer.autoReveal"), on); });
+	connect(sort, &QToolButton::clicked, this, &ExplorerPanel::showSortMenu);
 
 	m_stack = new QStackedWidget(this);
 	auto *empty = new QWidget(m_stack);
@@ -256,7 +339,71 @@ ExplorerPanel::ExplorerPanel(QWidget *parent)
 	m_stack->addWidget(m_rootsHost);
 	layout->addWidget(m_stack, 1);
 
+	// Several files selected: what you can do with all of them.
+	m_actionBar = new QWidget(this);
+	m_actionBar->setObjectName(QStringLiteral("SelectionBar"));
+	auto *bar = new QHBoxLayout(m_actionBar);
+	bar->setContentsMargins(2, 4, 2, 0);
+	bar->setSpacing(4);
+	m_actionLabel = new QLabel(m_actionBar);
+	m_actionLabel->setObjectName(QStringLiteral("Muted"));
+	const auto barButton = [this, bar](const QString &icon, const QString &tip) {
+		auto *b = new QToolButton(m_actionBar);
+		b->setIcon(RYTE_THEME.icon(icon));
+		b->setToolTip(tip);
+		bar->addWidget(b);
+		return b;
+	};
+	bar->addWidget(m_actionLabel, 1);
+	QToolButton *copySelected = barButton(QStringLiteral("copy"), tr("Copy"));
+	m_compareSelected = barButton(QStringLiteral("split"), tr("Compare the Two Files"));
+	QToolButton *stageSelected = barButton(QStringLiteral("git"), tr("Stage Changes"));
+	QToolButton *trashSelected = barButton(QStringLiteral("trash"), tr("Move to Trash"));
+	layout->addWidget(m_actionBar);
+	m_actionBar->hide();
+	connect(copySelected, &QToolButton::clicked, this, [this] {
+		if (Root *r = activeRoot()) {
+			copyFiles(r);
+		}
+	});
+	connect(m_compareSelected, &QToolButton::clicked, this, [this] {
+		const QStringList paths = activeRoot() ? selectedPaths(activeRoot()) : QStringList();
+		if (paths.size() == 2) {
+			emit compareRequested(paths.at(0), paths.at(1));
+		}
+	});
+	connect(stageSelected, &QToolButton::clicked, this, [this] {
+		if (Root *r = activeRoot()) {
+			GitService::instance().stage(selectedPaths(r));
+		}
+	});
+	connect(trashSelected, &QToolButton::clicked, this, [this] {
+		const QStringList paths = activeRoot() ? selectedPaths(activeRoot()) : QStringList();
+		if (paths.isEmpty() || (Settings::boolValue("files.confirmDelete")
+			&& QMessageBox::question(this, tr("Move to Trash"), tr("Move %n item(s) to the trash?", nullptr, int(paths.size()))) != QMessageBox::Yes)) {
+			return;
+		}
+		trash(paths);
+	});
+	// Recently changed dots fade after a few minutes.
+	auto *recent = new QTimer(this);
+	recent->start(30000);
+	connect(recent, &QTimer::timeout, this, [this] {
+		for (const Root &r : std::as_const(m_roots)) {
+			r.tree->viewport()->update();
+		}
+	});
+	QTimer::singleShot(0, this, &ExplorerPanel::rebuildFavorites);
+
 	connect(Settings::notifier(), &Settings::Notifier::changed, this, [this](const QString &key) {
+		if ((key == QLatin1String("explorer.showHiddenFiles") || key == QLatin1String("explorer.applyExcludes")) && m_hiddenToggle) {
+			m_hiddenToggle->blockSignals(true);
+			m_hiddenToggle->setChecked(Settings::boolValue("explorer.showHiddenFiles") && !Settings::boolValue("explorer.applyExcludes"));
+			m_hiddenToggle->blockSignals(false);
+		}
+		if (key == QLatin1String("explorer.autoReveal") && m_revealToggle) {
+			m_revealToggle->setChecked(Settings::boolValue("explorer.autoReveal"));
+		}
 		if (key.startsWith(QLatin1String("explorer.")) || key.startsWith(QLatin1String("workbench.tree.")) || key == QLatin1String("files.exclude")
 			|| key == QLatin1String("workbench.iconTheme")) {
 			applySettings();
@@ -329,6 +476,7 @@ ExplorerPanel::Root *ExplorerPanel::createRoot(const QString &path, const QStrin
 	r.tree->setDefaultDropAction(Qt::MoveAction);
 	r.tree->setItemDelegate(new DecorationDelegate(r.model, r.filter, r.tree));
 	r.tree->setContextMenuPolicy(Qt::CustomContextMenu);
+	r.tree->setSelectionMode(QAbstractItemView::ExtendedSelection);
 	box->addWidget(r.tree, 1);
 	r.model->setRootPath(path);
 	m_rootsHost->addWidget(r.box);
@@ -346,15 +494,21 @@ ExplorerPanel::Root *ExplorerPanel::createRoot(const QString &path, const QStrin
 		}
 		return nullptr;
 	};
+	// With preview tabs a click opens the file in the preview tab and a double click keeps it.
 	connect(tree, &QTreeView::doubleClicked, this, [this, findRoot](const QModelIndex &index) {
 		Root *x = findRoot();
-		if (x && !isDir(x, index) && !Settings::boolValue("explorer.openOnSingleClick")) {
+		if (x && !isDir(x, index) && (!Settings::boolValue("explorer.openOnSingleClick") || Settings::boolValue("workbench.editor.enablePreview"))) {
 			emit fileActivated(pathOf(x, index));
 		}
 	});
 	connect(tree, &QTreeView::clicked, this, [this, findRoot](const QModelIndex &index) {
 		Root *x = findRoot();
-		if (x && !isDir(x, index) && Settings::boolValue("explorer.openOnSingleClick")) {
+		if (!x || isDir(x, index) || QApplication::keyboardModifiers() != Qt::NoModifier) {
+			return;
+		}
+		if (Settings::boolValue("workbench.editor.enablePreview")) {
+			emit filePreviewRequested(pathOf(x, index));
+		} else if (Settings::boolValue("explorer.openOnSingleClick")) {
 			emit fileActivated(pathOf(x, index));
 		}
 	});
@@ -371,6 +525,14 @@ ExplorerPanel::Root *ExplorerPanel::createRoot(const QString &path, const QStrin
 		}
 	});
 	tree->installEventFilter(this);
+	tree->viewport()->installEventFilter(this); // text dropped on a folder becomes a new file
+	connect(tree->selectionModel(), &QItemSelectionModel::selectionChanged, this, &ExplorerPanel::updateActionBar);
+	connect(tree->selectionModel(), &QItemSelectionModel::currentChanged, this, [this, findRoot](const QModelIndex &current) {
+		Root *x = findRoot();
+		if (x && m_quickLook && m_quickLook->isVisible() && current.isValid()) {
+			showQuickLook(pathOf(x, current)); // arrow keys move the preview along
+		}
+	});
 	connect(r.model, &QFileSystemModel::fileRenamed, this, [this](const QString &dir, const QString &from, const QString &to) {
 		emit fileRenamed(dir + QLatin1Char('/') + from, dir + QLatin1Char('/') + to);
 	});
@@ -428,6 +590,55 @@ ExplorerPanel::Root *ExplorerPanel::rootFor(const QString &path)
 
 bool ExplorerPanel::eventFilter(QObject *watched, QEvent *event)
 {
+	// Code dragged from an editor onto a folder: a new file with that text.
+	const QEvent::Type type = event->type();
+	if (type == QEvent::DragEnter || type == QEvent::DragMove || type == QEvent::Drop) {
+		auto *drop = static_cast<QDropEvent *>(event);
+		const QMimeData *data = drop->mimeData();
+		for (Root &r : m_roots) {
+			if (watched != r.tree->viewport() || !data || data->hasUrls() || !data->hasText()) {
+				continue;
+			}
+			drop->setDropAction(Qt::CopyAction);
+			drop->accept();
+			if (type == QEvent::Drop) {
+				const QString dir = directoryFor(&r, r.tree->indexAt(drop->position().toPoint()));
+				const QString text = data->text();
+				QTimer::singleShot(0, this, [this, dir, text] { createFileWithText(dir, text); });
+			}
+			return true;
+		}
+	}
+	if (event->type() == QEvent::KeyPress) {
+		auto *key = static_cast<QKeyEvent *>(event);
+		for (Root &r : m_roots) {
+			// While renaming, keys go to the name field, not to the tree.
+			if (watched != r.tree) {
+				continue;
+			}
+			if (key->matches(QKeySequence::Copy)) {
+				copyFiles(&r);
+				return true;
+			}
+			if (key->key() == Qt::Key_Space && key->modifiers() == Qt::NoModifier) {
+				const QString path = pathOf(&r, r.tree->currentIndex());
+				if (m_quickLook && m_quickLook->isVisible()) {
+					hideQuickLook();
+				} else if (r.tree->currentIndex().isValid()) {
+					showQuickLook(path);
+				}
+				return true;
+			}
+			if (key->key() == Qt::Key_Escape && m_quickLook && m_quickLook->isVisible()) {
+				hideQuickLook();
+				return true;
+			}
+			if (key->matches(QKeySequence::Paste)) {
+				pasteFiles(directoryFor(&r, r.tree->currentIndex()));
+				return true;
+			}
+		}
+	}
 	if (event->type() == QEvent::FocusIn) {
 		for (int i = 0; i < m_roots.size(); ++i) {
 			if (watched == m_roots[i].tree) {
@@ -550,9 +761,39 @@ void ExplorerPanel::createEntry(const QString &directory, bool folder)
 	if (directory.isEmpty()) {
 		return;
 	}
-	bool ok = false;
-	const QString name = QInputDialog::getText(this, folder ? tr("New Folder") : tr("New File"), tr("Name"), QLineEdit::Normal, QString(), &ok).trimmed();
-	if (!ok || name.isEmpty()) {
+	// A new file starts as "untitled.<the most common extension here>", the name part selected.
+	QString suggestion;
+	if (!folder) {
+		QHash<QString, int> counts;
+		for (const QFileInfo &fi : QDir(directory).entryInfoList(QDir::Files)) {
+			if (!fi.suffix().isEmpty()) {
+				++counts[fi.suffix()];
+			}
+		}
+		QString best;
+		for (auto it = counts.constBegin(); it != counts.constEnd(); ++it) {
+			if (best.isEmpty() || it.value() > counts.value(best)) {
+				best = it.key();
+			}
+		}
+		if (!best.isEmpty()) {
+			suggestion = QStringLiteral("untitled.") + best;
+		}
+	}
+	QInputDialog dialog(this);
+	dialog.setWindowTitle(folder ? tr("New Folder") : tr("New File"));
+	dialog.setLabelText(tr("Name (a/b/c.ext also makes the folders)"));
+	dialog.setTextValue(suggestion);
+	QTimer::singleShot(0, &dialog, [&dialog, suggestion] {
+		if (auto *line = dialog.findChild<QLineEdit *>()) {
+			line->setSelection(0, suggestion.isEmpty() ? 0 : int(suggestion.indexOf(QLatin1Char('.'))));
+		}
+	});
+	if (dialog.exec() != QDialog::Accepted) {
+		return;
+	}
+	const QString name = dialog.textValue().trimmed();
+	if (name.isEmpty()) {
 		return;
 	}
 	const QString path = QDir(directory).filePath(name);
@@ -569,6 +810,94 @@ void ExplorerPanel::createEntry(const QString &directory, bool folder)
 	revealFile(path);
 }
 
+void ExplorerPanel::createFileWithText(const QString &directory, const QString &text)
+{
+	bool ok = false;
+	const QString name = QInputDialog::getText(this, tr("New File from Text"), tr("Name of the new file in %1").arg(QDir(directory).dirName()),
+		QLineEdit::Normal, QStringLiteral("snippet.txt"), &ok).trimmed();
+	if (!ok || name.isEmpty()) {
+		return;
+	}
+	const QString path = QDir(directory).filePath(name);
+	if (QFileInfo::exists(path)) {
+		QMessageBox::warning(this, tr("New File from Text"), tr("%1 already exists.").arg(name));
+		return;
+	}
+	QDir().mkpath(QFileInfo(path).absolutePath());
+	QFile f(path);
+	if (!f.open(QIODevice::WriteOnly)) {
+		QMessageBox::warning(this, tr("New File from Text"), tr("Could not create %1").arg(QDir::toNativeSeparators(path)));
+		return;
+	}
+	f.write(text.toUtf8());
+	f.close();
+	emit fileActivated(path);
+	revealFile(path);
+}
+
+void ExplorerPanel::copyFiles(Root *root)
+{
+	QList<QUrl> urls;
+	QStringList paths;
+	for (const QModelIndex &index : root->tree->selectionModel()->selectedRows()) {
+		urls << QUrl::fromLocalFile(pathOf(root, index));
+		paths << QDir::toNativeSeparators(pathOf(root, index));
+	}
+	if (urls.isEmpty()) {
+		return;
+	}
+	auto *data = new QMimeData;
+	data->setUrls(urls);
+	data->setText(paths.join(QLatin1Char('\n')));
+	QApplication::clipboard()->setMimeData(data);
+}
+
+void ExplorerPanel::pasteFiles(const QString &directory)
+{
+	const QMimeData *data = QApplication::clipboard()->mimeData();
+	if (!data || !data->hasUrls() || directory.isEmpty()) {
+		return;
+	}
+	QString last;
+	for (const QUrl &url : data->urls()) {
+		const QFileInfo source(url.toLocalFile());
+		if (!url.isLocalFile() || !source.exists()) {
+			continue;
+		}
+		// "name copy.ext", "name copy 2.ext" … when the name is taken (pasting next to itself).
+		QString target = QDir(directory).filePath(source.fileName());
+		for (int n = 1; QFileInfo::exists(target); ++n) {
+			const QString base = source.isDir() ? source.fileName() : source.completeBaseName();
+			const QString suffix = source.isDir() || source.suffix().isEmpty() ? QString() : QLatin1Char('.') + source.suffix();
+			target = QDir(directory).filePath(n == 1 ? tr("%1 copy%2").arg(base, suffix) : tr("%1 copy %2%3").arg(base).arg(n).arg(suffix));
+		}
+		bool ok = true;
+		if (source.isDir()) {
+			if (QDir(target).absolutePath().startsWith(source.absoluteFilePath() + QLatin1Char('/'))) {
+				continue; // into itself
+			}
+			const QDir from(source.absoluteFilePath());
+			QDirIterator it(from.path(), QDir::AllEntries | QDir::Hidden | QDir::NoDotAndDotDot, QDirIterator::Subdirectories);
+			ok = QDir().mkpath(target);
+			while (ok && it.hasNext()) {
+				const QString path = it.next();
+				const QString dest = QDir(target).filePath(from.relativeFilePath(path));
+				ok = QFileInfo(path).isDir() ? QDir().mkpath(dest) : QFile::copy(path, dest);
+			}
+		} else {
+			ok = QFile::copy(source.absoluteFilePath(), target);
+		}
+		if (!ok) {
+			QMessageBox::warning(this, tr("Paste"), tr("Could not copy %1 to %2").arg(source.fileName(), QDir::toNativeSeparators(directory)));
+			return;
+		}
+		last = target;
+	}
+	if (!last.isEmpty()) {
+		revealFile(last);
+	}
+}
+
 void ExplorerPanel::showContextMenu(Root *root, const QPoint &pos)
 {
 	AnimatedTree *tree = root->tree;
@@ -580,14 +909,58 @@ void ExplorerPanel::showContextMenu(Root *root, const QPoint &pos)
 	menu.addAction(RYTE_THEME.icon(QStringLiteral("plus")), tr("New File…"), this, [this, dir] { createEntry(dir, false); });
 	menu.addAction(RYTE_THEME.icon(QStringLiteral("folder")), tr("New Folder…"), this, [this, dir] { createEntry(dir, true); });
 	menu.addSeparator();
+	if (index.isValid() && !isDir(root, index)) {
+		menu.addAction(tr("Duplicate"), this, [this, root, path] { duplicateEntry(root, path); });
+	}
+	if (index.isValid() && isDir(root, index)) {
+		menu.addAction(tr("Expand All"), this, [this, root, index] { setExpandedRecursively(root, index, true); });
+		menu.addAction(tr("Collapse All"), this, [this, root, index] { setExpandedRecursively(root, index, false); });
+		const bool favorite = QSettings().value(QStringLiteral("explorer/favorites")).toStringList().contains(path);
+		menu.addAction(favorite ? tr("Remove from Favorites") : tr("Add to Favorites"), this, [this, path, favorite] { setFavorite(path, !favorite); });
+	}
+	const QStringList selection = selectedPaths(root);
+	const QStringList targets = selection.contains(path) ? selection : QStringList { path };
+	QStringList targetFiles;
+	for (const QString &t : targets) {
+		if (QFileInfo(t).isFile()) {
+			targetFiles << t;
+		}
+	}
+	if (!targetFiles.isEmpty()) {
+		QMenu *convert = menu.addMenu(tr("Convert %n File(s)", nullptr, int(targetFiles.size())));
+		convert->addAction(tr("Line Endings to LF"), this, [this, targetFiles] { convertFiles(targetFiles, QStringLiteral("lf"), QString()); });
+		convert->addAction(tr("Line Endings to CRLF"), this, [this, targetFiles] { convertFiles(targetFiles, QStringLiteral("crlf"), QString()); });
+		convert->addAction(tr("Encoding to UTF-8"), this, [this, targetFiles] { convertFiles(targetFiles, QString(), QStringLiteral("utf8")); });
+	}
 	if (index.isValid()) {
 		menu.addAction(tr("Rename"), this, [tree, index] { tree->edit(index); });
 		menu.addAction(RYTE_THEME.icon(QStringLiteral("trash")), tr("Move to Trash"), this, [this, path] {
 			if (!Settings::boolValue("files.confirmDelete")
 				|| QMessageBox::question(this, tr("Move to Trash"), tr("Move '%1' to the trash?").arg(QFileInfo(path).fileName())) == QMessageBox::Yes) {
-				QFile::moveToTrash(path);
+				trash({ path });
 			}
 		});
+		// Git: ignore this file, every file with its extension, or the folder.
+		auto &git = GitService::instance();
+		const QString rel = git.isRepository() ? QDir(git.root()).relativeFilePath(path) : QString();
+		if (!rel.isEmpty() && !rel.startsWith(QLatin1String(".."))) {
+			QMenu *ignore = menu.addMenu(RYTE_THEME.icon(QStringLiteral("git")), tr("Add to .gitignore"));
+			const QFileInfo info(path);
+			ignore->addAction(QStringLiteral("/") + rel + (info.isDir() ? QStringLiteral("/") : QString()), this,
+				[this, rel, dir = info.isDir()] { addToGitIgnore(QStringLiteral("/") + rel + (dir ? QStringLiteral("/") : QString())); });
+			if (!info.isDir() && !info.suffix().isEmpty()) {
+				const QString pattern = QStringLiteral("*.") + info.suffix();
+				ignore->addAction(tr("All %1 Files").arg(pattern), this, [this, pattern] { addToGitIgnore(pattern); });
+			}
+			if (!info.isDir() && QFileInfo(rel).path() != QLatin1String(".")) {
+				const QString folder = QStringLiteral("/") + QFileInfo(rel).path() + QStringLiteral("/");
+				ignore->addAction(tr("Folder %1").arg(folder), this, [this, folder] { addToGitIgnore(folder); });
+			}
+			if (info.isDir()) {
+				const QString anywhere = info.fileName() + QStringLiteral("/");
+				ignore->addAction(tr("Every Folder Named %1").arg(anywhere), this, [this, anywhere] { addToGitIgnore(anywhere); });
+			}
+		}
 		menu.addSeparator();
 	}
 	if (index.isValid() && !isDir(root, index)) {
@@ -603,8 +976,20 @@ void ExplorerPanel::showContextMenu(Root *root, const QPoint &pos)
 		menu.addAction(RYTE_THEME.icon(QStringLiteral("eye")), tr("Open Preview"), this, [this, path] { emit previewRequested(path); });
 		menu.addSeparator();
 	}
+	if (index.isValid()) {
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("copy")), tr("Copy"), this, [this, root] { copyFiles(root); });
+	}
+	if (const QMimeData *clip = QApplication::clipboard()->mimeData(); clip && clip->hasUrls()) {
+		menu.addAction(tr("Paste"), this, [this, dir] { pasteFiles(dir); });
+	}
 	menu.addAction(tr("Copy Path"), this, [path] { QApplication::clipboard()->setText(QDir::toNativeSeparators(path)); });
 	menu.addAction(tr("Copy Relative Path"), this, [rootPath, path] { QApplication::clipboard()->setText(QDir(rootPath).relativeFilePath(path)); });
+	if (QFileInfo(path).isFile()) {
+		menu.addAction(tr("Copy File Contents"), this, [this, path] { emit copyContentsRequested(path); });
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("folder-open")), tr("Open with Default Application"), this, [path] {
+			QDesktopServices::openUrl(QUrl::fromLocalFile(path));
+		});
+	}
 #ifdef Q_OS_MACOS
 	menu.addAction(tr("Reveal in Finder"), this, [path] { QProcess::startDetached(QStringLiteral("open"), { QStringLiteral("-R"), path }); });
 #elif defined(Q_OS_WIN)
@@ -625,3 +1010,42 @@ void ExplorerPanel::showContextMenu(Root *root, const QPoint &pos)
 }
 
 std::function<void(QMenu *menu, const QString &path, bool folder)> ExplorerPanel::contextMenuHook;
+
+void ExplorerPanel::trash(const QStringList &paths)
+{
+	QStringList originals;
+	QStringList inTrash;
+	for (const QString &path : paths) {
+		QString where;
+		if (QFile::moveToTrash(path, &where)) {
+			originals << path;
+			inTrash << where;
+		}
+	}
+	if (!originals.isEmpty()) {
+		emit movedToTrash(originals, inTrash);
+	}
+}
+
+void ExplorerPanel::addToGitIgnore(const QString &pattern)
+{
+	auto &git = GitService::instance();
+	QFile f(QDir(git.root()).filePath(QStringLiteral(".gitignore")));
+	// Keep the file ending with a newline before appending.
+	QByteArray existing;
+	if (f.open(QIODevice::ReadOnly)) {
+		existing = f.readAll();
+		f.close();
+	}
+	if (existing.split('\n').contains(pattern.toUtf8())) {
+		return;
+	}
+	if (f.open(QIODevice::Append)) {
+		if (!existing.isEmpty() && !existing.endsWith('\n')) {
+			f.write("\n");
+		}
+		f.write(pattern.toUtf8() + '\n');
+		f.close();
+		git.scheduleRefresh();
+	}
+}

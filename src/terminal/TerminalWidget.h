@@ -1,10 +1,16 @@
 #pragma once
 
 #include <QElapsedTimer>
+#include <QProcessEnvironment>
+#include <QSet>
 #include <QPointer>
 #include <QWidget>
 
 class Pty;
+class QFrame;
+class QLabel;
+class QLineEdit;
+class QToolButton;
 class SimpleTerminal;
 class TerminalView;
 
@@ -38,15 +44,36 @@ public:
 	QString lastCommandOutput() const { return m_lastOutput; }
 	QString title() const { return m_title; }
 	void startShell();
+	// How long the last finished command ran.
+	qint64 lastDurationMs() const { return m_lastDuration; }
+	// Shell name for an idle shell, the running program's name (npm, python …) while busy.
+	QString programName() const;
+	bool isShellIdle() const; // an interactive shell waiting at its prompt
+	TerminalView *view() const { return m_view; }
+	// The environment new terminals and commands get (Terminal: Show Environment).
+	static QProcessEnvironment environment();
+	// Commands of this terminal (shell integration).
+	void copyCommand(int index, bool output);
+	void rerunCommand(int index);
+	bool scrollToCommand(int direction);
+	// Find in the output (Ctrl+F in the terminal), and everything it shows as plain text.
+	void showFind();
+	QString contents() const;
 
 signals:
 	void commandFinished(const QString &command, int exitCode);
 	void titleChanged(const QString &title);
 	void openFileRequested(const QString &path, int line, int column);
 	void openUrlRequested(const QString &url);
+	// A program printed the address of a local server (once per port).
+	void serverDetected(const QString &url);
+	void busyChanged();
 
 protected:
 	void showEvent(QShowEvent *event) override;
+	void resizeEvent(QResizeEvent *event) override;
+	void paintEvent(QPaintEvent *event) override;
+	void mousePressEvent(QMouseEvent *event) override;
 
 private:
 	enum class Session { None, Shell, Command };
@@ -54,6 +81,9 @@ private:
 	void sessionFinished(int exitCode);
 	void showContextMenu(const QPoint &globalPos);
 	QString captureOutput() const;
+	bool confirmDangerousCommand();
+	void scanForServers(const QByteArray &data);
+	void showCommandMenu(int index, const QPoint &globalPos);
 
 	TerminalView *m_view = nullptr;
 	SimpleTerminal *m_simple = nullptr;
@@ -68,4 +98,14 @@ private:
 	QElapsedTimer m_timer;
 	QString m_title;
 	bool m_reservedForCommand = false;
+	qint64 m_lastDuration = 0;
+	QSet<int> m_announcedPorts;
+	QByteArray m_scanTail;
+	// TerminalFind.cpp
+	void positionFind();
+	void updateFindCount();
+	QFrame *m_findBar = nullptr;
+	QLineEdit *m_findInput = nullptr;
+	QLabel *m_findCount = nullptr;
+	QToolButton *m_findCase = nullptr;
 };

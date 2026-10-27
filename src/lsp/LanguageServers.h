@@ -63,6 +63,8 @@ signals:
 	void statusChanged(const QString &serverId, const QString &status);
 	void logMessage(const QString &message);
 	void notify(const QString &message);
+	// A download for an install: bytes so far and in all (0 when unknown).
+	void downloadProgress(qint64 received, qint64 total);
 
 private:
 	void connectSettings();

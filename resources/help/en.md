@@ -29,7 +29,7 @@ The window is made of rounded panels:
 
 - **Activity bar** (far left): Explorer, Search, Source Control, Project, Run and Debug, and at the bottom the Theme Studio and Settings. Click the active icon again to hide the side bar.
 - **Primary side bar**: shows the view picked in the activity bar.
-- **Editor area**: tabs of open files. Split it with Ctrl+\ to see files side by side; each split is an *editor group* (up to *Maximum Editor Groups*).
+- **Editor area**: tabs of open files. Split it with Ctrl+\ to see files side by side; each split is an *editor group* (up to *Maximum Editor Groups*). Drag a tab or files to the left, right, top or bottom edge of an editor to split it there.
 - **Secondary side bar**: the Outline of the current file.
 - **Panel**: Terminal, Output, Problems, References and Debug Console.
 - **Status bar**: Git branch, problems, cursor position, indentation, encoding, language, Python interpreter, language server state and theme. Click an item to act on it.
@@ -40,9 +40,16 @@ The four buttons at the top right toggle the primary side bar (Ctrl+B), the pane
 
 ## Tabs
 
-Drag tabs to reorder them. Right-click a tab for Close, Close Others, Split Right, Copy Path and Reveal in Explorer. A dot (●) marks unsaved changes. Ctrl+Tab and Ctrl+Shift+Tab switch tabs; Ctrl+W closes one.
+Drag tabs to reorder them, or drag one out of the tab bar onto another group to move it there, or onto an edge of an editor to split. Right-click a tab for Close, Close Others, Split Right, Copy Path and Reveal in Explorer. A dot (●) marks unsaved changes. Ctrl+PgDown and Ctrl+PgUp switch tabs; Ctrl+W closes one.
 
 Ctrl+K Ctrl+W closes all editors and Ctrl+K U closes the saved ones. **Ctrl+Shift+T** reopens the editor you closed last. **Ctrl+R** (Open Recent) lists recent folders and files; File › New Window (Ctrl+Shift+N) opens another window.
+
+## Recent locations, scratch tabs and unsaved changes
+
+- **Ctrl+Tab** (Control+Tab on macOS) lists the places you edited last, with a preview of the code. Keep Ctrl held and press Tab to move down the list (Shift+Tab up); let go to jump there.
+- **Scratch tabs** (File › New Scratch Tab…) are notes RYTE keeps for you without a file. Pick a language for syntax colors; they come back after a restart. *Open Scratch Tab…* lists them and *Delete Scratch Tab* removes one.
+- **Hot exit**: RYTE closes without asking about unsaved changes and brings them back the next time it starts, untitled files included (*Files › Hot Exit*).
+- **Drag and drop**: drop files on an editor to open them, on an edge to open them in a new split. Hold **Shift** while dropping to insert their paths (relative to the file) at that spot instead; drop files on the terminal to type their quoted paths.
 
 ## Command Palette and Quick Open
 
@@ -50,6 +57,8 @@ Ctrl+K Ctrl+W closes all editors and Ctrl+K U closes the saved ones. **Ctrl+Shif
 - **Ctrl+Shift+P** — run any command.
 - **Ctrl+Shift+O** — jump to a symbol (function, class…) in the current file.
 - **Ctrl+G** — go to a line.
+- Type only the first consonants of Korean words to find them: `ㅍㅇㅇㄱ` finds *파일 열기* (in the command palette, Quick Open and Settings).
+- While you record a shortcut, and in the command palette when the UI is not Korean, the input method switches to English and back afterwards (*Workbench › Switch to English Input*).
 
 The search box at the top of the window (the *command center*) opens Quick Open too.
 
@@ -122,9 +131,107 @@ While you scroll, the lines that open the current class, function and blocks sta
 
 ## Encodings, line endings and EditorConfig
 
-- Click the encoding in the status bar to **Reopen with Encoding** or **Save with Encoding**: UTF-8, UTF-8 with BOM, UTF-16, EUC-KR/CP949, Shift JIS, GBK, Big5, Windows code pages and more. Files that are not valid UTF-8 open with the system's encoding when *Guess Encoding* is on.
+- Click the encoding in the status bar to **Reopen with Encoding** or **Save with Encoding**: UTF-8, UTF-8 with BOM, UTF-16, EUC-KR/CP949, Shift JIS, GBK, Big5, Windows code pages and more. With *Guess Encoding* on, a file that is not valid UTF-8 opens in the encoding its bytes fit best (an old Korean file made on Windows opens as EUC-KR / CP949), and a notice says so.
 - Click LF/CRLF to change the line endings and the indentation item to switch between tabs and spaces, change the size or detect it again.
 - **.editorconfig** files are followed: `indent_style`, `indent_size`, `tab_width`, `end_of_line`, `charset`, `trim_trailing_whitespace` and `insert_final_newline` (*Files › EditorConfig*).
+
+# Everyday Conveniences
+
+## Tabs and groups
+
+- A click in the explorer opens a **preview tab** (title in italics) that the next click reuses; double-click, edit or press Ctrl+K Enter to keep it (*Workbench › Preview Tabs*).
+- Middle-click closes a tab; double- or middle-click the empty tab row for a new file. Ctrl/⌘+click and Shift+click select several tabs to close or drag together.
+- Files with the same name show the folder that tells them apart (`index.ts · src`). Hover a tab to see the first lines of the file.
+- Right-click a tab for a **tab color**, *Lock Group* (new editors open elsewhere), *Open in New Window* (or drag the tab out of the window) and *Split Down*. Pinned tabs show only their icon.
+- The ▾ button lists a group's tabs. Ctrl+1…9 go to a tab (9 is the last). Double-click the line between groups to make them equal; *Flip Editor Layout* (Shift+Alt+0) swaps rows and columns.
+- *Workbench* settings: wrap tabs onto several rows, same-width tabs, a limit on open editors, enlarge the active group. The split layout comes back after a restart, and Ctrl+Shift+T reopens a closed group.
+
+## Typing helpers
+
+- Brackets and quotes closed for you are faded until you type past them; the { } button in the status bar turns auto-closing on and off.
+- Enter inside a string splits it the way the language joins strings; Enter in a comment continues it. Blank lines lose the indentation you left on them.
+- Ctrl+; adds or removes `;` at the end of the lines. *Toggle Trailing Commas* and *Reindent Selection* tidy lists and pasted blocks.
+- Well-known typos are fixed as you type (`teh` → `the`); Undo brings back what you typed. Add your own in *Editor › Own Typo Corrections*.
+- *Editor › Undo Steps* undoes word by word or by pauses; *File › Undo History…* goes back to any step. *Revert File* can itself be undone.
+- The **AB** button in Replace keeps the case: `foo` → `bar`, `Foo` → `Bar`, `FOO` → `BAR`.
+
+## Copy and paste
+
+- Ctrl+C without a selection flashes the copied line. Copied code keeps its syntax colors in documents and mail. *Copy Without Indentation* and *Copy Reference…* (path:line, Markdown, remote link) are in Tools › Files.
+- After a paste, a small button offers: plain text, adjusted or original indentation, as a string, or **JSON as types** (TypeScript, Python, Go, Rust, C#, Java, Kotlin, Swift, C++).
+- In Markdown, pasting a link over selected text makes `[text](link)`, spreadsheet cells become a table and formatted web text becomes Markdown.
+- Files copied in the file manager paste as relative paths in the editor and as files in the explorer (Ctrl+C / Ctrl+V there copies files).
+
+## More copy, paste and drag
+
+- With several cursors, pasting as many lines as there are cursors gives each cursor its own line. A pasted screenshot in Markdown asks for a file name; pasted text that looks like a password or API key gets a warning.
+- **Alt+drop** a source file on code to insert its `#include` / `import` / `require` line; images dropped on HTML or CSS become `<img>` / `url()`. Dragging selected text shows where it lands; hold Alt to copy instead of move. A tab dragged onto the terminal types its path, onto Finder / Explorer it copies the file. Text dragged onto an explorer folder becomes a new file.
+- **Color codes** (`#e53935`, `rgb()`, `hsl()`) show a small swatch in front; click it to pick a color and the code follows, in the same notation (*Editor › Color Swatches*).
+
+## Finding your way
+
+- Ctrl+F with several lines selected searches only inside them (≡). The find bar shows `3 / 27`, the scroll bar marks matches and problems, and hovering the scroll bar previews the code there. The find bar can be dragged and keeps its options per file. Escape twice clears the highlights.
+- After going to a definition, `← file:line` in the status bar takes you back; click `Ln, Col` to go to a line. F8 / Shift+F8 show the problem under its line. Alt+F3 / Shift+Alt+F3 jump to the next / previous use of the word.
+- Ctrl+P lists recent files first and understands `main.cpp:42` and `main.cpp@run`, or folder pieces like `ui/main`. In Go to Symbol (Ctrl+Shift+O), `:` groups by kind. Ctrl+Shift+; puts the keyboard in the breadcrumbs. A click on a sticky-scroll line goes to the end of that block, Ctrl+click to its start.
+- Search (Ctrl+Shift+F) has chips for open files, changed files and the current folder; double-click a result to change that line in place. Lines you changed since opening the file have a thin mark in the gutter.
+
+## Files
+
+- In the explorer, type to jump to a name (Korean initial consonants too) and press **Space** for a preview without a tab. New files suggest the folder's usual extension; renaming selects the name without the extension. Right-click: *Duplicate*, *Expand / Collapse All*, *Add to Favorites*, *Convert* line endings or encoding. The header buttons collapse folders, show hidden and excluded files, follow the active file and change the sort order (also by size). Select several files for a bar with Copy, Compare, Stage and Trash. Files changed in the last minutes get a dot.
+- Renaming a file offers to update the import lines that name it. Opening a file outside the workspace offers to add its folder. Large files can open read-only. Read-only files show 🔒 and save with *Save As*. If a file changes on disk while you have unsaved edits, a bar offers Compare, Keep Mine and Use Disk Version. Saving recreates a deleted folder.
+
+## More editing helpers
+
+- **Ctrl+Alt+'** cycles the quotes of the string at the cursor (' → " → `), fixing the escapes. *Change Surrounding Brackets or Quotes…* swaps `( )` for `[ ]`, `" "` and so on; *Remove Surrounding Brackets or Quotes* takes them away. **Ctrl+Alt+I** selects inside the nearest brackets or quotes, and again takes the brackets too.
+- **Ctrl+Alt+T** (*Toggle Value*) flips the value at the cursor: `true` ↔ `false`, `on` ↔ `off`, `left` ↔ `right`, `==` ↔ `!=`, `&&` ↔ `||` … (add your own in *Editor › Own Values to Toggle*). *Duplicate and Comment Out* keeps a commented copy of the lines above them. *Surround With…* wraps the selected lines in `if`, `for`, `try`, a region or a tag for the file's language.
+- **Macros**: Ctrl+Alt+R starts and stops recording what you type in the editor (the status bar shows ● while recording), Ctrl+Alt+P plays it back as one undo step.
+- Moving: Ctrl+Alt+← / → (⌃⌥ on macOS) move by parts of camelCase and snake_case words, with Shift to select and Backspace / Delete to delete. Ctrl+↑ / ↓ (⌃PageUp / ⌃PageDown on macOS) scroll one line without moving the cursor. Ctrl+K L puts the cursor line in the center, then at the top, then at the bottom. Go to Line (Ctrl+G) also takes `50%`, `+10`, `-5` and `$`.
+- Folding: Ctrl+K Ctrl+1 … 5 fold that level, Ctrl+K Ctrl+/ folds block comments, Ctrl+K Ctrl+- folds everything except around the cursor, Ctrl+K Ctrl+L toggles the fold at the cursor. Ctrl+K Ctrl+P goes to the line that opens the enclosing block.
+- Go: Alt+F5 / Shift+Alt+F5 to the next / previous changed lines (Git), Ctrl+F8 / Ctrl+Shift+F8 to the next / previous error only, **Alt+O** switches between a C/C++ header and its source, *Go to Test or Implementation File* between `foo.ts` and `foo.test.ts`, `util.py` and `test_util.py` …
+- Settings: *Move Down After Commenting*, *Format on Paste*, *Trim Only Lines You Changed*, *Number Conversions on Hover* (hex, binary, octal and character of a number), *Focus Mode* (dims all but the block around the cursor).
+
+## Files, terminal and Git, more
+
+- File menu: *New File from Clipboard* (the language is guessed), *New File Next to Active File…*, *Reopen Closed Editor…* (a list), *Open with Default Application*, *Copy File Contents* (also on tabs and in the Explorer), *Compare Selection with Clipboard*, *Print…* and *Export as HTML…*. Saving an untitled file suggests a name from its first heading, class or line.
+- Edit › *Copy Code as Image* / *Save Code as Image…* draw the selection (or a short file) with its colors. View › *Toggle Always on Top*, *Toggle Maximized Panel* (or double-click a panel tab).
+- In the terminal, **Ctrl+F** finds in the output, scrollback included. *Terminal: Open Output in Editor*, *Save Output As…* and *Insert Active File Path* are in the Terminal menu.
+- The status bar shows who last changed the cursor's line and when (click it for the commit). Git menu: *Show Commit of Current Line*, *Copy Commit Hash of Current Line*, *Stage / Unstage Current File*, *Discard Changes in Current File*, *Stage Selected Lines* (only the changes touching the selection), *Compare File with Branch…*. Edit › *Fix All* asks the language server for its automatic fixes.
+
+## Status bar, palette and panels
+
+- Selecting a word shows how often it appears in the file. *Focus Timer: Start / Stop* counts down 25 minutes of focus, then a break (lengths in *Workbench*); click the time for options.
+- In the command palette, `=` and a calculation (`=1920/3`) shows the result; Enter copies it.
+- Find (Ctrl+F): **Alt+Enter** puts a cursor on every match; ⋯ copies the matches or the matching lines. The Problems panel has a filter, an errors-only button and *Copy All Problems*; the Output panel's right-click menu opens it in an editor, copies it all, wraps lines or clears it.
+- *Go › Name This Bookmark…* gives a bookmark a name that the bookmark list shows.
+
+# Data, HTTP, Tests and Sessions
+
+## Tables, JSON trees, bytes and databases
+
+- *View › Open as Table (CSV / TSV)* shows the active file as a table next to it. Sort by clicking a header (numbers sort as numbers), filter all or one column, change the delimiter and whether the first row is a header. Editing a cell changes only that field in the file; the status shows the sum and average of selected numbers. *Copy as TSV* and *Show Row in the Source* are in the right-click menu.
+- *View › Open as Tree (JSON)* shows JSON (comments and trailing commas allowed) as a tree. Search with next / previous, copy the path (`$.items[0].name`), value or key, edit a value, or jump to it in the source. While the text is invalid the last good tree stays and the error is shown.
+- Binary files open in the **hex editor** (also *Open in Hex Editor* on any file). Type hex digits or, after **Tab**, text; changed bytes are colored until saved. Ctrl+F finds hex or text, Ctrl+G goes to an offset; the inspector reads the bytes at the cursor as integers, floats and UTF-8 in little or big endian. Files over 512 MB open read-only.
+- `.db`, `.sqlite` and `.sqlite3` files open as a **database**: tables, views and indexes with row counts; the Data tab filters with a WHERE clause and edits rows (*Save Changes* / *Revert*), Structure shows the columns and SQL, and the SQL tab runs the statement at the cursor with **Ctrl+Enter**.
+
+## HTTP requests
+
+- In a `.http` or `.rest` file, write `METHOD URL`, headers, a blank line and a body; separate requests with `###`. `@name = value` defines a variable used as `{{name}}`; `{{$uuid}}`, `{{$timestamp}}`, `{{$randomInt}}`, `{{$processEnv NAME}}` and `{{$dotenv NAME}}` are built in, and `< file.json` sends a file as the body.
+- Press ▶ in the top-right of the editor or **Ctrl+Alt+Enter** to send the request at the cursor. The response opens beside it with status, time and size; JSON is formatted and images are shown. *Copy Request as curl* and *Paste curl as Request* convert both ways.
+
+## Git graph and interactive rebase
+
+- *Git › Show Graph* draws the branches as lanes with branch and tag labels. Search, show all branches or only the current one, and pick a commit to see its message and changed files (double-click a file for its diff). Right-click a commit to check it out, create a branch or tag, cherry-pick, revert, reset (soft / mixed / hard) or start a rebase from it.
+- *Git › Interactive Rebase…* lists the commits after the chosen base. Change each action (pick, reword, squash, fixup, drop) with the combo box or the keys p r s f d, and move commits with **Alt+↑ / ↓**. Uncommitted changes are put aside and brought back. When a conflict stops the rebase, resolve it and use *Continue Rebase*, *Skip Commit in Rebase* or *Abort Rebase*.
+
+## Scripts and tests
+
+- The Explorer's **SCRIPTS** section lists the scripts of package.json (run with npm, pnpm, yarn or bun, matching the lock file), Makefile, justfile, Taskfile, composer.json and deno.json, plus cargo and go commands. Double-click to run in the terminal; *Run Script…* picks one from the palette.
+- The **Testing** panel finds pytest, Go, Rust, Jest / Vitest and CTest tests. Run all, a file or one test, *Run Failed Tests* again, and select a test to see its output. When a run ends, a notification gives the counts.
+
+## Sessions
+
+- *File › Sessions › Save Tabs As…* saves the open tabs and layout under a name; *Switch…* closes the tabs and opens the session's, *Delete…* removes one.
+- With *Tabs Follow the Git Branch* (on by default), switching branches remembers the tabs of the branch you leave and reopens the ones you had on the other branch.
 
 # Tools Menu
 
@@ -282,6 +389,7 @@ Auto fetch, pull with rebase, commit message length warnings and more are in Set
 - **Stash**: Git menu › Stash, Stash (Include Untracked), Pop Latest Stash, and Apply / Pop / Drop Stash… to pick one. *Git: Checkout to…* switches to a branch or creates a new one.
 - **Merge conflicts**: conflict blocks are highlighted with *Accept Current Change | Accept Incoming Change | Accept Both Changes | Compare Changes* above them. The Git menu also accepts all of one side and goes to the next or previous conflict.
 - Click a changed file to open it in the diff editor.
+- Click the branch (for example `main*`) in the status bar to see the changed files with their added and removed lines; click one to open its diff.
 
 # Search
 
@@ -333,7 +441,7 @@ Audio and video files play inside RYTE.
 
 # Markdown Preview
 
-With a Markdown file open, Ctrl+Shift+V opens a live preview beside it. Font, size and margins are in Settings › Markdown.
+With a Markdown file open, Ctrl+Shift+V opens a live preview beside it. Font, size and margins are in Settings › Markdown. Paste a screenshot or drop image files into a Markdown file to save them in an `assets/` folder next to it and insert `![](assets/…)` links (*Markdown › Image Folder*).
 
 # HTML Preview
 

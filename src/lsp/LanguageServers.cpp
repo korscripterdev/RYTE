@@ -588,6 +588,7 @@ void LanguageServers::download(const QUrl &url, const QString &destination, std:
 	emit logMessage(tr("Downloading %1").arg(url.toString()));
 	connect(reply, &QNetworkReply::readyRead, this, [reply, file] { file->write(reply->readAll()); });
 	connect(reply, &QNetworkReply::downloadProgress, this, [this, url](qint64 received, qint64 total) {
+		emit downloadProgress(received, total);
 		if (total > 0 && received == total) {
 			emit logMessage(tr("Downloaded %1 MB").arg(total / 1048576.0, 0, 'f', 1));
 		}

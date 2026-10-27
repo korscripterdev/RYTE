@@ -1,5 +1,7 @@
 // IntelliSense (the suggest widget) and inline suggestions (ghost text).
 #include "editor/CodeEditor.h"
+
+#include "core/Hangul.h"
 #include "extensions/ExtensionManager.h"
 
 #include "core/Settings.h"
@@ -258,6 +260,7 @@ QList<SuggestWidget::Entry> CodeEditor::wordEntries(const QString &prefix) const
 			kinds.insert(word, kind);
 		}
 	};
+	const bool hangulWords = Settings::boolValue("editor.suggest.hangulWords");
 	const auto scan = [&](const QString &text, bool current) {
 		auto it = wordRe.globalMatch(text);
 		int count = 0;
@@ -269,6 +272,12 @@ QList<SuggestWidget::Entry> CodeEditor::wordEntries(const QString &prefix) const
 				continue; // the word being typed
 			}
 			setKind(w, 1);
+			// "파일을" also offers "파일".
+			if (hangulWords && w.size() > 1 && Hangul::isSyllable(w.back())) {
+				if (const int particle = Hangul::particleLength(w)) {
+					setKind(w.left(w.size() - particle), 1);
+				}
+			}
 			if (current) {
 				const int d = qAbs(int(m.capturedStart()) - caretPos);
 				const auto old = locality.constFind(w);
@@ -342,7 +351,7 @@ QList<SuggestWidget::Entry> CodeEditor::wordEntries(const QString &prefix) const
 	}
 	const QSet<QString> keywords(Languages::keywords(*m_lang).cbegin(), Languages::keywords(*m_lang).cend());
 	for (auto it = kinds.constBegin(); it != kinds.constEnd(); ++it) {
-		if (keywords.contains(it.key()) || it.key() == prefix) {
+		if (keywords.contains(it.key()) || it.key() == prefix || (!hangulWords && Hangul::hasHangul(it.key()))) {
 			continue;
 		}
 		SuggestWidget::Entry e;

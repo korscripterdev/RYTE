@@ -73,6 +73,9 @@ namespace Languages {
 
 KSyntaxHighlighting::Repository &repository();
 const LanguageDef &forFile(const QString &filePath);
+// The theme color key of a file's icon (LanguageDef::iconColorKey) without loading the
+// syntax definition; cheap enough to call while painting the explorer.
+QString iconColorKeyForFile(const QString &filePath);
 const LanguageDef &byId(const QString &idOrName);
 const LanguageDef &plainText();
 QList<const LanguageDef *> all(); // every visible language, sorted by name

@@ -150,6 +150,16 @@ void TimelineView::showMenu(const QPoint &pos)
 		menu.addAction(tr("Delete All Local History of This File"), this, [this] { LocalHistory::clear(m_path); });
 	} else {
 		const QString hash = item->data(0, HashRole).toString();
+		// This file as it was in that commit (other files stay as they are).
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("undo")), tr("Restore This Version of the File"), this, [this, hash] {
+			const QString path = m_path;
+			QPointer<TimelineView> self(this);
+			GitService::instance().showFile(hash, path, [self, path](bool ok, QByteArray data) {
+				if (self && ok) {
+					emit self->restoreRequested(path, data);
+				}
+			});
+		});
 		menu.addAction(RYTE_THEME.icon(QStringLiteral("copy")), tr("Copy Commit ID"), this, [hash] { QApplication::clipboard()->setText(hash); });
 	}
 	menu.exec(viewport()->mapToGlobal(pos));

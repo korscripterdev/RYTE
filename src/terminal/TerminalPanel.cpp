@@ -1,9 +1,13 @@
 #include "terminal/TerminalPanel.h"
 
+#include "core/Settings.h"
+#include "terminal/TerminalView.h"
 #include "terminal/TerminalWidget.h"
 #include "theme/ThemeManager.h"
 
+#include <QDir>
 #include <QEvent>
+#include <QFileInfo>
 #include <QHBoxLayout>
 #include <QInputDialog>
 #include <QListWidget>
@@ -46,17 +50,46 @@ TerminalPanel::TerminalPanel(QWidget *parent)
 	auto *add = sideButton(QStringLiteral("plus"), tr("New Terminal (Ctrl+Shift+`)"), m_side);
 	auto *split = sideButton(QStringLiteral("split"), tr("Split Terminal (Ctrl+Shift+5)"), m_side);
 	auto *kill = sideButton(QStringLiteral("trash"), tr("Kill Terminal"), m_side);
+	auto *last = sideButton(QStringLiteral("chevron-up"), tr("Scroll to the Start of the Last Command"), m_side);
+	connect(last, &QToolButton::clicked, this, [this] {
+		if (m_active && m_active->view()) {
+			const auto &marks = m_active->view()->commandMarks();
+			for (int i = int(marks.size()) - 1; i >= 0; --i) {
+				const int line = m_active->view()->lineOf(marks.at(i).prompt);
+				if (marks.at(i).output >= 0 && line >= 0) {
+					m_active->view()->scrollToLine(line, true);
+					break;
+				}
+			}
+		}
+	});
 	buttons->addWidget(add);
 	buttons->addWidget(split);
 	buttons->addWidget(kill);
+	buttons->addWidget(last);
 	buttons->addStretch();
 	side->addLayout(buttons);
+	// "cd" to the active editor's folder when the shell is somewhere else.
+	m_cdButton = new QToolButton(m_side);
+	m_cdButton->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+	m_cdButton->setIcon(RYTE_THEME.icon(QStringLiteral("folder")));
+	m_cdButton->setIconSize(QSize(13, 13));
+	m_cdButton->setAutoRaise(true);
+	m_cdButton->hide();
+	side->addWidget(m_cdButton);
+	connect(m_cdButton, &QToolButton::clicked, this, [this] {
+		if (m_active && m_active->isShellIdle() && !m_suggested.isEmpty()) {
+			m_active->sendInput(QStringLiteral("cd ") + TerminalView::quotePath(QDir::toNativeSeparators(m_suggested)) + QLatin1Char('\n'));
+			m_active->focusInput();
+		}
+		m_cdButton->hide();
+	});
 	m_list = new QListWidget(m_side);
 	m_list->setFrameShape(QFrame::NoFrame);
 	m_list->setContextMenuPolicy(Qt::CustomContextMenu);
 	side->addWidget(m_list, 1);
 	side->addStretch(); // keeps the buttons at the top while the list is hidden
-	m_side->setFixedWidth(104);
+	m_side->setFixedWidth(130);
 	layout->addWidget(m_side);
 
 	connect(add, &QToolButton::clicked, this, [this] { newTerminal(false)->focusInput(); });
@@ -124,9 +157,24 @@ TerminalWidget *TerminalPanel::newTerminal(bool split)
 		emit commandCompleted(command, code, terminal->lastCommandOutput());
 	});
 	connect(terminal, &TerminalWidget::commandFinished, this, &TerminalPanel::rebuildList);
+	connect(terminal, &TerminalWidget::commandFinished, this, [this, terminal](const QString &command, int code) {
+		emit commandTimed(command, code, terminal->lastDurationMs());
+	});
 	connect(terminal, &TerminalWidget::titleChanged, this, &TerminalPanel::rebuildList);
 	connect(terminal, &TerminalWidget::openFileRequested, this, &TerminalPanel::openFileRequested);
 	connect(terminal, &TerminalWidget::openUrlRequested, this, &TerminalPanel::openUrlRequested);
+	connect(terminal, &TerminalWidget::serverDetected, this, &TerminalPanel::serverDetected);
+	connect(terminal, &TerminalWidget::busyChanged, this, [this] {
+		rebuildList();
+		updateSuggestion();
+		emit busyChanged();
+	});
+	if (terminal->view()) {
+		connect(terminal->view(), &TerminalView::workingDirectoryChanged, this, [this] {
+			rebuildList();
+			updateSuggestion();
+		});
+	}
 	m_entries << Entry { terminal, group, tr("Terminal %1").arg(++m_counter) };
 	setActive(terminal);
 	return terminal;
@@ -143,6 +191,7 @@ void TerminalPanel::setActive(TerminalWidget *terminal)
 		m_groups->setCurrentWidget(m_entries[index].group);
 	}
 	rebuildList();
+	updateSuggestion();
 }
 
 void TerminalPanel::rebuildList()
@@ -152,8 +201,8 @@ void TerminalPanel::rebuildList()
 	for (const Entry &e : std::as_const(m_entries)) {
 		const int groupSize = e.group ? e.group->count() : 1;
 		const QString command = e.terminal ? e.terminal->currentCommand() : QString();
-		QString label = e.name;
-		if (!command.isEmpty()) {
+		QString label = displayName(e);
+		if (!command.isEmpty() && (e.renamed || !Settings::boolValue("terminal.integrated.autoNames"))) {
 			label += QStringLiteral(": ") + command.left(24);
 		}
 		// Split terminals are indented under their group, like VS Code's tree.
@@ -162,8 +211,10 @@ void TerminalPanel::rebuildList()
 		item->setToolTip(e.terminal ? e.terminal->workingDirectory() : QString());
 	}
 	m_list->setCurrentRow(indexOf(m_active));
+	const int active = indexOf(m_active);
+	emit activeNameChanged(active >= 0 ? displayName(m_entries.at(active)) : QString());
 	m_list->setVisible(m_entries.size() > 1);
-	m_side->setFixedWidth(m_entries.size() > 1 ? 190 : 104);
+	m_side->setFixedWidth(m_entries.size() > 1 ? 190 : 130);
 }
 
 void TerminalPanel::killActive()
@@ -187,6 +238,7 @@ void TerminalPanel::killActive()
 		return;
 	}
 	setActive(m_entries[qMin(index, int(m_entries.size()) - 1)].terminal);
+	emit busyChanged();
 }
 
 void TerminalPanel::renameActive()
@@ -199,6 +251,7 @@ void TerminalPanel::renameActive()
 	const QString name = QInputDialog::getText(this, tr("Rename Terminal"), tr("Name"), QLineEdit::Normal, m_entries[index].name, &ok);
 	if (ok && !name.trimmed().isEmpty()) {
 		m_entries[index].name = name.trimmed();
+		m_entries[index].renamed = true;
 		rebuildList();
 	}
 }
@@ -300,4 +353,120 @@ bool TerminalPanel::sendInput(const QString &text)
 QString TerminalPanel::currentCommand() const
 {
 	return m_active ? m_active->currentCommand() : QString();
+}
+
+// "npm — web" while npm runs in ~/web, "zsh — RYTE" at the prompt; the user's own name wins.
+QString TerminalPanel::displayName(const Entry &e) const
+{
+	if (e.renamed || !e.terminal || !Settings::boolValue("terminal.integrated.autoNames")) {
+		return e.name;
+	}
+	const QString program = e.terminal->programName();
+	if (program.isEmpty()) {
+		return e.name;
+	}
+	const QString folder = QFileInfo(e.terminal->workingDirectory()).fileName();
+	return folder.isEmpty() ? program : QStringLiteral("%1 — %2").arg(program, folder);
+}
+
+TerminalWidget *TerminalPanel::newTerminalAt(const QString &dir)
+{
+	const QString previous = m_cwd;
+	m_cwd = dir;
+	TerminalWidget *terminal = newTerminal(false);
+	m_cwd = previous;
+	terminal->setWorkingDirectory(dir);
+	return terminal;
+}
+
+void TerminalPanel::setSuggestedFolder(const QString &dir)
+{
+	m_suggested = dir;
+	updateSuggestion();
+}
+
+void TerminalPanel::updateSuggestion()
+{
+	if (!m_cdButton) {
+		return;
+	}
+	const bool show = Settings::boolValue("terminal.integrated.suggestCd") && !m_suggested.isEmpty() && m_active && m_active->isShellIdle()
+		&& QDir::cleanPath(m_active->workingDirectory()) != QDir::cleanPath(m_suggested) && QDir(m_suggested).exists();
+	if (show) {
+		m_cdButton->setText(QStringLiteral("cd ") + QFileInfo(m_suggested).fileName());
+		m_cdButton->setToolTip(tr("Change the terminal's folder to the active file's folder:\n%1").arg(QDir::toNativeSeparators(m_suggested)));
+	}
+	m_cdButton->setVisible(show);
+}
+
+bool TerminalPanel::revealText(const QStringList &needles)
+{
+	for (TerminalWidget *t : { m_active.data() }) {
+		if (!t || !t->view()) {
+			continue;
+		}
+		const int line = t->view()->findLastLine(needles);
+		if (line >= 0) {
+			t->view()->scrollToLine(qMax(0, line - 2), false);
+			t->view()->scrollToLine(line, true, 8000);
+			return true;
+		}
+	}
+	// Then the other terminals.
+	for (const Entry &e : std::as_const(m_entries)) {
+		if (e.terminal && e.terminal != m_active && e.terminal->view()) {
+			const int line = e.terminal->view()->findLastLine(needles);
+			if (line >= 0) {
+				setActive(e.terminal);
+				e.terminal->view()->scrollToLine(line, true, 8000);
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+QList<QPair<QString, TerminalWidget *>> TerminalPanel::terminals() const
+{
+	QList<QPair<QString, TerminalWidget *>> list;
+	for (const Entry &e : std::as_const(m_entries)) {
+		if (e.terminal) {
+			list << qMakePair(displayName(e), e.terminal.data());
+		}
+	}
+	return list;
+}
+
+void TerminalPanel::showTerminal(TerminalWidget *terminal)
+{
+	setActive(terminal);
+	if (terminal) {
+		terminal->focusInput();
+	}
+}
+
+bool TerminalPanel::scrollToCommand(int direction)
+{
+	return m_active && m_active->scrollToCommand(direction);
+}
+
+void TerminalPanel::copyLastCommand(bool output)
+{
+	if (!m_active || !m_active->view()) {
+		return;
+	}
+	const auto &marks = m_active->view()->commandMarks();
+	for (int i = int(marks.size()) - 1; i >= 0; --i) {
+		if (marks.at(i).output >= 0) {
+			m_active->copyCommand(i, output);
+			return;
+		}
+	}
+}
+
+void TerminalPanel::showFind()
+{
+	if (TerminalWidget *t = active()) {
+		t->showFind();
+	}
 }

@@ -787,6 +787,8 @@
 	QT_TRANSLATE_NOOP("Settings", "Opacity of the background image in percent. -1 uses the theme's."),
 	QT_TRANSLATE_NOOP("Settings", "Activity Bar Icon Size"),
 	QT_TRANSLATE_NOOP("Settings", "Size of activity bar icons. 0 uses the theme's."),
+	QT_TRANSLATE_NOOP("Settings", "Check for Updates"),
+	QT_TRANSLATE_NOOP("Settings", "Once a day at startup, look up the latest RYTE release on GitHub and tell when a newer one is out. Only public release data is read; nothing is installed."),
 	QT_TRANSLATE_NOOP("Settings", "File Icon Theme"),
 	QT_TRANSLATE_NOOP("Settings", "The id of a file icon theme from an extension; empty uses RYTE's own icons. Pick one with Preferences: File Icon Theme…."),
 	QT_TRANSLATE_NOOP("Settings", "Icon Colors"),

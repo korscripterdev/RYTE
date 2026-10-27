@@ -4790,6 +4790,10 @@ Decimal: %3</source>
             <translation>현재 파일 실행</translation>
         </message>
         <message>
+            <source>Check for Updates…</source>
+            <translation>업데이트 확인…</translation>
+        </message>
+        <message>
             <source>Ctrl+F5</source>
             <translation>Ctrl+F5</translation>
         </message>
@@ -7434,6 +7438,46 @@ Decimal: %3</source>
         <message>
             <source>set</source>
             <translation>설정</translation>
+        </message>
+        <message>
+            <source>Checking for updates…</source>
+            <translation>업데이트 확인 중…</translation>
+        </message>
+        <message>
+            <source>No RYTE release is published at github.com/%1 yet</source>
+            <translation>github.com/%1에 아직 RYTE 릴리스가 없습니다</translation>
+        </message>
+        <message>
+            <source>Could not check for updates: %1</source>
+            <translation>업데이트를 확인하지 못했습니다: %1</translation>
+        </message>
+        <message>
+            <source>RYTE %1 is the latest version</source>
+            <translation>RYTE %1이(가) 최신 버전입니다</translation>
+        </message>
+        <message>
+            <source>RYTE %1 is available (you have %2)</source>
+            <translation>RYTE %1이(가) 나왔습니다(현재 %2)</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>다운로드</translation>
+        </message>
+        <message>
+            <source>Skip This Version</source>
+            <translation>이 버전 건너뛰기</translation>
+        </message>
+        <message>
+            <source>Update Available</source>
+            <translation>업데이트 있음</translation>
+        </message>
+        <message>
+            <source>RYTE %1 is available (you have %2).</source>
+            <translation>RYTE %1이(가) 나왔습니다(현재 %2).</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>나중에</translation>
         </message>
         <message>
             <source>Type a setting and a value, e.g. "tab size 2" or "minimap off"</source>
@@ -13375,6 +13419,14 @@ Requires %1</source>
         <message>
             <source>Size of activity bar icons. 0 uses the theme's.</source>
             <translation>활동 막대 아이콘 크기입니다. 0이면 테마 값을 사용합니다.</translation>
+        </message>
+        <message>
+            <source>Check for Updates</source>
+            <translation>업데이트 확인</translation>
+        </message>
+        <message>
+            <source>Once a day at startup, look up the latest RYTE release on GitHub and tell when a newer one is out. Only public release data is read; nothing is installed.</source>
+            <translation>하루에 한 번 시작할 때 GitHub에서 최신 RYTE 릴리스를 확인해 새 버전이 나오면 알려 줍니다. 공개된 릴리스 정보만 읽으며 아무것도 설치하지 않습니다.</translation>
         </message>
         <message>
             <source>File Icon Theme</source>

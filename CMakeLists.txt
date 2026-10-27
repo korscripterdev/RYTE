@@ -18,6 +18,7 @@ set(CMAKE_AUTORCC ON)
 
 option(RYTE_WOFF2 "Fetch brotli + woff2 to support .woff2 fonts in the font viewer" ON)
 option(RYTE_TESTS "Build the unit tests (ctest)" ON)
+set(RYTE_UPDATE_REPO "korscripterdev/RYTE" CACHE STRING "GitHub repository (owner/name) whose releases Help > Check for Updates reads")
 option(RYTE_EXTENSION_HOST "Fetch QuickJS and build ryte-exthost, which runs JavaScript extensions" ON)
 
 find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui Widgets Network Svg Concurrent LinguistTools)
@@ -143,6 +144,7 @@ qt_add_executable(ryte WIN32 MACOSX_BUNDLE
 target_include_directories(ryte PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_compile_definitions(ryte PRIVATE
 	RYTE_VERSION="${PROJECT_VERSION}"
+	RYTE_UPDATE_REPO="${RYTE_UPDATE_REPO}"
 	RYTE_VERSION_MAJOR=${PROJECT_VERSION_MAJOR} RYTE_VERSION_MINOR=${PROJECT_VERSION_MINOR} RYTE_VERSION_PATCH=${PROJECT_VERSION_PATCH}
 	QT_NO_KEYWORDS_DEPRECATED)
 

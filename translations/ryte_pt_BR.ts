@@ -4830,6 +4830,10 @@ Decimal: %3</translation>
             <translation>Executar arquivo atual</translation>
         </message>
         <message>
+            <source>Check for Updates…</source>
+            <translation>Verificar atualizações…</translation>
+        </message>
+        <message>
             <source>Ctrl+F5</source>
             <translation>Ctrl+F5</translation>
         </message>
@@ -7491,6 +7495,46 @@ Decimal: %3</translation>
         <message>
             <source>set</source>
             <translation>set</translation>
+        </message>
+        <message>
+            <source>Checking for updates…</source>
+            <translation>Verificando atualizações…</translation>
+        </message>
+        <message>
+            <source>No RYTE release is published at github.com/%1 yet</source>
+            <translation>Ainda não há versão do RYTE publicada em github.com/%1</translation>
+        </message>
+        <message>
+            <source>Could not check for updates: %1</source>
+            <translation>Não foi possível verificar atualizações: %1</translation>
+        </message>
+        <message>
+            <source>RYTE %1 is the latest version</source>
+            <translation>RYTE %1 é a versão mais recente</translation>
+        </message>
+        <message>
+            <source>RYTE %1 is available (you have %2)</source>
+            <translation>RYTE %1 está disponível (você tem %2)</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>Baixar</translation>
+        </message>
+        <message>
+            <source>Skip This Version</source>
+            <translation>Pular esta versão</translation>
+        </message>
+        <message>
+            <source>Update Available</source>
+            <translation>Atualização disponível</translation>
+        </message>
+        <message>
+            <source>RYTE %1 is available (you have %2).</source>
+            <translation>RYTE %1 está disponível (você tem %2).</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Mais tarde</translation>
         </message>
         <message>
             <source>Type a setting and a value, e.g. "tab size 2" or "minimap off"</source>
@@ -13468,6 +13512,14 @@ Requer %1</translation>
         <message>
             <source>Size of activity bar icons. 0 uses the theme's.</source>
             <translation>Tamanho dos ícones da barra de atividades. 0 usa o do tema.</translation>
+        </message>
+        <message>
+            <source>Check for Updates</source>
+            <translation>Verificar atualizações</translation>
+        </message>
+        <message>
+            <source>Once a day at startup, look up the latest RYTE release on GitHub and tell when a newer one is out. Only public release data is read; nothing is installed.</source>
+            <translation>Uma vez por dia ao iniciar, consulta a versão mais recente do RYTE no GitHub e avisa quando há uma nova. Só dados públicos são lidos; nada é instalado.</translation>
         </message>
         <message>
             <source>File Icon Theme</source>

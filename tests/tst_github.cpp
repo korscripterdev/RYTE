@@ -1,3 +1,4 @@
+#include "core/Updates.h"
 #include "git/GitHub.h"
 
 #include <QJsonArray>
@@ -64,6 +65,33 @@ private slots:
 	{
 		const QJsonObject json { { "number", 1 }, { "state", "closed" }, { "head", QJsonObject { { "ref", "x" } } }, { "merged_at", "2026-10-01T12:00:00Z" } };
 		QCOMPARE(GitHub::parseItem(json).state, QStringLiteral("merged"));
+	}
+
+	void versionOrder()
+	{
+		QVERIFY(Updates::compareVersions(QStringLiteral("0.17.0"), QStringLiteral("0.16.0")) > 0);
+		QVERIFY(Updates::compareVersions(QStringLiteral("v0.16.0"), QStringLiteral("0.16.0")) == 0);
+		QVERIFY(Updates::compareVersions(QStringLiteral("0.16"), QStringLiteral("0.16.0")) == 0);
+		QVERIFY(Updates::compareVersions(QStringLiteral("0.10.0"), QStringLiteral("0.9.9")) > 0); // numbers, not text
+		QVERIFY(Updates::compareVersions(QStringLiteral("1.0.0-beta.2"), QStringLiteral("1.0.0")) < 0);
+		QVERIFY(Updates::compareVersions(QStringLiteral("1.0.0-beta.10"), QStringLiteral("1.0.0-beta.2")) > 0);
+		QVERIFY(Updates::compareVersions(QStringLiteral("1.0.0-alpha"), QStringLiteral("1.0.0-beta")) < 0);
+	}
+
+	void releaseAssets()
+	{
+		const QJsonObject json {
+			{ "tag_name", "v0.17.0" }, { "html_url", "https://github.com/o/r/releases/tag/v0.17.0" }, { "body", "Notes" }, { "prerelease", false },
+			{ "assets", QJsonArray {
+				QJsonObject { { "name", "RYTE-0.17.0-macOS.dmg" }, { "browser_download_url", "https://dl/mac.dmg" } },
+				QJsonObject { { "name", "RYTE-windows-x64.zip" }, { "browser_download_url", "https://dl/win.zip" } },
+				QJsonObject { { "name", "RYTE-Setup-0.17.0-x64.exe" }, { "browser_download_url", "https://dl/setup.exe" } } } },
+		};
+		const Updates::Release mac = Updates::parseRelease(json, QStringLiteral("mac"));
+		QCOMPARE(mac.version, QStringLiteral("0.17.0"));
+		QCOMPARE(mac.downloadUrl, QStringLiteral("https://dl/mac.dmg"));
+		QCOMPARE(Updates::parseRelease(json, QStringLiteral("windows")).downloadUrl, QStringLiteral("https://dl/setup.exe")); // installer before zip
+		QCOMPARE(Updates::parseRelease(json, QStringLiteral("linux")).downloadUrl, mac.pageUrl); // nothing for Linux: the page
 	}
 
 	void issuesApiMarksPullRequests()

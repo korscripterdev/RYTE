@@ -821,6 +821,7 @@ void MainWindow::buildMenus()
 	help->addSeparator();
 	addCommand(help, QT_TR_NOOP("Welcome"), QKeySequence(), [this] { showWelcome(); }, QStringLiteral("logo"));
 	addCommand(help, QT_TR_NOOP("Show All Commands"), QKeySequence(), [this] { commandPalette(); });
+	addCommand(help, QT_TR_NOOP("Check for Updates…"), QKeySequence(), [this] { checkForUpdates(false); }, QStringLiteral("download"));
 	QAction *about = addCommand(help, QT_TR_NOOP("About RYTE"), QKeySequence(), [this] { showAbout(); }, QStringLiteral("info"));
 	about->setMenuRole(QAction::AboutRole);
 }

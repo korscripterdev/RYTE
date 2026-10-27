@@ -9,6 +9,7 @@
 #include "core/I18n.h"
 #include "core/Keybindings.h"
 #include "core/Settings.h"
+#include "core/Updates.h"
 #include "editor/CodeEditor.h"
 #include "editor/CodeEditorTab.h"
 #include "editor/Languages.h"
@@ -54,6 +55,8 @@
 #include <QShortcut>
 #include <QStackedWidget>
 #include <QSysInfo>
+#include <QMessageBox>
+#include <QPointer>
 #include <QTimer>
 #include <QToolButton>
 #include <QUrl>
@@ -174,6 +177,75 @@ void MainWindow::wireHelpFeatures()
 	}
 	installVsCodeKeyHints();
 	QTimer::singleShot(1200, this, &MainWindow::showVersionTour);
+	QTimer::singleShot(8000, this, [this] { checkForUpdates(true); });
+}
+
+void MainWindow::checkForUpdates(bool automatic)
+{
+	QSettings s;
+	if (automatic) {
+		// Not in tests, and at most once a day.
+		const QDateTime last = s.value(QStringLiteral("update/lastCheck")).toDateTime();
+		if (!Settings::boolValue("update.checkOnStartup") || qEnvironmentVariableIsSet("RYTE_TEST_SCRIPT")
+			|| (last.isValid() && last.secsTo(QDateTime::currentDateTime()) < 24 * 3600)) {
+			return;
+		}
+	}
+	s.setValue(QStringLiteral("update/lastCheck"), QDateTime::currentDateTime());
+	if (!m_updates) {
+		m_updates = new Updates::Checker(this);
+	}
+	if (!automatic) {
+		notify(tr("Checking for updates…"));
+	}
+	QPointer<MainWindow> self(this);
+	m_updates->latest([self, automatic](const Updates::Release &release, const QString &error, bool notFound) {
+		if (!self) {
+			return;
+		}
+		const QString current = QStringLiteral(RYTE_VERSION);
+		if (!error.isEmpty() || notFound) {
+			if (!automatic) {
+				self->notify(notFound ? tr("No RYTE release is published at github.com/%1 yet").arg(Updates::repository())
+									  : tr("Could not check for updates: %1").arg(error),
+					notFound ? Toast::Info : Toast::Warning);
+			}
+			return;
+		}
+		const bool newer = Updates::compareVersions(release.version, current) > 0;
+		const QString skipped = QSettings().value(QStringLiteral("update/skipped")).toString();
+		if (!newer || (automatic && skipped == release.version)) {
+			if (!automatic) {
+				self->notify(tr("RYTE %1 is the latest version").arg(current), Toast::Success);
+			}
+			return;
+		}
+		const QString download = release.downloadUrl;
+		const QString page = release.pageUrl;
+		const QString version = release.version;
+		if (automatic) {
+			self->notify(tr("RYTE %1 is available (you have %2)").arg(version, current), Toast::Info,
+				{ Toast::Action { tr("Download"), [download] { QDesktopServices::openUrl(QUrl(download)); } },
+					Toast::Action { tr("What's New"), [page] { QDesktopServices::openUrl(QUrl(page)); } },
+					Toast::Action { tr("Skip This Version"), [version] { QSettings().setValue(QStringLiteral("update/skipped"), version); } } });
+			return;
+		}
+		QMessageBox box(self);
+		box.setWindowTitle(tr("Update Available"));
+		box.setText(tr("RYTE %1 is available (you have %2).").arg(version, current));
+		box.setTextFormat(Qt::PlainText);
+		box.setInformativeText(release.notes.left(1500).trimmed());
+		QPushButton *get = box.addButton(tr("Download"), QMessageBox::AcceptRole);
+		QPushButton *skip = box.addButton(tr("Skip This Version"), QMessageBox::DestructiveRole);
+		box.addButton(tr("Later"), QMessageBox::RejectRole);
+		box.setDefaultButton(get);
+		box.exec();
+		if (box.clickedButton() == static_cast<QAbstractButton *>(get)) {
+			QDesktopServices::openUrl(QUrl(download));
+		} else if (box.clickedButton() == static_cast<QAbstractButton *>(skip)) {
+			QSettings().setValue(QStringLiteral("update/skipped"), version);
+		}
+	});
 }
 
 // Palette items for "set <setting> <value>": the best matching settings with the value read for each.

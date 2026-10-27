@@ -45,6 +45,7 @@ ryte_add_test(tst_project SOURCES
 
 ryte_add_test(tst_github SOURCES
 	${RYTE_SRC}/git/GitHub.cpp
+	${RYTE_SRC}/core/Updates.cpp
 	${RYTE_SRC}/core/Env.cpp
 	LIBS Qt6::Network)
 

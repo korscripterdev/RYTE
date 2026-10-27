@@ -4790,6 +4790,10 @@ Decimal: %3</source>
             <translation>現在のファイルを実行</translation>
         </message>
         <message>
+            <source>Check for Updates…</source>
+            <translation>アップデートを確認…</translation>
+        </message>
+        <message>
             <source>Ctrl+F5</source>
             <translation>Ctrl+F5</translation>
         </message>
@@ -7434,6 +7438,46 @@ Decimal: %3</source>
         <message>
             <source>set</source>
             <translation>set</translation>
+        </message>
+        <message>
+            <source>Checking for updates…</source>
+            <translation>アップデートを確認中…</translation>
+        </message>
+        <message>
+            <source>No RYTE release is published at github.com/%1 yet</source>
+            <translation>github.com/%1 にはまだ RYTE のリリースがありません</translation>
+        </message>
+        <message>
+            <source>Could not check for updates: %1</source>
+            <translation>アップデートを確認できませんでした: %1</translation>
+        </message>
+        <message>
+            <source>RYTE %1 is the latest version</source>
+            <translation>RYTE %1 は最新バージョンです</translation>
+        </message>
+        <message>
+            <source>RYTE %1 is available (you have %2)</source>
+            <translation>RYTE %1 が利用できます (現在 %2)</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>ダウンロード</translation>
+        </message>
+        <message>
+            <source>Skip This Version</source>
+            <translation>このバージョンをスキップ</translation>
+        </message>
+        <message>
+            <source>Update Available</source>
+            <translation>アップデートがあります</translation>
+        </message>
+        <message>
+            <source>RYTE %1 is available (you have %2).</source>
+            <translation>RYTE %1 が利用できます (現在 %2)。</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>後で</translation>
         </message>
         <message>
             <source>Type a setting and a value, e.g. "tab size 2" or "minimap off"</source>
@@ -13375,6 +13419,14 @@ Requires %1</source>
         <message>
             <source>Size of activity bar icons. 0 uses the theme's.</source>
             <translation>アクティビティバーのアイコンサイズ。0 でテーマの値を使います。</translation>
+        </message>
+        <message>
+            <source>Check for Updates</source>
+            <translation>更新を確認</translation>
+        </message>
+        <message>
+            <source>Once a day at startup, look up the latest RYTE release on GitHub and tell when a newer one is out. Only public release data is read; nothing is installed.</source>
+            <translation>1 日 1 回、起動時に GitHub で最新の RYTE リリースを確認し、新しいバージョンがあれば知らせます。公開リリース情報を読むだけで、何もインストールしません。</translation>
         </message>
         <message>
             <source>File Icon Theme</source>

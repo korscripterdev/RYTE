@@ -38,6 +38,9 @@ class QFileSystemWatcher;
 namespace Dependencies {
 class Checker;
 }
+namespace Updates {
+class Checker;
+}
 class GitPanel;
 class OutlinePanel;
 class ProblemsPanel;
@@ -445,6 +448,8 @@ private:
 	void flashWidget(QWidget *target);
 	void noteCommandUsed(const QString &commandId);
 	void showVersionTour();
+	void checkForUpdates(bool automatic); // Help > Check for Updates…, and once a day at startup
+	Updates::Checker *m_updates = nullptr;
 	void openWhatsNew();
 	bool menuHelpClick(QMenu *menu, QEvent *event);
 	void installVsCodeKeyHints();

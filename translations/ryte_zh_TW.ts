@@ -4790,6 +4790,10 @@ Decimal: %3</source>
             <translation>執行目前檔案</translation>
         </message>
         <message>
+            <source>Check for Updates…</source>
+            <translation>檢查更新…</translation>
+        </message>
+        <message>
             <source>Ctrl+F5</source>
             <translation>Ctrl+F5</translation>
         </message>
@@ -7434,6 +7438,46 @@ Decimal: %3</source>
         <message>
             <source>set</source>
             <translation>set</translation>
+        </message>
+        <message>
+            <source>Checking for updates…</source>
+            <translation>正在檢查更新…</translation>
+        </message>
+        <message>
+            <source>No RYTE release is published at github.com/%1 yet</source>
+            <translation>github.com/%1 尚未發佈 RYTE 版本</translation>
+        </message>
+        <message>
+            <source>Could not check for updates: %1</source>
+            <translation>無法檢查更新: %1</translation>
+        </message>
+        <message>
+            <source>RYTE %1 is the latest version</source>
+            <translation>RYTE %1 已是最新版本</translation>
+        </message>
+        <message>
+            <source>RYTE %1 is available (you have %2)</source>
+            <translation>RYTE %1 已發佈 (目前 %2)</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>下載</translation>
+        </message>
+        <message>
+            <source>Skip This Version</source>
+            <translation>略過此版本</translation>
+        </message>
+        <message>
+            <source>Update Available</source>
+            <translation>有可用的更新</translation>
+        </message>
+        <message>
+            <source>RYTE %1 is available (you have %2).</source>
+            <translation>RYTE %1 已發佈 (目前 %2)。</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>稍後</translation>
         </message>
         <message>
             <source>Type a setting and a value, e.g. "tab size 2" or "minimap off"</source>
@@ -13375,6 +13419,14 @@ Requires %1</source>
         <message>
             <source>Size of activity bar icons. 0 uses the theme's.</source>
             <translation>活動列圖示大小。0 表示使用佈景主題的值。</translation>
+        </message>
+        <message>
+            <source>Check for Updates</source>
+            <translation>檢查更新</translation>
+        </message>
+        <message>
+            <source>Once a day at startup, look up the latest RYTE release on GitHub and tell when a newer one is out. Only public release data is read; nothing is installed.</source>
+            <translation>每天啟動時檢查一次 GitHub 上最新的 RYTE 版本，有新版本時提示。只讀取公開的發佈資訊，不會安裝任何內容。</translation>
         </message>
         <message>
             <source>File Icon Theme</source>

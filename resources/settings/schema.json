@@ -3259,6 +3259,13 @@
 					"max": 40
 				},
 				{
+					"key": "update.checkOnStartup",
+					"type": "bool",
+					"default": true,
+					"title": "Check for Updates",
+					"description": "Once a day at startup, look up the latest RYTE release on GitHub and tell when a newer one is out. Only public release data is read; nothing is installed."
+				},
+				{
 					"key": "workbench.fileIconTheme",
 					"type": "string",
 					"default": "",

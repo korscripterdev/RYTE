@@ -1,0 +1,1862 @@
+{
+  "src/core/Diagnostics.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550569,
+    "ast_hash": "93f7676fd5d461b9e8c985f3726e773e",
+    "semantic_hash": "93f7676fd5d461b9e8c985f3726e773e"
+  },
+  "src/core/Diagnostics.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550573,
+    "ast_hash": "0459c83c1bc8a4e69c1db1518dc55e6e",
+    "semantic_hash": "0459c83c1bc8a4e69c1db1518dc55e6e"
+  },
+  "src/core/Diff.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550575,
+    "ast_hash": "09742dca089469980594cd9965194b85",
+    "semantic_hash": "09742dca089469980594cd9965194b85"
+  },
+  "src/core/Diff.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550575,
+    "ast_hash": "94c24133013f11dda2b7dab2fa5eddc8",
+    "semantic_hash": "94c24133013f11dda2b7dab2fa5eddc8"
+  },
+  "src/core/EditorConfig.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5505762,
+    "ast_hash": "fbf0bb1359da84b25a55889ce91ca320",
+    "semantic_hash": "fbf0bb1359da84b25a55889ce91ca320"
+  },
+  "src/core/EditorConfig.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550577,
+    "ast_hash": "532acc7bfc33cecea317f0da91f16423",
+    "semantic_hash": "532acc7bfc33cecea317f0da91f16423"
+  },
+  "src/core/Env.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5505779,
+    "ast_hash": "514b0ad40e5cee289520e9ff4ffe84f0",
+    "semantic_hash": "514b0ad40e5cee289520e9ff4ffe84f0"
+  },
+  "src/core/Env.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5505779,
+    "ast_hash": "c0a4a4864825fc67010a3b4cb8076f96",
+    "semantic_hash": "c0a4a4864825fc67010a3b4cb8076f96"
+  },
+  "src/core/FileAssociations.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5505788,
+    "ast_hash": "195881be2fc01a6684587f1a84bda8bc",
+    "semantic_hash": "195881be2fc01a6684587f1a84bda8bc"
+  },
+  "src/core/FileAssociations.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5505788,
+    "ast_hash": "a5a0332bb9762e1d1242da29a8789482",
+    "semantic_hash": "a5a0332bb9762e1d1242da29a8789482"
+  },
+  "src/core/FileSearch.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.55058,
+    "ast_hash": "ed8005cb18f16a0daf2be29750566677",
+    "semantic_hash": "ed8005cb18f16a0daf2be29750566677"
+  },
+  "src/core/FileSearch.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.55058,
+    "ast_hash": "1eae449a7d5b8c1cbc7a1ac4b245d7d3",
+    "semantic_hash": "1eae449a7d5b8c1cbc7a1ac4b245d7d3"
+  },
+  "src/core/Fonts.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550581,
+    "ast_hash": "b2e8989561d3ad76acb7ba19a61afe18",
+    "semantic_hash": "b2e8989561d3ad76acb7ba19a61afe18"
+  },
+  "src/core/Fonts.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550581,
+    "ast_hash": "cfa3b5a28644811b15a112eb336f1193",
+    "semantic_hash": "cfa3b5a28644811b15a112eb336f1193"
+  },
+  "src/core/Hangul.cpp": {
+    "mtime": 1791168407.0,
+    "seen": 1793094683.550582,
+    "ast_hash": "73ec8964cc813bae9ca9e3933bc2b077",
+    "semantic_hash": "73ec8964cc813bae9ca9e3933bc2b077"
+  },
+  "src/core/Hangul.h": {
+    "mtime": 1791168183.0,
+    "seen": 1793094683.5505831,
+    "ast_hash": "7b521dc0589f6a93b9c15a71083aabf1",
+    "semantic_hash": "7b521dc0589f6a93b9c15a71083aabf1"
+  },
+  "src/core/I18n.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5505831,
+    "ast_hash": "a781430259ab4e6a11152a004eebf33a",
+    "semantic_hash": "a781430259ab4e6a11152a004eebf33a"
+  },
+  "src/core/I18n.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550584,
+    "ast_hash": "a443b04e34a3afa6a6960485151403bd",
+    "semantic_hash": "a443b04e34a3afa6a6960485151403bd"
+  },
+  "src/core/InputSource.cpp": {
+    "mtime": 1791166520.0,
+    "seen": 1793094683.550584,
+    "ast_hash": "0a656dee34c13ccd39ea61327ace1046",
+    "semantic_hash": "0a656dee34c13ccd39ea61327ace1046"
+  },
+  "src/core/InputSource.h": {
+    "mtime": 1791166520.0,
+    "seen": 1793094683.550585,
+    "ast_hash": "9cf6a6975778bd84273612b7c6cdf18c",
+    "semantic_hash": "9cf6a6975778bd84273612b7c6cdf18c"
+  },
+  "src/core/InputSourceMac.mm": {
+    "mtime": 1791166520.0,
+    "seen": 1793094683.550585,
+    "ast_hash": "435b6b5f27bd71e2efbacbe0016982d4",
+    "semantic_hash": "435b6b5f27bd71e2efbacbe0016982d4"
+  },
+  "src/core/Keybindings.cpp": {
+    "mtime": 1791168487.0,
+    "seen": 1793094683.5505862,
+    "ast_hash": "b0389c9561b67be7487dc74155937a0a",
+    "semantic_hash": "b0389c9561b67be7487dc74155937a0a"
+  },
+  "src/core/Keybindings.h": {
+    "mtime": 1791168487.0,
+    "seen": 1793094683.5505862,
+    "ast_hash": "8c62a0dc0d1ee5853bcdba2b06c2bd42",
+    "semantic_hash": "8c62a0dc0d1ee5853bcdba2b06c2bd42"
+  },
+  "src/core/LocalHistory.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550587,
+    "ast_hash": "c344ecd2831120eb3f6ca3aeec0570b1",
+    "semantic_hash": "c344ecd2831120eb3f6ca3aeec0570b1"
+  },
+  "src/core/LocalHistory.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550588,
+    "ast_hash": "cc52632d466460fbda1b08ac6003bb28",
+    "semantic_hash": "cc52632d466460fbda1b08ac6003bb28"
+  },
+  "src/core/ProblemMatchers.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5505888,
+    "ast_hash": "0696f620831232a117b9aae1c3e9554c",
+    "semantic_hash": "0696f620831232a117b9aae1c3e9554c"
+  },
+  "src/core/ProblemMatchers.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.55059,
+    "ast_hash": "92d5ddb3655c40fbea9ca4335fa11ebe",
+    "semantic_hash": "92d5ddb3655c40fbea9ca4335fa11ebe"
+  },
+  "src/core/Settings.cpp": {
+    "mtime": 1791169321.0,
+    "seen": 1793094683.55059,
+    "ast_hash": "9987ae4d15890e464cbd04fadc22f518",
+    "semantic_hash": "9987ae4d15890e464cbd04fadc22f518"
+  },
+  "src/core/Settings.h": {
+    "mtime": 1791169314.0,
+    "seen": 1793094683.550591,
+    "ast_hash": "9ea1d50925dec8e89f96d8ad96d278c2",
+    "semantic_hash": "9ea1d50925dec8e89f96d8ad96d278c2"
+  },
+  "src/core/SettingsStrings.cpp": {
+    "mtime": 1793094360.8646882,
+    "seen": 1793094683.550591,
+    "ast_hash": "bc03872706909ee780b2aaa774935f85",
+    "semantic_hash": "bc03872706909ee780b2aaa774935f85"
+  },
+  "src/core/SingleInstance.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550592,
+    "ast_hash": "e26be190a0e0e0642cde87b0918896c5",
+    "semantic_hash": "e26be190a0e0e0642cde87b0918896c5"
+  },
+  "src/core/SingleInstance.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550592,
+    "ast_hash": "91b48744d3a1b9b37f444fdb2faa6d22",
+    "semantic_hash": "91b48744d3a1b9b37f444fdb2faa6d22"
+  },
+  "src/core/Tasks.cpp": {
+    "mtime": 1791564951.7500658,
+    "seen": 1793094683.5505931,
+    "ast_hash": "7cdc35fbcba31af1d44a34127bdca130",
+    "semantic_hash": "7cdc35fbcba31af1d44a34127bdca130"
+  },
+  "src/core/Tasks.h": {
+    "mtime": 1791564951.75029,
+    "seen": 1793094683.5505931,
+    "ast_hash": "9906ab05228457429144e389f93416b6",
+    "semantic_hash": "9906ab05228457429144e389f93416b6"
+  },
+  "src/core/TestDriver.cpp": {
+    "mtime": 1791110403.0,
+    "seen": 1793094683.550594,
+    "ast_hash": "cce21f45b42dafd0618bc38a370861f2",
+    "semantic_hash": "cce21f45b42dafd0618bc38a370861f2"
+  },
+  "src/core/TestDriver.h": {
+    "mtime": 1791110403.0,
+    "seen": 1793094683.550594,
+    "ast_hash": "a95a9bb92233a5f6b7cb9b2e58a03ae4",
+    "semantic_hash": "a95a9bb92233a5f6b7cb9b2e58a03ae4"
+  },
+  "src/core/TextCodec.cpp": {
+    "mtime": 1791083943.0,
+    "seen": 1793094683.550595,
+    "ast_hash": "445e6fa9779c9f4c333186a4c079ad94",
+    "semantic_hash": "445e6fa9779c9f4c333186a4c079ad94"
+  },
+  "src/core/TextCodec.h": {
+    "mtime": 1791083386.0,
+    "seen": 1793094683.550596,
+    "ast_hash": "00af12383bf32ae9dccb12091d5b890a",
+    "semantic_hash": "00af12383bf32ae9dccb12091d5b890a"
+  },
+  "src/core/Updates.cpp": {
+    "mtime": 1793094337.1199443,
+    "seen": 1793094683.550596,
+    "ast_hash": "c29ac1e776bbe75d4997ac040f98c19a",
+    "semantic_hash": "c29ac1e776bbe75d4997ac040f98c19a"
+  },
+  "src/core/Updates.h": {
+    "mtime": 1793094337.1037424,
+    "seen": 1793094683.5505972,
+    "ast_hash": "6296fb66532c592f9cd3ce660c25b002",
+    "semantic_hash": "6296fb66532c592f9cd3ce660c25b002"
+  },
+  "src/core/Workspace.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5505972,
+    "ast_hash": "d2c31bd8da9949c071cdbbfe952c85f5",
+    "semantic_hash": "d2c31bd8da9949c071cdbbfe952c85f5"
+  },
+  "src/core/Workspace.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550598,
+    "ast_hash": "d37c9cff417b333ddcafe3ac57fbf793",
+    "semantic_hash": "d37c9cff417b333ddcafe3ac57fbf793"
+  },
+  "src/data/CsvData.cpp": {
+    "mtime": 1791562697.4784017,
+    "seen": 1793094683.550598,
+    "ast_hash": "06043513bd71c4fdddffde97e8705235",
+    "semantic_hash": "06043513bd71c4fdddffde97e8705235"
+  },
+  "src/data/CsvData.h": {
+    "mtime": 1791562383.1381488,
+    "seen": 1793094683.5505989,
+    "ast_hash": "cc404cd12e7ac1b8c11cd959ccd36da0",
+    "semantic_hash": "cc404cd12e7ac1b8c11cd959ccd36da0"
+  },
+  "src/data/CsvTableView.cpp": {
+    "mtime": 1791562383.1383514,
+    "seen": 1793094683.5506,
+    "ast_hash": "5c9ec6b6d6b848fd6b0487f742b0c94c",
+    "semantic_hash": "5c9ec6b6d6b848fd6b0487f742b0c94c"
+  },
+  "src/data/CsvTableView.h": {
+    "mtime": 1791562383.138053,
+    "seen": 1793094683.5506,
+    "ast_hash": "95a7fe9fd5985e59185d1f0a1a45c876",
+    "semantic_hash": "95a7fe9fd5985e59185d1f0a1a45c876"
+  },
+  "src/data/HexEditor.cpp": {
+    "mtime": 1791540805.2628906,
+    "seen": 1793094683.550601,
+    "ast_hash": "ec96491a3a09205a5e9666ccfaca7254",
+    "semantic_hash": "ec96491a3a09205a5e9666ccfaca7254"
+  },
+  "src/data/HexEditor.h": {
+    "mtime": 1791540837.898406,
+    "seen": 1793094683.550601,
+    "ast_hash": "2e8a0e4192e9b84235c59d5991ee763b",
+    "semantic_hash": "2e8a0e4192e9b84235c59d5991ee763b"
+  },
+  "src/data/JsonNode.cpp": {
+    "mtime": 1791562685.318102,
+    "seen": 1793094683.550602,
+    "ast_hash": "1dacc1cb56722c38573a7452f3c5afca",
+    "semantic_hash": "1dacc1cb56722c38573a7452f3c5afca"
+  },
+  "src/data/JsonNode.h": {
+    "mtime": 1791562406.1310265,
+    "seen": 1793094683.550602,
+    "ast_hash": "13d3bac1ee1a29d8ff0d1ceae162065f",
+    "semantic_hash": "13d3bac1ee1a29d8ff0d1ceae162065f"
+  },
+  "src/data/JsonTreeView.cpp": {
+    "mtime": 1791562406.1312797,
+    "seen": 1793094683.550603,
+    "ast_hash": "c99d36f951e26b7516563f1005541e47",
+    "semantic_hash": "c99d36f951e26b7516563f1005541e47"
+  },
+  "src/data/JsonTreeView.h": {
+    "mtime": 1791562406.1309032,
+    "seen": 1793094683.550603,
+    "ast_hash": "1a7387e5e0814e3be08d9d5f09beb9e5",
+    "semantic_hash": "1a7387e5e0814e3be08d9d5f09beb9e5"
+  },
+  "src/debug/BreakpointDialog.cpp": {
+    "mtime": 1791565187.7630756,
+    "seen": 1793094683.550604,
+    "ast_hash": "cbf69497efe1874a24f66ffca30e9740",
+    "semantic_hash": "cbf69497efe1874a24f66ffca30e9740"
+  },
+  "src/debug/BreakpointDialog.h": {
+    "mtime": 1791565187.7631779,
+    "seen": 1793094683.550605,
+    "ast_hash": "f7bc67090572eccb9fb5afde423e1ba9",
+    "semantic_hash": "f7bc67090572eccb9fb5afde423e1ba9"
+  },
+  "src/debug/DapClient.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550605,
+    "ast_hash": "ce19481cc23c4713df09ae58154a5946",
+    "semantic_hash": "ce19481cc23c4713df09ae58154a5946"
+  },
+  "src/debug/DapClient.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550606,
+    "ast_hash": "7c39ee3697fe6779693e6eb463ced2a7",
+    "semantic_hash": "7c39ee3697fe6779693e6eb463ced2a7"
+  },
+  "src/debug/DebugConsole.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550606,
+    "ast_hash": "cca6af0cc759f5ff351f5dbc660f8057",
+    "semantic_hash": "cca6af0cc759f5ff351f5dbc660f8057"
+  },
+  "src/debug/DebugConsole.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5506072,
+    "ast_hash": "823d89ee5ab393c5c8011bece0dd0361",
+    "semantic_hash": "823d89ee5ab393c5c8011bece0dd0361"
+  },
+  "src/debug/DebugManager.cpp": {
+    "mtime": 1791565107.683908,
+    "seen": 1793094683.5506072,
+    "ast_hash": "35599ff683b203aaf7ebaf5ec7bc3af0",
+    "semantic_hash": "35599ff683b203aaf7ebaf5ec7bc3af0"
+  },
+  "src/debug/DebugManager.h": {
+    "mtime": 1791565003.0296953,
+    "seen": 1793094683.5506072,
+    "ast_hash": "b6c49804b2a6baaf62d4f65860a81ef8",
+    "semantic_hash": "b6c49804b2a6baaf62d4f65860a81ef8"
+  },
+  "src/debug/DebugPanel.cpp": {
+    "mtime": 1791565498.948104,
+    "seen": 1793094683.550608,
+    "ast_hash": "69b731b27e12e53abdae96f1e5e3cc34",
+    "semantic_hash": "69b731b27e12e53abdae96f1e5e3cc34"
+  },
+  "src/debug/DebugPanel.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5506089,
+    "ast_hash": "b81076e51290f1b66cd63c862abed46f",
+    "semantic_hash": "b81076e51290f1b66cd63c862abed46f"
+  },
+  "src/debug/DebugToolbar.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5506089,
+    "ast_hash": "5f99c61cfa7d16546e2542308e96061d",
+    "semantic_hash": "5f99c61cfa7d16546e2542308e96061d"
+  },
+  "src/debug/DebugToolbar.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5506098,
+    "ast_hash": "357522f8832f9e990e280c26f0536c8d",
+    "semantic_hash": "357522f8832f9e990e280c26f0536c8d"
+  },
+  "src/debug/LaunchConfig.cpp": {
+    "mtime": 1791564988.7649267,
+    "seen": 1793094683.5506098,
+    "ast_hash": "fe25daf0bfe1f3b4f52fee6b5231e415",
+    "semantic_hash": "fe25daf0bfe1f3b4f52fee6b5231e415"
+  },
+  "src/debug/LaunchConfig.h": {
+    "mtime": 1791564960.693465,
+    "seen": 1793094683.550611,
+    "ast_hash": "9668ecb8c6cd1b2fb6b7342552a8a7a7",
+    "semantic_hash": "9668ecb8c6cd1b2fb6b7342552a8a7a7"
+  },
+  "src/editor/BinaryNotice.cpp": {
+    "mtime": 1791540526.5983381,
+    "seen": 1793094683.550611,
+    "ast_hash": "48fa20bcc3b6e2dd423f0af5ef65f1b4",
+    "semantic_hash": "48fa20bcc3b6e2dd423f0af5ef65f1b4"
+  },
+  "src/editor/BinaryNotice.h": {
+    "mtime": 1791540526.5986521,
+    "seen": 1793094683.550612,
+    "ast_hash": "12def778a249897420a773d4be4bab70",
+    "semantic_hash": "12def778a249897420a773d4be4bab70"
+  },
+  "src/editor/CodeEditor.cpp": {
+    "mtime": 1793089434.8189468,
+    "seen": 1793094683.550612,
+    "ast_hash": "942d3d44971ee4845d0dee4999d0988d",
+    "semantic_hash": "942d3d44971ee4845d0dee4999d0988d"
+  },
+  "src/editor/CodeEditor.h": {
+    "mtime": 1793089434.8183923,
+    "seen": 1793094683.550613,
+    "ast_hash": "efdc46091e0c89a2ba5eb1cc14981052",
+    "semantic_hash": "efdc46091e0c89a2ba5eb1cc14981052"
+  },
+  "src/editor/CodeEditorCommands.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550613,
+    "ast_hash": "ec10e5f625980e304a6b02de0b5259da",
+    "semantic_hash": "ec10e5f625980e304a6b02de0b5259da"
+  },
+  "src/editor/CodeEditorConflicts.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550614,
+    "ast_hash": "5b894ad80aa7bd9e8fcda692e649f4fb",
+    "semantic_hash": "5b894ad80aa7bd9e8fcda692e649f4fb"
+  },
+  "src/editor/CodeEditorConvenience.cpp": {
+    "mtime": 1791520917.4272213,
+    "seen": 1793094683.550614,
+    "ast_hash": "b332829a00afa33164a4bf8ab8dbc055",
+    "semantic_hash": "b332829a00afa33164a4bf8ab8dbc055"
+  },
+  "src/editor/CodeEditorExtras.cpp": {
+    "mtime": 1791522114.070028,
+    "seen": 1793094683.550615,
+    "ast_hash": "b73f646089e6374429d50c9163c3fd1c",
+    "semantic_hash": "b73f646089e6374429d50c9163c3fd1c"
+  },
+  "src/editor/CodeEditorKorean.cpp": {
+    "mtime": 1791168148.0,
+    "seen": 1793094683.550615,
+    "ast_hash": "bf1c6e4323c2658e2fe0d911db8d25eb",
+    "semantic_hash": "bf1c6e4323c2658e2fe0d911db8d25eb"
+  },
+  "src/editor/CodeEditorLsp.cpp": {
+    "mtime": 1791565748.4372432,
+    "seen": 1793094683.550616,
+    "ast_hash": "123201dc152282a42252049515476488",
+    "semantic_hash": "123201dc152282a42252049515476488"
+  },
+  "src/editor/CodeEditorNavigation.cpp": {
+    "mtime": 1791168462.0,
+    "seen": 1793094683.550616,
+    "ast_hash": "96e4a98edd3daf2c9abbb92b9e89104e",
+    "semantic_hash": "96e4a98edd3daf2c9abbb92b9e89104e"
+  },
+  "src/editor/CodeEditorPeek.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550617,
+    "ast_hash": "9f0ab0876574d9f2fcf68fcd2c210d60",
+    "semantic_hash": "9f0ab0876574d9f2fcf68fcd2c210d60"
+  },
+  "src/editor/CodeEditorSnippets.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550617,
+    "ast_hash": "4eda741cb8d23059426411c3bd3bf738",
+    "semantic_hash": "4eda741cb8d23059426411c3bd3bf738"
+  },
+  "src/editor/CodeEditorSuggest.cpp": {
+    "mtime": 1791168127.0,
+    "seen": 1793094683.5506182,
+    "ast_hash": "771f6135378ab8f100df9f780d8f307a",
+    "semantic_hash": "771f6135378ab8f100df9f780d8f307a"
+  },
+  "src/editor/CodeEditorTab.cpp": {
+    "mtime": 1791565213.3545568,
+    "seen": 1793094683.5506182,
+    "ast_hash": "d2804428bd1c66d3eebde3e20f601bb9",
+    "semantic_hash": "d2804428bd1c66d3eebde3e20f601bb9"
+  },
+  "src/editor/CodeEditorTab.h": {
+    "mtime": 1791565213.372349,
+    "seen": 1793094683.550619,
+    "ast_hash": "0c462feb18ec0619924a4bce09a50600",
+    "semantic_hash": "0c462feb18ec0619924a4bce09a50600"
+  },
+  "src/editor/CodeEditorTools.cpp": {
+    "mtime": 1791520917.4267778,
+    "seen": 1793094683.550619,
+    "ast_hash": "f7d8e477bcc3eb44f685ad9ec86b1fe3",
+    "semantic_hash": "f7d8e477bcc3eb44f685ad9ec86b1fe3"
+  },
+  "src/editor/CodeHighlighter.cpp": {
+    "mtime": 1793090377.712471,
+    "seen": 1793094683.5506198,
+    "ast_hash": "3c051ad40acdf1fad7aad186c91d4e9e",
+    "semantic_hash": "3c051ad40acdf1fad7aad186c91d4e9e"
+  },
+  "src/editor/CodeHighlighter.h": {
+    "mtime": 1793090377.7121294,
+    "seen": 1793094683.5506198,
+    "ast_hash": "e0a61f7657f08d4e5c7d6522f56c9026",
+    "semantic_hash": "e0a61f7657f08d4e5c7d6522f56c9026"
+  },
+  "src/editor/CssColor.cpp": {
+    "mtime": 1791117505.0,
+    "seen": 1793094683.550621,
+    "ast_hash": "9c4510c77f0a1067a4316bf2c541d425",
+    "semantic_hash": "9c4510c77f0a1067a4316bf2c541d425"
+  },
+  "src/editor/CssColor.h": {
+    "mtime": 1791117486.0,
+    "seen": 1793094683.550622,
+    "ast_hash": "fc9d86f30f4ebf3a3f554ad1178be55a",
+    "semantic_hash": "fc9d86f30f4ebf3a3f554ad1178be55a"
+  },
+  "src/editor/DiffView.cpp": {
+    "mtime": 1791167734.0,
+    "seen": 1793094683.550622,
+    "ast_hash": "f050af699eeb9ac8a52f7664cb12d408",
+    "semantic_hash": "f050af699eeb9ac8a52f7664cb12d408"
+  },
+  "src/editor/DiffView.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550623,
+    "ast_hash": "4f1a4b04da1d908b356c798971303c7d",
+    "semantic_hash": "4f1a4b04da1d908b356c798971303c7d"
+  },
+  "src/editor/EditorTab.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550623,
+    "ast_hash": "037f1b14fa4afc9be4a356553a32094f",
+    "semantic_hash": "037f1b14fa4afc9be4a356553a32094f"
+  },
+  "src/editor/Emmet.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550624,
+    "ast_hash": "604592a9630e8d9c21c3f1d71e229591",
+    "semantic_hash": "604592a9630e8d9c21c3f1d71e229591"
+  },
+  "src/editor/Emmet.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550624,
+    "ast_hash": "7a2aeebb167a42fec1d7ac1817eaf906",
+    "semantic_hash": "7a2aeebb167a42fec1d7ac1817eaf906"
+  },
+  "src/editor/FindBar.cpp": {
+    "mtime": 1791521150.5570958,
+    "seen": 1793094683.550625,
+    "ast_hash": "3a8297758341a57b3fe0dd2cf525b5ea",
+    "semantic_hash": "3a8297758341a57b3fe0dd2cf525b5ea"
+  },
+  "src/editor/FindBar.h": {
+    "mtime": 1791521150.5574682,
+    "seen": 1793094683.550625,
+    "ast_hash": "cf38be09f76c9c86735b8f9d0cae6b2c",
+    "semantic_hash": "cf38be09f76c9c86735b8f9d0cae6b2c"
+  },
+  "src/editor/Fuzzy.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550626,
+    "ast_hash": "d24c132db33c99367d95ebb181d76fa4",
+    "semantic_hash": "d24c132db33c99367d95ebb181d76fa4"
+  },
+  "src/editor/Fuzzy.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550626,
+    "ast_hash": "877b055462f96edfd76c34f231cd89e9",
+    "semantic_hash": "877b055462f96edfd76c34f231cd89e9"
+  },
+  "src/editor/ImageViewer.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550627,
+    "ast_hash": "fb1de8870f2dcc5606c86b18a46859a4",
+    "semantic_hash": "fb1de8870f2dcc5606c86b18a46859a4"
+  },
+  "src/editor/ImageViewer.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550627,
+    "ast_hash": "7f4a7cfdf8c5e6fd0e18ff265470b8e0",
+    "semantic_hash": "7f4a7cfdf8c5e6fd0e18ff265470b8e0"
+  },
+  "src/editor/InlineCompletion.cpp": {
+    "mtime": 1791562281.3595715,
+    "seen": 1793094683.5506282,
+    "ast_hash": "e371b7897babad23bd1aa6ca161ae4ee",
+    "semantic_hash": "e371b7897babad23bd1aa6ca161ae4ee"
+  },
+  "src/editor/InlineCompletion.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5506282,
+    "ast_hash": "f7396f69137fc1c12afe2bdd10eda183",
+    "semantic_hash": "f7396f69137fc1c12afe2bdd10eda183"
+  },
+  "src/editor/JsonToCode.cpp": {
+    "mtime": 1791092163.0,
+    "seen": 1793094683.5506291,
+    "ast_hash": "af11db76babc1e7e66e20241881f41b3",
+    "semantic_hash": "af11db76babc1e7e66e20241881f41b3"
+  },
+  "src/editor/JsonToCode.h": {
+    "mtime": 1791090085.0,
+    "seen": 1793094683.5506291,
+    "ast_hash": "3efb8a5ba24007122dd3dc42b99874df",
+    "semantic_hash": "3efb8a5ba24007122dd3dc42b99874df"
+  },
+  "src/editor/Languages.cpp": {
+    "mtime": 1793090377.7131417,
+    "seen": 1793094683.5506299,
+    "ast_hash": "b82b0aba5bf6cd6ee7b682c0d2197a74",
+    "semantic_hash": "b82b0aba5bf6cd6ee7b682c0d2197a74"
+  },
+  "src/editor/Languages.h": {
+    "mtime": 1793090377.7127876,
+    "seen": 1793094683.5506299,
+    "ast_hash": "51b4c86b8c293560aa4eed4b58835ba7",
+    "semantic_hash": "51b4c86b8c293560aa4eed4b58835ba7"
+  },
+  "src/editor/MarkdownAssets.cpp": {
+    "mtime": 1791083504.0,
+    "seen": 1793094683.5506308,
+    "ast_hash": "f4b436620736228381ba9f9f5f2a680a",
+    "semantic_hash": "f4b436620736228381ba9f9f5f2a680a"
+  },
+  "src/editor/MarkdownAssets.h": {
+    "mtime": 1791083504.0,
+    "seen": 1793094683.5506308,
+    "ast_hash": "1187929168d3cf3b91683294fc74ad8a",
+    "semantic_hash": "1187929168d3cf3b91683294fc74ad8a"
+  },
+  "src/editor/MarkdownPreview.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550632,
+    "ast_hash": "6f9890410cd874cde0c342fa3f5745d3",
+    "semantic_hash": "6f9890410cd874cde0c342fa3f5745d3"
+  },
+  "src/editor/MarkdownPreview.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550632,
+    "ast_hash": "3e25e302e49b016b3dc0f46c65e83f32",
+    "semantic_hash": "3e25e302e49b016b3dc0f46c65e83f32"
+  },
+  "src/editor/Minimap.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550633,
+    "ast_hash": "a4627604e34274e90192caa00ec4c5ed",
+    "semantic_hash": "a4627604e34274e90192caa00ec4c5ed"
+  },
+  "src/editor/Minimap.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550633,
+    "ast_hash": "b3c316a5ac17f229733864cc23095042",
+    "semantic_hash": "b3c316a5ac17f229733864cc23095042"
+  },
+  "src/editor/OpenAsNotice.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550634,
+    "ast_hash": "c99fe177b53bfd33e1d9709473f6d13e",
+    "semantic_hash": "c99fe177b53bfd33e1d9709473f6d13e"
+  },
+  "src/editor/OpenAsNotice.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550634,
+    "ast_hash": "b76faebd7fd353bf8b3e61a423b250c9",
+    "semantic_hash": "b76faebd7fd353bf8b3e61a423b250c9"
+  },
+  "src/editor/SnippetStrings.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550635,
+    "ast_hash": "57c110d775273181f73de61a9e6f15f8",
+    "semantic_hash": "57c110d775273181f73de61a9e6f15f8"
+  },
+  "src/editor/Snippets.cpp": {
+    "mtime": 1791167932.0,
+    "seen": 1793094683.550635,
+    "ast_hash": "a75edf5e5bf9b1064ad619eb00f9bfa8",
+    "semantic_hash": "a75edf5e5bf9b1064ad619eb00f9bfa8"
+  },
+  "src/editor/Snippets.h": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.550636,
+    "ast_hash": "43d037d1a0c0b302b1a28e15d87eec72",
+    "semantic_hash": "43d037d1a0c0b302b1a28e15d87eec72"
+  },
+  "src/editor/SuggestWidget.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550636,
+    "ast_hash": "1b1a414f290f92e806d8591a4cb6283a",
+    "semantic_hash": "1b1a414f290f92e806d8591a4cb6283a"
+  },
+  "src/editor/SuggestWidget.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550637,
+    "ast_hash": "2bb1bd9466826b23763eb3dd4bf29fc6",
+    "semantic_hash": "2bb1bd9466826b23763eb3dd4bf29fc6"
+  },
+  "src/editor/TextMate.cpp": {
+    "mtime": 1793090242.1627657,
+    "seen": 1793094683.550637,
+    "ast_hash": "2247fece8f34493bb94504a31e5a3c0d",
+    "semantic_hash": "2247fece8f34493bb94504a31e5a3c0d"
+  },
+  "src/editor/TextMate.h": {
+    "mtime": 1793090242.1626658,
+    "seen": 1793094683.5506382,
+    "ast_hash": "e8d37fed88e2df590aef1a22e6d05922",
+    "semantic_hash": "e8d37fed88e2df590aef1a22e6d05922"
+  },
+  "src/editor/TextTools.cpp": {
+    "mtime": 1791169117.0,
+    "seen": 1793094683.5506382,
+    "ast_hash": "e88afa146866049ffdf3a5c564e1f8bb",
+    "semantic_hash": "e88afa146866049ffdf3a5c564e1f8bb"
+  },
+  "src/editor/TextTools.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5506392,
+    "ast_hash": "b7be3c27d78fed1ffda8e2c11b0e8ea2",
+    "semantic_hash": "b7be3c27d78fed1ffda8e2c11b0e8ea2"
+  },
+  "src/explorer/AnimatedTree.cpp": {
+    "mtime": 1791118691.0,
+    "seen": 1793094683.5506392,
+    "ast_hash": "10f7f64f9ebc82c0711364d24cac86d5",
+    "semantic_hash": "10f7f64f9ebc82c0711364d24cac86d5"
+  },
+  "src/explorer/AnimatedTree.h": {
+    "mtime": 1791118684.0,
+    "seen": 1793094683.55064,
+    "ast_hash": "ec6de157285879b1ca439d29ec2bf0ec",
+    "semantic_hash": "ec6de157285879b1ca439d29ec2bf0ec"
+  },
+  "src/explorer/ExplorerExtras.cpp": {
+    "mtime": 1791118820.0,
+    "seen": 1793094683.55064,
+    "ast_hash": "a2069aae67de52d6c2c79feb27727202",
+    "semantic_hash": "a2069aae67de52d6c2c79feb27727202"
+  },
+  "src/explorer/ExplorerPanel.cpp": {
+    "mtime": 1793090583.1617823,
+    "seen": 1793094683.5506408,
+    "ast_hash": "7ec3c1078522bdb6c4d865caafc5095c",
+    "semantic_hash": "7ec3c1078522bdb6c4d865caafc5095c"
+  },
+  "src/explorer/ExplorerPanel.h": {
+    "mtime": 1791521645.2112849,
+    "seen": 1793094683.5506408,
+    "ast_hash": "7703e6ced77968d60e88a4bc2a78c609",
+    "semantic_hash": "7703e6ced77968d60e88a4bc2a78c609"
+  },
+  "src/explorer/SearchEditorTab.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550642,
+    "ast_hash": "880cb7fe32ddb25adfe2371894e2d63c",
+    "semantic_hash": "880cb7fe32ddb25adfe2371894e2d63c"
+  },
+  "src/explorer/SearchEditorTab.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550642,
+    "ast_hash": "8993f99311319d42c46dc77b3a75e664",
+    "semantic_hash": "8993f99311319d42c46dc77b3a75e664"
+  },
+  "src/explorer/SearchPanel.cpp": {
+    "mtime": 1791118337.0,
+    "seen": 1793094683.550643,
+    "ast_hash": "92c4611458b1e1478a9e495b31227f49",
+    "semantic_hash": "92c4611458b1e1478a9e495b31227f49"
+  },
+  "src/explorer/SearchPanel.h": {
+    "mtime": 1791118337.0,
+    "seen": 1793094683.550643,
+    "ast_hash": "fcd39d09fc3ca3f6fc59217124ece7e8",
+    "semantic_hash": "fcd39d09fc3ca3f6fc59217124ece7e8"
+  },
+  "src/extensions/ExtensionDetails.cpp": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.550644,
+    "ast_hash": "08ab8b2d7fde318d67dc1e8968ef57b5",
+    "semantic_hash": "08ab8b2d7fde318d67dc1e8968ef57b5"
+  },
+  "src/extensions/ExtensionDetails.h": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.550644,
+    "ast_hash": "8a9748ea171596cfa77763cf4039a7c9",
+    "semantic_hash": "8a9748ea171596cfa77763cf4039a7c9"
+  },
+  "src/extensions/ExtensionFeatures.cpp": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.5506449,
+    "ast_hash": "df11183019f5785302864bc33bf1d1cf",
+    "semantic_hash": "df11183019f5785302864bc33bf1d1cf"
+  },
+  "src/extensions/ExtensionHost.cpp": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.5506449,
+    "ast_hash": "6355210a351c6547e30b18969c60d095",
+    "semantic_hash": "6355210a351c6547e30b18969c60d095"
+  },
+  "src/extensions/ExtensionHost.h": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.550646,
+    "ast_hash": "f1160becce7ef96c2af5b16208db0d88",
+    "semantic_hash": "f1160becce7ef96c2af5b16208db0d88"
+  },
+  "src/extensions/ExtensionManager.cpp": {
+    "mtime": 1793090583.161071,
+    "seen": 1793094683.550646,
+    "ast_hash": "6f62a83f3eb1c9ec4b37cd28c0efc236",
+    "semantic_hash": "6f62a83f3eb1c9ec4b37cd28c0efc236"
+  },
+  "src/extensions/ExtensionManager.h": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.550647,
+    "ast_hash": "855cf4601a21f8668f5f551c8dd8dee3",
+    "semantic_hash": "855cf4601a21f8668f5f551c8dd8dee3"
+  },
+  "src/extensions/ExtensionManifest.cpp": {
+    "mtime": 1793090583.1608465,
+    "seen": 1793094683.550647,
+    "ast_hash": "0d8b6037ff899838e0c697f5ef39b901",
+    "semantic_hash": "0d8b6037ff899838e0c697f5ef39b901"
+  },
+  "src/extensions/ExtensionManifest.h": {
+    "mtime": 1793090583.1606722,
+    "seen": 1793094683.550648,
+    "ast_hash": "34fad1d683162614b537e2e069f6b7ec",
+    "semantic_hash": "34fad1d683162614b537e2e069f6b7ec"
+  },
+  "src/extensions/ExtensionViews.cpp": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.550648,
+    "ast_hash": "ec09a58d0f4681ae6334fc937ff80543",
+    "semantic_hash": "ec09a58d0f4681ae6334fc937ff80543"
+  },
+  "src/extensions/ExtensionViews.h": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.5506492,
+    "ast_hash": "320d09ab3da6da52cc0618f6b1c2653d",
+    "semantic_hash": "320d09ab3da6da52cc0618f6b1c2653d"
+  },
+  "src/extensions/ExtensionsPanel.cpp": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.5506492,
+    "ast_hash": "e0bd5345e10320b9a8522140768ef822",
+    "semantic_hash": "e0bd5345e10320b9a8522140768ef822"
+  },
+  "src/extensions/ExtensionsPanel.h": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.5506501,
+    "ast_hash": "779f0ac3c6caf8464cc4810eaf07eef7",
+    "semantic_hash": "779f0ac3c6caf8464cc4810eaf07eef7"
+  },
+  "src/extensions/NewExtensionDialog.cpp": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.5506501,
+    "ast_hash": "ca98ff8678f2fbc842d3802a999a0cf1",
+    "semantic_hash": "ca98ff8678f2fbc842d3802a999a0cf1"
+  },
+  "src/extensions/NewExtensionDialog.h": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.5506508,
+    "ast_hash": "5bc30d69c93040769eba8107e91e63b6",
+    "semantic_hash": "5bc30d69c93040769eba8107e91e63b6"
+  },
+  "src/extensions/WhenClause.cpp": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.5506508,
+    "ast_hash": "4a2ddcf4b8683b72b71b2cc6ce24b4ef",
+    "semantic_hash": "4a2ddcf4b8683b72b71b2cc6ce24b4ef"
+  },
+  "src/extensions/WhenClause.h": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.5506518,
+    "ast_hash": "12d8c0c78f967cc89fb55001a45d0f1e",
+    "semantic_hash": "12d8c0c78f967cc89fb55001a45d0f1e"
+  },
+  "src/exthost/main.cpp": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.5506518,
+    "ast_hash": "a84ed78b904b827826d612d1c99f6feb",
+    "semantic_hash": "a84ed78b904b827826d612d1c99f6feb"
+  },
+  "src/exthost/prelude.js": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.550653,
+    "ast_hash": "611c4b62a07ee65b974e7a3c2fccb4c1",
+    "semantic_hash": "611c4b62a07ee65b974e7a3c2fccb4c1"
+  },
+  "src/fontview/FontDecoder.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550653,
+    "ast_hash": "ea96e50596d8fbe58a0262432f371fd0",
+    "semantic_hash": "ea96e50596d8fbe58a0262432f371fd0"
+  },
+  "src/fontview/FontDecoder.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550654,
+    "ast_hash": "d72ec62ec734a09df02d16fca2abf49a",
+    "semantic_hash": "d72ec62ec734a09df02d16fca2abf49a"
+  },
+  "src/fontview/FontViewer.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550654,
+    "ast_hash": "e843296235744c8024686d113fb98665",
+    "semantic_hash": "e843296235744c8024686d113fb98665"
+  },
+  "src/fontview/FontViewer.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550655,
+    "ast_hash": "54e04935cc84ab2d517ba80343ad116e",
+    "semantic_hash": "54e04935cc84ab2d517ba80343ad116e"
+  },
+  "src/git/GitGraphLayout.cpp": {
+    "mtime": 1791562455.1522326,
+    "seen": 1793094683.550655,
+    "ast_hash": "4dc496e1c20190cfb2d14575d2e62ab8",
+    "semantic_hash": "4dc496e1c20190cfb2d14575d2e62ab8"
+  },
+  "src/git/GitGraphLayout.h": {
+    "mtime": 1791562455.1521575,
+    "seen": 1793094683.550656,
+    "ast_hash": "3357ddb018a5942b0131f3541e5dcc2b",
+    "semantic_hash": "3357ddb018a5942b0131f3541e5dcc2b"
+  },
+  "src/git/GitGraphView.cpp": {
+    "mtime": 1791562455.1518354,
+    "seen": 1793094683.550656,
+    "ast_hash": "f6414a02c3cc928d85d4015f75a43e0f",
+    "semantic_hash": "f6414a02c3cc928d85d4015f75a43e0f"
+  },
+  "src/git/GitGraphView.h": {
+    "mtime": 1791562455.1513474,
+    "seen": 1793094683.550657,
+    "ast_hash": "1830dfbd0b833b84d8f9b10acf03ff6e",
+    "semantic_hash": "1830dfbd0b833b84d8f9b10acf03ff6e"
+  },
+  "src/git/GitHub.cpp": {
+    "mtime": 1791565896.871111,
+    "seen": 1793094683.550657,
+    "ast_hash": "ee324bd35160bdc215157936c980c46c",
+    "semantic_hash": "ee324bd35160bdc215157936c980c46c"
+  },
+  "src/git/GitHub.h": {
+    "mtime": 1791565896.8575497,
+    "seen": 1793094683.550658,
+    "ast_hash": "506c3b57ea5c8ce52519413662e0c0ad",
+    "semantic_hash": "506c3b57ea5c8ce52519413662e0c0ad"
+  },
+  "src/git/GitHubView.cpp": {
+    "mtime": 1791566151.0498776,
+    "seen": 1793094683.550658,
+    "ast_hash": "060ffb241c300d8520bfd0a72feba1ff",
+    "semantic_hash": "060ffb241c300d8520bfd0a72feba1ff"
+  },
+  "src/git/GitHubView.h": {
+    "mtime": 1791566109.8680449,
+    "seen": 1793094683.5506592,
+    "ast_hash": "28b173bc51a5f0d70bb0bf08a66ddd40",
+    "semantic_hash": "28b173bc51a5f0d70bb0bf08a66ddd40"
+  },
+  "src/git/GitPanel.cpp": {
+    "mtime": 1791167612.0,
+    "seen": 1793094683.5506592,
+    "ast_hash": "2d9a2d1135d3f211d3e8ce55e899bfa1",
+    "semantic_hash": "2d9a2d1135d3f211d3e8ce55e899bfa1"
+  },
+  "src/git/GitPanel.h": {
+    "mtime": 1791167516.0,
+    "seen": 1793094683.5506601,
+    "ast_hash": "31475f875f1057013fd21dc1a71ae2c1",
+    "semantic_hash": "31475f875f1057013fd21dc1a71ae2c1"
+  },
+  "src/git/GitService.cpp": {
+    "mtime": 1793089682.836303,
+    "seen": 1793094683.5506601,
+    "ast_hash": "941f391da689ab44015bedb351023c73",
+    "semantic_hash": "941f391da689ab44015bedb351023c73"
+  },
+  "src/git/GitService.h": {
+    "mtime": 1793089682.8363988,
+    "seen": 1793094683.550661,
+    "ast_hash": "800c7a99dd6f5ded7d691130af22a16a",
+    "semantic_hash": "800c7a99dd6f5ded7d691130af22a16a"
+  },
+  "src/git/RebaseDialog.cpp": {
+    "mtime": 1791540201.217454,
+    "seen": 1793094683.550661,
+    "ast_hash": "04bd0b33d614fbb2a630356221c839c9",
+    "semantic_hash": "04bd0b33d614fbb2a630356221c839c9"
+  },
+  "src/git/RebaseDialog.h": {
+    "mtime": 1791540201.225785,
+    "seen": 1793094683.5506618,
+    "ast_hash": "29fbd2c8cd81d21a5c4809f66db8c27d",
+    "semantic_hash": "29fbd2c8cd81d21a5c4809f66db8c27d"
+  },
+  "src/http/HttpClient.cpp": {
+    "mtime": 1791562436.5888245,
+    "seen": 1793094683.5506618,
+    "ast_hash": "e98247ab493e408d43716d7345eaa502",
+    "semantic_hash": "e98247ab493e408d43716d7345eaa502"
+  },
+  "src/http/HttpClient.h": {
+    "mtime": 1791562436.5885959,
+    "seen": 1793094683.550663,
+    "ast_hash": "81a05b597481e06b316a294ed877667f",
+    "semantic_hash": "81a05b597481e06b316a294ed877667f"
+  },
+  "src/http/HttpRequest.cpp": {
+    "mtime": 1791562711.167386,
+    "seen": 1793094683.550663,
+    "ast_hash": "40fd7ebd7d76191588fda37d1b0a53e8",
+    "semantic_hash": "40fd7ebd7d76191588fda37d1b0a53e8"
+  },
+  "src/http/HttpRequest.h": {
+    "mtime": 1791562436.5887153,
+    "seen": 1793094683.550664,
+    "ast_hash": "57a4945412a88ee8ef9ae02eec661309",
+    "semantic_hash": "57a4945412a88ee8ef9ae02eec661309"
+  },
+  "src/lsp/LanguageServers.cpp": {
+    "mtime": 1791167861.0,
+    "seen": 1793094683.550665,
+    "ast_hash": "3779c5f2fc4c47c203531727ff30dd64",
+    "semantic_hash": "3779c5f2fc4c47c203531727ff30dd64"
+  },
+  "src/lsp/LanguageServers.h": {
+    "mtime": 1791167861.0,
+    "seen": 1793094683.550665,
+    "ast_hash": "c9f74781f8cd197b749cfbeff203367d",
+    "semantic_hash": "c9f74781f8cd197b749cfbeff203367d"
+  },
+  "src/lsp/LspClient.cpp": {
+    "mtime": 1791565720.5928037,
+    "seen": 1793094683.550666,
+    "ast_hash": "b8fafc6c0a6ca4f2866c0091d405dce3",
+    "semantic_hash": "b8fafc6c0a6ca4f2866c0091d405dce3"
+  },
+  "src/lsp/LspClient.h": {
+    "mtime": 1791565720.5926375,
+    "seen": 1793094683.550666,
+    "ast_hash": "4d79042d426dbf52676eaffb4d141cd5",
+    "semantic_hash": "4d79042d426dbf52676eaffb4d141cd5"
+  },
+  "src/main.cpp": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.550667,
+    "ast_hash": "4b2e1d1057601d1cf6812ae826f478f6",
+    "semantic_hash": "4b2e1d1057601d1cf6812ae826f478f6"
+  },
+  "src/media/MediaViewer.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550667,
+    "ast_hash": "93e574f78448c958f75c967bb0f64817",
+    "semantic_hash": "93e574f78448c958f75c967bb0f64817"
+  },
+  "src/media/MediaViewer.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550668,
+    "ast_hash": "cb81c4d6d7b78d5246cc86a8eea899e8",
+    "semantic_hash": "cb81c4d6d7b78d5246cc86a8eea899e8"
+  },
+  "src/pdf/PdfViewer.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550668,
+    "ast_hash": "4b2f073d3eb43ccafc3cdb7001e0b7a2",
+    "semantic_hash": "4b2f073d3eb43ccafc3cdb7001e0b7a2"
+  },
+  "src/pdf/PdfViewer.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550669,
+    "ast_hash": "81ff69d78252f5df30ebe7bb1e841ae4",
+    "semantic_hash": "81ff69d78252f5df30ebe7bb1e841ae4"
+  },
+  "src/project/ProjectPanel.cpp": {
+    "mtime": 1791540277.7959268,
+    "seen": 1793094683.550669,
+    "ast_hash": "6e4c095b9636dfdd21ce7a58e0969f79",
+    "semantic_hash": "6e4c095b9636dfdd21ce7a58e0969f79"
+  },
+  "src/project/ProjectPanel.h": {
+    "mtime": 1791540271.6370902,
+    "seen": 1793094683.5506701,
+    "ast_hash": "bda0a5e137f863cd31fae6ee56346388",
+    "semantic_hash": "bda0a5e137f863cd31fae6ee56346388"
+  },
+  "src/project/ProjectScripts.cpp": {
+    "mtime": 1791540271.6359136,
+    "seen": 1793094683.5506701,
+    "ast_hash": "1a8ef3ebaefea65a7359e44a1029851d",
+    "semantic_hash": "1a8ef3ebaefea65a7359e44a1029851d"
+  },
+  "src/project/ProjectScripts.h": {
+    "mtime": 1791540245.2497354,
+    "seen": 1793094683.550671,
+    "ast_hash": "1527a647d2e01fe5d78c1f4ffeb2b0c0",
+    "semantic_hash": "1527a647d2e01fe5d78c1f4ffeb2b0c0"
+  },
+  "src/project/ProjectTools.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550671,
+    "ast_hash": "94cc71696bc39e665f38ce3e902ea09e",
+    "semantic_hash": "94cc71696bc39e665f38ce3e902ea09e"
+  },
+  "src/project/ProjectTools.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5506718,
+    "ast_hash": "4f149f54b11d6d3b9eaf9817c28517b0",
+    "semantic_hash": "4f149f54b11d6d3b9eaf9817c28517b0"
+  },
+  "src/python/PythonEnv.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5506718,
+    "ast_hash": "800f0b4d18463d5c0cc2d8899917657e",
+    "semantic_hash": "800f0b4d18463d5c0cc2d8899917657e"
+  },
+  "src/python/PythonEnv.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550673,
+    "ast_hash": "fed73c9b3c96afc822be42c519eda189",
+    "semantic_hash": "fed73c9b3c96afc822be42c519eda189"
+  },
+  "src/security/CodeRules.cpp": {
+    "mtime": 1793089200.619949,
+    "seen": 1793094683.550673,
+    "ast_hash": "55b429de44aafdd1f0db71123613181f",
+    "semantic_hash": "55b429de44aafdd1f0db71123613181f"
+  },
+  "src/security/CodeRules.h": {
+    "mtime": 1793089147.5567102,
+    "seen": 1793094683.550674,
+    "ast_hash": "39e4ed7e32376aa60b27caf610102eab",
+    "semantic_hash": "39e4ed7e32376aa60b27caf610102eab"
+  },
+  "src/security/Dependencies.cpp": {
+    "mtime": 1793089347.7081385,
+    "seen": 1793094683.550675,
+    "ast_hash": "681f965fd0a1f6673ff429d712b8c7a6",
+    "semantic_hash": "681f965fd0a1f6673ff429d712b8c7a6"
+  },
+  "src/security/Dependencies.h": {
+    "mtime": 1793089241.9825068,
+    "seen": 1793094683.550675,
+    "ast_hash": "4adfbd414714e45995c75815318c64d4",
+    "semantic_hash": "4adfbd414714e45995c75815318c64d4"
+  },
+  "src/security/DependencyReport.cpp": {
+    "mtime": 1793089497.094121,
+    "seen": 1793094683.5506759,
+    "ast_hash": "049b718cf94c62c93e492a93114a17d2",
+    "semantic_hash": "049b718cf94c62c93e492a93114a17d2"
+  },
+  "src/security/DependencyReport.h": {
+    "mtime": 1793089455.0871973,
+    "seen": 1793094683.5506759,
+    "ast_hash": "564d3ae2ee6aa21186551db66cee15ef",
+    "semantic_hash": "564d3ae2ee6aa21186551db66cee15ef"
+  },
+  "src/security/SecretScanner.cpp": {
+    "mtime": 1793089682.8361957,
+    "seen": 1793094683.550677,
+    "ast_hash": "b84c9f6e931674024c9cc305d3eb6256",
+    "semantic_hash": "b84c9f6e931674024c9cc305d3eb6256"
+  },
+  "src/security/SecretScanner.h": {
+    "mtime": 1793089682.836059,
+    "seen": 1793094683.550677,
+    "ast_hash": "b71d4215948346b4fc79707ddfc3fb66",
+    "semantic_hash": "b71d4215948346b4fc79707ddfc3fb66"
+  },
+  "src/sql/SqliteViewer.cpp": {
+    "mtime": 1791534153.413725,
+    "seen": 1793094683.550677,
+    "ast_hash": "9b3b798035c5fe4e176fc5857f571b4f",
+    "semantic_hash": "9b3b798035c5fe4e176fc5857f571b4f"
+  },
+  "src/sql/SqliteViewer.h": {
+    "mtime": 1791534095.085999,
+    "seen": 1793094683.550678,
+    "ast_hash": "f1c0103837b7f039443424ddb3e8d44d",
+    "semantic_hash": "f1c0103837b7f039443424ddb3e8d44d"
+  },
+  "src/terminal/Pty.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550678,
+    "ast_hash": "3659271dcb0a33f44185bbcc5c6c550c",
+    "semantic_hash": "3659271dcb0a33f44185bbcc5c6c550c"
+  },
+  "src/terminal/Pty.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550679,
+    "ast_hash": "d8f02c59f428cdc6faed1b24f167ad78",
+    "semantic_hash": "d8f02c59f428cdc6faed1b24f167ad78"
+  },
+  "src/terminal/SimpleTerminal.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5506802,
+    "ast_hash": "15da792974bb0b4e67693ef3c99f396d",
+    "semantic_hash": "15da792974bb0b4e67693ef3c99f396d"
+  },
+  "src/terminal/SimpleTerminal.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5506802,
+    "ast_hash": "113bb01a2d6bdc021c0f2f4e8ddac28f",
+    "semantic_hash": "113bb01a2d6bdc021c0f2f4e8ddac28f"
+  },
+  "src/terminal/TerminalFind.cpp": {
+    "mtime": 1791521669.3870718,
+    "seen": 1793094683.550681,
+    "ast_hash": "b29786da5f546cfa92f39e914e980f73",
+    "semantic_hash": "b29786da5f546cfa92f39e914e980f73"
+  },
+  "src/terminal/TerminalPanel.cpp": {
+    "mtime": 1791521034.9699552,
+    "seen": 1793094683.550681,
+    "ast_hash": "46f1e780b8bb33319aa6f8e7a5b89aad",
+    "semantic_hash": "46f1e780b8bb33319aa6f8e7a5b89aad"
+  },
+  "src/terminal/TerminalPanel.h": {
+    "mtime": 1791521034.9697235,
+    "seen": 1793094683.550682,
+    "ast_hash": "112a820f2a963e2d324a4bf5b18fd03a",
+    "semantic_hash": "112a820f2a963e2d324a4bf5b18fd03a"
+  },
+  "src/terminal/TerminalView.cpp": {
+    "mtime": 1791521013.6050532,
+    "seen": 1793094683.550682,
+    "ast_hash": "05999adba8181591d26dee977df1704d",
+    "semantic_hash": "05999adba8181591d26dee977df1704d"
+  },
+  "src/terminal/TerminalView.h": {
+    "mtime": 1791521013.6053202,
+    "seen": 1793094683.5506828,
+    "ast_hash": "30426c159cce2e602e75854133fa93eb",
+    "semantic_hash": "30426c159cce2e602e75854133fa93eb"
+  },
+  "src/terminal/TerminalWidget.cpp": {
+    "mtime": 1791167185.0,
+    "seen": 1793094683.5506828,
+    "ast_hash": "d1f7e96d7d64d10c4d1171e4734424a6",
+    "semantic_hash": "d1f7e96d7d64d10c4d1171e4734424a6"
+  },
+  "src/terminal/TerminalWidget.h": {
+    "mtime": 1791521060.7510192,
+    "seen": 1793094683.550684,
+    "ast_hash": "b28dc165d6d52ae97b0d92eb8baa6ba1",
+    "semantic_hash": "b28dc165d6d52ae97b0d92eb8baa6ba1"
+  },
+  "src/terminal/VtScreen.cpp": {
+    "mtime": 1791166764.0,
+    "seen": 1793094683.550684,
+    "ast_hash": "1f9ececd54753d4979ed15c859c8fa0a",
+    "semantic_hash": "1f9ececd54753d4979ed15c859c8fa0a"
+  },
+  "src/terminal/VtScreen.h": {
+    "mtime": 1791166760.0,
+    "seen": 1793094683.550685,
+    "ast_hash": "7c8a29df630885337c2db36df199df3e",
+    "semantic_hash": "7c8a29df630885337c2db36df199df3e"
+  },
+  "src/testing/TestingPanel.cpp": {
+    "mtime": 1791540466.086469,
+    "seen": 1793094683.550685,
+    "ast_hash": "76a5096ce71deea00276a92c54214ff7",
+    "semantic_hash": "76a5096ce71deea00276a92c54214ff7"
+  },
+  "src/testing/TestingPanel.h": {
+    "mtime": 1791540344.437815,
+    "seen": 1793094683.550686,
+    "ast_hash": "6d9e95f664031cabb99d17607e158973",
+    "semantic_hash": "6d9e95f664031cabb99d17607e158973"
+  },
+  "src/theme/FileIconDefinitions.cpp": {
+    "mtime": 1793090544.7591906,
+    "seen": 1793094683.550686,
+    "ast_hash": "59d54b95a846ce6c724467735a27b877",
+    "semantic_hash": "59d54b95a846ce6c724467735a27b877"
+  },
+  "src/theme/FileIconTheme.cpp": {
+    "mtime": 1793090544.7590773,
+    "seen": 1793094683.550687,
+    "ast_hash": "ce43883f1dc6caddc87fc0fa44196ea4",
+    "semantic_hash": "ce43883f1dc6caddc87fc0fa44196ea4"
+  },
+  "src/theme/FileIconTheme.h": {
+    "mtime": 1793090533.0250475,
+    "seen": 1793094683.550687,
+    "ast_hash": "d447a422688879e1c21497633339a151",
+    "semantic_hash": "d447a422688879e1c21497633339a151"
+  },
+  "src/theme/Theme.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550688,
+    "ast_hash": "8040a4321207884d4e51af101b83c17a",
+    "semantic_hash": "8040a4321207884d4e51af101b83c17a"
+  },
+  "src/theme/Theme.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550688,
+    "ast_hash": "37cc1ab519e506b469a14ae1ddebd382",
+    "semantic_hash": "37cc1ab519e506b469a14ae1ddebd382"
+  },
+  "src/theme/ThemeEditor.cpp": {
+    "mtime": 1791022724.0,
+    "seen": 1793094683.550689,
+    "ast_hash": "e7ede36430d7065db2d59d56fb26bf60",
+    "semantic_hash": "e7ede36430d7065db2d59d56fb26bf60"
+  },
+  "src/theme/ThemeEditor.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550689,
+    "ast_hash": "79d71a4673662c9bea37b7a711d7a7fe",
+    "semantic_hash": "79d71a4673662c9bea37b7a711d7a7fe"
+  },
+  "src/theme/ThemeManager.cpp": {
+    "mtime": 1793089466.367278,
+    "seen": 1793094683.55069,
+    "ast_hash": "74c47393bbbe16ea249cb543ee6a0d8a",
+    "semantic_hash": "74c47393bbbe16ea249cb543ee6a0d8a"
+  },
+  "src/theme/ThemeManager.h": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.55069,
+    "ast_hash": "d2f44fcf85e80d2689f9ac10920453cd",
+    "semantic_hash": "d2f44fcf85e80d2689f9ac10920453cd"
+  },
+  "src/theme/VsCodeTheme.cpp": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.5506911,
+    "ast_hash": "e58c9cf437c567ba3ca8b46e6ab9cd5b",
+    "semantic_hash": "e58c9cf437c567ba3ca8b46e6ab9cd5b"
+  },
+  "src/theme/VsCodeTheme.h": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.5506911,
+    "ast_hash": "5a615555a316ca274c50b236bcf11fbc",
+    "semantic_hash": "5a615555a316ca274c50b236bcf11fbc"
+  },
+  "src/ui/ActivityBar.cpp": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.550692,
+    "ast_hash": "8a77353fa7e162776a99a26c56f3f75c",
+    "semantic_hash": "8a77353fa7e162776a99a26c56f3f75c"
+  },
+  "src/ui/ActivityBar.h": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.550692,
+    "ast_hash": "66d559e4dde75c1a608da0db3642c786",
+    "semantic_hash": "66d559e4dde75c1a608da0db3642c786"
+  },
+  "src/ui/Animations.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550693,
+    "ast_hash": "eaa8ae978bf3b1e37bcdec1c5324ee29",
+    "semantic_hash": "eaa8ae978bf3b1e37bcdec1c5324ee29"
+  },
+  "src/ui/Animations.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550693,
+    "ast_hash": "1353945c47f7ca9e0de4d851c6a8ceed",
+    "semantic_hash": "1353945c47f7ca9e0de4d851c6a8ceed"
+  },
+  "src/ui/Backdrop.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550694,
+    "ast_hash": "d1bc04424795497532e9555242e6dd76",
+    "semantic_hash": "d1bc04424795497532e9555242e6dd76"
+  },
+  "src/ui/Backdrop.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550694,
+    "ast_hash": "04eabe6a2f5621d904f48958339ca961",
+    "semantic_hash": "04eabe6a2f5621d904f48958339ca961"
+  },
+  "src/ui/ColorPicker.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550695,
+    "ast_hash": "44783f00a459c139bba266cd672cb1e7",
+    "semantic_hash": "44783f00a459c139bba266cd672cb1e7"
+  },
+  "src/ui/ColorPicker.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550695,
+    "ast_hash": "d92bf1cf3590c080af2fdfa2e7ba5743",
+    "semantic_hash": "d92bf1cf3590c080af2fdfa2e7ba5743"
+  },
+  "src/ui/CommandPalette.cpp": {
+    "mtime": 1791521082.1801631,
+    "seen": 1793094683.550695,
+    "ast_hash": "30eff370c6394a2a5a2b6d36179eb52d",
+    "semantic_hash": "30eff370c6394a2a5a2b6d36179eb52d"
+  },
+  "src/ui/CommandPalette.h": {
+    "mtime": 1791521082.179788,
+    "seen": 1793094683.550696,
+    "ast_hash": "a9bc86eeaeaa0048fe4189dc409be03a",
+    "semantic_hash": "a9bc86eeaeaa0048fe4189dc409be03a"
+  },
+  "src/ui/DropOverlay.cpp": {
+    "mtime": 1791083602.0,
+    "seen": 1793094683.550696,
+    "ast_hash": "009e8339e8c27b5df77efbc4f873df03",
+    "semantic_hash": "009e8339e8c27b5df77efbc4f873df03"
+  },
+  "src/ui/DropOverlay.h": {
+    "mtime": 1791083601.0,
+    "seen": 1793094683.5506968,
+    "ast_hash": "4772f1e24fef01176482ebee4ab2b367",
+    "semantic_hash": "4772f1e24fef01176482ebee4ab2b367"
+  },
+  "src/ui/EditorGroup.cpp": {
+    "mtime": 1791096947.0,
+    "seen": 1793094683.5506968,
+    "ast_hash": "fb56b75074201682e10e589acf6e5a0a",
+    "semantic_hash": "fb56b75074201682e10e589acf6e5a0a"
+  },
+  "src/ui/EditorGroup.h": {
+    "mtime": 1791096947.0,
+    "seen": 1793094683.550698,
+    "ast_hash": "787d9628d7d3ca7efdde0d38bcc193b6",
+    "semantic_hash": "787d9628d7d3ca7efdde0d38bcc193b6"
+  },
+  "src/ui/EditorSplitter.h": {
+    "mtime": 1791089098.0,
+    "seen": 1793094683.550698,
+    "ast_hash": "112571d945c2738c110d1262043816a9",
+    "semantic_hash": "112571d945c2738c110d1262043816a9"
+  },
+  "src/ui/FileActions.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550699,
+    "ast_hash": "a4314ed0203e5db5f404093f24411855",
+    "semantic_hash": "a4314ed0203e5db5f404093f24411855"
+  },
+  "src/ui/FileActions.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550699,
+    "ast_hash": "7d2a399649827221513368736b8b636c",
+    "semantic_hash": "7d2a399649827221513368736b8b636c"
+  },
+  "src/ui/FileAssociationsDialog.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5507,
+    "ast_hash": "73fd4ad845d7449cb1cfdfda9d786e29",
+    "semantic_hash": "73fd4ad845d7449cb1cfdfda9d786e29"
+  },
+  "src/ui/FileAssociationsDialog.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5507,
+    "ast_hash": "a25f5a013c74619104fba311674b165a",
+    "semantic_hash": "a25f5a013c74619104fba311674b165a"
+  },
+  "src/ui/FileDecorations.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5507011,
+    "ast_hash": "73eedeb36d22acc8776b050b7ed77a4c",
+    "semantic_hash": "73eedeb36d22acc8776b050b7ed77a4c"
+  },
+  "src/ui/FileDecorations.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5507011,
+    "ast_hash": "bc2534efa5ce0bca924c78bbf69de268",
+    "semantic_hash": "bc2534efa5ce0bca924c78bbf69de268"
+  },
+  "src/ui/HelpPage.cpp": {
+    "mtime": 1791170173.0,
+    "seen": 1793094683.550702,
+    "ast_hash": "4ecbbea0663b27af650b887d24665dc9",
+    "semantic_hash": "4ecbbea0663b27af650b887d24665dc9"
+  },
+  "src/ui/HelpPage.h": {
+    "mtime": 1791170173.0,
+    "seen": 1793094683.550702,
+    "ast_hash": "a4252d43227f284d54f82429c8f7e380",
+    "semantic_hash": "a4252d43227f284d54f82429c8f7e380"
+  },
+  "src/ui/HierarchyPanel.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550703,
+    "ast_hash": "d4c080304eee81a275114f353139d25f",
+    "semantic_hash": "d4c080304eee81a275114f353139d25f"
+  },
+  "src/ui/HierarchyPanel.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5507042,
+    "ast_hash": "3e4479e5de36231ee036ea4c53789acf",
+    "semantic_hash": "3e4479e5de36231ee036ea4c53789acf"
+  },
+  "src/ui/ImeText.cpp": {
+    "mtime": 1791081406.0,
+    "seen": 1793094683.5507042,
+    "ast_hash": "6b482f6cdd14a959e812f0138ab78838",
+    "semantic_hash": "6b482f6cdd14a959e812f0138ab78838"
+  },
+  "src/ui/ImeText.h": {
+    "mtime": 1791081264.0,
+    "seen": 1793094683.5507042,
+    "ast_hash": "83b8534f205d9b9fe28b4b2390e9dc6a",
+    "semantic_hash": "83b8534f205d9b9fe28b4b2390e9dc6a"
+  },
+  "src/ui/KeybindingsPage.cpp": {
+    "mtime": 1791170154.0,
+    "seen": 1793094683.550705,
+    "ast_hash": "90d96eb1387733cf57927961f95403b2",
+    "semantic_hash": "90d96eb1387733cf57927961f95403b2"
+  },
+  "src/ui/KeybindingsPage.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550705,
+    "ast_hash": "3295f4d8acbc49244969d7efce76e832",
+    "semantic_hash": "3295f4d8acbc49244969d7efce76e832"
+  },
+  "src/ui/MainWindow.cpp": {
+    "mtime": 1793090688.4191015,
+    "seen": 1793094683.550706,
+    "ast_hash": "dfba5b0388c3e2a82c4f84319d7c688f",
+    "semantic_hash": "dfba5b0388c3e2a82c4f84319d7c688f"
+  },
+  "src/ui/MainWindow.h": {
+    "mtime": 1793094360.8223166,
+    "seen": 1793094683.550706,
+    "ast_hash": "12b154afa9da5bf95b3580307568ba59",
+    "semantic_hash": "12b154afa9da5bf95b3580307568ba59"
+  },
+  "src/ui/MainWindowBig.cpp": {
+    "mtime": 1791565974.1970081,
+    "seen": 1793094683.5507069,
+    "ast_hash": "7d41d0a01084f58dd9fed6cfd4423454",
+    "semantic_hash": "7d41d0a01084f58dd9fed6cfd4423454"
+  },
+  "src/ui/MainWindowBuild.cpp": {
+    "mtime": 1791565434.5419908,
+    "seen": 1793094683.5507069,
+    "ast_hash": "c1379dafcb798d2d0213c8bbf09e1d55",
+    "semantic_hash": "c1379dafcb798d2d0213c8bbf09e1d55"
+  },
+  "src/ui/MainWindowDrag.cpp": {
+    "mtime": 1791170450.0,
+    "seen": 1793094683.550708,
+    "ast_hash": "2f7be47613ba68788bbebeca915e2a54",
+    "semantic_hash": "2f7be47613ba68788bbebeca915e2a54"
+  },
+  "src/ui/MainWindowExtensions.cpp": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.550708,
+    "ast_hash": "0347febec68e98e80e0742085cbfb986",
+    "semantic_hash": "0347febec68e98e80e0742085cbfb986"
+  },
+  "src/ui/MainWindowExtras.cpp": {
+    "mtime": 1791521998.7572742,
+    "seen": 1793094683.550709,
+    "ast_hash": "a10ea701914337c41f6ba5a85837d450",
+    "semantic_hash": "a10ea701914337c41f6ba5a85837d450"
+  },
+  "src/ui/MainWindowFeatures.cpp": {
+    "mtime": 1791166500.0,
+    "seen": 1793094683.550709,
+    "ast_hash": "1040f8cb5ca0392b7bda74f8d2f0ca7b",
+    "semantic_hash": "1040f8cb5ca0392b7bda74f8d2f0ca7b"
+  },
+  "src/ui/MainWindowFiles.cpp": {
+    "mtime": 1791118669.0,
+    "seen": 1793094683.55071,
+    "ast_hash": "3118ff672185780211ba3ca06b18d7ad",
+    "semantic_hash": "3118ff672185780211ba3ca06b18d7ad"
+  },
+  "src/ui/MainWindowGit.cpp": {
+    "mtime": 1791167713.0,
+    "seen": 1793094683.5507112,
+    "ast_hash": "ffe50edcc1943da5bc997535171d6b8a",
+    "semantic_hash": "ffe50edcc1943da5bc997535171d6b8a"
+  },
+  "src/ui/MainWindowGitHub.cpp": {
+    "mtime": 1791566109.8681302,
+    "seen": 1793094683.5507112,
+    "ast_hash": "d6c0785ad76ddc5a552af48f1cac686a",
+    "semantic_hash": "d6c0785ad76ddc5a552af48f1cac686a"
+  },
+  "src/ui/MainWindowHelp.cpp": {
+    "mtime": 1793094367.1951942,
+    "seen": 1793094683.550712,
+    "ast_hash": "b8e1e8f144010430939767ec861d85f8",
+    "semantic_hash": "b8e1e8f144010430939767ec861d85f8"
+  },
+  "src/ui/MainWindowKorean.cpp": {
+    "mtime": 1791168560.0,
+    "seen": 1793094683.550712,
+    "ast_hash": "7f152a4df155dbc9317f8fe69c4e1d76",
+    "semantic_hash": "7f152a4df155dbc9317f8fe69c4e1d76"
+  },
+  "src/ui/MainWindowLayout.cpp": {
+    "mtime": 1791562845.201533,
+    "seen": 1793094683.550713,
+    "ast_hash": "21637a9206777e089b28fe63a2ffda1d",
+    "semantic_hash": "21637a9206777e089b28fe63a2ffda1d"
+  },
+  "src/ui/MainWindowMenus.cpp": {
+    "mtime": 1793094360.8217227,
+    "seen": 1793094683.550713,
+    "ast_hash": "59603705a0918444f221df58fdf15996",
+    "semantic_hash": "59603705a0918444f221df58fdf15996"
+  },
+  "src/ui/MainWindowPalette.cpp": {
+    "mtime": 1793090592.9839547,
+    "seen": 1793094683.550714,
+    "ast_hash": "5ad864ed4966fcfe41a05f9be943fbe8",
+    "semantic_hash": "5ad864ed4966fcfe41a05f9be943fbe8"
+  },
+  "src/ui/MainWindowPanels.h": {
+    "mtime": 1791540538.914921,
+    "seen": 1793094683.550714,
+    "ast_hash": "1f20348f89b50aea8d3ce511aef48fda",
+    "semantic_hash": "1f20348f89b50aea8d3ce511aef48fda"
+  },
+  "src/ui/MainWindowRun.cpp": {
+    "mtime": 1791167168.0,
+    "seen": 1793094683.550715,
+    "ast_hash": "bf978e95f75b8bfa10838dbf2a45e955",
+    "semantic_hash": "bf978e95f75b8bfa10838dbf2a45e955"
+  },
+  "src/ui/MainWindowSecurity.cpp": {
+    "mtime": 1793089801.4325006,
+    "seen": 1793094683.550715,
+    "ast_hash": "1be775b68cb7b6b074c72d5f705e36f4",
+    "semantic_hash": "1be775b68cb7b6b074c72d5f705e36f4"
+  },
+  "src/ui/MainWindowStatus.cpp": {
+    "mtime": 1791521621.6990702,
+    "seen": 1793094683.550716,
+    "ast_hash": "157f655448dacdad2c24697f914ef5bb",
+    "semantic_hash": "157f655448dacdad2c24697f914ef5bb"
+  },
+  "src/ui/MainWindowTabs.cpp": {
+    "mtime": 1791521621.6998708,
+    "seen": 1793094683.550716,
+    "ast_hash": "c27a8fabf302a2ca6be21ed34dc377cf",
+    "semantic_hash": "c27a8fabf302a2ca6be21ed34dc377cf"
+  },
+  "src/ui/MainWindowTools.cpp": {
+    "mtime": 1793089633.9287376,
+    "seen": 1793094683.5507169,
+    "ast_hash": "452d4d2387a3e98bf9c7c70570a057d3",
+    "semantic_hash": "452d4d2387a3e98bf9c7c70570a057d3"
+  },
+  "src/ui/OpenEditorsView.cpp": {
+    "mtime": 1793090688.4188242,
+    "seen": 1793094683.5507169,
+    "ast_hash": "4b3200b5c84d9cefd8d28ff7a0998008",
+    "semantic_hash": "4b3200b5c84d9cefd8d28ff7a0998008"
+  },
+  "src/ui/OpenEditorsView.h": {
+    "mtime": 1793090688.4185483,
+    "seen": 1793094683.550718,
+    "ast_hash": "6b41fa0ffc9059072c870f6d38f01fbc",
+    "semantic_hash": "6b41fa0ffc9059072c870f6d38f01fbc"
+  },
+  "src/ui/OutlinePanel.cpp": {
+    "mtime": 1791118251.0,
+    "seen": 1793094683.550718,
+    "ast_hash": "e9142624016a23c88011acf20c90634e",
+    "semantic_hash": "e9142624016a23c88011acf20c90634e"
+  },
+  "src/ui/OutlinePanel.h": {
+    "mtime": 1791118251.0,
+    "seen": 1793094683.550719,
+    "ast_hash": "61ee6fcec9fe24116c3089fc2608a38d",
+    "semantic_hash": "61ee6fcec9fe24116c3089fc2608a38d"
+  },
+  "src/ui/PopupGrip.cpp": {
+    "mtime": 1791166484.0,
+    "seen": 1793094683.550719,
+    "ast_hash": "fac80db92cfd294553ec627a5d2233c0",
+    "semantic_hash": "fac80db92cfd294553ec627a5d2233c0"
+  },
+  "src/ui/PopupGrip.h": {
+    "mtime": 1791166495.0,
+    "seen": 1793094683.55072,
+    "ast_hash": "8139dd0a0d62d165b36fcbb2c2cd9914",
+    "semantic_hash": "8139dd0a0d62d165b36fcbb2c2cd9914"
+  },
+  "src/ui/ProblemsPanel.cpp": {
+    "mtime": 1791521703.508826,
+    "seen": 1793094683.55072,
+    "ast_hash": "c926d1cc0784268c571f89e03028dec1",
+    "semantic_hash": "c926d1cc0784268c571f89e03028dec1"
+  },
+  "src/ui/ProblemsPanel.h": {
+    "mtime": 1791521703.508902,
+    "seen": 1793094683.550721,
+    "ast_hash": "ecdc1890cc522c6ec3bb0096b5fe1309",
+    "semantic_hash": "ecdc1890cc522c6ec3bb0096b5fe1309"
+  },
+  "src/ui/ReadableBrowser.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550721,
+    "ast_hash": "155a1f0673dbaf0eac96851d4f70e693",
+    "semantic_hash": "155a1f0673dbaf0eac96851d4f70e693"
+  },
+  "src/ui/ReadableBrowser.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5507221,
+    "ast_hash": "92f1cf40a2082716f16c044707454a34",
+    "semantic_hash": "92f1cf40a2082716f16c044707454a34"
+  },
+  "src/ui/ReferencesPanel.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5507221,
+    "ast_hash": "7f7fa31926a551afde3669dd410677d9",
+    "semantic_hash": "7f7fa31926a551afde3669dd410677d9"
+  },
+  "src/ui/ReferencesPanel.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550723,
+    "ast_hash": "e13fb40be0f7912c52ebbfb87264f701",
+    "semantic_hash": "e13fb40be0f7912c52ebbfb87264f701"
+  },
+  "src/ui/SettingsPage.cpp": {
+    "mtime": 1791170100.0,
+    "seen": 1793094683.550723,
+    "ast_hash": "559831ce3ef521bb598317fe954a085e",
+    "semantic_hash": "559831ce3ef521bb598317fe954a085e"
+  },
+  "src/ui/SettingsPage.h": {
+    "mtime": 1791170051.0,
+    "seen": 1793094683.550724,
+    "ast_hash": "58436c445c6c787971710556253cb34d",
+    "semantic_hash": "58436c445c6c787971710556253cb34d"
+  },
+  "src/ui/TimelineView.cpp": {
+    "mtime": 1791167734.0,
+    "seen": 1793094683.550724,
+    "ast_hash": "fd8a7d75a0cf14a22ebb3c3e73e9e7f2",
+    "semantic_hash": "fd8a7d75a0cf14a22ebb3c3e73e9e7f2"
+  },
+  "src/ui/TimelineView.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5507252,
+    "ast_hash": "0e80ee178c38a521ff641f62996c502a",
+    "semantic_hash": "0e80ee178c38a521ff641f62996c502a"
+  },
+  "src/ui/Toast.cpp": {
+    "mtime": 1791167314.0,
+    "seen": 1793094683.5507252,
+    "ast_hash": "9066b586a3d9eb07cc14aa9f2cc3c31d",
+    "semantic_hash": "9066b586a3d9eb07cc14aa9f2cc3c31d"
+  },
+  "src/ui/Toast.h": {
+    "mtime": 1791167237.0,
+    "seen": 1793094683.550726,
+    "ast_hash": "cfad5ad1bb1804ca41d074f2057927eb",
+    "semantic_hash": "cfad5ad1bb1804ca41d074f2057927eb"
+  },
+  "src/ui/WelcomePage.cpp": {
+    "mtime": 1791170222.0,
+    "seen": 1793094683.550726,
+    "ast_hash": "f05c13145f5fb762df6f8b3b9f8a7088",
+    "semantic_hash": "f05c13145f5fb762df6f8b3b9f8a7088"
+  },
+  "src/ui/WelcomePage.h": {
+    "mtime": 1791170222.0,
+    "seen": 1793094683.550727,
+    "ast_hash": "1482c3e1eefcd138fadccea02d0e5bcd",
+    "semantic_hash": "1482c3e1eefcd138fadccea02d0e5bcd"
+  },
+  "src/ui/WheelGuard.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550727,
+    "ast_hash": "2d5a4f4dac83a113ac279e83720d6091",
+    "semantic_hash": "2d5a4f4dac83a113ac279e83720d6091"
+  },
+  "src/ui/WheelGuard.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5507278,
+    "ast_hash": "21865a0b99b6017edde47c3d6e41b31d",
+    "semantic_hash": "21865a0b99b6017edde47c3d6e41b31d"
+  },
+  "src/web/BrowserTab.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5507278,
+    "ast_hash": "c85f82f749b6480a7527c78f2fd2482b",
+    "semantic_hash": "c85f82f749b6480a7527c78f2fd2482b"
+  },
+  "src/web/BrowserTab.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550729,
+    "ast_hash": "1aaa65245f11df02937858608462a117",
+    "semantic_hash": "1aaa65245f11df02937858608462a117"
+  },
+  "src/web/ExtensionWebview.cpp": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.550729,
+    "ast_hash": "ab6315f10a0eeaa92e44c7d9433d5950",
+    "semantic_hash": "ab6315f10a0eeaa92e44c7d9433d5950"
+  },
+  "src/web/ExtensionWebview.h": {
+    "mtime": 1791100963.0,
+    "seen": 1793094683.55073,
+    "ast_hash": "18ba60659e926351b590624b7e8bcf28",
+    "semantic_hash": "18ba60659e926351b590624b7e8bcf28"
+  },
+  "src/web/HtmlPreview.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.55073,
+    "ast_hash": "1a9c77024514ead5c047a951502245f6",
+    "semantic_hash": "1a9c77024514ead5c047a951502245f6"
+  },
+  "src/web/HtmlPreview.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550731,
+    "ast_hash": "bee2890613787aafa909ab3c40f66c8c",
+    "semantic_hash": "bee2890613787aafa909ab3c40f66c8c"
+  },
+  "src/web/NativeWebView.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550731,
+    "ast_hash": "138fca8c30e1c6fa3964b0e94f90f8a3",
+    "semantic_hash": "138fca8c30e1c6fa3964b0e94f90f8a3"
+  },
+  "src/web/NativeWebView.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5507321,
+    "ast_hash": "985e8da1140f8b49f554ea71c38001a3",
+    "semantic_hash": "985e8da1140f8b49f554ea71c38001a3"
+  },
+  "src/web/QtWebView.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.5507321,
+    "ast_hash": "6aaec2520ebfd98aad3f826e913329cf",
+    "semantic_hash": "6aaec2520ebfd98aad3f826e913329cf"
+  },
+  "src/web/WKWebViewView.mm": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550733,
+    "ast_hash": "6737e63b6e6cab148b32dc5caefa86d0",
+    "semantic_hash": "6737e63b6e6cab148b32dc5caefa86d0"
+  },
+  "src/web/WebEngine.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550733,
+    "ast_hash": "3662ce39cb84a6e3799933a48c4b4e5c",
+    "semantic_hash": "3662ce39cb84a6e3799933a48c4b4e5c"
+  },
+  "src/web/WebEngine.h": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550734,
+    "ast_hash": "a14c51c83b0442afd98efd6a8c3aea69",
+    "semantic_hash": "a14c51c83b0442afd98efd6a8c3aea69"
+  },
+  "src/web/WebView2View.cpp": {
+    "mtime": 1790990900.0,
+    "seen": 1793094683.550734,
+    "ast_hash": "e35d8df860ec88e9be261ba401e77471",
+    "semantic_hash": "e35d8df860ec88e9be261ba401e77471"
+  }
+}

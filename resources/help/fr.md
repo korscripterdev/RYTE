@@ -233,6 +233,35 @@ Pendant le défilement, les lignes qui ouvrent la classe, la fonction et les blo
 - *Fichier › Sessions › Enregistrer les onglets sous…* enregistre les onglets ouverts et la disposition sous un nom ; *Changer…* ferme les onglets et ouvre ceux de la session, *Supprimer…* en efface une.
 - Avec *Les onglets suivent la branche Git* (activé par défaut), changer de branche garde les onglets de la branche quittée et rouvre ceux que vous aviez sur l’autre.
 
+# Débogage, sécurité et GitHub
+
+## Points d’arrêt, de journalisation et valeurs en ligne
+
+- Clic droit dans la marge des points d’arrêt (à gauche des numéros de ligne) pour *Ajouter un point d’arrêt conditionnel…*, *Ajouter un point de journalisation…*, *Modifier*, *Désactiver* et *Supprimer*. Une condition n’arrête que si l’expression est vraie, un nombre de passages qu’à certains passages (`5`, `>= 10`, `% 3`), et un point de journalisation écrit son message dans la console de débogage sans s’arrêter, avec les `{expressions}` remplacées. Les points de journalisation sont des losanges, les conditionnels portent une barre et les désactivés sont creux.
+- En pause, les valeurs des variables locales s’affichent au bout des lignes de la fonction courante qui les utilisent (réglage *Valeurs en ligne*).
+
+## launch.json
+
+- *Exécuter › Déboguer : choisir et démarrer le débogage…* liste les configurations de `.vscode/launch.json` : `debugpy` / `python`, `lldb-dap` / `cppdbg` / `gdb` et `coreclr`, en `launch` ou `attach`, avec les surcharges par système et des variables comme `${workspaceFolder}` et `${file}`. Un `preLaunchTask` de tasks.json s’exécute d’abord ; le débogage démarre s’il réussit. F5 démarre la dernière configuration choisie dans le dossier ; choisissez *Fichier actuel* pour revenir.
+- *Déboguer : ouvrir launch.json* en crée un pour le langage du fichier actif.
+
+## GitHub
+
+- *Git › GitHub › Pull requests…* et *Issues…* listent celles ouvertes du dépôt `origin`. Un onglet montre la description, les commentaires, les branches et les étiquettes, avec *Ouvrir dans le navigateur*, *Extraire* (dans une branche locale `pr-N`) et *Copier le lien*. *Créer une pull request…* pousse la branche si besoin et ouvre la page de comparaison de GitHub.
+- Les dépôts publics ne demandent rien. Pour les privés, définissez `GH_TOKEN` (ou `GITHUB_TOKEN`) ou connectez-vous avec la CLI GitHub (`gh auth login`) ; RYTE n’enregistre jamais le jeton.
+
+## Sécurité
+
+- **Secrets** : clés d’API, jetons, clés privées et mots de passe dans le code sont signalés et affichés en points tant que le curseur ou la souris n’est pas sur leur ligne. Avant un commit, les lignes indexées sont vérifiées et RYTE demande avant qu’un secret entre dans l’historique. *Outils › Sécurité › Déplacer le secret dans .env* réécrit la ligne pour lire une variable d’environnement et ajoute `.env` à `.gitignore` ; *Chercher des secrets dans l’espace de travail* et *dans l’historique Git* vont plus loin. Marquez une fausse alerte avec `ryte:ignore-secret` ou listez des chemins dans `.ryte/secrets-ignore`.
+- **Code risqué** : des règles intégrées signalent le SQL construit à partir de chaînes, `eval`, `pickle`, `yaml.load`, `shell=True`, `innerHTML`, `strcpy`, les hachages rapides de mots de passe et les vérifications de certificats désactivées, avec le risque et un exemple sûr. Avec Semgrep installé, *Lancer Semgrep* vérifie davantage (réglage *Règles Semgrep*). Ajoutez `ryte:ignore-security` à une ligne pour l’ignorer.
+- **Dépendances** : *Vérifier les vulnérabilités des dépendances* lit les fichiers de verrouillage (npm, pnpm, yarn, pip, Poetry, Pipenv, Cargo, Go, Composer) et recherche les versions exactes sur OSV.dev. Le rapport regroupe les avis par gravité avec les versions corrigées ; le menu lance la mise à niveau dans le terminal. Seuls les noms et versions de paquets sont envoyés.
+
+## Extensions, gros fichiers et mises à jour
+
+- Les extensions peuvent apporter des grammaires TextMate (`.tmLanguage.json`) pour les langages sans définition dans RYTE, et des thèmes d’icônes de fichiers : choisissez-en un avec *Affichage › Préférences : thème d’icônes de fichiers…*.
+- Les lignes plus longues que *Ligne la plus longue à colorer* (20 000 caractères) ne sont pas colorées, et les très gros fichiers sont colorés depuis le haut pendant que vous travaillez déjà : les fichiers minifiés et de plusieurs mégaoctets s’ouvrent vite.
+- *Aide › Rechercher des mises à jour…* cherche une nouvelle version sur GitHub (aussi une fois par jour au démarrage ; réglage *Rechercher des mises à jour*) et ouvre la page de téléchargement. Rien n’est installé automatiquement.
+
 # Menu Outils
 
 Le menu **Outils** rassemble plus de 200 utilitaires. La plupart agissent sur la sélection ; sans sélection, ils utilisent le mot, la ligne ou tout le document selon l'outil. Chaque outil est aussi dans la palette de commandes (Ctrl+Maj+P) et peut recevoir un raccourci dans Raccourcis clavier.

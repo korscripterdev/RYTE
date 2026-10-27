@@ -233,6 +233,35 @@ While you scroll, the lines that open the current class, function and blocks sta
 - *File › Sessions › Save Tabs As…* saves the open tabs and layout under a name; *Switch…* closes the tabs and opens the session's, *Delete…* removes one.
 - With *Tabs Follow the Git Branch* (on by default), switching branches remembers the tabs of the branch you leave and reopens the ones you had on the other branch.
 
+# Debugging, Security and GitHub
+
+## Breakpoints, logpoints and inline values
+
+- Right-click the breakpoint margin (left of the line numbers) for *Add Conditional Breakpoint…*, *Add Logpoint…*, *Edit*, *Disable* and *Remove*. A condition stops only when an expression is true, a hit count only on certain hits (`5`, `>= 10`, `% 3`), and a logpoint prints its message to the Debug Console instead of stopping, with `{expressions}` filled in. Logpoints are drawn as diamonds, conditional breakpoints with a bar, disabled ones hollow.
+- While paused, the values of local variables are shown after the lines of the current function that use them (setting *Inline Values*).
+
+## launch.json
+
+- *Run › Debug: Select and Start Debugging…* lists the configurations of `.vscode/launch.json`: `debugpy` / `python`, `lldb-dap` / `cppdbg` / `gdb` and `coreclr`, with `launch` or `attach`, per-OS overrides and variables such as `${workspaceFolder}` and `${file}`. A `preLaunchTask` from tasks.json runs first, and debugging starts when it succeeds. F5 starts the configuration picked last in the folder; pick *Current File* to go back.
+- *Debug: Open launch.json* creates one for the language of the active file.
+
+## GitHub
+
+- *Git › GitHub › Pull Requests…* and *Issues…* list the open ones of the `origin` repository. A tab shows the description, comments, branches and labels, with *Open in Browser*, *Check Out* (into a local `pr-N` branch) and *Copy Link*. *Create Pull Request…* pushes the branch when needed and opens GitHub's compare page.
+- Public repositories need nothing. For private ones set `GH_TOKEN` (or `GITHUB_TOKEN`) or log in with the GitHub CLI (`gh auth login`); RYTE never stores the token.
+
+## Security
+
+- **Secrets**: API keys, tokens, private keys and passwords in code are marked as warnings and drawn as dots until the cursor or mouse is on their line. Before a commit the staged lines are checked and RYTE asks before a secret goes into the history. *Tools › Security › Move Secret to .env* rewrites the line to read an environment variable and adds `.env` to `.gitignore`; *Scan Workspace* and *Scan Git History* look further. Mark a false alarm with `ryte:ignore-secret` or list paths in `.ryte/secrets-ignore`.
+- **Risky code**: built-in rules flag SQL built from strings, `eval`, `pickle`, `yaml.load`, `shell=True`, `innerHTML`, `strcpy`, fast password hashes and disabled certificate checks, each with the risk and a safe example. With Semgrep installed, *Run Semgrep* checks more (setting *Semgrep Rules*). Add `ryte:ignore-security` to a line to skip it.
+- **Dependencies**: *Check Dependencies for Vulnerabilities* reads the lock files (npm, pnpm, yarn, pip, Poetry, Pipenv, Cargo, Go, Composer) and looks the exact versions up on OSV.dev. The report groups the advisories by severity with the fixed versions; the menu runs the upgrade in the terminal. Only package names and versions are sent.
+
+## Extensions, large files and updates
+
+- Extensions can bring TextMate grammars (`.tmLanguage.json`) for languages RYTE has no definition for, and file icon themes: pick one with *View › Preferences: File Icon Theme…*.
+- Lines longer than *Longest Line to Highlight* (20 000 characters) are not colored, and very large files are colored from the top while you already work, so minified and multi-megabyte files open quickly.
+- *Help › Check for Updates…* looks for a newer release on GitHub (also once a day at startup; setting *Check for Updates*) and opens the download page. Nothing is installed automatically.
+
 # Tools Menu
 
 The **Tools** menu collects more than 200 utilities. Most of them work on the selection; without one they use the word, the line or the whole document as fits the tool. Every tool is also in the command palette (Ctrl+Shift+P) and can get a shortcut in Keyboard Shortcuts.

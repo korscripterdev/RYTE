@@ -233,6 +233,35 @@ Ao rolar, as linhas que abrem a classe, a função e os blocos atuais ficam no t
 - *Arquivo › Sessões › Salvar abas como…* salva as abas abertas e o layout com um nome; *Trocar…* fecha as abas e abre as da sessão, *Excluir…* remove uma.
 - Com *Abas seguem o branch do Git* (ativado por padrão), trocar de branch guarda as abas do branch que você deixa e reabre as que você tinha no outro.
 
+# Depuração, segurança e GitHub
+
+## Pontos de interrupção, logpoints e valores embutidos
+
+- Clique com o botão direito na margem de pontos de interrupção (à esquerda dos números de linha) para *Adicionar ponto de interrupção condicional…*, *Adicionar logpoint…*, *Editar*, *Desativar* e *Remover*. Uma condição só para quando a expressão é verdadeira, uma contagem de acertos só em certos acertos (`5`, `>= 10`, `% 3`), e um logpoint escreve a mensagem no console de depuração sem parar, com as `{expressões}` preenchidas. Logpoints são losangos, condicionais têm uma barra e os desativados são vazados.
+- Durante a pausa, os valores das variáveis locais aparecem no fim das linhas da função atual que as usam (configuração *Valores embutidos*).
+
+## launch.json
+
+- *Executar › Depurar: selecionar e iniciar a depuração…* lista as configurações de `.vscode/launch.json`: `debugpy` / `python`, `lldb-dap` / `cppdbg` / `gdb` e `coreclr`, com `launch` ou `attach`, substituições por sistema e variáveis como `${workspaceFolder}` e `${file}`. Um `preLaunchTask` do tasks.json roda antes e a depuração começa se ele der certo. F5 inicia a configuração escolhida por último na pasta; escolha *Arquivo atual* para voltar.
+- *Depurar: abrir launch.json* cria um para a linguagem do arquivo ativo.
+
+## GitHub
+
+- *Git › GitHub › Pull requests…* e *Issues…* listam os abertos do repositório `origin`. Uma aba mostra descrição, comentários, branches e rótulos, com *Abrir no navegador*, *Fazer checkout* (num branch local `pr-N`) e *Copiar link*. *Criar pull request…* envia o branch quando preciso e abre a página de comparação do GitHub.
+- Repositórios públicos não precisam de nada. Para os privados defina `GH_TOKEN` (ou `GITHUB_TOKEN`) ou entre com a CLI do GitHub (`gh auth login`); o RYTE nunca guarda o token.
+
+## Segurança
+
+- **Segredos**: chaves de API, tokens, chaves privadas e senhas no código são marcados como avisos e mostrados como pontos até o cursor ou o mouse estar na linha. Antes de um commit as linhas preparadas são verificadas e o RYTE pergunta antes de um segredo entrar no histórico. *Ferramentas › Segurança › Mover segredo para .env* reescreve a linha para ler uma variável de ambiente e adiciona `.env` ao `.gitignore`; *Procurar segredos no espaço de trabalho* e *no histórico do Git* vão além. Marque um falso alarme com `ryte:ignore-secret` ou liste caminhos em `.ryte/secrets-ignore`.
+- **Código arriscado**: regras embutidas apontam SQL montado com strings, `eval`, `pickle`, `yaml.load`, `shell=True`, `innerHTML`, `strcpy`, hashes rápidos de senha e verificações de certificado desligadas, com o risco e um exemplo seguro. Com o Semgrep instalado, *Executar o Semgrep* verifica mais (configuração *Regras do Semgrep*). Adicione `ryte:ignore-security` a uma linha para pulá-la.
+- **Dependências**: *Verificar vulnerabilidades nas dependências* lê os arquivos de lock (npm, pnpm, yarn, pip, Poetry, Pipenv, Cargo, Go, Composer) e consulta as versões exatas no OSV.dev. O relatório agrupa os avisos por gravidade com as versões corrigidas; o menu executa a atualização no terminal. Só nomes e versões de pacotes são enviados.
+
+## Extensões, arquivos grandes e atualizações
+
+- Extensões podem trazer gramáticas TextMate (`.tmLanguage.json`) para linguagens sem definição no RYTE e temas de ícones de arquivo: escolha um em *Exibir › Preferências: tema de ícones de arquivo…*.
+- Linhas maiores que *Linha mais longa para destacar* (20 000 caracteres) não são coloridas, e arquivos muito grandes são coloridos de cima para baixo enquanto você já trabalha, então arquivos minificados e de vários megabytes abrem rápido.
+- *Ajuda › Verificar atualizações…* procura uma versão nova no GitHub (também uma vez por dia ao iniciar; configuração *Verificar atualizações*) e abre a página de download. Nada é instalado automaticamente.
+
 # Menu Ferramentas
 
 O menu **Ferramentas** reúne mais de 200 utilitários. A maioria age sobre a seleção; sem seleção, usa a palavra, a linha ou o documento inteiro, conforme a ferramenta. Todas também estão na paleta de comandos (Ctrl+Shift+P) e podem ganhar um atalho em Atalhos de teclado.

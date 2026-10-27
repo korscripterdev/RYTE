@@ -7604,6 +7604,26 @@ Decimal: %3</source>
             <translation>選擇一個時間點會復原之後的所有編輯；也可用同樣方式重做。</translation>
         </message>
         <message>
+            <source>Debugging</source>
+            <translation>偵錯</translation>
+        </message>
+        <message>
+            <source>Right-click the breakpoint margin for conditional breakpoints, hit counts and logpoints, which print a message instead of stopping. While paused, local values appear after the lines that use them. Run &gt; Debug: Select and Start Debugging… starts a configuration from .vscode/launch.json, running its preLaunchTask first.</source>
+            <translation>以滑鼠右鍵按一下中斷點邊界可使用條件式中斷點、叫用次數，以及不暫停而輸出訊息的記錄點。暫停時，區域變數的值會顯示在使用它們的行尾。執行 &gt; 偵錯: 選取並開始偵錯… 會先執行 preLaunchTask，再啟動 .vscode/launch.json 中的設定。</translation>
+        </message>
+        <message>
+            <source>API keys, tokens and passwords written into code are marked and shown as dots, and a commit that contains one asks first. Tools &gt; Security moves a secret to .env, scans the folder or the Git history, checks dependencies against OSV.dev, and runs Semgrep; built-in rules flag SQL built from strings, eval, shell=True and the like.</source>
+            <translation>程式碼中的 API 金鑰、權杖和密碼會被標出並以圓點遮住，包含它們的認可會先詢問。工具 &gt; 安全性 可將祕密移到 .env、掃描資料夾或 Git 記錄、透過 OSV.dev 檢查相依性並執行 Semgrep；內建規則會標出字串拼接的 SQL、eval、shell=True 等。</translation>
+        </message>
+        <message>
+            <source>GitHub, Extensions and Speed</source>
+            <translation>GitHub、延伸模組與速度</translation>
+        </message>
+        <message>
+            <source>Git &gt; GitHub lists the pull requests and issues of the origin repository and checks a pull request out. Extensions can now bring TextMate grammars and file icon themes. Large and minified files open several times faster, and Help &gt; Check for Updates looks for a newer release.</source>
+            <translation>Git &gt; GitHub 列出 origin 存放庫的提取要求和議題，並可簽出提取要求。延伸模組現在可以提供 TextMate 語法和檔案圖示佈景主題。大型檔案和壓縮檔案的開啟速度快了數倍，說明 &gt; 檢查更新 會尋找新版本。</translation>
+        </message>
+        <message>
             <source>Data, Bytes and Databases</source>
             <translation>資料、位元組與資料庫</translation>
         </message>

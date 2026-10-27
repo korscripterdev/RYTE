@@ -7604,6 +7604,26 @@ Decimal: %3</source>
             <translation>选择一个时间点会撤销之后的所有编辑；也可用同样方式重做。</translation>
         </message>
         <message>
+            <source>Debugging</source>
+            <translation>调试</translation>
+        </message>
+        <message>
+            <source>Right-click the breakpoint margin for conditional breakpoints, hit counts and logpoints, which print a message instead of stopping. While paused, local values appear after the lines that use them. Run &gt; Debug: Select and Start Debugging… starts a configuration from .vscode/launch.json, running its preLaunchTask first.</source>
+            <translation>右键单击断点边栏可使用条件断点、命中次数，以及不暂停而输出消息的日志点。暂停时，局部变量的值会显示在使用它们的行末。运行 &gt; 调试: 选择并开始调试… 会先运行 preLaunchTask，再启动 .vscode/launch.json 中的配置。</translation>
+        </message>
+        <message>
+            <source>API keys, tokens and passwords written into code are marked and shown as dots, and a commit that contains one asks first. Tools &gt; Security moves a secret to .env, scans the folder or the Git history, checks dependencies against OSV.dev, and runs Semgrep; built-in rules flag SQL built from strings, eval, shell=True and the like.</source>
+            <translation>代码中的 API 密钥、令牌和密码会被标出并以圆点遮住，包含它们的提交会先询问。工具 &gt; 安全 可将密钥移到 .env、扫描文件夹或 Git 历史、通过 OSV.dev 检查依赖项并运行 Semgrep；内置规则会标出字符串拼接的 SQL、eval、shell=True 等。</translation>
+        </message>
+        <message>
+            <source>GitHub, Extensions and Speed</source>
+            <translation>GitHub、扩展与速度</translation>
+        </message>
+        <message>
+            <source>Git &gt; GitHub lists the pull requests and issues of the origin repository and checks a pull request out. Extensions can now bring TextMate grammars and file icon themes. Large and minified files open several times faster, and Help &gt; Check for Updates looks for a newer release.</source>
+            <translation>Git &gt; GitHub 列出 origin 仓库的拉取请求和议题，并可检出拉取请求。扩展现在可以提供 TextMate 语法和文件图标主题。大文件和压缩文件的打开速度快了数倍，帮助 &gt; 检查更新 会查找新版本。</translation>
+        </message>
+        <message>
             <source>Data, Bytes and Databases</source>
             <translation>数据、字节与数据库</translation>
         </message>

@@ -7604,6 +7604,26 @@ Decimal: %3</source>
             <translation>時点を選ぶと、それ以降の編集をすべて元に戻します。同じ方法でやり直せます。</translation>
         </message>
         <message>
+            <source>Debugging</source>
+            <translation>デバッグ</translation>
+        </message>
+        <message>
+            <source>Right-click the breakpoint margin for conditional breakpoints, hit counts and logpoints, which print a message instead of stopping. While paused, local values appear after the lines that use them. Run &gt; Debug: Select and Start Debugging… starts a configuration from .vscode/launch.json, running its preLaunchTask first.</source>
+            <translation>ブレークポイントの余白を右クリックすると、条件付きブレークポイント、ヒット数、停止せずにメッセージを出すログポイントが使えます。一時停止中はローカル変数の値が使われている行の末尾に出ます。実行 &gt; デバッグ: 構成を選んでデバッグを開始… は .vscode/launch.json の構成を preLaunchTask から実行して開始します。</translation>
+        </message>
+        <message>
+            <source>API keys, tokens and passwords written into code are marked and shown as dots, and a commit that contains one asks first. Tools &gt; Security moves a secret to .env, scans the folder or the Git history, checks dependencies against OSV.dev, and runs Semgrep; built-in rules flag SQL built from strings, eval, shell=True and the like.</source>
+            <translation>コードに書かれた API キー、トークン、パスワードを示して点で隠し、それを含むコミットは先に確認します。ツール &gt; セキュリティでシークレットを .env に移し、フォルダーや Git の履歴を調べ、OSV.dev で依存関係を確認し、Semgrep を実行します。組み込み規則は文字列から作る SQL、eval、shell=True などを指摘します。</translation>
+        </message>
+        <message>
+            <source>GitHub, Extensions and Speed</source>
+            <translation>GitHub・拡張機能・速度</translation>
+        </message>
+        <message>
+            <source>Git &gt; GitHub lists the pull requests and issues of the origin repository and checks a pull request out. Extensions can now bring TextMate grammars and file icon themes. Large and minified files open several times faster, and Help &gt; Check for Updates looks for a newer release.</source>
+            <translation>Git &gt; GitHub で origin リポジトリのプル リクエストと Issue を一覧にし、プル リクエストをチェックアウトできます。拡張機能は TextMate 文法とファイル アイコンのテーマを追加できるようになりました。大きなファイルや圧縮されたファイルが数倍速く開き、ヘルプ &gt; アップデートを確認で新しいリリースを探します。</translation>
+        </message>
+        <message>
             <source>Data, Bytes and Databases</source>
             <translation>データ・バイト・データベース</translation>
         </message>

@@ -233,6 +233,35 @@ Al desplazarte, las líneas que abren la clase, la función y los bloques actual
 - *Archivo › Sesiones › Guardar pestañas como…* guarda las pestañas abiertas y el diseño con un nombre; *Cambiar…* cierra las pestañas y abre las de la sesión, *Eliminar…* borra una.
 - Con *Las pestañas siguen la rama de Git* (activado por defecto), al cambiar de rama se recuerdan las pestañas de la rama que dejas y se reabren las que tenías en la otra.
 
+# Depuración, seguridad y GitHub
+
+## Puntos de interrupción, de registro y valores en línea
+
+- Haz clic derecho en el margen de puntos de interrupción (a la izquierda de los números de línea) para *Agregar punto de interrupción condicional…*, *Agregar punto de registro…*, *Editar*, *Deshabilitar* y *Quitar*. Una condición detiene solo cuando la expresión es verdadera, un número de aciertos solo en ciertas pasadas (`5`, `>= 10`, `% 3`), y un punto de registro escribe su mensaje en la consola de depuración sin detenerse, con las `{expresiones}` sustituidas. Los puntos de registro se dibujan como rombos, los condicionales con una barra y los deshabilitados huecos.
+- En pausa, los valores de las variables locales aparecen al final de las líneas de la función actual que las usan (ajuste *Valores en línea*).
+
+## launch.json
+
+- *Ejecutar › Depurar: seleccionar e iniciar la depuración…* lista las configuraciones de `.vscode/launch.json`: `debugpy` / `python`, `lldb-dap` / `cppdbg` / `gdb` y `coreclr`, con `launch` o `attach`, sustituciones por sistema y variables como `${workspaceFolder}` y `${file}`. Un `preLaunchTask` de tasks.json se ejecuta antes y la depuración empieza si termina bien. F5 inicia la configuración elegida la última vez en la carpeta; elige *Archivo actual* para volver.
+- *Depurar: abrir launch.json* crea uno para el lenguaje del archivo activo.
+
+## GitHub
+
+- *Git › GitHub › Pull requests…* e *Issues…* listan las abiertas del repositorio `origin`. Una pestaña muestra la descripción, comentarios, ramas y etiquetas, con *Abrir en el navegador*, *Extraer* (en una rama local `pr-N`) y *Copiar enlace*. *Crear pull request…* sube la rama si hace falta y abre la página de comparación de GitHub.
+- Los repositorios públicos no necesitan nada. Para los privados define `GH_TOKEN` (o `GITHUB_TOKEN`) o inicia sesión con la CLI de GitHub (`gh auth login`); RYTE nunca guarda el token.
+
+## Seguridad
+
+- **Secretos**: las claves de API, tokens, claves privadas y contraseñas del código se marcan como advertencias y se dibujan como puntos hasta que el cursor o el ratón están en su línea. Antes de un commit se revisan las líneas preparadas y RYTE pregunta antes de que un secreto entre en el historial. *Herramientas › Seguridad › Mover secreto a .env* reescribe la línea para leer una variable de entorno y añade `.env` a `.gitignore`; *Buscar secretos en el área de trabajo* y *en el historial de Git* buscan más. Marca una falsa alarma con `ryte:ignore-secret` o lista rutas en `.ryte/secrets-ignore`.
+- **Código arriesgado**: reglas integradas señalan SQL construido con cadenas, `eval`, `pickle`, `yaml.load`, `shell=True`, `innerHTML`, `strcpy`, hashes rápidos de contraseñas y comprobaciones de certificados desactivadas, con el riesgo y un ejemplo seguro. Con Semgrep instalado, *Ejecutar Semgrep* revisa más (ajuste *Reglas de Semgrep*). Añade `ryte:ignore-security` a una línea para omitirla.
+- **Dependencias**: *Buscar vulnerabilidades en dependencias* lee los archivos de bloqueo (npm, pnpm, yarn, pip, Poetry, Pipenv, Cargo, Go, Composer) y consulta las versiones exactas en OSV.dev. El informe agrupa los avisos por gravedad con las versiones corregidas; el menú ejecuta la actualización en la terminal. Solo se envían nombres y versiones de paquetes.
+
+## Extensiones, archivos grandes y actualizaciones
+
+- Las extensiones pueden traer gramáticas TextMate (`.tmLanguage.json`) para lenguajes sin definición en RYTE, y temas de iconos de archivo: elige uno con *Ver › Preferencias: tema de iconos de archivo…*.
+- Las líneas más largas que *Línea más larga para resaltar* (20 000 caracteres) no se colorean, y los archivos muy grandes se colorean desde arriba mientras ya trabajas, así que los archivos minificados y de muchos megas abren rápido.
+- *Ayuda › Buscar actualizaciones…* busca una versión nueva en GitHub (también una vez al día al iniciar; ajuste *Buscar actualizaciones*) y abre la página de descarga. No se instala nada automáticamente.
+
 # Menú Herramientas
 
 El menú **Herramientas** reúne más de 200 utilidades. La mayoría actúan sobre la selección; sin selección usan la palabra, la línea o el documento completo según la herramienta. Todas están también en la paleta de comandos (Ctrl+Mayús+P) y pueden tener un atajo en Métodos abreviados de teclado.

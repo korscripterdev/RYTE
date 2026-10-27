@@ -21,14 +21,15 @@ It has no extension system: language support, build tools, Git and the font view
 | Documents | PDF viewer with thumbnails, page field, fit width / fit page / zoom, find and dark pages; animated GIF/WebP/APNG playback with pause and frame stepping |
 | Help | Built-in guide (F1) in all ten UI languages, plus command/shortcut and settings references generated from the running program |
 | Font viewer | Click any `.ttf`, `.otf`, `.ttc`, `.woff` or `.woff2` file: type-tester you can write in directly, size slider, waterfall, full glyph grid with details, and all name-table metadata |
-| Git | Status colors in the explorer, stage/unstage, commit, discard, branches, push/pull/fetch, remotes, side-by-side diff editor, blame annotations, stash, merge conflict actions, timeline, init and clone |
+| Git | Status colors in the explorer, stage/unstage, commit, discard, branches, push/pull/fetch, remotes, side-by-side diff editor, blame annotations, stash, merge conflict actions, timeline, init and clone; GitHub pull requests and issues (list, read, check out, create) |
+| Security | Secrets in code (provider keys, tokens, private keys, passwords) marked and hidden on screen, checked before each commit, moved to `.env` in one step, searched in the workspace and Git history; built-in rules for risky code (SQL from strings, eval, shell=True, innerHTML, disabled TLS …) and Semgrep; dependency vulnerabilities from lock files via OSV.dev |
 | Theme Studio | Edit every color (UI, editor, syntax), corner radius, border width, panel gaps, window & panel opacity, background image, icon size and per-icon replacements, fonts and animation — live, then save / import / export as JSON |
 | Motion | Gliding activity indicator, animated side bar and panel, tab fade, popup pop-in, toast slide-in, smooth caret, fading caret blink, smooth scrolling (all adjustable or off) |
 | Workbench | Command center, command palette (Ctrl+Shift+P), quick open (Ctrl+P), go to symbol (Ctrl+Shift+O), explorer with Open Editors and Timeline, search and replace in files, multiple and split terminals, keyboard shortcuts editor (`keybindings.json`), a **Tools menu with 220+ utilities** (text case, encode/decode, hashes, inserts, line tools, JSON/CSV/XML, numbers and units, Markdown, bookmarks, Go Back/Forward, clipboard history, HTML tag tools, Git extras, toggles), file compare, Local History, recent files, reopen closed editor, output, problems, references, outline, welcome page, settings, zen mode, session restore with hot exit (unsaved changes survive a restart), scratch tabs, recent edit locations (Ctrl+Tab), drag & drop (tabs and files onto any edge to split, Shift+drop inserts paths, images into Markdown), Korean initial-consonant search (ㅍㅇㅇㄱ → 파일 열기), automatic English input for shortcuts |
-| Extensions | VS Code–style extensions you make yourself: install from a `.rytex` / `.vsix` file, a folder or a download link, enable, disable and uninstall (none are installed by default). Built-in templates (command, color theme, snippets, language, webview, tree view, language features, language server) with live reload while you write them and `.rytex` packaging. Extensions run in a separate process (QuickJS) with the `ryte` / `vscode` API: commands, key bindings, menus, settings, themes (VS Code color themes converted), snippets, languages, language servers, side bar views, status bar items, webviews, completion / hover / definition / formatting / inline suggestion providers and diagnostics. See [docs/EXTENSIONS.md](docs/EXTENSIONS.md) |
-| Settings | 599 settings in 30 categories, defined once in `resources/settings/schema.json` and stored in a VS Code–style `settings.json` (with `"[python]": { … }` per-language overrides), plus workspace settings from `.vscode/settings.json`. Searchable settings page with per-language scope, modified markers and reset, or edit the JSON directly |
+| Extensions | VS Code–style extensions you make yourself: install from a `.rytex` / `.vsix` file, a folder or a download link, enable, disable and uninstall (none are installed by default). Built-in templates (command, color theme, snippets, language, webview, tree view, language features, language server) with live reload while you write them and `.rytex` packaging. Extensions run in a separate process (QuickJS) with the `ryte` / `vscode` API: commands, key bindings, menus, settings, themes (VS Code color themes converted), snippets, languages, TextMate grammars, file icon themes, language servers, side bar views, status bar items, webviews, completion / hover / definition / formatting / inline suggestion providers and diagnostics. See [docs/EXTENSIONS.md](docs/EXTENSIONS.md) |
+| Settings | 610 settings in 31 categories, defined once in `resources/settings/schema.json` and stored in a VS Code–style `settings.json` (with `"[python]": { … }` per-language overrides), plus workspace settings from `.vscode/settings.json`. Searchable settings page with per-language scope, modified markers and reset, or edit the JSON directly |
 | Python | Interpreter picker (workspace venvs, conda, pyenv, `py` launcher, PATH) used for run, debug, the language server and the terminal; REPL with Shift+Enter to run the selection or line; create a `.venv` in one step |
-| Debugging | Debug Adapter Protocol: conditional breakpoints, stepping, call stack, variables, watch, debug console, hover evaluation — lldb-dap/GDB, debugpy, netcoredbg, java-debug, kotlin-debug-adapter |
+| Debugging | Debug Adapter Protocol: conditional breakpoints, hit counts and logpoints, inline values while paused, `.vscode/launch.json` configurations with `preLaunchTask`, stepping, call stack, variables, watch, debug console, hover evaluation — lldb-dap/GDB, debugpy, netcoredbg, java-debug, kotlin-debug-adapter |
 | Languages | 350+ languages highlighted (KSyntaxHighlighting); UI in English, 한국어, 日本語, 简体中文, 繁體中文, Español, Français, Deutsch, Русский and Português (Brasil) |
 | Data viewers | CSV / TSV as a sortable, filterable table that edits the file; JSON as a tree with paths, search and value editing; a hex editor with find, go to offset and a value inspector; SQLite databases with table browsing, WHERE filters, row editing and a SQL console |
 | HTTP client | `.http` / `.rest` files with `###` requests, variables, `.env`, `$uuid` / `$timestamp`, file bodies; send with Ctrl+Alt+Enter and see a formatted response; copy as curl or paste curl as a request |
@@ -40,9 +41,12 @@ It has no extension system: language support, build tools, Git and the font view
 ## Installing
 
 - **Windows**: run `RYTE-Setup-<version>-x64.exe` (per-user, no administrator rights; options for shortcuts, File Explorer integration and PATH). A portable zip is published as well.
-- **macOS**: open `RYTE-macOS-universal.dmg` and drag RYTE onto Applications.
+- **macOS**: open `RYTE-<version>-macOS.dmg` and drag RYTE onto Applications.
+
+Help › Check for Updates… looks for a newer release (also once a day; turn off with the setting *Check for Updates*).
 
 To build the Windows installer yourself: `.\scripts\package-windows.ps1` (writes `dist\RYTE-Setup-<version>-x64.exe`).
+On macOS, `scripts/package-macos.sh` bundles Qt, signs (Developer ID from `RYTE_SIGN_IDENTITY`, ad hoc otherwise), notarizes with `RYTE_NOTARY_PROFILE` and writes `dist/RYTE-<version>-macOS.dmg`.
 
 ## Building
 
@@ -64,9 +68,12 @@ The first configure downloads brotli and woff2 (for `.woff2` support); pass `-DR
 
 Or directly with presets: `cmake --preset release` then `cmake --build --preset release`.
 
+Unit tests (Qt Test) build with the app: `ctest --preset release --output-on-failure`.
+
 ## CI
 
-- `.github/workflows/macbuild.yml` builds a universal (arm64 + x86_64) `RYTE.app`, bundles Qt and produces a `.dmg`.
+- `.github/workflows/tests.yml` builds and runs the unit tests on macOS and Windows on every push and pull request.
+- `.github/workflows/macbuild.yml` builds a universal (arm64 + x86_64) `RYTE.app`, runs the tests, bundles Qt and produces a `.dmg`, signed and notarized when the `MACOS_CERTIFICATE` / `APPLE_*` secrets are set.
 - `.github/workflows/windowsbuild.yml` builds `RYTE.exe`, bundles Qt and produces a `.zip`.
 
 Pushing a `v*` tag attaches both to a GitHub release.

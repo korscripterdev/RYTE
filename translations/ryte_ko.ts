@@ -7604,6 +7604,26 @@ Decimal: %3</source>
             <translation>한 시점을 고르면 그 뒤의 편집을 모두 되돌립니다. 같은 방법으로 다시 실행할 수 있습니다.</translation>
         </message>
         <message>
+            <source>Debugging</source>
+            <translation>디버깅</translation>
+        </message>
+        <message>
+            <source>Right-click the breakpoint margin for conditional breakpoints, hit counts and logpoints, which print a message instead of stopping. While paused, local values appear after the lines that use them. Run &gt; Debug: Select and Start Debugging… starts a configuration from .vscode/launch.json, running its preLaunchTask first.</source>
+            <translation>중단점 여백을 오른쪽 클릭하면 조건부 중단점, 적중 횟수, 그리고 멈추지 않고 메시지를 출력하는 로그 지점을 쓸 수 있습니다. 일시 중지된 동안에는 지역 변수 값이 그 변수를 쓰는 줄 끝에 나옵니다. 실행 &gt; 디버그: 구성 선택 후 디버깅 시작…은 .vscode/launch.json의 구성을 preLaunchTask부터 실행해 시작합니다.</translation>
+        </message>
+        <message>
+            <source>API keys, tokens and passwords written into code are marked and shown as dots, and a commit that contains one asks first. Tools &gt; Security moves a secret to .env, scans the folder or the Git history, checks dependencies against OSV.dev, and runs Semgrep; built-in rules flag SQL built from strings, eval, shell=True and the like.</source>
+            <translation>코드에 적힌 API 키, 토큰, 비밀번호를 표시하고 점으로 가리며, 그런 값이 든 커밋은 먼저 확인을 받습니다. 도구 &gt; 보안에서 시크릿을 .env로 옮기고, 폴더나 Git 기록을 검사하고, OSV.dev로 의존성을 확인하고, Semgrep을 실행합니다. 내장 규칙은 문자열로 만든 SQL, eval, shell=True 같은 것을 짚어 줍니다.</translation>
+        </message>
+        <message>
+            <source>GitHub, Extensions and Speed</source>
+            <translation>GitHub, 확장, 속도</translation>
+        </message>
+        <message>
+            <source>Git &gt; GitHub lists the pull requests and issues of the origin repository and checks a pull request out. Extensions can now bring TextMate grammars and file icon themes. Large and minified files open several times faster, and Help &gt; Check for Updates looks for a newer release.</source>
+            <translation>Git &gt; GitHub에서 origin 저장소의 풀 리퀘스트와 이슈를 보고 풀 리퀘스트를 체크아웃합니다. 이제 확장이 TextMate 문법과 파일 아이콘 테마를 가져올 수 있습니다. 큰 파일과 압축된 파일이 몇 배 빨리 열리고, 도움말 &gt; 업데이트 확인으로 새 릴리스를 찾습니다.</translation>
+        </message>
+        <message>
             <source>Data, Bytes and Databases</source>
             <translation>데이터, 바이트, 데이터베이스</translation>
         </message>

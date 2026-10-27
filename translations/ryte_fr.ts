@@ -7661,6 +7661,26 @@ Décimal : %3</translation>
             <translation>Choisir un moment annule tout ce qui suit ; on peut le rétablir de la même façon.</translation>
         </message>
         <message>
+            <source>Debugging</source>
+            <translation>Débogage</translation>
+        </message>
+        <message>
+            <source>Right-click the breakpoint margin for conditional breakpoints, hit counts and logpoints, which print a message instead of stopping. While paused, local values appear after the lines that use them. Run &gt; Debug: Select and Start Debugging… starts a configuration from .vscode/launch.json, running its preLaunchTask first.</source>
+            <translation>Clic droit dans la marge des points d’arrêt pour les conditions, nombres de passages et points de journalisation, qui écrivent un message sans s’arrêter. En pause, les valeurs locales s’affichent après les lignes qui les utilisent. Exécuter &gt; Déboguer : choisir et démarrer le débogage… lance une configuration de .vscode/launch.json, après son preLaunchTask.</translation>
+        </message>
+        <message>
+            <source>API keys, tokens and passwords written into code are marked and shown as dots, and a commit that contains one asks first. Tools &gt; Security moves a secret to .env, scans the folder or the Git history, checks dependencies against OSV.dev, and runs Semgrep; built-in rules flag SQL built from strings, eval, shell=True and the like.</source>
+            <translation>Les clés d’API, jetons et mots de passe écrits dans le code sont signalés et affichés en points, et un commit qui en contient demande d’abord. Outils &gt; Sécurité déplace un secret dans .env, analyse le dossier ou l’historique Git, vérifie les dépendances sur OSV.dev et lance Semgrep ; des règles intégrées signalent le SQL construit à partir de chaînes, eval, shell=True, etc.</translation>
+        </message>
+        <message>
+            <source>GitHub, Extensions and Speed</source>
+            <translation>GitHub, extensions et vitesse</translation>
+        </message>
+        <message>
+            <source>Git &gt; GitHub lists the pull requests and issues of the origin repository and checks a pull request out. Extensions can now bring TextMate grammars and file icon themes. Large and minified files open several times faster, and Help &gt; Check for Updates looks for a newer release.</source>
+            <translation>Git &gt; GitHub liste les pull requests et issues du dépôt origin et extrait une pull request. Les extensions peuvent maintenant apporter des grammaires TextMate et des thèmes d’icônes. Les gros fichiers et fichiers minifiés s’ouvrent plusieurs fois plus vite, et Aide &gt; Rechercher des mises à jour cherche une nouvelle version.</translation>
+        </message>
+        <message>
             <source>Data, Bytes and Databases</source>
             <translation>Données, octets et bases de données</translation>
         </message>

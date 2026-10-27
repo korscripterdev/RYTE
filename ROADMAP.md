@@ -24,7 +24,7 @@ Work is split into phases; each phase ships as a buildable app.
 - Debug Adapter Protocol client
 - Adapters: lldb-dap / GDB (C/C++), debugpy (Python), netcoredbg (C#), java-debug (Java), kotlin-debug-adapter
 - Conditional breakpoints, step controls, call stack, variables, watch, debug console, hover evaluation
-- Still open: logpoints, inline values, `launch.json` compatible run configurations
+- ✅ Logpoints and hit counts, inline values while paused, `launch.json` configurations with `preLaunchTask` (0.17)
 
 ## Phase 4 — Workspace & settings
 - ✅ 337 schema-driven settings, `settings.json` (with per-language overrides) alongside a searchable settings UI
@@ -46,21 +46,28 @@ Work is split into phases; each phase ships as a buildable app.
 - ✅ Expand/shrink selection, line and case transforms, go to bracket, column selection mode
 - ✅ Semantic highlighting, inlay hints, code lens
 - ✅ Call/type hierarchy, workspace symbols
-- Document highlights from the server, linked editing
+- ✅ Document highlights from the server (0.17); linked editing of tag names
 
 ## Phase 6 — Git & collaboration
 - ✅ Blame annotations, timeline, merge conflict actions, stash, checkout to branch
-- Tags, graph view
-- GitHub pull requests & issues (optional)
+- ✅ Tags, commit graph and interactive rebase (0.16)
+- ✅ GitHub pull requests & issues (0.17)
 
 ## ✅ Extensions
 - ✅ Extension host process (QuickJS) with the `ryte` / `vscode` API, contribution points and activation events
 - ✅ Install from file / folder / download link, enable, disable, uninstall, package as `.rytex`
 - ✅ Built-in templates, New Extension wizard, development folders with live reload
-- TextMate grammars, icon themes, sidebar webview views
+- ✅ TextMate grammars and file icon themes (0.17)
+- Sidebar webview views
 
 ## Phase 7 — Polish
 - ✅ UI translations: English + 9 languages (ko, ja, zh_CN, zh_TW, es, fr, de, ru, pt_BR)
 - Accessibility, auto-update, crash reporting
 - ✅ Windows installer and macOS DMG
 - Signed & notarized macOS builds
+
+## ✅ Foundations (0.17)
+- ✅ Git history, unit tests (Qt Test, `ctest`) and CI on macOS and Windows
+- ✅ Large and minified files open several times faster
+- ✅ Security: secrets, risky code rules, Semgrep, dependency vulnerabilities (OSV.dev)
+- ✅ Signed / notarized macOS packaging script, update check

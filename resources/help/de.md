@@ -233,6 +233,35 @@ Beim Scrollen bleiben die Zeilen, die die aktuelle Klasse, Funktion und Blöcke 
 - *Datei › Sitzungen › Tabs speichern unter…* speichert offene Tabs und Layout unter einem Namen; *Wechseln…* schließt die Tabs und öffnet die der Sitzung, *Löschen…* entfernt eine.
 - Mit *Tabs folgen dem Git-Branch* (standardmäßig an) merkt sich ein Branch-Wechsel die Tabs des alten Branches und öffnet die des anderen wieder.
 
+# Debuggen, Sicherheit und GitHub
+
+## Haltepunkte, Logpunkte und Inline-Werte
+
+- Rechtsklick in den Haltepunktrand (links der Zeilennummern) bietet *Bedingten Haltepunkt hinzufügen…*, *Logpunkt hinzufügen…*, *Bearbeiten*, *Deaktivieren* und *Entfernen*. Eine Bedingung hält nur an, wenn der Ausdruck wahr ist, eine Trefferanzahl nur bei bestimmten Treffern (`5`, `>= 10`, `% 3`), und ein Logpunkt schreibt seine Nachricht in die Debugkonsole statt anzuhalten, mit eingesetzten `{Ausdrücken}`. Logpunkte sind Rauten, bedingte Haltepunkte haben einen Balken, deaktivierte sind hohl.
+- Im angehaltenen Zustand stehen die Werte lokaler Variablen am Ende der Zeilen der aktuellen Funktion, die sie verwenden (Einstellung *Inline-Werte*).
+
+## launch.json
+
+- *Ausführen › Debuggen: Auswählen und Debuggen starten…* listet die Konfigurationen aus `.vscode/launch.json`: `debugpy` / `python`, `lldb-dap` / `cppdbg` / `gdb` und `coreclr`, mit `launch` oder `attach`, Überschreibungen je Betriebssystem und Variablen wie `${workspaceFolder}` und `${file}`. Ein `preLaunchTask` aus tasks.json läuft zuerst; das Debuggen startet, wenn er erfolgreich war. F5 startet die im Ordner zuletzt gewählte Konfiguration; *Aktuelle Datei* stellt das alte Verhalten wieder her.
+- *Debuggen: launch.json öffnen* legt eine für die Sprache der aktiven Datei an.
+
+## GitHub
+
+- *Git › GitHub › Pull Requests…* und *Issues…* listen die offenen des `origin`-Repositorys. Ein Tab zeigt Beschreibung, Kommentare, Branches und Labels mit *Im Browser öffnen*, *Auschecken* (in einen lokalen Branch `pr-N`) und *Link kopieren*. *Pull Request erstellen…* pusht den Branch bei Bedarf und öffnet GitHubs Vergleichsseite.
+- Öffentliche Repositorys brauchen nichts. Für private `GH_TOKEN` (oder `GITHUB_TOKEN`) setzen oder mit der GitHub-CLI anmelden (`gh auth login`); RYTE speichert das Token nie.
+
+## Sicherheit
+
+- **Secrets**: API-Schlüssel, Tokens, private Schlüssel und Passwörter im Code werden als Warnungen markiert und als Punkte gezeigt, bis Cursor oder Maus auf ihrer Zeile sind. Vor einem Commit werden die gestagten Zeilen geprüft, und RYTE fragt, bevor ein Secret in den Verlauf gelangt. *Werkzeuge › Sicherheit › Secret nach .env verschieben* schreibt die Zeile auf das Lesen einer Umgebungsvariable um und trägt `.env` in `.gitignore` ein; *Arbeitsbereich nach Secrets durchsuchen* und *Git-Verlauf nach Secrets durchsuchen* gehen weiter. Fehlalarme mit `ryte:ignore-secret` markieren oder Pfade in `.ryte/secrets-ignore` eintragen.
+- **Riskanter Code**: Eingebaute Regeln markieren SQL aus Strings, `eval`, `pickle`, `yaml.load`, `shell=True`, `innerHTML`, `strcpy`, schnelle Passwort-Hashes und ausgeschaltete Zertifikatsprüfungen, jeweils mit dem Risiko und einem sicheren Beispiel. Ist Semgrep installiert, prüft *Semgrep ausführen* mehr (Einstellung *Semgrep-Regeln*). `ryte:ignore-security` in einer Zeile überspringt sie.
+- **Abhängigkeiten**: *Abhängigkeiten auf Schwachstellen prüfen* liest die Lock-Dateien (npm, pnpm, yarn, pip, Poetry, Pipenv, Cargo, Go, Composer) und sucht die genauen Versionen auf OSV.dev. Der Bericht gruppiert die Hinweise nach Schweregrad mit den behobenen Versionen; das Menü führt das Upgrade im Terminal aus. Nur Paketnamen und Versionen werden gesendet.
+
+## Erweiterungen, große Dateien und Updates
+
+- Erweiterungen können TextMate-Grammatiken (`.tmLanguage.json`) für Sprachen ohne Definition in RYTE mitbringen sowie Dateisymboldesigns: Auswahl mit *Ansicht › Einstellungen: Dateisymboldesign…*.
+- Zeilen länger als *Längste hervorgehobene Zeile* (20 000 Zeichen) werden nicht eingefärbt, und sehr große Dateien werden von oben eingefärbt, während Sie schon arbeiten; minifizierte und mehrere Megabyte große Dateien öffnen so schnell.
+- *Hilfe › Nach Updates suchen…* sucht eine neuere Version auf GitHub (auch einmal täglich beim Start; Einstellung *Nach Updates suchen*) und öffnet die Downloadseite. Es wird nichts automatisch installiert.
+
 # Menü Werkzeuge
 
 Das Menü **Werkzeuge** bündelt mehr als 200 Hilfsfunktionen. Die meisten arbeiten mit der Auswahl; ohne Auswahl verwenden sie je nach Werkzeug das Wort, die Zeile oder das ganze Dokument. Jedes Werkzeug steht auch in der Befehlspalette (Ctrl+Umschalt+P) und kann unter Tastenkombinationen eine Taste bekommen.

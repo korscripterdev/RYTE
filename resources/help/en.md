@@ -76,6 +76,7 @@ The search box at the top of the window (the *command center*) opens Quick Open 
 - Right-click a file › **Select for Compare**, then right-click another › **Compare with '…'** to open them in the diff editor.
 
 **Multi-root workspaces**: *File › Add Folder to Workspace…* puts several folders in one window (or open several folders at once, or a VS Code `.code-workspace` file with *Open Workspace from File…*). Each folder gets its own tree with a header; right-click the header to add or remove folders, find in the folder or open a terminal. *Save Workspace As…* writes a `.code-workspace` file; search, Quick Open and the search editor cover every folder.
+- **Expand all and screenshots**: the ⌄ button (or *Explorer: Expand All Folders*) opens every folder except those in *Keep Closed by Expand All* (`node_modules`, `.git`, `build` … by default; right-click a folder › *Exclude from Expand All*). Right-click › *Hide in Screenshot Mode* marks files and folders that *View: Toggle Screenshot Mode* hides (they look faded while the mode is off). The image button opens *Screenshot of the Folder Tree*: uncheck entries, expand or collapse folders, watch the preview, then copy or save it as PNG.
 
 # Editing Code
 

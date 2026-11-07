@@ -76,6 +76,7 @@ El cuadro de búsqueda de la parte superior (*centro de comandos*) también abre
 - Clic derecho en un archivo › **Seleccionar para comparar** y luego clic derecho en otro › **Comparar con '…'** para abrirlos en el editor de diferencias.
 
 **Áreas de trabajo con varias carpetas**: *Archivo › Agregar carpeta al área de trabajo…* pone varias carpetas en una ventana (o abre varias carpetas a la vez, o un archivo `.code-workspace` de VS Code con *Abrir área de trabajo desde archivo…*). Cada carpeta tiene su propio árbol con encabezado; haz clic derecho en el encabezado para agregar o quitar carpetas, buscar en la carpeta o abrir un terminal. *Guardar área de trabajo como…* escribe un archivo `.code-workspace`; la búsqueda, Apertura rápida y el editor de búsqueda abarcan todas las carpetas.
+- **Expandir todo y capturas**: el botón ⌄ (o *Explorador: expandir todas las carpetas*) abre todas las carpetas salvo las de *Mantener cerradas al expandir todo* (`node_modules`, `.git`, `build`… por defecto; clic derecho en una carpeta › *Excluir de expandir todo*). Clic derecho › *Ocultar en modo captura* marca archivos y carpetas que *Ver: alternar modo captura* oculta (se ven atenuados con el modo apagado). El botón de imagen abre *Captura del árbol de carpetas*: desmarca entradas, expande o contrae carpetas, mira la vista previa y cópiala o guárdala como PNG.
 
 # Editar código
 

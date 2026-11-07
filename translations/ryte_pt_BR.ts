@@ -1318,6 +1318,14 @@ Ctrl+. para correções rápidas</translation>
             <translation>Copiar</translation>
         </message>
         <message>
+            <source>Expand All Folders (except Keep Closed by Expand All)</source>
+            <translation>Expandir todas as pastas (exceto as mantidas fechadas)</translation>
+        </message>
+        <message>
+            <source>Screenshot of the Folder Tree…</source>
+            <translation>Captura da árvore de pastas…</translation>
+        </message>
+        <message>
             <source>Compare the Two Files</source>
             <translation>Comparar os dois arquivos</translation>
         </message>
@@ -1361,8 +1369,28 @@ Ctrl+. para correções rápidas</translation>
             <translation>Recolher tudo</translation>
         </message>
         <message>
+            <source>Include in Expand All</source>
+            <translation>Incluir em expandir tudo</translation>
+        </message>
+        <message>
+            <source>Exclude from Expand All</source>
+            <translation>Excluir de expandir tudo</translation>
+        </message>
+        <message>
+            <source>Screenshot of This Folder Tree…</source>
+            <translation>Captura desta árvore de pastas…</translation>
+        </message>
+        <message>
             <source>Add to Favorites</source>
             <translation>Adicionar aos favoritos</translation>
+        </message>
+        <message>
+            <source>Show in Screenshot Mode</source>
+            <translation>Mostrar no modo de captura</translation>
+        </message>
+        <message>
+            <source>Hide in Screenshot Mode</source>
+            <translation>Ocultar no modo de captura</translation>
         </message>
         <message numerus="yes">
             <source>Convert %n File(s)</source>
@@ -9300,6 +9328,26 @@ Decimal: %3</translation>
             </translation>
         </message>
         <message>
+            <source>Explorer: Expand All Folders</source>
+            <translation>Explorador: expandir todas as pastas</translation>
+        </message>
+        <message>
+            <source>Explorer: Screenshot of the Folder Tree…</source>
+            <translation>Explorador: captura da árvore de pastas…</translation>
+        </message>
+        <message>
+            <source>View: Toggle Screenshot Mode</source>
+            <translation>Exibir: alternar modo de captura</translation>
+        </message>
+        <message>
+            <source>Screenshot mode on: entries marked Hide in Screenshot Mode are hidden</source>
+            <translation>Modo de captura ligado: as entradas marcadas estão ocultas</translation>
+        </message>
+        <message>
+            <source>Screenshot mode off</source>
+            <translation>Modo de captura desligado</translation>
+        </message>
+        <message>
             <source>Open as Table (CSV / TSV)</source>
             <translation>Abrir como tabela (CSV / TSV)</translation>
         </message>
@@ -12604,6 +12652,30 @@ Requer %1</translation>
         <message>
             <source>Ask before moving files to the trash. When off, a notification offers Undo instead.</source>
             <translation>Perguntar antes de mover arquivos para a lixeira. Desativado, uma notificação oferece Desfazer.</translation>
+        </message>
+        <message>
+            <source>Keep Closed by Expand All</source>
+            <translation>Manter fechadas ao expandir tudo</translation>
+        </message>
+        <message>
+            <source>Folders Expand All leaves closed: names (wildcards allowed) or full paths. Right-click a folder &gt; Exclude from Expand All adds its path.</source>
+            <translation>Pastas que expandir tudo deixa fechadas: nomes (curingas permitidos) ou caminhos completos. Clique direito numa pasta &gt; Excluir de expandir tudo adiciona o caminho.</translation>
+        </message>
+        <message>
+            <source>Hidden in Screenshot Mode</source>
+            <translation>Ocultos no modo de captura</translation>
+        </message>
+        <message>
+            <source>Files and folders (full paths or names) hidden from the explorer while screenshot mode is on. Right-click &gt; Hide in Screenshot Mode adds one.</source>
+            <translation>Arquivos e pastas (caminhos completos ou nomes) ocultos no explorador no modo de captura. Clique direito &gt; Ocultar no modo de captura adiciona um.</translation>
+        </message>
+        <message>
+            <source>Screenshot Mode</source>
+            <translation>Modo de captura</translation>
+        </message>
+        <message>
+            <source>Hide the entries listed in Hidden in Screenshot Mode, for screenshots and screen sharing.</source>
+            <translation>Oculta as entradas de Ocultos no modo de captura, para capturas e compartilhamento de tela.</translation>
         </message>
         <message>
             <source>Security</source>
@@ -18300,6 +18372,45 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
         <message>
             <source>Click for: %1</source>
             <translation>Clique para: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>TreeScreenshot</name>
+        <message>
+            <source>Screenshot of %1</source>
+            <translation>Captura de %1</translation>
+        </message>
+        <message>
+            <source>Uncheck entries to leave them out; expand or collapse folders as they should appear.</source>
+            <translation>Desmarque o que quer deixar de fora; expanda ou recolha as pastas como devem aparecer.</translation>
+        </message>
+        <message>
+            <source>Expand All</source>
+            <translation>Expandir tudo</translation>
+        </message>
+        <message>
+            <source>Collapse All</source>
+            <translation>Recolher tudo</translation>
+        </message>
+        <message>
+            <source>Show the folder itself</source>
+            <translation>Mostrar a própria pasta</translation>
+        </message>
+        <message>
+            <source>Copy Image</source>
+            <translation>Copiar imagem</translation>
+        </message>
+        <message>
+            <source>Save as PNG…</source>
+            <translation>Salvar como PNG…</translation>
+        </message>
+        <message>
+            <source>Save Screenshot</source>
+            <translation>Salvar captura</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>Imagem PNG (*.png)</translation>
         </message>
     </context>
     <context>

@@ -1333,6 +1333,14 @@ Ctrl+. — быстрые исправления</translation>
             <translation>Копировать</translation>
         </message>
         <message>
+            <source>Expand All Folders (except Keep Closed by Expand All)</source>
+            <translation>Развернуть все папки (кроме оставляемых закрытыми)</translation>
+        </message>
+        <message>
+            <source>Screenshot of the Folder Tree…</source>
+            <translation>Снимок дерева папок…</translation>
+        </message>
+        <message>
             <source>Compare the Two Files</source>
             <translation>Сравнить два файла</translation>
         </message>
@@ -1377,8 +1385,28 @@ Ctrl+. — быстрые исправления</translation>
             <translation>Свернуть всё</translation>
         </message>
         <message>
+            <source>Include in Expand All</source>
+            <translation>Включить в «Развернуть всё»</translation>
+        </message>
+        <message>
+            <source>Exclude from Expand All</source>
+            <translation>Исключить из «Развернуть всё»</translation>
+        </message>
+        <message>
+            <source>Screenshot of This Folder Tree…</source>
+            <translation>Снимок этого дерева папок…</translation>
+        </message>
+        <message>
             <source>Add to Favorites</source>
             <translation>Добавить в избранное</translation>
+        </message>
+        <message>
+            <source>Show in Screenshot Mode</source>
+            <translation>Показывать в режиме снимков</translation>
+        </message>
+        <message>
+            <source>Hide in Screenshot Mode</source>
+            <translation>Скрыть в режиме снимков</translation>
         </message>
         <message numerus="yes">
             <source>Convert %n File(s)</source>
@@ -9374,6 +9402,26 @@ Decimal: %3</source>
             </translation>
         </message>
         <message>
+            <source>Explorer: Expand All Folders</source>
+            <translation>Проводник: развернуть все папки</translation>
+        </message>
+        <message>
+            <source>Explorer: Screenshot of the Folder Tree…</source>
+            <translation>Проводник: снимок дерева папок…</translation>
+        </message>
+        <message>
+            <source>View: Toggle Screenshot Mode</source>
+            <translation>Вид: переключить режим снимков</translation>
+        </message>
+        <message>
+            <source>Screenshot mode on: entries marked Hide in Screenshot Mode are hidden</source>
+            <translation>Режим снимков включён: отмеченные элементы скрыты</translation>
+        </message>
+        <message>
+            <source>Screenshot mode off</source>
+            <translation>Режим снимков выключен</translation>
+        </message>
+        <message>
             <source>Open as Table (CSV / TSV)</source>
             <translation>Открыть как таблицу (CSV / TSV)</translation>
         </message>
@@ -12697,6 +12745,30 @@ Requires %1</source>
         <message>
             <source>Ask before moving files to the trash. When off, a notification offers Undo instead.</source>
             <translation>Спрашивать перед перемещением файлов в корзину. Если выключено, уведомление предлагает «Отменить».</translation>
+        </message>
+        <message>
+            <source>Keep Closed by Expand All</source>
+            <translation>Не раскрывать при «Развернуть всё»</translation>
+        </message>
+        <message>
+            <source>Folders Expand All leaves closed: names (wildcards allowed) or full paths. Right-click a folder &gt; Exclude from Expand All adds its path.</source>
+            <translation>Папки, которые «Развернуть всё» оставляет закрытыми: имена (с шаблонами) или полные пути. Правый щелчок по папке &gt; Исключить из «Развернуть всё» добавляет её путь.</translation>
+        </message>
+        <message>
+            <source>Hidden in Screenshot Mode</source>
+            <translation>Скрытые в режиме снимков</translation>
+        </message>
+        <message>
+            <source>Files and folders (full paths or names) hidden from the explorer while screenshot mode is on. Right-click &gt; Hide in Screenshot Mode adds one.</source>
+            <translation>Файлы и папки (полные пути или имена), скрываемые в проводнике в режиме снимков. Правый щелчок &gt; Скрыть в режиме снимков добавляет элемент.</translation>
+        </message>
+        <message>
+            <source>Screenshot Mode</source>
+            <translation>Режим снимков</translation>
+        </message>
+        <message>
+            <source>Hide the entries listed in Hidden in Screenshot Mode, for screenshots and screen sharing.</source>
+            <translation>Скрывать элементы из «Скрытые в режиме снимков» — для снимков экрана и демонстрации.</translation>
         </message>
         <message>
             <source>Security</source>
@@ -18405,6 +18477,45 @@ Ctrl+Enter выполняет оператор под курсором (или �
         <message>
             <source>Click for: %1</source>
             <translation>Щелчок: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>TreeScreenshot</name>
+        <message>
+            <source>Screenshot of %1</source>
+            <translation>Снимок %1</translation>
+        </message>
+        <message>
+            <source>Uncheck entries to leave them out; expand or collapse folders as they should appear.</source>
+            <translation>Снимите отметки с лишнего; раскройте или сверните папки так, как они должны выглядеть.</translation>
+        </message>
+        <message>
+            <source>Expand All</source>
+            <translation>Развернуть всё</translation>
+        </message>
+        <message>
+            <source>Collapse All</source>
+            <translation>Свернуть всё</translation>
+        </message>
+        <message>
+            <source>Show the folder itself</source>
+            <translation>Показывать саму папку</translation>
+        </message>
+        <message>
+            <source>Copy Image</source>
+            <translation>Копировать изображение</translation>
+        </message>
+        <message>
+            <source>Save as PNG…</source>
+            <translation>Сохранить как PNG…</translation>
+        </message>
+        <message>
+            <source>Save Screenshot</source>
+            <translation>Сохранить снимок</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>Изображение PNG (*.png)</translation>
         </message>
     </context>
     <context>

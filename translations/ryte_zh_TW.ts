@@ -1303,6 +1303,14 @@ Ctrl+. for quick fixes</source>
             <translation>複製</translation>
         </message>
         <message>
+            <source>Expand All Folders (except Keep Closed by Expand All)</source>
+            <translation>展開所有資料夾 (全部展開時保持關閉的除外)</translation>
+        </message>
+        <message>
+            <source>Screenshot of the Folder Tree…</source>
+            <translation>資料夾樹狀截圖…</translation>
+        </message>
+        <message>
             <source>Compare the Two Files</source>
             <translation>比較這兩個檔案</translation>
         </message>
@@ -1345,8 +1353,28 @@ Ctrl+. for quick fixes</source>
             <translation>全部摺疊</translation>
         </message>
         <message>
+            <source>Include in Expand All</source>
+            <translation>包含在全部展開中</translation>
+        </message>
+        <message>
+            <source>Exclude from Expand All</source>
+            <translation>從全部展開中排除</translation>
+        </message>
+        <message>
+            <source>Screenshot of This Folder Tree…</source>
+            <translation>此資料夾樹狀的截圖…</translation>
+        </message>
+        <message>
             <source>Add to Favorites</source>
             <translation>加入我的最愛</translation>
+        </message>
+        <message>
+            <source>Show in Screenshot Mode</source>
+            <translation>在截圖模式中顯示</translation>
+        </message>
+        <message>
+            <source>Hide in Screenshot Mode</source>
+            <translation>在截圖模式中隱藏</translation>
         </message>
         <message numerus="yes">
             <source>Convert %n File(s)</source>
@@ -9226,6 +9254,26 @@ Decimal: %3</source>
             </translation>
         </message>
         <message>
+            <source>Explorer: Expand All Folders</source>
+            <translation>檔案總管: 展開所有資料夾</translation>
+        </message>
+        <message>
+            <source>Explorer: Screenshot of the Folder Tree…</source>
+            <translation>檔案總管: 資料夾樹狀截圖…</translation>
+        </message>
+        <message>
+            <source>View: Toggle Screenshot Mode</source>
+            <translation>檢視: 切換截圖模式</translation>
+        </message>
+        <message>
+            <source>Screenshot mode on: entries marked Hide in Screenshot Mode are hidden</source>
+            <translation>截圖模式已開啟：標記為在截圖模式中隱藏的項目已隱藏</translation>
+        </message>
+        <message>
+            <source>Screenshot mode off</source>
+            <translation>截圖模式已關閉</translation>
+        </message>
+        <message>
             <source>Open as Table (CSV / TSV)</source>
             <translation>以表格開啟 (CSV / TSV)</translation>
         </message>
@@ -12511,6 +12559,30 @@ Requires %1</source>
         <message>
             <source>Ask before moving files to the trash. When off, a notification offers Undo instead.</source>
             <translation>將檔案移至垃圾桶前詢問。關閉後改為顯示可復原的通知。</translation>
+        </message>
+        <message>
+            <source>Keep Closed by Expand All</source>
+            <translation>全部展開時保持關閉</translation>
+        </message>
+        <message>
+            <source>Folders Expand All leaves closed: names (wildcards allowed) or full paths. Right-click a folder &gt; Exclude from Expand All adds its path.</source>
+            <translation>全部展開時保持關閉的資料夾：名稱 (可用萬用字元) 或完整路徑。按右鍵資料夾 &gt; 從全部展開中排除 可新增其路徑。</translation>
+        </message>
+        <message>
+            <source>Hidden in Screenshot Mode</source>
+            <translation>截圖模式中隱藏</translation>
+        </message>
+        <message>
+            <source>Files and folders (full paths or names) hidden from the explorer while screenshot mode is on. Right-click &gt; Hide in Screenshot Mode adds one.</source>
+            <translation>截圖模式開啟時在檔案總管中隱藏的檔案和資料夾 (完整路徑或名稱)。按右鍵 &gt; 在截圖模式中隱藏 可新增。</translation>
+        </message>
+        <message>
+            <source>Screenshot Mode</source>
+            <translation>截圖模式</translation>
+        </message>
+        <message>
+            <source>Hide the entries listed in Hidden in Screenshot Mode, for screenshots and screen sharing.</source>
+            <translation>隱藏「截圖模式中隱藏」列出的項目，用於截圖和螢幕分享。</translation>
         </message>
         <message>
             <source>Security</source>
@@ -18195,6 +18267,45 @@ Ctrl+Enter 執行游標所在的陳述式 (或選取範圍)。</translation>
         <message>
             <source>Click for: %1</source>
             <translation>按一下可: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>TreeScreenshot</name>
+        <message>
+            <source>Screenshot of %1</source>
+            <translation>%1 的截圖</translation>
+        </message>
+        <message>
+            <source>Uncheck entries to leave them out; expand or collapse folders as they should appear.</source>
+            <translation>取消勾選要排除的項目；依希望顯示的樣子展開或摺疊資料夾。</translation>
+        </message>
+        <message>
+            <source>Expand All</source>
+            <translation>全部展開</translation>
+        </message>
+        <message>
+            <source>Collapse All</source>
+            <translation>全部摺疊</translation>
+        </message>
+        <message>
+            <source>Show the folder itself</source>
+            <translation>顯示資料夾本身</translation>
+        </message>
+        <message>
+            <source>Copy Image</source>
+            <translation>複製圖片</translation>
+        </message>
+        <message>
+            <source>Save as PNG…</source>
+            <translation>另存為 PNG…</translation>
+        </message>
+        <message>
+            <source>Save Screenshot</source>
+            <translation>儲存截圖</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>PNG 影像 (*.png)</translation>
         </message>
     </context>
     <context>

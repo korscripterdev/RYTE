@@ -4,6 +4,7 @@
 #include "ui/MainWindow.h"
 
 #include "core/Settings.h"
+#include "explorer/ExplorerPanel.h"
 #include "data/CsvTableView.h"
 #include "data/HexEditor.h"
 #include "data/JsonTreeView.h"
@@ -90,6 +91,13 @@ QString sessionKey(const QString &root, const QString &branch)
 void MainWindow::buildBigCommands(const ExtraMenus &menus)
 {
 	// Data views
+	addCommand(menus.view, QT_TR_NOOP("Explorer: Expand All Folders"), QKeySequence(), [this] { m_explorer->expandAllFolders(); }, QStringLiteral("chevron-down"));
+	addCommand(menus.view, QT_TR_NOOP("Explorer: Screenshot of the Folder Tree…"), QKeySequence(), [this] { m_explorer->screenshotTree(); }, QStringLiteral("image"));
+	addCommand(menus.view, QT_TR_NOOP("View: Toggle Screenshot Mode"), QKeySequence(), [this] {
+		const bool on = !Settings::boolValue("explorer.screenshotMode");
+		Settings::setValue(QStringLiteral("explorer.screenshotMode"), on);
+		notify(on ? tr("Screenshot mode on: entries marked Hide in Screenshot Mode are hidden") : tr("Screenshot mode off"));
+	}, QStringLiteral("eye"));
 	addCommand(menus.view, QT_TR_NOOP("Open as Table (CSV / TSV)"), QKeySequence(), [this] { openDataView(0); }, QStringLiteral("list-tree"));
 	addCommand(menus.view, QT_TR_NOOP("Open as Tree (JSON)"), QKeySequence(), [this] { openDataView(1); }, QStringLiteral("list-tree"));
 	addCommand(menus.file, QT_TR_NOOP("Open in Hex Editor"), QKeySequence(), [this] {

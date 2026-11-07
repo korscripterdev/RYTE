@@ -76,6 +76,7 @@ A caixa de pesquisa no topo da janela (*central de comandos*) também abre a abe
 - Clique com o botão direito em um arquivo › **Selecionar para comparar** e depois em outro › **Comparar com '…'** para abri-los no editor de diferenças.
 
 **Workspaces com várias raízes**: *Arquivo › Adicionar pasta ao workspace…* coloca várias pastas em uma janela (ou abra várias pastas de uma vez, ou um arquivo `.code-workspace` do VS Code com *Abrir workspace de arquivo…*). Cada pasta tem sua própria árvore com cabeçalho; clique com o botão direito no cabeçalho para adicionar ou remover pastas, localizar na pasta ou abrir um terminal. *Salvar workspace como…* grava um arquivo `.code-workspace`; a pesquisa, a Abertura rápida e o editor de pesquisa abrangem todas as pastas.
+- **Expandir tudo e capturas**: o botão ⌄ (ou *Explorador: expandir todas as pastas*) abre todas as pastas exceto as de *Manter fechadas ao expandir tudo* (`node_modules`, `.git`, `build`… por padrão; clique direito numa pasta › *Excluir de expandir tudo*). Clique direito › *Ocultar no modo de captura* marca arquivos e pastas que *Exibir: alternar modo de captura* oculta (aparecem esmaecidos com o modo desligado). O botão de imagem abre *Captura da árvore de pastas*: desmarque entradas, expanda ou recolha pastas, veja a prévia e copie ou salve como PNG.
 
 # Editando código
 

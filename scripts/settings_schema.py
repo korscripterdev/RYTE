@@ -283,6 +283,9 @@ S("files.defaultLanguage", "string", "", "Default Language", "Language mode for 
 S("files.svgOpenMode", "enum", "ask", "Open SVG Files", "How SVG files are opened.",
   options=[("ask", "Ask every time"), ("image", "As an image"), ("code", "As code")])
 S("files.confirmDelete", "bool", False, "Confirm Delete", "Ask before moving files to the trash. When off, a notification offers Undo instead.")
+S("explorer.expandAllExclude", "list", ["node_modules", ".git", "build", "dist", "out", "target", ".venv", "venv", "__pycache__", "Pods", "DerivedData"], "Keep Closed by Expand All", "Folders Expand All leaves closed: names (wildcards allowed) or full paths. Right-click a folder > Exclude from Expand All adds its path.")
+S("explorer.screenshotHide", "list", [], "Hidden in Screenshot Mode", "Files and folders (full paths or names) hidden from the explorer while screenshot mode is on. Right-click > Hide in Screenshot Mode adds one.")
+S("explorer.screenshotMode", "bool", False, "Screenshot Mode", "Hide the entries listed in Hidden in Screenshot Mode, for screenshots and screen sharing.")
 S("files.exclude", "list", [".git", ".DS_Store", "Thumbs.db", "__pycache__"], "Exclude", "File and folder names hidden from the explorer and quick open (wildcards allowed).")
 
 # ---------------------------------------------------------------------------

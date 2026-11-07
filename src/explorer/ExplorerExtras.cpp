@@ -6,11 +6,13 @@
 #include "core/TextCodec.h"
 #include "editor/Languages.h"
 #include "explorer/AnimatedTree.h"
+#include "explorer/TreeScreenshot.h"
 #include "theme/ThemeManager.h"
 
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QFileSystemModel>
 #include <QFrame>
 #include <QHBoxLayout>
 #include <QImageReader>
@@ -19,12 +21,14 @@
 #include <QMenu>
 #include <QMessageBox>
 #include <QPlainTextEdit>
+#include <QPointer>
 #include <QSaveFile>
 #include <QSettings>
 #include <QTimer>
 #include <QToolTip>
 #include <QCursor>
 #include <functional>
+#include <memory>
 #include <QToolButton>
 #include <QTreeView>
 #include <QVBoxLayout>
@@ -265,7 +269,7 @@ void ExplorerPanel::convertFiles(const QStringList &paths, const QString &lineEn
 void ExplorerPanel::setExpandedRecursively(Root *root, const QModelIndex &index, bool expand)
 {
 	if (expand) {
-		root->tree->expandRecursively(index, 8);
+		expandAll(root, index);
 		return;
 	}
 	std::function<void(const QModelIndex &)> collapse = [&](const QModelIndex &i) {
@@ -275,6 +279,62 @@ void ExplorerPanel::setExpandedRecursively(Root *root, const QModelIndex &index,
 		root->tree->collapse(i);
 	};
 	collapse(index);
+}
+
+void ExplorerPanel::expandAllFolders()
+{
+	for (Root &r : m_roots) {
+		expandAll(&r, r.tree->rootIndex());
+	}
+}
+
+void ExplorerPanel::screenshotTree()
+{
+	if (Root *r = activeRoot()) {
+		TreeScreenshot::open(r->path, this);
+	}
+}
+
+void ExplorerPanel::expandAll(Root *root, const QModelIndex &index)
+{
+	// The file model reads a folder only once it is expanded, so this goes down a level each pass
+	// as the children arrive, until nothing new opens (or the folder count limit is hit).
+	QPointer<AnimatedTree> tree(root->tree);
+	QSortFilterProxyModel *filter = root->filter;
+	const QPersistentModelIndex top(index);
+	auto passes = std::make_shared<int>(0);
+	auto opened = std::make_shared<int>(0);
+	auto *timer = new QTimer(this);
+	timer->setInterval(120);
+	connect(timer, &QTimer::timeout, this, [this, tree, filter, top, passes, opened, timer] {
+		const QStringList exclude = Settings::listValue("explorer.expandAllExclude");
+		int newly = 0;
+		std::function<void(const QModelIndex &)> walk = [&](const QModelIndex &parent) {
+			for (int r = 0; r < filter->rowCount(parent) && *opened < 3000; ++r) {
+				const QModelIndex child = filter->index(r, 0, parent);
+				const QString path = filter->data(child, QFileSystemModel::FilePathRole).toString();
+				if (!QFileInfo(path).isDir() || ExplorerRules::matches(exclude, path)) {
+					continue;
+				}
+				if (!tree->isExpanded(child)) {
+					tree->expand(child);
+					++newly;
+					++*opened;
+				} else {
+					walk(child);
+				}
+			}
+		};
+		if (tree && top.isValid()) {
+			tree->expand(top);
+			walk(top);
+		}
+		// Nothing new for a few passes: everything readable is open.
+		if (!tree || ++*passes > 200 || *opened >= 3000 || (newly == 0 && *passes > 4)) {
+			timer->deleteLater();
+		}
+	});
+	timer->start();
 }
 
 void ExplorerPanel::showSortMenu()

@@ -1303,6 +1303,14 @@ Ctrl+. でクイック修正</translation>
             <translation>コピー</translation>
         </message>
         <message>
+            <source>Expand All Folders (except Keep Closed by Expand All)</source>
+            <translation>すべてのフォルダーを展開 (すべて展開で閉じたままのものを除く)</translation>
+        </message>
+        <message>
+            <source>Screenshot of the Folder Tree…</source>
+            <translation>フォルダー ツリーのスクリーンショット…</translation>
+        </message>
+        <message>
             <source>Compare the Two Files</source>
             <translation>2 つのファイルを比較</translation>
         </message>
@@ -1345,8 +1353,28 @@ Ctrl+. でクイック修正</translation>
             <translation>すべて折りたたむ</translation>
         </message>
         <message>
+            <source>Include in Expand All</source>
+            <translation>すべて展開に含める</translation>
+        </message>
+        <message>
+            <source>Exclude from Expand All</source>
+            <translation>すべて展開から除外</translation>
+        </message>
+        <message>
+            <source>Screenshot of This Folder Tree…</source>
+            <translation>このフォルダー ツリーのスクリーンショット…</translation>
+        </message>
+        <message>
             <source>Add to Favorites</source>
             <translation>お気に入りに追加</translation>
+        </message>
+        <message>
+            <source>Show in Screenshot Mode</source>
+            <translation>スクリーンショット モードで表示</translation>
+        </message>
+        <message>
+            <source>Hide in Screenshot Mode</source>
+            <translation>スクリーンショット モードで隠す</translation>
         </message>
         <message numerus="yes">
             <source>Convert %n File(s)</source>
@@ -9226,6 +9254,26 @@ Decimal: %3</source>
             </translation>
         </message>
         <message>
+            <source>Explorer: Expand All Folders</source>
+            <translation>エクスプローラー: すべてのフォルダーを展開</translation>
+        </message>
+        <message>
+            <source>Explorer: Screenshot of the Folder Tree…</source>
+            <translation>エクスプローラー: フォルダー ツリーのスクリーンショット…</translation>
+        </message>
+        <message>
+            <source>View: Toggle Screenshot Mode</source>
+            <translation>表示: スクリーンショット モードの切り替え</translation>
+        </message>
+        <message>
+            <source>Screenshot mode on: entries marked Hide in Screenshot Mode are hidden</source>
+            <translation>スクリーンショット モード オン: 隠す印を付けた項目は非表示です</translation>
+        </message>
+        <message>
+            <source>Screenshot mode off</source>
+            <translation>スクリーンショット モード オフ</translation>
+        </message>
+        <message>
             <source>Open as Table (CSV / TSV)</source>
             <translation>テーブルとして開く (CSV / TSV)</translation>
         </message>
@@ -12511,6 +12559,30 @@ Requires %1</source>
         <message>
             <source>Ask before moving files to the trash. When off, a notification offers Undo instead.</source>
             <translation>ファイルをごみ箱に移す前に確認します。オフにすると代わりに「元に戻す」付きの通知を表示します。</translation>
+        </message>
+        <message>
+            <source>Keep Closed by Expand All</source>
+            <translation>すべて展開で閉じたままにする</translation>
+        </message>
+        <message>
+            <source>Folders Expand All leaves closed: names (wildcards allowed) or full paths. Right-click a folder &gt; Exclude from Expand All adds its path.</source>
+            <translation>すべて展開で閉じたままにするフォルダー。名前 (ワイルドカード可) かフル パス。フォルダーを右クリック &gt; すべて展開から除外 でパスを追加します。</translation>
+        </message>
+        <message>
+            <source>Hidden in Screenshot Mode</source>
+            <translation>スクリーンショット モードで非表示</translation>
+        </message>
+        <message>
+            <source>Files and folders (full paths or names) hidden from the explorer while screenshot mode is on. Right-click &gt; Hide in Screenshot Mode adds one.</source>
+            <translation>スクリーンショット モード中にエクスプローラーで隠すファイルとフォルダー (フル パスか名前)。右クリック &gt; スクリーンショット モードで隠す で追加します。</translation>
+        </message>
+        <message>
+            <source>Screenshot Mode</source>
+            <translation>スクリーンショット モード</translation>
+        </message>
+        <message>
+            <source>Hide the entries listed in Hidden in Screenshot Mode, for screenshots and screen sharing.</source>
+            <translation>「スクリーンショット モードで非表示」の項目を隠します (スクリーンショットや画面共有向け)。</translation>
         </message>
         <message>
             <source>Security</source>
@@ -18195,6 +18267,45 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
         <message>
             <source>Click for: %1</source>
             <translation>クリックで: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>TreeScreenshot</name>
+        <message>
+            <source>Screenshot of %1</source>
+            <translation>%1 のスクリーンショット</translation>
+        </message>
+        <message>
+            <source>Uncheck entries to leave them out; expand or collapse folders as they should appear.</source>
+            <translation>除外する項目はチェックを外し、フォルダーは見せたい形に展開・折りたたみしてください。</translation>
+        </message>
+        <message>
+            <source>Expand All</source>
+            <translation>すべて展開</translation>
+        </message>
+        <message>
+            <source>Collapse All</source>
+            <translation>すべて折りたたむ</translation>
+        </message>
+        <message>
+            <source>Show the folder itself</source>
+            <translation>フォルダー自体も表示</translation>
+        </message>
+        <message>
+            <source>Copy Image</source>
+            <translation>画像をコピー</translation>
+        </message>
+        <message>
+            <source>Save as PNG…</source>
+            <translation>PNG として保存…</translation>
+        </message>
+        <message>
+            <source>Save Screenshot</source>
+            <translation>スクリーンショットを保存</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>PNG 画像 (*.png)</translation>
         </message>
     </context>
     <context>

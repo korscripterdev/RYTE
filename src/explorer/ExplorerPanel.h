@@ -11,6 +11,13 @@ class AnimatedTree;
 class QLabel;
 class QStackedWidget;
 
+// Rules from settings like explorer.expandAllExclude: an entry with a slash is a path (the folder and
+// everything in it), anything else a name wildcard ("node_modules", "*.log").
+namespace ExplorerRules {
+bool matches(const QStringList &rules, const QString &path);
+QStringList toggled(QStringList rules, const QString &path); // adds the path, or removes it
+} // namespace ExplorerRules
+
 class ExplorerModel : public QFileSystemModel
 {
 	Q_OBJECT
@@ -18,6 +25,7 @@ class ExplorerModel : public QFileSystemModel
 public:
 	using QFileSystemModel::QFileSystemModel;
 	QVariant data(const QModelIndex &index, int role) const override;
+	static QIcon iconFor(const QString &path, bool folder); // the explorer's icon for a file or folder
 };
 
 // Hides excluded / hidden entries and applies the configured sort order.
@@ -37,6 +45,7 @@ protected:
 private:
 	ExplorerModel *m_source;
 	QList<QRegularExpression> m_exclude;
+	QStringList m_screenshotHidden; // only while screenshot mode is on
 	bool m_showHidden = true;
 	QString m_sort;
 };
@@ -57,6 +66,8 @@ public:
 	void setRoots(const QStringList &folders, const QStringList &names, const QString &title);
 	QString root() const { return m_roots.isEmpty() ? QString() : m_roots.first().path; }
 	void revealFile(const QString &path);
+	void expandAllFolders(); // every root, except explorer.expandAllExclude
+	void screenshotTree();   // the active root
 	// Collapsible sections around the folder tree, like VS Code's OPEN EDITORS and TIMELINE.
 	QWidget *addSection(const QString &id, const QString &title, QWidget *content, bool above, int height);
 	// Adds extension menu items to the context menu of a file or folder (set by the main window).
@@ -111,6 +122,7 @@ private:
 	void hideQuickLook();
 	void convertFiles(const QStringList &paths, const QString &lineEnding, const QString &encoding);
 	void setExpandedRecursively(Root *root, const QModelIndex &index, bool expand);
+	void expandAll(Root *root, const QModelIndex &index); // every folder below, except explorer.expandAllExclude
 	void showSortMenu();
 	QToolButton *m_hiddenToggle = nullptr;
 	QToolButton *m_revealToggle = nullptr;

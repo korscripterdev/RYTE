@@ -1,4 +1,5 @@
 #include "explorer/ExplorerPanel.h"
+#include "explorer/TreeScreenshot.h"
 #include "theme/FileIconTheme.h"
 
 #include "core/Hangul.h"
@@ -41,6 +42,75 @@
 #include <QUrl>
 #include <QVBoxLayout>
 
+namespace ExplorerRules {
+
+bool matches(const QStringList &rules, const QString &path)
+{
+	const QString name = QFileInfo(path).fileName();
+	for (const QString &rule : rules) {
+		const QString r = rule.trimmed();
+		if (r.isEmpty()) {
+			continue;
+		}
+		if (r.contains(QLatin1Char('/'))) {
+			if (path == r || path.startsWith(r + QLatin1Char('/'))) {
+				return true;
+			}
+		} else if (QRegularExpression(QRegularExpression::wildcardToRegularExpression(r), QRegularExpression::CaseInsensitiveOption).match(name).hasMatch()) {
+			return true;
+		}
+	}
+	return false;
+}
+
+QStringList toggled(QStringList rules, const QString &path)
+{
+	if (!rules.removeAll(path)) {
+		rules << path;
+	}
+	return rules;
+}
+
+} // namespace ExplorerRules
+
+QIcon ExplorerModel::iconFor(const QString &path, bool folder)
+{
+	if (FileIconTheme::isActive()) {
+		if (const QIcon themed = FileIconTheme::icon(path, folder); !themed.isNull()) {
+			return themed;
+		}
+	}
+	const bool mono = Settings::stringValue("workbench.iconTheme") == QLatin1String("mono");
+	if (folder) {
+		return mono ? RYTE_THEME.icon(QStringLiteral("folder")) : RYTE_THEME.icon(QStringLiteral("folder"), RYTE_THEME.theme().color("accent"));
+	}
+	const bool pdf = path.endsWith(QLatin1String(".pdf"), Qt::CaseInsensitive);
+	if (mono) {
+		return RYTE_THEME.icon(pdf ? QStringLiteral("pdf") : Languages::isFontFile(path) ? QStringLiteral("font") : Languages::isImageFile(path) ? QStringLiteral("image")
+			: Languages::isAudioFile(path) ? QStringLiteral("music") : Languages::isVideoFile(path) ? QStringLiteral("video") : QStringLiteral("file"));
+	}
+	if (pdf) {
+		return RYTE_THEME.icon(QStringLiteral("pdf"), RYTE_THEME.theme().color("error"));
+	}
+	if (Languages::isFontFile(path)) {
+		return RYTE_THEME.icon(QStringLiteral("font"), RYTE_THEME.theme().color("syntaxConstant"));
+	}
+	if (Languages::isImageFile(path)) {
+		return RYTE_THEME.icon(QStringLiteral("image"), RYTE_THEME.theme().color("syntaxString"));
+	}
+	if (Languages::isAudioFile(path)) {
+		return RYTE_THEME.icon(QStringLiteral("music"), RYTE_THEME.theme().color("syntaxType"));
+	}
+	if (Languages::isVideoFile(path)) {
+		return RYTE_THEME.icon(QStringLiteral("video"), RYTE_THEME.theme().color("syntaxKeyword"));
+	}
+	const QString colorKey = Languages::iconColorKeyForFile(path);
+	if (!colorKey.isEmpty()) {
+		return RYTE_THEME.icon(QStringLiteral("file-code"), RYTE_THEME.theme().color(colorKey));
+	}
+	return RYTE_THEME.icon(QStringLiteral("file"));
+}
+
 QVariant ExplorerModel::data(const QModelIndex &index, int role) const
 {
 	if (index.column() == 0 && role == Qt::ForegroundRole) {
@@ -53,44 +123,17 @@ QVariant ExplorerModel::data(const QModelIndex &index, int role) const
 		}
 	}
 	if (index.column() == 0 && role == Qt::DecorationRole) {
-		if (!Settings::boolValue("explorer.fileIcons")) {
-			return QVariant();
+		return Settings::boolValue("explorer.fileIcons") ? QVariant(iconFor(filePath(index), isDir(index))) : QVariant();
+	}
+	// Entries marked for screenshot mode look faded while the mode is off.
+	if (index.column() == 0 && (role == Qt::FontRole || role == Qt::ForegroundRole) && !Settings::boolValue("explorer.screenshotMode")
+		&& ExplorerRules::matches(Settings::listValue("explorer.screenshotHide"), filePath(index))) {
+		if (role == Qt::ForegroundRole) {
+			return RYTE_THEME.theme().color("textMuted");
 		}
-		const QString path = filePath(index);
-		if (FileIconTheme::isActive()) {
-			if (const QIcon themed = FileIconTheme::icon(path, isDir(index)); !themed.isNull()) {
-				return themed;
-			}
-		}
-		const bool mono = Settings::stringValue("workbench.iconTheme") == QLatin1String("mono");
-		if (isDir(index)) {
-			return mono ? RYTE_THEME.icon(QStringLiteral("folder")) : RYTE_THEME.icon(QStringLiteral("folder"), RYTE_THEME.theme().color("accent"));
-		}
-		const bool pdf = path.endsWith(QLatin1String(".pdf"), Qt::CaseInsensitive);
-		if (mono) {
-			return RYTE_THEME.icon(pdf ? QStringLiteral("pdf") : Languages::isFontFile(path) ? QStringLiteral("font") : Languages::isImageFile(path) ? QStringLiteral("image")
-				: Languages::isAudioFile(path) ? QStringLiteral("music") : Languages::isVideoFile(path) ? QStringLiteral("video") : QStringLiteral("file"));
-		}
-		if (pdf) {
-			return RYTE_THEME.icon(QStringLiteral("pdf"), RYTE_THEME.theme().color("error"));
-		}
-		if (Languages::isFontFile(path)) {
-			return RYTE_THEME.icon(QStringLiteral("font"), RYTE_THEME.theme().color("syntaxConstant"));
-		}
-		if (Languages::isImageFile(path)) {
-			return RYTE_THEME.icon(QStringLiteral("image"), RYTE_THEME.theme().color("syntaxString"));
-		}
-		if (Languages::isAudioFile(path)) {
-			return RYTE_THEME.icon(QStringLiteral("music"), RYTE_THEME.theme().color("syntaxType"));
-		}
-		if (Languages::isVideoFile(path)) {
-			return RYTE_THEME.icon(QStringLiteral("video"), RYTE_THEME.theme().color("syntaxKeyword"));
-		}
-		const QString colorKey = Languages::iconColorKeyForFile(path);
-		if (!colorKey.isEmpty()) {
-			return RYTE_THEME.icon(QStringLiteral("file-code"), RYTE_THEME.theme().color(colorKey));
-		}
-		return RYTE_THEME.icon(QStringLiteral("file"));
+		QFont f = QFileSystemModel::data(index, role).value<QFont>();
+		f.setItalic(true);
+		return f;
 	}
 	if (index.column() == 0 && role == Qt::ToolTipRole) {
 		const QString tip = FileDecorations::instance().forPath(filePath(index), isDir(index)).tooltip;
@@ -199,6 +242,7 @@ void ExplorerFilter::reload()
 		}
 	}
 	m_showHidden = Settings::boolValue("explorer.showHiddenFiles");
+	m_screenshotHidden = Settings::boolValue("explorer.screenshotMode") ? Settings::listValue("explorer.screenshotHide") : QStringList();
 	m_sort = Settings::stringValue("explorer.sortOrder");
 	invalidate();
 	sort(0, Qt::AscendingOrder);
@@ -217,7 +261,7 @@ bool ExplorerFilter::filterAcceptsRow(int sourceRow, const QModelIndex &sourcePa
 			return false;
 		}
 	}
-	return true;
+	return m_screenshotHidden.isEmpty() || !ExplorerRules::matches(m_screenshotHidden, m_source->filePath(index));
 }
 
 bool ExplorerFilter::lessThan(const QModelIndex &left, const QModelIndex &right) const
@@ -289,9 +333,15 @@ ExplorerPanel::ExplorerPanel(QWidget *parent)
 	auto *refresh = new QToolButton(this);
 	refresh->setIcon(RYTE_THEME.icon(QStringLiteral("refresh")));
 	refresh->setToolTip(tr("Refresh"));
+	auto *expandAllButton = new QToolButton(this);
+	expandAllButton->setIcon(RYTE_THEME.icon(QStringLiteral("chevron-down")));
+	expandAllButton->setToolTip(tr("Expand All Folders (except Keep Closed by Expand All)"));
 	auto *collapse = new QToolButton(this);
 	collapse->setIcon(RYTE_THEME.icon(QStringLiteral("minus")));
 	collapse->setToolTip(tr("Collapse Folders"));
+	auto *shot = new QToolButton(this);
+	shot->setIcon(RYTE_THEME.icon(QStringLiteral("image")));
+	shot->setToolTip(tr("Screenshot of the Folder Tree…"));
 	m_hiddenToggle = new QToolButton(this);
 	m_hiddenToggle->setIcon(RYTE_THEME.icon(QStringLiteral("eye")));
 	m_hiddenToggle->setCheckable(true);
@@ -309,11 +359,15 @@ ExplorerPanel::ExplorerPanel(QWidget *parent)
 	header->addWidget(newFile);
 	header->addWidget(newFolder);
 	header->addWidget(refresh);
+	header->addWidget(expandAllButton);
 	header->addWidget(collapse);
+	header->addWidget(shot);
 	header->addWidget(m_hiddenToggle);
 	header->addWidget(m_revealToggle);
 	header->addWidget(sort);
 	layout->addLayout(header);
+	connect(expandAllButton, &QToolButton::clicked, this, &ExplorerPanel::expandAllFolders);
+	connect(shot, &QToolButton::clicked, this, &ExplorerPanel::screenshotTree);
 	connect(collapse, &QToolButton::clicked, this, [this] {
 		for (const Root &r : std::as_const(m_roots)) {
 			r.tree->collapseAll();
@@ -921,11 +975,29 @@ void ExplorerPanel::showContextMenu(Root *root, const QPoint &pos)
 	if (index.isValid() && isDir(root, index)) {
 		menu.addAction(tr("Expand All"), this, [this, root, index] { setExpandedRecursively(root, index, true); });
 		menu.addAction(tr("Collapse All"), this, [this, root, index] { setExpandedRecursively(root, index, false); });
+		const bool keptClosed = Settings::listValue("explorer.expandAllExclude").contains(path);
+		menu.addAction(keptClosed ? tr("Include in Expand All") : tr("Exclude from Expand All"), this, [path] {
+			Settings::setValue(QStringLiteral("explorer.expandAllExclude"), ExplorerRules::toggled(Settings::listValue("explorer.expandAllExclude"), path));
+		});
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("image")), tr("Screenshot of This Folder Tree…"), this, [this, path] { TreeScreenshot::open(path, this); });
 		const bool favorite = QSettings().value(QStringLiteral("explorer/favorites")).toStringList().contains(path);
 		menu.addAction(favorite ? tr("Remove from Favorites") : tr("Add to Favorites"), this, [this, path, favorite] { setFavorite(path, !favorite); });
 	}
 	const QStringList selection = selectedPaths(root);
 	const QStringList targets = selection.contains(path) ? selection : QStringList { path };
+	if (index.isValid()) {
+		const bool marked = Settings::listValue("explorer.screenshotHide").contains(path);
+		menu.addAction(marked ? tr("Show in Screenshot Mode") : tr("Hide in Screenshot Mode"), this, [targets, marked] {
+			QStringList hidden = Settings::listValue("explorer.screenshotHide");
+			for (const QString &t : targets) {
+				hidden.removeAll(t);
+				if (!marked) {
+					hidden << t;
+				}
+			}
+			Settings::setValue(QStringLiteral("explorer.screenshotHide"), hidden);
+		});
+	}
 	QStringList targetFiles;
 	for (const QString &t : targets) {
 		if (QFileInfo(t).isFile()) {

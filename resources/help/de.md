@@ -76,6 +76,7 @@ Das Suchfeld oben im Fenster (*Befehlscenter*) öffnet ebenfalls Schnell öffnen
 - Rechtsklick auf eine Datei › **Für Vergleich auswählen**, dann Rechtsklick auf eine andere › **Mit '…' vergleichen** öffnet beide im Diff-Editor.
 
 **Multi-Root-Arbeitsbereiche**: *Datei › Ordner zum Arbeitsbereich hinzufügen…* bringt mehrere Ordner in ein Fenster (oder öffnen Sie mehrere Ordner auf einmal bzw. eine VS-Code-`.code-workspace`-Datei mit *Arbeitsbereich aus Datei öffnen…*). Jeder Ordner bekommt einen eigenen Baum mit Kopfzeile; ein Rechtsklick darauf fügt Ordner hinzu oder entfernt sie, sucht im Ordner oder öffnet ein Terminal. *Arbeitsbereich speichern unter…* schreibt eine `.code-workspace`-Datei; Suche, Schnellöffnen und Such-Editor umfassen alle Ordner.
+- **Alle aufklappen und Screenshots**: Die ⌄-Schaltfläche (oder *Explorer: Alle Ordner aufklappen*) öffnet alle Ordner außer denen in *Bei „Alle aufklappen“ geschlossen lassen* (standardmäßig `node_modules`, `.git`, `build` …; Rechtsklick auf einen Ordner › *Von „Alle aufklappen“ ausnehmen*). Rechtsklick › *Im Screenshot-Modus ausblenden* markiert Dateien und Ordner, die *Ansicht: Screenshot-Modus umschalten* verbirgt (blass, solange der Modus aus ist). Die Bild-Schaltfläche öffnet *Screenshot des Ordnerbaums*: Einträge abwählen, Ordner auf- oder zuklappen, Vorschau ansehen, dann kopieren oder als PNG speichern.
 
 # Code bearbeiten
 

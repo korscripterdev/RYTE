@@ -1303,6 +1303,14 @@ Ctrl+. 로 빠른 수정</translation>
             <translation>복사</translation>
         </message>
         <message>
+            <source>Expand All Folders (except Keep Closed by Expand All)</source>
+            <translation>모든 폴더 펼치기(모두 펼치기에서 닫아 둘 폴더 제외)</translation>
+        </message>
+        <message>
+            <source>Screenshot of the Folder Tree…</source>
+            <translation>폴더 트리 스크린샷…</translation>
+        </message>
+        <message>
             <source>Compare the Two Files</source>
             <translation>두 파일 비교</translation>
         </message>
@@ -1345,8 +1353,28 @@ Ctrl+. 로 빠른 수정</translation>
             <translation>모두 접기</translation>
         </message>
         <message>
+            <source>Include in Expand All</source>
+            <translation>모두 펼치기에 포함</translation>
+        </message>
+        <message>
+            <source>Exclude from Expand All</source>
+            <translation>모두 펼치기에서 제외</translation>
+        </message>
+        <message>
+            <source>Screenshot of This Folder Tree…</source>
+            <translation>이 폴더 트리 스크린샷…</translation>
+        </message>
+        <message>
             <source>Add to Favorites</source>
             <translation>즐겨찾기에 추가</translation>
+        </message>
+        <message>
+            <source>Show in Screenshot Mode</source>
+            <translation>스크린샷 모드에서 보이기</translation>
+        </message>
+        <message>
+            <source>Hide in Screenshot Mode</source>
+            <translation>스크린샷 모드에서 숨기기</translation>
         </message>
         <message numerus="yes">
             <source>Convert %n File(s)</source>
@@ -9226,6 +9254,26 @@ Decimal: %3</source>
             </translation>
         </message>
         <message>
+            <source>Explorer: Expand All Folders</source>
+            <translation>탐색기: 모든 폴더 펼치기</translation>
+        </message>
+        <message>
+            <source>Explorer: Screenshot of the Folder Tree…</source>
+            <translation>탐색기: 폴더 트리 스크린샷…</translation>
+        </message>
+        <message>
+            <source>View: Toggle Screenshot Mode</source>
+            <translation>보기: 스크린샷 모드 전환</translation>
+        </message>
+        <message>
+            <source>Screenshot mode on: entries marked Hide in Screenshot Mode are hidden</source>
+            <translation>스크린샷 모드 켜짐: 스크린샷 모드에서 숨기도록 표시한 항목이 숨겨집니다</translation>
+        </message>
+        <message>
+            <source>Screenshot mode off</source>
+            <translation>스크린샷 모드 꺼짐</translation>
+        </message>
+        <message>
             <source>Open as Table (CSV / TSV)</source>
             <translation>표로 열기(CSV / TSV)</translation>
         </message>
@@ -12511,6 +12559,30 @@ Requires %1</source>
         <message>
             <source>Ask before moving files to the trash. When off, a notification offers Undo instead.</source>
             <translation>파일을 휴지통으로 옮기기 전에 묻습니다. 끄면 대신 되돌리기 알림을 띄웁니다.</translation>
+        </message>
+        <message>
+            <source>Keep Closed by Expand All</source>
+            <translation>모두 펼치기에서 닫아 둘 폴더</translation>
+        </message>
+        <message>
+            <source>Folders Expand All leaves closed: names (wildcards allowed) or full paths. Right-click a folder &gt; Exclude from Expand All adds its path.</source>
+            <translation>모두 펼치기가 닫아 둘 폴더입니다. 이름(와일드카드 가능)이나 전체 경로를 씁니다. 폴더를 오른쪽 클릭 &gt; 모두 펼치기에서 제외로 경로를 추가합니다.</translation>
+        </message>
+        <message>
+            <source>Hidden in Screenshot Mode</source>
+            <translation>스크린샷 모드에서 숨김</translation>
+        </message>
+        <message>
+            <source>Files and folders (full paths or names) hidden from the explorer while screenshot mode is on. Right-click &gt; Hide in Screenshot Mode adds one.</source>
+            <translation>스크린샷 모드가 켜져 있을 때 탐색기에서 숨길 파일과 폴더(전체 경로나 이름)입니다. 오른쪽 클릭 &gt; 스크린샷 모드에서 숨기기로 추가합니다.</translation>
+        </message>
+        <message>
+            <source>Screenshot Mode</source>
+            <translation>스크린샷 모드</translation>
+        </message>
+        <message>
+            <source>Hide the entries listed in Hidden in Screenshot Mode, for screenshots and screen sharing.</source>
+            <translation>스크린샷 모드에서 숨김 목록의 항목을 숨깁니다(스크린샷·화면 공유용).</translation>
         </message>
         <message>
             <source>Security</source>
@@ -18195,6 +18267,45 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         <message>
             <source>Click for: %1</source>
             <translation>누르면: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>TreeScreenshot</name>
+        <message>
+            <source>Screenshot of %1</source>
+            <translation>%1 스크린샷</translation>
+        </message>
+        <message>
+            <source>Uncheck entries to leave them out; expand or collapse folders as they should appear.</source>
+            <translation>빼고 싶은 항목은 체크를 해제하고, 폴더는 보일 모양대로 펴거나 접으세요.</translation>
+        </message>
+        <message>
+            <source>Expand All</source>
+            <translation>모두 펼치기</translation>
+        </message>
+        <message>
+            <source>Collapse All</source>
+            <translation>모두 접기</translation>
+        </message>
+        <message>
+            <source>Show the folder itself</source>
+            <translation>폴더 자체도 표시</translation>
+        </message>
+        <message>
+            <source>Copy Image</source>
+            <translation>이미지 복사</translation>
+        </message>
+        <message>
+            <source>Save as PNG…</source>
+            <translation>PNG로 저장…</translation>
+        </message>
+        <message>
+            <source>Save Screenshot</source>
+            <translation>스크린샷 저장</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>PNG 이미지 (*.png)</translation>
         </message>
     </context>
     <context>

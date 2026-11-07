@@ -76,6 +76,7 @@ La zone de recherche en haut de la fenêtre (*centre de commandes*) ouvre aussi 
 - Clic droit sur un fichier › **Sélectionner pour comparer**, puis clic droit sur un autre › **Comparer avec '…'** pour les ouvrir dans l'éditeur de différences.
 
 **Espaces de travail multi-racines** : *Fichier › Ajouter un dossier à l'espace de travail…* met plusieurs dossiers dans une fenêtre (ou ouvrez plusieurs dossiers à la fois, ou un fichier `.code-workspace` de VS Code avec *Ouvrir l'espace de travail à partir d'un fichier…*). Chaque dossier a son arbre avec un en-tête ; clic droit sur l'en-tête pour ajouter ou supprimer des dossiers, rechercher dans le dossier ou ouvrir un terminal. *Enregistrer l'espace de travail sous…* écrit un fichier `.code-workspace` ; la recherche, l'ouverture rapide et l'éditeur de recherche couvrent tous les dossiers.
+- **Tout développer et captures** : le bouton ⌄ (ou *Explorateur : développer tous les dossiers*) ouvre tous les dossiers sauf ceux de *Garder fermés avec « tout développer »* (`node_modules`, `.git`, `build`… par défaut ; clic droit sur un dossier › *Exclure de « tout développer »*). Clic droit › *Masquer en mode capture* marque les fichiers et dossiers que *Affichage : basculer le mode capture* masque (estompés quand le mode est désactivé). Le bouton image ouvre *Capture de l’arborescence* : décochez des entrées, développez ou réduisez des dossiers, regardez l’aperçu, puis copiez-le ou enregistrez-le en PNG.
 
 # Modifier du code
 

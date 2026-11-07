@@ -1995,6 +1995,39 @@
 					"description": "Ask before moving files to the trash. When off, a notification offers Undo instead."
 				},
 				{
+					"key": "explorer.expandAllExclude",
+					"type": "list",
+					"default": [
+						"node_modules",
+						".git",
+						"build",
+						"dist",
+						"out",
+						"target",
+						".venv",
+						"venv",
+						"__pycache__",
+						"Pods",
+						"DerivedData"
+					],
+					"title": "Keep Closed by Expand All",
+					"description": "Folders Expand All leaves closed: names (wildcards allowed) or full paths. Right-click a folder > Exclude from Expand All adds its path."
+				},
+				{
+					"key": "explorer.screenshotHide",
+					"type": "list",
+					"default": [],
+					"title": "Hidden in Screenshot Mode",
+					"description": "Files and folders (full paths or names) hidden from the explorer while screenshot mode is on. Right-click > Hide in Screenshot Mode adds one."
+				},
+				{
+					"key": "explorer.screenshotMode",
+					"type": "bool",
+					"default": false,
+					"title": "Screenshot Mode",
+					"description": "Hide the entries listed in Hidden in Screenshot Mode, for screenshots and screen sharing."
+				},
+				{
 					"key": "files.exclude",
 					"type": "list",
 					"default": [

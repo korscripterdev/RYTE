@@ -62,6 +62,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: RYTE-debian-x64
           path: |
             dist/ryte_*_amd64.deb

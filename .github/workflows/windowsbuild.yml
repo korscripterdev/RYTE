@@ -53,6 +53,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: RYTE-windows-x64
           path: |
             dist/RYTE-Setup-*-x64.exe

@@ -75,6 +75,7 @@ jobs:
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: RYTE-all-platforms
           path: ${{ env.ZIP }}
 

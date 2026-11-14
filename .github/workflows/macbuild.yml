@@ -103,6 +103,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: RYTE-macOS-universal
           path: |
             dist/RYTE-*-macOS.dmg

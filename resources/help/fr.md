@@ -258,6 +258,16 @@ Pendant le défilement, les lignes qui ouvrent la classe, la fonction et les blo
 - **Code risqué** : des règles intégrées signalent le SQL construit à partir de chaînes, `eval`, `pickle`, `yaml.load`, `shell=True`, `innerHTML`, `strcpy`, les hachages rapides de mots de passe et les vérifications de certificats désactivées, avec le risque et un exemple sûr. Avec Semgrep installé, *Lancer Semgrep* vérifie davantage (réglage *Règles Semgrep*). Ajoutez `ryte:ignore-security` à une ligne pour l’ignorer.
 - **Dépendances** : *Vérifier les vulnérabilités des dépendances* lit les fichiers de verrouillage (npm, pnpm, yarn, pip, Poetry, Pipenv, Cargo, Go, Composer) et recherche les versions exactes sur OSV.dev. Le rapport regroupe les avis par gravité avec les versions corrigées ; le menu lance la mise à niveau dans le terminal. Seuls les noms et versions de paquets sont envoyés.
 
+## Édition terminal (ryte)
+
+`ryte` est RYTE dans le terminal, pour les sessions SSH, les serveurs et ceux qui ne veulent jamais toucher la souris. `ryte` ou `ryte fichier:ligne` ouvre un IDE au clavier seul : explorateur, recherche dans les fichiers, Git, plan, onglets, éditeurs scindés, rechercher et remplacer, terminal intégré, coloration syntaxique et le même settings.json que cette app. Les images sont dessinées en cellules colorées ou décrites en mots.
+
+**F1** affiche toutes les commandes, **F10** ouvre les menus, **Ctrl+P** va à un fichier, **F6** passe entre barre latérale, éditeur et panneau, **Ctrl+J** affiche le terminal. Les tailles se règlent aussi au clavier : Alt+Maj+←/→ pour la barre latérale, Ctrl+Alt+↑/↓ pour le panneau.
+
+Avec une sous-commande, c’est une boîte à outils pour les scripts : `ryte settings get/set`, `hex`, `inspect` (ELF / PE / Mach-O), `strings`, `hash`, `json`, `csv`, `search --replace`, `diff`, `git`, `image`, `run`, `tasks` et plus. `ryte --help` les liste ; `ryte --list-args` affiche les 298 arguments.
+
+Installation : l’installateur Windows peut l’ajouter au PATH ; le paquet Debian installe `ryte` et `ryte-gui` ; sur macOS, lancez *Aide › Commande shell : installer la commande 'ryte' dans le PATH*. `ryte --gui` ouvre cette app.
+
 ## Extensions, gros fichiers et mises à jour
 
 - Les extensions peuvent apporter des grammaires TextMate (`.tmLanguage.json`) pour les langages sans définition dans RYTE, et des thèmes d’icônes de fichiers : choisissez-en un avec *Affichage › Préférences : thème d’icônes de fichiers…*.

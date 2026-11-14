@@ -407,7 +407,7 @@ void SetupWindow::retranslate()
 	m_startMenu->setText(S("Create a Start menu shortcut"));
 	m_desktop->setText(S("Create a desktop shortcut"));
 	m_fileTypes->setText(S("Let File Explorer open code files with RYTE (\"Open with\" and the right-click menu)"));
-	m_path->setText(S("Add RYTE to PATH (start it from a terminal with \"RYTE\")"));
+	m_path->setText(S("Add the ryte command to PATH (terminal IDE; ryte --gui opens this app)"));
 	m_backButton->setText(S("Back"));
 	m_installButton2->setText(update ? S("Update") : S("Install"));
 	m_progressTitle->setText(m_launch.mode == Mode::Uninstall ? S("Removing RYTE…") : update ? S("Updating RYTE…") : S("Installing RYTE…"));

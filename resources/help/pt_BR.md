@@ -258,6 +258,16 @@ Ao rolar, as linhas que abrem a classe, a função e os blocos atuais ficam no t
 - **Código arriscado**: regras embutidas apontam SQL montado com strings, `eval`, `pickle`, `yaml.load`, `shell=True`, `innerHTML`, `strcpy`, hashes rápidos de senha e verificações de certificado desligadas, com o risco e um exemplo seguro. Com o Semgrep instalado, *Executar o Semgrep* verifica mais (configuração *Regras do Semgrep*). Adicione `ryte:ignore-security` a uma linha para pulá-la.
 - **Dependências**: *Verificar vulnerabilidades nas dependências* lê os arquivos de lock (npm, pnpm, yarn, pip, Poetry, Pipenv, Cargo, Go, Composer) e consulta as versões exatas no OSV.dev. O relatório agrupa os avisos por gravidade com as versões corrigidas; o menu executa a atualização no terminal. Só nomes e versões de pacotes são enviados.
 
+## Edição de terminal (ryte)
+
+`ryte` é o RYTE no terminal, para sessões SSH, servidores e quem não quer usar o mouse. `ryte` ou `ryte arquivo:linha` abre uma IDE só de teclado: explorador, pesquisa nos arquivos, Git, estrutura, abas, editores divididos, localizar e substituir, terminal integrado, cores de sintaxe e o mesmo settings.json deste app. Imagens são desenhadas com células coloridas ou descritas em palavras.
+
+**F1** mostra todos os comandos, **F10** abre os menus, **Ctrl+P** vai para um arquivo, **F6** alterna entre barra lateral, editor e painel, **Ctrl+J** mostra o terminal. Os tamanhos também mudam pelo teclado: Alt+Shift+←/→ para a barra lateral, Ctrl+Alt+↑/↓ para o painel.
+
+Com um subcomando, é uma caixa de ferramentas para scripts: `ryte settings get/set`, `hex`, `inspect` (ELF / PE / Mach-O), `strings`, `hash`, `json`, `csv`, `search --replace`, `diff`, `git`, `image`, `run`, `tasks` e mais. `ryte --help` lista todos; `ryte --list-args` mostra os 298 argumentos.
+
+Como obter: o instalador do Windows pode colocá-lo no PATH; o pacote Debian instala `ryte` e `ryte-gui`; no macOS, rode *Ajuda › Comando do shell: instalar o comando 'ryte' no PATH*. `ryte --gui` abre este app.
+
 ## Extensões, arquivos grandes e atualizações
 
 - Extensões podem trazer gramáticas TextMate (`.tmLanguage.json`) para linguagens sem definição no RYTE e temas de ícones de arquivo: escolha um em *Exibir › Preferências: tema de ícones de arquivo…*.

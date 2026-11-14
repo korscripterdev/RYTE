@@ -1,0 +1,85 @@
+name: Cross-platform build
+
+# Builds RYTE for macOS, Windows and Debian at once and puts everything in one zip:
+#   macOS/    RYTE-<v>-macOS.dmg (install), RYTE-macOS-universal.zip (run anywhere), ryte (terminal)
+#   Windows/  RYTE-Setup-<v>-x64.exe (install), RYTE-windows-x64.zip (portable, bin\ryte.exe inside)
+#   Debian/   ryte_<v>_amd64.deb (install), RYTE-linux-x64.tar.gz (portable, bin/ryte inside)
+# Runs by hand (Actions › this workflow › Run workflow) and for v* tags, which also publish a release.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  macos:
+    uses: ./.github/workflows/macbuild.yml
+    secrets: inherit
+
+  windows:
+    uses: ./.github/workflows/windowsbuild.yml
+
+  debian:
+    uses: ./.github/workflows/debianbuild.yml
+
+  bundle:
+    name: All platforms zip
+    needs: [macos, windows, debian]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download the builds
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Assemble
+        run: |
+          VERSION=$(sed -n 's/^\s*VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt | head -1)
+          OUT="RYTE-$VERSION"
+          mkdir -p "$OUT/macOS" "$OUT/Windows" "$OUT/Debian"
+          cp artifacts/RYTE-macOS-universal/* "$OUT/macOS/"
+          mv "$OUT/macOS/ryte-macos-universal" "$OUT/macOS/ryte"
+          chmod +x "$OUT/macOS/ryte"
+          cp artifacts/RYTE-windows-x64/* "$OUT/Windows/"
+          cp artifacts/RYTE-debian-x64/* "$OUT/Debian/"
+          cat > "$OUT/README.txt" <<EOF
+          RYTE $VERSION — desktop app (GUI) and terminal edition (ryte) for every platform.
+
+          macOS (Apple silicon and Intel)
+            Install:  open RYTE-$VERSION-macOS.dmg and drag RYTE to Applications.
+            Run:      unzip RYTE-macOS-universal.zip and open RYTE.app.
+            Terminal: ./ryte, or inside the app: RYTE.app/Contents/Helpers/ryte.
+                      'ryte --install-path' adds it to PATH.
+
+          Windows (x64)
+            Install:  RYTE-Setup-$VERSION-x64.exe (can add the ryte command to PATH).
+            Run:      unzip RYTE-windows-x64.zip and start RYTE.exe; bin\\ryte.exe is the terminal edition.
+
+          Debian 12+ / Ubuntu 22.04+ (x64)
+            Install:  sudo apt install ./ryte_${VERSION}_amd64.deb
+                      then 'ryte' (terminal) or 'ryte-gui' (desktop app).
+            Run:      tar xzf RYTE-linux-x64.tar.gz; ./RYTE-linux-x64/RYTE, ./RYTE-linux-x64/bin/ryte
+
+          ryte --help lists every command; ryte --gui opens the desktop app.
+          EOF
+          sed -i 's/^          //' "$OUT/README.txt"
+          zip -r -y "$OUT-all-platforms.zip" "$OUT"
+          ls -la "$OUT"/*
+          echo "ZIP=$OUT-all-platforms.zip" >> "$GITHUB_ENV"
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: RYTE-all-platforms
+          path: ${{ env.ZIP }}
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.ZIP }}

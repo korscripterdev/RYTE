@@ -2725,6 +2725,7 @@
 	"Open a folder to scan it": "Откройте папку для проверки",
 	"Open a folder to search": "Откройте папку для поиска",
 	"Open a folder to use its launch.json": "Откройте папку, чтобы использовать её launch.json",
+	"Open a new terminal and type ryte.": "Откройте новый терминал и введите ryte.",
 	"Open a new window instead of using the running one": "Открыть новое окно вместо уже запущенного",
 	"Open a scratch tab": "Открыть вкладку-черновик",
 	"Open a source file to debug it": "Откройте исходный файл для отладки",
@@ -3512,6 +3513,7 @@
 	"Shebang": "Шебанг",
 	"Shell": "Оболочка",
 	"Shell Arguments": "Аргументы оболочки",
+	"Shell Command: Install 'ryte' Command in PATH": "Команда оболочки: установить команду 'ryte' в PATH",
 	"Shell Integration": "Интеграция с оболочкой",
 	"Shell program. Empty uses PowerShell for new terminals and cmd.exe for commands on Windows, and your login shell on macOS.": "Программа оболочки. Пусто — PowerShell для новых терминалов и cmd.exe для команд в Windows, оболочка входа в macOS.",
 	"Shift+Alt+0": "Shift+Alt+0",
@@ -4026,6 +4028,7 @@
 		"Похоже, проиндексированные изменения содержат %n секретов."
 	],
 	"The symbol can't be renamed here": "Этот символ нельзя переименовать здесь",
+	"The terminal edition is not part of this build.": "В эту сборку не входит терминальная версия.",
 	"The terminal is empty": "Терминал пуст",
 	"The text ends where a value should be": "Текст заканчивается там, где должно быть значение",
 	"The text is not a JSON Web Token.": "Текст не является JSON Web Token.",

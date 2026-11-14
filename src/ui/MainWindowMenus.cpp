@@ -821,6 +821,29 @@ void MainWindow::buildMenus()
 	addCommand(help, QT_TR_NOOP("Help: VS Code Shortcut Differences"), QKeySequence(), [this] { showVsCodeKeyDifferences(); }, QStringLiteral("keyboard"));
 	addCommand(help, QT_TR_NOOP("Help: Report a Problem…"), QKeySequence(), [this] { reportProblem(); }, QStringLiteral("bug"));
 	addCommand(help, QT_TR_NOOP("Install Language Servers for This Folder…"), QKeySequence(), [this] { installLanguageServersForFolder(); }, QStringLiteral("download"));
+	addCommand(help, QT_TR_NOOP("Shell Command: Install 'ryte' Command in PATH"), QKeySequence(), [this] {
+		// The terminal edition ships inside the app (macOS) or in bin/ next to it.
+		const QDir dir(QCoreApplication::applicationDirPath());
+#ifdef Q_OS_MACOS
+		const QString cli = dir.filePath(QStringLiteral("../Helpers/ryte"));
+#elif defined(Q_OS_WIN)
+		const QString cli = dir.filePath(QStringLiteral("bin/ryte.exe"));
+#else
+		const QString cli = dir.filePath(QStringLiteral("bin/ryte"));
+#endif
+		if (!QFileInfo::exists(cli)) {
+			notify(tr("The terminal edition is not part of this build."), Toast::Warning);
+			return;
+		}
+		QProcess p;
+		p.start(cli, { QStringLiteral("--install-path") });
+		const bool ok = p.waitForFinished(20000) && p.exitStatus() == QProcess::NormalExit && p.exitCode() == 0;
+		if (ok) {
+			notify(tr("Open a new terminal and type ryte."), Toast::Success);
+		} else {
+			notify(QString::fromLocal8Bit(p.readAllStandardError()).trimmed(), Toast::Error);
+		}
+	}, QStringLiteral("terminal"));
 	help->addSeparator();
 	addCommand(help, QT_TR_NOOP("Welcome"), QKeySequence(), [this] { showWelcome(); }, QStringLiteral("logo"));
 	addCommand(help, QT_TR_NOOP("Show All Commands"), QKeySequence(), [this] { commandPalette(); });

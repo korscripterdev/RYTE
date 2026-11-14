@@ -258,6 +258,16 @@ Ctrl+= 和 Ctrl+- 調整編輯器字型大小，Ctrl+0 還原。Ctrl+滑鼠滾�
 - **危險程式碼**：內建規則會標出字串拼接的 SQL、`eval`、`pickle`、`yaml.load`、`shell=True`、`innerHTML`、`strcpy`、用於密碼的快速雜湊和關閉的憑證檢查，並附上風險說明與安全範例。安裝了 Semgrep 時，*執行 Semgrep* 可檢查更多 (設定 *Semgrep 規則*)。在行中寫 `ryte:ignore-security` 可略過。
 - **相依性**：*檢查相依性弱點* 讀取鎖定檔 (npm、pnpm、yarn、pip、Poetry、Pipenv、Cargo、Go、Composer)，在 OSV.dev 上查詢確切版本。報告依嚴重性分組並列出修正版本，功能表可在終端機中執行升級。只傳送套件名稱和版本。
 
+## 終端機版 (ryte)
+
+`ryte` 是在終端機中使用的 RYTE，適合 SSH、伺服器以及不想用滑鼠的人。`ryte` 或 `ryte file:line` 會開啟只用鍵盤的 IDE：檔案總管、在檔案中搜尋、Git、大綱、索引標籤、分割編輯器、尋找與取代、整合式終端機、語法色彩，並與本應用程式共用同一個 settings.json。影像以彩色字元格繪製，或以文字描述。
+
+**F1** 顯示所有命令，**F10** 開啟選單，**Ctrl+P** 移至檔案，**F6** 在側邊欄、編輯器和面板之間切換，**Ctrl+J** 顯示終端機。大小也能用鍵盤調整：側邊欄用 Alt+Shift+←/→，面板用 Ctrl+Alt+↑/↓。
+
+加上子命令就是供指令碼使用的命令列工具箱：`ryte settings get/set`、`hex`、`inspect`(ELF / PE / Mach-O)、`strings`、`hash`、`json`、`csv`、`search --replace`、`diff`、`git`、`image`、`run`、`tasks` 等。`ryte --help` 列出它們，`ryte --list-args` 顯示全部 298 個引數。
+
+取得方式：Windows 安裝程式可將其加入 PATH；Debian 套件會安裝 `ryte` 和 `ryte-gui`；在 macOS 上執行 *說明 › Shell 命令: 在 PATH 中安裝 'ryte' 命令*。`ryte --gui` 會開啟本應用程式。
+
 ## 延伸模組、大型檔案與更新
 
 - 延伸模組可為 RYTE 沒有定義的語言提供 TextMate 語法 (`.tmLanguage.json`)，也可提供檔案圖示佈景主題：用 *檢視 › 喜好設定: 檔案圖示佈景主題…* 選取。

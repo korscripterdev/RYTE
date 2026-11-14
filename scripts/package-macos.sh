@@ -72,6 +72,11 @@ done
 if [ -f "$EXTHOST" ]; then
 	"${SIGN[@]}" --entitlements "$ENTITLEMENTS" "$EXTHOST"
 fi
+# The terminal edition (`ryte`), absent when Rust was not installed for the build.
+CLI="$APP/Contents/Helpers/ryte"
+if [ -f "$CLI" ]; then
+	"${SIGN[@]}" "$CLI"
+fi
 "${SIGN[@]}" --entitlements "$ENTITLEMENTS" "$APP"
 codesign --verify --deep --strict --verbose=1 "$APP"
 

@@ -2581,6 +2581,7 @@
 	"Open a folder to scan it": "검사하려면 폴더를 여세요",
 	"Open a folder to search": "검색하려면 폴더를 여세요",
 	"Open a folder to use its launch.json": "launch.json을 쓰려면 폴더를 여세요",
+	"Open a new terminal and type ryte.": "새 터미널을 열고 ryte를 입력하세요.",
 	"Open a new window instead of using the running one": "실행 중인 창 대신 새 창 열기",
 	"Open a scratch tab": "스크래치 탭 열기",
 	"Open a source file to debug it": "디버그하려면 소스 파일을 여세요",
@@ -3336,6 +3337,7 @@
 	"Shebang": "셔뱅",
 	"Shell": "셸",
 	"Shell Arguments": "셸 인수",
+	"Shell Command: Install 'ryte' Command in PATH": "셸 명령: PATH에 'ryte' 명령 설치",
 	"Shell Integration": "셸 통합",
 	"Shell program. Empty uses PowerShell for new terminals and cmd.exe for commands on Windows, and your login shell on macOS.": "셸 프로그램입니다. 비워 두면 Windows에서는 새 터미널에 PowerShell, 명령에 cmd.exe를 쓰고 macOS에서는 로그인 셸을 씁니다.",
 	"Shift+Alt+0": "Shift+Alt+0",
@@ -3842,6 +3844,7 @@
 		"스테이징된 변경에 시크릿 %n개가 들어 있는 것 같습니다."
 	],
 	"The symbol can't be renamed here": "여기서는 이 심볼의 이름을 바꿀 수 없습니다",
+	"The terminal edition is not part of this build.": "이 빌드에는 터미널판이 들어 있지 않습니다.",
 	"The terminal is empty": "터미널이 비어 있습니다",
 	"The text ends where a value should be": "값이 와야 할 곳에서 텍스트가 끝납니다",
 	"The text is not a JSON Web Token.": "JSON 웹 토큰이 아닙니다.",

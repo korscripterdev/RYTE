@@ -258,6 +258,16 @@ Ctrl+= 和 Ctrl+- 调整编辑器字号，Ctrl+0 恢复。Ctrl+鼠标滚轮效�
 - **危险代码**：内置规则会标出字符串拼接的 SQL、`eval`、`pickle`、`yaml.load`、`shell=True`、`innerHTML`、`strcpy`、用于密码的快速哈希以及关闭的证书检查，并给出风险说明和安全示例。安装了 Semgrep 时，*运行 Semgrep* 可检查更多 (设置 *Semgrep 规则*)。在行中写 `ryte:ignore-security` 可跳过。
 - **依赖项**：*检查依赖项漏洞* 读取锁文件 (npm、pnpm、yarn、pip、Poetry、Pipenv、Cargo、Go、Composer)，在 OSV.dev 上查询确切版本。报告按严重程度分组并列出修复版本，菜单可在终端中运行升级。只发送包名和版本。
 
+## 终端版 (ryte)
+
+`ryte` 是在终端中使用的 RYTE，适合 SSH、服务器以及不想用鼠标的人。`ryte` 或 `ryte file:line` 会打开只用键盘的 IDE：资源管理器、在文件中搜索、Git、大纲、标签页、拆分编辑器、查找与替换、集成终端、语法着色，并与本应用共用同一个 settings.json。图像用彩色字符格绘制，或用文字描述。
+
+**F1** 显示所有命令，**F10** 打开菜单，**Ctrl+P** 转到文件，**F6** 在侧边栏、编辑器和面板之间切换，**Ctrl+J** 显示终端。尺寸也能用键盘调整：侧边栏用 Alt+Shift+←/→，面板用 Ctrl+Alt+↑/↓。
+
+加上子命令就是用于脚本的命令行工具箱：`ryte settings get/set`、`hex`、`inspect`(ELF / PE / Mach-O)、`strings`、`hash`、`json`、`csv`、`search --replace`、`diff`、`git`、`image`、`run`、`tasks` 等。`ryte --help` 列出它们，`ryte --list-args` 显示全部 298 个参数。
+
+获取方式：Windows 安装程序可将其加入 PATH；Debian 软件包会安装 `ryte` 和 `ryte-gui`；在 macOS 上运行 *帮助 › Shell 命令: 在 PATH 中安装 'ryte' 命令*。`ryte --gui` 会打开本应用。
+
 ## 扩展、大文件与更新
 
 - 扩展可以为 RYTE 没有定义的语言提供 TextMate 语法 (`.tmLanguage.json`)，也可以提供文件图标主题：用 *视图 › 首选项: 文件图标主题…* 选择。

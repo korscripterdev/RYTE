@@ -258,6 +258,16 @@ HTML、CSS などのファイルで略語を入力して **Tab** を押します
 - **危険なコード**: 文字列から作る SQL、`eval`、`pickle`、`yaml.load`、`shell=True`、`innerHTML`、`strcpy`、パスワードへの高速ハッシュ、無効にした証明書確認を組み込み規則で見つけ、危険な理由と安全な例を示します。Semgrep があれば *Semgrep を実行* でさらに調べます (設定 *Semgrep の規則*)。行に `ryte:ignore-security` を書くと飛ばします。
 - **依存関係**: *依存関係の脆弱性を確認* はロック ファイル (npm、pnpm、yarn、pip、Poetry、Pipenv、Cargo、Go、Composer) の正確なバージョンを OSV.dev で調べます。レポートは重大度ごとにまとめて修正版を示し、メニューからターミナルでアップグレードを実行できます。送るのはパッケージ名とバージョンだけです。
 
+## ターミナル版 (ryte)
+
+`ryte` はターミナルで使う RYTE です。SSH やサーバー、マウスを使いたくない人のためのものです。`ryte` または `ryte file:line` でキーボードだけで使える IDE が開きます。エクスプローラー、ファイル内検索、Git、アウトライン、タブ、エディター分割、検索と置換、統合ターミナル、構文の色があり、このアプリと同じ settings.json を使います。画像は色付きの文字セルで描くか、言葉で説明します。
+
+**F1** ですべてのコマンド、**F10** でメニュー、**Ctrl+P** でファイルへ移動、**F6** でサイドバー・エディター・パネル間を移動、**Ctrl+J** でターミナルを表示します。サイズもキーボードで変えられます: サイドバーは Alt+Shift+←/→、パネルは Ctrl+Alt+↑/↓。
+
+サブコマンドを付けるとスクリプト向けのコマンドラインツールになります: `ryte settings get/set`、`hex`、`inspect` (ELF / PE / Mach-O)、`strings`、`hash`、`json`、`csv`、`search --replace`、`diff`、`git`、`image`、`run`、`tasks` など。`ryte --help` で一覧、`ryte --list-args` で 298 個すべての引数を表示します。
+
+入手: Windows のインストーラーは PATH に追加できます。Debian パッケージは `ryte` と `ryte-gui` をインストールします。macOS では *ヘルプ › シェルコマンド: PATH に 'ryte' コマンドをインストール* を実行します。`ryte --gui` でこのアプリが開きます。
+
 ## 拡張機能・大きなファイル・アップデート
 
 - 拡張機能は、RYTE に定義のない言語の TextMate 文法 (`.tmLanguage.json`) とファイル アイコンのテーマを追加できます。アイコンのテーマは *表示 › 基本設定: ファイル アイコンのテーマ…* で選びます。

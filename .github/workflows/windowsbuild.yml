@@ -4,6 +4,7 @@ name: Windows build
 # Run it on a v* tag to also publish the files to a GitHub release.
 on:
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: write
@@ -32,6 +33,10 @@ jobs:
       - name: MSVC developer environment
         uses: ilammy/msvc-dev-cmd@v1
 
+      # Builds the terminal edition (bin\ryte.exe) along with the app.
+      - name: Rust
+        uses: dtolnay/rust-toolchain@stable
+
       - name: Configure (CMake + Ninja)
         run: cmake --preset release -DCMAKE_PREFIX_PATH="$env:QT_ROOT_DIR"
 
@@ -41,6 +46,8 @@ jobs:
       - name: Installer (RYTE-Setup.exe) and portable zip
         run: |
           ./scripts/package-windows.ps1 -SkipBuild -QtDir "$env:QT_ROOT_DIR"
+          if (-not (Test-Path dist/stage/app/bin/ryte.exe)) { throw 'bin\ryte.exe is missing' }
+          & dist/stage/app/bin/ryte.exe --version
           Compress-Archive -Path dist/stage/app/* -DestinationPath dist/RYTE-windows-x64.zip
 
       - name: Upload artifact

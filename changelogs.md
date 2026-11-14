@@ -9,6 +9,27 @@
 
 ---
 
+## 0.19.0 — 2026-11-14
+
+터미널판 `ryte`(Rust)를 더하고, Debian을 지원하며, 세 OS를 한 번에 빌드합니다.
+
+### 터미널판 `ryte`
+- **키보드만 쓰는 IDE**: `ryte`, `ryte 폴더`, `ryte 파일:줄:열`로 엽니다. 탐색기, 파일에서 검색(바꾸기 포함), Git(스테이지·커밋·푸시·브랜치·기록·파일 diff), 개요, 탭, 편집기 분할(오른쪽·아래, 같은 문서 공유), 찾기와 바꾸기(정규식·대소문자·단어), 통합 터미널(PTY, 여러 개, 스크롤백), 구문 색(syntect), 메뉴 막대(F10), 명령 팔레트(F1), 파일로 이동(Ctrl+P), 기호로 이동, 작업 실행, 세션 복원을 지원합니다.
+- **마우스 없이 전부**: 사이드바·패널·분할 크기 조절, 포커스 이동(F6), 줌 대신 젠 모드까지 키보드로 합니다. `ryte --list-keybindings`로 단축키를 봅니다. 명령 108개.
+- **이미지**: 반 블록 문자로 색을 그리고(24비트 또는 256색), `d`로 크기·색·투명도 같은 설명으로 바꿉니다. 실행 파일은 바이너리 검사 페이지, 그 밖의 바이너리는 16진수 보기로 엽니다.
+- **설정 공유**: 데스크톱 앱과 같은 settings.json과 설정 스키마(613개)를 씁니다. 테마(RYTE OLED·Graphite·Glass·Daylight)도 같습니다.
+- **10개 언어**: 화면 문자열 233개를 모두 번역했고, `scripts/cli_translations.py check`가 CI에서 빠진 번역을 잡습니다.
+- **명령줄 도구 298개 인자**: `settings`(get/set/unset/list/search/describe/validate/import/export), `hex`, `inspect`(ELF/PE/Mach-O, 유니버설 파일), `strings`, `entropy`, `hash`, `base64`, `url`, `html`, `escape`, `json`(경로 질의·정렬·축약), `csv`(정렬·필터·통계), `search`(--replace, --dry-run), `tree`, `stat`, `wc`, `lines`, `case`, `eol`, `trim`, `indent`, `num`, `calc`, `color`, `uuid`, `random`, `time`, `jwt`, `lorem`, `diff`, `git`, `image`, `run`, `tasks`, `new`, `gui`, `completions`, `doctor`.
+- **PATH**: Windows 설치 프로그램은 `설치 폴더\bin`을 PATH에 넣습니다(이전에는 설치 폴더 자체를 넣어 `ryte`가 GUI를 실행했습니다). Debian 패키지는 `/usr/bin/ryte`와 `/usr/bin/ryte-gui`를 만들고, macOS와 휴대용 Linux는 *도움말 › 셸 명령: PATH에 'ryte' 명령 설치* 또는 `ryte --install-path`를 씁니다.
+- 파일 삭제는 영구 삭제 대신 휴지통으로 보냅니다(macOS Finder, Windows 휴지통, Linux `gio trash`).
+
+### 빌드와 배포
+- CMake가 cargo를 찾으면 `ryte`를 함께 빌드합니다(`build/<os>/<preset>/bin/ryte`, macOS는 `RYTE.app/Contents/Helpers/ryte`). macOS 유니버설 빌드는 두 아키텍처를 빌드해 `lipo`로 합칩니다.
+- **Debian**: `scripts/package-linux.sh`가 Qt를 포함한 `.deb`(Debian 12+, Ubuntu 22.04+)와 휴대용 `tar.gz`를 만듭니다. 한글 입력을 위해 fcitx/ibus 입력 플러그인도 넣습니다.
+- **GitHub Actions**: `debianbuild.yml`을 새로 만들고, `windowsbuild.yml`·`macbuild.yml`에 Rust와 터미널판을 더했습니다. `crossbuild.yml`은 세 빌드를 돌려 OS별 설치 파일·휴대용 파일·CLI를 `RYTE-<버전>-all-platforms.zip` 하나로 묶습니다. `tests.yml`은 세 OS에서 `cargo test`와 번역 검사를 돌립니다.
+
+---
+
 ## 0.18.0 — 2026-11-14
 
 리버싱용 바이너리 검사기를 더하고, 잘리던 UI와 기본 Qt 모양이 남아 있던 곳을 고쳤습니다.

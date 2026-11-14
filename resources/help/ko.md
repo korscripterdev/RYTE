@@ -258,6 +258,16 @@ HTML, CSS 등의 파일에서 약어를 입력하고 **Tab**을 누르세요. `u
 - **위험한 코드**: 문자열로 만든 SQL, `eval`, `pickle`, `yaml.load`, `shell=True`, `innerHTML`, `strcpy`, 비밀번호에 쓴 빠른 해시, 꺼 둔 인증서 확인을 내장 규칙으로 찾아 위험한 이유와 안전한 예시를 함께 보여 줍니다. Semgrep이 설치되어 있으면 *Semgrep 실행*으로 더 검사합니다(설정 *Semgrep 규칙*). 줄에 `ryte:ignore-security`를 쓰면 건너뜁니다.
 - **의존성**: *의존성 취약점 검사*는 lock 파일(npm, pnpm, yarn, pip, Poetry, Pipenv, Cargo, Go, Composer)의 정확한 버전을 OSV.dev에서 조회합니다. 보고서는 심각도별로 묶어 수정된 버전을 보여 주고, 메뉴로 터미널에서 업그레이드를 실행합니다. 패키지 이름과 버전만 전송됩니다.
 
+## 터미널판 (ryte)
+
+`ryte`는 터미널에서 쓰는 RYTE입니다. SSH, 서버, 마우스를 쓰고 싶지 않은 사람을 위한 것입니다. `ryte` 또는 `ryte file:line`으로 키보드만 쓰는 IDE가 열립니다. 탐색기, 파일에서 검색, Git, 개요, 탭, 편집기 분할, 찾기와 바꾸기, 통합 터미널, 구문 색이 있고 이 앱과 같은 settings.json을 씁니다. 이미지는 색 문자 칸으로 그리거나 말로 설명합니다.
+
+**F1**은 모든 명령, **F10**은 메뉴, **Ctrl+P**는 파일로 이동, **F6**은 사이드바·편집기·패널 사이 이동, **Ctrl+J**는 터미널입니다. 크기도 키보드로 바꿉니다. 사이드바는 Alt+Shift+←/→, 패널은 Ctrl+Alt+↑/↓입니다.
+
+하위 명령을 붙이면 스크립트용 명령줄 도구가 됩니다. `ryte settings get/set`, `hex`, `inspect`(ELF / PE / Mach-O), `strings`, `hash`, `json`, `csv`, `search --replace`, `diff`, `git`, `image`, `run`, `tasks` 등이 있습니다. `ryte --help`로 목록을, `ryte --list-args`로 인자 298개 전부를 봅니다.
+
+설치: Windows 설치 프로그램이 PATH에 넣어 주고, Debian 패키지는 `ryte`와 `ryte-gui`를 설치합니다. macOS에서는 *도움말 › 셸 명령: PATH에 'ryte' 명령 설치*를 실행하세요. `ryte --gui`는 이 앱을 엽니다.
+
 ## 확장, 큰 파일, 업데이트
 
 - 확장이 RYTE에 정의가 없는 언어의 TextMate 문법(`.tmLanguage.json`)과 파일 아이콘 테마를 가져올 수 있습니다. 아이콘 테마는 *보기 › 기본 설정: 파일 아이콘 테마…*에서 고릅니다.

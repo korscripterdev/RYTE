@@ -50,6 +50,14 @@ if ($LASTEXITCODE) { throw 'windeployqt failed for RYTE' }
 # The extension host (runs JavaScript extensions); it needs only Qt Core, already deployed.
 $exthost = Join-Path $build 'ryte-exthost.exe'
 if (Test-Path $exthost) { Copy-Item $exthost $app }
+# The terminal edition, `ryte` (bin\ is what the installer puts on PATH).
+$cli = Join-Path $build 'bin\ryte.exe'
+if (Test-Path $cli) {
+	New-Item -ItemType Directory -Force (Join-Path $app 'bin') | Out-Null
+	Copy-Item $cli (Join-Path $app 'bin')
+} else {
+	Write-Warning 'bin\ryte.exe was not built (is Rust installed?); the package has no terminal edition'
+}
 Copy-Item "$($crt.FullName)\*.dll" $app
 
 Write-Host 'Staging the setup window...'

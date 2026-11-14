@@ -27,3 +27,6 @@ aqtinstall.log
 /.qt/
 /.lupdate/
 /.cache/
+
+# Rust build output (cli/)
+/cli/target/

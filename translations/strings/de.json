@@ -2653,6 +2653,7 @@
 	"Open a folder to scan it": "Öffnen Sie einen Ordner, um ihn zu prüfen",
 	"Open a folder to search": "Öffne einen Ordner, um zu suchen",
 	"Open a folder to use its launch.json": "Öffnen Sie einen Ordner, um seine launch.json zu verwenden",
+	"Open a new terminal and type ryte.": "Neues Terminal öffnen und ryte eingeben.",
 	"Open a new window instead of using the running one": "Ein neues Fenster öffnen statt das laufende zu verwenden",
 	"Open a scratch tab": "Notiz-Tab öffnen",
 	"Open a source file to debug it": "Öffne eine Quelldatei, um sie zu debuggen",
@@ -3424,6 +3425,7 @@
 	"Shebang": "Shebang",
 	"Shell": "Shell",
 	"Shell Arguments": "Shell-Argumente",
+	"Shell Command: Install 'ryte' Command in PATH": "Shell-Befehl: Befehl 'ryte' im PATH installieren",
 	"Shell Integration": "Shell-Integration",
 	"Shell program. Empty uses PowerShell for new terminals and cmd.exe for commands on Windows, and your login shell on macOS.": "Shell-Programm. Leer verwendet unter Windows PowerShell für neue Terminals und cmd.exe für Befehle, unter macOS Ihre Login-Shell.",
 	"Shift+Alt+0": "Shift+Alt+0",
@@ -3934,6 +3936,7 @@
 		"Die gestagten Änderungen scheinen %n Secrets zu enthalten."
 	],
 	"The symbol can't be renamed here": "Das Symbol kann hier nicht umbenannt werden",
+	"The terminal edition is not part of this build.": "Dieser Build enthält die Terminal-Ausgabe nicht.",
 	"The terminal is empty": "Das Terminal ist leer",
 	"The text ends where a value should be": "Der Text endet, wo ein Wert stehen sollte",
 	"The text is not a JSON Web Token.": "Der Text ist kein JSON Web Token.",

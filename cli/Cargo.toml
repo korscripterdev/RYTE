@@ -1,0 +1,43 @@
+[package]
+name = "ryte-cli"
+version = "0.19.0"
+edition = "2021"
+description = "RYTE in the terminal: a keyboard-only IDE and a command-line toolbox"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "ryte"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+clap = { version = "4", features = ["derive", "wrap_help"] }
+clap_complete = "4"
+crossterm = "0.28"
+dirs = "5"
+getrandom = "0.2"
+goblin = "0.9"
+ignore = "0.4"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "bmp", "webp", "ico", "tiff"] }
+md-5 = "0.10"
+portable-pty = "0.8"
+ratatui = "0.29"
+regex = "1"
+ropey = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha1 = "0.10"
+sha2 = "0.10"
+similar = "2"
+syntect = { version = "5", default-features = false, features = ["default-fancy"] }
+unicode-segmentation = "1"
+unicode-width = "0.2"
+vt100 = "0.15"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true

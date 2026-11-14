@@ -4929,6 +4929,18 @@ Decimal: %3</source>
             <translation>執行目前檔案</translation>
         </message>
         <message>
+            <source>Shell Command: Install 'ryte' Command in PATH</source>
+            <translation>Shell 命令: 在 PATH 中安裝 'ryte' 命令</translation>
+        </message>
+        <message>
+            <source>The terminal edition is not part of this build.</source>
+            <translation>此組建不包含終端機版。</translation>
+        </message>
+        <message>
+            <source>Open a new terminal and type ryte.</source>
+            <translation>開啟新的終端機並輸入 ryte。</translation>
+        </message>
+        <message>
             <source>Check for Updates…</source>
             <translation>檢查更新…</translation>
         </message>

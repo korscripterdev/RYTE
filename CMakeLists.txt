@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(RYTE
-	VERSION 0.18.0
+	VERSION 0.19.0
 	DESCRIPTION "RYTE - a fast, native code editor"
 	LANGUAGES C CXX)
 
@@ -326,6 +326,56 @@ if(RYTE_EXTENSION_HOST)
 	else()
 		install(TARGETS ryte-exthost RUNTIME DESTINATION bin)
 	endif()
+endif()
+
+# ---------------------------------------------------------------------------
+# The terminal edition (cli/, Rust): the `ryte` command, built with cargo when it is installed.
+# It goes to <build>/bin and, on macOS, RYTE.app/Contents/Helpers: a case-insensitive file
+# system cannot hold RYTE and ryte in the same folder.
+# ---------------------------------------------------------------------------
+option(RYTE_CLI "Build the ryte terminal edition with cargo (Rust)" ON)
+find_program(RYTE_CARGO cargo HINTS "$ENV{HOME}/.cargo/bin" "$ENV{USERPROFILE}/.cargo/bin")
+if(RYTE_CLI AND RYTE_CARGO)
+	set(RYTE_CLI_EXE ryte${CMAKE_EXECUTABLE_SUFFIX})
+	set(RYTE_CLI_TARGET_DIR ${CMAKE_BINARY_DIR}/cli-target)
+	if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+		set(RYTE_CLI_PROFILE debug)
+		set(RYTE_CLI_FLAG "")
+	else()
+		set(RYTE_CLI_PROFILE release)
+		set(RYTE_CLI_FLAG --release)
+	endif()
+	set(RYTE_CLI_CARGO ${CMAKE_COMMAND} -E env CARGO_TARGET_DIR=${RYTE_CLI_TARGET_DIR}
+		${RYTE_CARGO} build ${RYTE_CLI_FLAG} --manifest-path ${CMAKE_SOURCE_DIR}/cli/Cargo.toml)
+	if(APPLE AND "arm64" IN_LIST CMAKE_OSX_ARCHITECTURES AND "x86_64" IN_LIST CMAKE_OSX_ARCHITECTURES)
+		# Universal app: build both and merge (needs: rustup target add aarch64-apple-darwin x86_64-apple-darwin).
+		add_custom_target(ryte-cli ALL
+			COMMAND ${RYTE_CLI_CARGO} --target aarch64-apple-darwin
+			COMMAND ${RYTE_CLI_CARGO} --target x86_64-apple-darwin
+			COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/bin
+			COMMAND lipo -create -output ${CMAKE_BINARY_DIR}/bin/ryte
+				${RYTE_CLI_TARGET_DIR}/aarch64-apple-darwin/${RYTE_CLI_PROFILE}/ryte
+				${RYTE_CLI_TARGET_DIR}/x86_64-apple-darwin/${RYTE_CLI_PROFILE}/ryte
+			USES_TERMINAL VERBATIM)
+	else()
+		add_custom_target(ryte-cli ALL
+			COMMAND ${RYTE_CLI_CARGO}
+			COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/bin
+			COMMAND ${CMAKE_COMMAND} -E copy_if_different ${RYTE_CLI_TARGET_DIR}/${RYTE_CLI_PROFILE}/${RYTE_CLI_EXE} ${CMAKE_BINARY_DIR}/bin/${RYTE_CLI_EXE}
+			USES_TERMINAL VERBATIM)
+	endif()
+	add_dependencies(ryte ryte-cli)
+	target_compile_definitions(ryte PRIVATE RYTE_HAS_CLI=1)
+	if(APPLE)
+		add_custom_command(TARGET ryte POST_BUILD
+			COMMAND ${CMAKE_COMMAND} -E make_directory $<TARGET_BUNDLE_CONTENT_DIR:ryte>/Helpers
+			COMMAND ${CMAKE_COMMAND} -E copy_if_different ${CMAKE_BINARY_DIR}/bin/ryte $<TARGET_BUNDLE_CONTENT_DIR:ryte>/Helpers/ryte
+			VERBATIM)
+	else()
+		install(PROGRAMS ${CMAKE_BINARY_DIR}/bin/${RYTE_CLI_EXE} DESTINATION bin)
+	endif()
+elseif(RYTE_CLI)
+	message(STATUS "cargo not found: the ryte terminal edition is not built (get Rust from https://rustup.rs)")
 endif()
 
 # ---------------------------------------------------------------------------

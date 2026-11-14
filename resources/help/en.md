@@ -258,6 +258,16 @@ While you scroll, the lines that open the current class, function and blocks sta
 - **Risky code**: built-in rules flag SQL built from strings, `eval`, `pickle`, `yaml.load`, `shell=True`, `innerHTML`, `strcpy`, fast password hashes and disabled certificate checks, each with the risk and a safe example. With Semgrep installed, *Run Semgrep* checks more (setting *Semgrep Rules*). Add `ryte:ignore-security` to a line to skip it.
 - **Dependencies**: *Check Dependencies for Vulnerabilities* reads the lock files (npm, pnpm, yarn, pip, Poetry, Pipenv, Cargo, Go, Composer) and looks the exact versions up on OSV.dev. The report groups the advisories by severity with the fixed versions; the menu runs the upgrade in the terminal. Only package names and versions are sent.
 
+## Terminal edition (ryte)
+
+`ryte` is RYTE in the terminal, for SSH sessions, servers and anyone who never wants to reach for the mouse. `ryte` or `ryte file:line` opens a keyboard-only IDE: explorer, search in files, Git, outline, tabs, split editors, find and replace, an integrated terminal, syntax colors and the same settings.json as this app. Images are drawn with colored character cells, or described in words.
+
+**F1** shows every command, **F10** opens the menus, **Ctrl+P** goes to a file, **F6** moves between side bar, editor and panel, **Ctrl+J** shows the terminal. Sizes change from the keyboard too: Alt+Shift+←/→ for the side bar, Ctrl+Alt+↑/↓ for the panel.
+
+With a subcommand it is a command-line toolbox for scripts: `ryte settings get/set`, `hex`, `inspect` (ELF / PE / Mach-O), `strings`, `hash`, `json`, `csv`, `search --replace`, `diff`, `git`, `image`, `run`, `tasks` and more. `ryte --help` lists them; `ryte --list-args` shows all 298 arguments.
+
+Getting it: the Windows installer can put it on PATH; the Debian package installs `ryte` and `ryte-gui`; on macOS run *Help › Shell Command: Install 'ryte' Command in PATH*. `ryte --gui` opens this app.
+
 ## Extensions, large files and updates
 
 - Extensions can bring TextMate grammars (`.tmLanguage.json`) for languages RYTE has no definition for, and file icon themes: pick one with *View › Preferences: File Icon Theme…*.

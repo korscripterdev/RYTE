@@ -1,7 +1,6 @@
 {
 	"de": {
 		"A fast, native code editor.": "Ein schneller, nativer Code-Editor.",
-		"Add RYTE to PATH (start it from a terminal with \"RYTE\")": "RYTE zum PATH hinzufügen (im Terminal mit \"RYTE\" starten)",
 		"Administrator permission needed": "Administratorrechte erforderlich",
 		"Also remove settings, themes and downloaded language servers": "Auch Einstellungen, Designs und heruntergeladene Language Server entfernen",
 		"Back": "Zurück",
@@ -50,11 +49,11 @@
 		"Update": "Aktualisieren",
 		"Update RYTE to %1": "RYTE auf %1 aktualisieren",
 		"Updating RYTE…": "RYTE wird aktualisiert…",
-		"Windows asks for permission to install to this folder.": "Windows fragt nach der Berechtigung, in diesen Ordner zu installieren."
+		"Windows asks for permission to install to this folder.": "Windows fragt nach der Berechtigung, in diesen Ordner zu installieren.",
+		"Add the ryte command to PATH (terminal IDE; ryte --gui opens this app)": "Den Befehl ryte zum PATH hinzufügen (Terminal-IDE; ryte --gui öffnet diese App)"
 	},
 	"es": {
 		"A fast, native code editor.": "Un editor de código nativo y rápido.",
-		"Add RYTE to PATH (start it from a terminal with \"RYTE\")": "Añadir RYTE al PATH (ábrelo desde un terminal con \"RYTE\")",
 		"Administrator permission needed": "Se necesita permiso de administrador",
 		"Also remove settings, themes and downloaded language servers": "Quitar también la configuración, los temas y los servidores de lenguaje descargados",
 		"Back": "Atrás",
@@ -103,11 +102,11 @@
 		"Update": "Actualizar",
 		"Update RYTE to %1": "Actualizar RYTE a %1",
 		"Updating RYTE…": "Actualizando RYTE…",
-		"Windows asks for permission to install to this folder.": "Windows pide permiso para instalar en esta carpeta."
+		"Windows asks for permission to install to this folder.": "Windows pide permiso para instalar en esta carpeta.",
+		"Add the ryte command to PATH (terminal IDE; ryte --gui opens this app)": "Añadir el comando ryte al PATH (IDE de terminal; ryte --gui abre esta app)"
 	},
 	"fr": {
 		"A fast, native code editor.": "Un éditeur de code natif et rapide.",
-		"Add RYTE to PATH (start it from a terminal with \"RYTE\")": "Ajouter RYTE au PATH (lancez-le depuis un terminal avec \"RYTE\")",
 		"Administrator permission needed": "Autorisation administrateur requise",
 		"Also remove settings, themes and downloaded language servers": "Supprimer aussi les paramètres, les thèmes et les serveurs de langage téléchargés",
 		"Back": "Retour",
@@ -156,11 +155,11 @@
 		"Update": "Mettre à jour",
 		"Update RYTE to %1": "Mettre à jour RYTE vers %1",
 		"Updating RYTE…": "Mise à jour de RYTE…",
-		"Windows asks for permission to install to this folder.": "Windows demande l'autorisation d'installer dans ce dossier."
+		"Windows asks for permission to install to this folder.": "Windows demande l'autorisation d'installer dans ce dossier.",
+		"Add the ryte command to PATH (terminal IDE; ryte --gui opens this app)": "Ajouter la commande ryte au PATH (IDE en terminal ; ryte --gui ouvre cette app)"
 	},
 	"ja": {
 		"A fast, native code editor.": "高速なネイティブ コード エディター。",
-		"Add RYTE to PATH (start it from a terminal with \"RYTE\")": "PATH に RYTE を追加 (ターミナルから \"RYTE\" で起動)",
 		"Administrator permission needed": "管理者の許可が必要です",
 		"Also remove settings, themes and downloaded language servers": "設定、テーマ、ダウンロードした言語サーバーも削除する",
 		"Back": "戻る",
@@ -209,11 +208,11 @@
 		"Update": "更新",
 		"Update RYTE to %1": "RYTE %1 に更新",
 		"Updating RYTE…": "RYTE を更新しています…",
-		"Windows asks for permission to install to this folder.": "このフォルダーにインストールするには Windows の許可が必要です。"
+		"Windows asks for permission to install to this folder.": "このフォルダーにインストールするには Windows の許可が必要です。",
+		"Add the ryte command to PATH (terminal IDE; ryte --gui opens this app)": "ryte コマンドを PATH に追加 (ターミナル IDE。ryte --gui でこのアプリを開く)"
 	},
 	"ko": {
 		"A fast, native code editor.": "빠른 네이티브 코드 에디터.",
-		"Add RYTE to PATH (start it from a terminal with \"RYTE\")": "PATH에 RYTE 추가(터미널에서 \"RYTE\"로 실행)",
 		"Administrator permission needed": "관리자 권한 필요",
 		"Also remove settings, themes and downloaded language servers": "설정, 테마, 다운로드한 언어 서버도 삭제",
 		"Back": "뒤로",
@@ -262,11 +261,11 @@
 		"Update": "업데이트",
 		"Update RYTE to %1": "RYTE %1(으)로 업데이트",
 		"Updating RYTE…": "RYTE 업데이트 중…",
-		"Windows asks for permission to install to this folder.": "이 폴더에 설치하려면 Windows가 권한을 요청합니다."
+		"Windows asks for permission to install to this folder.": "이 폴더에 설치하려면 Windows가 권한을 요청합니다.",
+		"Add the ryte command to PATH (terminal IDE; ryte --gui opens this app)": "ryte 명령을 PATH에 추가(터미널 IDE, ryte --gui로 이 앱 실행)"
 	},
 	"pt_BR": {
 		"A fast, native code editor.": "Um editor de código nativo e rápido.",
-		"Add RYTE to PATH (start it from a terminal with \"RYTE\")": "Adicionar o RYTE ao PATH (abra-o no terminal com \"RYTE\")",
 		"Administrator permission needed": "Permissão de administrador necessária",
 		"Also remove settings, themes and downloaded language servers": "Remover também configurações, temas e servidores de linguagem baixados",
 		"Back": "Voltar",
@@ -315,11 +314,11 @@
 		"Update": "Atualizar",
 		"Update RYTE to %1": "Atualizar o RYTE para %1",
 		"Updating RYTE…": "Atualizando o RYTE…",
-		"Windows asks for permission to install to this folder.": "O Windows pede permissão para instalar nesta pasta."
+		"Windows asks for permission to install to this folder.": "O Windows pede permissão para instalar nesta pasta.",
+		"Add the ryte command to PATH (terminal IDE; ryte --gui opens this app)": "Adicionar o comando ryte ao PATH (IDE no terminal; ryte --gui abre este app)"
 	},
 	"ru": {
 		"A fast, native code editor.": "Быстрый нативный редактор кода.",
-		"Add RYTE to PATH (start it from a terminal with \"RYTE\")": "Добавить RYTE в PATH (запуск из терминала командой \"RYTE\")",
 		"Administrator permission needed": "Нужны права администратора",
 		"Also remove settings, themes and downloaded language servers": "Также удалить настройки, темы и загруженные языковые серверы",
 		"Back": "Назад",
@@ -368,11 +367,11 @@
 		"Update": "Обновить",
 		"Update RYTE to %1": "Обновить RYTE до %1",
 		"Updating RYTE…": "Обновление RYTE…",
-		"Windows asks for permission to install to this folder.": "Для установки в эту папку Windows запросит разрешение."
+		"Windows asks for permission to install to this folder.": "Для установки в эту папку Windows запросит разрешение.",
+		"Add the ryte command to PATH (terminal IDE; ryte --gui opens this app)": "Добавить команду ryte в PATH (IDE в терминале; ryte --gui открывает это приложение)"
 	},
 	"zh_CN": {
 		"A fast, native code editor.": "快速的原生代码编辑器。",
-		"Add RYTE to PATH (start it from a terminal with \"RYTE\")": "将 RYTE 添加到 PATH（在终端中用 \"RYTE\" 启动）",
 		"Administrator permission needed": "需要管理员权限",
 		"Also remove settings, themes and downloaded language servers": "同时删除设置、主题和已下载的语言服务器",
 		"Back": "返回",
@@ -421,11 +420,11 @@
 		"Update": "更新",
 		"Update RYTE to %1": "更新 RYTE 到 %1",
 		"Updating RYTE…": "正在更新 RYTE…",
-		"Windows asks for permission to install to this folder.": "安装到此文件夹需要 Windows 授权。"
+		"Windows asks for permission to install to this folder.": "安装到此文件夹需要 Windows 授权。",
+		"Add the ryte command to PATH (terminal IDE; ryte --gui opens this app)": "将 ryte 命令添加到 PATH(终端 IDE；ryte --gui 打开此应用)"
 	},
 	"zh_TW": {
 		"A fast, native code editor.": "快速的原生程式碼編輯器。",
-		"Add RYTE to PATH (start it from a terminal with \"RYTE\")": "將 RYTE 加入 PATH（在終端機以 \"RYTE\" 啟動）",
 		"Administrator permission needed": "需要系統管理員權限",
 		"Also remove settings, themes and downloaded language servers": "同時移除設定、主題和已下載的語言伺服器",
 		"Back": "返回",
@@ -474,6 +473,7 @@
 		"Update": "更新",
 		"Update RYTE to %1": "更新 RYTE 至 %1",
 		"Updating RYTE…": "正在更新 RYTE…",
-		"Windows asks for permission to install to this folder.": "安裝到此資料夾需要 Windows 授權。"
+		"Windows asks for permission to install to this folder.": "安裝到此資料夾需要 Windows 授權。",
+		"Add the ryte command to PATH (terminal IDE; ryte --gui opens this app)": "將 ryte 命令加入 PATH(終端機 IDE；ryte --gui 開啟此應用程式)"
 	}
 }

@@ -2581,6 +2581,7 @@
 	"Open a folder to scan it": "打开文件夹以扫描",
 	"Open a folder to search": "打开文件夹以进行搜索",
 	"Open a folder to use its launch.json": "打开文件夹以使用其 launch.json",
+	"Open a new terminal and type ryte.": "打开新终端并输入 ryte。",
 	"Open a new window instead of using the running one": "打开新窗口，而不是使用正在运行的窗口",
 	"Open a scratch tab": "打开草稿标签页",
 	"Open a source file to debug it": "打开源文件以进行调试",
@@ -3336,6 +3337,7 @@
 	"Shebang": "Shebang",
 	"Shell": "Shell",
 	"Shell Arguments": "Shell 参数",
+	"Shell Command: Install 'ryte' Command in PATH": "Shell 命令: 在 PATH 中安装 'ryte' 命令",
 	"Shell Integration": "Shell 集成",
 	"Shell program. Empty uses PowerShell for new terminals and cmd.exe for commands on Windows, and your login shell on macOS.": "Shell 程序。留空时，Windows 上新终端使用 PowerShell、命令使用 cmd.exe，macOS 上使用登录 Shell。",
 	"Shift+Alt+0": "Shift+Alt+0",
@@ -3842,6 +3844,7 @@
 		"已暂存的更改中似乎含有 %n 个密钥。"
 	],
 	"The symbol can't be renamed here": "无法在此处重命名该符号",
+	"The terminal edition is not part of this build.": "此构建不包含终端版。",
 	"The terminal is empty": "终端为空",
 	"The text ends where a value should be": "文本在应有值的位置结束了",
 	"The text is not a JSON Web Token.": "不是 JSON Web Token。",

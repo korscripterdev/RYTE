@@ -4969,6 +4969,18 @@ Decimal: %3</translation>
             <translation>Ejecutar archivo actual</translation>
         </message>
         <message>
+            <source>Shell Command: Install 'ryte' Command in PATH</source>
+            <translation>Comando de shell: instalar el comando 'ryte' en PATH</translation>
+        </message>
+        <message>
+            <source>The terminal edition is not part of this build.</source>
+            <translation>Esta compilación no incluye la edición de terminal.</translation>
+        </message>
+        <message>
+            <source>Open a new terminal and type ryte.</source>
+            <translation>Abre una terminal nueva y escribe ryte.</translation>
+        </message>
+        <message>
             <source>Check for Updates…</source>
             <translation>Buscar actualizaciones…</translation>
         </message>

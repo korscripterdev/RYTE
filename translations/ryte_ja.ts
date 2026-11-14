@@ -4929,6 +4929,18 @@ Decimal: %3</source>
             <translation>現在のファイルを実行</translation>
         </message>
         <message>
+            <source>Shell Command: Install 'ryte' Command in PATH</source>
+            <translation>シェルコマンド: PATH に 'ryte' コマンドをインストール</translation>
+        </message>
+        <message>
+            <source>The terminal edition is not part of this build.</source>
+            <translation>このビルドにはターミナル版が含まれていません。</translation>
+        </message>
+        <message>
+            <source>Open a new terminal and type ryte.</source>
+            <translation>新しいターミナルを開いて ryte と入力してください。</translation>
+        </message>
+        <message>
             <source>Check for Updates…</source>
             <translation>アップデートを確認…</translation>
         </message>

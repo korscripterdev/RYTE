@@ -5009,6 +5009,18 @@ Decimal: %3</source>
             <translation>Запустить текущий файл</translation>
         </message>
         <message>
+            <source>Shell Command: Install 'ryte' Command in PATH</source>
+            <translation>Команда оболочки: установить команду 'ryte' в PATH</translation>
+        </message>
+        <message>
+            <source>The terminal edition is not part of this build.</source>
+            <translation>В эту сборку не входит терминальная версия.</translation>
+        </message>
+        <message>
+            <source>Open a new terminal and type ryte.</source>
+            <translation>Откройте новый терминал и введите ryte.</translation>
+        </message>
+        <message>
             <source>Check for Updates…</source>
             <translation>Проверить обновления…</translation>
         </message>

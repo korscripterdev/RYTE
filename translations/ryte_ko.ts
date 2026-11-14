@@ -4929,6 +4929,18 @@ Decimal: %3</source>
             <translation>현재 파일 실행</translation>
         </message>
         <message>
+            <source>Shell Command: Install 'ryte' Command in PATH</source>
+            <translation>셸 명령: PATH에 'ryte' 명령 설치</translation>
+        </message>
+        <message>
+            <source>The terminal edition is not part of this build.</source>
+            <translation>이 빌드에는 터미널판이 들어 있지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Open a new terminal and type ryte.</source>
+            <translation>새 터미널을 열고 ryte를 입력하세요.</translation>
+        </message>
+        <message>
             <source>Check for Updates…</source>
             <translation>업데이트 확인…</translation>
         </message>

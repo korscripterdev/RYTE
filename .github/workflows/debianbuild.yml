@@ -1,0 +1,68 @@
+name: Debian build
+
+# Builds the GUI and the ryte CLI on Linux and packages them as a .deb (Debian 12+, Ubuntu 22.04+)
+# and a portable tar.gz. Runs by hand (Actions › this workflow › Run workflow) and from the cross build.
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  QT_VERSION: '6.8.3'
+
+jobs:
+  debian:
+    name: Debian x64
+    # 22.04's glibc (2.35) is older than Debian 12's (2.36), so the binaries run on both.
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build patchelf libgl1-mesa-dev libegl1 libxkbcommon-dev libxkbcommon-x11-0 \
+            libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 \
+            libxcb-xinerama0 libxcb-xkb1 libfontconfig1-dev libfreetype-dev libpulse0 libgstreamer-plugins-base1.0-0
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: linux
+          target: desktop
+          arch: linux_gcc_64
+          modules: 'qtmultimedia qtimageformats qtpdf'
+          cache: true
+
+      - name: Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Configure
+        run: cmake --preset release -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR"
+
+      - name: Build
+        run: cmake --build --preset release
+
+      - name: Unit tests
+        run: ctest --preset release --output-on-failure
+
+      - name: Package (.deb and tar.gz)
+        run: ./scripts/package-linux.sh build/Linux/release "$QT_ROOT_DIR"
+
+      - name: Smoke test
+        run: |
+          sudo apt-get install -y ./dist/ryte_*_amd64.deb
+          ryte --version
+          QT_QPA_PLATFORM=offscreen ryte-gui --version
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RYTE-debian-x64
+          path: |
+            dist/ryte_*_amd64.deb
+            dist/RYTE-linux-x64.tar.gz

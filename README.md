@@ -5,7 +5,7 @@
 
 ---
 
-RYTE is written from scratch in **C++20 + Qt 6** and builds with **CMake + Ninja** on **Windows** and **macOS**.
+RYTE is written from scratch in **C++20 + Qt 6** and builds with **CMake + Ninja** on **Windows**, **macOS** and **Debian / Ubuntu**. The terminal edition `ryte` is written in **Rust** (`cli/`).
 It has no extension system: language support, build tools, Git and the font viewer are built in.
 
 ## Features
@@ -33,6 +33,7 @@ It has no extension system: language support, build tools, Git and the font view
 | Languages | 350+ languages highlighted (KSyntaxHighlighting); UI in English, 한국어, 日本語, 简体中文, 繁體中文, Español, Français, Deutsch, Русский and Português (Brasil) |
 | Data viewers | CSV / TSV as a sortable, filterable table that edits the file; JSON as a tree with paths, search and value editing; a hex editor with find, go to offset and a value inspector; SQLite databases with table browsing, WHERE filters, row editing and a SQL console |
 | Binary inspector | ELF, PE (.exe / .dll) and Mach-O (including universal) files open with format, architecture, entry point and SHA-256, plus sections with entropy, symbols, imports, exports, linked libraries and ASCII / UTF-16 strings; filter, sort, copy, and jump to any row's bytes in the hex editor. No disassembler yet |
+| Terminal edition | `ryte` (Rust): the same editor in the terminal, keyboard only — explorer, search and replace in files, Git, outline, tabs, splits, an integrated terminal, syntax colors, images as colored text or descriptions, shared settings.json, 10 languages. With a subcommand it is a scriptable toolbox (`settings`, `hex`, `inspect`, `json`, `csv`, `search --replace`, `diff`, `git`, `hash`, `calc` …, 298 arguments). `ryte --gui` opens the desktop app |
 | HTTP client | `.http` / `.rest` files with `###` requests, variables, `.env`, `$uuid` / `$timestamp`, file bodies; send with Ctrl+Alt+Enter and see a formatted response; copy as curl or paste curl as a request |
 | Git graph & rebase | Commit graph with lanes, branch / tag labels, details and per-commit actions (checkout, branch, tag, cherry-pick, revert, reset); interactive rebase (pick, reword, squash, fixup, drop, reorder) without a text editor |
 | Scripts & tests | SCRIPTS section for npm / pnpm / yarn / bun, make, just, task, composer, deno, cargo and go; Testing panel for pytest, Go, Rust, Jest / Vitest and CTest with run all / failed / one test and output |
@@ -42,16 +43,19 @@ It has no extension system: language support, build tools, Git and the font view
 ## Installing
 
 - **Windows**: run `RYTE-Setup-<version>-x64.exe` (per-user, no administrator rights; options for shortcuts, File Explorer integration and PATH). A portable zip is published as well.
-- **macOS**: open `RYTE-<version>-macOS.dmg` and drag RYTE onto Applications.
+- **macOS**: open `RYTE-<version>-macOS.dmg` and drag RYTE onto Applications. *Help › Shell Command: Install 'ryte' Command in PATH* adds the terminal edition to PATH.
+- **Debian 12+ / Ubuntu 22.04+**: `sudo apt install ./ryte_<version>_amd64.deb`, then `ryte` (terminal) or `ryte-gui` (desktop app). A portable `RYTE-linux-x64.tar.gz` is published as well.
+- **All at once**: `RYTE-<version>-all-platforms.zip` holds the installers, portable builds and `ryte` for every platform.
 
 Help › Check for Updates… looks for a newer release (also once a day; turn off with the setting *Check for Updates*).
 
 To build the Windows installer yourself: `.\scripts\package-windows.ps1` (writes `dist\RYTE-Setup-<version>-x64.exe`).
+On Debian / Ubuntu, `scripts/package-linux.sh <build dir> <Qt prefix>` bundles Qt and writes the `.deb` and `.tar.gz`.
 On macOS, `scripts/package-macos.sh` bundles Qt, signs (Developer ID from `RYTE_SIGN_IDENTITY`, ad hoc otherwise), notarizes with `RYTE_NOTARY_PROFILE` and writes `dist/RYTE-<version>-macOS.dmg`.
 
 ## Building
 
-Requirements: CMake ≥ 3.21, Ninja, Qt ≥ 6.5 (6.8 recommended), and a C++20 compiler (MSVC 2022 or Xcode clang).
+Requirements: CMake ≥ 3.21, Ninja, Qt ≥ 6.5 (6.8 recommended), and a C++20 compiler (MSVC 2022, Xcode clang or GCC 11+). With Rust (`cargo`) installed, the build also makes the terminal edition (`-DRYTE_CLI=OFF` skips it); `cargo test --manifest-path cli/Cargo.toml` runs its tests.
 Optional Qt modules: Qt Multimedia (audio/video), Qt Image Formats, Qt PDF (PDF viewer), and Qt WebEngine with Qt WebChannel and Qt Positioning (HTML preview and web browser). Features whose module is missing are left out of the build.
 The first configure downloads brotli and woff2 (for `.woff2` support); pass `-DRYTE_WOFF2=OFF` to skip them.
 
@@ -73,11 +77,13 @@ Unit tests (Qt Test) build with the app: `ctest --preset release --output-on-fai
 
 ## CI
 
-- `.github/workflows/tests.yml` builds and runs the unit tests on macOS and Windows on every push and pull request.
+- `.github/workflows/tests.yml` builds and runs the unit tests on macOS and Windows, and the terminal edition's tests on Linux, macOS and Windows, on every push and pull request.
 - `.github/workflows/macbuild.yml` builds a universal (arm64 + x86_64) `RYTE.app`, runs the tests, bundles Qt and produces a `.dmg`, signed and notarized when the `MACOS_CERTIFICATE` / `APPLE_*` secrets are set.
-- `.github/workflows/windowsbuild.yml` builds `RYTE.exe`, bundles Qt and produces a `.zip`.
+- `.github/workflows/windowsbuild.yml` builds `RYTE.exe` and `bin\ryte.exe`, bundles Qt and produces the installer and a `.zip`.
+- `.github/workflows/debianbuild.yml` builds on Ubuntu 22.04 (runs on Debian 12) and produces the `.deb` and `.tar.gz`.
+- `.github/workflows/crossbuild.yml` runs all three and puts everything into `RYTE-<version>-all-platforms.zip`.
 
-Pushing a `v*` tag attaches both to a GitHub release.
+Pushing a `v*` tag attaches the files to a GitHub release.
 
 ## Roadmap
 

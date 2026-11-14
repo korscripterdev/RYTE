@@ -2581,6 +2581,7 @@
 	"Open a folder to scan it": "スキャンするにはフォルダーを開いてください",
 	"Open a folder to search": "検索するにはフォルダーを開いてください",
 	"Open a folder to use its launch.json": "launch.json を使うにはフォルダーを開いてください",
+	"Open a new terminal and type ryte.": "新しいターミナルを開いて ryte と入力してください。",
 	"Open a new window instead of using the running one": "実行中のウィンドウを使わず新しいウィンドウを開く",
 	"Open a scratch tab": "スクラッチタブを開く",
 	"Open a source file to debug it": "デバッグするにはソースファイルを開いてください",
@@ -3336,6 +3337,7 @@
 	"Shebang": "シバン",
 	"Shell": "シェル",
 	"Shell Arguments": "シェルの引数",
+	"Shell Command: Install 'ryte' Command in PATH": "シェルコマンド: PATH に 'ryte' コマンドをインストール",
 	"Shell Integration": "シェル統合",
 	"Shell program. Empty uses PowerShell for new terminals and cmd.exe for commands on Windows, and your login shell on macOS.": "シェルプログラムです。空の場合、Windows では新しいターミナルに PowerShell、コマンドに cmd.exe を使い、macOS ではログインシェルを使います。",
 	"Shift+Alt+0": "Shift+Alt+0",
@@ -3842,6 +3844,7 @@
 		"ステージした変更にシークレットが %n 件含まれているようです。"
 	],
 	"The symbol can't be renamed here": "ここではこのシンボルの名前を変更できません",
+	"The terminal edition is not part of this build.": "このビルドにはターミナル版が含まれていません。",
 	"The terminal is empty": "ターミナルは空です",
 	"The text ends where a value should be": "値があるべき場所でテキストが終わっています",
 	"The text is not a JSON Web Token.": "JSON Web Token ではありません。",

@@ -312,10 +312,13 @@ void Setup::install(const Options &options)
 		uninstall.setValue(QStringLiteral("NoModify"), 1);
 		uninstall.setValue(QStringLiteral("NoRepair"), 1);
 
+		// The `ryte` command (terminal edition) lives in bin\; the folder itself holds RYTE.exe,
+		// which Windows would also run for `ryte` (names ignore case), so only bin\ goes on PATH.
+		removeFromPath(target);
 		if (options.path) {
-			addToPath(target);
+			addToPath(target + QStringLiteral("/bin"));
 		} else {
-			removeFromPath(target);
+			removeFromPath(target + QStringLiteral("/bin"));
 		}
 		emit progress(97, Strings::get("Finishing…"));
 		if (options.fileTypes) {
@@ -382,6 +385,7 @@ void Setup::uninstall(const QString &targetDir, bool removeUserData)
 		QFile::remove(startMenuLink());
 		QFile::remove(desktopLink());
 		removeFromPath(target);
+		removeFromPath(target + QStringLiteral("/bin"));
 		QSettings(kUninstallKey, QSettings::NativeFormat).remove(QString());
 		QSettings(QStringLiteral("korscripterdev"), QStringLiteral("RYTE")).remove(QStringLiteral("setup"));
 		if (removeUserData) {

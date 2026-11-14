@@ -2439,7 +2439,7 @@ impl App {
                                     self.expanded.insert(p);
                                 }
                                 self.refresh_tree();
-                            } else if k.code != KeyCode::Right && k.code != KeyCode::Char('l') || true {
+                            } else {
                                 self.open(&p);
                                 if k.code == KeyCode::Char(' ') {
                                     self.focus = Focus::Sidebar; // preview without leaving the tree
@@ -2708,10 +2708,7 @@ impl App {
             KeyCode::BackTab => self.indent(true),
             KeyCode::Backspace => self.backspace(ctrl || alt),
             KeyCode::Delete => self.delete(ctrl),
-            KeyCode::Char(c) if !ctrl && !(alt && !c.is_alphanumeric() && false) => {
-                if alt {
-                    return;
-                }
+            KeyCode::Char(c) if !ctrl && !alt => {
                 // Typing a closing bracket over the same one just steps over it.
                 let next = self.text().and_then(|t| t.doc.borrow().char_at(t.cursor));
                 if matches!(c, ')' | ']' | '}' | '"' | '\'') && next == Some(c) && self.text().is_some_and(|t| t.anchor.is_none()) {

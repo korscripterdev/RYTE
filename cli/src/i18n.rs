@@ -14,7 +14,7 @@ pub fn init(explicit: Option<&str>) {
         .map(str::to_string)
         .into_iter()
         .chain(["RYTE_LANG", "LC_ALL", "LC_MESSAGES", "LANG"].iter().filter_map(|v| std::env::var(v).ok()))
-        .chain(system_language());
+        .chain(std::iter::once_with(system_language).flatten()); // asking the system is slow; only when needed
     let index = candidates.filter(|c| !c.is_empty() && c != "C" && c != "POSIX").find_map(|c| match_language(&c)).unwrap_or(0);
     let _ = LANG.set(index);
 }

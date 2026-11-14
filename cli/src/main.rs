@@ -62,7 +62,6 @@ fn list_args() {
 
 fn real_main() -> Result<()> {
     let cli = Cli::parse();
-    i18n::init(cli.lang.as_deref());
     NO_COLOR.store(cli.no_color, Ordering::Relaxed);
     if let Some(p) = &cli.settings {
         config::set_settings_path(p.clone());
@@ -71,6 +70,9 @@ fn real_main() -> Result<()> {
     if info.list_args {
         list_args();
         return Ok(());
+    }
+    if info.list_commands || info.list_keybindings || matches!(cli.command, Some(Cmd::Commands | Cmd::Keys)) {
+        i18n::init(cli.lang.as_deref());
     }
     if info.list_commands {
         return tui::print_commands();
@@ -154,6 +156,7 @@ fn real_main() -> Result<()> {
                 if !a.open {
                     return vcs::diff(a);
                 }
+                i18n::init(cli.lang.as_deref());
                 return tui::run(tui::Options::from_cli(&cli, Vec::new(), Some((a.left.clone(), a.right.clone()))));
             }
             Cmd::Git(g) => return vcs::git(g),
@@ -189,5 +192,6 @@ fn real_main() -> Result<()> {
         return run::launch_gui(&paths, cli.ui.new_window, cli.ui.wait);
     }
     let diff = cli.ui.diff.as_ref().map(|v| (v[0].clone(), v[1].clone()));
+    i18n::init(cli.lang.as_deref());
     tui::run(tui::Options::from_cli(&cli, paths, diff))
 }

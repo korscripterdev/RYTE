@@ -297,44 +297,67 @@ void ExplorerPanel::screenshotTree()
 
 void ExplorerPanel::expandAll(Root *root, const QModelIndex &index)
 {
-	// The file model reads a folder only once it is expanded, so this goes down a level each pass
-	// as the children arrive, until nothing new opens (or the folder count limit is hit).
+	// The file model reads a folder only once it is expanded (on a background thread), so each
+	// folder's subfolders open the moment it finishes loading: no polling, as fast as the disk.
+	constexpr int kMaxFolders = 20000;
 	QPointer<AnimatedTree> tree(root->tree);
-	QSortFilterProxyModel *filter = root->filter;
-	const QPersistentModelIndex top(index);
-	auto passes = std::make_shared<int>(0);
+	ExplorerFilter *filter = root->filter;
+	ExplorerModel *model = root->model;
+	const QStringList exclude = Settings::listValue("explorer.expandAllExclude");
+	auto *job = new QObject(this); // owns the connections; deleted when done
 	auto opened = std::make_shared<int>(0);
-	auto *timer = new QTimer(this);
-	timer->setInterval(120);
-	connect(timer, &QTimer::timeout, this, [this, tree, filter, top, passes, opened, timer] {
-		const QStringList exclude = Settings::listValue("explorer.expandAllExclude");
-		int newly = 0;
-		std::function<void(const QModelIndex &)> walk = [&](const QModelIndex &parent) {
-			for (int r = 0; r < filter->rowCount(parent) && *opened < 3000; ++r) {
-				const QModelIndex child = filter->index(r, 0, parent);
-				const QString path = filter->data(child, QFileSystemModel::FilePathRole).toString();
-				if (!QFileInfo(path).isDir() || ExplorerRules::matches(exclude, path)) {
-					continue;
-				}
-				if (!tree->isExpanded(child)) {
-					tree->expand(child);
-					++newly;
-					++*opened;
-				} else {
-					walk(child);
-				}
+	auto waiting = std::make_shared<QSet<QString>>();
+	auto open = std::make_shared<std::function<void(const QModelIndex &)>>();
+	*open = [=](const QModelIndex &parent) {
+		for (int r = 0; r < filter->rowCount(parent) && *opened < kMaxFolders; ++r) {
+			const QModelIndex child = filter->index(r, 0, parent);
+			const QModelIndex source = filter->mapToSource(child);
+			if (!model->isDir(source) || ExplorerRules::matches(exclude, model->filePath(source))) {
+				continue;
 			}
-		};
-		if (tree && top.isValid()) {
-			tree->expand(top);
-			walk(top);
+			++*opened;
+			const bool unread = model->canFetchMore(source);
+			if (unread) {
+				waiting->insert(model->filePath(source));
+			}
+			tree->expand(child); // reads the folder if it is unread
+			if (!unread) {
+				(*open)(child);
+			}
 		}
-		// Nothing new for a few passes: everything readable is open.
-		if (!tree || ++*passes > 200 || *opened >= 3000 || (newly == 0 && *passes > 4)) {
-			timer->deleteLater();
+	};
+	auto *idle = new QTimer(job);
+	idle->setSingleShot(true);
+	// A folder that never reports back (unreadable, removed) ends the job.
+	// shortcut: on macOS Qt adds one FSEvents watch per listed folder, which slows down past a few
+	// thousand folders; pausing DontWatchForChanges would be ~4x faster but drops existing watches.
+	idle->setInterval(15000);
+	connect(idle, &QTimer::timeout, job, &QObject::deleteLater);
+	connect(model, &QFileSystemModel::directoryLoaded, job, [=](const QString &path) {
+		if (!tree || !waiting->remove(path)) {
+			return;
+		}
+		idle->start();
+		const QModelIndex loaded = filter->mapFromSource(model->index(path));
+		if (loaded.isValid()) {
+			(*open)(loaded);
+		}
+		if (waiting->isEmpty() || *opened >= kMaxFolders) {
+			job->deleteLater();
 		}
 	});
-	timer->start();
+	connect(job, &QObject::destroyed, this, [open] { *open = nullptr; }); // breaks the self-reference
+	if (!tree || !index.isValid()) {
+		job->deleteLater();
+		return;
+	}
+	tree->expand(index);
+	(*open)(index);
+	if (waiting->isEmpty()) {
+		job->deleteLater();
+	} else {
+		idle->start();
+	}
 }
 
 void ExplorerPanel::showSortMenu()

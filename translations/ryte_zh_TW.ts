@@ -17,6 +17,105 @@
         </message>
     </context>
     <context>
+        <name>BinaryView</name>
+        <message>
+            <source>Sections</source>
+            <translation>區段</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名稱</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>位址</translation>
+        </message>
+        <message>
+            <source>Offset</source>
+            <translation>位移</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>大小</translation>
+        </message>
+        <message>
+            <source>Flags</source>
+            <translation>旗標</translation>
+        </message>
+        <message>
+            <source>Entropy</source>
+            <translation>熵</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>符號</translation>
+        </message>
+        <message>
+            <source>Kind</source>
+            <translation>種類</translation>
+        </message>
+        <message>
+            <source>Imports</source>
+            <translation>匯入</translation>
+        </message>
+        <message>
+            <source>Library</source>
+            <translation>程式庫</translation>
+        </message>
+        <message>
+            <source>Exports</source>
+            <translation>匯出</translation>
+        </message>
+        <message>
+            <source>Libraries</source>
+            <translation>程式庫</translation>
+        </message>
+        <message>
+            <source>Strings</source>
+            <translation>字串</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>類型</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>文字</translation>
+        </message>
+        <message>
+            <source>Filter</source>
+            <translation>篩選</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>複製</translation>
+        </message>
+        <message>
+            <source>Show in Hex Editor</source>
+            <translation>在十六進位編輯器中顯示</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>無法讀取 %1: %2</translation>
+        </message>
+        <message>
+            <source>Entry point %1, image base %2</source>
+            <translation>進入點 %1，映像基底 %2</translation>
+        </message>
+        <message>
+            <source>%1 · %2 sections, %3 symbols, %4 imports, %5 exports</source>
+            <translation>%1 · %2 個區段，%3 個符號，%4 個匯入，%5 個匯出</translation>
+        </message>
+        <message>
+            <source>Close to random: packed, compressed or encrypted data</source>
+            <translation>接近隨機：加殼、壓縮或加密的資料</translation>
+        </message>
+        <message>
+            <source>Showing the first %1 strings</source>
+            <translation>顯示前 %1 個字串</translation>
+        </message>
+    </context>
+    <context>
         <name>BreakpointDialog</name>
         <message>
             <source>Breakpoint on Line %1</source>
@@ -1167,6 +1266,14 @@ Ctrl+. for quick fixes</source>
             <translation>摺疊資料夾</translation>
         </message>
         <message>
+            <source>More Actions…</source>
+            <translation>更多動作…</translation>
+        </message>
+        <message>
+            <source>Expand All Folders</source>
+            <translation>展開所有資料夾</translation>
+        </message>
+        <message>
             <source>Show Hidden and Excluded Files</source>
             <translation>顯示隱藏與排除的檔案</translation>
         </message>
@@ -1301,10 +1408,6 @@ Ctrl+. for quick fixes</source>
         <message>
             <source>Copy</source>
             <translation>複製</translation>
-        </message>
-        <message>
-            <source>Expand All Folders (except Keep Closed by Expand All)</source>
-            <translation>展開所有資料夾 (全部展開時保持關閉的除外)</translation>
         </message>
         <message>
             <source>Screenshot of the Folder Tree…</source>
@@ -1831,8 +1934,8 @@ Ctrl+. for quick fixes</source>
             <translation>未知的範本 %1。</translation>
         </message>
         <message>
-            <source>No ryte-extension.json or package.json found.</source>
-            <translation>找不到 ryte-extension.json 或 package.json。</translation>
+            <source>No ryte-extension.json or package.json in %1.</source>
+            <translation>%1 中沒有 ryte-extension.json 或 package.json。</translation>
         </message>
         <message>
             <source>%1 is not valid JSON: %2</source>
@@ -4186,6 +4289,14 @@ Decimal: %3</source>
             <translation>喜好設定</translation>
         </message>
         <message>
+            <source>Scratch Tabs</source>
+            <translation>草稿索引標籤</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>工作區</translation>
+        </message>
+        <message>
             <source>Preferences: Change a Setting…</source>
             <translation>喜好設定: 變更設定…</translation>
         </message>
@@ -5574,6 +5685,10 @@ Decimal: %3</source>
         <message>
             <source>Ctrl+Shift+N</source>
             <translation>Ctrl+Shift+N</translation>
+        </message>
+        <message>
+            <source>Active File</source>
+            <translation>使用中的檔案</translation>
         </message>
         <message>
             <source>Copy Path of Active File</source>
@@ -16364,8 +16479,16 @@ Requires %1</source>
             <translation>佈景主題預設</translation>
         </message>
         <message>
-            <source>One entry per line</source>
-            <translation>每行一項</translation>
+            <source>Add Item</source>
+            <translation>新增項目</translation>
+        </message>
+        <message>
+            <source>New entry</source>
+            <translation>新項目</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>移除</translation>
         </message>
         <message numerus="yes">
             <source>%n setting(s)</source>

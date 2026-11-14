@@ -17,6 +17,105 @@
         </message>
     </context>
     <context>
+        <name>BinaryView</name>
+        <message>
+            <source>Sections</source>
+            <translation>节</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名称</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>地址</translation>
+        </message>
+        <message>
+            <source>Offset</source>
+            <translation>偏移</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>大小</translation>
+        </message>
+        <message>
+            <source>Flags</source>
+            <translation>标志</translation>
+        </message>
+        <message>
+            <source>Entropy</source>
+            <translation>熵</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>符号</translation>
+        </message>
+        <message>
+            <source>Kind</source>
+            <translation>种类</translation>
+        </message>
+        <message>
+            <source>Imports</source>
+            <translation>导入</translation>
+        </message>
+        <message>
+            <source>Library</source>
+            <translation>库</translation>
+        </message>
+        <message>
+            <source>Exports</source>
+            <translation>导出</translation>
+        </message>
+        <message>
+            <source>Libraries</source>
+            <translation>库</translation>
+        </message>
+        <message>
+            <source>Strings</source>
+            <translation>字符串</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>类型</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>文本</translation>
+        </message>
+        <message>
+            <source>Filter</source>
+            <translation>筛选</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>复制</translation>
+        </message>
+        <message>
+            <source>Show in Hex Editor</source>
+            <translation>在十六进制编辑器中显示</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>无法读取 %1: %2</translation>
+        </message>
+        <message>
+            <source>Entry point %1, image base %2</source>
+            <translation>入口点 %1，映像基址 %2</translation>
+        </message>
+        <message>
+            <source>%1 · %2 sections, %3 symbols, %4 imports, %5 exports</source>
+            <translation>%1 · %2 个节，%3 个符号，%4 个导入，%5 个导出</translation>
+        </message>
+        <message>
+            <source>Close to random: packed, compressed or encrypted data</source>
+            <translation>接近随机：加壳、压缩或加密的数据</translation>
+        </message>
+        <message>
+            <source>Showing the first %1 strings</source>
+            <translation>显示前 %1 个字符串</translation>
+        </message>
+    </context>
+    <context>
         <name>BreakpointDialog</name>
         <message>
             <source>Breakpoint on Line %1</source>
@@ -1167,6 +1266,14 @@ Ctrl+. for quick fixes</source>
             <translation>折叠文件夹</translation>
         </message>
         <message>
+            <source>More Actions…</source>
+            <translation>更多操作…</translation>
+        </message>
+        <message>
+            <source>Expand All Folders</source>
+            <translation>展开所有文件夹</translation>
+        </message>
+        <message>
             <source>Show Hidden and Excluded Files</source>
             <translation>显示隐藏和排除的文件</translation>
         </message>
@@ -1301,10 +1408,6 @@ Ctrl+. for quick fixes</source>
         <message>
             <source>Copy</source>
             <translation>复制</translation>
-        </message>
-        <message>
-            <source>Expand All Folders (except Keep Closed by Expand All)</source>
-            <translation>展开所有文件夹 (全部展开时保持关闭的除外)</translation>
         </message>
         <message>
             <source>Screenshot of the Folder Tree…</source>
@@ -1831,8 +1934,8 @@ Ctrl+. for quick fixes</source>
             <translation>未知模板 %1。</translation>
         </message>
         <message>
-            <source>No ryte-extension.json or package.json found.</source>
-            <translation>未找到 ryte-extension.json 或 package.json。</translation>
+            <source>No ryte-extension.json or package.json in %1.</source>
+            <translation>%1 中没有 ryte-extension.json 或 package.json。</translation>
         </message>
         <message>
             <source>%1 is not valid JSON: %2</source>
@@ -4186,6 +4289,14 @@ Decimal: %3</source>
             <translation>首选项</translation>
         </message>
         <message>
+            <source>Scratch Tabs</source>
+            <translation>草稿标签页</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>工作区</translation>
+        </message>
+        <message>
             <source>Preferences: Change a Setting…</source>
             <translation>首选项: 更改设置…</translation>
         </message>
@@ -5574,6 +5685,10 @@ Decimal: %3</source>
         <message>
             <source>Ctrl+Shift+N</source>
             <translation>Ctrl+Shift+N</translation>
+        </message>
+        <message>
+            <source>Active File</source>
+            <translation>活动文件</translation>
         </message>
         <message>
             <source>Copy Path of Active File</source>
@@ -16364,8 +16479,16 @@ Requires %1</source>
             <translation>主题默认</translation>
         </message>
         <message>
-            <source>One entry per line</source>
-            <translation>每行一项</translation>
+            <source>Add Item</source>
+            <translation>添加项</translation>
+        </message>
+        <message>
+            <source>New entry</source>
+            <translation>新条目</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>移除</translation>
         </message>
         <message numerus="yes">
             <source>%n setting(s)</source>

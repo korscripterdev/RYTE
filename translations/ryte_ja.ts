@@ -17,6 +17,105 @@
         </message>
     </context>
     <context>
+        <name>BinaryView</name>
+        <message>
+            <source>Sections</source>
+            <translation>セクション</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名前</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>アドレス</translation>
+        </message>
+        <message>
+            <source>Offset</source>
+            <translation>オフセット</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>サイズ</translation>
+        </message>
+        <message>
+            <source>Flags</source>
+            <translation>フラグ</translation>
+        </message>
+        <message>
+            <source>Entropy</source>
+            <translation>エントロピー</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>記号</translation>
+        </message>
+        <message>
+            <source>Kind</source>
+            <translation>種類</translation>
+        </message>
+        <message>
+            <source>Imports</source>
+            <translation>インポート</translation>
+        </message>
+        <message>
+            <source>Library</source>
+            <translation>ライブラリ</translation>
+        </message>
+        <message>
+            <source>Exports</source>
+            <translation>エクスポート</translation>
+        </message>
+        <message>
+            <source>Libraries</source>
+            <translation>ライブラリ</translation>
+        </message>
+        <message>
+            <source>Strings</source>
+            <translation>文字列</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>型</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>テキスト</translation>
+        </message>
+        <message>
+            <source>Filter</source>
+            <translation>フィルター</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>コピー</translation>
+        </message>
+        <message>
+            <source>Show in Hex Editor</source>
+            <translation>16 進エディターで表示</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>%1 を読み込めませんでした: %2</translation>
+        </message>
+        <message>
+            <source>Entry point %1, image base %2</source>
+            <translation>エントリポイント %1、イメージベース %2</translation>
+        </message>
+        <message>
+            <source>%1 · %2 sections, %3 symbols, %4 imports, %5 exports</source>
+            <translation>%1 · セクション %2、シンボル %3、インポート %4、エクスポート %5</translation>
+        </message>
+        <message>
+            <source>Close to random: packed, compressed or encrypted data</source>
+            <translation>ランダムに近い: パック・圧縮・暗号化されたデータ</translation>
+        </message>
+        <message>
+            <source>Showing the first %1 strings</source>
+            <translation>最初の %1 個の文字列を表示</translation>
+        </message>
+    </context>
+    <context>
         <name>BreakpointDialog</name>
         <message>
             <source>Breakpoint on Line %1</source>
@@ -1167,6 +1266,14 @@ Ctrl+. でクイック修正</translation>
             <translation>フォルダーを折りたたむ</translation>
         </message>
         <message>
+            <source>More Actions…</source>
+            <translation>その他の操作…</translation>
+        </message>
+        <message>
+            <source>Expand All Folders</source>
+            <translation>すべてのフォルダーを展開</translation>
+        </message>
+        <message>
             <source>Show Hidden and Excluded Files</source>
             <translation>隠しファイルと除外ファイルを表示</translation>
         </message>
@@ -1301,10 +1408,6 @@ Ctrl+. でクイック修正</translation>
         <message>
             <source>Copy</source>
             <translation>コピー</translation>
-        </message>
-        <message>
-            <source>Expand All Folders (except Keep Closed by Expand All)</source>
-            <translation>すべてのフォルダーを展開 (すべて展開で閉じたままのものを除く)</translation>
         </message>
         <message>
             <source>Screenshot of the Folder Tree…</source>
@@ -1831,8 +1934,8 @@ Ctrl+. でクイック修正</translation>
             <translation>不明なテンプレート %1。</translation>
         </message>
         <message>
-            <source>No ryte-extension.json or package.json found.</source>
-            <translation>ryte-extension.json も package.json も見つかりません。</translation>
+            <source>No ryte-extension.json or package.json in %1.</source>
+            <translation>%1 に ryte-extension.json も package.json もありません。</translation>
         </message>
         <message>
             <source>%1 is not valid JSON: %2</source>
@@ -4186,6 +4289,14 @@ Decimal: %3</source>
             <translation>基本設定</translation>
         </message>
         <message>
+            <source>Scratch Tabs</source>
+            <translation>スクラッチタブ</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>ワークスペース</translation>
+        </message>
+        <message>
             <source>Preferences: Change a Setting…</source>
             <translation>基本設定: 設定を変更…</translation>
         </message>
@@ -5574,6 +5685,10 @@ Decimal: %3</source>
         <message>
             <source>Ctrl+Shift+N</source>
             <translation>Ctrl+Shift+N</translation>
+        </message>
+        <message>
+            <source>Active File</source>
+            <translation>アクティブなファイル</translation>
         </message>
         <message>
             <source>Copy Path of Active File</source>
@@ -16364,8 +16479,16 @@ Requires %1</source>
             <translation>テーマの既定</translation>
         </message>
         <message>
-            <source>One entry per line</source>
-            <translation>1 行に 1 項目</translation>
+            <source>Add Item</source>
+            <translation>項目を追加</translation>
+        </message>
+        <message>
+            <source>New entry</source>
+            <translation>新しい項目</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>削除</translation>
         </message>
         <message numerus="yes">
             <source>%n setting(s)</source>

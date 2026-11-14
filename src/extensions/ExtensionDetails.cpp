@@ -16,6 +16,7 @@
 #include <QPushButton>
 #include <QTabWidget>
 #include <QTextBrowser>
+#include "ui/ReadableBrowser.h"
 #include <QUrl>
 #include <QVBoxLayout>
 
@@ -110,9 +111,9 @@ void ExtensionDetails::build()
 	m_tabs = new QTabWidget(this);
 	m_tabs->setDocumentMode(true);
 	const auto browser = [this] {
-		auto *b = new QTextBrowser(m_tabs);
+		auto *b = new ReadableBrowser(m_tabs);
 		b->setOpenExternalLinks(true);
-		b->setFrameShape(QFrame::NoFrame);
+		b->setMaxContentWidth(860);
 		return b;
 	};
 	m_readme = browser();
@@ -132,6 +133,11 @@ void ExtensionDetails::showMarkdown(QTextBrowser *view, const QString &markdown,
 		view->setSearchPaths({ baseFolder });
 	}
 	view->setMarkdown(markdown);
+	if (auto *readable = qobject_cast<ReadableBrowser *>(view)) {
+		readable->applyReadableFormat();
+	}
+	const Theme &t = RYTE_THEME.theme();
+	ReadableBrowser::styleMarkdown(view->document(), t.color("surfaceAlt"), t.color("border"), t.color("textMuted"));
 }
 
 void ExtensionDetails::refresh()

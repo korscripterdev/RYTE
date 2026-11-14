@@ -33,25 +33,11 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 
+#include <memory>
+
 namespace {
 
 constexpr int kControlWidth = 380;
-
-QString listToText(const QStringList &list)
-{
-	return list.join(QLatin1Char('\n'));
-}
-
-QStringList textToList(const QString &text)
-{
-	QStringList out;
-	for (const QString &line : text.split(QLatin1Char('\n'))) {
-		if (!line.trimmed().isEmpty()) {
-			out << line.trimmed();
-		}
-	}
-	return out;
-}
 
 } // namespace
 
@@ -196,7 +182,7 @@ void SettingsPage::rebuildRows()
 	auto *content = new QWidget(m_scroll);
 	auto *list = new QVBoxLayout(content);
 	list->setContentsMargins(8, 0, 16, 24);
-	list->setSpacing(4);
+	list->setSpacing(2);
 	buildRows(list);
 	list->addStretch();
 	m_scroll->setWidget(content);
@@ -243,8 +229,8 @@ void SettingsPage::buildRows(QVBoxLayout *layout)
 		auto *w = new QFrame;
 		w->setObjectName(QStringLiteral("SettingRow"));
 		auto *v = new QVBoxLayout(w);
-		v->setContentsMargins(12, 8, 12, 10);
-		v->setSpacing(4);
+		v->setContentsMargins(12, 6, 12, 8);
+		v->setSpacing(2);
 
 		auto *top = new QHBoxLayout;
 		top->setSpacing(6);
@@ -274,12 +260,14 @@ void SettingsPage::buildRows(QVBoxLayout *layout)
 		where->setIcon(RYTE_THEME.icon(QStringLiteral("eye")));
 		where->setToolTip(tr("Where is this used? Shows the part of the window this setting changes."));
 		where->setAutoRaise(true);
+		where->setFixedSize(22, 22);
 		top->addWidget(where);
 		connect(where, &QToolButton::clicked, this, [this, k = def.key] { emit whereUsedRequested(k); });
 		auto *reset = new QToolButton(w);
 		reset->setIcon(RYTE_THEME.icon(QStringLiteral("undo")));
 		reset->setToolTip(tr("Reset to default"));
 		reset->setAutoRaise(true);
+		reset->setFixedSize(22, 22);
 		top->addWidget(reset);
 		v->addLayout(top);
 
@@ -459,26 +447,68 @@ QWidget *SettingsPage::createControl(Row &row)
 		return box;
 	}
 	if (def->type == QLatin1String("list")) {
-		auto *edit = new QPlainTextEdit;
-		edit->setPlaceholderText(tr("One entry per line"));
-		edit->setFixedWidth(kControlWidth);
-		edit->setFixedHeight(qMax(56, edit->fontMetrics().lineSpacing() * 4 + 12));
-		auto *timer = new QTimer(edit);
-		timer->setSingleShot(true);
-		timer->setInterval(600);
-		connect(edit, &QPlainTextEdit::textChanged, timer, [this, timer] {
-			if (!m_updating) {
-				timer->start();
+		// One row per entry, edited in place, with a remove button, like VS Code's list settings.
+		auto *box = new QFrame;
+		box->setObjectName(QStringLiteral("ListEditor"));
+		box->setFixedWidth(kControlWidth);
+		auto *v = new QVBoxLayout(box);
+		v->setContentsMargins(4, 4, 4, 4);
+		v->setSpacing(1);
+		auto *rows = new QVBoxLayout;
+		rows->setSpacing(1);
+		v->addLayout(rows);
+		auto *add = new QToolButton(box);
+		add->setIcon(RYTE_THEME.icon(QStringLiteral("plus")));
+		add->setText(tr("Add Item"));
+		add->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+		v->addWidget(add, 0, Qt::AlignLeft);
+		const auto items = [rows] {
+			QStringList out;
+			for (int i = 0; i < rows->count(); ++i) {
+				if (auto *e = rows->itemAt(i)->widget()->findChild<QLineEdit *>(); e && !e->text().trimmed().isEmpty()) {
+					out << e->text().trimmed();
+				}
 			}
-		});
-		connect(timer, &QTimer::timeout, this, [commit, edit] { commit(textToList(edit->toPlainText())); });
-		row.refresh = [this, edit, key] {
-			const QString text = listToText(Settings::value(key, scope()).toStringList());
-			if (edit->toPlainText() != text) {
-				edit->setPlainText(text);
+			return out;
+		};
+		auto addRow = std::make_shared<std::function<QLineEdit *(const QString &)>>();
+		*addRow = [box, rows, items, commit](const QString &text) {
+			auto *row = new QWidget(box);
+			auto *h = new QHBoxLayout(row);
+			h->setContentsMargins(0, 0, 0, 0);
+			h->setSpacing(2);
+			auto *edit = new QLineEdit(text, row);
+			edit->setPlaceholderText(tr("New entry"));
+			auto *remove = new QToolButton(row);
+			remove->setIcon(RYTE_THEME.icon(QStringLiteral("close")));
+			remove->setToolTip(tr("Remove"));
+			h->addWidget(edit, 1);
+			h->addWidget(remove);
+			rows->addWidget(row);
+			QObject::connect(edit, &QLineEdit::editingFinished, box, [items, commit] { commit(items()); });
+			QObject::connect(remove, &QToolButton::clicked, box, [row, items, commit] {
+				row->hide();
+				row->deleteLater();
+				row->setParent(nullptr);
+				commit(items());
+			});
+			return edit;
+		};
+		connect(add, &QToolButton::clicked, box, [addRow] { (*addRow)(QString())->setFocus(); });
+		row.refresh = [this, rows, items, addRow, key] {
+			const QStringList value = Settings::value(key, scope()).toStringList();
+			if (value == items()) {
+				return; // the user's own edit coming back; keep their focus and empty rows
+			}
+			while (QLayoutItem *item = rows->takeAt(0)) {
+				delete item->widget();
+				delete item;
+			}
+			for (const QString &entry : value) {
+				(*addRow)(entry);
 			}
 		};
-		return edit;
+		return box;
 	}
 	// string
 	auto *edit = new QLineEdit;

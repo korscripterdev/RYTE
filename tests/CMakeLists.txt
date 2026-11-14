@@ -62,3 +62,6 @@ ryte_add_test(tst_textmate SOURCES
 ryte_add_test(tst_icontheme SOURCES
 	${RYTE_SRC}/theme/FileIconDefinitions.cpp
 	LIBS Qt6::Gui)
+
+ryte_add_test(tst_binary SOURCES
+	${RYTE_SRC}/reverse/BinaryFile.cpp)

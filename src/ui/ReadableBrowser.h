@@ -14,6 +14,9 @@ public:
 	void setMaxContentWidth(int pixels);
 	// Call after setMarkdown()/setHtml(): applies line height and paragraph spacing.
 	void applyReadableFormat();
+	// Makes Markdown look like a rendered README: shaded code blocks and inline code, tables with
+	// borders and padding, muted quotes. Call after setMarkdown().
+	static void styleMarkdown(QTextDocument *document, const QColor &codeBackground, const QColor &border, const QColor &muted);
 
 protected:
 	void resizeEvent(QResizeEvent *event) override;

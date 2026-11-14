@@ -50,6 +50,8 @@
   <file alias="icons/logo-mark.png">icons/logo-mark.png</file>
   <file alias="icons/logo.svg">icons/logo.svg</file>
   <file alias="icons/minus.svg">icons/minus.svg</file>
+  <file alias="icons/more.svg">icons/more.svg</file>
+  <file alias="icons/chevron-muted.svg">icons/chevron-muted.svg</file>
   <file alias="icons/music.svg">icons/music.svg</file>
   <file alias="icons/package.svg">icons/package.svg</file>
   <file alias="icons/palette.svg">icons/palette.svg</file>

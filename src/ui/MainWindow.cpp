@@ -56,6 +56,7 @@
 #include "core/FileAssociations.h"
 #include "editor/BinaryNotice.h"
 #include "data/HexEditor.h"
+#include "reverse/BinaryView.h"
 #include "testing/TestingPanel.h"
 #ifdef RYTE_HAS_SQL
 #include "sql/SqliteViewer.h"
@@ -970,6 +971,10 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 	} else if (SqliteViewer::isDatabase(abs)) {
 		tab = new SqliteViewer(abs, m_activeGroup);
 #endif
+	} else if (Languages::looksBinary(abs) && BinaryFile::sniffFile(abs)) {
+		auto *binary = new BinaryView(abs, m_activeGroup);
+		connect(binary, &BinaryView::openHexRequested, this, [this](const QString &path, qint64 offset) { openHexEditor(path, offset); });
+		tab = binary;
 	} else if (Languages::looksBinary(abs)) {
 		// Like VS Code: don't dump binary data into the text editor unless asked to.
 		auto *notice = new BinaryNotice(abs, m_activeGroup);

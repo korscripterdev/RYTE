@@ -411,7 +411,7 @@ QStringList ThemeManager::iconNames()
 		"eye", "layout", "sidebar-left", "sidebar-left-on", "sidebar-right", "sidebar-right-on",
 		"panel-bottom", "panel-bottom-on", "split", "list-tree",
 		"bug", "continue", "pause", "step-over", "step-into", "step-out", "restart", "stop", "breakpoint", "diamond", "shield",
-		"copy", "save", "music", "video", "volume", "volume-off", "repeat", "zoom-in", "zoom-out", "fullscreen", "help", "pipette", "globe", "home", "arrow-left", "arrow-right", "external", "devtools", "live", "code-js", "pdf", "thumbnails", "chevron-up", "fit-width", "fit-page",
+		"copy", "save", "music", "video", "volume", "volume-off", "repeat", "zoom-in", "zoom-out", "fullscreen", "help", "pipette", "globe", "home", "arrow-left", "arrow-right", "external", "devtools", "live", "code-js", "pdf", "thumbnails", "chevron-up", "fit-width", "fit-page", "more",
 	};
 }
 
@@ -625,6 +625,10 @@ QToolButton { background: transparent; border: none; border-radius: %4; padding:
 QToolButton:hover { background: %5; }
 QToolButton:checked { background: %5; }
 QToolButton::menu-indicator { image: none; }
+QToolButton[popupMode="1"] { padding-right: 16px; }
+QToolButton::menu-button { border: none; width: 14px; subcontrol-origin: padding; subcontrol-position: right center; }
+QToolButton::menu-button:hover { background: %5; border-radius: %4; }
+QToolButton::menu-arrow { image: url(:/icons/chevron-muted.svg); width: 10px; height: 10px; }
 )").arg(surfaceAlt, bw, border, rs, hover, accent, muted, accentText, rgba(t.color("accent").lighter(115)));
 
 	// Inputs.
@@ -641,6 +645,10 @@ QCheckBox::indicator:checked { background: %5; border-color: %5; }
 QSlider::groove:horizontal { height: 4px; background: %3; border-radius: 2px; }
 QSlider::sub-page:horizontal { background: %5; border-radius: 2px; }
 QSlider::handle:horizontal { background: %7; width: 14px; height: 14px; margin: -6px 0; border-radius: 7px; border: 3px solid %5; }
+QFrame#ListEditor { background: %1; border: %2 solid %3; border-radius: %4; }
+QFrame#ListEditor QLineEdit { background: transparent; border: %2 solid transparent; padding: 3px 6px; }
+QFrame#ListEditor QLineEdit:hover { border-color: %3; }
+QFrame#ListEditor QLineEdit:focus { background: %6; border-color: %5; }
 )").arg(surfaceAlt, bw, border, rs, accent, elevated, text);
 
 	// Lists and trees.

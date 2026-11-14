@@ -187,6 +187,7 @@ private:
 	QFileSystemWatcher m_devWatcher;
 	QTimer m_devReload;
 	QSet<QString> m_devChanged;
+	int m_devRetries = 0;
 	QStringList m_hostLog;
 	QNetworkAccessManager m_network;
 	QStringList m_grammarFiles; // grammars known at startup (others need a restart)

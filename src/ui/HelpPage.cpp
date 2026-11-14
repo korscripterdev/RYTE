@@ -103,6 +103,8 @@ HelpPage::HelpPage(const QList<QAction *> &commands, QWidget *parent)
 	applyStyle();
 	m_view->document()->setMarkdown(guideMarkdown() + QStringLiteral("\n\n") + shortcutsMarkdown(commands) + QStringLiteral("\n\n") + settingsMarkdown());
 	m_view->applyReadableFormat();
+	ReadableBrowser::styleMarkdown(m_view->document(), RYTE_THEME.theme().color("surfaceAlt"), RYTE_THEME.theme().color("border"),
+		RYTE_THEME.theme().color("textMuted"));
 	buildToc();
 	m_view->moveCursor(QTextCursor::Start);
 	// The table of contents follows the reading position.

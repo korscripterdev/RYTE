@@ -93,6 +93,7 @@ public:
 	void reload() override;
 	void showFind();
 	void goToOffset();
+	void jumpTo(qint64 offset) { m_view->setCursor(offset); }
 
 private:
 	void updateInspector();

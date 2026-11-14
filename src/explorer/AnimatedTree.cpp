@@ -26,7 +26,7 @@ void AnimatedTree::animate(const QModelIndex &index, qreal to)
 		running->deleteLater();
 	}
 	const int ms = Settings::boolValue("workbench.tree.animateArrows") ? RYTE_THEME.duration(160) : 0;
-	if (ms <= 0) {
+	if (ms <= 0 || m_animations.size() > 24) { // many at once is Expand All: no time to watch arrows turn
 		m_angles.insert(key, to);
 		viewport()->update();
 		return;

@@ -546,7 +546,7 @@ private:
 	void wireBig();
 	void openToSide(EditorTab *tab);
 	void openDataView(int kind); // 0 table, 1 tree
-	void openHexEditor(const QString &path);
+	void openHexEditor(const QString &path, qint64 offset = -1);
 	void openGitGraph();
 	void interactiveRebase(const QString &base);
 	void rebaseFinished(bool ok, const QString &output);

@@ -17,6 +17,105 @@
         </message>
     </context>
     <context>
+        <name>BinaryView</name>
+        <message>
+            <source>Sections</source>
+            <translation>Sections</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Nom</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>Adresse</translation>
+        </message>
+        <message>
+            <source>Offset</source>
+            <translation>Décalage</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Taille</translation>
+        </message>
+        <message>
+            <source>Flags</source>
+            <translation>Indicateurs</translation>
+        </message>
+        <message>
+            <source>Entropy</source>
+            <translation>Entropie</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>Symboles</translation>
+        </message>
+        <message>
+            <source>Kind</source>
+            <translation>Type</translation>
+        </message>
+        <message>
+            <source>Imports</source>
+            <translation>Imports</translation>
+        </message>
+        <message>
+            <source>Library</source>
+            <translation>Bibliothèque</translation>
+        </message>
+        <message>
+            <source>Exports</source>
+            <translation>Exports</translation>
+        </message>
+        <message>
+            <source>Libraries</source>
+            <translation>Bibliothèques</translation>
+        </message>
+        <message>
+            <source>Strings</source>
+            <translation>Chaînes</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>Type</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Texte</translation>
+        </message>
+        <message>
+            <source>Filter</source>
+            <translation>Filtrer</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Copier</translation>
+        </message>
+        <message>
+            <source>Show in Hex Editor</source>
+            <translation>Afficher dans l’éditeur hexa</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>Impossible de lire %1 : %2</translation>
+        </message>
+        <message>
+            <source>Entry point %1, image base %2</source>
+            <translation>Point d’entrée %1, base de l’image %2</translation>
+        </message>
+        <message>
+            <source>%1 · %2 sections, %3 symbols, %4 imports, %5 exports</source>
+            <translation>%1 · %2 sections, %3 symboles, %4 imports, %5 exports</translation>
+        </message>
+        <message>
+            <source>Close to random: packed, compressed or encrypted data</source>
+            <translation>Presque aléatoire : données empaquetées, compressées ou chiffrées</translation>
+        </message>
+        <message>
+            <source>Showing the first %1 strings</source>
+            <translation>Affichage des %1 premières chaînes</translation>
+        </message>
+    </context>
+    <context>
         <name>BreakpointDialog</name>
         <message>
             <source>Breakpoint on Line %1</source>
@@ -1180,6 +1279,14 @@ Ctrl+. pour les corrections rapides</translation>
             <translation>Replier les dossiers</translation>
         </message>
         <message>
+            <source>More Actions…</source>
+            <translation>Plus d’actions…</translation>
+        </message>
+        <message>
+            <source>Expand All Folders</source>
+            <translation>Développer tous les dossiers</translation>
+        </message>
+        <message>
             <source>Show Hidden and Excluded Files</source>
             <translation>Afficher les fichiers cachés et exclus</translation>
         </message>
@@ -1316,10 +1423,6 @@ Ctrl+. pour les corrections rapides</translation>
         <message>
             <source>Copy</source>
             <translation>Copier</translation>
-        </message>
-        <message>
-            <source>Expand All Folders (except Keep Closed by Expand All)</source>
-            <translation>Développer tous les dossiers (sauf ceux gardés fermés)</translation>
         </message>
         <message>
             <source>Screenshot of the Folder Tree…</source>
@@ -1848,8 +1951,8 @@ Ctrl+. pour les corrections rapides</translation>
             <translation>Modèle inconnu %1.</translation>
         </message>
         <message>
-            <source>No ryte-extension.json or package.json found.</source>
-            <translation>Aucun ryte-extension.json ni package.json trouvé.</translation>
+            <source>No ryte-extension.json or package.json in %1.</source>
+            <translation>Aucun ryte-extension.json ni package.json dans %1.</translation>
         </message>
         <message>
             <source>%1 is not valid JSON: %2</source>
@@ -4226,6 +4329,14 @@ Décimal : %3</translation>
             <translation>Préférences</translation>
         </message>
         <message>
+            <source>Scratch Tabs</source>
+            <translation>Onglets brouillon</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>Espace de travail</translation>
+        </message>
+        <message>
             <source>Preferences: Change a Setting…</source>
             <translation>Préférences : changer un paramètre…</translation>
         </message>
@@ -5623,6 +5734,10 @@ Décimal : %3</translation>
         <message>
             <source>Ctrl+Shift+N</source>
             <translation>Ctrl+Shift+N</translation>
+        </message>
+        <message>
+            <source>Active File</source>
+            <translation>Fichier actif</translation>
         </message>
         <message>
             <source>Copy Path of Active File</source>
@@ -16457,8 +16572,16 @@ Nécessite %1</translation>
             <translation>Valeur du thème</translation>
         </message>
         <message>
-            <source>One entry per line</source>
-            <translation>Un élément par ligne</translation>
+            <source>Add Item</source>
+            <translation>Ajouter un élément</translation>
+        </message>
+        <message>
+            <source>New entry</source>
+            <translation>Nouvelle entrée</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Retirer</translation>
         </message>
         <message numerus="yes">
             <source>%n setting(s)</source>

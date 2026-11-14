@@ -172,9 +172,19 @@ ExtensionManager::ExtensionManager()
 	m_devReload.setInterval(500);
 	connect(&m_devReload, &QTimer::timeout, this, [this] {
 		const QSet<QString> changed = std::exchange(m_devChanged, {});
-		for (const ExtensionInfo &e : std::as_const(m_extensions)) {
+		const QList<ExtensionInfo> extensions = m_extensions; // reloadExtension() rescans m_extensions
+		for (const ExtensionInfo &e : extensions) {
 			if (e.location == ExtensionInfo::Development
 				&& std::any_of(changed.cbegin(), changed.cend(), [&e](const QString &p) { return p.startsWith(e.path); })) {
+				// Editors that save by replacing the file, and OneDrive or Dropbox syncing it, leave the
+				// manifest missing for a moment; wait for it instead of showing a load error.
+				if (ExtensionManifest::manifestFile(e.path).isEmpty() && m_devRetries < 6) {
+					++m_devRetries;
+					m_devChanged << e.path;
+					m_devReload.start();
+					continue;
+				}
+				m_devRetries = 0;
 				reloadExtension(e.manifest.id);
 			}
 		}

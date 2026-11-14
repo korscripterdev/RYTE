@@ -17,6 +17,105 @@
         </message>
     </context>
     <context>
+        <name>BinaryView</name>
+        <message>
+            <source>Sections</source>
+            <translation>섹션</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>이름</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>주소</translation>
+        </message>
+        <message>
+            <source>Offset</source>
+            <translation>오프셋</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>크기</translation>
+        </message>
+        <message>
+            <source>Flags</source>
+            <translation>플래그</translation>
+        </message>
+        <message>
+            <source>Entropy</source>
+            <translation>엔트로피</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>기호</translation>
+        </message>
+        <message>
+            <source>Kind</source>
+            <translation>종류</translation>
+        </message>
+        <message>
+            <source>Imports</source>
+            <translation>가져오기</translation>
+        </message>
+        <message>
+            <source>Library</source>
+            <translation>라이브러리</translation>
+        </message>
+        <message>
+            <source>Exports</source>
+            <translation>내보내기</translation>
+        </message>
+        <message>
+            <source>Libraries</source>
+            <translation>라이브러리</translation>
+        </message>
+        <message>
+            <source>Strings</source>
+            <translation>문자열</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>형식</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>텍스트</translation>
+        </message>
+        <message>
+            <source>Filter</source>
+            <translation>필터</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>복사</translation>
+        </message>
+        <message>
+            <source>Show in Hex Editor</source>
+            <translation>16진수 편집기에서 보기</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>%1을(를) 읽을 수 없습니다: %2</translation>
+        </message>
+        <message>
+            <source>Entry point %1, image base %2</source>
+            <translation>진입점 %1, 이미지 베이스 %2</translation>
+        </message>
+        <message>
+            <source>%1 · %2 sections, %3 symbols, %4 imports, %5 exports</source>
+            <translation>%1 · 섹션 %2개, 심볼 %3개, 가져오기 %4개, 내보내기 %5개</translation>
+        </message>
+        <message>
+            <source>Close to random: packed, compressed or encrypted data</source>
+            <translation>무작위에 가까움: 패킹·압축·암호화된 데이터</translation>
+        </message>
+        <message>
+            <source>Showing the first %1 strings</source>
+            <translation>처음 %1개 문자열만 표시</translation>
+        </message>
+    </context>
+    <context>
         <name>BreakpointDialog</name>
         <message>
             <source>Breakpoint on Line %1</source>
@@ -1167,6 +1266,14 @@ Ctrl+. 로 빠른 수정</translation>
             <translation>폴더 접기</translation>
         </message>
         <message>
+            <source>More Actions…</source>
+            <translation>추가 작업…</translation>
+        </message>
+        <message>
+            <source>Expand All Folders</source>
+            <translation>모든 폴더 펼치기</translation>
+        </message>
+        <message>
             <source>Show Hidden and Excluded Files</source>
             <translation>숨김·제외 파일 보기</translation>
         </message>
@@ -1301,10 +1408,6 @@ Ctrl+. 로 빠른 수정</translation>
         <message>
             <source>Copy</source>
             <translation>복사</translation>
-        </message>
-        <message>
-            <source>Expand All Folders (except Keep Closed by Expand All)</source>
-            <translation>모든 폴더 펼치기(모두 펼치기에서 닫아 둘 폴더 제외)</translation>
         </message>
         <message>
             <source>Screenshot of the Folder Tree…</source>
@@ -1831,8 +1934,8 @@ Ctrl+. 로 빠른 수정</translation>
             <translation>알 수 없는 템플릿 %1.</translation>
         </message>
         <message>
-            <source>No ryte-extension.json or package.json found.</source>
-            <translation>ryte-extension.json 또는 package.json이 없습니다.</translation>
+            <source>No ryte-extension.json or package.json in %1.</source>
+            <translation>%1에 ryte-extension.json 또는 package.json이 없습니다.</translation>
         </message>
         <message>
             <source>%1 is not valid JSON: %2</source>
@@ -4186,6 +4289,14 @@ Decimal: %3</source>
             <translation>기본 설정</translation>
         </message>
         <message>
+            <source>Scratch Tabs</source>
+            <translation>스크래치 탭</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>작업 영역</translation>
+        </message>
+        <message>
             <source>Preferences: Change a Setting…</source>
             <translation>기본 설정: 설정 바꾸기…</translation>
         </message>
@@ -5574,6 +5685,10 @@ Decimal: %3</source>
         <message>
             <source>Ctrl+Shift+N</source>
             <translation>Ctrl+Shift+N</translation>
+        </message>
+        <message>
+            <source>Active File</source>
+            <translation>활성 파일</translation>
         </message>
         <message>
             <source>Copy Path of Active File</source>
@@ -16364,8 +16479,16 @@ Requires %1</source>
             <translation>테마 기본값</translation>
         </message>
         <message>
-            <source>One entry per line</source>
-            <translation>한 줄에 하나씩 입력</translation>
+            <source>Add Item</source>
+            <translation>항목 추가</translation>
+        </message>
+        <message>
+            <source>New entry</source>
+            <translation>새 항목</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>제거</translation>
         </message>
         <message numerus="yes">
             <source>%n setting(s)</source>

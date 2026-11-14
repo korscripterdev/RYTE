@@ -333,52 +333,45 @@ ExplorerPanel::ExplorerPanel(QWidget *parent)
 	auto *refresh = new QToolButton(this);
 	refresh->setIcon(RYTE_THEME.icon(QStringLiteral("refresh")));
 	refresh->setToolTip(tr("Refresh"));
-	auto *expandAllButton = new QToolButton(this);
-	expandAllButton->setIcon(RYTE_THEME.icon(QStringLiteral("chevron-down")));
-	expandAllButton->setToolTip(tr("Expand All Folders (except Keep Closed by Expand All)"));
 	auto *collapse = new QToolButton(this);
 	collapse->setIcon(RYTE_THEME.icon(QStringLiteral("minus")));
 	collapse->setToolTip(tr("Collapse Folders"));
-	auto *shot = new QToolButton(this);
-	shot->setIcon(RYTE_THEME.icon(QStringLiteral("image")));
-	shot->setToolTip(tr("Screenshot of the Folder Tree…"));
-	m_hiddenToggle = new QToolButton(this);
-	m_hiddenToggle->setIcon(RYTE_THEME.icon(QStringLiteral("eye")));
+	// The rest lives in a menu so the title keeps its room in a narrow sidebar.
+	auto *more = new QToolButton(this);
+	more->setIcon(RYTE_THEME.icon(QStringLiteral("more")));
+	more->setToolTip(tr("More Actions…"));
+	more->setPopupMode(QToolButton::InstantPopup);
+	auto *moreMenu = new QMenu(more);
+	moreMenu->addAction(RYTE_THEME.icon(QStringLiteral("chevron-down")), tr("Expand All Folders"), this, &ExplorerPanel::expandAllFolders);
+	moreMenu->addAction(RYTE_THEME.icon(QStringLiteral("image")), tr("Screenshot of the Folder Tree…"), this, &ExplorerPanel::screenshotTree);
+	moreMenu->addSeparator();
+	m_hiddenToggle = moreMenu->addAction(tr("Show Hidden and Excluded Files"));
 	m_hiddenToggle->setCheckable(true);
 	m_hiddenToggle->setChecked(Settings::boolValue("explorer.showHiddenFiles") && !Settings::boolValue("explorer.applyExcludes"));
-	m_hiddenToggle->setToolTip(tr("Show Hidden and Excluded Files"));
-	m_revealToggle = new QToolButton(this);
-	m_revealToggle->setIcon(RYTE_THEME.icon(QStringLiteral("files")));
+	m_revealToggle = moreMenu->addAction(tr("Show the Active File in the Explorer"));
 	m_revealToggle->setCheckable(true);
 	m_revealToggle->setChecked(Settings::boolValue("explorer.autoReveal"));
-	m_revealToggle->setToolTip(tr("Show the Active File in the Explorer"));
-	auto *sort = new QToolButton(this);
-	sort->setIcon(RYTE_THEME.icon(QStringLiteral("list-tree")));
-	sort->setToolTip(tr("Sort By…"));
+	moreMenu->addSeparator();
+	moreMenu->addAction(RYTE_THEME.icon(QStringLiteral("list-tree")), tr("Sort By…"), this, &ExplorerPanel::showSortMenu);
+	more->setMenu(moreMenu);
+	m_title->setMinimumWidth(0);
 	header->addWidget(m_title, 1);
 	header->addWidget(newFile);
 	header->addWidget(newFolder);
 	header->addWidget(refresh);
-	header->addWidget(expandAllButton);
 	header->addWidget(collapse);
-	header->addWidget(shot);
-	header->addWidget(m_hiddenToggle);
-	header->addWidget(m_revealToggle);
-	header->addWidget(sort);
+	header->addWidget(more);
 	layout->addLayout(header);
-	connect(expandAllButton, &QToolButton::clicked, this, &ExplorerPanel::expandAllFolders);
-	connect(shot, &QToolButton::clicked, this, &ExplorerPanel::screenshotTree);
 	connect(collapse, &QToolButton::clicked, this, [this] {
 		for (const Root &r : std::as_const(m_roots)) {
 			r.tree->collapseAll();
 		}
 	});
-	connect(m_hiddenToggle, &QToolButton::toggled, this, [](bool on) {
+	connect(m_hiddenToggle, &QAction::toggled, this, [](bool on) {
 		Settings::setValue(QStringLiteral("explorer.showHiddenFiles"), on);
 		Settings::setValue(QStringLiteral("explorer.applyExcludes"), !on);
 	});
-	connect(m_revealToggle, &QToolButton::toggled, this, [](bool on) { Settings::setValue(QStringLiteral("explorer.autoReveal"), on); });
-	connect(sort, &QToolButton::clicked, this, &ExplorerPanel::showSortMenu);
+	connect(m_revealToggle, &QAction::toggled, this, [](bool on) { Settings::setValue(QStringLiteral("explorer.autoReveal"), on); });
 
 	m_stack = new QStackedWidget(this);
 	auto *empty = new QWidget(m_stack);

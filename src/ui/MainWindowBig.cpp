@@ -280,18 +280,26 @@ void MainWindow::openDataView(int kind)
 	}
 }
 
-void MainWindow::openHexEditor(const QString &path)
+void MainWindow::openHexEditor(const QString &path, qint64 offset)
 {
+	HexEditor *hex = nullptr;
 	for (EditorTab *tab : allTabs()) {
 		if (qobject_cast<HexEditor *>(tab) && CodeEditorTab::samePath(tab->filePath(), path)) {
+			hex = static_cast<HexEditor *>(tab);
 			if (QTabWidget *g = groupOf(tab)) {
 				setActiveGroup(g);
 				g->setCurrentWidget(tab);
 			}
-			return;
+			break;
 		}
 	}
-	addTab(new HexEditor(QFileInfo(path).absoluteFilePath(), m_activeGroup));
+	if (!hex) {
+		hex = new HexEditor(QFileInfo(path).absoluteFilePath(), m_activeGroup);
+		addTab(hex);
+	}
+	if (offset >= 0) {
+		hex->jumpTo(offset);
+	}
 }
 
 // ---------------------------------------------------------------------------

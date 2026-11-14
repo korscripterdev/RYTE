@@ -119,7 +119,7 @@ bool ExtensionManifest::load(const QString &folder, const QString &uiLanguage, E
 	const QString file = manifestFile(folder);
 	if (file.isEmpty()) {
 		if (errorMessage) {
-			*errorMessage = QCoreApplication::translate("Extensions", "No ryte-extension.json or package.json found.");
+			*errorMessage = QCoreApplication::translate("Extensions", "No ryte-extension.json or package.json in %1.").arg(QDir::toNativeSeparators(folder));
 		}
 		return false;
 	}

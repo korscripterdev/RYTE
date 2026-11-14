@@ -17,6 +17,105 @@
         </message>
     </context>
     <context>
+        <name>BinaryView</name>
+        <message>
+            <source>Sections</source>
+            <translation>Секции</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Имя</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>Адрес</translation>
+        </message>
+        <message>
+            <source>Offset</source>
+            <translation>Смещение</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Размер</translation>
+        </message>
+        <message>
+            <source>Flags</source>
+            <translation>Флаги</translation>
+        </message>
+        <message>
+            <source>Entropy</source>
+            <translation>Энтропия</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>Символы</translation>
+        </message>
+        <message>
+            <source>Kind</source>
+            <translation>Вид</translation>
+        </message>
+        <message>
+            <source>Imports</source>
+            <translation>Импорт</translation>
+        </message>
+        <message>
+            <source>Library</source>
+            <translation>Библиотека</translation>
+        </message>
+        <message>
+            <source>Exports</source>
+            <translation>Экспорт</translation>
+        </message>
+        <message>
+            <source>Libraries</source>
+            <translation>Библиотеки</translation>
+        </message>
+        <message>
+            <source>Strings</source>
+            <translation>Строки</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>Тип</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Текст</translation>
+        </message>
+        <message>
+            <source>Filter</source>
+            <translation>Фильтр</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Копировать</translation>
+        </message>
+        <message>
+            <source>Show in Hex Editor</source>
+            <translation>Показать в HEX-редакторе</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>Не удалось прочитать %1: %2</translation>
+        </message>
+        <message>
+            <source>Entry point %1, image base %2</source>
+            <translation>Точка входа %1, база образа %2</translation>
+        </message>
+        <message>
+            <source>%1 · %2 sections, %3 symbols, %4 imports, %5 exports</source>
+            <translation>%1 · секций: %2, символов: %3, импортов: %4, экспортов: %5</translation>
+        </message>
+        <message>
+            <source>Close to random: packed, compressed or encrypted data</source>
+            <translation>Почти случайные: упакованные, сжатые или зашифрованные данные</translation>
+        </message>
+        <message>
+            <source>Showing the first %1 strings</source>
+            <translation>Показаны первые %1 строк</translation>
+        </message>
+    </context>
+    <context>
         <name>BreakpointDialog</name>
         <message>
             <source>Breakpoint on Line %1</source>
@@ -1193,6 +1292,14 @@ Ctrl+. — быстрые исправления</translation>
             <translation>Свернуть папки</translation>
         </message>
         <message>
+            <source>More Actions…</source>
+            <translation>Другие действия…</translation>
+        </message>
+        <message>
+            <source>Expand All Folders</source>
+            <translation>Развернуть все папки</translation>
+        </message>
+        <message>
             <source>Show Hidden and Excluded Files</source>
             <translation>Показать скрытые и исключённые файлы</translation>
         </message>
@@ -1331,10 +1438,6 @@ Ctrl+. — быстрые исправления</translation>
         <message>
             <source>Copy</source>
             <translation>Копировать</translation>
-        </message>
-        <message>
-            <source>Expand All Folders (except Keep Closed by Expand All)</source>
-            <translation>Развернуть все папки (кроме оставляемых закрытыми)</translation>
         </message>
         <message>
             <source>Screenshot of the Folder Tree…</source>
@@ -1865,8 +1968,8 @@ Ctrl+. — быстрые исправления</translation>
             <translation>Неизвестный шаблон %1.</translation>
         </message>
         <message>
-            <source>No ryte-extension.json or package.json found.</source>
-            <translation>Не найден ryte-extension.json или package.json.</translation>
+            <source>No ryte-extension.json or package.json in %1.</source>
+            <translation>В %1 нет ryte-extension.json или package.json.</translation>
         </message>
         <message>
             <source>%1 is not valid JSON: %2</source>
@@ -4266,6 +4369,14 @@ Decimal: %3</source>
             <translation>Параметры</translation>
         </message>
         <message>
+            <source>Scratch Tabs</source>
+            <translation>Черновые вкладки</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>Рабочая область</translation>
+        </message>
+        <message>
             <source>Preferences: Change a Setting…</source>
             <translation>Параметры: изменить настройку…</translation>
         </message>
@@ -5672,6 +5783,10 @@ Decimal: %3</source>
         <message>
             <source>Ctrl+Shift+N</source>
             <translation>Ctrl+Shift+N</translation>
+        </message>
+        <message>
+            <source>Active File</source>
+            <translation>Активный файл</translation>
         </message>
         <message>
             <source>Copy Path of Active File</source>
@@ -16550,8 +16665,16 @@ Requires %1</source>
             <translation>Из темы</translation>
         </message>
         <message>
-            <source>One entry per line</source>
-            <translation>По одному элементу на строку</translation>
+            <source>Add Item</source>
+            <translation>Добавить элемент</translation>
+        </message>
+        <message>
+            <source>New entry</source>
+            <translation>Новая запись</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Убрать</translation>
         </message>
         <message numerus="yes">
             <source>%n setting(s)</source>

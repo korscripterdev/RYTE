@@ -17,6 +17,105 @@
         </message>
     </context>
     <context>
+        <name>BinaryView</name>
+        <message>
+            <source>Sections</source>
+            <translation>Secciones</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Nombre</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>Dirección</translation>
+        </message>
+        <message>
+            <source>Offset</source>
+            <translation>Desplazamiento</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Tamaño</translation>
+        </message>
+        <message>
+            <source>Flags</source>
+            <translation>Indicadores</translation>
+        </message>
+        <message>
+            <source>Entropy</source>
+            <translation>Entropía</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>Símbolos</translation>
+        </message>
+        <message>
+            <source>Kind</source>
+            <translation>Tipo</translation>
+        </message>
+        <message>
+            <source>Imports</source>
+            <translation>Importaciones</translation>
+        </message>
+        <message>
+            <source>Library</source>
+            <translation>Biblioteca</translation>
+        </message>
+        <message>
+            <source>Exports</source>
+            <translation>Exportaciones</translation>
+        </message>
+        <message>
+            <source>Libraries</source>
+            <translation>Bibliotecas</translation>
+        </message>
+        <message>
+            <source>Strings</source>
+            <translation>Cadenas</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>Tipo</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Texto</translation>
+        </message>
+        <message>
+            <source>Filter</source>
+            <translation>Filtrar</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Copiar</translation>
+        </message>
+        <message>
+            <source>Show in Hex Editor</source>
+            <translation>Mostrar en el editor hex</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>No se pudo leer %1: %2</translation>
+        </message>
+        <message>
+            <source>Entry point %1, image base %2</source>
+            <translation>Punto de entrada %1, base de imagen %2</translation>
+        </message>
+        <message>
+            <source>%1 · %2 sections, %3 symbols, %4 imports, %5 exports</source>
+            <translation>%1 · %2 secciones, %3 símbolos, %4 importaciones, %5 exportaciones</translation>
+        </message>
+        <message>
+            <source>Close to random: packed, compressed or encrypted data</source>
+            <translation>Casi aleatorio: datos empaquetados, comprimidos o cifrados</translation>
+        </message>
+        <message>
+            <source>Showing the first %1 strings</source>
+            <translation>Se muestran las primeras %1 cadenas</translation>
+        </message>
+    </context>
+    <context>
         <name>BreakpointDialog</name>
         <message>
             <source>Breakpoint on Line %1</source>
@@ -1180,6 +1279,14 @@ Ctrl+. para correcciones rápidas</translation>
             <translation>Contraer carpetas</translation>
         </message>
         <message>
+            <source>More Actions…</source>
+            <translation>Más acciones…</translation>
+        </message>
+        <message>
+            <source>Expand All Folders</source>
+            <translation>Expandir todas las carpetas</translation>
+        </message>
+        <message>
             <source>Show Hidden and Excluded Files</source>
             <translation>Mostrar archivos ocultos y excluidos</translation>
         </message>
@@ -1316,10 +1423,6 @@ Ctrl+. para correcciones rápidas</translation>
         <message>
             <source>Copy</source>
             <translation>Copiar</translation>
-        </message>
-        <message>
-            <source>Expand All Folders (except Keep Closed by Expand All)</source>
-            <translation>Expandir todas las carpetas (salvo las que se mantienen cerradas)</translation>
         </message>
         <message>
             <source>Screenshot of the Folder Tree…</source>
@@ -1848,8 +1951,8 @@ Ctrl+. para correcciones rápidas</translation>
             <translation>Plantilla desconocida %1.</translation>
         </message>
         <message>
-            <source>No ryte-extension.json or package.json found.</source>
-            <translation>No se encontró ryte-extension.json ni package.json.</translation>
+            <source>No ryte-extension.json or package.json in %1.</source>
+            <translation>No hay ryte-extension.json ni package.json en %1.</translation>
         </message>
         <message>
             <source>%1 is not valid JSON: %2</source>
@@ -4226,6 +4329,14 @@ Decimal: %3</translation>
             <translation>Preferencias</translation>
         </message>
         <message>
+            <source>Scratch Tabs</source>
+            <translation>Pestañas de borrador</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>Área de trabajo</translation>
+        </message>
+        <message>
             <source>Preferences: Change a Setting…</source>
             <translation>Preferencias: cambiar una opción…</translation>
         </message>
@@ -5623,6 +5734,10 @@ Decimal: %3</translation>
         <message>
             <source>Ctrl+Shift+N</source>
             <translation>Ctrl+Shift+N</translation>
+        </message>
+        <message>
+            <source>Active File</source>
+            <translation>Archivo activo</translation>
         </message>
         <message>
             <source>Copy Path of Active File</source>
@@ -16457,8 +16572,16 @@ Requiere %1</translation>
             <translation>Predeterminado del tema</translation>
         </message>
         <message>
-            <source>One entry per line</source>
-            <translation>Un elemento por línea</translation>
+            <source>Add Item</source>
+            <translation>Agregar elemento</translation>
+        </message>
+        <message>
+            <source>New entry</source>
+            <translation>Nueva entrada</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Quitar</translation>
         </message>
         <message numerus="yes">
             <source>%n setting(s)</source>

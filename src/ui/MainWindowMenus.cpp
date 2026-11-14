@@ -134,20 +134,22 @@ void MainWindow::buildMenus()
 
 	QMenu *file = bar->addMenu(tr("&File"));
 	addCommand(file, QT_TR_NOOP("New File"), QKeySequence::New, [this] { newUntitled(); }, QStringLiteral("file"));
-	addCommand(file, QT_TR_NOOP("New Scratch Tab…"), QKeySequence(), [this] { newScratchTab(); }, QStringLiteral("file-code"));
-	addCommand(file, QT_TR_NOOP("Open Scratch Tab…"), QKeySequence(), [this] { scratchPicker(); }, QStringLiteral("file-code"));
-	addCommand(file, QT_TR_NOOP("Delete Scratch Tab"), QKeySequence(), [this] { deleteScratch(currentCodeTab()); }, QStringLiteral("trash"));
+	QMenu *scratch = file->addMenu(tr("Scratch Tabs"));
+	addCommand(scratch, QT_TR_NOOP("New Scratch Tab…"), QKeySequence(), [this] { newScratchTab(); }, QStringLiteral("file-code"));
+	addCommand(scratch, QT_TR_NOOP("Open Scratch Tab…"), QKeySequence(), [this] { scratchPicker(); }, QStringLiteral("file-code"));
+	addCommand(scratch, QT_TR_NOOP("Delete Scratch Tab"), QKeySequence(), [this] { deleteScratch(currentCodeTab()); }, QStringLiteral("trash"));
 	addCommand(file, QT_TR_NOOP("Open File…"), QKeySequence::Open, [this] { openFileDialog(); }, QStringLiteral("file-code"));
 	addCommand(file, QT_TR_NOOP("Open Folder…"), QKeySequence(tr("Ctrl+K, Ctrl+O")), [this] { openFolderDialog(); }, QStringLiteral("folder-open"));
-	addCommand(file, QT_TR_NOOP("Open Workspace from File…"), QKeySequence(), [this] {
+	QMenu *workspace = file->addMenu(tr("Workspace"));
+	addCommand(workspace, QT_TR_NOOP("Open Workspace from File…"), QKeySequence(), [this] {
 		const QString path = QFileDialog::getOpenFileName(this, tr("Open Workspace from File"), m_root, tr("Workspaces (*.code-workspace)"));
 		if (!path.isEmpty()) {
 			openWorkspaceFile(path);
 		}
 	}, QStringLiteral("folder-open"));
-	addCommand(file, QT_TR_NOOP("Add Folder to Workspace…"), QKeySequence(), [this] { addFolderToWorkspace(); }, QStringLiteral("folder"));
-	addCommand(file, QT_TR_NOOP("Remove Folder from Workspace…"), QKeySequence(), [this] { removeFolderFromWorkspace(); });
-	addCommand(file, QT_TR_NOOP("Save Workspace As…"), QKeySequence(), [this] { saveWorkspaceAs(); });
+	addCommand(workspace, QT_TR_NOOP("Add Folder to Workspace…"), QKeySequence(), [this] { addFolderToWorkspace(); }, QStringLiteral("folder"));
+	addCommand(workspace, QT_TR_NOOP("Remove Folder from Workspace…"), QKeySequence(), [this] { removeFolderFromWorkspace(); });
+	addCommand(workspace, QT_TR_NOOP("Save Workspace As…"), QKeySequence(), [this] { saveWorkspaceAs(); });
 	m_recentMenu = file->addMenu(tr("Open Recent"));
 	rebuildRecentMenu();
 	// Ctrl+R also reloads a browser or HTML preview tab, like in a browser.
@@ -173,23 +175,24 @@ void MainWindow::buildMenus()
 	}, QStringLiteral("check"));
 	addCommand(file, QT_TR_NOOP("Save As…"), QKeySequence(tr("Ctrl+Shift+S")), [this] { saveTab(currentTab(), true); });
 	addCommand(file, QT_TR_NOOP("Save All"), QKeySequence(tr("Ctrl+Alt+S")), [this] { saveAll(); });
-	addCommand(file, QT_TR_NOOP("Copy Path of Active File"), QKeySequence(tr("Shift+Alt+C")), [this] {
+	QMenu *activeFile = file->addMenu(tr("Active File"));
+	addCommand(activeFile, QT_TR_NOOP("Copy Path of Active File"), QKeySequence(tr("Shift+Alt+C")), [this] {
 		if (currentTab() && !currentTab()->filePath().isEmpty()) {
 			FileActions::copyPath(currentTab()->filePath());
 		}
 	}, QStringLiteral("copy"));
-	addCommand(file, QT_TR_NOOP("Copy Relative Path of Active File"), QKeySequence(tr("Ctrl+K, Ctrl+Shift+C")), [this] {
+	addCommand(activeFile, QT_TR_NOOP("Copy Relative Path of Active File"), QKeySequence(tr("Ctrl+K, Ctrl+Shift+C")), [this] {
 		if (currentTab() && !currentTab()->filePath().isEmpty()) {
 			const QString path = currentTab()->filePath();
 			QApplication::clipboard()->setText(m_root.isEmpty() ? QDir::toNativeSeparators(path) : QDir(m_root).relativeFilePath(path));
 		}
 	}, QStringLiteral("copy"));
-	addCommand(file, QT_TR_NOOP("Reveal Active File in File Explorer"), QKeySequence(tr("Shift+Alt+R")), [this] {
+	addCommand(activeFile, QT_TR_NOOP("Reveal Active File in File Explorer"), QKeySequence(tr("Shift+Alt+R")), [this] {
 		if (currentTab() && !currentTab()->filePath().isEmpty()) {
 			FileActions::reveal(currentTab()->filePath());
 		}
 	}, QStringLiteral("folder-open"));
-	addCommand(file, QT_TR_NOOP("Reveal Active File in Explorer View"), QKeySequence(), [this] {
+	addCommand(activeFile, QT_TR_NOOP("Reveal Active File in Explorer View"), QKeySequence(), [this] {
 		if (currentTab() && !currentTab()->filePath().isEmpty()) {
 			showSidePanel(ExplorerPanelIndex);
 			m_explorer->revealFile(currentTab()->filePath());
@@ -215,7 +218,7 @@ void MainWindow::buildMenus()
 			tab->reload();
 		}
 	}, QStringLiteral("undo"));
-	addCommand(file, QT_TR_NOOP("Undo History…"), QKeySequence(), [this] { undoHistoryPicker(); }, QStringLiteral("undo"));
+	addCommand(activeFile, QT_TR_NOOP("Undo History…"), QKeySequence(), [this] { undoHistoryPicker(); }, QStringLiteral("undo"));
 	file->addSeparator();
 	addCommand(file, QT_TR_NOOP("Close Editor"), QKeySequence(tr("Ctrl+W")), [this] { closeTab(currentTab()); }, QStringLiteral("close"));
 	addCommand(file, QT_TR_NOOP("Close Other Editors"), QKeySequence(), [this] { closeOtherTabs(); });
@@ -225,8 +228,8 @@ void MainWindow::buildMenus()
 	addCommand(file, QT_TR_NOOP("Close Folder"), QKeySequence(), [this] { openFolder(QString()); });
 	file->addSeparator();
 	addCommand(file, QT_TR_NOOP("Settings"), QKeySequence(tr("Ctrl+,")), [this] { openSettings(); }, QStringLiteral("settings"));
-	addCommand(file, QT_TR_NOOP("Configure User Snippets"), QKeySequence(), [this] { configureUserSnippets(); }, QStringLiteral("file-code"));
 	QMenu *preferences = file->addMenu(tr("Preferences"));
+	addCommand(preferences, QT_TR_NOOP("Configure User Snippets"), QKeySequence(), [this] { configureUserSnippets(); }, QStringLiteral("file-code"));
 	addCommand(preferences, QT_TR_NOOP("Preferences: Change a Setting…"), QKeySequence(), [this] {
 		m_palette->setPrefixesNext(true);
 		m_palette->setHelpNext(paletteHelpItems());
@@ -251,18 +254,18 @@ void MainWindow::buildMenus()
 		notify(tr("Notifications you hid will show again."), Toast::Success);
 	});
 	if (FileAssociations::supported()) {
-		addCommand(file, QT_TR_NOOP("File Associations…"), QKeySequence(), [this] {
+		addCommand(preferences, QT_TR_NOOP("File Associations…"), QKeySequence(), [this] {
 			FileAssociationsDialog dialog(this);
 			dialog.exec();
 		}, QStringLiteral("file"));
 	}
-	addCommand(file, QT_TR_NOOP("Open Settings (JSON)"), QKeySequence(), [this] {
+	addCommand(preferences, QT_TR_NOOP("Open Settings (JSON)"), QKeySequence(), [this] {
 		openSettings();
 		if (auto *page = qobject_cast<SettingsPage *>(currentTab())) {
 			emit page->openFileRequested(Settings::filePath());
 		}
 	}, QStringLiteral("settings"));
-	addCommand(file, QT_TR_NOOP("Open Workspace Settings (JSON)"), QKeySequence(), [this] {
+	addCommand(preferences, QT_TR_NOOP("Open Workspace Settings (JSON)"), QKeySequence(), [this] {
 		const QString path = Settings::workspaceSettingsPath();
 		if (path.isEmpty()) {
 			notify(tr("Open a folder first: workspace settings live in its .vscode folder."), 1);
@@ -277,9 +280,9 @@ void MainWindow::buildMenus()
 		}
 		openFile(path);
 	}, QStringLiteral("settings"));
-	addCommand(file, QT_TR_NOOP("Open Keyboard Shortcuts"), QKeySequence(tr("Ctrl+K, Ctrl+S")), [this] { openKeybindings(); }, QStringLiteral("settings"));
-	addCommand(file, QT_TR_NOOP("Open Keyboard Shortcuts (JSON)"), QKeySequence(), [this] { openFile(Keybindings::filePath()); }, QStringLiteral("settings"));
-	addCommand(file, QT_TR_NOOP("Theme Studio"), QKeySequence(tr("Ctrl+K, Ctrl+T")), [this] { openThemeStudio(); }, QStringLiteral("palette"));
+	addCommand(preferences, QT_TR_NOOP("Open Keyboard Shortcuts"), QKeySequence(tr("Ctrl+K, Ctrl+S")), [this] { openKeybindings(); }, QStringLiteral("settings"));
+	addCommand(preferences, QT_TR_NOOP("Open Keyboard Shortcuts (JSON)"), QKeySequence(), [this] { openFile(Keybindings::filePath()); }, QStringLiteral("settings"));
+	addCommand(preferences, QT_TR_NOOP("Theme Studio"), QKeySequence(tr("Ctrl+K, Ctrl+T")), [this] { openThemeStudio(); }, QStringLiteral("palette"));
 	file->addSeparator();
 	QAction *quit = addCommand(file, QT_TR_NOOP("Exit"), QKeySequence::Quit, [this] { close(); });
 	quit->setMenuRole(QAction::QuitRole);

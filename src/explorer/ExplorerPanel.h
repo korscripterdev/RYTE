@@ -50,6 +50,7 @@ private:
 	QString m_sort;
 };
 
+class QAction;
 class QMenu;
 class QSplitter;
 class QToolButton;
@@ -124,8 +125,8 @@ private:
 	void setExpandedRecursively(Root *root, const QModelIndex &index, bool expand);
 	void expandAll(Root *root, const QModelIndex &index); // every folder below, except explorer.expandAllExclude
 	void showSortMenu();
-	QToolButton *m_hiddenToggle = nullptr;
-	QToolButton *m_revealToggle = nullptr;
+	QAction *m_hiddenToggle = nullptr;
+	QAction *m_revealToggle = nullptr;
 	QWidget *m_actionBar = nullptr;
 	QLabel *m_actionLabel = nullptr;
 	QToolButton *m_compareSelected = nullptr;

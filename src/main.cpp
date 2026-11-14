@@ -53,7 +53,10 @@ public:
 
 	int styleHint(StyleHint hint, const QStyleOption *option, const QWidget *widget, QStyleHintReturn *returnData) const override
 	{
-		if (hint == QStyle::SH_Menu_Scrollable || hint == QStyle::SH_ComboBox_Popup) {
+		if (hint == QStyle::SH_Menu_Scrollable) {
+			return 1; // a menu taller than the screen scrolls instead of splitting into columns
+		}
+		if (hint == QStyle::SH_ComboBox_Popup) {
 			return 0;
 		}
 		return QProxyStyle::styleHint(hint, option, widget, returnData);

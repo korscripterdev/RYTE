@@ -35,6 +35,16 @@ find_package(Qt6 6.7 QUIET COMPONENTS Sql)
 # Unit tests (tests/). Optional.
 find_package(Qt6 6.7 QUIET COMPONENTS Test)
 
+# Xcode 26's macOS SDK no longer has the AGL framework, which Qt before 6.9 still links for
+# OpenGL. RYTE never uses AGL, so leave it out (no effect on SDKs that still have it).
+if(APPLE AND TARGET WrapOpenGL::WrapOpenGL)
+	get_target_property(RYTE_GL_LIBS WrapOpenGL::WrapOpenGL INTERFACE_LINK_LIBRARIES)
+	if(RYTE_GL_LIBS)
+		list(FILTER RYTE_GL_LIBS EXCLUDE REGEX "AGL")
+		set_target_properties(WrapOpenGL::WrapOpenGL PROPERTIES INTERFACE_LINK_LIBRARIES "${RYTE_GL_LIBS}")
+	endif()
+endif()
+
 qt_standard_project_setup()
 
 # ---------------------------------------------------------------------------

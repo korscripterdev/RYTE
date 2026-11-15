@@ -59,7 +59,24 @@ jobs:
           ryte --version
           QT_QPA_PLATFORM=offscreen ryte-gui --version
 
+      # The cross-platform zip collects the files through the Actions cache: it does not count
+      # against the artifact storage quota.
+      - name: Hand the files to the cross-platform zip
+        if: github.workflow == 'Cross-platform build'
+        shell: bash
+        run: mkdir -p out/debian && cp dist/ryte_*_amd64.deb dist/RYTE-linux-x64.tar.gz out/debian/
+
+      - name: Save for the cross-platform zip
+        if: github.workflow == 'Cross-platform build'
+        uses: actions/cache/save@v4
+        with:
+          path: out/debian
+          key: ryte-out-debian-${{ github.run_id }}
+          enableCrossOsArchive: true
+
+      # A full artifact store (Actions storage quota) must not fail a build that worked.
       - name: Upload artifact
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           retention-days: 7

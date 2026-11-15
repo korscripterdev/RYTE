@@ -32,21 +32,41 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download the builds
-        uses: actions/download-artifact@v4
+      - name: Files from the macos build
+        uses: actions/cache/restore@v4
         with:
-          path: artifacts
+          path: out/macos
+          key: ryte-out-macos-${{ github.run_id }}
+          enableCrossOsArchive: true
+          fail-on-cache-miss: true
+
+      - name: Files from the windows build
+        uses: actions/cache/restore@v4
+        with:
+          path: out/windows
+          key: ryte-out-windows-${{ github.run_id }}
+          enableCrossOsArchive: true
+          fail-on-cache-miss: true
+
+      - name: Files from the debian build
+        uses: actions/cache/restore@v4
+        with:
+          path: out/debian
+          key: ryte-out-debian-${{ github.run_id }}
+          enableCrossOsArchive: true
+          fail-on-cache-miss: true
+
 
       - name: Assemble
         run: |
           VERSION=$(sed -n 's/^\s*VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt | head -1)
           OUT="RYTE-$VERSION"
           mkdir -p "$OUT/macOS" "$OUT/Windows" "$OUT/Debian"
-          cp artifacts/RYTE-macOS-universal/* "$OUT/macOS/"
+          cp out/macos/* "$OUT/macOS/"
           mv "$OUT/macOS/ryte-macos-universal" "$OUT/macOS/ryte"
           chmod +x "$OUT/macOS/ryte"
-          cp artifacts/RYTE-windows-x64/* "$OUT/Windows/"
-          cp artifacts/RYTE-debian-x64/* "$OUT/Debian/"
+          cp out/windows/* "$OUT/Windows/"
+          cp out/debian/* "$OUT/Debian/"
           cat > "$OUT/README.txt" <<EOF
           RYTE $VERSION — desktop app (GUI) and terminal edition (ryte) for every platform.
 
@@ -73,6 +93,7 @@ jobs:
           echo "ZIP=$OUT-all-platforms.zip" >> "$GITHUB_ENV"
 
       - name: Upload
+        continue-on-error: true # see the note on the platform builds' uploads
         uses: actions/upload-artifact@v4
         with:
           retention-days: 7

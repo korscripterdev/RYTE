@@ -201,7 +201,6 @@ S("editor.gotoDefinitionWithCtrlClick", "bool", True, "Ctrl+Click Goes to Defini
 category("AI")
 S("ai.inlineSuggest.provider", "enum", "off", "AI Inline Suggestions", "Ask an AI model for inline suggestions as well. Claude sends the code around the caret to Anthropic; Ollama runs a model on this computer.",
   options=[("off", "Off"), ("anthropic", "Claude (Anthropic API)"), ("ollama", "Ollama (local model)")])
-S("ai.anthropic.apiKey", "string", "", "Anthropic API Key", "Key for the Claude API (console.anthropic.com). When empty, the ANTHROPIC_API_KEY environment variable is used.", secret=True)
 S("ai.anthropic.model", "enum", "claude-opus-5-5", "Claude Model", "Model used for Claude inline suggestions. Haiku answers fastest; Opus writes the best code.",
   options=[("claude-opus-5-5", "Claude Opus 5.5"), ("claude-sonnet-5-5", "Claude Sonnet 5.5"), ("claude-haiku-4-5", "Claude Haiku 4.5")])
 S("ai.ollama.url", "string", "http://localhost:11434", "Ollama Address", "Where the Ollama server runs.")

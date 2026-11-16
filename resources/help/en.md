@@ -369,7 +369,7 @@ While you type, RYTE shows what probably comes next as **gray ghost text** after
 
 The suggestions come from the code itself — no internet needed: a line that repeats a nearby pattern with the names changed (`user.age = 4;` above, typing `user.email =` suggests ` 4;`), whole blocks that repeat, and a small model learned from the open files. Language servers that offer inline completions are asked too.
 
-**AI suggestions (optional)**: in Settings › AI, choose **Claude** (enter an Anthropic API key; the code around the cursor is sent to Anthropic) or **Ollama** (a code model running on your computer, nothing leaves it). AI suggestions appear after a short pause and are listed first.
+**AI suggestions (optional)**: in Settings › AI, choose **Claude** (set the ANTHROPIC_API_KEY environment variable; the code around the cursor is sent to Anthropic) or **Ollama** (a code model running on your computer, nothing leaves it). AI suggestions appear after a short pause and are listed first.
 
 ## Languages and snippets
 

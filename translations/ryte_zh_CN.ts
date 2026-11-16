@@ -3480,8 +3480,8 @@ Decimal: %3</source>
     <context>
         <name>InlineCompletion::AiProvider</name>
         <message>
-            <source>Add an Anthropic API key in Settings › AI to use Claude for inline suggestions.</source>
-            <translation>要使用 Claude 提供内联建议，请在 设置 › AI 中添加 Anthropic API 密钥。</translation>
+            <source>Set the ANTHROPIC_API_KEY environment variable to use Claude for inline suggestions.</source>
+            <translation>要在内联建议中使用 Claude，请设置环境变量 ANTHROPIC_API_KEY。</translation>
         </message>
         <message>
             <source>Asking %1…</source>
@@ -15834,14 +15834,6 @@ Requires %1</source>
         <message>
             <source>Ollama (local model)</source>
             <translation>Ollama (本地模型)</translation>
-        </message>
-        <message>
-            <source>Anthropic API Key</source>
-            <translation>Anthropic API 密钥</translation>
-        </message>
-        <message>
-            <source>Key for the Claude API (console.anthropic.com). When empty, the ANTHROPIC_API_KEY environment variable is used.</source>
-            <translation>Claude API 的密钥 (console.anthropic.com)。为空时使用 ANTHROPIC_API_KEY 环境变量。</translation>
         </message>
         <message>
             <source>Claude Model</source>

@@ -322,8 +322,6 @@
 	QT_TRANSLATE_NOOP("Settings", "Ask an AI model for inline suggestions as well. Claude sends the code around the caret to Anthropic; Ollama runs a model on this computer."),
 	QT_TRANSLATE_NOOP("Settings", "Claude (Anthropic API)"),
 	QT_TRANSLATE_NOOP("Settings", "Ollama (local model)"),
-	QT_TRANSLATE_NOOP("Settings", "Anthropic API Key"),
-	QT_TRANSLATE_NOOP("Settings", "Key for the Claude API (console.anthropic.com). When empty, the ANTHROPIC_API_KEY environment variable is used."),
 	QT_TRANSLATE_NOOP("Settings", "Claude Model"),
 	QT_TRANSLATE_NOOP("Settings", "Model used for Claude inline suggestions. Haiku answers fastest; Opus writes the best code."),
 	QT_TRANSLATE_NOOP("Settings", "Claude Opus 5.5"),

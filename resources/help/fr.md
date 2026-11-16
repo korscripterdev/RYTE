@@ -369,7 +369,7 @@ Pendant la frappe, RYTE affiche la suite probable en **texte fantôme gris** apr
 
 Les suggestions viennent du code lui-même, sans internet : une ligne qui répète un motif voisin avec les noms changés (avec `user.age = 4;` au-dessus, taper `user.email =` suggère ` 4;`), des blocs entiers qui se répètent et un petit modèle appris à partir des fichiers ouverts. Les serveurs de langage qui proposent des complétions inline sont aussi interrogés.
 
-**Suggestions par IA (facultatif)** : dans Paramètres › IA, choisissez **Claude** (saisissez une clé d'API Anthropic ; le code autour du curseur est envoyé à Anthropic) ou **Ollama** (un modèle de code sur votre ordinateur ; rien ne sort). Les suggestions de l'IA apparaissent après une courte pause et passent en premier.
+**Suggestions par IA (facultatif)** : dans Paramètres › IA, choisissez **Claude** (définissez la variable d’environnement ANTHROPIC_API_KEY ; le code autour du curseur est envoyé à Anthropic) ou **Ollama** (un modèle de code sur votre ordinateur ; rien ne sort). Les suggestions de l'IA apparaissent après une courte pause et passent en premier.
 
 ## Langages et extraits
 

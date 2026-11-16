@@ -271,6 +271,12 @@ void MainWindow::runCurrentFile()
 	if (Settings::boolValue("run.saveBeforeRun")) {
 		saveTab(tab);
 	}
+	// Web pages and Markdown "run" as the live preview beside the editor.
+	const QString suffix = QFileInfo(tab->filePath()).suffix().toLower();
+	if (QStringList { QStringLiteral("html"), QStringLiteral("htm"), QStringLiteral("xhtml"), QStringLiteral("md"), QStringLiteral("markdown") }.contains(suffix)) {
+		openMarkdownPreview();
+		return;
+	}
 	QString cwd;
 	QString command = ProjectTools::runFileCommand(tab->filePath(), m_root, &cwd);
 	if (command.isEmpty()) {

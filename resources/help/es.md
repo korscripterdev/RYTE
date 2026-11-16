@@ -369,7 +369,7 @@ Mientras escribes, RYTE muestra lo que probablemente sigue como **texto fantasma
 
 Las sugerencias salen del propio código, sin internet: una línea que repite un patrón cercano con los nombres cambiados (con `user.age = 4;` arriba, al escribir `user.email =` se sugiere ` 4;`), bloques enteros que se repiten y un pequeño modelo aprendido de los archivos abiertos. También se consulta a los servidores de lenguaje que ofrecen completados en línea.
 
-**Sugerencias con IA (opcional)**: en Configuración › IA elige **Claude** (introduce una clave de API de Anthropic; el código alrededor del cursor se envía a Anthropic) u **Ollama** (un modelo de código en tu equipo; nada sale de él). Las sugerencias de IA aparecen tras una breve pausa y van primero.
+**Sugerencias con IA (opcional)**: en Configuración › IA elige **Claude** (define la variable de entorno ANTHROPIC_API_KEY; el código alrededor del cursor se envía a Anthropic) u **Ollama** (un modelo de código en tu equipo; nada sale de él). Las sugerencias de IA aparecen tras una breve pausa y van primero.
 
 ## Lenguajes y fragmentos
 

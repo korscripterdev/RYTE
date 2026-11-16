@@ -1310,14 +1310,6 @@
 					]
 				},
 				{
-					"key": "ai.anthropic.apiKey",
-					"type": "string",
-					"default": "",
-					"title": "Anthropic API Key",
-					"description": "Key for the Claude API (console.anthropic.com). When empty, the ANTHROPIC_API_KEY environment variable is used.",
-					"secret": true
-				},
-				{
 					"key": "ai.anthropic.model",
 					"type": "enum",
 					"default": "claude-opus-5-5",

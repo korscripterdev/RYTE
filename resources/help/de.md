@@ -369,7 +369,7 @@ Beim Tippen zeigt RYTE, was wahrscheinlich als Nächstes kommt, als **grauen Gei
 
 Die Vorschläge stammen aus dem Code selbst — ohne Internet: eine Zeile, die ein nahes Muster mit geänderten Namen wiederholt (mit `user.age = 4;` darüber schlägt `user.email =` ` 4;` vor), ganze Blöcke, die sich wiederholen, und ein kleines Modell, das aus den geöffneten Dateien lernt. Sprachserver mit Inline-Vervollständigung werden ebenfalls gefragt.
 
-**KI-Vorschläge (optional)**: Wähle unter Einstellungen › KI **Claude** (Anthropic-API-Schlüssel eingeben; der Code um den Cursor wird an Anthropic gesendet) oder **Ollama** (ein Code-Modell auf deinem Computer; nichts verlässt ihn). KI-Vorschläge erscheinen nach einer kurzen Pause und stehen an erster Stelle.
+**KI-Vorschläge (optional)**: Wähle unter Einstellungen › KI **Claude** (Umgebungsvariable ANTHROPIC_API_KEY setzen; der Code um den Cursor wird an Anthropic gesendet) oder **Ollama** (ein Code-Modell auf deinem Computer; nichts verlässt ihn). KI-Vorschläge erscheinen nach einer kurzen Pause und stehen an erster Stelle.
 
 ## Sprachen und Snippets
 

@@ -3404,6 +3404,7 @@
 	"Sessions: Switch…": "Sitzungen: Wechseln…",
 	"Set Interval": "setInterval",
 	"Set Timeout": "setTimeout",
+	"Set the ANTHROPIC_API_KEY environment variable to use Claude for inline suggestions.": "Setze die Umgebungsvariable ANTHROPIC_API_KEY, um Claude für Inline-Vorschläge zu nutzen.",
 	"Setting": "Einstellung",
 	"Setting and value, e.g. tab size 2": "Einstellung und Wert, z. B. tab size 2",
 	"Settings": "Einstellungen",

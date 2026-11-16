@@ -3317,6 +3317,7 @@
 	"Sessions: Switch…": "セッション: 切り替え…",
 	"Set Interval": "setInterval",
 	"Set Timeout": "setTimeout",
+	"Set the ANTHROPIC_API_KEY environment variable to use Claude for inline suggestions.": "インライン候補に Claude を使うには、環境変数 ANTHROPIC_API_KEY を設定してください。",
 	"Setting": "設定",
 	"Setting and value, e.g. tab size 2": "設定と値。例: tab size 2",
 	"Settings": "設定",

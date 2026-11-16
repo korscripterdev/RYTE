@@ -457,12 +457,9 @@ void AiProvider::complete(const QString &languageId, const QString &fileName, co
 	bool anthropic = false;
 	if (provider == QLatin1String("anthropic")) {
 		anthropic = true;
-		QString key = Settings::stringValue("ai.anthropic.apiKey").trimmed();
+		const QString key = qEnvironmentVariable("ANTHROPIC_API_KEY").trimmed();
 		if (key.isEmpty()) {
-			key = qEnvironmentVariable("ANTHROPIC_API_KEY");
-		}
-		if (key.isEmpty()) {
-			callback(QString(), tr("Add an Anthropic API key in Settings › AI to use Claude for inline suggestions."));
+			callback(QString(), tr("Set the ANTHROPIC_API_KEY environment variable to use Claude for inline suggestions."));
 			return;
 		}
 		const QString model = Settings::stringValue("ai.anthropic.model").trimmed();

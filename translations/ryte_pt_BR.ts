@@ -3512,8 +3512,8 @@ Decimal: %3</translation>
     <context>
         <name>InlineCompletion::AiProvider</name>
         <message>
-            <source>Add an Anthropic API key in Settings › AI to use Claude for inline suggestions.</source>
-            <translation>Adicione uma chave de API da Anthropic em Configurações › IA para usar o Claude nas sugestões embutidas.</translation>
+            <source>Set the ANTHROPIC_API_KEY environment variable to use Claude for inline suggestions.</source>
+            <translation>Defina a variável de ambiente ANTHROPIC_API_KEY para usar o Claude nas sugestões em linha.</translation>
         </message>
         <message>
             <source>Asking %1…</source>
@@ -15927,14 +15927,6 @@ Requer %1</translation>
         <message>
             <source>Ollama (local model)</source>
             <translation>Ollama (modelo local)</translation>
-        </message>
-        <message>
-            <source>Anthropic API Key</source>
-            <translation>Chave de API da Anthropic</translation>
-        </message>
-        <message>
-            <source>Key for the Claude API (console.anthropic.com). When empty, the ANTHROPIC_API_KEY environment variable is used.</source>
-            <translation>Chave da API do Claude (console.anthropic.com). Vazia, usa a variável de ambiente ANTHROPIC_API_KEY.</translation>
         </message>
         <message>
             <source>Claude Model</source>

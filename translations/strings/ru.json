@@ -3491,6 +3491,7 @@
 	"Sessions: Switch…": "Сеансы: переключить…",
 	"Set Interval": "setInterval",
 	"Set Timeout": "setTimeout",
+	"Set the ANTHROPIC_API_KEY environment variable to use Claude for inline suggestions.": "Задайте переменную окружения ANTHROPIC_API_KEY, чтобы использовать Claude для встроенных подсказок.",
 	"Setting": "Параметр",
 	"Setting and value, e.g. tab size 2": "Настройка и значение, например tab size 2",
 	"Settings": "Параметры",

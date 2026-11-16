@@ -369,7 +369,7 @@ Enquanto você digita, o RYTE mostra o que provavelmente vem a seguir como **tex
 
 As sugestões vêm do próprio código, sem internet: uma linha que repete um padrão próximo com os nomes trocados (com `user.age = 4;` acima, digitar `user.email =` sugere ` 4;`), blocos inteiros que se repetem e um pequeno modelo aprendido com os arquivos abertos. Servidores de linguagem que oferecem conclusões embutidas também são consultados.
 
-**Sugestões por IA (opcional)**: em Configurações › IA, escolha **Claude** (informe uma chave de API da Anthropic; o código em volta do cursor é enviado à Anthropic) ou **Ollama** (um modelo de código no seu computador; nada sai dele). As sugestões da IA aparecem após uma breve pausa e vêm primeiro.
+**Sugestões por IA (opcional)**: em Configurações › IA, escolha **Claude** (defina a variável de ambiente ANTHROPIC_API_KEY; o código em volta do cursor é enviado à Anthropic) ou **Ollama** (um modelo de código no seu computador; nada sai dele). As sugestões da IA aparecem após uma breve pausa e vêm primeiro.
 
 ## Linguagens e snippets
 

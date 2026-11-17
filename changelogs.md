@@ -22,6 +22,12 @@
 - *Claude 모델* 설정은 고정 목록 대신 직접 입력합니다. 설정 624개.
 - 테스트 `tst_ai`: 두 API 방식의 요청·스트리밍 해석·도구 호출 조립, 스킬 머리말, 키체인 저장. macOS 키체인이 ASCII가 아닌 값을 16진수로 돌려주는 문제를 찾아 Base64로 저장하게 고쳤습니다.
 
+### 빌드 도구
+- `build-tools/`: 설정 파일 `build.yml` 하나(공통·Windows·macOS·Debian 구역)와 더블클릭 실행기 `windows-build.cmd`, `macos-build.command`, `debian-build.sh`.
+- 빌드 메뉴 `ryte-build`(Rust): 아스키아트 BUILD 아래 1번은 빌드, 2번부터는 빌드 종류·Qt 폴더·Qt 버전·터미널판·JavaScript 확장·WOFF2·WebEngine·PDF·멀티미디어·SQL·단위 테스트·패키지·빌드 폴더 비우기·동시 작업 수·추가 CMake 인자·(macOS) 유니버설·서명·공증을 번호로 바꿉니다. 바꾼 값은 `build.yml`에 주석을 지키며 저장합니다. 10개 언어.
+- 빌드 전에 필요한 도구(컴파일러, CMake, Ninja, Git, Rust, Python, Qt, 패키지 도구)를 확인하고, 없으면 y/n으로 물어 winget·Homebrew·apt·aqtinstall·rustup으로 설치합니다. 자동 설치할 수 없으면 설치 방법을 알려 줍니다.
+- 빌드 메뉴로 macOS에서 설정 → 빌드 → 단위 테스트 9개까지 실제로 돌려 확인했습니다. 실행기는 메뉴가 없으면 cargo로 한 번 컴파일하고, Rust가 없으면 설치할지 묻습니다.
+
 ---
 
 ## 0.19.0 — 2026-11-14

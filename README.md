@@ -60,6 +60,8 @@ Requirements: CMake ≥ 3.21, Ninja, Qt ≥ 6.5 (6.8 recommended), and a C++20 c
 Optional Qt modules: Qt Multimedia (audio/video), Qt Image Formats, Qt PDF (PDF viewer), and Qt WebEngine with Qt WebChannel and Qt Positioning (HTML preview and web browser). Features whose module is missing are left out of the build.
 The first configure downloads brotli and woff2 (for `.woff2` support); pass `-DRYTE_WOFF2=OFF` to skip them.
 
+**The build menu** (any OS): double-click `build-tools/windows-build.cmd`, `build-tools/macos-build.command` or run `build-tools/debian-build.sh`. Press **1** to build; the other numbers change the settings in `build-tools/build.yml` (build type, Qt folder, which modules, tests, packaging, signing …). Missing tools are found first and installed on a yes (winget, Homebrew, apt, aqtinstall for Qt, rustup), or the menu says how to install them by hand. The menu itself is a small Rust program, compiled once on first use.
+
 **Windows** (sets up the MSVC environment for you):
 
 ```powershell

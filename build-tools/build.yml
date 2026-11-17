@@ -1,0 +1,31 @@
+# RYTE build settings. The build menu (windows-build.cmd, macos-build.command, debian-build.sh)
+# reads this file and saves your choices back into it; you can also edit it by hand.
+# The "common" section applies everywhere; each OS section adds what only that OS has.
+
+common:
+  build_type: Release          # Release, Debug or RelWithDebInfo
+  terminal_edition: true       # also build `ryte`, the terminal edition (needs Rust)
+  extension_host: true         # JavaScript extensions (downloads QuickJS on the first build)
+  woff2: true                  # .woff2 fonts in the font viewer (downloads brotli and woff2)
+  web_engine: true             # HTML preview and web browser (Qt WebEngine)
+  pdf: true                    # PDF viewer (Qt PDF)
+  multimedia: true             # audio and video (Qt Multimedia)
+  sql: true                    # SQLite browser (Qt SQL)
+  tests: true                  # build and run the unit tests after building
+  package: false               # make the installer / disk image / .deb afterwards
+  clean: false                 # delete the build folder before building
+  jobs: 0                      # parallel compile jobs; 0 uses every core
+  qt_version: 6.8.3            # Qt version installed when Qt is missing
+  extra_cmake_args: []         # more options for CMake, e.g. ["-DRYTE_INSTALLER=OFF"]
+
+windows:
+  qt: C:/Qt/6.8.3/msvc2022_64  # Qt for MSVC 2022, 64-bit
+
+macos:
+  qt: ~/Qt/6.8.3/macos         # or the Homebrew Qt: /opt/homebrew/opt/qt
+  universal: false             # one app for Apple silicon and Intel (arm64 + x86_64)
+  sign_identity: ""            # "Developer ID Application: …"; empty signs ad hoc
+  notary_profile: ""           # notarytool keychain profile; empty skips notarization
+
+debian:
+  qt: ~/Qt/6.8.3/gcc_64        # Qt for Linux; Debian's own Qt 6.4 is too old

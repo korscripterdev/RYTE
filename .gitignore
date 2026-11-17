@@ -30,3 +30,7 @@ aqtinstall.log
 
 # Rust build output (cli/)
 /cli/target/
+
+# Personal CTF scripts kept out of the repository
+*.sage
+*.sage.py

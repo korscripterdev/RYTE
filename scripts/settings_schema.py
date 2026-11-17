@@ -199,10 +199,25 @@ S("editor.gotoDefinitionWithCtrlClick", "bool", True, "Ctrl+Click Goes to Defini
 
 # ---------------------------------------------------------------------------
 category("AI")
+S("ai.enabled", "bool", True, "AI Features", "Turn every AI feature on or off: the AI chat, AI inline suggestions, MCP servers and the AI command-line tools.")
+S("ai.providers", "json", [], "AI Providers", "Services the AI chat can use: id, name, kind (\"openai\" for any OpenAI-compatible API, or \"anthropic\"), baseUrl, model, keyEnv. Empty uses the built-in list: Anthropic, OpenAI, Google AI Studio, OpenRouter, NVIDIA NIM, xAI and Ollama. API keys are kept in the system keychain (AI: Set API Key…), not here.")
+S("ai.chat.provider", "string", "anthropic", "Chat Provider", "Id of the provider the AI chat uses (see AI Providers).")
+S("ai.chat.systemPrompt", "string", "You are the coding assistant inside RYTE, a code editor. Answer briefly and precisely, show code in fenced blocks with the language, and use the tools to read the user's files instead of guessing.", "System Prompt", "Instructions given to the model before every chat. RYTE adds the folder, the open file and the available skills after it.")
+S("ai.chat.temperature", "double", -1.0, "Temperature", "Randomness of answers from 0 to 2. -1 leaves it to the model (some models only accept their default).", min=-1, max=2, step=0.1)
+S("ai.chat.maxTokens", "int", 8192, "Maximum Answer Length", "The most tokens one answer may use.", min=256, max=200000)
+S("ai.chat.includeActiveFile", "bool", True, "Include the Open File", "Tell the model which file is open and what is selected in it.")
+S("ai.chat.tools", "bool", True, "Let the AI Use Tools", "The model may read files in the folder, list and search them, load skills and call MCP tools. Writing files and running commands always ask you first.")
+S("ai.chat.saveHistory", "bool", True, "Save Chat History", "Keep chats in RYTE's data folder so they can be reopened from the history.")
+S("ai.skills.folders", "list", [], "Extra Skill Folders", "More folders with skills (each skill a folder with SKILL.md). The workspace's .claude/skills and .ryte/skills, ~/.claude/skills and RYTE's own skills folder are always read.")
+S("ai.mcp.servers", "json", {}, "MCP Servers", "Model Context Protocol servers, as in Claude Desktop: { \"name\": { \"command\": \"npx\", \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \"/path\"], \"env\": {} } }. Their tools are offered to the model.")
+S("ai.cli.tools", "json", [
+  {"name": "Claude Code", "command": "claude", "install": "npm install -g @anthropic-ai/claude-code"},
+  {"name": "Gemini CLI", "command": "gemini", "install": "npm install -g @google/gemini-cli"},
+  {"name": "Codex CLI", "command": "codex", "install": "npm install -g @openai/codex"},
+], "AI Command-Line Tools", "AI tools that run in the terminal (AI: Open … in Terminal): name, command, and the command that installs it.")
 S("ai.inlineSuggest.provider", "enum", "off", "AI Inline Suggestions", "Ask an AI model for inline suggestions as well. Claude sends the code around the caret to Anthropic; Ollama runs a model on this computer.",
   options=[("off", "Off"), ("anthropic", "Claude (Anthropic API)"), ("ollama", "Ollama (local model)")])
-S("ai.anthropic.model", "enum", "claude-opus-5-5", "Claude Model", "Model used for Claude inline suggestions. Haiku answers fastest; Opus writes the best code.",
-  options=[("claude-opus-5-5", "Claude Opus 5.5"), ("claude-sonnet-5-5", "Claude Sonnet 5.5"), ("claude-haiku-4-5", "Claude Haiku 4.5")])
+S("ai.anthropic.model", "string", "", "Claude Model", "Model id used for Claude inline suggestions, e.g. a Haiku model for speed. Empty uses the model chosen for Anthropic in the AI chat.")
 S("ai.ollama.url", "string", "http://localhost:11434", "Ollama Address", "Where the Ollama server runs.")
 S("ai.ollama.model", "string", "qwen2.5-coder:1.5b", "Ollama Model", "A code model that supports fill-in-the-middle, installed with 'ollama pull'.")
 S("ai.inlineSuggest.delay", "int", 700, "AI Suggestion Delay", "Milliseconds after typing before the AI model is asked.", min=100, max=5000)

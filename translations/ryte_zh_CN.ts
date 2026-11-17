@@ -2,6 +2,244 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_CN">
     <context>
+        <name>Ai</name>
+        <message>
+            <source>Choose a model for %1 first (type its name or press the list button).</source>
+            <translation>请先为 %1 选择模型(输入名称或按列表按钮)。</translation>
+        </message>
+        <message>
+            <source>No API key for %1. Use AI: Set API Key… or set %2.</source>
+            <translation>%1 没有 API 密钥。请使用 AI: 设置 API 密钥… 或设置 %2。</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiChatPanel</name>
+        <message>
+            <source>AI features are turned off.</source>
+            <translation>AI 功能已关闭。</translation>
+        </message>
+        <message>
+            <source>Open AI Settings</source>
+            <translation>打开 AI 设置</translation>
+        </message>
+        <message>
+            <source>AI CHAT</source>
+            <translation>AI 聊天</translation>
+        </message>
+        <message>
+            <source>New Chat</source>
+            <translation>新聊天</translation>
+        </message>
+        <message>
+            <source>Chat History</source>
+            <translation>聊天记录</translation>
+        </message>
+        <message>
+            <source>AI Settings</source>
+            <translation>AI 设置</translation>
+        </message>
+        <message>
+            <source>Model (type or list)</source>
+            <translation>模型(输入或列表)</translation>
+        </message>
+        <message>
+            <source>List the provider's models</source>
+            <translation>列出提供方的模型</translation>
+        </message>
+        <message>
+            <source>Ask anything · / for commands and skills · Enter sends, Shift+Enter new line</source>
+            <translation>随便问 · / 调出命令和技能 · Enter 发送，Shift+Enter 换行</translation>
+        </message>
+        <message>
+            <source>Tell the AI about the open file and selection</source>
+            <translation>把打开的文件和选区告诉 AI</translation>
+        </message>
+        <message>
+            <source>Send</source>
+            <translation>发送</translation>
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation>已停止</translation>
+        </message>
+        <message>
+            <source>MCP: %1/%2 ready</source>
+            <translation>MCP: %1/%2 就绪</translation>
+        </message>
+        <message>
+            <source>Asking %1 for its models…</source>
+            <translation>正在向 %1 查询模型…</translation>
+        </message>
+        <message>
+            <source>Could not list models: %1</source>
+            <translation>无法列出模型: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n model(s)</source>
+            <translation>
+                <numerusform>%n 个模型</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Start a new chat</source>
+            <translation>开始新聊天</translation>
+        </message>
+        <message>
+            <source>Earlier chats</source>
+            <translation>之前的聊天</translation>
+        </message>
+        <message>
+            <source>Use a model: /model &lt;name&gt;</source>
+            <translation>使用模型: /model &lt;名称&gt;</translation>
+        </message>
+        <message>
+            <source>Use a provider: /provider &lt;id&gt;</source>
+            <translation>使用提供方: /provider &lt;id&gt;</translation>
+        </message>
+        <message>
+            <source>Edit the system prompt</source>
+            <translation>编辑系统提示词</translation>
+        </message>
+        <message>
+            <source>List the skills</source>
+            <translation>列出技能</translation>
+        </message>
+        <message>
+            <source>MCP servers and their tools</source>
+            <translation>MCP 服务器及其工具</translation>
+        </message>
+        <message>
+            <source>Set the API key of this provider</source>
+            <translation>设置此提供方的 API 密钥</translation>
+        </message>
+        <message>
+            <source>Save this chat as Markdown</source>
+            <translation>将此聊天保存为 Markdown</translation>
+        </message>
+        <message>
+            <source>What the chat can do</source>
+            <translation>聊天能做什么</translation>
+        </message>
+        <message>
+            <source>Skill: %1</source>
+            <translation>技能: %1</translation>
+        </message>
+        <message>
+            <source>AI features are turned off in Settings › AI.</source>
+            <translation>AI 功能已在 设置 › AI 中关闭。</translation>
+        </message>
+        <message>
+            <source>Model: %1</source>
+            <translation>模型: %1</translation>
+        </message>
+        <message>
+            <source>Providers: %1</source>
+            <translation>提供方: %1</translation>
+        </message>
+        <message>
+            <source>Provider: %1</source>
+            <translation>提供方: %1</translation>
+        </message>
+        <message>
+            <source>No skills yet. Put a folder with a SKILL.md in %1 or ~/.claude/skills.</source>
+            <translation>还没有技能。把含 SKILL.md 的文件夹放到 %1 或 ~/.claude/skills。</translation>
+        </message>
+        <message>
+            <source>not running (%1)</source>
+            <translation>未运行 (%1)</translation>
+        </message>
+        <message>
+            <source>No MCP servers. Add them in Settings › AI › MCP Servers.</source>
+            <translation>没有 MCP 服务器。请在 设置 › AI › MCP 服务器 中添加。</translation>
+        </message>
+        <message>
+            <source>Save Chat</source>
+            <translation>保存聊天</translation>
+        </message>
+        <message>
+            <source>Markdown (*.md)</source>
+            <translation>Markdown (*.md)</translation>
+        </message>
+        <message>
+            <source>Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; it asks before writing a file or running a command. / lists commands: your own go in .claude/commands or %1, skills in .claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.</source>
+            <translation>输入问题并按 Enter。AI 可以读取和搜索打开文件夹中的文件、加载技能并使用 MCP 工具；写文件或运行命令前会先询问。/ 列出命令：自定义命令放在 .claude/commands 或 %1，技能放在 .claude/skills 或 %2(与 Claude Code 相同的结构)。Esc 停止回答。</translation>
+        </message>
+        <message>
+            <source>The answer stopped at the length limit (Settings › AI › Maximum Answer Length).</source>
+            <translation>回答在长度上限处停止(设置 › AI › 最大回答长度)。</translation>
+        </message>
+        <message>
+            <source>Stopped after %1 rounds of tool use.</source>
+            <translation>使用工具 %1 轮后已停止。</translation>
+        </message>
+        <message>
+            <source>Using %1…</source>
+            <translation>正在使用 %1…</translation>
+        </message>
+        <message>
+            <source>AI wants to read outside the folder</source>
+            <translation>AI 想读取文件夹外的内容</translation>
+        </message>
+        <message>
+            <source>Let the AI read %1?</source>
+            <translation>允许 AI 读取 %1 吗?</translation>
+        </message>
+        <message>
+            <source>AI wants to write a file</source>
+            <translation>AI 想写入文件</translation>
+        </message>
+        <message>
+            <source>Overwrite %1 (%2 lines)?</source>
+            <translation>覆盖 %1 (%2 行)吗?</translation>
+        </message>
+        <message>
+            <source>Create %1 (%2 lines)?</source>
+            <translation>创建 %1 (%2 行)吗?</translation>
+        </message>
+        <message>
+            <source>AI wants to run a command</source>
+            <translation>AI 想运行命令</translation>
+        </message>
+        <message>
+            <source>Run this command in the open folder?
+
+%1</source>
+            <translation>在打开的文件夹中运行此命令吗?
+
+%1</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>Thinking…</source>
+            <translation>思考中…</translation>
+        </message>
+        <message>
+            <source>You</source>
+            <translation>你</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n line(s)</source>
+            <translation>
+                <numerusform>%n 行</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Ask about your code, or type / for commands and skills.</source>
+            <translation>询问你的代码，或输入 / 使用命令和技能。</translation>
+        </message>
+        <message>
+            <source>No saved chats yet.</source>
+            <translation>还没有保存的聊天。</translation>
+        </message>
+        <message>
+            <source>Delete Chat</source>
+            <translation>删除聊天</translation>
+        </message>
+    </context>
+    <context>
         <name>BinaryNotice</name>
         <message>
             <source>This file is not displayed in the text editor because it is either binary or uses an unsupported text encoding.</source>
@@ -3480,8 +3718,12 @@ Decimal: %3</source>
     <context>
         <name>InlineCompletion::AiProvider</name>
         <message>
-            <source>Set the ANTHROPIC_API_KEY environment variable to use Claude for inline suggestions.</source>
-            <translation>要在内联建议中使用 Claude，请设置环境变量 ANTHROPIC_API_KEY。</translation>
+            <source>Add an Anthropic API key with AI: Set API Key… (or set ANTHROPIC_API_KEY) to use Claude for inline suggestions.</source>
+            <translation>要在内联建议中使用 Claude，请通过 AI: 设置 API 密钥… 添加 Anthropic API 密钥(或设置 ANTHROPIC_API_KEY)。</translation>
+        </message>
+        <message>
+            <source>Choose a Claude model in Settings › AI › Claude Model.</source>
+            <translation>请在 设置 › AI › Claude 模型 中选择模型。</translation>
         </message>
         <message>
             <source>Asking %1…</source>
@@ -5089,8 +5331,162 @@ Decimal: %3</source>
             <translation>Git：打开更改(当前文件)</translation>
         </message>
         <message>
+            <source>AI Chat (Ctrl+Alt+A)</source>
+            <translation>AI 聊天 (Ctrl+Alt+A)</translation>
+        </message>
+        <message>
+            <source>&amp;AI</source>
+            <translation>AI(&amp;A)</translation>
+        </message>
+        <message>
             <source>&amp;Help</source>
             <translation>帮助(&amp;H)</translation>
+        </message>
+        <message>
+            <source>AI features are turned off in Settings › AI.</source>
+            <translation>AI 功能已在 设置 › AI 中关闭。</translation>
+        </message>
+        <message>
+            <source>AI: Open Chat</source>
+            <translation>AI: 打开聊天</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+A</source>
+            <translation>Ctrl+Alt+A</translation>
+        </message>
+        <message>
+            <source>AI: New Chat</source>
+            <translation>AI: 新聊天</translation>
+        </message>
+        <message>
+            <source>AI: Explain the Selection</source>
+            <translation>AI: 解释所选内容</translation>
+        </message>
+        <message>
+            <source>Explain the selected code: what it does, and anything that looks wrong.</source>
+            <translation>解释所选代码：它做什么，以及看起来有问题的地方。</translation>
+        </message>
+        <message>
+            <source>AI: Fix the Selection</source>
+            <translation>AI: 修复所选内容</translation>
+        </message>
+        <message>
+            <source>Find the bugs in the selected code and show a corrected version.</source>
+            <translation>找出所选代码中的错误并给出修正后的版本。</translation>
+        </message>
+        <message>
+            <source>AI: Set API Key…</source>
+            <translation>AI: 设置 API 密钥…</translation>
+        </message>
+        <message>
+            <source>AI: Edit System Prompt</source>
+            <translation>AI: 编辑系统提示词</translation>
+        </message>
+        <message>
+            <source>AI: Open Skills Folder</source>
+            <translation>AI: 打开技能文件夹</translation>
+        </message>
+        <message>
+            <source>AI: Open Commands Folder</source>
+            <translation>AI: 打开命令文件夹</translation>
+        </message>
+        <message>
+            <source>AI: Restart MCP Servers</source>
+            <translation>AI: 重启 MCP 服务器</translation>
+        </message>
+        <message numerus="yes">
+            <source>Restarting %n MCP server(s)</source>
+            <translation>
+                <numerusform>正在重启 %n 个 MCP 服务器</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>AI: Open Claude Code in Terminal</source>
+            <translation>AI: 在终端中打开 Claude Code</translation>
+        </message>
+        <message>
+            <source>AI: Open Gemini CLI in Terminal</source>
+            <translation>AI: 在终端中打开 Gemini CLI</translation>
+        </message>
+        <message>
+            <source>AI: Open Codex CLI in Terminal</source>
+            <translation>AI: 在终端中打开 Codex CLI</translation>
+        </message>
+        <message>
+            <source>AI: Open an AI Tool in Terminal…</source>
+            <translation>AI: 在终端中打开 AI 工具…</translation>
+        </message>
+        <message>
+            <source>AI: Settings</source>
+            <translation>AI: 设置</translation>
+        </message>
+        <message>
+            <source>Set API Key</source>
+            <translation>设置 API 密钥</translation>
+        </message>
+        <message>
+            <source>Provider:</source>
+            <translation>提供方:</translation>
+        </message>
+        <message>
+            <source>API Key for %1</source>
+            <translation>%1 的 API 密钥</translation>
+        </message>
+        <message>
+            <source>Paste the key. It is kept in the %1, not in settings.json. Leave empty to remove it%2.</source>
+            <translation>粘贴密钥。它保存在 %1 中，而不是 settings.json。留空则删除%2。</translation>
+        </message>
+        <message>
+            <source> (then %1 is used when set)</source>
+            <translation> (之后若设置了 %1 则使用它)</translation>
+        </message>
+        <message>
+            <source>Could not save the key in the %1.</source>
+            <translation>无法将密钥保存到 %1。</translation>
+        </message>
+        <message>
+            <source>Removed the API key for %1</source>
+            <translation>已删除 %1 的 API 密钥</translation>
+        </message>
+        <message>
+            <source>Saved the API key for %1</source>
+            <translation>已保存 %1 的 API 密钥</translation>
+        </message>
+        <message>
+            <source>AI Tool</source>
+            <translation>AI 工具</translation>
+        </message>
+        <message>
+            <source>Open in the terminal:</source>
+            <translation>在终端中打开:</translation>
+        </message>
+        <message>
+            <source>%1 is not in Settings › AI › AI Command-Line Tools.</source>
+            <translation>%1 不在 设置 › AI › AI 命令行工具 中。</translation>
+        </message>
+        <message>
+            <source>%1 is not installed (no "%2" command was found).</source>
+            <translation>未安装 %1 (找不到 "%2" 命令)。</translation>
+        </message>
+        <message>
+            <source>%1 is not installed, and it cannot be installed automatically because "%2" is missing.
+
+Install %2 first (for npm: Node.js from https://nodejs.org), then run:
+
+%3</source>
+            <translation>未安装 %1，且缺少 "%2"，无法自动安装。
+
+请先安装 %2(npm 请安装 https://nodejs.org 的 Node.js)，然后运行:
+
+%3</translation>
+        </message>
+        <message>
+            <source>%1 is not installed. Install it now?
+
+%2</source>
+            <translation>未安装 %1。现在安装吗?
+
+%2</translation>
         </message>
         <message>
             <source>Welcome</source>
@@ -10228,6 +10624,25 @@ Max: %4</source>
         </message>
     </context>
     <context>
+        <name>Mcp</name>
+        <message>
+            <source>stopped (code %1) %2</source>
+            <translation>已停止(代码 %1) %2</translation>
+        </message>
+        <message>
+            <source>no "command" in its settings</source>
+            <translation>其设置中没有 "command"</translation>
+        </message>
+        <message>
+            <source>The MCP server %1 is not running: %2</source>
+            <translation>MCP 服务器 %1 未运行: %2</translation>
+        </message>
+        <message>
+            <source>No MCP tool named %1</source>
+            <translation>没有名为 %1 的 MCP 工具</translation>
+        </message>
+    </context>
+    <context>
         <name>MediaViewer</name>
         <message>
             <source>Play (Space)</source>
@@ -11043,6 +11458,25 @@ Requires %1</source>
         <message>
             <source>Hard-coded secret</source>
             <translation>硬编码的密钥</translation>
+        </message>
+    </context>
+    <context>
+        <name>Secrets</name>
+        <message>
+            <source>Windows Credential Manager</source>
+            <translation>Windows 凭据管理器</translation>
+        </message>
+        <message>
+            <source>macOS Keychain</source>
+            <translation>macOS 钥匙串</translation>
+        </message>
+        <message>
+            <source>Secret Service (secret-tool)</source>
+            <translation>Secret Service (secret-tool)</translation>
+        </message>
+        <message>
+            <source>a file only you can read (install secret-tool to use the system keyring)</source>
+            <translation>只有你能读取的文件(安装 secret-tool 以使用系统密钥环)</translation>
         </message>
     </context>
     <context>
@@ -12658,6 +13092,106 @@ Requires %1</source>
         <message>
             <source>Hovering a number shows it in decimal, hex, binary and octal, and the character it stands for.</source>
             <translation>鼠标悬停在数字上时，显示其十进制、十六进制、二进制、八进制以及对应的字符。</translation>
+        </message>
+        <message>
+            <source>AI Features</source>
+            <translation>AI 功能</translation>
+        </message>
+        <message>
+            <source>Turn every AI feature on or off: the AI chat, AI inline suggestions, MCP servers and the AI command-line tools.</source>
+            <translation>打开或关闭所有 AI 功能：AI 聊天、AI 内联建议、MCP 服务器和 AI 命令行工具。</translation>
+        </message>
+        <message>
+            <source>AI Providers</source>
+            <translation>AI 提供方</translation>
+        </message>
+        <message>
+            <source>Services the AI chat can use: id, name, kind ("openai" for any OpenAI-compatible API, or "anthropic"), baseUrl, model, keyEnv. Empty uses the built-in list: Anthropic, OpenAI, Google AI Studio, OpenRouter, NVIDIA NIM, xAI and Ollama. API keys are kept in the system keychain (AI: Set API Key…), not here.</source>
+            <translation>AI 聊天可用的服务：id、name、kind("openai" 表示任何兼容 OpenAI 的 API，或 "anthropic")、baseUrl、model、keyEnv。留空则使用内置列表：Anthropic、OpenAI、Google AI Studio、OpenRouter、NVIDIA NIM、xAI 和 Ollama。API 密钥保存在系统钥匙串中(AI: 设置 API 密钥…)，而不是这里。</translation>
+        </message>
+        <message>
+            <source>Chat Provider</source>
+            <translation>聊天提供方</translation>
+        </message>
+        <message>
+            <source>Id of the provider the AI chat uses (see AI Providers).</source>
+            <translation>AI 聊天使用的提供方 id(见 AI 提供方)。</translation>
+        </message>
+        <message>
+            <source>System Prompt</source>
+            <translation>系统提示词</translation>
+        </message>
+        <message>
+            <source>Instructions given to the model before every chat. RYTE adds the folder, the open file and the available skills after it.</source>
+            <translation>每次聊天前给模型的指示。RYTE 会在其后附上文件夹、打开的文件和可用的技能。</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>温度</translation>
+        </message>
+        <message>
+            <source>Randomness of answers from 0 to 2. -1 leaves it to the model (some models only accept their default).</source>
+            <translation>回答的随机程度(0 到 2)。-1 表示交给模型(有些模型只接受默认值)。</translation>
+        </message>
+        <message>
+            <source>Maximum Answer Length</source>
+            <translation>最大回答长度</translation>
+        </message>
+        <message>
+            <source>The most tokens one answer may use.</source>
+            <translation>一次回答最多可用的 token 数。</translation>
+        </message>
+        <message>
+            <source>Include the Open File</source>
+            <translation>包含打开的文件</translation>
+        </message>
+        <message>
+            <source>Tell the model which file is open and what is selected in it.</source>
+            <translation>告诉模型打开了哪个文件以及选中了什么。</translation>
+        </message>
+        <message>
+            <source>Let the AI Use Tools</source>
+            <translation>允许 AI 使用工具</translation>
+        </message>
+        <message>
+            <source>The model may read files in the folder, list and search them, load skills and call MCP tools. Writing files and running commands always ask you first.</source>
+            <translation>模型可以读取文件夹中的文件、列出和搜索它们、加载技能并调用 MCP 工具。写文件和运行命令总会先询问你。</translation>
+        </message>
+        <message>
+            <source>Save Chat History</source>
+            <translation>保存聊天记录</translation>
+        </message>
+        <message>
+            <source>Keep chats in RYTE's data folder so they can be reopened from the history.</source>
+            <translation>将聊天保存在 RYTE 的数据文件夹中，以便从记录中重新打开。</translation>
+        </message>
+        <message>
+            <source>Extra Skill Folders</source>
+            <translation>额外的技能文件夹</translation>
+        </message>
+        <message>
+            <source>More folders with skills (each skill a folder with SKILL.md). The workspace's .claude/skills and .ryte/skills, ~/.claude/skills and RYTE's own skills folder are always read.</source>
+            <translation>更多含技能的文件夹(每个技能是一个含 SKILL.md 的文件夹)。工作区的 .claude/skills 和 .ryte/skills、~/.claude/skills 以及 RYTE 自己的技能文件夹总会读取。</translation>
+        </message>
+        <message>
+            <source>MCP Servers</source>
+            <translation>MCP 服务器</translation>
+        </message>
+        <message>
+            <source>Model Context Protocol servers, as in Claude Desktop: { "name": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path"], "env": {} } }. Their tools are offered to the model.</source>
+            <translation>与 Claude Desktop 相同格式的 Model Context Protocol 服务器：{ "name": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path"], "env": {} } }。其工具会提供给模型。</translation>
+        </message>
+        <message>
+            <source>AI Command-Line Tools</source>
+            <translation>AI 命令行工具</translation>
+        </message>
+        <message>
+            <source>AI tools that run in the terminal (AI: Open … in Terminal): name, command, and the command that installs it.</source>
+            <translation>在终端中运行的 AI 工具(AI: 在终端中打开 …)：名称、命令以及安装命令。</translation>
+        </message>
+        <message>
+            <source>Model id used for Claude inline suggestions, e.g. a Haiku model for speed. Empty uses the model chosen for Anthropic in the AI chat.</source>
+            <translation>Claude 内联建议使用的模型 id(例如追求速度的 Haiku 模型)。留空则使用 AI 聊天中为 Anthropic 选择的模型。</translation>
         </message>
         <message>
             <source>Longest Line to Highlight</source>
@@ -15838,22 +16372,6 @@ Requires %1</source>
         <message>
             <source>Claude Model</source>
             <translation>Claude 模型</translation>
-        </message>
-        <message>
-            <source>Model used for Claude inline suggestions. Haiku answers fastest; Opus writes the best code.</source>
-            <translation>用于 Claude 内联建议的模型。Haiku 最快；Opus 写出的代码最好。</translation>
-        </message>
-        <message>
-            <source>Claude Opus 5.5</source>
-            <translation>Claude Opus 5.5</translation>
-        </message>
-        <message>
-            <source>Claude Sonnet 5.5</source>
-            <translation>Claude Sonnet 5.5</translation>
-        </message>
-        <message>
-            <source>Claude Haiku 4.5</source>
-            <translation>Claude Haiku 4.5</translation>
         </message>
         <message>
             <source>Ollama Address</source>

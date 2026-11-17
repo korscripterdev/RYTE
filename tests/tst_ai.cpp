@@ -1,0 +1,176 @@
+#include "ai/AiProtocol.h"
+#include "ai/AiSkills.h"
+#include "core/Secrets.h"
+
+#include <QDir>
+#include <QJsonDocument>
+#include <QStandardPaths>
+#include <QTemporaryDir>
+#include <QTest>
+
+using namespace Ai;
+
+class TestAi : public QObject
+{
+	Q_OBJECT
+
+private:
+	static Provider make(Kind kind)
+	{
+		Provider p;
+		p.id = QStringLiteral("x");
+		p.kind = kind;
+		p.model = QStringLiteral("m1");
+		return p;
+	}
+
+	static QList<Message> conversation()
+	{
+		Message user { QStringLiteral("user"), QStringLiteral("read a.txt and b.txt") };
+		Message call { QStringLiteral("assistant"), QStringLiteral("Reading.") };
+		call.toolCalls = { { QStringLiteral("t1"), QStringLiteral("read_file"), QJsonObject { { QStringLiteral("path"), QStringLiteral("a.txt") } } },
+			{ QStringLiteral("t2"), QStringLiteral("read_file"), QJsonObject { { QStringLiteral("path"), QStringLiteral("b.txt") } } } };
+		Message r1 { QStringLiteral("tool"), QStringLiteral("A") };
+		r1.toolCallId = QStringLiteral("t1");
+		Message r2 { QStringLiteral("tool"), QStringLiteral("B") };
+		r2.toolCallId = QStringLiteral("t2");
+		r2.isError = true;
+		return { user, call, r1, r2 };
+	}
+
+private slots:
+	void anthropicBody()
+	{
+		Options o;
+		o.system = QStringLiteral("sys");
+		const QList<Tool> tools { { QStringLiteral("read_file"), QStringLiteral("d"), QJsonObject { { QStringLiteral("type"), QStringLiteral("object") } } } };
+		const QJsonObject b = requestBody(make(Kind::Anthropic), conversation(), tools, o);
+		QCOMPARE(b.value(QStringLiteral("system")).toString(), QStringLiteral("sys"));
+		QVERIFY(!b.contains(QStringLiteral("temperature"))); // left to the model
+		const QJsonArray m = b.value(QStringLiteral("messages")).toArray();
+		QCOMPARE(m.size(), 3); // two tool results share one user message
+		const QJsonArray use = m.at(1).toObject().value(QStringLiteral("content")).toArray();
+		QCOMPARE(use.at(1).toObject().value(QStringLiteral("type")).toString(), QStringLiteral("tool_use"));
+		const QJsonArray results = m.at(2).toObject().value(QStringLiteral("content")).toArray();
+		QCOMPARE(results.size(), 2);
+		QCOMPARE(results.at(1).toObject().value(QStringLiteral("is_error")).toBool(), true);
+		QCOMPARE(b.value(QStringLiteral("tools")).toArray().at(0).toObject().value(QStringLiteral("input_schema")).toObject().value(QStringLiteral("type")).toString(),
+			QStringLiteral("object"));
+	}
+
+	void openAiBody()
+	{
+		Options o;
+		o.system = QStringLiteral("sys");
+		o.temperature = 0.5;
+		const QJsonObject b = requestBody(make(Kind::OpenAI), conversation(), {}, o);
+		const QJsonArray m = b.value(QStringLiteral("messages")).toArray();
+		QCOMPARE(m.size(), 5); // system, user, assistant, tool, tool
+		QCOMPARE(m.at(0).toObject().value(QStringLiteral("role")).toString(), QStringLiteral("system"));
+		const QJsonObject fn = m.at(2).toObject().value(QStringLiteral("tool_calls")).toArray().at(0).toObject().value(QStringLiteral("function")).toObject();
+		QCOMPARE(QJsonDocument::fromJson(fn.value(QStringLiteral("arguments")).toString().toUtf8()).object().value(QStringLiteral("path")).toString(), QStringLiteral("a.txt"));
+		QCOMPARE(m.at(4).toObject().value(QStringLiteral("tool_call_id")).toString(), QStringLiteral("t2"));
+		QCOMPARE(b.value(QStringLiteral("temperature")).toDouble(), 0.5);
+		QVERIFY(!b.contains(QStringLiteral("tools")));
+	}
+
+	void openAiStream()
+	{
+		StreamParser p(Kind::OpenAI);
+		const QByteArray sse =
+			"data: {\"choices\":[{\"delta\":{\"content\":\"Hel\"}}]}\n\n"
+			"data: {\"choices\":[{\"delta\":{\"content\":\"lo\",\"tool_calls\":[{\"index\":0,\"id\":\"c1\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"pa\"}}]}}]}\n\n"
+			"data: {\"choices\":[{\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"th\\\":\\\"x\\\"}\"}}]},\"finish_reason\":\"tool_calls\"}]}\n\n"
+			"data: [DONE]\n\n";
+		// Delivered in awkward pieces, cutting lines in half.
+		for (int i = 0; i < sse.size(); i += 7) {
+			p.feed(sse.mid(i, 7));
+		}
+		QCOMPARE(p.takeText(), QStringLiteral("Hello"));
+		QVERIFY(p.finished());
+		QCOMPARE(p.stopReason(), QStringLiteral("tool_calls"));
+		const QList<ToolCall> calls = p.toolCalls();
+		QCOMPARE(calls.size(), 1);
+		QCOMPARE(calls.first().id, QStringLiteral("c1"));
+		QCOMPARE(calls.first().arguments.value(QStringLiteral("path")).toString(), QStringLiteral("x"));
+	}
+
+	void anthropicStream()
+	{
+		StreamParser p(Kind::Anthropic);
+		p.feed("event: message_start\r\ndata: {\"type\":\"message_start\"}\r\n\r\n"
+			   "data: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\"}}\n"
+			   "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"안녕\"}}\n"
+			   "data: {\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"tool_use\",\"id\":\"tu1\",\"name\":\"list_files\"}}\n"
+			   "data: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"{\\\"path\\\": \\\"src\"}}\n"
+			   "data: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"\\\"}\"}}\n"
+			   "data: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"tool_use\"}}\n"
+			   "data: {\"type\":\"message_stop\"}\n");
+		QCOMPARE(p.takeText(), QStringLiteral("안녕"));
+		QVERIFY(p.finished());
+		QCOMPARE(p.stopReason(), QStringLiteral("tool_use"));
+		QCOMPARE(p.toolCalls().first().arguments.value(QStringLiteral("path")).toString(), QStringLiteral("src"));
+		StreamParser e(Kind::Anthropic);
+		e.feed("data: {\"type\":\"error\",\"error\":{\"type\":\"overloaded_error\",\"message\":\"Overloaded\"}}\n");
+		QCOMPARE(e.error(), QStringLiteral("Overloaded"));
+	}
+
+	void modelsAndErrors()
+	{
+		QCOMPARE(parseModels("{\"data\":[{\"id\":\"b\"},{\"id\":\"a\"}]}"), (QStringList { QStringLiteral("a"), QStringLiteral("b") }));
+		QCOMPARE(parseModels("{\"models\":[{\"name\":\"qwen\"}]}"), QStringList { QStringLiteral("qwen") });
+		QCOMPARE(errorMessage("{\"error\":{\"message\":\"bad key\"}}"), QStringLiteral("bad key"));
+		QCOMPARE(defaultProviders().size(), 7);
+		for (const Provider &p : defaultProviders()) {
+			QVERIFY(p.model.isEmpty()); // no hard-coded models
+			QCOMPARE(providerFromJson(providerToJson(p)).baseUrl, p.baseUrl);
+		}
+	}
+
+	void skills()
+	{
+		const AiSkills::FrontMatter fm = AiSkills::parseFrontMatter(QStringLiteral("---\r\nname: pdf\r\ndescription: \"Work with PDFs\"\r\nlong: >\r\n  one\r\n  two\r\n---\r\n# Body\n"));
+		QCOMPARE(fm.fields.value(QStringLiteral("name")), QStringLiteral("pdf"));
+		QCOMPARE(fm.fields.value(QStringLiteral("description")), QStringLiteral("Work with PDFs"));
+		QCOMPARE(fm.fields.value(QStringLiteral("long")), QStringLiteral("one two"));
+		QCOMPARE(fm.body, QStringLiteral("# Body\n"));
+		QCOMPARE(AiSkills::parseFrontMatter(QStringLiteral("no front matter")).body, QStringLiteral("no front matter"));
+		QCOMPARE(AiSkills::expandArguments(QStringLiteral("Fix $1 in $ARGUMENTS"), QStringLiteral("bug a.c")), QStringLiteral("Fix bug in bug a.c"));
+
+		QTemporaryDir dir;
+		QDir(dir.path()).mkpath(QStringLiteral("ws/.claude/skills/review"));
+		QDir(dir.path()).mkpath(QStringLiteral("home/.claude/skills/review")); // shadowed by the workspace one
+		QDir(dir.path()).mkpath(QStringLiteral("ws/.claude/commands"));
+		const auto write = [&dir](const QString &rel, const QByteArray &data) {
+			QFile f(dir.filePath(rel));
+			QVERIFY(f.open(QIODevice::WriteOnly));
+			f.write(data);
+		};
+		write(QStringLiteral("ws/.claude/skills/review/SKILL.md"), "---\nname: review\ndescription: workspace\n---\nW");
+		write(QStringLiteral("home/.claude/skills/review/SKILL.md"), "---\nname: review\ndescription: global\n---\nG");
+		write(QStringLiteral("ws/.claude/commands/test.md"), "Run the tests for $ARGUMENTS\n");
+		const QStringList skillDirs = AiSkills::skillFolders(dir.filePath(QStringLiteral("data")), dir.filePath(QStringLiteral("home")), { dir.filePath(QStringLiteral("ws")) }, {});
+		const QList<AiSkills::Skill> skills = AiSkills::loadSkills(skillDirs);
+		QCOMPARE(skills.size(), 1);
+		QCOMPARE(skills.first().description, QStringLiteral("workspace"));
+		const QList<AiSkills::Command> commands = AiSkills::loadCommands(AiSkills::commandFolders(dir.filePath(QStringLiteral("data")), dir.filePath(QStringLiteral("home")), { dir.filePath(QStringLiteral("ws")) }));
+		QCOMPARE(commands.size(), 1);
+		QCOMPARE(commands.first().name, QStringLiteral("test"));
+		QCOMPARE(commands.first().description, QStringLiteral("Run the tests for $ARGUMENTS"));
+	}
+
+	void secrets()
+	{
+		QStandardPaths::setTestModeEnabled(true); // the Linux fallback file goes to a test folder
+		const QString name = QStringLiteral("unit-test/%1").arg(QCoreApplication::applicationPid());
+		if (!Secrets::set(name, QStringLiteral("s3cr3t ✓"))) {
+			QSKIP("this system's keychain is not available here");
+		}
+		QCOMPARE(Secrets::get(name), QStringLiteral("s3cr3t ✓"));
+		QVERIFY(Secrets::remove(name));
+		QCOMPARE(Secrets::get(name), QString());
+	}
+};
+
+QTEST_GUILESS_MAIN(TestAi)
+#include "tst_ai.moc"

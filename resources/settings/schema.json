@@ -1289,6 +1289,111 @@
 			"name": "AI",
 			"settings": [
 				{
+					"key": "ai.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "AI Features",
+					"description": "Turn every AI feature on or off: the AI chat, AI inline suggestions, MCP servers and the AI command-line tools."
+				},
+				{
+					"key": "ai.providers",
+					"type": "json",
+					"default": [],
+					"title": "AI Providers",
+					"description": "Services the AI chat can use: id, name, kind (\"openai\" for any OpenAI-compatible API, or \"anthropic\"), baseUrl, model, keyEnv. Empty uses the built-in list: Anthropic, OpenAI, Google AI Studio, OpenRouter, NVIDIA NIM, xAI and Ollama. API keys are kept in the system keychain (AI: Set API Key…), not here."
+				},
+				{
+					"key": "ai.chat.provider",
+					"type": "string",
+					"default": "anthropic",
+					"title": "Chat Provider",
+					"description": "Id of the provider the AI chat uses (see AI Providers)."
+				},
+				{
+					"key": "ai.chat.systemPrompt",
+					"type": "string",
+					"default": "You are the coding assistant inside RYTE, a code editor. Answer briefly and precisely, show code in fenced blocks with the language, and use the tools to read the user's files instead of guessing.",
+					"title": "System Prompt",
+					"description": "Instructions given to the model before every chat. RYTE adds the folder, the open file and the available skills after it."
+				},
+				{
+					"key": "ai.chat.temperature",
+					"type": "double",
+					"default": -1.0,
+					"title": "Temperature",
+					"description": "Randomness of answers from 0 to 2. -1 leaves it to the model (some models only accept their default).",
+					"min": -1,
+					"max": 2,
+					"step": 0.1
+				},
+				{
+					"key": "ai.chat.maxTokens",
+					"type": "int",
+					"default": 8192,
+					"title": "Maximum Answer Length",
+					"description": "The most tokens one answer may use.",
+					"min": 256,
+					"max": 200000
+				},
+				{
+					"key": "ai.chat.includeActiveFile",
+					"type": "bool",
+					"default": true,
+					"title": "Include the Open File",
+					"description": "Tell the model which file is open and what is selected in it."
+				},
+				{
+					"key": "ai.chat.tools",
+					"type": "bool",
+					"default": true,
+					"title": "Let the AI Use Tools",
+					"description": "The model may read files in the folder, list and search them, load skills and call MCP tools. Writing files and running commands always ask you first."
+				},
+				{
+					"key": "ai.chat.saveHistory",
+					"type": "bool",
+					"default": true,
+					"title": "Save Chat History",
+					"description": "Keep chats in RYTE's data folder so they can be reopened from the history."
+				},
+				{
+					"key": "ai.skills.folders",
+					"type": "list",
+					"default": [],
+					"title": "Extra Skill Folders",
+					"description": "More folders with skills (each skill a folder with SKILL.md). The workspace's .claude/skills and .ryte/skills, ~/.claude/skills and RYTE's own skills folder are always read."
+				},
+				{
+					"key": "ai.mcp.servers",
+					"type": "json",
+					"default": {},
+					"title": "MCP Servers",
+					"description": "Model Context Protocol servers, as in Claude Desktop: { \"name\": { \"command\": \"npx\", \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \"/path\"], \"env\": {} } }. Their tools are offered to the model."
+				},
+				{
+					"key": "ai.cli.tools",
+					"type": "json",
+					"default": [
+						{
+							"name": "Claude Code",
+							"command": "claude",
+							"install": "npm install -g @anthropic-ai/claude-code"
+						},
+						{
+							"name": "Gemini CLI",
+							"command": "gemini",
+							"install": "npm install -g @google/gemini-cli"
+						},
+						{
+							"name": "Codex CLI",
+							"command": "codex",
+							"install": "npm install -g @openai/codex"
+						}
+					],
+					"title": "AI Command-Line Tools",
+					"description": "AI tools that run in the terminal (AI: Open … in Terminal): name, command, and the command that installs it."
+				},
+				{
 					"key": "ai.inlineSuggest.provider",
 					"type": "enum",
 					"default": "off",
@@ -1311,24 +1416,10 @@
 				},
 				{
 					"key": "ai.anthropic.model",
-					"type": "enum",
-					"default": "claude-opus-5-5",
+					"type": "string",
+					"default": "",
 					"title": "Claude Model",
-					"description": "Model used for Claude inline suggestions. Haiku answers fastest; Opus writes the best code.",
-					"options": [
-						{
-							"value": "claude-opus-5-5",
-							"label": "Claude Opus 5.5"
-						},
-						{
-							"value": "claude-sonnet-5-5",
-							"label": "Claude Sonnet 5.5"
-						},
-						{
-							"value": "claude-haiku-4-5",
-							"label": "Claude Haiku 4.5"
-						}
-					]
+					"description": "Model id used for Claude inline suggestions, e.g. a Haiku model for speed. Empty uses the model chosen for Anthropic in the AI chat."
 				},
 				{
 					"key": "ai.ollama.url",

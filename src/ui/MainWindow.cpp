@@ -167,6 +167,7 @@ MainWindow::MainWindow(QWidget *parent)
 	wireBig();
 	QTimer::singleShot(3000, this, &MainWindow::recommendHangulFont);
 	setupExtensions();
+	setupAi();
 	applyLayout();
 
 	auto &servers = LanguageServers::instance();

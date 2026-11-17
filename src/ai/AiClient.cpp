@@ -1,0 +1,176 @@
+#include "ai/AiClient.h"
+
+#include "core/Secrets.h"
+#include "core/Settings.h"
+
+#include <QCoreApplication>
+#include <QJsonDocument>
+#include <QNetworkReply>
+#include <QUrl>
+
+namespace Ai {
+
+QList<Provider> providers()
+{
+	const QJsonArray list = QJsonArray::fromVariantList(Settings::value(QStringLiteral("ai.providers")).toList());
+	if (list.isEmpty()) {
+		return defaultProviders();
+	}
+	QList<Provider> out;
+	for (const QJsonValue &v : list) {
+		const Provider p = providerFromJson(v.toObject());
+		if (!p.id.isEmpty() && !p.baseUrl.isEmpty()) {
+			out.append(p);
+		}
+	}
+	return out.isEmpty() ? defaultProviders() : out;
+}
+
+Provider provider(const QString &id)
+{
+	const QList<Provider> all = providers();
+	for (const Provider &p : all) {
+		if (p.id == id) {
+			return p;
+		}
+	}
+	return all.value(0);
+}
+
+void saveProvider(const Provider &changed)
+{
+	QJsonArray list;
+	bool found = false;
+	for (const Provider &p : providers()) {
+		if (p.id == changed.id) {
+			list.append(providerToJson(changed));
+			found = true;
+		} else {
+			list.append(providerToJson(p));
+		}
+	}
+	if (!found) {
+		list.append(providerToJson(changed));
+	}
+	Settings::setValue(QStringLiteral("ai.providers"), list.toVariantList());
+}
+
+QString keychainName(const Provider &p)
+{
+	return QStringLiteral("ai/") + p.id;
+}
+
+QString apiKey(const Provider &p)
+{
+	const QString stored = Secrets::get(keychainName(p));
+	if (!stored.isEmpty()) {
+		return stored;
+	}
+	return p.keyEnv.isEmpty() ? QString() : qEnvironmentVariable(p.keyEnv.toUtf8().constData()).trimmed();
+}
+
+Client::Client(QObject *parent)
+	: QObject(parent)
+{
+}
+
+QNetworkRequest Client::request(const Provider &provider, const QString &path) const
+{
+	QNetworkRequest r(QUrl(provider.baseUrl + path));
+	r.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
+	r.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("RYTE/%1").arg(QCoreApplication::applicationVersion()));
+	const QString key = apiKey(provider);
+	if (provider.kind == Kind::Anthropic) {
+		r.setRawHeader("x-api-key", key.toUtf8());
+		r.setRawHeader("anthropic-version", "2023-06-01");
+	} else if (!key.isEmpty()) {
+		r.setRawHeader("Authorization", "Bearer " + key.toUtf8());
+	}
+	if (provider.id == QLatin1String("openrouter")) {
+		r.setRawHeader("X-Title", "RYTE"); // OpenRouter shows apps by name
+	}
+	return r;
+}
+
+void Client::send(const Provider &provider, const QJsonObject &body)
+{
+	abort();
+	if (provider.model.isEmpty()) {
+		emit failed(QCoreApplication::translate("Ai", "Choose a model for %1 first (type its name or press the list button).").arg(provider.name));
+		return;
+	}
+	if (provider.needsKey && apiKey(provider).isEmpty()) {
+		emit failed(QCoreApplication::translate("Ai", "No API key for %1. Use AI: Set API Key… or set %2.").arg(provider.name, provider.keyEnv));
+		return;
+	}
+	QNetworkRequest r = request(provider, chatPath(provider.kind));
+	r.setTransferTimeout(300000);
+	m_parser = std::make_unique<StreamParser>(provider.kind);
+	m_reply = m_network.post(r, QJsonDocument(body).toJson(QJsonDocument::Compact));
+	QNetworkReply *reply = m_reply;
+	connect(reply, &QNetworkReply::readyRead, this, [this, reply] {
+		if (reply != m_reply) {
+			return;
+		}
+		const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+		if (status >= 400) {
+			return; // read the error body when it is complete
+		}
+		m_parser->feed(reply->readAll());
+		const QString text = m_parser->takeText();
+		if (!text.isEmpty()) {
+			emit textDelta(text);
+		}
+	});
+	connect(reply, &QNetworkReply::finished, this, [this, reply] {
+		reply->deleteLater();
+		if (reply != m_reply) {
+			return;
+		}
+		m_reply = nullptr;
+		const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+		if (reply->error() == QNetworkReply::OperationCanceledError) {
+			return;
+		}
+		if (status >= 400 || (reply->error() != QNetworkReply::NoError && status == 0)) {
+			const QByteArray body = reply->readAll();
+			const QString message = body.isEmpty() ? reply->errorString() : errorMessage(body);
+			emit failed(status ? QStringLiteral("%1 (HTTP %2)").arg(message).arg(status) : message);
+			return;
+		}
+		m_parser->feed(reply->readAll() + '\n');
+		const QString text = m_parser->takeText();
+		if (!text.isEmpty()) {
+			emit textDelta(text);
+		}
+		if (!m_parser->error().isEmpty()) {
+			emit failed(m_parser->error());
+			return;
+		}
+		emit finished(m_parser->toolCalls(), m_parser->stopReason());
+	});
+}
+
+void Client::abort()
+{
+	if (QNetworkReply *r = m_reply) {
+		m_reply = nullptr;
+		r->abort();
+	}
+}
+
+void Client::listModels(const Provider &provider, std::function<void(QStringList, QString)> done)
+{
+	QNetworkReply *reply = m_network.get(request(provider, modelsPath(provider.kind)));
+	connect(reply, &QNetworkReply::finished, this, [reply, done] {
+		reply->deleteLater();
+		const QByteArray body = reply->readAll();
+		if (reply->error() != QNetworkReply::NoError) {
+			done({}, body.isEmpty() ? reply->errorString() : errorMessage(body));
+			return;
+		}
+		done(parseModels(body), QString());
+	});
+}
+
+} // namespace Ai

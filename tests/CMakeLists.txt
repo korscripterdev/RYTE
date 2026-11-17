@@ -65,3 +65,13 @@ ryte_add_test(tst_icontheme SOURCES
 
 ryte_add_test(tst_binary SOURCES
 	${RYTE_SRC}/reverse/BinaryFile.cpp)
+
+set(RYTE_AI_LIBS)
+if(WIN32)
+	list(APPEND RYTE_AI_LIBS advapi32)
+endif()
+ryte_add_test(tst_ai SOURCES
+	${RYTE_SRC}/ai/AiProtocol.cpp
+	${RYTE_SRC}/ai/AiSkills.cpp
+	${RYTE_SRC}/core/Secrets.cpp
+	LIBS ${RYTE_AI_LIBS})

@@ -2,6 +2,244 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ko">
     <context>
+        <name>Ai</name>
+        <message>
+            <source>Choose a model for %1 first (type its name or press the list button).</source>
+            <translation>먼저 %1의 모델을 고르세요(이름을 입력하거나 목록 버튼을 누르세요).</translation>
+        </message>
+        <message>
+            <source>No API key for %1. Use AI: Set API Key… or set %2.</source>
+            <translation>%1의 API 키가 없습니다. AI: API 키 설정…을 쓰거나 %2를 설정하세요.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiChatPanel</name>
+        <message>
+            <source>AI features are turned off.</source>
+            <translation>AI 기능이 꺼져 있습니다.</translation>
+        </message>
+        <message>
+            <source>Open AI Settings</source>
+            <translation>AI 설정 열기</translation>
+        </message>
+        <message>
+            <source>AI CHAT</source>
+            <translation>AI 채팅</translation>
+        </message>
+        <message>
+            <source>New Chat</source>
+            <translation>새 대화</translation>
+        </message>
+        <message>
+            <source>Chat History</source>
+            <translation>대화 기록</translation>
+        </message>
+        <message>
+            <source>AI Settings</source>
+            <translation>AI 설정</translation>
+        </message>
+        <message>
+            <source>Model (type or list)</source>
+            <translation>모델(입력 또는 목록)</translation>
+        </message>
+        <message>
+            <source>List the provider's models</source>
+            <translation>제공자의 모델 목록 가져오기</translation>
+        </message>
+        <message>
+            <source>Ask anything · / for commands and skills · Enter sends, Shift+Enter new line</source>
+            <translation>무엇이든 물어보세요 · /로 명령과 스킬 · Enter 보내기, Shift+Enter 줄 바꿈</translation>
+        </message>
+        <message>
+            <source>Tell the AI about the open file and selection</source>
+            <translation>열린 파일과 선택 영역을 AI에 알려 주기</translation>
+        </message>
+        <message>
+            <source>Send</source>
+            <translation>보내기</translation>
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation>중지됨</translation>
+        </message>
+        <message>
+            <source>MCP: %1/%2 ready</source>
+            <translation>MCP: %1/%2 준비됨</translation>
+        </message>
+        <message>
+            <source>Asking %1 for its models…</source>
+            <translation>%1에 모델 목록을 묻는 중…</translation>
+        </message>
+        <message>
+            <source>Could not list models: %1</source>
+            <translation>모델 목록을 가져올 수 없습니다: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n model(s)</source>
+            <translation>
+                <numerusform>모델 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Start a new chat</source>
+            <translation>새 대화 시작</translation>
+        </message>
+        <message>
+            <source>Earlier chats</source>
+            <translation>이전 대화</translation>
+        </message>
+        <message>
+            <source>Use a model: /model &lt;name&gt;</source>
+            <translation>모델 사용: /model &lt;이름&gt;</translation>
+        </message>
+        <message>
+            <source>Use a provider: /provider &lt;id&gt;</source>
+            <translation>제공자 사용: /provider &lt;id&gt;</translation>
+        </message>
+        <message>
+            <source>Edit the system prompt</source>
+            <translation>시스템 프롬프트 편집</translation>
+        </message>
+        <message>
+            <source>List the skills</source>
+            <translation>스킬 목록</translation>
+        </message>
+        <message>
+            <source>MCP servers and their tools</source>
+            <translation>MCP 서버와 도구</translation>
+        </message>
+        <message>
+            <source>Set the API key of this provider</source>
+            <translation>이 제공자의 API 키 설정</translation>
+        </message>
+        <message>
+            <source>Save this chat as Markdown</source>
+            <translation>이 대화를 Markdown으로 저장</translation>
+        </message>
+        <message>
+            <source>What the chat can do</source>
+            <translation>채팅으로 할 수 있는 일</translation>
+        </message>
+        <message>
+            <source>Skill: %1</source>
+            <translation>스킬: %1</translation>
+        </message>
+        <message>
+            <source>AI features are turned off in Settings › AI.</source>
+            <translation>설정 › AI에서 AI 기능이 꺼져 있습니다.</translation>
+        </message>
+        <message>
+            <source>Model: %1</source>
+            <translation>모델: %1</translation>
+        </message>
+        <message>
+            <source>Providers: %1</source>
+            <translation>제공자: %1</translation>
+        </message>
+        <message>
+            <source>Provider: %1</source>
+            <translation>제공자: %1</translation>
+        </message>
+        <message>
+            <source>No skills yet. Put a folder with a SKILL.md in %1 or ~/.claude/skills.</source>
+            <translation>아직 스킬이 없습니다. SKILL.md가 든 폴더를 %1 또는 ~/.claude/skills에 넣으세요.</translation>
+        </message>
+        <message>
+            <source>not running (%1)</source>
+            <translation>실행 안 됨(%1)</translation>
+        </message>
+        <message>
+            <source>No MCP servers. Add them in Settings › AI › MCP Servers.</source>
+            <translation>MCP 서버가 없습니다. 설정 › AI › MCP 서버에서 추가하세요.</translation>
+        </message>
+        <message>
+            <source>Save Chat</source>
+            <translation>대화 저장</translation>
+        </message>
+        <message>
+            <source>Markdown (*.md)</source>
+            <translation>Markdown (*.md)</translation>
+        </message>
+        <message>
+            <source>Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; it asks before writing a file or running a command. / lists commands: your own go in .claude/commands or %1, skills in .claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.</source>
+            <translation>질문을 입력하고 Enter를 누르세요. AI는 열린 폴더의 파일을 읽고 검색하며, 스킬을 불러오고 MCP 도구를 씁니다. 파일을 쓰거나 명령을 실행하기 전에는 묻습니다. /를 누르면 명령이 나옵니다. 직접 만든 명령은 .claude/commands 또는 %1에, 스킬은 .claude/skills 또는 %2에 둡니다(Claude Code와 같은 구조). Esc는 답변을 멈춥니다.</translation>
+        </message>
+        <message>
+            <source>The answer stopped at the length limit (Settings › AI › Maximum Answer Length).</source>
+            <translation>답변이 길이 제한에서 멈췄습니다(설정 › AI › 최대 답변 길이).</translation>
+        </message>
+        <message>
+            <source>Stopped after %1 rounds of tool use.</source>
+            <translation>도구를 %1번 쓴 뒤 멈췄습니다.</translation>
+        </message>
+        <message>
+            <source>Using %1…</source>
+            <translation>%1 사용 중…</translation>
+        </message>
+        <message>
+            <source>AI wants to read outside the folder</source>
+            <translation>AI가 폴더 밖을 읽으려 합니다</translation>
+        </message>
+        <message>
+            <source>Let the AI read %1?</source>
+            <translation>AI가 %1을(를) 읽게 할까요?</translation>
+        </message>
+        <message>
+            <source>AI wants to write a file</source>
+            <translation>AI가 파일을 쓰려 합니다</translation>
+        </message>
+        <message>
+            <source>Overwrite %1 (%2 lines)?</source>
+            <translation>%1을(를) 덮어쓸까요(%2줄)?</translation>
+        </message>
+        <message>
+            <source>Create %1 (%2 lines)?</source>
+            <translation>%1을(를) 만들까요(%2줄)?</translation>
+        </message>
+        <message>
+            <source>AI wants to run a command</source>
+            <translation>AI가 명령을 실행하려 합니다</translation>
+        </message>
+        <message>
+            <source>Run this command in the open folder?
+
+%1</source>
+            <translation>열린 폴더에서 이 명령을 실행할까요?
+
+%1</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>중지</translation>
+        </message>
+        <message>
+            <source>Thinking…</source>
+            <translation>생각하는 중…</translation>
+        </message>
+        <message>
+            <source>You</source>
+            <translation>나</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n line(s)</source>
+            <translation>
+                <numerusform>%n줄</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Ask about your code, or type / for commands and skills.</source>
+            <translation>코드에 대해 물어보거나 /를 입력해 명령과 스킬을 쓰세요.</translation>
+        </message>
+        <message>
+            <source>No saved chats yet.</source>
+            <translation>저장된 대화가 아직 없습니다.</translation>
+        </message>
+        <message>
+            <source>Delete Chat</source>
+            <translation>대화 삭제</translation>
+        </message>
+    </context>
+    <context>
         <name>BinaryNotice</name>
         <message>
             <source>This file is not displayed in the text editor because it is either binary or uses an unsupported text encoding.</source>
@@ -3480,8 +3718,12 @@ Decimal: %3</source>
     <context>
         <name>InlineCompletion::AiProvider</name>
         <message>
-            <source>Set the ANTHROPIC_API_KEY environment variable to use Claude for inline suggestions.</source>
-            <translation>인라인 제안에 Claude를 쓰려면 ANTHROPIC_API_KEY 환경 변수를 설정하세요.</translation>
+            <source>Add an Anthropic API key with AI: Set API Key… (or set ANTHROPIC_API_KEY) to use Claude for inline suggestions.</source>
+            <translation>인라인 제안에 Claude를 쓰려면 AI: API 키 설정…으로 Anthropic API 키를 넣으세요(또는 ANTHROPIC_API_KEY 설정).</translation>
+        </message>
+        <message>
+            <source>Choose a Claude model in Settings › AI › Claude Model.</source>
+            <translation>설정 › AI › Claude 모델에서 모델을 고르세요.</translation>
         </message>
         <message>
             <source>Asking %1…</source>
@@ -5089,8 +5331,162 @@ Decimal: %3</source>
             <translation>Git: 변경 사항 열기(현재 파일)</translation>
         </message>
         <message>
+            <source>AI Chat (Ctrl+Alt+A)</source>
+            <translation>AI 채팅 (Ctrl+Alt+A)</translation>
+        </message>
+        <message>
+            <source>&amp;AI</source>
+            <translation>AI(&amp;A)</translation>
+        </message>
+        <message>
             <source>&amp;Help</source>
             <translation>도움말(&amp;H)</translation>
+        </message>
+        <message>
+            <source>AI features are turned off in Settings › AI.</source>
+            <translation>설정 › AI에서 AI 기능이 꺼져 있습니다.</translation>
+        </message>
+        <message>
+            <source>AI: Open Chat</source>
+            <translation>AI: 채팅 열기</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+A</source>
+            <translation>Ctrl+Alt+A</translation>
+        </message>
+        <message>
+            <source>AI: New Chat</source>
+            <translation>AI: 새 대화</translation>
+        </message>
+        <message>
+            <source>AI: Explain the Selection</source>
+            <translation>AI: 선택 영역 설명</translation>
+        </message>
+        <message>
+            <source>Explain the selected code: what it does, and anything that looks wrong.</source>
+            <translation>선택한 코드를 설명해 줘. 무엇을 하는지, 이상해 보이는 곳이 있는지.</translation>
+        </message>
+        <message>
+            <source>AI: Fix the Selection</source>
+            <translation>AI: 선택 영역 고치기</translation>
+        </message>
+        <message>
+            <source>Find the bugs in the selected code and show a corrected version.</source>
+            <translation>선택한 코드의 버그를 찾아 고친 버전을 보여 줘.</translation>
+        </message>
+        <message>
+            <source>AI: Set API Key…</source>
+            <translation>AI: API 키 설정…</translation>
+        </message>
+        <message>
+            <source>AI: Edit System Prompt</source>
+            <translation>AI: 시스템 프롬프트 편집</translation>
+        </message>
+        <message>
+            <source>AI: Open Skills Folder</source>
+            <translation>AI: 스킬 폴더 열기</translation>
+        </message>
+        <message>
+            <source>AI: Open Commands Folder</source>
+            <translation>AI: 명령 폴더 열기</translation>
+        </message>
+        <message>
+            <source>AI: Restart MCP Servers</source>
+            <translation>AI: MCP 서버 다시 시작</translation>
+        </message>
+        <message numerus="yes">
+            <source>Restarting %n MCP server(s)</source>
+            <translation>
+                <numerusform>MCP 서버 %n개 다시 시작 중</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>AI: Open Claude Code in Terminal</source>
+            <translation>AI: 터미널에서 Claude Code 열기</translation>
+        </message>
+        <message>
+            <source>AI: Open Gemini CLI in Terminal</source>
+            <translation>AI: 터미널에서 Gemini CLI 열기</translation>
+        </message>
+        <message>
+            <source>AI: Open Codex CLI in Terminal</source>
+            <translation>AI: 터미널에서 Codex CLI 열기</translation>
+        </message>
+        <message>
+            <source>AI: Open an AI Tool in Terminal…</source>
+            <translation>AI: 터미널에서 AI 도구 열기…</translation>
+        </message>
+        <message>
+            <source>AI: Settings</source>
+            <translation>AI: 설정</translation>
+        </message>
+        <message>
+            <source>Set API Key</source>
+            <translation>API 키 설정</translation>
+        </message>
+        <message>
+            <source>Provider:</source>
+            <translation>제공자:</translation>
+        </message>
+        <message>
+            <source>API Key for %1</source>
+            <translation>%1의 API 키</translation>
+        </message>
+        <message>
+            <source>Paste the key. It is kept in the %1, not in settings.json. Leave empty to remove it%2.</source>
+            <translation>키를 붙여넣으세요. settings.json이 아니라 %1에 보관됩니다. 비워 두면 지웁니다%2.</translation>
+        </message>
+        <message>
+            <source> (then %1 is used when set)</source>
+            <translation> (그러면 %1이 설정돼 있을 때 그것을 씁니다)</translation>
+        </message>
+        <message>
+            <source>Could not save the key in the %1.</source>
+            <translation>%1에 키를 저장할 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Removed the API key for %1</source>
+            <translation>%1의 API 키를 지웠습니다</translation>
+        </message>
+        <message>
+            <source>Saved the API key for %1</source>
+            <translation>%1의 API 키를 저장했습니다</translation>
+        </message>
+        <message>
+            <source>AI Tool</source>
+            <translation>AI 도구</translation>
+        </message>
+        <message>
+            <source>Open in the terminal:</source>
+            <translation>터미널에서 열기:</translation>
+        </message>
+        <message>
+            <source>%1 is not in Settings › AI › AI Command-Line Tools.</source>
+            <translation>%1은(는) 설정 › AI › AI 명령줄 도구에 없습니다.</translation>
+        </message>
+        <message>
+            <source>%1 is not installed (no "%2" command was found).</source>
+            <translation>%1이(가) 설치돼 있지 않습니다("%2" 명령을 찾지 못했습니다).</translation>
+        </message>
+        <message>
+            <source>%1 is not installed, and it cannot be installed automatically because "%2" is missing.
+
+Install %2 first (for npm: Node.js from https://nodejs.org), then run:
+
+%3</source>
+            <translation>%1이(가) 설치돼 있지 않고, "%2"이(가) 없어서 자동으로 설치할 수 없습니다.
+
+먼저 %2를 설치한 뒤(npm이면 https://nodejs.org 의 Node.js), 다음을 실행하세요:
+
+%3</translation>
+        </message>
+        <message>
+            <source>%1 is not installed. Install it now?
+
+%2</source>
+            <translation>%1이(가) 설치돼 있지 않습니다. 지금 설치할까요?
+
+%2</translation>
         </message>
         <message>
             <source>Welcome</source>
@@ -10228,6 +10624,25 @@ Max: %4</source>
         </message>
     </context>
     <context>
+        <name>Mcp</name>
+        <message>
+            <source>stopped (code %1) %2</source>
+            <translation>멈춤(코드 %1) %2</translation>
+        </message>
+        <message>
+            <source>no "command" in its settings</source>
+            <translation>설정에 "command"가 없습니다</translation>
+        </message>
+        <message>
+            <source>The MCP server %1 is not running: %2</source>
+            <translation>MCP 서버 %1이(가) 실행 중이 아닙니다: %2</translation>
+        </message>
+        <message>
+            <source>No MCP tool named %1</source>
+            <translation>%1이라는 MCP 도구가 없습니다</translation>
+        </message>
+    </context>
+    <context>
         <name>MediaViewer</name>
         <message>
             <source>Play (Space)</source>
@@ -11043,6 +11458,25 @@ Requires %1</source>
         <message>
             <source>Hard-coded secret</source>
             <translation>코드에 넣은 시크릿</translation>
+        </message>
+    </context>
+    <context>
+        <name>Secrets</name>
+        <message>
+            <source>Windows Credential Manager</source>
+            <translation>Windows 자격 증명 관리자</translation>
+        </message>
+        <message>
+            <source>macOS Keychain</source>
+            <translation>macOS 키체인</translation>
+        </message>
+        <message>
+            <source>Secret Service (secret-tool)</source>
+            <translation>Secret Service(secret-tool)</translation>
+        </message>
+        <message>
+            <source>a file only you can read (install secret-tool to use the system keyring)</source>
+            <translation>나만 읽을 수 있는 파일(시스템 키링을 쓰려면 secret-tool을 설치하세요)</translation>
         </message>
     </context>
     <context>
@@ -12658,6 +13092,106 @@ Requires %1</source>
         <message>
             <source>Hovering a number shows it in decimal, hex, binary and octal, and the character it stands for.</source>
             <translation>숫자에 마우스를 올리면 10진수, 16진수, 2진수, 8진수와 그 숫자가 나타내는 문자를 보여 줍니다.</translation>
+        </message>
+        <message>
+            <source>AI Features</source>
+            <translation>AI 기능</translation>
+        </message>
+        <message>
+            <source>Turn every AI feature on or off: the AI chat, AI inline suggestions, MCP servers and the AI command-line tools.</source>
+            <translation>모든 AI 기능을 켜거나 끕니다: AI 채팅, AI 인라인 제안, MCP 서버, AI 명령줄 도구.</translation>
+        </message>
+        <message>
+            <source>AI Providers</source>
+            <translation>AI 제공자</translation>
+        </message>
+        <message>
+            <source>Services the AI chat can use: id, name, kind ("openai" for any OpenAI-compatible API, or "anthropic"), baseUrl, model, keyEnv. Empty uses the built-in list: Anthropic, OpenAI, Google AI Studio, OpenRouter, NVIDIA NIM, xAI and Ollama. API keys are kept in the system keychain (AI: Set API Key…), not here.</source>
+            <translation>AI 채팅이 쓸 수 있는 서비스: id, name, kind("openai"는 OpenAI 호환 API 전부, 또는 "anthropic"), baseUrl, model, keyEnv. 비워 두면 기본 목록(Anthropic, OpenAI, Google AI Studio, OpenRouter, NVIDIA NIM, xAI, Ollama)을 씁니다. API 키는 여기가 아니라 시스템 키체인에 보관합니다(AI: API 키 설정…).</translation>
+        </message>
+        <message>
+            <source>Chat Provider</source>
+            <translation>채팅 제공자</translation>
+        </message>
+        <message>
+            <source>Id of the provider the AI chat uses (see AI Providers).</source>
+            <translation>AI 채팅이 쓰는 제공자의 id(AI 제공자 참고).</translation>
+        </message>
+        <message>
+            <source>System Prompt</source>
+            <translation>시스템 프롬프트</translation>
+        </message>
+        <message>
+            <source>Instructions given to the model before every chat. RYTE adds the folder, the open file and the available skills after it.</source>
+            <translation>매 대화 전에 모델에게 주는 지시입니다. RYTE는 그 뒤에 폴더, 열린 파일, 쓸 수 있는 스킬을 덧붙입니다.</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>온도</translation>
+        </message>
+        <message>
+            <source>Randomness of answers from 0 to 2. -1 leaves it to the model (some models only accept their default).</source>
+            <translation>답변의 무작위성(0~2). -1이면 모델에 맡깁니다(일부 모델은 기본값만 받습니다).</translation>
+        </message>
+        <message>
+            <source>Maximum Answer Length</source>
+            <translation>최대 답변 길이</translation>
+        </message>
+        <message>
+            <source>The most tokens one answer may use.</source>
+            <translation>답변 하나가 쓸 수 있는 최대 토큰 수입니다.</translation>
+        </message>
+        <message>
+            <source>Include the Open File</source>
+            <translation>열린 파일 포함</translation>
+        </message>
+        <message>
+            <source>Tell the model which file is open and what is selected in it.</source>
+            <translation>어떤 파일이 열려 있고 무엇이 선택돼 있는지 모델에 알려 줍니다.</translation>
+        </message>
+        <message>
+            <source>Let the AI Use Tools</source>
+            <translation>AI가 도구를 쓰도록 허용</translation>
+        </message>
+        <message>
+            <source>The model may read files in the folder, list and search them, load skills and call MCP tools. Writing files and running commands always ask you first.</source>
+            <translation>모델이 폴더의 파일을 읽고, 목록과 검색을 하고, 스킬을 불러오고, MCP 도구를 부를 수 있습니다. 파일 쓰기와 명령 실행은 항상 먼저 묻습니다.</translation>
+        </message>
+        <message>
+            <source>Save Chat History</source>
+            <translation>대화 기록 저장</translation>
+        </message>
+        <message>
+            <source>Keep chats in RYTE's data folder so they can be reopened from the history.</source>
+            <translation>대화를 RYTE 데이터 폴더에 보관해 기록에서 다시 열 수 있게 합니다.</translation>
+        </message>
+        <message>
+            <source>Extra Skill Folders</source>
+            <translation>추가 스킬 폴더</translation>
+        </message>
+        <message>
+            <source>More folders with skills (each skill a folder with SKILL.md). The workspace's .claude/skills and .ryte/skills, ~/.claude/skills and RYTE's own skills folder are always read.</source>
+            <translation>스킬이 든 폴더를 더 지정합니다(스킬마다 SKILL.md가 든 폴더). 작업 영역의 .claude/skills와 .ryte/skills, ~/.claude/skills, RYTE 자체 스킬 폴더는 항상 읽습니다.</translation>
+        </message>
+        <message>
+            <source>MCP Servers</source>
+            <translation>MCP 서버</translation>
+        </message>
+        <message>
+            <source>Model Context Protocol servers, as in Claude Desktop: { "name": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path"], "env": {} } }. Their tools are offered to the model.</source>
+            <translation>Claude Desktop과 같은 형식의 Model Context Protocol 서버: { "name": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path"], "env": {} } }. 서버의 도구를 모델에 제공합니다.</translation>
+        </message>
+        <message>
+            <source>AI Command-Line Tools</source>
+            <translation>AI 명령줄 도구</translation>
+        </message>
+        <message>
+            <source>AI tools that run in the terminal (AI: Open … in Terminal): name, command, and the command that installs it.</source>
+            <translation>터미널에서 실행하는 AI 도구(AI: 터미널에서 … 열기): 이름, 명령, 설치 명령.</translation>
+        </message>
+        <message>
+            <source>Model id used for Claude inline suggestions, e.g. a Haiku model for speed. Empty uses the model chosen for Anthropic in the AI chat.</source>
+            <translation>Claude 인라인 제안에 쓰는 모델 id(예: 빠른 Haiku 모델). 비워 두면 AI 채팅에서 Anthropic용으로 고른 모델을 씁니다.</translation>
         </message>
         <message>
             <source>Longest Line to Highlight</source>
@@ -15838,22 +16372,6 @@ Requires %1</source>
         <message>
             <source>Claude Model</source>
             <translation>Claude 모델</translation>
-        </message>
-        <message>
-            <source>Model used for Claude inline suggestions. Haiku answers fastest; Opus writes the best code.</source>
-            <translation>Claude 인라인 제안에 쓸 모델입니다. Haiku가 가장 빠르고 Opus가 코드를 가장 잘 씁니다.</translation>
-        </message>
-        <message>
-            <source>Claude Opus 5.5</source>
-            <translation>Claude Opus 5.5</translation>
-        </message>
-        <message>
-            <source>Claude Sonnet 5.5</source>
-            <translation>Claude Sonnet 5.5</translation>
-        </message>
-        <message>
-            <source>Claude Haiku 4.5</source>
-            <translation>Claude Haiku 4.5</translation>
         </message>
         <message>
             <source>Ollama Address</source>

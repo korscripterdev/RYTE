@@ -268,6 +268,16 @@ HTML, CSS 등의 파일에서 약어를 입력하고 **Tab**을 누르세요. `u
 
 설치: Windows 설치 프로그램이 PATH에 넣어 주고, Debian 패키지는 `ryte`와 `ryte-gui`를 설치합니다. macOS에서는 *도움말 › 셸 명령: PATH에 'ryte' 명령 설치*를 실행하세요. `ryte --gui`는 이 앱을 엽니다.
 
+## AI 채팅
+
+활동 막대의 ✦ 버튼(**Ctrl+Alt+A**, 메뉴 **AI**)으로 원하는 AI 서비스와 대화합니다. Anthropic(Claude), OpenAI, Google AI Studio(Gemini), OpenRouter, NVIDIA NIM, xAI(Grok), 이 컴퓨터의 Ollama, 그리고 *설정 › AI › AI 제공자*에 추가한 OpenAI 호환 서버를 쓸 수 있습니다. 모델 이름은 직접 입력하거나 목록 버튼으로 서비스에 물어 고릅니다. *AI: API 키 설정…*은 키를 settings.json이 아니라 시스템 키체인(macOS 키체인, Windows 자격 증명 관리자, Linux Secret Service)에 보관합니다. 제공자의 환경 변수도 쓸 수 있습니다.
+
+답변은 실시간으로 이어서 나옵니다. AI는 열린 폴더의 파일을 읽고 목록과 검색을 하며, 스킬을 불러오고 MCP 도구를 씁니다. 파일을 쓰거나 명령을 실행하기 전, 그리고 폴더 밖을 읽기 전에는 묻습니다. 대화는 저장되고 기록(시계 버튼)에서 다시 열 수 있습니다. *AI: 선택 영역 설명*과 *AI: 선택 영역 고치기*는 선택한 코드를 보냅니다.
+
+**/**를 누르면 명령이 나옵니다: /new, /history, /model, /provider, /system(설정 › AI의 시스템 프롬프트), /skills, /mcp, /key, /export, /help. 직접 만든 명령과 스킬은 Claude Code와 같은 구조라 기존 것을 그대로 씁니다. 명령은 `.claude/commands`(또는 *AI: 명령 폴더 열기*)에 둔 Markdown 파일이고 `$ARGUMENTS`가 바뀝니다. 스킬은 `.claude/skills`, `~/.claude/skills` 또는 *AI: 스킬 폴더 열기*에 둔, `SKILL.md`가 든 폴더입니다. MCP 서버는 *설정 › AI › MCP 서버*에 Claude Desktop과 같은 형식으로 넣습니다.
+
+*AI: 터미널에서 Claude Code / Gemini CLI / Codex CLI 열기*는 그 도구를 열린 폴더에서 실행하고, 없으면 npm으로 설치할지 묻습니다. *설정 › AI › AI 기능*으로 모든 AI 기능을 끌 수 있습니다.
+
 ## 확장, 큰 파일, 업데이트
 
 - 확장이 RYTE에 정의가 없는 언어의 TextMate 문법(`.tmLanguage.json`)과 파일 아이콘 테마를 가져올 수 있습니다. 아이콘 테마는 *보기 › 기본 설정: 파일 아이콘 테마…*에서 고릅니다.
@@ -369,7 +379,7 @@ RYTE는 아는 언어의 언어 서버를 시작하며, 처음 필요할 때 자
 
 제안은 코드 자체에서 나옵니다(인터넷 필요 없음). 가까운 줄의 패턴을 이름만 바꿔 반복하는 경우(위에 `user.age = 4;`가 있으면 `user.email =` 입력 시 ` 4;` 제안), 반복되는 블록 전체, 열린 파일에서 학습한 작은 모델을 사용합니다. 인라인 완성을 지원하는 언어 서버에도 요청합니다.
 
-**AI 제안(선택 사항)**: 설정 › AI에서 **Claude**(ANTHROPIC_API_KEY 환경 변수 설정, 커서 주변 코드가 Anthropic으로 전송됨)나 **Ollama**(내 컴퓨터에서 실행하는 코드 모델, 밖으로 나가는 데이터 없음)를 고릅니다. AI 제안은 잠시 후에 나타나며 맨 앞에 표시됩니다.
+**AI 제안(선택 사항)**: 설정 › AI에서 **Claude**(*AI: API 키 설정…*으로 키를 넣거나 ANTHROPIC_API_KEY 설정, 커서 주변 코드가 Anthropic으로 전송됨)나 **Ollama**(내 컴퓨터에서 실행하는 코드 모델, 밖으로 나가는 데이터 없음)를 고릅니다. AI 제안은 잠시 후에 나타나며 맨 앞에 표시됩니다.
 
 ## 언어와 스니펫
 

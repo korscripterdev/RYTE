@@ -268,6 +268,16 @@ Avec une sous-commande, c’est une boîte à outils pour les scripts : `ryte se
 
 Installation : l’installateur Windows peut l’ajouter au PATH ; le paquet Debian installe `ryte` et `ryte-gui` ; sur macOS, lancez *Aide › Commande shell : installer la commande 'ryte' dans le PATH*. `ryte --gui` ouvre cette app.
 
+## Chat d’IA
+
+Le bouton ✦ de la barre d’activité (**Ctrl+Alt+A**, menu **IA**) ouvre une conversation avec le service d’IA de votre choix : Anthropic (Claude), OpenAI, Google AI Studio (Gemini), OpenRouter, NVIDIA NIM, xAI (Grok), Ollama sur cet ordinateur ou tout serveur compatible OpenAI ajouté dans *Paramètres › IA › Fournisseurs d’IA*. Tapez vous-même le nom du modèle ou appuyez sur le bouton de liste pour demander au service ses modèles. *IA : Définir la clé d’API…* garde les clés dans le trousseau du système (Trousseau macOS, Gestionnaire d’identification Windows, Secret Service sous Linux), jamais dans settings.json ; la variable d’environnement du fournisseur fonctionne aussi.
+
+Les réponses arrivent au fil de l’eau. L’IA peut lire, lister et chercher les fichiers du dossier ouvert, charger des skills et appeler des outils MCP ; elle demande avant d’écrire un fichier, de lancer une commande ou de lire hors du dossier. Les conversations sont enregistrées et reviennent depuis l’historique (bouton horloge). *IA : Expliquer la sélection* et *IA : Corriger la sélection* envoient le code sélectionné.
+
+**/** liste les commandes : /new, /history, /model, /provider, /system (le prompt système dans Paramètres › IA), /skills, /mcp, /key, /export et /help. Vos commandes et skills suivent la structure de Claude Code, donc les existants fonctionnent tels quels : les commandes sont des fichiers Markdown dans `.claude/commands` (ou *IA : Ouvrir le dossier des commandes*) où `$ARGUMENTS` est remplacé ; les skills sont des dossiers avec un `SKILL.md` dans `.claude/skills`, `~/.claude/skills` ou *IA : Ouvrir le dossier des skills*. Les serveurs MCP se placent dans *Paramètres › IA › Serveurs MCP* sous la même forme que dans Claude Desktop.
+
+*IA : Ouvrir Claude Code / Gemini CLI / Codex CLI dans le terminal* lance ces outils dans le dossier ouvert et propose de les installer (avec npm) s’ils manquent. *Paramètres › IA › Fonctions d’IA* désactive toutes les fonctions d’IA.
+
 ## Extensions, gros fichiers et mises à jour
 
 - Les extensions peuvent apporter des grammaires TextMate (`.tmLanguage.json`) pour les langages sans définition dans RYTE, et des thèmes d’icônes de fichiers : choisissez-en un avec *Affichage › Préférences : thème d’icônes de fichiers…*.
@@ -369,7 +379,7 @@ Pendant la frappe, RYTE affiche la suite probable en **texte fantôme gris** apr
 
 Les suggestions viennent du code lui-même, sans internet : une ligne qui répète un motif voisin avec les noms changés (avec `user.age = 4;` au-dessus, taper `user.email =` suggère ` 4;`), des blocs entiers qui se répètent et un petit modèle appris à partir des fichiers ouverts. Les serveurs de langage qui proposent des complétions inline sont aussi interrogés.
 
-**Suggestions par IA (facultatif)** : dans Paramètres › IA, choisissez **Claude** (définissez la variable d’environnement ANTHROPIC_API_KEY ; le code autour du curseur est envoyé à Anthropic) ou **Ollama** (un modèle de code sur votre ordinateur ; rien ne sort). Les suggestions de l'IA apparaissent après une courte pause et passent en premier.
+**Suggestions par IA (facultatif)** : dans Paramètres › IA, choisissez **Claude** (ajoutez une clé avec *IA : Définir la clé d’API…* ou définissez ANTHROPIC_API_KEY ; le code autour du curseur est envoyé à Anthropic) ou **Ollama** (un modèle de code sur votre ordinateur ; rien ne sort). Les suggestions de l'IA apparaissent après une courte pause et passent en premier.
 
 ## Langages et extraits
 

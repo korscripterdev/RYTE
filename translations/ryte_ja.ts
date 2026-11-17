@@ -2,6 +2,244 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ja">
     <context>
+        <name>Ai</name>
+        <message>
+            <source>Choose a model for %1 first (type its name or press the list button).</source>
+            <translation>まず %1 のモデルを選んでください(名前を入力するか一覧ボタンを押します)。</translation>
+        </message>
+        <message>
+            <source>No API key for %1. Use AI: Set API Key… or set %2.</source>
+            <translation>%1 の API キーがありません。AI: API キーを設定… を使うか %2 を設定してください。</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiChatPanel</name>
+        <message>
+            <source>AI features are turned off.</source>
+            <translation>AI 機能はオフになっています。</translation>
+        </message>
+        <message>
+            <source>Open AI Settings</source>
+            <translation>AI 設定を開く</translation>
+        </message>
+        <message>
+            <source>AI CHAT</source>
+            <translation>AI チャット</translation>
+        </message>
+        <message>
+            <source>New Chat</source>
+            <translation>新しいチャット</translation>
+        </message>
+        <message>
+            <source>Chat History</source>
+            <translation>チャット履歴</translation>
+        </message>
+        <message>
+            <source>AI Settings</source>
+            <translation>AI 設定</translation>
+        </message>
+        <message>
+            <source>Model (type or list)</source>
+            <translation>モデル(入力または一覧)</translation>
+        </message>
+        <message>
+            <source>List the provider's models</source>
+            <translation>プロバイダーのモデル一覧</translation>
+        </message>
+        <message>
+            <source>Ask anything · / for commands and skills · Enter sends, Shift+Enter new line</source>
+            <translation>何でも質問 · / でコマンドとスキル · Enter で送信、Shift+Enter で改行</translation>
+        </message>
+        <message>
+            <source>Tell the AI about the open file and selection</source>
+            <translation>開いているファイルと選択範囲を AI に伝える</translation>
+        </message>
+        <message>
+            <source>Send</source>
+            <translation>送信</translation>
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation>停止しました</translation>
+        </message>
+        <message>
+            <source>MCP: %1/%2 ready</source>
+            <translation>MCP: %1/%2 準備完了</translation>
+        </message>
+        <message>
+            <source>Asking %1 for its models…</source>
+            <translation>%1 にモデル一覧を問い合わせ中…</translation>
+        </message>
+        <message>
+            <source>Could not list models: %1</source>
+            <translation>モデル一覧を取得できませんでした: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n model(s)</source>
+            <translation>
+                <numerusform>モデル %n 個</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Start a new chat</source>
+            <translation>新しいチャットを開始</translation>
+        </message>
+        <message>
+            <source>Earlier chats</source>
+            <translation>以前のチャット</translation>
+        </message>
+        <message>
+            <source>Use a model: /model &lt;name&gt;</source>
+            <translation>モデルを使う: /model &lt;名前&gt;</translation>
+        </message>
+        <message>
+            <source>Use a provider: /provider &lt;id&gt;</source>
+            <translation>プロバイダーを使う: /provider &lt;id&gt;</translation>
+        </message>
+        <message>
+            <source>Edit the system prompt</source>
+            <translation>システムプロンプトを編集</translation>
+        </message>
+        <message>
+            <source>List the skills</source>
+            <translation>スキル一覧</translation>
+        </message>
+        <message>
+            <source>MCP servers and their tools</source>
+            <translation>MCP サーバーとツール</translation>
+        </message>
+        <message>
+            <source>Set the API key of this provider</source>
+            <translation>このプロバイダーの API キーを設定</translation>
+        </message>
+        <message>
+            <source>Save this chat as Markdown</source>
+            <translation>このチャットを Markdown で保存</translation>
+        </message>
+        <message>
+            <source>What the chat can do</source>
+            <translation>チャットでできること</translation>
+        </message>
+        <message>
+            <source>Skill: %1</source>
+            <translation>スキル: %1</translation>
+        </message>
+        <message>
+            <source>AI features are turned off in Settings › AI.</source>
+            <translation>設定 › AI で AI 機能がオフになっています。</translation>
+        </message>
+        <message>
+            <source>Model: %1</source>
+            <translation>モデル: %1</translation>
+        </message>
+        <message>
+            <source>Providers: %1</source>
+            <translation>プロバイダー: %1</translation>
+        </message>
+        <message>
+            <source>Provider: %1</source>
+            <translation>プロバイダー: %1</translation>
+        </message>
+        <message>
+            <source>No skills yet. Put a folder with a SKILL.md in %1 or ~/.claude/skills.</source>
+            <translation>スキルはまだありません。SKILL.md を含むフォルダーを %1 か ~/.claude/skills に置いてください。</translation>
+        </message>
+        <message>
+            <source>not running (%1)</source>
+            <translation>停止中 (%1)</translation>
+        </message>
+        <message>
+            <source>No MCP servers. Add them in Settings › AI › MCP Servers.</source>
+            <translation>MCP サーバーはありません。設定 › AI › MCP サーバー で追加してください。</translation>
+        </message>
+        <message>
+            <source>Save Chat</source>
+            <translation>チャットを保存</translation>
+        </message>
+        <message>
+            <source>Markdown (*.md)</source>
+            <translation>Markdown (*.md)</translation>
+        </message>
+        <message>
+            <source>Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; it asks before writing a file or running a command. / lists commands: your own go in .claude/commands or %1, skills in .claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.</source>
+            <translation>質問を入力して Enter を押します。AI は開いているフォルダーのファイルを読んで検索し、スキルを読み込み、MCP ツールを使います。ファイルの書き込みやコマンドの実行の前には確認します。/ でコマンド一覧。自作コマンドは .claude/commands か %1、スキルは .claude/skills か %2 に置きます(Claude Code と同じ構成)。Esc で回答を止めます。</translation>
+        </message>
+        <message>
+            <source>The answer stopped at the length limit (Settings › AI › Maximum Answer Length).</source>
+            <translation>回答が長さの上限で止まりました(設定 › AI › 回答の最大長)。</translation>
+        </message>
+        <message>
+            <source>Stopped after %1 rounds of tool use.</source>
+            <translation>ツールを %1 回使ったところで止めました。</translation>
+        </message>
+        <message>
+            <source>Using %1…</source>
+            <translation>%1 を使用中…</translation>
+        </message>
+        <message>
+            <source>AI wants to read outside the folder</source>
+            <translation>AI がフォルダーの外を読もうとしています</translation>
+        </message>
+        <message>
+            <source>Let the AI read %1?</source>
+            <translation>AI に %1 を読ませますか?</translation>
+        </message>
+        <message>
+            <source>AI wants to write a file</source>
+            <translation>AI がファイルを書き込もうとしています</translation>
+        </message>
+        <message>
+            <source>Overwrite %1 (%2 lines)?</source>
+            <translation>%1 を上書きしますか (%2 行)?</translation>
+        </message>
+        <message>
+            <source>Create %1 (%2 lines)?</source>
+            <translation>%1 を作成しますか (%2 行)?</translation>
+        </message>
+        <message>
+            <source>AI wants to run a command</source>
+            <translation>AI がコマンドを実行しようとしています</translation>
+        </message>
+        <message>
+            <source>Run this command in the open folder?
+
+%1</source>
+            <translation>開いているフォルダーでこのコマンドを実行しますか?
+
+%1</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>Thinking…</source>
+            <translation>考え中…</translation>
+        </message>
+        <message>
+            <source>You</source>
+            <translation>あなた</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n line(s)</source>
+            <translation>
+                <numerusform>%n 行</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Ask about your code, or type / for commands and skills.</source>
+            <translation>コードについて質問するか、/ でコマンドとスキルを使います。</translation>
+        </message>
+        <message>
+            <source>No saved chats yet.</source>
+            <translation>保存されたチャットはまだありません。</translation>
+        </message>
+        <message>
+            <source>Delete Chat</source>
+            <translation>チャットを削除</translation>
+        </message>
+    </context>
+    <context>
         <name>BinaryNotice</name>
         <message>
             <source>This file is not displayed in the text editor because it is either binary or uses an unsupported text encoding.</source>
@@ -3480,8 +3718,12 @@ Decimal: %3</source>
     <context>
         <name>InlineCompletion::AiProvider</name>
         <message>
-            <source>Set the ANTHROPIC_API_KEY environment variable to use Claude for inline suggestions.</source>
-            <translation>インライン候補に Claude を使うには、環境変数 ANTHROPIC_API_KEY を設定してください。</translation>
+            <source>Add an Anthropic API key with AI: Set API Key… (or set ANTHROPIC_API_KEY) to use Claude for inline suggestions.</source>
+            <translation>インライン候補に Claude を使うには、AI: API キーを設定… で Anthropic API キーを追加してください(または ANTHROPIC_API_KEY を設定)。</translation>
+        </message>
+        <message>
+            <source>Choose a Claude model in Settings › AI › Claude Model.</source>
+            <translation>設定 › AI › Claude モデル でモデルを選んでください。</translation>
         </message>
         <message>
             <source>Asking %1…</source>
@@ -5089,8 +5331,162 @@ Decimal: %3</source>
             <translation>Git: 変更を開く (現在のファイル)</translation>
         </message>
         <message>
+            <source>AI Chat (Ctrl+Alt+A)</source>
+            <translation>AI チャット (Ctrl+Alt+A)</translation>
+        </message>
+        <message>
+            <source>&amp;AI</source>
+            <translation>AI(&amp;A)</translation>
+        </message>
+        <message>
             <source>&amp;Help</source>
             <translation>ヘルプ(&amp;H)</translation>
+        </message>
+        <message>
+            <source>AI features are turned off in Settings › AI.</source>
+            <translation>設定 › AI で AI 機能がオフになっています。</translation>
+        </message>
+        <message>
+            <source>AI: Open Chat</source>
+            <translation>AI: チャットを開く</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+A</source>
+            <translation>Ctrl+Alt+A</translation>
+        </message>
+        <message>
+            <source>AI: New Chat</source>
+            <translation>AI: 新しいチャット</translation>
+        </message>
+        <message>
+            <source>AI: Explain the Selection</source>
+            <translation>AI: 選択範囲を説明</translation>
+        </message>
+        <message>
+            <source>Explain the selected code: what it does, and anything that looks wrong.</source>
+            <translation>選択したコードを説明して。何をするのか、おかしく見える点はあるか。</translation>
+        </message>
+        <message>
+            <source>AI: Fix the Selection</source>
+            <translation>AI: 選択範囲を修正</translation>
+        </message>
+        <message>
+            <source>Find the bugs in the selected code and show a corrected version.</source>
+            <translation>選択したコードのバグを見つけて、修正版を示して。</translation>
+        </message>
+        <message>
+            <source>AI: Set API Key…</source>
+            <translation>AI: API キーを設定…</translation>
+        </message>
+        <message>
+            <source>AI: Edit System Prompt</source>
+            <translation>AI: システムプロンプトを編集</translation>
+        </message>
+        <message>
+            <source>AI: Open Skills Folder</source>
+            <translation>AI: スキルフォルダーを開く</translation>
+        </message>
+        <message>
+            <source>AI: Open Commands Folder</source>
+            <translation>AI: コマンドフォルダーを開く</translation>
+        </message>
+        <message>
+            <source>AI: Restart MCP Servers</source>
+            <translation>AI: MCP サーバーを再起動</translation>
+        </message>
+        <message numerus="yes">
+            <source>Restarting %n MCP server(s)</source>
+            <translation>
+                <numerusform>MCP サーバー %n 個を再起動中</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>AI: Open Claude Code in Terminal</source>
+            <translation>AI: ターミナルで Claude Code を開く</translation>
+        </message>
+        <message>
+            <source>AI: Open Gemini CLI in Terminal</source>
+            <translation>AI: ターミナルで Gemini CLI を開く</translation>
+        </message>
+        <message>
+            <source>AI: Open Codex CLI in Terminal</source>
+            <translation>AI: ターミナルで Codex CLI を開く</translation>
+        </message>
+        <message>
+            <source>AI: Open an AI Tool in Terminal…</source>
+            <translation>AI: ターミナルで AI ツールを開く…</translation>
+        </message>
+        <message>
+            <source>AI: Settings</source>
+            <translation>AI: 設定</translation>
+        </message>
+        <message>
+            <source>Set API Key</source>
+            <translation>API キーを設定</translation>
+        </message>
+        <message>
+            <source>Provider:</source>
+            <translation>プロバイダー:</translation>
+        </message>
+        <message>
+            <source>API Key for %1</source>
+            <translation>%1 の API キー</translation>
+        </message>
+        <message>
+            <source>Paste the key. It is kept in the %1, not in settings.json. Leave empty to remove it%2.</source>
+            <translation>キーを貼り付けてください。settings.json ではなく %1 に保存されます。空にすると削除します%2。</translation>
+        </message>
+        <message>
+            <source> (then %1 is used when set)</source>
+            <translation> (その場合、%1 が設定されていればそれを使います)</translation>
+        </message>
+        <message>
+            <source>Could not save the key in the %1.</source>
+            <translation>%1 にキーを保存できませんでした。</translation>
+        </message>
+        <message>
+            <source>Removed the API key for %1</source>
+            <translation>%1 の API キーを削除しました</translation>
+        </message>
+        <message>
+            <source>Saved the API key for %1</source>
+            <translation>%1 の API キーを保存しました</translation>
+        </message>
+        <message>
+            <source>AI Tool</source>
+            <translation>AI ツール</translation>
+        </message>
+        <message>
+            <source>Open in the terminal:</source>
+            <translation>ターミナルで開く:</translation>
+        </message>
+        <message>
+            <source>%1 is not in Settings › AI › AI Command-Line Tools.</source>
+            <translation>%1 は 設定 › AI › AI コマンドラインツール にありません。</translation>
+        </message>
+        <message>
+            <source>%1 is not installed (no "%2" command was found).</source>
+            <translation>%1 はインストールされていません ("%2" コマンドが見つかりません)。</translation>
+        </message>
+        <message>
+            <source>%1 is not installed, and it cannot be installed automatically because "%2" is missing.
+
+Install %2 first (for npm: Node.js from https://nodejs.org), then run:
+
+%3</source>
+            <translation>%1 はインストールされておらず、"%2" がないため自動でインストールできません。
+
+まず %2 をインストールし (npm なら https://nodejs.org の Node.js)、次を実行してください:
+
+%3</translation>
+        </message>
+        <message>
+            <source>%1 is not installed. Install it now?
+
+%2</source>
+            <translation>%1 はインストールされていません。今すぐインストールしますか?
+
+%2</translation>
         </message>
         <message>
             <source>Welcome</source>
@@ -10228,6 +10624,25 @@ Max: %4</source>
         </message>
     </context>
     <context>
+        <name>Mcp</name>
+        <message>
+            <source>stopped (code %1) %2</source>
+            <translation>停止しました (コード %1) %2</translation>
+        </message>
+        <message>
+            <source>no "command" in its settings</source>
+            <translation>設定に "command" がありません</translation>
+        </message>
+        <message>
+            <source>The MCP server %1 is not running: %2</source>
+            <translation>MCP サーバー %1 は動いていません: %2</translation>
+        </message>
+        <message>
+            <source>No MCP tool named %1</source>
+            <translation>%1 という MCP ツールはありません</translation>
+        </message>
+    </context>
+    <context>
         <name>MediaViewer</name>
         <message>
             <source>Play (Space)</source>
@@ -11043,6 +11458,25 @@ Requires %1</source>
         <message>
             <source>Hard-coded secret</source>
             <translation>ハードコードされたシークレット</translation>
+        </message>
+    </context>
+    <context>
+        <name>Secrets</name>
+        <message>
+            <source>Windows Credential Manager</source>
+            <translation>Windows 資格情報マネージャー</translation>
+        </message>
+        <message>
+            <source>macOS Keychain</source>
+            <translation>macOS キーチェーン</translation>
+        </message>
+        <message>
+            <source>Secret Service (secret-tool)</source>
+            <translation>Secret Service (secret-tool)</translation>
+        </message>
+        <message>
+            <source>a file only you can read (install secret-tool to use the system keyring)</source>
+            <translation>自分だけが読めるファイル (システムのキーリングを使うには secret-tool をインストール)</translation>
         </message>
     </context>
     <context>
@@ -12658,6 +13092,106 @@ Requires %1</source>
         <message>
             <source>Hovering a number shows it in decimal, hex, binary and octal, and the character it stands for.</source>
             <translation>数値にマウスを置くと、10 進数・16 進数・2 進数・8 進数と、その値が表す文字を表示します。</translation>
+        </message>
+        <message>
+            <source>AI Features</source>
+            <translation>AI 機能</translation>
+        </message>
+        <message>
+            <source>Turn every AI feature on or off: the AI chat, AI inline suggestions, MCP servers and the AI command-line tools.</source>
+            <translation>すべての AI 機能をオン/オフします: AI チャット、AI インライン候補、MCP サーバー、AI コマンドラインツール。</translation>
+        </message>
+        <message>
+            <source>AI Providers</source>
+            <translation>AI プロバイダー</translation>
+        </message>
+        <message>
+            <source>Services the AI chat can use: id, name, kind ("openai" for any OpenAI-compatible API, or "anthropic"), baseUrl, model, keyEnv. Empty uses the built-in list: Anthropic, OpenAI, Google AI Studio, OpenRouter, NVIDIA NIM, xAI and Ollama. API keys are kept in the system keychain (AI: Set API Key…), not here.</source>
+            <translation>AI チャットが使えるサービス: id、name、kind ("openai" は OpenAI 互換 API 全般、または "anthropic")、baseUrl、model、keyEnv。空なら組み込みの一覧 (Anthropic、OpenAI、Google AI Studio、OpenRouter、NVIDIA NIM、xAI、Ollama) を使います。API キーはここではなくシステムのキーチェーンに保存します (AI: API キーを設定…)。</translation>
+        </message>
+        <message>
+            <source>Chat Provider</source>
+            <translation>チャットのプロバイダー</translation>
+        </message>
+        <message>
+            <source>Id of the provider the AI chat uses (see AI Providers).</source>
+            <translation>AI チャットが使うプロバイダーの id (AI プロバイダーを参照)。</translation>
+        </message>
+        <message>
+            <source>System Prompt</source>
+            <translation>システムプロンプト</translation>
+        </message>
+        <message>
+            <source>Instructions given to the model before every chat. RYTE adds the folder, the open file and the available skills after it.</source>
+            <translation>毎回のチャットの前にモデルへ与える指示です。RYTE はその後にフォルダー、開いているファイル、使えるスキルを加えます。</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>温度</translation>
+        </message>
+        <message>
+            <source>Randomness of answers from 0 to 2. -1 leaves it to the model (some models only accept their default).</source>
+            <translation>回答のランダムさ (0〜2)。-1 ならモデルに任せます (既定値しか受け付けないモデルもあります)。</translation>
+        </message>
+        <message>
+            <source>Maximum Answer Length</source>
+            <translation>回答の最大長</translation>
+        </message>
+        <message>
+            <source>The most tokens one answer may use.</source>
+            <translation>1 回の回答で使える最大トークン数です。</translation>
+        </message>
+        <message>
+            <source>Include the Open File</source>
+            <translation>開いているファイルを含める</translation>
+        </message>
+        <message>
+            <source>Tell the model which file is open and what is selected in it.</source>
+            <translation>どのファイルが開いていて何が選択されているかをモデルに伝えます。</translation>
+        </message>
+        <message>
+            <source>Let the AI Use Tools</source>
+            <translation>AI にツールの使用を許可</translation>
+        </message>
+        <message>
+            <source>The model may read files in the folder, list and search them, load skills and call MCP tools. Writing files and running commands always ask you first.</source>
+            <translation>モデルはフォルダー内のファイルを読み、一覧・検索し、スキルを読み込み、MCP ツールを呼べます。ファイルの書き込みとコマンドの実行は必ず先に確認します。</translation>
+        </message>
+        <message>
+            <source>Save Chat History</source>
+            <translation>チャット履歴を保存</translation>
+        </message>
+        <message>
+            <source>Keep chats in RYTE's data folder so they can be reopened from the history.</source>
+            <translation>チャットを RYTE のデータフォルダーに保存し、履歴から開き直せるようにします。</translation>
+        </message>
+        <message>
+            <source>Extra Skill Folders</source>
+            <translation>追加のスキルフォルダー</translation>
+        </message>
+        <message>
+            <source>More folders with skills (each skill a folder with SKILL.md). The workspace's .claude/skills and .ryte/skills, ~/.claude/skills and RYTE's own skills folder are always read.</source>
+            <translation>スキルのあるフォルダーを追加します (スキルごとに SKILL.md を含むフォルダー)。ワークスペースの .claude/skills と .ryte/skills、~/.claude/skills、RYTE 自身のスキルフォルダーは常に読みます。</translation>
+        </message>
+        <message>
+            <source>MCP Servers</source>
+            <translation>MCP サーバー</translation>
+        </message>
+        <message>
+            <source>Model Context Protocol servers, as in Claude Desktop: { "name": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path"], "env": {} } }. Their tools are offered to the model.</source>
+            <translation>Claude Desktop と同じ形式の Model Context Protocol サーバー: { "name": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path"], "env": {} } }。そのツールをモデルに提供します。</translation>
+        </message>
+        <message>
+            <source>AI Command-Line Tools</source>
+            <translation>AI コマンドラインツール</translation>
+        </message>
+        <message>
+            <source>AI tools that run in the terminal (AI: Open … in Terminal): name, command, and the command that installs it.</source>
+            <translation>ターミナルで動く AI ツール (AI: ターミナルで … を開く): 名前、コマンド、インストールするコマンド。</translation>
+        </message>
+        <message>
+            <source>Model id used for Claude inline suggestions, e.g. a Haiku model for speed. Empty uses the model chosen for Anthropic in the AI chat.</source>
+            <translation>Claude のインライン候補に使うモデル id (速さなら Haiku など)。空なら AI チャットで Anthropic に選んだモデルを使います。</translation>
         </message>
         <message>
             <source>Longest Line to Highlight</source>
@@ -15838,22 +16372,6 @@ Requires %1</source>
         <message>
             <source>Claude Model</source>
             <translation>Claude のモデル</translation>
-        </message>
-        <message>
-            <source>Model used for Claude inline suggestions. Haiku answers fastest; Opus writes the best code.</source>
-            <translation>Claude のインライン候補に使うモデルです。Haiku が最も速く、Opus が最も良いコードを書きます。</translation>
-        </message>
-        <message>
-            <source>Claude Opus 5.5</source>
-            <translation>Claude Opus 5.5</translation>
-        </message>
-        <message>
-            <source>Claude Sonnet 5.5</source>
-            <translation>Claude Sonnet 5.5</translation>
-        </message>
-        <message>
-            <source>Claude Haiku 4.5</source>
-            <translation>Claude Haiku 4.5</translation>
         </message>
         <message>
             <source>Ollama Address</source>

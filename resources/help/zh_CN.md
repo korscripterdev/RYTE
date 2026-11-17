@@ -268,6 +268,16 @@ Ctrl+= 和 Ctrl+- 调整编辑器字号，Ctrl+0 恢复。Ctrl+鼠标滚轮效�
 
 获取方式：Windows 安装程序可将其加入 PATH；Debian 软件包会安装 `ryte` 和 `ryte-gui`；在 macOS 上运行 *帮助 › Shell 命令: 在 PATH 中安装 'ryte' 命令*。`ryte --gui` 会打开本应用。
 
+## AI 聊天
+
+活动栏的 ✦ 按钮(**Ctrl+Alt+A**，菜单 **AI**)会打开与所选 AI 服务的聊天：Anthropic(Claude)、OpenAI、Google AI Studio(Gemini)、OpenRouter、NVIDIA NIM、xAI(Grok)、本机的 Ollama，或在 *设置 › AI › AI 提供方* 中添加的任何兼容 OpenAI 的服务器。模型名称自行输入，或按列表按钮向服务查询。*AI: 设置 API 密钥…* 将密钥保存在系统钥匙串(macOS 钥匙串、Windows 凭据管理器、Linux Secret Service)中，而不是 settings.json；也可使用提供方的环境变量。
+
+回答会流式显示。AI 可以读取、列出和搜索打开文件夹中的文件，加载技能并调用 MCP 工具；写文件、运行命令以及读取文件夹外内容前都会先询问。聊天会被保存，可从记录(时钟按钮)中重新打开。*AI: 解释所选内容* 和 *AI: 修复所选内容* 会发送所选代码。
+
+**/** 列出命令：/new、/history、/model、/provider、/system(设置 › AI 中的系统提示词)、/skills、/mcp、/key、/export 和 /help。自定义命令和技能采用与 Claude Code 相同的结构，现有的可直接使用：命令是 `.claude/commands`(或 *AI: 打开命令文件夹*)中的 Markdown 文件，`$ARGUMENTS` 会被替换；技能是 `.claude/skills`、`~/.claude/skills` 或 *AI: 打开技能文件夹* 中含 `SKILL.md` 的文件夹。MCP 服务器以与 Claude Desktop 相同的格式写在 *设置 › AI › MCP 服务器* 中。
+
+*AI: 在终端中打开 Claude Code / Gemini CLI / Codex CLI* 会在打开的文件夹中启动这些工具，缺少时会提议用 npm 安装。*设置 › AI › AI 功能* 可关闭所有 AI 功能。
+
 ## 扩展、大文件与更新
 
 - 扩展可以为 RYTE 没有定义的语言提供 TextMate 语法 (`.tmLanguage.json`)，也可以提供文件图标主题：用 *视图 › 首选项: 文件图标主题…* 选择。
@@ -369,7 +379,7 @@ RYTE 会为已知语言启动语言服务器，并在首次需要时自动下载
 
 建议来自代码本身，无需联网: 只改了名称、重复附近模式的行 (上方有 `user.age = 4;` 时，输入 `user.email =` 会建议 ` 4;`)、重复的整个代码块，以及从打开文件中学到的小模型。支持内联补全的语言服务器也会被询问。
 
-**AI 建议 (可选)**: 在 设置 › AI 中选择 **Claude** (设置环境变量 ANTHROPIC_API_KEY；光标附近的代码会发送给 Anthropic) 或 **Ollama** (在你的电脑上运行的代码模型，数据不会离开本机)。AI 建议会在短暂停顿后出现，并排在最前。
+**AI 建议 (可选)**: 在 设置 › AI 中选择 **Claude** (用 *AI: 设置 API 密钥…* 添加密钥或设置 ANTHROPIC_API_KEY；光标附近的代码会发送给 Anthropic) 或 **Ollama** (在你的电脑上运行的代码模型，数据不会离开本机)。AI 建议会在短暂停顿后出现，并排在最前。
 
 ## 语言与代码片段
 

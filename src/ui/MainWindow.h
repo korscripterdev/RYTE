@@ -31,6 +31,7 @@ class ImageViewer;
 class CommandPalette;
 struct PaletteItem;
 class SettingsPage;
+class AiChatPanel;
 class EditorTab;
 class ExplorerPanel;
 class DependencyReport;
@@ -121,6 +122,9 @@ private:
 	// Extensions (MainWindowExtensions.cpp).
 	using ExtensionReply = std::function<void(const QJsonValue &result, const QString &error)>;
 	void setupExtensions();
+	void setupAi();
+	void setAiApiKey(const QString &providerId);
+	void runAiCli(const QString &name);
 	void rebuildExtensionContributions();
 	bool handleExtensionRequest(const QString &method, const QJsonObject &params, const ExtensionReply &reply);
 	void executeAnyCommand(const QString &command, const QJsonArray &args, const ExtensionReply &reply);
@@ -140,6 +144,8 @@ private:
 	void openExtensionDetails(const QString &id);
 	ExtensionsPanel *m_extensionsPanel = nullptr;
 	int m_extensionsPanelIndex = -1;
+	AiChatPanel *m_aiPanel = nullptr;
+	int m_aiPanelIndex = -1;
 	QList<QAction *> m_extensionActions;
 	struct ExtensionStatusItem {
 		QPointer<QToolButton> button;

@@ -9,6 +9,21 @@
 
 ---
 
+## 0.20.0 — 2026-11-17
+
+### AI
+- **AI 채팅**(활동 막대 ✦, Ctrl+Alt+A, 메뉴 *AI*): Anthropic(Claude)과 OpenAI 호환 API 두 방식으로 OpenAI, Google AI Studio(Gemini), OpenRouter, NVIDIA NIM, xAI(Grok), Ollama, 그 밖의 호환 서버를 씁니다. 모델은 미리 박아 두지 않고 직접 입력하거나 목록 버튼으로 서비스에서 받아 고릅니다. 답변은 스트리밍됩니다.
+- **API 키는 시스템 키체인에**: *AI: API 키 설정…*이 macOS 키체인, Windows 자격 증명 관리자, Linux Secret Service(없으면 나만 읽을 수 있는 파일)에 저장합니다. settings.json에는 남지 않고, 제공자별 환경 변수도 그대로 씁니다. 인라인 제안(Claude)도 같은 키를 씁니다.
+- **도구 사용**: AI가 열린 폴더의 파일을 읽고 목록·검색을 하며, 스킬을 불러오고 MCP 도구를 부릅니다. 파일 쓰기·명령 실행·폴더 밖 읽기는 매번 묻습니다. 한 질문에 도구는 25번까지 씁니다.
+- **스킬과 슬래시 명령(Claude Code와 같은 구조)**: `.claude/skills`·`~/.claude/skills`·RYTE 스킬 폴더의 `SKILL.md` 스킬, `.claude/commands`의 Markdown 명령(`$ARGUMENTS`)을 그대로 읽습니다. 기본 명령 /new /history /model /provider /system /skills /mcp /key /export /help.
+- **MCP**: 설정 › AI › MCP 서버에 Claude Desktop과 같은 형식으로 넣으면 stdio로 연결해 도구를 AI에 제공합니다.
+- **대화 기록**, 시스템 프롬프트·온도·최대 길이·열린 파일 포함·도구 사용 설정, 그리고 모든 AI 기능을 끄는 *AI 기능* 스위치.
+- **AI CLI**: *AI: 터미널에서 Claude Code / Gemini CLI / Codex CLI 열기*. 없으면 npm으로 설치할지 묻고, npm도 없으면 설치 방법을 알려 줍니다. 목록은 설정에서 늘릴 수 있습니다.
+- *Claude 모델* 설정은 고정 목록 대신 직접 입력합니다. 설정 624개.
+- 테스트 `tst_ai`: 두 API 방식의 요청·스트리밍 해석·도구 호출 조립, 스킬 머리말, 키체인 저장. macOS 키체인이 ASCII가 아닌 값을 16진수로 돌려주는 문제를 찾아 Base64로 저장하게 고쳤습니다.
+
+---
+
 ## 0.19.0 — 2026-11-14
 
 터미널판 `ryte`(Rust)를 더하고, Debian을 지원하며, 세 OS를 한 번에 빌드합니다.

@@ -1,5 +1,7 @@
 #include "editor/InlineCompletion.h"
 
+#include "ai/AiClient.h"
+
 #include "core/Settings.h"
 
 #include <QCoreApplication>
@@ -435,7 +437,7 @@ AiProvider::AiProvider()
 
 bool AiProvider::isEnabled() const
 {
-	return Settings::stringValue("ai.inlineSuggest.provider") != QLatin1String("off");
+	return Settings::boolValue("ai.enabled") && Settings::stringValue("ai.inlineSuggest.provider") != QLatin1String("off");
 }
 
 void AiProvider::cancel(QObject *receiver)
@@ -457,13 +459,22 @@ void AiProvider::complete(const QString &languageId, const QString &fileName, co
 	bool anthropic = false;
 	if (provider == QLatin1String("anthropic")) {
 		anthropic = true;
-		const QString key = qEnvironmentVariable("ANTHROPIC_API_KEY").trimmed();
+		// The same key and address as the AI chat's Anthropic provider (keychain, then ANTHROPIC_API_KEY).
+		const Ai::Provider claude = Ai::provider(QStringLiteral("anthropic"));
+		const QString key = Ai::apiKey(claude);
 		if (key.isEmpty()) {
-			callback(QString(), tr("Set the ANTHROPIC_API_KEY environment variable to use Claude for inline suggestions."));
+			callback(QString(), tr("Add an Anthropic API key with AI: Set API Key… (or set ANTHROPIC_API_KEY) to use Claude for inline suggestions."));
 			return;
 		}
-		const QString model = Settings::stringValue("ai.anthropic.model").trimmed();
-		request.setUrl(QUrl(QStringLiteral("https://api.anthropic.com/v1/messages")));
+		QString model = Settings::stringValue("ai.anthropic.model").trimmed();
+		if (model.isEmpty()) {
+			model = claude.model;
+		}
+		if (model.isEmpty()) {
+			callback(QString(), tr("Choose a Claude model in Settings › AI › Claude Model."));
+			return;
+		}
+		request.setUrl(QUrl((claude.baseUrl.isEmpty() ? QStringLiteral("https://api.anthropic.com") : claude.baseUrl) + QStringLiteral("/v1/messages")));
 		request.setRawHeader("x-api-key", key.toUtf8());
 		request.setRawHeader("anthropic-version", "2023-06-01");
 		const QString system = QStringLiteral(

@@ -268,6 +268,16 @@ Com um subcomando, é uma caixa de ferramentas para scripts: `ryte settings get/
 
 Como obter: o instalador do Windows pode colocá-lo no PATH; o pacote Debian instala `ryte` e `ryte-gui`; no macOS, rode *Ajuda › Comando do shell: instalar o comando 'ryte' no PATH*. `ryte --gui` abre este app.
 
+## Chat de IA
+
+O botão ✦ da barra de atividades (**Ctrl+Alt+A**, menu **IA**) abre um chat com o serviço de IA que você escolher: Anthropic (Claude), OpenAI, Google AI Studio (Gemini), OpenRouter, NVIDIA NIM, xAI (Grok), Ollama neste computador ou qualquer servidor compatível com OpenAI adicionado em *Configurações › IA › Provedores de IA*. Digite você mesmo o nome do modelo ou toque no botão de lista para pedir ao serviço os modelos dele. *IA: Definir chave de API…* guarda as chaves no chaveiro do sistema (Chaves do macOS, Gerenciador de Credenciais do Windows, Secret Service no Linux), nunca no settings.json; a variável de ambiente do provedor também funciona.
+
+As respostas chegam aos poucos. A IA pode ler, listar e pesquisar arquivos da pasta aberta, carregar skills e chamar ferramentas MCP; ela pergunta antes de gravar um arquivo, executar um comando ou ler fora da pasta. Os chats são salvos e voltam pelo histórico (botão do relógio). *IA: Explicar a seleção* e *IA: Corrigir a seleção* enviam o código selecionado.
+
+**/** lista os comandos: /new, /history, /model, /provider, /system (o prompt do sistema em Configurações › IA), /skills, /mcp, /key, /export e /help. Seus comandos e skills usam a estrutura do Claude Code, então os existentes funcionam como estão: comandos são arquivos Markdown em `.claude/commands` (ou *IA: Abrir pasta de comandos*) em que `$ARGUMENTS` é substituído; skills são pastas com um `SKILL.md` em `.claude/skills`, `~/.claude/skills` ou *IA: Abrir pasta de skills*. Os servidores MCP ficam em *Configurações › IA › Servidores MCP* no mesmo formato do Claude Desktop.
+
+*IA: Abrir Claude Code / Gemini CLI / Codex CLI no terminal* inicia essas ferramentas na pasta aberta e oferece instalá-las (com npm) quando faltam. *Configurações › IA › Recursos de IA* desativa todos os recursos de IA.
+
 ## Extensões, arquivos grandes e atualizações
 
 - Extensões podem trazer gramáticas TextMate (`.tmLanguage.json`) para linguagens sem definição no RYTE e temas de ícones de arquivo: escolha um em *Exibir › Preferências: tema de ícones de arquivo…*.
@@ -369,7 +379,7 @@ Enquanto você digita, o RYTE mostra o que provavelmente vem a seguir como **tex
 
 As sugestões vêm do próprio código, sem internet: uma linha que repete um padrão próximo com os nomes trocados (com `user.age = 4;` acima, digitar `user.email =` sugere ` 4;`), blocos inteiros que se repetem e um pequeno modelo aprendido com os arquivos abertos. Servidores de linguagem que oferecem conclusões embutidas também são consultados.
 
-**Sugestões por IA (opcional)**: em Configurações › IA, escolha **Claude** (defina a variável de ambiente ANTHROPIC_API_KEY; o código em volta do cursor é enviado à Anthropic) ou **Ollama** (um modelo de código no seu computador; nada sai dele). As sugestões da IA aparecem após uma breve pausa e vêm primeiro.
+**Sugestões por IA (opcional)**: em Configurações › IA, escolha **Claude** (adicione uma chave com *IA: Definir chave de API…* ou defina ANTHROPIC_API_KEY; o código em volta do cursor é enviado à Anthropic) ou **Ollama** (um modelo de código no seu computador; nada sai dele). As sugestões da IA aparecem após uma breve pausa e vêm primeiro.
 
 ## Linguagens e snippets
 

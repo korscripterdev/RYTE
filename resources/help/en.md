@@ -268,6 +268,16 @@ With a subcommand it is a command-line toolbox for scripts: `ryte settings get/s
 
 Getting it: the Windows installer can put it on PATH; the Debian package installs `ryte` and `ryte-gui`; on macOS run *Help › Shell Command: Install 'ryte' Command in PATH*. `ryte --gui` opens this app.
 
+## AI chat
+
+The ✦ button in the activity bar (**Ctrl+Alt+A**, menu **AI**) opens a chat with the AI service you choose: Anthropic (Claude), OpenAI, Google AI Studio (Gemini), OpenRouter, NVIDIA NIM, xAI (Grok), Ollama on this computer, or any OpenAI-compatible server added in *Settings › AI › AI Providers*. Type the model name yourself or press the list button to ask the service which models it has. *AI: Set API Key…* keeps keys in the system keychain (macOS Keychain, Windows Credential Manager, Secret Service on Linux), never in settings.json; the provider's environment variable works too.
+
+Answers stream in. The AI may read, list and search files in the open folder, load skills and call MCP tools; it asks before writing a file or running a command, and reading outside the folder asks too. Chats are saved and come back from the history (clock button). *AI: Explain the Selection* and *AI: Fix the Selection* send the selected code.
+
+**/** lists commands: /new, /history, /model, /provider, /system (the system prompt in Settings › AI), /skills, /mcp, /key, /export and /help. Your own commands and skills use Claude Code's layout, so existing ones work as they are: commands are Markdown files in `.claude/commands` (or *AI: Open Commands Folder*) where `$ARGUMENTS` is replaced; skills are folders with a `SKILL.md` in `.claude/skills`, `~/.claude/skills` or *AI: Open Skills Folder*. MCP servers go in *Settings › AI › MCP Servers* in the same form as Claude Desktop.
+
+*AI: Open Claude Code / Gemini CLI / Codex CLI in Terminal* starts those tools in the open folder and offers to install them (with npm) when they are missing. *Settings › AI › AI Features* turns every AI feature off.
+
 ## Extensions, large files and updates
 
 - Extensions can bring TextMate grammars (`.tmLanguage.json`) for languages RYTE has no definition for, and file icon themes: pick one with *View › Preferences: File Icon Theme…*.
@@ -369,7 +379,7 @@ While you type, RYTE shows what probably comes next as **gray ghost text** after
 
 The suggestions come from the code itself — no internet needed: a line that repeats a nearby pattern with the names changed (`user.age = 4;` above, typing `user.email =` suggests ` 4;`), whole blocks that repeat, and a small model learned from the open files. Language servers that offer inline completions are asked too.
 
-**AI suggestions (optional)**: in Settings › AI, choose **Claude** (set the ANTHROPIC_API_KEY environment variable; the code around the cursor is sent to Anthropic) or **Ollama** (a code model running on your computer, nothing leaves it). AI suggestions appear after a short pause and are listed first.
+**AI suggestions (optional)**: in Settings › AI, choose **Claude** (add a key with *AI: Set API Key…* or set ANTHROPIC_API_KEY; the code around the cursor is sent to Anthropic) or **Ollama** (a code model running on your computer, nothing leaves it). AI suggestions appear after a short pause and are listed first.
 
 ## Languages and snippets
 

@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(RYTE
-	VERSION 0.19.0
+	VERSION 0.20.0
 	DESCRIPTION "RYTE - a fast, native code editor"
 	LANGUAGES C CXX)
 
@@ -263,7 +263,7 @@ if(RYTE_WOFF2)
 endif()
 
 if(WIN32)
-	target_link_libraries(ryte PRIVATE dwmapi shell32 imm32) # imm32: English input switching (InputSource)
+	target_link_libraries(ryte PRIVATE dwmapi shell32 imm32 advapi32) # imm32: English input switching (InputSource); advapi32: Credential Manager (Secrets)
 elseif(APPLE)
 	target_link_libraries(ryte PRIVATE iconv "-framework Carbon") # legacy text encodings (TextCodec), input sources (InputSource)
 endif()

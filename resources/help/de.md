@@ -268,6 +268,16 @@ Mit einem Unterbefehl ist es ein Werkzeugkasten für Skripte: `ryte settings get
 
 So bekommt man es: Der Windows-Installer kann es zum PATH hinzufügen; das Debian-Paket installiert `ryte` und `ryte-gui`; unter macOS *Hilfe › Shell-Befehl: Befehl 'ryte' im PATH installieren* ausführen. `ryte --gui` öffnet diese App.
 
+## KI-Chat
+
+Die Schaltfläche ✦ in der Aktivitätsleiste (**Strg+Alt+A**, Menü **KI**) öffnet einen Chat mit dem KI-Dienst deiner Wahl: Anthropic (Claude), OpenAI, Google AI Studio (Gemini), OpenRouter, NVIDIA NIM, xAI (Grok), Ollama auf diesem Computer oder jeder OpenAI-kompatible Server aus *Einstellungen › KI › KI-Anbieter*. Den Modellnamen gibst du selbst ein oder fragst über die Listen-Schaltfläche den Dienst nach seinen Modellen. *KI: API-Schlüssel festlegen…* legt Schlüssel im System-Schlüsselbund ab (macOS-Schlüsselbund, Windows-Anmeldeinformationsverwaltung, Secret Service unter Linux), nie in settings.json; die Umgebungsvariable des Anbieters funktioniert ebenfalls.
+
+Antworten erscheinen fortlaufend. Die KI darf Dateien im offenen Ordner lesen, auflisten und durchsuchen, Skills laden und MCP-Werkzeuge aufrufen; vor dem Schreiben einer Datei, dem Ausführen eines Befehls oder dem Lesen außerhalb des Ordners fragt sie. Chats werden gespeichert und kommen über den Verlauf (Uhr-Schaltfläche) zurück. *KI: Auswahl erklären* und *KI: Auswahl korrigieren* schicken den ausgewählten Code.
+
+**/** listet Befehle: /new, /history, /model, /provider, /system (der System-Prompt unter Einstellungen › KI), /skills, /mcp, /key, /export und /help. Eigene Befehle und Skills nutzen die Struktur von Claude Code, vorhandene funktionieren also unverändert: Befehle sind Markdown-Dateien in `.claude/commands` (oder *KI: Befehlsordner öffnen*), in denen `$ARGUMENTS` ersetzt wird; Skills sind Ordner mit einer `SKILL.md` in `.claude/skills`, `~/.claude/skills` oder *KI: Skill-Ordner öffnen*. MCP-Server stehen in *Einstellungen › KI › MCP-Server* im selben Format wie in Claude Desktop.
+
+*KI: Claude Code / Gemini CLI / Codex CLI im Terminal öffnen* startet diese Werkzeuge im offenen Ordner und bietet an, sie (mit npm) zu installieren, wenn sie fehlen. *Einstellungen › KI › KI-Funktionen* schaltet alle KI-Funktionen aus.
+
 ## Erweiterungen, große Dateien und Updates
 
 - Erweiterungen können TextMate-Grammatiken (`.tmLanguage.json`) für Sprachen ohne Definition in RYTE mitbringen sowie Dateisymboldesigns: Auswahl mit *Ansicht › Einstellungen: Dateisymboldesign…*.
@@ -369,7 +379,7 @@ Beim Tippen zeigt RYTE, was wahrscheinlich als Nächstes kommt, als **grauen Gei
 
 Die Vorschläge stammen aus dem Code selbst — ohne Internet: eine Zeile, die ein nahes Muster mit geänderten Namen wiederholt (mit `user.age = 4;` darüber schlägt `user.email =` ` 4;` vor), ganze Blöcke, die sich wiederholen, und ein kleines Modell, das aus den geöffneten Dateien lernt. Sprachserver mit Inline-Vervollständigung werden ebenfalls gefragt.
 
-**KI-Vorschläge (optional)**: Wähle unter Einstellungen › KI **Claude** (Umgebungsvariable ANTHROPIC_API_KEY setzen; der Code um den Cursor wird an Anthropic gesendet) oder **Ollama** (ein Code-Modell auf deinem Computer; nichts verlässt ihn). KI-Vorschläge erscheinen nach einer kurzen Pause und stehen an erster Stelle.
+**KI-Vorschläge (optional)**: Wähle unter Einstellungen › KI **Claude** (Schlüssel mit *KI: API-Schlüssel festlegen…* hinzufügen oder ANTHROPIC_API_KEY setzen; der Code um den Cursor wird an Anthropic gesendet) oder **Ollama** (ein Code-Modell auf deinem Computer; nichts verlässt ihn). KI-Vorschläge erscheinen nach einer kurzen Pause und stehen an erster Stelle.
 
 ## Sprachen und Snippets
 

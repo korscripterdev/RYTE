@@ -2,6 +2,248 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ru">
     <context>
+        <name>Ai</name>
+        <message>
+            <source>Choose a model for %1 first (type its name or press the list button).</source>
+            <translation>Сначала выберите модель для %1 (введите название или нажмите кнопку списка).</translation>
+        </message>
+        <message>
+            <source>No API key for %1. Use AI: Set API Key… or set %2.</source>
+            <translation>Нет ключа API для %1. Используйте «ИИ: задать ключ API…» или задайте %2.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiChatPanel</name>
+        <message>
+            <source>AI features are turned off.</source>
+            <translation>Функции ИИ выключены.</translation>
+        </message>
+        <message>
+            <source>Open AI Settings</source>
+            <translation>Открыть настройки ИИ</translation>
+        </message>
+        <message>
+            <source>AI CHAT</source>
+            <translation>ЧАТ ИИ</translation>
+        </message>
+        <message>
+            <source>New Chat</source>
+            <translation>Новый чат</translation>
+        </message>
+        <message>
+            <source>Chat History</source>
+            <translation>История чатов</translation>
+        </message>
+        <message>
+            <source>AI Settings</source>
+            <translation>Настройки ИИ</translation>
+        </message>
+        <message>
+            <source>Model (type or list)</source>
+            <translation>Модель (ввести или список)</translation>
+        </message>
+        <message>
+            <source>List the provider's models</source>
+            <translation>Список моделей поставщика</translation>
+        </message>
+        <message>
+            <source>Ask anything · / for commands and skills · Enter sends, Shift+Enter new line</source>
+            <translation>Спросите что угодно · / — команды и навыки · Enter отправляет, Shift+Enter — новая строка</translation>
+        </message>
+        <message>
+            <source>Tell the AI about the open file and selection</source>
+            <translation>Сообщать ИИ об открытом файле и выделении</translation>
+        </message>
+        <message>
+            <source>Send</source>
+            <translation>Отправить</translation>
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation>Остановлено</translation>
+        </message>
+        <message>
+            <source>MCP: %1/%2 ready</source>
+            <translation>MCP: готово %1/%2</translation>
+        </message>
+        <message>
+            <source>Asking %1 for its models…</source>
+            <translation>Запрос моделей у %1…</translation>
+        </message>
+        <message>
+            <source>Could not list models: %1</source>
+            <translation>Не удалось получить модели: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n model(s)</source>
+            <translation>
+                <numerusform>%n модель</numerusform>
+                <numerusform>%n модели</numerusform>
+                <numerusform>%n моделей</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Start a new chat</source>
+            <translation>Начать новый чат</translation>
+        </message>
+        <message>
+            <source>Earlier chats</source>
+            <translation>Прежние чаты</translation>
+        </message>
+        <message>
+            <source>Use a model: /model &lt;name&gt;</source>
+            <translation>Выбрать модель: /model &lt;имя&gt;</translation>
+        </message>
+        <message>
+            <source>Use a provider: /provider &lt;id&gt;</source>
+            <translation>Выбрать поставщика: /provider &lt;id&gt;</translation>
+        </message>
+        <message>
+            <source>Edit the system prompt</source>
+            <translation>Изменить системный промпт</translation>
+        </message>
+        <message>
+            <source>List the skills</source>
+            <translation>Список навыков</translation>
+        </message>
+        <message>
+            <source>MCP servers and their tools</source>
+            <translation>Серверы MCP и их инструменты</translation>
+        </message>
+        <message>
+            <source>Set the API key of this provider</source>
+            <translation>Задать ключ API этого поставщика</translation>
+        </message>
+        <message>
+            <source>Save this chat as Markdown</source>
+            <translation>Сохранить чат в Markdown</translation>
+        </message>
+        <message>
+            <source>What the chat can do</source>
+            <translation>Что умеет чат</translation>
+        </message>
+        <message>
+            <source>Skill: %1</source>
+            <translation>Навык: %1</translation>
+        </message>
+        <message>
+            <source>AI features are turned off in Settings › AI.</source>
+            <translation>Функции ИИ выключены в Параметры › ИИ.</translation>
+        </message>
+        <message>
+            <source>Model: %1</source>
+            <translation>Модель: %1</translation>
+        </message>
+        <message>
+            <source>Providers: %1</source>
+            <translation>Поставщики: %1</translation>
+        </message>
+        <message>
+            <source>Provider: %1</source>
+            <translation>Поставщик: %1</translation>
+        </message>
+        <message>
+            <source>No skills yet. Put a folder with a SKILL.md in %1 or ~/.claude/skills.</source>
+            <translation>Навыков пока нет. Поместите папку с SKILL.md в %1 или ~/.claude/skills.</translation>
+        </message>
+        <message>
+            <source>not running (%1)</source>
+            <translation>не запущен (%1)</translation>
+        </message>
+        <message>
+            <source>No MCP servers. Add them in Settings › AI › MCP Servers.</source>
+            <translation>Нет серверов MCP. Добавьте их в Параметры › ИИ › Серверы MCP.</translation>
+        </message>
+        <message>
+            <source>Save Chat</source>
+            <translation>Сохранить чат</translation>
+        </message>
+        <message>
+            <source>Markdown (*.md)</source>
+            <translation>Markdown (*.md)</translation>
+        </message>
+        <message>
+            <source>Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; it asks before writing a file or running a command. / lists commands: your own go in .claude/commands or %1, skills in .claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.</source>
+            <translation>Введите вопрос и нажмите Enter. ИИ может читать и искать файлы в открытой папке, загружать навыки и использовать инструменты MCP; перед записью файла или запуском команды он спрашивает. / показывает команды: свои кладите в .claude/commands или %1, навыки — в .claude/skills или %2 (та же структура, что у Claude Code). Esc останавливает ответ.</translation>
+        </message>
+        <message>
+            <source>The answer stopped at the length limit (Settings › AI › Maximum Answer Length).</source>
+            <translation>Ответ остановился на пределе длины (Параметры › ИИ › Максимальная длина ответа).</translation>
+        </message>
+        <message>
+            <source>Stopped after %1 rounds of tool use.</source>
+            <translation>Остановлено после %1 раундов использования инструментов.</translation>
+        </message>
+        <message>
+            <source>Using %1…</source>
+            <translation>Используется %1…</translation>
+        </message>
+        <message>
+            <source>AI wants to read outside the folder</source>
+            <translation>ИИ хочет прочитать файл вне папки</translation>
+        </message>
+        <message>
+            <source>Let the AI read %1?</source>
+            <translation>Разрешить ИИ прочитать %1?</translation>
+        </message>
+        <message>
+            <source>AI wants to write a file</source>
+            <translation>ИИ хочет записать файл</translation>
+        </message>
+        <message>
+            <source>Overwrite %1 (%2 lines)?</source>
+            <translation>Перезаписать %1 (%2 строк)?</translation>
+        </message>
+        <message>
+            <source>Create %1 (%2 lines)?</source>
+            <translation>Создать %1 (%2 строк)?</translation>
+        </message>
+        <message>
+            <source>AI wants to run a command</source>
+            <translation>ИИ хочет выполнить команду</translation>
+        </message>
+        <message>
+            <source>Run this command in the open folder?
+
+%1</source>
+            <translation>Выполнить эту команду в открытой папке?
+
+%1</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Стоп</translation>
+        </message>
+        <message>
+            <source>Thinking…</source>
+            <translation>Думаю…</translation>
+        </message>
+        <message>
+            <source>You</source>
+            <translation>Вы</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n line(s)</source>
+            <translation>
+                <numerusform>%n строка</numerusform>
+                <numerusform>%n строки</numerusform>
+                <numerusform>%n строк</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Ask about your code, or type / for commands and skills.</source>
+            <translation>Спросите о коде или введите / для команд и навыков.</translation>
+        </message>
+        <message>
+            <source>No saved chats yet.</source>
+            <translation>Сохранённых чатов пока нет.</translation>
+        </message>
+        <message>
+            <source>Delete Chat</source>
+            <translation>Удалить чат</translation>
+        </message>
+    </context>
+    <context>
         <name>BinaryNotice</name>
         <message>
             <source>This file is not displayed in the text editor because it is either binary or uses an unsupported text encoding.</source>
@@ -198,7 +440,7 @@
         </message>
         <message>
             <source>Stop</source>
-            <translation>Остановить</translation>
+            <translation>Стоп</translation>
         </message>
     </context>
     <context>
@@ -3544,8 +3786,12 @@ Decimal: %3</source>
     <context>
         <name>InlineCompletion::AiProvider</name>
         <message>
-            <source>Set the ANTHROPIC_API_KEY environment variable to use Claude for inline suggestions.</source>
-            <translation>Задайте переменную окружения ANTHROPIC_API_KEY, чтобы использовать Claude для встроенных подсказок.</translation>
+            <source>Add an Anthropic API key with AI: Set API Key… (or set ANTHROPIC_API_KEY) to use Claude for inline suggestions.</source>
+            <translation>Добавьте ключ API Anthropic через «ИИ: задать ключ API…» (или задайте ANTHROPIC_API_KEY), чтобы использовать Claude для встроенных подсказок.</translation>
+        </message>
+        <message>
+            <source>Choose a Claude model in Settings › AI › Claude Model.</source>
+            <translation>Выберите модель в Параметры › ИИ › Модель Claude.</translation>
         </message>
         <message>
             <source>Asking %1…</source>
@@ -5098,7 +5344,7 @@ Decimal: %3</source>
         </message>
         <message>
             <source>Stop</source>
-            <translation>Остановить</translation>
+            <translation>Стоп</translation>
         </message>
         <message>
             <source>Shift+F5</source>
@@ -5177,8 +5423,164 @@ Decimal: %3</source>
             <translation>Git: открыть изменения (текущий файл)</translation>
         </message>
         <message>
+            <source>AI Chat (Ctrl+Alt+A)</source>
+            <translation>Чат ИИ (Ctrl+Alt+A)</translation>
+        </message>
+        <message>
+            <source>&amp;AI</source>
+            <translation>&amp;ИИ</translation>
+        </message>
+        <message>
             <source>&amp;Help</source>
             <translation>&amp;Справка</translation>
+        </message>
+        <message>
+            <source>AI features are turned off in Settings › AI.</source>
+            <translation>Функции ИИ выключены в Параметры › ИИ.</translation>
+        </message>
+        <message>
+            <source>AI: Open Chat</source>
+            <translation>ИИ: открыть чат</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+A</source>
+            <translation>Ctrl+Alt+A</translation>
+        </message>
+        <message>
+            <source>AI: New Chat</source>
+            <translation>ИИ: новый чат</translation>
+        </message>
+        <message>
+            <source>AI: Explain the Selection</source>
+            <translation>ИИ: объяснить выделенное</translation>
+        </message>
+        <message>
+            <source>Explain the selected code: what it does, and anything that looks wrong.</source>
+            <translation>Объясни выделенный код: что он делает и что в нём выглядит неверно.</translation>
+        </message>
+        <message>
+            <source>AI: Fix the Selection</source>
+            <translation>ИИ: исправить выделенное</translation>
+        </message>
+        <message>
+            <source>Find the bugs in the selected code and show a corrected version.</source>
+            <translation>Найди ошибки в выделенном коде и покажи исправленную версию.</translation>
+        </message>
+        <message>
+            <source>AI: Set API Key…</source>
+            <translation>ИИ: задать ключ API…</translation>
+        </message>
+        <message>
+            <source>AI: Edit System Prompt</source>
+            <translation>ИИ: изменить системный промпт</translation>
+        </message>
+        <message>
+            <source>AI: Open Skills Folder</source>
+            <translation>ИИ: открыть папку навыков</translation>
+        </message>
+        <message>
+            <source>AI: Open Commands Folder</source>
+            <translation>ИИ: открыть папку команд</translation>
+        </message>
+        <message>
+            <source>AI: Restart MCP Servers</source>
+            <translation>ИИ: перезапустить серверы MCP</translation>
+        </message>
+        <message numerus="yes">
+            <source>Restarting %n MCP server(s)</source>
+            <translation>
+                <numerusform>Перезапуск %n сервера MCP</numerusform>
+                <numerusform>Перезапуск %n серверов MCP</numerusform>
+                <numerusform>Перезапуск %n серверов MCP</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>AI: Open Claude Code in Terminal</source>
+            <translation>ИИ: открыть Claude Code в терминале</translation>
+        </message>
+        <message>
+            <source>AI: Open Gemini CLI in Terminal</source>
+            <translation>ИИ: открыть Gemini CLI в терминале</translation>
+        </message>
+        <message>
+            <source>AI: Open Codex CLI in Terminal</source>
+            <translation>ИИ: открыть Codex CLI в терминале</translation>
+        </message>
+        <message>
+            <source>AI: Open an AI Tool in Terminal…</source>
+            <translation>ИИ: открыть инструмент ИИ в терминале…</translation>
+        </message>
+        <message>
+            <source>AI: Settings</source>
+            <translation>ИИ: настройки</translation>
+        </message>
+        <message>
+            <source>Set API Key</source>
+            <translation>Задать ключ API</translation>
+        </message>
+        <message>
+            <source>Provider:</source>
+            <translation>Поставщик:</translation>
+        </message>
+        <message>
+            <source>API Key for %1</source>
+            <translation>Ключ API для %1</translation>
+        </message>
+        <message>
+            <source>Paste the key. It is kept in the %1, not in settings.json. Leave empty to remove it%2.</source>
+            <translation>Вставьте ключ. Он хранится в %1, а не в settings.json. Оставьте пустым, чтобы удалить его%2.</translation>
+        </message>
+        <message>
+            <source> (then %1 is used when set)</source>
+            <translation> (тогда используется %1, если задана)</translation>
+        </message>
+        <message>
+            <source>Could not save the key in the %1.</source>
+            <translation>Не удалось сохранить ключ в %1.</translation>
+        </message>
+        <message>
+            <source>Removed the API key for %1</source>
+            <translation>Ключ API для %1 удалён</translation>
+        </message>
+        <message>
+            <source>Saved the API key for %1</source>
+            <translation>Ключ API для %1 сохранён</translation>
+        </message>
+        <message>
+            <source>AI Tool</source>
+            <translation>Инструмент ИИ</translation>
+        </message>
+        <message>
+            <source>Open in the terminal:</source>
+            <translation>Открыть в терминале:</translation>
+        </message>
+        <message>
+            <source>%1 is not in Settings › AI › AI Command-Line Tools.</source>
+            <translation>%1 нет в Параметры › ИИ › Инструменты ИИ для командной строки.</translation>
+        </message>
+        <message>
+            <source>%1 is not installed (no "%2" command was found).</source>
+            <translation>%1 не установлен (команда «%2» не найдена).</translation>
+        </message>
+        <message>
+            <source>%1 is not installed, and it cannot be installed automatically because "%2" is missing.
+
+Install %2 first (for npm: Node.js from https://nodejs.org), then run:
+
+%3</source>
+            <translation>%1 не установлен, и его нельзя установить автоматически: нет «%2».
+
+Сначала установите %2 (для npm — Node.js с https://nodejs.org), затем выполните:
+
+%3</translation>
+        </message>
+        <message>
+            <source>%1 is not installed. Install it now?
+
+%2</source>
+            <translation>%1 не установлен. Установить сейчас?
+
+%2</translation>
         </message>
         <message>
             <source>Welcome</source>
@@ -10408,6 +10810,25 @@ Max: %4</source>
         </message>
     </context>
     <context>
+        <name>Mcp</name>
+        <message>
+            <source>stopped (code %1) %2</source>
+            <translation>остановлен (код %1) %2</translation>
+        </message>
+        <message>
+            <source>no "command" in its settings</source>
+            <translation>в настройках нет «command»</translation>
+        </message>
+        <message>
+            <source>The MCP server %1 is not running: %2</source>
+            <translation>Сервер MCP %1 не запущен: %2</translation>
+        </message>
+        <message>
+            <source>No MCP tool named %1</source>
+            <translation>Нет инструмента MCP с именем %1</translation>
+        </message>
+    </context>
+    <context>
         <name>MediaViewer</name>
         <message>
             <source>Play (Space)</source>
@@ -11229,6 +11650,25 @@ Requires %1</source>
         <message>
             <source>Hard-coded secret</source>
             <translation>Секрет в коде</translation>
+        </message>
+    </context>
+    <context>
+        <name>Secrets</name>
+        <message>
+            <source>Windows Credential Manager</source>
+            <translation>Диспетчер учётных данных Windows</translation>
+        </message>
+        <message>
+            <source>macOS Keychain</source>
+            <translation>Связка ключей macOS</translation>
+        </message>
+        <message>
+            <source>Secret Service (secret-tool)</source>
+            <translation>Secret Service (secret-tool)</translation>
+        </message>
+        <message>
+            <source>a file only you can read (install secret-tool to use the system keyring)</source>
+            <translation>файл, который можете читать только вы (установите secret-tool для системного хранилища)</translation>
         </message>
     </context>
     <context>
@@ -12844,6 +13284,106 @@ Requires %1</source>
         <message>
             <source>Hovering a number shows it in decimal, hex, binary and octal, and the character it stands for.</source>
             <translation>При наведении на число показывает его в десятичной, шестнадцатеричной, двоичной и восьмеричной форме и соответствующий символ.</translation>
+        </message>
+        <message>
+            <source>AI Features</source>
+            <translation>Функции ИИ</translation>
+        </message>
+        <message>
+            <source>Turn every AI feature on or off: the AI chat, AI inline suggestions, MCP servers and the AI command-line tools.</source>
+            <translation>Включает или выключает все функции ИИ: чат, встроенные подсказки, серверы MCP и инструменты командной строки.</translation>
+        </message>
+        <message>
+            <source>AI Providers</source>
+            <translation>Поставщики ИИ</translation>
+        </message>
+        <message>
+            <source>Services the AI chat can use: id, name, kind ("openai" for any OpenAI-compatible API, or "anthropic"), baseUrl, model, keyEnv. Empty uses the built-in list: Anthropic, OpenAI, Google AI Studio, OpenRouter, NVIDIA NIM, xAI and Ollama. API keys are kept in the system keychain (AI: Set API Key…), not here.</source>
+            <translation>Сервисы для чата ИИ: id, name, kind («openai» для любого API, совместимого с OpenAI, или «anthropic»), baseUrl, model, keyEnv. Если пусто, используется встроенный список: Anthropic, OpenAI, Google AI Studio, OpenRouter, NVIDIA NIM, xAI и Ollama. Ключи API хранятся в системной связке ключей («ИИ: задать ключ API…»), а не здесь.</translation>
+        </message>
+        <message>
+            <source>Chat Provider</source>
+            <translation>Поставщик чата</translation>
+        </message>
+        <message>
+            <source>Id of the provider the AI chat uses (see AI Providers).</source>
+            <translation>Id поставщика, которого использует чат ИИ (см. Поставщики ИИ).</translation>
+        </message>
+        <message>
+            <source>System Prompt</source>
+            <translation>Системный промпт</translation>
+        </message>
+        <message>
+            <source>Instructions given to the model before every chat. RYTE adds the folder, the open file and the available skills after it.</source>
+            <translation>Инструкции модели перед каждым чатом. RYTE добавляет после них папку, открытый файл и доступные навыки.</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Температура</translation>
+        </message>
+        <message>
+            <source>Randomness of answers from 0 to 2. -1 leaves it to the model (some models only accept their default).</source>
+            <translation>Случайность ответов от 0 до 2. -1 оставляет выбор модели (некоторые модели принимают только значение по умолчанию).</translation>
+        </message>
+        <message>
+            <source>Maximum Answer Length</source>
+            <translation>Максимальная длина ответа</translation>
+        </message>
+        <message>
+            <source>The most tokens one answer may use.</source>
+            <translation>Наибольшее число токенов в одном ответе.</translation>
+        </message>
+        <message>
+            <source>Include the Open File</source>
+            <translation>Включать открытый файл</translation>
+        </message>
+        <message>
+            <source>Tell the model which file is open and what is selected in it.</source>
+            <translation>Сообщает модели, какой файл открыт и что в нём выделено.</translation>
+        </message>
+        <message>
+            <source>Let the AI Use Tools</source>
+            <translation>Разрешить ИИ инструменты</translation>
+        </message>
+        <message>
+            <source>The model may read files in the folder, list and search them, load skills and call MCP tools. Writing files and running commands always ask you first.</source>
+            <translation>Модель может читать файлы папки, перечислять и искать их, загружать навыки и вызывать инструменты MCP. Запись файлов и запуск команд всегда сначала спрашивают вас.</translation>
+        </message>
+        <message>
+            <source>Save Chat History</source>
+            <translation>Сохранять историю чатов</translation>
+        </message>
+        <message>
+            <source>Keep chats in RYTE's data folder so they can be reopened from the history.</source>
+            <translation>Хранит чаты в папке данных RYTE, чтобы их можно было открыть из истории.</translation>
+        </message>
+        <message>
+            <source>Extra Skill Folders</source>
+            <translation>Дополнительные папки навыков</translation>
+        </message>
+        <message>
+            <source>More folders with skills (each skill a folder with SKILL.md). The workspace's .claude/skills and .ryte/skills, ~/.claude/skills and RYTE's own skills folder are always read.</source>
+            <translation>Дополнительные папки с навыками (каждый навык — папка с SKILL.md). .claude/skills и .ryte/skills рабочей области, ~/.claude/skills и собственная папка навыков RYTE читаются всегда.</translation>
+        </message>
+        <message>
+            <source>MCP Servers</source>
+            <translation>Серверы MCP</translation>
+        </message>
+        <message>
+            <source>Model Context Protocol servers, as in Claude Desktop: { "name": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path"], "env": {} } }. Their tools are offered to the model.</source>
+            <translation>Серверы Model Context Protocol, как в Claude Desktop: { "name": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path"], "env": {} } }. Их инструменты предлагаются модели.</translation>
+        </message>
+        <message>
+            <source>AI Command-Line Tools</source>
+            <translation>Инструменты ИИ для командной строки</translation>
+        </message>
+        <message>
+            <source>AI tools that run in the terminal (AI: Open … in Terminal): name, command, and the command that installs it.</source>
+            <translation>Инструменты ИИ, работающие в терминале («ИИ: открыть … в терминале»): имя, команда и команда установки.</translation>
+        </message>
+        <message>
+            <source>Model id used for Claude inline suggestions, e.g. a Haiku model for speed. Empty uses the model chosen for Anthropic in the AI chat.</source>
+            <translation>Id модели для встроенных подсказок Claude, например Haiku ради скорости. Если пусто, используется модель, выбранная для Anthropic в чате ИИ.</translation>
         </message>
         <message>
             <source>Longest Line to Highlight</source>
@@ -16026,22 +16566,6 @@ Requires %1</source>
             <translation>Модель Claude</translation>
         </message>
         <message>
-            <source>Model used for Claude inline suggestions. Haiku answers fastest; Opus writes the best code.</source>
-            <translation>Модель для встроенных предложений Claude. Haiku отвечает быстрее всех; Opus пишет лучший код.</translation>
-        </message>
-        <message>
-            <source>Claude Opus 5.5</source>
-            <translation>Claude Opus 5.5</translation>
-        </message>
-        <message>
-            <source>Claude Sonnet 5.5</source>
-            <translation>Claude Sonnet 5.5</translation>
-        </message>
-        <message>
-            <source>Claude Haiku 4.5</source>
-            <translation>Claude Haiku 4.5</translation>
-        </message>
-        <message>
             <source>Ollama Address</source>
             <translation>Адрес Ollama</translation>
         </message>
@@ -16705,7 +17229,7 @@ Requires %1</source>
         </message>
         <message>
             <source>Stop</source>
-            <translation>Остановить</translation>
+            <translation>Стоп</translation>
         </message>
         <message>
             <source>Stop '%1'?</source>
@@ -17562,7 +18086,7 @@ Ctrl+Enter выполняет оператор под курсором (или �
         </message>
         <message>
             <source>Stop</source>
-            <translation>Остановить</translation>
+            <translation>Стоп</translation>
         </message>
         <message>
             <source>Stop '%1'?</source>
@@ -17689,7 +18213,7 @@ Ctrl+Enter выполняет оператор под курсором (или �
         </message>
         <message>
             <source>Stop</source>
-            <translation>Остановить</translation>
+            <translation>Стоп</translation>
         </message>
         <message>
             <source>Filter tests</source>

@@ -268,6 +268,16 @@ HTML、CSS などのファイルで略語を入力して **Tab** を押します
 
 入手: Windows のインストーラーは PATH に追加できます。Debian パッケージは `ryte` と `ryte-gui` をインストールします。macOS では *ヘルプ › シェルコマンド: PATH に 'ryte' コマンドをインストール* を実行します。`ryte --gui` でこのアプリが開きます。
 
+## AI チャット
+
+アクティビティバーの ✦ ボタン (**Ctrl+Alt+A**、メニュー **AI**) で、選んだ AI サービスとチャットします: Anthropic (Claude)、OpenAI、Google AI Studio (Gemini)、OpenRouter、NVIDIA NIM、xAI (Grok)、このコンピューターの Ollama、*設定 › AI › AI プロバイダー* に追加した OpenAI 互換サーバー。モデル名は自分で入力するか、一覧ボタンでサービスに問い合わせます。*AI: API キーを設定…* はキーを settings.json ではなくシステムのキーチェーン (macOS キーチェーン、Windows 資格情報マネージャー、Linux の Secret Service) に保存します。プロバイダーの環境変数も使えます。
+
+回答は逐次表示されます。AI は開いているフォルダーのファイルを読み、一覧・検索し、スキルを読み込み、MCP ツールを呼べます。ファイルの書き込みやコマンドの実行、フォルダー外の読み込みの前には確認します。チャットは保存され、履歴 (時計ボタン) から開き直せます。*AI: 選択範囲を説明* と *AI: 選択範囲を修正* は選択したコードを送ります。
+
+**/** でコマンド一覧: /new、/history、/model、/provider、/system (設定 › AI のシステムプロンプト)、/skills、/mcp、/key、/export、/help。自作のコマンドとスキルは Claude Code と同じ構成なので、既存のものがそのまま使えます。コマンドは `.claude/commands` (または *AI: コマンドフォルダーを開く*) の Markdown ファイルで、`$ARGUMENTS` が置き換わります。スキルは `.claude/skills`、`~/.claude/skills`、*AI: スキルフォルダーを開く* にある `SKILL.md` 入りのフォルダーです。MCP サーバーは *設定 › AI › MCP サーバー* に Claude Desktop と同じ形式で書きます。
+
+*AI: ターミナルで Claude Code / Gemini CLI / Codex CLI を開く* は、開いているフォルダーでそのツールを起動し、なければ npm でのインストールを提案します。*設定 › AI › AI 機能* ですべての AI 機能をオフにできます。
+
 ## 拡張機能・大きなファイル・アップデート
 
 - 拡張機能は、RYTE に定義のない言語の TextMate 文法 (`.tmLanguage.json`) とファイル アイコンのテーマを追加できます。アイコンのテーマは *表示 › 基本設定: ファイル アイコンのテーマ…* で選びます。
@@ -369,7 +379,7 @@ JavaScript と TypeScript (typescript-language-server)、HTML、CSS/SCSS、JSON 
 
 候補はコードそのものから作られます (インターネット不要)。近くの行のパターンを名前だけ変えて繰り返す場合 (上に `user.age = 4;` があれば `user.email =` で ` 4;` を提案)、繰り返されるブロック全体、開いているファイルから学習した小さなモデルを使います。インライン補完に対応した言語サーバーにも問い合わせます。
 
-**AI 候補 (任意)**: 設定 › AI で **Claude** (環境変数 ANTHROPIC_API_KEY を設定。カーソル周辺のコードが Anthropic に送信されます) または **Ollama** (このコンピューターで動くコード モデル。データは外に出ません) を選びます。AI の候補は少し間を置いて表示され、先頭に並びます。
+**AI 候補 (任意)**: 設定 › AI で **Claude** (*AI: API キーを設定…* でキーを追加するか ANTHROPIC_API_KEY を設定。カーソル周辺のコードが Anthropic に送信されます) または **Ollama** (このコンピューターで動くコード モデル。データは外に出ません) を選びます。AI の候補は少し間を置いて表示され、先頭に並びます。
 
 ## 言語とスニペット
 

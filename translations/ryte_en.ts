@@ -2,6 +2,23 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en_US">
 <context>
+    <name>AiChatPanel</name>
+    <message numerus="yes">
+        <source>%n model(s)</source>
+        <translation>
+            <numerusform>%n model</numerusform>
+            <numerusform>%n models</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n line(s)</source>
+        <translation>
+            <numerusform>%n line</numerusform>
+            <numerusform>%n lines</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>CodeEditor</name>
     <message numerus="yes">
         <source>%n cursor(s)</source>
@@ -667,6 +684,13 @@
         <translation>
             <numerusform>No known vulnerabilities in %n package</numerusform>
             <numerusform>No known vulnerabilities in %n packages</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Restarting %n MCP server(s)</source>
+        <translation>
+            <numerusform>Restarting %n MCP server</numerusform>
+            <numerusform>Restarting %n MCP servers</numerusform>
         </translation>
     </message>
 </context>

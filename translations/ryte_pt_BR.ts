@@ -2,6 +2,246 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="pt_BR">
     <context>
+        <name>Ai</name>
+        <message>
+            <source>Choose a model for %1 first (type its name or press the list button).</source>
+            <translation>Escolha primeiro um modelo para %1 (digite o nome ou toque no botão de lista).</translation>
+        </message>
+        <message>
+            <source>No API key for %1. Use AI: Set API Key… or set %2.</source>
+            <translation>Sem chave de API para %1. Use IA: Definir chave de API… ou defina %2.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiChatPanel</name>
+        <message>
+            <source>AI features are turned off.</source>
+            <translation>Os recursos de IA estão desativados.</translation>
+        </message>
+        <message>
+            <source>Open AI Settings</source>
+            <translation>Abrir configurações de IA</translation>
+        </message>
+        <message>
+            <source>AI CHAT</source>
+            <translation>CHAT DE IA</translation>
+        </message>
+        <message>
+            <source>New Chat</source>
+            <translation>Novo chat</translation>
+        </message>
+        <message>
+            <source>Chat History</source>
+            <translation>Histórico de chats</translation>
+        </message>
+        <message>
+            <source>AI Settings</source>
+            <translation>Configurações de IA</translation>
+        </message>
+        <message>
+            <source>Model (type or list)</source>
+            <translation>Modelo (digite ou lista)</translation>
+        </message>
+        <message>
+            <source>List the provider's models</source>
+            <translation>Listar os modelos do provedor</translation>
+        </message>
+        <message>
+            <source>Ask anything · / for commands and skills · Enter sends, Shift+Enter new line</source>
+            <translation>Pergunte qualquer coisa · / para comandos e skills · Enter envia, Shift+Enter nova linha</translation>
+        </message>
+        <message>
+            <source>Tell the AI about the open file and selection</source>
+            <translation>Informar à IA o arquivo aberto e a seleção</translation>
+        </message>
+        <message>
+            <source>Send</source>
+            <translation>Enviar</translation>
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation>Interrompido</translation>
+        </message>
+        <message>
+            <source>MCP: %1/%2 ready</source>
+            <translation>MCP: %1/%2 prontos</translation>
+        </message>
+        <message>
+            <source>Asking %1 for its models…</source>
+            <translation>Pedindo os modelos a %1…</translation>
+        </message>
+        <message>
+            <source>Could not list models: %1</source>
+            <translation>Não foi possível listar os modelos: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n model(s)</source>
+            <translation>
+                <numerusform>%n modelo</numerusform>
+                <numerusform>%n modelos</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Start a new chat</source>
+            <translation>Começar um novo chat</translation>
+        </message>
+        <message>
+            <source>Earlier chats</source>
+            <translation>Chats anteriores</translation>
+        </message>
+        <message>
+            <source>Use a model: /model &lt;name&gt;</source>
+            <translation>Usar um modelo: /model &lt;nome&gt;</translation>
+        </message>
+        <message>
+            <source>Use a provider: /provider &lt;id&gt;</source>
+            <translation>Usar um provedor: /provider &lt;id&gt;</translation>
+        </message>
+        <message>
+            <source>Edit the system prompt</source>
+            <translation>Editar o prompt do sistema</translation>
+        </message>
+        <message>
+            <source>List the skills</source>
+            <translation>Listar as skills</translation>
+        </message>
+        <message>
+            <source>MCP servers and their tools</source>
+            <translation>Servidores MCP e suas ferramentas</translation>
+        </message>
+        <message>
+            <source>Set the API key of this provider</source>
+            <translation>Definir a chave de API deste provedor</translation>
+        </message>
+        <message>
+            <source>Save this chat as Markdown</source>
+            <translation>Salvar este chat como Markdown</translation>
+        </message>
+        <message>
+            <source>What the chat can do</source>
+            <translation>O que o chat pode fazer</translation>
+        </message>
+        <message>
+            <source>Skill: %1</source>
+            <translation>Skill: %1</translation>
+        </message>
+        <message>
+            <source>AI features are turned off in Settings › AI.</source>
+            <translation>Os recursos de IA estão desativados em Configurações › IA.</translation>
+        </message>
+        <message>
+            <source>Model: %1</source>
+            <translation>Modelo: %1</translation>
+        </message>
+        <message>
+            <source>Providers: %1</source>
+            <translation>Provedores: %1</translation>
+        </message>
+        <message>
+            <source>Provider: %1</source>
+            <translation>Provedor: %1</translation>
+        </message>
+        <message>
+            <source>No skills yet. Put a folder with a SKILL.md in %1 or ~/.claude/skills.</source>
+            <translation>Ainda não há skills. Coloque uma pasta com um SKILL.md em %1 ou ~/.claude/skills.</translation>
+        </message>
+        <message>
+            <source>not running (%1)</source>
+            <translation>não está rodando (%1)</translation>
+        </message>
+        <message>
+            <source>No MCP servers. Add them in Settings › AI › MCP Servers.</source>
+            <translation>Nenhum servidor MCP. Adicione em Configurações › IA › Servidores MCP.</translation>
+        </message>
+        <message>
+            <source>Save Chat</source>
+            <translation>Salvar chat</translation>
+        </message>
+        <message>
+            <source>Markdown (*.md)</source>
+            <translation>Markdown (*.md)</translation>
+        </message>
+        <message>
+            <source>Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; it asks before writing a file or running a command. / lists commands: your own go in .claude/commands or %1, skills in .claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.</source>
+            <translation>Digite uma pergunta e pressione Enter. A IA pode ler e pesquisar arquivos da pasta aberta, carregar skills e usar ferramentas MCP; ela pergunta antes de gravar um arquivo ou executar um comando. / lista os comandos: os seus ficam em .claude/commands ou %1, as skills em .claude/skills ou %2 (a mesma estrutura do Claude Code). Esc interrompe uma resposta.</translation>
+        </message>
+        <message>
+            <source>The answer stopped at the length limit (Settings › AI › Maximum Answer Length).</source>
+            <translation>A resposta parou no limite de tamanho (Configurações › IA › Tamanho máximo da resposta).</translation>
+        </message>
+        <message>
+            <source>Stopped after %1 rounds of tool use.</source>
+            <translation>Interrompido após %1 rodadas de uso de ferramentas.</translation>
+        </message>
+        <message>
+            <source>Using %1…</source>
+            <translation>Usando %1…</translation>
+        </message>
+        <message>
+            <source>AI wants to read outside the folder</source>
+            <translation>A IA quer ler fora da pasta</translation>
+        </message>
+        <message>
+            <source>Let the AI read %1?</source>
+            <translation>Deixar a IA ler %1?</translation>
+        </message>
+        <message>
+            <source>AI wants to write a file</source>
+            <translation>A IA quer gravar um arquivo</translation>
+        </message>
+        <message>
+            <source>Overwrite %1 (%2 lines)?</source>
+            <translation>Sobrescrever %1 (%2 linhas)?</translation>
+        </message>
+        <message>
+            <source>Create %1 (%2 lines)?</source>
+            <translation>Criar %1 (%2 linhas)?</translation>
+        </message>
+        <message>
+            <source>AI wants to run a command</source>
+            <translation>A IA quer executar um comando</translation>
+        </message>
+        <message>
+            <source>Run this command in the open folder?
+
+%1</source>
+            <translation>Executar este comando na pasta aberta?
+
+%1</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Parar</translation>
+        </message>
+        <message>
+            <source>Thinking…</source>
+            <translation>Pensando…</translation>
+        </message>
+        <message>
+            <source>You</source>
+            <translation>Você</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n line(s)</source>
+            <translation>
+                <numerusform>%n linha</numerusform>
+                <numerusform>%n linhas</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Ask about your code, or type / for commands and skills.</source>
+            <translation>Pergunte sobre seu código ou digite / para comandos e skills.</translation>
+        </message>
+        <message>
+            <source>No saved chats yet.</source>
+            <translation>Ainda não há chats salvos.</translation>
+        </message>
+        <message>
+            <source>Delete Chat</source>
+            <translation>Excluir chat</translation>
+        </message>
+    </context>
+    <context>
         <name>BinaryNotice</name>
         <message>
             <source>This file is not displayed in the text editor because it is either binary or uses an unsupported text encoding.</source>
@@ -3512,8 +3752,12 @@ Decimal: %3</translation>
     <context>
         <name>InlineCompletion::AiProvider</name>
         <message>
-            <source>Set the ANTHROPIC_API_KEY environment variable to use Claude for inline suggestions.</source>
-            <translation>Defina a variável de ambiente ANTHROPIC_API_KEY para usar o Claude nas sugestões em linha.</translation>
+            <source>Add an Anthropic API key with AI: Set API Key… (or set ANTHROPIC_API_KEY) to use Claude for inline suggestions.</source>
+            <translation>Adicione uma chave de API da Anthropic com IA: Definir chave de API… (ou defina ANTHROPIC_API_KEY) para usar o Claude nas sugestões em linha.</translation>
+        </message>
+        <message>
+            <source>Choose a Claude model in Settings › AI › Claude Model.</source>
+            <translation>Escolha um modelo em Configurações › IA › Modelo do Claude.</translation>
         </message>
         <message>
             <source>Asking %1…</source>
@@ -5133,8 +5377,163 @@ Decimal: %3</translation>
             <translation>Git: Abrir alterações (arquivo atual)</translation>
         </message>
         <message>
+            <source>AI Chat (Ctrl+Alt+A)</source>
+            <translation>Chat de IA (Ctrl+Alt+A)</translation>
+        </message>
+        <message>
+            <source>&amp;AI</source>
+            <translation>&amp;IA</translation>
+        </message>
+        <message>
             <source>&amp;Help</source>
             <translation>A&amp;juda</translation>
+        </message>
+        <message>
+            <source>AI features are turned off in Settings › AI.</source>
+            <translation>Os recursos de IA estão desativados em Configurações › IA.</translation>
+        </message>
+        <message>
+            <source>AI: Open Chat</source>
+            <translation>IA: Abrir chat</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+A</source>
+            <translation>Ctrl+Alt+A</translation>
+        </message>
+        <message>
+            <source>AI: New Chat</source>
+            <translation>IA: Novo chat</translation>
+        </message>
+        <message>
+            <source>AI: Explain the Selection</source>
+            <translation>IA: Explicar a seleção</translation>
+        </message>
+        <message>
+            <source>Explain the selected code: what it does, and anything that looks wrong.</source>
+            <translation>Explique o código selecionado: o que ele faz e o que parece errado.</translation>
+        </message>
+        <message>
+            <source>AI: Fix the Selection</source>
+            <translation>IA: Corrigir a seleção</translation>
+        </message>
+        <message>
+            <source>Find the bugs in the selected code and show a corrected version.</source>
+            <translation>Encontre os bugs no código selecionado e mostre uma versão corrigida.</translation>
+        </message>
+        <message>
+            <source>AI: Set API Key…</source>
+            <translation>IA: Definir chave de API…</translation>
+        </message>
+        <message>
+            <source>AI: Edit System Prompt</source>
+            <translation>IA: Editar prompt do sistema</translation>
+        </message>
+        <message>
+            <source>AI: Open Skills Folder</source>
+            <translation>IA: Abrir pasta de skills</translation>
+        </message>
+        <message>
+            <source>AI: Open Commands Folder</source>
+            <translation>IA: Abrir pasta de comandos</translation>
+        </message>
+        <message>
+            <source>AI: Restart MCP Servers</source>
+            <translation>IA: Reiniciar servidores MCP</translation>
+        </message>
+        <message numerus="yes">
+            <source>Restarting %n MCP server(s)</source>
+            <translation>
+                <numerusform>Reiniciando %n servidor MCP</numerusform>
+                <numerusform>Reiniciando %n servidores MCP</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>AI: Open Claude Code in Terminal</source>
+            <translation>IA: Abrir Claude Code no terminal</translation>
+        </message>
+        <message>
+            <source>AI: Open Gemini CLI in Terminal</source>
+            <translation>IA: Abrir Gemini CLI no terminal</translation>
+        </message>
+        <message>
+            <source>AI: Open Codex CLI in Terminal</source>
+            <translation>IA: Abrir Codex CLI no terminal</translation>
+        </message>
+        <message>
+            <source>AI: Open an AI Tool in Terminal…</source>
+            <translation>IA: Abrir uma ferramenta de IA no terminal…</translation>
+        </message>
+        <message>
+            <source>AI: Settings</source>
+            <translation>IA: Configurações</translation>
+        </message>
+        <message>
+            <source>Set API Key</source>
+            <translation>Definir chave de API</translation>
+        </message>
+        <message>
+            <source>Provider:</source>
+            <translation>Provedor:</translation>
+        </message>
+        <message>
+            <source>API Key for %1</source>
+            <translation>Chave de API de %1</translation>
+        </message>
+        <message>
+            <source>Paste the key. It is kept in the %1, not in settings.json. Leave empty to remove it%2.</source>
+            <translation>Cole a chave. Ela fica em %1, não no settings.json. Deixe vazio para removê-la%2.</translation>
+        </message>
+        <message>
+            <source> (then %1 is used when set)</source>
+            <translation> (então %1 é usada se estiver definida)</translation>
+        </message>
+        <message>
+            <source>Could not save the key in the %1.</source>
+            <translation>Não foi possível salvar a chave em %1.</translation>
+        </message>
+        <message>
+            <source>Removed the API key for %1</source>
+            <translation>Chave de API de %1 removida</translation>
+        </message>
+        <message>
+            <source>Saved the API key for %1</source>
+            <translation>Chave de API de %1 salva</translation>
+        </message>
+        <message>
+            <source>AI Tool</source>
+            <translation>Ferramenta de IA</translation>
+        </message>
+        <message>
+            <source>Open in the terminal:</source>
+            <translation>Abrir no terminal:</translation>
+        </message>
+        <message>
+            <source>%1 is not in Settings › AI › AI Command-Line Tools.</source>
+            <translation>%1 não está em Configurações › IA › Ferramentas de IA de linha de comando.</translation>
+        </message>
+        <message>
+            <source>%1 is not installed (no "%2" command was found).</source>
+            <translation>%1 não está instalado (comando "%2" não encontrado).</translation>
+        </message>
+        <message>
+            <source>%1 is not installed, and it cannot be installed automatically because "%2" is missing.
+
+Install %2 first (for npm: Node.js from https://nodejs.org), then run:
+
+%3</source>
+            <translation>%1 não está instalado e não pode ser instalado automaticamente porque falta "%2".
+
+Instale %2 primeiro (para npm: Node.js em https://nodejs.org) e depois execute:
+
+%3</translation>
+        </message>
+        <message>
+            <source>%1 is not installed. Install it now?
+
+%2</source>
+            <translation>%1 não está instalado. Instalar agora?
+
+%2</translation>
         </message>
         <message>
             <source>Welcome</source>
@@ -10318,6 +10717,25 @@ Máx.: %4</translation>
         </message>
     </context>
     <context>
+        <name>Mcp</name>
+        <message>
+            <source>stopped (code %1) %2</source>
+            <translation>parado (código %1) %2</translation>
+        </message>
+        <message>
+            <source>no "command" in its settings</source>
+            <translation>não há "command" nas configurações</translation>
+        </message>
+        <message>
+            <source>The MCP server %1 is not running: %2</source>
+            <translation>O servidor MCP %1 não está rodando: %2</translation>
+        </message>
+        <message>
+            <source>No MCP tool named %1</source>
+            <translation>Nenhuma ferramenta MCP chamada %1</translation>
+        </message>
+    </context>
+    <context>
         <name>MediaViewer</name>
         <message>
             <source>Play (Space)</source>
@@ -11136,6 +11554,25 @@ Requer %1</translation>
         <message>
             <source>Hard-coded secret</source>
             <translation>Segredo fixo no código</translation>
+        </message>
+    </context>
+    <context>
+        <name>Secrets</name>
+        <message>
+            <source>Windows Credential Manager</source>
+            <translation>Gerenciador de Credenciais do Windows</translation>
+        </message>
+        <message>
+            <source>macOS Keychain</source>
+            <translation>Chaves do macOS</translation>
+        </message>
+        <message>
+            <source>Secret Service (secret-tool)</source>
+            <translation>Secret Service (secret-tool)</translation>
+        </message>
+        <message>
+            <source>a file only you can read (install secret-tool to use the system keyring)</source>
+            <translation>um arquivo que só você pode ler (instale o secret-tool para usar o chaveiro do sistema)</translation>
         </message>
     </context>
     <context>
@@ -12751,6 +13188,106 @@ Requer %1</translation>
         <message>
             <source>Hovering a number shows it in decimal, hex, binary and octal, and the character it stands for.</source>
             <translation>Passar o mouse sobre um número mostra-o em decimal, hexadecimal, binário e octal, e o caractere que ele representa.</translation>
+        </message>
+        <message>
+            <source>AI Features</source>
+            <translation>Recursos de IA</translation>
+        </message>
+        <message>
+            <source>Turn every AI feature on or off: the AI chat, AI inline suggestions, MCP servers and the AI command-line tools.</source>
+            <translation>Liga ou desliga todos os recursos de IA: o chat, as sugestões em linha, os servidores MCP e as ferramentas de linha de comando.</translation>
+        </message>
+        <message>
+            <source>AI Providers</source>
+            <translation>Provedores de IA</translation>
+        </message>
+        <message>
+            <source>Services the AI chat can use: id, name, kind ("openai" for any OpenAI-compatible API, or "anthropic"), baseUrl, model, keyEnv. Empty uses the built-in list: Anthropic, OpenAI, Google AI Studio, OpenRouter, NVIDIA NIM, xAI and Ollama. API keys are kept in the system keychain (AI: Set API Key…), not here.</source>
+            <translation>Serviços que o chat de IA pode usar: id, name, kind ("openai" para qualquer API compatível com OpenAI, ou "anthropic"), baseUrl, model, keyEnv. Vazio usa a lista embutida: Anthropic, OpenAI, Google AI Studio, OpenRouter, NVIDIA NIM, xAI e Ollama. As chaves de API ficam no chaveiro do sistema (IA: Definir chave de API…), não aqui.</translation>
+        </message>
+        <message>
+            <source>Chat Provider</source>
+            <translation>Provedor do chat</translation>
+        </message>
+        <message>
+            <source>Id of the provider the AI chat uses (see AI Providers).</source>
+            <translation>Id do provedor usado pelo chat de IA (veja Provedores de IA).</translation>
+        </message>
+        <message>
+            <source>System Prompt</source>
+            <translation>Prompt do sistema</translation>
+        </message>
+        <message>
+            <source>Instructions given to the model before every chat. RYTE adds the folder, the open file and the available skills after it.</source>
+            <translation>Instruções dadas ao modelo antes de cada chat. O RYTE acrescenta depois a pasta, o arquivo aberto e as skills disponíveis.</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Temperatura</translation>
+        </message>
+        <message>
+            <source>Randomness of answers from 0 to 2. -1 leaves it to the model (some models only accept their default).</source>
+            <translation>Aleatoriedade das respostas de 0 a 2. -1 deixa a cargo do modelo (alguns modelos só aceitam o padrão).</translation>
+        </message>
+        <message>
+            <source>Maximum Answer Length</source>
+            <translation>Tamanho máximo da resposta</translation>
+        </message>
+        <message>
+            <source>The most tokens one answer may use.</source>
+            <translation>O máximo de tokens que uma resposta pode usar.</translation>
+        </message>
+        <message>
+            <source>Include the Open File</source>
+            <translation>Incluir o arquivo aberto</translation>
+        </message>
+        <message>
+            <source>Tell the model which file is open and what is selected in it.</source>
+            <translation>Informa ao modelo qual arquivo está aberto e o que está selecionado nele.</translation>
+        </message>
+        <message>
+            <source>Let the AI Use Tools</source>
+            <translation>Deixar a IA usar ferramentas</translation>
+        </message>
+        <message>
+            <source>The model may read files in the folder, list and search them, load skills and call MCP tools. Writing files and running commands always ask you first.</source>
+            <translation>O modelo pode ler arquivos da pasta, listá-los e pesquisá-los, carregar skills e chamar ferramentas MCP. Gravar arquivos e executar comandos sempre pergunta antes.</translation>
+        </message>
+        <message>
+            <source>Save Chat History</source>
+            <translation>Salvar histórico de chats</translation>
+        </message>
+        <message>
+            <source>Keep chats in RYTE's data folder so they can be reopened from the history.</source>
+            <translation>Guarda os chats na pasta de dados do RYTE para reabri-los pelo histórico.</translation>
+        </message>
+        <message>
+            <source>Extra Skill Folders</source>
+            <translation>Pastas de skills extras</translation>
+        </message>
+        <message>
+            <source>More folders with skills (each skill a folder with SKILL.md). The workspace's .claude/skills and .ryte/skills, ~/.claude/skills and RYTE's own skills folder are always read.</source>
+            <translation>Mais pastas com skills (cada skill é uma pasta com SKILL.md). .claude/skills e .ryte/skills do espaço de trabalho, ~/.claude/skills e a pasta de skills do RYTE são sempre lidas.</translation>
+        </message>
+        <message>
+            <source>MCP Servers</source>
+            <translation>Servidores MCP</translation>
+        </message>
+        <message>
+            <source>Model Context Protocol servers, as in Claude Desktop: { "name": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path"], "env": {} } }. Their tools are offered to the model.</source>
+            <translation>Servidores Model Context Protocol, como no Claude Desktop: { "name": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path"], "env": {} } }. As ferramentas deles são oferecidas ao modelo.</translation>
+        </message>
+        <message>
+            <source>AI Command-Line Tools</source>
+            <translation>Ferramentas de IA de linha de comando</translation>
+        </message>
+        <message>
+            <source>AI tools that run in the terminal (AI: Open … in Terminal): name, command, and the command that installs it.</source>
+            <translation>Ferramentas de IA que rodam no terminal (IA: Abrir … no terminal): nome, comando e o comando que as instala.</translation>
+        </message>
+        <message>
+            <source>Model id used for Claude inline suggestions, e.g. a Haiku model for speed. Empty uses the model chosen for Anthropic in the AI chat.</source>
+            <translation>Id do modelo para as sugestões em linha do Claude, por exemplo um modelo Haiku pela velocidade. Vazio usa o modelo escolhido para a Anthropic no chat de IA.</translation>
         </message>
         <message>
             <source>Longest Line to Highlight</source>
@@ -15931,22 +16468,6 @@ Requer %1</translation>
         <message>
             <source>Claude Model</source>
             <translation>Modelo do Claude</translation>
-        </message>
-        <message>
-            <source>Model used for Claude inline suggestions. Haiku answers fastest; Opus writes the best code.</source>
-            <translation>Modelo usado nas sugestões embutidas do Claude. O Haiku responde mais rápido; o Opus escreve o melhor código.</translation>
-        </message>
-        <message>
-            <source>Claude Opus 5.5</source>
-            <translation>Claude Opus 5.5</translation>
-        </message>
-        <message>
-            <source>Claude Sonnet 5.5</source>
-            <translation>Claude Sonnet 5.5</translation>
-        </message>
-        <message>
-            <source>Claude Haiku 4.5</source>
-            <translation>Claude Haiku 4.5</translation>
         </message>
         <message>
             <source>Ollama Address</source>

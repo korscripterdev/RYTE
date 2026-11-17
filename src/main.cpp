@@ -25,6 +25,9 @@
 #include <QStandardPaths>
 #include <QMenu>
 #include <QProxyStyle>
+#include <QSplashScreen>
+
+#include <memory>
 #include <QStyleFactory>
 
 namespace {
@@ -188,6 +191,17 @@ int main(int argc, char *argv[])
 		return 0;
 	}
 
+	// Only the logo while the window is built (sessions, extensions, fonts).
+	std::unique_ptr<QSplashScreen> splash;
+	if (!testRun) {
+		QPixmap logo(QStringLiteral(":/icons/app-256.png"));
+		logo.setDevicePixelRatio(2.0); // 128 points, sharp on Retina
+		splash = std::make_unique<QSplashScreen>(logo, Qt::WindowStaysOnTopHint);
+		splash->setAttribute(Qt::WA_TranslucentBackground);
+		splash->show();
+		app.processEvents();
+	}
+
 	MainWindow window;
 	SingleInstance::Server server;
 	if (single) {
@@ -216,6 +230,9 @@ int main(int argc, char *argv[])
 	}
 	window.ensureWelcome();
 	window.show();
+	if (splash) {
+		splash->finish(&window);
+	}
 	// Extension code starts once the window is up.
 	QTimer::singleShot(0, &window, [] { ExtensionManager::instance().startup(); });
 	if (testRun) {

@@ -11,6 +11,9 @@ ReadableBrowser::ReadableBrowser(QWidget *parent)
 	: QTextBrowser(parent)
 {
 	setFrameShape(QFrame::NoFrame);
+	// Text on the page itself, not on the palette's gray input background.
+	viewport()->setAutoFillBackground(false);
+	setStyleSheet(QStringLiteral("QTextBrowser { background: transparent; }"));
 	document()->setDocumentMargin(24);
 }
 

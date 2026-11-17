@@ -29,6 +29,8 @@
 - **GitHub Actions**: `debianbuild.yml`을 새로 만들고, `windowsbuild.yml`·`macbuild.yml`에 Rust와 터미널판을 더했습니다. `crossbuild.yml`은 세 빌드를 돌려 OS별 설치 파일·휴대용 파일·CLI를 `RYTE-<버전>-all-platforms.zip` 하나로 묶습니다. `tests.yml`은 세 OS에서 `cargo test`와 번역 검사를 돌립니다.
 - **macOS CI 수정**: 지원이 끝난 `macos-14` 실행기 대신 `macos-latest`를 씁니다. 새 Xcode SDK에 없는 AGL 프레임워크를 Qt 6.8의 OpenGL 링크에서 빼서 `framework 'AGL' not found` 링크 오류를 고쳤습니다.
 - **아티팩트 저장 공간이 차도 빌드가 실패하지 않습니다**: 업로드는 경고만 남기고, 교차 빌드는 각 OS의 결과물을 아티팩트 대신 Actions 캐시로 넘겨 zip을 만듭니다. 업로드는 7일 뒤 지워집니다.
+- **시작 화면**: RYTE를 켤 때 창이 만들어지는 짧은 동안 로고만 화면 가운데에 보이고, 창이 뜨면 바로 사라집니다.
+- **회색 배경 제거**: 아래 패널의 터미널과 확장 세부 정보(README·기능·변경 로그·실행 상태) 영역이 입력란 색(회색) 상자로 칠해지던 것을 없애 패널 배경과 자연스럽게 이어지게 했습니다. 도움말 화면도 같은 방식입니다.
 - **Anthropic API 키 설정 제거**: 설정 › AI의 *Anthropic API 키* 입력란(`ai.anthropic.apiKey`)을 없앴습니다. Claude 인라인 제안은 `ANTHROPIC_API_KEY` 환경 변수로만 키를 받습니다(설정 612개).
 - **▶ 실행으로 미리보기**: HTML·Markdown 파일에서 ▶(실행)를 누르면 "실행 방법을 모른다"는 알림 대신 실시간 미리보기가 편집기 옆에 열립니다(Ctrl+Shift+V와 같음).
 - `ryte`는 언어 감지를 터미널 화면을 열 때만 해서 `ryte --version` 같은 명령이 바로 끝납니다.

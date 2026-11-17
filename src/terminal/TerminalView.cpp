@@ -50,6 +50,9 @@ TerminalView::TerminalView(QWidget *parent)
 	, m_screen(80, 24)
 {
 	setFrameShape(QFrame::NoFrame);
+	// Cells draw only their own colors; the panel shows through instead of the palette's input gray.
+	viewport()->setAutoFillBackground(false);
+	setStyleSheet(QStringLiteral("QAbstractScrollArea { background: transparent; }"));
 	setFocusPolicy(Qt::StrongFocus);
 	setAttribute(Qt::WA_InputMethodEnabled);
 	setAttribute(Qt::WA_KeyCompression, false);

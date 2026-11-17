@@ -5,6 +5,7 @@
 #include <QNetworkAccessManager>
 #include <QObject>
 #include <QPointer>
+#include <QNetworkReply>
 
 #include <functional>
 #include <memory>

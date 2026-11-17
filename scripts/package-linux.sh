@@ -9,6 +9,7 @@
 #   RYTE               the desktop app            → /usr/bin/ryte-gui
 #   bin/ryte           the terminal edition       → /usr/bin/ryte
 #   ryte-exthost       runs JavaScript extensions
+#   ryte-decompile     Ghidra decompiler (F5 when reversing), with decompiler/ and java/ beside it
 #   lib/, plugins/     bundled Qt
 set -euo pipefail
 
@@ -28,6 +29,11 @@ rm -rf "$STAGE"
 mkdir -p "$APP/lib" "$APP/plugins" "$APP/bin"
 cp "$BUILD/RYTE" "$APP/RYTE"
 [ -f "$BUILD/ryte-exthost" ] && cp "$BUILD/ryte-exthost" "$APP/"
+# Reversing: Ghidra's decompiler with its CPU specs, and the Java decompilers (CFR, Vineflower).
+[ -f "$BUILD/ryte-decompile" ] && cp "$BUILD/ryte-decompile" "$APP/"
+for dir in decompiler java; do
+	[ -d "$BUILD/$dir" ] && cp -r "$BUILD/$dir" "$APP/"
+done
 if [ -f "$BUILD/bin/ryte" ]; then
 	cp "$BUILD/bin/ryte" "$APP/bin/ryte"
 else

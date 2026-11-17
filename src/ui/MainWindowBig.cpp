@@ -10,10 +10,14 @@
 #include "data/JsonTreeView.h"
 #include "editor/CodeEditor.h"
 #include "editor/CodeEditorTab.h"
+#include "editor/Languages.h"
 #include "git/GitGraphView.h"
 #include "git/RebaseDialog.h"
 #include "http/HttpClient.h"
 #include "project/ProjectPanel.h"
+#include "ui/ActivityBar.h"
+#include "reverse/BinaryFile.h"
+#include "reverse/ReverseView.h"
 #include "project/ProjectScripts.h"
 #include "testing/TestingPanel.h"
 #include "theme/ThemeManager.h"
@@ -25,9 +29,16 @@
 #include <QClipboard>
 #include <QCryptographicHash>
 #include <QLineEdit>
+#include <functional>
+#include <QVBoxLayout>
+#include <QPushButton>
+#include <QLabel>
 #include <QPointer>
 #include <QDateTime>
 #include <QDir>
+#include <QDirIterator>
+#include <QProcess>
+#include <QStandardPaths>
 #include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
@@ -37,6 +48,7 @@
 #include <QResizeEvent>
 #include <QSettings>
 #include <QSplitter>
+#include <QStackedWidget>
 #include <QTabWidget>
 #include <QTextBlock>
 #include <QToolButton>
@@ -111,6 +123,15 @@ void MainWindow::buildBigCommands(const ExtraMenus &menus)
 			}
 		}
 	}, QStringLiteral("file-code"));
+	addCommand(menus.file, QT_TR_NOOP("Reverse: Open for Reversing…"), QKeySequence(), [this] {
+		EditorTab *tab = currentTab();
+		openReverse(tab && !tab->filePath().isEmpty() && Languages::looksBinary(tab->filePath()) ? tab->filePath() : QString());
+	}, QStringLiteral("cpu"));
+	addCommand(menus.file, QT_TR_NOOP("Reverse: Decompile JAR or Class…"), QKeySequence(), [this] {
+		EditorTab *tab = currentTab();
+		const QString path = tab ? tab->filePath() : QString();
+		decompileJava(isJavaBinary(path) ? path : QString());
+	}, QStringLiteral("cpu"));
 
 	// HTTP client
 	QMenu *http = menus.run->addMenu(tr("HTTP Client"));
@@ -278,6 +299,204 @@ void MainWindow::openDataView(int kind)
 	} else {
 		addTab(view);
 	}
+}
+
+void MainWindow::setupReverse()
+{
+	// Activity bar button: a small panel with the two ways into reversing.
+	auto *panel = new QWidget(m_sideStack);
+	auto *layout = new QVBoxLayout(panel);
+	layout->setContentsMargins(10, 8, 10, 8);
+	layout->setSpacing(8);
+	auto *title = new QLabel(tr("REVERSING"), panel);
+	title->setObjectName(QStringLiteral("PanelTitle"));
+	layout->addWidget(title);
+	const auto action = [&](const QString &text, const QString &hint, const std::function<void()> &run) {
+		auto *button = new QPushButton(RYTE_THEME.icon(QStringLiteral("cpu")), text, panel);
+		connect(button, &QPushButton::clicked, this, run);
+		layout->addWidget(button);
+		auto *label = new QLabel(hint, panel);
+		label->setObjectName(QStringLiteral("Muted"));
+		label->setWordWrap(true);
+		layout->addWidget(label);
+		layout->addSpacing(6);
+	};
+	action(tr("Open for Reversing…"), tr("Executables, libraries and raw firmware: functions, disassembly, control-flow graph and F5 decompiled C."), [this] {
+		EditorTab *tab = currentTab();
+		const QString path = tab ? tab->filePath() : QString();
+		openReverse(!path.isEmpty() && (BinaryFile::sniffFile(path) || isJavaBinary(path)) ? path : QString());
+	});
+	action(tr("Decompile JAR or Class…"), tr("Java .jar, .war and .class files to Java source with Vineflower or CFR, using your installed Java."), [this] {
+		EditorTab *tab = currentTab();
+		const QString path = tab ? tab->filePath() : QString();
+		decompileJava(isJavaBinary(path) ? path : QString());
+	});
+	layout->addStretch(1);
+	const int index = m_activityBar->addItem(QStringLiteral("cpu"), tr("Reversing"));
+	m_sideStack->insertWidget(index, panel);
+}
+
+bool MainWindow::isJavaBinary(const QString &path)
+{
+	const QString suffix = QFileInfo(path).suffix().toLower();
+	return suffix == QLatin1String("jar") || suffix == QLatin1String("class") || suffix == QLatin1String("war");
+}
+
+// The JDK's java, or empty. macOS ships a /usr/bin/java stub that only asks to install Java.
+static QString findJava()
+{
+	const QString home = qEnvironmentVariable("JAVA_HOME");
+#ifdef Q_OS_WIN
+	const QString exe = QStringLiteral("java.exe");
+#else
+	const QString exe = QStringLiteral("java");
+#endif
+	if (!home.isEmpty() && QFileInfo(home + QStringLiteral("/bin/") + exe).isExecutable()) {
+		return home + QStringLiteral("/bin/") + exe;
+	}
+#ifdef Q_OS_MACOS
+	QProcess probe;
+	probe.start(QStringLiteral("/usr/libexec/java_home"), {});
+	if (!probe.waitForFinished(5000) || probe.exitCode() != 0) {
+		return QString();
+	}
+	const QString macHome = QString::fromUtf8(probe.readAllStandardOutput()).trimmed();
+	if (QFileInfo(macHome + QStringLiteral("/bin/java")).isExecutable()) {
+		return macHome + QStringLiteral("/bin/java");
+	}
+#endif
+	return QStandardPaths::findExecutable(QStringLiteral("java"));
+}
+
+void MainWindow::decompileJava(QString path)
+{
+	if (path.isEmpty()) {
+		path = QFileDialog::getOpenFileName(this, tr("Decompile JAR or Class"), m_root, tr("Java (*.jar *.class *.war);;All Files (*)"));
+		if (path.isEmpty()) {
+			return;
+		}
+	}
+	const QString java = findJava();
+	if (java.isEmpty()) {
+		// Offer the platform's own installer; otherwise say where Java comes from.
+		QString install;
+#if defined(Q_OS_MACOS)
+		if (!QStandardPaths::findExecutable(QStringLiteral("brew")).isEmpty()) {
+			install = QStringLiteral("brew install --cask temurin");
+		}
+#elif defined(Q_OS_WIN)
+		if (!QStandardPaths::findExecutable(QStringLiteral("winget")).isEmpty()) {
+			install = QStringLiteral("winget install --id EclipseAdoptium.Temurin.21.JDK -e");
+		}
+#else
+		if (!QStandardPaths::findExecutable(QStringLiteral("apt-get")).isEmpty()) {
+			install = QStringLiteral("sudo apt-get install -y default-jre");
+		} else if (!QStandardPaths::findExecutable(QStringLiteral("dnf")).isEmpty()) {
+			install = QStringLiteral("sudo dnf install -y java-21-openjdk");
+		}
+#endif
+		if (install.isEmpty()) {
+			QMessageBox::information(this, tr("Java Is Needed"),
+				tr("Decompiling Java needs Java 11 or newer, which was not found.\n\nInstall a JDK (for example Temurin from https://adoptium.net), then run this command again."));
+			return;
+		}
+		if (QMessageBox::question(this, tr("Java Is Needed"),
+				tr("Decompiling Java needs Java 11 or newer, which was not found. Install it now?\n\n%1\n\nRun this command again when the installation finishes.").arg(install),
+				QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes)
+			== QMessageBox::Yes) {
+			runInTerminal(install, QDir::homePath());
+		}
+		return;
+	}
+	const QString app = QCoreApplication::applicationDirPath();
+#ifdef Q_OS_MACOS
+	const QString jars = QDir::cleanPath(app + QStringLiteral("/../Resources/java"));
+#else
+	const QString jars = app + QStringLiteral("/java");
+#endif
+	const QStringList engines { QStringLiteral("Vineflower"), QStringLiteral("CFR") };
+	bool ok = false;
+	const QString engine = QInputDialog::getItem(this, tr("Decompile JAR or Class"), tr("Decompiler:"), engines, 0, false, &ok);
+	if (!ok) {
+		return;
+	}
+	const QString jar = jars + (engine == QLatin1String("CFR") ? QStringLiteral("/cfr.jar") : QStringLiteral("/vineflower.jar"));
+	if (!QFileInfo::exists(jar)) {
+		notify(tr("%1 is not included in this build of RYTE").arg(engine), Toast::Error);
+		return;
+	}
+	const QFileInfo input(path);
+	const QString out = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QStringLiteral("/decompiled/")
+		+ input.completeBaseName() + QLatin1Char('-') + engine.toLower();
+	QDir(out).removeRecursively(); // a fresh result, not one mixed with an older run
+	QDir().mkpath(out);
+	const QStringList args = engine == QLatin1String("CFR") ? QStringList { QStringLiteral("-jar"), jar, input.absoluteFilePath(), QStringLiteral("--outputdir"), out }
+														   : QStringList { QStringLiteral("-jar"), jar, input.absoluteFilePath(), out };
+	auto *process = new QProcess(this);
+	process->setProcessChannelMode(QProcess::MergedChannels);
+	notify(tr("Decompiling %1 with %2…").arg(input.fileName(), engine));
+	connect(process, &QProcess::finished, this, [this, process, out, input, engine](int code) {
+		const QString log = QString::fromUtf8(process->readAll());
+		process->deleteLater();
+		QDirIterator it(out, { QStringLiteral("*.java") }, QDir::Files, QDirIterator::Subdirectories);
+		if (!it.hasNext()) {
+			notify(tr("%1 could not decompile %2 (exit code %3)").arg(engine, input.fileName()).arg(code), Toast::Error);
+			appendExtensionOutput(QStringLiteral("Java Decompiler"), log, true, true, true);
+			return;
+		}
+		addFolderToWorkspace(out);
+		openFile(it.next());
+		notify(tr("Decompiled %1 into %2").arg(input.fileName(), QDir::toNativeSeparators(out)));
+	});
+	connect(process, &QProcess::errorOccurred, this, [this, process](QProcess::ProcessError error) {
+		if (error == QProcess::FailedToStart) {
+			notify(tr("Could not start Java: %1").arg(process->errorString()), Toast::Error);
+			process->deleteLater();
+		}
+	});
+	process->start(java, args);
+}
+
+void MainWindow::openReverse(QString path)
+{
+	if (path.isEmpty()) {
+		path = QFileDialog::getOpenFileName(this, tr("Open for Reversing"), m_root);
+		if (path.isEmpty()) {
+			return;
+		}
+	}
+	if (isJavaBinary(path)) {
+		decompileJava(path); // bytecode, not machine code
+		return;
+	}
+	QFile f(path);
+	if (!f.open(QIODevice::ReadOnly)) {
+		notify(tr("Could not read %1: %2").arg(QFileInfo(path).fileName(), f.errorString()), Toast::Error);
+		return;
+	}
+	// Headers name the CPU; raw images (firmware, shellcode) don't, so the picker always asks.
+	const BinaryFile::Info info = BinaryFile::parse(f.read(64 * 1024 * 1024));
+	const Disasm::Arch guess = Disasm::guessArch(info.arch, info.bits);
+	QStringList names;
+	int current = 0;
+	for (const Disasm::ArchInfo &a : Disasm::architectures()) {
+		if (a.arch == guess) {
+			current = int(names.size());
+		}
+		names << a.name;
+	}
+	const QString detected = info.format.isEmpty() ? tr("No executable header found; the file is read as raw code from offset 0.")
+												   : tr("%1 file for %2.").arg(info.format, info.arch);
+	bool ok = false;
+	const QString picked = QInputDialog::getItem(this, tr("Open for Reversing"), detected + QLatin1Char('\n') + tr("CPU architecture:"), names, current, false, &ok);
+	if (!ok) {
+		return;
+	}
+	auto *view = new ReverseView(QFileInfo(path).absoluteFilePath(), Disasm::architectures().at(names.indexOf(picked)).arch, m_activeGroup);
+	connect(view, &ReverseView::openHexRequested, this, [this](const QString &p, qint64 offset) { openHexEditor(p, offset); });
+	connect(view, &ReverseView::openRequested, this, [this] { openReverse(QString()); });
+	connect(view, &ReverseView::runRequested, this, [this](const QString &command, const QString &cwd) { runInTerminal(command, cwd); });
+	addTab(view);
 }
 
 void MainWindow::openHexEditor(const QString &path, qint64 offset)

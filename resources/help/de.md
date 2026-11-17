@@ -212,7 +212,7 @@ Beim Scrollen bleiben die Zeilen, die die aktuelle Klasse, Funktion und Blöcke 
 - *Ansicht › Als Tabelle öffnen (CSV / TSV)* zeigt die aktive Datei als Tabelle daneben. Sortieren per Klick auf eine Spaltenüberschrift (Zahlen numerisch), alle oder eine Spalte filtern, Trennzeichen und Kopfzeile umstellen. Das Bearbeiten einer Zelle ändert nur dieses Feld in der Datei; der Status zeigt Summe und Durchschnitt markierter Zahlen. *Als TSV kopieren* und *Zeile in der Quelle anzeigen* stehen im Kontextmenü.
 - *Ansicht › Als Baum öffnen (JSON)* zeigt JSON (Kommentare und abschließende Kommas erlaubt) als Baum. Suchen mit Weiter / Zurück, Pfad (`$.items[0].name`), Wert oder Schlüssel kopieren, Werte bearbeiten oder zur Quelle springen. Solange der Text ungültig ist, bleibt der letzte gültige Baum stehen und der Fehler wird angezeigt.
 - Binärdateien öffnen sich im **Hex-Editor** (auch *Im Hex-Editor öffnen* für jede Datei). Hex-Ziffern tippen oder nach **Tab** Text; geänderte Bytes bleiben bis zum Speichern farbig. Strg+F sucht Hex oder Text, Strg+G springt zu einem Offset; der Inspektor liest die Bytes am Cursor als Ganzzahlen, Gleitkommazahlen und UTF-8 in Little oder Big Endian. Dateien über 512 MB öffnen schreibgeschützt.
-- Programme und Bibliotheken (**ELF**, **PE** .exe / .dll, **Mach-O** einschließlich Universal-Dateien) öffnen sich im **Binär-Inspektor**: oben Format, Architektur, Einstiegspunkt und SHA-256, darunter Tabs für Abschnitte (mit Entropie; rot über 7,2 heißt gepackt, komprimiert oder verschlüsselt), Symbole, Importe, Exporte, verknüpfte Bibliotheken und Zeichenketten (ASCII und UTF-16). Jeder Tab hat einen Filter, sortiert nach jeder Spalte und kopiert ausgewählte Zeilen; Doppelklick auf eine Zeile zeigt ihre Bytes im Hex-Editor. Einen Disassembler gibt es noch nicht.
+- Programme und Bibliotheken (**ELF**, **PE** .exe / .dll, **Mach-O** einschließlich Universal-Dateien) öffnen sich im **Binär-Inspektor**: oben Format, Architektur, Einstiegspunkt und SHA-256, darunter Tabs für Abschnitte (mit Entropie; rot über 7,2 heißt gepackt, komprimiert oder verschlüsselt), Symbole, Importe, Exporte, verknüpfte Bibliotheken und Zeichenketten (ASCII und UTF-16). Jeder Tab hat einen Filter, sortiert nach jeder Spalte und kopiert ausgewählte Zeilen; Doppelklick auf eine Zeile zeigt ihre Bytes im Hex-Editor. *Für Reverse Engineering öffnen…* oben öffnet sie im Reverse-Engineering-Arbeitsbereich (unten).
 - `.db`-, `.sqlite`- und `.sqlite3`-Dateien öffnen als **Datenbank**: Tabellen, Views und Indizes mit Zeilenzahl; der Tab Daten filtert per WHERE-Klausel und bearbeitet Zeilen (*Änderungen speichern* / *Verwerfen*), Struktur zeigt Spalten und SQL, und der SQL-Tab führt die Anweisung am Cursor mit **Strg+Eingabe** aus.
 
 ## HTTP-Anfragen
@@ -277,6 +277,20 @@ Antworten erscheinen fortlaufend. Die KI darf Dateien im offenen Ordner lesen, a
 **/** listet Befehle: /new, /history, /model, /provider, /system (der System-Prompt unter Einstellungen › KI), /skills, /mcp, /key, /export und /help. Eigene Befehle und Skills nutzen die Struktur von Claude Code, vorhandene funktionieren also unverändert: Befehle sind Markdown-Dateien in `.claude/commands` (oder *KI: Befehlsordner öffnen*), in denen `$ARGUMENTS` ersetzt wird; Skills sind Ordner mit einer `SKILL.md` in `.claude/skills`, `~/.claude/skills` oder *KI: Skill-Ordner öffnen*. MCP-Server stehen in *Einstellungen › KI › MCP-Server* im selben Format wie in Claude Desktop.
 
 *KI: Claude Code / Gemini CLI / Codex CLI im Terminal öffnen* startet diese Werkzeuge im offenen Ordner und bietet an, sie (mit npm) zu installieren, wenn sie fehlen. *Einstellungen › KI › KI-Funktionen* schaltet alle KI-Funktionen aus.
+
+## Reverse Engineering
+
+*Datei › Reverse Engineering: für Reverse Engineering öffnen…* (oder die CPU-Schaltfläche in der Aktivitätsleiste oder die Schaltfläche im Binär-Inspektor) fragt nach einer Datei und der CPU: x86 (16, 32 oder 64 Bit), ARM, Thumb, ARM64, MIPS, RISC-V oder PowerPC. Die Architektur aus dem Header ist vorausgewählt; Dateien ohne Header (Firmware, Shellcode) werden ab Offset 0 als roher Code gelesen.
+
+- Die **Funktionen** links stammen aus Einstiegspunkt, Symbolen und Exporten; filtern und anklicken.
+- **Disassembly** (Capstone) zeigt jeden Basisblock. Doppelklick auf einen Sprung oder Aufruf folgt ihm, **Esc** geht zurück, **G** springt zu einer Adresse oder einem Namen.
+- **Graph** (**Leertaste**) zeichnet den Kontrollfluss: grün ist der genommene Sprung, rot der Durchlauf. Ziehen verschiebt, Strg+Mausrad zoomt.
+- **Dekompilieren (F5)** macht mit Ghidras Decompiler C aus der Funktion. Er läuft als eigenes Programm (`ryte-decompile`), kann bei großen Funktionen einen Moment dauern und RYTE nicht abstürzen lassen. Typen und Namen sind Schätzungen (`param_1`, `uVar1`), wie in Ghidra.
+- **Info** ist der Binär-Inspektor; **Ausführen** startet die Datei im Terminal, **Debuggen** öffnet sie in lldb oder gdb, **Hex** zeigt die Bytes der Funktion.
+
+*Reverse Engineering: JAR oder Klasse dekompilieren…* dekompiliert `.jar`-, `.war`- und `.class`-Dateien mit **Vineflower** oder **CFR** (beide enthalten) und öffnet die Java-Quellen als Ordner im Arbeitsbereich. Es nutzt das auf dem Computer installierte Java (11 oder neuer); fehlt es, bietet RYTE die Installation an (Homebrew, winget, apt oder dnf) oder sagt, wo es Java gibt.
+
+Analysieren Sie nur Dateien, die Sie analysieren dürfen.
 
 ## Erweiterungen, große Dateien und Updates
 

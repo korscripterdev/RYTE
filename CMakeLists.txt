@@ -19,6 +19,9 @@ set(CMAKE_AUTORCC ON)
 option(RYTE_WOFF2 "Fetch brotli + woff2 to support .woff2 fonts in the font viewer" ON)
 option(RYTE_TESTS "Build the unit tests (ctest)" ON)
 set(RYTE_UPDATE_REPO "korscripterdev/RYTE" CACHE STRING "GitHub repository (owner/name) whose releases Help > Check for Updates reads")
+option(RYTE_DISASM "Fetch Capstone (BSD) for the reversing workspace's disassembler" ON)
+option(RYTE_JAVA_DECOMPILERS "Download CFR (MIT) and Vineflower (Apache 2.0) for decompiling .jar and .class files" ON)
+option(RYTE_DECOMPILER "Fetch Ghidra's decompiler (Apache 2.0, via ghidra-native) and build ryte-decompile for F5" ON)
 option(RYTE_EXTENSION_HOST "Fetch QuickJS and build ryte-exthost, which runs JavaScript extensions" ON)
 
 find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui Widgets Network Svg Concurrent LinguistTools)
@@ -83,6 +86,27 @@ if(RYTE_WOFF2)
 	else()
 		target_compile_options(ryte_woff2 PRIVATE -w)
 	endif()
+endif()
+
+# ---------------------------------------------------------------------------
+# Disassembler for the reversing workspace: Capstone (BSD), x86, ARM, ARM64, MIPS, RISC-V, PowerPC
+# ---------------------------------------------------------------------------
+if(RYTE_DISASM)
+	include(FetchContent)
+	set(CAPSTONE_ARCHITECTURE_DEFAULT OFF CACHE BOOL "" FORCE)
+	foreach(arch X86 ARM ARM64 MIPS RISCV PPC)
+		set(CAPSTONE_${arch}_SUPPORT ON CACHE BOOL "" FORCE)
+	endforeach()
+	set(CAPSTONE_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+	set(CAPSTONE_BUILD_CSTOOL OFF CACHE BOOL "" FORCE)
+	set(CAPSTONE_INSTALL OFF CACHE BOOL "" FORCE)
+	set(CAPSTONE_BUILD_MACOS_THIN ON CACHE BOOL "" FORCE)
+	FetchContent_Declare(capstone
+		GIT_REPOSITORY https://github.com/capstone-engine/capstone.git
+		GIT_TAG 5.0.3
+		GIT_SHALLOW TRUE)
+	FetchContent_MakeAvailable(capstone)
+	set_target_properties(capstone PROPERTIES AUTOMOC OFF)
 endif()
 
 # ---------------------------------------------------------------------------
@@ -262,6 +286,11 @@ if(RYTE_WOFF2)
 	target_compile_definitions(ryte PRIVATE RYTE_HAS_WOFF2=1)
 endif()
 
+if(RYTE_DISASM)
+	target_link_libraries(ryte PRIVATE capstone::capstone)
+	target_compile_definitions(ryte PRIVATE RYTE_HAS_DISASM=1)
+endif()
+
 if(WIN32)
 	target_link_libraries(ryte PRIVATE dwmapi shell32 imm32 advapi32) # imm32: English input switching (InputSource); advapi32: Credential Manager (Secrets)
 elseif(APPLE)
@@ -335,6 +364,148 @@ if(RYTE_EXTENSION_HOST)
 			VERBATIM)
 	else()
 		install(TARGETS ryte-exthost RUNTIME DESTINATION bin)
+	endif()
+endif()
+
+# ---------------------------------------------------------------------------
+# F5 in the reversing workspace: Ghidra's decompiler (Apache 2.0) from ghidra-native, built as
+# ryte-decompile (Ghidra's own console front end) plus a host sleighc that compiles the CPU
+# specs at build time. RYTE runs it as a separate process, so a decompiler crash can't take the
+# IDE down. Specs land in <build>/decompiler/<Processor> (RYTE.app/Contents/Resources/decompiler).
+# ---------------------------------------------------------------------------
+if(RYTE_DECOMPILER)
+	include(FetchContent)
+	find_package(Python3 COMPONENTS Interpreter)
+	if(NOT Python3_FOUND)
+		message(FATAL_ERROR "RYTE_DECOMPILER needs Python 3 to apply ghidra-native's patches (or configure with -DRYTE_DECOMPILER=OFF)")
+	endif()
+	FetchContent_Declare(ghidra_native
+		GIT_REPOSITORY https://github.com/radareorg/ghidra-native.git
+		GIT_TAG 0.7.4
+		GIT_SHALLOW TRUE
+		PATCH_COMMAND ${Python3_EXECUTABLE} scripts/apply_patches.py)
+	FetchContent_MakeAvailable(ghidra_native) # no CMakeLists in it: this only downloads and patches
+
+	find_package(ZLIB QUIET)
+	# The library alone: ZLIB::ZLIB would add the SDK's usr/include as -isystem ahead of libc++'s headers.
+	set(RYTE_ZLIB ${ZLIB_LIBRARIES})
+	if(NOT ZLIB_FOUND)
+		set(ZLIB_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+		FetchContent_Declare(zlib
+			GIT_REPOSITORY https://github.com/madler/zlib.git
+			GIT_TAG v1.3.1
+			GIT_SHALLOW TRUE)
+		FetchContent_MakeAvailable(zlib)
+		set_target_properties(zlibstatic PROPERTIES AUTOMOC OFF)
+		target_include_directories(zlibstatic INTERFACE ${zlib_SOURCE_DIR} ${zlib_BINARY_DIR})
+		set(RYTE_ZLIB zlibstatic)
+	endif()
+
+	set(GHIDRA_DIR ${ghidra_native_SOURCE_DIR}/src/decompiler)
+	set(GHIDRA_BASE marshal space float address pcoderaw translate opcodes metatype globalcontext xml)
+	set(GHIDRA_DECOMP capability architecture options graph cover block cast typeop database cpool comment
+		stringmanage modelrules fspec action loadimage varnode op type variable varmap jumptable emulate
+		emulateutil flow userop expression multiprecision funcdata funcdata_block funcdata_varnode
+		unionresolve funcdata_op pcodeinject heritage prefersplit rangeutil ruleaction subflow transform
+		blockaction merge double coreaction condexe override dynamic crc32 prettyprint printlanguage printc
+		printjava memstate opbehavior paramid signature constseq bitfield)
+	set(GHIDRA_SLEIGH sleigh_arch inject_sleigh pcodeparse)
+	set(GHIDRA_SLEIGH_CORE sleigh sleighbase slghsymbol slghpatexpress slghpattern semantics context
+		slaformat compression filemanage pcodecompile grammar)
+	set(GHIDRA_CONSOLE callgraph interface ifaceterm ifacedecomp testfunction libdecomp raw_arch xml_arch
+		loadimage_xml consolemain)
+	set(GHIDRA_SLEIGHC slgh_compile slghparse slghscan)
+	foreach(set_name BASE DECOMP SLEIGH SLEIGH_CORE CONSOLE SLEIGHC)
+		list(TRANSFORM GHIDRA_${set_name} PREPEND ${GHIDRA_DIR}/)
+		list(TRANSFORM GHIDRA_${set_name} APPEND .cc)
+	endforeach()
+
+	add_library(ryte_ghidra_core STATIC ${GHIDRA_BASE} ${GHIDRA_SLEIGH_CORE})
+	add_executable(ryte-decompile ${GHIDRA_DECOMP} ${GHIDRA_SLEIGH} ${GHIDRA_CONSOLE})
+	add_executable(ryte-sleighc ${GHIDRA_SLEIGHC})
+	foreach(t ryte_ghidra_core ryte-decompile ryte-sleighc)
+		set_target_properties(${t} PROPERTIES CXX_STANDARD 14 AUTOMOC OFF AUTOUIC OFF AUTORCC OFF MACOSX_BUNDLE OFF)
+		target_include_directories(${t} PRIVATE ${GHIDRA_DIR})
+		if(MSVC)
+			target_compile_definitions(${t} PRIVATE _WINDOWS _WIN32 _CRT_SECURE_NO_WARNINGS)
+			target_compile_options(${t} PRIVATE /w /bigobj /EHsc)
+		else()
+			target_compile_options(${t} PRIVATE -w)
+		endif()
+	endforeach()
+	target_link_libraries(ryte_ghidra_core PUBLIC ${RYTE_ZLIB})
+	target_link_libraries(ryte-decompile PRIVATE ryte_ghidra_core)
+	target_link_libraries(ryte-sleighc PRIVATE ryte_ghidra_core)
+
+	# CPUs offered by the workspace's architecture picker; other Ghidra processors are left out to keep
+	# the download and build small.
+	set(GHIDRA_PROCESSORS x86 AARCH64 ARM MIPS PowerPC RISCV)
+	set(GHIDRA_SLASPECS x86/x86 x86/x86-64 AARCH64/AARCH64 ARM/ARM8_le MIPS/mips32be MIPS/mips64be
+		PowerPC/ppc_32_be PowerPC/ppc_64_be RISCV/riscv.lp64d RISCV/riscv.ilp32d)
+	set(RYTE_DECOMPILER_SPECS ${CMAKE_BINARY_DIR}/decompiler)
+	foreach(proc ${GHIDRA_PROCESSORS})
+		file(GLOB spec_files ${ghidra_native_SOURCE_DIR}/src/Processors/${proc}/data/languages/*.ldefs
+			${ghidra_native_SOURCE_DIR}/src/Processors/${proc}/data/languages/*.pspec
+			${ghidra_native_SOURCE_DIR}/src/Processors/${proc}/data/languages/*.cspec)
+		file(COPY ${spec_files} DESTINATION ${RYTE_DECOMPILER_SPECS}/${proc})
+	endforeach()
+	set(sla_files)
+	foreach(spec ${GHIDRA_SLASPECS})
+		get_filename_component(proc ${spec} DIRECTORY)
+		get_filename_component(name ${spec} NAME)
+		set(src ${ghidra_native_SOURCE_DIR}/src/Processors/${proc}/data/languages/${name}.slaspec)
+		set(out ${RYTE_DECOMPILER_SPECS}/${proc}/${name}.sla)
+		file(GLOB includes ${ghidra_native_SOURCE_DIR}/src/Processors/${proc}/data/languages/*.sinc)
+		add_custom_command(OUTPUT ${out}
+			COMMAND ryte-sleighc ${src} ${out}
+			DEPENDS ryte-sleighc ${src} ${includes}
+			COMMENT "Compiling the ${name} decompiler spec"
+			VERBATIM)
+		list(APPEND sla_files ${out})
+	endforeach()
+	add_custom_target(ryte-decompiler-specs ALL DEPENDS ${sla_files})
+	add_dependencies(ryte ryte-decompile ryte-decompiler-specs)
+	target_compile_definitions(ryte PRIVATE RYTE_HAS_DECOMPILER=1)
+	if(APPLE)
+		add_custom_command(TARGET ryte POST_BUILD
+			COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:ryte-decompile> $<TARGET_FILE_DIR:ryte>/
+			COMMAND ${CMAKE_COMMAND} -E copy_directory ${RYTE_DECOMPILER_SPECS} $<TARGET_BUNDLE_CONTENT_DIR:ryte>/Resources/decompiler
+			VERBATIM)
+	else()
+		install(TARGETS ryte-decompile RUNTIME DESTINATION bin)
+		install(DIRECTORY ${RYTE_DECOMPILER_SPECS} DESTINATION bin)
+	endif()
+endif()
+
+# ---------------------------------------------------------------------------
+# Java decompilers: CFR and Vineflower jars, run with the user's own Java. They go to <build>/java
+# (RYTE.app/Contents/Resources/java); the hashes pin the exact releases.
+# ---------------------------------------------------------------------------
+if(RYTE_JAVA_DECOMPILERS)
+	set(RYTE_JAVA_JARS
+		"cfr|https://github.com/leibnitz27/cfr/releases/download/0.152/cfr-0.152.jar|f686e8f3ded377d7bc87d216a90e9e9512df4156e75b06c655a16648ae8765b2"
+		"vineflower|https://github.com/Vineflower/vineflower/releases/download/1.12.0/vineflower-1.12.0.jar|1dfcfe974395734fa467ce620661c7623d05ba83670de0529b1fbd63ff548b9d")
+	foreach(entry ${RYTE_JAVA_JARS})
+		string(REPLACE "|" ";" parts "${entry}")
+		list(GET parts 0 name)
+		list(GET parts 1 url)
+		list(GET parts 2 hash)
+		set(dest ${CMAKE_BINARY_DIR}/java/${name}.jar)
+		if(NOT EXISTS ${dest})
+			file(DOWNLOAD ${url} ${dest} EXPECTED_HASH SHA256=${hash} STATUS status TLS_VERIFY ON)
+			list(GET status 0 code)
+			if(NOT code EQUAL 0)
+				file(REMOVE ${dest})
+				message(FATAL_ERROR "Could not download ${url}: ${status} (or configure with -DRYTE_JAVA_DECOMPILERS=OFF)")
+			endif()
+		endif()
+	endforeach()
+	if(APPLE)
+		add_custom_command(TARGET ryte POST_BUILD
+			COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_BINARY_DIR}/java $<TARGET_BUNDLE_CONTENT_DIR:ryte>/Resources/java
+			VERBATIM)
+	else()
+		install(DIRECTORY ${CMAKE_BINARY_DIR}/java DESTINATION bin)
 	endif()
 endif()
 

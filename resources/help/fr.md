@@ -212,7 +212,7 @@ Pendant le défilement, les lignes qui ouvrent la classe, la fonction et les blo
 - *Affichage › Ouvrir comme tableau (CSV / TSV)* affiche le fichier actif en tableau à côté. Triez en cliquant sur un en-tête (les nombres sont triés comme des nombres), filtrez toutes les colonnes ou une seule, changez le séparateur et le fait que la première ligne soit un en-tête. Modifier une cellule ne change que ce champ dans le fichier ; l’état affiche la somme et la moyenne des nombres sélectionnés. *Copier en TSV* et *Afficher la ligne dans la source* sont dans le menu contextuel.
 - *Affichage › Ouvrir comme arbre (JSON)* affiche le JSON (commentaires et virgules finales acceptés) en arbre. Recherchez avec suivant / précédent, copiez le chemin (`$.items[0].name`), la valeur ou la clé, modifiez une valeur ou allez-y dans la source. Tant que le texte est invalide, le dernier arbre valide reste affiché avec l’erreur.
 - Les fichiers binaires s’ouvrent dans l’**éditeur hexa** (aussi *Ouvrir dans l’éditeur hexa* sur tout fichier). Tapez des chiffres hexa ou, après **Tab**, du texte ; les octets modifiés sont colorés jusqu’à l’enregistrement. Ctrl+F cherche de l’hexa ou du texte, Ctrl+G va à un décalage ; l’inspecteur lit les octets au curseur en entiers, flottants et UTF-8, petit ou gros boutiste. Les fichiers de plus de 512 Mo s’ouvrent en lecture seule.
-- Les exécutables et bibliothèques (**ELF**, **PE** .exe / .dll, **Mach-O** y compris universels) s’ouvrent dans l’**inspecteur de binaires** : format, architecture, point d’entrée et SHA-256 en haut, puis des onglets sections (avec l’entropie ; en rouge au-dessus de 7,2, signe de données empaquetées, compressées ou chiffrées), symboles, imports, exports, bibliothèques liées et chaînes (ASCII et UTF-16). Chaque onglet a un filtre, trie par n’importe quelle colonne et copie les lignes sélectionnées ; un double-clic sur une ligne montre ses octets dans l’éditeur hexa. Il n’y a pas encore de désassembleur.
+- Les exécutables et bibliothèques (**ELF**, **PE** .exe / .dll, **Mach-O** y compris universels) s’ouvrent dans l’**inspecteur de binaires** : format, architecture, point d’entrée et SHA-256 en haut, puis des onglets sections (avec l’entropie ; en rouge au-dessus de 7,2, signe de données empaquetées, compressées ou chiffrées), symboles, imports, exports, bibliothèques liées et chaînes (ASCII et UTF-16). Chaque onglet a un filtre, trie par n’importe quelle colonne et copie les lignes sélectionnées ; un double-clic sur une ligne montre ses octets dans l’éditeur hexa. *Ouvrir pour la rétro-ingénierie…* en haut l’ouvre dans l’espace de rétro-ingénierie (ci-dessous).
 - Les fichiers `.db`, `.sqlite` et `.sqlite3` s’ouvrent comme **base de données** : tables, vues et index avec le nombre de lignes ; l’onglet Données filtre par clause WHERE et modifie les lignes (*Enregistrer les modifications* / *Rétablir*), Structure montre les colonnes et le SQL, et l’onglet SQL exécute l’instruction au curseur avec **Ctrl+Entrée**.
 
 ## Requêtes HTTP
@@ -277,6 +277,20 @@ Les réponses arrivent au fil de l’eau. L’IA peut lire, lister et chercher l
 **/** liste les commandes : /new, /history, /model, /provider, /system (le prompt système dans Paramètres › IA), /skills, /mcp, /key, /export et /help. Vos commandes et skills suivent la structure de Claude Code, donc les existants fonctionnent tels quels : les commandes sont des fichiers Markdown dans `.claude/commands` (ou *IA : Ouvrir le dossier des commandes*) où `$ARGUMENTS` est remplacé ; les skills sont des dossiers avec un `SKILL.md` dans `.claude/skills`, `~/.claude/skills` ou *IA : Ouvrir le dossier des skills*. Les serveurs MCP se placent dans *Paramètres › IA › Serveurs MCP* sous la même forme que dans Claude Desktop.
 
 *IA : Ouvrir Claude Code / Gemini CLI / Codex CLI dans le terminal* lance ces outils dans le dossier ouvert et propose de les installer (avec npm) s’ils manquent. *Paramètres › IA › Fonctions d’IA* désactive toutes les fonctions d’IA.
+
+## Rétro-ingénierie
+
+*Fichier › Rétro-ingénierie : ouvrir pour la rétro-ingénierie…* (ou le bouton processeur de la barre d’activité, ou le bouton de l’inspecteur de binaires) demande un fichier et le processeur : x86 (16, 32 ou 64 bits), ARM, Thumb, ARM64, MIPS, RISC-V ou PowerPC. L’architecture de l’en-tête est présélectionnée ; les fichiers sans en-tête (firmware, shellcode) sont lus comme du code brut depuis le décalage 0.
+
+- Les **fonctions** à gauche viennent du point d’entrée, des symboles et des exports ; filtrez-les et cliquez sur l’une d’elles.
+- **Désassemblage** (Capstone) montre chaque bloc de base. Double-cliquez sur un saut ou un appel pour le suivre, **Échap** revient en arrière, **G** va à une adresse ou un nom.
+- **Graphe** (**Espace**) dessine le flot de contrôle : vert pour le saut pris, rouge pour la suite. Faites glisser pour déplacer, Ctrl+molette pour zoomer.
+- **Décompiler (F5)** transforme la fonction en C avec le décompilateur de Ghidra. Il tourne dans un programme séparé (`ryte-decompile`) : il peut prendre un moment sur les grosses fonctions et ne peut pas faire planter RYTE. Les types et les noms sont des suppositions (`param_1`, `uVar1`), comme dans Ghidra.
+- **Infos** est l’inspecteur de binaires ; **Exécuter** lance le fichier dans le terminal, **Déboguer** l’ouvre dans lldb ou gdb et **Hex** montre les octets de la fonction.
+
+*Rétro-ingénierie : décompiler un JAR ou une classe…* décompile les fichiers `.jar`, `.war` et `.class` avec **Vineflower** ou **CFR** (tous deux inclus) et ouvre les sources Java comme dossier de l’espace de travail. Il utilise le Java installé sur votre ordinateur (11 ou plus récent) ; s’il n’y en a pas, RYTE propose de l’installer (Homebrew, winget, apt ou dnf) ou indique où le trouver.
+
+N’analysez que des fichiers que vous avez le droit d’analyser.
 
 ## Extensions, gros fichiers et mises à jour
 

@@ -22,6 +22,7 @@ public:
 
 signals:
 	void openHexRequested(const QString &path, qint64 offset);
+	void reverseRequested(const QString &path);
 
 private:
 	QTreeWidget *addTable(const QString &title, const QStringList &columns);

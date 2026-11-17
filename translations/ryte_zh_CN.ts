@@ -257,6 +257,14 @@
     <context>
         <name>BinaryView</name>
         <message>
+            <source>Open for Reversing…</source>
+            <translation>打开以逆向…</translation>
+        </message>
+        <message>
+            <source>Disassembly, control-flow graph and decompiled C</source>
+            <translation>反汇编、控制流图和反编译出的 C</translation>
+        </message>
+        <message>
             <source>Sections</source>
             <translation>节</translation>
         </message>
@@ -9809,6 +9817,14 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>在十六进制编辑器中打开</translation>
         </message>
         <message>
+            <source>Reverse: Open for Reversing…</source>
+            <translation>逆向：打开以逆向…</translation>
+        </message>
+        <message>
+            <source>Reverse: Decompile JAR or Class…</source>
+            <translation>逆向：反编译 JAR 或类…</translation>
+        </message>
+        <message>
             <source>HTTP Client</source>
             <translation>HTTP 客户端</translation>
         </message>
@@ -9927,6 +9943,106 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Open a JSON file first</source>
             <translation>请先打开 JSON 文件</translation>
+        </message>
+        <message>
+            <source>REVERSING</source>
+            <translation>逆向</translation>
+        </message>
+        <message>
+            <source>Open for Reversing…</source>
+            <translation>打开以逆向…</translation>
+        </message>
+        <message>
+            <source>Executables, libraries and raw firmware: functions, disassembly, control-flow graph and F5 decompiled C.</source>
+            <translation>可执行文件、库和原始固件：函数、反汇编、控制流图以及按 F5 反编译出的 C。</translation>
+        </message>
+        <message>
+            <source>Decompile JAR or Class…</source>
+            <translation>反编译 JAR 或类…</translation>
+        </message>
+        <message>
+            <source>Java .jar, .war and .class files to Java source with Vineflower or CFR, using your installed Java.</source>
+            <translation>用已安装的 Java 和 Vineflower 或 CFR 把 Java .jar、.war 和 .class 文件变成 Java 源码。</translation>
+        </message>
+        <message>
+            <source>Reversing</source>
+            <translation>逆向</translation>
+        </message>
+        <message>
+            <source>Decompile JAR or Class</source>
+            <translation>反编译 JAR 或类</translation>
+        </message>
+        <message>
+            <source>Java (*.jar *.class *.war);;All Files (*)</source>
+            <translation>Java (*.jar *.class *.war);;所有文件 (*)</translation>
+        </message>
+        <message>
+            <source>Java Is Needed</source>
+            <translation>需要 Java</translation>
+        </message>
+        <message>
+            <source>Decompiling Java needs Java 11 or newer, which was not found.
+
+Install a JDK (for example Temurin from https://adoptium.net), then run this command again.</source>
+            <translation>反编译 Java 需要 Java 11 或更高版本，但未找到。
+
+请安装 JDK(例如 https://adoptium.net 的 Temurin)，然后再次运行此命令。</translation>
+        </message>
+        <message>
+            <source>Decompiling Java needs Java 11 or newer, which was not found. Install it now?
+
+%1
+
+Run this command again when the installation finishes.</source>
+            <translation>反编译 Java 需要 Java 11 或更高版本，但未找到。现在安装吗？
+
+%1
+
+安装完成后请再次运行此命令。</translation>
+        </message>
+        <message>
+            <source>Decompiler:</source>
+            <translation>反编译器：</translation>
+        </message>
+        <message>
+            <source>%1 is not included in this build of RYTE</source>
+            <translation>此 RYTE 版本未包含 %1</translation>
+        </message>
+        <message>
+            <source>Decompiling %1 with %2…</source>
+            <translation>正在用 %2 反编译 %1…</translation>
+        </message>
+        <message>
+            <source>%1 could not decompile %2 (exit code %3)</source>
+            <translation>%1 无法反编译 %2(退出代码 %3)</translation>
+        </message>
+        <message>
+            <source>Decompiled %1 into %2</source>
+            <translation>已将 %1 反编译到 %2</translation>
+        </message>
+        <message>
+            <source>Could not start Java: %1</source>
+            <translation>无法启动 Java：%1</translation>
+        </message>
+        <message>
+            <source>Open for Reversing</source>
+            <translation>打开以逆向</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>无法读取 %1: %2</translation>
+        </message>
+        <message>
+            <source>No executable header found; the file is read as raw code from offset 0.</source>
+            <translation>未找到可执行文件头；将从偏移 0 起按原始代码读取文件。</translation>
+        </message>
+        <message>
+            <source>%1 file for %2.</source>
+            <translation>适用于 %2 的 %1 文件。</translation>
+        </message>
+        <message>
+            <source>CPU architecture:</source>
+            <translation>CPU 架构：</translation>
         </message>
         <message>
             <source>(none)</source>
@@ -11200,6 +11316,137 @@ Requires %1</source>
             <translation>
                 <numerusform>对“%1”的 %n 个引用</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>ReverseView</name>
+        <message>
+            <source>Open…</source>
+            <translation>打开…</translation>
+        </message>
+        <message>
+            <source>Open another file for reversing</source>
+            <translation>打开另一个要逆向的文件</translation>
+        </message>
+        <message>
+            <source>CPU architecture</source>
+            <translation>CPU 架构</translation>
+        </message>
+        <message>
+            <source>Go to address or name (G)</source>
+            <translation>转到地址或名称 (G)</translation>
+        </message>
+        <message>
+            <source>No address or function named %1</source>
+            <translation>没有名为 %1 的地址或函数</translation>
+        </message>
+        <message>
+            <source>Disassembly</source>
+            <translation>反汇编</translation>
+        </message>
+        <message>
+            <source>Graph</source>
+            <translation>图</translation>
+        </message>
+        <message>
+            <source>Decompile (F5)</source>
+            <translation>反编译 (F5)</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>信息</translation>
+        </message>
+        <message>
+            <source>Run</source>
+            <translation>运行</translation>
+        </message>
+        <message>
+            <source>Run the file in the terminal</source>
+            <translation>在终端中运行文件</translation>
+        </message>
+        <message>
+            <source>Debug</source>
+            <translation>调试</translation>
+        </message>
+        <message>
+            <source>Open the file in lldb or gdb in the terminal</source>
+            <translation>在终端中用 lldb 或 gdb 打开文件</translation>
+        </message>
+        <message>
+            <source>Install lldb or gdb to debug binaries</source>
+            <translation>请安装 lldb 或 gdb 以调试二进制文件</translation>
+        </message>
+        <message>
+            <source>Hex</source>
+            <translation>十六进制</translation>
+        </message>
+        <message>
+            <source>Show the current function's bytes in the hex editor</source>
+            <translation>在十六进制编辑器中显示当前函数的字节</translation>
+        </message>
+        <message>
+            <source>Filter functions</source>
+            <translation>筛选函数</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>函数</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>地址</translation>
+        </message>
+        <message>
+            <source>Double-click a branch or call to follow it</source>
+            <translation>双击分支或调用即可跳转过去</translation>
+        </message>
+        <message>
+            <source>Drag to move, Ctrl+wheel to zoom</source>
+            <translation>拖动以移动，Ctrl+滚轮缩放</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>无法读取 %1: %2</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no disassembler (built without Capstone).</source>
+            <translation>此 RYTE 版本没有反汇编器(构建时未包含 Capstone)。</translation>
+        </message>
+        <message>
+            <source>Nothing to disassemble at %1 (not in a code section?)</source>
+            <translation>%1 处没有可反汇编的内容(不在代码段中？)</translation>
+        </message>
+        <message>
+            <source>%1 at %2 · %3 blocks, %4 instructions · %5</source>
+            <translation>%1 位于 %2 · %3 个块，%4 条指令 · %5</translation>
+        </message>
+        <message>
+            <source> · stopped at the instruction limit</source>
+            <translation> · 已在指令上限处停止</translation>
+        </message>
+        <message>
+            <source>Decompiling isn't available in this build (ryte-decompile or its CPU specs are missing).</source>
+            <translation>此版本无法反编译(缺少 ryte-decompile 或其 CPU 规格文件)。</translation>
+        </message>
+        <message>
+            <source>Could not write the decompiler's input: %1</source>
+            <translation>无法写入反编译器的输入：%1</translation>
+        </message>
+        <message>
+            <source>Decompiling %1…</source>
+            <translation>正在反编译 %1…</translation>
+        </message>
+        <message>
+            <source>The decompiler couldn't decompile this function:
+
+%1</source>
+            <translation>反编译器无法反编译此函数：
+
+%1</translation>
+        </message>
+        <message>
+            <source>Could not start ryte-decompile: %1</source>
+            <translation>无法启动 ryte-decompile：%1</translation>
         </message>
     </context>
     <context>

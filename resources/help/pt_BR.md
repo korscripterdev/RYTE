@@ -212,7 +212,7 @@ Ao rolar, as linhas que abrem a classe, a função e os blocos atuais ficam no t
 - *Exibir › Abrir como tabela (CSV / TSV)* mostra o arquivo ativo como tabela ao lado. Ordene clicando no cabeçalho (números ordenam como números), filtre todas as colunas ou uma, mude o delimitador e se a primeira linha é cabeçalho. Editar uma célula muda só aquele campo no arquivo; o status mostra a soma e a média dos números selecionados. *Copiar como TSV* e *Mostrar a linha no arquivo* ficam no menu de contexto.
 - *Exibir › Abrir como árvore (JSON)* mostra JSON (comentários e vírgulas finais permitidos) como árvore. Busque com próximo / anterior, copie o caminho (`$.items[0].name`), o valor ou a chave, edite um valor ou vá até ele no arquivo. Enquanto o texto é inválido, a última árvore válida fica e o erro é mostrado.
 - Arquivos binários abrem no **editor hex** (também *Abrir no editor hex* em qualquer arquivo). Digite dígitos hex ou, após **Tab**, texto; bytes alterados ficam coloridos até salvar. Ctrl+F busca hex ou texto, Ctrl+G vai a um deslocamento; o inspetor lê os bytes do cursor como inteiros, floats e UTF-8 em little ou big endian. Arquivos acima de 512 MB abrem somente leitura.
-- Executáveis e bibliotecas (**ELF**, **PE** .exe / .dll, **Mach-O** incluindo universais) abrem no **inspetor de binários**: formato, arquitetura, ponto de entrada e SHA-256 no topo, e abas de seções (com entropia; em vermelho acima de 7,2 indica empacotado, compactado ou criptografado), símbolos, importações, exportações, bibliotecas vinculadas e strings (ASCII e UTF-16). Cada aba tem filtro, ordena por qualquer coluna e copia as linhas selecionadas; clique duplo numa linha mostra seus bytes no editor hex. Ainda não há desassemblador.
+- Executáveis e bibliotecas (**ELF**, **PE** .exe / .dll, **Mach-O** incluindo universais) abrem no **inspetor de binários**: formato, arquitetura, ponto de entrada e SHA-256 no topo, e abas de seções (com entropia; em vermelho acima de 7,2 indica empacotado, compactado ou criptografado), símbolos, importações, exportações, bibliotecas vinculadas e strings (ASCII e UTF-16). Cada aba tem filtro, ordena por qualquer coluna e copia as linhas selecionadas; clique duplo numa linha mostra seus bytes no editor hex. *Abrir para engenharia reversa…* no topo abre no espaço de engenharia reversa (abaixo).
 - Arquivos `.db`, `.sqlite` e `.sqlite3` abrem como **banco de dados**: tabelas, views e índices com contagem de linhas; a aba Dados filtra com WHERE e edita linhas (*Salvar alterações* / *Reverter*), Estrutura mostra colunas e SQL, e a aba SQL executa a instrução do cursor com **Ctrl+Enter**.
 
 ## Requisições HTTP
@@ -277,6 +277,20 @@ As respostas chegam aos poucos. A IA pode ler, listar e pesquisar arquivos da pa
 **/** lista os comandos: /new, /history, /model, /provider, /system (o prompt do sistema em Configurações › IA), /skills, /mcp, /key, /export e /help. Seus comandos e skills usam a estrutura do Claude Code, então os existentes funcionam como estão: comandos são arquivos Markdown em `.claude/commands` (ou *IA: Abrir pasta de comandos*) em que `$ARGUMENTS` é substituído; skills são pastas com um `SKILL.md` em `.claude/skills`, `~/.claude/skills` ou *IA: Abrir pasta de skills*. Os servidores MCP ficam em *Configurações › IA › Servidores MCP* no mesmo formato do Claude Desktop.
 
 *IA: Abrir Claude Code / Gemini CLI / Codex CLI no terminal* inicia essas ferramentas na pasta aberta e oferece instalá-las (com npm) quando faltam. *Configurações › IA › Recursos de IA* desativa todos os recursos de IA.
+
+## Engenharia reversa
+
+*Arquivo › Engenharia reversa: abrir para engenharia reversa…* (ou o botão de CPU da barra de atividades, ou o botão do inspetor de binários) pede um arquivo e a CPU: x86 (16, 32 ou 64 bits), ARM, Thumb, ARM64, MIPS, RISC-V ou PowerPC. A arquitetura do cabeçalho já vem selecionada; arquivos sem cabeçalho (firmware, shellcode) são lidos como código bruto a partir do deslocamento 0.
+
+- As **funções** à esquerda vêm do ponto de entrada, dos símbolos e das exportações; filtre e clique em uma.
+- **Desmontagem** (Capstone) mostra cada bloco básico. Clique duas vezes num desvio ou chamada para segui-lo, **Esc** volta e **G** vai para um endereço ou nome.
+- **Grafo** (**Espaço**) desenha o fluxo de controle: verde é o desvio tomado, vermelho a continuação. Arraste para mover, Ctrl+roda para ampliar.
+- **Descompilar (F5)** transforma a função em C com o descompilador do Ghidra. Ele roda como um programa separado (`ryte-decompile`), então pode demorar um pouco em funções grandes e não consegue derrubar o RYTE. Tipos e nomes são palpites (`param_1`, `uVar1`), como no Ghidra.
+- **Info** é o inspetor de binários; **Executar** roda o arquivo no terminal, **Depurar** abre no lldb ou gdb e **Hex** mostra os bytes da função.
+
+*Engenharia reversa: descompilar JAR ou classe…* descompila arquivos `.jar`, `.war` e `.class` com **Vineflower** ou **CFR** (ambos incluídos) e abre os fontes Java como pasta do espaço de trabalho. Usa o Java instalado no computador (11 ou mais recente); se não houver, o RYTE oferece instalá-lo (Homebrew, winget, apt ou dnf) ou diz onde obtê-lo.
+
+Faça engenharia reversa só de arquivos que você tem permissão para analisar.
 
 ## Extensões, arquivos grandes e atualizações
 

@@ -553,6 +553,10 @@ private:
 	void openToSide(EditorTab *tab);
 	void openDataView(int kind); // 0 table, 1 tree
 	void openHexEditor(const QString &path, qint64 offset = -1);
+	void setupReverse(); // activity bar button and panel
+	void openReverse(QString path); // asks for the file when empty, then the CPU
+	void decompileJava(QString path); // CFR or Vineflower with the installed Java
+	static bool isJavaBinary(const QString &path);
 	void openGitGraph();
 	void interactiveRebase(const QString &base);
 	void rebaseFinished(bool ok, const QString &output);

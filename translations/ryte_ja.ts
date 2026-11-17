@@ -257,6 +257,14 @@
     <context>
         <name>BinaryView</name>
         <message>
+            <source>Open for Reversing…</source>
+            <translation>リバース用に開く…</translation>
+        </message>
+        <message>
+            <source>Disassembly, control-flow graph and decompiled C</source>
+            <translation>逆アセンブル、制御フローグラフ、逆コンパイルした C</translation>
+        </message>
+        <message>
             <source>Sections</source>
             <translation>セクション</translation>
         </message>
@@ -9809,6 +9817,14 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>Hex エディターで開く</translation>
         </message>
         <message>
+            <source>Reverse: Open for Reversing…</source>
+            <translation>リバース: リバース用に開く…</translation>
+        </message>
+        <message>
+            <source>Reverse: Decompile JAR or Class…</source>
+            <translation>リバース: JAR またはクラスを逆コンパイル…</translation>
+        </message>
+        <message>
             <source>HTTP Client</source>
             <translation>HTTP クライアント</translation>
         </message>
@@ -9927,6 +9943,106 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Open a JSON file first</source>
             <translation>先に JSON ファイルを開いてください</translation>
+        </message>
+        <message>
+            <source>REVERSING</source>
+            <translation>リバース</translation>
+        </message>
+        <message>
+            <source>Open for Reversing…</source>
+            <translation>リバース用に開く…</translation>
+        </message>
+        <message>
+            <source>Executables, libraries and raw firmware: functions, disassembly, control-flow graph and F5 decompiled C.</source>
+            <translation>実行ファイル、ライブラリ、生のファームウェア: 関数、逆アセンブル、制御フローグラフ、F5 で逆コンパイルした C。</translation>
+        </message>
+        <message>
+            <source>Decompile JAR or Class…</source>
+            <translation>JAR またはクラスを逆コンパイル…</translation>
+        </message>
+        <message>
+            <source>Java .jar, .war and .class files to Java source with Vineflower or CFR, using your installed Java.</source>
+            <translation>Java の .jar、.war、.class ファイルを、インストール済みの Java と Vineflower か CFR で Java ソースにします。</translation>
+        </message>
+        <message>
+            <source>Reversing</source>
+            <translation>リバース</translation>
+        </message>
+        <message>
+            <source>Decompile JAR or Class</source>
+            <translation>JAR またはクラスを逆コンパイル</translation>
+        </message>
+        <message>
+            <source>Java (*.jar *.class *.war);;All Files (*)</source>
+            <translation>Java (*.jar *.class *.war);;すべてのファイル (*)</translation>
+        </message>
+        <message>
+            <source>Java Is Needed</source>
+            <translation>Java が必要です</translation>
+        </message>
+        <message>
+            <source>Decompiling Java needs Java 11 or newer, which was not found.
+
+Install a JDK (for example Temurin from https://adoptium.net), then run this command again.</source>
+            <translation>Java の逆コンパイルには Java 11 以降が必要ですが、見つかりませんでした。
+
+JDK (例: https://adoptium.net の Temurin) をインストールしてから、このコマンドをもう一度実行してください。</translation>
+        </message>
+        <message>
+            <source>Decompiling Java needs Java 11 or newer, which was not found. Install it now?
+
+%1
+
+Run this command again when the installation finishes.</source>
+            <translation>Java の逆コンパイルには Java 11 以降が必要ですが、見つかりませんでした。今すぐインストールしますか?
+
+%1
+
+インストールが終わったら、このコマンドをもう一度実行してください。</translation>
+        </message>
+        <message>
+            <source>Decompiler:</source>
+            <translation>逆コンパイラー:</translation>
+        </message>
+        <message>
+            <source>%1 is not included in this build of RYTE</source>
+            <translation>この RYTE のビルドには %1 が含まれていません</translation>
+        </message>
+        <message>
+            <source>Decompiling %1 with %2…</source>
+            <translation>%2 で %1 を逆コンパイル中…</translation>
+        </message>
+        <message>
+            <source>%1 could not decompile %2 (exit code %3)</source>
+            <translation>%1 は %2 を逆コンパイルできませんでした (終了コード %3)</translation>
+        </message>
+        <message>
+            <source>Decompiled %1 into %2</source>
+            <translation>%1 を %2 に逆コンパイルしました</translation>
+        </message>
+        <message>
+            <source>Could not start Java: %1</source>
+            <translation>Java を起動できませんでした: %1</translation>
+        </message>
+        <message>
+            <source>Open for Reversing</source>
+            <translation>リバース用に開く</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>%1 を読み込めませんでした: %2</translation>
+        </message>
+        <message>
+            <source>No executable header found; the file is read as raw code from offset 0.</source>
+            <translation>実行ファイルのヘッダーがないため、ファイルをオフセット 0 から生のコードとして読みます。</translation>
+        </message>
+        <message>
+            <source>%1 file for %2.</source>
+            <translation>%2 用の %1 ファイルです。</translation>
+        </message>
+        <message>
+            <source>CPU architecture:</source>
+            <translation>CPU アーキテクチャ:</translation>
         </message>
         <message>
             <source>(none)</source>
@@ -11200,6 +11316,137 @@ Requires %1</source>
             <translation>
                 <numerusform>“%1” への参照 %n 件</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>ReverseView</name>
+        <message>
+            <source>Open…</source>
+            <translation>開く…</translation>
+        </message>
+        <message>
+            <source>Open another file for reversing</source>
+            <translation>リバースする別のファイルを開く</translation>
+        </message>
+        <message>
+            <source>CPU architecture</source>
+            <translation>CPU アーキテクチャ</translation>
+        </message>
+        <message>
+            <source>Go to address or name (G)</source>
+            <translation>アドレスまたは名前へ移動 (G)</translation>
+        </message>
+        <message>
+            <source>No address or function named %1</source>
+            <translation>%1 というアドレスや関数はありません</translation>
+        </message>
+        <message>
+            <source>Disassembly</source>
+            <translation>逆アセンブル</translation>
+        </message>
+        <message>
+            <source>Graph</source>
+            <translation>グラフ</translation>
+        </message>
+        <message>
+            <source>Decompile (F5)</source>
+            <translation>逆コンパイル (F5)</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>情報</translation>
+        </message>
+        <message>
+            <source>Run</source>
+            <translation>実行</translation>
+        </message>
+        <message>
+            <source>Run the file in the terminal</source>
+            <translation>ターミナルでファイルを実行</translation>
+        </message>
+        <message>
+            <source>Debug</source>
+            <translation>デバッグ</translation>
+        </message>
+        <message>
+            <source>Open the file in lldb or gdb in the terminal</source>
+            <translation>ターミナルの lldb か gdb でファイルを開く</translation>
+        </message>
+        <message>
+            <source>Install lldb or gdb to debug binaries</source>
+            <translation>バイナリをデバッグするには lldb か gdb をインストールしてください</translation>
+        </message>
+        <message>
+            <source>Hex</source>
+            <translation>16 進</translation>
+        </message>
+        <message>
+            <source>Show the current function's bytes in the hex editor</source>
+            <translation>現在の関数のバイトを 16 進エディターで表示</translation>
+        </message>
+        <message>
+            <source>Filter functions</source>
+            <translation>関数を絞り込む</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>関数</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>アドレス</translation>
+        </message>
+        <message>
+            <source>Double-click a branch or call to follow it</source>
+            <translation>分岐や呼び出しをダブルクリックするとその先へ移動します</translation>
+        </message>
+        <message>
+            <source>Drag to move, Ctrl+wheel to zoom</source>
+            <translation>ドラッグで移動、Ctrl+ホイールでズーム</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>%1 を読み込めませんでした: %2</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no disassembler (built without Capstone).</source>
+            <translation>この RYTE のビルドには逆アセンブラーがありません (Capstone なしでビルド)。</translation>
+        </message>
+        <message>
+            <source>Nothing to disassemble at %1 (not in a code section?)</source>
+            <translation>%1 には逆アセンブルするものがありません (コードセクションではない?)</translation>
+        </message>
+        <message>
+            <source>%1 at %2 · %3 blocks, %4 instructions · %5</source>
+            <translation>%1 (%2) · %3 ブロック、%4 命令 · %5</translation>
+        </message>
+        <message>
+            <source> · stopped at the instruction limit</source>
+            <translation> · 命令数の上限で停止</translation>
+        </message>
+        <message>
+            <source>Decompiling isn't available in this build (ryte-decompile or its CPU specs are missing).</source>
+            <translation>このビルドでは逆コンパイルを使えません (ryte-decompile または CPU 仕様ファイルがありません)。</translation>
+        </message>
+        <message>
+            <source>Could not write the decompiler's input: %1</source>
+            <translation>逆コンパイラーへの入力を書き込めませんでした: %1</translation>
+        </message>
+        <message>
+            <source>Decompiling %1…</source>
+            <translation>%1 を逆コンパイル中…</translation>
+        </message>
+        <message>
+            <source>The decompiler couldn't decompile this function:
+
+%1</source>
+            <translation>逆コンパイラーはこの関数を逆コンパイルできませんでした:
+
+%1</translation>
+        </message>
+        <message>
+            <source>Could not start ryte-decompile: %1</source>
+            <translation>ryte-decompile を起動できませんでした: %1</translation>
         </message>
     </context>
     <context>

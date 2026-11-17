@@ -261,6 +261,14 @@
     <context>
         <name>BinaryView</name>
         <message>
+            <source>Open for Reversing…</source>
+            <translation>Открыть для реверса…</translation>
+        </message>
+        <message>
+            <source>Disassembly, control-flow graph and decompiled C</source>
+            <translation>Дизассемблер, граф потока управления и декомпилированный C</translation>
+        </message>
+        <message>
             <source>Sections</source>
             <translation>Секции</translation>
         </message>
@@ -9963,6 +9971,14 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>Открыть в HEX-редакторе</translation>
         </message>
         <message>
+            <source>Reverse: Open for Reversing…</source>
+            <translation>Реверс: открыть для реверса…</translation>
+        </message>
+        <message>
+            <source>Reverse: Decompile JAR or Class…</source>
+            <translation>Реверс: декомпилировать JAR или класс…</translation>
+        </message>
+        <message>
             <source>HTTP Client</source>
             <translation>HTTP-клиент</translation>
         </message>
@@ -10081,6 +10097,106 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Open a JSON file first</source>
             <translation>Сначала откройте файл JSON</translation>
+        </message>
+        <message>
+            <source>REVERSING</source>
+            <translation>РЕВЕРС</translation>
+        </message>
+        <message>
+            <source>Open for Reversing…</source>
+            <translation>Открыть для реверса…</translation>
+        </message>
+        <message>
+            <source>Executables, libraries and raw firmware: functions, disassembly, control-flow graph and F5 decompiled C.</source>
+            <translation>Исполняемые файлы, библиотеки и сырые прошивки: функции, дизассемблер, граф потока управления и C, декомпилированный по F5.</translation>
+        </message>
+        <message>
+            <source>Decompile JAR or Class…</source>
+            <translation>Декомпилировать JAR или класс…</translation>
+        </message>
+        <message>
+            <source>Java .jar, .war and .class files to Java source with Vineflower or CFR, using your installed Java.</source>
+            <translation>Файлы Java .jar, .war и .class в исходный код Java с помощью Vineflower или CFR и установленной Java.</translation>
+        </message>
+        <message>
+            <source>Reversing</source>
+            <translation>Реверс</translation>
+        </message>
+        <message>
+            <source>Decompile JAR or Class</source>
+            <translation>Декомпилировать JAR или класс</translation>
+        </message>
+        <message>
+            <source>Java (*.jar *.class *.war);;All Files (*)</source>
+            <translation>Java (*.jar *.class *.war);;Все файлы (*)</translation>
+        </message>
+        <message>
+            <source>Java Is Needed</source>
+            <translation>Нужна Java</translation>
+        </message>
+        <message>
+            <source>Decompiling Java needs Java 11 or newer, which was not found.
+
+Install a JDK (for example Temurin from https://adoptium.net), then run this command again.</source>
+            <translation>Для декомпиляции Java нужна Java 11 или новее, но она не найдена.
+
+Установите JDK (например, Temurin с https://adoptium.net) и снова выполните эту команду.</translation>
+        </message>
+        <message>
+            <source>Decompiling Java needs Java 11 or newer, which was not found. Install it now?
+
+%1
+
+Run this command again when the installation finishes.</source>
+            <translation>Для декомпиляции Java нужна Java 11 или новее, но она не найдена. Установить сейчас?
+
+%1
+
+Когда установка завершится, снова выполните эту команду.</translation>
+        </message>
+        <message>
+            <source>Decompiler:</source>
+            <translation>Декомпилятор:</translation>
+        </message>
+        <message>
+            <source>%1 is not included in this build of RYTE</source>
+            <translation>В эту сборку RYTE не входит %1</translation>
+        </message>
+        <message>
+            <source>Decompiling %1 with %2…</source>
+            <translation>Декомпиляция %1 с помощью %2…</translation>
+        </message>
+        <message>
+            <source>%1 could not decompile %2 (exit code %3)</source>
+            <translation>%1 не удалось декомпилировать %2 (код выхода %3)</translation>
+        </message>
+        <message>
+            <source>Decompiled %1 into %2</source>
+            <translation>%1 декомпилирован в %2</translation>
+        </message>
+        <message>
+            <source>Could not start Java: %1</source>
+            <translation>Не удалось запустить Java: %1</translation>
+        </message>
+        <message>
+            <source>Open for Reversing</source>
+            <translation>Открыть для реверса</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>Не удалось прочитать %1: %2</translation>
+        </message>
+        <message>
+            <source>No executable header found; the file is read as raw code from offset 0.</source>
+            <translation>Заголовок исполняемого файла не найден; файл читается как сырой код со смещения 0.</translation>
+        </message>
+        <message>
+            <source>%1 file for %2.</source>
+            <translation>Файл %1 для %2.</translation>
+        </message>
+        <message>
+            <source>CPU architecture:</source>
+            <translation>Архитектура процессора:</translation>
         </message>
         <message>
             <source>(none)</source>
@@ -11390,6 +11506,137 @@ Requires %1</source>
                 <numerusform>%n ссылки на «%1»</numerusform>
                 <numerusform>%n ссылок на «%1»</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>ReverseView</name>
+        <message>
+            <source>Open…</source>
+            <translation>Открыть…</translation>
+        </message>
+        <message>
+            <source>Open another file for reversing</source>
+            <translation>Открыть другой файл для реверса</translation>
+        </message>
+        <message>
+            <source>CPU architecture</source>
+            <translation>Архитектура процессора</translation>
+        </message>
+        <message>
+            <source>Go to address or name (G)</source>
+            <translation>Перейти к адресу или имени (G)</translation>
+        </message>
+        <message>
+            <source>No address or function named %1</source>
+            <translation>Нет адреса или функции с именем %1</translation>
+        </message>
+        <message>
+            <source>Disassembly</source>
+            <translation>Дизассемблер</translation>
+        </message>
+        <message>
+            <source>Graph</source>
+            <translation>Граф</translation>
+        </message>
+        <message>
+            <source>Decompile (F5)</source>
+            <translation>Декомпилировать (F5)</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>Сведения</translation>
+        </message>
+        <message>
+            <source>Run</source>
+            <translation>Запуск</translation>
+        </message>
+        <message>
+            <source>Run the file in the terminal</source>
+            <translation>Запустить файл в терминале</translation>
+        </message>
+        <message>
+            <source>Debug</source>
+            <translation>Отладка</translation>
+        </message>
+        <message>
+            <source>Open the file in lldb or gdb in the terminal</source>
+            <translation>Открыть файл в lldb или gdb в терминале</translation>
+        </message>
+        <message>
+            <source>Install lldb or gdb to debug binaries</source>
+            <translation>Установите lldb или gdb, чтобы отлаживать двоичные файлы</translation>
+        </message>
+        <message>
+            <source>Hex</source>
+            <translation>Hex</translation>
+        </message>
+        <message>
+            <source>Show the current function's bytes in the hex editor</source>
+            <translation>Показать байты текущей функции в шестнадцатеричном редакторе</translation>
+        </message>
+        <message>
+            <source>Filter functions</source>
+            <translation>Фильтр функций</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>Функция</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>Адрес</translation>
+        </message>
+        <message>
+            <source>Double-click a branch or call to follow it</source>
+            <translation>Дважды щёлкните переход или вызов, чтобы перейти к нему</translation>
+        </message>
+        <message>
+            <source>Drag to move, Ctrl+wheel to zoom</source>
+            <translation>Перетаскивайте для перемещения, Ctrl+колесо для масштаба</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>Не удалось прочитать %1: %2</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no disassembler (built without Capstone).</source>
+            <translation>В этой сборке RYTE нет дизассемблера (собрана без Capstone).</translation>
+        </message>
+        <message>
+            <source>Nothing to disassemble at %1 (not in a code section?)</source>
+            <translation>По адресу %1 нечего дизассемблировать (не секция кода?)</translation>
+        </message>
+        <message>
+            <source>%1 at %2 · %3 blocks, %4 instructions · %5</source>
+            <translation>%1 по адресу %2 · блоков: %3, инструкций: %4 · %5</translation>
+        </message>
+        <message>
+            <source> · stopped at the instruction limit</source>
+            <translation> · остановлено на пределе инструкций</translation>
+        </message>
+        <message>
+            <source>Decompiling isn't available in this build (ryte-decompile or its CPU specs are missing).</source>
+            <translation>В этой сборке декомпиляция недоступна (нет ryte-decompile или его описаний процессоров).</translation>
+        </message>
+        <message>
+            <source>Could not write the decompiler's input: %1</source>
+            <translation>Не удалось записать входные данные декомпилятора: %1</translation>
+        </message>
+        <message>
+            <source>Decompiling %1…</source>
+            <translation>Декомпиляция %1…</translation>
+        </message>
+        <message>
+            <source>The decompiler couldn't decompile this function:
+
+%1</source>
+            <translation>Декомпилятору не удалось декомпилировать эту функцию:
+
+%1</translation>
+        </message>
+        <message>
+            <source>Could not start ryte-decompile: %1</source>
+            <translation>Не удалось запустить ryte-decompile: %1</translation>
         </message>
     </context>
     <context>

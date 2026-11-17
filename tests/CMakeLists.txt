@@ -64,7 +64,13 @@ ryte_add_test(tst_icontheme SOURCES
 	LIBS Qt6::Gui)
 
 ryte_add_test(tst_binary SOURCES
-	${RYTE_SRC}/reverse/BinaryFile.cpp)
+	${RYTE_SRC}/reverse/BinaryFile.cpp
+	${RYTE_SRC}/reverse/Disassembler.cpp
+	${RYTE_SRC}/reverse/Decompiler.cpp)
+if(RYTE_DISASM)
+	target_link_libraries(tst_binary PRIVATE capstone::capstone)
+	target_compile_definitions(tst_binary PRIVATE RYTE_HAS_DISASM=1)
+endif()
 
 set(RYTE_AI_LIBS)
 if(WIN32)

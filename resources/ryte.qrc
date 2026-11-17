@@ -52,6 +52,7 @@
   <file alias="icons/minus.svg">icons/minus.svg</file>
   <file alias="icons/more.svg">icons/more.svg</file>
   <file alias="icons/sparkle.svg">icons/sparkle.svg</file>
+  <file alias="icons/cpu.svg">icons/cpu.svg</file>
   <file alias="icons/chevron-muted.svg">icons/chevron-muted.svg</file>
   <file alias="icons/music.svg">icons/music.svg</file>
   <file alias="icons/package.svg">icons/package.svg</file>

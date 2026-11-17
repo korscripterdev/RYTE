@@ -168,6 +168,7 @@ MainWindow::MainWindow(QWidget *parent)
 	QTimer::singleShot(3000, this, &MainWindow::recommendHangulFont);
 	setupExtensions();
 	setupAi();
+	setupReverse();
 	applyLayout();
 
 	auto &servers = LanguageServers::instance();
@@ -975,6 +976,7 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 	} else if (Languages::looksBinary(abs) && BinaryFile::sniffFile(abs)) {
 		auto *binary = new BinaryView(abs, m_activeGroup);
 		connect(binary, &BinaryView::openHexRequested, this, [this](const QString &path, qint64 offset) { openHexEditor(path, offset); });
+		connect(binary, &BinaryView::reverseRequested, this, [this](const QString &path) { openReverse(path); });
 		tab = binary;
 	} else if (Languages::looksBinary(abs)) {
 		// Like VS Code: don't dump binary data into the text editor unless asked to.

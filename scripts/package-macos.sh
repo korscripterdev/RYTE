@@ -72,6 +72,11 @@ done
 if [ -f "$EXTHOST" ]; then
 	"${SIGN[@]}" --entitlements "$ENTITLEMENTS" "$EXTHOST"
 fi
+# Ghidra's decompiler (F5 in the reversing workspace), absent with -DRYTE_DECOMPILER=OFF.
+DECOMPILE="$APP/Contents/MacOS/ryte-decompile"
+if [ -f "$DECOMPILE" ]; then
+	"${SIGN[@]}" "$DECOMPILE"
+fi
 # The terminal edition (`ryte`), absent when Rust was not installed for the build.
 CLI="$APP/Contents/Helpers/ryte"
 if [ -f "$CLI" ]; then

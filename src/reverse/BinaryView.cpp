@@ -10,6 +10,8 @@
 #include <QLineEdit>
 #include <QLocale>
 #include <QMenu>
+#include <QHBoxLayout>
+#include <QPushButton>
 #include <QTabWidget>
 #include <QTreeWidget>
 #include <QVBoxLayout>
@@ -35,7 +37,13 @@ BinaryView::BinaryView(const QString &path, QWidget *parent)
 	m_summary = new QLabel(this);
 	m_summary->setTextInteractionFlags(Qt::TextSelectableByMouse);
 	m_summary->setWordWrap(true);
-	layout->addWidget(m_summary);
+	auto *top = new QHBoxLayout;
+	top->addWidget(m_summary, 1);
+	auto *reverse = new QPushButton(tr("Open for Reversing…"), this);
+	reverse->setToolTip(tr("Disassembly, control-flow graph and decompiled C"));
+	connect(reverse, &QPushButton::clicked, this, [this] { emit reverseRequested(m_path); });
+	top->addWidget(reverse, 0, Qt::AlignTop);
+	layout->addLayout(top);
 	m_tabs = new QTabWidget(this);
 	m_tabs->setDocumentMode(true);
 	layout->addWidget(m_tabs, 1);

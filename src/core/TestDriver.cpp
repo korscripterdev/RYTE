@@ -50,6 +50,9 @@ QWidget *focusTarget()
 	if (QWidget *w = QApplication::focusWidget()) {
 		return w;
 	}
+	if (QWidget *modal = QApplication::activeModalWidget()) {
+		return modal->focusWidget() ? modal->focusWidget() : modal;
+	}
 	return g_window ? (g_window->focusWidget() ? g_window->focusWidget() : g_window) : nullptr;
 }
 
@@ -184,7 +187,8 @@ void run(QWidget *window, QStringList lines)
 		} else if (cmd == QLatin1String("command")) {
 			for (QAction *action : window->findChildren<QAction *>()) {
 				if (action->property("commandId").toString() == arg) {
-					action->trigger();
+					// Posted, so a dialog the command opens doesn't stop the script.
+					QTimer::singleShot(0, action, &QAction::trigger);
 					break;
 				}
 			}

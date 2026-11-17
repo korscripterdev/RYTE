@@ -259,6 +259,14 @@
     <context>
         <name>BinaryView</name>
         <message>
+            <source>Open for Reversing…</source>
+            <translation>Abrir para engenharia reversa…</translation>
+        </message>
+        <message>
+            <source>Disassembly, control-flow graph and decompiled C</source>
+            <translation>Desmontagem, grafo de fluxo de controle e C descompilado</translation>
+        </message>
+        <message>
             <source>Sections</source>
             <translation>Seções</translation>
         </message>
@@ -9886,6 +9894,14 @@ Instale %2 primeiro (para npm: Node.js em https://nodejs.org) e depois execute:
             <translation>Abrir no editor hexadecimal</translation>
         </message>
         <message>
+            <source>Reverse: Open for Reversing…</source>
+            <translation>Engenharia reversa: abrir para engenharia reversa…</translation>
+        </message>
+        <message>
+            <source>Reverse: Decompile JAR or Class…</source>
+            <translation>Engenharia reversa: descompilar JAR ou classe…</translation>
+        </message>
+        <message>
             <source>HTTP Client</source>
             <translation>Cliente HTTP</translation>
         </message>
@@ -10004,6 +10020,106 @@ Instale %2 primeiro (para npm: Node.js em https://nodejs.org) e depois execute:
         <message>
             <source>Open a JSON file first</source>
             <translation>Abra primeiro um arquivo JSON</translation>
+        </message>
+        <message>
+            <source>REVERSING</source>
+            <translation>ENGENHARIA REVERSA</translation>
+        </message>
+        <message>
+            <source>Open for Reversing…</source>
+            <translation>Abrir para engenharia reversa…</translation>
+        </message>
+        <message>
+            <source>Executables, libraries and raw firmware: functions, disassembly, control-flow graph and F5 decompiled C.</source>
+            <translation>Executáveis, bibliotecas e firmware bruto: funções, desmontagem, grafo de fluxo de controle e C descompilado com F5.</translation>
+        </message>
+        <message>
+            <source>Decompile JAR or Class…</source>
+            <translation>Descompilar JAR ou classe…</translation>
+        </message>
+        <message>
+            <source>Java .jar, .war and .class files to Java source with Vineflower or CFR, using your installed Java.</source>
+            <translation>Arquivos Java .jar, .war e .class em código Java com Vineflower ou CFR, usando o Java instalado.</translation>
+        </message>
+        <message>
+            <source>Reversing</source>
+            <translation>Engenharia reversa</translation>
+        </message>
+        <message>
+            <source>Decompile JAR or Class</source>
+            <translation>Descompilar JAR ou classe</translation>
+        </message>
+        <message>
+            <source>Java (*.jar *.class *.war);;All Files (*)</source>
+            <translation>Java (*.jar *.class *.war);;Todos os arquivos (*)</translation>
+        </message>
+        <message>
+            <source>Java Is Needed</source>
+            <translation>O Java é necessário</translation>
+        </message>
+        <message>
+            <source>Decompiling Java needs Java 11 or newer, which was not found.
+
+Install a JDK (for example Temurin from https://adoptium.net), then run this command again.</source>
+            <translation>Descompilar Java requer o Java 11 ou mais recente, que não foi encontrado.
+
+Instale um JDK (por exemplo, o Temurin de https://adoptium.net) e execute este comando novamente.</translation>
+        </message>
+        <message>
+            <source>Decompiling Java needs Java 11 or newer, which was not found. Install it now?
+
+%1
+
+Run this command again when the installation finishes.</source>
+            <translation>Descompilar Java requer o Java 11 ou mais recente, que não foi encontrado. Instalar agora?
+
+%1
+
+Execute este comando novamente quando a instalação terminar.</translation>
+        </message>
+        <message>
+            <source>Decompiler:</source>
+            <translation>Descompilador:</translation>
+        </message>
+        <message>
+            <source>%1 is not included in this build of RYTE</source>
+            <translation>Esta compilação do RYTE não inclui %1</translation>
+        </message>
+        <message>
+            <source>Decompiling %1 with %2…</source>
+            <translation>Descompilando %1 com %2…</translation>
+        </message>
+        <message>
+            <source>%1 could not decompile %2 (exit code %3)</source>
+            <translation>%1 não conseguiu descompilar %2 (código de saída %3)</translation>
+        </message>
+        <message>
+            <source>Decompiled %1 into %2</source>
+            <translation>%1 descompilado em %2</translation>
+        </message>
+        <message>
+            <source>Could not start Java: %1</source>
+            <translation>Não foi possível iniciar o Java: %1</translation>
+        </message>
+        <message>
+            <source>Open for Reversing</source>
+            <translation>Abrir para engenharia reversa</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>Não foi possível ler %1: %2</translation>
+        </message>
+        <message>
+            <source>No executable header found; the file is read as raw code from offset 0.</source>
+            <translation>Nenhum cabeçalho de executável encontrado; o arquivo é lido como código bruto a partir do deslocamento 0.</translation>
+        </message>
+        <message>
+            <source>%1 file for %2.</source>
+            <translation>Arquivo %1 para %2.</translation>
+        </message>
+        <message>
+            <source>CPU architecture:</source>
+            <translation>Arquitetura da CPU:</translation>
         </message>
         <message>
             <source>(none)</source>
@@ -11295,6 +11411,137 @@ Requer %1</translation>
                 <numerusform>%n referência a “%1”</numerusform>
                 <numerusform>%n referências a “%1”</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>ReverseView</name>
+        <message>
+            <source>Open…</source>
+            <translation>Abrir…</translation>
+        </message>
+        <message>
+            <source>Open another file for reversing</source>
+            <translation>Abrir outro arquivo para engenharia reversa</translation>
+        </message>
+        <message>
+            <source>CPU architecture</source>
+            <translation>Arquitetura da CPU</translation>
+        </message>
+        <message>
+            <source>Go to address or name (G)</source>
+            <translation>Ir para endereço ou nome (G)</translation>
+        </message>
+        <message>
+            <source>No address or function named %1</source>
+            <translation>Nenhum endereço ou função chamado %1</translation>
+        </message>
+        <message>
+            <source>Disassembly</source>
+            <translation>Desmontagem</translation>
+        </message>
+        <message>
+            <source>Graph</source>
+            <translation>Grafo</translation>
+        </message>
+        <message>
+            <source>Decompile (F5)</source>
+            <translation>Descompilar (F5)</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>Informações</translation>
+        </message>
+        <message>
+            <source>Run</source>
+            <translation>Executar</translation>
+        </message>
+        <message>
+            <source>Run the file in the terminal</source>
+            <translation>Executar o arquivo no terminal</translation>
+        </message>
+        <message>
+            <source>Debug</source>
+            <translation>Depurar</translation>
+        </message>
+        <message>
+            <source>Open the file in lldb or gdb in the terminal</source>
+            <translation>Abrir o arquivo no lldb ou gdb no terminal</translation>
+        </message>
+        <message>
+            <source>Install lldb or gdb to debug binaries</source>
+            <translation>Instale o lldb ou o gdb para depurar binários</translation>
+        </message>
+        <message>
+            <source>Hex</source>
+            <translation>Hex</translation>
+        </message>
+        <message>
+            <source>Show the current function's bytes in the hex editor</source>
+            <translation>Mostrar os bytes da função atual no editor hexadecimal</translation>
+        </message>
+        <message>
+            <source>Filter functions</source>
+            <translation>Filtrar funções</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>Função</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>Endereço</translation>
+        </message>
+        <message>
+            <source>Double-click a branch or call to follow it</source>
+            <translation>Clique duas vezes em um desvio ou chamada para segui-lo</translation>
+        </message>
+        <message>
+            <source>Drag to move, Ctrl+wheel to zoom</source>
+            <translation>Arraste para mover, Ctrl+roda para ampliar</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>Não foi possível ler %1: %2</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no disassembler (built without Capstone).</source>
+            <translation>Esta compilação do RYTE não tem desmontador (compilada sem Capstone).</translation>
+        </message>
+        <message>
+            <source>Nothing to disassemble at %1 (not in a code section?)</source>
+            <translation>Nada para desmontar em %1 (fora de uma seção de código?)</translation>
+        </message>
+        <message>
+            <source>%1 at %2 · %3 blocks, %4 instructions · %5</source>
+            <translation>%1 em %2 · %3 blocos, %4 instruções · %5</translation>
+        </message>
+        <message>
+            <source> · stopped at the instruction limit</source>
+            <translation> · parado no limite de instruções</translation>
+        </message>
+        <message>
+            <source>Decompiling isn't available in this build (ryte-decompile or its CPU specs are missing).</source>
+            <translation>A descompilação não está disponível nesta compilação (faltam o ryte-decompile ou suas especificações de CPU).</translation>
+        </message>
+        <message>
+            <source>Could not write the decompiler's input: %1</source>
+            <translation>Não foi possível gravar a entrada do descompilador: %1</translation>
+        </message>
+        <message>
+            <source>Decompiling %1…</source>
+            <translation>Descompilando %1…</translation>
+        </message>
+        <message>
+            <source>The decompiler couldn't decompile this function:
+
+%1</source>
+            <translation>O descompilador não conseguiu descompilar esta função:
+
+%1</translation>
+        </message>
+        <message>
+            <source>Could not start ryte-decompile: %1</source>
+            <translation>Não foi possível iniciar o ryte-decompile: %1</translation>
         </message>
     </context>
     <context>

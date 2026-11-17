@@ -50,6 +50,13 @@ if ($LASTEXITCODE) { throw 'windeployqt failed for RYTE' }
 # The extension host (runs JavaScript extensions); it needs only Qt Core, already deployed.
 $exthost = Join-Path $build 'ryte-exthost.exe'
 if (Test-Path $exthost) { Copy-Item $exthost $app }
+# Reversing: Ghidra's decompiler with its CPU specs, and the Java decompilers (CFR, Vineflower).
+$decompile = Join-Path $build 'ryte-decompile.exe'
+if (Test-Path $decompile) { Copy-Item $decompile $app }
+foreach ($dir in 'decompiler', 'java') {
+	$from = Join-Path $build $dir
+	if (Test-Path $from) { Copy-Item -Recurse $from $app }
+}
 # The terminal edition, `ryte` (bin\ is what the installer puts on PATH).
 $cli = Join-Path $build 'bin\ryte.exe'
 if (Test-Path $cli) {

@@ -1,4 +1,6 @@
 #include "reverse/BinaryFile.h"
+#include "reverse/Decompiler.h"
+#include "reverse/Disassembler.h"
 
 #include <QCoreApplication>
 #include <QFile>
@@ -169,6 +171,77 @@ private slots:
 				BinaryFile::parse(d);
 			}
 		}
+	}
+	void disassembleAndBlocks()
+	{
+		if (!Disasm::available()) {
+			QSKIP("built without Capstone");
+		}
+		// x86-64 at 0x1000:
+		//   1000: test edi, edi      85 ff
+		//   1002: je 0x100a          74 06
+		//   1004: mov eax, 1         b8 01 00 00 00
+		//   1009: ret                c3
+		//   100a: call 0x2000        e8 f1 0f 00 00
+		//   100f: xor eax, eax       31 c0
+		//   1011: ret                c3
+		const QByteArray code = QByteArray::fromHex("85ff7406b801000000c3e8f10f000031c0c3");
+		const QList<Disasm::Insn> insns = Disasm::disassemble(Disasm::Arch::X86_64, code, 0x1000);
+		QCOMPARE(insns.size(), 7);
+		QCOMPARE(insns.at(1).mnemonic, QStringLiteral("je"));
+		QVERIFY(insns.at(1).isJump && insns.at(1).isConditional);
+		QCOMPARE(insns.at(1).target, quint64(0x100a));
+		QVERIFY(insns.at(3).isReturn);
+		QVERIFY(insns.at(4).isCall);
+		QCOMPARE(insns.at(4).target, quint64(0x2000));
+
+		const Disasm::Reader read = [&](quint64 a, int n) { return a < 0x1000 ? QByteArray() : code.mid(qsizetype(a - 0x1000), n); };
+		const Disasm::Function f = Disasm::analyze(Disasm::Arch::X86_64, read, 0x1000, QStringLiteral("f"));
+		QCOMPARE(f.blocks.size(), 3);
+		QCOMPARE(f.blocks.value(0x1000).successors, (QList<quint64> { 0x100a, 0x1004 }));
+		QVERIFY(f.blocks.value(0x1000).conditional);
+		QVERIFY(f.blocks.value(0x1004).successors.isEmpty());
+		QCOMPARE(f.blocks.value(0x100a).insns.size(), 3);
+		QCOMPARE(f.calls, (QList<quint64> { 0x2000 }));
+
+		// A loop jumping back into the middle of a block splits it.
+		//   0: mov ecx, 3 (b9 03 00 00 00)  5: dec ecx (ff c9)  7: jne 5 (75 fc)  9: ret (c3)
+		const QByteArray loop = QByteArray::fromHex("b903000000ffc975fcc3");
+		const Disasm::Function g = Disasm::analyze(Disasm::Arch::X86_64, [&](quint64 a, int n) { return loop.mid(qsizetype(a), n); }, 0, QStringLiteral("g"));
+		QCOMPARE(g.blocks.keys(), (QList<quint64> { 0, 5, 9 }));
+		QCOMPARE(g.blocks.value(0).successors, (QList<quint64> { 5 }));
+		QCOMPARE(g.blocks.value(5).successors, (QList<quint64> { 5, 9 }));
+
+		// ARM64: cbz x0, #8 ; ret ; ret
+		const QByteArray a64 = QByteArray::fromHex("400000b4c0035fd6c0035fd6");
+		const QList<Disasm::Insn> ai = Disasm::disassemble(Disasm::Arch::Arm64, a64, 0);
+		QCOMPARE(ai.size(), 3);
+		QVERIFY(ai.at(0).isJump && ai.at(0).isConditional);
+		QCOMPARE(ai.at(0).target, quint64(8));
+		QVERIFY(ai.at(1).isReturn);
+		QCOMPARE(Disasm::guessArch(QStringLiteral("arm64"), 64), Disasm::Arch::Arm64);
+	}
+	void decompilerGlue()
+	{
+		QCOMPARE(Decompiler::languageId(Disasm::Arch::X86_64, QStringLiteral("PE")), QStringLiteral("x86:LE:64:default:windows"));
+		QCOMPARE(Decompiler::languageId(Disasm::Arch::X86_64, QStringLiteral("ELF")), QStringLiteral("x86:LE:64:default:gcc"));
+		QCOMPARE(Decompiler::safeName(QStringLiteral("operator new(unsigned long)")), QStringLiteral("operator_new_unsigned_long_"));
+		QCOMPARE(Decompiler::safeName(QStringLiteral("1x")), QStringLiteral("_1x"));
+
+		// Raw bytes (no headers) become one read-only chunk at 0; names become symbols, escaped.
+		BinaryFile::Info raw;
+		const QByteArray xml = Decompiler::imageXml(QStringLiteral("x86:LE:64:default:gcc"), raw, QByteArray::fromHex("c3"), { { 0, QStringLiteral("a<b") } });
+		QVERIFY(xml.startsWith("<binaryimage arch=\"x86:LE:64:default:gcc\">"));
+		QVERIFY(xml.contains("<bytechunk space=\"ram\" offset=\"0x0\" readonly=\"true\">\nc3\n</bytechunk>"));
+		QVERIFY(xml.contains("name=\"a_b\""));
+
+		const QString transcript = QStringLiteral(
+			"[decomp]> lo fu f\nFunction f: 0x1000\n[decomp]> decompile\nDecompiling f\n[decomp]> print C\n\nint4 f(void)\n\n{\n  return 1;\n}\n[decomp]> quit\n");
+		bool ok = false;
+		QCOMPARE(Decompiler::parseOutput(transcript, &ok), QStringLiteral("int4 f(void)\n\n{\n  return 1;\n}"));
+		QVERIFY(ok);
+		Decompiler::parseOutput(QStringLiteral("[decomp]> lo fu g\nUnknown function name: g\n[decomp]> print C\nExecution error: No function selected\n[decomp]> quit\n"), &ok);
+		QVERIFY(!ok);
 	}
 };
 

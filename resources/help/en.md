@@ -212,7 +212,7 @@ While you scroll, the lines that open the current class, function and blocks sta
 - *View › Open as Table (CSV / TSV)* shows the active file as a table next to it. Sort by clicking a header (numbers sort as numbers), filter all or one column, change the delimiter and whether the first row is a header. Editing a cell changes only that field in the file; the status shows the sum and average of selected numbers. *Copy as TSV* and *Show Row in the Source* are in the right-click menu.
 - *View › Open as Tree (JSON)* shows JSON (comments and trailing commas allowed) as a tree. Search with next / previous, copy the path (`$.items[0].name`), value or key, edit a value, or jump to it in the source. While the text is invalid the last good tree stays and the error is shown.
 - Binary files open in the **hex editor** (also *Open in Hex Editor* on any file). Type hex digits or, after **Tab**, text; changed bytes are colored until saved. Ctrl+F finds hex or text, Ctrl+G goes to an offset; the inspector reads the bytes at the cursor as integers, floats and UTF-8 in little or big endian. Files over 512 MB open read-only.
-- Executables and libraries (**ELF**, **PE** .exe / .dll, **Mach-O** including universal files) open in the **binary inspector**: format, architecture, entry point and SHA-256 at the top, then tabs for sections (with entropy; red above 7.2 means packed, compressed or encrypted), symbols, imports, exports, linked libraries and strings (ASCII and UTF-16). Every tab has a filter, sorts by any column and copies selected rows; double-click a row to see its bytes in the hex editor. There is no disassembler yet.
+- Executables and libraries (**ELF**, **PE** .exe / .dll, **Mach-O** including universal files) open in the **binary inspector**: format, architecture, entry point and SHA-256 at the top, then tabs for sections (with entropy; red above 7.2 means packed, compressed or encrypted), symbols, imports, exports, linked libraries and strings (ASCII and UTF-16). Every tab has a filter, sorts by any column and copies selected rows; double-click a row to see its bytes in the hex editor. *Open for Reversing…* at the top opens it in the reversing workspace (below).
 - `.db`, `.sqlite` and `.sqlite3` files open as a **database**: tables, views and indexes with row counts; the Data tab filters with a WHERE clause and edits rows (*Save Changes* / *Revert*), Structure shows the columns and SQL, and the SQL tab runs the statement at the cursor with **Ctrl+Enter**.
 
 ## HTTP requests
@@ -277,6 +277,20 @@ Answers stream in. The AI may read, list and search files in the open folder, lo
 **/** lists commands: /new, /history, /model, /provider, /system (the system prompt in Settings › AI), /skills, /mcp, /key, /export and /help. Your own commands and skills use Claude Code's layout, so existing ones work as they are: commands are Markdown files in `.claude/commands` (or *AI: Open Commands Folder*) where `$ARGUMENTS` is replaced; skills are folders with a `SKILL.md` in `.claude/skills`, `~/.claude/skills` or *AI: Open Skills Folder*. MCP servers go in *Settings › AI › MCP Servers* in the same form as Claude Desktop.
 
 *AI: Open Claude Code / Gemini CLI / Codex CLI in Terminal* starts those tools in the open folder and offers to install them (with npm) when they are missing. *Settings › AI › AI Features* turns every AI feature off.
+
+## Reversing
+
+*File › Reverse: Open for Reversing…* (or the CPU button in the activity bar, or the button in the binary inspector) asks for a file and the CPU: x86 (16, 32, 64-bit), ARM, Thumb, ARM64, MIPS, RISC-V or PowerPC. The architecture in the header is preselected; files without headers (firmware, shellcode) are read as raw code from offset 0.
+
+- **Functions** on the left come from the entry point, symbols and exports; filter them and click one.
+- **Disassembly** (Capstone) shows each basic block. Double-click a jump or call to follow it, **Esc** goes back, **G** goes to an address or name.
+- **Graph** (**Space**) draws the control flow: green is the branch taken, red the fall-through. Drag to move, Ctrl+wheel to zoom.
+- **Decompile (F5)** turns the function into C with Ghidra's decompiler. It runs as a separate program (`ryte-decompile`), so it can take a moment on big functions and cannot crash RYTE. Types and names are guesses (`param_1`, `uVar1`), as in Ghidra.
+- **Info** is the binary inspector; **Run** starts the file in the terminal, **Debug** opens it in lldb or gdb, **Hex** shows the function's bytes.
+
+*Reverse: Decompile JAR or Class…* decompiles `.jar`, `.war` and `.class` files with **Vineflower** or **CFR** (both included) and opens the Java sources as a folder in the workspace. It uses the Java installed on your computer (11 or newer); when there is none, RYTE offers to install it (Homebrew, winget, apt or dnf) or says where to get it.
+
+Only reverse files you are allowed to analyze.
 
 ## Extensions, large files and updates
 

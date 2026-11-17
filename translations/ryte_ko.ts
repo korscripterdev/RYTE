@@ -257,6 +257,14 @@
     <context>
         <name>BinaryView</name>
         <message>
+            <source>Open for Reversing…</source>
+            <translation>리버싱용으로 열기…</translation>
+        </message>
+        <message>
+            <source>Disassembly, control-flow graph and decompiled C</source>
+            <translation>디스어셈블리, 제어 흐름 그래프, 디컴파일된 C</translation>
+        </message>
+        <message>
             <source>Sections</source>
             <translation>섹션</translation>
         </message>
@@ -9809,6 +9817,14 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>Hex 에디터로 열기</translation>
         </message>
         <message>
+            <source>Reverse: Open for Reversing…</source>
+            <translation>리버싱: 리버싱용으로 열기…</translation>
+        </message>
+        <message>
+            <source>Reverse: Decompile JAR or Class…</source>
+            <translation>리버싱: JAR 또는 클래스 디컴파일…</translation>
+        </message>
+        <message>
             <source>HTTP Client</source>
             <translation>HTTP 클라이언트</translation>
         </message>
@@ -9927,6 +9943,106 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Open a JSON file first</source>
             <translation>먼저 JSON 파일을 여세요</translation>
+        </message>
+        <message>
+            <source>REVERSING</source>
+            <translation>리버싱</translation>
+        </message>
+        <message>
+            <source>Open for Reversing…</source>
+            <translation>리버싱용으로 열기…</translation>
+        </message>
+        <message>
+            <source>Executables, libraries and raw firmware: functions, disassembly, control-flow graph and F5 decompiled C.</source>
+            <translation>실행 파일, 라이브러리, 원시 펌웨어: 함수, 디스어셈블리, 제어 흐름 그래프, F5로 디컴파일한 C.</translation>
+        </message>
+        <message>
+            <source>Decompile JAR or Class…</source>
+            <translation>JAR 또는 클래스 디컴파일…</translation>
+        </message>
+        <message>
+            <source>Java .jar, .war and .class files to Java source with Vineflower or CFR, using your installed Java.</source>
+            <translation>Java .jar, .war, .class 파일을 설치된 Java와 Vineflower 또는 CFR로 Java 소스로 바꿉니다.</translation>
+        </message>
+        <message>
+            <source>Reversing</source>
+            <translation>리버싱</translation>
+        </message>
+        <message>
+            <source>Decompile JAR or Class</source>
+            <translation>JAR 또는 클래스 디컴파일</translation>
+        </message>
+        <message>
+            <source>Java (*.jar *.class *.war);;All Files (*)</source>
+            <translation>Java (*.jar *.class *.war);;모든 파일 (*)</translation>
+        </message>
+        <message>
+            <source>Java Is Needed</source>
+            <translation>Java가 필요합니다</translation>
+        </message>
+        <message>
+            <source>Decompiling Java needs Java 11 or newer, which was not found.
+
+Install a JDK (for example Temurin from https://adoptium.net), then run this command again.</source>
+            <translation>Java 디컴파일에는 Java 11 이상이 필요한데 찾지 못했습니다.
+
+JDK(예: https://adoptium.net 의 Temurin)를 설치한 뒤 이 명령을 다시 실행하세요.</translation>
+        </message>
+        <message>
+            <source>Decompiling Java needs Java 11 or newer, which was not found. Install it now?
+
+%1
+
+Run this command again when the installation finishes.</source>
+            <translation>Java 디컴파일에는 Java 11 이상이 필요한데 찾지 못했습니다. 지금 설치할까요?
+
+%1
+
+설치가 끝나면 이 명령을 다시 실행하세요.</translation>
+        </message>
+        <message>
+            <source>Decompiler:</source>
+            <translation>디컴파일러:</translation>
+        </message>
+        <message>
+            <source>%1 is not included in this build of RYTE</source>
+            <translation>이 RYTE 빌드에는 %1이(가) 들어 있지 않습니다</translation>
+        </message>
+        <message>
+            <source>Decompiling %1 with %2…</source>
+            <translation>%2로 %1 디컴파일 중…</translation>
+        </message>
+        <message>
+            <source>%1 could not decompile %2 (exit code %3)</source>
+            <translation>%1이(가) %2을(를) 디컴파일하지 못했습니다 (종료 코드 %3)</translation>
+        </message>
+        <message>
+            <source>Decompiled %1 into %2</source>
+            <translation>%1을(를) %2에 디컴파일했습니다</translation>
+        </message>
+        <message>
+            <source>Could not start Java: %1</source>
+            <translation>Java를 시작하지 못했습니다: %1</translation>
+        </message>
+        <message>
+            <source>Open for Reversing</source>
+            <translation>리버싱용으로 열기</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>%1을(를) 읽을 수 없습니다: %2</translation>
+        </message>
+        <message>
+            <source>No executable header found; the file is read as raw code from offset 0.</source>
+            <translation>실행 파일 헤더가 없어 파일을 오프셋 0부터 원시 코드로 읽습니다.</translation>
+        </message>
+        <message>
+            <source>%1 file for %2.</source>
+            <translation>%2용 %1 파일입니다.</translation>
+        </message>
+        <message>
+            <source>CPU architecture:</source>
+            <translation>CPU 아키텍처:</translation>
         </message>
         <message>
             <source>(none)</source>
@@ -11200,6 +11316,137 @@ Requires %1</source>
             <translation>
                 <numerusform>“%1”에 대한 참조 %n개</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>ReverseView</name>
+        <message>
+            <source>Open…</source>
+            <translation>열기…</translation>
+        </message>
+        <message>
+            <source>Open another file for reversing</source>
+            <translation>리버싱할 다른 파일 열기</translation>
+        </message>
+        <message>
+            <source>CPU architecture</source>
+            <translation>CPU 아키텍처</translation>
+        </message>
+        <message>
+            <source>Go to address or name (G)</source>
+            <translation>주소나 이름으로 이동 (G)</translation>
+        </message>
+        <message>
+            <source>No address or function named %1</source>
+            <translation>%1(이)라는 주소나 함수가 없습니다</translation>
+        </message>
+        <message>
+            <source>Disassembly</source>
+            <translation>디스어셈블리</translation>
+        </message>
+        <message>
+            <source>Graph</source>
+            <translation>그래프</translation>
+        </message>
+        <message>
+            <source>Decompile (F5)</source>
+            <translation>디컴파일 (F5)</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>정보</translation>
+        </message>
+        <message>
+            <source>Run</source>
+            <translation>실행</translation>
+        </message>
+        <message>
+            <source>Run the file in the terminal</source>
+            <translation>터미널에서 파일 실행</translation>
+        </message>
+        <message>
+            <source>Debug</source>
+            <translation>디버그</translation>
+        </message>
+        <message>
+            <source>Open the file in lldb or gdb in the terminal</source>
+            <translation>터미널에서 lldb나 gdb로 파일 열기</translation>
+        </message>
+        <message>
+            <source>Install lldb or gdb to debug binaries</source>
+            <translation>바이너리를 디버그하려면 lldb나 gdb를 설치하세요</translation>
+        </message>
+        <message>
+            <source>Hex</source>
+            <translation>16진수</translation>
+        </message>
+        <message>
+            <source>Show the current function's bytes in the hex editor</source>
+            <translation>현재 함수의 바이트를 16진수 편집기에서 보기</translation>
+        </message>
+        <message>
+            <source>Filter functions</source>
+            <translation>함수 필터</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>함수</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>주소</translation>
+        </message>
+        <message>
+            <source>Double-click a branch or call to follow it</source>
+            <translation>분기나 호출을 더블클릭하면 따라갑니다</translation>
+        </message>
+        <message>
+            <source>Drag to move, Ctrl+wheel to zoom</source>
+            <translation>드래그로 이동, Ctrl+휠로 확대/축소</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>%1을(를) 읽을 수 없습니다: %2</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no disassembler (built without Capstone).</source>
+            <translation>이 RYTE 빌드에는 디스어셈블러가 없습니다 (Capstone 없이 빌드됨).</translation>
+        </message>
+        <message>
+            <source>Nothing to disassemble at %1 (not in a code section?)</source>
+            <translation>%1에는 디스어셈블할 것이 없습니다 (코드 섹션이 아닌가요?)</translation>
+        </message>
+        <message>
+            <source>%1 at %2 · %3 blocks, %4 instructions · %5</source>
+            <translation>%1 (%2) · 블록 %3개, 명령어 %4개 · %5</translation>
+        </message>
+        <message>
+            <source> · stopped at the instruction limit</source>
+            <translation> · 명령어 한도에서 멈춤</translation>
+        </message>
+        <message>
+            <source>Decompiling isn't available in this build (ryte-decompile or its CPU specs are missing).</source>
+            <translation>이 빌드에서는 디컴파일을 쓸 수 없습니다 (ryte-decompile 또는 CPU 사양 파일이 없음).</translation>
+        </message>
+        <message>
+            <source>Could not write the decompiler's input: %1</source>
+            <translation>디컴파일러 입력을 쓰지 못했습니다: %1</translation>
+        </message>
+        <message>
+            <source>Decompiling %1…</source>
+            <translation>%1 디컴파일 중…</translation>
+        </message>
+        <message>
+            <source>The decompiler couldn't decompile this function:
+
+%1</source>
+            <translation>디컴파일러가 이 함수를 디컴파일하지 못했습니다:
+
+%1</translation>
+        </message>
+        <message>
+            <source>Could not start ryte-decompile: %1</source>
+            <translation>ryte-decompile을 시작하지 못했습니다: %1</translation>
         </message>
     </context>
     <context>

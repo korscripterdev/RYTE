@@ -81,3 +81,10 @@ ryte_add_test(tst_ai SOURCES
 	${RYTE_SRC}/ai/AiSkills.cpp
 	${RYTE_SRC}/core/Secrets.cpp
 	LIBS ${RYTE_AI_LIBS})
+
+# The offline completion engine is its own library (Qt Core only).
+ryte_add_test(tst_completion LIBS ryte_completion)
+
+ryte_add_test(tst_aiactions SOURCES
+	${RYTE_SRC}/ai/AiPermissions.cpp
+	${RYTE_SRC}/ai/AiActions.cpp)

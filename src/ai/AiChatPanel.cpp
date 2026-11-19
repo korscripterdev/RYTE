@@ -1,5 +1,8 @@
 #include "ai/AiChatPanel.h"
 
+#include "ai/AiActions.h"
+#include "ai/AiChangesView.h"
+#include "ai/AiSuggestModel.h"
 #include "ai/McpClient.h"
 #include "core/Settings.h"
 #include "theme/ThemeManager.h"
@@ -17,6 +20,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
+#include <QMenu>
 #include <QMessageBox>
 #include <QPlainTextEdit>
 #include <QProcess>
@@ -87,11 +91,15 @@ AiChatPanel::AiChatPanel(QWidget *parent)
 	};
 	auto *newButton = button("plus", tr("New Chat"));
 	auto *historyButton = button("clock", tr("Chat History"));
-	auto *settingsButton = button("settings", tr("AI Settings"));
+	auto *changesButton = button("split", tr("What the AI Changed"));
+	auto *terminalsButton = button("terminal", tr("AI Terminals"));
+	auto *moreButton = button("more", tr("Export, permissions and settings"));
 	header->addWidget(title, 1);
 	header->addWidget(newButton);
 	header->addWidget(historyButton);
-	header->addWidget(settingsButton);
+	header->addWidget(changesButton);
+	header->addWidget(terminalsButton);
+	header->addWidget(moreButton);
 	layout->addLayout(header);
 
 	auto *pick = new QHBoxLayout;
@@ -113,8 +121,12 @@ AiChatPanel::AiChatPanel(QWidget *parent)
 	m_view->setOpenExternalLinks(true);
 	m_history = new QListWidget(m_stack);
 	m_history->setStyleSheet(QStringLiteral("QListWidget { background: transparent; }"));
+	m_changes = new AiChangesView(m_stack);
+	m_terminals = new AiTerminalsView(m_stack);
 	m_stack->addWidget(m_view);
 	m_stack->addWidget(m_history);
+	m_stack->addWidget(m_changes);
+	m_stack->addWidget(m_terminals);
 	layout->addWidget(m_stack, 1);
 
 	m_slash = new QListWidget(m_main);
@@ -153,7 +165,38 @@ AiChatPanel::AiChatPanel(QWidget *parent)
 			showHistory();
 		}
 	});
-	connect(settingsButton, &QToolButton::clicked, this, [this] { emit openSettingsRequested(QStringLiteral("ai.")); });
+	connect(changesButton, &QToolButton::clicked, this, [this] {
+		if (m_stack->currentWidget() == m_changes) {
+			m_stack->setCurrentWidget(m_view);
+		} else {
+			showChanges();
+		}
+	});
+	connect(terminalsButton, &QToolButton::clicked, this, [this] {
+		if (m_stack->currentWidget() == m_terminals) {
+			m_stack->setCurrentWidget(m_view);
+		} else {
+			showTerminals();
+		}
+	});
+	// Export, what the AI may do without asking, and settings share one menu: the side bar is narrow.
+	auto *moreMenu = new QMenu(moreButton);
+	moreMenu->addAction(RYTE_THEME.icon(QStringLiteral("save")), tr("Export as Markdown…"), this, [this] { exportChat(false); });
+	moreMenu->addAction(tr("Export as JSON…"), this, [this] { exportChat(true); });
+	moreMenu->addSeparator();
+	QMenu *permissions = moreMenu->addMenu(RYTE_THEME.icon(QStringLiteral("shield")), tr("Permissions"));
+	buildPermissionsMenu(permissions);
+	moreMenu->addSeparator();
+	moreMenu->addAction(RYTE_THEME.icon(QStringLiteral("sparkle")), tr("Inline Suggestion Model…"), this, [this] { AiSuggestModel::choose(this); });
+	moreMenu->addAction(RYTE_THEME.icon(QStringLiteral("settings")), tr("AI Settings"), this, [this] { emit openSettingsRequested(QStringLiteral("ai.")); });
+	moreButton->setMenu(moreMenu);
+	moreButton->setPopupMode(QToolButton::InstantPopup);
+	AiActionLog::instance().setDirectory(chatsDir());
+	connect(m_changes, &AiChangesView::diffRequested, this, &AiChatPanel::diffRequested);
+	connect(m_changes, &AiChangesView::openFileRequested, this, &AiChatPanel::openFileRequested);
+	connect(m_changes, &AiChangesView::openChatRequested, this, &AiChatPanel::openChatById);
+	connect(m_changes, &AiChangesView::showOutputRequested, this, [this](const QString &id) { showTerminals(id); });
+	connect(m_changes, &AiChangesView::message, this, &AiChatPanel::message);
 	connect(listModels, &QToolButton::clicked, this, &AiChatPanel::fetchModels);
 	connect(m_provider, &QComboBox::activated, this, &AiChatPanel::providerChanged);
 	connect(m_model->lineEdit(), &QLineEdit::editingFinished, this, [this] {
@@ -208,6 +251,9 @@ AiChatPanel::AiChatPanel(QWidget *parent)
 		m_status->setText(McpManager::instance().servers().isEmpty() ? QString() : tr("MCP: %1/%2 ready").arg(ready).arg(McpManager::instance().servers().size()));
 	});
 	connect(Settings::notifier(), &Settings::Notifier::changed, this, [this](const QString &key) {
+		if (key.startsWith(QLatin1String("ai.permissions."))) {
+			confirmAllowAll(key);
+		}
 		if (key.startsWith(QLatin1String("ai."))) {
 			applySettings();
 		}
@@ -286,6 +332,8 @@ void AiChatPanel::newChat()
 	m_messages.clear();
 	m_stream.clear();
 	m_chatId = QUuid::createUuid().toString(QUuid::WithoutBraces);
+	m_changes->setCurrentChat(m_chatId);
+	m_terminals->setCurrentChat(m_chatId);
 	m_stack->setCurrentWidget(m_view);
 	render();
 }
@@ -452,16 +500,10 @@ bool AiChatPanel::runSlash(const QString &text)
 		}
 		note(lines.isEmpty() ? tr("No MCP servers. Add them in Settings › AI › MCP Servers.") : lines.join(QLatin1Char('\n')));
 	} else if (name == QLatin1String("export")) {
-		const QString path = QFileDialog::getSaveFileName(this, tr("Save Chat"), QDir::homePath() + QStringLiteral("/chat.md"), tr("Markdown (*.md)"));
-		if (!path.isEmpty()) {
-			QFile f(path);
-			if (f.open(QIODevice::WriteOnly)) {
-				f.write(m_view->document()->toMarkdown().toUtf8());
-			}
-		}
+		exportChat(args == QLatin1String("json"));
 	} else if (name == QLatin1String("help")) {
 		note(tr("Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; "
-				"it asks before writing a file or running a command. / lists commands: your own go in .claude/commands or %1, skills in "
+				"what it may write, edit, delete or run without asking is set under Permissions in the ⋯ menu. / lists commands: your own go in .claude/commands or %1, skills in "
 				".claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.")
 				 .arg(QDir::toNativeSeparators(dataDir() + QStringLiteral("/commands")), QDir::toNativeSeparators(dataDir() + QStringLiteral("/skills"))));
 	} else {
@@ -528,10 +570,19 @@ QList<Ai::Tool> AiChatPanel::tools() const
 			schema({ { QStringLiteral("pattern"), prop("string", QStringLiteral("Regular expression")) },
 					   { QStringLiteral("path"), prop("string", QStringLiteral("Folder to search (optional)")) } },
 				{ QStringLiteral("pattern") }) },
-		{ QStringLiteral("write_file"), QStringLiteral("Create or overwrite a file with the given content. The user is asked first."),
+		{ QStringLiteral("edit_file"),
+			QStringLiteral("Replace one exact piece of text in a file with new text. old_text must appear exactly once in the file; include enough "
+						   "surrounding lines to make it unique. Prefer this to write_file for changes to existing files."),
+			schema({ { QStringLiteral("path"), prop("string", QStringLiteral("File path")) },
+					   { QStringLiteral("old_text"), prop("string", QStringLiteral("The exact text to replace (once in the file)")) },
+					   { QStringLiteral("new_text"), prop("string", QStringLiteral("The replacement")) } },
+				{ QStringLiteral("path"), QStringLiteral("old_text"), QStringLiteral("new_text") }) },
+		{ QStringLiteral("delete_file"), QStringLiteral("Delete a file. The user may be asked first."),
+			schema({ { QStringLiteral("path"), prop("string", QStringLiteral("File path")) } }, { QStringLiteral("path") }) },
+		{ QStringLiteral("write_file"), QStringLiteral("Create or overwrite a file with the given content. The user may be asked first."),
 			schema({ { QStringLiteral("path"), prop("string", QStringLiteral("File path")) }, { QStringLiteral("content"), prop("string", QStringLiteral("The whole new content")) } },
 				{ QStringLiteral("path"), QStringLiteral("content") }) },
-		{ QStringLiteral("run_command"), QStringLiteral("Run a shell command in the open folder and return its output. The user is asked first."),
+		{ QStringLiteral("run_command"), QStringLiteral("Run a shell command in the open folder and return its output. The user may be asked first."),
 			schema({ { QStringLiteral("command"), prop("string", QStringLiteral("The command line")) } }, { QStringLiteral("command") }) },
 	};
 	if (!m_skills.isEmpty()) {
@@ -722,52 +773,12 @@ void AiChatPanel::runTool(const Ai::ToolCall &call, std::function<void(QString, 
 		}
 		return;
 	}
-	if (call.name == QLatin1String("write_file")) {
-		bool inside = false;
-		const QString path = resolvePath(a.value(QStringLiteral("path")).toString(), &inside);
-		const QString content = a.value(QStringLiteral("content")).toString();
-		const bool exists = QFileInfo::exists(path);
-		if (!ask(tr("AI wants to write a file"),
-				(exists ? tr("Overwrite %1 (%2 lines)?") : tr("Create %1 (%2 lines)?")).arg(QDir::toNativeSeparators(path)).arg(content.count(QLatin1Char('\n')) + 1))) {
-			done(QStringLiteral("The user declined writing this file."), true);
-			return;
-		}
-		QDir().mkpath(QFileInfo(path).absolutePath());
-		QFile f(path);
-		if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
-			done(QStringLiteral("Cannot write %1: %2").arg(path, f.errorString()), true);
-			return;
-		}
-		f.write(content.toUtf8());
-		done(QStringLiteral("Wrote %1.").arg(path), false);
+	if (call.name == QLatin1String("write_file") || call.name == QLatin1String("edit_file") || call.name == QLatin1String("delete_file")) {
+		runFileTool(call, std::move(done));
 		return;
 	}
 	if (call.name == QLatin1String("run_command")) {
-		const QString command = a.value(QStringLiteral("command")).toString();
-		if (!ask(tr("AI wants to run a command"), tr("Run this command in the open folder?\n\n%1").arg(command))) {
-			done(QStringLiteral("The user declined running this command."), true);
-			return;
-		}
-		const Context c = m_context ? m_context() : Context();
-		auto *p = new QProcess(this);
-		p->setWorkingDirectory(c.folders.value(0, QDir::homePath()));
-		p->setProcessChannelMode(QProcess::MergedChannels);
-		connect(p, &QProcess::finished, this, [p, done](int code) {
-			p->deleteLater();
-			done(QStringLiteral("%1\n[exit code %2]").arg(QString::fromLocal8Bit(p->readAll()).right(30000)).arg(code), code != 0);
-		});
-		connect(p, &QProcess::errorOccurred, this, [p, done](QProcess::ProcessError e) {
-			if (e == QProcess::FailedToStart) {
-				p->deleteLater();
-				done(p->errorString(), true);
-			}
-		});
-		QTimer::singleShot(120000, p, [p] { p->kill(); });
-#ifdef Q_OS_WIN
-		p->start(QStringLiteral("cmd.exe"), { QStringLiteral("/C"), command });
-#else
-		p->start(qEnvironmentVariable("SHELL", QStringLiteral("/bin/sh")), { QStringLiteral("-c"), command });
-#endif
+		runCommandTool(call, std::move(done));
 		return;
 	}
 	done(QStringLiteral("Unknown tool %1").arg(call.name), true);
@@ -888,7 +899,9 @@ void AiChatPanel::showHistory()
 		auto *remove = new QAction(tr("Delete Chat"), m_history);
 		connect(remove, &QAction::triggered, this, [this] {
 			if (QListWidgetItem *item = m_history->currentItem(); item && !item->data(Qt::UserRole).toString().isEmpty()) {
-				QFile::remove(item->data(Qt::UserRole).toString());
+				const QString path = item->data(Qt::UserRole).toString();
+				AiActionLog::instance().forgetChat(QFileInfo(path).completeBaseName());
+				QFile::remove(path);
 				showHistory();
 			}
 		});
@@ -906,6 +919,8 @@ void AiChatPanel::openChat(const QString &path)
 	const QJsonObject o = QJsonDocument::fromJson(f.readAll()).object();
 	newChat();
 	m_chatId = QFileInfo(path).completeBaseName();
+	m_changes->setCurrentChat(m_chatId);
+	m_terminals->setCurrentChat(m_chatId);
 	for (const QJsonValue &v : o.value(QStringLiteral("messages")).toArray()) {
 		m_messages.append(Ai::messageFromJson(v.toObject()));
 	}

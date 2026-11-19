@@ -1,4 +1,5 @@
 #include "editor/CodeEditor.h"
+#include "editor/HoverCard.h"
 
 #include "core/Hangul.h"
 #include "extensions/ExtensionManager.h"
@@ -463,10 +464,12 @@ void CodeEditor::applySettings()
 	o.emptySelectionClipboard = Settings::boolValue("editor.emptySelectionClipboard");
 	o.selectionClipboard = Settings::boolValue("editor.selectionClipboard");
 	o.doubleClickWord = Settings::boolValue("editor.doubleClickSelectsWord");
-	o.quickSuggestions = Settings::boolValue("editor.quickSuggestions", lang);
+	// editor.autocomplete.enabled turns every automatic completion off at once.
+	const bool autocomplete = Settings::boolValue("editor.autocomplete.enabled");
+	o.quickSuggestions = autocomplete && Settings::boolValue("editor.quickSuggestions", lang);
 	o.suggestDelay = Settings::intValue("editor.quickSuggestionsDelay");
 	o.suggestMinChars = qMax(1, Settings::intValue("editor.quickSuggestionsMinChars"));
-	o.triggerCharacters = Settings::boolValue("editor.suggestOnTriggerCharacters");
+	o.triggerCharacters = autocomplete && Settings::boolValue("editor.suggestOnTriggerCharacters");
 	o.acceptOnEnter = Settings::boolValue("editor.acceptSuggestionOnEnter");
 	o.suggestIcons = Settings::boolValue("editor.suggest.showIcons");
 	o.snippetSuggestions = Settings::stringValue("editor.snippetSuggestions");
@@ -3084,14 +3087,18 @@ void CodeEditor::showHover()
 	const int ch = c.positionInBlock();
 	const QPoint global = viewport()->mapToGlobal(m_hoverPos);
 
-	for (const LspDiagnostic &d : m_diagnostics) {
-		const bool inside = (line > d.line || (line == d.line && ch >= d.character))
-			&& (line < d.endLine || (line == d.endLine && ch <= qMax(d.endCharacter, d.character + 1)));
-		if (inside) {
-			const QString source = d.source.isEmpty() ? QString() : QStringLiteral(" (%1)").arg(d.source);
-			QToolTip::showText(global, d.message + source + tr("\n\nCtrl+. for quick fixes"), this);
-			return;
+	// Problems at the spot: shown together with the type and documentation, errors first.
+	auto content = std::make_shared<HoverCard::Content>();
+	if (Settings::boolValue("editor.hover.problems")) {
+		for (const LspDiagnostic &d : m_diagnostics) {
+			const bool inside = (line > d.line || (line == d.line && ch >= d.character))
+				&& (line < d.endLine || (line == d.endLine && ch <= qMax(d.endCharacter, d.character + 1)));
+			if (inside) {
+				content->problems << HoverCard::Problem { d.severity, d.message, d.source, QString() };
+			}
 		}
+		std::stable_sort(content->problems.begin(), content->problems.end(), [](const HoverCard::Problem &a, const HoverCard::Problem &b) { return a.severity < b.severity; });
+		content->quickFixHint = !content->problems.isEmpty();
 	}
 	if (m_opt.debugHover && DebugManager::instance().state() == DebugManager::State::Stopped) {
 		const QString text = c.block().text();
@@ -3116,11 +3123,10 @@ void CodeEditor::showHover()
 	}
 	// Hover messages of extension decorations.
 	const int hoverPosition = c.position();
-	QStringList decorationHovers;
 	for (const ExtensionDecorationSet &set : std::as_const(m_extensionDecorations)) {
 		for (const ExtensionDecoration &d : set.ranges) {
 			if (!d.hover.isEmpty() && hoverPosition >= d.range.selectionStart() && hoverPosition <= d.range.selectionEnd()) {
-				decorationHovers << d.hover;
+				content->extras << d.hover;
 			}
 		}
 	}
@@ -3128,47 +3134,56 @@ void CodeEditor::showHover()
 	if (Settings::boolValue("editor.hover.numbers")) {
 		const QString number = numberInfo(c);
 		if (!number.isEmpty()) {
-			decorationHovers.prepend(number);
+			content->extras.prepend(number);
 		}
 	}
 	auto &extensions = ExtensionManager::instance();
 	const bool extensionHover = !m_filePath.isEmpty() && extensions.hasProviders(QStringLiteral("hover"), m_lang->id);
 	const bool serverHover = m_lsp && m_lsp->isReady() && !m_filePath.isEmpty();
-	if (!serverHover && !extensionHover) {
-		if (!decorationHovers.isEmpty()) {
-			QToolTip::showText(global, decorationHovers.join(QStringLiteral("\n\n")), this);
-		}
-		return;
+	// Without a language server, the offline engine's declaration and doc comment of the word.
+	if (!serverHover) {
+		localHoverInfo(c, &content->signature, &content->documentation);
+		content->signatureLang = m_lang->id;
 	}
-	// Collects the server's and the extensions' answers, then shows them together.
-	struct Pending {
-		QStringList parts;
-		int remaining = 0;
-	};
-	auto pending = std::make_shared<Pending>();
-	pending->parts = decorationHovers;
-	pending->remaining = (serverHover ? 1 : 0) + (extensionHover ? 1 : 0);
 	QPointer<CodeEditor> self(this);
 	const QPoint pos = m_hoverPos;
-	const auto add = [self, pos, global, pending](QString text) {
-		if (!text.trimmed().isEmpty()) {
-			text.replace(QStringLiteral("```"), QString());
-			pending->parts << text.trimmed();
-		}
-		if (--pending->remaining > 0 || !self || pending->parts.isEmpty() || (self->m_hoverPos - pos).manhattanLength() > 6) {
+	const auto show = [self, pos, global, content] {
+		if (!self || HoverCard::isEmpty(*content) || (self->m_hoverPos - pos).manhattanLength() > 6) {
 			return;
 		}
-		QString all = pending->parts.join(QStringLiteral("\n\n"));
-		if (all.size() > 1500) {
-			all = all.left(1500) + QStringLiteral("…");
+		QToolTip::showText(global, HoverCard::html(*content, Settings::boolValue("editor.hover.summary"), qMax(80, Settings::intValue("editor.hover.maxDocumentation"))),
+			self);
+	};
+	if (!serverHover && !extensionHover) {
+		show();
+		return;
+	}
+	// Collects the server's and the extensions' answers, then shows one card.
+	auto remaining = std::make_shared<int>((serverHover ? 1 : 0) + (extensionHover ? 1 : 0));
+	const auto add = [content, remaining, show](bool fromServer, QString text) {
+		text = text.trimmed();
+		if (!text.isEmpty()) {
+			QString signature;
+			QString documentation;
+			HoverCard::splitMarkdown(text, &signature, &documentation);
+			if (fromServer && !signature.isEmpty()) {
+				content->signature = signature;
+			} else if (!signature.isEmpty()) {
+				documentation = QStringLiteral("```\n%1\n```\n\n%2").arg(signature, documentation);
+			}
+			if (!documentation.isEmpty()) {
+				content->documentation += (content->documentation.isEmpty() ? QString() : QStringLiteral("\n\n")) + documentation;
+			}
 		}
-		QToolTip::showText(global, all, self);
+		if (--*remaining == 0) {
+			show();
+		}
 	};
 	if (serverHover) {
-		m_lsp->requestHover(m_filePath, line, ch, add);
+		m_lsp->requestHover(m_filePath, line, ch, [add](QString text) { add(true, text); });
 	}
 	if (extensionHover) {
-		extensions.hover(m_filePath, m_lang->id, line, ch, add);
+		extensions.hover(m_filePath, m_lang->id, line, ch, [add](QString text) { add(false, text); });
 	}
 }
 

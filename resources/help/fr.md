@@ -42,6 +42,8 @@ Les quatre boutons en haut à droite affichent ou masquent la barre latérale pr
 
 Glissez les onglets pour les réorganiser ; sortis de la barre et déposés sur un autre groupe ils y sont déplacés, déposés sur le bord d’un éditeur ils le fractionnent. Clic droit : Fermer, Fermer les autres, Fractionner à droite, Copier le chemin et Révéler dans l’explorateur. Un point (●) signale des modifications non enregistrées. Ctrl+PgDown et Ctrl+PgUp changent d’onglet ; Ctrl+W en ferme un.
 
+S’il y a plus d’onglets que de place, la barre défile (molette ou flèches) et les onglets gardent leur titre complet ; les bords s’estompent là où d’autres onglets sont cachés, et ▾ à droite liste tous les éditeurs ouverts. *Espace de travail › Largeur des onglets › Réduire si l’espace manque* les rétrécit d’abord.
+
 Ctrl+K Ctrl+W ferme tous les éditeurs et Ctrl+K U ferme ceux qui sont enregistrés. **Ctrl+Shift+T** rouvre le dernier éditeur fermé. **Ctrl+R** (Ouvrir les éléments récents) liste les dossiers et fichiers récents ; Fichier › Nouvelle fenêtre (Ctrl+Shift+N) ouvre une autre fenêtre.
 
 ## Emplacements récents, onglets de notes et modifications non enregistrées
@@ -278,11 +280,15 @@ Les réponses arrivent au fil de l’eau. L’IA peut lire, lister et chercher l
 
 *IA : Ouvrir Claude Code / Gemini CLI / Codex CLI dans le terminal* lance ces outils dans le dossier ouvert et propose de les installer (avec npm) s’ils manquent. *Paramètres › IA › Fonctions d’IA* désactive toutes les fonctions d’IA.
 
+**Ce que l'IA peut faire.** Le bouton bouclier règle séparément l'écriture, la modification et la suppression de fichiers et l'exécution de commandes : **Demander à chaque fois** (par défaut), **Laisser RYTE juger le risque** (les fichiers du dossier ouvert et les commandes de lecture, de compilation et de test s'exécutent ; les fichiers hors du dossier, les clés, les réglages, les données Git, la suppression de fichiers que l'IA n'a pas créés et les commandes risquées demandent toujours) ou **Tout autoriser** (un avertissement demande confirmation). Les mêmes réglages sont dans *Paramètres › IA › Autorisations*.
+
+**Ce que l'IA a changé.** Le bouton de partage liste chaque fichier que l'IA a écrit, modifié ou supprimé et chaque commande lancée, pour cette discussion ou toutes. Double-cliquez sur une modification pour une comparaison côte à côte ; clic droit pour annuler une modification, tout depuis ce message ou toute la discussion (un fichier que vous avez modifié depuis demande avant d'être écrasé), ou pour aller à la discussion. Le bouton terminal montre les commandes de la discussion, en cours et terminées, avec leur sortie en direct et un bouton Arrêter. Le bouton d'enregistrement exporte la discussion en Markdown ou JSON, avec ses modifications et commandes.
+
 ## Rétro-ingénierie
 
 *Fichier › Rétro-ingénierie : ouvrir pour la rétro-ingénierie…* (ou le bouton processeur de la barre d’activité, ou le bouton de l’inspecteur de binaires) demande un fichier et le processeur : x86 (16, 32 ou 64 bits), ARM, Thumb, ARM64, MIPS, RISC-V ou PowerPC. L’architecture de l’en-tête est présélectionnée ; les fichiers sans en-tête (firmware, shellcode) sont lus comme du code brut depuis le décalage 0.
 
-- Les **fonctions** à gauche viennent du point d’entrée, des symboles et des exports ; filtrez-les et cliquez sur l’une d’elles.
+- Les **fonctions** à gauche listent, comme dans IDA, toutes les fonctions trouvées dans le binaire : nom, segment, adresse de début, longueur, blocs de base et attributs (E entrée, X exportée, S symbole, L feuille, T thunk, N sans retour, R boucles). En plus du point d'entrée, des symboles et des exports, RYTE suit les appels et cherche les débuts de fonctions en arrière-plan. Filtrez par nom, adresse ou segment, triez sur n'importe quelle colonne et **double-cliquez** (ou Entrée) sur une fonction pour aller à son code.
 - **Désassemblage** (Capstone) montre chaque bloc de base. Double-cliquez sur un saut ou un appel pour le suivre, **Échap** revient en arrière, **G** va à une adresse ou un nom.
 - **Graphe** (**Espace**) dessine le flot de contrôle : vert pour le saut pris, rouge pour la suite. Faites glisser pour déplacer, Ctrl+molette pour zoomer.
 - **Décompiler (F5)** transforme la fonction en C avec le décompilateur de Ghidra. Il tourne dans un programme séparé (`ryte-decompile`) : il peut prendre un moment sur les grosses fonctions et ne peut pas faire planter RYTE. Les types et les noms sont des suppositions (`param_1`, `uVar1`), comme dans Ghidra.
@@ -393,7 +399,22 @@ Pendant la frappe, RYTE affiche la suite probable en **texte fantôme gris** apr
 
 Les suggestions viennent du code lui-même, sans internet : une ligne qui répète un motif voisin avec les noms changés (avec `user.age = 4;` au-dessus, taper `user.email =` suggère ` 4;`), des blocs entiers qui se répètent et un petit modèle appris à partir des fichiers ouverts. Les serveurs de langage qui proposent des complétions inline sont aussi interrogés.
 
-**Suggestions par IA (facultatif)** : dans Paramètres › IA, choisissez **Claude** (ajoutez une clé avec *IA : Définir la clé d’API…* ou définissez ANTHROPIC_API_KEY ; le code autour du curseur est envoyé à Anthropic) ou **Ollama** (un modèle de code sur votre ordinateur ; rien ne sort). Les suggestions de l'IA apparaissent après une courte pause et passent en premier.
+**Suggestions par IA (facultatif)** : *IA : Choisir le modèle des suggestions inline…* (aussi dans le menu ⋯ du chat IA) choisit le fournisseur et le modèle des suggestions de l’IA, séparément du chat : n’importe quel fournisseur du chat IA (Anthropic, OpenAI, Google AI Studio, OpenRouter, NVIDIA NIM, xAI, Ollama ou un fournisseur ajouté), avec la liste des modèles chargée depuis le fournisseur. Un petit modèle rapide convient le mieux. Le code autour du curseur est envoyé à ce fournisseur ; Ollama s’exécute sur votre ordinateur, et les modèles de code fill-in-the-middle reçoivent aussi le code après le curseur. Les suggestions de l’IA apparaissent après une courte pause, en premier.
+
+**Activer ou désactiver la saisie semi-automatique** : *Paramètres › Éditeur : suggestions › Saisie semi-automatique* (ou *Basculer la saisie semi-automatique* dans la palette, ou les cases du même dialogue) désactive d’un coup la liste de suggestions pendant la saisie, le texte fantôme et la complétion avec Tab ; Ctrl+Espace et Alt+\\ fonctionnent toujours à la demande.
+
+## Moteur de complétion hors ligne
+
+Sans serveur de langage — et avec lui — le moteur de complétion de RYTE analyse le code : les portées autour du curseur, les types déclarés et déduits, les membres des classes et des conteneurs standard, et les déclarations de tous les fichiers du dossier (indexés en arrière-plan et mis en cache entre les sessions). Il fonctionne hors ligne, sans IA ni GPU, et vise les ordinateurs portables ordinaires.
+
+- **Liste de suggestions** : variables, paramètres et membres visibles d'abord, noms dont le type convient en haut (`int total = |` préfère les variables int), déclarations du projet, mots-clés. Après `.`, `->` ou `::`, seulement les membres.
+- **Texte fantôme** (Tab accepte) : la ligne suivante d'une série (`to.x = from.x;` `to.y = from.y;` → `to.z = from.z;`), une ligne écrite comme une précédente avec les noms échangés, des lignes du projet qui commencent pareil, et du code généré : boucles sur des collections (`for` → `for (const auto &item : items) {`), vérifications après des valeurs pouvant être nulles et des erreurs Go (`if err != nil { return 0, err }`), `switch` sur toutes les valeurs d'une énumération, la valeur à `return`, blocs `try`, accesseurs, mutateurs, constructeurs, l'affectation de champ suivante d'un constructeur et les corps de méthodes C++ déclarées dans l'en-tête mais pas encore définies (tapez `Classe::`).
+- **Tab** après un mot le complète avec le meilleur nom du moteur quand aucun serveur de langage ne tourne.
+- **Survol** : sans serveur de langage, poser la souris sur un nom montre sa déclaration, son type déduit et son commentaire de documentation ; les problèmes à cet endroit apparaissent en haut.
+- Il apprend les suggestions que vous acceptez et rejetez (stockées seulement sur cet ordinateur, jamais un texte qui ressemble à une clé ou un mot de passe). *Complétion : Effacer les suggestions apprises*, *Complétion : Afficher l'état du moteur* (profil, index, latence), *Complétion : Reconstruire l'index du projet*.
+- **Paramètres › Éditeur : Moteur de complétion** : liste, texte fantôme, génération de code, prédiction de lignes, code du projet et apprentissage activables ; confiance minimale du texte fantôme ; fichiers exclus de l'index ; profil de performance (Automatique choisit Eco, Balanced ou Full selon la mémoire et descend d'un cran quand la complétion ralentit).
+
+Langages : C, C++, Objective-C, Java, C#, Kotlin, Swift, Dart, PHP, JavaScript, TypeScript, Python et Rust sont analysés avec les types ; Go, Lua et Ruby avec les déclarations seulement ; les autres langages ont la complétion par mots.
 
 ## Langages et extraits
 

@@ -98,5 +98,7 @@ private:
 
 // Whole (non-streaming) answers, and error bodies of failed requests.
 QString errorMessage(const QByteArray &body);
+// The text of a non-streaming answer; *refused is set when the model declined.
+QString answerText(Kind kind, const QByteArray &body, bool *refused = nullptr);
 
 } // namespace Ai

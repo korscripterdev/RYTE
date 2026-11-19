@@ -2,6 +2,7 @@
 
 Run from the repository root:  python scripts/generate_icons.py
 Requires Pillow; the application icons are built from resources/brand/logo.png.
+Only the macOS icon (ryte.icns, the Dock) has a background plate; every other icon is the bare logo.
 """
 import os
 
@@ -98,10 +99,10 @@ ICON_BODIES = {
 def write_svgs():
 	os.makedirs(ICONS, exist_ok=True)
 	for name, body in ICON_BODIES.items():
-		with open(os.path.join(ICONS, name + ".svg"), "w", encoding="utf-8") as f:
+		with open(os.path.join(ICONS, name + ".svg"), "w", encoding="utf-8", newline="\n") as f:
 			f.write(f'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">{body}</svg>\n')
 	# Pre-colored variant used directly from the style sheet (tab close buttons).
-	with open(os.path.join(ICONS, "close-muted.svg"), "w", encoding="utf-8") as f:
+	with open(os.path.join(ICONS, "close-muted.svg"), "w", encoding="utf-8", newline="\n") as f:
 		f.write('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">'
 				+ ICON_BODIES["close"].replace("currentColor", "#8a8a8a") + "</svg>\n")
 
@@ -146,16 +147,37 @@ def app_icon(size):
 	return img.resize((size, size), Image.LANCZOS)
 
 
+def plain_icon(size):
+	"""The logo alone on a transparent square: installer, splash, window and Windows / Linux icons.
+	A soft dark halo keeps the light strokes readable on light taskbars."""
+	from PIL import Image, ImageFilter
+
+	canvas = 1024
+	mark = logo_mark()
+	target = int(canvas * 0.9)
+	scale = target / max(mark.size)
+	mark = mark.resize((max(1, int(mark.width * scale)), max(1, int(mark.height * scale))), Image.LANCZOS)
+	pos = ((canvas - mark.width) // 2, (canvas - mark.height) // 2)
+	alpha = Image.new("L", (canvas, canvas), 0)
+	alpha.paste(mark.getchannel("A"), pos)
+	halo = alpha.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(10)).point(lambda v: v * 120 // 255)
+	img = Image.new("RGBA", (canvas, canvas), (0, 0, 0, 0))
+	img.putalpha(halo)
+	img.alpha_composite(mark, pos)
+	return img.resize((size, size), Image.LANCZOS)
+
+
 def write_app_icons():
 	os.makedirs(APP, exist_ok=True)
-	big = app_icon(1024)
-	big.save(os.path.join(APP, "ryte.png"))
-	app_icon(256).save(os.path.join(ICONS, "app-256.png"))
+	plain = plain_icon(1024)
+	plain.save(os.path.join(APP, "ryte.png"))
+	plain_icon(256).save(os.path.join(ICONS, "app-256.png"))
 	mark = logo_mark()
 	mark.thumbnail((512, 512))
 	mark.save(os.path.join(ICONS, "logo-mark.png"))
-	big.save(os.path.join(APP, "ryte.ico"), sizes=[(16, 16), (20, 20), (24, 24), (32, 32), (40, 40), (48, 48), (64, 64), (128, 128), (256, 256)])
-	big.save(os.path.join(APP, "ryte.icns"))
+	plain.save(os.path.join(APP, "ryte.ico"), sizes=[(16, 16), (20, 20), (24, 24), (32, 32), (40, 40), (48, 48), (64, 64), (128, 128), (256, 256)])
+	# Only the macOS Dock / Finder icon keeps the rounded plate (Apple's icon grid).
+	app_icon(1024).save(os.path.join(APP, "ryte.icns"))
 
 
 def write_qrc():

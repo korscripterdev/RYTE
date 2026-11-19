@@ -47,6 +47,9 @@ Work is split into phases; each phase ships as a buildable app.
 - ✅ Semantic highlighting, inlay hints, code lens
 - ✅ Call/type hierarchy, workspace symbols
 - ✅ Document highlights from the server (0.17); linked editing of tag names
+- ✅ Offline completion engine (0.21): scopes, types, project index, code synthesis, line prediction, learning, adaptive performance; C interface for the terminal edition
+- Terminal edition (Rust) using the completion engine through its C interface
+- ✅ AI chat permissions, change history with diffs and undo, per-chat terminals, export (0.21)
 
 ## Phase 6 — Git & collaboration
 - ✅ Blame annotations, timeline, merge conflict actions, stash, checkout to branch

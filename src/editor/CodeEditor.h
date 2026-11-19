@@ -1,5 +1,6 @@
 #pragma once
 
+#include "completion/core/Types.h"
 #include "editor/InlineCompletion.h"
 #include "editor/Languages.h"
 #include "editor/SuggestWidget.h"
@@ -330,6 +331,8 @@ public:
 	void setBookmarkLabel(int line, const QString &label);
 	// Hex, decimal, binary and character of the number literal at a position (hover).
 	QString numberInfo(const QTextCursor &at) const;
+	// Declaration and doc comment of the word at a spot, from the offline completion engine (no language server).
+	void localHoverInfo(const QTextCursor &at, QString *signature, QString *documentation) const;
 	void fixAll(); // the language server's "source.fixAll" action for the whole file
 
 signals:
@@ -401,6 +404,40 @@ private:
 	bool handleGhostKey(QKeyEvent *event);
 	void ghostAfterTyping(const QString &typed);
 	void paintGhost(QPainter &p);
+	// The offline completion engine (CodeEditorEngine.cpp).
+	bool engineActive() const;
+	Completion::Request engineRequest(Completion::Mode mode, bool explicitRequest) const;
+	// Opens the list with what is known now; the engine's candidates join it when they arrive.
+	void openSuggestWithEngine(const QList<SuggestWidget::Entry> &entries, bool explicitRequest, bool serverItems, int requestId);
+	void requestEngineInline(bool explicitRequest, int serial, int position);
+	void engineResult(int ticket, const Completion::Result &result);
+	void engineListResult(const Completion::Result &result);
+	void engineInlineResult(const Completion::Result &result);
+	// After an engine entry or ghost text was accepted: caret placement and learning.
+	bool acceptEngineEntry(const SuggestWidget::Entry &entry, int start, int end);
+	void engineGhostAccepted(const QString &text, int insertedAt);
+	void engineGhostDismissed();
+	QString engineTabCompletion(const QString &prefix);
+	struct EngineList {
+		int ticket = -1;
+		int requestId = 0;
+		QList<SuggestWidget::Entry> base;
+		bool explicitRequest = false;
+		bool serverItems = false;
+		Completion::Request request;
+	};
+	EngineList m_engineList;
+	QList<Completion::Candidate> m_engineCandidates; // behind the list's "engine" entries
+	struct EngineInline {
+		int ticket = -1;
+		int serial = 0;
+		int position = -1;
+		Completion::Request request;
+	};
+	EngineInline m_engineInline;
+	QHash<QString, Completion::Candidate> m_ghostEngine; // ghost alternative text → engine candidate
+	bool m_engineOpening = false;
+	bool m_suggestNavigated = false;
 	SuggestWidget *m_suggest = nullptr;
 	void showPeek(const QString &path, int line, int column);
 	QPointer<QWidget> m_peek;

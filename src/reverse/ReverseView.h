@@ -3,6 +3,11 @@
 #include "editor/EditorTab.h"
 #include "reverse/BinaryFile.h"
 #include "reverse/Disassembler.h"
+#include "reverse/FunctionScanner.h"
+
+#include <QFutureWatcher>
+#include <memory>
+#include <atomic>
 
 #include <QHash>
 
@@ -19,8 +24,9 @@ class QStackedWidget;
 class QToolButton;
 class QTreeWidget;
 
-// The reversing workspace: functions on the left; disassembly, control-flow graph, decompiled C
-// and file info in the middle; open, architecture, go to, run and debug along the top.
+// The reversing workspace, laid out like IDA: the functions window on the left (every function the
+// binary has, with start address, length and attributes; double-click to go there), and
+// disassembly, control-flow graph, decompiled C and file info beside it.
 class ReverseView : public EditorTab
 {
 	Q_OBJECT
@@ -48,6 +54,9 @@ private:
 	enum Page { Disassembly, Graph, Decompiled, Info };
 	void load();
 	void listFunctions();
+	void scanFunctions();								// finds call targets and sizes on a worker thread
+	void fillFunctionList(const QList<FunctionScanner::Function> &functions);
+	void selectFunctionRow(quint64 address);
 	void showFunction(quint64 address, bool remember);
 	void showPage(Page page);
 	void drawGraph();
@@ -71,7 +80,10 @@ private:
 	QLineEdit *m_goTo;
 	QList<QToolButton *> m_pageButtons;
 	QLineEdit *m_filter;
+	QLabel *m_functionsTitle;
 	QTreeWidget *m_functions;
+	QFutureWatcher<QList<FunctionScanner::Function>> m_scan;
+	std::shared_ptr<std::atomic_bool> m_scanCancel;
 	QLabel *m_status;
 	QStackedWidget *m_pages;
 	QPlainTextEdit *m_listing;

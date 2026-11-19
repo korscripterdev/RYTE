@@ -75,6 +75,7 @@ QTreeWidget *BinaryView::addTable(const QString &title, const QStringList &colum
 	filter->setPlaceholderText(tr("Filter"));
 	filter->setClearButtonEnabled(true);
 	auto *tree = new QTreeWidget(page);
+	tree->setObjectName(QStringLiteral("Table"));
 	tree->setHeaderLabels(columns);
 	tree->setRootIsDecorated(false);
 	tree->setUniformRowHeights(true);

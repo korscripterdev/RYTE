@@ -235,9 +235,11 @@ QString relativeTime(const QDateTime &time)
 		return QCoreApplication::translate("MainWindow", "%n day(s) ago", nullptr, int(days));
 	}
 	if (days < 365) {
-		return QCoreApplication::translate("MainWindow", "%n month(s) ago", nullptr, int(days / 30));
+		const int count = int(days / 30); // outside the call: lupdate 6.8 hangs on '/' in translate()'s count
+		return QCoreApplication::translate("MainWindow", "%n month(s) ago", nullptr, count);
 	}
-	return QCoreApplication::translate("MainWindow", "%n year(s) ago", nullptr, int(days / 365));
+	const int count = int(days / 365); // outside the call: lupdate 6.8 hangs on '/' in translate()'s count
+	return QCoreApplication::translate("MainWindow", "%n year(s) ago", nullptr, count);
 }
 
 } // namespace

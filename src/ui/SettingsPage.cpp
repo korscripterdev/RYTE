@@ -1,5 +1,6 @@
 #include "ui/SettingsPage.h"
 
+#include "ai/AiClient.h"
 #include "core/Hangul.h"
 #include "ui/ImeText.h"
 
@@ -391,6 +392,14 @@ QWidget *SettingsPage::createControl(Row &row)
 			const int i = combo->count() - 1;
 			if (i < def->optionDescriptions.size() && !def->optionDescriptions.at(i).isEmpty()) {
 				combo->setItemData(i, def->optionDescriptions.at(i), Qt::ToolTipRole);
+			}
+		}
+		if (key == QLatin1String("ai.inlineSuggest.provider")) {
+			// Providers added in AI Providers can be chosen too.
+			for (const Ai::Provider &p : Ai::providers()) {
+				if (combo->findData(p.id) < 0) {
+					combo->addItem(p.name, p.id);
+				}
 			}
 		}
 		combo->setMinimumWidth(220);

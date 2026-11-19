@@ -8,12 +8,11 @@
   <file alias="icons/bookmark.svg">icons/bookmark.svg</file>
   <file alias="icons/branch.svg">icons/branch.svg</file>
   <file alias="icons/breakpoint.svg">icons/breakpoint.svg</file>
-  <file alias="icons/diamond.svg">icons/diamond.svg</file>
-  <file alias="icons/shield.svg">icons/shield.svg</file>
   <file alias="icons/bug.svg">icons/bug.svg</file>
   <file alias="icons/build.svg">icons/build.svg</file>
   <file alias="icons/check.svg">icons/check.svg</file>
   <file alias="icons/chevron-down.svg">icons/chevron-down.svg</file>
+  <file alias="icons/chevron-muted.svg">icons/chevron-muted.svg</file>
   <file alias="icons/chevron-right.svg">icons/chevron-right.svg</file>
   <file alias="icons/chevron-up.svg">icons/chevron-up.svg</file>
   <file alias="icons/clock.svg">icons/clock.svg</file>
@@ -22,7 +21,9 @@
   <file alias="icons/code-js.svg">icons/code-js.svg</file>
   <file alias="icons/continue.svg">icons/continue.svg</file>
   <file alias="icons/copy.svg">icons/copy.svg</file>
+  <file alias="icons/cpu.svg">icons/cpu.svg</file>
   <file alias="icons/devtools.svg">icons/devtools.svg</file>
+  <file alias="icons/diamond.svg">icons/diamond.svg</file>
   <file alias="icons/download.svg">icons/download.svg</file>
   <file alias="icons/error.svg">icons/error.svg</file>
   <file alias="icons/extensions.svg">icons/extensions.svg</file>
@@ -51,9 +52,6 @@
   <file alias="icons/logo.svg">icons/logo.svg</file>
   <file alias="icons/minus.svg">icons/minus.svg</file>
   <file alias="icons/more.svg">icons/more.svg</file>
-  <file alias="icons/sparkle.svg">icons/sparkle.svg</file>
-  <file alias="icons/cpu.svg">icons/cpu.svg</file>
-  <file alias="icons/chevron-muted.svg">icons/chevron-muted.svg</file>
   <file alias="icons/music.svg">icons/music.svg</file>
   <file alias="icons/package.svg">icons/package.svg</file>
   <file alias="icons/palette.svg">icons/palette.svg</file>
@@ -73,11 +71,13 @@
   <file alias="icons/save.svg">icons/save.svg</file>
   <file alias="icons/search.svg">icons/search.svg</file>
   <file alias="icons/settings.svg">icons/settings.svg</file>
+  <file alias="icons/shield.svg">icons/shield.svg</file>
   <file alias="icons/sidebar-left-on.svg">icons/sidebar-left-on.svg</file>
   <file alias="icons/sidebar-left.svg">icons/sidebar-left.svg</file>
   <file alias="icons/sidebar-right-on.svg">icons/sidebar-right-on.svg</file>
   <file alias="icons/sidebar-right.svg">icons/sidebar-right.svg</file>
   <file alias="icons/sidebar.svg">icons/sidebar.svg</file>
+  <file alias="icons/sparkle.svg">icons/sparkle.svg</file>
   <file alias="icons/split.svg">icons/split.svg</file>
   <file alias="icons/step-into.svg">icons/step-into.svg</file>
   <file alias="icons/step-out.svg">icons/step-out.svg</file>

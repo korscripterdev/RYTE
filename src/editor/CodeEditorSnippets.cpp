@@ -297,7 +297,8 @@ void CodeEditor::appendSnippetSelections(QList<QTextEdit::ExtraSelection> &selec
 // the caret (editor.tabCompletion, like VS Code).
 bool CodeEditor::tabComplete()
 {
-	const QString mode = Settings::stringValue("editor.tabCompletion");
+	// With autocomplete off, Tab still expands snippet prefixes but completes no words.
+	const QString mode = Settings::boolValue("editor.autocomplete.enabled") ? Settings::stringValue("editor.tabCompletion") : QStringLiteral("onlySnippets");
 	if (mode == QLatin1String("off") || textCursor().hasSelection()) {
 		return false;
 	}
@@ -339,8 +340,11 @@ bool CodeEditor::tabComplete()
 		return partialSnippet();
 	}
 	// Words: the last language server suggestions, keywords and words in the document, nearest first.
-	QString word;
+	QString word = engineTabCompletion(prefix);
 	for (const QString &candidate : std::as_const(m_lastCompletionLabels)) {
+		if (!word.isEmpty()) {
+			break;
+		}
 		if (candidate.size() > prefix.size() && candidate.startsWith(prefix)) {
 			word = candidate;
 			break;

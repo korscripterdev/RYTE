@@ -76,6 +76,11 @@ Client::Client(QObject *parent)
 
 QNetworkRequest Client::request(const Provider &provider, const QString &path) const
 {
+	return networkRequest(provider, path);
+}
+
+QNetworkRequest networkRequest(const Provider &provider, const QString &path)
+{
 	QNetworkRequest r(QUrl(provider.baseUrl + path));
 	r.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
 	r.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("RYTE/%1").arg(QCoreApplication::applicationVersion()));

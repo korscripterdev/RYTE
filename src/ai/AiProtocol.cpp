@@ -340,4 +340,43 @@ QString errorMessage(const QByteArray &body)
 	return QString::fromUtf8(body.left(300)).trimmed();
 }
 
+QString answerText(Kind kind, const QByteArray &body, bool *refused)
+{
+	const QJsonObject o = QJsonDocument::fromJson(body).object();
+	if (refused) {
+		*refused = false;
+	}
+	QString text;
+	if (kind == Kind::Anthropic) {
+		if (o.value(QStringLiteral("stop_reason")).toString() == QLatin1String("refusal")) {
+			if (refused) {
+				*refused = true;
+			}
+			return QString();
+		}
+		for (const QJsonValue &block : o.value(QStringLiteral("content")).toArray()) {
+			if (block.toObject().value(QStringLiteral("type")).toString() == QLatin1String("text")) {
+				text += block.toObject().value(QStringLiteral("text")).toString();
+			}
+		}
+		return text;
+	}
+	const QJsonObject choice = o.value(QStringLiteral("choices")).toArray().at(0).toObject();
+	if (choice.value(QStringLiteral("finish_reason")).toString() == QLatin1String("content_filter")) {
+		if (refused) {
+			*refused = true;
+		}
+		return QString();
+	}
+	const QJsonValue content = choice.value(QStringLiteral("message")).toObject().value(QStringLiteral("content"));
+	if (content.isArray()) {
+		// Some services send content parts instead of one string.
+		for (const QJsonValue &part : content.toArray()) {
+			text += part.toObject().value(QStringLiteral("text")).toString();
+		}
+		return text;
+	}
+	return content.toString();
+}
+
 } // namespace Ai

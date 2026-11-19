@@ -51,6 +51,7 @@ DependencyReport::DependencyReport(QWidget *parent)
 	bar->addWidget(refresh);
 	layout->addLayout(bar);
 	m_tree = new QTreeWidget(this);
+	m_tree->setObjectName(QStringLiteral("Table"));
 	m_tree->setHeaderLabels({ tr("Package"), tr("Advisory"), tr("Summary"), tr("Fixed In"), tr("Lock File") });
 	m_tree->setRootIsDecorated(true);
 	m_tree->setUniformRowHeights(true);

@@ -8,15 +8,20 @@
 #include <QApplication>
 #include <QHelpEvent>
 #include <QMouseEvent>
+#include <QLinearGradient>
 #include <QPainter>
 #include <QStackedWidget>
 #include <QStyleOptionTab>
 #include <QTimer>
+#include <QToolButton>
 #include <QToolTip>
+#include <QWheelEvent>
 
 namespace {
 
 constexpr int kFixedTabWidth = 160;
+constexpr int kFitMaxWidth = 280;   // longer titles are elided in the middle
+constexpr int kShrinkMinWidth = 96;
 
 bool isTransient(const QWidget *page)
 {
@@ -347,15 +352,51 @@ QSize DecoratedTabBar::tabSizeHint(int index) const
 	if (tabMark(pageAt(index)).isValid()) {
 		size.rwidth() += 10;
 	}
+	size.setWidth(qMin(size.width(), kFitMaxWidth));
 	return size;
 }
 
 QSize DecoratedTabBar::minimumTabSizeHint(int index) const
 {
-	if (Settings::stringValue("workbench.editor.tabSizing") == QLatin1String("fixed")) {
-		return tabSizeHint(index);
+	const QString sizing = Settings::stringValue("workbench.editor.tabSizing");
+	if (sizing == QLatin1String("shrink")) {
+		// Tabs get narrower when the bar is full, but keep a readable part of the title.
+		QSize size = QTabBar::minimumTabSizeHint(index);
+		size.setWidth(qMin(tabSizeHint(index).width(), qMax(size.width(), kShrinkMinWidth)));
+		return size;
 	}
-	return QTabBar::minimumTabSizeHint(index);
+	// "fit" and "fixed": tabs keep their width and the bar scrolls, instead of every tab
+	// shrinking to "m…p" when many files are open.
+	return tabSizeHint(index);
+}
+
+void DecoratedTabBar::wheelEvent(QWheelEvent *event)
+{
+	// With more tabs than fit, the wheel scrolls the bar (like the scroll buttons)
+	// instead of switching the current tab.
+	const QList<QToolButton *> buttons = findChildren<QToolButton *>(QString(), Qt::FindDirectChildrenOnly);
+	QToolButton *left = nullptr;
+	QToolButton *right = nullptr;
+	for (QToolButton *b : buttons) {
+		if (b->arrowType() == Qt::LeftArrow) {
+			left = b;
+		} else if (b->arrowType() == Qt::RightArrow) {
+			right = b;
+		}
+	}
+	if (!left || !right || !left->isVisible()) {
+		QTabBar::wheelEvent(event);
+		return;
+	}
+	m_wheel += event->angleDelta().y() != 0 ? event->angleDelta().y() : event->angleDelta().x();
+	while (qAbs(m_wheel) >= 120) {
+		QToolButton *b = m_wheel > 0 ? left : right;
+		if (b->isEnabled()) {
+			b->click();
+		}
+		m_wheel += m_wheel > 0 ? -120 : 120;
+	}
+	event->accept();
 }
 
 void DecoratedTabBar::paintEvent(QPaintEvent *event)
@@ -399,6 +440,33 @@ void DecoratedTabBar::paintEvent(QPaintEvent *event)
 		const int width = qMin(textRect.width(), fontMetrics().horizontalAdvance(opt.text));
 		const int right = textRect.center().x() + width / 2;
 		FileDecorations::paintBadge(&p, QRect(textRect.left(), textRect.top(), right - textRect.left() + 1, textRect.height()), d, font());
+	}
+	// Scrolled tabs fade out at the edges, so a half-visible tab reads as "more this way"
+	// rather than as cut off.
+	if (count() > 0) {
+		const QColor bg = t.panelColor("editorBackground");
+		QColor clear = bg;
+		clear.setAlpha(0);
+		constexpr int fade = 28;
+		int rightEdge = width();
+		for (QToolButton *b : findChildren<QToolButton *>(QString(), Qt::FindDirectChildrenOnly)) {
+			if (b->isVisible()) {
+				rightEdge = qMin(rightEdge, b->x());
+			}
+		}
+		p.setPen(Qt::NoPen);
+		if (tabRect(0).left() < 0) {
+			QLinearGradient g(0, 0, fade, 0);
+			g.setColorAt(0, bg);
+			g.setColorAt(1, clear);
+			p.fillRect(QRect(0, 0, fade, height()), g);
+		}
+		if (tabRect(count() - 1).right() > rightEdge) {
+			QLinearGradient g(rightEdge - fade, 0, rightEdge, 0);
+			g.setColorAt(0, clear);
+			g.setColorAt(1, bg);
+			p.fillRect(QRect(rightEdge - fade, 0, fade, height()), g);
+		}
 	}
 }
 
@@ -619,6 +687,12 @@ bool EditorGroup::event(QEvent *event)
 		relayoutStrip();
 	}
 	return handled;
+}
+
+void EditorGroup::paintEvent(QPaintEvent *)
+{
+	// QTabWidget in document mode draws a tab bar base line under the corner buttons;
+	// the cards have no lines, so nothing is painted here.
 }
 
 void EditorGroup::resizeEvent(QResizeEvent *event)

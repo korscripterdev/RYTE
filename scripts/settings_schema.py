@@ -162,6 +162,7 @@ S("editor.find.preserveCase", "bool", False, "Replace: Preserve Case", "Replacin
 
 # ---------------------------------------------------------------------------
 category("Editor: Suggestions")
+S("editor.autocomplete.enabled", "bool", True, "Autocomplete", "Turn automatic completion on or off as a whole: the suggestion list while typing, ghost text (local, engine, language server, extension and AI) and Tab completion. When off, Ctrl+Space and Alt+\\ still ask on request, and Tab only expands snippets.")
 S("editor.quickSuggestions", "bool", True, "Suggest While Typing", "Show completions automatically while typing.", perLanguage=True)
 S("editor.quickSuggestionsDelay", "int", 10, "Suggestion Delay", "Milliseconds to wait before showing completions.", min=0, max=2000)
 S("editor.quickSuggestionsMinChars", "int", 2, "Minimum Characters", "Characters to type before completions appear.", min=1, max=10)
@@ -195,9 +196,28 @@ S("editor.parameterHints.enabled", "bool", True, "Parameter Hints", "Show functi
 S("editor.hover.enabled", "bool", True, "Hover", "Show information when the mouse rests on code.")
 S("editor.hover.delay", "int", 450, "Hover Delay", "Milliseconds before the hover appears.", min=0, max=3000)
 S("editor.hover.numbers", "bool", True, "Number Conversions on Hover", "Hovering a number shows it in decimal, hex, binary and octal, and the character it stands for.")
+S("editor.hover.engine", "bool", True, "Offline Hover Information", "Without a language server, hovering a name shows its declaration, inferred type and doc comment from the offline completion engine.")
+S("editor.hover.problems", "bool", True, "Problems on Hover", "Hovering code with an error or warning shows the message at the top of the hover.")
+S("editor.hover.summary", "bool", True, "Short Documentation on Hover", "Show only the first paragraph of the documentation; the rest is cut.")
+S("editor.hover.maxDocumentation", "int", 1200, "Hover Documentation Length", "The most characters of documentation a hover shows.", min=80, max=20000)
 S("editor.gotoDefinitionWithCtrlClick", "bool", True, "Ctrl+Click Goes to Definition", "Ctrl/Cmd+click a symbol to jump to its definition.")
 
 # ---------------------------------------------------------------------------
+category("Editor: Completion Engine")
+S("completion.engine.enabled", "bool", True, "Offline Completion Engine", "Complete names, members and whole lines from an analysis of the code (scopes, types, the project's declarations). Works offline, without AI or a language server.")
+S("completion.engine.list", "bool", True, "Engine Suggestions in the List", "Add the engine's names, members and generated code to the suggestion list.")
+S("completion.engine.inline", "bool", True, "Engine Ghost Text", "Show the engine's predictions of the rest of the line or the next lines as ghost text.")
+S("completion.engine.performance", "enum", "auto", "Performance Profile", "How much work each completion may do. Auto picks from the computer's memory and lowers itself when completions get slow.",
+  options=[("auto", "Auto"), ("eco", "Eco"), ("balanced", "Balanced"), ("full", "Full")])
+S("completion.engine.minimumConfidence", "double", 0.5, "Ghost Text Confidence", "Predictions less certain than this are not shown as ghost text.", min=0.1, max=0.95, step=0.05)
+S("completion.engine.synthesis", "bool", True, "Generate Code", "Loops over collections, checks after nullable values and errors, switch cases, getters, setters, constructors and missing method bodies.")
+S("completion.engine.prediction", "bool", True, "Predict Lines", "Predict a line written like an earlier one, and the next line of a sequence (fields, parameters, enum members).")
+S("completion.engine.retrieval", "bool", True, "Similar Project Code", "Complete a line from lines in the project that start the same way.")
+S("completion.engine.projectIndex", "bool", True, "Index the Project", "Read the declarations of every source file in the folder in the background, so names from other files complete. Kept in a cache between sessions.")
+S("completion.engine.exclude", "list", [], "Excluded from the Index", "Glob patterns of files and folders the index skips, e.g. *.generated.cpp, third_party. Build folders, node_modules and hidden folders are always skipped.")
+S("completion.engine.tab", "bool", True, "Tab Uses the Engine", "Without a language server, Tab after a word completes it with the engine's best name.")
+S("completion.engine.learning", "bool", True, "Learn from Choices", "Rank higher what you accept and lower what you dismiss. Stored only on this computer; text that looks like a key or password is never stored.")
+
 category("AI")
 S("ai.enabled", "bool", True, "AI Features", "Turn every AI feature on or off: the AI chat, AI inline suggestions, MCP servers and the AI command-line tools.")
 S("ai.providers", "json", [], "AI Providers", "Services the AI chat can use: id, name, kind (\"openai\" for any OpenAI-compatible API, or \"anthropic\"), baseUrl, model, keyEnv. Empty uses the built-in list: Anthropic, OpenAI, Google AI Studio, OpenRouter, NVIDIA NIM, xAI and Ollama. API keys are kept in the system keychain (AI: Set API Key…), not here.")
@@ -206,7 +226,16 @@ S("ai.chat.systemPrompt", "string", "You are the coding assistant inside RYTE, a
 S("ai.chat.temperature", "double", -1.0, "Temperature", "Randomness of answers from 0 to 2. -1 leaves it to the model (some models only accept their default).", min=-1, max=2, step=0.1)
 S("ai.chat.maxTokens", "int", 8192, "Maximum Answer Length", "The most tokens one answer may use.", min=256, max=200000)
 S("ai.chat.includeActiveFile", "bool", True, "Include the Open File", "Tell the model which file is open and what is selected in it.")
-S("ai.chat.tools", "bool", True, "Let the AI Use Tools", "The model may read files in the folder, list and search them, load skills and call MCP tools. Writing files and running commands always ask you first.")
+S("ai.chat.tools", "bool", True, "Let the AI Use Tools", "The model may read files in the folder, list and search them, write, edit and delete files, run commands, load skills and call MCP tools. What it may do without asking is set by the permissions below.")
+S("ai.permissions.writeFile", "enum", "ask", "Permission: Write Files", "Whether the AI chat asks before creating or overwriting a file. Let RYTE judge: files in the open folder are written, files outside it or holding keys, settings or Git data still ask. Every change can be undone from the chat's Changes page.",
+  options=[("ask", "Ask every time"), ("auto", "Let RYTE judge the risk"), ("allow", "Allow all")])
+S("ai.permissions.editFile", "enum", "ask", "Permission: Edit Files", "Whether the AI chat asks before changing part of a file. Let RYTE judge works as for writing files.",
+  options=[("ask", "Ask every time"), ("auto", "Let RYTE judge the risk"), ("allow", "Allow all")])
+S("ai.permissions.deleteFile", "enum", "ask", "Permission: Delete Files", "Whether the AI chat asks before deleting a file. Let RYTE judge deletes only files the AI created in the same chat.",
+  options=[("ask", "Ask every time"), ("auto", "Let RYTE judge the risk"), ("allow", "Allow all")])
+S("ai.permissions.runCommand", "enum", "ask", "Permission: Run Commands", "Whether the AI chat asks before running a command. Let RYTE judge runs read-only, build and test commands (git status, ls, cmake --build, npm test …) and asks for everything else; commands cannot be undone.",
+  options=[("ask", "Ask every time"), ("auto", "Let RYTE judge the risk"), ("allow", "Allow all")])
+S("ai.chat.commandTimeout", "int", 600, "Command Time Limit", "Seconds a command the AI runs may take before it is stopped.", min=10, max=86400)
 S("ai.chat.saveHistory", "bool", True, "Save Chat History", "Keep chats in RYTE's data folder so they can be reopened from the history.")
 S("ai.skills.folders", "list", [], "Extra Skill Folders", "More folders with skills (each skill a folder with SKILL.md). The workspace's .claude/skills and .ryte/skills, ~/.claude/skills and RYTE's own skills folder are always read.")
 S("ai.mcp.servers", "json", {}, "MCP Servers", "Model Context Protocol servers, as in Claude Desktop: { \"name\": { \"command\": \"npx\", \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \"/path\"], \"env\": {} } }. Their tools are offered to the model.")
@@ -215,15 +244,19 @@ S("ai.cli.tools", "json", [
   {"name": "Gemini CLI", "command": "gemini", "install": "npm install -g @google/gemini-cli"},
   {"name": "Codex CLI", "command": "codex", "install": "npm install -g @openai/codex"},
 ], "AI Command-Line Tools", "AI tools that run in the terminal (AI: Open … in Terminal): name, command, and the command that installs it.")
-S("ai.inlineSuggest.provider", "enum", "off", "AI Inline Suggestions", "Ask an AI model for inline suggestions as well. Claude sends the code around the caret to Anthropic; Ollama runs a model on this computer.",
-  options=[("off", "Off"), ("anthropic", "Claude (Anthropic API)"), ("ollama", "Ollama (local model)")])
-S("ai.anthropic.model", "string", "", "Claude Model", "Model id used for Claude inline suggestions, e.g. a Haiku model for speed. Empty uses the model chosen for Anthropic in the AI chat.")
+S("ai.inlineSuggest.provider", "enum", "off", "AI Inline Suggestions", "Ask an AI model for inline suggestions (ghost text) as well, with any provider the AI chat can use, including your own in AI Providers. The code around the caret is sent to that provider; Ollama runs on this computer. AI: Choose Inline Suggestion Model… picks the provider and model from a list.",
+  options=[("off", "Off"), ("chat", "Same provider as the AI chat"), ("anthropic", "Anthropic (Claude)"), ("openai", "OpenAI"), ("google", "Google AI Studio (Gemini)"),
+           ("openrouter", "OpenRouter"), ("nvidia", "NVIDIA NIM"), ("xai", "xAI (Grok)"), ("ollama", "Ollama (this computer)")])
+S("ai.inlineSuggest.model", "string", "", "AI Suggestion Model", "Model id for AI inline suggestions, separate from the chat's model (a small, fast model works best). Empty uses the model chosen for that provider in the AI chat.")
+S("ai.anthropic.model", "string", "", "Claude Model (Older Setting)", "Used for Claude inline suggestions when AI Suggestion Model is empty.")
 S("ai.ollama.url", "string", "http://localhost:11434", "Ollama Address", "Where the Ollama server runs.")
-S("ai.ollama.model", "string", "qwen2.5-coder:1.5b", "Ollama Model", "A code model that supports fill-in-the-middle, installed with 'ollama pull'.")
+S("ai.ollama.model", "string", "qwen2.5-coder:1.5b", "Ollama Model", "Ollama model for inline suggestions when AI Suggestion Model is empty. Code models that support fill-in-the-middle get the code after the caret too; other models are asked like a chat.")
 S("ai.inlineSuggest.delay", "int", 700, "AI Suggestion Delay", "Milliseconds after typing before the AI model is asked.", min=100, max=5000)
 S("ai.inlineSuggest.contextLines", "int", 150, "AI Context Lines", "Lines before the caret sent to the model (40 lines after it are sent too).", min=10, max=2000)
 
 # ---------------------------------------------------------------------------
+S("reverse.maxFunctions", "int", 20000, "Reversing: Most Functions", "The most functions the reversing view finds in one binary.", min=100, max=200000)
+
 category("Text Tools")
 S("textTools.dateFormat", "string", "yyyy-MM-dd", "Date Format", "Format of Insert Date (yyyy year, MM month, dd day, ddd weekday).")
 S("textTools.timeFormat", "string", "HH:mm:ss", "Time Format", "Format of Insert Time (HH hours, mm minutes, ss seconds, AP am/pm).")
@@ -370,8 +403,8 @@ S("workbench.editor.decorations.colors", "bool", True, "Tab Decoration Colors", 
 S("workbench.editor.decorations.badges", "bool", False, "Tab Decoration Badges", "Show the M / U letter and problem count on editor tabs.")
 S("workbench.editor.enablePreview", "bool", True, "Preview Tabs", "A click in the explorer opens the file in a preview tab (in italics) that the next click reuses. Double-click or edit to keep it.")
 S("workbench.editor.wrapTabs", "bool", False, "Wrap Tabs", "Show tabs on several rows instead of scrolling them.")
-S("workbench.editor.tabSizing", "enum", "fit", "Tab Width", "How wide editor tabs are.",
-  options=[("fit", "Fit the title"), ("fixed", "All the same width")])
+S("workbench.editor.tabSizing", "enum", "fit", "Tab Width", "How wide editor tabs are. With more tabs than fit, the tab bar scrolls (mouse wheel or the arrows); Shrink makes tabs narrower first.",
+  options=[("fit", "Fit the title"), ("shrink", "Shrink when crowded"), ("fixed", "All the same width")])
 S("workbench.editor.compactPinnedTabs", "bool", True, "Compact Pinned Tabs", "Pinned tabs show only their icon, at the front of the tab bar.")
 S("workbench.editor.hoverPreview", "bool", True, "Tab Hover Preview", "Hovering a tab shows the first lines of the file.")
 S("workbench.editor.limit.enabled", "bool", False, "Limit Open Editors", "Close the saved tab you used longest ago when a group has more tabs than the limit. Pinned and unsaved tabs stay.")

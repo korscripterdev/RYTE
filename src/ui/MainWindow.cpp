@@ -1,5 +1,7 @@
 #include "ui/MainWindow.h"
 
+#include "editor/CompletionBridge.h"
+
 #include "extensions/ExtensionManager.h"
 
 #include "core/Diagnostics.h"
@@ -126,7 +128,9 @@ MainWindow::MainWindow(QWidget *parent)
 {
 	setObjectName(QStringLiteral("RyteMain"));
 	setWindowTitle(QStringLiteral("RYTE"));
+#ifndef Q_OS_MACOS
 	setWindowIcon(QIcon(QStringLiteral(":/icons/app-256.png")));
+#endif
 	setAcceptDrops(true);
 	qApp->installEventFilter(this);
 	m_dropOverlay = new DropOverlay(this);
@@ -729,6 +733,7 @@ void MainWindow::applyWorkspace()
 	m_problems->setRoot(m_root);
 	m_references->setRoot(m_root);
 	GitService::instance().setRoot(m_root);
+	CompletionBridge::setProjectRoot(m_root);
 	QTimer::singleShot(2500, this, &MainWindow::suggestProjectSetup);
 	LanguageServers::instance().setWorkspace(m_root);
 	Snippets::setWorkspaceRoot(m_root);

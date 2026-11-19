@@ -19,6 +19,7 @@ public:
 		LspCompletionItem item;
 		QString source;   // "lsp", "snippet", "word", "keyword", "symbol"
 		int locality = 0; // word suggestions: lower is nearer to the caret
+	int boost = 0;	  // added to the filter score (the completion engine's ranking breaks ties)
 		// Filled by filter():
 		int score = 0;
 		QList<int> matches;

@@ -151,7 +151,7 @@ int SuggestWidget::filter(const QString &prefix)
 		if (!m.ok) {
 			continue;
 		}
-		e.score = m.score;
+		e.score = m.score + e.boost;
 		e.matches = m.positions;
 		e.recent = recentLabels().contains(e.item.label);
 		m_visible << i;

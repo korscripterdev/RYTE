@@ -2,6 +2,16 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en_US">
 <context>
+    <name>AiChangesView</name>
+    <message numerus="yes">
+        <source>%n change(s) undone.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>AiChatPanel</name>
     <message numerus="yes">
         <source>%n model(s)</source>

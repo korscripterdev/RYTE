@@ -13,6 +13,194 @@
         </message>
     </context>
     <context>
+        <name>AiActionLog</name>
+        <message>
+            <source>This change cannot be undone.</source>
+            <translation>이 변경은 되돌릴 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Could not write %1: %2</source>
+            <translation>%1을(를) 쓸 수 없습니다: %2</translation>
+        </message>
+        <message>
+            <source>Could not delete %1.</source>
+            <translation>%1을(를) 삭제할 수 없습니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiChangesView</name>
+        <message>
+            <source>Overwrote</source>
+            <translation>덮어씀</translation>
+        </message>
+        <message>
+            <source>Created</source>
+            <translation>만듦</translation>
+        </message>
+        <message>
+            <source>Edited</source>
+            <translation>편집함</translation>
+        </message>
+        <message>
+            <source>Deleted</source>
+            <translation>삭제됨</translation>
+        </message>
+        <message>
+            <source>Ran</source>
+            <translation>실행함</translation>
+        </message>
+        <message>
+            <source>running</source>
+            <translation>실행 중</translation>
+        </message>
+        <message>
+            <source>stopped</source>
+            <translation>중지됨</translation>
+        </message>
+        <message>
+            <source>exit %1</source>
+            <translation>종료 %1</translation>
+        </message>
+        <message>
+            <source>undone</source>
+            <translation>실행 취소됨</translation>
+        </message>
+        <message>
+            <source>too large to undo</source>
+            <translation>너무 커서 되돌릴 수 없음</translation>
+        </message>
+        <message>
+            <source>This chat</source>
+            <translation>이 채팅</translation>
+        </message>
+        <message>
+            <source>All chats</source>
+            <translation>모든 채팅</translation>
+        </message>
+        <message>
+            <source>Undo This Chat's Changes</source>
+            <translation>이 채팅의 변경 되돌리기</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>변경</translation>
+        </message>
+        <message>
+            <source>File or command</source>
+            <translation>파일 또는 명령</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>시간</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>상태</translation>
+        </message>
+        <message>
+            <source>(untitled chat)</source>
+            <translation>(제목 없는 채팅)</translation>
+        </message>
+        <message>
+            <source>The AI has not changed files or run commands here yet.</source>
+            <translation>AI가 아직 여기서 파일을 바꾸거나 명령을 실행하지 않았습니다.</translation>
+        </message>
+        <message>
+            <source>%1 file change(s), %2 command(s). Double-click a change for its diff or output; right-click for undo.</source>
+            <translation>파일 변경 %1개, 명령 %2개. 두 번 클릭하면 비교나 출력, 오른쪽 클릭하면 되돌리기.</translation>
+        </message>
+        <message>
+            <source>%1 was too large to keep its contents; open the file instead.</source>
+            <translation>%1은(는) 너무 커서 내용을 보관하지 않았습니다. 파일을 여세요.</translation>
+        </message>
+        <message>
+            <source>%1 (AI change)</source>
+            <translation>%1 (AI 변경)</translation>
+        </message>
+        <message>
+            <source>%1 before</source>
+            <translation>%1 이전</translation>
+        </message>
+        <message>
+            <source>(new file)</source>
+            <translation>(새 파일)</translation>
+        </message>
+        <message>
+            <source>(deleted)</source>
+            <translation>(삭제됨)</translation>
+        </message>
+        <message>
+            <source>%1 after</source>
+            <translation>%1 이후</translation>
+        </message>
+        <message>
+            <source>Undone.</source>
+            <translation>되돌렸습니다.</translation>
+        </message>
+        <message>
+            <source>Undo AI Change</source>
+            <translation>AI 변경 되돌리기</translation>
+        </message>
+        <message>
+            <source>%1 changed after the AI changed it. Undo anyway? Your later edits to it are lost.</source>
+            <translation>%1은(는) AI가 바꾼 뒤 다시 바뀌었습니다. 그래도 되돌릴까요? 그 뒤에 직접 고친 내용은 사라집니다.</translation>
+        </message>
+        <message>
+            <source>Undo AI Changes</source>
+            <translation>AI 변경 되돌리기</translation>
+        </message>
+        <message>
+            <source>Undo every file change the AI made from this message on?</source>
+            <translation>이 메시지부터 AI가 바꾼 파일을 모두 되돌릴까요?</translation>
+        </message>
+        <message>
+            <source>Undo every file change the AI made in this chat?</source>
+            <translation>이 채팅에서 AI가 바꾼 파일을 모두 되돌릴까요?</translation>
+        </message>
+        <message>
+            <source>These files changed after the AI changed them:
+
+%1
+
+Undo them anyway?</source>
+            <translation>다음 파일은 AI가 바꾼 뒤 다시 바뀌었습니다:
+
+%1
+
+그래도 되돌릴까요?</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n change(s) undone.</source>
+            <translation>
+                <numerusform>변경 %n개를 되돌렸습니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Show Diff</source>
+            <translation>비교 보기</translation>
+        </message>
+        <message>
+            <source>Open File</source>
+            <translation>파일 열기</translation>
+        </message>
+        <message>
+            <source>Undo This Change</source>
+            <translation>이 변경 되돌리기</translation>
+        </message>
+        <message>
+            <source>Undo From This Message On</source>
+            <translation>이 메시지부터 되돌리기</translation>
+        </message>
+        <message>
+            <source>Show Output</source>
+            <translation>출력 보기</translation>
+        </message>
+        <message>
+            <source>Go to Chat</source>
+            <translation>채팅으로 이동</translation>
+        </message>
+    </context>
+    <context>
         <name>AiChatPanel</name>
         <message>
             <source>AI features are turned off.</source>
@@ -153,16 +341,8 @@
             <translation>MCP 서버가 없습니다. 설정 › AI › MCP 서버에서 추가하세요.</translation>
         </message>
         <message>
-            <source>Save Chat</source>
-            <translation>대화 저장</translation>
-        </message>
-        <message>
             <source>Markdown (*.md)</source>
             <translation>Markdown (*.md)</translation>
-        </message>
-        <message>
-            <source>Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; it asks before writing a file or running a command. / lists commands: your own go in .claude/commands or %1, skills in .claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.</source>
-            <translation>질문을 입력하고 Enter를 누르세요. AI는 열린 폴더의 파일을 읽고 검색하며, 스킬을 불러오고 MCP 도구를 씁니다. 파일을 쓰거나 명령을 실행하기 전에는 묻습니다. /를 누르면 명령이 나옵니다. 직접 만든 명령은 .claude/commands 또는 %1에, 스킬은 .claude/skills 또는 %2에 둡니다(Claude Code와 같은 구조). Esc는 답변을 멈춥니다.</translation>
         </message>
         <message>
             <source>The answer stopped at the length limit (Settings › AI › Maximum Answer Length).</source>
@@ -201,14 +381,6 @@
             <translation>AI가 명령을 실행하려 합니다</translation>
         </message>
         <message>
-            <source>Run this command in the open folder?
-
-%1</source>
-            <translation>열린 폴더에서 이 명령을 실행할까요?
-
-%1</translation>
-        </message>
-        <message>
             <source>Stop</source>
             <translation>중지</translation>
         </message>
@@ -237,6 +409,263 @@
         <message>
             <source>Delete Chat</source>
             <translation>대화 삭제</translation>
+        </message>
+        <message>
+            <source>AI wants to edit a file</source>
+            <translation>AI가 파일을 편집하려고 합니다</translation>
+        </message>
+        <message>
+            <source>Edit %1 (replace %2 line(s) with %3)?</source>
+            <translation>%1을(를) 편집할까요? (%2줄을 %3줄로 바꾸기)</translation>
+        </message>
+        <message>
+            <source>AI wants to delete a file</source>
+            <translation>AI가 파일을 삭제하려고 합니다</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>%1을(를) 삭제할까요?</translation>
+        </message>
+        <message>
+            <source>Run this command in %1?
+
+%2</source>
+            <translation>%1에서 이 명령을 실행할까요?
+
+%2</translation>
+        </message>
+        <message>
+            <source>Running `%1` (AI Terminals shows its output).</source>
+            <translation>`%1` 실행 중 (출력은 AI 터미널에서 볼 수 있습니다).</translation>
+        </message>
+        <message>
+            <source>That chat is not in the history any more.</source>
+            <translation>그 채팅은 더 이상 기록에 없습니다.</translation>
+        </message>
+        <message>
+            <source>Export Chat</source>
+            <translation>채팅 내보내기</translation>
+        </message>
+        <message>
+            <source>JSON (*.json)</source>
+            <translation>JSON (*.json)</translation>
+        </message>
+        <message>
+            <source>Changes and commands</source>
+            <translation>변경과 명령</translation>
+        </message>
+        <message>
+            <source>Chat exported to %1.</source>
+            <translation>채팅을 %1(으)로 내보냈습니다.</translation>
+        </message>
+        <message>
+            <source>Could not export the chat: %1</source>
+            <translation>채팅을 내보낼 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>Write files</source>
+            <translation>파일 쓰기</translation>
+        </message>
+        <message>
+            <source>Edit files</source>
+            <translation>파일 편집</translation>
+        </message>
+        <message>
+            <source>Delete files</source>
+            <translation>파일 삭제</translation>
+        </message>
+        <message>
+            <source>Run commands</source>
+            <translation>명령 실행</translation>
+        </message>
+        <message>
+            <source>Ask every time</source>
+            <translation>매번 묻기</translation>
+        </message>
+        <message>
+            <source>Let RYTE judge the risk</source>
+            <translation>RYTE가 위험도 판단</translation>
+        </message>
+        <message>
+            <source>Allow all</source>
+            <translation>모두 허용</translation>
+        </message>
+        <message>
+            <source>Allow All</source>
+            <translation>모두 허용</translation>
+        </message>
+        <message>
+            <source>The AI will %1 without asking you, including mistakes it makes. Changes can be undone from the Changes page, commands cannot. Allow all?</source>
+            <translation>AI가 묻지 않고 %1을(를) 합니다. 실수도 그대로 실행됩니다. 파일 변경은 변경 페이지에서 되돌릴 수 있지만 명령은 되돌릴 수 없습니다. 모두 허용할까요?</translation>
+        </message>
+        <message>
+            <source>Permission Settings…</source>
+            <translation>권한 설정…</translation>
+        </message>
+        <message>
+            <source>With "%1" set to Allow all, the AI acts without asking you, including mistakes it makes. Keep it?</source>
+            <translation>"%1"을(를) 모두 허용으로 하면 AI가 묻지 않고 실행합니다. 실수도 그대로 실행됩니다. 유지할까요?</translation>
+        </message>
+        <message>
+            <source>What the AI Changed</source>
+            <translation>AI가 바꾼 것</translation>
+        </message>
+        <message>
+            <source>AI Terminals</source>
+            <translation>AI 터미널</translation>
+        </message>
+        <message>
+            <source>Export, permissions and settings</source>
+            <translation>내보내기, 권한, 설정</translation>
+        </message>
+        <message>
+            <source>Export as Markdown…</source>
+            <translation>Markdown으로 내보내기…</translation>
+        </message>
+        <message>
+            <source>Export as JSON…</source>
+            <translation>JSON으로 내보내기…</translation>
+        </message>
+        <message>
+            <source>Permissions</source>
+            <translation>권한</translation>
+        </message>
+        <message>
+            <source>Inline Suggestion Model…</source>
+            <translation>인라인 제안 모델…</translation>
+        </message>
+        <message>
+            <source>Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; what it may write, edit, delete or run without asking is set under Permissions in the ⋯ menu. / lists commands: your own go in .claude/commands or %1, skills in .claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.</source>
+            <translation>질문을 입력하고 Enter를 누르세요. AI는 열린 폴더의 파일을 읽고 검색하며 스킬을 불러오고 MCP 도구를 쓸 수 있습니다. 묻지 않고 쓰기·편집·삭제·실행할 수 있는 범위는 ⋯ 메뉴의 권한에서 정합니다. /를 입력하면 명령 목록: 직접 만든 명령은 .claude/commands 또는 %1, 스킬은 .claude/skills 또는 %2에 둡니다(Claude Code와 같은 구조). Esc로 답변을 멈춥니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiPermissions</name>
+        <message>
+            <source>The command can delete or change things outside the project, or publish them.</source>
+            <translation>이 명령은 프로젝트 밖의 것을 삭제·변경하거나 공개할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>RYTE could not tell that the command is safe.</source>
+            <translation>RYTE가 이 명령이 안전한지 판단하지 못했습니다.</translation>
+        </message>
+        <message>
+            <source>The file is outside the folder or holds settings, keys or history.</source>
+            <translation>파일이 폴더 밖에 있거나 설정·키·기록을 담고 있습니다.</translation>
+        </message>
+        <message>
+            <source>The AI did not create this file.</source>
+            <translation>AI가 만든 파일이 아닙니다.</translation>
+        </message>
+        <message>
+            <source>The file is outside the open folder.</source>
+            <translation>파일이 열린 폴더 밖에 있습니다.</translation>
+        </message>
+        <message>
+            <source>The file holds settings, keys or history.</source>
+            <translation>파일이 설정·키·기록을 담고 있습니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiSuggestModel</name>
+        <message>
+            <source>AI Inline Suggestion Model</source>
+            <translation>AI 인라인 제안 모델</translation>
+        </message>
+        <message>
+            <source>Autocomplete (suggestion list, ghost text and Tab completion)</source>
+            <translation>자동완성 (제안 목록, 고스트 텍스트, Tab 자동완성)</translation>
+        </message>
+        <message>
+            <source>Inline suggestions (ghost text)</source>
+            <translation>인라인 제안 (고스트 텍스트)</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>끄기</translation>
+        </message>
+        <message>
+            <source>Same provider as the AI chat (%1)</source>
+            <translation>AI 채팅과 같은 제공자 (%1)</translation>
+        </message>
+        <message>
+            <source>The chat's model for this provider</source>
+            <translation>이 제공자의 채팅 모델</translation>
+        </message>
+        <message>
+            <source>List the provider's models</source>
+            <translation>제공자의 모델 목록 가져오기</translation>
+        </message>
+        <message>
+            <source>Provider</source>
+            <translation>제공자</translation>
+        </message>
+        <message>
+            <source>Model</source>
+            <translation>모델</translation>
+        </message>
+        <message>
+            <source>AI inline suggestions are off. The offline engine, the language server and local suggestions still work.</source>
+            <translation>AI 인라인 제안이 꺼져 있습니다. 오프라인 엔진, 언어 서버, 로컬 제안은 계속 동작합니다.</translation>
+        </message>
+        <message>
+            <source>This provider is not in Settings › AI › AI Providers.</source>
+            <translation>이 제공자가 설정 › AI › AI 제공자에 없습니다.</translation>
+        </message>
+        <message>
+            <source>Type a model id or press the list button.</source>
+            <translation>모델 ID를 입력하거나 목록 버튼을 누르세요.</translation>
+        </message>
+        <message>
+            <source>Suggestions will use %1 from %2.</source>
+            <translation>제안에 %2의 %1을(를) 씁니다.</translation>
+        </message>
+        <message>
+            <source>No API key for %1 yet: use AI: Set API Key… (or set %2).</source>
+            <translation>%1의 API 키가 아직 없습니다: AI: API 키 설정…을 쓰거나 %2을(를) 설정하세요.</translation>
+        </message>
+        <message>
+            <source>The code around the caret is sent to %1 while you type.</source>
+            <translation>입력하는 동안 커서 주변 코드가 %1(으)로 전송됩니다.</translation>
+        </message>
+        <message>
+            <source>Asking %1 for its models…</source>
+            <translation>%1에 모델 목록을 묻는 중…</translation>
+        </message>
+        <message>
+            <source>Could not list models: %1</source>
+            <translation>모델 목록을 가져올 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>%1 models. Pick one, or type its id.</source>
+            <translation>모델 %1개. 하나를 고르거나 ID를 입력하세요.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiTerminalsView</name>
+        <message>
+            <source>Stop</source>
+            <translation>중지</translation>
+        </message>
+        <message>
+            <source>running</source>
+            <translation>실행 중</translation>
+        </message>
+        <message>
+            <source>stopped</source>
+            <translation>중지됨</translation>
+        </message>
+        <message>
+            <source>exit %1</source>
+            <translation>종료 %1</translation>
+        </message>
+        <message>
+            <source>The AI has not run commands in this chat.</source>
+            <translation>이 채팅에서 AI가 실행한 명령이 없습니다.</translation>
+        </message>
+        <message>
+            <source>%1 in %2</source>
+            <translation>%2의 %1</translation>
         </message>
     </context>
     <context>
@@ -506,14 +935,6 @@
         <message>
             <source>Unfold All</source>
             <translation>모두 펼치기</translation>
-        </message>
-        <message>
-            <source>
-
-Ctrl+. for quick fixes</source>
-            <translation>
-
-Ctrl+. 로 빠른 수정</translation>
         </message>
         <message>
             <source>Go to definition needs a running language server</source>
@@ -986,6 +1407,17 @@ Ctrl+. 로 빠른 수정</translation>
         <message>
             <source>Go to line %1</source>
             <translation>%1번 줄로 이동</translation>
+        </message>
+    </context>
+    <context>
+        <name>CompletionBridge</name>
+        <message>
+            <source>Completion engine: %1 profile · %2 files, %3 symbols indexed%4 · %5 MB · first results P95 %6 ms · full P95 %7 ms</source>
+            <translation>자동완성 엔진: %1 프로필 · 파일 %2개, 심볼 %3개 색인%4 · %5MB · 첫 결과 P95 %6ms · 최종 P95 %7ms</translation>
+        </message>
+        <message>
+            <source> (indexing…)</source>
+            <translation> (색인 중…)</translation>
         </message>
     </context>
     <context>
@@ -2817,6 +3249,45 @@ Ctrl+. 로 빠른 수정</translation>
         </message>
     </context>
     <context>
+        <name>FunctionScanner</name>
+        <message>
+            <source>E: entry point</source>
+            <translation>E: 진입점</translation>
+        </message>
+        <message>
+            <source>X: exported</source>
+            <translation>X: 내보냄</translation>
+        </message>
+        <message>
+            <source>S: named by a symbol</source>
+            <translation>S: 심볼로 이름 있음</translation>
+        </message>
+        <message>
+            <source>Found as a call target</source>
+            <translation>호출 대상으로 찾음</translation>
+        </message>
+        <message>
+            <source>L: leaf (calls nothing)</source>
+            <translation>L: 리프 (아무것도 호출하지 않음)</translation>
+        </message>
+        <message>
+            <source>T: thunk (a single jump)</source>
+            <translation>T: 썽크 (점프 하나)</translation>
+        </message>
+        <message>
+            <source>N: never returns</source>
+            <translation>N: 반환하지 않음</translation>
+        </message>
+        <message>
+            <source>R: has loops</source>
+            <translation>R: 루프 있음</translation>
+        </message>
+        <message>
+            <source>Analysis stopped at the instruction limit</source>
+            <translation>명령어 수 제한에서 분석을 멈췄습니다</translation>
+        </message>
+    </context>
+    <context>
         <name>GitGraphView</name>
         <message numerus="yes">
             <source>%n minute(s) ago</source>
@@ -3556,6 +4027,25 @@ Decimal: %3</source>
         </message>
     </context>
     <context>
+        <name>HoverCard</name>
+        <message>
+            <source>Error</source>
+            <translation>오류</translation>
+        </message>
+        <message>
+            <source>Warning</source>
+            <translation>경고</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>정보</translation>
+        </message>
+        <message>
+            <source>Ctrl+. for quick fixes</source>
+            <translation>Ctrl+.로 빠른 수정</translation>
+        </message>
+    </context>
+    <context>
         <name>HtmlPreview</name>
         <message>
             <source>Live: reload when the HTML, CSS, JavaScript or images change</source>
@@ -3726,16 +4216,20 @@ Decimal: %3</source>
     <context>
         <name>InlineCompletion::AiProvider</name>
         <message>
-            <source>Add an Anthropic API key with AI: Set API Key… (or set ANTHROPIC_API_KEY) to use Claude for inline suggestions.</source>
-            <translation>인라인 제안에 Claude를 쓰려면 AI: API 키 설정…으로 Anthropic API 키를 넣으세요(또는 ANTHROPIC_API_KEY 설정).</translation>
-        </message>
-        <message>
-            <source>Choose a Claude model in Settings › AI › Claude Model.</source>
-            <translation>설정 › AI › Claude 모델에서 모델을 고르세요.</translation>
-        </message>
-        <message>
             <source>Asking %1…</source>
             <translation>%1에 묻는 중…</translation>
+        </message>
+        <message>
+            <source>The AI provider "%1" chosen for inline suggestions is not in Settings › AI › AI Providers.</source>
+            <translation>인라인 제안에 고른 AI 제공자 "%1"이(가) 설정 › AI › AI 제공자에 없습니다.</translation>
+        </message>
+        <message>
+            <source>Choose a model for AI inline suggestions with AI: Choose Inline Suggestion Model…</source>
+            <translation>AI: 인라인 제안 모델 선택…으로 AI 인라인 제안 모델을 고르세요.</translation>
+        </message>
+        <message>
+            <source>Add an API key for %1 with AI: Set API Key… (or set %2) to use it for inline suggestions.</source>
+            <translation>인라인 제안에 %1을(를) 쓰려면 AI: API 키 설정…으로 API 키를 추가하세요(또는 %2 설정).</translation>
         </message>
     </context>
     <context>
@@ -10716,6 +11210,46 @@ Max: %4</source>
                 <numerusform>패키지 %n개에 알려진 취약점이 없습니다</numerusform>
             </translation>
         </message>
+        <message>
+            <source>AI: Choose Inline Suggestion Model…</source>
+            <translation>AI: 인라인 제안 모델 선택…</translation>
+        </message>
+        <message>
+            <source>binary</source>
+            <translation>바이너리</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>변경 사항 없음</translation>
+        </message>
+        <message>
+            <source>Switch Branch…</source>
+            <translation>브랜치 전환…</translation>
+        </message>
+        <message>
+            <source>Completion: Show Engine Status</source>
+            <translation>자동완성: 엔진 상태 보기</translation>
+        </message>
+        <message>
+            <source>Completion: Clear Learned Suggestions</source>
+            <translation>자동완성: 학습한 제안 지우기</translation>
+        </message>
+        <message>
+            <source>The completion engine forgot what it learned from your choices.</source>
+            <translation>자동완성 엔진이 선택에서 학습한 내용을 지웠습니다.</translation>
+        </message>
+        <message>
+            <source>Completion: Rebuild Project Index</source>
+            <translation>자동완성: 프로젝트 색인 다시 만들기</translation>
+        </message>
+        <message>
+            <source>Rebuilding the completion index of the folder.</source>
+            <translation>폴더의 자동완성 색인을 다시 만드는 중입니다.</translation>
+        </message>
+        <message>
+            <source>Toggle Autocomplete</source>
+            <translation>자동완성 전환</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -11385,18 +11919,6 @@ Requires %1</source>
             <translation>현재 함수의 바이트를 16진수 편집기에서 보기</translation>
         </message>
         <message>
-            <source>Filter functions</source>
-            <translation>함수 필터</translation>
-        </message>
-        <message>
-            <source>Function</source>
-            <translation>함수</translation>
-        </message>
-        <message>
-            <source>Address</source>
-            <translation>주소</translation>
-        </message>
-        <message>
             <source>Double-click a branch or call to follow it</source>
             <translation>분기나 호출을 더블클릭하면 따라갑니다</translation>
         </message>
@@ -11447,6 +11969,58 @@ Requires %1</source>
         <message>
             <source>Could not start ryte-decompile: %1</source>
             <translation>ryte-decompile을 시작하지 못했습니다: %1</translation>
+        </message>
+        <message>
+            <source>FUNCTIONS</source>
+            <translation>함수</translation>
+        </message>
+        <message>
+            <source>Filter functions (name, address, segment)</source>
+            <translation>함수 거르기 (이름, 주소, 세그먼트)</translation>
+        </message>
+        <message>
+            <source>Function name</source>
+            <translation>함수 이름</translation>
+        </message>
+        <message>
+            <source>Segment</source>
+            <translation>세그먼트</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>시작</translation>
+        </message>
+        <message>
+            <source>Length</source>
+            <translation>길이</translation>
+        </message>
+        <message>
+            <source>Blocks</source>
+            <translation>블록</translation>
+        </message>
+        <message>
+            <source>Attributes</source>
+            <translation>속성</translation>
+        </message>
+        <message>
+            <source>E entry · X exported · S symbol · L leaf · T thunk · N no return · R loops</source>
+            <translation>E 진입점 · X 내보냄 · S 심볼 · L 리프 · T 썽크 · N 반환 없음 · R 루프</translation>
+        </message>
+        <message>
+            <source>FUNCTIONS · %1 · analyzing…</source>
+            <translation>함수 · %1 · 분석 중…</translation>
+        </message>
+        <message>
+            <source>%1 bytes · %2 blocks · %3 instructions</source>
+            <translation>%1바이트 · 블록 %2개 · 명령어 %3개</translation>
+        </message>
+        <message>
+            <source>Calls %1 · called from %2 places</source>
+            <translation>%1개 호출 · %2곳에서 호출됨</translation>
+        </message>
+        <message>
+            <source>FUNCTIONS · %1</source>
+            <translation>함수 · %1</translation>
         </message>
     </context>
     <context>
@@ -13401,10 +13975,6 @@ Requires %1</source>
             <translation>AI가 도구를 쓰도록 허용</translation>
         </message>
         <message>
-            <source>The model may read files in the folder, list and search them, load skills and call MCP tools. Writing files and running commands always ask you first.</source>
-            <translation>모델이 폴더의 파일을 읽고, 목록과 검색을 하고, 스킬을 불러오고, MCP 도구를 부를 수 있습니다. 파일 쓰기와 명령 실행은 항상 먼저 묻습니다.</translation>
-        </message>
-        <message>
             <source>Save Chat History</source>
             <translation>대화 기록 저장</translation>
         </message>
@@ -13435,10 +14005,6 @@ Requires %1</source>
         <message>
             <source>AI tools that run in the terminal (AI: Open … in Terminal): name, command, and the command that installs it.</source>
             <translation>터미널에서 실행하는 AI 도구(AI: 터미널에서 … 열기): 이름, 명령, 설치 명령.</translation>
-        </message>
-        <message>
-            <source>Model id used for Claude inline suggestions, e.g. a Haiku model for speed. Empty uses the model chosen for Anthropic in the AI chat.</source>
-            <translation>Claude 인라인 제안에 쓰는 모델 id(예: 빠른 Haiku 모델). 비워 두면 AI 채팅에서 Anthropic용으로 고른 모델을 씁니다.</translation>
         </message>
         <message>
             <source>Longest Line to Highlight</source>
@@ -13675,10 +14241,6 @@ Requires %1</source>
         <message>
             <source>Tab Width</source>
             <translation>탭 너비</translation>
-        </message>
-        <message>
-            <source>How wide editor tabs are.</source>
-            <translation>에디터 탭의 너비입니다.</translation>
         </message>
         <message>
             <source>Fit the title</source>
@@ -16605,22 +17167,6 @@ Requires %1</source>
             <translation>AI 인라인 제안</translation>
         </message>
         <message>
-            <source>Ask an AI model for inline suggestions as well. Claude sends the code around the caret to Anthropic; Ollama runs a model on this computer.</source>
-            <translation>AI 모델에도 인라인 제안을 요청합니다. Claude는 커서 주변 코드를 Anthropic으로 보내고, Ollama는 이 컴퓨터에서 모델을 실행합니다.</translation>
-        </message>
-        <message>
-            <source>Claude (Anthropic API)</source>
-            <translation>Claude(Anthropic API)</translation>
-        </message>
-        <message>
-            <source>Ollama (local model)</source>
-            <translation>Ollama(로컬 모델)</translation>
-        </message>
-        <message>
-            <source>Claude Model</source>
-            <translation>Claude 모델</translation>
-        </message>
-        <message>
             <source>Ollama Address</source>
             <translation>Ollama 주소</translation>
         </message>
@@ -16631,10 +17177,6 @@ Requires %1</source>
         <message>
             <source>Ollama Model</source>
             <translation>Ollama 모델</translation>
-        </message>
-        <message>
-            <source>A code model that supports fill-in-the-middle, installed with 'ollama pull'.</source>
-            <translation>중간 채우기(FIM)를 지원하는 코드 모델이며 'ollama pull'로 설치합니다.</translation>
         </message>
         <message>
             <source>AI Suggestion Delay</source>
@@ -17159,6 +17701,286 @@ Requires %1</source>
         <message>
             <source>Ask before an extension uses the network, runs programs or touches files outside the workspace. Off grants the permissions an extension declares.</source>
             <translation>확장이 네트워크를 쓰거나, 프로그램을 실행하거나, 작업 영역 밖의 파일을 건드리기 전에 묻습니다. 끄면 확장이 선언한 권한을 허용합니다.</translation>
+        </message>
+        <message>
+            <source>Autocomplete</source>
+            <translation>자동완성</translation>
+        </message>
+        <message>
+            <source>Turn automatic completion on or off as a whole: the suggestion list while typing, ghost text (local, engine, language server, extension and AI) and Tab completion. When off, Ctrl+Space and Alt+\ still ask on request, and Tab only expands snippets.</source>
+            <translation>자동완성 전체를 켜거나 끕니다: 입력 중 제안 목록, 고스트 텍스트(로컬, 엔진, 언어 서버, 확장, AI), Tab 자동완성. 꺼도 Ctrl+Space와 Alt+\로 직접 요청할 수 있고, Tab은 스니펫만 펼칩니다.</translation>
+        </message>
+        <message>
+            <source>Offline Hover Information</source>
+            <translation>오프라인 호버 정보</translation>
+        </message>
+        <message>
+            <source>Without a language server, hovering a name shows its declaration, inferred type and doc comment from the offline completion engine.</source>
+            <translation>언어 서버가 없을 때 이름에 마우스를 올리면 오프라인 자동완성 엔진이 선언, 추론 타입, 문서 주석을 보여 줍니다.</translation>
+        </message>
+        <message>
+            <source>Problems on Hover</source>
+            <translation>호버에 문제 표시</translation>
+        </message>
+        <message>
+            <source>Hovering code with an error or warning shows the message at the top of the hover.</source>
+            <translation>오류나 경고가 있는 코드에 마우스를 올리면 호버 맨 위에 메시지를 보여 줍니다.</translation>
+        </message>
+        <message>
+            <source>Short Documentation on Hover</source>
+            <translation>호버에 짧은 문서</translation>
+        </message>
+        <message>
+            <source>Show only the first paragraph of the documentation; the rest is cut.</source>
+            <translation>문서의 첫 문단만 보여 주고 나머지는 자릅니다.</translation>
+        </message>
+        <message>
+            <source>Hover Documentation Length</source>
+            <translation>호버 문서 길이</translation>
+        </message>
+        <message>
+            <source>The most characters of documentation a hover shows.</source>
+            <translation>호버에 보여 주는 문서의 최대 글자 수.</translation>
+        </message>
+        <message>
+            <source>Editor: Completion Engine</source>
+            <translation>편집기: 자동완성 엔진</translation>
+        </message>
+        <message>
+            <source>Offline Completion Engine</source>
+            <translation>오프라인 자동완성 엔진</translation>
+        </message>
+        <message>
+            <source>Complete names, members and whole lines from an analysis of the code (scopes, types, the project's declarations). Works offline, without AI or a language server.</source>
+            <translation>코드 분석(범위, 타입, 프로젝트의 선언)으로 이름, 멤버, 줄 전체를 완성합니다. AI나 언어 서버 없이 오프라인으로 동작합니다.</translation>
+        </message>
+        <message>
+            <source>Engine Suggestions in the List</source>
+            <translation>목록에 엔진 제안</translation>
+        </message>
+        <message>
+            <source>Add the engine's names, members and generated code to the suggestion list.</source>
+            <translation>엔진의 이름, 멤버, 생성 코드를 제안 목록에 넣습니다.</translation>
+        </message>
+        <message>
+            <source>Engine Ghost Text</source>
+            <translation>엔진 고스트 텍스트</translation>
+        </message>
+        <message>
+            <source>Show the engine's predictions of the rest of the line or the next lines as ghost text.</source>
+            <translation>줄의 나머지나 다음 줄에 대한 엔진의 예측을 고스트 텍스트로 보여 줍니다.</translation>
+        </message>
+        <message>
+            <source>Performance Profile</source>
+            <translation>성능 프로필</translation>
+        </message>
+        <message>
+            <source>How much work each completion may do. Auto picks from the computer's memory and lowers itself when completions get slow.</source>
+            <translation>자동완성 한 번에 얼마나 일할지 정합니다. 자동은 컴퓨터 메모리로 고르고, 느려지면 한 단계 낮춥니다.</translation>
+        </message>
+        <message>
+            <source>Auto</source>
+            <translation>자동</translation>
+        </message>
+        <message>
+            <source>Eco</source>
+            <translation>에코</translation>
+        </message>
+        <message>
+            <source>Balanced</source>
+            <translation>균형</translation>
+        </message>
+        <message>
+            <source>Full</source>
+            <translation>전체</translation>
+        </message>
+        <message>
+            <source>Ghost Text Confidence</source>
+            <translation>고스트 텍스트 신뢰도</translation>
+        </message>
+        <message>
+            <source>Predictions less certain than this are not shown as ghost text.</source>
+            <translation>이보다 확신이 낮은 예측은 고스트 텍스트로 보여 주지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Generate Code</source>
+            <translation>코드 생성</translation>
+        </message>
+        <message>
+            <source>Loops over collections, checks after nullable values and errors, switch cases, getters, setters, constructors and missing method bodies.</source>
+            <translation>컬렉션 반복, null 가능 값과 오류 뒤 검사, switch 분기, getter, setter, 생성자, 빠진 메서드 본문.</translation>
+        </message>
+        <message>
+            <source>Predict Lines</source>
+            <translation>줄 예측</translation>
+        </message>
+        <message>
+            <source>Predict a line written like an earlier one, and the next line of a sequence (fields, parameters, enum members).</source>
+            <translation>앞 줄과 같은 꼴의 줄과, 연속(필드, 매개변수, 열거형 멤버)의 다음 줄을 예측합니다.</translation>
+        </message>
+        <message>
+            <source>Similar Project Code</source>
+            <translation>프로젝트의 비슷한 코드</translation>
+        </message>
+        <message>
+            <source>Complete a line from lines in the project that start the same way.</source>
+            <translation>같은 시작을 가진 프로젝트의 줄로 줄을 완성합니다.</translation>
+        </message>
+        <message>
+            <source>Index the Project</source>
+            <translation>프로젝트 색인</translation>
+        </message>
+        <message>
+            <source>Read the declarations of every source file in the folder in the background, so names from other files complete. Kept in a cache between sessions.</source>
+            <translation>폴더의 모든 소스 파일 선언을 백그라운드에서 읽어 다른 파일의 이름도 완성합니다. 세션 사이에 캐시로 보관합니다.</translation>
+        </message>
+        <message>
+            <source>Excluded from the Index</source>
+            <translation>색인에서 제외</translation>
+        </message>
+        <message>
+            <source>Glob patterns of files and folders the index skips, e.g. *.generated.cpp, third_party. Build folders, node_modules and hidden folders are always skipped.</source>
+            <translation>색인이 건너뛸 파일·폴더의 glob 패턴(예: *.generated.cpp, third_party). 빌드 폴더, node_modules, 숨김 폴더는 항상 건너뜁니다.</translation>
+        </message>
+        <message>
+            <source>Tab Uses the Engine</source>
+            <translation>Tab에 엔진 사용</translation>
+        </message>
+        <message>
+            <source>Without a language server, Tab after a word completes it with the engine's best name.</source>
+            <translation>언어 서버가 없으면 단어 뒤 Tab이 엔진의 가장 좋은 이름으로 완성합니다.</translation>
+        </message>
+        <message>
+            <source>Learn from Choices</source>
+            <translation>선택에서 학습</translation>
+        </message>
+        <message>
+            <source>Rank higher what you accept and lower what you dismiss. Stored only on this computer; text that looks like a key or password is never stored.</source>
+            <translation>받아들인 것은 높게, 닫은 것은 낮게 순위를 매깁니다. 이 컴퓨터에만 저장하며 키나 비밀번호처럼 보이는 텍스트는 저장하지 않습니다.</translation>
+        </message>
+        <message>
+            <source>The model may read files in the folder, list and search them, write, edit and delete files, run commands, load skills and call MCP tools. What it may do without asking is set by the permissions below.</source>
+            <translation>모델이 폴더의 파일을 읽고 나열·검색하며, 파일을 쓰고 편집·삭제하고, 명령을 실행하고, 스킬을 불러오고, MCP 도구를 호출할 수 있습니다. 묻지 않고 할 수 있는 범위는 아래 권한으로 정합니다.</translation>
+        </message>
+        <message>
+            <source>Permission: Write Files</source>
+            <translation>권한: 파일 쓰기</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before creating or overwriting a file. Let RYTE judge: files in the open folder are written, files outside it or holding keys, settings or Git data still ask. Every change can be undone from the chat's Changes page.</source>
+            <translation>AI 채팅이 파일을 만들거나 덮어쓰기 전에 물을지 정합니다. RYTE가 판단: 열린 폴더 안의 파일은 바로 쓰고, 폴더 밖이나 키·설정·Git 데이터가 든 파일은 묻습니다. 모든 변경은 채팅의 변경 페이지에서 되돌릴 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Let RYTE judge the risk</source>
+            <translation>RYTE가 위험도 판단</translation>
+        </message>
+        <message>
+            <source>Allow all</source>
+            <translation>모두 허용</translation>
+        </message>
+        <message>
+            <source>Permission: Edit Files</source>
+            <translation>권한: 파일 편집</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before changing part of a file. Let RYTE judge works as for writing files.</source>
+            <translation>AI 채팅이 파일 일부를 바꾸기 전에 물을지 정합니다. RYTE가 판단은 파일 쓰기와 같습니다.</translation>
+        </message>
+        <message>
+            <source>Permission: Delete Files</source>
+            <translation>권한: 파일 삭제</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before deleting a file. Let RYTE judge deletes only files the AI created in the same chat.</source>
+            <translation>AI 채팅이 파일을 삭제하기 전에 물을지 정합니다. RYTE가 판단은 같은 채팅에서 AI가 만든 파일만 바로 삭제합니다.</translation>
+        </message>
+        <message>
+            <source>Permission: Run Commands</source>
+            <translation>권한: 명령 실행</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before running a command. Let RYTE judge runs read-only, build and test commands (git status, ls, cmake --build, npm test …) and asks for everything else; commands cannot be undone.</source>
+            <translation>AI 채팅이 명령을 실행하기 전에 물을지 정합니다. RYTE가 판단은 읽기·빌드·테스트 명령(git status, ls, cmake --build, npm test …)은 바로 실행하고 나머지는 묻습니다. 명령은 되돌릴 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Command Time Limit</source>
+            <translation>명령 시간 제한</translation>
+        </message>
+        <message>
+            <source>Seconds a command the AI runs may take before it is stopped.</source>
+            <translation>AI가 실행한 명령이 중지되기 전까지 걸릴 수 있는 초.</translation>
+        </message>
+        <message>
+            <source>Ask an AI model for inline suggestions (ghost text) as well, with any provider the AI chat can use, including your own in AI Providers. The code around the caret is sent to that provider; Ollama runs on this computer. AI: Choose Inline Suggestion Model… picks the provider and model from a list.</source>
+            <translation>AI 모델에게도 인라인 제안(고스트 텍스트)을 요청합니다. AI 채팅에서 쓸 수 있는 모든 제공자(AI 제공자에 직접 추가한 것 포함)를 고를 수 있습니다. 커서 주변 코드가 그 제공자로 전송되며, Ollama는 이 컴퓨터에서 실행됩니다. AI: 인라인 제안 모델 선택…에서 목록으로 제공자와 모델을 고릅니다.</translation>
+        </message>
+        <message>
+            <source>Same provider as the AI chat</source>
+            <translation>AI 채팅과 같은 제공자</translation>
+        </message>
+        <message>
+            <source>Anthropic (Claude)</source>
+            <translation>Anthropic (Claude)</translation>
+        </message>
+        <message>
+            <source>OpenAI</source>
+            <translation>OpenAI</translation>
+        </message>
+        <message>
+            <source>Google AI Studio (Gemini)</source>
+            <translation>Google AI Studio (Gemini)</translation>
+        </message>
+        <message>
+            <source>OpenRouter</source>
+            <translation>OpenRouter</translation>
+        </message>
+        <message>
+            <source>NVIDIA NIM</source>
+            <translation>NVIDIA NIM</translation>
+        </message>
+        <message>
+            <source>xAI (Grok)</source>
+            <translation>xAI (Grok)</translation>
+        </message>
+        <message>
+            <source>Ollama (this computer)</source>
+            <translation>Ollama (이 컴퓨터)</translation>
+        </message>
+        <message>
+            <source>AI Suggestion Model</source>
+            <translation>AI 제안 모델</translation>
+        </message>
+        <message>
+            <source>Model id for AI inline suggestions, separate from the chat's model (a small, fast model works best). Empty uses the model chosen for that provider in the AI chat.</source>
+            <translation>AI 인라인 제안에 쓸 모델 ID로, 채팅 모델과 따로 정합니다(작고 빠른 모델이 좋습니다). 비우면 AI 채팅에서 그 제공자에 고른 모델을 씁니다.</translation>
+        </message>
+        <message>
+            <source>Claude Model (Older Setting)</source>
+            <translation>Claude 모델 (이전 설정)</translation>
+        </message>
+        <message>
+            <source>Used for Claude inline suggestions when AI Suggestion Model is empty.</source>
+            <translation>AI 제안 모델이 비어 있을 때 Claude 인라인 제안에 씁니다.</translation>
+        </message>
+        <message>
+            <source>Ollama model for inline suggestions when AI Suggestion Model is empty. Code models that support fill-in-the-middle get the code after the caret too; other models are asked like a chat.</source>
+            <translation>AI 제안 모델이 비어 있을 때 인라인 제안에 쓸 Ollama 모델. fill-in-the-middle을 지원하는 코드 모델에는 커서 뒤 코드도 보내고, 다른 모델에는 채팅처럼 묻습니다.</translation>
+        </message>
+        <message>
+            <source>Reversing: Most Functions</source>
+            <translation>리버싱: 최대 함수 수</translation>
+        </message>
+        <message>
+            <source>The most functions the reversing view finds in one binary.</source>
+            <translation>리버싱 보기가 바이너리 하나에서 찾는 함수의 최대 수.</translation>
+        </message>
+        <message>
+            <source>How wide editor tabs are. With more tabs than fit, the tab bar scrolls (mouse wheel or the arrows); Shrink makes tabs narrower first.</source>
+            <translation>편집기 탭의 너비. 탭이 다 들어가지 않으면 탭 표시줄이 스크롤됩니다(마우스 휠이나 화살표). 많으면 줄이기는 먼저 탭을 좁힙니다.</translation>
+        </message>
+        <message>
+            <source>Shrink when crowded</source>
+            <translation>많으면 줄이기</translation>
         </message>
     </context>
     <context>

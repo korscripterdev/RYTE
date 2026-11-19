@@ -42,6 +42,8 @@ Os quatro botões no canto superior direito alternam a barra lateral principal (
 
 Arraste abas para reordená-las; tire uma da barra e solte em outro grupo para movê-la, ou na borda de um editor para dividir. Clique com o botão direito para Fechar, Fechar outros, Dividir à direita, Copiar caminho e Revelar no explorador. Um ponto (●) indica alterações não salvas. Ctrl+PgDown e Ctrl+PgUp trocam de aba; Ctrl+W fecha.
 
+Quando as abas não cabem, a barra rola (roda do mouse ou setas) e as abas mantêm o título completo; as bordas esmaecem onde há mais abas escondidas, e ▾ à direita lista todos os editores abertos. *Área de trabalho › Largura da aba › Encolher quando lotado* estreita as abas primeiro.
+
 Ctrl+K Ctrl+W fecha todos os editores e Ctrl+K U fecha os salvos. **Ctrl+Shift+T** reabre o último editor fechado. **Ctrl+R** (Abrir recente) lista pastas e arquivos recentes; Arquivo › Nova janela (Ctrl+Shift+N) abre outra janela.
 
 ## Locais recentes, abas de rascunho e alterações não salvas
@@ -278,11 +280,15 @@ As respostas chegam aos poucos. A IA pode ler, listar e pesquisar arquivos da pa
 
 *IA: Abrir Claude Code / Gemini CLI / Codex CLI no terminal* inicia essas ferramentas na pasta aberta e oferece instalá-las (com npm) quando faltam. *Configurações › IA › Recursos de IA* desativa todos os recursos de IA.
 
+**O que a IA pode fazer.** O botão de escudo define separadamente gravar, editar e excluir arquivos e executar comandos: **Perguntar sempre** (padrão), **Deixar o RYTE julgar o risco** (arquivos da pasta aberta e comandos de leitura, compilação e teste rodam; arquivos fora da pasta, chaves, configurações, dados do Git, excluir arquivos que a IA não criou e comandos arriscados continuam perguntando) ou **Permitir tudo** (um aviso pede confirmação). As mesmas configurações estão em *Configurações › IA › Permissões*.
+
+**O que a IA mudou.** O botão de divisão lista cada arquivo que a IA gravou, editou ou excluiu e cada comando que executou, neste chat ou em todos. Dê dois cliques em uma mudança para ver a comparação lado a lado; com o botão direito, desfaça uma mudança, tudo a partir daquela mensagem ou o chat inteiro (um arquivo que você alterou depois pergunta antes de ser sobrescrito), ou vá ao chat. O botão de terminal mostra os comandos do chat, em execução e concluídos, com a saída ao vivo e um botão Parar. O botão de salvar exporta o chat em Markdown ou JSON, com suas mudanças e comandos.
+
 ## Engenharia reversa
 
 *Arquivo › Engenharia reversa: abrir para engenharia reversa…* (ou o botão de CPU da barra de atividades, ou o botão do inspetor de binários) pede um arquivo e a CPU: x86 (16, 32 ou 64 bits), ARM, Thumb, ARM64, MIPS, RISC-V ou PowerPC. A arquitetura do cabeçalho já vem selecionada; arquivos sem cabeçalho (firmware, shellcode) são lidos como código bruto a partir do deslocamento 0.
 
-- As **funções** à esquerda vêm do ponto de entrada, dos símbolos e das exportações; filtre e clique em uma.
+- As **funções** à esquerda listam, como no IDA, todas as funções encontradas no binário: nome, segmento, endereço inicial, tamanho, blocos básicos e atributos (E entrada, X exportada, S símbolo, L folha, T thunk, N não retorna, R laços). Além do ponto de entrada, símbolos e exportações, o RYTE segue as chamadas e procura inícios de funções em segundo plano. Filtre por nome, endereço ou segmento, ordene por qualquer coluna e dê **dois cliques** (ou Enter) em uma função para ir ao seu código.
 - **Desmontagem** (Capstone) mostra cada bloco básico. Clique duas vezes num desvio ou chamada para segui-lo, **Esc** volta e **G** vai para um endereço ou nome.
 - **Grafo** (**Espaço**) desenha o fluxo de controle: verde é o desvio tomado, vermelho a continuação. Arraste para mover, Ctrl+roda para ampliar.
 - **Descompilar (F5)** transforma a função em C com o descompilador do Ghidra. Ele roda como um programa separado (`ryte-decompile`), então pode demorar um pouco em funções grandes e não consegue derrubar o RYTE. Tipos e nomes são palpites (`param_1`, `uVar1`), como no Ghidra.
@@ -393,7 +399,22 @@ Enquanto você digita, o RYTE mostra o que provavelmente vem a seguir como **tex
 
 As sugestões vêm do próprio código, sem internet: uma linha que repete um padrão próximo com os nomes trocados (com `user.age = 4;` acima, digitar `user.email =` sugere ` 4;`), blocos inteiros que se repetem e um pequeno modelo aprendido com os arquivos abertos. Servidores de linguagem que oferecem conclusões embutidas também são consultados.
 
-**Sugestões por IA (opcional)**: em Configurações › IA, escolha **Claude** (adicione uma chave com *IA: Definir chave de API…* ou defina ANTHROPIC_API_KEY; o código em volta do cursor é enviado à Anthropic) ou **Ollama** (um modelo de código no seu computador; nada sai dele). As sugestões da IA aparecem após uma breve pausa e vêm primeiro.
+**Sugestões por IA (opcional)**: *IA: Escolher modelo de sugestões embutidas…* (também no menu ⋯ do chat de IA) escolhe o provedor e o modelo das sugestões da IA, separados do chat: qualquer provedor do chat de IA (Anthropic, OpenAI, Google AI Studio, OpenRouter, NVIDIA NIM, xAI, Ollama ou um que você adicionou), com a lista de modelos carregada do provedor. Um modelo pequeno e rápido funciona melhor. O código ao redor do cursor é enviado a esse provedor; o Ollama roda no seu computador, e modelos de código com fill-in-the-middle recebem também o código após o cursor. As sugestões da IA aparecem após uma breve pausa e vêm primeiro.
+
+**Ligar ou desligar o preenchimento automático**: *Configurações › Editor: sugestões › Preenchimento automático* (ou *Alternar preenchimento automático* na paleta de comandos, ou as caixas do mesmo diálogo) desliga de uma vez a lista de sugestões ao digitar, o texto fantasma e a conclusão com Tab; Ctrl+Espaço e Alt+\\ continuam funcionando sob demanda.
+
+## Mecanismo de autocompletar offline
+
+Sem servidor de linguagem — e junto com um — o mecanismo de autocompletar do RYTE analisa o código: os escopos ao redor do cursor, os tipos declarados e inferidos, os membros de classes e contêineres padrão e as declarações de todos os arquivos da pasta (indexadas em segundo plano e guardadas em cache entre sessões). Funciona offline, sem IA nem GPU, e foi feito para notebooks comuns.
+
+- **Lista de sugestões**: primeiro as variáveis, parâmetros e membros visíveis, no topo os nomes cujo tipo combina (`int total = |` prefere variáveis int), declarações do projeto, palavras-chave. Depois de `.`, `->` ou `::`, só membros.
+- **Texto fantasma** (Tab aceita): a próxima linha de uma sequência (`to.x = from.x;` `to.y = from.y;` → `to.z = from.z;`), uma linha escrita como uma anterior com os nomes trocados, linhas do projeto que começam igual e código gerado: laços sobre coleções (`for` → `for (const auto &item : items) {`), verificações após valores que podem ser nulos e erros do Go (`if err != nil { return 0, err }`), `switch` sobre todos os valores de um enum, o valor do `return`, blocos `try`, getters, setters, construtores, a próxima atribuição de campo em um construtor e corpos de métodos C++ declarados no cabeçalho mas ainda não definidos (digite `Classe::`).
+- **Tab** depois de uma palavra a completa com o melhor nome do mecanismo quando não há servidor de linguagem.
+- **Hover**: sem servidor de linguagem, parar o mouse sobre um nome mostra sua declaração, o tipo inferido e o comentário de documentação; os problemas naquele ponto aparecem no topo.
+- Ele aprende quais sugestões você aceita e descarta (guardado só neste computador, nunca texto que pareça uma chave ou senha). *Autocompletar: Apagar sugestões aprendidas*, *Autocompletar: Mostrar estado do mecanismo* (perfil, índice, latência), *Autocompletar: Reconstruir índice do projeto*.
+- **Configurações › Editor: Mecanismo de autocompletar**: ligar ou desligar a lista, o texto fantasma, a geração de código, a previsão de linhas, o código do projeto e o aprendizado; confiança mínima do texto fantasma; arquivos fora do índice; perfil de desempenho (Automático escolhe Eco, Balanced ou Full conforme a memória e desce um nível quando fica lento).
+
+Linguagens: C, C++, Objective-C, Java, C#, Kotlin, Swift, Dart, PHP, JavaScript, TypeScript, Python e Rust são analisadas com tipos; Go, Lua e Ruby só com declarações; as demais linguagens usam autocompletar por palavras.
 
 ## Linguagens e snippets
 

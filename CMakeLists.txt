@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(RYTE
-	VERSION 0.20.0
+	VERSION 0.21.0
 	DESCRIPTION "RYTE - a fast, native code editor"
 	LANGUAGES C CXX)
 
@@ -143,6 +143,7 @@ if(APPLE)
 	list(APPEND RYTE_SOURCES ${RYTE_OBJC_SOURCES})
 endif()
 list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/exthost/")
+list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/completion/")
 if(NOT TARGET Qt6::WebEngineWidgets)
 	list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/web/")
 	message(STATUS "Qt WebEngine not found: HTML preview and web browser disabled")
@@ -158,6 +159,21 @@ endif()
 if(NOT TARGET Qt6::MultimediaWidgets)
 	list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/media/")
 	message(STATUS "Qt Multimedia not found: audio/video playback disabled")
+endif()
+
+# The offline completion engine: Qt Core only, so the unit tests and other front ends (the
+# terminal IDE through ryte_completion_c.h) can use it without the GUI.
+file(GLOB_RECURSE RYTE_COMPLETION_SOURCES CONFIGURE_DEPENDS
+	${CMAKE_CURRENT_SOURCE_DIR}/src/completion/*.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/completion/*.h)
+add_library(ryte_completion STATIC ${RYTE_COMPLETION_SOURCES})
+target_include_directories(ryte_completion PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(ryte_completion PUBLIC Qt6::Core Qt6::Concurrent)
+set_target_properties(ryte_completion PROPERTIES AUTOMOC ON)
+if(MSVC)
+	target_compile_options(ryte_completion PRIVATE /W3 /utf-8 /permissive- /FS)
+else()
+	target_compile_options(ryte_completion PRIVATE -Wall -Wextra -Wno-unused-parameter)
 endif()
 
 set(RYTE_RESOURCES ${CMAKE_CURRENT_SOURCE_DIR}/resources/ryte.qrc)
@@ -184,7 +200,7 @@ target_compile_definitions(ryte PRIVATE
 
 target_link_libraries(ryte PRIVATE
 	Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network Qt6::Svg Qt6::Concurrent
-	ryte_ksyntaxhighlighting)
+	ryte_ksyntaxhighlighting ryte_completion)
 
 # Syntax definitions are compiled in as resources and loaded by KSyntaxHighlighting.
 file(GLOB KSH_SYNTAX_FILES CONFIGURE_DEPENDS ${KSH_DIR}/syntax/*.xml)

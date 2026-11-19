@@ -440,6 +440,28 @@ bool AiProvider::isEnabled() const
 	return Settings::boolValue("ai.enabled") && Settings::stringValue("ai.inlineSuggest.provider") != QLatin1String("off");
 }
 
+QString AiProvider::providerId()
+{
+	QString id = Settings::stringValue("ai.inlineSuggest.provider");
+	if (id == QLatin1String("chat")) {
+		id = Settings::stringValue("ai.chat.provider");
+	}
+	return id == QLatin1String("off") ? QString() : id;
+}
+
+QString AiProvider::modelFor(const Ai::Provider &provider)
+{
+	QString model = Settings::stringValue("ai.inlineSuggest.model").trimmed();
+	// Older settings of the two providers inline suggestions supported before.
+	if (model.isEmpty() && provider.id == QLatin1String("anthropic")) {
+		model = Settings::stringValue("ai.anthropic.model").trimmed();
+	}
+	if (model.isEmpty() && provider.id == QLatin1String("ollama")) {
+		model = Settings::stringValue("ai.ollama.model").trimmed();
+	}
+	return model.isEmpty() ? provider.model : model;
+}
+
 void AiProvider::cancel(QObject *receiver)
 {
 	if (QPointer<QNetworkReply> reply = m_pending.take(receiver)) {
@@ -451,79 +473,120 @@ void AiProvider::complete(const QString &languageId, const QString &fileName, co
 	QObject *receiver, std::function<void(QString, QString)> callback)
 {
 	cancel(receiver);
-	const QString provider = Settings::stringValue("ai.inlineSuggest.provider");
-	QNetworkRequest request;
-	request.setTransferTimeout(20000);
-	request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
-	QJsonObject body;
-	bool anthropic = false;
-	if (provider == QLatin1String("anthropic")) {
-		anthropic = true;
-		// The same key and address as the AI chat's Anthropic provider (keychain, then ANTHROPIC_API_KEY).
-		const Ai::Provider claude = Ai::provider(QStringLiteral("anthropic"));
-		const QString key = Ai::apiKey(claude);
-		if (key.isEmpty()) {
-			callback(QString(), tr("Add an Anthropic API key with AI: Set API Key… (or set ANTHROPIC_API_KEY) to use Claude for inline suggestions."));
-			return;
-		}
-		QString model = Settings::stringValue("ai.anthropic.model").trimmed();
-		if (model.isEmpty()) {
-			model = claude.model;
-		}
-		if (model.isEmpty()) {
-			callback(QString(), tr("Choose a Claude model in Settings › AI › Claude Model."));
-			return;
-		}
-		request.setUrl(QUrl((claude.baseUrl.isEmpty() ? QStringLiteral("https://api.anthropic.com") : claude.baseUrl) + QStringLiteral("/v1/messages")));
-		request.setRawHeader("x-api-key", key.toUtf8());
-		request.setRawHeader("anthropic-version", "2023-06-01");
-		const QString system = QStringLiteral(
-			"You are the inline code completion engine of a code editor. Reply with only the exact text to insert at the cursor - "
-			"no explanation, no code fences, and do not repeat code that is already before or after the cursor. "
-			"Prefer finishing the current statement or a few lines; never more than 12 lines. If nothing fits, reply with an empty message.");
-		const QString user = QStringLiteral("File: %1 (language: %2)\n\n<before_cursor>\n%3</before_cursor>\n<after_cursor>\n%4</after_cursor>\n\n"
-											"Write the text that belongs at the cursor, between before_cursor and after_cursor.")
-								 .arg(fileName, languageId, prefix, suffix);
-		body = QJsonObject {
-			{ "model", model },
-			{ "max_tokens", 4000 },
-			{ "system", system },
-			{ "messages", QJsonArray { QJsonObject { { "role", "user" }, { "content", user } } } },
-		};
+	const QString id = providerId();
+	if (id.isEmpty()) {
+		callback(QString(), QString());
+		return;
+	}
+	// Any provider the AI chat can use (built-in or added in Settings › AI › AI Providers),
+	// with its own key, and a model of its own for suggestions.
+	Ai::Provider provider = Ai::provider(id);
+	if (provider.id != id) {
+		callback(QString(), tr("The AI provider \"%1\" chosen for inline suggestions is not in Settings › AI › AI Providers.").arg(id));
+		return;
+	}
+	provider.model = modelFor(provider);
+	if (provider.model.isEmpty()) {
+		callback(QString(), tr("Choose a model for AI inline suggestions with AI: Choose Inline Suggestion Model…"));
+		return;
+	}
+	if (provider.needsKey && Ai::apiKey(provider).isEmpty()) {
+		callback(QString(), tr("Add an API key for %1 with AI: Set API Key… (or set %2) to use it for inline suggestions.").arg(provider.name, provider.keyEnv));
+		return;
+	}
+	if (provider.id == QLatin1String("ollama")) {
+		completeWithOllama(provider, languageId, fileName, prefix, suffix, receiver, std::move(callback));
+		return;
+	}
+	completeWithChat(provider, languageId, fileName, prefix, suffix, receiver, std::move(callback));
+}
+
+void AiProvider::completeWithChat(const Ai::Provider &provider, const QString &languageId, const QString &fileName, const QString &prefix,
+	const QString &suffix, QObject *receiver, Callback callback)
+{
+	const QString system = QStringLiteral(
+		"You are the inline code completion engine of a code editor. Reply with only the exact text to insert at the cursor - "
+		"no explanation, no code fences, and do not repeat code that is already before or after the cursor. "
+		"Prefer finishing the current statement or a few lines; never more than 12 lines. If nothing fits, reply with an empty message.");
+	const QString user = QStringLiteral("File: %1 (language: %2)\n\n<before_cursor>\n%3</before_cursor>\n<after_cursor>\n%4</after_cursor>\n\n"
+										"Write the text that belongs at the cursor, between before_cursor and after_cursor.")
+							 .arg(fileName, languageId, prefix, suffix);
+	Ai::Message message;
+	message.role = QStringLiteral("user");
+	message.text = user;
+	Ai::Options options;
+	options.system = system;
+	options.stream = false;
+	options.maxTokens = provider.kind == Ai::Kind::Anthropic ? 4000 : 2000;
+	QJsonObject body = Ai::requestBody(provider, { message }, {}, options);
+	QNetworkRequest request = Ai::networkRequest(provider, Ai::chatPath(provider.kind));
+	if (provider.kind == Ai::Kind::Anthropic) {
 		// Current Opus / Sonnet / Fable models: keep latency down and fall back when a request is declined.
-		const bool effortModel = model.startsWith(QLatin1String("claude-opus-")) || model.startsWith(QLatin1String("claude-sonnet-"))
-			|| model.startsWith(QLatin1String("claude-fable-"));
-		if (effortModel) {
-			body["output_config"] = QJsonObject { { "effort", "low" } };
+		const QString &model = provider.model;
+		if (model.startsWith(QLatin1String("claude-opus-")) || model.startsWith(QLatin1String("claude-sonnet-"))
+			|| model.startsWith(QLatin1String("claude-fable-"))) {
+			body[QStringLiteral("output_config")] = QJsonObject { { "effort", "low" } };
 		}
 		if (model == QLatin1String("claude-opus-5-5") || model == QLatin1String("claude-opus-5") || model == QLatin1String("claude-fable-5-1")
 			|| model == QLatin1String("claude-sonnet-5-5")) {
 			request.setRawHeader("anthropic-beta", "server-side-fallback-2026-07-01");
-			body["fallbacks"] = QStringLiteral("default");
+			body[QStringLiteral("fallbacks")] = QStringLiteral("default");
 		}
-	} else if (provider == QLatin1String("ollama")) {
-		QString base = Settings::stringValue("ai.ollama.url").trimmed();
-		while (base.endsWith(QLatin1Char('/'))) {
-			base.chop(1);
-		}
-		request.setUrl(QUrl(base + QStringLiteral("/api/generate")));
-		body = QJsonObject {
-			{ "model", Settings::stringValue("ai.ollama.model") },
-			{ "prompt", prefix },
-			{ "suffix", suffix },
-			{ "stream", false },
-			{ "raw", false },
-			{ "options", QJsonObject { { "temperature", 0.2 }, { "num_predict", 160 } } },
-		};
-	} else {
-		callback(QString(), QString());
-		return;
 	}
-	emit statusChanged(tr("Asking %1…").arg(anthropic ? QStringLiteral("Claude") : QStringLiteral("Ollama")));
+	const Ai::Kind kind = provider.kind;
+	send(request, body, provider.name, receiver, std::move(callback), [kind](const QByteArray &bytes) {
+		bool refused = false;
+		const QString text = Ai::answerText(kind, bytes, &refused);
+		return refused ? QString() : text;
+	});
+}
+
+void AiProvider::completeWithOllama(const Ai::Provider &provider, const QString &languageId, const QString &fileName, const QString &prefix,
+	const QString &suffix, QObject *receiver, Callback callback)
+{
+	// Ollama's own API fills in the middle (prefix and suffix) with code models that support it.
+	QString base = Settings::stringValue("ai.ollama.url").trimmed();
+	while (base.endsWith(QLatin1Char('/'))) {
+		base.chop(1);
+	}
+	QNetworkRequest request(QUrl(base + QStringLiteral("/api/generate")));
+	request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
+	const QJsonObject body {
+		{ "model", provider.model },
+		{ "prompt", prefix },
+		{ "suffix", suffix },
+		{ "stream", false },
+		{ "raw", false },
+		{ "options", QJsonObject { { "temperature", 0.2 }, { "num_predict", 160 } } },
+	};
+	QPointer<AiProvider> self(this);
+	QPointer<QObject> guard(receiver);
+	auto chat = [self, guard, provider, languageId, fileName, prefix, suffix, receiver, callback]() {
+		if (self && guard) {
+			self->completeWithChat(provider, languageId, fileName, prefix, suffix, receiver, callback);
+		}
+	};
+	send(request, body, provider.name, receiver, callback,
+		[](const QByteArray &bytes) { return QJsonDocument::fromJson(bytes).object().value(QStringLiteral("response")).toString(); },
+		[chat](const QString &error) {
+			// Chat models without fill-in-the-middle: ask through the chat API instead.
+			if (error.contains(QLatin1String("insert"), Qt::CaseInsensitive) || error.contains(QLatin1String("suffix"), Qt::CaseInsensitive)) {
+				chat();
+				return true;
+			}
+			return false;
+		});
+}
+
+void AiProvider::send(QNetworkRequest request, const QJsonObject &body, const QString &name, QObject *receiver, Callback callback,
+	std::function<QString(const QByteArray &)> parse, std::function<bool(const QString &)> retry)
+{
+	request.setTransferTimeout(20000);
+	emit statusChanged(tr("Asking %1…").arg(name));
 	QNetworkReply *reply = m_network->post(request, QJsonDocument(body).toJson(QJsonDocument::Compact));
 	m_pending.insert(receiver, reply);
 	QPointer<QObject> guard(receiver);
-	connect(reply, &QNetworkReply::finished, this, [this, reply, guard, receiver, callback, anthropic] {
+	connect(reply, &QNetworkReply::finished, this, [this, reply, guard, receiver, callback, parse, retry] {
 		reply->deleteLater();
 		if (m_pending.value(receiver) == reply) {
 			m_pending.remove(receiver);
@@ -532,27 +595,18 @@ void AiProvider::complete(const QString &languageId, const QString &fileName, co
 		if (!guard || reply->error() == QNetworkReply::OperationCanceledError) {
 			return;
 		}
-		const QJsonObject o = QJsonDocument::fromJson(reply->readAll()).object();
+		const QByteArray bytes = reply->readAll();
 		if (reply->error() != QNetworkReply::NoError) {
-			const QString message = o.value("error").toObject().value("message").toString(o.value("error").toString(reply->errorString()));
-			callback(QString(), message);
+			QString message = Ai::errorMessage(bytes);
+			if (message.isEmpty()) {
+				message = reply->errorString();
+			}
+			if (!(retry && retry(message))) {
+				callback(QString(), message);
+			}
 			return;
 		}
-		QString text;
-		if (anthropic) {
-			if (o.value("stop_reason").toString() == QLatin1String("refusal")) {
-				callback(QString(), QString());
-				return;
-			}
-			for (const QJsonValue &block : o.value("content").toArray()) {
-				if (block.toObject().value("type").toString() == QLatin1String("text")) {
-					text += block.toObject().value("text").toString();
-				}
-			}
-		} else {
-			text = o.value("response").toString();
-		}
-		callback(text, QString());
+		callback(parse(bytes), QString());
 	});
 }
 

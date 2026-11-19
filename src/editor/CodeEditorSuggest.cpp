@@ -1,4 +1,5 @@
 // IntelliSense (the suggest widget) and inline suggestions (ghost text).
+#include "editor/CompletionBridge.h"
 #include "editor/CodeEditor.h"
 
 #include "core/Hangul.h"
@@ -107,6 +108,7 @@ void CodeEditor::setupSuggest()
 	connect(&m_inlineTimer, &QTimer::timeout, this, [this] { requestInlineSuggest(false); });
 	m_aiTimer.setSingleShot(true);
 	connect(&m_aiTimer, &QTimer::timeout, this, [this] { requestAiSuggest(); });
+	connect(&CompletionBridge::service(), &Completion::CompletionService::completed, this, &CodeEditor::engineResult);
 	registerEditor(true);
 }
 
@@ -127,6 +129,9 @@ void CodeEditor::dismissSuggest()
 	}
 	m_snippetChoice = false;
 	m_pathMode = false;
+	if (!m_engineOpening) {
+		m_engineList.ticket = -1; // dismissed: a late engine answer must not reopen it
+	}
 	if (m_ghost.preview) {
 		clearGhost();
 	}
@@ -432,6 +437,9 @@ void CodeEditor::completeWith(const QList<SuggestWidget::Entry> &extensionEntrie
 {
 	const QTextCursor caret = textCursor();
 	const QString prefix = wordPrefix();
+	// After "x." / "x->" / "X::" only members belong in the list, not snippets.
+	const QString beforeWord = caret.block().text().left(caret.positionInBlock() - int(prefix.size()));
+	const bool memberAccess = beforeWord.endsWith(QLatin1Char('.')) || beforeWord.endsWith(QLatin1String("->")) || beforeWord.endsWith(QLatin1String("::"));
 	if (m_lsp && m_lsp->isReady() && !m_filePath.isEmpty()) {
 		if (m_changeTimer.isActive()) {
 			m_changeTimer.stop();
@@ -441,7 +449,7 @@ void CodeEditor::completeWith(const QList<SuggestWidget::Entry> &extensionEntrie
 		const QStringList triggers = m_lsp->completionTriggerCharacters();
 		m_lsp->requestCompletionList(m_filePath, caret.blockNumber(), caret.positionInBlock(),
 			triggers.contains(triggerCharacter) ? triggerCharacter : QString(),
-			[self, requestId, explicitRequest, extensionEntries, extensionIncomplete](QList<LspCompletionItem> items, bool incomplete) {
+			[self, requestId, explicitRequest, extensionEntries, extensionIncomplete, memberAccess](QList<LspCompletionItem> items, bool incomplete) {
 				if (!self || requestId != self->m_completionRequest) {
 					return;
 				}
@@ -454,21 +462,25 @@ void CodeEditor::completeWith(const QList<SuggestWidget::Entry> &extensionEntrie
 					entries << e;
 				}
 				const bool serverHasItems = !items.isEmpty() || !extensionEntries.isEmpty();
-				entries += self->snippetEntries();
+				if (!memberAccess) {
+					entries += self->snippetEntries();
+				}
 				if (!serverHasItems && Settings::boolValue("editor.wordBasedSuggestions")) {
 					entries += self->wordEntries(self->wordPrefix());
 				}
-				self->openSuggest(entries, explicitRequest, serverHasItems);
+				self->openSuggestWithEngine(entries, explicitRequest, serverHasItems, requestId);
 			});
 		return;
 	}
 	m_suggestIncomplete = extensionIncomplete;
 	QList<SuggestWidget::Entry> entries = extensionEntries;
-	entries += snippetEntries();
+	if (!memberAccess) {
+		entries += snippetEntries();
+	}
 	if (extensionEntries.isEmpty() || Settings::boolValue("editor.wordBasedSuggestions")) {
 		entries += wordEntries(prefix);
 	}
-	openSuggest(entries, explicitRequest, !extensionEntries.isEmpty());
+	openSuggestWithEngine(entries, explicitRequest, !extensionEntries.isEmpty(), requestId);
 }
 
 void CodeEditor::showCompletions(const QList<LspCompletionItem> &items, const QString &prefix, bool explicitRequest)
@@ -567,6 +579,9 @@ bool CodeEditor::handleSuggestKey(QKeyEvent *event)
 	}
 	const Qt::KeyboardModifiers mods = event->modifiers() & ~Qt::KeypadModifier;
 	const int key = event->key();
+	if (mods == Qt::NoModifier && (key == Qt::Key_Up || key == Qt::Key_Down || key == Qt::Key_PageUp || key == Qt::Key_PageDown)) {
+		m_suggestNavigated = true; // late engine results no longer reorder the list
+	}
 	if (mods == Qt::NoModifier) {
 		switch (key) {
 		case Qt::Key_Up:
@@ -656,6 +671,9 @@ void CodeEditor::acceptSuggestion()
 			++i;
 		}
 		end = caret.block().position() + i;
+	}
+	if (e.source == QLatin1String("engine") && acceptEngineEntry(e, start, end)) {
+		return;
 	}
 	// Cursors follow the text while the edits are made.
 	QTextCursor range(document());
@@ -798,6 +816,7 @@ void CodeEditor::clearGhost()
 		return;
 	}
 	m_ghost = Ghost();
+	m_ghostEngine.clear();
 	viewport()->update();
 }
 
@@ -819,7 +838,8 @@ void CodeEditor::cycleInlineSuggestion(int direction)
 
 void CodeEditor::scheduleInlineSuggest()
 {
-	if (!Settings::boolValue("editor.inlineSuggest.enabled") || isReadOnly() || textCursor().hasSelection() || !m_extraCursors.isEmpty()) {
+	if (!Settings::boolValue("editor.autocomplete.enabled") || !Settings::boolValue("editor.inlineSuggest.enabled") || isReadOnly()
+		|| textCursor().hasSelection() || !m_extraCursors.isEmpty()) {
 		return;
 	}
 	m_inlineTimer.start(qMax(0, Settings::intValue("editor.inlineSuggest.delay")));
@@ -871,6 +891,7 @@ void CodeEditor::requestInlineSuggest(bool explicitRequest)
 	} else if (explicitRequest) {
 		clearGhost();
 	}
+	requestEngineInline(explicitRequest, serial, position);
 	if (explicitRequest && InlineCompletion::AiProvider::instance().isEnabled()) {
 		requestAiSuggest();
 	}
@@ -1019,6 +1040,7 @@ bool CodeEditor::handleGhostKey(QKeyEvent *event)
 		return true;
 	}
 	if (mods == Qt::NoModifier && key == Qt::Key_Escape) {
+		engineGhostDismissed();
 		clearGhost();
 		++m_inlineSerial;
 		return true;
@@ -1043,9 +1065,15 @@ void CodeEditor::acceptGhost(int mode)
 	}
 	m_ghostAccepting = true;
 	QTextCursor c = textCursor();
+	const int insertedAt = c.position();
 	c.insertText(part);
 	setTextCursor(c);
 	m_ghostAccepting = false;
+	if (mode == 0) {
+		engineGhostAccepted(text, insertedAt);
+		clearGhost();
+		return;
+	}
 	const QString rest = text.mid(part.size());
 	if (rest.isEmpty()) {
 		clearGhost();

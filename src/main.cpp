@@ -101,7 +101,11 @@ int main(int argc, char *argv[])
 	QApplication::setOrganizationName(QStringLiteral("korscripterdev"));
 	QApplication::setOrganizationDomain(QStringLiteral("github.com/korscripterdev"));
 	QApplication::setApplicationVersion(QStringLiteral(RYTE_VERSION));
+#ifndef Q_OS_MACOS
+	// The bare logo (title bars, Windows taskbar, Linux docks). On macOS this would
+	// also replace the Dock icon, which keeps the bundle's rounded icon (ryte.icns).
 	QApplication::setWindowIcon(QIcon(QStringLiteral(":/icons/app-256.png")));
+#endif
 	QApplication::setStyle(new RyteStyle);
 	Fonts::registerBundled();
 	Settings::load();
@@ -191,12 +195,14 @@ int main(int argc, char *argv[])
 		return 0;
 	}
 
-	// Only the logo while the window is built (sessions, extensions, fonts).
+	// Only the logo, large and without a background, while the window is built (sessions, extensions, fonts).
 	std::unique_ptr<QSplashScreen> splash;
 	if (!testRun) {
-		QPixmap logo(QStringLiteral(":/icons/app-256.png"));
-		logo.setDevicePixelRatio(2.0); // 128 points, sharp on Retina
-		splash = std::make_unique<QSplashScreen>(logo, Qt::WindowStaysOnTopHint);
+		const qreal dpr = app.devicePixelRatio();
+		const QImage mark(QStringLiteral(":/icons/logo-mark.png"));
+		QPixmap logo = QPixmap::fromImage(mark.scaledToWidth(int(320 * dpr), Qt::SmoothTransformation));
+		logo.setDevicePixelRatio(dpr); // 320 points wide
+		splash = std::make_unique<QSplashScreen>(logo, Qt::WindowStaysOnTopHint | Qt::FramelessWindowHint);
 		splash->setAttribute(Qt::WA_TranslucentBackground);
 		splash->show();
 		app.processEvents();

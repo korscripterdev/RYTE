@@ -34,13 +34,17 @@ QString relativeDate(const QDateTime &time)
 {
 	const qint64 secs = time.secsTo(QDateTime::currentDateTime());
 	if (secs < 3600) {
-		return QCoreApplication::translate("GitGraphView", "%n minute(s) ago", nullptr, int(qMax<qint64>(1, secs / 60)));
+		// Computed outside the call: lupdate 6.8 never finishes on a template argument inside translate().
+		const int minutes = int(qMax(qint64(1), secs / 60));
+		return QCoreApplication::translate("GitGraphView", "%n minute(s) ago", nullptr, minutes);
 	}
 	if (secs < 86400) {
-		return QCoreApplication::translate("GitGraphView", "%n hour(s) ago", nullptr, int(secs / 3600));
+		const int count = int(secs / 3600); // outside the call: lupdate 6.8 hangs on '/' in translate()'s count
+		return QCoreApplication::translate("GitGraphView", "%n hour(s) ago", nullptr, count);
 	}
 	if (secs < 86400 * 30) {
-		return QCoreApplication::translate("GitGraphView", "%n day(s) ago", nullptr, int(secs / 86400));
+		const int count = int(secs / 86400); // outside the call: lupdate 6.8 hangs on '/' in translate()'s count
+		return QCoreApplication::translate("GitGraphView", "%n day(s) ago", nullptr, count);
 	}
 	return QLocale().toString(time.date(), QLocale::ShortFormat);
 }

@@ -1,3 +1,4 @@
+#include "editor/CompletionBridge.h"
 #include "editor/CodeEditorTab.h"
 
 #include "core/Diagnostics.h"
@@ -794,6 +795,7 @@ bool CodeEditorTab::save()
 			lsp->saveDocument(m_path);
 		}
 		m_gitTimer.start();
+		CompletionBridge::fileSaved(m_path, m_editor->toPlainText());
 	}
 	return ok;
 }

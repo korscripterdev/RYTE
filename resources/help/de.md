@@ -42,6 +42,8 @@ Die vier Schaltflächen oben rechts blenden die primäre Seitenleiste (Strg+B), 
 
 Tabs lassen sich per Ziehen umsortieren; aus der Tableiste auf eine andere Gruppe gezogen wandern sie dorthin, an den Rand eines Editors gezogen teilen sie ihn. Rechtsklick: Schließen, Andere schließen, Rechts teilen, Pfad kopieren und Im Explorer anzeigen. Ein Punkt (●) markiert ungespeicherte Änderungen. Strg+Bild ab und Strg+Bild auf wechseln, Strg+W schließt.
 
+Passen nicht alle Tabs, scrollt die Tableiste (Mausrad oder Pfeile) und die Tabs behalten ihre vollen Titel; die Ränder blenden aus, wo weitere Tabs verborgen sind, und ▾ rechts listet alle geöffneten Editoren. *Workbench › Tabbreite › Bei Platzmangel verkleinern* macht Tabs zuerst schmaler.
+
 Ctrl+K Ctrl+W schließt alle Editoren, Ctrl+K U die gespeicherten. **Ctrl+Shift+T** öffnet den zuletzt geschlossenen Editor erneut. **Ctrl+R** (Zuletzt geöffnet) listet zuletzt verwendete Ordner und Dateien; Datei › Neues Fenster (Ctrl+Shift+N) öffnet ein weiteres Fenster.
 
 ## Letzte Orte, Notiz-Tabs und ungespeicherte Änderungen
@@ -278,11 +280,15 @@ Antworten erscheinen fortlaufend. Die KI darf Dateien im offenen Ordner lesen, a
 
 *KI: Claude Code / Gemini CLI / Codex CLI im Terminal öffnen* startet diese Werkzeuge im offenen Ordner und bietet an, sie (mit npm) zu installieren, wenn sie fehlen. *Einstellungen › KI › KI-Funktionen* schaltet alle KI-Funktionen aus.
 
+**Was die KI darf.** Der Schild-Knopf legt getrennt für Dateien schreiben, Dateien bearbeiten, Dateien löschen und Befehle ausführen fest: **Jedes Mal fragen** (Standard), **RYTE schätzt das Risiko ein** (Dateien im geöffneten Ordner sowie lesende, Build- und Test-Befehle laufen; Dateien außerhalb des Ordners, Schlüssel, Einstellungen, Git-Daten, das Löschen nicht von der KI erstellter Dateien und riskante Befehle fragen weiterhin) oder **Alles erlauben** (eine Warnung fragt nach). Dieselben Einstellungen stehen unter *Einstellungen › KI › Berechtigungen*.
+
+**Was die KI geändert hat.** Der Teilen-Knopf listet jede Datei, die die KI geschrieben, bearbeitet oder gelöscht hat, und jeden Befehl, den sie ausgeführt hat – für diesen oder alle Chats. Doppelklick auf eine Änderung zeigt einen Vergleich nebeneinander; per Rechtsklick lässt sich eine Änderung, alles ab dieser Nachricht oder der ganze Chat rückgängig machen (eine seitdem von dir geänderte Datei fragt vor dem Überschreiben) oder zum Chat springen. Der Terminal-Knopf zeigt die Befehle des Chats, laufende und beendete, mit Live-Ausgabe und Stopp-Knopf. Der Speichern-Knopf exportiert den Chat samt Änderungen und Befehlen als Markdown oder JSON.
+
 ## Reverse Engineering
 
 *Datei › Reverse Engineering: für Reverse Engineering öffnen…* (oder die CPU-Schaltfläche in der Aktivitätsleiste oder die Schaltfläche im Binär-Inspektor) fragt nach einer Datei und der CPU: x86 (16, 32 oder 64 Bit), ARM, Thumb, ARM64, MIPS, RISC-V oder PowerPC. Die Architektur aus dem Header ist vorausgewählt; Dateien ohne Header (Firmware, Shellcode) werden ab Offset 0 als roher Code gelesen.
 
-- Die **Funktionen** links stammen aus Einstiegspunkt, Symbolen und Exporten; filtern und anklicken.
+- Die **Funktionen** links zeigen wie in IDA jede im Binary gefundene Funktion: Name, Segment, Startadresse, Länge, Basisblöcke und Attribute (E Einstieg, X exportiert, S Symbol, L Blatt, T Thunk, N kehrt nicht zurück, R Schleifen). Neben Einstiegspunkt, Symbolen und Exporten folgt RYTE im Hintergrund den Aufrufen und sucht Funktionsanfänge. Nach Name, Adresse oder Segment filtern, nach jeder Spalte sortieren und eine Funktion **doppelklicken** (oder Enter), um zu ihrem Code zu springen.
 - **Disassembly** (Capstone) zeigt jeden Basisblock. Doppelklick auf einen Sprung oder Aufruf folgt ihm, **Esc** geht zurück, **G** springt zu einer Adresse oder einem Namen.
 - **Graph** (**Leertaste**) zeichnet den Kontrollfluss: grün ist der genommene Sprung, rot der Durchlauf. Ziehen verschiebt, Strg+Mausrad zoomt.
 - **Dekompilieren (F5)** macht mit Ghidras Decompiler C aus der Funktion. Er läuft als eigenes Programm (`ryte-decompile`), kann bei großen Funktionen einen Moment dauern und RYTE nicht abstürzen lassen. Typen und Namen sind Schätzungen (`param_1`, `uVar1`), wie in Ghidra.
@@ -393,7 +399,22 @@ Beim Tippen zeigt RYTE, was wahrscheinlich als Nächstes kommt, als **grauen Gei
 
 Die Vorschläge stammen aus dem Code selbst — ohne Internet: eine Zeile, die ein nahes Muster mit geänderten Namen wiederholt (mit `user.age = 4;` darüber schlägt `user.email =` ` 4;` vor), ganze Blöcke, die sich wiederholen, und ein kleines Modell, das aus den geöffneten Dateien lernt. Sprachserver mit Inline-Vervollständigung werden ebenfalls gefragt.
 
-**KI-Vorschläge (optional)**: Wähle unter Einstellungen › KI **Claude** (Schlüssel mit *KI: API-Schlüssel festlegen…* hinzufügen oder ANTHROPIC_API_KEY setzen; der Code um den Cursor wird an Anthropic gesendet) oder **Ollama** (ein Code-Modell auf deinem Computer; nichts verlässt ihn). KI-Vorschläge erscheinen nach einer kurzen Pause und stehen an erster Stelle.
+**KI-Vorschläge (optional)**: *KI: Modell für Inline-Vorschläge wählen…* (auch im ⋯-Menü des KI-Chats) wählt Anbieter und Modell für KI-Vorschläge getrennt vom Chat: jeder Anbieter des KI-Chats (Anthropic, OpenAI, Google AI Studio, OpenRouter, NVIDIA NIM, xAI, Ollama oder ein eigener), die Modellliste wird vom Anbieter geladen. Ein kleines, schnelles Modell eignet sich am besten. Der Code um den Cursor wird an diesen Anbieter gesendet; Ollama läuft auf deinem Computer, und Codemodelle mit Fill-in-the-Middle erhalten auch den Code nach dem Cursor. KI-Vorschläge erscheinen nach einer kurzen Pause und stehen an erster Stelle.
+
+**Autovervollständigung ein/aus**: *Einstellungen › Editor: Vorschläge › Autovervollständigung* (oder *Autovervollständigung umschalten* in der Befehlspalette bzw. die Kontrollkästchen im selben Dialog) schaltet Vorschlagsliste beim Tippen, Ghost-Text und Tab-Vervollständigung auf einmal ab; Strg+Leertaste und Alt+\\ fragen weiterhin auf Wunsch.
+
+## Offline-Vervollständigung
+
+Ohne Sprachserver – und zusammen mit einem – analysiert RYTEs eigene Vervollständigung den Code: die Gültigkeitsbereiche um den Cursor, deklarierte und abgeleitete Typen, die Mitglieder von Klassen und Standard-Containern und die Deklarationen aller Dateien im Ordner (im Hintergrund indiziert und zwischen Sitzungen zwischengespeichert). Sie läuft offline, ohne KI und ohne GPU, und ist für gewöhnliche Laptops gemacht.
+
+- **Vorschlagsliste**: sichtbare Variablen, Parameter und Mitglieder zuerst, Namen mit passendem Typ weiter oben (`int total = |` bevorzugt int-Variablen), Deklarationen des Projekts, Schlüsselwörter. Nach `.`, `->` oder `::` nur Mitglieder.
+- **Geistertext** (Tab übernimmt): die nächste Zeile einer Folge (`to.x = from.x;` `to.y = from.y;` → `to.z = from.z;`), eine Zeile wie eine frühere mit getauschten Namen, Zeilen aus dem Projekt mit gleichem Anfang und erzeugter Code: Schleifen über Sammlungen (`for` → `for (const auto &item : items) {`), Prüfungen nach möglicherweise leeren Werten und Go-Fehlern (`if err != nil { return 0, err }`), `switch` über alle Enum-Werte, der Wert für `return`, `try`-Blöcke, Getter, Setter, Konstruktoren, die nächste Feldzuweisung im Konstruktor und C++-Methodenrümpfe, die im Header deklariert, aber noch nicht definiert sind (`Klasse::` tippen).
+- **Tab** nach einem Wort vervollständigt es ohne Sprachserver mit dem besten Namen der Engine.
+- **Hover**: Ohne Sprachserver zeigt der Mauszeiger über einem Namen seine Deklaration, den abgeleiteten Typ und den Doku-Kommentar; Probleme an dieser Stelle stehen oben.
+- Sie lernt, welche Vorschläge du annimmst und verwirfst (nur auf diesem Computer gespeichert, nie Text, der wie ein Schlüssel oder Passwort aussieht). *Vervollständigung: Gelernte Vorschläge löschen*, *Vervollständigung: Status der Engine anzeigen* (Profil, Index, Latenz), *Vervollständigung: Projektindex neu aufbauen*.
+- **Einstellungen › Editor: Vervollständigungs-Engine**: Liste, Geistertext, Codeerzeugung, Zeilenvorhersage, Projektcode und Lernen ein/aus; Mindestsicherheit für Geistertext; vom Index ausgeschlossene Dateien; Leistungsprofil (Automatisch wählt Eco, Balanced oder Full nach dem Arbeitsspeicher und schaltet herunter, wenn es langsam wird).
+
+Sprachen: C, C++, Objective-C, Java, C#, Kotlin, Swift, Dart, PHP, JavaScript, TypeScript, Python und Rust werden mit Typen analysiert; Go, Lua und Ruby nur mit Deklarationen; andere Sprachen erhalten Wortvervollständigung.
 
 ## Sprachen und Snippets
 

@@ -40,6 +40,7 @@ protected:
 	void mousePressEvent(QMouseEvent *event) override;
 	void mouseMoveEvent(QMouseEvent *event) override;
 	void mouseReleaseEvent(QMouseEvent *event) override;
+	void wheelEvent(QWheelEvent *event) override;
 	bool event(QEvent *event) override;
 	void tabLayoutChange() override;
 
@@ -51,6 +52,7 @@ private:
 	QWidget *m_pressedPage = nullptr;
 	QList<QPointer<QWidget>> m_selected;
 	int m_anchor = -1; // Shift+click range start
+	int m_wheel = 0;   // wheel delta not yet turned into a scroll step
 };
 
 class EditorGroup : public QTabWidget
@@ -77,6 +79,7 @@ signals:
 
 protected:
 	bool event(QEvent *event) override;
+	void paintEvent(QPaintEvent *event) override;
 	void resizeEvent(QResizeEvent *event) override;
 	void showEvent(QShowEvent *event) override;
 	void tabInserted(int index) override;

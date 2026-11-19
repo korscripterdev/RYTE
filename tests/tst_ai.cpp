@@ -127,6 +127,25 @@ private slots:
 		}
 	}
 
+	// Whole answers, as inline suggestions get them from any provider.
+	void answers()
+	{
+		bool refused = true;
+		QCOMPARE(answerText(Kind::Anthropic, R"({"content":[{"type":"thinking","thinking":"x"},{"type":"text","text":"a + b;"}],"stop_reason":"end_turn"})", &refused),
+			QStringLiteral("a + b;"));
+		QVERIFY(!refused);
+		QCOMPARE(answerText(Kind::Anthropic, R"({"content":[],"stop_reason":"refusal"})", &refused), QString());
+		QVERIFY(refused);
+		QCOMPARE(answerText(Kind::OpenAI, R"({"choices":[{"message":{"role":"assistant","content":"return x;"},"finish_reason":"stop"}]})", &refused),
+			QStringLiteral("return x;"));
+		QVERIFY(!refused);
+		QCOMPARE(answerText(Kind::OpenAI, R"({"choices":[{"message":{"content":[{"type":"text","text":"a"},{"type":"text","text":"b"}]}}]})"),
+			QStringLiteral("ab"));
+		QCOMPARE(answerText(Kind::OpenAI, R"({"choices":[{"message":{"content":null},"finish_reason":"content_filter"}]})", &refused), QString());
+		QVERIFY(refused);
+		QCOMPARE(answerText(Kind::OpenAI, "not json"), QString());
+	}
+
 	void skills()
 	{
 		const AiSkills::FrontMatter fm = AiSkills::parseFrontMatter(QStringLiteral("---\r\nname: pdf\r\ndescription: \"Work with PDFs\"\r\nlong: >\r\n  one\r\n  two\r\n---\r\n# Body\n"));

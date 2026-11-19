@@ -423,6 +423,7 @@ HexEditor::HexEditor(const QString &path, QWidget *parent)
 	auto *split = new QSplitter(Qt::Horizontal, this);
 	m_view = new HexView(split);
 	m_inspector = new QTreeWidget(split);
+	m_inspector->setObjectName(QStringLiteral("Table"));
 	m_inspector->setColumnCount(2);
 	m_inspector->setHeaderLabels({ tr("Type"), tr("Value at the cursor") });
 	m_inspector->setRootIsDecorated(false);

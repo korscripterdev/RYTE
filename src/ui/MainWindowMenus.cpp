@@ -1,5 +1,7 @@
 #include "ui/MainWindow.h"
 
+#include "editor/CompletionBridge.h"
+
 #include "extensions/ExtensionManager.h"
 
 #include "core/Diagnostics.h"
@@ -70,6 +72,7 @@
 #include "ui/Toast.h"
 #include "ui/WelcomePage.h"
 
+#include <QFile>
 #include <QApplication>
 #include <QCheckBox>
 #include <QClipboard>
@@ -342,6 +345,21 @@ void MainWindow::buildMenus()
 	addCommand(edit, QT_TR_NOOP("Organize Imports"), QKeySequence(tr("Shift+Alt+O")), withEditor([](CodeEditor *e) { e->organizeImports(); }));
 	addCommand(edit, QT_TR_NOOP("Emmet: Expand Abbreviation"), QKeySequence(), withEditor([](CodeEditor *e) { e->expandEmmet(); }));
 	addEditorCommand(edit, QT_TR_NOOP("Trigger Suggest"), "Ctrl+Space", withEditor([](CodeEditor *e) { e->triggerCompletion(true); }));
+	addCommand(edit, QT_TR_NOOP("Completion: Show Engine Status"), QKeySequence(), [this] { notify(CompletionBridge::statusText(), Toast::Info); });
+	addCommand(edit, QT_TR_NOOP("Completion: Clear Learned Suggestions"), QKeySequence(), [this] {
+		CompletionBridge::clearLearning();
+		notify(tr("The completion engine forgot what it learned from your choices."), Toast::Info);
+	});
+	addCommand(edit, QT_TR_NOOP("Completion: Rebuild Project Index"), QKeySequence(), [this] {
+		const QString root = CompletionBridge::service().projectRoot();
+		const QString cache = CompletionBridge::service().index().options().cacheFile;
+		CompletionBridge::setProjectRoot(QString());
+		if (!cache.isEmpty()) {
+			QFile::remove(cache);
+		}
+		CompletionBridge::setProjectRoot(root);
+		notify(tr("Rebuilding the completion index of the folder."), Toast::Info);
+	});
 	QMenu *transform = edit->addMenu(tr("Transform"));
 	addCommand(transform, QT_TR_NOOP("Transform to Uppercase"), QKeySequence(), withEditor([](CodeEditor *e) { e->transformSelection(CodeEditor::Upper); }));
 	addCommand(transform, QT_TR_NOOP("Transform to Lowercase"), QKeySequence(), withEditor([](CodeEditor *e) { e->transformSelection(CodeEditor::Lower); }));

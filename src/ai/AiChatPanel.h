@@ -8,9 +8,12 @@
 
 #include <functional>
 
+class AiChangesView;
+class AiTerminalsView;
 class QComboBox;
 class QLabel;
 class QListWidget;
+class QMenu;
 class QPlainTextEdit;
 class QPushButton;
 class QStackedWidget;
@@ -40,6 +43,9 @@ public:
 
 signals:
 	void openSettingsRequested(const QString &key);
+	void diffRequested(const QString &title, const QString &leftLabel, const QString &leftText, const QString &path, const QString &rightLabel,
+		const QString &rightText);
+	void openFileRequested(const QString &path);
 	void setApiKeyRequested(const QString &providerId);
 	void message(const QString &text, bool error);
 
@@ -75,6 +81,18 @@ private:
 	QList<SlashItem> slashItems() const;
 	void reloadSkills();
 	QString chatsDir() const;
+	// Changes, terminals, permissions and export (AiChatActions.cpp).
+	void runFileTool(const Ai::ToolCall &call, std::function<void(QString, bool)> done);
+	void runCommandTool(const Ai::ToolCall &call, std::function<void(QString, bool)> done);
+	bool permitted(int kind, const QString &path, bool inside, bool createdByAi, const QString &command, const QString &title, const QString &question);
+	int currentMessage() const;
+	QString chatTitle() const;
+	void showChanges();
+	void showTerminals(const QString &actionId = QString());
+	void exportChat(bool json);
+	void buildPermissionsMenu(QMenu *menu);
+	void confirmAllowAll(const QString &key);
+	void openChatById(const QString &chatId);
 
 	std::function<Context()> m_context;
 	Ai::Client m_client;
@@ -91,6 +109,9 @@ private:
 	QStackedWidget *m_stack;
 	ReadableBrowser *m_view;
 	QListWidget *m_history;
+	AiChangesView *m_changes;
+	AiTerminalsView *m_terminals;
+	bool m_settingPermission = false;
 	QListWidget *m_slash;
 	QPlainTextEdit *m_input;
 	QToolButton *m_includeFile;

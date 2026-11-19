@@ -659,6 +659,7 @@ QTreeView::item:hover, QListView::item:hover { background: %2; }
 QTreeView::item:selected, QListView::item:selected { background: %3; color: %4; }
 QTreeView { show-decoration-selected: 0; selection-background-color: transparent; }
 QTreeView::branch, QTreeView::branch:selected, QTreeView::branch:hover { background: transparent; }
+QTreeView#Table::item { border-radius: 0; margin: 0; }
 QHeaderView::section { background: transparent; border: none; color: %5; padding: 4px; }
 )").arg(rs, hover, selection, text, muted);
 
@@ -674,7 +675,12 @@ QTabBar::tab:selected { background: %7; border-color: %8; }
 QTabBar::close-button { image: url(:/icons/close-muted.svg); subcontrol-position: right; margin-left: 4px; border-radius: 4px; }
 QTabBar::close-button:hover { background: %5; }
 QTabWidget#PanelTabs QTabBar::tab { min-width: 40px; padding: 4px 10px; }
-)").arg(rgba(t.panelColor("tabInactive")), muted, bw, rm, hover, text, rgba(t.panelColor("tabActive")), border);
+QTabBar::tear { background: transparent; border: none; width: 0px; }
+QTabBar::scroller { width: 48px; }
+QTabBar QToolButton { background: %9; border: none; border-radius: %4; margin: 5px 0; padding: 0; }
+QTabBar QToolButton:hover { background: %5; }
+QTabBar QToolButton:disabled { background: %9; }
+)").arg(rgba(t.panelColor("tabInactive")), muted, bw, rm, hover, text, rgba(t.panelColor("tabActive")), border, editorBg);
 
 	// Scrollbars.
 	qss += QStringLiteral(R"(
@@ -712,6 +718,14 @@ QWidget#RyteMain > QListView#CompletionPopup { background: %3; }
 QWidget#RyteMain > QDialog { background: %9; }
 )").arg(rs, hover, elevated, bw, border, rl, accent, accentText, rgba(t.color("background")), rm, muted);
 
+	// Text views: editable ones look like inputs; read-only ones (listings, logs, output,
+	// documents) and graphics views sit directly on the card like the code editor, without the
+	// grey box Qt would paint.
+	qss += QStringLiteral(R"(
+QPlainTextEdit, QTextEdit { background: %1; border: %2 solid %3; border-radius: %4; selection-background-color: %5; }
+QPlainTextEdit[readOnly="true"], QTextEdit[readOnly="true"], QTextBrowser { background: transparent; border: none; border-radius: 0; }
+QGraphicsView { background: transparent; border: none; }
+)").arg(surfaceAlt, bw, border, rs, rgba(t.color("editorSelection")));
 	// Code editors: the theme draws their background, the selection uses the editor color.
 	qss += QStringLiteral("QPlainTextEdit#CodeEditor { background: transparent; border: none; selection-background-color: %1; }\n")
 		.arg(rgba(t.color("editorSelection")));

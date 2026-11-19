@@ -42,6 +42,8 @@ The four buttons at the top right toggle the primary side bar (Ctrl+B), the pane
 
 Drag tabs to reorder them, or drag one out of the tab bar onto another group to move it there, or onto an edge of an editor to split. Right-click a tab for Close, Close Others, Split Right, Copy Path and Reveal in Explorer. A dot (●) marks unsaved changes. Ctrl+PgDown and Ctrl+PgUp switch tabs; Ctrl+W closes one.
 
+With more tabs than fit, the tab bar scrolls (mouse wheel or the arrows) and tabs keep their full titles; the edges fade where more tabs are hidden, and ▾ at the right lists every open editor. *Workbench › Tab Width › Shrink when crowded* makes tabs narrower first.
+
 Ctrl+K Ctrl+W closes all editors and Ctrl+K U closes the saved ones. **Ctrl+Shift+T** reopens the editor you closed last. **Ctrl+R** (Open Recent) lists recent folders and files; File › New Window (Ctrl+Shift+N) opens another window.
 
 ## Recent locations, scratch tabs and unsaved changes
@@ -278,11 +280,15 @@ Answers stream in. The AI may read, list and search files in the open folder, lo
 
 *AI: Open Claude Code / Gemini CLI / Codex CLI in Terminal* starts those tools in the open folder and offers to install them (with npm) when they are missing. *Settings › AI › AI Features* turns every AI feature off.
 
+**What the AI may do.** The shield button sets, separately for writing files, editing files, deleting files and running commands: **Ask every time** (the default), **Let RYTE judge the risk** (files in the open folder and read-only, build and test commands run; files outside the folder, keys, settings, Git data, deletes of files the AI did not create and risky commands still ask) or **Allow all** (a warning asks you to confirm). The same settings are in *Settings › AI › Permissions*.
+
+**What the AI changed.** The split button lists every file the AI wrote, edited or deleted and every command it ran, for this chat or all chats. Double-click a change for a side-by-side diff; right-click to undo one change, everything from that message on, or the whole chat (a file you changed since asks before it is overwritten), or to go to the chat. The terminal button shows the commands of the chat, running and finished, with their live output and a Stop button. The save button exports the chat as Markdown or JSON, including its changes and commands.
+
 ## Reversing
 
 *File › Reverse: Open for Reversing…* (or the CPU button in the activity bar, or the button in the binary inspector) asks for a file and the CPU: x86 (16, 32, 64-bit), ARM, Thumb, ARM64, MIPS, RISC-V or PowerPC. The architecture in the header is preselected; files without headers (firmware, shellcode) are read as raw code from offset 0.
 
-- **Functions** on the left come from the entry point, symbols and exports; filter them and click one.
+- **Functions** on the left list every function found in the binary, as in IDA: name, segment, start address, length, basic blocks and attributes (E entry, X exported, S symbol, L leaf, T thunk, N no return, R loops). Besides the entry point, symbols and exports, RYTE follows calls and scans for function starts in the background. Filter by name, address or segment, sort by any column, and **double-click** (or Enter) a function to go to its code.
 - **Disassembly** (Capstone) shows each basic block. Double-click a jump or call to follow it, **Esc** goes back, **G** goes to an address or name.
 - **Graph** (**Space**) draws the control flow: green is the branch taken, red the fall-through. Drag to move, Ctrl+wheel to zoom.
 - **Decompile (F5)** turns the function into C with Ghidra's decompiler. It runs as a separate program (`ryte-decompile`), so it can take a moment on big functions and cannot crash RYTE. Types and names are guesses (`param_1`, `uVar1`), as in Ghidra.
@@ -393,7 +399,22 @@ While you type, RYTE shows what probably comes next as **gray ghost text** after
 
 The suggestions come from the code itself — no internet needed: a line that repeats a nearby pattern with the names changed (`user.age = 4;` above, typing `user.email =` suggests ` 4;`), whole blocks that repeat, and a small model learned from the open files. Language servers that offer inline completions are asked too.
 
-**AI suggestions (optional)**: in Settings › AI, choose **Claude** (add a key with *AI: Set API Key…* or set ANTHROPIC_API_KEY; the code around the cursor is sent to Anthropic) or **Ollama** (a code model running on your computer, nothing leaves it). AI suggestions appear after a short pause and are listed first.
+**AI suggestions (optional)**: *AI: Choose Inline Suggestion Model…* (also in the AI chat's ⋯ menu) picks the provider and model AI suggestions use, separately from the chat: any provider of the AI chat (Anthropic, OpenAI, Google AI Studio, OpenRouter, NVIDIA NIM, xAI, Ollama or one you added), with its model list loaded from the provider. A small, fast model works best. The code around the cursor is sent to that provider; Ollama runs on your computer, and code models that fill in the middle also get the code after the cursor. AI suggestions appear after a short pause and are listed first.
+
+**Autocomplete on or off**: *Settings › Editor: Suggestions › Autocomplete* (or *Toggle Autocomplete* in the command palette, or the check boxes in the same dialog) turns the suggestion list while typing, ghost text and Tab completion off at once; Ctrl+Space and Alt+\\ still ask when you want.
+
+## Offline completion engine
+
+Without a language server — and alongside one — RYTE's own completion engine analyzes the code: the scopes around the cursor, declared and inferred types, the members of classes and of standard containers, and the declarations of every file in the folder (indexed in the background and cached between sessions). It runs offline, uses no AI and no GPU, and is made for ordinary laptops.
+
+- **Suggestion list**: visible variables, parameters and members first, names whose type fits where the cursor is (`int total = |` prefers int variables), project declarations, keywords. After `.`, `->` or `::` only members are offered.
+- **Ghost text** (Tab accepts): the next line of a sequence (`to.x = from.x;` `to.y = from.y;` → `to.z = from.z;`), a line written like an earlier one with the names exchanged, lines from the project that start the same way, and generated code: loops over collections (`for` → `for (const auto &item : items) {`), checks after nullable values and Go errors (`if err != nil { return 0, err }`), `switch` over all enum values, the value to `return`, `try` blocks, getters, setters, constructors, the next field assignment in a constructor, and C++ method bodies declared in the header but not yet defined (type `Class::`).
+- **Tab** after a word completes it with the engine's best name when no language server runs.
+- **Hover**: without a language server, resting the mouse on a name shows its declaration, inferred type and doc comment; problems at that spot are shown at the top.
+- It learns which suggestions you accept and dismiss (stored only on this computer, never text that looks like a key or password). *Completion: Clear Learned Suggestions* forgets it, *Completion: Show Engine Status* shows the profile, the index and latency, *Completion: Rebuild Project Index* starts the index over.
+- **Settings › Editor: Completion Engine**: on/off for the list, ghost text, code generation, line prediction, project code and learning; the minimum confidence of ghost text; files to leave out of the index; and the performance profile (Auto picks Eco, Balanced or Full from the computer's memory and steps down when completions get slow).
+
+Languages: C, C++, Objective-C, Java, C#, Kotlin, Swift, Dart, PHP, JavaScript, TypeScript, Python and Rust are analyzed with types; Go, Lua and Ruby with declarations only; other languages get word completion.
 
 ## Languages and snippets
 

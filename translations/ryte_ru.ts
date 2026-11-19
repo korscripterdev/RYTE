@@ -13,6 +13,196 @@
         </message>
     </context>
     <context>
+        <name>AiActionLog</name>
+        <message>
+            <source>This change cannot be undone.</source>
+            <translation>Это изменение нельзя отменить.</translation>
+        </message>
+        <message>
+            <source>Could not write %1: %2</source>
+            <translation>Не удалось записать %1: %2</translation>
+        </message>
+        <message>
+            <source>Could not delete %1.</source>
+            <translation>Не удалось удалить %1.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiChangesView</name>
+        <message>
+            <source>Overwrote</source>
+            <translation>Перезаписан</translation>
+        </message>
+        <message>
+            <source>Created</source>
+            <translation>Создан</translation>
+        </message>
+        <message>
+            <source>Edited</source>
+            <translation>Изменён</translation>
+        </message>
+        <message>
+            <source>Deleted</source>
+            <translation>Удалено</translation>
+        </message>
+        <message>
+            <source>Ran</source>
+            <translation>Выполнено</translation>
+        </message>
+        <message>
+            <source>running</source>
+            <translation>выполняется</translation>
+        </message>
+        <message>
+            <source>stopped</source>
+            <translation>остановлено</translation>
+        </message>
+        <message>
+            <source>exit %1</source>
+            <translation>код %1</translation>
+        </message>
+        <message>
+            <source>undone</source>
+            <translation>отменено</translation>
+        </message>
+        <message>
+            <source>too large to undo</source>
+            <translation>слишком большой для отмены</translation>
+        </message>
+        <message>
+            <source>This chat</source>
+            <translation>Этот чат</translation>
+        </message>
+        <message>
+            <source>All chats</source>
+            <translation>Все чаты</translation>
+        </message>
+        <message>
+            <source>Undo This Chat's Changes</source>
+            <translation>Отменить изменения этого чата</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Изменение</translation>
+        </message>
+        <message>
+            <source>File or command</source>
+            <translation>Файл или команда</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>Время</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Состояние</translation>
+        </message>
+        <message>
+            <source>(untitled chat)</source>
+            <translation>(чат без названия)</translation>
+        </message>
+        <message>
+            <source>The AI has not changed files or run commands here yet.</source>
+            <translation>ИИ здесь ещё не менял файлы и не выполнял команды.</translation>
+        </message>
+        <message>
+            <source>%1 file change(s), %2 command(s). Double-click a change for its diff or output; right-click for undo.</source>
+            <translation>Изменений файлов: %1, команд: %2. Двойной щелчок — сравнение или вывод, правый щелчок — отмена.</translation>
+        </message>
+        <message>
+            <source>%1 was too large to keep its contents; open the file instead.</source>
+            <translation>%1 слишком велик, его содержимое не сохранено; откройте файл.</translation>
+        </message>
+        <message>
+            <source>%1 (AI change)</source>
+            <translation>%1 (изменение ИИ)</translation>
+        </message>
+        <message>
+            <source>%1 before</source>
+            <translation>%1 до</translation>
+        </message>
+        <message>
+            <source>(new file)</source>
+            <translation>(новый файл)</translation>
+        </message>
+        <message>
+            <source>(deleted)</source>
+            <translation>(удалён)</translation>
+        </message>
+        <message>
+            <source>%1 after</source>
+            <translation>%1 после</translation>
+        </message>
+        <message>
+            <source>Undone.</source>
+            <translation>Отменено.</translation>
+        </message>
+        <message>
+            <source>Undo AI Change</source>
+            <translation>Отменить изменение ИИ</translation>
+        </message>
+        <message>
+            <source>%1 changed after the AI changed it. Undo anyway? Your later edits to it are lost.</source>
+            <translation>%1 изменён после правки ИИ. Всё равно отменить? Ваши последующие правки будут потеряны.</translation>
+        </message>
+        <message>
+            <source>Undo AI Changes</source>
+            <translation>Отменить изменения ИИ</translation>
+        </message>
+        <message>
+            <source>Undo every file change the AI made from this message on?</source>
+            <translation>Отменить все изменения файлов, сделанные ИИ начиная с этого сообщения?</translation>
+        </message>
+        <message>
+            <source>Undo every file change the AI made in this chat?</source>
+            <translation>Отменить все изменения файлов, сделанные ИИ в этом чате?</translation>
+        </message>
+        <message>
+            <source>These files changed after the AI changed them:
+
+%1
+
+Undo them anyway?</source>
+            <translation>Эти файлы изменены после правки ИИ:
+
+%1
+
+Всё равно отменить?</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n change(s) undone.</source>
+            <translation>
+                <numerusform>Отменено %n изменение.</numerusform>
+                <numerusform>Отменено %n изменения.</numerusform>
+                <numerusform>Отменено %n изменений.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Show Diff</source>
+            <translation>Показать различия</translation>
+        </message>
+        <message>
+            <source>Open File</source>
+            <translation>Открыть файл</translation>
+        </message>
+        <message>
+            <source>Undo This Change</source>
+            <translation>Отменить это изменение</translation>
+        </message>
+        <message>
+            <source>Undo From This Message On</source>
+            <translation>Отменить начиная с этого сообщения</translation>
+        </message>
+        <message>
+            <source>Show Output</source>
+            <translation>Показать вывод</translation>
+        </message>
+        <message>
+            <source>Go to Chat</source>
+            <translation>Перейти к чату</translation>
+        </message>
+    </context>
+    <context>
         <name>AiChatPanel</name>
         <message>
             <source>AI features are turned off.</source>
@@ -155,16 +345,8 @@
             <translation>Нет серверов MCP. Добавьте их в Параметры › ИИ › Серверы MCP.</translation>
         </message>
         <message>
-            <source>Save Chat</source>
-            <translation>Сохранить чат</translation>
-        </message>
-        <message>
             <source>Markdown (*.md)</source>
             <translation>Markdown (*.md)</translation>
-        </message>
-        <message>
-            <source>Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; it asks before writing a file or running a command. / lists commands: your own go in .claude/commands or %1, skills in .claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.</source>
-            <translation>Введите вопрос и нажмите Enter. ИИ может читать и искать файлы в открытой папке, загружать навыки и использовать инструменты MCP; перед записью файла или запуском команды он спрашивает. / показывает команды: свои кладите в .claude/commands или %1, навыки — в .claude/skills или %2 (та же структура, что у Claude Code). Esc останавливает ответ.</translation>
         </message>
         <message>
             <source>The answer stopped at the length limit (Settings › AI › Maximum Answer Length).</source>
@@ -203,14 +385,6 @@
             <translation>ИИ хочет выполнить команду</translation>
         </message>
         <message>
-            <source>Run this command in the open folder?
-
-%1</source>
-            <translation>Выполнить эту команду в открытой папке?
-
-%1</translation>
-        </message>
-        <message>
             <source>Stop</source>
             <translation>Стоп</translation>
         </message>
@@ -241,6 +415,263 @@
         <message>
             <source>Delete Chat</source>
             <translation>Удалить чат</translation>
+        </message>
+        <message>
+            <source>AI wants to edit a file</source>
+            <translation>ИИ хочет изменить файл</translation>
+        </message>
+        <message>
+            <source>Edit %1 (replace %2 line(s) with %3)?</source>
+            <translation>Изменить %1 (заменить строк: %2 на %3)?</translation>
+        </message>
+        <message>
+            <source>AI wants to delete a file</source>
+            <translation>ИИ хочет удалить файл</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Удалить %1?</translation>
+        </message>
+        <message>
+            <source>Run this command in %1?
+
+%2</source>
+            <translation>Выполнить эту команду в %1?
+
+%2</translation>
+        </message>
+        <message>
+            <source>Running `%1` (AI Terminals shows its output).</source>
+            <translation>Выполняется `%1` (вывод — в «Терминалах ИИ»).</translation>
+        </message>
+        <message>
+            <source>That chat is not in the history any more.</source>
+            <translation>Этого чата больше нет в истории.</translation>
+        </message>
+        <message>
+            <source>Export Chat</source>
+            <translation>Экспортировать чат</translation>
+        </message>
+        <message>
+            <source>JSON (*.json)</source>
+            <translation>JSON (*.json)</translation>
+        </message>
+        <message>
+            <source>Changes and commands</source>
+            <translation>Изменения и команды</translation>
+        </message>
+        <message>
+            <source>Chat exported to %1.</source>
+            <translation>Чат экспортирован в %1.</translation>
+        </message>
+        <message>
+            <source>Could not export the chat: %1</source>
+            <translation>Не удалось экспортировать чат: %1</translation>
+        </message>
+        <message>
+            <source>Write files</source>
+            <translation>Запись файлов</translation>
+        </message>
+        <message>
+            <source>Edit files</source>
+            <translation>Изменение файлов</translation>
+        </message>
+        <message>
+            <source>Delete files</source>
+            <translation>Удаление файлов</translation>
+        </message>
+        <message>
+            <source>Run commands</source>
+            <translation>Выполнение команд</translation>
+        </message>
+        <message>
+            <source>Ask every time</source>
+            <translation>Спрашивать каждый раз</translation>
+        </message>
+        <message>
+            <source>Let RYTE judge the risk</source>
+            <translation>Риск оценивает RYTE</translation>
+        </message>
+        <message>
+            <source>Allow all</source>
+            <translation>Разрешить всё</translation>
+        </message>
+        <message>
+            <source>Allow All</source>
+            <translation>Разрешить всё</translation>
+        </message>
+        <message>
+            <source>The AI will %1 without asking you, including mistakes it makes. Changes can be undone from the Changes page, commands cannot. Allow all?</source>
+            <translation>ИИ будет выполнять действие «%1» без вопросов, даже ошибочно. Изменения можно отменить на странице «Изменения», команды — нет. Разрешить всё?</translation>
+        </message>
+        <message>
+            <source>Permission Settings…</source>
+            <translation>Настройки разрешений…</translation>
+        </message>
+        <message>
+            <source>With "%1" set to Allow all, the AI acts without asking you, including mistakes it makes. Keep it?</source>
+            <translation>Если для «%1» выбрано «Разрешить всё», ИИ действует без вопросов, даже ошибочно. Оставить?</translation>
+        </message>
+        <message>
+            <source>What the AI Changed</source>
+            <translation>Что изменил ИИ</translation>
+        </message>
+        <message>
+            <source>AI Terminals</source>
+            <translation>Терминалы ИИ</translation>
+        </message>
+        <message>
+            <source>Export, permissions and settings</source>
+            <translation>Экспорт, разрешения и настройки</translation>
+        </message>
+        <message>
+            <source>Export as Markdown…</source>
+            <translation>Экспорт в Markdown…</translation>
+        </message>
+        <message>
+            <source>Export as JSON…</source>
+            <translation>Экспорт в JSON…</translation>
+        </message>
+        <message>
+            <source>Permissions</source>
+            <translation>Разрешения</translation>
+        </message>
+        <message>
+            <source>Inline Suggestion Model…</source>
+            <translation>Модель встроенных предложений…</translation>
+        </message>
+        <message>
+            <source>Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; what it may write, edit, delete or run without asking is set under Permissions in the ⋯ menu. / lists commands: your own go in .claude/commands or %1, skills in .claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.</source>
+            <translation>Введите вопрос и нажмите Enter. ИИ может читать файлы открытой папки, искать в них, загружать навыки и использовать инструменты MCP; что он может записывать, изменять, удалять или запускать без вопросов, задаётся в разделе «Разрешения» меню ⋯. / — список команд: свои команды кладите в .claude/commands или %1, навыки — в .claude/skills или %2 (как в Claude Code). Esc останавливает ответ.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiPermissions</name>
+        <message>
+            <source>The command can delete or change things outside the project, or publish them.</source>
+            <translation>Команда может удалить или изменить что-то вне проекта либо опубликовать это.</translation>
+        </message>
+        <message>
+            <source>RYTE could not tell that the command is safe.</source>
+            <translation>RYTE не смог определить, что команда безопасна.</translation>
+        </message>
+        <message>
+            <source>The file is outside the folder or holds settings, keys or history.</source>
+            <translation>Файл находится вне папки или содержит настройки, ключи или историю.</translation>
+        </message>
+        <message>
+            <source>The AI did not create this file.</source>
+            <translation>Этот файл создан не ИИ.</translation>
+        </message>
+        <message>
+            <source>The file is outside the open folder.</source>
+            <translation>Файл находится вне открытой папки.</translation>
+        </message>
+        <message>
+            <source>The file holds settings, keys or history.</source>
+            <translation>Файл содержит настройки, ключи или историю.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiSuggestModel</name>
+        <message>
+            <source>AI Inline Suggestion Model</source>
+            <translation>Модель встроенных предложений ИИ</translation>
+        </message>
+        <message>
+            <source>Autocomplete (suggestion list, ghost text and Tab completion)</source>
+            <translation>Автодополнение (список предложений, фантомный текст и дополнение по Tab)</translation>
+        </message>
+        <message>
+            <source>Inline suggestions (ghost text)</source>
+            <translation>Встроенные предложения (фантомный текст)</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Выкл.</translation>
+        </message>
+        <message>
+            <source>Same provider as the AI chat (%1)</source>
+            <translation>Тот же поставщик, что и в чате ИИ (%1)</translation>
+        </message>
+        <message>
+            <source>The chat's model for this provider</source>
+            <translation>Модель чата для этого поставщика</translation>
+        </message>
+        <message>
+            <source>List the provider's models</source>
+            <translation>Список моделей поставщика</translation>
+        </message>
+        <message>
+            <source>Provider</source>
+            <translation>Поставщик</translation>
+        </message>
+        <message>
+            <source>Model</source>
+            <translation>Модель</translation>
+        </message>
+        <message>
+            <source>AI inline suggestions are off. The offline engine, the language server and local suggestions still work.</source>
+            <translation>Встроенные предложения ИИ выключены. Офлайн-движок, языковой сервер и локальные предложения продолжают работать.</translation>
+        </message>
+        <message>
+            <source>This provider is not in Settings › AI › AI Providers.</source>
+            <translation>Этого поставщика нет в разделе «Настройки › ИИ › Поставщики ИИ».</translation>
+        </message>
+        <message>
+            <source>Type a model id or press the list button.</source>
+            <translation>Введите идентификатор модели или нажмите кнопку списка.</translation>
+        </message>
+        <message>
+            <source>Suggestions will use %1 from %2.</source>
+            <translation>Для предложений будет использоваться %1 от %2.</translation>
+        </message>
+        <message>
+            <source>No API key for %1 yet: use AI: Set API Key… (or set %2).</source>
+            <translation>Ключа API для %1 ещё нет: используйте «ИИ: задать ключ API…» (или задайте %2).</translation>
+        </message>
+        <message>
+            <source>The code around the caret is sent to %1 while you type.</source>
+            <translation>Во время ввода код вокруг курсора отправляется в %1.</translation>
+        </message>
+        <message>
+            <source>Asking %1 for its models…</source>
+            <translation>Запрос моделей у %1…</translation>
+        </message>
+        <message>
+            <source>Could not list models: %1</source>
+            <translation>Не удалось получить модели: %1</translation>
+        </message>
+        <message>
+            <source>%1 models. Pick one, or type its id.</source>
+            <translation>Моделей: %1. Выберите одну или введите её идентификатор.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiTerminalsView</name>
+        <message>
+            <source>Stop</source>
+            <translation>Стоп</translation>
+        </message>
+        <message>
+            <source>running</source>
+            <translation>выполняется</translation>
+        </message>
+        <message>
+            <source>stopped</source>
+            <translation>остановлено</translation>
+        </message>
+        <message>
+            <source>exit %1</source>
+            <translation>код %1</translation>
+        </message>
+        <message>
+            <source>The AI has not run commands in this chat.</source>
+            <translation>ИИ не выполнял команды в этом чате.</translation>
+        </message>
+        <message>
+            <source>%1 in %2</source>
+            <translation>%1 в %2</translation>
         </message>
     </context>
     <context>
@@ -512,14 +943,6 @@
         <message>
             <source>Unfold All</source>
             <translation>Развернуть всё</translation>
-        </message>
-        <message>
-            <source>
-
-Ctrl+. for quick fixes</source>
-            <translation>
-
-Ctrl+. — быстрые исправления</translation>
         </message>
         <message>
             <source>Go to definition needs a running language server</source>
@@ -1004,6 +1427,17 @@ Ctrl+. — быстрые исправления</translation>
         <message>
             <source>Go to line %1</source>
             <translation>Перейти к строке %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>CompletionBridge</name>
+        <message>
+            <source>Completion engine: %1 profile · %2 files, %3 symbols indexed%4 · %5 MB · first results P95 %6 ms · full P95 %7 ms</source>
+            <translation>Движок автодополнения: профиль %1 · файлов %2, символов %3 в индексе%4 · %5 МБ · первые результаты P95 %6 мс · полные P95 %7 мс</translation>
+        </message>
+        <message>
+            <source> (indexing…)</source>
+            <translation> (индексация…)</translation>
         </message>
     </context>
     <context>
@@ -2875,6 +3309,45 @@ Ctrl+. — быстрые исправления</translation>
         </message>
     </context>
     <context>
+        <name>FunctionScanner</name>
+        <message>
+            <source>E: entry point</source>
+            <translation>E: точка входа</translation>
+        </message>
+        <message>
+            <source>X: exported</source>
+            <translation>X: экспортируется</translation>
+        </message>
+        <message>
+            <source>S: named by a symbol</source>
+            <translation>S: имя из символа</translation>
+        </message>
+        <message>
+            <source>Found as a call target</source>
+            <translation>Найдена как цель вызова</translation>
+        </message>
+        <message>
+            <source>L: leaf (calls nothing)</source>
+            <translation>L: лист (ничего не вызывает)</translation>
+        </message>
+        <message>
+            <source>T: thunk (a single jump)</source>
+            <translation>T: thunk (один переход)</translation>
+        </message>
+        <message>
+            <source>N: never returns</source>
+            <translation>N: не возвращает управление</translation>
+        </message>
+        <message>
+            <source>R: has loops</source>
+            <translation>R: содержит циклы</translation>
+        </message>
+        <message>
+            <source>Analysis stopped at the instruction limit</source>
+            <translation>Анализ остановлен на пределе числа инструкций</translation>
+        </message>
+    </context>
+    <context>
         <name>GitGraphView</name>
         <message numerus="yes">
             <source>%n minute(s) ago</source>
@@ -3624,6 +4097,25 @@ Decimal: %3</source>
         </message>
     </context>
     <context>
+        <name>HoverCard</name>
+        <message>
+            <source>Error</source>
+            <translation>Ошибка</translation>
+        </message>
+        <message>
+            <source>Warning</source>
+            <translation>Предупреждение</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>Сведения</translation>
+        </message>
+        <message>
+            <source>Ctrl+. for quick fixes</source>
+            <translation>Ctrl+. — быстрые исправления</translation>
+        </message>
+    </context>
+    <context>
         <name>HtmlPreview</name>
         <message>
             <source>Live: reload when the HTML, CSS, JavaScript or images change</source>
@@ -3794,16 +4286,20 @@ Decimal: %3</source>
     <context>
         <name>InlineCompletion::AiProvider</name>
         <message>
-            <source>Add an Anthropic API key with AI: Set API Key… (or set ANTHROPIC_API_KEY) to use Claude for inline suggestions.</source>
-            <translation>Добавьте ключ API Anthropic через «ИИ: задать ключ API…» (или задайте ANTHROPIC_API_KEY), чтобы использовать Claude для встроенных подсказок.</translation>
-        </message>
-        <message>
-            <source>Choose a Claude model in Settings › AI › Claude Model.</source>
-            <translation>Выберите модель в Параметры › ИИ › Модель Claude.</translation>
-        </message>
-        <message>
             <source>Asking %1…</source>
             <translation>Запрос к %1…</translation>
+        </message>
+        <message>
+            <source>The AI provider "%1" chosen for inline suggestions is not in Settings › AI › AI Providers.</source>
+            <translation>Выбранный для встроенных предложений поставщик ИИ «%1» отсутствует в разделе «Настройки › ИИ › Поставщики ИИ».</translation>
+        </message>
+        <message>
+            <source>Choose a model for AI inline suggestions with AI: Choose Inline Suggestion Model…</source>
+            <translation>Выберите модель встроенных предложений ИИ командой «ИИ: выбрать модель встроенных предложений…»</translation>
+        </message>
+        <message>
+            <source>Add an API key for %1 with AI: Set API Key… (or set %2) to use it for inline suggestions.</source>
+            <translation>Добавьте ключ API для %1 командой «ИИ: задать ключ API…» (или задайте %2), чтобы использовать его для встроенных предложений.</translation>
         </message>
     </context>
     <context>
@@ -10902,6 +11398,46 @@ Max: %4</source>
                 <numerusform>Нет известных уязвимостей в %n пакетах</numerusform>
             </translation>
         </message>
+        <message>
+            <source>AI: Choose Inline Suggestion Model…</source>
+            <translation>ИИ: выбрать модель встроенных предложений…</translation>
+        </message>
+        <message>
+            <source>binary</source>
+            <translation>двоичный</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>Нет изменений</translation>
+        </message>
+        <message>
+            <source>Switch Branch…</source>
+            <translation>Переключить ветку…</translation>
+        </message>
+        <message>
+            <source>Completion: Show Engine Status</source>
+            <translation>Автодополнение: состояние движка</translation>
+        </message>
+        <message>
+            <source>Completion: Clear Learned Suggestions</source>
+            <translation>Автодополнение: очистить изученные предложения</translation>
+        </message>
+        <message>
+            <source>The completion engine forgot what it learned from your choices.</source>
+            <translation>Движок автодополнения забыл то, чему научился на ваших выборах.</translation>
+        </message>
+        <message>
+            <source>Completion: Rebuild Project Index</source>
+            <translation>Автодополнение: перестроить индекс проекта</translation>
+        </message>
+        <message>
+            <source>Rebuilding the completion index of the folder.</source>
+            <translation>Перестраивается индекс автодополнения папки.</translation>
+        </message>
+        <message>
+            <source>Toggle Autocomplete</source>
+            <translation>Переключить автодополнение</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -11575,18 +12111,6 @@ Requires %1</source>
             <translation>Показать байты текущей функции в шестнадцатеричном редакторе</translation>
         </message>
         <message>
-            <source>Filter functions</source>
-            <translation>Фильтр функций</translation>
-        </message>
-        <message>
-            <source>Function</source>
-            <translation>Функция</translation>
-        </message>
-        <message>
-            <source>Address</source>
-            <translation>Адрес</translation>
-        </message>
-        <message>
             <source>Double-click a branch or call to follow it</source>
             <translation>Дважды щёлкните переход или вызов, чтобы перейти к нему</translation>
         </message>
@@ -11637,6 +12161,58 @@ Requires %1</source>
         <message>
             <source>Could not start ryte-decompile: %1</source>
             <translation>Не удалось запустить ryte-decompile: %1</translation>
+        </message>
+        <message>
+            <source>FUNCTIONS</source>
+            <translation>ФУНКЦИИ</translation>
+        </message>
+        <message>
+            <source>Filter functions (name, address, segment)</source>
+            <translation>Фильтр функций (имя, адрес, сегмент)</translation>
+        </message>
+        <message>
+            <source>Function name</source>
+            <translation>Имя функции</translation>
+        </message>
+        <message>
+            <source>Segment</source>
+            <translation>Сегмент</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Начало</translation>
+        </message>
+        <message>
+            <source>Length</source>
+            <translation>Длина</translation>
+        </message>
+        <message>
+            <source>Blocks</source>
+            <translation>Блоки</translation>
+        </message>
+        <message>
+            <source>Attributes</source>
+            <translation>Атрибуты</translation>
+        </message>
+        <message>
+            <source>E entry · X exported · S symbol · L leaf · T thunk · N no return · R loops</source>
+            <translation>E вход · X экспорт · S символ · L лист · T thunk · N без возврата · R циклы</translation>
+        </message>
+        <message>
+            <source>FUNCTIONS · %1 · analyzing…</source>
+            <translation>ФУНКЦИИ · %1 · анализ…</translation>
+        </message>
+        <message>
+            <source>%1 bytes · %2 blocks · %3 instructions</source>
+            <translation>%1 байт · блоков: %2 · инструкций: %3</translation>
+        </message>
+        <message>
+            <source>Calls %1 · called from %2 places</source>
+            <translation>Вызывает: %1 · вызывается из %2 мест</translation>
+        </message>
+        <message>
+            <source>FUNCTIONS · %1</source>
+            <translation>ФУНКЦИИ · %1</translation>
         </message>
     </context>
     <context>
@@ -13593,10 +14169,6 @@ Requires %1</source>
             <translation>Разрешить ИИ инструменты</translation>
         </message>
         <message>
-            <source>The model may read files in the folder, list and search them, load skills and call MCP tools. Writing files and running commands always ask you first.</source>
-            <translation>Модель может читать файлы папки, перечислять и искать их, загружать навыки и вызывать инструменты MCP. Запись файлов и запуск команд всегда сначала спрашивают вас.</translation>
-        </message>
-        <message>
             <source>Save Chat History</source>
             <translation>Сохранять историю чатов</translation>
         </message>
@@ -13627,10 +14199,6 @@ Requires %1</source>
         <message>
             <source>AI tools that run in the terminal (AI: Open … in Terminal): name, command, and the command that installs it.</source>
             <translation>Инструменты ИИ, работающие в терминале («ИИ: открыть … в терминале»): имя, команда и команда установки.</translation>
-        </message>
-        <message>
-            <source>Model id used for Claude inline suggestions, e.g. a Haiku model for speed. Empty uses the model chosen for Anthropic in the AI chat.</source>
-            <translation>Id модели для встроенных подсказок Claude, например Haiku ради скорости. Если пусто, используется модель, выбранная для Anthropic в чате ИИ.</translation>
         </message>
         <message>
             <source>Longest Line to Highlight</source>
@@ -13867,10 +14435,6 @@ Requires %1</source>
         <message>
             <source>Tab Width</source>
             <translation>Ширина вкладок</translation>
-        </message>
-        <message>
-            <source>How wide editor tabs are.</source>
-            <translation>Какой ширины вкладки редактора.</translation>
         </message>
         <message>
             <source>Fit the title</source>
@@ -16797,22 +17361,6 @@ Requires %1</source>
             <translation>Встроенные предложения ИИ</translation>
         </message>
         <message>
-            <source>Ask an AI model for inline suggestions as well. Claude sends the code around the caret to Anthropic; Ollama runs a model on this computer.</source>
-            <translation>Запрашивать встроенные предложения также у модели ИИ. Claude отправляет код вокруг курсора в Anthropic; Ollama запускает модель на этом компьютере.</translation>
-        </message>
-        <message>
-            <source>Claude (Anthropic API)</source>
-            <translation>Claude (API Anthropic)</translation>
-        </message>
-        <message>
-            <source>Ollama (local model)</source>
-            <translation>Ollama (локальная модель)</translation>
-        </message>
-        <message>
-            <source>Claude Model</source>
-            <translation>Модель Claude</translation>
-        </message>
-        <message>
             <source>Ollama Address</source>
             <translation>Адрес Ollama</translation>
         </message>
@@ -16823,10 +17371,6 @@ Requires %1</source>
         <message>
             <source>Ollama Model</source>
             <translation>Модель Ollama</translation>
-        </message>
-        <message>
-            <source>A code model that supports fill-in-the-middle, installed with 'ollama pull'.</source>
-            <translation>Модель для кода с поддержкой заполнения середины (FIM), устанавливается командой 'ollama pull'.</translation>
         </message>
         <message>
             <source>AI Suggestion Delay</source>
@@ -17351,6 +17895,286 @@ Requires %1</source>
         <message>
             <source>Ask before an extension uses the network, runs programs or touches files outside the workspace. Off grants the permissions an extension declares.</source>
             <translation>Спрашивать, прежде чем расширение воспользуется сетью, запустит программы или затронет файлы вне рабочей области. Если выключено, выдаются разрешения, заявленные расширением.</translation>
+        </message>
+        <message>
+            <source>Autocomplete</source>
+            <translation>Автодополнение</translation>
+        </message>
+        <message>
+            <source>Turn automatic completion on or off as a whole: the suggestion list while typing, ghost text (local, engine, language server, extension and AI) and Tab completion. When off, Ctrl+Space and Alt+\ still ask on request, and Tab only expands snippets.</source>
+            <translation>Включает или выключает всё автоматическое дополнение: список предложений при вводе, фантомный текст (локальный, движок, языковой сервер, расширения и ИИ) и дополнение по Tab. Когда выключено, Ctrl+Пробел и Alt+\ по-прежнему работают по запросу, а Tab только разворачивает сниппеты.</translation>
+        </message>
+        <message>
+            <source>Offline Hover Information</source>
+            <translation>Офлайн-подсказки при наведении</translation>
+        </message>
+        <message>
+            <source>Without a language server, hovering a name shows its declaration, inferred type and doc comment from the offline completion engine.</source>
+            <translation>Без языкового сервера при наведении на имя офлайн-движок автодополнения показывает его объявление, выведенный тип и документирующий комментарий.</translation>
+        </message>
+        <message>
+            <source>Problems on Hover</source>
+            <translation>Проблемы при наведении</translation>
+        </message>
+        <message>
+            <source>Hovering code with an error or warning shows the message at the top of the hover.</source>
+            <translation>При наведении на код с ошибкой или предупреждением сообщение показывается вверху подсказки.</translation>
+        </message>
+        <message>
+            <source>Short Documentation on Hover</source>
+            <translation>Краткая документация при наведении</translation>
+        </message>
+        <message>
+            <source>Show only the first paragraph of the documentation; the rest is cut.</source>
+            <translation>Показывать только первый абзац документации, остальное обрезается.</translation>
+        </message>
+        <message>
+            <source>Hover Documentation Length</source>
+            <translation>Длина документации в подсказке</translation>
+        </message>
+        <message>
+            <source>The most characters of documentation a hover shows.</source>
+            <translation>Наибольшее число символов документации в подсказке.</translation>
+        </message>
+        <message>
+            <source>Editor: Completion Engine</source>
+            <translation>Редактор: движок автодополнения</translation>
+        </message>
+        <message>
+            <source>Offline Completion Engine</source>
+            <translation>Офлайн-движок автодополнения</translation>
+        </message>
+        <message>
+            <source>Complete names, members and whole lines from an analysis of the code (scopes, types, the project's declarations). Works offline, without AI or a language server.</source>
+            <translation>Дополняет имена, члены и целые строки на основе анализа кода (области видимости, типы, объявления проекта). Работает офлайн, без ИИ и языкового сервера.</translation>
+        </message>
+        <message>
+            <source>Engine Suggestions in the List</source>
+            <translation>Предложения движка в списке</translation>
+        </message>
+        <message>
+            <source>Add the engine's names, members and generated code to the suggestion list.</source>
+            <translation>Добавлять имена, члены и сгенерированный код движка в список предложений.</translation>
+        </message>
+        <message>
+            <source>Engine Ghost Text</source>
+            <translation>Фантомный текст движка</translation>
+        </message>
+        <message>
+            <source>Show the engine's predictions of the rest of the line or the next lines as ghost text.</source>
+            <translation>Показывать прогнозы движка для конца строки или следующих строк фантомным текстом.</translation>
+        </message>
+        <message>
+            <source>Performance Profile</source>
+            <translation>Профиль производительности</translation>
+        </message>
+        <message>
+            <source>How much work each completion may do. Auto picks from the computer's memory and lowers itself when completions get slow.</source>
+            <translation>Сколько работы может выполнять каждое дополнение. «Авто» выбирает по объёму памяти компьютера и понижает уровень, когда дополнения замедляются.</translation>
+        </message>
+        <message>
+            <source>Auto</source>
+            <translation>Авто</translation>
+        </message>
+        <message>
+            <source>Eco</source>
+            <translation>Эко</translation>
+        </message>
+        <message>
+            <source>Balanced</source>
+            <translation>Сбалансированный</translation>
+        </message>
+        <message>
+            <source>Full</source>
+            <translation>Полный</translation>
+        </message>
+        <message>
+            <source>Ghost Text Confidence</source>
+            <translation>Уверенность фантомного текста</translation>
+        </message>
+        <message>
+            <source>Predictions less certain than this are not shown as ghost text.</source>
+            <translation>Менее уверенные прогнозы не показываются фантомным текстом.</translation>
+        </message>
+        <message>
+            <source>Generate Code</source>
+            <translation>Генерировать код</translation>
+        </message>
+        <message>
+            <source>Loops over collections, checks after nullable values and errors, switch cases, getters, setters, constructors and missing method bodies.</source>
+            <translation>Циклы по коллекциям, проверки после nullable-значений и ошибок, ветви switch, геттеры, сеттеры, конструкторы и недостающие тела методов.</translation>
+        </message>
+        <message>
+            <source>Predict Lines</source>
+            <translation>Прогнозировать строки</translation>
+        </message>
+        <message>
+            <source>Predict a line written like an earlier one, and the next line of a sequence (fields, parameters, enum members).</source>
+            <translation>Прогнозировать строку, похожую на предыдущую, и следующую строку последовательности (поля, параметры, элементы перечисления).</translation>
+        </message>
+        <message>
+            <source>Similar Project Code</source>
+            <translation>Похожий код проекта</translation>
+        </message>
+        <message>
+            <source>Complete a line from lines in the project that start the same way.</source>
+            <translation>Дополнять строку по строкам проекта, начинающимся так же.</translation>
+        </message>
+        <message>
+            <source>Index the Project</source>
+            <translation>Индексировать проект</translation>
+        </message>
+        <message>
+            <source>Read the declarations of every source file in the folder in the background, so names from other files complete. Kept in a cache between sessions.</source>
+            <translation>Читать в фоне объявления всех исходных файлов папки, чтобы дополнялись имена из других файлов. Хранится в кэше между сеансами.</translation>
+        </message>
+        <message>
+            <source>Excluded from the Index</source>
+            <translation>Исключено из индекса</translation>
+        </message>
+        <message>
+            <source>Glob patterns of files and folders the index skips, e.g. *.generated.cpp, third_party. Build folders, node_modules and hidden folders are always skipped.</source>
+            <translation>Glob-шаблоны файлов и папок, которые индекс пропускает, например *.generated.cpp, third_party. Папки сборки, node_modules и скрытые папки пропускаются всегда.</translation>
+        </message>
+        <message>
+            <source>Tab Uses the Engine</source>
+            <translation>Tab использует движок</translation>
+        </message>
+        <message>
+            <source>Without a language server, Tab after a word completes it with the engine's best name.</source>
+            <translation>Без языкового сервера Tab после слова дополняет его лучшим именем движка.</translation>
+        </message>
+        <message>
+            <source>Learn from Choices</source>
+            <translation>Учиться на выборе</translation>
+        </message>
+        <message>
+            <source>Rank higher what you accept and lower what you dismiss. Stored only on this computer; text that looks like a key or password is never stored.</source>
+            <translation>Поднимать в списке то, что вы принимаете, и опускать то, что отклоняете. Хранится только на этом компьютере; текст, похожий на ключ или пароль, не сохраняется.</translation>
+        </message>
+        <message>
+            <source>The model may read files in the folder, list and search them, write, edit and delete files, run commands, load skills and call MCP tools. What it may do without asking is set by the permissions below.</source>
+            <translation>Модель может читать, перечислять и искать файлы в папке, записывать, изменять и удалять файлы, выполнять команды, загружать навыки и вызывать инструменты MCP. Что она может делать без вопросов, задают разрешения ниже.</translation>
+        </message>
+        <message>
+            <source>Permission: Write Files</source>
+            <translation>Разрешение: запись файлов</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before creating or overwriting a file. Let RYTE judge: files in the open folder are written, files outside it or holding keys, settings or Git data still ask. Every change can be undone from the chat's Changes page.</source>
+            <translation>Спрашивает ли чат ИИ перед созданием или перезаписью файла. «Риск оценивает RYTE»: файлы в открытой папке записываются, для файлов вне её или с ключами, настройками либо данными Git — вопрос. Любое изменение можно отменить на странице «Изменения» чата.</translation>
+        </message>
+        <message>
+            <source>Let RYTE judge the risk</source>
+            <translation>Риск оценивает RYTE</translation>
+        </message>
+        <message>
+            <source>Allow all</source>
+            <translation>Разрешить всё</translation>
+        </message>
+        <message>
+            <source>Permission: Edit Files</source>
+            <translation>Разрешение: изменение файлов</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before changing part of a file. Let RYTE judge works as for writing files.</source>
+            <translation>Спрашивает ли чат ИИ перед изменением части файла. «Риск оценивает RYTE» работает так же, как для записи.</translation>
+        </message>
+        <message>
+            <source>Permission: Delete Files</source>
+            <translation>Разрешение: удаление файлов</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before deleting a file. Let RYTE judge deletes only files the AI created in the same chat.</source>
+            <translation>Спрашивает ли чат ИИ перед удалением файла. «Риск оценивает RYTE» удаляет без вопросов только файлы, созданные ИИ в том же чате.</translation>
+        </message>
+        <message>
+            <source>Permission: Run Commands</source>
+            <translation>Разрешение: выполнение команд</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before running a command. Let RYTE judge runs read-only, build and test commands (git status, ls, cmake --build, npm test …) and asks for everything else; commands cannot be undone.</source>
+            <translation>Спрашивает ли чат ИИ перед выполнением команды. «Риск оценивает RYTE» выполняет команды чтения, сборки и тестов (git status, ls, cmake --build, npm test …) и спрашивает обо всём остальном; команды нельзя отменить.</translation>
+        </message>
+        <message>
+            <source>Command Time Limit</source>
+            <translation>Ограничение времени команды</translation>
+        </message>
+        <message>
+            <source>Seconds a command the AI runs may take before it is stopped.</source>
+            <translation>Сколько секунд может выполняться команда ИИ, прежде чем её остановят.</translation>
+        </message>
+        <message>
+            <source>Ask an AI model for inline suggestions (ghost text) as well, with any provider the AI chat can use, including your own in AI Providers. The code around the caret is sent to that provider; Ollama runs on this computer. AI: Choose Inline Suggestion Model… picks the provider and model from a list.</source>
+            <translation>Также запрашивать встроенные предложения (фантомный текст) у модели ИИ — у любого поставщика, доступного чату ИИ, включая ваших собственных из «Поставщики ИИ». Код вокруг курсора отправляется этому поставщику; Ollama работает на этом компьютере. «ИИ: выбрать модель встроенных предложений…» выбирает поставщика и модель из списка.</translation>
+        </message>
+        <message>
+            <source>Same provider as the AI chat</source>
+            <translation>Тот же поставщик, что и в чате ИИ</translation>
+        </message>
+        <message>
+            <source>Anthropic (Claude)</source>
+            <translation>Anthropic (Claude)</translation>
+        </message>
+        <message>
+            <source>OpenAI</source>
+            <translation>OpenAI</translation>
+        </message>
+        <message>
+            <source>Google AI Studio (Gemini)</source>
+            <translation>Google AI Studio (Gemini)</translation>
+        </message>
+        <message>
+            <source>OpenRouter</source>
+            <translation>OpenRouter</translation>
+        </message>
+        <message>
+            <source>NVIDIA NIM</source>
+            <translation>NVIDIA NIM</translation>
+        </message>
+        <message>
+            <source>xAI (Grok)</source>
+            <translation>xAI (Grok)</translation>
+        </message>
+        <message>
+            <source>Ollama (this computer)</source>
+            <translation>Ollama (этот компьютер)</translation>
+        </message>
+        <message>
+            <source>AI Suggestion Model</source>
+            <translation>Модель предложений ИИ</translation>
+        </message>
+        <message>
+            <source>Model id for AI inline suggestions, separate from the chat's model (a small, fast model works best). Empty uses the model chosen for that provider in the AI chat.</source>
+            <translation>Идентификатор модели для встроенных предложений ИИ, отдельно от модели чата (лучше всего подходит небольшая быстрая модель). Пусто — модель, выбранная для этого поставщика в чате ИИ.</translation>
+        </message>
+        <message>
+            <source>Claude Model (Older Setting)</source>
+            <translation>Модель Claude (старый параметр)</translation>
+        </message>
+        <message>
+            <source>Used for Claude inline suggestions when AI Suggestion Model is empty.</source>
+            <translation>Используется для встроенных предложений Claude, когда «Модель предложений ИИ» пуста.</translation>
+        </message>
+        <message>
+            <source>Ollama model for inline suggestions when AI Suggestion Model is empty. Code models that support fill-in-the-middle get the code after the caret too; other models are asked like a chat.</source>
+            <translation>Модель Ollama для встроенных предложений, когда «Модель предложений ИИ» пуста. Модели кода с поддержкой fill-in-the-middle получают и код после курсора; другие модели опрашиваются как в чате.</translation>
+        </message>
+        <message>
+            <source>Reversing: Most Functions</source>
+            <translation>Реверс: наибольшее число функций</translation>
+        </message>
+        <message>
+            <source>The most functions the reversing view finds in one binary.</source>
+            <translation>Наибольшее число функций, которое вид реверса находит в одном двоичном файле.</translation>
+        </message>
+        <message>
+            <source>How wide editor tabs are. With more tabs than fit, the tab bar scrolls (mouse wheel or the arrows); Shrink makes tabs narrower first.</source>
+            <translation>Ширина вкладок редактора. Если вкладки не помещаются, панель прокручивается (колесо мыши или стрелки); «Сжимать при нехватке места» сначала сужает вкладки.</translation>
+        </message>
+        <message>
+            <source>Shrink when crowded</source>
+            <translation>Сжимать при нехватке места</translation>
         </message>
     </context>
     <context>

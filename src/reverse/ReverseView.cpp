@@ -33,10 +33,31 @@
 #include <QTreeWidget>
 #include <QVBoxLayout>
 #include <QWheelEvent>
+#include <QtConcurrent>
 
 namespace {
 
 constexpr int kAddressRole = Qt::UserRole;
+constexpr int kSortRole = Qt::UserRole + 1;
+
+enum Column { NameColumn, SegmentColumn, StartColumn, LengthColumn, BlocksColumn, AttributesColumn, ColumnCount };
+
+// Numbers sort as numbers (addresses, lengths), names case-insensitively.
+class FunctionItem : public QTreeWidgetItem
+{
+public:
+	using QTreeWidgetItem::QTreeWidgetItem;
+	bool operator<(const QTreeWidgetItem &other) const override
+	{
+		const int column = treeWidget() ? treeWidget()->sortColumn() : 0;
+		const QVariant a = data(column, kSortRole);
+		const QVariant b = other.data(column, kSortRole);
+		if (a.isValid() && b.isValid()) {
+			return a.toULongLong() < b.toULongLong();
+		}
+		return text(column).compare(other.text(column), Qt::CaseInsensitive) < 0;
+	}
+};
 
 QString hex(quint64 v)
 {
@@ -103,16 +124,20 @@ ReverseView::ReverseView(const QString &path, Disasm::Arch arch, QWidget *parent
 	}
 	m_archBox->setCurrentIndex(m_archBox->findData(int(arch)));
 	m_archBox->setToolTip(tr("CPU architecture"));
+	m_archBox->setSizeAdjustPolicy(QComboBox::AdjustToContents);
+	m_archBox->setMinimumWidth(110);
 	row->addWidget(m_archBox);
 	connect(m_archBox, &QComboBox::currentIndexChanged, this, [this] {
 		m_arch = Disasm::Arch(m_archBox->currentData().toInt());
 		m_decompiledAddress = 0;
 		showFunction(m_function.address, false);
+		scanFunctions();
 	});
 	m_goTo = new QLineEdit(bar);
 	m_goTo->setPlaceholderText(tr("Go to address or name (G)"));
 	m_goTo->setClearButtonEnabled(true);
 	m_goTo->setMaximumWidth(260);
+	m_goTo->setMinimumWidth(150);
 	row->addWidget(m_goTo);
 	connect(m_goTo, &QLineEdit::returnPressed, this, [this] {
 		const QString text = m_goTo->text().trimmed();
@@ -164,30 +189,62 @@ ReverseView::ReverseView(const QString &path, Disasm::Arch arch, QWidget *parent
 	connect(hexButton, &QToolButton::clicked, this, [this] { emit openHexRequested(m_path, BinaryFile::offsetOf(m_info, m_function.address)); });
 	layout->addWidget(bar);
 
-	// Functions | pages
+	// Functions window | pages
 	auto *split = new QSplitter(Qt::Horizontal, this);
 	auto *left = new QWidget(split);
 	auto *lv = new QVBoxLayout(left);
-	lv->setContentsMargins(6, 0, 0, 6);
+	lv->setContentsMargins(8, 2, 0, 6);
+	lv->setSpacing(4);
+	m_functionsTitle = new QLabel(tr("FUNCTIONS"), left);
+	m_functionsTitle->setObjectName(QStringLiteral("PanelTitle"));
 	m_filter = new QLineEdit(left);
-	m_filter->setPlaceholderText(tr("Filter functions"));
+	m_filter->setPlaceholderText(tr("Filter functions (name, address, segment)"));
 	m_filter->setClearButtonEnabled(true);
 	m_functions = new QTreeWidget(left);
-	m_functions->setHeaderLabels({ tr("Function"), tr("Address") });
+	m_functions->setObjectName(QStringLiteral("Table")); // a row is selected as one, not cell by cell
+	m_functions->setColumnCount(ColumnCount);
+	m_functions->setHeaderLabels({ tr("Function name"), tr("Segment"), tr("Start"), tr("Length"), tr("Blocks"), tr("Attributes") });
+	m_functions->headerItem()->setToolTip(AttributesColumn, tr("E entry · X exported · S symbol · L leaf · T thunk · N no return · R loops"));
 	m_functions->setRootIsDecorated(false);
 	m_functions->setUniformRowHeights(true);
+	m_functions->setAllColumnsShowFocus(true);
+	m_functions->setSortingEnabled(true);
+	m_functions->sortByColumn(StartColumn, Qt::AscendingOrder);
+	m_functions->setFont(codeFont());
 	m_functions->header()->setStretchLastSection(false);
-	m_functions->header()->setSectionResizeMode(0, QHeaderView::Stretch);
+	m_functions->header()->setSectionResizeMode(NameColumn, QHeaderView::Stretch);
+	for (int c = SegmentColumn; c < ColumnCount; ++c) {
+		m_functions->header()->setSectionResizeMode(c, QHeaderView::ResizeToContents);
+	}
+	m_functions->header()->setSectionsMovable(false);
+	lv->addWidget(m_functionsTitle);
 	lv->addWidget(m_filter);
 	lv->addWidget(m_functions, 1);
 	connect(m_filter, &QLineEdit::textChanged, this, [this](const QString &text) {
 		for (int i = 0; i < m_functions->topLevelItemCount(); ++i) {
 			QTreeWidgetItem *item = m_functions->topLevelItem(i);
-			item->setHidden(!text.isEmpty() && !item->text(0).contains(text, Qt::CaseInsensitive) && !item->text(1).contains(text, Qt::CaseInsensitive));
+			const bool match = text.isEmpty() || item->text(NameColumn).contains(text, Qt::CaseInsensitive)
+				|| item->text(StartColumn).contains(text, Qt::CaseInsensitive) || item->text(SegmentColumn).contains(text, Qt::CaseInsensitive);
+			item->setHidden(!match);
 		}
 	});
+	// Like IDA: a click selects, a double-click (or Enter) goes to the function's code.
 	connect(m_functions, &QTreeWidget::itemActivated, this, [this](QTreeWidgetItem *item) { showFunction(item->data(0, kAddressRole).toULongLong(), true); });
-	connect(m_functions, &QTreeWidget::itemClicked, this, [this](QTreeWidgetItem *item) { showFunction(item->data(0, kAddressRole).toULongLong(), true); });
+	connect(&m_scan, &QFutureWatcher<QList<FunctionScanner::Function>>::finished, this, [this] {
+		if (m_scan.isCanceled()) {
+			return;
+		}
+		const QList<FunctionScanner::Function> functions = m_scan.result();
+		for (const FunctionScanner::Function &f : functions) {
+			if (!m_names.contains(f.address)) {
+				m_names.insert(f.address, f.name);
+			}
+		}
+		fillFunctionList(functions);
+		if (!m_function.blocks.isEmpty()) {
+			showFunction(m_function.address, false); // the listing now names the new call targets
+		}
+	});
 
 	auto *right = new QWidget(split);
 	auto *rv = new QVBoxLayout(right);
@@ -223,7 +280,7 @@ ReverseView::ReverseView(const QString &path, Disasm::Arch arch, QWidget *parent
 	split->addWidget(left);
 	split->addWidget(right);
 	split->setStretchFactor(1, 1);
-	split->setSizes({ 240, 800 });
+	split->setSizes({ 560, 800 });
 	layout->addWidget(split, 1);
 
 	new QShortcut(QKeySequence(Qt::Key_F5), this, this, &ReverseView::showDecompiled, Qt::WidgetWithChildrenShortcut);
@@ -239,6 +296,10 @@ ReverseView::ReverseView(const QString &path, Disasm::Arch arch, QWidget *parent
 
 ReverseView::~ReverseView()
 {
+	if (m_scanCancel) {
+		*m_scanCancel = true;
+	}
+	m_scan.waitForFinished();
 	delete m_tempDir;
 }
 
@@ -282,20 +343,7 @@ void ReverseView::load()
 
 QByteArray ReverseView::read(quint64 address, int size) const
 {
-	if (m_info.format.isEmpty()) {
-		return address < quint64(m_data.size()) ? m_data.mid(qsizetype(address), size) : QByteArray();
-	}
-	const qint64 offset = BinaryFile::offsetOf(m_info, address);
-	if (offset < 0 || offset >= m_data.size()) {
-		return QByteArray();
-	}
-	// Stay inside the section that holds the address.
-	for (const BinaryFile::Section &s : m_info.sections) {
-		if (address >= s.address && address < s.address + s.size) {
-			return m_data.mid(offset, int(qMin<quint64>(quint64(size), s.address + s.size - address)));
-		}
-	}
-	return m_data.mid(offset, size);
+	return FunctionScanner::read(m_info, m_data, address, size);
 }
 
 QString ReverseView::nameAt(quint64 address) const
@@ -307,9 +355,8 @@ QString ReverseView::nameAt(quint64 address) const
 void ReverseView::listFunctions()
 {
 	m_names.clear();
-	m_functions->clear();
 	const auto add = [this](quint64 address, const QString &name) {
-		if (!address || m_names.contains(address) || BinaryFile::offsetOf(m_info, address) < 0) {
+		if (!address || m_names.contains(address) || (!m_info.format.isEmpty() && BinaryFile::offsetOf(m_info, address) < 0)) {
 			return;
 		}
 		m_names.insert(address, name);
@@ -323,11 +370,97 @@ void ReverseView::listFunctions()
 		add(s.address, s.name);
 	}
 	add(m_info.entry, QStringLiteral("entry")); // last, so a symbol's own name wins
-	QList<quint64> addresses = m_names.keys();
-	std::sort(addresses.begin(), addresses.end());
-	for (quint64 a : std::as_const(addresses)) {
-		auto *item = new QTreeWidgetItem(m_functions, { m_names.value(a), hex(a) });
-		item->setData(0, kAddressRole, a);
+	// The named functions right away; sizes, attributes and sub_… functions when the scan ends.
+	QList<FunctionScanner::Function> named;
+	for (auto it = m_names.cbegin(); it != m_names.cend(); ++it) {
+		FunctionScanner::Function f;
+		f.address = it.key();
+		f.name = it.value();
+		f.flags = FunctionScanner::Named | (it.key() == m_info.entry ? quint32(FunctionScanner::Entry) : 0u);
+		named << f;
+	}
+	fillFunctionList(named);
+	scanFunctions();
+}
+
+void ReverseView::scanFunctions()
+{
+	if (m_scanCancel) {
+		*m_scanCancel = true;
+	}
+	m_scan.cancel();
+	if (!Disasm::available()) {
+		return;
+	}
+	m_scanCancel = std::make_shared<std::atomic_bool>(false);
+	QHash<quint64, QString> seeds = m_names;
+	if (m_info.format.isEmpty() && seeds.isEmpty()) {
+		seeds.insert(0, QStringLiteral("start")); // raw image: start at offset 0
+	}
+	const Disasm::Arch arch = m_arch;
+	const BinaryFile::Info info = m_info;
+	const QByteArray data = m_data;
+	const std::shared_ptr<std::atomic_bool> cancel = m_scanCancel;
+	FunctionScanner::Limits limits;
+	limits.maxFunctions = qMax(100, Settings::intValue("reverse.maxFunctions"));
+	m_functionsTitle->setText(tr("FUNCTIONS · %1 · analyzing…").arg(m_functions->topLevelItemCount()));
+	m_scan.setFuture(QtConcurrent::run([arch, info, data, seeds, limits, cancel] { return FunctionScanner::scan(arch, info, data, seeds, limits, cancel.get()); }));
+}
+
+void ReverseView::fillFunctionList(const QList<FunctionScanner::Function> &functions)
+{
+	const quint64 current = m_functions->currentItem() ? m_functions->currentItem()->data(0, kAddressRole).toULongLong() : m_function.address;
+	m_functions->setSortingEnabled(false);
+	m_functions->clear();
+	QList<QTreeWidgetItem *> items;
+	items.reserve(functions.size());
+	const QColor muted = RYTE_THEME.theme().color(QStringLiteral("textMuted"));
+	for (const FunctionScanner::Function &f : functions) {
+		auto *item = new FunctionItem;
+		item->setText(NameColumn, f.name);
+		item->setText(SegmentColumn, f.section);
+		item->setText(StartColumn, QStringLiteral("%1").arg(f.address, 8, 16, QLatin1Char('0')));
+		item->setText(LengthColumn, f.size ? QStringLiteral("%1").arg(f.size, 0, 16) : QString());
+		item->setText(BlocksColumn, f.blocks ? QString::number(f.blocks) : QString());
+		item->setText(AttributesColumn, FunctionScanner::flagLetters(f.flags));
+		item->setData(0, kAddressRole, f.address);
+		item->setData(StartColumn, kSortRole, f.address);
+		item->setData(LengthColumn, kSortRole, f.size);
+		item->setData(BlocksColumn, kSortRole, f.blocks);
+		for (int c : { LengthColumn, BlocksColumn, StartColumn }) {
+			item->setTextAlignment(c, Qt::AlignRight | Qt::AlignVCenter);
+		}
+		if ((f.flags & FunctionScanner::Discovered) && !(f.flags & FunctionScanner::Named)) {
+			item->setForeground(NameColumn, muted); // auto-named, like IDA's sub_ entries
+		}
+		QStringList tip { QStringLiteral("%1  0x%2").arg(f.name).arg(f.address, 0, 16) };
+		if (f.size) {
+			tip << tr("%1 bytes · %2 blocks · %3 instructions").arg(f.size).arg(f.blocks).arg(f.instructions);
+			tip << tr("Calls %1 · called from %2 places").arg(f.calls).arg(f.callers);
+		}
+		tip += FunctionScanner::flagDescriptions(f.flags);
+		item->setToolTip(NameColumn, tip.join(QLatin1Char('\n')));
+		item->setToolTip(AttributesColumn, FunctionScanner::flagDescriptions(f.flags).join(QLatin1Char('\n')));
+		items << item;
+	}
+	m_functions->addTopLevelItems(items);
+	m_functions->setSortingEnabled(true);
+	m_functionsTitle->setText(tr("FUNCTIONS · %1").arg(functions.size()));
+	if (!m_filter->text().isEmpty()) {
+		emit m_filter->textChanged(m_filter->text());
+	}
+	selectFunctionRow(current);
+}
+
+void ReverseView::selectFunctionRow(quint64 address)
+{
+	for (int i = 0; i < m_functions->topLevelItemCount(); ++i) {
+		QTreeWidgetItem *item = m_functions->topLevelItem(i);
+		if (item->data(0, kAddressRole).toULongLong() == address) {
+			m_functions->setCurrentItem(item);
+			m_functions->scrollToItem(item);
+			return;
+		}
 	}
 }
 
@@ -405,13 +538,7 @@ void ReverseView::showFunction(quint64 address, bool remember)
 	m_listing->setPlainText(lines.join(QLatin1Char('\n')));
 	m_status->setText(tr("%1 at %2 · %3 blocks, %4 instructions · %5").arg(m_function.name, hex(address)).arg(m_function.blocks.size()).arg(count).arg(Disasm::archName(m_arch))
 		+ (m_function.truncated ? tr(" · stopped at the instruction limit") : QString()));
-	for (int i = 0; i < m_functions->topLevelItemCount(); ++i) {
-		QTreeWidgetItem *item = m_functions->topLevelItem(i);
-		if (item->data(0, kAddressRole).toULongLong() == address) {
-			m_functions->setCurrentItem(item);
-			break;
-		}
-	}
+	selectFunctionRow(address);
 	m_decompiled->clear();
 	drawGraph();
 	if (m_pages->currentIndex() == Decompiled) {

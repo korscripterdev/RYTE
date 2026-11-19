@@ -13,6 +13,195 @@
         </message>
     </context>
     <context>
+        <name>AiActionLog</name>
+        <message>
+            <source>This change cannot be undone.</source>
+            <translation>Diese Änderung kann nicht rückgängig gemacht werden.</translation>
+        </message>
+        <message>
+            <source>Could not write %1: %2</source>
+            <translation>%1 konnte nicht geschrieben werden: %2</translation>
+        </message>
+        <message>
+            <source>Could not delete %1.</source>
+            <translation>%1 konnte nicht gelöscht werden.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiChangesView</name>
+        <message>
+            <source>Overwrote</source>
+            <translation>Überschrieben</translation>
+        </message>
+        <message>
+            <source>Created</source>
+            <translation>Erstellt</translation>
+        </message>
+        <message>
+            <source>Edited</source>
+            <translation>Bearbeitet</translation>
+        </message>
+        <message>
+            <source>Deleted</source>
+            <translation>Gelöscht</translation>
+        </message>
+        <message>
+            <source>Ran</source>
+            <translation>Ausgeführt</translation>
+        </message>
+        <message>
+            <source>running</source>
+            <translation>läuft</translation>
+        </message>
+        <message>
+            <source>stopped</source>
+            <translation>gestoppt</translation>
+        </message>
+        <message>
+            <source>exit %1</source>
+            <translation>Exit %1</translation>
+        </message>
+        <message>
+            <source>undone</source>
+            <translation>rückgängig gemacht</translation>
+        </message>
+        <message>
+            <source>too large to undo</source>
+            <translation>zu groß zum Rückgängigmachen</translation>
+        </message>
+        <message>
+            <source>This chat</source>
+            <translation>Dieser Chat</translation>
+        </message>
+        <message>
+            <source>All chats</source>
+            <translation>Alle Chats</translation>
+        </message>
+        <message>
+            <source>Undo This Chat's Changes</source>
+            <translation>Änderungen dieses Chats rückgängig machen</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Änderung</translation>
+        </message>
+        <message>
+            <source>File or command</source>
+            <translation>Datei oder Befehl</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>Zeit</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Status</translation>
+        </message>
+        <message>
+            <source>(untitled chat)</source>
+            <translation>(Chat ohne Titel)</translation>
+        </message>
+        <message>
+            <source>The AI has not changed files or run commands here yet.</source>
+            <translation>Die KI hat hier noch keine Dateien geändert oder Befehle ausgeführt.</translation>
+        </message>
+        <message>
+            <source>%1 file change(s), %2 command(s). Double-click a change for its diff or output; right-click for undo.</source>
+            <translation>%1 Dateiänderung(en), %2 Befehl(e). Doppelklick zeigt Diff oder Ausgabe, Rechtsklick zum Rückgängigmachen.</translation>
+        </message>
+        <message>
+            <source>%1 was too large to keep its contents; open the file instead.</source>
+            <translation>%1 war zu groß, um den Inhalt aufzubewahren; öffnen Sie stattdessen die Datei.</translation>
+        </message>
+        <message>
+            <source>%1 (AI change)</source>
+            <translation>%1 (KI-Änderung)</translation>
+        </message>
+        <message>
+            <source>%1 before</source>
+            <translation>%1 vorher</translation>
+        </message>
+        <message>
+            <source>(new file)</source>
+            <translation>(neue Datei)</translation>
+        </message>
+        <message>
+            <source>(deleted)</source>
+            <translation>(gelöscht)</translation>
+        </message>
+        <message>
+            <source>%1 after</source>
+            <translation>%1 nachher</translation>
+        </message>
+        <message>
+            <source>Undone.</source>
+            <translation>Rückgängig gemacht.</translation>
+        </message>
+        <message>
+            <source>Undo AI Change</source>
+            <translation>KI-Änderung rückgängig machen</translation>
+        </message>
+        <message>
+            <source>%1 changed after the AI changed it. Undo anyway? Your later edits to it are lost.</source>
+            <translation>%1 wurde nach der KI-Änderung erneut geändert. Trotzdem rückgängig machen? Ihre späteren Änderungen gehen verloren.</translation>
+        </message>
+        <message>
+            <source>Undo AI Changes</source>
+            <translation>KI-Änderungen rückgängig machen</translation>
+        </message>
+        <message>
+            <source>Undo every file change the AI made from this message on?</source>
+            <translation>Alle Dateiänderungen der KI ab dieser Nachricht rückgängig machen?</translation>
+        </message>
+        <message>
+            <source>Undo every file change the AI made in this chat?</source>
+            <translation>Alle Dateiänderungen der KI in diesem Chat rückgängig machen?</translation>
+        </message>
+        <message>
+            <source>These files changed after the AI changed them:
+
+%1
+
+Undo them anyway?</source>
+            <translation>Diese Dateien wurden nach der KI-Änderung erneut geändert:
+
+%1
+
+Trotzdem rückgängig machen?</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n change(s) undone.</source>
+            <translation>
+                <numerusform>%n Änderung rückgängig gemacht.</numerusform>
+                <numerusform>%n Änderungen rückgängig gemacht.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Show Diff</source>
+            <translation>Diff anzeigen</translation>
+        </message>
+        <message>
+            <source>Open File</source>
+            <translation>Datei öffnen</translation>
+        </message>
+        <message>
+            <source>Undo This Change</source>
+            <translation>Diese Änderung rückgängig machen</translation>
+        </message>
+        <message>
+            <source>Undo From This Message On</source>
+            <translation>Ab dieser Nachricht rückgängig machen</translation>
+        </message>
+        <message>
+            <source>Show Output</source>
+            <translation>Ausgabe anzeigen</translation>
+        </message>
+        <message>
+            <source>Go to Chat</source>
+            <translation>Zum Chat</translation>
+        </message>
+    </context>
+    <context>
         <name>AiChatPanel</name>
         <message>
             <source>AI features are turned off.</source>
@@ -154,16 +343,8 @@
             <translation>Keine MCP-Server. Füge sie unter Einstellungen › KI › MCP-Server hinzu.</translation>
         </message>
         <message>
-            <source>Save Chat</source>
-            <translation>Chat speichern</translation>
-        </message>
-        <message>
             <source>Markdown (*.md)</source>
             <translation>Markdown (*.md)</translation>
-        </message>
-        <message>
-            <source>Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; it asks before writing a file or running a command. / lists commands: your own go in .claude/commands or %1, skills in .claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.</source>
-            <translation>Frage eingeben und Enter drücken. Die KI kann Dateien im offenen Ordner lesen und durchsuchen, Skills laden und MCP-Werkzeuge nutzen; vor dem Schreiben einer Datei oder dem Ausführen eines Befehls fragt sie. / listet Befehle: eigene liegen in .claude/commands oder %1, Skills in .claude/skills oder %2 (dieselbe Struktur wie Claude Code). Esc stoppt eine Antwort.</translation>
         </message>
         <message>
             <source>The answer stopped at the length limit (Settings › AI › Maximum Answer Length).</source>
@@ -202,14 +383,6 @@
             <translation>Die KI möchte einen Befehl ausführen</translation>
         </message>
         <message>
-            <source>Run this command in the open folder?
-
-%1</source>
-            <translation>Diesen Befehl im offenen Ordner ausführen?
-
-%1</translation>
-        </message>
-        <message>
             <source>Stop</source>
             <translation>Stopp</translation>
         </message>
@@ -239,6 +412,263 @@
         <message>
             <source>Delete Chat</source>
             <translation>Chat löschen</translation>
+        </message>
+        <message>
+            <source>AI wants to edit a file</source>
+            <translation>Die KI möchte eine Datei bearbeiten</translation>
+        </message>
+        <message>
+            <source>Edit %1 (replace %2 line(s) with %3)?</source>
+            <translation>%1 bearbeiten (%2 Zeile(n) durch %3 ersetzen)?</translation>
+        </message>
+        <message>
+            <source>AI wants to delete a file</source>
+            <translation>Die KI möchte eine Datei löschen</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>%1 löschen?</translation>
+        </message>
+        <message>
+            <source>Run this command in %1?
+
+%2</source>
+            <translation>Diesen Befehl in %1 ausführen?
+
+%2</translation>
+        </message>
+        <message>
+            <source>Running `%1` (AI Terminals shows its output).</source>
+            <translation>`%1` wird ausgeführt (KI-Terminals zeigt die Ausgabe).</translation>
+        </message>
+        <message>
+            <source>That chat is not in the history any more.</source>
+            <translation>Dieser Chat ist nicht mehr im Verlauf.</translation>
+        </message>
+        <message>
+            <source>Export Chat</source>
+            <translation>Chat exportieren</translation>
+        </message>
+        <message>
+            <source>JSON (*.json)</source>
+            <translation>JSON (*.json)</translation>
+        </message>
+        <message>
+            <source>Changes and commands</source>
+            <translation>Änderungen und Befehle</translation>
+        </message>
+        <message>
+            <source>Chat exported to %1.</source>
+            <translation>Chat nach %1 exportiert.</translation>
+        </message>
+        <message>
+            <source>Could not export the chat: %1</source>
+            <translation>Der Chat konnte nicht exportiert werden: %1</translation>
+        </message>
+        <message>
+            <source>Write files</source>
+            <translation>Dateien schreiben</translation>
+        </message>
+        <message>
+            <source>Edit files</source>
+            <translation>Dateien bearbeiten</translation>
+        </message>
+        <message>
+            <source>Delete files</source>
+            <translation>Dateien löschen</translation>
+        </message>
+        <message>
+            <source>Run commands</source>
+            <translation>Befehle ausführen</translation>
+        </message>
+        <message>
+            <source>Ask every time</source>
+            <translation>Jedes Mal fragen</translation>
+        </message>
+        <message>
+            <source>Let RYTE judge the risk</source>
+            <translation>RYTE das Risiko beurteilen lassen</translation>
+        </message>
+        <message>
+            <source>Allow all</source>
+            <translation>Alles erlauben</translation>
+        </message>
+        <message>
+            <source>Allow All</source>
+            <translation>Alles erlauben</translation>
+        </message>
+        <message>
+            <source>The AI will %1 without asking you, including mistakes it makes. Changes can be undone from the Changes page, commands cannot. Allow all?</source>
+            <translation>Die KI wird ohne Nachfrage %1 – auch wenn sie Fehler macht. Änderungen lassen sich auf der Seite „Änderungen“ rückgängig machen, Befehle nicht. Alles erlauben?</translation>
+        </message>
+        <message>
+            <source>Permission Settings…</source>
+            <translation>Berechtigungseinstellungen…</translation>
+        </message>
+        <message>
+            <source>With "%1" set to Allow all, the AI acts without asking you, including mistakes it makes. Keep it?</source>
+            <translation>Mit „%1“ auf „Alles erlauben“ handelt die KI ohne Nachfrage, auch bei Fehlern. Beibehalten?</translation>
+        </message>
+        <message>
+            <source>What the AI Changed</source>
+            <translation>Was die KI geändert hat</translation>
+        </message>
+        <message>
+            <source>AI Terminals</source>
+            <translation>KI-Terminals</translation>
+        </message>
+        <message>
+            <source>Export, permissions and settings</source>
+            <translation>Export, Berechtigungen und Einstellungen</translation>
+        </message>
+        <message>
+            <source>Export as Markdown…</source>
+            <translation>Als Markdown exportieren…</translation>
+        </message>
+        <message>
+            <source>Export as JSON…</source>
+            <translation>Als JSON exportieren…</translation>
+        </message>
+        <message>
+            <source>Permissions</source>
+            <translation>Berechtigungen</translation>
+        </message>
+        <message>
+            <source>Inline Suggestion Model…</source>
+            <translation>Modell für Inline-Vorschläge…</translation>
+        </message>
+        <message>
+            <source>Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; what it may write, edit, delete or run without asking is set under Permissions in the ⋯ menu. / lists commands: your own go in .claude/commands or %1, skills in .claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.</source>
+            <translation>Frage eingeben und Enter drücken. Die KI kann Dateien im geöffneten Ordner lesen und durchsuchen, Skills laden und MCP-Tools nutzen; was sie ohne Nachfrage schreiben, bearbeiten, löschen oder ausführen darf, legen Sie im ⋯-Menü unter „Berechtigungen“ fest. / listet Befehle: eigene gehören in .claude/commands oder %1, Skills in .claude/skills oder %2 (wie bei Claude Code). Esc stoppt eine Antwort.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiPermissions</name>
+        <message>
+            <source>The command can delete or change things outside the project, or publish them.</source>
+            <translation>Der Befehl kann Dinge außerhalb des Projekts löschen, ändern oder veröffentlichen.</translation>
+        </message>
+        <message>
+            <source>RYTE could not tell that the command is safe.</source>
+            <translation>RYTE konnte nicht erkennen, dass der Befehl sicher ist.</translation>
+        </message>
+        <message>
+            <source>The file is outside the folder or holds settings, keys or history.</source>
+            <translation>Die Datei liegt außerhalb des Ordners oder enthält Einstellungen, Schlüssel oder Verlauf.</translation>
+        </message>
+        <message>
+            <source>The AI did not create this file.</source>
+            <translation>Die KI hat diese Datei nicht erstellt.</translation>
+        </message>
+        <message>
+            <source>The file is outside the open folder.</source>
+            <translation>Die Datei liegt außerhalb des geöffneten Ordners.</translation>
+        </message>
+        <message>
+            <source>The file holds settings, keys or history.</source>
+            <translation>Die Datei enthält Einstellungen, Schlüssel oder Verlauf.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiSuggestModel</name>
+        <message>
+            <source>AI Inline Suggestion Model</source>
+            <translation>Modell für KI-Inline-Vorschläge</translation>
+        </message>
+        <message>
+            <source>Autocomplete (suggestion list, ghost text and Tab completion)</source>
+            <translation>Autovervollständigung (Vorschlagsliste, Ghost-Text und Tab-Vervollständigung)</translation>
+        </message>
+        <message>
+            <source>Inline suggestions (ghost text)</source>
+            <translation>Inline-Vorschläge (Ghost-Text)</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Aus</translation>
+        </message>
+        <message>
+            <source>Same provider as the AI chat (%1)</source>
+            <translation>Derselbe Anbieter wie im KI-Chat (%1)</translation>
+        </message>
+        <message>
+            <source>The chat's model for this provider</source>
+            <translation>Das Chat-Modell dieses Anbieters</translation>
+        </message>
+        <message>
+            <source>List the provider's models</source>
+            <translation>Modelle des Anbieters auflisten</translation>
+        </message>
+        <message>
+            <source>Provider</source>
+            <translation>Anbieter</translation>
+        </message>
+        <message>
+            <source>Model</source>
+            <translation>Modell</translation>
+        </message>
+        <message>
+            <source>AI inline suggestions are off. The offline engine, the language server and local suggestions still work.</source>
+            <translation>KI-Inline-Vorschläge sind aus. Die Offline-Engine, der Sprachserver und lokale Vorschläge funktionieren weiter.</translation>
+        </message>
+        <message>
+            <source>This provider is not in Settings › AI › AI Providers.</source>
+            <translation>Dieser Anbieter ist nicht in Einstellungen › KI › KI-Anbieter.</translation>
+        </message>
+        <message>
+            <source>Type a model id or press the list button.</source>
+            <translation>Modell-ID eingeben oder die Listenschaltfläche drücken.</translation>
+        </message>
+        <message>
+            <source>Suggestions will use %1 from %2.</source>
+            <translation>Vorschläge verwenden %1 von %2.</translation>
+        </message>
+        <message>
+            <source>No API key for %1 yet: use AI: Set API Key… (or set %2).</source>
+            <translation>Noch kein API-Schlüssel für %1: KI: API-Schlüssel festlegen… verwenden (oder %2 setzen).</translation>
+        </message>
+        <message>
+            <source>The code around the caret is sent to %1 while you type.</source>
+            <translation>Der Code um den Cursor wird beim Tippen an %1 gesendet.</translation>
+        </message>
+        <message>
+            <source>Asking %1 for its models…</source>
+            <translation>Frage %1 nach Modellen…</translation>
+        </message>
+        <message>
+            <source>Could not list models: %1</source>
+            <translation>Modelle konnten nicht abgerufen werden: %1</translation>
+        </message>
+        <message>
+            <source>%1 models. Pick one, or type its id.</source>
+            <translation>%1 Modelle. Eines auswählen oder seine ID eingeben.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiTerminalsView</name>
+        <message>
+            <source>Stop</source>
+            <translation>Stopp</translation>
+        </message>
+        <message>
+            <source>running</source>
+            <translation>läuft</translation>
+        </message>
+        <message>
+            <source>stopped</source>
+            <translation>gestoppt</translation>
+        </message>
+        <message>
+            <source>exit %1</source>
+            <translation>Exit %1</translation>
+        </message>
+        <message>
+            <source>The AI has not run commands in this chat.</source>
+            <translation>Die KI hat in diesem Chat keine Befehle ausgeführt.</translation>
+        </message>
+        <message>
+            <source>%1 in %2</source>
+            <translation>%1 in %2</translation>
         </message>
     </context>
     <context>
@@ -509,14 +939,6 @@
         <message>
             <source>Unfold All</source>
             <translation>Alle ausklappen</translation>
-        </message>
-        <message>
-            <source>
-
-Ctrl+. for quick fixes</source>
-            <translation>
-
-Strg+. für Schnellkorrekturen</translation>
         </message>
         <message>
             <source>Go to definition needs a running language server</source>
@@ -995,6 +1417,17 @@ Strg+. für Schnellkorrekturen</translation>
         <message>
             <source>Go to line %1</source>
             <translation>Gehe zu Zeile %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>CompletionBridge</name>
+        <message>
+            <source>Completion engine: %1 profile · %2 files, %3 symbols indexed%4 · %5 MB · first results P95 %6 ms · full P95 %7 ms</source>
+            <translation>Vervollständigungs-Engine: Profil %1 · %2 Dateien, %3 Symbole indiziert%4 · %5 MB · erste Ergebnisse P95 %6 ms · vollständig P95 %7 ms</translation>
+        </message>
+        <message>
+            <source> (indexing…)</source>
+            <translation> (wird indiziert…)</translation>
         </message>
     </context>
     <context>
@@ -2846,6 +3279,45 @@ Strg+. für Schnellkorrekturen</translation>
         </message>
     </context>
     <context>
+        <name>FunctionScanner</name>
+        <message>
+            <source>E: entry point</source>
+            <translation>E: Einstiegspunkt</translation>
+        </message>
+        <message>
+            <source>X: exported</source>
+            <translation>X: exportiert</translation>
+        </message>
+        <message>
+            <source>S: named by a symbol</source>
+            <translation>S: durch ein Symbol benannt</translation>
+        </message>
+        <message>
+            <source>Found as a call target</source>
+            <translation>Als Aufrufziel gefunden</translation>
+        </message>
+        <message>
+            <source>L: leaf (calls nothing)</source>
+            <translation>L: Blatt (ruft nichts auf)</translation>
+        </message>
+        <message>
+            <source>T: thunk (a single jump)</source>
+            <translation>T: Thunk (ein einzelner Sprung)</translation>
+        </message>
+        <message>
+            <source>N: never returns</source>
+            <translation>N: kehrt nie zurück</translation>
+        </message>
+        <message>
+            <source>R: has loops</source>
+            <translation>R: enthält Schleifen</translation>
+        </message>
+        <message>
+            <source>Analysis stopped at the instruction limit</source>
+            <translation>Analyse am Befehlslimit angehalten</translation>
+        </message>
+    </context>
+    <context>
         <name>GitGraphView</name>
         <message numerus="yes">
             <source>%n minute(s) ago</source>
@@ -3590,6 +4062,25 @@ Dezimal: %3</translation>
         </message>
     </context>
     <context>
+        <name>HoverCard</name>
+        <message>
+            <source>Error</source>
+            <translation>Fehler</translation>
+        </message>
+        <message>
+            <source>Warning</source>
+            <translation>Warnung</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>Info</translation>
+        </message>
+        <message>
+            <source>Ctrl+. for quick fixes</source>
+            <translation>Strg+. für Schnellkorrekturen</translation>
+        </message>
+    </context>
+    <context>
         <name>HtmlPreview</name>
         <message>
             <source>Live: reload when the HTML, CSS, JavaScript or images change</source>
@@ -3760,16 +4251,20 @@ Dezimal: %3</translation>
     <context>
         <name>InlineCompletion::AiProvider</name>
         <message>
-            <source>Add an Anthropic API key with AI: Set API Key… (or set ANTHROPIC_API_KEY) to use Claude for inline suggestions.</source>
-            <translation>Füge mit KI: API-Schlüssel festlegen… einen Anthropic-API-Schlüssel hinzu (oder setze ANTHROPIC_API_KEY), um Claude für Inline-Vorschläge zu nutzen.</translation>
-        </message>
-        <message>
-            <source>Choose a Claude model in Settings › AI › Claude Model.</source>
-            <translation>Wähle ein Modell unter Einstellungen › KI › Claude-Modell.</translation>
-        </message>
-        <message>
             <source>Asking %1…</source>
             <translation>%1 wird gefragt…</translation>
+        </message>
+        <message>
+            <source>The AI provider "%1" chosen for inline suggestions is not in Settings › AI › AI Providers.</source>
+            <translation>Der für Inline-Vorschläge gewählte KI-Anbieter „%1“ ist nicht in Einstellungen › KI › KI-Anbieter.</translation>
+        </message>
+        <message>
+            <source>Choose a model for AI inline suggestions with AI: Choose Inline Suggestion Model…</source>
+            <translation>Wählen Sie ein Modell für KI-Inline-Vorschläge mit KI: Modell für Inline-Vorschläge wählen…</translation>
+        </message>
+        <message>
+            <source>Add an API key for %1 with AI: Set API Key… (or set %2) to use it for inline suggestions.</source>
+            <translation>Fügen Sie mit KI: API-Schlüssel festlegen… (oder %2) einen API-Schlüssel für %1 hinzu, um ihn für Inline-Vorschläge zu nutzen.</translation>
         </message>
     </context>
     <context>
@@ -10809,6 +11304,46 @@ Max.: %4</translation>
                 <numerusform>Keine bekannten Schwachstellen in %n Paketen</numerusform>
             </translation>
         </message>
+        <message>
+            <source>AI: Choose Inline Suggestion Model…</source>
+            <translation>KI: Modell für Inline-Vorschläge wählen…</translation>
+        </message>
+        <message>
+            <source>binary</source>
+            <translation>binär</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>Keine Änderungen</translation>
+        </message>
+        <message>
+            <source>Switch Branch…</source>
+            <translation>Branch wechseln…</translation>
+        </message>
+        <message>
+            <source>Completion: Show Engine Status</source>
+            <translation>Vervollständigung: Engine-Status anzeigen</translation>
+        </message>
+        <message>
+            <source>Completion: Clear Learned Suggestions</source>
+            <translation>Vervollständigung: Gelernte Vorschläge löschen</translation>
+        </message>
+        <message>
+            <source>The completion engine forgot what it learned from your choices.</source>
+            <translation>Die Vervollständigungs-Engine hat vergessen, was sie aus Ihren Auswahlen gelernt hat.</translation>
+        </message>
+        <message>
+            <source>Completion: Rebuild Project Index</source>
+            <translation>Vervollständigung: Projektindex neu erstellen</translation>
+        </message>
+        <message>
+            <source>Rebuilding the completion index of the folder.</source>
+            <translation>Der Vervollständigungsindex des Ordners wird neu erstellt.</translation>
+        </message>
+        <message>
+            <source>Toggle Autocomplete</source>
+            <translation>Autovervollständigung umschalten</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -11480,18 +12015,6 @@ Erfordert %1</translation>
             <translation>Die Bytes der aktuellen Funktion im Hex-Editor zeigen</translation>
         </message>
         <message>
-            <source>Filter functions</source>
-            <translation>Funktionen filtern</translation>
-        </message>
-        <message>
-            <source>Function</source>
-            <translation>Funktion</translation>
-        </message>
-        <message>
-            <source>Address</source>
-            <translation>Adresse</translation>
-        </message>
-        <message>
             <source>Double-click a branch or call to follow it</source>
             <translation>Doppelklicken Sie auf einen Sprung oder Aufruf, um ihm zu folgen</translation>
         </message>
@@ -11542,6 +12065,58 @@ Erfordert %1</translation>
         <message>
             <source>Could not start ryte-decompile: %1</source>
             <translation>ryte-decompile konnte nicht gestartet werden: %1</translation>
+        </message>
+        <message>
+            <source>FUNCTIONS</source>
+            <translation>FUNKTIONEN</translation>
+        </message>
+        <message>
+            <source>Filter functions (name, address, segment)</source>
+            <translation>Funktionen filtern (Name, Adresse, Segment)</translation>
+        </message>
+        <message>
+            <source>Function name</source>
+            <translation>Funktionsname</translation>
+        </message>
+        <message>
+            <source>Segment</source>
+            <translation>Segment</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Start</translation>
+        </message>
+        <message>
+            <source>Length</source>
+            <translation>Länge</translation>
+        </message>
+        <message>
+            <source>Blocks</source>
+            <translation>Blöcke</translation>
+        </message>
+        <message>
+            <source>Attributes</source>
+            <translation>Attribute</translation>
+        </message>
+        <message>
+            <source>E entry · X exported · S symbol · L leaf · T thunk · N no return · R loops</source>
+            <translation>E Einstieg · X exportiert · S Symbol · L Blatt · T Thunk · N kein Rücksprung · R Schleifen</translation>
+        </message>
+        <message>
+            <source>FUNCTIONS · %1 · analyzing…</source>
+            <translation>FUNKTIONEN · %1 · wird analysiert…</translation>
+        </message>
+        <message>
+            <source>%1 bytes · %2 blocks · %3 instructions</source>
+            <translation>%1 Bytes · %2 Blöcke · %3 Befehle</translation>
+        </message>
+        <message>
+            <source>Calls %1 · called from %2 places</source>
+            <translation>Ruft %1 auf · aufgerufen von %2 Stellen</translation>
+        </message>
+        <message>
+            <source>FUNCTIONS · %1</source>
+            <translation>FUNKTIONEN · %1</translation>
         </message>
     </context>
     <context>
@@ -13497,10 +14072,6 @@ Erfordert %1</translation>
             <translation>KI darf Werkzeuge nutzen</translation>
         </message>
         <message>
-            <source>The model may read files in the folder, list and search them, load skills and call MCP tools. Writing files and running commands always ask you first.</source>
-            <translation>Das Modell darf Dateien im Ordner lesen, auflisten und durchsuchen, Skills laden und MCP-Werkzeuge aufrufen. Dateien schreiben und Befehle ausführen fragt immer zuerst.</translation>
-        </message>
-        <message>
             <source>Save Chat History</source>
             <translation>Chat-Verlauf speichern</translation>
         </message>
@@ -13531,10 +14102,6 @@ Erfordert %1</translation>
         <message>
             <source>AI tools that run in the terminal (AI: Open … in Terminal): name, command, and the command that installs it.</source>
             <translation>KI-Werkzeuge, die im Terminal laufen (KI: … im Terminal öffnen): Name, Befehl und der Befehl zur Installation.</translation>
-        </message>
-        <message>
-            <source>Model id used for Claude inline suggestions, e.g. a Haiku model for speed. Empty uses the model chosen for Anthropic in the AI chat.</source>
-            <translation>Modell-Id für Claude-Inline-Vorschläge, z. B. ein Haiku-Modell für Tempo. Leer nutzt das im KI-Chat für Anthropic gewählte Modell.</translation>
         </message>
         <message>
             <source>Longest Line to Highlight</source>
@@ -13771,10 +14338,6 @@ Erfordert %1</translation>
         <message>
             <source>Tab Width</source>
             <translation>Tabbreite</translation>
-        </message>
-        <message>
-            <source>How wide editor tabs are.</source>
-            <translation>Wie breit Editor-Tabs sind.</translation>
         </message>
         <message>
             <source>Fit the title</source>
@@ -16701,22 +17264,6 @@ Erfordert %1</translation>
             <translation>KI-Inline-Vorschläge</translation>
         </message>
         <message>
-            <source>Ask an AI model for inline suggestions as well. Claude sends the code around the caret to Anthropic; Ollama runs a model on this computer.</source>
-            <translation>Fragt zusätzlich ein KI-Modell nach Inline-Vorschlägen. Claude sendet den Code um den Cursor an Anthropic; Ollama führt ein Modell auf diesem Computer aus.</translation>
-        </message>
-        <message>
-            <source>Claude (Anthropic API)</source>
-            <translation>Claude (Anthropic-API)</translation>
-        </message>
-        <message>
-            <source>Ollama (local model)</source>
-            <translation>Ollama (lokales Modell)</translation>
-        </message>
-        <message>
-            <source>Claude Model</source>
-            <translation>Claude-Modell</translation>
-        </message>
-        <message>
             <source>Ollama Address</source>
             <translation>Ollama-Adresse</translation>
         </message>
@@ -16727,10 +17274,6 @@ Erfordert %1</translation>
         <message>
             <source>Ollama Model</source>
             <translation>Ollama-Modell</translation>
-        </message>
-        <message>
-            <source>A code model that supports fill-in-the-middle, installed with 'ollama pull'.</source>
-            <translation>Ein Code-Modell mit Fill-in-the-Middle-Unterstützung, installiert mit 'ollama pull'.</translation>
         </message>
         <message>
             <source>AI Suggestion Delay</source>
@@ -17255,6 +17798,286 @@ Erfordert %1</translation>
         <message>
             <source>Ask before an extension uses the network, runs programs or touches files outside the workspace. Off grants the permissions an extension declares.</source>
             <translation>Fragt, bevor eine Erweiterung das Netzwerk nutzt, Programme ausführt oder Dateien außerhalb des Arbeitsbereichs berührt. Aus: Die von der Erweiterung angegebenen Berechtigungen werden erteilt.</translation>
+        </message>
+        <message>
+            <source>Autocomplete</source>
+            <translation>Autovervollständigung</translation>
+        </message>
+        <message>
+            <source>Turn automatic completion on or off as a whole: the suggestion list while typing, ghost text (local, engine, language server, extension and AI) and Tab completion. When off, Ctrl+Space and Alt+\ still ask on request, and Tab only expands snippets.</source>
+            <translation>Automatische Vervollständigung insgesamt ein- oder ausschalten: Vorschlagsliste beim Tippen, Ghost-Text (lokal, Engine, Sprachserver, Erweiterungen und KI) und Tab-Vervollständigung. Wenn aus, fragen Strg+Leertaste und Alt+\ weiterhin auf Anforderung, und Tab erweitert nur Snippets.</translation>
+        </message>
+        <message>
+            <source>Offline Hover Information</source>
+            <translation>Offline-Hover-Informationen</translation>
+        </message>
+        <message>
+            <source>Without a language server, hovering a name shows its declaration, inferred type and doc comment from the offline completion engine.</source>
+            <translation>Ohne Sprachserver zeigt das Überfahren eines Namens Deklaration, abgeleiteten Typ und Dokumentationskommentar aus der Offline-Vervollständigungs-Engine.</translation>
+        </message>
+        <message>
+            <source>Problems on Hover</source>
+            <translation>Probleme beim Hovern</translation>
+        </message>
+        <message>
+            <source>Hovering code with an error or warning shows the message at the top of the hover.</source>
+            <translation>Beim Überfahren von Code mit einem Fehler oder einer Warnung steht die Meldung oben im Hover.</translation>
+        </message>
+        <message>
+            <source>Short Documentation on Hover</source>
+            <translation>Kurze Dokumentation beim Hovern</translation>
+        </message>
+        <message>
+            <source>Show only the first paragraph of the documentation; the rest is cut.</source>
+            <translation>Nur den ersten Absatz der Dokumentation zeigen; der Rest wird abgeschnitten.</translation>
+        </message>
+        <message>
+            <source>Hover Documentation Length</source>
+            <translation>Länge der Hover-Dokumentation</translation>
+        </message>
+        <message>
+            <source>The most characters of documentation a hover shows.</source>
+            <translation>Die meisten Zeichen Dokumentation, die ein Hover zeigt.</translation>
+        </message>
+        <message>
+            <source>Editor: Completion Engine</source>
+            <translation>Editor: Vervollständigungs-Engine</translation>
+        </message>
+        <message>
+            <source>Offline Completion Engine</source>
+            <translation>Offline-Vervollständigungs-Engine</translation>
+        </message>
+        <message>
+            <source>Complete names, members and whole lines from an analysis of the code (scopes, types, the project's declarations). Works offline, without AI or a language server.</source>
+            <translation>Namen, Member und ganze Zeilen aus einer Analyse des Codes vervollständigen (Bereiche, Typen, Deklarationen des Projekts). Funktioniert offline, ohne KI oder Sprachserver.</translation>
+        </message>
+        <message>
+            <source>Engine Suggestions in the List</source>
+            <translation>Engine-Vorschläge in der Liste</translation>
+        </message>
+        <message>
+            <source>Add the engine's names, members and generated code to the suggestion list.</source>
+            <translation>Namen, Member und generierten Code der Engine zur Vorschlagsliste hinzufügen.</translation>
+        </message>
+        <message>
+            <source>Engine Ghost Text</source>
+            <translation>Ghost-Text der Engine</translation>
+        </message>
+        <message>
+            <source>Show the engine's predictions of the rest of the line or the next lines as ghost text.</source>
+            <translation>Vorhersagen der Engine für den Rest der Zeile oder die nächsten Zeilen als Ghost-Text zeigen.</translation>
+        </message>
+        <message>
+            <source>Performance Profile</source>
+            <translation>Leistungsprofil</translation>
+        </message>
+        <message>
+            <source>How much work each completion may do. Auto picks from the computer's memory and lowers itself when completions get slow.</source>
+            <translation>Wie viel Arbeit jede Vervollständigung leisten darf. Automatisch wählt nach dem Arbeitsspeicher des Computers und stuft sich herab, wenn Vervollständigungen langsam werden.</translation>
+        </message>
+        <message>
+            <source>Auto</source>
+            <translation>Automatisch</translation>
+        </message>
+        <message>
+            <source>Eco</source>
+            <translation>Eco</translation>
+        </message>
+        <message>
+            <source>Balanced</source>
+            <translation>Ausgewogen</translation>
+        </message>
+        <message>
+            <source>Full</source>
+            <translation>Voll</translation>
+        </message>
+        <message>
+            <source>Ghost Text Confidence</source>
+            <translation>Ghost-Text-Konfidenz</translation>
+        </message>
+        <message>
+            <source>Predictions less certain than this are not shown as ghost text.</source>
+            <translation>Weniger sichere Vorhersagen werden nicht als Ghost-Text gezeigt.</translation>
+        </message>
+        <message>
+            <source>Generate Code</source>
+            <translation>Code generieren</translation>
+        </message>
+        <message>
+            <source>Loops over collections, checks after nullable values and errors, switch cases, getters, setters, constructors and missing method bodies.</source>
+            <translation>Schleifen über Sammlungen, Prüfungen nach nullbaren Werten und Fehlern, switch-Fälle, Getter, Setter, Konstruktoren und fehlende Methodenrümpfe.</translation>
+        </message>
+        <message>
+            <source>Predict Lines</source>
+            <translation>Zeilen vorhersagen</translation>
+        </message>
+        <message>
+            <source>Predict a line written like an earlier one, and the next line of a sequence (fields, parameters, enum members).</source>
+            <translation>Eine Zeile vorhersagen, die wie eine frühere geschrieben ist, und die nächste Zeile einer Folge (Felder, Parameter, Enum-Member).</translation>
+        </message>
+        <message>
+            <source>Similar Project Code</source>
+            <translation>Ähnlicher Projektcode</translation>
+        </message>
+        <message>
+            <source>Complete a line from lines in the project that start the same way.</source>
+            <translation>Eine Zeile aus Projektzeilen vervollständigen, die genauso beginnen.</translation>
+        </message>
+        <message>
+            <source>Index the Project</source>
+            <translation>Projekt indizieren</translation>
+        </message>
+        <message>
+            <source>Read the declarations of every source file in the folder in the background, so names from other files complete. Kept in a cache between sessions.</source>
+            <translation>Die Deklarationen aller Quelldateien des Ordners im Hintergrund lesen, damit Namen aus anderen Dateien vervollständigt werden. Zwischen Sitzungen im Cache gehalten.</translation>
+        </message>
+        <message>
+            <source>Excluded from the Index</source>
+            <translation>Vom Index ausgeschlossen</translation>
+        </message>
+        <message>
+            <source>Glob patterns of files and folders the index skips, e.g. *.generated.cpp, third_party. Build folders, node_modules and hidden folders are always skipped.</source>
+            <translation>Glob-Muster für Dateien und Ordner, die der Index überspringt, z. B. *.generated.cpp, third_party. Build-Ordner, node_modules und versteckte Ordner werden immer übersprungen.</translation>
+        </message>
+        <message>
+            <source>Tab Uses the Engine</source>
+            <translation>Tab verwendet die Engine</translation>
+        </message>
+        <message>
+            <source>Without a language server, Tab after a word completes it with the engine's best name.</source>
+            <translation>Ohne Sprachserver vervollständigt Tab nach einem Wort es mit dem besten Namen der Engine.</translation>
+        </message>
+        <message>
+            <source>Learn from Choices</source>
+            <translation>Aus Auswahlen lernen</translation>
+        </message>
+        <message>
+            <source>Rank higher what you accept and lower what you dismiss. Stored only on this computer; text that looks like a key or password is never stored.</source>
+            <translation>Angenommenes höher und Verworfenes niedriger einstufen. Nur auf diesem Computer gespeichert; Text, der wie ein Schlüssel oder Passwort aussieht, wird nie gespeichert.</translation>
+        </message>
+        <message>
+            <source>The model may read files in the folder, list and search them, write, edit and delete files, run commands, load skills and call MCP tools. What it may do without asking is set by the permissions below.</source>
+            <translation>Das Modell darf Dateien im Ordner lesen, auflisten und durchsuchen, Dateien schreiben, bearbeiten und löschen, Befehle ausführen, Skills laden und MCP-Tools aufrufen. Was es ohne Nachfrage darf, legen die Berechtigungen unten fest.</translation>
+        </message>
+        <message>
+            <source>Permission: Write Files</source>
+            <translation>Berechtigung: Dateien schreiben</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before creating or overwriting a file. Let RYTE judge: files in the open folder are written, files outside it or holding keys, settings or Git data still ask. Every change can be undone from the chat's Changes page.</source>
+            <translation>Ob der KI-Chat vor dem Erstellen oder Überschreiben einer Datei fragt. RYTE beurteilen lassen: Dateien im geöffneten Ordner werden geschrieben, Dateien außerhalb oder mit Schlüsseln, Einstellungen oder Git-Daten fragen weiterhin. Jede Änderung lässt sich auf der Seite „Änderungen“ des Chats rückgängig machen.</translation>
+        </message>
+        <message>
+            <source>Let RYTE judge the risk</source>
+            <translation>RYTE das Risiko beurteilen lassen</translation>
+        </message>
+        <message>
+            <source>Allow all</source>
+            <translation>Alles erlauben</translation>
+        </message>
+        <message>
+            <source>Permission: Edit Files</source>
+            <translation>Berechtigung: Dateien bearbeiten</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before changing part of a file. Let RYTE judge works as for writing files.</source>
+            <translation>Ob der KI-Chat vor dem Ändern eines Dateiteils fragt. „RYTE beurteilen lassen“ funktioniert wie beim Schreiben.</translation>
+        </message>
+        <message>
+            <source>Permission: Delete Files</source>
+            <translation>Berechtigung: Dateien löschen</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before deleting a file. Let RYTE judge deletes only files the AI created in the same chat.</source>
+            <translation>Ob der KI-Chat vor dem Löschen einer Datei fragt. „RYTE beurteilen lassen“ löscht nur Dateien, die die KI im selben Chat erstellt hat.</translation>
+        </message>
+        <message>
+            <source>Permission: Run Commands</source>
+            <translation>Berechtigung: Befehle ausführen</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before running a command. Let RYTE judge runs read-only, build and test commands (git status, ls, cmake --build, npm test …) and asks for everything else; commands cannot be undone.</source>
+            <translation>Ob der KI-Chat vor dem Ausführen eines Befehls fragt. „RYTE beurteilen lassen“ führt nur lesende, Build- und Testbefehle (git status, ls, cmake --build, npm test …) aus und fragt bei allem anderen; Befehle lassen sich nicht rückgängig machen.</translation>
+        </message>
+        <message>
+            <source>Command Time Limit</source>
+            <translation>Zeitlimit für Befehle</translation>
+        </message>
+        <message>
+            <source>Seconds a command the AI runs may take before it is stopped.</source>
+            <translation>Sekunden, die ein von der KI ausgeführter Befehl dauern darf, bevor er gestoppt wird.</translation>
+        </message>
+        <message>
+            <source>Ask an AI model for inline suggestions (ghost text) as well, with any provider the AI chat can use, including your own in AI Providers. The code around the caret is sent to that provider; Ollama runs on this computer. AI: Choose Inline Suggestion Model… picks the provider and model from a list.</source>
+            <translation>Zusätzlich ein KI-Modell um Inline-Vorschläge (Ghost-Text) bitten, mit jedem Anbieter, den der KI-Chat nutzen kann, auch eigenen in KI-Anbieter. Der Code um den Cursor wird an diesen Anbieter gesendet; Ollama läuft auf diesem Computer. KI: Modell für Inline-Vorschläge wählen… wählt Anbieter und Modell aus einer Liste.</translation>
+        </message>
+        <message>
+            <source>Same provider as the AI chat</source>
+            <translation>Derselbe Anbieter wie im KI-Chat</translation>
+        </message>
+        <message>
+            <source>Anthropic (Claude)</source>
+            <translation>Anthropic (Claude)</translation>
+        </message>
+        <message>
+            <source>OpenAI</source>
+            <translation>OpenAI</translation>
+        </message>
+        <message>
+            <source>Google AI Studio (Gemini)</source>
+            <translation>Google AI Studio (Gemini)</translation>
+        </message>
+        <message>
+            <source>OpenRouter</source>
+            <translation>OpenRouter</translation>
+        </message>
+        <message>
+            <source>NVIDIA NIM</source>
+            <translation>NVIDIA NIM</translation>
+        </message>
+        <message>
+            <source>xAI (Grok)</source>
+            <translation>xAI (Grok)</translation>
+        </message>
+        <message>
+            <source>Ollama (this computer)</source>
+            <translation>Ollama (dieser Computer)</translation>
+        </message>
+        <message>
+            <source>AI Suggestion Model</source>
+            <translation>KI-Vorschlagsmodell</translation>
+        </message>
+        <message>
+            <source>Model id for AI inline suggestions, separate from the chat's model (a small, fast model works best). Empty uses the model chosen for that provider in the AI chat.</source>
+            <translation>Modell-ID für KI-Inline-Vorschläge, getrennt vom Chat-Modell (ein kleines, schnelles Modell eignet sich am besten). Leer verwendet das im KI-Chat für diesen Anbieter gewählte Modell.</translation>
+        </message>
+        <message>
+            <source>Claude Model (Older Setting)</source>
+            <translation>Claude-Modell (ältere Einstellung)</translation>
+        </message>
+        <message>
+            <source>Used for Claude inline suggestions when AI Suggestion Model is empty.</source>
+            <translation>Wird für Claude-Inline-Vorschläge verwendet, wenn KI-Vorschlagsmodell leer ist.</translation>
+        </message>
+        <message>
+            <source>Ollama model for inline suggestions when AI Suggestion Model is empty. Code models that support fill-in-the-middle get the code after the caret too; other models are asked like a chat.</source>
+            <translation>Ollama-Modell für Inline-Vorschläge, wenn KI-Vorschlagsmodell leer ist. Codemodelle mit Fill-in-the-Middle erhalten auch den Code nach dem Cursor; andere Modelle werden wie in einem Chat gefragt.</translation>
+        </message>
+        <message>
+            <source>Reversing: Most Functions</source>
+            <translation>Reverse Engineering: Höchstzahl an Funktionen</translation>
+        </message>
+        <message>
+            <source>The most functions the reversing view finds in one binary.</source>
+            <translation>Die meisten Funktionen, die die Reverse-Engineering-Ansicht in einer Binärdatei findet.</translation>
+        </message>
+        <message>
+            <source>How wide editor tabs are. With more tabs than fit, the tab bar scrolls (mouse wheel or the arrows); Shrink makes tabs narrower first.</source>
+            <translation>Wie breit Editor-Tabs sind. Passen nicht alle Tabs, scrollt die Tableiste (Mausrad oder Pfeile); „Bei Platzmangel verkleinern“ macht Tabs zuerst schmaler.</translation>
+        </message>
+        <message>
+            <source>Shrink when crowded</source>
+            <translation>Bei Platzmangel verkleinern</translation>
         </message>
     </context>
     <context>

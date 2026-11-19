@@ -609,6 +609,7 @@ void MainWindow::buildToolsMenu(QMenuBar *bar)
 	addCommand(toggles, QT_TR_NOOP("Toggle Auto Save"), QKeySequence(), cycle("files.autoSave", QStringLiteral("off"), QStringLiteral("afterDelay")));
 	addCommand(toggles, QT_TR_NOOP("Toggle Sticky Scroll"), QKeySequence(), toggle("editor.stickyScroll.enabled"));
 	addCommand(toggles, QT_TR_NOOP("Toggle Bracket Pair Colorization"), QKeySequence(), toggle("editor.bracketPairColorization.enabled"));
+	addCommand(toggles, QT_TR_NOOP("Toggle Autocomplete"), QKeySequence(), toggle("editor.autocomplete.enabled"));
 	addCommand(toggles, QT_TR_NOOP("Toggle Inline Suggestions"), QKeySequence(), toggle("editor.inlineSuggest.enabled"));
 	addCommand(toggles, QT_TR_NOOP("Toggle Code Lens"), QKeySequence(), toggle("editor.codeLens"));
 	addCommand(toggles, QT_TR_NOOP("Toggle Semantic Highlighting"), QKeySequence(), toggle("editor.semanticHighlighting.enabled"));

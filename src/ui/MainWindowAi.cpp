@@ -4,6 +4,7 @@
 
 #include "ai/AiChatPanel.h"
 #include "ai/AiClient.h"
+#include "ai/AiSuggestModel.h"
 #include "ai/McpClient.h"
 #include "core/Secrets.h"
 #include "core/Settings.h"
@@ -46,6 +47,11 @@ void MainWindow::setupAi()
 	connect(m_aiPanel, &AiChatPanel::openSettingsRequested, this, [this](const QString &key) { openSettingsAt(key); });
 	connect(m_aiPanel, &AiChatPanel::setApiKeyRequested, this, &MainWindow::setAiApiKey);
 	connect(m_aiPanel, &AiChatPanel::message, this, [this](const QString &text, bool error) { notify(text, error ? Toast::Error : Toast::Info); });
+	connect(m_aiPanel, &AiChatPanel::diffRequested, this,
+		[this](const QString &title, const QString &leftLabel, const QString &leftText, const QString &path, const QString &rightLabel, const QString &rightText) {
+			openDiff(title, leftLabel, leftText, path, rightLabel, rightText, false);
+		});
+	connect(m_aiPanel, &AiChatPanel::openFileRequested, this, [this](const QString &path) { openFile(path); });
 
 	const auto applyEnabled = [this] { m_activityBar->setItemVisible(m_aiPanelIndex, Settings::boolValue("ai.enabled")); };
 	applyEnabled();
@@ -98,6 +104,7 @@ void MainWindow::setupAi()
 	}), QStringLiteral("bug"));
 	menu->addSeparator();
 	addCommand(menu, QT_TR_NOOP("AI: Set API Key…"), QKeySequence(), [this] { setAiApiKey(QString()); }, QStringLiteral("shield"));
+	addCommand(menu, QT_TR_NOOP("AI: Choose Inline Suggestion Model…"), QKeySequence(), [this] { AiSuggestModel::choose(this); }, QStringLiteral("sparkle"));
 	addCommand(menu, QT_TR_NOOP("AI: Edit System Prompt"), QKeySequence(), [this] { openSettingsAt(QStringLiteral("ai.chat.systemPrompt")); }, QStringLiteral("settings"));
 	addCommand(menu, QT_TR_NOOP("AI: Open Skills Folder"), QKeySequence(), [this] {
 		const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QStringLiteral("/skills");

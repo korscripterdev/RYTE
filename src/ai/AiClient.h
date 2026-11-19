@@ -21,6 +21,8 @@ void saveProvider(const Provider &p); // e.g. a newly typed model name
 // The API key: RYTE's entry in the system keychain, else the provider's environment variable.
 QString apiKey(const Provider &p);
 QString keychainName(const Provider &p);
+// A request to the provider with its key and headers (path relative to the base URL).
+QNetworkRequest networkRequest(const Provider &p, const QString &path);
 
 // One streaming request at a time.
 class Client : public QObject

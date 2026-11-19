@@ -1006,6 +1006,13 @@
 			"name": "Editor: Suggestions",
 			"settings": [
 				{
+					"key": "editor.autocomplete.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Autocomplete",
+					"description": "Turn automatic completion on or off as a whole: the suggestion list while typing, ghost text (local, engine, language server, extension and AI) and Tab completion. When off, Ctrl+Space and Alt+\\ still ask on request, and Tab only expands snippets."
+				},
+				{
 					"key": "editor.quickSuggestions",
 					"type": "bool",
 					"default": true,
@@ -1277,11 +1284,151 @@
 					"description": "Hovering a number shows it in decimal, hex, binary and octal, and the character it stands for."
 				},
 				{
+					"key": "editor.hover.engine",
+					"type": "bool",
+					"default": true,
+					"title": "Offline Hover Information",
+					"description": "Without a language server, hovering a name shows its declaration, inferred type and doc comment from the offline completion engine."
+				},
+				{
+					"key": "editor.hover.problems",
+					"type": "bool",
+					"default": true,
+					"title": "Problems on Hover",
+					"description": "Hovering code with an error or warning shows the message at the top of the hover."
+				},
+				{
+					"key": "editor.hover.summary",
+					"type": "bool",
+					"default": true,
+					"title": "Short Documentation on Hover",
+					"description": "Show only the first paragraph of the documentation; the rest is cut."
+				},
+				{
+					"key": "editor.hover.maxDocumentation",
+					"type": "int",
+					"default": 1200,
+					"title": "Hover Documentation Length",
+					"description": "The most characters of documentation a hover shows.",
+					"min": 80,
+					"max": 20000
+				},
+				{
 					"key": "editor.gotoDefinitionWithCtrlClick",
 					"type": "bool",
 					"default": true,
 					"title": "Ctrl+Click Goes to Definition",
 					"description": "Ctrl/Cmd+click a symbol to jump to its definition."
+				}
+			]
+		},
+		{
+			"name": "Editor: Completion Engine",
+			"settings": [
+				{
+					"key": "completion.engine.enabled",
+					"type": "bool",
+					"default": true,
+					"title": "Offline Completion Engine",
+					"description": "Complete names, members and whole lines from an analysis of the code (scopes, types, the project's declarations). Works offline, without AI or a language server."
+				},
+				{
+					"key": "completion.engine.list",
+					"type": "bool",
+					"default": true,
+					"title": "Engine Suggestions in the List",
+					"description": "Add the engine's names, members and generated code to the suggestion list."
+				},
+				{
+					"key": "completion.engine.inline",
+					"type": "bool",
+					"default": true,
+					"title": "Engine Ghost Text",
+					"description": "Show the engine's predictions of the rest of the line or the next lines as ghost text."
+				},
+				{
+					"key": "completion.engine.performance",
+					"type": "enum",
+					"default": "auto",
+					"title": "Performance Profile",
+					"description": "How much work each completion may do. Auto picks from the computer's memory and lowers itself when completions get slow.",
+					"options": [
+						{
+							"value": "auto",
+							"label": "Auto"
+						},
+						{
+							"value": "eco",
+							"label": "Eco"
+						},
+						{
+							"value": "balanced",
+							"label": "Balanced"
+						},
+						{
+							"value": "full",
+							"label": "Full"
+						}
+					]
+				},
+				{
+					"key": "completion.engine.minimumConfidence",
+					"type": "double",
+					"default": 0.5,
+					"title": "Ghost Text Confidence",
+					"description": "Predictions less certain than this are not shown as ghost text.",
+					"min": 0.1,
+					"max": 0.95,
+					"step": 0.05
+				},
+				{
+					"key": "completion.engine.synthesis",
+					"type": "bool",
+					"default": true,
+					"title": "Generate Code",
+					"description": "Loops over collections, checks after nullable values and errors, switch cases, getters, setters, constructors and missing method bodies."
+				},
+				{
+					"key": "completion.engine.prediction",
+					"type": "bool",
+					"default": true,
+					"title": "Predict Lines",
+					"description": "Predict a line written like an earlier one, and the next line of a sequence (fields, parameters, enum members)."
+				},
+				{
+					"key": "completion.engine.retrieval",
+					"type": "bool",
+					"default": true,
+					"title": "Similar Project Code",
+					"description": "Complete a line from lines in the project that start the same way."
+				},
+				{
+					"key": "completion.engine.projectIndex",
+					"type": "bool",
+					"default": true,
+					"title": "Index the Project",
+					"description": "Read the declarations of every source file in the folder in the background, so names from other files complete. Kept in a cache between sessions."
+				},
+				{
+					"key": "completion.engine.exclude",
+					"type": "list",
+					"default": [],
+					"title": "Excluded from the Index",
+					"description": "Glob patterns of files and folders the index skips, e.g. *.generated.cpp, third_party. Build folders, node_modules and hidden folders are always skipped."
+				},
+				{
+					"key": "completion.engine.tab",
+					"type": "bool",
+					"default": true,
+					"title": "Tab Uses the Engine",
+					"description": "Without a language server, Tab after a word completes it with the engine's best name."
+				},
+				{
+					"key": "completion.engine.learning",
+					"type": "bool",
+					"default": true,
+					"title": "Learn from Choices",
+					"description": "Rank higher what you accept and lower what you dismiss. Stored only on this computer; text that looks like a key or password is never stored."
 				}
 			]
 		},
@@ -1347,7 +1494,100 @@
 					"type": "bool",
 					"default": true,
 					"title": "Let the AI Use Tools",
-					"description": "The model may read files in the folder, list and search them, load skills and call MCP tools. Writing files and running commands always ask you first."
+					"description": "The model may read files in the folder, list and search them, write, edit and delete files, run commands, load skills and call MCP tools. What it may do without asking is set by the permissions below."
+				},
+				{
+					"key": "ai.permissions.writeFile",
+					"type": "enum",
+					"default": "ask",
+					"title": "Permission: Write Files",
+					"description": "Whether the AI chat asks before creating or overwriting a file. Let RYTE judge: files in the open folder are written, files outside it or holding keys, settings or Git data still ask. Every change can be undone from the chat's Changes page.",
+					"options": [
+						{
+							"value": "ask",
+							"label": "Ask every time"
+						},
+						{
+							"value": "auto",
+							"label": "Let RYTE judge the risk"
+						},
+						{
+							"value": "allow",
+							"label": "Allow all"
+						}
+					]
+				},
+				{
+					"key": "ai.permissions.editFile",
+					"type": "enum",
+					"default": "ask",
+					"title": "Permission: Edit Files",
+					"description": "Whether the AI chat asks before changing part of a file. Let RYTE judge works as for writing files.",
+					"options": [
+						{
+							"value": "ask",
+							"label": "Ask every time"
+						},
+						{
+							"value": "auto",
+							"label": "Let RYTE judge the risk"
+						},
+						{
+							"value": "allow",
+							"label": "Allow all"
+						}
+					]
+				},
+				{
+					"key": "ai.permissions.deleteFile",
+					"type": "enum",
+					"default": "ask",
+					"title": "Permission: Delete Files",
+					"description": "Whether the AI chat asks before deleting a file. Let RYTE judge deletes only files the AI created in the same chat.",
+					"options": [
+						{
+							"value": "ask",
+							"label": "Ask every time"
+						},
+						{
+							"value": "auto",
+							"label": "Let RYTE judge the risk"
+						},
+						{
+							"value": "allow",
+							"label": "Allow all"
+						}
+					]
+				},
+				{
+					"key": "ai.permissions.runCommand",
+					"type": "enum",
+					"default": "ask",
+					"title": "Permission: Run Commands",
+					"description": "Whether the AI chat asks before running a command. Let RYTE judge runs read-only, build and test commands (git status, ls, cmake --build, npm test …) and asks for everything else; commands cannot be undone.",
+					"options": [
+						{
+							"value": "ask",
+							"label": "Ask every time"
+						},
+						{
+							"value": "auto",
+							"label": "Let RYTE judge the risk"
+						},
+						{
+							"value": "allow",
+							"label": "Allow all"
+						}
+					]
+				},
+				{
+					"key": "ai.chat.commandTimeout",
+					"type": "int",
+					"default": 600,
+					"title": "Command Time Limit",
+					"description": "Seconds a command the AI runs may take before it is stopped.",
+					"min": 10,
+					"max": 86400
 				},
 				{
 					"key": "ai.chat.saveHistory",
@@ -1398,28 +1638,59 @@
 					"type": "enum",
 					"default": "off",
 					"title": "AI Inline Suggestions",
-					"description": "Ask an AI model for inline suggestions as well. Claude sends the code around the caret to Anthropic; Ollama runs a model on this computer.",
+					"description": "Ask an AI model for inline suggestions (ghost text) as well, with any provider the AI chat can use, including your own in AI Providers. The code around the caret is sent to that provider; Ollama runs on this computer. AI: Choose Inline Suggestion Model… picks the provider and model from a list.",
 					"options": [
 						{
 							"value": "off",
 							"label": "Off"
 						},
 						{
+							"value": "chat",
+							"label": "Same provider as the AI chat"
+						},
+						{
 							"value": "anthropic",
-							"label": "Claude (Anthropic API)"
+							"label": "Anthropic (Claude)"
+						},
+						{
+							"value": "openai",
+							"label": "OpenAI"
+						},
+						{
+							"value": "google",
+							"label": "Google AI Studio (Gemini)"
+						},
+						{
+							"value": "openrouter",
+							"label": "OpenRouter"
+						},
+						{
+							"value": "nvidia",
+							"label": "NVIDIA NIM"
+						},
+						{
+							"value": "xai",
+							"label": "xAI (Grok)"
 						},
 						{
 							"value": "ollama",
-							"label": "Ollama (local model)"
+							"label": "Ollama (this computer)"
 						}
 					]
+				},
+				{
+					"key": "ai.inlineSuggest.model",
+					"type": "string",
+					"default": "",
+					"title": "AI Suggestion Model",
+					"description": "Model id for AI inline suggestions, separate from the chat's model (a small, fast model works best). Empty uses the model chosen for that provider in the AI chat."
 				},
 				{
 					"key": "ai.anthropic.model",
 					"type": "string",
 					"default": "",
-					"title": "Claude Model",
-					"description": "Model id used for Claude inline suggestions, e.g. a Haiku model for speed. Empty uses the model chosen for Anthropic in the AI chat."
+					"title": "Claude Model (Older Setting)",
+					"description": "Used for Claude inline suggestions when AI Suggestion Model is empty."
 				},
 				{
 					"key": "ai.ollama.url",
@@ -1433,7 +1704,7 @@
 					"type": "string",
 					"default": "qwen2.5-coder:1.5b",
 					"title": "Ollama Model",
-					"description": "A code model that supports fill-in-the-middle, installed with 'ollama pull'."
+					"description": "Ollama model for inline suggestions when AI Suggestion Model is empty. Code models that support fill-in-the-middle get the code after the caret too; other models are asked like a chat."
 				},
 				{
 					"key": "ai.inlineSuggest.delay",
@@ -1452,6 +1723,15 @@
 					"description": "Lines before the caret sent to the model (40 lines after it are sent too).",
 					"min": 10,
 					"max": 2000
+				},
+				{
+					"key": "reverse.maxFunctions",
+					"type": "int",
+					"default": 20000,
+					"title": "Reversing: Most Functions",
+					"description": "The most functions the reversing view finds in one binary.",
+					"min": 100,
+					"max": 200000
 				}
 			]
 		},
@@ -2602,11 +2882,15 @@
 					"type": "enum",
 					"default": "fit",
 					"title": "Tab Width",
-					"description": "How wide editor tabs are.",
+					"description": "How wide editor tabs are. With more tabs than fit, the tab bar scrolls (mouse wheel or the arrows); Shrink makes tabs narrower first.",
 					"options": [
 						{
 							"value": "fit",
 							"label": "Fit the title"
+						},
+						{
+							"value": "shrink",
+							"label": "Shrink when crowded"
 						},
 						{
 							"value": "fixed",

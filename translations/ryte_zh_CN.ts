@@ -13,6 +13,194 @@
         </message>
     </context>
     <context>
+        <name>AiActionLog</name>
+        <message>
+            <source>This change cannot be undone.</source>
+            <translation>此更改无法撤销。</translation>
+        </message>
+        <message>
+            <source>Could not write %1: %2</source>
+            <translation>无法写入 %1: %2</translation>
+        </message>
+        <message>
+            <source>Could not delete %1.</source>
+            <translation>无法删除 %1。</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiChangesView</name>
+        <message>
+            <source>Overwrote</source>
+            <translation>已覆盖</translation>
+        </message>
+        <message>
+            <source>Created</source>
+            <translation>已创建</translation>
+        </message>
+        <message>
+            <source>Edited</source>
+            <translation>已编辑</translation>
+        </message>
+        <message>
+            <source>Deleted</source>
+            <translation>已删除</translation>
+        </message>
+        <message>
+            <source>Ran</source>
+            <translation>已运行</translation>
+        </message>
+        <message>
+            <source>running</source>
+            <translation>运行中</translation>
+        </message>
+        <message>
+            <source>stopped</source>
+            <translation>已停止</translation>
+        </message>
+        <message>
+            <source>exit %1</source>
+            <translation>退出 %1</translation>
+        </message>
+        <message>
+            <source>undone</source>
+            <translation>已撤消</translation>
+        </message>
+        <message>
+            <source>too large to undo</source>
+            <translation>太大，无法撤销</translation>
+        </message>
+        <message>
+            <source>This chat</source>
+            <translation>此聊天</translation>
+        </message>
+        <message>
+            <source>All chats</source>
+            <translation>所有聊天</translation>
+        </message>
+        <message>
+            <source>Undo This Chat's Changes</source>
+            <translation>撤销此聊天的更改</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>更改</translation>
+        </message>
+        <message>
+            <source>File or command</source>
+            <translation>文件或命令</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>时间</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>状态</translation>
+        </message>
+        <message>
+            <source>(untitled chat)</source>
+            <translation>(无标题聊天)</translation>
+        </message>
+        <message>
+            <source>The AI has not changed files or run commands here yet.</source>
+            <translation>AI 尚未在此更改文件或运行命令。</translation>
+        </message>
+        <message>
+            <source>%1 file change(s), %2 command(s). Double-click a change for its diff or output; right-click for undo.</source>
+            <translation>%1 个文件更改，%2 个命令。双击查看差异或输出，右键撤销。</translation>
+        </message>
+        <message>
+            <source>%1 was too large to keep its contents; open the file instead.</source>
+            <translation>%1 太大，未保存其内容；请直接打开文件。</translation>
+        </message>
+        <message>
+            <source>%1 (AI change)</source>
+            <translation>%1 (AI 更改)</translation>
+        </message>
+        <message>
+            <source>%1 before</source>
+            <translation>%1 之前</translation>
+        </message>
+        <message>
+            <source>(new file)</source>
+            <translation>(新文件)</translation>
+        </message>
+        <message>
+            <source>(deleted)</source>
+            <translation>(已删除)</translation>
+        </message>
+        <message>
+            <source>%1 after</source>
+            <translation>%1 之后</translation>
+        </message>
+        <message>
+            <source>Undone.</source>
+            <translation>已撤销。</translation>
+        </message>
+        <message>
+            <source>Undo AI Change</source>
+            <translation>撤销 AI 更改</translation>
+        </message>
+        <message>
+            <source>%1 changed after the AI changed it. Undo anyway? Your later edits to it are lost.</source>
+            <translation>%1 在 AI 更改后又被修改。仍要撤销吗？之后的编辑将丢失。</translation>
+        </message>
+        <message>
+            <source>Undo AI Changes</source>
+            <translation>撤销 AI 更改</translation>
+        </message>
+        <message>
+            <source>Undo every file change the AI made from this message on?</source>
+            <translation>撤销 AI 从此消息起所做的所有文件更改？</translation>
+        </message>
+        <message>
+            <source>Undo every file change the AI made in this chat?</source>
+            <translation>撤销 AI 在此聊天中所做的所有文件更改？</translation>
+        </message>
+        <message>
+            <source>These files changed after the AI changed them:
+
+%1
+
+Undo them anyway?</source>
+            <translation>以下文件在 AI 更改后又被修改：
+
+%1
+
+仍要撤销吗？</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n change(s) undone.</source>
+            <translation>
+                <numerusform>已撤销 %n 项更改。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Show Diff</source>
+            <translation>显示差异</translation>
+        </message>
+        <message>
+            <source>Open File</source>
+            <translation>打开文件</translation>
+        </message>
+        <message>
+            <source>Undo This Change</source>
+            <translation>撤销此更改</translation>
+        </message>
+        <message>
+            <source>Undo From This Message On</source>
+            <translation>从此消息起撤销</translation>
+        </message>
+        <message>
+            <source>Show Output</source>
+            <translation>显示输出</translation>
+        </message>
+        <message>
+            <source>Go to Chat</source>
+            <translation>转到聊天</translation>
+        </message>
+    </context>
+    <context>
         <name>AiChatPanel</name>
         <message>
             <source>AI features are turned off.</source>
@@ -153,16 +341,8 @@
             <translation>没有 MCP 服务器。请在 设置 › AI › MCP 服务器 中添加。</translation>
         </message>
         <message>
-            <source>Save Chat</source>
-            <translation>保存聊天</translation>
-        </message>
-        <message>
             <source>Markdown (*.md)</source>
             <translation>Markdown (*.md)</translation>
-        </message>
-        <message>
-            <source>Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; it asks before writing a file or running a command. / lists commands: your own go in .claude/commands or %1, skills in .claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.</source>
-            <translation>输入问题并按 Enter。AI 可以读取和搜索打开文件夹中的文件、加载技能并使用 MCP 工具；写文件或运行命令前会先询问。/ 列出命令：自定义命令放在 .claude/commands 或 %1，技能放在 .claude/skills 或 %2(与 Claude Code 相同的结构)。Esc 停止回答。</translation>
         </message>
         <message>
             <source>The answer stopped at the length limit (Settings › AI › Maximum Answer Length).</source>
@@ -201,14 +381,6 @@
             <translation>AI 想运行命令</translation>
         </message>
         <message>
-            <source>Run this command in the open folder?
-
-%1</source>
-            <translation>在打开的文件夹中运行此命令吗?
-
-%1</translation>
-        </message>
-        <message>
             <source>Stop</source>
             <translation>停止</translation>
         </message>
@@ -237,6 +409,263 @@
         <message>
             <source>Delete Chat</source>
             <translation>删除聊天</translation>
+        </message>
+        <message>
+            <source>AI wants to edit a file</source>
+            <translation>AI 想要编辑文件</translation>
+        </message>
+        <message>
+            <source>Edit %1 (replace %2 line(s) with %3)?</source>
+            <translation>编辑 %1（将 %2 行替换为 %3 行）？</translation>
+        </message>
+        <message>
+            <source>AI wants to delete a file</source>
+            <translation>AI 想要删除文件</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>删除 %1？</translation>
+        </message>
+        <message>
+            <source>Run this command in %1?
+
+%2</source>
+            <translation>在 %1 中运行此命令？
+
+%2</translation>
+        </message>
+        <message>
+            <source>Running `%1` (AI Terminals shows its output).</source>
+            <translation>正在运行 `%1`（输出见 AI 终端）。</translation>
+        </message>
+        <message>
+            <source>That chat is not in the history any more.</source>
+            <translation>该聊天已不在历史记录中。</translation>
+        </message>
+        <message>
+            <source>Export Chat</source>
+            <translation>导出聊天</translation>
+        </message>
+        <message>
+            <source>JSON (*.json)</source>
+            <translation>JSON (*.json)</translation>
+        </message>
+        <message>
+            <source>Changes and commands</source>
+            <translation>更改和命令</translation>
+        </message>
+        <message>
+            <source>Chat exported to %1.</source>
+            <translation>聊天已导出到 %1。</translation>
+        </message>
+        <message>
+            <source>Could not export the chat: %1</source>
+            <translation>无法导出聊天：%1</translation>
+        </message>
+        <message>
+            <source>Write files</source>
+            <translation>写入文件</translation>
+        </message>
+        <message>
+            <source>Edit files</source>
+            <translation>编辑文件</translation>
+        </message>
+        <message>
+            <source>Delete files</source>
+            <translation>删除文件</translation>
+        </message>
+        <message>
+            <source>Run commands</source>
+            <translation>运行命令</translation>
+        </message>
+        <message>
+            <source>Ask every time</source>
+            <translation>每次询问</translation>
+        </message>
+        <message>
+            <source>Let RYTE judge the risk</source>
+            <translation>由 RYTE 判断风险</translation>
+        </message>
+        <message>
+            <source>Allow all</source>
+            <translation>全部允许</translation>
+        </message>
+        <message>
+            <source>Allow All</source>
+            <translation>全部允许</translation>
+        </message>
+        <message>
+            <source>The AI will %1 without asking you, including mistakes it makes. Changes can be undone from the Changes page, commands cannot. Allow all?</source>
+            <translation>AI 将不经询问地执行“%1”，包括它犯的错误。文件更改可在“更改”页面撤销，命令则不能。全部允许？</translation>
+        </message>
+        <message>
+            <source>Permission Settings…</source>
+            <translation>权限设置…</translation>
+        </message>
+        <message>
+            <source>With "%1" set to Allow all, the AI acts without asking you, including mistakes it makes. Keep it?</source>
+            <translation>将“%1”设为全部允许后，AI 将不经询问地执行操作，包括它犯的错误。保留吗？</translation>
+        </message>
+        <message>
+            <source>What the AI Changed</source>
+            <translation>AI 更改的内容</translation>
+        </message>
+        <message>
+            <source>AI Terminals</source>
+            <translation>AI 终端</translation>
+        </message>
+        <message>
+            <source>Export, permissions and settings</source>
+            <translation>导出、权限和设置</translation>
+        </message>
+        <message>
+            <source>Export as Markdown…</source>
+            <translation>导出为 Markdown…</translation>
+        </message>
+        <message>
+            <source>Export as JSON…</source>
+            <translation>导出为 JSON…</translation>
+        </message>
+        <message>
+            <source>Permissions</source>
+            <translation>权限</translation>
+        </message>
+        <message>
+            <source>Inline Suggestion Model…</source>
+            <translation>内联建议模型…</translation>
+        </message>
+        <message>
+            <source>Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; what it may write, edit, delete or run without asking is set under Permissions in the ⋯ menu. / lists commands: your own go in .claude/commands or %1, skills in .claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.</source>
+            <translation>输入问题并按 Enter。AI 可以读取和搜索打开的文件夹中的文件、加载技能并使用 MCP 工具；它可以不经询问写入、编辑、删除或运行哪些内容，在 ⋯ 菜单的“权限”中设置。/ 列出命令：自己的命令放在 .claude/commands 或 %1，技能放在 .claude/skills 或 %2（与 Claude Code 相同的结构）。Esc 停止回答。</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiPermissions</name>
+        <message>
+            <source>The command can delete or change things outside the project, or publish them.</source>
+            <translation>该命令可能删除或更改项目以外的内容，或将其发布。</translation>
+        </message>
+        <message>
+            <source>RYTE could not tell that the command is safe.</source>
+            <translation>RYTE 无法确定该命令是安全的。</translation>
+        </message>
+        <message>
+            <source>The file is outside the folder or holds settings, keys or history.</source>
+            <translation>该文件位于文件夹之外，或包含设置、密钥或历史记录。</translation>
+        </message>
+        <message>
+            <source>The AI did not create this file.</source>
+            <translation>此文件不是 AI 创建的。</translation>
+        </message>
+        <message>
+            <source>The file is outside the open folder.</source>
+            <translation>该文件位于打开的文件夹之外。</translation>
+        </message>
+        <message>
+            <source>The file holds settings, keys or history.</source>
+            <translation>该文件包含设置、密钥或历史记录。</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiSuggestModel</name>
+        <message>
+            <source>AI Inline Suggestion Model</source>
+            <translation>AI 内联建议模型</translation>
+        </message>
+        <message>
+            <source>Autocomplete (suggestion list, ghost text and Tab completion)</source>
+            <translation>自动补全（建议列表、幽灵文本和 Tab 补全）</translation>
+        </message>
+        <message>
+            <source>Inline suggestions (ghost text)</source>
+            <translation>内联建议（幽灵文本）</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>关</translation>
+        </message>
+        <message>
+            <source>Same provider as the AI chat (%1)</source>
+            <translation>与 AI 聊天相同的提供方（%1）</translation>
+        </message>
+        <message>
+            <source>The chat's model for this provider</source>
+            <translation>此提供方的聊天模型</translation>
+        </message>
+        <message>
+            <source>List the provider's models</source>
+            <translation>列出提供方的模型</translation>
+        </message>
+        <message>
+            <source>Provider</source>
+            <translation>提供方</translation>
+        </message>
+        <message>
+            <source>Model</source>
+            <translation>模型</translation>
+        </message>
+        <message>
+            <source>AI inline suggestions are off. The offline engine, the language server and local suggestions still work.</source>
+            <translation>AI 内联建议已关闭。离线引擎、语言服务器和本地建议仍可使用。</translation>
+        </message>
+        <message>
+            <source>This provider is not in Settings › AI › AI Providers.</source>
+            <translation>此提供方不在“设置 › AI › AI 提供方”中。</translation>
+        </message>
+        <message>
+            <source>Type a model id or press the list button.</source>
+            <translation>输入模型 ID 或按列表按钮。</translation>
+        </message>
+        <message>
+            <source>Suggestions will use %1 from %2.</source>
+            <translation>建议将使用 %2 的 %1。</translation>
+        </message>
+        <message>
+            <source>No API key for %1 yet: use AI: Set API Key… (or set %2).</source>
+            <translation>%1 尚无 API 密钥：请使用“AI: 设置 API 密钥…”（或设置 %2）。</translation>
+        </message>
+        <message>
+            <source>The code around the caret is sent to %1 while you type.</source>
+            <translation>输入时，光标附近的代码会发送到 %1。</translation>
+        </message>
+        <message>
+            <source>Asking %1 for its models…</source>
+            <translation>正在向 %1 查询模型…</translation>
+        </message>
+        <message>
+            <source>Could not list models: %1</source>
+            <translation>无法列出模型: %1</translation>
+        </message>
+        <message>
+            <source>%1 models. Pick one, or type its id.</source>
+            <translation>%1 个模型。选择一个或输入其 ID。</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiTerminalsView</name>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>running</source>
+            <translation>运行中</translation>
+        </message>
+        <message>
+            <source>stopped</source>
+            <translation>已停止</translation>
+        </message>
+        <message>
+            <source>exit %1</source>
+            <translation>退出 %1</translation>
+        </message>
+        <message>
+            <source>The AI has not run commands in this chat.</source>
+            <translation>AI 尚未在此聊天中运行命令。</translation>
+        </message>
+        <message>
+            <source>%1 in %2</source>
+            <translation>%2 中的 %1</translation>
         </message>
     </context>
     <context>
@@ -506,14 +935,6 @@
         <message>
             <source>Unfold All</source>
             <translation>全部展开</translation>
-        </message>
-        <message>
-            <source>
-
-Ctrl+. for quick fixes</source>
-            <translation>
-
-按 Ctrl+. 快速修复</translation>
         </message>
         <message>
             <source>Go to definition needs a running language server</source>
@@ -986,6 +1407,17 @@ Ctrl+. for quick fixes</source>
         <message>
             <source>Go to line %1</source>
             <translation>转到第 %1 行</translation>
+        </message>
+    </context>
+    <context>
+        <name>CompletionBridge</name>
+        <message>
+            <source>Completion engine: %1 profile · %2 files, %3 symbols indexed%4 · %5 MB · first results P95 %6 ms · full P95 %7 ms</source>
+            <translation>补全引擎：%1 配置 · 已索引 %2 个文件、%3 个符号%4 · %5 MB · 首批结果 P95 %6 毫秒 · 完整 P95 %7 毫秒</translation>
+        </message>
+        <message>
+            <source> (indexing…)</source>
+            <translation>（正在索引…）</translation>
         </message>
     </context>
     <context>
@@ -2817,6 +3249,45 @@ Ctrl+. for quick fixes</source>
         </message>
     </context>
     <context>
+        <name>FunctionScanner</name>
+        <message>
+            <source>E: entry point</source>
+            <translation>E: 入口点</translation>
+        </message>
+        <message>
+            <source>X: exported</source>
+            <translation>X: 已导出</translation>
+        </message>
+        <message>
+            <source>S: named by a symbol</source>
+            <translation>S: 由符号命名</translation>
+        </message>
+        <message>
+            <source>Found as a call target</source>
+            <translation>作为调用目标找到</translation>
+        </message>
+        <message>
+            <source>L: leaf (calls nothing)</source>
+            <translation>L: 叶函数（不调用任何函数）</translation>
+        </message>
+        <message>
+            <source>T: thunk (a single jump)</source>
+            <translation>T: thunk（单个跳转）</translation>
+        </message>
+        <message>
+            <source>N: never returns</source>
+            <translation>N: 永不返回</translation>
+        </message>
+        <message>
+            <source>R: has loops</source>
+            <translation>R: 含循环</translation>
+        </message>
+        <message>
+            <source>Analysis stopped at the instruction limit</source>
+            <translation>分析在指令上限处停止</translation>
+        </message>
+    </context>
+    <context>
         <name>GitGraphView</name>
         <message numerus="yes">
             <source>%n minute(s) ago</source>
@@ -3556,6 +4027,25 @@ Decimal: %3</source>
         </message>
     </context>
     <context>
+        <name>HoverCard</name>
+        <message>
+            <source>Error</source>
+            <translation>错误</translation>
+        </message>
+        <message>
+            <source>Warning</source>
+            <translation>警告</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>信息</translation>
+        </message>
+        <message>
+            <source>Ctrl+. for quick fixes</source>
+            <translation>Ctrl+. 快速修复</translation>
+        </message>
+    </context>
+    <context>
         <name>HtmlPreview</name>
         <message>
             <source>Live: reload when the HTML, CSS, JavaScript or images change</source>
@@ -3726,16 +4216,20 @@ Decimal: %3</source>
     <context>
         <name>InlineCompletion::AiProvider</name>
         <message>
-            <source>Add an Anthropic API key with AI: Set API Key… (or set ANTHROPIC_API_KEY) to use Claude for inline suggestions.</source>
-            <translation>要在内联建议中使用 Claude，请通过 AI: 设置 API 密钥… 添加 Anthropic API 密钥(或设置 ANTHROPIC_API_KEY)。</translation>
-        </message>
-        <message>
-            <source>Choose a Claude model in Settings › AI › Claude Model.</source>
-            <translation>请在 设置 › AI › Claude 模型 中选择模型。</translation>
-        </message>
-        <message>
             <source>Asking %1…</source>
             <translation>正在询问 %1…</translation>
+        </message>
+        <message>
+            <source>The AI provider "%1" chosen for inline suggestions is not in Settings › AI › AI Providers.</source>
+            <translation>为内联建议选择的 AI 提供方“%1”不在“设置 › AI › AI 提供方”中。</translation>
+        </message>
+        <message>
+            <source>Choose a model for AI inline suggestions with AI: Choose Inline Suggestion Model…</source>
+            <translation>请使用“AI: 选择内联建议模型…”为 AI 内联建议选择模型。</translation>
+        </message>
+        <message>
+            <source>Add an API key for %1 with AI: Set API Key… (or set %2) to use it for inline suggestions.</source>
+            <translation>请使用“AI: 设置 API 密钥…”（或设置 %2）为 %1 添加 API 密钥，以用于内联建议。</translation>
         </message>
     </context>
     <context>
@@ -10716,6 +11210,46 @@ Max: %4</source>
                 <numerusform>%n 个包中没有已知漏洞</numerusform>
             </translation>
         </message>
+        <message>
+            <source>AI: Choose Inline Suggestion Model…</source>
+            <translation>AI: 选择内联建议模型…</translation>
+        </message>
+        <message>
+            <source>binary</source>
+            <translation>二进制</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>无更改</translation>
+        </message>
+        <message>
+            <source>Switch Branch…</source>
+            <translation>切换分支…</translation>
+        </message>
+        <message>
+            <source>Completion: Show Engine Status</source>
+            <translation>补全: 显示引擎状态</translation>
+        </message>
+        <message>
+            <source>Completion: Clear Learned Suggestions</source>
+            <translation>补全: 清除已学习的建议</translation>
+        </message>
+        <message>
+            <source>The completion engine forgot what it learned from your choices.</source>
+            <translation>补全引擎已忘记从你的选择中学到的内容。</translation>
+        </message>
+        <message>
+            <source>Completion: Rebuild Project Index</source>
+            <translation>补全: 重建项目索引</translation>
+        </message>
+        <message>
+            <source>Rebuilding the completion index of the folder.</source>
+            <translation>正在重建文件夹的补全索引。</translation>
+        </message>
+        <message>
+            <source>Toggle Autocomplete</source>
+            <translation>切换自动补全</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -11385,18 +11919,6 @@ Requires %1</source>
             <translation>在十六进制编辑器中显示当前函数的字节</translation>
         </message>
         <message>
-            <source>Filter functions</source>
-            <translation>筛选函数</translation>
-        </message>
-        <message>
-            <source>Function</source>
-            <translation>函数</translation>
-        </message>
-        <message>
-            <source>Address</source>
-            <translation>地址</translation>
-        </message>
-        <message>
             <source>Double-click a branch or call to follow it</source>
             <translation>双击分支或调用即可跳转过去</translation>
         </message>
@@ -11447,6 +11969,58 @@ Requires %1</source>
         <message>
             <source>Could not start ryte-decompile: %1</source>
             <translation>无法启动 ryte-decompile：%1</translation>
+        </message>
+        <message>
+            <source>FUNCTIONS</source>
+            <translation>函数</translation>
+        </message>
+        <message>
+            <source>Filter functions (name, address, segment)</source>
+            <translation>筛选函数（名称、地址、段）</translation>
+        </message>
+        <message>
+            <source>Function name</source>
+            <translation>函数名</translation>
+        </message>
+        <message>
+            <source>Segment</source>
+            <translation>段</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>开始</translation>
+        </message>
+        <message>
+            <source>Length</source>
+            <translation>长度</translation>
+        </message>
+        <message>
+            <source>Blocks</source>
+            <translation>块</translation>
+        </message>
+        <message>
+            <source>Attributes</source>
+            <translation>属性</translation>
+        </message>
+        <message>
+            <source>E entry · X exported · S symbol · L leaf · T thunk · N no return · R loops</source>
+            <translation>E 入口 · X 导出 · S 符号 · L 叶 · T thunk · N 不返回 · R 循环</translation>
+        </message>
+        <message>
+            <source>FUNCTIONS · %1 · analyzing…</source>
+            <translation>函数 · %1 · 正在分析…</translation>
+        </message>
+        <message>
+            <source>%1 bytes · %2 blocks · %3 instructions</source>
+            <translation>%1 字节 · %2 个块 · %3 条指令</translation>
+        </message>
+        <message>
+            <source>Calls %1 · called from %2 places</source>
+            <translation>调用 %1 个 · 被 %2 处调用</translation>
+        </message>
+        <message>
+            <source>FUNCTIONS · %1</source>
+            <translation>函数 · %1</translation>
         </message>
     </context>
     <context>
@@ -13401,10 +13975,6 @@ Requires %1</source>
             <translation>允许 AI 使用工具</translation>
         </message>
         <message>
-            <source>The model may read files in the folder, list and search them, load skills and call MCP tools. Writing files and running commands always ask you first.</source>
-            <translation>模型可以读取文件夹中的文件、列出和搜索它们、加载技能并调用 MCP 工具。写文件和运行命令总会先询问你。</translation>
-        </message>
-        <message>
             <source>Save Chat History</source>
             <translation>保存聊天记录</translation>
         </message>
@@ -13435,10 +14005,6 @@ Requires %1</source>
         <message>
             <source>AI tools that run in the terminal (AI: Open … in Terminal): name, command, and the command that installs it.</source>
             <translation>在终端中运行的 AI 工具(AI: 在终端中打开 …)：名称、命令以及安装命令。</translation>
-        </message>
-        <message>
-            <source>Model id used for Claude inline suggestions, e.g. a Haiku model for speed. Empty uses the model chosen for Anthropic in the AI chat.</source>
-            <translation>Claude 内联建议使用的模型 id(例如追求速度的 Haiku 模型)。留空则使用 AI 聊天中为 Anthropic 选择的模型。</translation>
         </message>
         <message>
             <source>Longest Line to Highlight</source>
@@ -13675,10 +14241,6 @@ Requires %1</source>
         <message>
             <source>Tab Width</source>
             <translation>标签宽度</translation>
-        </message>
-        <message>
-            <source>How wide editor tabs are.</source>
-            <translation>编辑器标签页的宽度。</translation>
         </message>
         <message>
             <source>Fit the title</source>
@@ -16605,22 +17167,6 @@ Requires %1</source>
             <translation>AI 内联建议</translation>
         </message>
         <message>
-            <source>Ask an AI model for inline suggestions as well. Claude sends the code around the caret to Anthropic; Ollama runs a model on this computer.</source>
-            <translation>同时向 AI 模型请求内联建议。Claude 会将光标附近的代码发送给 Anthropic；Ollama 在本机运行模型。</translation>
-        </message>
-        <message>
-            <source>Claude (Anthropic API)</source>
-            <translation>Claude (Anthropic API)</translation>
-        </message>
-        <message>
-            <source>Ollama (local model)</source>
-            <translation>Ollama (本地模型)</translation>
-        </message>
-        <message>
-            <source>Claude Model</source>
-            <translation>Claude 模型</translation>
-        </message>
-        <message>
             <source>Ollama Address</source>
             <translation>Ollama 地址</translation>
         </message>
@@ -16631,10 +17177,6 @@ Requires %1</source>
         <message>
             <source>Ollama Model</source>
             <translation>Ollama 模型</translation>
-        </message>
-        <message>
-            <source>A code model that supports fill-in-the-middle, installed with 'ollama pull'.</source>
-            <translation>支持中间填充 (FIM) 的代码模型，用 'ollama pull' 安装。</translation>
         </message>
         <message>
             <source>AI Suggestion Delay</source>
@@ -17159,6 +17701,286 @@ Requires %1</source>
         <message>
             <source>Ask before an extension uses the network, runs programs or touches files outside the workspace. Off grants the permissions an extension declares.</source>
             <translation>扩展使用网络、运行程序或访问工作区以外的文件前询问。关闭后将授予扩展声明的权限。</translation>
+        </message>
+        <message>
+            <source>Autocomplete</source>
+            <translation>自动补全</translation>
+        </message>
+        <message>
+            <source>Turn automatic completion on or off as a whole: the suggestion list while typing, ghost text (local, engine, language server, extension and AI) and Tab completion. When off, Ctrl+Space and Alt+\ still ask on request, and Tab only expands snippets.</source>
+            <translation>整体开启或关闭自动补全：输入时的建议列表、幽灵文本（本地、引擎、语言服务器、扩展和 AI）以及 Tab 补全。关闭后仍可用 Ctrl+Space 和 Alt+\ 手动请求，Tab 只展开代码片段。</translation>
+        </message>
+        <message>
+            <source>Offline Hover Information</source>
+            <translation>离线悬停信息</translation>
+        </message>
+        <message>
+            <source>Without a language server, hovering a name shows its declaration, inferred type and doc comment from the offline completion engine.</source>
+            <translation>没有语言服务器时，悬停在名称上会由离线补全引擎显示其声明、推断类型和文档注释。</translation>
+        </message>
+        <message>
+            <source>Problems on Hover</source>
+            <translation>悬停时显示问题</translation>
+        </message>
+        <message>
+            <source>Hovering code with an error or warning shows the message at the top of the hover.</source>
+            <translation>悬停在有错误或警告的代码上时，在悬停信息顶部显示消息。</translation>
+        </message>
+        <message>
+            <source>Short Documentation on Hover</source>
+            <translation>悬停时显示简短文档</translation>
+        </message>
+        <message>
+            <source>Show only the first paragraph of the documentation; the rest is cut.</source>
+            <translation>只显示文档的第一段，其余部分截断。</translation>
+        </message>
+        <message>
+            <source>Hover Documentation Length</source>
+            <translation>悬停文档长度</translation>
+        </message>
+        <message>
+            <source>The most characters of documentation a hover shows.</source>
+            <translation>悬停时显示的文档最大字符数。</translation>
+        </message>
+        <message>
+            <source>Editor: Completion Engine</source>
+            <translation>编辑器: 补全引擎</translation>
+        </message>
+        <message>
+            <source>Offline Completion Engine</source>
+            <translation>离线补全引擎</translation>
+        </message>
+        <message>
+            <source>Complete names, members and whole lines from an analysis of the code (scopes, types, the project's declarations). Works offline, without AI or a language server.</source>
+            <translation>根据代码分析（作用域、类型、项目中的声明）补全名称、成员和整行。离线工作，无需 AI 或语言服务器。</translation>
+        </message>
+        <message>
+            <source>Engine Suggestions in the List</source>
+            <translation>列表中的引擎建议</translation>
+        </message>
+        <message>
+            <source>Add the engine's names, members and generated code to the suggestion list.</source>
+            <translation>将引擎的名称、成员和生成的代码加入建议列表。</translation>
+        </message>
+        <message>
+            <source>Engine Ghost Text</source>
+            <translation>引擎幽灵文本</translation>
+        </message>
+        <message>
+            <source>Show the engine's predictions of the rest of the line or the next lines as ghost text.</source>
+            <translation>以幽灵文本显示引擎对本行剩余部分或后续行的预测。</translation>
+        </message>
+        <message>
+            <source>Performance Profile</source>
+            <translation>性能配置</translation>
+        </message>
+        <message>
+            <source>How much work each completion may do. Auto picks from the computer's memory and lowers itself when completions get slow.</source>
+            <translation>每次补全可以执行的工作量。自动根据计算机内存选择，并在补全变慢时自动降低。</translation>
+        </message>
+        <message>
+            <source>Auto</source>
+            <translation>自动</translation>
+        </message>
+        <message>
+            <source>Eco</source>
+            <translation>节能</translation>
+        </message>
+        <message>
+            <source>Balanced</source>
+            <translation>均衡</translation>
+        </message>
+        <message>
+            <source>Full</source>
+            <translation>完整</translation>
+        </message>
+        <message>
+            <source>Ghost Text Confidence</source>
+            <translation>幽灵文本置信度</translation>
+        </message>
+        <message>
+            <source>Predictions less certain than this are not shown as ghost text.</source>
+            <translation>置信度低于此值的预测不会以幽灵文本显示。</translation>
+        </message>
+        <message>
+            <source>Generate Code</source>
+            <translation>生成代码</translation>
+        </message>
+        <message>
+            <source>Loops over collections, checks after nullable values and errors, switch cases, getters, setters, constructors and missing method bodies.</source>
+            <translation>遍历集合的循环、可空值和错误之后的检查、switch 分支、getter、setter、构造函数以及缺失的方法体。</translation>
+        </message>
+        <message>
+            <source>Predict Lines</source>
+            <translation>预测行</translation>
+        </message>
+        <message>
+            <source>Predict a line written like an earlier one, and the next line of a sequence (fields, parameters, enum members).</source>
+            <translation>预测与前面某行写法相同的行，以及序列（字段、参数、枚举成员）中的下一行。</translation>
+        </message>
+        <message>
+            <source>Similar Project Code</source>
+            <translation>项目中的相似代码</translation>
+        </message>
+        <message>
+            <source>Complete a line from lines in the project that start the same way.</source>
+            <translation>根据项目中开头相同的行补全当前行。</translation>
+        </message>
+        <message>
+            <source>Index the Project</source>
+            <translation>索引项目</translation>
+        </message>
+        <message>
+            <source>Read the declarations of every source file in the folder in the background, so names from other files complete. Kept in a cache between sessions.</source>
+            <translation>在后台读取文件夹中所有源文件的声明，以便补全其他文件中的名称。在会话之间缓存。</translation>
+        </message>
+        <message>
+            <source>Excluded from the Index</source>
+            <translation>从索引中排除</translation>
+        </message>
+        <message>
+            <source>Glob patterns of files and folders the index skips, e.g. *.generated.cpp, third_party. Build folders, node_modules and hidden folders are always skipped.</source>
+            <translation>索引跳过的文件和文件夹的 glob 模式，例如 *.generated.cpp、third_party。构建文件夹、node_modules 和隐藏文件夹始终跳过。</translation>
+        </message>
+        <message>
+            <source>Tab Uses the Engine</source>
+            <translation>Tab 使用引擎</translation>
+        </message>
+        <message>
+            <source>Without a language server, Tab after a word completes it with the engine's best name.</source>
+            <translation>没有语言服务器时，在单词后按 Tab 会用引擎的最佳名称补全。</translation>
+        </message>
+        <message>
+            <source>Learn from Choices</source>
+            <translation>从选择中学习</translation>
+        </message>
+        <message>
+            <source>Rank higher what you accept and lower what you dismiss. Stored only on this computer; text that looks like a key or password is never stored.</source>
+            <translation>将你接受的排得更高，忽略的排得更低。仅存储在此计算机上；看起来像密钥或密码的文本从不存储。</translation>
+        </message>
+        <message>
+            <source>The model may read files in the folder, list and search them, write, edit and delete files, run commands, load skills and call MCP tools. What it may do without asking is set by the permissions below.</source>
+            <translation>模型可以读取、列出和搜索文件夹中的文件，写入、编辑和删除文件，运行命令，加载技能并调用 MCP 工具。它可以不经询问做什么，由下方的权限设置。</translation>
+        </message>
+        <message>
+            <source>Permission: Write Files</source>
+            <translation>权限: 写入文件</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before creating or overwriting a file. Let RYTE judge: files in the open folder are written, files outside it or holding keys, settings or Git data still ask. Every change can be undone from the chat's Changes page.</source>
+            <translation>AI 聊天在创建或覆盖文件之前是否询问。由 RYTE 判断：打开的文件夹中的文件直接写入，文件夹外或包含密钥、设置、Git 数据的文件仍会询问。每项更改都可在聊天的“更改”页面撤销。</translation>
+        </message>
+        <message>
+            <source>Let RYTE judge the risk</source>
+            <translation>由 RYTE 判断风险</translation>
+        </message>
+        <message>
+            <source>Allow all</source>
+            <translation>全部允许</translation>
+        </message>
+        <message>
+            <source>Permission: Edit Files</source>
+            <translation>权限: 编辑文件</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before changing part of a file. Let RYTE judge works as for writing files.</source>
+            <translation>AI 聊天在更改文件的一部分之前是否询问。“由 RYTE 判断”与写入文件相同。</translation>
+        </message>
+        <message>
+            <source>Permission: Delete Files</source>
+            <translation>权限: 删除文件</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before deleting a file. Let RYTE judge deletes only files the AI created in the same chat.</source>
+            <translation>AI 聊天在删除文件之前是否询问。“由 RYTE 判断”只删除 AI 在同一聊天中创建的文件。</translation>
+        </message>
+        <message>
+            <source>Permission: Run Commands</source>
+            <translation>权限: 运行命令</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before running a command. Let RYTE judge runs read-only, build and test commands (git status, ls, cmake --build, npm test …) and asks for everything else; commands cannot be undone.</source>
+            <translation>AI 聊天在运行命令之前是否询问。“由 RYTE 判断”直接运行只读、构建和测试命令（git status、ls、cmake --build、npm test …），其他命令都会询问；命令无法撤销。</translation>
+        </message>
+        <message>
+            <source>Command Time Limit</source>
+            <translation>命令时间限制</translation>
+        </message>
+        <message>
+            <source>Seconds a command the AI runs may take before it is stopped.</source>
+            <translation>AI 运行的命令在被停止前可运行的秒数。</translation>
+        </message>
+        <message>
+            <source>Ask an AI model for inline suggestions (ghost text) as well, with any provider the AI chat can use, including your own in AI Providers. The code around the caret is sent to that provider; Ollama runs on this computer. AI: Choose Inline Suggestion Model… picks the provider and model from a list.</source>
+            <translation>同时向 AI 模型请求内联建议（幽灵文本），可使用 AI 聊天能用的任何提供方，包括你在 AI 提供方中添加的。光标附近的代码会发送到该提供方；Ollama 在此计算机上运行。“AI: 选择内联建议模型…”可从列表中选择提供方和模型。</translation>
+        </message>
+        <message>
+            <source>Same provider as the AI chat</source>
+            <translation>与 AI 聊天相同的提供方</translation>
+        </message>
+        <message>
+            <source>Anthropic (Claude)</source>
+            <translation>Anthropic (Claude)</translation>
+        </message>
+        <message>
+            <source>OpenAI</source>
+            <translation>OpenAI</translation>
+        </message>
+        <message>
+            <source>Google AI Studio (Gemini)</source>
+            <translation>Google AI Studio (Gemini)</translation>
+        </message>
+        <message>
+            <source>OpenRouter</source>
+            <translation>OpenRouter</translation>
+        </message>
+        <message>
+            <source>NVIDIA NIM</source>
+            <translation>NVIDIA NIM</translation>
+        </message>
+        <message>
+            <source>xAI (Grok)</source>
+            <translation>xAI (Grok)</translation>
+        </message>
+        <message>
+            <source>Ollama (this computer)</source>
+            <translation>Ollama（此计算机）</translation>
+        </message>
+        <message>
+            <source>AI Suggestion Model</source>
+            <translation>AI 建议模型</translation>
+        </message>
+        <message>
+            <source>Model id for AI inline suggestions, separate from the chat's model (a small, fast model works best). Empty uses the model chosen for that provider in the AI chat.</source>
+            <translation>AI 内联建议使用的模型 ID，与聊天模型分开（小而快的模型效果最好）。留空则使用 AI 聊天中为该提供方选择的模型。</translation>
+        </message>
+        <message>
+            <source>Claude Model (Older Setting)</source>
+            <translation>Claude 模型（旧设置）</translation>
+        </message>
+        <message>
+            <source>Used for Claude inline suggestions when AI Suggestion Model is empty.</source>
+            <translation>当“AI 建议模型”为空时，用于 Claude 内联建议。</translation>
+        </message>
+        <message>
+            <source>Ollama model for inline suggestions when AI Suggestion Model is empty. Code models that support fill-in-the-middle get the code after the caret too; other models are asked like a chat.</source>
+            <translation>当“AI 建议模型”为空时用于内联建议的 Ollama 模型。支持 fill-in-the-middle 的代码模型也会收到光标后的代码；其他模型以聊天方式询问。</translation>
+        </message>
+        <message>
+            <source>Reversing: Most Functions</source>
+            <translation>逆向: 最大函数数</translation>
+        </message>
+        <message>
+            <source>The most functions the reversing view finds in one binary.</source>
+            <translation>逆向视图在一个二进制文件中查找的最大函数数。</translation>
+        </message>
+        <message>
+            <source>How wide editor tabs are. With more tabs than fit, the tab bar scrolls (mouse wheel or the arrows); Shrink makes tabs narrower first.</source>
+            <translation>编辑器标签页的宽度。标签页放不下时，标签栏可滚动（鼠标滚轮或箭头）；“拥挤时缩小”会先让标签页变窄。</translation>
+        </message>
+        <message>
+            <source>Shrink when crowded</source>
+            <translation>拥挤时缩小</translation>
         </message>
     </context>
     <context>

@@ -13,6 +13,194 @@
         </message>
     </context>
     <context>
+        <name>AiActionLog</name>
+        <message>
+            <source>This change cannot be undone.</source>
+            <translation>この変更は元に戻せません。</translation>
+        </message>
+        <message>
+            <source>Could not write %1: %2</source>
+            <translation>%1 を書き込めませんでした: %2</translation>
+        </message>
+        <message>
+            <source>Could not delete %1.</source>
+            <translation>%1 を削除できません。</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiChangesView</name>
+        <message>
+            <source>Overwrote</source>
+            <translation>上書き</translation>
+        </message>
+        <message>
+            <source>Created</source>
+            <translation>作成</translation>
+        </message>
+        <message>
+            <source>Edited</source>
+            <translation>編集</translation>
+        </message>
+        <message>
+            <source>Deleted</source>
+            <translation>削除済み</translation>
+        </message>
+        <message>
+            <source>Ran</source>
+            <translation>実行</translation>
+        </message>
+        <message>
+            <source>running</source>
+            <translation>実行中</translation>
+        </message>
+        <message>
+            <source>stopped</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>exit %1</source>
+            <translation>終了 %1</translation>
+        </message>
+        <message>
+            <source>undone</source>
+            <translation>取り消し済み</translation>
+        </message>
+        <message>
+            <source>too large to undo</source>
+            <translation>大きすぎて元に戻せません</translation>
+        </message>
+        <message>
+            <source>This chat</source>
+            <translation>このチャット</translation>
+        </message>
+        <message>
+            <source>All chats</source>
+            <translation>すべてのチャット</translation>
+        </message>
+        <message>
+            <source>Undo This Chat's Changes</source>
+            <translation>このチャットの変更を元に戻す</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>変更</translation>
+        </message>
+        <message>
+            <source>File or command</source>
+            <translation>ファイルまたはコマンド</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>時刻</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>状態</translation>
+        </message>
+        <message>
+            <source>(untitled chat)</source>
+            <translation>(無題のチャット)</translation>
+        </message>
+        <message>
+            <source>The AI has not changed files or run commands here yet.</source>
+            <translation>AI はまだここでファイルを変更したりコマンドを実行したりしていません。</translation>
+        </message>
+        <message>
+            <source>%1 file change(s), %2 command(s). Double-click a change for its diff or output; right-click for undo.</source>
+            <translation>ファイル変更 %1 件、コマンド %2 件。ダブルクリックで差分または出力、右クリックで元に戻せます。</translation>
+        </message>
+        <message>
+            <source>%1 was too large to keep its contents; open the file instead.</source>
+            <translation>%1 は大きすぎて内容を保存していません。ファイルを開いてください。</translation>
+        </message>
+        <message>
+            <source>%1 (AI change)</source>
+            <translation>%1 (AI の変更)</translation>
+        </message>
+        <message>
+            <source>%1 before</source>
+            <translation>%1 変更前</translation>
+        </message>
+        <message>
+            <source>(new file)</source>
+            <translation>(新しいファイル)</translation>
+        </message>
+        <message>
+            <source>(deleted)</source>
+            <translation>(削除済み)</translation>
+        </message>
+        <message>
+            <source>%1 after</source>
+            <translation>%1 変更後</translation>
+        </message>
+        <message>
+            <source>Undone.</source>
+            <translation>元に戻しました。</translation>
+        </message>
+        <message>
+            <source>Undo AI Change</source>
+            <translation>AI の変更を元に戻す</translation>
+        </message>
+        <message>
+            <source>%1 changed after the AI changed it. Undo anyway? Your later edits to it are lost.</source>
+            <translation>%1 は AI の変更後にさらに変更されています。それでも元に戻しますか? その後の編集は失われます。</translation>
+        </message>
+        <message>
+            <source>Undo AI Changes</source>
+            <translation>AI の変更を元に戻す</translation>
+        </message>
+        <message>
+            <source>Undo every file change the AI made from this message on?</source>
+            <translation>このメッセージ以降に AI が行ったファイル変更をすべて元に戻しますか?</translation>
+        </message>
+        <message>
+            <source>Undo every file change the AI made in this chat?</source>
+            <translation>このチャットで AI が行ったファイル変更をすべて元に戻しますか?</translation>
+        </message>
+        <message>
+            <source>These files changed after the AI changed them:
+
+%1
+
+Undo them anyway?</source>
+            <translation>次のファイルは AI の変更後にさらに変更されています:
+
+%1
+
+それでも元に戻しますか?</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n change(s) undone.</source>
+            <translation>
+                <numerusform>%n 件の変更を元に戻しました。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Show Diff</source>
+            <translation>差分を表示</translation>
+        </message>
+        <message>
+            <source>Open File</source>
+            <translation>ファイルを開く</translation>
+        </message>
+        <message>
+            <source>Undo This Change</source>
+            <translation>この変更を元に戻す</translation>
+        </message>
+        <message>
+            <source>Undo From This Message On</source>
+            <translation>このメッセージ以降を元に戻す</translation>
+        </message>
+        <message>
+            <source>Show Output</source>
+            <translation>出力を表示</translation>
+        </message>
+        <message>
+            <source>Go to Chat</source>
+            <translation>チャットへ移動</translation>
+        </message>
+    </context>
+    <context>
         <name>AiChatPanel</name>
         <message>
             <source>AI features are turned off.</source>
@@ -153,16 +341,8 @@
             <translation>MCP サーバーはありません。設定 › AI › MCP サーバー で追加してください。</translation>
         </message>
         <message>
-            <source>Save Chat</source>
-            <translation>チャットを保存</translation>
-        </message>
-        <message>
             <source>Markdown (*.md)</source>
             <translation>Markdown (*.md)</translation>
-        </message>
-        <message>
-            <source>Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; it asks before writing a file or running a command. / lists commands: your own go in .claude/commands or %1, skills in .claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.</source>
-            <translation>質問を入力して Enter を押します。AI は開いているフォルダーのファイルを読んで検索し、スキルを読み込み、MCP ツールを使います。ファイルの書き込みやコマンドの実行の前には確認します。/ でコマンド一覧。自作コマンドは .claude/commands か %1、スキルは .claude/skills か %2 に置きます(Claude Code と同じ構成)。Esc で回答を止めます。</translation>
         </message>
         <message>
             <source>The answer stopped at the length limit (Settings › AI › Maximum Answer Length).</source>
@@ -201,14 +381,6 @@
             <translation>AI がコマンドを実行しようとしています</translation>
         </message>
         <message>
-            <source>Run this command in the open folder?
-
-%1</source>
-            <translation>開いているフォルダーでこのコマンドを実行しますか?
-
-%1</translation>
-        </message>
-        <message>
             <source>Stop</source>
             <translation>停止</translation>
         </message>
@@ -237,6 +409,263 @@
         <message>
             <source>Delete Chat</source>
             <translation>チャットを削除</translation>
+        </message>
+        <message>
+            <source>AI wants to edit a file</source>
+            <translation>AI がファイルを編集しようとしています</translation>
+        </message>
+        <message>
+            <source>Edit %1 (replace %2 line(s) with %3)?</source>
+            <translation>%1 を編集しますか (%2 行を %3 行に置き換え)?</translation>
+        </message>
+        <message>
+            <source>AI wants to delete a file</source>
+            <translation>AI がファイルを削除しようとしています</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>%1 を削除しますか?</translation>
+        </message>
+        <message>
+            <source>Run this command in %1?
+
+%2</source>
+            <translation>%1 でこのコマンドを実行しますか?
+
+%2</translation>
+        </message>
+        <message>
+            <source>Running `%1` (AI Terminals shows its output).</source>
+            <translation>`%1` を実行中 (出力は AI ターミナルに表示されます)。</translation>
+        </message>
+        <message>
+            <source>That chat is not in the history any more.</source>
+            <translation>そのチャットは履歴にもうありません。</translation>
+        </message>
+        <message>
+            <source>Export Chat</source>
+            <translation>チャットをエクスポート</translation>
+        </message>
+        <message>
+            <source>JSON (*.json)</source>
+            <translation>JSON (*.json)</translation>
+        </message>
+        <message>
+            <source>Changes and commands</source>
+            <translation>変更とコマンド</translation>
+        </message>
+        <message>
+            <source>Chat exported to %1.</source>
+            <translation>チャットを %1 にエクスポートしました。</translation>
+        </message>
+        <message>
+            <source>Could not export the chat: %1</source>
+            <translation>チャットをエクスポートできませんでした: %1</translation>
+        </message>
+        <message>
+            <source>Write files</source>
+            <translation>ファイルの書き込み</translation>
+        </message>
+        <message>
+            <source>Edit files</source>
+            <translation>ファイルの編集</translation>
+        </message>
+        <message>
+            <source>Delete files</source>
+            <translation>ファイルの削除</translation>
+        </message>
+        <message>
+            <source>Run commands</source>
+            <translation>コマンドの実行</translation>
+        </message>
+        <message>
+            <source>Ask every time</source>
+            <translation>毎回確認する</translation>
+        </message>
+        <message>
+            <source>Let RYTE judge the risk</source>
+            <translation>RYTE がリスクを判断</translation>
+        </message>
+        <message>
+            <source>Allow all</source>
+            <translation>すべて許可</translation>
+        </message>
+        <message>
+            <source>Allow All</source>
+            <translation>すべて許可</translation>
+        </message>
+        <message>
+            <source>The AI will %1 without asking you, including mistakes it makes. Changes can be undone from the Changes page, commands cannot. Allow all?</source>
+            <translation>AI は確認なしで %1 を行います (間違いも含みます)。変更は変更ページから元に戻せますが、コマンドは戻せません。すべて許可しますか?</translation>
+        </message>
+        <message>
+            <source>Permission Settings…</source>
+            <translation>権限の設定…</translation>
+        </message>
+        <message>
+            <source>With "%1" set to Allow all, the AI acts without asking you, including mistakes it makes. Keep it?</source>
+            <translation>「%1」をすべて許可にすると、AI は確認なしで動作します (間違いも含みます)。このままにしますか?</translation>
+        </message>
+        <message>
+            <source>What the AI Changed</source>
+            <translation>AI が変更したもの</translation>
+        </message>
+        <message>
+            <source>AI Terminals</source>
+            <translation>AI ターミナル</translation>
+        </message>
+        <message>
+            <source>Export, permissions and settings</source>
+            <translation>エクスポート、権限、設定</translation>
+        </message>
+        <message>
+            <source>Export as Markdown…</source>
+            <translation>Markdown でエクスポート…</translation>
+        </message>
+        <message>
+            <source>Export as JSON…</source>
+            <translation>JSON でエクスポート…</translation>
+        </message>
+        <message>
+            <source>Permissions</source>
+            <translation>権限</translation>
+        </message>
+        <message>
+            <source>Inline Suggestion Model…</source>
+            <translation>インライン候補のモデル…</translation>
+        </message>
+        <message>
+            <source>Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; what it may write, edit, delete or run without asking is set under Permissions in the ⋯ menu. / lists commands: your own go in .claude/commands or %1, skills in .claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.</source>
+            <translation>質問を入力して Enter を押します。AI は開いているフォルダーのファイルを読み、検索し、スキルを読み込み、MCP ツールを使えます。確認なしで書き込み・編集・削除・実行できる範囲は ⋯ メニューの「権限」で設定します。/ でコマンド一覧: 自分のコマンドは .claude/commands または %1、スキルは .claude/skills または %2 に置きます (Claude Code と同じ構成)。Esc で回答を止めます。</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiPermissions</name>
+        <message>
+            <source>The command can delete or change things outside the project, or publish them.</source>
+            <translation>このコマンドはプロジェクト外のものを削除・変更したり、公開したりする可能性があります。</translation>
+        </message>
+        <message>
+            <source>RYTE could not tell that the command is safe.</source>
+            <translation>RYTE はこのコマンドが安全だと判断できませんでした。</translation>
+        </message>
+        <message>
+            <source>The file is outside the folder or holds settings, keys or history.</source>
+            <translation>ファイルがフォルダー外にあるか、設定・キー・履歴を含んでいます。</translation>
+        </message>
+        <message>
+            <source>The AI did not create this file.</source>
+            <translation>このファイルは AI が作成したものではありません。</translation>
+        </message>
+        <message>
+            <source>The file is outside the open folder.</source>
+            <translation>ファイルは開いているフォルダーの外にあります。</translation>
+        </message>
+        <message>
+            <source>The file holds settings, keys or history.</source>
+            <translation>ファイルは設定・キー・履歴を含んでいます。</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiSuggestModel</name>
+        <message>
+            <source>AI Inline Suggestion Model</source>
+            <translation>AI インライン候補のモデル</translation>
+        </message>
+        <message>
+            <source>Autocomplete (suggestion list, ghost text and Tab completion)</source>
+            <translation>自動補完 (候補リスト、ゴーストテキスト、Tab 補完)</translation>
+        </message>
+        <message>
+            <source>Inline suggestions (ghost text)</source>
+            <translation>インライン候補 (ゴーストテキスト)</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>オフ</translation>
+        </message>
+        <message>
+            <source>Same provider as the AI chat (%1)</source>
+            <translation>AI チャットと同じプロバイダー (%1)</translation>
+        </message>
+        <message>
+            <source>The chat's model for this provider</source>
+            <translation>このプロバイダーのチャット用モデル</translation>
+        </message>
+        <message>
+            <source>List the provider's models</source>
+            <translation>プロバイダーのモデル一覧</translation>
+        </message>
+        <message>
+            <source>Provider</source>
+            <translation>プロバイダー</translation>
+        </message>
+        <message>
+            <source>Model</source>
+            <translation>モデル</translation>
+        </message>
+        <message>
+            <source>AI inline suggestions are off. The offline engine, the language server and local suggestions still work.</source>
+            <translation>AI のインライン候補はオフです。オフラインエンジン、言語サーバー、ローカル候補は引き続き動作します。</translation>
+        </message>
+        <message>
+            <source>This provider is not in Settings › AI › AI Providers.</source>
+            <translation>このプロバイダーは 設定 › AI › AI プロバイダー にありません。</translation>
+        </message>
+        <message>
+            <source>Type a model id or press the list button.</source>
+            <translation>モデル ID を入力するか、一覧ボタンを押してください。</translation>
+        </message>
+        <message>
+            <source>Suggestions will use %1 from %2.</source>
+            <translation>候補には %2 の %1 を使います。</translation>
+        </message>
+        <message>
+            <source>No API key for %1 yet: use AI: Set API Key… (or set %2).</source>
+            <translation>%1 の API キーがまだありません: AI: API キーを設定… を使うか、%2 を設定してください。</translation>
+        </message>
+        <message>
+            <source>The code around the caret is sent to %1 while you type.</source>
+            <translation>入力中、キャレット周辺のコードが %1 に送信されます。</translation>
+        </message>
+        <message>
+            <source>Asking %1 for its models…</source>
+            <translation>%1 にモデル一覧を問い合わせ中…</translation>
+        </message>
+        <message>
+            <source>Could not list models: %1</source>
+            <translation>モデル一覧を取得できませんでした: %1</translation>
+        </message>
+        <message>
+            <source>%1 models. Pick one, or type its id.</source>
+            <translation>%1 個のモデル。選ぶか ID を入力してください。</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiTerminalsView</name>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>running</source>
+            <translation>実行中</translation>
+        </message>
+        <message>
+            <source>stopped</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>exit %1</source>
+            <translation>終了 %1</translation>
+        </message>
+        <message>
+            <source>The AI has not run commands in this chat.</source>
+            <translation>このチャットで AI はコマンドを実行していません。</translation>
+        </message>
+        <message>
+            <source>%1 in %2</source>
+            <translation>%2 の %1</translation>
         </message>
     </context>
     <context>
@@ -506,14 +935,6 @@
         <message>
             <source>Unfold All</source>
             <translation>すべて展開</translation>
-        </message>
-        <message>
-            <source>
-
-Ctrl+. for quick fixes</source>
-            <translation>
-
-Ctrl+. でクイック修正</translation>
         </message>
         <message>
             <source>Go to definition needs a running language server</source>
@@ -986,6 +1407,17 @@ Ctrl+. でクイック修正</translation>
         <message>
             <source>Go to line %1</source>
             <translation>%1 行目へ移動</translation>
+        </message>
+    </context>
+    <context>
+        <name>CompletionBridge</name>
+        <message>
+            <source>Completion engine: %1 profile · %2 files, %3 symbols indexed%4 · %5 MB · first results P95 %6 ms · full P95 %7 ms</source>
+            <translation>補完エンジン: %1 プロファイル · %2 ファイル、%3 シンボルを索引済み%4 · %5 MB · 最初の結果 P95 %6 ms · 最終 P95 %7 ms</translation>
+        </message>
+        <message>
+            <source> (indexing…)</source>
+            <translation> (索引作成中…)</translation>
         </message>
     </context>
     <context>
@@ -2817,6 +3249,45 @@ Ctrl+. でクイック修正</translation>
         </message>
     </context>
     <context>
+        <name>FunctionScanner</name>
+        <message>
+            <source>E: entry point</source>
+            <translation>E: エントリーポイント</translation>
+        </message>
+        <message>
+            <source>X: exported</source>
+            <translation>X: エクスポート</translation>
+        </message>
+        <message>
+            <source>S: named by a symbol</source>
+            <translation>S: シンボルで命名</translation>
+        </message>
+        <message>
+            <source>Found as a call target</source>
+            <translation>呼び出し先として検出</translation>
+        </message>
+        <message>
+            <source>L: leaf (calls nothing)</source>
+            <translation>L: リーフ (何も呼ばない)</translation>
+        </message>
+        <message>
+            <source>T: thunk (a single jump)</source>
+            <translation>T: サンク (ジャンプ 1 つ)</translation>
+        </message>
+        <message>
+            <source>N: never returns</source>
+            <translation>N: 戻らない</translation>
+        </message>
+        <message>
+            <source>R: has loops</source>
+            <translation>R: ループあり</translation>
+        </message>
+        <message>
+            <source>Analysis stopped at the instruction limit</source>
+            <translation>命令数の上限で解析を停止しました</translation>
+        </message>
+    </context>
+    <context>
         <name>GitGraphView</name>
         <message numerus="yes">
             <source>%n minute(s) ago</source>
@@ -3556,6 +4027,25 @@ Decimal: %3</source>
         </message>
     </context>
     <context>
+        <name>HoverCard</name>
+        <message>
+            <source>Error</source>
+            <translation>エラー</translation>
+        </message>
+        <message>
+            <source>Warning</source>
+            <translation>警告</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>情報</translation>
+        </message>
+        <message>
+            <source>Ctrl+. for quick fixes</source>
+            <translation>Ctrl+. でクイック修正</translation>
+        </message>
+    </context>
+    <context>
         <name>HtmlPreview</name>
         <message>
             <source>Live: reload when the HTML, CSS, JavaScript or images change</source>
@@ -3726,16 +4216,20 @@ Decimal: %3</source>
     <context>
         <name>InlineCompletion::AiProvider</name>
         <message>
-            <source>Add an Anthropic API key with AI: Set API Key… (or set ANTHROPIC_API_KEY) to use Claude for inline suggestions.</source>
-            <translation>インライン候補に Claude を使うには、AI: API キーを設定… で Anthropic API キーを追加してください(または ANTHROPIC_API_KEY を設定)。</translation>
-        </message>
-        <message>
-            <source>Choose a Claude model in Settings › AI › Claude Model.</source>
-            <translation>設定 › AI › Claude モデル でモデルを選んでください。</translation>
-        </message>
-        <message>
             <source>Asking %1…</source>
             <translation>%1 に問い合わせ中…</translation>
+        </message>
+        <message>
+            <source>The AI provider "%1" chosen for inline suggestions is not in Settings › AI › AI Providers.</source>
+            <translation>インライン候補に選んだ AI プロバイダー「%1」が 設定 › AI › AI プロバイダー にありません。</translation>
+        </message>
+        <message>
+            <source>Choose a model for AI inline suggestions with AI: Choose Inline Suggestion Model…</source>
+            <translation>AI: インライン候補のモデルを選択… で AI インライン候補のモデルを選んでください。</translation>
+        </message>
+        <message>
+            <source>Add an API key for %1 with AI: Set API Key… (or set %2) to use it for inline suggestions.</source>
+            <translation>インライン候補に %1 を使うには、AI: API キーを設定… で API キーを追加してください (または %2 を設定)。</translation>
         </message>
     </context>
     <context>
@@ -10716,6 +11210,46 @@ Max: %4</source>
                 <numerusform>パッケージ %n 個に既知の脆弱性はありません</numerusform>
             </translation>
         </message>
+        <message>
+            <source>AI: Choose Inline Suggestion Model…</source>
+            <translation>AI: インライン候補のモデルを選択…</translation>
+        </message>
+        <message>
+            <source>binary</source>
+            <translation>バイナリ</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>変更はありません</translation>
+        </message>
+        <message>
+            <source>Switch Branch…</source>
+            <translation>ブランチを切り替え…</translation>
+        </message>
+        <message>
+            <source>Completion: Show Engine Status</source>
+            <translation>補完: エンジンの状態を表示</translation>
+        </message>
+        <message>
+            <source>Completion: Clear Learned Suggestions</source>
+            <translation>補完: 学習した候補を消去</translation>
+        </message>
+        <message>
+            <source>The completion engine forgot what it learned from your choices.</source>
+            <translation>補完エンジンは選択から学習した内容を消去しました。</translation>
+        </message>
+        <message>
+            <source>Completion: Rebuild Project Index</source>
+            <translation>補完: プロジェクトの索引を再構築</translation>
+        </message>
+        <message>
+            <source>Rebuilding the completion index of the folder.</source>
+            <translation>フォルダーの補完索引を再構築しています。</translation>
+        </message>
+        <message>
+            <source>Toggle Autocomplete</source>
+            <translation>自動補完の切り替え</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -11385,18 +11919,6 @@ Requires %1</source>
             <translation>現在の関数のバイトを 16 進エディターで表示</translation>
         </message>
         <message>
-            <source>Filter functions</source>
-            <translation>関数を絞り込む</translation>
-        </message>
-        <message>
-            <source>Function</source>
-            <translation>関数</translation>
-        </message>
-        <message>
-            <source>Address</source>
-            <translation>アドレス</translation>
-        </message>
-        <message>
             <source>Double-click a branch or call to follow it</source>
             <translation>分岐や呼び出しをダブルクリックするとその先へ移動します</translation>
         </message>
@@ -11447,6 +11969,58 @@ Requires %1</source>
         <message>
             <source>Could not start ryte-decompile: %1</source>
             <translation>ryte-decompile を起動できませんでした: %1</translation>
+        </message>
+        <message>
+            <source>FUNCTIONS</source>
+            <translation>関数</translation>
+        </message>
+        <message>
+            <source>Filter functions (name, address, segment)</source>
+            <translation>関数を絞り込み (名前、アドレス、セグメント)</translation>
+        </message>
+        <message>
+            <source>Function name</source>
+            <translation>関数名</translation>
+        </message>
+        <message>
+            <source>Segment</source>
+            <translation>セグメント</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>開始</translation>
+        </message>
+        <message>
+            <source>Length</source>
+            <translation>長さ</translation>
+        </message>
+        <message>
+            <source>Blocks</source>
+            <translation>ブロック</translation>
+        </message>
+        <message>
+            <source>Attributes</source>
+            <translation>属性</translation>
+        </message>
+        <message>
+            <source>E entry · X exported · S symbol · L leaf · T thunk · N no return · R loops</source>
+            <translation>E 入口 · X エクスポート · S シンボル · L リーフ · T サンク · N 戻らない · R ループ</translation>
+        </message>
+        <message>
+            <source>FUNCTIONS · %1 · analyzing…</source>
+            <translation>関数 · %1 · 解析中…</translation>
+        </message>
+        <message>
+            <source>%1 bytes · %2 blocks · %3 instructions</source>
+            <translation>%1 バイト · %2 ブロック · %3 命令</translation>
+        </message>
+        <message>
+            <source>Calls %1 · called from %2 places</source>
+            <translation>%1 個を呼び出し · %2 か所から呼び出し</translation>
+        </message>
+        <message>
+            <source>FUNCTIONS · %1</source>
+            <translation>関数 · %1</translation>
         </message>
     </context>
     <context>
@@ -13401,10 +13975,6 @@ Requires %1</source>
             <translation>AI にツールの使用を許可</translation>
         </message>
         <message>
-            <source>The model may read files in the folder, list and search them, load skills and call MCP tools. Writing files and running commands always ask you first.</source>
-            <translation>モデルはフォルダー内のファイルを読み、一覧・検索し、スキルを読み込み、MCP ツールを呼べます。ファイルの書き込みとコマンドの実行は必ず先に確認します。</translation>
-        </message>
-        <message>
             <source>Save Chat History</source>
             <translation>チャット履歴を保存</translation>
         </message>
@@ -13435,10 +14005,6 @@ Requires %1</source>
         <message>
             <source>AI tools that run in the terminal (AI: Open … in Terminal): name, command, and the command that installs it.</source>
             <translation>ターミナルで動く AI ツール (AI: ターミナルで … を開く): 名前、コマンド、インストールするコマンド。</translation>
-        </message>
-        <message>
-            <source>Model id used for Claude inline suggestions, e.g. a Haiku model for speed. Empty uses the model chosen for Anthropic in the AI chat.</source>
-            <translation>Claude のインライン候補に使うモデル id (速さなら Haiku など)。空なら AI チャットで Anthropic に選んだモデルを使います。</translation>
         </message>
         <message>
             <source>Longest Line to Highlight</source>
@@ -13675,10 +14241,6 @@ Requires %1</source>
         <message>
             <source>Tab Width</source>
             <translation>タブの幅</translation>
-        </message>
-        <message>
-            <source>How wide editor tabs are.</source>
-            <translation>エディター タブの幅。</translation>
         </message>
         <message>
             <source>Fit the title</source>
@@ -16605,22 +17167,6 @@ Requires %1</source>
             <translation>AI のインライン候補</translation>
         </message>
         <message>
-            <source>Ask an AI model for inline suggestions as well. Claude sends the code around the caret to Anthropic; Ollama runs a model on this computer.</source>
-            <translation>AI モデルにもインライン候補を要求します。Claude はカーソル周辺のコードを Anthropic に送信し、Ollama はこのコンピューター上でモデルを実行します。</translation>
-        </message>
-        <message>
-            <source>Claude (Anthropic API)</source>
-            <translation>Claude (Anthropic API)</translation>
-        </message>
-        <message>
-            <source>Ollama (local model)</source>
-            <translation>Ollama (ローカル モデル)</translation>
-        </message>
-        <message>
-            <source>Claude Model</source>
-            <translation>Claude のモデル</translation>
-        </message>
-        <message>
             <source>Ollama Address</source>
             <translation>Ollama のアドレス</translation>
         </message>
@@ -16631,10 +17177,6 @@ Requires %1</source>
         <message>
             <source>Ollama Model</source>
             <translation>Ollama のモデル</translation>
-        </message>
-        <message>
-            <source>A code model that supports fill-in-the-middle, installed with 'ollama pull'.</source>
-            <translation>中間補完 (FIM) に対応したコード モデル。'ollama pull' でインストールします。</translation>
         </message>
         <message>
             <source>AI Suggestion Delay</source>
@@ -17159,6 +17701,286 @@ Requires %1</source>
         <message>
             <source>Ask before an extension uses the network, runs programs or touches files outside the workspace. Off grants the permissions an extension declares.</source>
             <translation>拡張機能がネットワークを使う、プログラムを実行する、ワークスペース外のファイルに触れる前に確認します。オフにすると拡張機能が宣言した権限を許可します。</translation>
+        </message>
+        <message>
+            <source>Autocomplete</source>
+            <translation>自動補完</translation>
+        </message>
+        <message>
+            <source>Turn automatic completion on or off as a whole: the suggestion list while typing, ghost text (local, engine, language server, extension and AI) and Tab completion. When off, Ctrl+Space and Alt+\ still ask on request, and Tab only expands snippets.</source>
+            <translation>自動補完全体をオン/オフします: 入力中の候補リスト、ゴーストテキスト (ローカル、エンジン、言語サーバー、拡張、AI)、Tab 補完。オフでも Ctrl+Space と Alt+\ で要求でき、Tab はスニペットの展開だけを行います。</translation>
+        </message>
+        <message>
+            <source>Offline Hover Information</source>
+            <translation>オフラインのホバー情報</translation>
+        </message>
+        <message>
+            <source>Without a language server, hovering a name shows its declaration, inferred type and doc comment from the offline completion engine.</source>
+            <translation>言語サーバーがないとき、名前にマウスを置くとオフライン補完エンジンが宣言、推論した型、ドキュメントコメントを表示します。</translation>
+        </message>
+        <message>
+            <source>Problems on Hover</source>
+            <translation>ホバーに問題を表示</translation>
+        </message>
+        <message>
+            <source>Hovering code with an error or warning shows the message at the top of the hover.</source>
+            <translation>エラーや警告のあるコードにマウスを置くと、ホバーの先頭にメッセージを表示します。</translation>
+        </message>
+        <message>
+            <source>Short Documentation on Hover</source>
+            <translation>ホバーのドキュメントを短く</translation>
+        </message>
+        <message>
+            <source>Show only the first paragraph of the documentation; the rest is cut.</source>
+            <translation>ドキュメントの最初の段落だけを表示し、残りは省略します。</translation>
+        </message>
+        <message>
+            <source>Hover Documentation Length</source>
+            <translation>ホバーのドキュメントの長さ</translation>
+        </message>
+        <message>
+            <source>The most characters of documentation a hover shows.</source>
+            <translation>ホバーに表示するドキュメントの最大文字数。</translation>
+        </message>
+        <message>
+            <source>Editor: Completion Engine</source>
+            <translation>エディター: 補完エンジン</translation>
+        </message>
+        <message>
+            <source>Offline Completion Engine</source>
+            <translation>オフライン補完エンジン</translation>
+        </message>
+        <message>
+            <source>Complete names, members and whole lines from an analysis of the code (scopes, types, the project's declarations). Works offline, without AI or a language server.</source>
+            <translation>コードの解析 (スコープ、型、プロジェクトの宣言) から名前、メンバー、行全体を補完します。AI や言語サーバーなしでオフラインで動作します。</translation>
+        </message>
+        <message>
+            <source>Engine Suggestions in the List</source>
+            <translation>リストにエンジンの候補を表示</translation>
+        </message>
+        <message>
+            <source>Add the engine's names, members and generated code to the suggestion list.</source>
+            <translation>エンジンの名前、メンバー、生成コードを候補リストに加えます。</translation>
+        </message>
+        <message>
+            <source>Engine Ghost Text</source>
+            <translation>エンジンのゴーストテキスト</translation>
+        </message>
+        <message>
+            <source>Show the engine's predictions of the rest of the line or the next lines as ghost text.</source>
+            <translation>行の残りや次の行についてのエンジンの予測をゴーストテキストで表示します。</translation>
+        </message>
+        <message>
+            <source>Performance Profile</source>
+            <translation>パフォーマンスプロファイル</translation>
+        </message>
+        <message>
+            <source>How much work each completion may do. Auto picks from the computer's memory and lowers itself when completions get slow.</source>
+            <translation>1 回の補完でどれだけ処理するか。自動はコンピューターのメモリから選び、補完が遅くなると段階を下げます。</translation>
+        </message>
+        <message>
+            <source>Auto</source>
+            <translation>自動</translation>
+        </message>
+        <message>
+            <source>Eco</source>
+            <translation>エコ</translation>
+        </message>
+        <message>
+            <source>Balanced</source>
+            <translation>バランス</translation>
+        </message>
+        <message>
+            <source>Full</source>
+            <translation>フル</translation>
+        </message>
+        <message>
+            <source>Ghost Text Confidence</source>
+            <translation>ゴーストテキストの信頼度</translation>
+        </message>
+        <message>
+            <source>Predictions less certain than this are not shown as ghost text.</source>
+            <translation>これより確信度の低い予測はゴーストテキストに表示しません。</translation>
+        </message>
+        <message>
+            <source>Generate Code</source>
+            <translation>コードを生成</translation>
+        </message>
+        <message>
+            <source>Loops over collections, checks after nullable values and errors, switch cases, getters, setters, constructors and missing method bodies.</source>
+            <translation>コレクションのループ、null 許容値やエラーの後のチェック、switch の case、ゲッター、セッター、コンストラクター、欠けているメソッド本体。</translation>
+        </message>
+        <message>
+            <source>Predict Lines</source>
+            <translation>行を予測</translation>
+        </message>
+        <message>
+            <source>Predict a line written like an earlier one, and the next line of a sequence (fields, parameters, enum members).</source>
+            <translation>前の行と同じ形の行や、並び (フィールド、パラメーター、列挙メンバー) の次の行を予測します。</translation>
+        </message>
+        <message>
+            <source>Similar Project Code</source>
+            <translation>プロジェクトの似たコード</translation>
+        </message>
+        <message>
+            <source>Complete a line from lines in the project that start the same way.</source>
+            <translation>同じ書き出しのプロジェクト内の行から行を補完します。</translation>
+        </message>
+        <message>
+            <source>Index the Project</source>
+            <translation>プロジェクトを索引化</translation>
+        </message>
+        <message>
+            <source>Read the declarations of every source file in the folder in the background, so names from other files complete. Kept in a cache between sessions.</source>
+            <translation>フォルダー内のすべてのソースファイルの宣言をバックグラウンドで読み、他のファイルの名前も補完できるようにします。セッション間でキャッシュします。</translation>
+        </message>
+        <message>
+            <source>Excluded from the Index</source>
+            <translation>索引から除外</translation>
+        </message>
+        <message>
+            <source>Glob patterns of files and folders the index skips, e.g. *.generated.cpp, third_party. Build folders, node_modules and hidden folders are always skipped.</source>
+            <translation>索引がスキップするファイルとフォルダーの glob パターン (例: *.generated.cpp, third_party)。ビルドフォルダー、node_modules、隠しフォルダーは常にスキップします。</translation>
+        </message>
+        <message>
+            <source>Tab Uses the Engine</source>
+            <translation>Tab でエンジンを使う</translation>
+        </message>
+        <message>
+            <source>Without a language server, Tab after a word completes it with the engine's best name.</source>
+            <translation>言語サーバーがないとき、単語の後の Tab でエンジンの最適な名前に補完します。</translation>
+        </message>
+        <message>
+            <source>Learn from Choices</source>
+            <translation>選択から学習</translation>
+        </message>
+        <message>
+            <source>Rank higher what you accept and lower what you dismiss. Stored only on this computer; text that looks like a key or password is never stored.</source>
+            <translation>受け入れたものを上位に、閉じたものを下位にします。このコンピューターにだけ保存し、キーやパスワードに見える文字列は保存しません。</translation>
+        </message>
+        <message>
+            <source>The model may read files in the folder, list and search them, write, edit and delete files, run commands, load skills and call MCP tools. What it may do without asking is set by the permissions below.</source>
+            <translation>モデルはフォルダー内のファイルの読み取り・一覧・検索、ファイルの書き込み・編集・削除、コマンド実行、スキルの読み込み、MCP ツールの呼び出しができます。確認なしでできることは下の権限で設定します。</translation>
+        </message>
+        <message>
+            <source>Permission: Write Files</source>
+            <translation>権限: ファイルの書き込み</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before creating or overwriting a file. Let RYTE judge: files in the open folder are written, files outside it or holding keys, settings or Git data still ask. Every change can be undone from the chat's Changes page.</source>
+            <translation>AI チャットがファイルの作成・上書きの前に確認するかどうか。RYTE が判断: 開いているフォルダー内のファイルは書き込み、フォルダー外やキー・設定・Git データを含むファイルは確認します。すべての変更はチャットの変更ページから元に戻せます。</translation>
+        </message>
+        <message>
+            <source>Let RYTE judge the risk</source>
+            <translation>RYTE がリスクを判断</translation>
+        </message>
+        <message>
+            <source>Allow all</source>
+            <translation>すべて許可</translation>
+        </message>
+        <message>
+            <source>Permission: Edit Files</source>
+            <translation>権限: ファイルの編集</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before changing part of a file. Let RYTE judge works as for writing files.</source>
+            <translation>AI チャットがファイルの一部を変更する前に確認するかどうか。RYTE が判断は書き込みと同じです。</translation>
+        </message>
+        <message>
+            <source>Permission: Delete Files</source>
+            <translation>権限: ファイルの削除</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before deleting a file. Let RYTE judge deletes only files the AI created in the same chat.</source>
+            <translation>AI チャットがファイルの削除前に確認するかどうか。RYTE が判断は同じチャットで AI が作成したファイルだけを削除します。</translation>
+        </message>
+        <message>
+            <source>Permission: Run Commands</source>
+            <translation>権限: コマンドの実行</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before running a command. Let RYTE judge runs read-only, build and test commands (git status, ls, cmake --build, npm test …) and asks for everything else; commands cannot be undone.</source>
+            <translation>AI チャットがコマンド実行前に確認するかどうか。RYTE が判断は読み取り専用・ビルド・テストのコマンド (git status、ls、cmake --build、npm test …) を実行し、それ以外は確認します。コマンドは元に戻せません。</translation>
+        </message>
+        <message>
+            <source>Command Time Limit</source>
+            <translation>コマンドの制限時間</translation>
+        </message>
+        <message>
+            <source>Seconds a command the AI runs may take before it is stopped.</source>
+            <translation>AI が実行するコマンドが停止されるまでの秒数。</translation>
+        </message>
+        <message>
+            <source>Ask an AI model for inline suggestions (ghost text) as well, with any provider the AI chat can use, including your own in AI Providers. The code around the caret is sent to that provider; Ollama runs on this computer. AI: Choose Inline Suggestion Model… picks the provider and model from a list.</source>
+            <translation>AI モデルにもインライン候補 (ゴーストテキスト) を求めます。AI チャットで使えるすべてのプロバイダー (AI プロバイダーに追加したものを含む) を選べます。キャレット周辺のコードはそのプロバイダーに送信されます。Ollama はこのコンピューターで動作します。AI: インライン候補のモデルを選択… で一覧からプロバイダーとモデルを選べます。</translation>
+        </message>
+        <message>
+            <source>Same provider as the AI chat</source>
+            <translation>AI チャットと同じプロバイダー</translation>
+        </message>
+        <message>
+            <source>Anthropic (Claude)</source>
+            <translation>Anthropic (Claude)</translation>
+        </message>
+        <message>
+            <source>OpenAI</source>
+            <translation>OpenAI</translation>
+        </message>
+        <message>
+            <source>Google AI Studio (Gemini)</source>
+            <translation>Google AI Studio (Gemini)</translation>
+        </message>
+        <message>
+            <source>OpenRouter</source>
+            <translation>OpenRouter</translation>
+        </message>
+        <message>
+            <source>NVIDIA NIM</source>
+            <translation>NVIDIA NIM</translation>
+        </message>
+        <message>
+            <source>xAI (Grok)</source>
+            <translation>xAI (Grok)</translation>
+        </message>
+        <message>
+            <source>Ollama (this computer)</source>
+            <translation>Ollama (このコンピューター)</translation>
+        </message>
+        <message>
+            <source>AI Suggestion Model</source>
+            <translation>AI 候補のモデル</translation>
+        </message>
+        <message>
+            <source>Model id for AI inline suggestions, separate from the chat's model (a small, fast model works best). Empty uses the model chosen for that provider in the AI chat.</source>
+            <translation>AI インライン候補のモデル ID。チャットのモデルとは別に指定します (小さく速いモデルが最適)。空にすると AI チャットでそのプロバイダーに選んだモデルを使います。</translation>
+        </message>
+        <message>
+            <source>Claude Model (Older Setting)</source>
+            <translation>Claude モデル (旧設定)</translation>
+        </message>
+        <message>
+            <source>Used for Claude inline suggestions when AI Suggestion Model is empty.</source>
+            <translation>AI 候補のモデル が空のとき、Claude のインライン候補に使います。</translation>
+        </message>
+        <message>
+            <source>Ollama model for inline suggestions when AI Suggestion Model is empty. Code models that support fill-in-the-middle get the code after the caret too; other models are asked like a chat.</source>
+            <translation>AI 候補のモデル が空のときのインライン候補用 Ollama モデル。fill-in-the-middle 対応のコードモデルにはキャレット後のコードも渡し、それ以外のモデルにはチャットのように尋ねます。</translation>
+        </message>
+        <message>
+            <source>Reversing: Most Functions</source>
+            <translation>リバース: 最大関数数</translation>
+        </message>
+        <message>
+            <source>The most functions the reversing view finds in one binary.</source>
+            <translation>リバースビューが 1 つのバイナリで見つける関数の最大数。</translation>
+        </message>
+        <message>
+            <source>How wide editor tabs are. With more tabs than fit, the tab bar scrolls (mouse wheel or the arrows); Shrink makes tabs narrower first.</source>
+            <translation>エディタータブの幅。収まらないほどタブがあるとタブバーをスクロールします (マウスホイールまたは矢印)。「混んだら縮める」は先にタブを狭くします。</translation>
+        </message>
+        <message>
+            <source>Shrink when crowded</source>
+            <translation>混んだら縮める</translation>
         </message>
     </context>
     <context>

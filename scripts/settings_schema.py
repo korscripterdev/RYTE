@@ -385,6 +385,7 @@ S("quickOpen.maxFiles", "int", 30000, "Quick Open File Limit", "Maximum number o
 
 # ---------------------------------------------------------------------------
 category("Workbench")
+S("workbench.singleFileMode", "bool", True, "Single-File Mode", "Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).")
 S("workbench.startupEditor", "enum", "welcomePage", "Startup Editor", "What to show when RYTE starts without files.",
   options=[("welcomePage", "Welcome page"), ("newUntitledFile", "New untitled file"), ("none", "Nothing")])
 S("workbench.restoreSession", "bool", True, "Restore Session", "Reopen the last folder and files on start.")
@@ -718,6 +719,14 @@ S("imageViewer.clickToZoom", "bool", True, "Click to Zoom", "Click zooms in, Alt
 S("imageViewer.playAnimations", "bool", True, "Play Animations", "Play animated GIF, WebP and APNG images. Space or K pauses, comma and period step through frames.")
 
 # ---------------------------------------------------------------------------
+category("Assets")
+S("assets.checks", "bool", True, "Check Assets", "Report images and sounds in the open folder that are too big for mobile and the web, or textures whose sides are not a power of two, in Problems (with a Compress button).")
+S("assets.maxImageKB", "int", 1024, "Largest Image (KB)", "Images bigger than this are reported. 0 turns the size check off.", min=0, max=1048576)
+S("assets.maxAudioKB", "int", 5120, "Largest Sound (KB)", "Sounds bigger than this are reported. 0 turns the size check off.", min=0, max=1048576)
+S("assets.maxTextureSize", "int", 2048, "Largest Image Side (Pixels)", "Images wider or taller than this are reported, and Compress scales them down to it. 0 turns it off.", min=0, max=65536)
+S("assets.powerOfTwo", "enum", "auto", "Power-of-Two Textures", "Report images whose sides are not a power of two (256, 512, 1024 …). Game Projects checks Unity, Godot and Unreal projects and textures / sprites folders.",
+  options=[("auto", "Game Projects"), ("always", "Every Image"), ("off", "Off")])
+
 category("PDF Viewer")
 S("pdf.zoomMode", "enum", "fitWidth", "Initial Zoom", "How PDF pages are sized when a document opens.",
   options=[("fitWidth", "Fit Width"), ("fitPage", "Fit Page"), ("actual", "Actual Size")])

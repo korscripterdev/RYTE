@@ -669,6 +669,41 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>AssetCheck</name>
+        <message>
+            <source>Image is %1, over the %2 recommended for mobile and the web</source>
+            <translation>图片为 %1，超过了移动端和网页建议的 %2</translation>
+        </message>
+        <message>
+            <source>Image is %1×%2, larger than %3 pixels on a side</source>
+            <translation>图片为 %1×%2，边长超过 %3 像素</translation>
+        </message>
+        <message>
+            <source>Texture is %1×%2; sides that are a power of two (e.g. %3×%4) load and mipmap better</source>
+            <translation>纹理为 %1×%2；边长为 2 的幂(如 %3×%4)时加载和 mipmap 效果更好</translation>
+        </message>
+        <message>
+            <source>Sound is %1, over the %2 recommended for mobile and the web</source>
+            <translation>声音为 %1，超过了移动端和网页建议的 %2</translation>
+        </message>
+        <message>
+            <source>RYTE can't write %1 files</source>
+            <translation>RYTE 无法写入 %1 文件</translation>
+        </message>
+        <message>
+            <source>Already as small as RYTE can make it without changing the file type (%1)</source>
+            <translation>在不改变文件类型的情况下已无法再缩小(%1)</translation>
+        </message>
+        <message>
+            <source>Could not replace the file</source>
+            <translation>无法替换文件</translation>
+        </message>
+        <message>
+            <source>%1: %2×%3, %4 → %5×%6, %7 (original kept in %8)</source>
+            <translation>%1：%2×%3，%4 → %5×%6，%7(原文件保存在 %8)</translation>
+        </message>
+    </context>
+    <context>
         <name>BinaryNotice</name>
         <message>
             <source>This file is not displayed in the text editor because it is either binary or uses an unsupported text encoding.</source>
@@ -1407,6 +1442,89 @@ Undo them anyway?</source>
         <message>
             <source>Go to line %1</source>
             <translation>转到第 %1 行</translation>
+        </message>
+    </context>
+    <context>
+        <name>CompilerView</name>
+        <message>
+            <source>Byte %1: padding</source>
+            <translation>字节 %1：填充</translation>
+        </message>
+        <message>
+            <source>Byte %1: %2 %3 (offset %4, %5 bytes)</source>
+            <translation>字节 %1：%2 %3(偏移 %4，%5 字节)</translation>
+        </message>
+        <message>
+            <source>Compiler options, e.g. -O0, -O3, -march=native</source>
+            <translation>编译器选项，如 -O0、-O3、-march=native</translation>
+        </message>
+        <message>
+            <source>Options:</source>
+            <translation>选项：</translation>
+        </message>
+        <message>
+            <source>Assembly</source>
+            <translation>汇编</translation>
+        </message>
+        <message>
+            <source>Memory Layout</source>
+            <translation>内存布局</translation>
+        </message>
+        <message>
+            <source>Compiler: %1</source>
+            <translation>编译器：%1</translation>
+        </message>
+        <message>
+            <source>No C / C++ compiler was found (cc, clang or gcc). Install Xcode's command-line tools, build-essential, or LLVM.</source>
+            <translation>未找到 C / C++ 编译器(cc、clang 或 gcc)。请安装 Xcode 命令行工具、build-essential 或 LLVM。</translation>
+        </message>
+        <message>
+            <source>Compiling…</source>
+            <translation>正在编译…</translation>
+        </message>
+        <message>
+            <source>Compile error</source>
+            <translation>编译错误</translation>
+        </message>
+        <message>
+            <source>The memory layout comes from clang, which was not found.</source>
+            <translation>内存布局来自 clang，但未找到 clang。</translation>
+        </message>
+        <message>
+            <source>(no code: write a function)</source>
+            <translation>(没有代码：请写一个函数)</translation>
+        </message>
+        <message>
+            <source>No struct, class or union is defined here (or the file does not compile).</source>
+            <translation>这里没有定义 struct、class 或 union(或文件无法编译)。</translation>
+        </message>
+        <message>
+            <source>&lt;b&gt;%1 %2&lt;/b&gt; — sizeof %3, align %4</source>
+            <translation>&lt;b&gt;%1 %2&lt;/b&gt; — sizeof %3，对齐 %4</translation>
+        </message>
+        <message>
+            <source>, &lt;span style='color:%1'&gt;%2 bytes of padding (%3%)&lt;/span&gt;</source>
+            <translation>, &lt;span style='color:%1'&gt;填充 %2 字节(%3%)&lt;/span&gt;</translation>
+        </message>
+        <message>
+            <source> · ordering the fields from largest to smallest alignment makes it %1 bytes</source>
+            <translation> · 按对齐从大到小排列字段可变为 %1 字节</translation>
+        </message>
+        <message>
+            <source>Offset</source>
+            <translation>偏移</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>大小</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>类型</translation>
+        </message>
+        <message>
+            <source>Field</source>
+            <translation>字段</translation>
         </message>
     </context>
     <context>
@@ -4825,6 +4943,10 @@ Decimal: %3</source>
             <translation>搜索文件 (Ctrl+P) — 命令请用 Ctrl+Shift+P</translation>
         </message>
         <message>
+            <source>RYTE Launcher: settings, themes, commands, open editors, the web (Ctrl+Alt+Shift+T)</source>
+            <translation>RYTE 启动器：设置、主题、命令、打开的编辑器、网页 (Ctrl+Alt+Shift+T)</translation>
+        </message>
+        <message>
             <source>Customize Layout…</source>
             <translation>自定义布局…</translation>
         </message>
@@ -4847,6 +4969,10 @@ Decimal: %3</source>
         <message>
             <source>%1 (Workspace)</source>
             <translation>%1 (工作区)</translation>
+        </message>
+        <message>
+            <source>Undefined Project · %1</source>
+            <translation>未定义项目 · %1</translation>
         </message>
         <message>
             <source>Visibility</source>
@@ -7155,6 +7281,14 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Compare With</source>
             <translation>比较对象</translation>
+        </message>
+        <message>
+            <source>Open a shader file (.frag, .glsl, .hlsl, .shader …) to preview it</source>
+            <translation>请打开着色器文件(.frag、.glsl、.hlsl、.shader …)以预览</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no shader preview (it needs Qt WebEngine)</source>
+            <translation>此 RYTE 版本没有着色器预览(需要 Qt WebEngine)</translation>
         </message>
         <message>
             <source>Open a Markdown, HTML, CSV or JSON file to preview it</source>
@@ -10057,6 +10191,30 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>%1: %2</translation>
         </message>
         <message>
+            <source>Compressing sounds needs ffmpeg (https://ffmpeg.org; Homebrew: brew install ffmpeg, Windows: winget install ffmpeg).</source>
+            <translation>压缩声音需要 ffmpeg(https://ffmpeg.org；Homebrew：brew install ffmpeg，Windows：winget install ffmpeg)。</translation>
+        </message>
+        <message>
+            <source>Compressing %1…</source>
+            <translation>正在压缩 %1…</translation>
+        </message>
+        <message>
+            <source>ffmpeg could not compress %1</source>
+            <translation>ffmpeg 无法压缩 %1</translation>
+        </message>
+        <message>
+            <source>%1 is already as small as it gets in this format</source>
+            <translation>%1 在此格式下已无法更小</translation>
+        </message>
+        <message>
+            <source>Could not replace %1</source>
+            <translation>无法替换 %1</translation>
+        </message>
+        <message>
+            <source>%1: %2 → %3 (original kept in %4)</source>
+            <translation>%1：%2 → %3(原文件保存在 %4)</translation>
+        </message>
+        <message>
             <source>Refresh</source>
             <translation>刷新</translation>
         </message>
@@ -11215,18 +11373,6 @@ Max: %4</source>
             <translation>AI: 选择内联建议模型…</translation>
         </message>
         <message>
-            <source>binary</source>
-            <translation>二进制</translation>
-        </message>
-        <message>
-            <source>No changes</source>
-            <translation>无更改</translation>
-        </message>
-        <message>
-            <source>Switch Branch…</source>
-            <translation>切换分支…</translation>
-        </message>
-        <message>
             <source>Completion: Show Engine Status</source>
             <translation>补全: 显示引擎状态</translation>
         </message>
@@ -11249,6 +11395,206 @@ Max: %4</source>
         <message>
             <source>Toggle Autocomplete</source>
             <translation>切换自动补全</translation>
+        </message>
+        <message>
+            <source>New Project…</source>
+            <translation>新建项目…</translation>
+        </message>
+        <message>
+            <source>Leave Single-File Mode</source>
+            <translation>退出单文件模式</translation>
+        </message>
+        <message>
+            <source>RYTE Launcher…</source>
+            <translation>RYTE 启动器…</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+Shift+T</source>
+            <translation>Ctrl+Alt+Shift+T</translation>
+        </message>
+        <message>
+            <source>Assets: Check Sizes and Resolutions</source>
+            <translation>资源：检查大小和分辨率</translation>
+        </message>
+        <message>
+            <source>Shader: Open Live Preview</source>
+            <translation>着色器：打开实时预览</translation>
+        </message>
+        <message>
+            <source>C/C++: Show Assembly</source>
+            <translation>C/C++：显示汇编</translation>
+        </message>
+        <message>
+            <source>C/C++: Show Memory Layout</source>
+            <translation>C/C++：显示内存布局</translation>
+        </message>
+        <message>
+            <source>Regex Tester</source>
+            <translation>正则表达式测试器</translation>
+        </message>
+        <message>
+            <source>Setup Wizard…</source>
+            <translation>设置向导…</translation>
+        </message>
+        <message>
+            <source>Open a C or C++ file first</source>
+            <translation>请先打开 C 或 C++ 文件</translation>
+        </message>
+        <message>
+            <source>New Project: Choose Where to Create It</source>
+            <translation>新建项目：选择创建位置</translation>
+        </message>
+        <message>
+            <source>New Project</source>
+            <translation>新建项目</translation>
+        </message>
+        <message>
+            <source>Project folder name:</source>
+            <translation>项目文件夹名称：</translation>
+        </message>
+        <message>
+            <source>A project name can't contain / or \</source>
+            <translation>项目名称不能包含 / 或 \</translation>
+        </message>
+        <message>
+            <source>%1 already exists</source>
+            <translation>%1 已存在</translation>
+        </message>
+        <message>
+            <source>Open editor</source>
+            <translation>打开的编辑器</translation>
+        </message>
+        <message>
+            <source>Appearance</source>
+            <translation>外观</translation>
+        </message>
+        <message>
+            <source>Theme: %1</source>
+            <translation>主题：%1</translation>
+        </message>
+        <message>
+            <source>Setting · %1</source>
+            <translation>设置 · %1</translation>
+        </message>
+        <message>
+            <source>Command · %1</source>
+            <translation>命令 · %1</translation>
+        </message>
+        <message>
+            <source>Search RYTE: settings, themes, commands, open editors, or the web</source>
+            <translation>搜索 RYTE：设置、主题、命令、打开的编辑器或网页</translation>
+        </message>
+        <message>
+            <source>Search Google for “%1”</source>
+            <translation>在 Google 搜索“%1”</translation>
+        </message>
+        <message>
+            <source>Web</source>
+            <translation>网页</translation>
+        </message>
+        <message>
+            <source>Undefined project: only %1 can be edited in this window.</source>
+            <translation>未定义项目：此窗口只能编辑 %1。</translation>
+        </message>
+        <message>
+            <source>This window is not in single-file mode</source>
+            <translation>此窗口不在单文件模式</translation>
+        </message>
+        <message>
+            <source>Single-file mode is off: other files and folders can be opened again.</source>
+            <translation>已退出单文件模式：可以再次打开其他文件和文件夹。</translation>
+        </message>
+        <message>
+            <source>Open in a New Window</source>
+            <translation>在新窗口中打开</translation>
+        </message>
+        <message>
+            <source>Single-file mode: this window only edits %1.</source>
+            <translation>单文件模式：此窗口只编辑 %1。</translation>
+        </message>
+        <message>
+            <source>Welcome to RYTE</source>
+            <translation>欢迎使用 RYTE</translation>
+        </message>
+        <message>
+            <source>Display Language</source>
+            <translation>显示语言</translation>
+        </message>
+        <message>
+            <source>The language of menus and messages. It takes effect after RYTE restarts.</source>
+            <translation>菜单和消息的语言。重新启动 RYTE 后生效。</translation>
+        </message>
+        <message>
+            <source>Same as the system</source>
+            <translation>与系统相同</translation>
+        </message>
+        <message>
+            <source>Language:</source>
+            <translation>语言：</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>主题</translation>
+        </message>
+        <message>
+            <source>Colors of the whole window. You can make your own later in the Theme Studio.</source>
+            <translation>整个窗口的颜色。以后可以在主题工作室中自己制作。</translation>
+        </message>
+        <message>
+            <source>Theme:</source>
+            <translation>主题：</translation>
+        </message>
+        <message>
+            <source>Editor Font</source>
+            <translation>编辑器字体</translation>
+        </message>
+        <message>
+            <source>The font and size for code.</source>
+            <translation>代码使用的字体和大小。</translation>
+        </message>
+        <message>
+            <source>Font:</source>
+            <translation>字体：</translation>
+        </message>
+        <message>
+            <source>Size:</source>
+            <translation>大小：</translation>
+        </message>
+        <message>
+            <source>Start from the keys you already know. Every key can still be changed in Keyboard Shortcuts.</source>
+            <translation>从你熟悉的按键开始。所有按键之后仍可在“键盘快捷方式”中更改。</translation>
+        </message>
+        <message>
+            <source>VS Code (RYTE's default)</source>
+            <translation>VS Code(RYTE 默认)</translation>
+        </message>
+        <message>
+            <source>JetBrains (IntelliJ, Android Studio, CLion)</source>
+            <translation>JetBrains (IntelliJ, Android Studio, CLion)</translation>
+        </message>
+        <message>
+            <source>Sublime Text</source>
+            <translation>Sublime Text</translation>
+        </message>
+        <message>
+            <source>Keys:</source>
+            <translation>按键：</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>上一步</translation>
+        </message>
+        <message>
+            <source>Step %1 of %2</source>
+            <translation>第 %1 步，共 %2 步</translation>
+        </message>
+        <message>
+            <source>Start Using RYTE</source>
+            <translation>开始使用 RYTE</translation>
+        </message>
+        <message>
+            <source>The new language is used after RYTE restarts.</source>
+            <translation>新语言将在 RYTE 重新启动后使用。</translation>
         </message>
     </context>
     <context>
@@ -11627,6 +11973,14 @@ Max: %4</source>
             <source>Copy All Problems</source>
             <translation>复制所有问题</translation>
         </message>
+        <message>
+            <source>Compress</source>
+            <translation>压缩</translation>
+        </message>
+        <message>
+            <source>Shrink this file now; the original is kept as a backup</source>
+            <translation>立即缩小此文件；原文件会保留为备份</translation>
+        </message>
     </context>
     <context>
         <name>ProjectPanel</name>
@@ -11850,6 +12204,83 @@ Requires %1</source>
             <translation>
                 <numerusform>对“%1”的 %n 个引用</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>RegexTester</name>
+        <message>
+            <source>Replacement (\1 or $1 for groups); empty shows no replacement</source>
+            <translation>替换内容(分组用 \1 或 $1)；留空则不显示替换</translation>
+        </message>
+        <message>
+            <source>Pattern:</source>
+            <translation>模式：</translation>
+        </message>
+        <message>
+            <source>Replace:</source>
+            <translation>替换：</translation>
+        </message>
+        <message>
+            <source>Ignore case (i)</source>
+            <translation>忽略大小写 (i)</translation>
+        </message>
+        <message>
+            <source>^ $ per line (m)</source>
+            <translation>^ $ 按行 (m)</translation>
+        </message>
+        <message>
+            <source>. matches newlines (s)</source>
+            <translation>. 匹配换行 (s)</translation>
+        </message>
+        <message>
+            <source>Ignore spaces (x)</source>
+            <translation>忽略空格 (x)</translation>
+        </message>
+        <message>
+            <source>Type or paste the text to test here.
+alice@example.com, bob@test.com
+2026-11-20 12:34</source>
+            <translation>在此输入或粘贴要测试的文本。
+alice@example.com, bob@test.com
+2026-11-20 12:34</translation>
+        </message>
+        <message>
+            <source>Match</source>
+            <translation>匹配</translation>
+        </message>
+        <message>
+            <source>Position</source>
+            <translation>位置</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>文本</translation>
+        </message>
+        <message>
+            <source>The text after replacing appears here.</source>
+            <translation>替换后的文本显示在这里。</translation>
+        </message>
+        <message>
+            <source>&lt;span style='color:%1'&gt;Error at %2: %3&lt;/span&gt;</source>
+            <translation>&lt;span style='color:%1'&gt;位置 %2 出错：%3&lt;/span&gt;</translation>
+        </message>
+        <message>
+            <source>(no match)</source>
+            <translation>(无匹配)</translation>
+        </message>
+        <message>
+            <source>First %1 matches</source>
+            <translation>前 %1 个匹配</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n match(es)</source>
+            <translation>
+                <numerusform>%n 处匹配</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Regex Tester</source>
+            <translation>正则表达式测试器</translation>
         </message>
     </context>
     <context>
@@ -14879,6 +15310,62 @@ Requires %1</source>
             <translation>外观</translation>
         </message>
         <message>
+            <source>Check Assets</source>
+            <translation>检查资源</translation>
+        </message>
+        <message>
+            <source>Report images and sounds in the open folder that are too big for mobile and the web, or textures whose sides are not a power of two, in Problems (with a Compress button).</source>
+            <translation>在“问题”面板中报告打开文件夹里对移动端和网页来说过大的图片和声音，以及边长不是 2 的幂的纹理(附压缩按钮)。</translation>
+        </message>
+        <message>
+            <source>Largest Image (KB)</source>
+            <translation>图片最大大小(KB)</translation>
+        </message>
+        <message>
+            <source>Images bigger than this are reported. 0 turns the size check off.</source>
+            <translation>报告大于此值的图片。0 关闭大小检查。</translation>
+        </message>
+        <message>
+            <source>Largest Sound (KB)</source>
+            <translation>声音最大大小(KB)</translation>
+        </message>
+        <message>
+            <source>Sounds bigger than this are reported. 0 turns the size check off.</source>
+            <translation>报告大于此值的声音。0 关闭大小检查。</translation>
+        </message>
+        <message>
+            <source>Largest Image Side (Pixels)</source>
+            <translation>图片最大边长(像素)</translation>
+        </message>
+        <message>
+            <source>Images wider or taller than this are reported, and Compress scales them down to it. 0 turns it off.</source>
+            <translation>报告宽或高超过此值的图片，压缩时缩小到此尺寸。0 关闭。</translation>
+        </message>
+        <message>
+            <source>Power-of-Two Textures</source>
+            <translation>2 的幂纹理</translation>
+        </message>
+        <message>
+            <source>Report images whose sides are not a power of two (256, 512, 1024 …). Game Projects checks Unity, Godot and Unreal projects and textures / sprites folders.</source>
+            <translation>报告边长不是 2 的幂(256、512、1024 …)的图片。“游戏项目”检查 Unity、Godot、Unreal 项目以及 textures / sprites 文件夹。</translation>
+        </message>
+        <message>
+            <source>Game Projects</source>
+            <translation>游戏项目</translation>
+        </message>
+        <message>
+            <source>Every Image</source>
+            <translation>所有图片</translation>
+        </message>
+        <message>
+            <source>Single-File Mode</source>
+            <translation>单文件模式</translation>
+        </message>
+        <message>
+            <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
+            <translation>未打开文件夹时打开单个文件，窗口会成为未定义项目：只能编辑该文件，在退出该模式(文件 › 退出单文件模式)之前，无法打开或拖入其他文件。</translation>
+        </message>
+        <message>
             <source>Color Theme</source>
             <translation>颜色主题</translation>
         </message>
@@ -16341,6 +16828,10 @@ Requires %1</source>
         <message>
             <source>Fit large images to the window when opened.</source>
             <translation>打开大图片时适应窗口。</translation>
+        </message>
+        <message>
+            <source>Assets</source>
+            <translation>资源</translation>
         </message>
         <message>
             <source>Theme Colors</source>
@@ -18090,6 +18581,13 @@ Requires %1</source>
         <message>
             <source>Recently changed:</source>
             <translation>最近更改的设置:</translation>
+        </message>
+    </context>
+    <context>
+        <name>ShaderPreview</name>
+        <message>
+            <source>Shader %1</source>
+            <translation>着色器 %1</translation>
         </message>
     </context>
     <context>
@@ -20109,6 +20607,10 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
             <translation>开始</translation>
         </message>
         <message>
+            <source>New Project…</source>
+            <translation>新建项目…</translation>
+        </message>
+        <message>
             <source>New File…</source>
             <translation>新建文件…</translation>
         </message>
@@ -20139,6 +20641,14 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
         <message>
             <source>Hide Tips</source>
             <translation>隐藏提示</translation>
+        </message>
+        <message>
+            <source>RYTE Launcher: find any setting or place</source>
+            <translation>RYTE 启动器：查找任意设置或位置</translation>
+        </message>
+        <message>
+            <source>Setup Wizard…</source>
+            <translation>设置向导…</translation>
         </message>
         <message>
             <source>What's New in RYTE %1</source>
@@ -20198,6 +20708,10 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
         <message>
             <source>%1 is not installed</source>
             <translation>%1 未安装</translation>
+        </message>
+        <message>
+            <source>New Window</source>
+            <translation>新建窗口</translation>
         </message>
     </context>
 </TS>

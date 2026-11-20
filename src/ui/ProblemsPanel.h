@@ -24,9 +24,11 @@ signals:
 	void openLocation(const QString &path, int line, int column);
 	void countsChanged(int errors, int warnings);
 	void searchRequested(const QString &message); // "Search the Web for This Error"
+	void compressRequested(const QString &path);  // the Compress button on an asset warning
 
 private:
 	void rebuild();
+	bool m_rebuildQueued = false;
 
 	QString m_root;
 	QMap<QString, QList<LspDiagnostic>> m_diagnostics;

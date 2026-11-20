@@ -672,6 +672,41 @@ Desfazer mesmo assim?</translation>
         </message>
     </context>
     <context>
+        <name>AssetCheck</name>
+        <message>
+            <source>Image is %1, over the %2 recommended for mobile and the web</source>
+            <translation>A imagem tem %1, acima dos %2 recomendados para celular e web</translation>
+        </message>
+        <message>
+            <source>Image is %1×%2, larger than %3 pixels on a side</source>
+            <translation>A imagem tem %1×%2, mais de %3 pixels de lado</translation>
+        </message>
+        <message>
+            <source>Texture is %1×%2; sides that are a power of two (e.g. %3×%4) load and mipmap better</source>
+            <translation>A textura tem %1×%2; lados em potência de dois (ex.: %3×%4) carregam e geram mipmaps melhor</translation>
+        </message>
+        <message>
+            <source>Sound is %1, over the %2 recommended for mobile and the web</source>
+            <translation>O som tem %1, acima dos %2 recomendados para celular e web</translation>
+        </message>
+        <message>
+            <source>RYTE can't write %1 files</source>
+            <translation>O RYTE não consegue gravar arquivos %1</translation>
+        </message>
+        <message>
+            <source>Already as small as RYTE can make it without changing the file type (%1)</source>
+            <translation>Já está o menor possível sem mudar o tipo de arquivo (%1)</translation>
+        </message>
+        <message>
+            <source>Could not replace the file</source>
+            <translation>Não foi possível substituir o arquivo</translation>
+        </message>
+        <message>
+            <source>%1: %2×%3, %4 → %5×%6, %7 (original kept in %8)</source>
+            <translation>%1: %2×%3, %4 → %5×%6, %7 (original guardado em %8)</translation>
+        </message>
+    </context>
+    <context>
         <name>BinaryNotice</name>
         <message>
             <source>This file is not displayed in the text editor because it is either binary or uses an unsupported text encoding.</source>
@@ -1417,6 +1452,89 @@ Desfazer mesmo assim?</translation>
         <message>
             <source>Go to line %1</source>
             <translation>Ir para a linha %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>CompilerView</name>
+        <message>
+            <source>Byte %1: padding</source>
+            <translation>Byte %1: preenchimento</translation>
+        </message>
+        <message>
+            <source>Byte %1: %2 %3 (offset %4, %5 bytes)</source>
+            <translation>Byte %1: %2 %3 (deslocamento %4, %5 bytes)</translation>
+        </message>
+        <message>
+            <source>Compiler options, e.g. -O0, -O3, -march=native</source>
+            <translation>Opções do compilador, ex.: -O0, -O3, -march=native</translation>
+        </message>
+        <message>
+            <source>Options:</source>
+            <translation>Opções:</translation>
+        </message>
+        <message>
+            <source>Assembly</source>
+            <translation>Assembly</translation>
+        </message>
+        <message>
+            <source>Memory Layout</source>
+            <translation>Layout de memória</translation>
+        </message>
+        <message>
+            <source>Compiler: %1</source>
+            <translation>Compilador: %1</translation>
+        </message>
+        <message>
+            <source>No C / C++ compiler was found (cc, clang or gcc). Install Xcode's command-line tools, build-essential, or LLVM.</source>
+            <translation>Nenhum compilador C / C++ encontrado (cc, clang ou gcc). Instale as ferramentas de linha de comando do Xcode, build-essential ou LLVM.</translation>
+        </message>
+        <message>
+            <source>Compiling…</source>
+            <translation>Compilando…</translation>
+        </message>
+        <message>
+            <source>Compile error</source>
+            <translation>Erro de compilação</translation>
+        </message>
+        <message>
+            <source>The memory layout comes from clang, which was not found.</source>
+            <translation>O layout de memória vem do clang, que não foi encontrado.</translation>
+        </message>
+        <message>
+            <source>(no code: write a function)</source>
+            <translation>(sem código: escreva uma função)</translation>
+        </message>
+        <message>
+            <source>No struct, class or union is defined here (or the file does not compile).</source>
+            <translation>Nenhum struct, class ou union está definido aqui (ou o arquivo não compila).</translation>
+        </message>
+        <message>
+            <source>&lt;b&gt;%1 %2&lt;/b&gt; — sizeof %3, align %4</source>
+            <translation>&lt;b&gt;%1 %2&lt;/b&gt; — sizeof %3, alinhamento %4</translation>
+        </message>
+        <message>
+            <source>, &lt;span style='color:%1'&gt;%2 bytes of padding (%3%)&lt;/span&gt;</source>
+            <translation>, &lt;span style='color:%1'&gt;%2 bytes de preenchimento (%3%)&lt;/span&gt;</translation>
+        </message>
+        <message>
+            <source> · ordering the fields from largest to smallest alignment makes it %1 bytes</source>
+            <translation> · ordenar os campos do maior para o menor alinhamento deixa %1 bytes</translation>
+        </message>
+        <message>
+            <source>Offset</source>
+            <translation>Deslocamento</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Tamanho</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>Tipo</translation>
+        </message>
+        <message>
+            <source>Field</source>
+            <translation>Campo</translation>
         </message>
     </context>
     <context>
@@ -4868,6 +4986,10 @@ Decimal: %3</translation>
             <translation>Pesquisar arquivos (Ctrl+P) — comandos com Ctrl+Shift+P</translation>
         </message>
         <message>
+            <source>RYTE Launcher: settings, themes, commands, open editors, the web (Ctrl+Alt+Shift+T)</source>
+            <translation>Iniciador do RYTE: configurações, temas, comandos, editores abertos, a web (Ctrl+Alt+Shift+T)</translation>
+        </message>
+        <message>
             <source>Customize Layout…</source>
             <translation>Personalizar layout…</translation>
         </message>
@@ -4890,6 +5012,10 @@ Decimal: %3</translation>
         <message>
             <source>%1 (Workspace)</source>
             <translation>%1 (workspace)</translation>
+        </message>
+        <message>
+            <source>Undefined Project · %1</source>
+            <translation>Projeto indefinido · %1</translation>
         </message>
         <message>
             <source>Visibility</source>
@@ -7208,6 +7334,14 @@ Instale %2 primeiro (para npm: Node.js em https://nodejs.org) e depois execute:
         <message>
             <source>Compare With</source>
             <translation>Comparar com</translation>
+        </message>
+        <message>
+            <source>Open a shader file (.frag, .glsl, .hlsl, .shader …) to preview it</source>
+            <translation>Abra um arquivo de shader (.frag, .glsl, .hlsl, .shader…) para visualizá-lo</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no shader preview (it needs Qt WebEngine)</source>
+            <translation>Esta compilação do RYTE não tem visualização de shaders (precisa do Qt WebEngine)</translation>
         </message>
         <message>
             <source>Open a Markdown, HTML, CSV or JSON file to preview it</source>
@@ -10132,6 +10266,30 @@ Instale %2 primeiro (para npm: Node.js em https://nodejs.org) e depois execute:
             <translation>%1: %2</translation>
         </message>
         <message>
+            <source>Compressing sounds needs ffmpeg (https://ffmpeg.org; Homebrew: brew install ffmpeg, Windows: winget install ffmpeg).</source>
+            <translation>Compactar sons requer o ffmpeg (https://ffmpeg.org; Homebrew: brew install ffmpeg, Windows: winget install ffmpeg).</translation>
+        </message>
+        <message>
+            <source>Compressing %1…</source>
+            <translation>Compactando %1…</translation>
+        </message>
+        <message>
+            <source>ffmpeg could not compress %1</source>
+            <translation>O ffmpeg não conseguiu compactar %1</translation>
+        </message>
+        <message>
+            <source>%1 is already as small as it gets in this format</source>
+            <translation>%1 já está o menor possível neste formato</translation>
+        </message>
+        <message>
+            <source>Could not replace %1</source>
+            <translation>Não foi possível substituir %1</translation>
+        </message>
+        <message>
+            <source>%1: %2 → %3 (original kept in %4)</source>
+            <translation>%1: %2 → %3 (original guardado em %4)</translation>
+        </message>
+        <message>
             <source>Refresh</source>
             <translation>Atualizar</translation>
         </message>
@@ -11309,18 +11467,6 @@ Máx.: %4</translation>
             <translation>IA: Escolher modelo de sugestões embutidas…</translation>
         </message>
         <message>
-            <source>binary</source>
-            <translation>binário</translation>
-        </message>
-        <message>
-            <source>No changes</source>
-            <translation>Nenhuma alteração</translation>
-        </message>
-        <message>
-            <source>Switch Branch…</source>
-            <translation>Trocar de branch…</translation>
-        </message>
-        <message>
             <source>Completion: Show Engine Status</source>
             <translation>Conclusão: Mostrar status do mecanismo</translation>
         </message>
@@ -11343,6 +11489,206 @@ Máx.: %4</translation>
         <message>
             <source>Toggle Autocomplete</source>
             <translation>Alternar preenchimento automático</translation>
+        </message>
+        <message>
+            <source>New Project…</source>
+            <translation>Novo projeto…</translation>
+        </message>
+        <message>
+            <source>Leave Single-File Mode</source>
+            <translation>Sair do modo de arquivo único</translation>
+        </message>
+        <message>
+            <source>RYTE Launcher…</source>
+            <translation>Iniciador do RYTE…</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+Shift+T</source>
+            <translation>Ctrl+Alt+Shift+T</translation>
+        </message>
+        <message>
+            <source>Assets: Check Sizes and Resolutions</source>
+            <translation>Recursos: verificar tamanhos e resoluções</translation>
+        </message>
+        <message>
+            <source>Shader: Open Live Preview</source>
+            <translation>Shader: abrir visualização ao vivo</translation>
+        </message>
+        <message>
+            <source>C/C++: Show Assembly</source>
+            <translation>C/C++: mostrar assembly</translation>
+        </message>
+        <message>
+            <source>C/C++: Show Memory Layout</source>
+            <translation>C/C++: mostrar layout de memória</translation>
+        </message>
+        <message>
+            <source>Regex Tester</source>
+            <translation>Testador de regex</translation>
+        </message>
+        <message>
+            <source>Setup Wizard…</source>
+            <translation>Assistente de configuração…</translation>
+        </message>
+        <message>
+            <source>Open a C or C++ file first</source>
+            <translation>Abra primeiro um arquivo C ou C++</translation>
+        </message>
+        <message>
+            <source>New Project: Choose Where to Create It</source>
+            <translation>Novo projeto: escolha onde criá-lo</translation>
+        </message>
+        <message>
+            <source>New Project</source>
+            <translation>Novo projeto</translation>
+        </message>
+        <message>
+            <source>Project folder name:</source>
+            <translation>Nome da pasta do projeto:</translation>
+        </message>
+        <message>
+            <source>A project name can't contain / or \</source>
+            <translation>O nome do projeto não pode conter / ou \</translation>
+        </message>
+        <message>
+            <source>%1 already exists</source>
+            <translation>%1 já existe</translation>
+        </message>
+        <message>
+            <source>Open editor</source>
+            <translation>Editor aberto</translation>
+        </message>
+        <message>
+            <source>Appearance</source>
+            <translation>Aparência</translation>
+        </message>
+        <message>
+            <source>Theme: %1</source>
+            <translation>Tema: %1</translation>
+        </message>
+        <message>
+            <source>Setting · %1</source>
+            <translation>Configuração · %1</translation>
+        </message>
+        <message>
+            <source>Command · %1</source>
+            <translation>Comando · %1</translation>
+        </message>
+        <message>
+            <source>Search RYTE: settings, themes, commands, open editors, or the web</source>
+            <translation>Pesquisar no RYTE: configurações, temas, comandos, editores abertos ou a web</translation>
+        </message>
+        <message>
+            <source>Search Google for “%1”</source>
+            <translation>Pesquisar “%1” no Google</translation>
+        </message>
+        <message>
+            <source>Web</source>
+            <translation>Web</translation>
+        </message>
+        <message>
+            <source>Undefined project: only %1 can be edited in this window.</source>
+            <translation>Projeto indefinido: só %1 pode ser editado nesta janela.</translation>
+        </message>
+        <message>
+            <source>This window is not in single-file mode</source>
+            <translation>Esta janela não está no modo de arquivo único</translation>
+        </message>
+        <message>
+            <source>Single-file mode is off: other files and folders can be opened again.</source>
+            <translation>Modo de arquivo único desligado: outros arquivos e pastas podem ser abertos de novo.</translation>
+        </message>
+        <message>
+            <source>Open in a New Window</source>
+            <translation>Abrir em nova janela</translation>
+        </message>
+        <message>
+            <source>Single-file mode: this window only edits %1.</source>
+            <translation>Modo de arquivo único: esta janela só edita %1.</translation>
+        </message>
+        <message>
+            <source>Welcome to RYTE</source>
+            <translation>Boas-vindas ao RYTE</translation>
+        </message>
+        <message>
+            <source>Display Language</source>
+            <translation>Idioma de exibição</translation>
+        </message>
+        <message>
+            <source>The language of menus and messages. It takes effect after RYTE restarts.</source>
+            <translation>O idioma dos menus e mensagens. Vale depois de reiniciar o RYTE.</translation>
+        </message>
+        <message>
+            <source>Same as the system</source>
+            <translation>Igual ao sistema</translation>
+        </message>
+        <message>
+            <source>Language:</source>
+            <translation>Idioma:</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>Tema</translation>
+        </message>
+        <message>
+            <source>Colors of the whole window. You can make your own later in the Theme Studio.</source>
+            <translation>Cores da janela inteira. Depois você pode criar as suas no Estúdio de temas.</translation>
+        </message>
+        <message>
+            <source>Theme:</source>
+            <translation>Tema:</translation>
+        </message>
+        <message>
+            <source>Editor Font</source>
+            <translation>Fonte do editor</translation>
+        </message>
+        <message>
+            <source>The font and size for code.</source>
+            <translation>A fonte e o tamanho do código.</translation>
+        </message>
+        <message>
+            <source>Font:</source>
+            <translation>Fonte:</translation>
+        </message>
+        <message>
+            <source>Size:</source>
+            <translation>Tamanho:</translation>
+        </message>
+        <message>
+            <source>Start from the keys you already know. Every key can still be changed in Keyboard Shortcuts.</source>
+            <translation>Comece com as teclas que você já conhece. Todas ainda podem ser alteradas em Atalhos de teclado.</translation>
+        </message>
+        <message>
+            <source>VS Code (RYTE's default)</source>
+            <translation>VS Code (padrão do RYTE)</translation>
+        </message>
+        <message>
+            <source>JetBrains (IntelliJ, Android Studio, CLion)</source>
+            <translation>JetBrains (IntelliJ, Android Studio, CLion)</translation>
+        </message>
+        <message>
+            <source>Sublime Text</source>
+            <translation>Sublime Text</translation>
+        </message>
+        <message>
+            <source>Keys:</source>
+            <translation>Teclas:</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Voltar</translation>
+        </message>
+        <message>
+            <source>Step %1 of %2</source>
+            <translation>Etapa %1 de %2</translation>
+        </message>
+        <message>
+            <source>Start Using RYTE</source>
+            <translation>Começar a usar o RYTE</translation>
+        </message>
+        <message>
+            <source>The new language is used after RYTE restarts.</source>
+            <translation>O novo idioma é usado depois de reiniciar o RYTE.</translation>
         </message>
     </context>
     <context>
@@ -11721,6 +12067,14 @@ Máx.: %4</translation>
             <source>Copy All Problems</source>
             <translation>Copiar todos os problemas</translation>
         </message>
+        <message>
+            <source>Compress</source>
+            <translation>Compactar</translation>
+        </message>
+        <message>
+            <source>Shrink this file now; the original is kept as a backup</source>
+            <translation>Reduzir este arquivo agora; o original fica guardado como backup</translation>
+        </message>
     </context>
     <context>
         <name>ProjectPanel</name>
@@ -11946,6 +12300,84 @@ Requer %1</translation>
                 <numerusform>%n referência a “%1”</numerusform>
                 <numerusform>%n referências a “%1”</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>RegexTester</name>
+        <message>
+            <source>Replacement (\1 or $1 for groups); empty shows no replacement</source>
+            <translation>Substituição (\1 ou $1 para grupos); vazio não mostra substituição</translation>
+        </message>
+        <message>
+            <source>Pattern:</source>
+            <translation>Padrão:</translation>
+        </message>
+        <message>
+            <source>Replace:</source>
+            <translation>Substituir:</translation>
+        </message>
+        <message>
+            <source>Ignore case (i)</source>
+            <translation>Ignorar maiúsculas (i)</translation>
+        </message>
+        <message>
+            <source>^ $ per line (m)</source>
+            <translation>^ $ por linha (m)</translation>
+        </message>
+        <message>
+            <source>. matches newlines (s)</source>
+            <translation>. corresponde a quebras de linha (s)</translation>
+        </message>
+        <message>
+            <source>Ignore spaces (x)</source>
+            <translation>Ignorar espaços (x)</translation>
+        </message>
+        <message>
+            <source>Type or paste the text to test here.
+alice@example.com, bob@test.com
+2026-11-20 12:34</source>
+            <translation>Digite ou cole aqui o texto para testar.
+alice@example.com, bob@test.com
+2026-11-20 12:34</translation>
+        </message>
+        <message>
+            <source>Match</source>
+            <translation>Correspondência</translation>
+        </message>
+        <message>
+            <source>Position</source>
+            <translation>Posição</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Texto</translation>
+        </message>
+        <message>
+            <source>The text after replacing appears here.</source>
+            <translation>O texto após a substituição aparece aqui.</translation>
+        </message>
+        <message>
+            <source>&lt;span style='color:%1'&gt;Error at %2: %3&lt;/span&gt;</source>
+            <translation>&lt;span style='color:%1'&gt;Erro em %2: %3&lt;/span&gt;</translation>
+        </message>
+        <message>
+            <source>(no match)</source>
+            <translation>(sem correspondência)</translation>
+        </message>
+        <message>
+            <source>First %1 matches</source>
+            <translation>Primeiras %1 correspondências</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n match(es)</source>
+            <translation>
+                <numerusform>%n ocorrência</numerusform>
+                <numerusform>%n ocorrências</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Regex Tester</source>
+            <translation>Testador de regex</translation>
         </message>
     </context>
     <context>
@@ -14976,6 +15408,62 @@ Requer %1</translation>
             <translation>Aparência</translation>
         </message>
         <message>
+            <source>Check Assets</source>
+            <translation>Verificar recursos</translation>
+        </message>
+        <message>
+            <source>Report images and sounds in the open folder that are too big for mobile and the web, or textures whose sides are not a power of two, in Problems (with a Compress button).</source>
+            <translation>Relata em Problemas imagens e sons da pasta aberta grandes demais para celular e web, ou texturas cujos lados não são potência de dois (com um botão Compactar).</translation>
+        </message>
+        <message>
+            <source>Largest Image (KB)</source>
+            <translation>Imagem máxima (KB)</translation>
+        </message>
+        <message>
+            <source>Images bigger than this are reported. 0 turns the size check off.</source>
+            <translation>Imagens maiores que isso são relatadas. 0 desliga a verificação de tamanho.</translation>
+        </message>
+        <message>
+            <source>Largest Sound (KB)</source>
+            <translation>Som máximo (KB)</translation>
+        </message>
+        <message>
+            <source>Sounds bigger than this are reported. 0 turns the size check off.</source>
+            <translation>Sons maiores que isso são relatados. 0 desliga a verificação de tamanho.</translation>
+        </message>
+        <message>
+            <source>Largest Image Side (Pixels)</source>
+            <translation>Lado máximo da imagem (pixels)</translation>
+        </message>
+        <message>
+            <source>Images wider or taller than this are reported, and Compress scales them down to it. 0 turns it off.</source>
+            <translation>Imagens mais largas ou altas que isso são relatadas, e Compactar as reduz a esse tamanho. 0 desliga.</translation>
+        </message>
+        <message>
+            <source>Power-of-Two Textures</source>
+            <translation>Texturas em potência de dois</translation>
+        </message>
+        <message>
+            <source>Report images whose sides are not a power of two (256, 512, 1024 …). Game Projects checks Unity, Godot and Unreal projects and textures / sprites folders.</source>
+            <translation>Relata imagens cujos lados não são potência de dois (256, 512, 1024…). Projetos de jogos verifica projetos Unity, Godot e Unreal e pastas textures / sprites.</translation>
+        </message>
+        <message>
+            <source>Game Projects</source>
+            <translation>Projetos de jogos</translation>
+        </message>
+        <message>
+            <source>Every Image</source>
+            <translation>Todas as imagens</translation>
+        </message>
+        <message>
+            <source>Single-File Mode</source>
+            <translation>Modo de arquivo único</translation>
+        </message>
+        <message>
+            <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
+            <translation>Abrir um arquivo sem nenhuma pasta aberta torna a janela um projeto indefinido: só esse arquivo pode ser editado, e abrir ou soltar outros arquivos é recusado até você sair do modo (Arquivo › Sair do modo de arquivo único).</translation>
+        </message>
+        <message>
             <source>Color Theme</source>
             <translation>Tema de cores</translation>
         </message>
@@ -16438,6 +16926,10 @@ Requer %1</translation>
         <message>
             <source>Fit large images to the window when opened.</source>
             <translation>Ajusta imagens grandes à janela ao abrir.</translation>
+        </message>
+        <message>
+            <source>Assets</source>
+            <translation>Recursos</translation>
         </message>
         <message>
             <source>Theme Colors</source>
@@ -18188,6 +18680,13 @@ Requer %1</translation>
         <message>
             <source>Recently changed:</source>
             <translation>Alterado recentemente:</translation>
+        </message>
+    </context>
+    <context>
+        <name>ShaderPreview</name>
+        <message>
+            <source>Shader %1</source>
+            <translation>Shader %1</translation>
         </message>
     </context>
     <context>
@@ -20218,6 +20717,10 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
             <translation>Iniciar</translation>
         </message>
         <message>
+            <source>New Project…</source>
+            <translation>Novo projeto…</translation>
+        </message>
+        <message>
             <source>New File…</source>
             <translation>Novo arquivo…</translation>
         </message>
@@ -20248,6 +20751,14 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
         <message>
             <source>Hide Tips</source>
             <translation>Ocultar dicas</translation>
+        </message>
+        <message>
+            <source>RYTE Launcher: find any setting or place</source>
+            <translation>Iniciador do RYTE: encontre qualquer configuração ou lugar</translation>
+        </message>
+        <message>
+            <source>Setup Wizard…</source>
+            <translation>Assistente de configuração…</translation>
         </message>
         <message>
             <source>What's New in RYTE %1</source>
@@ -20307,6 +20818,10 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
         <message>
             <source>%1 is not installed</source>
             <translation>%1 não está instalada</translation>
+        </message>
+        <message>
+            <source>New Window</source>
+            <translation>Nova janela</translation>
         </message>
     </context>
 </TS>

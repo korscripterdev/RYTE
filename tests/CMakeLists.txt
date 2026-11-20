@@ -88,3 +88,9 @@ ryte_add_test(tst_completion LIBS ryte_completion)
 ryte_add_test(tst_aiactions SOURCES
 	${RYTE_SRC}/ai/AiPermissions.cpp
 	${RYTE_SRC}/ai/AiActions.cpp)
+
+ryte_add_test(tst_assets SOURCES
+	${RYTE_SRC}/project/AssetCheck.cpp
+	${RYTE_SRC}/web/ShaderSource.cpp
+	${RYTE_SRC}/reverse/CompilerOutput.cpp
+	LIBS Qt6::Gui)

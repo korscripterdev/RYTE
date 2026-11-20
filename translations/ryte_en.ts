@@ -5,9 +5,9 @@
     <name>AiChangesView</name>
     <message numerus="yes">
         <source>%n change(s) undone.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n change undone.</numerusform>
+            <numerusform>%n changes undone.</numerusform>
         </translation>
     </message>
 </context>
@@ -721,6 +721,16 @@
         <translation>
             <numerusform>%n reference to “%1”</numerusform>
             <numerusform>%n references to “%1”</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>RegexTester</name>
+    <message numerus="yes">
+        <source>%n match(es)</source>
+        <translation>
+            <numerusform>%n match</numerusform>
+            <numerusform>%n matches</numerusform>
         </translation>
     </message>
 </context>

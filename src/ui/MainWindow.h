@@ -84,6 +84,7 @@ public:
 	void saveWorkspaceAs();
 	// Files and folders handed over by the system or a second launch.
 	void openPaths(const QStringList &paths);
+	void maybeRunFirstLaunchSetup(); // the setup wizard, once, for someone new to RYTE
 	EditorTab *openFile(const QString &path, int line = -1, int column = 0);
 	void restoreSession();
 	// Moves the tab dropped during a tab drag (after QDrag::exec returns; the test driver too).
@@ -304,6 +305,7 @@ private:
 	void openSettings();
 	void openKeybindings();
 	void openMarkdownPreview();
+	void openShaderPreview(); // the active GLSL / HLSL / ShaderLab file, drawn live beside it
 	void openPreviewFor(const QString &path);
 	// Diff editor: right side live when the file is open in an editor.
 	void openDiff(const QString &title, const QString &leftLabel, const QString &leftText, const QString &path, const QString &rightLabel,
@@ -335,6 +337,21 @@ private:
 	void configureUserSnippets();
 	void applyWorkspace();
 	void commandPalette();
+	QList<PaletteItem> commandItems(); // every command, as the palette lists them
+	// MainWindowStart.cpp: new project, launcher, single-file mode, setup wizard.
+	void buildStartCommands(QMenu *file, QMenu *view, QMenu *help);
+	void newProject();
+	void openCompilerView(int page); // 0 assembly, 1 memory layout of the active C / C++ file
+	void openLauncher();
+	bool shouldStartSingleFile(const QStringList &paths) const;
+	void startSingleFileMode(const QString &path);
+	void leaveSingleFileMode();
+	// In single-file mode: true (with a message) when paths other than the file would open.
+	bool singleFileBlocks(const QStringList &paths);
+	void runSetupWizard();
+	// MainWindowAssets.cpp: oversized or non-power-of-two images and sounds as problems, and compression.
+	void checkAssets();
+	void compressAsset(const QString &path);
 	void goToSymbol();
 	void themePicker();
 	void fileIconThemePicker();
@@ -642,6 +659,7 @@ private:
 
 	QToolButton *m_commandCenter = nullptr;
 	QToolButton *m_layoutButton = nullptr;
+	QToolButton *m_launcherButton = nullptr;
 	QToolButton *m_primaryButton = nullptr;
 	QToolButton *m_panelButton = nullptr;
 	QToolButton *m_secondaryButton = nullptr;
@@ -677,6 +695,7 @@ private:
 	void updateWindowTitle();
 	void applyGroupSettings(QTabWidget *group);
 	QMenu *m_recentMenu = nullptr;
+	QString m_singleFile; // single-file mode: the only file this window edits
 	QStringList m_closedEditors;
 
 	QList<QAction *> m_commands;

@@ -23,6 +23,24 @@ RYTE is a native code editor. Everything is built in — there are no extensions
 
 Files larger than *Files › Largest File to Open* are not opened as text.
 
+## Windows, projects and the launcher
+
+- **New window**: *File › New Window* (**Ctrl+Shift+N**), or on macOS right-click RYTE in the Dock › **New Window**. Each window is independent and starts on the start page, where **New Project…** asks for a place and a name and opens the new folder.
+- **Single-file mode**: opening one file on its own (double-clicked, *Open With › RYTE*, `ryte --gui file.html`) while no folder is open makes the window an *Undefined Project*: only that file is edited there, and opening, dropping or quick-opening anything else is refused with a choice to leave the mode or open it in a new window. *File › Leave Single-File Mode* ends it; *Settings › Workbench › Single-File Mode* turns it off.
+- **Setup wizard**: on the very first start RYTE asks for the display language, theme, editor font and size, and keyboard shortcuts (VS Code, JetBrains or Sublime Text). *Help › Setup Wizard…* runs it again.
+- **Launcher** (the ⚡ button next to the search box, **Ctrl+Alt+Shift+T**): one search over every setting, theme, Theme Studio, command and open editor; anything else becomes a Google search. Searching the text of the project's files stays **Ctrl+Shift+F**.
+
+## C / C++ assembly, memory layout and regex
+
+- *View › C/C++: Show Assembly* puts the assembly of the open C or C++ file beside it (the installed cc / clang / gcc, options such as -O0 or -O3 at the top) and compiles again as you type. Each source line and its instructions share a colour; the caret's line is highlighted, and clicking an instruction jumps to its line.
+- *View › C/C++: Show Memory Layout* draws every struct, class and union byte by byte from clang's own layout: fields in colour, padding hatched, with sizeof, alignment, how much is padding, and the size after ordering the fields by alignment.
+- *View › Regex Tester* highlights every match while you write the pattern, lists the groups, and previews a replacement ($1 or \1).
+
+## Asset checks and shader preview
+
+- Images and sounds in the open folder are checked when it opens (*View › Assets: Check Sizes and Resolutions* checks again): files over the size recommended for mobile and the web, images larger than 2048 pixels on a side, and, in Unity, Godot or Unreal projects and textures / sprites folders, textures whose sides are not a power of two. They appear in Problems with a **Compress** button: images are scaled down (to powers of two when that was reported) and re-encoded; sounds are re-encoded with ffmpeg when it is installed. The original is kept in RYTE's data folder (asset-backups). Limits are in *Settings › Assets*.
+- **Shader preview**: ▶ on a .frag, .glsl, .hlsl, .fx or Unity .shader file (or *View › Shader: Open Live Preview*) draws it beside the editor and redraws as you type. Switch between sphere, cube and sprite, a checker, UV or alpha texture (or your own image), a preview light, rotation and the background; compile errors show on top. GLSL, Shadertoy `mainImage`, HLSL and ShaderLab fragment programs work: HLSL and ShaderLab are translated to GLSL, with Properties defaults, `_Time` and the texture connected. Engine include files (UnityCG functions and the like) are not available, and every texture uses the preview texture.
+
 # Workbench and Layout
 
 The window is made of rounded panels:

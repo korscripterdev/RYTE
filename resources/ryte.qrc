@@ -22,6 +22,7 @@
   <file alias="icons/continue.svg">icons/continue.svg</file>
   <file alias="icons/copy.svg">icons/copy.svg</file>
   <file alias="icons/cpu.svg">icons/cpu.svg</file>
+  <file alias="icons/zap.svg">icons/zap.svg</file>
   <file alias="icons/devtools.svg">icons/devtools.svg</file>
   <file alias="icons/diamond.svg">icons/diamond.svg</file>
   <file alias="icons/download.svg">icons/download.svg</file>

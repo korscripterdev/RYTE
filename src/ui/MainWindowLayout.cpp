@@ -495,6 +495,8 @@ void MainWindow::buildTitleStrip(QHBoxLayout *layout)
 	m_commandCenter->setFixedHeight(28);
 	m_commandCenter->setToolTip(tr("Search files (Ctrl+P) — commands with Ctrl+Shift+P"));
 	layout->addWidget(m_commandCenter, 2);
+	m_launcherButton = stripButton(tr("RYTE Launcher: settings, themes, commands, open editors, the web (Ctrl+Alt+Shift+T)"), m_backdrop);
+	layout->addWidget(m_launcherButton);
 	layout->addStretch(1);
 
 	m_layoutButton = stripButton(tr("Customize Layout…"), m_backdrop);
@@ -508,6 +510,7 @@ void MainWindow::buildTitleStrip(QHBoxLayout *layout)
 
 	connect(m_commandCenter, &QToolButton::clicked, this, &MainWindow::quickOpen);
 	connect(m_layoutButton, &QToolButton::clicked, this, &MainWindow::showLayoutMenu);
+	connect(m_launcherButton, &QToolButton::clicked, this, &MainWindow::openLauncher);
 	connect(m_primaryButton, &QToolButton::clicked, this, [this] { setSidebarVisible(!m_sidebarVisible); });
 	connect(m_panelButton, &QToolButton::clicked, this, [this] { setPanelVisible(!m_panelVisible); });
 	connect(m_secondaryButton, &QToolButton::clicked, this, [this] { setSecondaryVisible(!m_secondaryVisible); });
@@ -525,12 +528,14 @@ void MainWindow::updateLayoutButtons()
 		: m_panelPosition == PanelPosition::Left ? QStringLiteral("sidebar-left") : QStringLiteral("sidebar-right");
 
 	m_layoutButton->setIcon(RYTE_THEME.icon(QStringLiteral("layout"), off));
+	m_launcherButton->setIcon(RYTE_THEME.icon(QStringLiteral("zap"), off));
 	m_primaryButton->setIcon(RYTE_THEME.icon(m_sidebarVisible ? primary + QStringLiteral("-on") : primary, m_sidebarVisible ? on : off));
 	m_panelButton->setIcon(RYTE_THEME.icon(m_panelVisible ? panel + QStringLiteral("-on") : panel, m_panelVisible ? on : off));
 	m_secondaryButton->setIcon(RYTE_THEME.icon(m_secondaryVisible ? secondary + QStringLiteral("-on") : secondary, m_secondaryVisible ? on : off));
 
 	m_commandCenter->setIcon(RYTE_THEME.icon(QStringLiteral("search"), t.color("textMuted")));
-	m_commandCenter->setText(m_root.isEmpty() ? QStringLiteral("RYTE")
+	m_commandCenter->setText(!m_singleFile.isEmpty() ? tr("Undefined Project · %1").arg(QFileInfo(m_singleFile).fileName())
+			: m_root.isEmpty()            ? QStringLiteral("RYTE")
 			: Workspace::isMultiRoot()     ? (Workspace::title().isEmpty() ? tr("Untitled (Workspace)") : tr("%1 (Workspace)").arg(Workspace::title()))
 										   : QFileInfo(m_root).fileName());
 	m_commandCenter->setStyleSheet(QStringLiteral(

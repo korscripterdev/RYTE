@@ -52,6 +52,8 @@
 #ifdef RYTE_HAS_WEBENGINE
 #include "web/BrowserTab.h"
 #include "web/HtmlPreview.h"
+#include "web/ShaderPreview.h"
+#include "web/ShaderSource.h"
 #include "web/WebEngine.h"
 #endif
 #include "ui/FileAssociationsDialog.h"
@@ -166,6 +168,7 @@ MainWindow::MainWindow(QWidget *parent)
 	wireGitFeatures();
 	wireUndoToasts();
 	connect(m_problems, &ProblemsPanel::searchRequested, this, &MainWindow::searchErrorOnWeb);
+	connect(m_problems, &ProblemsPanel::compressRequested, this, &MainWindow::compressAsset);
 	wireHelpFeatures();
 	wireExtras();
 	wireBig();
@@ -635,6 +638,9 @@ void MainWindow::splitEditor()
 
 void MainWindow::openFolder(const QString &path)
 {
+	if (singleFileBlocks({ path })) {
+		return;
+	}
 	if (!path.isEmpty() && Workspace::isWorkspaceFile(path)) {
 		openWorkspaceFile(path);
 		return;
@@ -735,6 +741,7 @@ void MainWindow::applyWorkspace()
 	GitService::instance().setRoot(m_root);
 	CompletionBridge::setProjectRoot(m_root);
 	QTimer::singleShot(2500, this, &MainWindow::suggestProjectSetup);
+	QTimer::singleShot(3000, this, &MainWindow::checkAssets);
 	LanguageServers::instance().setWorkspace(m_root);
 	Snippets::setWorkspaceRoot(m_root);
 	ExtensionManager::instance().setWorkspaceFolders(Workspace::paths());
@@ -1554,6 +1561,24 @@ void MainWindow::openHtmlPreview(CodeEditorTab *source, const QString &path)
 #endif
 }
 
+void MainWindow::openShaderPreview()
+{
+#ifdef RYTE_HAS_WEBENGINE
+	auto *code = currentCodeTab();
+	if (!code || code->filePath().isEmpty() || !ShaderSource::isShaderFile(code->filePath())) {
+		notify(tr("Open a shader file (.frag, .glsl, .hlsl, .shader …) to preview it"), Toast::Warning);
+		return;
+	}
+	QTabWidget *target = m_activeGroup;
+	const int index = int(m_groups.indexOf(m_activeGroup));
+	target = index + 1 < m_groups.size() ? m_groups.at(index + 1)
+		: m_groups.size() >= qMax(1, Settings::intValue("workbench.editor.maxGroups")) ? m_groups.last() : createGroup();
+	addTab(new ShaderPreview(code->filePath(), code, target), true, target);
+#else
+	notify(tr("This build of RYTE has no shader preview (it needs Qt WebEngine)"), Toast::Warning);
+#endif
+}
+
 void MainWindow::openMarkdownPreview()
 {
 	auto *code = currentCodeTab();
@@ -1623,6 +1648,9 @@ void MainWindow::applyWorkspaceEdit(const LspWorkspaceEdit &edit)
 
 void MainWindow::openFolderDialog()
 {
+	if (singleFileBlocks({})) {
+		return;
+	}
 	const QString dir = QFileDialog::getExistingDirectory(this, tr("Open Folder"), m_root.isEmpty() ? QDir::homePath() : m_root);
 	if (!dir.isEmpty()) {
 		openFolder(dir);
@@ -1631,6 +1659,9 @@ void MainWindow::openFolderDialog()
 
 void MainWindow::openFileDialog()
 {
+	if (singleFileBlocks({})) {
+		return;
+	}
 	const QStringList files = QFileDialog::getOpenFileNames(this, tr("Open File"), m_root);
 	for (const QString &f : files) {
 		openFile(f);
@@ -2325,6 +2356,11 @@ void MainWindow::applyWorkbenchSettings(const QString &key)
 
 void MainWindow::openPaths(const QStringList &paths)
 {
+	if (shouldStartSingleFile(paths)) {
+		startSingleFileMode(paths.first());
+	} else if (singleFileBlocks(paths)) {
+		return;
+	}
 	bool openedFolder = false;
 	for (const QString &p : paths) {
 		if (p.startsWith(QLatin1String("http://"), Qt::CaseInsensitive) || p.startsWith(QLatin1String("https://"), Qt::CaseInsensitive)) {

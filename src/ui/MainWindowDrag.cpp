@@ -209,6 +209,13 @@ void MainWindow::dragEnterEvent(QDragEnterEvent *event)
 
 void MainWindow::dropEvent(QDropEvent *event)
 {
+	QStringList dropped;
+	for (const QUrl &url : event->mimeData()->urls()) {
+		dropped << url.toLocalFile();
+	}
+	if (singleFileBlocks(dropped)) {
+		return;
+	}
 	for (const QUrl &url : event->mimeData()->urls()) {
 		const QString path = url.toLocalFile();
 		if (QFileInfo(path).isDir()) {
@@ -317,6 +324,14 @@ bool MainWindow::handleDrag(QWidget *widget, QEvent *event)
 			return false;
 		}
 		paths << path;
+	}
+	if (!m_singleFile.isEmpty()) {
+		// Single-file mode takes no dropped files at all, not even as inserted paths.
+		drop->ignore();
+		if (type == QEvent::Drop) {
+			singleFileBlocks(paths);
+		}
+		return true;
 	}
 	// Shift+drop puts the paths in the document, Alt+drop an import line; images dropped on
 	// Markdown become links, on HTML / CSS <img> and url().

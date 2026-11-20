@@ -277,6 +277,12 @@ void MainWindow::runCurrentFile()
 		openMarkdownPreview();
 		return;
 	}
+	// Shaders "run" as the live preview too.
+	if (QStringList { QStringLiteral("frag"), QStringLiteral("fs"), QStringLiteral("glsl"), QStringLiteral("fsh"), QStringLiteral("hlsl"), QStringLiteral("fx"),
+			QStringLiteral("shader") }.contains(suffix)) {
+		openShaderPreview();
+		return;
+	}
 	QString cwd;
 	QString command = ProjectTools::runFileCommand(tab->filePath(), m_root, &cwd);
 	if (command.isEmpty()) {

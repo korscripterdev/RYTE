@@ -669,6 +669,41 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>AssetCheck</name>
+        <message>
+            <source>Image is %1, over the %2 recommended for mobile and the web</source>
+            <translation>이미지가 %1로, 모바일·웹 권장 용량 %2를 넘습니다</translation>
+        </message>
+        <message>
+            <source>Image is %1×%2, larger than %3 pixels on a side</source>
+            <translation>이미지가 %1×%2로, 한 변이 %3픽셀보다 큽니다</translation>
+        </message>
+        <message>
+            <source>Texture is %1×%2; sides that are a power of two (e.g. %3×%4) load and mipmap better</source>
+            <translation>텍스처가 %1×%2입니다. 변이 2의 거듭제곱(예: %3×%4)이면 더 잘 로드되고 밉맵이 만들어집니다</translation>
+        </message>
+        <message>
+            <source>Sound is %1, over the %2 recommended for mobile and the web</source>
+            <translation>사운드가 %1로, 모바일·웹 권장 용량 %2를 넘습니다</translation>
+        </message>
+        <message>
+            <source>RYTE can't write %1 files</source>
+            <translation>RYTE는 %1 파일을 쓸 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Already as small as RYTE can make it without changing the file type (%1)</source>
+            <translation>파일 형식을 바꾸지 않고는 더 줄일 수 없습니다 (%1)</translation>
+        </message>
+        <message>
+            <source>Could not replace the file</source>
+            <translation>파일을 바꾸지 못했습니다</translation>
+        </message>
+        <message>
+            <source>%1: %2×%3, %4 → %5×%6, %7 (original kept in %8)</source>
+            <translation>%1: %2×%3, %4 → %5×%6, %7 (원본은 %8에 보관)</translation>
+        </message>
+    </context>
+    <context>
         <name>BinaryNotice</name>
         <message>
             <source>This file is not displayed in the text editor because it is either binary or uses an unsupported text encoding.</source>
@@ -1407,6 +1442,89 @@ Undo them anyway?</source>
         <message>
             <source>Go to line %1</source>
             <translation>%1번 줄로 이동</translation>
+        </message>
+    </context>
+    <context>
+        <name>CompilerView</name>
+        <message>
+            <source>Byte %1: padding</source>
+            <translation>바이트 %1: 패딩</translation>
+        </message>
+        <message>
+            <source>Byte %1: %2 %3 (offset %4, %5 bytes)</source>
+            <translation>바이트 %1: %2 %3 (오프셋 %4, %5바이트)</translation>
+        </message>
+        <message>
+            <source>Compiler options, e.g. -O0, -O3, -march=native</source>
+            <translation>컴파일러 옵션(예: -O0, -O3, -march=native)</translation>
+        </message>
+        <message>
+            <source>Options:</source>
+            <translation>옵션:</translation>
+        </message>
+        <message>
+            <source>Assembly</source>
+            <translation>어셈블리</translation>
+        </message>
+        <message>
+            <source>Memory Layout</source>
+            <translation>메모리 레이아웃</translation>
+        </message>
+        <message>
+            <source>Compiler: %1</source>
+            <translation>컴파일러: %1</translation>
+        </message>
+        <message>
+            <source>No C / C++ compiler was found (cc, clang or gcc). Install Xcode's command-line tools, build-essential, or LLVM.</source>
+            <translation>C / C++ 컴파일러(cc, clang, gcc)를 찾지 못했습니다. Xcode 명령줄 도구, build-essential 또는 LLVM을 설치하세요.</translation>
+        </message>
+        <message>
+            <source>Compiling…</source>
+            <translation>컴파일 중…</translation>
+        </message>
+        <message>
+            <source>Compile error</source>
+            <translation>컴파일 오류</translation>
+        </message>
+        <message>
+            <source>The memory layout comes from clang, which was not found.</source>
+            <translation>메모리 레이아웃은 clang으로 구하는데, clang을 찾지 못했습니다.</translation>
+        </message>
+        <message>
+            <source>(no code: write a function)</source>
+            <translation>(코드 없음: 함수를 작성하세요)</translation>
+        </message>
+        <message>
+            <source>No struct, class or union is defined here (or the file does not compile).</source>
+            <translation>여기에는 struct, class, union이 없습니다(또는 파일이 컴파일되지 않습니다).</translation>
+        </message>
+        <message>
+            <source>&lt;b&gt;%1 %2&lt;/b&gt; — sizeof %3, align %4</source>
+            <translation>&lt;b&gt;%1 %2&lt;/b&gt; — sizeof %3, 정렬 %4</translation>
+        </message>
+        <message>
+            <source>, &lt;span style='color:%1'&gt;%2 bytes of padding (%3%)&lt;/span&gt;</source>
+            <translation>, &lt;span style='color:%1'&gt;패딩 %2바이트(%3%)&lt;/span&gt;</translation>
+        </message>
+        <message>
+            <source> · ordering the fields from largest to smallest alignment makes it %1 bytes</source>
+            <translation> · 정렬이 큰 필드부터 배치하면 %1바이트가 됩니다</translation>
+        </message>
+        <message>
+            <source>Offset</source>
+            <translation>오프셋</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>크기</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>형식</translation>
+        </message>
+        <message>
+            <source>Field</source>
+            <translation>필드</translation>
         </message>
     </context>
     <context>
@@ -4825,6 +4943,10 @@ Decimal: %3</source>
             <translation>파일 검색(Ctrl+P) — 명령은 Ctrl+Shift+P</translation>
         </message>
         <message>
+            <source>RYTE Launcher: settings, themes, commands, open editors, the web (Ctrl+Alt+Shift+T)</source>
+            <translation>RYTE 런처: 설정, 테마, 명령, 열린 편집기, 웹 (Ctrl+Alt+Shift+T)</translation>
+        </message>
+        <message>
             <source>Customize Layout…</source>
             <translation>레이아웃 사용자 지정…</translation>
         </message>
@@ -4847,6 +4969,10 @@ Decimal: %3</source>
         <message>
             <source>%1 (Workspace)</source>
             <translation>%1(작업 영역)</translation>
+        </message>
+        <message>
+            <source>Undefined Project · %1</source>
+            <translation>정의되지 않은 프로젝트 · %1</translation>
         </message>
         <message>
             <source>Visibility</source>
@@ -7155,6 +7281,14 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Compare With</source>
             <translation>비교 대상</translation>
+        </message>
+        <message>
+            <source>Open a shader file (.frag, .glsl, .hlsl, .shader …) to preview it</source>
+            <translation>미리 보려면 셰이더 파일(.frag, .glsl, .hlsl, .shader …)을 여세요</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no shader preview (it needs Qt WebEngine)</source>
+            <translation>이 RYTE 빌드에는 셰이더 미리 보기가 없습니다 (Qt WebEngine 필요)</translation>
         </message>
         <message>
             <source>Open a Markdown, HTML, CSV or JSON file to preview it</source>
@@ -10057,6 +10191,30 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>%1: %2</translation>
         </message>
         <message>
+            <source>Compressing sounds needs ffmpeg (https://ffmpeg.org; Homebrew: brew install ffmpeg, Windows: winget install ffmpeg).</source>
+            <translation>사운드 압축에는 ffmpeg가 필요합니다 (https://ffmpeg.org, Homebrew: brew install ffmpeg, Windows: winget install ffmpeg).</translation>
+        </message>
+        <message>
+            <source>Compressing %1…</source>
+            <translation>%1 압축 중…</translation>
+        </message>
+        <message>
+            <source>ffmpeg could not compress %1</source>
+            <translation>ffmpeg가 %1을(를) 압축하지 못했습니다</translation>
+        </message>
+        <message>
+            <source>%1 is already as small as it gets in this format</source>
+            <translation>%1은(는) 이 형식에서 이미 가장 작습니다</translation>
+        </message>
+        <message>
+            <source>Could not replace %1</source>
+            <translation>%1을(를) 바꾸지 못했습니다</translation>
+        </message>
+        <message>
+            <source>%1: %2 → %3 (original kept in %4)</source>
+            <translation>%1: %2 → %3 (원본은 %4에 보관)</translation>
+        </message>
+        <message>
             <source>Refresh</source>
             <translation>새로 고침</translation>
         </message>
@@ -11215,18 +11373,6 @@ Max: %4</source>
             <translation>AI: 인라인 제안 모델 선택…</translation>
         </message>
         <message>
-            <source>binary</source>
-            <translation>바이너리</translation>
-        </message>
-        <message>
-            <source>No changes</source>
-            <translation>변경 사항 없음</translation>
-        </message>
-        <message>
-            <source>Switch Branch…</source>
-            <translation>브랜치 전환…</translation>
-        </message>
-        <message>
             <source>Completion: Show Engine Status</source>
             <translation>자동완성: 엔진 상태 보기</translation>
         </message>
@@ -11249,6 +11395,206 @@ Max: %4</source>
         <message>
             <source>Toggle Autocomplete</source>
             <translation>자동완성 전환</translation>
+        </message>
+        <message>
+            <source>New Project…</source>
+            <translation>새 프로젝트…</translation>
+        </message>
+        <message>
+            <source>Leave Single-File Mode</source>
+            <translation>단일 파일 모드 끝내기</translation>
+        </message>
+        <message>
+            <source>RYTE Launcher…</source>
+            <translation>RYTE 런처…</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+Shift+T</source>
+            <translation>Ctrl+Alt+Shift+T</translation>
+        </message>
+        <message>
+            <source>Assets: Check Sizes and Resolutions</source>
+            <translation>에셋: 용량과 해상도 검사</translation>
+        </message>
+        <message>
+            <source>Shader: Open Live Preview</source>
+            <translation>셰이더: 실시간 미리 보기 열기</translation>
+        </message>
+        <message>
+            <source>C/C++: Show Assembly</source>
+            <translation>C/C++: 어셈블리 보기</translation>
+        </message>
+        <message>
+            <source>C/C++: Show Memory Layout</source>
+            <translation>C/C++: 메모리 레이아웃 보기</translation>
+        </message>
+        <message>
+            <source>Regex Tester</source>
+            <translation>정규식 테스터</translation>
+        </message>
+        <message>
+            <source>Setup Wizard…</source>
+            <translation>설정 마법사…</translation>
+        </message>
+        <message>
+            <source>Open a C or C++ file first</source>
+            <translation>먼저 C 또는 C++ 파일을 여세요</translation>
+        </message>
+        <message>
+            <source>New Project: Choose Where to Create It</source>
+            <translation>새 프로젝트: 만들 위치 선택</translation>
+        </message>
+        <message>
+            <source>New Project</source>
+            <translation>새 프로젝트</translation>
+        </message>
+        <message>
+            <source>Project folder name:</source>
+            <translation>프로젝트 폴더 이름:</translation>
+        </message>
+        <message>
+            <source>A project name can't contain / or \</source>
+            <translation>프로젝트 이름에는 / 나 \ 를 쓸 수 없습니다</translation>
+        </message>
+        <message>
+            <source>%1 already exists</source>
+            <translation>%1이(가) 이미 있습니다</translation>
+        </message>
+        <message>
+            <source>Open editor</source>
+            <translation>열린 편집기</translation>
+        </message>
+        <message>
+            <source>Appearance</source>
+            <translation>모양</translation>
+        </message>
+        <message>
+            <source>Theme: %1</source>
+            <translation>테마: %1</translation>
+        </message>
+        <message>
+            <source>Setting · %1</source>
+            <translation>설정 · %1</translation>
+        </message>
+        <message>
+            <source>Command · %1</source>
+            <translation>명령 · %1</translation>
+        </message>
+        <message>
+            <source>Search RYTE: settings, themes, commands, open editors, or the web</source>
+            <translation>RYTE 검색: 설정, 테마, 명령, 열린 편집기, 또는 웹</translation>
+        </message>
+        <message>
+            <source>Search Google for “%1”</source>
+            <translation>Google에서 “%1” 검색</translation>
+        </message>
+        <message>
+            <source>Web</source>
+            <translation>웹</translation>
+        </message>
+        <message>
+            <source>Undefined project: only %1 can be edited in this window.</source>
+            <translation>정의되지 않은 프로젝트: 이 창에서는 %1만 편집할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>This window is not in single-file mode</source>
+            <translation>이 창은 단일 파일 모드가 아닙니다</translation>
+        </message>
+        <message>
+            <source>Single-file mode is off: other files and folders can be opened again.</source>
+            <translation>단일 파일 모드를 껐습니다. 이제 다른 파일과 폴더를 열 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Open in a New Window</source>
+            <translation>새 창에서 열기</translation>
+        </message>
+        <message>
+            <source>Single-file mode: this window only edits %1.</source>
+            <translation>단일 파일 모드: 이 창에서는 %1만 편집합니다.</translation>
+        </message>
+        <message>
+            <source>Welcome to RYTE</source>
+            <translation>RYTE에 오신 것을 환영합니다</translation>
+        </message>
+        <message>
+            <source>Display Language</source>
+            <translation>표시 언어</translation>
+        </message>
+        <message>
+            <source>The language of menus and messages. It takes effect after RYTE restarts.</source>
+            <translation>메뉴와 메시지의 언어입니다. RYTE를 다시 시작하면 적용됩니다.</translation>
+        </message>
+        <message>
+            <source>Same as the system</source>
+            <translation>시스템과 같게</translation>
+        </message>
+        <message>
+            <source>Language:</source>
+            <translation>언어:</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>테마</translation>
+        </message>
+        <message>
+            <source>Colors of the whole window. You can make your own later in the Theme Studio.</source>
+            <translation>창 전체의 색입니다. 나중에 테마 스튜디오에서 직접 만들 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Theme:</source>
+            <translation>테마:</translation>
+        </message>
+        <message>
+            <source>Editor Font</source>
+            <translation>편집기 글꼴</translation>
+        </message>
+        <message>
+            <source>The font and size for code.</source>
+            <translation>코드에 쓸 글꼴과 크기입니다.</translation>
+        </message>
+        <message>
+            <source>Font:</source>
+            <translation>글꼴:</translation>
+        </message>
+        <message>
+            <source>Size:</source>
+            <translation>크기:</translation>
+        </message>
+        <message>
+            <source>Start from the keys you already know. Every key can still be changed in Keyboard Shortcuts.</source>
+            <translation>이미 익숙한 키로 시작하세요. 모든 키는 나중에 단축키 설정에서 바꿀 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>VS Code (RYTE's default)</source>
+            <translation>VS Code (RYTE 기본)</translation>
+        </message>
+        <message>
+            <source>JetBrains (IntelliJ, Android Studio, CLion)</source>
+            <translation>JetBrains (IntelliJ, Android Studio, CLion)</translation>
+        </message>
+        <message>
+            <source>Sublime Text</source>
+            <translation>Sublime Text</translation>
+        </message>
+        <message>
+            <source>Keys:</source>
+            <translation>키:</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>이전</translation>
+        </message>
+        <message>
+            <source>Step %1 of %2</source>
+            <translation>%2단계 중 %1단계</translation>
+        </message>
+        <message>
+            <source>Start Using RYTE</source>
+            <translation>RYTE 시작하기</translation>
+        </message>
+        <message>
+            <source>The new language is used after RYTE restarts.</source>
+            <translation>새 언어는 RYTE를 다시 시작하면 적용됩니다.</translation>
         </message>
     </context>
     <context>
@@ -11627,6 +11973,14 @@ Max: %4</source>
             <source>Copy All Problems</source>
             <translation>모든 문제 복사</translation>
         </message>
+        <message>
+            <source>Compress</source>
+            <translation>압축</translation>
+        </message>
+        <message>
+            <source>Shrink this file now; the original is kept as a backup</source>
+            <translation>지금 이 파일을 줄입니다. 원본은 백업으로 보관합니다</translation>
+        </message>
     </context>
     <context>
         <name>ProjectPanel</name>
@@ -11850,6 +12204,83 @@ Requires %1</source>
             <translation>
                 <numerusform>“%1”에 대한 참조 %n개</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>RegexTester</name>
+        <message>
+            <source>Replacement (\1 or $1 for groups); empty shows no replacement</source>
+            <translation>바꿀 내용(그룹은 \1 또는 $1). 비우면 바꾸기를 보여 주지 않습니다</translation>
+        </message>
+        <message>
+            <source>Pattern:</source>
+            <translation>패턴:</translation>
+        </message>
+        <message>
+            <source>Replace:</source>
+            <translation>바꾸기:</translation>
+        </message>
+        <message>
+            <source>Ignore case (i)</source>
+            <translation>대소문자 무시 (i)</translation>
+        </message>
+        <message>
+            <source>^ $ per line (m)</source>
+            <translation>^ $ 줄마다 (m)</translation>
+        </message>
+        <message>
+            <source>. matches newlines (s)</source>
+            <translation>.이 줄바꿈과 일치 (s)</translation>
+        </message>
+        <message>
+            <source>Ignore spaces (x)</source>
+            <translation>공백 무시 (x)</translation>
+        </message>
+        <message>
+            <source>Type or paste the text to test here.
+alice@example.com, bob@test.com
+2026-11-20 12:34</source>
+            <translation>테스트할 텍스트를 여기에 입력하거나 붙여 넣으세요.
+alice@example.com, bob@test.com
+2026-11-20 12:34</translation>
+        </message>
+        <message>
+            <source>Match</source>
+            <translation>일치</translation>
+        </message>
+        <message>
+            <source>Position</source>
+            <translation>위치</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>텍스트</translation>
+        </message>
+        <message>
+            <source>The text after replacing appears here.</source>
+            <translation>바꾼 결과가 여기에 나옵니다.</translation>
+        </message>
+        <message>
+            <source>&lt;span style='color:%1'&gt;Error at %2: %3&lt;/span&gt;</source>
+            <translation>&lt;span style='color:%1'&gt;%2 위치 오류: %3&lt;/span&gt;</translation>
+        </message>
+        <message>
+            <source>(no match)</source>
+            <translation>(일치 없음)</translation>
+        </message>
+        <message>
+            <source>First %1 matches</source>
+            <translation>처음 %1개 일치</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n match(es)</source>
+            <translation>
+                <numerusform>%n개 일치</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Regex Tester</source>
+            <translation>정규식 테스터</translation>
         </message>
     </context>
     <context>
@@ -14879,6 +15310,62 @@ Requires %1</source>
             <translation>모양</translation>
         </message>
         <message>
+            <source>Check Assets</source>
+            <translation>에셋 검사</translation>
+        </message>
+        <message>
+            <source>Report images and sounds in the open folder that are too big for mobile and the web, or textures whose sides are not a power of two, in Problems (with a Compress button).</source>
+            <translation>열린 폴더에서 모바일·웹에 너무 큰 이미지와 사운드, 변이 2의 거듭제곱이 아닌 텍스처를 문제 패널에 알려 줍니다(압축 버튼과 함께).</translation>
+        </message>
+        <message>
+            <source>Largest Image (KB)</source>
+            <translation>최대 이미지 용량(KB)</translation>
+        </message>
+        <message>
+            <source>Images bigger than this are reported. 0 turns the size check off.</source>
+            <translation>이보다 큰 이미지를 알려 줍니다. 0이면 용량 검사를 끕니다.</translation>
+        </message>
+        <message>
+            <source>Largest Sound (KB)</source>
+            <translation>최대 사운드 용량(KB)</translation>
+        </message>
+        <message>
+            <source>Sounds bigger than this are reported. 0 turns the size check off.</source>
+            <translation>이보다 큰 사운드를 알려 줍니다. 0이면 용량 검사를 끕니다.</translation>
+        </message>
+        <message>
+            <source>Largest Image Side (Pixels)</source>
+            <translation>최대 이미지 변 길이(픽셀)</translation>
+        </message>
+        <message>
+            <source>Images wider or taller than this are reported, and Compress scales them down to it. 0 turns it off.</source>
+            <translation>이보다 넓거나 높은 이미지를 알려 주고, 압축하면 이 크기로 줄입니다. 0이면 끕니다.</translation>
+        </message>
+        <message>
+            <source>Power-of-Two Textures</source>
+            <translation>2의 거듭제곱 텍스처</translation>
+        </message>
+        <message>
+            <source>Report images whose sides are not a power of two (256, 512, 1024 …). Game Projects checks Unity, Godot and Unreal projects and textures / sprites folders.</source>
+            <translation>변이 2의 거듭제곱(256, 512, 1024 …)이 아닌 이미지를 알려 줍니다. 게임 프로젝트는 Unity, Godot, Unreal 프로젝트와 textures / sprites 폴더를 검사합니다.</translation>
+        </message>
+        <message>
+            <source>Game Projects</source>
+            <translation>게임 프로젝트</translation>
+        </message>
+        <message>
+            <source>Every Image</source>
+            <translation>모든 이미지</translation>
+        </message>
+        <message>
+            <source>Single-File Mode</source>
+            <translation>단일 파일 모드</translation>
+        </message>
+        <message>
+            <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
+            <translation>폴더가 열려 있지 않을 때 파일 하나를 열면 창이 정의되지 않은 프로젝트가 됩니다. 그 파일만 편집할 수 있고, 모드를 끝내기 전까지(파일 › 단일 파일 모드 끝내기) 다른 파일을 열거나 끌어 놓을 수 없습니다.</translation>
+        </message>
+        <message>
             <source>Color Theme</source>
             <translation>색 테마</translation>
         </message>
@@ -16341,6 +16828,10 @@ Requires %1</source>
         <message>
             <source>Fit large images to the window when opened.</source>
             <translation>큰 이미지를 열 때 창 크기에 맞춥니다.</translation>
+        </message>
+        <message>
+            <source>Assets</source>
+            <translation>에셋</translation>
         </message>
         <message>
             <source>Theme Colors</source>
@@ -18090,6 +18581,13 @@ Requires %1</source>
         <message>
             <source>Recently changed:</source>
             <translation>최근 바꾼 설정:</translation>
+        </message>
+    </context>
+    <context>
+        <name>ShaderPreview</name>
+        <message>
+            <source>Shader %1</source>
+            <translation>셰이더 %1</translation>
         </message>
     </context>
     <context>
@@ -20109,6 +20607,10 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>시작</translation>
         </message>
         <message>
+            <source>New Project…</source>
+            <translation>새 프로젝트…</translation>
+        </message>
+        <message>
             <source>New File…</source>
             <translation>새 파일…</translation>
         </message>
@@ -20139,6 +20641,14 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         <message>
             <source>Hide Tips</source>
             <translation>팁 숨기기</translation>
+        </message>
+        <message>
+            <source>RYTE Launcher: find any setting or place</source>
+            <translation>RYTE 런처: 설정이나 위치를 바로 찾기</translation>
+        </message>
+        <message>
+            <source>Setup Wizard…</source>
+            <translation>설정 마법사…</translation>
         </message>
         <message>
             <source>What's New in RYTE %1</source>
@@ -20198,6 +20708,10 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         <message>
             <source>%1 is not installed</source>
             <translation>%1은(는) 설치되어 있지 않습니다</translation>
+        </message>
+        <message>
+            <source>New Window</source>
+            <translation>새 창</translation>
         </message>
     </context>
 </TS>

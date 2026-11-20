@@ -2733,6 +2733,13 @@
 			"name": "Workbench",
 			"settings": [
 				{
+					"key": "workbench.singleFileMode",
+					"type": "bool",
+					"default": true,
+					"title": "Single-File Mode",
+					"description": "Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode)."
+				},
+				{
 					"key": "workbench.startupEditor",
 					"type": "enum",
 					"default": "welcomePage",
@@ -5451,6 +5458,66 @@
 					"default": true,
 					"title": "Play Animations",
 					"description": "Play animated GIF, WebP and APNG images. Space or K pauses, comma and period step through frames."
+				}
+			]
+		},
+		{
+			"name": "Assets",
+			"settings": [
+				{
+					"key": "assets.checks",
+					"type": "bool",
+					"default": true,
+					"title": "Check Assets",
+					"description": "Report images and sounds in the open folder that are too big for mobile and the web, or textures whose sides are not a power of two, in Problems (with a Compress button)."
+				},
+				{
+					"key": "assets.maxImageKB",
+					"type": "int",
+					"default": 1024,
+					"title": "Largest Image (KB)",
+					"description": "Images bigger than this are reported. 0 turns the size check off.",
+					"min": 0,
+					"max": 1048576
+				},
+				{
+					"key": "assets.maxAudioKB",
+					"type": "int",
+					"default": 5120,
+					"title": "Largest Sound (KB)",
+					"description": "Sounds bigger than this are reported. 0 turns the size check off.",
+					"min": 0,
+					"max": 1048576
+				},
+				{
+					"key": "assets.maxTextureSize",
+					"type": "int",
+					"default": 2048,
+					"title": "Largest Image Side (Pixels)",
+					"description": "Images wider or taller than this are reported, and Compress scales them down to it. 0 turns it off.",
+					"min": 0,
+					"max": 65536
+				},
+				{
+					"key": "assets.powerOfTwo",
+					"type": "enum",
+					"default": "auto",
+					"title": "Power-of-Two Textures",
+					"description": "Report images whose sides are not a power of two (256, 512, 1024 …). Game Projects checks Unity, Godot and Unreal projects and textures / sprites folders.",
+					"options": [
+						{
+							"value": "auto",
+							"label": "Game Projects"
+						},
+						{
+							"value": "always",
+							"label": "Every Image"
+						},
+						{
+							"value": "off",
+							"label": "Off"
+						}
+					]
 				}
 			]
 		},

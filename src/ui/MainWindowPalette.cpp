@@ -289,6 +289,9 @@ void MainWindow::configureUserSnippets()
 
 void MainWindow::quickOpen()
 {
+	if (singleFileBlocks({})) {
+		return;
+	}
 	QList<PaletteItem> items;
 	QSet<QString> listed;
 	const auto relative = [](const QString &path) {
@@ -403,7 +406,7 @@ void MainWindow::openQuickResult(const QString &path)
 	}
 }
 
-void MainWindow::commandPalette()
+QList<PaletteItem> MainWindow::commandItems()
 {
 	QList<PaletteItem> items;
 	for (QAction *a : m_commands) {
@@ -430,6 +433,12 @@ void MainWindow::commandPalette()
 			}
 		}, id == text ? QString() : id };
 	}
+	return items;
+}
+
+void MainWindow::commandPalette()
+{
+	QList<PaletteItem> items = commandItems();
 	// Recently used commands first.
 	if (Settings::boolValue("workbench.commandPalette.recentFirst")) {
 		QList<PaletteItem> recent;

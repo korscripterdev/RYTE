@@ -23,6 +23,18 @@ RYTE est un éditeur de code natif. Tout est intégré : aucune extension à ins
 
 Les fichiers plus grands que *Fichiers › Plus grand fichier à ouvrir* ne sont pas ouverts comme texte.
 
+## Fenêtres, projets et lanceur
+
+- **Nouvelle fenêtre** : *Fichier › Nouvelle fenêtre* (**Ctrl+Shift+N**) ou, sur macOS, clic droit sur RYTE dans le Dock › **Nouvelle fenêtre**. Chaque fenêtre est indépendante et s’ouvre sur la page d’accueil, où **Nouveau projet…** demande un emplacement et un nom puis ouvre le nouveau dossier.
+- **Mode fichier unique** : ouvrir un fichier seul (double-clic, *Ouvrir avec › RYTE*, `ryte --gui file.html`) sans dossier ouvert fait de la fenêtre un *Projet non défini* : seul ce fichier y est modifié, et ouvrir, déposer ou ouvrir rapidement autre chose est refusé, avec le choix de quitter le mode ou d’ouvrir dans une nouvelle fenêtre. *Fichier › Quitter le mode fichier unique* y met fin ; *Paramètres › Workbench › Mode fichier unique* le désactive.
+- **Assistant de configuration** : au tout premier démarrage, RYTE demande la langue, le thème, la police et la taille de l’éditeur et les raccourcis clavier (VS Code, JetBrains ou Sublime Text). *Aide › Assistant de configuration…* le relance.
+- **Lanceur** (le bouton ⚡ à côté de la zone de recherche, **Ctrl+Alt+Shift+T**) : une seule recherche parmi tous les réglages, thèmes, le Studio de thèmes, les commandes et les éditeurs ouverts ; le reste devient une recherche Google. La recherche dans le texte des fichiers du projet reste **Ctrl+Shift+F**.
+
+## Vérification des ressources et aperçu des shaders
+
+- À l’ouverture du dossier, ses images et sons sont vérifiés (*Affichage › Ressources : vérifier tailles et résolutions* le refait) : fichiers au-delà de la taille recommandée pour le mobile et le web, images de plus de 2048 pixels de côté et, dans les projets Unity, Godot ou Unreal et les dossiers textures / sprites, textures dont les côtés ne sont pas une puissance de deux. Ils apparaissent dans Problèmes avec un bouton **Compresser** : les images sont réduites (en puissances de deux si c’était signalé) et réencodées ; les sons sont réencodés avec ffmpeg s’il est installé. L’original est conservé dans le dossier de données de RYTE (asset-backups). Les limites sont dans *Paramètres › Ressources*.
+- **Aperçu des shaders** : ▶ sur un fichier .frag, .glsl, .hlsl, .fx ou .shader Unity (ou *Affichage › Shader : ouvrir l’aperçu en direct*) le dessine à côté de l’éditeur et le redessine pendant la frappe. Choisissez sphère, cube ou sprite, une texture damier, UV ou alpha (ou votre image), une lumière d’aperçu, la rotation et le fond ; les erreurs de compilation s’affichent par-dessus. GLSL, `mainImage` de Shadertoy, HLSL et programmes de fragments ShaderLab fonctionnent : HLSL et ShaderLab sont traduits en GLSL, avec les valeurs par défaut des Properties, `_Time` et la texture reliés. Les fichiers include du moteur (fonctions UnityCG, etc.) ne sont pas disponibles et toutes les textures utilisent celle de l’aperçu.
+
 # Workbench et disposition
 
 La fenêtre est composée de panneaux arrondis :

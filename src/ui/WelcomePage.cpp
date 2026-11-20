@@ -88,6 +88,9 @@ WelcomePage::WelcomePage(QWidget *parent)
 	auto *startTitle = new QLabel(tr("Start"), content);
 	startTitle->setObjectName(QStringLiteral("Heading"));
 	root->addWidget(startTitle);
+	auto *newProject = linkButton(QStringLiteral("folder"), tr("New Project…"), content);
+	root->addWidget(newProject, 0, Qt::AlignLeft);
+	connect(newProject, &QPushButton::clicked, this, [this] { emit runCommand(QStringLiteral("New Project…")); });
 	auto *newFile = linkButton(QStringLiteral("file"), tr("New File…"), content);
 	auto *openFile = linkButton(QStringLiteral("file-code"), tr("Open File…"), content);
 	auto *openFolder = linkButton(QStringLiteral("folder-open"), tr("Open Folder…"), content);
@@ -138,6 +141,12 @@ WelcomePage::WelcomePage(QWidget *parent)
 	});
 	showTip(0);
 	root->addSpacing(12);
+	auto *launcher = linkButton(QStringLiteral("zap"), tr("RYTE Launcher: find any setting or place"), content);
+	root->addWidget(launcher, 0, Qt::AlignLeft);
+	connect(launcher, &QPushButton::clicked, this, [this] { emit runCommand(QStringLiteral("RYTE Launcher…")); });
+	auto *setup = linkButton(QStringLiteral("settings"), tr("Setup Wizard…"), content);
+	root->addWidget(setup, 0, Qt::AlignLeft);
+	connect(setup, &QPushButton::clicked, this, [this] { emit runCommand(QStringLiteral("Setup Wizard…")); });
 	auto *whatsNew = linkButton(QStringLiteral("info"), tr("What's New in RYTE %1").arg(QStringLiteral(RYTE_VERSION)), content);
 	root->addWidget(whatsNew, 0, Qt::AlignLeft);
 	connect(whatsNew, &QPushButton::clicked, this, &WelcomePage::openWhatsNew);

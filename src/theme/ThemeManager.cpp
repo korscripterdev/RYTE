@@ -411,7 +411,7 @@ QStringList ThemeManager::iconNames()
 		"eye", "layout", "sidebar-left", "sidebar-left-on", "sidebar-right", "sidebar-right-on",
 		"panel-bottom", "panel-bottom-on", "split", "list-tree",
 		"bug", "continue", "pause", "step-over", "step-into", "step-out", "restart", "stop", "breakpoint", "diamond", "shield",
-		"copy", "save", "music", "video", "volume", "volume-off", "repeat", "zoom-in", "zoom-out", "fullscreen", "help", "pipette", "globe", "home", "arrow-left", "arrow-right", "external", "devtools", "live", "code-js", "pdf", "thumbnails", "chevron-up", "fit-width", "fit-page", "more", "sparkle", "cpu",
+		"copy", "save", "music", "video", "volume", "volume-off", "repeat", "zoom-in", "zoom-out", "fullscreen", "help", "pipette", "globe", "home", "arrow-left", "arrow-right", "external", "devtools", "live", "code-js", "pdf", "thumbnails", "chevron-up", "fit-width", "fit-page", "more", "sparkle", "cpu", "zap",
 	};
 }
 

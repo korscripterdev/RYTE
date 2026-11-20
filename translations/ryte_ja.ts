@@ -669,6 +669,41 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>AssetCheck</name>
+        <message>
+            <source>Image is %1, over the %2 recommended for mobile and the web</source>
+            <translation>画像は %1 で、モバイル・Web の推奨 %2 を超えています</translation>
+        </message>
+        <message>
+            <source>Image is %1×%2, larger than %3 pixels on a side</source>
+            <translation>画像は %1×%2 で、一辺が %3 ピクセルを超えています</translation>
+        </message>
+        <message>
+            <source>Texture is %1×%2; sides that are a power of two (e.g. %3×%4) load and mipmap better</source>
+            <translation>テクスチャは %1×%2 です。辺が 2 のべき乗 (例: %3×%4) だと読み込みとミップマップに向いています</translation>
+        </message>
+        <message>
+            <source>Sound is %1, over the %2 recommended for mobile and the web</source>
+            <translation>サウンドは %1 で、モバイル・Web の推奨 %2 を超えています</translation>
+        </message>
+        <message>
+            <source>RYTE can't write %1 files</source>
+            <translation>RYTE は %1 ファイルを書き込めません</translation>
+        </message>
+        <message>
+            <source>Already as small as RYTE can make it without changing the file type (%1)</source>
+            <translation>ファイル形式を変えずにこれ以上は小さくできません (%1)</translation>
+        </message>
+        <message>
+            <source>Could not replace the file</source>
+            <translation>ファイルを置き換えられませんでした</translation>
+        </message>
+        <message>
+            <source>%1: %2×%3, %4 → %5×%6, %7 (original kept in %8)</source>
+            <translation>%1: %2×%3、%4 → %5×%6、%7 (元のファイルは %8 に保存)</translation>
+        </message>
+    </context>
+    <context>
         <name>BinaryNotice</name>
         <message>
             <source>This file is not displayed in the text editor because it is either binary or uses an unsupported text encoding.</source>
@@ -1407,6 +1442,89 @@ Undo them anyway?</source>
         <message>
             <source>Go to line %1</source>
             <translation>%1 行目へ移動</translation>
+        </message>
+    </context>
+    <context>
+        <name>CompilerView</name>
+        <message>
+            <source>Byte %1: padding</source>
+            <translation>バイト %1: パディング</translation>
+        </message>
+        <message>
+            <source>Byte %1: %2 %3 (offset %4, %5 bytes)</source>
+            <translation>バイト %1: %2 %3 (オフセット %4、%5 バイト)</translation>
+        </message>
+        <message>
+            <source>Compiler options, e.g. -O0, -O3, -march=native</source>
+            <translation>コンパイラーオプション (例: -O0、-O3、-march=native)</translation>
+        </message>
+        <message>
+            <source>Options:</source>
+            <translation>オプション:</translation>
+        </message>
+        <message>
+            <source>Assembly</source>
+            <translation>アセンブリ</translation>
+        </message>
+        <message>
+            <source>Memory Layout</source>
+            <translation>メモリレイアウト</translation>
+        </message>
+        <message>
+            <source>Compiler: %1</source>
+            <translation>コンパイラー: %1</translation>
+        </message>
+        <message>
+            <source>No C / C++ compiler was found (cc, clang or gcc). Install Xcode's command-line tools, build-essential, or LLVM.</source>
+            <translation>C / C++ コンパイラー (cc、clang、gcc) が見つかりません。Xcode のコマンドラインツール、build-essential、または LLVM をインストールしてください。</translation>
+        </message>
+        <message>
+            <source>Compiling…</source>
+            <translation>コンパイル中…</translation>
+        </message>
+        <message>
+            <source>Compile error</source>
+            <translation>コンパイルエラー</translation>
+        </message>
+        <message>
+            <source>The memory layout comes from clang, which was not found.</source>
+            <translation>メモリレイアウトは clang から取得しますが、clang が見つかりません。</translation>
+        </message>
+        <message>
+            <source>(no code: write a function)</source>
+            <translation>(コードなし: 関数を書いてください)</translation>
+        </message>
+        <message>
+            <source>No struct, class or union is defined here (or the file does not compile).</source>
+            <translation>ここには struct、class、union がありません (またはファイルがコンパイルできません)。</translation>
+        </message>
+        <message>
+            <source>&lt;b&gt;%1 %2&lt;/b&gt; — sizeof %3, align %4</source>
+            <translation>&lt;b&gt;%1 %2&lt;/b&gt; — sizeof %3、アラインメント %4</translation>
+        </message>
+        <message>
+            <source>, &lt;span style='color:%1'&gt;%2 bytes of padding (%3%)&lt;/span&gt;</source>
+            <translation>, &lt;span style='color:%1'&gt;パディング %2 バイト (%3%)&lt;/span&gt;</translation>
+        </message>
+        <message>
+            <source> · ordering the fields from largest to smallest alignment makes it %1 bytes</source>
+            <translation> · アラインメントの大きいフィールドから並べると %1 バイトになります</translation>
+        </message>
+        <message>
+            <source>Offset</source>
+            <translation>オフセット</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>サイズ</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>型</translation>
+        </message>
+        <message>
+            <source>Field</source>
+            <translation>フィールド</translation>
         </message>
     </context>
     <context>
@@ -4825,6 +4943,10 @@ Decimal: %3</source>
             <translation>ファイルを検索 (Ctrl+P) — コマンドは Ctrl+Shift+P</translation>
         </message>
         <message>
+            <source>RYTE Launcher: settings, themes, commands, open editors, the web (Ctrl+Alt+Shift+T)</source>
+            <translation>RYTE ランチャー: 設定、テーマ、コマンド、開いているエディター、Web (Ctrl+Alt+Shift+T)</translation>
+        </message>
+        <message>
             <source>Customize Layout…</source>
             <translation>レイアウトのカスタマイズ…</translation>
         </message>
@@ -4847,6 +4969,10 @@ Decimal: %3</source>
         <message>
             <source>%1 (Workspace)</source>
             <translation>%1 (ワークスペース)</translation>
+        </message>
+        <message>
+            <source>Undefined Project · %1</source>
+            <translation>未定義のプロジェクト · %1</translation>
         </message>
         <message>
             <source>Visibility</source>
@@ -7155,6 +7281,14 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Compare With</source>
             <translation>比較対象</translation>
+        </message>
+        <message>
+            <source>Open a shader file (.frag, .glsl, .hlsl, .shader …) to preview it</source>
+            <translation>プレビューするにはシェーダーファイル (.frag、.glsl、.hlsl、.shader …) を開いてください</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no shader preview (it needs Qt WebEngine)</source>
+            <translation>この RYTE のビルドにはシェーダープレビューがありません (Qt WebEngine が必要)</translation>
         </message>
         <message>
             <source>Open a Markdown, HTML, CSV or JSON file to preview it</source>
@@ -10057,6 +10191,30 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>%1: %2</translation>
         </message>
         <message>
+            <source>Compressing sounds needs ffmpeg (https://ffmpeg.org; Homebrew: brew install ffmpeg, Windows: winget install ffmpeg).</source>
+            <translation>サウンドの圧縮には ffmpeg が必要です (https://ffmpeg.org、Homebrew: brew install ffmpeg、Windows: winget install ffmpeg)。</translation>
+        </message>
+        <message>
+            <source>Compressing %1…</source>
+            <translation>%1 を圧縮中…</translation>
+        </message>
+        <message>
+            <source>ffmpeg could not compress %1</source>
+            <translation>ffmpeg は %1 を圧縮できませんでした</translation>
+        </message>
+        <message>
+            <source>%1 is already as small as it gets in this format</source>
+            <translation>%1 はこの形式ではこれ以上小さくなりません</translation>
+        </message>
+        <message>
+            <source>Could not replace %1</source>
+            <translation>%1 を置き換えられませんでした</translation>
+        </message>
+        <message>
+            <source>%1: %2 → %3 (original kept in %4)</source>
+            <translation>%1: %2 → %3 (元のファイルは %4 に保存)</translation>
+        </message>
+        <message>
             <source>Refresh</source>
             <translation>最新の情報に更新</translation>
         </message>
@@ -11215,18 +11373,6 @@ Max: %4</source>
             <translation>AI: インライン候補のモデルを選択…</translation>
         </message>
         <message>
-            <source>binary</source>
-            <translation>バイナリ</translation>
-        </message>
-        <message>
-            <source>No changes</source>
-            <translation>変更はありません</translation>
-        </message>
-        <message>
-            <source>Switch Branch…</source>
-            <translation>ブランチを切り替え…</translation>
-        </message>
-        <message>
             <source>Completion: Show Engine Status</source>
             <translation>補完: エンジンの状態を表示</translation>
         </message>
@@ -11249,6 +11395,206 @@ Max: %4</source>
         <message>
             <source>Toggle Autocomplete</source>
             <translation>自動補完の切り替え</translation>
+        </message>
+        <message>
+            <source>New Project…</source>
+            <translation>新しいプロジェクト…</translation>
+        </message>
+        <message>
+            <source>Leave Single-File Mode</source>
+            <translation>単一ファイルモードを終了</translation>
+        </message>
+        <message>
+            <source>RYTE Launcher…</source>
+            <translation>RYTE ランチャー…</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+Shift+T</source>
+            <translation>Ctrl+Alt+Shift+T</translation>
+        </message>
+        <message>
+            <source>Assets: Check Sizes and Resolutions</source>
+            <translation>アセット: サイズと解像度を検査</translation>
+        </message>
+        <message>
+            <source>Shader: Open Live Preview</source>
+            <translation>シェーダー: ライブプレビューを開く</translation>
+        </message>
+        <message>
+            <source>C/C++: Show Assembly</source>
+            <translation>C/C++: アセンブリを表示</translation>
+        </message>
+        <message>
+            <source>C/C++: Show Memory Layout</source>
+            <translation>C/C++: メモリレイアウトを表示</translation>
+        </message>
+        <message>
+            <source>Regex Tester</source>
+            <translation>正規表現テスター</translation>
+        </message>
+        <message>
+            <source>Setup Wizard…</source>
+            <translation>セットアップウィザード…</translation>
+        </message>
+        <message>
+            <source>Open a C or C++ file first</source>
+            <translation>先に C または C++ ファイルを開いてください</translation>
+        </message>
+        <message>
+            <source>New Project: Choose Where to Create It</source>
+            <translation>新しいプロジェクト: 作成する場所を選択</translation>
+        </message>
+        <message>
+            <source>New Project</source>
+            <translation>新しいプロジェクト</translation>
+        </message>
+        <message>
+            <source>Project folder name:</source>
+            <translation>プロジェクトフォルダー名:</translation>
+        </message>
+        <message>
+            <source>A project name can't contain / or \</source>
+            <translation>プロジェクト名に / や \ は使えません</translation>
+        </message>
+        <message>
+            <source>%1 already exists</source>
+            <translation>%1 は既に存在します</translation>
+        </message>
+        <message>
+            <source>Open editor</source>
+            <translation>開いているエディター</translation>
+        </message>
+        <message>
+            <source>Appearance</source>
+            <translation>外観</translation>
+        </message>
+        <message>
+            <source>Theme: %1</source>
+            <translation>テーマ: %1</translation>
+        </message>
+        <message>
+            <source>Setting · %1</source>
+            <translation>設定 · %1</translation>
+        </message>
+        <message>
+            <source>Command · %1</source>
+            <translation>コマンド · %1</translation>
+        </message>
+        <message>
+            <source>Search RYTE: settings, themes, commands, open editors, or the web</source>
+            <translation>RYTE を検索: 設定、テーマ、コマンド、開いているエディター、または Web</translation>
+        </message>
+        <message>
+            <source>Search Google for “%1”</source>
+            <translation>Google で「%1」を検索</translation>
+        </message>
+        <message>
+            <source>Web</source>
+            <translation>Web</translation>
+        </message>
+        <message>
+            <source>Undefined project: only %1 can be edited in this window.</source>
+            <translation>未定義のプロジェクト: このウィンドウでは %1 だけを編集できます。</translation>
+        </message>
+        <message>
+            <source>This window is not in single-file mode</source>
+            <translation>このウィンドウは単一ファイルモードではありません</translation>
+        </message>
+        <message>
+            <source>Single-file mode is off: other files and folders can be opened again.</source>
+            <translation>単一ファイルモードを終了しました。他のファイルやフォルダーを再び開けます。</translation>
+        </message>
+        <message>
+            <source>Open in a New Window</source>
+            <translation>新しいウィンドウで開く</translation>
+        </message>
+        <message>
+            <source>Single-file mode: this window only edits %1.</source>
+            <translation>単一ファイルモード: このウィンドウでは %1 だけを編集します。</translation>
+        </message>
+        <message>
+            <source>Welcome to RYTE</source>
+            <translation>RYTE へようこそ</translation>
+        </message>
+        <message>
+            <source>Display Language</source>
+            <translation>表示言語</translation>
+        </message>
+        <message>
+            <source>The language of menus and messages. It takes effect after RYTE restarts.</source>
+            <translation>メニューとメッセージの言語です。RYTE を再起動すると反映されます。</translation>
+        </message>
+        <message>
+            <source>Same as the system</source>
+            <translation>システムと同じ</translation>
+        </message>
+        <message>
+            <source>Language:</source>
+            <translation>言語:</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>テーマ</translation>
+        </message>
+        <message>
+            <source>Colors of the whole window. You can make your own later in the Theme Studio.</source>
+            <translation>ウィンドウ全体の色です。後でテーマスタジオで自作できます。</translation>
+        </message>
+        <message>
+            <source>Theme:</source>
+            <translation>テーマ:</translation>
+        </message>
+        <message>
+            <source>Editor Font</source>
+            <translation>エディターのフォント</translation>
+        </message>
+        <message>
+            <source>The font and size for code.</source>
+            <translation>コードのフォントとサイズです。</translation>
+        </message>
+        <message>
+            <source>Font:</source>
+            <translation>フォント:</translation>
+        </message>
+        <message>
+            <source>Size:</source>
+            <translation>サイズ:</translation>
+        </message>
+        <message>
+            <source>Start from the keys you already know. Every key can still be changed in Keyboard Shortcuts.</source>
+            <translation>使い慣れたキーから始めましょう。どのキーも後でキーボードショートカットで変更できます。</translation>
+        </message>
+        <message>
+            <source>VS Code (RYTE's default)</source>
+            <translation>VS Code (RYTE の既定)</translation>
+        </message>
+        <message>
+            <source>JetBrains (IntelliJ, Android Studio, CLion)</source>
+            <translation>JetBrains (IntelliJ, Android Studio, CLion)</translation>
+        </message>
+        <message>
+            <source>Sublime Text</source>
+            <translation>Sublime Text</translation>
+        </message>
+        <message>
+            <source>Keys:</source>
+            <translation>キー:</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>戻る</translation>
+        </message>
+        <message>
+            <source>Step %1 of %2</source>
+            <translation>ステップ %1 / %2</translation>
+        </message>
+        <message>
+            <source>Start Using RYTE</source>
+            <translation>RYTE を使い始める</translation>
+        </message>
+        <message>
+            <source>The new language is used after RYTE restarts.</source>
+            <translation>新しい言語は RYTE の再起動後に使われます。</translation>
         </message>
     </context>
     <context>
@@ -11627,6 +11973,14 @@ Max: %4</source>
             <source>Copy All Problems</source>
             <translation>すべての問題をコピー</translation>
         </message>
+        <message>
+            <source>Compress</source>
+            <translation>圧縮</translation>
+        </message>
+        <message>
+            <source>Shrink this file now; the original is kept as a backup</source>
+            <translation>今すぐこのファイルを縮小します。元のファイルはバックアップとして保存します</translation>
+        </message>
     </context>
     <context>
         <name>ProjectPanel</name>
@@ -11850,6 +12204,83 @@ Requires %1</source>
             <translation>
                 <numerusform>“%1” への参照 %n 件</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>RegexTester</name>
+        <message>
+            <source>Replacement (\1 or $1 for groups); empty shows no replacement</source>
+            <translation>置換文字列 (グループは \1 または $1)。空なら置換を表示しません</translation>
+        </message>
+        <message>
+            <source>Pattern:</source>
+            <translation>パターン:</translation>
+        </message>
+        <message>
+            <source>Replace:</source>
+            <translation>置換:</translation>
+        </message>
+        <message>
+            <source>Ignore case (i)</source>
+            <translation>大文字小文字を無視 (i)</translation>
+        </message>
+        <message>
+            <source>^ $ per line (m)</source>
+            <translation>^ $ を行ごとに (m)</translation>
+        </message>
+        <message>
+            <source>. matches newlines (s)</source>
+            <translation>. が改行に一致 (s)</translation>
+        </message>
+        <message>
+            <source>Ignore spaces (x)</source>
+            <translation>空白を無視 (x)</translation>
+        </message>
+        <message>
+            <source>Type or paste the text to test here.
+alice@example.com, bob@test.com
+2026-11-20 12:34</source>
+            <translation>テストするテキストをここに入力または貼り付けてください。
+alice@example.com, bob@test.com
+2026-11-20 12:34</translation>
+        </message>
+        <message>
+            <source>Match</source>
+            <translation>一致</translation>
+        </message>
+        <message>
+            <source>Position</source>
+            <translation>位置</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>テキスト</translation>
+        </message>
+        <message>
+            <source>The text after replacing appears here.</source>
+            <translation>置換後のテキストがここに表示されます。</translation>
+        </message>
+        <message>
+            <source>&lt;span style='color:%1'&gt;Error at %2: %3&lt;/span&gt;</source>
+            <translation>&lt;span style='color:%1'&gt;位置 %2 でエラー: %3&lt;/span&gt;</translation>
+        </message>
+        <message>
+            <source>(no match)</source>
+            <translation>(一致なし)</translation>
+        </message>
+        <message>
+            <source>First %1 matches</source>
+            <translation>最初の %1 件の一致</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n match(es)</source>
+            <translation>
+                <numerusform>%n 件一致</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Regex Tester</source>
+            <translation>正規表現テスター</translation>
         </message>
     </context>
     <context>
@@ -14879,6 +15310,62 @@ Requires %1</source>
             <translation>外観</translation>
         </message>
         <message>
+            <source>Check Assets</source>
+            <translation>アセットを検査</translation>
+        </message>
+        <message>
+            <source>Report images and sounds in the open folder that are too big for mobile and the web, or textures whose sides are not a power of two, in Problems (with a Compress button).</source>
+            <translation>開いているフォルダー内の、モバイルや Web には大きすぎる画像とサウンド、辺が 2 のべき乗でないテクスチャを問題パネルに報告します (圧縮ボタン付き)。</translation>
+        </message>
+        <message>
+            <source>Largest Image (KB)</source>
+            <translation>画像の最大サイズ (KB)</translation>
+        </message>
+        <message>
+            <source>Images bigger than this are reported. 0 turns the size check off.</source>
+            <translation>これより大きい画像を報告します。0 でサイズ検査をオフにします。</translation>
+        </message>
+        <message>
+            <source>Largest Sound (KB)</source>
+            <translation>サウンドの最大サイズ (KB)</translation>
+        </message>
+        <message>
+            <source>Sounds bigger than this are reported. 0 turns the size check off.</source>
+            <translation>これより大きいサウンドを報告します。0 でサイズ検査をオフにします。</translation>
+        </message>
+        <message>
+            <source>Largest Image Side (Pixels)</source>
+            <translation>画像の最大辺 (ピクセル)</translation>
+        </message>
+        <message>
+            <source>Images wider or taller than this are reported, and Compress scales them down to it. 0 turns it off.</source>
+            <translation>これより幅や高さが大きい画像を報告し、圧縮でこのサイズに縮小します。0 でオフ。</translation>
+        </message>
+        <message>
+            <source>Power-of-Two Textures</source>
+            <translation>2 のべき乗テクスチャ</translation>
+        </message>
+        <message>
+            <source>Report images whose sides are not a power of two (256, 512, 1024 …). Game Projects checks Unity, Godot and Unreal projects and textures / sprites folders.</source>
+            <translation>辺が 2 のべき乗 (256、512、1024 …) でない画像を報告します。ゲームプロジェクトは Unity、Godot、Unreal のプロジェクトと textures / sprites フォルダーを検査します。</translation>
+        </message>
+        <message>
+            <source>Game Projects</source>
+            <translation>ゲームプロジェクト</translation>
+        </message>
+        <message>
+            <source>Every Image</source>
+            <translation>すべての画像</translation>
+        </message>
+        <message>
+            <source>Single-File Mode</source>
+            <translation>単一ファイルモード</translation>
+        </message>
+        <message>
+            <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
+            <translation>フォルダーを開いていないときにファイルを 1 つ開くと、ウィンドウは未定義のプロジェクトになります。そのファイルだけを編集でき、モードを終了するまで (ファイル › 単一ファイルモードを終了) 他のファイルを開いたりドロップしたりできません。</translation>
+        </message>
+        <message>
             <source>Color Theme</source>
             <translation>配色テーマ</translation>
         </message>
@@ -16341,6 +16828,10 @@ Requires %1</source>
         <message>
             <source>Fit large images to the window when opened.</source>
             <translation>大きな画像を開いたときにウィンドウに合わせます。</translation>
+        </message>
+        <message>
+            <source>Assets</source>
+            <translation>アセット</translation>
         </message>
         <message>
             <source>Theme Colors</source>
@@ -18090,6 +18581,13 @@ Requires %1</source>
         <message>
             <source>Recently changed:</source>
             <translation>最近変更した設定:</translation>
+        </message>
+    </context>
+    <context>
+        <name>ShaderPreview</name>
+        <message>
+            <source>Shader %1</source>
+            <translation>シェーダー %1</translation>
         </message>
     </context>
     <context>
@@ -20109,6 +20607,10 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>開始</translation>
         </message>
         <message>
+            <source>New Project…</source>
+            <translation>新しいプロジェクト…</translation>
+        </message>
+        <message>
             <source>New File…</source>
             <translation>新しいファイル…</translation>
         </message>
@@ -20139,6 +20641,14 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
         <message>
             <source>Hide Tips</source>
             <translation>ヒントを隠す</translation>
+        </message>
+        <message>
+            <source>RYTE Launcher: find any setting or place</source>
+            <translation>RYTE ランチャー: 設定や場所をすぐに検索</translation>
+        </message>
+        <message>
+            <source>Setup Wizard…</source>
+            <translation>セットアップウィザード…</translation>
         </message>
         <message>
             <source>What's New in RYTE %1</source>
@@ -20198,6 +20708,10 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
         <message>
             <source>%1 is not installed</source>
             <translation>%1 はインストールされていません</translation>
+        </message>
+        <message>
+            <source>New Window</source>
+            <translation>新しいウィンドウ</translation>
         </message>
     </context>
 </TS>

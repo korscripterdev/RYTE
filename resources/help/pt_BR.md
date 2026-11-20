@@ -23,6 +23,18 @@ O RYTE é um editor de código nativo. Tudo já vem integrado: não há extensõ
 
 Arquivos maiores que *Arquivos › Maior arquivo a abrir* não são abertos como texto.
 
+## Janelas, projetos e o iniciador
+
+- **Nova janela**: *Arquivo › Nova janela* (**Ctrl+Shift+N**) ou, no macOS, clique com o botão direito no RYTE no Dock › **Nova janela**. Cada janela é independente e começa na página inicial, onde **Novo projeto…** pede um lugar e um nome e abre a nova pasta.
+- **Modo de arquivo único**: abrir um arquivo sozinho (clique duplo, *Abrir com › RYTE*, `ryte --gui file.html`) sem nenhuma pasta aberta torna a janela um *Projeto indefinido*: só esse arquivo é editado ali, e abrir, soltar ou abrir rapidamente qualquer outra coisa é recusado, com a opção de sair do modo ou abrir em uma nova janela. *Arquivo › Sair do modo de arquivo único* o encerra; *Configurações › Workbench › Modo de arquivo único* o desliga.
+- **Assistente de configuração**: na primeira execução, o RYTE pergunta o idioma, o tema, a fonte e o tamanho do editor e os atalhos de teclado (VS Code, JetBrains ou Sublime Text). *Ajuda › Assistente de configuração…* o executa de novo.
+- **Iniciador** (o botão ⚡ ao lado da caixa de pesquisa, **Ctrl+Alt+Shift+T**): uma única pesquisa em todas as configurações, temas, o Estúdio de temas, comandos e editores abertos; o resto vira uma pesquisa no Google. Pesquisar no texto dos arquivos do projeto continua sendo **Ctrl+Shift+F**.
+
+## Verificação de recursos e visualização de shaders
+
+- Ao abrir a pasta, suas imagens e sons são verificados (*Exibir › Recursos: verificar tamanhos e resoluções* verifica de novo): arquivos acima do tamanho recomendado para celular e web, imagens com mais de 2048 pixels de lado e, em projetos Unity, Godot ou Unreal e pastas textures / sprites, texturas cujos lados não são potência de dois. Eles aparecem em Problemas com um botão **Compactar**: imagens são reduzidas (para potências de dois, se isso foi relatado) e recodificadas; sons são recodificados com o ffmpeg, se instalado. O original fica guardado na pasta de dados do RYTE (asset-backups). Os limites ficam em *Configurações › Recursos*.
+- **Visualização de shaders**: ▶ em um arquivo .frag, .glsl, .hlsl, .fx ou .shader do Unity (ou *Exibir › Shader: abrir visualização ao vivo*) o desenha ao lado do editor e redesenha enquanto você digita. Alterne entre esfera, cubo e sprite, uma textura xadrez, UV ou alfa (ou sua própria imagem), uma luz de visualização, a rotação e o fundo; erros de compilação aparecem por cima. Funcionam GLSL, `mainImage` do Shadertoy, HLSL e programas de fragmento ShaderLab: HLSL e ShaderLab são traduzidos para GLSL, com os padrões de Properties, `_Time` e a textura conectados. Arquivos include do motor (funções UnityCG e afins) não estão disponíveis, e todas as texturas usam a da visualização.
+
 # Workbench e layout
 
 A janela é formada por painéis arredondados:

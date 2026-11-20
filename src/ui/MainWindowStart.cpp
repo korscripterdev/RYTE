@@ -1,0 +1,423 @@
+// New project, the RYTE launcher, single-file mode ("undefined project") and the first-run setup wizard.
+#include "ui/MainWindow.h"
+
+#include "core/I18n.h"
+#include "editor/CodeEditor.h"
+#include "editor/CodeEditorTab.h"
+#include "editor/EditorTab.h"
+#include "editor/RegexTester.h"
+#include "reverse/CompilerView.h"
+#include "core/Keybindings.h"
+#include "core/Settings.h"
+#include "core/Workspace.h"
+#include "theme/ThemeManager.h"
+#include "ui/CommandPalette.h"
+#include "ui/MainWindowPanels.h"
+#include "ui/Toast.h"
+
+#include <QApplication>
+#include <QComboBox>
+#include <QDesktopServices>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QDir>
+#include <QFileDialog>
+#include <QFileInfo>
+#include <QFontComboBox>
+#include <QFormLayout>
+#include <QInputDialog>
+#include <QLabel>
+#include <QMenu>
+#include <QPointer>
+#include <QProcess>
+#include <QPushButton>
+#include <QSettings>
+#include <QSpinBox>
+#include <QStackedWidget>
+#include <QTabWidget>
+#include <QUrl>
+#include <QUrlQuery>
+#include <QVBoxLayout>
+
+namespace {
+
+// Keyboard presets for the setup wizard: command id → keys ("" removes the key). VS Code is
+// RYTE's own default, so choosing it resets these commands.
+struct PresetKey {
+	const char *command;
+	const char *keys;
+};
+const PresetKey kJetBrains[] = {
+	{ "Command Palette…", "Ctrl+Shift+A" }, { "Quick Open File…", "Ctrl+Shift+N" }, { "New Window", "" }, { "Go to Definition", "Ctrl+B" },
+	{ "Rename Symbol", "Shift+F6" }, { "Format Document", "Ctrl+Alt+L" }, { "Copy Line Down", "Ctrl+D" }, { "Delete Line", "Ctrl+Y" },
+	{ "Open Recent…", "Ctrl+E" }, { "Go to Symbol in Editor…", "Ctrl+F12" }, { "Run Without Debugging", "Shift+F10" },
+	{ "Start Debugging / Continue", "Shift+F9" },
+};
+const PresetKey kSublime[] = {
+	{ "Copy Line Down", "Ctrl+Shift+D" }, { "Delete Line", "Ctrl+Shift+K" }, { "Select Line", "Ctrl+L" }, { "Go to Symbol in Editor…", "Ctrl+R" },
+	{ "Open Recent…", "" },
+};
+
+void applyKeyPreset(const QString &preset)
+{
+	QSet<QString> touched;
+	for (const PresetKey &k : kJetBrains) {
+		touched.insert(QString::fromUtf8(k.command));
+	}
+	for (const PresetKey &k : kSublime) {
+		touched.insert(QString::fromUtf8(k.command));
+	}
+	for (const QString &id : std::as_const(touched)) {
+		Keybindings::reset(id);
+	}
+	const auto apply = [](const PresetKey *begin, const PresetKey *end) {
+		for (const PresetKey *k = begin; k != end; ++k) {
+			const QString keys = QString::fromUtf8(k->keys);
+			Keybindings::setKeys(QString::fromUtf8(k->command), keys.isEmpty() ? QList<QKeySequence>() : QList<QKeySequence> { QKeySequence(keys) });
+		}
+	};
+	if (preset == QLatin1String("jetbrains")) {
+		apply(std::begin(kJetBrains), std::end(kJetBrains));
+	} else if (preset == QLatin1String("sublime")) {
+		apply(std::begin(kSublime), std::end(kSublime));
+	}
+}
+
+} // namespace
+
+void MainWindow::buildStartCommands(QMenu *file, QMenu *view, QMenu *help)
+{
+	addCommand(file, QT_TR_NOOP("New Project…"), QKeySequence(), [this] { newProject(); }, QStringLiteral("folder"));
+	addCommand(file, QT_TR_NOOP("Leave Single-File Mode"), QKeySequence(), [this] { leaveSingleFileMode(); });
+	addCommand(view, QT_TR_NOOP("RYTE Launcher…"), QKeySequence(tr("Ctrl+Alt+Shift+T")), [this] { openLauncher(); }, QStringLiteral("search"));
+	addCommand(view, QT_TR_NOOP("Assets: Check Sizes and Resolutions"), QKeySequence(), [this] {
+		checkAssets();
+		showBottomTab(ProblemsTab);
+	}, QStringLiteral("image"));
+	addCommand(view, QT_TR_NOOP("Shader: Open Live Preview"), QKeySequence(), [this] { openShaderPreview(); }, QStringLiteral("eye"));
+	addCommand(view, QT_TR_NOOP("C/C++: Show Assembly"), QKeySequence(), [this] { openCompilerView(0); }, QStringLiteral("cpu"));
+	addCommand(view, QT_TR_NOOP("C/C++: Show Memory Layout"), QKeySequence(), [this] { openCompilerView(1); }, QStringLiteral("cpu"));
+	addCommand(view, QT_TR_NOOP("Regex Tester"), QKeySequence(), [this] {
+		auto *code = currentCodeTab();
+		const QString selected = code ? code->editor()->textCursor().selectedText() : QString();
+		addTab(new RegexTester(selected.contains(QChar::ParagraphSeparator) ? QString() : selected, QString(), m_activeGroup));
+	}, QStringLiteral("search"));
+	addCommand(help, QT_TR_NOOP("Setup Wizard…"), QKeySequence(), [this] { runSetupWizard(); }, QStringLiteral("settings"));
+}
+
+void MainWindow::openCompilerView(int page)
+{
+	auto *code = currentCodeTab();
+	static const QStringList suffixes { QStringLiteral("c"), QStringLiteral("h"), QStringLiteral("cc"), QStringLiteral("cpp"), QStringLiteral("cxx"),
+		QStringLiteral("hpp"), QStringLiteral("hh"), QStringLiteral("hxx"), QStringLiteral("c++") };
+	if (!code || !suffixes.contains(QFileInfo(code->filePath()).suffix().toLower())) {
+		notify(tr("Open a C or C++ file first"), Toast::Warning);
+		return;
+	}
+	for (EditorTab *tab : allTabs()) {
+		if (auto *view = qobject_cast<CompilerView *>(tab); view && view->filePath() == code->filePath()) {
+			view->showPage(page);
+			if (QTabWidget *g = groupOf(view)) {
+				g->setCurrentWidget(view);
+			}
+			return;
+		}
+	}
+	// Beside the code, like the shader and HTML previews.
+	const int index = int(m_groups.indexOf(m_activeGroup));
+	QTabWidget *target = index + 1 < m_groups.size() ? m_groups.at(index + 1)
+		: m_groups.size() >= qMax(1, Settings::intValue("workbench.editor.maxGroups")) ? m_groups.last() : createGroup();
+	addTab(new CompilerView(code, page, target), true, target);
+}
+
+void MainWindow::newProject()
+{
+	if (singleFileBlocks({})) {
+		return;
+	}
+	const QString parent = QFileDialog::getExistingDirectory(this, tr("New Project: Choose Where to Create It"),
+		m_root.isEmpty() ? QDir::homePath() : QFileInfo(m_root).absolutePath());
+	if (parent.isEmpty()) {
+		return;
+	}
+	bool ok = false;
+	const QString name = QInputDialog::getText(this, tr("New Project"), tr("Project folder name:"), QLineEdit::Normal, QStringLiteral("my-project"), &ok).trimmed();
+	if (!ok || name.isEmpty()) {
+		return;
+	}
+	if (name.contains(QLatin1Char('/')) || name.contains(QLatin1Char('\\')) || name == QLatin1String(".") || name == QLatin1String("..")) {
+		notify(tr("A project name can't contain / or \\"), Toast::Warning);
+		return;
+	}
+	const QString path = QDir(parent).filePath(name);
+	if (QFileInfo::exists(path)) {
+		notify(tr("%1 already exists").arg(QDir::toNativeSeparators(path)), Toast::Warning);
+		return;
+	}
+	if (!QDir().mkpath(path)) {
+		notify(tr("Could not create %1").arg(QDir::toNativeSeparators(path)), Toast::Error);
+		return;
+	}
+	openFolder(path);
+}
+
+// ---------------------------------------------------------------------------
+// Launcher: every place in RYTE (commands, settings, themes, open editors) in one search,
+// plus a web search.
+// ---------------------------------------------------------------------------
+
+void MainWindow::openLauncher()
+{
+	QList<PaletteItem> items;
+	for (EditorTab *tab : allTabs()) {
+		QPointer<EditorTab> t(tab);
+		items << PaletteItem { tab->title(), tr("Open editor"), tab->iconName(), [this, t] {
+			if (t) {
+				if (QTabWidget *g = groupOf(t)) {
+					setActiveGroup(g);
+					g->setCurrentWidget(t);
+				}
+			}
+		} };
+	}
+	items << PaletteItem { tr("Theme Studio"), tr("Appearance"), QStringLiteral("palette"), [this] { openThemeStudio(); } };
+	const QString current = RYTE_THEME.theme().id;
+	for (const Theme &t : RYTE_THEME.availableThemes()) {
+		items << PaletteItem { tr("Theme: %1").arg(t.name), t.id == current ? tr("current") : tr("Appearance"), QStringLiteral("palette"),
+			[t] { RYTE_THEME.setTheme(t, true); } };
+	}
+	for (const Settings::Definition &def : Settings::definitions()) {
+		const QString key = def.key;
+		items << PaletteItem { Settings::displayTitle(def), tr("Setting · %1").arg(Settings::displayCategory(def.category)), QStringLiteral("settings"),
+			[this, key] { openSettingsAt(key); }, def.title == Settings::displayTitle(def) ? key : def.title + QLatin1Char(' ') + key };
+	}
+	for (PaletteItem item : commandItems()) {
+		item.detail = item.detail.isEmpty() ? tr("Command") : tr("Command · %1").arg(item.detail);
+		items << item;
+	}
+	m_palette->openDynamic(tr("Search RYTE: settings, themes, commands, open editors, or the web"), [items](const QString &query, auto done) {
+		QList<PaletteItem> list = items;
+		const QString q = query.trimmed();
+		if (!q.isEmpty()) {
+			// Always matches its own query, so it is there when nothing in RYTE is.
+			list << PaletteItem { tr("Search Google for “%1”").arg(q), tr("Web"), QStringLiteral("globe"), [q] {
+				QUrl url(QStringLiteral("https://www.google.com/search"));
+				QUrlQuery params;
+				params.addQueryItem(QStringLiteral("q"), q);
+				url.setQuery(params);
+				QDesktopServices::openUrl(url);
+			} };
+		}
+		done(list);
+	});
+}
+
+// ---------------------------------------------------------------------------
+// Single-file mode: a file opened on its own (no folder) is edited in isolation; opening or
+// dropping anything else is refused until the mode is left.
+// ---------------------------------------------------------------------------
+
+bool MainWindow::shouldStartSingleFile(const QStringList &paths) const
+{
+	if (!m_singleFile.isEmpty() || paths.size() != 1 || !m_root.isEmpty() || !Workspace::paths().isEmpty()
+		|| !Settings::boolValue("workbench.singleFileMode")) {
+		return false;
+	}
+	const QFileInfo fi(paths.first());
+	if (!fi.isFile() || Workspace::isWorkspaceFile(fi.absoluteFilePath())) {
+		return false;
+	}
+	for (EditorTab *tab : allTabs()) {
+		if (!tab->filePath().isEmpty()) {
+			return false; // the window is already editing something
+		}
+	}
+	return true;
+}
+
+void MainWindow::startSingleFileMode(const QString &path)
+{
+	m_singleFile = QFileInfo(path).absoluteFilePath();
+	updateLayoutButtons();
+	notify(tr("Undefined project: only %1 can be edited in this window.").arg(QFileInfo(path).fileName()), Toast::Info,
+		{ { tr("Leave Single-File Mode"), [this] { leaveSingleFileMode(); } } });
+}
+
+void MainWindow::leaveSingleFileMode()
+{
+	if (m_singleFile.isEmpty()) {
+		notify(tr("This window is not in single-file mode"));
+		return;
+	}
+	m_singleFile.clear();
+	updateLayoutButtons();
+	notify(tr("Single-file mode is off: other files and folders can be opened again."));
+}
+
+bool MainWindow::singleFileBlocks(const QStringList &paths)
+{
+	if (m_singleFile.isEmpty()) {
+		return false;
+	}
+	QStringList others;
+	for (const QString &p : paths) {
+		if (QFileInfo(p).absoluteFilePath() != m_singleFile) {
+			others << p;
+		}
+	}
+	if (!paths.isEmpty() && others.isEmpty()) {
+		return false; // the file itself
+	}
+	QList<Toast::Action> actions { { tr("Leave Single-File Mode"), [this] { leaveSingleFileMode(); } } };
+	if (!others.isEmpty()) {
+		actions << Toast::Action { tr("Open in a New Window"), [others] {
+			QProcess::startDetached(QCoreApplication::applicationFilePath(), QStringList { QStringLiteral("--new-window") } + others);
+		} };
+	}
+	notify(tr("Single-file mode: this window only edits %1.").arg(QFileInfo(m_singleFile).fileName()), Toast::Warning, actions);
+	return true;
+}
+
+// ---------------------------------------------------------------------------
+// Setup wizard: shown once on the first launch, and from Help › Setup Wizard….
+// ---------------------------------------------------------------------------
+
+void MainWindow::maybeRunFirstLaunchSetup()
+{
+	QSettings state;
+	if (state.value(QStringLiteral("onboarding/done")).toBool()) {
+		return;
+	}
+	state.setValue(QStringLiteral("onboarding/done"), true);
+	// Someone who already used RYTE (settings saved, or a language picked) is not new.
+	if (QFileInfo(Settings::filePath()).size() > 4 || state.contains(QStringLiteral("ui/language"))) {
+		return;
+	}
+	runSetupWizard();
+}
+
+void MainWindow::runSetupWizard()
+{
+	QDialog dialog(this);
+	dialog.setWindowTitle(tr("Welcome to RYTE"));
+	dialog.setMinimumWidth(520);
+	auto *layout = new QVBoxLayout(&dialog);
+	auto *step = new QLabel(&dialog);
+	step->setObjectName(QStringLiteral("Muted"));
+	auto *pages = new QStackedWidget(&dialog);
+	layout->addWidget(step);
+	layout->addWidget(pages, 1);
+
+	const auto page = [&](const QString &title, const QString &text) {
+		auto *w = new QWidget(pages);
+		auto *v = new QVBoxLayout(w);
+		v->setContentsMargins(0, 8, 0, 8);
+		auto *heading = new QLabel(title, w);
+		heading->setObjectName(QStringLiteral("Heading"));
+		auto *body = new QLabel(text, w);
+		body->setWordWrap(true);
+		v->addWidget(heading);
+		v->addWidget(body);
+		auto *form = new QFormLayout;
+		v->addLayout(form);
+		v->addStretch(1);
+		pages->addWidget(w);
+		return form;
+	};
+
+	// 1. Display language
+	QFormLayout *f1 = page(tr("Display Language"), tr("The language of menus and messages. It takes effect after RYTE restarts."));
+	auto *language = new QComboBox(&dialog);
+	language->addItem(tr("Same as the system"), QString());
+	for (const QString &code : I18n::availableLanguages()) {
+		language->addItem(I18n::displayName(code), code);
+	}
+	language->setCurrentIndex(qMax(0, language->findData(I18n::configuredLanguage())));
+	f1->addRow(tr("Language:"), language);
+
+	// 2. Theme (applied while choosing)
+	QFormLayout *f2 = page(tr("Theme"), tr("Colors of the whole window. You can make your own later in the Theme Studio."));
+	auto *theme = new QComboBox(&dialog);
+	const QList<Theme> themes = RYTE_THEME.availableThemes();
+	for (const Theme &t : themes) {
+		theme->addItem(t.name, t.id);
+	}
+	theme->setCurrentIndex(qMax(0, theme->findData(RYTE_THEME.theme().id)));
+	const Theme before = RYTE_THEME.theme();
+	QObject::connect(theme, &QComboBox::currentIndexChanged, &dialog, [theme, themes] {
+		for (const Theme &t : themes) {
+			if (t.id == theme->currentData().toString()) {
+				RYTE_THEME.setTheme(t, false, true);
+			}
+		}
+	});
+	f2->addRow(tr("Theme:"), theme);
+
+	// 3. Font
+	QFormLayout *f3 = page(tr("Editor Font"), tr("The font and size for code."));
+	auto *font = new QFontComboBox(&dialog);
+	font->setFontFilters(QFontComboBox::MonospacedFonts);
+	const QString family = Settings::stringValue("editor.fontFamily");
+	font->setCurrentFont(QFont(family.isEmpty() ? RYTE_THEME.editorFont().family() : family));
+	auto *size = new QSpinBox(&dialog);
+	size->setRange(8, 40);
+	size->setValue(Settings::intValue("editor.fontSize") > 0 ? Settings::intValue("editor.fontSize") : RYTE_THEME.theme().editorFontSize);
+	f3->addRow(tr("Font:"), font);
+	f3->addRow(tr("Size:"), size);
+
+	// 4. Keyboard shortcuts
+	QFormLayout *f4 = page(tr("Keyboard Shortcuts"), tr("Start from the keys you already know. Every key can still be changed in Keyboard Shortcuts."));
+	auto *keys = new QComboBox(&dialog);
+	keys->addItem(tr("VS Code (RYTE's default)"), QStringLiteral("vscode"));
+	keys->addItem(tr("JetBrains (IntelliJ, Android Studio, CLion)"), QStringLiteral("jetbrains"));
+	keys->addItem(tr("Sublime Text"), QStringLiteral("sublime"));
+	keys->setCurrentIndex(qMax(0, keys->findData(QSettings().value(QStringLiteral("onboarding/keys")).toString())));
+	f4->addRow(tr("Keys:"), keys);
+
+	auto *buttons = new QDialogButtonBox(&dialog);
+	QPushButton *skip = buttons->addButton(tr("Skip"), QDialogButtonBox::RejectRole);
+	QPushButton *back = buttons->addButton(tr("Back"), QDialogButtonBox::ActionRole);
+	QPushButton *next = buttons->addButton(tr("Next"), QDialogButtonBox::AcceptRole);
+	next->setDefault(true);
+	layout->addWidget(buttons);
+	const auto update = [&] {
+		const int i = pages->currentIndex();
+		step->setText(tr("Step %1 of %2").arg(i + 1).arg(pages->count()));
+		back->setEnabled(i > 0);
+		next->setText(i == pages->count() - 1 ? tr("Start Using RYTE") : tr("Next"));
+	};
+	QObject::connect(back, &QPushButton::clicked, &dialog, [&] {
+		pages->setCurrentIndex(pages->currentIndex() - 1);
+		update();
+	});
+	QObject::connect(next, &QPushButton::clicked, &dialog, [&] {
+		if (pages->currentIndex() < pages->count() - 1) {
+			pages->setCurrentIndex(pages->currentIndex() + 1);
+			update();
+		} else {
+			dialog.accept();
+		}
+	});
+	QObject::connect(skip, &QPushButton::clicked, &dialog, &QDialog::reject);
+	update();
+
+	if (dialog.exec() != QDialog::Accepted) {
+		RYTE_THEME.setTheme(before, false); // the preview only
+		return;
+	}
+	const QString lang = language->currentData().toString();
+	const bool languageChanged = lang != I18n::configuredLanguage();
+	I18n::setConfiguredLanguage(lang);
+	for (const Theme &t : themes) {
+		if (t.id == theme->currentData().toString()) {
+			RYTE_THEME.setTheme(t, true);
+		}
+	}
+	Settings::setValue(QStringLiteral("editor.fontFamily"), font->currentFont().family());
+	Settings::setValue(QStringLiteral("editor.fontSize"), size->value());
+	QSettings().setValue(QStringLiteral("onboarding/keys"), keys->currentData().toString());
+	applyKeyPreset(keys->currentData().toString());
+	if (languageChanged) {
+		notify(tr("The new language is used after RYTE restarts."), Toast::Info);
+	}
+}

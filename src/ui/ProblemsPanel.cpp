@@ -1,11 +1,17 @@
 #include "ui/ProblemsPanel.h"
 
+#include "project/AssetCheck.h"
+
 #include "theme/ThemeManager.h"
 
 #include <QApplication>
 #include <QClipboard>
 #include <QDir>
 #include <QMenu>
+#include <QTimer>
+#include <QToolButton>
+#include <QLabel>
+#include <QHBoxLayout>
 #include <QFileInfo>
 
 ProblemsPanel::ProblemsPanel(QWidget *parent)
@@ -48,7 +54,14 @@ void ProblemsPanel::setDiagnostics(const QString &path, const QList<LspDiagnosti
 	} else {
 		m_diagnostics.insert(path, diagnostics);
 	}
-	rebuild();
+	// Many files can report at once (a folder scan); draw the tree once they are all in.
+	if (!m_rebuildQueued) {
+		m_rebuildQueued = true;
+		QTimer::singleShot(0, this, [this] {
+			m_rebuildQueued = false;
+			rebuild();
+		});
+	}
 }
 
 int ProblemsPanel::errorCount() const
@@ -123,6 +136,26 @@ void ProblemsPanel::rebuild()
 		file->setText(0, QStringLiteral("%1   %2").arg(QFileInfo(it.key()).fileName(), shown));
 		file->setIcon(0, RYTE_THEME.icon(QStringLiteral("file-code")));
 		file->setExpanded(true);
+		bool asset = false;
+		for (const LspDiagnostic &d : it.value()) {
+			asset = asset || d.source == AssetCheck::kSource;
+		}
+		if (asset) {
+			// One click from the warning to a smaller file.
+			auto *row = new QWidget(this);
+			auto *h = new QHBoxLayout(row);
+			h->setContentsMargins(0, 0, 4, 0);
+			auto *label = new QLabel(file->text(0), row);
+			auto *compress = new QToolButton(row);
+			compress->setText(tr("Compress"));
+			compress->setToolTip(tr("Shrink this file now; the original is kept as a backup"));
+			const QString path = it.key();
+			connect(compress, &QToolButton::clicked, this, [this, path] { emit compressRequested(path); });
+			h->addWidget(label, 1);
+			h->addWidget(compress);
+			file->setText(0, QString());
+			setItemWidget(file, 0, row);
+		}
 		for (const LspDiagnostic &d : it.value()) {
 			if (!isShown(it.key(), d)) {
 				continue;

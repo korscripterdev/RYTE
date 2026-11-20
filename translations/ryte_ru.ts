@@ -675,6 +675,41 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>AssetCheck</name>
+        <message>
+            <source>Image is %1, over the %2 recommended for mobile and the web</source>
+            <translation>Изображение весит %1 — больше рекомендованных для мобильных и веба %2</translation>
+        </message>
+        <message>
+            <source>Image is %1×%2, larger than %3 pixels on a side</source>
+            <translation>Изображение %1×%2 — сторона больше %3 пикселей</translation>
+        </message>
+        <message>
+            <source>Texture is %1×%2; sides that are a power of two (e.g. %3×%4) load and mipmap better</source>
+            <translation>Текстура %1×%2; стороны степени двойки (например, %3×%4) лучше загружаются и работают с mip-картами</translation>
+        </message>
+        <message>
+            <source>Sound is %1, over the %2 recommended for mobile and the web</source>
+            <translation>Звук весит %1 — больше рекомендованных для мобильных и веба %2</translation>
+        </message>
+        <message>
+            <source>RYTE can't write %1 files</source>
+            <translation>RYTE не умеет записывать файлы %1</translation>
+        </message>
+        <message>
+            <source>Already as small as RYTE can make it without changing the file type (%1)</source>
+            <translation>Меньше без смены типа файла сделать нельзя (%1)</translation>
+        </message>
+        <message>
+            <source>Could not replace the file</source>
+            <translation>Не удалось заменить файл</translation>
+        </message>
+        <message>
+            <source>%1: %2×%3, %4 → %5×%6, %7 (original kept in %8)</source>
+            <translation>%1: %2×%3, %4 → %5×%6, %7 (оригинал сохранён в %8)</translation>
+        </message>
+    </context>
+    <context>
         <name>BinaryNotice</name>
         <message>
             <source>This file is not displayed in the text editor because it is either binary or uses an unsupported text encoding.</source>
@@ -1427,6 +1462,89 @@ Undo them anyway?</source>
         <message>
             <source>Go to line %1</source>
             <translation>Перейти к строке %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>CompilerView</name>
+        <message>
+            <source>Byte %1: padding</source>
+            <translation>Байт %1: выравнивание</translation>
+        </message>
+        <message>
+            <source>Byte %1: %2 %3 (offset %4, %5 bytes)</source>
+            <translation>Байт %1: %2 %3 (смещение %4, %5 байт)</translation>
+        </message>
+        <message>
+            <source>Compiler options, e.g. -O0, -O3, -march=native</source>
+            <translation>Параметры компилятора, например -O0, -O3, -march=native</translation>
+        </message>
+        <message>
+            <source>Options:</source>
+            <translation>Параметры:</translation>
+        </message>
+        <message>
+            <source>Assembly</source>
+            <translation>Ассемблер</translation>
+        </message>
+        <message>
+            <source>Memory Layout</source>
+            <translation>Раскладка в памяти</translation>
+        </message>
+        <message>
+            <source>Compiler: %1</source>
+            <translation>Компилятор: %1</translation>
+        </message>
+        <message>
+            <source>No C / C++ compiler was found (cc, clang or gcc). Install Xcode's command-line tools, build-essential, or LLVM.</source>
+            <translation>Компилятор C / C++ (cc, clang или gcc) не найден. Установите инструменты командной строки Xcode, build-essential или LLVM.</translation>
+        </message>
+        <message>
+            <source>Compiling…</source>
+            <translation>Компиляция…</translation>
+        </message>
+        <message>
+            <source>Compile error</source>
+            <translation>Ошибка компиляции</translation>
+        </message>
+        <message>
+            <source>The memory layout comes from clang, which was not found.</source>
+            <translation>Раскладку в памяти даёт clang, но он не найден.</translation>
+        </message>
+        <message>
+            <source>(no code: write a function)</source>
+            <translation>(нет кода: напишите функцию)</translation>
+        </message>
+        <message>
+            <source>No struct, class or union is defined here (or the file does not compile).</source>
+            <translation>Здесь нет struct, class или union (или файл не компилируется).</translation>
+        </message>
+        <message>
+            <source>&lt;b&gt;%1 %2&lt;/b&gt; — sizeof %3, align %4</source>
+            <translation>&lt;b&gt;%1 %2&lt;/b&gt; — sizeof %3, выравнивание %4</translation>
+        </message>
+        <message>
+            <source>, &lt;span style='color:%1'&gt;%2 bytes of padding (%3%)&lt;/span&gt;</source>
+            <translation>, &lt;span style='color:%1'&gt;%2 байт выравнивания (%3%)&lt;/span&gt;</translation>
+        </message>
+        <message>
+            <source> · ordering the fields from largest to smallest alignment makes it %1 bytes</source>
+            <translation> · если упорядочить поля по убыванию выравнивания, будет %1 байт</translation>
+        </message>
+        <message>
+            <source>Offset</source>
+            <translation>Смещение</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Размер</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>Тип</translation>
+        </message>
+        <message>
+            <source>Field</source>
+            <translation>Поле</translation>
         </message>
     </context>
     <context>
@@ -4911,6 +5029,10 @@ Decimal: %3</source>
             <translation>Поиск файлов (Ctrl+P) — команды через Ctrl+Shift+P</translation>
         </message>
         <message>
+            <source>RYTE Launcher: settings, themes, commands, open editors, the web (Ctrl+Alt+Shift+T)</source>
+            <translation>Лаунчер RYTE: настройки, темы, команды, открытые редакторы, веб (Ctrl+Alt+Shift+T)</translation>
+        </message>
+        <message>
             <source>Customize Layout…</source>
             <translation>Настроить макет…</translation>
         </message>
@@ -4933,6 +5055,10 @@ Decimal: %3</source>
         <message>
             <source>%1 (Workspace)</source>
             <translation>%1 (рабочая область)</translation>
+        </message>
+        <message>
+            <source>Undefined Project · %1</source>
+            <translation>Неопределённый проект · %1</translation>
         </message>
         <message>
             <source>Visibility</source>
@@ -7261,6 +7387,14 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Compare With</source>
             <translation>Сравнить с</translation>
+        </message>
+        <message>
+            <source>Open a shader file (.frag, .glsl, .hlsl, .shader …) to preview it</source>
+            <translation>Откройте файл шейдера (.frag, .glsl, .hlsl, .shader …) для предпросмотра</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no shader preview (it needs Qt WebEngine)</source>
+            <translation>В этой сборке RYTE нет предпросмотра шейдеров (нужен Qt WebEngine)</translation>
         </message>
         <message>
             <source>Open a Markdown, HTML, CSV or JSON file to preview it</source>
@@ -10207,6 +10341,30 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>%1: %2</translation>
         </message>
         <message>
+            <source>Compressing sounds needs ffmpeg (https://ffmpeg.org; Homebrew: brew install ffmpeg, Windows: winget install ffmpeg).</source>
+            <translation>Для сжатия звука нужен ffmpeg (https://ffmpeg.org; Homebrew: brew install ffmpeg, Windows: winget install ffmpeg).</translation>
+        </message>
+        <message>
+            <source>Compressing %1…</source>
+            <translation>Сжатие %1…</translation>
+        </message>
+        <message>
+            <source>ffmpeg could not compress %1</source>
+            <translation>ffmpeg не удалось сжать %1</translation>
+        </message>
+        <message>
+            <source>%1 is already as small as it gets in this format</source>
+            <translation>%1 уже минимального размера в этом формате</translation>
+        </message>
+        <message>
+            <source>Could not replace %1</source>
+            <translation>Не удалось заменить %1</translation>
+        </message>
+        <message>
+            <source>%1: %2 → %3 (original kept in %4)</source>
+            <translation>%1: %2 → %3 (оригинал сохранён в %4)</translation>
+        </message>
+        <message>
             <source>Refresh</source>
             <translation>Обновить</translation>
         </message>
@@ -11403,18 +11561,6 @@ Max: %4</source>
             <translation>ИИ: выбрать модель встроенных предложений…</translation>
         </message>
         <message>
-            <source>binary</source>
-            <translation>двоичный</translation>
-        </message>
-        <message>
-            <source>No changes</source>
-            <translation>Нет изменений</translation>
-        </message>
-        <message>
-            <source>Switch Branch…</source>
-            <translation>Переключить ветку…</translation>
-        </message>
-        <message>
             <source>Completion: Show Engine Status</source>
             <translation>Автодополнение: состояние движка</translation>
         </message>
@@ -11437,6 +11583,206 @@ Max: %4</source>
         <message>
             <source>Toggle Autocomplete</source>
             <translation>Переключить автодополнение</translation>
+        </message>
+        <message>
+            <source>New Project…</source>
+            <translation>Новый проект…</translation>
+        </message>
+        <message>
+            <source>Leave Single-File Mode</source>
+            <translation>Выйти из режима одного файла</translation>
+        </message>
+        <message>
+            <source>RYTE Launcher…</source>
+            <translation>Лаунчер RYTE…</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+Shift+T</source>
+            <translation>Ctrl+Alt+Shift+T</translation>
+        </message>
+        <message>
+            <source>Assets: Check Sizes and Resolutions</source>
+            <translation>Ресурсы: проверить размеры и разрешения</translation>
+        </message>
+        <message>
+            <source>Shader: Open Live Preview</source>
+            <translation>Шейдер: открыть живой предпросмотр</translation>
+        </message>
+        <message>
+            <source>C/C++: Show Assembly</source>
+            <translation>C/C++: показать ассемблер</translation>
+        </message>
+        <message>
+            <source>C/C++: Show Memory Layout</source>
+            <translation>C/C++: показать раскладку в памяти</translation>
+        </message>
+        <message>
+            <source>Regex Tester</source>
+            <translation>Тестер регулярных выражений</translation>
+        </message>
+        <message>
+            <source>Setup Wizard…</source>
+            <translation>Мастер настройки…</translation>
+        </message>
+        <message>
+            <source>Open a C or C++ file first</source>
+            <translation>Сначала откройте файл C или C++</translation>
+        </message>
+        <message>
+            <source>New Project: Choose Where to Create It</source>
+            <translation>Новый проект: выберите, где создать</translation>
+        </message>
+        <message>
+            <source>New Project</source>
+            <translation>Новый проект</translation>
+        </message>
+        <message>
+            <source>Project folder name:</source>
+            <translation>Имя папки проекта:</translation>
+        </message>
+        <message>
+            <source>A project name can't contain / or \</source>
+            <translation>Имя проекта не может содержать / или \</translation>
+        </message>
+        <message>
+            <source>%1 already exists</source>
+            <translation>%1 уже существует</translation>
+        </message>
+        <message>
+            <source>Open editor</source>
+            <translation>Открытый редактор</translation>
+        </message>
+        <message>
+            <source>Appearance</source>
+            <translation>Внешний вид</translation>
+        </message>
+        <message>
+            <source>Theme: %1</source>
+            <translation>Тема: %1</translation>
+        </message>
+        <message>
+            <source>Setting · %1</source>
+            <translation>Настройка · %1</translation>
+        </message>
+        <message>
+            <source>Command · %1</source>
+            <translation>Команда · %1</translation>
+        </message>
+        <message>
+            <source>Search RYTE: settings, themes, commands, open editors, or the web</source>
+            <translation>Поиск в RYTE: настройки, темы, команды, открытые редакторы или веб</translation>
+        </message>
+        <message>
+            <source>Search Google for “%1”</source>
+            <translation>Искать «%1» в Google</translation>
+        </message>
+        <message>
+            <source>Web</source>
+            <translation>Веб</translation>
+        </message>
+        <message>
+            <source>Undefined project: only %1 can be edited in this window.</source>
+            <translation>Неопределённый проект: в этом окне можно редактировать только %1.</translation>
+        </message>
+        <message>
+            <source>This window is not in single-file mode</source>
+            <translation>Это окно не в режиме одного файла</translation>
+        </message>
+        <message>
+            <source>Single-file mode is off: other files and folders can be opened again.</source>
+            <translation>Режим одного файла выключен: снова можно открывать другие файлы и папки.</translation>
+        </message>
+        <message>
+            <source>Open in a New Window</source>
+            <translation>Открыть в новом окне</translation>
+        </message>
+        <message>
+            <source>Single-file mode: this window only edits %1.</source>
+            <translation>Режим одного файла: в этом окне редактируется только %1.</translation>
+        </message>
+        <message>
+            <source>Welcome to RYTE</source>
+            <translation>Добро пожаловать в RYTE</translation>
+        </message>
+        <message>
+            <source>Display Language</source>
+            <translation>Язык интерфейса</translation>
+        </message>
+        <message>
+            <source>The language of menus and messages. It takes effect after RYTE restarts.</source>
+            <translation>Язык меню и сообщений. Применяется после перезапуска RYTE.</translation>
+        </message>
+        <message>
+            <source>Same as the system</source>
+            <translation>Как в системе</translation>
+        </message>
+        <message>
+            <source>Language:</source>
+            <translation>Язык:</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>Тема</translation>
+        </message>
+        <message>
+            <source>Colors of the whole window. You can make your own later in the Theme Studio.</source>
+            <translation>Цвета всего окна. Позже можно создать свою тему в Студии тем.</translation>
+        </message>
+        <message>
+            <source>Theme:</source>
+            <translation>Тема:</translation>
+        </message>
+        <message>
+            <source>Editor Font</source>
+            <translation>Шрифт редактора</translation>
+        </message>
+        <message>
+            <source>The font and size for code.</source>
+            <translation>Шрифт и размер для кода.</translation>
+        </message>
+        <message>
+            <source>Font:</source>
+            <translation>Шрифт:</translation>
+        </message>
+        <message>
+            <source>Size:</source>
+            <translation>Размер:</translation>
+        </message>
+        <message>
+            <source>Start from the keys you already know. Every key can still be changed in Keyboard Shortcuts.</source>
+            <translation>Начните с привычных клавиш. Любую из них можно изменить в разделе «Сочетания клавиш».</translation>
+        </message>
+        <message>
+            <source>VS Code (RYTE's default)</source>
+            <translation>VS Code (по умолчанию в RYTE)</translation>
+        </message>
+        <message>
+            <source>JetBrains (IntelliJ, Android Studio, CLion)</source>
+            <translation>JetBrains (IntelliJ, Android Studio, CLion)</translation>
+        </message>
+        <message>
+            <source>Sublime Text</source>
+            <translation>Sublime Text</translation>
+        </message>
+        <message>
+            <source>Keys:</source>
+            <translation>Клавиши:</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Назад</translation>
+        </message>
+        <message>
+            <source>Step %1 of %2</source>
+            <translation>Шаг %1 из %2</translation>
+        </message>
+        <message>
+            <source>Start Using RYTE</source>
+            <translation>Начать работу с RYTE</translation>
+        </message>
+        <message>
+            <source>The new language is used after RYTE restarts.</source>
+            <translation>Новый язык будет использоваться после перезапуска RYTE.</translation>
         </message>
     </context>
     <context>
@@ -11815,6 +12161,14 @@ Max: %4</source>
             <source>Copy All Problems</source>
             <translation>Копировать все проблемы</translation>
         </message>
+        <message>
+            <source>Compress</source>
+            <translation>Сжать</translation>
+        </message>
+        <message>
+            <source>Shrink this file now; the original is kept as a backup</source>
+            <translation>Уменьшить файл сейчас; оригинал сохраняется как резервная копия</translation>
+        </message>
     </context>
     <context>
         <name>ProjectPanel</name>
@@ -12042,6 +12396,85 @@ Requires %1</source>
                 <numerusform>%n ссылки на «%1»</numerusform>
                 <numerusform>%n ссылок на «%1»</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>RegexTester</name>
+        <message>
+            <source>Replacement (\1 or $1 for groups); empty shows no replacement</source>
+            <translation>Замена (\1 или $1 для групп); пусто — без замены</translation>
+        </message>
+        <message>
+            <source>Pattern:</source>
+            <translation>Шаблон:</translation>
+        </message>
+        <message>
+            <source>Replace:</source>
+            <translation>Замена:</translation>
+        </message>
+        <message>
+            <source>Ignore case (i)</source>
+            <translation>Без учёта регистра (i)</translation>
+        </message>
+        <message>
+            <source>^ $ per line (m)</source>
+            <translation>^ $ для каждой строки (m)</translation>
+        </message>
+        <message>
+            <source>. matches newlines (s)</source>
+            <translation>. совпадает с переводом строки (s)</translation>
+        </message>
+        <message>
+            <source>Ignore spaces (x)</source>
+            <translation>Игнорировать пробелы (x)</translation>
+        </message>
+        <message>
+            <source>Type or paste the text to test here.
+alice@example.com, bob@test.com
+2026-11-20 12:34</source>
+            <translation>Введите или вставьте сюда текст для проверки.
+alice@example.com, bob@test.com
+2026-11-20 12:34</translation>
+        </message>
+        <message>
+            <source>Match</source>
+            <translation>Совпадение</translation>
+        </message>
+        <message>
+            <source>Position</source>
+            <translation>Положение</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Текст</translation>
+        </message>
+        <message>
+            <source>The text after replacing appears here.</source>
+            <translation>Здесь появится текст после замены.</translation>
+        </message>
+        <message>
+            <source>&lt;span style='color:%1'&gt;Error at %2: %3&lt;/span&gt;</source>
+            <translation>&lt;span style='color:%1'&gt;Ошибка в позиции %2: %3&lt;/span&gt;</translation>
+        </message>
+        <message>
+            <source>(no match)</source>
+            <translation>(нет совпадения)</translation>
+        </message>
+        <message>
+            <source>First %1 matches</source>
+            <translation>Первые %1 совпадений</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n match(es)</source>
+            <translation>
+                <numerusform>%n совпадение</numerusform>
+                <numerusform>%n совпадения</numerusform>
+                <numerusform>%n совпадений</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Regex Tester</source>
+            <translation>Тестер регулярных выражений</translation>
         </message>
     </context>
     <context>
@@ -15073,6 +15506,62 @@ Requires %1</source>
             <translation>Внешний вид</translation>
         </message>
         <message>
+            <source>Check Assets</source>
+            <translation>Проверять ресурсы</translation>
+        </message>
+        <message>
+            <source>Report images and sounds in the open folder that are too big for mobile and the web, or textures whose sides are not a power of two, in Problems (with a Compress button).</source>
+            <translation>Показывать в «Проблемах» изображения и звуки открытой папки, слишком большие для мобильных и веба, и текстуры со сторонами не степени двойки (с кнопкой «Сжать»).</translation>
+        </message>
+        <message>
+            <source>Largest Image (KB)</source>
+            <translation>Максимальный размер изображения (КБ)</translation>
+        </message>
+        <message>
+            <source>Images bigger than this are reported. 0 turns the size check off.</source>
+            <translation>Сообщать об изображениях больше этого размера. 0 отключает проверку.</translation>
+        </message>
+        <message>
+            <source>Largest Sound (KB)</source>
+            <translation>Максимальный размер звука (КБ)</translation>
+        </message>
+        <message>
+            <source>Sounds bigger than this are reported. 0 turns the size check off.</source>
+            <translation>Сообщать о звуках больше этого размера. 0 отключает проверку.</translation>
+        </message>
+        <message>
+            <source>Largest Image Side (Pixels)</source>
+            <translation>Максимальная сторона изображения (пиксели)</translation>
+        </message>
+        <message>
+            <source>Images wider or taller than this are reported, and Compress scales them down to it. 0 turns it off.</source>
+            <translation>Сообщать об изображениях шире или выше этого; «Сжать» уменьшает их до этого размера. 0 отключает.</translation>
+        </message>
+        <message>
+            <source>Power-of-Two Textures</source>
+            <translation>Текстуры со сторонами степени двойки</translation>
+        </message>
+        <message>
+            <source>Report images whose sides are not a power of two (256, 512, 1024 …). Game Projects checks Unity, Godot and Unreal projects and textures / sprites folders.</source>
+            <translation>Сообщать об изображениях со сторонами не степени двойки (256, 512, 1024 …). «Игровые проекты» проверяет проекты Unity, Godot и Unreal и папки textures / sprites.</translation>
+        </message>
+        <message>
+            <source>Game Projects</source>
+            <translation>Игровые проекты</translation>
+        </message>
+        <message>
+            <source>Every Image</source>
+            <translation>Все изображения</translation>
+        </message>
+        <message>
+            <source>Single-File Mode</source>
+            <translation>Режим одного файла</translation>
+        </message>
+        <message>
+            <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
+            <translation>Если открыть один файл, когда папка не открыта, окно становится неопределённым проектом: редактировать можно только этот файл, а открывать или перетаскивать другие нельзя, пока вы не выйдете из режима (Файл › Выйти из режима одного файла).</translation>
+        </message>
+        <message>
             <source>Color Theme</source>
             <translation>Цветовая тема</translation>
         </message>
@@ -16535,6 +17024,10 @@ Requires %1</source>
         <message>
             <source>Fit large images to the window when opened.</source>
             <translation>Подгоняет большие изображения под окно при открытии.</translation>
+        </message>
+        <message>
+            <source>Assets</source>
+            <translation>Ресурсы</translation>
         </message>
         <message>
             <source>Theme Colors</source>
@@ -18286,6 +18779,13 @@ Requires %1</source>
         <message>
             <source>Recently changed:</source>
             <translation>Недавно изменено:</translation>
+        </message>
+    </context>
+    <context>
+        <name>ShaderPreview</name>
+        <message>
+            <source>Shader %1</source>
+            <translation>Шейдер %1</translation>
         </message>
     </context>
     <context>
@@ -20327,6 +20827,10 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Начало</translation>
         </message>
         <message>
+            <source>New Project…</source>
+            <translation>Новый проект…</translation>
+        </message>
+        <message>
             <source>New File…</source>
             <translation>Новый файл…</translation>
         </message>
@@ -20357,6 +20861,14 @@ Ctrl+Enter выполняет оператор под курсором (или �
         <message>
             <source>Hide Tips</source>
             <translation>Скрыть советы</translation>
+        </message>
+        <message>
+            <source>RYTE Launcher: find any setting or place</source>
+            <translation>Лаунчер RYTE: найти любую настройку или место</translation>
+        </message>
+        <message>
+            <source>Setup Wizard…</source>
+            <translation>Мастер настройки…</translation>
         </message>
         <message>
             <source>What's New in RYTE %1</source>
@@ -20416,6 +20928,10 @@ Ctrl+Enter выполняет оператор под курсором (или �
         <message>
             <source>%1 is not installed</source>
             <translation>%1 не установлено</translation>
+        </message>
+        <message>
+            <source>New Window</source>
+            <translation>Новое окно</translation>
         </message>
     </context>
 </TS>

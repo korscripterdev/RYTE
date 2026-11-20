@@ -17,6 +17,7 @@
 #include <QApplication>
 #include <QCommandLineParser>
 #include <QTimer>
+#include <QProcess>
 #include <QFile>
 #include <QFileInfo>
 #include <QFileOpenEvent>
@@ -236,6 +237,14 @@ int main(int argc, char *argv[])
 	}
 	window.ensureWelcome();
 	window.show();
+#ifdef Q_OS_MACOS
+	// Right-click on the Dock icon: a new, independent window.
+	QMenu dockMenu;
+	dockMenu.addAction(QCoreApplication::translate("main", "New Window"), [] {
+		QProcess::startDetached(QCoreApplication::applicationFilePath(), { QStringLiteral("--new-window") });
+	});
+	dockMenu.setAsDockMenu();
+#endif
 	if (splash) {
 		splash->finish(&window);
 	}
@@ -243,6 +252,8 @@ int main(int argc, char *argv[])
 	QTimer::singleShot(0, &window, [] { ExtensionManager::instance().startup(); });
 	if (testRun) {
 		TestDriver::start(&window);
+	} else {
+		QTimer::singleShot(0, &window, &MainWindow::maybeRunFirstLaunchSetup);
 	}
 	const int code = app.exec();
 	ExtensionManager::instance().shutdown();

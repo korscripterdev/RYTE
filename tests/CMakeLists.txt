@@ -85,9 +85,12 @@ ryte_add_test(tst_ai SOURCES
 # The offline completion engine is its own library (Qt Core only).
 ryte_add_test(tst_completion LIBS ryte_completion)
 
-ryte_add_test(tst_aiactions SOURCES
-	${RYTE_SRC}/ai/AiPermissions.cpp
-	${RYTE_SRC}/ai/AiActions.cpp)
+# tst_aiactions.cpp was removed from the tree; the test comes back when the file does.
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/tst_aiactions.cpp)
+	ryte_add_test(tst_aiactions SOURCES
+		${RYTE_SRC}/ai/AiPermissions.cpp
+		${RYTE_SRC}/ai/AiActions.cpp)
+endif()
 
 ryte_add_test(tst_assets SOURCES
 	${RYTE_SRC}/project/AssetCheck.cpp

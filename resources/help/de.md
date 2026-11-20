@@ -23,6 +23,21 @@ RYTE ist ein nativer Code-Editor. Alles ist eingebaut – es gibt keine Erweiter
 
 Dateien, die größer als *Dateien › Größte zu öffnende Datei* sind, werden nicht als Text geöffnet.
 
+## Workspace Home und .ryproj-Projekte
+
+- **Workspace Home** ist die Startseite: Neues Projekt (Vorlagen: leer, C++ mit CMake, Python, Webseite), Projekt öffnen, Ordner oder Datei öffnen, Letzte Sitzung wiederherstellen, letzte Projekte mit Suche, Einstellungen und Erweiterungen. *Hilfe › Willkommen* zeigt sie wieder.
+- *Einstellungen › Workbench › Start* wählt, was beim Start erscheint: Workspace Home, Letztes Projekt (auch wenn Sitzung wiederherstellen aus ist), Code Studio (leerer Editor) oder Gewähltes Projekt (*Startprojekt*: eine .ryproj, ein Ordner oder eine .code-workspace).
+- Eine **.ryproj**-Datei beschreibt das Projekt für alle Studios: Name, Typ, ID, Ordner für Quellen, Szenen, Assets und Dokumente, Build-Einstellungen je Plattform, Plugins und Abhängigkeiten. Sie ist JSON für die Versionsverwaltung; Layout, KI-Chats und Sicherungen stehen nicht darin, ebenso keine Passwörter, Tokens oder API-Schlüssel (solche Schlüssel werden verworfen). Öffnen per Doppelklick oder *Datei › Projekt öffnen…*. Pfade müssen im Projekt bleiben; eine Datei von einem neueren RYTE wird abgelehnt, eine ältere aktualisiert, das Original bleibt als `.v0.bak`. Ein Projekt zu öffnen führt nichts aus und installiert nichts: genannte Plugins werden nur angezeigt.
+- *Datei › Projekt: .ryproj für diesen Ordner erstellen* macht einen vorhandenen Ordner zum Projekt; nur die neue Datei wird geschrieben.
+
+## Studios
+
+**Code**, **Dev** und **Designer** oben wechseln das Studio (auch *Ansicht › Studio* und die Befehlspalette). Der Wechsel geht zum letzten Tab dieses Studios; nichts wird geschlossen oder neu geladen, Cursor, Zoom und ungespeicherte Änderungen bleiben. Das hervorgehobene Studio folgt dem aktiven Tab.
+- **Code Studio**: der Editor und alles andere in RYTE.
+- **Dev Studio › UI-Designer** (`.ryui`): Text, Schaltflächen, Boxen, Eingaben und Bilder hinzufügen und ziehen (Einrasten an einem 8-Pixel-Raster; mit Alt frei); rechts Name, Text, Position, Größe, Schrift, Farben, Rahmen, Eckenradius, Deckkraft und Drehung bearbeiten; Ebenen ordnen; rückgängig und wiederholen; Bildschirmgröße wählen; **Vorschau** oder **HTML exportieren…** schreibt eine eigenständige Seite neben die Datei.
+- **Designer Studio › Pixel Studio** (PNG): Stift (B), Radierer (E), Linie (L), Füllen (G) und Pipette (I); die rechte Taste radiert; Palette und jede Farbe mit Transparenz, Spiegeln, Pixelraster, Zoom (Strg+Mausrad), rückgängig und wiederholen. *Designer Studio: Bild in Pixel Studio öffnen…* bearbeitet das angezeigte Bild.
+Blöcke, Knoten, Spielszenen und Editoren für Malen, Bild, Audio, Video, 3D und Dokumente gibt es noch nicht.
+
 ## Fenster, Projekte und der Launcher
 
 - **Neues Fenster**: *Datei › Neues Fenster* (**Ctrl+Shift+N**) oder unter macOS Rechtsklick auf RYTE im Dock › **Neues Fenster**. Jedes Fenster ist unabhängig und startet auf der Startseite, wo **Neues Projekt…** nach Ort und Namen fragt und den neuen Ordner öffnet.

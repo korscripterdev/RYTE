@@ -96,7 +96,7 @@ QStringList knownExtensions()
 
 QStringList commonExtensions()
 {
-	return { QStringLiteral("txt"), QStringLiteral("md"), QStringLiteral("log"), QStringLiteral("json"), QStringLiteral("xml"),
+	return { QStringLiteral("ryproj"), QStringLiteral("txt"), QStringLiteral("md"), QStringLiteral("log"), QStringLiteral("json"), QStringLiteral("xml"),
 		QStringLiteral("yml"), QStringLiteral("yaml"), QStringLiteral("toml"), QStringLiteral("ini"), QStringLiteral("cfg"),
 		QStringLiteral("c"), QStringLiteral("h"), QStringLiteral("cpp"), QStringLiteral("hpp"), QStringLiteral("cc"), QStringLiteral("cxx"),
 		QStringLiteral("cs"), QStringLiteral("java"), QStringLiteral("kt"), QStringLiteral("kts"), QStringLiteral("gradle"),

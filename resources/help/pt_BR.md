@@ -23,6 +23,21 @@ O RYTE é um editor de código nativo. Tudo já vem integrado: não há extensõ
 
 Arquivos maiores que *Arquivos › Maior arquivo a abrir* não são abertos como texto.
 
+## Workspace Home e projetos .ryproj
+
+- **Workspace Home** é a página inicial: Novo projeto (modelos: vazio, C++ com CMake, Python, página web), Abrir projeto, abrir pasta ou arquivo, Restaurar última sessão, projetos recentes com pesquisa, Configurações e Extensões. *Ajuda › Boas-vindas* a mostra de novo.
+- *Configurações › Workbench › Inicialização* escolhe o que aparece ao iniciar: Workspace Home, Último projeto (mesmo com Restaurar sessão desligado), Code Studio (editor vazio) ou Projeto escolhido (*Projeto inicial*: um .ryproj, uma pasta ou um .code-workspace).
+- Um arquivo **.ryproj** descreve o projeto para todos os Studios: nome, tipo, id, pastas de código, cenas, recursos e documentos, configurações de build por plataforma, plugins e dependências. É JSON feito para controle de versão; não guarda layout, chats de IA nem backups, nem senhas, tokens ou chaves de API (essas chaves são descartadas). Abra com clique duplo ou *Arquivo › Abrir projeto…*. Os caminhos devem ficar dentro do projeto; um arquivo de um RYTE mais novo é recusado e um antigo é atualizado, guardando o original como `.v0.bak`. Abrir um projeto não executa nem instala nada: os plugins listados são apenas mostrados.
+- *Arquivo › Projeto: criar .ryproj para esta pasta* transforma uma pasta existente em projeto; só o arquivo novo é gravado.
+
+## Studios
+
+**Code**, **Dev** e **Designer** no topo trocam de Studio (também *Exibir › Studio* e a paleta de comandos). A troca vai para a última aba daquele Studio; nada é fechado nem recarregado, então cursores, zoom e alterações não salvas ficam. O Studio destacado segue a aba ativa.
+- **Code Studio**: o editor e todo o resto do RYTE.
+- **Dev Studio › Designer de UI** (`.ryui`): adicione texto, botões, caixas, campos e imagens e arraste-os (encaixam numa grade de 8 pixels; com Alt, livremente); edite à direita nome, texto, posição, tamanho, fonte, cores, borda, raio do canto, opacidade e rotação; ordene as camadas; desfaça e refaça; escolha um tamanho de tela; **Visualizar** ou **Exportar HTML…** grava uma página independente ao lado do arquivo.
+- **Designer Studio › Pixel Studio** (PNG): lápis (B), borracha (E), linha (L), preencher (G) e conta-gotas (I); o botão direito apaga; paleta e qualquer cor com transparência, desenho espelhado, grade de pixels, zoom (Ctrl+roda), desfazer e refazer. *Designer Studio: abrir imagem no Pixel Studio…* edita a imagem na tela.
+Blocos, nós, cenas de jogo e editores de pintura, imagem, áudio, vídeo, 3D e documentos ainda não existem.
+
 ## Janelas, projetos e o iniciador
 
 - **Nova janela**: *Arquivo › Nova janela* (**Ctrl+Shift+N**) ou, no macOS, clique com o botão direito no RYTE no Dock › **Nova janela**. Cada janela é independente e começa na página inicial, onde **Novo projeto…** pede um lugar e um nome e abre a nova pasta.

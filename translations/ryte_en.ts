@@ -703,6 +703,20 @@
             <numerusform>Restarting %n MCP servers</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source>%1 opened with %n warning(s); see Output.</source>
+        <translation>
+            <numerusform>%1 opened with %n warning; see Output.</numerusform>
+            <numerusform>%1 opened with %n warnings; see Output.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>This project lists %n plugin(s). Nothing was installed or run; add them from Extensions if you trust the project.</source>
+        <translation>
+            <numerusform>This project lists %n plugin. Nothing was installed or run; add them from Extensions if you trust the project.</numerusform>
+            <numerusform>This project lists %n plugins. Nothing was installed or run; add them from Extensions if you trust the project.</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>RebaseDialog</name>

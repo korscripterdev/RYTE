@@ -4947,6 +4947,22 @@ Decimal: %3</source>
             <translation>RYTE ランチャー: 設定、テーマ、コマンド、開いているエディター、Web (Ctrl+Alt+Shift+T)</translation>
         </message>
         <message>
+            <source>Code</source>
+            <translation>コード</translation>
+        </message>
+        <message>
+            <source>Dev</source>
+            <translation>Dev</translation>
+        </message>
+        <message>
+            <source>Designer</source>
+            <translation>デザイナー</translation>
+        </message>
+        <message>
+            <source>%1 Studio</source>
+            <translation>%1 Studio</translation>
+        </message>
+        <message>
             <source>Customize Layout…</source>
             <translation>レイアウトのカスタマイズ…</translation>
         </message>
@@ -11449,6 +11465,46 @@ Max: %4</source>
             <translation>新しいプロジェクト</translation>
         </message>
         <message>
+            <source>Open Project…</source>
+            <translation>プロジェクトを開く…</translation>
+        </message>
+        <message>
+            <source>Open Project</source>
+            <translation>プロジェクトを開く</translation>
+        </message>
+        <message>
+            <source>RYTE Project (*.ryproj)</source>
+            <translation>RYTE プロジェクト (*.ryproj)</translation>
+        </message>
+        <message>
+            <source>Workspace: Restore Last Session</source>
+            <translation>Workspace: 前回の作業を復元</translation>
+        </message>
+        <message>
+            <source>Project: Create .ryproj for This Folder</source>
+            <translation>プロジェクト: このフォルダーの .ryproj を作成</translation>
+        </message>
+        <message>
+            <source>Empty project</source>
+            <translation>空のプロジェクト</translation>
+        </message>
+        <message>
+            <source>C++ (CMake)</source>
+            <translation>C++ (CMake)</translation>
+        </message>
+        <message>
+            <source>Python</source>
+            <translation>Python</translation>
+        </message>
+        <message>
+            <source>Web page</source>
+            <translation>Web ページ</translation>
+        </message>
+        <message>
+            <source>Template:</source>
+            <translation>テンプレート:</translation>
+        </message>
+        <message>
             <source>Project folder name:</source>
             <translation>プロジェクトフォルダー名:</translation>
         </message>
@@ -11459,6 +11515,34 @@ Max: %4</source>
         <message>
             <source>%1 already exists</source>
             <translation>%1 は既に存在します</translation>
+        </message>
+        <message>
+            <source>Could not write %1: %2</source>
+            <translation>%1 を書き込めませんでした: %2</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1 を開けませんでした: %2</translation>
+        </message>
+        <message>
+            <source>%1 was updated to the current project format; the old file is kept as %2.</source>
+            <translation>%1 を現在のプロジェクト形式に更新しました。元のファイルは %2 として残しています。</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 opened with %n warning(s); see Output.</source>
+            <translation>
+                <numerusform>%1 を %n 件の警告付きで開きました。出力を確認してください。</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>This project lists %n plugin(s). Nothing was installed or run; add them from Extensions if you trust the project.</source>
+            <translation>
+                <numerusform>このプロジェクトには %n 個のプラグインが記載されています。何もインストール・実行していません。プロジェクトを信頼する場合は拡張機能から追加してください。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Created %1; nothing else in the folder was changed.</source>
+            <translation>%1 を作成しました。フォルダー内の他のファイルは変更していません。</translation>
         </message>
         <message>
             <source>Open editor</source>
@@ -11595,6 +11679,62 @@ Max: %4</source>
         <message>
             <source>The new language is used after RYTE restarts.</source>
             <translation>新しい言語は RYTE の再起動後に使われます。</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>Studio: Code Studio</source>
+            <translation>Studio: Code Studio</translation>
+        </message>
+        <message>
+            <source>Studio: Dev Studio</source>
+            <translation>Studio: Dev Studio</translation>
+        </message>
+        <message>
+            <source>Studio: Designer Studio</source>
+            <translation>Studio: Designer Studio</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New UI Design</source>
+            <translation>Dev Studio: 新しい UI デザイン</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Open UI Design…</source>
+            <translation>Dev Studio: UI デザインを開く…</translation>
+        </message>
+        <message>
+            <source>Open UI Design</source>
+            <translation>UI デザインを開く</translation>
+        </message>
+        <message>
+            <source>RYTE UI (*.ryui)</source>
+            <translation>RYTE UI (*.ryui)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Pixel Art…</source>
+            <translation>Designer Studio: 新しいピクセルアート…</translation>
+        </message>
+        <message>
+            <source>New Pixel Art</source>
+            <translation>新しいピクセルアート</translation>
+        </message>
+        <message>
+            <source>Canvas size:</source>
+            <translation>キャンバスのサイズ:</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Open Image in Pixel Studio…</source>
+            <translation>Designer Studio: Pixel Studio で画像を開く…</translation>
+        </message>
+        <message>
+            <source>Open Image in Pixel Studio</source>
+            <translation>Pixel Studio で画像を開く</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)</source>
+            <translation>画像 (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)</translation>
         </message>
     </context>
     <context>
@@ -11950,6 +12090,129 @@ Max: %4</source>
         <message>
             <source>Dark Pages</source>
             <translation>ダーク ページ</translation>
+        </message>
+    </context>
+    <context>
+        <name>PixelEditor</name>
+        <message>
+            <source>Pencil</source>
+            <translation>鉛筆</translation>
+        </message>
+        <message>
+            <source>Draw pixels (B); right button erases</source>
+            <translation>ピクセルを描く (B)、右ボタンで消去</translation>
+        </message>
+        <message>
+            <source>Eraser</source>
+            <translation>消しゴム</translation>
+        </message>
+        <message>
+            <source>Make pixels transparent (E)</source>
+            <translation>ピクセルを透明にする (E)</translation>
+        </message>
+        <message>
+            <source>Line</source>
+            <translation>線</translation>
+        </message>
+        <message>
+            <source>Drag a straight line (L)</source>
+            <translation>ドラッグで直線を引く (L)</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>塗りつぶし</translation>
+        </message>
+        <message>
+            <source>Fill the touching area of one colour (G)</source>
+            <translation>同じ色でつながった範囲を塗る (G)</translation>
+        </message>
+        <message>
+            <source>Picker</source>
+            <translation>スポイト</translation>
+        </message>
+        <message>
+            <source>Take a colour from the canvas (I)</source>
+            <translation>キャンバスから色を取る (I)</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>色</translation>
+        </message>
+        <message>
+            <source>Mirror</source>
+            <translation>ミラー</translation>
+        </message>
+        <message>
+            <source>Draw on both halves at once</source>
+            <translation>左右対称に同時に描く</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>グリッド</translation>
+        </message>
+        <message>
+            <source>Show the pixel grid</source>
+            <translation>ピクセルグリッドを表示</translation>
+        </message>
+        <message>
+            <source>Zoom out (Ctrl+wheel)</source>
+            <translation>ズームアウト (Ctrl+ホイール)</translation>
+        </message>
+        <message>
+            <source>Zoom in (Ctrl+wheel)</source>
+            <translation>ズームイン (Ctrl+ホイール)</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>元に戻す</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>元に戻す (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>やり直し</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>やり直し (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>%1×%2 px · zoom %3× · %4, %5</source>
+            <translation>%1×%2 px · ズーム %3× · %4, %5</translation>
+        </message>
+        <message>
+            <source>Untitled Pixel Art</source>
+            <translation>無題のピクセルアート</translation>
+        </message>
+        <message>
+            <source>Pixel Studio</source>
+            <translation>Pixel Studio</translation>
+        </message>
+        <message>
+            <source>%1 is too large for Pixel Studio (up to 4096×4096).</source>
+            <translation>%1 は Pixel Studio には大きすぎます (最大 4096×4096)。</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>%1 を読み込めませんでした: %2</translation>
+        </message>
+        <message>
+            <source>Save Pixel Art</source>
+            <translation>ピクセルアートを保存</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>PNG 画像 (*.png)</translation>
+        </message>
+        <message>
+            <source>Could not save %1</source>
+            <translation>%1 を保存できませんでした</translation>
+        </message>
+        <message>
+            <source>%1×%2 px · zoom %3×</source>
+            <translation>%1×%2 px · ズーム %3×</translation>
         </message>
     </context>
     <context>
@@ -14278,18 +14541,6 @@ alice@example.com, bob@test.com
             <translation>ワークベンチ</translation>
         </message>
         <message>
-            <source>Startup Editor</source>
-            <translation>起動時のエディター</translation>
-        </message>
-        <message>
-            <source>What to show when RYTE starts without files.</source>
-            <translation>ファイルなしで RYTE を起動したときに表示するもの。</translation>
-        </message>
-        <message>
-            <source>Welcome page</source>
-            <translation>ようこそページ</translation>
-        </message>
-        <message>
             <source>New untitled file</source>
             <translation>新しい無題ファイル</translation>
         </message>
@@ -15364,6 +15615,38 @@ alice@example.com, bob@test.com
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
             <translation>フォルダーを開いていないときにファイルを 1 つ開くと、ウィンドウは未定義のプロジェクトになります。そのファイルだけを編集でき、モードを終了するまで (ファイル › 単一ファイルモードを終了) 他のファイルを開いたりドロップしたりできません。</translation>
+        </message>
+        <message>
+            <source>Startup</source>
+            <translation>起動</translation>
+        </message>
+        <message>
+            <source>What RYTE shows when it starts without files. Workspace Home is the start page (new project, open, recent projects); Last Project reopens the last folder and files even when Restore Session is off; Code Studio starts in an empty editor; Chosen Project opens Startup Project.</source>
+            <translation>ファイルなしで RYTE を起動したときに表示するもの。Workspace Home はスタートページ (新しいプロジェクト、開く、最近のプロジェクト)、最後のプロジェクトはセッションの復元がオフでも最後のフォルダーとファイルを開き直し、Code Studio は空のエディターで始め、指定したプロジェクトは起動時のプロジェクトを開きます。</translation>
+        </message>
+        <message>
+            <source>Workspace Home</source>
+            <translation>Workspace Home</translation>
+        </message>
+        <message>
+            <source>Last Project</source>
+            <translation>最後のプロジェクト</translation>
+        </message>
+        <message>
+            <source>Code Studio</source>
+            <translation>Code Studio</translation>
+        </message>
+        <message>
+            <source>Chosen Project</source>
+            <translation>指定したプロジェクト</translation>
+        </message>
+        <message>
+            <source>Startup Project</source>
+            <translation>起動時のプロジェクト</translation>
+        </message>
+        <message>
+            <source>The .ryproj file, folder or .code-workspace that Startup › Chosen Project opens.</source>
+            <translation>起動 › 指定したプロジェクト で開く .ryproj ファイル、フォルダー、または .code-workspace。</translation>
         </message>
         <message>
             <source>Color Theme</source>
@@ -19370,6 +19653,41 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
         </message>
     </context>
     <context>
+        <name>StudioHome</name>
+        <message>
+            <source>Build screens visually. More tools (blocks, nodes, game scenes) come in later versions.</source>
+            <translation>画面を見ながら作ります。ブロック、ノード、ゲームシーンなどのツールは今後のバージョンで追加します。</translation>
+        </message>
+        <message>
+            <source>Draw and edit. More editors (painting, image, audio, video, 3D, documents) come in later versions.</source>
+            <translation>描いて編集します。ペイント、画像、オーディオ、動画、3D、ドキュメントのエディターは今後のバージョンで追加します。</translation>
+        </message>
+        <message>
+            <source>New UI Design</source>
+            <translation>新しい UI デザイン</translation>
+        </message>
+        <message>
+            <source>Open UI Design (.ryui)…</source>
+            <translation>UI デザインを開く (.ryui)…</translation>
+        </message>
+        <message>
+            <source>New Pixel Art</source>
+            <translation>新しいピクセルアート</translation>
+        </message>
+        <message>
+            <source>Open Image in Pixel Studio…</source>
+            <translation>Pixel Studio で画像を開く…</translation>
+        </message>
+        <message>
+            <source>Dev Studio</source>
+            <translation>Dev Studio</translation>
+        </message>
+        <message>
+            <source>Designer Studio</source>
+            <translation>Designer Studio</translation>
+        </message>
+    </context>
+    <context>
         <name>TerminalPanel</name>
         <message>
             <source>New Terminal (Ctrl+Shift+`)</source>
@@ -20521,6 +20839,241 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
         </message>
     </context>
     <context>
+        <name>UiDesigner</name>
+        <message>
+            <source>+ Text</source>
+            <translation>+ テキスト</translation>
+        </message>
+        <message>
+            <source>+ Button</source>
+            <translation>+ ボタン</translation>
+        </message>
+        <message>
+            <source>+ Box</source>
+            <translation>+ ボックス</translation>
+        </message>
+        <message>
+            <source>+ Input</source>
+            <translation>+ 入力欄</translation>
+        </message>
+        <message>
+            <source>+ Image…</source>
+            <translation>+ 画像…</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>複製</translation>
+        </message>
+        <message>
+            <source>Copy the selected element (Ctrl+D)</source>
+            <translation>選択した要素を複製 (Ctrl+D)</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>削除</translation>
+        </message>
+        <message>
+            <source>Delete the selected element (Delete)</source>
+            <translation>選択した要素を削除 (Delete)</translation>
+        </message>
+        <message>
+            <source>Bring to front</source>
+            <translation>最前面へ</translation>
+        </message>
+        <message>
+            <source>To Front</source>
+            <translation>最前面へ</translation>
+        </message>
+        <message>
+            <source>Send to back</source>
+            <translation>最背面へ</translation>
+        </message>
+        <message>
+            <source>To Back</source>
+            <translation>最背面へ</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>元に戻す</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>元に戻す (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>やり直し</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>やり直し (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Desktop 1280×800</source>
+            <translation>デスクトップ 1280×800</translation>
+        </message>
+        <message>
+            <source>Window 800×600</source>
+            <translation>ウィンドウ 800×600</translation>
+        </message>
+        <message>
+            <source>Phone 390×844</source>
+            <translation>スマートフォン 390×844</translation>
+        </message>
+        <message>
+            <source>Tablet 820×1180</source>
+            <translation>タブレット 820×1180</translation>
+        </message>
+        <message>
+            <source>Screen size</source>
+            <translation>画面サイズ</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>プレビュー</translation>
+        </message>
+        <message>
+            <source>Export as HTML and show it</source>
+            <translation>HTML にエクスポートして表示</translation>
+        </message>
+        <message>
+            <source>Export HTML…</source>
+            <translation>HTML をエクスポート…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a standalone HTML page</source>
+            <translation>画面を単独の HTML ページとして保存</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>左</translation>
+        </message>
+        <message>
+            <source>Center</source>
+            <translation>中央</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>右</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名前</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>テキスト</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>幅</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>高さ</translation>
+        </message>
+        <message>
+            <source>Font size</source>
+            <translation>フォントサイズ</translation>
+        </message>
+        <message>
+            <source>Font weight</source>
+            <translation>フォントの太さ</translation>
+        </message>
+        <message>
+            <source>Text align</source>
+            <translation>テキストの配置</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>文字の色</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>背景</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>枠線の色</translation>
+        </message>
+        <message>
+            <source>Border width</source>
+            <translation>枠線の太さ</translation>
+        </message>
+        <message>
+            <source>Corner radius</source>
+            <translation>角の丸み</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>不透明度</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>回転</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>色</translation>
+        </message>
+        <message>
+            <source> copy</source>
+            <translation> のコピー</translation>
+        </message>
+        <message>
+            <source>Ctrl+D</source>
+            <translation>Ctrl+D</translation>
+        </message>
+        <message>
+            <source>Export HTML</source>
+            <translation>HTML をエクスポート</translation>
+        </message>
+        <message>
+            <source>Saved %1</source>
+            <translation>%1 を保存しました</translation>
+        </message>
+        <message>
+            <source>Untitled UI</source>
+            <translation>無題の UI</translation>
+        </message>
+        <message>
+            <source>Choose an Image</source>
+            <translation>画像を選択</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.jpeg *.gif *.webp *.svg)</source>
+            <translation>画像 (*.png *.jpg *.jpeg *.gif *.webp *.svg)</translation>
+        </message>
+        <message>
+            <source>UI Designer</source>
+            <translation>UI デザイナー</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1 を開けませんでした: %2</translation>
+        </message>
+        <message>
+            <source>Save UI</source>
+            <translation>UI を保存</translation>
+        </message>
+        <message>
+            <source>RYTE UI (*.ryui)</source>
+            <translation>RYTE UI (*.ryui)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>%1 を保存できませんでした: %2</translation>
+        </message>
+    </context>
+    <context>
         <name>WelcomePage</name>
         <message>
             <source>Ctrl+Tab shows the places you edited lately with a preview; let go to jump there.</source>
@@ -20611,6 +21164,14 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>新しいプロジェクト…</translation>
         </message>
         <message>
+            <source>Open Project…</source>
+            <translation>プロジェクトを開く…</translation>
+        </message>
+        <message>
+            <source>Restore Last Session</source>
+            <translation>前回の作業を復元</translation>
+        </message>
+        <message>
             <source>New File…</source>
             <translation>新しいファイル…</translation>
         </message>
@@ -20625,6 +21186,10 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
         <message>
             <source>Recent</source>
             <translation>最近使った項目</translation>
+        </message>
+        <message>
+            <source>Search recent projects</source>
+            <translation>最近のプロジェクトを検索</translation>
         </message>
         <message>
             <source>Tip</source>
@@ -20647,6 +21212,14 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>RYTE ランチャー: 設定や場所をすぐに検索</translation>
         </message>
         <message>
+            <source>Settings</source>
+            <translation>設定</translation>
+        </message>
+        <message>
+            <source>Extensions</source>
+            <translation>拡張機能</translation>
+        </message>
+        <message>
             <source>Setup Wizard…</source>
             <translation>セットアップウィザード…</translation>
         </message>
@@ -20659,8 +21232,8 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>最近のフォルダーはありません</translation>
         </message>
         <message>
-            <source>Welcome</source>
-            <translation>ようこそ</translation>
+            <source>Workspace Home</source>
+            <translation>Workspace Home</translation>
         </message>
     </context>
     <context>

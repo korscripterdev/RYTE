@@ -10,6 +10,7 @@
 #include "core/Keybindings.h"
 #include "core/Settings.h"
 #include "core/Workspace.h"
+#include "project/RyProject.h"
 #include "theme/ThemeManager.h"
 #include "ui/CommandPalette.h"
 #include "ui/MainWindowPanels.h"
@@ -88,6 +89,16 @@ void applyKeyPreset(const QString &preset)
 void MainWindow::buildStartCommands(QMenu *file, QMenu *view, QMenu *help)
 {
 	addCommand(file, QT_TR_NOOP("New Project…"), QKeySequence(), [this] { newProject(); }, QStringLiteral("folder"));
+	addCommand(file, QT_TR_NOOP("Open Project…"), QKeySequence(), [this] {
+		const QString path = QFileDialog::getOpenFileName(this, tr("Open Project"), m_root.isEmpty() ? QDir::homePath() : m_root, tr("RYTE Project (*.ryproj)"));
+		if (!path.isEmpty()) {
+			openProjectFile(path);
+		}
+	}, QStringLiteral("folder-open"));
+	addCommand(file, QT_TR_NOOP("Workspace: Restore Last Session"), QKeySequence(), [this] {
+		restoreSession(true); // even when Restore Session is off
+	}, QStringLiteral("restart"));
+	addCommand(file, QT_TR_NOOP("Project: Create .ryproj for This Folder"), QKeySequence(), [this] { createProjectFileForFolder(); }, QStringLiteral("file-code"));
 	addCommand(file, QT_TR_NOOP("Leave Single-File Mode"), QKeySequence(), [this] { leaveSingleFileMode(); });
 	addCommand(view, QT_TR_NOOP("RYTE Launcher…"), QKeySequence(tr("Ctrl+Alt+Shift+T")), [this] { openLauncher(); }, QStringLiteral("search"));
 	addCommand(view, QT_TR_NOOP("Assets: Check Sizes and Resolutions"), QKeySequence(), [this] {
@@ -135,12 +146,41 @@ void MainWindow::newProject()
 	if (singleFileBlocks({})) {
 		return;
 	}
+	// Templates write a few starting files; every one gets a .ryproj.
+	struct Template {
+		QString label;
+		QString type;
+		QList<QPair<QString, QByteArray>> files;
+		QString sources;
+	};
+	const QList<Template> templates {
+		{ tr("Empty project"), QStringLiteral("other"), {}, QStringLiteral(".") },
+		{ tr("C++ (CMake)"), QStringLiteral("app"),
+			{ { QStringLiteral("CMakeLists.txt"), "cmake_minimum_required(VERSION 3.21)\nproject(app CXX)\nset(CMAKE_CXX_STANDARD 20)\nadd_executable(app src/main.cpp)\n" },
+				{ QStringLiteral("src/main.cpp"), "#include <iostream>\n\nint main()\n{\n\tstd::cout << \"Hello from RYTE\\n\";\n}\n" } },
+			QStringLiteral("src") },
+		{ tr("Python"), QStringLiteral("app"), { { QStringLiteral("main.py"), "def main():\n    print(\"Hello from RYTE\")\n\n\nif __name__ == \"__main__\":\n    main()\n" } },
+			QStringLiteral(".") },
+		{ tr("Web page"), QStringLiteral("web"),
+			{ { QStringLiteral("index.html"), "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Hello</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<h1>Hello from RYTE</h1>\n</body>\n</html>\n" },
+				{ QStringLiteral("style.css"), "body { font-family: system-ui, sans-serif; margin: 2rem; }\n" } },
+			QStringLiteral(".") },
+	};
+	QStringList labels;
+	for (const Template &t : templates) {
+		labels << t.label;
+	}
+	bool ok = false;
+	const QString picked = QInputDialog::getItem(this, tr("New Project"), tr("Template:"), labels, 0, false, &ok);
+	if (!ok) {
+		return;
+	}
+	const Template &t = templates.at(labels.indexOf(picked));
 	const QString parent = QFileDialog::getExistingDirectory(this, tr("New Project: Choose Where to Create It"),
 		m_root.isEmpty() ? QDir::homePath() : QFileInfo(m_root).absolutePath());
 	if (parent.isEmpty()) {
 		return;
 	}
-	bool ok = false;
 	const QString name = QInputDialog::getText(this, tr("New Project"), tr("Project folder name:"), QLineEdit::Normal, QStringLiteral("my-project"), &ok).trimmed();
 	if (!ok || name.isEmpty()) {
 		return;
@@ -158,7 +198,91 @@ void MainWindow::newProject()
 		notify(tr("Could not create %1").arg(QDir::toNativeSeparators(path)), Toast::Error);
 		return;
 	}
-	openFolder(path);
+	for (const auto &file : t.files) {
+		const QString target = QDir(path).filePath(file.first);
+		QDir().mkpath(QFileInfo(target).absolutePath());
+		QFile f(target);
+		if (f.open(QIODevice::WriteOnly)) {
+			f.write(file.second);
+		}
+	}
+	RyProject::Manifest m = RyProject::create(name, t.type);
+	m.paths[QStringLiteral("sources")] << t.sources;
+	QString error;
+	const QString manifest = QDir(path).filePath(name + QStringLiteral(".ryproj"));
+	if (!RyProject::save(manifest, m, &error)) {
+		notify(tr("Could not write %1: %2").arg(QFileInfo(manifest).fileName(), error), Toast::Error);
+	}
+	openProjectFile(manifest);
+	if (!t.files.isEmpty()) {
+		openFile(QDir(path).filePath(t.files.last().first == QLatin1String("style.css") ? t.files.first().first : t.files.last().first));
+	}
+}
+
+void MainWindow::openProjectFile(const QString &path)
+{
+	if (singleFileBlocks({ path })) {
+		return;
+	}
+	RyProject::Manifest m;
+	const RyProject::LoadResult r = RyProject::load(path, &m);
+	if (!r.ok) {
+		notify(tr("Could not open %1: %2").arg(QFileInfo(path).fileName(), r.error), Toast::Error);
+		return;
+	}
+	if (r.migrated) {
+		// Keep the old file next to it before writing the new format.
+		const QString backup = path + QStringLiteral(".v%1.bak").arg(r.fromVersion);
+		QString error;
+		if ((QFileInfo::exists(backup) || QFile::copy(path, backup)) && RyProject::save(path, m, &error)) {
+			notify(tr("%1 was updated to the current project format; the old file is kept as %2.").arg(QFileInfo(path).fileName(), QFileInfo(backup).fileName()));
+		}
+	}
+	openFolder(QFileInfo(path).absolutePath());
+	m_projectFile = QFileInfo(path).absoluteFilePath();
+	m_projectName = m.name;
+	updateLayoutButtons();
+	for (const QString &w : r.warnings) {
+		appendOutput(QStringLiteral("[%1] %2").arg(QFileInfo(path).fileName(), w));
+	}
+	if (!r.warnings.isEmpty()) {
+		notify(tr("%1 opened with %n warning(s); see Output.", nullptr, int(r.warnings.size())).arg(QFileInfo(path).fileName()), Toast::Warning);
+	}
+	// Opening runs nothing: plugins named by a project are only listed.
+	if (!m.plugins.isEmpty()) {
+		notify(tr("This project lists %n plugin(s). Nothing was installed or run; add them from Extensions if you trust the project.", nullptr,
+				   int(m.plugins.size())),
+			Toast::Info);
+	}
+}
+
+void MainWindow::readProjectManifest(const QString &path)
+{
+	m_projectFile.clear();
+	m_projectName.clear();
+	RyProject::Manifest m;
+	if (!path.isEmpty() && RyProject::load(path, &m).ok) {
+		m_projectFile = path;
+		m_projectName = m.name;
+	}
+	updateLayoutButtons();
+}
+
+void MainWindow::createProjectFileForFolder()
+{
+	if (m_root.isEmpty()) {
+		notify(tr("Open a folder first"), Toast::Warning);
+		return;
+	}
+	QString error;
+	const QString path = RyProject::createForFolder(m_root, &error);
+	if (path.isEmpty()) {
+		notify(error, Toast::Warning);
+		return;
+	}
+	readProjectManifest(path);
+	openFile(path);
+	notify(tr("Created %1; nothing else in the folder was changed.").arg(QFileInfo(path).fileName()), Toast::Success);
 }
 
 // ---------------------------------------------------------------------------
@@ -224,7 +348,7 @@ bool MainWindow::shouldStartSingleFile(const QStringList &paths) const
 		return false;
 	}
 	const QFileInfo fi(paths.first());
-	if (!fi.isFile() || Workspace::isWorkspaceFile(fi.absoluteFilePath())) {
+	if (!fi.isFile() || Workspace::isWorkspaceFile(fi.absoluteFilePath()) || RyProject::isProjectFile(fi.absoluteFilePath())) {
 		return false;
 	}
 	for (EditorTab *tab : allTabs()) {

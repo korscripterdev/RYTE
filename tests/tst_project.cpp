@@ -1,6 +1,7 @@
 #include "core/EditorConfig.h"
 #include "debug/LaunchConfig.h"
 #include "project/ProjectScripts.h"
+#include "project/RyProject.h"
 
 #include <QDir>
 #include <QFile>
@@ -203,6 +204,110 @@ private slots:
 			QCOMPARE(e.error, QJsonParseError::NoError);
 			QVERIFY(!LaunchConfig::adapterFor(doc.object().value(QStringLiteral("configurations")).toArray().at(0).toObject().value(QStringLiteral("type")).toString()).isEmpty());
 		}
+	}
+	void ryprojRoundTrip()
+	{
+		QTemporaryDir dir;
+		QDir(dir.path()).mkpath(QStringLiteral("src"));
+		RyProject::Manifest m = RyProject::create(QStringLiteral("Demo"), QStringLiteral("game"));
+		m.paths[QStringLiteral("sources")] << QStringLiteral("src");
+		m.studios[QStringLiteral("dev")] = true;
+		m.build.insert(QStringLiteral("android"), QJsonObject { { QStringLiteral("abi"), QStringLiteral("arm64-v8a") } });
+		m.extra.insert(QStringLiteral("futureKey"), 42); // unknown keys survive a round trip
+		const QString path = dir.filePath(QStringLiteral("Demo.ryproj"));
+		QString error;
+		QVERIFY2(RyProject::save(path, m, &error), qPrintable(error));
+
+		RyProject::Manifest back;
+		RyProject::LoadResult r = RyProject::load(path, &back);
+		QVERIFY2(r.ok, qPrintable(r.error));
+		QVERIFY(r.warnings.isEmpty());
+		QCOMPARE(back.id, m.id);
+		QCOMPARE(back.name, QStringLiteral("Demo"));
+		QCOMPARE(back.type, QStringLiteral("game"));
+		QVERIFY(back.studios.value(QStringLiteral("dev")));
+		QCOMPARE(back.paths.value(QStringLiteral("sources")), QStringList { QStringLiteral("src") });
+		QCOMPARE(back.build.value(QStringLiteral("android")).toObject().value(QStringLiteral("abi")).toString(), QStringLiteral("arm64-v8a"));
+		QCOMPARE(back.extra.value(QStringLiteral("futureKey")).toInt(), 42);
+
+		// Save again and reopen: same bytes.
+		QVERIFY(RyProject::save(path, back, &error));
+		RyProject::Manifest again;
+		QVERIFY(RyProject::load(path, &again).ok);
+		QCOMPARE(RyProject::toJson(again), RyProject::toJson(back));
+		QCOMPARE(RyProject::findIn(dir.path()), path);
+	}
+
+	void ryprojMigrationAndVersions()
+	{
+		QTemporaryDir dir;
+		RyProject::Manifest m;
+		RyProject::LoadResult r = RyProject::parse(R"({"name": "Old", "folders": ["src", "lib"]})", dir.path(), &m);
+		QVERIFY2(r.ok, qPrintable(r.error));
+		QVERIFY(r.migrated);
+		QCOMPARE(r.fromVersion, 0);
+		QCOMPARE(m.paths.value(QStringLiteral("sources")), (QStringList { QStringLiteral("src"), QStringLiteral("lib") }));
+		QVERIFY(!m.id.isEmpty()); // made when missing
+		QVERIFY(!RyProject::toJson(m).contains("folders"));
+
+		r = RyProject::parse(R"({"formatVersion": 99, "name": "Future"})", dir.path(), &m);
+		QVERIFY(!r.ok);
+		QVERIFY(r.error.contains(QLatin1String("newer")));
+	}
+
+	void ryprojRejectsHostileInput()
+	{
+		QTemporaryDir dir;
+		RyProject::Manifest m;
+		QVERIFY(!RyProject::parse("{ not json", dir.path(), &m).ok);
+		QVERIFY(!RyProject::parse("[1, 2]", dir.path(), &m).ok);
+		QVERIFY(!RyProject::parse(R"({"name": ""})", dir.path(), &m).ok);
+		QVERIFY(!RyProject::parse(QByteArray(RyProject::kMaxBytes + 10, ' '), dir.path(), &m).ok);
+
+		// Paths that leave the project are dropped with a warning.
+		const QString outside = QDir(dir.path()).filePath(QStringLiteral("outside"));
+		const QString root = QDir(dir.path()).filePath(QStringLiteral("project"));
+		QDir().mkpath(outside);
+		QDir().mkpath(root + QStringLiteral("/src"));
+		QVERIFY(QFile::link(outside, root + QStringLiteral("/escape")));
+		RyProject::LoadResult r = RyProject::parse(
+			R"({"name": "P", "paths": {"sources": ["src", "../outside", "/etc", "C:/Windows", "escape", "a/../../x"]}})", root, &m);
+		QVERIFY(r.ok);
+		QCOMPARE(m.paths.value(QStringLiteral("sources")), QStringList { QStringLiteral("src") });
+		QCOMPARE(r.warnings.filter(QStringLiteral("Ignored sources path")).size(), 5);
+
+		// Secrets never come in, and never go out.
+		r = RyProject::parse(R"({"name": "P", "apiKey": "sk-1", "build": {"android": {"keystorePassword": "x", "abi": "arm64"}}})", root, &m);
+		QVERIFY(r.ok);
+		QVERIFY(!r.warnings.isEmpty());
+		const QByteArray json = RyProject::toJson(m);
+		QVERIFY(!json.contains("sk-1") && !json.contains("keystorePassword"));
+		QVERIFY(json.contains("arm64"));
+		m.build.insert(QStringLiteral("token"), QStringLiteral("t"));
+		QVERIFY(!RyProject::toJson(m).contains("\"token\""));
+	}
+
+	void ryprojForExistingFolder()
+	{
+		QTemporaryDir dir;
+		QDir d(dir.path());
+		d.mkpath(QStringLiteral("src"));
+		d.mkpath(QStringLiteral("assets"));
+		QFile keep(d.filePath(QStringLiteral("main.c")));
+		QVERIFY(keep.open(QIODevice::WriteOnly));
+		keep.write("int main(){}");
+		keep.close();
+		QString error;
+		const QString path = RyProject::createForFolder(dir.path(), &error);
+		QVERIFY2(!path.isEmpty(), qPrintable(error));
+		RyProject::Manifest m;
+		QVERIFY(RyProject::load(path, &m).ok);
+		QCOMPARE(m.paths.value(QStringLiteral("sources")), QStringList { QStringLiteral("src") });
+		QCOMPARE(m.paths.value(QStringLiteral("assets")), QStringList { QStringLiteral("assets") });
+		// The original files are untouched, and a second manifest is refused.
+		QCOMPARE(d.entryList(QDir::Files).size(), 2);
+		QVERIFY(QFile::exists(d.filePath(QStringLiteral("main.c"))));
+		QVERIFY(RyProject::createForFolder(dir.path(), &error).isEmpty());
 	}
 };
 

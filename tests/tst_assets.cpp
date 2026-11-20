@@ -1,5 +1,7 @@
 #include "project/AssetCheck.h"
 #include "reverse/CompilerOutput.h"
+#include "studio/PixelOps.h"
+#include "studio/UiDocument.h"
 #include "web/ShaderSource.h"
 
 #include <QDir>
@@ -169,6 +171,50 @@ private slots:
 		QCOMPARE(outer.fields.at(0).size, 24);
 		QCOMPARE(outer.fields.at(1).size, 3);
 		QVERIFY(outer.fields.at(2).bitfield);
+	}
+	void pixelOps()
+	{
+		QImage img = PixelOps::blank(8, 8);
+		PixelOps::plot(img, PixelOps::line({ 0, 3 }, { 7, 3 }), qRgb(255, 0, 0), false); // a wall across
+		QCOMPARE(PixelOps::floodFill(img, { 0, 0 }, qRgb(0, 0, 255)), 24); // only the top part
+		QCOMPARE(img.pixel(0, 5), qRgba(0, 0, 0, 0));
+		QCOMPARE(PixelOps::floodFill(img, { 0, 0 }, qRgb(0, 0, 255)), 0); // same colour: nothing
+		QCOMPARE(PixelOps::line({ 0, 0 }, { 3, 1 }).size(), 4);
+		QCOMPARE(PixelOps::line({ 2, 2 }, { 2, 2 }).size(), 1);
+		QImage m = PixelOps::blank(8, 1);
+		PixelOps::plot(m, { QPoint(1, 0) }, qRgb(1, 2, 3), true);
+		QCOMPARE(m.pixel(6, 0), qRgb(1, 2, 3)); // mirrored
+		QCOMPARE(PixelOps::blank(0, 99999).size(), QSize(1, 4096));
+	}
+
+	void uiDocument()
+	{
+		UiDocument::Document doc;
+		doc.title = QStringLiteral("Login <screen>");
+		doc.elements << UiDocument::make(UiDocument::Kind::Button, { 10, 20 }, 1) << UiDocument::make(UiDocument::Kind::Input, { 10, 80 }, 2);
+		doc.elements[0].text = QStringLiteral("Sign <in>");
+		doc.elements[0].background = QColor(61, 109, 242, 128);
+		QString error;
+		UiDocument::Document back;
+		QVERIFY2(UiDocument::fromJson(UiDocument::toJson(doc), &back, &error), qPrintable(error));
+		QCOMPARE(back.elements.size(), 2);
+		QCOMPARE(back.elements.at(0).text, QStringLiteral("Sign <in>"));
+		QCOMPARE(back.elements.at(0).background, QColor(61, 109, 242, 128));
+		QCOMPARE(back.elements.at(1).kind, UiDocument::Kind::Input);
+		QCOMPARE(UiDocument::toJson(back), UiDocument::toJson(doc));
+
+		const QString html = UiDocument::toHtml(doc);
+		QVERIFY(html.contains(QLatin1String("<button")) && html.contains(QLatin1String("Sign &lt;in&gt;")) && html.contains(QLatin1String("<input")));
+		QVERIFY(!html.contains(QLatin1String("<in>")));
+
+		// Out-of-range values are clamped, unknown kinds skipped, bad files refused.
+		QVERIFY(UiDocument::fromJson(R"({"width": 5, "elements": [{"kind": "rocket"}, {"kind": "box", "opacity": 7, "width": -3}]})", &back, &error));
+		QCOMPARE(back.width, 64);
+		QCOMPARE(back.elements.size(), 1);
+		QCOMPARE(back.elements.at(0).opacity, 1.0);
+		QCOMPARE(back.elements.at(0).geometry.width(), 1.0);
+		QVERIFY(!UiDocument::fromJson("nope", &back, &error));
+		QVERIFY(!UiDocument::fromJson(R"({"formatVersion": 9})", &back, &error));
 	}
 };
 

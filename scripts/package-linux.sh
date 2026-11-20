@@ -102,9 +102,21 @@ Exec=/opt/ryte/RYTE %F
 Icon=ryte
 Terminal=false
 Categories=Development;TextEditor;IDE;
-MimeType=text/plain;text/x-c;text/x-c++;text/x-python;text/x-java;text/markdown;application/json;application/x-shellscript;
+MimeType=application/x-ryte-project;text/plain;text/x-c;text/x-c++;text/x-python;text/x-java;text/markdown;application/json;application/x-shellscript;
 StartupWMClass=RYTE
 EOF
+# .ryproj files are RYTE projects.
+mkdir -p "$STAGE/usr/share/mime/packages"
+cat > "$STAGE/usr/share/mime/packages/ryte.xml" <<'MIME'
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-ryte-project">
+    <comment>RYTE Project</comment>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.ryproj"/>
+  </mime-type>
+</mime-info>
+MIME
 ln -s /opt/ryte/bin/ryte "$STAGE/usr/bin/ryte"
 ln -s /opt/ryte/RYTE "$STAGE/usr/bin/ryte-gui"
 
@@ -131,6 +143,7 @@ cat > "$STAGE/DEBIAN/postinst" <<'EOF'
 #!/bin/sh
 set -e
 command -v update-desktop-database >/dev/null && update-desktop-database -q /usr/share/applications || true
+command -v update-mime-database >/dev/null && update-mime-database /usr/share/mime || true
 command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -q /usr/share/icons/hicolor || true
 EOF
 chmod 755 "$STAGE/DEBIAN/postinst"

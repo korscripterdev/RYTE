@@ -497,6 +497,23 @@ void MainWindow::buildTitleStrip(QHBoxLayout *layout)
 	layout->addWidget(m_commandCenter, 2);
 	m_launcherButton = stripButton(tr("RYTE Launcher: settings, themes, commands, open editors, the web (Ctrl+Alt+Shift+T)"), m_backdrop);
 	layout->addWidget(m_launcherButton);
+	layout->addSpacing(8);
+	// Studio switch: a segmented row, the active Studio highlighted.
+	const QList<QPair<QString, QString>> studios { { QStringLiteral("code"), tr("Code") }, { QStringLiteral("dev"), tr("Dev") },
+		{ QStringLiteral("designer"), tr("Designer") } };
+	for (const auto &s : studios) {
+		auto *b = new QToolButton(m_backdrop);
+		b->setText(s.second);
+		b->setCheckable(true);
+		b->setAutoRaise(true);
+		b->setToolTip(tr("%1 Studio").arg(s.second));
+		b->setFixedHeight(26);
+		const QString id = s.first;
+		connect(b, &QToolButton::clicked, this, [this, id] { switchStudio(id); });
+		m_studioButtons.insert(id, b);
+		layout->addWidget(b);
+	}
+	m_studioButtons.value(QStringLiteral("code"))->setChecked(true);
 	layout->addStretch(1);
 
 	m_layoutButton = stripButton(tr("Customize Layout…"), m_backdrop);
@@ -536,6 +553,7 @@ void MainWindow::updateLayoutButtons()
 	m_commandCenter->setIcon(RYTE_THEME.icon(QStringLiteral("search"), t.color("textMuted")));
 	m_commandCenter->setText(!m_singleFile.isEmpty() ? tr("Undefined Project · %1").arg(QFileInfo(m_singleFile).fileName())
 			: m_root.isEmpty()            ? QStringLiteral("RYTE")
+			: !m_projectName.isEmpty()    ? m_projectName
 			: Workspace::isMultiRoot()     ? (Workspace::title().isEmpty() ? tr("Untitled (Workspace)") : tr("%1 (Workspace)").arg(Workspace::title()))
 										   : QFileInfo(m_root).fileName());
 	m_commandCenter->setStyleSheet(QStringLiteral(

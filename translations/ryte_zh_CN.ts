@@ -4947,6 +4947,22 @@ Decimal: %3</source>
             <translation>RYTE 启动器：设置、主题、命令、打开的编辑器、网页 (Ctrl+Alt+Shift+T)</translation>
         </message>
         <message>
+            <source>Code</source>
+            <translation>代码</translation>
+        </message>
+        <message>
+            <source>Dev</source>
+            <translation>Dev</translation>
+        </message>
+        <message>
+            <source>Designer</source>
+            <translation>设计者</translation>
+        </message>
+        <message>
+            <source>%1 Studio</source>
+            <translation>%1 Studio</translation>
+        </message>
+        <message>
             <source>Customize Layout…</source>
             <translation>自定义布局…</translation>
         </message>
@@ -11449,6 +11465,46 @@ Max: %4</source>
             <translation>新建项目</translation>
         </message>
         <message>
+            <source>Open Project…</source>
+            <translation>打开项目…</translation>
+        </message>
+        <message>
+            <source>Open Project</source>
+            <translation>打开项目</translation>
+        </message>
+        <message>
+            <source>RYTE Project (*.ryproj)</source>
+            <translation>RYTE 项目 (*.ryproj)</translation>
+        </message>
+        <message>
+            <source>Workspace: Restore Last Session</source>
+            <translation>Workspace：恢复上次会话</translation>
+        </message>
+        <message>
+            <source>Project: Create .ryproj for This Folder</source>
+            <translation>项目：为此文件夹创建 .ryproj</translation>
+        </message>
+        <message>
+            <source>Empty project</source>
+            <translation>空项目</translation>
+        </message>
+        <message>
+            <source>C++ (CMake)</source>
+            <translation>C++ (CMake)</translation>
+        </message>
+        <message>
+            <source>Python</source>
+            <translation>Python</translation>
+        </message>
+        <message>
+            <source>Web page</source>
+            <translation>网页</translation>
+        </message>
+        <message>
+            <source>Template:</source>
+            <translation>模板：</translation>
+        </message>
+        <message>
             <source>Project folder name:</source>
             <translation>项目文件夹名称：</translation>
         </message>
@@ -11459,6 +11515,34 @@ Max: %4</source>
         <message>
             <source>%1 already exists</source>
             <translation>%1 已存在</translation>
+        </message>
+        <message>
+            <source>Could not write %1: %2</source>
+            <translation>无法写入 %1: %2</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>无法打开 %1：%2</translation>
+        </message>
+        <message>
+            <source>%1 was updated to the current project format; the old file is kept as %2.</source>
+            <translation>%1 已更新为当前项目格式；旧文件保留为 %2。</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 opened with %n warning(s); see Output.</source>
+            <translation>
+                <numerusform>已打开 %1，有 %n 个警告；请查看输出。</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>This project lists %n plugin(s). Nothing was installed or run; add them from Extensions if you trust the project.</source>
+            <translation>
+                <numerusform>此项目列出了 %n 个插件。未安装或运行任何内容；如果信任此项目，请从扩展中添加。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Created %1; nothing else in the folder was changed.</source>
+            <translation>已创建 %1；文件夹中的其他内容未更改。</translation>
         </message>
         <message>
             <source>Open editor</source>
@@ -11595,6 +11679,62 @@ Max: %4</source>
         <message>
             <source>The new language is used after RYTE restarts.</source>
             <translation>新语言将在 RYTE 重新启动后使用。</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>Studio: Code Studio</source>
+            <translation>Studio: Code Studio</translation>
+        </message>
+        <message>
+            <source>Studio: Dev Studio</source>
+            <translation>Studio: Dev Studio</translation>
+        </message>
+        <message>
+            <source>Studio: Designer Studio</source>
+            <translation>Studio: Designer Studio</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New UI Design</source>
+            <translation>Dev Studio：新建 UI 设计</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Open UI Design…</source>
+            <translation>Dev Studio：打开 UI 设计…</translation>
+        </message>
+        <message>
+            <source>Open UI Design</source>
+            <translation>打开 UI 设计</translation>
+        </message>
+        <message>
+            <source>RYTE UI (*.ryui)</source>
+            <translation>RYTE UI (*.ryui)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Pixel Art…</source>
+            <translation>Designer Studio：新建像素画…</translation>
+        </message>
+        <message>
+            <source>New Pixel Art</source>
+            <translation>新建像素画</translation>
+        </message>
+        <message>
+            <source>Canvas size:</source>
+            <translation>画布大小：</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Open Image in Pixel Studio…</source>
+            <translation>Designer Studio：在 Pixel Studio 中打开图片…</translation>
+        </message>
+        <message>
+            <source>Open Image in Pixel Studio</source>
+            <translation>在 Pixel Studio 中打开图片</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)</source>
+            <translation>图片 (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)</translation>
         </message>
     </context>
     <context>
@@ -11950,6 +12090,129 @@ Max: %4</source>
         <message>
             <source>Dark Pages</source>
             <translation>深色页面</translation>
+        </message>
+    </context>
+    <context>
+        <name>PixelEditor</name>
+        <message>
+            <source>Pencil</source>
+            <translation>铅笔</translation>
+        </message>
+        <message>
+            <source>Draw pixels (B); right button erases</source>
+            <translation>绘制像素 (B)；右键擦除</translation>
+        </message>
+        <message>
+            <source>Eraser</source>
+            <translation>橡皮擦</translation>
+        </message>
+        <message>
+            <source>Make pixels transparent (E)</source>
+            <translation>使像素透明 (E)</translation>
+        </message>
+        <message>
+            <source>Line</source>
+            <translation>线条</translation>
+        </message>
+        <message>
+            <source>Drag a straight line (L)</source>
+            <translation>拖动画直线 (L)</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>填充</translation>
+        </message>
+        <message>
+            <source>Fill the touching area of one colour (G)</source>
+            <translation>填充相连的同色区域 (G)</translation>
+        </message>
+        <message>
+            <source>Picker</source>
+            <translation>取色</translation>
+        </message>
+        <message>
+            <source>Take a colour from the canvas (I)</source>
+            <translation>从画布取色 (I)</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>颜色</translation>
+        </message>
+        <message>
+            <source>Mirror</source>
+            <translation>镜像</translation>
+        </message>
+        <message>
+            <source>Draw on both halves at once</source>
+            <translation>同时在两半上绘制</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>网格</translation>
+        </message>
+        <message>
+            <source>Show the pixel grid</source>
+            <translation>显示像素网格</translation>
+        </message>
+        <message>
+            <source>Zoom out (Ctrl+wheel)</source>
+            <translation>缩小 (Ctrl+滚轮)</translation>
+        </message>
+        <message>
+            <source>Zoom in (Ctrl+wheel)</source>
+            <translation>放大 (Ctrl+滚轮)</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>撤销</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>撤销 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>重做</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>重做 (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>%1×%2 px · zoom %3× · %4, %5</source>
+            <translation>%1×%2 px · 缩放 %3× · %4, %5</translation>
+        </message>
+        <message>
+            <source>Untitled Pixel Art</source>
+            <translation>未命名像素画</translation>
+        </message>
+        <message>
+            <source>Pixel Studio</source>
+            <translation>Pixel Studio</translation>
+        </message>
+        <message>
+            <source>%1 is too large for Pixel Studio (up to 4096×4096).</source>
+            <translation>%1 对 Pixel Studio 来说太大(最大 4096×4096)。</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>无法读取 %1: %2</translation>
+        </message>
+        <message>
+            <source>Save Pixel Art</source>
+            <translation>保存像素画</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>PNG 图像 (*.png)</translation>
+        </message>
+        <message>
+            <source>Could not save %1</source>
+            <translation>无法保存 %1</translation>
+        </message>
+        <message>
+            <source>%1×%2 px · zoom %3×</source>
+            <translation>%1×%2 px · 缩放 %3×</translation>
         </message>
     </context>
     <context>
@@ -14278,18 +14541,6 @@ alice@example.com, bob@test.com
             <translation>工作台</translation>
         </message>
         <message>
-            <source>Startup Editor</source>
-            <translation>启动编辑器</translation>
-        </message>
-        <message>
-            <source>What to show when RYTE starts without files.</source>
-            <translation>RYTE 在没有文件时启动时显示的内容。</translation>
-        </message>
-        <message>
-            <source>Welcome page</source>
-            <translation>欢迎页</translation>
-        </message>
-        <message>
             <source>New untitled file</source>
             <translation>新建无标题文件</translation>
         </message>
@@ -15364,6 +15615,38 @@ alice@example.com, bob@test.com
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
             <translation>未打开文件夹时打开单个文件，窗口会成为未定义项目：只能编辑该文件，在退出该模式(文件 › 退出单文件模式)之前，无法打开或拖入其他文件。</translation>
+        </message>
+        <message>
+            <source>Startup</source>
+            <translation>启动</translation>
+        </message>
+        <message>
+            <source>What RYTE shows when it starts without files. Workspace Home is the start page (new project, open, recent projects); Last Project reopens the last folder and files even when Restore Session is off; Code Studio starts in an empty editor; Chosen Project opens Startup Project.</source>
+            <translation>在没有文件的情况下启动 RYTE 时显示的内容。Workspace Home 是开始页(新建项目、打开、最近的项目)；上次的项目即使关闭了恢复会话也会重新打开上次的文件夹和文件；Code Studio 以空编辑器启动；指定的项目会打开启动项目。</translation>
+        </message>
+        <message>
+            <source>Workspace Home</source>
+            <translation>Workspace Home</translation>
+        </message>
+        <message>
+            <source>Last Project</source>
+            <translation>上次的项目</translation>
+        </message>
+        <message>
+            <source>Code Studio</source>
+            <translation>Code Studio</translation>
+        </message>
+        <message>
+            <source>Chosen Project</source>
+            <translation>指定的项目</translation>
+        </message>
+        <message>
+            <source>Startup Project</source>
+            <translation>启动项目</translation>
+        </message>
+        <message>
+            <source>The .ryproj file, folder or .code-workspace that Startup › Chosen Project opens.</source>
+            <translation>启动 › 指定的项目 所打开的 .ryproj 文件、文件夹或 .code-workspace。</translation>
         </message>
         <message>
             <source>Color Theme</source>
@@ -19370,6 +19653,41 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
         </message>
     </context>
     <context>
+        <name>StudioHome</name>
+        <message>
+            <source>Build screens visually. More tools (blocks, nodes, game scenes) come in later versions.</source>
+            <translation>可视化地制作界面。积木、节点、游戏场景等工具将在后续版本加入。</translation>
+        </message>
+        <message>
+            <source>Draw and edit. More editors (painting, image, audio, video, 3D, documents) come in later versions.</source>
+            <translation>绘制与编辑。绘画、图片、音频、视频、3D、文档编辑器将在后续版本加入。</translation>
+        </message>
+        <message>
+            <source>New UI Design</source>
+            <translation>新建 UI 设计</translation>
+        </message>
+        <message>
+            <source>Open UI Design (.ryui)…</source>
+            <translation>打开 UI 设计 (.ryui)…</translation>
+        </message>
+        <message>
+            <source>New Pixel Art</source>
+            <translation>新建像素画</translation>
+        </message>
+        <message>
+            <source>Open Image in Pixel Studio…</source>
+            <translation>在 Pixel Studio 中打开图片…</translation>
+        </message>
+        <message>
+            <source>Dev Studio</source>
+            <translation>Dev Studio</translation>
+        </message>
+        <message>
+            <source>Designer Studio</source>
+            <translation>Designer Studio</translation>
+        </message>
+    </context>
+    <context>
         <name>TerminalPanel</name>
         <message>
             <source>New Terminal (Ctrl+Shift+`)</source>
@@ -20521,6 +20839,241 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
         </message>
     </context>
     <context>
+        <name>UiDesigner</name>
+        <message>
+            <source>+ Text</source>
+            <translation>+ 文本</translation>
+        </message>
+        <message>
+            <source>+ Button</source>
+            <translation>+ 按钮</translation>
+        </message>
+        <message>
+            <source>+ Box</source>
+            <translation>+ 方框</translation>
+        </message>
+        <message>
+            <source>+ Input</source>
+            <translation>+ 输入框</translation>
+        </message>
+        <message>
+            <source>+ Image…</source>
+            <translation>+ 图片…</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>复制一份</translation>
+        </message>
+        <message>
+            <source>Copy the selected element (Ctrl+D)</source>
+            <translation>复制所选元素 (Ctrl+D)</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>删除</translation>
+        </message>
+        <message>
+            <source>Delete the selected element (Delete)</source>
+            <translation>删除所选元素 (Delete)</translation>
+        </message>
+        <message>
+            <source>Bring to front</source>
+            <translation>置于顶层</translation>
+        </message>
+        <message>
+            <source>To Front</source>
+            <translation>置于顶层</translation>
+        </message>
+        <message>
+            <source>Send to back</source>
+            <translation>置于底层</translation>
+        </message>
+        <message>
+            <source>To Back</source>
+            <translation>置于底层</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>撤销</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>撤销 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>重做</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>重做 (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Desktop 1280×800</source>
+            <translation>桌面 1280×800</translation>
+        </message>
+        <message>
+            <source>Window 800×600</source>
+            <translation>窗口 800×600</translation>
+        </message>
+        <message>
+            <source>Phone 390×844</source>
+            <translation>手机 390×844</translation>
+        </message>
+        <message>
+            <source>Tablet 820×1180</source>
+            <translation>平板 820×1180</translation>
+        </message>
+        <message>
+            <source>Screen size</source>
+            <translation>界面尺寸</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>预览</translation>
+        </message>
+        <message>
+            <source>Export as HTML and show it</source>
+            <translation>导出为 HTML 并显示</translation>
+        </message>
+        <message>
+            <source>Export HTML…</source>
+            <translation>导出 HTML…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a standalone HTML page</source>
+            <translation>将界面保存为独立的 HTML 页面</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>左侧</translation>
+        </message>
+        <message>
+            <source>Center</source>
+            <translation>居中</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>右侧</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名称</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>文本</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>宽度</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>高度</translation>
+        </message>
+        <message>
+            <source>Font size</source>
+            <translation>字号</translation>
+        </message>
+        <message>
+            <source>Font weight</source>
+            <translation>字重</translation>
+        </message>
+        <message>
+            <source>Text align</source>
+            <translation>文本对齐</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>文字颜色</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>背景</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>边框颜色</translation>
+        </message>
+        <message>
+            <source>Border width</source>
+            <translation>边框宽度</translation>
+        </message>
+        <message>
+            <source>Corner radius</source>
+            <translation>圆角半径</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>不透明度</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>旋转</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>颜色</translation>
+        </message>
+        <message>
+            <source> copy</source>
+            <translation> 副本</translation>
+        </message>
+        <message>
+            <source>Ctrl+D</source>
+            <translation>Ctrl+D</translation>
+        </message>
+        <message>
+            <source>Export HTML</source>
+            <translation>导出 HTML</translation>
+        </message>
+        <message>
+            <source>Saved %1</source>
+            <translation>已保存 %1</translation>
+        </message>
+        <message>
+            <source>Untitled UI</source>
+            <translation>未命名 UI</translation>
+        </message>
+        <message>
+            <source>Choose an Image</source>
+            <translation>选择图片</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.jpeg *.gif *.webp *.svg)</source>
+            <translation>图片 (*.png *.jpg *.jpeg *.gif *.webp *.svg)</translation>
+        </message>
+        <message>
+            <source>UI Designer</source>
+            <translation>UI 设计器</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>无法打开 %1：%2</translation>
+        </message>
+        <message>
+            <source>Save UI</source>
+            <translation>保存 UI</translation>
+        </message>
+        <message>
+            <source>RYTE UI (*.ryui)</source>
+            <translation>RYTE UI (*.ryui)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>无法保存 %1：%2</translation>
+        </message>
+    </context>
+    <context>
         <name>WelcomePage</name>
         <message>
             <source>Ctrl+Tab shows the places you edited lately with a preview; let go to jump there.</source>
@@ -20611,6 +21164,14 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
             <translation>新建项目…</translation>
         </message>
         <message>
+            <source>Open Project…</source>
+            <translation>打开项目…</translation>
+        </message>
+        <message>
+            <source>Restore Last Session</source>
+            <translation>恢复上次会话</translation>
+        </message>
+        <message>
             <source>New File…</source>
             <translation>新建文件…</translation>
         </message>
@@ -20625,6 +21186,10 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
         <message>
             <source>Recent</source>
             <translation>最近</translation>
+        </message>
+        <message>
+            <source>Search recent projects</source>
+            <translation>搜索最近的项目</translation>
         </message>
         <message>
             <source>Tip</source>
@@ -20647,6 +21212,14 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
             <translation>RYTE 启动器：查找任意设置或位置</translation>
         </message>
         <message>
+            <source>Settings</source>
+            <translation>设置</translation>
+        </message>
+        <message>
+            <source>Extensions</source>
+            <translation>扩展</translation>
+        </message>
+        <message>
             <source>Setup Wizard…</source>
             <translation>设置向导…</translation>
         </message>
@@ -20659,8 +21232,8 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
             <translation>没有最近的文件夹</translation>
         </message>
         <message>
-            <source>Welcome</source>
-            <translation>欢迎</translation>
+            <source>Workspace Home</source>
+            <translation>Workspace Home</translation>
         </message>
     </context>
     <context>

@@ -8,6 +8,8 @@
 #include "core/FileSearch.h"
 #include "core/Hangul.h"
 #include "core/Workspace.h"
+#include "project/RyProject.h"
+#include "studio/UiDesigner.h"
 #include "editor/Snippets.h"
 #include "explorer/SearchEditorTab.h"
 #include "debug/DebugConsole.h"
@@ -742,6 +744,7 @@ void MainWindow::applyWorkspace()
 	CompletionBridge::setProjectRoot(m_root);
 	QTimer::singleShot(2500, this, &MainWindow::suggestProjectSetup);
 	QTimer::singleShot(3000, this, &MainWindow::checkAssets);
+	readProjectManifest(RyProject::findIn(m_root));
 	LanguageServers::instance().setWorkspace(m_root);
 	Snippets::setWorkspaceRoot(m_root);
 	ExtensionManager::instance().setWorkspaceFolders(Workspace::paths());
@@ -969,6 +972,8 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 		connect(search, &SearchEditorTab::openLocation, this, [this](const QString &p, int l, int c) { openFile(p, l, c); });
 		search->load(abs);
 		tab = search;
+	} else if (suffix == QLatin1String("ryui")) {
+		tab = wireUiDesigner(new UiDesigner(abs, m_activeGroup)); // Dev Studio
 	} else if (Languages::isFontFile(abs)) {
 		tab = new FontViewer(abs, m_activeGroup);
 	} else if (svgAsImage || Languages::isImageFile(abs)) {
@@ -1161,6 +1166,7 @@ void MainWindow::onCurrentTabChanged()
 	if (EditorTab *tab = currentTab()) {
 		tab->setProperty("ryteActivated", ++m_activationCounter); // for the editor limit
 	}
+	updateStudioButtons();
 	if (ExtensionManager::instance().host()->isReady()) {
 		ExtensionManager::instance().sendEvent(QStringLiteral("activeEditor"), currentCodeTab() ? extensionEditorState(currentCodeTab()) : QJsonObject());
 	}
@@ -1715,8 +1721,10 @@ void MainWindow::addRecentFolder(const QString &path)
 {
 	QSettings s;
 	QStringList recent = s.value(QStringLiteral("recentFolders")).toStringList();
-	recent.removeAll(path);
-	recent.prepend(path);
+	// macOS can hand the same Korean path over decomposed or composed; keep one, composed.
+	const QString composed = path.normalized(QString::NormalizationForm_C);
+	recent.removeIf([&](const QString &p) { return p.normalized(QString::NormalizationForm_C) == composed; });
+	recent.prepend(composed);
 	while (recent.size() > qMax(1, Settings::intValue("workbench.recentLimit"))) {
 		recent.removeLast();
 	}
@@ -1743,7 +1751,18 @@ void MainWindow::addRecentFile(const QString &path)
 void MainWindow::rebuildRecentMenu()
 {
 	m_recentMenu->clear();
-	const QStringList folders = QSettings().value(QStringLiteral("recentFolders")).toStringList();
+	// Older lists may hold the same folder twice (decomposed and composed Korean); clean them once.
+	const QStringList stored = QSettings().value(QStringLiteral("recentFolders")).toStringList();
+	QStringList folders;
+	for (const QString &p : stored) {
+		const QString composed = p.normalized(QString::NormalizationForm_C);
+		if (!folders.contains(composed)) {
+			folders << composed;
+		}
+	}
+	if (folders != stored) {
+		QSettings().setValue(QStringLiteral("recentFolders"), folders);
+	}
 	const QStringList files = QSettings().value(QStringLiteral("recentFiles")).toStringList();
 	m_recentMenu->addAction(tr("More…") + QLatin1Char('\t') + QKeySequence(tr("Ctrl+R")).toString(QKeySequence::NativeText), this, [this] { openRecentPicker(); });
 	m_recentMenu->addSeparator();
@@ -2091,9 +2110,18 @@ void MainWindow::openAsImage(EditorTab *placeholder, const QString &path)
 // Session
 // ---------------------------------------------------------------------------
 
-void MainWindow::restoreSession()
+void MainWindow::restoreSession(bool force)
 {
-	if (!Settings::boolValue("workbench.restoreSession")) {
+	// Startup: a chosen project instead of the last session, or the last session even when restoring is off.
+	const QString startup = Settings::stringValue("workbench.startupEditor");
+	const QString startupProject = Settings::stringValue("workbench.startupProject").trimmed();
+	if (!force && startup == QLatin1String("project") && !startupProject.isEmpty() && QFileInfo::exists(startupProject)) {
+		restoreBackups();
+		openPaths({ QFileInfo(startupProject).absoluteFilePath() });
+		ensureWelcome();
+		return;
+	}
+	if (!force && !Settings::boolValue("workbench.restoreSession") && startup != QLatin1String("lastProject")) {
 		restoreBackups(); // unsaved text is never dropped
 		ensureWelcome();
 		return;
@@ -2368,7 +2396,10 @@ void MainWindow::openPaths(const QStringList &paths)
 			continue;
 		}
 		const QFileInfo fi(p);
-		if (fi.isFile() && Workspace::isWorkspaceFile(p)) {
+		if (fi.isFile() && RyProject::isProjectFile(p) && !openedFolder) {
+			openProjectFile(fi.absoluteFilePath());
+			openedFolder = true;
+		} else if (fi.isFile() && Workspace::isWorkspaceFile(p)) {
 			openWorkspaceFile(fi.absoluteFilePath());
 			openedFolder = true;
 		} else if (fi.isDir() && !openedFolder) {

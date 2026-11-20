@@ -23,6 +23,21 @@ RYTE est un éditeur de code natif. Tout est intégré : aucune extension à ins
 
 Les fichiers plus grands que *Fichiers › Plus grand fichier à ouvrir* ne sont pas ouverts comme texte.
 
+## Workspace Home et projets .ryproj
+
+- **Workspace Home** est la page d’accueil : Nouveau projet (modèles : vide, C++ avec CMake, Python, page web), Ouvrir un projet, ouvrir un dossier ou un fichier, Restaurer la dernière session, projets récents avec recherche, Paramètres et Extensions. *Aide › Bienvenue* la réaffiche.
+- *Paramètres › Workbench › Démarrage* choisit ce qui s’affiche au démarrage : Workspace Home, Dernier projet (même si Restaurer la session est désactivé), Code Studio (éditeur vide) ou Projet choisi (*Projet de démarrage* : un .ryproj, un dossier ou un .code-workspace).
+- Un fichier **.ryproj** décrit le projet pour tous les Studios : nom, type, identifiant, dossiers de sources, scènes, ressources et documents, réglages de compilation par plateforme, extensions et dépendances. C’est du JSON prévu pour le contrôle de version ; il ne contient ni disposition, ni conversations d’IA, ni sauvegardes, ni mots de passe, jetons ou clés d’API (ces clés sont ignorées). Double-cliquez dessus ou utilisez *Fichier › Ouvrir un projet…*. Les chemins doivent rester dans le projet ; un fichier d’un RYTE plus récent est refusé, un ancien est mis à jour en gardant l’original sous `.v0.bak`. Ouvrir un projet n’exécute et n’installe rien : les extensions indiquées sont seulement listées.
+- *Fichier › Projet : créer un .ryproj pour ce dossier* transforme un dossier existant en projet ; seul le nouveau fichier est écrit.
+
+## Studios
+
+**Code**, **Dev** et **Designer** en haut changent de Studio (aussi *Affichage › Studio* et la palette de commandes). Le changement va au dernier onglet de ce Studio ; rien n’est fermé ni rechargé, donc curseurs, zoom et modifications non enregistrées restent. Le Studio en surbrillance suit l’onglet actif.
+- **Code Studio** : l’éditeur et tout le reste de RYTE.
+- **Dev Studio › Concepteur d’UI** (`.ryui`) : ajoutez texte, boutons, boîtes, champs et images ; faites-les glisser (aimantés à une grille de 8 pixels ; Alt pour un déplacement libre) ; modifiez à droite nom, texte, position, taille, police, couleurs, bordure, rayon des coins, opacité et rotation ; ordonnez les calques ; annuler et rétablir ; choisissez une taille d’écran ; **Aperçu** ou **Exporter en HTML…** écrit une page autonome à côté du fichier.
+- **Designer Studio › Pixel Studio** (PNG) : crayon (B), gomme (E), ligne (L), remplissage (G) et pipette (I) ; le bouton droit efface ; palette et toute couleur avec transparence, dessin en miroir, grille de pixels, zoom (Ctrl+molette), annuler et rétablir. *Designer Studio : ouvrir une image dans Pixel Studio…* modifie l’image affichée.
+Les blocs, nœuds, scènes de jeu et les éditeurs de peinture, d’image, d’audio, de vidéo, de 3D et de documents ne sont pas encore là.
+
 ## Fenêtres, projets et lanceur
 
 - **Nouvelle fenêtre** : *Fichier › Nouvelle fenêtre* (**Ctrl+Shift+N**) ou, sur macOS, clic droit sur RYTE dans le Dock › **Nouvelle fenêtre**. Chaque fenêtre est indépendante et s’ouvre sur la page d’accueil, où **Nouveau projet…** demande un emplacement et un nom puis ouvre le nouveau dossier.

@@ -837,6 +837,7 @@ void MainWindow::buildMenus()
 	help->addSeparator();
 	addCommand(help, QT_TR_NOOP("Help: What's New"), QKeySequence(), [this] { openWhatsNew(); }, QStringLiteral("info"));
 	buildStartCommands(file, view, help);
+	buildStudioCommands(view);
 	addCommand(help, QT_TR_NOOP("Help: VS Code Shortcut Differences"), QKeySequence(), [this] { showVsCodeKeyDifferences(); }, QStringLiteral("keyboard"));
 	addCommand(help, QT_TR_NOOP("Help: Report a Problem…"), QKeySequence(), [this] { reportProblem(); }, QStringLiteral("bug"));
 	addCommand(help, QT_TR_NOOP("Install Language Servers for This Folder…"), QKeySequence(), [this] { installLanguageServersForFolder(); }, QStringLiteral("download"));

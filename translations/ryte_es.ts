@@ -4990,6 +4990,22 @@ Decimal: %3</translation>
             <translation>Lanzador de RYTE: ajustes, temas, comandos, editores abiertos, la web (Ctrl+Alt+Shift+T)</translation>
         </message>
         <message>
+            <source>Code</source>
+            <translation>Código</translation>
+        </message>
+        <message>
+            <source>Dev</source>
+            <translation>Dev</translation>
+        </message>
+        <message>
+            <source>Designer</source>
+            <translation>Diseñador</translation>
+        </message>
+        <message>
+            <source>%1 Studio</source>
+            <translation>%1 Studio</translation>
+        </message>
+        <message>
             <source>Customize Layout…</source>
             <translation>Personalizar diseño…</translation>
         </message>
@@ -11543,6 +11559,46 @@ Máx.: %4</translation>
             <translation>Nuevo proyecto</translation>
         </message>
         <message>
+            <source>Open Project…</source>
+            <translation>Abrir proyecto…</translation>
+        </message>
+        <message>
+            <source>Open Project</source>
+            <translation>Abrir proyecto</translation>
+        </message>
+        <message>
+            <source>RYTE Project (*.ryproj)</source>
+            <translation>Proyecto de RYTE (*.ryproj)</translation>
+        </message>
+        <message>
+            <source>Workspace: Restore Last Session</source>
+            <translation>Workspace: restaurar la última sesión</translation>
+        </message>
+        <message>
+            <source>Project: Create .ryproj for This Folder</source>
+            <translation>Proyecto: crear .ryproj para esta carpeta</translation>
+        </message>
+        <message>
+            <source>Empty project</source>
+            <translation>Proyecto vacío</translation>
+        </message>
+        <message>
+            <source>C++ (CMake)</source>
+            <translation>C++ (CMake)</translation>
+        </message>
+        <message>
+            <source>Python</source>
+            <translation>Python</translation>
+        </message>
+        <message>
+            <source>Web page</source>
+            <translation>Página web</translation>
+        </message>
+        <message>
+            <source>Template:</source>
+            <translation>Plantilla:</translation>
+        </message>
+        <message>
             <source>Project folder name:</source>
             <translation>Nombre de la carpeta del proyecto:</translation>
         </message>
@@ -11553,6 +11609,36 @@ Máx.: %4</translation>
         <message>
             <source>%1 already exists</source>
             <translation>%1 ya existe</translation>
+        </message>
+        <message>
+            <source>Could not write %1: %2</source>
+            <translation>No se pudo escribir %1: %2</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>No se pudo abrir %1: %2</translation>
+        </message>
+        <message>
+            <source>%1 was updated to the current project format; the old file is kept as %2.</source>
+            <translation>%1 se actualizó al formato de proyecto actual; el archivo anterior se guarda como %2.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 opened with %n warning(s); see Output.</source>
+            <translation>
+                <numerusform>%1 se abrió con %n advertencia; mira Salida.</numerusform>
+                <numerusform>%1 se abrió con %n advertencias; mira Salida.</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>This project lists %n plugin(s). Nothing was installed or run; add them from Extensions if you trust the project.</source>
+            <translation>
+                <numerusform>Este proyecto indica %n complemento. No se instaló ni ejecutó nada; añádelo desde Extensiones si confías en el proyecto.</numerusform>
+                <numerusform>Este proyecto indica %n complementos. No se instaló ni ejecutó nada; añádelos desde Extensiones si confías en el proyecto.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Created %1; nothing else in the folder was changed.</source>
+            <translation>Se creó %1; no se cambió nada más de la carpeta.</translation>
         </message>
         <message>
             <source>Open editor</source>
@@ -11689,6 +11775,62 @@ Máx.: %4</translation>
         <message>
             <source>The new language is used after RYTE restarts.</source>
             <translation>El nuevo idioma se usa al reiniciar RYTE.</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>Studio: Code Studio</source>
+            <translation>Studio: Code Studio</translation>
+        </message>
+        <message>
+            <source>Studio: Dev Studio</source>
+            <translation>Studio: Dev Studio</translation>
+        </message>
+        <message>
+            <source>Studio: Designer Studio</source>
+            <translation>Studio: Designer Studio</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New UI Design</source>
+            <translation>Dev Studio: nuevo diseño de UI</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Open UI Design…</source>
+            <translation>Dev Studio: abrir diseño de UI…</translation>
+        </message>
+        <message>
+            <source>Open UI Design</source>
+            <translation>Abrir diseño de UI</translation>
+        </message>
+        <message>
+            <source>RYTE UI (*.ryui)</source>
+            <translation>UI de RYTE (*.ryui)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Pixel Art…</source>
+            <translation>Designer Studio: nuevo pixel art…</translation>
+        </message>
+        <message>
+            <source>New Pixel Art</source>
+            <translation>Nuevo pixel art</translation>
+        </message>
+        <message>
+            <source>Canvas size:</source>
+            <translation>Tamaño del lienzo:</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Open Image in Pixel Studio…</source>
+            <translation>Designer Studio: abrir imagen en Pixel Studio…</translation>
+        </message>
+        <message>
+            <source>Open Image in Pixel Studio</source>
+            <translation>Abrir imagen en Pixel Studio</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)</source>
+            <translation>Imágenes (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)</translation>
         </message>
     </context>
     <context>
@@ -12044,6 +12186,129 @@ Máx.: %4</translation>
         <message>
             <source>Dark Pages</source>
             <translation>Páginas oscuras</translation>
+        </message>
+    </context>
+    <context>
+        <name>PixelEditor</name>
+        <message>
+            <source>Pencil</source>
+            <translation>Lápiz</translation>
+        </message>
+        <message>
+            <source>Draw pixels (B); right button erases</source>
+            <translation>Dibujar píxeles (B); el botón derecho borra</translation>
+        </message>
+        <message>
+            <source>Eraser</source>
+            <translation>Borrador</translation>
+        </message>
+        <message>
+            <source>Make pixels transparent (E)</source>
+            <translation>Hacer píxeles transparentes (E)</translation>
+        </message>
+        <message>
+            <source>Line</source>
+            <translation>Línea</translation>
+        </message>
+        <message>
+            <source>Drag a straight line (L)</source>
+            <translation>Arrastra una línea recta (L)</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>Relleno</translation>
+        </message>
+        <message>
+            <source>Fill the touching area of one colour (G)</source>
+            <translation>Rellenar el área contigua de un color (G)</translation>
+        </message>
+        <message>
+            <source>Picker</source>
+            <translation>Cuentagotas</translation>
+        </message>
+        <message>
+            <source>Take a colour from the canvas (I)</source>
+            <translation>Tomar un color del lienzo (I)</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Color</translation>
+        </message>
+        <message>
+            <source>Mirror</source>
+            <translation>Espejo</translation>
+        </message>
+        <message>
+            <source>Draw on both halves at once</source>
+            <translation>Dibujar en ambas mitades a la vez</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>Cuadrícula</translation>
+        </message>
+        <message>
+            <source>Show the pixel grid</source>
+            <translation>Mostrar la cuadrícula de píxeles</translation>
+        </message>
+        <message>
+            <source>Zoom out (Ctrl+wheel)</source>
+            <translation>Alejar (Ctrl+rueda)</translation>
+        </message>
+        <message>
+            <source>Zoom in (Ctrl+wheel)</source>
+            <translation>Acercar (Ctrl+rueda)</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Deshacer</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Deshacer (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>Rehacer</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>Rehacer (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>%1×%2 px · zoom %3× · %4, %5</source>
+            <translation>%1×%2 px · zoom %3× · %4, %5</translation>
+        </message>
+        <message>
+            <source>Untitled Pixel Art</source>
+            <translation>Pixel art sin título</translation>
+        </message>
+        <message>
+            <source>Pixel Studio</source>
+            <translation>Pixel Studio</translation>
+        </message>
+        <message>
+            <source>%1 is too large for Pixel Studio (up to 4096×4096).</source>
+            <translation>%1 es demasiado grande para Pixel Studio (máximo 4096×4096).</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>No se pudo leer %1: %2</translation>
+        </message>
+        <message>
+            <source>Save Pixel Art</source>
+            <translation>Guardar pixel art</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>Imagen PNG (*.png)</translation>
+        </message>
+        <message>
+            <source>Could not save %1</source>
+            <translation>No se pudo guardar %1</translation>
+        </message>
+        <message>
+            <source>%1×%2 px · zoom %3×</source>
+            <translation>%1×%2 px · zoom %3×</translation>
         </message>
     </context>
     <context>
@@ -14376,18 +14641,6 @@ alice@example.com, bob@test.com
             <translation>Área de trabajo</translation>
         </message>
         <message>
-            <source>Startup Editor</source>
-            <translation>Editor de inicio</translation>
-        </message>
-        <message>
-            <source>What to show when RYTE starts without files.</source>
-            <translation>Qué mostrar cuando RYTE se inicia sin archivos.</translation>
-        </message>
-        <message>
-            <source>Welcome page</source>
-            <translation>Página de bienvenida</translation>
-        </message>
-        <message>
             <source>New untitled file</source>
             <translation>Archivo nuevo sin título</translation>
         </message>
@@ -15462,6 +15715,38 @@ alice@example.com, bob@test.com
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
             <translation>Abrir un archivo sin ninguna carpeta abierta convierte la ventana en un proyecto sin definir: solo se puede editar ese archivo, y abrir o soltar otros archivos se rechaza hasta salir del modo (Archivo › Salir del modo de archivo único).</translation>
+        </message>
+        <message>
+            <source>Startup</source>
+            <translation>Inicio</translation>
+        </message>
+        <message>
+            <source>What RYTE shows when it starts without files. Workspace Home is the start page (new project, open, recent projects); Last Project reopens the last folder and files even when Restore Session is off; Code Studio starts in an empty editor; Chosen Project opens Startup Project.</source>
+            <translation>Lo que muestra RYTE al iniciarse sin archivos. Workspace Home es la página de inicio (nuevo proyecto, abrir, proyectos recientes); Último proyecto reabre la última carpeta y archivos aunque Restaurar sesión esté desactivado; Code Studio empieza con un editor vacío; Proyecto elegido abre Proyecto de inicio.</translation>
+        </message>
+        <message>
+            <source>Workspace Home</source>
+            <translation>Workspace Home</translation>
+        </message>
+        <message>
+            <source>Last Project</source>
+            <translation>Último proyecto</translation>
+        </message>
+        <message>
+            <source>Code Studio</source>
+            <translation>Code Studio</translation>
+        </message>
+        <message>
+            <source>Chosen Project</source>
+            <translation>Proyecto elegido</translation>
+        </message>
+        <message>
+            <source>Startup Project</source>
+            <translation>Proyecto de inicio</translation>
+        </message>
+        <message>
+            <source>The .ryproj file, folder or .code-workspace that Startup › Chosen Project opens.</source>
+            <translation>El archivo .ryproj, la carpeta o el .code-workspace que abre Inicio › Proyecto elegido.</translation>
         </message>
         <message>
             <source>Color Theme</source>
@@ -19472,6 +19757,41 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
         </message>
     </context>
     <context>
+        <name>StudioHome</name>
+        <message>
+            <source>Build screens visually. More tools (blocks, nodes, game scenes) come in later versions.</source>
+            <translation>Crea pantallas de forma visual. Más herramientas (bloques, nodos, escenas de juego) llegarán en versiones futuras.</translation>
+        </message>
+        <message>
+            <source>Draw and edit. More editors (painting, image, audio, video, 3D, documents) come in later versions.</source>
+            <translation>Dibuja y edita. Más editores (pintura, imagen, audio, vídeo, 3D, documentos) llegarán en versiones futuras.</translation>
+        </message>
+        <message>
+            <source>New UI Design</source>
+            <translation>Nuevo diseño de UI</translation>
+        </message>
+        <message>
+            <source>Open UI Design (.ryui)…</source>
+            <translation>Abrir diseño de UI (.ryui)…</translation>
+        </message>
+        <message>
+            <source>New Pixel Art</source>
+            <translation>Nuevo pixel art</translation>
+        </message>
+        <message>
+            <source>Open Image in Pixel Studio…</source>
+            <translation>Abrir imagen en Pixel Studio…</translation>
+        </message>
+        <message>
+            <source>Dev Studio</source>
+            <translation>Dev Studio</translation>
+        </message>
+        <message>
+            <source>Designer Studio</source>
+            <translation>Designer Studio</translation>
+        </message>
+    </context>
+    <context>
         <name>TerminalPanel</name>
         <message>
             <source>New Terminal (Ctrl+Shift+`)</source>
@@ -20631,6 +20951,241 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
         </message>
     </context>
     <context>
+        <name>UiDesigner</name>
+        <message>
+            <source>+ Text</source>
+            <translation>+ Texto</translation>
+        </message>
+        <message>
+            <source>+ Button</source>
+            <translation>+ Botón</translation>
+        </message>
+        <message>
+            <source>+ Box</source>
+            <translation>+ Caja</translation>
+        </message>
+        <message>
+            <source>+ Input</source>
+            <translation>+ Campo</translation>
+        </message>
+        <message>
+            <source>+ Image…</source>
+            <translation>+ Imagen…</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>Duplicar</translation>
+        </message>
+        <message>
+            <source>Copy the selected element (Ctrl+D)</source>
+            <translation>Duplicar el elemento seleccionado (Ctrl+D)</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Eliminar</translation>
+        </message>
+        <message>
+            <source>Delete the selected element (Delete)</source>
+            <translation>Eliminar el elemento seleccionado (Supr)</translation>
+        </message>
+        <message>
+            <source>Bring to front</source>
+            <translation>Traer al frente</translation>
+        </message>
+        <message>
+            <source>To Front</source>
+            <translation>Al frente</translation>
+        </message>
+        <message>
+            <source>Send to back</source>
+            <translation>Enviar al fondo</translation>
+        </message>
+        <message>
+            <source>To Back</source>
+            <translation>Al fondo</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Deshacer</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Deshacer (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>Rehacer</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>Rehacer (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Desktop 1280×800</source>
+            <translation>Escritorio 1280×800</translation>
+        </message>
+        <message>
+            <source>Window 800×600</source>
+            <translation>Ventana 800×600</translation>
+        </message>
+        <message>
+            <source>Phone 390×844</source>
+            <translation>Teléfono 390×844</translation>
+        </message>
+        <message>
+            <source>Tablet 820×1180</source>
+            <translation>Tableta 820×1180</translation>
+        </message>
+        <message>
+            <source>Screen size</source>
+            <translation>Tamaño de pantalla</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Vista previa</translation>
+        </message>
+        <message>
+            <source>Export as HTML and show it</source>
+            <translation>Exportar como HTML y mostrarlo</translation>
+        </message>
+        <message>
+            <source>Export HTML…</source>
+            <translation>Exportar HTML…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a standalone HTML page</source>
+            <translation>Guardar la pantalla como página HTML independiente</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Izquierda</translation>
+        </message>
+        <message>
+            <source>Center</source>
+            <translation>Centro</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Derecha</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Nombre</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Texto</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>Ancho</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>Alto</translation>
+        </message>
+        <message>
+            <source>Font size</source>
+            <translation>Tamaño de fuente</translation>
+        </message>
+        <message>
+            <source>Font weight</source>
+            <translation>Grosor de fuente</translation>
+        </message>
+        <message>
+            <source>Text align</source>
+            <translation>Alineación del texto</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Color del texto</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Fondo</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Color del borde</translation>
+        </message>
+        <message>
+            <source>Border width</source>
+            <translation>Ancho del borde</translation>
+        </message>
+        <message>
+            <source>Corner radius</source>
+            <translation>Radio de esquina</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>Opacidad</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>Rotación</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Color</translation>
+        </message>
+        <message>
+            <source> copy</source>
+            <translation> copia</translation>
+        </message>
+        <message>
+            <source>Ctrl+D</source>
+            <translation>Ctrl+D</translation>
+        </message>
+        <message>
+            <source>Export HTML</source>
+            <translation>Exportar HTML</translation>
+        </message>
+        <message>
+            <source>Saved %1</source>
+            <translation>%1 guardado</translation>
+        </message>
+        <message>
+            <source>Untitled UI</source>
+            <translation>UI sin título</translation>
+        </message>
+        <message>
+            <source>Choose an Image</source>
+            <translation>Elegir una imagen</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.jpeg *.gif *.webp *.svg)</source>
+            <translation>Imágenes (*.png *.jpg *.jpeg *.gif *.webp *.svg)</translation>
+        </message>
+        <message>
+            <source>UI Designer</source>
+            <translation>Diseñador de UI</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>No se pudo abrir %1: %2</translation>
+        </message>
+        <message>
+            <source>Save UI</source>
+            <translation>Guardar UI</translation>
+        </message>
+        <message>
+            <source>RYTE UI (*.ryui)</source>
+            <translation>UI de RYTE (*.ryui)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>No se pudo guardar %1: %2</translation>
+        </message>
+    </context>
+    <context>
         <name>WelcomePage</name>
         <message>
             <source>Ctrl+Tab shows the places you edited lately with a preview; let go to jump there.</source>
@@ -20721,6 +21276,14 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
             <translation>Nuevo proyecto…</translation>
         </message>
         <message>
+            <source>Open Project…</source>
+            <translation>Abrir proyecto…</translation>
+        </message>
+        <message>
+            <source>Restore Last Session</source>
+            <translation>Restaurar la última sesión</translation>
+        </message>
+        <message>
             <source>New File…</source>
             <translation>Archivo nuevo…</translation>
         </message>
@@ -20735,6 +21298,10 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
         <message>
             <source>Recent</source>
             <translation>Recientes</translation>
+        </message>
+        <message>
+            <source>Search recent projects</source>
+            <translation>Buscar proyectos recientes</translation>
         </message>
         <message>
             <source>Tip</source>
@@ -20757,6 +21324,14 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
             <translation>Lanzador de RYTE: encuentra cualquier ajuste o lugar</translation>
         </message>
         <message>
+            <source>Settings</source>
+            <translation>Configuración</translation>
+        </message>
+        <message>
+            <source>Extensions</source>
+            <translation>Extensiones</translation>
+        </message>
+        <message>
             <source>Setup Wizard…</source>
             <translation>Asistente de configuración…</translation>
         </message>
@@ -20769,8 +21344,8 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
             <translation>No hay carpetas recientes</translation>
         </message>
         <message>
-            <source>Welcome</source>
-            <translation>Bienvenida</translation>
+            <source>Workspace Home</source>
+            <translation>Workspace Home</translation>
         </message>
     </context>
     <context>

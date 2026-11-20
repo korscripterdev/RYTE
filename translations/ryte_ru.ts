@@ -5033,6 +5033,22 @@ Decimal: %3</source>
             <translation>Лаунчер RYTE: настройки, темы, команды, открытые редакторы, веб (Ctrl+Alt+Shift+T)</translation>
         </message>
         <message>
+            <source>Code</source>
+            <translation>Код</translation>
+        </message>
+        <message>
+            <source>Dev</source>
+            <translation>Dev</translation>
+        </message>
+        <message>
+            <source>Designer</source>
+            <translation>Дизайнер</translation>
+        </message>
+        <message>
+            <source>%1 Studio</source>
+            <translation>%1 Studio</translation>
+        </message>
+        <message>
             <source>Customize Layout…</source>
             <translation>Настроить макет…</translation>
         </message>
@@ -11637,6 +11653,46 @@ Max: %4</source>
             <translation>Новый проект</translation>
         </message>
         <message>
+            <source>Open Project…</source>
+            <translation>Открыть проект…</translation>
+        </message>
+        <message>
+            <source>Open Project</source>
+            <translation>Открыть проект</translation>
+        </message>
+        <message>
+            <source>RYTE Project (*.ryproj)</source>
+            <translation>Проект RYTE (*.ryproj)</translation>
+        </message>
+        <message>
+            <source>Workspace: Restore Last Session</source>
+            <translation>Workspace: восстановить прошлый сеанс</translation>
+        </message>
+        <message>
+            <source>Project: Create .ryproj for This Folder</source>
+            <translation>Проект: создать .ryproj для этой папки</translation>
+        </message>
+        <message>
+            <source>Empty project</source>
+            <translation>Пустой проект</translation>
+        </message>
+        <message>
+            <source>C++ (CMake)</source>
+            <translation>C++ (CMake)</translation>
+        </message>
+        <message>
+            <source>Python</source>
+            <translation>Python</translation>
+        </message>
+        <message>
+            <source>Web page</source>
+            <translation>Веб-страница</translation>
+        </message>
+        <message>
+            <source>Template:</source>
+            <translation>Шаблон:</translation>
+        </message>
+        <message>
             <source>Project folder name:</source>
             <translation>Имя папки проекта:</translation>
         </message>
@@ -11647,6 +11703,38 @@ Max: %4</source>
         <message>
             <source>%1 already exists</source>
             <translation>%1 уже существует</translation>
+        </message>
+        <message>
+            <source>Could not write %1: %2</source>
+            <translation>Не удалось записать %1: %2</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Не удалось открыть %1: %2</translation>
+        </message>
+        <message>
+            <source>%1 was updated to the current project format; the old file is kept as %2.</source>
+            <translation>%1 обновлён до текущего формата проекта; старый файл сохранён как %2.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 opened with %n warning(s); see Output.</source>
+            <translation>
+                <numerusform>%1 открыт с %n предупреждением; см. «Вывод».</numerusform>
+                <numerusform>%1 открыт с %n предупреждениями; см. «Вывод».</numerusform>
+                <numerusform>%1 открыт с %n предупреждениями; см. «Вывод».</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>This project lists %n plugin(s). Nothing was installed or run; add them from Extensions if you trust the project.</source>
+            <translation>
+                <numerusform>В проекте указан %n плагин. Ничего не установлено и не запущено; добавьте его в «Расширениях», если доверяете проекту.</numerusform>
+                <numerusform>В проекте указано %n плагина. Ничего не установлено и не запущено; добавьте их в «Расширениях», если доверяете проекту.</numerusform>
+                <numerusform>В проекте указано %n плагинов. Ничего не установлено и не запущено; добавьте их в «Расширениях», если доверяете проекту.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Created %1; nothing else in the folder was changed.</source>
+            <translation>Создан %1; остальное в папке не изменилось.</translation>
         </message>
         <message>
             <source>Open editor</source>
@@ -11783,6 +11871,62 @@ Max: %4</source>
         <message>
             <source>The new language is used after RYTE restarts.</source>
             <translation>Новый язык будет использоваться после перезапуска RYTE.</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>Studio: Code Studio</source>
+            <translation>Studio: Code Studio</translation>
+        </message>
+        <message>
+            <source>Studio: Dev Studio</source>
+            <translation>Studio: Dev Studio</translation>
+        </message>
+        <message>
+            <source>Studio: Designer Studio</source>
+            <translation>Studio: Designer Studio</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New UI Design</source>
+            <translation>Dev Studio: новый дизайн UI</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Open UI Design…</source>
+            <translation>Dev Studio: открыть дизайн UI…</translation>
+        </message>
+        <message>
+            <source>Open UI Design</source>
+            <translation>Открыть дизайн UI</translation>
+        </message>
+        <message>
+            <source>RYTE UI (*.ryui)</source>
+            <translation>UI RYTE (*.ryui)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Pixel Art…</source>
+            <translation>Designer Studio: новый пиксель-арт…</translation>
+        </message>
+        <message>
+            <source>New Pixel Art</source>
+            <translation>Новый пиксель-арт</translation>
+        </message>
+        <message>
+            <source>Canvas size:</source>
+            <translation>Размер холста:</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Open Image in Pixel Studio…</source>
+            <translation>Designer Studio: открыть изображение в Pixel Studio…</translation>
+        </message>
+        <message>
+            <source>Open Image in Pixel Studio</source>
+            <translation>Открыть изображение в Pixel Studio</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)</source>
+            <translation>Изображения (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)</translation>
         </message>
     </context>
     <context>
@@ -12138,6 +12282,129 @@ Max: %4</source>
         <message>
             <source>Dark Pages</source>
             <translation>Тёмные страницы</translation>
+        </message>
+    </context>
+    <context>
+        <name>PixelEditor</name>
+        <message>
+            <source>Pencil</source>
+            <translation>Карандаш</translation>
+        </message>
+        <message>
+            <source>Draw pixels (B); right button erases</source>
+            <translation>Рисовать пиксели (B); правая кнопка стирает</translation>
+        </message>
+        <message>
+            <source>Eraser</source>
+            <translation>Ластик</translation>
+        </message>
+        <message>
+            <source>Make pixels transparent (E)</source>
+            <translation>Сделать пиксели прозрачными (E)</translation>
+        </message>
+        <message>
+            <source>Line</source>
+            <translation>Линия</translation>
+        </message>
+        <message>
+            <source>Drag a straight line (L)</source>
+            <translation>Провести прямую линию (L)</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>Заливка</translation>
+        </message>
+        <message>
+            <source>Fill the touching area of one colour (G)</source>
+            <translation>Залить связную область одного цвета (G)</translation>
+        </message>
+        <message>
+            <source>Picker</source>
+            <translation>Пипетка</translation>
+        </message>
+        <message>
+            <source>Take a colour from the canvas (I)</source>
+            <translation>Взять цвет с холста (I)</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Цвет</translation>
+        </message>
+        <message>
+            <source>Mirror</source>
+            <translation>Зеркало</translation>
+        </message>
+        <message>
+            <source>Draw on both halves at once</source>
+            <translation>Рисовать на обеих половинах сразу</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>Сетка</translation>
+        </message>
+        <message>
+            <source>Show the pixel grid</source>
+            <translation>Показать пиксельную сетку</translation>
+        </message>
+        <message>
+            <source>Zoom out (Ctrl+wheel)</source>
+            <translation>Уменьшить (Ctrl+колесо)</translation>
+        </message>
+        <message>
+            <source>Zoom in (Ctrl+wheel)</source>
+            <translation>Увеличить (Ctrl+колесо)</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Отменить</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Отменить (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>Повторить</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>Повторить (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>%1×%2 px · zoom %3× · %4, %5</source>
+            <translation>%1×%2 пикс. · масштаб %3× · %4, %5</translation>
+        </message>
+        <message>
+            <source>Untitled Pixel Art</source>
+            <translation>Безымянный пиксель-арт</translation>
+        </message>
+        <message>
+            <source>Pixel Studio</source>
+            <translation>Pixel Studio</translation>
+        </message>
+        <message>
+            <source>%1 is too large for Pixel Studio (up to 4096×4096).</source>
+            <translation>%1 слишком велик для Pixel Studio (до 4096×4096).</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>Не удалось прочитать %1: %2</translation>
+        </message>
+        <message>
+            <source>Save Pixel Art</source>
+            <translation>Сохранить пиксель-арт</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>Изображение PNG (*.png)</translation>
+        </message>
+        <message>
+            <source>Could not save %1</source>
+            <translation>Не удалось сохранить %1</translation>
+        </message>
+        <message>
+            <source>%1×%2 px · zoom %3×</source>
+            <translation>%1×%2 пикс. · масштаб %3×</translation>
         </message>
     </context>
     <context>
@@ -14474,18 +14741,6 @@ alice@example.com, bob@test.com
             <translation>Workbench</translation>
         </message>
         <message>
-            <source>Startup Editor</source>
-            <translation>Редактор при запуске</translation>
-        </message>
-        <message>
-            <source>What to show when RYTE starts without files.</source>
-            <translation>Что показывать, когда RYTE запускается без файлов.</translation>
-        </message>
-        <message>
-            <source>Welcome page</source>
-            <translation>Страница приветствия</translation>
-        </message>
-        <message>
             <source>New untitled file</source>
             <translation>Новый безымянный файл</translation>
         </message>
@@ -15560,6 +15815,38 @@ alice@example.com, bob@test.com
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
             <translation>Если открыть один файл, когда папка не открыта, окно становится неопределённым проектом: редактировать можно только этот файл, а открывать или перетаскивать другие нельзя, пока вы не выйдете из режима (Файл › Выйти из режима одного файла).</translation>
+        </message>
+        <message>
+            <source>Startup</source>
+            <translation>Запуск</translation>
+        </message>
+        <message>
+            <source>What RYTE shows when it starts without files. Workspace Home is the start page (new project, open, recent projects); Last Project reopens the last folder and files even when Restore Session is off; Code Studio starts in an empty editor; Chosen Project opens Startup Project.</source>
+            <translation>Что RYTE показывает при запуске без файлов. Workspace Home — стартовая страница (новый проект, открыть, недавние проекты); «Последний проект» снова открывает последнюю папку и файлы, даже если восстановление сеанса выключено; Code Studio запускается с пустым редактором; «Выбранный проект» открывает проект при запуске.</translation>
+        </message>
+        <message>
+            <source>Workspace Home</source>
+            <translation>Workspace Home</translation>
+        </message>
+        <message>
+            <source>Last Project</source>
+            <translation>Последний проект</translation>
+        </message>
+        <message>
+            <source>Code Studio</source>
+            <translation>Code Studio</translation>
+        </message>
+        <message>
+            <source>Chosen Project</source>
+            <translation>Выбранный проект</translation>
+        </message>
+        <message>
+            <source>Startup Project</source>
+            <translation>Проект при запуске</translation>
+        </message>
+        <message>
+            <source>The .ryproj file, folder or .code-workspace that Startup › Chosen Project opens.</source>
+            <translation>Файл .ryproj, папка или .code-workspace, которые открывает «Запуск › Выбранный проект».</translation>
         </message>
         <message>
             <source>Color Theme</source>
@@ -19574,6 +19861,41 @@ Ctrl+Enter выполняет оператор под курсором (или �
         </message>
     </context>
     <context>
+        <name>StudioHome</name>
+        <message>
+            <source>Build screens visually. More tools (blocks, nodes, game scenes) come in later versions.</source>
+            <translation>Создавайте экраны визуально. Другие инструменты (блоки, узлы, игровые сцены) появятся в следующих версиях.</translation>
+        </message>
+        <message>
+            <source>Draw and edit. More editors (painting, image, audio, video, 3D, documents) come in later versions.</source>
+            <translation>Рисуйте и редактируйте. Другие редакторы (рисование, изображения, аудио, видео, 3D, документы) появятся в следующих версиях.</translation>
+        </message>
+        <message>
+            <source>New UI Design</source>
+            <translation>Новый дизайн UI</translation>
+        </message>
+        <message>
+            <source>Open UI Design (.ryui)…</source>
+            <translation>Открыть дизайн UI (.ryui)…</translation>
+        </message>
+        <message>
+            <source>New Pixel Art</source>
+            <translation>Новый пиксель-арт</translation>
+        </message>
+        <message>
+            <source>Open Image in Pixel Studio…</source>
+            <translation>Открыть изображение в Pixel Studio…</translation>
+        </message>
+        <message>
+            <source>Dev Studio</source>
+            <translation>Dev Studio</translation>
+        </message>
+        <message>
+            <source>Designer Studio</source>
+            <translation>Designer Studio</translation>
+        </message>
+    </context>
+    <context>
         <name>TerminalPanel</name>
         <message>
             <source>New Terminal (Ctrl+Shift+`)</source>
@@ -20741,6 +21063,241 @@ Ctrl+Enter выполняет оператор под курсором (или �
         </message>
     </context>
     <context>
+        <name>UiDesigner</name>
+        <message>
+            <source>+ Text</source>
+            <translation>+ Текст</translation>
+        </message>
+        <message>
+            <source>+ Button</source>
+            <translation>+ Кнопка</translation>
+        </message>
+        <message>
+            <source>+ Box</source>
+            <translation>+ Блок</translation>
+        </message>
+        <message>
+            <source>+ Input</source>
+            <translation>+ Поле ввода</translation>
+        </message>
+        <message>
+            <source>+ Image…</source>
+            <translation>+ Изображение…</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>Дублировать</translation>
+        </message>
+        <message>
+            <source>Copy the selected element (Ctrl+D)</source>
+            <translation>Дублировать выбранный элемент (Ctrl+D)</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Удалить</translation>
+        </message>
+        <message>
+            <source>Delete the selected element (Delete)</source>
+            <translation>Удалить выбранный элемент (Delete)</translation>
+        </message>
+        <message>
+            <source>Bring to front</source>
+            <translation>На передний план</translation>
+        </message>
+        <message>
+            <source>To Front</source>
+            <translation>Вперёд</translation>
+        </message>
+        <message>
+            <source>Send to back</source>
+            <translation>На задний план</translation>
+        </message>
+        <message>
+            <source>To Back</source>
+            <translation>Назад</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Отменить</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Отменить (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>Повторить</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>Повторить (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Desktop 1280×800</source>
+            <translation>Рабочий стол 1280×800</translation>
+        </message>
+        <message>
+            <source>Window 800×600</source>
+            <translation>Окно 800×600</translation>
+        </message>
+        <message>
+            <source>Phone 390×844</source>
+            <translation>Телефон 390×844</translation>
+        </message>
+        <message>
+            <source>Tablet 820×1180</source>
+            <translation>Планшет 820×1180</translation>
+        </message>
+        <message>
+            <source>Screen size</source>
+            <translation>Размер экрана</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Предпросмотр</translation>
+        </message>
+        <message>
+            <source>Export as HTML and show it</source>
+            <translation>Экспортировать в HTML и показать</translation>
+        </message>
+        <message>
+            <source>Export HTML…</source>
+            <translation>Экспорт в HTML…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a standalone HTML page</source>
+            <translation>Сохранить экран как отдельную HTML-страницу</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Слева</translation>
+        </message>
+        <message>
+            <source>Center</source>
+            <translation>По центру</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Справа</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Имя</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Текст</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>Ширина</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>Высота</translation>
+        </message>
+        <message>
+            <source>Font size</source>
+            <translation>Размер шрифта</translation>
+        </message>
+        <message>
+            <source>Font weight</source>
+            <translation>Насыщенность шрифта</translation>
+        </message>
+        <message>
+            <source>Text align</source>
+            <translation>Выравнивание текста</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Цвет текста</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Фон</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Цвет рамки</translation>
+        </message>
+        <message>
+            <source>Border width</source>
+            <translation>Толщина рамки</translation>
+        </message>
+        <message>
+            <source>Corner radius</source>
+            <translation>Радиус углов</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>Непрозрачность</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>Поворот</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Цвет</translation>
+        </message>
+        <message>
+            <source> copy</source>
+            <translation> копия</translation>
+        </message>
+        <message>
+            <source>Ctrl+D</source>
+            <translation>Ctrl+D</translation>
+        </message>
+        <message>
+            <source>Export HTML</source>
+            <translation>Экспорт в HTML</translation>
+        </message>
+        <message>
+            <source>Saved %1</source>
+            <translation>%1 сохранён</translation>
+        </message>
+        <message>
+            <source>Untitled UI</source>
+            <translation>Безымянный UI</translation>
+        </message>
+        <message>
+            <source>Choose an Image</source>
+            <translation>Выбрать изображение</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.jpeg *.gif *.webp *.svg)</source>
+            <translation>Изображения (*.png *.jpg *.jpeg *.gif *.webp *.svg)</translation>
+        </message>
+        <message>
+            <source>UI Designer</source>
+            <translation>Дизайнер UI</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Не удалось открыть %1: %2</translation>
+        </message>
+        <message>
+            <source>Save UI</source>
+            <translation>Сохранить UI</translation>
+        </message>
+        <message>
+            <source>RYTE UI (*.ryui)</source>
+            <translation>UI RYTE (*.ryui)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>Не удалось сохранить %1: %2</translation>
+        </message>
+    </context>
+    <context>
         <name>WelcomePage</name>
         <message>
             <source>Ctrl+Tab shows the places you edited lately with a preview; let go to jump there.</source>
@@ -20831,6 +21388,14 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Новый проект…</translation>
         </message>
         <message>
+            <source>Open Project…</source>
+            <translation>Открыть проект…</translation>
+        </message>
+        <message>
+            <source>Restore Last Session</source>
+            <translation>Восстановить прошлый сеанс</translation>
+        </message>
+        <message>
             <source>New File…</source>
             <translation>Новый файл…</translation>
         </message>
@@ -20845,6 +21410,10 @@ Ctrl+Enter выполняет оператор под курсором (или �
         <message>
             <source>Recent</source>
             <translation>Недавние</translation>
+        </message>
+        <message>
+            <source>Search recent projects</source>
+            <translation>Поиск недавних проектов</translation>
         </message>
         <message>
             <source>Tip</source>
@@ -20867,6 +21436,14 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Лаунчер RYTE: найти любую настройку или место</translation>
         </message>
         <message>
+            <source>Settings</source>
+            <translation>Параметры</translation>
+        </message>
+        <message>
+            <source>Extensions</source>
+            <translation>Расширения</translation>
+        </message>
+        <message>
             <source>Setup Wizard…</source>
             <translation>Мастер настройки…</translation>
         </message>
@@ -20879,8 +21456,8 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Нет недавних папок</translation>
         </message>
         <message>
-            <source>Welcome</source>
-            <translation>Приветствие</translation>
+            <source>Workspace Home</source>
+            <translation>Workspace Home</translation>
         </message>
     </context>
     <context>

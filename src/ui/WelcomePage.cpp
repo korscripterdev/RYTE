@@ -9,6 +9,7 @@
 #include <QFileInfo>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QLineEdit>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QSettings>
@@ -91,6 +92,12 @@ WelcomePage::WelcomePage(QWidget *parent)
 	auto *newProject = linkButton(QStringLiteral("folder"), tr("New Project…"), content);
 	root->addWidget(newProject, 0, Qt::AlignLeft);
 	connect(newProject, &QPushButton::clicked, this, [this] { emit runCommand(QStringLiteral("New Project…")); });
+	auto *openProject = linkButton(QStringLiteral("folder-open"), tr("Open Project…"), content);
+	root->addWidget(openProject, 0, Qt::AlignLeft);
+	connect(openProject, &QPushButton::clicked, this, [this] { emit runCommand(QStringLiteral("Open Project…")); });
+	auto *restore = linkButton(QStringLiteral("restart"), tr("Restore Last Session"), content);
+	root->addWidget(restore, 0, Qt::AlignLeft);
+	connect(restore, &QPushButton::clicked, this, [this] { emit runCommand(QStringLiteral("Workspace: Restore Last Session")); });
 	auto *newFile = linkButton(QStringLiteral("file"), tr("New File…"), content);
 	auto *openFile = linkButton(QStringLiteral("file-code"), tr("Open File…"), content);
 	auto *openFolder = linkButton(QStringLiteral("folder-open"), tr("Open Folder…"), content);
@@ -101,6 +108,12 @@ WelcomePage::WelcomePage(QWidget *parent)
 	auto *recentTitle = new QLabel(tr("Recent"), content);
 	recentTitle->setObjectName(QStringLiteral("Heading"));
 	root->addWidget(recentTitle);
+	m_recentFilter = new QLineEdit(content);
+	m_recentFilter->setPlaceholderText(tr("Search recent projects"));
+	m_recentFilter->setClearButtonEnabled(true);
+	m_recentFilter->setMaximumWidth(420);
+	root->addWidget(m_recentFilter, 0, Qt::AlignLeft);
+	connect(m_recentFilter, &QLineEdit::textChanged, this, &WelcomePage::refreshRecent);
 	m_recent = new QVBoxLayout;
 	root->addLayout(m_recent);
 
@@ -144,6 +157,12 @@ WelcomePage::WelcomePage(QWidget *parent)
 	auto *launcher = linkButton(QStringLiteral("zap"), tr("RYTE Launcher: find any setting or place"), content);
 	root->addWidget(launcher, 0, Qt::AlignLeft);
 	connect(launcher, &QPushButton::clicked, this, [this] { emit runCommand(QStringLiteral("RYTE Launcher…")); });
+	auto *settings = linkButton(QStringLiteral("settings"), tr("Settings"), content);
+	root->addWidget(settings, 0, Qt::AlignLeft);
+	connect(settings, &QPushButton::clicked, this, [this] { emit runCommand(QStringLiteral("Settings")); });
+	auto *extensions = linkButton(QStringLiteral("extensions"), tr("Extensions"), content);
+	root->addWidget(extensions, 0, Qt::AlignLeft);
+	connect(extensions, &QPushButton::clicked, this, [this] { emit runCommand(QStringLiteral("Extensions")); });
 	auto *setup = linkButton(QStringLiteral("settings"), tr("Setup Wizard…"), content);
 	root->addWidget(setup, 0, Qt::AlignLeft);
 	connect(setup, &QPushButton::clicked, this, [this] { emit runCommand(QStringLiteral("Setup Wizard…")); });
@@ -166,7 +185,17 @@ void WelcomePage::refreshRecent()
 		delete item->widget();
 		delete item;
 	}
-	const QStringList recent = QSettings().value(QStringLiteral("recentFolders")).toStringList();
+	QStringList recent;
+	for (const QString &p : QSettings().value(QStringLiteral("recentFolders")).toStringList()) {
+		const QString composed = p.normalized(QString::NormalizationForm_C); // one entry per folder, however it was spelled
+		if (!recent.contains(composed)) {
+			recent << composed;
+		}
+	}
+	const QString filter = m_recentFilter ? m_recentFilter->text().trimmed() : QString();
+	if (!filter.isEmpty()) {
+		recent = recent.filter(filter, Qt::CaseInsensitive);
+	}
 	if (recent.isEmpty()) {
 		auto *none = new QLabel(tr("No recent folders"), this);
 		none->setObjectName(QStringLiteral("Muted"));

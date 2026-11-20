@@ -23,6 +23,21 @@ RYTE is a native code editor. Everything is built in — there are no extensions
 
 Files larger than *Files › Largest File to Open* are not opened as text.
 
+## Workspace Home and .ryproj projects
+
+- **Workspace Home** is the start page: New Project (templates: empty, C++ with CMake, Python, web page), Open Project, open a folder or file, Restore Last Session, the recent projects with a search box, Settings and Extensions. *Help › Welcome* shows it again.
+- *Settings › Workbench › Startup* chooses what appears at start: Workspace Home, Last Project (even when Restore Session is off), Code Studio (an empty editor) or Chosen Project (*Startup Project*: a .ryproj, folder or .code-workspace).
+- A **.ryproj** file describes a project for every Studio: name, type, id, the source / scene / asset / doc folders, per-platform build settings, plugins and dependencies. It is JSON meant for version control; your layout, AI chats and backups are never stored in it, nor are passwords, tokens or API keys (such keys are dropped). Double-click it or use *File › Open Project…*. Paths must stay inside the project; a file from a newer RYTE is refused, an older one is updated with the original kept as `.v0.bak`. Opening a project runs and installs nothing: listed plugins are only shown.
+- *File › Project: Create .ryproj for This Folder* turns an existing folder into a project; only the new file is written.
+
+## Studios
+
+**Code**, **Dev** and **Designer** at the top switch Studios (also *View › Studio* and the command palette). Switching goes to that Studio's last tab; nothing is closed or reloaded, so cursors, zoom and unsaved changes stay. The highlighted Studio follows the active tab.
+- **Code Studio**: the editor and everything else in RYTE.
+- **Dev Studio › UI Designer** (`.ryui`): add text, buttons, boxes, inputs and images; drag them (they snap to an 8-pixel grid; Alt drags freely); edit name, text, position, size, font, colours, border, corner radius, opacity and rotation on the right; order the layers; undo and redo; choose a screen size; **Preview** or **Export HTML…** writes a standalone page next to the file.
+- **Designer Studio › Pixel Studio** (PNG): pencil (B), eraser (E), line (L), fill (G) and colour picker (I); the right button erases; a palette and any colour with transparency; mirror drawing, pixel grid, zoom (Ctrl+wheel), undo and redo. *Designer Studio: Open Image in Pixel Studio…* edits the image on screen.
+Blocks, nodes, game scenes, painting, image, audio, video, 3D and document editors are not there yet.
+
 ## Windows, projects and the launcher
 
 - **New window**: *File › New Window* (**Ctrl+Shift+N**), or on macOS right-click RYTE in the Dock › **New Window**. Each window is independent and starts on the start page, where **New Project…** asks for a place and a name and opens the new folder.

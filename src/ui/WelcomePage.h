@@ -10,7 +10,7 @@ class WelcomePage : public EditorTab
 
 public:
 	explicit WelcomePage(QWidget *parent = nullptr);
-	QString title() const override { return tr("Welcome"); }
+	QString title() const override { return tr("Workspace Home"); }
 	QString iconName() const override { return QStringLiteral("logo"); }
 	void refreshRecent();
 
@@ -28,6 +28,7 @@ signals:
 private:
 	void showTip(int step);
 	QVBoxLayout *m_recent;
+	class QLineEdit *m_recentFilter = nullptr;
 	class QLabel *m_tipText = nullptr;
 	class QPushButton *m_tipTry = nullptr;
 	QWidget *m_tipBox = nullptr;

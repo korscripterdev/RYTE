@@ -86,7 +86,7 @@ public:
 	void openPaths(const QStringList &paths);
 	void maybeRunFirstLaunchSetup(); // the setup wizard, once, for someone new to RYTE
 	EditorTab *openFile(const QString &path, int line = -1, int column = 0);
-	void restoreSession();
+	void restoreSession(bool force = false); // force: even when Restore Session is off
 	// Moves the tab dropped during a tab drag (after QDrag::exec returns; the test driver too).
 	void applyPendingTabDrop();
 	void ensureWelcome(); // shows the welcome page when no editor is open
@@ -341,7 +341,16 @@ private:
 	// MainWindowStart.cpp: new project, launcher, single-file mode, setup wizard.
 	void buildStartCommands(QMenu *file, QMenu *view, QMenu *help);
 	void newProject();
-	void openCompilerView(int page); // 0 assembly, 1 memory layout of the active C / C++ file
+	void openProjectFile(const QString &path); // a .ryproj: validated, migrated (with a backup), then its folder
+	void readProjectManifest(const QString &path); // the folder's .ryproj, quietly (name in the title)
+	void createProjectFileForFolder();
+	void openCompilerView(int page);
+	// MainWindowStudio.cpp: Code / Dev / Designer Studio.
+	static QString studioOf(const EditorTab *tab); // "code", "dev" or "designer"
+	void buildStudioCommands(QMenu *view);
+	void switchStudio(const QString &studio);
+	void updateStudioButtons();
+	EditorTab *wireUiDesigner(class UiDesigner *designer); // 0 assembly, 1 memory layout of the active C / C++ file
 	void openLauncher();
 	bool shouldStartSingleFile(const QStringList &paths) const;
 	void startSingleFileMode(const QString &path);
@@ -660,6 +669,8 @@ private:
 	QToolButton *m_commandCenter = nullptr;
 	QToolButton *m_layoutButton = nullptr;
 	QToolButton *m_launcherButton = nullptr;
+	QMap<QString, QToolButton *> m_studioButtons;	   // studio id → its button in the title strip
+	QHash<QString, QPointer<EditorTab>> m_studioTabs; // studio id → the last tab used in it
 	QToolButton *m_primaryButton = nullptr;
 	QToolButton *m_panelButton = nullptr;
 	QToolButton *m_secondaryButton = nullptr;
@@ -695,7 +706,9 @@ private:
 	void updateWindowTitle();
 	void applyGroupSettings(QTabWidget *group);
 	QMenu *m_recentMenu = nullptr;
-	QString m_singleFile; // single-file mode: the only file this window edits
+	QString m_singleFile;
+	QString m_projectFile; // the open folder's .ryproj
+	QString m_projectName; // single-file mode: the only file this window edits
 	QStringList m_closedEditors;
 
 	QList<QAction *> m_commands;

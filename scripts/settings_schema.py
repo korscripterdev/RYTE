@@ -386,8 +386,9 @@ S("quickOpen.maxFiles", "int", 30000, "Quick Open File Limit", "Maximum number o
 # ---------------------------------------------------------------------------
 category("Workbench")
 S("workbench.singleFileMode", "bool", True, "Single-File Mode", "Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).")
-S("workbench.startupEditor", "enum", "welcomePage", "Startup Editor", "What to show when RYTE starts without files.",
-  options=[("welcomePage", "Welcome page"), ("newUntitledFile", "New untitled file"), ("none", "Nothing")])
+S("workbench.startupEditor", "enum", "welcomePage", "Startup", "What RYTE shows when it starts without files. Workspace Home is the start page (new project, open, recent projects); Last Project reopens the last folder and files even when Restore Session is off; Code Studio starts in an empty editor; Chosen Project opens Startup Project.",
+  options=[("welcomePage", "Workspace Home"), ("lastProject", "Last Project"), ("none", "Code Studio"), ("newUntitledFile", "New untitled file"), ("project", "Chosen Project")])
+S("workbench.startupProject", "string", "", "Startup Project", "The .ryproj file, folder or .code-workspace that Startup › Chosen Project opens.")
 S("workbench.restoreSession", "bool", True, "Restore Session", "Reopen the last folder and files on start.")
 S("workbench.editor.showTabs", "bool", True, "Show Tabs", "Show the tab bar above editors.")
 S("workbench.editor.tabCloseButton", "enum", "right", "Tab Close Button", "Where the close button appears on tabs.",

@@ -4947,6 +4947,22 @@ Decimal: %3</source>
             <translation>RYTE 런처: 설정, 테마, 명령, 열린 편집기, 웹 (Ctrl+Alt+Shift+T)</translation>
         </message>
         <message>
+            <source>Code</source>
+            <translation>코드</translation>
+        </message>
+        <message>
+            <source>Dev</source>
+            <translation>Dev</translation>
+        </message>
+        <message>
+            <source>Designer</source>
+            <translation>디자이너</translation>
+        </message>
+        <message>
+            <source>%1 Studio</source>
+            <translation>%1 Studio</translation>
+        </message>
+        <message>
             <source>Customize Layout…</source>
             <translation>레이아웃 사용자 지정…</translation>
         </message>
@@ -11449,6 +11465,46 @@ Max: %4</source>
             <translation>새 프로젝트</translation>
         </message>
         <message>
+            <source>Open Project…</source>
+            <translation>프로젝트 열기…</translation>
+        </message>
+        <message>
+            <source>Open Project</source>
+            <translation>프로젝트 열기</translation>
+        </message>
+        <message>
+            <source>RYTE Project (*.ryproj)</source>
+            <translation>RYTE 프로젝트 (*.ryproj)</translation>
+        </message>
+        <message>
+            <source>Workspace: Restore Last Session</source>
+            <translation>Workspace: 이전 작업 복원</translation>
+        </message>
+        <message>
+            <source>Project: Create .ryproj for This Folder</source>
+            <translation>프로젝트: 이 폴더의 .ryproj 만들기</translation>
+        </message>
+        <message>
+            <source>Empty project</source>
+            <translation>빈 프로젝트</translation>
+        </message>
+        <message>
+            <source>C++ (CMake)</source>
+            <translation>C++ (CMake)</translation>
+        </message>
+        <message>
+            <source>Python</source>
+            <translation>Python</translation>
+        </message>
+        <message>
+            <source>Web page</source>
+            <translation>웹 페이지</translation>
+        </message>
+        <message>
+            <source>Template:</source>
+            <translation>템플릿:</translation>
+        </message>
+        <message>
             <source>Project folder name:</source>
             <translation>프로젝트 폴더 이름:</translation>
         </message>
@@ -11459,6 +11515,34 @@ Max: %4</source>
         <message>
             <source>%1 already exists</source>
             <translation>%1이(가) 이미 있습니다</translation>
+        </message>
+        <message>
+            <source>Could not write %1: %2</source>
+            <translation>%1을(를) 쓸 수 없습니다: %2</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1을(를) 열지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>%1 was updated to the current project format; the old file is kept as %2.</source>
+            <translation>%1을(를) 현재 프로젝트 형식으로 바꿨습니다. 예전 파일은 %2(으)로 보관했습니다.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 opened with %n warning(s); see Output.</source>
+            <translation>
+                <numerusform>%1을(를) 경고 %n개와 함께 열었습니다. 출력 패널을 보세요.</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>This project lists %n plugin(s). Nothing was installed or run; add them from Extensions if you trust the project.</source>
+            <translation>
+                <numerusform>이 프로젝트에는 플러그인 %n개가 적혀 있습니다. 아무것도 설치하거나 실행하지 않았습니다. 프로젝트를 신뢰한다면 확장에서 추가하세요.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Created %1; nothing else in the folder was changed.</source>
+            <translation>%1을(를) 만들었습니다. 폴더의 다른 파일은 바꾸지 않았습니다.</translation>
         </message>
         <message>
             <source>Open editor</source>
@@ -11595,6 +11679,62 @@ Max: %4</source>
         <message>
             <source>The new language is used after RYTE restarts.</source>
             <translation>새 언어는 RYTE를 다시 시작하면 적용됩니다.</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>Studio: Code Studio</source>
+            <translation>Studio: Code Studio</translation>
+        </message>
+        <message>
+            <source>Studio: Dev Studio</source>
+            <translation>Studio: Dev Studio</translation>
+        </message>
+        <message>
+            <source>Studio: Designer Studio</source>
+            <translation>Studio: Designer Studio</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New UI Design</source>
+            <translation>Dev Studio: 새 UI 디자인</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Open UI Design…</source>
+            <translation>Dev Studio: UI 디자인 열기…</translation>
+        </message>
+        <message>
+            <source>Open UI Design</source>
+            <translation>UI 디자인 열기</translation>
+        </message>
+        <message>
+            <source>RYTE UI (*.ryui)</source>
+            <translation>RYTE UI (*.ryui)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Pixel Art…</source>
+            <translation>Designer Studio: 새 픽셀 아트…</translation>
+        </message>
+        <message>
+            <source>New Pixel Art</source>
+            <translation>새 픽셀 아트</translation>
+        </message>
+        <message>
+            <source>Canvas size:</source>
+            <translation>캔버스 크기:</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Open Image in Pixel Studio…</source>
+            <translation>Designer Studio: Pixel Studio에서 이미지 열기…</translation>
+        </message>
+        <message>
+            <source>Open Image in Pixel Studio</source>
+            <translation>Pixel Studio에서 이미지 열기</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)</source>
+            <translation>이미지 (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)</translation>
         </message>
     </context>
     <context>
@@ -11950,6 +12090,129 @@ Max: %4</source>
         <message>
             <source>Dark Pages</source>
             <translation>어두운 페이지</translation>
+        </message>
+    </context>
+    <context>
+        <name>PixelEditor</name>
+        <message>
+            <source>Pencil</source>
+            <translation>연필</translation>
+        </message>
+        <message>
+            <source>Draw pixels (B); right button erases</source>
+            <translation>픽셀 그리기 (B), 오른쪽 버튼은 지우기</translation>
+        </message>
+        <message>
+            <source>Eraser</source>
+            <translation>지우개</translation>
+        </message>
+        <message>
+            <source>Make pixels transparent (E)</source>
+            <translation>픽셀을 투명하게 (E)</translation>
+        </message>
+        <message>
+            <source>Line</source>
+            <translation>선</translation>
+        </message>
+        <message>
+            <source>Drag a straight line (L)</source>
+            <translation>드래그해서 직선 긋기 (L)</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>채우기</translation>
+        </message>
+        <message>
+            <source>Fill the touching area of one colour (G)</source>
+            <translation>같은 색으로 이어진 영역 채우기 (G)</translation>
+        </message>
+        <message>
+            <source>Picker</source>
+            <translation>스포이트</translation>
+        </message>
+        <message>
+            <source>Take a colour from the canvas (I)</source>
+            <translation>캔버스에서 색 가져오기 (I)</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>색</translation>
+        </message>
+        <message>
+            <source>Mirror</source>
+            <translation>대칭</translation>
+        </message>
+        <message>
+            <source>Draw on both halves at once</source>
+            <translation>양쪽 절반에 동시에 그리기</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>격자</translation>
+        </message>
+        <message>
+            <source>Show the pixel grid</source>
+            <translation>픽셀 격자 보기</translation>
+        </message>
+        <message>
+            <source>Zoom out (Ctrl+wheel)</source>
+            <translation>축소 (Ctrl+휠)</translation>
+        </message>
+        <message>
+            <source>Zoom in (Ctrl+wheel)</source>
+            <translation>확대 (Ctrl+휠)</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>실행 취소</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>실행 취소 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>다시 실행</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>다시 실행 (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>%1×%2 px · zoom %3× · %4, %5</source>
+            <translation>%1×%2 px · 확대 %3× · %4, %5</translation>
+        </message>
+        <message>
+            <source>Untitled Pixel Art</source>
+            <translation>제목 없는 픽셀 아트</translation>
+        </message>
+        <message>
+            <source>Pixel Studio</source>
+            <translation>Pixel Studio</translation>
+        </message>
+        <message>
+            <source>%1 is too large for Pixel Studio (up to 4096×4096).</source>
+            <translation>%1은(는) Pixel Studio에서 열기에 너무 큽니다(최대 4096×4096).</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>%1을(를) 읽을 수 없습니다: %2</translation>
+        </message>
+        <message>
+            <source>Save Pixel Art</source>
+            <translation>픽셀 아트 저장</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>PNG 이미지 (*.png)</translation>
+        </message>
+        <message>
+            <source>Could not save %1</source>
+            <translation>%1을(를) 저장할 수 없습니다</translation>
+        </message>
+        <message>
+            <source>%1×%2 px · zoom %3×</source>
+            <translation>%1×%2 px · 확대 %3×</translation>
         </message>
     </context>
     <context>
@@ -14278,18 +14541,6 @@ alice@example.com, bob@test.com
             <translation>워크벤치</translation>
         </message>
         <message>
-            <source>Startup Editor</source>
-            <translation>시작 에디터</translation>
-        </message>
-        <message>
-            <source>What to show when RYTE starts without files.</source>
-            <translation>파일 없이 RYTE를 시작했을 때 표시할 내용입니다.</translation>
-        </message>
-        <message>
-            <source>Welcome page</source>
-            <translation>시작 페이지</translation>
-        </message>
-        <message>
             <source>New untitled file</source>
             <translation>새 제목 없는 파일</translation>
         </message>
@@ -15364,6 +15615,38 @@ alice@example.com, bob@test.com
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
             <translation>폴더가 열려 있지 않을 때 파일 하나를 열면 창이 정의되지 않은 프로젝트가 됩니다. 그 파일만 편집할 수 있고, 모드를 끝내기 전까지(파일 › 단일 파일 모드 끝내기) 다른 파일을 열거나 끌어 놓을 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Startup</source>
+            <translation>시작</translation>
+        </message>
+        <message>
+            <source>What RYTE shows when it starts without files. Workspace Home is the start page (new project, open, recent projects); Last Project reopens the last folder and files even when Restore Session is off; Code Studio starts in an empty editor; Chosen Project opens Startup Project.</source>
+            <translation>파일 없이 RYTE를 시작할 때 보여 줄 것입니다. Workspace Home은 시작 페이지(새 프로젝트, 열기, 최근 프로젝트), 마지막 프로젝트는 세션 복원이 꺼져 있어도 마지막 폴더와 파일을 다시 열고, Code Studio는 빈 편집기로 시작하며, 지정한 프로젝트는 시작 프로젝트를 엽니다.</translation>
+        </message>
+        <message>
+            <source>Workspace Home</source>
+            <translation>Workspace Home</translation>
+        </message>
+        <message>
+            <source>Last Project</source>
+            <translation>마지막 프로젝트</translation>
+        </message>
+        <message>
+            <source>Code Studio</source>
+            <translation>Code Studio</translation>
+        </message>
+        <message>
+            <source>Chosen Project</source>
+            <translation>지정한 프로젝트</translation>
+        </message>
+        <message>
+            <source>Startup Project</source>
+            <translation>시작 프로젝트</translation>
+        </message>
+        <message>
+            <source>The .ryproj file, folder or .code-workspace that Startup › Chosen Project opens.</source>
+            <translation>시작 › 지정한 프로젝트가 열 .ryproj 파일, 폴더 또는 .code-workspace입니다.</translation>
         </message>
         <message>
             <source>Color Theme</source>
@@ -19370,6 +19653,41 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         </message>
     </context>
     <context>
+        <name>StudioHome</name>
+        <message>
+            <source>Build screens visually. More tools (blocks, nodes, game scenes) come in later versions.</source>
+            <translation>화면을 눈으로 보며 만듭니다. 블록, 노드, 게임 씬 같은 도구는 다음 버전에 추가됩니다.</translation>
+        </message>
+        <message>
+            <source>Draw and edit. More editors (painting, image, audio, video, 3D, documents) come in later versions.</source>
+            <translation>그리고 편집합니다. 그림, 이미지, 오디오, 영상, 3D, 문서 편집기는 다음 버전에 추가됩니다.</translation>
+        </message>
+        <message>
+            <source>New UI Design</source>
+            <translation>새 UI 디자인</translation>
+        </message>
+        <message>
+            <source>Open UI Design (.ryui)…</source>
+            <translation>UI 디자인 열기 (.ryui)…</translation>
+        </message>
+        <message>
+            <source>New Pixel Art</source>
+            <translation>새 픽셀 아트</translation>
+        </message>
+        <message>
+            <source>Open Image in Pixel Studio…</source>
+            <translation>Pixel Studio에서 이미지 열기…</translation>
+        </message>
+        <message>
+            <source>Dev Studio</source>
+            <translation>Dev Studio</translation>
+        </message>
+        <message>
+            <source>Designer Studio</source>
+            <translation>Designer Studio</translation>
+        </message>
+    </context>
+    <context>
         <name>TerminalPanel</name>
         <message>
             <source>New Terminal (Ctrl+Shift+`)</source>
@@ -20521,6 +20839,241 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         </message>
     </context>
     <context>
+        <name>UiDesigner</name>
+        <message>
+            <source>+ Text</source>
+            <translation>+ 텍스트</translation>
+        </message>
+        <message>
+            <source>+ Button</source>
+            <translation>+ 버튼</translation>
+        </message>
+        <message>
+            <source>+ Box</source>
+            <translation>+ 박스</translation>
+        </message>
+        <message>
+            <source>+ Input</source>
+            <translation>+ 입력창</translation>
+        </message>
+        <message>
+            <source>+ Image…</source>
+            <translation>+ 이미지…</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>복제</translation>
+        </message>
+        <message>
+            <source>Copy the selected element (Ctrl+D)</source>
+            <translation>선택한 요소 복제 (Ctrl+D)</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>삭제</translation>
+        </message>
+        <message>
+            <source>Delete the selected element (Delete)</source>
+            <translation>선택한 요소 삭제 (Delete)</translation>
+        </message>
+        <message>
+            <source>Bring to front</source>
+            <translation>맨 앞으로</translation>
+        </message>
+        <message>
+            <source>To Front</source>
+            <translation>맨 앞으로</translation>
+        </message>
+        <message>
+            <source>Send to back</source>
+            <translation>맨 뒤로</translation>
+        </message>
+        <message>
+            <source>To Back</source>
+            <translation>맨 뒤로</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>실행 취소</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>실행 취소 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>다시 실행</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>다시 실행 (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Desktop 1280×800</source>
+            <translation>데스크톱 1280×800</translation>
+        </message>
+        <message>
+            <source>Window 800×600</source>
+            <translation>창 800×600</translation>
+        </message>
+        <message>
+            <source>Phone 390×844</source>
+            <translation>휴대폰 390×844</translation>
+        </message>
+        <message>
+            <source>Tablet 820×1180</source>
+            <translation>태블릿 820×1180</translation>
+        </message>
+        <message>
+            <source>Screen size</source>
+            <translation>화면 크기</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>미리 보기</translation>
+        </message>
+        <message>
+            <source>Export as HTML and show it</source>
+            <translation>HTML로 내보내 바로 보기</translation>
+        </message>
+        <message>
+            <source>Export HTML…</source>
+            <translation>HTML 내보내기…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a standalone HTML page</source>
+            <translation>화면을 독립 HTML 페이지로 저장</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>왼쪽</translation>
+        </message>
+        <message>
+            <source>Center</source>
+            <translation>가운데</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>오른쪽</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>이름</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>텍스트</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>너비</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>높이</translation>
+        </message>
+        <message>
+            <source>Font size</source>
+            <translation>글자 크기</translation>
+        </message>
+        <message>
+            <source>Font weight</source>
+            <translation>글자 굵기</translation>
+        </message>
+        <message>
+            <source>Text align</source>
+            <translation>텍스트 정렬</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>글자 색</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>배경</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>테두리 색</translation>
+        </message>
+        <message>
+            <source>Border width</source>
+            <translation>테두리 두께</translation>
+        </message>
+        <message>
+            <source>Corner radius</source>
+            <translation>모서리 둥글기</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>불투명도</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>회전</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>색</translation>
+        </message>
+        <message>
+            <source> copy</source>
+            <translation> 사본</translation>
+        </message>
+        <message>
+            <source>Ctrl+D</source>
+            <translation>Ctrl+D</translation>
+        </message>
+        <message>
+            <source>Export HTML</source>
+            <translation>HTML 내보내기</translation>
+        </message>
+        <message>
+            <source>Saved %1</source>
+            <translation>%1 저장됨</translation>
+        </message>
+        <message>
+            <source>Untitled UI</source>
+            <translation>제목 없는 UI</translation>
+        </message>
+        <message>
+            <source>Choose an Image</source>
+            <translation>이미지 선택</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.jpeg *.gif *.webp *.svg)</source>
+            <translation>이미지 (*.png *.jpg *.jpeg *.gif *.webp *.svg)</translation>
+        </message>
+        <message>
+            <source>UI Designer</source>
+            <translation>UI 디자이너</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1을(를) 열지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>Save UI</source>
+            <translation>UI 저장</translation>
+        </message>
+        <message>
+            <source>RYTE UI (*.ryui)</source>
+            <translation>RYTE UI (*.ryui)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>%1을(를) 저장하지 못했습니다: %2</translation>
+        </message>
+    </context>
+    <context>
         <name>WelcomePage</name>
         <message>
             <source>Ctrl+Tab shows the places you edited lately with a preview; let go to jump there.</source>
@@ -20611,6 +21164,14 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>새 프로젝트…</translation>
         </message>
         <message>
+            <source>Open Project…</source>
+            <translation>프로젝트 열기…</translation>
+        </message>
+        <message>
+            <source>Restore Last Session</source>
+            <translation>이전 작업 복원</translation>
+        </message>
+        <message>
             <source>New File…</source>
             <translation>새 파일…</translation>
         </message>
@@ -20625,6 +21186,10 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         <message>
             <source>Recent</source>
             <translation>최근 항목</translation>
+        </message>
+        <message>
+            <source>Search recent projects</source>
+            <translation>최근 프로젝트 검색</translation>
         </message>
         <message>
             <source>Tip</source>
@@ -20647,6 +21212,14 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>RYTE 런처: 설정이나 위치를 바로 찾기</translation>
         </message>
         <message>
+            <source>Settings</source>
+            <translation>설정</translation>
+        </message>
+        <message>
+            <source>Extensions</source>
+            <translation>확장</translation>
+        </message>
+        <message>
             <source>Setup Wizard…</source>
             <translation>설정 마법사…</translation>
         </message>
@@ -20659,8 +21232,8 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>최근 폴더 없음</translation>
         </message>
         <message>
-            <source>Welcome</source>
-            <translation>시작</translation>
+            <source>Workspace Home</source>
+            <translation>Workspace Home</translation>
         </message>
     </context>
     <context>

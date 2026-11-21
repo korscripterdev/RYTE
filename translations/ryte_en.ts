@@ -717,6 +717,34 @@
             <numerusform>This project lists %n plugins. Nothing was installed or run; add them from Extensions if you trust the project.</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source>Pack %n file(s) (%1) from %2?</source>
+        <translation>
+            <numerusform>Pack %n file (%1) from %2?</numerusform>
+            <numerusform>Pack %n files (%1) from %2?</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Import %n file(s) (%1) into %2?</source>
+        <translation>
+            <numerusform>Import %n file (%1) into %2?</numerusform>
+            <numerusform>Import %n files (%1) into %2?</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) already there will be replaced.</source>
+        <translation>
+            <numerusform>%n file already there will be replaced.</numerusform>
+            <numerusform>%n files already there will be replaced.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Imported %n file(s) into %1</source>
+        <translation>
+            <numerusform>Imported %n file into %1</numerusform>
+            <numerusform>Imported %n files into %1</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>RebaseDialog</name>
@@ -725,6 +753,44 @@
         <translation>
             <numerusform>%n merge commit in this range will be left out (the history becomes a straight line).</numerusform>
             <numerusform>%n merge commits in this range will be left out (the history becomes a straight line).</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>RecoveryCenter</name>
+    <message numerus="yes">
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n file</numerusform>
+            <numerusform>%n files</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Saved &quot;%1&quot;; %n file(s) too large were left out.</source>
+        <translation>
+            <numerusform>Saved &quot;%1&quot;; %n file too large was left out.</numerusform>
+            <numerusform>Saved &quot;%1&quot;; %n files too large were left out.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Put %n file(s) back as they were in &quot;%1&quot;? The current state is saved as a snapshot first.</source>
+        <translation>
+            <numerusform>Put %n file back as it was in &quot;%1&quot;? The current state is saved as a snapshot first.</numerusform>
+            <numerusform>Put %n files back as they were in &quot;%1&quot;? The current state is saved as a snapshot first.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Restored %n file(s). The state before is kept as a snapshot.</source>
+        <translation>
+            <numerusform>Restored %n file. The state before is kept as a snapshot.</numerusform>
+            <numerusform>Restored %n files. The state before is kept as a snapshot.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n stored file(s) are damaged; restoring them will be refused.</source>
+        <translation>
+            <numerusform>%n stored file is damaged; restoring it will be refused.</numerusform>
+            <numerusform>%n stored files are damaged; restoring them will be refused.</numerusform>
         </translation>
     </message>
 </context>

@@ -2733,6 +2733,40 @@
 			"name": "Workbench",
 			"settings": [
 				{
+					"key": "snapshots.auto",
+					"type": "bool",
+					"default": true,
+					"title": "Automatic Snapshots",
+					"description": "When a .ryproj project opens, save a snapshot for the Recovery Center (at most once an hour). Snapshots live in the project's .ryte/snapshots folder, which is kept out of Git."
+				},
+				{
+					"key": "snapshots.keepAutomatic",
+					"type": "int",
+					"default": 20,
+					"title": "Automatic Snapshots to Keep",
+					"description": "Older automatic snapshots are removed; checkpoints you made are never removed.",
+					"min": 1,
+					"max": 1000
+				},
+				{
+					"key": "snapshots.maxFileMB",
+					"type": "int",
+					"default": 200,
+					"title": "Largest File in a Snapshot (MB)",
+					"description": "Bigger files are left out of snapshots.",
+					"min": 1,
+					"max": 100000
+				},
+				{
+					"key": "snapshots.maxProjectMB",
+					"type": "int",
+					"default": 2048,
+					"title": "Largest Project for Snapshots (MB)",
+					"description": "A project bigger than this is not snapshotted.",
+					"min": 1,
+					"max": 1000000
+				},
+				{
 					"key": "workbench.singleFileMode",
 					"type": "bool",
 					"default": true,

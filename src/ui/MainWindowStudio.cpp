@@ -5,6 +5,7 @@
 
 #include "editor/EditorTab.h"
 #include "editor/Languages.h"
+#include "ai/AiChatPanel.h"
 #include "studio/PixelEditor.h"
 #include "studio/StudioHome.h"
 #include "studio/UiDesigner.h"
@@ -41,6 +42,13 @@ void MainWindow::buildStudioCommands(QMenu *view)
 			openFile(path);
 		}
 	}, QStringLiteral("folder-open"));
+	addCommand(studios, QT_TR_NOOP("Dev Studio: Export QML…"), QKeySequence(), [this] {
+		if (auto *designer = qobject_cast<UiDesigner *>(currentTab())) {
+			designer->exportQml();
+		} else {
+			notify(tr("Open a UI design first"), Toast::Warning);
+		}
+	}, QStringLiteral("file-code"));
 	addCommand(studios, QT_TR_NOOP("Designer Studio: New Pixel Art…"), QKeySequence(), [this] {
 		const QStringList sizes { QStringLiteral("16 × 16"), QStringLiteral("32 × 32"), QStringLiteral("64 × 64"), QStringLiteral("128 × 128"), QStringLiteral("256 × 256") };
 		bool ok = false;
@@ -55,7 +63,7 @@ void MainWindow::buildStudioCommands(QMenu *view)
 		EditorTab *tab = currentTab();
 		QString path = tab && Languages::isImageFile(tab->filePath()) ? tab->filePath() : QString();
 		if (path.isEmpty()) {
-			path = QFileDialog::getOpenFileName(this, tr("Open Image in Pixel Studio"), m_root, tr("Images (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)"));
+			path = QFileDialog::getOpenFileName(this, tr("Open Image in Pixel Studio"), m_root, tr("Images (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)") + QStringLiteral(";;") + tr("Pixel Studio, layers and frames (*.rypix)"));
 		}
 		if (!path.isEmpty()) {
 			addTab(new PixelEditor(QFileInfo(path).absoluteFilePath(), QSize(32, 32), m_activeGroup));
@@ -116,5 +124,8 @@ void MainWindow::updateStudioButtons()
 	}
 	for (auto it = m_studioButtons.cbegin(); it != m_studioButtons.cend(); ++it) {
 		it.value()->setChecked(it.key() == studio);
+	}
+	if (m_aiPanel) {
+		m_aiPanel->setStudio(studio);
 	}
 }

@@ -9,6 +9,7 @@
 #include "core/Hangul.h"
 #include "core/Workspace.h"
 #include "project/RyProject.h"
+#include "studio/PixelEditor.h"
 #include "studio/UiDesigner.h"
 #include "editor/Snippets.h"
 #include "explorer/SearchEditorTab.h"
@@ -974,6 +975,8 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 		tab = search;
 	} else if (suffix == QLatin1String("ryui")) {
 		tab = wireUiDesigner(new UiDesigner(abs, m_activeGroup)); // Dev Studio
+	} else if (suffix == QLatin1String("rypix")) {
+		tab = new PixelEditor(abs, QSize(32, 32), m_activeGroup); // Designer Studio: layers and frames
 	} else if (Languages::isFontFile(abs)) {
 		tab = new FontViewer(abs, m_activeGroup);
 	} else if (svgAsImage || Languages::isImageFile(abs)) {
@@ -2396,6 +2399,10 @@ void MainWindow::openPaths(const QStringList &paths)
 			continue;
 		}
 		const QFileInfo fi(p);
+		if (fi.isFile() && p.endsWith(QLatin1String(".rypack"), Qt::CaseInsensitive)) {
+			importRyPack(fi.absoluteFilePath()); // asks where to put it; nothing is unpacked without that
+			continue;
+		}
 		if (fi.isFile() && RyProject::isProjectFile(p) && !openedFolder) {
 			openProjectFile(fi.absoluteFilePath());
 			openedFolder = true;

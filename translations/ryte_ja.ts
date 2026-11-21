@@ -8,6 +8,14 @@
             <translation>まず %1 のモデルを選んでください(名前を入力するか一覧ボタンを押します)。</translation>
         </message>
         <message>
+            <source>The model box of %1 holds an API key, not a model name. Put the key in AI: Set API Key… and type a model name (press the list button to see them).</source>
+            <translation>%1 のモデル欄にモデル名ではなく API キーが入っています。キーは「AI: API キーを設定…」に入れ、モデル欄にはモデル名を入力してください (一覧ボタンで確認できます)。</translation>
+        </message>
+        <message>
+            <source>“%1” is a display name, not a model ID: IDs have no spaces (for example gemini-2.5-flash, gpt-4o-mini, claude-sonnet-4-5). Press the list button next to the model box to pick one %2 offers.</source>
+            <translation>「%1」は表示名で、モデル ID ではありません。ID に空白は含まれません (例: gemini-2.5-flash, gpt-4o-mini, claude-sonnet-4-5)。モデル欄の横の一覧ボタンを押して、%2 が提供するモデルを選んでください。</translation>
+        </message>
+        <message>
             <source>No API key for %1. Use AI: Set API Key… or set %2.</source>
             <translation>%1 の API キーがありません。AI: API キーを設定… を使うか %2 を設定してください。</translation>
         </message>
@@ -235,6 +243,10 @@ Undo them anyway?</source>
             <translation>プロバイダーのモデル一覧</translation>
         </message>
         <message>
+            <source>Search chats</source>
+            <translation>チャットを検索</translation>
+        </message>
+        <message>
             <source>Ask anything · / for commands and skills · Enter sends, Shift+Enter new line</source>
             <translation>何でも質問 · / でコマンドとスキル · Enter で送信、Shift+Enter で改行</translation>
         </message>
@@ -251,8 +263,28 @@ Undo them anyway?</source>
             <translation>停止しました</translation>
         </message>
         <message>
+            <source>Model Not Available</source>
+            <translation>モデルを利用できません</translation>
+        </message>
+        <message>
+            <source>%1 suggests the model %2 instead of %3. Use %2?</source>
+            <translation>%1 は %3 の代わりにモデル %2 を勧めています。%2 を使いますか?</translation>
+        </message>
+        <message>
+            <source>Now using %1. Send your message again.</source>
+            <translation>%1 を使うようにしました。メッセージをもう一度送信してください。</translation>
+        </message>
+        <message>
+            <source>Check the model ID: press the list button next to the model box to see the models %1 offers.</source>
+            <translation>モデル ID を確認してください: モデル欄の横の一覧ボタンを押すと %1 が提供するモデルが表示されます。</translation>
+        </message>
+        <message>
             <source>MCP: %1/%2 ready</source>
             <translation>MCP: %1/%2 準備完了</translation>
+        </message>
+        <message>
+            <source>No API key for %1</source>
+            <translation>%1 の API キーがありません</translation>
         </message>
         <message>
             <source>Asking %1 for its models…</source>
@@ -341,6 +373,30 @@ Undo them anyway?</source>
             <translation>MCP サーバーはありません。設定 › AI › MCP サーバー で追加してください。</translation>
         </message>
         <message>
+            <source>API Key in the Model Box</source>
+            <translation>モデル欄に API キー</translation>
+        </message>
+        <message>
+            <source>This looks like an API key, not a model name. Move it to the %1 as the key of %2, and clear the model box?</source>
+            <translation>モデル名ではなく API キーのようです。%2 のキーとして %1 に移し、モデル欄を空にしますか?</translation>
+        </message>
+        <message>
+            <source>Could not save the key in the %1.</source>
+            <translation>%1 にキーを保存できませんでした。</translation>
+        </message>
+        <message>
+            <source>Saved the API key for %1. Now choose a model: type its name or press the list button.</source>
+            <translation>%1 の API キーを保存しました。次にモデルを選んでください: 名前を入力するか一覧ボタンを押します。</translation>
+        </message>
+        <message>
+            <source>AI CHAT · DEV STUDIO</source>
+            <translation>AI チャット · DEV スタジオ</translation>
+        </message>
+        <message>
+            <source>AI CHAT · DESIGNER STUDIO</source>
+            <translation>AI チャット · デザイナースタジオ</translation>
+        </message>
+        <message>
             <source>Markdown (*.md)</source>
             <translation>Markdown (*.md)</translation>
         </message>
@@ -355,6 +411,18 @@ Undo them anyway?</source>
         <message>
             <source>Using %1…</source>
             <translation>%1 を使用中…</translation>
+        </message>
+        <message>
+            <source>AI wants to change the screen</source>
+            <translation>AI が画面を変更しようとしています</translation>
+        </message>
+        <message>
+            <source>Apply these changes?
+
+• %1</source>
+            <translation>これらの変更を適用しますか?
+
+• %1</translation>
         </message>
         <message>
             <source>AI wants to read outside the folder</source>
@@ -405,6 +473,22 @@ Undo them anyway?</source>
         <message>
             <source>No saved chats yet.</source>
             <translation>保存されたチャットはまだありません。</translation>
+        </message>
+        <message>
+            <source>No chat contains “%1”.</source>
+            <translation>「%1」を含むチャットはありません。</translation>
+        </message>
+        <message>
+            <source>Rename Chat…</source>
+            <translation>チャット名を変更…</translation>
+        </message>
+        <message>
+            <source>Rename Chat</source>
+            <translation>チャット名を変更</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>名前:</translation>
         </message>
         <message>
             <source>Delete Chat</source>
@@ -11481,6 +11565,18 @@ Max: %4</source>
             <translation>Workspace: 前回の作業を復元</translation>
         </message>
         <message>
+            <source>Workspace: Recovery Center</source>
+            <translation>ワークスペース: リカバリーセンター</translation>
+        </message>
+        <message>
+            <source>Workspace: Export Project as .rypack…</source>
+            <translation>ワークスペース: プロジェクトを .rypack として書き出す…</translation>
+        </message>
+        <message>
+            <source>Workspace: Import .rypack…</source>
+            <translation>ワークスペース: .rypack を読み込む…</translation>
+        </message>
+        <message>
             <source>Project: Create .ryproj for This Folder</source>
             <translation>プロジェクト: このフォルダーの .ryproj を作成</translation>
         </message>
@@ -11538,6 +11634,82 @@ Max: %4</source>
             <source>This project lists %n plugin(s). Nothing was installed or run; add them from Extensions if you trust the project.</source>
             <translation>
                 <numerusform>このプロジェクトには %n 個のプラグインが記載されています。何もインストール・実行していません。プロジェクトを信頼する場合は拡張機能から追加してください。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Open a project or folder first</source>
+            <translation>先にプロジェクトかフォルダーを開いてください</translation>
+        </message>
+        <message>
+            <source>There are no files to pack</source>
+            <translation>パックするファイルがありません</translation>
+        </message>
+        <message>
+            <source>Export Project</source>
+            <translation>プロジェクトを書き出す</translation>
+        </message>
+        <message numerus="yes">
+            <source>Pack %n file(s) (%1) from %2?</source>
+            <translation>
+                <numerusform>%2 から %n 個のファイル (%1) をパックしますか?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Git data, build output, dependency folders, links and snapshots are not included.</source>
+            <translation>Git データ、ビルド出力、依存関係フォルダー、リンク、スナップショットは含まれません。</translation>
+        </message>
+        <message>
+            <source>Left out because they look like secrets:</source>
+            <translation>秘密情報に見えるため除外したファイル:</translation>
+        </message>
+        <message>
+            <source>RYTE Pack (*.rypack)</source>
+            <translation>RYTE パック (*.rypack)</translation>
+        </message>
+        <message>
+            <source>Packing %1…</source>
+            <translation>%1 をパック中…</translation>
+        </message>
+        <message>
+            <source>Could not export the project: %1</source>
+            <translation>プロジェクトを書き出せませんでした: %1</translation>
+        </message>
+        <message>
+            <source>Import Project</source>
+            <translation>プロジェクトを読み込む</translation>
+        </message>
+        <message>
+            <source>Choose Where to Put the Project</source>
+            <translation>プロジェクトの保存先を選択</translation>
+        </message>
+        <message numerus="yes">
+            <source>Import %n file(s) (%1) into %2?</source>
+            <translation>
+                <numerusform>%n 個のファイル (%1) を %2 に読み込みますか?</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s) already there will be replaced.</source>
+            <translation>
+                <numerusform>既にある %n 個のファイルが置き換えられます。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Every file is checked against its checksum before anything is written. Importing runs nothing.</source>
+            <translation>書き込む前にすべてのファイルをチェックサムで検証します。読み込みでは何も実行されません。</translation>
+        </message>
+        <message>
+            <source>Importing %1…</source>
+            <translation>%1 を読み込み中…</translation>
+        </message>
+        <message>
+            <source>Could not import the project: %1</source>
+            <translation>プロジェクトを読み込めませんでした: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Imported %n file(s) into %1</source>
+            <translation>
+                <numerusform>%n 個のファイルを %1 に読み込みました</numerusform>
             </translation>
         </message>
         <message>
@@ -11713,6 +11885,14 @@ Max: %4</source>
             <translation>RYTE UI (*.ryui)</translation>
         </message>
         <message>
+            <source>Dev Studio: Export QML…</source>
+            <translation>Dev Studio: QML を書き出す…</translation>
+        </message>
+        <message>
+            <source>Open a UI design first</source>
+            <translation>先に UI デザインを開いてください</translation>
+        </message>
+        <message>
             <source>Designer Studio: New Pixel Art…</source>
             <translation>Designer Studio: 新しいピクセルアート…</translation>
         </message>
@@ -11735,6 +11915,10 @@ Max: %4</source>
         <message>
             <source>Images (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)</source>
             <translation>画像 (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)</translation>
+        </message>
+        <message>
+            <source>Pixel Studio, layers and frames (*.rypix)</source>
+            <translation>Pixel Studio、レイヤーとフレーム (*.rypix)</translation>
         </message>
     </context>
     <context>
@@ -12135,6 +12319,30 @@ Max: %4</source>
             <translation>キャンバスから色を取る (I)</translation>
         </message>
         <message>
+            <source>Select</source>
+            <translation>SELECT</translation>
+        </message>
+        <message>
+            <source>Drag a rectangle to select (M); a click clears it</source>
+            <translation>ドラッグで矩形選択 (M)、クリックで解除</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>移動</translation>
+        </message>
+        <message>
+            <source>Drag the selected pixels, or the whole layer (V)</source>
+            <translation>選択したピクセル、またはレイヤー全体をドラッグ (V)</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Brush size; with a pen, pressure makes it thinner</source>
+            <translation>ブラシのサイズ。ペンでは筆圧で細くなります</translation>
+        </message>
+        <message>
             <source>Colour</source>
             <translation>色</translation>
         </message>
@@ -12179,8 +12387,244 @@ Max: %4</source>
             <translation>やり直し (Ctrl+Shift+Z)</translation>
         </message>
         <message>
+            <source>Edit</source>
+            <translation>編集</translation>
+        </message>
+        <message>
+            <source>Selection, clipboard, flip, rotate and canvas size</source>
+            <translation>選択、クリップボード、反転、回転、キャンバスサイズ</translation>
+        </message>
+        <message>
+            <source>Select All</source>
+            <translation>すべて選択</translation>
+        </message>
+        <message>
+            <source>Deselect</source>
+            <translation>選択解除</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+A</source>
+            <translation>Ctrl+Shift+A</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>コピー</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>切り取り</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>貼り付け</translation>
+        </message>
+        <message>
+            <source>Delete Pixels</source>
+            <translation>ピクセルを削除</translation>
+        </message>
+        <message>
+            <source>Flip Horizontally</source>
+            <translation>左右反転</translation>
+        </message>
+        <message>
+            <source>Flip Vertically</source>
+            <translation>上下反転</translation>
+        </message>
+        <message>
+            <source>Rotate 90° Clockwise</source>
+            <translation>時計回りに 90° 回転</translation>
+        </message>
+        <message>
+            <source>Rotating needs a square selection (or a square canvas).</source>
+            <translation>回転には正方形の選択範囲 (または正方形のキャンバス) が必要です。</translation>
+        </message>
+        <message>
+            <source>Canvas Size…</source>
+            <translation>キャンバスサイズ…</translation>
+        </message>
+        <message>
+            <source>Layers</source>
+            <translation>レイヤー</translation>
+        </message>
+        <message>
+            <source>Tick to show or hide; double-click to rename</source>
+            <translation>チェックで表示/非表示、ダブルクリックで名前を変更</translation>
+        </message>
+        <message>
+            <source>New layer above</source>
+            <translation>上に新しいレイヤー</translation>
+        </message>
+        <message>
+            <source>No more layers fit (up to %1, and the whole picture within the size limit).</source>
+            <translation>これ以上レイヤーを追加できません (最大 %1、画像全体がサイズ制限内であること)。</translation>
+        </message>
+        <message>
+            <source>Delete layer</source>
+            <translation>レイヤーを削除</translation>
+        </message>
+        <message>
+            <source>Move layer up</source>
+            <translation>レイヤーを上へ</translation>
+        </message>
+        <message>
+            <source>Move layer down</source>
+            <translation>レイヤーを下へ</translation>
+        </message>
+        <message>
+            <source>Normal</source>
+            <translation>標準</translation>
+        </message>
+        <message>
+            <source>Multiply</source>
+            <translation>乗算</translation>
+        </message>
+        <message>
+            <source>Screen</source>
+            <translation>画面</translation>
+        </message>
+        <message>
+            <source>Overlay</source>
+            <translation>オーバーレイ</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>加算</translation>
+        </message>
+        <message>
+            <source>Darken</source>
+            <translation>比較 (暗)</translation>
+        </message>
+        <message>
+            <source>Lighten</source>
+            <translation>比較 (明)</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>不透明度</translation>
+        </message>
+        <message>
+            <source>Blend</source>
+            <translation>合成</translation>
+        </message>
+        <message>
+            <source>Rename Layer</source>
+            <translation>レイヤー名を変更</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>名前:</translation>
+        </message>
+        <message>
+            <source>Previous frame</source>
+            <translation>前のフレーム</translation>
+        </message>
+        <message>
+            <source>Next frame</source>
+            <translation>次のフレーム</translation>
+        </message>
+        <message>
+            <source>+ Frame</source>
+            <translation>+ フレーム</translation>
+        </message>
+        <message>
+            <source>Add a copy of this frame after it</source>
+            <translation>このフレームのコピーを後ろに追加</translation>
+        </message>
+        <message>
+            <source>No more frames fit (up to %1, and the whole picture within the size limit).</source>
+            <translation>これ以上フレームを追加できません (最大 %1、画像全体がサイズ制限内であること)。</translation>
+        </message>
+        <message>
+            <source>− Frame</source>
+            <translation>− フレーム</translation>
+        </message>
+        <message>
+            <source>Delete this frame</source>
+            <translation>このフレームを削除</translation>
+        </message>
+        <message>
+            <source>Onion Skin</source>
+            <translation>オニオンスキン</translation>
+        </message>
+        <message>
+            <source>Show the previous frame faintly</source>
+            <translation>前のフレームを薄く表示</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>再生</translation>
+        </message>
+        <message>
+            <source>Play the frames</source>
+            <translation>フレームを再生</translation>
+        </message>
+        <message>
+            <source> fps</source>
+            <translation> fps</translation>
+        </message>
+        <message>
+            <source>Export Sprite Sheet…</source>
+            <translation>スプライトシートを書き出す…</translation>
+        </message>
+        <message>
+            <source>Every frame side by side in one PNG</source>
+            <translation>すべてのフレームを横に並べた 1 枚の PNG</translation>
+        </message>
+        <message>
+            <source>Export Sprite Sheet</source>
+            <translation>スプライトシートを書き出す</translation>
+        </message>
+        <message>
+            <source>Export GIF…</source>
+            <translation>GIF を書き出す…</translation>
+        </message>
+        <message>
+            <source>An animated GIF of every frame, looping</source>
+            <translation>すべてのフレームをループするアニメーション GIF</translation>
+        </message>
+        <message>
             <source>%1×%2 px · zoom %3× · %4, %5</source>
             <translation>%1×%2 px · ズーム %3× · %4, %5</translation>
+        </message>
+        <message>
+            <source>Frame %1 / %2</source>
+            <translation>フレーム %1 / %2</translation>
+        </message>
+        <message>
+            <source>The pasted picture (%1×%2) is larger than the canvas; only the part that fits is pasted. Use Edit › Canvas Size… first to keep all of it.</source>
+            <translation>貼り付けた画像 (%1×%2) はキャンバスより大きいため、収まる部分だけを貼り付けました。全体を残すには先に「編集 › キャンバスサイズ…」を使ってください。</translation>
+        </message>
+        <message>
+            <source>Canvas Size</source>
+            <translation>キャンバスサイズ</translation>
+        </message>
+        <message>
+            <source>Keep the picture centred (else at the top-left)</source>
+            <translation>画像を中央に保つ (オフなら左上基準)</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>幅</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>高さ</translation>
+        </message>
+        <message>
+            <source>That size does not fit with this many layers and frames (up to %1 pixels in all).</source>
+            <translation>このレイヤー数とフレーム数ではそのサイズにできません (合計最大 %1 ピクセル)。</translation>
+        </message>
+        <message>
+            <source>Export GIF</source>
+            <translation>GIF を書き出す</translation>
+        </message>
+        <message>
+            <source>GIF image (*.gif)</source>
+            <translation>GIF 画像 (*.gif)</translation>
+        </message>
+        <message>
+            <source>A GIF frame holds at most 255 colours, so some colours were merged. Half-transparent pixels became either solid or clear.</source>
+            <translation>GIF のフレームは最大 255 色のため、一部の色がまとめられました。半透明のピクセルは不透明か透明になりました。</translation>
         </message>
         <message>
             <source>Untitled Pixel Art</source>
@@ -12207,8 +12651,32 @@ Max: %4</source>
             <translation>PNG 画像 (*.png)</translation>
         </message>
         <message>
-            <source>Could not save %1</source>
-            <translation>%1 を保存できませんでした</translation>
+            <source>Layer %1</source>
+            <translation>レイヤー %1</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>%1 を保存できませんでした: %2</translation>
+        </message>
+        <message>
+            <source>the file is too large</source>
+            <translation>ファイルが大きすぎます</translation>
+        </message>
+        <message>
+            <source>Pixel Studio, layers and frames (*.rypix)</source>
+            <translation>Pixel Studio、レイヤーとフレーム (*.rypix)</translation>
+        </message>
+        <message>
+            <source>A PNG keeps only the visible layers of frame %1, flattened. Save the layers and frames as a .rypix file instead?</source>
+            <translation>PNG にはフレーム %1 の表示中のレイヤーだけが統合されて保存されます。代わりにレイヤーとフレームを .rypix ファイルとして保存しますか?</translation>
+        </message>
+        <message>
+            <source>Save as .rypix</source>
+            <translation>.rypix として保存</translation>
+        </message>
+        <message>
+            <source>Flatten to PNG</source>
+            <translation>PNG に統合</translation>
         </message>
         <message>
             <source>%1×%2 px · zoom %3×</source>
@@ -12220,6 +12688,189 @@ Max: %4</source>
         <message>
             <source>Drag to resize</source>
             <translation>ドラッグしてサイズ変更</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProblemExplain</name>
+        <message>
+            <source>%1 (Python package)</source>
+            <translation>%1 (Python パッケージ)</translation>
+        </message>
+        <message>
+            <source>%1 (Python standard library)</source>
+            <translation>%1 (Python 標準ライブラリ)</translation>
+        </message>
+        <message>
+            <source>%1 (npm package)</source>
+            <translation>%1 (npm パッケージ)</translation>
+        </message>
+        <message>
+            <source>Qt (%1)</source>
+            <translation>Qt (%1)</translation>
+        </message>
+        <message>
+            <source>%1 (Rust crate)</source>
+            <translation>%1 (Rust クレート)</translation>
+        </message>
+        <message>
+            <source>%1 (Go module)</source>
+            <translation>%1 (Go モジュール)</translation>
+        </message>
+        <message>
+            <source>%1 (CMake dependency)</source>
+            <translation>%1 (CMake 依存関係)</translation>
+        </message>
+        <message>
+            <source>%1 (Homebrew)</source>
+            <translation>%1 (Homebrew)</translation>
+        </message>
+        <message>
+            <source>the system SDK</source>
+            <translation>システム SDK</translation>
+        </message>
+        <message>
+            <source>%1 (Python project)</source>
+            <translation>%1 (Python プロジェクト)</translation>
+        </message>
+        <message>
+            <source>%1 (CMake project)</source>
+            <translation>%1 (CMake プロジェクト)</translation>
+        </message>
+        <message>
+            <source>%1 (Python package, not installed)</source>
+            <translation>%1 (Python パッケージ、未インストール)</translation>
+        </message>
+        <message>
+            <source>Install it in the project's Python environment: python -m pip install %1 (or fix the module name in the import).</source>
+            <translation>プロジェクトの Python 環境にインストールしてください: python -m pip install %1 (または import のモジュール名を修正)。</translation>
+        </message>
+        <message>
+            <source>%1 has no %2: check the spelling, or the package version (python -m pip install -U %3).</source>
+            <translation>%1 に %2 はありません。綴りかパッケージのバージョンを確認してください (python -m pip install -U %3)。</translation>
+        </message>
+        <message>
+            <source>No file %1 next to this file: fix the path in the import.</source>
+            <translation>このファイルの隣に %1 はありません。import のパスを修正してください。</translation>
+        </message>
+        <message>
+            <source>%1 (npm package, not installed)</source>
+            <translation>%1 (npm パッケージ、未インストール)</translation>
+        </message>
+        <message>
+            <source>Install it: npm install %1 (or fix the name in the import).</source>
+            <translation>インストールしてください: npm install %1 (または import の名前を修正)。</translation>
+        </message>
+        <message>
+            <source>Qt (Qt%1)</source>
+            <translation>Qt (Qt%1)</translation>
+        </message>
+        <message>
+            <source>Add the Qt module to the build: find_package(Qt6 REQUIRED COMPONENTS %1) and target_link_libraries(%2 PRIVATE Qt6::%1), then build again so the include paths are known.</source>
+            <translation>Qt モジュールをビルドに追加してください: find_package(Qt6 REQUIRED COMPONENTS %1) と target_link_libraries(%2 PRIVATE Qt6::%1)。その後ビルドし直すとインクルードパスが認識されます。</translation>
+        </message>
+        <message>
+            <source>the library that provides %1</source>
+            <translation>%1 を提供するライブラリ</translation>
+        </message>
+        <message>
+            <source>Install that library and add it to the build (find_package / target_include_directories / target_link_libraries), or fix the #include name.</source>
+            <translation>そのライブラリをインストールしてビルドに追加する (find_package / target_include_directories / target_link_libraries) か、#include の名前を修正してください。</translation>
+        </message>
+        <message>
+            <source>%1 (CMake package, not found)</source>
+            <translation>%1 (CMake パッケージ、見つかりません)</translation>
+        </message>
+        <message>
+            <source>Install %1 (Homebrew, apt, vcpkg…) or tell CMake where it is: -D%1_DIR=&lt;folder with %1Config.cmake&gt; or -DCMAKE_PREFIX_PATH=&lt;install folder&gt;.</source>
+            <translation>%1 をインストールする (Homebrew、apt、vcpkg…) か、CMake に場所を教えてください: -D%1_DIR=&lt;%1Config.cmake のあるフォルダー&gt; または -DCMAKE_PREFIX_PATH=&lt;インストール先&gt;。</translation>
+        </message>
+        <message>
+            <source>%1 (Rust crate, not a dependency)</source>
+            <translation>%1 (Rust クレート、依存関係にありません)</translation>
+        </message>
+        <message>
+            <source>Add it to Cargo.toml: cargo add %1 (or fix the path if it is a module of yours).</source>
+            <translation>Cargo.toml に追加してください: cargo add %1 (自分のモジュールならパスを修正)。</translation>
+        </message>
+        <message>
+            <source>%1 (Go package, not in go.mod)</source>
+            <translation>%1 (Go パッケージ、go.mod にありません)</translation>
+        </message>
+        <message>
+            <source>Add it: go get %1</source>
+            <translation>追加してください: go get %1</translation>
+        </message>
+        <message>
+            <source>%1 (Java package, not on the class path)</source>
+            <translation>%1 (Java パッケージ、クラスパスにありません)</translation>
+        </message>
+        <message>
+            <source>Add the dependency that provides %1 to pom.xml or build.gradle, or fix the import.</source>
+            <translation>%1 を提供する依存関係を pom.xml か build.gradle に追加するか、import を修正してください。</translation>
+        </message>
+        <message>
+            <source>Package: %1</source>
+            <translation>パッケージ: %1</translation>
+        </message>
+        <message>
+            <source>Build target: %1</source>
+            <translation>ビルドターゲット: %1</translation>
+        </message>
+        <message>
+            <source>Where: %1</source>
+            <translation>場所: %1</translation>
+        </message>
+        <message>
+            <source>Where: raised in %1%2</source>
+            <translation>場所: %1 で発生%2</translation>
+        </message>
+        <message>
+            <source>Where: raised in %1</source>
+            <translation>場所: %1 で発生</translation>
+        </message>
+        <message>
+            <source>Fix: %1</source>
+            <translation>修正: %1</translation>
+        </message>
+        <message>
+            <source>here — this is the line of your code that led to it; the library usually fails because of what is passed to it from here.</source>
+            <translation>ここ — エラーにつながったあなたのコードの行です。ライブラリは多くの場合、ここから渡された値のせいで失敗します。</translation>
+        </message>
+        <message>
+            <source>this file belongs to %1, not to your project; the cause is usually in how your code uses it.</source>
+            <translation>このファイルはあなたのプロジェクトではなく %1 に属します。原因はたいてい、あなたのコードの使い方にあります。</translation>
+        </message>
+        <message>
+            <source>a library</source>
+            <translation>ライブラリ</translation>
+        </message>
+        <message>
+            <source>Library %1 was not found when linking %2</source>
+            <translation>%2 のリンク時にライブラリ %1 が見つかりませんでした</translation>
+        </message>
+        <message>
+            <source>Package: lib%1 (not installed, or not on the library path)</source>
+            <translation>パッケージ: lib%1 (未インストール、またはライブラリパスにありません)</translation>
+        </message>
+        <message>
+            <source>Fix: install it, or add its folder: target_link_directories(%1 PRIVATE &lt;folder&gt;) / CMAKE_PREFIX_PATH.</source>
+            <translation>修正: インストールするか、フォルダーを追加してください: target_link_directories(%1 PRIVATE &lt;フォルダー&gt;) / CMAKE_PREFIX_PATH。</translation>
+        </message>
+        <message>
+            <source>Undefined symbols when linking %1: %2</source>
+            <translation>%1 のリンク時に未定義のシンボル: %2</translation>
+        </message>
+        <message>
+            <source>Package: %1 · build target %2</source>
+            <translation>パッケージ: %1 · ビルドターゲット %2</translation>
+        </message>
+        <message>
+            <source>Fix: link the library that defines them — target_link_libraries(%1 PRIVATE …) — or add the source file that defines them to this target.</source>
+            <translation>修正: それらを定義するライブラリをリンクする (target_link_libraries(%1 PRIVATE …)) か、定義しているソースファイルをこのターゲットに追加してください。</translation>
+        </message>
+        <message>
+            <source>Fix: here — this is the line of your code that led to it; the library usually fails because of what is passed to it from here.</source>
+            <translation>修正: ここ — エラーにつながったあなたのコードの行です。ライブラリは多くの場合、ここから渡された値のせいで失敗します。</translation>
         </message>
     </context>
     <context>
@@ -12458,6 +13109,175 @@ Requires %1</source>
         <message>
             <source>Could not write the rebase plan</source>
             <translation>リベースの計画を書き込めませんでした</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecoveryCenter</name>
+        <message>
+            <source>Snapshots of %1. Restoring saves the current state first, and never deletes files that came later.</source>
+            <translation>%1 のスナップショットです。復元時は現在の状態を先に保存し、その後できたファイルは削除しません。</translation>
+        </message>
+        <message>
+            <source>Create Checkpoint…</source>
+            <translation>チェックポイントを作成…</translation>
+        </message>
+        <message>
+            <source>Restore Selected Files</source>
+            <translation>選択したファイルを復元</translation>
+        </message>
+        <message>
+            <source>Restore Whole Project</source>
+            <translation>プロジェクト全体を復元</translation>
+        </message>
+        <message>
+            <source>Delete Snapshot</source>
+            <translation>スナップショットを削除</translation>
+        </message>
+        <message>
+            <source>Check for Damage</source>
+            <translation>破損をチェック</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>ファイル</translation>
+        </message>
+        <message>
+            <source>Change since the snapshot</source>
+            <translation>スナップショット以降の変更</translation>
+        </message>
+        <message>
+            <source>%1 (snapshot ↔ now)</source>
+            <translation>%1 (スナップショット ↔ 現在)</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>現在</translation>
+        </message>
+        <message>
+            <source>automatic</source>
+            <translation>自動</translation>
+        </message>
+        <message>
+            <source>checkpoint</source>
+            <translation>チェックポイント</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s)</source>
+            <translation>
+                <numerusform>%n 個のファイル</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>No snapshots yet: Create Checkpoint saves the project as it is now.</source>
+            <translation>スナップショットはまだありません。「チェックポイントを作成」で現在のプロジェクトを保存できます。</translation>
+        </message>
+        <message>
+            <source>Reading the project…</source>
+            <translation>プロジェクトを読み込み中…</translation>
+        </message>
+        <message>
+            <source>changed</source>
+            <translation>変更</translation>
+        </message>
+        <message>
+            <source>deleted since (can be restored)</source>
+            <translation>その後削除 (復元可能)</translation>
+        </message>
+        <message>
+            <source>new since (kept when restoring)</source>
+            <translation>その後新規 (復元時も保持)</translation>
+        </message>
+        <message>
+            <source>The project is the same as this snapshot.</source>
+            <translation>プロジェクトはこのスナップショットと同じです。</translation>
+        </message>
+        <message>
+            <source>%1 changed, %2 deleted, %3 new</source>
+            <translation>変更 %1、削除 %2、新規 %3</translation>
+        </message>
+        <message>
+            <source>Create Checkpoint</source>
+            <translation>チェックポイントを作成</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>名前:</translation>
+        </message>
+        <message>
+            <source>Checkpoint</source>
+            <translation>チェックポイント</translation>
+        </message>
+        <message>
+            <source>Saving a snapshot…</source>
+            <translation>スナップショットを保存中…</translation>
+        </message>
+        <message>
+            <source>No snapshot was taken: %1</source>
+            <translation>スナップショットは作成されませんでした: %1</translation>
+        </message>
+        <message>
+            <source>Saved "%1"</source>
+            <translation>「%1」を保存しました</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved "%1"; %n file(s) too large were left out.</source>
+            <translation>
+                <numerusform>「%1」を保存しました。大きすぎる %n 個のファイルは除外されました。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Select changed or deleted files in the list first.</source>
+            <translation>先にリストから変更または削除されたファイルを選択してください。</translation>
+        </message>
+        <message>
+            <source>Put every file of "%1" back? The current state is saved as a snapshot first; files added since are kept.</source>
+            <translation>「%1」のすべてのファイルを戻しますか? 現在の状態は先にスナップショットとして保存され、その後追加されたファイルは残ります。</translation>
+        </message>
+        <message numerus="yes">
+            <source>Put %n file(s) back as they were in "%1"? The current state is saved as a snapshot first.</source>
+            <translation>
+                <numerusform>%n 個のファイルを「%1」の状態に戻しますか? 現在の状態は先にスナップショットとして保存されます。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>復元</translation>
+        </message>
+        <message>
+            <source>Restoring…</source>
+            <translation>復元中…</translation>
+        </message>
+        <message numerus="yes">
+            <source>Restored %n file(s). The state before is kept as a snapshot.</source>
+            <translation>
+                <numerusform>%n 個のファイルを復元しました。以前の状態はスナップショットとして保持されます。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Delete the snapshot "%1"? It can't be restored afterwards; your project files are not touched.</source>
+            <translation>スナップショット「%1」を削除しますか? 削除後は復元できません。プロジェクトのファイルには影響しません。</translation>
+        </message>
+        <message>
+            <source>Could not delete the snapshot.</source>
+            <translation>スナップショットを削除できませんでした。</translation>
+        </message>
+        <message>
+            <source>Checking…</source>
+            <translation>チェック中…</translation>
+        </message>
+        <message>
+            <source>All snapshot data is intact.</source>
+            <translation>すべてのスナップショットデータは正常です。</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n stored file(s) are damaged; restoring them will be refused.</source>
+            <translation>
+                <numerusform>保存されたファイル %n 個が破損しているため、復元は拒否されます。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Recovery Center</source>
+            <translation>リカバリーセンター</translation>
         </message>
     </context>
     <context>
@@ -15611,6 +16431,38 @@ alice@example.com, bob@test.com
         <message>
             <source>Single-File Mode</source>
             <translation>単一ファイルモード</translation>
+        </message>
+        <message>
+            <source>Automatic Snapshots</source>
+            <translation>自動スナップショット</translation>
+        </message>
+        <message>
+            <source>When a .ryproj project opens, save a snapshot for the Recovery Center (at most once an hour). Snapshots live in the project's .ryte/snapshots folder, which is kept out of Git.</source>
+            <translation>.ryproj プロジェクトを開いたとき、リカバリーセンター用のスナップショットを保存します (最大 1 時間に 1 回)。スナップショットは Git から除外されるプロジェクトの .ryte/snapshots フォルダーに保存されます。</translation>
+        </message>
+        <message>
+            <source>Automatic Snapshots to Keep</source>
+            <translation>保持する自動スナップショット数</translation>
+        </message>
+        <message>
+            <source>Older automatic snapshots are removed; checkpoints you made are never removed.</source>
+            <translation>古い自動スナップショットは削除されます。自分で作成したチェックポイントは削除されません。</translation>
+        </message>
+        <message>
+            <source>Largest File in a Snapshot (MB)</source>
+            <translation>スナップショットの最大ファイルサイズ (MB)</translation>
+        </message>
+        <message>
+            <source>Bigger files are left out of snapshots.</source>
+            <translation>これより大きいファイルはスナップショットから除外されます。</translation>
+        </message>
+        <message>
+            <source>Largest Project for Snapshots (MB)</source>
+            <translation>スナップショットの最大プロジェクトサイズ (MB)</translation>
+        </message>
+        <message>
+            <source>A project bigger than this is not snapshotted.</source>
+            <translation>これより大きいプロジェクトはスナップショットを作成しません。</translation>
         </message>
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
@@ -20925,6 +21777,10 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>タブレット 820×1180</translation>
         </message>
         <message>
+            <source>Custom…</source>
+            <translation>カスタム…</translation>
+        </message>
+        <message>
             <source>Screen size</source>
             <translation>画面サイズ</translation>
         </message>
@@ -20945,6 +21801,90 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>画面を単独の HTML ページとして保存</translation>
         </message>
         <message>
+            <source>Export QML…</source>
+            <translation>QML を書き出す…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a Qt Quick (QML) file, anchors included</source>
+            <translation>画面を Qt Quick (QML) ファイルとして保存 (アンカー含む)</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>整列</translation>
+        </message>
+        <message>
+            <source>Line up the selected elements; one element lines up with the screen</source>
+            <translation>選択した要素を揃えます。1 つだけなら画面に揃えます</translation>
+        </message>
+        <message>
+            <source>Left Edges</source>
+            <translation>左端</translation>
+        </message>
+        <message>
+            <source>Horizontal Centres</source>
+            <translation>左右中央</translation>
+        </message>
+        <message>
+            <source>Right Edges</source>
+            <translation>右端</translation>
+        </message>
+        <message>
+            <source>Top Edges</source>
+            <translation>上端</translation>
+        </message>
+        <message>
+            <source>Vertical Centres</source>
+            <translation>上下中央</translation>
+        </message>
+        <message>
+            <source>Bottom Edges</source>
+            <translation>下端</translation>
+        </message>
+        <message>
+            <source>Distribute Horizontally</source>
+            <translation>左右に均等配置</translation>
+        </message>
+        <message>
+            <source>Distribute Vertically</source>
+            <translation>上下に均等配置</translation>
+        </message>
+        <message>
+            <source>Select three or more elements to distribute.</source>
+            <translation>均等配置するには要素を 3 つ以上選択してください。</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>配置</translation>
+        </message>
+        <message>
+            <source>Place the selected elements in a row, a column or a grid</source>
+            <translation>選択した要素を横・縦・グリッドに並べます</translation>
+        </message>
+        <message>
+            <source>In a Row…</source>
+            <translation>横に並べる…</translation>
+        </message>
+        <message>
+            <source>In a Column…</source>
+            <translation>縦に並べる…</translation>
+        </message>
+        <message>
+            <source>In a Grid…</source>
+            <translation>グリッドに並べる…</translation>
+        </message>
+        <message>
+            <source>Select two or more elements to arrange.</source>
+            <translation>並べるには要素を 2 つ以上選択してください。</translation>
+        </message>
+        <message>
+            <source>Gap (px):</source>
+            <translation>間隔 (px):</translation>
+        </message>
+        <message>
+            <source>Columns:</source>
+            <translation>列数:</translation>
+        </message>
+        <message>
             <source>Left</source>
             <translation>左</translation>
         </message>
@@ -20955,6 +21895,30 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
         <message>
             <source>Right</source>
             <translation>右</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>なし</translation>
+        </message>
+        <message>
+            <source>Stretch</source>
+            <translation>伸縮</translation>
+        </message>
+        <message>
+            <source>What the element keeps when the screen gets wider or narrower</source>
+            <translation>画面の幅が変わったときに要素が保つ位置</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>上</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>下</translation>
+        </message>
+        <message>
+            <source>What the element keeps when the screen gets taller or shorter</source>
+            <translation>画面の高さが変わったときに要素が保つ位置</translation>
         </message>
         <message>
             <source>Name</source>
@@ -21005,6 +21969,18 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>枠線の色</translation>
         </message>
         <message>
+            <source>Gradient to</source>
+            <translation>グラデーション終点</translation>
+        </message>
+        <message>
+            <source>Gradient angle</source>
+            <translation>グラデーションの角度</translation>
+        </message>
+        <message>
+            <source>Shadow blur</source>
+            <translation>影のぼかし</translation>
+        </message>
+        <message>
             <source>Border width</source>
             <translation>枠線の太さ</translation>
         </message>
@@ -21021,8 +21997,20 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>回転</translation>
         </message>
         <message>
+            <source>Anchor (horizontal)</source>
+            <translation>アンカー (横)</translation>
+        </message>
+        <message>
+            <source>Anchor (vertical)</source>
+            <translation>アンカー (縦)</translation>
+        </message>
+        <message>
             <source>Colour</source>
             <translation>色</translation>
+        </message>
+        <message>
+            <source>Gradient Colour</source>
+            <translation>グラデーションの色</translation>
         </message>
         <message>
             <source> copy</source>
@@ -21031,6 +22019,14 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
         <message>
             <source>Ctrl+D</source>
             <translation>Ctrl+D</translation>
+        </message>
+        <message>
+            <source>Screen Size</source>
+            <translation>画面サイズ</translation>
+        </message>
+        <message>
+            <source>Width × height (px):</source>
+            <translation>幅 × 高さ (px):</translation>
         </message>
         <message>
             <source>Export HTML</source>
@@ -21051,6 +22047,22 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
         <message>
             <source>Images (*.png *.jpg *.jpeg *.gif *.webp *.svg)</source>
             <translation>画像 (*.png *.jpg *.jpeg *.gif *.webp *.svg)</translation>
+        </message>
+        <message>
+            <source>Custom: %1×%2</source>
+            <translation>カスタム: %1×%2</translation>
+        </message>
+        <message>
+            <source>Add…</source>
+            <translation>追加…</translation>
+        </message>
+        <message>
+            <source>Export QML</source>
+            <translation>QML を書き出す</translation>
+        </message>
+        <message>
+            <source>QML file (*.qml)</source>
+            <translation>QML ファイル (*.qml)</translation>
         </message>
         <message>
             <source>UI Designer</source>
@@ -21170,6 +22182,10 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
         <message>
             <source>Restore Last Session</source>
             <translation>前回の作業を復元</translation>
+        </message>
+        <message>
+            <source>Recovery Center</source>
+            <translation>リカバリーセンター</translation>
         </message>
         <message>
             <source>New File…</source>

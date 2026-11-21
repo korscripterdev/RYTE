@@ -3,6 +3,8 @@
 #include "ai/AiClient.h"
 #include "ai/AiSkills.h"
 
+#include <QHash>
+#include <QJsonObject>
 #include <QWidget>
 #include <QTimer>
 
@@ -32,6 +34,10 @@ public:
 		QString file;
 		QString language;
 		QString selection;
+		QString studio;		   // code, dev or designer
+		QString studioContext; // what that Studio has open (screen JSON, image facts)
+		// Dev Studio with a UI open: applies a change set (dry run: only describes it). Empty otherwise.
+		std::function<bool(const QJsonObject &changes, bool dryRun, QStringList *summary, QString *error)> applyUi;
 	};
 
 	explicit AiChatPanel(QWidget *parent = nullptr);
@@ -40,6 +46,8 @@ public:
 	void newChat();
 	void ask(const QString &text); // sends text as if typed (e.g. "Explain this" with a selection)
 	void applySettings();
+	// Each Studio keeps its own conversation: switching saves this one and shows that Studio's last.
+	void setStudio(const QString &studio);
 
 signals:
 	void openSettingsRequested(const QString &key);
@@ -60,6 +68,7 @@ private:
 
 	void send();
 	bool runSlash(const QString &text);
+	bool rescueApiKey(const QString &text); // a key typed into the model box: offer to move it to the keychain
 	void startRequest();
 	void onFinished(const QList<Ai::ToolCall> &calls, const QString &stopReason);
 	void runTools(QList<Ai::ToolCall> calls);
@@ -95,6 +104,10 @@ private:
 	void openChatById(const QString &chatId);
 
 	std::function<Context()> m_context;
+	QString m_studio = QStringLiteral("code");
+	QHash<QString, QString> m_studioChats; // studio → its current chat id
+	class QLabel *m_title = nullptr;
+	class QLineEdit *m_historyFilter = nullptr;
 	Ai::Client m_client;
 	QList<Ai::Message> m_messages; // role "note": shown, never sent
 	QString m_stream;

@@ -1,5 +1,7 @@
 #include "ui/ProblemsPanel.h"
 
+#include "core/ProblemExplain.h"
+
 #include "project/AssetCheck.h"
 
 #include "theme/ThemeManager.h"
@@ -171,6 +173,16 @@ void ProblemsPanel::rebuild()
 			item->setData(0, Qt::UserRole + 1, d.line);
 			item->setData(0, Qt::UserRole + 2, d.character);
 			item->setData(0, Qt::UserRole + 3, d.message);
+			// Package, place and fix from build / run output, one row each under the problem.
+			for (const QString &detail : ProblemExplain::detailLines(d.message)) {
+				auto *child = new QTreeWidgetItem(item);
+				child->setText(0, detail);
+				child->setToolTip(0, detail);
+				child->setForeground(0, t.color(QStringLiteral("textMuted")));
+				for (int role = Qt::UserRole; role <= Qt::UserRole + 3; ++role) {
+					child->setData(0, role, item->data(0, role));
+				}
+			}
 		}
 	}
 	expandAll();

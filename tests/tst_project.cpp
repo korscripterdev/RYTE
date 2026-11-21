@@ -1,14 +1,22 @@
 #include "core/EditorConfig.h"
 #include "debug/LaunchConfig.h"
+#include "core/ProblemExplain.h"
+#include "core/ProblemMatchers.h"
 #include "project/ProjectScripts.h"
+#include "project/RyPack.h"
 #include "project/RyProject.h"
+#include "project/Snapshots.h"
 
 #include <QDir>
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QJsonObject>
+#include <QRandomGenerator>
+#include <QtEndian>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QThread>
 
 namespace {
 
@@ -308,6 +316,252 @@ private slots:
 		QCOMPARE(d.entryList(QDir::Files).size(), 2);
 		QVERIFY(QFile::exists(d.filePath(QStringLiteral("main.c"))));
 		QVERIFY(RyProject::createForFolder(dir.path(), &error).isEmpty());
+	}
+	void snapshots()
+	{
+		QTemporaryDir dir;
+		const QString root = dir.path();
+		const auto write = [&](const QString &rel, const QByteArray &data) {
+			QDir().mkpath(QFileInfo(QDir(root).filePath(rel)).absolutePath());
+			QFile f(QDir(root).filePath(rel));
+			QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Truncate));
+			f.write(data);
+		};
+		const auto read = [&](const QString &rel) {
+			QFile f(QDir(root).filePath(rel));
+			return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray("<missing>");
+		};
+		write(QStringLiteral("src/main.c"), "int main() { return 0; }\n");
+		write(QStringLiteral("assets/big.bin"), QByteArray(5000, 'x'));
+		write(QStringLiteral("node_modules/skip.js"), "skipped");
+		Snapshots::Limits limits;
+		QString error;
+		const Snapshots::Snapshot first = Snapshots::create(root, QStringLiteral("first"), false, limits, &error);
+		QVERIFY2(!first.id.isEmpty(), qPrintable(error));
+		QCOMPARE(first.files.size(), 2); // node_modules and .ryte are not part of a snapshot
+
+		write(QStringLiteral("src/main.c"), "int main() { return 1; }\n");
+		write(QStringLiteral("notes.txt"), "new");
+		QThread::msleep(5);
+		const Snapshots::Snapshot second = Snapshots::create(root, QStringLiteral("second"), true, limits, &error);
+		QVERIFY(!second.id.isEmpty());
+		// The unchanged 5 KB file is stored once.
+		QCOMPARE(QDir(Snapshots::storeDir(root) + QStringLiteral("/objects")).entryList(QDir::Files).size(), 4);
+
+		const Snapshots::Difference d = Snapshots::compare(first, second);
+		QCOMPARE(d.changed, QStringList { QStringLiteral("src/main.c") });
+		QCOMPARE(d.added, QStringList { QStringLiteral("notes.txt") });
+		QVERIFY(d.removed.isEmpty());
+		QCOMPARE(Snapshots::list(root).first().id, second.id); // newest first
+
+		// Restore one file, then everything; files the snapshot doesn't know are kept.
+		Snapshots::RestoreResult r = Snapshots::restore(root, first.id, { QStringLiteral("src/main.c") }, limits);
+		QVERIFY2(r.ok, qPrintable(r.error));
+		QCOMPARE(read(QStringLiteral("src/main.c")), QByteArray("int main() { return 0; }\n"));
+		QVERIFY(!r.safetySnapshot.isEmpty());
+		Snapshots::Snapshot safety;
+		QVERIFY(Snapshots::load(root, r.safetySnapshot, &safety)); // the state before, kept
+		write(QStringLiteral("assets/big.bin"), "damaged by a user");
+		r = Snapshots::restore(root, first.id, {}, limits);
+		QVERIFY(r.ok);
+		QCOMPARE(read(QStringLiteral("assets/big.bin")), QByteArray(5000, 'x'));
+		QCOMPARE(read(QStringLiteral("notes.txt")), QByteArray("new"));
+		QCOMPARE(r.keptExtra, QStringList { QStringLiteral("notes.txt") });
+
+		// A damaged object is found, and is never restored over a file.
+		const QString object = Snapshots::storeDir(root) + QStringLiteral("/objects/") + first.files.at(0).hash;
+		QFile::setPermissions(object, QFile::ReadOwner | QFile::WriteOwner);
+		QFile tamper(object);
+		QVERIFY(tamper.open(QIODevice::WriteOnly | QIODevice::Truncate));
+		tamper.write("garbage");
+		tamper.close();
+		QCOMPARE(Snapshots::verify(root), QStringList { first.files.at(0).hash });
+
+		// A snapshot file that points outside the project is ignored.
+		QFile evil(Snapshots::storeDir(root) + QStringLiteral("/evil.json"));
+		QVERIFY(evil.open(QIODevice::WriteOnly));
+		evil.write(R"({"id": "evil", "name": "x", "files": [{"path": "../outside.txt", "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "size": 1}, {"path": "/etc/passwd", "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "size": 1}]})");
+		evil.close();
+		Snapshots::Snapshot loaded;
+		QVERIFY(Snapshots::load(root, QStringLiteral("evil"), &loaded));
+		QVERIFY(loaded.files.isEmpty());
+		QVERIFY(!Snapshots::load(root, QStringLiteral("../x"), &loaded));
+
+		// Pruning keeps manual snapshots and the newest automatic ones.
+		QCOMPARE(Snapshots::prune(root, 1), 2); // "second" and the first safety snapshot go
+		QVERIFY(Snapshots::load(root, first.id, &loaded));
+		QVERIFY(Snapshots::remove(root, first.id));
+		QVERIFY(!Snapshots::load(root, first.id, &loaded));
+	}
+	void rypack()
+	{
+		QTemporaryDir dir;
+		const QString root = dir.filePath(QStringLiteral("proj"));
+		QByteArray big(3 * 1024 * 1024 + 17, Qt::Uninitialized);
+		for (char &c : big) {
+			c = char(QRandomGenerator::global()->bounded(256)); // incompressible: several chunks
+		}
+		write(root + QStringLiteral("/src/main.c"), "int main() {}\n");
+		write(root + QStringLiteral("/assets/big.bin"), big);
+		write(root + QStringLiteral("/empty.txt"), QByteArray());
+		write(root + QStringLiteral("/.env"), "TOKEN=1");
+		write(root + QStringLiteral("/.env.example"), "TOKEN=");
+		write(root + QStringLiteral("/keys/server.pem"), "-----BEGIN");
+		write(root + QStringLiteral("/node_modules/x.js"), "skipped");
+
+		const RyPack::Plan plan = RyPack::plan(root);
+		QCOMPARE(plan.excluded, (QStringList { QStringLiteral(".env"), QStringLiteral("keys/server.pem") }));
+		QVERIFY(plan.files.contains(QStringLiteral(".env.example")));
+		QVERIFY(!plan.files.contains(QStringLiteral("node_modules/x.js")));
+		const QString pack = dir.filePath(QStringLiteral("p.rypack"));
+		QString error;
+		QVERIFY2(RyPack::write(root, plan.files, pack, QStringLiteral("Demo"), &error), qPrintable(error));
+
+		Snapshots::Limits limits;
+		RyPack::Manifest m;
+		QVERIFY2(RyPack::readManifest(pack, limits, &m, &error), qPrintable(error));
+		QCOMPARE(m.name, QStringLiteral("Demo"));
+		QCOMPARE(m.files.size(), plan.files.size());
+
+		const QString target = dir.filePath(QStringLiteral("imported"));
+		RyPack::ImportResult r = RyPack::extract(pack, target, limits);
+		QVERIFY2(r.ok, qPrintable(r.error));
+		QFile f(target + QStringLiteral("/assets/big.bin"));
+		QVERIFY(f.open(QIODevice::ReadOnly));
+		QCOMPARE(f.readAll(), big);
+		QVERIFY(QFileInfo(target + QStringLiteral("/empty.txt")).isFile());
+		QVERIFY(!QFileInfo::exists(target + QStringLiteral("/.env")));
+		QCOMPARE(QDir(target).entryList(QStringList { QStringLiteral(".rypack-import-*") }, QDir::Dirs | QDir::Hidden).size(), 0);
+		QCOMPARE(RyPack::conflicts(m, target).size(), m.files.size());
+
+		// Limits come from the reader, not the pack.
+		Snapshots::Limits tight;
+		tight.maxFileBytes = 1024;
+		QVERIFY(!RyPack::readManifest(pack, tight, &m, &error));
+
+		// A changed byte in the data: refused, and the new folder gets nothing.
+		QFile raw(pack);
+		QVERIFY(raw.open(QIODevice::ReadWrite));
+		raw.seek(raw.size() - 3);
+		const char last = raw.read(1).at(0);
+		raw.seek(raw.size() - 3);
+		raw.write(QByteArray(1, char(last ^ 0x5a)));
+		raw.close();
+		const QString second = dir.filePath(QStringLiteral("second"));
+		QVERIFY(!RyPack::extract(pack, second, limits).ok);
+		QCOMPARE(QDir(second).entryList(QDir::AllEntries | QDir::NoDotAndDotDot | QDir::Hidden).size(), 0);
+
+		// Hand-made packs: an unsafe path, and a block that claims a huge size.
+		const auto craft = [&](const QJsonArray &files, const QByteArray &data) {
+			const QByteArray json = QJsonDocument(QJsonObject { { QStringLiteral("formatVersion"), 1 }, { QStringLiteral("files"), files } }).toJson();
+			QByteArray out("RYPACK\0\1", 8);
+			const quint32 be = qToBigEndian(quint32(json.size()));
+			out += QByteArray(reinterpret_cast<const char *>(&be), 4) + json + data;
+			const QString path = dir.filePath(QStringLiteral("crafted.rypack"));
+			write(path, out);
+			return path;
+		};
+		const QString hash(64, QLatin1Char('a'));
+		for (const QString &bad : { QStringLiteral("../evil.txt"), QStringLiteral("/etc/evil"), QStringLiteral("C:/evil"), QStringLiteral("a\\..\\b"), QStringLiteral(".git/hooks/pre-commit") }) {
+			const QString p = craft(QJsonArray { QJsonObject { { QStringLiteral("path"), bad }, { QStringLiteral("size"), 1 }, { QStringLiteral("sha256"), hash } } }, QByteArray());
+			QVERIFY2(!RyPack::readManifest(p, limits, &m, &error), qPrintable(bad));
+		}
+		const QJsonObject twice { { QStringLiteral("path"), QStringLiteral("A.txt") }, { QStringLiteral("size"), 1 }, { QStringLiteral("sha256"), hash } };
+		const QJsonObject twiceLower { { QStringLiteral("path"), QStringLiteral("a.txt") }, { QStringLiteral("size"), 1 }, { QStringLiteral("sha256"), hash } };
+		QVERIFY(!RyPack::readManifest(craft(QJsonArray { twice, twiceLower }, QByteArray()), limits, &m, &error));
+		QByteArray bomb = qCompress(QByteArray(10, 'x'));
+		qToBigEndian(quint32(0x7fffffff), bomb.data()); // claims 2 GB
+		const quint32 len = qToBigEndian(quint32(bomb.size()));
+		const QString bombPack = craft(QJsonArray { twice }, QByteArray(reinterpret_cast<const char *>(&len), 4) + bomb);
+		const QString third = dir.filePath(QStringLiteral("third"));
+		QVERIFY(!RyPack::extract(bombPack, third, limits).ok);
+		QVERIFY(!QFileInfo::exists(third + QStringLiteral("/A.txt")));
+
+		// A link inside the target never leads the import outside it.
+		QVERIFY(RyPack::write(root, plan.files, pack, QStringLiteral("Demo"), &error));
+		const QString outside = dir.filePath(QStringLiteral("outside"));
+		QDir().mkpath(outside);
+		const QString fourth = dir.filePath(QStringLiteral("fourth"));
+		QDir().mkpath(fourth);
+		QVERIFY(QFile::link(outside, fourth + QStringLiteral("/src")));
+		QVERIFY(!RyPack::extract(pack, fourth, limits).ok);
+		QVERIFY(!QFileInfo::exists(outside + QStringLiteral("/main.c")));
+		QVERIFY(!QFileInfo::exists(fourth + QStringLiteral("/assets/big.bin")));
+	}
+	void problemExplain()
+	{
+		QTemporaryDir dir;
+		const QString root = QDir::cleanPath(dir.path());
+		write(root + QStringLiteral("/CMakeLists.txt"), "cmake_minimum_required(VERSION 3.21)\nproject(Demo)\nadd_executable(app src/main.cpp)\n");
+		write(root + QStringLiteral("/src/main.cpp"), "#include <QList>\n#include <QWidget>\nint main() { foo(); }\n");
+		write(root + QStringLiteral("/app.py"), "import requests\nfrom PIL import Image\nrequests.get(1)\n");
+		write(root + QStringLiteral("/app.js"), "const lib = require('lib');\nconst left = require('left-pad');\n\n\n\n\n\n\n\nlib.run(undefined);\n");
+		write(root + QStringLiteral("/node_modules/lib/index.js"), "module.exports = {}\n");
+		const QString lib = QStringLiteral("/usr/lib/python3.12/site-packages/requests/api.py");
+		const auto run = [&](const QString &output) {
+			QList<ProblemMatchers::Problem> problems = ProblemMatchers::match(ProblemMatchers::autoDetect(), output, root);
+			ProblemExplain::enrich(problems, output, root);
+			return problems;
+		};
+		const auto find = [](const QList<ProblemMatchers::Problem> &problems, const QString &path) {
+			for (const ProblemMatchers::Problem &p : problems) {
+				if (p.path == path) {
+					return p;
+				}
+			}
+			return ProblemMatchers::Problem();
+		};
+
+		// Python: raised inside requests, underlined on your line 3.
+		QList<ProblemMatchers::Problem> ps = run(QStringLiteral("Traceback (most recent call last):\n  File \"%1/app.py\", line 3, in <module>\n    requests.get(1)\n"
+																"  File \"%2\", line 59, in get\n    raise ValueError('bad url')\nValueError: bad url\n").arg(root, lib));
+		ProblemMatchers::Problem p = find(ps, root + QStringLiteral("/app.py"));
+		QCOMPARE(p.diagnostic.line, 2);
+		QVERIFY2(p.diagnostic.message.contains(QStringLiteral("requests (Python package)")), qPrintable(p.diagnostic.message));
+		QVERIFY(p.diagnostic.message.contains(QStringLiteral("Fix: here")));
+		QCOMPARE(p.diagnostic.character, 0); // the whole statement
+		QCOMPARE(p.diagnostic.endCharacter, 15);
+		QVERIFY(find(ps, lib).path.isEmpty());
+
+		// A missing module: the package to install.
+		ps = run(QStringLiteral("Traceback (most recent call last):\n  File \"%1/app.py\", line 2, in <module>\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n").arg(root));
+		p = find(ps, root + QStringLiteral("/app.py"));
+		QVERIFY2(p.diagnostic.message.contains(QStringLiteral("pip install Pillow")), qPrintable(p.diagnostic.message));
+
+		// C++: a Qt header that is not found, in target app.
+		ps = run(QStringLiteral("FAILED: CMakeFiles/app.dir/src/main.cpp.o\n%1/src/main.cpp:2:10: fatal error: 'QWidget' file not found\n").arg(root));
+		p = find(ps, root + QStringLiteral("/src/main.cpp"));
+		QVERIFY2(p.diagnostic.message.contains(QStringLiteral("Qt (QtWidgets)")), qPrintable(p.diagnostic.message));
+		QVERIFY(p.diagnostic.message.contains(QStringLiteral("target_link_libraries(app PRIVATE Qt6::Widgets)")));
+
+		// An error inside a Qt header: underlined on the #include that brought it in.
+		ps = run(QStringLiteral("In file included from %1/src/main.cpp:1:\n/opt/homebrew/lib/QtCore.framework/Headers/qlist.h:100:5: error: no matching function\n").arg(root));
+		p = find(ps, root + QStringLiteral("/src/main.cpp"));
+		QCOMPARE(p.diagnostic.line, 0);
+		QVERIFY2(p.diagnostic.message.contains(QStringLiteral("Qt (QtCore)")), qPrintable(p.diagnostic.message));
+		QVERIFY(p.diagnostic.message.contains(QStringLiteral("Demo (CMake project)")));
+
+		// Linking: no file in the output, so the target's line in CMakeLists.txt.
+		ps = run(QStringLiteral("FAILED: app\nUndefined symbols for architecture arm64:\n  \"foo()\", referenced from:\n      _main in main.cpp.o\nld: symbol(s) not found\n"));
+		p = find(ps, root + QStringLiteral("/CMakeLists.txt"));
+		QCOMPARE(p.diagnostic.line, 2);
+		QVERIFY2(p.diagnostic.message.contains(QStringLiteral("foo()")) && p.diagnostic.message.contains(QStringLiteral("target_link_libraries(app")), qPrintable(p.diagnostic.message));
+
+		// Node: a stack trace through node_modules, and a module that is not installed.
+		ps = run(QStringLiteral("TypeError: x is not a function\n    at run (%1/node_modules/lib/index.js:1:20)\n    at Object.<anonymous> (%1/app.js:10:5)\n").arg(root));
+		p = find(ps, root + QStringLiteral("/app.js"));
+		QCOMPARE(p.diagnostic.line, 9);
+		QVERIFY2(p.diagnostic.message.contains(QStringLiteral("lib (npm package)")), qPrintable(p.diagnostic.message));
+		QCOMPARE(p.diagnostic.endCharacter, 7); // the word "run"
+		ps = run(QStringLiteral("Error: Cannot find module 'left-pad'\nRequire stack:\n- %1/app.js\n").arg(root));
+		p = find(ps, root + QStringLiteral("/app.js"));
+		QCOMPARE(p.diagnostic.line, 1);
+		QVERIFY(p.diagnostic.message.contains(QStringLiteral("npm install left-pad")));
+
+		QCOMPARE(ProblemExplain::packageOf(QStringLiteral("/x/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.200/src/de.rs"), root), QStringLiteral("serde (Rust crate)"));
+		QCOMPARE(ProblemExplain::packageOf(root + QStringLiteral("/src/main.cpp"), root), QStringLiteral("Demo (CMake project)"));
+		QCOMPARE(ProblemExplain::packageOf(QStringLiteral("/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py"), root),
+			QStringLiteral("json (Python standard library)"));
 	}
 };
 

@@ -5,6 +5,7 @@
 
 #include <QCoreApplication>
 #include <QJsonDocument>
+#include <QRegularExpression>
 #include <QNetworkReply>
 #include <QUrl>
 
@@ -102,6 +103,16 @@ void Client::send(const Provider &provider, const QJsonObject &body)
 	abort();
 	if (provider.model.isEmpty()) {
 		emit failed(QCoreApplication::translate("Ai", "Choose a model for %1 first (type its name or press the list button).").arg(provider.name));
+		return;
+	}
+	if (looksLikeApiKey(provider.model)) {
+		emit failed(QCoreApplication::translate("Ai", "The model box of %1 holds an API key, not a model name. Put the key in AI: Set API Key… and type a model name (press the list button to see them).").arg(provider.name));
+		return;
+	}
+	// Model IDs never contain spaces; "Gemini 2.5 Flash" is the name a website shows, not the ID.
+	if (provider.model.contains(QLatin1Char(' '))) {
+		emit failed(QCoreApplication::translate("Ai", "\u201c%1\u201d is a display name, not a model ID: IDs have no spaces (for example gemini-2.5-flash, gpt-4o-mini, claude-sonnet-4-5). Press the list button next to the model box to pick one %2 offers.")
+				.arg(provider.model, provider.name));
 		return;
 	}
 	if (provider.needsKey && apiKey(provider).isEmpty()) {

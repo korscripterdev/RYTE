@@ -39,6 +39,32 @@ private:
 	}
 
 private slots:
+	void suggestedModel()
+	{
+		const QString google = QStringLiteral("[{ \"error\": { \"code\": 404, \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. "
+			"Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API\" } }] (HTTP 404)");
+		QCOMPARE(Ai::suggestedModel(google), QStringLiteral("gemini-3.5-flash-lite"));
+		QCOMPARE(Ai::suggestedModel(QStringLiteral("The model gpt-4-0314 has been deprecated, use gpt-4o instead.")), QStringLiteral("gpt-4o"));
+		QCOMPARE(Ai::suggestedModel(QStringLiteral("Please try `claude-sonnet-4-5`.")), QStringLiteral("claude-sonnet-4-5"));
+		QVERIFY(Ai::suggestedModel(QStringLiteral("unexpected model name format")).isEmpty());
+		QVERIFY(Ai::suggestedModel(QStringLiteral("We recommend you to use the Interactions API")).isEmpty());
+	}
+
+	void apiKeyInModelBox()
+	{
+		// Made-up keys in the shapes providers use.
+		for (const char *key : { "AQ.Ab8RN6Lxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "AIzaSyDxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "sk-proj-abcdefghijklmnopqrstuvwxyz012345",
+				 "sk-ant-api03-abcdefghijklmnopqrstuvwxyz", "xai-abcdefghijklmnopqrstuvwxyz0123", "nvapi-abcdefghijklmnopqrstuvwxyz0123",
+				 "Ab8RN6L9iDbn8sFPT4CxKPW7t4YA7PBCeY8ve" }) {
+			QVERIFY2(Ai::looksLikeApiKey(QString::fromLatin1(key)), key);
+		}
+		for (const char *model : { "gemini-2.5-flash", "gpt-4o-mini", "claude-sonnet-4-5", "anthropic/claude-3.5-sonnet", "llama3.1:8b",
+				 "meta/llama-3.1-405b-instruct", "Qwen/Qwen2.5-Coder-32B-Instruct", "Meta-Llama-3.1-70B-Instruct-Turbo", "deepseek-r1:14b",
+				 "models/gemini-1.5-pro-latest", "skynet-model" }) {
+			QVERIFY2(!Ai::looksLikeApiKey(QString::fromLatin1(model)), model);
+		}
+	}
+
 	void anthropicBody()
 	{
 		Options o;

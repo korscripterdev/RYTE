@@ -16,5 +16,14 @@ QList<QPoint> line(QPoint a, QPoint b);
 void plot(QImage &image, const QList<QPoint> &points, QRgb color, bool mirror);
 // A fresh transparent canvas.
 QImage blank(int width, int height);
+// The points widened to a square brush of `size` pixels (1 leaves them as they are).
+QList<QPoint> brush(const QList<QPoint> &points, int size);
+
+// Edits of a rectangle of the image (clipped to it).
+void clear(QImage &image, QRect area);
+void flip(QImage &image, QRect area, bool horizontal);
+bool rotate90(QImage &image, QRect area); // clockwise; the area must be square
+// Draws `source` over the image at `at`, keeping what shows through its transparent pixels.
+void stamp(QImage &image, const QImage &source, QPoint at);
 
 } // namespace PixelOps

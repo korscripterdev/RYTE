@@ -8,6 +8,14 @@
             <translation>Elige primero un modelo para %1 (escribe su nombre o pulsa el botón de lista).</translation>
         </message>
         <message>
+            <source>The model box of %1 holds an API key, not a model name. Put the key in AI: Set API Key… and type a model name (press the list button to see them).</source>
+            <translation>El campo de modelo de %1 contiene una clave de API, no un nombre de modelo. Pon la clave en IA: Establecer clave de API… y escribe un nombre de modelo (el botón de lista los muestra).</translation>
+        </message>
+        <message>
+            <source>“%1” is a display name, not a model ID: IDs have no spaces (for example gemini-2.5-flash, gpt-4o-mini, claude-sonnet-4-5). Press the list button next to the model box to pick one %2 offers.</source>
+            <translation>«%1» es un nombre para mostrar, no un ID de modelo: los ID no tienen espacios (por ejemplo gemini-2.5-flash, gpt-4o-mini, claude-sonnet-4-5). Pulsa el botón de lista junto al campo de modelo para elegir uno que ofrezca %2.</translation>
+        </message>
+        <message>
             <source>No API key for %1. Use AI: Set API Key… or set %2.</source>
             <translation>No hay clave de API para %1. Usa IA: Configurar clave de API… o define %2.</translation>
         </message>
@@ -236,6 +244,10 @@ Undo them anyway?</source>
             <translation>Listar los modelos del proveedor</translation>
         </message>
         <message>
+            <source>Search chats</source>
+            <translation>Buscar chats</translation>
+        </message>
+        <message>
             <source>Ask anything · / for commands and skills · Enter sends, Shift+Enter new line</source>
             <translation>Pregunta lo que sea · / para comandos y skills · Intro envía, Mayús+Intro nueva línea</translation>
         </message>
@@ -252,8 +264,28 @@ Undo them anyway?</source>
             <translation>Detenido</translation>
         </message>
         <message>
+            <source>Model Not Available</source>
+            <translation>Modelo no disponible</translation>
+        </message>
+        <message>
+            <source>%1 suggests the model %2 instead of %3. Use %2?</source>
+            <translation>%1 sugiere el modelo %2 en lugar de %3. ¿Usar %2?</translation>
+        </message>
+        <message>
+            <source>Now using %1. Send your message again.</source>
+            <translation>Ahora se usa %1. Envía el mensaje de nuevo.</translation>
+        </message>
+        <message>
+            <source>Check the model ID: press the list button next to the model box to see the models %1 offers.</source>
+            <translation>Revisa el ID del modelo: pulsa el botón de lista junto al campo de modelo para ver los modelos que ofrece %1.</translation>
+        </message>
+        <message>
             <source>MCP: %1/%2 ready</source>
             <translation>MCP: %1/%2 listos</translation>
+        </message>
+        <message>
+            <source>No API key for %1</source>
+            <translation>No hay clave de API para %1</translation>
         </message>
         <message>
             <source>Asking %1 for its models…</source>
@@ -343,6 +375,30 @@ Undo them anyway?</source>
             <translation>No hay servidores MCP. Añádelos en Configuración › IA › Servidores MCP.</translation>
         </message>
         <message>
+            <source>API Key in the Model Box</source>
+            <translation>Clave de API en el campo de modelo</translation>
+        </message>
+        <message>
+            <source>This looks like an API key, not a model name. Move it to the %1 as the key of %2, and clear the model box?</source>
+            <translation>Esto parece una clave de API, no un nombre de modelo. ¿Moverla a %1 como clave de %2 y vaciar el campo de modelo?</translation>
+        </message>
+        <message>
+            <source>Could not save the key in the %1.</source>
+            <translation>No se pudo guardar la clave en %1.</translation>
+        </message>
+        <message>
+            <source>Saved the API key for %1. Now choose a model: type its name or press the list button.</source>
+            <translation>Se guardó la clave de API de %1. Ahora elige un modelo: escribe su nombre o pulsa el botón de lista.</translation>
+        </message>
+        <message>
+            <source>AI CHAT · DEV STUDIO</source>
+            <translation>CHAT IA · DEV STUDIO</translation>
+        </message>
+        <message>
+            <source>AI CHAT · DESIGNER STUDIO</source>
+            <translation>CHAT IA · DESIGNER STUDIO</translation>
+        </message>
+        <message>
             <source>Markdown (*.md)</source>
             <translation>Markdown (*.md)</translation>
         </message>
@@ -357,6 +413,18 @@ Undo them anyway?</source>
         <message>
             <source>Using %1…</source>
             <translation>Usando %1…</translation>
+        </message>
+        <message>
+            <source>AI wants to change the screen</source>
+            <translation>La IA quiere cambiar la pantalla</translation>
+        </message>
+        <message>
+            <source>Apply these changes?
+
+• %1</source>
+            <translation>¿Aplicar estos cambios?
+
+• %1</translation>
         </message>
         <message>
             <source>AI wants to read outside the folder</source>
@@ -408,6 +476,22 @@ Undo them anyway?</source>
         <message>
             <source>No saved chats yet.</source>
             <translation>Aún no hay chats guardados.</translation>
+        </message>
+        <message>
+            <source>No chat contains “%1”.</source>
+            <translation>Ningún chat contiene «%1».</translation>
+        </message>
+        <message>
+            <source>Rename Chat…</source>
+            <translation>Renombrar chat…</translation>
+        </message>
+        <message>
+            <source>Rename Chat</source>
+            <translation>Renombrar chat</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>Nombre:</translation>
         </message>
         <message>
             <source>Delete Chat</source>
@@ -11575,6 +11659,18 @@ Máx.: %4</translation>
             <translation>Workspace: restaurar la última sesión</translation>
         </message>
         <message>
+            <source>Workspace: Recovery Center</source>
+            <translation>Espacio de trabajo: Centro de recuperación</translation>
+        </message>
+        <message>
+            <source>Workspace: Export Project as .rypack…</source>
+            <translation>Espacio de trabajo: Exportar proyecto como .rypack…</translation>
+        </message>
+        <message>
+            <source>Workspace: Import .rypack…</source>
+            <translation>Espacio de trabajo: Importar .rypack…</translation>
+        </message>
+        <message>
             <source>Project: Create .ryproj for This Folder</source>
             <translation>Proyecto: crear .ryproj para esta carpeta</translation>
         </message>
@@ -11634,6 +11730,86 @@ Máx.: %4</translation>
             <translation>
                 <numerusform>Este proyecto indica %n complemento. No se instaló ni ejecutó nada; añádelo desde Extensiones si confías en el proyecto.</numerusform>
                 <numerusform>Este proyecto indica %n complementos. No se instaló ni ejecutó nada; añádelos desde Extensiones si confías en el proyecto.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Open a project or folder first</source>
+            <translation>Abre primero un proyecto o una carpeta</translation>
+        </message>
+        <message>
+            <source>There are no files to pack</source>
+            <translation>No hay archivos para empaquetar</translation>
+        </message>
+        <message>
+            <source>Export Project</source>
+            <translation>Exportar proyecto</translation>
+        </message>
+        <message numerus="yes">
+            <source>Pack %n file(s) (%1) from %2?</source>
+            <translation>
+                <numerusform>¿Empaquetar %n archivo (%1) de %2?</numerusform>
+                <numerusform>¿Empaquetar %n archivos (%1) de %2?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Git data, build output, dependency folders, links and snapshots are not included.</source>
+            <translation>No se incluyen datos de Git, resultados de compilación, carpetas de dependencias, enlaces ni instantáneas.</translation>
+        </message>
+        <message>
+            <source>Left out because they look like secrets:</source>
+            <translation>Excluidos porque parecen secretos:</translation>
+        </message>
+        <message>
+            <source>RYTE Pack (*.rypack)</source>
+            <translation>Paquete RYTE (*.rypack)</translation>
+        </message>
+        <message>
+            <source>Packing %1…</source>
+            <translation>Empaquetando %1…</translation>
+        </message>
+        <message>
+            <source>Could not export the project: %1</source>
+            <translation>No se pudo exportar el proyecto: %1</translation>
+        </message>
+        <message>
+            <source>Import Project</source>
+            <translation>Importar proyecto</translation>
+        </message>
+        <message>
+            <source>Choose Where to Put the Project</source>
+            <translation>Elige dónde colocar el proyecto</translation>
+        </message>
+        <message numerus="yes">
+            <source>Import %n file(s) (%1) into %2?</source>
+            <translation>
+                <numerusform>¿Importar %n archivo (%1) en %2?</numerusform>
+                <numerusform>¿Importar %n archivos (%1) en %2?</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s) already there will be replaced.</source>
+            <translation>
+                <numerusform>Se reemplazará %n archivo que ya existe.</numerusform>
+                <numerusform>Se reemplazarán %n archivos que ya existen.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Every file is checked against its checksum before anything is written. Importing runs nothing.</source>
+            <translation>Cada archivo se comprueba con su suma de verificación antes de escribir nada. Importar no ejecuta nada.</translation>
+        </message>
+        <message>
+            <source>Importing %1…</source>
+            <translation>Importando %1…</translation>
+        </message>
+        <message>
+            <source>Could not import the project: %1</source>
+            <translation>No se pudo importar el proyecto: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Imported %n file(s) into %1</source>
+            <translation>
+                <numerusform>Se importó %n archivo en %1</numerusform>
+                <numerusform>Se importaron %n archivos en %1</numerusform>
             </translation>
         </message>
         <message>
@@ -11809,6 +11985,14 @@ Máx.: %4</translation>
             <translation>UI de RYTE (*.ryui)</translation>
         </message>
         <message>
+            <source>Dev Studio: Export QML…</source>
+            <translation>Dev Studio: Exportar QML…</translation>
+        </message>
+        <message>
+            <source>Open a UI design first</source>
+            <translation>Abre primero un diseño de UI</translation>
+        </message>
+        <message>
             <source>Designer Studio: New Pixel Art…</source>
             <translation>Designer Studio: nuevo pixel art…</translation>
         </message>
@@ -11831,6 +12015,10 @@ Máx.: %4</translation>
         <message>
             <source>Images (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)</source>
             <translation>Imágenes (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)</translation>
+        </message>
+        <message>
+            <source>Pixel Studio, layers and frames (*.rypix)</source>
+            <translation>Pixel Studio, capas y fotogramas (*.rypix)</translation>
         </message>
     </context>
     <context>
@@ -12231,6 +12419,30 @@ Máx.: %4</translation>
             <translation>Tomar un color del lienzo (I)</translation>
         </message>
         <message>
+            <source>Select</source>
+            <translation>SELECT</translation>
+        </message>
+        <message>
+            <source>Drag a rectangle to select (M); a click clears it</source>
+            <translation>Arrastra un rectángulo para seleccionar (M); un clic lo quita</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>Mover</translation>
+        </message>
+        <message>
+            <source>Drag the selected pixels, or the whole layer (V)</source>
+            <translation>Arrastra los píxeles seleccionados o toda la capa (V)</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Brush size; with a pen, pressure makes it thinner</source>
+            <translation>Tamaño del pincel; con lápiz, la presión lo afina</translation>
+        </message>
+        <message>
             <source>Colour</source>
             <translation>Color</translation>
         </message>
@@ -12275,8 +12487,244 @@ Máx.: %4</translation>
             <translation>Rehacer (Ctrl+Shift+Z)</translation>
         </message>
         <message>
+            <source>Edit</source>
+            <translation>Editar</translation>
+        </message>
+        <message>
+            <source>Selection, clipboard, flip, rotate and canvas size</source>
+            <translation>Selección, portapapeles, voltear, girar y tamaño del lienzo</translation>
+        </message>
+        <message>
+            <source>Select All</source>
+            <translation>Seleccionar todo</translation>
+        </message>
+        <message>
+            <source>Deselect</source>
+            <translation>Deseleccionar</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+A</source>
+            <translation>Ctrl+Shift+A</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Copiar</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>Cortar</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>Pegar</translation>
+        </message>
+        <message>
+            <source>Delete Pixels</source>
+            <translation>Borrar píxeles</translation>
+        </message>
+        <message>
+            <source>Flip Horizontally</source>
+            <translation>Voltear horizontalmente</translation>
+        </message>
+        <message>
+            <source>Flip Vertically</source>
+            <translation>Voltear verticalmente</translation>
+        </message>
+        <message>
+            <source>Rotate 90° Clockwise</source>
+            <translation>Girar 90° a la derecha</translation>
+        </message>
+        <message>
+            <source>Rotating needs a square selection (or a square canvas).</source>
+            <translation>Para girar hace falta una selección cuadrada (o un lienzo cuadrado).</translation>
+        </message>
+        <message>
+            <source>Canvas Size…</source>
+            <translation>Tamaño del lienzo…</translation>
+        </message>
+        <message>
+            <source>Layers</source>
+            <translation>Capas</translation>
+        </message>
+        <message>
+            <source>Tick to show or hide; double-click to rename</source>
+            <translation>Marca para mostrar u ocultar; doble clic para renombrar</translation>
+        </message>
+        <message>
+            <source>New layer above</source>
+            <translation>Nueva capa encima</translation>
+        </message>
+        <message>
+            <source>No more layers fit (up to %1, and the whole picture within the size limit).</source>
+            <translation>No caben más capas (hasta %1, y la imagen completa dentro del límite de tamaño).</translation>
+        </message>
+        <message>
+            <source>Delete layer</source>
+            <translation>Eliminar capa</translation>
+        </message>
+        <message>
+            <source>Move layer up</source>
+            <translation>Subir capa</translation>
+        </message>
+        <message>
+            <source>Move layer down</source>
+            <translation>Bajar capa</translation>
+        </message>
+        <message>
+            <source>Normal</source>
+            <translation>Normal</translation>
+        </message>
+        <message>
+            <source>Multiply</source>
+            <translation>Multiplicar</translation>
+        </message>
+        <message>
+            <source>Screen</source>
+            <translation>Trama</translation>
+        </message>
+        <message>
+            <source>Overlay</source>
+            <translation>Superponer</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Sumar</translation>
+        </message>
+        <message>
+            <source>Darken</source>
+            <translation>Oscurecer</translation>
+        </message>
+        <message>
+            <source>Lighten</source>
+            <translation>Aclarar</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>Opacidad</translation>
+        </message>
+        <message>
+            <source>Blend</source>
+            <translation>Fusión</translation>
+        </message>
+        <message>
+            <source>Rename Layer</source>
+            <translation>Renombrar capa</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>Nombre:</translation>
+        </message>
+        <message>
+            <source>Previous frame</source>
+            <translation>Fotograma anterior</translation>
+        </message>
+        <message>
+            <source>Next frame</source>
+            <translation>Fotograma siguiente</translation>
+        </message>
+        <message>
+            <source>+ Frame</source>
+            <translation>+ Fotograma</translation>
+        </message>
+        <message>
+            <source>Add a copy of this frame after it</source>
+            <translation>Añadir una copia de este fotograma después</translation>
+        </message>
+        <message>
+            <source>No more frames fit (up to %1, and the whole picture within the size limit).</source>
+            <translation>No caben más fotogramas (hasta %1, y la imagen completa dentro del límite de tamaño).</translation>
+        </message>
+        <message>
+            <source>− Frame</source>
+            <translation>− Fotograma</translation>
+        </message>
+        <message>
+            <source>Delete this frame</source>
+            <translation>Eliminar este fotograma</translation>
+        </message>
+        <message>
+            <source>Onion Skin</source>
+            <translation>Papel cebolla</translation>
+        </message>
+        <message>
+            <source>Show the previous frame faintly</source>
+            <translation>Mostrar el fotograma anterior atenuado</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Reproducir</translation>
+        </message>
+        <message>
+            <source>Play the frames</source>
+            <translation>Reproducir los fotogramas</translation>
+        </message>
+        <message>
+            <source> fps</source>
+            <translation> fps</translation>
+        </message>
+        <message>
+            <source>Export Sprite Sheet…</source>
+            <translation>Exportar hoja de sprites…</translation>
+        </message>
+        <message>
+            <source>Every frame side by side in one PNG</source>
+            <translation>Todos los fotogramas uno al lado del otro en un PNG</translation>
+        </message>
+        <message>
+            <source>Export Sprite Sheet</source>
+            <translation>Exportar hoja de sprites</translation>
+        </message>
+        <message>
+            <source>Export GIF…</source>
+            <translation>Exportar GIF…</translation>
+        </message>
+        <message>
+            <source>An animated GIF of every frame, looping</source>
+            <translation>Un GIF animado con todos los fotogramas, en bucle</translation>
+        </message>
+        <message>
             <source>%1×%2 px · zoom %3× · %4, %5</source>
             <translation>%1×%2 px · zoom %3× · %4, %5</translation>
+        </message>
+        <message>
+            <source>Frame %1 / %2</source>
+            <translation>Fotograma %1 / %2</translation>
+        </message>
+        <message>
+            <source>The pasted picture (%1×%2) is larger than the canvas; only the part that fits is pasted. Use Edit › Canvas Size… first to keep all of it.</source>
+            <translation>La imagen pegada (%1×%2) es mayor que el lienzo; solo se pegó la parte que cabe. Usa antes Editar › Tamaño del lienzo… para conservarla entera.</translation>
+        </message>
+        <message>
+            <source>Canvas Size</source>
+            <translation>Tamaño del lienzo</translation>
+        </message>
+        <message>
+            <source>Keep the picture centred (else at the top-left)</source>
+            <translation>Mantener la imagen centrada (si no, arriba a la izquierda)</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>Ancho</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>Alto</translation>
+        </message>
+        <message>
+            <source>That size does not fit with this many layers and frames (up to %1 pixels in all).</source>
+            <translation>Ese tamaño no cabe con tantas capas y fotogramas (hasta %1 píxeles en total).</translation>
+        </message>
+        <message>
+            <source>Export GIF</source>
+            <translation>Exportar GIF</translation>
+        </message>
+        <message>
+            <source>GIF image (*.gif)</source>
+            <translation>Imagen GIF (*.gif)</translation>
+        </message>
+        <message>
+            <source>A GIF frame holds at most 255 colours, so some colours were merged. Half-transparent pixels became either solid or clear.</source>
+            <translation>Un fotograma GIF admite como máximo 255 colores, así que algunos se combinaron. Los píxeles semitransparentes quedaron opacos o transparentes.</translation>
         </message>
         <message>
             <source>Untitled Pixel Art</source>
@@ -12303,8 +12751,32 @@ Máx.: %4</translation>
             <translation>Imagen PNG (*.png)</translation>
         </message>
         <message>
-            <source>Could not save %1</source>
-            <translation>No se pudo guardar %1</translation>
+            <source>Layer %1</source>
+            <translation>Capa %1</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>No se pudo guardar %1: %2</translation>
+        </message>
+        <message>
+            <source>the file is too large</source>
+            <translation>el archivo es demasiado grande</translation>
+        </message>
+        <message>
+            <source>Pixel Studio, layers and frames (*.rypix)</source>
+            <translation>Pixel Studio, capas y fotogramas (*.rypix)</translation>
+        </message>
+        <message>
+            <source>A PNG keeps only the visible layers of frame %1, flattened. Save the layers and frames as a .rypix file instead?</source>
+            <translation>Un PNG solo guarda las capas visibles del fotograma %1, combinadas. ¿Guardar las capas y fotogramas como archivo .rypix?</translation>
+        </message>
+        <message>
+            <source>Save as .rypix</source>
+            <translation>Guardar como .rypix</translation>
+        </message>
+        <message>
+            <source>Flatten to PNG</source>
+            <translation>Combinar en PNG</translation>
         </message>
         <message>
             <source>%1×%2 px · zoom %3×</source>
@@ -12316,6 +12788,189 @@ Máx.: %4</translation>
         <message>
             <source>Drag to resize</source>
             <translation>Arrastra para cambiar el tamaño</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProblemExplain</name>
+        <message>
+            <source>%1 (Python package)</source>
+            <translation>%1 (paquete de Python)</translation>
+        </message>
+        <message>
+            <source>%1 (Python standard library)</source>
+            <translation>%1 (biblioteca estándar de Python)</translation>
+        </message>
+        <message>
+            <source>%1 (npm package)</source>
+            <translation>%1 (paquete npm)</translation>
+        </message>
+        <message>
+            <source>Qt (%1)</source>
+            <translation>Qt (%1)</translation>
+        </message>
+        <message>
+            <source>%1 (Rust crate)</source>
+            <translation>%1 (crate de Rust)</translation>
+        </message>
+        <message>
+            <source>%1 (Go module)</source>
+            <translation>%1 (módulo de Go)</translation>
+        </message>
+        <message>
+            <source>%1 (CMake dependency)</source>
+            <translation>%1 (dependencia de CMake)</translation>
+        </message>
+        <message>
+            <source>%1 (Homebrew)</source>
+            <translation>%1 (Homebrew)</translation>
+        </message>
+        <message>
+            <source>the system SDK</source>
+            <translation>el SDK del sistema</translation>
+        </message>
+        <message>
+            <source>%1 (Python project)</source>
+            <translation>%1 (proyecto Python)</translation>
+        </message>
+        <message>
+            <source>%1 (CMake project)</source>
+            <translation>%1 (proyecto CMake)</translation>
+        </message>
+        <message>
+            <source>%1 (Python package, not installed)</source>
+            <translation>%1 (paquete de Python, no instalado)</translation>
+        </message>
+        <message>
+            <source>Install it in the project's Python environment: python -m pip install %1 (or fix the module name in the import).</source>
+            <translation>Instálalo en el entorno de Python del proyecto: python -m pip install %1 (o corrige el nombre del módulo en el import).</translation>
+        </message>
+        <message>
+            <source>%1 has no %2: check the spelling, or the package version (python -m pip install -U %3).</source>
+            <translation>%1 no tiene %2: revisa la ortografía o la versión del paquete (python -m pip install -U %3).</translation>
+        </message>
+        <message>
+            <source>No file %1 next to this file: fix the path in the import.</source>
+            <translation>No hay ningún archivo %1 junto a este: corrige la ruta del import.</translation>
+        </message>
+        <message>
+            <source>%1 (npm package, not installed)</source>
+            <translation>%1 (paquete npm, no instalado)</translation>
+        </message>
+        <message>
+            <source>Install it: npm install %1 (or fix the name in the import).</source>
+            <translation>Instálalo: npm install %1 (o corrige el nombre en el import).</translation>
+        </message>
+        <message>
+            <source>Qt (Qt%1)</source>
+            <translation>Qt (Qt%1)</translation>
+        </message>
+        <message>
+            <source>Add the Qt module to the build: find_package(Qt6 REQUIRED COMPONENTS %1) and target_link_libraries(%2 PRIVATE Qt6::%1), then build again so the include paths are known.</source>
+            <translation>Añade el módulo de Qt a la compilación: find_package(Qt6 REQUIRED COMPONENTS %1) y target_link_libraries(%2 PRIVATE Qt6::%1); luego compila de nuevo para que se conozcan las rutas de inclusión.</translation>
+        </message>
+        <message>
+            <source>the library that provides %1</source>
+            <translation>la biblioteca que proporciona %1</translation>
+        </message>
+        <message>
+            <source>Install that library and add it to the build (find_package / target_include_directories / target_link_libraries), or fix the #include name.</source>
+            <translation>Instala esa biblioteca y añádela a la compilación (find_package / target_include_directories / target_link_libraries), o corrige el nombre del #include.</translation>
+        </message>
+        <message>
+            <source>%1 (CMake package, not found)</source>
+            <translation>%1 (paquete de CMake, no encontrado)</translation>
+        </message>
+        <message>
+            <source>Install %1 (Homebrew, apt, vcpkg…) or tell CMake where it is: -D%1_DIR=&lt;folder with %1Config.cmake&gt; or -DCMAKE_PREFIX_PATH=&lt;install folder&gt;.</source>
+            <translation>Instala %1 (Homebrew, apt, vcpkg…) o indica a CMake dónde está: -D%1_DIR=&lt;carpeta con %1Config.cmake&gt; o -DCMAKE_PREFIX_PATH=&lt;carpeta de instalación&gt;.</translation>
+        </message>
+        <message>
+            <source>%1 (Rust crate, not a dependency)</source>
+            <translation>%1 (crate de Rust, no es dependencia)</translation>
+        </message>
+        <message>
+            <source>Add it to Cargo.toml: cargo add %1 (or fix the path if it is a module of yours).</source>
+            <translation>Añádelo a Cargo.toml: cargo add %1 (o corrige la ruta si es un módulo tuyo).</translation>
+        </message>
+        <message>
+            <source>%1 (Go package, not in go.mod)</source>
+            <translation>%1 (paquete de Go, no está en go.mod)</translation>
+        </message>
+        <message>
+            <source>Add it: go get %1</source>
+            <translation>Añádelo: go get %1</translation>
+        </message>
+        <message>
+            <source>%1 (Java package, not on the class path)</source>
+            <translation>%1 (paquete de Java, no está en el classpath)</translation>
+        </message>
+        <message>
+            <source>Add the dependency that provides %1 to pom.xml or build.gradle, or fix the import.</source>
+            <translation>Añade a pom.xml o build.gradle la dependencia que proporciona %1, o corrige el import.</translation>
+        </message>
+        <message>
+            <source>Package: %1</source>
+            <translation>Paquete: %1</translation>
+        </message>
+        <message>
+            <source>Build target: %1</source>
+            <translation>Destino de compilación: %1</translation>
+        </message>
+        <message>
+            <source>Where: %1</source>
+            <translation>Dónde: %1</translation>
+        </message>
+        <message>
+            <source>Where: raised in %1%2</source>
+            <translation>Dónde: se produjo en %1%2</translation>
+        </message>
+        <message>
+            <source>Where: raised in %1</source>
+            <translation>Dónde: se produjo en %1</translation>
+        </message>
+        <message>
+            <source>Fix: %1</source>
+            <translation>Corrección: %1</translation>
+        </message>
+        <message>
+            <source>here — this is the line of your code that led to it; the library usually fails because of what is passed to it from here.</source>
+            <translation>aquí: es la línea de tu código que llevó al error; la biblioteca suele fallar por lo que se le pasa desde aquí.</translation>
+        </message>
+        <message>
+            <source>this file belongs to %1, not to your project; the cause is usually in how your code uses it.</source>
+            <translation>este archivo pertenece a %1, no a tu proyecto; la causa suele estar en cómo lo usa tu código.</translation>
+        </message>
+        <message>
+            <source>a library</source>
+            <translation>una biblioteca</translation>
+        </message>
+        <message>
+            <source>Library %1 was not found when linking %2</source>
+            <translation>No se encontró la biblioteca %1 al enlazar %2</translation>
+        </message>
+        <message>
+            <source>Package: lib%1 (not installed, or not on the library path)</source>
+            <translation>Paquete: lib%1 (no instalada o fuera de la ruta de bibliotecas)</translation>
+        </message>
+        <message>
+            <source>Fix: install it, or add its folder: target_link_directories(%1 PRIVATE &lt;folder&gt;) / CMAKE_PREFIX_PATH.</source>
+            <translation>Corrección: instálala o añade su carpeta: target_link_directories(%1 PRIVATE &lt;carpeta&gt;) / CMAKE_PREFIX_PATH.</translation>
+        </message>
+        <message>
+            <source>Undefined symbols when linking %1: %2</source>
+            <translation>Símbolos sin definir al enlazar %1: %2</translation>
+        </message>
+        <message>
+            <source>Package: %1 · build target %2</source>
+            <translation>Paquete: %1 · destino %2</translation>
+        </message>
+        <message>
+            <source>Fix: link the library that defines them — target_link_libraries(%1 PRIVATE …) — or add the source file that defines them to this target.</source>
+            <translation>Corrección: enlaza la biblioteca que los define —target_link_libraries(%1 PRIVATE …)— o añade a este destino el archivo fuente que los define.</translation>
+        </message>
+        <message>
+            <source>Fix: here — this is the line of your code that led to it; the library usually fails because of what is passed to it from here.</source>
+            <translation>Corrección: aquí: es la línea de tu código que llevó al error; la biblioteca suele fallar por lo que se le pasa desde aquí.</translation>
         </message>
     </context>
     <context>
@@ -12555,6 +13210,180 @@ Requiere %1</translation>
         <message>
             <source>Could not write the rebase plan</source>
             <translation>No se pudo escribir el plan del rebase</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecoveryCenter</name>
+        <message>
+            <source>Snapshots of %1. Restoring saves the current state first, and never deletes files that came later.</source>
+            <translation>Instantáneas de %1. Restaurar guarda antes el estado actual y nunca elimina archivos posteriores.</translation>
+        </message>
+        <message>
+            <source>Create Checkpoint…</source>
+            <translation>Crear punto de control…</translation>
+        </message>
+        <message>
+            <source>Restore Selected Files</source>
+            <translation>Restaurar archivos seleccionados</translation>
+        </message>
+        <message>
+            <source>Restore Whole Project</source>
+            <translation>Restaurar todo el proyecto</translation>
+        </message>
+        <message>
+            <source>Delete Snapshot</source>
+            <translation>Eliminar instantánea</translation>
+        </message>
+        <message>
+            <source>Check for Damage</source>
+            <translation>Comprobar daños</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Archivo</translation>
+        </message>
+        <message>
+            <source>Change since the snapshot</source>
+            <translation>Cambio desde la instantánea</translation>
+        </message>
+        <message>
+            <source>%1 (snapshot ↔ now)</source>
+            <translation>%1 (instantánea ↔ ahora)</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Ahora</translation>
+        </message>
+        <message>
+            <source>automatic</source>
+            <translation>automática</translation>
+        </message>
+        <message>
+            <source>checkpoint</source>
+            <translation>punto de control</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s)</source>
+            <translation>
+                <numerusform>%n archivo</numerusform>
+                <numerusform>%n archivos</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>No snapshots yet: Create Checkpoint saves the project as it is now.</source>
+            <translation>Aún no hay instantáneas: Crear punto de control guarda el proyecto tal como está.</translation>
+        </message>
+        <message>
+            <source>Reading the project…</source>
+            <translation>Leyendo el proyecto…</translation>
+        </message>
+        <message>
+            <source>changed</source>
+            <translation>modificado</translation>
+        </message>
+        <message>
+            <source>deleted since (can be restored)</source>
+            <translation>eliminado después (se puede restaurar)</translation>
+        </message>
+        <message>
+            <source>new since (kept when restoring)</source>
+            <translation>nuevo después (se conserva al restaurar)</translation>
+        </message>
+        <message>
+            <source>The project is the same as this snapshot.</source>
+            <translation>El proyecto es igual a esta instantánea.</translation>
+        </message>
+        <message>
+            <source>%1 changed, %2 deleted, %3 new</source>
+            <translation>%1 modificados, %2 eliminados, %3 nuevos</translation>
+        </message>
+        <message>
+            <source>Create Checkpoint</source>
+            <translation>Crear punto de control</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>Nombre:</translation>
+        </message>
+        <message>
+            <source>Checkpoint</source>
+            <translation>Punto de control</translation>
+        </message>
+        <message>
+            <source>Saving a snapshot…</source>
+            <translation>Guardando una instantánea…</translation>
+        </message>
+        <message>
+            <source>No snapshot was taken: %1</source>
+            <translation>No se creó ninguna instantánea: %1</translation>
+        </message>
+        <message>
+            <source>Saved "%1"</source>
+            <translation>Se guardó "%1"</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved "%1"; %n file(s) too large were left out.</source>
+            <translation>
+                <numerusform>Se guardó "%1"; se excluyó %n archivo demasiado grande.</numerusform>
+                <numerusform>Se guardó "%1"; se excluyeron %n archivos demasiado grandes.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Select changed or deleted files in the list first.</source>
+            <translation>Selecciona primero archivos modificados o eliminados en la lista.</translation>
+        </message>
+        <message>
+            <source>Put every file of "%1" back? The current state is saved as a snapshot first; files added since are kept.</source>
+            <translation>¿Devolver todos los archivos de "%1"? El estado actual se guarda antes como instantánea; los archivos añadidos después se conservan.</translation>
+        </message>
+        <message numerus="yes">
+            <source>Put %n file(s) back as they were in "%1"? The current state is saved as a snapshot first.</source>
+            <translation>
+                <numerusform>¿Devolver %n archivo a como estaba en "%1"? El estado actual se guarda antes como instantánea.</numerusform>
+                <numerusform>¿Devolver %n archivos a como estaban en "%1"? El estado actual se guarda antes como instantánea.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>Restaurar</translation>
+        </message>
+        <message>
+            <source>Restoring…</source>
+            <translation>Restaurando…</translation>
+        </message>
+        <message numerus="yes">
+            <source>Restored %n file(s). The state before is kept as a snapshot.</source>
+            <translation>
+                <numerusform>Se restauró %n archivo. El estado anterior se conserva como instantánea.</numerusform>
+                <numerusform>Se restauraron %n archivos. El estado anterior se conserva como instantánea.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Delete the snapshot "%1"? It can't be restored afterwards; your project files are not touched.</source>
+            <translation>¿Eliminar la instantánea "%1"? Después no se podrá restaurar; los archivos del proyecto no se tocan.</translation>
+        </message>
+        <message>
+            <source>Could not delete the snapshot.</source>
+            <translation>No se pudo eliminar la instantánea.</translation>
+        </message>
+        <message>
+            <source>Checking…</source>
+            <translation>Comprobando…</translation>
+        </message>
+        <message>
+            <source>All snapshot data is intact.</source>
+            <translation>Todos los datos de instantáneas están intactos.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n stored file(s) are damaged; restoring them will be refused.</source>
+            <translation>
+                <numerusform>%n archivo guardado está dañado; se rechazará restaurarlo.</numerusform>
+                <numerusform>%n archivos guardados están dañados; se rechazará restaurarlos.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Recovery Center</source>
+            <translation>Centro de recuperación</translation>
         </message>
     </context>
     <context>
@@ -15711,6 +16540,38 @@ alice@example.com, bob@test.com
         <message>
             <source>Single-File Mode</source>
             <translation>Modo de archivo único</translation>
+        </message>
+        <message>
+            <source>Automatic Snapshots</source>
+            <translation>Instantáneas automáticas</translation>
+        </message>
+        <message>
+            <source>When a .ryproj project opens, save a snapshot for the Recovery Center (at most once an hour). Snapshots live in the project's .ryte/snapshots folder, which is kept out of Git.</source>
+            <translation>Al abrir un proyecto .ryproj, guarda una instantánea para el Centro de recuperación (como máximo una vez por hora). Las instantáneas se guardan en la carpeta .ryte/snapshots del proyecto, excluida de Git.</translation>
+        </message>
+        <message>
+            <source>Automatic Snapshots to Keep</source>
+            <translation>Instantáneas automáticas a conservar</translation>
+        </message>
+        <message>
+            <source>Older automatic snapshots are removed; checkpoints you made are never removed.</source>
+            <translation>Las instantáneas automáticas antiguas se eliminan; los puntos de control que creas nunca se eliminan.</translation>
+        </message>
+        <message>
+            <source>Largest File in a Snapshot (MB)</source>
+            <translation>Archivo más grande en una instantánea (MB)</translation>
+        </message>
+        <message>
+            <source>Bigger files are left out of snapshots.</source>
+            <translation>Los archivos más grandes se excluyen de las instantáneas.</translation>
+        </message>
+        <message>
+            <source>Largest Project for Snapshots (MB)</source>
+            <translation>Proyecto más grande para instantáneas (MB)</translation>
+        </message>
+        <message>
+            <source>A project bigger than this is not snapshotted.</source>
+            <translation>No se crean instantáneas de proyectos más grandes.</translation>
         </message>
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
@@ -21037,6 +21898,10 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
             <translation>Tableta 820×1180</translation>
         </message>
         <message>
+            <source>Custom…</source>
+            <translation>Personalizado…</translation>
+        </message>
+        <message>
             <source>Screen size</source>
             <translation>Tamaño de pantalla</translation>
         </message>
@@ -21057,6 +21922,90 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
             <translation>Guardar la pantalla como página HTML independiente</translation>
         </message>
         <message>
+            <source>Export QML…</source>
+            <translation>Exportar QML…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a Qt Quick (QML) file, anchors included</source>
+            <translation>Guarda la pantalla como archivo Qt Quick (QML), con anclajes</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>Alinear</translation>
+        </message>
+        <message>
+            <source>Line up the selected elements; one element lines up with the screen</source>
+            <translation>Alinea los elementos seleccionados; uno solo se alinea con la pantalla</translation>
+        </message>
+        <message>
+            <source>Left Edges</source>
+            <translation>Bordes izquierdos</translation>
+        </message>
+        <message>
+            <source>Horizontal Centres</source>
+            <translation>Centros horizontales</translation>
+        </message>
+        <message>
+            <source>Right Edges</source>
+            <translation>Bordes derechos</translation>
+        </message>
+        <message>
+            <source>Top Edges</source>
+            <translation>Bordes superiores</translation>
+        </message>
+        <message>
+            <source>Vertical Centres</source>
+            <translation>Centros verticales</translation>
+        </message>
+        <message>
+            <source>Bottom Edges</source>
+            <translation>Bordes inferiores</translation>
+        </message>
+        <message>
+            <source>Distribute Horizontally</source>
+            <translation>Distribuir horizontalmente</translation>
+        </message>
+        <message>
+            <source>Distribute Vertically</source>
+            <translation>Distribuir verticalmente</translation>
+        </message>
+        <message>
+            <source>Select three or more elements to distribute.</source>
+            <translation>Selecciona tres o más elementos para distribuir.</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>Organizar</translation>
+        </message>
+        <message>
+            <source>Place the selected elements in a row, a column or a grid</source>
+            <translation>Coloca los elementos seleccionados en fila, columna o cuadrícula</translation>
+        </message>
+        <message>
+            <source>In a Row…</source>
+            <translation>En fila…</translation>
+        </message>
+        <message>
+            <source>In a Column…</source>
+            <translation>En columna…</translation>
+        </message>
+        <message>
+            <source>In a Grid…</source>
+            <translation>En cuadrícula…</translation>
+        </message>
+        <message>
+            <source>Select two or more elements to arrange.</source>
+            <translation>Selecciona dos o más elementos para organizar.</translation>
+        </message>
+        <message>
+            <source>Gap (px):</source>
+            <translation>Separación (px):</translation>
+        </message>
+        <message>
+            <source>Columns:</source>
+            <translation>Columnas:</translation>
+        </message>
+        <message>
             <source>Left</source>
             <translation>Izquierda</translation>
         </message>
@@ -21067,6 +22016,30 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
         <message>
             <source>Right</source>
             <translation>Derecha</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Ninguno</translation>
+        </message>
+        <message>
+            <source>Stretch</source>
+            <translation>Estirar</translation>
+        </message>
+        <message>
+            <source>What the element keeps when the screen gets wider or narrower</source>
+            <translation>Qué conserva el elemento cuando la pantalla es más ancha o más estrecha</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Arriba</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Abajo</translation>
+        </message>
+        <message>
+            <source>What the element keeps when the screen gets taller or shorter</source>
+            <translation>Qué conserva el elemento cuando la pantalla es más alta o más baja</translation>
         </message>
         <message>
             <source>Name</source>
@@ -21117,6 +22090,18 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
             <translation>Color del borde</translation>
         </message>
         <message>
+            <source>Gradient to</source>
+            <translation>Degradado hacia</translation>
+        </message>
+        <message>
+            <source>Gradient angle</source>
+            <translation>Ángulo del degradado</translation>
+        </message>
+        <message>
+            <source>Shadow blur</source>
+            <translation>Desenfoque de sombra</translation>
+        </message>
+        <message>
             <source>Border width</source>
             <translation>Ancho del borde</translation>
         </message>
@@ -21133,8 +22118,20 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
             <translation>Rotación</translation>
         </message>
         <message>
+            <source>Anchor (horizontal)</source>
+            <translation>Anclaje (horizontal)</translation>
+        </message>
+        <message>
+            <source>Anchor (vertical)</source>
+            <translation>Anclaje (vertical)</translation>
+        </message>
+        <message>
             <source>Colour</source>
             <translation>Color</translation>
+        </message>
+        <message>
+            <source>Gradient Colour</source>
+            <translation>Color del degradado</translation>
         </message>
         <message>
             <source> copy</source>
@@ -21143,6 +22140,14 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
         <message>
             <source>Ctrl+D</source>
             <translation>Ctrl+D</translation>
+        </message>
+        <message>
+            <source>Screen Size</source>
+            <translation>Tamaño de pantalla</translation>
+        </message>
+        <message>
+            <source>Width × height (px):</source>
+            <translation>Ancho × alto (px):</translation>
         </message>
         <message>
             <source>Export HTML</source>
@@ -21163,6 +22168,22 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
         <message>
             <source>Images (*.png *.jpg *.jpeg *.gif *.webp *.svg)</source>
             <translation>Imágenes (*.png *.jpg *.jpeg *.gif *.webp *.svg)</translation>
+        </message>
+        <message>
+            <source>Custom: %1×%2</source>
+            <translation>Personalizado: %1×%2</translation>
+        </message>
+        <message>
+            <source>Add…</source>
+            <translation>Añadir…</translation>
+        </message>
+        <message>
+            <source>Export QML</source>
+            <translation>Exportar QML</translation>
+        </message>
+        <message>
+            <source>QML file (*.qml)</source>
+            <translation>Archivo QML (*.qml)</translation>
         </message>
         <message>
             <source>UI Designer</source>
@@ -21282,6 +22303,10 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
         <message>
             <source>Restore Last Session</source>
             <translation>Restaurar la última sesión</translation>
+        </message>
+        <message>
+            <source>Recovery Center</source>
+            <translation>Centro de recuperación</translation>
         </message>
         <message>
             <source>New File…</source>

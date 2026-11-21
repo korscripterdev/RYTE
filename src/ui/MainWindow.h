@@ -344,6 +344,10 @@ private:
 	void openProjectFile(const QString &path); // a .ryproj: validated, migrated (with a backup), then its folder
 	void readProjectManifest(const QString &path); // the folder's .ryproj, quietly (name in the title)
 	void createProjectFileForFolder();
+	void openRecoveryCenter();
+	void autoSnapshot(); // a .ryproj project, at most hourly
+	void exportRyPack();
+	void importRyPack(const QString &path = QString()); // asks for the file when empty
 	void openCompilerView(int page);
 	// MainWindowStudio.cpp: Code / Dev / Designer Studio.
 	static QString studioOf(const EditorTab *tab); // "code", "dev" or "designer"

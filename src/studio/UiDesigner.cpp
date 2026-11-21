@@ -14,6 +14,11 @@
 #include <QGraphicsSceneMouseEvent>
 #include <QGraphicsView>
 #include <QHBoxLayout>
+#include <QInputDialog>
+#include <QMenu>
+#include <QRegularExpression>
+#include <QResizeEvent>
+#include <QJsonDocument>
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
@@ -30,6 +35,7 @@
 #include <QToolButton>
 #include <QUndoStack>
 #include <QVBoxLayout>
+#include <QtMath>
 
 namespace {
 
@@ -81,14 +87,42 @@ public:
 			m_image.load(QDir(baseDir).filePath(e.imagePath));
 		}
 	}
-	QRectF boundingRect() const override { return QRectF(QPointF(), m_e.geometry.size()).adjusted(-2, -2, 2, 2); }
+	QRectF boundingRect() const override
+	{
+		const qreal s = m_e.shadowBlur / 2 + qAbs(m_e.shadowY);
+		return QRectF(QPointF(), m_e.geometry.size()).adjusted(-2 - s, -2 - s, 2 + s, 2 + s);
+	}
 	void paint(QPainter *p, const QStyleOptionGraphicsItem *, QWidget *) override
 	{
 		p->setRenderHint(QPainter::Antialiasing);
 		const QRectF r(QPointF(), m_e.geometry.size());
 		const qreal half = m_e.borderWidth / 2;
+		if (m_e.shadowBlur > 0) {
+			// A soft shadow from a few widening translucent layers.
+			const int steps = 6;
+			p->setPen(Qt::NoPen);
+			for (int i = steps; i >= 1; --i) {
+				QColor c = m_e.shadowColor;
+				c.setAlphaF(c.alphaF() / steps);
+				const qreal grow = m_e.shadowBlur * i / steps / 2;
+				p->setBrush(c);
+				p->drawRoundedRect(r.translated(0, m_e.shadowY).adjusted(-grow, -grow, grow, grow), m_e.radius + grow, m_e.radius + grow);
+			}
+		}
 		p->setPen(m_e.borderWidth > 0 ? QPen(m_e.border, m_e.borderWidth) : Qt::NoPen);
-		p->setBrush(m_e.background);
+		if (m_e.gradientTo.isValid()) {
+			// CSS angle: 0deg points up, 180deg down.
+			const qreal rad = qDegreesToRadians(m_e.gradientAngle);
+			const QPointF dir(qSin(rad), -qCos(rad));
+			const QPointF c = r.center();
+			const qreal len = (qAbs(dir.x()) * r.width() + qAbs(dir.y()) * r.height()) / 2;
+			QLinearGradient g(c - dir * len, c + dir * len);
+			g.setColorAt(0, m_e.background);
+			g.setColorAt(1, m_e.gradientTo);
+			p->setBrush(g);
+		} else {
+			p->setBrush(m_e.background);
+		}
 		p->drawRoundedRect(r.adjusted(half, half, -half, -half), m_e.radius, m_e.radius);
 		if (!m_image.isNull()) {
 			QPainterPath clip;
@@ -133,9 +167,7 @@ protected:
 	void mouseReleaseEvent(QGraphicsSceneMouseEvent *event) override
 	{
 		QGraphicsObject::mouseReleaseEvent(event);
-		if (pos() != m_e.geometry.topLeft()) {
-			m_owner->moveElement(m_e.id, pos());
-		}
+		m_owner->commitMoves();
 	}
 
 private:
@@ -195,17 +227,86 @@ UiDesigner::UiDesigner(const QString &path, QWidget *parent)
 	QToolButton *undo = button(tr("Undo"), tr("Undo (Ctrl+Z)"));
 	QToolButton *redo = button(tr("Redo"), tr("Redo (Ctrl+Shift+Z)"));
 	bar->addStretch(1);
-	auto *screen = new QComboBox(this);
+	auto *screen = m_screen = new QComboBox(this);
 	const QList<QPair<QString, QSize>> sizes { { tr("Desktop 1280×800"), { 1280, 800 } }, { tr("Window 800×600"), { 800, 600 } },
 		{ tr("Phone 390×844"), { 390, 844 } }, { tr("Tablet 820×1180"), { 820, 1180 } } };
 	for (const auto &s : sizes) {
 		screen->addItem(s.first, s.second);
 	}
+	screen->addItem(tr("Custom…"));
 	screen->setToolTip(tr("Screen size"));
 	bar->addWidget(screen);
 	QToolButton *preview = button(tr("Preview"), tr("Export as HTML and show it"));
 	QToolButton *exportButton = button(tr("Export HTML…"), tr("Save the screen as a standalone HTML page"));
+	QToolButton *exportQmlButton = button(tr("Export QML…"), tr("Save the screen as a Qt Quick (QML) file, anchors included"));
 	layout->addLayout(bar);
+	// Align and arrange: on the selection (several with Ctrl/⌘-click or a drag on empty space).
+	QToolButton *alignButton = new QToolButton(this);
+	alignButton->setText(tr("Align"));
+	alignButton->setToolTip(tr("Line up the selected elements; one element lines up with the screen"));
+	alignButton->setAutoRaise(true);
+	alignButton->setPopupMode(QToolButton::InstantPopup);
+	auto *alignMenu = new QMenu(alignButton);
+	const QList<QPair<QString, UiDocument::Align>> aligns { { tr("Left Edges"), UiDocument::Align::Left }, { tr("Horizontal Centres"), UiDocument::Align::HCenter },
+		{ tr("Right Edges"), UiDocument::Align::Right }, { tr("Top Edges"), UiDocument::Align::Top }, { tr("Vertical Centres"), UiDocument::Align::VCenter },
+		{ tr("Bottom Edges"), UiDocument::Align::Bottom } };
+	for (const auto &a : aligns) {
+		const UiDocument::Align how = a.second;
+		alignMenu->addAction(a.first, this, [this, how] {
+			const QStringList ids = selectedIds();
+			if (!ids.isEmpty()) {
+				change([&](UiDocument::Document &d) { UiDocument::align(d, ids, how); });
+			}
+		});
+	}
+	alignMenu->addSeparator();
+	for (const bool horizontal : { true, false }) {
+		alignMenu->addAction(horizontal ? tr("Distribute Horizontally") : tr("Distribute Vertically"), this, [this, horizontal] {
+			const QStringList ids = selectedIds();
+			UiDocument::Document next = m_doc;
+			if (!UiDocument::distribute(next, ids, horizontal)) {
+				QMessageBox::information(this, tr("UI Designer"), tr("Select three or more elements to distribute."));
+				return;
+			}
+			change([&](UiDocument::Document &d) { d = next; });
+		});
+	}
+	alignButton->setMenu(alignMenu);
+	QToolButton *arrangeButton = new QToolButton(this);
+	arrangeButton->setText(tr("Arrange"));
+	arrangeButton->setToolTip(tr("Place the selected elements in a row, a column or a grid"));
+	arrangeButton->setAutoRaise(true);
+	arrangeButton->setPopupMode(QToolButton::InstantPopup);
+	auto *arrangeMenu = new QMenu(arrangeButton);
+	const QList<QPair<QString, UiDocument::Arrange>> arranges { { tr("In a Row…"), UiDocument::Arrange::Row }, { tr("In a Column…"), UiDocument::Arrange::Column },
+		{ tr("In a Grid…"), UiDocument::Arrange::Grid } };
+	for (const auto &a : arranges) {
+		const UiDocument::Arrange how = a.second;
+		arrangeMenu->addAction(a.first, this, [this, how] {
+			const QStringList ids = selectedIds();
+			if (ids.size() < 2) {
+				QMessageBox::information(this, tr("UI Designer"), tr("Select two or more elements to arrange."));
+				return;
+			}
+			bool ok = false;
+			const double gap = QInputDialog::getDouble(this, tr("Arrange"), tr("Gap (px):"), 16, 0, 1000, 0, &ok);
+			if (!ok) {
+				return;
+			}
+			int columns = 3;
+			if (how == UiDocument::Arrange::Grid) {
+				columns = QInputDialog::getInt(this, tr("Arrange"), tr("Columns:"), 3, 1, 100, 1, &ok);
+				if (!ok) {
+					return;
+				}
+			}
+			change([&](UiDocument::Document &d) { UiDocument::arrange(d, ids, how, gap, columns); });
+		});
+	}
+	arrangeButton->setMenu(arrangeMenu);
+	auto *firstRow = qobject_cast<QHBoxLayout *>(layout->itemAt(0)->layout());
+	firstRow->insertWidget(firstRow->count() - 1, alignButton);
+	firstRow->insertWidget(firstRow->count() - 1, arrangeButton);
 
 	auto *split = new QSplitter(Qt::Horizontal, this);
 	m_layers = new QListWidget(split);
@@ -215,6 +316,11 @@ UiDesigner::UiDesigner(const QString &path, QWidget *parent)
 	m_view->setRenderHint(QPainter::Antialiasing);
 	m_view->setBackgroundBrush(QColor(0x1c, 0x1c, 0x20));
 	m_view->setDragMode(QGraphicsView::RubberBandDrag);
+	// The screen always fits the view, so scroll bars are never needed; without them, fitting can't
+	// change the viewport size and refit again in a loop.
+	m_view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+	m_view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+	m_view->viewport()->installEventFilter(this); // refit once the view has its real size
 
 	auto *propertiesScroll = new QScrollArea(split);
 	propertiesScroll->setWidgetResizable(true);
@@ -251,6 +357,22 @@ UiDesigner::UiDesigner(const QString &path, QWidget *parent)
 	m_fg = colorButton(m_properties);
 	m_bg = colorButton(m_properties);
 	m_border = colorButton(m_properties);
+	m_gradient = colorButton(m_properties);
+	m_gradientOff = new QPushButton(tr("None"), m_properties);
+	m_gradientAngle = spin(-360, 360, 15);
+	m_shadow = spin(0, 200, 1);
+	m_anchorX = new QComboBox(m_properties);
+	m_anchorX->addItem(tr("Left"), QStringLiteral("left"));
+	m_anchorX->addItem(tr("Right"), QStringLiteral("right"));
+	m_anchorX->addItem(tr("Center"), QStringLiteral("center"));
+	m_anchorX->addItem(tr("Stretch"), QStringLiteral("stretch"));
+	m_anchorX->setToolTip(tr("What the element keeps when the screen gets wider or narrower"));
+	m_anchorY = new QComboBox(m_properties);
+	m_anchorY->addItem(tr("Top"), QStringLiteral("top"));
+	m_anchorY->addItem(tr("Bottom"), QStringLiteral("bottom"));
+	m_anchorY->addItem(tr("Center"), QStringLiteral("center"));
+	m_anchorY->addItem(tr("Stretch"), QStringLiteral("stretch"));
+	m_anchorY->setToolTip(tr("What the element keeps when the screen gets taller or shorter"));
 	form->addRow(tr("Name"), m_name);
 	form->addRow(tr("Text"), m_text);
 	form->addRow(tr("X"), m_x);
@@ -263,10 +385,18 @@ UiDesigner::UiDesigner(const QString &path, QWidget *parent)
 	form->addRow(tr("Text colour"), m_fg);
 	form->addRow(tr("Background"), m_bg);
 	form->addRow(tr("Border colour"), m_border);
+	auto *gradientRow = new QHBoxLayout;
+	gradientRow->addWidget(m_gradient, 1);
+	gradientRow->addWidget(m_gradientOff);
+	form->addRow(tr("Gradient to"), gradientRow);
+	form->addRow(tr("Gradient angle"), m_gradientAngle);
+	form->addRow(tr("Shadow blur"), m_shadow);
 	form->addRow(tr("Border width"), m_borderWidth);
 	form->addRow(tr("Corner radius"), m_radius);
 	form->addRow(tr("Opacity"), m_opacity);
 	form->addRow(tr("Rotation"), m_rotation);
+	form->addRow(tr("Anchor (horizontal)"), m_anchorX);
+	form->addRow(tr("Anchor (vertical)"), m_anchorY);
 	split->addWidget(m_layers);
 	split->addWidget(m_view);
 	split->addWidget(propertiesScroll);
@@ -294,12 +424,31 @@ UiDesigner::UiDesigner(const QString &path, QWidget *parent)
 	bindNumber(m_borderWidth, [](UiDocument::Element &e, double v) { e.borderWidth = v; });
 	bindNumber(m_opacity, [](UiDocument::Element &e, double v) { e.opacity = v; });
 	bindNumber(m_rotation, [](UiDocument::Element &e, double v) { e.rotation = v; });
+	bindNumber(m_gradientAngle, [](UiDocument::Element &e, double v) { e.gradientAngle = v; });
+	bindNumber(m_shadow, [](UiDocument::Element &e, double v) { e.shadowBlur = v; });
 	connect(m_fontWeight, &QSpinBox::valueChanged, this, [this](int v) {
 		const int i = indexOf(m_selected);
 		if (!m_updating && i >= 0) {
 			change([&](UiDocument::Document &d) { d.elements[i].fontWeight = v; });
 		}
 	});
+	for (QComboBox *anchor : { m_anchorX, m_anchorY }) {
+		connect(anchor, &QComboBox::currentIndexChanged, this, [this, anchor] {
+			const QString value = anchor->currentData().toString();
+			const QStringList ids = selectedIds();
+			if (m_updating || ids.isEmpty()) {
+				return;
+			}
+			// Every selected element: anchors are usually set for a group at once.
+			change([&](UiDocument::Document &d) {
+				for (UiDocument::Element &e : d.elements) {
+					if (ids.contains(e.id)) {
+						(anchor == m_anchorX ? e.anchorX : e.anchorY) = value;
+					}
+				}
+			});
+		});
+	}
 	connect(m_align, &QComboBox::currentIndexChanged, this, [this] {
 		const int i = indexOf(m_selected);
 		if (!m_updating && i >= 0) {
@@ -331,18 +480,56 @@ UiDesigner::UiDesigner(const QString &path, QWidget *parent)
 	bindColor(m_fg, [](UiDocument::Element &e) -> QColor & { return e.foreground; });
 	bindColor(m_bg, [](UiDocument::Element &e) -> QColor & { return e.background; });
 	bindColor(m_border, [](UiDocument::Element &e) -> QColor & { return e.border; });
+	connect(m_gradient, &QPushButton::clicked, this, [this] {
+		const int i = indexOf(m_selected);
+		if (i < 0) {
+			return;
+		}
+		const QColor start = m_doc.elements.at(i).gradientTo.isValid() ? m_doc.elements.at(i).gradientTo : m_doc.elements.at(i).background.darker(130);
+		const QColor c = QColorDialog::getColor(start, this, tr("Gradient Colour"), QColorDialog::ShowAlphaChannel);
+		if (c.isValid()) {
+			change([&](UiDocument::Document &d) { d.elements[i].gradientTo = c; });
+		}
+	});
+	connect(m_gradientOff, &QPushButton::clicked, this, [this] {
+		const int i = indexOf(m_selected);
+		if (i >= 0 && m_doc.elements.at(i).gradientTo.isValid()) {
+			change([&](UiDocument::Document &d) { d.elements[i].gradientTo = QColor(); });
+		}
+	});
 
 	connect(m_scene, &QGraphicsScene::selectionChanged, this, [this] {
 		if (m_updating) {
 			return;
 		}
-		const QList<QGraphicsItem *> items = m_scene->selectedItems();
-		selectElement(items.isEmpty() ? QString() : items.first()->data(0).toString());
-	});
-	connect(m_layers, &QListWidget::currentRowChanged, this, [this](int row) {
-		if (!m_updating && row >= 0) {
-			selectElement(m_layers->item(row)->data(Qt::UserRole).toString());
+		// Keep the primary element while it stays selected, so Ctrl/⌘-click adds to it.
+		const QStringList ids = selectedIds();
+		m_selected = ids.contains(m_selected) ? m_selected : ids.value(0);
+		m_updating = true;
+		for (int r = 0; r < m_layers->count(); ++r) {
+			m_layers->item(r)->setSelected(ids.contains(m_layers->item(r)->data(Qt::UserRole).toString()));
 		}
+		m_updating = false;
+		showProperties();
+	});
+	m_layers->setSelectionMode(QAbstractItemView::ExtendedSelection);
+	connect(m_layers, &QListWidget::itemSelectionChanged, this, [this] {
+		if (m_updating) {
+			return;
+		}
+		// Ctrl/Shift-click in the list selects several, like on the canvas.
+		QStringList ids;
+		for (QListWidgetItem *item : m_layers->selectedItems()) {
+			ids << item->data(Qt::UserRole).toString();
+		}
+		const QString current = m_layers->currentItem() ? m_layers->currentItem()->data(Qt::UserRole).toString() : QString();
+		m_selected = ids.contains(current) ? current : ids.value(0);
+		m_updating = true;
+		for (QGraphicsItem *item : m_scene->items()) {
+			item->setSelected(ids.contains(item->data(0).toString()));
+		}
+		m_updating = false;
+		showProperties();
 	});
 	connect(duplicate, &QToolButton::clicked, this, [this] {
 		const int i = indexOf(m_selected);
@@ -357,9 +544,9 @@ UiDesigner::UiDesigner(const QString &path, QWidget *parent)
 		selectElement(copy.id);
 	});
 	connect(remove, &QToolButton::clicked, this, [this] {
-		const int i = indexOf(m_selected);
-		if (i >= 0) {
-			change([&](UiDocument::Document &d) { d.elements.removeAt(i); });
+		const QStringList ids = selectedIds();
+		if (!ids.isEmpty()) {
+			change([&](UiDocument::Document &d) { d.elements.removeIf([&](const UiDocument::Element &e) { return ids.contains(e.id); }); });
 			selectElement(QString());
 		}
 	});
@@ -383,11 +570,19 @@ UiDesigner::UiDesigner(const QString &path, QWidget *parent)
 	new QShortcut(QKeySequence(Qt::Key_Backspace), m_view, remove, &QToolButton::click, Qt::WidgetShortcut);
 	new QShortcut(QKeySequence(tr("Ctrl+D")), this, duplicate, &QToolButton::click, Qt::WidgetWithChildrenShortcut);
 	connect(screen, &QComboBox::activated, this, [this, screen] {
-		const QSize s = screen->currentData().toSize();
-		change([&](UiDocument::Document &d) {
-			d.width = s.width();
-			d.height = s.height();
-		});
+		QSize s = screen->currentData().toSize();
+		if (!s.isValid()) {
+			bool ok = false;
+			const QString text = QInputDialog::getText(this, tr("Screen Size"), tr("Width × height (px):"), QLineEdit::Normal,
+				QStringLiteral("%1×%2").arg(m_doc.width).arg(m_doc.height), &ok);
+			const QStringList parts = text.split(QRegularExpression(QStringLiteral("[^0-9]+")), Qt::SkipEmptyParts);
+			if (!ok || parts.size() != 2) {
+				return;
+			}
+			s = QSize(parts.at(0).toInt(), parts.at(1).toInt());
+		}
+		// Anchored elements follow the new size.
+		change([&](UiDocument::Document &d) { UiDocument::resizeScreen(d, s.width(), s.height()); });
 	});
 	connect(preview, &QToolButton::clicked, this, [this] {
 		QString html;
@@ -401,6 +596,7 @@ UiDesigner::UiDesigner(const QString &path, QWidget *parent)
 			QMessageBox::information(this, tr("Export HTML"), tr("Saved %1").arg(QDir::toNativeSeparators(html)));
 		}
 	});
+	connect(exportQmlButton, &QToolButton::clicked, this, [this] { exportQml(); });
 	connect(m_undo, &QUndoStack::cleanChanged, this, [this](bool clean) { emit modificationChanged(!clean); });
 
 	if (!m_path.isEmpty()) {
@@ -434,6 +630,34 @@ void UiDesigner::resizeEvent(QResizeEvent *event)
 	fitScreen();
 }
 
+bool UiDesigner::eventFilter(QObject *watched, QEvent *event)
+{
+	if (watched == m_view->viewport() && event->type() == QEvent::Resize
+		&& static_cast<QResizeEvent *>(event)->size() != static_cast<QResizeEvent *>(event)->oldSize()) {
+		fitScreen();
+	}
+	return EditorTab::eventFilter(watched, event);
+}
+
+QString UiDesigner::aiContext() const
+{
+	QJsonObject o = QJsonDocument::fromJson(UiDocument::toJson(m_doc)).object();
+	o.insert(QStringLiteral("selected"), m_selected);
+	return QString::fromUtf8(QJsonDocument(o).toJson(QJsonDocument::Compact));
+}
+
+bool UiDesigner::applyAiChanges(const QJsonObject &changes, bool dryRun, QStringList *summary, QString *error)
+{
+	UiDocument::Document next = m_doc;
+	if (!UiDocument::applyChanges(next, changes, summary, error)) {
+		return false;
+	}
+	if (!dryRun) {
+		change([&](UiDocument::Document &d) { d = next; });
+	}
+	return true;
+}
+
 bool UiDesigner::isModified() const
 {
 	return !m_undo->isClean();
@@ -459,14 +683,39 @@ void UiDesigner::change(const std::function<void(UiDocument::Document &)> &edit)
 	}));
 }
 
-void UiDesigner::moveElement(const QString &id, const QPointF &topLeft)
+QStringList UiDesigner::selectedIds() const
 {
-	const int i = indexOf(id);
-	if (i >= 0) {
-		// Deferred: the item that reported the move is rebuilt by the change.
-		QMetaObject::invokeMethod(this, [this, i, topLeft] { change([&](UiDocument::Document &d) { d.elements[i].geometry.moveTopLeft(topLeft); }); },
-			Qt::QueuedConnection);
+	QStringList ids;
+	for (QGraphicsItem *item : m_scene->selectedItems()) {
+		ids << item->data(0).toString();
 	}
+	if (!m_selected.isEmpty() && !ids.contains(m_selected)) {
+		ids << m_selected;
+	}
+	return ids;
+}
+
+void UiDesigner::commitMoves()
+{
+	// Deferred: the items that reported the move are rebuilt by the change.
+	QMetaObject::invokeMethod(this, [this] {
+		QHash<QString, QPointF> moved;
+		for (QGraphicsItem *item : m_scene->items()) {
+			const int i = indexOf(item->data(0).toString());
+			if (i >= 0 && item->pos() != m_doc.elements.at(i).geometry.topLeft()) {
+				moved.insert(m_doc.elements.at(i).id, item->pos());
+			}
+		}
+		if (!moved.isEmpty()) {
+			change([&](UiDocument::Document &d) {
+				for (UiDocument::Element &e : d.elements) {
+					if (moved.contains(e.id)) {
+						e.geometry.moveTopLeft(moved.value(e.id));
+					}
+				}
+			});
+		}
+	}, Qt::QueuedConnection);
 }
 
 void UiDesigner::addElement(UiDocument::Kind kind)
@@ -503,6 +752,7 @@ void UiDesigner::selectElement(const QString &id)
 
 void UiDesigner::rebuildScene()
 {
+	const QStringList keep = selectedIds();
 	m_updating = true;
 	m_scene->clear();
 	m_scene->addRect(0, 0, m_doc.width, m_doc.height, QPen(QColor(255, 255, 255, 40)), m_doc.background)->setZValue(-1);
@@ -511,7 +761,7 @@ void UiDesigner::rebuildScene()
 	for (const UiDocument::Element &e : std::as_const(m_doc.elements)) {
 		auto *item = new ElementItem(e, base, this);
 		m_scene->addItem(item);
-		item->setSelected(e.id == m_selected);
+		item->setSelected(keep.contains(e.id));
 		auto *row = new QListWidgetItem(e.name, nullptr);
 		row->setData(Qt::UserRole, e.id);
 		m_layers->insertItem(0, row); // the front-most on top, as in a layers panel
@@ -520,6 +770,10 @@ void UiDesigner::rebuildScene()
 		}
 	}
 	m_scene->setSceneRect(QRectF(-40, -40, m_doc.width + 80, m_doc.height + 80));
+	// The size box shows the real size: a preset, or Custom with the numbers.
+	const int preset = m_screen->findData(QSize(m_doc.width, m_doc.height));
+	m_screen->setItemText(m_screen->count() - 1, preset >= 0 ? tr("Custom…") : tr("Custom: %1×%2").arg(m_doc.width).arg(m_doc.height));
+	m_screen->setCurrentIndex(preset >= 0 ? preset : m_screen->count() - 1);
 	m_updating = false;
 	fitScreen();
 }
@@ -549,6 +803,16 @@ void UiDesigner::showProperties()
 	paintColorButton(m_fg, e.foreground);
 	paintColorButton(m_bg, e.background);
 	paintColorButton(m_border, e.border);
+	if (e.gradientTo.isValid()) {
+		paintColorButton(m_gradient, e.gradientTo);
+	} else {
+		m_gradient->setText(tr("Add…"));
+		m_gradient->setStyleSheet(QString());
+	}
+	m_gradientAngle->setValue(e.gradientAngle);
+	m_shadow->setValue(e.shadowBlur);
+	m_anchorX->setCurrentIndex(qMax(0, m_anchorX->findData(e.anchorX)));
+	m_anchorY->setCurrentIndex(qMax(0, m_anchorY->findData(e.anchorY)));
 	m_updating = false;
 }
 
@@ -595,6 +859,31 @@ bool UiDesigner::saveAs(const QString &path)
 	m_path = path;
 	m_undo->setClean();
 	emit titleChanged();
+	return true;
+}
+
+bool UiDesigner::exportQml()
+{
+	if (m_path.isEmpty() && !save()) {
+		return false;
+	}
+	const QFileInfo fi(m_path);
+	// QML file names start with a capital letter to be usable as a component.
+	QString base = fi.completeBaseName();
+	if (base.isEmpty()) {
+		base = QStringLiteral("Screen");
+	}
+	base[0] = base.at(0).toUpper();
+	const QString path = QFileDialog::getSaveFileName(this, tr("Export QML"), fi.absolutePath() + QLatin1Char('/') + base + QStringLiteral(".qml"), tr("QML file (*.qml)"));
+	if (path.isEmpty()) {
+		return false;
+	}
+	QSaveFile f(path);
+	const QByteArray qml = UiDocument::toQml(m_doc).toUtf8();
+	if (!f.open(QIODevice::WriteOnly) || f.write(qml) != qml.size() || !f.commit()) {
+		QMessageBox::warning(this, tr("Export QML"), tr("Could not save %1: %2").arg(QFileInfo(path).fileName(), f.errorString()));
+		return false;
+	}
 	return true;
 }
 

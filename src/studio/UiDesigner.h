@@ -31,14 +31,20 @@ public:
 	bool saveAs(const QString &path) override;
 	void reload() override;
 
-	// The element under change, by id; used by the canvas items.
-	void moveElement(const QString &id, const QPointF &topLeft);
+	// For the Dev Studio AI: the screen as JSON, and a change set applied as one undo step.
+	QString aiContext() const;
+	bool applyAiChanges(const QJsonObject &changes, bool dryRun, QStringList *summary, QString *error);
+	bool exportQml(); // asks where; true when written
+
+	// After a drag: every moved item's new place, as one undo step (several can move together).
+	void commitMoves();
 
 signals:
 	void previewRequested(const QString &htmlPath);
 
 protected:
 	void resizeEvent(QResizeEvent *event) override;
+	bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
 	void rebuildScene();
@@ -48,6 +54,7 @@ private:
 	void change(const std::function<void(UiDocument::Document &)> &edit); // one undo step
 	void addElement(UiDocument::Kind kind);
 	bool exportHtml(QString *path);
+	QStringList selectedIds() const; // every selected element, the primary one included
 	int indexOf(const QString &id) const;
 
 	QString m_path;
@@ -76,4 +83,11 @@ private:
 	QPushButton *m_fg;
 	QPushButton *m_bg;
 	QPushButton *m_border;
+	QPushButton *m_gradient;
+	QPushButton *m_gradientOff;
+	QDoubleSpinBox *m_gradientAngle;
+	QDoubleSpinBox *m_shadow;
+	QComboBox *m_screen;
+	QComboBox *m_anchorX;
+	QComboBox *m_anchorY;
 };

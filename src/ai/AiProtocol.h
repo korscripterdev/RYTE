@@ -101,4 +101,10 @@ QString errorMessage(const QByteArray &body);
 // The text of a non-streaming answer; *refused is set when the model declined.
 QString answerText(Kind kind, const QByteArray &body, bool *refused = nullptr);
 
+// True when text looks like an API key rather than a model name (pasted into the wrong box).
+bool looksLikeApiKey(const QString &text);
+
+// The model a provider's error message tells you to use instead ("use models/gemini-3.5-flash-lite"); empty when none.
+QString suggestedModel(const QString &error);
+
 } // namespace Ai

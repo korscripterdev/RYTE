@@ -8,6 +8,14 @@
             <translation>먼저 %1의 모델을 고르세요(이름을 입력하거나 목록 버튼을 누르세요).</translation>
         </message>
         <message>
+            <source>The model box of %1 holds an API key, not a model name. Put the key in AI: Set API Key… and type a model name (press the list button to see them).</source>
+            <translation>%1의 모델 칸에 모델 이름이 아니라 API 키가 들어 있습니다. 키는 AI: API 키 설정…에 넣고, 모델 칸에는 모델 이름을 입력하세요(목록 버튼을 누르면 보입니다).</translation>
+        </message>
+        <message>
+            <source>“%1” is a display name, not a model ID: IDs have no spaces (for example gemini-2.5-flash, gpt-4o-mini, claude-sonnet-4-5). Press the list button next to the model box to pick one %2 offers.</source>
+            <translation>“%1”은(는) 표시 이름이지 모델 ID가 아닙니다. ID에는 공백이 없습니다(예: gemini-2.5-flash, gpt-4o-mini, claude-sonnet-4-5). 모델 칸 옆의 목록 버튼을 눌러 %2이(가) 제공하는 모델을 고르세요.</translation>
+        </message>
+        <message>
             <source>No API key for %1. Use AI: Set API Key… or set %2.</source>
             <translation>%1의 API 키가 없습니다. AI: API 키 설정…을 쓰거나 %2를 설정하세요.</translation>
         </message>
@@ -235,6 +243,10 @@ Undo them anyway?</source>
             <translation>제공자의 모델 목록 가져오기</translation>
         </message>
         <message>
+            <source>Search chats</source>
+            <translation>채팅 검색</translation>
+        </message>
+        <message>
             <source>Ask anything · / for commands and skills · Enter sends, Shift+Enter new line</source>
             <translation>무엇이든 물어보세요 · /로 명령과 스킬 · Enter 보내기, Shift+Enter 줄 바꿈</translation>
         </message>
@@ -251,8 +263,28 @@ Undo them anyway?</source>
             <translation>중지됨</translation>
         </message>
         <message>
+            <source>Model Not Available</source>
+            <translation>모델을 쓸 수 없음</translation>
+        </message>
+        <message>
+            <source>%1 suggests the model %2 instead of %3. Use %2?</source>
+            <translation>%1이(가) %3 대신 %2 모델을 쓰라고 합니다. %2(으)로 바꿀까요?</translation>
+        </message>
+        <message>
+            <source>Now using %1. Send your message again.</source>
+            <translation>이제 %1을(를) 씁니다. 메시지를 다시 보내세요.</translation>
+        </message>
+        <message>
+            <source>Check the model ID: press the list button next to the model box to see the models %1 offers.</source>
+            <translation>모델 ID를 확인하세요: 모델 칸 옆의 목록 버튼을 누르면 %1이(가) 제공하는 모델이 보입니다.</translation>
+        </message>
+        <message>
             <source>MCP: %1/%2 ready</source>
             <translation>MCP: %1/%2 준비됨</translation>
+        </message>
+        <message>
+            <source>No API key for %1</source>
+            <translation>%1의 API 키가 없습니다</translation>
         </message>
         <message>
             <source>Asking %1 for its models…</source>
@@ -341,6 +373,30 @@ Undo them anyway?</source>
             <translation>MCP 서버가 없습니다. 설정 › AI › MCP 서버에서 추가하세요.</translation>
         </message>
         <message>
+            <source>API Key in the Model Box</source>
+            <translation>모델 칸에 API 키가 있음</translation>
+        </message>
+        <message>
+            <source>This looks like an API key, not a model name. Move it to the %1 as the key of %2, and clear the model box?</source>
+            <translation>모델 이름이 아니라 API 키로 보입니다. %2의 키로 %1에 옮기고 모델 칸을 비울까요?</translation>
+        </message>
+        <message>
+            <source>Could not save the key in the %1.</source>
+            <translation>%1에 키를 저장할 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Saved the API key for %1. Now choose a model: type its name or press the list button.</source>
+            <translation>%1의 API 키를 저장했습니다. 이제 모델을 고르세요: 이름을 입력하거나 목록 버튼을 누르세요.</translation>
+        </message>
+        <message>
+            <source>AI CHAT · DEV STUDIO</source>
+            <translation>AI 채팅 · DEV 스튜디오</translation>
+        </message>
+        <message>
+            <source>AI CHAT · DESIGNER STUDIO</source>
+            <translation>AI 채팅 · 디자이너 스튜디오</translation>
+        </message>
+        <message>
             <source>Markdown (*.md)</source>
             <translation>Markdown (*.md)</translation>
         </message>
@@ -355,6 +411,18 @@ Undo them anyway?</source>
         <message>
             <source>Using %1…</source>
             <translation>%1 사용 중…</translation>
+        </message>
+        <message>
+            <source>AI wants to change the screen</source>
+            <translation>AI가 화면을 변경하려고 합니다</translation>
+        </message>
+        <message>
+            <source>Apply these changes?
+
+• %1</source>
+            <translation>이 변경 사항을 적용할까요?
+
+• %1</translation>
         </message>
         <message>
             <source>AI wants to read outside the folder</source>
@@ -405,6 +473,22 @@ Undo them anyway?</source>
         <message>
             <source>No saved chats yet.</source>
             <translation>저장된 대화가 아직 없습니다.</translation>
+        </message>
+        <message>
+            <source>No chat contains “%1”.</source>
+            <translation>“%1”을(를) 포함한 채팅이 없습니다.</translation>
+        </message>
+        <message>
+            <source>Rename Chat…</source>
+            <translation>채팅 이름 바꾸기…</translation>
+        </message>
+        <message>
+            <source>Rename Chat</source>
+            <translation>채팅 이름 바꾸기</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>이름:</translation>
         </message>
         <message>
             <source>Delete Chat</source>
@@ -11481,6 +11565,18 @@ Max: %4</source>
             <translation>Workspace: 이전 작업 복원</translation>
         </message>
         <message>
+            <source>Workspace: Recovery Center</source>
+            <translation>워크스페이스: 복구 센터</translation>
+        </message>
+        <message>
+            <source>Workspace: Export Project as .rypack…</source>
+            <translation>워크스페이스: 프로젝트를 .rypack으로 내보내기…</translation>
+        </message>
+        <message>
+            <source>Workspace: Import .rypack…</source>
+            <translation>워크스페이스: .rypack 가져오기…</translation>
+        </message>
+        <message>
             <source>Project: Create .ryproj for This Folder</source>
             <translation>프로젝트: 이 폴더의 .ryproj 만들기</translation>
         </message>
@@ -11538,6 +11634,82 @@ Max: %4</source>
             <source>This project lists %n plugin(s). Nothing was installed or run; add them from Extensions if you trust the project.</source>
             <translation>
                 <numerusform>이 프로젝트에는 플러그인 %n개가 적혀 있습니다. 아무것도 설치하거나 실행하지 않았습니다. 프로젝트를 신뢰한다면 확장에서 추가하세요.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Open a project or folder first</source>
+            <translation>먼저 프로젝트나 폴더를 여세요</translation>
+        </message>
+        <message>
+            <source>There are no files to pack</source>
+            <translation>묶을 파일이 없습니다</translation>
+        </message>
+        <message>
+            <source>Export Project</source>
+            <translation>프로젝트 내보내기</translation>
+        </message>
+        <message numerus="yes">
+            <source>Pack %n file(s) (%1) from %2?</source>
+            <translation>
+                <numerusform>%2에서 파일 %n개(%1)를 묶을까요?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Git data, build output, dependency folders, links and snapshots are not included.</source>
+            <translation>Git 데이터, 빌드 결과물, 의존성 폴더, 링크, 스냅샷은 포함하지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Left out because they look like secrets:</source>
+            <translation>비밀 정보로 보여서 제외한 파일:</translation>
+        </message>
+        <message>
+            <source>RYTE Pack (*.rypack)</source>
+            <translation>RYTE 팩 (*.rypack)</translation>
+        </message>
+        <message>
+            <source>Packing %1…</source>
+            <translation>%1 묶는 중…</translation>
+        </message>
+        <message>
+            <source>Could not export the project: %1</source>
+            <translation>프로젝트를 내보내지 못했습니다: %1</translation>
+        </message>
+        <message>
+            <source>Import Project</source>
+            <translation>프로젝트 가져오기</translation>
+        </message>
+        <message>
+            <source>Choose Where to Put the Project</source>
+            <translation>프로젝트를 둘 위치 선택</translation>
+        </message>
+        <message numerus="yes">
+            <source>Import %n file(s) (%1) into %2?</source>
+            <translation>
+                <numerusform>파일 %n개(%1)를 %2에 가져올까요?</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s) already there will be replaced.</source>
+            <translation>
+                <numerusform>이미 있는 파일 %n개가 대체됩니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Every file is checked against its checksum before anything is written. Importing runs nothing.</source>
+            <translation>아무것도 쓰기 전에 모든 파일을 체크섬으로 확인합니다. 가져오기는 아무것도 실행하지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Importing %1…</source>
+            <translation>%1 가져오는 중…</translation>
+        </message>
+        <message>
+            <source>Could not import the project: %1</source>
+            <translation>프로젝트를 가져오지 못했습니다: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Imported %n file(s) into %1</source>
+            <translation>
+                <numerusform>파일 %n개를 %1에 가져왔습니다</numerusform>
             </translation>
         </message>
         <message>
@@ -11713,6 +11885,14 @@ Max: %4</source>
             <translation>RYTE UI (*.ryui)</translation>
         </message>
         <message>
+            <source>Dev Studio: Export QML…</source>
+            <translation>Dev Studio: QML 내보내기…</translation>
+        </message>
+        <message>
+            <source>Open a UI design first</source>
+            <translation>먼저 UI 디자인을 여세요</translation>
+        </message>
+        <message>
             <source>Designer Studio: New Pixel Art…</source>
             <translation>Designer Studio: 새 픽셀 아트…</translation>
         </message>
@@ -11735,6 +11915,10 @@ Max: %4</source>
         <message>
             <source>Images (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)</source>
             <translation>이미지 (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)</translation>
+        </message>
+        <message>
+            <source>Pixel Studio, layers and frames (*.rypix)</source>
+            <translation>Pixel Studio, 레이어와 프레임 (*.rypix)</translation>
         </message>
     </context>
     <context>
@@ -12135,6 +12319,30 @@ Max: %4</source>
             <translation>캔버스에서 색 가져오기 (I)</translation>
         </message>
         <message>
+            <source>Select</source>
+            <translation>SELECT</translation>
+        </message>
+        <message>
+            <source>Drag a rectangle to select (M); a click clears it</source>
+            <translation>드래그해서 사각형 선택(M), 클릭하면 해제</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>이동</translation>
+        </message>
+        <message>
+            <source>Drag the selected pixels, or the whole layer (V)</source>
+            <translation>선택한 픽셀이나 레이어 전체를 끌어서 이동(V)</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Brush size; with a pen, pressure makes it thinner</source>
+            <translation>브러시 크기. 펜을 쓰면 압력에 따라 가늘어집니다</translation>
+        </message>
+        <message>
             <source>Colour</source>
             <translation>색</translation>
         </message>
@@ -12179,8 +12387,244 @@ Max: %4</source>
             <translation>다시 실행 (Ctrl+Shift+Z)</translation>
         </message>
         <message>
+            <source>Edit</source>
+            <translation>편집</translation>
+        </message>
+        <message>
+            <source>Selection, clipboard, flip, rotate and canvas size</source>
+            <translation>선택, 클립보드, 뒤집기, 회전, 캔버스 크기</translation>
+        </message>
+        <message>
+            <source>Select All</source>
+            <translation>모두 선택</translation>
+        </message>
+        <message>
+            <source>Deselect</source>
+            <translation>선택 해제</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+A</source>
+            <translation>Ctrl+Shift+A</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>복사</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>잘라내기</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>붙여넣기</translation>
+        </message>
+        <message>
+            <source>Delete Pixels</source>
+            <translation>픽셀 지우기</translation>
+        </message>
+        <message>
+            <source>Flip Horizontally</source>
+            <translation>좌우 뒤집기</translation>
+        </message>
+        <message>
+            <source>Flip Vertically</source>
+            <translation>상하 뒤집기</translation>
+        </message>
+        <message>
+            <source>Rotate 90° Clockwise</source>
+            <translation>시계 방향으로 90° 회전</translation>
+        </message>
+        <message>
+            <source>Rotating needs a square selection (or a square canvas).</source>
+            <translation>회전하려면 정사각형 선택 영역(또는 정사각형 캔버스)이 필요합니다.</translation>
+        </message>
+        <message>
+            <source>Canvas Size…</source>
+            <translation>캔버스 크기…</translation>
+        </message>
+        <message>
+            <source>Layers</source>
+            <translation>레이어</translation>
+        </message>
+        <message>
+            <source>Tick to show or hide; double-click to rename</source>
+            <translation>체크해서 보이기/숨기기, 더블클릭해서 이름 바꾸기</translation>
+        </message>
+        <message>
+            <source>New layer above</source>
+            <translation>위에 새 레이어</translation>
+        </message>
+        <message>
+            <source>No more layers fit (up to %1, and the whole picture within the size limit).</source>
+            <translation>레이어를 더 추가할 수 없습니다(최대 %1개, 전체 그림이 크기 제한 안이어야 함).</translation>
+        </message>
+        <message>
+            <source>Delete layer</source>
+            <translation>레이어 삭제</translation>
+        </message>
+        <message>
+            <source>Move layer up</source>
+            <translation>레이어 위로</translation>
+        </message>
+        <message>
+            <source>Move layer down</source>
+            <translation>레이어 아래로</translation>
+        </message>
+        <message>
+            <source>Normal</source>
+            <translation>보통</translation>
+        </message>
+        <message>
+            <source>Multiply</source>
+            <translation>곱하기</translation>
+        </message>
+        <message>
+            <source>Screen</source>
+            <translation>화면</translation>
+        </message>
+        <message>
+            <source>Overlay</source>
+            <translation>오버레이</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>더하기</translation>
+        </message>
+        <message>
+            <source>Darken</source>
+            <translation>어둡게</translation>
+        </message>
+        <message>
+            <source>Lighten</source>
+            <translation>밝게</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>불투명도</translation>
+        </message>
+        <message>
+            <source>Blend</source>
+            <translation>혼합</translation>
+        </message>
+        <message>
+            <source>Rename Layer</source>
+            <translation>레이어 이름 바꾸기</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>이름:</translation>
+        </message>
+        <message>
+            <source>Previous frame</source>
+            <translation>이전 프레임</translation>
+        </message>
+        <message>
+            <source>Next frame</source>
+            <translation>다음 프레임</translation>
+        </message>
+        <message>
+            <source>+ Frame</source>
+            <translation>+ 프레임</translation>
+        </message>
+        <message>
+            <source>Add a copy of this frame after it</source>
+            <translation>이 프레임의 복사본을 뒤에 추가</translation>
+        </message>
+        <message>
+            <source>No more frames fit (up to %1, and the whole picture within the size limit).</source>
+            <translation>프레임을 더 추가할 수 없습니다(최대 %1개, 전체 그림이 크기 제한 안이어야 함).</translation>
+        </message>
+        <message>
+            <source>− Frame</source>
+            <translation>− 프레임</translation>
+        </message>
+        <message>
+            <source>Delete this frame</source>
+            <translation>이 프레임 삭제</translation>
+        </message>
+        <message>
+            <source>Onion Skin</source>
+            <translation>어니언 스킨</translation>
+        </message>
+        <message>
+            <source>Show the previous frame faintly</source>
+            <translation>이전 프레임을 흐리게 표시</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>재생</translation>
+        </message>
+        <message>
+            <source>Play the frames</source>
+            <translation>프레임 재생</translation>
+        </message>
+        <message>
+            <source> fps</source>
+            <translation> fps</translation>
+        </message>
+        <message>
+            <source>Export Sprite Sheet…</source>
+            <translation>스프라이트 시트 내보내기…</translation>
+        </message>
+        <message>
+            <source>Every frame side by side in one PNG</source>
+            <translation>모든 프레임을 나란히 한 PNG로</translation>
+        </message>
+        <message>
+            <source>Export Sprite Sheet</source>
+            <translation>스프라이트 시트 내보내기</translation>
+        </message>
+        <message>
+            <source>Export GIF…</source>
+            <translation>GIF 내보내기…</translation>
+        </message>
+        <message>
+            <source>An animated GIF of every frame, looping</source>
+            <translation>모든 프레임을 반복 재생하는 애니메이션 GIF</translation>
+        </message>
+        <message>
             <source>%1×%2 px · zoom %3× · %4, %5</source>
             <translation>%1×%2 px · 확대 %3× · %4, %5</translation>
+        </message>
+        <message>
+            <source>Frame %1 / %2</source>
+            <translation>프레임 %1 / %2</translation>
+        </message>
+        <message>
+            <source>The pasted picture (%1×%2) is larger than the canvas; only the part that fits is pasted. Use Edit › Canvas Size… first to keep all of it.</source>
+            <translation>붙여 넣은 그림(%1×%2)이 캔버스보다 커서 들어가는 부분만 붙여 넣었습니다. 전부 넣으려면 먼저 편집 › 캔버스 크기…를 쓰세요.</translation>
+        </message>
+        <message>
+            <source>Canvas Size</source>
+            <translation>캔버스 크기</translation>
+        </message>
+        <message>
+            <source>Keep the picture centred (else at the top-left)</source>
+            <translation>그림을 가운데에 유지(아니면 왼쪽 위 기준)</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>너비</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>높이</translation>
+        </message>
+        <message>
+            <source>That size does not fit with this many layers and frames (up to %1 pixels in all).</source>
+            <translation>레이어와 프레임 수가 많아 그 크기는 넣을 수 없습니다(전체 최대 %1픽셀).</translation>
+        </message>
+        <message>
+            <source>Export GIF</source>
+            <translation>GIF 내보내기</translation>
+        </message>
+        <message>
+            <source>GIF image (*.gif)</source>
+            <translation>GIF 이미지 (*.gif)</translation>
+        </message>
+        <message>
+            <source>A GIF frame holds at most 255 colours, so some colours were merged. Half-transparent pixels became either solid or clear.</source>
+            <translation>GIF 프레임에는 최대 255색만 들어가서 일부 색이 합쳐졌습니다. 반투명 픽셀은 불투명하거나 투명하게 바뀌었습니다.</translation>
         </message>
         <message>
             <source>Untitled Pixel Art</source>
@@ -12207,8 +12651,32 @@ Max: %4</source>
             <translation>PNG 이미지 (*.png)</translation>
         </message>
         <message>
-            <source>Could not save %1</source>
-            <translation>%1을(를) 저장할 수 없습니다</translation>
+            <source>Layer %1</source>
+            <translation>레이어 %1</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>%1을(를) 저장하지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>the file is too large</source>
+            <translation>파일이 너무 큽니다</translation>
+        </message>
+        <message>
+            <source>Pixel Studio, layers and frames (*.rypix)</source>
+            <translation>Pixel Studio, 레이어와 프레임 (*.rypix)</translation>
+        </message>
+        <message>
+            <source>A PNG keeps only the visible layers of frame %1, flattened. Save the layers and frames as a .rypix file instead?</source>
+            <translation>PNG에는 프레임 %1의 보이는 레이어만 합쳐서 저장됩니다. 대신 레이어와 프레임을 .rypix 파일로 저장할까요?</translation>
+        </message>
+        <message>
+            <source>Save as .rypix</source>
+            <translation>.rypix로 저장</translation>
+        </message>
+        <message>
+            <source>Flatten to PNG</source>
+            <translation>PNG로 합치기</translation>
         </message>
         <message>
             <source>%1×%2 px · zoom %3×</source>
@@ -12220,6 +12688,189 @@ Max: %4</source>
         <message>
             <source>Drag to resize</source>
             <translation>끌어서 크기 조절</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProblemExplain</name>
+        <message>
+            <source>%1 (Python package)</source>
+            <translation>%1 (Python 패키지)</translation>
+        </message>
+        <message>
+            <source>%1 (Python standard library)</source>
+            <translation>%1 (Python 표준 라이브러리)</translation>
+        </message>
+        <message>
+            <source>%1 (npm package)</source>
+            <translation>%1 (npm 패키지)</translation>
+        </message>
+        <message>
+            <source>Qt (%1)</source>
+            <translation>Qt (%1)</translation>
+        </message>
+        <message>
+            <source>%1 (Rust crate)</source>
+            <translation>%1 (Rust 크레이트)</translation>
+        </message>
+        <message>
+            <source>%1 (Go module)</source>
+            <translation>%1 (Go 모듈)</translation>
+        </message>
+        <message>
+            <source>%1 (CMake dependency)</source>
+            <translation>%1 (CMake 의존성)</translation>
+        </message>
+        <message>
+            <source>%1 (Homebrew)</source>
+            <translation>%1 (Homebrew)</translation>
+        </message>
+        <message>
+            <source>the system SDK</source>
+            <translation>시스템 SDK</translation>
+        </message>
+        <message>
+            <source>%1 (Python project)</source>
+            <translation>%1 (Python 프로젝트)</translation>
+        </message>
+        <message>
+            <source>%1 (CMake project)</source>
+            <translation>%1 (CMake 프로젝트)</translation>
+        </message>
+        <message>
+            <source>%1 (Python package, not installed)</source>
+            <translation>%1 (Python 패키지, 설치 안 됨)</translation>
+        </message>
+        <message>
+            <source>Install it in the project's Python environment: python -m pip install %1 (or fix the module name in the import).</source>
+            <translation>프로젝트의 Python 환경에 설치하세요: python -m pip install %1 (또는 import의 모듈 이름을 고치세요).</translation>
+        </message>
+        <message>
+            <source>%1 has no %2: check the spelling, or the package version (python -m pip install -U %3).</source>
+            <translation>%1에 %2이(가) 없습니다. 철자나 패키지 버전을 확인하세요(python -m pip install -U %3).</translation>
+        </message>
+        <message>
+            <source>No file %1 next to this file: fix the path in the import.</source>
+            <translation>이 파일 옆에 %1 파일이 없습니다. import의 경로를 고치세요.</translation>
+        </message>
+        <message>
+            <source>%1 (npm package, not installed)</source>
+            <translation>%1 (npm 패키지, 설치 안 됨)</translation>
+        </message>
+        <message>
+            <source>Install it: npm install %1 (or fix the name in the import).</source>
+            <translation>설치하세요: npm install %1 (또는 import의 이름을 고치세요).</translation>
+        </message>
+        <message>
+            <source>Qt (Qt%1)</source>
+            <translation>Qt (Qt%1)</translation>
+        </message>
+        <message>
+            <source>Add the Qt module to the build: find_package(Qt6 REQUIRED COMPONENTS %1) and target_link_libraries(%2 PRIVATE Qt6::%1), then build again so the include paths are known.</source>
+            <translation>Qt 모듈을 빌드에 추가하세요: find_package(Qt6 REQUIRED COMPONENTS %1)와 target_link_libraries(%2 PRIVATE Qt6::%1). 그다음 다시 빌드하면 include 경로가 잡힙니다.</translation>
+        </message>
+        <message>
+            <source>the library that provides %1</source>
+            <translation>%1을(를) 제공하는 라이브러리</translation>
+        </message>
+        <message>
+            <source>Install that library and add it to the build (find_package / target_include_directories / target_link_libraries), or fix the #include name.</source>
+            <translation>그 라이브러리를 설치하고 빌드에 추가하거나(find_package / target_include_directories / target_link_libraries) #include 이름을 고치세요.</translation>
+        </message>
+        <message>
+            <source>%1 (CMake package, not found)</source>
+            <translation>%1 (CMake 패키지, 찾지 못함)</translation>
+        </message>
+        <message>
+            <source>Install %1 (Homebrew, apt, vcpkg…) or tell CMake where it is: -D%1_DIR=&lt;folder with %1Config.cmake&gt; or -DCMAKE_PREFIX_PATH=&lt;install folder&gt;.</source>
+            <translation>%1을(를) 설치하거나(Homebrew, apt, vcpkg…) CMake에 위치를 알려 주세요: -D%1_DIR=&lt;%1Config.cmake가 있는 폴더&gt; 또는 -DCMAKE_PREFIX_PATH=&lt;설치 폴더&gt;.</translation>
+        </message>
+        <message>
+            <source>%1 (Rust crate, not a dependency)</source>
+            <translation>%1 (Rust 크레이트, 의존성에 없음)</translation>
+        </message>
+        <message>
+            <source>Add it to Cargo.toml: cargo add %1 (or fix the path if it is a module of yours).</source>
+            <translation>Cargo.toml에 추가하세요: cargo add %1 (직접 만든 모듈이면 경로를 고치세요).</translation>
+        </message>
+        <message>
+            <source>%1 (Go package, not in go.mod)</source>
+            <translation>%1 (Go 패키지, go.mod에 없음)</translation>
+        </message>
+        <message>
+            <source>Add it: go get %1</source>
+            <translation>추가하세요: go get %1</translation>
+        </message>
+        <message>
+            <source>%1 (Java package, not on the class path)</source>
+            <translation>%1 (Java 패키지, 클래스 경로에 없음)</translation>
+        </message>
+        <message>
+            <source>Add the dependency that provides %1 to pom.xml or build.gradle, or fix the import.</source>
+            <translation>%1을(를) 제공하는 의존성을 pom.xml이나 build.gradle에 추가하거나 import를 고치세요.</translation>
+        </message>
+        <message>
+            <source>Package: %1</source>
+            <translation>패키지: %1</translation>
+        </message>
+        <message>
+            <source>Build target: %1</source>
+            <translation>빌드 타깃: %1</translation>
+        </message>
+        <message>
+            <source>Where: %1</source>
+            <translation>위치: %1</translation>
+        </message>
+        <message>
+            <source>Where: raised in %1%2</source>
+            <translation>위치: %1에서 발생%2</translation>
+        </message>
+        <message>
+            <source>Where: raised in %1</source>
+            <translation>위치: %1에서 발생</translation>
+        </message>
+        <message>
+            <source>Fix: %1</source>
+            <translation>고칠 곳: %1</translation>
+        </message>
+        <message>
+            <source>here — this is the line of your code that led to it; the library usually fails because of what is passed to it from here.</source>
+            <translation>여기 — 이 줄이 오류로 이어진 내 코드입니다. 라이브러리는 보통 여기서 넘긴 값 때문에 실패합니다.</translation>
+        </message>
+        <message>
+            <source>this file belongs to %1, not to your project; the cause is usually in how your code uses it.</source>
+            <translation>이 파일은 내 프로젝트가 아니라 %1에 속합니다. 원인은 보통 내 코드가 그것을 쓰는 방식에 있습니다.</translation>
+        </message>
+        <message>
+            <source>a library</source>
+            <translation>라이브러리</translation>
+        </message>
+        <message>
+            <source>Library %1 was not found when linking %2</source>
+            <translation>%2을(를) 링크할 때 라이브러리 %1을(를) 찾지 못했습니다</translation>
+        </message>
+        <message>
+            <source>Package: lib%1 (not installed, or not on the library path)</source>
+            <translation>패키지: lib%1 (설치 안 됐거나 라이브러리 경로에 없음)</translation>
+        </message>
+        <message>
+            <source>Fix: install it, or add its folder: target_link_directories(%1 PRIVATE &lt;folder&gt;) / CMAKE_PREFIX_PATH.</source>
+            <translation>고칠 곳: 설치하거나 폴더를 추가하세요: target_link_directories(%1 PRIVATE &lt;폴더&gt;) / CMAKE_PREFIX_PATH.</translation>
+        </message>
+        <message>
+            <source>Undefined symbols when linking %1: %2</source>
+            <translation>%1을(를) 링크할 때 정의되지 않은 심볼: %2</translation>
+        </message>
+        <message>
+            <source>Package: %1 · build target %2</source>
+            <translation>패키지: %1 · 빌드 타깃 %2</translation>
+        </message>
+        <message>
+            <source>Fix: link the library that defines them — target_link_libraries(%1 PRIVATE …) — or add the source file that defines them to this target.</source>
+            <translation>고칠 곳: 이 심볼을 정의한 라이브러리를 링크하거나(target_link_libraries(%1 PRIVATE …)), 정의한 소스 파일을 이 타깃에 추가하세요.</translation>
+        </message>
+        <message>
+            <source>Fix: here — this is the line of your code that led to it; the library usually fails because of what is passed to it from here.</source>
+            <translation>고칠 곳: 여기 — 이 줄이 오류로 이어진 내 코드입니다. 라이브러리는 보통 여기서 넘긴 값 때문에 실패합니다.</translation>
         </message>
     </context>
     <context>
@@ -12458,6 +13109,175 @@ Requires %1</source>
         <message>
             <source>Could not write the rebase plan</source>
             <translation>rebase 계획을 쓰지 못했습니다</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecoveryCenter</name>
+        <message>
+            <source>Snapshots of %1. Restoring saves the current state first, and never deletes files that came later.</source>
+            <translation>%1의 스냅샷입니다. 복원하면 현재 상태를 먼저 저장하며, 이후에 생긴 파일은 삭제하지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Create Checkpoint…</source>
+            <translation>체크포인트 만들기…</translation>
+        </message>
+        <message>
+            <source>Restore Selected Files</source>
+            <translation>선택한 파일 복원</translation>
+        </message>
+        <message>
+            <source>Restore Whole Project</source>
+            <translation>프로젝트 전체 복원</translation>
+        </message>
+        <message>
+            <source>Delete Snapshot</source>
+            <translation>스냅샷 삭제</translation>
+        </message>
+        <message>
+            <source>Check for Damage</source>
+            <translation>손상 검사</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>파일</translation>
+        </message>
+        <message>
+            <source>Change since the snapshot</source>
+            <translation>스냅샷 이후 변경</translation>
+        </message>
+        <message>
+            <source>%1 (snapshot ↔ now)</source>
+            <translation>%1 (스냅샷 ↔ 현재)</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>현재</translation>
+        </message>
+        <message>
+            <source>automatic</source>
+            <translation>자동</translation>
+        </message>
+        <message>
+            <source>checkpoint</source>
+            <translation>체크포인트</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s)</source>
+            <translation>
+                <numerusform>파일 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>No snapshots yet: Create Checkpoint saves the project as it is now.</source>
+            <translation>아직 스냅샷이 없습니다. 체크포인트 만들기로 지금 상태의 프로젝트를 저장하세요.</translation>
+        </message>
+        <message>
+            <source>Reading the project…</source>
+            <translation>프로젝트를 읽는 중…</translation>
+        </message>
+        <message>
+            <source>changed</source>
+            <translation>변경됨</translation>
+        </message>
+        <message>
+            <source>deleted since (can be restored)</source>
+            <translation>이후 삭제됨(복원 가능)</translation>
+        </message>
+        <message>
+            <source>new since (kept when restoring)</source>
+            <translation>이후 새로 생김(복원 시 유지)</translation>
+        </message>
+        <message>
+            <source>The project is the same as this snapshot.</source>
+            <translation>프로젝트가 이 스냅샷과 같습니다.</translation>
+        </message>
+        <message>
+            <source>%1 changed, %2 deleted, %3 new</source>
+            <translation>%1개 변경, %2개 삭제, %3개 새로 생김</translation>
+        </message>
+        <message>
+            <source>Create Checkpoint</source>
+            <translation>체크포인트 만들기</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>이름:</translation>
+        </message>
+        <message>
+            <source>Checkpoint</source>
+            <translation>체크포인트</translation>
+        </message>
+        <message>
+            <source>Saving a snapshot…</source>
+            <translation>스냅샷 저장 중…</translation>
+        </message>
+        <message>
+            <source>No snapshot was taken: %1</source>
+            <translation>스냅샷을 만들지 못했습니다: %1</translation>
+        </message>
+        <message>
+            <source>Saved "%1"</source>
+            <translation>"%1" 저장됨</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved "%1"; %n file(s) too large were left out.</source>
+            <translation>
+                <numerusform>"%1" 저장됨. 너무 큰 파일 %n개는 제외되었습니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Select changed or deleted files in the list first.</source>
+            <translation>먼저 목록에서 변경되거나 삭제된 파일을 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Put every file of "%1" back? The current state is saved as a snapshot first; files added since are kept.</source>
+            <translation>"%1"의 모든 파일을 되돌릴까요? 현재 상태는 먼저 스냅샷으로 저장되며, 이후에 추가된 파일은 유지됩니다.</translation>
+        </message>
+        <message numerus="yes">
+            <source>Put %n file(s) back as they were in "%1"? The current state is saved as a snapshot first.</source>
+            <translation>
+                <numerusform>파일 %n개를 "%1" 시점으로 되돌릴까요? 현재 상태는 먼저 스냅샷으로 저장됩니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>복원</translation>
+        </message>
+        <message>
+            <source>Restoring…</source>
+            <translation>복원 중…</translation>
+        </message>
+        <message numerus="yes">
+            <source>Restored %n file(s). The state before is kept as a snapshot.</source>
+            <translation>
+                <numerusform>파일 %n개를 복원했습니다. 이전 상태는 스냅샷으로 보관됩니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Delete the snapshot "%1"? It can't be restored afterwards; your project files are not touched.</source>
+            <translation>스냅샷 "%1"을(를) 삭제할까요? 삭제 후에는 복원할 수 없으며, 프로젝트 파일은 그대로 유지됩니다.</translation>
+        </message>
+        <message>
+            <source>Could not delete the snapshot.</source>
+            <translation>스냅샷을 삭제할 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Checking…</source>
+            <translation>검사 중…</translation>
+        </message>
+        <message>
+            <source>All snapshot data is intact.</source>
+            <translation>모든 스냅샷 데이터가 온전합니다.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n stored file(s) are damaged; restoring them will be refused.</source>
+            <translation>
+                <numerusform>저장된 파일 %n개가 손상되어 복원이 거부됩니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Recovery Center</source>
+            <translation>복구 센터</translation>
         </message>
     </context>
     <context>
@@ -15611,6 +16431,38 @@ alice@example.com, bob@test.com
         <message>
             <source>Single-File Mode</source>
             <translation>단일 파일 모드</translation>
+        </message>
+        <message>
+            <source>Automatic Snapshots</source>
+            <translation>자동 스냅샷</translation>
+        </message>
+        <message>
+            <source>When a .ryproj project opens, save a snapshot for the Recovery Center (at most once an hour). Snapshots live in the project's .ryte/snapshots folder, which is kept out of Git.</source>
+            <translation>.ryproj 프로젝트를 열 때 복구 센터용 스냅샷을 저장합니다(최대 1시간에 한 번). 스냅샷은 Git에서 제외되는 프로젝트의 .ryte/snapshots 폴더에 저장됩니다.</translation>
+        </message>
+        <message>
+            <source>Automatic Snapshots to Keep</source>
+            <translation>보관할 자동 스냅샷 수</translation>
+        </message>
+        <message>
+            <source>Older automatic snapshots are removed; checkpoints you made are never removed.</source>
+            <translation>오래된 자동 스냅샷은 삭제되며, 직접 만든 체크포인트는 삭제되지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Largest File in a Snapshot (MB)</source>
+            <translation>스냅샷 최대 파일 크기(MB)</translation>
+        </message>
+        <message>
+            <source>Bigger files are left out of snapshots.</source>
+            <translation>이보다 큰 파일은 스냅샷에서 제외됩니다.</translation>
+        </message>
+        <message>
+            <source>Largest Project for Snapshots (MB)</source>
+            <translation>스냅샷 최대 프로젝트 크기(MB)</translation>
+        </message>
+        <message>
+            <source>A project bigger than this is not snapshotted.</source>
+            <translation>이보다 큰 프로젝트는 스냅샷을 만들지 않습니다.</translation>
         </message>
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
@@ -20925,6 +21777,10 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>태블릿 820×1180</translation>
         </message>
         <message>
+            <source>Custom…</source>
+            <translation>사용자 지정…</translation>
+        </message>
+        <message>
             <source>Screen size</source>
             <translation>화면 크기</translation>
         </message>
@@ -20945,6 +21801,90 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>화면을 독립 HTML 페이지로 저장</translation>
         </message>
         <message>
+            <source>Export QML…</source>
+            <translation>QML 내보내기…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a Qt Quick (QML) file, anchors included</source>
+            <translation>화면을 Qt Quick(QML) 파일로 저장(고정 포함)</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>정렬</translation>
+        </message>
+        <message>
+            <source>Line up the selected elements; one element lines up with the screen</source>
+            <translation>선택한 요소를 정렬합니다. 하나만 선택하면 화면에 맞춥니다</translation>
+        </message>
+        <message>
+            <source>Left Edges</source>
+            <translation>왼쪽 가장자리</translation>
+        </message>
+        <message>
+            <source>Horizontal Centres</source>
+            <translation>가로 가운데</translation>
+        </message>
+        <message>
+            <source>Right Edges</source>
+            <translation>오른쪽 가장자리</translation>
+        </message>
+        <message>
+            <source>Top Edges</source>
+            <translation>위쪽 가장자리</translation>
+        </message>
+        <message>
+            <source>Vertical Centres</source>
+            <translation>세로 가운데</translation>
+        </message>
+        <message>
+            <source>Bottom Edges</source>
+            <translation>아래쪽 가장자리</translation>
+        </message>
+        <message>
+            <source>Distribute Horizontally</source>
+            <translation>가로로 균등 배치</translation>
+        </message>
+        <message>
+            <source>Distribute Vertically</source>
+            <translation>세로로 균등 배치</translation>
+        </message>
+        <message>
+            <source>Select three or more elements to distribute.</source>
+            <translation>균등 배치하려면 요소를 3개 이상 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>배치</translation>
+        </message>
+        <message>
+            <source>Place the selected elements in a row, a column or a grid</source>
+            <translation>선택한 요소를 가로·세로·격자로 나열합니다</translation>
+        </message>
+        <message>
+            <source>In a Row…</source>
+            <translation>가로로 나열…</translation>
+        </message>
+        <message>
+            <source>In a Column…</source>
+            <translation>세로로 나열…</translation>
+        </message>
+        <message>
+            <source>In a Grid…</source>
+            <translation>격자로 나열…</translation>
+        </message>
+        <message>
+            <source>Select two or more elements to arrange.</source>
+            <translation>나열하려면 요소를 2개 이상 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Gap (px):</source>
+            <translation>간격(px):</translation>
+        </message>
+        <message>
+            <source>Columns:</source>
+            <translation>열 수:</translation>
+        </message>
+        <message>
             <source>Left</source>
             <translation>왼쪽</translation>
         </message>
@@ -20955,6 +21895,30 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         <message>
             <source>Right</source>
             <translation>오른쪽</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>없음</translation>
+        </message>
+        <message>
+            <source>Stretch</source>
+            <translation>늘이기</translation>
+        </message>
+        <message>
+            <source>What the element keeps when the screen gets wider or narrower</source>
+            <translation>화면 너비가 바뀔 때 요소가 유지할 기준</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>위쪽</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>아래쪽</translation>
+        </message>
+        <message>
+            <source>What the element keeps when the screen gets taller or shorter</source>
+            <translation>화면 높이가 바뀔 때 요소가 유지할 기준</translation>
         </message>
         <message>
             <source>Name</source>
@@ -21005,6 +21969,18 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>테두리 색</translation>
         </message>
         <message>
+            <source>Gradient to</source>
+            <translation>그라데이션 끝 색</translation>
+        </message>
+        <message>
+            <source>Gradient angle</source>
+            <translation>그라데이션 각도</translation>
+        </message>
+        <message>
+            <source>Shadow blur</source>
+            <translation>그림자 흐림</translation>
+        </message>
+        <message>
             <source>Border width</source>
             <translation>테두리 두께</translation>
         </message>
@@ -21021,8 +21997,20 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>회전</translation>
         </message>
         <message>
+            <source>Anchor (horizontal)</source>
+            <translation>고정 (가로)</translation>
+        </message>
+        <message>
+            <source>Anchor (vertical)</source>
+            <translation>고정 (세로)</translation>
+        </message>
+        <message>
             <source>Colour</source>
             <translation>색</translation>
+        </message>
+        <message>
+            <source>Gradient Colour</source>
+            <translation>그라데이션 색</translation>
         </message>
         <message>
             <source> copy</source>
@@ -21031,6 +22019,14 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         <message>
             <source>Ctrl+D</source>
             <translation>Ctrl+D</translation>
+        </message>
+        <message>
+            <source>Screen Size</source>
+            <translation>화면 크기</translation>
+        </message>
+        <message>
+            <source>Width × height (px):</source>
+            <translation>너비 × 높이(px):</translation>
         </message>
         <message>
             <source>Export HTML</source>
@@ -21051,6 +22047,22 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         <message>
             <source>Images (*.png *.jpg *.jpeg *.gif *.webp *.svg)</source>
             <translation>이미지 (*.png *.jpg *.jpeg *.gif *.webp *.svg)</translation>
+        </message>
+        <message>
+            <source>Custom: %1×%2</source>
+            <translation>사용자 지정: %1×%2</translation>
+        </message>
+        <message>
+            <source>Add…</source>
+            <translation>추가…</translation>
+        </message>
+        <message>
+            <source>Export QML</source>
+            <translation>QML 내보내기</translation>
+        </message>
+        <message>
+            <source>QML file (*.qml)</source>
+            <translation>QML 파일 (*.qml)</translation>
         </message>
         <message>
             <source>UI Designer</source>
@@ -21170,6 +22182,10 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         <message>
             <source>Restore Last Session</source>
             <translation>이전 작업 복원</translation>
+        </message>
+        <message>
+            <source>Recovery Center</source>
+            <translation>복구 센터</translation>
         </message>
         <message>
             <source>New File…</source>

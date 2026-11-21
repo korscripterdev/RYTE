@@ -98,6 +98,9 @@ WelcomePage::WelcomePage(QWidget *parent)
 	auto *restore = linkButton(QStringLiteral("restart"), tr("Restore Last Session"), content);
 	root->addWidget(restore, 0, Qt::AlignLeft);
 	connect(restore, &QPushButton::clicked, this, [this] { emit runCommand(QStringLiteral("Workspace: Restore Last Session")); });
+	auto *recovery = linkButton(QStringLiteral("shield"), tr("Recovery Center"), content);
+	root->addWidget(recovery, 0, Qt::AlignLeft);
+	connect(recovery, &QPushButton::clicked, this, [this] { emit runCommand(QStringLiteral("Workspace: Recovery Center")); });
 	auto *newFile = linkButton(QStringLiteral("file"), tr("New File…"), content);
 	auto *openFile = linkButton(QStringLiteral("file-code"), tr("Open File…"), content);
 	auto *openFolder = linkButton(QStringLiteral("folder-open"), tr("Open Folder…"), content);

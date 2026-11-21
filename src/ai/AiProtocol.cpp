@@ -1,5 +1,7 @@
 #include "ai/AiProtocol.h"
 
+#include <QRegularExpression>
+
 #include <QJsonDocument>
 
 #include <utility>
@@ -39,7 +41,7 @@ Provider providerFromJson(const QJsonObject &o)
 	while (p.baseUrl.endsWith(QLatin1Char('/'))) {
 		p.baseUrl.chop(1);
 	}
-	p.model = o.value(QStringLiteral("model")).toString();
+	p.model = o.value(QStringLiteral("model")).toString().trimmed(); // a pasted name can bring a line break
 	p.keyEnv = o.value(QStringLiteral("keyEnv")).toString();
 	p.needsKey = o.value(QStringLiteral("needsKey")).toBool(true);
 	return p;
@@ -52,7 +54,7 @@ QJsonObject providerToJson(const Provider &p)
 		{ QStringLiteral("name"), p.name },
 		{ QStringLiteral("kind"), p.kind == Kind::Anthropic ? QStringLiteral("anthropic") : QStringLiteral("openai") },
 		{ QStringLiteral("baseUrl"), p.baseUrl },
-		{ QStringLiteral("model"), p.model },
+		{ QStringLiteral("model"), p.model.trimmed() },
 		{ QStringLiteral("keyEnv"), p.keyEnv },
 	};
 	if (!p.needsKey) {
@@ -377,6 +379,38 @@ QString answerText(Kind kind, const QByteArray &body, bool *refused)
 		return text;
 	}
 	return content.toString();
+}
+
+bool looksLikeApiKey(const QString &text)
+{
+	// Known key prefixes (OpenAI, Anthropic, Google, xAI, NVIDIA, Groq, Hugging Face, Replicate, Perplexity).
+	static const QRegularExpression prefixed(QStringLiteral("^(sk-|AIza|AQ\\.|xai-|nvapi-|gsk_|hf_|r8_|pplx-)[A-Za-z0-9_\\-.]{16,}$"));
+	if (prefixed.match(text).hasMatch()) {
+		return true;
+	}
+	// Otherwise a long token mixing upper case, lower case and digits, with no path or tag
+	// separators: model names are lower case ("gpt-4o", "anthropic/claude-…", "llama3:8b").
+	if (text.size() < 30 || text.contains(QLatin1Char('/')) || text.contains(QLatin1Char(':')) || text.contains(QLatin1Char(' '))) {
+		return false;
+	}
+	bool upper = false, lower = false, digit = false;
+	for (const QChar c : text) {
+		upper = upper || c.isUpper();
+		lower = lower || c.isLower();
+		digit = digit || c.isDigit();
+	}
+	// Mixed-case model names are word lists ("Meta-Llama-3.1-70B-Instruct"); keys have few separators.
+	return upper && lower && digit && text.count(QLatin1Char('-')) + text.count(QLatin1Char('.')) <= 2;
+}
+
+QString suggestedModel(const QString &error)
+{
+	// "… is no longer available. Please update your code to use models/gemini-3.5-flash-lite …",
+	// "… has been deprecated, use gpt-4o instead": the replacement a provider names. Model IDs hold a digit.
+	static const QRegularExpression re(QStringLiteral(R"re((?:\buse|\btry|switch to|migrate to)\s+(?:the\s+)?(?:model\s+)?[`'"]?(?:models/)?([A-Za-z][\w.\-]*\d[\w.\-]*?)[`'"]?(?=[\s,;)]|\.(?:\s|$)|$))re"),
+		QRegularExpression::CaseInsensitiveOption);
+	const QRegularExpressionMatch m = re.match(error);
+	return m.hasMatch() ? m.captured(1) : QString();
 }
 
 } // namespace Ai

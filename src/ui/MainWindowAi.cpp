@@ -11,6 +11,8 @@
 #include "core/Workspace.h"
 #include "editor/CodeEditor.h"
 #include "editor/CodeEditorTab.h"
+#include "studio/PixelEditor.h"
+#include "studio/UiDesigner.h"
 #include "ui/ActivityBar.h"
 #include "ui/FileActions.h"
 #include "ui/Toast.h"
@@ -24,6 +26,7 @@
 #include <QMessageBox>
 #include <QStackedWidget>
 #include <QStandardPaths>
+#include <QPointer>
 #include <QTimer>
 
 void MainWindow::setupAi()
@@ -41,6 +44,21 @@ void MainWindow::setupAi()
 			c.file = code->filePath();
 			c.language = code->editor()->language().name;
 			c.selection = code->editor()->textCursor().selectedText().replace(QChar::ParagraphSeparator, QLatin1Char('\n'));
+		}
+		EditorTab *tab = currentTab();
+		c.studio = studioOf(tab);
+		if (auto *ui = qobject_cast<UiDesigner *>(tab)) {
+			c.studioContext = ui->aiContext();
+			QPointer<UiDesigner> target(ui);
+			c.applyUi = [target](const QJsonObject &changes, bool dryRun, QStringList *summary, QString *error) {
+				if (!target) {
+					*error = QStringLiteral("The UI design was closed.");
+					return false;
+				}
+				return target->applyAiChanges(changes, dryRun, summary, error);
+			};
+		} else if (auto *pixel = qobject_cast<PixelEditor *>(tab)) {
+			c.studioContext = pixel->aiContext();
 		}
 		return c;
 	});

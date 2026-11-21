@@ -3,6 +3,7 @@
 #include "core/Env.h"
 #include "editor/Languages.h"
 
+#include <QDateTime>
 #include <QDir>
 #include <QDirIterator>
 #include <QFile>
@@ -37,14 +38,31 @@ QString findCompileCommandsDir(const QString &root)
 	if (QFileInfo::exists(root + QStringLiteral("/compile_commands.json"))) {
 		return {};
 	}
+	// Several builds (debug, release, a preset per platform) each write one. The first one found was
+	// arbitrary, and a build without tests left the test files with no flags: clangd then guessed
+	// and reported missing Qt headers. Take the most complete one, then the newest.
+	QString best;
+	qsizetype bestCount = -1;
+	QDateTime bestTime;
 	QDirIterator it(root + QStringLiteral("/build"), { QStringLiteral("compile_commands.json") }, QDir::Files, QDirIterator::Subdirectories);
 	while (it.hasNext()) {
 		const QString path = it.next();
-		if (!path.contains(QLatin1String("/_deps/"))) {
-			return QFileInfo(path).absolutePath();
+		if (path.contains(QLatin1String("/_deps/"))) {
+			continue;
+		}
+		QFile f(path);
+		if (!f.open(QIODevice::ReadOnly)) {
+			continue;
+		}
+		const qsizetype count = f.read(256LL * 1024 * 1024).count("\"file\"");
+		const QDateTime time = QFileInfo(path).lastModified();
+		if (count > bestCount || (count == bestCount && time > bestTime)) {
+			best = QFileInfo(path).absolutePath();
+			bestCount = count;
+			bestTime = time;
 		}
 	}
-	return {};
+	return best;
 }
 
 QString platformTag()

@@ -1,6 +1,7 @@
 #include "studio/PixelOps.h"
 
 #include <QList>
+#include <QPainter>
 
 namespace PixelOps {
 
@@ -71,6 +72,70 @@ QImage blank(int width, int height)
 	QImage image(qBound(1, width, 4096), qBound(1, height, 4096), QImage::Format_ARGB32);
 	image.fill(Qt::transparent);
 	return image;
+}
+
+QList<QPoint> brush(const QList<QPoint> &points, int size)
+{
+	if (size <= 1) {
+		return points;
+	}
+	QList<QPoint> out;
+	out.reserve(points.size() * size * size);
+	const int from = -(size - 1) / 2;
+	for (const QPoint &p : points) {
+		for (int dy = 0; dy < size; ++dy) {
+			for (int dx = 0; dx < size; ++dx) {
+				out << QPoint(p.x() + from + dx, p.y() + from + dy);
+			}
+		}
+	}
+	return out;
+}
+
+void clear(QImage &image, QRect area)
+{
+	area &= image.rect();
+	for (int y = area.top(); y <= area.bottom(); ++y) {
+		for (int x = area.left(); x <= area.right(); ++x) {
+			image.setPixel(x, y, qRgba(0, 0, 0, 0));
+		}
+	}
+}
+
+void flip(QImage &image, QRect area, bool horizontal)
+{
+	area &= image.rect();
+	const QImage part = image.copy(area); // by hand: QImage::flipped needs Qt 6.9, RYTE builds with 6.7
+	for (int y = 0; y < part.height(); ++y) {
+		for (int x = 0; x < part.width(); ++x) {
+			const int sx = horizontal ? part.width() - 1 - x : x;
+			const int sy = horizontal ? y : part.height() - 1 - y;
+			image.setPixel(area.left() + x, area.top() + y, part.pixel(sx, sy));
+		}
+	}
+}
+
+bool rotate90(QImage &image, QRect area)
+{
+	area &= image.rect();
+	if (area.isEmpty() || area.width() != area.height()) {
+		return false;
+	}
+	const QImage part = image.copy(area);
+	const int n = area.width();
+	for (int y = 0; y < n; ++y) {
+		for (int x = 0; x < n; ++x) {
+			// Clockwise: the left column becomes the top row.
+			image.setPixel(area.left() + n - 1 - y, area.top() + x, part.pixel(x, y));
+		}
+	}
+	return true;
+}
+
+void stamp(QImage &image, const QImage &source, QPoint at)
+{
+	QPainter p(&image);
+	p.drawImage(at, source);
 }
 
 } // namespace PixelOps

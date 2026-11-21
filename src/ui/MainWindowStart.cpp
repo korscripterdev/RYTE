@@ -10,7 +10,10 @@
 #include "core/Keybindings.h"
 #include "core/Settings.h"
 #include "core/Workspace.h"
+#include "project/RecoveryCenter.h"
+#include "project/RyPack.h"
 #include "project/RyProject.h"
+#include "project/Snapshots.h"
 #include "theme/ThemeManager.h"
 #include "ui/CommandPalette.h"
 #include "ui/MainWindowPanels.h"
@@ -28,15 +31,21 @@
 #include <QFormLayout>
 #include <QInputDialog>
 #include <QLabel>
+#include <QLocale>
+#include <QMessageBox>
 #include <QMenu>
 #include <QPointer>
 #include <QProcess>
 #include <QPushButton>
+#include <QRegularExpression>
 #include <QSettings>
 #include <QSpinBox>
 #include <QStackedWidget>
 #include <QTabWidget>
 #include <QUrl>
+#include <QDateTime>
+#include <QtConcurrent>
+#include <QTimer>
 #include <QUrlQuery>
 #include <QVBoxLayout>
 
@@ -84,6 +93,14 @@ void applyKeyPreset(const QString &preset)
 	}
 }
 
+Snapshots::Limits snapshotLimits()
+{
+	Snapshots::Limits limits;
+	limits.maxFileBytes = qint64(qMax(1, Settings::intValue("snapshots.maxFileMB"))) * 1024 * 1024;
+	limits.maxTotalBytes = qint64(qMax(1, Settings::intValue("snapshots.maxProjectMB"))) * 1024 * 1024;
+	return limits;
+}
+
 } // namespace
 
 void MainWindow::buildStartCommands(QMenu *file, QMenu *view, QMenu *help)
@@ -98,6 +115,9 @@ void MainWindow::buildStartCommands(QMenu *file, QMenu *view, QMenu *help)
 	addCommand(file, QT_TR_NOOP("Workspace: Restore Last Session"), QKeySequence(), [this] {
 		restoreSession(true); // even when Restore Session is off
 	}, QStringLiteral("restart"));
+	addCommand(file, QT_TR_NOOP("Workspace: Recovery Center"), QKeySequence(), [this] { openRecoveryCenter(); }, QStringLiteral("restart"));
+	addCommand(file, QT_TR_NOOP("Workspace: Export Project as .rypack…"), QKeySequence(), [this] { exportRyPack(); }, QStringLiteral("package"));
+	addCommand(file, QT_TR_NOOP("Workspace: Import .rypack…"), QKeySequence(), [this] { importRyPack(); }, QStringLiteral("package"));
 	addCommand(file, QT_TR_NOOP("Project: Create .ryproj for This Folder"), QKeySequence(), [this] { createProjectFileForFolder(); }, QStringLiteral("file-code"));
 	addCommand(file, QT_TR_NOOP("Leave Single-File Mode"), QKeySequence(), [this] { leaveSingleFileMode(); });
 	addCommand(view, QT_TR_NOOP("RYTE Launcher…"), QKeySequence(tr("Ctrl+Alt+Shift+T")), [this] { openLauncher(); }, QStringLiteral("search"));
@@ -242,6 +262,7 @@ void MainWindow::openProjectFile(const QString &path)
 	m_projectFile = QFileInfo(path).absoluteFilePath();
 	m_projectName = m.name;
 	updateLayoutButtons();
+	QTimer::singleShot(5000, this, &MainWindow::autoSnapshot);
 	for (const QString &w : r.warnings) {
 		appendOutput(QStringLiteral("[%1] %2").arg(QFileInfo(path).fileName(), w));
 	}
@@ -256,6 +277,156 @@ void MainWindow::openProjectFile(const QString &path)
 	}
 }
 
+void MainWindow::openRecoveryCenter()
+{
+	if (m_root.isEmpty()) {
+		notify(tr("Open a project or folder first"), Toast::Warning);
+		return;
+	}
+	for (EditorTab *tab : allTabs()) {
+		if (auto *center = qobject_cast<RecoveryCenter *>(tab)) {
+			if (QTabWidget *g = groupOf(center)) {
+				g->setCurrentWidget(center);
+			}
+			center->reload();
+			return;
+		}
+	}
+	auto *center = new RecoveryCenter(m_root, m_activeGroup);
+	connect(center, &RecoveryCenter::diffRequested, this,
+		[this](const QString &t, const QString &ll, const QString &lt, const QString &p, const QString &rl, const QString &rt) { openDiff(t, ll, lt, p, rl, rt, false); });
+	connect(center, &RecoveryCenter::message, this, [this](const QString &text, bool error) { notify(text, error ? Toast::Warning : Toast::Success); });
+	addTab(center);
+}
+
+void MainWindow::autoSnapshot()
+{
+	// Projects (.ryproj) only, at most once an hour, off the UI thread.
+	if (m_projectFile.isEmpty() || m_root.isEmpty() || !Settings::boolValue("snapshots.auto")) {
+		return;
+	}
+	const QList<Snapshots::Snapshot> existing = Snapshots::list(m_root);
+	for (const Snapshots::Snapshot &s : existing) {
+		if (s.automatic) {
+			if (s.time.secsTo(QDateTime::currentDateTime()) < 3600) {
+				return;
+			}
+			break;
+		}
+	}
+	const QString root = m_root;
+	const Snapshots::Limits limits = snapshotLimits();
+	const int keep = qMax(1, Settings::intValue("snapshots.keepAutomatic"));
+	(void)QtConcurrent::run([root, limits, keep] {
+		QString error;
+		if (!Snapshots::create(root, QStringLiteral("Opened"), true, limits, &error).id.isEmpty()) {
+			Snapshots::prune(root, keep);
+		}
+	});
+}
+
+void MainWindow::exportRyPack()
+{
+	if (m_root.isEmpty()) {
+		notify(tr("Open a project or folder first"), Toast::Warning);
+		return;
+	}
+	const QString root = m_root;
+	const RyPack::Plan plan = RyPack::plan(root);
+	if (plan.files.isEmpty()) {
+		notify(tr("There are no files to pack"), Toast::Warning);
+		return;
+	}
+	// Show what goes in (and what stays out) before anything is written.
+	QMessageBox box(QMessageBox::Question, tr("Export Project"),
+		tr("Pack %n file(s) (%1) from %2?", nullptr, int(plan.files.size())).arg(QLocale().formattedDataSize(plan.totalBytes), QDir::toNativeSeparators(root)),
+		QMessageBox::Ok | QMessageBox::Cancel, this);
+	QString info = tr("Git data, build output, dependency folders, links and snapshots are not included.");
+	if (!plan.excluded.isEmpty()) {
+		info += QStringLiteral("\n\n") + tr("Left out because they look like secrets:") + QStringLiteral("\n") + plan.excluded.mid(0, 12).join(QLatin1Char('\n'));
+	}
+	box.setInformativeText(info);
+	box.setDetailedText(plan.files.join(QLatin1Char('\n')));
+	if (box.exec() != QMessageBox::Ok) {
+		return;
+	}
+	const QString name = m_projectName.isEmpty() ? QFileInfo(root).fileName() : m_projectName;
+	const QString path = QFileDialog::getSaveFileName(this, tr("Export Project"), QDir(QFileInfo(root).absolutePath()).filePath(name + QStringLiteral(".rypack")),
+		tr("RYTE Pack (*.rypack)"));
+	if (path.isEmpty()) {
+		return;
+	}
+	notify(tr("Packing %1…").arg(QFileInfo(path).fileName()));
+	const QStringList files = plan.files;
+	QtConcurrent::run([root, files, path, name] {
+		QString error;
+		return RyPack::write(root, files, path, name, &error) ? QString() : error;
+	}).then(this, [this, path](const QString &error) {
+		if (error.isEmpty()) {
+			notify(tr("Saved %1").arg(QDir::toNativeSeparators(path)), Toast::Success);
+		} else {
+			notify(tr("Could not export the project: %1").arg(error), Toast::Error);
+		}
+	});
+}
+
+void MainWindow::importRyPack(const QString &given)
+{
+	const QString pack = given.isEmpty() ? QFileDialog::getOpenFileName(this, tr("Import Project"), QDir::homePath(), tr("RYTE Pack (*.rypack)")) : given;
+	if (pack.isEmpty()) {
+		return;
+	}
+	const Snapshots::Limits limits = snapshotLimits();
+	RyPack::Manifest m;
+	QString error;
+	if (!RyPack::readManifest(pack, limits, &m, &error)) {
+		notify(tr("Could not open %1: %2").arg(QFileInfo(pack).fileName(), error), Toast::Error);
+		return;
+	}
+	const QString parent = QFileDialog::getExistingDirectory(this, tr("Choose Where to Put the Project"), QFileInfo(pack).absolutePath());
+	if (parent.isEmpty()) {
+		return;
+	}
+	// The project's name as a folder name: no separators, no leading dots.
+	QString folder = m.name;
+	folder.replace(QRegularExpression(QStringLiteral(R"([\\/:*?"<>|\x00-\x1f])")), QStringLiteral("_"));
+	folder = folder.trimmed();
+	while (folder.startsWith(QLatin1Char('.'))) {
+		folder.remove(0, 1);
+	}
+	if (folder.isEmpty()) {
+		folder = QFileInfo(pack).completeBaseName();
+	}
+	const QString target = QDir(parent).filePath(folder);
+	const QStringList replaced = RyPack::conflicts(m, target);
+	QString question = tr("Import %n file(s) (%1) into %2?", nullptr, int(m.files.size())).arg(QLocale().formattedDataSize(m.totalBytes), QDir::toNativeSeparators(target));
+	if (!replaced.isEmpty()) {
+		question += QStringLiteral("\n\n") + tr("%n file(s) already there will be replaced.", nullptr, int(replaced.size()));
+	}
+	QMessageBox box(replaced.isEmpty() ? QMessageBox::Question : QMessageBox::Warning, tr("Import Project"), question, QMessageBox::Ok | QMessageBox::Cancel, this);
+	box.setInformativeText(tr("Every file is checked against its checksum before anything is written. Importing runs nothing."));
+	if (!replaced.isEmpty()) {
+		box.setDetailedText(replaced.join(QLatin1Char('\n')));
+	}
+	if (box.exec() != QMessageBox::Ok) {
+		return;
+	}
+	notify(tr("Importing %1…").arg(QFileInfo(pack).fileName()));
+	QtConcurrent::run([pack, target, limits] { return RyPack::extract(pack, target, limits); }).then(this, [this, target](const RyPack::ImportResult &r) {
+		if (!r.ok) {
+			notify(tr("Could not import the project: %1").arg(r.error), Toast::Error);
+			return;
+		}
+		notify(tr("Imported %n file(s) into %1", nullptr, int(r.written.size())).arg(QDir::toNativeSeparators(target)), Toast::Success);
+		const QStringList projects = QDir(target).entryList({ QStringLiteral("*.ryproj") }, QDir::Files);
+		if (projects.size() == 1) {
+			openProjectFile(QDir(target).filePath(projects.first()));
+		} else {
+			openFolder(target);
+		}
+	});
+}
+
 void MainWindow::readProjectManifest(const QString &path)
 {
 	m_projectFile.clear();
@@ -264,6 +435,7 @@ void MainWindow::readProjectManifest(const QString &path)
 	if (!path.isEmpty() && RyProject::load(path, &m).ok) {
 		m_projectFile = path;
 		m_projectName = m.name;
+		QTimer::singleShot(5000, this, &MainWindow::autoSnapshot);
 	}
 	updateLayoutButtons();
 }
@@ -348,7 +520,8 @@ bool MainWindow::shouldStartSingleFile(const QStringList &paths) const
 		return false;
 	}
 	const QFileInfo fi(paths.first());
-	if (!fi.isFile() || Workspace::isWorkspaceFile(fi.absoluteFilePath()) || RyProject::isProjectFile(fi.absoluteFilePath())) {
+	if (!fi.isFile() || Workspace::isWorkspaceFile(fi.absoluteFilePath()) || RyProject::isProjectFile(fi.absoluteFilePath())
+		|| fi.suffix().compare(QLatin1String("rypack"), Qt::CaseInsensitive) == 0) {
 		return false;
 	}
 	for (EditorTab *tab : allTabs()) {

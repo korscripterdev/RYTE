@@ -42,7 +42,11 @@ ryte_add_test(tst_project SOURCES
 	${RYTE_SRC}/core/EditorConfig.cpp
 	${RYTE_SRC}/core/Tasks.cpp
 	${RYTE_SRC}/debug/LaunchConfig.cpp
-	${RYTE_SRC}/project/RyProject.cpp)
+	${RYTE_SRC}/project/RyProject.cpp
+	${RYTE_SRC}/project/Snapshots.cpp
+	${RYTE_SRC}/project/RyPack.cpp
+	${RYTE_SRC}/core/ProblemMatchers.cpp
+	${RYTE_SRC}/core/ProblemExplain.cpp)
 
 ryte_add_test(tst_github SOURCES
 	${RYTE_SRC}/git/GitHub.cpp
@@ -98,5 +102,6 @@ ryte_add_test(tst_assets SOURCES
 	${RYTE_SRC}/web/ShaderSource.cpp
 	${RYTE_SRC}/reverse/CompilerOutput.cpp
 	${RYTE_SRC}/studio/PixelOps.cpp
+	${RYTE_SRC}/studio/PixelDoc.cpp
 	${RYTE_SRC}/studio/UiDocument.cpp
 	LIBS Qt6::Gui)

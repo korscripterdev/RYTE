@@ -4,6 +4,7 @@
 #include "ai/AiChangesView.h"
 #include "ai/AiSuggestModel.h"
 #include "ai/McpClient.h"
+#include "core/Secrets.h"
 #include "core/Settings.h"
 #include "theme/ThemeManager.h"
 #include "ui/ReadableBrowser.h"
@@ -20,6 +21,8 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
+#include <QSaveFile>
+#include <QInputDialog>
 #include <QMenu>
 #include <QMessageBox>
 #include <QPlainTextEdit>
@@ -83,6 +86,7 @@ AiChatPanel::AiChatPanel(QWidget *parent)
 	auto *header = new QHBoxLayout;
 	auto *title = new QLabel(tr("AI CHAT"), m_main);
 	title->setObjectName(QStringLiteral("PanelTitle"));
+	m_title = title;
 	const auto button = [this](const char *icon, const QString &tip) {
 		auto *b = new QToolButton(m_main);
 		b->setIcon(RYTE_THEME.icon(QString::fromLatin1(icon)));
@@ -127,6 +131,13 @@ AiChatPanel::AiChatPanel(QWidget *parent)
 	m_stack->addWidget(m_history);
 	m_stack->addWidget(m_changes);
 	m_stack->addWidget(m_terminals);
+	m_historyFilter = new QLineEdit(m_main);
+	m_historyFilter->setPlaceholderText(tr("Search chats"));
+	m_historyFilter->setClearButtonEnabled(true);
+	m_historyFilter->hide();
+	connect(m_historyFilter, &QLineEdit::textChanged, this, &AiChatPanel::showHistory);
+	connect(m_stack, &QStackedWidget::currentChanged, this, [this] { m_historyFilter->setVisible(m_stack->currentWidget() == m_history); });
+	layout->addWidget(m_historyFilter);
 	layout->addWidget(m_stack, 1);
 
 	m_slash = new QListWidget(m_main);
@@ -201,6 +212,9 @@ AiChatPanel::AiChatPanel(QWidget *parent)
 	connect(m_provider, &QComboBox::activated, this, &AiChatPanel::providerChanged);
 	connect(m_model->lineEdit(), &QLineEdit::editingFinished, this, [this] {
 		Ai::Provider p = Ai::provider(m_provider->currentData().toString());
+		if (rescueApiKey(m_model->currentText().trimmed())) {
+			return;
+		}
 		if (p.model != m_model->currentText().trimmed()) {
 			p.model = m_model->currentText().trimmed();
 			Ai::saveProvider(p);
@@ -241,7 +255,25 @@ AiChatPanel::AiChatPanel(QWidget *parent)
 		setBusy(false);
 		if (error.contains(QLatin1String("API key"))) {
 			emit setApiKeyRequested(m_provider->currentData().toString());
+			return;
 		}
+		// The provider refused the model: offer the one it names, else point at the list.
+		const bool refused = error.contains(QLatin1String("(HTTP 400)")) || error.contains(QLatin1String("(HTTP 404)"));
+		if (!refused || !error.contains(QLatin1String("model"), Qt::CaseInsensitive)) {
+			return;
+		}
+		Ai::Provider p = Ai::provider(m_provider->currentData().toString());
+		const QString suggested = Ai::suggestedModel(error);
+		if (!suggested.isEmpty() && suggested != p.model
+			&& QMessageBox::question(this, tr("Model Not Available"), tr("%1 suggests the model %2 instead of %3. Use %2?").arg(p.name, suggested, p.model),
+				   QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes) == QMessageBox::Yes) {
+			p.model = suggested;
+			Ai::saveProvider(p);
+			m_model->setEditText(suggested);
+			note(tr("Now using %1. Send your message again.").arg(suggested));
+			return;
+		}
+		note(tr("Check the model ID: press the list button next to the model box to see the models %1 offers.").arg(p.name));
 	});
 	connect(&McpManager::instance(), &McpManager::changed, this, [this] {
 		int ready = 0;
@@ -298,14 +330,29 @@ void AiChatPanel::providerChanged()
 
 void AiChatPanel::fetchModels()
 {
+	// A key in the model box: move it to the keychain first, then the list can be fetched with it.
+	const QString typed = m_model->currentText().trimmed();
+	if (Ai::looksLikeApiKey(typed)) {
+		rescueApiKey(typed);
+	}
 	const Ai::Provider p = Ai::provider(m_provider->currentData().toString());
+	// Without a key the provider only answers with an authentication error; say what is missing.
+	if (p.needsKey && Ai::apiKey(p).isEmpty()) {
+		m_status->setText(tr("No API key for %1").arg(p.name));
+		note(QStringLiteral("⚠ ") + QCoreApplication::translate("Ai", "No API key for %1. Use AI: Set API Key… or set %2.").arg(p.name, p.keyEnv));
+		emit setApiKeyRequested(p.id);
+		return;
+	}
 	m_status->setText(tr("Asking %1 for its models…").arg(p.name));
 	m_client.listModels(p, [this, id = p.id](const QStringList &models, const QString &error) {
 		if (m_provider->currentData().toString() != id) {
 			return;
 		}
 		if (!error.isEmpty()) {
+			// The status line is short: the whole answer goes into the chat, where it can be read.
 			m_status->setText(tr("Could not list models: %1").arg(error.left(120)));
+			m_status->setToolTip(error);
+			note(QStringLiteral("⚠ ") + tr("Could not list models: %1").arg(error));
 			return;
 		}
 		const QString typed = m_model->currentText();
@@ -313,6 +360,7 @@ void AiChatPanel::fetchModels()
 		m_model->addItems(models);
 		m_model->setEditText(typed);
 		m_status->setText(tr("%n model(s)", nullptr, int(models.size())));
+		m_status->setToolTip(QString());
 		m_model->showPopup();
 	});
 }
@@ -544,6 +592,24 @@ QString AiChatPanel::systemPrompt() const
 			s += QStringLiteral("\nSelected in it:\n```\n%1\n```").arg(c.selection.left(20000));
 		}
 	}
+	if (c.studio == QLatin1String("dev")) {
+		s += QStringLiteral("\n\nThe user is in RYTE's Dev Studio (UI Designer: a screen of positioned elements: text, button, box, input, image).");
+		if (c.applyUi) {
+			s += QStringLiteral(" To change the screen, call ui_apply with a change set; the user sees the list of changes before it is applied, and can undo it."
+								" Element properties: kind, name, x, y, width, height, text, color, background, gradientTo, gradientAngle (CSS degrees),"
+								" borderColor, borderWidth, radius, fontSize, fontWeight, fontFamily, opacity, rotation, align (left/center/right), shadowBlur,"
+								" shadowColor, shadowY, anchorX (left/right/center/stretch), anchorY (top/bottom/center/stretch: what the element keeps when"
+								" the screen size changes). Colours are #RRGGBB or #AARRGGBB.");
+		} else {
+			s += QStringLiteral(" No UI design is open, so you cannot change one; suggest opening or creating one.");
+		}
+	} else if (c.studio == QLatin1String("designer")) {
+		s += QStringLiteral("\n\nThe user is in RYTE's Designer Studio (Pixel Studio: pixel art with pencil, eraser, line, fill, picker, palette, mirror)."
+							" You cannot change the image yourself: explain, plan palettes, frames and steps instead, and never claim you edited it.");
+	}
+	if (!c.studioContext.isEmpty()) {
+		s += QStringLiteral("\nWhat is open in the Studio:\n```json\n%1\n```").arg(c.studioContext.left(30000));
+	}
 	if (!m_skills.isEmpty() && Settings::boolValue("ai.chat.tools")) {
 		s += QStringLiteral("\n\nSkills you can load with the load_skill tool when a task matches:");
 		for (const AiSkills::Skill &sk : m_skills) {
@@ -589,8 +655,45 @@ QList<Ai::Tool> AiChatPanel::tools() const
 		t.append({ QStringLiteral("load_skill"), QStringLiteral("Load a skill's instructions (SKILL.md) and the list of its files."),
 			schema({ { QStringLiteral("name"), prop("string", QStringLiteral("The skill's name")) } }, { QStringLiteral("name") }) });
 	}
+	if (m_context && m_context().applyUi) {
+		t.append({ QStringLiteral("ui_apply"),
+			QStringLiteral("Change the open UI design in Dev Studio. The user approves the listed changes; they can be undone in one step."),
+			schema({ { QStringLiteral("add"), QJsonObject { { QStringLiteral("type"), QStringLiteral("array") }, { QStringLiteral("description"), QStringLiteral("New elements (objects with kind and properties)") },
+												 { QStringLiteral("items"), QJsonObject { { QStringLiteral("type"), QStringLiteral("object") } } } } },
+					   { QStringLiteral("update"), QJsonObject { { QStringLiteral("type"), QStringLiteral("array") }, { QStringLiteral("description"), QStringLiteral("Changes: objects with the element's id (or name) and the properties to set") },
+													{ QStringLiteral("items"), QJsonObject { { QStringLiteral("type"), QStringLiteral("object") } } } } },
+					   { QStringLiteral("remove"), QJsonObject { { QStringLiteral("type"), QStringLiteral("array") }, { QStringLiteral("description"), QStringLiteral("Ids or names of elements to delete") },
+													{ QStringLiteral("items"), QJsonObject { { QStringLiteral("type"), QStringLiteral("string") } } } } },
+					   { QStringLiteral("screen"), QJsonObject { { QStringLiteral("type"), QStringLiteral("object") }, { QStringLiteral("description"), QStringLiteral("width, height, background of the screen") } } } },
+				{}) });
+	}
 	t += McpManager::instance().tools();
 	return t;
+}
+
+bool AiChatPanel::rescueApiKey(const QString &text)
+{
+	if (!Ai::looksLikeApiKey(text)) {
+		return false;
+	}
+	Ai::Provider p = Ai::provider(m_provider->currentData().toString());
+	// A key typed into the model box would be sent as the model name, and kept in settings.json.
+	const auto answer = QMessageBox::question(this, tr("API Key in the Model Box"),
+		tr("This looks like an API key, not a model name. Move it to the %1 as the key of %2, and clear the model box?")
+			.arg(Secrets::storeName(), p.name),
+		QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes);
+	if (answer != QMessageBox::Yes) {
+		return false;
+	}
+	if (!Secrets::set(Ai::keychainName(p), text)) {
+		note(QStringLiteral("⚠ ") + tr("Could not save the key in the %1.").arg(Secrets::storeName()));
+		return true;
+	}
+	p.model.clear();
+	Ai::saveProvider(p); // the key leaves settings.json
+	m_model->setEditText(QString());
+	note(tr("Saved the API key for %1. Now choose a model: type its name or press the list button.").arg(p.name));
+	return true;
 }
 
 void AiChatPanel::startRequest()
@@ -598,6 +701,10 @@ void AiChatPanel::startRequest()
 	reloadSkills();
 	Ai::Provider p = Ai::provider(m_provider->currentData().toString());
 	p.model = m_model->currentText().trimmed();
+	if (rescueApiKey(p.model)) {
+		setBusy(false);
+		return;
+	}
 	QList<Ai::Message> sent;
 	for (const Ai::Message &m : std::as_const(m_messages)) {
 		if (m.role != QLatin1String("note")) {
@@ -686,6 +793,27 @@ void AiChatPanel::runTool(const Ai::ToolCall &call, std::function<void(QString, 
 	const auto ask = [this](const QString &title, const QString &text) {
 		return QMessageBox::question(this, title, text, QMessageBox::Yes | QMessageBox::No, QMessageBox::No) == QMessageBox::Yes;
 	};
+	if (call.name == QLatin1String("ui_apply")) {
+		const Context c = m_context ? m_context() : Context();
+		QStringList summary;
+		QString error;
+		if (!c.applyUi || !c.applyUi(a, true, &summary, &error)) {
+			done(c.applyUi ? QStringLiteral("Not applied: %1").arg(error) : QStringLiteral("No UI design is open."), true);
+			return;
+		}
+		// The change is undoable in the designer, so only "Ask every time" asks.
+		if (Settings::stringValue("ai.permissions.editFile") == QLatin1String("ask")
+			&& !ask(tr("AI wants to change the screen"), tr("Apply these changes?\n\n• %1").arg(summary.join(QStringLiteral("\n• "))))) {
+			done(QStringLiteral("The user declined these changes."), true);
+			return;
+		}
+		if (!c.applyUi(a, false, &summary, &error)) {
+			done(QStringLiteral("Not applied: %1").arg(error), true);
+			return;
+		}
+		done(QStringLiteral("Applied:\n- %1").arg(summary.join(QStringLiteral("\n- "))), false);
+		return;
+	}
 	if (call.name == QLatin1String("load_skill")) {
 		for (const AiSkills::Skill &s : std::as_const(m_skills)) {
 			if (s.name == a.value(QStringLiteral("name")).toString()) {
@@ -861,13 +989,25 @@ void AiChatPanel::save()
 	if (title.isEmpty()) {
 		return;
 	}
+	bool renamed = false;
+	{
+		// A name the user gave the chat stays.
+		QFile old(chatsDir() + QLatin1Char('/') + m_chatId + QStringLiteral(".json"));
+		if (old.open(QIODevice::ReadOnly)) {
+			const QJsonObject before = QJsonDocument::fromJson(old.readAll()).object();
+			if (before.value(QStringLiteral("renamed")).toBool()) {
+				title = before.value(QStringLiteral("title")).toString(title);
+				renamed = true;
+			}
+		}
+	}
 	QJsonArray messages;
 	for (const Ai::Message &m : std::as_const(m_messages)) {
 		messages.append(Ai::messageToJson(m));
 	}
 	const QJsonObject o { { QStringLiteral("title"), title }, { QStringLiteral("provider"), m_provider->currentData().toString() },
 		{ QStringLiteral("model"), m_model->currentText() }, { QStringLiteral("updated"), QDateTime::currentDateTime().toString(Qt::ISODate) },
-		{ QStringLiteral("messages"), messages } };
+		{ QStringLiteral("studio"), m_studio }, { QStringLiteral("renamed"), renamed }, { QStringLiteral("messages"), messages } };
 	QDir().mkpath(chatsDir());
 	QFile f(chatsDir() + QLatin1Char('/') + m_chatId + QStringLiteral(".json"));
 	if (f.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
@@ -878,24 +1018,60 @@ void AiChatPanel::save()
 void AiChatPanel::showHistory()
 {
 	m_history->clear();
+	// This Studio's chats (older chats have no Studio: they belong to Code), matching the search.
+	const QString query = m_historyFilter->text().trimmed();
+	int shown = 0;
 	const QFileInfoList files = QDir(chatsDir()).entryInfoList({ QStringLiteral("*.json") }, QDir::Files, QDir::Time);
 	for (const QFileInfo &info : files) {
 		QFile f(info.absoluteFilePath());
 		if (!f.open(QIODevice::ReadOnly)) {
 			continue;
 		}
-		const QJsonObject o = QJsonDocument::fromJson(f.readAll()).object();
+		const QByteArray data = f.readAll();
+		const QJsonObject o = QJsonDocument::fromJson(data).object();
+		if (o.value(QStringLiteral("studio")).toString(QStringLiteral("code")) != m_studio) {
+			continue;
+		}
+		if (!query.isEmpty() && !QString::fromUtf8(data).contains(query, Qt::CaseInsensitive)) {
+			continue;
+		}
 		auto *item = new QListWidgetItem(QStringLiteral("%1\n%2 · %3").arg(o.value(QStringLiteral("title")).toString(),
 											 QLocale().toString(info.lastModified(), QLocale::ShortFormat), o.value(QStringLiteral("model")).toString()),
 			m_history);
 		item->setData(Qt::UserRole, info.absoluteFilePath());
+		++shown;
 	}
-	if (files.isEmpty()) {
-		auto *item = new QListWidgetItem(tr("No saved chats yet."), m_history);
+	if (shown == 0) {
+		auto *item = new QListWidgetItem(query.isEmpty() ? tr("No saved chats yet.") : tr("No chat contains “%1”.").arg(query), m_history);
 		item->setFlags(Qt::NoItemFlags);
 	}
 	m_history->setContextMenuPolicy(Qt::ActionsContextMenu);
 	if (m_history->actions().isEmpty()) {
+		auto *rename = new QAction(tr("Rename Chat…"), m_history);
+		connect(rename, &QAction::triggered, this, [this] {
+			QListWidgetItem *item = m_history->currentItem();
+			const QString path = item ? item->data(Qt::UserRole).toString() : QString();
+			QFile f(path);
+			if (path.isEmpty() || !f.open(QIODevice::ReadOnly)) {
+				return;
+			}
+			QJsonObject o = QJsonDocument::fromJson(f.readAll()).object();
+			f.close();
+			bool ok = false;
+			const QString name = QInputDialog::getText(this, tr("Rename Chat"), tr("Name:"), QLineEdit::Normal, o.value(QStringLiteral("title")).toString(), &ok).trimmed();
+			if (!ok || name.isEmpty()) {
+				return;
+			}
+			o.insert(QStringLiteral("title"), name.left(200));
+			o.insert(QStringLiteral("renamed"), true);
+			QSaveFile out(path);
+			if (out.open(QIODevice::WriteOnly)) {
+				out.write(QJsonDocument(o).toJson(QJsonDocument::Compact));
+				out.commit();
+			}
+			showHistory();
+		});
+		m_history->addAction(rename);
 		auto *remove = new QAction(tr("Delete Chat"), m_history);
 		connect(remove, &QAction::triggered, this, [this] {
 			if (QListWidgetItem *item = m_history->currentItem(); item && !item->data(Qt::UserRole).toString().isEmpty()) {
@@ -908,6 +1084,27 @@ void AiChatPanel::showHistory()
 		m_history->addAction(remove);
 	}
 	m_stack->setCurrentWidget(m_history);
+}
+
+void AiChatPanel::setStudio(const QString &studio)
+{
+	if (studio == m_studio || m_client.busy()) {
+		return; // an answer still streaming stays with the chat that asked
+	}
+	save();
+	m_studioChats.insert(m_studio, m_chatId);
+	m_studio = studio;
+	const QString names[] = { tr("AI CHAT"), tr("AI CHAT · DEV STUDIO"), tr("AI CHAT · DESIGNER STUDIO") };
+	m_title->setText(studio == QLatin1String("dev") ? names[1] : studio == QLatin1String("designer") ? names[2] : names[0]);
+	const QString path = chatsDir() + QLatin1Char('/') + m_studioChats.value(studio) + QStringLiteral(".json");
+	if (m_studioChats.contains(studio) && QFileInfo::exists(path)) {
+		openChat(path);
+	} else {
+		newChat();
+	}
+	if (m_stack->currentWidget() == m_history) {
+		showHistory();
+	}
 }
 
 void AiChatPanel::openChat(const QString &path)

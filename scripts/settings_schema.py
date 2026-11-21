@@ -385,6 +385,10 @@ S("quickOpen.maxFiles", "int", 30000, "Quick Open File Limit", "Maximum number o
 
 # ---------------------------------------------------------------------------
 category("Workbench")
+S("snapshots.auto", "bool", True, "Automatic Snapshots", "When a .ryproj project opens, save a snapshot for the Recovery Center (at most once an hour). Snapshots live in the project's .ryte/snapshots folder, which is kept out of Git.")
+S("snapshots.keepAutomatic", "int", 20, "Automatic Snapshots to Keep", "Older automatic snapshots are removed; checkpoints you made are never removed.", min=1, max=1000)
+S("snapshots.maxFileMB", "int", 200, "Largest File in a Snapshot (MB)", "Bigger files are left out of snapshots.", min=1, max=100000)
+S("snapshots.maxProjectMB", "int", 2048, "Largest Project for Snapshots (MB)", "A project bigger than this is not snapshotted.", min=1, max=1000000)
 S("workbench.singleFileMode", "bool", True, "Single-File Mode", "Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).")
 S("workbench.startupEditor", "enum", "welcomePage", "Startup", "What RYTE shows when it starts without files. Workspace Home is the start page (new project, open, recent projects); Last Project reopens the last folder and files even when Restore Session is off; Code Studio starts in an empty editor; Chosen Project opens Startup Project.",
   options=[("welcomePage", "Workspace Home"), ("lastProject", "Last Project"), ("none", "Code Studio"), ("newUntitledFile", "New untitled file"), ("project", "Chosen Project")])

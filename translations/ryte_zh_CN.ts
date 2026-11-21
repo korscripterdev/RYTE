@@ -8,6 +8,14 @@
             <translation>请先为 %1 选择模型(输入名称或按列表按钮)。</translation>
         </message>
         <message>
+            <source>The model box of %1 holds an API key, not a model name. Put the key in AI: Set API Key… and type a model name (press the list button to see them).</source>
+            <translation>%1 的模型框里是 API 密钥，而不是模型名称。请把密钥放到“AI：设置 API 密钥…”中，并输入模型名称（按列表按钮可查看）。</translation>
+        </message>
+        <message>
+            <source>“%1” is a display name, not a model ID: IDs have no spaces (for example gemini-2.5-flash, gpt-4o-mini, claude-sonnet-4-5). Press the list button next to the model box to pick one %2 offers.</source>
+            <translation>“%1”是显示名称，不是模型 ID：ID 中没有空格（例如 gemini-2.5-flash, gpt-4o-mini, claude-sonnet-4-5）。请按模型框旁的列表按钮，选择 %2 提供的模型。</translation>
+        </message>
+        <message>
             <source>No API key for %1. Use AI: Set API Key… or set %2.</source>
             <translation>%1 没有 API 密钥。请使用 AI: 设置 API 密钥… 或设置 %2。</translation>
         </message>
@@ -235,6 +243,10 @@ Undo them anyway?</source>
             <translation>列出提供方的模型</translation>
         </message>
         <message>
+            <source>Search chats</source>
+            <translation>搜索聊天</translation>
+        </message>
+        <message>
             <source>Ask anything · / for commands and skills · Enter sends, Shift+Enter new line</source>
             <translation>随便问 · / 调出命令和技能 · Enter 发送，Shift+Enter 换行</translation>
         </message>
@@ -251,8 +263,28 @@ Undo them anyway?</source>
             <translation>已停止</translation>
         </message>
         <message>
+            <source>Model Not Available</source>
+            <translation>模型不可用</translation>
+        </message>
+        <message>
+            <source>%1 suggests the model %2 instead of %3. Use %2?</source>
+            <translation>%1 建议使用模型 %2 代替 %3。要改用 %2 吗？</translation>
+        </message>
+        <message>
+            <source>Now using %1. Send your message again.</source>
+            <translation>现在使用 %1。请重新发送消息。</translation>
+        </message>
+        <message>
+            <source>Check the model ID: press the list button next to the model box to see the models %1 offers.</source>
+            <translation>请检查模型 ID：按模型框旁的列表按钮可查看 %1 提供的模型。</translation>
+        </message>
+        <message>
             <source>MCP: %1/%2 ready</source>
             <translation>MCP: %1/%2 就绪</translation>
+        </message>
+        <message>
+            <source>No API key for %1</source>
+            <translation>%1 没有 API 密钥</translation>
         </message>
         <message>
             <source>Asking %1 for its models…</source>
@@ -341,6 +373,30 @@ Undo them anyway?</source>
             <translation>没有 MCP 服务器。请在 设置 › AI › MCP 服务器 中添加。</translation>
         </message>
         <message>
+            <source>API Key in the Model Box</source>
+            <translation>模型框中是 API 密钥</translation>
+        </message>
+        <message>
+            <source>This looks like an API key, not a model name. Move it to the %1 as the key of %2, and clear the model box?</source>
+            <translation>这看起来是 API 密钥，而不是模型名称。要把它作为 %2 的密钥移到%1，并清空模型框吗？</translation>
+        </message>
+        <message>
+            <source>Could not save the key in the %1.</source>
+            <translation>无法将密钥保存到 %1。</translation>
+        </message>
+        <message>
+            <source>Saved the API key for %1. Now choose a model: type its name or press the list button.</source>
+            <translation>已保存 %1 的 API 密钥。现在请选择模型：输入名称或按列表按钮。</translation>
+        </message>
+        <message>
+            <source>AI CHAT · DEV STUDIO</source>
+            <translation>AI 聊天 · DEV 工作室</translation>
+        </message>
+        <message>
+            <source>AI CHAT · DESIGNER STUDIO</source>
+            <translation>AI 聊天 · 设计师工作室</translation>
+        </message>
+        <message>
             <source>Markdown (*.md)</source>
             <translation>Markdown (*.md)</translation>
         </message>
@@ -355,6 +411,18 @@ Undo them anyway?</source>
         <message>
             <source>Using %1…</source>
             <translation>正在使用 %1…</translation>
+        </message>
+        <message>
+            <source>AI wants to change the screen</source>
+            <translation>AI 想要更改界面</translation>
+        </message>
+        <message>
+            <source>Apply these changes?
+
+• %1</source>
+            <translation>应用这些更改？
+
+• %1</translation>
         </message>
         <message>
             <source>AI wants to read outside the folder</source>
@@ -405,6 +473,22 @@ Undo them anyway?</source>
         <message>
             <source>No saved chats yet.</source>
             <translation>还没有保存的聊天。</translation>
+        </message>
+        <message>
+            <source>No chat contains “%1”.</source>
+            <translation>没有包含“%1”的聊天。</translation>
+        </message>
+        <message>
+            <source>Rename Chat…</source>
+            <translation>重命名聊天…</translation>
+        </message>
+        <message>
+            <source>Rename Chat</source>
+            <translation>重命名聊天</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>名称：</translation>
         </message>
         <message>
             <source>Delete Chat</source>
@@ -11481,6 +11565,18 @@ Max: %4</source>
             <translation>Workspace：恢复上次会话</translation>
         </message>
         <message>
+            <source>Workspace: Recovery Center</source>
+            <translation>工作区：恢复中心</translation>
+        </message>
+        <message>
+            <source>Workspace: Export Project as .rypack…</source>
+            <translation>工作区：将项目导出为 .rypack…</translation>
+        </message>
+        <message>
+            <source>Workspace: Import .rypack…</source>
+            <translation>工作区：导入 .rypack…</translation>
+        </message>
+        <message>
             <source>Project: Create .ryproj for This Folder</source>
             <translation>项目：为此文件夹创建 .ryproj</translation>
         </message>
@@ -11538,6 +11634,82 @@ Max: %4</source>
             <source>This project lists %n plugin(s). Nothing was installed or run; add them from Extensions if you trust the project.</source>
             <translation>
                 <numerusform>此项目列出了 %n 个插件。未安装或运行任何内容；如果信任此项目，请从扩展中添加。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Open a project or folder first</source>
+            <translation>请先打开项目或文件夹</translation>
+        </message>
+        <message>
+            <source>There are no files to pack</source>
+            <translation>没有可打包的文件</translation>
+        </message>
+        <message>
+            <source>Export Project</source>
+            <translation>导出项目</translation>
+        </message>
+        <message numerus="yes">
+            <source>Pack %n file(s) (%1) from %2?</source>
+            <translation>
+                <numerusform>从 %2 打包 %n 个文件（%1）？</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Git data, build output, dependency folders, links and snapshots are not included.</source>
+            <translation>不包含 Git 数据、构建输出、依赖文件夹、链接和快照。</translation>
+        </message>
+        <message>
+            <source>Left out because they look like secrets:</source>
+            <translation>因看起来像机密信息而排除：</translation>
+        </message>
+        <message>
+            <source>RYTE Pack (*.rypack)</source>
+            <translation>RYTE 包 (*.rypack)</translation>
+        </message>
+        <message>
+            <source>Packing %1…</source>
+            <translation>正在打包 %1…</translation>
+        </message>
+        <message>
+            <source>Could not export the project: %1</source>
+            <translation>无法导出项目：%1</translation>
+        </message>
+        <message>
+            <source>Import Project</source>
+            <translation>导入项目</translation>
+        </message>
+        <message>
+            <source>Choose Where to Put the Project</source>
+            <translation>选择放置项目的位置</translation>
+        </message>
+        <message numerus="yes">
+            <source>Import %n file(s) (%1) into %2?</source>
+            <translation>
+                <numerusform>将 %n 个文件（%1）导入到 %2？</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s) already there will be replaced.</source>
+            <translation>
+                <numerusform>已存在的 %n 个文件将被替换。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Every file is checked against its checksum before anything is written. Importing runs nothing.</source>
+            <translation>写入任何内容前，会用校验和检查每个文件。导入不会运行任何东西。</translation>
+        </message>
+        <message>
+            <source>Importing %1…</source>
+            <translation>正在导入 %1…</translation>
+        </message>
+        <message>
+            <source>Could not import the project: %1</source>
+            <translation>无法导入项目：%1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Imported %n file(s) into %1</source>
+            <translation>
+                <numerusform>已将 %n 个文件导入到 %1</numerusform>
             </translation>
         </message>
         <message>
@@ -11713,6 +11885,14 @@ Max: %4</source>
             <translation>RYTE UI (*.ryui)</translation>
         </message>
         <message>
+            <source>Dev Studio: Export QML…</source>
+            <translation>Dev Studio：导出 QML…</translation>
+        </message>
+        <message>
+            <source>Open a UI design first</source>
+            <translation>请先打开 UI 设计</translation>
+        </message>
+        <message>
             <source>Designer Studio: New Pixel Art…</source>
             <translation>Designer Studio：新建像素画…</translation>
         </message>
@@ -11735,6 +11915,10 @@ Max: %4</source>
         <message>
             <source>Images (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)</source>
             <translation>图片 (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)</translation>
+        </message>
+        <message>
+            <source>Pixel Studio, layers and frames (*.rypix)</source>
+            <translation>Pixel Studio，图层和帧 (*.rypix)</translation>
         </message>
     </context>
     <context>
@@ -12135,6 +12319,30 @@ Max: %4</source>
             <translation>从画布取色 (I)</translation>
         </message>
         <message>
+            <source>Select</source>
+            <translation>SELECT</translation>
+        </message>
+        <message>
+            <source>Drag a rectangle to select (M); a click clears it</source>
+            <translation>拖动以框选 (M)；单击取消</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>移动</translation>
+        </message>
+        <message>
+            <source>Drag the selected pixels, or the whole layer (V)</source>
+            <translation>拖动所选像素或整个图层 (V)</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Brush size; with a pen, pressure makes it thinner</source>
+            <translation>画笔大小；使用手写笔时压力越小越细</translation>
+        </message>
+        <message>
             <source>Colour</source>
             <translation>颜色</translation>
         </message>
@@ -12179,8 +12387,244 @@ Max: %4</source>
             <translation>重做 (Ctrl+Shift+Z)</translation>
         </message>
         <message>
+            <source>Edit</source>
+            <translation>编辑</translation>
+        </message>
+        <message>
+            <source>Selection, clipboard, flip, rotate and canvas size</source>
+            <translation>选区、剪贴板、翻转、旋转和画布大小</translation>
+        </message>
+        <message>
+            <source>Select All</source>
+            <translation>全选</translation>
+        </message>
+        <message>
+            <source>Deselect</source>
+            <translation>取消选择</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+A</source>
+            <translation>Ctrl+Shift+A</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>复制</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>剪切</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>粘贴</translation>
+        </message>
+        <message>
+            <source>Delete Pixels</source>
+            <translation>删除像素</translation>
+        </message>
+        <message>
+            <source>Flip Horizontally</source>
+            <translation>水平翻转</translation>
+        </message>
+        <message>
+            <source>Flip Vertically</source>
+            <translation>垂直翻转</translation>
+        </message>
+        <message>
+            <source>Rotate 90° Clockwise</source>
+            <translation>顺时针旋转 90°</translation>
+        </message>
+        <message>
+            <source>Rotating needs a square selection (or a square canvas).</source>
+            <translation>旋转需要正方形选区（或正方形画布）。</translation>
+        </message>
+        <message>
+            <source>Canvas Size…</source>
+            <translation>画布大小…</translation>
+        </message>
+        <message>
+            <source>Layers</source>
+            <translation>图层</translation>
+        </message>
+        <message>
+            <source>Tick to show or hide; double-click to rename</source>
+            <translation>勾选以显示或隐藏；双击以重命名</translation>
+        </message>
+        <message>
+            <source>New layer above</source>
+            <translation>在上方新建图层</translation>
+        </message>
+        <message>
+            <source>No more layers fit (up to %1, and the whole picture within the size limit).</source>
+            <translation>无法再添加图层（最多 %1 个，且整个图像须在大小限制内）。</translation>
+        </message>
+        <message>
+            <source>Delete layer</source>
+            <translation>删除图层</translation>
+        </message>
+        <message>
+            <source>Move layer up</source>
+            <translation>上移图层</translation>
+        </message>
+        <message>
+            <source>Move layer down</source>
+            <translation>下移图层</translation>
+        </message>
+        <message>
+            <source>Normal</source>
+            <translation>常规</translation>
+        </message>
+        <message>
+            <source>Multiply</source>
+            <translation>正片叠底</translation>
+        </message>
+        <message>
+            <source>Screen</source>
+            <translation>屏幕</translation>
+        </message>
+        <message>
+            <source>Overlay</source>
+            <translation>叠加</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>相加</translation>
+        </message>
+        <message>
+            <source>Darken</source>
+            <translation>变暗</translation>
+        </message>
+        <message>
+            <source>Lighten</source>
+            <translation>变亮</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>不透明度</translation>
+        </message>
+        <message>
+            <source>Blend</source>
+            <translation>混合</translation>
+        </message>
+        <message>
+            <source>Rename Layer</source>
+            <translation>重命名图层</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>名称：</translation>
+        </message>
+        <message>
+            <source>Previous frame</source>
+            <translation>上一帧</translation>
+        </message>
+        <message>
+            <source>Next frame</source>
+            <translation>下一帧</translation>
+        </message>
+        <message>
+            <source>+ Frame</source>
+            <translation>+ 帧</translation>
+        </message>
+        <message>
+            <source>Add a copy of this frame after it</source>
+            <translation>在此帧之后添加它的副本</translation>
+        </message>
+        <message>
+            <source>No more frames fit (up to %1, and the whole picture within the size limit).</source>
+            <translation>无法再添加帧（最多 %1 个，且整个图像须在大小限制内）。</translation>
+        </message>
+        <message>
+            <source>− Frame</source>
+            <translation>− 帧</translation>
+        </message>
+        <message>
+            <source>Delete this frame</source>
+            <translation>删除此帧</translation>
+        </message>
+        <message>
+            <source>Onion Skin</source>
+            <translation>洋葱皮</translation>
+        </message>
+        <message>
+            <source>Show the previous frame faintly</source>
+            <translation>淡淡地显示上一帧</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>播放</translation>
+        </message>
+        <message>
+            <source>Play the frames</source>
+            <translation>播放帧</translation>
+        </message>
+        <message>
+            <source> fps</source>
+            <translation> fps</translation>
+        </message>
+        <message>
+            <source>Export Sprite Sheet…</source>
+            <translation>导出精灵表…</translation>
+        </message>
+        <message>
+            <source>Every frame side by side in one PNG</source>
+            <translation>将所有帧并排放入一个 PNG</translation>
+        </message>
+        <message>
+            <source>Export Sprite Sheet</source>
+            <translation>导出精灵表</translation>
+        </message>
+        <message>
+            <source>Export GIF…</source>
+            <translation>导出 GIF…</translation>
+        </message>
+        <message>
+            <source>An animated GIF of every frame, looping</source>
+            <translation>包含所有帧并循环播放的动画 GIF</translation>
+        </message>
+        <message>
             <source>%1×%2 px · zoom %3× · %4, %5</source>
             <translation>%1×%2 px · 缩放 %3× · %4, %5</translation>
+        </message>
+        <message>
+            <source>Frame %1 / %2</source>
+            <translation>帧 %1 / %2</translation>
+        </message>
+        <message>
+            <source>The pasted picture (%1×%2) is larger than the canvas; only the part that fits is pasted. Use Edit › Canvas Size… first to keep all of it.</source>
+            <translation>粘贴的图像（%1×%2）大于画布，只粘贴了能放下的部分。要保留全部，请先使用“编辑 › 画布大小…”。</translation>
+        </message>
+        <message>
+            <source>Canvas Size</source>
+            <translation>画布大小</translation>
+        </message>
+        <message>
+            <source>Keep the picture centred (else at the top-left)</source>
+            <translation>图像保持居中（否则以左上角为准）</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>宽度</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>高度</translation>
+        </message>
+        <message>
+            <source>That size does not fit with this many layers and frames (up to %1 pixels in all).</source>
+            <translation>在当前图层和帧数下无法使用该大小（总共最多 %1 像素）。</translation>
+        </message>
+        <message>
+            <source>Export GIF</source>
+            <translation>导出 GIF</translation>
+        </message>
+        <message>
+            <source>GIF image (*.gif)</source>
+            <translation>GIF 图像 (*.gif)</translation>
+        </message>
+        <message>
+            <source>A GIF frame holds at most 255 colours, so some colours were merged. Half-transparent pixels became either solid or clear.</source>
+            <translation>GIF 每帧最多 255 种颜色，因此部分颜色被合并。半透明像素变为不透明或全透明。</translation>
         </message>
         <message>
             <source>Untitled Pixel Art</source>
@@ -12207,8 +12651,32 @@ Max: %4</source>
             <translation>PNG 图像 (*.png)</translation>
         </message>
         <message>
-            <source>Could not save %1</source>
-            <translation>无法保存 %1</translation>
+            <source>Layer %1</source>
+            <translation>图层 %1</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>无法保存 %1：%2</translation>
+        </message>
+        <message>
+            <source>the file is too large</source>
+            <translation>文件太大</translation>
+        </message>
+        <message>
+            <source>Pixel Studio, layers and frames (*.rypix)</source>
+            <translation>Pixel Studio，图层和帧 (*.rypix)</translation>
+        </message>
+        <message>
+            <source>A PNG keeps only the visible layers of frame %1, flattened. Save the layers and frames as a .rypix file instead?</source>
+            <translation>PNG 只会保存第 %1 帧中可见图层合并后的结果。改为将图层和帧保存为 .rypix 文件吗？</translation>
+        </message>
+        <message>
+            <source>Save as .rypix</source>
+            <translation>另存为 .rypix</translation>
+        </message>
+        <message>
+            <source>Flatten to PNG</source>
+            <translation>合并为 PNG</translation>
         </message>
         <message>
             <source>%1×%2 px · zoom %3×</source>
@@ -12220,6 +12688,189 @@ Max: %4</source>
         <message>
             <source>Drag to resize</source>
             <translation>拖动以调整大小</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProblemExplain</name>
+        <message>
+            <source>%1 (Python package)</source>
+            <translation>%1（Python 包）</translation>
+        </message>
+        <message>
+            <source>%1 (Python standard library)</source>
+            <translation>%1（Python 标准库）</translation>
+        </message>
+        <message>
+            <source>%1 (npm package)</source>
+            <translation>%1（npm 包）</translation>
+        </message>
+        <message>
+            <source>Qt (%1)</source>
+            <translation>Qt（%1）</translation>
+        </message>
+        <message>
+            <source>%1 (Rust crate)</source>
+            <translation>%1（Rust crate）</translation>
+        </message>
+        <message>
+            <source>%1 (Go module)</source>
+            <translation>%1（Go 模块）</translation>
+        </message>
+        <message>
+            <source>%1 (CMake dependency)</source>
+            <translation>%1（CMake 依赖）</translation>
+        </message>
+        <message>
+            <source>%1 (Homebrew)</source>
+            <translation>%1（Homebrew）</translation>
+        </message>
+        <message>
+            <source>the system SDK</source>
+            <translation>系统 SDK</translation>
+        </message>
+        <message>
+            <source>%1 (Python project)</source>
+            <translation>%1（Python 项目）</translation>
+        </message>
+        <message>
+            <source>%1 (CMake project)</source>
+            <translation>%1（CMake 项目）</translation>
+        </message>
+        <message>
+            <source>%1 (Python package, not installed)</source>
+            <translation>%1（Python 包，未安装）</translation>
+        </message>
+        <message>
+            <source>Install it in the project's Python environment: python -m pip install %1 (or fix the module name in the import).</source>
+            <translation>在项目的 Python 环境中安装：python -m pip install %1（或修正 import 中的模块名）。</translation>
+        </message>
+        <message>
+            <source>%1 has no %2: check the spelling, or the package version (python -m pip install -U %3).</source>
+            <translation>%1 中没有 %2：请检查拼写或包版本（python -m pip install -U %3）。</translation>
+        </message>
+        <message>
+            <source>No file %1 next to this file: fix the path in the import.</source>
+            <translation>此文件旁没有 %1：请修正 import 中的路径。</translation>
+        </message>
+        <message>
+            <source>%1 (npm package, not installed)</source>
+            <translation>%1（npm 包，未安装）</translation>
+        </message>
+        <message>
+            <source>Install it: npm install %1 (or fix the name in the import).</source>
+            <translation>安装：npm install %1（或修正 import 中的名称）。</translation>
+        </message>
+        <message>
+            <source>Qt (Qt%1)</source>
+            <translation>Qt（Qt%1）</translation>
+        </message>
+        <message>
+            <source>Add the Qt module to the build: find_package(Qt6 REQUIRED COMPONENTS %1) and target_link_libraries(%2 PRIVATE Qt6::%1), then build again so the include paths are known.</source>
+            <translation>将 Qt 模块加入构建：find_package(Qt6 REQUIRED COMPONENTS %1) 和 target_link_libraries(%2 PRIVATE Qt6::%1)，然后重新构建以识别包含路径。</translation>
+        </message>
+        <message>
+            <source>the library that provides %1</source>
+            <translation>提供 %1 的库</translation>
+        </message>
+        <message>
+            <source>Install that library and add it to the build (find_package / target_include_directories / target_link_libraries), or fix the #include name.</source>
+            <translation>安装该库并加入构建（find_package / target_include_directories / target_link_libraries），或修正 #include 的名称。</translation>
+        </message>
+        <message>
+            <source>%1 (CMake package, not found)</source>
+            <translation>%1（CMake 包，未找到）</translation>
+        </message>
+        <message>
+            <source>Install %1 (Homebrew, apt, vcpkg…) or tell CMake where it is: -D%1_DIR=&lt;folder with %1Config.cmake&gt; or -DCMAKE_PREFIX_PATH=&lt;install folder&gt;.</source>
+            <translation>安装 %1（Homebrew、apt、vcpkg…），或告诉 CMake 它的位置：-D%1_DIR=&lt;含 %1Config.cmake 的文件夹&gt; 或 -DCMAKE_PREFIX_PATH=&lt;安装文件夹&gt;。</translation>
+        </message>
+        <message>
+            <source>%1 (Rust crate, not a dependency)</source>
+            <translation>%1（Rust crate，不在依赖中）</translation>
+        </message>
+        <message>
+            <source>Add it to Cargo.toml: cargo add %1 (or fix the path if it is a module of yours).</source>
+            <translation>将其添加到 Cargo.toml：cargo add %1（如果是你自己的模块，请修正路径）。</translation>
+        </message>
+        <message>
+            <source>%1 (Go package, not in go.mod)</source>
+            <translation>%1（Go 包，不在 go.mod 中）</translation>
+        </message>
+        <message>
+            <source>Add it: go get %1</source>
+            <translation>添加它：go get %1</translation>
+        </message>
+        <message>
+            <source>%1 (Java package, not on the class path)</source>
+            <translation>%1（Java 包，不在类路径中）</translation>
+        </message>
+        <message>
+            <source>Add the dependency that provides %1 to pom.xml or build.gradle, or fix the import.</source>
+            <translation>将提供 %1 的依赖添加到 pom.xml 或 build.gradle，或修正 import。</translation>
+        </message>
+        <message>
+            <source>Package: %1</source>
+            <translation>包：%1</translation>
+        </message>
+        <message>
+            <source>Build target: %1</source>
+            <translation>构建目标：%1</translation>
+        </message>
+        <message>
+            <source>Where: %1</source>
+            <translation>位置：%1</translation>
+        </message>
+        <message>
+            <source>Where: raised in %1%2</source>
+            <translation>位置：在 %1 中引发%2</translation>
+        </message>
+        <message>
+            <source>Where: raised in %1</source>
+            <translation>位置：在 %1 中引发</translation>
+        </message>
+        <message>
+            <source>Fix: %1</source>
+            <translation>修改：%1</translation>
+        </message>
+        <message>
+            <source>here — this is the line of your code that led to it; the library usually fails because of what is passed to it from here.</source>
+            <translation>这里——这是导致错误的你自己的代码行；库通常是因为从这里传入的值而出错。</translation>
+        </message>
+        <message>
+            <source>this file belongs to %1, not to your project; the cause is usually in how your code uses it.</source>
+            <translation>此文件属于 %1，而不是你的项目；原因通常在于你的代码如何使用它。</translation>
+        </message>
+        <message>
+            <source>a library</source>
+            <translation>某个库</translation>
+        </message>
+        <message>
+            <source>Library %1 was not found when linking %2</source>
+            <translation>链接 %2 时未找到库 %1</translation>
+        </message>
+        <message>
+            <source>Package: lib%1 (not installed, or not on the library path)</source>
+            <translation>包：lib%1（未安装，或不在库路径中）</translation>
+        </message>
+        <message>
+            <source>Fix: install it, or add its folder: target_link_directories(%1 PRIVATE &lt;folder&gt;) / CMAKE_PREFIX_PATH.</source>
+            <translation>修改：安装它，或添加其文件夹：target_link_directories(%1 PRIVATE &lt;文件夹&gt;) / CMAKE_PREFIX_PATH。</translation>
+        </message>
+        <message>
+            <source>Undefined symbols when linking %1: %2</source>
+            <translation>链接 %1 时有未定义的符号：%2</translation>
+        </message>
+        <message>
+            <source>Package: %1 · build target %2</source>
+            <translation>包：%1 · 构建目标 %2</translation>
+        </message>
+        <message>
+            <source>Fix: link the library that defines them — target_link_libraries(%1 PRIVATE …) — or add the source file that defines them to this target.</source>
+            <translation>修改：链接定义它们的库——target_link_libraries(%1 PRIVATE …)——或把定义它们的源文件加入此目标。</translation>
+        </message>
+        <message>
+            <source>Fix: here — this is the line of your code that led to it; the library usually fails because of what is passed to it from here.</source>
+            <translation>修改：这里——这是导致错误的你自己的代码行；库通常是因为从这里传入的值而出错。</translation>
         </message>
     </context>
     <context>
@@ -12458,6 +13109,175 @@ Requires %1</source>
         <message>
             <source>Could not write the rebase plan</source>
             <translation>无法写入变基计划</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecoveryCenter</name>
+        <message>
+            <source>Snapshots of %1. Restoring saves the current state first, and never deletes files that came later.</source>
+            <translation>%1 的快照。恢复前会先保存当前状态，并且不会删除之后新增的文件。</translation>
+        </message>
+        <message>
+            <source>Create Checkpoint…</source>
+            <translation>创建检查点…</translation>
+        </message>
+        <message>
+            <source>Restore Selected Files</source>
+            <translation>恢复所选文件</translation>
+        </message>
+        <message>
+            <source>Restore Whole Project</source>
+            <translation>恢复整个项目</translation>
+        </message>
+        <message>
+            <source>Delete Snapshot</source>
+            <translation>删除快照</translation>
+        </message>
+        <message>
+            <source>Check for Damage</source>
+            <translation>检查损坏</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>文件</translation>
+        </message>
+        <message>
+            <source>Change since the snapshot</source>
+            <translation>快照之后的更改</translation>
+        </message>
+        <message>
+            <source>%1 (snapshot ↔ now)</source>
+            <translation>%1（快照 ↔ 当前）</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>当前</translation>
+        </message>
+        <message>
+            <source>automatic</source>
+            <translation>自动</translation>
+        </message>
+        <message>
+            <source>checkpoint</source>
+            <translation>检查点</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s)</source>
+            <translation>
+                <numerusform>%n 个文件</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>No snapshots yet: Create Checkpoint saves the project as it is now.</source>
+            <translation>还没有快照：“创建检查点”会保存项目的当前状态。</translation>
+        </message>
+        <message>
+            <source>Reading the project…</source>
+            <translation>正在读取项目…</translation>
+        </message>
+        <message>
+            <source>changed</source>
+            <translation>已更改</translation>
+        </message>
+        <message>
+            <source>deleted since (can be restored)</source>
+            <translation>之后已删除（可恢复）</translation>
+        </message>
+        <message>
+            <source>new since (kept when restoring)</source>
+            <translation>之后新增（恢复时保留）</translation>
+        </message>
+        <message>
+            <source>The project is the same as this snapshot.</source>
+            <translation>项目与此快照相同。</translation>
+        </message>
+        <message>
+            <source>%1 changed, %2 deleted, %3 new</source>
+            <translation>%1 个已更改，%2 个已删除，%3 个新增</translation>
+        </message>
+        <message>
+            <source>Create Checkpoint</source>
+            <translation>创建检查点</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>名称：</translation>
+        </message>
+        <message>
+            <source>Checkpoint</source>
+            <translation>检查点</translation>
+        </message>
+        <message>
+            <source>Saving a snapshot…</source>
+            <translation>正在保存快照…</translation>
+        </message>
+        <message>
+            <source>No snapshot was taken: %1</source>
+            <translation>未创建快照：%1</translation>
+        </message>
+        <message>
+            <source>Saved "%1"</source>
+            <translation>已保存“%1”</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved "%1"; %n file(s) too large were left out.</source>
+            <translation>
+                <numerusform>已保存“%1”；%n 个过大的文件被排除。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Select changed or deleted files in the list first.</source>
+            <translation>请先在列表中选择已更改或已删除的文件。</translation>
+        </message>
+        <message>
+            <source>Put every file of "%1" back? The current state is saved as a snapshot first; files added since are kept.</source>
+            <translation>恢复“%1”中的所有文件？当前状态会先保存为快照；之后新增的文件会保留。</translation>
+        </message>
+        <message numerus="yes">
+            <source>Put %n file(s) back as they were in "%1"? The current state is saved as a snapshot first.</source>
+            <translation>
+                <numerusform>将 %n 个文件恢复为“%1”中的状态？当前状态会先保存为快照。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>恢复</translation>
+        </message>
+        <message>
+            <source>Restoring…</source>
+            <translation>正在恢复…</translation>
+        </message>
+        <message numerus="yes">
+            <source>Restored %n file(s). The state before is kept as a snapshot.</source>
+            <translation>
+                <numerusform>已恢复 %n 个文件。之前的状态已保存为快照。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Delete the snapshot "%1"? It can't be restored afterwards; your project files are not touched.</source>
+            <translation>删除快照“%1”？删除后将无法用它恢复；项目文件不受影响。</translation>
+        </message>
+        <message>
+            <source>Could not delete the snapshot.</source>
+            <translation>无法删除快照。</translation>
+        </message>
+        <message>
+            <source>Checking…</source>
+            <translation>正在检查…</translation>
+        </message>
+        <message>
+            <source>All snapshot data is intact.</source>
+            <translation>所有快照数据均完好。</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n stored file(s) are damaged; restoring them will be refused.</source>
+            <translation>
+                <numerusform>%n 个已存储的文件已损坏，将拒绝恢复它们。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Recovery Center</source>
+            <translation>恢复中心</translation>
         </message>
     </context>
     <context>
@@ -15611,6 +16431,38 @@ alice@example.com, bob@test.com
         <message>
             <source>Single-File Mode</source>
             <translation>单文件模式</translation>
+        </message>
+        <message>
+            <source>Automatic Snapshots</source>
+            <translation>自动快照</translation>
+        </message>
+        <message>
+            <source>When a .ryproj project opens, save a snapshot for the Recovery Center (at most once an hour). Snapshots live in the project's .ryte/snapshots folder, which is kept out of Git.</source>
+            <translation>打开 .ryproj 项目时，为恢复中心保存快照（最多每小时一次）。快照保存在项目的 .ryte/snapshots 文件夹中，该文件夹不纳入 Git。</translation>
+        </message>
+        <message>
+            <source>Automatic Snapshots to Keep</source>
+            <translation>保留的自动快照数</translation>
+        </message>
+        <message>
+            <source>Older automatic snapshots are removed; checkpoints you made are never removed.</source>
+            <translation>较旧的自动快照会被删除；你创建的检查点永远不会被删除。</translation>
+        </message>
+        <message>
+            <source>Largest File in a Snapshot (MB)</source>
+            <translation>快照中最大文件大小 (MB)</translation>
+        </message>
+        <message>
+            <source>Bigger files are left out of snapshots.</source>
+            <translation>更大的文件不会包含在快照中。</translation>
+        </message>
+        <message>
+            <source>Largest Project for Snapshots (MB)</source>
+            <translation>快照的最大项目大小 (MB)</translation>
+        </message>
+        <message>
+            <source>A project bigger than this is not snapshotted.</source>
+            <translation>大于此大小的项目不会创建快照。</translation>
         </message>
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
@@ -20925,6 +21777,10 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
             <translation>平板 820×1180</translation>
         </message>
         <message>
+            <source>Custom…</source>
+            <translation>自定义…</translation>
+        </message>
+        <message>
             <source>Screen size</source>
             <translation>界面尺寸</translation>
         </message>
@@ -20945,6 +21801,90 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
             <translation>将界面保存为独立的 HTML 页面</translation>
         </message>
         <message>
+            <source>Export QML…</source>
+            <translation>导出 QML…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a Qt Quick (QML) file, anchors included</source>
+            <translation>将界面保存为 Qt Quick (QML) 文件，包括锚定</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>对齐</translation>
+        </message>
+        <message>
+            <source>Line up the selected elements; one element lines up with the screen</source>
+            <translation>对齐所选元素；只选一个时与屏幕对齐</translation>
+        </message>
+        <message>
+            <source>Left Edges</source>
+            <translation>左边</translation>
+        </message>
+        <message>
+            <source>Horizontal Centres</source>
+            <translation>水平居中</translation>
+        </message>
+        <message>
+            <source>Right Edges</source>
+            <translation>右边</translation>
+        </message>
+        <message>
+            <source>Top Edges</source>
+            <translation>顶边</translation>
+        </message>
+        <message>
+            <source>Vertical Centres</source>
+            <translation>垂直居中</translation>
+        </message>
+        <message>
+            <source>Bottom Edges</source>
+            <translation>底边</translation>
+        </message>
+        <message>
+            <source>Distribute Horizontally</source>
+            <translation>水平均匀分布</translation>
+        </message>
+        <message>
+            <source>Distribute Vertically</source>
+            <translation>垂直均匀分布</translation>
+        </message>
+        <message>
+            <source>Select three or more elements to distribute.</source>
+            <translation>请选择三个或更多元素进行分布。</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>排列</translation>
+        </message>
+        <message>
+            <source>Place the selected elements in a row, a column or a grid</source>
+            <translation>将所选元素排成一行、一列或网格</translation>
+        </message>
+        <message>
+            <source>In a Row…</source>
+            <translation>排成一行…</translation>
+        </message>
+        <message>
+            <source>In a Column…</source>
+            <translation>排成一列…</translation>
+        </message>
+        <message>
+            <source>In a Grid…</source>
+            <translation>排成网格…</translation>
+        </message>
+        <message>
+            <source>Select two or more elements to arrange.</source>
+            <translation>请选择两个或更多元素进行排列。</translation>
+        </message>
+        <message>
+            <source>Gap (px):</source>
+            <translation>间距 (px)：</translation>
+        </message>
+        <message>
+            <source>Columns:</source>
+            <translation>列数：</translation>
+        </message>
+        <message>
             <source>Left</source>
             <translation>左侧</translation>
         </message>
@@ -20955,6 +21895,30 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
         <message>
             <source>Right</source>
             <translation>右侧</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>无</translation>
+        </message>
+        <message>
+            <source>Stretch</source>
+            <translation>拉伸</translation>
+        </message>
+        <message>
+            <source>What the element keeps when the screen gets wider or narrower</source>
+            <translation>屏幕变宽或变窄时元素保持的位置</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>顶部</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>底部</translation>
+        </message>
+        <message>
+            <source>What the element keeps when the screen gets taller or shorter</source>
+            <translation>屏幕变高或变矮时元素保持的位置</translation>
         </message>
         <message>
             <source>Name</source>
@@ -21005,6 +21969,18 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
             <translation>边框颜色</translation>
         </message>
         <message>
+            <source>Gradient to</source>
+            <translation>渐变至</translation>
+        </message>
+        <message>
+            <source>Gradient angle</source>
+            <translation>渐变角度</translation>
+        </message>
+        <message>
+            <source>Shadow blur</source>
+            <translation>阴影模糊</translation>
+        </message>
+        <message>
             <source>Border width</source>
             <translation>边框宽度</translation>
         </message>
@@ -21021,8 +21997,20 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
             <translation>旋转</translation>
         </message>
         <message>
+            <source>Anchor (horizontal)</source>
+            <translation>锚定（水平）</translation>
+        </message>
+        <message>
+            <source>Anchor (vertical)</source>
+            <translation>锚定（垂直）</translation>
+        </message>
+        <message>
             <source>Colour</source>
             <translation>颜色</translation>
+        </message>
+        <message>
+            <source>Gradient Colour</source>
+            <translation>渐变颜色</translation>
         </message>
         <message>
             <source> copy</source>
@@ -21031,6 +22019,14 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
         <message>
             <source>Ctrl+D</source>
             <translation>Ctrl+D</translation>
+        </message>
+        <message>
+            <source>Screen Size</source>
+            <translation>屏幕大小</translation>
+        </message>
+        <message>
+            <source>Width × height (px):</source>
+            <translation>宽 × 高 (px)：</translation>
         </message>
         <message>
             <source>Export HTML</source>
@@ -21051,6 +22047,22 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
         <message>
             <source>Images (*.png *.jpg *.jpeg *.gif *.webp *.svg)</source>
             <translation>图片 (*.png *.jpg *.jpeg *.gif *.webp *.svg)</translation>
+        </message>
+        <message>
+            <source>Custom: %1×%2</source>
+            <translation>自定义：%1×%2</translation>
+        </message>
+        <message>
+            <source>Add…</source>
+            <translation>添加…</translation>
+        </message>
+        <message>
+            <source>Export QML</source>
+            <translation>导出 QML</translation>
+        </message>
+        <message>
+            <source>QML file (*.qml)</source>
+            <translation>QML 文件 (*.qml)</translation>
         </message>
         <message>
             <source>UI Designer</source>
@@ -21170,6 +22182,10 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
         <message>
             <source>Restore Last Session</source>
             <translation>恢复上次会话</translation>
+        </message>
+        <message>
+            <source>Recovery Center</source>
+            <translation>恢复中心</translation>
         </message>
         <message>
             <source>New File…</source>

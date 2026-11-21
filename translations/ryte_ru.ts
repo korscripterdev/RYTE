@@ -8,6 +8,14 @@
             <translation>Сначала выберите модель для %1 (введите название или нажмите кнопку списка).</translation>
         </message>
         <message>
+            <source>The model box of %1 holds an API key, not a model name. Put the key in AI: Set API Key… and type a model name (press the list button to see them).</source>
+            <translation>В поле модели %1 указан API-ключ, а не имя модели. Укажите ключ через «ИИ: задать API-ключ…» и введите имя модели (кнопка списка покажет их).</translation>
+        </message>
+        <message>
+            <source>“%1” is a display name, not a model ID: IDs have no spaces (for example gemini-2.5-flash, gpt-4o-mini, claude-sonnet-4-5). Press the list button next to the model box to pick one %2 offers.</source>
+            <translation>«%1» — это отображаемое имя, а не ID модели: в ID нет пробелов (например, gemini-2.5-flash, gpt-4o-mini, claude-sonnet-4-5). Нажмите кнопку списка рядом с полем модели и выберите модель, которую предлагает %2.</translation>
+        </message>
+        <message>
             <source>No API key for %1. Use AI: Set API Key… or set %2.</source>
             <translation>Нет ключа API для %1. Используйте «ИИ: задать ключ API…» или задайте %2.</translation>
         </message>
@@ -237,6 +245,10 @@ Undo them anyway?</source>
             <translation>Список моделей поставщика</translation>
         </message>
         <message>
+            <source>Search chats</source>
+            <translation>Поиск по чатам</translation>
+        </message>
+        <message>
             <source>Ask anything · / for commands and skills · Enter sends, Shift+Enter new line</source>
             <translation>Спросите что угодно · / — команды и навыки · Enter отправляет, Shift+Enter — новая строка</translation>
         </message>
@@ -253,8 +265,28 @@ Undo them anyway?</source>
             <translation>Остановлено</translation>
         </message>
         <message>
+            <source>Model Not Available</source>
+            <translation>Модель недоступна</translation>
+        </message>
+        <message>
+            <source>%1 suggests the model %2 instead of %3. Use %2?</source>
+            <translation>%1 предлагает модель %2 вместо %3. Использовать %2?</translation>
+        </message>
+        <message>
+            <source>Now using %1. Send your message again.</source>
+            <translation>Теперь используется %1. Отправьте сообщение ещё раз.</translation>
+        </message>
+        <message>
+            <source>Check the model ID: press the list button next to the model box to see the models %1 offers.</source>
+            <translation>Проверьте ID модели: кнопка списка рядом с полем модели покажет модели, которые предлагает %1.</translation>
+        </message>
+        <message>
             <source>MCP: %1/%2 ready</source>
             <translation>MCP: готово %1/%2</translation>
+        </message>
+        <message>
+            <source>No API key for %1</source>
+            <translation>Нет API-ключа для %1</translation>
         </message>
         <message>
             <source>Asking %1 for its models…</source>
@@ -345,6 +377,30 @@ Undo them anyway?</source>
             <translation>Нет серверов MCP. Добавьте их в Параметры › ИИ › Серверы MCP.</translation>
         </message>
         <message>
+            <source>API Key in the Model Box</source>
+            <translation>API-ключ в поле модели</translation>
+        </message>
+        <message>
+            <source>This looks like an API key, not a model name. Move it to the %1 as the key of %2, and clear the model box?</source>
+            <translation>Это похоже на API-ключ, а не на имя модели. Перенести его в %1 как ключ %2 и очистить поле модели?</translation>
+        </message>
+        <message>
+            <source>Could not save the key in the %1.</source>
+            <translation>Не удалось сохранить ключ в %1.</translation>
+        </message>
+        <message>
+            <source>Saved the API key for %1. Now choose a model: type its name or press the list button.</source>
+            <translation>API-ключ для %1 сохранён. Теперь выберите модель: введите имя или нажмите кнопку списка.</translation>
+        </message>
+        <message>
+            <source>AI CHAT · DEV STUDIO</source>
+            <translation>ЧАТ ИИ · DEV STUDIO</translation>
+        </message>
+        <message>
+            <source>AI CHAT · DESIGNER STUDIO</source>
+            <translation>ЧАТ ИИ · DESIGNER STUDIO</translation>
+        </message>
+        <message>
             <source>Markdown (*.md)</source>
             <translation>Markdown (*.md)</translation>
         </message>
@@ -359,6 +415,18 @@ Undo them anyway?</source>
         <message>
             <source>Using %1…</source>
             <translation>Используется %1…</translation>
+        </message>
+        <message>
+            <source>AI wants to change the screen</source>
+            <translation>ИИ хочет изменить экран</translation>
+        </message>
+        <message>
+            <source>Apply these changes?
+
+• %1</source>
+            <translation>Применить эти изменения?
+
+• %1</translation>
         </message>
         <message>
             <source>AI wants to read outside the folder</source>
@@ -411,6 +479,22 @@ Undo them anyway?</source>
         <message>
             <source>No saved chats yet.</source>
             <translation>Сохранённых чатов пока нет.</translation>
+        </message>
+        <message>
+            <source>No chat contains “%1”.</source>
+            <translation>Нет чатов, содержащих «%1».</translation>
+        </message>
+        <message>
+            <source>Rename Chat…</source>
+            <translation>Переименовать чат…</translation>
+        </message>
+        <message>
+            <source>Rename Chat</source>
+            <translation>Переименовать чат</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>Имя:</translation>
         </message>
         <message>
             <source>Delete Chat</source>
@@ -11669,6 +11753,18 @@ Max: %4</source>
             <translation>Workspace: восстановить прошлый сеанс</translation>
         </message>
         <message>
+            <source>Workspace: Recovery Center</source>
+            <translation>Рабочая область: центр восстановления</translation>
+        </message>
+        <message>
+            <source>Workspace: Export Project as .rypack…</source>
+            <translation>Рабочая область: экспорт проекта в .rypack…</translation>
+        </message>
+        <message>
+            <source>Workspace: Import .rypack…</source>
+            <translation>Рабочая область: импорт .rypack…</translation>
+        </message>
+        <message>
             <source>Project: Create .ryproj for This Folder</source>
             <translation>Проект: создать .ryproj для этой папки</translation>
         </message>
@@ -11730,6 +11826,90 @@ Max: %4</source>
                 <numerusform>В проекте указан %n плагин. Ничего не установлено и не запущено; добавьте его в «Расширениях», если доверяете проекту.</numerusform>
                 <numerusform>В проекте указано %n плагина. Ничего не установлено и не запущено; добавьте их в «Расширениях», если доверяете проекту.</numerusform>
                 <numerusform>В проекте указано %n плагинов. Ничего не установлено и не запущено; добавьте их в «Расширениях», если доверяете проекту.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Open a project or folder first</source>
+            <translation>Сначала откройте проект или папку</translation>
+        </message>
+        <message>
+            <source>There are no files to pack</source>
+            <translation>Нет файлов для упаковки</translation>
+        </message>
+        <message>
+            <source>Export Project</source>
+            <translation>Экспорт проекта</translation>
+        </message>
+        <message numerus="yes">
+            <source>Pack %n file(s) (%1) from %2?</source>
+            <translation>
+                <numerusform>Упаковать %n файл (%1) из %2?</numerusform>
+                <numerusform>Упаковать %n файла (%1) из %2?</numerusform>
+                <numerusform>Упаковать %n файлов (%1) из %2?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Git data, build output, dependency folders, links and snapshots are not included.</source>
+            <translation>Данные Git, результаты сборки, папки зависимостей, ссылки и снимки не включаются.</translation>
+        </message>
+        <message>
+            <source>Left out because they look like secrets:</source>
+            <translation>Пропущены, так как похожи на секреты:</translation>
+        </message>
+        <message>
+            <source>RYTE Pack (*.rypack)</source>
+            <translation>Пакет RYTE (*.rypack)</translation>
+        </message>
+        <message>
+            <source>Packing %1…</source>
+            <translation>Упаковка %1…</translation>
+        </message>
+        <message>
+            <source>Could not export the project: %1</source>
+            <translation>Не удалось экспортировать проект: %1</translation>
+        </message>
+        <message>
+            <source>Import Project</source>
+            <translation>Импорт проекта</translation>
+        </message>
+        <message>
+            <source>Choose Where to Put the Project</source>
+            <translation>Выберите, куда поместить проект</translation>
+        </message>
+        <message numerus="yes">
+            <source>Import %n file(s) (%1) into %2?</source>
+            <translation>
+                <numerusform>Импортировать %n файл (%1) в %2?</numerusform>
+                <numerusform>Импортировать %n файла (%1) в %2?</numerusform>
+                <numerusform>Импортировать %n файлов (%1) в %2?</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s) already there will be replaced.</source>
+            <translation>
+                <numerusform>%n уже существующий файл будет заменён.</numerusform>
+                <numerusform>%n уже существующих файла будут заменены.</numerusform>
+                <numerusform>%n уже существующих файлов будут заменены.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Every file is checked against its checksum before anything is written. Importing runs nothing.</source>
+            <translation>Перед записью каждый файл проверяется по контрольной сумме. Импорт ничего не запускает.</translation>
+        </message>
+        <message>
+            <source>Importing %1…</source>
+            <translation>Импорт %1…</translation>
+        </message>
+        <message>
+            <source>Could not import the project: %1</source>
+            <translation>Не удалось импортировать проект: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Imported %n file(s) into %1</source>
+            <translation>
+                <numerusform>Импортирован %n файл в %1</numerusform>
+                <numerusform>Импортировано %n файла в %1</numerusform>
+                <numerusform>Импортировано %n файлов в %1</numerusform>
             </translation>
         </message>
         <message>
@@ -11905,6 +12085,14 @@ Max: %4</source>
             <translation>UI RYTE (*.ryui)</translation>
         </message>
         <message>
+            <source>Dev Studio: Export QML…</source>
+            <translation>Dev Studio: экспорт QML…</translation>
+        </message>
+        <message>
+            <source>Open a UI design first</source>
+            <translation>Сначала откройте UI-дизайн</translation>
+        </message>
+        <message>
             <source>Designer Studio: New Pixel Art…</source>
             <translation>Designer Studio: новый пиксель-арт…</translation>
         </message>
@@ -11927,6 +12115,10 @@ Max: %4</source>
         <message>
             <source>Images (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)</source>
             <translation>Изображения (*.png *.gif *.bmp *.jpg *.jpeg *.webp *.tga)</translation>
+        </message>
+        <message>
+            <source>Pixel Studio, layers and frames (*.rypix)</source>
+            <translation>Pixel Studio, слои и кадры (*.rypix)</translation>
         </message>
     </context>
     <context>
@@ -12327,6 +12519,30 @@ Max: %4</source>
             <translation>Взять цвет с холста (I)</translation>
         </message>
         <message>
+            <source>Select</source>
+            <translation>SELECT</translation>
+        </message>
+        <message>
+            <source>Drag a rectangle to select (M); a click clears it</source>
+            <translation>Протяните прямоугольник для выделения (M); щелчок снимает его</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>Перемещение</translation>
+        </message>
+        <message>
+            <source>Drag the selected pixels, or the whole layer (V)</source>
+            <translation>Перетащить выделенные пиксели или весь слой (V)</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> пкс</translation>
+        </message>
+        <message>
+            <source>Brush size; with a pen, pressure makes it thinner</source>
+            <translation>Размер кисти; с пером нажим делает её тоньше</translation>
+        </message>
+        <message>
             <source>Colour</source>
             <translation>Цвет</translation>
         </message>
@@ -12371,8 +12587,244 @@ Max: %4</source>
             <translation>Повторить (Ctrl+Shift+Z)</translation>
         </message>
         <message>
+            <source>Edit</source>
+            <translation>Правка</translation>
+        </message>
+        <message>
+            <source>Selection, clipboard, flip, rotate and canvas size</source>
+            <translation>Выделение, буфер обмена, отражение, поворот и размер холста</translation>
+        </message>
+        <message>
+            <source>Select All</source>
+            <translation>Выделить всё</translation>
+        </message>
+        <message>
+            <source>Deselect</source>
+            <translation>Снять выделение</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+A</source>
+            <translation>Ctrl+Shift+A</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Копировать</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>Вырезать</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>Вставить</translation>
+        </message>
+        <message>
+            <source>Delete Pixels</source>
+            <translation>Удалить пиксели</translation>
+        </message>
+        <message>
+            <source>Flip Horizontally</source>
+            <translation>Отразить по горизонтали</translation>
+        </message>
+        <message>
+            <source>Flip Vertically</source>
+            <translation>Отразить по вертикали</translation>
+        </message>
+        <message>
+            <source>Rotate 90° Clockwise</source>
+            <translation>Повернуть на 90° по часовой</translation>
+        </message>
+        <message>
+            <source>Rotating needs a square selection (or a square canvas).</source>
+            <translation>Для поворота нужно квадратное выделение (или квадратный холст).</translation>
+        </message>
+        <message>
+            <source>Canvas Size…</source>
+            <translation>Размер холста…</translation>
+        </message>
+        <message>
+            <source>Layers</source>
+            <translation>Слои</translation>
+        </message>
+        <message>
+            <source>Tick to show or hide; double-click to rename</source>
+            <translation>Отметьте, чтобы показать или скрыть; дважды щёлкните, чтобы переименовать</translation>
+        </message>
+        <message>
+            <source>New layer above</source>
+            <translation>Новый слой выше</translation>
+        </message>
+        <message>
+            <source>No more layers fit (up to %1, and the whole picture within the size limit).</source>
+            <translation>Больше слоёв не помещается (до %1, и всё изображение в пределах лимита размера).</translation>
+        </message>
+        <message>
+            <source>Delete layer</source>
+            <translation>Удалить слой</translation>
+        </message>
+        <message>
+            <source>Move layer up</source>
+            <translation>Переместить слой вверх</translation>
+        </message>
+        <message>
+            <source>Move layer down</source>
+            <translation>Переместить слой вниз</translation>
+        </message>
+        <message>
+            <source>Normal</source>
+            <translation>Обычный</translation>
+        </message>
+        <message>
+            <source>Multiply</source>
+            <translation>Умножение</translation>
+        </message>
+        <message>
+            <source>Screen</source>
+            <translation>Экран</translation>
+        </message>
+        <message>
+            <source>Overlay</source>
+            <translation>Перекрытие</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Сложение</translation>
+        </message>
+        <message>
+            <source>Darken</source>
+            <translation>Затемнение</translation>
+        </message>
+        <message>
+            <source>Lighten</source>
+            <translation>Осветление</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>Непрозрачность</translation>
+        </message>
+        <message>
+            <source>Blend</source>
+            <translation>Наложение</translation>
+        </message>
+        <message>
+            <source>Rename Layer</source>
+            <translation>Переименовать слой</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>Имя:</translation>
+        </message>
+        <message>
+            <source>Previous frame</source>
+            <translation>Предыдущий кадр</translation>
+        </message>
+        <message>
+            <source>Next frame</source>
+            <translation>Следующий кадр</translation>
+        </message>
+        <message>
+            <source>+ Frame</source>
+            <translation>+ Кадр</translation>
+        </message>
+        <message>
+            <source>Add a copy of this frame after it</source>
+            <translation>Добавить копию этого кадра после него</translation>
+        </message>
+        <message>
+            <source>No more frames fit (up to %1, and the whole picture within the size limit).</source>
+            <translation>Больше кадров не помещается (до %1, и всё изображение в пределах лимита размера).</translation>
+        </message>
+        <message>
+            <source>− Frame</source>
+            <translation>− Кадр</translation>
+        </message>
+        <message>
+            <source>Delete this frame</source>
+            <translation>Удалить этот кадр</translation>
+        </message>
+        <message>
+            <source>Onion Skin</source>
+            <translation>Калька</translation>
+        </message>
+        <message>
+            <source>Show the previous frame faintly</source>
+            <translation>Показывать предыдущий кадр полупрозрачно</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Воспроизвести</translation>
+        </message>
+        <message>
+            <source>Play the frames</source>
+            <translation>Воспроизвести кадры</translation>
+        </message>
+        <message>
+            <source> fps</source>
+            <translation> кадр/с</translation>
+        </message>
+        <message>
+            <source>Export Sprite Sheet…</source>
+            <translation>Экспорт спрайт-листа…</translation>
+        </message>
+        <message>
+            <source>Every frame side by side in one PNG</source>
+            <translation>Все кадры рядом в одном PNG</translation>
+        </message>
+        <message>
+            <source>Export Sprite Sheet</source>
+            <translation>Экспорт спрайт-листа</translation>
+        </message>
+        <message>
+            <source>Export GIF…</source>
+            <translation>Экспорт GIF…</translation>
+        </message>
+        <message>
+            <source>An animated GIF of every frame, looping</source>
+            <translation>Анимированный GIF из всех кадров, по кругу</translation>
+        </message>
+        <message>
             <source>%1×%2 px · zoom %3× · %4, %5</source>
             <translation>%1×%2 пикс. · масштаб %3× · %4, %5</translation>
+        </message>
+        <message>
+            <source>Frame %1 / %2</source>
+            <translation>Кадр %1 / %2</translation>
+        </message>
+        <message>
+            <source>The pasted picture (%1×%2) is larger than the canvas; only the part that fits is pasted. Use Edit › Canvas Size… first to keep all of it.</source>
+            <translation>Вставленный рисунок (%1×%2) больше холста; вставлена только помещающаяся часть. Чтобы сохранить всё, сначала используйте «Правка › Размер холста…».</translation>
+        </message>
+        <message>
+            <source>Canvas Size</source>
+            <translation>Размер холста</translation>
+        </message>
+        <message>
+            <source>Keep the picture centred (else at the top-left)</source>
+            <translation>Держать рисунок по центру (иначе в левом верхнем углу)</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>Ширина</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>Высота</translation>
+        </message>
+        <message>
+            <source>That size does not fit with this many layers and frames (up to %1 pixels in all).</source>
+            <translation>Такой размер не помещается при стольких слоях и кадрах (всего до %1 пикселей).</translation>
+        </message>
+        <message>
+            <source>Export GIF</source>
+            <translation>Экспорт GIF</translation>
+        </message>
+        <message>
+            <source>GIF image (*.gif)</source>
+            <translation>Изображение GIF (*.gif)</translation>
+        </message>
+        <message>
+            <source>A GIF frame holds at most 255 colours, so some colours were merged. Half-transparent pixels became either solid or clear.</source>
+            <translation>Кадр GIF вмещает не более 255 цветов, поэтому часть цветов объединена. Полупрозрачные пиксели стали непрозрачными или прозрачными.</translation>
         </message>
         <message>
             <source>Untitled Pixel Art</source>
@@ -12399,8 +12851,32 @@ Max: %4</source>
             <translation>Изображение PNG (*.png)</translation>
         </message>
         <message>
-            <source>Could not save %1</source>
-            <translation>Не удалось сохранить %1</translation>
+            <source>Layer %1</source>
+            <translation>Слой %1</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>Не удалось сохранить %1: %2</translation>
+        </message>
+        <message>
+            <source>the file is too large</source>
+            <translation>файл слишком большой</translation>
+        </message>
+        <message>
+            <source>Pixel Studio, layers and frames (*.rypix)</source>
+            <translation>Pixel Studio, слои и кадры (*.rypix)</translation>
+        </message>
+        <message>
+            <source>A PNG keeps only the visible layers of frame %1, flattened. Save the layers and frames as a .rypix file instead?</source>
+            <translation>PNG сохранит только видимые слои кадра %1, сведённые в один. Сохранить слои и кадры в файл .rypix?</translation>
+        </message>
+        <message>
+            <source>Save as .rypix</source>
+            <translation>Сохранить как .rypix</translation>
+        </message>
+        <message>
+            <source>Flatten to PNG</source>
+            <translation>Свести в PNG</translation>
         </message>
         <message>
             <source>%1×%2 px · zoom %3×</source>
@@ -12412,6 +12888,189 @@ Max: %4</source>
         <message>
             <source>Drag to resize</source>
             <translation>Потяните, чтобы изменить размер</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProblemExplain</name>
+        <message>
+            <source>%1 (Python package)</source>
+            <translation>%1 (пакет Python)</translation>
+        </message>
+        <message>
+            <source>%1 (Python standard library)</source>
+            <translation>%1 (стандартная библиотека Python)</translation>
+        </message>
+        <message>
+            <source>%1 (npm package)</source>
+            <translation>%1 (пакет npm)</translation>
+        </message>
+        <message>
+            <source>Qt (%1)</source>
+            <translation>Qt (%1)</translation>
+        </message>
+        <message>
+            <source>%1 (Rust crate)</source>
+            <translation>%1 (крейт Rust)</translation>
+        </message>
+        <message>
+            <source>%1 (Go module)</source>
+            <translation>%1 (модуль Go)</translation>
+        </message>
+        <message>
+            <source>%1 (CMake dependency)</source>
+            <translation>%1 (зависимость CMake)</translation>
+        </message>
+        <message>
+            <source>%1 (Homebrew)</source>
+            <translation>%1 (Homebrew)</translation>
+        </message>
+        <message>
+            <source>the system SDK</source>
+            <translation>системный SDK</translation>
+        </message>
+        <message>
+            <source>%1 (Python project)</source>
+            <translation>%1 (проект Python)</translation>
+        </message>
+        <message>
+            <source>%1 (CMake project)</source>
+            <translation>%1 (проект CMake)</translation>
+        </message>
+        <message>
+            <source>%1 (Python package, not installed)</source>
+            <translation>%1 (пакет Python, не установлен)</translation>
+        </message>
+        <message>
+            <source>Install it in the project's Python environment: python -m pip install %1 (or fix the module name in the import).</source>
+            <translation>Установите в Python-окружение проекта: python -m pip install %1 (или исправьте имя модуля в import).</translation>
+        </message>
+        <message>
+            <source>%1 has no %2: check the spelling, or the package version (python -m pip install -U %3).</source>
+            <translation>В %1 нет %2: проверьте написание или версию пакета (python -m pip install -U %3).</translation>
+        </message>
+        <message>
+            <source>No file %1 next to this file: fix the path in the import.</source>
+            <translation>Рядом с этим файлом нет %1: исправьте путь в import.</translation>
+        </message>
+        <message>
+            <source>%1 (npm package, not installed)</source>
+            <translation>%1 (пакет npm, не установлен)</translation>
+        </message>
+        <message>
+            <source>Install it: npm install %1 (or fix the name in the import).</source>
+            <translation>Установите: npm install %1 (или исправьте имя в import).</translation>
+        </message>
+        <message>
+            <source>Qt (Qt%1)</source>
+            <translation>Qt (Qt%1)</translation>
+        </message>
+        <message>
+            <source>Add the Qt module to the build: find_package(Qt6 REQUIRED COMPONENTS %1) and target_link_libraries(%2 PRIVATE Qt6::%1), then build again so the include paths are known.</source>
+            <translation>Добавьте модуль Qt в сборку: find_package(Qt6 REQUIRED COMPONENTS %1) и target_link_libraries(%2 PRIVATE Qt6::%1), затем пересоберите, чтобы пути include стали известны.</translation>
+        </message>
+        <message>
+            <source>the library that provides %1</source>
+            <translation>библиотека, которая даёт %1</translation>
+        </message>
+        <message>
+            <source>Install that library and add it to the build (find_package / target_include_directories / target_link_libraries), or fix the #include name.</source>
+            <translation>Установите эту библиотеку и добавьте её в сборку (find_package / target_include_directories / target_link_libraries) или исправьте имя в #include.</translation>
+        </message>
+        <message>
+            <source>%1 (CMake package, not found)</source>
+            <translation>%1 (пакет CMake, не найден)</translation>
+        </message>
+        <message>
+            <source>Install %1 (Homebrew, apt, vcpkg…) or tell CMake where it is: -D%1_DIR=&lt;folder with %1Config.cmake&gt; or -DCMAKE_PREFIX_PATH=&lt;install folder&gt;.</source>
+            <translation>Установите %1 (Homebrew, apt, vcpkg…) или укажите CMake, где он: -D%1_DIR=&lt;папка с %1Config.cmake&gt; или -DCMAKE_PREFIX_PATH=&lt;папка установки&gt;.</translation>
+        </message>
+        <message>
+            <source>%1 (Rust crate, not a dependency)</source>
+            <translation>%1 (крейт Rust, нет в зависимостях)</translation>
+        </message>
+        <message>
+            <source>Add it to Cargo.toml: cargo add %1 (or fix the path if it is a module of yours).</source>
+            <translation>Добавьте в Cargo.toml: cargo add %1 (или исправьте путь, если это ваш модуль).</translation>
+        </message>
+        <message>
+            <source>%1 (Go package, not in go.mod)</source>
+            <translation>%1 (пакет Go, нет в go.mod)</translation>
+        </message>
+        <message>
+            <source>Add it: go get %1</source>
+            <translation>Добавьте: go get %1</translation>
+        </message>
+        <message>
+            <source>%1 (Java package, not on the class path)</source>
+            <translation>%1 (пакет Java, нет в classpath)</translation>
+        </message>
+        <message>
+            <source>Add the dependency that provides %1 to pom.xml or build.gradle, or fix the import.</source>
+            <translation>Добавьте в pom.xml или build.gradle зависимость, которая даёт %1, или исправьте import.</translation>
+        </message>
+        <message>
+            <source>Package: %1</source>
+            <translation>Пакет: %1</translation>
+        </message>
+        <message>
+            <source>Build target: %1</source>
+            <translation>Цель сборки: %1</translation>
+        </message>
+        <message>
+            <source>Where: %1</source>
+            <translation>Где: %1</translation>
+        </message>
+        <message>
+            <source>Where: raised in %1%2</source>
+            <translation>Где: возникла в %1%2</translation>
+        </message>
+        <message>
+            <source>Where: raised in %1</source>
+            <translation>Где: возникла в %1</translation>
+        </message>
+        <message>
+            <source>Fix: %1</source>
+            <translation>Исправление: %1</translation>
+        </message>
+        <message>
+            <source>here — this is the line of your code that led to it; the library usually fails because of what is passed to it from here.</source>
+            <translation>здесь — это строка вашего кода, которая привела к ошибке; библиотека обычно падает из-за того, что ей передано отсюда.</translation>
+        </message>
+        <message>
+            <source>this file belongs to %1, not to your project; the cause is usually in how your code uses it.</source>
+            <translation>этот файл относится к %1, а не к вашему проекту; причина обычно в том, как ваш код его использует.</translation>
+        </message>
+        <message>
+            <source>a library</source>
+            <translation>библиотеке</translation>
+        </message>
+        <message>
+            <source>Library %1 was not found when linking %2</source>
+            <translation>Библиотека %1 не найдена при компоновке %2</translation>
+        </message>
+        <message>
+            <source>Package: lib%1 (not installed, or not on the library path)</source>
+            <translation>Пакет: lib%1 (не установлена или нет в пути библиотек)</translation>
+        </message>
+        <message>
+            <source>Fix: install it, or add its folder: target_link_directories(%1 PRIVATE &lt;folder&gt;) / CMAKE_PREFIX_PATH.</source>
+            <translation>Исправление: установите её или добавьте её папку: target_link_directories(%1 PRIVATE &lt;папка&gt;) / CMAKE_PREFIX_PATH.</translation>
+        </message>
+        <message>
+            <source>Undefined symbols when linking %1: %2</source>
+            <translation>Неопределённые символы при компоновке %1: %2</translation>
+        </message>
+        <message>
+            <source>Package: %1 · build target %2</source>
+            <translation>Пакет: %1 · цель сборки %2</translation>
+        </message>
+        <message>
+            <source>Fix: link the library that defines them — target_link_libraries(%1 PRIVATE …) — or add the source file that defines them to this target.</source>
+            <translation>Исправление: подключите библиотеку, где они определены, — target_link_libraries(%1 PRIVATE …) — или добавьте в эту цель исходный файл с их определением.</translation>
+        </message>
+        <message>
+            <source>Fix: here — this is the line of your code that led to it; the library usually fails because of what is passed to it from here.</source>
+            <translation>Исправление: здесь — это строка вашего кода, которая привела к ошибке; библиотека обычно падает из-за того, что ей передано отсюда.</translation>
         </message>
     </context>
     <context>
@@ -12652,6 +13311,185 @@ Requires %1</source>
         <message>
             <source>Could not write the rebase plan</source>
             <translation>Не удалось записать план rebase</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecoveryCenter</name>
+        <message>
+            <source>Snapshots of %1. Restoring saves the current state first, and never deletes files that came later.</source>
+            <translation>Снимки %1. При восстановлении сначала сохраняется текущее состояние, а появившиеся позже файлы никогда не удаляются.</translation>
+        </message>
+        <message>
+            <source>Create Checkpoint…</source>
+            <translation>Создать контрольную точку…</translation>
+        </message>
+        <message>
+            <source>Restore Selected Files</source>
+            <translation>Восстановить выбранные файлы</translation>
+        </message>
+        <message>
+            <source>Restore Whole Project</source>
+            <translation>Восстановить весь проект</translation>
+        </message>
+        <message>
+            <source>Delete Snapshot</source>
+            <translation>Удалить снимок</translation>
+        </message>
+        <message>
+            <source>Check for Damage</source>
+            <translation>Проверить на повреждения</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Файл</translation>
+        </message>
+        <message>
+            <source>Change since the snapshot</source>
+            <translation>Изменение после снимка</translation>
+        </message>
+        <message>
+            <source>%1 (snapshot ↔ now)</source>
+            <translation>%1 (снимок ↔ сейчас)</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Сейчас</translation>
+        </message>
+        <message>
+            <source>automatic</source>
+            <translation>автоматический</translation>
+        </message>
+        <message>
+            <source>checkpoint</source>
+            <translation>контрольная точка</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s)</source>
+            <translation>
+                <numerusform>%n файл</numerusform>
+                <numerusform>%n файла</numerusform>
+                <numerusform>%n файлов</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>No snapshots yet: Create Checkpoint saves the project as it is now.</source>
+            <translation>Снимков пока нет: «Создать контрольную точку» сохранит проект в текущем виде.</translation>
+        </message>
+        <message>
+            <source>Reading the project…</source>
+            <translation>Чтение проекта…</translation>
+        </message>
+        <message>
+            <source>changed</source>
+            <translation>изменён</translation>
+        </message>
+        <message>
+            <source>deleted since (can be restored)</source>
+            <translation>удалён позже (можно восстановить)</translation>
+        </message>
+        <message>
+            <source>new since (kept when restoring)</source>
+            <translation>новый (сохраняется при восстановлении)</translation>
+        </message>
+        <message>
+            <source>The project is the same as this snapshot.</source>
+            <translation>Проект совпадает с этим снимком.</translation>
+        </message>
+        <message>
+            <source>%1 changed, %2 deleted, %3 new</source>
+            <translation>изменено: %1, удалено: %2, новых: %3</translation>
+        </message>
+        <message>
+            <source>Create Checkpoint</source>
+            <translation>Создать контрольную точку</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>Имя:</translation>
+        </message>
+        <message>
+            <source>Checkpoint</source>
+            <translation>Контрольная точка</translation>
+        </message>
+        <message>
+            <source>Saving a snapshot…</source>
+            <translation>Сохранение снимка…</translation>
+        </message>
+        <message>
+            <source>No snapshot was taken: %1</source>
+            <translation>Снимок не создан: %1</translation>
+        </message>
+        <message>
+            <source>Saved "%1"</source>
+            <translation>«%1» сохранён</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved "%1"; %n file(s) too large were left out.</source>
+            <translation>
+                <numerusform>«%1» сохранён; %n слишком большой файл пропущен.</numerusform>
+                <numerusform>«%1» сохранён; %n слишком больших файла пропущено.</numerusform>
+                <numerusform>«%1» сохранён; %n слишком больших файлов пропущено.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Select changed or deleted files in the list first.</source>
+            <translation>Сначала выберите в списке изменённые или удалённые файлы.</translation>
+        </message>
+        <message>
+            <source>Put every file of "%1" back? The current state is saved as a snapshot first; files added since are kept.</source>
+            <translation>Вернуть все файлы из «%1»? Текущее состояние сначала сохранится как снимок; добавленные позже файлы останутся.</translation>
+        </message>
+        <message numerus="yes">
+            <source>Put %n file(s) back as they were in "%1"? The current state is saved as a snapshot first.</source>
+            <translation>
+                <numerusform>Вернуть %n файл к состоянию «%1»? Текущее состояние сначала сохранится как снимок.</numerusform>
+                <numerusform>Вернуть %n файла к состоянию «%1»? Текущее состояние сначала сохранится как снимок.</numerusform>
+                <numerusform>Вернуть %n файлов к состоянию «%1»? Текущее состояние сначала сохранится как снимок.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>Восстановить</translation>
+        </message>
+        <message>
+            <source>Restoring…</source>
+            <translation>Восстановление…</translation>
+        </message>
+        <message numerus="yes">
+            <source>Restored %n file(s). The state before is kept as a snapshot.</source>
+            <translation>
+                <numerusform>Восстановлен %n файл. Прежнее состояние сохранено как снимок.</numerusform>
+                <numerusform>Восстановлено %n файла. Прежнее состояние сохранено как снимок.</numerusform>
+                <numerusform>Восстановлено %n файлов. Прежнее состояние сохранено как снимок.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Delete the snapshot "%1"? It can't be restored afterwards; your project files are not touched.</source>
+            <translation>Удалить снимок «%1»? Восстановить из него будет нельзя; файлы проекта не затрагиваются.</translation>
+        </message>
+        <message>
+            <source>Could not delete the snapshot.</source>
+            <translation>Не удалось удалить снимок.</translation>
+        </message>
+        <message>
+            <source>Checking…</source>
+            <translation>Проверка…</translation>
+        </message>
+        <message>
+            <source>All snapshot data is intact.</source>
+            <translation>Все данные снимков целы.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n stored file(s) are damaged; restoring them will be refused.</source>
+            <translation>
+                <numerusform>%n сохранённый файл повреждён; его восстановление будет отклонено.</numerusform>
+                <numerusform>%n сохранённых файла повреждены; их восстановление будет отклонено.</numerusform>
+                <numerusform>%n сохранённых файлов повреждены; их восстановление будет отклонено.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Recovery Center</source>
+            <translation>Центр восстановления</translation>
         </message>
     </context>
     <context>
@@ -15811,6 +16649,38 @@ alice@example.com, bob@test.com
         <message>
             <source>Single-File Mode</source>
             <translation>Режим одного файла</translation>
+        </message>
+        <message>
+            <source>Automatic Snapshots</source>
+            <translation>Автоматические снимки</translation>
+        </message>
+        <message>
+            <source>When a .ryproj project opens, save a snapshot for the Recovery Center (at most once an hour). Snapshots live in the project's .ryte/snapshots folder, which is kept out of Git.</source>
+            <translation>При открытии проекта .ryproj сохранять снимок для центра восстановления (не чаще раза в час). Снимки хранятся в папке проекта .ryte/snapshots, исключённой из Git.</translation>
+        </message>
+        <message>
+            <source>Automatic Snapshots to Keep</source>
+            <translation>Сколько автоматических снимков хранить</translation>
+        </message>
+        <message>
+            <source>Older automatic snapshots are removed; checkpoints you made are never removed.</source>
+            <translation>Старые автоматические снимки удаляются; созданные вами контрольные точки не удаляются никогда.</translation>
+        </message>
+        <message>
+            <source>Largest File in a Snapshot (MB)</source>
+            <translation>Наибольший файл в снимке (МБ)</translation>
+        </message>
+        <message>
+            <source>Bigger files are left out of snapshots.</source>
+            <translation>Файлы большего размера не попадают в снимки.</translation>
+        </message>
+        <message>
+            <source>Largest Project for Snapshots (MB)</source>
+            <translation>Наибольший проект для снимков (МБ)</translation>
+        </message>
+        <message>
+            <source>A project bigger than this is not snapshotted.</source>
+            <translation>Для проектов большего размера снимки не создаются.</translation>
         </message>
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
@@ -21149,6 +22019,10 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Планшет 820×1180</translation>
         </message>
         <message>
+            <source>Custom…</source>
+            <translation>Свой…</translation>
+        </message>
+        <message>
             <source>Screen size</source>
             <translation>Размер экрана</translation>
         </message>
@@ -21169,6 +22043,90 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Сохранить экран как отдельную HTML-страницу</translation>
         </message>
         <message>
+            <source>Export QML…</source>
+            <translation>Экспорт QML…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a Qt Quick (QML) file, anchors included</source>
+            <translation>Сохранить экран как файл Qt Quick (QML) с привязками</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>Выровнять</translation>
+        </message>
+        <message>
+            <source>Line up the selected elements; one element lines up with the screen</source>
+            <translation>Выравнивает выделенные элементы; один элемент — по экрану</translation>
+        </message>
+        <message>
+            <source>Left Edges</source>
+            <translation>Левые края</translation>
+        </message>
+        <message>
+            <source>Horizontal Centres</source>
+            <translation>Центры по горизонтали</translation>
+        </message>
+        <message>
+            <source>Right Edges</source>
+            <translation>Правые края</translation>
+        </message>
+        <message>
+            <source>Top Edges</source>
+            <translation>Верхние края</translation>
+        </message>
+        <message>
+            <source>Vertical Centres</source>
+            <translation>Центры по вертикали</translation>
+        </message>
+        <message>
+            <source>Bottom Edges</source>
+            <translation>Нижние края</translation>
+        </message>
+        <message>
+            <source>Distribute Horizontally</source>
+            <translation>Распределить по горизонтали</translation>
+        </message>
+        <message>
+            <source>Distribute Vertically</source>
+            <translation>Распределить по вертикали</translation>
+        </message>
+        <message>
+            <source>Select three or more elements to distribute.</source>
+            <translation>Выделите три или более элемента для распределения.</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>Расположить</translation>
+        </message>
+        <message>
+            <source>Place the selected elements in a row, a column or a grid</source>
+            <translation>Располагает выделенные элементы в строку, столбец или сетку</translation>
+        </message>
+        <message>
+            <source>In a Row…</source>
+            <translation>В строку…</translation>
+        </message>
+        <message>
+            <source>In a Column…</source>
+            <translation>В столбец…</translation>
+        </message>
+        <message>
+            <source>In a Grid…</source>
+            <translation>Сеткой…</translation>
+        </message>
+        <message>
+            <source>Select two or more elements to arrange.</source>
+            <translation>Выделите два или более элемента для расположения.</translation>
+        </message>
+        <message>
+            <source>Gap (px):</source>
+            <translation>Промежуток (пкс):</translation>
+        </message>
+        <message>
+            <source>Columns:</source>
+            <translation>Столбцы:</translation>
+        </message>
+        <message>
             <source>Left</source>
             <translation>Слева</translation>
         </message>
@@ -21179,6 +22137,30 @@ Ctrl+Enter выполняет оператор под курсором (или �
         <message>
             <source>Right</source>
             <translation>Справа</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Нет</translation>
+        </message>
+        <message>
+            <source>Stretch</source>
+            <translation>Растянуть</translation>
+        </message>
+        <message>
+            <source>What the element keeps when the screen gets wider or narrower</source>
+            <translation>Что сохраняет элемент, когда экран становится шире или уже</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Сверху</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Снизу</translation>
+        </message>
+        <message>
+            <source>What the element keeps when the screen gets taller or shorter</source>
+            <translation>Что сохраняет элемент, когда экран становится выше или ниже</translation>
         </message>
         <message>
             <source>Name</source>
@@ -21229,6 +22211,18 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Цвет рамки</translation>
         </message>
         <message>
+            <source>Gradient to</source>
+            <translation>Градиент до</translation>
+        </message>
+        <message>
+            <source>Gradient angle</source>
+            <translation>Угол градиента</translation>
+        </message>
+        <message>
+            <source>Shadow blur</source>
+            <translation>Размытие тени</translation>
+        </message>
+        <message>
             <source>Border width</source>
             <translation>Толщина рамки</translation>
         </message>
@@ -21245,8 +22239,20 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Поворот</translation>
         </message>
         <message>
+            <source>Anchor (horizontal)</source>
+            <translation>Привязка (по горизонтали)</translation>
+        </message>
+        <message>
+            <source>Anchor (vertical)</source>
+            <translation>Привязка (по вертикали)</translation>
+        </message>
+        <message>
             <source>Colour</source>
             <translation>Цвет</translation>
+        </message>
+        <message>
+            <source>Gradient Colour</source>
+            <translation>Цвет градиента</translation>
         </message>
         <message>
             <source> copy</source>
@@ -21255,6 +22261,14 @@ Ctrl+Enter выполняет оператор под курсором (или �
         <message>
             <source>Ctrl+D</source>
             <translation>Ctrl+D</translation>
+        </message>
+        <message>
+            <source>Screen Size</source>
+            <translation>Размер экрана</translation>
+        </message>
+        <message>
+            <source>Width × height (px):</source>
+            <translation>Ширина × высота (пкс):</translation>
         </message>
         <message>
             <source>Export HTML</source>
@@ -21275,6 +22289,22 @@ Ctrl+Enter выполняет оператор под курсором (или �
         <message>
             <source>Images (*.png *.jpg *.jpeg *.gif *.webp *.svg)</source>
             <translation>Изображения (*.png *.jpg *.jpeg *.gif *.webp *.svg)</translation>
+        </message>
+        <message>
+            <source>Custom: %1×%2</source>
+            <translation>Свой: %1×%2</translation>
+        </message>
+        <message>
+            <source>Add…</source>
+            <translation>Добавить…</translation>
+        </message>
+        <message>
+            <source>Export QML</source>
+            <translation>Экспорт QML</translation>
+        </message>
+        <message>
+            <source>QML file (*.qml)</source>
+            <translation>Файл QML (*.qml)</translation>
         </message>
         <message>
             <source>UI Designer</source>
@@ -21394,6 +22424,10 @@ Ctrl+Enter выполняет оператор под курсором (или �
         <message>
             <source>Restore Last Session</source>
             <translation>Восстановить прошлый сеанс</translation>
+        </message>
+        <message>
+            <source>Recovery Center</source>
+            <translation>Центр восстановления</translation>
         </message>
         <message>
             <source>New File…</source>

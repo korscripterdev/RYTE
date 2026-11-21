@@ -3,6 +3,7 @@
 #include "extensions/ExtensionManager.h"
 
 #include "core/Diagnostics.h"
+#include "core/ProblemExplain.h"
 #include "core/FileSearch.h"
 #include "core/Hangul.h"
 #include "core/Workspace.h"
@@ -469,7 +470,9 @@ void MainWindow::publishProblems(const QString &command, int exitCode, const QSt
 			notify(tr("preLaunchTask \"%1\" failed (exit code %2); debugging was not started").arg(pending.label).arg(exitCode), Toast::Error);
 		}
 	}
-	const QList<ProblemMatchers::Problem> problems = ProblemMatchers::match(pending.matchers, output, pending.cwd);
+	QList<ProblemMatchers::Problem> problems = ProblemMatchers::match(pending.matchers, output, pending.cwd);
+	// Which package, where, and the line to fix; errors raised inside libraries move to your code.
+	ProblemExplain::enrich(problems, output, m_root.isEmpty() ? pending.cwd : m_root);
 	QHash<QString, QList<LspDiagnostic>> byPath;
 	int errors = 0;
 	int warnings = 0;

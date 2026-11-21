@@ -1,0 +1,310 @@
+#include "studio/game/GameRuntime.h"
+
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QPainter>
+#include <QPainterPath>
+
+#ifdef RYTE_HAS_QML
+#include <QJSEngine>
+#include <QJSValue>
+#endif
+
+#ifdef RYTE_HAS_MULTIMEDIA
+#include <QSoundEffect>
+#include <QUrl>
+#endif
+
+namespace {
+
+QColor cssColor(const QString &s, const QColor &fallback)
+{
+	if (s.isEmpty()) {
+		return fallback;
+	}
+	const QColor c(s);
+	return c.isValid() ? c : fallback;
+}
+
+// Only files inside the game's folder (no "..", no absolute paths): a scene cannot read the disk.
+QString insideFolder(const QString &folder, const QString &relative)
+{
+	if (relative.isEmpty() || QDir::isAbsolutePath(relative) || relative.contains(QLatin1String(".."))) {
+		return QString();
+	}
+	return QDir::cleanPath(QDir(folder).filePath(relative));
+}
+
+} // namespace
+
+GameRuntime::GameRuntime(QObject *parent)
+	: QObject(parent)
+{
+}
+
+GameRuntime::~GameRuntime()
+{
+#ifdef RYTE_HAS_QML
+	delete m_js;
+#endif
+}
+
+bool GameRuntime::available()
+{
+#ifdef RYTE_HAS_QML
+	return true;
+#else
+	return false;
+#endif
+}
+
+QString GameRuntime::engineSource()
+{
+	QFile f(QStringLiteral(":/engine/ryte-engine.js"));
+	return f.open(QIODevice::ReadOnly) ? QString::fromUtf8(f.readAll()) : QString();
+}
+
+bool GameRuntime::load(const QByteArray &sceneJson, const QString &folder, QString *error)
+{
+	m_folder = folder;
+	m_images.clear();
+	m_ok = false;
+	const QJsonDocument doc = QJsonDocument::fromJson(sceneJson);
+	if (!doc.isObject()) {
+		*error = tr("The scene is not valid JSON");
+		return false;
+	}
+	m_assets = doc.object().value(QStringLiteral("assets")).toObject();
+#ifdef RYTE_HAS_QML
+	delete m_js;
+	m_js = new QJSEngine;
+	m_js->installExtensions(QJSEngine::ConsoleExtension);
+	const QString source = engineSource();
+	if (source.isEmpty()) {
+		*error = tr("The game engine runtime is missing from this build");
+		return false;
+	}
+	QJSValue r = m_js->evaluate(source, QStringLiteral("ryte-engine.js"));
+	if (r.isError()) {
+		*error = r.toString();
+		return false;
+	}
+	QJSEngine::setObjectOwnership(this, QJSEngine::CppOwnership);
+	m_js->globalObject().setProperty(QStringLiteral("__host"), m_js->newQObject(this));
+	m_js->globalObject().setProperty(QStringLiteral("__scene"), QString::fromUtf8(sceneJson));
+	r = m_js->evaluate(QStringLiteral("var __game = new RyteEngine.Game(__scene, __host); 1"));
+	if (r.isError()) {
+		*error = r.toString();
+		return false;
+	}
+	m_ok = true;
+	return true;
+#else
+	*error = tr("This build of RYTE has no JavaScript engine (Qt QML), so games cannot run");
+	return false;
+#endif
+}
+
+void GameRuntime::start()
+{
+#ifdef RYTE_HAS_QML
+	if (m_ok) {
+		const QJSValue r = m_js->evaluate(QStringLiteral("__game.start(); 1"));
+		if (r.isError()) emit logged(QStringLiteral("error"), r.toString());
+	}
+#endif
+}
+
+void GameRuntime::step(double seconds)
+{
+#ifdef RYTE_HAS_QML
+	if (!m_ok) return;
+	QJSValue game = m_js->globalObject().property(QStringLiteral("__game"));
+	const QJSValue r = game.property(QStringLiteral("update")).callWithInstance(game, { QJSValue(seconds) });
+	if (r.isError()) emit logged(QStringLiteral("error"), r.toString());
+#else
+	Q_UNUSED(seconds);
+#endif
+}
+
+void GameRuntime::input(const QString &type, const QString &key, double x, double y)
+{
+#ifdef RYTE_HAS_QML
+	if (!m_ok) return;
+	QJSValue game = m_js->globalObject().property(QStringLiteral("__game"));
+	game.property(QStringLiteral("input")).callWithInstance(game, { QJSValue(type), QJSValue(key), QJSValue(x), QJSValue(y) });
+#else
+	Q_UNUSED(type);
+	Q_UNUSED(key);
+	Q_UNUSED(x);
+	Q_UNUSED(y);
+#endif
+}
+
+QJsonObject GameRuntime::displayList()
+{
+#ifdef RYTE_HAS_QML
+	if (!m_ok) return {};
+	const QJSValue r = m_js->evaluate(QStringLiteral("JSON.stringify(__game.render())"));
+	if (r.isError()) {
+		emit logged(QStringLiteral("error"), r.toString());
+		return {};
+	}
+	return QJsonDocument::fromJson(r.toString().toUtf8()).object();
+#else
+	return {};
+#endif
+}
+
+QJsonObject GameRuntime::snapshot()
+{
+#ifdef RYTE_HAS_QML
+	if (!m_ok) return {};
+	const QJSValue r = m_js->evaluate(QStringLiteral("JSON.stringify(__game.snapshot())"));
+	return r.isError() ? QJsonObject() : QJsonDocument::fromJson(r.toString().toUtf8()).object();
+#else
+	return {};
+#endif
+}
+
+QStringList GameRuntime::errors()
+{
+	QStringList out;
+	for (const QJsonValue &v : displayList().value(QStringLiteral("errors")).toArray()) out << v.toString();
+	return out;
+}
+
+void GameRuntime::log(const QString &level, const QString &message)
+{
+	emit logged(level, message);
+}
+
+void GameRuntime::playSound(const QString &name)
+{
+#ifdef RYTE_HAS_MULTIMEDIA
+	const QString path = insideFolder(m_folder, m_assets.value(QStringLiteral("sounds")).toObject().value(name).toString());
+	if (path.isEmpty() || !QFileInfo::exists(path)) {
+		emit logged(QStringLiteral("error"), tr("No sound \"%1\"").arg(name));
+		return;
+	}
+	auto *effect = new QSoundEffect(this);
+	effect->setSource(QUrl::fromLocalFile(path));
+	connect(effect, &QSoundEffect::playingChanged, effect, [effect] {
+		if (!effect->isPlaying()) effect->deleteLater();
+	});
+	effect->play();
+#else
+	Q_UNUSED(name);
+#endif
+}
+
+QString GameRuntime::loadScene(const QString &name)
+{
+	QString file = name.endsWith(QLatin1String(".ryscene")) ? name : name + QStringLiteral(".ryscene");
+	const QString path = insideFolder(m_folder, file);
+	QFile f(path);
+	if (path.isEmpty() || !f.open(QIODevice::ReadOnly) || f.size() > 32 * 1024 * 1024) {
+		return QString();
+	}
+	const QByteArray data = f.readAll();
+	m_assets = QJsonDocument::fromJson(data).object().value(QStringLiteral("assets")).toObject();
+	m_images.clear();
+	return QString::fromUtf8(data);
+}
+
+QImage GameRuntime::image(const QString &name)
+{
+	if (name.isEmpty()) return QImage();
+	auto it = m_images.constFind(name);
+	if (it != m_images.cend()) return it.value();
+	const QString path = insideFolder(m_folder, m_assets.value(QStringLiteral("images")).toObject().value(name).toString());
+	QImage img;
+	if (!path.isEmpty()) img.load(path);
+	m_images.insert(name, img);
+	return img;
+}
+
+QPointF GameRuntime::toGame(const QRectF &target, QSizeF game, QPointF widget)
+{
+	const double s = qMin(target.width() / qMax(1.0, game.width()), target.height() / qMax(1.0, game.height()));
+	const QPointF origin(target.left() + (target.width() - game.width() * s) / 2, target.top() + (target.height() - game.height() * s) / 2);
+	return (widget - origin) / s;
+}
+
+void GameRuntime::paint(QPainter &p, const QRectF &target, const QJsonObject &list)
+{
+	const double W = qMax(1.0, list.value(QStringLiteral("width")).toDouble(960)), H = qMax(1.0, list.value(QStringLiteral("height")).toDouble(540));
+	const double s = qMin(target.width() / W, target.height() / H);
+	const QRectF view(target.left() + (target.width() - W * s) / 2, target.top() + (target.height() - H * s) / 2, W * s, H * s);
+	p.save();
+	p.setRenderHint(QPainter::Antialiasing);
+	p.setRenderHint(QPainter::SmoothPixmapTransform);
+	p.fillRect(target, Qt::black);
+	p.setClipRect(view);
+	p.fillRect(view, cssColor(list.value(QStringLiteral("background")).toString(), QColor(0x20, 0x24, 0x2c)));
+	const QJsonObject cam = list.value(QStringLiteral("camera")).toObject();
+	const double cx = cam.value(QStringLiteral("x")).toDouble(W / 2), cy = cam.value(QStringLiteral("y")).toDouble(H / 2), zoom = cam.value(QStringLiteral("zoom")).toDouble(1);
+	for (const QJsonValue &v : list.value(QStringLiteral("items")).toArray()) {
+		const QJsonObject it = v.toObject();
+		const QString t = it.value(QStringLiteral("t")).toString();
+		p.save();
+		p.translate(view.topLeft());
+		p.scale(s, s);
+		if (!it.value(QStringLiteral("screen")).toBool()) {
+			p.translate(W / 2, H / 2);
+			p.scale(zoom, zoom);
+			p.translate(-cx, -cy);
+		}
+		p.translate(it.value(QStringLiteral("x")).toDouble(), it.value(QStringLiteral("y")).toDouble());
+		p.rotate(it.value(QStringLiteral("rot")).toDouble());
+		p.scale(it.value(QStringLiteral("sx")).toDouble(1), it.value(QStringLiteral("sy")).toDouble(1));
+		p.setOpacity(qBound(0.0, it.value(QStringLiteral("alpha")).toDouble(1), 1.0));
+		const double w = it.value(QStringLiteral("w")).toDouble(32), h = it.value(QStringLiteral("h")).toDouble(32);
+		const QColor color = cssColor(it.value(QStringLiteral("color")).toString(), QColor(0x4a, 0x90, 0xe2));
+		const QString outline = it.value(QStringLiteral("outline")).toString();
+		if (t == QLatin1String("rect")) {
+			const QRectF r(-w / 2, -h / 2, w, h);
+			const double round = it.value(QStringLiteral("round")).toDouble();
+			QPainterPath path;
+			round > 0 ? path.addRoundedRect(r, round, round) : path.addRect(r);
+			p.fillPath(path, color);
+			if (!outline.isEmpty()) p.strokePath(path, QPen(cssColor(outline, Qt::white), 2));
+		} else if (t == QLatin1String("circle")) {
+			const double r = it.value(QStringLiteral("r")).toDouble(16);
+			p.setPen(outline.isEmpty() ? Qt::NoPen : QPen(cssColor(outline, Qt::white), 2));
+			p.setBrush(color);
+			p.drawEllipse(QPointF(0, 0), r, r);
+		} else if (t == QLatin1String("image")) {
+			const QImage img = image(it.value(QStringLiteral("image")).toString());
+			if (it.value(QStringLiteral("flip")).toBool()) p.scale(-1, 1);
+			const QRectF r(-w / 2, -h / 2, w, h);
+			if (!img.isNull()) {
+				QRectF src(0, 0, img.width(), img.height());
+				if (it.contains(QStringLiteral("frame"))) {
+					const int cols = qMax(1, it.value(QStringLiteral("cols")).toInt(1)), rows = qMax(1, it.value(QStringLiteral("rows")).toInt(1));
+					const int f = it.value(QStringLiteral("frame")).toInt();
+					const double fw = double(img.width()) / cols, fh = double(img.height()) / rows;
+					src = QRectF((f % cols) * fw, (f / cols % rows) * fh, fw, fh);
+				}
+				p.drawImage(r, img, src);
+			} else {
+				p.fillRect(r, it.value(QStringLiteral("color")).toString().isEmpty() ? QColor(0xff, 0x40, 0xa0) : color);
+			}
+		} else if (t == QLatin1String("text")) {
+			QFont f = p.font();
+			f.setPixelSize(qMax(1, int(it.value(QStringLiteral("size")).toDouble(24))));
+			f.setBold(it.value(QStringLiteral("bold")).toBool());
+			p.setFont(f);
+			p.setPen(cssColor(it.value(QStringLiteral("color")).toString(), Qt::white));
+			const QString align = it.value(QStringLiteral("align")).toString();
+			const Qt::Alignment a = align == QLatin1String("left") ? Qt::AlignLeft : align == QLatin1String("right") ? Qt::AlignRight : Qt::AlignHCenter;
+			const QRectF r(align == QLatin1String("left") ? 0 : align == QLatin1String("right") ? -4000 : -2000, -f.pixelSize(), 4000, f.pixelSize() * 2);
+			p.drawText(r, a | Qt::AlignVCenter, it.value(QStringLiteral("text")).toString());
+		}
+		p.restore();
+	}
+	p.restore();
+}

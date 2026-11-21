@@ -1380,7 +1380,7 @@
 	QT_TRANSLATE_NOOP("Settings", "Seek Step"),
 	QT_TRANSLATE_NOOP("Settings", "Seconds skipped with the Left/Right arrow keys."),
 	QT_TRANSLATE_NOOP("Settings", "Open Sound in the Audio Editor"),
-	QT_TRANSLATE_NOOP("Settings", "Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Formats other than WAV need ffmpeg."),
+	QT_TRANSLATE_NOOP("Settings", "Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Every format is read inside RYTE."),
 	QT_TRANSLATE_NOOP("Settings", "Office, 3D & CAD"),
 	QT_TRANSLATE_NOOP("Settings", "Edit Documents, Sheets, Slides, 3D and CAD"),
 	QT_TRANSLATE_NOOP("Settings", "Word, Excel, PowerPoint, Hancom, OpenDocument, 3D model and CAD files open in Designer Studio's editors. Off: they open read-only in the viewers."),

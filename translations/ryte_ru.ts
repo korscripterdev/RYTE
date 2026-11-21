@@ -994,16 +994,8 @@ Undo them anyway?</source>
             <translation>Экспорт</translation>
         </message>
         <message>
-            <source>WAV, MP3, FLAC, OGG, M4A…</source>
-            <translation>WAV, MP3, FLAC, OGG, M4A…</translation>
-        </message>
-        <message>
             <source>Export Sound</source>
             <translation>Экспорт звука</translation>
-        </message>
-        <message>
-            <source>WAV 16-bit (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;Opus (*.opus);;AAC (*.m4a)</source>
-            <translation>WAV 16 бит (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;Opus (*.opus);;AAC (*.m4a)</translation>
         </message>
         <message>
             <source>▶ Play</source>
@@ -1410,26 +1402,6 @@ Undo them anyway?</source>
             <translation>Новый звук</translation>
         </message>
         <message>
-            <source>Opening this format needs ffmpeg (install it and RYTE finds it on PATH); WAV files open without it.</source>
-            <translation>Для этого формата нужен ffmpeg (установите — RYTE найдёт его в PATH); WAV открываются без него.</translation>
-        </message>
-        <message>
-            <source>The sound is too long to edit in memory</source>
-            <translation>Звук слишком длинный для редактирования в памяти</translation>
-        </message>
-        <message>
-            <source>ffmpeg could not decode the file</source>
-            <translation>ffmpeg не смог декодировать файл</translation>
-        </message>
-        <message>
-            <source>Saving .%1 needs ffmpeg; WAV saves without it.</source>
-            <translation>Для сохранения .%1 нужен ffmpeg; WAV сохраняется без него.</translation>
-        </message>
-        <message>
-            <source>Could not write %1</source>
-            <translation>Не удалось записать %1</translation>
-        </message>
-        <message>
             <source>Could not open %1: %2</source>
             <translation>Не удалось открыть %1: %2</translation>
         </message>
@@ -1576,12 +1548,24 @@ RMS: %2 dBFS
             <translation>Сохранить звук</translation>
         </message>
         <message>
-            <source>WAV (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;AAC (*.m4a)</source>
-            <translation>WAV (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;AAC (*.m4a)</translation>
-        </message>
-        <message>
             <source>Extension Change</source>
             <translation>Изменение расширением</translation>
+        </message>
+        <message>
+            <source>Opening %1…</source>
+            <translation>Открытие %1…</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отмена</translation>
+        </message>
+        <message>
+            <source>Saving %1…</source>
+            <translation>Сохранение %1…</translation>
+        </message>
+        <message>
+            <source>Save a copy as WAV, MP3, M4A, FLAC…</source>
+            <translation>Сохранить копию как WAV, MP3, M4A, FLAC…</translation>
         </message>
     </context>
     <context>
@@ -3570,7 +3554,7 @@ RMS: %2 dBFS
         </message>
         <message>
             <source>Select</source>
-            <translation>SELECT</translation>
+            <translation>Выбрать</translation>
         </message>
         <message>
             <source>Line</source>
@@ -12493,16 +12477,8 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>%1: %2</translation>
         </message>
         <message>
-            <source>Compressing sounds needs ffmpeg (https://ffmpeg.org; Homebrew: brew install ffmpeg, Windows: winget install ffmpeg).</source>
-            <translation>Для сжатия звука нужен ffmpeg (https://ffmpeg.org; Homebrew: brew install ffmpeg, Windows: winget install ffmpeg).</translation>
-        </message>
-        <message>
             <source>Compressing %1…</source>
             <translation>Сжатие %1…</translation>
-        </message>
-        <message>
-            <source>ffmpeg could not compress %1</source>
-            <translation>ffmpeg не удалось сжать %1</translation>
         </message>
         <message>
             <source>%1 is already as small as it gets in this format</source>
@@ -12582,7 +12558,7 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         </message>
         <message>
             <source>Select</source>
-            <translation>SELECT</translation>
+            <translation>Выбрать</translation>
         </message>
         <message>
             <source>Select an item</source>
@@ -14468,6 +14444,14 @@ Max: %4</source>
             <source>The extension tool's changes were not applied: %1</source>
             <translation>Изменения инструмента расширения не применены: %1</translation>
         </message>
+        <message>
+            <source>RYTE cannot write .%1 sound on this computer, so %2 stays as it is</source>
+            <translation>RYTE не может записывать звук .%1 на этом компьютере, поэтому %2 остаётся как есть</translation>
+        </message>
+        <message>
+            <source>Could not compress %1: %2</source>
+            <translation>Не удалось сжать %1: %2</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -14508,6 +14492,69 @@ Max: %4</source>
         <message>
             <source>No MCP tool named %1</source>
             <translation>Нет инструмента MCP с именем %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaCodec</name>
+        <message>
+            <source>The file does not exist</source>
+            <translation>Файл не существует</translation>
+        </message>
+        <message>
+            <source>The file could not be read in time</source>
+            <translation>Файл не удалось прочитать вовремя</translation>
+        </message>
+        <message>
+            <source>This is not a sound or video file RYTE can read</source>
+            <translation>Это не звуковой или видеофайл, который RYTE умеет читать</translation>
+        </message>
+        <message>
+            <source>The file has no sound</source>
+            <translation>В файле нет звука</translation>
+        </message>
+        <message>
+            <source>Reading the sound stopped responding</source>
+            <translation>Чтение звука перестало отвечать</translation>
+        </message>
+        <message>
+            <source>Cancelled</source>
+            <translation>Отменено</translation>
+        </message>
+        <message>
+            <source>The sound is too long to edit in memory</source>
+            <translation>Звук слишком длинный для редактирования в памяти</translation>
+        </message>
+        <message>
+            <source>The sound could not be read</source>
+            <translation>Не удалось прочитать звук</translation>
+        </message>
+        <message>
+            <source>RYTE cannot write .%1 sound on this computer; choose %2</source>
+            <translation>RYTE не может записывать звук .%1 на этом компьютере; выберите %2</translation>
+        </message>
+        <message>
+            <source>Nothing to write</source>
+            <translation>Нечего записывать</translation>
+        </message>
+        <message>
+            <source>This computer has no encoder for that format</source>
+            <translation>На этом компьютере нет кодировщика для этого формата</translation>
+        </message>
+        <message>
+            <source>The encoder did not start</source>
+            <translation>Кодировщик не запустился</translation>
+        </message>
+        <message>
+            <source>The encoder stopped responding</source>
+            <translation>Кодировщик перестал отвечать</translation>
+        </message>
+        <message>
+            <source>The encoder wrote nothing</source>
+            <translation>Кодировщик ничего не записал</translation>
+        </message>
+        <message>
+            <source>The file has no picture</source>
+            <translation>В файле нет изображения</translation>
         </message>
     </context>
     <context>
@@ -17626,6 +17673,389 @@ alice@example.com, bob@test.com
 Add ▸ puts new ones in; ▶ Play Game tries it.</source>
             <translation>Выберите объект в сцене или списке.
 Добавить ▸ — новые объекты; ▶ Играть — проверить.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SceneParts</name>
+        <message>
+            <source>Shape</source>
+            <translation>Форма</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>Тип</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>Ширина</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>Высота</translation>
+        </message>
+        <message>
+            <source>Radius</source>
+            <translation>Радиус</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Цвет</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>Структура</translation>
+        </message>
+        <message>
+            <source>Corner radius</source>
+            <translation>Радиус углов</translation>
+        </message>
+        <message>
+            <source>Sprite</source>
+            <translation>Спрайт</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>Изображение</translation>
+        </message>
+        <message>
+            <source>Mirror</source>
+            <translation>Зеркало</translation>
+        </message>
+        <message>
+            <source>Sheet columns</source>
+            <translation>Столбцов в листе</translation>
+        </message>
+        <message>
+            <source>Sheet rows</source>
+            <translation>Строк в листе</translation>
+        </message>
+        <message>
+            <source>Animation fps</source>
+            <translation>Кадров анимации в секунду</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Текст</translation>
+        </message>
+        <message>
+            <source>Text ({score} shows a variable)</source>
+            <translation>Текст ({score} показывает переменную)</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Размер</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>Выровнять</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>Жирный</translation>
+        </message>
+        <message>
+            <source>Physics body</source>
+            <translation>Физическое тело</translation>
+        </message>
+        <message>
+            <source>Gravity</source>
+            <translation>Гравитация</translation>
+        </message>
+        <message>
+            <source>Friction</source>
+            <translation>Трение</translation>
+        </message>
+        <message>
+            <source>Bounce</source>
+            <translation>Упругость</translation>
+        </message>
+        <message>
+            <source>Air drag</source>
+            <translation>Сопротивление воздуха</translation>
+        </message>
+        <message>
+            <source>Top speed</source>
+            <translation>Макс. скорость</translation>
+        </message>
+        <message>
+            <source>Collider</source>
+            <translation>Коллайдер</translation>
+        </message>
+        <message>
+            <source>Offset X</source>
+            <translation>Смещение X</translation>
+        </message>
+        <message>
+            <source>Offset Y</source>
+            <translation>Смещение Y</translation>
+        </message>
+        <message>
+            <source>Trigger (no push)</source>
+            <translation>Триггер (без толчка)</translation>
+        </message>
+        <message>
+            <source>Camera</source>
+            <translation>Камера</translation>
+        </message>
+        <message>
+            <source>Follow this</source>
+            <translation>Следовать за этим</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Масштаб</translation>
+        </message>
+        <message>
+            <source>Smoothing</source>
+            <translation>Сглаживание</translation>
+        </message>
+        <message>
+            <source>Platformer (arrows / A D, jump with ↑ or Space)</source>
+            <translation>Платформер (стрелки / A D, прыжок ↑ или пробел)</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Скорость</translation>
+        </message>
+        <message>
+            <source>Jump</source>
+            <translation>Прыжок</translation>
+        </message>
+        <message>
+            <source>Top-down movement (arrows / WASD)</source>
+            <translation>Движение сверху (стрелки / WASD)</translation>
+        </message>
+        <message>
+            <source>Turn to face</source>
+            <translation>Поворачиваться по ходу</translation>
+        </message>
+        <message>
+            <source>Follow another</source>
+            <translation>Следовать за другим</translation>
+        </message>
+        <message>
+            <source>Target name</source>
+            <translation>Имя цели</translation>
+        </message>
+        <message>
+            <source>Stop at</source>
+            <translation>Остановиться на</translation>
+        </message>
+        <message>
+            <source>Spin</source>
+            <translation>Вращение</translation>
+        </message>
+        <message>
+            <source>Degrees per second</source>
+            <translation>Градусов в секунду</translation>
+        </message>
+        <message>
+            <source>Move steadily</source>
+            <translation>Двигаться равномерно</translation>
+        </message>
+        <message>
+            <source>X speed</source>
+            <translation>Скорость X</translation>
+        </message>
+        <message>
+            <source>Y speed</source>
+            <translation>Скорость Y</translation>
+        </message>
+        <message>
+            <source>Collectible</source>
+            <translation>Собираемый предмет</translation>
+        </message>
+        <message>
+            <source>Adds</source>
+            <translation>Прибавляет</translation>
+        </message>
+        <message>
+            <source>To variable</source>
+            <translation>В переменную</translation>
+        </message>
+        <message>
+            <source>Collected by tag</source>
+            <translation>Собирает тег</translation>
+        </message>
+        <message>
+            <source>Sound</source>
+            <translation>Звук</translation>
+        </message>
+        <message>
+            <source>Hurts on touch</source>
+            <translation>Наносит урон при касании</translation>
+        </message>
+        <message>
+            <source>Takes</source>
+            <translation>Отнимает</translation>
+        </message>
+        <message>
+            <source>From variable</source>
+            <translation>Из переменной</translation>
+        </message>
+        <message>
+            <source>Hurts tag</source>
+            <translation>Наносит урон тегу</translation>
+        </message>
+        <message>
+            <source>Spawner</source>
+            <translation>Спавнер</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>Шаблон</translation>
+        </message>
+        <message>
+            <source>Every (seconds)</source>
+            <translation>Каждые (секунды)</translation>
+        </message>
+        <message>
+            <source>Wrap around the screen</source>
+            <translation>Переход через край экрана</translation>
+        </message>
+        <message>
+            <source>Remove when off screen</source>
+            <translation>Удалять за экраном</translation>
+        </message>
+        <message>
+            <source>Margin</source>
+            <translation>Запас</translation>
+        </message>
+        <message>
+            <source>Blink</source>
+            <translation>Мигание</translation>
+        </message>
+        <message>
+            <source>Times per second</source>
+            <translation>Раз в секунду</translation>
+        </message>
+        <message>
+            <source>Target (empty = self, other, or a name)</source>
+            <translation>Цель (пусто = сам, other или имя)</translation>
+        </message>
+        <message>
+            <source>Set variable</source>
+            <translation>Задать переменную</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>Переменная</translation>
+        </message>
+        <message>
+            <source>Value (expression)</source>
+            <translation>Значение (выражение)</translation>
+        </message>
+        <message>
+            <source>Add to variable</source>
+            <translation>Прибавить к переменной</translation>
+        </message>
+        <message>
+            <source>Amount (expression)</source>
+            <translation>Величина (выражение)</translation>
+        </message>
+        <message>
+            <source>Move by</source>
+            <translation>Сместить на</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Move to</source>
+            <translation>Переместить в</translation>
+        </message>
+        <message>
+            <source>Set speed</source>
+            <translation>Задать скорость</translation>
+        </message>
+        <message>
+            <source>Push</source>
+            <translation>Push</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Повернуть</translation>
+        </message>
+        <message>
+            <source>Degrees</source>
+            <translation>Градусы</translation>
+        </message>
+        <message>
+            <source>Create from template</source>
+            <translation>Создать из шаблона</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Убрать</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Показать</translation>
+        </message>
+        <message>
+            <source>Hide</source>
+            <translation>Скрыть</translation>
+        </message>
+        <message>
+            <source>Set text</source>
+            <translation>Задать текст</translation>
+        </message>
+        <message>
+            <source>Text ({score} for variables)</source>
+            <translation>Текст ({score} для переменных)</translation>
+        </message>
+        <message>
+            <source>Play sound</source>
+            <translation>Проиграть звук</translation>
+        </message>
+        <message>
+            <source>Go to scene</source>
+            <translation>Перейти к сцене</translation>
+        </message>
+        <message>
+            <source>Scene file name</source>
+            <translation>Имя файла сцены</translation>
+        </message>
+        <message>
+            <source>Restart the scene</source>
+            <translation>Перезапустить сцену</translation>
+        </message>
+        <message>
+            <source>Log a message</source>
+            <translation>Записать сообщение</translation>
+        </message>
+        <message>
+            <source>When the game starts</source>
+            <translation>При старте игры</translation>
+        </message>
+        <message>
+            <source>Every frame</source>
+            <translation>Каждый кадр</translation>
+        </message>
+        <message>
+            <source>When a key is pressed</source>
+            <translation>При нажатии клавиши</translation>
+        </message>
+        <message>
+            <source>While a key is held</source>
+            <translation>Пока клавиша зажата</translation>
+        </message>
+        <message>
+            <source>When it touches (tag or name)</source>
+            <translation>При касании (тег или имя)</translation>
+        </message>
+        <message>
+            <source>When clicked</source>
+            <translation>При щелчке</translation>
+        </message>
+        <message>
+            <source>Every N seconds</source>
+            <translation>Каждые N секунд</translation>
         </message>
     </context>
     <context>
@@ -23707,10 +24137,6 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
             <translation>Открывать звук в аудиоредакторе</translation>
         </message>
         <message>
-            <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Formats other than WAV need ffmpeg.</source>
-            <translation>Звуковые файлы (WAV, MP3, FLAC, OGG…) открываются в редакторе волны и спектра. Выкл.: в простом проигрывателе. Форматам кроме WAV нужен ffmpeg.</translation>
-        </message>
-        <message>
             <source>Office, 3D &amp; CAD</source>
             <translation>Офис, 3D и CAD</translation>
         </message>
@@ -23729,6 +24155,10 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
         <message>
             <source>Path of the ODA File Converter or LibreDWG's dwg2dxf, used to open and save DWG drawings. Empty looks for them on the PATH and in the usual install folders.</source>
             <translation>Путь к ODA File Converter или dwg2dxf из LibreDWG для открытия и сохранения чертежей DWG. Пусто — поиск в PATH и обычных папках установки.</translation>
+        </message>
+        <message>
+            <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Every format is read inside RYTE.</source>
+            <translation>Звуковые файлы (WAV, MP3, FLAC, OGG…) открываются в редакторе волны и спектра. Выкл.: в простом проигрывателе. Все форматы читаются внутри RYTE.</translation>
         </message>
     </context>
     <context>
@@ -25258,7 +25688,7 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
         </message>
         <message>
             <source>Select</source>
-            <translation>SELECT</translation>
+            <translation>Выбрать</translation>
         </message>
         <message>
             <source>Set Interval</source>
@@ -27592,10 +28022,6 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Не удалось открыть %1: %2</translation>
         </message>
         <message>
-            <source>The video editor renders with ffmpeg, which was not found. Install it (it must be on PATH) to see frames and export.</source>
-            <translation>Видеоредактор отрисовывает через ffmpeg, но он не найден. Установите его (должен быть в PATH), чтобы видеть кадры и экспортировать.</translation>
-        </message>
-        <message>
             <source> (missing)</source>
             <translation> (нет)</translation>
         </message>
@@ -27620,10 +28046,6 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Медиа (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.flac *.ogg *.m4a *.aac *.png *.jpg *.jpeg *.gif *.webp *.bmp);;Все файлы (*)</translation>
         </message>
         <message>
-            <source>ffmpeg is needed to read media files</source>
-            <translation>Для чтения медиафайлов нужен ffmpeg</translation>
-        </message>
-        <message>
             <source>Add Clip</source>
             <translation>Добавить клип</translation>
         </message>
@@ -27634,10 +28056,6 @@ Ctrl+Enter выполняет оператор под курсором (или �
         <message>
             <source>Add Colour Card</source>
             <translation>Добавить цветную заставку</translation>
-        </message>
-        <message>
-            <source>ffmpeg not found</source>
-            <translation>ffmpeg не найден</translation>
         </message>
         <message>
             <source>Preparing the preview…</source>
@@ -27652,48 +28070,16 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Предпросмотр</translation>
         </message>
         <message>
-            <source>Preview rendered to %1 (this build cannot play video)</source>
-            <translation>Просмотр отрисован в %1 (эта сборка не воспроизводит видео)</translation>
-        </message>
-        <message>
             <source>Export</source>
             <translation>Экспорт</translation>
-        </message>
-        <message>
-            <source>Exporting needs ffmpeg on PATH.</source>
-            <translation>Для экспорта нужен ffmpeg в PATH.</translation>
         </message>
         <message>
             <source>Export Video</source>
             <translation>Экспорт видео</translation>
         </message>
         <message>
-            <source>MP4 (H.264 + AAC)</source>
-            <translation>MP4 (H.264 + AAC)</translation>
-        </message>
-        <message>
-            <source>WebM (VP9 + Opus)</source>
-            <translation>WebM (VP9 + Opus)</translation>
-        </message>
-        <message>
-            <source>Animated GIF</source>
-            <translation>Анимированный GIF</translation>
-        </message>
-        <message>
-            <source>Sound only: MP3</source>
-            <translation>Только звук: MP3</translation>
-        </message>
-        <message>
-            <source>Sound only: WAV</source>
-            <translation>Только звук: WAV</translation>
-        </message>
-        <message>
             <source>Project size (%1×%2)</source>
             <translation>Размер проекта (%1×%2)</translation>
-        </message>
-        <message>
-            <source>CRF: lower is better quality and a larger file (18–28 is usual)</source>
-            <translation>CRF: меньше — выше качество и больше файл (обычно 18–28)</translation>
         </message>
         <message>
             <source>Format</source>
@@ -27702,10 +28088,6 @@ Ctrl+Enter выполняет оператор под курсором (или �
         <message>
             <source>Size</source>
             <translation>Размер</translation>
-        </message>
-        <message>
-            <source>Quality (CRF)</source>
-            <translation>Качество (CRF)</translation>
         </message>
         <message>
             <source>Exporting %1…</source>
@@ -27743,6 +28125,65 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <source>Extension Change</source>
             <translation>Изменение расширением</translation>
         </message>
+        <message>
+            <source>%1 is not a sound, video or picture RYTE can read</source>
+            <translation>%1 — не звук, видео или изображение, которые RYTE умеет читать</translation>
+        </message>
+        <message>
+            <source>This computer has no MP4 video encoder, so there is no moving preview; the picture above follows the playhead</source>
+            <translation>На этом компьютере нет видеокодировщика MP4, поэтому нет движущегося просмотра; картинка выше следует за позицией</translation>
+        </message>
+        <message>
+            <source>Higher is better quality and a larger file</source>
+            <translation>Выше — лучше качество и больше файл</translation>
+        </message>
+        <message>
+            <source>Quality</source>
+            <translation>Качество</translation>
+        </message>
+    </context>
+    <context>
+        <name>VideoRenderer</name>
+        <message>
+            <source>MP4 video</source>
+            <translation>Видео MP4</translation>
+        </message>
+        <message>
+            <source>Animated GIF</source>
+            <translation>Анимированный GIF</translation>
+        </message>
+        <message>
+            <source>PNG picture of the first frame</source>
+            <translation>PNG первого кадра</translation>
+        </message>
+        <message>
+            <source>Sound only: %1</source>
+            <translation>Только звук: %1</translation>
+        </message>
+        <message>
+            <source>Nothing to render: the timeline is empty</source>
+            <translation>Нечего выводить: шкала времени пуста</translation>
+        </message>
+        <message>
+            <source>Cancelled</source>
+            <translation>Отменено</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>Не удалось записать %1</translation>
+        </message>
+        <message>
+            <source>A GIF this long would be huge; export at most 200 seconds, or choose MP4</source>
+            <translation>Такой длинный GIF будет огромным; экспортируйте не более 200 секунд или выберите MP4</translation>
+        </message>
+        <message>
+            <source>RYTE cannot export .%1 here</source>
+            <translation>RYTE не может экспортировать .%1 здесь</translation>
+        </message>
+        <message>
+            <source>This computer has no MP4 video encoder; export a GIF or the sound instead</source>
+            <translation>На этом компьютере нет видеокодировщика MP4; экспортируйте GIF или звук</translation>
+        </message>
     </context>
     <context>
         <name>Viewers</name>
@@ -27759,20 +28200,12 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Обрезка</translation>
         </message>
         <message>
-            <source>Cutting %1 needs ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg). WAV files are cut by RYTE itself.</source>
-            <translation>Для обрезки %1 нужен ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg). Файлы WAV RYTE режет сам.</translation>
-        </message>
-        <message>
             <source>Trim %1</source>
             <translation>Обрезать %1</translation>
         </message>
         <message>
             <source>to the end, like 1:30.5</source>
             <translation>до конца, например 1:30.5</translation>
-        </message>
-        <message>
-            <source>Exact cut (re-encodes; slower). Off: cuts at the nearest keyframe without quality loss.</source>
-            <translation>Точная обрезка (перекодирование; медленнее). Выкл.: обрезка по ближайшему ключевому кадру без потерь.</translation>
         </message>
         <message>
             <source>From</source>
@@ -27795,16 +28228,16 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Выберите другой файл: исходный сохраняется.</translation>
         </message>
         <message>
-            <source>Cutting with ffmpeg…</source>
-            <translation>Обрезка с помощью ffmpeg…</translation>
-        </message>
-        <message>
             <source>Cancel</source>
             <translation>Отмена</translation>
         </message>
         <message>
-            <source>ffmpeg failed: %1</source>
-            <translation>ffmpeg завершился с ошибкой: %1</translation>
+            <source>Cutting…</source>
+            <translation>Обрезка…</translation>
+        </message>
+        <message>
+            <source>The file has no picture</source>
+            <translation>В файле нет изображения</translation>
         </message>
     </context>
     <context>
@@ -27834,16 +28267,8 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Не удалось прочитать звук: %1</translation>
         </message>
         <message>
-            <source>Other formats than WAV need ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</source>
-            <translation>Для форматов, кроме WAV, нужен ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</translation>
-        </message>
-        <message>
-            <source>Reading the sound with ffmpeg…</source>
-            <translation>Чтение звука через ffmpeg…</translation>
-        </message>
-        <message>
-            <source>ffmpeg could not read it: %1</source>
-            <translation>ffmpeg не смог прочитать: %1</translation>
+            <source>Reading the sound…</source>
+            <translation>Чтение звука…</translation>
         </message>
     </context>
     <context>

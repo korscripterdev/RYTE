@@ -5673,7 +5673,7 @@
 					"type": "bool",
 					"default": true,
 					"title": "Open Sound in the Audio Editor",
-					"description": "Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Formats other than WAV need ffmpeg."
+					"description": "Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Every format is read inside RYTE."
 				}
 			]
 		},

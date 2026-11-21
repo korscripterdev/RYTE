@@ -142,14 +142,14 @@
 | OBJ · STL(텍스트/바이너리) · PLY(텍스트/바이너리 LE) | ✔ 회전·확대·와이어프레임 | 모양(꼭짓점·면) | ✘ | ✘ | PNG | 재질·텍스처 없음 |
 | DXF(텍스트) | ✔ 이동·확대·레이어 | 선·원·호·폴리라인·타원·점·글자·레이어 색 | ✘ | ✘ | SVG, PNG | 해치·치수·블록은 그리지 않음(개수 표시) |
 | WAV(PCM 8/16/24/32, float) | ✔ 파형 | ✔ | 구간 자르기 | ✔(잘라 낸 새 파일) | WAV | 무손실 |
-| 기타 오디오·영상 | 재생(기존), 파형(ffmpeg) | ffmpeg | 구간 자르기(ffmpeg, 키프레임 또는 재인코딩) | 새 파일 | 원래 형식 | ffmpeg에 따름 |
+| 기타 오디오·영상 | 재생, 파형 | RYTE 안(MediaCodec) | 정확한 구간 자르기 | 새 파일 | 쓸 수 있으면 원래 형식, 아니면 WAV·MP4 | 다시 인코딩 |
 
 - 테스트: `zipAndOfficeFiles`(실제 형식대로 만든 DOCX·HWPX·HWP(OLE 미니 스트림)·XLSX·PPTX, 이 Mac에 있는 Apple의 실제 XLSX), `meshesAndDrawings`, `audioEditing`.
 - 이 표는 읽기 전용 뷰어입니다. 편집기와 추가 형식은 Phase 11(설정 *오피스, 3D 및 CAD › 문서·시트·슬라이드·3D·CAD 편집*을 끄면 이 뷰어로 엽니다).
 
 ## Phase 11 — 편집기, 게임 엔진, 앱 실행, 확장 Studio API (완료)
 
-모두 외부 라이브러리 없이 Qt만으로 구현했습니다(게임과 앱 스크립트는 Qt QML의 `QJSEngine`). 동영상·MP3 등은 ffmpeg, DWG는 ODA File Converter 또는 LibreDWG가 설치되어 있을 때 씁니다.
+모두 외부 라이브러리 없이 Qt만으로 구현했습니다(게임과 앱 스크립트는 Qt QML의 `QJSEngine`). 소리·영상은 RYTE와 함께 배포되는 Qt 미디어 백엔드로 RYTE 안에서 읽고 씁니다(0.25.0부터 ffmpeg 설치 불필요). DWG는 ODA File Converter 또는 LibreDWG가 설치되어 있을 때 씁니다.
 
 | 형식 | 편집 | 원본 저장 | 내보내기 | 비고 |
 |---|---|---|---|---|
@@ -163,8 +163,8 @@
 | FBX(바이너리·ASCII) | ✔ | ✘ 새 파일 | GLB 등 | 메시와 변형만 |
 | DXF | ✔ 그리기·스냅·수정·레이어·배열 | ✔(R12) | DWG, SVG, PNG, PDF | 해치·치수·블록은 그리지 않음 |
 | DWG | 변환기 있으면 ✔ | 변환기로 | 위와 같음 | 이 PC에 변환기가 없어 실제 변환은 확인하지 못함 |
-| WAV · MP3 · FLAC · OGG · M4A … | ✔ 파형·스펙트럼·효과·녹음 | ✔(WAV 직접, 나머지 ffmpeg) | WAV, MP3, FLAC, OGG, Opus, AAC | 한 파일 편집기(멀티트랙 세션·실시간 이펙트 체인 없음) |
-| `.ryvideo` | ✔ 트랙·클립·자르기·제목·효과·전환 | ✔ | MP4, WebM, GIF, MP3, WAV | ffmpeg로 렌더링. 이 PC의 ffmpeg가 2013년 판이라 최종 렌더링은 확인하지 못함(명령 생성은 테스트) |
+| WAV · MP3 · FLAC · OGG · M4A … | ✔ 파형·스펙트럼·효과·녹음 | ✔(WAV, MP3, M4A, FLAC; 쓸 수 없는 형식은 새 파일) | WAV, MP3, M4A, FLAC | 한 파일 편집기(멀티트랙 세션·실시간 이펙트 체인 없음) |
+| `.ryvideo` | ✔ 트랙·클립·자르기·제목·효과·전환 | ✔ | MP4(H.264+AAC), GIF, PNG, 소리 파일 | RYTE 안에서 합성·인코딩(VideoCompositor·VideoRenderer). 실제 H.264 영상 내보내기와 프레임 순서를 테스트로 확인. WebM은 이 백엔드에 인코더가 없어 빠짐 |
 | `.ryscene` | ✔ 개체·컴포넌트·비헤이비어·이벤트·스크립트·플레이 | ✔ | HTML5 한 파일 | `docs/GAME-ENGINE.md`. 회전 충돌·타일맵·파티클 없음 |
 | `.ryui` 앱 실행 | ✔ 창 설정·앱/클릭 스크립트 | ✔ | (HTML·QML·React 내보내기는 Phase 6) | 스크립트는 HTML 내보내기에 들어가지 않음 |
 | 그림(Pixel Studio) | ✔ 필터·보정·그라디언트·복구·텍스트·크기 | ✔ | PNG, GIF, .rypix | 최대 12000×12000. 레이어 마스크 없음 |

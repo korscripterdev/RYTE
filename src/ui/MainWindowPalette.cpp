@@ -66,7 +66,7 @@
 #include "pdf/PdfViewer.h"
 #endif
 #ifdef RYTE_HAS_MULTIMEDIA
-#include "media/MediaViewer.h"
+#include "media/player/MediaViewer.h"
 #endif
 #include "ui/Toast.h"
 #include "ui/WelcomePage.h"

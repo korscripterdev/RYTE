@@ -1,6 +1,6 @@
 // Dev Studio's game engine: the JavaScript runtime run by GameRuntime (physics, behaviours,
 // no-code events, scripts, the display list).
-#include "studio/GameRuntime.h"
+#include "studio/game/GameRuntime.h"
 
 #include <QJsonArray>
 #include <QJsonDocument>

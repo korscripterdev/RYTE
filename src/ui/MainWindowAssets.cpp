@@ -2,6 +2,10 @@
 // power of two (game projects), shown in Problems with a Compress button.
 #include "ui/MainWindow.h"
 
+#include "media/audio/AudioDsp.h"
+#include "media/codec/AudioDecoder.h"
+#include "media/codec/AudioEncoder.h"
+
 #include "core/Diagnostics.h"
 #include "core/Settings.h"
 #include "core/Workspace.h"
@@ -14,7 +18,6 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QPointer>
-#include <QProcess>
 #include <QStandardPaths>
 #include <QtConcurrent>
 
@@ -105,44 +108,47 @@ void MainWindow::compressAsset(const QString &path)
 		recheck();
 		return;
 	}
-	// Sounds need ffmpeg; RYTE has no audio encoders of its own.
-	const QString ffmpeg = QStandardPaths::findExecutable(QStringLiteral("ffmpeg"));
-	if (ffmpeg.isEmpty()) {
-		notify(tr("Compressing sounds needs ffmpeg (https://ffmpeg.org; Homebrew: brew install ffmpeg, Windows: winget install ffmpeg)."), Toast::Warning);
+	// Sounds are re-encoded inside RYTE (MediaCodec): 16-bit 44.1 kHz for WAV, 128 kbit/s for MP3 and
+	// M4A, FLAC again at 16 bits. Formats RYTE cannot write here are left alone.
+	const QFileInfo fi(path);
+	const QString suffix = fi.suffix().toLower();
+	if (!MediaCodec::canWriteAudio(suffix)) {
+		notify(tr("RYTE cannot write .%1 sound on this computer, so %2 stays as it is").arg(suffix, fi.fileName()), Toast::Warning);
 		return;
 	}
-	const QFileInfo fi(path);
-	const QString temp = fi.absolutePath() + QStringLiteral("/.ryte-compress.") + fi.suffix();
-	auto *process = new QProcess(this);
-	process->setProcessChannelMode(QProcess::MergedChannels);
 	notify(tr("Compressing %1…").arg(fi.fileName()));
-	connect(process, &QProcess::finished, this, [this, process, path, temp, recheck](int code) {
-		process->deleteLater();
-		const qint64 before = QFileInfo(path).size();
-		const qint64 after = QFileInfo(temp).size();
-		if (code != 0 || after <= 0) {
-			QFile::remove(temp);
-			notify(tr("ffmpeg could not compress %1").arg(QFileInfo(path).fileName()), Toast::Error);
-			appendExtensionOutput(QStringLiteral("Assets"), QString::fromLocal8Bit(process->readAll()), true, true, false);
-			return;
-		}
-		if (after >= before) {
-			QFile::remove(temp);
-			notify(tr("%1 is already as small as it gets in this format").arg(QFileInfo(path).fileName()), Toast::Warning);
-			return;
-		}
-		const QString backups = backupFolder();
-		QDir().mkpath(backups);
-		const QString backup = QDir(backups).filePath(QFileInfo(path).fileName());
-		if (!QFile::copy(path, backup) || !QFile::remove(path) || !QFile::rename(temp, path)) {
-			QFile::remove(temp);
-			notify(tr("Could not replace %1").arg(QFileInfo(path).fileName()), Toast::Error);
-			return;
-		}
-		notify(tr("%1: %2 → %3 (original kept in %4)")
-				   .arg(QFileInfo(path).fileName(), QLocale().formattedDataSize(before), QLocale().formattedDataSize(after), QDir::toNativeSeparators(backups)),
-			Toast::Success);
-		recheck();
-	});
-	process->start(ffmpeg, AssetCheck::audioArguments(path, temp));
+	AudioDsp::Buffer sound;
+	QString error;
+	if (!MediaCodec::decodeAudio(path, &sound, &error)) {
+		notify(tr("Could not compress %1: %2").arg(fi.fileName(), error), Toast::Error);
+		return;
+	}
+	if (suffix == QLatin1String("wav") || suffix == QLatin1String("wave")) {
+		if (sound.rate > 44100) sound = AudioDsp::convert(sound, sound.channelCount(), 44100);
+	}
+	const QString temp = fi.absolutePath() + QStringLiteral("/.ryte-compress.") + fi.suffix();
+	if (!MediaCodec::encodeAudio(temp, sound, &error, 128, 16)) {
+		QFile::remove(temp);
+		notify(tr("Could not compress %1: %2").arg(fi.fileName(), error), Toast::Error);
+		return;
+	}
+	const qint64 before = fi.size();
+	const qint64 after = QFileInfo(temp).size();
+	if (after <= 0 || after >= before) {
+		QFile::remove(temp);
+		notify(tr("%1 is already as small as it gets in this format").arg(fi.fileName()), Toast::Warning);
+		return;
+	}
+	const QString backups = backupFolder();
+	QDir().mkpath(backups);
+	const QString backup = QDir(backups).filePath(fi.fileName());
+	if (!QFile::copy(path, backup) || !QFile::remove(path) || !QFile::rename(temp, path)) {
+		QFile::remove(temp);
+		notify(tr("Could not replace %1").arg(fi.fileName()), Toast::Error);
+		return;
+	}
+	notify(tr("%1: %2 → %3 (original kept in %4)")
+			   .arg(fi.fileName(), QLocale().formattedDataSize(before), QLocale().formattedDataSize(after), QDir::toNativeSeparators(backups)),
+		Toast::Success);
+	recheck();
 }

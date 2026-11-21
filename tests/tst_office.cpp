@@ -1,13 +1,13 @@
 // Office editing: the formula engine, number formats, XLSX / DOCX writing and reading back, 3D
 // formats (glTF, GLB, FBX ASCII and binary), DXF writing and editing helpers.
 #include "core/Zip.h"
-#include "office/DocxIO.h"
-#include "office/Dxf.h"
-#include "office/OfficeDoc.h"
-#include "office/Presentation.h"
-#include "office/Scene3D.h"
-#include "office/Workbook.h"
-#include "studio/PhotoOps.h"
+#include "office/document/DocxIO.h"
+#include "office/cad/Dxf.h"
+#include "office/viewers/OfficeDoc.h"
+#include "office/slides/Presentation.h"
+#include "office/model3d/Scene3D.h"
+#include "office/sheet/Workbook.h"
+#include "studio/pixel/PhotoOps.h"
 
 #include <QBuffer>
 #include <QDomDocument>

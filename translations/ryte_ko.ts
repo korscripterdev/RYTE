@@ -986,16 +986,8 @@ Undo them anyway?</source>
             <translation>내보내기</translation>
         </message>
         <message>
-            <source>WAV, MP3, FLAC, OGG, M4A…</source>
-            <translation>WAV, MP3, FLAC, OGG, M4A…</translation>
-        </message>
-        <message>
             <source>Export Sound</source>
             <translation>사운드 내보내기</translation>
-        </message>
-        <message>
-            <source>WAV 16-bit (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;Opus (*.opus);;AAC (*.m4a)</source>
-            <translation>WAV 16비트 (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;Opus (*.opus);;AAC (*.m4a)</translation>
         </message>
         <message>
             <source>▶ Play</source>
@@ -1402,26 +1394,6 @@ Undo them anyway?</source>
             <translation>새 사운드</translation>
         </message>
         <message>
-            <source>Opening this format needs ffmpeg (install it and RYTE finds it on PATH); WAV files open without it.</source>
-            <translation>이 형식을 열려면 ffmpeg가 필요합니다 (설치하면 RYTE가 PATH에서 찾습니다). WAV 파일은 없이도 열립니다.</translation>
-        </message>
-        <message>
-            <source>The sound is too long to edit in memory</source>
-            <translation>소리가 너무 길어서 메모리에서 편집할 수 없습니다</translation>
-        </message>
-        <message>
-            <source>ffmpeg could not decode the file</source>
-            <translation>ffmpeg가 파일을 디코딩하지 못했습니다</translation>
-        </message>
-        <message>
-            <source>Saving .%1 needs ffmpeg; WAV saves without it.</source>
-            <translation>.%1로 저장하려면 ffmpeg가 필요합니다. WAV는 없이도 저장됩니다.</translation>
-        </message>
-        <message>
-            <source>Could not write %1</source>
-            <translation>%1에 쓰지 못했습니다</translation>
-        </message>
-        <message>
             <source>Could not open %1: %2</source>
             <translation>%1을(를) 열지 못했습니다: %2</translation>
         </message>
@@ -1566,12 +1538,24 @@ DC 오프셋: %4 %
             <translation>사운드 저장</translation>
         </message>
         <message>
-            <source>WAV (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;AAC (*.m4a)</source>
-            <translation>WAV (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;AAC (*.m4a)</translation>
-        </message>
-        <message>
             <source>Extension Change</source>
             <translation>확장의 변경</translation>
+        </message>
+        <message>
+            <source>Opening %1…</source>
+            <translation>%1 여는 중…</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>취소</translation>
+        </message>
+        <message>
+            <source>Saving %1…</source>
+            <translation>%1 저장 중…</translation>
+        </message>
+        <message>
+            <source>Save a copy as WAV, MP3, M4A, FLAC…</source>
+            <translation>WAV, MP3, M4A, FLAC 등으로 사본 저장</translation>
         </message>
     </context>
     <context>
@@ -3524,7 +3508,7 @@ DC 오프셋: %4 %
         </message>
         <message>
             <source>Select</source>
-            <translation>SELECT</translation>
+            <translation>선택</translation>
         </message>
         <message>
             <source>Line</source>
@@ -12321,16 +12305,8 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>%1: %2</translation>
         </message>
         <message>
-            <source>Compressing sounds needs ffmpeg (https://ffmpeg.org; Homebrew: brew install ffmpeg, Windows: winget install ffmpeg).</source>
-            <translation>사운드 압축에는 ffmpeg가 필요합니다 (https://ffmpeg.org, Homebrew: brew install ffmpeg, Windows: winget install ffmpeg).</translation>
-        </message>
-        <message>
             <source>Compressing %1…</source>
             <translation>%1 압축 중…</translation>
-        </message>
-        <message>
-            <source>ffmpeg could not compress %1</source>
-            <translation>ffmpeg가 %1을(를) 압축하지 못했습니다</translation>
         </message>
         <message>
             <source>%1 is already as small as it gets in this format</source>
@@ -12410,7 +12386,7 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         </message>
         <message>
             <source>Select</source>
-            <translation>SELECT</translation>
+            <translation>선택</translation>
         </message>
         <message>
             <source>Select an item</source>
@@ -14246,6 +14222,14 @@ Max: %4</source>
             <source>The extension tool's changes were not applied: %1</source>
             <translation>확장 도구의 변경을 적용하지 못했습니다: %1</translation>
         </message>
+        <message>
+            <source>RYTE cannot write .%1 sound on this computer, so %2 stays as it is</source>
+            <translation>이 컴퓨터에서는 RYTE가 .%1 소리를 쓸 수 없어 %2은(는) 그대로 둡니다</translation>
+        </message>
+        <message>
+            <source>Could not compress %1: %2</source>
+            <translation>%1을(를) 압축할 수 없습니다: %2</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -14286,6 +14270,69 @@ Max: %4</source>
         <message>
             <source>No MCP tool named %1</source>
             <translation>%1이라는 MCP 도구가 없습니다</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaCodec</name>
+        <message>
+            <source>The file does not exist</source>
+            <translation>파일이 없습니다</translation>
+        </message>
+        <message>
+            <source>The file could not be read in time</source>
+            <translation>파일을 제때 읽지 못했습니다</translation>
+        </message>
+        <message>
+            <source>This is not a sound or video file RYTE can read</source>
+            <translation>RYTE가 읽을 수 있는 소리나 동영상 파일이 아닙니다</translation>
+        </message>
+        <message>
+            <source>The file has no sound</source>
+            <translation>파일에 소리가 없습니다</translation>
+        </message>
+        <message>
+            <source>Reading the sound stopped responding</source>
+            <translation>소리 읽기가 응답하지 않습니다</translation>
+        </message>
+        <message>
+            <source>Cancelled</source>
+            <translation>취소됨</translation>
+        </message>
+        <message>
+            <source>The sound is too long to edit in memory</source>
+            <translation>소리가 너무 길어서 메모리에서 편집할 수 없습니다</translation>
+        </message>
+        <message>
+            <source>The sound could not be read</source>
+            <translation>소리를 읽을 수 없습니다</translation>
+        </message>
+        <message>
+            <source>RYTE cannot write .%1 sound on this computer; choose %2</source>
+            <translation>이 컴퓨터에서는 RYTE가 .%1 소리를 쓸 수 없습니다. %2 중에서 고르세요</translation>
+        </message>
+        <message>
+            <source>Nothing to write</source>
+            <translation>쓸 것이 없습니다</translation>
+        </message>
+        <message>
+            <source>This computer has no encoder for that format</source>
+            <translation>이 컴퓨터에는 그 형식의 인코더가 없습니다</translation>
+        </message>
+        <message>
+            <source>The encoder did not start</source>
+            <translation>인코더가 시작하지 않았습니다</translation>
+        </message>
+        <message>
+            <source>The encoder stopped responding</source>
+            <translation>인코더가 응답하지 않습니다</translation>
+        </message>
+        <message>
+            <source>The encoder wrote nothing</source>
+            <translation>인코더가 아무것도 쓰지 않았습니다</translation>
+        </message>
+        <message>
+            <source>The file has no picture</source>
+            <translation>파일에 그림이 없습니다</translation>
         </message>
     </context>
     <context>
@@ -17380,6 +17427,389 @@ alice@example.com, bob@test.com
 Add ▸ puts new ones in; ▶ Play Game tries it.</source>
             <translation>장면이나 목록에서 개체를 고르세요.
 추가 ▸ 로 새 개체를 넣고, ▶ 게임 실행으로 해 보세요.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SceneParts</name>
+        <message>
+            <source>Shape</source>
+            <translation>모양</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>형식</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>너비</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>높이</translation>
+        </message>
+        <message>
+            <source>Radius</source>
+            <translation>반지름</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>색</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>개요</translation>
+        </message>
+        <message>
+            <source>Corner radius</source>
+            <translation>모서리 둥글기</translation>
+        </message>
+        <message>
+            <source>Sprite</source>
+            <translation>스프라이트</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>그림</translation>
+        </message>
+        <message>
+            <source>Mirror</source>
+            <translation>대칭</translation>
+        </message>
+        <message>
+            <source>Sheet columns</source>
+            <translation>시트 열 수</translation>
+        </message>
+        <message>
+            <source>Sheet rows</source>
+            <translation>시트 행 수</translation>
+        </message>
+        <message>
+            <source>Animation fps</source>
+            <translation>애니메이션 fps</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>텍스트</translation>
+        </message>
+        <message>
+            <source>Text ({score} shows a variable)</source>
+            <translation>텍스트 ({score}는 변수를 표시)</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>크기</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>정렬</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>굵게</translation>
+        </message>
+        <message>
+            <source>Physics body</source>
+            <translation>물리 바디</translation>
+        </message>
+        <message>
+            <source>Gravity</source>
+            <translation>중력</translation>
+        </message>
+        <message>
+            <source>Friction</source>
+            <translation>마찰</translation>
+        </message>
+        <message>
+            <source>Bounce</source>
+            <translation>튀어오름</translation>
+        </message>
+        <message>
+            <source>Air drag</source>
+            <translation>공기 저항</translation>
+        </message>
+        <message>
+            <source>Top speed</source>
+            <translation>최고 속도</translation>
+        </message>
+        <message>
+            <source>Collider</source>
+            <translation>충돌체</translation>
+        </message>
+        <message>
+            <source>Offset X</source>
+            <translation>X 오프셋</translation>
+        </message>
+        <message>
+            <source>Offset Y</source>
+            <translation>Y 오프셋</translation>
+        </message>
+        <message>
+            <source>Trigger (no push)</source>
+            <translation>트리거 (밀지 않음)</translation>
+        </message>
+        <message>
+            <source>Camera</source>
+            <translation>카메라</translation>
+        </message>
+        <message>
+            <source>Follow this</source>
+            <translation>이 개체 따라가기</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>확대/축소</translation>
+        </message>
+        <message>
+            <source>Smoothing</source>
+            <translation>부드럽게 따라가기</translation>
+        </message>
+        <message>
+            <source>Platformer (arrows / A D, jump with ↑ or Space)</source>
+            <translation>플랫포머 (화살표 / A D, ↑ 또는 Space로 점프)</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>속도</translation>
+        </message>
+        <message>
+            <source>Jump</source>
+            <translation>점프</translation>
+        </message>
+        <message>
+            <source>Top-down movement (arrows / WASD)</source>
+            <translation>탑다운 이동 (화살표 / WASD)</translation>
+        </message>
+        <message>
+            <source>Turn to face</source>
+            <translation>이동 방향 보기</translation>
+        </message>
+        <message>
+            <source>Follow another</source>
+            <translation>다른 개체 따라가기</translation>
+        </message>
+        <message>
+            <source>Target name</source>
+            <translation>대상 이름</translation>
+        </message>
+        <message>
+            <source>Stop at</source>
+            <translation>멈추는 위치</translation>
+        </message>
+        <message>
+            <source>Spin</source>
+            <translation>회전</translation>
+        </message>
+        <message>
+            <source>Degrees per second</source>
+            <translation>초당 각도</translation>
+        </message>
+        <message>
+            <source>Move steadily</source>
+            <translation>일정하게 이동</translation>
+        </message>
+        <message>
+            <source>X speed</source>
+            <translation>X 속도</translation>
+        </message>
+        <message>
+            <source>Y speed</source>
+            <translation>Y 속도</translation>
+        </message>
+        <message>
+            <source>Collectible</source>
+            <translation>수집 아이템</translation>
+        </message>
+        <message>
+            <source>Adds</source>
+            <translation>더하는 양</translation>
+        </message>
+        <message>
+            <source>To variable</source>
+            <translation>더하는 변수</translation>
+        </message>
+        <message>
+            <source>Collected by tag</source>
+            <translation>수집하는 태그</translation>
+        </message>
+        <message>
+            <source>Sound</source>
+            <translation>소리</translation>
+        </message>
+        <message>
+            <source>Hurts on touch</source>
+            <translation>닿으면 피해</translation>
+        </message>
+        <message>
+            <source>Takes</source>
+            <translation>빼는 양</translation>
+        </message>
+        <message>
+            <source>From variable</source>
+            <translation>빼는 변수</translation>
+        </message>
+        <message>
+            <source>Hurts tag</source>
+            <translation>피해를 주는 태그</translation>
+        </message>
+        <message>
+            <source>Spawner</source>
+            <translation>생성기</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>템플릿</translation>
+        </message>
+        <message>
+            <source>Every (seconds)</source>
+            <translation>간격 (초)</translation>
+        </message>
+        <message>
+            <source>Wrap around the screen</source>
+            <translation>화면 반대편으로 넘어가기</translation>
+        </message>
+        <message>
+            <source>Remove when off screen</source>
+            <translation>화면 밖이면 제거</translation>
+        </message>
+        <message>
+            <source>Margin</source>
+            <translation>여유</translation>
+        </message>
+        <message>
+            <source>Blink</source>
+            <translation>깜박임</translation>
+        </message>
+        <message>
+            <source>Times per second</source>
+            <translation>초당 횟수</translation>
+        </message>
+        <message>
+            <source>Target (empty = self, other, or a name)</source>
+            <translation>대상 (비우면 자기 자신, other 또는 이름)</translation>
+        </message>
+        <message>
+            <source>Set variable</source>
+            <translation>변수 설정</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>변수</translation>
+        </message>
+        <message>
+            <source>Value (expression)</source>
+            <translation>값 (식)</translation>
+        </message>
+        <message>
+            <source>Add to variable</source>
+            <translation>변수에 더하기</translation>
+        </message>
+        <message>
+            <source>Amount (expression)</source>
+            <translation>양 (식)</translation>
+        </message>
+        <message>
+            <source>Move by</source>
+            <translation>이만큼 이동</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Move to</source>
+            <translation>위치로 이동</translation>
+        </message>
+        <message>
+            <source>Set speed</source>
+            <translation>속도 설정</translation>
+        </message>
+        <message>
+            <source>Push</source>
+            <translation>푸시</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>회전</translation>
+        </message>
+        <message>
+            <source>Degrees</source>
+            <translation>각도</translation>
+        </message>
+        <message>
+            <source>Create from template</source>
+            <translation>템플릿으로 만들기</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>제거</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>보기</translation>
+        </message>
+        <message>
+            <source>Hide</source>
+            <translation>숨기기</translation>
+        </message>
+        <message>
+            <source>Set text</source>
+            <translation>텍스트 설정</translation>
+        </message>
+        <message>
+            <source>Text ({score} for variables)</source>
+            <translation>텍스트 (변수는 {score})</translation>
+        </message>
+        <message>
+            <source>Play sound</source>
+            <translation>소리 재생</translation>
+        </message>
+        <message>
+            <source>Go to scene</source>
+            <translation>장면으로 이동</translation>
+        </message>
+        <message>
+            <source>Scene file name</source>
+            <translation>장면 파일 이름</translation>
+        </message>
+        <message>
+            <source>Restart the scene</source>
+            <translation>장면 다시 시작</translation>
+        </message>
+        <message>
+            <source>Log a message</source>
+            <translation>메시지 기록</translation>
+        </message>
+        <message>
+            <source>When the game starts</source>
+            <translation>게임이 시작할 때</translation>
+        </message>
+        <message>
+            <source>Every frame</source>
+            <translation>매 프레임</translation>
+        </message>
+        <message>
+            <source>When a key is pressed</source>
+            <translation>키를 눌렀을 때</translation>
+        </message>
+        <message>
+            <source>While a key is held</source>
+            <translation>키를 누르고 있는 동안</translation>
+        </message>
+        <message>
+            <source>When it touches (tag or name)</source>
+            <translation>닿았을 때 (태그 또는 이름)</translation>
+        </message>
+        <message>
+            <source>When clicked</source>
+            <translation>클릭했을 때</translation>
+        </message>
+        <message>
+            <source>Every N seconds</source>
+            <translation>N초마다</translation>
         </message>
     </context>
     <context>
@@ -23459,10 +23889,6 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
             <translation>사운드를 오디오 편집기에서 열기</translation>
         </message>
         <message>
-            <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Formats other than WAV need ffmpeg.</source>
-            <translation>사운드 파일(WAV, MP3, FLAC, OGG…)을 파형·스펙트럼 편집기에서 엽니다. 끄면 간단한 플레이어에서 열립니다. WAV 외 형식은 ffmpeg가 필요합니다.</translation>
-        </message>
-        <message>
             <source>Office, 3D &amp; CAD</source>
             <translation>오피스, 3D 및 CAD</translation>
         </message>
@@ -23481,6 +23907,10 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
         <message>
             <source>Path of the ODA File Converter or LibreDWG's dwg2dxf, used to open and save DWG drawings. Empty looks for them on the PATH and in the usual install folders.</source>
             <translation>DWG 도면을 열고 저장하는 데 쓰는 ODA File Converter 또는 LibreDWG dwg2dxf의 경로. 비워 두면 PATH와 일반 설치 폴더에서 찾습니다.</translation>
+        </message>
+        <message>
+            <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Every format is read inside RYTE.</source>
+            <translation>사운드 파일(WAV, MP3, FLAC, OGG…)을 파형·스펙트럼 편집기에서 엽니다. 끄면 간단한 플레이어에서 열립니다. 모든 형식을 RYTE 안에서 읽습니다.</translation>
         </message>
     </context>
     <context>
@@ -25002,7 +25432,7 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
         </message>
         <message>
             <source>Select</source>
-            <translation>SELECT</translation>
+            <translation>선택</translation>
         </message>
         <message>
             <source>Set Interval</source>
@@ -27314,10 +27744,6 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>%1을(를) 열지 못했습니다: %2</translation>
         </message>
         <message>
-            <source>The video editor renders with ffmpeg, which was not found. Install it (it must be on PATH) to see frames and export.</source>
-            <translation>동영상 편집기는 ffmpeg로 렌더링하는데 찾지 못했습니다. 프레임을 보고 내보내려면 설치하세요 (PATH에 있어야 함).</translation>
-        </message>
-        <message>
             <source> (missing)</source>
             <translation> (없음)</translation>
         </message>
@@ -27340,10 +27766,6 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>미디어 (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.flac *.ogg *.m4a *.aac *.png *.jpg *.jpeg *.gif *.webp *.bmp);;모든 파일 (*)</translation>
         </message>
         <message>
-            <source>ffmpeg is needed to read media files</source>
-            <translation>미디어 파일을 읽으려면 ffmpeg가 필요합니다</translation>
-        </message>
-        <message>
             <source>Add Clip</source>
             <translation>클립 추가</translation>
         </message>
@@ -27354,10 +27776,6 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         <message>
             <source>Add Colour Card</source>
             <translation>컬러 카드 추가</translation>
-        </message>
-        <message>
-            <source>ffmpeg not found</source>
-            <translation>ffmpeg를 찾을 수 없습니다</translation>
         </message>
         <message>
             <source>Preparing the preview…</source>
@@ -27372,48 +27790,16 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>미리 보기</translation>
         </message>
         <message>
-            <source>Preview rendered to %1 (this build cannot play video)</source>
-            <translation>미리 보기를 %1에 렌더링했습니다 (이 빌드는 동영상을 재생할 수 없습니다)</translation>
-        </message>
-        <message>
             <source>Export</source>
             <translation>내보내기</translation>
-        </message>
-        <message>
-            <source>Exporting needs ffmpeg on PATH.</source>
-            <translation>내보내려면 PATH에 ffmpeg가 있어야 합니다.</translation>
         </message>
         <message>
             <source>Export Video</source>
             <translation>동영상 내보내기</translation>
         </message>
         <message>
-            <source>MP4 (H.264 + AAC)</source>
-            <translation>MP4 (H.264 + AAC)</translation>
-        </message>
-        <message>
-            <source>WebM (VP9 + Opus)</source>
-            <translation>WebM (VP9 + Opus)</translation>
-        </message>
-        <message>
-            <source>Animated GIF</source>
-            <translation>애니메이션 GIF</translation>
-        </message>
-        <message>
-            <source>Sound only: MP3</source>
-            <translation>소리만: MP3</translation>
-        </message>
-        <message>
-            <source>Sound only: WAV</source>
-            <translation>소리만: WAV</translation>
-        </message>
-        <message>
             <source>Project size (%1×%2)</source>
             <translation>프로젝트 크기 (%1×%2)</translation>
-        </message>
-        <message>
-            <source>CRF: lower is better quality and a larger file (18–28 is usual)</source>
-            <translation>CRF: 낮을수록 화질이 좋고 파일이 커집니다 (보통 18–28)</translation>
         </message>
         <message>
             <source>Format</source>
@@ -27422,10 +27808,6 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         <message>
             <source>Size</source>
             <translation>크기</translation>
-        </message>
-        <message>
-            <source>Quality (CRF)</source>
-            <translation>품질 (CRF)</translation>
         </message>
         <message>
             <source>Exporting %1…</source>
@@ -27463,6 +27845,65 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <source>Extension Change</source>
             <translation>확장의 변경</translation>
         </message>
+        <message>
+            <source>%1 is not a sound, video or picture RYTE can read</source>
+            <translation>%1은(는) RYTE가 읽을 수 있는 소리, 동영상, 그림이 아닙니다</translation>
+        </message>
+        <message>
+            <source>This computer has no MP4 video encoder, so there is no moving preview; the picture above follows the playhead</source>
+            <translation>이 컴퓨터에는 MP4 동영상 인코더가 없어 움직이는 미리 보기가 없습니다. 위 그림은 재생 헤드를 따라갑니다</translation>
+        </message>
+        <message>
+            <source>Higher is better quality and a larger file</source>
+            <translation>높을수록 화질이 좋고 파일이 커집니다</translation>
+        </message>
+        <message>
+            <source>Quality</source>
+            <translation>품질</translation>
+        </message>
+    </context>
+    <context>
+        <name>VideoRenderer</name>
+        <message>
+            <source>MP4 video</source>
+            <translation>MP4 동영상</translation>
+        </message>
+        <message>
+            <source>Animated GIF</source>
+            <translation>애니메이션 GIF</translation>
+        </message>
+        <message>
+            <source>PNG picture of the first frame</source>
+            <translation>첫 프레임의 PNG 그림</translation>
+        </message>
+        <message>
+            <source>Sound only: %1</source>
+            <translation>소리만: %1</translation>
+        </message>
+        <message>
+            <source>Nothing to render: the timeline is empty</source>
+            <translation>렌더링할 것이 없습니다: 타임라인이 비어 있습니다</translation>
+        </message>
+        <message>
+            <source>Cancelled</source>
+            <translation>취소됨</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>%1에 쓰지 못했습니다</translation>
+        </message>
+        <message>
+            <source>A GIF this long would be huge; export at most 200 seconds, or choose MP4</source>
+            <translation>이렇게 긴 GIF는 너무 커집니다. 200초 이하로 내보내거나 MP4를 고르세요</translation>
+        </message>
+        <message>
+            <source>RYTE cannot export .%1 here</source>
+            <translation>여기서는 .%1로 내보낼 수 없습니다</translation>
+        </message>
+        <message>
+            <source>This computer has no MP4 video encoder; export a GIF or the sound instead</source>
+            <translation>이 컴퓨터에는 MP4 동영상 인코더가 없습니다. GIF나 소리로 내보내세요</translation>
+        </message>
     </context>
     <context>
         <name>Viewers</name>
@@ -27479,20 +27920,12 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>자르기</translation>
         </message>
         <message>
-            <source>Cutting %1 needs ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg). WAV files are cut by RYTE itself.</source>
-            <translation>%1을(를) 자르려면 ffmpeg가 필요합니다(brew install ffmpeg, winget install ffmpeg, apt install ffmpeg). WAV 파일은 RYTE가 직접 자릅니다.</translation>
-        </message>
-        <message>
             <source>Trim %1</source>
             <translation>%1 자르기</translation>
         </message>
         <message>
             <source>to the end, like 1:30.5</source>
             <translation>끝까지, 예: 1:30.5</translation>
-        </message>
-        <message>
-            <source>Exact cut (re-encodes; slower). Off: cuts at the nearest keyframe without quality loss.</source>
-            <translation>정확히 자르기(다시 인코딩, 느림). 끄면 가장 가까운 키프레임에서 화질 손실 없이 자릅니다.</translation>
         </message>
         <message>
             <source>From</source>
@@ -27515,16 +27948,16 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>다른 파일을 고르세요. 원본은 그대로 둡니다.</translation>
         </message>
         <message>
-            <source>Cutting with ffmpeg…</source>
-            <translation>ffmpeg로 자르는 중…</translation>
-        </message>
-        <message>
             <source>Cancel</source>
             <translation>취소</translation>
         </message>
         <message>
-            <source>ffmpeg failed: %1</source>
-            <translation>ffmpeg 실패: %1</translation>
+            <source>Cutting…</source>
+            <translation>자르는 중…</translation>
+        </message>
+        <message>
+            <source>The file has no picture</source>
+            <translation>파일에 그림이 없습니다</translation>
         </message>
     </context>
     <context>
@@ -27554,16 +27987,8 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>소리를 읽지 못했습니다: %1</translation>
         </message>
         <message>
-            <source>Other formats than WAV need ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</source>
-            <translation>WAV가 아닌 형식은 ffmpeg가 필요합니다(brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</translation>
-        </message>
-        <message>
-            <source>Reading the sound with ffmpeg…</source>
-            <translation>ffmpeg로 소리를 읽는 중…</translation>
-        </message>
-        <message>
-            <source>ffmpeg could not read it: %1</source>
-            <translation>ffmpeg가 읽지 못했습니다: %1</translation>
+            <source>Reading the sound…</source>
+            <translation>소리를 읽는 중…</translation>
         </message>
     </context>
     <context>

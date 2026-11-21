@@ -986,16 +986,8 @@ Undo them anyway?</source>
             <translation>匯出</translation>
         </message>
         <message>
-            <source>WAV, MP3, FLAC, OGG, M4A…</source>
-            <translation>WAV, MP3, FLAC, OGG, M4A…</translation>
-        </message>
-        <message>
             <source>Export Sound</source>
             <translation>匯出聲音</translation>
-        </message>
-        <message>
-            <source>WAV 16-bit (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;Opus (*.opus);;AAC (*.m4a)</source>
-            <translation>WAV 16 位元 (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;Opus (*.opus);;AAC (*.m4a)</translation>
         </message>
         <message>
             <source>▶ Play</source>
@@ -1402,26 +1394,6 @@ Undo them anyway?</source>
             <translation>新增聲音</translation>
         </message>
         <message>
-            <source>Opening this format needs ffmpeg (install it and RYTE finds it on PATH); WAV files open without it.</source>
-            <translation>開啟此格式需要 ffmpeg (安裝後 RYTE 會在 PATH 中找到它)；WAV 檔案無需它即可開啟。</translation>
-        </message>
-        <message>
-            <source>The sound is too long to edit in memory</source>
-            <translation>聲音太長，無法在記憶體中編輯</translation>
-        </message>
-        <message>
-            <source>ffmpeg could not decode the file</source>
-            <translation>ffmpeg 無法解碼該檔案</translation>
-        </message>
-        <message>
-            <source>Saving .%1 needs ffmpeg; WAV saves without it.</source>
-            <translation>儲存 .%1 需要 ffmpeg；WAV 無需它即可儲存。</translation>
-        </message>
-        <message>
-            <source>Could not write %1</source>
-            <translation>無法寫入 %1</translation>
-        </message>
-        <message>
             <source>Could not open %1: %2</source>
             <translation>無法開啟 %1：%2</translation>
         </message>
@@ -1566,12 +1538,24 @@ RMS：%2 dBFS
             <translation>儲存聲音</translation>
         </message>
         <message>
-            <source>WAV (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;AAC (*.m4a)</source>
-            <translation>WAV (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;AAC (*.m4a)</translation>
-        </message>
-        <message>
             <source>Extension Change</source>
             <translation>擴充功能所做的變更</translation>
+        </message>
+        <message>
+            <source>Opening %1…</source>
+            <translation>正在開啟 %1…</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>Saving %1…</source>
+            <translation>正在儲存 %1…</translation>
+        </message>
+        <message>
+            <source>Save a copy as WAV, MP3, M4A, FLAC…</source>
+            <translation>另存副本為 WAV、MP3、M4A、FLAC…</translation>
         </message>
     </context>
     <context>
@@ -3524,7 +3508,7 @@ RMS：%2 dBFS
         </message>
         <message>
             <source>Select</source>
-            <translation>SELECT</translation>
+            <translation>選取</translation>
         </message>
         <message>
             <source>Line</source>
@@ -12321,16 +12305,8 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>%1: %2</translation>
         </message>
         <message>
-            <source>Compressing sounds needs ffmpeg (https://ffmpeg.org; Homebrew: brew install ffmpeg, Windows: winget install ffmpeg).</source>
-            <translation>壓縮聲音需要 ffmpeg(https://ffmpeg.org；Homebrew：brew install ffmpeg，Windows：winget install ffmpeg)。</translation>
-        </message>
-        <message>
             <source>Compressing %1…</source>
             <translation>正在壓縮 %1…</translation>
-        </message>
-        <message>
-            <source>ffmpeg could not compress %1</source>
-            <translation>ffmpeg 無法壓縮 %1</translation>
         </message>
         <message>
             <source>%1 is already as small as it gets in this format</source>
@@ -12410,7 +12386,7 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         </message>
         <message>
             <source>Select</source>
-            <translation>SELECT</translation>
+            <translation>選取</translation>
         </message>
         <message>
             <source>Select an item</source>
@@ -14246,6 +14222,14 @@ Max: %4</source>
             <source>The extension tool's changes were not applied: %1</source>
             <translation>未能套用擴充功能工具的變更：%1</translation>
         </message>
+        <message>
+            <source>RYTE cannot write .%1 sound on this computer, so %2 stays as it is</source>
+            <translation>RYTE 無法在此電腦上寫入 .%1 聲音，因此 %2 保持不變</translation>
+        </message>
+        <message>
+            <source>Could not compress %1: %2</source>
+            <translation>無法壓縮 %1：%2</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -14286,6 +14270,69 @@ Max: %4</source>
         <message>
             <source>No MCP tool named %1</source>
             <translation>沒有名為 %1 的 MCP 工具</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaCodec</name>
+        <message>
+            <source>The file does not exist</source>
+            <translation>檔案不存在</translation>
+        </message>
+        <message>
+            <source>The file could not be read in time</source>
+            <translation>未能及時讀取檔案</translation>
+        </message>
+        <message>
+            <source>This is not a sound or video file RYTE can read</source>
+            <translation>這不是 RYTE 能讀取的聲音或影片檔案</translation>
+        </message>
+        <message>
+            <source>The file has no sound</source>
+            <translation>檔案中沒有聲音</translation>
+        </message>
+        <message>
+            <source>Reading the sound stopped responding</source>
+            <translation>讀取聲音已無回應</translation>
+        </message>
+        <message>
+            <source>Cancelled</source>
+            <translation>已取消</translation>
+        </message>
+        <message>
+            <source>The sound is too long to edit in memory</source>
+            <translation>聲音太長，無法在記憶體中編輯</translation>
+        </message>
+        <message>
+            <source>The sound could not be read</source>
+            <translation>無法讀取聲音</translation>
+        </message>
+        <message>
+            <source>RYTE cannot write .%1 sound on this computer; choose %2</source>
+            <translation>RYTE 無法在此電腦上寫入 .%1 聲音；請選擇 %2</translation>
+        </message>
+        <message>
+            <source>Nothing to write</source>
+            <translation>沒有可寫入的內容</translation>
+        </message>
+        <message>
+            <source>This computer has no encoder for that format</source>
+            <translation>此電腦沒有該格式的編碼器</translation>
+        </message>
+        <message>
+            <source>The encoder did not start</source>
+            <translation>編碼器未啟動</translation>
+        </message>
+        <message>
+            <source>The encoder stopped responding</source>
+            <translation>編碼器已無回應</translation>
+        </message>
+        <message>
+            <source>The encoder wrote nothing</source>
+            <translation>編碼器未寫入任何內容</translation>
+        </message>
+        <message>
+            <source>The file has no picture</source>
+            <translation>檔案中沒有畫面</translation>
         </message>
     </context>
     <context>
@@ -17380,6 +17427,389 @@ alice@example.com, bob@test.com
 Add ▸ puts new ones in; ▶ Play Game tries it.</source>
             <translation>在場景或清單中選取一個物件。
 新增 ▸ 放入新物件；▶ 執行遊戲 試玩。</translation>
+        </message>
+    </context>
+    <context>
+        <name>SceneParts</name>
+        <message>
+            <source>Shape</source>
+            <translation>形狀</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>類型</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>寬度</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>高度</translation>
+        </message>
+        <message>
+            <source>Radius</source>
+            <translation>半徑</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>色彩</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>大綱</translation>
+        </message>
+        <message>
+            <source>Corner radius</source>
+            <translation>圓角半徑</translation>
+        </message>
+        <message>
+            <source>Sprite</source>
+            <translation>精靈</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>圖片</translation>
+        </message>
+        <message>
+            <source>Mirror</source>
+            <translation>鏡像</translation>
+        </message>
+        <message>
+            <source>Sheet columns</source>
+            <translation>圖集欄數</translation>
+        </message>
+        <message>
+            <source>Sheet rows</source>
+            <translation>圖集列數</translation>
+        </message>
+        <message>
+            <source>Animation fps</source>
+            <translation>動畫 fps</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>文字</translation>
+        </message>
+        <message>
+            <source>Text ({score} shows a variable)</source>
+            <translation>文字 ({score} 顯示變數)</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>大小</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>對齊</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>粗體</translation>
+        </message>
+        <message>
+            <source>Physics body</source>
+            <translation>物理剛體</translation>
+        </message>
+        <message>
+            <source>Gravity</source>
+            <translation>重力</translation>
+        </message>
+        <message>
+            <source>Friction</source>
+            <translation>摩擦</translation>
+        </message>
+        <message>
+            <source>Bounce</source>
+            <translation>彈性</translation>
+        </message>
+        <message>
+            <source>Air drag</source>
+            <translation>空氣阻力</translation>
+        </message>
+        <message>
+            <source>Top speed</source>
+            <translation>最高速度</translation>
+        </message>
+        <message>
+            <source>Collider</source>
+            <translation>碰撞體</translation>
+        </message>
+        <message>
+            <source>Offset X</source>
+            <translation>X 偏移</translation>
+        </message>
+        <message>
+            <source>Offset Y</source>
+            <translation>Y 偏移</translation>
+        </message>
+        <message>
+            <source>Trigger (no push)</source>
+            <translation>觸發器 (不推擠)</translation>
+        </message>
+        <message>
+            <source>Camera</source>
+            <translation>攝影機</translation>
+        </message>
+        <message>
+            <source>Follow this</source>
+            <translation>跟隨此物件</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>縮放</translation>
+        </message>
+        <message>
+            <source>Smoothing</source>
+            <translation>平滑</translation>
+        </message>
+        <message>
+            <source>Platformer (arrows / A D, jump with ↑ or Space)</source>
+            <translation>平台跳躍 (方向鍵 / A D，↑ 或空白鍵跳)</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>速度</translation>
+        </message>
+        <message>
+            <source>Jump</source>
+            <translation>跳躍</translation>
+        </message>
+        <message>
+            <source>Top-down movement (arrows / WASD)</source>
+            <translation>俯視移動 (方向鍵 / WASD)</translation>
+        </message>
+        <message>
+            <source>Turn to face</source>
+            <translation>朝向移動方向</translation>
+        </message>
+        <message>
+            <source>Follow another</source>
+            <translation>跟隨其他物件</translation>
+        </message>
+        <message>
+            <source>Target name</source>
+            <translation>目標名稱</translation>
+        </message>
+        <message>
+            <source>Stop at</source>
+            <translation>停在</translation>
+        </message>
+        <message>
+            <source>Spin</source>
+            <translation>旋轉</translation>
+        </message>
+        <message>
+            <source>Degrees per second</source>
+            <translation>每秒度數</translation>
+        </message>
+        <message>
+            <source>Move steadily</source>
+            <translation>等速移動</translation>
+        </message>
+        <message>
+            <source>X speed</source>
+            <translation>X 速度</translation>
+        </message>
+        <message>
+            <source>Y speed</source>
+            <translation>Y 速度</translation>
+        </message>
+        <message>
+            <source>Collectible</source>
+            <translation>可收集</translation>
+        </message>
+        <message>
+            <source>Adds</source>
+            <translation>增加</translation>
+        </message>
+        <message>
+            <source>To variable</source>
+            <translation>到變數</translation>
+        </message>
+        <message>
+            <source>Collected by tag</source>
+            <translation>拾取者標籤</translation>
+        </message>
+        <message>
+            <source>Sound</source>
+            <translation>聲音</translation>
+        </message>
+        <message>
+            <source>Hurts on touch</source>
+            <translation>接觸造成傷害</translation>
+        </message>
+        <message>
+            <source>Takes</source>
+            <translation>扣除</translation>
+        </message>
+        <message>
+            <source>From variable</source>
+            <translation>從變數</translation>
+        </message>
+        <message>
+            <source>Hurts tag</source>
+            <translation>傷害的標籤</translation>
+        </message>
+        <message>
+            <source>Spawner</source>
+            <translation>產生器</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>範本</translation>
+        </message>
+        <message>
+            <source>Every (seconds)</source>
+            <translation>每隔 (秒)</translation>
+        </message>
+        <message>
+            <source>Wrap around the screen</source>
+            <translation>穿越螢幕邊緣</translation>
+        </message>
+        <message>
+            <source>Remove when off screen</source>
+            <translation>離開螢幕時移除</translation>
+        </message>
+        <message>
+            <source>Margin</source>
+            <translation>邊距</translation>
+        </message>
+        <message>
+            <source>Blink</source>
+            <translation>閃爍</translation>
+        </message>
+        <message>
+            <source>Times per second</source>
+            <translation>每秒次數</translation>
+        </message>
+        <message>
+            <source>Target (empty = self, other, or a name)</source>
+            <translation>目標 (留空為自身、other 或名稱)</translation>
+        </message>
+        <message>
+            <source>Set variable</source>
+            <translation>設定變數</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>變數</translation>
+        </message>
+        <message>
+            <source>Value (expression)</source>
+            <translation>值 (運算式)</translation>
+        </message>
+        <message>
+            <source>Add to variable</source>
+            <translation>增加變數</translation>
+        </message>
+        <message>
+            <source>Amount (expression)</source>
+            <translation>數量 (運算式)</translation>
+        </message>
+        <message>
+            <source>Move by</source>
+            <translation>移動距離</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Move to</source>
+            <translation>移動到</translation>
+        </message>
+        <message>
+            <source>Set speed</source>
+            <translation>設定速度</translation>
+        </message>
+        <message>
+            <source>Push</source>
+            <translation>推送</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>旋轉</translation>
+        </message>
+        <message>
+            <source>Degrees</source>
+            <translation>角度</translation>
+        </message>
+        <message>
+            <source>Create from template</source>
+            <translation>從範本建立</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>移除</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>顯示</translation>
+        </message>
+        <message>
+            <source>Hide</source>
+            <translation>隱藏</translation>
+        </message>
+        <message>
+            <source>Set text</source>
+            <translation>設定文字</translation>
+        </message>
+        <message>
+            <source>Text ({score} for variables)</source>
+            <translation>文字 (變數用 {score})</translation>
+        </message>
+        <message>
+            <source>Play sound</source>
+            <translation>播放聲音</translation>
+        </message>
+        <message>
+            <source>Go to scene</source>
+            <translation>前往場景</translation>
+        </message>
+        <message>
+            <source>Scene file name</source>
+            <translation>場景檔名</translation>
+        </message>
+        <message>
+            <source>Restart the scene</source>
+            <translation>重新開始場景</translation>
+        </message>
+        <message>
+            <source>Log a message</source>
+            <translation>記錄訊息</translation>
+        </message>
+        <message>
+            <source>When the game starts</source>
+            <translation>遊戲開始時</translation>
+        </message>
+        <message>
+            <source>Every frame</source>
+            <translation>每個影格</translation>
+        </message>
+        <message>
+            <source>When a key is pressed</source>
+            <translation>按下按鍵時</translation>
+        </message>
+        <message>
+            <source>While a key is held</source>
+            <translation>按住按鍵時</translation>
+        </message>
+        <message>
+            <source>When it touches (tag or name)</source>
+            <translation>碰到時 (標籤或名稱)</translation>
+        </message>
+        <message>
+            <source>When clicked</source>
+            <translation>被點選時</translation>
+        </message>
+        <message>
+            <source>Every N seconds</source>
+            <translation>每 N 秒</translation>
         </message>
     </context>
     <context>
@@ -23459,10 +23889,6 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
             <translation>在音訊編輯器中開啟聲音</translation>
         </message>
         <message>
-            <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Formats other than WAV need ffmpeg.</source>
-            <translation>聲音檔案 (WAV、MP3、FLAC、OGG…) 在波形和頻譜編輯器中開啟。關閉時在簡易播放器中開啟。WAV 以外的格式需要 ffmpeg。</translation>
-        </message>
-        <message>
             <source>Office, 3D &amp; CAD</source>
             <translation>辦公、3D 和 CAD</translation>
         </message>
@@ -23481,6 +23907,10 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
         <message>
             <source>Path of the ODA File Converter or LibreDWG's dwg2dxf, used to open and save DWG drawings. Empty looks for them on the PATH and in the usual install folders.</source>
             <translation>用於開啟和儲存 DWG 圖面的 ODA File Converter 或 LibreDWG dwg2dxf 的路徑。留空則在 PATH 和常用安裝資料夾中尋找。</translation>
+        </message>
+        <message>
+            <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Every format is read inside RYTE.</source>
+            <translation>聲音檔案 (WAV、MP3、FLAC、OGG…) 在波形和頻譜編輯器中開啟。關閉時在簡易播放器中開啟。所有格式都在 RYTE 內讀取。</translation>
         </message>
     </context>
     <context>
@@ -25002,7 +25432,7 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
         </message>
         <message>
             <source>Select</source>
-            <translation>SELECT</translation>
+            <translation>選取</translation>
         </message>
         <message>
             <source>Set Interval</source>
@@ -27314,10 +27744,6 @@ Ctrl+Enter 執行游標所在的陳述式 (或選取範圍)。</translation>
             <translation>無法開啟 %1：%2</translation>
         </message>
         <message>
-            <source>The video editor renders with ffmpeg, which was not found. Install it (it must be on PATH) to see frames and export.</source>
-            <translation>影片編輯器使用 ffmpeg 算繪，但找不到它。請安裝 (必須在 PATH 中) 以檢視畫面和匯出。</translation>
-        </message>
-        <message>
             <source> (missing)</source>
             <translation> (缺少)</translation>
         </message>
@@ -27340,10 +27766,6 @@ Ctrl+Enter 執行游標所在的陳述式 (或選取範圍)。</translation>
             <translation>媒體 (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.flac *.ogg *.m4a *.aac *.png *.jpg *.jpeg *.gif *.webp *.bmp);;所有檔案 (*)</translation>
         </message>
         <message>
-            <source>ffmpeg is needed to read media files</source>
-            <translation>讀取媒體檔案需要 ffmpeg</translation>
-        </message>
-        <message>
             <source>Add Clip</source>
             <translation>新增片段</translation>
         </message>
@@ -27354,10 +27776,6 @@ Ctrl+Enter 執行游標所在的陳述式 (或選取範圍)。</translation>
         <message>
             <source>Add Colour Card</source>
             <translation>新增色卡</translation>
-        </message>
-        <message>
-            <source>ffmpeg not found</source>
-            <translation>找不到 ffmpeg</translation>
         </message>
         <message>
             <source>Preparing the preview…</source>
@@ -27372,48 +27790,16 @@ Ctrl+Enter 執行游標所在的陳述式 (或選取範圍)。</translation>
             <translation>預覽</translation>
         </message>
         <message>
-            <source>Preview rendered to %1 (this build cannot play video)</source>
-            <translation>預覽已算繪到 %1 (此版本無法播放影片)</translation>
-        </message>
-        <message>
             <source>Export</source>
             <translation>匯出</translation>
-        </message>
-        <message>
-            <source>Exporting needs ffmpeg on PATH.</source>
-            <translation>匯出需要 PATH 中有 ffmpeg。</translation>
         </message>
         <message>
             <source>Export Video</source>
             <translation>匯出影片</translation>
         </message>
         <message>
-            <source>MP4 (H.264 + AAC)</source>
-            <translation>MP4 (H.264 + AAC)</translation>
-        </message>
-        <message>
-            <source>WebM (VP9 + Opus)</source>
-            <translation>WebM (VP9 + Opus)</translation>
-        </message>
-        <message>
-            <source>Animated GIF</source>
-            <translation>動畫 GIF</translation>
-        </message>
-        <message>
-            <source>Sound only: MP3</source>
-            <translation>僅聲音：MP3</translation>
-        </message>
-        <message>
-            <source>Sound only: WAV</source>
-            <translation>僅聲音：WAV</translation>
-        </message>
-        <message>
             <source>Project size (%1×%2)</source>
             <translation>專案尺寸 (%1×%2)</translation>
-        </message>
-        <message>
-            <source>CRF: lower is better quality and a larger file (18–28 is usual)</source>
-            <translation>CRF：越低畫質越好、檔案越大 (常用 18–28)</translation>
         </message>
         <message>
             <source>Format</source>
@@ -27422,10 +27808,6 @@ Ctrl+Enter 執行游標所在的陳述式 (或選取範圍)。</translation>
         <message>
             <source>Size</source>
             <translation>大小</translation>
-        </message>
-        <message>
-            <source>Quality (CRF)</source>
-            <translation>品質 (CRF)</translation>
         </message>
         <message>
             <source>Exporting %1…</source>
@@ -27463,6 +27845,65 @@ Ctrl+Enter 執行游標所在的陳述式 (或選取範圍)。</translation>
             <source>Extension Change</source>
             <translation>擴充功能所做的變更</translation>
         </message>
+        <message>
+            <source>%1 is not a sound, video or picture RYTE can read</source>
+            <translation>%1 不是 RYTE 能讀取的聲音、影片或圖片</translation>
+        </message>
+        <message>
+            <source>This computer has no MP4 video encoder, so there is no moving preview; the picture above follows the playhead</source>
+            <translation>此電腦沒有 MP4 影片編碼器，因此沒有動態預覽；上方畫面跟隨播放頭</translation>
+        </message>
+        <message>
+            <source>Higher is better quality and a larger file</source>
+            <translation>越高畫質越好、檔案越大</translation>
+        </message>
+        <message>
+            <source>Quality</source>
+            <translation>品質</translation>
+        </message>
+    </context>
+    <context>
+        <name>VideoRenderer</name>
+        <message>
+            <source>MP4 video</source>
+            <translation>MP4 影片</translation>
+        </message>
+        <message>
+            <source>Animated GIF</source>
+            <translation>動畫 GIF</translation>
+        </message>
+        <message>
+            <source>PNG picture of the first frame</source>
+            <translation>第一格的 PNG 圖片</translation>
+        </message>
+        <message>
+            <source>Sound only: %1</source>
+            <translation>僅聲音：%1</translation>
+        </message>
+        <message>
+            <source>Nothing to render: the timeline is empty</source>
+            <translation>沒有可算繪的內容：時間軸為空</translation>
+        </message>
+        <message>
+            <source>Cancelled</source>
+            <translation>已取消</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>無法寫入 %1</translation>
+        </message>
+        <message>
+            <source>A GIF this long would be huge; export at most 200 seconds, or choose MP4</source>
+            <translation>這麼長的 GIF 會非常大；請最多匯出 200 秒，或選擇 MP4</translation>
+        </message>
+        <message>
+            <source>RYTE cannot export .%1 here</source>
+            <translation>此處無法匯出 .%1</translation>
+        </message>
+        <message>
+            <source>This computer has no MP4 video encoder; export a GIF or the sound instead</source>
+            <translation>此電腦沒有 MP4 影片編碼器；請匯出 GIF 或聲音</translation>
+        </message>
     </context>
     <context>
         <name>Viewers</name>
@@ -27479,20 +27920,12 @@ Ctrl+Enter 執行游標所在的陳述式 (或選取範圍)。</translation>
             <translation>剪切</translation>
         </message>
         <message>
-            <source>Cutting %1 needs ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg). WAV files are cut by RYTE itself.</source>
-            <translation>剪切 %1 需要 ffmpeg（brew install ffmpeg、winget install ffmpeg、apt install ffmpeg）。WAV 檔案由 RYTE 自己剪切。</translation>
-        </message>
-        <message>
             <source>Trim %1</source>
             <translation>剪切 %1</translation>
         </message>
         <message>
             <source>to the end, like 1:30.5</source>
             <translation>到結尾，例如 1:30.5</translation>
-        </message>
-        <message>
-            <source>Exact cut (re-encodes; slower). Off: cuts at the nearest keyframe without quality loss.</source>
-            <translation>精確剪切（重新編碼，較慢）。關閉：在最近的關鍵影格處無損剪切。</translation>
         </message>
         <message>
             <source>From</source>
@@ -27515,16 +27948,16 @@ Ctrl+Enter 執行游標所在的陳述式 (或選取範圍)。</translation>
             <translation>請選擇其他檔案：原檔案會保留。</translation>
         </message>
         <message>
-            <source>Cutting with ffmpeg…</source>
-            <translation>正在用 ffmpeg 剪切…</translation>
-        </message>
-        <message>
             <source>Cancel</source>
             <translation>取消</translation>
         </message>
         <message>
-            <source>ffmpeg failed: %1</source>
-            <translation>ffmpeg 失敗：%1</translation>
+            <source>Cutting…</source>
+            <translation>正在剪切…</translation>
+        </message>
+        <message>
+            <source>The file has no picture</source>
+            <translation>檔案中沒有畫面</translation>
         </message>
     </context>
     <context>
@@ -27554,16 +27987,8 @@ Ctrl+Enter 執行游標所在的陳述式 (或選取範圍)。</translation>
             <translation>無法讀取聲音：%1</translation>
         </message>
         <message>
-            <source>Other formats than WAV need ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</source>
-            <translation>WAV 以外的格式需要 ffmpeg（brew install ffmpeg、winget install ffmpeg、apt install ffmpeg）。</translation>
-        </message>
-        <message>
-            <source>Reading the sound with ffmpeg…</source>
-            <translation>正在用 ffmpeg 讀取聲音…</translation>
-        </message>
-        <message>
-            <source>ffmpeg could not read it: %1</source>
-            <translation>ffmpeg 無法讀取：%1</translation>
+            <source>Reading the sound…</source>
+            <translation>正在讀取聲音…</translation>
         </message>
     </context>
     <context>

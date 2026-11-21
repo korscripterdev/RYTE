@@ -2,14 +2,14 @@
 #include "reverse/CompilerOutput.h"
 #include "android/Adb.h"
 #include "core/Zip.h"
-#include "office/Audio.h"
-#include "office/Dxf.h"
-#include "office/Mesh.h"
-#include "office/OfficeDoc.h"
-#include "studio/Flow.h"
-#include "studio/PixelDoc.h"
-#include "studio/PixelOps.h"
-#include "studio/UiDocument.h"
+#include "media/audio/Audio.h"
+#include "office/cad/Dxf.h"
+#include "office/model3d/Mesh.h"
+#include "office/viewers/OfficeDoc.h"
+#include "studio/flow/Flow.h"
+#include "studio/pixel/PixelDoc.h"
+#include "studio/pixel/PixelOps.h"
+#include "studio/ui/UiDocument.h"
 #include "web/ShaderSource.h"
 
 #include <QBuffer>
@@ -1202,12 +1202,7 @@ private slots:
 		QCOMPARE(Audio::peaks(back, 1).first(), 0.25f);
 		QVERIFY(!Audio::readWav("RIFF\x04\x00\x00\x00WAVE", &back, &error));
 
-		// ffmpeg for everything else; times.
-		const QStringList copy = Audio::ffmpegTrimArguments(QStringLiteral("in.mp4"), QStringLiteral("-out.mp4"), 1.5, 4, false);
-		QVERIFY(copy.contains(QStringLiteral("copy")));
-		QCOMPARE(copy.mid(copy.indexOf(QStringLiteral("-ss")), 2), (QStringList { QStringLiteral("-ss"), QStringLiteral("1.500") }));
-		QCOMPARE(copy.mid(copy.size() - 2), (QStringList { QStringLiteral("--"), QStringLiteral("-out.mp4") })); // a name like an option stays a name
-		QVERIFY(!Audio::ffmpegTrimArguments(QStringLiteral("a"), QStringLiteral("b"), 0, 1, true).contains(QStringLiteral("copy")));
+		// Times.
 		double t = 0;
 		QVERIFY(Audio::parseTime(QStringLiteral("1:02.5"), &t));
 		QCOMPARE(t, 62.5);

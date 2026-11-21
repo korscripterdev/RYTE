@@ -35,6 +35,7 @@ jobs:
           host: ${{ matrix.host }}
           target: desktop
           arch: ${{ matrix.arch }}
+          modules: 'qtmultimedia'
           cache: true
 
       - name: MSVC developer environment
@@ -49,7 +50,7 @@ jobs:
         run: cmake --preset release -DRYTE_WOFF2=OFF -DRYTE_EXTENSION_HOST=OFF -DCMAKE_PREFIX_PATH="${{ env.QT_ROOT_DIR }}"
 
       - name: Build tests
-        run: cmake --build --preset release --target tst_dataparsers tst_text tst_project tst_github tst_security tst_textmate tst_icontheme tst_binary tst_ai tst_assets
+        run: cmake --build --preset release --target tst_dataparsers tst_text tst_project tst_github tst_security tst_textmate tst_icontheme tst_binary tst_ai tst_assets tst_office tst_media tst_game
 
       - name: Run tests
         run: ctest --preset release --output-on-failure

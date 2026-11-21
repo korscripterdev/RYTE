@@ -33,7 +33,5 @@ QStringList findAssets(const QStringList &roots, int limit = 20000);
 // re-encoded (JPEG / WebP quality 82, PNG at full compression). The original goes to backupDir.
 // Returns false and leaves the file alone when nothing could be saved.
 bool compressImage(const QString &path, const Limits &limits, const QString &backupDir, QString *report, QString *error);
-// ffmpeg arguments that re-encode a sound at a lower bit rate into `output` (same format).
-QStringList audioArguments(const QString &input, const QString &output);
 
 } // namespace AssetCheck

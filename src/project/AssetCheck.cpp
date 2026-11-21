@@ -204,21 +204,4 @@ bool compressImage(const QString &path, const Limits &limits, const QString &bac
 	return true;
 }
 
-QStringList audioArguments(const QString &input, const QString &output)
-{
-	const QString suffix = QFileInfo(input).suffix().toLower();
-	QStringList args { QStringLiteral("-hide_banner"), QStringLiteral("-y"), QStringLiteral("-i"), input, QStringLiteral("-map_metadata"), QStringLiteral("-1") };
-	if (suffix == QLatin1String("wav") || suffix == QLatin1String("aif") || suffix == QLatin1String("aiff")) {
-		args << QStringLiteral("-c:a") << QStringLiteral("pcm_s16le") << QStringLiteral("-ar") << QStringLiteral("44100"); // 16-bit, 44.1 kHz
-	} else if (suffix == QLatin1String("ogg")) {
-		args << QStringLiteral("-c:a") << QStringLiteral("libvorbis") << QStringLiteral("-q:a") << QStringLiteral("4");
-	} else if (suffix == QLatin1String("flac")) {
-		args << QStringLiteral("-c:a") << QStringLiteral("flac") << QStringLiteral("-compression_level") << QStringLiteral("12") << QStringLiteral("-sample_fmt")
-			 << QStringLiteral("s16");
-	} else {
-		args << QStringLiteral("-b:a") << QStringLiteral("128k");
-	}
-	return args << output;
-}
-
 } // namespace AssetCheck

@@ -990,16 +990,8 @@ Desfazer mesmo assim?</translation>
             <translation>Exportar</translation>
         </message>
         <message>
-            <source>WAV, MP3, FLAC, OGG, M4A…</source>
-            <translation>WAV, MP3, FLAC, OGG, M4A…</translation>
-        </message>
-        <message>
             <source>Export Sound</source>
             <translation>Exportar som</translation>
-        </message>
-        <message>
-            <source>WAV 16-bit (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;Opus (*.opus);;AAC (*.m4a)</source>
-            <translation>WAV 16 bits (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;Opus (*.opus);;AAC (*.m4a)</translation>
         </message>
         <message>
             <source>▶ Play</source>
@@ -1406,26 +1398,6 @@ Desfazer mesmo assim?</translation>
             <translation>Novo som</translation>
         </message>
         <message>
-            <source>Opening this format needs ffmpeg (install it and RYTE finds it on PATH); WAV files open without it.</source>
-            <translation>Abrir este formato requer o ffmpeg (instale e o RYTE o encontra no PATH); arquivos WAV abrem sem ele.</translation>
-        </message>
-        <message>
-            <source>The sound is too long to edit in memory</source>
-            <translation>O som é longo demais para editar na memória</translation>
-        </message>
-        <message>
-            <source>ffmpeg could not decode the file</source>
-            <translation>O ffmpeg não conseguiu decodificar o arquivo</translation>
-        </message>
-        <message>
-            <source>Saving .%1 needs ffmpeg; WAV saves without it.</source>
-            <translation>Salvar .%1 requer o ffmpeg; WAV salva sem ele.</translation>
-        </message>
-        <message>
-            <source>Could not write %1</source>
-            <translation>Não foi possível gravar %1</translation>
-        </message>
-        <message>
             <source>Could not open %1: %2</source>
             <translation>Não foi possível abrir %1: %2</translation>
         </message>
@@ -1571,12 +1543,24 @@ Duração: %6</translation>
             <translation>Salvar som</translation>
         </message>
         <message>
-            <source>WAV (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;AAC (*.m4a)</source>
-            <translation>WAV (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;AAC (*.m4a)</translation>
-        </message>
-        <message>
             <source>Extension Change</source>
             <translation>Alteração de extensão</translation>
+        </message>
+        <message>
+            <source>Opening %1…</source>
+            <translation>Abrindo %1…</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancelar</translation>
+        </message>
+        <message>
+            <source>Saving %1…</source>
+            <translation>Salvando %1…</translation>
+        </message>
+        <message>
+            <source>Save a copy as WAV, MP3, M4A, FLAC…</source>
+            <translation>Salvar uma cópia como WAV, MP3, M4A, FLAC…</translation>
         </message>
     </context>
     <context>
@@ -3547,7 +3531,7 @@ Duração: %6</translation>
         </message>
         <message>
             <source>Select</source>
-            <translation>SELECT</translation>
+            <translation>Selecionar</translation>
         </message>
         <message>
             <source>Line</source>
@@ -12407,16 +12391,8 @@ Instale %2 primeiro (para npm: Node.js em https://nodejs.org) e depois execute:
             <translation>%1: %2</translation>
         </message>
         <message>
-            <source>Compressing sounds needs ffmpeg (https://ffmpeg.org; Homebrew: brew install ffmpeg, Windows: winget install ffmpeg).</source>
-            <translation>Compactar sons requer o ffmpeg (https://ffmpeg.org; Homebrew: brew install ffmpeg, Windows: winget install ffmpeg).</translation>
-        </message>
-        <message>
             <source>Compressing %1…</source>
             <translation>Compactando %1…</translation>
-        </message>
-        <message>
-            <source>ffmpeg could not compress %1</source>
-            <translation>O ffmpeg não conseguiu compactar %1</translation>
         </message>
         <message>
             <source>%1 is already as small as it gets in this format</source>
@@ -12496,7 +12472,7 @@ Instale %2 primeiro (para npm: Node.js em https://nodejs.org) e depois execute:
         </message>
         <message>
             <source>Select</source>
-            <translation>SELECT</translation>
+            <translation>Selecionar</translation>
         </message>
         <message>
             <source>Select an item</source>
@@ -14357,6 +14333,14 @@ Máx.: %4</translation>
             <source>The extension tool's changes were not applied: %1</source>
             <translation>As alterações da ferramenta de extensão não foram aplicadas: %1</translation>
         </message>
+        <message>
+            <source>RYTE cannot write .%1 sound on this computer, so %2 stays as it is</source>
+            <translation>O RYTE não grava som .%1 neste computador, então %2 fica como está</translation>
+        </message>
+        <message>
+            <source>Could not compress %1: %2</source>
+            <translation>Não foi possível compactar %1: %2</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -14397,6 +14381,69 @@ Máx.: %4</translation>
         <message>
             <source>No MCP tool named %1</source>
             <translation>Nenhuma ferramenta MCP chamada %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaCodec</name>
+        <message>
+            <source>The file does not exist</source>
+            <translation>O arquivo não existe</translation>
+        </message>
+        <message>
+            <source>The file could not be read in time</source>
+            <translation>O arquivo não pôde ser lido a tempo</translation>
+        </message>
+        <message>
+            <source>This is not a sound or video file RYTE can read</source>
+            <translation>Não é um arquivo de som ou vídeo que o RYTE consiga ler</translation>
+        </message>
+        <message>
+            <source>The file has no sound</source>
+            <translation>O arquivo não tem som</translation>
+        </message>
+        <message>
+            <source>Reading the sound stopped responding</source>
+            <translation>A leitura do som parou de responder</translation>
+        </message>
+        <message>
+            <source>Cancelled</source>
+            <translation>Cancelado</translation>
+        </message>
+        <message>
+            <source>The sound is too long to edit in memory</source>
+            <translation>O som é longo demais para editar na memória</translation>
+        </message>
+        <message>
+            <source>The sound could not be read</source>
+            <translation>Não foi possível ler o som</translation>
+        </message>
+        <message>
+            <source>RYTE cannot write .%1 sound on this computer; choose %2</source>
+            <translation>O RYTE não grava som .%1 neste computador; escolha %2</translation>
+        </message>
+        <message>
+            <source>Nothing to write</source>
+            <translation>Nada a gravar</translation>
+        </message>
+        <message>
+            <source>This computer has no encoder for that format</source>
+            <translation>Este computador não tem codificador para esse formato</translation>
+        </message>
+        <message>
+            <source>The encoder did not start</source>
+            <translation>O codificador não iniciou</translation>
+        </message>
+        <message>
+            <source>The encoder stopped responding</source>
+            <translation>O codificador parou de responder</translation>
+        </message>
+        <message>
+            <source>The encoder wrote nothing</source>
+            <translation>O codificador não gravou nada</translation>
+        </message>
+        <message>
+            <source>The file has no picture</source>
+            <translation>O arquivo não tem imagem</translation>
         </message>
     </context>
     <context>
@@ -17503,6 +17550,389 @@ alice@example.com, bob@test.com
 Add ▸ puts new ones in; ▶ Play Game tries it.</source>
             <translation>Escolha um objeto na cena ou na lista.
 Adicionar ▸ coloca novos; ▶ Jogar testa.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SceneParts</name>
+        <message>
+            <source>Shape</source>
+            <translation>Forma</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>Tipo</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>Largura</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>Altura</translation>
+        </message>
+        <message>
+            <source>Radius</source>
+            <translation>Raio</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Cor</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>Estrutura</translation>
+        </message>
+        <message>
+            <source>Corner radius</source>
+            <translation>Raio do canto</translation>
+        </message>
+        <message>
+            <source>Sprite</source>
+            <translation>Sprite</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>Imagem</translation>
+        </message>
+        <message>
+            <source>Mirror</source>
+            <translation>Espelho</translation>
+        </message>
+        <message>
+            <source>Sheet columns</source>
+            <translation>Colunas da folha</translation>
+        </message>
+        <message>
+            <source>Sheet rows</source>
+            <translation>Linhas da folha</translation>
+        </message>
+        <message>
+            <source>Animation fps</source>
+            <translation>fps da animação</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Texto</translation>
+        </message>
+        <message>
+            <source>Text ({score} shows a variable)</source>
+            <translation>Texto ({score} mostra uma variável)</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Tamanho</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>Alinhar</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>Negrito</translation>
+        </message>
+        <message>
+            <source>Physics body</source>
+            <translation>Corpo físico</translation>
+        </message>
+        <message>
+            <source>Gravity</source>
+            <translation>Gravidade</translation>
+        </message>
+        <message>
+            <source>Friction</source>
+            <translation>Atrito</translation>
+        </message>
+        <message>
+            <source>Bounce</source>
+            <translation>Quique</translation>
+        </message>
+        <message>
+            <source>Air drag</source>
+            <translation>Resistência do ar</translation>
+        </message>
+        <message>
+            <source>Top speed</source>
+            <translation>Velocidade máxima</translation>
+        </message>
+        <message>
+            <source>Collider</source>
+            <translation>Colisor</translation>
+        </message>
+        <message>
+            <source>Offset X</source>
+            <translation>Deslocamento X</translation>
+        </message>
+        <message>
+            <source>Offset Y</source>
+            <translation>Deslocamento Y</translation>
+        </message>
+        <message>
+            <source>Trigger (no push)</source>
+            <translation>Gatilho (não empurra)</translation>
+        </message>
+        <message>
+            <source>Camera</source>
+            <translation>Câmera</translation>
+        </message>
+        <message>
+            <source>Follow this</source>
+            <translation>Seguir este</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Zoom</translation>
+        </message>
+        <message>
+            <source>Smoothing</source>
+            <translation>Suavização</translation>
+        </message>
+        <message>
+            <source>Platformer (arrows / A D, jump with ↑ or Space)</source>
+            <translation>Plataforma (setas / A D, pulo com ↑ ou Espaço)</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Velocidade</translation>
+        </message>
+        <message>
+            <source>Jump</source>
+            <translation>Pulo</translation>
+        </message>
+        <message>
+            <source>Top-down movement (arrows / WASD)</source>
+            <translation>Movimento de cima (setas / WASD)</translation>
+        </message>
+        <message>
+            <source>Turn to face</source>
+            <translation>Virar para a direção</translation>
+        </message>
+        <message>
+            <source>Follow another</source>
+            <translation>Seguir outro</translation>
+        </message>
+        <message>
+            <source>Target name</source>
+            <translation>Nome do alvo</translation>
+        </message>
+        <message>
+            <source>Stop at</source>
+            <translation>Parar em</translation>
+        </message>
+        <message>
+            <source>Spin</source>
+            <translation>Girar</translation>
+        </message>
+        <message>
+            <source>Degrees per second</source>
+            <translation>Graus por segundo</translation>
+        </message>
+        <message>
+            <source>Move steadily</source>
+            <translation>Mover-se constantemente</translation>
+        </message>
+        <message>
+            <source>X speed</source>
+            <translation>Velocidade X</translation>
+        </message>
+        <message>
+            <source>Y speed</source>
+            <translation>Velocidade Y</translation>
+        </message>
+        <message>
+            <source>Collectible</source>
+            <translation>Coletável</translation>
+        </message>
+        <message>
+            <source>Adds</source>
+            <translation>Soma</translation>
+        </message>
+        <message>
+            <source>To variable</source>
+            <translation>Para a variável</translation>
+        </message>
+        <message>
+            <source>Collected by tag</source>
+            <translation>Coletado pela tag</translation>
+        </message>
+        <message>
+            <source>Sound</source>
+            <translation>Som</translation>
+        </message>
+        <message>
+            <source>Hurts on touch</source>
+            <translation>Causa dano ao tocar</translation>
+        </message>
+        <message>
+            <source>Takes</source>
+            <translation>Tira</translation>
+        </message>
+        <message>
+            <source>From variable</source>
+            <translation>Da variável</translation>
+        </message>
+        <message>
+            <source>Hurts tag</source>
+            <translation>Causa dano à tag</translation>
+        </message>
+        <message>
+            <source>Spawner</source>
+            <translation>Gerador</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>Modelo</translation>
+        </message>
+        <message>
+            <source>Every (seconds)</source>
+            <translation>A cada (segundos)</translation>
+        </message>
+        <message>
+            <source>Wrap around the screen</source>
+            <translation>Atravessar a borda da tela</translation>
+        </message>
+        <message>
+            <source>Remove when off screen</source>
+            <translation>Remover fora da tela</translation>
+        </message>
+        <message>
+            <source>Margin</source>
+            <translation>Margem</translation>
+        </message>
+        <message>
+            <source>Blink</source>
+            <translation>Piscar</translation>
+        </message>
+        <message>
+            <source>Times per second</source>
+            <translation>Vezes por segundo</translation>
+        </message>
+        <message>
+            <source>Target (empty = self, other, or a name)</source>
+            <translation>Alvo (vazio = si mesmo, other ou um nome)</translation>
+        </message>
+        <message>
+            <source>Set variable</source>
+            <translation>Definir variável</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>Variável</translation>
+        </message>
+        <message>
+            <source>Value (expression)</source>
+            <translation>Valor (expressão)</translation>
+        </message>
+        <message>
+            <source>Add to variable</source>
+            <translation>Somar à variável</translation>
+        </message>
+        <message>
+            <source>Amount (expression)</source>
+            <translation>Quantidade (expressão)</translation>
+        </message>
+        <message>
+            <source>Move by</source>
+            <translation>Mover por</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Move to</source>
+            <translation>Mover para</translation>
+        </message>
+        <message>
+            <source>Set speed</source>
+            <translation>Definir velocidade</translation>
+        </message>
+        <message>
+            <source>Push</source>
+            <translation>Push</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Girar</translation>
+        </message>
+        <message>
+            <source>Degrees</source>
+            <translation>Graus</translation>
+        </message>
+        <message>
+            <source>Create from template</source>
+            <translation>Criar a partir do modelo</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Remover</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Mostrar</translation>
+        </message>
+        <message>
+            <source>Hide</source>
+            <translation>Ocultar</translation>
+        </message>
+        <message>
+            <source>Set text</source>
+            <translation>Definir texto</translation>
+        </message>
+        <message>
+            <source>Text ({score} for variables)</source>
+            <translation>Texto ({score} para variáveis)</translation>
+        </message>
+        <message>
+            <source>Play sound</source>
+            <translation>Tocar som</translation>
+        </message>
+        <message>
+            <source>Go to scene</source>
+            <translation>Ir para a cena</translation>
+        </message>
+        <message>
+            <source>Scene file name</source>
+            <translation>Nome do arquivo da cena</translation>
+        </message>
+        <message>
+            <source>Restart the scene</source>
+            <translation>Reiniciar a cena</translation>
+        </message>
+        <message>
+            <source>Log a message</source>
+            <translation>Registrar uma mensagem</translation>
+        </message>
+        <message>
+            <source>When the game starts</source>
+            <translation>Quando o jogo começa</translation>
+        </message>
+        <message>
+            <source>Every frame</source>
+            <translation>A cada quadro</translation>
+        </message>
+        <message>
+            <source>When a key is pressed</source>
+            <translation>Ao pressionar uma tecla</translation>
+        </message>
+        <message>
+            <source>While a key is held</source>
+            <translation>Enquanto uma tecla está pressionada</translation>
+        </message>
+        <message>
+            <source>When it touches (tag or name)</source>
+            <translation>Ao tocar (tag ou nome)</translation>
+        </message>
+        <message>
+            <source>When clicked</source>
+            <translation>Ao clicar</translation>
+        </message>
+        <message>
+            <source>Every N seconds</source>
+            <translation>A cada N segundos</translation>
         </message>
     </context>
     <context>
@@ -23583,10 +24013,6 @@ Adicionar ▸ coloca novos; ▶ Jogar testa.</translation>
             <translation>Abrir som no editor de áudio</translation>
         </message>
         <message>
-            <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Formats other than WAV need ffmpeg.</source>
-            <translation>Arquivos de som (WAV, MP3, FLAC, OGG…) abrem no editor de forma de onda e espectral. Desligado: abrem no player simples. Formatos além de WAV precisam do ffmpeg.</translation>
-        </message>
-        <message>
             <source>Office, 3D &amp; CAD</source>
             <translation>Escritório, 3D e CAD</translation>
         </message>
@@ -23605,6 +24031,10 @@ Adicionar ▸ coloca novos; ▶ Jogar testa.</translation>
         <message>
             <source>Path of the ODA File Converter or LibreDWG's dwg2dxf, used to open and save DWG drawings. Empty looks for them on the PATH and in the usual install folders.</source>
             <translation>Caminho do ODA File Converter ou do dwg2dxf do LibreDWG, usado para abrir e salvar desenhos DWG. Vazio procura no PATH e nas pastas de instalação usuais.</translation>
+        </message>
+        <message>
+            <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Every format is read inside RYTE.</source>
+            <translation>Arquivos de som (WAV, MP3, FLAC, OGG…) abrem no editor de forma de onda e espectral. Desligado: abrem no player simples. Todos os formatos são lidos dentro do RYTE.</translation>
         </message>
     </context>
     <context>
@@ -25130,7 +25560,7 @@ Adicionar ▸ coloca novos; ▶ Jogar testa.</translation>
         </message>
         <message>
             <source>Select</source>
-            <translation>SELECT</translation>
+            <translation>Selecionar</translation>
         </message>
         <message>
             <source>Set Interval</source>
@@ -27453,10 +27883,6 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
             <translation>Não foi possível abrir %1: %2</translation>
         </message>
         <message>
-            <source>The video editor renders with ffmpeg, which was not found. Install it (it must be on PATH) to see frames and export.</source>
-            <translation>O editor de vídeo renderiza com o ffmpeg, que não foi encontrado. Instale-o (precisa estar no PATH) para ver quadros e exportar.</translation>
-        </message>
-        <message>
             <source> (missing)</source>
             <translation> (ausente)</translation>
         </message>
@@ -27480,10 +27906,6 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
             <translation>Mídia (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.flac *.ogg *.m4a *.aac *.png *.jpg *.jpeg *.gif *.webp *.bmp);;Todos os arquivos (*)</translation>
         </message>
         <message>
-            <source>ffmpeg is needed to read media files</source>
-            <translation>O ffmpeg é necessário para ler arquivos de mídia</translation>
-        </message>
-        <message>
             <source>Add Clip</source>
             <translation>Adicionar clipe</translation>
         </message>
@@ -27494,10 +27916,6 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
         <message>
             <source>Add Colour Card</source>
             <translation>Adicionar cartão de cor</translation>
-        </message>
-        <message>
-            <source>ffmpeg not found</source>
-            <translation>ffmpeg não encontrado</translation>
         </message>
         <message>
             <source>Preparing the preview…</source>
@@ -27512,48 +27930,16 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
             <translation>Visualizar</translation>
         </message>
         <message>
-            <source>Preview rendered to %1 (this build cannot play video)</source>
-            <translation>Prévia renderizada em %1 (esta versão não reproduz vídeo)</translation>
-        </message>
-        <message>
             <source>Export</source>
             <translation>Exportar</translation>
-        </message>
-        <message>
-            <source>Exporting needs ffmpeg on PATH.</source>
-            <translation>Exportar requer o ffmpeg no PATH.</translation>
         </message>
         <message>
             <source>Export Video</source>
             <translation>Exportar vídeo</translation>
         </message>
         <message>
-            <source>MP4 (H.264 + AAC)</source>
-            <translation>MP4 (H.264 + AAC)</translation>
-        </message>
-        <message>
-            <source>WebM (VP9 + Opus)</source>
-            <translation>WebM (VP9 + Opus)</translation>
-        </message>
-        <message>
-            <source>Animated GIF</source>
-            <translation>GIF animado</translation>
-        </message>
-        <message>
-            <source>Sound only: MP3</source>
-            <translation>Só som: MP3</translation>
-        </message>
-        <message>
-            <source>Sound only: WAV</source>
-            <translation>Só som: WAV</translation>
-        </message>
-        <message>
             <source>Project size (%1×%2)</source>
             <translation>Tamanho do projeto (%1×%2)</translation>
-        </message>
-        <message>
-            <source>CRF: lower is better quality and a larger file (18–28 is usual)</source>
-            <translation>CRF: menor é melhor qualidade e arquivo maior (18–28 é o usual)</translation>
         </message>
         <message>
             <source>Format</source>
@@ -27562,10 +27948,6 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
         <message>
             <source>Size</source>
             <translation>Tamanho</translation>
-        </message>
-        <message>
-            <source>Quality (CRF)</source>
-            <translation>Qualidade (CRF)</translation>
         </message>
         <message>
             <source>Exporting %1…</source>
@@ -27603,6 +27985,65 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
             <source>Extension Change</source>
             <translation>Alteração de extensão</translation>
         </message>
+        <message>
+            <source>%1 is not a sound, video or picture RYTE can read</source>
+            <translation>%1 não é um som, vídeo ou imagem que o RYTE consiga ler</translation>
+        </message>
+        <message>
+            <source>This computer has no MP4 video encoder, so there is no moving preview; the picture above follows the playhead</source>
+            <translation>Este computador não tem codificador de vídeo MP4, então não há prévia em movimento; a imagem acima segue a agulha</translation>
+        </message>
+        <message>
+            <source>Higher is better quality and a larger file</source>
+            <translation>Mais alto é melhor qualidade e arquivo maior</translation>
+        </message>
+        <message>
+            <source>Quality</source>
+            <translation>Qualidade</translation>
+        </message>
+    </context>
+    <context>
+        <name>VideoRenderer</name>
+        <message>
+            <source>MP4 video</source>
+            <translation>Vídeo MP4</translation>
+        </message>
+        <message>
+            <source>Animated GIF</source>
+            <translation>GIF animado</translation>
+        </message>
+        <message>
+            <source>PNG picture of the first frame</source>
+            <translation>Imagem PNG do primeiro quadro</translation>
+        </message>
+        <message>
+            <source>Sound only: %1</source>
+            <translation>Só som: %1</translation>
+        </message>
+        <message>
+            <source>Nothing to render: the timeline is empty</source>
+            <translation>Nada a renderizar: a linha do tempo está vazia</translation>
+        </message>
+        <message>
+            <source>Cancelled</source>
+            <translation>Cancelado</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>Não foi possível gravar %1</translation>
+        </message>
+        <message>
+            <source>A GIF this long would be huge; export at most 200 seconds, or choose MP4</source>
+            <translation>Um GIF tão longo ficaria enorme; exporte no máximo 200 segundos ou escolha MP4</translation>
+        </message>
+        <message>
+            <source>RYTE cannot export .%1 here</source>
+            <translation>O RYTE não exporta .%1 aqui</translation>
+        </message>
+        <message>
+            <source>This computer has no MP4 video encoder; export a GIF or the sound instead</source>
+            <translation>Este computador não tem codificador de vídeo MP4; exporte um GIF ou o som</translation>
+        </message>
     </context>
     <context>
         <name>Viewers</name>
@@ -27619,20 +28060,12 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
             <translation>Cortar</translation>
         </message>
         <message>
-            <source>Cutting %1 needs ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg). WAV files are cut by RYTE itself.</source>
-            <translation>Cortar %1 precisa do ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg). Arquivos WAV o próprio RYTE corta.</translation>
-        </message>
-        <message>
             <source>Trim %1</source>
             <translation>Cortar %1</translation>
         </message>
         <message>
             <source>to the end, like 1:30.5</source>
             <translation>até o fim, como 1:30.5</translation>
-        </message>
-        <message>
-            <source>Exact cut (re-encodes; slower). Off: cuts at the nearest keyframe without quality loss.</source>
-            <translation>Corte exato (recodifica; mais lento). Desligado: corta no quadro-chave mais próximo sem perda de qualidade.</translation>
         </message>
         <message>
             <source>From</source>
@@ -27655,16 +28088,16 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
             <translation>Escolha outro arquivo: o original é mantido.</translation>
         </message>
         <message>
-            <source>Cutting with ffmpeg…</source>
-            <translation>Cortando com ffmpeg…</translation>
-        </message>
-        <message>
             <source>Cancel</source>
             <translation>Cancelar</translation>
         </message>
         <message>
-            <source>ffmpeg failed: %1</source>
-            <translation>O ffmpeg falhou: %1</translation>
+            <source>Cutting…</source>
+            <translation>Cortando…</translation>
+        </message>
+        <message>
+            <source>The file has no picture</source>
+            <translation>O arquivo não tem imagem</translation>
         </message>
     </context>
     <context>
@@ -27694,16 +28127,8 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
             <translation>Não foi possível ler o som: %1</translation>
         </message>
         <message>
-            <source>Other formats than WAV need ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</source>
-            <translation>Formatos além de WAV precisam do ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</translation>
-        </message>
-        <message>
-            <source>Reading the sound with ffmpeg…</source>
-            <translation>Lendo o som com ffmpeg…</translation>
-        </message>
-        <message>
-            <source>ffmpeg could not read it: %1</source>
-            <translation>O ffmpeg não conseguiu ler: %1</translation>
+            <source>Reading the sound…</source>
+            <translation>Lendo o som…</translation>
         </message>
     </context>
     <context>

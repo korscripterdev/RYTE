@@ -1,10 +1,24 @@
-// The audio editor's engine: WAV in and out, edits and effects, measured on generated tones.
-#include "media/AudioDsp.h"
-#include "media/VideoProject.h"
+// Sound and video: the audio editor's engine measured on generated tones, the video compositor and
+// mix, and real files written and read through the media backend that ships with RYTE.
+#include "media/audio/AudioDsp.h"
+#include "media/codec/AudioDecoder.h"
+#include "media/codec/AudioEncoder.h"
+#include "media/codec/MediaProbe.h"
+#include "media/codec/VideoFrameReader.h"
+#include "media/video/VideoAudioMix.h"
+#include "media/video/VideoCompositor.h"
+#include "media/video/VideoProject.h"
+#include "media/video/VideoRenderer.h"
+
+#include <QDir>
+#include <QFile>
+#include <QImageReader>
+#include <QTemporaryDir>
 
 #include <QTest>
 
 #include <cmath>
+#include <cstdio>
 
 using namespace AudioDsp;
 
@@ -258,39 +272,251 @@ private slots:
 		QCOMPARE(back.clips.last().start, 6.0);
 		QCOMPARE(clipsAt(back, 1.5).size(), 2);
 		QCOMPARE(back.clips[clipsAt(back, 1.5).first()].track, 0);
-		const MediaInfo mi = parseProbe(QStringLiteral("Input #0, mov,mp4\n  Duration: 00:01:02.50, start: 0.000000, bitrate: 1000 kb/s\n"
-													  "    Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p, 1920x1080 [SAR 1:1 DAR 16:9], 4000 kb/s, 29.97 fps, 29.97 tbr\n"
-													  "    Stream #0:1(und): Audio: aac (LC), 48000 Hz, stereo, fltp, 128 kb/s\n"));
-		QCOMPARE(mi.duration, 62.5);
-		QCOMPARE(mi.width, 1920);
-		QVERIFY(mi.hasVideo && mi.hasAudio && !mi.isImage);
-		QCOMPARE(mi.fps, 29.97);
-		const MediaInfo png = parseProbe(QStringLiteral("Input #0, png_pipe\n  Duration: N/A, bitrate: N/A\n    Stream #0:0: Video: png, rgba(pc), 640x480, 25 tbr\n"));
-		QVERIFY(png.isImage);
-		QHash<QString, MediaInfo> infos;
-		infos.insert(a.source, mi);
-		Output out;
-		const QStringList args = ffmpegArguments(p, out, QStringLiteral("out.mp4"), infos, [](const Clip &) { return QStringLiteral("title.png"); }, &error);
-		QVERIFY2(!args.isEmpty(), qPrintable(error));
-		const QString graph = args.at(args.indexOf(QStringLiteral("-filter_complex")) + 1);
-		QVERIFY(graph.contains(QStringLiteral("setpts=(PTS-STARTPTS)/2")));
-		QVERIFY(graph.contains(QStringLiteral("fade=t=in:st=0:d=1:alpha=1")));
-		QVERIFY(graph.contains(QStringLiteral("atempo=2")));
-		QVERIFY(graph.contains(QStringLiteral("adelay=1000:all=1")));
-		QVERIFY(graph.contains(QStringLiteral("overlay=")));
-		QVERIFY(args.contains(QStringLiteral("title.png")));
-		QVERIFY(args.contains(QStringLiteral("libx264")));
-		QCOMPARE(args.at(args.indexOf(QStringLiteral("-ss")) + 1), QStringLiteral("2"));
-		QCOMPARE(args.last(), QStringLiteral("out.mp4"));
-		Output partOut;
-		partOut.from = 3;
-		partOut.to = 4;
-		partOut.container = QStringLiteral("png");
-		const QStringList frame = ffmpegArguments(p, partOut, QStringLiteral("f.png"), infos, nullptr, &error);
-		QCOMPARE(frame.at(frame.indexOf(QStringLiteral("-ss")) + 1), QStringLiteral("6"));
-		QVERIFY(frame.contains(QStringLiteral("-frames:v")));
 		QCOMPARE(timecode(62.5, 30), QStringLiteral("00:01:02:15"));
-		QCOMPARE(progressSeconds(QStringLiteral("out_time_ms=1500000")), 1.5);
+	}
+
+	// The compositor draws what the export and the preview show.
+	void videoCompositor()
+	{
+		using namespace VideoProject;
+		Project p = makeNew();
+		p.width = 160;
+		p.height = 90;
+		p.background = Qt::black;
+		Clip card;
+		card.id = QStringLiteral("card");
+		card.kind = Clip::Color;
+		card.color = QColor(255, 0, 0);
+		card.out = 2;
+		card.fadeIn = 1;
+		p.clips << card;
+		Clip media;
+		media.id = QStringLiteral("m");
+		media.source = QStringLiteral("pic.png");
+		media.track = 1;
+		media.start = 2;
+		media.out = 2;
+		p.clips << media;
+		QHash<QString, MediaInfo> infos;
+		MediaInfo pic;
+		pic.isImage = true;
+		infos.insert(media.source, pic);
+		QImage green(40, 20, QImage::Format_ARGB32);
+		green.fill(QColor(0, 255, 0));
+		const auto source = [&](const Clip &, double) { return green; };
+		const QImage full = VideoCompositor::compose(p, 1.5, QSize(160, 90), source, infos);
+		QCOMPARE(QColor(full.pixel(5, 5)), QColor(255, 0, 0));
+		const QImage half = VideoCompositor::compose(p, 0.5, QSize(160, 90), source, infos);
+		QVERIFY(qAbs(QColor(half.pixel(5, 5)).red() - 128) <= 3); // fading in from black
+		// A 2:1 picture fits the 16:9 frame by width: 160×80, centred, black bars above and below.
+		const QImage fitted = VideoCompositor::compose(p, 2.5, QSize(160, 90), source, infos);
+		QCOMPARE(QColor(fitted.pixel(80, 45)), QColor(0, 255, 0));
+		QCOMPARE(QColor(fitted.pixel(80, 1)), QColor(0, 0, 0));
+		QCOMPARE(VideoCompositor::compose(p, 2.5, QSize(80, 45), source, infos).size(), QSize(80, 45));
+		// Colour correction: saturation 0 makes grey.
+		QImage c = green.convertToFormat(QImage::Format_ARGB32_Premultiplied);
+		Clip grey;
+		grey.saturation = 0;
+		VideoCompositor::correct(c, grey);
+		const QColor g(c.pixel(3, 3));
+		QVERIFY(qAbs(g.red() - g.green()) <= 1 && qAbs(g.green() - g.blue()) <= 1);
+		QCOMPARE(VideoCompositor::sourceTime(media, 3), 1.0);
+	}
+
+	void videoAudioMix()
+	{
+		using namespace VideoProject;
+		Project p = makeNew();
+		const Buffer tone = generate(Wave::Sine, 440, 1.0, 1.0, 48000, 1);
+		Clip c;
+		c.id = QStringLiteral("a");
+		c.source = QStringLiteral("tone.wav");
+		c.start = 0.5;
+		c.out = 1;
+		c.volume = 0.5;
+		c.track = 2; // an audio track
+		p.clips << c;
+		QHash<QString, MediaInfo> infos;
+		MediaInfo mi;
+		mi.hasAudio = true;
+		mi.duration = 1;
+		infos.insert(c.source, mi);
+		const auto sound = [&](const QString &) { return &tone; };
+		const Buffer mixed = VideoAudioMix::mix(p, 0, 2, 48000, sound, infos);
+		QCOMPARE(mixed.frames(), qint64(96000));
+		QCOMPARE(mixed.channelCount(), 2);
+		QVERIFY(peakOf(mixed, { 0, 24000 - 10 }) < -90); // silence before the clip
+		QVERIFY(qAbs(peakOf(mixed, { 24000, 72000 }) - (-6.02)) < 0.2); // half volume
+		QVERIFY(peakOf(mixed, { 72100, 96000 }) < -90);
+		// Twice as fast: half as long, same pitch.
+		p.clips[0].speed = 2;
+		const Buffer fast = VideoAudioMix::mix(p, 0.5, 1.0, 48000, sound, infos);
+		QVERIFY(qAbs(dominant(fast) - 440) < 10);
+		// A muted track is silent.
+		p.tracks[2].muted = true;
+		QVERIFY(peakOf(VideoAudioMix::mix(p, 0, 2, 48000, sound, infos)) < -90);
+	}
+
+	// Real files through the media backend that ships with RYTE: every format it offers is written
+	// and read back with the same length and pitch.
+	void codecRoundTrip()
+	{
+		QTemporaryDir dir;
+		const Buffer tone = generate(Wave::Sine, 440, 0.5, 2.0, 44100, 2);
+		const QList<MediaCodec::AudioTarget> targets = MediaCodec::audioTargets();
+		QVERIFY(targets.size() >= 2); // WAV and at least one compressed format
+		for (const MediaCodec::AudioTarget &t : targets) {
+			const QString path = dir.filePath(QStringLiteral("tone.") + t.suffix);
+			QString error;
+			QVERIFY2(MediaCodec::encodeAudio(path, tone, &error), qPrintable(t.suffix + QStringLiteral(": ") + error));
+			Buffer back;
+			QVERIFY2(MediaCodec::decodeAudio(path, &back, &error), qPrintable(t.suffix + QStringLiteral(": ") + error));
+			QVERIFY2(qAbs(back.seconds() - 2.0) < 0.1, qPrintable(t.suffix + QStringLiteral(" %1 s").arg(back.seconds())));
+			QVERIFY2(qAbs(dominant(back) - 440) < 10, qPrintable(t.suffix + QStringLiteral(" %1 Hz, peak %2 dB, rate %3, %4 ch").arg(dominant(back)).arg(peakOf(back)).arg(back.rate).arg(back.channelCount())));
+			const MediaCodec::MediaInfo info = MediaCodec::probe(path);
+			QVERIFY2(info.hasAudio && !info.hasVideo, qPrintable(t.suffix));
+		}
+		Buffer none;
+		QString error;
+		QVERIFY(!MediaCodec::decodeAudio(dir.filePath(QStringLiteral("missing.mp3")), &none, &error));
+		QFile junk(dir.filePath(QStringLiteral("junk.mp3")));
+		QVERIFY(junk.open(QIODevice::WriteOnly));
+		junk.write(QByteArray(4096, 'x'));
+		junk.close();
+		QVERIFY(!MediaCodec::decodeAudio(junk.fileName(), &none, &error));
+	}
+
+	// A project with a colour card, a title and a sound, exported to MP4, GIF, PNG and sound only,
+	// then read back.
+	void videoRender()
+	{
+		using namespace VideoProject;
+		QTemporaryDir dir;
+		const QString wav = dir.filePath(QStringLiteral("tone.wav"));
+		{
+			QFile f(wav);
+			QVERIFY(f.open(QIODevice::WriteOnly));
+			f.write(toWav(generate(Wave::Sine, 440, 0.5, 2.0, 48000, 2), 16));
+		}
+		Project p = makeNew();
+		p.width = 320;
+		p.height = 180;
+		p.fps = 25;
+		Clip card;
+		card.id = QStringLiteral("card");
+		card.kind = Clip::Color;
+		card.color = QColor(0, 0, 255);
+		card.out = 2;
+		p.clips << card;
+		Clip title;
+		title.id = QStringLiteral("t");
+		title.kind = Clip::Title;
+		title.text = QStringLiteral("RYTE");
+		title.track = 1;
+		title.out = 2;
+		p.clips << title;
+		Clip sound;
+		sound.id = QStringLiteral("s");
+		sound.source = wav;
+		sound.track = 2;
+		sound.out = 2;
+		p.clips << sound;
+		VideoRenderer renderer;
+		QString error;
+		bool mp4 = false;
+		for (const VideoRenderer::Format &f : VideoRenderer::formats()) mp4 = mp4 || f.suffix == QLatin1String("mp4");
+		if (mp4) {
+			const QString out = dir.filePath(QStringLiteral("out.mp4"));
+			VideoRenderer::Output o;
+			QVERIFY2(renderer.render(p, o, out, {}, &error), qPrintable(error));
+			const MediaCodec::MediaInfo info = MediaCodec::probe(out);
+			QVERIFY(info.hasVideo && info.hasAudio);
+			QVERIFY2(qAbs(info.duration - 2.0) < 0.3, qPrintable(QString::number(info.duration)));
+			VideoFrameReader reader;
+			QVERIFY2(reader.open(out, &error), qPrintable(error));
+			const QImage frame = reader.frameAt(1.0);
+			QVERIFY(!frame.isNull());
+			const QColor corner(frame.pixel(4, 4));
+			QVERIFY2(corner.blue() > 200 && corner.red() < 60, qPrintable(corner.name())); // the blue card
+			Buffer back;
+			QVERIFY2(MediaCodec::decodeAudio(out, &back, &error), qPrintable(error));
+			QVERIFY(qAbs(dominant(back) - 440) < 10);
+			// Every frame comes back in order (export reads them this way).
+			reader.start(0);
+			int pictures = 0;
+			for (int i = 0; i < 50; ++i) pictures += !reader.frameFor(i / 25.0).isNull();
+			QCOMPARE(pictures, 50);
+		} else {
+			qWarning("No MP4 encoder here: MP4 export not tested");
+		}
+		VideoRenderer::Output gif;
+		gif.suffix = QStringLiteral("gif");
+		QVERIFY2(renderer.render(p, gif, dir.filePath(QStringLiteral("out.gif")), {}, &error), qPrintable(error));
+		QImageReader gifReader(dir.filePath(QStringLiteral("out.gif")));
+		QVERIFY(gifReader.imageCount() >= 25);
+		VideoRenderer::Output png;
+		png.suffix = QStringLiteral("png");
+		png.from = 1;
+		QVERIFY2(renderer.render(p, png, dir.filePath(QStringLiteral("out.png")), {}, &error), qPrintable(error));
+		QCOMPARE(QImage(dir.filePath(QStringLiteral("out.png"))).size(), QSize(320, 180));
+		VideoRenderer::Output wavOut;
+		wavOut.suffix = QStringLiteral("wav");
+		QVERIFY2(renderer.render(p, wavOut, dir.filePath(QStringLiteral("out.wav")), {}, &error), qPrintable(error));
+		Buffer mixed;
+		QVERIFY(MediaCodec::decodeAudio(dir.filePath(QStringLiteral("out.wav")), &mixed, &error));
+		QVERIFY(qAbs(mixed.seconds() - 2.0) < 0.01);
+		// An empty project has nothing to export.
+		QVERIFY(!renderer.render(makeNew(), wavOut, dir.filePath(QStringLiteral("empty.wav")), {}, &error));
+	}
+
+	// Real sound and video files from a folder (RYTE_MEDIA_SAMPLES), read like a user's: every
+	// sound decodes to a sensible level; a video without sound says so instead of hanging.
+	void realMediaSamples()
+	{
+		const QString folder = qEnvironmentVariable("RYTE_MEDIA_SAMPLES");
+		if (folder.isEmpty()) {
+			QSKIP("Set RYTE_MEDIA_SAMPLES to a folder of sound and video files");
+		}
+		const QFileInfoList files = QDir(folder).entryInfoList(QDir::Files);
+		QVERIFY(!files.isEmpty());
+		for (const QFileInfo &f : files) {
+			const MediaCodec::MediaInfo info = MediaCodec::probe(f.filePath());
+			Buffer b;
+			QString error;
+			const bool ok = MediaCodec::decodeAudio(f.filePath(), &b, &error);
+			std::fprintf(stderr, "[media] %s: audio=%d video=%d %.2fs → %s %.2fs %d Hz peak %.1f dB\n", qPrintable(f.fileName()), info.hasAudio, info.hasVideo,
+				info.duration, ok ? "decoded" : qPrintable(error), b.seconds(), b.rate, ok ? peakOf(b) : 0.0);
+			QCOMPARE(ok, info.hasAudio);
+			if (ok) {
+				QVERIFY2(peakOf(b) <= 1.5 && peakOf(b) > -60, qPrintable(f.fileName()));
+				QVERIFY2(info.duration <= 0 || qAbs(b.seconds() - info.duration) < 0.25, qPrintable(f.fileName()));
+			}
+			// A real video through the editor's export: seconds 1–4 at 1.5× speed make 2 s.
+			if (info.hasVideo && info.duration > 4) {
+				using namespace VideoProject;
+				Project p = makeNew();
+				p.width = 640;
+				p.height = 360;
+				p.fps = 24;
+				Clip c;
+				c.id = QStringLiteral("v");
+				c.source = f.filePath();
+				c.in = 1;
+				c.out = 4;
+				c.speed = 1.5;
+				p.clips << c;
+				QTemporaryDir dir;
+				VideoRenderer renderer;
+				VideoRenderer::Output o;
+				const QString out = dir.filePath(QStringLiteral("part.mp4"));
+				QVERIFY2(renderer.render(p, o, out, {}, &error), qPrintable(error));
+				const MediaCodec::MediaInfo back = MediaCodec::probe(out);
+				std::fprintf(stderr, "[media] %s exported: %.2fs %dx%d\n", qPrintable(f.fileName()), back.duration, back.width, back.height);
+				QVERIFY(back.hasVideo);
+				QVERIFY(qAbs(back.duration - 2.0) < 0.3);
+				QCOMPARE(back.width, 640);
+			}
+		}
 	}
 
 	void peaksForDrawing()

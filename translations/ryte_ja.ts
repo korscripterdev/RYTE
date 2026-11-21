@@ -986,16 +986,8 @@ Undo them anyway?</source>
             <translation>書き出し</translation>
         </message>
         <message>
-            <source>WAV, MP3, FLAC, OGG, M4A…</source>
-            <translation>WAV, MP3, FLAC, OGG, M4A…</translation>
-        </message>
-        <message>
             <source>Export Sound</source>
             <translation>サウンドを書き出す</translation>
-        </message>
-        <message>
-            <source>WAV 16-bit (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;Opus (*.opus);;AAC (*.m4a)</source>
-            <translation>WAV 16 ビット (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;Opus (*.opus);;AAC (*.m4a)</translation>
         </message>
         <message>
             <source>▶ Play</source>
@@ -1402,26 +1394,6 @@ Undo them anyway?</source>
             <translation>新しいサウンド</translation>
         </message>
         <message>
-            <source>Opening this format needs ffmpeg (install it and RYTE finds it on PATH); WAV files open without it.</source>
-            <translation>この形式を開くには ffmpeg が必要です (インストールすると RYTE が PATH から見つけます)。WAV はなくても開けます。</translation>
-        </message>
-        <message>
-            <source>The sound is too long to edit in memory</source>
-            <translation>音声が長すぎてメモリ上で編集できません</translation>
-        </message>
-        <message>
-            <source>ffmpeg could not decode the file</source>
-            <translation>ffmpeg がファイルをデコードできませんでした</translation>
-        </message>
-        <message>
-            <source>Saving .%1 needs ffmpeg; WAV saves without it.</source>
-            <translation>.%1 の保存には ffmpeg が必要です。WAV はなくても保存できます。</translation>
-        </message>
-        <message>
-            <source>Could not write %1</source>
-            <translation>%1 に書き込めませんでした</translation>
-        </message>
-        <message>
             <source>Could not open %1: %2</source>
             <translation>%1 を開けませんでした: %2</translation>
         </message>
@@ -1566,12 +1538,24 @@ DC オフセット: %4 %
             <translation>サウンドを保存</translation>
         </message>
         <message>
-            <source>WAV (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;AAC (*.m4a)</source>
-            <translation>WAV (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;AAC (*.m4a)</translation>
-        </message>
-        <message>
             <source>Extension Change</source>
             <translation>拡張機能による変更</translation>
+        </message>
+        <message>
+            <source>Opening %1…</source>
+            <translation>%1 を開いています…</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>キャンセル</translation>
+        </message>
+        <message>
+            <source>Saving %1…</source>
+            <translation>%1 を保存中…</translation>
+        </message>
+        <message>
+            <source>Save a copy as WAV, MP3, M4A, FLAC…</source>
+            <translation>WAV、MP3、M4A、FLAC などでコピーを保存</translation>
         </message>
     </context>
     <context>
@@ -3524,7 +3508,7 @@ DC オフセット: %4 %
         </message>
         <message>
             <source>Select</source>
-            <translation>SELECT</translation>
+            <translation>選択</translation>
         </message>
         <message>
             <source>Line</source>
@@ -12321,16 +12305,8 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>%1: %2</translation>
         </message>
         <message>
-            <source>Compressing sounds needs ffmpeg (https://ffmpeg.org; Homebrew: brew install ffmpeg, Windows: winget install ffmpeg).</source>
-            <translation>サウンドの圧縮には ffmpeg が必要です (https://ffmpeg.org、Homebrew: brew install ffmpeg、Windows: winget install ffmpeg)。</translation>
-        </message>
-        <message>
             <source>Compressing %1…</source>
             <translation>%1 を圧縮中…</translation>
-        </message>
-        <message>
-            <source>ffmpeg could not compress %1</source>
-            <translation>ffmpeg は %1 を圧縮できませんでした</translation>
         </message>
         <message>
             <source>%1 is already as small as it gets in this format</source>
@@ -12410,7 +12386,7 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         </message>
         <message>
             <source>Select</source>
-            <translation>SELECT</translation>
+            <translation>選択</translation>
         </message>
         <message>
             <source>Select an item</source>
@@ -14246,6 +14222,14 @@ Max: %4</source>
             <source>The extension tool's changes were not applied: %1</source>
             <translation>拡張機能ツールの変更を適用できませんでした: %1</translation>
         </message>
+        <message>
+            <source>RYTE cannot write .%1 sound on this computer, so %2 stays as it is</source>
+            <translation>このコンピューターでは RYTE は .%1 の音声を書き込めないため、%2 はそのままです</translation>
+        </message>
+        <message>
+            <source>Could not compress %1: %2</source>
+            <translation>%1 を圧縮できません: %2</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -14286,6 +14270,69 @@ Max: %4</source>
         <message>
             <source>No MCP tool named %1</source>
             <translation>%1 という MCP ツールはありません</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaCodec</name>
+        <message>
+            <source>The file does not exist</source>
+            <translation>ファイルが存在しません</translation>
+        </message>
+        <message>
+            <source>The file could not be read in time</source>
+            <translation>ファイルを時間内に読み込めませんでした</translation>
+        </message>
+        <message>
+            <source>This is not a sound or video file RYTE can read</source>
+            <translation>RYTE が読める音声・動画ファイルではありません</translation>
+        </message>
+        <message>
+            <source>The file has no sound</source>
+            <translation>ファイルに音声がありません</translation>
+        </message>
+        <message>
+            <source>Reading the sound stopped responding</source>
+            <translation>音声の読み込みが応答しなくなりました</translation>
+        </message>
+        <message>
+            <source>Cancelled</source>
+            <translation>キャンセルしました</translation>
+        </message>
+        <message>
+            <source>The sound is too long to edit in memory</source>
+            <translation>音声が長すぎてメモリ上で編集できません</translation>
+        </message>
+        <message>
+            <source>The sound could not be read</source>
+            <translation>音声を読み込めませんでした</translation>
+        </message>
+        <message>
+            <source>RYTE cannot write .%1 sound on this computer; choose %2</source>
+            <translation>このコンピューターでは RYTE は .%1 の音声を書き込めません。%2 から選んでください</translation>
+        </message>
+        <message>
+            <source>Nothing to write</source>
+            <translation>書き込むものがありません</translation>
+        </message>
+        <message>
+            <source>This computer has no encoder for that format</source>
+            <translation>このコンピューターにはその形式のエンコーダーがありません</translation>
+        </message>
+        <message>
+            <source>The encoder did not start</source>
+            <translation>エンコーダーが起動しませんでした</translation>
+        </message>
+        <message>
+            <source>The encoder stopped responding</source>
+            <translation>エンコーダーが応答しなくなりました</translation>
+        </message>
+        <message>
+            <source>The encoder wrote nothing</source>
+            <translation>エンコーダーが何も書き込みませんでした</translation>
+        </message>
+        <message>
+            <source>The file has no picture</source>
+            <translation>ファイルに映像がありません</translation>
         </message>
     </context>
     <context>
@@ -17380,6 +17427,389 @@ alice@example.com, bob@test.com
 Add ▸ puts new ones in; ▶ Play Game tries it.</source>
             <translation>シーンか一覧でオブジェクトを選んでください。
 追加 ▸ で新しく置き、▶ ゲームを実行 で試せます。</translation>
+        </message>
+    </context>
+    <context>
+        <name>SceneParts</name>
+        <message>
+            <source>Shape</source>
+            <translation>形状</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>型</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>幅</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>高さ</translation>
+        </message>
+        <message>
+            <source>Radius</source>
+            <translation>半径</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>色</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>アウトライン</translation>
+        </message>
+        <message>
+            <source>Corner radius</source>
+            <translation>角の丸み</translation>
+        </message>
+        <message>
+            <source>Sprite</source>
+            <translation>スプライト</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>画像</translation>
+        </message>
+        <message>
+            <source>Mirror</source>
+            <translation>ミラー</translation>
+        </message>
+        <message>
+            <source>Sheet columns</source>
+            <translation>シートの列数</translation>
+        </message>
+        <message>
+            <source>Sheet rows</source>
+            <translation>シートの行数</translation>
+        </message>
+        <message>
+            <source>Animation fps</source>
+            <translation>アニメーション fps</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>テキスト</translation>
+        </message>
+        <message>
+            <source>Text ({score} shows a variable)</source>
+            <translation>テキスト ({score} で変数を表示)</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>サイズ</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>整列</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>太字</translation>
+        </message>
+        <message>
+            <source>Physics body</source>
+            <translation>物理ボディ</translation>
+        </message>
+        <message>
+            <source>Gravity</source>
+            <translation>重力</translation>
+        </message>
+        <message>
+            <source>Friction</source>
+            <translation>摩擦</translation>
+        </message>
+        <message>
+            <source>Bounce</source>
+            <translation>反発</translation>
+        </message>
+        <message>
+            <source>Air drag</source>
+            <translation>空気抵抗</translation>
+        </message>
+        <message>
+            <source>Top speed</source>
+            <translation>最高速度</translation>
+        </message>
+        <message>
+            <source>Collider</source>
+            <translation>コライダー</translation>
+        </message>
+        <message>
+            <source>Offset X</source>
+            <translation>X オフセット</translation>
+        </message>
+        <message>
+            <source>Offset Y</source>
+            <translation>Y オフセット</translation>
+        </message>
+        <message>
+            <source>Trigger (no push)</source>
+            <translation>トリガー (押さない)</translation>
+        </message>
+        <message>
+            <source>Camera</source>
+            <translation>カメラ</translation>
+        </message>
+        <message>
+            <source>Follow this</source>
+            <translation>これを追う</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>ズーム</translation>
+        </message>
+        <message>
+            <source>Smoothing</source>
+            <translation>スムージング</translation>
+        </message>
+        <message>
+            <source>Platformer (arrows / A D, jump with ↑ or Space)</source>
+            <translation>横スクロール (矢印 / A D、↑ か Space でジャンプ)</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>速度</translation>
+        </message>
+        <message>
+            <source>Jump</source>
+            <translation>ジャンプ</translation>
+        </message>
+        <message>
+            <source>Top-down movement (arrows / WASD)</source>
+            <translation>見下ろし移動 (矢印 / WASD)</translation>
+        </message>
+        <message>
+            <source>Turn to face</source>
+            <translation>進行方向を向く</translation>
+        </message>
+        <message>
+            <source>Follow another</source>
+            <translation>別のものを追う</translation>
+        </message>
+        <message>
+            <source>Target name</source>
+            <translation>対象の名前</translation>
+        </message>
+        <message>
+            <source>Stop at</source>
+            <translation>停止位置</translation>
+        </message>
+        <message>
+            <source>Spin</source>
+            <translation>回転</translation>
+        </message>
+        <message>
+            <source>Degrees per second</source>
+            <translation>毎秒の角度</translation>
+        </message>
+        <message>
+            <source>Move steadily</source>
+            <translation>一定速度で移動</translation>
+        </message>
+        <message>
+            <source>X speed</source>
+            <translation>X 速度</translation>
+        </message>
+        <message>
+            <source>Y speed</source>
+            <translation>Y 速度</translation>
+        </message>
+        <message>
+            <source>Collectible</source>
+            <translation>収集アイテム</translation>
+        </message>
+        <message>
+            <source>Adds</source>
+            <translation>加算量</translation>
+        </message>
+        <message>
+            <source>To variable</source>
+            <translation>加算する変数</translation>
+        </message>
+        <message>
+            <source>Collected by tag</source>
+            <translation>拾うタグ</translation>
+        </message>
+        <message>
+            <source>Sound</source>
+            <translation>サウンド</translation>
+        </message>
+        <message>
+            <source>Hurts on touch</source>
+            <translation>触れるとダメージ</translation>
+        </message>
+        <message>
+            <source>Takes</source>
+            <translation>減少量</translation>
+        </message>
+        <message>
+            <source>From variable</source>
+            <translation>減らす変数</translation>
+        </message>
+        <message>
+            <source>Hurts tag</source>
+            <translation>ダメージを与えるタグ</translation>
+        </message>
+        <message>
+            <source>Spawner</source>
+            <translation>スポナー</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>テンプレート</translation>
+        </message>
+        <message>
+            <source>Every (seconds)</source>
+            <translation>間隔 (秒)</translation>
+        </message>
+        <message>
+            <source>Wrap around the screen</source>
+            <translation>画面端をループ</translation>
+        </message>
+        <message>
+            <source>Remove when off screen</source>
+            <translation>画面外で削除</translation>
+        </message>
+        <message>
+            <source>Margin</source>
+            <translation>余白</translation>
+        </message>
+        <message>
+            <source>Blink</source>
+            <translation>点滅</translation>
+        </message>
+        <message>
+            <source>Times per second</source>
+            <translation>毎秒の回数</translation>
+        </message>
+        <message>
+            <source>Target (empty = self, other, or a name)</source>
+            <translation>対象 (空なら自分、other、または名前)</translation>
+        </message>
+        <message>
+            <source>Set variable</source>
+            <translation>変数を設定</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>変数</translation>
+        </message>
+        <message>
+            <source>Value (expression)</source>
+            <translation>値 (式)</translation>
+        </message>
+        <message>
+            <source>Add to variable</source>
+            <translation>変数に加算</translation>
+        </message>
+        <message>
+            <source>Amount (expression)</source>
+            <translation>量 (式)</translation>
+        </message>
+        <message>
+            <source>Move by</source>
+            <translation>指定量だけ移動</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Move to</source>
+            <translation>位置へ移動</translation>
+        </message>
+        <message>
+            <source>Set speed</source>
+            <translation>速度を設定</translation>
+        </message>
+        <message>
+            <source>Push</source>
+            <translation>プッシュ</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>回転</translation>
+        </message>
+        <message>
+            <source>Degrees</source>
+            <translation>角度</translation>
+        </message>
+        <message>
+            <source>Create from template</source>
+            <translation>テンプレートから作成</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>削除</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>表示</translation>
+        </message>
+        <message>
+            <source>Hide</source>
+            <translation>非表示</translation>
+        </message>
+        <message>
+            <source>Set text</source>
+            <translation>テキストを設定</translation>
+        </message>
+        <message>
+            <source>Text ({score} for variables)</source>
+            <translation>テキスト (変数は {score})</translation>
+        </message>
+        <message>
+            <source>Play sound</source>
+            <translation>サウンドを再生</translation>
+        </message>
+        <message>
+            <source>Go to scene</source>
+            <translation>シーンへ移動</translation>
+        </message>
+        <message>
+            <source>Scene file name</source>
+            <translation>シーンのファイル名</translation>
+        </message>
+        <message>
+            <source>Restart the scene</source>
+            <translation>シーンをやり直す</translation>
+        </message>
+        <message>
+            <source>Log a message</source>
+            <translation>メッセージを記録</translation>
+        </message>
+        <message>
+            <source>When the game starts</source>
+            <translation>ゲーム開始時</translation>
+        </message>
+        <message>
+            <source>Every frame</source>
+            <translation>毎フレーム</translation>
+        </message>
+        <message>
+            <source>When a key is pressed</source>
+            <translation>キーを押したとき</translation>
+        </message>
+        <message>
+            <source>While a key is held</source>
+            <translation>キーを押している間</translation>
+        </message>
+        <message>
+            <source>When it touches (tag or name)</source>
+            <translation>触れたとき (タグか名前)</translation>
+        </message>
+        <message>
+            <source>When clicked</source>
+            <translation>クリックしたとき</translation>
+        </message>
+        <message>
+            <source>Every N seconds</source>
+            <translation>N 秒ごと</translation>
         </message>
     </context>
     <context>
@@ -23459,10 +23889,6 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
             <translation>サウンドをオーディオエディターで開く</translation>
         </message>
         <message>
-            <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Formats other than WAV need ffmpeg.</source>
-            <translation>サウンドファイル (WAV、MP3、FLAC、OGG…) を波形・スペクトル編集で開きます。オフにすると簡易プレーヤーで開きます。WAV 以外は ffmpeg が必要です。</translation>
-        </message>
-        <message>
             <source>Office, 3D &amp; CAD</source>
             <translation>オフィス・3D・CAD</translation>
         </message>
@@ -23481,6 +23907,10 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
         <message>
             <source>Path of the ODA File Converter or LibreDWG's dwg2dxf, used to open and save DWG drawings. Empty looks for them on the PATH and in the usual install folders.</source>
             <translation>DWG 図面の読み書きに使う ODA File Converter または LibreDWG の dwg2dxf のパス。空なら PATH と通常のインストール先を探します。</translation>
+        </message>
+        <message>
+            <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Every format is read inside RYTE.</source>
+            <translation>サウンドファイル (WAV、MP3、FLAC、OGG…) を波形・スペクトル編集で開きます。オフにすると簡易プレーヤーで開きます。すべての形式を RYTE の中で読み込みます。</translation>
         </message>
     </context>
     <context>
@@ -25002,7 +25432,7 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
         </message>
         <message>
             <source>Select</source>
-            <translation>SELECT</translation>
+            <translation>選択</translation>
         </message>
         <message>
             <source>Set Interval</source>
@@ -27314,10 +27744,6 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>%1 を開けませんでした: %2</translation>
         </message>
         <message>
-            <source>The video editor renders with ffmpeg, which was not found. Install it (it must be on PATH) to see frames and export.</source>
-            <translation>ビデオエディターは ffmpeg で描画しますが、見つかりません。フレームの表示と書き出しにはインストールしてください (PATH 上に必要)。</translation>
-        </message>
-        <message>
             <source> (missing)</source>
             <translation> (なし)</translation>
         </message>
@@ -27340,10 +27766,6 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>メディア (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.flac *.ogg *.m4a *.aac *.png *.jpg *.jpeg *.gif *.webp *.bmp);;すべてのファイル (*)</translation>
         </message>
         <message>
-            <source>ffmpeg is needed to read media files</source>
-            <translation>メディアファイルの読み込みには ffmpeg が必要です</translation>
-        </message>
-        <message>
             <source>Add Clip</source>
             <translation>クリップを追加</translation>
         </message>
@@ -27354,10 +27776,6 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
         <message>
             <source>Add Colour Card</source>
             <translation>カラーカードを追加</translation>
-        </message>
-        <message>
-            <source>ffmpeg not found</source>
-            <translation>ffmpeg が見つかりません</translation>
         </message>
         <message>
             <source>Preparing the preview…</source>
@@ -27372,48 +27790,16 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>プレビュー</translation>
         </message>
         <message>
-            <source>Preview rendered to %1 (this build cannot play video)</source>
-            <translation>プレビューを %1 に出力しました (このビルドは動画を再生できません)</translation>
-        </message>
-        <message>
             <source>Export</source>
             <translation>書き出し</translation>
-        </message>
-        <message>
-            <source>Exporting needs ffmpeg on PATH.</source>
-            <translation>書き出しには PATH 上の ffmpeg が必要です。</translation>
         </message>
         <message>
             <source>Export Video</source>
             <translation>動画を書き出す</translation>
         </message>
         <message>
-            <source>MP4 (H.264 + AAC)</source>
-            <translation>MP4 (H.264 + AAC)</translation>
-        </message>
-        <message>
-            <source>WebM (VP9 + Opus)</source>
-            <translation>WebM (VP9 + Opus)</translation>
-        </message>
-        <message>
-            <source>Animated GIF</source>
-            <translation>アニメーション GIF</translation>
-        </message>
-        <message>
-            <source>Sound only: MP3</source>
-            <translation>音声のみ: MP3</translation>
-        </message>
-        <message>
-            <source>Sound only: WAV</source>
-            <translation>音声のみ: WAV</translation>
-        </message>
-        <message>
             <source>Project size (%1×%2)</source>
             <translation>プロジェクトサイズ (%1×%2)</translation>
-        </message>
-        <message>
-            <source>CRF: lower is better quality and a larger file (18–28 is usual)</source>
-            <translation>CRF: 小さいほど高画質・大きなファイル (通常 18–28)</translation>
         </message>
         <message>
             <source>Format</source>
@@ -27422,10 +27808,6 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
         <message>
             <source>Size</source>
             <translation>サイズ</translation>
-        </message>
-        <message>
-            <source>Quality (CRF)</source>
-            <translation>品質 (CRF)</translation>
         </message>
         <message>
             <source>Exporting %1…</source>
@@ -27463,6 +27845,65 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <source>Extension Change</source>
             <translation>拡張機能による変更</translation>
         </message>
+        <message>
+            <source>%1 is not a sound, video or picture RYTE can read</source>
+            <translation>%1 は RYTE が読める音声・動画・画像ではありません</translation>
+        </message>
+        <message>
+            <source>This computer has no MP4 video encoder, so there is no moving preview; the picture above follows the playhead</source>
+            <translation>このコンピューターには MP4 動画エンコーダーがないため動くプレビューはありません。上の画像は再生ヘッドに追従します</translation>
+        </message>
+        <message>
+            <source>Higher is better quality and a larger file</source>
+            <translation>高いほど高画質で大きなファイル</translation>
+        </message>
+        <message>
+            <source>Quality</source>
+            <translation>品質</translation>
+        </message>
+    </context>
+    <context>
+        <name>VideoRenderer</name>
+        <message>
+            <source>MP4 video</source>
+            <translation>MP4 動画</translation>
+        </message>
+        <message>
+            <source>Animated GIF</source>
+            <translation>アニメーション GIF</translation>
+        </message>
+        <message>
+            <source>PNG picture of the first frame</source>
+            <translation>最初のフレームの PNG 画像</translation>
+        </message>
+        <message>
+            <source>Sound only: %1</source>
+            <translation>音声のみ: %1</translation>
+        </message>
+        <message>
+            <source>Nothing to render: the timeline is empty</source>
+            <translation>書き出すものがありません: タイムラインが空です</translation>
+        </message>
+        <message>
+            <source>Cancelled</source>
+            <translation>キャンセルしました</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>%1 に書き込めませんでした</translation>
+        </message>
+        <message>
+            <source>A GIF this long would be huge; export at most 200 seconds, or choose MP4</source>
+            <translation>この長さの GIF は巨大になります。200 秒以内で書き出すか MP4 を選んでください</translation>
+        </message>
+        <message>
+            <source>RYTE cannot export .%1 here</source>
+            <translation>ここでは .%1 に書き出せません</translation>
+        </message>
+        <message>
+            <source>This computer has no MP4 video encoder; export a GIF or the sound instead</source>
+            <translation>このコンピューターには MP4 動画エンコーダーがありません。GIF か音声で書き出してください</translation>
+        </message>
     </context>
     <context>
         <name>Viewers</name>
@@ -27479,20 +27920,12 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>切り出し</translation>
         </message>
         <message>
-            <source>Cutting %1 needs ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg). WAV files are cut by RYTE itself.</source>
-            <translation>%1 を切るには ffmpeg が必要です (brew install ffmpeg、winget install ffmpeg、apt install ffmpeg)。WAV ファイルは RYTE 自身が切ります。</translation>
-        </message>
-        <message>
             <source>Trim %1</source>
             <translation>%1 を切り出す</translation>
         </message>
         <message>
             <source>to the end, like 1:30.5</source>
             <translation>最後まで (例: 1:30.5)</translation>
-        </message>
-        <message>
-            <source>Exact cut (re-encodes; slower). Off: cuts at the nearest keyframe without quality loss.</source>
-            <translation>正確に切る (再エンコード、遅い)。オフ: 最寄りのキーフレームで画質を落とさず切ります。</translation>
         </message>
         <message>
             <source>From</source>
@@ -27515,16 +27948,16 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>別のファイルを選んでください。元のファイルは残します。</translation>
         </message>
         <message>
-            <source>Cutting with ffmpeg…</source>
-            <translation>ffmpeg で切り出し中…</translation>
-        </message>
-        <message>
             <source>Cancel</source>
             <translation>キャンセル</translation>
         </message>
         <message>
-            <source>ffmpeg failed: %1</source>
-            <translation>ffmpeg が失敗しました: %1</translation>
+            <source>Cutting…</source>
+            <translation>切り出し中…</translation>
+        </message>
+        <message>
+            <source>The file has no picture</source>
+            <translation>ファイルに映像がありません</translation>
         </message>
     </context>
     <context>
@@ -27554,16 +27987,8 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>音声を読み込めませんでした: %1</translation>
         </message>
         <message>
-            <source>Other formats than WAV need ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</source>
-            <translation>WAV 以外の形式には ffmpeg が必要です (brew install ffmpeg、winget install ffmpeg、apt install ffmpeg)。</translation>
-        </message>
-        <message>
-            <source>Reading the sound with ffmpeg…</source>
-            <translation>ffmpeg で音声を読み込み中…</translation>
-        </message>
-        <message>
-            <source>ffmpeg could not read it: %1</source>
-            <translation>ffmpeg で読み込めませんでした: %1</translation>
+            <source>Reading the sound…</source>
+            <translation>音声を読み込み中…</translation>
         </message>
     </context>
     <context>

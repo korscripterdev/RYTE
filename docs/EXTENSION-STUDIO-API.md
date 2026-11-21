@@ -1,6 +1,6 @@
 # Extensions and the Studio editors (`ryte.studio`)
 
-Every Studio editor implements one interface (`src/office/Scriptable.h`): its content as JSON
+Every Studio editor implements one interface (`src/office/common/Scriptable.h`): its content as JSON
 (**state**) and changes as a list of JSON **operations**. Extensions reach it through `ryte.studio`,
 and the AI uses the same interface. One `apply` is one undo step. If any operation fails, nothing
 changes and the promise rejects with the reason.

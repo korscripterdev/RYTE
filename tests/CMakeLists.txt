@@ -101,43 +101,93 @@ ryte_add_test(tst_assets SOURCES
 	${RYTE_SRC}/project/AssetCheck.cpp
 	${RYTE_SRC}/web/ShaderSource.cpp
 	${RYTE_SRC}/reverse/CompilerOutput.cpp
-	${RYTE_SRC}/studio/PixelOps.cpp
-	${RYTE_SRC}/studio/PixelDoc.cpp
-	${RYTE_SRC}/studio/Flow.cpp
+	${RYTE_SRC}/studio/pixel/PixelOps.cpp
+	${RYTE_SRC}/studio/pixel/PixelDoc.cpp
+	${RYTE_SRC}/studio/flow/Flow.cpp
+	${RYTE_SRC}/studio/flow/FlowExpression.cpp
+	${RYTE_SRC}/studio/flow/FlowRunner.cpp
+	${RYTE_SRC}/studio/flow/FlowBlocks.cpp
 	${RYTE_SRC}/core/Zip.cpp
-	${RYTE_SRC}/office/OfficeDoc.cpp
-	${RYTE_SRC}/office/Mesh.cpp
-	${RYTE_SRC}/office/Dxf.cpp
-	${RYTE_SRC}/office/Audio.cpp
+	${RYTE_SRC}/office/viewers/OfficeDoc.cpp
+	${RYTE_SRC}/office/viewers/OfficeDocText.cpp
+	${RYTE_SRC}/office/viewers/OfficeDocHwp.cpp
+	${RYTE_SRC}/office/viewers/OfficeDocSheets.cpp
+	${RYTE_SRC}/office/model3d/Mesh.cpp
+	${RYTE_SRC}/office/cad/Dxf.cpp
+	${RYTE_SRC}/media/audio/Audio.cpp
 	${RYTE_SRC}/android/Adb.cpp
 	${RYTE_SRC}/core/Env.cpp
-	${RYTE_SRC}/studio/UiDocument.cpp
+	${RYTE_SRC}/studio/ui/UiDocument.cpp
+	${RYTE_SRC}/studio/ui/UiDocumentExport.cpp
+	${RYTE_SRC}/studio/ui/UiDocumentLayout.cpp
 	LIBS Qt6::Gui Qt6::Concurrent)
 
 ryte_add_test(tst_office SOURCES
 	${RYTE_SRC}/core/Zip.cpp
-	${RYTE_SRC}/office/OfficeDoc.cpp
-	${RYTE_SRC}/office/LegacyOffice.cpp
-	${RYTE_SRC}/office/DocxIO.cpp
-	${RYTE_SRC}/office/Formula.cpp
-	${RYTE_SRC}/office/Workbook.cpp
-	${RYTE_SRC}/office/Mesh.cpp
-	${RYTE_SRC}/office/Scene3D.cpp
-	${RYTE_SRC}/office/Dxf.cpp
-	${RYTE_SRC}/office/DxfEdit.cpp
-	${RYTE_SRC}/office/Presentation.cpp
-	${RYTE_SRC}/studio/PhotoOps.cpp
+	${RYTE_SRC}/office/viewers/OfficeDoc.cpp
+	${RYTE_SRC}/office/viewers/OfficeDocText.cpp
+	${RYTE_SRC}/office/viewers/OfficeDocHwp.cpp
+	${RYTE_SRC}/office/viewers/OfficeDocSheets.cpp
+	${RYTE_SRC}/office/viewers/LegacyOffice.cpp
+	${RYTE_SRC}/office/document/DocxIO.cpp
+	${RYTE_SRC}/office/document/DocxReader.cpp
+	${RYTE_SRC}/office/document/DocxWriter.cpp
+	${RYTE_SRC}/office/sheet/Formula.cpp
+	${RYTE_SRC}/office/sheet/FormulaLexer.cpp
+	${RYTE_SRC}/office/sheet/FormulaValues.cpp
+	${RYTE_SRC}/office/sheet/FormulaFunctions.cpp
+	${RYTE_SRC}/office/sheet/FormulaMath.cpp
+	${RYTE_SRC}/office/sheet/FormulaStatistics.cpp
+	${RYTE_SRC}/office/sheet/FormulaLogic.cpp
+	${RYTE_SRC}/office/sheet/FormulaLookup.cpp
+	${RYTE_SRC}/office/sheet/FormulaText.cpp
+	${RYTE_SRC}/office/sheet/FormulaDates.cpp
+	${RYTE_SRC}/office/sheet/FormulaFinance.cpp
+	${RYTE_SRC}/office/sheet/Workbook.cpp
+	${RYTE_SRC}/office/sheet/WorkbookFormat.cpp
+	${RYTE_SRC}/office/sheet/WorkbookCsv.cpp
+	${RYTE_SRC}/office/sheet/WorkbookXlsx.cpp
+	${RYTE_SRC}/office/model3d/Mesh.cpp
+	${RYTE_SRC}/office/model3d/Scene3D.cpp
+	${RYTE_SRC}/office/model3d/Scene3DGltf.cpp
+	${RYTE_SRC}/office/model3d/Scene3DFbx.cpp
+	${RYTE_SRC}/office/model3d/Scene3DFiles.cpp
+	${RYTE_SRC}/office/model3d/Scene3DRender.cpp
+	${RYTE_SRC}/office/cad/Dxf.cpp
+	${RYTE_SRC}/office/cad/DxfEdit.cpp
+	${RYTE_SRC}/office/slides/Presentation.cpp
+	${RYTE_SRC}/office/slides/PresentationPptxRead.cpp
+	${RYTE_SRC}/office/slides/PresentationPptxWrite.cpp
+	${RYTE_SRC}/office/slides/PresentationRender.cpp
+	${RYTE_SRC}/studio/pixel/PhotoOps.cpp
 	LIBS Qt6::Gui Qt6::Xml)
 
 ryte_add_test(tst_media SOURCES
-	${RYTE_SRC}/media/AudioDsp.cpp
-	${RYTE_SRC}/media/VideoProject.cpp
-	LIBS Qt6::Gui)
+	${RYTE_SRC}/media/audio/AudioDsp.cpp
+	${RYTE_SRC}/media/audio/AudioDspFiles.cpp
+	${RYTE_SRC}/media/audio/AudioDspEdit.cpp
+	${RYTE_SRC}/media/audio/AudioDspEffects.cpp
+	${RYTE_SRC}/media/audio/AudioDspNoise.cpp
+	${RYTE_SRC}/media/audio/AudioDspAnalysis.cpp
+	${RYTE_SRC}/media/codec/MediaInfo.cpp
+	${RYTE_SRC}/media/codec/MediaProbe.cpp
+	${RYTE_SRC}/media/codec/AudioDecoder.cpp
+	${RYTE_SRC}/media/codec/AudioEncoder.cpp
+	${RYTE_SRC}/media/codec/MediaWriter.cpp
+	${RYTE_SRC}/media/codec/VideoFrameReader.cpp
+	${RYTE_SRC}/media/video/VideoProject.cpp
+	${RYTE_SRC}/media/video/VideoCompositor.cpp
+	${RYTE_SRC}/media/video/VideoAudioMix.cpp
+	${RYTE_SRC}/media/video/VideoRenderer.cpp
+	${RYTE_SRC}/studio/pixel/PhotoOps.cpp
+	${RYTE_SRC}/studio/pixel/PixelDoc.cpp
+	${RYTE_SRC}/studio/pixel/PixelOps.cpp
+	LIBS Qt6::Gui Qt6::Multimedia)
 
 find_package(Qt6 QUIET COMPONENTS Qml)
 if(TARGET Qt6::Qml)
 	ryte_add_test(tst_game SOURCES
-		${RYTE_SRC}/studio/GameRuntime.cpp
+		${RYTE_SRC}/studio/game/GameRuntime.cpp
 		LIBS Qt6::Gui Qt6::Qml)
 	target_compile_definitions(tst_game PRIVATE RYTE_HAS_QML=1)
 	qt_add_resources(tst_game "engine" PREFIX "/engine" BASE ${CMAKE_SOURCE_DIR}/resources/engine FILES ${CMAKE_SOURCE_DIR}/resources/engine/ryte-engine.js)

@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(RYTE
-	VERSION 0.24.0
+	VERSION 0.25.0
 	DESCRIPTION "RYTE - a fast, native code editor"
 	LANGUAGES C CXX)
 
@@ -27,8 +27,10 @@ option(RYTE_EXTENSION_HOST "Fetch QuickJS and build ryte-exthost, which runs Jav
 find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui Widgets Network Svg Concurrent Xml LinguistTools)
 # JavaScript for Dev Studio games and apps (QJSEngine). Part of every Qt install with Qt Quick.
 find_package(Qt6 6.7 QUIET COMPONENTS Qml)
-# Audio / video playback (FFmpeg backend). Optional: without it media files open with a notice.
-find_package(Qt6 6.7 QUIET COMPONENTS Multimedia MultimediaWidgets)
+# Audio and video: playback, recording, decoding and encoding for the audio and video editors. Qt's
+# FFmpeg backend is deployed with RYTE (windeployqt, macdeployqt, package-linux.sh), so users install
+# nothing else.
+find_package(Qt6 6.7 REQUIRED COMPONENTS Multimedia MultimediaWidgets)
 # HTML preview and the built-in web browser (Chromium). Optional as well.
 find_package(Qt6 6.7 QUIET COMPONENTS WebEngineWidgets)
 # PDF viewer (PDFium). Optional too.
@@ -157,10 +159,6 @@ endif()
 if(NOT TARGET Qt6::Sql)
 	list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/sql/")
 	message(STATUS "Qt SQL not found: SQLite browser disabled")
-endif()
-if(NOT TARGET Qt6::MultimediaWidgets)
-	list(FILTER RYTE_SOURCES EXCLUDE REGEX "/src/media/")
-	message(STATUS "Qt Multimedia not found: audio/video playback disabled")
 endif()
 
 # The offline completion engine: Qt Core only, so the unit tests and other front ends (the
@@ -295,10 +293,8 @@ if(TARGET Qt6::PdfWidgets)
 	target_compile_definitions(ryte PRIVATE RYTE_HAS_PDF=1)
 endif()
 
-if(TARGET Qt6::MultimediaWidgets)
-	target_link_libraries(ryte PRIVATE Qt6::Multimedia Qt6::MultimediaWidgets)
-	target_compile_definitions(ryte PRIVATE RYTE_HAS_MULTIMEDIA=1)
-endif()
+target_link_libraries(ryte PRIVATE Qt6::Multimedia Qt6::MultimediaWidgets)
+target_compile_definitions(ryte PRIVATE RYTE_HAS_MULTIMEDIA=1)
 
 if(TARGET Qt6::Sql)
 	target_link_libraries(ryte PRIVATE Qt6::Sql)

@@ -617,6 +617,44 @@ install(TARGETS ryte
 	RUNTIME DESTINATION bin)
 
 # ---------------------------------------------------------------------------
+# Release size & dead-code optimization (keeps all features intact)
+# ---------------------------------------------------------------------------
+if(APPLE AND NOT MSVC)
+	set(_ryte_opt_targets ryte ryte_completion ryte_ksyntaxhighlighting)
+	if(TARGET ryte_woff2)
+		list(APPEND _ryte_opt_targets ryte_woff2 brotlidec brotlicommon)
+	endif()
+	if(TARGET capstone)
+		list(APPEND _ryte_opt_targets capstone)
+	endif()
+	if(TARGET ryte_quickjs)
+		list(APPEND _ryte_opt_targets ryte_quickjs ryte-exthost)
+	endif()
+	if(TARGET ryte_ghidra_core)
+		list(APPEND _ryte_opt_targets ryte_ghidra_core ryte-decompile)
+	endif()
+	foreach(_t IN LISTS _ryte_opt_targets)
+		if(TARGET ${_t})
+			target_compile_options(${_t} PRIVATE $<$<NOT:$<CONFIG:Debug>>:-Oz -flto=thin -fvisibility=hidden -ffunction-sections -fdata-sections>)
+		endif()
+	endforeach()
+	foreach(_exe IN ITEMS ryte ryte-exthost ryte-decompile)
+		if(TARGET ${_exe})
+			target_link_options(${_exe} PRIVATE $<$<NOT:$<CONFIG:Debug>>:-Oz -flto=thin -Wl,-dead_strip>)
+			if(_exe STREQUAL "ryte")
+				add_custom_command(TARGET ${_exe} POST_BUILD
+					COMMAND $<$<NOT:$<CONFIG:Debug>>:strip> $<$<NOT:$<CONFIG:Debug>>:-x> $<$<NOT:$<CONFIG:Debug>>:$<TARGET_FILE:${_exe}>>
+					VERBATIM)
+			else()
+				add_custom_command(TARGET ${_exe} POST_BUILD
+					COMMAND $<$<NOT:$<CONFIG:Debug>>:strip> $<$<NOT:$<CONFIG:Debug>>:$<TARGET_FILE:${_exe}>>
+					VERBATIM)
+			endif()
+		endif()
+	endforeach()
+endif()
+
+# ---------------------------------------------------------------------------
 # Unit tests: ctest --test-dir build/<os>/<preset> --output-on-failure
 # ---------------------------------------------------------------------------
 if(RYTE_TESTS AND TARGET Qt6::Test)

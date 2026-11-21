@@ -417,4 +417,111 @@ int prune(const QString &root, int keepAutomatic)
 	return removed;
 }
 
+namespace {
+
+bool copyAtomic(const QString &from, const QString &to, QString *error)
+{
+	QFile in(from);
+	if (!in.open(QIODevice::ReadOnly)) {
+		*error = in.errorString();
+		return false;
+	}
+	QSaveFile out(to);
+	if (!out.open(QIODevice::WriteOnly)) {
+		*error = out.errorString();
+		return false;
+	}
+	while (!in.atEnd()) {
+		const QByteArray chunk = in.read(1 << 20);
+		if (out.write(chunk) != chunk.size()) {
+			*error = out.errorString();
+			return false;
+		}
+	}
+	return out.commit() || (*error = out.errorString(), false);
+}
+
+} // namespace
+
+BackupResult backup(const QString &root, const QString &folder)
+{
+	BackupResult r;
+	const QString store = storeDir(root);
+	if (folder.isEmpty() || !QDir().mkpath(folder + QStringLiteral("/objects"))) {
+		r.error = QStringLiteral("Could not use the folder %1").arg(folder);
+		return r;
+	}
+	// Objects first: a snapshot is only copied once everything it names is there.
+	for (const QFileInfo &fi : QDir(store + QStringLiteral("/objects")).entryInfoList(QDir::Files)) {
+		const QString target = folder + QStringLiteral("/objects/") + fi.fileName();
+		if (!validHash(fi.fileName()) || (QFileInfo::exists(target) && QFileInfo(target).size() == fi.size())) {
+			continue;
+		}
+		if (!copyAtomic(fi.absoluteFilePath(), target, &r.error)) {
+			return r;
+		}
+		++r.objects;
+	}
+	for (const QFileInfo &fi : QDir(store).entryInfoList({ QStringLiteral("*.json") }, QDir::Files)) {
+		const QString target = folder + QLatin1Char('/') + fi.fileName();
+		if (QFileInfo::exists(target)) {
+			continue;
+		}
+		if (!copyAtomic(fi.absoluteFilePath(), target, &r.error)) {
+			return r;
+		}
+		++r.snapshots;
+	}
+	r.ok = true;
+	return r;
+}
+
+BackupResult importBackup(const QString &root, const QString &folder)
+{
+	BackupResult r;
+	const QString store = storeDir(root);
+	QDir().mkpath(store + QStringLiteral("/objects"));
+	if (!QFileInfo::exists(store + QStringLiteral("/.gitignore"))) {
+		writeAtomic(store + QStringLiteral("/.gitignore"), "*\n", nullptr);
+	}
+	for (const QFileInfo &fi : QDir(folder).entryInfoList({ QStringLiteral("*.json") }, QDir::Files)) {
+		QFile f(fi.absoluteFilePath());
+		Snapshot s;
+		if (fi.size() > 64 * 1024 * 1024 || !f.open(QIODevice::ReadOnly) || !fromJson(f.readAll(), &s)) {
+			continue; // not a snapshot
+		}
+		static const QRegularExpression safeId(QStringLiteral("^[A-Za-z0-9_-]{1,80}$"));
+		if (!safeId.match(s.id).hasMatch() || QFileInfo::exists(store + QLatin1Char('/') + s.id + QStringLiteral(".json"))) {
+			continue;
+		}
+		// Every stored file of it, checked against its name before it is taken.
+		bool complete = true;
+		for (const FileEntry &e : std::as_const(s.files)) {
+			const QString local = store + QStringLiteral("/objects/") + e.hash;
+			if (QFileInfo::exists(local)) {
+				continue;
+			}
+			const QString source = folder + QStringLiteral("/objects/") + e.hash;
+			qint64 size = 0;
+			if (hashFile(source, &size) != e.hash) {
+				complete = false;
+				break;
+			}
+			if (!copyAtomic(source, local, &r.error)) {
+				return r;
+			}
+			++r.objects;
+		}
+		if (!complete) {
+			continue; // missing or damaged in the backup: not imported
+		}
+		if (!writeAtomic(store + QLatin1Char('/') + s.id + QStringLiteral(".json"), QJsonDocument(toJson(s)).toJson(), &r.error)) {
+			return r;
+		}
+		++r.snapshots;
+	}
+	r.ok = true;
+	return r;
+}
+
 } // namespace Snapshots

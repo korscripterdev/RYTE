@@ -756,6 +756,152 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>AndroidPanel</name>
+        <message>
+            <source>Refresh</source>
+            <translation>Actualizar</translation>
+        </message>
+        <message>
+            <source>List the devices again</source>
+            <translation>Volver a listar los dispositivos</translation>
+        </message>
+        <message>
+            <source>Start Logcat</source>
+            <translation>Iniciar Logcat</translation>
+        </message>
+        <message>
+            <source>Show the device's log as it is written</source>
+            <translation>Mostrar el registro del dispositivo a medida que se escribe</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>Borrar</translation>
+        </message>
+        <message>
+            <source>Clear the log here (the device keeps its own)</source>
+            <translation>Borra el registro aquí (el dispositivo conserva el suyo)</translation>
+        </message>
+        <message>
+            <source>Install APK…</source>
+            <translation>Instalar APK…</translation>
+        </message>
+        <message>
+            <source>Install an app on the device (adb install -r)</source>
+            <translation>Instalar una app en el dispositivo (adb install -r)</translation>
+        </message>
+        <message>
+            <source>Screenshot</source>
+            <translation>Captura</translation>
+        </message>
+        <message>
+            <source>Save the device's screen as a PNG and open it</source>
+            <translation>Guardar la pantalla del dispositivo como PNG y abrirla</translation>
+        </message>
+        <message>
+            <source>Verbose</source>
+            <translation>Detallado</translation>
+        </message>
+        <message>
+            <source>Debug</source>
+            <translation>Depurar</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>Información</translation>
+        </message>
+        <message>
+            <source>Warning</source>
+            <translation>Advertencia</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>Error</translation>
+        </message>
+        <message>
+            <source>The lowest level shown</source>
+            <translation>El nivel más bajo que se muestra</translation>
+        </message>
+        <message>
+            <source>Filter by tag or text</source>
+            <translation>Filtrar por etiqueta o texto</translation>
+        </message>
+        <message>
+            <source>adb was not found. Install the Android SDK platform-tools (Android Studio, or brew install android-platform-tools, winget install Google.PlatformTools, apt install adb), or set ANDROID_HOME.</source>
+            <translation>No se encontró adb. Instala las platform-tools del SDK de Android (Android Studio, o brew install android-platform-tools, winget install Google.PlatformTools, apt install adb) o define ANDROID_HOME.</translation>
+        </message>
+        <message>
+            <source>adb did not answer.</source>
+            <translation>adb no respondió.</translation>
+        </message>
+        <message>
+            <source>No device: connect one with USB debugging on, or start an emulator, then Refresh.</source>
+            <translation>Sin dispositivo: conecta uno con la depuración USB activada o inicia un emulador y actualiza.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n device(s). An "unauthorized" device asks on its screen to allow this computer.</source>
+            <translation>
+                <numerusform>%n dispositivo. Un dispositivo "unauthorized" pide en su pantalla permitir este ordenador.</numerusform>
+                <numerusform>%n dispositivos. Un dispositivo "unauthorized" pide en su pantalla permitir este ordenador.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Choose a device first.</source>
+            <translation>Elige primero un dispositivo.</translation>
+        </message>
+        <message>
+            <source>Logcat stopped.</source>
+            <translation>Logcat detenido.</translation>
+        </message>
+        <message>
+            <source>Stop Logcat</source>
+            <translation>Detener Logcat</translation>
+        </message>
+        <message>
+            <source>Reading the log of %1…</source>
+            <translation>Leyendo el registro de %1…</translation>
+        </message>
+        <message>
+            <source>Install APK</source>
+            <translation>Instalar APK</translation>
+        </message>
+        <message>
+            <source>Android app (*.apk)</source>
+            <translation>App de Android (*.apk)</translation>
+        </message>
+        <message>
+            <source>Installing %1…</source>
+            <translation>Instalando %1…</translation>
+        </message>
+        <message>
+            <source>Installed %1.</source>
+            <translation>%1 instalada.</translation>
+        </message>
+        <message>
+            <source>Install failed: %1</source>
+            <translation>La instalación falló: %1</translation>
+        </message>
+        <message>
+            <source>The screenshot failed: %1</source>
+            <translation>La captura falló: %1</translation>
+        </message>
+        <message>
+            <source>The device did not send a picture.</source>
+            <translation>El dispositivo no envió una imagen.</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>No se pudo guardar %1: %2</translation>
+        </message>
+        <message>
+            <source>Saved %1</source>
+            <translation>%1 guardado</translation>
+        </message>
+        <message>
+            <source>Android</source>
+            <translation>Android</translation>
+        </message>
+    </context>
+    <context>
         <name>AssetCheck</name>
         <message>
             <source>Image is %1, over the %2 recommended for mobile and the web</source>
@@ -2129,6 +2275,60 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>DrawingViewer</name>
+        <message>
+            <source>Fit</source>
+            <translation>Ajustar</translation>
+        </message>
+        <message>
+            <source>The whole drawing (double-click)</source>
+            <translation>Todo el dibujo (doble clic)</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Exportar…</translation>
+        </message>
+        <message>
+            <source>Save as SVG or PNG</source>
+            <translation>Guardar como SVG o PNG</translation>
+        </message>
+        <message>
+            <source>Tick to show or hide a layer</source>
+            <translation>Marca para mostrar u ocultar una capa</translation>
+        </message>
+        <message>
+            <source>Could not read the drawing: %1</source>
+            <translation>No se pudo leer el dibujo: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n entity(ies)</source>
+            <translation>
+                <numerusform>%n entidad</numerusform>
+                <numerusform>%n entidades</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>not drawn: %1</source>
+            <translation>sin dibujar: %1</translation>
+        </message>
+        <message>
+            <source>Export Drawing</source>
+            <translation>Exportar dibujo</translation>
+        </message>
+        <message>
+            <source>SVG (*.svg);;PNG image (*.png)</source>
+            <translation>SVG (*.svg);;Imagen PNG (*.png)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Exportar</translation>
+        </message>
+        <message>
+            <source>Could not save %1</source>
+            <translation>No se pudo guardar %1</translation>
+        </message>
+    </context>
+    <context>
         <name>ExplorerFilter</name>
         <message>
             <source>Move Files</source>
@@ -3254,6 +3454,238 @@ Undo them anyway?</source>
                 <numerusform>Se reemplazó %n</numerusform>
                 <numerusform>Se reemplazaron %n</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>FlowEditor</name>
+        <message>
+            <source>Start</source>
+            <translation>Inicio</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>Imprimir</translation>
+        </message>
+        <message>
+            <source>Set Variable</source>
+            <translation>Asignar variable</translation>
+        </message>
+        <message>
+            <source>If</source>
+            <translation>if</translation>
+        </message>
+        <message>
+            <source>While</source>
+            <translation>Mientras</translation>
+        </message>
+        <message>
+            <source>End</source>
+            <translation>Fin</translation>
+        </message>
+        <message>
+            <source>then</source>
+            <translation>entonces</translation>
+        </message>
+        <message>
+            <source>else</source>
+            <translation>si no</translation>
+        </message>
+        <message>
+            <source>loop</source>
+            <translation>bucle</translation>
+        </message>
+        <message>
+            <source>done</source>
+            <translation>hecho</translation>
+        </message>
+        <message>
+            <source>Add a step; drag from a dot at its bottom to the step that follows</source>
+            <translation>Añade un paso; arrastra desde un punto de su parte inferior hasta el paso siguiente</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Eliminar</translation>
+        </message>
+        <message>
+            <source>Delete the selected step or arrow (Delete)</source>
+            <translation>Eliminar el paso o la flecha seleccionados (Supr)</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Deshacer</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Deshacer (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>Rehacer</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>Rehacer (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>▶ Run</source>
+            <translation>▶ Ejecutar</translation>
+        </message>
+        <message>
+            <source>Run the program to the end or to a breakpoint (F5)</source>
+            <translation>Ejecutar el programa hasta el final o un punto de interrupción (F5)</translation>
+        </message>
+        <message>
+            <source>Step</source>
+            <translation>Paso</translation>
+        </message>
+        <message>
+            <source>Run one step (F10)</source>
+            <translation>Ejecutar un paso (F10)</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Detener</translation>
+        </message>
+        <message>
+            <source>Stop and start over (Shift+F5)</source>
+            <translation>Detener y empezar de nuevo (Mayús+F5)</translation>
+        </message>
+        <message>
+            <source>Breakpoint</source>
+            <translation>Punto de interrupción</translation>
+        </message>
+        <message>
+            <source>Stop before the selected step (F9)</source>
+            <translation>Detenerse antes del paso seleccionado (F9)</translation>
+        </message>
+        <message>
+            <source>Export Python…</source>
+            <translation>Exportar Python…</translation>
+        </message>
+        <message>
+            <source>Save the program as a Python script</source>
+            <translation>Guardar el programa como script de Python</translation>
+        </message>
+        <message>
+            <source>Blocks</source>
+            <translation>Bloques</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>Variable</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>Valor</translation>
+        </message>
+        <message>
+            <source>What the program prints appears here.</source>
+            <translation>Lo que imprime el programa aparece aquí.</translation>
+        </message>
+        <message>
+            <source>Run</source>
+            <translation>Ejecutar</translation>
+        </message>
+        <message>
+            <source>Untitled Flow</source>
+            <translation>Flujo sin título</translation>
+        </message>
+        <message>
+            <source>Select and press Delete to remove this arrow</source>
+            <translation>Selecciona y pulsa Supr para quitar esta flecha</translation>
+        </message>
+        <message>
+            <source>Select a step to edit it.</source>
+            <translation>Selecciona un paso para editarlo.</translation>
+        </message>
+        <message>
+            <source>a name, like total</source>
+            <translation>un nombre, como total</translation>
+        </message>
+        <message>
+            <source>an expression, like x + 1 or 'Hello ' + name</source>
+            <translation>una expresión, como x + 1 o 'Hola ' + name</translation>
+        </message>
+        <message>
+            <source>Condition</source>
+            <translation>Condición</translation>
+        </message>
+        <message>
+            <source>The program starts here.</source>
+            <translation>El programa empieza aquí.</translation>
+        </message>
+        <message>
+            <source>The program stops here.</source>
+            <translation>El programa termina aquí.</translation>
+        </message>
+        <message>
+            <source>Expressions are Python: numbers, 'text', True/False, variables, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</source>
+            <translation>Las expresiones son Python: números, 'texto', True/False, variables, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</translation>
+        </message>
+        <message>
+            <source>This flow has no block shape: %1</source>
+            <translation>Este flujo no tiene forma de bloques: %1</translation>
+        </message>
+        <message>
+            <source>Add steps after Start to build the program.</source>
+            <translation>Añade pasos después de Inicio para construir el programa.</translation>
+        </message>
+        <message>
+            <source>Error: %1</source>
+            <translation>Error: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Stopped by an error after %n step(s)</source>
+            <translation>
+                <numerusform>Detenido por un error tras %n paso</numerusform>
+                <numerusform>Detenido por un error tras %n pasos</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>Finished in %n step(s)</source>
+            <translation>
+                <numerusform>Terminado en %n paso</numerusform>
+                <numerusform>Terminado en %n pasos</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>Paused before the highlighted step (%n step(s) so far)</source>
+            <translation>
+                <numerusform>En pausa antes del paso resaltado (%n paso hasta ahora)</numerusform>
+                <numerusform>En pausa antes del paso resaltado (%n pasos hasta ahora)</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Flow</source>
+            <translation>Flujo</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>No se pudo abrir %1: %2</translation>
+        </message>
+        <message>
+            <source>Save Flow</source>
+            <translation>Guardar flujo</translation>
+        </message>
+        <message>
+            <source>RYTE Flow (*.ryflow)</source>
+            <translation>Flujo de RYTE (*.ryflow)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>No se pudo guardar %1: %2</translation>
+        </message>
+        <message>
+            <source>Export Python</source>
+            <translation>Exportar Python</translation>
+        </message>
+        <message>
+            <source>This flow can't be written as Python: %1</source>
+            <translation>Este flujo no se puede escribir en Python: %1</translation>
+        </message>
+        <message>
+            <source>Python script (*.py)</source>
+            <translation>Script de Python (*.py)</translation>
         </message>
     </context>
     <context>
@@ -11961,12 +12393,56 @@ Máx.: %4</translation>
             <translation>Studio: Code Studio</translation>
         </message>
         <message>
+            <source>Ctrl+Alt+1</source>
+            <translation>Ctrl+Alt+1</translation>
+        </message>
+        <message>
             <source>Studio: Dev Studio</source>
             <translation>Studio: Dev Studio</translation>
         </message>
         <message>
+            <source>Ctrl+Alt+2</source>
+            <translation>Ctrl+Alt+2</translation>
+        </message>
+        <message>
             <source>Studio: Designer Studio</source>
             <translation>Studio: Designer Studio</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+3</source>
+            <translation>Ctrl+Alt+3</translation>
+        </message>
+        <message>
+            <source>Studio: Show Two Studios Side by Side…</source>
+            <translation>Studio: Mostrar dos Studios lado a lado…</translation>
+        </message>
+        <message>
+            <source>Code Studio</source>
+            <translation>Code Studio</translation>
+        </message>
+        <message>
+            <source>Dev Studio</source>
+            <translation>Dev Studio</translation>
+        </message>
+        <message>
+            <source>Designer Studio</source>
+            <translation>Designer Studio</translation>
+        </message>
+        <message>
+            <source>Two Studios</source>
+            <translation>Dos Studios</translation>
+        </message>
+        <message>
+            <source>Show beside this one:</source>
+            <translation>Mostrar junto a este:</translation>
+        </message>
+        <message>
+            <source>Studio: Open Dev Studio in New Window</source>
+            <translation>Studio: Abrir Dev Studio en una ventana nueva</translation>
+        </message>
+        <message>
+            <source>Studio: Open Designer Studio in New Window</source>
+            <translation>Studio: Abrir Designer Studio en una ventana nueva</translation>
         </message>
         <message>
             <source>Dev Studio: New UI Design</source>
@@ -11991,6 +12467,46 @@ Máx.: %4</translation>
         <message>
             <source>Open a UI design first</source>
             <translation>Abre primero un diseño de UI</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Flow</source>
+            <translation>Dev Studio: Nuevo flujo</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export Flow as Python…</source>
+            <translation>Dev Studio: Exportar flujo como Python…</translation>
+        </message>
+        <message>
+            <source>Open a flow first</source>
+            <translation>Abre primero un flujo</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export React…</source>
+            <translation>Dev Studio: Exportar React…</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Show Waveform</source>
+            <translation>Designer Studio: Mostrar forma de onda</translation>
+        </message>
+        <message>
+            <source>Show Waveform</source>
+            <translation>Mostrar forma de onda</translation>
+        </message>
+        <message>
+            <source>Sounds (*.wav *.mp3 *.m4a *.aac *.flac *.ogg *.opus *.aiff)</source>
+            <translation>Sonidos (*.wav *.mp3 *.m4a *.aac *.flac *.ogg *.opus *.aiff)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Trim Sound or Video…</source>
+            <translation>Designer Studio: Recortar sonido o vídeo…</translation>
+        </message>
+        <message>
+            <source>Trim Sound or Video</source>
+            <translation>Recortar sonido o vídeo</translation>
+        </message>
+        <message>
+            <source>Android: Devices and Logcat</source>
+            <translation>Android: Dispositivos y Logcat</translation>
         </message>
         <message>
             <source>Designer Studio: New Pixel Art…</source>
@@ -12130,6 +12646,67 @@ Máx.: %4</translation>
         </message>
     </context>
     <context>
+        <name>ModelViewer</name>
+        <message>
+            <source>Reset View</source>
+            <translation>Restablecer vista</translation>
+        </message>
+        <message>
+            <source>Back to the first view (double-click)</source>
+            <translation>Volver a la vista inicial (doble clic)</translation>
+        </message>
+        <message>
+            <source>Wireframe</source>
+            <translation>Alambre</translation>
+        </message>
+        <message>
+            <source>Show the triangles' edges</source>
+            <translation>Mostrar las aristas de los triángulos</translation>
+        </message>
+        <message>
+            <source>Export PNG…</source>
+            <translation>Exportar PNG…</translation>
+        </message>
+        <message>
+            <source>Save this view as a picture</source>
+            <translation>Guardar esta vista como imagen</translation>
+        </message>
+        <message>
+            <source>Export PNG</source>
+            <translation>Exportar PNG</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>Imagen PNG (*.png)</translation>
+        </message>
+        <message>
+            <source>Could not save %1</source>
+            <translation>No se pudo guardar %1</translation>
+        </message>
+        <message>
+            <source>Could not read the model: %1</source>
+            <translation>No se pudo leer el modelo: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n triangle(s)</source>
+            <translation>
+                <numerusform>%n triángulo</numerusform>
+                <numerusform>%n triángulos</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n vertex(es)</source>
+            <translation>
+                <numerusform>%n vértice</numerusform>
+                <numerusform>%n vértices</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>shape only: materials and textures are not shown</source>
+            <translation>solo la forma: no se muestran materiales ni texturas</translation>
+        </message>
+    </context>
+    <context>
         <name>NewExtensionDialog</name>
         <message>
             <source>New Extension</source>
@@ -12186,6 +12763,65 @@ Máx.: %4</translation>
         <message>
             <source>Creates %1 (ID %2).</source>
             <translation>Crea %1 (ID %2).</translation>
+        </message>
+    </context>
+    <context>
+        <name>OfficeViewer</name>
+        <message>
+            <source>Export…</source>
+            <translation>Exportar…</translation>
+        </message>
+        <message>
+            <source>Save the contents as Markdown, HTML or CSV</source>
+            <translation>Guardar el contenido como Markdown, HTML o CSV</translation>
+        </message>
+        <message>
+            <source>%1: only the first 5000 rows and 200 columns are shown</source>
+            <translation>%1: solo se muestran las primeras 5000 filas y 200 columnas</translation>
+        </message>
+        <message>
+            <source>Values as stored: formulas show their last result, dates show as numbers.</source>
+            <translation>Valores tal como se guardaron: las fórmulas muestran su último resultado y las fechas, números.</translation>
+        </message>
+        <message>
+            <source>(no text)</source>
+            <translation>(sin texto)</translation>
+        </message>
+        <message>
+            <source>Slide text only: layout, pictures and animations are not shown.</source>
+            <translation>Solo el texto de las diapositivas: no se muestran el diseño, las imágenes ni las animaciones.</translation>
+        </message>
+        <message>
+            <source>Read-only view. %1</source>
+            <translation>Vista de solo lectura. %1</translation>
+        </message>
+        <message>
+            <source>Could not read the file: %1</source>
+            <translation>No se pudo leer el archivo: %1</translation>
+        </message>
+        <message>
+            <source>Export Sheet</source>
+            <translation>Exportar hoja</translation>
+        </message>
+        <message>
+            <source>CSV (*.csv)</source>
+            <translation>CSV (*.csv)</translation>
+        </message>
+        <message>
+            <source>Export Slides</source>
+            <translation>Exportar diapositivas</translation>
+        </message>
+        <message>
+            <source>Markdown (*.md)</source>
+            <translation>Markdown (*.md)</translation>
+        </message>
+        <message>
+            <source>Export Document</source>
+            <translation>Exportar documento</translation>
+        </message>
+        <message>
+            <source>Markdown (*.md);;HTML (*.html)</source>
+            <translation>Markdown (*.md);;HTML (*.html)</translation>
         </message>
     </context>
     <context>
@@ -12387,6 +13023,14 @@ Máx.: %4</translation>
             <translation>Dibujar píxeles (B); el botón derecho borra</translation>
         </message>
         <message>
+            <source>Brush</source>
+            <translation>Pincel</translation>
+        </message>
+        <message>
+            <source>Soft, anti-aliased painting (P); a pen's pressure sets the size</source>
+            <translation>Pintura suave y antialias (P); la presión del lápiz fija el tamaño</translation>
+        </message>
+        <message>
             <source>Eraser</source>
             <translation>Borrador</translation>
         </message>
@@ -12419,14 +13063,6 @@ Máx.: %4</translation>
             <translation>Tomar un color del lienzo (I)</translation>
         </message>
         <message>
-            <source>Select</source>
-            <translation>SELECT</translation>
-        </message>
-        <message>
-            <source>Drag a rectangle to select (M); a click clears it</source>
-            <translation>Arrastra un rectángulo para seleccionar (M); un clic lo quita</translation>
-        </message>
-        <message>
             <source>Move</source>
             <translation>Mover</translation>
         </message>
@@ -12441,6 +13077,22 @@ Máx.: %4</translation>
         <message>
             <source>Brush size; with a pen, pressure makes it thinner</source>
             <translation>Tamaño del pincel; con lápiz, la presión lo afina</translation>
+        </message>
+        <message>
+            <source>Tolerance </source>
+            <translation>Tolerancia </translation>
+        </message>
+        <message>
+            <source>Magic wand: how far a colour may differ (0 = the same colour only)</source>
+            <translation>Varita mágica: cuánto puede diferir un color (0 = solo el mismo)</translation>
+        </message>
+        <message>
+            <source>Contiguous</source>
+            <translation>Contiguo</translation>
+        </message>
+        <message>
+            <source>Magic wand: only pixels touching the one clicked</source>
+            <translation>Varita mágica: solo píxeles unidos al pulsado</translation>
         </message>
         <message>
             <source>Colour</source>
@@ -12507,6 +13159,14 @@ Máx.: %4</translation>
             <translation>Ctrl+Shift+A</translation>
         </message>
         <message>
+            <source>Invert Selection</source>
+            <translation>Invertir selección</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+I</source>
+            <translation>Ctrl+Shift+I</translation>
+        </message>
+        <message>
             <source>Copy</source>
             <translation>Copiar</translation>
         </message>
@@ -12533,10 +13193,6 @@ Máx.: %4</translation>
         <message>
             <source>Rotate 90° Clockwise</source>
             <translation>Girar 90° a la derecha</translation>
-        </message>
-        <message>
-            <source>Rotating needs a square selection (or a square canvas).</source>
-            <translation>Para girar hace falta una selección cuadrada (o un lienzo cuadrado).</translation>
         </message>
         <message>
             <source>Canvas Size…</source>
@@ -12695,6 +13351,46 @@ Máx.: %4</translation>
             <translation>La imagen pegada (%1×%2) es mayor que el lienzo; solo se pegó la parte que cabe. Usa antes Editar › Tamaño del lienzo… para conservarla entera.</translation>
         </message>
         <message>
+            <source>Adjust Colours</source>
+            <translation>Ajustar colores</translation>
+        </message>
+        <message>
+            <source>Brightness</source>
+            <translation>Brillo</translation>
+        </message>
+        <message>
+            <source>Contrast</source>
+            <translation>Contraste</translation>
+        </message>
+        <message>
+            <source>Saturation</source>
+            <translation>Saturación</translation>
+        </message>
+        <message>
+            <source>Transform</source>
+            <translation>Transformar</translation>
+        </message>
+        <message>
+            <source>Smooth (blends pixels; off keeps pixel art sharp)</source>
+            <translation>Suave (mezcla píxeles; desactivado mantiene nítido el pixel art)</translation>
+        </message>
+        <message>
+            <source>Scale</source>
+            <translation>Escala</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>Rotación</translation>
+        </message>
+        <message>
+            <source>Load Palette</source>
+            <translation>Cargar paleta</translation>
+        </message>
+        <message>
+            <source>Palettes (*.gpl *.pal *.hex *.txt)</source>
+            <translation>Paletas (*.gpl *.pal *.hex *.txt)</translation>
+        </message>
+        <message>
             <source>Canvas Size</source>
             <translation>Tamaño del lienzo</translation>
         </message>
@@ -12755,6 +13451,70 @@ Máx.: %4</translation>
             <translation>Capa %1</translation>
         </message>
         <message>
+            <source>Box Select</source>
+            <translation>Selección rectangular</translation>
+        </message>
+        <message>
+            <source>Drag a rectangle to select (M); a click clears it; Shift adds</source>
+            <translation>Arrastra un rectángulo para seleccionar (M); un clic la quita; Mayús añade</translation>
+        </message>
+        <message>
+            <source>Lasso</source>
+            <translation>Lazo</translation>
+        </message>
+        <message>
+            <source>Draw around the pixels to select (Q); Shift adds</source>
+            <translation>Dibuja alrededor de los píxeles para seleccionar (Q); Mayús añade</translation>
+        </message>
+        <message>
+            <source>Wand</source>
+            <translation>Varita</translation>
+        </message>
+        <message>
+            <source>Select the area of one colour (W), within the tolerance; Shift adds</source>
+            <translation>Selecciona el área de un color (W), dentro de la tolerancia; Mayús añade</translation>
+        </message>
+        <message>
+            <source>Transform…</source>
+            <translation>Transformar…</translation>
+        </message>
+        <message>
+            <source>Ctrl+T</source>
+            <translation>Ctrl+T</translation>
+        </message>
+        <message>
+            <source>Adjust Colours…</source>
+            <translation>Ajustar colores…</translation>
+        </message>
+        <message>
+            <source>Invert Colours</source>
+            <translation>Invertir colores</translation>
+        </message>
+        <message>
+            <source>Grayscale</source>
+            <translation>Escala de grises</translation>
+        </message>
+        <message>
+            <source>Blur…</source>
+            <translation>Desenfocar…</translation>
+        </message>
+        <message>
+            <source>Blur</source>
+            <translation>Desenfoque</translation>
+        </message>
+        <message>
+            <source>Radius (pixels):</source>
+            <translation>Radio (píxeles):</translation>
+        </message>
+        <message>
+            <source>Load Palette…</source>
+            <translation>Cargar paleta…</translation>
+        </message>
+        <message>
+            <source>Reset Palette</source>
+            <translation>Restablecer paleta</translation>
+        </message>
+        <message>
             <source>Could not save %1: %2</source>
             <translation>No se pudo guardar %1: %2</translation>
         </message>
@@ -12767,6 +13527,10 @@ Máx.: %4</translation>
             <translation>Pixel Studio, capas y fotogramas (*.rypix)</translation>
         </message>
         <message>
+            <source>A GIF keeps every frame but merges the visible layers into one. Save the layers as a .rypix file instead?</source>
+            <translation>Un GIF conserva todos los fotogramas pero combina las capas visibles en una. ¿Guardar las capas como archivo .rypix?</translation>
+        </message>
+        <message>
             <source>A PNG keeps only the visible layers of frame %1, flattened. Save the layers and frames as a .rypix file instead?</source>
             <translation>Un PNG solo guarda las capas visibles del fotograma %1, combinadas. ¿Guardar las capas y fotogramas como archivo .rypix?</translation>
         </message>
@@ -12777,6 +13541,10 @@ Máx.: %4</translation>
         <message>
             <source>Flatten to PNG</source>
             <translation>Combinar en PNG</translation>
+        </message>
+        <message>
+            <source>Merge Layers into GIF</source>
+            <translation>Combinar capas en GIF</translation>
         </message>
         <message>
             <source>%1×%2 px · zoom %3×</source>
@@ -13239,12 +14007,40 @@ Requiere %1</translation>
             <translation>Comprobar daños</translation>
         </message>
         <message>
+            <source>Undo AI Change</source>
+            <translation>Deshacer cambio de IA</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>Copia de seguridad</translation>
+        </message>
+        <message>
+            <source>Back Up…</source>
+            <translation>Copia de seguridad…</translation>
+        </message>
+        <message>
+            <source>Bring Back from Backup…</source>
+            <translation>Recuperar de la copia…</translation>
+        </message>
+        <message>
             <source>File</source>
             <translation>Archivo</translation>
         </message>
         <message>
             <source>Change since the snapshot</source>
             <translation>Cambio desde la instantánea</translation>
+        </message>
+        <message>
+            <source>%1 (before ↔ after the AI)</source>
+            <translation>%1 (antes ↔ después de la IA)</translation>
+        </message>
+        <message>
+            <source>Before</source>
+            <translation>Antes</translation>
+        </message>
+        <message>
+            <source>After</source>
+            <translation>Después</translation>
         </message>
         <message>
             <source>%1 (snapshot ↔ now)</source>
@@ -13270,12 +14066,44 @@ Requiere %1</translation>
             </translation>
         </message>
         <message>
+            <source>AI rewrote</source>
+            <translation>La IA reescribió</translation>
+        </message>
+        <message>
+            <source>AI created</source>
+            <translation>La IA creó</translation>
+        </message>
+        <message>
+            <source>AI edited</source>
+            <translation>La IA editó</translation>
+        </message>
+        <message>
+            <source>AI deleted</source>
+            <translation>La IA eliminó</translation>
+        </message>
+        <message>
+            <source>undone</source>
+            <translation>deshecho</translation>
+        </message>
+        <message>
             <source>No snapshots yet: Create Checkpoint saves the project as it is now.</source>
             <translation>Aún no hay instantáneas: Crear punto de control guarda el proyecto tal como está.</translation>
         </message>
         <message>
             <source>Reading the project…</source>
             <translation>Leyendo el proyecto…</translation>
+        </message>
+        <message>
+            <source>double-click for the change; Undo AI Change puts it back</source>
+            <translation>doble clic para ver el cambio; Deshacer cambio de IA lo revierte</translation>
+        </message>
+        <message>
+            <source>too large to keep: cannot be undone</source>
+            <translation>demasiado grande para conservar: no se puede deshacer</translation>
+        </message>
+        <message>
+            <source>From the AI chat “%1”</source>
+            <translation>Del chat de IA «%1»</translation>
         </message>
         <message>
             <source>changed</source>
@@ -13296,6 +14124,50 @@ Requiere %1</translation>
         <message>
             <source>%1 changed, %2 deleted, %3 new</source>
             <translation>%1 modificados, %2 eliminados, %3 nuevos</translation>
+        </message>
+        <message>
+            <source>Put %1 back as it was before the AI changed it?</source>
+            <translation>¿Devolver %1 a como estaba antes de que la IA lo cambiara?</translation>
+        </message>
+        <message>
+            <source>%1 was changed again after the AI. Undo anyway and lose those later changes?</source>
+            <translation>%1 cambió otra vez después de la IA. ¿Deshacer igualmente y perder esos cambios posteriores?</translation>
+        </message>
+        <message>
+            <source>Undid the AI change to %1</source>
+            <translation>Se deshizo el cambio de la IA en %1</translation>
+        </message>
+        <message>
+            <source>Back Up Snapshots To</source>
+            <translation>Copiar instantáneas en</translation>
+        </message>
+        <message>
+            <source>Backing up…</source>
+            <translation>Copiando…</translation>
+        </message>
+        <message>
+            <source>Backed up to %1: %2 new snapshot(s), %3 new file(s).</source>
+            <translation>Copia en %1: %2 instantáneas nuevas, %3 archivos nuevos.</translation>
+        </message>
+        <message>
+            <source>Backup failed: %1</source>
+            <translation>La copia falló: %1</translation>
+        </message>
+        <message>
+            <source>Bring Back Snapshots From</source>
+            <translation>Recuperar instantáneas desde</translation>
+        </message>
+        <message>
+            <source>Checking the backup…</source>
+            <translation>Comprobando la copia…</translation>
+        </message>
+        <message>
+            <source>Brought back %1 snapshot(s). Damaged or incomplete ones were left out.</source>
+            <translation>Se recuperaron %1 instantáneas. Las dañadas o incompletas se omitieron.</translation>
+        </message>
+        <message>
+            <source>Could not read the backup: %1</source>
+            <translation>No se pudo leer la copia: %1</translation>
         </message>
         <message>
             <source>Create Checkpoint</source>
@@ -16572,6 +17444,22 @@ alice@example.com, bob@test.com
         <message>
             <source>A project bigger than this is not snapshotted.</source>
             <translation>No se crean instantáneas de proyectos más grandes.</translation>
+        </message>
+        <message>
+            <source>Snapshot Backup Folder</source>
+            <translation>Carpeta de copia de instantáneas</translation>
+        </message>
+        <message>
+            <source>After each automatic snapshot, new snapshots are copied here (a cloud-synced folder such as iCloud Drive, Dropbox or OneDrive, a network share or a disk). Empty: no backup. Recovery Center › Back Up… chooses it.</source>
+            <translation>Tras cada instantánea automática, las nuevas se copian aquí (una carpeta sincronizada como iCloud Drive, Dropbox u OneDrive, un recurso de red o un disco). Vacío: sin copia. Centro de recuperación › Copia de seguridad… la elige.</translation>
+        </message>
+        <message>
+            <source>Studio Follows the File</source>
+            <translation>El Studio sigue al archivo</translation>
+        </message>
+        <message>
+            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio, and a UI design or flow to the Dev Studio. Off: everything opens in the Code Studio.</source>
+            <translation>Abrir una imagen, fuente, sonido, vídeo, modelo 3D o dibujo cambia al Designer Studio, y un diseño de UI o un flujo al Dev Studio. Desactivado: todo se abre en el Code Studio.</translation>
         </message>
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
@@ -20620,12 +21508,12 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
     <context>
         <name>StudioHome</name>
         <message>
-            <source>Build screens visually. More tools (blocks, nodes, game scenes) come in later versions.</source>
-            <translation>Crea pantallas de forma visual. Más herramientas (bloques, nodos, escenas de juego) llegarán en versiones futuras.</translation>
+            <source>Build screens visually and draw programs as flows that run here and export to Python.</source>
+            <translation>Crea pantallas visualmente y dibuja programas como flujos que se ejecutan aquí y se exportan a Python.</translation>
         </message>
         <message>
-            <source>Draw and edit. More editors (painting, image, audio, video, 3D, documents) come in later versions.</source>
-            <translation>Dibuja y edita. Más editores (pintura, imagen, audio, vídeo, 3D, documentos) llegarán en versiones futuras.</translation>
+            <source>Pixel art and painting, sound and video trimming; 3D models (.obj, .stl, .ply), CAD drawings (.dxf) and documents (.docx, .hwp, .hwpx, .xlsx, .pptx) open for viewing and export.</source>
+            <translation>Pixel art y pintura, recorte de sonido y vídeo; modelos 3D (.obj, .stl, .ply), planos CAD (.dxf) y documentos (.docx, .hwp, .hwpx, .xlsx, .pptx) se abren para ver y exportar.</translation>
         </message>
         <message>
             <source>New UI Design</source>
@@ -20636,12 +21524,24 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
             <translation>Abrir diseño de UI (.ryui)…</translation>
         </message>
         <message>
+            <source>New Flow (visual program)</source>
+            <translation>Nuevo flujo (programa visual)</translation>
+        </message>
+        <message>
             <source>New Pixel Art</source>
             <translation>Nuevo pixel art</translation>
         </message>
         <message>
             <source>Open Image in Pixel Studio…</source>
             <translation>Abrir imagen en Pixel Studio…</translation>
+        </message>
+        <message>
+            <source>Show a Sound's Waveform…</source>
+            <translation>Mostrar la forma de onda de un sonido…</translation>
+        </message>
+        <message>
+            <source>Trim Sound or Video…</source>
+            <translation>Recortar sonido o vídeo…</translation>
         </message>
         <message>
             <source>Dev Studio</source>
@@ -21930,6 +22830,14 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
             <translation>Guarda la pantalla como archivo Qt Quick (QML), con anclajes</translation>
         </message>
         <message>
+            <source>Export React…</source>
+            <translation>Exportar React…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a React component (JSX)</source>
+            <translation>Guardar la pantalla como componente de React (JSX)</translation>
+        </message>
+        <message>
             <source>Align</source>
             <translation>Alinear</translation>
         </message>
@@ -22004,6 +22912,22 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
         <message>
             <source>Columns:</source>
             <translation>Columnas:</translation>
+        </message>
+        <message>
+            <source>Group into Row Container</source>
+            <translation>Agrupar en contenedor de fila</translation>
+        </message>
+        <message>
+            <source>Group into Column Container</source>
+            <translation>Agrupar en contenedor de columna</translation>
+        </message>
+        <message>
+            <source>Group into Wrapping Container</source>
+            <translation>Agrupar en contenedor con ajuste</translation>
+        </message>
+        <message>
+            <source>Take Out of Container</source>
+            <translation>Sacar del contenedor</translation>
         </message>
         <message>
             <source>Left</source>
@@ -22126,6 +23050,42 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
             <translation>Anclaje (vertical)</translation>
         </message>
         <message>
+            <source>Row</source>
+            <translation>Fila</translation>
+        </message>
+        <message>
+            <source>Column</source>
+            <translation>Columna</translation>
+        </message>
+        <message>
+            <source>Wrap</source>
+            <translation>Ajuste</translation>
+        </message>
+        <message>
+            <source>How this element places the elements inside it</source>
+            <translation>Cómo coloca este elemento los elementos que contiene</translation>
+        </message>
+        <message>
+            <source>Another screen (.ryui in the same folder) that a click opens in Preview and in the exported HTML, React and QML</source>
+            <translation>Otra pantalla (.ryui de la misma carpeta) que se abre con un clic en la vista previa y en el HTML, React y QML exportados</translation>
+        </message>
+        <message>
+            <source>Layout of children</source>
+            <translation>Disposición de los hijos</translation>
+        </message>
+        <message>
+            <source>Gap</source>
+            <translation>Separación</translation>
+        </message>
+        <message>
+            <source>Padding</source>
+            <translation>Relleno</translation>
+        </message>
+        <message>
+            <source>On click, go to</source>
+            <translation>Al hacer clic, ir a</translation>
+        </message>
+        <message>
             <source>Colour</source>
             <translation>Color</translation>
         </message>
@@ -22178,6 +23138,22 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
             <translation>Añadir…</translation>
         </message>
         <message>
+            <source>(nothing)</source>
+            <translation>(nada)</translation>
+        </message>
+        <message>
+            <source>%1 (missing)</source>
+            <translation>%1 (no existe)</translation>
+        </message>
+        <message>
+            <source>Export React</source>
+            <translation>Exportar React</translation>
+        </message>
+        <message>
+            <source>React component (*.jsx)</source>
+            <translation>Componente de React (*.jsx)</translation>
+        </message>
+        <message>
             <source>Export QML</source>
             <translation>Exportar QML</translation>
         </message>
@@ -22204,6 +23180,108 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
         <message>
             <source>Could not save %1: %2</source>
             <translation>No se pudo guardar %1: %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>Viewers</name>
+        <message>
+            <source>Export</source>
+            <translation>Exportar</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>No se pudo guardar %1: %2</translation>
+        </message>
+        <message>
+            <source>Trim</source>
+            <translation>Recortar</translation>
+        </message>
+        <message>
+            <source>Cutting %1 needs ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg). WAV files are cut by RYTE itself.</source>
+            <translation>Recortar %1 necesita ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg). Los WAV los recorta RYTE.</translation>
+        </message>
+        <message>
+            <source>Trim %1</source>
+            <translation>Recortar %1</translation>
+        </message>
+        <message>
+            <source>to the end, like 1:30.5</source>
+            <translation>hasta el final, como 1:30.5</translation>
+        </message>
+        <message>
+            <source>Exact cut (re-encodes; slower). Off: cuts at the nearest keyframe without quality loss.</source>
+            <translation>Corte exacto (recodifica; más lento). Desactivado: corta en el fotograma clave más cercano sin perder calidad.</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>Desde</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>Hasta</translation>
+        </message>
+        <message>
+            <source>The times are not valid (use 62.5, 1:02.5 or 0:01:02.5; the end after the start).</source>
+            <translation>Los tiempos no son válidos (usa 62.5, 1:02.5 o 0:01:02.5; el final después del inicio).</translation>
+        </message>
+        <message>
+            <source>Save the Part As</source>
+            <translation>Guardar la parte como</translation>
+        </message>
+        <message>
+            <source>Choose a different file: the original is kept.</source>
+            <translation>Elige otro archivo: el original se conserva.</translation>
+        </message>
+        <message>
+            <source>Cutting with ffmpeg…</source>
+            <translation>Recortando con ffmpeg…</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancelar</translation>
+        </message>
+        <message>
+            <source>ffmpeg failed: %1</source>
+            <translation>ffmpeg falló: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>WaveformView</name>
+        <message>
+            <source>Cut Out Selection…</source>
+            <translation>Recortar la selección…</translation>
+        </message>
+        <message>
+            <source>Save the chosen part as a new file</source>
+            <translation>Guardar la parte elegida como un archivo nuevo</translation>
+        </message>
+        <message>
+            <source>Selected %1 – %2 (%3)</source>
+            <translation>Seleccionado %1 – %2 (%3)</translation>
+        </message>
+        <message>
+            <source>%1 (waveform)</source>
+            <translation>%1 (forma de onda)</translation>
+        </message>
+        <message>
+            <source>%1 long · drag across the waveform to choose a part</source>
+            <translation>Dura %1 · arrastra sobre la onda para elegir una parte</translation>
+        </message>
+        <message>
+            <source>Could not read the sound: %1</source>
+            <translation>No se pudo leer el sonido: %1</translation>
+        </message>
+        <message>
+            <source>Other formats than WAV need ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</source>
+            <translation>Los formatos distintos de WAV necesitan ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</translation>
+        </message>
+        <message>
+            <source>Reading the sound with ffmpeg…</source>
+            <translation>Leyendo el sonido con ffmpeg…</translation>
+        </message>
+        <message>
+            <source>ffmpeg could not read it: %1</source>
+            <translation>ffmpeg no pudo leerlo: %1</translation>
         </message>
     </context>
     <context>
@@ -22394,6 +23472,10 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
         <message>
             <source>Open a new window instead of using the running one</source>
             <translation>Abrir una ventana nueva en lugar de usar la que está en ejecución</translation>
+        </message>
+        <message>
+            <source>Start in a Studio: code, dev or designer</source>
+            <translation>Iniciar en un Studio: code, dev o designer</translation>
         </message>
         <message>
             <source>Install an extension (.rytex / .vsix file or folder), then exit</source>

@@ -29,6 +29,16 @@
     </message>
 </context>
 <context>
+    <name>AndroidPanel</name>
+    <message numerus="yes">
+        <source>%n device(s). An &quot;unauthorized&quot; device asks on its screen to allow this computer.</source>
+        <translation>
+            <numerusform>%n device. An &quot;unauthorized&quot; device asks on its screen to allow this computer.</numerusform>
+            <numerusform>%n devices. An &quot;unauthorized&quot; device asks on its screen to allow this computer.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>CodeEditor</name>
     <message numerus="yes">
         <source>%n cursor(s)</source>
@@ -129,6 +139,16 @@
     </message>
 </context>
 <context>
+    <name>DrawingViewer</name>
+    <message numerus="yes">
+        <source>%n entity(ies)</source>
+        <translation>
+            <numerusform>%n entity</numerusform>
+            <numerusform>%n entities</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>ExplorerPanel</name>
     <message numerus="yes">
         <source>%n selected</source>
@@ -221,6 +241,30 @@
         <translation>
             <numerusform>Replaced %n</numerusform>
             <numerusform>Replaced %n</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>FlowEditor</name>
+    <message numerus="yes">
+        <source>Stopped by an error after %n step(s)</source>
+        <translation>
+            <numerusform>Stopped by an error after %n step</numerusform>
+            <numerusform>Stopped by an error after %n steps</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Finished in %n step(s)</source>
+        <translation>
+            <numerusform>Finished in %n step</numerusform>
+            <numerusform>Finished in %n steps</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Paused before the highlighted step (%n step(s) so far)</source>
+        <translation>
+            <numerusform>Paused before the highlighted step (%n step so far)</numerusform>
+            <numerusform>Paused before the highlighted step (%n steps so far)</numerusform>
         </translation>
     </message>
 </context>
@@ -743,6 +787,23 @@
         <translation>
             <numerusform>Imported %n file into %1</numerusform>
             <numerusform>Imported %n files into %1</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>ModelViewer</name>
+    <message numerus="yes">
+        <source>%n triangle(s)</source>
+        <translation>
+            <numerusform>%n triangle</numerusform>
+            <numerusform>%n triangles</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n vertex(es)</source>
+        <translation>
+            <numerusform>%n vertex</numerusform>
+            <numerusform>%n vertices</numerusform>
         </translation>
     </message>
 </context>

@@ -9,6 +9,8 @@
 #include "core/Hangul.h"
 #include "core/Workspace.h"
 #include "project/RyProject.h"
+#include "office/Viewers.h"
+#include "studio/FlowEditor.h"
 #include "studio/PixelEditor.h"
 #include "studio/UiDesigner.h"
 #include "editor/Snippets.h"
@@ -975,6 +977,14 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 		tab = search;
 	} else if (suffix == QLatin1String("ryui")) {
 		tab = wireUiDesigner(new UiDesigner(abs, m_activeGroup)); // Dev Studio
+	} else if (OfficeViewer::handles(abs)) {
+		tab = new OfficeViewer(abs, m_activeGroup); // Word, Hancom, Excel, PowerPoint: read-only
+	} else if (ModelViewer::handles(abs)) {
+		tab = new ModelViewer(abs, m_activeGroup);
+	} else if (suffix == QLatin1String("dxf")) {
+		tab = new DrawingViewer(abs, m_activeGroup);
+	} else if (suffix == QLatin1String("ryflow")) {
+		tab = new FlowEditor(abs, m_activeGroup); // Dev Studio: visual programs
 	} else if (suffix == QLatin1String("rypix")) {
 		tab = new PixelEditor(abs, QSize(32, 32), m_activeGroup); // Designer Studio: layers and frames
 	} else if (Languages::isFontFile(abs)) {
@@ -1033,6 +1043,13 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 	}
 	if (m_openTransient && Settings::boolValue("workbench.editor.enablePreview")) {
 		tab->setProperty("ryteTransient", true);
+	}
+	// Pictures, fonts and media belong to the Designer Studio; the Studio follows the opened file.
+	if (tab->property("ryteStudio").toString().isEmpty() && Settings::boolValue("workbench.studioFollowsFile")) {
+		const QString studio = studioForFile(abs);
+		if (!studio.isEmpty()) {
+			tab->setProperty("ryteStudio", studio);
+		}
 	}
 	addTab(tab);
 	addRecentFile(abs);

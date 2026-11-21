@@ -753,6 +753,151 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>AndroidPanel</name>
+        <message>
+            <source>Refresh</source>
+            <translation>새로 고침</translation>
+        </message>
+        <message>
+            <source>List the devices again</source>
+            <translation>기기 목록 다시 불러오기</translation>
+        </message>
+        <message>
+            <source>Start Logcat</source>
+            <translation>Logcat 시작</translation>
+        </message>
+        <message>
+            <source>Show the device's log as it is written</source>
+            <translation>기기 로그를 기록되는 대로 보기</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>지우기</translation>
+        </message>
+        <message>
+            <source>Clear the log here (the device keeps its own)</source>
+            <translation>여기 로그를 지웁니다(기기 로그는 그대로)</translation>
+        </message>
+        <message>
+            <source>Install APK…</source>
+            <translation>APK 설치…</translation>
+        </message>
+        <message>
+            <source>Install an app on the device (adb install -r)</source>
+            <translation>기기에 앱 설치(adb install -r)</translation>
+        </message>
+        <message>
+            <source>Screenshot</source>
+            <translation>화면 캡처</translation>
+        </message>
+        <message>
+            <source>Save the device's screen as a PNG and open it</source>
+            <translation>기기 화면을 PNG로 저장하고 열기</translation>
+        </message>
+        <message>
+            <source>Verbose</source>
+            <translation>상세</translation>
+        </message>
+        <message>
+            <source>Debug</source>
+            <translation>디버그</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>정보</translation>
+        </message>
+        <message>
+            <source>Warning</source>
+            <translation>경고</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>오류</translation>
+        </message>
+        <message>
+            <source>The lowest level shown</source>
+            <translation>표시할 가장 낮은 수준</translation>
+        </message>
+        <message>
+            <source>Filter by tag or text</source>
+            <translation>태그나 텍스트로 거르기</translation>
+        </message>
+        <message>
+            <source>adb was not found. Install the Android SDK platform-tools (Android Studio, or brew install android-platform-tools, winget install Google.PlatformTools, apt install adb), or set ANDROID_HOME.</source>
+            <translation>adb를 찾지 못했습니다. Android SDK platform-tools를 설치하거나(Android Studio, brew install android-platform-tools, winget install Google.PlatformTools, apt install adb) ANDROID_HOME을 설정하세요.</translation>
+        </message>
+        <message>
+            <source>adb did not answer.</source>
+            <translation>adb가 응답하지 않았습니다.</translation>
+        </message>
+        <message>
+            <source>No device: connect one with USB debugging on, or start an emulator, then Refresh.</source>
+            <translation>기기 없음: USB 디버깅을 켠 기기를 연결하거나 에뮬레이터를 켠 뒤 새로 고치세요.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n device(s). An "unauthorized" device asks on its screen to allow this computer.</source>
+            <translation>
+                <numerusform>기기 %n대. "unauthorized" 기기는 화면에서 이 컴퓨터를 허용할지 묻습니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Choose a device first.</source>
+            <translation>먼저 기기를 고르세요.</translation>
+        </message>
+        <message>
+            <source>Logcat stopped.</source>
+            <translation>Logcat을 멈췄습니다.</translation>
+        </message>
+        <message>
+            <source>Stop Logcat</source>
+            <translation>Logcat 중지</translation>
+        </message>
+        <message>
+            <source>Reading the log of %1…</source>
+            <translation>%1의 로그를 읽는 중…</translation>
+        </message>
+        <message>
+            <source>Install APK</source>
+            <translation>APK 설치</translation>
+        </message>
+        <message>
+            <source>Android app (*.apk)</source>
+            <translation>Android 앱 (*.apk)</translation>
+        </message>
+        <message>
+            <source>Installing %1…</source>
+            <translation>%1 설치 중…</translation>
+        </message>
+        <message>
+            <source>Installed %1.</source>
+            <translation>%1을(를) 설치했습니다.</translation>
+        </message>
+        <message>
+            <source>Install failed: %1</source>
+            <translation>설치 실패: %1</translation>
+        </message>
+        <message>
+            <source>The screenshot failed: %1</source>
+            <translation>화면 캡처 실패: %1</translation>
+        </message>
+        <message>
+            <source>The device did not send a picture.</source>
+            <translation>기기가 그림을 보내지 않았습니다.</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>%1을(를) 저장하지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>Saved %1</source>
+            <translation>%1 저장됨</translation>
+        </message>
+        <message>
+            <source>Android</source>
+            <translation>Android</translation>
+        </message>
+    </context>
+    <context>
         <name>AssetCheck</name>
         <message>
             <source>Image is %1, over the %2 recommended for mobile and the web</source>
@@ -2113,6 +2258,59 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>DrawingViewer</name>
+        <message>
+            <source>Fit</source>
+            <translation>맞춤</translation>
+        </message>
+        <message>
+            <source>The whole drawing (double-click)</source>
+            <translation>도면 전체(더블클릭)</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>내보내기…</translation>
+        </message>
+        <message>
+            <source>Save as SVG or PNG</source>
+            <translation>SVG나 PNG로 저장</translation>
+        </message>
+        <message>
+            <source>Tick to show or hide a layer</source>
+            <translation>체크해서 레이어 보이기/숨기기</translation>
+        </message>
+        <message>
+            <source>Could not read the drawing: %1</source>
+            <translation>도면을 읽지 못했습니다: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n entity(ies)</source>
+            <translation>
+                <numerusform>개체 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>not drawn: %1</source>
+            <translation>그리지 않음: %1</translation>
+        </message>
+        <message>
+            <source>Export Drawing</source>
+            <translation>도면 내보내기</translation>
+        </message>
+        <message>
+            <source>SVG (*.svg);;PNG image (*.png)</source>
+            <translation>SVG (*.svg);;PNG 이미지 (*.png)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>내보내기</translation>
+        </message>
+        <message>
+            <source>Could not save %1</source>
+            <translation>%1을(를) 저장할 수 없습니다</translation>
+        </message>
+    </context>
+    <context>
         <name>ExplorerFilter</name>
         <message>
             <source>Move Files</source>
@@ -3226,6 +3424,235 @@ Undo them anyway?</source>
             <translation>
                 <numerusform>%n개 바꿈</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>FlowEditor</name>
+        <message>
+            <source>Start</source>
+            <translation>시작</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>출력</translation>
+        </message>
+        <message>
+            <source>Set Variable</source>
+            <translation>변수 설정</translation>
+        </message>
+        <message>
+            <source>If</source>
+            <translation>if</translation>
+        </message>
+        <message>
+            <source>While</source>
+            <translation>반복</translation>
+        </message>
+        <message>
+            <source>End</source>
+            <translation>끝</translation>
+        </message>
+        <message>
+            <source>then</source>
+            <translation>이면</translation>
+        </message>
+        <message>
+            <source>else</source>
+            <translation>아니면</translation>
+        </message>
+        <message>
+            <source>loop</source>
+            <translation>반복</translation>
+        </message>
+        <message>
+            <source>done</source>
+            <translation>완료</translation>
+        </message>
+        <message>
+            <source>Add a step; drag from a dot at its bottom to the step that follows</source>
+            <translation>단계를 추가합니다. 아래쪽 점에서 다음 단계로 드래그해 연결하세요</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>삭제</translation>
+        </message>
+        <message>
+            <source>Delete the selected step or arrow (Delete)</source>
+            <translation>선택한 단계나 화살표 삭제(Delete)</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>실행 취소</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>실행 취소 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>다시 실행</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>다시 실행 (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>▶ Run</source>
+            <translation>▶ 실행</translation>
+        </message>
+        <message>
+            <source>Run the program to the end or to a breakpoint (F5)</source>
+            <translation>끝이나 중단점까지 프로그램 실행(F5)</translation>
+        </message>
+        <message>
+            <source>Step</source>
+            <translation>단계</translation>
+        </message>
+        <message>
+            <source>Run one step (F10)</source>
+            <translation>한 단계 실행(F10)</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>중지</translation>
+        </message>
+        <message>
+            <source>Stop and start over (Shift+F5)</source>
+            <translation>멈추고 처음부터(Shift+F5)</translation>
+        </message>
+        <message>
+            <source>Breakpoint</source>
+            <translation>중단점</translation>
+        </message>
+        <message>
+            <source>Stop before the selected step (F9)</source>
+            <translation>선택한 단계 앞에서 멈춤(F9)</translation>
+        </message>
+        <message>
+            <source>Export Python…</source>
+            <translation>Python 내보내기…</translation>
+        </message>
+        <message>
+            <source>Save the program as a Python script</source>
+            <translation>프로그램을 Python 스크립트로 저장</translation>
+        </message>
+        <message>
+            <source>Blocks</source>
+            <translation>블록</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>변수</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>값</translation>
+        </message>
+        <message>
+            <source>What the program prints appears here.</source>
+            <translation>프로그램이 출력하는 내용이 여기에 나옵니다.</translation>
+        </message>
+        <message>
+            <source>Run</source>
+            <translation>실행</translation>
+        </message>
+        <message>
+            <source>Untitled Flow</source>
+            <translation>제목 없는 흐름</translation>
+        </message>
+        <message>
+            <source>Select and press Delete to remove this arrow</source>
+            <translation>선택하고 Delete를 누르면 이 화살표가 지워집니다</translation>
+        </message>
+        <message>
+            <source>Select a step to edit it.</source>
+            <translation>편집할 단계를 고르세요.</translation>
+        </message>
+        <message>
+            <source>a name, like total</source>
+            <translation>이름, 예: total</translation>
+        </message>
+        <message>
+            <source>an expression, like x + 1 or 'Hello ' + name</source>
+            <translation>식, 예: x + 1 또는 'Hello ' + name</translation>
+        </message>
+        <message>
+            <source>Condition</source>
+            <translation>조건</translation>
+        </message>
+        <message>
+            <source>The program starts here.</source>
+            <translation>프로그램이 여기서 시작합니다.</translation>
+        </message>
+        <message>
+            <source>The program stops here.</source>
+            <translation>프로그램이 여기서 끝납니다.</translation>
+        </message>
+        <message>
+            <source>Expressions are Python: numbers, 'text', True/False, variables, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</source>
+            <translation>식은 Python 문법입니다: 숫자, 'text', True/False, 변수, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</translation>
+        </message>
+        <message>
+            <source>This flow has no block shape: %1</source>
+            <translation>이 흐름은 블록 모양이 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>Add steps after Start to build the program.</source>
+            <translation>시작 뒤에 단계를 추가해 프로그램을 만드세요.</translation>
+        </message>
+        <message>
+            <source>Error: %1</source>
+            <translation>오류: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Stopped by an error after %n step(s)</source>
+            <translation>
+                <numerusform>%n단계 후 오류로 멈춤</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>Finished in %n step(s)</source>
+            <translation>
+                <numerusform>%n단계 만에 끝남</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>Paused before the highlighted step (%n step(s) so far)</source>
+            <translation>
+                <numerusform>강조된 단계 앞에서 멈춤(지금까지 %n단계)</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Flow</source>
+            <translation>흐름</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1을(를) 열지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>Save Flow</source>
+            <translation>흐름 저장</translation>
+        </message>
+        <message>
+            <source>RYTE Flow (*.ryflow)</source>
+            <translation>RYTE 흐름 (*.ryflow)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>%1을(를) 저장하지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>Export Python</source>
+            <translation>Python 내보내기</translation>
+        </message>
+        <message>
+            <source>This flow can't be written as Python: %1</source>
+            <translation>이 흐름은 Python으로 쓸 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>Python script (*.py)</source>
+            <translation>Python 스크립트 (*.py)</translation>
         </message>
     </context>
     <context>
@@ -11861,12 +12288,56 @@ Max: %4</source>
             <translation>Studio: Code Studio</translation>
         </message>
         <message>
+            <source>Ctrl+Alt+1</source>
+            <translation>Ctrl+Alt+1</translation>
+        </message>
+        <message>
             <source>Studio: Dev Studio</source>
             <translation>Studio: Dev Studio</translation>
         </message>
         <message>
+            <source>Ctrl+Alt+2</source>
+            <translation>Ctrl+Alt+2</translation>
+        </message>
+        <message>
             <source>Studio: Designer Studio</source>
             <translation>Studio: Designer Studio</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+3</source>
+            <translation>Ctrl+Alt+3</translation>
+        </message>
+        <message>
+            <source>Studio: Show Two Studios Side by Side…</source>
+            <translation>Studio: 두 Studio를 나란히 보기…</translation>
+        </message>
+        <message>
+            <source>Code Studio</source>
+            <translation>Code Studio</translation>
+        </message>
+        <message>
+            <source>Dev Studio</source>
+            <translation>Dev Studio</translation>
+        </message>
+        <message>
+            <source>Designer Studio</source>
+            <translation>Designer Studio</translation>
+        </message>
+        <message>
+            <source>Two Studios</source>
+            <translation>두 Studio</translation>
+        </message>
+        <message>
+            <source>Show beside this one:</source>
+            <translation>이 Studio 옆에 표시:</translation>
+        </message>
+        <message>
+            <source>Studio: Open Dev Studio in New Window</source>
+            <translation>Studio: 새 창에서 Dev Studio 열기</translation>
+        </message>
+        <message>
+            <source>Studio: Open Designer Studio in New Window</source>
+            <translation>Studio: 새 창에서 Designer Studio 열기</translation>
         </message>
         <message>
             <source>Dev Studio: New UI Design</source>
@@ -11891,6 +12362,46 @@ Max: %4</source>
         <message>
             <source>Open a UI design first</source>
             <translation>먼저 UI 디자인을 여세요</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Flow</source>
+            <translation>Dev Studio: 새 흐름</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export Flow as Python…</source>
+            <translation>Dev Studio: 흐름을 Python으로 내보내기…</translation>
+        </message>
+        <message>
+            <source>Open a flow first</source>
+            <translation>먼저 흐름을 여세요</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export React…</source>
+            <translation>Dev Studio: React 내보내기…</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Show Waveform</source>
+            <translation>Designer Studio: 파형 보기</translation>
+        </message>
+        <message>
+            <source>Show Waveform</source>
+            <translation>파형 보기</translation>
+        </message>
+        <message>
+            <source>Sounds (*.wav *.mp3 *.m4a *.aac *.flac *.ogg *.opus *.aiff)</source>
+            <translation>소리 (*.wav *.mp3 *.m4a *.aac *.flac *.ogg *.opus *.aiff)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Trim Sound or Video…</source>
+            <translation>Designer Studio: 소리나 영상 자르기…</translation>
+        </message>
+        <message>
+            <source>Trim Sound or Video</source>
+            <translation>소리나 영상 자르기</translation>
+        </message>
+        <message>
+            <source>Android: Devices and Logcat</source>
+            <translation>Android: 기기와 Logcat</translation>
         </message>
         <message>
             <source>Designer Studio: New Pixel Art…</source>
@@ -12030,6 +12541,65 @@ Max: %4</source>
         </message>
     </context>
     <context>
+        <name>ModelViewer</name>
+        <message>
+            <source>Reset View</source>
+            <translation>보기 초기화</translation>
+        </message>
+        <message>
+            <source>Back to the first view (double-click)</source>
+            <translation>처음 보기로 되돌리기(더블클릭)</translation>
+        </message>
+        <message>
+            <source>Wireframe</source>
+            <translation>와이어프레임</translation>
+        </message>
+        <message>
+            <source>Show the triangles' edges</source>
+            <translation>삼각형 모서리 보기</translation>
+        </message>
+        <message>
+            <source>Export PNG…</source>
+            <translation>PNG 내보내기…</translation>
+        </message>
+        <message>
+            <source>Save this view as a picture</source>
+            <translation>이 보기를 그림으로 저장</translation>
+        </message>
+        <message>
+            <source>Export PNG</source>
+            <translation>PNG 내보내기</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>PNG 이미지 (*.png)</translation>
+        </message>
+        <message>
+            <source>Could not save %1</source>
+            <translation>%1을(를) 저장할 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Could not read the model: %1</source>
+            <translation>모델을 읽지 못했습니다: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n triangle(s)</source>
+            <translation>
+                <numerusform>삼각형 %n개</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n vertex(es)</source>
+            <translation>
+                <numerusform>꼭짓점 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>shape only: materials and textures are not shown</source>
+            <translation>모양만: 재질과 텍스처는 보이지 않음</translation>
+        </message>
+    </context>
+    <context>
         <name>NewExtensionDialog</name>
         <message>
             <source>New Extension</source>
@@ -12086,6 +12656,65 @@ Max: %4</source>
         <message>
             <source>Creates %1 (ID %2).</source>
             <translation>%1을(를) 만듭니다 (ID %2).</translation>
+        </message>
+    </context>
+    <context>
+        <name>OfficeViewer</name>
+        <message>
+            <source>Export…</source>
+            <translation>내보내기…</translation>
+        </message>
+        <message>
+            <source>Save the contents as Markdown, HTML or CSV</source>
+            <translation>내용을 Markdown, HTML, CSV로 저장</translation>
+        </message>
+        <message>
+            <source>%1: only the first 5000 rows and 200 columns are shown</source>
+            <translation>%1: 처음 5000행, 200열만 표시합니다</translation>
+        </message>
+        <message>
+            <source>Values as stored: formulas show their last result, dates show as numbers.</source>
+            <translation>저장된 값 그대로: 수식은 마지막 결과를, 날짜는 숫자로 보여 줍니다.</translation>
+        </message>
+        <message>
+            <source>(no text)</source>
+            <translation>(텍스트 없음)</translation>
+        </message>
+        <message>
+            <source>Slide text only: layout, pictures and animations are not shown.</source>
+            <translation>슬라이드 텍스트만: 레이아웃, 그림, 애니메이션은 보이지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Read-only view. %1</source>
+            <translation>읽기 전용 보기. %1</translation>
+        </message>
+        <message>
+            <source>Could not read the file: %1</source>
+            <translation>파일을 읽지 못했습니다: %1</translation>
+        </message>
+        <message>
+            <source>Export Sheet</source>
+            <translation>시트 내보내기</translation>
+        </message>
+        <message>
+            <source>CSV (*.csv)</source>
+            <translation>CSV (*.csv)</translation>
+        </message>
+        <message>
+            <source>Export Slides</source>
+            <translation>슬라이드 내보내기</translation>
+        </message>
+        <message>
+            <source>Markdown (*.md)</source>
+            <translation>Markdown (*.md)</translation>
+        </message>
+        <message>
+            <source>Export Document</source>
+            <translation>문서 내보내기</translation>
+        </message>
+        <message>
+            <source>Markdown (*.md);;HTML (*.html)</source>
+            <translation>Markdown (*.md);;HTML (*.html)</translation>
         </message>
     </context>
     <context>
@@ -12287,6 +12916,14 @@ Max: %4</source>
             <translation>픽셀 그리기 (B), 오른쪽 버튼은 지우기</translation>
         </message>
         <message>
+            <source>Brush</source>
+            <translation>브러시</translation>
+        </message>
+        <message>
+            <source>Soft, anti-aliased painting (P); a pen's pressure sets the size</source>
+            <translation>부드럽고 매끄러운 칠하기(P), 펜 압력으로 크기 조절</translation>
+        </message>
+        <message>
             <source>Eraser</source>
             <translation>지우개</translation>
         </message>
@@ -12319,14 +12956,6 @@ Max: %4</source>
             <translation>캔버스에서 색 가져오기 (I)</translation>
         </message>
         <message>
-            <source>Select</source>
-            <translation>SELECT</translation>
-        </message>
-        <message>
-            <source>Drag a rectangle to select (M); a click clears it</source>
-            <translation>드래그해서 사각형 선택(M), 클릭하면 해제</translation>
-        </message>
-        <message>
             <source>Move</source>
             <translation>이동</translation>
         </message>
@@ -12341,6 +12970,22 @@ Max: %4</source>
         <message>
             <source>Brush size; with a pen, pressure makes it thinner</source>
             <translation>브러시 크기. 펜을 쓰면 압력에 따라 가늘어집니다</translation>
+        </message>
+        <message>
+            <source>Tolerance </source>
+            <translation>허용 오차 </translation>
+        </message>
+        <message>
+            <source>Magic wand: how far a colour may differ (0 = the same colour only)</source>
+            <translation>마법봉: 색이 얼마나 달라도 되는지(0 = 같은 색만)</translation>
+        </message>
+        <message>
+            <source>Contiguous</source>
+            <translation>연속</translation>
+        </message>
+        <message>
+            <source>Magic wand: only pixels touching the one clicked</source>
+            <translation>마법봉: 클릭한 픽셀과 이어진 픽셀만</translation>
         </message>
         <message>
             <source>Colour</source>
@@ -12407,6 +13052,14 @@ Max: %4</source>
             <translation>Ctrl+Shift+A</translation>
         </message>
         <message>
+            <source>Invert Selection</source>
+            <translation>선택 반전</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+I</source>
+            <translation>Ctrl+Shift+I</translation>
+        </message>
+        <message>
             <source>Copy</source>
             <translation>복사</translation>
         </message>
@@ -12433,10 +13086,6 @@ Max: %4</source>
         <message>
             <source>Rotate 90° Clockwise</source>
             <translation>시계 방향으로 90° 회전</translation>
-        </message>
-        <message>
-            <source>Rotating needs a square selection (or a square canvas).</source>
-            <translation>회전하려면 정사각형 선택 영역(또는 정사각형 캔버스)이 필요합니다.</translation>
         </message>
         <message>
             <source>Canvas Size…</source>
@@ -12595,6 +13244,46 @@ Max: %4</source>
             <translation>붙여 넣은 그림(%1×%2)이 캔버스보다 커서 들어가는 부분만 붙여 넣었습니다. 전부 넣으려면 먼저 편집 › 캔버스 크기…를 쓰세요.</translation>
         </message>
         <message>
+            <source>Adjust Colours</source>
+            <translation>색 보정</translation>
+        </message>
+        <message>
+            <source>Brightness</source>
+            <translation>밝기</translation>
+        </message>
+        <message>
+            <source>Contrast</source>
+            <translation>대비</translation>
+        </message>
+        <message>
+            <source>Saturation</source>
+            <translation>채도</translation>
+        </message>
+        <message>
+            <source>Transform</source>
+            <translation>변환</translation>
+        </message>
+        <message>
+            <source>Smooth (blends pixels; off keeps pixel art sharp)</source>
+            <translation>부드럽게(픽셀을 섞음, 끄면 픽셀 아트가 선명)</translation>
+        </message>
+        <message>
+            <source>Scale</source>
+            <translation>배율</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>회전</translation>
+        </message>
+        <message>
+            <source>Load Palette</source>
+            <translation>팔레트 불러오기</translation>
+        </message>
+        <message>
+            <source>Palettes (*.gpl *.pal *.hex *.txt)</source>
+            <translation>팔레트 (*.gpl *.pal *.hex *.txt)</translation>
+        </message>
+        <message>
             <source>Canvas Size</source>
             <translation>캔버스 크기</translation>
         </message>
@@ -12655,6 +13344,70 @@ Max: %4</source>
             <translation>레이어 %1</translation>
         </message>
         <message>
+            <source>Box Select</source>
+            <translation>사각형 선택</translation>
+        </message>
+        <message>
+            <source>Drag a rectangle to select (M); a click clears it; Shift adds</source>
+            <translation>사각형을 드래그해 선택(M), 클릭하면 해제, Shift로 추가</translation>
+        </message>
+        <message>
+            <source>Lasso</source>
+            <translation>올가미</translation>
+        </message>
+        <message>
+            <source>Draw around the pixels to select (Q); Shift adds</source>
+            <translation>선택할 픽셀을 둘러 그리세요(Q), Shift로 추가</translation>
+        </message>
+        <message>
+            <source>Wand</source>
+            <translation>마법봉</translation>
+        </message>
+        <message>
+            <source>Select the area of one colour (W), within the tolerance; Shift adds</source>
+            <translation>한 색의 영역을 선택(W), 허용 오차 이내, Shift로 추가</translation>
+        </message>
+        <message>
+            <source>Transform…</source>
+            <translation>변형…</translation>
+        </message>
+        <message>
+            <source>Ctrl+T</source>
+            <translation>Ctrl+T</translation>
+        </message>
+        <message>
+            <source>Adjust Colours…</source>
+            <translation>색 보정…</translation>
+        </message>
+        <message>
+            <source>Invert Colours</source>
+            <translation>색 반전</translation>
+        </message>
+        <message>
+            <source>Grayscale</source>
+            <translation>흑백</translation>
+        </message>
+        <message>
+            <source>Blur…</source>
+            <translation>흐리게…</translation>
+        </message>
+        <message>
+            <source>Blur</source>
+            <translation>흐리게</translation>
+        </message>
+        <message>
+            <source>Radius (pixels):</source>
+            <translation>반경(픽셀):</translation>
+        </message>
+        <message>
+            <source>Load Palette…</source>
+            <translation>팔레트 불러오기…</translation>
+        </message>
+        <message>
+            <source>Reset Palette</source>
+            <translation>팔레트 초기화</translation>
+        </message>
+        <message>
             <source>Could not save %1: %2</source>
             <translation>%1을(를) 저장하지 못했습니다: %2</translation>
         </message>
@@ -12667,6 +13420,10 @@ Max: %4</source>
             <translation>Pixel Studio, 레이어와 프레임 (*.rypix)</translation>
         </message>
         <message>
+            <source>A GIF keeps every frame but merges the visible layers into one. Save the layers as a .rypix file instead?</source>
+            <translation>GIF는 모든 프레임을 유지하지만 보이는 레이어를 하나로 합칩니다. 대신 레이어를 .rypix 파일로 저장할까요?</translation>
+        </message>
+        <message>
             <source>A PNG keeps only the visible layers of frame %1, flattened. Save the layers and frames as a .rypix file instead?</source>
             <translation>PNG에는 프레임 %1의 보이는 레이어만 합쳐서 저장됩니다. 대신 레이어와 프레임을 .rypix 파일로 저장할까요?</translation>
         </message>
@@ -12677,6 +13434,10 @@ Max: %4</source>
         <message>
             <source>Flatten to PNG</source>
             <translation>PNG로 합치기</translation>
+        </message>
+        <message>
+            <source>Merge Layers into GIF</source>
+            <translation>레이어를 합쳐 GIF로</translation>
         </message>
         <message>
             <source>%1×%2 px · zoom %3×</source>
@@ -13138,12 +13899,40 @@ Requires %1</source>
             <translation>손상 검사</translation>
         </message>
         <message>
+            <source>Undo AI Change</source>
+            <translation>AI 변경 되돌리기</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>백업</translation>
+        </message>
+        <message>
+            <source>Back Up…</source>
+            <translation>백업…</translation>
+        </message>
+        <message>
+            <source>Bring Back from Backup…</source>
+            <translation>백업에서 가져오기…</translation>
+        </message>
+        <message>
             <source>File</source>
             <translation>파일</translation>
         </message>
         <message>
             <source>Change since the snapshot</source>
             <translation>스냅샷 이후 변경</translation>
+        </message>
+        <message>
+            <source>%1 (before ↔ after the AI)</source>
+            <translation>%1 (AI 전 ↔ 후)</translation>
+        </message>
+        <message>
+            <source>Before</source>
+            <translation>전</translation>
+        </message>
+        <message>
+            <source>After</source>
+            <translation>후</translation>
         </message>
         <message>
             <source>%1 (snapshot ↔ now)</source>
@@ -13168,12 +13957,44 @@ Requires %1</source>
             </translation>
         </message>
         <message>
+            <source>AI rewrote</source>
+            <translation>AI가 다시 씀</translation>
+        </message>
+        <message>
+            <source>AI created</source>
+            <translation>AI가 만듦</translation>
+        </message>
+        <message>
+            <source>AI edited</source>
+            <translation>AI가 수정</translation>
+        </message>
+        <message>
+            <source>AI deleted</source>
+            <translation>AI가 삭제</translation>
+        </message>
+        <message>
+            <source>undone</source>
+            <translation>실행 취소됨</translation>
+        </message>
+        <message>
             <source>No snapshots yet: Create Checkpoint saves the project as it is now.</source>
             <translation>아직 스냅샷이 없습니다. 체크포인트 만들기로 지금 상태의 프로젝트를 저장하세요.</translation>
         </message>
         <message>
             <source>Reading the project…</source>
             <translation>프로젝트를 읽는 중…</translation>
+        </message>
+        <message>
+            <source>double-click for the change; Undo AI Change puts it back</source>
+            <translation>더블클릭하면 변경 내용, AI 변경 되돌리기로 원래대로</translation>
+        </message>
+        <message>
+            <source>too large to keep: cannot be undone</source>
+            <translation>너무 커서 보관 안 함: 되돌릴 수 없음</translation>
+        </message>
+        <message>
+            <source>From the AI chat “%1”</source>
+            <translation>AI 채팅 “%1”에서</translation>
         </message>
         <message>
             <source>changed</source>
@@ -13194,6 +14015,50 @@ Requires %1</source>
         <message>
             <source>%1 changed, %2 deleted, %3 new</source>
             <translation>%1개 변경, %2개 삭제, %3개 새로 생김</translation>
+        </message>
+        <message>
+            <source>Put %1 back as it was before the AI changed it?</source>
+            <translation>%1을(를) AI가 바꾸기 전으로 되돌릴까요?</translation>
+        </message>
+        <message>
+            <source>%1 was changed again after the AI. Undo anyway and lose those later changes?</source>
+            <translation>%1은(는) AI 이후에 다시 바뀌었습니다. 그래도 되돌려서 이후 변경을 버릴까요?</translation>
+        </message>
+        <message>
+            <source>Undid the AI change to %1</source>
+            <translation>%1의 AI 변경을 되돌렸습니다</translation>
+        </message>
+        <message>
+            <source>Back Up Snapshots To</source>
+            <translation>스냅샷 백업 위치</translation>
+        </message>
+        <message>
+            <source>Backing up…</source>
+            <translation>백업 중…</translation>
+        </message>
+        <message>
+            <source>Backed up to %1: %2 new snapshot(s), %3 new file(s).</source>
+            <translation>%1에 백업함: 새 스냅샷 %2개, 새 파일 %3개.</translation>
+        </message>
+        <message>
+            <source>Backup failed: %1</source>
+            <translation>백업 실패: %1</translation>
+        </message>
+        <message>
+            <source>Bring Back Snapshots From</source>
+            <translation>스냅샷을 가져올 위치</translation>
+        </message>
+        <message>
+            <source>Checking the backup…</source>
+            <translation>백업 확인 중…</translation>
+        </message>
+        <message>
+            <source>Brought back %1 snapshot(s). Damaged or incomplete ones were left out.</source>
+            <translation>스냅샷 %1개를 가져왔습니다. 손상되었거나 불완전한 것은 제외했습니다.</translation>
+        </message>
+        <message>
+            <source>Could not read the backup: %1</source>
+            <translation>백업을 읽지 못했습니다: %1</translation>
         </message>
         <message>
             <source>Create Checkpoint</source>
@@ -16463,6 +17328,22 @@ alice@example.com, bob@test.com
         <message>
             <source>A project bigger than this is not snapshotted.</source>
             <translation>이보다 큰 프로젝트는 스냅샷을 만들지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Snapshot Backup Folder</source>
+            <translation>스냅샷 백업 폴더</translation>
+        </message>
+        <message>
+            <source>After each automatic snapshot, new snapshots are copied here (a cloud-synced folder such as iCloud Drive, Dropbox or OneDrive, a network share or a disk). Empty: no backup. Recovery Center › Back Up… chooses it.</source>
+            <translation>자동 스냅샷을 만들 때마다 새 스냅샷을 이 폴더로 복사합니다(iCloud Drive, Dropbox, OneDrive 같은 클라우드 동기화 폴더, 네트워크 공유, 디스크). 비우면 백업하지 않습니다. 복구 센터 › 백업…에서 고를 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Studio Follows the File</source>
+            <translation>파일에 따라 Studio 전환</translation>
+        </message>
+        <message>
+            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio, and a UI design or flow to the Dev Studio. Off: everything opens in the Code Studio.</source>
+            <translation>그림, 글꼴, 소리, 영상, 3D 모델, 도면을 열면 Designer Studio로, UI 디자인이나 흐름을 열면 Dev Studio로 바뀝니다. 끄면 모두 Code Studio에서 열립니다.</translation>
         </message>
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
@@ -20507,12 +21388,12 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
     <context>
         <name>StudioHome</name>
         <message>
-            <source>Build screens visually. More tools (blocks, nodes, game scenes) come in later versions.</source>
-            <translation>화면을 눈으로 보며 만듭니다. 블록, 노드, 게임 씬 같은 도구는 다음 버전에 추가됩니다.</translation>
+            <source>Build screens visually and draw programs as flows that run here and export to Python.</source>
+            <translation>화면을 눈으로 보며 만들고, 프로그램을 흐름으로 그려 여기서 실행하고 Python으로 내보냅니다.</translation>
         </message>
         <message>
-            <source>Draw and edit. More editors (painting, image, audio, video, 3D, documents) come in later versions.</source>
-            <translation>그리고 편집합니다. 그림, 이미지, 오디오, 영상, 3D, 문서 편집기는 다음 버전에 추가됩니다.</translation>
+            <source>Pixel art and painting, sound and video trimming; 3D models (.obj, .stl, .ply), CAD drawings (.dxf) and documents (.docx, .hwp, .hwpx, .xlsx, .pptx) open for viewing and export.</source>
+            <translation>픽셀 아트와 그리기, 소리·영상 자르기. 3D 모델(.obj, .stl, .ply), CAD 도면(.dxf), 문서(.docx, .hwp, .hwpx, .xlsx, .pptx)를 열어 보고 내보낼 수 있습니다.</translation>
         </message>
         <message>
             <source>New UI Design</source>
@@ -20523,12 +21404,24 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>UI 디자인 열기 (.ryui)…</translation>
         </message>
         <message>
+            <source>New Flow (visual program)</source>
+            <translation>새 흐름(시각적 프로그램)</translation>
+        </message>
+        <message>
             <source>New Pixel Art</source>
             <translation>새 픽셀 아트</translation>
         </message>
         <message>
             <source>Open Image in Pixel Studio…</source>
             <translation>Pixel Studio에서 이미지 열기…</translation>
+        </message>
+        <message>
+            <source>Show a Sound's Waveform…</source>
+            <translation>소리 파형 보기…</translation>
+        </message>
+        <message>
+            <source>Trim Sound or Video…</source>
+            <translation>소리 또는 영상 자르기…</translation>
         </message>
         <message>
             <source>Dev Studio</source>
@@ -21809,6 +22702,14 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>화면을 Qt Quick(QML) 파일로 저장(고정 포함)</translation>
         </message>
         <message>
+            <source>Export React…</source>
+            <translation>React 내보내기…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a React component (JSX)</source>
+            <translation>화면을 React 컴포넌트(JSX)로 저장</translation>
+        </message>
+        <message>
             <source>Align</source>
             <translation>정렬</translation>
         </message>
@@ -21883,6 +22784,22 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         <message>
             <source>Columns:</source>
             <translation>열 수:</translation>
+        </message>
+        <message>
+            <source>Group into Row Container</source>
+            <translation>가로 컨테이너로 묶기</translation>
+        </message>
+        <message>
+            <source>Group into Column Container</source>
+            <translation>세로 컨테이너로 묶기</translation>
+        </message>
+        <message>
+            <source>Group into Wrapping Container</source>
+            <translation>줄바꿈 컨테이너로 묶기</translation>
+        </message>
+        <message>
+            <source>Take Out of Container</source>
+            <translation>컨테이너에서 꺼내기</translation>
         </message>
         <message>
             <source>Left</source>
@@ -22005,6 +22922,42 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>고정 (세로)</translation>
         </message>
         <message>
+            <source>Row</source>
+            <translation>가로</translation>
+        </message>
+        <message>
+            <source>Column</source>
+            <translation>세로</translation>
+        </message>
+        <message>
+            <source>Wrap</source>
+            <translation>줄바꿈</translation>
+        </message>
+        <message>
+            <source>How this element places the elements inside it</source>
+            <translation>이 요소가 안에 든 요소를 배치하는 방식</translation>
+        </message>
+        <message>
+            <source>Another screen (.ryui in the same folder) that a click opens in Preview and in the exported HTML, React and QML</source>
+            <translation>클릭하면 열리는 다른 화면(같은 폴더의 .ryui). 미리 보기와 내보낸 HTML, React, QML에서 동작합니다</translation>
+        </message>
+        <message>
+            <source>Layout of children</source>
+            <translation>안쪽 요소 배치</translation>
+        </message>
+        <message>
+            <source>Gap</source>
+            <translation>간격</translation>
+        </message>
+        <message>
+            <source>Padding</source>
+            <translation>안쪽 여백</translation>
+        </message>
+        <message>
+            <source>On click, go to</source>
+            <translation>클릭하면 이동</translation>
+        </message>
+        <message>
             <source>Colour</source>
             <translation>색</translation>
         </message>
@@ -22057,6 +23010,22 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>추가…</translation>
         </message>
         <message>
+            <source>(nothing)</source>
+            <translation>(없음)</translation>
+        </message>
+        <message>
+            <source>%1 (missing)</source>
+            <translation>%1 (없음)</translation>
+        </message>
+        <message>
+            <source>Export React</source>
+            <translation>React 내보내기</translation>
+        </message>
+        <message>
+            <source>React component (*.jsx)</source>
+            <translation>React 컴포넌트 (*.jsx)</translation>
+        </message>
+        <message>
             <source>Export QML</source>
             <translation>QML 내보내기</translation>
         </message>
@@ -22083,6 +23052,108 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         <message>
             <source>Could not save %1: %2</source>
             <translation>%1을(를) 저장하지 못했습니다: %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>Viewers</name>
+        <message>
+            <source>Export</source>
+            <translation>내보내기</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>%1을(를) 저장하지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>Trim</source>
+            <translation>자르기</translation>
+        </message>
+        <message>
+            <source>Cutting %1 needs ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg). WAV files are cut by RYTE itself.</source>
+            <translation>%1을(를) 자르려면 ffmpeg가 필요합니다(brew install ffmpeg, winget install ffmpeg, apt install ffmpeg). WAV 파일은 RYTE가 직접 자릅니다.</translation>
+        </message>
+        <message>
+            <source>Trim %1</source>
+            <translation>%1 자르기</translation>
+        </message>
+        <message>
+            <source>to the end, like 1:30.5</source>
+            <translation>끝까지, 예: 1:30.5</translation>
+        </message>
+        <message>
+            <source>Exact cut (re-encodes; slower). Off: cuts at the nearest keyframe without quality loss.</source>
+            <translation>정확히 자르기(다시 인코딩, 느림). 끄면 가장 가까운 키프레임에서 화질 손실 없이 자릅니다.</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>시작</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>끝</translation>
+        </message>
+        <message>
+            <source>The times are not valid (use 62.5, 1:02.5 or 0:01:02.5; the end after the start).</source>
+            <translation>시간이 올바르지 않습니다(62.5, 1:02.5, 0:01:02.5 형식, 끝은 시작보다 뒤).</translation>
+        </message>
+        <message>
+            <source>Save the Part As</source>
+            <translation>구간 저장 위치</translation>
+        </message>
+        <message>
+            <source>Choose a different file: the original is kept.</source>
+            <translation>다른 파일을 고르세요. 원본은 그대로 둡니다.</translation>
+        </message>
+        <message>
+            <source>Cutting with ffmpeg…</source>
+            <translation>ffmpeg로 자르는 중…</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>취소</translation>
+        </message>
+        <message>
+            <source>ffmpeg failed: %1</source>
+            <translation>ffmpeg 실패: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>WaveformView</name>
+        <message>
+            <source>Cut Out Selection…</source>
+            <translation>선택 구간 잘라 내기…</translation>
+        </message>
+        <message>
+            <source>Save the chosen part as a new file</source>
+            <translation>고른 구간을 새 파일로 저장</translation>
+        </message>
+        <message>
+            <source>Selected %1 – %2 (%3)</source>
+            <translation>%1 – %2 선택(%3)</translation>
+        </message>
+        <message>
+            <source>%1 (waveform)</source>
+            <translation>%1 (파형)</translation>
+        </message>
+        <message>
+            <source>%1 long · drag across the waveform to choose a part</source>
+            <translation>길이 %1 · 파형을 드래그해 구간을 고르세요</translation>
+        </message>
+        <message>
+            <source>Could not read the sound: %1</source>
+            <translation>소리를 읽지 못했습니다: %1</translation>
+        </message>
+        <message>
+            <source>Other formats than WAV need ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</source>
+            <translation>WAV가 아닌 형식은 ffmpeg가 필요합니다(brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</translation>
+        </message>
+        <message>
+            <source>Reading the sound with ffmpeg…</source>
+            <translation>ffmpeg로 소리를 읽는 중…</translation>
+        </message>
+        <message>
+            <source>ffmpeg could not read it: %1</source>
+            <translation>ffmpeg가 읽지 못했습니다: %1</translation>
         </message>
     </context>
     <context>
@@ -22273,6 +23344,10 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         <message>
             <source>Open a new window instead of using the running one</source>
             <translation>실행 중인 창 대신 새 창 열기</translation>
+        </message>
+        <message>
+            <source>Start in a Studio: code, dev or designer</source>
+            <translation>Studio로 시작: code, dev, designer</translation>
         </message>
         <message>
             <source>Install an extension (.rytex / .vsix file or folder), then exit</source>

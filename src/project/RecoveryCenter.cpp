@@ -1,16 +1,21 @@
 #include "project/RecoveryCenter.h"
 
+#include "ai/AiActions.h"
 #include "core/Settings.h"
+
+#include <QFileDialog>
 
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QCryptographicHash>
 #include <QFutureWatcher>
 #include <QHBoxLayout>
 #include <QHeaderView>
 #include <QInputDialog>
 #include <QLabel>
 #include <QListWidget>
+#include <QMenu>
 #include <QLocale>
 #include <QMessageBox>
 #include <QPointer>
@@ -68,6 +73,13 @@ RecoveryCenter::RecoveryCenter(const QString &root, QWidget *parent)
 	QPushButton *restoreAll = button(tr("Restore Whole Project"));
 	QPushButton *remove = button(tr("Delete Snapshot"));
 	QPushButton *check = button(tr("Check for Damage"));
+	QPushButton *undoAi = button(tr("Undo AI Change"));
+	QPushButton *backupButton = button(tr("Backup"));
+	auto *backupMenu = new QMenu(backupButton);
+	QAction *backupAction = backupMenu->addAction(tr("Back Up…"));
+	QAction *importAction = backupMenu->addAction(tr("Bring Back from Backup…"));
+	backupButton->setMenu(backupMenu);
+	m_aiButton = undoAi;
 	bar->addStretch(1);
 	m_status = new QLabel(this);
 	m_status->setObjectName(QStringLiteral("Muted"));
@@ -90,7 +102,20 @@ RecoveryCenter::RecoveryCenter(const QString &root, QWidget *parent)
 	connect(restoreAll, &QPushButton::clicked, this, [this] { restoreSelected(true); });
 	connect(remove, &QPushButton::clicked, this, &RecoveryCenter::deleteSnapshot);
 	connect(check, &QPushButton::clicked, this, &RecoveryCenter::runVerify);
+	connect(undoAi, &QPushButton::clicked, this, &RecoveryCenter::undoAiChange);
+	connect(backupAction, &QAction::triggered, this, [this] { backupTo(QString()); });
+	connect(importAction, &QAction::triggered, this, &RecoveryCenter::importFromBackup);
+	// The AI chat's own record of what it changed shows up here as it happens.
+	connect(&AiActionLog::instance(), &AiActionLog::changed, this, [this] { refresh(); });
 	connect(m_changes, &QTreeWidget::itemDoubleClicked, this, [this](QTreeWidgetItem *item) {
+		if (isAiSelected()) {
+			const auto a = AiActionLog::instance().action(selectedId());
+			if (a) {
+				emit diffRequested(tr("%1 (before ↔ after the AI)").arg(QFileInfo(a->path).fileName()), tr("Before"), QString::fromUtf8(a->before), a->path,
+					tr("After"), QString::fromUtf8(a->after));
+			}
+			return;
+		}
 		Snapshots::Snapshot s;
 		if (!Snapshots::load(m_root, selectedId(), &s)) {
 			return;
@@ -128,14 +153,40 @@ void RecoveryCenter::refresh()
 	const QString keep = selectedId();
 	m_snapshots->clear();
 	const QLocale locale;
+	// One timeline: snapshots and the files the AI chat changed in this project, newest first.
+	struct Entry {
+		QDateTime time;
+		QString text;
+		QString id;
+		bool ai = false;
+	};
+	QList<Entry> entries;
 	for (const Snapshots::Snapshot &s : Snapshots::list(m_root)) {
-		auto *item = new QListWidgetItem(QStringLiteral("%1\n%2 · %3 · %4")
-											 .arg(s.name, locale.toString(s.time, QLocale::ShortFormat))
-											 .arg(s.automatic ? tr("automatic") : tr("checkpoint"))
-											 .arg(tr("%n file(s)", nullptr, int(s.files.size())) + QStringLiteral(", ") + locale.formattedDataSize(s.totalSize())),
-			m_snapshots);
-		item->setData(Qt::UserRole, s.id);
-		if (s.id == keep) {
+		entries << Entry { s.time, QStringLiteral("%1\n%2 · %3 · %4")
+									   .arg(s.name, locale.toString(s.time, QLocale::ShortFormat))
+									   .arg(s.automatic ? tr("automatic") : tr("checkpoint"))
+									   .arg(tr("%n file(s)", nullptr, int(s.files.size())) + QStringLiteral(", ") + locale.formattedDataSize(s.totalSize())),
+			s.id, false };
+	}
+	const QString prefix = QDir::cleanPath(m_root) + QLatin1Char('/');
+	for (const AiActionLog::Action &a : AiActionLog::instance().allActions()) {
+		if (!a.isFile() || !QDir::cleanPath(a.path).startsWith(prefix)) {
+			continue;
+		}
+		const QString what = a.kind == AiActionLog::Kind::Write ? (a.existed ? tr("AI rewrote") : tr("AI created"))
+			: a.kind == AiActionLog::Kind::Edit																	  ? tr("AI edited")
+																												  : tr("AI deleted");
+		entries << Entry { a.time, QStringLiteral("✦ %1 %2\n%3 · %4%5")
+									   .arg(what, QDir(m_root).relativeFilePath(a.path), locale.toString(a.time, QLocale::ShortFormat), a.chatTitle,
+										   a.reverted ? QStringLiteral(" · ") + tr("undone") : QString()),
+			a.id, true };
+	}
+	std::sort(entries.begin(), entries.end(), [](const Entry &a, const Entry &b) { return a.time > b.time; });
+	for (const Entry &e : std::as_const(entries)) {
+		auto *item = new QListWidgetItem(e.text, m_snapshots);
+		item->setData(Qt::UserRole, e.id);
+		item->setData(Qt::UserRole + 1, e.ai);
+		if (e.id == keep) {
 			m_snapshots->setCurrentItem(item);
 		}
 	}
@@ -158,9 +209,27 @@ void RecoveryCenter::refresh()
 	});
 }
 
+bool RecoveryCenter::isAiSelected() const
+{
+	QListWidgetItem *item = m_snapshots->currentItem();
+	return item && item->data(Qt::UserRole + 1).toBool();
+}
+
 void RecoveryCenter::showChanges()
 {
 	m_changes->clear();
+	m_aiButton->setEnabled(isAiSelected());
+	if (isAiSelected()) {
+		const auto a = AiActionLog::instance().action(selectedId());
+		if (a) {
+			auto *item = new QTreeWidgetItem(m_changes, { QDir(m_root).relativeFilePath(a->path),
+															a->reverted ? tr("undone") : a->revertible() ? tr("double-click for the change; Undo AI Change puts it back")
+																										  : tr("too large to keep: cannot be undone") });
+			item->setData(0, Qt::UserRole, false);
+		}
+		m_status->setText(a ? tr("From the AI chat \u201c%1\u201d").arg(a->chatTitle) : QString());
+		return;
+	}
 	Snapshots::Snapshot s;
 	if (!Snapshots::load(m_root, selectedId(), &s)) {
 		m_status->setText(tr("No snapshots yet: Create Checkpoint saves the project as it is now."));
@@ -179,6 +248,88 @@ void RecoveryCenter::showChanges()
 	m_changes->resizeColumnToContents(0);
 	m_status->setText(d.changed.isEmpty() && d.removed.isEmpty() && d.added.isEmpty() ? tr("The project is the same as this snapshot.")
 																					   : tr("%1 changed, %2 deleted, %3 new").arg(d.changed.size()).arg(d.removed.size()).arg(d.added.size()));
+}
+
+void RecoveryCenter::undoAiChange()
+{
+	const auto a = AiActionLog::instance().action(selectedId());
+	if (!a || !a->revertible()) {
+		return;
+	}
+	if (QMessageBox::question(this, tr("Undo AI Change"), tr("Put %1 back as it was before the AI changed it?").arg(QDir(m_root).relativeFilePath(a->path)),
+			QMessageBox::Yes | QMessageBox::No, QMessageBox::No)
+		!= QMessageBox::Yes) {
+		return;
+	}
+	bool conflict = false;
+	QString error;
+	if (!AiActionLog::instance().revert(a->id, false, &conflict, &error) && conflict) {
+		// Changed again since: only with an explicit yes.
+		if (QMessageBox::warning(this, tr("Undo AI Change"), tr("%1 was changed again after the AI. Undo anyway and lose those later changes?").arg(QFileInfo(a->path).fileName()),
+				QMessageBox::Yes | QMessageBox::No, QMessageBox::No)
+			!= QMessageBox::Yes) {
+			return;
+		}
+		error.clear();
+		AiActionLog::instance().revert(a->id, true, &conflict, &error);
+	}
+	emit message(error.isEmpty() ? tr("Undid the AI change to %1").arg(QFileInfo(a->path).fileName()) : error, !error.isEmpty());
+	refresh();
+}
+
+void RecoveryCenter::backupTo(const QString &given)
+{
+	QString folder = given.isEmpty() ? Settings::stringValue("snapshots.backupFolder") : given;
+	if (given.isEmpty()) {
+		folder = QFileDialog::getExistingDirectory(this, tr("Back Up Snapshots To"), folder.isEmpty() ? QDir::homePath() : folder);
+		if (folder.isEmpty()) {
+			return;
+		}
+		Settings::setValue(QStringLiteral("snapshots.backupFolder"), folder);
+	}
+	const QString root = m_root;
+	const QString target = backupFolderFor(root, folder);
+	setBusy(true, tr("Backing up…"));
+	QPointer<RecoveryCenter> self(this);
+	runAsync<Snapshots::BackupResult>(this, [root, target] { return Snapshots::backup(root, target); }, [self, target](const Snapshots::BackupResult &r) {
+		if (!self) {
+			return;
+		}
+		self->setBusy(false);
+		emit self->message(r.ok ? tr("Backed up to %1: %2 new snapshot(s), %3 new file(s).").arg(QDir::toNativeSeparators(target)).arg(r.snapshots).arg(r.objects)
+								: tr("Backup failed: %1").arg(r.error),
+			!r.ok);
+	});
+}
+
+QString RecoveryCenter::backupFolderFor(const QString &root, const QString &folder)
+{
+	// One subfolder per project, so one backup folder serves them all.
+	const QString name = QFileInfo(root).fileName();
+	const QString tag = QString::fromLatin1(QCryptographicHash::hash(QDir::cleanPath(root).toUtf8(), QCryptographicHash::Sha256).toHex().left(8));
+	return QDir(folder).filePath(QStringLiteral("RYTE Snapshots/%1-%2").arg(name, tag));
+}
+
+void RecoveryCenter::importFromBackup()
+{
+	const QString start = Settings::stringValue("snapshots.backupFolder");
+	const QString folder = QFileDialog::getExistingDirectory(this, tr("Bring Back Snapshots From"),
+		start.isEmpty() ? QDir::homePath() : (QFileInfo::exists(backupFolderFor(m_root, start)) ? backupFolderFor(m_root, start) : start));
+	if (folder.isEmpty()) {
+		return;
+	}
+	const QString root = m_root;
+	setBusy(true, tr("Checking the backup…"));
+	QPointer<RecoveryCenter> self(this);
+	runAsync<Snapshots::BackupResult>(this, [root, folder] { return Snapshots::importBackup(root, folder); }, [self](const Snapshots::BackupResult &r) {
+		if (!self) {
+			return;
+		}
+		self->setBusy(false);
+		emit self->message(r.ok ? tr("Brought back %1 snapshot(s). Damaged or incomplete ones were left out.").arg(r.snapshots) : tr("Could not read the backup: %1").arg(r.error),
+			!r.ok);
+		self->refresh();
+	});
 }
 
 void RecoveryCenter::createCheckpoint()
@@ -218,6 +369,10 @@ void RecoveryCenter::createCheckpoint()
 
 void RecoveryCenter::restoreSelected(bool all)
 {
+	if (isAiSelected()) {
+		undoAiChange();
+		return;
+	}
 	Snapshots::Snapshot s;
 	if (!Snapshots::load(m_root, selectedId(), &s)) {
 		return;

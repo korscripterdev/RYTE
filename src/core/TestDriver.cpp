@@ -21,6 +21,8 @@
 #include <QPlainTextEdit>
 #include <QTextBlock>
 #include <QTimer>
+#include <QPointingDevice>
+#include <QTabletEvent>
 #include <QWheelEvent>
 #include <QWidget>
 
@@ -147,6 +149,22 @@ void run(QWidget *window, QStringList lines)
 			const QPointF local = target->mapFrom(window, pos);
 			QWheelEvent wheel(local, window->mapToGlobal(pos), QPoint(), QPoint(0, parts.value(2).toInt()), Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
 			QApplication::sendEvent(target, &wheel);
+		} else if (cmd == QLatin1String("tablet")) {
+			// "tablet press|move|release x y pressure": a pen, as a drawing tablet sends it.
+			static QPointingDevice pen(QStringLiteral("RYTE test pen"), 4242, QInputDevice::DeviceType::Stylus, QPointingDevice::PointerType::Pen,
+				QInputDevice::Capability::Position | QInputDevice::Capability::Pressure, 1, 3);
+			const QStringList parts = arg.split(QLatin1Char(' '));
+			const QString phase = parts.value(0);
+			const QPoint pos(parts.value(1).toInt(), parts.value(2).toInt());
+			const qreal pressure = parts.value(3).toDouble();
+			QWidget *target = window->childAt(pos);
+			if (target) {
+				const QEvent::Type type = phase == QLatin1String("press") ? QEvent::TabletPress : phase == QLatin1String("release") ? QEvent::TabletRelease : QEvent::TabletMove;
+				const Qt::MouseButtons buttons = type == QEvent::TabletRelease ? Qt::NoButton : Qt::LeftButton;
+				QTabletEvent event(type, &pen, target->mapFrom(window, pos), window->mapToGlobal(pos), pressure, 0, 0, 0, 0, 0, Qt::NoModifier,
+					type == QEvent::TabletMove ? Qt::NoButton : Qt::LeftButton, buttons);
+				QApplication::sendEvent(target, &event);
+			}
 		} else if (cmd == QLatin1String("snap")) {
 			// The window plus its visible popups (suggestions, menus, tooltips).
 			QPixmap shot = window->grab();

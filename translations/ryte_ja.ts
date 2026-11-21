@@ -753,6 +753,151 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>AndroidPanel</name>
+        <message>
+            <source>Refresh</source>
+            <translation>最新の情報に更新</translation>
+        </message>
+        <message>
+            <source>List the devices again</source>
+            <translation>デバイスを再表示</translation>
+        </message>
+        <message>
+            <source>Start Logcat</source>
+            <translation>Logcat を開始</translation>
+        </message>
+        <message>
+            <source>Show the device's log as it is written</source>
+            <translation>デバイスのログを書き込まれるとおりに表示</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>クリア</translation>
+        </message>
+        <message>
+            <source>Clear the log here (the device keeps its own)</source>
+            <translation>ここのログを消去 (デバイス側のログは残ります)</translation>
+        </message>
+        <message>
+            <source>Install APK…</source>
+            <translation>APK をインストール…</translation>
+        </message>
+        <message>
+            <source>Install an app on the device (adb install -r)</source>
+            <translation>デバイスにアプリをインストール (adb install -r)</translation>
+        </message>
+        <message>
+            <source>Screenshot</source>
+            <translation>スクリーンショット</translation>
+        </message>
+        <message>
+            <source>Save the device's screen as a PNG and open it</source>
+            <translation>デバイスの画面を PNG で保存して開く</translation>
+        </message>
+        <message>
+            <source>Verbose</source>
+            <translation>詳細</translation>
+        </message>
+        <message>
+            <source>Debug</source>
+            <translation>デバッグ</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>情報</translation>
+        </message>
+        <message>
+            <source>Warning</source>
+            <translation>警告</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>エラー</translation>
+        </message>
+        <message>
+            <source>The lowest level shown</source>
+            <translation>表示する最低レベル</translation>
+        </message>
+        <message>
+            <source>Filter by tag or text</source>
+            <translation>タグかテキストで絞り込み</translation>
+        </message>
+        <message>
+            <source>adb was not found. Install the Android SDK platform-tools (Android Studio, or brew install android-platform-tools, winget install Google.PlatformTools, apt install adb), or set ANDROID_HOME.</source>
+            <translation>adb が見つかりません。Android SDK platform-tools をインストールするか (Android Studio、brew install android-platform-tools、winget install Google.PlatformTools、apt install adb)、ANDROID_HOME を設定してください。</translation>
+        </message>
+        <message>
+            <source>adb did not answer.</source>
+            <translation>adb から応答がありませんでした。</translation>
+        </message>
+        <message>
+            <source>No device: connect one with USB debugging on, or start an emulator, then Refresh.</source>
+            <translation>デバイスがありません: USB デバッグを有効にしたデバイスを接続するか、エミュレーターを起動してから再表示してください。</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n device(s). An "unauthorized" device asks on its screen to allow this computer.</source>
+            <translation>
+                <numerusform>デバイス %n 台。「unauthorized」のデバイスは画面でこのコンピューターの許可を求めます。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Choose a device first.</source>
+            <translation>先にデバイスを選んでください。</translation>
+        </message>
+        <message>
+            <source>Logcat stopped.</source>
+            <translation>Logcat を停止しました。</translation>
+        </message>
+        <message>
+            <source>Stop Logcat</source>
+            <translation>Logcat を停止</translation>
+        </message>
+        <message>
+            <source>Reading the log of %1…</source>
+            <translation>%1 のログを読み込み中…</translation>
+        </message>
+        <message>
+            <source>Install APK</source>
+            <translation>APK をインストール</translation>
+        </message>
+        <message>
+            <source>Android app (*.apk)</source>
+            <translation>Android アプリ (*.apk)</translation>
+        </message>
+        <message>
+            <source>Installing %1…</source>
+            <translation>%1 をインストール中…</translation>
+        </message>
+        <message>
+            <source>Installed %1.</source>
+            <translation>%1 をインストールしました。</translation>
+        </message>
+        <message>
+            <source>Install failed: %1</source>
+            <translation>インストールに失敗しました: %1</translation>
+        </message>
+        <message>
+            <source>The screenshot failed: %1</source>
+            <translation>スクリーンショットに失敗しました: %1</translation>
+        </message>
+        <message>
+            <source>The device did not send a picture.</source>
+            <translation>デバイスから画像が届きませんでした。</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>%1 を保存できませんでした: %2</translation>
+        </message>
+        <message>
+            <source>Saved %1</source>
+            <translation>%1 を保存しました</translation>
+        </message>
+        <message>
+            <source>Android</source>
+            <translation>Android</translation>
+        </message>
+    </context>
+    <context>
         <name>AssetCheck</name>
         <message>
             <source>Image is %1, over the %2 recommended for mobile and the web</source>
@@ -2113,6 +2258,59 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>DrawingViewer</name>
+        <message>
+            <source>Fit</source>
+            <translation>フィット</translation>
+        </message>
+        <message>
+            <source>The whole drawing (double-click)</source>
+            <translation>図面全体 (ダブルクリック)</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>エクスポート…</translation>
+        </message>
+        <message>
+            <source>Save as SVG or PNG</source>
+            <translation>SVG か PNG で保存</translation>
+        </message>
+        <message>
+            <source>Tick to show or hide a layer</source>
+            <translation>チェックでレイヤーの表示/非表示</translation>
+        </message>
+        <message>
+            <source>Could not read the drawing: %1</source>
+            <translation>図面を読み込めませんでした: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n entity(ies)</source>
+            <translation>
+                <numerusform>%n 個のエンティティ</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>not drawn: %1</source>
+            <translation>描画しないもの: %1</translation>
+        </message>
+        <message>
+            <source>Export Drawing</source>
+            <translation>図面を書き出す</translation>
+        </message>
+        <message>
+            <source>SVG (*.svg);;PNG image (*.png)</source>
+            <translation>SVG (*.svg);;PNG 画像 (*.png)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>書き出し</translation>
+        </message>
+        <message>
+            <source>Could not save %1</source>
+            <translation>%1 を保存できませんでした</translation>
+        </message>
+    </context>
+    <context>
         <name>ExplorerFilter</name>
         <message>
             <source>Move Files</source>
@@ -3226,6 +3424,235 @@ Undo them anyway?</source>
             <translation>
                 <numerusform>%n 件置換しました</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>FlowEditor</name>
+        <message>
+            <source>Start</source>
+            <translation>開始</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>出力</translation>
+        </message>
+        <message>
+            <source>Set Variable</source>
+            <translation>変数を設定</translation>
+        </message>
+        <message>
+            <source>If</source>
+            <translation>if</translation>
+        </message>
+        <message>
+            <source>While</source>
+            <translation>繰り返し</translation>
+        </message>
+        <message>
+            <source>End</source>
+            <translation>終了</translation>
+        </message>
+        <message>
+            <source>then</source>
+            <translation>ならば</translation>
+        </message>
+        <message>
+            <source>else</source>
+            <translation>それ以外</translation>
+        </message>
+        <message>
+            <source>loop</source>
+            <translation>繰り返し</translation>
+        </message>
+        <message>
+            <source>done</source>
+            <translation>完了</translation>
+        </message>
+        <message>
+            <source>Add a step; drag from a dot at its bottom to the step that follows</source>
+            <translation>ステップを追加します。下の点から次のステップへドラッグしてつなぎます</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>削除</translation>
+        </message>
+        <message>
+            <source>Delete the selected step or arrow (Delete)</source>
+            <translation>選択したステップか矢印を削除 (Delete)</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>元に戻す</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>元に戻す (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>やり直し</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>やり直し (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>▶ Run</source>
+            <translation>▶ 実行</translation>
+        </message>
+        <message>
+            <source>Run the program to the end or to a breakpoint (F5)</source>
+            <translation>最後かブレークポイントまでプログラムを実行 (F5)</translation>
+        </message>
+        <message>
+            <source>Step</source>
+            <translation>ステップ</translation>
+        </message>
+        <message>
+            <source>Run one step (F10)</source>
+            <translation>1 ステップ実行 (F10)</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>Stop and start over (Shift+F5)</source>
+            <translation>停止して最初から (Shift+F5)</translation>
+        </message>
+        <message>
+            <source>Breakpoint</source>
+            <translation>ブレークポイント</translation>
+        </message>
+        <message>
+            <source>Stop before the selected step (F9)</source>
+            <translation>選択したステップの前で停止 (F9)</translation>
+        </message>
+        <message>
+            <source>Export Python…</source>
+            <translation>Python を書き出す…</translation>
+        </message>
+        <message>
+            <source>Save the program as a Python script</source>
+            <translation>プログラムを Python スクリプトとして保存</translation>
+        </message>
+        <message>
+            <source>Blocks</source>
+            <translation>ブロック</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>変数</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>値</translation>
+        </message>
+        <message>
+            <source>What the program prints appears here.</source>
+            <translation>プログラムの出力がここに表示されます。</translation>
+        </message>
+        <message>
+            <source>Run</source>
+            <translation>実行</translation>
+        </message>
+        <message>
+            <source>Untitled Flow</source>
+            <translation>無題のフロー</translation>
+        </message>
+        <message>
+            <source>Select and press Delete to remove this arrow</source>
+            <translation>選択して Delete キーで、この矢印を削除</translation>
+        </message>
+        <message>
+            <source>Select a step to edit it.</source>
+            <translation>編集するステップを選んでください。</translation>
+        </message>
+        <message>
+            <source>a name, like total</source>
+            <translation>名前 (例: total)</translation>
+        </message>
+        <message>
+            <source>an expression, like x + 1 or 'Hello ' + name</source>
+            <translation>式 (例: x + 1 や 'Hello ' + name)</translation>
+        </message>
+        <message>
+            <source>Condition</source>
+            <translation>条件</translation>
+        </message>
+        <message>
+            <source>The program starts here.</source>
+            <translation>プログラムはここから始まります。</translation>
+        </message>
+        <message>
+            <source>The program stops here.</source>
+            <translation>プログラムはここで終わります。</translation>
+        </message>
+        <message>
+            <source>Expressions are Python: numbers, 'text', True/False, variables, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</source>
+            <translation>式は Python です: 数値、'text'、True/False、変数、+ - * / // %、== != &lt; &lt;= &gt; &gt;=、and/or/not、len() str() int() float() round() abs() min() max()。</translation>
+        </message>
+        <message>
+            <source>This flow has no block shape: %1</source>
+            <translation>このフローはブロックの形になりません: %1</translation>
+        </message>
+        <message>
+            <source>Add steps after Start to build the program.</source>
+            <translation>開始の後にステップを追加してプログラムを作ります。</translation>
+        </message>
+        <message>
+            <source>Error: %1</source>
+            <translation>エラー: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Stopped by an error after %n step(s)</source>
+            <translation>
+                <numerusform>%n ステップ後にエラーで停止</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>Finished in %n step(s)</source>
+            <translation>
+                <numerusform>%n ステップで終了</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>Paused before the highlighted step (%n step(s) so far)</source>
+            <translation>
+                <numerusform>強調表示のステップの前で一時停止 (ここまで %n ステップ)</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Flow</source>
+            <translation>フロー</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1 を開けませんでした: %2</translation>
+        </message>
+        <message>
+            <source>Save Flow</source>
+            <translation>フローを保存</translation>
+        </message>
+        <message>
+            <source>RYTE Flow (*.ryflow)</source>
+            <translation>RYTE フロー (*.ryflow)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>%1 を保存できませんでした: %2</translation>
+        </message>
+        <message>
+            <source>Export Python</source>
+            <translation>Python を書き出す</translation>
+        </message>
+        <message>
+            <source>This flow can't be written as Python: %1</source>
+            <translation>このフローは Python として書けません: %1</translation>
+        </message>
+        <message>
+            <source>Python script (*.py)</source>
+            <translation>Python スクリプト (*.py)</translation>
         </message>
     </context>
     <context>
@@ -11861,12 +12288,56 @@ Max: %4</source>
             <translation>Studio: Code Studio</translation>
         </message>
         <message>
+            <source>Ctrl+Alt+1</source>
+            <translation>Ctrl+Alt+1</translation>
+        </message>
+        <message>
             <source>Studio: Dev Studio</source>
             <translation>Studio: Dev Studio</translation>
         </message>
         <message>
+            <source>Ctrl+Alt+2</source>
+            <translation>Ctrl+Alt+2</translation>
+        </message>
+        <message>
             <source>Studio: Designer Studio</source>
             <translation>Studio: Designer Studio</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+3</source>
+            <translation>Ctrl+Alt+3</translation>
+        </message>
+        <message>
+            <source>Studio: Show Two Studios Side by Side…</source>
+            <translation>Studio: 2 つの Studio を並べて表示…</translation>
+        </message>
+        <message>
+            <source>Code Studio</source>
+            <translation>Code Studio</translation>
+        </message>
+        <message>
+            <source>Dev Studio</source>
+            <translation>Dev Studio</translation>
+        </message>
+        <message>
+            <source>Designer Studio</source>
+            <translation>Designer Studio</translation>
+        </message>
+        <message>
+            <source>Two Studios</source>
+            <translation>2 つの Studio</translation>
+        </message>
+        <message>
+            <source>Show beside this one:</source>
+            <translation>この Studio の横に表示:</translation>
+        </message>
+        <message>
+            <source>Studio: Open Dev Studio in New Window</source>
+            <translation>スタジオ: 新しいウィンドウで Dev Studio を開く</translation>
+        </message>
+        <message>
+            <source>Studio: Open Designer Studio in New Window</source>
+            <translation>スタジオ: 新しいウィンドウで Designer Studio を開く</translation>
         </message>
         <message>
             <source>Dev Studio: New UI Design</source>
@@ -11891,6 +12362,46 @@ Max: %4</source>
         <message>
             <source>Open a UI design first</source>
             <translation>先に UI デザインを開いてください</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Flow</source>
+            <translation>Dev Studio: 新しいフロー</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export Flow as Python…</source>
+            <translation>Dev Studio: フローを Python として書き出す…</translation>
+        </message>
+        <message>
+            <source>Open a flow first</source>
+            <translation>先にフローを開いてください</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export React…</source>
+            <translation>Dev Studio: React を書き出す…</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Show Waveform</source>
+            <translation>Designer Studio: 波形を表示</translation>
+        </message>
+        <message>
+            <source>Show Waveform</source>
+            <translation>波形を表示</translation>
+        </message>
+        <message>
+            <source>Sounds (*.wav *.mp3 *.m4a *.aac *.flac *.ogg *.opus *.aiff)</source>
+            <translation>音声 (*.wav *.mp3 *.m4a *.aac *.flac *.ogg *.opus *.aiff)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Trim Sound or Video…</source>
+            <translation>Designer Studio: 音声や動画を切り出す…</translation>
+        </message>
+        <message>
+            <source>Trim Sound or Video</source>
+            <translation>音声や動画を切り出す</translation>
+        </message>
+        <message>
+            <source>Android: Devices and Logcat</source>
+            <translation>Android: デバイスと Logcat</translation>
         </message>
         <message>
             <source>Designer Studio: New Pixel Art…</source>
@@ -12030,6 +12541,65 @@ Max: %4</source>
         </message>
     </context>
     <context>
+        <name>ModelViewer</name>
+        <message>
+            <source>Reset View</source>
+            <translation>表示をリセット</translation>
+        </message>
+        <message>
+            <source>Back to the first view (double-click)</source>
+            <translation>最初の表示に戻す (ダブルクリック)</translation>
+        </message>
+        <message>
+            <source>Wireframe</source>
+            <translation>ワイヤーフレーム</translation>
+        </message>
+        <message>
+            <source>Show the triangles' edges</source>
+            <translation>三角形の辺を表示</translation>
+        </message>
+        <message>
+            <source>Export PNG…</source>
+            <translation>PNG を書き出す…</translation>
+        </message>
+        <message>
+            <source>Save this view as a picture</source>
+            <translation>この表示を画像として保存</translation>
+        </message>
+        <message>
+            <source>Export PNG</source>
+            <translation>PNG を書き出す</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>PNG 画像 (*.png)</translation>
+        </message>
+        <message>
+            <source>Could not save %1</source>
+            <translation>%1 を保存できませんでした</translation>
+        </message>
+        <message>
+            <source>Could not read the model: %1</source>
+            <translation>モデルを読み込めませんでした: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n triangle(s)</source>
+            <translation>
+                <numerusform>%n 個の三角形</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n vertex(es)</source>
+            <translation>
+                <numerusform>%n 個の頂点</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>shape only: materials and textures are not shown</source>
+            <translation>形状のみ: 材質とテクスチャは表示しません</translation>
+        </message>
+    </context>
+    <context>
         <name>NewExtensionDialog</name>
         <message>
             <source>New Extension</source>
@@ -12086,6 +12656,65 @@ Max: %4</source>
         <message>
             <source>Creates %1 (ID %2).</source>
             <translation>%1 を作成します (ID %2)。</translation>
+        </message>
+    </context>
+    <context>
+        <name>OfficeViewer</name>
+        <message>
+            <source>Export…</source>
+            <translation>エクスポート…</translation>
+        </message>
+        <message>
+            <source>Save the contents as Markdown, HTML or CSV</source>
+            <translation>内容を Markdown、HTML、CSV で保存</translation>
+        </message>
+        <message>
+            <source>%1: only the first 5000 rows and 200 columns are shown</source>
+            <translation>%1: 最初の 5000 行と 200 列だけを表示</translation>
+        </message>
+        <message>
+            <source>Values as stored: formulas show their last result, dates show as numbers.</source>
+            <translation>保存された値のまま: 数式は最後の結果、日付は数値で表示します。</translation>
+        </message>
+        <message>
+            <source>(no text)</source>
+            <translation>(テキストなし)</translation>
+        </message>
+        <message>
+            <source>Slide text only: layout, pictures and animations are not shown.</source>
+            <translation>スライドのテキストのみ: レイアウト、画像、アニメーションは表示しません。</translation>
+        </message>
+        <message>
+            <source>Read-only view. %1</source>
+            <translation>読み取り専用の表示。%1</translation>
+        </message>
+        <message>
+            <source>Could not read the file: %1</source>
+            <translation>ファイルを読み込めませんでした: %1</translation>
+        </message>
+        <message>
+            <source>Export Sheet</source>
+            <translation>シートを書き出す</translation>
+        </message>
+        <message>
+            <source>CSV (*.csv)</source>
+            <translation>CSV (*.csv)</translation>
+        </message>
+        <message>
+            <source>Export Slides</source>
+            <translation>スライドを書き出す</translation>
+        </message>
+        <message>
+            <source>Markdown (*.md)</source>
+            <translation>Markdown (*.md)</translation>
+        </message>
+        <message>
+            <source>Export Document</source>
+            <translation>文書を書き出す</translation>
+        </message>
+        <message>
+            <source>Markdown (*.md);;HTML (*.html)</source>
+            <translation>Markdown (*.md);;HTML (*.html)</translation>
         </message>
     </context>
     <context>
@@ -12287,6 +12916,14 @@ Max: %4</source>
             <translation>ピクセルを描く (B)、右ボタンで消去</translation>
         </message>
         <message>
+            <source>Brush</source>
+            <translation>ブラシ</translation>
+        </message>
+        <message>
+            <source>Soft, anti-aliased painting (P); a pen's pressure sets the size</source>
+            <translation>やわらかいアンチエイリアス描画 (P)、ペンの筆圧でサイズが変わります</translation>
+        </message>
+        <message>
             <source>Eraser</source>
             <translation>消しゴム</translation>
         </message>
@@ -12319,14 +12956,6 @@ Max: %4</source>
             <translation>キャンバスから色を取る (I)</translation>
         </message>
         <message>
-            <source>Select</source>
-            <translation>SELECT</translation>
-        </message>
-        <message>
-            <source>Drag a rectangle to select (M); a click clears it</source>
-            <translation>ドラッグで矩形選択 (M)、クリックで解除</translation>
-        </message>
-        <message>
             <source>Move</source>
             <translation>移動</translation>
         </message>
@@ -12341,6 +12970,22 @@ Max: %4</source>
         <message>
             <source>Brush size; with a pen, pressure makes it thinner</source>
             <translation>ブラシのサイズ。ペンでは筆圧で細くなります</translation>
+        </message>
+        <message>
+            <source>Tolerance </source>
+            <translation>許容量 </translation>
+        </message>
+        <message>
+            <source>Magic wand: how far a colour may differ (0 = the same colour only)</source>
+            <translation>自動選択: 色の違いの許容量 (0 = 同じ色のみ)</translation>
+        </message>
+        <message>
+            <source>Contiguous</source>
+            <translation>隣接のみ</translation>
+        </message>
+        <message>
+            <source>Magic wand: only pixels touching the one clicked</source>
+            <translation>自動選択: クリックしたピクセルに隣接するものだけ</translation>
         </message>
         <message>
             <source>Colour</source>
@@ -12407,6 +13052,14 @@ Max: %4</source>
             <translation>Ctrl+Shift+A</translation>
         </message>
         <message>
+            <source>Invert Selection</source>
+            <translation>選択範囲を反転</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+I</source>
+            <translation>Ctrl+Shift+I</translation>
+        </message>
+        <message>
             <source>Copy</source>
             <translation>コピー</translation>
         </message>
@@ -12433,10 +13086,6 @@ Max: %4</source>
         <message>
             <source>Rotate 90° Clockwise</source>
             <translation>時計回りに 90° 回転</translation>
-        </message>
-        <message>
-            <source>Rotating needs a square selection (or a square canvas).</source>
-            <translation>回転には正方形の選択範囲 (または正方形のキャンバス) が必要です。</translation>
         </message>
         <message>
             <source>Canvas Size…</source>
@@ -12595,6 +13244,46 @@ Max: %4</source>
             <translation>貼り付けた画像 (%1×%2) はキャンバスより大きいため、収まる部分だけを貼り付けました。全体を残すには先に「編集 › キャンバスサイズ…」を使ってください。</translation>
         </message>
         <message>
+            <source>Adjust Colours</source>
+            <translation>色調整</translation>
+        </message>
+        <message>
+            <source>Brightness</source>
+            <translation>明るさ</translation>
+        </message>
+        <message>
+            <source>Contrast</source>
+            <translation>コントラスト</translation>
+        </message>
+        <message>
+            <source>Saturation</source>
+            <translation>彩度</translation>
+        </message>
+        <message>
+            <source>Transform</source>
+            <translation>変換</translation>
+        </message>
+        <message>
+            <source>Smooth (blends pixels; off keeps pixel art sharp)</source>
+            <translation>なめらか (ピクセルを補間; オフでピクセルアートがくっきり)</translation>
+        </message>
+        <message>
+            <source>Scale</source>
+            <translation>拡大率</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>回転</translation>
+        </message>
+        <message>
+            <source>Load Palette</source>
+            <translation>パレットを読み込む</translation>
+        </message>
+        <message>
+            <source>Palettes (*.gpl *.pal *.hex *.txt)</source>
+            <translation>パレット (*.gpl *.pal *.hex *.txt)</translation>
+        </message>
+        <message>
             <source>Canvas Size</source>
             <translation>キャンバスサイズ</translation>
         </message>
@@ -12655,6 +13344,70 @@ Max: %4</source>
             <translation>レイヤー %1</translation>
         </message>
         <message>
+            <source>Box Select</source>
+            <translation>矩形選択</translation>
+        </message>
+        <message>
+            <source>Drag a rectangle to select (M); a click clears it; Shift adds</source>
+            <translation>ドラッグで矩形選択 (M)、クリックで解除、Shift で追加</translation>
+        </message>
+        <message>
+            <source>Lasso</source>
+            <translation>なげなわ</translation>
+        </message>
+        <message>
+            <source>Draw around the pixels to select (Q); Shift adds</source>
+            <translation>選択するピクセルを囲んで描く (Q)、Shift で追加</translation>
+        </message>
+        <message>
+            <source>Wand</source>
+            <translation>自動選択</translation>
+        </message>
+        <message>
+            <source>Select the area of one colour (W), within the tolerance; Shift adds</source>
+            <translation>同じ色の範囲を選択 (W)、許容量の範囲内、Shift で追加</translation>
+        </message>
+        <message>
+            <source>Transform…</source>
+            <translation>変形…</translation>
+        </message>
+        <message>
+            <source>Ctrl+T</source>
+            <translation>Ctrl+T</translation>
+        </message>
+        <message>
+            <source>Adjust Colours…</source>
+            <translation>色調整…</translation>
+        </message>
+        <message>
+            <source>Invert Colours</source>
+            <translation>色を反転</translation>
+        </message>
+        <message>
+            <source>Grayscale</source>
+            <translation>グレースケール</translation>
+        </message>
+        <message>
+            <source>Blur…</source>
+            <translation>ぼかし…</translation>
+        </message>
+        <message>
+            <source>Blur</source>
+            <translation>ぼかし</translation>
+        </message>
+        <message>
+            <source>Radius (pixels):</source>
+            <translation>半径 (ピクセル):</translation>
+        </message>
+        <message>
+            <source>Load Palette…</source>
+            <translation>パレットを読み込む…</translation>
+        </message>
+        <message>
+            <source>Reset Palette</source>
+            <translation>パレットをリセット</translation>
+        </message>
+        <message>
             <source>Could not save %1: %2</source>
             <translation>%1 を保存できませんでした: %2</translation>
         </message>
@@ -12667,6 +13420,10 @@ Max: %4</source>
             <translation>Pixel Studio、レイヤーとフレーム (*.rypix)</translation>
         </message>
         <message>
+            <source>A GIF keeps every frame but merges the visible layers into one. Save the layers as a .rypix file instead?</source>
+            <translation>GIF はすべてのフレームを保持しますが、表示中のレイヤーを 1 つに統合します。代わりにレイヤーを .rypix ファイルとして保存しますか?</translation>
+        </message>
+        <message>
             <source>A PNG keeps only the visible layers of frame %1, flattened. Save the layers and frames as a .rypix file instead?</source>
             <translation>PNG にはフレーム %1 の表示中のレイヤーだけが統合されて保存されます。代わりにレイヤーとフレームを .rypix ファイルとして保存しますか?</translation>
         </message>
@@ -12677,6 +13434,10 @@ Max: %4</source>
         <message>
             <source>Flatten to PNG</source>
             <translation>PNG に統合</translation>
+        </message>
+        <message>
+            <source>Merge Layers into GIF</source>
+            <translation>レイヤーを統合して GIF に</translation>
         </message>
         <message>
             <source>%1×%2 px · zoom %3×</source>
@@ -13138,12 +13899,40 @@ Requires %1</source>
             <translation>破損をチェック</translation>
         </message>
         <message>
+            <source>Undo AI Change</source>
+            <translation>AI の変更を元に戻す</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>バックアップ</translation>
+        </message>
+        <message>
+            <source>Back Up…</source>
+            <translation>バックアップ…</translation>
+        </message>
+        <message>
+            <source>Bring Back from Backup…</source>
+            <translation>バックアップから取り込む…</translation>
+        </message>
+        <message>
             <source>File</source>
             <translation>ファイル</translation>
         </message>
         <message>
             <source>Change since the snapshot</source>
             <translation>スナップショット以降の変更</translation>
+        </message>
+        <message>
+            <source>%1 (before ↔ after the AI)</source>
+            <translation>%1 (AI の前 ↔ 後)</translation>
+        </message>
+        <message>
+            <source>Before</source>
+            <translation>前</translation>
+        </message>
+        <message>
+            <source>After</source>
+            <translation>後</translation>
         </message>
         <message>
             <source>%1 (snapshot ↔ now)</source>
@@ -13168,12 +13957,44 @@ Requires %1</source>
             </translation>
         </message>
         <message>
+            <source>AI rewrote</source>
+            <translation>AI が書き直し</translation>
+        </message>
+        <message>
+            <source>AI created</source>
+            <translation>AI が作成</translation>
+        </message>
+        <message>
+            <source>AI edited</source>
+            <translation>AI が編集</translation>
+        </message>
+        <message>
+            <source>AI deleted</source>
+            <translation>AI が削除</translation>
+        </message>
+        <message>
+            <source>undone</source>
+            <translation>取り消し済み</translation>
+        </message>
+        <message>
             <source>No snapshots yet: Create Checkpoint saves the project as it is now.</source>
             <translation>スナップショットはまだありません。「チェックポイントを作成」で現在のプロジェクトを保存できます。</translation>
         </message>
         <message>
             <source>Reading the project…</source>
             <translation>プロジェクトを読み込み中…</translation>
+        </message>
+        <message>
+            <source>double-click for the change; Undo AI Change puts it back</source>
+            <translation>ダブルクリックで変更内容、「AI の変更を元に戻す」で元通り</translation>
+        </message>
+        <message>
+            <source>too large to keep: cannot be undone</source>
+            <translation>大きすぎて保持していないため元に戻せません</translation>
+        </message>
+        <message>
+            <source>From the AI chat “%1”</source>
+            <translation>AI チャット「%1」から</translation>
         </message>
         <message>
             <source>changed</source>
@@ -13194,6 +14015,50 @@ Requires %1</source>
         <message>
             <source>%1 changed, %2 deleted, %3 new</source>
             <translation>変更 %1、削除 %2、新規 %3</translation>
+        </message>
+        <message>
+            <source>Put %1 back as it was before the AI changed it?</source>
+            <translation>%1 を AI が変更する前に戻しますか?</translation>
+        </message>
+        <message>
+            <source>%1 was changed again after the AI. Undo anyway and lose those later changes?</source>
+            <translation>%1 は AI の後にさらに変更されています。それでも元に戻して後の変更を破棄しますか?</translation>
+        </message>
+        <message>
+            <source>Undid the AI change to %1</source>
+            <translation>%1 への AI の変更を元に戻しました</translation>
+        </message>
+        <message>
+            <source>Back Up Snapshots To</source>
+            <translation>スナップショットのバックアップ先</translation>
+        </message>
+        <message>
+            <source>Backing up…</source>
+            <translation>バックアップ中…</translation>
+        </message>
+        <message>
+            <source>Backed up to %1: %2 new snapshot(s), %3 new file(s).</source>
+            <translation>%1 にバックアップ: 新しいスナップショット %2 件、新しいファイル %3 件。</translation>
+        </message>
+        <message>
+            <source>Backup failed: %1</source>
+            <translation>バックアップに失敗しました: %1</translation>
+        </message>
+        <message>
+            <source>Bring Back Snapshots From</source>
+            <translation>スナップショットの取り込み元</translation>
+        </message>
+        <message>
+            <source>Checking the backup…</source>
+            <translation>バックアップを確認中…</translation>
+        </message>
+        <message>
+            <source>Brought back %1 snapshot(s). Damaged or incomplete ones were left out.</source>
+            <translation>スナップショットを %1 件取り込みました。破損や不完全なものは除外しました。</translation>
+        </message>
+        <message>
+            <source>Could not read the backup: %1</source>
+            <translation>バックアップを読み込めませんでした: %1</translation>
         </message>
         <message>
             <source>Create Checkpoint</source>
@@ -16463,6 +17328,22 @@ alice@example.com, bob@test.com
         <message>
             <source>A project bigger than this is not snapshotted.</source>
             <translation>これより大きいプロジェクトはスナップショットを作成しません。</translation>
+        </message>
+        <message>
+            <source>Snapshot Backup Folder</source>
+            <translation>スナップショットのバックアップフォルダー</translation>
+        </message>
+        <message>
+            <source>After each automatic snapshot, new snapshots are copied here (a cloud-synced folder such as iCloud Drive, Dropbox or OneDrive, a network share or a disk). Empty: no backup. Recovery Center › Back Up… chooses it.</source>
+            <translation>自動スナップショットのたびに、新しいスナップショットをここへコピーします (iCloud Drive、Dropbox、OneDrive などのクラウド同期フォルダー、ネットワーク共有、ディスク)。空ならバックアップしません。リカバリーセンター › バックアップ… で選べます。</translation>
+        </message>
+        <message>
+            <source>Studio Follows the File</source>
+            <translation>ファイルに合わせてスタジオを切り替え</translation>
+        </message>
+        <message>
+            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio, and a UI design or flow to the Dev Studio. Off: everything opens in the Code Studio.</source>
+            <translation>画像、フォント、音声、動画、3D モデル、図面を開くと Designer Studio に、UI デザインやフローを開くと Dev Studio に切り替わります。オフ: すべて Code Studio で開きます。</translation>
         </message>
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
@@ -20507,12 +21388,12 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
     <context>
         <name>StudioHome</name>
         <message>
-            <source>Build screens visually. More tools (blocks, nodes, game scenes) come in later versions.</source>
-            <translation>画面を見ながら作ります。ブロック、ノード、ゲームシーンなどのツールは今後のバージョンで追加します。</translation>
+            <source>Build screens visually and draw programs as flows that run here and export to Python.</source>
+            <translation>画面を見ながら作り、プログラムをフローとして描いてここで実行し、Python に書き出します。</translation>
         </message>
         <message>
-            <source>Draw and edit. More editors (painting, image, audio, video, 3D, documents) come in later versions.</source>
-            <translation>描いて編集します。ペイント、画像、オーディオ、動画、3D、ドキュメントのエディターは今後のバージョンで追加します。</translation>
+            <source>Pixel art and painting, sound and video trimming; 3D models (.obj, .stl, .ply), CAD drawings (.dxf) and documents (.docx, .hwp, .hwpx, .xlsx, .pptx) open for viewing and export.</source>
+            <translation>ピクセルアートとペイント、音声と動画のトリミング。3D モデル (.obj, .stl, .ply)、CAD 図面 (.dxf)、文書 (.docx, .hwp, .hwpx, .xlsx, .pptx) を開いて表示・書き出しできます。</translation>
         </message>
         <message>
             <source>New UI Design</source>
@@ -20523,12 +21404,24 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>UI デザインを開く (.ryui)…</translation>
         </message>
         <message>
+            <source>New Flow (visual program)</source>
+            <translation>新しいフロー (ビジュアルプログラム)</translation>
+        </message>
+        <message>
             <source>New Pixel Art</source>
             <translation>新しいピクセルアート</translation>
         </message>
         <message>
             <source>Open Image in Pixel Studio…</source>
             <translation>Pixel Studio で画像を開く…</translation>
+        </message>
+        <message>
+            <source>Show a Sound's Waveform…</source>
+            <translation>音声の波形を表示…</translation>
+        </message>
+        <message>
+            <source>Trim Sound or Video…</source>
+            <translation>音声または動画をトリミング…</translation>
         </message>
         <message>
             <source>Dev Studio</source>
@@ -21809,6 +22702,14 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>画面を Qt Quick (QML) ファイルとして保存 (アンカー含む)</translation>
         </message>
         <message>
+            <source>Export React…</source>
+            <translation>React を書き出す…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a React component (JSX)</source>
+            <translation>画面を React コンポーネント (JSX) として保存</translation>
+        </message>
+        <message>
             <source>Align</source>
             <translation>整列</translation>
         </message>
@@ -21883,6 +22784,22 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
         <message>
             <source>Columns:</source>
             <translation>列数:</translation>
+        </message>
+        <message>
+            <source>Group into Row Container</source>
+            <translation>横並びコンテナにまとめる</translation>
+        </message>
+        <message>
+            <source>Group into Column Container</source>
+            <translation>縦並びコンテナにまとめる</translation>
+        </message>
+        <message>
+            <source>Group into Wrapping Container</source>
+            <translation>折り返しコンテナにまとめる</translation>
+        </message>
+        <message>
+            <source>Take Out of Container</source>
+            <translation>コンテナから出す</translation>
         </message>
         <message>
             <source>Left</source>
@@ -22005,6 +22922,42 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>アンカー (縦)</translation>
         </message>
         <message>
+            <source>Row</source>
+            <translation>横</translation>
+        </message>
+        <message>
+            <source>Column</source>
+            <translation>縦</translation>
+        </message>
+        <message>
+            <source>Wrap</source>
+            <translation>折り返し</translation>
+        </message>
+        <message>
+            <source>How this element places the elements inside it</source>
+            <translation>この要素が中の要素を並べる方法</translation>
+        </message>
+        <message>
+            <source>Another screen (.ryui in the same folder) that a click opens in Preview and in the exported HTML, React and QML</source>
+            <translation>クリックで開く別の画面 (同じフォルダーの .ryui)。プレビューと書き出した HTML・React・QML で動作します</translation>
+        </message>
+        <message>
+            <source>Layout of children</source>
+            <translation>子要素の配置</translation>
+        </message>
+        <message>
+            <source>Gap</source>
+            <translation>間隔</translation>
+        </message>
+        <message>
+            <source>Padding</source>
+            <translation>内側の余白</translation>
+        </message>
+        <message>
+            <source>On click, go to</source>
+            <translation>クリックで移動</translation>
+        </message>
+        <message>
             <source>Colour</source>
             <translation>色</translation>
         </message>
@@ -22057,6 +23010,22 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>追加…</translation>
         </message>
         <message>
+            <source>(nothing)</source>
+            <translation>(なし)</translation>
+        </message>
+        <message>
+            <source>%1 (missing)</source>
+            <translation>%1 (見つかりません)</translation>
+        </message>
+        <message>
+            <source>Export React</source>
+            <translation>React を書き出す</translation>
+        </message>
+        <message>
+            <source>React component (*.jsx)</source>
+            <translation>React コンポーネント (*.jsx)</translation>
+        </message>
+        <message>
             <source>Export QML</source>
             <translation>QML を書き出す</translation>
         </message>
@@ -22083,6 +23052,108 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
         <message>
             <source>Could not save %1: %2</source>
             <translation>%1 を保存できませんでした: %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>Viewers</name>
+        <message>
+            <source>Export</source>
+            <translation>書き出し</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>%1 を保存できませんでした: %2</translation>
+        </message>
+        <message>
+            <source>Trim</source>
+            <translation>切り出し</translation>
+        </message>
+        <message>
+            <source>Cutting %1 needs ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg). WAV files are cut by RYTE itself.</source>
+            <translation>%1 を切るには ffmpeg が必要です (brew install ffmpeg、winget install ffmpeg、apt install ffmpeg)。WAV ファイルは RYTE 自身が切ります。</translation>
+        </message>
+        <message>
+            <source>Trim %1</source>
+            <translation>%1 を切り出す</translation>
+        </message>
+        <message>
+            <source>to the end, like 1:30.5</source>
+            <translation>最後まで (例: 1:30.5)</translation>
+        </message>
+        <message>
+            <source>Exact cut (re-encodes; slower). Off: cuts at the nearest keyframe without quality loss.</source>
+            <translation>正確に切る (再エンコード、遅い)。オフ: 最寄りのキーフレームで画質を落とさず切ります。</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>開始</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>終了</translation>
+        </message>
+        <message>
+            <source>The times are not valid (use 62.5, 1:02.5 or 0:01:02.5; the end after the start).</source>
+            <translation>時間が正しくありません (62.5、1:02.5、0:01:02.5 の形式で、終わりは始まりより後)。</translation>
+        </message>
+        <message>
+            <source>Save the Part As</source>
+            <translation>切り出した部分の保存先</translation>
+        </message>
+        <message>
+            <source>Choose a different file: the original is kept.</source>
+            <translation>別のファイルを選んでください。元のファイルは残します。</translation>
+        </message>
+        <message>
+            <source>Cutting with ffmpeg…</source>
+            <translation>ffmpeg で切り出し中…</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>キャンセル</translation>
+        </message>
+        <message>
+            <source>ffmpeg failed: %1</source>
+            <translation>ffmpeg が失敗しました: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>WaveformView</name>
+        <message>
+            <source>Cut Out Selection…</source>
+            <translation>選択範囲を切り出す…</translation>
+        </message>
+        <message>
+            <source>Save the chosen part as a new file</source>
+            <translation>選んだ部分を新しいファイルとして保存</translation>
+        </message>
+        <message>
+            <source>Selected %1 – %2 (%3)</source>
+            <translation>%1 – %2 を選択 (%3)</translation>
+        </message>
+        <message>
+            <source>%1 (waveform)</source>
+            <translation>%1 (波形)</translation>
+        </message>
+        <message>
+            <source>%1 long · drag across the waveform to choose a part</source>
+            <translation>長さ %1 · 波形をドラッグして範囲を選択</translation>
+        </message>
+        <message>
+            <source>Could not read the sound: %1</source>
+            <translation>音声を読み込めませんでした: %1</translation>
+        </message>
+        <message>
+            <source>Other formats than WAV need ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</source>
+            <translation>WAV 以外の形式には ffmpeg が必要です (brew install ffmpeg、winget install ffmpeg、apt install ffmpeg)。</translation>
+        </message>
+        <message>
+            <source>Reading the sound with ffmpeg…</source>
+            <translation>ffmpeg で音声を読み込み中…</translation>
+        </message>
+        <message>
+            <source>ffmpeg could not read it: %1</source>
+            <translation>ffmpeg で読み込めませんでした: %1</translation>
         </message>
     </context>
     <context>
@@ -22273,6 +23344,10 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
         <message>
             <source>Open a new window instead of using the running one</source>
             <translation>実行中のウィンドウを使わず新しいウィンドウを開く</translation>
+        </message>
+        <message>
+            <source>Start in a Studio: code, dev or designer</source>
+            <translation>スタジオで開始: code、dev、designer</translation>
         </message>
         <message>
             <source>Install an extension (.rytex / .vsix file or folder), then exit</source>

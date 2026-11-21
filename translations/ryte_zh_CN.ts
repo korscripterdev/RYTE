@@ -753,6 +753,151 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>AndroidPanel</name>
+        <message>
+            <source>Refresh</source>
+            <translation>刷新</translation>
+        </message>
+        <message>
+            <source>List the devices again</source>
+            <translation>重新列出设备</translation>
+        </message>
+        <message>
+            <source>Start Logcat</source>
+            <translation>开始 Logcat</translation>
+        </message>
+        <message>
+            <source>Show the device's log as it is written</source>
+            <translation>实时显示设备日志</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>清除</translation>
+        </message>
+        <message>
+            <source>Clear the log here (the device keeps its own)</source>
+            <translation>清除这里的日志（设备上的日志保留）</translation>
+        </message>
+        <message>
+            <source>Install APK…</source>
+            <translation>安装 APK…</translation>
+        </message>
+        <message>
+            <source>Install an app on the device (adb install -r)</source>
+            <translation>在设备上安装应用（adb install -r）</translation>
+        </message>
+        <message>
+            <source>Screenshot</source>
+            <translation>截屏</translation>
+        </message>
+        <message>
+            <source>Save the device's screen as a PNG and open it</source>
+            <translation>将设备屏幕保存为 PNG 并打开</translation>
+        </message>
+        <message>
+            <source>Verbose</source>
+            <translation>详细</translation>
+        </message>
+        <message>
+            <source>Debug</source>
+            <translation>调试</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>信息</translation>
+        </message>
+        <message>
+            <source>Warning</source>
+            <translation>警告</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>错误</translation>
+        </message>
+        <message>
+            <source>The lowest level shown</source>
+            <translation>显示的最低级别</translation>
+        </message>
+        <message>
+            <source>Filter by tag or text</source>
+            <translation>按标签或文本筛选</translation>
+        </message>
+        <message>
+            <source>adb was not found. Install the Android SDK platform-tools (Android Studio, or brew install android-platform-tools, winget install Google.PlatformTools, apt install adb), or set ANDROID_HOME.</source>
+            <translation>找不到 adb。请安装 Android SDK platform-tools（Android Studio，或 brew install android-platform-tools、winget install Google.PlatformTools、apt install adb），或设置 ANDROID_HOME。</translation>
+        </message>
+        <message>
+            <source>adb did not answer.</source>
+            <translation>adb 没有响应。</translation>
+        </message>
+        <message>
+            <source>No device: connect one with USB debugging on, or start an emulator, then Refresh.</source>
+            <translation>没有设备：连接已开启 USB 调试的设备或启动模拟器，然后刷新。</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n device(s). An "unauthorized" device asks on its screen to allow this computer.</source>
+            <translation>
+                <numerusform>%n 台设备。“unauthorized”的设备会在其屏幕上询问是否允许这台电脑。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Choose a device first.</source>
+            <translation>请先选择设备。</translation>
+        </message>
+        <message>
+            <source>Logcat stopped.</source>
+            <translation>Logcat 已停止。</translation>
+        </message>
+        <message>
+            <source>Stop Logcat</source>
+            <translation>停止 Logcat</translation>
+        </message>
+        <message>
+            <source>Reading the log of %1…</source>
+            <translation>正在读取 %1 的日志…</translation>
+        </message>
+        <message>
+            <source>Install APK</source>
+            <translation>安装 APK</translation>
+        </message>
+        <message>
+            <source>Android app (*.apk)</source>
+            <translation>Android 应用 (*.apk)</translation>
+        </message>
+        <message>
+            <source>Installing %1…</source>
+            <translation>正在安装 %1…</translation>
+        </message>
+        <message>
+            <source>Installed %1.</source>
+            <translation>已安装 %1。</translation>
+        </message>
+        <message>
+            <source>Install failed: %1</source>
+            <translation>安装失败：%1</translation>
+        </message>
+        <message>
+            <source>The screenshot failed: %1</source>
+            <translation>截屏失败：%1</translation>
+        </message>
+        <message>
+            <source>The device did not send a picture.</source>
+            <translation>设备没有发送图片。</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>无法保存 %1：%2</translation>
+        </message>
+        <message>
+            <source>Saved %1</source>
+            <translation>已保存 %1</translation>
+        </message>
+        <message>
+            <source>Android</source>
+            <translation>Android</translation>
+        </message>
+    </context>
+    <context>
         <name>AssetCheck</name>
         <message>
             <source>Image is %1, over the %2 recommended for mobile and the web</source>
@@ -2113,6 +2258,59 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>DrawingViewer</name>
+        <message>
+            <source>Fit</source>
+            <translation>适应</translation>
+        </message>
+        <message>
+            <source>The whole drawing (double-click)</source>
+            <translation>整个图纸（双击）</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>导出…</translation>
+        </message>
+        <message>
+            <source>Save as SVG or PNG</source>
+            <translation>保存为 SVG 或 PNG</translation>
+        </message>
+        <message>
+            <source>Tick to show or hide a layer</source>
+            <translation>勾选以显示或隐藏图层</translation>
+        </message>
+        <message>
+            <source>Could not read the drawing: %1</source>
+            <translation>无法读取图纸：%1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n entity(ies)</source>
+            <translation>
+                <numerusform>%n 个图元</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>not drawn: %1</source>
+            <translation>未绘制：%1</translation>
+        </message>
+        <message>
+            <source>Export Drawing</source>
+            <translation>导出图纸</translation>
+        </message>
+        <message>
+            <source>SVG (*.svg);;PNG image (*.png)</source>
+            <translation>SVG (*.svg);;PNG 图像 (*.png)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>导出</translation>
+        </message>
+        <message>
+            <source>Could not save %1</source>
+            <translation>无法保存 %1</translation>
+        </message>
+    </context>
+    <context>
         <name>ExplorerFilter</name>
         <message>
             <source>Move Files</source>
@@ -3226,6 +3424,235 @@ Undo them anyway?</source>
             <translation>
                 <numerusform>已替换 %n 处</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>FlowEditor</name>
+        <message>
+            <source>Start</source>
+            <translation>开始</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>打印</translation>
+        </message>
+        <message>
+            <source>Set Variable</source>
+            <translation>设置变量</translation>
+        </message>
+        <message>
+            <source>If</source>
+            <translation>if</translation>
+        </message>
+        <message>
+            <source>While</source>
+            <translation>循环</translation>
+        </message>
+        <message>
+            <source>End</source>
+            <translation>结束</translation>
+        </message>
+        <message>
+            <source>then</source>
+            <translation>那么</translation>
+        </message>
+        <message>
+            <source>else</source>
+            <translation>否则</translation>
+        </message>
+        <message>
+            <source>loop</source>
+            <translation>循环</translation>
+        </message>
+        <message>
+            <source>done</source>
+            <translation>完成</translation>
+        </message>
+        <message>
+            <source>Add a step; drag from a dot at its bottom to the step that follows</source>
+            <translation>添加步骤；从其底部的圆点拖到下一步进行连接</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>删除</translation>
+        </message>
+        <message>
+            <source>Delete the selected step or arrow (Delete)</source>
+            <translation>删除所选步骤或箭头（Delete）</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>撤销</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>撤销 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>重做</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>重做 (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>▶ Run</source>
+            <translation>▶ 运行</translation>
+        </message>
+        <message>
+            <source>Run the program to the end or to a breakpoint (F5)</source>
+            <translation>运行程序到结束或断点（F5）</translation>
+        </message>
+        <message>
+            <source>Step</source>
+            <translation>步骤</translation>
+        </message>
+        <message>
+            <source>Run one step (F10)</source>
+            <translation>执行一步（F10）</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>Stop and start over (Shift+F5)</source>
+            <translation>停止并从头开始（Shift+F5）</translation>
+        </message>
+        <message>
+            <source>Breakpoint</source>
+            <translation>断点</translation>
+        </message>
+        <message>
+            <source>Stop before the selected step (F9)</source>
+            <translation>在所选步骤前停止（F9）</translation>
+        </message>
+        <message>
+            <source>Export Python…</source>
+            <translation>导出 Python…</translation>
+        </message>
+        <message>
+            <source>Save the program as a Python script</source>
+            <translation>将程序保存为 Python 脚本</translation>
+        </message>
+        <message>
+            <source>Blocks</source>
+            <translation>块</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>变量</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>值</translation>
+        </message>
+        <message>
+            <source>What the program prints appears here.</source>
+            <translation>程序打印的内容显示在这里。</translation>
+        </message>
+        <message>
+            <source>Run</source>
+            <translation>运行</translation>
+        </message>
+        <message>
+            <source>Untitled Flow</source>
+            <translation>未命名流程</translation>
+        </message>
+        <message>
+            <source>Select and press Delete to remove this arrow</source>
+            <translation>选中后按 Delete 删除此箭头</translation>
+        </message>
+        <message>
+            <source>Select a step to edit it.</source>
+            <translation>选择一个步骤进行编辑。</translation>
+        </message>
+        <message>
+            <source>a name, like total</source>
+            <translation>名称，例如 total</translation>
+        </message>
+        <message>
+            <source>an expression, like x + 1 or 'Hello ' + name</source>
+            <translation>表达式，例如 x + 1 或 'Hello ' + name</translation>
+        </message>
+        <message>
+            <source>Condition</source>
+            <translation>条件</translation>
+        </message>
+        <message>
+            <source>The program starts here.</source>
+            <translation>程序从这里开始。</translation>
+        </message>
+        <message>
+            <source>The program stops here.</source>
+            <translation>程序在这里结束。</translation>
+        </message>
+        <message>
+            <source>Expressions are Python: numbers, 'text', True/False, variables, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</source>
+            <translation>表达式使用 Python：数字、'text'、True/False、变量、+ - * / // %、== != &lt; &lt;= &gt; &gt;=、and/or/not、len() str() int() float() round() abs() min() max()。</translation>
+        </message>
+        <message>
+            <source>This flow has no block shape: %1</source>
+            <translation>此流程无法表示为积木：%1</translation>
+        </message>
+        <message>
+            <source>Add steps after Start to build the program.</source>
+            <translation>在“开始”之后添加步骤来构建程序。</translation>
+        </message>
+        <message>
+            <source>Error: %1</source>
+            <translation>错误: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Stopped by an error after %n step(s)</source>
+            <translation>
+                <numerusform>执行 %n 步后因错误停止</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>Finished in %n step(s)</source>
+            <translation>
+                <numerusform>用 %n 步完成</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>Paused before the highlighted step (%n step(s) so far)</source>
+            <translation>
+                <numerusform>在高亮的步骤前暂停（已执行 %n 步）</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Flow</source>
+            <translation>流程</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>无法打开 %1：%2</translation>
+        </message>
+        <message>
+            <source>Save Flow</source>
+            <translation>保存流程</translation>
+        </message>
+        <message>
+            <source>RYTE Flow (*.ryflow)</source>
+            <translation>RYTE 流程 (*.ryflow)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>无法保存 %1：%2</translation>
+        </message>
+        <message>
+            <source>Export Python</source>
+            <translation>导出 Python</translation>
+        </message>
+        <message>
+            <source>This flow can't be written as Python: %1</source>
+            <translation>此流程无法写成 Python：%1</translation>
+        </message>
+        <message>
+            <source>Python script (*.py)</source>
+            <translation>Python 脚本 (*.py)</translation>
         </message>
     </context>
     <context>
@@ -11861,12 +12288,56 @@ Max: %4</source>
             <translation>Studio: Code Studio</translation>
         </message>
         <message>
+            <source>Ctrl+Alt+1</source>
+            <translation>Ctrl+Alt+1</translation>
+        </message>
+        <message>
             <source>Studio: Dev Studio</source>
             <translation>Studio: Dev Studio</translation>
         </message>
         <message>
+            <source>Ctrl+Alt+2</source>
+            <translation>Ctrl+Alt+2</translation>
+        </message>
+        <message>
             <source>Studio: Designer Studio</source>
             <translation>Studio: Designer Studio</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+3</source>
+            <translation>Ctrl+Alt+3</translation>
+        </message>
+        <message>
+            <source>Studio: Show Two Studios Side by Side…</source>
+            <translation>Studio：并排显示两个 Studio…</translation>
+        </message>
+        <message>
+            <source>Code Studio</source>
+            <translation>Code Studio</translation>
+        </message>
+        <message>
+            <source>Dev Studio</source>
+            <translation>Dev Studio</translation>
+        </message>
+        <message>
+            <source>Designer Studio</source>
+            <translation>Designer Studio</translation>
+        </message>
+        <message>
+            <source>Two Studios</source>
+            <translation>两个 Studio</translation>
+        </message>
+        <message>
+            <source>Show beside this one:</source>
+            <translation>在此旁边显示：</translation>
+        </message>
+        <message>
+            <source>Studio: Open Dev Studio in New Window</source>
+            <translation>工作室：在新窗口中打开 Dev Studio</translation>
+        </message>
+        <message>
+            <source>Studio: Open Designer Studio in New Window</source>
+            <translation>工作室：在新窗口中打开 Designer Studio</translation>
         </message>
         <message>
             <source>Dev Studio: New UI Design</source>
@@ -11891,6 +12362,46 @@ Max: %4</source>
         <message>
             <source>Open a UI design first</source>
             <translation>请先打开 UI 设计</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Flow</source>
+            <translation>Dev Studio：新建流程</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export Flow as Python…</source>
+            <translation>Dev Studio：将流程导出为 Python…</translation>
+        </message>
+        <message>
+            <source>Open a flow first</source>
+            <translation>请先打开流程</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export React…</source>
+            <translation>Dev Studio：导出 React…</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Show Waveform</source>
+            <translation>Designer Studio：显示波形</translation>
+        </message>
+        <message>
+            <source>Show Waveform</source>
+            <translation>显示波形</translation>
+        </message>
+        <message>
+            <source>Sounds (*.wav *.mp3 *.m4a *.aac *.flac *.ogg *.opus *.aiff)</source>
+            <translation>声音 (*.wav *.mp3 *.m4a *.aac *.flac *.ogg *.opus *.aiff)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Trim Sound or Video…</source>
+            <translation>Designer Studio：剪切声音或视频…</translation>
+        </message>
+        <message>
+            <source>Trim Sound or Video</source>
+            <translation>剪切声音或视频</translation>
+        </message>
+        <message>
+            <source>Android: Devices and Logcat</source>
+            <translation>Android：设备和 Logcat</translation>
         </message>
         <message>
             <source>Designer Studio: New Pixel Art…</source>
@@ -12030,6 +12541,65 @@ Max: %4</source>
         </message>
     </context>
     <context>
+        <name>ModelViewer</name>
+        <message>
+            <source>Reset View</source>
+            <translation>重置视图</translation>
+        </message>
+        <message>
+            <source>Back to the first view (double-click)</source>
+            <translation>回到最初的视图（双击）</translation>
+        </message>
+        <message>
+            <source>Wireframe</source>
+            <translation>线框</translation>
+        </message>
+        <message>
+            <source>Show the triangles' edges</source>
+            <translation>显示三角形的边</translation>
+        </message>
+        <message>
+            <source>Export PNG…</source>
+            <translation>导出 PNG…</translation>
+        </message>
+        <message>
+            <source>Save this view as a picture</source>
+            <translation>将此视图保存为图片</translation>
+        </message>
+        <message>
+            <source>Export PNG</source>
+            <translation>导出 PNG</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>PNG 图像 (*.png)</translation>
+        </message>
+        <message>
+            <source>Could not save %1</source>
+            <translation>无法保存 %1</translation>
+        </message>
+        <message>
+            <source>Could not read the model: %1</source>
+            <translation>无法读取模型：%1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n triangle(s)</source>
+            <translation>
+                <numerusform>%n 个三角形</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n vertex(es)</source>
+            <translation>
+                <numerusform>%n 个顶点</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>shape only: materials and textures are not shown</source>
+            <translation>仅形状：不显示材质和纹理</translation>
+        </message>
+    </context>
+    <context>
         <name>NewExtensionDialog</name>
         <message>
             <source>New Extension</source>
@@ -12086,6 +12656,65 @@ Max: %4</source>
         <message>
             <source>Creates %1 (ID %2).</source>
             <translation>将创建 %1 (ID %2)。</translation>
+        </message>
+    </context>
+    <context>
+        <name>OfficeViewer</name>
+        <message>
+            <source>Export…</source>
+            <translation>导出…</translation>
+        </message>
+        <message>
+            <source>Save the contents as Markdown, HTML or CSV</source>
+            <translation>将内容保存为 Markdown、HTML 或 CSV</translation>
+        </message>
+        <message>
+            <source>%1: only the first 5000 rows and 200 columns are shown</source>
+            <translation>%1：仅显示前 5000 行和 200 列</translation>
+        </message>
+        <message>
+            <source>Values as stored: formulas show their last result, dates show as numbers.</source>
+            <translation>按存储的值显示：公式显示最后的结果，日期显示为数字。</translation>
+        </message>
+        <message>
+            <source>(no text)</source>
+            <translation>（无文本）</translation>
+        </message>
+        <message>
+            <source>Slide text only: layout, pictures and animations are not shown.</source>
+            <translation>仅幻灯片文本：不显示布局、图片和动画。</translation>
+        </message>
+        <message>
+            <source>Read-only view. %1</source>
+            <translation>只读视图。%1</translation>
+        </message>
+        <message>
+            <source>Could not read the file: %1</source>
+            <translation>无法读取文件：%1</translation>
+        </message>
+        <message>
+            <source>Export Sheet</source>
+            <translation>导出工作表</translation>
+        </message>
+        <message>
+            <source>CSV (*.csv)</source>
+            <translation>CSV (*.csv)</translation>
+        </message>
+        <message>
+            <source>Export Slides</source>
+            <translation>导出幻灯片</translation>
+        </message>
+        <message>
+            <source>Markdown (*.md)</source>
+            <translation>Markdown (*.md)</translation>
+        </message>
+        <message>
+            <source>Export Document</source>
+            <translation>导出文档</translation>
+        </message>
+        <message>
+            <source>Markdown (*.md);;HTML (*.html)</source>
+            <translation>Markdown (*.md);;HTML (*.html)</translation>
         </message>
     </context>
     <context>
@@ -12287,6 +12916,14 @@ Max: %4</source>
             <translation>绘制像素 (B)；右键擦除</translation>
         </message>
         <message>
+            <source>Brush</source>
+            <translation>画笔</translation>
+        </message>
+        <message>
+            <source>Soft, anti-aliased painting (P); a pen's pressure sets the size</source>
+            <translation>柔和、抗锯齿绘画 (P)；手写笔压力决定大小</translation>
+        </message>
+        <message>
             <source>Eraser</source>
             <translation>橡皮擦</translation>
         </message>
@@ -12319,14 +12956,6 @@ Max: %4</source>
             <translation>从画布取色 (I)</translation>
         </message>
         <message>
-            <source>Select</source>
-            <translation>SELECT</translation>
-        </message>
-        <message>
-            <source>Drag a rectangle to select (M); a click clears it</source>
-            <translation>拖动以框选 (M)；单击取消</translation>
-        </message>
-        <message>
             <source>Move</source>
             <translation>移动</translation>
         </message>
@@ -12341,6 +12970,22 @@ Max: %4</source>
         <message>
             <source>Brush size; with a pen, pressure makes it thinner</source>
             <translation>画笔大小；使用手写笔时压力越小越细</translation>
+        </message>
+        <message>
+            <source>Tolerance </source>
+            <translation>容差 </translation>
+        </message>
+        <message>
+            <source>Magic wand: how far a colour may differ (0 = the same colour only)</source>
+            <translation>魔棒：颜色可相差多少（0 = 仅相同颜色）</translation>
+        </message>
+        <message>
+            <source>Contiguous</source>
+            <translation>连续</translation>
+        </message>
+        <message>
+            <source>Magic wand: only pixels touching the one clicked</source>
+            <translation>魔棒：仅与单击处相连的像素</translation>
         </message>
         <message>
             <source>Colour</source>
@@ -12407,6 +13052,14 @@ Max: %4</source>
             <translation>Ctrl+Shift+A</translation>
         </message>
         <message>
+            <source>Invert Selection</source>
+            <translation>反选</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+I</source>
+            <translation>Ctrl+Shift+I</translation>
+        </message>
+        <message>
             <source>Copy</source>
             <translation>复制</translation>
         </message>
@@ -12433,10 +13086,6 @@ Max: %4</source>
         <message>
             <source>Rotate 90° Clockwise</source>
             <translation>顺时针旋转 90°</translation>
-        </message>
-        <message>
-            <source>Rotating needs a square selection (or a square canvas).</source>
-            <translation>旋转需要正方形选区（或正方形画布）。</translation>
         </message>
         <message>
             <source>Canvas Size…</source>
@@ -12595,6 +13244,46 @@ Max: %4</source>
             <translation>粘贴的图像（%1×%2）大于画布，只粘贴了能放下的部分。要保留全部，请先使用“编辑 › 画布大小…”。</translation>
         </message>
         <message>
+            <source>Adjust Colours</source>
+            <translation>调整颜色</translation>
+        </message>
+        <message>
+            <source>Brightness</source>
+            <translation>亮度</translation>
+        </message>
+        <message>
+            <source>Contrast</source>
+            <translation>对比度</translation>
+        </message>
+        <message>
+            <source>Saturation</source>
+            <translation>饱和度</translation>
+        </message>
+        <message>
+            <source>Transform</source>
+            <translation>转换</translation>
+        </message>
+        <message>
+            <source>Smooth (blends pixels; off keeps pixel art sharp)</source>
+            <translation>平滑（混合像素；关闭可保持像素画清晰）</translation>
+        </message>
+        <message>
+            <source>Scale</source>
+            <translation>缩放</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>旋转</translation>
+        </message>
+        <message>
+            <source>Load Palette</source>
+            <translation>载入调色板</translation>
+        </message>
+        <message>
+            <source>Palettes (*.gpl *.pal *.hex *.txt)</source>
+            <translation>调色板 (*.gpl *.pal *.hex *.txt)</translation>
+        </message>
+        <message>
             <source>Canvas Size</source>
             <translation>画布大小</translation>
         </message>
@@ -12655,6 +13344,70 @@ Max: %4</source>
             <translation>图层 %1</translation>
         </message>
         <message>
+            <source>Box Select</source>
+            <translation>矩形选择</translation>
+        </message>
+        <message>
+            <source>Drag a rectangle to select (M); a click clears it; Shift adds</source>
+            <translation>拖动矩形以选择 (M)；单击取消；Shift 添加</translation>
+        </message>
+        <message>
+            <source>Lasso</source>
+            <translation>套索</translation>
+        </message>
+        <message>
+            <source>Draw around the pixels to select (Q); Shift adds</source>
+            <translation>围绕要选择的像素绘制 (Q)；Shift 添加</translation>
+        </message>
+        <message>
+            <source>Wand</source>
+            <translation>魔棒</translation>
+        </message>
+        <message>
+            <source>Select the area of one colour (W), within the tolerance; Shift adds</source>
+            <translation>选择一种颜色的区域 (W)，在容差范围内；Shift 添加</translation>
+        </message>
+        <message>
+            <source>Transform…</source>
+            <translation>变换…</translation>
+        </message>
+        <message>
+            <source>Ctrl+T</source>
+            <translation>Ctrl+T</translation>
+        </message>
+        <message>
+            <source>Adjust Colours…</source>
+            <translation>调整颜色…</translation>
+        </message>
+        <message>
+            <source>Invert Colours</source>
+            <translation>反转颜色</translation>
+        </message>
+        <message>
+            <source>Grayscale</source>
+            <translation>灰度</translation>
+        </message>
+        <message>
+            <source>Blur…</source>
+            <translation>模糊…</translation>
+        </message>
+        <message>
+            <source>Blur</source>
+            <translation>模糊</translation>
+        </message>
+        <message>
+            <source>Radius (pixels):</source>
+            <translation>半径（像素）：</translation>
+        </message>
+        <message>
+            <source>Load Palette…</source>
+            <translation>载入调色板…</translation>
+        </message>
+        <message>
+            <source>Reset Palette</source>
+            <translation>重置调色板</translation>
+        </message>
+        <message>
             <source>Could not save %1: %2</source>
             <translation>无法保存 %1：%2</translation>
         </message>
@@ -12667,6 +13420,10 @@ Max: %4</source>
             <translation>Pixel Studio，图层和帧 (*.rypix)</translation>
         </message>
         <message>
+            <source>A GIF keeps every frame but merges the visible layers into one. Save the layers as a .rypix file instead?</source>
+            <translation>GIF 会保留所有帧，但会把可见图层合并为一层。改为将图层保存为 .rypix 文件吗？</translation>
+        </message>
+        <message>
             <source>A PNG keeps only the visible layers of frame %1, flattened. Save the layers and frames as a .rypix file instead?</source>
             <translation>PNG 只会保存第 %1 帧中可见图层合并后的结果。改为将图层和帧保存为 .rypix 文件吗？</translation>
         </message>
@@ -12677,6 +13434,10 @@ Max: %4</source>
         <message>
             <source>Flatten to PNG</source>
             <translation>合并为 PNG</translation>
+        </message>
+        <message>
+            <source>Merge Layers into GIF</source>
+            <translation>合并图层为 GIF</translation>
         </message>
         <message>
             <source>%1×%2 px · zoom %3×</source>
@@ -13138,12 +13899,40 @@ Requires %1</source>
             <translation>检查损坏</translation>
         </message>
         <message>
+            <source>Undo AI Change</source>
+            <translation>撤销 AI 更改</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>备份</translation>
+        </message>
+        <message>
+            <source>Back Up…</source>
+            <translation>备份…</translation>
+        </message>
+        <message>
+            <source>Bring Back from Backup…</source>
+            <translation>从备份取回…</translation>
+        </message>
+        <message>
             <source>File</source>
             <translation>文件</translation>
         </message>
         <message>
             <source>Change since the snapshot</source>
             <translation>快照之后的更改</translation>
+        </message>
+        <message>
+            <source>%1 (before ↔ after the AI)</source>
+            <translation>%1（AI 前 ↔ 后）</translation>
+        </message>
+        <message>
+            <source>Before</source>
+            <translation>之前</translation>
+        </message>
+        <message>
+            <source>After</source>
+            <translation>之后</translation>
         </message>
         <message>
             <source>%1 (snapshot ↔ now)</source>
@@ -13168,12 +13957,44 @@ Requires %1</source>
             </translation>
         </message>
         <message>
+            <source>AI rewrote</source>
+            <translation>AI 已重写</translation>
+        </message>
+        <message>
+            <source>AI created</source>
+            <translation>AI 已创建</translation>
+        </message>
+        <message>
+            <source>AI edited</source>
+            <translation>AI 已编辑</translation>
+        </message>
+        <message>
+            <source>AI deleted</source>
+            <translation>AI 已删除</translation>
+        </message>
+        <message>
+            <source>undone</source>
+            <translation>已撤消</translation>
+        </message>
+        <message>
             <source>No snapshots yet: Create Checkpoint saves the project as it is now.</source>
             <translation>还没有快照：“创建检查点”会保存项目的当前状态。</translation>
         </message>
         <message>
             <source>Reading the project…</source>
             <translation>正在读取项目…</translation>
+        </message>
+        <message>
+            <source>double-click for the change; Undo AI Change puts it back</source>
+            <translation>双击查看修改；“撤销 AI 修改”可还原</translation>
+        </message>
+        <message>
+            <source>too large to keep: cannot be undone</source>
+            <translation>太大未保存：无法撤销</translation>
+        </message>
+        <message>
+            <source>From the AI chat “%1”</source>
+            <translation>来自 AI 聊天“%1”</translation>
         </message>
         <message>
             <source>changed</source>
@@ -13194,6 +14015,50 @@ Requires %1</source>
         <message>
             <source>%1 changed, %2 deleted, %3 new</source>
             <translation>%1 个已更改，%2 个已删除，%3 个新增</translation>
+        </message>
+        <message>
+            <source>Put %1 back as it was before the AI changed it?</source>
+            <translation>将 %1 恢复到 AI 修改之前？</translation>
+        </message>
+        <message>
+            <source>%1 was changed again after the AI. Undo anyway and lose those later changes?</source>
+            <translation>%1 在 AI 之后又被修改过。仍要撤销并丢弃之后的修改吗？</translation>
+        </message>
+        <message>
+            <source>Undid the AI change to %1</source>
+            <translation>已撤销 AI 对 %1 的修改</translation>
+        </message>
+        <message>
+            <source>Back Up Snapshots To</source>
+            <translation>快照备份到</translation>
+        </message>
+        <message>
+            <source>Backing up…</source>
+            <translation>正在备份…</translation>
+        </message>
+        <message>
+            <source>Backed up to %1: %2 new snapshot(s), %3 new file(s).</source>
+            <translation>已备份到 %1：新快照 %2 个，新文件 %3 个。</translation>
+        </message>
+        <message>
+            <source>Backup failed: %1</source>
+            <translation>备份失败：%1</translation>
+        </message>
+        <message>
+            <source>Bring Back Snapshots From</source>
+            <translation>从以下位置取回快照</translation>
+        </message>
+        <message>
+            <source>Checking the backup…</source>
+            <translation>正在检查备份…</translation>
+        </message>
+        <message>
+            <source>Brought back %1 snapshot(s). Damaged or incomplete ones were left out.</source>
+            <translation>已取回 %1 个快照。损坏或不完整的已排除。</translation>
+        </message>
+        <message>
+            <source>Could not read the backup: %1</source>
+            <translation>无法读取备份：%1</translation>
         </message>
         <message>
             <source>Create Checkpoint</source>
@@ -16463,6 +17328,22 @@ alice@example.com, bob@test.com
         <message>
             <source>A project bigger than this is not snapshotted.</source>
             <translation>大于此大小的项目不会创建快照。</translation>
+        </message>
+        <message>
+            <source>Snapshot Backup Folder</source>
+            <translation>快照备份文件夹</translation>
+        </message>
+        <message>
+            <source>After each automatic snapshot, new snapshots are copied here (a cloud-synced folder such as iCloud Drive, Dropbox or OneDrive, a network share or a disk). Empty: no backup. Recovery Center › Back Up… chooses it.</source>
+            <translation>每次自动快照后，把新快照复制到这里（iCloud Drive、Dropbox、OneDrive 等云同步文件夹、网络共享或磁盘）。留空则不备份。可在“恢复中心 › 备份…”中选择。</translation>
+        </message>
+        <message>
+            <source>Studio Follows the File</source>
+            <translation>工作室跟随文件</translation>
+        </message>
+        <message>
+            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio, and a UI design or flow to the Dev Studio. Off: everything opens in the Code Studio.</source>
+            <translation>打开图片、字体、声音、视频、3D 模型或图纸时切换到 Designer Studio，打开 UI 设计或流程时切换到 Dev Studio。关闭：全部在 Code Studio 中打开。</translation>
         </message>
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
@@ -20507,12 +21388,12 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
     <context>
         <name>StudioHome</name>
         <message>
-            <source>Build screens visually. More tools (blocks, nodes, game scenes) come in later versions.</source>
-            <translation>可视化地制作界面。积木、节点、游戏场景等工具将在后续版本加入。</translation>
+            <source>Build screens visually and draw programs as flows that run here and export to Python.</source>
+            <translation>可视化地构建界面，把程序画成流程，在这里运行并导出为 Python。</translation>
         </message>
         <message>
-            <source>Draw and edit. More editors (painting, image, audio, video, 3D, documents) come in later versions.</source>
-            <translation>绘制与编辑。绘画、图片、音频、视频、3D、文档编辑器将在后续版本加入。</translation>
+            <source>Pixel art and painting, sound and video trimming; 3D models (.obj, .stl, .ply), CAD drawings (.dxf) and documents (.docx, .hwp, .hwpx, .xlsx, .pptx) open for viewing and export.</source>
+            <translation>像素画与绘画，声音和视频裁剪；可打开查看并导出 3D 模型（.obj、.stl、.ply）、CAD 图纸（.dxf）和文档（.docx、.hwp、.hwpx、.xlsx、.pptx）。</translation>
         </message>
         <message>
             <source>New UI Design</source>
@@ -20523,12 +21404,24 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
             <translation>打开 UI 设计 (.ryui)…</translation>
         </message>
         <message>
+            <source>New Flow (visual program)</source>
+            <translation>新建流程（可视化程序）</translation>
+        </message>
+        <message>
             <source>New Pixel Art</source>
             <translation>新建像素画</translation>
         </message>
         <message>
             <source>Open Image in Pixel Studio…</source>
             <translation>在 Pixel Studio 中打开图片…</translation>
+        </message>
+        <message>
+            <source>Show a Sound's Waveform…</source>
+            <translation>显示声音波形…</translation>
+        </message>
+        <message>
+            <source>Trim Sound or Video…</source>
+            <translation>裁剪声音或视频…</translation>
         </message>
         <message>
             <source>Dev Studio</source>
@@ -21809,6 +22702,14 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
             <translation>将界面保存为 Qt Quick (QML) 文件，包括锚定</translation>
         </message>
         <message>
+            <source>Export React…</source>
+            <translation>导出 React…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a React component (JSX)</source>
+            <translation>将界面保存为 React 组件（JSX）</translation>
+        </message>
+        <message>
             <source>Align</source>
             <translation>对齐</translation>
         </message>
@@ -21883,6 +22784,22 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
         <message>
             <source>Columns:</source>
             <translation>列数：</translation>
+        </message>
+        <message>
+            <source>Group into Row Container</source>
+            <translation>组合到行容器</translation>
+        </message>
+        <message>
+            <source>Group into Column Container</source>
+            <translation>组合到列容器</translation>
+        </message>
+        <message>
+            <source>Group into Wrapping Container</source>
+            <translation>组合到自动换行容器</translation>
+        </message>
+        <message>
+            <source>Take Out of Container</source>
+            <translation>移出容器</translation>
         </message>
         <message>
             <source>Left</source>
@@ -22005,6 +22922,42 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
             <translation>锚定（垂直）</translation>
         </message>
         <message>
+            <source>Row</source>
+            <translation>行</translation>
+        </message>
+        <message>
+            <source>Column</source>
+            <translation>列</translation>
+        </message>
+        <message>
+            <source>Wrap</source>
+            <translation>换行</translation>
+        </message>
+        <message>
+            <source>How this element places the elements inside it</source>
+            <translation>此元素如何排列其中的元素</translation>
+        </message>
+        <message>
+            <source>Another screen (.ryui in the same folder) that a click opens in Preview and in the exported HTML, React and QML</source>
+            <translation>单击时打开的另一个界面（同一文件夹中的 .ryui），在预览以及导出的 HTML、React 和 QML 中生效</translation>
+        </message>
+        <message>
+            <source>Layout of children</source>
+            <translation>子元素布局</translation>
+        </message>
+        <message>
+            <source>Gap</source>
+            <translation>间距</translation>
+        </message>
+        <message>
+            <source>Padding</source>
+            <translation>内边距</translation>
+        </message>
+        <message>
+            <source>On click, go to</source>
+            <translation>单击时转到</translation>
+        </message>
+        <message>
             <source>Colour</source>
             <translation>颜色</translation>
         </message>
@@ -22057,6 +23010,22 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
             <translation>添加…</translation>
         </message>
         <message>
+            <source>(nothing)</source>
+            <translation>（无）</translation>
+        </message>
+        <message>
+            <source>%1 (missing)</source>
+            <translation>%1（缺失）</translation>
+        </message>
+        <message>
+            <source>Export React</source>
+            <translation>导出 React</translation>
+        </message>
+        <message>
+            <source>React component (*.jsx)</source>
+            <translation>React 组件 (*.jsx)</translation>
+        </message>
+        <message>
             <source>Export QML</source>
             <translation>导出 QML</translation>
         </message>
@@ -22083,6 +23052,108 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
         <message>
             <source>Could not save %1: %2</source>
             <translation>无法保存 %1：%2</translation>
+        </message>
+    </context>
+    <context>
+        <name>Viewers</name>
+        <message>
+            <source>Export</source>
+            <translation>导出</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>无法保存 %1：%2</translation>
+        </message>
+        <message>
+            <source>Trim</source>
+            <translation>剪切</translation>
+        </message>
+        <message>
+            <source>Cutting %1 needs ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg). WAV files are cut by RYTE itself.</source>
+            <translation>剪切 %1 需要 ffmpeg（brew install ffmpeg、winget install ffmpeg、apt install ffmpeg）。WAV 文件由 RYTE 自己剪切。</translation>
+        </message>
+        <message>
+            <source>Trim %1</source>
+            <translation>剪切 %1</translation>
+        </message>
+        <message>
+            <source>to the end, like 1:30.5</source>
+            <translation>到结尾，例如 1:30.5</translation>
+        </message>
+        <message>
+            <source>Exact cut (re-encodes; slower). Off: cuts at the nearest keyframe without quality loss.</source>
+            <translation>精确剪切（重新编码，较慢）。关闭：在最近的关键帧处无损剪切。</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>从</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>到</translation>
+        </message>
+        <message>
+            <source>The times are not valid (use 62.5, 1:02.5 or 0:01:02.5; the end after the start).</source>
+            <translation>时间无效（使用 62.5、1:02.5 或 0:01:02.5；结束需晚于开始）。</translation>
+        </message>
+        <message>
+            <source>Save the Part As</source>
+            <translation>将片段另存为</translation>
+        </message>
+        <message>
+            <source>Choose a different file: the original is kept.</source>
+            <translation>请选择其他文件：原文件会保留。</translation>
+        </message>
+        <message>
+            <source>Cutting with ffmpeg…</source>
+            <translation>正在用 ffmpeg 剪切…</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>ffmpeg failed: %1</source>
+            <translation>ffmpeg 失败：%1</translation>
+        </message>
+    </context>
+    <context>
+        <name>WaveformView</name>
+        <message>
+            <source>Cut Out Selection…</source>
+            <translation>剪出所选片段…</translation>
+        </message>
+        <message>
+            <source>Save the chosen part as a new file</source>
+            <translation>将所选片段保存为新文件</translation>
+        </message>
+        <message>
+            <source>Selected %1 – %2 (%3)</source>
+            <translation>已选择 %1 – %2（%3）</translation>
+        </message>
+        <message>
+            <source>%1 (waveform)</source>
+            <translation>%1（波形）</translation>
+        </message>
+        <message>
+            <source>%1 long · drag across the waveform to choose a part</source>
+            <translation>时长 %1 · 在波形上拖动以选择片段</translation>
+        </message>
+        <message>
+            <source>Could not read the sound: %1</source>
+            <translation>无法读取声音：%1</translation>
+        </message>
+        <message>
+            <source>Other formats than WAV need ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</source>
+            <translation>WAV 以外的格式需要 ffmpeg（brew install ffmpeg、winget install ffmpeg、apt install ffmpeg）。</translation>
+        </message>
+        <message>
+            <source>Reading the sound with ffmpeg…</source>
+            <translation>正在用 ffmpeg 读取声音…</translation>
+        </message>
+        <message>
+            <source>ffmpeg could not read it: %1</source>
+            <translation>ffmpeg 无法读取：%1</translation>
         </message>
     </context>
     <context>
@@ -22273,6 +23344,10 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
         <message>
             <source>Open a new window instead of using the running one</source>
             <translation>打开新窗口，而不是使用正在运行的窗口</translation>
+        </message>
+        <message>
+            <source>Start in a Studio: code, dev or designer</source>
+            <translation>以工作室启动：code、dev 或 designer</translation>
         </message>
         <message>
             <source>Install an extension (.rytex / .vsix file or folder), then exit</source>

@@ -91,6 +91,9 @@ public:
 	void applyPendingTabDrop();
 	void ensureWelcome(); // shows the welcome page when no editor is open
 
+	void switchStudio(const QString &studio); // code, dev or designer: its last tab, else its start page
+	void showStudioBeside(const QString &studio); // that Studio in an editor group beside the current one
+
 protected:
 	void closeEvent(QCloseEvent *event) override;
 	void showEvent(QShowEvent *event) override;
@@ -351,8 +354,8 @@ private:
 	void openCompilerView(int page);
 	// MainWindowStudio.cpp: Code / Dev / Designer Studio.
 	static QString studioOf(const EditorTab *tab); // "code", "dev" or "designer"
+	static QString studioForFile(const QString &path); // the Studio a file opens in; "" = Code
 	void buildStudioCommands(QMenu *view);
-	void switchStudio(const QString &studio);
 	void updateStudioButtons();
 	EditorTab *wireUiDesigner(class UiDesigner *designer); // 0 assembly, 1 memory layout of the active C / C++ file
 	void openLauncher();
@@ -673,6 +676,7 @@ private:
 	QToolButton *m_commandCenter = nullptr;
 	QToolButton *m_layoutButton = nullptr;
 	QToolButton *m_launcherButton = nullptr;
+	QToolButton *m_recoveryButton = nullptr;
 	QMap<QString, QToolButton *> m_studioButtons;	   // studio id → its button in the title strip
 	QHash<QString, QPointer<EditorTab>> m_studioTabs; // studio id → the last tab used in it
 	QToolButton *m_primaryButton = nullptr;

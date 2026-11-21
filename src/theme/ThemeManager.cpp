@@ -263,6 +263,28 @@ void ThemeManager::loadInitialTheme()
 	if (id.isEmpty()) {
 		id = s.value(QStringLiteral("theme/id"), QStringLiteral("ryte-oled")).toString();
 	}
+	if (id == QLatin1String("ryte-oled")) {
+		Theme oled = Theme::oledDefaults();
+		oled.builtIn = true;
+		setTheme(oled, false);
+		return;
+	}
+	const QString builtInPath = QStringLiteral(":/themes/%1.json").arg(id);
+	if (QFileInfo::exists(builtInPath)) {
+		Theme t = loadThemeFile(builtInPath, true);
+		if (!t.id.isEmpty()) {
+			setTheme(t, false);
+			return;
+		}
+	}
+	const QString userPath = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QStringLiteral("/themes/%1.json").arg(id);
+	if (QFileInfo::exists(userPath)) {
+		Theme t = loadThemeFile(userPath, false);
+		if (!t.id.isEmpty()) {
+			setTheme(t, false);
+			return;
+		}
+	}
 	for (const Theme &t : availableThemes()) {
 		if (t.id == id) {
 			setTheme(t, false);
@@ -473,7 +495,7 @@ QIcon ThemeManager::icon(const QString &name, const QColor &color) const
 		return *it;
 	}
 	QIcon icon;
-	for (int size : { 16, 24, 32, 48 }) {
+	for (int size : { 16, 24, 32 }) {
 		icon.addPixmap(pixmap(name, size, color));
 	}
 	m_iconCache.insert(key, icon);
@@ -488,7 +510,7 @@ QIcon ThemeManager::stateIcon(const QString &name) const
 		return *it;
 	}
 	QIcon icon;
-	for (int size : { 16, 24, 32, 48 }) {
+	for (int size : { 16, 24, 32 }) {
 		icon.addPixmap(pixmap(name, size, m_theme.color("icon")), QIcon::Normal, QIcon::Off);
 		icon.addPixmap(pixmap(name, size, m_theme.color("iconActive")), QIcon::Normal, QIcon::On);
 		icon.addPixmap(pixmap(name, size, m_theme.color("iconActive")), QIcon::Active, QIcon::Off);
@@ -528,12 +550,15 @@ QFont ThemeManager::editorFont() const
 	QFont f = QFontDatabase::systemFont(QFontDatabase::FixedFont);
 	QString family = m_theme.editorFontFamily;
 	if (family.isEmpty()) {
-		for (const char *candidate : { "JetBrains Mono", "Cascadia Code", "SF Mono", "Menlo", "Consolas" }) {
-			if (QFontDatabase::hasFamily(QString::fromLatin1(candidate))) {
-				family = QString::fromLatin1(candidate);
-				break;
+		static const QString defaultMono = [] {
+			for (const char *candidate : { "JetBrains Mono", "Cascadia Code", "SF Mono", "Menlo", "Consolas" }) {
+				if (QFontDatabase::hasFamily(QString::fromLatin1(candidate))) {
+					return QString::fromLatin1(candidate);
+				}
 			}
-		}
+			return QString();
+		}();
+		family = defaultMono;
 	}
 	// Hangul comes from a separate font (D2Coding by default) while Latin text keeps the
 	// editor font: Qt falls back to the next family only for characters the first one lacks.

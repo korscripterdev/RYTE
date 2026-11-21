@@ -33,6 +33,16 @@ private:
 	void deleteSnapshot();
 	void runVerify();
 	QString selectedId() const;
+	bool isAiSelected() const; // a change of the AI chat, not a snapshot
+	void undoAiChange();
+	void importFromBackup();
+
+public:
+	// Copies new snapshots to the backup folder (asks for one when empty).
+	void backupTo(const QString &folder);
+	static QString backupFolderFor(const QString &root, const QString &folder);
+
+private:
 	void setBusy(bool busy, const QString &text = QString());
 
 	QString m_root;
@@ -40,5 +50,6 @@ private:
 	QTreeWidget *m_changes;
 	QLabel *m_status;
 	QList<QPushButton *> m_buttons;
+	QPushButton *m_aiButton = nullptr;
 	Snapshots::Snapshot m_current;
 };

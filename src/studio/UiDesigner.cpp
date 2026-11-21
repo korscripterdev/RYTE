@@ -28,6 +28,7 @@
 #include <QPushButton>
 #include <QSaveFile>
 #include <QScrollArea>
+#include <QSet>
 #include <QShortcut>
 #include <QStandardPaths>
 #include <QSplitter>
@@ -239,6 +240,7 @@ UiDesigner::UiDesigner(const QString &path, QWidget *parent)
 	QToolButton *preview = button(tr("Preview"), tr("Export as HTML and show it"));
 	QToolButton *exportButton = button(tr("Export HTML…"), tr("Save the screen as a standalone HTML page"));
 	QToolButton *exportQmlButton = button(tr("Export QML…"), tr("Save the screen as a Qt Quick (QML) file, anchors included"));
+	QToolButton *exportReactButton = button(tr("Export React…"), tr("Save the screen as a React component (JSX)"));
 	layout->addLayout(bar);
 	// Align and arrange: on the selection (several with Ctrl/⌘-click or a drag on empty space).
 	QToolButton *alignButton = new QToolButton(this);
@@ -303,6 +305,30 @@ UiDesigner::UiDesigner(const QString &path, QWidget *parent)
 			change([&](UiDocument::Document &d) { UiDocument::arrange(d, ids, how, gap, columns); });
 		});
 	}
+	arrangeMenu->addSeparator();
+	for (const auto &[layout, label] : { std::pair { "row", QT_TR_NOOP("Group into Row Container") }, std::pair { "column", QT_TR_NOOP("Group into Column Container") },
+			 std::pair { "wrap", QT_TR_NOOP("Group into Wrapping Container") } }) {
+		const QString value = QString::fromLatin1(layout);
+		arrangeMenu->addAction(tr(label), this, [this, value] {
+			const QStringList ids = selectedIds();
+			if (ids.isEmpty()) {
+				return;
+			}
+			QString box;
+			change([&](UiDocument::Document &d) { box = UiDocument::groupIntoContainer(d, ids, value); });
+			selectElement(box);
+		});
+	}
+	arrangeMenu->addAction(tr("Take Out of Container"), this, [this] {
+		const QStringList ids = selectedIds();
+		change([&](UiDocument::Document &d) {
+			for (UiDocument::Element &e : d.elements) {
+				if (ids.contains(e.id)) {
+					e.parentId.clear();
+				}
+			}
+		});
+	});
 	arrangeButton->setMenu(arrangeMenu);
 	auto *firstRow = qobject_cast<QHBoxLayout *>(layout->itemAt(0)->layout());
 	firstRow->insertWidget(firstRow->count() - 1, alignButton);
@@ -397,6 +423,20 @@ UiDesigner::UiDesigner(const QString &path, QWidget *parent)
 	form->addRow(tr("Rotation"), m_rotation);
 	form->addRow(tr("Anchor (horizontal)"), m_anchorX);
 	form->addRow(tr("Anchor (vertical)"), m_anchorY);
+	m_layout = new QComboBox(m_properties);
+	m_layout->addItem(tr("None"), QStringLiteral("none"));
+	m_layout->addItem(tr("Row"), QStringLiteral("row"));
+	m_layout->addItem(tr("Column"), QStringLiteral("column"));
+	m_layout->addItem(tr("Wrap"), QStringLiteral("wrap"));
+	m_layout->setToolTip(tr("How this element places the elements inside it"));
+	m_gap = spin(0, 1000, 1);
+	m_padding = spin(0, 1000, 1);
+	m_link = new QComboBox(m_properties);
+	m_link->setToolTip(tr("Another screen (.ryui in the same folder) that a click opens in Preview and in the exported HTML, React and QML"));
+	form->addRow(tr("Layout of children"), m_layout);
+	form->addRow(tr("Gap"), m_gap);
+	form->addRow(tr("Padding"), m_padding);
+	form->addRow(tr("On click, go to"), m_link);
 	split->addWidget(m_layers);
 	split->addWidget(m_view);
 	split->addWidget(propertiesScroll);
@@ -426,6 +466,20 @@ UiDesigner::UiDesigner(const QString &path, QWidget *parent)
 	bindNumber(m_rotation, [](UiDocument::Element &e, double v) { e.rotation = v; });
 	bindNumber(m_gradientAngle, [](UiDocument::Element &e, double v) { e.gradientAngle = v; });
 	bindNumber(m_shadow, [](UiDocument::Element &e, double v) { e.shadowBlur = v; });
+	bindNumber(m_gap, [](UiDocument::Element &e, double v) { e.gap = v; });
+	bindNumber(m_padding, [](UiDocument::Element &e, double v) { e.padding = v; });
+	connect(m_layout, &QComboBox::currentIndexChanged, this, [this] {
+		const int i = indexOf(m_selected);
+		if (!m_updating && i >= 0) {
+			change([&](UiDocument::Document &d) { d.elements[i].layout = m_layout->currentData().toString(); });
+		}
+	});
+	connect(m_link, &QComboBox::currentIndexChanged, this, [this] {
+		const int i = indexOf(m_selected);
+		if (!m_updating && i >= 0) {
+			change([&](UiDocument::Document &d) { d.elements[i].link = m_link->currentData().toString(); });
+		}
+	});
 	connect(m_fontWeight, &QSpinBox::valueChanged, this, [this](int v) {
 		const int i = indexOf(m_selected);
 		if (!m_updating && i >= 0) {
@@ -597,6 +651,7 @@ UiDesigner::UiDesigner(const QString &path, QWidget *parent)
 		}
 	});
 	connect(exportQmlButton, &QToolButton::clicked, this, [this] { exportQml(); });
+	connect(exportReactButton, &QToolButton::clicked, this, [this] { exportReact(); });
 	connect(m_undo, &QUndoStack::cleanChanged, this, [this](bool clean) { emit modificationChanged(!clean); });
 
 	if (!m_path.isEmpty()) {
@@ -677,6 +732,7 @@ void UiDesigner::change(const std::function<void(UiDocument::Document &)> &edit)
 {
 	UiDocument::Document after = m_doc;
 	edit(after);
+	UiDocument::layoutContainers(after); // containers place their children after every edit
 	m_undo->push(new DocCommand(&m_doc, m_doc, after, [this] {
 		rebuildScene();
 		showProperties();
@@ -708,9 +764,17 @@ void UiDesigner::commitMoves()
 		}
 		if (!moved.isEmpty()) {
 			change([&](UiDocument::Document &d) {
-				for (UiDocument::Element &e : d.elements) {
-					if (moved.contains(e.id)) {
-						e.geometry.moveTopLeft(moved.value(e.id));
+				// Containers carry what is inside them; an element moved along with its container moves once.
+				for (auto it = moved.cbegin(); it != moved.cend(); ++it) {
+					const int i = indexOf(it.key());
+					bool ancestorMoved = false;
+					for (QString p = d.elements.at(i).parentId; !p.isEmpty() && !ancestorMoved;) {
+						ancestorMoved = moved.contains(p);
+						const int pi = indexOf(p);
+						p = pi >= 0 ? d.elements.at(pi).parentId : QString();
+					}
+					if (!ancestorMoved) {
+						UiDocument::moveBy(d, { it.key() }, it.value() - d.elements.at(i).geometry.topLeft());
 					}
 				}
 			});
@@ -812,6 +876,23 @@ void UiDesigner::showProperties()
 	m_gradientAngle->setValue(e.gradientAngle);
 	m_shadow->setValue(e.shadowBlur);
 	m_anchorX->setCurrentIndex(qMax(0, m_anchorX->findData(e.anchorX)));
+	m_layout->setCurrentIndex(qMax(0, m_layout->findData(e.layout)));
+	m_gap->setValue(e.gap);
+	m_padding->setValue(e.padding);
+	// The other screens of this folder.
+	m_link->clear();
+	m_link->addItem(tr("(nothing)"), QString());
+	if (!m_path.isEmpty()) {
+		for (const QFileInfo &fi : QDir(QFileInfo(m_path).absolutePath()).entryInfoList({ QStringLiteral("*.ryui") }, QDir::Files, QDir::Name)) {
+			if (fi.absoluteFilePath() != QFileInfo(m_path).absoluteFilePath()) {
+				m_link->addItem(fi.completeBaseName(), fi.completeBaseName());
+			}
+		}
+	}
+	if (!e.link.isEmpty() && m_link->findData(e.link) < 0) {
+		m_link->addItem(tr("%1 (missing)").arg(e.link), e.link);
+	}
+	m_link->setCurrentIndex(qMax(0, m_link->findData(e.link)));
 	m_anchorY->setCurrentIndex(qMax(0, m_anchorY->findData(e.anchorY)));
 	m_updating = false;
 }
@@ -826,6 +907,7 @@ void UiDesigner::reload()
 		return;
 	}
 	m_doc = doc;
+	UiDocument::layoutContainers(m_doc);
 	m_serial = int(m_doc.elements.size()) + 1;
 	m_undo->clear();
 	rebuildScene();
@@ -862,6 +944,27 @@ bool UiDesigner::saveAs(const QString &path)
 	return true;
 }
 
+bool UiDesigner::exportReact()
+{
+	if (m_path.isEmpty() && !save()) {
+		return false;
+	}
+	const QFileInfo fi(m_path);
+	QString base = fi.completeBaseName().isEmpty() ? QStringLiteral("Screen") : fi.completeBaseName();
+	base[0] = base.at(0).toUpper();
+	const QString path = QFileDialog::getSaveFileName(this, tr("Export React"), fi.absolutePath() + QLatin1Char('/') + base + QStringLiteral(".jsx"), tr("React component (*.jsx)"));
+	if (path.isEmpty()) {
+		return false;
+	}
+	QSaveFile f(path);
+	const QByteArray jsx = UiDocument::toReact(m_doc, QFileInfo(path).completeBaseName()).toUtf8();
+	if (!f.open(QIODevice::WriteOnly) || f.write(jsx) != jsx.size() || !f.commit()) {
+		QMessageBox::warning(this, tr("Export React"), tr("Could not save %1: %2").arg(QFileInfo(path).fileName(), f.errorString()));
+		return false;
+	}
+	return true;
+}
+
 bool UiDesigner::exportQml()
 {
 	if (m_path.isEmpty() && !save()) {
@@ -894,6 +997,38 @@ bool UiDesigner::exportHtml(QString *path)
 	}
 	const QFileInfo fi(m_path);
 	*path = fi.absolutePath() + QLatin1Char('/') + fi.completeBaseName() + QStringLiteral(".html");
+	// The screens this one links to, so clicking through works in the browser.
+	QStringList pending;
+	for (const UiDocument::Element &e : std::as_const(m_doc.elements)) {
+		if (!e.link.isEmpty() && !pending.contains(e.link)) {
+			pending << e.link;
+		}
+	}
+	QSet<QString> done { fi.completeBaseName() };
+	while (!pending.isEmpty()) {
+		const QString name = pending.takeFirst();
+		if (done.contains(name)) {
+			continue;
+		}
+		done.insert(name);
+		QFile in(fi.absoluteDir().filePath(name + QStringLiteral(".ryui")));
+		UiDocument::Document other;
+		QString error;
+		if (!in.open(QIODevice::ReadOnly) || !UiDocument::fromJson(in.read(UiDocument::kMaxBytes + 1), &other, &error)) {
+			continue; // a missing screen: its link simply leads nowhere
+		}
+		UiDocument::layoutContainers(other);
+		QSaveFile out(fi.absoluteDir().filePath(name + QStringLiteral(".html")));
+		const QByteArray html = UiDocument::toHtml(other).toUtf8();
+		if (out.open(QIODevice::WriteOnly) && out.write(html) == html.size()) {
+			out.commit();
+		}
+		for (const UiDocument::Element &e : std::as_const(other.elements)) {
+			if (!e.link.isEmpty()) {
+				pending << e.link;
+			}
+		}
+	}
 	QSaveFile f(*path);
 	const QByteArray html = UiDocument::toHtml(m_doc).toUtf8();
 	if (!f.open(QIODevice::WriteOnly) || f.write(html) != html.size() || !f.commit()) {

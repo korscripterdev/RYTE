@@ -80,35 +80,49 @@ QIcon ExplorerModel::iconFor(const QString &path, bool folder)
 			return themed;
 		}
 	}
-	const bool mono = Settings::stringValue("workbench.iconTheme") == QLatin1String("mono");
+	const QString iconTheme = Settings::stringValue("workbench.iconTheme");
+	const QString themeId = RYTE_THEME.theme().id;
+	const QString suffix = folder ? QStringLiteral("<dir>") : QFileInfo(path).suffix().toLower();
+	static QHash<QString, QIcon> iconCache;
+	static QString cachedThemeKey;
+	const QString themeKey = themeId + QLatin1Char('|') + iconTheme;
+	if (cachedThemeKey != themeKey) {
+		iconCache.clear();
+		cachedThemeKey = themeKey;
+	}
+	const QString cacheKey = suffix.isEmpty() ? QFileInfo(path).fileName().toLower() : suffix;
+	if (const auto it = iconCache.constFind(cacheKey); it != iconCache.constEnd()) {
+		return *it;
+	}
+
+	QIcon result;
+	const bool mono = iconTheme == QLatin1String("mono");
 	if (folder) {
-		return mono ? RYTE_THEME.icon(QStringLiteral("folder")) : RYTE_THEME.icon(QStringLiteral("folder"), RYTE_THEME.theme().color("accent"));
+		result = mono ? RYTE_THEME.icon(QStringLiteral("folder")) : RYTE_THEME.icon(QStringLiteral("folder"), RYTE_THEME.theme().color("accent"));
+	} else {
+		const bool pdf = path.endsWith(QLatin1String(".pdf"), Qt::CaseInsensitive);
+		if (mono) {
+			result = RYTE_THEME.icon(pdf ? QStringLiteral("pdf") : Languages::isFontFile(path) ? QStringLiteral("font") : Languages::isImageFile(path) ? QStringLiteral("image")
+				: Languages::isAudioFile(path) ? QStringLiteral("music") : Languages::isVideoFile(path) ? QStringLiteral("video") : QStringLiteral("file"));
+		} else if (pdf) {
+			result = RYTE_THEME.icon(QStringLiteral("pdf"), RYTE_THEME.theme().color("error"));
+		} else if (Languages::isFontFile(path)) {
+			result = RYTE_THEME.icon(QStringLiteral("font"), RYTE_THEME.theme().color("syntaxConstant"));
+		} else if (Languages::isImageFile(path)) {
+			result = RYTE_THEME.icon(QStringLiteral("image"), RYTE_THEME.theme().color("syntaxString"));
+		} else if (Languages::isAudioFile(path)) {
+			result = RYTE_THEME.icon(QStringLiteral("music"), RYTE_THEME.theme().color("syntaxType"));
+		} else if (Languages::isVideoFile(path)) {
+			result = RYTE_THEME.icon(QStringLiteral("video"), RYTE_THEME.theme().color("syntaxKeyword"));
+		} else {
+			const QString colorKey = Languages::iconColorKeyForFile(path);
+			result = !colorKey.isEmpty() ? RYTE_THEME.icon(QStringLiteral("file-code"), RYTE_THEME.theme().color(colorKey)) : RYTE_THEME.icon(QStringLiteral("file"));
+		}
 	}
-	const bool pdf = path.endsWith(QLatin1String(".pdf"), Qt::CaseInsensitive);
-	if (mono) {
-		return RYTE_THEME.icon(pdf ? QStringLiteral("pdf") : Languages::isFontFile(path) ? QStringLiteral("font") : Languages::isImageFile(path) ? QStringLiteral("image")
-			: Languages::isAudioFile(path) ? QStringLiteral("music") : Languages::isVideoFile(path) ? QStringLiteral("video") : QStringLiteral("file"));
+	if (iconCache.size() < 512) {
+		iconCache.insert(cacheKey, result);
 	}
-	if (pdf) {
-		return RYTE_THEME.icon(QStringLiteral("pdf"), RYTE_THEME.theme().color("error"));
-	}
-	if (Languages::isFontFile(path)) {
-		return RYTE_THEME.icon(QStringLiteral("font"), RYTE_THEME.theme().color("syntaxConstant"));
-	}
-	if (Languages::isImageFile(path)) {
-		return RYTE_THEME.icon(QStringLiteral("image"), RYTE_THEME.theme().color("syntaxString"));
-	}
-	if (Languages::isAudioFile(path)) {
-		return RYTE_THEME.icon(QStringLiteral("music"), RYTE_THEME.theme().color("syntaxType"));
-	}
-	if (Languages::isVideoFile(path)) {
-		return RYTE_THEME.icon(QStringLiteral("video"), RYTE_THEME.theme().color("syntaxKeyword"));
-	}
-	const QString colorKey = Languages::iconColorKeyForFile(path);
-	if (!colorKey.isEmpty()) {
-		return RYTE_THEME.icon(QStringLiteral("file-code"), RYTE_THEME.theme().color(colorKey));
-	}
-	return RYTE_THEME.icon(QStringLiteral("file"));
+	return result;
 }
 
 QVariant ExplorerModel::data(const QModelIndex &index, int role) const

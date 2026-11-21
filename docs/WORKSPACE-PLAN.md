@@ -93,32 +93,77 @@
 - Designer Studio: 조언만. 그리는 도구는 주지 않고, 시스템 프롬프트에 "편집했다고 말하지 말 것"을 넣었습니다.
 - 확인: 가짜 OpenAI 호환 서버로 "둥근 버튼에 파란 그라데이션" 요청 → `ui_apply` 호출 → 캔버스에 버튼 추가까지 앱에서 확인.
 
-## Phase 6 — Visual UI Designer (대부분 완료)
+## Phase 4 — Studio (완료)
 
-- 완료: 그라데이션 배경, 그림자, AI 변경 세트, 다중 선택과 함께 이동, 정렬·균등 배치, 가로/세로/격자 배치, 앵커(반응형 제약: left/right/center/stretch × top/bottom/center/stretch, `UiDocument::resizeScreen`), 반응형 HTML, QML(Qt Quick) 코드 내보내기(앵커·그라데이션·그림자 포함, qmllint·`qml` 실행 확인). 모델은 `UiDocument`의 순수 함수(`align`, `distribute`, `arrange`, `resizeScreen`, `toQml`)로 테스트합니다.
-- 남은 것: 요소를 담는 실시간 레이아웃 컨테이너(중첩, 자동 줄 바꿈), 웹 프레임워크(React 등) 컴포넌트 내보내기, 여러 화면과 화면 간 이동. QML 그라데이션은 네 방향으로만 반올림됩니다.
+- 상단 Code / Dev / Designer, Studio별 마지막 탭 기억(상태 유지), 기본 단축키 **Ctrl+Alt+1/2/3**(키보드 단축키에서 바꿀 수 있음).
+- **Studio를 새 창으로**: *Studio: 새 창에서 Dev(Designer) Studio 열기* → `RYTE --new-window --studio dev <프로젝트>`. 창마다 독립 프로세스라 서로 막지 않습니다.
+- **파일 종류별 자동 선택**(`workbench.studioFollowsFile`): 그림·글꼴·소리·영상·3D·도면 → Designer, `.ryui`·`.ryflow` → Dev.
+- 알려진 한계: 한 창 안에서 Studio 둘을 동시에 띄우는 분할은 기존 편집기 그룹 분할로 대신합니다.
 
-## Phase 7 — Pixel Studio (대부분 완료)
+## Phase 6 — Visual UI Designer (완료)
 
-- 완료: 레이어(보이기·이름·순서·불투명도·혼합 모드 7종), 프레임, 어니언 스킨, 재생, 스프라이트 시트, GIF 내보내기(자체 LZW 인코더, 프레임별 색표, 투명), `.rypix`, 브러시 크기와 펜 태블릿 압력(`QTabletEvent`), 사각형 선택·이동, 클립보드, 좌우/상하 뒤집기, 90° 회전, 캔버스 크기, 문서 전체 단위 실행 취소.
-- 남은 것: 부드러운(안티앨리어싱) 페인트 브러시와 일반 사진 편집(밝기·대비·필터), 선택 영역 크기 조절·임의 각도 회전, 올가미·마법봉 선택, 팔레트 파일 가져오기, GIF 가져오기(지금은 첫 프레임만 이미지로 열림).
+- 그라데이션, 그림자, AI 변경 세트, 다중 선택, 정렬·균등 배치, 가로/세로/격자 배치, 앵커(반응형), **중첩 레이아웃 컨테이너**(행/열/줄바꿈, 간격·안쪽 여백, 편집할 때마다 자동 배치, 순환 부모 차단), **여러 화면과 화면 간 이동**(요소의 `link` → 같은 폴더의 다른 `.ryui`; 미리 보기·HTML은 연결된 화면까지 함께 내보냄, React `onNavigate`, QML `navigate` 신호), 내보내기 **HTML · QML · React(JSX)**.
+- 테스트: `tst_assets`의 `uiLayoutAndExport`, `uiContainersAndScreens`(qmllint 통과, `qml` 실행 확인).
+- 알려진 한계: HTML·React는 컨테이너를 계산된 절대 위치로 내보냅니다(flex가 아님). QML 그라데이션은 네 방향으로 반올림. JSX는 문법 검사 도구가 없어 문자열 검사로만 확인했습니다.
 
-## Phase 9 — 스냅샷·Recovery Center (구현 완료)
+## Phase 7 — Pixel Studio (완료)
 
-- `src/project/Snapshots.{h,cpp}`: 콘텐츠 주소 저장(`objects/<sha256>`), 스냅샷 JSON, 원자적 쓰기, 복사 중 해시 재검사, 안전하지 않은 경로·id 거부, 손상 검사, 삭제 후 쓰지 않는 객체 정리, 자동 스냅샷 개수 제한(수동 체크포인트는 남김).
-- 복원: 복원 직전 상태를 먼저 스냅샷으로 저장, 스냅샷에 없는 파일은 지우지 않음(목록으로 알림), 심볼릭 링크·바깥 경로·손상된 객체 거부.
-- `src/project/RecoveryCenter.{h,cpp}`: 목록, 변경 트리, 비교, 복원, 체크포인트, 손상 검사. 작업은 백그라운드 스레드.
-- 남은 것: AI 변경 기록(0.21.0)과 스냅샷 타임라인 통합, 원격 백업.
+- 레이어(불투명도·혼합 7종), 프레임, 어니언 스킨, 재생, 스프라이트 시트, GIF 내보내기·**가져오기**(모든 프레임, 속도), `.rypix`, 픽셀 브러시와 **부드러운 브러시**(안티앨리어싱), 펜 압력, 사각형·**올가미**·**마법봉**(허용 오차, 연속/전체) 선택과 Shift 추가·반전, 이동, 클립보드, 뒤집기·회전, **자유 변형**(배율·임의 각도, 선명/부드럽게), **사진 보정**(밝기·대비·채도, 반전, 흑백, 흐림 — 실시간 미리 보기), **팔레트 파일**(GIMP `.gpl`, JASC `.pal`, `.hex`), 캔버스 크기.
+- 선택은 임의 모양(`QRegion`)이고 모든 연산이 그 모양 안에서만 바뀝니다(`PixelOps`, 테스트 `pixelRegionsAndAdjustments`).
+- 알려진 한계: 레이어 마스크와 텍스트 도구는 없습니다.
 
-## 다음 단계
+## Phase 8 — Dev Studio 런타임: 흐름(Flow) (완료)
 
-| 단계 | 내용 | 메모 |
-|---|---|---|
-| Phase 4 | ~~Studio 전환 틀~~ **완료**: 상단 Code/Dev/Designer, Studio별 마지막 탭 기억(상태 유지), `.ryui` → Dev 자동 선택, Dev Studio UI 디자이너, Designer Studio Pixel Studio (`src/studio/`, 테스트 `tst_assets`) | 남은 것: Studio별 독립 창·분할, 파일 형식별 자동 선택 확대, 사용자 단축키 기본값 |
-| Phase 5 | ~~Studio별 AI 채팅~~ **완료** (위 참고) | |
-| Phase 6 | Visual UI Designer **대부분 완료** (위 참고) | 남은 것: 중첩 레이아웃 컨테이너, 웹 프레임워크 내보내기, 여러 화면 |
-| Phase 7 | Pixel Studio **대부분 완료** (위 참고) | 남은 것: 부드러운 브러시·사진 보정, 자유 변형, 올가미·마법봉 |
-| Phase 8 | Dev Studio 런타임 — **시작 안 함** | 노코딩·블록·노드의 공통 중간 표현(그래프 IR), 실행기, 디버거 연결. 설계부터 필요하며 UI만 있는 가짜 화면은 만들지 않습니다 |
-| Phase 9 | ~~스냅샷·Recovery Center~~ **완료** (위 참고) | |
-| Phase 10 | 3D, CAD, 문서(HWP·DOCX), 시트, 프레젠테이션, 영상, 오디오 — **시작 안 함** | 형식마다 지원 수준(미리보기 → 읽기 → 편집 → 원본 저장 → 내보내기 → 서식 보존)을 표로 공개하고, 외부 라이브러리 라이선스를 먼저 검토합니다. 지금 있는 것은 기존 뷰어뿐(이미지·PDF·글꼴·오디오·영상 재생) |
-| 별도 | Android SDK·ADB·Logcat | 지금은 없으므로 새 모듈로 만듭니다 |
+- **공통 중간 표현**(`src/studio/Flow.{h,cpp}`, `.ryflow`): 단계(start, print, set, if, while, end)와 이름 있는 출구(next, then/else, loop/done)의 그래프. 노드 편집기·블록 보기·코드 내보내기가 모두 이 하나를 씁니다.
+- **식**: Python 문법의 부분집합(정수/실수 구분, `//`·`%`의 Python식 내림, 반올림은 짝수 쪽, `and`/`or`는 피연산자 반환, 문자열 연산, `len str int float round abs min max`). 결과 표시도 Python `print`와 같습니다(`3.0`, `0.30000000000000004`).
+- **실행기**: 한 단계씩, 중단점, 변수 보기, 무한 루프 한도(10만 단계), 오류가 난 단계 강조.
+- **노코딩·블록**: 같은 그래프를 if/then/else·while 블록으로 구조화해 보여 주고, 구조로 표현할 수 없는 그래프(루프 몸통 한가운데로 뛰어들기 등)는 이유를 알려 줍니다.
+- **코드 내보내기**: Python 스크립트. 테스트가 RYTE 실행기 출력과 `python3`로 실행한 출력이 같음을 확인합니다(`flowProgram`).
+- 알려진 한계: 디버거는 흐름 편집기 안의 자체 디버거입니다(DAP 연결 아님). 단계 종류는 여섯 가지(입력, 목록, 함수 호출 없음).
+
+## Phase 9 — 스냅샷·Recovery Center (완료)
+
+- 콘텐츠 주소 저장, 원자적 쓰기, 복원 전 안전 스냅샷, 손상 검사, 자동 스냅샷 정리.
+- **AI 변경 기록 통합**: AI 채팅이 이 프로젝트에서 바꾼 파일이 스냅샷과 같은 타임라인에 시간순으로 나오고, 전후 비교와 되돌리기(이후 다시 바뀐 파일은 확인 후)를 합니다.
+- **원격(폴더) 백업**: 클라우드 동기화 폴더·네트워크 공유·디스크로 증분 백업(객체는 내용 해시 이름이라 새것만 복사), 자동 스냅샷 뒤 자동 백업(`snapshots.backupFolder`), 가져올 때 모든 객체의 SHA-256과 스냅샷 JSON을 확인(변조·불완전한 스냅샷 제외). 테스트 `snapshotBackup`.
+- 알려진 한계: 클라우드 서비스 API에 직접 올리지 않습니다(동기화 폴더를 씀).
+
+## Phase 10 — 3D, CAD, 문서, 시트, 프레젠테이션, 영상, 오디오 (완료)
+
+외부 라이브러리 없이 구현했습니다(라이선스 검토 대상 없음). ZIP·DEFLATE(`src/core/Zip.cpp`, puff 방식), OLE 복합 파일, XML은 Qt로 읽습니다. 압축 폭탄(크기·비율), 경로, CRC-32를 검사합니다.
+
+| 형식 | 미리보기 | 읽기 | 편집 | 원본 저장 | 내보내기 | 서식 보존 |
+|---|---|---|---|---|---|---|
+| DOCX | ✔ | 텍스트·제목·굵게/기울임/밑줄·목록·표 | ✘ | ✘ | Markdown, HTML | 부분(그림·쪽 배치 없음) |
+| HWPX | ✔ | 텍스트·표 | ✘ | ✘ | Markdown, HTML | 텍스트만 |
+| HWP 5 | ✔ | 텍스트(표는 문단으로) | ✘ | ✘ | Markdown, HTML | 텍스트만, 암호·배포용 문서 거부 |
+| XLSX | ✔ | 모든 시트(5000행 × 200열까지), 공유 문자열, 숫자, 참/거짓 | ✘ | ✘ | CSV | 값만(수식은 마지막 결과, 날짜는 숫자) |
+| PPTX | ✔ | 슬라이드 순서대로 텍스트 | ✘ | ✘ | Markdown 개요 | 텍스트만 |
+| OBJ · STL(텍스트/바이너리) · PLY(텍스트/바이너리 LE) | ✔ 회전·확대·와이어프레임 | 모양(꼭짓점·면) | ✘ | ✘ | PNG | 재질·텍스처 없음 |
+| DXF(텍스트) | ✔ 이동·확대·레이어 | 선·원·호·폴리라인·타원·점·글자·레이어 색 | ✘ | ✘ | SVG, PNG | 해치·치수·블록은 그리지 않음(개수 표시) |
+| WAV(PCM 8/16/24/32, float) | ✔ 파형 | ✔ | 구간 자르기 | ✔(잘라 낸 새 파일) | WAV | 무손실 |
+| 기타 오디오·영상 | 재생(기존), 파형(ffmpeg) | ffmpeg | 구간 자르기(ffmpeg, 키프레임 또는 재인코딩) | 새 파일 | 원래 형식 | ffmpeg에 따름 |
+
+- 테스트: `zipAndOfficeFiles`(실제 형식대로 만든 DOCX·HWPX·HWP(OLE 미니 스트림)·XLSX·PPTX, 이 Mac에 있는 Apple의 실제 XLSX), `meshesAndDrawings`, `audioEditing`.
+- 알려진 한계: 오래된 바이너리 `.doc`·`.xls`·`.ppt`, CAD의 DWG, 3D의 FBX·glTF는 읽지 않습니다. 문서는 편집하지 않습니다(보기와 내보내기).
+
+## 별도 — Android ADB·Logcat (완료)
+
+- `src/android/`: adb 찾기(PATH, `ANDROID_HOME`, `ANDROID_SDK_ROOT`, Android Studio 기본 SDK 위치), 기기 목록(`adb devices -l` 해석), 실시간 logcat(threadtime 해석, 최소 수준·텍스트 필터, 수준별 색, 최근 2만 줄), APK 설치, 화면 캡처(사진 폴더에 저장 후 열기). 테스트 `androidAdb`.
+- 알려진 한계: 이 개발 PC에는 adb가 없어 실제 기기와의 연결은 확인하지 못했습니다(출력 해석은 테스트로 확인).
+
+## 진행 상태
+
+| 단계 | 상태 |
+|---|---|
+| Phase 1 기존 구조 분석 | 완료 |
+| Phase 2 리브랜딩 | 완료(바꿀 것 없음) |
+| Phase 3 Workspace Home, `.ryproj`, `.rypack` | 완료 |
+| Phase 4 Studio | 완료 |
+| Phase 5 Studio별 AI 채팅 | 완료 |
+| Phase 6 Visual UI Designer | 완료 |
+| Phase 7 Pixel Studio | 완료 |
+| Phase 8 Dev Studio 런타임(흐름) | 완료 |
+| Phase 9 스냅샷·Recovery Center | 완료 |
+| Phase 10 3D·CAD·문서·시트·프레젠테이션·영상·오디오 | 완료(형식별 지원 수준은 위 표) |
+| 별도: Android ADB·Logcat | 완료 |

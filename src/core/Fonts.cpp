@@ -31,7 +31,6 @@ QString load(const QString &resource)
 void registerBundled()
 {
 	interfaceName() = load(QStringLiteral(":/fonts/pretendard.ttf"));
-	hangulName() = load(QStringLiteral(":/fonts/d2coding.ttf"));
 }
 
 QString interfaceFamily()
@@ -41,6 +40,9 @@ QString interfaceFamily()
 
 QString hangulCodeFamily()
 {
+	if (hangulName().isEmpty()) {
+		hangulName() = load(QStringLiteral(":/fonts/d2coding.ttf"));
+	}
 	return hangulName();
 }
 

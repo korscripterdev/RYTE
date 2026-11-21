@@ -317,10 +317,15 @@ void MainWindow::autoSnapshot()
 	const QString root = m_root;
 	const Snapshots::Limits limits = snapshotLimits();
 	const int keep = qMax(1, Settings::intValue("snapshots.keepAutomatic"));
-	(void)QtConcurrent::run([root, limits, keep] {
+	const QString backupFolder = Settings::stringValue("snapshots.backupFolder").trimmed();
+	(void)QtConcurrent::run([root, limits, keep, backupFolder] {
 		QString error;
 		if (!Snapshots::create(root, QStringLiteral("Opened"), true, limits, &error).id.isEmpty()) {
 			Snapshots::prune(root, keep);
+			// The backup copy, when one is set: only what it does not have yet.
+			if (!backupFolder.isEmpty() && QFileInfo(backupFolder).isDir()) {
+				Snapshots::backup(root, RecoveryCenter::backupFolderFor(root, backupFolder));
+			}
 		}
 	});
 }

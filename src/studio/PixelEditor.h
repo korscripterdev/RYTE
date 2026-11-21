@@ -8,6 +8,8 @@
 class PixelCanvas;
 class QLabel;
 class QComboBox;
+class QDialog;
+class QGridLayout;
 class QListWidget;
 class QSpinBox;
 class QTimer;
@@ -41,8 +43,14 @@ private:
 	void pushDoc(const PixelDoc::Document &after, int frame, int layer);
 	void setCurrent(int frame, int layer);
 	void refreshPanels();
-	QRect workArea() const; // the selection, or the whole canvas
-	bool editLayer(const std::function<bool(QImage &, QRect)> &edit); // on the current layer's work area
+	QRegion workArea() const; // the selection, or the whole canvas
+	void editLayer(const std::function<void(QImage &, const QRegion &)> &edit); // on the current layer's work area, one undo step
+	void previewDialog(QDialog &dialog, const std::function<void(QImage &, const QRegion &)> &apply, const std::function<void()> &wire);
+	void adjustDialog();
+	void transformDialog();
+	static QList<QColor> defaultPalette();
+	void setPalette(const QList<QColor> &colors);
+	void loadPalette();
 	void copySelection(bool cut);
 	void paste();
 	void canvasSize();
@@ -61,6 +69,7 @@ private:
 	QSpinBox *m_layerOpacity;
 	QComboBox *m_layerBlend;
 	QToolButton *m_moveButton;
+	QGridLayout *m_palette;
 	QUndoStack *m_undo;
 	QToolButton *m_colorButton;
 	QLabel *m_status;

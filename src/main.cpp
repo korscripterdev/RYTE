@@ -26,9 +26,7 @@
 #include <QStandardPaths>
 #include <QMenu>
 #include <QProxyStyle>
-#include <QSplashScreen>
 
-#include <memory>
 #include <QStyleFactory>
 
 namespace {
@@ -132,6 +130,8 @@ int main(int argc, char *argv[])
 	parser.addOption(registerTypes);
 	parser.addOption(unregisterTypes);
 	parser.addOption(newWindow);
+	const QCommandLineOption studioOption(QStringLiteral("studio"), QCoreApplication::translate("main", "Start in a Studio: code, dev or designer"), QStringLiteral("studio"));
+	parser.addOption(studioOption);
 	const QCommandLineOption installExtension(QStringLiteral("install-extension"),
 		QCoreApplication::translate("main", "Install an extension (.rytex / .vsix file or folder), then exit"), QStringLiteral("file"));
 	const QCommandLineOption uninstallExtension(QStringLiteral("uninstall-extension"),
@@ -196,19 +196,6 @@ int main(int argc, char *argv[])
 		return 0;
 	}
 
-	// Only the logo, large and without a background, while the window is built (sessions, extensions, fonts).
-	std::unique_ptr<QSplashScreen> splash;
-	if (!testRun) {
-		const qreal dpr = app.devicePixelRatio();
-		const QImage mark(QStringLiteral(":/icons/logo-mark.png"));
-		QPixmap logo = QPixmap::fromImage(mark.scaledToWidth(int(320 * dpr), Qt::SmoothTransformation));
-		logo.setDevicePixelRatio(dpr); // 320 points wide
-		splash = std::make_unique<QSplashScreen>(logo, Qt::WindowStaysOnTopHint | Qt::FramelessWindowHint);
-		splash->setAttribute(Qt::WA_TranslucentBackground);
-		splash->show();
-		app.processEvents();
-	}
-
 	MainWindow window;
 	SingleInstance::Server server;
 	if (single) {
@@ -230,13 +217,9 @@ int main(int argc, char *argv[])
 	fileOpenFilter.window = &window;
 	app.installEventFilter(&fileOpenFilter);
 
-	if (paths.isEmpty()) {
-		window.restoreSession();
-	} else {
-		window.openPaths(paths);
+	if (const QString studio = parser.value(studioOption); studio == QLatin1String("dev") || studio == QLatin1String("designer") || studio == QLatin1String("code")) {
+		window.switchStudio(studio);
 	}
-	window.ensureWelcome();
-	window.show();
 #ifdef Q_OS_MACOS
 	// Right-click on the Dock icon: a new, independent window.
 	QMenu dockMenu;
@@ -245,8 +228,25 @@ int main(int argc, char *argv[])
 	});
 	dockMenu.setAsDockMenu();
 #endif
-	if (splash) {
-		splash->finish(&window);
+	if (testRun) {
+		if (paths.isEmpty()) {
+			window.restoreSession();
+		} else {
+			window.openPaths(paths);
+		}
+		window.ensureWelcome();
+		window.show();
+	} else {
+		// Show the window immediately, then restore the session/files on the first event loop tick.
+		window.show();
+		QTimer::singleShot(0, &window, [&window, paths] {
+			if (paths.isEmpty()) {
+				window.restoreSession();
+			} else {
+				window.openPaths(paths);
+			}
+			window.ensureWelcome();
+		});
 	}
 	// Extension code starts once the window is up.
 	QTimer::singleShot(0, &window, [] { ExtensionManager::instance().startup(); });

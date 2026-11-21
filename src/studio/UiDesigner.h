@@ -35,6 +35,7 @@ public:
 	QString aiContext() const;
 	bool applyAiChanges(const QJsonObject &changes, bool dryRun, QStringList *summary, QString *error);
 	bool exportQml(); // asks where; true when written
+	bool exportReact();
 
 	// After a drag: every moved item's new place, as one undo step (several can move together).
 	void commitMoves();
@@ -89,5 +90,9 @@ private:
 	QDoubleSpinBox *m_shadow;
 	QComboBox *m_screen;
 	QComboBox *m_anchorX;
+	QComboBox *m_layout;
+	QDoubleSpinBox *m_gap;
+	QDoubleSpinBox *m_padding;
+	QComboBox *m_link;
 	QComboBox *m_anchorY;
 };

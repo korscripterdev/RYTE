@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QColor>
 #include <QImage>
 #include <QList>
 #include <QString>
@@ -59,5 +60,13 @@ bool resizeCanvas(Document &doc, int width, int height, bool centre);
 // An animated GIF of every frame (looping, transparency kept). A frame with more than 255 colours
 // is reduced by dropping low colour bits; `reduced` says whether that happened.
 QByteArray toGif(const Document &doc, bool *reduced = nullptr);
+
+// An animated GIF (or any image file Qt reads frame by frame) as one layer per frame; the frame
+// delay becomes the fps. Checked against the same limits as .rypix before decoding everything.
+bool fromAnimation(const QString &path, Document *doc, QString *error);
+
+// A palette file: GIMP (.gpl), JASC/Paint Shop Pro (.pal), or one colour per line (.hex / .txt,
+// "RRGGBB" or "#RRGGBB"). At most 256 colours; empty with `error` set when nothing is read.
+QList<QColor> parsePalette(const QByteArray &data, QString *error);
 
 } // namespace PixelDoc

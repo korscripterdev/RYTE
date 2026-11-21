@@ -759,6 +759,153 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>AndroidPanel</name>
+        <message>
+            <source>Refresh</source>
+            <translation>Обновить</translation>
+        </message>
+        <message>
+            <source>List the devices again</source>
+            <translation>Обновить список устройств</translation>
+        </message>
+        <message>
+            <source>Start Logcat</source>
+            <translation>Запустить Logcat</translation>
+        </message>
+        <message>
+            <source>Show the device's log as it is written</source>
+            <translation>Показывать журнал устройства по мере записи</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>Очистить</translation>
+        </message>
+        <message>
+            <source>Clear the log here (the device keeps its own)</source>
+            <translation>Очистить журнал здесь (на устройстве он сохранится)</translation>
+        </message>
+        <message>
+            <source>Install APK…</source>
+            <translation>Установить APK…</translation>
+        </message>
+        <message>
+            <source>Install an app on the device (adb install -r)</source>
+            <translation>Установить приложение на устройство (adb install -r)</translation>
+        </message>
+        <message>
+            <source>Screenshot</source>
+            <translation>Снимок экрана</translation>
+        </message>
+        <message>
+            <source>Save the device's screen as a PNG and open it</source>
+            <translation>Сохранить экран устройства в PNG и открыть</translation>
+        </message>
+        <message>
+            <source>Verbose</source>
+            <translation>Подробно</translation>
+        </message>
+        <message>
+            <source>Debug</source>
+            <translation>Отладка</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>Сведения</translation>
+        </message>
+        <message>
+            <source>Warning</source>
+            <translation>Предупреждение</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>Ошибка</translation>
+        </message>
+        <message>
+            <source>The lowest level shown</source>
+            <translation>Минимальный показываемый уровень</translation>
+        </message>
+        <message>
+            <source>Filter by tag or text</source>
+            <translation>Фильтр по тегу или тексту</translation>
+        </message>
+        <message>
+            <source>adb was not found. Install the Android SDK platform-tools (Android Studio, or brew install android-platform-tools, winget install Google.PlatformTools, apt install adb), or set ANDROID_HOME.</source>
+            <translation>adb не найден. Установите platform-tools Android SDK (Android Studio или brew install android-platform-tools, winget install Google.PlatformTools, apt install adb) или задайте ANDROID_HOME.</translation>
+        </message>
+        <message>
+            <source>adb did not answer.</source>
+            <translation>adb не ответил.</translation>
+        </message>
+        <message>
+            <source>No device: connect one with USB debugging on, or start an emulator, then Refresh.</source>
+            <translation>Нет устройств: подключите устройство с отладкой по USB или запустите эмулятор, затем обновите.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n device(s). An "unauthorized" device asks on its screen to allow this computer.</source>
+            <translation>
+                <numerusform>%n устройство. Устройство «unauthorized» спрашивает на экране, разрешить ли этот компьютер.</numerusform>
+                <numerusform>%n устройства. Устройство «unauthorized» спрашивает на экране, разрешить ли этот компьютер.</numerusform>
+                <numerusform>%n устройств. Устройство «unauthorized» спрашивает на экране, разрешить ли этот компьютер.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Choose a device first.</source>
+            <translation>Сначала выберите устройство.</translation>
+        </message>
+        <message>
+            <source>Logcat stopped.</source>
+            <translation>Logcat остановлен.</translation>
+        </message>
+        <message>
+            <source>Stop Logcat</source>
+            <translation>Остановить Logcat</translation>
+        </message>
+        <message>
+            <source>Reading the log of %1…</source>
+            <translation>Чтение журнала %1…</translation>
+        </message>
+        <message>
+            <source>Install APK</source>
+            <translation>Установить APK</translation>
+        </message>
+        <message>
+            <source>Android app (*.apk)</source>
+            <translation>Приложение Android (*.apk)</translation>
+        </message>
+        <message>
+            <source>Installing %1…</source>
+            <translation>Установка %1…</translation>
+        </message>
+        <message>
+            <source>Installed %1.</source>
+            <translation>%1 установлено.</translation>
+        </message>
+        <message>
+            <source>Install failed: %1</source>
+            <translation>Установка не удалась: %1</translation>
+        </message>
+        <message>
+            <source>The screenshot failed: %1</source>
+            <translation>Снимок экрана не удался: %1</translation>
+        </message>
+        <message>
+            <source>The device did not send a picture.</source>
+            <translation>Устройство не прислало изображение.</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>Не удалось сохранить %1: %2</translation>
+        </message>
+        <message>
+            <source>Saved %1</source>
+            <translation>%1 сохранён</translation>
+        </message>
+        <message>
+            <source>Android</source>
+            <translation>Android</translation>
+        </message>
+    </context>
+    <context>
         <name>AssetCheck</name>
         <message>
             <source>Image is %1, over the %2 recommended for mobile and the web</source>
@@ -2145,6 +2292,61 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>DrawingViewer</name>
+        <message>
+            <source>Fit</source>
+            <translation>По размеру</translation>
+        </message>
+        <message>
+            <source>The whole drawing (double-click)</source>
+            <translation>Весь чертёж (двойной щелчок)</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Экспорт…</translation>
+        </message>
+        <message>
+            <source>Save as SVG or PNG</source>
+            <translation>Сохранить как SVG или PNG</translation>
+        </message>
+        <message>
+            <source>Tick to show or hide a layer</source>
+            <translation>Отметьте, чтобы показать или скрыть слой</translation>
+        </message>
+        <message>
+            <source>Could not read the drawing: %1</source>
+            <translation>Не удалось прочитать чертёж: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n entity(ies)</source>
+            <translation>
+                <numerusform>%n объект</numerusform>
+                <numerusform>%n объекта</numerusform>
+                <numerusform>%n объектов</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>not drawn: %1</source>
+            <translation>не нарисовано: %1</translation>
+        </message>
+        <message>
+            <source>Export Drawing</source>
+            <translation>Экспорт чертежа</translation>
+        </message>
+        <message>
+            <source>SVG (*.svg);;PNG image (*.png)</source>
+            <translation>SVG (*.svg);;Изображение PNG (*.png)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Экспорт</translation>
+        </message>
+        <message>
+            <source>Could not save %1</source>
+            <translation>Не удалось сохранить %1</translation>
+        </message>
+    </context>
+    <context>
         <name>ExplorerFilter</name>
         <message>
             <source>Move Files</source>
@@ -3282,6 +3484,241 @@ Undo them anyway?</source>
                 <numerusform>Заменено: %n</numerusform>
                 <numerusform>Заменено: %n</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>FlowEditor</name>
+        <message>
+            <source>Start</source>
+            <translation>Начало</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>Вывод</translation>
+        </message>
+        <message>
+            <source>Set Variable</source>
+            <translation>Задать переменную</translation>
+        </message>
+        <message>
+            <source>If</source>
+            <translation>if</translation>
+        </message>
+        <message>
+            <source>While</source>
+            <translation>Пока</translation>
+        </message>
+        <message>
+            <source>End</source>
+            <translation>Конец</translation>
+        </message>
+        <message>
+            <source>then</source>
+            <translation>то</translation>
+        </message>
+        <message>
+            <source>else</source>
+            <translation>иначе</translation>
+        </message>
+        <message>
+            <source>loop</source>
+            <translation>цикл</translation>
+        </message>
+        <message>
+            <source>done</source>
+            <translation>готово</translation>
+        </message>
+        <message>
+            <source>Add a step; drag from a dot at its bottom to the step that follows</source>
+            <translation>Добавить шаг; протяните от точки снизу к следующему шагу</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Удалить</translation>
+        </message>
+        <message>
+            <source>Delete the selected step or arrow (Delete)</source>
+            <translation>Удалить выбранный шаг или стрелку (Delete)</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Отменить</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Отменить (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>Повторить</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>Повторить (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>▶ Run</source>
+            <translation>▶ Запуск</translation>
+        </message>
+        <message>
+            <source>Run the program to the end or to a breakpoint (F5)</source>
+            <translation>Выполнить программу до конца или точки останова (F5)</translation>
+        </message>
+        <message>
+            <source>Step</source>
+            <translation>Шаг</translation>
+        </message>
+        <message>
+            <source>Run one step (F10)</source>
+            <translation>Выполнить один шаг (F10)</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Стоп</translation>
+        </message>
+        <message>
+            <source>Stop and start over (Shift+F5)</source>
+            <translation>Остановить и начать заново (Shift+F5)</translation>
+        </message>
+        <message>
+            <source>Breakpoint</source>
+            <translation>Точка останова</translation>
+        </message>
+        <message>
+            <source>Stop before the selected step (F9)</source>
+            <translation>Остановиться перед выбранным шагом (F9)</translation>
+        </message>
+        <message>
+            <source>Export Python…</source>
+            <translation>Экспорт Python…</translation>
+        </message>
+        <message>
+            <source>Save the program as a Python script</source>
+            <translation>Сохранить программу как скрипт Python</translation>
+        </message>
+        <message>
+            <source>Blocks</source>
+            <translation>Блоки</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>Переменная</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>Значение</translation>
+        </message>
+        <message>
+            <source>What the program prints appears here.</source>
+            <translation>Здесь появляется вывод программы.</translation>
+        </message>
+        <message>
+            <source>Run</source>
+            <translation>Запуск</translation>
+        </message>
+        <message>
+            <source>Untitled Flow</source>
+            <translation>Безымянный поток</translation>
+        </message>
+        <message>
+            <source>Select and press Delete to remove this arrow</source>
+            <translation>Выделите и нажмите Delete, чтобы удалить стрелку</translation>
+        </message>
+        <message>
+            <source>Select a step to edit it.</source>
+            <translation>Выберите шаг для правки.</translation>
+        </message>
+        <message>
+            <source>a name, like total</source>
+            <translation>имя, например total</translation>
+        </message>
+        <message>
+            <source>an expression, like x + 1 or 'Hello ' + name</source>
+            <translation>выражение, например x + 1 или 'Привет ' + name</translation>
+        </message>
+        <message>
+            <source>Condition</source>
+            <translation>Условие</translation>
+        </message>
+        <message>
+            <source>The program starts here.</source>
+            <translation>Программа начинается здесь.</translation>
+        </message>
+        <message>
+            <source>The program stops here.</source>
+            <translation>Программа заканчивается здесь.</translation>
+        </message>
+        <message>
+            <source>Expressions are Python: numbers, 'text', True/False, variables, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</source>
+            <translation>Выражения на Python: числа, 'текст', True/False, переменные, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</translation>
+        </message>
+        <message>
+            <source>This flow has no block shape: %1</source>
+            <translation>У этого потока нет блочной структуры: %1</translation>
+        </message>
+        <message>
+            <source>Add steps after Start to build the program.</source>
+            <translation>Добавьте шаги после «Начало», чтобы собрать программу.</translation>
+        </message>
+        <message>
+            <source>Error: %1</source>
+            <translation>Ошибка: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Stopped by an error after %n step(s)</source>
+            <translation>
+                <numerusform>Остановлено ошибкой после %n шага</numerusform>
+                <numerusform>Остановлено ошибкой после %n шагов</numerusform>
+                <numerusform>Остановлено ошибкой после %n шагов</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>Finished in %n step(s)</source>
+            <translation>
+                <numerusform>Завершено за %n шаг</numerusform>
+                <numerusform>Завершено за %n шага</numerusform>
+                <numerusform>Завершено за %n шагов</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>Paused before the highlighted step (%n step(s) so far)</source>
+            <translation>
+                <numerusform>Пауза перед выделенным шагом (выполнен %n шаг)</numerusform>
+                <numerusform>Пауза перед выделенным шагом (выполнено %n шага)</numerusform>
+                <numerusform>Пауза перед выделенным шагом (выполнено %n шагов)</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Flow</source>
+            <translation>Поток</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Не удалось открыть %1: %2</translation>
+        </message>
+        <message>
+            <source>Save Flow</source>
+            <translation>Сохранить поток</translation>
+        </message>
+        <message>
+            <source>RYTE Flow (*.ryflow)</source>
+            <translation>Поток RYTE (*.ryflow)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>Не удалось сохранить %1: %2</translation>
+        </message>
+        <message>
+            <source>Export Python</source>
+            <translation>Экспорт Python</translation>
+        </message>
+        <message>
+            <source>This flow can't be written as Python: %1</source>
+            <translation>Этот поток нельзя записать на Python: %1</translation>
+        </message>
+        <message>
+            <source>Python script (*.py)</source>
+            <translation>Скрипт Python (*.py)</translation>
         </message>
     </context>
     <context>
@@ -12061,12 +12498,56 @@ Max: %4</source>
             <translation>Studio: Code Studio</translation>
         </message>
         <message>
+            <source>Ctrl+Alt+1</source>
+            <translation>Ctrl+Alt+1</translation>
+        </message>
+        <message>
             <source>Studio: Dev Studio</source>
             <translation>Studio: Dev Studio</translation>
         </message>
         <message>
+            <source>Ctrl+Alt+2</source>
+            <translation>Ctrl+Alt+2</translation>
+        </message>
+        <message>
             <source>Studio: Designer Studio</source>
             <translation>Studio: Designer Studio</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+3</source>
+            <translation>Ctrl+Alt+3</translation>
+        </message>
+        <message>
+            <source>Studio: Show Two Studios Side by Side…</source>
+            <translation>Studio: Показать два Studio рядом…</translation>
+        </message>
+        <message>
+            <source>Code Studio</source>
+            <translation>Code Studio</translation>
+        </message>
+        <message>
+            <source>Dev Studio</source>
+            <translation>Dev Studio</translation>
+        </message>
+        <message>
+            <source>Designer Studio</source>
+            <translation>Designer Studio</translation>
+        </message>
+        <message>
+            <source>Two Studios</source>
+            <translation>Два Studio</translation>
+        </message>
+        <message>
+            <source>Show beside this one:</source>
+            <translation>Показать рядом с этим:</translation>
+        </message>
+        <message>
+            <source>Studio: Open Dev Studio in New Window</source>
+            <translation>Студия: открыть Dev Studio в новом окне</translation>
+        </message>
+        <message>
+            <source>Studio: Open Designer Studio in New Window</source>
+            <translation>Студия: открыть Designer Studio в новом окне</translation>
         </message>
         <message>
             <source>Dev Studio: New UI Design</source>
@@ -12091,6 +12572,46 @@ Max: %4</source>
         <message>
             <source>Open a UI design first</source>
             <translation>Сначала откройте UI-дизайн</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Flow</source>
+            <translation>Dev Studio: новый поток</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export Flow as Python…</source>
+            <translation>Dev Studio: экспорт потока в Python…</translation>
+        </message>
+        <message>
+            <source>Open a flow first</source>
+            <translation>Сначала откройте поток</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export React…</source>
+            <translation>Dev Studio: экспорт React…</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Show Waveform</source>
+            <translation>Designer Studio: показать осциллограмму</translation>
+        </message>
+        <message>
+            <source>Show Waveform</source>
+            <translation>Показать осциллограмму</translation>
+        </message>
+        <message>
+            <source>Sounds (*.wav *.mp3 *.m4a *.aac *.flac *.ogg *.opus *.aiff)</source>
+            <translation>Звуки (*.wav *.mp3 *.m4a *.aac *.flac *.ogg *.opus *.aiff)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Trim Sound or Video…</source>
+            <translation>Designer Studio: обрезать звук или видео…</translation>
+        </message>
+        <message>
+            <source>Trim Sound or Video</source>
+            <translation>Обрезать звук или видео</translation>
+        </message>
+        <message>
+            <source>Android: Devices and Logcat</source>
+            <translation>Android: устройства и Logcat</translation>
         </message>
         <message>
             <source>Designer Studio: New Pixel Art…</source>
@@ -12230,6 +12751,69 @@ Max: %4</source>
         </message>
     </context>
     <context>
+        <name>ModelViewer</name>
+        <message>
+            <source>Reset View</source>
+            <translation>Сбросить вид</translation>
+        </message>
+        <message>
+            <source>Back to the first view (double-click)</source>
+            <translation>Вернуться к начальному виду (двойной щелчок)</translation>
+        </message>
+        <message>
+            <source>Wireframe</source>
+            <translation>Каркас</translation>
+        </message>
+        <message>
+            <source>Show the triangles' edges</source>
+            <translation>Показать рёбра треугольников</translation>
+        </message>
+        <message>
+            <source>Export PNG…</source>
+            <translation>Экспорт PNG…</translation>
+        </message>
+        <message>
+            <source>Save this view as a picture</source>
+            <translation>Сохранить этот вид как изображение</translation>
+        </message>
+        <message>
+            <source>Export PNG</source>
+            <translation>Экспорт PNG</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>Изображение PNG (*.png)</translation>
+        </message>
+        <message>
+            <source>Could not save %1</source>
+            <translation>Не удалось сохранить %1</translation>
+        </message>
+        <message>
+            <source>Could not read the model: %1</source>
+            <translation>Не удалось прочитать модель: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n triangle(s)</source>
+            <translation>
+                <numerusform>%n треугольник</numerusform>
+                <numerusform>%n треугольника</numerusform>
+                <numerusform>%n треугольников</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n vertex(es)</source>
+            <translation>
+                <numerusform>%n вершина</numerusform>
+                <numerusform>%n вершины</numerusform>
+                <numerusform>%n вершин</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>shape only: materials and textures are not shown</source>
+            <translation>только форма: материалы и текстуры не показываются</translation>
+        </message>
+    </context>
+    <context>
         <name>NewExtensionDialog</name>
         <message>
             <source>New Extension</source>
@@ -12286,6 +12870,65 @@ Max: %4</source>
         <message>
             <source>Creates %1 (ID %2).</source>
             <translation>Будет создано %1 (ID %2).</translation>
+        </message>
+    </context>
+    <context>
+        <name>OfficeViewer</name>
+        <message>
+            <source>Export…</source>
+            <translation>Экспорт…</translation>
+        </message>
+        <message>
+            <source>Save the contents as Markdown, HTML or CSV</source>
+            <translation>Сохранить содержимое как Markdown, HTML или CSV</translation>
+        </message>
+        <message>
+            <source>%1: only the first 5000 rows and 200 columns are shown</source>
+            <translation>%1: показаны только первые 5000 строк и 200 столбцов</translation>
+        </message>
+        <message>
+            <source>Values as stored: formulas show their last result, dates show as numbers.</source>
+            <translation>Значения как сохранены: формулы показывают последний результат, даты — числами.</translation>
+        </message>
+        <message>
+            <source>(no text)</source>
+            <translation>(нет текста)</translation>
+        </message>
+        <message>
+            <source>Slide text only: layout, pictures and animations are not shown.</source>
+            <translation>Только текст слайдов: макет, изображения и анимация не показываются.</translation>
+        </message>
+        <message>
+            <source>Read-only view. %1</source>
+            <translation>Только просмотр. %1</translation>
+        </message>
+        <message>
+            <source>Could not read the file: %1</source>
+            <translation>Не удалось прочитать файл: %1</translation>
+        </message>
+        <message>
+            <source>Export Sheet</source>
+            <translation>Экспорт листа</translation>
+        </message>
+        <message>
+            <source>CSV (*.csv)</source>
+            <translation>CSV (*.csv)</translation>
+        </message>
+        <message>
+            <source>Export Slides</source>
+            <translation>Экспорт слайдов</translation>
+        </message>
+        <message>
+            <source>Markdown (*.md)</source>
+            <translation>Markdown (*.md)</translation>
+        </message>
+        <message>
+            <source>Export Document</source>
+            <translation>Экспорт документа</translation>
+        </message>
+        <message>
+            <source>Markdown (*.md);;HTML (*.html)</source>
+            <translation>Markdown (*.md);;HTML (*.html)</translation>
         </message>
     </context>
     <context>
@@ -12487,6 +13130,14 @@ Max: %4</source>
             <translation>Рисовать пиксели (B); правая кнопка стирает</translation>
         </message>
         <message>
+            <source>Brush</source>
+            <translation>Кисть</translation>
+        </message>
+        <message>
+            <source>Soft, anti-aliased painting (P); a pen's pressure sets the size</source>
+            <translation>Мягкое сглаженное рисование (P); нажим пера задаёт размер</translation>
+        </message>
+        <message>
             <source>Eraser</source>
             <translation>Ластик</translation>
         </message>
@@ -12519,14 +13170,6 @@ Max: %4</source>
             <translation>Взять цвет с холста (I)</translation>
         </message>
         <message>
-            <source>Select</source>
-            <translation>SELECT</translation>
-        </message>
-        <message>
-            <source>Drag a rectangle to select (M); a click clears it</source>
-            <translation>Протяните прямоугольник для выделения (M); щелчок снимает его</translation>
-        </message>
-        <message>
             <source>Move</source>
             <translation>Перемещение</translation>
         </message>
@@ -12541,6 +13184,22 @@ Max: %4</source>
         <message>
             <source>Brush size; with a pen, pressure makes it thinner</source>
             <translation>Размер кисти; с пером нажим делает её тоньше</translation>
+        </message>
+        <message>
+            <source>Tolerance </source>
+            <translation>Допуск </translation>
+        </message>
+        <message>
+            <source>Magic wand: how far a colour may differ (0 = the same colour only)</source>
+            <translation>Волшебная палочка: насколько может отличаться цвет (0 = только тот же)</translation>
+        </message>
+        <message>
+            <source>Contiguous</source>
+            <translation>Смежные</translation>
+        </message>
+        <message>
+            <source>Magic wand: only pixels touching the one clicked</source>
+            <translation>Волшебная палочка: только пиксели, касающиеся выбранного</translation>
         </message>
         <message>
             <source>Colour</source>
@@ -12607,6 +13266,14 @@ Max: %4</source>
             <translation>Ctrl+Shift+A</translation>
         </message>
         <message>
+            <source>Invert Selection</source>
+            <translation>Инвертировать выделение</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+I</source>
+            <translation>Ctrl+Shift+I</translation>
+        </message>
+        <message>
             <source>Copy</source>
             <translation>Копировать</translation>
         </message>
@@ -12633,10 +13300,6 @@ Max: %4</source>
         <message>
             <source>Rotate 90° Clockwise</source>
             <translation>Повернуть на 90° по часовой</translation>
-        </message>
-        <message>
-            <source>Rotating needs a square selection (or a square canvas).</source>
-            <translation>Для поворота нужно квадратное выделение (или квадратный холст).</translation>
         </message>
         <message>
             <source>Canvas Size…</source>
@@ -12795,6 +13458,46 @@ Max: %4</source>
             <translation>Вставленный рисунок (%1×%2) больше холста; вставлена только помещающаяся часть. Чтобы сохранить всё, сначала используйте «Правка › Размер холста…».</translation>
         </message>
         <message>
+            <source>Adjust Colours</source>
+            <translation>Коррекция цвета</translation>
+        </message>
+        <message>
+            <source>Brightness</source>
+            <translation>Яркость</translation>
+        </message>
+        <message>
+            <source>Contrast</source>
+            <translation>Контраст</translation>
+        </message>
+        <message>
+            <source>Saturation</source>
+            <translation>Насыщенность</translation>
+        </message>
+        <message>
+            <source>Transform</source>
+            <translation>Преобразовать</translation>
+        </message>
+        <message>
+            <source>Smooth (blends pixels; off keeps pixel art sharp)</source>
+            <translation>Сглаживание (смешивает пиксели; выкл. — пиксель-арт остаётся чётким)</translation>
+        </message>
+        <message>
+            <source>Scale</source>
+            <translation>Масштаб</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>Поворот</translation>
+        </message>
+        <message>
+            <source>Load Palette</source>
+            <translation>Загрузить палитру</translation>
+        </message>
+        <message>
+            <source>Palettes (*.gpl *.pal *.hex *.txt)</source>
+            <translation>Палитры (*.gpl *.pal *.hex *.txt)</translation>
+        </message>
+        <message>
             <source>Canvas Size</source>
             <translation>Размер холста</translation>
         </message>
@@ -12855,6 +13558,70 @@ Max: %4</source>
             <translation>Слой %1</translation>
         </message>
         <message>
+            <source>Box Select</source>
+            <translation>Прямоугольное выделение</translation>
+        </message>
+        <message>
+            <source>Drag a rectangle to select (M); a click clears it; Shift adds</source>
+            <translation>Протяните прямоугольник для выделения (M); щелчок снимает; Shift добавляет</translation>
+        </message>
+        <message>
+            <source>Lasso</source>
+            <translation>Лассо</translation>
+        </message>
+        <message>
+            <source>Draw around the pixels to select (Q); Shift adds</source>
+            <translation>Обведите пиксели для выделения (Q); Shift добавляет</translation>
+        </message>
+        <message>
+            <source>Wand</source>
+            <translation>Палочка</translation>
+        </message>
+        <message>
+            <source>Select the area of one colour (W), within the tolerance; Shift adds</source>
+            <translation>Выделить область одного цвета (W) с допуском; Shift добавляет</translation>
+        </message>
+        <message>
+            <source>Transform…</source>
+            <translation>Трансформировать…</translation>
+        </message>
+        <message>
+            <source>Ctrl+T</source>
+            <translation>Ctrl+T</translation>
+        </message>
+        <message>
+            <source>Adjust Colours…</source>
+            <translation>Коррекция цвета…</translation>
+        </message>
+        <message>
+            <source>Invert Colours</source>
+            <translation>Инвертировать цвета</translation>
+        </message>
+        <message>
+            <source>Grayscale</source>
+            <translation>Оттенки серого</translation>
+        </message>
+        <message>
+            <source>Blur…</source>
+            <translation>Размыть…</translation>
+        </message>
+        <message>
+            <source>Blur</source>
+            <translation>Размытие</translation>
+        </message>
+        <message>
+            <source>Radius (pixels):</source>
+            <translation>Радиус (пикселей):</translation>
+        </message>
+        <message>
+            <source>Load Palette…</source>
+            <translation>Загрузить палитру…</translation>
+        </message>
+        <message>
+            <source>Reset Palette</source>
+            <translation>Сбросить палитру</translation>
+        </message>
+        <message>
             <source>Could not save %1: %2</source>
             <translation>Не удалось сохранить %1: %2</translation>
         </message>
@@ -12867,6 +13634,10 @@ Max: %4</source>
             <translation>Pixel Studio, слои и кадры (*.rypix)</translation>
         </message>
         <message>
+            <source>A GIF keeps every frame but merges the visible layers into one. Save the layers as a .rypix file instead?</source>
+            <translation>GIF сохраняет все кадры, но сводит видимые слои в один. Сохранить слои в файл .rypix?</translation>
+        </message>
+        <message>
             <source>A PNG keeps only the visible layers of frame %1, flattened. Save the layers and frames as a .rypix file instead?</source>
             <translation>PNG сохранит только видимые слои кадра %1, сведённые в один. Сохранить слои и кадры в файл .rypix?</translation>
         </message>
@@ -12877,6 +13648,10 @@ Max: %4</source>
         <message>
             <source>Flatten to PNG</source>
             <translation>Свести в PNG</translation>
+        </message>
+        <message>
+            <source>Merge Layers into GIF</source>
+            <translation>Свести слои в GIF</translation>
         </message>
         <message>
             <source>%1×%2 px · zoom %3×</source>
@@ -13340,12 +14115,40 @@ Requires %1</source>
             <translation>Проверить на повреждения</translation>
         </message>
         <message>
+            <source>Undo AI Change</source>
+            <translation>Отменить изменение ИИ</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>Резервная копия</translation>
+        </message>
+        <message>
+            <source>Back Up…</source>
+            <translation>Резервная копия…</translation>
+        </message>
+        <message>
+            <source>Bring Back from Backup…</source>
+            <translation>Вернуть из резервной копии…</translation>
+        </message>
+        <message>
             <source>File</source>
             <translation>Файл</translation>
         </message>
         <message>
             <source>Change since the snapshot</source>
             <translation>Изменение после снимка</translation>
+        </message>
+        <message>
+            <source>%1 (before ↔ after the AI)</source>
+            <translation>%1 (до ↔ после ИИ)</translation>
+        </message>
+        <message>
+            <source>Before</source>
+            <translation>До</translation>
+        </message>
+        <message>
+            <source>After</source>
+            <translation>После</translation>
         </message>
         <message>
             <source>%1 (snapshot ↔ now)</source>
@@ -13372,12 +14175,44 @@ Requires %1</source>
             </translation>
         </message>
         <message>
+            <source>AI rewrote</source>
+            <translation>ИИ переписал</translation>
+        </message>
+        <message>
+            <source>AI created</source>
+            <translation>ИИ создал</translation>
+        </message>
+        <message>
+            <source>AI edited</source>
+            <translation>ИИ изменил</translation>
+        </message>
+        <message>
+            <source>AI deleted</source>
+            <translation>ИИ удалил</translation>
+        </message>
+        <message>
+            <source>undone</source>
+            <translation>отменено</translation>
+        </message>
+        <message>
             <source>No snapshots yet: Create Checkpoint saves the project as it is now.</source>
             <translation>Снимков пока нет: «Создать контрольную точку» сохранит проект в текущем виде.</translation>
         </message>
         <message>
             <source>Reading the project…</source>
             <translation>Чтение проекта…</translation>
+        </message>
+        <message>
+            <source>double-click for the change; Undo AI Change puts it back</source>
+            <translation>двойной щелчок — изменение; «Отменить изменение ИИ» вернёт как было</translation>
+        </message>
+        <message>
+            <source>too large to keep: cannot be undone</source>
+            <translation>слишком велико для хранения: отменить нельзя</translation>
+        </message>
+        <message>
+            <source>From the AI chat “%1”</source>
+            <translation>Из чата ИИ «%1»</translation>
         </message>
         <message>
             <source>changed</source>
@@ -13398,6 +14233,50 @@ Requires %1</source>
         <message>
             <source>%1 changed, %2 deleted, %3 new</source>
             <translation>изменено: %1, удалено: %2, новых: %3</translation>
+        </message>
+        <message>
+            <source>Put %1 back as it was before the AI changed it?</source>
+            <translation>Вернуть %1 к виду до изменения ИИ?</translation>
+        </message>
+        <message>
+            <source>%1 was changed again after the AI. Undo anyway and lose those later changes?</source>
+            <translation>%1 снова изменён после ИИ. Всё равно отменить и потерять эти изменения?</translation>
+        </message>
+        <message>
+            <source>Undid the AI change to %1</source>
+            <translation>Изменение ИИ в %1 отменено</translation>
+        </message>
+        <message>
+            <source>Back Up Snapshots To</source>
+            <translation>Сохранить снимки в</translation>
+        </message>
+        <message>
+            <source>Backing up…</source>
+            <translation>Резервное копирование…</translation>
+        </message>
+        <message>
+            <source>Backed up to %1: %2 new snapshot(s), %3 new file(s).</source>
+            <translation>Скопировано в %1: новых снимков %2, новых файлов %3.</translation>
+        </message>
+        <message>
+            <source>Backup failed: %1</source>
+            <translation>Резервное копирование не удалось: %1</translation>
+        </message>
+        <message>
+            <source>Bring Back Snapshots From</source>
+            <translation>Вернуть снимки из</translation>
+        </message>
+        <message>
+            <source>Checking the backup…</source>
+            <translation>Проверка резервной копии…</translation>
+        </message>
+        <message>
+            <source>Brought back %1 snapshot(s). Damaged or incomplete ones were left out.</source>
+            <translation>Возвращено снимков: %1. Повреждённые и неполные пропущены.</translation>
+        </message>
+        <message>
+            <source>Could not read the backup: %1</source>
+            <translation>Не удалось прочитать резервную копию: %1</translation>
         </message>
         <message>
             <source>Create Checkpoint</source>
@@ -16681,6 +17560,22 @@ alice@example.com, bob@test.com
         <message>
             <source>A project bigger than this is not snapshotted.</source>
             <translation>Для проектов большего размера снимки не создаются.</translation>
+        </message>
+        <message>
+            <source>Snapshot Backup Folder</source>
+            <translation>Папка резервных копий снимков</translation>
+        </message>
+        <message>
+            <source>After each automatic snapshot, new snapshots are copied here (a cloud-synced folder such as iCloud Drive, Dropbox or OneDrive, a network share or a disk). Empty: no backup. Recovery Center › Back Up… chooses it.</source>
+            <translation>После каждого автоматического снимка новые снимки копируются сюда (синхронизируемая папка iCloud Drive, Dropbox или OneDrive, сетевая папка или диск). Пусто: без резервной копии. Выбирается в «Центр восстановления › Резервная копия…».</translation>
+        </message>
+        <message>
+            <source>Studio Follows the File</source>
+            <translation>Студия следует за файлом</translation>
+        </message>
+        <message>
+            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio, and a UI design or flow to the Dev Studio. Off: everything opens in the Code Studio.</source>
+            <translation>Открытие изображения, шрифта, звука, видео, 3D-модели или чертежа переключает в Designer Studio, а UI-дизайна или потока — в Dev Studio. Выкл.: всё открывается в Code Studio.</translation>
         </message>
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
@@ -20733,12 +21628,12 @@ Ctrl+Enter выполняет оператор под курсором (или �
     <context>
         <name>StudioHome</name>
         <message>
-            <source>Build screens visually. More tools (blocks, nodes, game scenes) come in later versions.</source>
-            <translation>Создавайте экраны визуально. Другие инструменты (блоки, узлы, игровые сцены) появятся в следующих версиях.</translation>
+            <source>Build screens visually and draw programs as flows that run here and export to Python.</source>
+            <translation>Собирайте экраны визуально и рисуйте программы потоками, которые выполняются здесь и экспортируются в Python.</translation>
         </message>
         <message>
-            <source>Draw and edit. More editors (painting, image, audio, video, 3D, documents) come in later versions.</source>
-            <translation>Рисуйте и редактируйте. Другие редакторы (рисование, изображения, аудио, видео, 3D, документы) появятся в следующих версиях.</translation>
+            <source>Pixel art and painting, sound and video trimming; 3D models (.obj, .stl, .ply), CAD drawings (.dxf) and documents (.docx, .hwp, .hwpx, .xlsx, .pptx) open for viewing and export.</source>
+            <translation>Пиксель-арт и рисование, обрезка звука и видео; 3D-модели (.obj, .stl, .ply), чертежи CAD (.dxf) и документы (.docx, .hwp, .hwpx, .xlsx, .pptx) открываются для просмотра и экспорта.</translation>
         </message>
         <message>
             <source>New UI Design</source>
@@ -20749,12 +21644,24 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Открыть дизайн UI (.ryui)…</translation>
         </message>
         <message>
+            <source>New Flow (visual program)</source>
+            <translation>Новый поток (визуальная программа)</translation>
+        </message>
+        <message>
             <source>New Pixel Art</source>
             <translation>Новый пиксель-арт</translation>
         </message>
         <message>
             <source>Open Image in Pixel Studio…</source>
             <translation>Открыть изображение в Pixel Studio…</translation>
+        </message>
+        <message>
+            <source>Show a Sound's Waveform…</source>
+            <translation>Показать форму волны звука…</translation>
+        </message>
+        <message>
+            <source>Trim Sound or Video…</source>
+            <translation>Обрезать звук или видео…</translation>
         </message>
         <message>
             <source>Dev Studio</source>
@@ -22051,6 +22958,14 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Сохранить экран как файл Qt Quick (QML) с привязками</translation>
         </message>
         <message>
+            <source>Export React…</source>
+            <translation>Экспорт React…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a React component (JSX)</source>
+            <translation>Сохранить экран как компонент React (JSX)</translation>
+        </message>
+        <message>
             <source>Align</source>
             <translation>Выровнять</translation>
         </message>
@@ -22125,6 +23040,22 @@ Ctrl+Enter выполняет оператор под курсором (или �
         <message>
             <source>Columns:</source>
             <translation>Столбцы:</translation>
+        </message>
+        <message>
+            <source>Group into Row Container</source>
+            <translation>Сгруппировать в контейнер-строку</translation>
+        </message>
+        <message>
+            <source>Group into Column Container</source>
+            <translation>Сгруппировать в контейнер-столбец</translation>
+        </message>
+        <message>
+            <source>Group into Wrapping Container</source>
+            <translation>Сгруппировать в контейнер с переносом</translation>
+        </message>
+        <message>
+            <source>Take Out of Container</source>
+            <translation>Вынуть из контейнера</translation>
         </message>
         <message>
             <source>Left</source>
@@ -22247,6 +23178,42 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Привязка (по вертикали)</translation>
         </message>
         <message>
+            <source>Row</source>
+            <translation>Строка</translation>
+        </message>
+        <message>
+            <source>Column</source>
+            <translation>Столбец</translation>
+        </message>
+        <message>
+            <source>Wrap</source>
+            <translation>Перенос</translation>
+        </message>
+        <message>
+            <source>How this element places the elements inside it</source>
+            <translation>Как этот элемент располагает вложенные элементы</translation>
+        </message>
+        <message>
+            <source>Another screen (.ryui in the same folder) that a click opens in Preview and in the exported HTML, React and QML</source>
+            <translation>Другой экран (.ryui в той же папке), который открывается по щелчку в предпросмотре и в экспортированных HTML, React и QML</translation>
+        </message>
+        <message>
+            <source>Layout of children</source>
+            <translation>Расположение вложенных</translation>
+        </message>
+        <message>
+            <source>Gap</source>
+            <translation>Промежуток</translation>
+        </message>
+        <message>
+            <source>Padding</source>
+            <translation>Внутренний отступ</translation>
+        </message>
+        <message>
+            <source>On click, go to</source>
+            <translation>По щелчку перейти к</translation>
+        </message>
+        <message>
             <source>Colour</source>
             <translation>Цвет</translation>
         </message>
@@ -22299,6 +23266,22 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Добавить…</translation>
         </message>
         <message>
+            <source>(nothing)</source>
+            <translation>(ничего)</translation>
+        </message>
+        <message>
+            <source>%1 (missing)</source>
+            <translation>%1 (нет)</translation>
+        </message>
+        <message>
+            <source>Export React</source>
+            <translation>Экспорт React</translation>
+        </message>
+        <message>
+            <source>React component (*.jsx)</source>
+            <translation>Компонент React (*.jsx)</translation>
+        </message>
+        <message>
             <source>Export QML</source>
             <translation>Экспорт QML</translation>
         </message>
@@ -22325,6 +23308,108 @@ Ctrl+Enter выполняет оператор под курсором (или �
         <message>
             <source>Could not save %1: %2</source>
             <translation>Не удалось сохранить %1: %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>Viewers</name>
+        <message>
+            <source>Export</source>
+            <translation>Экспорт</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>Не удалось сохранить %1: %2</translation>
+        </message>
+        <message>
+            <source>Trim</source>
+            <translation>Обрезка</translation>
+        </message>
+        <message>
+            <source>Cutting %1 needs ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg). WAV files are cut by RYTE itself.</source>
+            <translation>Для обрезки %1 нужен ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg). Файлы WAV RYTE режет сам.</translation>
+        </message>
+        <message>
+            <source>Trim %1</source>
+            <translation>Обрезать %1</translation>
+        </message>
+        <message>
+            <source>to the end, like 1:30.5</source>
+            <translation>до конца, например 1:30.5</translation>
+        </message>
+        <message>
+            <source>Exact cut (re-encodes; slower). Off: cuts at the nearest keyframe without quality loss.</source>
+            <translation>Точная обрезка (перекодирование; медленнее). Выкл.: обрезка по ближайшему ключевому кадру без потерь.</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>С</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>До</translation>
+        </message>
+        <message>
+            <source>The times are not valid (use 62.5, 1:02.5 or 0:01:02.5; the end after the start).</source>
+            <translation>Неверное время (используйте 62.5, 1:02.5 или 0:01:02.5; конец позже начала).</translation>
+        </message>
+        <message>
+            <source>Save the Part As</source>
+            <translation>Сохранить часть как</translation>
+        </message>
+        <message>
+            <source>Choose a different file: the original is kept.</source>
+            <translation>Выберите другой файл: исходный сохраняется.</translation>
+        </message>
+        <message>
+            <source>Cutting with ffmpeg…</source>
+            <translation>Обрезка с помощью ffmpeg…</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отмена</translation>
+        </message>
+        <message>
+            <source>ffmpeg failed: %1</source>
+            <translation>ffmpeg завершился с ошибкой: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>WaveformView</name>
+        <message>
+            <source>Cut Out Selection…</source>
+            <translation>Вырезать выделенное…</translation>
+        </message>
+        <message>
+            <source>Save the chosen part as a new file</source>
+            <translation>Сохранить выбранную часть в новый файл</translation>
+        </message>
+        <message>
+            <source>Selected %1 – %2 (%3)</source>
+            <translation>Выбрано %1 – %2 (%3)</translation>
+        </message>
+        <message>
+            <source>%1 (waveform)</source>
+            <translation>%1 (осциллограмма)</translation>
+        </message>
+        <message>
+            <source>%1 long · drag across the waveform to choose a part</source>
+            <translation>Длина %1 · протяните по осциллограмме, чтобы выбрать часть</translation>
+        </message>
+        <message>
+            <source>Could not read the sound: %1</source>
+            <translation>Не удалось прочитать звук: %1</translation>
+        </message>
+        <message>
+            <source>Other formats than WAV need ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</source>
+            <translation>Для форматов, кроме WAV, нужен ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</translation>
+        </message>
+        <message>
+            <source>Reading the sound with ffmpeg…</source>
+            <translation>Чтение звука через ffmpeg…</translation>
+        </message>
+        <message>
+            <source>ffmpeg could not read it: %1</source>
+            <translation>ffmpeg не смог прочитать: %1</translation>
         </message>
     </context>
     <context>
@@ -22515,6 +23600,10 @@ Ctrl+Enter выполняет оператор под курсором (или �
         <message>
             <source>Open a new window instead of using the running one</source>
             <translation>Открыть новое окно вместо уже запущенного</translation>
+        </message>
+        <message>
+            <source>Start in a Studio: code, dev or designer</source>
+            <translation>Запуск в студии: code, dev или designer</translation>
         </message>
         <message>
             <source>Install an extension (.rytex / .vsix file or folder), then exit</source>

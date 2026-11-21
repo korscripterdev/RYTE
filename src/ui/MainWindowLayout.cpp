@@ -514,6 +514,15 @@ void MainWindow::buildTitleStrip(QHBoxLayout *layout)
 		layout->addWidget(b);
 	}
 	m_studioButtons.value(QStringLiteral("code"))->setChecked(true);
+	layout->addSpacing(6);
+	m_recoveryButton = new QToolButton(m_backdrop);
+	m_recoveryButton->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+	m_recoveryButton->setIconSize(QSize(14, 14));
+	m_recoveryButton->setText(QApplication::translate("RecoveryCenter", "Recovery Center"));
+	m_recoveryButton->setToolTip(tr("Workspace: Recovery Center"));
+	m_recoveryButton->setAutoRaise(true);
+	m_recoveryButton->setFixedHeight(26);
+	layout->addWidget(m_recoveryButton);
 	layout->addStretch(1);
 
 	m_layoutButton = stripButton(tr("Customize Layout…"), m_backdrop);
@@ -528,6 +537,7 @@ void MainWindow::buildTitleStrip(QHBoxLayout *layout)
 	connect(m_commandCenter, &QToolButton::clicked, this, &MainWindow::quickOpen);
 	connect(m_layoutButton, &QToolButton::clicked, this, &MainWindow::showLayoutMenu);
 	connect(m_launcherButton, &QToolButton::clicked, this, &MainWindow::openLauncher);
+	connect(m_recoveryButton, &QToolButton::clicked, this, &MainWindow::openRecoveryCenter);
 	connect(m_primaryButton, &QToolButton::clicked, this, [this] { setSidebarVisible(!m_sidebarVisible); });
 	connect(m_panelButton, &QToolButton::clicked, this, [this] { setPanelVisible(!m_panelVisible); });
 	connect(m_secondaryButton, &QToolButton::clicked, this, [this] { setSecondaryVisible(!m_secondaryVisible); });
@@ -546,6 +556,7 @@ void MainWindow::updateLayoutButtons()
 
 	m_layoutButton->setIcon(RYTE_THEME.icon(QStringLiteral("layout"), off));
 	m_launcherButton->setIcon(RYTE_THEME.icon(QStringLiteral("zap"), off));
+	m_recoveryButton->setIcon(RYTE_THEME.icon(QStringLiteral("restart"), off));
 	m_primaryButton->setIcon(RYTE_THEME.icon(m_sidebarVisible ? primary + QStringLiteral("-on") : primary, m_sidebarVisible ? on : off));
 	m_panelButton->setIcon(RYTE_THEME.icon(m_panelVisible ? panel + QStringLiteral("-on") : panel, m_panelVisible ? on : off));
 	m_secondaryButton->setIcon(RYTE_THEME.icon(m_secondaryVisible ? secondary + QStringLiteral("-on") : secondary, m_secondaryVisible ? on : off));

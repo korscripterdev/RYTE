@@ -102,10 +102,10 @@ Exec=/opt/ryte/RYTE %F
 Icon=ryte
 Terminal=false
 Categories=Development;TextEditor;IDE;
-MimeType=application/x-ryte-project;text/plain;text/x-c;text/x-c++;text/x-python;text/x-java;text/markdown;application/json;application/x-shellscript;
+MimeType=application/x-ryte-project;application/x-ryte-ui;application/x-ryte-flow;application/x-ryte-pixel;application/x-ryte-pack;text/plain;text/x-c;text/x-c++;text/x-python;text/x-java;text/markdown;application/json;application/x-shellscript;
 StartupWMClass=RYTE
 EOF
-# .ryproj files are RYTE projects.
+# .ryproj projects and the other RYTE formats (.ryui, .ryflow, .rypix, .rypack).
 mkdir -p "$STAGE/usr/share/mime/packages"
 cat > "$STAGE/usr/share/mime/packages/ryte.xml" <<'MIME'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -114,6 +114,26 @@ cat > "$STAGE/usr/share/mime/packages/ryte.xml" <<'MIME'
     <comment>RYTE Project</comment>
     <sub-class-of type="application/json"/>
     <glob pattern="*.ryproj"/>
+  </mime-type>
+  <mime-type type="application/x-ryte-ui">
+    <comment>RYTE UI Design</comment>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.ryui"/>
+  </mime-type>
+  <mime-type type="application/x-ryte-flow">
+    <comment>RYTE Flow</comment>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.ryflow"/>
+  </mime-type>
+  <mime-type type="application/x-ryte-pixel">
+    <comment>Pixel Studio Picture</comment>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.rypix"/>
+  </mime-type>
+  <mime-type type="application/x-ryte-pack">
+    <comment>RYTE Project Pack</comment>
+    <sub-class-of type="application/octet-stream"/>
+    <glob pattern="*.rypack"/>
   </mime-type>
 </mime-info>
 MIME

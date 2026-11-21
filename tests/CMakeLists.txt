@@ -103,5 +103,13 @@ ryte_add_test(tst_assets SOURCES
 	${RYTE_SRC}/reverse/CompilerOutput.cpp
 	${RYTE_SRC}/studio/PixelOps.cpp
 	${RYTE_SRC}/studio/PixelDoc.cpp
+	${RYTE_SRC}/studio/Flow.cpp
+	${RYTE_SRC}/core/Zip.cpp
+	${RYTE_SRC}/office/OfficeDoc.cpp
+	${RYTE_SRC}/office/Mesh.cpp
+	${RYTE_SRC}/office/Dxf.cpp
+	${RYTE_SRC}/office/Audio.cpp
+	${RYTE_SRC}/android/Adb.cpp
+	${RYTE_SRC}/core/Env.cpp
 	${RYTE_SRC}/studio/UiDocument.cpp
 	LIBS Qt6::Gui)

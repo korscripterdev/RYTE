@@ -43,10 +43,14 @@
 #include <QCheckBox>
 #include <QDialogButtonBox>
 #include <QFormLayout>
+#include <QDoubleSpinBox>
+#include <QPainterPath>
+#include <QSlider>
+#include <QTransform>
 
 namespace {
 
-enum class Tool { Pencil, Eraser, Line, Fill, Picker, Select, Move };
+enum class Tool { Pencil, Brush, Eraser, Line, Fill, Picker, Select, Lasso, Wand, Move };
 
 // One edit (stroke, fill, layer or frame change): the document before and after, so undo is exact.
 // QImage sharing keeps this cheap: only the changed image is really copied.
@@ -97,7 +101,9 @@ public:
 	bool mirror = false;
 	int zoom = 16;
 	int brushSize = 1;
-	QRect selection; // empty: none (tools then work on the whole layer)
+	QRegion selection; // any shape; empty: none (tools then work on the whole layer)
+	int tolerance = 16;	   // magic wand
+	bool contiguous = true; // magic wand: only touching pixels
 	std::function<void(const PixelDoc::Document &before)> committed; // after a stroke changed the layer
 	std::function<void(QColor)> picked;
 	std::function<void(QPoint)> hovered;
@@ -109,9 +115,9 @@ public:
 		setFixedSize(doc->width * zoom, doc->height * zoom);
 		update();
 	}
-	void setSelection(const QRect &r)
+	void setSelection(const QRegion &r)
 	{
-		selection = r.normalized() & QRect(0, 0, doc->width, doc->height);
+		selection = r & QRect(0, 0, doc->width, doc->height);
 		update();
 		if (selectionChanged) {
 			selectionChanged();
@@ -150,12 +156,15 @@ protected:
 			p.drawLine(width() / 2, 0, width() / 2, height());
 		}
 		if (!selection.isEmpty()) {
-			// Marching-ants style: dark and light dashes, visible on any colour.
-			const QRect r(selection.x() * zoom, selection.y() * zoom, selection.width() * zoom - 1, selection.height() * zoom - 1);
+			// Marching-ants style outline of any shape: dark and light dashes, visible on any colour.
+			QPainterPath path;
+			path.addRegion(QTransform::fromScale(zoom, zoom).map(selection));
+			path = path.simplified();
+			p.setBrush(Qt::NoBrush);
 			p.setPen(QPen(Qt::black, 1));
-			p.drawRect(r);
+			p.drawPath(path);
 			p.setPen(QPen(Qt::white, 1, Qt::DashLine));
-			p.drawRect(r);
+			p.drawPath(path);
 		}
 	}
 
@@ -209,17 +218,33 @@ private:
 		m_secondary = secondary;
 		m_pressure = pressure;
 		m_drawing = true;
+		// Shift adds to the selection.
+		m_baseSelection = (QGuiApplication::keyboardModifiers() & Qt::ShiftModifier) ? selection : QRegion();
 		if (tool == Tool::Select) {
-			setSelection(QRect(at, QSize(1, 1)));
+			setSelection(m_baseSelection + QRect(at, QSize(1, 1)));
+			return;
+		}
+		if (tool == Tool::Lasso) {
+			m_lasso = QPolygon { at };
+			return;
+		}
+		if (tool == Tool::Wand) {
+			setSelection(m_baseSelection + PixelOps::colorRegion(image(), at, tolerance, contiguous));
+			m_drawing = false;
 			return;
 		}
 		if (tool == Tool::Move) {
 			// Lift the selected pixels (or the whole layer) off, to carry them around.
-			m_moveFrom = selection.isEmpty() ? QRect(0, 0, doc->width, doc->height) : selection;
-			m_floating = image().copy(m_moveFrom);
+			m_moveFrom = selection.isEmpty() ? QRegion(0, 0, doc->width, doc->height) : selection;
+			m_floating = PixelOps::extract(image(), m_moveFrom);
 			PixelOps::clear(image(), m_moveFrom);
 			m_lifted = image();
-			PixelOps::stamp(image(), m_floating, m_moveFrom.topLeft()); // until it moves, it stays where it was
+			PixelOps::stamp(image(), m_floating, m_moveFrom.boundingRect().topLeft()); // until it moves, it stays where it was
+			return;
+		}
+		if (tool == Tool::Brush) {
+			PixelOps::softLine(image(), at, at, brushDiameter(), paintColor(), 0.5);
+			update();
 			return;
 		}
 		if (tool == Tool::Fill) {
@@ -242,16 +267,29 @@ private:
 		}
 		m_pressure = pressure;
 		if (tool == Tool::Select) {
-			setSelection(QRect(m_start, at).normalized().adjusted(0, 0, 1, 1));
+			setSelection(m_baseSelection + QRect(m_start, at).normalized().adjusted(0, 0, 1, 1));
+			return;
+		}
+		if (tool == Tool::Lasso) {
+			if (m_lasso.isEmpty() || m_lasso.last() != at) {
+				m_lasso << at;
+			}
+			setSelection(m_baseSelection + QRegion(m_lasso));
 			return;
 		}
 		if (tool == Tool::Move) {
 			const QPoint offset = at - m_start;
 			image() = m_lifted;
-			PixelOps::stamp(image(), m_floating, m_moveFrom.topLeft() + offset);
+			PixelOps::stamp(image(), m_floating, m_moveFrom.boundingRect().topLeft() + offset);
 			if (!selection.isEmpty()) {
 				selection = m_moveFrom.translated(offset);
 			}
+			update();
+			return;
+		}
+		if (tool == Tool::Brush) {
+			PixelOps::softLine(image(), m_last, at, brushDiameter(), paintColor(), 0.5);
+			m_last = at;
 			update();
 			return;
 		}
@@ -271,10 +309,13 @@ private:
 			return;
 		}
 		m_drawing = false;
-		if (tool == Tool::Select) {
-			if (m_last == m_start && selection.size() == QSize(1, 1)) {
-				setSelection(QRect()); // a click without a drag clears the selection
+		if (tool == Tool::Select || tool == Tool::Lasso) {
+			if (m_lasso.size() < 3 && tool == Tool::Lasso) {
+				setSelection(m_baseSelection); // a click without a drag: nothing to add
+			} else if (tool == Tool::Select && m_last == m_start && m_baseSelection.isEmpty() && selection.boundingRect().size() == QSize(1, 1)) {
+				setSelection(QRegion()); // a click without a drag clears the selection
 			}
+			m_lasso.clear();
 			return;
 		}
 		if (tool == Tool::Move && !selection.isEmpty()) {
@@ -284,6 +325,8 @@ private:
 	}
 
 	int brushPixels() const { return qMax(1, qRound(brushSize * qBound(0.0, m_pressure, 1.0))); }
+	double brushDiameter() const { return qMax(1.0, brushSize * qBound(0.05, m_pressure, 1.0)); } // the soft brush: no rounding
+	QColor paintColor() const { return m_secondary ? QColor(Qt::transparent) : color; }
 	QPoint pixelAt(QPointF pos) const { return QPoint(int(pos.x()) / zoom, int(pos.y()) / zoom); }
 	QRgb paint() const { return tool == Tool::Eraser || m_secondary ? qRgba(0, 0, 0, 0) : color.rgba(); }
 	QImage &image() { return doc->frames[frame][layer]; }
@@ -301,7 +344,9 @@ private:
 	bool m_drawing = false;
 	bool m_secondary = false;
 	qreal m_pressure = 1.0;
-	QRect m_moveFrom;
+	QRegion m_moveFrom;
+	QRegion m_baseSelection;
+	QPolygon m_lasso;
 	QImage m_floating;
 	QImage m_lifted;
 };
@@ -331,13 +376,17 @@ PixelEditor::PixelEditor(const QString &path, QSize newSize, QWidget *parent)
 	};
 	auto *tools = new QButtonGroup(this);
 	const QList<QPair<Tool, QPair<QString, QString>>> toolList {
-		{ Tool::Pencil, { tr("Pencil"), tr("Draw pixels (B); right button erases") } }, { Tool::Eraser, { tr("Eraser"), tr("Make pixels transparent (E)") } },
+		{ Tool::Pencil, { tr("Pencil"), tr("Draw pixels (B); right button erases") } },
+		{ Tool::Brush, { tr("Brush"), tr("Soft, anti-aliased painting (P); a pen's pressure sets the size") } },
+		{ Tool::Eraser, { tr("Eraser"), tr("Make pixels transparent (E)") } },
 		{ Tool::Line, { tr("Line"), tr("Drag a straight line (L)") } }, { Tool::Fill, { tr("Fill"), tr("Fill the touching area of one colour (G)") } },
 		{ Tool::Picker, { tr("Picker"), tr("Take a colour from the canvas (I)") } },
-		{ Tool::Select, { tr("Select"), tr("Drag a rectangle to select (M); a click clears it") } },
+		{ Tool::Select, { tr("Box Select"), tr("Drag a rectangle to select (M); a click clears it; Shift adds") } },
+		{ Tool::Lasso, { tr("Lasso"), tr("Draw around the pixels to select (Q); Shift adds") } },
+		{ Tool::Wand, { tr("Wand"), tr("Select the area of one colour (W), within the tolerance; Shift adds") } },
 		{ Tool::Move, { tr("Move"), tr("Drag the selected pixels, or the whole layer (V)") } } };
-	const QStringList keys { QStringLiteral("B"), QStringLiteral("E"), QStringLiteral("L"), QStringLiteral("G"), QStringLiteral("I"), QStringLiteral("M"),
-		QStringLiteral("V") };
+	const QStringList keys { QStringLiteral("B"), QStringLiteral("P"), QStringLiteral("E"), QStringLiteral("L"), QStringLiteral("G"), QStringLiteral("I"),
+		QStringLiteral("M"), QStringLiteral("Q"), QStringLiteral("W"), QStringLiteral("V") };
 	for (int i = 0; i < toolList.size(); ++i) {
 		QToolButton *b = toolButton(toolList.at(i).second.first, toolList.at(i).second.second, true);
 		tools->addButton(b, i);
@@ -352,7 +401,19 @@ PixelEditor::PixelEditor(const QString &path, QSize newSize, QWidget *parent)
 	brush->setSuffix(tr(" px"));
 	brush->setToolTip(tr("Brush size; with a pen, pressure makes it thinner"));
 	connect(brush, &QSpinBox::valueChanged, this, [this](int v) { m_canvas->brushSize = v; });
-	bar->addWidget(brush);
+	auto *tolerance = new QSpinBox(this);
+	tolerance->setRange(0, 255);
+	tolerance->setValue(m_canvas->tolerance);
+	tolerance->setPrefix(tr("Tolerance "));
+	tolerance->setToolTip(tr("Magic wand: how far a colour may differ (0 = the same colour only)"));
+	connect(tolerance, &QSpinBox::valueChanged, this, [this](int v) { m_canvas->tolerance = v; });
+	auto *contiguous = new QToolButton(this);
+	contiguous->setText(tr("Contiguous"));
+	contiguous->setToolTip(tr("Magic wand: only pixels touching the one clicked"));
+	contiguous->setCheckable(true);
+	contiguous->setAutoRaise(true);
+	contiguous->setChecked(true);
+	connect(contiguous, &QToolButton::toggled, this, [this](bool on) { m_canvas->contiguous = on; });
 	bar->addSpacing(8);
 	m_colorButton = toolButton(QString(), tr("Colour"), false);
 	m_colorButton->setFixedSize(28, 24);
@@ -399,23 +460,37 @@ PixelEditor::PixelEditor(const QString &path, QSize newSize, QWidget *parent)
 			addAction(a);
 		}
 	};
-	action(tr("Select All"), QKeySequence::SelectAll, [this] { m_canvas->setSelection(QRect(0, 0, m_doc.width, m_doc.height)); });
-	action(tr("Deselect"), QKeySequence(tr("Ctrl+Shift+A")), [this] { m_canvas->setSelection(QRect()); });
+	action(tr("Select All"), QKeySequence::SelectAll, [this] { m_canvas->setSelection(QRegion(0, 0, m_doc.width, m_doc.height)); });
+	action(tr("Deselect"), QKeySequence(tr("Ctrl+Shift+A")), [this] { m_canvas->setSelection(QRegion()); });
+	action(tr("Invert Selection"), QKeySequence(tr("Ctrl+Shift+I")), [this] {
+		m_canvas->setSelection(QRegion(0, 0, m_doc.width, m_doc.height) - m_canvas->selection);
+	});
 	editMenu->addSeparator();
 	action(tr("Copy"), QKeySequence::Copy, [this] { copySelection(false); });
 	action(tr("Cut"), QKeySequence::Cut, [this] { copySelection(true); });
 	action(tr("Paste"), QKeySequence::Paste, [this] { paste(); });
 	action(tr("Delete Pixels"), QKeySequence::Delete, [this] {
-		editLayer([](QImage &img, QRect area) { return PixelOps::clear(img, area), true; });
+		editLayer([](QImage &img, const QRegion &area) { PixelOps::clear(img, area); });
 	});
 	editMenu->addSeparator();
-	action(tr("Flip Horizontally"), QKeySequence(), [this] { editLayer([](QImage &img, QRect area) { return PixelOps::flip(img, area, true), true; }); });
-	action(tr("Flip Vertically"), QKeySequence(), [this] { editLayer([](QImage &img, QRect area) { return PixelOps::flip(img, area, false), true; }); });
-	action(tr("Rotate 90° Clockwise"), QKeySequence(), [this] {
-		if (!editLayer([](QImage &img, QRect area) { return PixelOps::rotate90(img, area); })) {
-			QMessageBox::information(this, tr("Pixel Studio"), tr("Rotating needs a square selection (or a square canvas)."));
+	action(tr("Flip Horizontally"), QKeySequence(), [this] { editLayer([](QImage &img, const QRegion &area) { PixelOps::flip(img, area, true); }); });
+	action(tr("Flip Vertically"), QKeySequence(), [this] { editLayer([](QImage &img, const QRegion &area) { PixelOps::flip(img, area, false); }); });
+	action(tr("Rotate 90° Clockwise"), QKeySequence(), [this] { editLayer([](QImage &img, const QRegion &area) { PixelOps::rotate90(img, area); }); });
+	action(tr("Transform…"), QKeySequence(tr("Ctrl+T")), [this] { transformDialog(); });
+	editMenu->addSeparator();
+	action(tr("Adjust Colours…"), QKeySequence(), [this] { adjustDialog(); });
+	action(tr("Invert Colours"), QKeySequence(), [this] { editLayer([](QImage &img, const QRegion &area) { PixelOps::invert(img, area); }); });
+	action(tr("Grayscale"), QKeySequence(), [this] { editLayer([](QImage &img, const QRegion &area) { PixelOps::grayscale(img, area); }); });
+	action(tr("Blur…"), QKeySequence(), [this] {
+		bool ok = false;
+		const int radius = QInputDialog::getInt(this, tr("Blur"), tr("Radius (pixels):"), 1, 1, 32, 1, &ok);
+		if (ok) {
+			editLayer([radius](QImage &img, const QRegion &area) { PixelOps::blur(img, area, radius); });
 		}
 	});
+	editMenu->addSeparator();
+	action(tr("Load Palette…"), QKeySequence(), [this] { loadPalette(); });
+	action(tr("Reset Palette"), QKeySequence(), [this] { setPalette(defaultPalette()); });
 	editMenu->addSeparator();
 	action(tr("Canvas Size…"), QKeySequence(), [this] { canvasSize(); });
 	edit->setMenu(editMenu);
@@ -425,29 +500,18 @@ PixelEditor::PixelEditor(const QString &path, QSize newSize, QWidget *parent)
 	bar->addWidget(m_status);
 	layout->addLayout(bar);
 
-	// Palette: greys, then 12 hues in a dark and a light row.
-	auto *palette = new QGridLayout;
-	palette->setSpacing(2);
-	QList<QColor> colors;
-	for (int i = 0; i < 8; ++i) {
-		colors << QColor::fromHsv(0, 0, i * 255 / 7);
-	}
-	for (int h = 0; h < 12; ++h) {
-		colors << QColor::fromHsv(h * 30, 200, 150) << QColor::fromHsv(h * 30, 150, 240);
-	}
-	for (int i = 0; i < colors.size(); ++i) {
-		auto *swatch = new QToolButton(this);
-		swatch->setFixedSize(18, 18);
-		swatch->setToolTip(colors.at(i).name());
-		swatch->setStyleSheet(QStringLiteral("QToolButton { background: %1; border: 1px solid rgba(255,255,255,40); border-radius: 3px; }").arg(colors.at(i).name()));
-		const QColor c = colors.at(i);
-		connect(swatch, &QToolButton::clicked, this, [this, c] { setColor(c); });
-		palette->addWidget(swatch, 0, i);
-	}
+	// Palette: swatches in rows of 32, rebuilt when a palette file is loaded.
+	m_palette = new QGridLayout;
+	m_palette->setSpacing(2);
 	auto *paletteRow = new QHBoxLayout;
-	paletteRow->addLayout(palette);
+	paletteRow->addLayout(m_palette);
 	paletteRow->addStretch(1);
+	// Tool options on the palette row: the tool row is full.
+	paletteRow->addWidget(brush);
+	paletteRow->addWidget(tolerance);
+	paletteRow->addWidget(contiguous);
 	layout->addLayout(paletteRow);
+	setPalette(defaultPalette());
 
 	auto *scroll = new QScrollArea(this);
 	scroll->setAlignment(Qt::AlignCenter);
@@ -653,27 +717,27 @@ void PixelEditor::refreshPanels()
 	updateStatus();
 }
 
-QRect PixelEditor::workArea() const
+QRegion PixelEditor::workArea() const
 {
-	return m_canvas->selection.isEmpty() ? QRect(0, 0, m_doc.width, m_doc.height) : m_canvas->selection;
+	return m_canvas->selection.isEmpty() ? QRegion(0, 0, m_doc.width, m_doc.height) : m_canvas->selection;
 }
 
-bool PixelEditor::editLayer(const std::function<bool(QImage &, QRect)> &edit)
+void PixelEditor::editLayer(const std::function<void(QImage &, const QRegion &)> &edit)
 {
-	const QRect area = workArea();
-	return editDoc([&](PixelDoc::Document &d) {
+	const QRegion area = workArea();
+	editDoc([&](PixelDoc::Document &d) {
 		QImage &img = d.frames[m_frame][m_layer];
 		const QImage before = img;
-		return edit(img, area) && img != before;
-	}, m_frame, m_layer) || area.width() == area.height(); // nothing to change is not a failure, except a refused rotation
+		edit(img, area);
+		return img != before; // nothing changed: no undo step
+	}, m_frame, m_layer);
 }
 
 void PixelEditor::copySelection(bool cut)
 {
-	const QImage part = m_doc.frames.at(m_frame).at(m_layer).copy(workArea());
-	QGuiApplication::clipboard()->setImage(part);
+	QGuiApplication::clipboard()->setImage(PixelOps::extract(m_doc.frames.at(m_frame).at(m_layer), workArea()));
 	if (cut) {
-		editLayer([](QImage &img, QRect area) { return PixelOps::clear(img, area), true; });
+		editLayer([](QImage &img, const QRegion &area) { PixelOps::clear(img, area); });
 	}
 }
 
@@ -690,12 +754,147 @@ void PixelEditor::paste()
 			.arg(image.width()).arg(image.height()));
 		image = image.copy(0, 0, qMin(image.width(), m_doc.width), qMin(image.height(), m_doc.height));
 	}
-	const QPoint at = m_canvas->selection.isEmpty() ? QPoint() : m_canvas->selection.topLeft();
+	const QPoint at = m_canvas->selection.isEmpty() ? QPoint() : m_canvas->selection.boundingRect().topLeft();
 	if (editDoc([&](PixelDoc::Document &d) { return PixelOps::stamp(d.frames[m_frame][m_layer], image, at), true; }, m_frame, m_layer)) {
 		// Ready to drag into place.
 		m_canvas->setSelection(QRect(at, image.size()));
 		m_moveButton->click();
 	}
+}
+
+void PixelEditor::previewDialog(QDialog &dialog, const std::function<void(QImage &, const QRegion &)> &apply, const std::function<void()> &wire)
+{
+	// Live preview on the canvas; Cancel puts the picture back, OK makes it one undo step.
+	const PixelDoc::Document before = m_doc;
+	const QRegion area = workArea();
+	const auto preview = [this, before, area, apply] {
+		m_doc = before;
+		apply(m_doc.frames[m_frame][m_layer], area);
+		m_canvas->update();
+	};
+	wire();
+	for (QObject *child : dialog.children()) {
+		if (auto *spin = qobject_cast<QAbstractSpinBox *>(child)) {
+			connect(spin, &QAbstractSpinBox::editingFinished, &dialog, preview);
+		}
+		if (auto *sliderBox = qobject_cast<QSpinBox *>(child)) {
+			connect(sliderBox, &QSpinBox::valueChanged, &dialog, preview);
+		}
+		if (auto *box = qobject_cast<QDoubleSpinBox *>(child)) {
+			connect(box, &QDoubleSpinBox::valueChanged, &dialog, preview);
+		}
+		if (auto *slider = qobject_cast<QSlider *>(child)) {
+			connect(slider, &QSlider::valueChanged, &dialog, preview);
+		}
+		if (auto *check = qobject_cast<QCheckBox *>(child)) {
+			connect(check, &QCheckBox::toggled, &dialog, preview);
+		}
+	}
+	const bool accepted = dialog.exec() == QDialog::Accepted;
+	m_doc = before;
+	m_canvas->update();
+	if (accepted) {
+		editLayer(apply);
+	}
+}
+
+void PixelEditor::adjustDialog()
+{
+	QDialog dialog(this);
+	dialog.setWindowTitle(tr("Adjust Colours"));
+	auto *form = new QFormLayout(&dialog);
+	const auto slider = [&](const QString &label) {
+		auto *s = new QSlider(Qt::Horizontal, &dialog);
+		s->setRange(-100, 100);
+		s->setMinimumWidth(220);
+		form->addRow(label, s);
+		return s;
+	};
+	QSlider *brightness = slider(tr("Brightness"));
+	QSlider *contrast = slider(tr("Contrast"));
+	QSlider *saturation = slider(tr("Saturation"));
+	auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
+	form->addRow(buttons);
+	connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+	connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+	previewDialog(dialog, [=](QImage &img, const QRegion &area) { PixelOps::adjust(img, area, brightness->value(), contrast->value(), saturation->value()); }, [] {});
+}
+
+void PixelEditor::transformDialog()
+{
+	QDialog dialog(this);
+	dialog.setWindowTitle(tr("Transform"));
+	auto *form = new QFormLayout(&dialog);
+	auto *scale = new QDoubleSpinBox(&dialog);
+	scale->setRange(1, 2000);
+	scale->setValue(100);
+	scale->setSuffix(QStringLiteral(" %"));
+	auto *angle = new QDoubleSpinBox(&dialog);
+	angle->setRange(-360, 360);
+	angle->setSuffix(QStringLiteral("°"));
+	auto *smooth = new QCheckBox(tr("Smooth (blends pixels; off keeps pixel art sharp)"), &dialog);
+	form->addRow(tr("Scale"), scale);
+	form->addRow(tr("Rotation"), angle);
+	form->addRow(smooth);
+	auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
+	form->addRow(buttons);
+	connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+	connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+	QRect landed;
+	previewDialog(dialog, [=, &landed](QImage &img, const QRegion &area) {
+		landed = PixelOps::transform(img, area, scale->value() / 100.0, angle->value(), smooth->isChecked());
+	}, [] {});
+	// The selection follows the moved pixels.
+	if (!m_canvas->selection.isEmpty() && landed.isValid()) {
+		m_canvas->setSelection(landed);
+	}
+}
+
+QList<QColor> PixelEditor::defaultPalette()
+{
+	// Greys, then 12 hues in a dark and a light row.
+	QList<QColor> colors;
+	for (int i = 0; i < 8; ++i) {
+		colors << QColor::fromHsv(0, 0, i * 255 / 7);
+	}
+	for (int h = 0; h < 12; ++h) {
+		colors << QColor::fromHsv(h * 30, 200, 150) << QColor::fromHsv(h * 30, 150, 240);
+	}
+	return colors;
+}
+
+void PixelEditor::setPalette(const QList<QColor> &colors)
+{
+	while (QLayoutItem *item = m_palette->takeAt(0)) {
+		delete item->widget();
+		delete item;
+	}
+	for (int i = 0; i < colors.size(); ++i) {
+		auto *swatch = new QToolButton(this);
+		swatch->setFixedSize(18, 18);
+		swatch->setToolTip(colors.at(i).name());
+		swatch->setStyleSheet(QStringLiteral("QToolButton { background: %1; border: 1px solid rgba(255,255,255,40); border-radius: 3px; }").arg(colors.at(i).name()));
+		const QColor c = colors.at(i);
+		connect(swatch, &QToolButton::clicked, this, [this, c] { setColor(c); });
+		m_palette->addWidget(swatch, i / 32, i % 32);
+	}
+}
+
+void PixelEditor::loadPalette()
+{
+	const QString path = QFileDialog::getOpenFileName(this, tr("Load Palette"), m_path.isEmpty() ? QDir::homePath() : QFileInfo(m_path).absolutePath(),
+		tr("Palettes (*.gpl *.pal *.hex *.txt)"));
+	if (path.isEmpty()) {
+		return;
+	}
+	QFile f(path);
+	QString error;
+	const QList<QColor> colors = f.open(QIODevice::ReadOnly) ? PixelDoc::parsePalette(f.read(1024 * 1024), &error) : QList<QColor>();
+	if (colors.isEmpty()) {
+		QMessageBox::warning(this, tr("Pixel Studio"), tr("Could not read %1: %2").arg(QFileInfo(path).fileName(), error.isEmpty() ? f.errorString() : error));
+		return;
+	}
+	setPalette(colors);
 }
 
 void PixelEditor::canvasSize()
@@ -799,6 +998,14 @@ void PixelEditor::reload()
 			QMessageBox::warning(this, tr("Pixel Studio"), tr("Could not read %1: %2").arg(QFileInfo(m_path).fileName(), error));
 			return;
 		}
+	} else if (QImageReader(m_path).imageCount() > 1) {
+		// An animation (GIF, animated WebP…): one frame each.
+		QString error;
+		if (!PixelDoc::fromAnimation(m_path, &doc, &error)) {
+			QMessageBox::warning(this, tr("Pixel Studio"), tr("Could not read %1: %2").arg(QFileInfo(m_path).fileName(), error));
+			return;
+		}
+		doc.layers[0].name = tr("Layer %1").arg(1);
 	} else {
 		QImageReader reader(m_path);
 		// Pixel art is small; a huge image would make every stroke copy megabytes.
@@ -827,7 +1034,7 @@ bool PixelEditor::save()
 		const bool layered = m_doc.layers.size() > 1 || m_doc.frames.size() > 1;
 		QString path = QFileDialog::getSaveFileName(this, tr("Save Pixel Art"),
 			QDir(folder.isEmpty() ? QDir::homePath() : folder).filePath(layered ? QStringLiteral("pixel-art.rypix") : QStringLiteral("pixel-art.png")),
-			tr("PNG image (*.png)") + QStringLiteral(";;") + tr("Pixel Studio, layers and frames (*.rypix)"));
+			tr("PNG image (*.png)") + QStringLiteral(";;") + tr("Pixel Studio, layers and frames (*.rypix)") + QStringLiteral(";;") + tr("GIF image (*.gif)"));
 		if (path.isEmpty()) {
 			return false;
 		}
@@ -844,13 +1051,17 @@ bool PixelEditor::saveAs(const QString &target)
 	QString path = target;
 	const bool layered = m_doc.layers.size() > 1 || m_doc.frames.size() > 1;
 	bool rypix = QFileInfo(path).suffix().compare(QLatin1String("rypix"), Qt::CaseInsensitive) == 0;
-	if (!rypix && layered) {
-		// A PNG can't hold layers or frames: never drop them without asking.
+	const bool gif = QFileInfo(path).suffix().compare(QLatin1String("gif"), Qt::CaseInsensitive) == 0;
+	// A GIF keeps every frame but flattens the layers; a PNG keeps one flattened frame. Never drop
+	// layers or frames without asking.
+	const bool loses = gif ? m_doc.layers.size() > 1 : layered;
+	if (!rypix && loses) {
 		QMessageBox box(QMessageBox::Warning, tr("Pixel Studio"),
-			tr("A PNG keeps only the visible layers of frame %1, flattened. Save the layers and frames as a .rypix file instead?").arg(m_frame + 1),
+			gif ? tr("A GIF keeps every frame but merges the visible layers into one. Save the layers as a .rypix file instead?")
+				: tr("A PNG keeps only the visible layers of frame %1, flattened. Save the layers and frames as a .rypix file instead?").arg(m_frame + 1),
 			QMessageBox::NoButton, this);
 		QPushButton *keep = box.addButton(tr("Save as .rypix"), QMessageBox::AcceptRole);
-		QPushButton *flatten = box.addButton(tr("Flatten to PNG"), QMessageBox::DestructiveRole);
+		QPushButton *flatten = box.addButton(gif ? tr("Merge Layers into GIF") : tr("Flatten to PNG"), QMessageBox::DestructiveRole);
 		box.addButton(QMessageBox::Cancel);
 		box.exec();
 		if (box.clickedButton() == keep) {
@@ -864,6 +1075,12 @@ bool PixelEditor::saveAs(const QString &target)
 	if (rypix) {
 		QSaveFile f(path);
 		if (!f.open(QIODevice::WriteOnly) || f.write(PixelDoc::toJson(m_doc)) < 0 || !f.commit()) {
+			error = f.errorString();
+		}
+	} else if (gif) {
+		const QByteArray data = PixelDoc::toGif(m_doc);
+		QSaveFile f(path);
+		if (!f.open(QIODevice::WriteOnly) || f.write(data) != data.size() || !f.commit()) {
 			error = f.errorString();
 		}
 	} else {

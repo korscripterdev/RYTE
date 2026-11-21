@@ -488,6 +488,46 @@ private slots:
 		QVERIFY(!QFileInfo::exists(outside + QStringLiteral("/main.c")));
 		QVERIFY(!QFileInfo::exists(fourth + QStringLiteral("/assets/big.bin")));
 	}
+	void snapshotBackup()
+	{
+		QTemporaryDir dir;
+		const QString root = dir.filePath(QStringLiteral("proj"));
+		const QString cloud = dir.filePath(QStringLiteral("cloud/backup"));
+		write(root + QStringLiteral("/a.txt"), "one");
+		QString error;
+		const Snapshots::Snapshot first = Snapshots::create(root, QStringLiteral("first"), false, Snapshots::Limits(), &error);
+		QVERIFY(!first.id.isEmpty());
+		Snapshots::BackupResult r = Snapshots::backup(root, cloud);
+		QVERIFY2(r.ok, qPrintable(r.error));
+		QCOMPARE(r.snapshots, 1);
+		QCOMPARE(r.objects, 1);
+		// Incremental: nothing new, nothing copied.
+		r = Snapshots::backup(root, cloud);
+		QCOMPARE(r.snapshots + r.objects, 0);
+
+		// A fresh copy of the project gets the history back from the backup.
+		const QString other = dir.filePath(QStringLiteral("other"));
+		write(other + QStringLiteral("/a.txt"), "changed");
+		r = Snapshots::importBackup(other, cloud);
+		QVERIFY2(r.ok, qPrintable(r.error));
+		QCOMPARE(r.snapshots, 1);
+		QCOMPARE(Snapshots::list(other).size(), 1);
+		QVERIFY(Snapshots::restore(other, first.id, {}, Snapshots::Limits()).ok);
+		QFile f(other + QStringLiteral("/a.txt"));
+		QVERIFY(f.open(QIODevice::ReadOnly));
+		QCOMPARE(f.readAll(), QByteArray("one"));
+
+		// A damaged object in the backup: that snapshot is not imported.
+		const QString third = dir.filePath(QStringLiteral("third"));
+		QDir().mkpath(third);
+		for (const QFileInfo &fi : QDir(cloud + QStringLiteral("/objects")).entryInfoList(QDir::Files)) {
+			write(fi.absoluteFilePath(), "tampered");
+		}
+		r = Snapshots::importBackup(third, cloud);
+		QCOMPARE(r.snapshots, 0);
+		QVERIFY(Snapshots::list(third).isEmpty());
+	}
+
 	void problemExplain()
 	{
 		QTemporaryDir dir;

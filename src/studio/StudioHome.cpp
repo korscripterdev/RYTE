@@ -21,8 +21,9 @@ StudioHome::StudioHome(Kind kind, QWidget *parent)
 	f.setBold(true);
 	heading->setFont(f);
 	layout->addWidget(heading);
-	auto *intro = new QLabel(kind == Dev ? tr("Build screens visually. More tools (blocks, nodes, game scenes) come in later versions.")
-										 : tr("Draw and edit. More editors (painting, image, audio, video, 3D, documents) come in later versions."),
+	auto *intro = new QLabel(kind == Dev ? tr("Build screens visually and draw programs as flows that run here and export to Python.")
+										 : tr("Pixel art and painting, sound and video trimming; 3D models (.obj, .stl, .ply), CAD drawings (.dxf) and documents "
+											  "(.docx, .hwp, .hwpx, .xlsx, .pptx) open for viewing and export."),
 		this);
 	intro->setObjectName(QStringLiteral("Muted"));
 	intro->setWordWrap(true);
@@ -39,9 +40,12 @@ StudioHome::StudioHome(Kind kind, QWidget *parent)
 	if (kind == Dev) {
 		link(QStringLiteral("plus"), tr("New UI Design"), QStringLiteral("Dev Studio: New UI Design"));
 		link(QStringLiteral("folder-open"), tr("Open UI Design (.ryui)…"), QStringLiteral("Dev Studio: Open UI Design…"));
+		link(QStringLiteral("play"), tr("New Flow (visual program)"), QStringLiteral("Dev Studio: New Flow"));
 	} else {
 		link(QStringLiteral("plus"), tr("New Pixel Art"), QStringLiteral("Designer Studio: New Pixel Art…"));
 		link(QStringLiteral("image"), tr("Open Image in Pixel Studio…"), QStringLiteral("Designer Studio: Open Image in Pixel Studio…"));
+		link(QStringLiteral("music"), tr("Show a Sound's Waveform…"), QStringLiteral("Designer Studio: Show Waveform"));
+		link(QStringLiteral("music"), tr("Trim Sound or Video…"), QStringLiteral("Designer Studio: Trim Sound or Video…"));
 	}
 	layout->addStretch(1);
 }

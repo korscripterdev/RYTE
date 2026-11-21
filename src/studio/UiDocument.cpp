@@ -3,7 +3,12 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QRegularExpression>
+#include <QSet>
+#include <QUrl>
 #include <QUuid>
+
+#include <algorithm>
 
 namespace UiDocument {
 
@@ -154,7 +159,8 @@ QJsonObject elementToJson(const Element &e)
 		{ QStringLiteral("align"), e.align }, { QStringLiteral("gradientTo"), e.gradientTo.isValid() ? colorText(e.gradientTo) : QString() },
 		{ QStringLiteral("gradientAngle"), e.gradientAngle }, { QStringLiteral("shadowBlur"), e.shadowBlur },
 		{ QStringLiteral("shadowColor"), colorText(e.shadowColor) }, { QStringLiteral("shadowY"), e.shadowY },
-		{ QStringLiteral("anchorX"), e.anchorX }, { QStringLiteral("anchorY"), e.anchorY } };
+		{ QStringLiteral("anchorX"), e.anchorX }, { QStringLiteral("anchorY"), e.anchorY }, { QStringLiteral("parent"), e.parentId },
+		{ QStringLiteral("layout"), e.layout }, { QStringLiteral("gap"), e.gap }, { QStringLiteral("padding"), e.padding }, { QStringLiteral("link"), e.link } };
 }
 
 bool elementFromJson(const QJsonObject &j, Element *out)
@@ -197,6 +203,15 @@ bool elementFromJson(const QJsonObject &j, Element *out)
 	const QString ay = j.value(QStringLiteral("anchorY")).toString();
 	e.anchorX = QStringList { QStringLiteral("right"), QStringLiteral("center"), QStringLiteral("stretch") }.contains(ax) ? ax : QStringLiteral("left");
 	e.anchorY = QStringList { QStringLiteral("bottom"), QStringLiteral("center"), QStringLiteral("stretch") }.contains(ay) ? ay : QStringLiteral("top");
+	e.parentId = j.value(QStringLiteral("parent")).toString().left(100);
+	const QString layout = j.value(QStringLiteral("layout")).toString();
+	e.layout = QStringList { QStringLiteral("row"), QStringLiteral("column"), QStringLiteral("wrap") }.contains(layout) ? layout : QStringLiteral("none");
+	e.gap = num("gap", 8, 0, 1000);
+	e.padding = num("padding", 12, 0, 1000);
+	// A screen name only: never a path or a URL.
+	const QString link = j.value(QStringLiteral("link")).toString();
+	static const QRegularExpression safeName(QStringLiteral("^[^/\\\\:*?\"<>|]{1,100}$"));
+	e.link = safeName.match(link).hasMatch() && !link.startsWith(QLatin1Char('.')) ? link : QString();
 	*out = e;
 	return true;
 }
@@ -273,53 +288,71 @@ bool applyChanges(Document &doc, const QJsonObject &changes, QStringList *summar
 	return true;
 }
 
+namespace {
+
+// The CSS of one element: position from its anchors, then its look.
+QString elementCss(const Document &doc, const Element &e)
+{
+	const QRectF g = e.geometry;
+	// Position from the anchors: the page then reflows like the designer does when the screen changes.
+	QString position;
+	if (e.anchorX == QLatin1String("right")) {
+		position += QStringLiteral("right:%1px;width:%2px;").arg(doc.width - g.right()).arg(g.width());
+	} else if (e.anchorX == QLatin1String("center")) {
+		position += QStringLiteral("left:calc(50% + %1px);width:%2px;").arg(g.x() - doc.width / 2.0).arg(g.width());
+	} else if (e.anchorX == QLatin1String("stretch")) {
+		position += QStringLiteral("left:%1px;right:%2px;").arg(g.x()).arg(doc.width - g.right());
+	} else {
+		position += QStringLiteral("left:%1px;width:%2px;").arg(g.x()).arg(g.width());
+	}
+	if (e.anchorY == QLatin1String("bottom")) {
+		position += QStringLiteral("bottom:%1px;height:%2px;").arg(doc.height - g.bottom()).arg(g.height());
+	} else if (e.anchorY == QLatin1String("center")) {
+		position += QStringLiteral("top:calc(50% + %1px);height:%2px;").arg(g.y() - doc.height / 2.0).arg(g.height());
+	} else if (e.anchorY == QLatin1String("stretch")) {
+		position += QStringLiteral("top:%1px;bottom:%2px;").arg(g.y()).arg(doc.height - g.bottom());
+	} else {
+		position += QStringLiteral("top:%1px;height:%2px;").arg(g.y()).arg(g.height());
+	}
+	QString style = QStringLiteral("position:absolute;%1box-sizing:border-box;"
+								   "color:%2;background:%3;border:%4px solid %5;border-radius:%6px;font-size:%7px;font-weight:%8;"
+								   "opacity:%9;transform:rotate(%10deg);text-align:%11;display:flex;align-items:center;padding:0 10px;overflow:hidden;")
+						.arg(position, cssColor(e.foreground), cssColor(e.background)).arg(e.borderWidth).arg(cssColor(e.border)).arg(e.radius)
+						.arg(e.fontSize).arg(e.fontWeight).arg(e.opacity).arg(e.rotation).arg(e.align);
+	if (e.gradientTo.isValid()) {
+		style += QStringLiteral("background:linear-gradient(%1deg,%2,%3);").arg(e.gradientAngle).arg(cssColor(e.background), cssColor(e.gradientTo));
+	}
+	if (e.shadowBlur > 0) {
+		style += QStringLiteral("box-shadow:0 %1px %2px %3;").arg(e.shadowY).arg(e.shadowBlur).arg(cssColor(e.shadowColor));
+	}
+	if (!e.fontFamily.isEmpty()) {
+		style += QStringLiteral("font-family:'%1';").arg(QString(e.fontFamily).remove(QLatin1Char('\'')).toHtmlEscaped());
+	}
+	style += QStringLiteral("justify-content:%1;").arg(e.align == QLatin1String("center") ? QStringLiteral("center")
+														   : e.align == QLatin1String("right") ? QStringLiteral("flex-end") : QStringLiteral("flex-start"));
+	return style;
+}
+
+bool anchored(const Document &doc)
+{
+	return std::any_of(doc.elements.cbegin(), doc.elements.cend(), [](const Element &e) { return e.anchorX != QLatin1String("left") || e.anchorY != QLatin1String("top"); });
+}
+
+} // namespace
+
 QString toHtml(const Document &doc)
 {
 	QString body;
-	bool responsive = false;
+	const bool responsive = anchored(doc);
 	for (const Element &e : doc.elements) {
-		const QRectF g = e.geometry;
-		// Position from the anchors: the page then reflows like the designer does when the screen changes.
-		QString position;
-		if (e.anchorX == QLatin1String("right")) {
-			position += QStringLiteral("right:%1px;width:%2px;").arg(doc.width - g.right()).arg(g.width());
-		} else if (e.anchorX == QLatin1String("center")) {
-			position += QStringLiteral("left:calc(50% + %1px);width:%2px;").arg(g.x() - doc.width / 2.0).arg(g.width());
-		} else if (e.anchorX == QLatin1String("stretch")) {
-			position += QStringLiteral("left:%1px;right:%2px;").arg(g.x()).arg(doc.width - g.right());
-		} else {
-			position += QStringLiteral("left:%1px;width:%2px;").arg(g.x()).arg(g.width());
-		}
-		if (e.anchorY == QLatin1String("bottom")) {
-			position += QStringLiteral("bottom:%1px;height:%2px;").arg(doc.height - g.bottom()).arg(g.height());
-		} else if (e.anchorY == QLatin1String("center")) {
-			position += QStringLiteral("top:calc(50% + %1px);height:%2px;").arg(g.y() - doc.height / 2.0).arg(g.height());
-		} else if (e.anchorY == QLatin1String("stretch")) {
-			position += QStringLiteral("top:%1px;bottom:%2px;").arg(g.y()).arg(doc.height - g.bottom());
-		} else {
-			position += QStringLiteral("top:%1px;height:%2px;").arg(g.y()).arg(g.height());
-		}
-		responsive = responsive || e.anchorX != QLatin1String("left") || e.anchorY != QLatin1String("top");
-		QString style = QStringLiteral("position:absolute;%1box-sizing:border-box;"
-									   "color:%2;background:%3;border:%4px solid %5;border-radius:%6px;font-size:%7px;font-weight:%8;"
-									   "opacity:%9;transform:rotate(%10deg);text-align:%11;display:flex;align-items:center;padding:0 10px;overflow:hidden;")
-							.arg(position, cssColor(e.foreground), cssColor(e.background)).arg(e.borderWidth).arg(cssColor(e.border)).arg(e.radius)
-							.arg(e.fontSize).arg(e.fontWeight).arg(e.opacity).arg(e.rotation).arg(e.align);
-		if (e.gradientTo.isValid()) {
-			style += QStringLiteral("background:linear-gradient(%1deg,%2,%3);").arg(e.gradientAngle).arg(cssColor(e.background), cssColor(e.gradientTo));
-		}
-		if (e.shadowBlur > 0) {
-			style += QStringLiteral("box-shadow:0 %1px %2px %3;").arg(e.shadowY).arg(e.shadowBlur).arg(cssColor(e.shadowColor));
-		}
-		if (!e.fontFamily.isEmpty()) {
-			style += QStringLiteral("font-family:'%1';").arg(QString(e.fontFamily).remove(QLatin1Char('\'')).toHtmlEscaped());
-		}
-		style += QStringLiteral("justify-content:%1;").arg(e.align == QLatin1String("center") ? QStringLiteral("center")
-															   : e.align == QLatin1String("right") ? QStringLiteral("flex-end") : QStringLiteral("flex-start"));
+		const QString style = elementCss(doc, e);
 		const QString text = e.text.toHtmlEscaped();
+		// A link opens the other screen's exported page.
+		const QString click = e.link.isEmpty() ? QString()
+											   : QStringLiteral(" onclick=\"location.href='%1.html'\"").arg(QString::fromUtf8(QUrl::toPercentEncoding(e.link)).toHtmlEscaped());
 		switch (e.kind) {
 		case Kind::Button:
-			body += QStringLiteral("<button style=\"%1\">%2</button>\n").arg(style, text);
+			body += QStringLiteral("<button style=\"%1%3\"%4>%2</button>\n").arg(style, text, click.isEmpty() ? QString() : QStringLiteral("cursor:pointer;"), click);
 			break;
 		case Kind::Input:
 			body += QStringLiteral("<input style=\"%1\" placeholder=\"%2\">\n").arg(style, text);
@@ -328,7 +361,7 @@ QString toHtml(const Document &doc)
 			body += QStringLiteral("<img style=\"%1;padding:0;object-fit:cover\" src=\"%2\" alt=\"%3\">\n").arg(style, e.imagePath.toHtmlEscaped(), e.name.toHtmlEscaped());
 			break;
 		default:
-			body += QStringLiteral("<div style=\"%1\">%2</div>\n").arg(style, text);
+			body += QStringLiteral("<div style=\"%1%3\"%4>%2</div>\n").arg(style, text, click.isEmpty() ? QString() : QStringLiteral("cursor:pointer;"), click);
 		}
 	}
 	// With anchors the screen is the browser window, so resizing it shows how the layout adapts.
@@ -381,7 +414,7 @@ QString toQml(const Document &doc)
 {
 	QString out = QStringLiteral("// Made with RYTE Dev Studio. Run with: qml <this file> (Qt 6.2 or newer)\n"
 								 "import QtQuick\n%5\n"
-								 "Window {\n    width: %1\n    height: %2\n    visible: true\n    title: %3\n    color: %4\n")
+								 "Window {\n    id: root\n    signal navigate(string screen) // a link was clicked: load that screen's file\n    width: %1\n    height: %2\n    visible: true\n    title: %3\n    color: %4\n")
 					  .arg(QString::number(doc.width), QString::number(doc.height), qmlString(doc.title), qmlColor(doc.background),
 						  // Only the modules the screen uses, so the file lints clean.
 						  std::any_of(doc.elements.cbegin(), doc.elements.cend(), [](const Element &e) { return e.kind == Kind::Input; })
@@ -454,7 +487,9 @@ QString toQml(const Document &doc)
 			lines << QStringLiteral("Text { anchors.fill: parent; anchors.leftMargin: 10; anchors.rightMargin: 10; text: %1; color: %2; %3; "
 									"horizontalAlignment: %4; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight }")
 						 .arg(qmlString(e.text), qmlColor(e.foreground), font, hAlign);
-			if (e.kind == Kind::Button) {
+			if (!e.link.isEmpty()) {
+				lines << QStringLiteral("MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.navigate(%1) }").arg(qmlString(e.link));
+			} else if (e.kind == Kind::Button) {
 				lines << QStringLiteral("MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: console.log(%1) }").arg(qmlString(e.name + QStringLiteral(" clicked")));
 			}
 		}
@@ -598,6 +633,237 @@ void arrange(Document &doc, const QStringList &ids, Arrange how, double gap, int
 			(how == Arrange::Row ? x : y) += (how == Arrange::Row ? g.width() : g.height()) + gap;
 		}
 	}
+}
+
+namespace {
+
+QString jsString(const QString &text)
+{
+	QString out = text;
+	out.replace(QLatin1Char('\\'), QStringLiteral("\\\\")).replace(QLatin1Char('"'), QStringLiteral("\\\"")).replace(QLatin1Char('\n'), QStringLiteral("\\n"))
+		.replace(QLatin1Char('<'), QStringLiteral("\\u003c"));
+	return QLatin1Char('"') + out + QLatin1Char('"');
+}
+
+// "left:4px;font-size:16px" → { left: "4px", fontSize: "16px" }
+QString cssToJsx(const QString &css)
+{
+	QStringList entries;
+	for (const QString &decl : css.split(QLatin1Char(';'), Qt::SkipEmptyParts)) {
+		const int colon = decl.indexOf(QLatin1Char(':'));
+		if (colon <= 0) {
+			continue;
+		}
+		QString key;
+		bool upper = false;
+		for (const QChar c : decl.left(colon).trimmed()) {
+			if (c == QLatin1Char('-')) {
+				upper = true;
+			} else {
+				key += upper ? c.toUpper() : c;
+				upper = false;
+			}
+		}
+		entries << QStringLiteral("%1: %2").arg(key, jsString(decl.mid(colon + 1).trimmed()));
+	}
+	return QStringLiteral("{ ") + entries.join(QStringLiteral(", ")) + QStringLiteral(" }");
+}
+
+int indexOfId(const Document &doc, const QString &id)
+{
+	for (int i = 0; i < doc.elements.size(); ++i) {
+		if (doc.elements.at(i).id == id) {
+			return i;
+		}
+	}
+	return -1;
+}
+
+} // namespace
+
+QString toReact(const Document &doc, const QString &componentName)
+{
+	QString name;
+	for (const QChar c : componentName) {
+		if (c.isLetterOrNumber() && c.unicode() < 128) {
+			name += name.isEmpty() ? c.toUpper() : c;
+		}
+	}
+	if (name.isEmpty() || name.at(0).isDigit()) {
+		name.prepend(QStringLiteral("Screen"));
+	}
+	const bool responsive = anchored(doc);
+	QString body;
+	for (const Element &e : doc.elements) {
+		const QString style = cssToJsx(elementCss(doc, e) + (e.link.isEmpty() ? QString() : QStringLiteral("cursor:pointer;")));
+		// createElement calls: plain JavaScript, so the file runs without a JSX build step.
+		const QString click = e.link.isEmpty() ? QString() : QStringLiteral(", onClick: () => onNavigate(%1)").arg(jsString(e.link));
+		const QString text = e.text.isEmpty() ? QString() : QStringLiteral(", %1").arg(jsString(e.text));
+		switch (e.kind) {
+		case Kind::Button:
+			body += QStringLiteral("    h(\"button\", { style: %1%2 }%3),\n").arg(style, click, text);
+			break;
+		case Kind::Input:
+			body += QStringLiteral("    h(\"input\", { style: %1, placeholder: %2 }),\n").arg(style, jsString(e.text));
+			break;
+		case Kind::Image:
+			body += QStringLiteral("    h(\"img\", { style: { ...%1, padding: 0, objectFit: \"cover\" }, src: %2, alt: %3%4 }),\n").arg(style, jsString(e.imagePath), jsString(e.name), click);
+			break;
+		default:
+			body += QStringLiteral("    h(\"div\", { style: %1%2 }%3),\n").arg(style, click, text);
+		}
+	}
+	const QString screen = responsive ? QStringLiteral("{ position: \"relative\", width: \"100vw\", height: \"100vh\", background: %1, fontFamily: \"system-ui, sans-serif\" }")
+											.arg(jsString(QStringLiteral("rgba(%1,%2,%3,%4)").arg(doc.background.red()).arg(doc.background.green()).arg(doc.background.blue()).arg(doc.background.alphaF(), 0, 'f', 3)))
+									  : QStringLiteral("{ position: \"relative\", width: %1, height: %2, background: %3, fontFamily: \"system-ui, sans-serif\" }")
+											.arg(doc.width).arg(doc.height)
+											.arg(jsString(QStringLiteral("rgba(%1,%2,%3,%4)").arg(doc.background.red()).arg(doc.background.green()).arg(doc.background.blue()).arg(doc.background.alphaF(), 0, 'f', 3)));
+	return QStringLiteral("// Made with RYTE Dev Studio: a React function component. It uses React.createElement,\n"
+						  "// so it runs as it is, without a JSX build step.\n"
+						  "// onNavigate(screen) is called when an element that links to another screen is clicked.\n\n"
+						  "import React from \"react\";\n\nconst h = React.createElement;\n\n"
+						  "export default function %1({ onNavigate = () => {} }) {\n  return h(\"div\", { style: %2 },\n%3  );\n}\n")
+		.arg(name, screen, body);
+}
+
+QStringList descendants(const Document &doc, const QString &id)
+{
+	QStringList out;
+	QStringList queue { id };
+	while (!queue.isEmpty()) {
+		const QString parent = queue.takeFirst();
+		for (const Element &e : doc.elements) {
+			if (e.parentId == parent && !out.contains(e.id) && e.id != id) {
+				out << e.id;
+				queue << e.id;
+			}
+		}
+	}
+	return out;
+}
+
+void layoutContainers(Document &doc)
+{
+	// Parents that are gone, or that would put an element inside itself, are dropped.
+	for (Element &e : doc.elements) {
+		if (e.parentId.isEmpty()) {
+			continue;
+		}
+		QSet<QString> seen { e.id };
+		QString p = e.parentId;
+		while (!p.isEmpty()) {
+			const int i = indexOfId(doc, p);
+			if (i < 0 || seen.contains(p)) {
+				e.parentId.clear();
+				break;
+			}
+			seen.insert(p);
+			p = doc.elements.at(i).parentId;
+		}
+	}
+	// Outer containers first, so a nested container is placed before its own children.
+	const auto depth = [&](const Element &e) {
+		int d = 0;
+		for (QString p = e.parentId; !p.isEmpty() && d < 1000; ++d) {
+			p = doc.elements.at(indexOfId(doc, p)).parentId;
+		}
+		return d;
+	};
+	QList<int> containers;
+	for (int i = 0; i < doc.elements.size(); ++i) {
+		if (doc.elements.at(i).layout != QLatin1String("none")) {
+			containers << i;
+		}
+	}
+	std::stable_sort(containers.begin(), containers.end(), [&](int a, int b) { return depth(doc.elements.at(a)) < depth(doc.elements.at(b)); });
+	for (int c : std::as_const(containers)) {
+		const Element box = doc.elements.at(c);
+		const QRectF inner = box.geometry.adjusted(box.padding, box.padding, -box.padding, -box.padding);
+		double x = inner.left();
+		double y = inner.top();
+		double lineHeight = 0;
+		for (int i = 0; i < doc.elements.size(); ++i) {
+			Element &child = doc.elements[i];
+			if (child.parentId != box.id) {
+				continue;
+			}
+			const QSizeF size = child.geometry.size();
+			if (box.layout == QLatin1String("wrap") && x > inner.left() && x + size.width() > inner.right()) {
+				x = inner.left(); // next line
+				y += lineHeight + box.gap;
+				lineHeight = 0;
+			}
+			const QPointF from = child.geometry.topLeft();
+			child.geometry.moveTopLeft(QPointF(x, y));
+			// A container's own children travel with it.
+			const QPointF delta = child.geometry.topLeft() - from;
+			if (!delta.isNull()) {
+				for (const QString &id : descendants(doc, child.id)) {
+					doc.elements[indexOfId(doc, id)].geometry.translate(delta);
+				}
+			}
+			if (box.layout == QLatin1String("column")) {
+				y += size.height() + box.gap;
+			} else {
+				x += size.width() + box.gap;
+				lineHeight = qMax(lineHeight, size.height());
+			}
+		}
+	}
+}
+
+void moveBy(Document &doc, const QStringList &ids, QPointF delta)
+{
+	QSet<QString> moving;
+	for (const QString &id : ids) {
+		moving.insert(id);
+		for (const QString &d : descendants(doc, id)) {
+			moving.insert(d);
+		}
+	}
+	for (Element &e : doc.elements) {
+		if (moving.contains(e.id)) {
+			e.geometry.translate(delta);
+		}
+	}
+}
+
+QString groupIntoContainer(Document &doc, const QStringList &ids, const QString &layout)
+{
+	QRectF bounds;
+	int first = int(doc.elements.size());
+	QString commonParent;
+	bool sameParent = true;
+	for (int i = 0; i < doc.elements.size(); ++i) {
+		const Element &e = doc.elements.at(i);
+		if (!ids.contains(e.id)) {
+			continue;
+		}
+		bounds = bounds.isNull() ? e.geometry : bounds.united(e.geometry);
+		first = qMin(first, i);
+		if (commonParent.isEmpty() && i == first) {
+			commonParent = e.parentId;
+		}
+		sameParent = sameParent && e.parentId == commonParent;
+	}
+	if (bounds.isNull()) {
+		return QString();
+	}
+	Element box = make(Kind::Box, {}, int(doc.elements.size()) + 1);
+	box.name = QStringLiteral("container %1").arg(doc.elements.size() + 1);
+	box.layout = layout;
+	box.geometry = bounds.adjusted(-box.padding, -box.padding, box.padding, box.padding);
+	box.background = QColor(255, 255, 255, 0);
+	box.border = QColor(0x99, 0x99, 0xa6);
+	box.parentId = sameParent ? commonParent : QString();
+	for (Element &e : doc.elements) {
+		if (ids.contains(e.id)) {
+			e.parentId = box.id;
+		}
+	}
+	doc.elements.insert(first, box); // behind its children
+	layoutContainers(doc);
+	return box.id;
 }
 
 } // namespace UiDocument

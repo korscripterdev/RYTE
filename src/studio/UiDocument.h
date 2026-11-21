@@ -45,6 +45,14 @@ struct Element {
 	// offset from the centre, or both edges (stretch). Same for top / bottom.
 	QString anchorX = QStringLiteral("left");  // left, right, center, stretch
 	QString anchorY = QStringLiteral("top");   // top, bottom, center, stretch
+	// Containers: an element can sit inside another (parentId); a container with a layout places its
+	// children in order, `gap` apart, `padding` from its edges.
+	QString parentId;
+	QString layout = QStringLiteral("none"); // none, row, column, wrap
+	double gap = 8;
+	double padding = 12;
+	// Another screen of the same folder (its .ryui name without the extension) that a click opens.
+	QString link;
 };
 
 struct Document {
@@ -62,6 +70,17 @@ bool fromJson(const QByteArray &json, Document *doc, QString *error);
 QString toHtml(const Document &doc);
 // A Qt Quick (QML) file of the same screen; anchors become QML anchors.
 QString toQml(const Document &doc);
+// A React function component (JSX) of the screen; links call props.onNavigate(screen).
+QString toReact(const Document &doc, const QString &componentName);
+
+// Places the children of every container with a layout (outer containers first) and forgets
+// parents that no longer exist or would make a loop.
+void layoutContainers(Document &doc);
+// Moves the elements and everything inside them.
+void moveBy(Document &doc, const QStringList &ids, QPointF delta);
+// Wraps the elements in a new box with the given layout; returns its id.
+QString groupIntoContainer(Document &doc, const QStringList &ids, const QString &layout);
+QStringList descendants(const Document &doc, const QString &id);
 
 // A new screen size: each element moves or stretches as its anchors say.
 void resizeScreen(Document &doc, int width, int height);

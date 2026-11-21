@@ -9,6 +9,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QPainter>
+#include <QRegularExpression>
 
 namespace PixelDoc {
 
@@ -413,6 +414,80 @@ QByteArray toGif(const Document &doc, bool *reduced)
 		out.append(lzw(indexes, minCodeSize));
 	}
 	return out.append(char(0x3b));
+}
+
+bool fromAnimation(const QString &path, Document *out, QString *error)
+{
+	QImageReader reader(path);
+	const QSize size = reader.size();
+	const int count = qMax(1, reader.imageCount());
+	if (!fitsBudget(size.width(), size.height(), 1, qMin(count, kMaxFrames + 1))) {
+		*error = QStringLiteral("The animation is too large or has too many frames (up to %1)").arg(kMaxFrames);
+		return false;
+	}
+	Document d;
+	d.width = size.width();
+	d.height = size.height();
+	d.layers << Layer { QStringLiteral("Layer 1"), true };
+	int delay = 0;
+	while (d.frames.size() < kMaxFrames) {
+		const int next = reader.nextImageDelay();
+		QImage img;
+		if (!reader.read(&img)) {
+			break;
+		}
+		if (delay <= 0 && next > 0) {
+			delay = next;
+		}
+		img = img.convertToFormat(QImage::Format_ARGB32);
+		if (img.size() != size) {
+			img = img.copy(0, 0, size.width(), size.height()); // a frame never grows the canvas
+		}
+		d.frames << QList<QImage> { img };
+		if (!reader.supportsAnimation() || !reader.canRead()) {
+			break;
+		}
+	}
+	if (d.frames.isEmpty()) {
+		*error = reader.errorString();
+		return false;
+	}
+	d.fps = delay > 0 ? qBound(1, qRound(1000.0 / delay), 60) : 8;
+	*out = d;
+	return true;
+}
+
+QList<QColor> parsePalette(const QByteArray &data, QString *error)
+{
+	QList<QColor> out;
+	const QStringList lines = QString::fromUtf8(data).split(QLatin1Char('\n'));
+	static const QRegularExpression triple(QStringLiteral(R"(^\s*(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})(?:\s|$))"));
+	static const QRegularExpression hex(QStringLiteral(R"(^\s*#?([0-9A-Fa-f]{6})(?:[0-9A-Fa-f]{2})?\s*$)"));
+	const bool jasc = lines.value(0).trimmed() == QLatin1String("JASC-PAL");
+	for (int i = 0; i < lines.size() && out.size() < 256; ++i) {
+		const QString line = lines.at(i).trimmed();
+		// GIMP's header lines and comments; JASC's version and count lines.
+		if (line.isEmpty() || (line.startsWith(QLatin1Char(0x23)) && line.size() != 7) || line.startsWith(QLatin1String("GIMP")) || line.startsWith(QLatin1String("Name:"))
+			|| line.startsWith(QLatin1String("Columns:")) || (jasc && i < 3)) {
+			continue;
+		}
+		QRegularExpressionMatch m = triple.match(line);
+		if (m.hasMatch()) {
+			const int r = m.captured(1).toInt(), g = m.captured(2).toInt(), b = m.captured(3).toInt();
+			if (r <= 255 && g <= 255 && b <= 255) {
+				out << QColor(r, g, b);
+			}
+			continue;
+		}
+		m = hex.match(line);
+		if (m.hasMatch()) {
+			out << QColor(QLatin1Char('#') + m.captured(1));
+		}
+	}
+	if (out.isEmpty() && error) {
+		*error = QStringLiteral("No colours found (GIMP .gpl, JASC .pal or one RRGGBB per line)");
+	}
+	return out;
 }
 
 } // namespace PixelDoc

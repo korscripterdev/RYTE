@@ -73,4 +73,17 @@ bool remove(const QString &root, const QString &id);
 // Keeps the newest `keepAutomatic` automatic snapshots (manual ones are never pruned); returns how many went.
 int prune(const QString &root, int keepAutomatic);
 
+// Copies the snapshots and stored files that `folder` does not have yet (a cloud-synced folder, a
+// network share or a disk): incremental, since stored files are named by their content.
+struct BackupResult {
+	bool ok = false;
+	QString error;
+	int snapshots = 0; // copied this time
+	int objects = 0;
+};
+BackupResult backup(const QString &root, const QString &folder);
+// The other way: brings snapshots from a backup folder into the project, checking every stored file
+// against its SHA-256 and every snapshot file before taking it. Nothing in the project changes.
+BackupResult importBackup(const QString &root, const QString &folder);
+
 } // namespace Snapshots

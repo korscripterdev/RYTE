@@ -1,5 +1,12 @@
 #include "project/AssetCheck.h"
 #include "reverse/CompilerOutput.h"
+#include "android/Adb.h"
+#include "core/Zip.h"
+#include "office/Audio.h"
+#include "office/Dxf.h"
+#include "office/Mesh.h"
+#include "office/OfficeDoc.h"
+#include "studio/Flow.h"
 #include "studio/PixelDoc.h"
 #include "studio/PixelOps.h"
 #include "studio/UiDocument.h"
@@ -17,6 +24,157 @@
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
+
+namespace {
+// A ZIP as Office and Hancom write them: deflated entries (raw DEFLATE cut out of Qt's zlib output).
+QByteArray makeZip(const QList<QPair<QString, QByteArray>> &files, bool deflate = true)
+{
+	QByteArray out;
+	QByteArray central;
+	const auto u16 = [](QByteArray &b, quint16 v) { b.append(char(v & 0xff)).append(char(v >> 8)); };
+	const auto u32 = [](QByteArray &b, quint32 v) {
+		for (int i = 0; i < 4; ++i) {
+			b.append(char((v >> (8 * i)) & 0xff));
+		}
+	};
+	for (const auto &[name, data] : files) {
+		const QByteArray z = qCompress(data, 9);
+		const QByteArray body = deflate ? z.mid(6, z.size() - 10) : data;
+		const quint32 crc = Zip::crc32(data);
+		const quint32 offset = quint32(out.size());
+		const QByteArray n = name.toUtf8();
+		u32(out, 0x04034b50);
+		u16(out, 20);
+		u16(out, 0);
+		u16(out, deflate ? 8 : 0);
+		u16(out, 0);
+		u16(out, 0);
+		u32(out, crc);
+		u32(out, quint32(body.size()));
+		u32(out, quint32(data.size()));
+		u16(out, quint16(n.size()));
+		u16(out, 0);
+		out += n + body;
+		u32(central, 0x02014b50);
+		u16(central, 20);
+		u16(central, 20);
+		u16(central, 0);
+		u16(central, deflate ? 8 : 0);
+		u16(central, 0);
+		u16(central, 0);
+		u32(central, crc);
+		u32(central, quint32(body.size()));
+		u32(central, quint32(data.size()));
+		u16(central, quint16(n.size()));
+		u16(central, 0);
+		u16(central, 0);
+		u16(central, 0);
+		u16(central, 0);
+		u32(central, 0);
+		u32(central, offset);
+		central += n;
+	}
+	const quint32 dirOffset = quint32(out.size());
+	out += central;
+	u32(out, 0x06054b50);
+	u16(out, 0);
+	u16(out, 0);
+	u16(out, quint16(files.size()));
+	u16(out, quint16(files.size()));
+	u32(out, quint32(central.size()));
+	u32(out, dirOffset);
+	u16(out, 0);
+	return out;
+}
+
+void writeFile(const QString &path, const QByteArray &data)
+{
+	QFile f(path);
+	QVERIFY(f.open(QIODevice::WriteOnly));
+	f.write(data);
+}
+
+// An OLE compound file with its small streams in the mini stream, the way .hwp files keep them.
+// streams: FileHeader, then BodyText/Section0.
+QByteArray makeCompoundFile(const QList<QPair<QString, QByteArray>> &streams)
+{
+	const auto put32 = [](QByteArray &b, int at, quint32 v) {
+		for (int i = 0; i < 4; ++i) {
+			b[at + i] = char((v >> (8 * i)) & 0xff);
+		}
+	};
+	const auto put16 = [](QByteArray &b, int at, quint16 v) {
+		b[at] = char(v & 0xff);
+		b[at + 1] = char(v >> 8);
+	};
+	QByteArray mini;
+	QList<quint32> miniFat;
+	QList<QPair<quint32, quint32>> placed; // first mini sector, size
+	for (const auto &s : streams) {
+		const quint32 first = quint32(mini.size() / 64);
+		QByteArray d = s.second;
+		const int sectors = int((d.size() + 63) / 64);
+		d.resize(sectors * 64, '\0');
+		mini += d;
+		for (int i = 0; i < sectors; ++i) {
+			miniFat << (i == sectors - 1 ? 0xfffffffeu : first + i + 1);
+		}
+		placed << qMakePair(first, quint32(s.second.size()));
+	}
+	// Sectors: 0 FAT, 1 directory, 2 mini FAT, 3… the mini stream.
+	const int miniSectors = int((mini.size() + 511) / 512);
+	QByteArray file(512 * (4 + miniSectors), '\0');
+	file.replace(0, 8, QByteArray::fromHex("d0cf11e0a1b11ae1"));
+	put16(file, 0x1a, 0x3e);
+	put16(file, 0x1c, 0xfffe);
+	put16(file, 0x1e, 9);
+	put16(file, 0x20, 6);
+	put32(file, 0x2c, 1);
+	put32(file, 0x30, 1);
+	put32(file, 0x38, 4096);
+	put32(file, 0x3c, 2);
+	put32(file, 0x40, 1);
+	put32(file, 0x44, 0xfffffffe);
+	put32(file, 0x4c, 0);
+	for (int i = 1; i < 109; ++i) {
+		put32(file, 0x4c + i * 4, 0xffffffff);
+	}
+	const auto sector = [](int id) { return 512 * (id + 1); };
+	for (int i = 0; i < 128; ++i) {
+		put32(file, sector(0) + i * 4, 0xffffffff);
+	}
+	put32(file, sector(0), 0xfffffffd);
+	put32(file, sector(0) + 4, 0xfffffffe);
+	put32(file, sector(0) + 8, 0xfffffffe);
+	for (int i = 0; i < miniSectors; ++i) {
+		put32(file, sector(0) + (3 + i) * 4, i == miniSectors - 1 ? 0xfffffffe : quint32(4 + i));
+	}
+	const auto entry = [&](int index, const QString &name, int type, quint32 left, quint32 right, quint32 child, quint32 start, quint32 size) {
+		const int at = sector(1) + index * 128;
+		for (int i = 0; i < name.size(); ++i) {
+			put16(file, at + i * 2, name.at(i).unicode());
+		}
+		put16(file, at + 0x40, quint16((name.size() + 1) * 2));
+		file[at + 0x42] = char(type);
+		put32(file, at + 0x44, left);
+		put32(file, at + 0x48, right);
+		put32(file, at + 0x4c, child);
+		put32(file, at + 0x74, start);
+		put32(file, at + 0x78, size);
+	};
+	const quint32 none = 0xffffffff;
+	entry(0, QStringLiteral("Root Entry"), 5, none, none, 1, 3, quint32(mini.size()));
+	entry(1, QStringLiteral("FileHeader"), 2, none, 2, none, placed.at(0).first, placed.at(0).second);
+	entry(2, QStringLiteral("BodyText"), 1, none, none, 3, 0, 0);
+	entry(3, QStringLiteral("Section0"), 2, none, none, none, placed.at(1).first, placed.at(1).second);
+	for (int i = 0; i < 128; ++i) {
+		put32(file, sector(2) + i * 4, i < miniFat.size() ? miniFat.at(i) : 0xffffffff);
+	}
+	file.replace(sector(3), mini.size(), mini);
+	return file;
+}
+
+} // namespace
 
 // Asset checks and compression; shader translation for the live preview. With RYTE_SHADER_DUMP set
 // to a folder, the generated fragment shaders are written there (for glslangValidator -S frag).
@@ -356,6 +514,107 @@ private slots:
 		QVERIFY2(p.exitCode() == 0, qPrintable(QString::fromUtf8(p.readAllStandardOutput() + p.readAllStandardError())));
 	}
 
+	void pixelRegionsAndAdjustments()
+	{
+		QImage img = PixelOps::blank(6, 4);
+		img.fill(qRgb(10, 10, 10));
+		for (int y = 0; y < 4; ++y) {
+			img.setPixel(0, y, qRgb(200, 0, 0)); // a red column on the left
+		}
+		img.setPixel(5, 0, qRgb(200, 0, 0));
+		// Magic wand: contiguous takes the column only; not contiguous also the far pixel.
+		QVERIFY((PixelOps::colorRegion(img, { 0, 0 }, 0, true) ^ QRegion(0, 0, 1, 4)).isEmpty());
+		QVERIFY(PixelOps::colorRegion(img, { 0, 0 }, 0, false).contains(QPoint(5, 0)));
+		QVERIFY(PixelOps::colorRegion(img, { 1, 1 }, 5, true).contains(QPoint(4, 3)));
+		QVERIFY(PixelOps::colorRegion(img, { 99, 0 }, 5, true).isEmpty());
+
+		// A non-rectangular region: only its pixels change.
+		const QRegion lShape = QRegion(0, 0, 1, 4) + QRegion(0, 3, 3, 1);
+		QImage copy = img;
+		PixelOps::invert(copy, lShape);
+		QCOMPARE(copy.pixel(0, 0), qRgb(55, 255, 255));
+		QCOMPARE(copy.pixel(2, 3), qRgb(245, 245, 245));
+		QCOMPARE(copy.pixel(2, 2), qRgb(10, 10, 10));
+		QCOMPARE(PixelOps::extract(img, lShape).size(), QSize(3, 4));
+		QCOMPARE(qAlpha(PixelOps::extract(img, lShape).pixel(2, 0)), 0);
+
+		// Rotating a 1×4 column makes a 4×1 row centred where it was.
+		copy = PixelOps::blank(4, 4);
+		for (int y = 0; y < 4; ++y) {
+			copy.setPixel(1, y, qRgb(1, 2, 3));
+		}
+		PixelOps::rotate90(copy, QRegion(1, 0, 1, 4));
+		QCOMPARE(qAlpha(copy.pixel(1, 0)), 0);
+		int row = 0;
+		for (int x = 0; x < 4; ++x) {
+			row += copy.pixel(x, 1) == qRgb(1, 2, 3);
+		}
+		QCOMPARE(row, 4);
+
+		// Scale ×2 without smoothing keeps the colours exact.
+		copy = PixelOps::blank(8, 8);
+		copy.setPixel(3, 3, qRgb(9, 9, 9));
+		copy.setPixel(4, 4, qRgb(9, 9, 9));
+		const QRect landed = PixelOps::transform(copy, QRegion(3, 3, 2, 2), 2.0, 0, false);
+		QCOMPARE(landed.size(), QSize(4, 4));
+		int nine = 0;
+		for (int y = 0; y < 8; ++y) {
+			for (int x = 0; x < 8; ++x) {
+				nine += copy.pixel(x, y) == qRgb(9, 9, 9);
+			}
+		}
+		QCOMPARE(nine, 8);
+
+		// Adjustments.
+		QImage gray = PixelOps::blank(1, 1);
+		gray.setPixel(0, 0, qRgb(200, 100, 50));
+		PixelOps::grayscale(gray, gray.rect());
+		QCOMPARE(qRed(gray.pixel(0, 0)), qGreen(gray.pixel(0, 0)));
+		QImage bright = PixelOps::blank(1, 1);
+		bright.setPixel(0, 0, qRgb(100, 100, 100));
+		PixelOps::adjust(bright, bright.rect(), 20, 0, 0);
+		QCOMPARE(qRed(bright.pixel(0, 0)), 151);
+		QImage spot = PixelOps::blank(5, 5);
+		spot.fill(qRgb(0, 0, 0));
+		spot.setPixel(2, 2, qRgb(250, 250, 250));
+		PixelOps::blur(spot, spot.rect(), 1);
+		QCOMPARE(qRed(spot.pixel(2, 2)), 250 / 9);
+		QCOMPARE(qRed(spot.pixel(1, 1)), 250 / 9);
+
+		// Soft brush: full colour in the middle, fading towards the edge, nothing far away.
+		QImage canvas = PixelOps::blank(20, 20);
+		PixelOps::softLine(canvas, { 10, 10 }, { 10, 10 }, 8, QColor(255, 0, 0), 0.5);
+		QVERIFY(qAlpha(canvas.pixel(10, 10)) > 200);
+		QVERIFY(qAlpha(canvas.pixel(13, 10)) < qAlpha(canvas.pixel(10, 10)));
+		QCOMPARE(qAlpha(canvas.pixel(0, 0)), 0);
+
+		// Palettes.
+		QString error;
+		QCOMPARE(PixelDoc::parsePalette("GIMP Palette\nName: Test\nColumns: 4\n#\n255   0   0\tRed\n  0 255   0 Green\n", &error),
+			(QList<QColor> { QColor(255, 0, 0), QColor(0, 255, 0) }));
+		QCOMPARE(PixelDoc::parsePalette("JASC-PAL\n0100\n2\n0 0 255\n10 20 30\n", &error), (QList<QColor> { QColor(0, 0, 255), QColor(10, 20, 30) }));
+		QCOMPARE(PixelDoc::parsePalette("ff0000\n#00FF00\n", &error), (QList<QColor> { QColor(255, 0, 0), QColor(0, 255, 0) }));
+		QVERIFY(PixelDoc::parsePalette("hello", &error).isEmpty());
+
+		// GIF in: frames and speed come back.
+		PixelDoc::Document anim = PixelDoc::make(6, 5);
+		anim.frames[0][0].setPixel(1, 1, qRgb(255, 0, 0));
+		QVERIFY(PixelDoc::addFrame(anim, 0, false));
+		anim.frames[1][0].setPixel(2, 2, qRgb(0, 0, 255));
+		anim.fps = 10;
+		QTemporaryDir dir;
+		const QString path = dir.filePath(QStringLiteral("a.gif"));
+		QFile f(path);
+		QVERIFY(f.open(QIODevice::WriteOnly));
+		f.write(PixelDoc::toGif(anim));
+		f.close();
+		PixelDoc::Document back;
+		QVERIFY2(PixelDoc::fromAnimation(path, &back, &error), qPrintable(error));
+		QCOMPARE(back.frames.size(), 2);
+		QCOMPARE(back.fps, 10);
+		QCOMPARE(back.frames.at(1).at(0).pixel(2, 2), qRgb(0, 0, 255));
+	}
+
 	void pixelPaintAndExport()
 	{
 		// Brush, flip, rotate, clear, stamp.
@@ -365,9 +624,8 @@ private slots:
 		img.setPixel(0, 0, qRgb(255, 0, 0));
 		PixelOps::flip(img, img.rect(), true);
 		QCOMPARE(img.pixel(3, 0), qRgb(255, 0, 0));
-		QVERIFY(PixelOps::rotate90(img, img.rect()));
+		PixelOps::rotate90(img, img.rect());
 		QCOMPARE(img.pixel(3, 3), qRgb(255, 0, 0)); // top-right turns to bottom-right
-		QVERIFY(!PixelOps::rotate90(img, QRect(0, 0, 2, 3)));
 		PixelOps::clear(img, QRect(2, 2, 10, 10)); // clipped
 		QCOMPARE(img.pixel(3, 3), qRgba(0, 0, 0, 0));
 		QImage dot = PixelOps::blank(2, 2);
@@ -468,6 +726,523 @@ private slots:
 			}
 		}
 		QCOMPARE(mismatches, 0);
+	}
+
+	void uiContainersAndScreens()
+	{
+		UiDocument::Document d;
+		UiDocument::Element a = UiDocument::make(UiDocument::Kind::Button, { 50, 50 }, 1);
+		UiDocument::Element b = UiDocument::make(UiDocument::Kind::Button, { 300, 200 }, 2);
+		UiDocument::Element c = UiDocument::make(UiDocument::Kind::Text, { 10, 400 }, 3);
+		a.geometry.setSize({ 100, 40 });
+		b.geometry.setSize({ 100, 40 });
+		c.geometry.setSize({ 100, 40 });
+		d.elements << a << b << c;
+		const QString box = UiDocument::groupIntoContainer(d, { a.id, b.id }, QStringLiteral("row"));
+		QVERIFY(!box.isEmpty());
+		QCOMPARE(d.elements.first().id, box); // behind its children
+		const UiDocument::Element container = d.elements.first();
+		// Row: padding 12 from the box's corner, gap 8.
+		QCOMPARE(d.elements.at(1).geometry.topLeft(), container.geometry.topLeft() + QPointF(12, 12));
+		QCOMPARE(d.elements.at(2).geometry.topLeft(), container.geometry.topLeft() + QPointF(12 + 100 + 8, 12));
+
+		// Moving the container carries its children; the outside element stays.
+		UiDocument::moveBy(d, { box }, QPointF(100, 0));
+		UiDocument::layoutContainers(d);
+		QCOMPARE(d.elements.at(1).geometry.left(), container.geometry.left() + 112);
+		QCOMPARE(d.elements.at(3).geometry.topLeft(), QPointF(10, 400));
+
+		// Column and wrap.
+		d.elements[0].layout = QStringLiteral("column");
+		UiDocument::layoutContainers(d);
+		QCOMPARE(d.elements.at(2).geometry.top(), d.elements.at(1).geometry.bottom() + 8);
+		d.elements[0].layout = QStringLiteral("wrap");
+		d.elements[0].geometry.setWidth(150); // room for one per line
+		UiDocument::layoutContainers(d);
+		QCOMPARE(d.elements.at(2).geometry.left(), d.elements.at(1).geometry.left());
+		QCOMPARE(d.elements.at(2).geometry.top(), d.elements.at(1).geometry.bottom() + 8);
+
+		// Nested: a container inside a container moves its own children too.
+		const QString outer = UiDocument::groupIntoContainer(d, { box, c.id }, QStringLiteral("column"));
+		QCOMPARE(UiDocument::descendants(d, outer).size(), 4);
+		// A loop or a missing parent is dropped instead of hanging.
+		d.elements[0].parentId = d.elements.at(1).id;
+		UiDocument::layoutContainers(d);
+		for (const UiDocument::Element &e : std::as_const(d.elements)) {
+			QVERIFY(e.parentId != e.id);
+		}
+
+		// Links: JSON keeps only a screen name; HTML, React and QML navigate.
+		UiDocument::Document s;
+		UiDocument::Element go = UiDocument::make(UiDocument::Kind::Button, { 10, 10 }, 1);
+		go.link = QStringLiteral("settings");
+		go.text = QStringLiteral("Open <settings>");
+		s.elements << go;
+		UiDocument::Document back;
+		QString error;
+		QVERIFY(UiDocument::fromJson(UiDocument::toJson(s), &back, &error));
+		QCOMPARE(back.elements.first().link, QStringLiteral("settings"));
+		QJsonObject evil = UiDocument::elementToJson(go);
+		evil[QStringLiteral("link")] = QStringLiteral("../../etc/passwd");
+		UiDocument::Element parsed;
+		QVERIFY(UiDocument::elementFromJson(evil, &parsed));
+		QVERIFY(parsed.link.isEmpty());
+		QVERIFY(UiDocument::toHtml(s).contains(QStringLiteral("location.href='settings.html'")));
+		const QString jsx = UiDocument::toReact(s, QStringLiteral("main screen"));
+		QVERIFY(jsx.contains(QStringLiteral("export default function Mainscreen(")));
+		QVERIFY(jsx.contains(QStringLiteral("onClick: () => onNavigate(\"settings\")")));
+		QVERIFY(jsx.contains(QStringLiteral("\\u003csettings>"))); // text never becomes markup
+		// Run it for real: Node with a stand-in "react" module that records createElement calls.
+		const QString node = QStandardPaths::findExecutable(QStringLiteral("node"), { QStringLiteral("/opt/homebrew/bin"), QStringLiteral("/usr/local/bin"), QStringLiteral("/usr/bin") });
+		if (!node.isEmpty()) {
+			QTemporaryDir dir;
+			QDir().mkpath(dir.filePath(QStringLiteral("node_modules/react")));
+			const auto put = [&](const QString &name, const QByteArray &data) {
+				QFile f(dir.filePath(name));
+				QVERIFY(f.open(QIODevice::WriteOnly));
+				f.write(data);
+			};
+			put(QStringLiteral("node_modules/react/package.json"), "{\"name\":\"react\",\"type\":\"module\",\"main\":\"index.js\"}");
+			put(QStringLiteral("node_modules/react/index.js"), "export default { createElement: (type, props, ...children) => ({ type, props, children }) };\n");
+			put(QStringLiteral("package.json"), "{\"type\":\"module\"}");
+			put(QStringLiteral("Screen.js"), jsx.toUtf8());
+			put(QStringLiteral("run.js"), "import Screen from './Screen.js';\n"
+										  "let went = null;\n"
+										  "const tree = Screen({ onNavigate: (s) => { went = s; } });\n"
+										  "const button = tree.children[0];\n"
+										  "button.props.onClick();\n"
+										  "console.log(JSON.stringify({ root: tree.type, kind: button.type, text: button.children[0], left: button.props.style.left, went }));\n");
+			QProcess p;
+			p.setWorkingDirectory(dir.path());
+			p.start(node, { QStringLiteral("run.js") });
+			QVERIFY(p.waitForFinished(30000));
+			QVERIFY2(p.exitCode() == 0, p.readAllStandardError().constData());
+			const QJsonObject out = QJsonDocument::fromJson(p.readAllStandardOutput()).object();
+			QCOMPARE(out.value(QStringLiteral("root")).toString(), QStringLiteral("div"));
+			QCOMPARE(out.value(QStringLiteral("kind")).toString(), QStringLiteral("button"));
+			QCOMPARE(out.value(QStringLiteral("text")).toString(), QStringLiteral("Open <settings>"));
+			QCOMPARE(out.value(QStringLiteral("left")).toString(), QStringLiteral("10px"));
+			QCOMPARE(out.value(QStringLiteral("went")).toString(), QStringLiteral("settings"));
+		}
+		QVERIFY(UiDocument::toQml(s).contains(QStringLiteral("onClicked: root.navigate(\"settings\")")));
+	}
+
+	void flowExpressions()
+	{
+		QString e;
+		const QVariantMap vars { { QStringLiteral("x"), QVariant(qlonglong(7)) }, { QStringLiteral("name"), QStringLiteral("Ana") } };
+		const auto ev = [&](const char *src) { return Flow::display(Flow::evaluate(QString::fromUtf8(src), vars, &e)); };
+		QCOMPARE(ev("1 + 2 * 3"), QStringLiteral("7"));
+		QCOMPARE(ev("7 / 2"), QStringLiteral("3.5"));
+		QCOMPARE(ev("6 / 2"), QStringLiteral("3.0"));
+		QCOMPARE(ev("-7 // 2"), QStringLiteral("-4"));
+		QCOMPARE(ev("-7 % 2"), QStringLiteral("1"));
+		QCOMPARE(ev("0.1 + 0.2"), QStringLiteral("0.30000000000000004"));
+		QCOMPARE(ev("'hi ' + name"), QStringLiteral("hi Ana"));
+		QCOMPARE(ev("str(x) + '!'"), QStringLiteral("7!"));
+		QCOMPARE(ev("x > 5 and x < 10"), QStringLiteral("True"));
+		QCOMPARE(ev("not x == 7 or len(name)"), QStringLiteral("3"));
+		QCOMPARE(ev("round(2.5)"), QStringLiteral("2"));
+		QCOMPARE(ev("max(1, x, 3)"), QStringLiteral("7"));
+		QCOMPARE(ev("int('42') + float('0.5')"), QStringLiteral("42.5"));
+		QVERIFY(e.isEmpty());
+		for (const char *bad : { "1 +", "'a' + 1", "1 / 0", "missing", "(1", "len(5)", "nope(1)", "\"open" }) {
+			Flow::evaluate(QString::fromUtf8(bad), vars, &e);
+			QVERIFY2(!e.isEmpty(), bad);
+		}
+		QVERIFY(Flow::isValidName(QStringLiteral("total_2")));
+		QVERIFY(!Flow::isValidName(QStringLiteral("2x")));
+		QVERIFY(!Flow::isValidName(QStringLiteral("while")));
+	}
+
+	void flowProgram()
+	{
+		// x = 0; while x < 5: if x % 2 == 0: print(str(x) + ' even') else: print(x); x = x + 1; print(x / 2)
+		Flow::Graph g = Flow::makeNew();
+		const QString start = g.startId();
+		const auto add = [&](const char *type, std::initializer_list<std::pair<const char *, const char *>> props) {
+			const QString id = Flow::addNode(g, QString::fromLatin1(type), {});
+			for (const auto &[k, v] : props) {
+				g.nodes[g.indexOf(id)].props[QString::fromLatin1(k)] = QString::fromUtf8(v);
+			}
+			return id;
+		};
+		const QString init = add("set", { { "variable", "x" }, { "value", "0" } });
+		const QString loop = add("while", { { "condition", "x < 5" } });
+		const QString test = add("if", { { "condition", "x % 2 == 0" } });
+		const QString even = add("print", { { "text", "str(x) + ' even'" } });
+		const QString odd = add("print", { { "text", "x" } });
+		const QString inc = add("set", { { "variable", "x" }, { "value", "x + 1" } });
+		const QString after = add("print", { { "text", "x / 2" } });
+		const QString end = add("end", {});
+		Flow::connect(g, start, QStringLiteral("next"), init);
+		Flow::connect(g, init, QStringLiteral("next"), loop);
+		Flow::connect(g, loop, QStringLiteral("loop"), test);
+		Flow::connect(g, test, QStringLiteral("then"), even);
+		Flow::connect(g, test, QStringLiteral("else"), odd);
+		Flow::connect(g, even, QStringLiteral("next"), inc);
+		Flow::connect(g, odd, QStringLiteral("next"), inc);
+		Flow::connect(g, inc, QStringLiteral("next"), loop);
+		Flow::connect(g, loop, QStringLiteral("done"), after);
+		Flow::connect(g, after, QStringLiteral("next"), end);
+
+		Flow::Runner r(g);
+		r.run({});
+		QVERIFY2(r.error().isEmpty(), qPrintable(r.error()));
+		const QStringList expected { QStringLiteral("0 even"), QStringLiteral("1"), QStringLiteral("2 even"), QStringLiteral("3"), QStringLiteral("4 even"), QStringLiteral("2.5") };
+		QCOMPARE(r.output(), expected);
+		QCOMPARE(r.variables().value(QStringLiteral("x")).toLongLong(), 5);
+
+		// Breakpoints stop before the step; stepping goes on from there.
+		Flow::Runner d(g);
+		d.run({ inc });
+		QCOMPARE(d.current(), inc);
+		QCOMPARE(d.output(), QStringList { QStringLiteral("0 even") });
+		QVERIFY(d.step());
+		QCOMPARE(d.variables().value(QStringLiteral("x")).toLongLong(), 1);
+
+		// Blocks: while { if { then, else }, set }, print, end.
+		QList<Flow::Block> blocks;
+		QString error;
+		QVERIFY2(Flow::blocks(g, &blocks, &error), qPrintable(error));
+		QCOMPARE(blocks.size(), 4);
+		QCOMPARE(blocks.at(1).children.size(), 2);
+		QCOMPARE(blocks.at(1).children.at(0).children.size(), 2); // then and else
+		QCOMPARE(blocks.at(1).children.at(1).nodeId, inc);
+
+		// The exported Python prints the same lines.
+		QString code;
+		QVERIFY2(Flow::toPython(g, &code, &error), qPrintable(error));
+		QVERIFY(code.contains(QStringLiteral("    while x < 5:\n        if x % 2 == 0:")));
+		const QString python = QStandardPaths::findExecutable(QStringLiteral("python3"));
+		if (!python.isEmpty()) {
+			QTemporaryDir dir;
+			QFile f(dir.filePath(QStringLiteral("flow.py")));
+			QVERIFY(f.open(QIODevice::WriteOnly));
+			f.write(code.toUtf8());
+			f.close();
+			QProcess p;
+			p.start(python, { QStringLiteral("-I"), f.fileName() });
+			QVERIFY(p.waitForFinished(20000));
+			QCOMPARE(QString::fromUtf8(p.readAllStandardOutput()).trimmed().split(QLatin1Char('\n')), expected);
+		}
+
+		// JSON round trip; a hostile file loses only what is wrong.
+		Flow::Graph back;
+		QVERIFY(Flow::fromJson(Flow::toJson(g), &back, &error));
+		QCOMPARE(back.nodes.size(), g.nodes.size());
+		QCOMPARE(back.edges.size(), g.edges.size());
+		QVERIFY(Flow::fromJson("{\"formatVersion\":1,\"nodes\":[{\"id\":\"a\",\"type\":\"rm -rf\"}],\"edges\":[{\"from\":\"start\",\"port\":\"next\",\"to\":\"zz\"}]}", &back, &error));
+		QCOMPARE(back.nodes.size(), 1); // only the start that every program gets
+		QVERIFY(back.edges.isEmpty());
+		QVERIFY(!Flow::fromJson("{\"formatVersion\":9}", &back, &error));
+
+		// An endless loop is stopped; a jump into the middle of a branch has no block shape.
+		Flow::Graph endless = Flow::makeNew();
+		const QString w = Flow::addNode(endless, QStringLiteral("while"), {});
+		endless.nodes[endless.indexOf(w)].props[QStringLiteral("condition")] = QStringLiteral("True");
+		Flow::connect(endless, endless.startId(), QStringLiteral("next"), w);
+		Flow::connect(endless, w, QStringLiteral("loop"), w);
+		Flow::Runner f(endless);
+		f.run({}, 500);
+		QVERIFY(f.error().contains(QStringLiteral("500")));
+		Flow::connect(g, loop, QStringLiteral("done"), inc); // jumps into the middle of the loop's body
+		QVERIFY(!Flow::blocks(g, &blocks, &error));
+		QVERIFY(!Flow::toPython(g, &code, &error));
+	}
+
+	void zipAndOfficeFiles()
+	{
+		// DEFLATE: dynamic Huffman (zlib, varied text), then the size and data guards.
+		QByteArray text;
+		for (int i = 0; i < 2000; ++i) {
+			text += QByteArray::number(i * 7919 % 1000) + (i % 3 ? " lorem " : " ipsum\n");
+		}
+		const QByteArray z = qCompress(text, 9);
+		bool ok = false;
+		QCOMPARE(Zip::inflate(z.mid(6, z.size() - 10), 10 * 1024 * 1024, &ok), text);
+		QVERIFY(ok);
+		Zip::inflate(z.mid(6, z.size() - 10), 100, &ok); // more than allowed
+		QVERIFY(!ok);
+		Zip::inflate(QByteArray("\xff\xff\xff", 3), 1000, &ok);
+		QVERIFY(!ok);
+		QCOMPARE(Zip::crc32("123456789"), 0xcbf43926u);
+
+		QTemporaryDir dir;
+		Zip::Archive zip;
+		QString error;
+		QVERIFY(zip.openData(makeZip({ { QStringLiteral("a.txt"), text }, { QStringLiteral("b.txt"), "plain" } }), &error));
+		QCOMPARE(zip.read(QStringLiteral("a.txt"), &error), text);
+		QVERIFY(zip.read(QStringLiteral("a.txt"), &error, 100).isEmpty()); // over the entry limit
+		QByteArray damaged = makeZip({ { QStringLiteral("a.txt"), text } }, false);
+		damaged[40] = char(damaged.at(40) ^ 1); // a byte of the stored contents
+		QVERIFY(zip.openData(damaged, &error));
+		QVERIFY(zip.read(QStringLiteral("a.txt"), &error).isEmpty());
+		QVERIFY(error.contains(QStringLiteral("checksum")));
+		QVERIFY(!zip.openData("not a zip", &error));
+
+		// DOCX: heading, bold and italic, a list item, a table.
+		const QByteArray w = "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"";
+		const QByteArray document = "<w:document " + w + "><w:body>"
+			"<w:p><w:pPr><w:pStyle w:val=\"Heading1\"/></w:pPr><w:r><w:t>Plan &amp; Notes</w:t></w:r></w:p>"
+			"<w:p><w:r><w:rPr><w:b/></w:rPr><w:t>Bold</w:t></w:r><w:r><w:t xml:space=\"preserve\"> and </w:t></w:r><w:r><w:rPr><w:i/></w:rPr><w:t>italic</w:t></w:r></w:p>"
+			"<w:p><w:pPr><w:numPr><w:ilvl w:val=\"0\"/></w:numPr></w:pPr><w:r><w:t>\xec\xb2\xab\xec\xa7\xb8 \xed\x95\xad\xeb\xaa\xa9</w:t></w:r></w:p>"
+			"<w:tbl><w:tr><w:tc><w:p><w:r><w:t>A1</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>B1</w:t></w:r></w:p></w:tc></w:tr>"
+			"<w:tr><w:tc><w:p><w:r><w:t>A2</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>B|2</w:t></w:r></w:p></w:tc></w:tr></w:tbl>"
+			"</w:body></w:document>";
+		const QString docx = dir.filePath(QStringLiteral("a.docx"));
+		writeFile(docx, makeZip({ { QStringLiteral("word/document.xml"), document },
+			{ QStringLiteral("docProps/core.xml"), "<cp:coreProperties xmlns:cp=\"x\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Title</dc:title></cp:coreProperties>" } }));
+		Office::TextDocument d;
+		QVERIFY2(Office::readDocx(docx, &d, &error), qPrintable(error));
+		QCOMPARE(d.title, QStringLiteral("Title"));
+		QCOMPARE(d.blocks.size(), 4);
+		QCOMPARE(d.blocks.at(0).paragraph.heading, 1);
+		QVERIFY(d.blocks.at(1).paragraph.runs.at(0).bold);
+		QVERIFY(d.blocks.at(1).paragraph.runs.at(2).italic);
+		QVERIFY(d.blocks.at(2).paragraph.listItem);
+		QCOMPARE(d.blocks.at(3).rows, (QList<QStringList> { { QStringLiteral("A1"), QStringLiteral("B1") }, { QStringLiteral("A2"), QStringLiteral("B|2") } }));
+		const QString md = Office::toMarkdown(d);
+		QVERIFY(md.startsWith(QStringLiteral("# Plan & Notes")));
+		QVERIFY(md.contains(QStringLiteral("**Bold** and *italic*")));
+		QVERIFY(md.contains(QString::fromUtf8("- \xec\xb2\xab\xec\xa7\xb8 \xed\x95\xad\xeb\xaa\xa9")));
+		QVERIFY(md.contains(QStringLiteral("| A2 | B\\|2 |")));
+		QVERIFY(Office::toHtml(d).contains(QStringLiteral("<h1>Plan &amp; Notes</h1>")));
+
+		// HWPX
+		const QByteArray section = "<hs:sec xmlns:hs=\"s\" xmlns:hp=\"p\"><hp:p><hp:run><hp:t>Hello</hp:t></hp:run></hp:p>"
+			"<hp:p><hp:run><hp:tbl><hp:tr><hp:tc><hp:subList><hp:p><hp:run><hp:t>Cell</hp:t></hp:run></hp:p></hp:subList></hp:tc></hp:tr></hp:tbl></hp:run></hp:p>"
+			"<hp:p><hp:run><hp:t>End</hp:t></hp:run></hp:p></hs:sec>";
+		const QString hwpx = dir.filePath(QStringLiteral("a.hwpx"));
+		writeFile(hwpx, makeZip({ { QStringLiteral("Contents/section0.xml"), section }, { QStringLiteral("mimetype"), "application/hwp+zip" } }));
+		QVERIFY2(Office::readHwpx(hwpx, &d, &error), qPrintable(error));
+		QCOMPARE(d.blocks.size(), 3);
+		QCOMPARE(d.blocks.at(0).paragraph.plain(), QStringLiteral("Hello"));
+		QCOMPARE(d.blocks.at(1).rows, (QList<QStringList> { { QStringLiteral("Cell") } }));
+		QCOMPARE(d.blocks.at(2).paragraph.plain(), QStringLiteral("End"));
+
+		// HWP 5: compressed BodyText records inside an OLE file; controls are skipped.
+		const auto record = [](int tag, const QByteArray &payload) {
+			QByteArray r;
+			const quint32 h = quint32(tag) | (quint32(payload.size()) << 20);
+			for (int i = 0; i < 4; ++i) {
+				r.append(char((h >> (8 * i)) & 0xff));
+			}
+			return r + payload;
+		};
+		const auto utf16 = [](const QString &s) { return QByteArray(reinterpret_cast<const char *>(s.utf16()), s.size() * 2); };
+		QByteArray control(16, '\0'); // an eight-character control (11: a table or picture anchor)
+		control[0] = 11;
+		const QString first = QString::fromUtf8("\xed\x95\x9c\xea\xb8\x80 "); // "한글 "
+		const QString second = QString::fromUtf8("\xeb\xac\xb8\xec\x84\x9c"); // "문서"
+		const QByteArray body = record(66, QByteArray(22, '\0')) + record(67, utf16(first) + control + utf16(second) + QByteArray("\x0d\x00", 2))
+			+ record(66, QByteArray(22, '\0')) + record(67, utf16(QStringLiteral("Line two")));
+		const QByteArray zb = qCompress(body, 9);
+		QByteArray fileHeader("HWP Document File");
+		fileHeader.resize(256, '\0');
+		fileHeader[36] = 1; // compressed
+		const QString hwp = dir.filePath(QStringLiteral("a.hwp"));
+		writeFile(hwp, makeCompoundFile({ { QStringLiteral("FileHeader"), fileHeader }, { QStringLiteral("BodyText/Section0"), zb.mid(6, zb.size() - 10) } }));
+		QVERIFY2(Office::readHwp(hwp, &d, &error), qPrintable(error));
+		QCOMPARE(d.blocks.size(), 2);
+		QCOMPARE(d.blocks.at(0).paragraph.plain(), first + second);
+		QCOMPARE(d.blocks.at(1).paragraph.plain(), QStringLiteral("Line two"));
+		fileHeader[36] = 1 | 2; // password
+		writeFile(hwp, makeCompoundFile({ { QStringLiteral("FileHeader"), fileHeader }, { QStringLiteral("BodyText/Section0"), zb.mid(6, zb.size() - 10) } }));
+		QVERIFY(!Office::readHwp(hwp, &d, &error));
+		QVERIFY(error.contains(QStringLiteral("password")));
+
+		// XLSX: shared strings, numbers, booleans, a gap; CSV quoting.
+		const QString xlsx = dir.filePath(QStringLiteral("a.xlsx"));
+		writeFile(xlsx, makeZip({ { QStringLiteral("xl/workbook.xml"), "<workbook xmlns:r=\"r\"><sheets><sheet name=\"Data\" sheetId=\"1\" r:id=\"rId1\"/></sheets></workbook>" },
+			{ QStringLiteral("xl/_rels/workbook.xml.rels"), "<Relationships><Relationship Id=\"rId1\" Target=\"worksheets/sheet1.xml\"/></Relationships>" },
+			{ QStringLiteral("xl/sharedStrings.xml"), "<sst><si><t>Name</t></si><si><r><t>Kim, </t></r><r><t>\"J\"</t></r></si></sst>" },
+			{ QStringLiteral("xl/worksheets/sheet1.xml"), "<worksheet><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c><c r=\"C1\"><v>3.5</v></c></row>"
+															"<row r=\"3\"><c r=\"A3\" t=\"s\"><v>1</v></c><c r=\"B3\" t=\"b\"><v>1</v></c></row></sheetData></worksheet>" } }));
+		QList<Office::Sheet> sheets;
+		QVERIFY2(Office::readXlsx(xlsx, &sheets, &error), qPrintable(error));
+		QCOMPARE(sheets.size(), 1);
+		QCOMPARE(sheets.at(0).name, QStringLiteral("Data"));
+		QCOMPARE(sheets.at(0).rows.at(0), (QStringList { QStringLiteral("Name"), QString(), QStringLiteral("3.5") }));
+		QCOMPARE(sheets.at(0).rows.at(2), (QStringList { QStringLiteral("Kim, \"J\""), QStringLiteral("TRUE") }));
+		QCOMPARE(Office::toCsv(sheets.at(0)), QStringLiteral("Name,,3.5\r\n\r\n\"Kim, \"\"J\"\"\",TRUE\r\n"));
+
+		// PPTX: slides in presentation order.
+		const QString pptx = dir.filePath(QStringLiteral("a.pptx"));
+		const QByteArray a = "xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"";
+		writeFile(pptx, makeZip({ { QStringLiteral("ppt/presentation.xml"),
+									  "<p:presentation xmlns:p=\"p\" xmlns:r=\"r\"><p:sldIdLst><p:sldId r:id=\"rId3\"/><p:sldId r:id=\"rId2\"/></p:sldIdLst></p:presentation>" },
+			{ QStringLiteral("ppt/_rels/presentation.xml.rels"), "<Relationships><Relationship Id=\"rId2\" Target=\"slides/slide1.xml\"/><Relationship Id=\"rId3\" Target=\"slides/slide2.xml\"/></Relationships>" },
+			{ QStringLiteral("ppt/slides/slide1.xml"), "<p:sld xmlns:p=\"p\" " + a + "><a:p><a:r><a:t>Second</a:t></a:r></a:p></p:sld>" },
+			{ QStringLiteral("ppt/slides/slide2.xml"), "<p:sld xmlns:p=\"p\" " + a + "><a:p><a:r><a:t>Intro</a:t></a:r></a:p><a:p><a:r><a:t>Point </a:t></a:r><a:r><a:t>one</a:t></a:r></a:p></p:sld>" } }));
+		QList<Office::Slide> slides;
+		QVERIFY2(Office::readPptx(pptx, &slides, &error), qPrintable(error));
+		QCOMPARE(slides.size(), 2);
+		QCOMPARE(slides.at(0).paragraphs, (QStringList { QStringLiteral("Intro"), QStringLiteral("Point one") }));
+		QVERIFY(Office::slidesToMarkdown(slides).startsWith(QStringLiteral("## 1. Intro\n- Point one")));
+
+		// A real workbook written by Apple's apps, when this Mac has one.
+		const QString apple = QStringLiteral("/Applications/Numbers Creator Studio.app/Contents/Resources/FontTemplate.xlsx");
+		if (QFileInfo::exists(apple)) {
+			QVERIFY2(Office::readXlsx(apple, &sheets, &error), qPrintable(error));
+			QVERIFY(!sheets.isEmpty());
+		}
+	}
+
+	void meshesAndDrawings()
+	{
+		QString error;
+		// OBJ: a quad (two triangles), 1-based and negative indices, texture/normal parts ignored.
+		Mesh::Model m;
+		QVERIFY2(Mesh::parseObj("# square\nv 0 0 0\nv 1 0 0\nv 1 1 0\nv 0 1 0\nf 1/1/1 2/2/2 3/3/3 -1\n", &m, &error), qPrintable(error));
+		QCOMPARE(m.vertices.size(), 4);
+		QCOMPARE(m.triangles.size(), 2);
+		QCOMPARE(m.max, QVector3D(1, 1, 0));
+		QVERIFY(!Mesh::parseObj("v 0 0 0\nf 1 2 3\n", &m, &error)); // a face past the vertices
+
+		// Binary STL (one triangle) and ASCII STL.
+		QByteArray stl(80, ' ');
+		stl.append(QByteArray("\x01\x00\x00\x00", 4));
+		const float tri[12] = { 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 3, 0 };
+		stl.append(reinterpret_cast<const char *>(tri), 48);
+		stl.append(QByteArray(2, '\0'));
+		QVERIFY2(Mesh::parseStl(stl, &m, &error), qPrintable(error));
+		QCOMPARE(m.vertices.at(2), QVector3D(0, 3, 0));
+		QVERIFY(Mesh::parseStl("solid s\nfacet normal 0 0 1\nouter loop\nvertex 0 0 0\nvertex 1 0 0\nvertex 0 1 0\nendloop\nendfacet\nendsolid\n", &m, &error));
+		QCOMPARE(m.triangles.size(), 1);
+
+		// PLY: ASCII with an extra property, and binary little-endian.
+		QVERIFY2(Mesh::parsePly("ply\nformat ascii 1.0\nelement vertex 3\nproperty float x\nproperty float y\nproperty float z\nproperty uchar red\n"
+								 "element face 1\nproperty list uchar int vertex_indices\nend_header\n0 0 0 255\n1 0 0 0\n0 1 0 9\n3 0 1 2\n",
+					 &m, &error),
+			qPrintable(error));
+		QCOMPARE(m.vertices.at(1), QVector3D(1, 0, 0));
+		QByteArray ply("ply\nformat binary_little_endian 1.0\nelement vertex 3\nproperty float x\nproperty float y\nproperty float z\n"
+					   "element face 1\nproperty list uchar int vertex_indices\nend_header\n");
+		const float verts[9] = { 0, 0, 0, 2, 0, 0, 0, 2, 0 };
+		ply.append(reinterpret_cast<const char *>(verts), 36);
+		ply.append(char(3));
+		const qint32 idx[3] = { 0, 1, 2 };
+		ply.append(reinterpret_cast<const char *>(idx), 12);
+		QVERIFY2(Mesh::parsePly(ply, &m, &error), qPrintable(error));
+		QCOMPARE(m.vertices.at(2), QVector3D(0, 2, 0));
+		QVERIFY(!Mesh::parsePly(ply.left(ply.size() - 4), &m, &error)); // cut short
+
+		// Rendering: the depth buffer keeps the nearer of two overlapping squares.
+		Mesh::Model scene;
+		QVERIFY(Mesh::parseObj("v -1 -1 0\nv 1 -1 0\nv 1 1 0\nv -1 1 0\nv -1 -1 0.5\nv 1 -1 0.5\nv 1 1 0.5\nv -1 1 0.5\nf 1 2 3 4\nf 5 6 7 8\n", &scene, &error));
+		Mesh::View front;
+		front.yaw = 0;
+		front.pitch = 0;
+		const QImage img = Mesh::render(scene, QSize(100, 100), front, QColor(200, 200, 200), Qt::black);
+		QVERIFY(qGray(img.pixel(50, 50)) > 100); // the square facing the viewer, lit
+		QCOMPARE(img.pixel(1, 1), QColor(Qt::black).rgb());
+
+		// DXF: layer colours, lines, circles, closed polylines, MTEXT codes; a hatch is skipped.
+		const QByteArray dxf = "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n0\nLAYER\n2\nWalls\n62\n1\n0\nENDTAB\n0\nENDSEC\n"
+							   "0\nSECTION\n2\nENTITIES\n"
+							   "0\nLINE\n8\nWalls\n10\n0\n20\n0\n11\n100\n21\n0\n"
+							   "0\nCIRCLE\n8\n0\n10\n50\n20\n50\n40\n10\n"
+							   "0\nLWPOLYLINE\n8\nWalls\n90\n3\n70\n1\n10\n0\n20\n0\n10\n100\n20\n0\n10\n100\n20\n100\n"
+							   "0\nMTEXT\n8\n0\n10\n5\n20\n90\n40\n4\n1\n{\\fArial;Room}\\P%%c20\n"
+							   "0\nHATCH\n8\n0\n"
+							   "0\nENDSEC\n0\nEOF\n";
+		Dxf::Drawing d;
+		QVERIFY2(Dxf::parse(dxf, &d, &error), qPrintable(error));
+		QCOMPARE(d.entities.size(), 4);
+		QCOMPARE(d.layerColors.value(QStringLiteral("Walls")), 1);
+		QCOMPARE(d.entities.at(2).points.size(), 3);
+		QVERIFY(d.entities.at(2).closed);
+		QCOMPARE(d.entities.at(3).text, QStringLiteral("Room\n⌀20"));
+		QCOMPARE(d.skipped.value(QStringLiteral("HATCH")), 1);
+		QCOMPARE(d.bounds.toRect(), QRect(0, 0, 100, 100));
+		QCOMPARE(Dxf::aciColor(1, Qt::white), QColor(255, 0, 0));
+		QVERIFY(!Dxf::parse("hello\nworld\n", &d, &error));
+	}
+
+	void audioEditing()
+	{
+		// One second of a 16-bit stereo tone at half volume, then a silent right channel.
+		Audio::Wav w;
+		w.channels = 2;
+		w.sampleRate = 8000;
+		w.bitsPerSample = 16;
+		for (int i = 0; i < 8000; ++i) {
+			const qint16 left = qint16(16384 * std::sin(i * 2 * M_PI * 440 / 8000));
+			const qint16 right = 0;
+			w.frames.append(reinterpret_cast<const char *>(&left), 2).append(reinterpret_cast<const char *>(&right), 2);
+		}
+		QString error;
+		Audio::Wav back;
+		QVERIFY2(Audio::readWav(Audio::writeWav(w), &back, &error), qPrintable(error));
+		QCOMPARE(back.frames, w.frames);
+		QCOMPARE(back.seconds(), 1.0);
+		const Audio::Wav part = Audio::cut(back, 0.25, 0.75);
+		QCOMPARE(part.frameCount(), 4000);
+		QCOMPARE(part.frames, w.frames.mid(2000 * 4, 4000 * 4));
+		const QList<float> p = Audio::peaks(back, 10);
+		QCOMPARE(p.size(), 10);
+		QVERIFY(p.at(5) > 0.45f && p.at(5) <= 0.51f);
+
+		// 24-bit and float samples.
+		Audio::Wav deep;
+		deep.channels = 1;
+		deep.sampleRate = 100;
+		deep.bitsPerSample = 24;
+		deep.frames = QByteArray("\x00\x00\xc0", 3); // -0.5
+		QVERIFY(Audio::readWav(Audio::writeWav(deep), &back, &error));
+		QCOMPARE(Audio::peaks(back, 1).first(), 0.5f);
+		Audio::Wav real = deep;
+		real.bitsPerSample = 32;
+		real.isFloat = true;
+		const float quarter = -0.25f;
+		real.frames = QByteArray(reinterpret_cast<const char *>(&quarter), 4);
+		QVERIFY(Audio::readWav(Audio::writeWav(real), &back, &error));
+		QCOMPARE(Audio::peaks(back, 1).first(), 0.25f);
+		QVERIFY(!Audio::readWav("RIFF\x04\x00\x00\x00WAVE", &back, &error));
+
+		// ffmpeg for everything else; times.
+		const QStringList copy = Audio::ffmpegTrimArguments(QStringLiteral("in.mp4"), QStringLiteral("-out.mp4"), 1.5, 4, false);
+		QVERIFY(copy.contains(QStringLiteral("copy")));
+		QCOMPARE(copy.mid(copy.indexOf(QStringLiteral("-ss")), 2), (QStringList { QStringLiteral("-ss"), QStringLiteral("1.500") }));
+		QCOMPARE(copy.mid(copy.size() - 2), (QStringList { QStringLiteral("--"), QStringLiteral("-out.mp4") })); // a name like an option stays a name
+		QVERIFY(!Audio::ffmpegTrimArguments(QStringLiteral("a"), QStringLiteral("b"), 0, 1, true).contains(QStringLiteral("copy")));
+		double t = 0;
+		QVERIFY(Audio::parseTime(QStringLiteral("1:02.5"), &t));
+		QCOMPARE(t, 62.5);
+		QVERIFY(Audio::parseTime(QStringLiteral("0:01:02"), &t));
+		QCOMPARE(t, 62.0);
+		QVERIFY(!Audio::parseTime(QStringLiteral("abc"), &t));
+		QCOMPARE(Audio::timeText(62.5), QStringLiteral("1:02.500"));
+	}
+
+	void androidAdb()
+	{
+		const QList<Adb::Device> devices = Adb::parseDevices(QStringLiteral(
+			"* daemon started successfully\nList of devices attached\n"
+			"emulator-5554          device product:sdk_gphone64_arm64 model:sdk_gphone64_arm64 device:emu64a transport_id:1\n"
+			"R58M12ABC              unauthorized usb:1-1 transport_id:2\n\n"));
+		QCOMPARE(devices.size(), 2);
+		QCOMPARE(devices.at(0).serial, QStringLiteral("emulator-5554"));
+		QCOMPARE(devices.at(0).model, QStringLiteral("sdk gphone64 arm64"));
+		QCOMPARE(devices.at(1).state, QStringLiteral("unauthorized"));
+
+		Adb::LogLine line;
+		QVERIFY(Adb::parseLogLine(QStringLiteral("11-21 10:12:01.234  1234  1250 E AndroidRuntime: FATAL EXCEPTION: main"), &line));
+		QCOMPARE(line.pid, 1234);
+		QCOMPARE(line.tid, 1250);
+		QCOMPARE(line.level, QLatin1Char('E'));
+		QCOMPARE(line.tag, QStringLiteral("AndroidRuntime"));
+		QCOMPARE(line.message, QStringLiteral("FATAL EXCEPTION: main"));
+		QVERIFY(Adb::parseLogLine(QStringLiteral("11-21 10:12:01.300  1234  1250 D OkHttp  : --> GET https://x/a:b"), &line));
+		QCOMPARE(line.tag, QStringLiteral("OkHttp"));
+		QCOMPARE(line.message, QStringLiteral("--> GET https://x/a:b"));
+		QVERIFY(!Adb::parseLogLine(QStringLiteral("--------- beginning of main"), &line));
+
+		QVERIFY(Adb::matches(line, QLatin1Char('D'), QStringLiteral("okhttp")));
+		QVERIFY(!Adb::matches(line, QLatin1Char('W'), QString()));
+		QVERIFY(!Adb::matches(line, QLatin1Char('V'), QStringLiteral("nothing like this")));
+		QVERIFY(Adb::levelRank(QLatin1Char('F')) > Adb::levelRank(QLatin1Char('E')));
 	}
 
 	void uiChangeSets()

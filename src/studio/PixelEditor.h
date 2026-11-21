@@ -1,6 +1,7 @@
 #pragma once
 
 #include "editor/EditorTab.h"
+#include "office/Scriptable.h"
 #include "studio/PixelDoc.h"
 
 #include <QImage>
@@ -19,7 +20,7 @@ class QUndoStack;
 // Designer Studio › Pixel Studio: pixel art on a zoomable grid with a pencil, eraser, line, fill and
 // colour picker, a palette, mirror drawing, layers, animation frames (onion skin, playback, sprite
 // sheet) and undo; PNG and .rypix (layers and frames) in and out.
-class PixelEditor : public EditorTab
+class PixelEditor : public EditorTab, public Scriptable
 {
 	Q_OBJECT
 
@@ -34,6 +35,11 @@ public:
 	bool saveAs(const QString &path) override;
 	void reload() override;
 	QString aiContext() const; // size, file and the colours in use, for the Designer Studio AI
+
+	// Extensions (PixelEditorScript.cpp): kind "image".
+	QString scriptKind() const override { return QStringLiteral("image"); }
+	QJsonObject scriptState(const QJsonObject &query) const override;
+	bool scriptApply(const QJsonObject &operations, QJsonObject *result, QString *error) override;
 
 private:
 	void setColor(const QColor &color);
@@ -55,6 +61,15 @@ private:
 	void paste();
 	void canvasSize();
 	void exportGif();
+	// The Photo menu (PixelEditorPhoto.cpp): filters, adjustments, image size, crop, text, gradients.
+	void buildPhotoMenu(QToolButton *button);
+	void filterDialog(const QString &title, const QList<QPair<QString, QList<double>>> &params,
+		const std::function<void(QImage &, const QRegion &, const QList<double> &)> &apply);
+	void curvesDialog();
+	void imageSize();
+	void cropToSelection();
+	void addText();
+	void gradientDialog();
 
 	QString m_path;
 	PixelDoc::Document m_doc;

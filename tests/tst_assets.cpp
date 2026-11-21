@@ -659,7 +659,8 @@ private slots:
 		QCOMPARE(c.frames.at(0).at(0).pixel(1, 1), qRgb(1, 2, 3));
 		QVERIFY(PixelDoc::resizeCanvas(c, 1, 1, false));
 		QCOMPARE(c.width, 1);
-		QVERIFY(!PixelDoc::resizeCanvas(c, 5000, 5, false));
+		QVERIFY(PixelDoc::resizeCanvas(c, 5000, 5, false)); // photo sizes fit
+		QVERIFY(!PixelDoc::resizeCanvas(c, PixelDoc::kMaxSide + 1, 5, false));
 
 		// GIF: frames, colours and transparency read back by Qt's GIF reader.
 		if (!QImageReader::supportedImageFormats().contains("gif")) {

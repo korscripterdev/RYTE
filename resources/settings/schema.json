@@ -5667,6 +5667,32 @@
 					"description": "Seconds skipped with the Left/Right arrow keys.",
 					"min": 1,
 					"max": 60
+				},
+				{
+					"key": "audio.openInEditor",
+					"type": "bool",
+					"default": true,
+					"title": "Open Sound in the Audio Editor",
+					"description": "Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Formats other than WAV need ffmpeg."
+				}
+			]
+		},
+		{
+			"name": "Office, 3D & CAD",
+			"settings": [
+				{
+					"key": "office.openInEditor",
+					"type": "bool",
+					"default": true,
+					"title": "Edit Documents, Sheets, Slides, 3D and CAD",
+					"description": "Word, Excel, PowerPoint, Hancom, OpenDocument, 3D model and CAD files open in Designer Studio's editors. Off: they open read-only in the viewers."
+				},
+				{
+					"key": "cad.dwgConverter",
+					"type": "string",
+					"default": "",
+					"title": "DWG Converter",
+					"description": "Path of the ODA File Converter or LibreDWG's dwg2dxf, used to open and save DWG drawings. Empty looks for them on the PATH and in the usual install folders."
 				}
 			]
 		},

@@ -747,6 +747,12 @@ S("media.autoplay", "bool", False, "Autoplay", "Start playing audio and video fi
 S("media.loop", "bool", False, "Loop", "Repeat audio and video from the start when they end.")
 S("media.volume", "int", 80, "Volume", "Initial playback volume in percent.", min=0, max=100)
 S("media.seekStep", "int", 5, "Seek Step", "Seconds skipped with the Left/Right arrow keys.", min=1, max=60)
+S("audio.openInEditor", "bool", True, "Open Sound in the Audio Editor", "Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Formats other than WAV need ffmpeg.")
+
+# ---------------------------------------------------------------------------
+category("Office, 3D & CAD")
+S("office.openInEditor", "bool", True, "Edit Documents, Sheets, Slides, 3D and CAD", "Word, Excel, PowerPoint, Hancom, OpenDocument, 3D model and CAD files open in Designer Studio's editors. Off: they open read-only in the viewers.")
+S("cad.dwgConverter", "string", "", "DWG Converter", "Path of the ODA File Converter or LibreDWG's dwg2dxf, used to open and save DWG drawings. Empty looks for them on the PATH and in the usual install folders.")
 
 # ---------------------------------------------------------------------------
 category("Diff Editor")

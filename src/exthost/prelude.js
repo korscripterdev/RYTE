@@ -641,6 +641,9 @@
 	const providers = new Map();    // provider id -> { kind, provider, extension }
 	const treeViews = new Map();    // view id -> { provider, extension, handles, nextHandle }
 	const webviews = new Map();     // panel id -> panel
+	const studioSheetFunctions = new Map(); // NAME -> function(...args)
+	const studioProcessors = new Map();     // processor id -> { fn }
+	const studioListeners = new Set();      // ryte.studio.onDidChange listeners
 	let nextProviderId = 1;
 	let nextPanelId = 1;
 	let nextStatusId = 1;
@@ -1375,6 +1378,49 @@
 			return panel;
 		}
 
+
+		// RYTE's Studio editors (documents, sheets, slides, 3D, CAD, sound, video, pictures, game
+		// scenes, UI designs): their content as JSON and changes as operations. See
+		// docs/EXTENSION-STUDIO-API.md for each editor's state and operations.
+		api.studio = {
+			info: () => req('ryte/studio/info', {}),
+			state: (query) => req('ryte/studio/state', { query: query || {} }),
+			apply: (operations) => req('ryte/studio/apply', { operations: Array.isArray(operations) ? operations : [operations] }),
+			switchTo: (studio) => req('ryte/studio/switch', { studio: String(studio) }),
+			open: (path) => req('ryte/studio/open', { path: toPath(path) }),
+			create: (kind, path) => req('ryte/studio/create', { kind: String(kind), path: toPath(path) }),
+			// A spreadsheet function: =NAME(args) calls fn(...values); it may be async. Cells show
+			// #BUSY! until the first answer arrives, then recalculate.
+			registerSheetFunction(name, fn) {
+				const key = String(name).toUpperCase();
+				studioSheetFunctions.set(key, fn);
+				// Built-in names (SUM…) and another extension's functions are refused; the reason goes to the log.
+				req('ryte/studio/sheetFunction/register', { name: key }).catch((e) => log(id, 'error', ['registerSheetFunction(' + key + '): ' + (e && e.message || e)]));
+				return own(new Disposable(() => {
+					studioSheetFunctions.delete(key);
+					notify('ryte/studio/sheetFunction/unregister', { extension: id, name: key });
+				}));
+			},
+			// A processor shows up as a command ("Extension: title") in the editors of `kind`
+			// ('document', 'sheet', 'slides', 'model3d', 'drawing', 'audio', 'video', 'image',
+			// 'scene', 'ui' or '*'). fn(state) returns operations to apply (or nothing).
+			registerProcessor(kind, processorId, title, fn) {
+				const key = id + ':' + processorId;
+				studioProcessors.set(key, { fn });
+				notify('ryte/studio/processor/register', { extension: id, id: key, kind: String(kind), title: String(title) });
+				return own(new Disposable(() => {
+					studioProcessors.delete(key);
+					notify('ryte/studio/processor/unregister', { extension: id, id: key });
+				}));
+			},
+			onDidChange(listener) {
+				studioListeners.add(listener);
+				return own(new Disposable(() => studioListeners.delete(listener)));
+			},
+			// Extra Qt style sheet rules over the whole RYTE window (removed when the extension stops).
+			setStyleSheet: (css) => req('ryte/studio/styleSheet', { css: String(css || '') }),
+			setWindowTitle: (title) => req('ryte/studio/windowTitle', { title: String(title || '') }),
+		};
 		api.workspace.registerTextDocumentContentProvider = () => new Disposable(() => {});
 		api.workspace.registerFileSystemProvider = () => new Disposable(() => {});
 		return api;
@@ -1707,6 +1753,30 @@
 			return serializable(await c.fn.apply(c.thisArg, args));
 		}
 		return request('ryte/command/execute', { command: params.command, args: args.map(serializable) });
+	};
+
+
+	handlers['studio/sheetFunction/call'] = async function (params) {
+		const fn = studioSheetFunctions.get(params.name);
+		if (!fn) {
+			return { error: '#NAME?' };
+		}
+		const result = await fn.apply(null, params.args || []);
+		return { value: result === undefined ? null : result };
+	};
+	handlers['studio/processor/run'] = async function (params) {
+		const p = studioProcessors.get(params.id);
+		if (!p) {
+			return null;
+		}
+		const ops = await p.fn(params.state);
+		return ops === undefined ? null : ops;
+	};
+	handlers['studio/changed'] = function (params) {
+		for (const l of studioListeners) {
+			try { l(params); } catch (e) { log('', 'error', [String(e && e.stack || e)]); }
+		}
+		return true;
 	};
 
 	handlers['webview/message'] = function (params) {

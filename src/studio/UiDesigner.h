@@ -1,6 +1,7 @@
 #pragma once
 
 #include "editor/EditorTab.h"
+#include "office/Scriptable.h"
 #include "studio/UiDocument.h"
 
 class QComboBox;
@@ -17,7 +18,7 @@ class QUndoStack;
 // Dev Studio › UI Designer: place text, buttons, boxes, inputs and images on a screen, move them
 // with the mouse (snapping to an 8-pixel grid), edit every property on the right, undo, save as
 // .ryui and export a standalone HTML page.
-class UiDesigner : public EditorTab
+class UiDesigner : public EditorTab, public Scriptable
 {
 	Q_OBJECT
 
@@ -35,10 +36,21 @@ public:
 	QString aiContext() const;
 	bool applyAiChanges(const QJsonObject &changes, bool dryRun, QStringList *summary, QString *error);
 	bool exportQml(); // asks where; true when written
+
+	// Extensions (UiDesignerApp.cpp): kind "ui". State is the .ryui JSON; each operation is a change
+	// set (see UiDocument::applyChanges) and may also carry "window" and "script".
+	QString scriptKind() const override { return QStringLiteral("ui"); }
+	QJsonObject scriptState(const QJsonObject &query) const override;
+	bool scriptApply(const QJsonObject &operations, QJsonObject *result, QString *error) override;
 	bool exportReact();
 
 	// After a drag: every moved item's new place, as one undo step (several can move together).
 	void commitMoves();
+	// Running the design as an app (UiDesignerApp.cpp).
+	void runApp();
+	void windowSettings();
+	void editAppScript();
+	void editClickScript();
 
 signals:
 	void previewRequested(const QString &htmlPath);

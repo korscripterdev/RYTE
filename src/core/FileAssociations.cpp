@@ -8,6 +8,7 @@
 #include <QCoreApplication>
 #include <QDir>
 #include <QFileInfo>
+#include <QHash>
 #include <QRegularExpression>
 #include <QSet>
 #include <QSettings>
@@ -49,9 +50,26 @@ void notifyShell()
 #endif
 }
 
+
+// RYTE's own formats: nothing else opens them, so RYTE becomes their default program, with a
+// proper name in File Explorer. Other types only get "Open with RYTE".
+QString ownedName(const QString &ext)
+{
+	static const QHash<QString, const char *> names { { QStringLiteral("ryproj"), QT_TRANSLATE_NOOP("FileAssociations", "RYTE Project") },
+		{ QStringLiteral("ryui"), QT_TRANSLATE_NOOP("FileAssociations", "RYTE UI Design") }, { QStringLiteral("ryflow"), QT_TRANSLATE_NOOP("FileAssociations", "RYTE Flow") },
+		{ QStringLiteral("rypix"), QT_TRANSLATE_NOOP("FileAssociations", "Pixel Studio Picture") }, { QStringLiteral("rypack"), QT_TRANSLATE_NOOP("FileAssociations", "RYTE Project Pack") },
+		{ QStringLiteral("ryscene"), QT_TRANSLATE_NOOP("FileAssociations", "RYTE Game Scene") }, { QStringLiteral("ryvideo"), QT_TRANSLATE_NOOP("FileAssociations", "RYTE Video Project") },
+		{ QStringLiteral("ryscene3d"), QT_TRANSLATE_NOOP("FileAssociations", "RYTE 3D Scene") } };
+	auto it = names.constFind(ext);
+	return it == names.cend() ? QString() : QCoreApplication::translate("FileAssociations", it.value());
+}
+
 void removeExtension(QSettings &reg, const QString &ext)
 {
 	reg.remove(QStringLiteral(".%1/OpenWithProgids/%2").arg(ext, progId(ext)));
+	if (reg.value(QStringLiteral(".%1/Default").arg(ext)).toString() == progId(ext)) {
+		reg.remove(QStringLiteral(".%1/Default").arg(ext)); // only when RYTE set it
+	}
 	reg.remove(progId(ext));
 	reg.remove(QStringLiteral("Applications/RYTE.exe/SupportedTypes/.%1").arg(ext));
 }
@@ -96,7 +114,8 @@ QStringList knownExtensions()
 
 QStringList commonExtensions()
 {
-	return { QStringLiteral("ryproj"), QStringLiteral("ryui"), QStringLiteral("ryflow"), QStringLiteral("rypix"), QStringLiteral("rypack"), QStringLiteral("txt"), QStringLiteral("md"), QStringLiteral("log"), QStringLiteral("json"), QStringLiteral("xml"),
+	return { QStringLiteral("ryproj"), QStringLiteral("ryui"), QStringLiteral("ryflow"), QStringLiteral("rypix"), QStringLiteral("rypack"), QStringLiteral("ryscene"),
+		QStringLiteral("ryvideo"), QStringLiteral("ryscene3d"), QStringLiteral("txt"), QStringLiteral("md"), QStringLiteral("log"), QStringLiteral("json"), QStringLiteral("xml"),
 		QStringLiteral("yml"), QStringLiteral("yaml"), QStringLiteral("toml"), QStringLiteral("ini"), QStringLiteral("cfg"),
 		QStringLiteral("c"), QStringLiteral("h"), QStringLiteral("cpp"), QStringLiteral("hpp"), QStringLiteral("cc"), QStringLiteral("cxx"),
 		QStringLiteral("cs"), QStringLiteral("java"), QStringLiteral("kt"), QStringLiteral("kts"), QStringLiteral("gradle"),
@@ -143,7 +162,12 @@ bool apply(const QStringList &extensions, bool contextMenu, QString *error)
 	reg.setValue(QStringLiteral("Applications/RYTE.exe/shell/open/command/Default"), open);
 	for (const QString &ext : extensions) {
 		reg.setValue(QStringLiteral("Applications/RYTE.exe/SupportedTypes/.%1").arg(ext), QString());
-		reg.setValue(QStringLiteral("%1/Default").arg(progId(ext)), tr("%1 file").arg(ext.toUpper()));
+		const QString owned = ownedName(ext);
+		reg.setValue(QStringLiteral("%1/Default").arg(progId(ext)), owned.isEmpty() ? tr("%1 file").arg(ext.toUpper()) : owned);
+		const QString current = reg.value(QStringLiteral(".%1/Default").arg(ext)).toString();
+		if (!owned.isEmpty() && (current.isEmpty() || current == progId(ext))) {
+			reg.setValue(QStringLiteral(".%1/Default").arg(ext), progId(ext));
+		}
 		reg.setValue(QStringLiteral("%1/DefaultIcon/Default").arg(progId(ext)), icon);
 		reg.setValue(QStringLiteral("%1/shell/open/command/Default").arg(progId(ext)), open);
 		reg.setValue(QStringLiteral(".%1/OpenWithProgids/%2").arg(ext, progId(ext)), QString());

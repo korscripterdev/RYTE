@@ -14,10 +14,10 @@
 //                  "layers": [{ "name", "visible", "opacity", "blend" }], "frames": [[base64 PNG per layer]] }
 namespace PixelDoc {
 
-constexpr int kMaxSide = 4096;
+constexpr int kMaxSide = 12000; // photos from cameras fit
 constexpr int kMaxLayers = 64;
 constexpr int kMaxFrames = 256;
-constexpr qint64 kMaxPixels = 64LL * 1024 * 1024; // width × height × layers × frames
+constexpr qint64 kMaxPixels = 128LL * 1024 * 1024; // width × height × layers × frames (512 MB)
 
 struct Layer {
 	QString name;

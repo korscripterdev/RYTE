@@ -906,6 +906,17 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>AppRunner</name>
+        <message>
+            <source>The screen "%1" could not be opened</source>
+            <translation>Не удалось открыть экран «%1»</translation>
+        </message>
+        <message>
+            <source>Script error in %1: %2</source>
+            <translation>Ошибка скрипта в %1: %2</translation>
+        </message>
+    </context>
+    <context>
         <name>AssetCheck</name>
         <message>
             <source>Image is %1, over the %2 recommended for mobile and the web</source>
@@ -938,6 +949,639 @@ Undo them anyway?</source>
         <message>
             <source>%1: %2×%3, %4 → %5×%6, %7 (original kept in %8)</source>
             <translation>%1: %2×%3, %4 → %5×%6, %7 (оригинал сохранён в %8)</translation>
+        </message>
+    </context>
+    <context>
+        <name>AudioEditor</name>
+        <message>
+            <source>No sound output device</source>
+            <translation>Нет устройства вывода звука</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no sound playback (Qt Multimedia)</source>
+            <translation>В этой сборке RYTE нет воспроизведения звука (Qt Multimedia)</translation>
+        </message>
+        <message>
+            <source>No sound yet: record, generate a tone or paste</source>
+            <translation>Звука пока нет: запишите, сгенерируйте тон или вставьте</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>Вырезать</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>Вставить</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Удалить</translation>
+        </message>
+        <message>
+            <source>Marker %1</source>
+            <translation>Маркер %1</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Сохранить</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>Сохранить (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Экспорт</translation>
+        </message>
+        <message>
+            <source>WAV, MP3, FLAC, OGG, M4A…</source>
+            <translation>WAV, MP3, FLAC, OGG, M4A…</translation>
+        </message>
+        <message>
+            <source>Export Sound</source>
+            <translation>Экспорт звука</translation>
+        </message>
+        <message>
+            <source>WAV 16-bit (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;Opus (*.opus);;AAC (*.m4a)</source>
+            <translation>WAV 16 бит (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;Opus (*.opus);;AAC (*.m4a)</translation>
+        </message>
+        <message>
+            <source>▶ Play</source>
+            <translation>▶ Воспроизвести</translation>
+        </message>
+        <message>
+            <source>Play the selection, or from the playhead (Space)</source>
+            <translation>Воспроизвести выделение или с позиции (Пробел)</translation>
+        </message>
+        <message>
+            <source>■ Stop</source>
+            <translation>■ Стоп</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Стоп</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>Повтор</translation>
+        </message>
+        <message>
+            <source>Repeat the selection</source>
+            <translation>Повторить выделение</translation>
+        </message>
+        <message>
+            <source>● Record</source>
+            <translation>● Запись</translation>
+        </message>
+        <message>
+            <source>Record from the microphone at the playhead (click again to stop)</source>
+            <translation>Запись с микрофона на позиции воспроизведения (щёлкните снова для остановки)</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>Правка</translation>
+        </message>
+        <message>
+            <source>Cut, paste, trim, silence</source>
+            <translation>Вырезать, вставить, обрезать, тишина</translation>
+        </message>
+        <message>
+            <source>Trim to Selection</source>
+            <translation>Обрезать по выделению</translation>
+        </message>
+        <message>
+            <source>Trim</source>
+            <translation>Обрезка</translation>
+        </message>
+        <message>
+            <source>Mix Paste</source>
+            <translation>Вставить со смешением</translation>
+        </message>
+        <message>
+            <source>Silence</source>
+            <translation>Тишина</translation>
+        </message>
+        <message>
+            <source>Insert Silence…</source>
+            <translation>Вставить тишину…</translation>
+        </message>
+        <message>
+            <source>Insert Silence</source>
+            <translation>Вставить тишину</translation>
+        </message>
+        <message>
+            <source>Seconds</source>
+            <translation>Секунды</translation>
+        </message>
+        <message>
+            <source>Add Marker (M)</source>
+            <translation>Добавить маркер (M)</translation>
+        </message>
+        <message>
+            <source>Clear Markers</source>
+            <translation>Удалить маркеры</translation>
+        </message>
+        <message>
+            <source>Effects</source>
+            <translation>Эффекты</translation>
+        </message>
+        <message>
+            <source>Applied to the selection, or to everything</source>
+            <translation>Применяется к выделению или ко всему</translation>
+        </message>
+        <message>
+            <source>Amplify…</source>
+            <translation>Усилить…</translation>
+        </message>
+        <message>
+            <source>Amplify</source>
+            <translation>Усилить</translation>
+        </message>
+        <message>
+            <source>Gain (dB)</source>
+            <translation>Усиление (дБ)</translation>
+        </message>
+        <message>
+            <source>Normalize…</source>
+            <translation>Нормализовать…</translation>
+        </message>
+        <message>
+            <source>Normalize</source>
+            <translation>Нормализовать</translation>
+        </message>
+        <message>
+            <source>Peak level (dBFS)</source>
+            <translation>Пиковый уровень (dBFS)</translation>
+        </message>
+        <message>
+            <source>Use loudness (RMS) instead of peak: 1 = yes</source>
+            <translation>Использовать громкость (RMS) вместо пика: 1 = да</translation>
+        </message>
+        <message>
+            <source>Fade In</source>
+            <translation>Плавное появление</translation>
+        </message>
+        <message>
+            <source>Fade Out</source>
+            <translation>Плавное исчезновение</translation>
+        </message>
+        <message>
+            <source>Reverse</source>
+            <translation>Реверс</translation>
+        </message>
+        <message>
+            <source>Invert</source>
+            <translation>Инвертировать</translation>
+        </message>
+        <message>
+            <source>Remove DC Offset</source>
+            <translation>Убрать смещение DC</translation>
+        </message>
+        <message>
+            <source>Parametric EQ…</source>
+            <translation>Параметрический эквалайзер…</translation>
+        </message>
+        <message>
+            <source>Compressor…</source>
+            <translation>Компрессор…</translation>
+        </message>
+        <message>
+            <source>Compressor</source>
+            <translation>Компрессор</translation>
+        </message>
+        <message>
+            <source>Threshold (dB)</source>
+            <translation>Порог (дБ)</translation>
+        </message>
+        <message>
+            <source>Ratio</source>
+            <translation>Соотношение</translation>
+        </message>
+        <message>
+            <source>Attack (ms)</source>
+            <translation>Атака (мс)</translation>
+        </message>
+        <message>
+            <source>Release (ms)</source>
+            <translation>Восстановление (мс)</translation>
+        </message>
+        <message>
+            <source>Make-up gain (dB)</source>
+            <translation>Компенсирующее усиление (дБ)</translation>
+        </message>
+        <message>
+            <source>Knee (dB)</source>
+            <translation>Колено (дБ)</translation>
+        </message>
+        <message>
+            <source>Hard Limiter…</source>
+            <translation>Жёсткий лимитер…</translation>
+        </message>
+        <message>
+            <source>Hard Limiter</source>
+            <translation>Жёсткий лимитер</translation>
+        </message>
+        <message>
+            <source>Ceiling (dBFS)</source>
+            <translation>Потолок (dBFS)</translation>
+        </message>
+        <message>
+            <source>Noise Gate…</source>
+            <translation>Шумовой гейт…</translation>
+        </message>
+        <message>
+            <source>Noise Gate</source>
+            <translation>Шумовой гейт</translation>
+        </message>
+        <message>
+            <source>Hold (ms)</source>
+            <translation>Удержание (мс)</translation>
+        </message>
+        <message>
+            <source>Capture Noise Print</source>
+            <translation>Захватить профиль шума</translation>
+        </message>
+        <message>
+            <source>Select a part that is only noise first</source>
+            <translation>Сначала выделите участок, где только шум</translation>
+        </message>
+        <message>
+            <source>Noise print captured (%1)</source>
+            <translation>Профиль шума захвачен (%1)</translation>
+        </message>
+        <message>
+            <source>Select at least 0.1 seconds of noise</source>
+            <translation>Выделите не менее 0,1 секунды шума</translation>
+        </message>
+        <message>
+            <source>Noise Reduction…</source>
+            <translation>Шумоподавление…</translation>
+        </message>
+        <message>
+            <source>Capture a noise print first (select only noise, then Effects › Capture Noise Print)</source>
+            <translation>Сначала захватите профиль шума (выделите только шум, затем Эффекты › Захватить профиль шума)</translation>
+        </message>
+        <message>
+            <source>Noise Reduction</source>
+            <translation>Шумоподавление</translation>
+        </message>
+        <message>
+            <source>Reduction (dB)</source>
+            <translation>Подавление (дБ)</translation>
+        </message>
+        <message>
+            <source>Sensitivity</source>
+            <translation>Чувствительность</translation>
+        </message>
+        <message>
+            <source>Reverb…</source>
+            <translation>Реверберация…</translation>
+        </message>
+        <message>
+            <source>Reverb</source>
+            <translation>Реверберация</translation>
+        </message>
+        <message>
+            <source>Room size</source>
+            <translation>Размер помещения</translation>
+        </message>
+        <message>
+            <source>Damping</source>
+            <translation>Затухание</translation>
+        </message>
+        <message>
+            <source>Wet</source>
+            <translation>Обработанный</translation>
+        </message>
+        <message>
+            <source>Dry</source>
+            <translation>Сухой</translation>
+        </message>
+        <message>
+            <source>Stereo width</source>
+            <translation>Ширина стерео</translation>
+        </message>
+        <message>
+            <source>Echo…</source>
+            <translation>Эхо…</translation>
+        </message>
+        <message>
+            <source>Echo</source>
+            <translation>Эхо</translation>
+        </message>
+        <message>
+            <source>Delay (ms)</source>
+            <translation>Задержка (мс)</translation>
+        </message>
+        <message>
+            <source>Feedback</source>
+            <translation>Обратная связь</translation>
+        </message>
+        <message>
+            <source>Mix</source>
+            <translation>Смешение</translation>
+        </message>
+        <message>
+            <source>Change Speed…</source>
+            <translation>Изменить скорость…</translation>
+        </message>
+        <message>
+            <source>Change Speed</source>
+            <translation>Изменить скорость</translation>
+        </message>
+        <message>
+            <source>Speed (×, pitch follows)</source>
+            <translation>Скорость (×, высота меняется)</translation>
+        </message>
+        <message>
+            <source>Stretch Time…</source>
+            <translation>Растянуть по времени…</translation>
+        </message>
+        <message>
+            <source>Stretch Time</source>
+            <translation>Растянуть по времени</translation>
+        </message>
+        <message>
+            <source>Length (×, pitch stays)</source>
+            <translation>Длительность (×, высота сохраняется)</translation>
+        </message>
+        <message>
+            <source>Shift Pitch…</source>
+            <translation>Изменить высоту тона…</translation>
+        </message>
+        <message>
+            <source>Shift Pitch</source>
+            <translation>Изменить высоту тона</translation>
+        </message>
+        <message>
+            <source>Semitones (length stays)</source>
+            <translation>Полутоны (длительность сохраняется)</translation>
+        </message>
+        <message>
+            <source>Pan…</source>
+            <translation>Панорама…</translation>
+        </message>
+        <message>
+            <source>Pan</source>
+            <translation>Панорама</translation>
+        </message>
+        <message>
+            <source>Position (-1 left … 1 right)</source>
+            <translation>Положение (-1 слева … 1 справа)</translation>
+        </message>
+        <message>
+            <source>Convert to Mono</source>
+            <translation>Преобразовать в моно</translation>
+        </message>
+        <message>
+            <source>Swap Channels</source>
+            <translation>Поменять каналы</translation>
+        </message>
+        <message>
+            <source>Convert Sample Rate…</source>
+            <translation>Преобразовать частоту дискретизации…</translation>
+        </message>
+        <message>
+            <source>Convert Sample Rate</source>
+            <translation>Преобразовать частоту дискретизации</translation>
+        </message>
+        <message>
+            <source>New rate (Hz)</source>
+            <translation>Новая частота (Гц)</translation>
+        </message>
+        <message>
+            <source>Generate</source>
+            <translation>Создать</translation>
+        </message>
+        <message>
+            <source>Tones, noise, silence</source>
+            <translation>Тоны, шум, тишина</translation>
+        </message>
+        <message>
+            <source>Tone or Noise…</source>
+            <translation>Тон или шум…</translation>
+        </message>
+        <message>
+            <source>Analyze</source>
+            <translation>Анализ</translation>
+        </message>
+        <message>
+            <source>Levels, loudness, frequencies</source>
+            <translation>Уровни, громкость, частоты</translation>
+        </message>
+        <message>
+            <source>Statistics and Loudness</source>
+            <translation>Статистика и громкость</translation>
+        </message>
+        <message>
+            <source>Frequency Analysis</source>
+            <translation>Частотный анализ</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>Вид</translation>
+        </message>
+        <message>
+            <source>Zoom, waveform or spectrum</source>
+            <translation>Масштаб, волна или спектр</translation>
+        </message>
+        <message>
+            <source>Zoom In</source>
+            <translation>Увеличить</translation>
+        </message>
+        <message>
+            <source>Zoom Out</source>
+            <translation>Уменьшить</translation>
+        </message>
+        <message>
+            <source>Zoom to Selection</source>
+            <translation>Масштаб по выделению</translation>
+        </message>
+        <message>
+            <source>Whole Sound</source>
+            <translation>Весь звук</translation>
+        </message>
+        <message>
+            <source>Waveform / Spectral Frequency Display</source>
+            <translation>Волна / спектральное отображение</translation>
+        </message>
+        <message>
+            <source>New Sound</source>
+            <translation>Новый звук</translation>
+        </message>
+        <message>
+            <source>Opening this format needs ffmpeg (install it and RYTE finds it on PATH); WAV files open without it.</source>
+            <translation>Для этого формата нужен ffmpeg (установите — RYTE найдёт его в PATH); WAV открываются без него.</translation>
+        </message>
+        <message>
+            <source>The sound is too long to edit in memory</source>
+            <translation>Звук слишком длинный для редактирования в памяти</translation>
+        </message>
+        <message>
+            <source>ffmpeg could not decode the file</source>
+            <translation>ffmpeg не смог декодировать файл</translation>
+        </message>
+        <message>
+            <source>Saving .%1 needs ffmpeg; WAV saves without it.</source>
+            <translation>Для сохранения .%1 нужен ffmpeg; WAV сохраняется без него.</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>Не удалось записать %1</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Не удалось открыть %1: %2</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 Hz · %n channel(s)</source>
+            <translation>
+                <numerusform>%1 Гц · %n канал</numerusform>
+                <numerusform>%1 Гц · %n канала</numerusform>
+                <numerusform>%1 Гц · %n каналов</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>length %1</source>
+            <translation>длительность %1</translation>
+        </message>
+        <message>
+            <source>playhead %1</source>
+            <translation>позиция %1</translation>
+        </message>
+        <message>
+            <source>selection %1 – %2 (%3)</source>
+            <translation>выделение %1 – %2 (%3)</translation>
+        </message>
+        <message>
+            <source>Record</source>
+            <translation>Запись</translation>
+        </message>
+        <message>
+            <source>Recorded %1</source>
+            <translation>Записано %1</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>Микрофон не найден</translation>
+        </message>
+        <message>
+            <source>The microphone could not be opened (check the system's privacy settings)</source>
+            <translation>Не удалось открыть микрофон (проверьте настройки конфиденциальности системы)</translation>
+        </message>
+        <message>
+            <source>Recording… click Record again to stop</source>
+            <translation>Идёт запись… нажмите «Запись» ещё раз для остановки</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no sound recording (Qt Multimedia)</source>
+            <translation>В этой сборке RYTE нет записи звука (Qt Multimedia)</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Предпросмотр</translation>
+        </message>
+        <message>
+            <source>Parametric EQ</source>
+            <translation>Параметрический эквалайзер</translation>
+        </message>
+        <message>
+            <source>Low shelf</source>
+            <translation>Полка НЧ</translation>
+        </message>
+        <message>
+            <source>Peak</source>
+            <translation>Пик</translation>
+        </message>
+        <message>
+            <source>High shelf</source>
+            <translation>Полка ВЧ</translation>
+        </message>
+        <message>
+            <source>Low pass</source>
+            <translation>ФНЧ</translation>
+        </message>
+        <message>
+            <source>High pass</source>
+            <translation>ФВЧ</translation>
+        </message>
+        <message>
+            <source>Notch</source>
+            <translation>Режекторный</translation>
+        </message>
+        <message>
+            <source>Statistics</source>
+            <translation>Статистика</translation>
+        </message>
+        <message>
+            <source>Peak: %1 dBFS
+RMS: %2 dBFS
+Integrated loudness: %3 LUFS
+DC offset: %4 %
+Clipped samples: %5
+Length: %6</source>
+            <translation>Пик: %1 dBFS
+RMS: %2 dBFS
+Интегральная громкость: %3 LUFS
+Смещение DC: %4 %
+Клиппированные сэмплы: %5
+Длительность: %6</translation>
+        </message>
+        <message>
+            <source>Sine</source>
+            <translation>Синус</translation>
+        </message>
+        <message>
+            <source>Square</source>
+            <translation>Меандр</translation>
+        </message>
+        <message>
+            <source>Triangle</source>
+            <translation>Треугольник</translation>
+        </message>
+        <message>
+            <source>Sawtooth</source>
+            <translation>Пила</translation>
+        </message>
+        <message>
+            <source>White noise</source>
+            <translation>Белый шум</translation>
+        </message>
+        <message>
+            <source>Pink noise</source>
+            <translation>Розовый шум</translation>
+        </message>
+        <message>
+            <source> s</source>
+            <translation> с</translation>
+        </message>
+        <message>
+            <source>Waveform</source>
+            <translation>Волна</translation>
+        </message>
+        <message>
+            <source>Frequency</source>
+            <translation>Частота</translation>
+        </message>
+        <message>
+            <source>Level</source>
+            <translation>Уровень</translation>
+        </message>
+        <message>
+            <source>Length</source>
+            <translation>Длина</translation>
+        </message>
+        <message>
+            <source>Save Sound</source>
+            <translation>Сохранить звук</translation>
+        </message>
+        <message>
+            <source>WAV (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;AAC (*.m4a)</source>
+            <translation>WAV (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;AAC (*.m4a)</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>Изменение расширением</translation>
         </message>
     </context>
     <context>
@@ -2292,6 +2936,860 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>DocumentEditor</name>
+        <message>
+            <source>Normal</source>
+            <translation>Обычный</translation>
+        </message>
+        <message>
+            <source>Title</source>
+            <translation>Название</translation>
+        </message>
+        <message>
+            <source>Quote</source>
+            <translation>Цитата</translation>
+        </message>
+        <message>
+            <source>Code</source>
+            <translation>Код</translation>
+        </message>
+        <message>
+            <source>Heading %1</source>
+            <translation>Заголовок %1</translation>
+        </message>
+        <message>
+            <source>Find</source>
+            <translation>Найти</translation>
+        </message>
+        <message>
+            <source>Replace with</source>
+            <translation>Заменить на</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Далее</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>Назад</translation>
+        </message>
+        <message>
+            <source>Replace</source>
+            <translation>Заменить</translation>
+        </message>
+        <message>
+            <source>Replace All</source>
+            <translation>Заменить все</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Сохранить</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>Сохранить (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Экспорт</translation>
+        </message>
+        <message>
+            <source>Save a copy as another format</source>
+            <translation>Сохранить копию в другом формате</translation>
+        </message>
+        <message>
+            <source>Word Document (.docx)…</source>
+            <translation>Документ Word (.docx)…</translation>
+        </message>
+        <message>
+            <source>PDF…</source>
+            <translation>PDF…</translation>
+        </message>
+        <message>
+            <source>Export PDF</source>
+            <translation>Экспорт PDF</translation>
+        </message>
+        <message>
+            <source>PDF (*.pdf)</source>
+            <translation>PDF (*.pdf)</translation>
+        </message>
+        <message>
+            <source>Other Formats…</source>
+            <translation>Другие форматы…</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Отменить (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>Повторить (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Paragraph style</source>
+            <translation>Стиль абзаца</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>Шрифт</translation>
+        </message>
+        <message>
+            <source>Font size (points)</source>
+            <translation>Размер шрифта (пт)</translation>
+        </message>
+        <message>
+            <source>Bold (Ctrl+B)</source>
+            <translation>Полужирный (Ctrl+B)</translation>
+        </message>
+        <message>
+            <source>Italic (Ctrl+I)</source>
+            <translation>Курсив (Ctrl+I)</translation>
+        </message>
+        <message>
+            <source>Underline (Ctrl+U)</source>
+            <translation>Подчёркнутый (Ctrl+U)</translation>
+        </message>
+        <message>
+            <source>Strikethrough</source>
+            <translation>Зачёркнутый</translation>
+        </message>
+        <message>
+            <source>Color</source>
+            <translation>Цвет</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Цвет текста</translation>
+        </message>
+        <message>
+            <source>Text Colour</source>
+            <translation>Цвет текста</translation>
+        </message>
+        <message>
+            <source>Highlight</source>
+            <translation>Выделение цветом</translation>
+        </message>
+        <message>
+            <source>Highlight colour (cancel to remove)</source>
+            <translation>Цвет выделения (отмена — убрать)</translation>
+        </message>
+        <message>
+            <source>Aa</source>
+            <translation>Аа</translation>
+        </message>
+        <message>
+            <source>More text formatting</source>
+            <translation>Другое форматирование текста</translation>
+        </message>
+        <message>
+            <source>Superscript</source>
+            <translation>Надстрочный</translation>
+        </message>
+        <message>
+            <source>Subscript</source>
+            <translation>Подстрочный</translation>
+        </message>
+        <message>
+            <source>UPPERCASE</source>
+            <translation>ПРОПИСНЫЕ</translation>
+        </message>
+        <message>
+            <source>lowercase</source>
+            <translation>строчные</translation>
+        </message>
+        <message>
+            <source>Clear Formatting</source>
+            <translation>Очистить форматирование</translation>
+        </message>
+        <message>
+            <source>Align left</source>
+            <translation>По левому краю</translation>
+        </message>
+        <message>
+            <source>Centre</source>
+            <translation>Центр</translation>
+        </message>
+        <message>
+            <source>Align right</source>
+            <translation>По правому краю</translation>
+        </message>
+        <message>
+            <source>Justify</source>
+            <translation>По ширине</translation>
+        </message>
+        <message>
+            <source>Lists</source>
+            <translation>Списки</translation>
+        </message>
+        <message>
+            <source>Bulleted and numbered lists</source>
+            <translation>Маркированные и нумерованные списки</translation>
+        </message>
+        <message>
+            <source>Bullets •</source>
+            <translation>Маркеры •</translation>
+        </message>
+        <message>
+            <source>Bullets ◦</source>
+            <translation>Маркеры ◦</translation>
+        </message>
+        <message>
+            <source>Bullets ▪</source>
+            <translation>Маркеры ▪</translation>
+        </message>
+        <message>
+            <source>Numbers 1. 2. 3.</source>
+            <translation>Числа 1. 2. 3.</translation>
+        </message>
+        <message>
+            <source>Letters a. b. c.</source>
+            <translation>Буквы a. b. c.</translation>
+        </message>
+        <message>
+            <source>Letters A. B. C.</source>
+            <translation>Буквы A. B. C.</translation>
+        </message>
+        <message>
+            <source>Roman i. ii. iii.</source>
+            <translation>Римские i. ii. iii.</translation>
+        </message>
+        <message>
+            <source>No List</source>
+            <translation>Без списка</translation>
+        </message>
+        <message>
+            <source>Decrease indent</source>
+            <translation>Уменьшить отступ</translation>
+        </message>
+        <message>
+            <source>Increase indent</source>
+            <translation>Увеличить отступ</translation>
+        </message>
+        <message>
+            <source>Spacing</source>
+            <translation>Интервал</translation>
+        </message>
+        <message>
+            <source>Line spacing</source>
+            <translation>Междустрочный интервал</translation>
+        </message>
+        <message>
+            <source>Space Before and After…</source>
+            <translation>Интервал до и после…</translation>
+        </message>
+        <message>
+            <source>Before</source>
+            <translation>До</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> пкс</translation>
+        </message>
+        <message>
+            <source>After</source>
+            <translation>После</translation>
+        </message>
+        <message>
+            <source>Paragraph Spacing</source>
+            <translation>Интервал между абзацами</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Вставка</translation>
+        </message>
+        <message>
+            <source>Insert a table, picture, link…</source>
+            <translation>Вставить таблицу, изображение, ссылку…</translation>
+        </message>
+        <message>
+            <source>Table…</source>
+            <translation>Таблица…</translation>
+        </message>
+        <message>
+            <source>Picture…</source>
+            <translation>Изображение…</translation>
+        </message>
+        <message>
+            <source>Link…</source>
+            <translation>Ссылка…</translation>
+        </message>
+        <message>
+            <source>Page Break</source>
+            <translation>Разрыв страницы</translation>
+        </message>
+        <message>
+            <source>Horizontal Line</source>
+            <translation>Горизонтальная линия</translation>
+        </message>
+        <message>
+            <source>Date and Time</source>
+            <translation>Дата и время</translation>
+        </message>
+        <message>
+            <source>Special Character…</source>
+            <translation>Специальный символ…</translation>
+        </message>
+        <message>
+            <source>Special Character</source>
+            <translation>Специальный символ</translation>
+        </message>
+        <message>
+            <source>Character</source>
+            <translation>Символ</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>Таблица</translation>
+        </message>
+        <message>
+            <source>Rows, columns and cells of the table at the cursor</source>
+            <translation>Строки, столбцы и ячейки таблицы под курсором</translation>
+        </message>
+        <message>
+            <source>Insert Row Above</source>
+            <translation>Вставить строку выше</translation>
+        </message>
+        <message>
+            <source>Insert Row Below</source>
+            <translation>Вставить строку ниже</translation>
+        </message>
+        <message>
+            <source>Insert Column Left</source>
+            <translation>Вставить столбец слева</translation>
+        </message>
+        <message>
+            <source>Insert Column Right</source>
+            <translation>Вставить столбец справа</translation>
+        </message>
+        <message>
+            <source>Delete Row</source>
+            <translation>Удалить строку</translation>
+        </message>
+        <message>
+            <source>Delete Column</source>
+            <translation>Удалить столбец</translation>
+        </message>
+        <message>
+            <source>Delete Table</source>
+            <translation>Удалить таблицу</translation>
+        </message>
+        <message>
+            <source>Merge Cells</source>
+            <translation>Объединить ячейки</translation>
+        </message>
+        <message>
+            <source>Split Cell</source>
+            <translation>Разделить ячейку</translation>
+        </message>
+        <message>
+            <source>Cell Colour…</source>
+            <translation>Цвет ячейки…</translation>
+        </message>
+        <message>
+            <source>Find and replace (Ctrl+F)</source>
+            <translation>Найти и заменить (Ctrl+F)</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Не удалось открыть %1: %2</translation>
+        </message>
+        <message>
+            <source>RYTE cannot write .%1 files: saving asks for a new file (DOCX keeps the most).</source>
+            <translation>RYTE не умеет записывать файлы .%1: при сохранении будет запрошен новый файл (DOCX сохраняет больше всего).</translation>
+        </message>
+        <message>
+            <source>Save Document</source>
+            <translation>Сохранить документ</translation>
+        </message>
+        <message>
+            <source>Word Document (*.docx);;OpenDocument Text (*.odt);;HTML (*.html);;Markdown (*.md);;Text (*.txt)</source>
+            <translation>Документ Word (*.docx);;Текст OpenDocument (*.odt);;HTML (*.html);;Markdown (*.md);;Текст (*.txt)</translation>
+        </message>
+        <message>
+            <source>Export Document</source>
+            <translation>Экспорт документа</translation>
+        </message>
+        <message>
+            <source>Word Document (*.docx);;PDF (*.pdf);;OpenDocument Text (*.odt);;HTML (*.html);;Markdown (*.md);;Text (*.txt)</source>
+            <translation>Документ Word (*.docx);;PDF (*.pdf);;Текст OpenDocument (*.odt);;HTML (*.html);;Markdown (*.md);;Текст (*.txt)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n word(s)</source>
+            <translation>
+                <numerusform>%n слово</numerusform>
+                <numerusform>%n слова</numerusform>
+                <numerusform>%n слов</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n character(s)</source>
+            <translation>
+                <numerusform>%n символ</numerusform>
+                <numerusform>%n символа</numerusform>
+                <numerusform>%n символов</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>about %n page(s)</source>
+            <translation>
+                <numerusform>около %n страницы</numerusform>
+                <numerusform>около %n страниц</numerusform>
+                <numerusform>около %n страниц</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Rows</source>
+            <translation>Строк</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>Столбцы</translation>
+        </message>
+        <message>
+            <source>Insert Table</source>
+            <translation>Вставить таблицу</translation>
+        </message>
+        <message>
+            <source>Insert Picture</source>
+            <translation>Вставить изображение</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.jpeg *.gif *.bmp *.webp *.svg)</source>
+            <translation>Изображения (*.png *.jpg *.jpeg *.gif *.bmp *.webp *.svg)</translation>
+        </message>
+        <message>
+            <source>Insert Link</source>
+            <translation>Вставить ссылку</translation>
+        </message>
+        <message>
+            <source>Address (https://…)</source>
+            <translation>Адрес (https://…)</translation>
+        </message>
+        <message>
+            <source>Put the cursor in a table first</source>
+            <translation>Сначала поставьте курсор в таблицу</translation>
+        </message>
+        <message>
+            <source>Cell Colour</source>
+            <translation>Цвет ячейки</translation>
+        </message>
+        <message>
+            <source>"%1" was not found</source>
+            <translation>«%1» не найдено</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replaced %n time(s)</source>
+            <translation>
+                <numerusform>Заменено %n раз</numerusform>
+                <numerusform>Заменено %n раза</numerusform>
+                <numerusform>Заменено %n раз</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>DrawingEditor</name>
+        <message>
+            <source>Select: click, Shift-click to add, drag a box; drag the selection to move it (Ctrl copies)</source>
+            <translation>Выбор: щелчок, Shift+щелчок — добавить, рамка перетаскиванием; перетащите выделение для перемещения (Ctrl — копия)</translation>
+        </message>
+        <message>
+            <source>Line: click the start and end (Esc stops)</source>
+            <translation>Отрезок: щёлкните начало и конец (Esc — стоп)</translation>
+        </message>
+        <message>
+            <source>Polyline: click points; Enter finishes, C closes</source>
+            <translation>Полилиния: щёлкайте точки; Enter — завершить, C — замкнуть</translation>
+        </message>
+        <message>
+            <source>Rectangle: click two corners</source>
+            <translation>Прямоугольник: щёлкните два угла</translation>
+        </message>
+        <message>
+            <source>Circle: click the centre, then a point on the circle</source>
+            <translation>Окружность: щёлкните центр, затем точку на окружности</translation>
+        </message>
+        <message>
+            <source>Arc: click the centre, the start, then the end (counter-clockwise)</source>
+            <translation>Дуга: щёлкните центр, начало, затем конец (против часовой)</translation>
+        </message>
+        <message>
+            <source>Text: click where it starts</source>
+            <translation>Текст: щёлкните, где он начинается</translation>
+        </message>
+        <message>
+            <source>Point: click to place</source>
+            <translation>Точка: щёлкните, чтобы поставить</translation>
+        </message>
+        <message>
+            <source>Measure: click two points</source>
+            <translation>Измерение: щёлкните две точки</translation>
+        </message>
+        <message>
+            <source>Draw</source>
+            <translation>Рисование</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Текст</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>Высота</translation>
+        </message>
+        <message>
+            <source>Distance %1 · ΔX %2 · ΔY %3 · angle %4°</source>
+            <translation>Расстояние %1 · ΔX %2 · ΔY %3 · угол %4°</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n selected</source>
+            <translation>
+                <numerusform>выбран %n</numerusform>
+                <numerusform>выбрано %n</numerusform>
+                <numerusform>выбрано %n</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Копировать</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>Перемещение</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Удалить</translation>
+        </message>
+        <message>
+            <source>Ortho on</source>
+            <translation>Орто вкл.</translation>
+        </message>
+        <message>
+            <source>Ortho off</source>
+            <translation>Орто выкл.</translation>
+        </message>
+        <message>
+            <source>White / Black</source>
+            <translation>Белая / чёрная</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Красный</translation>
+        </message>
+        <message>
+            <source>Yellow</source>
+            <translation>Жёлтый</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Зелёный</translation>
+        </message>
+        <message>
+            <source>Cyan</source>
+            <translation>Голубой</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Синий</translation>
+        </message>
+        <message>
+            <source>Magenta</source>
+            <translation>Пурпурный</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Серая</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Оранжевый</translation>
+        </message>
+        <message>
+            <source>Layers (tick to show, double-click to draw on)</source>
+            <translation>Слои (флажок — показать, двойной щелчок — рисовать на нём)</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>Создать</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Цвет</translation>
+        </message>
+        <message>
+            <source>Point: x,y or @dx,dy · Enter alone finishes</source>
+            <translation>Точка: x,y или @dx,dy · Enter без ввода — завершить</translation>
+        </message>
+        <message>
+            <source>Type a point as x,y or @dx,dy</source>
+            <translation>Введите точку как x,y или @dx,dy</translation>
+        </message>
+        <message>
+            <source>New Layer</source>
+            <translation>Новый слой</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Имя</translation>
+        </message>
+        <message>
+            <source>Layer Colour</source>
+            <translation>Цвет слоя</translation>
+        </message>
+        <message>
+            <source>The layer still has shapes; delete or move them first</source>
+            <translation>На слое ещё есть фигуры; сначала удалите или перенесите их</translation>
+        </message>
+        <message>
+            <source>Delete Layer</source>
+            <translation>Удалить слой</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Сохранить</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>Сохранить (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Экспорт</translation>
+        </message>
+        <message>
+            <source>DXF, DWG, SVG, PNG or PDF</source>
+            <translation>DXF, DWG, SVG, PNG или PDF</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Отменить (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>Повторить (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Select</source>
+            <translation>SELECT</translation>
+        </message>
+        <message>
+            <source>Line</source>
+            <translation>Линия</translation>
+        </message>
+        <message>
+            <source>Polyline</source>
+            <translation>Полилиния</translation>
+        </message>
+        <message>
+            <source>Rectangle</source>
+            <translation>Прямоугольник</translation>
+        </message>
+        <message>
+            <source>Circle</source>
+            <translation>Окружность</translation>
+        </message>
+        <message>
+            <source>Arc</source>
+            <translation>Дуга</translation>
+        </message>
+        <message>
+            <source>Point</source>
+            <translation>Точка</translation>
+        </message>
+        <message>
+            <source>Measure</source>
+            <translation>Измерение</translation>
+        </message>
+        <message>
+            <source>Modify</source>
+            <translation>Изменение</translation>
+        </message>
+        <message>
+            <source>Change the selected shapes</source>
+            <translation>Изменить выделенные фигуры</translation>
+        </message>
+        <message>
+            <source>Move By…</source>
+            <translation>Сместить…</translation>
+        </message>
+        <message>
+            <source>Copy By…</source>
+            <translation>Копировать со смещением…</translation>
+        </message>
+        <message>
+            <source>Rotate…</source>
+            <translation>Повернуть…</translation>
+        </message>
+        <message>
+            <source>Scale…</source>
+            <translation>Масштабировать…</translation>
+        </message>
+        <message>
+            <source>Mirror Left–Right</source>
+            <translation>Отразить слева направо</translation>
+        </message>
+        <message>
+            <source>Mirror Up–Down</source>
+            <translation>Отразить сверху вниз</translation>
+        </message>
+        <message>
+            <source>Rectangular Array…</source>
+            <translation>Прямоугольный массив…</translation>
+        </message>
+        <message>
+            <source>Move to Current Layer</source>
+            <translation>Перенести на текущий слой</translation>
+        </message>
+        <message>
+            <source>Change Layer</source>
+            <translation>Сменить слой</translation>
+        </message>
+        <message>
+            <source>Snap</source>
+            <translation>Привязка</translation>
+        </message>
+        <message>
+            <source>Grid, object snaps and ortho</source>
+            <translation>Сетка, объектные привязки и орто</translation>
+        </message>
+        <message>
+            <source>Snap to Grid</source>
+            <translation>Привязка к сетке</translation>
+        </message>
+        <message>
+            <source>Snap to Ends, Middles and Centres</source>
+            <translation>Привязка к концам, серединам и центрам</translation>
+        </message>
+        <message>
+            <source>Ortho (F8)</source>
+            <translation>Орто (F8)</translation>
+        </message>
+        <message>
+            <source>Grid Size…</source>
+            <translation>Шаг сетки…</translation>
+        </message>
+        <message>
+            <source>Grid Size</source>
+            <translation>Шаг сетки</translation>
+        </message>
+        <message>
+            <source>Grid size (drawing units)</source>
+            <translation>Шаг сетки (единицы чертежа)</translation>
+        </message>
+        <message>
+            <source>Fit</source>
+            <translation>По размеру</translation>
+        </message>
+        <message>
+            <source>The whole drawing (F)</source>
+            <translation>Весь чертёж (F)</translation>
+        </message>
+        <message>
+            <source>DWG from %1</source>
+            <translation>DWG из %1</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Не удалось открыть %1: %2</translation>
+        </message>
+        <message>
+            <source>Not editable and dropped when saving: %1</source>
+            <translation>Не редактируется и теряется при сохранении: %1</translation>
+        </message>
+        <message>
+            <source>layer %1</source>
+            <translation>слой %1</translation>
+        </message>
+        <message>
+            <source>Select shapes first</source>
+            <translation>Сначала выберите фигуры</translation>
+        </message>
+        <message>
+            <source>ΔX</source>
+            <translation>ΔX</translation>
+        </message>
+        <message>
+            <source>ΔY</source>
+            <translation>ΔY</translation>
+        </message>
+        <message>
+            <source>Move By</source>
+            <translation>Сместить</translation>
+        </message>
+        <message>
+            <source>Copy By</source>
+            <translation>Копировать со смещением</translation>
+        </message>
+        <message>
+            <source>Angle</source>
+            <translation>Угол</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Повернуть</translation>
+        </message>
+        <message>
+            <source>Factor</source>
+            <translation>Коэффициент</translation>
+        </message>
+        <message>
+            <source>Scale</source>
+            <translation>Масштаб</translation>
+        </message>
+        <message>
+            <source>Mirror</source>
+            <translation>Зеркало</translation>
+        </message>
+        <message>
+            <source>Rows</source>
+            <translation>Строк</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>Столбцы</translation>
+        </message>
+        <message>
+            <source>Row spacing</source>
+            <translation>Интервал между строками</translation>
+        </message>
+        <message>
+            <source>Column spacing</source>
+            <translation>Интервал между столбцами</translation>
+        </message>
+        <message>
+            <source>Rectangular Array</source>
+            <translation>Прямоугольный массив</translation>
+        </message>
+        <message>
+            <source>That array would make more than 100,000 shapes</source>
+            <translation>Такой массив создаст более 100 000 фигур</translation>
+        </message>
+        <message>
+            <source>Array</source>
+            <translation>Массив</translation>
+        </message>
+        <message>
+            <source>Export Drawing</source>
+            <translation>Экспорт чертежа</translation>
+        </message>
+        <message>
+            <source>SVG (*.svg);;PNG (*.png);;PDF (*.pdf);;DXF R12 (*.dxf);;DWG (*.dwg)</source>
+            <translation>SVG (*.svg);;PNG (*.png);;PDF (*.pdf);;DXF R12 (*.dxf);;DWG (*.dwg)</translation>
+        </message>
+        <message>
+            <source>Save Drawing</source>
+            <translation>Сохранить чертёж</translation>
+        </message>
+        <message>
+            <source>DXF R12 (*.dxf);;DWG (*.dwg)</source>
+            <translation>DXF R12 (*.dxf);;DWG (*.dwg)</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>Изменение расширением</translation>
+        </message>
+    </context>
+    <context>
         <name>DrawingViewer</name>
         <message>
             <source>Fit</source>
@@ -2344,6 +3842,72 @@ Undo them anyway?</source>
         <message>
             <source>Could not save %1</source>
             <translation>Не удалось сохранить %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>Dxf</name>
+        <message>
+            <source>Line, length %1</source>
+            <translation>Отрезок, длина %1</translation>
+        </message>
+        <message>
+            <source>Circle, radius %1, area %2</source>
+            <translation>Окружность, радиус %1, площадь %2</translation>
+        </message>
+        <message>
+            <source>Arc, radius %1, %2° to %3°</source>
+            <translation>Дуга, радиус %1, от %2° до %3°</translation>
+        </message>
+        <message>
+            <source>Closed polyline, %1 points, perimeter %2, area %3</source>
+            <translation>Замкнутая полилиния, точек: %1, периметр %2, площадь %3</translation>
+        </message>
+        <message>
+            <source>Polyline, %1 points, length %2</source>
+            <translation>Полилиния, точек: %1, длина %2</translation>
+        </message>
+        <message>
+            <source>Ellipse</source>
+            <translation>Эллипс</translation>
+        </message>
+        <message>
+            <source>Point (%1, %2)</source>
+            <translation>Точка (%1, %2)</translation>
+        </message>
+        <message>
+            <source>Text "%1"</source>
+            <translation>Текст «%1»</translation>
+        </message>
+        <message>
+            <source>The converter did not finish within 3 minutes</source>
+            <translation>Конвертер не завершился за 3 минуты</translation>
+        </message>
+        <message>
+            <source>The converter failed (exit code %1)</source>
+            <translation>Ошибка конвертера (код выхода %1)</translation>
+        </message>
+        <message>
+            <source>The converter did not write a file (the drawing may be damaged)</source>
+            <translation>Конвертер не записал файл (чертёж может быть повреждён)</translation>
+        </message>
+        <message>
+            <source>LibreDWG's dxf2dwg was not found next to dwg2dxf</source>
+            <translation>dxf2dwg из LibreDWG не найден рядом с dwg2dxf</translation>
+        </message>
+        <message>
+            <source>Opening DWG needs a converter: install the free ODA File Converter (opendesign.com) or LibreDWG (dwg2dxf), or set its path in Settings › Office, 3D &amp; CAD.</source>
+            <translation>Для открытия DWG нужен конвертер: установите бесплатный ODA File Converter (opendesign.com) или LibreDWG (dwg2dxf) либо укажите путь в Настройки › Офис, 3D и CAD.</translation>
+        </message>
+    </context>
+    <context>
+        <name>EditorKit</name>
+        <message>
+            <source>Save</source>
+            <translation>Сохранить</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>Не удалось сохранить %1: %2</translation>
         </message>
     </context>
     <context>
@@ -3272,6 +4836,38 @@ Undo them anyway?</source>
             <source>Windows did not accept the changes to the registry.</source>
             <translation>Windows не приняла изменения в реестре.</translation>
         </message>
+        <message>
+            <source>RYTE Project</source>
+            <translation>Проект RYTE</translation>
+        </message>
+        <message>
+            <source>RYTE UI Design</source>
+            <translation>Дизайн UI RYTE</translation>
+        </message>
+        <message>
+            <source>RYTE Flow</source>
+            <translation>Поток RYTE</translation>
+        </message>
+        <message>
+            <source>Pixel Studio Picture</source>
+            <translation>Изображение Pixel Studio</translation>
+        </message>
+        <message>
+            <source>RYTE Project Pack</source>
+            <translation>Пакет проекта RYTE</translation>
+        </message>
+        <message>
+            <source>RYTE Game Scene</source>
+            <translation>Игровая сцена RYTE</translation>
+        </message>
+        <message>
+            <source>RYTE Video Project</source>
+            <translation>Видеопроект RYTE</translation>
+        </message>
+        <message>
+            <source>RYTE 3D Scene</source>
+            <translation>3D-сцена RYTE</translation>
+        </message>
     </context>
     <context>
         <name>FileAssociationsDialog</name>
@@ -3984,6 +5580,25 @@ Undo them anyway?</source>
         <message>
             <source>Analysis stopped at the instruction limit</source>
             <translation>Анализ остановлен на пределе числа инструкций</translation>
+        </message>
+    </context>
+    <context>
+        <name>GameRuntime</name>
+        <message>
+            <source>The scene is not valid JSON</source>
+            <translation>Сцена не является корректным JSON</translation>
+        </message>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>В этой сборке нет среды игрового движка</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no JavaScript engine (Qt QML), so games cannot run</source>
+            <translation>В этой сборке RYTE нет движка JavaScript (Qt QML), поэтому игры не запускаются</translation>
+        </message>
+        <message>
+            <source>No sound "%1"</source>
+            <translation>Нет звука «%1»</translation>
         </message>
     </context>
     <context>
@@ -12641,6 +14256,218 @@ Max: %4</source>
             <source>Pixel Studio, layers and frames (*.rypix)</source>
             <translation>Pixel Studio, слои и кадры (*.rypix)</translation>
         </message>
+        <message>
+            <source>binary</source>
+            <translation>двоичный</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>Нет изменений</translation>
+        </message>
+        <message>
+            <source>Switch Branch…</source>
+            <translation>Переключить ветку…</translation>
+        </message>
+        <message>
+            <source>Could not create %1: %2</source>
+            <translation>Не удалось создать %1: %2</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Document…</source>
+            <translation>Designer Studio: новый документ…</translation>
+        </message>
+        <message>
+            <source>New Document</source>
+            <translation>Новый документ</translation>
+        </message>
+        <message>
+            <source>Document.docx</source>
+            <translation>Документ.docx</translation>
+        </message>
+        <message>
+            <source>Word Document (*.docx)</source>
+            <translation>Документ Word (*.docx)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Spreadsheet…</source>
+            <translation>Designer Studio: новая таблица…</translation>
+        </message>
+        <message>
+            <source>New Spreadsheet</source>
+            <translation>Новая таблица</translation>
+        </message>
+        <message>
+            <source>Workbook.xlsx</source>
+            <translation>Книга.xlsx</translation>
+        </message>
+        <message>
+            <source>Excel Workbook (*.xlsx)</source>
+            <translation>Книга Excel (*.xlsx)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Presentation…</source>
+            <translation>Designer Studio: новая презентация…</translation>
+        </message>
+        <message>
+            <source>New Presentation</source>
+            <translation>Новая презентация</translation>
+        </message>
+        <message>
+            <source>Presentation.pptx</source>
+            <translation>Презентация.pptx</translation>
+        </message>
+        <message>
+            <source>PowerPoint (*.pptx)</source>
+            <translation>PowerPoint (*.pptx)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New CAD Drawing…</source>
+            <translation>Designer Studio: новый чертёж CAD…</translation>
+        </message>
+        <message>
+            <source>New Drawing</source>
+            <translation>Новый чертёж</translation>
+        </message>
+        <message>
+            <source>Drawing.dxf</source>
+            <translation>Чертёж.dxf</translation>
+        </message>
+        <message>
+            <source>DXF drawing (*.dxf)</source>
+            <translation>Чертёж DXF (*.dxf)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New 3D Scene…</source>
+            <translation>Designer Studio: новая 3D-сцена…</translation>
+        </message>
+        <message>
+            <source>New 3D Scene</source>
+            <translation>Новая 3D-сцена</translation>
+        </message>
+        <message>
+            <source>Scene.ryscene3d</source>
+            <translation>Сцена.ryscene3d</translation>
+        </message>
+        <message>
+            <source>RYTE 3D scene (*.ryscene3d)</source>
+            <translation>3D-сцена RYTE (*.ryscene3d)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Video Project…</source>
+            <translation>Designer Studio: новый видеопроект…</translation>
+        </message>
+        <message>
+            <source>New Video Project</source>
+            <translation>Новый видеопроект</translation>
+        </message>
+        <message>
+            <source>Video.ryvideo</source>
+            <translation>Видео.ryvideo</translation>
+        </message>
+        <message>
+            <source>RYTE video project (*.ryvideo)</source>
+            <translation>Видеопроект RYTE (*.ryvideo)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Edit This Video in the Video Editor</source>
+            <translation>Designer Studio: редактировать это видео в видеоредакторе</translation>
+        </message>
+        <message>
+            <source>Edit Video</source>
+            <translation>Редактировать видео</translation>
+        </message>
+        <message>
+            <source>Video and sound (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.m4a)</source>
+            <translation>Видео и звук (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.m4a)</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Game Scene…</source>
+            <translation>Dev Studio: новая игровая сцена…</translation>
+        </message>
+        <message>
+            <source>New Game Scene</source>
+            <translation>Новая игровая сцена</translation>
+        </message>
+        <message>
+            <source>Level.ryscene</source>
+            <translation>Уровень.ryscene</translation>
+        </message>
+        <message>
+            <source>RYTE game scene (*.ryscene)</source>
+            <translation>Игровая сцена RYTE (*.ryscene)</translation>
+        </message>
+        <message>
+            <source>Studio: Run Extension Tool…</source>
+            <translation>Студия: запустить инструмент расширения…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Run App</source>
+            <translation>Dev Studio: запустить приложение</translation>
+        </message>
+        <message>
+            <source>Dev Studio: App Window Settings…</source>
+            <translation>Dev Studio: настройки окна приложения…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Edit App Script…</source>
+            <translation>Dev Studio: изменить скрипт приложения…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Edit Click Script of the Selection…</source>
+            <translation>Dev Studio: изменить скрипт щелчка выделенного…</translation>
+        </message>
+        <message>
+            <source>The active editor is not a Studio editor</source>
+            <translation>Активный редактор не является редактором студии</translation>
+        </message>
+        <message>
+            <source>Could not open the file</source>
+            <translation>Не удалось открыть файл</translation>
+        </message>
+        <message>
+            <source>Give a path for a file that does not exist yet</source>
+            <translation>Укажите путь к ещё не существующему файлу</translation>
+        </message>
+        <message>
+            <source>Unknown kind "%1"</source>
+            <translation>Неизвестный тип «%1»</translation>
+        </message>
+        <message>
+            <source>A function name is letters, digits, _ and .</source>
+            <translation>Имя функции — буквы, цифры, _ и .</translation>
+        </message>
+        <message>
+            <source>=%1() belongs to another extension</source>
+            <translation>=%1() принадлежит другому расширению</translation>
+        </message>
+        <message>
+            <source>=%1() is a built-in function</source>
+            <translation>=%1() — встроенная функция</translation>
+        </message>
+        <message>
+            <source>Open a document, sheet, slides, 3D, CAD, sound, video or game scene first</source>
+            <translation>Сначала откройте документ, таблицу, слайды, 3D, CAD, звук, видео или игровую сцену</translation>
+        </message>
+        <message>
+            <source>No extension offers a tool for this kind of editor</source>
+            <translation>Ни одно расширение не предлагает инструмент для такого редактора</translation>
+        </message>
+        <message>
+            <source>Extension Tool</source>
+            <translation>Инструмент расширения</translation>
+        </message>
+        <message>
+            <source>Tool</source>
+            <translation>Инструмент</translation>
+        </message>
+        <message>
+            <source>The extension tool failed: %1</source>
+            <translation>Инструмент расширения завершился ошибкой: %1</translation>
+        </message>
+        <message>
+            <source>The extension tool's changes were not applied: %1</source>
+            <translation>Изменения инструмента расширения не применены: %1</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -12748,6 +14575,305 @@ Max: %4</source>
         <message>
             <source>Full Screen</source>
             <translation>Полноэкранный режим</translation>
+        </message>
+    </context>
+    <context>
+        <name>ModelEditor</name>
+        <message>
+            <source>Drag: turn · right-drag: pan · wheel: zoom · G/R/S: move/rotate/scale · X/Y/Z: axis · F: fit</source>
+            <translation>Перетаскивание: вращение · правой кнопкой: панорама · колесо: масштаб · G/R/S: перемещение/поворот/масштаб · X/Y/Z: ось · F: показать всё</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>Перемещение</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Повернуть</translation>
+        </message>
+        <message>
+            <source>Scale</source>
+            <translation>Масштаб</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Имя</translation>
+        </message>
+        <message>
+            <source>Position</source>
+            <translation>Положение</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>Поворот</translation>
+        </message>
+        <message>
+            <source>Colour…</source>
+            <translation>Цвет…</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Цвет</translation>
+        </message>
+        <message>
+            <source>Transform</source>
+            <translation>Преобразовать</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Переименовать</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Показать</translation>
+        </message>
+        <message>
+            <source>Hide</source>
+            <translation>Скрыть</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Удалить</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>Дублировать</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Сохранить</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>Сохранить (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Экспорт</translation>
+        </message>
+        <message>
+            <source>GLB, glTF, OBJ, STL, PLY or a picture</source>
+            <translation>GLB, glTF, OBJ, STL, PLY или изображение</translation>
+        </message>
+        <message>
+            <source>Model…</source>
+            <translation>Модель…</translation>
+        </message>
+        <message>
+            <source>Export Model</source>
+            <translation>Экспорт модели</translation>
+        </message>
+        <message>
+            <source>glTF binary (*.glb);;glTF (*.gltf);;Wavefront OBJ (*.obj);;STL (*.stl);;PLY (*.ply);;RYTE scene (*.ryscene3d)</source>
+            <translation>Двоичный glTF (*.glb);;glTF (*.gltf);;Wavefront OBJ (*.obj);;STL (*.stl);;PLY (*.ply);;Сцена RYTE (*.ryscene3d)</translation>
+        </message>
+        <message>
+            <source>Picture (PNG)…</source>
+            <translation>Изображение (PNG)…</translation>
+        </message>
+        <message>
+            <source>Export Picture</source>
+            <translation>Экспорт изображения</translation>
+        </message>
+        <message>
+            <source>PNG (*.png)</source>
+            <translation>PNG (*.png)</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Отменить (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>Повторить (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Сложение</translation>
+        </message>
+        <message>
+            <source>Primitives and other models</source>
+            <translation>Примитивы и другие модели</translation>
+        </message>
+        <message>
+            <source>Cube</source>
+            <translation>Куб</translation>
+        </message>
+        <message>
+            <source>Sphere</source>
+            <translation>Сфера</translation>
+        </message>
+        <message>
+            <source>Cylinder</source>
+            <translation>Цилиндр</translation>
+        </message>
+        <message>
+            <source>Cone</source>
+            <translation>Конус</translation>
+        </message>
+        <message>
+            <source>Plane</source>
+            <translation>Плоскость</translation>
+        </message>
+        <message>
+            <source>Torus</source>
+            <translation>Тор</translation>
+        </message>
+        <message>
+            <source>Add %1</source>
+            <translation>Добавить: %1</translation>
+        </message>
+        <message>
+            <source>Import Model File…</source>
+            <translation>Импорт файла модели…</translation>
+        </message>
+        <message>
+            <source>Move (G)</source>
+            <translation>Переместить (G)</translation>
+        </message>
+        <message>
+            <source>Rotate (R)</source>
+            <translation>Повернуть (R)</translation>
+        </message>
+        <message>
+            <source>Scale (S)</source>
+            <translation>Масштаб (S)</translation>
+        </message>
+        <message>
+            <source>Axis</source>
+            <translation>Ось</translation>
+        </message>
+        <message>
+            <source>Limit dragging to one axis (X, Y, Z keys)</source>
+            <translation>Ограничить перетаскивание одной осью (клавиши X, Y, Z)</translation>
+        </message>
+        <message>
+            <source>Free</source>
+            <translation>Свободно</translation>
+        </message>
+        <message>
+            <source>Mesh</source>
+            <translation>Сетка</translation>
+        </message>
+        <message>
+            <source>Tools for the selected objects</source>
+            <translation>Инструменты для выбранных объектов</translation>
+        </message>
+        <message>
+            <source>Duplicate (Ctrl+D)</source>
+            <translation>Дублировать (Ctrl+D)</translation>
+        </message>
+        <message>
+            <source>Merge into One</source>
+            <translation>Объединить в один</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Объединить</translation>
+        </message>
+        <message>
+            <source>Flip Normals</source>
+            <translation>Перевернуть нормали</translation>
+        </message>
+        <message>
+            <source>Origin to Centre</source>
+            <translation>Начало координат в центр</translation>
+        </message>
+        <message>
+            <source>Apply Transform</source>
+            <translation>Применить преобразование</translation>
+        </message>
+        <message>
+            <source>Drop to Floor</source>
+            <translation>Опустить на пол</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>Вид</translation>
+        </message>
+        <message>
+            <source>Camera and display</source>
+            <translation>Камера и отображение</translation>
+        </message>
+        <message>
+            <source>Fit All (F)</source>
+            <translation>Показать всё (F)</translation>
+        </message>
+        <message>
+            <source>Front</source>
+            <translation>Вперёд</translation>
+        </message>
+        <message>
+            <source>Side</source>
+            <translation>Сбоку</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Сверху</translation>
+        </message>
+        <message>
+            <source>Wireframe</source>
+            <translation>Каркас</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>Сетка</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Не удалось открыть %1: %2</translation>
+        </message>
+        <message>
+            <source>FBX is read only: saving asks for a GLB, OBJ, STL, PLY or .ryscene3d file.</source>
+            <translation>FBX только для чтения: при сохранении будет предложен файл GLB, OBJ, STL, PLY или .ryscene3d.</translation>
+        </message>
+        <message>
+            <source>%1 keeps no object transforms: saving writes the objects where they are.</source>
+            <translation>%1 не хранит преобразования объектов: при сохранении объекты записываются там, где они находятся.</translation>
+        </message>
+        <message>
+            <source>Import Model</source>
+            <translation>Импорт модели</translation>
+        </message>
+        <message>
+            <source>3D models (*.obj *.stl *.ply *.gltf *.glb *.fbx *.ryscene3d)</source>
+            <translation>3D-модели (*.obj *.stl *.ply *.gltf *.glb *.fbx *.ryscene3d)</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>Импорт</translation>
+        </message>
+        <message>
+            <source>%1 vertices, %2 triangles</source>
+            <translation>Вершин: %1, треугольников: %2</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n object(s)</source>
+            <translation>
+                <numerusform>%n объект</numerusform>
+                <numerusform>%n объекта</numerusform>
+                <numerusform>%n объектов</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Save Model</source>
+            <translation>Сохранить модель</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>Изменение расширением</translation>
+        </message>
+        <message>
+            <source>Drag a selected object to move it</source>
+            <translation>Перетащите выделенный объект, чтобы переместить его</translation>
+        </message>
+        <message>
+            <source>Drag a selected object to rotate it</source>
+            <translation>Перетащите выделенный объект, чтобы повернуть его</translation>
+        </message>
+        <message>
+            <source>Drag a selected object to scale it</source>
+            <translation>Перетащите выделенный объект, чтобы масштабировать его</translation>
         </message>
     </context>
     <context>
@@ -13656,6 +15782,366 @@ Max: %4</source>
         <message>
             <source>%1×%2 px · zoom %3×</source>
             <translation>%1×%2 пикс. · масштаб %3×</translation>
+        </message>
+        <message>
+            <source>Photo</source>
+            <translation>Фото</translation>
+        </message>
+        <message>
+            <source>Filters, adjustments, image size, crop, text and gradients</source>
+            <translation>Фильтры, коррекция, размер, обрезка, текст и градиенты</translation>
+        </message>
+        <message>
+            <source>Adjustments</source>
+            <translation>Коррекция</translation>
+        </message>
+        <message>
+            <source>Levels…</source>
+            <translation>Уровни…</translation>
+        </message>
+        <message>
+            <source>Levels</source>
+            <translation>Уровни</translation>
+        </message>
+        <message>
+            <source>Input black</source>
+            <translation>Входной чёрный</translation>
+        </message>
+        <message>
+            <source>Input white</source>
+            <translation>Входной белый</translation>
+        </message>
+        <message>
+            <source>Gamma</source>
+            <translation>Гамма</translation>
+        </message>
+        <message>
+            <source>Output black</source>
+            <translation>Выходной чёрный</translation>
+        </message>
+        <message>
+            <source>Output white</source>
+            <translation>Выходной белый</translation>
+        </message>
+        <message>
+            <source>Curves…</source>
+            <translation>Кривые…</translation>
+        </message>
+        <message>
+            <source>Auto Levels</source>
+            <translation>Автоуровни</translation>
+        </message>
+        <message>
+            <source>Exposure…</source>
+            <translation>Экспозиция…</translation>
+        </message>
+        <message>
+            <source>Exposure</source>
+            <translation>Экспозиция</translation>
+        </message>
+        <message>
+            <source>Stops</source>
+            <translation>Ступени</translation>
+        </message>
+        <message>
+            <source>Hue / Saturation…</source>
+            <translation>Цветовой тон / насыщенность…</translation>
+        </message>
+        <message>
+            <source>Hue / Saturation</source>
+            <translation>Цветовой тон / насыщенность</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Оттенок</translation>
+        </message>
+        <message>
+            <source>Lightness</source>
+            <translation>Яркость</translation>
+        </message>
+        <message>
+            <source>Vibrance…</source>
+            <translation>Красочность…</translation>
+        </message>
+        <message>
+            <source>Vibrance</source>
+            <translation>Красочность</translation>
+        </message>
+        <message>
+            <source>Amount</source>
+            <translation>Величина</translation>
+        </message>
+        <message>
+            <source>Colour Balance…</source>
+            <translation>Цветовой баланс…</translation>
+        </message>
+        <message>
+            <source>Colour Balance</source>
+            <translation>Цветовой баланс</translation>
+        </message>
+        <message>
+            <source>Cyan ↔ Red</source>
+            <translation>Голубой ↔ Красный</translation>
+        </message>
+        <message>
+            <source>Magenta ↔ Green</source>
+            <translation>Пурпурный ↔ Зелёный</translation>
+        </message>
+        <message>
+            <source>Yellow ↔ Blue</source>
+            <translation>Жёлтый ↔ Синий</translation>
+        </message>
+        <message>
+            <source>Temperature / Tint…</source>
+            <translation>Температура / оттенок…</translation>
+        </message>
+        <message>
+            <source>Temperature / Tint</source>
+            <translation>Температура / оттенок</translation>
+        </message>
+        <message>
+            <source>Warmth</source>
+            <translation>Теплота</translation>
+        </message>
+        <message>
+            <source>Tint</source>
+            <translation>Оттенок</translation>
+        </message>
+        <message>
+            <source>Threshold…</source>
+            <translation>Порог…</translation>
+        </message>
+        <message>
+            <source>Threshold</source>
+            <translation>Порог</translation>
+        </message>
+        <message>
+            <source>Level</source>
+            <translation>Уровень</translation>
+        </message>
+        <message>
+            <source>Posterize…</source>
+            <translation>Постеризация…</translation>
+        </message>
+        <message>
+            <source>Posterize</source>
+            <translation>Постеризация</translation>
+        </message>
+        <message>
+            <source>Sepia</source>
+            <translation>Сепия</translation>
+        </message>
+        <message>
+            <source>Filters</source>
+            <translation>Фильтры</translation>
+        </message>
+        <message>
+            <source>Gaussian Blur…</source>
+            <translation>Размытие по Гауссу…</translation>
+        </message>
+        <message>
+            <source>Gaussian Blur</source>
+            <translation>Размытие по Гауссу</translation>
+        </message>
+        <message>
+            <source>Radius</source>
+            <translation>Радиус</translation>
+        </message>
+        <message>
+            <source>Motion Blur…</source>
+            <translation>Размытие в движении…</translation>
+        </message>
+        <message>
+            <source>Motion Blur</source>
+            <translation>Размытие в движении</translation>
+        </message>
+        <message>
+            <source>Angle</source>
+            <translation>Угол</translation>
+        </message>
+        <message>
+            <source>Distance</source>
+            <translation>Расстояние</translation>
+        </message>
+        <message>
+            <source>Unsharp Mask…</source>
+            <translation>Контурная резкость…</translation>
+        </message>
+        <message>
+            <source>Unsharp Mask</source>
+            <translation>Контурная резкость</translation>
+        </message>
+        <message>
+            <source>Reduce Noise (Median)…</source>
+            <translation>Уменьшить шум (медиана)…</translation>
+        </message>
+        <message>
+            <source>Reduce Noise</source>
+            <translation>Уменьшить шум</translation>
+        </message>
+        <message>
+            <source>Add Noise…</source>
+            <translation>Добавить шум…</translation>
+        </message>
+        <message>
+            <source>Add Noise</source>
+            <translation>Добавить шум</translation>
+        </message>
+        <message>
+            <source>Monochrome (1 = yes)</source>
+            <translation>Монохромный (1 = да)</translation>
+        </message>
+        <message>
+            <source>Vignette…</source>
+            <translation>Виньетка…</translation>
+        </message>
+        <message>
+            <source>Vignette</source>
+            <translation>Виньетка</translation>
+        </message>
+        <message>
+            <source>Amount (negative lightens)</source>
+            <translation>Величина (отрицательная осветляет)</translation>
+        </message>
+        <message>
+            <source>Clear centre size</source>
+            <translation>Размер чистого центра</translation>
+        </message>
+        <message>
+            <source>Pixelate…</source>
+            <translation>Пикселизация…</translation>
+        </message>
+        <message>
+            <source>Pixelate</source>
+            <translation>Пикселизация</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>Размер ячейки</translation>
+        </message>
+        <message>
+            <source>Oil Paint…</source>
+            <translation>Масляная живопись…</translation>
+        </message>
+        <message>
+            <source>Oil Paint</source>
+            <translation>Масляная живопись</translation>
+        </message>
+        <message>
+            <source>Brush radius</source>
+            <translation>Радиус кисти</translation>
+        </message>
+        <message>
+            <source>Emboss</source>
+            <translation>Тиснение</translation>
+        </message>
+        <message>
+            <source>Find Edges</source>
+            <translation>Выделение краёв</translation>
+        </message>
+        <message>
+            <source>Heal Selection (remove a blemish)</source>
+            <translation>Восстановить выделение (убрать дефект)</translation>
+        </message>
+        <message>
+            <source>Gradient…</source>
+            <translation>Градиент…</translation>
+        </message>
+        <message>
+            <source>Text…</source>
+            <translation>Текст…</translation>
+        </message>
+        <message>
+            <source>Image Size…</source>
+            <translation>Размер изображения…</translation>
+        </message>
+        <message>
+            <source>Crop to Selection</source>
+            <translation>Обрезать по выделению</translation>
+        </message>
+        <message>
+            <source>Curves</source>
+            <translation>Кривые</translation>
+        </message>
+        <message>
+            <source>Shadows (64 →)</source>
+            <translation>Тени (64 →)</translation>
+        </message>
+        <message>
+            <source>Midtones (128 →)</source>
+            <translation>Полутона (128 →)</translation>
+        </message>
+        <message>
+            <source>Highlights (192 →)</source>
+            <translation>Света (192 →)</translation>
+        </message>
+        <message>
+            <source>Gradient</source>
+            <translation>Градиент</translation>
+        </message>
+        <message>
+            <source>Start colour…</source>
+            <translation>Начальный цвет…</translation>
+        </message>
+        <message>
+            <source>End colour…</source>
+            <translation>Конечный цвет…</translation>
+        </message>
+        <message>
+            <source>Radial (from the centre)</source>
+            <translation>Радиальный (от центра)</translation>
+        </message>
+        <message>
+            <source>Start colour</source>
+            <translation>Начальный цвет</translation>
+        </message>
+        <message>
+            <source>End colour</source>
+            <translation>Конечный цвет</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Текст</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>Жирный</translation>
+        </message>
+        <message>
+            <source>Shadow</source>
+            <translation>Тень</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>Шрифт</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Размер</translation>
+        </message>
+        <message>
+            <source>Text: %1</source>
+            <translation>Текст: %1</translation>
+        </message>
+        <message>
+            <source>Image Size</source>
+            <translation>Размер изображения</translation>
+        </message>
+        <message>
+            <source>Keep proportions</source>
+            <translation>Сохранять пропорции</translation>
+        </message>
+        <message>
+            <source>Smooth (photos); off keeps pixel art sharp</source>
+            <translation>Сглаживание (фото); выкл. — пиксель-арт остаётся чётким</translation>
+        </message>
+        <message>
+            <source>That size does not fit the memory limit for this many layers and frames.</source>
+            <translation>Этот размер не укладывается в лимит памяти для стольких слоёв и кадров.</translation>
+        </message>
+        <message>
+            <source>Select the part to keep first</source>
+            <translation>Сначала выделите часть, которую оставить</translation>
         </message>
     </context>
     <context>
@@ -14645,6 +17131,501 @@ alice@example.com, bob@test.com
         <message>
             <source>New Tab</source>
             <translation>Новая вкладка</translation>
+        </message>
+    </context>
+    <context>
+        <name>SceneEditor</name>
+        <message>
+            <source>Games need RYTE built with Qt QML (the JavaScript engine)</source>
+            <translation>Для игр нужна сборка RYTE с Qt QML (движок JavaScript)</translation>
+        </message>
+        <message>
+            <source>● Playing — Esc or ■ stops</source>
+            <translation>● Игра идёт — Esc или ■ остановит</translation>
+        </message>
+        <message>
+            <source>Drag to move · right-drag pans · wheel zooms · ▶ plays</source>
+            <translation>Перетаскивание — перемещение · правой кнопкой — панорама · колесо — масштаб · ▶ — запуск</translation>
+        </message>
+        <message>
+            <source>Properties</source>
+            <translation>Свойства</translation>
+        </message>
+        <message>
+            <source>When / do</source>
+            <translation>Когда / делать</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Подробности</translation>
+        </message>
+        <message>
+            <source>+ Event</source>
+            <translation>+ Событие</translation>
+        </message>
+        <message>
+            <source>+ Action</source>
+            <translation>+ Действие</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Удалить</translation>
+        </message>
+        <message>
+            <source>Events</source>
+            <translation>События</translation>
+        </message>
+        <message>
+            <source>// JavaScript for this object:
+// function onStart(self, game) { }
+// function onUpdate(self, game, dt) { self.x += 50 * dt; }
+// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
+// function onKey(self, key, game) { }
+// function onClick(self, game) { }</source>
+            <translation>// JavaScript для этого объекта:
+// function onStart(self, game) { }
+// function onUpdate(self, game, dt) { self.x += 50 * dt; }
+// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
+// function onKey(self, key, game) { }
+// function onClick(self, game) { }</translation>
+        </message>
+        <message>
+            <source>Script</source>
+            <translation>Скрипт</translation>
+        </message>
+        <message>
+            <source>Delete Event</source>
+            <translation>Удалить событие</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Сохранить</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>Сохранить (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export HTML5…</source>
+            <translation>Экспорт HTML5…</translation>
+        </message>
+        <message>
+            <source>A web page with the game, the engine and every asset in one file</source>
+            <translation>Веб-страница с игрой, движком и всеми ресурсами в одном файле</translation>
+        </message>
+        <message>
+            <source>Run the game here (F5); Esc stops</source>
+            <translation>Запустить игру здесь (F5); Esc — стоп</translation>
+        </message>
+        <message>
+            <source>■ Stop</source>
+            <translation>■ Стоп</translation>
+        </message>
+        <message>
+            <source>Stop and go back to editing</source>
+            <translation>Остановить и вернуться к редактированию</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Сложение</translation>
+        </message>
+        <message>
+            <source>Objects to place in the scene</source>
+            <translation>Объекты для размещения в сцене</translation>
+        </message>
+        <message>
+            <source>Empty Object</source>
+            <translation>Пустой объект</translation>
+        </message>
+        <message>
+            <source>Box</source>
+            <translation>Блок</translation>
+        </message>
+        <message>
+            <source>Ball</source>
+            <translation>Мяч</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Текст</translation>
+        </message>
+        <message>
+            <source>Sprite (picture)</source>
+            <translation>Спрайт (изображение)</translation>
+        </message>
+        <message>
+            <source>Player (platformer)</source>
+            <translation>Игрок (платформер)</translation>
+        </message>
+        <message>
+            <source>Player (top-down)</source>
+            <translation>Игрок (вид сверху)</translation>
+        </message>
+        <message>
+            <source>Platform (solid)</source>
+            <translation>Платформа (твёрдая)</translation>
+        </message>
+        <message>
+            <source>Coin (collectible)</source>
+            <translation>Монета (собираемая)</translation>
+        </message>
+        <message>
+            <source>Enemy (follows the player)</source>
+            <translation>Враг (преследует игрока)</translation>
+        </message>
+        <message>
+            <source>Score text (on screen)</source>
+            <translation>Текст счёта (на экране)</translation>
+        </message>
+        <message>
+            <source>+ Behaviour</source>
+            <translation>+ Поведение</translation>
+        </message>
+        <message>
+            <source>Ready-made movement and game rules for the selected object</source>
+            <translation>Готовые движения и игровые правила для выбранного объекта</translation>
+        </message>
+        <message>
+            <source>Assets</source>
+            <translation>Ресурсы</translation>
+        </message>
+        <message>
+            <source>Pictures and sounds the game uses (copied next to the scene)</source>
+            <translation>Изображения и звуки игры (копируются рядом со сценой)</translation>
+        </message>
+        <message>
+            <source>Import Picture…</source>
+            <translation>Импорт изображения…</translation>
+        </message>
+        <message>
+            <source>Import Sound…</source>
+            <translation>Импорт звука…</translation>
+        </message>
+        <message>
+            <source>Scene</source>
+            <translation>Сцена</translation>
+        </message>
+        <message>
+            <source>Size, gravity, variables, templates</source>
+            <translation>Размер, гравитация, переменные, шаблоны</translation>
+        </message>
+        <message>
+            <source>Scene Settings…</source>
+            <translation>Настройки сцены…</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>Ширина</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> пкс</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>Высота</translation>
+        </message>
+        <message>
+            <source>Gravity</source>
+            <translation>Гравитация</translation>
+        </message>
+        <message>
+            <source>Scene Settings</source>
+            <translation>Настройки сцены</translation>
+        </message>
+        <message>
+            <source>Background Colour…</source>
+            <translation>Цвет фона…</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Фон</translation>
+        </message>
+        <message>
+            <source>Add Variable…</source>
+            <translation>Добавить переменную…</translation>
+        </message>
+        <message>
+            <source>Add Variable</source>
+            <translation>Добавить переменную</translation>
+        </message>
+        <message>
+            <source>Name (like score, lives)</source>
+            <translation>Имя (например score, lives)</translation>
+        </message>
+        <message>
+            <source>Make Template from Selection</source>
+            <translation>Создать шаблон из выделенного</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>Шаблон</translation>
+        </message>
+        <message>
+            <source>Template name (for spawning)</source>
+            <translation>Имя шаблона (для создания)</translation>
+        </message>
+        <message>
+            <source>Template "%1" made: spawners and "Create from template" can use it</source>
+            <translation>Шаблон «%1» создан: его могут использовать спавнеры и «Создать из шаблона»</translation>
+        </message>
+        <message>
+            <source>Duplicate Selection</source>
+            <translation>Дублировать выделенный фрагмент</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>Дублировать</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Не удалось открыть %1: %2</translation>
+        </message>
+        <message>
+            <source>The scene was made by a newer RYTE</source>
+            <translation>Сцена создана в более новой версии RYTE</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no JavaScript engine (Qt QML): scenes can be edited as data but not shown or played.</source>
+            <translation>В этой сборке RYTE нет движка JavaScript (Qt QML): сцены можно править как данные, но нельзя показать или запустить.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n object(s)</source>
+            <translation>
+                <numerusform>%n объект</numerusform>
+                <numerusform>%n объекта</numerusform>
+                <numerusform>%n объектов</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Object</source>
+            <translation>object</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>Перемещение</translation>
+        </message>
+        <message>
+            <source>Property</source>
+            <translation>Свойство</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Имя</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>Поворот</translation>
+        </message>
+        <message>
+            <source>Scale X</source>
+            <translation>Масштаб X</translation>
+        </message>
+        <message>
+            <source>Scale Y</source>
+            <translation>Масштаб Y</translation>
+        </message>
+        <message>
+            <source>Layer (draw order)</source>
+            <translation>Слой (порядок отрисовки)</translation>
+        </message>
+        <message>
+            <source>Visible</source>
+            <translation>Видимая</translation>
+        </message>
+        <message>
+            <source>Fixed on screen (HUD)</source>
+            <translation>Закреплён на экране (HUD)</translation>
+        </message>
+        <message>
+            <source>player, enemy…</source>
+            <translation>player, enemy…</translation>
+        </message>
+        <message>
+            <source>Tags</source>
+            <translation>Теги</translation>
+        </message>
+        <message>
+            <source>Add Component</source>
+            <translation>Добавить компонент</translation>
+        </message>
+        <message>
+            <source>Remove Component</source>
+            <translation>Удалить компонент</translation>
+        </message>
+        <message>
+            <source>Remove Behaviour</source>
+            <translation>Удалить поведение</translation>
+        </message>
+        <message>
+            <source>Behaviour</source>
+            <translation>Поведение</translation>
+        </message>
+        <message>
+            <source>if %1</source>
+            <translation>если %1</translation>
+        </message>
+        <message>
+            <source>Hello</source>
+            <translation>Привет</translation>
+        </message>
+        <message>
+            <source>Sprite</source>
+            <translation>Спрайт</translation>
+        </message>
+        <message>
+            <source>Import a picture under Assets, then choose it in the sprite's Picture box</source>
+            <translation>Импортируйте изображение в «Ресурсы», затем выберите его в поле «Изображение» спрайта</translation>
+        </message>
+        <message>
+            <source>Player</source>
+            <translation>Игрок</translation>
+        </message>
+        <message>
+            <source>Platform</source>
+            <translation>Платформа</translation>
+        </message>
+        <message>
+            <source>Coin</source>
+            <translation>Монета</translation>
+        </message>
+        <message>
+            <source>Enemy</source>
+            <translation>Враг</translation>
+        </message>
+        <message>
+            <source>Score</source>
+            <translation>Счёт</translation>
+        </message>
+        <message>
+            <source>Add %1</source>
+            <translation>Добавить: %1</translation>
+        </message>
+        <message>
+            <source>Select an object first</source>
+            <translation>Сначала выберите объект</translation>
+        </message>
+        <message>
+            <source>Add Behaviour</source>
+            <translation>Добавить поведение</translation>
+        </message>
+        <message>
+            <source>New Event</source>
+            <translation>Новое событие</translation>
+        </message>
+        <message>
+            <source>Key (a, ArrowLeft, Space = " "), tag, or seconds</source>
+            <translation>Клавиша (a, ArrowLeft, пробел = " "), тег или секунды</translation>
+        </message>
+        <message>
+            <source>Optional: score &gt;= 10 &amp;&amp; self.y &gt; 300</source>
+            <translation>Необязательно: score &gt;= 10 &amp;&amp; self.y &gt; 300</translation>
+        </message>
+        <message>
+            <source>When</source>
+            <translation>when</translation>
+        </message>
+        <message>
+            <source>Which</source>
+            <translation>Какой</translation>
+        </message>
+        <message>
+            <source>Only if</source>
+            <translation>Только если</translation>
+        </message>
+        <message>
+            <source>Add Event</source>
+            <translation>Добавить событие</translation>
+        </message>
+        <message>
+            <source>Choose an event first (or add one)</source>
+            <translation>Сначала выберите событие (или добавьте)</translation>
+        </message>
+        <message>
+            <source>Add Action</source>
+            <translation>Добавить действие</translation>
+        </message>
+        <message>
+            <source>Do</source>
+            <translation>Сделать</translation>
+        </message>
+        <message>
+            <source>Import Sound</source>
+            <translation>Импорт звука</translation>
+        </message>
+        <message>
+            <source>Import Picture</source>
+            <translation>Импорт изображения</translation>
+        </message>
+        <message>
+            <source>Sounds (*.wav *.ogg *.mp3)</source>
+            <translation>Звуки (*.wav *.ogg *.mp3)</translation>
+        </message>
+        <message>
+            <source>Pictures (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</source>
+            <translation>Изображения (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>Импорт</translation>
+        </message>
+        <message>
+            <source>Could not copy %1</source>
+            <translation>Не удалось скопировать %1</translation>
+        </message>
+        <message>
+            <source>"%1" added; sprites and sounds can use it now</source>
+            <translation>«%1» добавлен; спрайты и звуки уже могут его использовать</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Воспроизвести</translation>
+        </message>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>В этой сборке нет среды игрового движка</translation>
+        </message>
+        <message>
+            <source>Could not read the asset %1</source>
+            <translation>Не удалось прочитать ресурс %1</translation>
+        </message>
+        <message>
+            <source>Export HTML5 Game</source>
+            <translation>Экспорт игры HTML5</translation>
+        </message>
+        <message>
+            <source>Web page (*.html)</source>
+            <translation>Веб-страница (*.html)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Экспорт</translation>
+        </message>
+        <message>
+            <source>Exported %1: open it in any browser</source>
+            <translation>%1 экспортирован: откройте его в любом браузере</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>Изменение расширением</translation>
+        </message>
+        <message>
+            <source>▶ Play Game</source>
+            <translation>▶ Играть</translation>
+        </message>
+        <message>
+            <source>Pick an object in the scene or the list.
+Add ▸ puts new ones in; ▶ Play Game tries it.</source>
+            <translation>Выберите объект в сцене или списке.
+Добавить ▸ — новые объекты; ▶ Играть — проверить.</translation>
         </message>
     </context>
     <context>
@@ -20721,6 +23702,34 @@ alice@example.com, bob@test.com
             <source>Shrink when crowded</source>
             <translation>Сжимать при нехватке места</translation>
         </message>
+        <message>
+            <source>Open Sound in the Audio Editor</source>
+            <translation>Открывать звук в аудиоредакторе</translation>
+        </message>
+        <message>
+            <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Formats other than WAV need ffmpeg.</source>
+            <translation>Звуковые файлы (WAV, MP3, FLAC, OGG…) открываются в редакторе волны и спектра. Выкл.: в простом проигрывателе. Форматам кроме WAV нужен ffmpeg.</translation>
+        </message>
+        <message>
+            <source>Office, 3D &amp; CAD</source>
+            <translation>Офис, 3D и CAD</translation>
+        </message>
+        <message>
+            <source>Edit Documents, Sheets, Slides, 3D and CAD</source>
+            <translation>Редактировать документы, таблицы, слайды, 3D и CAD</translation>
+        </message>
+        <message>
+            <source>Word, Excel, PowerPoint, Hancom, OpenDocument, 3D model and CAD files open in Designer Studio's editors. Off: they open read-only in the viewers.</source>
+            <translation>Файлы Word, Excel, PowerPoint, Hancom, OpenDocument, 3D-модели и CAD открываются в редакторах Designer Studio. Выкл.: только для чтения в просмотрщиках.</translation>
+        </message>
+        <message>
+            <source>DWG Converter</source>
+            <translation>Конвертер DWG</translation>
+        </message>
+        <message>
+            <source>Path of the ODA File Converter or LibreDWG's dwg2dxf, used to open and save DWG drawings. Empty looks for them on the PATH and in the usual install folders.</source>
+            <translation>Путь к ODA File Converter или dwg2dxf из LibreDWG для открытия и сохранения чертежей DWG. Пусто — поиск в PATH и обычных папках установки.</translation>
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -20841,6 +23850,521 @@ alice@example.com, bob@test.com
         </message>
     </context>
     <context>
+        <name>SheetEditor</name>
+        <message>
+            <source>Cell or range: type B7 or A1:C9 and press Enter</source>
+            <translation>Ячейка или диапазон: введите B7 или A1:C9 и нажмите Enter</translation>
+        </message>
+        <message>
+            <source>Insert a function</source>
+            <translation>Вставить функцию</translation>
+        </message>
+        <message>
+            <source>Value or formula (=SUM(A1:A9))</source>
+            <translation>Значение или формула (=SUM(A1:A9))</translation>
+        </message>
+        <message>
+            <source>New sheet</source>
+            <translation>Новый лист</translation>
+        </message>
+        <message>
+            <source>New Sheet</source>
+            <translation>Новый лист</translation>
+        </message>
+        <message>
+            <source>Move Sheet</source>
+            <translation>Переместить лист</translation>
+        </message>
+        <message>
+            <source>Rename Sheet</source>
+            <translation>Переименовать лист</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Имя</translation>
+        </message>
+        <message>
+            <source>Rename…</source>
+            <translation>Переименовать…</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>Дублировать</translation>
+        </message>
+        <message>
+            <source>Duplicate Sheet</source>
+            <translation>Дублировать лист</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Удалить</translation>
+        </message>
+        <message>
+            <source>Delete Sheet</source>
+            <translation>Удалить лист</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>Вырезать</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Копировать</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>Вставить</translation>
+        </message>
+        <message>
+            <source>Insert Row</source>
+            <translation>Вставить строку</translation>
+        </message>
+        <message>
+            <source>Insert Column</source>
+            <translation>Вставить столбец</translation>
+        </message>
+        <message>
+            <source>Delete Row</source>
+            <translation>Удалить строку</translation>
+        </message>
+        <message>
+            <source>Delete Column</source>
+            <translation>Удалить столбец</translation>
+        </message>
+        <message>
+            <source>Clear Contents</source>
+            <translation>Очистить содержимое</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>Очистить</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Сохранить</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>Сохранить (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Экспорт</translation>
+        </message>
+        <message>
+            <source>Save a copy as XLSX, CSV, TSV or PDF</source>
+            <translation>Сохранить копию как XLSX, CSV, TSV или PDF</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Отменить (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>Повторить (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Bold (Ctrl+B)</source>
+            <translation>Полужирный (Ctrl+B)</translation>
+        </message>
+        <message>
+            <source>Italic (Ctrl+I)</source>
+            <translation>Курсив (Ctrl+I)</translation>
+        </message>
+        <message>
+            <source>Underline (Ctrl+U)</source>
+            <translation>Подчёркнутый (Ctrl+U)</translation>
+        </message>
+        <message>
+            <source>Color</source>
+            <translation>Цвет</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Цвет текста</translation>
+        </message>
+        <message>
+            <source>Text Colour</source>
+            <translation>Цвет текста</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>Заливка</translation>
+        </message>
+        <message>
+            <source>Cell colour (cancel for none)</source>
+            <translation>Цвет ячейки (отмена — без цвета)</translation>
+        </message>
+        <message>
+            <source>Cell Colour</source>
+            <translation>Цвет ячейки</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>Рамки</translation>
+        </message>
+        <message>
+            <source>Thin borders around the cells (again to remove)</source>
+            <translation>Тонкие границы вокруг ячеек (повторно — убрать)</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>Выровнять</translation>
+        </message>
+        <message>
+            <source>Horizontal and vertical alignment, wrapping</source>
+            <translation>Выравнивание по горизонтали и вертикали, перенос</translation>
+        </message>
+        <message>
+            <source>General</source>
+            <translation>Общий</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Слева</translation>
+        </message>
+        <message>
+            <source>Centre</source>
+            <translation>Центр</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Справа</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Сверху</translation>
+        </message>
+        <message>
+            <source>Middle</source>
+            <translation>Посередине</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Снизу</translation>
+        </message>
+        <message>
+            <source>Wrap Text</source>
+            <translation>Перенос текста</translation>
+        </message>
+        <message>
+            <source>Merge Cells</source>
+            <translation>Объединить ячейки</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Объединить</translation>
+        </message>
+        <message>
+            <source>Unmerge Cells</source>
+            <translation>Разъединить ячейки</translation>
+        </message>
+        <message>
+            <source>Unmerge</source>
+            <translation>Разъединить</translation>
+        </message>
+        <message>
+            <source>Number format (type your own, like 0.0"kg")</source>
+            <translation>Числовой формат (можно свой, например 0.0"kg")</translation>
+        </message>
+        <message>
+            <source>Fewer decimals</source>
+            <translation>Меньше знаков после запятой</translation>
+        </message>
+        <message>
+            <source>More decimals</source>
+            <translation>Больше знаков после запятой</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>Ячейки</translation>
+        </message>
+        <message>
+            <source>Rows, columns, fill</source>
+            <translation>Строки, столбцы, заполнение</translation>
+        </message>
+        <message>
+            <source>Insert Row Above</source>
+            <translation>Вставить строку выше</translation>
+        </message>
+        <message>
+            <source>Insert Column Left</source>
+            <translation>Вставить столбец слева</translation>
+        </message>
+        <message>
+            <source>Delete Rows</source>
+            <translation>Удалить строки</translation>
+        </message>
+        <message>
+            <source>Delete Columns</source>
+            <translation>Удалить столбцы</translation>
+        </message>
+        <message>
+            <source>Fill Down (Ctrl+D)</source>
+            <translation>Заполнить вниз (Ctrl+D)</translation>
+        </message>
+        <message>
+            <source>Fill Right (Ctrl+R)</source>
+            <translation>Заполнить вправо (Ctrl+R)</translation>
+        </message>
+        <message>
+            <source>Fill Series</source>
+            <translation>Заполнить прогрессией</translation>
+        </message>
+        <message>
+            <source>Column Width…</source>
+            <translation>Ширина столбца…</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>Ширина</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> пкс</translation>
+        </message>
+        <message>
+            <source>Column Width</source>
+            <translation>Ширина столбца</translation>
+        </message>
+        <message>
+            <source>Freeze Panes Here</source>
+            <translation>Закрепить области здесь</translation>
+        </message>
+        <message>
+            <source>Freeze Panes</source>
+            <translation>Закрепить области</translation>
+        </message>
+        <message>
+            <source>Panes are frozen in the saved file at %1 (the grid here scrolls as a whole)</source>
+            <translation>В сохранённом файле области закреплены на %1 (здесь сетка прокручивается целиком)</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Данные</translation>
+        </message>
+        <message>
+            <source>Sum, sort, filter, find</source>
+            <translation>Сумма, сортировка, фильтр, поиск</translation>
+        </message>
+        <message>
+            <source>AutoSum (Alt+=)</source>
+            <translation>Автосумма (Alt+=)</translation>
+        </message>
+        <message>
+            <source>Average</source>
+            <translation>Среднее</translation>
+        </message>
+        <message>
+            <source>Count</source>
+            <translation>Количество</translation>
+        </message>
+        <message>
+            <source>Maximum</source>
+            <translation>Максимум</translation>
+        </message>
+        <message>
+            <source>Minimum</source>
+            <translation>Минимум</translation>
+        </message>
+        <message>
+            <source>Sort A → Z</source>
+            <translation>Сортировка А → Я</translation>
+        </message>
+        <message>
+            <source>Sort Z → A</source>
+            <translation>Сортировка Я → А</translation>
+        </message>
+        <message>
+            <source>Filter…</source>
+            <translation>Фильтр…</translation>
+        </message>
+        <message>
+            <source>Show All Rows</source>
+            <translation>Показать все строки</translation>
+        </message>
+        <message>
+            <source>Find and Replace… (Ctrl+F)</source>
+            <translation>Найти и заменить… (Ctrl+F)</translation>
+        </message>
+        <message>
+            <source>Chart</source>
+            <translation>Диаграмма</translation>
+        </message>
+        <message>
+            <source>A chart of the selected cells</source>
+            <translation>Диаграмма выделенных ячеек</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Не удалось открыть %1: %2</translation>
+        </message>
+        <message>
+            <source>RYTE cannot write .%1 files: saving asks for a new file (XLSX keeps the most).</source>
+            <translation>RYTE не умеет записывать файлы .%1: при сохранении будет запрошен новый файл (XLSX сохраняет больше всего).</translation>
+        </message>
+        <message>
+            <source>Edit %1</source>
+            <translation>Изменить %1</translation>
+        </message>
+        <message>
+            <source>Format</source>
+            <translation>Форматировать</translation>
+        </message>
+        <message>
+            <source>Count: %1</source>
+            <translation>Количество: %1</translation>
+        </message>
+        <message>
+            <source>Sum: %1</source>
+            <translation>Сумма: %1</translation>
+        </message>
+        <message>
+            <source>Average: %1</source>
+            <translation>Среднее: %1</translation>
+        </message>
+        <message>
+            <source>Save Workbook</source>
+            <translation>Сохранить книгу</translation>
+        </message>
+        <message>
+            <source>Excel Workbook (*.xlsx);;CSV (*.csv)</source>
+            <translation>Книга Excel (*.xlsx);;CSV (*.csv)</translation>
+        </message>
+        <message>
+            <source>Export Workbook</source>
+            <translation>Экспорт книги</translation>
+        </message>
+        <message>
+            <source>Excel Workbook (*.xlsx);;CSV, this sheet (*.csv);;TSV, this sheet (*.tsv);;HTML table, this sheet (*.html)</source>
+            <translation>Книга Excel (*.xlsx);;CSV, этот лист (*.csv);;TSV, этот лист (*.tsv);;Таблица HTML, этот лист (*.html)</translation>
+        </message>
+        <message>
+            <source>Fill Down</source>
+            <translation>Заполнить вниз</translation>
+        </message>
+        <message>
+            <source>Fill Right</source>
+            <translation>Заполнить вправо</translation>
+        </message>
+        <message>
+            <source>AutoSum</source>
+            <translation>Автосумма</translation>
+        </message>
+        <message>
+            <source>Insert Rows</source>
+            <translation>Вставить строки</translation>
+        </message>
+        <message>
+            <source>Insert Columns</source>
+            <translation>Вставить столбцы</translation>
+        </message>
+        <message>
+            <source>Filter</source>
+            <translation>Фильтр</translation>
+        </message>
+        <message>
+            <source>&gt;100, &lt;&gt;done, Seoul*, or a value</source>
+            <translation>&gt;100, &lt;&gt;готово, Москва*, или значение</translation>
+        </message>
+        <message>
+            <source>The first row is a header</source>
+            <translation>Первая строка — заголовок</translation>
+        </message>
+        <message>
+            <source>No header row</source>
+            <translation>Без строки заголовков</translation>
+        </message>
+        <message>
+            <source>Column</source>
+            <translation>Столбец</translation>
+        </message>
+        <message>
+            <source>Show rows where</source>
+            <translation>Показать строки, где</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n row(s) hidden by the filter</source>
+            <translation>
+                <numerusform>%n строка скрыта фильтром</numerusform>
+                <numerusform>%n строки скрыты фильтром</numerusform>
+                <numerusform>%n строк скрыто фильтром</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Select the cells to chart first (labels in the first column or row)</source>
+            <translation>Сначала выделите ячейки для диаграммы (подписи в первом столбце или строке)</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>Столбцы</translation>
+        </message>
+        <message>
+            <source>Lines</source>
+            <translation>Строки</translation>
+        </message>
+        <message>
+            <source>Pie</source>
+            <translation>Круговая</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Линейчатая</translation>
+        </message>
+        <message>
+            <source>Chart title</source>
+            <translation>Заголовок диаграммы</translation>
+        </message>
+        <message>
+            <source>Save as PNG…</source>
+            <translation>Сохранить как PNG…</translation>
+        </message>
+        <message>
+            <source>Save Chart</source>
+            <translation>Сохранить диаграмму</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>Изображение PNG (*.png)</translation>
+        </message>
+        <message>
+            <source>Find and Replace</source>
+            <translation>Найти и заменить</translation>
+        </message>
+        <message>
+            <source>Find</source>
+            <translation>Найти</translation>
+        </message>
+        <message>
+            <source>Replace with</source>
+            <translation>Заменить на</translation>
+        </message>
+        <message>
+            <source>Find Next</source>
+            <translation>Найти далее</translation>
+        </message>
+        <message>
+            <source>Replace All</source>
+            <translation>Заменить все</translation>
+        </message>
+        <message>
+            <source>"%1" was not found</source>
+            <translation>«%1» не найдено</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replaced in %n cell(s)</source>
+            <translation>
+                <numerusform>Заменено в %n ячейке</numerusform>
+                <numerusform>Заменено в %n ячейках</numerusform>
+                <numerusform>Заменено в %n ячейках</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>Изменение расширением</translation>
+        </message>
+    </context>
+    <context>
         <name>SimpleTerminal</name>
         <message>
             <source>Stop (Ctrl+C)</source>
@@ -20873,6 +24397,425 @@ alice@example.com, bob@test.com
         <message>
             <source>Failed to start: %1</source>
             <translation>Ошибка запуска: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>SlideEditor</name>
+        <message>
+            <source>Edit Text</source>
+            <translation>Изменить текст</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>Перемещение</translation>
+        </message>
+        <message>
+            <source>Resize</source>
+            <translation>Изменить размер</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Удалить</translation>
+        </message>
+        <message>
+            <source>Title Slide</source>
+            <translation>Титульный слайд</translation>
+        </message>
+        <message>
+            <source>Title and Content</source>
+            <translation>Заголовок и объект</translation>
+        </message>
+        <message>
+            <source>Section Header</source>
+            <translation>Заголовок раздела</translation>
+        </message>
+        <message>
+            <source>Two Columns</source>
+            <translation>Две колонки</translation>
+        </message>
+        <message>
+            <source>Blank</source>
+            <translation>Пустой</translation>
+        </message>
+        <message>
+            <source>Rectangle</source>
+            <translation>Прямоугольник</translation>
+        </message>
+        <message>
+            <source>Rounded Rectangle</source>
+            <translation>Скруглённый прямоугольник</translation>
+        </message>
+        <message>
+            <source>Ellipse</source>
+            <translation>Эллипс</translation>
+        </message>
+        <message>
+            <source>Triangle</source>
+            <translation>Треугольник</translation>
+        </message>
+        <message>
+            <source>Diamond</source>
+            <translation>Ромб</translation>
+        </message>
+        <message>
+            <source>Hexagon</source>
+            <translation>Шестиугольник</translation>
+        </message>
+        <message>
+            <source>Arrow</source>
+            <translation>Стрелка</translation>
+        </message>
+        <message>
+            <source>Star</source>
+            <translation>Звезда</translation>
+        </message>
+        <message>
+            <source>Line</source>
+            <translation>Линия</translation>
+        </message>
+        <message>
+            <source>Light</source>
+            <translation>Светлый</translation>
+        </message>
+        <message>
+            <source>Dark</source>
+            <translation>Тёмная</translation>
+        </message>
+        <message>
+            <source>Ocean</source>
+            <translation>Океан</translation>
+        </message>
+        <message>
+            <source>Forest</source>
+            <translation>Лес</translation>
+        </message>
+        <message>
+            <source>Sunset</source>
+            <translation>Закат</translation>
+        </message>
+        <message>
+            <source>Monochrome</source>
+            <translation>Монохромные</translation>
+        </message>
+        <message>
+            <source>Speaker notes</source>
+            <translation>Заметки докладчика</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> пкс</translation>
+        </message>
+        <message>
+            <source> pt</source>
+            <translation> pt</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Нет</translation>
+        </message>
+        <message>
+            <source>Fade</source>
+            <translation>Затухание</translation>
+        </message>
+        <message>
+            <source>Push</source>
+            <translation>Push</translation>
+        </message>
+        <message>
+            <source>Wipe</source>
+            <translation>Шторка</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>Ширина</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>Высота</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>Поворот</translation>
+        </message>
+        <message>
+            <source>Text size</source>
+            <translation>Размер текста</translation>
+        </message>
+        <message>
+            <source>Fill Colour…</source>
+            <translation>Цвет заливки…</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>Заливка</translation>
+        </message>
+        <message>
+            <source>Line Colour…</source>
+            <translation>Цвет линии…</translation>
+        </message>
+        <message>
+            <source>Text Colour…</source>
+            <translation>Цвет текста…</translation>
+        </message>
+        <message>
+            <source>Text Colour</source>
+            <translation>Цвет текста</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>Жирный</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Слева</translation>
+        </message>
+        <message>
+            <source>Centre</source>
+            <translation>Центр</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Справа</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>Выровнять</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Сверху</translation>
+        </message>
+        <message>
+            <source>Middle</source>
+            <translation>Посередине</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Снизу</translation>
+        </message>
+        <message>
+            <source>Vertical</source>
+            <translation>Вертикально</translation>
+        </message>
+        <message>
+            <source>Bring to Front</source>
+            <translation>На передний план</translation>
+        </message>
+        <message>
+            <source>Send to Back</source>
+            <translation>На задний план</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>Дублировать</translation>
+        </message>
+        <message>
+            <source>Transition</source>
+            <translation>Переход</translation>
+        </message>
+        <message>
+            <source>Position</source>
+            <translation>Положение</translation>
+        </message>
+        <message>
+            <source>Text Size</source>
+            <translation>Размер текста</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>Примечания</translation>
+        </message>
+        <message>
+            <source>Move Slide</source>
+            <translation>Переместить слайд</translation>
+        </message>
+        <message>
+            <source>New Slide: %1</source>
+            <translation>Новый слайд: %1</translation>
+        </message>
+        <message>
+            <source>Duplicate Slide</source>
+            <translation>Дублировать слайд</translation>
+        </message>
+        <message>
+            <source>Delete Slide</source>
+            <translation>Удалить слайд</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Сохранить</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>Сохранить (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Экспорт</translation>
+        </message>
+        <message>
+            <source>PDF, pictures, outline</source>
+            <translation>PDF, изображения, структура</translation>
+        </message>
+        <message>
+            <source>PDF…</source>
+            <translation>PDF…</translation>
+        </message>
+        <message>
+            <source>Export PDF</source>
+            <translation>Экспорт PDF</translation>
+        </message>
+        <message>
+            <source>PDF (*.pdf)</source>
+            <translation>PDF (*.pdf)</translation>
+        </message>
+        <message>
+            <source>Slides as PNG Pictures…</source>
+            <translation>Слайды в изображения PNG…</translation>
+        </message>
+        <message>
+            <source>Outline as Markdown…</source>
+            <translation>Структура в Markdown…</translation>
+        </message>
+        <message>
+            <source>Export Outline</source>
+            <translation>Экспорт структуры</translation>
+        </message>
+        <message>
+            <source>Markdown (*.md)</source>
+            <translation>Markdown (*.md)</translation>
+        </message>
+        <message>
+            <source>PowerPoint (.pptx)…</source>
+            <translation>PowerPoint (.pptx)…</translation>
+        </message>
+        <message>
+            <source>Export PowerPoint</source>
+            <translation>Экспорт PowerPoint</translation>
+        </message>
+        <message>
+            <source>PowerPoint (*.pptx)</source>
+            <translation>PowerPoint (*.pptx)</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Отменить (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>Повторить (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>New Slide</source>
+            <translation>Новый слайд</translation>
+        </message>
+        <message>
+            <source>A new slide after this one (Ctrl+M)</source>
+            <translation>Новый слайд после этого (Ctrl+M)</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Текст</translation>
+        </message>
+        <message>
+            <source>A text box</source>
+            <translation>Текстовое поле</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>Форма</translation>
+        </message>
+        <message>
+            <source>Rectangles, ellipses, arrows…</source>
+            <translation>Прямоугольники, эллипсы, стрелки…</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>Изображение</translation>
+        </message>
+        <message>
+            <source>Insert a picture</source>
+            <translation>Вставить изображение</translation>
+        </message>
+        <message>
+            <source>Insert Picture</source>
+            <translation>Вставить изображение</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.jpeg *.gif *.bmp *.webp)</source>
+            <translation>Изображения (*.png *.jpg *.jpeg *.gif *.bmp *.webp)</translation>
+        </message>
+        <message>
+            <source>The picture could not be read</source>
+            <translation>Не удалось прочитать изображение</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Фон</translation>
+        </message>
+        <message>
+            <source>This slide's background colour</source>
+            <translation>Цвет фона этого слайда</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>Тема</translation>
+        </message>
+        <message>
+            <source>Colours for every slide</source>
+            <translation>Цвета для всех слайдов</translation>
+        </message>
+        <message>
+            <source>▶ Present</source>
+            <translation>▶ Показ</translation>
+        </message>
+        <message>
+            <source>Slide show from the start (F5); Shift+F5 from this slide</source>
+            <translation>Показ с начала (F5); Shift+F5 — с этого слайда</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Не удалось открыть %1: %2</translation>
+        </message>
+        <message>
+            <source>RYTE cannot write .%1 files: saving asks for a new file (PPTX keeps the most).</source>
+            <translation>RYTE не умеет записывать файлы .%1: при сохранении будет запрошен новый файл (PPTX сохраняет больше всего).</translation>
+        </message>
+        <message>
+            <source>Slide %1 of %2</source>
+            <translation>Слайд %1 из %2</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Вставка</translation>
+        </message>
+        <message>
+            <source>Export Slides as Pictures</source>
+            <translation>Экспорт слайдов в изображения</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n slide(s) saved as pictures</source>
+            <translation>
+                <numerusform>%n слайд сохранён как изображение</numerusform>
+                <numerusform>%n слайда сохранены как изображения</numerusform>
+                <numerusform>%n слайдов сохранено как изображения</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Save Presentation</source>
+            <translation>Сохранить презентацию</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>Изменение расширением</translation>
         </message>
     </context>
     <context>
@@ -23308,6 +27251,497 @@ Ctrl+Enter выполняет оператор под курсором (или �
         <message>
             <source>Could not save %1: %2</source>
             <translation>Не удалось сохранить %1: %2</translation>
+        </message>
+        <message>
+            <source>Run App</source>
+            <translation>Запустить приложение</translation>
+        </message>
+        <message>
+            <source>App Window</source>
+            <translation>Окно приложения</translation>
+        </message>
+        <message>
+            <source>Frameless (the app draws its own window)</source>
+            <translation>Без рамки (приложение рисует окно само)</translation>
+        </message>
+        <message>
+            <source>Own title bar with close and minimise (frameless)</source>
+            <translation>Свой заголовок с кнопками закрыть и свернуть (без рамки)</translation>
+        </message>
+        <message>
+            <source>Resizable</source>
+            <translation>Изменяемый размер</translation>
+        </message>
+        <message>
+            <source>Always on top</source>
+            <translation>Поверх всех окон</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> пкс</translation>
+        </message>
+        <message>
+            <source>Window opacity</source>
+            <translation>Непрозрачность окна</translation>
+        </message>
+        <message>
+            <source>Title bar colour</source>
+            <translation>Цвет заголовка окна</translation>
+        </message>
+        <message>
+            <source>Title text colour</source>
+            <translation>Цвет текста заголовка</translation>
+        </message>
+        <message>
+            <source>App Script</source>
+            <translation>Скрипт приложения</translation>
+        </message>
+        <message>
+            <source>JavaScript run when the app starts. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</source>
+            <translation>JavaScript, выполняемый при запуске приложения. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</translation>
+        </message>
+        <message>
+            <source>Click Script</source>
+            <translation>Скрипт щелчка</translation>
+        </message>
+        <message>
+            <source>Select an element first</source>
+            <translation>Сначала выберите элемент</translation>
+        </message>
+        <message>
+            <source>Click Script: %1</source>
+            <translation>Скрипт щелчка: %1</translation>
+        </message>
+        <message>
+            <source>JavaScript run when this element is clicked in the running app; `self` is its name. Example: app.setText("result", app.value("name") + "!")</source>
+            <translation>JavaScript, выполняемый при щелчке по элементу в запущенном приложении; `self` — его имя. Пример: app.setText("result", app.value("name") + "!")</translation>
+        </message>
+    </context>
+    <context>
+        <name>VideoEditor</name>
+        <message>
+            <source>Track</source>
+            <translation>Дорожка</translation>
+        </message>
+        <message>
+            <source>Move Clip</source>
+            <translation>Переместить клип</translation>
+        </message>
+        <message>
+            <source>Trim Clip</source>
+            <translation>Обрезать клип</translation>
+        </message>
+        <message>
+            <source>Close Gap Here</source>
+            <translation>Закрыть промежуток здесь</translation>
+        </message>
+        <message>
+            <source>Close Gap</source>
+            <translation>Закрыть промежуток</translation>
+        </message>
+        <message>
+            <source>Add Marker</source>
+            <translation>Добавить маркер</translation>
+        </message>
+        <message>
+            <source>Marker</source>
+            <translation>Маркер</translation>
+        </message>
+        <message>
+            <source>Media (double-click to add at the playhead)</source>
+            <translation>Медиа (двойной щелчок — добавить на позицию воспроизведения)</translation>
+        </message>
+        <message>
+            <source>Import…</source>
+            <translation>Импорт…</translation>
+        </message>
+        <message>
+            <source>Start (Home)</source>
+            <translation>Начало (Home)</translation>
+        </message>
+        <message>
+            <source>One frame back (←)</source>
+            <translation>На кадр назад (←)</translation>
+        </message>
+        <message>
+            <source>▶ Play</source>
+            <translation>▶ Воспроизвести</translation>
+        </message>
+        <message>
+            <source>Render a quick preview from the playhead and play it</source>
+            <translation>Быстро отрисовать просмотр с позиции и воспроизвести</translation>
+        </message>
+        <message>
+            <source>One frame forward (→)</source>
+            <translation>На кадр вперёд (→)</translation>
+        </message>
+        <message>
+            <source>End (End)</source>
+            <translation>Конец (End)</translation>
+        </message>
+        <message>
+            <source> s</source>
+            <translation> с</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> пкс</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Чёрно-белое</translation>
+        </message>
+        <message>
+            <source>Mute its sound</source>
+            <translation>Отключить звук</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Начало</translation>
+        </message>
+        <message>
+            <source>Source in</source>
+            <translation>Начало источника</translation>
+        </message>
+        <message>
+            <source>Source out</source>
+            <translation>Конец источника</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Скорость</translation>
+        </message>
+        <message>
+            <source>Volume</source>
+            <translation>Громкость</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>Непрозрачность</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Scale</source>
+            <translation>Масштаб</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>Поворот</translation>
+        </message>
+        <message>
+            <source>Fade in</source>
+            <translation>Появление</translation>
+        </message>
+        <message>
+            <source>Fade out</source>
+            <translation>Исчезновение</translation>
+        </message>
+        <message>
+            <source>Brightness</source>
+            <translation>Яркость</translation>
+        </message>
+        <message>
+            <source>Contrast</source>
+            <translation>Контраст</translation>
+        </message>
+        <message>
+            <source>Saturation</source>
+            <translation>Насыщенность</translation>
+        </message>
+        <message>
+            <source>Blur</source>
+            <translation>Размытие</translation>
+        </message>
+        <message>
+            <source>Title text</source>
+            <translation>Текст титра</translation>
+        </message>
+        <message>
+            <source>Title size</source>
+            <translation>Размер титра</translation>
+        </message>
+        <message>
+            <source>Colour…</source>
+            <translation>Цвет…</translation>
+        </message>
+        <message>
+            <source>Title / card colour</source>
+            <translation>Цвет титра / заставки</translation>
+        </message>
+        <message>
+            <source>Clip Properties</source>
+            <translation>Свойства клипа</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Цвет</translation>
+        </message>
+        <message>
+            <source>Split</source>
+            <translation>Разделить</translation>
+        </message>
+        <message>
+            <source>Delete Clip</source>
+            <translation>Удалить клип</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Сохранить</translation>
+        </message>
+        <message>
+            <source>Save the project (Ctrl+S)</source>
+            <translation>Сохранить проект (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Экспорт…</translation>
+        </message>
+        <message>
+            <source>Render MP4, WebM, GIF, MP3 or WAV</source>
+            <translation>Вывести в MP4, WebM, GIF, MP3 или WAV</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Отменить (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>Повторить (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Add video, sound and pictures to the media list</source>
+            <translation>Добавить видео, звук и изображения в список медиа</translation>
+        </message>
+        <message>
+            <source>Title</source>
+            <translation>Название</translation>
+        </message>
+        <message>
+            <source>A text title at the playhead</source>
+            <translation>Текстовый титр на позиции воспроизведения</translation>
+        </message>
+        <message>
+            <source>Colour Card</source>
+            <translation>Цветная заставка</translation>
+        </message>
+        <message>
+            <source>A plain colour at the playhead</source>
+            <translation>Сплошной цвет на позиции воспроизведения</translation>
+        </message>
+        <message>
+            <source>Split (S)</source>
+            <translation>Разделить (S)</translation>
+        </message>
+        <message>
+            <source>Cut the selected clip at the playhead</source>
+            <translation>Разрезать выделенный клип на позиции воспроизведения</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Удалить</translation>
+        </message>
+        <message>
+            <source>Remove the selected clip (Delete)</source>
+            <translation>Удалить выделенный клип (Delete)</translation>
+        </message>
+        <message>
+            <source>Tracks</source>
+            <translation>Дорожки</translation>
+        </message>
+        <message>
+            <source>Add tracks</source>
+            <translation>Добавить дорожки</translation>
+        </message>
+        <message>
+            <source>Add Video Track</source>
+            <translation>Добавить видеодорожку</translation>
+        </message>
+        <message>
+            <source>Add Track</source>
+            <translation>Добавить дорожку</translation>
+        </message>
+        <message>
+            <source>Add Audio Track</source>
+            <translation>Добавить аудиодорожку</translation>
+        </message>
+        <message>
+            <source>Project…</source>
+            <translation>Проект…</translation>
+        </message>
+        <message>
+            <source>Frame size, frame rate, background</source>
+            <translation>Размер кадра, частота кадров, фон</translation>
+        </message>
+        <message>
+            <source>Zoom to Fit</source>
+            <translation>Масштаб по размеру</translation>
+        </message>
+        <message>
+            <source>The whole timeline</source>
+            <translation>Вся шкала времени</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Не удалось открыть %1: %2</translation>
+        </message>
+        <message>
+            <source>The video editor renders with ffmpeg, which was not found. Install it (it must be on PATH) to see frames and export.</source>
+            <translation>Видеоредактор отрисовывает через ffmpeg, но он не найден. Установите его (должен быть в PATH), чтобы видеть кадры и экспортировать.</translation>
+        </message>
+        <message>
+            <source> (missing)</source>
+            <translation> (нет)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n clip(s)</source>
+            <translation>
+                <numerusform>%n клип</numerusform>
+                <numerusform>%n клипа</numerusform>
+                <numerusform>%n клипов</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>length %1</source>
+            <translation>длительность %1</translation>
+        </message>
+        <message>
+            <source>Import Media</source>
+            <translation>Импорт медиа</translation>
+        </message>
+        <message>
+            <source>Media (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.flac *.ogg *.m4a *.aac *.png *.jpg *.jpeg *.gif *.webp *.bmp);;All files (*)</source>
+            <translation>Медиа (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.flac *.ogg *.m4a *.aac *.png *.jpg *.jpeg *.gif *.webp *.bmp);;Все файлы (*)</translation>
+        </message>
+        <message>
+            <source>ffmpeg is needed to read media files</source>
+            <translation>Для чтения медиафайлов нужен ffmpeg</translation>
+        </message>
+        <message>
+            <source>Add Clip</source>
+            <translation>Добавить клип</translation>
+        </message>
+        <message>
+            <source>Add Title</source>
+            <translation>Добавить титр</translation>
+        </message>
+        <message>
+            <source>Add Colour Card</source>
+            <translation>Добавить цветную заставку</translation>
+        </message>
+        <message>
+            <source>ffmpeg not found</source>
+            <translation>ffmpeg не найден</translation>
+        </message>
+        <message>
+            <source>Preparing the preview…</source>
+            <translation>Подготовка просмотра…</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отмена</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Предпросмотр</translation>
+        </message>
+        <message>
+            <source>Preview rendered to %1 (this build cannot play video)</source>
+            <translation>Просмотр отрисован в %1 (эта сборка не воспроизводит видео)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Экспорт</translation>
+        </message>
+        <message>
+            <source>Exporting needs ffmpeg on PATH.</source>
+            <translation>Для экспорта нужен ffmpeg в PATH.</translation>
+        </message>
+        <message>
+            <source>Export Video</source>
+            <translation>Экспорт видео</translation>
+        </message>
+        <message>
+            <source>MP4 (H.264 + AAC)</source>
+            <translation>MP4 (H.264 + AAC)</translation>
+        </message>
+        <message>
+            <source>WebM (VP9 + Opus)</source>
+            <translation>WebM (VP9 + Opus)</translation>
+        </message>
+        <message>
+            <source>Animated GIF</source>
+            <translation>Анимированный GIF</translation>
+        </message>
+        <message>
+            <source>Sound only: MP3</source>
+            <translation>Только звук: MP3</translation>
+        </message>
+        <message>
+            <source>Sound only: WAV</source>
+            <translation>Только звук: WAV</translation>
+        </message>
+        <message>
+            <source>Project size (%1×%2)</source>
+            <translation>Размер проекта (%1×%2)</translation>
+        </message>
+        <message>
+            <source>CRF: lower is better quality and a larger file (18–28 is usual)</source>
+            <translation>CRF: меньше — выше качество и больше файл (обычно 18–28)</translation>
+        </message>
+        <message>
+            <source>Format</source>
+            <translation>Форматировать</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Размер</translation>
+        </message>
+        <message>
+            <source>Quality (CRF)</source>
+            <translation>Качество (CRF)</translation>
+        </message>
+        <message>
+            <source>Exporting %1…</source>
+            <translation>Экспорт %1…</translation>
+        </message>
+        <message>
+            <source>Exported %1</source>
+            <translation>%1 экспортирован</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>Ширина</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>Высота</translation>
+        </message>
+        <message>
+            <source>Frame rate</source>
+            <translation>Частота кадров</translation>
+        </message>
+        <message>
+            <source> fps</source>
+            <translation> кадр/с</translation>
+        </message>
+        <message>
+            <source>Project</source>
+            <translation>Проект</translation>
+        </message>
+        <message>
+            <source>Project Settings</source>
+            <translation>Настройки проекта</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>Изменение расширением</translation>
         </message>
     </context>
     <context>

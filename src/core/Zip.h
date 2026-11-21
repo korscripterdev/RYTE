@@ -38,4 +38,29 @@ private:
 	QList<Entry> m_entries;
 };
 
+// Writing ZIP files (DOCX, XLSX, PPTX, GLB-free packages): entries are deflated with Qt's zlib,
+// stored when that does not make them smaller. Names are kept in order, as Office wants
+// "[Content_Types].xml" first.
+class Writer
+{
+public:
+	void add(const QString &name, const QByteArray &data, bool compress = true);
+	QByteArray finish() const;
+	// Writes atomically (QSaveFile); false with `error` set when the file could not be written.
+	bool save(const QString &path, QString *error) const;
+
+private:
+	struct Item {
+		QByteArray name;
+		QByteArray data; // as stored
+		quint32 crc = 0;
+		quint32 size = 0;
+		quint16 method = 0;
+	};
+	QList<Item> m_items;
+};
+
+// Raw DEFLATE of `data` (RFC 1951), from qCompress without the zlib header and checksum.
+QByteArray deflate(const QByteArray &data);
+
 } // namespace Zip

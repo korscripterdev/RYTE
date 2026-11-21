@@ -10,6 +10,14 @@
 #include "core/Workspace.h"
 #include "project/RyProject.h"
 #include "office/Viewers.h"
+#include "office/DocumentEditor.h"
+#include "office/SheetEditor.h"
+#include "office/SlideEditor.h"
+#include "office/ModelEditor.h"
+#include "office/DrawingEditor.h"
+#include "media/AudioEditor.h"
+#include "media/VideoEditor.h"
+#include "studio/SceneEditor.h"
 #include "studio/FlowEditor.h"
 #include "studio/PixelEditor.h"
 #include "studio/UiDesigner.h"
@@ -959,6 +967,8 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 		svgAsk = mode != QLatin1String("image") && mode != QLatin1String("code");
 		svgAsImage = mode == QLatin1String("image");
 	}
+	// Off: documents, sheets, slides, 3D and CAD open read-only in the viewers.
+	const bool officeEdit = Settings::boolValue("office.openInEditor");
 	if (svgAsk) {
 		auto *notice = new OpenAsNotice(abs, m_activeGroup);
 		const auto choose = [this, notice](const QString &path, bool image) {
@@ -977,12 +987,20 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 		tab = search;
 	} else if (suffix == QLatin1String("ryui")) {
 		tab = wireUiDesigner(new UiDesigner(abs, m_activeGroup)); // Dev Studio
+	} else if (officeEdit && DocumentEditor::handles(abs)) {
+		tab = new DocumentEditor(abs, m_activeGroup); // Word, Hancom, OpenDocument: editable
+	} else if (officeEdit && SheetEditor::handles(abs)) {
+		tab = new SheetEditor(abs, m_activeGroup); // Excel: formulas, styles, charts
+	} else if (officeEdit && SlideEditor::handles(abs)) {
+		tab = new SlideEditor(abs, m_activeGroup); // PowerPoint: slides, shapes, slide show
 	} else if (OfficeViewer::handles(abs)) {
 		tab = new OfficeViewer(abs, m_activeGroup); // Word, Hancom, Excel, PowerPoint: read-only
+	} else if (officeEdit && ModelEditor::handles(abs)) {
+		tab = new ModelEditor(abs, m_activeGroup); // 3D: objects, transforms, GLB/OBJ/STL/PLY out
 	} else if (ModelViewer::handles(abs)) {
 		tab = new ModelViewer(abs, m_activeGroup);
-	} else if (suffix == QLatin1String("dxf")) {
-		tab = new DrawingViewer(abs, m_activeGroup);
+	} else if (officeEdit && DrawingEditor::handles(abs)) {
+		tab = new DrawingEditor(abs, m_activeGroup); // CAD: DXF, and DWG through a converter
 	} else if (suffix == QLatin1String("ryflow")) {
 		tab = new FlowEditor(abs, m_activeGroup); // Dev Studio: visual programs
 	} else if (suffix == QLatin1String("rypix")) {
@@ -995,6 +1013,12 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 	} else if (suffix == QLatin1String("pdf")) {
 		tab = new PdfViewer(abs, m_activeGroup);
 #endif
+	} else if (SceneEditor::handles(abs)) {
+		tab = new SceneEditor(abs, m_activeGroup); // Dev Studio: 2D games
+	} else if (VideoEditor::handles(abs)) {
+		tab = new VideoEditor(abs, m_activeGroup); // multi-track video projects
+	} else if (AudioEditor::handles(abs) && Settings::boolValue("audio.openInEditor")) {
+		tab = new AudioEditor(abs, m_activeGroup); // waveform and spectral editing
 #ifdef RYTE_HAS_MULTIMEDIA
 	} else if (Languages::isAudioFile(abs) || Languages::isVideoFile(abs)) {
 		tab = new MediaViewer(abs, Languages::isVideoFile(abs), m_activeGroup);
@@ -1076,6 +1100,7 @@ void MainWindow::addTab(EditorTab *tab, bool focus, QTabWidget *group)
 			keepTab(tab); // a preview tab you start editing stays
 		}
 		updateTabTitle(tab);
+		notifyStudioChanged(tab); // extensions watching Studio editors (edited, or saved)
 	});
 	if (focus) {
 		group->setCurrentIndex(index);

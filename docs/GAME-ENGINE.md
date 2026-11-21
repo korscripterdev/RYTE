@@ -1,0 +1,116 @@
+# RYTE's 2D game engine
+
+Dev Studio's game scenes (`.ryscene`) run on RYTE's own engine, `resources/engine/ryte-engine.js`.
+The same file runs in three places:
+
+- **in the editor** — `GameRuntime` (`src/studio/GameRuntime.{h,cpp}`) hosts it in `QJSEngine`
+  (Qt QML) for ▶ Play: input, a fixed-step update, the display list painted with `QPainter`, sounds;
+- **in exported games** — *Export HTML5…* writes one HTML page with the engine, the scene and every
+  picture and sound inlined, drawn on a `<canvas>`;
+- **in tests** — `tests/tst_game.cpp` loads scenes, steps frames and checks positions, variables
+  and collisions.
+
+The engine has no access to files or the network. Assets are read by the host, only from the
+scene's folder.
+
+## Scene file
+
+```json
+{
+  "formatVersion": 1, "name": "Level 1", "width": 960, "height": 540, "background": "#2a2f3a",
+  "gravity": [0, 1400],
+  "variables": { "score": 0, "lives": 3 },
+  "assets": { "images": { "hero": "hero.png" }, "sounds": { "coin": "coin.wav" } },
+  "templates": { "bullet": { "components": { … } } },
+  "entities": [ { "id": "player", "name": "Player", "x": 200, "y": 380, "tags": ["player"],
+                  "components": { … } } ]
+}
+```
+
+`x`, `y` are the entity's centre in pixels, y down. `"screen": true` keeps an entity fixed on the
+screen (a HUD) instead of in the world.
+
+## Components
+
+| component | fields |
+|---|---|
+| `shape` | `type` (`rect`, `circle`), `width`, `height` or `radius`, `color`, `round` |
+| `sprite` | `image` (asset name), `width`, `height`, `color` (tint), `flipX`, `frames` (a sheet: `cols`, `rows`, `count`, `fps`, `playing`) |
+| `text` | `text` (`{score}` shows a variable), `size`, `color`, `align` |
+| `body` | `type` (`dynamic` — falls and is pushed; `static` — solid; `kinematic` — moves by its speed only), `bounce`, `friction`, `gravityScale`, `drag`, `maxSpeed` |
+| `collider` | `type` (`box`, `circle`), `width`, `height` or `radius`, `trigger` (reports, does not block) |
+| `camera` | `follow`, `zoom`, `smooth` (0–1) |
+| `behaviors` | ready-made behaviours, below |
+| `events` | no-code events, below |
+| `script` | JavaScript, below |
+
+## Behaviours
+
+| `type` | does | fields |
+|---|---|---|
+| `platformer` | ←/→ or A/D run, ↑/W/Space jumps when on the ground | `speed`, `jump` |
+| `topdown` | arrows or WASD move in eight directions | `speed`, `turn` (face the way it moves) |
+| `rotate` | spins | `speed` (degrees a second) |
+| `move` | moves steadily | `vx`, `vy` |
+| `follow` | walks towards another entity | `target` (its name), `speed`, `distance` |
+| `wrap` | leaving one edge comes back on the other | — |
+| `destroyOffscreen` | removed when far outside the view | `margin` |
+| `blink` | blinks | `rate` |
+| `spawner` | creates a template every few seconds | `template`, `interval` |
+| `collectible` | touched by `by` (tag, default `player`): adds to a variable, plays a sound, disappears | `by`, `variable`, `amount`, `sound` |
+| `hurt` | touching `target` takes from a variable; at 0 the scene restarts | `target`, `variable`, `amount`, `restart` |
+
+## Events (no code)
+
+`components.events` is a list of `{ "when": …, "if": …, "do": [actions] }`.
+
+`when`: `start`, `update` (every frame), `key:ArrowUp` (pressed this frame), `keydown:a` (held),
+`collide` or `collide:enemy` (with a tag or name), `click`, `every:2` (seconds).
+`if` (optional) is an expression: numbers, `+ - * / %`, comparisons, `&& || !`, variables by name,
+`self.x`, `other.vy`, `Player.y` (an entity by name), `mouse.x`, `time`, `width`, `height`.
+
+Actions (`"action"`; `target` is `self` by default, or `other`, or another entity's name; numbers may
+be expressions):
+
+| action | fields |
+|---|---|
+| `setVar` / `addVar` | `name`, `value` |
+| `move` / `moveTo` | `dx`, `dy` / `x`, `y` |
+| `setVelocity` / `impulse` | `vx`, `vy` |
+| `rotate` | `degrees` |
+| `spawn` | `template`, `x`, `y`, `vx`, `vy` |
+| `destroy`, `show`, `hide` | — |
+| `setText` | `text` (`{score}` works) |
+| `playSound` | `sound` |
+| `changeScene` / `restart` | `scene` (another `.ryscene` of the folder) / — |
+| `log` | `text` |
+
+## Scripts
+
+`components.script` is JavaScript for one entity. It may define:
+
+```js
+function onStart(self, game) { }
+function onUpdate(self, game, dt) { self.x += 50 * dt; }
+function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
+function onKey(self, key, game) { }
+function onClick(self, game) { }
+```
+
+`game` offers `vars`, `time`, `width`, `height`, `camera`, `mouse`, `find(name)` (by name), `findAll(tag)`,
+`spawn(template, x, y)`, `destroy(entity)`, `key(k)` (held), `keyPressed(k)` (this frame),
+`playSound(name)`, `changeScene(name)`, `log(text)`. An entity has `x`, `y`, `vx`, `vy`,
+`rotation`, `visible`, `tags`, `grounded`, `state` (free for your data) and `components`.
+Errors appear in the editor's status line and the game keeps running.
+
+## Physics
+
+Axis-aligned boxes and circles; dynamic bodies get gravity (scene `gravity` × `gravityScale`),
+are pushed out of static and other dynamic bodies, and set `grounded` when standing on something.
+Triggers only report collisions. A frame's time step is capped at 0.1 s, so a slow machine slows the
+game down instead of letting things pass through walls.
+
+## Limits
+
+No rotated collision shapes, joints, tile maps, particles, audio mixing beyond playing sounds, or
+networking. The editor needs a build with Qt QML; without it scenes can be edited as data only.

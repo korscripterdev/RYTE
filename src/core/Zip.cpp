@@ -1,5 +1,7 @@
 #include "core/Zip.h"
 
+#include <QSaveFile>
+
 #include <QFile>
 #include <QtEndian>
 
@@ -438,6 +440,114 @@ QByteArray Archive::read(const QString &name, QString *error, qint64 maxEntryByt
 	}
 	*error = QStringLiteral("%1 is missing").arg(name);
 	return {};
+}
+
+QByteArray deflate(const QByteArray &data)
+{
+	// qCompress: 4-byte big-endian size, then a zlib stream (2-byte header, deflate, 4-byte Adler-32).
+	const QByteArray z = qCompress(data, 6);
+	if (z.size() < 4 + 2 + 4) {
+		return QByteArray();
+	}
+	return z.mid(6, z.size() - 6 - 4);
+}
+
+void Writer::add(const QString &name, const QByteArray &data, bool compress)
+{
+	Item item;
+	item.name = name.toUtf8();
+	item.crc = crc32(data);
+	item.size = quint32(data.size());
+	if (compress && data.size() > 64) {
+		const QByteArray d = deflate(data);
+		if (!d.isEmpty() && d.size() < data.size()) {
+			item.data = d;
+			item.method = 8;
+		}
+	}
+	if (item.method == 0) {
+		item.data = data;
+	}
+	m_items << item;
+}
+
+namespace {
+void put16(QByteArray &out, quint16 v)
+{
+	out.append(char(v & 0xff)).append(char(v >> 8));
+}
+void put32(QByteArray &out, quint32 v)
+{
+	put16(out, quint16(v & 0xffff));
+	put16(out, quint16(v >> 16));
+}
+} // namespace
+
+QByteArray Writer::finish() const
+{
+	// A fixed DOS time (1 January 2024) keeps the output the same for the same contents.
+	const quint16 time = 0;
+	const quint16 date = quint16(((2024 - 1980) << 9) | (1 << 5) | 1);
+	QByteArray out;
+	QByteArray central;
+	for (const Item &it : m_items) {
+		const quint32 offset = quint32(out.size());
+		put32(out, 0x04034b50);
+		put16(out, 20);
+		put16(out, 0x0800); // UTF-8 names
+		put16(out, it.method);
+		put16(out, time);
+		put16(out, date);
+		put32(out, it.crc);
+		put32(out, quint32(it.data.size()));
+		put32(out, it.size);
+		put16(out, quint16(it.name.size()));
+		put16(out, 0);
+		out += it.name;
+		out += it.data;
+
+		put32(central, 0x02014b50);
+		put16(central, 20);
+		put16(central, 20);
+		put16(central, 0x0800);
+		put16(central, it.method);
+		put16(central, time);
+		put16(central, date);
+		put32(central, it.crc);
+		put32(central, quint32(it.data.size()));
+		put32(central, it.size);
+		put16(central, quint16(it.name.size()));
+		put16(central, 0);
+		put16(central, 0);
+		put16(central, 0);
+		put16(central, 0);
+		put32(central, 0);
+		put32(central, offset);
+		central += it.name;
+	}
+	const quint32 centralOffset = quint32(out.size());
+	out += central;
+	put32(out, 0x06054b50);
+	put16(out, 0);
+	put16(out, 0);
+	put16(out, quint16(m_items.size()));
+	put16(out, quint16(m_items.size()));
+	put32(out, quint32(central.size()));
+	put32(out, centralOffset);
+	put16(out, 0);
+	return out;
+}
+
+bool Writer::save(const QString &path, QString *error) const
+{
+	QSaveFile file(path);
+	if (!file.open(QIODevice::WriteOnly) || file.write(finish()) < 0 || !file.commit()) {
+		if (error) {
+			*error = file.errorString();
+		}
+		return false;
+	}
+	return true;
 }
 
 } // namespace Zip

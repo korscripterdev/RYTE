@@ -342,6 +342,7 @@ void MainWindow::setupExtensions()
 	addCommand(menu, QT_TR_NOOP("Extensions: Open Extensions Folder"), QKeySequence(), [this] { runExtensionAction(QStringLiteral("openFolder")); }, QStringLiteral("folder"));
 
 	rebuildExtensionContributions();
+	connect(&ExtensionManager::instance(), &ExtensionManager::extensionsChanged, this, [this] { pruneStudioExtensions(); });
 }
 
 void MainWindow::showExtensionsPanel()
@@ -1185,6 +1186,13 @@ bool MainWindow::handleExtensionRequest(const QString &method, const QJsonObject
 	};
 	const QString ext = params.value(QStringLiteral("extension")).toString();
 	const QString path = params.value(QStringLiteral("path")).toString();
+
+	// ---- Studio editors (MainWindowStudioApi.cpp)
+	if (method.startsWith(QLatin1String("ryte/studio/"))) {
+		if (handleStudioRequest(method, params, reply)) {
+			return true;
+		}
+	}
 
 	// ---- commands
 	if (method == QLatin1String("ryte/command/execute")) {

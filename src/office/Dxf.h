@@ -46,4 +46,30 @@ QColor aciColor(int index, const QColor &foreground);
 // Draws in drawing units with y up: the caller's transform maps the bounds onto the device.
 void paint(QPainter &p, const Drawing &d, const QSet<QString> &hiddenLayers, const QColor &foreground, double pixelSize);
 
+// ---- Editing (DrawingEditor) ----
+// DXF R12 (AC1009, which every CAD program reads): layers with colours, LINE, CIRCLE, ARC,
+// POLYLINE, POINT and TEXT; ellipses become polylines.
+QByteArray write(const Drawing &d);
+// .dwg goes through the converter (see below); `dwgConverter` is the configured path or empty.
+bool save(const QString &path, const Drawing &d, QString *error, const QString &dwgConverter = QString());
+void updateBounds(Drawing &d);
+QRectF bounds(const Entity &e);
+double distance(const Entity &e, QPointF point); // to the nearest part of the shape
+void translate(Entity &e, QPointF delta);
+void rotate(Entity &e, QPointF origin, double degrees);
+void scale(Entity &e, QPointF origin, double factor);
+void mirror(Entity &e, QPointF a, QPointF b); // across the line a–b
+QList<QPointF> snapPoints(const Entity &e);  // ends, middles, centres, quadrants
+QString describe(const Entity &e);			 // "Line 12.5 long", for the status line
+// Polyline length and area (closed), circle circumference and area.
+double length(const Entity &e);
+double area(const Entity &e);
+
+// DWG (AutoCAD's own format) through a converter installed on the computer: the ODA File
+// Converter, or LibreDWG's dwg2dxf / dxf2dwg. `configured` is a path from the settings, tried first.
+QString dwgVersion(const QByteArray &head); // "AutoCAD 2018–2025" from "AC1032", empty when unknown
+QString findDwgConverter(const QString &configured, QString *kind); // empty when none; kind "oda" or "libredwg"
+bool dwgToDxf(const QString &dwg, const QString &dxf, const QString &configured, QString *error);
+bool dxfToDwg(const QString &dxf, const QString &dwg, const QString &configured, QString *error);
+
 } // namespace Dxf

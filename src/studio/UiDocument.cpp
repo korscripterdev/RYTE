@@ -111,7 +111,8 @@ QByteArray toJson(const Document &doc)
 	}
 	return QJsonDocument(QJsonObject { { QStringLiteral("formatVersion"), kFormatVersion }, { QStringLiteral("title"), doc.title },
 							 { QStringLiteral("width"), doc.width }, { QStringLiteral("height"), doc.height },
-							 { QStringLiteral("background"), colorText(doc.background) }, { QStringLiteral("elements"), elements } })
+							 { QStringLiteral("background"), colorText(doc.background) }, { QStringLiteral("elements"), elements },
+							 { QStringLiteral("window"), doc.window }, { QStringLiteral("script"), doc.script } })
 		.toJson(QJsonDocument::Indented);
 }
 
@@ -137,6 +138,8 @@ bool fromJson(const QByteArray &json, Document *out, QString *error)
 	doc.width = qBound(64, o.value(QStringLiteral("width")).toInt(doc.width), 8192);
 	doc.height = qBound(64, o.value(QStringLiteral("height")).toInt(doc.height), 8192);
 	doc.background = colorFrom(o.value(QStringLiteral("background")), doc.background);
+	doc.window = o.value(QStringLiteral("window")).toObject();
+	doc.script = o.value(QStringLiteral("script")).toString().left(512 * 1024);
 	for (const QJsonValue &v : o.value(QStringLiteral("elements")).toArray()) {
 		Element e;
 		if (doc.elements.size() < 5000 && elementFromJson(v.toObject(), &e)) {
@@ -160,7 +163,8 @@ QJsonObject elementToJson(const Element &e)
 		{ QStringLiteral("gradientAngle"), e.gradientAngle }, { QStringLiteral("shadowBlur"), e.shadowBlur },
 		{ QStringLiteral("shadowColor"), colorText(e.shadowColor) }, { QStringLiteral("shadowY"), e.shadowY },
 		{ QStringLiteral("anchorX"), e.anchorX }, { QStringLiteral("anchorY"), e.anchorY }, { QStringLiteral("parent"), e.parentId },
-		{ QStringLiteral("layout"), e.layout }, { QStringLiteral("gap"), e.gap }, { QStringLiteral("padding"), e.padding }, { QStringLiteral("link"), e.link } };
+		{ QStringLiteral("layout"), e.layout }, { QStringLiteral("gap"), e.gap }, { QStringLiteral("padding"), e.padding }, { QStringLiteral("link"), e.link },
+		{ QStringLiteral("onClick"), e.onClick } };
 }
 
 bool elementFromJson(const QJsonObject &j, Element *out)
@@ -212,6 +216,7 @@ bool elementFromJson(const QJsonObject &j, Element *out)
 	const QString link = j.value(QStringLiteral("link")).toString();
 	static const QRegularExpression safeName(QStringLiteral("^[^/\\\\:*?\"<>|]{1,100}$"));
 	e.link = safeName.match(link).hasMatch() && !link.startsWith(QLatin1Char('.')) ? link : QString();
+	e.onClick = j.value(QStringLiteral("onClick")).toString().left(64 * 1024);
 	*out = e;
 	return true;
 }

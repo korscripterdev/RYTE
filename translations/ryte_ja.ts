@@ -898,6 +898,17 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>AppRunner</name>
+        <message>
+            <source>The screen "%1" could not be opened</source>
+            <translation>画面「%1」を開けませんでした</translation>
+        </message>
+        <message>
+            <source>Script error in %1: %2</source>
+            <translation>%1 のスクリプトエラー: %2</translation>
+        </message>
+    </context>
+    <context>
         <name>AssetCheck</name>
         <message>
             <source>Image is %1, over the %2 recommended for mobile and the web</source>
@@ -930,6 +941,637 @@ Undo them anyway?</source>
         <message>
             <source>%1: %2×%3, %4 → %5×%6, %7 (original kept in %8)</source>
             <translation>%1: %2×%3、%4 → %5×%6、%7 (元のファイルは %8 に保存)</translation>
+        </message>
+    </context>
+    <context>
+        <name>AudioEditor</name>
+        <message>
+            <source>No sound output device</source>
+            <translation>サウンド出力デバイスがありません</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no sound playback (Qt Multimedia)</source>
+            <translation>この RYTE ビルドには音声再生 (Qt Multimedia) がありません</translation>
+        </message>
+        <message>
+            <source>No sound yet: record, generate a tone or paste</source>
+            <translation>まだ音がありません: 録音、トーン生成、または貼り付け</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>切り取り</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>貼り付け</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>削除</translation>
+        </message>
+        <message>
+            <source>Marker %1</source>
+            <translation>マーカー %1</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>保存 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>書き出し</translation>
+        </message>
+        <message>
+            <source>WAV, MP3, FLAC, OGG, M4A…</source>
+            <translation>WAV, MP3, FLAC, OGG, M4A…</translation>
+        </message>
+        <message>
+            <source>Export Sound</source>
+            <translation>サウンドを書き出す</translation>
+        </message>
+        <message>
+            <source>WAV 16-bit (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;Opus (*.opus);;AAC (*.m4a)</source>
+            <translation>WAV 16 ビット (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;Opus (*.opus);;AAC (*.m4a)</translation>
+        </message>
+        <message>
+            <source>▶ Play</source>
+            <translation>▶ 再生</translation>
+        </message>
+        <message>
+            <source>Play the selection, or from the playhead (Space)</source>
+            <translation>選択範囲または再生ヘッドから再生 (Space)</translation>
+        </message>
+        <message>
+            <source>■ Stop</source>
+            <translation>■ 停止</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>ループ</translation>
+        </message>
+        <message>
+            <source>Repeat the selection</source>
+            <translation>選択範囲を繰り返す</translation>
+        </message>
+        <message>
+            <source>● Record</source>
+            <translation>● 録音</translation>
+        </message>
+        <message>
+            <source>Record from the microphone at the playhead (click again to stop)</source>
+            <translation>再生ヘッド位置からマイク録音 (もう一度クリックで停止)</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>編集</translation>
+        </message>
+        <message>
+            <source>Cut, paste, trim, silence</source>
+            <translation>切り取り、貼り付け、トリム、無音</translation>
+        </message>
+        <message>
+            <source>Trim to Selection</source>
+            <translation>選択範囲にトリム</translation>
+        </message>
+        <message>
+            <source>Trim</source>
+            <translation>切り出し</translation>
+        </message>
+        <message>
+            <source>Mix Paste</source>
+            <translation>ミックスして貼り付け</translation>
+        </message>
+        <message>
+            <source>Silence</source>
+            <translation>無音</translation>
+        </message>
+        <message>
+            <source>Insert Silence…</source>
+            <translation>無音を挿入…</translation>
+        </message>
+        <message>
+            <source>Insert Silence</source>
+            <translation>無音を挿入</translation>
+        </message>
+        <message>
+            <source>Seconds</source>
+            <translation>秒</translation>
+        </message>
+        <message>
+            <source>Add Marker (M)</source>
+            <translation>マーカーを追加 (M)</translation>
+        </message>
+        <message>
+            <source>Clear Markers</source>
+            <translation>マーカーをクリア</translation>
+        </message>
+        <message>
+            <source>Effects</source>
+            <translation>エフェクト</translation>
+        </message>
+        <message>
+            <source>Applied to the selection, or to everything</source>
+            <translation>選択範囲に、なければ全体に適用</translation>
+        </message>
+        <message>
+            <source>Amplify…</source>
+            <translation>増幅…</translation>
+        </message>
+        <message>
+            <source>Amplify</source>
+            <translation>増幅</translation>
+        </message>
+        <message>
+            <source>Gain (dB)</source>
+            <translation>ゲイン (dB)</translation>
+        </message>
+        <message>
+            <source>Normalize…</source>
+            <translation>ノーマライズ…</translation>
+        </message>
+        <message>
+            <source>Normalize</source>
+            <translation>ノーマライズ</translation>
+        </message>
+        <message>
+            <source>Peak level (dBFS)</source>
+            <translation>ピークレベル (dBFS)</translation>
+        </message>
+        <message>
+            <source>Use loudness (RMS) instead of peak: 1 = yes</source>
+            <translation>ピークの代わりにラウドネス (RMS) を使う: 1 = はい</translation>
+        </message>
+        <message>
+            <source>Fade In</source>
+            <translation>フェードイン</translation>
+        </message>
+        <message>
+            <source>Fade Out</source>
+            <translation>フェードアウト</translation>
+        </message>
+        <message>
+            <source>Reverse</source>
+            <translation>逆再生</translation>
+        </message>
+        <message>
+            <source>Invert</source>
+            <translation>反転</translation>
+        </message>
+        <message>
+            <source>Remove DC Offset</source>
+            <translation>DC オフセットを除去</translation>
+        </message>
+        <message>
+            <source>Parametric EQ…</source>
+            <translation>パラメトリック EQ…</translation>
+        </message>
+        <message>
+            <source>Compressor…</source>
+            <translation>コンプレッサー…</translation>
+        </message>
+        <message>
+            <source>Compressor</source>
+            <translation>コンプレッサー</translation>
+        </message>
+        <message>
+            <source>Threshold (dB)</source>
+            <translation>しきい値 (dB)</translation>
+        </message>
+        <message>
+            <source>Ratio</source>
+            <translation>レシオ</translation>
+        </message>
+        <message>
+            <source>Attack (ms)</source>
+            <translation>アタック (ms)</translation>
+        </message>
+        <message>
+            <source>Release (ms)</source>
+            <translation>リリース (ms)</translation>
+        </message>
+        <message>
+            <source>Make-up gain (dB)</source>
+            <translation>メイクアップゲイン (dB)</translation>
+        </message>
+        <message>
+            <source>Knee (dB)</source>
+            <translation>ニー (dB)</translation>
+        </message>
+        <message>
+            <source>Hard Limiter…</source>
+            <translation>ハードリミッター…</translation>
+        </message>
+        <message>
+            <source>Hard Limiter</source>
+            <translation>ハードリミッター</translation>
+        </message>
+        <message>
+            <source>Ceiling (dBFS)</source>
+            <translation>上限 (dBFS)</translation>
+        </message>
+        <message>
+            <source>Noise Gate…</source>
+            <translation>ノイズゲート…</translation>
+        </message>
+        <message>
+            <source>Noise Gate</source>
+            <translation>ノイズゲート</translation>
+        </message>
+        <message>
+            <source>Hold (ms)</source>
+            <translation>ホールド (ms)</translation>
+        </message>
+        <message>
+            <source>Capture Noise Print</source>
+            <translation>ノイズプリントを取得</translation>
+        </message>
+        <message>
+            <source>Select a part that is only noise first</source>
+            <translation>先にノイズだけの部分を選択してください</translation>
+        </message>
+        <message>
+            <source>Noise print captured (%1)</source>
+            <translation>ノイズプリントを取得しました (%1)</translation>
+        </message>
+        <message>
+            <source>Select at least 0.1 seconds of noise</source>
+            <translation>ノイズを 0.1 秒以上選択してください</translation>
+        </message>
+        <message>
+            <source>Noise Reduction…</source>
+            <translation>ノイズリダクション…</translation>
+        </message>
+        <message>
+            <source>Capture a noise print first (select only noise, then Effects › Capture Noise Print)</source>
+            <translation>先にノイズプリントを取得してください (ノイズだけを選択し、エフェクト › ノイズプリントを取得)</translation>
+        </message>
+        <message>
+            <source>Noise Reduction</source>
+            <translation>ノイズリダクション</translation>
+        </message>
+        <message>
+            <source>Reduction (dB)</source>
+            <translation>低減量 (dB)</translation>
+        </message>
+        <message>
+            <source>Sensitivity</source>
+            <translation>感度</translation>
+        </message>
+        <message>
+            <source>Reverb…</source>
+            <translation>リバーブ…</translation>
+        </message>
+        <message>
+            <source>Reverb</source>
+            <translation>リバーブ</translation>
+        </message>
+        <message>
+            <source>Room size</source>
+            <translation>ルームサイズ</translation>
+        </message>
+        <message>
+            <source>Damping</source>
+            <translation>ダンピング</translation>
+        </message>
+        <message>
+            <source>Wet</source>
+            <translation>ウェット</translation>
+        </message>
+        <message>
+            <source>Dry</source>
+            <translation>ドライ</translation>
+        </message>
+        <message>
+            <source>Stereo width</source>
+            <translation>ステレオ幅</translation>
+        </message>
+        <message>
+            <source>Echo…</source>
+            <translation>エコー…</translation>
+        </message>
+        <message>
+            <source>Echo</source>
+            <translation>エコー</translation>
+        </message>
+        <message>
+            <source>Delay (ms)</source>
+            <translation>ディレイ (ms)</translation>
+        </message>
+        <message>
+            <source>Feedback</source>
+            <translation>フィードバック</translation>
+        </message>
+        <message>
+            <source>Mix</source>
+            <translation>ミックス</translation>
+        </message>
+        <message>
+            <source>Change Speed…</source>
+            <translation>速度を変更…</translation>
+        </message>
+        <message>
+            <source>Change Speed</source>
+            <translation>速度を変更</translation>
+        </message>
+        <message>
+            <source>Speed (×, pitch follows)</source>
+            <translation>速度 (×、ピッチも変わる)</translation>
+        </message>
+        <message>
+            <source>Stretch Time…</source>
+            <translation>タイムストレッチ…</translation>
+        </message>
+        <message>
+            <source>Stretch Time</source>
+            <translation>タイムストレッチ</translation>
+        </message>
+        <message>
+            <source>Length (×, pitch stays)</source>
+            <translation>長さ (×、ピッチ維持)</translation>
+        </message>
+        <message>
+            <source>Shift Pitch…</source>
+            <translation>ピッチを変更…</translation>
+        </message>
+        <message>
+            <source>Shift Pitch</source>
+            <translation>ピッチを変更</translation>
+        </message>
+        <message>
+            <source>Semitones (length stays)</source>
+            <translation>半音 (長さ維持)</translation>
+        </message>
+        <message>
+            <source>Pan…</source>
+            <translation>パン…</translation>
+        </message>
+        <message>
+            <source>Pan</source>
+            <translation>パン</translation>
+        </message>
+        <message>
+            <source>Position (-1 left … 1 right)</source>
+            <translation>位置 (-1 左 … 1 右)</translation>
+        </message>
+        <message>
+            <source>Convert to Mono</source>
+            <translation>モノラルに変換</translation>
+        </message>
+        <message>
+            <source>Swap Channels</source>
+            <translation>チャンネルを入れ替え</translation>
+        </message>
+        <message>
+            <source>Convert Sample Rate…</source>
+            <translation>サンプルレートを変換…</translation>
+        </message>
+        <message>
+            <source>Convert Sample Rate</source>
+            <translation>サンプルレートを変換</translation>
+        </message>
+        <message>
+            <source>New rate (Hz)</source>
+            <translation>新しいサンプルレート (Hz)</translation>
+        </message>
+        <message>
+            <source>Generate</source>
+            <translation>生成</translation>
+        </message>
+        <message>
+            <source>Tones, noise, silence</source>
+            <translation>トーン、ノイズ、無音</translation>
+        </message>
+        <message>
+            <source>Tone or Noise…</source>
+            <translation>トーンまたはノイズ…</translation>
+        </message>
+        <message>
+            <source>Analyze</source>
+            <translation>分析</translation>
+        </message>
+        <message>
+            <source>Levels, loudness, frequencies</source>
+            <translation>レベル、ラウドネス、周波数</translation>
+        </message>
+        <message>
+            <source>Statistics and Loudness</source>
+            <translation>統計とラウドネス</translation>
+        </message>
+        <message>
+            <source>Frequency Analysis</source>
+            <translation>周波数分析</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>表示</translation>
+        </message>
+        <message>
+            <source>Zoom, waveform or spectrum</source>
+            <translation>ズーム、波形またはスペクトル</translation>
+        </message>
+        <message>
+            <source>Zoom In</source>
+            <translation>拡大</translation>
+        </message>
+        <message>
+            <source>Zoom Out</source>
+            <translation>縮小</translation>
+        </message>
+        <message>
+            <source>Zoom to Selection</source>
+            <translation>選択範囲にズーム</translation>
+        </message>
+        <message>
+            <source>Whole Sound</source>
+            <translation>音声全体</translation>
+        </message>
+        <message>
+            <source>Waveform / Spectral Frequency Display</source>
+            <translation>波形 / スペクトル周波数表示</translation>
+        </message>
+        <message>
+            <source>New Sound</source>
+            <translation>新しいサウンド</translation>
+        </message>
+        <message>
+            <source>Opening this format needs ffmpeg (install it and RYTE finds it on PATH); WAV files open without it.</source>
+            <translation>この形式を開くには ffmpeg が必要です (インストールすると RYTE が PATH から見つけます)。WAV はなくても開けます。</translation>
+        </message>
+        <message>
+            <source>The sound is too long to edit in memory</source>
+            <translation>音声が長すぎてメモリ上で編集できません</translation>
+        </message>
+        <message>
+            <source>ffmpeg could not decode the file</source>
+            <translation>ffmpeg がファイルをデコードできませんでした</translation>
+        </message>
+        <message>
+            <source>Saving .%1 needs ffmpeg; WAV saves without it.</source>
+            <translation>.%1 の保存には ffmpeg が必要です。WAV はなくても保存できます。</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>%1 に書き込めませんでした</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1 を開けませんでした: %2</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 Hz · %n channel(s)</source>
+            <translation>
+                <numerusform>%1 Hz · %n チャンネル</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>length %1</source>
+            <translation>長さ %1</translation>
+        </message>
+        <message>
+            <source>playhead %1</source>
+            <translation>再生ヘッド %1</translation>
+        </message>
+        <message>
+            <source>selection %1 – %2 (%3)</source>
+            <translation>選択 %1 – %2 (%3)</translation>
+        </message>
+        <message>
+            <source>Record</source>
+            <translation>レコード</translation>
+        </message>
+        <message>
+            <source>Recorded %1</source>
+            <translation>%1 録音しました</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>マイクが見つかりません</translation>
+        </message>
+        <message>
+            <source>The microphone could not be opened (check the system's privacy settings)</source>
+            <translation>マイクを開けませんでした (システムのプライバシー設定を確認してください)</translation>
+        </message>
+        <message>
+            <source>Recording… click Record again to stop</source>
+            <translation>録音中… もう一度「録音」をクリックで停止</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no sound recording (Qt Multimedia)</source>
+            <translation>この RYTE ビルドには録音機能 (Qt Multimedia) がありません</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>プレビュー</translation>
+        </message>
+        <message>
+            <source>Parametric EQ</source>
+            <translation>パラメトリック EQ</translation>
+        </message>
+        <message>
+            <source>Low shelf</source>
+            <translation>ローシェルフ</translation>
+        </message>
+        <message>
+            <source>Peak</source>
+            <translation>ピーク</translation>
+        </message>
+        <message>
+            <source>High shelf</source>
+            <translation>ハイシェルフ</translation>
+        </message>
+        <message>
+            <source>Low pass</source>
+            <translation>ローパス</translation>
+        </message>
+        <message>
+            <source>High pass</source>
+            <translation>ハイパス</translation>
+        </message>
+        <message>
+            <source>Notch</source>
+            <translation>ノッチ</translation>
+        </message>
+        <message>
+            <source>Statistics</source>
+            <translation>統計</translation>
+        </message>
+        <message>
+            <source>Peak: %1 dBFS
+RMS: %2 dBFS
+Integrated loudness: %3 LUFS
+DC offset: %4 %
+Clipped samples: %5
+Length: %6</source>
+            <translation>ピーク: %1 dBFS
+RMS: %2 dBFS
+統合ラウドネス: %3 LUFS
+DC オフセット: %4 %
+クリップしたサンプル: %5
+長さ: %6</translation>
+        </message>
+        <message>
+            <source>Sine</source>
+            <translation>サイン波</translation>
+        </message>
+        <message>
+            <source>Square</source>
+            <translation>矩形波</translation>
+        </message>
+        <message>
+            <source>Triangle</source>
+            <translation>三角波</translation>
+        </message>
+        <message>
+            <source>Sawtooth</source>
+            <translation>のこぎり波</translation>
+        </message>
+        <message>
+            <source>White noise</source>
+            <translation>ホワイトノイズ</translation>
+        </message>
+        <message>
+            <source>Pink noise</source>
+            <translation>ピンクノイズ</translation>
+        </message>
+        <message>
+            <source> s</source>
+            <translation> 秒</translation>
+        </message>
+        <message>
+            <source>Waveform</source>
+            <translation>波形</translation>
+        </message>
+        <message>
+            <source>Frequency</source>
+            <translation>周波数</translation>
+        </message>
+        <message>
+            <source>Level</source>
+            <translation>レベル</translation>
+        </message>
+        <message>
+            <source>Length</source>
+            <translation>長さ</translation>
+        </message>
+        <message>
+            <source>Save Sound</source>
+            <translation>サウンドを保存</translation>
+        </message>
+        <message>
+            <source>WAV (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;AAC (*.m4a)</source>
+            <translation>WAV (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;AAC (*.m4a)</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>拡張機能による変更</translation>
         </message>
     </context>
     <context>
@@ -2258,6 +2900,850 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>DocumentEditor</name>
+        <message>
+            <source>Normal</source>
+            <translation>標準</translation>
+        </message>
+        <message>
+            <source>Title</source>
+            <translation>タイトル</translation>
+        </message>
+        <message>
+            <source>Quote</source>
+            <translation>引用</translation>
+        </message>
+        <message>
+            <source>Code</source>
+            <translation>コード</translation>
+        </message>
+        <message>
+            <source>Heading %1</source>
+            <translation>見出し %1</translation>
+        </message>
+        <message>
+            <source>Find</source>
+            <translation>検索</translation>
+        </message>
+        <message>
+            <source>Replace with</source>
+            <translation>置換後</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>次へ</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>前へ</translation>
+        </message>
+        <message>
+            <source>Replace</source>
+            <translation>置換</translation>
+        </message>
+        <message>
+            <source>Replace All</source>
+            <translation>すべて置換</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>保存 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>書き出し</translation>
+        </message>
+        <message>
+            <source>Save a copy as another format</source>
+            <translation>別の形式でコピーを保存</translation>
+        </message>
+        <message>
+            <source>Word Document (.docx)…</source>
+            <translation>Word 文書 (.docx)…</translation>
+        </message>
+        <message>
+            <source>PDF…</source>
+            <translation>PDF…</translation>
+        </message>
+        <message>
+            <source>Export PDF</source>
+            <translation>PDF を書き出す</translation>
+        </message>
+        <message>
+            <source>PDF (*.pdf)</source>
+            <translation>PDF (*.pdf)</translation>
+        </message>
+        <message>
+            <source>Other Formats…</source>
+            <translation>その他の形式…</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>元に戻す (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>やり直し (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Paragraph style</source>
+            <translation>段落スタイル</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>フォント</translation>
+        </message>
+        <message>
+            <source>Font size (points)</source>
+            <translation>フォントサイズ (ポイント)</translation>
+        </message>
+        <message>
+            <source>Bold (Ctrl+B)</source>
+            <translation>太字 (Ctrl+B)</translation>
+        </message>
+        <message>
+            <source>Italic (Ctrl+I)</source>
+            <translation>斜体 (Ctrl+I)</translation>
+        </message>
+        <message>
+            <source>Underline (Ctrl+U)</source>
+            <translation>下線 (Ctrl+U)</translation>
+        </message>
+        <message>
+            <source>Strikethrough</source>
+            <translation>取り消し線</translation>
+        </message>
+        <message>
+            <source>Color</source>
+            <translation>色</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>文字の色</translation>
+        </message>
+        <message>
+            <source>Text Colour</source>
+            <translation>文字の色</translation>
+        </message>
+        <message>
+            <source>Highlight</source>
+            <translation>蛍光ペン</translation>
+        </message>
+        <message>
+            <source>Highlight colour (cancel to remove)</source>
+            <translation>蛍光ペンの色 (キャンセルで解除)</translation>
+        </message>
+        <message>
+            <source>Aa</source>
+            <translation>あ</translation>
+        </message>
+        <message>
+            <source>More text formatting</source>
+            <translation>その他の文字書式</translation>
+        </message>
+        <message>
+            <source>Superscript</source>
+            <translation>上付き</translation>
+        </message>
+        <message>
+            <source>Subscript</source>
+            <translation>下付き</translation>
+        </message>
+        <message>
+            <source>UPPERCASE</source>
+            <translation>大文字</translation>
+        </message>
+        <message>
+            <source>lowercase</source>
+            <translation>小文字</translation>
+        </message>
+        <message>
+            <source>Clear Formatting</source>
+            <translation>書式をクリア</translation>
+        </message>
+        <message>
+            <source>Align left</source>
+            <translation>左揃え</translation>
+        </message>
+        <message>
+            <source>Centre</source>
+            <translation>中央</translation>
+        </message>
+        <message>
+            <source>Align right</source>
+            <translation>右揃え</translation>
+        </message>
+        <message>
+            <source>Justify</source>
+            <translation>両端揃え</translation>
+        </message>
+        <message>
+            <source>Lists</source>
+            <translation>リスト</translation>
+        </message>
+        <message>
+            <source>Bulleted and numbered lists</source>
+            <translation>箇条書きと段落番号</translation>
+        </message>
+        <message>
+            <source>Bullets •</source>
+            <translation>箇条書き •</translation>
+        </message>
+        <message>
+            <source>Bullets ◦</source>
+            <translation>箇条書き ◦</translation>
+        </message>
+        <message>
+            <source>Bullets ▪</source>
+            <translation>箇条書き ▪</translation>
+        </message>
+        <message>
+            <source>Numbers 1. 2. 3.</source>
+            <translation>番号 1. 2. 3.</translation>
+        </message>
+        <message>
+            <source>Letters a. b. c.</source>
+            <translation>英小文字 a. b. c.</translation>
+        </message>
+        <message>
+            <source>Letters A. B. C.</source>
+            <translation>英大文字 A. B. C.</translation>
+        </message>
+        <message>
+            <source>Roman i. ii. iii.</source>
+            <translation>ローマ数字 i. ii. iii.</translation>
+        </message>
+        <message>
+            <source>No List</source>
+            <translation>リストなし</translation>
+        </message>
+        <message>
+            <source>Decrease indent</source>
+            <translation>インデントを減らす</translation>
+        </message>
+        <message>
+            <source>Increase indent</source>
+            <translation>インデントを増やす</translation>
+        </message>
+        <message>
+            <source>Spacing</source>
+            <translation>間隔</translation>
+        </message>
+        <message>
+            <source>Line spacing</source>
+            <translation>行間</translation>
+        </message>
+        <message>
+            <source>Space Before and After…</source>
+            <translation>段落前後の間隔…</translation>
+        </message>
+        <message>
+            <source>Before</source>
+            <translation>前</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>After</source>
+            <translation>後</translation>
+        </message>
+        <message>
+            <source>Paragraph Spacing</source>
+            <translation>段落の間隔</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>挿入</translation>
+        </message>
+        <message>
+            <source>Insert a table, picture, link…</source>
+            <translation>表、画像、リンクなどを挿入…</translation>
+        </message>
+        <message>
+            <source>Table…</source>
+            <translation>表…</translation>
+        </message>
+        <message>
+            <source>Picture…</source>
+            <translation>画像…</translation>
+        </message>
+        <message>
+            <source>Link…</source>
+            <translation>リンク…</translation>
+        </message>
+        <message>
+            <source>Page Break</source>
+            <translation>改ページ</translation>
+        </message>
+        <message>
+            <source>Horizontal Line</source>
+            <translation>水平線</translation>
+        </message>
+        <message>
+            <source>Date and Time</source>
+            <translation>日付と時刻</translation>
+        </message>
+        <message>
+            <source>Special Character…</source>
+            <translation>特殊文字…</translation>
+        </message>
+        <message>
+            <source>Special Character</source>
+            <translation>特殊文字</translation>
+        </message>
+        <message>
+            <source>Character</source>
+            <translation>文字</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>表</translation>
+        </message>
+        <message>
+            <source>Rows, columns and cells of the table at the cursor</source>
+            <translation>カーソル位置の表の行・列・セル</translation>
+        </message>
+        <message>
+            <source>Insert Row Above</source>
+            <translation>上に行を挿入</translation>
+        </message>
+        <message>
+            <source>Insert Row Below</source>
+            <translation>下に行を挿入</translation>
+        </message>
+        <message>
+            <source>Insert Column Left</source>
+            <translation>左に列を挿入</translation>
+        </message>
+        <message>
+            <source>Insert Column Right</source>
+            <translation>右に列を挿入</translation>
+        </message>
+        <message>
+            <source>Delete Row</source>
+            <translation>行を削除</translation>
+        </message>
+        <message>
+            <source>Delete Column</source>
+            <translation>列を削除</translation>
+        </message>
+        <message>
+            <source>Delete Table</source>
+            <translation>表を削除</translation>
+        </message>
+        <message>
+            <source>Merge Cells</source>
+            <translation>セルを結合</translation>
+        </message>
+        <message>
+            <source>Split Cell</source>
+            <translation>セルを分割</translation>
+        </message>
+        <message>
+            <source>Cell Colour…</source>
+            <translation>セルの色…</translation>
+        </message>
+        <message>
+            <source>Find and replace (Ctrl+F)</source>
+            <translation>検索と置換 (Ctrl+F)</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1 を開けませんでした: %2</translation>
+        </message>
+        <message>
+            <source>RYTE cannot write .%1 files: saving asks for a new file (DOCX keeps the most).</source>
+            <translation>RYTE は .%1 ファイルを書き込めません: 保存時に新しいファイルを指定します (DOCX が最も多く保持します)。</translation>
+        </message>
+        <message>
+            <source>Save Document</source>
+            <translation>文書を保存</translation>
+        </message>
+        <message>
+            <source>Word Document (*.docx);;OpenDocument Text (*.odt);;HTML (*.html);;Markdown (*.md);;Text (*.txt)</source>
+            <translation>Word 文書 (*.docx);;OpenDocument テキスト (*.odt);;HTML (*.html);;Markdown (*.md);;テキスト (*.txt)</translation>
+        </message>
+        <message>
+            <source>Export Document</source>
+            <translation>文書を書き出す</translation>
+        </message>
+        <message>
+            <source>Word Document (*.docx);;PDF (*.pdf);;OpenDocument Text (*.odt);;HTML (*.html);;Markdown (*.md);;Text (*.txt)</source>
+            <translation>Word 文書 (*.docx);;PDF (*.pdf);;OpenDocument テキスト (*.odt);;HTML (*.html);;Markdown (*.md);;テキスト (*.txt)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n word(s)</source>
+            <translation>
+                <numerusform>%n 語</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n character(s)</source>
+            <translation>
+                <numerusform>%n 文字</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>about %n page(s)</source>
+            <translation>
+                <numerusform>約 %n ページ</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Rows</source>
+            <translation>行数</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>列</translation>
+        </message>
+        <message>
+            <source>Insert Table</source>
+            <translation>表を挿入</translation>
+        </message>
+        <message>
+            <source>Insert Picture</source>
+            <translation>画像を挿入</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.jpeg *.gif *.bmp *.webp *.svg)</source>
+            <translation>画像 (*.png *.jpg *.jpeg *.gif *.bmp *.webp *.svg)</translation>
+        </message>
+        <message>
+            <source>Insert Link</source>
+            <translation>リンクを挿入</translation>
+        </message>
+        <message>
+            <source>Address (https://…)</source>
+            <translation>アドレス (https://…)</translation>
+        </message>
+        <message>
+            <source>Put the cursor in a table first</source>
+            <translation>先に表の中にカーソルを置いてください</translation>
+        </message>
+        <message>
+            <source>Cell Colour</source>
+            <translation>セルの色</translation>
+        </message>
+        <message>
+            <source>"%1" was not found</source>
+            <translation>「%1」が見つかりません</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replaced %n time(s)</source>
+            <translation>
+                <numerusform>%n 件置換しました</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>DrawingEditor</name>
+        <message>
+            <source>Select: click, Shift-click to add, drag a box; drag the selection to move it (Ctrl copies)</source>
+            <translation>選択: クリック、Shift+クリックで追加、ボックスをドラッグ。選択をドラッグで移動 (Ctrl でコピー)</translation>
+        </message>
+        <message>
+            <source>Line: click the start and end (Esc stops)</source>
+            <translation>線: 始点と終点をクリック (Esc で終了)</translation>
+        </message>
+        <message>
+            <source>Polyline: click points; Enter finishes, C closes</source>
+            <translation>ポリライン: 点をクリック、Enter で終了、C で閉じる</translation>
+        </message>
+        <message>
+            <source>Rectangle: click two corners</source>
+            <translation>長方形: 2 つの角をクリック</translation>
+        </message>
+        <message>
+            <source>Circle: click the centre, then a point on the circle</source>
+            <translation>円: 中心をクリックし、次に円周上の点をクリック</translation>
+        </message>
+        <message>
+            <source>Arc: click the centre, the start, then the end (counter-clockwise)</source>
+            <translation>円弧: 中心、始点、終点の順にクリック (反時計回り)</translation>
+        </message>
+        <message>
+            <source>Text: click where it starts</source>
+            <translation>テキスト: 開始位置をクリック</translation>
+        </message>
+        <message>
+            <source>Point: click to place</source>
+            <translation>点: クリックして配置</translation>
+        </message>
+        <message>
+            <source>Measure: click two points</source>
+            <translation>計測: 2 点をクリック</translation>
+        </message>
+        <message>
+            <source>Draw</source>
+            <translation>描画</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>テキスト</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>高さ</translation>
+        </message>
+        <message>
+            <source>Distance %1 · ΔX %2 · ΔY %3 · angle %4°</source>
+            <translation>距離 %1 · ΔX %2 · ΔY %3 · 角度 %4°</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n selected</source>
+            <translation>
+                <numerusform>%n 個を選択中</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>コピー</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>移動</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>削除</translation>
+        </message>
+        <message>
+            <source>Ortho on</source>
+            <translation>直交オン</translation>
+        </message>
+        <message>
+            <source>Ortho off</source>
+            <translation>直交オフ</translation>
+        </message>
+        <message>
+            <source>White / Black</source>
+            <translation>白 / 黒</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>赤</translation>
+        </message>
+        <message>
+            <source>Yellow</source>
+            <translation>黄</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>緑</translation>
+        </message>
+        <message>
+            <source>Cyan</source>
+            <translation>シアン</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>青</translation>
+        </message>
+        <message>
+            <source>Magenta</source>
+            <translation>マゼンタ</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>グレー</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>オレンジ</translation>
+        </message>
+        <message>
+            <source>Layers (tick to show, double-click to draw on)</source>
+            <translation>レイヤー (チェックで表示、ダブルクリックで描画先に)</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>新規</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>色</translation>
+        </message>
+        <message>
+            <source>Point: x,y or @dx,dy · Enter alone finishes</source>
+            <translation>点: x,y または @dx,dy · Enter だけで終了</translation>
+        </message>
+        <message>
+            <source>Type a point as x,y or @dx,dy</source>
+            <translation>点を x,y または @dx,dy で入力</translation>
+        </message>
+        <message>
+            <source>New Layer</source>
+            <translation>新しいレイヤー</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名前</translation>
+        </message>
+        <message>
+            <source>Layer Colour</source>
+            <translation>レイヤーの色</translation>
+        </message>
+        <message>
+            <source>The layer still has shapes; delete or move them first</source>
+            <translation>レイヤーにまだ図形があります。先に削除か移動してください</translation>
+        </message>
+        <message>
+            <source>Delete Layer</source>
+            <translation>レイヤーを削除</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>保存 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>書き出し</translation>
+        </message>
+        <message>
+            <source>DXF, DWG, SVG, PNG or PDF</source>
+            <translation>DXF、DWG、SVG、PNG または PDF</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>元に戻す (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>やり直し (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Select</source>
+            <translation>SELECT</translation>
+        </message>
+        <message>
+            <source>Line</source>
+            <translation>線</translation>
+        </message>
+        <message>
+            <source>Polyline</source>
+            <translation>ポリライン</translation>
+        </message>
+        <message>
+            <source>Rectangle</source>
+            <translation>長方形</translation>
+        </message>
+        <message>
+            <source>Circle</source>
+            <translation>円</translation>
+        </message>
+        <message>
+            <source>Arc</source>
+            <translation>円弧</translation>
+        </message>
+        <message>
+            <source>Point</source>
+            <translation>点</translation>
+        </message>
+        <message>
+            <source>Measure</source>
+            <translation>計測</translation>
+        </message>
+        <message>
+            <source>Modify</source>
+            <translation>修正</translation>
+        </message>
+        <message>
+            <source>Change the selected shapes</source>
+            <translation>選択した図形を変更</translation>
+        </message>
+        <message>
+            <source>Move By…</source>
+            <translation>距離を指定して移動…</translation>
+        </message>
+        <message>
+            <source>Copy By…</source>
+            <translation>距離を指定してコピー…</translation>
+        </message>
+        <message>
+            <source>Rotate…</source>
+            <translation>回転…</translation>
+        </message>
+        <message>
+            <source>Scale…</source>
+            <translation>拡大縮小…</translation>
+        </message>
+        <message>
+            <source>Mirror Left–Right</source>
+            <translation>左右反転</translation>
+        </message>
+        <message>
+            <source>Mirror Up–Down</source>
+            <translation>上下反転</translation>
+        </message>
+        <message>
+            <source>Rectangular Array…</source>
+            <translation>矩形配列複写…</translation>
+        </message>
+        <message>
+            <source>Move to Current Layer</source>
+            <translation>現在のレイヤーへ移動</translation>
+        </message>
+        <message>
+            <source>Change Layer</source>
+            <translation>レイヤーを変更</translation>
+        </message>
+        <message>
+            <source>Snap</source>
+            <translation>スナップ</translation>
+        </message>
+        <message>
+            <source>Grid, object snaps and ortho</source>
+            <translation>グリッド、オブジェクトスナップ、直交</translation>
+        </message>
+        <message>
+            <source>Snap to Grid</source>
+            <translation>グリッドにスナップ</translation>
+        </message>
+        <message>
+            <source>Snap to Ends, Middles and Centres</source>
+            <translation>端点・中点・中心にスナップ</translation>
+        </message>
+        <message>
+            <source>Ortho (F8)</source>
+            <translation>直交 (F8)</translation>
+        </message>
+        <message>
+            <source>Grid Size…</source>
+            <translation>グリッドサイズ…</translation>
+        </message>
+        <message>
+            <source>Grid Size</source>
+            <translation>グリッドサイズ</translation>
+        </message>
+        <message>
+            <source>Grid size (drawing units)</source>
+            <translation>グリッドサイズ (図面単位)</translation>
+        </message>
+        <message>
+            <source>Fit</source>
+            <translation>フィット</translation>
+        </message>
+        <message>
+            <source>The whole drawing (F)</source>
+            <translation>図面全体 (F)</translation>
+        </message>
+        <message>
+            <source>DWG from %1</source>
+            <translation>%1 からの DWG</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1 を開けませんでした: %2</translation>
+        </message>
+        <message>
+            <source>Not editable and dropped when saving: %1</source>
+            <translation>編集できず、保存時に失われます: %1</translation>
+        </message>
+        <message>
+            <source>layer %1</source>
+            <translation>レイヤー %1</translation>
+        </message>
+        <message>
+            <source>Select shapes first</source>
+            <translation>先に図形を選択してください</translation>
+        </message>
+        <message>
+            <source>ΔX</source>
+            <translation>ΔX</translation>
+        </message>
+        <message>
+            <source>ΔY</source>
+            <translation>ΔY</translation>
+        </message>
+        <message>
+            <source>Move By</source>
+            <translation>距離を指定して移動</translation>
+        </message>
+        <message>
+            <source>Copy By</source>
+            <translation>距離を指定してコピー</translation>
+        </message>
+        <message>
+            <source>Angle</source>
+            <translation>角度</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>回転</translation>
+        </message>
+        <message>
+            <source>Factor</source>
+            <translation>倍率</translation>
+        </message>
+        <message>
+            <source>Scale</source>
+            <translation>拡大率</translation>
+        </message>
+        <message>
+            <source>Mirror</source>
+            <translation>ミラー</translation>
+        </message>
+        <message>
+            <source>Rows</source>
+            <translation>行数</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>列</translation>
+        </message>
+        <message>
+            <source>Row spacing</source>
+            <translation>行の間隔</translation>
+        </message>
+        <message>
+            <source>Column spacing</source>
+            <translation>列の間隔</translation>
+        </message>
+        <message>
+            <source>Rectangular Array</source>
+            <translation>矩形配列複写</translation>
+        </message>
+        <message>
+            <source>That array would make more than 100,000 shapes</source>
+            <translation>その配列複写では図形が 100,000 個を超えます</translation>
+        </message>
+        <message>
+            <source>Array</source>
+            <translation>配列複写</translation>
+        </message>
+        <message>
+            <source>Export Drawing</source>
+            <translation>図面を書き出す</translation>
+        </message>
+        <message>
+            <source>SVG (*.svg);;PNG (*.png);;PDF (*.pdf);;DXF R12 (*.dxf);;DWG (*.dwg)</source>
+            <translation>SVG (*.svg);;PNG (*.png);;PDF (*.pdf);;DXF R12 (*.dxf);;DWG (*.dwg)</translation>
+        </message>
+        <message>
+            <source>Save Drawing</source>
+            <translation>図面を保存</translation>
+        </message>
+        <message>
+            <source>DXF R12 (*.dxf);;DWG (*.dwg)</source>
+            <translation>DXF R12 (*.dxf);;DWG (*.dwg)</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>拡張機能による変更</translation>
+        </message>
+    </context>
+    <context>
         <name>DrawingViewer</name>
         <message>
             <source>Fit</source>
@@ -2308,6 +3794,72 @@ Undo them anyway?</source>
         <message>
             <source>Could not save %1</source>
             <translation>%1 を保存できませんでした</translation>
+        </message>
+    </context>
+    <context>
+        <name>Dxf</name>
+        <message>
+            <source>Line, length %1</source>
+            <translation>線、長さ %1</translation>
+        </message>
+        <message>
+            <source>Circle, radius %1, area %2</source>
+            <translation>円、半径 %1、面積 %2</translation>
+        </message>
+        <message>
+            <source>Arc, radius %1, %2° to %3°</source>
+            <translation>円弧、半径 %1、%2° から %3°</translation>
+        </message>
+        <message>
+            <source>Closed polyline, %1 points, perimeter %2, area %3</source>
+            <translation>閉じたポリライン、%1 点、周長 %2、面積 %3</translation>
+        </message>
+        <message>
+            <source>Polyline, %1 points, length %2</source>
+            <translation>ポリライン、%1 点、長さ %2</translation>
+        </message>
+        <message>
+            <source>Ellipse</source>
+            <translation>楕円</translation>
+        </message>
+        <message>
+            <source>Point (%1, %2)</source>
+            <translation>点 (%1, %2)</translation>
+        </message>
+        <message>
+            <source>Text "%1"</source>
+            <translation>テキスト「%1」</translation>
+        </message>
+        <message>
+            <source>The converter did not finish within 3 minutes</source>
+            <translation>コンバーターが 3 分以内に終わりませんでした</translation>
+        </message>
+        <message>
+            <source>The converter failed (exit code %1)</source>
+            <translation>コンバーターが失敗しました (終了コード %1)</translation>
+        </message>
+        <message>
+            <source>The converter did not write a file (the drawing may be damaged)</source>
+            <translation>コンバーターがファイルを書き出しませんでした (図面が壊れている可能性があります)</translation>
+        </message>
+        <message>
+            <source>LibreDWG's dxf2dwg was not found next to dwg2dxf</source>
+            <translation>dwg2dxf の隣に LibreDWG の dxf2dwg が見つかりません</translation>
+        </message>
+        <message>
+            <source>Opening DWG needs a converter: install the free ODA File Converter (opendesign.com) or LibreDWG (dwg2dxf), or set its path in Settings › Office, 3D &amp; CAD.</source>
+            <translation>DWG を開くにはコンバーターが必要です: 無料の ODA File Converter (opendesign.com) か LibreDWG (dwg2dxf) をインストールするか、設定 › オフィス・3D・CAD でパスを指定してください。</translation>
+        </message>
+    </context>
+    <context>
+        <name>EditorKit</name>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>%1 を保存できませんでした: %2</translation>
         </message>
     </context>
     <context>
@@ -3228,6 +4780,38 @@ Undo them anyway?</source>
             <source>Windows did not accept the changes to the registry.</source>
             <translation>Windows がレジストリの変更を受け付けませんでした。</translation>
         </message>
+        <message>
+            <source>RYTE Project</source>
+            <translation>RYTE プロジェクト</translation>
+        </message>
+        <message>
+            <source>RYTE UI Design</source>
+            <translation>RYTE UI デザイン</translation>
+        </message>
+        <message>
+            <source>RYTE Flow</source>
+            <translation>RYTE フロー</translation>
+        </message>
+        <message>
+            <source>Pixel Studio Picture</source>
+            <translation>ピクセルスタジオの画像</translation>
+        </message>
+        <message>
+            <source>RYTE Project Pack</source>
+            <translation>RYTE プロジェクトパック</translation>
+        </message>
+        <message>
+            <source>RYTE Game Scene</source>
+            <translation>RYTE ゲームシーン</translation>
+        </message>
+        <message>
+            <source>RYTE Video Project</source>
+            <translation>RYTE ビデオプロジェクト</translation>
+        </message>
+        <message>
+            <source>RYTE 3D Scene</source>
+            <translation>RYTE 3D シーン</translation>
+        </message>
     </context>
     <context>
         <name>FileAssociationsDialog</name>
@@ -3914,6 +5498,25 @@ Undo them anyway?</source>
         <message>
             <source>Analysis stopped at the instruction limit</source>
             <translation>命令数の上限で解析を停止しました</translation>
+        </message>
+    </context>
+    <context>
+        <name>GameRuntime</name>
+        <message>
+            <source>The scene is not valid JSON</source>
+            <translation>シーンが正しい JSON ではありません</translation>
+        </message>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>このビルドにはゲームエンジンのランタイムがありません</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no JavaScript engine (Qt QML), so games cannot run</source>
+            <translation>この RYTE ビルドには JavaScript エンジン (Qt QML) がないため、ゲームを実行できません</translation>
+        </message>
+        <message>
+            <source>No sound "%1"</source>
+            <translation>サウンド「%1」がありません</translation>
         </message>
     </context>
     <context>
@@ -12431,6 +14034,218 @@ Max: %4</source>
             <source>Pixel Studio, layers and frames (*.rypix)</source>
             <translation>Pixel Studio、レイヤーとフレーム (*.rypix)</translation>
         </message>
+        <message>
+            <source>binary</source>
+            <translation>バイナリ</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>変更はありません</translation>
+        </message>
+        <message>
+            <source>Switch Branch…</source>
+            <translation>ブランチを切り替え…</translation>
+        </message>
+        <message>
+            <source>Could not create %1: %2</source>
+            <translation>%1 を作成できません: %2</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Document…</source>
+            <translation>Designer Studio: 新しい文書…</translation>
+        </message>
+        <message>
+            <source>New Document</source>
+            <translation>新しい文書</translation>
+        </message>
+        <message>
+            <source>Document.docx</source>
+            <translation>文書.docx</translation>
+        </message>
+        <message>
+            <source>Word Document (*.docx)</source>
+            <translation>Word 文書 (*.docx)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Spreadsheet…</source>
+            <translation>Designer Studio: 新しいスプレッドシート…</translation>
+        </message>
+        <message>
+            <source>New Spreadsheet</source>
+            <translation>新しいスプレッドシート</translation>
+        </message>
+        <message>
+            <source>Workbook.xlsx</source>
+            <translation>ブック.xlsx</translation>
+        </message>
+        <message>
+            <source>Excel Workbook (*.xlsx)</source>
+            <translation>Excel ブック (*.xlsx)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Presentation…</source>
+            <translation>Designer Studio: 新しいプレゼンテーション…</translation>
+        </message>
+        <message>
+            <source>New Presentation</source>
+            <translation>新しいプレゼンテーション</translation>
+        </message>
+        <message>
+            <source>Presentation.pptx</source>
+            <translation>プレゼンテーション.pptx</translation>
+        </message>
+        <message>
+            <source>PowerPoint (*.pptx)</source>
+            <translation>PowerPoint (*.pptx)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New CAD Drawing…</source>
+            <translation>Designer Studio: 新しい CAD 図面…</translation>
+        </message>
+        <message>
+            <source>New Drawing</source>
+            <translation>新しい図面</translation>
+        </message>
+        <message>
+            <source>Drawing.dxf</source>
+            <translation>図面.dxf</translation>
+        </message>
+        <message>
+            <source>DXF drawing (*.dxf)</source>
+            <translation>DXF 図面 (*.dxf)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New 3D Scene…</source>
+            <translation>Designer Studio: 新しい 3D シーン…</translation>
+        </message>
+        <message>
+            <source>New 3D Scene</source>
+            <translation>新しい 3D シーン</translation>
+        </message>
+        <message>
+            <source>Scene.ryscene3d</source>
+            <translation>シーン.ryscene3d</translation>
+        </message>
+        <message>
+            <source>RYTE 3D scene (*.ryscene3d)</source>
+            <translation>RYTE 3D シーン (*.ryscene3d)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Video Project…</source>
+            <translation>Designer Studio: 新しいビデオプロジェクト…</translation>
+        </message>
+        <message>
+            <source>New Video Project</source>
+            <translation>新しいビデオプロジェクト</translation>
+        </message>
+        <message>
+            <source>Video.ryvideo</source>
+            <translation>ビデオ.ryvideo</translation>
+        </message>
+        <message>
+            <source>RYTE video project (*.ryvideo)</source>
+            <translation>RYTE ビデオプロジェクト (*.ryvideo)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Edit This Video in the Video Editor</source>
+            <translation>Designer Studio: この動画をビデオエディターで編集</translation>
+        </message>
+        <message>
+            <source>Edit Video</source>
+            <translation>動画を編集</translation>
+        </message>
+        <message>
+            <source>Video and sound (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.m4a)</source>
+            <translation>動画とサウンド (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.m4a)</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Game Scene…</source>
+            <translation>Dev Studio: 新しいゲームシーン…</translation>
+        </message>
+        <message>
+            <source>New Game Scene</source>
+            <translation>新しいゲームシーン</translation>
+        </message>
+        <message>
+            <source>Level.ryscene</source>
+            <translation>レベル.ryscene</translation>
+        </message>
+        <message>
+            <source>RYTE game scene (*.ryscene)</source>
+            <translation>RYTE ゲームシーン (*.ryscene)</translation>
+        </message>
+        <message>
+            <source>Studio: Run Extension Tool…</source>
+            <translation>スタジオ: 拡張機能ツールを実行…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Run App</source>
+            <translation>Dev Studio: アプリを実行</translation>
+        </message>
+        <message>
+            <source>Dev Studio: App Window Settings…</source>
+            <translation>Dev Studio: アプリウィンドウの設定…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Edit App Script…</source>
+            <translation>Dev Studio: アプリスクリプトを編集…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Edit Click Script of the Selection…</source>
+            <translation>Dev Studio: 選択要素のクリックスクリプトを編集…</translation>
+        </message>
+        <message>
+            <source>The active editor is not a Studio editor</source>
+            <translation>アクティブなエディターはスタジオのエディターではありません</translation>
+        </message>
+        <message>
+            <source>Could not open the file</source>
+            <translation>ファイルを開けません</translation>
+        </message>
+        <message>
+            <source>Give a path for a file that does not exist yet</source>
+            <translation>まだ存在しないファイルのパスを指定してください</translation>
+        </message>
+        <message>
+            <source>Unknown kind "%1"</source>
+            <translation>不明な種類「%1」</translation>
+        </message>
+        <message>
+            <source>A function name is letters, digits, _ and .</source>
+            <translation>関数名に使えるのは英字、数字、_ と . です</translation>
+        </message>
+        <message>
+            <source>=%1() belongs to another extension</source>
+            <translation>=%1() は別の拡張機能のものです</translation>
+        </message>
+        <message>
+            <source>=%1() is a built-in function</source>
+            <translation>=%1() は組み込み関数です</translation>
+        </message>
+        <message>
+            <source>Open a document, sheet, slides, 3D, CAD, sound, video or game scene first</source>
+            <translation>先に文書、シート、スライド、3D、CAD、サウンド、動画、ゲームシーンのいずれかを開いてください</translation>
+        </message>
+        <message>
+            <source>No extension offers a tool for this kind of editor</source>
+            <translation>この種類のエディター向けツールを提供する拡張機能はありません</translation>
+        </message>
+        <message>
+            <source>Extension Tool</source>
+            <translation>拡張機能ツール</translation>
+        </message>
+        <message>
+            <source>Tool</source>
+            <translation>ツール</translation>
+        </message>
+        <message>
+            <source>The extension tool failed: %1</source>
+            <translation>拡張機能ツールが失敗しました: %1</translation>
+        </message>
+        <message>
+            <source>The extension tool's changes were not applied: %1</source>
+            <translation>拡張機能ツールの変更を適用できませんでした: %1</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -12538,6 +14353,303 @@ Max: %4</source>
         <message>
             <source>Full Screen</source>
             <translation>全画面表示</translation>
+        </message>
+    </context>
+    <context>
+        <name>ModelEditor</name>
+        <message>
+            <source>Drag: turn · right-drag: pan · wheel: zoom · G/R/S: move/rotate/scale · X/Y/Z: axis · F: fit</source>
+            <translation>ドラッグ: 回転 · 右ドラッグ: パン · ホイール: ズーム · G/R/S: 移動/回転/拡大縮小 · X/Y/Z: 軸 · F: 全体表示</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>移動</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>回転</translation>
+        </message>
+        <message>
+            <source>Scale</source>
+            <translation>拡大率</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名前</translation>
+        </message>
+        <message>
+            <source>Position</source>
+            <translation>位置</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>回転</translation>
+        </message>
+        <message>
+            <source>Colour…</source>
+            <translation>色…</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>色</translation>
+        </message>
+        <message>
+            <source>Transform</source>
+            <translation>変換</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>名前の変更</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>表示</translation>
+        </message>
+        <message>
+            <source>Hide</source>
+            <translation>非表示</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>削除</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>複製</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>保存 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>書き出し</translation>
+        </message>
+        <message>
+            <source>GLB, glTF, OBJ, STL, PLY or a picture</source>
+            <translation>GLB、glTF、OBJ、STL、PLY または画像</translation>
+        </message>
+        <message>
+            <source>Model…</source>
+            <translation>モデル…</translation>
+        </message>
+        <message>
+            <source>Export Model</source>
+            <translation>モデルを書き出す</translation>
+        </message>
+        <message>
+            <source>glTF binary (*.glb);;glTF (*.gltf);;Wavefront OBJ (*.obj);;STL (*.stl);;PLY (*.ply);;RYTE scene (*.ryscene3d)</source>
+            <translation>glTF バイナリ (*.glb);;glTF (*.gltf);;Wavefront OBJ (*.obj);;STL (*.stl);;PLY (*.ply);;RYTE シーン (*.ryscene3d)</translation>
+        </message>
+        <message>
+            <source>Picture (PNG)…</source>
+            <translation>画像 (PNG)…</translation>
+        </message>
+        <message>
+            <source>Export Picture</source>
+            <translation>画像を書き出す</translation>
+        </message>
+        <message>
+            <source>PNG (*.png)</source>
+            <translation>PNG (*.png)</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>元に戻す (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>やり直し (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>加算</translation>
+        </message>
+        <message>
+            <source>Primitives and other models</source>
+            <translation>プリミティブとその他のモデル</translation>
+        </message>
+        <message>
+            <source>Cube</source>
+            <translation>立方体</translation>
+        </message>
+        <message>
+            <source>Sphere</source>
+            <translation>球</translation>
+        </message>
+        <message>
+            <source>Cylinder</source>
+            <translation>円柱</translation>
+        </message>
+        <message>
+            <source>Cone</source>
+            <translation>円錐</translation>
+        </message>
+        <message>
+            <source>Plane</source>
+            <translation>平面</translation>
+        </message>
+        <message>
+            <source>Torus</source>
+            <translation>トーラス</translation>
+        </message>
+        <message>
+            <source>Add %1</source>
+            <translation>%1 を追加</translation>
+        </message>
+        <message>
+            <source>Import Model File…</source>
+            <translation>モデルファイルを読み込む…</translation>
+        </message>
+        <message>
+            <source>Move (G)</source>
+            <translation>移動 (G)</translation>
+        </message>
+        <message>
+            <source>Rotate (R)</source>
+            <translation>回転 (R)</translation>
+        </message>
+        <message>
+            <source>Scale (S)</source>
+            <translation>拡大縮小 (S)</translation>
+        </message>
+        <message>
+            <source>Axis</source>
+            <translation>軸</translation>
+        </message>
+        <message>
+            <source>Limit dragging to one axis (X, Y, Z keys)</source>
+            <translation>ドラッグを 1 軸に制限 (X、Y、Z キー)</translation>
+        </message>
+        <message>
+            <source>Free</source>
+            <translation>自由</translation>
+        </message>
+        <message>
+            <source>Mesh</source>
+            <translation>メッシュ</translation>
+        </message>
+        <message>
+            <source>Tools for the selected objects</source>
+            <translation>選択したオブジェクト用のツール</translation>
+        </message>
+        <message>
+            <source>Duplicate (Ctrl+D)</source>
+            <translation>複製 (Ctrl+D)</translation>
+        </message>
+        <message>
+            <source>Merge into One</source>
+            <translation>1 つに結合</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>結合</translation>
+        </message>
+        <message>
+            <source>Flip Normals</source>
+            <translation>法線を反転</translation>
+        </message>
+        <message>
+            <source>Origin to Centre</source>
+            <translation>原点を中心へ</translation>
+        </message>
+        <message>
+            <source>Apply Transform</source>
+            <translation>変形を適用</translation>
+        </message>
+        <message>
+            <source>Drop to Floor</source>
+            <translation>床に下ろす</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>表示</translation>
+        </message>
+        <message>
+            <source>Camera and display</source>
+            <translation>カメラと表示</translation>
+        </message>
+        <message>
+            <source>Fit All (F)</source>
+            <translation>全体表示 (F)</translation>
+        </message>
+        <message>
+            <source>Front</source>
+            <translation>前面へ</translation>
+        </message>
+        <message>
+            <source>Side</source>
+            <translation>側面</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>上</translation>
+        </message>
+        <message>
+            <source>Wireframe</source>
+            <translation>ワイヤーフレーム</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>グリッド</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1 を開けませんでした: %2</translation>
+        </message>
+        <message>
+            <source>FBX is read only: saving asks for a GLB, OBJ, STL, PLY or .ryscene3d file.</source>
+            <translation>FBX は読み取り専用です: 保存時は GLB、OBJ、STL、PLY、.ryscene3d のいずれかを選びます。</translation>
+        </message>
+        <message>
+            <source>%1 keeps no object transforms: saving writes the objects where they are.</source>
+            <translation>%1 はオブジェクトの変形を保持しません。保存するとオブジェクトは今の位置で書き出されます。</translation>
+        </message>
+        <message>
+            <source>Import Model</source>
+            <translation>モデルを読み込む</translation>
+        </message>
+        <message>
+            <source>3D models (*.obj *.stl *.ply *.gltf *.glb *.fbx *.ryscene3d)</source>
+            <translation>3D モデル (*.obj *.stl *.ply *.gltf *.glb *.fbx *.ryscene3d)</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>インポート</translation>
+        </message>
+        <message>
+            <source>%1 vertices, %2 triangles</source>
+            <translation>頂点 %1、三角形 %2</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n object(s)</source>
+            <translation>
+                <numerusform>オブジェクト %n 個</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Save Model</source>
+            <translation>モデルを保存</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>拡張機能による変更</translation>
+        </message>
+        <message>
+            <source>Drag a selected object to move it</source>
+            <translation>選択したオブジェクトをドラッグして移動</translation>
+        </message>
+        <message>
+            <source>Drag a selected object to rotate it</source>
+            <translation>選択したオブジェクトをドラッグして回転</translation>
+        </message>
+        <message>
+            <source>Drag a selected object to scale it</source>
+            <translation>選択したオブジェクトをドラッグして拡大縮小</translation>
         </message>
     </context>
     <context>
@@ -13442,6 +15554,366 @@ Max: %4</source>
         <message>
             <source>%1×%2 px · zoom %3×</source>
             <translation>%1×%2 px · ズーム %3×</translation>
+        </message>
+        <message>
+            <source>Photo</source>
+            <translation>写真</translation>
+        </message>
+        <message>
+            <source>Filters, adjustments, image size, crop, text and gradients</source>
+            <translation>フィルター、色調補正、画像サイズ、切り抜き、テキスト、グラデーション</translation>
+        </message>
+        <message>
+            <source>Adjustments</source>
+            <translation>色調補正</translation>
+        </message>
+        <message>
+            <source>Levels…</source>
+            <translation>レベル補正…</translation>
+        </message>
+        <message>
+            <source>Levels</source>
+            <translation>レベル補正</translation>
+        </message>
+        <message>
+            <source>Input black</source>
+            <translation>入力 黒</translation>
+        </message>
+        <message>
+            <source>Input white</source>
+            <translation>入力 白</translation>
+        </message>
+        <message>
+            <source>Gamma</source>
+            <translation>ガンマ</translation>
+        </message>
+        <message>
+            <source>Output black</source>
+            <translation>出力 黒</translation>
+        </message>
+        <message>
+            <source>Output white</source>
+            <translation>出力 白</translation>
+        </message>
+        <message>
+            <source>Curves…</source>
+            <translation>トーンカーブ…</translation>
+        </message>
+        <message>
+            <source>Auto Levels</source>
+            <translation>自動レベル補正</translation>
+        </message>
+        <message>
+            <source>Exposure…</source>
+            <translation>露光量…</translation>
+        </message>
+        <message>
+            <source>Exposure</source>
+            <translation>露光量</translation>
+        </message>
+        <message>
+            <source>Stops</source>
+            <translation>段</translation>
+        </message>
+        <message>
+            <source>Hue / Saturation…</source>
+            <translation>色相・彩度…</translation>
+        </message>
+        <message>
+            <source>Hue / Saturation</source>
+            <translation>色相・彩度</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>色相</translation>
+        </message>
+        <message>
+            <source>Lightness</source>
+            <translation>明度</translation>
+        </message>
+        <message>
+            <source>Vibrance…</source>
+            <translation>自然な彩度…</translation>
+        </message>
+        <message>
+            <source>Vibrance</source>
+            <translation>自然な彩度</translation>
+        </message>
+        <message>
+            <source>Amount</source>
+            <translation>量</translation>
+        </message>
+        <message>
+            <source>Colour Balance…</source>
+            <translation>カラーバランス…</translation>
+        </message>
+        <message>
+            <source>Colour Balance</source>
+            <translation>カラーバランス</translation>
+        </message>
+        <message>
+            <source>Cyan ↔ Red</source>
+            <translation>シアン ↔ レッド</translation>
+        </message>
+        <message>
+            <source>Magenta ↔ Green</source>
+            <translation>マゼンタ ↔ グリーン</translation>
+        </message>
+        <message>
+            <source>Yellow ↔ Blue</source>
+            <translation>イエロー ↔ ブルー</translation>
+        </message>
+        <message>
+            <source>Temperature / Tint…</source>
+            <translation>色温度 / 色かぶり…</translation>
+        </message>
+        <message>
+            <source>Temperature / Tint</source>
+            <translation>色温度 / 色かぶり</translation>
+        </message>
+        <message>
+            <source>Warmth</source>
+            <translation>色温度</translation>
+        </message>
+        <message>
+            <source>Tint</source>
+            <translation>色かぶり</translation>
+        </message>
+        <message>
+            <source>Threshold…</source>
+            <translation>2 階調化…</translation>
+        </message>
+        <message>
+            <source>Threshold</source>
+            <translation>しきい値</translation>
+        </message>
+        <message>
+            <source>Level</source>
+            <translation>レベル</translation>
+        </message>
+        <message>
+            <source>Posterize…</source>
+            <translation>ポスタリゼーション…</translation>
+        </message>
+        <message>
+            <source>Posterize</source>
+            <translation>ポスタリゼーション</translation>
+        </message>
+        <message>
+            <source>Sepia</source>
+            <translation>セピア</translation>
+        </message>
+        <message>
+            <source>Filters</source>
+            <translation>フィルター</translation>
+        </message>
+        <message>
+            <source>Gaussian Blur…</source>
+            <translation>ぼかし (ガウス)…</translation>
+        </message>
+        <message>
+            <source>Gaussian Blur</source>
+            <translation>ぼかし (ガウス)</translation>
+        </message>
+        <message>
+            <source>Radius</source>
+            <translation>半径</translation>
+        </message>
+        <message>
+            <source>Motion Blur…</source>
+            <translation>ぼかし (移動)…</translation>
+        </message>
+        <message>
+            <source>Motion Blur</source>
+            <translation>ぼかし (移動)</translation>
+        </message>
+        <message>
+            <source>Angle</source>
+            <translation>角度</translation>
+        </message>
+        <message>
+            <source>Distance</source>
+            <translation>距離</translation>
+        </message>
+        <message>
+            <source>Unsharp Mask…</source>
+            <translation>アンシャープマスク…</translation>
+        </message>
+        <message>
+            <source>Unsharp Mask</source>
+            <translation>アンシャープマスク</translation>
+        </message>
+        <message>
+            <source>Reduce Noise (Median)…</source>
+            <translation>ノイズを軽減 (メディアン)…</translation>
+        </message>
+        <message>
+            <source>Reduce Noise</source>
+            <translation>ノイズを軽減</translation>
+        </message>
+        <message>
+            <source>Add Noise…</source>
+            <translation>ノイズを加える…</translation>
+        </message>
+        <message>
+            <source>Add Noise</source>
+            <translation>ノイズを加える</translation>
+        </message>
+        <message>
+            <source>Monochrome (1 = yes)</source>
+            <translation>モノクロ (1 = はい)</translation>
+        </message>
+        <message>
+            <source>Vignette…</source>
+            <translation>周辺減光…</translation>
+        </message>
+        <message>
+            <source>Vignette</source>
+            <translation>周辺減光</translation>
+        </message>
+        <message>
+            <source>Amount (negative lightens)</source>
+            <translation>量 (負の値で明るく)</translation>
+        </message>
+        <message>
+            <source>Clear centre size</source>
+            <translation>中央のクリア範囲</translation>
+        </message>
+        <message>
+            <source>Pixelate…</source>
+            <translation>モザイク…</translation>
+        </message>
+        <message>
+            <source>Pixelate</source>
+            <translation>モザイク</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>セルサイズ</translation>
+        </message>
+        <message>
+            <source>Oil Paint…</source>
+            <translation>油絵…</translation>
+        </message>
+        <message>
+            <source>Oil Paint</source>
+            <translation>油絵</translation>
+        </message>
+        <message>
+            <source>Brush radius</source>
+            <translation>ブラシ半径</translation>
+        </message>
+        <message>
+            <source>Emboss</source>
+            <translation>エンボス</translation>
+        </message>
+        <message>
+            <source>Find Edges</source>
+            <translation>輪郭検出</translation>
+        </message>
+        <message>
+            <source>Heal Selection (remove a blemish)</source>
+            <translation>選択範囲を修復 (しみの除去)</translation>
+        </message>
+        <message>
+            <source>Gradient…</source>
+            <translation>グラデーション…</translation>
+        </message>
+        <message>
+            <source>Text…</source>
+            <translation>テキスト…</translation>
+        </message>
+        <message>
+            <source>Image Size…</source>
+            <translation>画像サイズ…</translation>
+        </message>
+        <message>
+            <source>Crop to Selection</source>
+            <translation>選択範囲で切り抜き</translation>
+        </message>
+        <message>
+            <source>Curves</source>
+            <translation>トーンカーブ</translation>
+        </message>
+        <message>
+            <source>Shadows (64 →)</source>
+            <translation>シャドウ (64 →)</translation>
+        </message>
+        <message>
+            <source>Midtones (128 →)</source>
+            <translation>中間調 (128 →)</translation>
+        </message>
+        <message>
+            <source>Highlights (192 →)</source>
+            <translation>ハイライト (192 →)</translation>
+        </message>
+        <message>
+            <source>Gradient</source>
+            <translation>グラデーション</translation>
+        </message>
+        <message>
+            <source>Start colour…</source>
+            <translation>開始色…</translation>
+        </message>
+        <message>
+            <source>End colour…</source>
+            <translation>終了色…</translation>
+        </message>
+        <message>
+            <source>Radial (from the centre)</source>
+            <translation>円形 (中心から)</translation>
+        </message>
+        <message>
+            <source>Start colour</source>
+            <translation>開始色</translation>
+        </message>
+        <message>
+            <source>End colour</source>
+            <translation>終了色</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>テキスト</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>太字</translation>
+        </message>
+        <message>
+            <source>Shadow</source>
+            <translation>影</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>フォント</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>サイズ</translation>
+        </message>
+        <message>
+            <source>Text: %1</source>
+            <translation>テキスト: %1</translation>
+        </message>
+        <message>
+            <source>Image Size</source>
+            <translation>画像サイズ</translation>
+        </message>
+        <message>
+            <source>Keep proportions</source>
+            <translation>縦横比を保持</translation>
+        </message>
+        <message>
+            <source>Smooth (photos); off keeps pixel art sharp</source>
+            <translation>滑らか (写真)。オフでピクセルアートがくっきり</translation>
+        </message>
+        <message>
+            <source>That size does not fit the memory limit for this many layers and frames.</source>
+            <translation>このサイズはこのレイヤー数・フレーム数のメモリ上限を超えます。</translation>
+        </message>
+        <message>
+            <source>Select the part to keep first</source>
+            <translation>先に残す部分を選択してください</translation>
         </message>
     </context>
     <context>
@@ -14415,6 +16887,499 @@ alice@example.com, bob@test.com
         <message>
             <source>New Tab</source>
             <translation>新しいタブ</translation>
+        </message>
+    </context>
+    <context>
+        <name>SceneEditor</name>
+        <message>
+            <source>Games need RYTE built with Qt QML (the JavaScript engine)</source>
+            <translation>ゲームには Qt QML (JavaScript エンジン) 付きでビルドした RYTE が必要です</translation>
+        </message>
+        <message>
+            <source>● Playing — Esc or ■ stops</source>
+            <translation>● プレイ中 — Esc か ■ で停止</translation>
+        </message>
+        <message>
+            <source>Drag to move · right-drag pans · wheel zooms · ▶ plays</source>
+            <translation>ドラッグで移動 · 右ドラッグでパン · ホイールでズーム · ▶ で再生</translation>
+        </message>
+        <message>
+            <source>Properties</source>
+            <translation>プロパティ</translation>
+        </message>
+        <message>
+            <source>When / do</source>
+            <translation>条件 / 実行</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>詳細</translation>
+        </message>
+        <message>
+            <source>+ Event</source>
+            <translation>+ イベント</translation>
+        </message>
+        <message>
+            <source>+ Action</source>
+            <translation>+ アクション</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>削除</translation>
+        </message>
+        <message>
+            <source>Events</source>
+            <translation>イベント</translation>
+        </message>
+        <message>
+            <source>// JavaScript for this object:
+// function onStart(self, game) { }
+// function onUpdate(self, game, dt) { self.x += 50 * dt; }
+// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
+// function onKey(self, key, game) { }
+// function onClick(self, game) { }</source>
+            <translation>// このオブジェクトの JavaScript:
+// function onStart(self, game) { }
+// function onUpdate(self, game, dt) { self.x += 50 * dt; }
+// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
+// function onKey(self, key, game) { }
+// function onClick(self, game) { }</translation>
+        </message>
+        <message>
+            <source>Script</source>
+            <translation>スクリプト</translation>
+        </message>
+        <message>
+            <source>Delete Event</source>
+            <translation>イベントを削除</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>保存 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export HTML5…</source>
+            <translation>HTML5 書き出し…</translation>
+        </message>
+        <message>
+            <source>A web page with the game, the engine and every asset in one file</source>
+            <translation>ゲーム、エンジン、全アセットを 1 ファイルにまとめた Web ページ</translation>
+        </message>
+        <message>
+            <source>Run the game here (F5); Esc stops</source>
+            <translation>ここでゲームを実行 (F5)、Esc で停止</translation>
+        </message>
+        <message>
+            <source>■ Stop</source>
+            <translation>■ 停止</translation>
+        </message>
+        <message>
+            <source>Stop and go back to editing</source>
+            <translation>停止して編集に戻る</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>加算</translation>
+        </message>
+        <message>
+            <source>Objects to place in the scene</source>
+            <translation>シーンに配置するオブジェクト</translation>
+        </message>
+        <message>
+            <source>Empty Object</source>
+            <translation>空のオブジェクト</translation>
+        </message>
+        <message>
+            <source>Box</source>
+            <translation>ボックス</translation>
+        </message>
+        <message>
+            <source>Ball</source>
+            <translation>ボール</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>テキスト</translation>
+        </message>
+        <message>
+            <source>Sprite (picture)</source>
+            <translation>スプライト (画像)</translation>
+        </message>
+        <message>
+            <source>Player (platformer)</source>
+            <translation>プレイヤー (横スクロール)</translation>
+        </message>
+        <message>
+            <source>Player (top-down)</source>
+            <translation>プレイヤー (見下ろし)</translation>
+        </message>
+        <message>
+            <source>Platform (solid)</source>
+            <translation>足場 (固体)</translation>
+        </message>
+        <message>
+            <source>Coin (collectible)</source>
+            <translation>コイン (収集アイテム)</translation>
+        </message>
+        <message>
+            <source>Enemy (follows the player)</source>
+            <translation>敵 (プレイヤーを追う)</translation>
+        </message>
+        <message>
+            <source>Score text (on screen)</source>
+            <translation>スコア表示 (画面上)</translation>
+        </message>
+        <message>
+            <source>+ Behaviour</source>
+            <translation>+ ビヘイビア</translation>
+        </message>
+        <message>
+            <source>Ready-made movement and game rules for the selected object</source>
+            <translation>選択したオブジェクト用の既製の動きとゲームルール</translation>
+        </message>
+        <message>
+            <source>Assets</source>
+            <translation>アセット</translation>
+        </message>
+        <message>
+            <source>Pictures and sounds the game uses (copied next to the scene)</source>
+            <translation>ゲームが使う画像とサウンド (シーンの隣にコピー)</translation>
+        </message>
+        <message>
+            <source>Import Picture…</source>
+            <translation>画像を読み込む…</translation>
+        </message>
+        <message>
+            <source>Import Sound…</source>
+            <translation>サウンドを読み込む…</translation>
+        </message>
+        <message>
+            <source>Scene</source>
+            <translation>シーン</translation>
+        </message>
+        <message>
+            <source>Size, gravity, variables, templates</source>
+            <translation>サイズ、重力、変数、テンプレート</translation>
+        </message>
+        <message>
+            <source>Scene Settings…</source>
+            <translation>シーン設定…</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>幅</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>高さ</translation>
+        </message>
+        <message>
+            <source>Gravity</source>
+            <translation>重力</translation>
+        </message>
+        <message>
+            <source>Scene Settings</source>
+            <translation>シーン設定</translation>
+        </message>
+        <message>
+            <source>Background Colour…</source>
+            <translation>背景色…</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>背景</translation>
+        </message>
+        <message>
+            <source>Add Variable…</source>
+            <translation>変数を追加…</translation>
+        </message>
+        <message>
+            <source>Add Variable</source>
+            <translation>変数を追加</translation>
+        </message>
+        <message>
+            <source>Name (like score, lives)</source>
+            <translation>名前 (score、lives など)</translation>
+        </message>
+        <message>
+            <source>Make Template from Selection</source>
+            <translation>選択からテンプレートを作成</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>テンプレート</translation>
+        </message>
+        <message>
+            <source>Template name (for spawning)</source>
+            <translation>テンプレート名 (生成用)</translation>
+        </message>
+        <message>
+            <source>Template "%1" made: spawners and "Create from template" can use it</source>
+            <translation>テンプレート「%1」を作成しました: スポナーと「テンプレートから作成」で使えます</translation>
+        </message>
+        <message>
+            <source>Duplicate Selection</source>
+            <translation>選択範囲の複製</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>複製</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1 を開けませんでした: %2</translation>
+        </message>
+        <message>
+            <source>The scene was made by a newer RYTE</source>
+            <translation>新しい RYTE で作成されたシーンです</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no JavaScript engine (Qt QML): scenes can be edited as data but not shown or played.</source>
+            <translation>この RYTE ビルドには JavaScript エンジン (Qt QML) がありません: シーンをデータとして編集できますが、表示や実行はできません。</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n object(s)</source>
+            <translation>
+                <numerusform>オブジェクト %n 個</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Object</source>
+            <translation>object</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>移動</translation>
+        </message>
+        <message>
+            <source>Property</source>
+            <translation>プロパティ</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名前</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>回転</translation>
+        </message>
+        <message>
+            <source>Scale X</source>
+            <translation>X 倍率</translation>
+        </message>
+        <message>
+            <source>Scale Y</source>
+            <translation>Y 倍率</translation>
+        </message>
+        <message>
+            <source>Layer (draw order)</source>
+            <translation>レイヤー (描画順)</translation>
+        </message>
+        <message>
+            <source>Visible</source>
+            <translation>表示</translation>
+        </message>
+        <message>
+            <source>Fixed on screen (HUD)</source>
+            <translation>画面に固定 (HUD)</translation>
+        </message>
+        <message>
+            <source>player, enemy…</source>
+            <translation>player、enemy…</translation>
+        </message>
+        <message>
+            <source>Tags</source>
+            <translation>タグ</translation>
+        </message>
+        <message>
+            <source>Add Component</source>
+            <translation>コンポーネントを追加</translation>
+        </message>
+        <message>
+            <source>Remove Component</source>
+            <translation>コンポーネントを削除</translation>
+        </message>
+        <message>
+            <source>Remove Behaviour</source>
+            <translation>ビヘイビアを削除</translation>
+        </message>
+        <message>
+            <source>Behaviour</source>
+            <translation>ビヘイビア</translation>
+        </message>
+        <message>
+            <source>if %1</source>
+            <translation>条件 %1</translation>
+        </message>
+        <message>
+            <source>Hello</source>
+            <translation>こんにちは</translation>
+        </message>
+        <message>
+            <source>Sprite</source>
+            <translation>スプライト</translation>
+        </message>
+        <message>
+            <source>Import a picture under Assets, then choose it in the sprite's Picture box</source>
+            <translation>アセットで画像を読み込み、スプライトの「画像」欄で選んでください</translation>
+        </message>
+        <message>
+            <source>Player</source>
+            <translation>プレイヤー</translation>
+        </message>
+        <message>
+            <source>Platform</source>
+            <translation>足場</translation>
+        </message>
+        <message>
+            <source>Coin</source>
+            <translation>コイン</translation>
+        </message>
+        <message>
+            <source>Enemy</source>
+            <translation>敵</translation>
+        </message>
+        <message>
+            <source>Score</source>
+            <translation>スコア</translation>
+        </message>
+        <message>
+            <source>Add %1</source>
+            <translation>%1 を追加</translation>
+        </message>
+        <message>
+            <source>Select an object first</source>
+            <translation>先にオブジェクトを選択してください</translation>
+        </message>
+        <message>
+            <source>Add Behaviour</source>
+            <translation>ビヘイビアを追加</translation>
+        </message>
+        <message>
+            <source>New Event</source>
+            <translation>新しいイベント</translation>
+        </message>
+        <message>
+            <source>Key (a, ArrowLeft, Space = " "), tag, or seconds</source>
+            <translation>キー (a、ArrowLeft、Space = " ")、タグ、または秒</translation>
+        </message>
+        <message>
+            <source>Optional: score &gt;= 10 &amp;&amp; self.y &gt; 300</source>
+            <translation>任意: score &gt;= 10 &amp;&amp; self.y &gt; 300</translation>
+        </message>
+        <message>
+            <source>When</source>
+            <translation>when</translation>
+        </message>
+        <message>
+            <source>Which</source>
+            <translation>対象</translation>
+        </message>
+        <message>
+            <source>Only if</source>
+            <translation>条件</translation>
+        </message>
+        <message>
+            <source>Add Event</source>
+            <translation>イベントを追加</translation>
+        </message>
+        <message>
+            <source>Choose an event first (or add one)</source>
+            <translation>先にイベントを選んでください (または追加)</translation>
+        </message>
+        <message>
+            <source>Add Action</source>
+            <translation>アクションを追加</translation>
+        </message>
+        <message>
+            <source>Do</source>
+            <translation>実行</translation>
+        </message>
+        <message>
+            <source>Import Sound</source>
+            <translation>サウンドを読み込む</translation>
+        </message>
+        <message>
+            <source>Import Picture</source>
+            <translation>画像を読み込む</translation>
+        </message>
+        <message>
+            <source>Sounds (*.wav *.ogg *.mp3)</source>
+            <translation>サウンド (*.wav *.ogg *.mp3)</translation>
+        </message>
+        <message>
+            <source>Pictures (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</source>
+            <translation>画像 (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>インポート</translation>
+        </message>
+        <message>
+            <source>Could not copy %1</source>
+            <translation>%1 をコピーできません</translation>
+        </message>
+        <message>
+            <source>"%1" added; sprites and sounds can use it now</source>
+            <translation>「%1」を追加しました。スプライトとサウンドで使えます</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>再生</translation>
+        </message>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>このビルドにはゲームエンジンのランタイムがありません</translation>
+        </message>
+        <message>
+            <source>Could not read the asset %1</source>
+            <translation>アセット %1 を読み込めません</translation>
+        </message>
+        <message>
+            <source>Export HTML5 Game</source>
+            <translation>HTML5 ゲームを書き出す</translation>
+        </message>
+        <message>
+            <source>Web page (*.html)</source>
+            <translation>Web ページ (*.html)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>書き出し</translation>
+        </message>
+        <message>
+            <source>Exported %1: open it in any browser</source>
+            <translation>%1 を書き出しました: どのブラウザーでも開けます</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>拡張機能による変更</translation>
+        </message>
+        <message>
+            <source>▶ Play Game</source>
+            <translation>▶ ゲームを実行</translation>
+        </message>
+        <message>
+            <source>Pick an object in the scene or the list.
+Add ▸ puts new ones in; ▶ Play Game tries it.</source>
+            <translation>シーンか一覧でオブジェクトを選んでください。
+追加 ▸ で新しく置き、▶ ゲームを実行 で試せます。</translation>
         </message>
     </context>
     <context>
@@ -20489,6 +23454,34 @@ alice@example.com, bob@test.com
             <source>Shrink when crowded</source>
             <translation>混んだら縮める</translation>
         </message>
+        <message>
+            <source>Open Sound in the Audio Editor</source>
+            <translation>サウンドをオーディオエディターで開く</translation>
+        </message>
+        <message>
+            <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Formats other than WAV need ffmpeg.</source>
+            <translation>サウンドファイル (WAV、MP3、FLAC、OGG…) を波形・スペクトル編集で開きます。オフにすると簡易プレーヤーで開きます。WAV 以外は ffmpeg が必要です。</translation>
+        </message>
+        <message>
+            <source>Office, 3D &amp; CAD</source>
+            <translation>オフィス・3D・CAD</translation>
+        </message>
+        <message>
+            <source>Edit Documents, Sheets, Slides, 3D and CAD</source>
+            <translation>文書・シート・スライド・3D・CAD を編集</translation>
+        </message>
+        <message>
+            <source>Word, Excel, PowerPoint, Hancom, OpenDocument, 3D model and CAD files open in Designer Studio's editors. Off: they open read-only in the viewers.</source>
+            <translation>Word、Excel、PowerPoint、Hancom、OpenDocument、3D モデル、CAD ファイルをデザイナースタジオのエディターで開きます。オフにするとビューアーで読み取り専用で開きます。</translation>
+        </message>
+        <message>
+            <source>DWG Converter</source>
+            <translation>DWG コンバーター</translation>
+        </message>
+        <message>
+            <source>Path of the ODA File Converter or LibreDWG's dwg2dxf, used to open and save DWG drawings. Empty looks for them on the PATH and in the usual install folders.</source>
+            <translation>DWG 図面の読み書きに使う ODA File Converter または LibreDWG の dwg2dxf のパス。空なら PATH と通常のインストール先を探します。</translation>
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -20607,6 +23600,517 @@ alice@example.com, bob@test.com
         </message>
     </context>
     <context>
+        <name>SheetEditor</name>
+        <message>
+            <source>Cell or range: type B7 or A1:C9 and press Enter</source>
+            <translation>セルまたは範囲: B7 や A1:C9 と入力して Enter</translation>
+        </message>
+        <message>
+            <source>Insert a function</source>
+            <translation>関数を挿入</translation>
+        </message>
+        <message>
+            <source>Value or formula (=SUM(A1:A9))</source>
+            <translation>値または数式 (=SUM(A1:A9))</translation>
+        </message>
+        <message>
+            <source>New sheet</source>
+            <translation>新しいシート</translation>
+        </message>
+        <message>
+            <source>New Sheet</source>
+            <translation>新しいシート</translation>
+        </message>
+        <message>
+            <source>Move Sheet</source>
+            <translation>シートを移動</translation>
+        </message>
+        <message>
+            <source>Rename Sheet</source>
+            <translation>シート名を変更</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名前</translation>
+        </message>
+        <message>
+            <source>Rename…</source>
+            <translation>名前の変更…</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>複製</translation>
+        </message>
+        <message>
+            <source>Duplicate Sheet</source>
+            <translation>シートを複製</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>削除</translation>
+        </message>
+        <message>
+            <source>Delete Sheet</source>
+            <translation>シートを削除</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>切り取り</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>コピー</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>貼り付け</translation>
+        </message>
+        <message>
+            <source>Insert Row</source>
+            <translation>行を挿入</translation>
+        </message>
+        <message>
+            <source>Insert Column</source>
+            <translation>列を挿入</translation>
+        </message>
+        <message>
+            <source>Delete Row</source>
+            <translation>行を削除</translation>
+        </message>
+        <message>
+            <source>Delete Column</source>
+            <translation>列を削除</translation>
+        </message>
+        <message>
+            <source>Clear Contents</source>
+            <translation>内容をクリア</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>クリア</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>保存 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>書き出し</translation>
+        </message>
+        <message>
+            <source>Save a copy as XLSX, CSV, TSV or PDF</source>
+            <translation>XLSX、CSV、TSV、PDF でコピーを保存</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>元に戻す (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>やり直し (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Bold (Ctrl+B)</source>
+            <translation>太字 (Ctrl+B)</translation>
+        </message>
+        <message>
+            <source>Italic (Ctrl+I)</source>
+            <translation>斜体 (Ctrl+I)</translation>
+        </message>
+        <message>
+            <source>Underline (Ctrl+U)</source>
+            <translation>下線 (Ctrl+U)</translation>
+        </message>
+        <message>
+            <source>Color</source>
+            <translation>色</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>文字の色</translation>
+        </message>
+        <message>
+            <source>Text Colour</source>
+            <translation>文字の色</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>塗りつぶし</translation>
+        </message>
+        <message>
+            <source>Cell colour (cancel for none)</source>
+            <translation>セルの色 (キャンセルでなし)</translation>
+        </message>
+        <message>
+            <source>Cell Colour</source>
+            <translation>セルの色</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>枠線</translation>
+        </message>
+        <message>
+            <source>Thin borders around the cells (again to remove)</source>
+            <translation>セル周囲の細い罫線 (もう一度で解除)</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>整列</translation>
+        </message>
+        <message>
+            <source>Horizontal and vertical alignment, wrapping</source>
+            <translation>水平・垂直の配置、折り返し</translation>
+        </message>
+        <message>
+            <source>General</source>
+            <translation>標準</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>左</translation>
+        </message>
+        <message>
+            <source>Centre</source>
+            <translation>中央</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>右</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>上</translation>
+        </message>
+        <message>
+            <source>Middle</source>
+            <translation>中央</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>下</translation>
+        </message>
+        <message>
+            <source>Wrap Text</source>
+            <translation>折り返して全体を表示</translation>
+        </message>
+        <message>
+            <source>Merge Cells</source>
+            <translation>セルを結合</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>結合</translation>
+        </message>
+        <message>
+            <source>Unmerge Cells</source>
+            <translation>セルの結合を解除</translation>
+        </message>
+        <message>
+            <source>Unmerge</source>
+            <translation>結合解除</translation>
+        </message>
+        <message>
+            <source>Number format (type your own, like 0.0"kg")</source>
+            <translation>表示形式 (0.0"kg" のように入力)</translation>
+        </message>
+        <message>
+            <source>Fewer decimals</source>
+            <translation>小数点以下の桁を減らす</translation>
+        </message>
+        <message>
+            <source>More decimals</source>
+            <translation>小数点以下の桁を増やす</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>セル</translation>
+        </message>
+        <message>
+            <source>Rows, columns, fill</source>
+            <translation>行、列、フィル</translation>
+        </message>
+        <message>
+            <source>Insert Row Above</source>
+            <translation>上に行を挿入</translation>
+        </message>
+        <message>
+            <source>Insert Column Left</source>
+            <translation>左に列を挿入</translation>
+        </message>
+        <message>
+            <source>Delete Rows</source>
+            <translation>行を削除</translation>
+        </message>
+        <message>
+            <source>Delete Columns</source>
+            <translation>列を削除</translation>
+        </message>
+        <message>
+            <source>Fill Down (Ctrl+D)</source>
+            <translation>下方向へコピー (Ctrl+D)</translation>
+        </message>
+        <message>
+            <source>Fill Right (Ctrl+R)</source>
+            <translation>右方向へコピー (Ctrl+R)</translation>
+        </message>
+        <message>
+            <source>Fill Series</source>
+            <translation>連続データの作成</translation>
+        </message>
+        <message>
+            <source>Column Width…</source>
+            <translation>列の幅…</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>幅</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Column Width</source>
+            <translation>列の幅</translation>
+        </message>
+        <message>
+            <source>Freeze Panes Here</source>
+            <translation>ここでウィンドウ枠を固定</translation>
+        </message>
+        <message>
+            <source>Freeze Panes</source>
+            <translation>ウィンドウ枠の固定</translation>
+        </message>
+        <message>
+            <source>Panes are frozen in the saved file at %1 (the grid here scrolls as a whole)</source>
+            <translation>保存ファイルでは %1 でウィンドウ枠が固定されています (ここではグリッド全体がスクロールします)</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>データ</translation>
+        </message>
+        <message>
+            <source>Sum, sort, filter, find</source>
+            <translation>合計、並べ替え、フィルター、検索</translation>
+        </message>
+        <message>
+            <source>AutoSum (Alt+=)</source>
+            <translation>オート SUM (Alt+=)</translation>
+        </message>
+        <message>
+            <source>Average</source>
+            <translation>平均</translation>
+        </message>
+        <message>
+            <source>Count</source>
+            <translation>個数</translation>
+        </message>
+        <message>
+            <source>Maximum</source>
+            <translation>最大</translation>
+        </message>
+        <message>
+            <source>Minimum</source>
+            <translation>最小</translation>
+        </message>
+        <message>
+            <source>Sort A → Z</source>
+            <translation>昇順で並べ替え</translation>
+        </message>
+        <message>
+            <source>Sort Z → A</source>
+            <translation>降順で並べ替え</translation>
+        </message>
+        <message>
+            <source>Filter…</source>
+            <translation>フィルター…</translation>
+        </message>
+        <message>
+            <source>Show All Rows</source>
+            <translation>すべての行を表示</translation>
+        </message>
+        <message>
+            <source>Find and Replace… (Ctrl+F)</source>
+            <translation>検索と置換… (Ctrl+F)</translation>
+        </message>
+        <message>
+            <source>Chart</source>
+            <translation>グラフ</translation>
+        </message>
+        <message>
+            <source>A chart of the selected cells</source>
+            <translation>選択したセルのグラフ</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1 を開けませんでした: %2</translation>
+        </message>
+        <message>
+            <source>RYTE cannot write .%1 files: saving asks for a new file (XLSX keeps the most).</source>
+            <translation>RYTE は .%1 ファイルを書き込めません: 保存時に新しいファイルを指定します (XLSX が最も多く保持します)。</translation>
+        </message>
+        <message>
+            <source>Edit %1</source>
+            <translation>%1 を編集</translation>
+        </message>
+        <message>
+            <source>Format</source>
+            <translation>書式</translation>
+        </message>
+        <message>
+            <source>Count: %1</source>
+            <translation>個数: %1</translation>
+        </message>
+        <message>
+            <source>Sum: %1</source>
+            <translation>合計: %1</translation>
+        </message>
+        <message>
+            <source>Average: %1</source>
+            <translation>平均: %1</translation>
+        </message>
+        <message>
+            <source>Save Workbook</source>
+            <translation>ブックを保存</translation>
+        </message>
+        <message>
+            <source>Excel Workbook (*.xlsx);;CSV (*.csv)</source>
+            <translation>Excel ブック (*.xlsx);;CSV (*.csv)</translation>
+        </message>
+        <message>
+            <source>Export Workbook</source>
+            <translation>ブックを書き出す</translation>
+        </message>
+        <message>
+            <source>Excel Workbook (*.xlsx);;CSV, this sheet (*.csv);;TSV, this sheet (*.tsv);;HTML table, this sheet (*.html)</source>
+            <translation>Excel ブック (*.xlsx);;CSV、このシート (*.csv);;TSV、このシート (*.tsv);;HTML 表、このシート (*.html)</translation>
+        </message>
+        <message>
+            <source>Fill Down</source>
+            <translation>下方向へコピー</translation>
+        </message>
+        <message>
+            <source>Fill Right</source>
+            <translation>右方向へコピー</translation>
+        </message>
+        <message>
+            <source>AutoSum</source>
+            <translation>オート SUM</translation>
+        </message>
+        <message>
+            <source>Insert Rows</source>
+            <translation>行を挿入</translation>
+        </message>
+        <message>
+            <source>Insert Columns</source>
+            <translation>列を挿入</translation>
+        </message>
+        <message>
+            <source>Filter</source>
+            <translation>フィルター</translation>
+        </message>
+        <message>
+            <source>&gt;100, &lt;&gt;done, Seoul*, or a value</source>
+            <translation>&gt;100、&lt;&gt;完了、東京*、または値</translation>
+        </message>
+        <message>
+            <source>The first row is a header</source>
+            <translation>先頭行は見出し</translation>
+        </message>
+        <message>
+            <source>No header row</source>
+            <translation>見出し行なし</translation>
+        </message>
+        <message>
+            <source>Column</source>
+            <translation>縦</translation>
+        </message>
+        <message>
+            <source>Show rows where</source>
+            <translation>次の条件の行を表示</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n row(s) hidden by the filter</source>
+            <translation>
+                <numerusform>フィルターで非表示の行 %n</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Select the cells to chart first (labels in the first column or row)</source>
+            <translation>先にグラフにするセルを選択してください (先頭の列か行にラベル)</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>列</translation>
+        </message>
+        <message>
+            <source>Lines</source>
+            <translation>行</translation>
+        </message>
+        <message>
+            <source>Pie</source>
+            <translation>円</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>横棒</translation>
+        </message>
+        <message>
+            <source>Chart title</source>
+            <translation>グラフタイトル</translation>
+        </message>
+        <message>
+            <source>Save as PNG…</source>
+            <translation>PNG として保存…</translation>
+        </message>
+        <message>
+            <source>Save Chart</source>
+            <translation>グラフを保存</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>PNG 画像 (*.png)</translation>
+        </message>
+        <message>
+            <source>Find and Replace</source>
+            <translation>検索と置換</translation>
+        </message>
+        <message>
+            <source>Find</source>
+            <translation>検索</translation>
+        </message>
+        <message>
+            <source>Replace with</source>
+            <translation>置換後</translation>
+        </message>
+        <message>
+            <source>Find Next</source>
+            <translation>次を検索</translation>
+        </message>
+        <message>
+            <source>Replace All</source>
+            <translation>すべて置換</translation>
+        </message>
+        <message>
+            <source>"%1" was not found</source>
+            <translation>「%1」が見つかりません</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replaced in %n cell(s)</source>
+            <translation>
+                <numerusform>%n 個のセルで置換しました</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>拡張機能による変更</translation>
+        </message>
+    </context>
+    <context>
         <name>SimpleTerminal</name>
         <message>
             <source>Stop (Ctrl+C)</source>
@@ -20639,6 +24143,423 @@ alice@example.com, bob@test.com
         <message>
             <source>Failed to start: %1</source>
             <translation>起動に失敗しました: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>SlideEditor</name>
+        <message>
+            <source>Edit Text</source>
+            <translation>テキストを編集</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>移動</translation>
+        </message>
+        <message>
+            <source>Resize</source>
+            <translation>サイズ変更</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>削除</translation>
+        </message>
+        <message>
+            <source>Title Slide</source>
+            <translation>タイトルスライド</translation>
+        </message>
+        <message>
+            <source>Title and Content</source>
+            <translation>タイトルとコンテンツ</translation>
+        </message>
+        <message>
+            <source>Section Header</source>
+            <translation>セクション見出し</translation>
+        </message>
+        <message>
+            <source>Two Columns</source>
+            <translation>2 段組み</translation>
+        </message>
+        <message>
+            <source>Blank</source>
+            <translation>白紙</translation>
+        </message>
+        <message>
+            <source>Rectangle</source>
+            <translation>長方形</translation>
+        </message>
+        <message>
+            <source>Rounded Rectangle</source>
+            <translation>角丸長方形</translation>
+        </message>
+        <message>
+            <source>Ellipse</source>
+            <translation>楕円</translation>
+        </message>
+        <message>
+            <source>Triangle</source>
+            <translation>三角波</translation>
+        </message>
+        <message>
+            <source>Diamond</source>
+            <translation>ひし形</translation>
+        </message>
+        <message>
+            <source>Hexagon</source>
+            <translation>六角形</translation>
+        </message>
+        <message>
+            <source>Arrow</source>
+            <translation>矢印</translation>
+        </message>
+        <message>
+            <source>Star</source>
+            <translation>星</translation>
+        </message>
+        <message>
+            <source>Line</source>
+            <translation>線</translation>
+        </message>
+        <message>
+            <source>Light</source>
+            <translation>細字</translation>
+        </message>
+        <message>
+            <source>Dark</source>
+            <translation>ダーク</translation>
+        </message>
+        <message>
+            <source>Ocean</source>
+            <translation>オーシャン</translation>
+        </message>
+        <message>
+            <source>Forest</source>
+            <translation>フォレスト</translation>
+        </message>
+        <message>
+            <source>Sunset</source>
+            <translation>サンセット</translation>
+        </message>
+        <message>
+            <source>Monochrome</source>
+            <translation>モノクロ</translation>
+        </message>
+        <message>
+            <source>Speaker notes</source>
+            <translation>発表者ノート</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source> pt</source>
+            <translation> pt</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>なし</translation>
+        </message>
+        <message>
+            <source>Fade</source>
+            <translation>フェード</translation>
+        </message>
+        <message>
+            <source>Push</source>
+            <translation>プッシュ</translation>
+        </message>
+        <message>
+            <source>Wipe</source>
+            <translation>ワイプ</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>幅</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>高さ</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>回転</translation>
+        </message>
+        <message>
+            <source>Text size</source>
+            <translation>文字サイズ</translation>
+        </message>
+        <message>
+            <source>Fill Colour…</source>
+            <translation>塗りつぶしの色…</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>塗りつぶし</translation>
+        </message>
+        <message>
+            <source>Line Colour…</source>
+            <translation>線の色…</translation>
+        </message>
+        <message>
+            <source>Text Colour…</source>
+            <translation>文字の色…</translation>
+        </message>
+        <message>
+            <source>Text Colour</source>
+            <translation>文字の色</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>太字</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>左</translation>
+        </message>
+        <message>
+            <source>Centre</source>
+            <translation>中央</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>右</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>整列</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>上</translation>
+        </message>
+        <message>
+            <source>Middle</source>
+            <translation>中央</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>下</translation>
+        </message>
+        <message>
+            <source>Vertical</source>
+            <translation>縦</translation>
+        </message>
+        <message>
+            <source>Bring to Front</source>
+            <translation>最前面へ</translation>
+        </message>
+        <message>
+            <source>Send to Back</source>
+            <translation>最背面へ</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>複製</translation>
+        </message>
+        <message>
+            <source>Transition</source>
+            <translation>画面切り替え</translation>
+        </message>
+        <message>
+            <source>Position</source>
+            <translation>位置</translation>
+        </message>
+        <message>
+            <source>Text Size</source>
+            <translation>文字サイズ</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>メモ</translation>
+        </message>
+        <message>
+            <source>Move Slide</source>
+            <translation>スライドを移動</translation>
+        </message>
+        <message>
+            <source>New Slide: %1</source>
+            <translation>新しいスライド: %1</translation>
+        </message>
+        <message>
+            <source>Duplicate Slide</source>
+            <translation>スライドを複製</translation>
+        </message>
+        <message>
+            <source>Delete Slide</source>
+            <translation>スライドを削除</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>保存 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>書き出し</translation>
+        </message>
+        <message>
+            <source>PDF, pictures, outline</source>
+            <translation>PDF、画像、アウトライン</translation>
+        </message>
+        <message>
+            <source>PDF…</source>
+            <translation>PDF…</translation>
+        </message>
+        <message>
+            <source>Export PDF</source>
+            <translation>PDF を書き出す</translation>
+        </message>
+        <message>
+            <source>PDF (*.pdf)</source>
+            <translation>PDF (*.pdf)</translation>
+        </message>
+        <message>
+            <source>Slides as PNG Pictures…</source>
+            <translation>スライドを PNG 画像で…</translation>
+        </message>
+        <message>
+            <source>Outline as Markdown…</source>
+            <translation>アウトラインを Markdown で…</translation>
+        </message>
+        <message>
+            <source>Export Outline</source>
+            <translation>アウトラインを書き出す</translation>
+        </message>
+        <message>
+            <source>Markdown (*.md)</source>
+            <translation>Markdown (*.md)</translation>
+        </message>
+        <message>
+            <source>PowerPoint (.pptx)…</source>
+            <translation>PowerPoint (.pptx)…</translation>
+        </message>
+        <message>
+            <source>Export PowerPoint</source>
+            <translation>PowerPoint に書き出す</translation>
+        </message>
+        <message>
+            <source>PowerPoint (*.pptx)</source>
+            <translation>PowerPoint (*.pptx)</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>元に戻す (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>やり直し (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>New Slide</source>
+            <translation>新しいスライド</translation>
+        </message>
+        <message>
+            <source>A new slide after this one (Ctrl+M)</source>
+            <translation>このスライドの後に新しいスライド (Ctrl+M)</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>テキスト</translation>
+        </message>
+        <message>
+            <source>A text box</source>
+            <translation>テキストボックス</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>形状</translation>
+        </message>
+        <message>
+            <source>Rectangles, ellipses, arrows…</source>
+            <translation>長方形、楕円、矢印…</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>画像</translation>
+        </message>
+        <message>
+            <source>Insert a picture</source>
+            <translation>画像を挿入</translation>
+        </message>
+        <message>
+            <source>Insert Picture</source>
+            <translation>画像を挿入</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.jpeg *.gif *.bmp *.webp)</source>
+            <translation>画像 (*.png *.jpg *.jpeg *.gif *.bmp *.webp)</translation>
+        </message>
+        <message>
+            <source>The picture could not be read</source>
+            <translation>画像を読み込めませんでした</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>背景</translation>
+        </message>
+        <message>
+            <source>This slide's background colour</source>
+            <translation>このスライドの背景色</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>テーマ</translation>
+        </message>
+        <message>
+            <source>Colours for every slide</source>
+            <translation>すべてのスライドの配色</translation>
+        </message>
+        <message>
+            <source>▶ Present</source>
+            <translation>▶ 発表</translation>
+        </message>
+        <message>
+            <source>Slide show from the start (F5); Shift+F5 from this slide</source>
+            <translation>最初からスライドショー (F5)、Shift+F5 でこのスライドから</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1 を開けませんでした: %2</translation>
+        </message>
+        <message>
+            <source>RYTE cannot write .%1 files: saving asks for a new file (PPTX keeps the most).</source>
+            <translation>RYTE は .%1 ファイルを書き込めません: 保存時に新しいファイルを指定します (PPTX が最も多く保持します)。</translation>
+        </message>
+        <message>
+            <source>Slide %1 of %2</source>
+            <translation>スライド %1 / %2</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>挿入</translation>
+        </message>
+        <message>
+            <source>Export Slides as Pictures</source>
+            <translation>スライドを画像で書き出す</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n slide(s) saved as pictures</source>
+            <translation>
+                <numerusform>スライド %n 枚を画像で保存しました</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Save Presentation</source>
+            <translation>プレゼンテーションを保存</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>拡張機能による変更</translation>
         </message>
     </context>
     <context>
@@ -23052,6 +26973,495 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
         <message>
             <source>Could not save %1: %2</source>
             <translation>%1 を保存できませんでした: %2</translation>
+        </message>
+        <message>
+            <source>Run App</source>
+            <translation>アプリを実行</translation>
+        </message>
+        <message>
+            <source>App Window</source>
+            <translation>アプリウィンドウ</translation>
+        </message>
+        <message>
+            <source>Frameless (the app draws its own window)</source>
+            <translation>フレームなし (アプリがウィンドウを自分で描く)</translation>
+        </message>
+        <message>
+            <source>Own title bar with close and minimise (frameless)</source>
+            <translation>閉じる・最小化付きの独自タイトルバー (フレームなし)</translation>
+        </message>
+        <message>
+            <source>Resizable</source>
+            <translation>サイズ変更可</translation>
+        </message>
+        <message>
+            <source>Always on top</source>
+            <translation>常に手前に表示</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Window opacity</source>
+            <translation>ウィンドウの不透明度</translation>
+        </message>
+        <message>
+            <source>Title bar colour</source>
+            <translation>タイトルバーの色</translation>
+        </message>
+        <message>
+            <source>Title text colour</source>
+            <translation>タイトル文字の色</translation>
+        </message>
+        <message>
+            <source>App Script</source>
+            <translation>アプリスクリプト</translation>
+        </message>
+        <message>
+            <source>JavaScript run when the app starts. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</source>
+            <translation>アプリ起動時に実行する JavaScript。app.text("name")、app.setText("name", "…")、app.value("input")、app.show/hide("name")、app.setColor/setBackground("name", "#hex")、app.navigate("screen")、app.message("…")、app.setTitle("…")、app.close()、app.vars。</translation>
+        </message>
+        <message>
+            <source>Click Script</source>
+            <translation>クリックスクリプト</translation>
+        </message>
+        <message>
+            <source>Select an element first</source>
+            <translation>先に要素を選択してください</translation>
+        </message>
+        <message>
+            <source>Click Script: %1</source>
+            <translation>クリックスクリプト: %1</translation>
+        </message>
+        <message>
+            <source>JavaScript run when this element is clicked in the running app; `self` is its name. Example: app.setText("result", app.value("name") + "!")</source>
+            <translation>実行中のアプリでこの要素をクリックしたときの JavaScript。`self` は要素名です。例: app.setText("result", app.value("name") + "!")</translation>
+        </message>
+    </context>
+    <context>
+        <name>VideoEditor</name>
+        <message>
+            <source>Track</source>
+            <translation>トラック</translation>
+        </message>
+        <message>
+            <source>Move Clip</source>
+            <translation>クリップを移動</translation>
+        </message>
+        <message>
+            <source>Trim Clip</source>
+            <translation>クリップをトリム</translation>
+        </message>
+        <message>
+            <source>Close Gap Here</source>
+            <translation>ここの隙間を詰める</translation>
+        </message>
+        <message>
+            <source>Close Gap</source>
+            <translation>隙間を詰める</translation>
+        </message>
+        <message>
+            <source>Add Marker</source>
+            <translation>マーカーを追加</translation>
+        </message>
+        <message>
+            <source>Marker</source>
+            <translation>マーカー</translation>
+        </message>
+        <message>
+            <source>Media (double-click to add at the playhead)</source>
+            <translation>メディア (ダブルクリックで再生ヘッドに追加)</translation>
+        </message>
+        <message>
+            <source>Import…</source>
+            <translation>インポート…</translation>
+        </message>
+        <message>
+            <source>Start (Home)</source>
+            <translation>先頭 (Home)</translation>
+        </message>
+        <message>
+            <source>One frame back (←)</source>
+            <translation>1 フレーム戻る (←)</translation>
+        </message>
+        <message>
+            <source>▶ Play</source>
+            <translation>▶ 再生</translation>
+        </message>
+        <message>
+            <source>Render a quick preview from the playhead and play it</source>
+            <translation>再生ヘッドから簡易プレビューを作って再生</translation>
+        </message>
+        <message>
+            <source>One frame forward (→)</source>
+            <translation>1 フレーム進む (→)</translation>
+        </message>
+        <message>
+            <source>End (End)</source>
+            <translation>終了 (End)</translation>
+        </message>
+        <message>
+            <source> s</source>
+            <translation> 秒</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>白黒</translation>
+        </message>
+        <message>
+            <source>Mute its sound</source>
+            <translation>音声をミュート</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>開始</translation>
+        </message>
+        <message>
+            <source>Source in</source>
+            <translation>ソースのイン点</translation>
+        </message>
+        <message>
+            <source>Source out</source>
+            <translation>ソースのアウト点</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>速度</translation>
+        </message>
+        <message>
+            <source>Volume</source>
+            <translation>音量</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>不透明度</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Scale</source>
+            <translation>拡大率</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>回転</translation>
+        </message>
+        <message>
+            <source>Fade in</source>
+            <translation>フェードイン</translation>
+        </message>
+        <message>
+            <source>Fade out</source>
+            <translation>フェードアウト</translation>
+        </message>
+        <message>
+            <source>Brightness</source>
+            <translation>明るさ</translation>
+        </message>
+        <message>
+            <source>Contrast</source>
+            <translation>コントラスト</translation>
+        </message>
+        <message>
+            <source>Saturation</source>
+            <translation>彩度</translation>
+        </message>
+        <message>
+            <source>Blur</source>
+            <translation>ぼかし</translation>
+        </message>
+        <message>
+            <source>Title text</source>
+            <translation>タイトルテキスト</translation>
+        </message>
+        <message>
+            <source>Title size</source>
+            <translation>タイトルサイズ</translation>
+        </message>
+        <message>
+            <source>Colour…</source>
+            <translation>色…</translation>
+        </message>
+        <message>
+            <source>Title / card colour</source>
+            <translation>タイトル/カードの色</translation>
+        </message>
+        <message>
+            <source>Clip Properties</source>
+            <translation>クリップのプロパティ</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>色</translation>
+        </message>
+        <message>
+            <source>Split</source>
+            <translation>分割</translation>
+        </message>
+        <message>
+            <source>Delete Clip</source>
+            <translation>クリップを削除</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Save the project (Ctrl+S)</source>
+            <translation>プロジェクトを保存 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>エクスポート…</translation>
+        </message>
+        <message>
+            <source>Render MP4, WebM, GIF, MP3 or WAV</source>
+            <translation>MP4、WebM、GIF、MP3、WAV に書き出し</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>元に戻す (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>やり直し (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Add video, sound and pictures to the media list</source>
+            <translation>動画、サウンド、画像をメディア一覧に追加</translation>
+        </message>
+        <message>
+            <source>Title</source>
+            <translation>タイトル</translation>
+        </message>
+        <message>
+            <source>A text title at the playhead</source>
+            <translation>再生ヘッド位置にテキストタイトル</translation>
+        </message>
+        <message>
+            <source>Colour Card</source>
+            <translation>カラーカード</translation>
+        </message>
+        <message>
+            <source>A plain colour at the playhead</source>
+            <translation>再生ヘッド位置に単色</translation>
+        </message>
+        <message>
+            <source>Split (S)</source>
+            <translation>分割 (S)</translation>
+        </message>
+        <message>
+            <source>Cut the selected clip at the playhead</source>
+            <translation>選択したクリップを再生ヘッドで分割</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>削除</translation>
+        </message>
+        <message>
+            <source>Remove the selected clip (Delete)</source>
+            <translation>選択したクリップを削除 (Delete)</translation>
+        </message>
+        <message>
+            <source>Tracks</source>
+            <translation>トラック</translation>
+        </message>
+        <message>
+            <source>Add tracks</source>
+            <translation>トラックを追加</translation>
+        </message>
+        <message>
+            <source>Add Video Track</source>
+            <translation>ビデオトラックを追加</translation>
+        </message>
+        <message>
+            <source>Add Track</source>
+            <translation>トラックを追加</translation>
+        </message>
+        <message>
+            <source>Add Audio Track</source>
+            <translation>オーディオトラックを追加</translation>
+        </message>
+        <message>
+            <source>Project…</source>
+            <translation>プロジェクト…</translation>
+        </message>
+        <message>
+            <source>Frame size, frame rate, background</source>
+            <translation>フレームサイズ、フレームレート、背景</translation>
+        </message>
+        <message>
+            <source>Zoom to Fit</source>
+            <translation>全体表示</translation>
+        </message>
+        <message>
+            <source>The whole timeline</source>
+            <translation>タイムライン全体</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1 を開けませんでした: %2</translation>
+        </message>
+        <message>
+            <source>The video editor renders with ffmpeg, which was not found. Install it (it must be on PATH) to see frames and export.</source>
+            <translation>ビデオエディターは ffmpeg で描画しますが、見つかりません。フレームの表示と書き出しにはインストールしてください (PATH 上に必要)。</translation>
+        </message>
+        <message>
+            <source> (missing)</source>
+            <translation> (なし)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n clip(s)</source>
+            <translation>
+                <numerusform>クリップ %n 個</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>length %1</source>
+            <translation>長さ %1</translation>
+        </message>
+        <message>
+            <source>Import Media</source>
+            <translation>メディアを読み込む</translation>
+        </message>
+        <message>
+            <source>Media (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.flac *.ogg *.m4a *.aac *.png *.jpg *.jpeg *.gif *.webp *.bmp);;All files (*)</source>
+            <translation>メディア (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.flac *.ogg *.m4a *.aac *.png *.jpg *.jpeg *.gif *.webp *.bmp);;すべてのファイル (*)</translation>
+        </message>
+        <message>
+            <source>ffmpeg is needed to read media files</source>
+            <translation>メディアファイルの読み込みには ffmpeg が必要です</translation>
+        </message>
+        <message>
+            <source>Add Clip</source>
+            <translation>クリップを追加</translation>
+        </message>
+        <message>
+            <source>Add Title</source>
+            <translation>タイトルを追加</translation>
+        </message>
+        <message>
+            <source>Add Colour Card</source>
+            <translation>カラーカードを追加</translation>
+        </message>
+        <message>
+            <source>ffmpeg not found</source>
+            <translation>ffmpeg が見つかりません</translation>
+        </message>
+        <message>
+            <source>Preparing the preview…</source>
+            <translation>プレビューを準備中…</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>キャンセル</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>プレビュー</translation>
+        </message>
+        <message>
+            <source>Preview rendered to %1 (this build cannot play video)</source>
+            <translation>プレビューを %1 に出力しました (このビルドは動画を再生できません)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>書き出し</translation>
+        </message>
+        <message>
+            <source>Exporting needs ffmpeg on PATH.</source>
+            <translation>書き出しには PATH 上の ffmpeg が必要です。</translation>
+        </message>
+        <message>
+            <source>Export Video</source>
+            <translation>動画を書き出す</translation>
+        </message>
+        <message>
+            <source>MP4 (H.264 + AAC)</source>
+            <translation>MP4 (H.264 + AAC)</translation>
+        </message>
+        <message>
+            <source>WebM (VP9 + Opus)</source>
+            <translation>WebM (VP9 + Opus)</translation>
+        </message>
+        <message>
+            <source>Animated GIF</source>
+            <translation>アニメーション GIF</translation>
+        </message>
+        <message>
+            <source>Sound only: MP3</source>
+            <translation>音声のみ: MP3</translation>
+        </message>
+        <message>
+            <source>Sound only: WAV</source>
+            <translation>音声のみ: WAV</translation>
+        </message>
+        <message>
+            <source>Project size (%1×%2)</source>
+            <translation>プロジェクトサイズ (%1×%2)</translation>
+        </message>
+        <message>
+            <source>CRF: lower is better quality and a larger file (18–28 is usual)</source>
+            <translation>CRF: 小さいほど高画質・大きなファイル (通常 18–28)</translation>
+        </message>
+        <message>
+            <source>Format</source>
+            <translation>書式</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>サイズ</translation>
+        </message>
+        <message>
+            <source>Quality (CRF)</source>
+            <translation>品質 (CRF)</translation>
+        </message>
+        <message>
+            <source>Exporting %1…</source>
+            <translation>%1 を書き出し中…</translation>
+        </message>
+        <message>
+            <source>Exported %1</source>
+            <translation>%1 をエクスポートしました</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>幅</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>高さ</translation>
+        </message>
+        <message>
+            <source>Frame rate</source>
+            <translation>フレームレート</translation>
+        </message>
+        <message>
+            <source> fps</source>
+            <translation> fps</translation>
+        </message>
+        <message>
+            <source>Project</source>
+            <translation>プロジェクト</translation>
+        </message>
+        <message>
+            <source>Project Settings</source>
+            <translation>プロジェクト設定</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>拡張機能による変更</translation>
         </message>
     </context>
     <context>

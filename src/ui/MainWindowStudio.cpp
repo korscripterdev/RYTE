@@ -8,6 +8,13 @@
 #include "ai/AiChatPanel.h"
 #include "android/AndroidPanel.h"
 #include "office/Viewers.h"
+#include "office/DocumentEditor.h"
+#include "office/DrawingEditor.h"
+#include "office/SheetEditor.h"
+#include "office/SlideEditor.h"
+#include "office/Scene3D.h"
+#include "media/VideoEditor.h"
+#include "studio/SceneEditor.h"
 #include "studio/FlowEditor.h"
 #include "studio/PixelEditor.h"
 #include "studio/StudioHome.h"
@@ -15,6 +22,7 @@
 #include "ui/Toast.h"
 
 #include <QCoreApplication>
+#include <QDir>
 #include <QDesktopServices>
 #include <QProcess>
 #include <QFileDialog>
@@ -27,6 +35,8 @@
 #include <QToolButton>
 #include <QUrl>
 
+#include <functional>
+
 QString MainWindow::studioOf(const EditorTab *tab)
 {
 	const QString studio = tab ? tab->property("ryteStudio").toString() : QString();
@@ -36,11 +46,13 @@ QString MainWindow::studioOf(const EditorTab *tab)
 QString MainWindow::studioForFile(const QString &path)
 {
 	const QString suffix = QFileInfo(path).suffix().toLower();
-	if (suffix == QLatin1String("ryui") || suffix == QLatin1String("ryflow")) {
+	if (suffix == QLatin1String("ryui") || suffix == QLatin1String("ryflow") || suffix == QLatin1String("ryscene")) {
 		return QStringLiteral("dev");
 	}
 	static const QStringList designer { QStringLiteral("rypix"), QStringLiteral("svg"), QStringLiteral("obj"), QStringLiteral("stl"), QStringLiteral("ply"), QStringLiteral("dxf"),
-		QStringLiteral("ttf"), QStringLiteral("otf"), QStringLiteral("woff"), QStringLiteral("woff2") };
+		QStringLiteral("dwg"), QStringLiteral("gltf"), QStringLiteral("glb"), QStringLiteral("fbx"), QStringLiteral("ryscene3d"), QStringLiteral("docx"), QStringLiteral("doc"),
+		QStringLiteral("hwp"), QStringLiteral("hwpx"), QStringLiteral("odt"), QStringLiteral("rtf"), QStringLiteral("xlsx"), QStringLiteral("xls"), QStringLiteral("pptx"),
+		QStringLiteral("ppt"), QStringLiteral("ryvideo"), QStringLiteral("ttf"), QStringLiteral("otf"), QStringLiteral("woff"), QStringLiteral("woff2") };
 	if (designer.contains(suffix) || Languages::isImageFile(path) || Languages::isFontFile(path) || Languages::isAudioFile(path) || Languages::isVideoFile(path)) {
 		return QStringLiteral("designer");
 	}
@@ -108,6 +120,68 @@ void MainWindow::buildStudioCommands(QMenu *view)
 			notify(tr("Open a flow first"), Toast::Warning);
 		}
 	}, QStringLiteral("file-code"));
+	const auto onDesigner = [this](void (UiDesigner::*fn)()) {
+		if (auto *designer = qobject_cast<UiDesigner *>(currentTab())) {
+			(designer->*fn)();
+		} else {
+			notify(tr("Open a UI design first"), Toast::Warning);
+		}
+	};
+	// New files of every Studio editor: asks where, writes a starting file, opens it.
+	const auto newFile = [this](const QString &title, const QString &name, const QString &filter, const std::function<bool(const QString &, QString *)> &create) {
+		const QString path = QFileDialog::getSaveFileName(this, title, QDir(m_root.isEmpty() ? QDir::homePath() : m_root).filePath(name), filter);
+		if (path.isEmpty()) return;
+		QString error;
+		if (!create(path, &error)) {
+			notify(tr("Could not create %1: %2").arg(QFileInfo(path).fileName(), error), Toast::Error);
+			return;
+		}
+		openFile(path);
+	};
+	addCommand(studios, QT_TR_NOOP("Designer Studio: New Document…"), QKeySequence(), [this, newFile] {
+		newFile(tr("New Document"), tr("Document.docx"), tr("Word Document (*.docx)"), &DocumentEditor::createEmpty);
+	}, QStringLiteral("file"));
+	addCommand(studios, QT_TR_NOOP("Designer Studio: New Spreadsheet…"), QKeySequence(), [this, newFile] {
+		newFile(tr("New Spreadsheet"), tr("Workbook.xlsx"), tr("Excel Workbook (*.xlsx)"), &SheetEditor::createEmpty);
+	}, QStringLiteral("layout"));
+	addCommand(studios, QT_TR_NOOP("Designer Studio: New Presentation…"), QKeySequence(), [this, newFile] {
+		newFile(tr("New Presentation"), tr("Presentation.pptx"), tr("PowerPoint (*.pptx)"), &SlideEditor::createEmpty);
+	}, QStringLiteral("thumbnails"));
+	addCommand(studios, QT_TR_NOOP("Designer Studio: New CAD Drawing…"), QKeySequence(), [this, newFile] {
+		newFile(tr("New Drawing"), tr("Drawing.dxf"), tr("DXF drawing (*.dxf)"), &DrawingEditor::createEmpty);
+	}, QStringLiteral("image"));
+	addCommand(studios, QT_TR_NOOP("Designer Studio: New 3D Scene…"), QKeySequence(), [this, newFile] {
+		newFile(tr("New 3D Scene"), tr("Scene.ryscene3d"), tr("RYTE 3D scene (*.ryscene3d)"), [](const QString &path, QString *error) {
+			Scene3D::Scene s;
+			s.objects << Scene3D::makePrimitive(Scene3D::Primitive::Cube);
+			return Scene3D::save(path, s, error);
+		});
+	}, QStringLiteral("diamond"));
+	addCommand(studios, QT_TR_NOOP("Designer Studio: New Video Project…"), QKeySequence(), [this, newFile] {
+		newFile(tr("New Video Project"), tr("Video.ryvideo"), tr("RYTE video project (*.ryvideo)"), &VideoEditor::createEmpty);
+	}, QStringLiteral("video"));
+	addCommand(studios, QT_TR_NOOP("Designer Studio: Edit This Video in the Video Editor"), QKeySequence(), [this] {
+		QString media = currentTab() ? currentTab()->filePath() : QString();
+		if (media.isEmpty() || !(Languages::isVideoFile(media) || Languages::isAudioFile(media))) {
+			media = QFileDialog::getOpenFileName(this, tr("Edit Video"), m_root, tr("Video and sound (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.m4a)"));
+		}
+		if (media.isEmpty()) return;
+		const QString project = QFileInfo(media).absolutePath() + QLatin1Char('/') + QFileInfo(media).completeBaseName() + QStringLiteral(".ryvideo");
+		QString error;
+		if (!QFileInfo::exists(project) && !VideoEditor::createFor(project, media, &error)) {
+			notify(error, Toast::Error);
+			return;
+		}
+		openFile(project);
+	}, QStringLiteral("video"));
+	addCommand(studios, QT_TR_NOOP("Dev Studio: New Game Scene…"), QKeySequence(), [this, newFile] {
+		newFile(tr("New Game Scene"), tr("Level.ryscene"), tr("RYTE game scene (*.ryscene)"), &SceneEditor::createEmpty);
+	}, QStringLiteral("play"));
+	addCommand(studios, QT_TR_NOOP("Studio: Run Extension Tool…"), QKeySequence(), [this] { runStudioExtensionTool(); }, QStringLiteral("extensions"));
+	addCommand(studios, QT_TR_NOOP("Dev Studio: Run App"), QKeySequence(), [onDesigner] { onDesigner(&UiDesigner::runApp); }, QStringLiteral("play"));
+	addCommand(studios, QT_TR_NOOP("Dev Studio: App Window Settings…"), QKeySequence(), [onDesigner] { onDesigner(&UiDesigner::windowSettings); }, QStringLiteral("layout"));
+	addCommand(studios, QT_TR_NOOP("Dev Studio: Edit App Script…"), QKeySequence(), [onDesigner] { onDesigner(&UiDesigner::editAppScript); }, QStringLiteral("code-js"));
+	addCommand(studios, QT_TR_NOOP("Dev Studio: Edit Click Script of the Selection…"), QKeySequence(), [onDesigner] { onDesigner(&UiDesigner::editClickScript); }, QStringLiteral("code-js"));
 	addCommand(studios, QT_TR_NOOP("Dev Studio: Export React…"), QKeySequence(), [this] {
 		if (auto *designer = qobject_cast<UiDesigner *>(currentTab())) {
 			designer->exportReact();

@@ -52,7 +52,7 @@ ryte_add_test(tst_github SOURCES
 	${RYTE_SRC}/git/GitHub.cpp
 	${RYTE_SRC}/core/Updates.cpp
 	${RYTE_SRC}/core/Env.cpp
-	LIBS Qt6::Network)
+	LIBS Qt6::Network Qt6::Concurrent)
 
 ryte_add_test(tst_security SOURCES
 	${RYTE_SRC}/security/SecretScanner.cpp
@@ -112,4 +112,33 @@ ryte_add_test(tst_assets SOURCES
 	${RYTE_SRC}/android/Adb.cpp
 	${RYTE_SRC}/core/Env.cpp
 	${RYTE_SRC}/studio/UiDocument.cpp
+	LIBS Qt6::Gui Qt6::Concurrent)
+
+ryte_add_test(tst_office SOURCES
+	${RYTE_SRC}/core/Zip.cpp
+	${RYTE_SRC}/office/OfficeDoc.cpp
+	${RYTE_SRC}/office/LegacyOffice.cpp
+	${RYTE_SRC}/office/DocxIO.cpp
+	${RYTE_SRC}/office/Formula.cpp
+	${RYTE_SRC}/office/Workbook.cpp
+	${RYTE_SRC}/office/Mesh.cpp
+	${RYTE_SRC}/office/Scene3D.cpp
+	${RYTE_SRC}/office/Dxf.cpp
+	${RYTE_SRC}/office/DxfEdit.cpp
+	${RYTE_SRC}/office/Presentation.cpp
+	${RYTE_SRC}/studio/PhotoOps.cpp
+	LIBS Qt6::Gui Qt6::Xml)
+
+ryte_add_test(tst_media SOURCES
+	${RYTE_SRC}/media/AudioDsp.cpp
+	${RYTE_SRC}/media/VideoProject.cpp
 	LIBS Qt6::Gui)
+
+find_package(Qt6 QUIET COMPONENTS Qml)
+if(TARGET Qt6::Qml)
+	ryte_add_test(tst_game SOURCES
+		${RYTE_SRC}/studio/GameRuntime.cpp
+		LIBS Qt6::Gui Qt6::Qml)
+	target_compile_definitions(tst_game PRIVATE RYTE_HAS_QML=1)
+	qt_add_resources(tst_game "engine" PREFIX "/engine" BASE ${CMAKE_SOURCE_DIR}/resources/engine FILES ${CMAKE_SOURCE_DIR}/resources/engine/ryte-engine.js)
+endif()

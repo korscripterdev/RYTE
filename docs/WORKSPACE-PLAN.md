@@ -110,7 +110,7 @@
 
 - 레이어(불투명도·혼합 7종), 프레임, 어니언 스킨, 재생, 스프라이트 시트, GIF 내보내기·**가져오기**(모든 프레임, 속도), `.rypix`, 픽셀 브러시와 **부드러운 브러시**(안티앨리어싱), 펜 압력, 사각형·**올가미**·**마법봉**(허용 오차, 연속/전체) 선택과 Shift 추가·반전, 이동, 클립보드, 뒤집기·회전, **자유 변형**(배율·임의 각도, 선명/부드럽게), **사진 보정**(밝기·대비·채도, 반전, 흑백, 흐림 — 실시간 미리 보기), **팔레트 파일**(GIMP `.gpl`, JASC `.pal`, `.hex`), 캔버스 크기.
 - 선택은 임의 모양(`QRegion`)이고 모든 연산이 그 모양 안에서만 바뀝니다(`PixelOps`, 테스트 `pixelRegionsAndAdjustments`).
-- 알려진 한계: 레이어 마스크와 텍스트 도구는 없습니다.
+- 알려진 한계: 레이어 마스크는 없습니다(텍스트는 Phase 11의 사진 메뉴에 추가).
 
 ## Phase 8 — Dev Studio 런타임: 흐름(Flow) (완료)
 
@@ -145,7 +145,34 @@
 | 기타 오디오·영상 | 재생(기존), 파형(ffmpeg) | ffmpeg | 구간 자르기(ffmpeg, 키프레임 또는 재인코딩) | 새 파일 | 원래 형식 | ffmpeg에 따름 |
 
 - 테스트: `zipAndOfficeFiles`(실제 형식대로 만든 DOCX·HWPX·HWP(OLE 미니 스트림)·XLSX·PPTX, 이 Mac에 있는 Apple의 실제 XLSX), `meshesAndDrawings`, `audioEditing`.
-- 알려진 한계: 오래된 바이너리 `.doc`·`.xls`·`.ppt`, CAD의 DWG, 3D의 FBX·glTF는 읽지 않습니다. 문서는 편집하지 않습니다(보기와 내보내기).
+- 이 표는 읽기 전용 뷰어입니다. 편집기와 추가 형식은 Phase 11(설정 *오피스, 3D 및 CAD › 문서·시트·슬라이드·3D·CAD 편집*을 끄면 이 뷰어로 엽니다).
+
+## Phase 11 — 편집기, 게임 엔진, 앱 실행, 확장 Studio API (완료)
+
+모두 외부 라이브러리 없이 Qt만으로 구현했습니다(게임과 앱 스크립트는 Qt QML의 `QJSEngine`). 동영상·MP3 등은 ffmpeg, DWG는 ODA File Converter 또는 LibreDWG가 설치되어 있을 때 씁니다.
+
+| 형식 | 편집 | 원본 저장 | 내보내기 | 비고 |
+|---|---|---|---|---|
+| DOCX | ✔ 스타일·글꼴·목록·표·그림·링크·쪽 나누기 | ✔ | PDF, ODT, HTML, Markdown, 텍스트 | 머리글·바닥글·각주·주석은 읽지 않음, 변경 내용 추적은 삽입된 글을 그대로 받아들임 |
+| DOC(Word 97–2003) · HWP · HWPX · RTF · ODT | ✔(텍스트와 구조) | ✘ 새 파일(DOCX) | 위와 같음 | `.doc`는 텍스트·표만(서식 없음). 실제 Word 97 문서 1개로 확인 |
+| XLSX · XLSM | ✔ 수식 약 140개·서식·병합·차트·정렬·필터 | ✔ | CSV, TSV, HTML, 차트 PNG | 틀 고정은 파일에 저장되지만 화면 격자는 한 번에 스크롤. 피벗·조건부 서식·매크로 없음 |
+| XLS(BIFF8) | ✔ | ✘ 새 파일(XLSX) | 위와 같음 | 값과 수식 결과만. 실제 `.xls` 파일로는 확인하지 못함 |
+| PPTX | ✔ 레이아웃·테마·텍스트·도형·그림·노트·전환·슬라이드 쇼 | ✔ | PDF, PNG, Markdown | 애니메이션·차트·SmartArt 없음. 노트는 PPTX에 다시 쓰지 않음 |
+| PPT(97–2003) | 텍스트만 | ✘ 새 파일(PPTX) | 위와 같음 | 실제 `.ppt` 파일로는 확인하지 못함 |
+| glTF · GLB · OBJ · STL · PLY · .ryscene3d | ✔ 개체 변형·기본 도형·메시 도구 | ✔ | 각 형식 | 텍스처·애니메이션·스키닝 없음 |
+| FBX(바이너리·ASCII) | ✔ | ✘ 새 파일 | GLB 등 | 메시와 변형만 |
+| DXF | ✔ 그리기·스냅·수정·레이어·배열 | ✔(R12) | DWG, SVG, PNG, PDF | 해치·치수·블록은 그리지 않음 |
+| DWG | 변환기 있으면 ✔ | 변환기로 | 위와 같음 | 이 PC에 변환기가 없어 실제 변환은 확인하지 못함 |
+| WAV · MP3 · FLAC · OGG · M4A … | ✔ 파형·스펙트럼·효과·녹음 | ✔(WAV 직접, 나머지 ffmpeg) | WAV, MP3, FLAC, OGG, Opus, AAC | 한 파일 편집기(멀티트랙 세션·실시간 이펙트 체인 없음) |
+| `.ryvideo` | ✔ 트랙·클립·자르기·제목·효과·전환 | ✔ | MP4, WebM, GIF, MP3, WAV | ffmpeg로 렌더링. 이 PC의 ffmpeg가 2013년 판이라 최종 렌더링은 확인하지 못함(명령 생성은 테스트) |
+| `.ryscene` | ✔ 개체·컴포넌트·비헤이비어·이벤트·스크립트·플레이 | ✔ | HTML5 한 파일 | `docs/GAME-ENGINE.md`. 회전 충돌·타일맵·파티클 없음 |
+| `.ryui` 앱 실행 | ✔ 창 설정·앱/클릭 스크립트 | ✔ | (HTML·QML·React 내보내기는 Phase 6) | 스크립트는 HTML 내보내기에 들어가지 않음 |
+| 그림(Pixel Studio) | ✔ 필터·보정·그라디언트·복구·텍스트·크기 | ✔ | PNG, GIF, .rypix | 최대 12000×12000. 레이어 마스크 없음 |
+
+- **확장 Studio API**(`docs/EXTENSION-STUDIO-API.md`): 모든 편집기가 `Scriptable`(상태 JSON + 연산, 한 번 적용이 실행 취소 한 단계)을 구현하고, 확장은 `ryte.studio`로 읽기·변경, JavaScript 시트 함수, *Studio: 확장 도구 실행…* 도구, 변경 이벤트, 파일 생성·열기, Studio 전환, 창 스타일 시트·제목을 씁니다. 실제 앱에서 예제 확장으로 시트 함수(`=DOUBLE(A1)` → 42), 적용·상태·도구·이벤트·스타일 시트를 확인했습니다.
+- **OS 파일 연결**: `.ryscene`, `.ryvideo`, `.ryscene3d`를 Windows(자기 형식은 기본 프로그램, 다른 프로그램이 이미 정했으면 건드리지 않음)·macOS(UTI)·Debian(MIME)에 추가. `.rypack`·`.rypix`·`.ryflow`·`.ryui`·`.ryproj`도 같은 방식.
+- 테스트: `tst_office`(수식·XLSX/CSV/DOCX/PPTX 왕복·3D·FBX·도면·사진 필터·ZIP 쓰기, 선택: 실제 옛 Office 파일), `tst_media`(WAV·편집·레벨·시간/음높이·필터·다이내믹·노이즈 감소·효과·음량·동영상 프로젝트), `tst_game`(물리·비헤이비어·이벤트·생성·오류·악의적 장면).
+- 알려진 한계: macOS·Debian에서는 아직 빌드하지 않았습니다. 위 표의 비고 외에, 오디오 재생·녹음 장치는 오프스크린 테스트에서 확인하지 못했습니다.
 
 ## 별도 — Android ADB·Logcat (완료)
 
@@ -166,4 +193,5 @@
 | Phase 8 Dev Studio 런타임(흐름) | 완료 |
 | Phase 9 스냅샷·Recovery Center | 완료 |
 | Phase 10 3D·CAD·문서·시트·프레젠테이션·영상·오디오 | 완료(형식별 지원 수준은 위 표) |
+| Phase 11 편집기·게임 엔진·앱 실행·확장 Studio API | 완료(형식별 수준과 한계는 위 표) |
 | 별도: Android ADB·Logcat | 완료 |

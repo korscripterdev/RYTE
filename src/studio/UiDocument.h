@@ -53,6 +53,8 @@ struct Element {
 	double padding = 12;
 	// Another screen of the same folder (its .ryui name without the extension) that a click opens.
 	QString link;
+	// JavaScript run when the element is clicked in a running app (Dev Studio › Run App).
+	QString onClick;
 };
 
 struct Document {
@@ -61,6 +63,10 @@ struct Document {
 	int height = 600;
 	QColor background = QColor(0xf5, 0xf5, 0xf7);
 	QList<Element> elements; // back to front
+	// The window a running app uses: { "frameless", "titleBar", "titleColor", "titleBackground",
+	// "borderColor", "borderWidth", "radius", "resizable", "alwaysOnTop", "opacity" }.
+	QJsonObject window;
+	QString script; // JavaScript run when the app starts
 };
 
 Element make(Kind kind, const QPointF &at, int serial);

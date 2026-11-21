@@ -898,6 +898,17 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>AppRunner</name>
+        <message>
+            <source>The screen "%1" could not be opened</source>
+            <translation>화면 "%1"을(를) 열 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Script error in %1: %2</source>
+            <translation>%1의 스크립트 오류: %2</translation>
+        </message>
+    </context>
+    <context>
         <name>AssetCheck</name>
         <message>
             <source>Image is %1, over the %2 recommended for mobile and the web</source>
@@ -930,6 +941,637 @@ Undo them anyway?</source>
         <message>
             <source>%1: %2×%3, %4 → %5×%6, %7 (original kept in %8)</source>
             <translation>%1: %2×%3, %4 → %5×%6, %7 (원본은 %8에 보관)</translation>
+        </message>
+    </context>
+    <context>
+        <name>AudioEditor</name>
+        <message>
+            <source>No sound output device</source>
+            <translation>사운드 출력 장치가 없습니다</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no sound playback (Qt Multimedia)</source>
+            <translation>이 RYTE 빌드에는 사운드 재생(Qt Multimedia)이 없습니다</translation>
+        </message>
+        <message>
+            <source>No sound yet: record, generate a tone or paste</source>
+            <translation>아직 소리가 없습니다: 녹음하거나, 톤을 생성하거나, 붙여넣으세요</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>잘라내기</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>붙여넣기</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>삭제</translation>
+        </message>
+        <message>
+            <source>Marker %1</source>
+            <translation>마커 %1</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>저장</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>저장 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>내보내기</translation>
+        </message>
+        <message>
+            <source>WAV, MP3, FLAC, OGG, M4A…</source>
+            <translation>WAV, MP3, FLAC, OGG, M4A…</translation>
+        </message>
+        <message>
+            <source>Export Sound</source>
+            <translation>사운드 내보내기</translation>
+        </message>
+        <message>
+            <source>WAV 16-bit (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;Opus (*.opus);;AAC (*.m4a)</source>
+            <translation>WAV 16비트 (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;Opus (*.opus);;AAC (*.m4a)</translation>
+        </message>
+        <message>
+            <source>▶ Play</source>
+            <translation>▶ 재생</translation>
+        </message>
+        <message>
+            <source>Play the selection, or from the playhead (Space)</source>
+            <translation>선택 영역 또는 재생 헤드부터 재생 (Space)</translation>
+        </message>
+        <message>
+            <source>■ Stop</source>
+            <translation>■ 정지</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>중지</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>반복</translation>
+        </message>
+        <message>
+            <source>Repeat the selection</source>
+            <translation>선택 영역 반복</translation>
+        </message>
+        <message>
+            <source>● Record</source>
+            <translation>● 녹음</translation>
+        </message>
+        <message>
+            <source>Record from the microphone at the playhead (click again to stop)</source>
+            <translation>재생 헤드 위치에서 마이크 녹음 (다시 클릭하면 중지)</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>편집</translation>
+        </message>
+        <message>
+            <source>Cut, paste, trim, silence</source>
+            <translation>잘라내기, 붙여넣기, 다듬기, 무음</translation>
+        </message>
+        <message>
+            <source>Trim to Selection</source>
+            <translation>선택 영역만 남기기</translation>
+        </message>
+        <message>
+            <source>Trim</source>
+            <translation>자르기</translation>
+        </message>
+        <message>
+            <source>Mix Paste</source>
+            <translation>섞어서 붙여넣기</translation>
+        </message>
+        <message>
+            <source>Silence</source>
+            <translation>무음</translation>
+        </message>
+        <message>
+            <source>Insert Silence…</source>
+            <translation>무음 삽입…</translation>
+        </message>
+        <message>
+            <source>Insert Silence</source>
+            <translation>무음 삽입</translation>
+        </message>
+        <message>
+            <source>Seconds</source>
+            <translation>초</translation>
+        </message>
+        <message>
+            <source>Add Marker (M)</source>
+            <translation>마커 추가 (M)</translation>
+        </message>
+        <message>
+            <source>Clear Markers</source>
+            <translation>마커 모두 지우기</translation>
+        </message>
+        <message>
+            <source>Effects</source>
+            <translation>효과</translation>
+        </message>
+        <message>
+            <source>Applied to the selection, or to everything</source>
+            <translation>선택 영역에, 없으면 전체에 적용</translation>
+        </message>
+        <message>
+            <source>Amplify…</source>
+            <translation>증폭…</translation>
+        </message>
+        <message>
+            <source>Amplify</source>
+            <translation>증폭</translation>
+        </message>
+        <message>
+            <source>Gain (dB)</source>
+            <translation>게인 (dB)</translation>
+        </message>
+        <message>
+            <source>Normalize…</source>
+            <translation>노멀라이즈…</translation>
+        </message>
+        <message>
+            <source>Normalize</source>
+            <translation>노멀라이즈</translation>
+        </message>
+        <message>
+            <source>Peak level (dBFS)</source>
+            <translation>피크 레벨 (dBFS)</translation>
+        </message>
+        <message>
+            <source>Use loudness (RMS) instead of peak: 1 = yes</source>
+            <translation>피크 대신 음량(RMS) 사용: 1 = 예</translation>
+        </message>
+        <message>
+            <source>Fade In</source>
+            <translation>페이드 인</translation>
+        </message>
+        <message>
+            <source>Fade Out</source>
+            <translation>페이드 아웃</translation>
+        </message>
+        <message>
+            <source>Reverse</source>
+            <translation>뒤집기</translation>
+        </message>
+        <message>
+            <source>Invert</source>
+            <translation>반전</translation>
+        </message>
+        <message>
+            <source>Remove DC Offset</source>
+            <translation>DC 오프셋 제거</translation>
+        </message>
+        <message>
+            <source>Parametric EQ…</source>
+            <translation>파라메트릭 EQ…</translation>
+        </message>
+        <message>
+            <source>Compressor…</source>
+            <translation>컴프레서…</translation>
+        </message>
+        <message>
+            <source>Compressor</source>
+            <translation>컴프레서</translation>
+        </message>
+        <message>
+            <source>Threshold (dB)</source>
+            <translation>임계값 (dB)</translation>
+        </message>
+        <message>
+            <source>Ratio</source>
+            <translation>비율</translation>
+        </message>
+        <message>
+            <source>Attack (ms)</source>
+            <translation>어택 (ms)</translation>
+        </message>
+        <message>
+            <source>Release (ms)</source>
+            <translation>릴리스 (ms)</translation>
+        </message>
+        <message>
+            <source>Make-up gain (dB)</source>
+            <translation>보정 게인 (dB)</translation>
+        </message>
+        <message>
+            <source>Knee (dB)</source>
+            <translation>니 (dB)</translation>
+        </message>
+        <message>
+            <source>Hard Limiter…</source>
+            <translation>하드 리미터…</translation>
+        </message>
+        <message>
+            <source>Hard Limiter</source>
+            <translation>하드 리미터</translation>
+        </message>
+        <message>
+            <source>Ceiling (dBFS)</source>
+            <translation>상한 (dBFS)</translation>
+        </message>
+        <message>
+            <source>Noise Gate…</source>
+            <translation>노이즈 게이트…</translation>
+        </message>
+        <message>
+            <source>Noise Gate</source>
+            <translation>노이즈 게이트</translation>
+        </message>
+        <message>
+            <source>Hold (ms)</source>
+            <translation>홀드 (ms)</translation>
+        </message>
+        <message>
+            <source>Capture Noise Print</source>
+            <translation>노이즈 프린트 캡처</translation>
+        </message>
+        <message>
+            <source>Select a part that is only noise first</source>
+            <translation>먼저 노이즈만 있는 부분을 선택하세요</translation>
+        </message>
+        <message>
+            <source>Noise print captured (%1)</source>
+            <translation>노이즈 프린트 캡처됨 (%1)</translation>
+        </message>
+        <message>
+            <source>Select at least 0.1 seconds of noise</source>
+            <translation>노이즈를 0.1초 이상 선택하세요</translation>
+        </message>
+        <message>
+            <source>Noise Reduction…</source>
+            <translation>노이즈 감소…</translation>
+        </message>
+        <message>
+            <source>Capture a noise print first (select only noise, then Effects › Capture Noise Print)</source>
+            <translation>먼저 노이즈 프린트를 캡처하세요 (노이즈만 선택한 뒤 효과 › 노이즈 프린트 캡처)</translation>
+        </message>
+        <message>
+            <source>Noise Reduction</source>
+            <translation>노이즈 감소</translation>
+        </message>
+        <message>
+            <source>Reduction (dB)</source>
+            <translation>감소량 (dB)</translation>
+        </message>
+        <message>
+            <source>Sensitivity</source>
+            <translation>감도</translation>
+        </message>
+        <message>
+            <source>Reverb…</source>
+            <translation>리버브…</translation>
+        </message>
+        <message>
+            <source>Reverb</source>
+            <translation>리버브</translation>
+        </message>
+        <message>
+            <source>Room size</source>
+            <translation>공간 크기</translation>
+        </message>
+        <message>
+            <source>Damping</source>
+            <translation>감쇠</translation>
+        </message>
+        <message>
+            <source>Wet</source>
+            <translation>효과음</translation>
+        </message>
+        <message>
+            <source>Dry</source>
+            <translation>원음</translation>
+        </message>
+        <message>
+            <source>Stereo width</source>
+            <translation>스테레오 폭</translation>
+        </message>
+        <message>
+            <source>Echo…</source>
+            <translation>에코…</translation>
+        </message>
+        <message>
+            <source>Echo</source>
+            <translation>에코</translation>
+        </message>
+        <message>
+            <source>Delay (ms)</source>
+            <translation>지연 (ms)</translation>
+        </message>
+        <message>
+            <source>Feedback</source>
+            <translation>피드백</translation>
+        </message>
+        <message>
+            <source>Mix</source>
+            <translation>혼합</translation>
+        </message>
+        <message>
+            <source>Change Speed…</source>
+            <translation>속도 변경…</translation>
+        </message>
+        <message>
+            <source>Change Speed</source>
+            <translation>속도 변경</translation>
+        </message>
+        <message>
+            <source>Speed (×, pitch follows)</source>
+            <translation>속도 (×, 음높이도 변함)</translation>
+        </message>
+        <message>
+            <source>Stretch Time…</source>
+            <translation>시간 늘이기…</translation>
+        </message>
+        <message>
+            <source>Stretch Time</source>
+            <translation>시간 늘이기</translation>
+        </message>
+        <message>
+            <source>Length (×, pitch stays)</source>
+            <translation>길이 (×, 음높이 유지)</translation>
+        </message>
+        <message>
+            <source>Shift Pitch…</source>
+            <translation>음높이 변경…</translation>
+        </message>
+        <message>
+            <source>Shift Pitch</source>
+            <translation>음높이 변경</translation>
+        </message>
+        <message>
+            <source>Semitones (length stays)</source>
+            <translation>반음 (길이 유지)</translation>
+        </message>
+        <message>
+            <source>Pan…</source>
+            <translation>팬…</translation>
+        </message>
+        <message>
+            <source>Pan</source>
+            <translation>팬</translation>
+        </message>
+        <message>
+            <source>Position (-1 left … 1 right)</source>
+            <translation>위치 (-1 왼쪽 … 1 오른쪽)</translation>
+        </message>
+        <message>
+            <source>Convert to Mono</source>
+            <translation>모노로 변환</translation>
+        </message>
+        <message>
+            <source>Swap Channels</source>
+            <translation>채널 바꾸기</translation>
+        </message>
+        <message>
+            <source>Convert Sample Rate…</source>
+            <translation>샘플 레이트 변환…</translation>
+        </message>
+        <message>
+            <source>Convert Sample Rate</source>
+            <translation>샘플 레이트 변환</translation>
+        </message>
+        <message>
+            <source>New rate (Hz)</source>
+            <translation>새 샘플 레이트 (Hz)</translation>
+        </message>
+        <message>
+            <source>Generate</source>
+            <translation>생성</translation>
+        </message>
+        <message>
+            <source>Tones, noise, silence</source>
+            <translation>톤, 노이즈, 무음</translation>
+        </message>
+        <message>
+            <source>Tone or Noise…</source>
+            <translation>톤 또는 노이즈…</translation>
+        </message>
+        <message>
+            <source>Analyze</source>
+            <translation>분석</translation>
+        </message>
+        <message>
+            <source>Levels, loudness, frequencies</source>
+            <translation>레벨, 음량, 주파수</translation>
+        </message>
+        <message>
+            <source>Statistics and Loudness</source>
+            <translation>통계 및 음량</translation>
+        </message>
+        <message>
+            <source>Frequency Analysis</source>
+            <translation>주파수 분석</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>보기</translation>
+        </message>
+        <message>
+            <source>Zoom, waveform or spectrum</source>
+            <translation>확대/축소, 파형 또는 스펙트럼</translation>
+        </message>
+        <message>
+            <source>Zoom In</source>
+            <translation>확대</translation>
+        </message>
+        <message>
+            <source>Zoom Out</source>
+            <translation>축소</translation>
+        </message>
+        <message>
+            <source>Zoom to Selection</source>
+            <translation>선택 영역 확대</translation>
+        </message>
+        <message>
+            <source>Whole Sound</source>
+            <translation>전체 사운드</translation>
+        </message>
+        <message>
+            <source>Waveform / Spectral Frequency Display</source>
+            <translation>파형 / 스펙트럼 주파수 표시</translation>
+        </message>
+        <message>
+            <source>New Sound</source>
+            <translation>새 사운드</translation>
+        </message>
+        <message>
+            <source>Opening this format needs ffmpeg (install it and RYTE finds it on PATH); WAV files open without it.</source>
+            <translation>이 형식을 열려면 ffmpeg가 필요합니다 (설치하면 RYTE가 PATH에서 찾습니다). WAV 파일은 없이도 열립니다.</translation>
+        </message>
+        <message>
+            <source>The sound is too long to edit in memory</source>
+            <translation>소리가 너무 길어서 메모리에서 편집할 수 없습니다</translation>
+        </message>
+        <message>
+            <source>ffmpeg could not decode the file</source>
+            <translation>ffmpeg가 파일을 디코딩하지 못했습니다</translation>
+        </message>
+        <message>
+            <source>Saving .%1 needs ffmpeg; WAV saves without it.</source>
+            <translation>.%1로 저장하려면 ffmpeg가 필요합니다. WAV는 없이도 저장됩니다.</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>%1에 쓰지 못했습니다</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1을(를) 열지 못했습니다: %2</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 Hz · %n channel(s)</source>
+            <translation>
+                <numerusform>%1 Hz · %n채널</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>length %1</source>
+            <translation>길이 %1</translation>
+        </message>
+        <message>
+            <source>playhead %1</source>
+            <translation>재생 헤드 %1</translation>
+        </message>
+        <message>
+            <source>selection %1 – %2 (%3)</source>
+            <translation>선택 %1 – %2 (%3)</translation>
+        </message>
+        <message>
+            <source>Record</source>
+            <translation>레코드</translation>
+        </message>
+        <message>
+            <source>Recorded %1</source>
+            <translation>%1 녹음함</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>마이크를 찾을 수 없습니다</translation>
+        </message>
+        <message>
+            <source>The microphone could not be opened (check the system's privacy settings)</source>
+            <translation>마이크를 열 수 없습니다 (시스템 개인 정보 설정을 확인하세요)</translation>
+        </message>
+        <message>
+            <source>Recording… click Record again to stop</source>
+            <translation>녹음 중… 녹음을 다시 클릭하면 멈춥니다</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no sound recording (Qt Multimedia)</source>
+            <translation>이 RYTE 빌드에는 사운드 녹음(Qt Multimedia)이 없습니다</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>미리 보기</translation>
+        </message>
+        <message>
+            <source>Parametric EQ</source>
+            <translation>파라메트릭 EQ</translation>
+        </message>
+        <message>
+            <source>Low shelf</source>
+            <translation>로우 셸프</translation>
+        </message>
+        <message>
+            <source>Peak</source>
+            <translation>피크</translation>
+        </message>
+        <message>
+            <source>High shelf</source>
+            <translation>하이 셸프</translation>
+        </message>
+        <message>
+            <source>Low pass</source>
+            <translation>로우 패스</translation>
+        </message>
+        <message>
+            <source>High pass</source>
+            <translation>하이 패스</translation>
+        </message>
+        <message>
+            <source>Notch</source>
+            <translation>노치</translation>
+        </message>
+        <message>
+            <source>Statistics</source>
+            <translation>통계</translation>
+        </message>
+        <message>
+            <source>Peak: %1 dBFS
+RMS: %2 dBFS
+Integrated loudness: %3 LUFS
+DC offset: %4 %
+Clipped samples: %5
+Length: %6</source>
+            <translation>피크: %1 dBFS
+RMS: %2 dBFS
+통합 음량: %3 LUFS
+DC 오프셋: %4 %
+클리핑된 샘플: %5
+길이: %6</translation>
+        </message>
+        <message>
+            <source>Sine</source>
+            <translation>사인파</translation>
+        </message>
+        <message>
+            <source>Square</source>
+            <translation>사각파</translation>
+        </message>
+        <message>
+            <source>Triangle</source>
+            <translation>삼각파</translation>
+        </message>
+        <message>
+            <source>Sawtooth</source>
+            <translation>톱니파</translation>
+        </message>
+        <message>
+            <source>White noise</source>
+            <translation>화이트 노이즈</translation>
+        </message>
+        <message>
+            <source>Pink noise</source>
+            <translation>핑크 노이즈</translation>
+        </message>
+        <message>
+            <source> s</source>
+            <translation> 초</translation>
+        </message>
+        <message>
+            <source>Waveform</source>
+            <translation>파형</translation>
+        </message>
+        <message>
+            <source>Frequency</source>
+            <translation>주파수</translation>
+        </message>
+        <message>
+            <source>Level</source>
+            <translation>레벨</translation>
+        </message>
+        <message>
+            <source>Length</source>
+            <translation>길이</translation>
+        </message>
+        <message>
+            <source>Save Sound</source>
+            <translation>사운드 저장</translation>
+        </message>
+        <message>
+            <source>WAV (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;AAC (*.m4a)</source>
+            <translation>WAV (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;AAC (*.m4a)</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>확장의 변경</translation>
         </message>
     </context>
     <context>
@@ -2258,6 +2900,850 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>DocumentEditor</name>
+        <message>
+            <source>Normal</source>
+            <translation>보통</translation>
+        </message>
+        <message>
+            <source>Title</source>
+            <translation>제목</translation>
+        </message>
+        <message>
+            <source>Quote</source>
+            <translation>인용</translation>
+        </message>
+        <message>
+            <source>Code</source>
+            <translation>코드</translation>
+        </message>
+        <message>
+            <source>Heading %1</source>
+            <translation>제목 %1</translation>
+        </message>
+        <message>
+            <source>Find</source>
+            <translation>찾기</translation>
+        </message>
+        <message>
+            <source>Replace with</source>
+            <translation>바꿀 내용</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>다음</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>이전</translation>
+        </message>
+        <message>
+            <source>Replace</source>
+            <translation>바꾸기</translation>
+        </message>
+        <message>
+            <source>Replace All</source>
+            <translation>모두 바꾸기</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>저장</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>저장 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>내보내기</translation>
+        </message>
+        <message>
+            <source>Save a copy as another format</source>
+            <translation>다른 형식으로 사본 저장</translation>
+        </message>
+        <message>
+            <source>Word Document (.docx)…</source>
+            <translation>Word 문서 (.docx)…</translation>
+        </message>
+        <message>
+            <source>PDF…</source>
+            <translation>PDF…</translation>
+        </message>
+        <message>
+            <source>Export PDF</source>
+            <translation>PDF 내보내기</translation>
+        </message>
+        <message>
+            <source>PDF (*.pdf)</source>
+            <translation>PDF (*.pdf)</translation>
+        </message>
+        <message>
+            <source>Other Formats…</source>
+            <translation>다른 형식…</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>실행 취소 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>다시 실행 (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Paragraph style</source>
+            <translation>문단 스타일</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>글꼴</translation>
+        </message>
+        <message>
+            <source>Font size (points)</source>
+            <translation>글꼴 크기 (포인트)</translation>
+        </message>
+        <message>
+            <source>Bold (Ctrl+B)</source>
+            <translation>굵게 (Ctrl+B)</translation>
+        </message>
+        <message>
+            <source>Italic (Ctrl+I)</source>
+            <translation>기울임꼴 (Ctrl+I)</translation>
+        </message>
+        <message>
+            <source>Underline (Ctrl+U)</source>
+            <translation>밑줄 (Ctrl+U)</translation>
+        </message>
+        <message>
+            <source>Strikethrough</source>
+            <translation>취소선</translation>
+        </message>
+        <message>
+            <source>Color</source>
+            <translation>색</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>글자 색</translation>
+        </message>
+        <message>
+            <source>Text Colour</source>
+            <translation>글자 색</translation>
+        </message>
+        <message>
+            <source>Highlight</source>
+            <translation>형광펜</translation>
+        </message>
+        <message>
+            <source>Highlight colour (cancel to remove)</source>
+            <translation>형광펜 색 (취소하면 제거)</translation>
+        </message>
+        <message>
+            <source>Aa</source>
+            <translation>가</translation>
+        </message>
+        <message>
+            <source>More text formatting</source>
+            <translation>텍스트 서식 더 보기</translation>
+        </message>
+        <message>
+            <source>Superscript</source>
+            <translation>위 첨자</translation>
+        </message>
+        <message>
+            <source>Subscript</source>
+            <translation>아래 첨자</translation>
+        </message>
+        <message>
+            <source>UPPERCASE</source>
+            <translation>대문자</translation>
+        </message>
+        <message>
+            <source>lowercase</source>
+            <translation>소문자</translation>
+        </message>
+        <message>
+            <source>Clear Formatting</source>
+            <translation>서식 지우기</translation>
+        </message>
+        <message>
+            <source>Align left</source>
+            <translation>왼쪽 정렬</translation>
+        </message>
+        <message>
+            <source>Centre</source>
+            <translation>가운데</translation>
+        </message>
+        <message>
+            <source>Align right</source>
+            <translation>오른쪽 정렬</translation>
+        </message>
+        <message>
+            <source>Justify</source>
+            <translation>양쪽 맞춤</translation>
+        </message>
+        <message>
+            <source>Lists</source>
+            <translation>목록</translation>
+        </message>
+        <message>
+            <source>Bulleted and numbered lists</source>
+            <translation>글머리 기호 및 번호 매기기</translation>
+        </message>
+        <message>
+            <source>Bullets •</source>
+            <translation>글머리 기호 •</translation>
+        </message>
+        <message>
+            <source>Bullets ◦</source>
+            <translation>글머리 기호 ◦</translation>
+        </message>
+        <message>
+            <source>Bullets ▪</source>
+            <translation>글머리 기호 ▪</translation>
+        </message>
+        <message>
+            <source>Numbers 1. 2. 3.</source>
+            <translation>번호 1. 2. 3.</translation>
+        </message>
+        <message>
+            <source>Letters a. b. c.</source>
+            <translation>영문자 a. b. c.</translation>
+        </message>
+        <message>
+            <source>Letters A. B. C.</source>
+            <translation>영문자 A. B. C.</translation>
+        </message>
+        <message>
+            <source>Roman i. ii. iii.</source>
+            <translation>로마 숫자 i. ii. iii.</translation>
+        </message>
+        <message>
+            <source>No List</source>
+            <translation>목록 없음</translation>
+        </message>
+        <message>
+            <source>Decrease indent</source>
+            <translation>내어쓰기</translation>
+        </message>
+        <message>
+            <source>Increase indent</source>
+            <translation>들여쓰기</translation>
+        </message>
+        <message>
+            <source>Spacing</source>
+            <translation>간격</translation>
+        </message>
+        <message>
+            <source>Line spacing</source>
+            <translation>줄 간격</translation>
+        </message>
+        <message>
+            <source>Space Before and After…</source>
+            <translation>문단 앞뒤 간격…</translation>
+        </message>
+        <message>
+            <source>Before</source>
+            <translation>전</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>After</source>
+            <translation>후</translation>
+        </message>
+        <message>
+            <source>Paragraph Spacing</source>
+            <translation>문단 간격</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>삽입</translation>
+        </message>
+        <message>
+            <source>Insert a table, picture, link…</source>
+            <translation>표, 그림, 링크 등 삽입…</translation>
+        </message>
+        <message>
+            <source>Table…</source>
+            <translation>표…</translation>
+        </message>
+        <message>
+            <source>Picture…</source>
+            <translation>그림…</translation>
+        </message>
+        <message>
+            <source>Link…</source>
+            <translation>링크…</translation>
+        </message>
+        <message>
+            <source>Page Break</source>
+            <translation>페이지 나누기</translation>
+        </message>
+        <message>
+            <source>Horizontal Line</source>
+            <translation>가로선</translation>
+        </message>
+        <message>
+            <source>Date and Time</source>
+            <translation>날짜 및 시간</translation>
+        </message>
+        <message>
+            <source>Special Character…</source>
+            <translation>특수 문자…</translation>
+        </message>
+        <message>
+            <source>Special Character</source>
+            <translation>특수 문자</translation>
+        </message>
+        <message>
+            <source>Character</source>
+            <translation>글자</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>표</translation>
+        </message>
+        <message>
+            <source>Rows, columns and cells of the table at the cursor</source>
+            <translation>커서 위치 표의 행, 열, 셀</translation>
+        </message>
+        <message>
+            <source>Insert Row Above</source>
+            <translation>위에 행 삽입</translation>
+        </message>
+        <message>
+            <source>Insert Row Below</source>
+            <translation>아래에 행 삽입</translation>
+        </message>
+        <message>
+            <source>Insert Column Left</source>
+            <translation>왼쪽에 열 삽입</translation>
+        </message>
+        <message>
+            <source>Insert Column Right</source>
+            <translation>오른쪽에 열 삽입</translation>
+        </message>
+        <message>
+            <source>Delete Row</source>
+            <translation>행 삭제</translation>
+        </message>
+        <message>
+            <source>Delete Column</source>
+            <translation>열 삭제</translation>
+        </message>
+        <message>
+            <source>Delete Table</source>
+            <translation>표 삭제</translation>
+        </message>
+        <message>
+            <source>Merge Cells</source>
+            <translation>셀 병합</translation>
+        </message>
+        <message>
+            <source>Split Cell</source>
+            <translation>셀 분할</translation>
+        </message>
+        <message>
+            <source>Cell Colour…</source>
+            <translation>셀 색…</translation>
+        </message>
+        <message>
+            <source>Find and replace (Ctrl+F)</source>
+            <translation>찾기 및 바꾸기 (Ctrl+F)</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1을(를) 열지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>RYTE cannot write .%1 files: saving asks for a new file (DOCX keeps the most).</source>
+            <translation>RYTE는 .%1 파일을 쓸 수 없습니다: 저장하면 새 파일을 묻습니다 (DOCX가 가장 많이 보존합니다).</translation>
+        </message>
+        <message>
+            <source>Save Document</source>
+            <translation>문서 저장</translation>
+        </message>
+        <message>
+            <source>Word Document (*.docx);;OpenDocument Text (*.odt);;HTML (*.html);;Markdown (*.md);;Text (*.txt)</source>
+            <translation>Word 문서 (*.docx);;OpenDocument 텍스트 (*.odt);;HTML (*.html);;Markdown (*.md);;텍스트 (*.txt)</translation>
+        </message>
+        <message>
+            <source>Export Document</source>
+            <translation>문서 내보내기</translation>
+        </message>
+        <message>
+            <source>Word Document (*.docx);;PDF (*.pdf);;OpenDocument Text (*.odt);;HTML (*.html);;Markdown (*.md);;Text (*.txt)</source>
+            <translation>Word 문서 (*.docx);;PDF (*.pdf);;OpenDocument 텍스트 (*.odt);;HTML (*.html);;Markdown (*.md);;텍스트 (*.txt)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n word(s)</source>
+            <translation>
+                <numerusform>단어 %n개</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n character(s)</source>
+            <translation>
+                <numerusform>%n자</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>about %n page(s)</source>
+            <translation>
+                <numerusform>약 %n쪽</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Rows</source>
+            <translation>행</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>열</translation>
+        </message>
+        <message>
+            <source>Insert Table</source>
+            <translation>표 삽입</translation>
+        </message>
+        <message>
+            <source>Insert Picture</source>
+            <translation>그림 삽입</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.jpeg *.gif *.bmp *.webp *.svg)</source>
+            <translation>이미지 (*.png *.jpg *.jpeg *.gif *.bmp *.webp *.svg)</translation>
+        </message>
+        <message>
+            <source>Insert Link</source>
+            <translation>링크 삽입</translation>
+        </message>
+        <message>
+            <source>Address (https://…)</source>
+            <translation>주소 (https://…)</translation>
+        </message>
+        <message>
+            <source>Put the cursor in a table first</source>
+            <translation>먼저 표 안에 커서를 두세요</translation>
+        </message>
+        <message>
+            <source>Cell Colour</source>
+            <translation>셀 색</translation>
+        </message>
+        <message>
+            <source>"%1" was not found</source>
+            <translation>"%1"을(를) 찾을 수 없습니다</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replaced %n time(s)</source>
+            <translation>
+                <numerusform>%n번 바꿨습니다</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>DrawingEditor</name>
+        <message>
+            <source>Select: click, Shift-click to add, drag a box; drag the selection to move it (Ctrl copies)</source>
+            <translation>선택: 클릭, Shift+클릭으로 추가, 상자 드래그; 선택 영역을 드래그하면 이동 (Ctrl은 복사)</translation>
+        </message>
+        <message>
+            <source>Line: click the start and end (Esc stops)</source>
+            <translation>선: 시작점과 끝점을 클릭 (Esc로 중지)</translation>
+        </message>
+        <message>
+            <source>Polyline: click points; Enter finishes, C closes</source>
+            <translation>폴리라인: 점을 클릭, Enter로 끝내고 C로 닫기</translation>
+        </message>
+        <message>
+            <source>Rectangle: click two corners</source>
+            <translation>직사각형: 두 모서리를 클릭</translation>
+        </message>
+        <message>
+            <source>Circle: click the centre, then a point on the circle</source>
+            <translation>원: 중심을 클릭한 뒤 원 위의 점을 클릭</translation>
+        </message>
+        <message>
+            <source>Arc: click the centre, the start, then the end (counter-clockwise)</source>
+            <translation>호: 중심, 시작점, 끝점을 차례로 클릭 (시계 반대 방향)</translation>
+        </message>
+        <message>
+            <source>Text: click where it starts</source>
+            <translation>텍스트: 시작 위치를 클릭</translation>
+        </message>
+        <message>
+            <source>Point: click to place</source>
+            <translation>점: 클릭해서 놓기</translation>
+        </message>
+        <message>
+            <source>Measure: click two points</source>
+            <translation>측정: 두 점을 클릭</translation>
+        </message>
+        <message>
+            <source>Draw</source>
+            <translation>그리기</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>텍스트</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>높이</translation>
+        </message>
+        <message>
+            <source>Distance %1 · ΔX %2 · ΔY %3 · angle %4°</source>
+            <translation>거리 %1 · ΔX %2 · ΔY %3 · 각도 %4°</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n selected</source>
+            <translation>
+                <numerusform>%n개 선택됨</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>복사</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>이동</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>삭제</translation>
+        </message>
+        <message>
+            <source>Ortho on</source>
+            <translation>직교 켬</translation>
+        </message>
+        <message>
+            <source>Ortho off</source>
+            <translation>직교 끔</translation>
+        </message>
+        <message>
+            <source>White / Black</source>
+            <translation>흰색 / 검정</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>빨강</translation>
+        </message>
+        <message>
+            <source>Yellow</source>
+            <translation>노랑</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>초록</translation>
+        </message>
+        <message>
+            <source>Cyan</source>
+            <translation>시안</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>파랑</translation>
+        </message>
+        <message>
+            <source>Magenta</source>
+            <translation>마젠타</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>회색</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>주황</translation>
+        </message>
+        <message>
+            <source>Layers (tick to show, double-click to draw on)</source>
+            <translation>레이어 (체크하면 표시, 두 번 클릭하면 그 레이어에 그리기)</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>새로 만들기</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>색</translation>
+        </message>
+        <message>
+            <source>Point: x,y or @dx,dy · Enter alone finishes</source>
+            <translation>점: x,y 또는 @dx,dy · Enter만 누르면 끝</translation>
+        </message>
+        <message>
+            <source>Type a point as x,y or @dx,dy</source>
+            <translation>점을 x,y 또는 @dx,dy로 입력</translation>
+        </message>
+        <message>
+            <source>New Layer</source>
+            <translation>새 레이어</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>이름</translation>
+        </message>
+        <message>
+            <source>Layer Colour</source>
+            <translation>레이어 색</translation>
+        </message>
+        <message>
+            <source>The layer still has shapes; delete or move them first</source>
+            <translation>레이어에 아직 도형이 있습니다. 먼저 삭제하거나 옮기세요</translation>
+        </message>
+        <message>
+            <source>Delete Layer</source>
+            <translation>레이어 삭제</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>저장</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>저장 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>내보내기</translation>
+        </message>
+        <message>
+            <source>DXF, DWG, SVG, PNG or PDF</source>
+            <translation>DXF, DWG, SVG, PNG 또는 PDF</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>실행 취소 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>다시 실행 (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Select</source>
+            <translation>SELECT</translation>
+        </message>
+        <message>
+            <source>Line</source>
+            <translation>선</translation>
+        </message>
+        <message>
+            <source>Polyline</source>
+            <translation>폴리라인</translation>
+        </message>
+        <message>
+            <source>Rectangle</source>
+            <translation>직사각형</translation>
+        </message>
+        <message>
+            <source>Circle</source>
+            <translation>원</translation>
+        </message>
+        <message>
+            <source>Arc</source>
+            <translation>호</translation>
+        </message>
+        <message>
+            <source>Point</source>
+            <translation>점</translation>
+        </message>
+        <message>
+            <source>Measure</source>
+            <translation>측정</translation>
+        </message>
+        <message>
+            <source>Modify</source>
+            <translation>수정</translation>
+        </message>
+        <message>
+            <source>Change the selected shapes</source>
+            <translation>선택한 도형 변경</translation>
+        </message>
+        <message>
+            <source>Move By…</source>
+            <translation>거리만큼 이동…</translation>
+        </message>
+        <message>
+            <source>Copy By…</source>
+            <translation>거리만큼 복사…</translation>
+        </message>
+        <message>
+            <source>Rotate…</source>
+            <translation>회전…</translation>
+        </message>
+        <message>
+            <source>Scale…</source>
+            <translation>크기 조정…</translation>
+        </message>
+        <message>
+            <source>Mirror Left–Right</source>
+            <translation>좌우 대칭</translation>
+        </message>
+        <message>
+            <source>Mirror Up–Down</source>
+            <translation>상하 대칭</translation>
+        </message>
+        <message>
+            <source>Rectangular Array…</source>
+            <translation>사각 배열…</translation>
+        </message>
+        <message>
+            <source>Move to Current Layer</source>
+            <translation>현재 레이어로 옮기기</translation>
+        </message>
+        <message>
+            <source>Change Layer</source>
+            <translation>레이어 변경</translation>
+        </message>
+        <message>
+            <source>Snap</source>
+            <translation>스냅</translation>
+        </message>
+        <message>
+            <source>Grid, object snaps and ortho</source>
+            <translation>격자, 개체 스냅, 직교</translation>
+        </message>
+        <message>
+            <source>Snap to Grid</source>
+            <translation>격자에 스냅</translation>
+        </message>
+        <message>
+            <source>Snap to Ends, Middles and Centres</source>
+            <translation>끝점, 중간점, 중심점에 스냅</translation>
+        </message>
+        <message>
+            <source>Ortho (F8)</source>
+            <translation>직교 (F8)</translation>
+        </message>
+        <message>
+            <source>Grid Size…</source>
+            <translation>격자 크기…</translation>
+        </message>
+        <message>
+            <source>Grid Size</source>
+            <translation>격자 크기</translation>
+        </message>
+        <message>
+            <source>Grid size (drawing units)</source>
+            <translation>격자 크기 (도면 단위)</translation>
+        </message>
+        <message>
+            <source>Fit</source>
+            <translation>맞춤</translation>
+        </message>
+        <message>
+            <source>The whole drawing (F)</source>
+            <translation>도면 전체 (F)</translation>
+        </message>
+        <message>
+            <source>DWG from %1</source>
+            <translation>%1에서 가져온 DWG</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1을(를) 열지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>Not editable and dropped when saving: %1</source>
+            <translation>편집할 수 없고 저장 시 빠집니다: %1</translation>
+        </message>
+        <message>
+            <source>layer %1</source>
+            <translation>레이어 %1</translation>
+        </message>
+        <message>
+            <source>Select shapes first</source>
+            <translation>먼저 도형을 선택하세요</translation>
+        </message>
+        <message>
+            <source>ΔX</source>
+            <translation>ΔX</translation>
+        </message>
+        <message>
+            <source>ΔY</source>
+            <translation>ΔY</translation>
+        </message>
+        <message>
+            <source>Move By</source>
+            <translation>거리만큼 이동</translation>
+        </message>
+        <message>
+            <source>Copy By</source>
+            <translation>거리만큼 복사</translation>
+        </message>
+        <message>
+            <source>Angle</source>
+            <translation>각도</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>회전</translation>
+        </message>
+        <message>
+            <source>Factor</source>
+            <translation>배율</translation>
+        </message>
+        <message>
+            <source>Scale</source>
+            <translation>배율</translation>
+        </message>
+        <message>
+            <source>Mirror</source>
+            <translation>대칭</translation>
+        </message>
+        <message>
+            <source>Rows</source>
+            <translation>행</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>열</translation>
+        </message>
+        <message>
+            <source>Row spacing</source>
+            <translation>행 간격</translation>
+        </message>
+        <message>
+            <source>Column spacing</source>
+            <translation>열 간격</translation>
+        </message>
+        <message>
+            <source>Rectangular Array</source>
+            <translation>사각 배열</translation>
+        </message>
+        <message>
+            <source>That array would make more than 100,000 shapes</source>
+            <translation>그 배열은 도형이 100,000개를 넘습니다</translation>
+        </message>
+        <message>
+            <source>Array</source>
+            <translation>배열</translation>
+        </message>
+        <message>
+            <source>Export Drawing</source>
+            <translation>도면 내보내기</translation>
+        </message>
+        <message>
+            <source>SVG (*.svg);;PNG (*.png);;PDF (*.pdf);;DXF R12 (*.dxf);;DWG (*.dwg)</source>
+            <translation>SVG (*.svg);;PNG (*.png);;PDF (*.pdf);;DXF R12 (*.dxf);;DWG (*.dwg)</translation>
+        </message>
+        <message>
+            <source>Save Drawing</source>
+            <translation>도면 저장</translation>
+        </message>
+        <message>
+            <source>DXF R12 (*.dxf);;DWG (*.dwg)</source>
+            <translation>DXF R12 (*.dxf);;DWG (*.dwg)</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>확장의 변경</translation>
+        </message>
+    </context>
+    <context>
         <name>DrawingViewer</name>
         <message>
             <source>Fit</source>
@@ -2308,6 +3794,72 @@ Undo them anyway?</source>
         <message>
             <source>Could not save %1</source>
             <translation>%1을(를) 저장할 수 없습니다</translation>
+        </message>
+    </context>
+    <context>
+        <name>Dxf</name>
+        <message>
+            <source>Line, length %1</source>
+            <translation>선, 길이 %1</translation>
+        </message>
+        <message>
+            <source>Circle, radius %1, area %2</source>
+            <translation>원, 반지름 %1, 넓이 %2</translation>
+        </message>
+        <message>
+            <source>Arc, radius %1, %2° to %3°</source>
+            <translation>호, 반지름 %1, %2°에서 %3°까지</translation>
+        </message>
+        <message>
+            <source>Closed polyline, %1 points, perimeter %2, area %3</source>
+            <translation>닫힌 폴리라인, 점 %1개, 둘레 %2, 넓이 %3</translation>
+        </message>
+        <message>
+            <source>Polyline, %1 points, length %2</source>
+            <translation>폴리라인, 점 %1개, 길이 %2</translation>
+        </message>
+        <message>
+            <source>Ellipse</source>
+            <translation>타원</translation>
+        </message>
+        <message>
+            <source>Point (%1, %2)</source>
+            <translation>점 (%1, %2)</translation>
+        </message>
+        <message>
+            <source>Text "%1"</source>
+            <translation>텍스트 "%1"</translation>
+        </message>
+        <message>
+            <source>The converter did not finish within 3 minutes</source>
+            <translation>변환기가 3분 안에 끝나지 않았습니다</translation>
+        </message>
+        <message>
+            <source>The converter failed (exit code %1)</source>
+            <translation>변환기 실패 (종료 코드 %1)</translation>
+        </message>
+        <message>
+            <source>The converter did not write a file (the drawing may be damaged)</source>
+            <translation>변환기가 파일을 쓰지 않았습니다 (도면이 손상되었을 수 있습니다)</translation>
+        </message>
+        <message>
+            <source>LibreDWG's dxf2dwg was not found next to dwg2dxf</source>
+            <translation>dwg2dxf 옆에서 LibreDWG의 dxf2dwg를 찾을 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Opening DWG needs a converter: install the free ODA File Converter (opendesign.com) or LibreDWG (dwg2dxf), or set its path in Settings › Office, 3D &amp; CAD.</source>
+            <translation>DWG를 열려면 변환기가 필요합니다: 무료 ODA File Converter(opendesign.com)나 LibreDWG(dwg2dxf)를 설치하거나, 설정 › 오피스, 3D 및 CAD에서 경로를 지정하세요.</translation>
+        </message>
+    </context>
+    <context>
+        <name>EditorKit</name>
+        <message>
+            <source>Save</source>
+            <translation>저장</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>%1을(를) 저장하지 못했습니다: %2</translation>
         </message>
     </context>
     <context>
@@ -3228,6 +4780,38 @@ Undo them anyway?</source>
             <source>Windows did not accept the changes to the registry.</source>
             <translation>Windows가 레지스트리 변경을 받아들이지 않았습니다.</translation>
         </message>
+        <message>
+            <source>RYTE Project</source>
+            <translation>RYTE 프로젝트</translation>
+        </message>
+        <message>
+            <source>RYTE UI Design</source>
+            <translation>RYTE UI 디자인</translation>
+        </message>
+        <message>
+            <source>RYTE Flow</source>
+            <translation>RYTE 플로</translation>
+        </message>
+        <message>
+            <source>Pixel Studio Picture</source>
+            <translation>픽셀 스튜디오 그림</translation>
+        </message>
+        <message>
+            <source>RYTE Project Pack</source>
+            <translation>RYTE 프로젝트 팩</translation>
+        </message>
+        <message>
+            <source>RYTE Game Scene</source>
+            <translation>RYTE 게임 씬</translation>
+        </message>
+        <message>
+            <source>RYTE Video Project</source>
+            <translation>RYTE 동영상 프로젝트</translation>
+        </message>
+        <message>
+            <source>RYTE 3D Scene</source>
+            <translation>RYTE 3D 장면</translation>
+        </message>
     </context>
     <context>
         <name>FileAssociationsDialog</name>
@@ -3914,6 +5498,25 @@ Undo them anyway?</source>
         <message>
             <source>Analysis stopped at the instruction limit</source>
             <translation>명령어 수 제한에서 분석을 멈췄습니다</translation>
+        </message>
+    </context>
+    <context>
+        <name>GameRuntime</name>
+        <message>
+            <source>The scene is not valid JSON</source>
+            <translation>장면이 올바른 JSON이 아닙니다</translation>
+        </message>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>이 빌드에는 게임 엔진 런타임이 없습니다</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no JavaScript engine (Qt QML), so games cannot run</source>
+            <translation>이 RYTE 빌드에는 JavaScript 엔진(Qt QML)이 없어 게임을 실행할 수 없습니다</translation>
+        </message>
+        <message>
+            <source>No sound "%1"</source>
+            <translation>사운드 "%1"이(가) 없습니다</translation>
         </message>
     </context>
     <context>
@@ -12431,6 +14034,218 @@ Max: %4</source>
             <source>Pixel Studio, layers and frames (*.rypix)</source>
             <translation>Pixel Studio, 레이어와 프레임 (*.rypix)</translation>
         </message>
+        <message>
+            <source>binary</source>
+            <translation>바이너리</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>변경 사항 없음</translation>
+        </message>
+        <message>
+            <source>Switch Branch…</source>
+            <translation>브랜치 전환…</translation>
+        </message>
+        <message>
+            <source>Could not create %1: %2</source>
+            <translation>%1을(를) 만들 수 없습니다: %2</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Document…</source>
+            <translation>Designer Studio: 새 문서…</translation>
+        </message>
+        <message>
+            <source>New Document</source>
+            <translation>새 문서</translation>
+        </message>
+        <message>
+            <source>Document.docx</source>
+            <translation>문서.docx</translation>
+        </message>
+        <message>
+            <source>Word Document (*.docx)</source>
+            <translation>Word 문서 (*.docx)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Spreadsheet…</source>
+            <translation>Designer Studio: 새 스프레드시트…</translation>
+        </message>
+        <message>
+            <source>New Spreadsheet</source>
+            <translation>새 스프레드시트</translation>
+        </message>
+        <message>
+            <source>Workbook.xlsx</source>
+            <translation>통합 문서.xlsx</translation>
+        </message>
+        <message>
+            <source>Excel Workbook (*.xlsx)</source>
+            <translation>Excel 통합 문서 (*.xlsx)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Presentation…</source>
+            <translation>Designer Studio: 새 프레젠테이션…</translation>
+        </message>
+        <message>
+            <source>New Presentation</source>
+            <translation>새 프레젠테이션</translation>
+        </message>
+        <message>
+            <source>Presentation.pptx</source>
+            <translation>프레젠테이션.pptx</translation>
+        </message>
+        <message>
+            <source>PowerPoint (*.pptx)</source>
+            <translation>PowerPoint (*.pptx)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New CAD Drawing…</source>
+            <translation>Designer Studio: 새 CAD 도면…</translation>
+        </message>
+        <message>
+            <source>New Drawing</source>
+            <translation>새 도면</translation>
+        </message>
+        <message>
+            <source>Drawing.dxf</source>
+            <translation>도면.dxf</translation>
+        </message>
+        <message>
+            <source>DXF drawing (*.dxf)</source>
+            <translation>DXF 도면 (*.dxf)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New 3D Scene…</source>
+            <translation>Designer Studio: 새 3D 장면…</translation>
+        </message>
+        <message>
+            <source>New 3D Scene</source>
+            <translation>새 3D 장면</translation>
+        </message>
+        <message>
+            <source>Scene.ryscene3d</source>
+            <translation>장면.ryscene3d</translation>
+        </message>
+        <message>
+            <source>RYTE 3D scene (*.ryscene3d)</source>
+            <translation>RYTE 3D 장면 (*.ryscene3d)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Video Project…</source>
+            <translation>Designer Studio: 새 동영상 프로젝트…</translation>
+        </message>
+        <message>
+            <source>New Video Project</source>
+            <translation>새 동영상 프로젝트</translation>
+        </message>
+        <message>
+            <source>Video.ryvideo</source>
+            <translation>동영상.ryvideo</translation>
+        </message>
+        <message>
+            <source>RYTE video project (*.ryvideo)</source>
+            <translation>RYTE 동영상 프로젝트 (*.ryvideo)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Edit This Video in the Video Editor</source>
+            <translation>Designer Studio: 이 동영상을 동영상 편집기에서 편집</translation>
+        </message>
+        <message>
+            <source>Edit Video</source>
+            <translation>동영상 편집</translation>
+        </message>
+        <message>
+            <source>Video and sound (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.m4a)</source>
+            <translation>동영상과 사운드 (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.m4a)</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Game Scene…</source>
+            <translation>Dev Studio: 새 게임 씬…</translation>
+        </message>
+        <message>
+            <source>New Game Scene</source>
+            <translation>새 게임 씬</translation>
+        </message>
+        <message>
+            <source>Level.ryscene</source>
+            <translation>레벨.ryscene</translation>
+        </message>
+        <message>
+            <source>RYTE game scene (*.ryscene)</source>
+            <translation>RYTE 게임 씬 (*.ryscene)</translation>
+        </message>
+        <message>
+            <source>Studio: Run Extension Tool…</source>
+            <translation>Studio: 확장 도구 실행…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Run App</source>
+            <translation>Dev Studio: 앱 실행</translation>
+        </message>
+        <message>
+            <source>Dev Studio: App Window Settings…</source>
+            <translation>Dev Studio: 앱 창 설정…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Edit App Script…</source>
+            <translation>Dev Studio: 앱 스크립트 편집…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Edit Click Script of the Selection…</source>
+            <translation>Dev Studio: 선택 요소의 클릭 스크립트 편집…</translation>
+        </message>
+        <message>
+            <source>The active editor is not a Studio editor</source>
+            <translation>활성 편집기가 스튜디오 편집기가 아닙니다</translation>
+        </message>
+        <message>
+            <source>Could not open the file</source>
+            <translation>파일을 열 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Give a path for a file that does not exist yet</source>
+            <translation>아직 없는 파일의 경로를 지정하세요</translation>
+        </message>
+        <message>
+            <source>Unknown kind "%1"</source>
+            <translation>알 수 없는 종류 "%1"</translation>
+        </message>
+        <message>
+            <source>A function name is letters, digits, _ and .</source>
+            <translation>함수 이름에는 문자, 숫자, _ 및 . 만 쓸 수 있습니다</translation>
+        </message>
+        <message>
+            <source>=%1() belongs to another extension</source>
+            <translation>=%1()은(는) 다른 확장의 함수입니다</translation>
+        </message>
+        <message>
+            <source>=%1() is a built-in function</source>
+            <translation>=%1()은(는) 기본 제공 함수입니다</translation>
+        </message>
+        <message>
+            <source>Open a document, sheet, slides, 3D, CAD, sound, video or game scene first</source>
+            <translation>먼저 문서, 시트, 슬라이드, 3D, CAD, 사운드, 동영상 또는 게임 씬을 여세요</translation>
+        </message>
+        <message>
+            <source>No extension offers a tool for this kind of editor</source>
+            <translation>이 종류의 편집기용 도구를 제공하는 확장이 없습니다</translation>
+        </message>
+        <message>
+            <source>Extension Tool</source>
+            <translation>확장 도구</translation>
+        </message>
+        <message>
+            <source>Tool</source>
+            <translation>도구</translation>
+        </message>
+        <message>
+            <source>The extension tool failed: %1</source>
+            <translation>확장 도구 실패: %1</translation>
+        </message>
+        <message>
+            <source>The extension tool's changes were not applied: %1</source>
+            <translation>확장 도구의 변경을 적용하지 못했습니다: %1</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -12538,6 +14353,303 @@ Max: %4</source>
         <message>
             <source>Full Screen</source>
             <translation>전체 화면</translation>
+        </message>
+    </context>
+    <context>
+        <name>ModelEditor</name>
+        <message>
+            <source>Drag: turn · right-drag: pan · wheel: zoom · G/R/S: move/rotate/scale · X/Y/Z: axis · F: fit</source>
+            <translation>드래그: 회전 · 오른쪽 드래그: 화면 이동 · 휠: 확대/축소 · G/R/S: 이동/회전/크기 · X/Y/Z: 축 · F: 맞춤</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>이동</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>회전</translation>
+        </message>
+        <message>
+            <source>Scale</source>
+            <translation>배율</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>이름</translation>
+        </message>
+        <message>
+            <source>Position</source>
+            <translation>위치</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>회전</translation>
+        </message>
+        <message>
+            <source>Colour…</source>
+            <translation>색…</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>색</translation>
+        </message>
+        <message>
+            <source>Transform</source>
+            <translation>변환</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>이름 바꾸기</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>보기</translation>
+        </message>
+        <message>
+            <source>Hide</source>
+            <translation>숨기기</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>삭제</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>복제</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>저장</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>저장 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>내보내기</translation>
+        </message>
+        <message>
+            <source>GLB, glTF, OBJ, STL, PLY or a picture</source>
+            <translation>GLB, glTF, OBJ, STL, PLY 또는 그림</translation>
+        </message>
+        <message>
+            <source>Model…</source>
+            <translation>모델…</translation>
+        </message>
+        <message>
+            <source>Export Model</source>
+            <translation>모델 내보내기</translation>
+        </message>
+        <message>
+            <source>glTF binary (*.glb);;glTF (*.gltf);;Wavefront OBJ (*.obj);;STL (*.stl);;PLY (*.ply);;RYTE scene (*.ryscene3d)</source>
+            <translation>glTF 바이너리 (*.glb);;glTF (*.gltf);;Wavefront OBJ (*.obj);;STL (*.stl);;PLY (*.ply);;RYTE 장면 (*.ryscene3d)</translation>
+        </message>
+        <message>
+            <source>Picture (PNG)…</source>
+            <translation>그림 (PNG)…</translation>
+        </message>
+        <message>
+            <source>Export Picture</source>
+            <translation>그림 내보내기</translation>
+        </message>
+        <message>
+            <source>PNG (*.png)</source>
+            <translation>PNG (*.png)</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>실행 취소 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>다시 실행 (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>더하기</translation>
+        </message>
+        <message>
+            <source>Primitives and other models</source>
+            <translation>기본 도형과 다른 모델</translation>
+        </message>
+        <message>
+            <source>Cube</source>
+            <translation>정육면체</translation>
+        </message>
+        <message>
+            <source>Sphere</source>
+            <translation>구</translation>
+        </message>
+        <message>
+            <source>Cylinder</source>
+            <translation>원기둥</translation>
+        </message>
+        <message>
+            <source>Cone</source>
+            <translation>원뿔</translation>
+        </message>
+        <message>
+            <source>Plane</source>
+            <translation>평면</translation>
+        </message>
+        <message>
+            <source>Torus</source>
+            <translation>원환체</translation>
+        </message>
+        <message>
+            <source>Add %1</source>
+            <translation>%1 추가</translation>
+        </message>
+        <message>
+            <source>Import Model File…</source>
+            <translation>모델 파일 가져오기…</translation>
+        </message>
+        <message>
+            <source>Move (G)</source>
+            <translation>이동 (G)</translation>
+        </message>
+        <message>
+            <source>Rotate (R)</source>
+            <translation>회전 (R)</translation>
+        </message>
+        <message>
+            <source>Scale (S)</source>
+            <translation>크기 (S)</translation>
+        </message>
+        <message>
+            <source>Axis</source>
+            <translation>축</translation>
+        </message>
+        <message>
+            <source>Limit dragging to one axis (X, Y, Z keys)</source>
+            <translation>드래그를 한 축으로 제한 (X, Y, Z 키)</translation>
+        </message>
+        <message>
+            <source>Free</source>
+            <translation>자유</translation>
+        </message>
+        <message>
+            <source>Mesh</source>
+            <translation>메시</translation>
+        </message>
+        <message>
+            <source>Tools for the selected objects</source>
+            <translation>선택한 개체용 도구</translation>
+        </message>
+        <message>
+            <source>Duplicate (Ctrl+D)</source>
+            <translation>복제 (Ctrl+D)</translation>
+        </message>
+        <message>
+            <source>Merge into One</source>
+            <translation>하나로 합치기</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>병합</translation>
+        </message>
+        <message>
+            <source>Flip Normals</source>
+            <translation>법선 뒤집기</translation>
+        </message>
+        <message>
+            <source>Origin to Centre</source>
+            <translation>원점을 중심으로</translation>
+        </message>
+        <message>
+            <source>Apply Transform</source>
+            <translation>변형 적용</translation>
+        </message>
+        <message>
+            <source>Drop to Floor</source>
+            <translation>바닥에 내려놓기</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>보기</translation>
+        </message>
+        <message>
+            <source>Camera and display</source>
+            <translation>카메라와 화면</translation>
+        </message>
+        <message>
+            <source>Fit All (F)</source>
+            <translation>모두 보기 (F)</translation>
+        </message>
+        <message>
+            <source>Front</source>
+            <translation>앞으로</translation>
+        </message>
+        <message>
+            <source>Side</source>
+            <translation>옆면</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>위쪽</translation>
+        </message>
+        <message>
+            <source>Wireframe</source>
+            <translation>와이어프레임</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>격자</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1을(를) 열지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>FBX is read only: saving asks for a GLB, OBJ, STL, PLY or .ryscene3d file.</source>
+            <translation>FBX는 읽기 전용입니다: 저장하면 GLB, OBJ, STL, PLY 또는 .ryscene3d 파일을 물어봅니다.</translation>
+        </message>
+        <message>
+            <source>%1 keeps no object transforms: saving writes the objects where they are.</source>
+            <translation>%1 형식은 개체 변형을 저장하지 않습니다. 저장하면 개체가 현재 위치 그대로 기록됩니다.</translation>
+        </message>
+        <message>
+            <source>Import Model</source>
+            <translation>모델 가져오기</translation>
+        </message>
+        <message>
+            <source>3D models (*.obj *.stl *.ply *.gltf *.glb *.fbx *.ryscene3d)</source>
+            <translation>3D 모델 (*.obj *.stl *.ply *.gltf *.glb *.fbx *.ryscene3d)</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>가져오기</translation>
+        </message>
+        <message>
+            <source>%1 vertices, %2 triangles</source>
+            <translation>꼭짓점 %1개, 삼각형 %2개</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n object(s)</source>
+            <translation>
+                <numerusform>개체 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Save Model</source>
+            <translation>모델 저장</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>확장의 변경</translation>
+        </message>
+        <message>
+            <source>Drag a selected object to move it</source>
+            <translation>선택한 개체를 드래그해 이동</translation>
+        </message>
+        <message>
+            <source>Drag a selected object to rotate it</source>
+            <translation>선택한 개체를 드래그해 회전</translation>
+        </message>
+        <message>
+            <source>Drag a selected object to scale it</source>
+            <translation>선택한 개체를 드래그해 크기 조절</translation>
         </message>
     </context>
     <context>
@@ -13442,6 +15554,366 @@ Max: %4</source>
         <message>
             <source>%1×%2 px · zoom %3×</source>
             <translation>%1×%2 px · 확대 %3×</translation>
+        </message>
+        <message>
+            <source>Photo</source>
+            <translation>사진</translation>
+        </message>
+        <message>
+            <source>Filters, adjustments, image size, crop, text and gradients</source>
+            <translation>필터, 조정, 이미지 크기, 자르기, 텍스트, 그라디언트</translation>
+        </message>
+        <message>
+            <source>Adjustments</source>
+            <translation>조정</translation>
+        </message>
+        <message>
+            <source>Levels…</source>
+            <translation>레벨…</translation>
+        </message>
+        <message>
+            <source>Levels</source>
+            <translation>레벨</translation>
+        </message>
+        <message>
+            <source>Input black</source>
+            <translation>입력 검정</translation>
+        </message>
+        <message>
+            <source>Input white</source>
+            <translation>입력 흰색</translation>
+        </message>
+        <message>
+            <source>Gamma</source>
+            <translation>감마</translation>
+        </message>
+        <message>
+            <source>Output black</source>
+            <translation>출력 검정</translation>
+        </message>
+        <message>
+            <source>Output white</source>
+            <translation>출력 흰색</translation>
+        </message>
+        <message>
+            <source>Curves…</source>
+            <translation>곡선…</translation>
+        </message>
+        <message>
+            <source>Auto Levels</source>
+            <translation>자동 레벨</translation>
+        </message>
+        <message>
+            <source>Exposure…</source>
+            <translation>노출…</translation>
+        </message>
+        <message>
+            <source>Exposure</source>
+            <translation>노출</translation>
+        </message>
+        <message>
+            <source>Stops</source>
+            <translation>스톱</translation>
+        </message>
+        <message>
+            <source>Hue / Saturation…</source>
+            <translation>색조 / 채도…</translation>
+        </message>
+        <message>
+            <source>Hue / Saturation</source>
+            <translation>색조 / 채도</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>색조</translation>
+        </message>
+        <message>
+            <source>Lightness</source>
+            <translation>밝기</translation>
+        </message>
+        <message>
+            <source>Vibrance…</source>
+            <translation>활기…</translation>
+        </message>
+        <message>
+            <source>Vibrance</source>
+            <translation>활기</translation>
+        </message>
+        <message>
+            <source>Amount</source>
+            <translation>양</translation>
+        </message>
+        <message>
+            <source>Colour Balance…</source>
+            <translation>색상 균형…</translation>
+        </message>
+        <message>
+            <source>Colour Balance</source>
+            <translation>색상 균형</translation>
+        </message>
+        <message>
+            <source>Cyan ↔ Red</source>
+            <translation>시안 ↔ 빨강</translation>
+        </message>
+        <message>
+            <source>Magenta ↔ Green</source>
+            <translation>마젠타 ↔ 초록</translation>
+        </message>
+        <message>
+            <source>Yellow ↔ Blue</source>
+            <translation>노랑 ↔ 파랑</translation>
+        </message>
+        <message>
+            <source>Temperature / Tint…</source>
+            <translation>색온도 / 색조…</translation>
+        </message>
+        <message>
+            <source>Temperature / Tint</source>
+            <translation>색온도 / 색조</translation>
+        </message>
+        <message>
+            <source>Warmth</source>
+            <translation>따뜻함</translation>
+        </message>
+        <message>
+            <source>Tint</source>
+            <translation>색조</translation>
+        </message>
+        <message>
+            <source>Threshold…</source>
+            <translation>임계값…</translation>
+        </message>
+        <message>
+            <source>Threshold</source>
+            <translation>임계값</translation>
+        </message>
+        <message>
+            <source>Level</source>
+            <translation>레벨</translation>
+        </message>
+        <message>
+            <source>Posterize…</source>
+            <translation>포스터화…</translation>
+        </message>
+        <message>
+            <source>Posterize</source>
+            <translation>포스터화</translation>
+        </message>
+        <message>
+            <source>Sepia</source>
+            <translation>세피아</translation>
+        </message>
+        <message>
+            <source>Filters</source>
+            <translation>필터</translation>
+        </message>
+        <message>
+            <source>Gaussian Blur…</source>
+            <translation>가우시안 흐림…</translation>
+        </message>
+        <message>
+            <source>Gaussian Blur</source>
+            <translation>가우시안 흐림</translation>
+        </message>
+        <message>
+            <source>Radius</source>
+            <translation>반지름</translation>
+        </message>
+        <message>
+            <source>Motion Blur…</source>
+            <translation>동작 흐림…</translation>
+        </message>
+        <message>
+            <source>Motion Blur</source>
+            <translation>동작 흐림</translation>
+        </message>
+        <message>
+            <source>Angle</source>
+            <translation>각도</translation>
+        </message>
+        <message>
+            <source>Distance</source>
+            <translation>거리</translation>
+        </message>
+        <message>
+            <source>Unsharp Mask…</source>
+            <translation>언샵 마스크…</translation>
+        </message>
+        <message>
+            <source>Unsharp Mask</source>
+            <translation>언샵 마스크</translation>
+        </message>
+        <message>
+            <source>Reduce Noise (Median)…</source>
+            <translation>노이즈 줄이기 (중간값)…</translation>
+        </message>
+        <message>
+            <source>Reduce Noise</source>
+            <translation>노이즈 줄이기</translation>
+        </message>
+        <message>
+            <source>Add Noise…</source>
+            <translation>노이즈 추가…</translation>
+        </message>
+        <message>
+            <source>Add Noise</source>
+            <translation>노이즈 추가</translation>
+        </message>
+        <message>
+            <source>Monochrome (1 = yes)</source>
+            <translation>흑백 (1 = 예)</translation>
+        </message>
+        <message>
+            <source>Vignette…</source>
+            <translation>비네트…</translation>
+        </message>
+        <message>
+            <source>Vignette</source>
+            <translation>비네트</translation>
+        </message>
+        <message>
+            <source>Amount (negative lightens)</source>
+            <translation>양 (음수면 밝게)</translation>
+        </message>
+        <message>
+            <source>Clear centre size</source>
+            <translation>가운데 밝은 영역 크기</translation>
+        </message>
+        <message>
+            <source>Pixelate…</source>
+            <translation>픽셀화…</translation>
+        </message>
+        <message>
+            <source>Pixelate</source>
+            <translation>픽셀화</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>셀 크기</translation>
+        </message>
+        <message>
+            <source>Oil Paint…</source>
+            <translation>유화…</translation>
+        </message>
+        <message>
+            <source>Oil Paint</source>
+            <translation>유화</translation>
+        </message>
+        <message>
+            <source>Brush radius</source>
+            <translation>브러시 반지름</translation>
+        </message>
+        <message>
+            <source>Emboss</source>
+            <translation>엠보스</translation>
+        </message>
+        <message>
+            <source>Find Edges</source>
+            <translation>가장자리 찾기</translation>
+        </message>
+        <message>
+            <source>Heal Selection (remove a blemish)</source>
+            <translation>선택 영역 복구 (잡티 제거)</translation>
+        </message>
+        <message>
+            <source>Gradient…</source>
+            <translation>그라디언트…</translation>
+        </message>
+        <message>
+            <source>Text…</source>
+            <translation>텍스트…</translation>
+        </message>
+        <message>
+            <source>Image Size…</source>
+            <translation>이미지 크기…</translation>
+        </message>
+        <message>
+            <source>Crop to Selection</source>
+            <translation>선택 영역으로 자르기</translation>
+        </message>
+        <message>
+            <source>Curves</source>
+            <translation>곡선</translation>
+        </message>
+        <message>
+            <source>Shadows (64 →)</source>
+            <translation>어두운 영역 (64 →)</translation>
+        </message>
+        <message>
+            <source>Midtones (128 →)</source>
+            <translation>중간 영역 (128 →)</translation>
+        </message>
+        <message>
+            <source>Highlights (192 →)</source>
+            <translation>밝은 영역 (192 →)</translation>
+        </message>
+        <message>
+            <source>Gradient</source>
+            <translation>그라디언트</translation>
+        </message>
+        <message>
+            <source>Start colour…</source>
+            <translation>시작 색…</translation>
+        </message>
+        <message>
+            <source>End colour…</source>
+            <translation>끝 색…</translation>
+        </message>
+        <message>
+            <source>Radial (from the centre)</source>
+            <translation>원형 (가운데부터)</translation>
+        </message>
+        <message>
+            <source>Start colour</source>
+            <translation>시작 색</translation>
+        </message>
+        <message>
+            <source>End colour</source>
+            <translation>끝 색</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>텍스트</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>굵게</translation>
+        </message>
+        <message>
+            <source>Shadow</source>
+            <translation>그림자</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>글꼴</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>크기</translation>
+        </message>
+        <message>
+            <source>Text: %1</source>
+            <translation>텍스트: %1</translation>
+        </message>
+        <message>
+            <source>Image Size</source>
+            <translation>이미지 크기</translation>
+        </message>
+        <message>
+            <source>Keep proportions</source>
+            <translation>비율 유지</translation>
+        </message>
+        <message>
+            <source>Smooth (photos); off keeps pixel art sharp</source>
+            <translation>부드럽게 (사진), 끄면 픽셀 아트가 선명하게 유지됩니다</translation>
+        </message>
+        <message>
+            <source>That size does not fit the memory limit for this many layers and frames.</source>
+            <translation>이 크기는 이 레이어·프레임 수의 메모리 한도를 넘습니다.</translation>
+        </message>
+        <message>
+            <source>Select the part to keep first</source>
+            <translation>먼저 남길 부분을 선택하세요</translation>
         </message>
     </context>
     <context>
@@ -14415,6 +16887,499 @@ alice@example.com, bob@test.com
         <message>
             <source>New Tab</source>
             <translation>새 탭</translation>
+        </message>
+    </context>
+    <context>
+        <name>SceneEditor</name>
+        <message>
+            <source>Games need RYTE built with Qt QML (the JavaScript engine)</source>
+            <translation>게임을 실행하려면 Qt QML(JavaScript 엔진)이 포함된 RYTE 빌드가 필요합니다</translation>
+        </message>
+        <message>
+            <source>● Playing — Esc or ■ stops</source>
+            <translation>● 플레이 중 — Esc 또는 ■로 중지</translation>
+        </message>
+        <message>
+            <source>Drag to move · right-drag pans · wheel zooms · ▶ plays</source>
+            <translation>드래그: 이동 · 오른쪽 드래그: 화면 이동 · 휠: 확대/축소 · ▶ 재생</translation>
+        </message>
+        <message>
+            <source>Properties</source>
+            <translation>속성</translation>
+        </message>
+        <message>
+            <source>When / do</source>
+            <translation>조건 / 실행</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>세부 정보</translation>
+        </message>
+        <message>
+            <source>+ Event</source>
+            <translation>+ 이벤트</translation>
+        </message>
+        <message>
+            <source>+ Action</source>
+            <translation>+ 동작</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>삭제</translation>
+        </message>
+        <message>
+            <source>Events</source>
+            <translation>이벤트</translation>
+        </message>
+        <message>
+            <source>// JavaScript for this object:
+// function onStart(self, game) { }
+// function onUpdate(self, game, dt) { self.x += 50 * dt; }
+// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
+// function onKey(self, key, game) { }
+// function onClick(self, game) { }</source>
+            <translation>// 이 개체의 JavaScript:
+// function onStart(self, game) { }
+// function onUpdate(self, game, dt) { self.x += 50 * dt; }
+// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
+// function onKey(self, key, game) { }
+// function onClick(self, game) { }</translation>
+        </message>
+        <message>
+            <source>Script</source>
+            <translation>스크립트</translation>
+        </message>
+        <message>
+            <source>Delete Event</source>
+            <translation>이벤트 삭제</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>저장</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>저장 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export HTML5…</source>
+            <translation>HTML5 내보내기…</translation>
+        </message>
+        <message>
+            <source>A web page with the game, the engine and every asset in one file</source>
+            <translation>게임, 엔진, 모든 에셋이 한 파일에 담긴 웹 페이지</translation>
+        </message>
+        <message>
+            <source>Run the game here (F5); Esc stops</source>
+            <translation>여기서 게임 실행 (F5), Esc로 중지</translation>
+        </message>
+        <message>
+            <source>■ Stop</source>
+            <translation>■ 정지</translation>
+        </message>
+        <message>
+            <source>Stop and go back to editing</source>
+            <translation>멈추고 편집으로 돌아가기</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>더하기</translation>
+        </message>
+        <message>
+            <source>Objects to place in the scene</source>
+            <translation>장면에 놓을 개체</translation>
+        </message>
+        <message>
+            <source>Empty Object</source>
+            <translation>빈 개체</translation>
+        </message>
+        <message>
+            <source>Box</source>
+            <translation>상자</translation>
+        </message>
+        <message>
+            <source>Ball</source>
+            <translation>공</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>텍스트</translation>
+        </message>
+        <message>
+            <source>Sprite (picture)</source>
+            <translation>스프라이트 (그림)</translation>
+        </message>
+        <message>
+            <source>Player (platformer)</source>
+            <translation>플레이어 (플랫포머)</translation>
+        </message>
+        <message>
+            <source>Player (top-down)</source>
+            <translation>플레이어 (탑다운)</translation>
+        </message>
+        <message>
+            <source>Platform (solid)</source>
+            <translation>플랫폼 (고체)</translation>
+        </message>
+        <message>
+            <source>Coin (collectible)</source>
+            <translation>코인 (수집 아이템)</translation>
+        </message>
+        <message>
+            <source>Enemy (follows the player)</source>
+            <translation>적 (플레이어를 따라옴)</translation>
+        </message>
+        <message>
+            <source>Score text (on screen)</source>
+            <translation>점수 텍스트 (화면에 표시)</translation>
+        </message>
+        <message>
+            <source>+ Behaviour</source>
+            <translation>+ 비헤이비어</translation>
+        </message>
+        <message>
+            <source>Ready-made movement and game rules for the selected object</source>
+            <translation>선택한 개체용 미리 만든 움직임과 게임 규칙</translation>
+        </message>
+        <message>
+            <source>Assets</source>
+            <translation>에셋</translation>
+        </message>
+        <message>
+            <source>Pictures and sounds the game uses (copied next to the scene)</source>
+            <translation>게임이 쓰는 그림과 사운드 (장면 옆에 복사됨)</translation>
+        </message>
+        <message>
+            <source>Import Picture…</source>
+            <translation>그림 가져오기…</translation>
+        </message>
+        <message>
+            <source>Import Sound…</source>
+            <translation>사운드 가져오기…</translation>
+        </message>
+        <message>
+            <source>Scene</source>
+            <translation>장면</translation>
+        </message>
+        <message>
+            <source>Size, gravity, variables, templates</source>
+            <translation>크기, 중력, 변수, 템플릿</translation>
+        </message>
+        <message>
+            <source>Scene Settings…</source>
+            <translation>장면 설정…</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>너비</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>높이</translation>
+        </message>
+        <message>
+            <source>Gravity</source>
+            <translation>중력</translation>
+        </message>
+        <message>
+            <source>Scene Settings</source>
+            <translation>장면 설정</translation>
+        </message>
+        <message>
+            <source>Background Colour…</source>
+            <translation>배경색…</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>배경</translation>
+        </message>
+        <message>
+            <source>Add Variable…</source>
+            <translation>변수 추가…</translation>
+        </message>
+        <message>
+            <source>Add Variable</source>
+            <translation>변수 추가</translation>
+        </message>
+        <message>
+            <source>Name (like score, lives)</source>
+            <translation>이름 (score, lives 등)</translation>
+        </message>
+        <message>
+            <source>Make Template from Selection</source>
+            <translation>선택 항목으로 템플릿 만들기</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>템플릿</translation>
+        </message>
+        <message>
+            <source>Template name (for spawning)</source>
+            <translation>템플릿 이름 (생성용)</translation>
+        </message>
+        <message>
+            <source>Template "%1" made: spawners and "Create from template" can use it</source>
+            <translation>템플릿 "%1"을(를) 만들었습니다: 생성기와 "템플릿으로 만들기"에서 쓸 수 있습니다</translation>
+        </message>
+        <message>
+            <source>Duplicate Selection</source>
+            <translation>선택 영역 복제</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>복제</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1을(를) 열지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>The scene was made by a newer RYTE</source>
+            <translation>더 새로운 RYTE에서 만든 장면입니다</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no JavaScript engine (Qt QML): scenes can be edited as data but not shown or played.</source>
+            <translation>이 RYTE 빌드에는 JavaScript 엔진(Qt QML)이 없습니다: 장면을 데이터로 편집할 수는 있지만 표시하거나 실행할 수는 없습니다.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n object(s)</source>
+            <translation>
+                <numerusform>개체 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Object</source>
+            <translation>object</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>이동</translation>
+        </message>
+        <message>
+            <source>Property</source>
+            <translation>속성</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>이름</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>회전</translation>
+        </message>
+        <message>
+            <source>Scale X</source>
+            <translation>X 배율</translation>
+        </message>
+        <message>
+            <source>Scale Y</source>
+            <translation>Y 배율</translation>
+        </message>
+        <message>
+            <source>Layer (draw order)</source>
+            <translation>레이어 (그리기 순서)</translation>
+        </message>
+        <message>
+            <source>Visible</source>
+            <translation>표시</translation>
+        </message>
+        <message>
+            <source>Fixed on screen (HUD)</source>
+            <translation>화면에 고정 (HUD)</translation>
+        </message>
+        <message>
+            <source>player, enemy…</source>
+            <translation>player, enemy…</translation>
+        </message>
+        <message>
+            <source>Tags</source>
+            <translation>태그</translation>
+        </message>
+        <message>
+            <source>Add Component</source>
+            <translation>컴포넌트 추가</translation>
+        </message>
+        <message>
+            <source>Remove Component</source>
+            <translation>컴포넌트 제거</translation>
+        </message>
+        <message>
+            <source>Remove Behaviour</source>
+            <translation>비헤이비어 제거</translation>
+        </message>
+        <message>
+            <source>Behaviour</source>
+            <translation>비헤이비어</translation>
+        </message>
+        <message>
+            <source>if %1</source>
+            <translation>조건 %1</translation>
+        </message>
+        <message>
+            <source>Hello</source>
+            <translation>안녕하세요</translation>
+        </message>
+        <message>
+            <source>Sprite</source>
+            <translation>스프라이트</translation>
+        </message>
+        <message>
+            <source>Import a picture under Assets, then choose it in the sprite's Picture box</source>
+            <translation>에셋에서 그림을 가져온 뒤 스프라이트의 그림 상자에서 고르세요</translation>
+        </message>
+        <message>
+            <source>Player</source>
+            <translation>플레이어</translation>
+        </message>
+        <message>
+            <source>Platform</source>
+            <translation>플랫폼</translation>
+        </message>
+        <message>
+            <source>Coin</source>
+            <translation>코인</translation>
+        </message>
+        <message>
+            <source>Enemy</source>
+            <translation>적</translation>
+        </message>
+        <message>
+            <source>Score</source>
+            <translation>점수</translation>
+        </message>
+        <message>
+            <source>Add %1</source>
+            <translation>%1 추가</translation>
+        </message>
+        <message>
+            <source>Select an object first</source>
+            <translation>먼저 개체를 선택하세요</translation>
+        </message>
+        <message>
+            <source>Add Behaviour</source>
+            <translation>비헤이비어 추가</translation>
+        </message>
+        <message>
+            <source>New Event</source>
+            <translation>새 이벤트</translation>
+        </message>
+        <message>
+            <source>Key (a, ArrowLeft, Space = " "), tag, or seconds</source>
+            <translation>키 (a, ArrowLeft, Space = " "), 태그 또는 초</translation>
+        </message>
+        <message>
+            <source>Optional: score &gt;= 10 &amp;&amp; self.y &gt; 300</source>
+            <translation>선택: score &gt;= 10 &amp;&amp; self.y &gt; 300</translation>
+        </message>
+        <message>
+            <source>When</source>
+            <translation>when</translation>
+        </message>
+        <message>
+            <source>Which</source>
+            <translation>대상</translation>
+        </message>
+        <message>
+            <source>Only if</source>
+            <translation>조건</translation>
+        </message>
+        <message>
+            <source>Add Event</source>
+            <translation>이벤트 추가</translation>
+        </message>
+        <message>
+            <source>Choose an event first (or add one)</source>
+            <translation>먼저 이벤트를 고르세요 (또는 추가하세요)</translation>
+        </message>
+        <message>
+            <source>Add Action</source>
+            <translation>동작 추가</translation>
+        </message>
+        <message>
+            <source>Do</source>
+            <translation>실행</translation>
+        </message>
+        <message>
+            <source>Import Sound</source>
+            <translation>사운드 가져오기</translation>
+        </message>
+        <message>
+            <source>Import Picture</source>
+            <translation>그림 가져오기</translation>
+        </message>
+        <message>
+            <source>Sounds (*.wav *.ogg *.mp3)</source>
+            <translation>사운드 (*.wav *.ogg *.mp3)</translation>
+        </message>
+        <message>
+            <source>Pictures (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</source>
+            <translation>그림 (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>가져오기</translation>
+        </message>
+        <message>
+            <source>Could not copy %1</source>
+            <translation>%1을(를) 복사할 수 없습니다</translation>
+        </message>
+        <message>
+            <source>"%1" added; sprites and sounds can use it now</source>
+            <translation>"%1"을(를) 추가했습니다. 이제 스프라이트와 사운드에서 쓸 수 있습니다</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>재생</translation>
+        </message>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>이 빌드에는 게임 엔진 런타임이 없습니다</translation>
+        </message>
+        <message>
+            <source>Could not read the asset %1</source>
+            <translation>에셋 %1을(를) 읽을 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Export HTML5 Game</source>
+            <translation>HTML5 게임 내보내기</translation>
+        </message>
+        <message>
+            <source>Web page (*.html)</source>
+            <translation>웹 페이지 (*.html)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>내보내기</translation>
+        </message>
+        <message>
+            <source>Exported %1: open it in any browser</source>
+            <translation>%1 내보냄: 아무 브라우저에서나 여세요</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>확장의 변경</translation>
+        </message>
+        <message>
+            <source>▶ Play Game</source>
+            <translation>▶ 게임 실행</translation>
+        </message>
+        <message>
+            <source>Pick an object in the scene or the list.
+Add ▸ puts new ones in; ▶ Play Game tries it.</source>
+            <translation>장면이나 목록에서 개체를 고르세요.
+추가 ▸ 로 새 개체를 넣고, ▶ 게임 실행으로 해 보세요.</translation>
         </message>
     </context>
     <context>
@@ -20489,6 +23454,34 @@ alice@example.com, bob@test.com
             <source>Shrink when crowded</source>
             <translation>많으면 줄이기</translation>
         </message>
+        <message>
+            <source>Open Sound in the Audio Editor</source>
+            <translation>사운드를 오디오 편집기에서 열기</translation>
+        </message>
+        <message>
+            <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Formats other than WAV need ffmpeg.</source>
+            <translation>사운드 파일(WAV, MP3, FLAC, OGG…)을 파형·스펙트럼 편집기에서 엽니다. 끄면 간단한 플레이어에서 열립니다. WAV 외 형식은 ffmpeg가 필요합니다.</translation>
+        </message>
+        <message>
+            <source>Office, 3D &amp; CAD</source>
+            <translation>오피스, 3D 및 CAD</translation>
+        </message>
+        <message>
+            <source>Edit Documents, Sheets, Slides, 3D and CAD</source>
+            <translation>문서·시트·슬라이드·3D·CAD 편집</translation>
+        </message>
+        <message>
+            <source>Word, Excel, PowerPoint, Hancom, OpenDocument, 3D model and CAD files open in Designer Studio's editors. Off: they open read-only in the viewers.</source>
+            <translation>Word, Excel, PowerPoint, 한컴, OpenDocument, 3D 모델, CAD 파일을 디자이너 스튜디오의 편집기에서 엽니다. 끄면 뷰어에서 읽기 전용으로 열립니다.</translation>
+        </message>
+        <message>
+            <source>DWG Converter</source>
+            <translation>DWG 변환기</translation>
+        </message>
+        <message>
+            <source>Path of the ODA File Converter or LibreDWG's dwg2dxf, used to open and save DWG drawings. Empty looks for them on the PATH and in the usual install folders.</source>
+            <translation>DWG 도면을 열고 저장하는 데 쓰는 ODA File Converter 또는 LibreDWG dwg2dxf의 경로. 비워 두면 PATH와 일반 설치 폴더에서 찾습니다.</translation>
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -20607,6 +23600,517 @@ alice@example.com, bob@test.com
         </message>
     </context>
     <context>
+        <name>SheetEditor</name>
+        <message>
+            <source>Cell or range: type B7 or A1:C9 and press Enter</source>
+            <translation>셀 또는 범위: B7 또는 A1:C9를 입력하고 Enter</translation>
+        </message>
+        <message>
+            <source>Insert a function</source>
+            <translation>함수 삽입</translation>
+        </message>
+        <message>
+            <source>Value or formula (=SUM(A1:A9))</source>
+            <translation>값 또는 수식 (=SUM(A1:A9))</translation>
+        </message>
+        <message>
+            <source>New sheet</source>
+            <translation>새 시트</translation>
+        </message>
+        <message>
+            <source>New Sheet</source>
+            <translation>새 시트</translation>
+        </message>
+        <message>
+            <source>Move Sheet</source>
+            <translation>시트 이동</translation>
+        </message>
+        <message>
+            <source>Rename Sheet</source>
+            <translation>시트 이름 바꾸기</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>이름</translation>
+        </message>
+        <message>
+            <source>Rename…</source>
+            <translation>이름 바꾸기…</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>복제</translation>
+        </message>
+        <message>
+            <source>Duplicate Sheet</source>
+            <translation>시트 복제</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>삭제</translation>
+        </message>
+        <message>
+            <source>Delete Sheet</source>
+            <translation>시트 삭제</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>잘라내기</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>복사</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>붙여넣기</translation>
+        </message>
+        <message>
+            <source>Insert Row</source>
+            <translation>행 삽입</translation>
+        </message>
+        <message>
+            <source>Insert Column</source>
+            <translation>열 삽입</translation>
+        </message>
+        <message>
+            <source>Delete Row</source>
+            <translation>행 삭제</translation>
+        </message>
+        <message>
+            <source>Delete Column</source>
+            <translation>열 삭제</translation>
+        </message>
+        <message>
+            <source>Clear Contents</source>
+            <translation>내용 지우기</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>지우기</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>저장</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>저장 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>내보내기</translation>
+        </message>
+        <message>
+            <source>Save a copy as XLSX, CSV, TSV or PDF</source>
+            <translation>XLSX, CSV, TSV 또는 PDF로 사본 저장</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>실행 취소 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>다시 실행 (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Bold (Ctrl+B)</source>
+            <translation>굵게 (Ctrl+B)</translation>
+        </message>
+        <message>
+            <source>Italic (Ctrl+I)</source>
+            <translation>기울임꼴 (Ctrl+I)</translation>
+        </message>
+        <message>
+            <source>Underline (Ctrl+U)</source>
+            <translation>밑줄 (Ctrl+U)</translation>
+        </message>
+        <message>
+            <source>Color</source>
+            <translation>색</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>글자 색</translation>
+        </message>
+        <message>
+            <source>Text Colour</source>
+            <translation>글자 색</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>채우기</translation>
+        </message>
+        <message>
+            <source>Cell colour (cancel for none)</source>
+            <translation>셀 색 (취소하면 없음)</translation>
+        </message>
+        <message>
+            <source>Cell Colour</source>
+            <translation>셀 색</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>테두리</translation>
+        </message>
+        <message>
+            <source>Thin borders around the cells (again to remove)</source>
+            <translation>셀 둘레의 얇은 테두리 (다시 누르면 제거)</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>정렬</translation>
+        </message>
+        <message>
+            <source>Horizontal and vertical alignment, wrapping</source>
+            <translation>가로·세로 맞춤, 줄 바꿈</translation>
+        </message>
+        <message>
+            <source>General</source>
+            <translation>일반</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>왼쪽</translation>
+        </message>
+        <message>
+            <source>Centre</source>
+            <translation>가운데</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>오른쪽</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>위쪽</translation>
+        </message>
+        <message>
+            <source>Middle</source>
+            <translation>가운데</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>아래쪽</translation>
+        </message>
+        <message>
+            <source>Wrap Text</source>
+            <translation>텍스트 줄 바꿈</translation>
+        </message>
+        <message>
+            <source>Merge Cells</source>
+            <translation>셀 병합</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>병합</translation>
+        </message>
+        <message>
+            <source>Unmerge Cells</source>
+            <translation>셀 병합 해제</translation>
+        </message>
+        <message>
+            <source>Unmerge</source>
+            <translation>병합 해제</translation>
+        </message>
+        <message>
+            <source>Number format (type your own, like 0.0"kg")</source>
+            <translation>숫자 서식 (0.0"kg"처럼 직접 입력)</translation>
+        </message>
+        <message>
+            <source>Fewer decimals</source>
+            <translation>소수 자릿수 줄이기</translation>
+        </message>
+        <message>
+            <source>More decimals</source>
+            <translation>소수 자릿수 늘리기</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>셀</translation>
+        </message>
+        <message>
+            <source>Rows, columns, fill</source>
+            <translation>행, 열, 채우기</translation>
+        </message>
+        <message>
+            <source>Insert Row Above</source>
+            <translation>위에 행 삽입</translation>
+        </message>
+        <message>
+            <source>Insert Column Left</source>
+            <translation>왼쪽에 열 삽입</translation>
+        </message>
+        <message>
+            <source>Delete Rows</source>
+            <translation>행 삭제</translation>
+        </message>
+        <message>
+            <source>Delete Columns</source>
+            <translation>열 삭제</translation>
+        </message>
+        <message>
+            <source>Fill Down (Ctrl+D)</source>
+            <translation>아래로 채우기 (Ctrl+D)</translation>
+        </message>
+        <message>
+            <source>Fill Right (Ctrl+R)</source>
+            <translation>오른쪽으로 채우기 (Ctrl+R)</translation>
+        </message>
+        <message>
+            <source>Fill Series</source>
+            <translation>연속 데이터 채우기</translation>
+        </message>
+        <message>
+            <source>Column Width…</source>
+            <translation>열 너비…</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>너비</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Column Width</source>
+            <translation>열 너비</translation>
+        </message>
+        <message>
+            <source>Freeze Panes Here</source>
+            <translation>여기서 틀 고정</translation>
+        </message>
+        <message>
+            <source>Freeze Panes</source>
+            <translation>틀 고정</translation>
+        </message>
+        <message>
+            <source>Panes are frozen in the saved file at %1 (the grid here scrolls as a whole)</source>
+            <translation>저장된 파일에서는 %1에서 틀이 고정되어 있습니다 (여기 표는 전체가 함께 스크롤됩니다)</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>데이터</translation>
+        </message>
+        <message>
+            <source>Sum, sort, filter, find</source>
+            <translation>합계, 정렬, 필터, 찾기</translation>
+        </message>
+        <message>
+            <source>AutoSum (Alt+=)</source>
+            <translation>자동 합계 (Alt+=)</translation>
+        </message>
+        <message>
+            <source>Average</source>
+            <translation>평균</translation>
+        </message>
+        <message>
+            <source>Count</source>
+            <translation>개수</translation>
+        </message>
+        <message>
+            <source>Maximum</source>
+            <translation>최댓값</translation>
+        </message>
+        <message>
+            <source>Minimum</source>
+            <translation>최솟값</translation>
+        </message>
+        <message>
+            <source>Sort A → Z</source>
+            <translation>오름차순 정렬</translation>
+        </message>
+        <message>
+            <source>Sort Z → A</source>
+            <translation>내림차순 정렬</translation>
+        </message>
+        <message>
+            <source>Filter…</source>
+            <translation>필터…</translation>
+        </message>
+        <message>
+            <source>Show All Rows</source>
+            <translation>모든 행 표시</translation>
+        </message>
+        <message>
+            <source>Find and Replace… (Ctrl+F)</source>
+            <translation>찾기 및 바꾸기… (Ctrl+F)</translation>
+        </message>
+        <message>
+            <source>Chart</source>
+            <translation>차트</translation>
+        </message>
+        <message>
+            <source>A chart of the selected cells</source>
+            <translation>선택한 셀의 차트</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1을(를) 열지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>RYTE cannot write .%1 files: saving asks for a new file (XLSX keeps the most).</source>
+            <translation>RYTE는 .%1 파일을 쓸 수 없습니다: 저장하면 새 파일을 묻습니다 (XLSX가 가장 많이 보존합니다).</translation>
+        </message>
+        <message>
+            <source>Edit %1</source>
+            <translation>%1 편집</translation>
+        </message>
+        <message>
+            <source>Format</source>
+            <translation>서식</translation>
+        </message>
+        <message>
+            <source>Count: %1</source>
+            <translation>개수: %1</translation>
+        </message>
+        <message>
+            <source>Sum: %1</source>
+            <translation>합계: %1</translation>
+        </message>
+        <message>
+            <source>Average: %1</source>
+            <translation>평균: %1</translation>
+        </message>
+        <message>
+            <source>Save Workbook</source>
+            <translation>통합 문서 저장</translation>
+        </message>
+        <message>
+            <source>Excel Workbook (*.xlsx);;CSV (*.csv)</source>
+            <translation>Excel 통합 문서 (*.xlsx);;CSV (*.csv)</translation>
+        </message>
+        <message>
+            <source>Export Workbook</source>
+            <translation>통합 문서 내보내기</translation>
+        </message>
+        <message>
+            <source>Excel Workbook (*.xlsx);;CSV, this sheet (*.csv);;TSV, this sheet (*.tsv);;HTML table, this sheet (*.html)</source>
+            <translation>Excel 통합 문서 (*.xlsx);;CSV, 이 시트 (*.csv);;TSV, 이 시트 (*.tsv);;HTML 표, 이 시트 (*.html)</translation>
+        </message>
+        <message>
+            <source>Fill Down</source>
+            <translation>아래로 채우기</translation>
+        </message>
+        <message>
+            <source>Fill Right</source>
+            <translation>오른쪽으로 채우기</translation>
+        </message>
+        <message>
+            <source>AutoSum</source>
+            <translation>자동 합계</translation>
+        </message>
+        <message>
+            <source>Insert Rows</source>
+            <translation>행 삽입</translation>
+        </message>
+        <message>
+            <source>Insert Columns</source>
+            <translation>열 삽입</translation>
+        </message>
+        <message>
+            <source>Filter</source>
+            <translation>필터</translation>
+        </message>
+        <message>
+            <source>&gt;100, &lt;&gt;done, Seoul*, or a value</source>
+            <translation>&gt;100, &lt;&gt;완료, 서울*, 또는 값</translation>
+        </message>
+        <message>
+            <source>The first row is a header</source>
+            <translation>첫 행은 머리글</translation>
+        </message>
+        <message>
+            <source>No header row</source>
+            <translation>머리글 행 없음</translation>
+        </message>
+        <message>
+            <source>Column</source>
+            <translation>세로</translation>
+        </message>
+        <message>
+            <source>Show rows where</source>
+            <translation>다음 조건의 행 표시</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n row(s) hidden by the filter</source>
+            <translation>
+                <numerusform>필터로 숨긴 행 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Select the cells to chart first (labels in the first column or row)</source>
+            <translation>먼저 차트로 만들 셀을 선택하세요 (첫 열이나 행에 레이블)</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>열</translation>
+        </message>
+        <message>
+            <source>Lines</source>
+            <translation>줄</translation>
+        </message>
+        <message>
+            <source>Pie</source>
+            <translation>원형</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>가로 막대</translation>
+        </message>
+        <message>
+            <source>Chart title</source>
+            <translation>차트 제목</translation>
+        </message>
+        <message>
+            <source>Save as PNG…</source>
+            <translation>PNG로 저장…</translation>
+        </message>
+        <message>
+            <source>Save Chart</source>
+            <translation>차트 저장</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>PNG 이미지 (*.png)</translation>
+        </message>
+        <message>
+            <source>Find and Replace</source>
+            <translation>찾기 및 바꾸기</translation>
+        </message>
+        <message>
+            <source>Find</source>
+            <translation>찾기</translation>
+        </message>
+        <message>
+            <source>Replace with</source>
+            <translation>바꿀 내용</translation>
+        </message>
+        <message>
+            <source>Find Next</source>
+            <translation>다음 찾기</translation>
+        </message>
+        <message>
+            <source>Replace All</source>
+            <translation>모두 바꾸기</translation>
+        </message>
+        <message>
+            <source>"%1" was not found</source>
+            <translation>"%1"을(를) 찾을 수 없습니다</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replaced in %n cell(s)</source>
+            <translation>
+                <numerusform>셀 %n개에서 바꿨습니다</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>확장의 변경</translation>
+        </message>
+    </context>
+    <context>
         <name>SimpleTerminal</name>
         <message>
             <source>Stop (Ctrl+C)</source>
@@ -20639,6 +24143,423 @@ alice@example.com, bob@test.com
         <message>
             <source>Failed to start: %1</source>
             <translation>시작 실패: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>SlideEditor</name>
+        <message>
+            <source>Edit Text</source>
+            <translation>텍스트 편집</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>이동</translation>
+        </message>
+        <message>
+            <source>Resize</source>
+            <translation>크기 조정</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>삭제</translation>
+        </message>
+        <message>
+            <source>Title Slide</source>
+            <translation>제목 슬라이드</translation>
+        </message>
+        <message>
+            <source>Title and Content</source>
+            <translation>제목 및 내용</translation>
+        </message>
+        <message>
+            <source>Section Header</source>
+            <translation>구역 머리글</translation>
+        </message>
+        <message>
+            <source>Two Columns</source>
+            <translation>두 열</translation>
+        </message>
+        <message>
+            <source>Blank</source>
+            <translation>빈 화면</translation>
+        </message>
+        <message>
+            <source>Rectangle</source>
+            <translation>직사각형</translation>
+        </message>
+        <message>
+            <source>Rounded Rectangle</source>
+            <translation>둥근 직사각형</translation>
+        </message>
+        <message>
+            <source>Ellipse</source>
+            <translation>타원</translation>
+        </message>
+        <message>
+            <source>Triangle</source>
+            <translation>삼각파</translation>
+        </message>
+        <message>
+            <source>Diamond</source>
+            <translation>다이아몬드</translation>
+        </message>
+        <message>
+            <source>Hexagon</source>
+            <translation>육각형</translation>
+        </message>
+        <message>
+            <source>Arrow</source>
+            <translation>화살표</translation>
+        </message>
+        <message>
+            <source>Star</source>
+            <translation>별</translation>
+        </message>
+        <message>
+            <source>Line</source>
+            <translation>선</translation>
+        </message>
+        <message>
+            <source>Light</source>
+            <translation>가늘게</translation>
+        </message>
+        <message>
+            <source>Dark</source>
+            <translation>어둡게</translation>
+        </message>
+        <message>
+            <source>Ocean</source>
+            <translation>바다</translation>
+        </message>
+        <message>
+            <source>Forest</source>
+            <translation>숲</translation>
+        </message>
+        <message>
+            <source>Sunset</source>
+            <translation>노을</translation>
+        </message>
+        <message>
+            <source>Monochrome</source>
+            <translation>단색</translation>
+        </message>
+        <message>
+            <source>Speaker notes</source>
+            <translation>발표자 노트</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source> pt</source>
+            <translation> pt</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>없음</translation>
+        </message>
+        <message>
+            <source>Fade</source>
+            <translation>페이드</translation>
+        </message>
+        <message>
+            <source>Push</source>
+            <translation>푸시</translation>
+        </message>
+        <message>
+            <source>Wipe</source>
+            <translation>닦아내기</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>너비</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>높이</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>회전</translation>
+        </message>
+        <message>
+            <source>Text size</source>
+            <translation>글자 크기</translation>
+        </message>
+        <message>
+            <source>Fill Colour…</source>
+            <translation>채우기 색…</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>채우기</translation>
+        </message>
+        <message>
+            <source>Line Colour…</source>
+            <translation>선 색…</translation>
+        </message>
+        <message>
+            <source>Text Colour…</source>
+            <translation>글자 색…</translation>
+        </message>
+        <message>
+            <source>Text Colour</source>
+            <translation>글자 색</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>굵게</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>왼쪽</translation>
+        </message>
+        <message>
+            <source>Centre</source>
+            <translation>가운데</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>오른쪽</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>정렬</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>위쪽</translation>
+        </message>
+        <message>
+            <source>Middle</source>
+            <translation>가운데</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>아래쪽</translation>
+        </message>
+        <message>
+            <source>Vertical</source>
+            <translation>세로</translation>
+        </message>
+        <message>
+            <source>Bring to Front</source>
+            <translation>맨 앞으로</translation>
+        </message>
+        <message>
+            <source>Send to Back</source>
+            <translation>맨 뒤로</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>복제</translation>
+        </message>
+        <message>
+            <source>Transition</source>
+            <translation>전환</translation>
+        </message>
+        <message>
+            <source>Position</source>
+            <translation>위치</translation>
+        </message>
+        <message>
+            <source>Text Size</source>
+            <translation>글자 크기</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>참고</translation>
+        </message>
+        <message>
+            <source>Move Slide</source>
+            <translation>슬라이드 이동</translation>
+        </message>
+        <message>
+            <source>New Slide: %1</source>
+            <translation>새 슬라이드: %1</translation>
+        </message>
+        <message>
+            <source>Duplicate Slide</source>
+            <translation>슬라이드 복제</translation>
+        </message>
+        <message>
+            <source>Delete Slide</source>
+            <translation>슬라이드 삭제</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>저장</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>저장 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>내보내기</translation>
+        </message>
+        <message>
+            <source>PDF, pictures, outline</source>
+            <translation>PDF, 그림, 개요</translation>
+        </message>
+        <message>
+            <source>PDF…</source>
+            <translation>PDF…</translation>
+        </message>
+        <message>
+            <source>Export PDF</source>
+            <translation>PDF 내보내기</translation>
+        </message>
+        <message>
+            <source>PDF (*.pdf)</source>
+            <translation>PDF (*.pdf)</translation>
+        </message>
+        <message>
+            <source>Slides as PNG Pictures…</source>
+            <translation>슬라이드를 PNG 그림으로…</translation>
+        </message>
+        <message>
+            <source>Outline as Markdown…</source>
+            <translation>개요를 Markdown으로…</translation>
+        </message>
+        <message>
+            <source>Export Outline</source>
+            <translation>개요 내보내기</translation>
+        </message>
+        <message>
+            <source>Markdown (*.md)</source>
+            <translation>Markdown (*.md)</translation>
+        </message>
+        <message>
+            <source>PowerPoint (.pptx)…</source>
+            <translation>PowerPoint (.pptx)…</translation>
+        </message>
+        <message>
+            <source>Export PowerPoint</source>
+            <translation>PowerPoint 내보내기</translation>
+        </message>
+        <message>
+            <source>PowerPoint (*.pptx)</source>
+            <translation>PowerPoint (*.pptx)</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>실행 취소 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>다시 실행 (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>New Slide</source>
+            <translation>새 슬라이드</translation>
+        </message>
+        <message>
+            <source>A new slide after this one (Ctrl+M)</source>
+            <translation>이 슬라이드 뒤에 새 슬라이드 (Ctrl+M)</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>텍스트</translation>
+        </message>
+        <message>
+            <source>A text box</source>
+            <translation>텍스트 상자</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>모양</translation>
+        </message>
+        <message>
+            <source>Rectangles, ellipses, arrows…</source>
+            <translation>직사각형, 타원, 화살표…</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>그림</translation>
+        </message>
+        <message>
+            <source>Insert a picture</source>
+            <translation>그림 삽입</translation>
+        </message>
+        <message>
+            <source>Insert Picture</source>
+            <translation>그림 삽입</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.jpeg *.gif *.bmp *.webp)</source>
+            <translation>이미지 (*.png *.jpg *.jpeg *.gif *.bmp *.webp)</translation>
+        </message>
+        <message>
+            <source>The picture could not be read</source>
+            <translation>그림을 읽을 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>배경</translation>
+        </message>
+        <message>
+            <source>This slide's background colour</source>
+            <translation>이 슬라이드의 배경색</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>테마</translation>
+        </message>
+        <message>
+            <source>Colours for every slide</source>
+            <translation>모든 슬라이드의 색</translation>
+        </message>
+        <message>
+            <source>▶ Present</source>
+            <translation>▶ 발표</translation>
+        </message>
+        <message>
+            <source>Slide show from the start (F5); Shift+F5 from this slide</source>
+            <translation>처음부터 슬라이드 쇼 (F5), Shift+F5는 이 슬라이드부터</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1을(를) 열지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>RYTE cannot write .%1 files: saving asks for a new file (PPTX keeps the most).</source>
+            <translation>RYTE는 .%1 파일을 쓸 수 없습니다: 저장하면 새 파일을 묻습니다 (PPTX가 가장 많이 보존합니다).</translation>
+        </message>
+        <message>
+            <source>Slide %1 of %2</source>
+            <translation>슬라이드 %1 / %2</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>삽입</translation>
+        </message>
+        <message>
+            <source>Export Slides as Pictures</source>
+            <translation>슬라이드를 그림으로 내보내기</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n slide(s) saved as pictures</source>
+            <translation>
+                <numerusform>슬라이드 %n장을 그림으로 저장했습니다</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Save Presentation</source>
+            <translation>프레젠테이션 저장</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>확장의 변경</translation>
         </message>
     </context>
     <context>
@@ -23052,6 +26973,495 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         <message>
             <source>Could not save %1: %2</source>
             <translation>%1을(를) 저장하지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>Run App</source>
+            <translation>앱 실행</translation>
+        </message>
+        <message>
+            <source>App Window</source>
+            <translation>앱 창</translation>
+        </message>
+        <message>
+            <source>Frameless (the app draws its own window)</source>
+            <translation>테두리 없음 (앱이 창을 직접 그림)</translation>
+        </message>
+        <message>
+            <source>Own title bar with close and minimise (frameless)</source>
+            <translation>닫기·최소화가 있는 자체 제목 표시줄 (테두리 없음)</translation>
+        </message>
+        <message>
+            <source>Resizable</source>
+            <translation>크기 조절 가능</translation>
+        </message>
+        <message>
+            <source>Always on top</source>
+            <translation>항상 위</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Window opacity</source>
+            <translation>창 불투명도</translation>
+        </message>
+        <message>
+            <source>Title bar colour</source>
+            <translation>제목 표시줄 색</translation>
+        </message>
+        <message>
+            <source>Title text colour</source>
+            <translation>제목 글자 색</translation>
+        </message>
+        <message>
+            <source>App Script</source>
+            <translation>앱 스크립트</translation>
+        </message>
+        <message>
+            <source>JavaScript run when the app starts. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</source>
+            <translation>앱이 시작할 때 실행되는 JavaScript. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</translation>
+        </message>
+        <message>
+            <source>Click Script</source>
+            <translation>클릭 스크립트</translation>
+        </message>
+        <message>
+            <source>Select an element first</source>
+            <translation>먼저 요소를 선택하세요</translation>
+        </message>
+        <message>
+            <source>Click Script: %1</source>
+            <translation>클릭 스크립트: %1</translation>
+        </message>
+        <message>
+            <source>JavaScript run when this element is clicked in the running app; `self` is its name. Example: app.setText("result", app.value("name") + "!")</source>
+            <translation>실행 중인 앱에서 이 요소를 클릭하면 실행되는 JavaScript. `self`는 요소 이름입니다. 예: app.setText("result", app.value("name") + "!")</translation>
+        </message>
+    </context>
+    <context>
+        <name>VideoEditor</name>
+        <message>
+            <source>Track</source>
+            <translation>트랙</translation>
+        </message>
+        <message>
+            <source>Move Clip</source>
+            <translation>클립 이동</translation>
+        </message>
+        <message>
+            <source>Trim Clip</source>
+            <translation>클립 다듬기</translation>
+        </message>
+        <message>
+            <source>Close Gap Here</source>
+            <translation>여기 간격 닫기</translation>
+        </message>
+        <message>
+            <source>Close Gap</source>
+            <translation>간격 닫기</translation>
+        </message>
+        <message>
+            <source>Add Marker</source>
+            <translation>마커 추가</translation>
+        </message>
+        <message>
+            <source>Marker</source>
+            <translation>마커</translation>
+        </message>
+        <message>
+            <source>Media (double-click to add at the playhead)</source>
+            <translation>미디어 (두 번 클릭하면 재생 헤드에 추가)</translation>
+        </message>
+        <message>
+            <source>Import…</source>
+            <translation>가져오기…</translation>
+        </message>
+        <message>
+            <source>Start (Home)</source>
+            <translation>시작 (Home)</translation>
+        </message>
+        <message>
+            <source>One frame back (←)</source>
+            <translation>한 프레임 뒤로 (←)</translation>
+        </message>
+        <message>
+            <source>▶ Play</source>
+            <translation>▶ 재생</translation>
+        </message>
+        <message>
+            <source>Render a quick preview from the playhead and play it</source>
+            <translation>재생 헤드부터 빠른 미리 보기를 렌더링해 재생</translation>
+        </message>
+        <message>
+            <source>One frame forward (→)</source>
+            <translation>한 프레임 앞으로 (→)</translation>
+        </message>
+        <message>
+            <source>End (End)</source>
+            <translation>끝 (End)</translation>
+        </message>
+        <message>
+            <source> s</source>
+            <translation> 초</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>흑백</translation>
+        </message>
+        <message>
+            <source>Mute its sound</source>
+            <translation>소리 끄기</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>시작</translation>
+        </message>
+        <message>
+            <source>Source in</source>
+            <translation>원본 시작</translation>
+        </message>
+        <message>
+            <source>Source out</source>
+            <translation>원본 끝</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>속도</translation>
+        </message>
+        <message>
+            <source>Volume</source>
+            <translation>볼륨</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>불투명도</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Scale</source>
+            <translation>배율</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>회전</translation>
+        </message>
+        <message>
+            <source>Fade in</source>
+            <translation>페이드 인</translation>
+        </message>
+        <message>
+            <source>Fade out</source>
+            <translation>페이드 아웃</translation>
+        </message>
+        <message>
+            <source>Brightness</source>
+            <translation>밝기</translation>
+        </message>
+        <message>
+            <source>Contrast</source>
+            <translation>대비</translation>
+        </message>
+        <message>
+            <source>Saturation</source>
+            <translation>채도</translation>
+        </message>
+        <message>
+            <source>Blur</source>
+            <translation>흐리게</translation>
+        </message>
+        <message>
+            <source>Title text</source>
+            <translation>제목 텍스트</translation>
+        </message>
+        <message>
+            <source>Title size</source>
+            <translation>제목 크기</translation>
+        </message>
+        <message>
+            <source>Colour…</source>
+            <translation>색…</translation>
+        </message>
+        <message>
+            <source>Title / card colour</source>
+            <translation>제목/카드 색</translation>
+        </message>
+        <message>
+            <source>Clip Properties</source>
+            <translation>클립 속성</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>색</translation>
+        </message>
+        <message>
+            <source>Split</source>
+            <translation>분할</translation>
+        </message>
+        <message>
+            <source>Delete Clip</source>
+            <translation>클립 삭제</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>저장</translation>
+        </message>
+        <message>
+            <source>Save the project (Ctrl+S)</source>
+            <translation>프로젝트 저장 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>내보내기…</translation>
+        </message>
+        <message>
+            <source>Render MP4, WebM, GIF, MP3 or WAV</source>
+            <translation>MP4, WebM, GIF, MP3 또는 WAV로 렌더링</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>실행 취소 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>다시 실행 (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Add video, sound and pictures to the media list</source>
+            <translation>동영상, 사운드, 그림을 미디어 목록에 추가</translation>
+        </message>
+        <message>
+            <source>Title</source>
+            <translation>제목</translation>
+        </message>
+        <message>
+            <source>A text title at the playhead</source>
+            <translation>재생 헤드 위치에 텍스트 제목</translation>
+        </message>
+        <message>
+            <source>Colour Card</source>
+            <translation>컬러 카드</translation>
+        </message>
+        <message>
+            <source>A plain colour at the playhead</source>
+            <translation>재생 헤드 위치에 단색 화면</translation>
+        </message>
+        <message>
+            <source>Split (S)</source>
+            <translation>분할 (S)</translation>
+        </message>
+        <message>
+            <source>Cut the selected clip at the playhead</source>
+            <translation>선택한 클립을 재생 헤드에서 자르기</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>삭제</translation>
+        </message>
+        <message>
+            <source>Remove the selected clip (Delete)</source>
+            <translation>선택한 클립 제거 (Delete)</translation>
+        </message>
+        <message>
+            <source>Tracks</source>
+            <translation>트랙</translation>
+        </message>
+        <message>
+            <source>Add tracks</source>
+            <translation>트랙 추가</translation>
+        </message>
+        <message>
+            <source>Add Video Track</source>
+            <translation>비디오 트랙 추가</translation>
+        </message>
+        <message>
+            <source>Add Track</source>
+            <translation>트랙 추가</translation>
+        </message>
+        <message>
+            <source>Add Audio Track</source>
+            <translation>오디오 트랙 추가</translation>
+        </message>
+        <message>
+            <source>Project…</source>
+            <translation>프로젝트…</translation>
+        </message>
+        <message>
+            <source>Frame size, frame rate, background</source>
+            <translation>프레임 크기, 프레임 속도, 배경</translation>
+        </message>
+        <message>
+            <source>Zoom to Fit</source>
+            <translation>맞춰 확대/축소</translation>
+        </message>
+        <message>
+            <source>The whole timeline</source>
+            <translation>타임라인 전체</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1을(를) 열지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>The video editor renders with ffmpeg, which was not found. Install it (it must be on PATH) to see frames and export.</source>
+            <translation>동영상 편집기는 ffmpeg로 렌더링하는데 찾지 못했습니다. 프레임을 보고 내보내려면 설치하세요 (PATH에 있어야 함).</translation>
+        </message>
+        <message>
+            <source> (missing)</source>
+            <translation> (없음)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n clip(s)</source>
+            <translation>
+                <numerusform>클립 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>length %1</source>
+            <translation>길이 %1</translation>
+        </message>
+        <message>
+            <source>Import Media</source>
+            <translation>미디어 가져오기</translation>
+        </message>
+        <message>
+            <source>Media (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.flac *.ogg *.m4a *.aac *.png *.jpg *.jpeg *.gif *.webp *.bmp);;All files (*)</source>
+            <translation>미디어 (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.flac *.ogg *.m4a *.aac *.png *.jpg *.jpeg *.gif *.webp *.bmp);;모든 파일 (*)</translation>
+        </message>
+        <message>
+            <source>ffmpeg is needed to read media files</source>
+            <translation>미디어 파일을 읽으려면 ffmpeg가 필요합니다</translation>
+        </message>
+        <message>
+            <source>Add Clip</source>
+            <translation>클립 추가</translation>
+        </message>
+        <message>
+            <source>Add Title</source>
+            <translation>제목 추가</translation>
+        </message>
+        <message>
+            <source>Add Colour Card</source>
+            <translation>컬러 카드 추가</translation>
+        </message>
+        <message>
+            <source>ffmpeg not found</source>
+            <translation>ffmpeg를 찾을 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Preparing the preview…</source>
+            <translation>미리 보기 준비 중…</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>취소</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>미리 보기</translation>
+        </message>
+        <message>
+            <source>Preview rendered to %1 (this build cannot play video)</source>
+            <translation>미리 보기를 %1에 렌더링했습니다 (이 빌드는 동영상을 재생할 수 없습니다)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>내보내기</translation>
+        </message>
+        <message>
+            <source>Exporting needs ffmpeg on PATH.</source>
+            <translation>내보내려면 PATH에 ffmpeg가 있어야 합니다.</translation>
+        </message>
+        <message>
+            <source>Export Video</source>
+            <translation>동영상 내보내기</translation>
+        </message>
+        <message>
+            <source>MP4 (H.264 + AAC)</source>
+            <translation>MP4 (H.264 + AAC)</translation>
+        </message>
+        <message>
+            <source>WebM (VP9 + Opus)</source>
+            <translation>WebM (VP9 + Opus)</translation>
+        </message>
+        <message>
+            <source>Animated GIF</source>
+            <translation>애니메이션 GIF</translation>
+        </message>
+        <message>
+            <source>Sound only: MP3</source>
+            <translation>소리만: MP3</translation>
+        </message>
+        <message>
+            <source>Sound only: WAV</source>
+            <translation>소리만: WAV</translation>
+        </message>
+        <message>
+            <source>Project size (%1×%2)</source>
+            <translation>프로젝트 크기 (%1×%2)</translation>
+        </message>
+        <message>
+            <source>CRF: lower is better quality and a larger file (18–28 is usual)</source>
+            <translation>CRF: 낮을수록 화질이 좋고 파일이 커집니다 (보통 18–28)</translation>
+        </message>
+        <message>
+            <source>Format</source>
+            <translation>서식</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>크기</translation>
+        </message>
+        <message>
+            <source>Quality (CRF)</source>
+            <translation>품질 (CRF)</translation>
+        </message>
+        <message>
+            <source>Exporting %1…</source>
+            <translation>%1 내보내는 중…</translation>
+        </message>
+        <message>
+            <source>Exported %1</source>
+            <translation>%1을(를) 내보냈습니다</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>너비</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>높이</translation>
+        </message>
+        <message>
+            <source>Frame rate</source>
+            <translation>프레임 속도</translation>
+        </message>
+        <message>
+            <source> fps</source>
+            <translation> fps</translation>
+        </message>
+        <message>
+            <source>Project</source>
+            <translation>프로젝트</translation>
+        </message>
+        <message>
+            <source>Project Settings</source>
+            <translation>프로젝트 설정</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>확장의 변경</translation>
         </message>
     </context>
     <context>

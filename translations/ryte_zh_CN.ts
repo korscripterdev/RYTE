@@ -898,6 +898,17 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>AppRunner</name>
+        <message>
+            <source>The screen "%1" could not be opened</source>
+            <translation>无法打开界面“%1”</translation>
+        </message>
+        <message>
+            <source>Script error in %1: %2</source>
+            <translation>%1 中的脚本错误：%2</translation>
+        </message>
+    </context>
+    <context>
         <name>AssetCheck</name>
         <message>
             <source>Image is %1, over the %2 recommended for mobile and the web</source>
@@ -930,6 +941,637 @@ Undo them anyway?</source>
         <message>
             <source>%1: %2×%3, %4 → %5×%6, %7 (original kept in %8)</source>
             <translation>%1：%2×%3，%4 → %5×%6，%7(原文件保存在 %8)</translation>
+        </message>
+    </context>
+    <context>
+        <name>AudioEditor</name>
+        <message>
+            <source>No sound output device</source>
+            <translation>没有声音输出设备</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no sound playback (Qt Multimedia)</source>
+            <translation>此 RYTE 版本没有声音播放 (Qt Multimedia)</translation>
+        </message>
+        <message>
+            <source>No sound yet: record, generate a tone or paste</source>
+            <translation>还没有声音：录音、生成音调或粘贴</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>剪切</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>粘贴</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>删除</translation>
+        </message>
+        <message>
+            <source>Marker %1</source>
+            <translation>标记 %1</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>保存 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>导出</translation>
+        </message>
+        <message>
+            <source>WAV, MP3, FLAC, OGG, M4A…</source>
+            <translation>WAV, MP3, FLAC, OGG, M4A…</translation>
+        </message>
+        <message>
+            <source>Export Sound</source>
+            <translation>导出声音</translation>
+        </message>
+        <message>
+            <source>WAV 16-bit (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;Opus (*.opus);;AAC (*.m4a)</source>
+            <translation>WAV 16 位 (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;Opus (*.opus);;AAC (*.m4a)</translation>
+        </message>
+        <message>
+            <source>▶ Play</source>
+            <translation>▶ 播放</translation>
+        </message>
+        <message>
+            <source>Play the selection, or from the playhead (Space)</source>
+            <translation>播放所选内容或从播放头开始播放 (空格)</translation>
+        </message>
+        <message>
+            <source>■ Stop</source>
+            <translation>■ 停止</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>循环</translation>
+        </message>
+        <message>
+            <source>Repeat the selection</source>
+            <translation>重复所选内容</translation>
+        </message>
+        <message>
+            <source>● Record</source>
+            <translation>● 录音</translation>
+        </message>
+        <message>
+            <source>Record from the microphone at the playhead (click again to stop)</source>
+            <translation>从播放头处用麦克风录音 (再次点击停止)</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>编辑</translation>
+        </message>
+        <message>
+            <source>Cut, paste, trim, silence</source>
+            <translation>剪切、粘贴、修剪、静音</translation>
+        </message>
+        <message>
+            <source>Trim to Selection</source>
+            <translation>修剪到选区</translation>
+        </message>
+        <message>
+            <source>Trim</source>
+            <translation>剪切</translation>
+        </message>
+        <message>
+            <source>Mix Paste</source>
+            <translation>混合粘贴</translation>
+        </message>
+        <message>
+            <source>Silence</source>
+            <translation>静音</translation>
+        </message>
+        <message>
+            <source>Insert Silence…</source>
+            <translation>插入静音…</translation>
+        </message>
+        <message>
+            <source>Insert Silence</source>
+            <translation>插入静音</translation>
+        </message>
+        <message>
+            <source>Seconds</source>
+            <translation>秒</translation>
+        </message>
+        <message>
+            <source>Add Marker (M)</source>
+            <translation>添加标记 (M)</translation>
+        </message>
+        <message>
+            <source>Clear Markers</source>
+            <translation>清除标记</translation>
+        </message>
+        <message>
+            <source>Effects</source>
+            <translation>效果</translation>
+        </message>
+        <message>
+            <source>Applied to the selection, or to everything</source>
+            <translation>应用于所选内容，或全部</translation>
+        </message>
+        <message>
+            <source>Amplify…</source>
+            <translation>放大…</translation>
+        </message>
+        <message>
+            <source>Amplify</source>
+            <translation>放大</translation>
+        </message>
+        <message>
+            <source>Gain (dB)</source>
+            <translation>增益 (dB)</translation>
+        </message>
+        <message>
+            <source>Normalize…</source>
+            <translation>标准化…</translation>
+        </message>
+        <message>
+            <source>Normalize</source>
+            <translation>标准化</translation>
+        </message>
+        <message>
+            <source>Peak level (dBFS)</source>
+            <translation>峰值电平 (dBFS)</translation>
+        </message>
+        <message>
+            <source>Use loudness (RMS) instead of peak: 1 = yes</source>
+            <translation>使用响度 (RMS) 而非峰值：1 = 是</translation>
+        </message>
+        <message>
+            <source>Fade In</source>
+            <translation>淡入</translation>
+        </message>
+        <message>
+            <source>Fade Out</source>
+            <translation>淡出</translation>
+        </message>
+        <message>
+            <source>Reverse</source>
+            <translation>反转</translation>
+        </message>
+        <message>
+            <source>Invert</source>
+            <translation>反相</translation>
+        </message>
+        <message>
+            <source>Remove DC Offset</source>
+            <translation>移除直流偏移</translation>
+        </message>
+        <message>
+            <source>Parametric EQ…</source>
+            <translation>参数均衡器…</translation>
+        </message>
+        <message>
+            <source>Compressor…</source>
+            <translation>压缩器…</translation>
+        </message>
+        <message>
+            <source>Compressor</source>
+            <translation>压缩器</translation>
+        </message>
+        <message>
+            <source>Threshold (dB)</source>
+            <translation>阈值 (dB)</translation>
+        </message>
+        <message>
+            <source>Ratio</source>
+            <translation>比率</translation>
+        </message>
+        <message>
+            <source>Attack (ms)</source>
+            <translation>启动 (ms)</translation>
+        </message>
+        <message>
+            <source>Release (ms)</source>
+            <translation>释放 (ms)</translation>
+        </message>
+        <message>
+            <source>Make-up gain (dB)</source>
+            <translation>补偿增益 (dB)</translation>
+        </message>
+        <message>
+            <source>Knee (dB)</source>
+            <translation>拐点 (dB)</translation>
+        </message>
+        <message>
+            <source>Hard Limiter…</source>
+            <translation>硬限幅器…</translation>
+        </message>
+        <message>
+            <source>Hard Limiter</source>
+            <translation>硬限幅器</translation>
+        </message>
+        <message>
+            <source>Ceiling (dBFS)</source>
+            <translation>上限 (dBFS)</translation>
+        </message>
+        <message>
+            <source>Noise Gate…</source>
+            <translation>噪声门…</translation>
+        </message>
+        <message>
+            <source>Noise Gate</source>
+            <translation>噪声门</translation>
+        </message>
+        <message>
+            <source>Hold (ms)</source>
+            <translation>保持 (ms)</translation>
+        </message>
+        <message>
+            <source>Capture Noise Print</source>
+            <translation>捕获噪声样本</translation>
+        </message>
+        <message>
+            <source>Select a part that is only noise first</source>
+            <translation>请先选择仅含噪声的部分</translation>
+        </message>
+        <message>
+            <source>Noise print captured (%1)</source>
+            <translation>已捕获噪声样本 (%1)</translation>
+        </message>
+        <message>
+            <source>Select at least 0.1 seconds of noise</source>
+            <translation>请至少选择 0.1 秒的噪声</translation>
+        </message>
+        <message>
+            <source>Noise Reduction…</source>
+            <translation>降噪…</translation>
+        </message>
+        <message>
+            <source>Capture a noise print first (select only noise, then Effects › Capture Noise Print)</source>
+            <translation>请先捕获噪声样本 (只选中噪声，然后 效果 › 捕获噪声样本)</translation>
+        </message>
+        <message>
+            <source>Noise Reduction</source>
+            <translation>降噪</translation>
+        </message>
+        <message>
+            <source>Reduction (dB)</source>
+            <translation>降低量 (dB)</translation>
+        </message>
+        <message>
+            <source>Sensitivity</source>
+            <translation>灵敏度</translation>
+        </message>
+        <message>
+            <source>Reverb…</source>
+            <translation>混响…</translation>
+        </message>
+        <message>
+            <source>Reverb</source>
+            <translation>混响</translation>
+        </message>
+        <message>
+            <source>Room size</source>
+            <translation>房间大小</translation>
+        </message>
+        <message>
+            <source>Damping</source>
+            <translation>阻尼</translation>
+        </message>
+        <message>
+            <source>Wet</source>
+            <translation>湿声</translation>
+        </message>
+        <message>
+            <source>Dry</source>
+            <translation>干声</translation>
+        </message>
+        <message>
+            <source>Stereo width</source>
+            <translation>立体声宽度</translation>
+        </message>
+        <message>
+            <source>Echo…</source>
+            <translation>回声…</translation>
+        </message>
+        <message>
+            <source>Echo</source>
+            <translation>回声</translation>
+        </message>
+        <message>
+            <source>Delay (ms)</source>
+            <translation>延迟 (ms)</translation>
+        </message>
+        <message>
+            <source>Feedback</source>
+            <translation>反馈</translation>
+        </message>
+        <message>
+            <source>Mix</source>
+            <translation>混合</translation>
+        </message>
+        <message>
+            <source>Change Speed…</source>
+            <translation>更改速度…</translation>
+        </message>
+        <message>
+            <source>Change Speed</source>
+            <translation>更改速度</translation>
+        </message>
+        <message>
+            <source>Speed (×, pitch follows)</source>
+            <translation>速度 (×，音高随之变化)</translation>
+        </message>
+        <message>
+            <source>Stretch Time…</source>
+            <translation>时间伸缩…</translation>
+        </message>
+        <message>
+            <source>Stretch Time</source>
+            <translation>时间伸缩</translation>
+        </message>
+        <message>
+            <source>Length (×, pitch stays)</source>
+            <translation>长度 (×，音高不变)</translation>
+        </message>
+        <message>
+            <source>Shift Pitch…</source>
+            <translation>变调…</translation>
+        </message>
+        <message>
+            <source>Shift Pitch</source>
+            <translation>变调</translation>
+        </message>
+        <message>
+            <source>Semitones (length stays)</source>
+            <translation>半音 (长度不变)</translation>
+        </message>
+        <message>
+            <source>Pan…</source>
+            <translation>声像…</translation>
+        </message>
+        <message>
+            <source>Pan</source>
+            <translation>声像</translation>
+        </message>
+        <message>
+            <source>Position (-1 left … 1 right)</source>
+            <translation>位置 (-1 左 … 1 右)</translation>
+        </message>
+        <message>
+            <source>Convert to Mono</source>
+            <translation>转换为单声道</translation>
+        </message>
+        <message>
+            <source>Swap Channels</source>
+            <translation>交换声道</translation>
+        </message>
+        <message>
+            <source>Convert Sample Rate…</source>
+            <translation>转换采样率…</translation>
+        </message>
+        <message>
+            <source>Convert Sample Rate</source>
+            <translation>转换采样率</translation>
+        </message>
+        <message>
+            <source>New rate (Hz)</source>
+            <translation>新采样率 (Hz)</translation>
+        </message>
+        <message>
+            <source>Generate</source>
+            <translation>生成</translation>
+        </message>
+        <message>
+            <source>Tones, noise, silence</source>
+            <translation>音调、噪声、静音</translation>
+        </message>
+        <message>
+            <source>Tone or Noise…</source>
+            <translation>音调或噪声…</translation>
+        </message>
+        <message>
+            <source>Analyze</source>
+            <translation>分析</translation>
+        </message>
+        <message>
+            <source>Levels, loudness, frequencies</source>
+            <translation>电平、响度、频率</translation>
+        </message>
+        <message>
+            <source>Statistics and Loudness</source>
+            <translation>统计和响度</translation>
+        </message>
+        <message>
+            <source>Frequency Analysis</source>
+            <translation>频率分析</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>视图</translation>
+        </message>
+        <message>
+            <source>Zoom, waveform or spectrum</source>
+            <translation>缩放、波形或频谱</translation>
+        </message>
+        <message>
+            <source>Zoom In</source>
+            <translation>放大</translation>
+        </message>
+        <message>
+            <source>Zoom Out</source>
+            <translation>缩小</translation>
+        </message>
+        <message>
+            <source>Zoom to Selection</source>
+            <translation>缩放到选区</translation>
+        </message>
+        <message>
+            <source>Whole Sound</source>
+            <translation>整段声音</translation>
+        </message>
+        <message>
+            <source>Waveform / Spectral Frequency Display</source>
+            <translation>波形/频谱频率显示</translation>
+        </message>
+        <message>
+            <source>New Sound</source>
+            <translation>新建声音</translation>
+        </message>
+        <message>
+            <source>Opening this format needs ffmpeg (install it and RYTE finds it on PATH); WAV files open without it.</source>
+            <translation>打开此格式需要 ffmpeg (安装后 RYTE 会在 PATH 中找到它)；WAV 文件无需它即可打开。</translation>
+        </message>
+        <message>
+            <source>The sound is too long to edit in memory</source>
+            <translation>声音太长，无法在内存中编辑</translation>
+        </message>
+        <message>
+            <source>ffmpeg could not decode the file</source>
+            <translation>ffmpeg 无法解码该文件</translation>
+        </message>
+        <message>
+            <source>Saving .%1 needs ffmpeg; WAV saves without it.</source>
+            <translation>保存 .%1 需要 ffmpeg；WAV 无需它即可保存。</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>无法写入 %1</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>无法打开 %1：%2</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 Hz · %n channel(s)</source>
+            <translation>
+                <numerusform>%1 Hz · %n 声道</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>length %1</source>
+            <translation>长度 %1</translation>
+        </message>
+        <message>
+            <source>playhead %1</source>
+            <translation>播放头 %1</translation>
+        </message>
+        <message>
+            <source>selection %1 – %2 (%3)</source>
+            <translation>选区 %1 – %2 (%3)</translation>
+        </message>
+        <message>
+            <source>Record</source>
+            <translation>记录</translation>
+        </message>
+        <message>
+            <source>Recorded %1</source>
+            <translation>已录制 %1</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>未找到麦克风</translation>
+        </message>
+        <message>
+            <source>The microphone could not be opened (check the system's privacy settings)</source>
+            <translation>无法打开麦克风 (请检查系统隐私设置)</translation>
+        </message>
+        <message>
+            <source>Recording… click Record again to stop</source>
+            <translation>正在录音… 再次点击“录音”停止</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no sound recording (Qt Multimedia)</source>
+            <translation>此 RYTE 版本没有录音功能 (Qt Multimedia)</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>预览</translation>
+        </message>
+        <message>
+            <source>Parametric EQ</source>
+            <translation>参数均衡器</translation>
+        </message>
+        <message>
+            <source>Low shelf</source>
+            <translation>低架</translation>
+        </message>
+        <message>
+            <source>Peak</source>
+            <translation>峰值</translation>
+        </message>
+        <message>
+            <source>High shelf</source>
+            <translation>高架</translation>
+        </message>
+        <message>
+            <source>Low pass</source>
+            <translation>低通</translation>
+        </message>
+        <message>
+            <source>High pass</source>
+            <translation>高通</translation>
+        </message>
+        <message>
+            <source>Notch</source>
+            <translation>陷波</translation>
+        </message>
+        <message>
+            <source>Statistics</source>
+            <translation>统计</translation>
+        </message>
+        <message>
+            <source>Peak: %1 dBFS
+RMS: %2 dBFS
+Integrated loudness: %3 LUFS
+DC offset: %4 %
+Clipped samples: %5
+Length: %6</source>
+            <translation>峰值：%1 dBFS
+RMS：%2 dBFS
+综合响度：%3 LUFS
+直流偏移：%4 %
+削波采样：%5
+长度：%6</translation>
+        </message>
+        <message>
+            <source>Sine</source>
+            <translation>正弦波</translation>
+        </message>
+        <message>
+            <source>Square</source>
+            <translation>方波</translation>
+        </message>
+        <message>
+            <source>Triangle</source>
+            <translation>三角波</translation>
+        </message>
+        <message>
+            <source>Sawtooth</source>
+            <translation>锯齿波</translation>
+        </message>
+        <message>
+            <source>White noise</source>
+            <translation>白噪声</translation>
+        </message>
+        <message>
+            <source>Pink noise</source>
+            <translation>粉红噪声</translation>
+        </message>
+        <message>
+            <source> s</source>
+            <translation> 秒</translation>
+        </message>
+        <message>
+            <source>Waveform</source>
+            <translation>波形</translation>
+        </message>
+        <message>
+            <source>Frequency</source>
+            <translation>频率</translation>
+        </message>
+        <message>
+            <source>Level</source>
+            <translation>电平</translation>
+        </message>
+        <message>
+            <source>Length</source>
+            <translation>长度</translation>
+        </message>
+        <message>
+            <source>Save Sound</source>
+            <translation>保存声音</translation>
+        </message>
+        <message>
+            <source>WAV (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;AAC (*.m4a)</source>
+            <translation>WAV (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;AAC (*.m4a)</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>扩展所做的更改</translation>
         </message>
     </context>
     <context>
@@ -2258,6 +2900,850 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>DocumentEditor</name>
+        <message>
+            <source>Normal</source>
+            <translation>常规</translation>
+        </message>
+        <message>
+            <source>Title</source>
+            <translation>标题</translation>
+        </message>
+        <message>
+            <source>Quote</source>
+            <translation>引用</translation>
+        </message>
+        <message>
+            <source>Code</source>
+            <translation>代码</translation>
+        </message>
+        <message>
+            <source>Heading %1</source>
+            <translation>标题 %1</translation>
+        </message>
+        <message>
+            <source>Find</source>
+            <translation>查找</translation>
+        </message>
+        <message>
+            <source>Replace with</source>
+            <translation>替换为</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>下一步</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>上一个</translation>
+        </message>
+        <message>
+            <source>Replace</source>
+            <translation>替换</translation>
+        </message>
+        <message>
+            <source>Replace All</source>
+            <translation>全部替换</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>保存 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>导出</translation>
+        </message>
+        <message>
+            <source>Save a copy as another format</source>
+            <translation>另存为其他格式的副本</translation>
+        </message>
+        <message>
+            <source>Word Document (.docx)…</source>
+            <translation>Word 文档 (.docx)…</translation>
+        </message>
+        <message>
+            <source>PDF…</source>
+            <translation>PDF…</translation>
+        </message>
+        <message>
+            <source>Export PDF</source>
+            <translation>导出 PDF</translation>
+        </message>
+        <message>
+            <source>PDF (*.pdf)</source>
+            <translation>PDF (*.pdf)</translation>
+        </message>
+        <message>
+            <source>Other Formats…</source>
+            <translation>其他格式…</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>撤销 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>重做 (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Paragraph style</source>
+            <translation>段落样式</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>字体</translation>
+        </message>
+        <message>
+            <source>Font size (points)</source>
+            <translation>字号 (磅)</translation>
+        </message>
+        <message>
+            <source>Bold (Ctrl+B)</source>
+            <translation>加粗 (Ctrl+B)</translation>
+        </message>
+        <message>
+            <source>Italic (Ctrl+I)</source>
+            <translation>倾斜 (Ctrl+I)</translation>
+        </message>
+        <message>
+            <source>Underline (Ctrl+U)</source>
+            <translation>下划线 (Ctrl+U)</translation>
+        </message>
+        <message>
+            <source>Strikethrough</source>
+            <translation>删除线</translation>
+        </message>
+        <message>
+            <source>Color</source>
+            <translation>颜色</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>文字颜色</translation>
+        </message>
+        <message>
+            <source>Text Colour</source>
+            <translation>文字颜色</translation>
+        </message>
+        <message>
+            <source>Highlight</source>
+            <translation>突出显示</translation>
+        </message>
+        <message>
+            <source>Highlight colour (cancel to remove)</source>
+            <translation>突出显示颜色 (取消则移除)</translation>
+        </message>
+        <message>
+            <source>Aa</source>
+            <translation>文</translation>
+        </message>
+        <message>
+            <source>More text formatting</source>
+            <translation>更多文本格式</translation>
+        </message>
+        <message>
+            <source>Superscript</source>
+            <translation>上标</translation>
+        </message>
+        <message>
+            <source>Subscript</source>
+            <translation>下标</translation>
+        </message>
+        <message>
+            <source>UPPERCASE</source>
+            <translation>大写</translation>
+        </message>
+        <message>
+            <source>lowercase</source>
+            <translation>小写</translation>
+        </message>
+        <message>
+            <source>Clear Formatting</source>
+            <translation>清除格式</translation>
+        </message>
+        <message>
+            <source>Align left</source>
+            <translation>左对齐</translation>
+        </message>
+        <message>
+            <source>Centre</source>
+            <translation>居中</translation>
+        </message>
+        <message>
+            <source>Align right</source>
+            <translation>右对齐</translation>
+        </message>
+        <message>
+            <source>Justify</source>
+            <translation>两端对齐</translation>
+        </message>
+        <message>
+            <source>Lists</source>
+            <translation>列表</translation>
+        </message>
+        <message>
+            <source>Bulleted and numbered lists</source>
+            <translation>项目符号和编号</translation>
+        </message>
+        <message>
+            <source>Bullets •</source>
+            <translation>项目符号 •</translation>
+        </message>
+        <message>
+            <source>Bullets ◦</source>
+            <translation>项目符号 ◦</translation>
+        </message>
+        <message>
+            <source>Bullets ▪</source>
+            <translation>项目符号 ▪</translation>
+        </message>
+        <message>
+            <source>Numbers 1. 2. 3.</source>
+            <translation>编号 1. 2. 3.</translation>
+        </message>
+        <message>
+            <source>Letters a. b. c.</source>
+            <translation>字母 a. b. c.</translation>
+        </message>
+        <message>
+            <source>Letters A. B. C.</source>
+            <translation>字母 A. B. C.</translation>
+        </message>
+        <message>
+            <source>Roman i. ii. iii.</source>
+            <translation>罗马数字 i. ii. iii.</translation>
+        </message>
+        <message>
+            <source>No List</source>
+            <translation>无列表</translation>
+        </message>
+        <message>
+            <source>Decrease indent</source>
+            <translation>减少缩进</translation>
+        </message>
+        <message>
+            <source>Increase indent</source>
+            <translation>增加缩进</translation>
+        </message>
+        <message>
+            <source>Spacing</source>
+            <translation>间距</translation>
+        </message>
+        <message>
+            <source>Line spacing</source>
+            <translation>行距</translation>
+        </message>
+        <message>
+            <source>Space Before and After…</source>
+            <translation>段前段后间距…</translation>
+        </message>
+        <message>
+            <source>Before</source>
+            <translation>之前</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>After</source>
+            <translation>之后</translation>
+        </message>
+        <message>
+            <source>Paragraph Spacing</source>
+            <translation>段落间距</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>插入</translation>
+        </message>
+        <message>
+            <source>Insert a table, picture, link…</source>
+            <translation>插入表格、图片、链接…</translation>
+        </message>
+        <message>
+            <source>Table…</source>
+            <translation>表格…</translation>
+        </message>
+        <message>
+            <source>Picture…</source>
+            <translation>图片…</translation>
+        </message>
+        <message>
+            <source>Link…</source>
+            <translation>链接…</translation>
+        </message>
+        <message>
+            <source>Page Break</source>
+            <translation>分页符</translation>
+        </message>
+        <message>
+            <source>Horizontal Line</source>
+            <translation>水平线</translation>
+        </message>
+        <message>
+            <source>Date and Time</source>
+            <translation>日期和时间</translation>
+        </message>
+        <message>
+            <source>Special Character…</source>
+            <translation>特殊字符…</translation>
+        </message>
+        <message>
+            <source>Special Character</source>
+            <translation>特殊字符</translation>
+        </message>
+        <message>
+            <source>Character</source>
+            <translation>字符</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>表格</translation>
+        </message>
+        <message>
+            <source>Rows, columns and cells of the table at the cursor</source>
+            <translation>光标所在表格的行、列和单元格</translation>
+        </message>
+        <message>
+            <source>Insert Row Above</source>
+            <translation>在上方插入行</translation>
+        </message>
+        <message>
+            <source>Insert Row Below</source>
+            <translation>在下方插入行</translation>
+        </message>
+        <message>
+            <source>Insert Column Left</source>
+            <translation>在左侧插入列</translation>
+        </message>
+        <message>
+            <source>Insert Column Right</source>
+            <translation>在右侧插入列</translation>
+        </message>
+        <message>
+            <source>Delete Row</source>
+            <translation>删除行</translation>
+        </message>
+        <message>
+            <source>Delete Column</source>
+            <translation>删除列</translation>
+        </message>
+        <message>
+            <source>Delete Table</source>
+            <translation>删除表格</translation>
+        </message>
+        <message>
+            <source>Merge Cells</source>
+            <translation>合并单元格</translation>
+        </message>
+        <message>
+            <source>Split Cell</source>
+            <translation>拆分单元格</translation>
+        </message>
+        <message>
+            <source>Cell Colour…</source>
+            <translation>单元格颜色…</translation>
+        </message>
+        <message>
+            <source>Find and replace (Ctrl+F)</source>
+            <translation>查找和替换 (Ctrl+F)</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>无法打开 %1：%2</translation>
+        </message>
+        <message>
+            <source>RYTE cannot write .%1 files: saving asks for a new file (DOCX keeps the most).</source>
+            <translation>RYTE 无法写入 .%1 文件：保存时会要求新文件 (DOCX 保留最多内容)。</translation>
+        </message>
+        <message>
+            <source>Save Document</source>
+            <translation>保存文档</translation>
+        </message>
+        <message>
+            <source>Word Document (*.docx);;OpenDocument Text (*.odt);;HTML (*.html);;Markdown (*.md);;Text (*.txt)</source>
+            <translation>Word 文档 (*.docx);;OpenDocument 文本 (*.odt);;HTML (*.html);;Markdown (*.md);;文本 (*.txt)</translation>
+        </message>
+        <message>
+            <source>Export Document</source>
+            <translation>导出文档</translation>
+        </message>
+        <message>
+            <source>Word Document (*.docx);;PDF (*.pdf);;OpenDocument Text (*.odt);;HTML (*.html);;Markdown (*.md);;Text (*.txt)</source>
+            <translation>Word 文档 (*.docx);;PDF (*.pdf);;OpenDocument 文本 (*.odt);;HTML (*.html);;Markdown (*.md);;文本 (*.txt)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n word(s)</source>
+            <translation>
+                <numerusform>%n 个词</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n character(s)</source>
+            <translation>
+                <numerusform>%n 个字符</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>about %n page(s)</source>
+            <translation>
+                <numerusform>约 %n 页</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Rows</source>
+            <translation>行数</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>列</translation>
+        </message>
+        <message>
+            <source>Insert Table</source>
+            <translation>插入表格</translation>
+        </message>
+        <message>
+            <source>Insert Picture</source>
+            <translation>插入图片</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.jpeg *.gif *.bmp *.webp *.svg)</source>
+            <translation>图像 (*.png *.jpg *.jpeg *.gif *.bmp *.webp *.svg)</translation>
+        </message>
+        <message>
+            <source>Insert Link</source>
+            <translation>插入链接</translation>
+        </message>
+        <message>
+            <source>Address (https://…)</source>
+            <translation>地址 (https://…)</translation>
+        </message>
+        <message>
+            <source>Put the cursor in a table first</source>
+            <translation>请先将光标放在表格中</translation>
+        </message>
+        <message>
+            <source>Cell Colour</source>
+            <translation>单元格颜色</translation>
+        </message>
+        <message>
+            <source>"%1" was not found</source>
+            <translation>未找到“%1”</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replaced %n time(s)</source>
+            <translation>
+                <numerusform>已替换 %n 次</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>DrawingEditor</name>
+        <message>
+            <source>Select: click, Shift-click to add, drag a box; drag the selection to move it (Ctrl copies)</source>
+            <translation>选择：点击，Shift+点击添加，拖出框选；拖动选区即可移动 (Ctrl 复制)</translation>
+        </message>
+        <message>
+            <source>Line: click the start and end (Esc stops)</source>
+            <translation>直线：点击起点和终点 (Esc 停止)</translation>
+        </message>
+        <message>
+            <source>Polyline: click points; Enter finishes, C closes</source>
+            <translation>多段线：点击各点；Enter 结束，C 闭合</translation>
+        </message>
+        <message>
+            <source>Rectangle: click two corners</source>
+            <translation>矩形：点击两个角</translation>
+        </message>
+        <message>
+            <source>Circle: click the centre, then a point on the circle</source>
+            <translation>圆：点击圆心，然后点击圆上一点</translation>
+        </message>
+        <message>
+            <source>Arc: click the centre, the start, then the end (counter-clockwise)</source>
+            <translation>圆弧：依次点击圆心、起点、终点 (逆时针)</translation>
+        </message>
+        <message>
+            <source>Text: click where it starts</source>
+            <translation>文本：点击起始位置</translation>
+        </message>
+        <message>
+            <source>Point: click to place</source>
+            <translation>点：点击放置</translation>
+        </message>
+        <message>
+            <source>Measure: click two points</source>
+            <translation>测量：点击两个点</translation>
+        </message>
+        <message>
+            <source>Draw</source>
+            <translation>绘制</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>文本</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>高度</translation>
+        </message>
+        <message>
+            <source>Distance %1 · ΔX %2 · ΔY %3 · angle %4°</source>
+            <translation>距离 %1 · ΔX %2 · ΔY %3 · 角度 %4°</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n selected</source>
+            <translation>
+                <numerusform>已选 %n 项</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>复制</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>移动</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>删除</translation>
+        </message>
+        <message>
+            <source>Ortho on</source>
+            <translation>正交开</translation>
+        </message>
+        <message>
+            <source>Ortho off</source>
+            <translation>正交关</translation>
+        </message>
+        <message>
+            <source>White / Black</source>
+            <translation>白 / 黑</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>红色</translation>
+        </message>
+        <message>
+            <source>Yellow</source>
+            <translation>黄色</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>绿色</translation>
+        </message>
+        <message>
+            <source>Cyan</source>
+            <translation>青色</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>蓝色</translation>
+        </message>
+        <message>
+            <source>Magenta</source>
+            <translation>洋红</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>灰色</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>橙色</translation>
+        </message>
+        <message>
+            <source>Layers (tick to show, double-click to draw on)</source>
+            <translation>图层 (勾选以显示，双击以在其上绘制)</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>新建</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>颜色</translation>
+        </message>
+        <message>
+            <source>Point: x,y or @dx,dy · Enter alone finishes</source>
+            <translation>点：x,y 或 @dx,dy · 单独按 Enter 结束</translation>
+        </message>
+        <message>
+            <source>Type a point as x,y or @dx,dy</source>
+            <translation>以 x,y 或 @dx,dy 输入点</translation>
+        </message>
+        <message>
+            <source>New Layer</source>
+            <translation>新建图层</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名称</translation>
+        </message>
+        <message>
+            <source>Layer Colour</source>
+            <translation>图层颜色</translation>
+        </message>
+        <message>
+            <source>The layer still has shapes; delete or move them first</source>
+            <translation>图层中仍有形状；请先删除或移走它们</translation>
+        </message>
+        <message>
+            <source>Delete Layer</source>
+            <translation>删除图层</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>保存 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>导出</translation>
+        </message>
+        <message>
+            <source>DXF, DWG, SVG, PNG or PDF</source>
+            <translation>DXF、DWG、SVG、PNG 或 PDF</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>撤销 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>重做 (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Select</source>
+            <translation>SELECT</translation>
+        </message>
+        <message>
+            <source>Line</source>
+            <translation>线条</translation>
+        </message>
+        <message>
+            <source>Polyline</source>
+            <translation>多段线</translation>
+        </message>
+        <message>
+            <source>Rectangle</source>
+            <translation>矩形</translation>
+        </message>
+        <message>
+            <source>Circle</source>
+            <translation>圆</translation>
+        </message>
+        <message>
+            <source>Arc</source>
+            <translation>圆弧</translation>
+        </message>
+        <message>
+            <source>Point</source>
+            <translation>点</translation>
+        </message>
+        <message>
+            <source>Measure</source>
+            <translation>测量</translation>
+        </message>
+        <message>
+            <source>Modify</source>
+            <translation>修改</translation>
+        </message>
+        <message>
+            <source>Change the selected shapes</source>
+            <translation>更改所选形状</translation>
+        </message>
+        <message>
+            <source>Move By…</source>
+            <translation>按距离移动…</translation>
+        </message>
+        <message>
+            <source>Copy By…</source>
+            <translation>按距离复制…</translation>
+        </message>
+        <message>
+            <source>Rotate…</source>
+            <translation>旋转…</translation>
+        </message>
+        <message>
+            <source>Scale…</source>
+            <translation>缩放…</translation>
+        </message>
+        <message>
+            <source>Mirror Left–Right</source>
+            <translation>左右镜像</translation>
+        </message>
+        <message>
+            <source>Mirror Up–Down</source>
+            <translation>上下镜像</translation>
+        </message>
+        <message>
+            <source>Rectangular Array…</source>
+            <translation>矩形阵列…</translation>
+        </message>
+        <message>
+            <source>Move to Current Layer</source>
+            <translation>移到当前图层</translation>
+        </message>
+        <message>
+            <source>Change Layer</source>
+            <translation>更改图层</translation>
+        </message>
+        <message>
+            <source>Snap</source>
+            <translation>捕捉</translation>
+        </message>
+        <message>
+            <source>Grid, object snaps and ortho</source>
+            <translation>网格、对象捕捉和正交</translation>
+        </message>
+        <message>
+            <source>Snap to Grid</source>
+            <translation>捕捉到网格</translation>
+        </message>
+        <message>
+            <source>Snap to Ends, Middles and Centres</source>
+            <translation>捕捉端点、中点和圆心</translation>
+        </message>
+        <message>
+            <source>Ortho (F8)</source>
+            <translation>正交 (F8)</translation>
+        </message>
+        <message>
+            <source>Grid Size…</source>
+            <translation>网格大小…</translation>
+        </message>
+        <message>
+            <source>Grid Size</source>
+            <translation>网格大小</translation>
+        </message>
+        <message>
+            <source>Grid size (drawing units)</source>
+            <translation>网格大小 (图纸单位)</translation>
+        </message>
+        <message>
+            <source>Fit</source>
+            <translation>适应</translation>
+        </message>
+        <message>
+            <source>The whole drawing (F)</source>
+            <translation>整个图纸 (F)</translation>
+        </message>
+        <message>
+            <source>DWG from %1</source>
+            <translation>来自 %1 的 DWG</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>无法打开 %1：%2</translation>
+        </message>
+        <message>
+            <source>Not editable and dropped when saving: %1</source>
+            <translation>无法编辑，保存时会丢失：%1</translation>
+        </message>
+        <message>
+            <source>layer %1</source>
+            <translation>图层 %1</translation>
+        </message>
+        <message>
+            <source>Select shapes first</source>
+            <translation>请先选择形状</translation>
+        </message>
+        <message>
+            <source>ΔX</source>
+            <translation>ΔX</translation>
+        </message>
+        <message>
+            <source>ΔY</source>
+            <translation>ΔY</translation>
+        </message>
+        <message>
+            <source>Move By</source>
+            <translation>按距离移动</translation>
+        </message>
+        <message>
+            <source>Copy By</source>
+            <translation>按距离复制</translation>
+        </message>
+        <message>
+            <source>Angle</source>
+            <translation>角度</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>旋转</translation>
+        </message>
+        <message>
+            <source>Factor</source>
+            <translation>系数</translation>
+        </message>
+        <message>
+            <source>Scale</source>
+            <translation>缩放</translation>
+        </message>
+        <message>
+            <source>Mirror</source>
+            <translation>镜像</translation>
+        </message>
+        <message>
+            <source>Rows</source>
+            <translation>行数</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>列</translation>
+        </message>
+        <message>
+            <source>Row spacing</source>
+            <translation>行间距</translation>
+        </message>
+        <message>
+            <source>Column spacing</source>
+            <translation>列间距</translation>
+        </message>
+        <message>
+            <source>Rectangular Array</source>
+            <translation>矩形阵列</translation>
+        </message>
+        <message>
+            <source>That array would make more than 100,000 shapes</source>
+            <translation>该阵列将产生超过 100,000 个形状</translation>
+        </message>
+        <message>
+            <source>Array</source>
+            <translation>阵列</translation>
+        </message>
+        <message>
+            <source>Export Drawing</source>
+            <translation>导出图纸</translation>
+        </message>
+        <message>
+            <source>SVG (*.svg);;PNG (*.png);;PDF (*.pdf);;DXF R12 (*.dxf);;DWG (*.dwg)</source>
+            <translation>SVG (*.svg);;PNG (*.png);;PDF (*.pdf);;DXF R12 (*.dxf);;DWG (*.dwg)</translation>
+        </message>
+        <message>
+            <source>Save Drawing</source>
+            <translation>保存图纸</translation>
+        </message>
+        <message>
+            <source>DXF R12 (*.dxf);;DWG (*.dwg)</source>
+            <translation>DXF R12 (*.dxf);;DWG (*.dwg)</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>扩展所做的更改</translation>
+        </message>
+    </context>
+    <context>
         <name>DrawingViewer</name>
         <message>
             <source>Fit</source>
@@ -2308,6 +3794,72 @@ Undo them anyway?</source>
         <message>
             <source>Could not save %1</source>
             <translation>无法保存 %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>Dxf</name>
+        <message>
+            <source>Line, length %1</source>
+            <translation>直线，长度 %1</translation>
+        </message>
+        <message>
+            <source>Circle, radius %1, area %2</source>
+            <translation>圆，半径 %1，面积 %2</translation>
+        </message>
+        <message>
+            <source>Arc, radius %1, %2° to %3°</source>
+            <translation>圆弧，半径 %1，%2° 到 %3°</translation>
+        </message>
+        <message>
+            <source>Closed polyline, %1 points, perimeter %2, area %3</source>
+            <translation>闭合多段线，%1 个点，周长 %2，面积 %3</translation>
+        </message>
+        <message>
+            <source>Polyline, %1 points, length %2</source>
+            <translation>多段线，%1 个点，长度 %2</translation>
+        </message>
+        <message>
+            <source>Ellipse</source>
+            <translation>椭圆</translation>
+        </message>
+        <message>
+            <source>Point (%1, %2)</source>
+            <translation>点 (%1, %2)</translation>
+        </message>
+        <message>
+            <source>Text "%1"</source>
+            <translation>文本“%1”</translation>
+        </message>
+        <message>
+            <source>The converter did not finish within 3 minutes</source>
+            <translation>转换器未在 3 分钟内完成</translation>
+        </message>
+        <message>
+            <source>The converter failed (exit code %1)</source>
+            <translation>转换器失败 (退出代码 %1)</translation>
+        </message>
+        <message>
+            <source>The converter did not write a file (the drawing may be damaged)</source>
+            <translation>转换器没有写出文件 (图纸可能已损坏)</translation>
+        </message>
+        <message>
+            <source>LibreDWG's dxf2dwg was not found next to dwg2dxf</source>
+            <translation>在 dwg2dxf 旁未找到 LibreDWG 的 dxf2dwg</translation>
+        </message>
+        <message>
+            <source>Opening DWG needs a converter: install the free ODA File Converter (opendesign.com) or LibreDWG (dwg2dxf), or set its path in Settings › Office, 3D &amp; CAD.</source>
+            <translation>打开 DWG 需要转换器：请安装免费的 ODA File Converter (opendesign.com) 或 LibreDWG (dwg2dxf)，或在 设置 › 办公、3D 和 CAD 中设置其路径。</translation>
+        </message>
+    </context>
+    <context>
+        <name>EditorKit</name>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>无法保存 %1：%2</translation>
         </message>
     </context>
     <context>
@@ -3228,6 +4780,38 @@ Undo them anyway?</source>
             <source>Windows did not accept the changes to the registry.</source>
             <translation>Windows 未接受对注册表的更改。</translation>
         </message>
+        <message>
+            <source>RYTE Project</source>
+            <translation>RYTE 项目</translation>
+        </message>
+        <message>
+            <source>RYTE UI Design</source>
+            <translation>RYTE UI 设计</translation>
+        </message>
+        <message>
+            <source>RYTE Flow</source>
+            <translation>RYTE 流程</translation>
+        </message>
+        <message>
+            <source>Pixel Studio Picture</source>
+            <translation>像素工作室图片</translation>
+        </message>
+        <message>
+            <source>RYTE Project Pack</source>
+            <translation>RYTE 项目包</translation>
+        </message>
+        <message>
+            <source>RYTE Game Scene</source>
+            <translation>RYTE 游戏场景</translation>
+        </message>
+        <message>
+            <source>RYTE Video Project</source>
+            <translation>RYTE 视频项目</translation>
+        </message>
+        <message>
+            <source>RYTE 3D Scene</source>
+            <translation>RYTE 3D 场景</translation>
+        </message>
     </context>
     <context>
         <name>FileAssociationsDialog</name>
@@ -3914,6 +5498,25 @@ Undo them anyway?</source>
         <message>
             <source>Analysis stopped at the instruction limit</source>
             <translation>分析在指令上限处停止</translation>
+        </message>
+    </context>
+    <context>
+        <name>GameRuntime</name>
+        <message>
+            <source>The scene is not valid JSON</source>
+            <translation>场景不是有效的 JSON</translation>
+        </message>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>此版本缺少游戏引擎运行时</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no JavaScript engine (Qt QML), so games cannot run</source>
+            <translation>此 RYTE 版本没有 JavaScript 引擎 (Qt QML)，无法运行游戏</translation>
+        </message>
+        <message>
+            <source>No sound "%1"</source>
+            <translation>没有声音“%1”</translation>
         </message>
     </context>
     <context>
@@ -12431,6 +14034,218 @@ Max: %4</source>
             <source>Pixel Studio, layers and frames (*.rypix)</source>
             <translation>Pixel Studio，图层和帧 (*.rypix)</translation>
         </message>
+        <message>
+            <source>binary</source>
+            <translation>二进制</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>无更改</translation>
+        </message>
+        <message>
+            <source>Switch Branch…</source>
+            <translation>切换分支…</translation>
+        </message>
+        <message>
+            <source>Could not create %1: %2</source>
+            <translation>无法创建 %1：%2</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Document…</source>
+            <translation>Designer Studio：新建文档…</translation>
+        </message>
+        <message>
+            <source>New Document</source>
+            <translation>新建文档</translation>
+        </message>
+        <message>
+            <source>Document.docx</source>
+            <translation>文档.docx</translation>
+        </message>
+        <message>
+            <source>Word Document (*.docx)</source>
+            <translation>Word 文档 (*.docx)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Spreadsheet…</source>
+            <translation>Designer Studio：新建电子表格…</translation>
+        </message>
+        <message>
+            <source>New Spreadsheet</source>
+            <translation>新建电子表格</translation>
+        </message>
+        <message>
+            <source>Workbook.xlsx</source>
+            <translation>工作簿.xlsx</translation>
+        </message>
+        <message>
+            <source>Excel Workbook (*.xlsx)</source>
+            <translation>Excel 工作簿 (*.xlsx)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Presentation…</source>
+            <translation>Designer Studio：新建演示文稿…</translation>
+        </message>
+        <message>
+            <source>New Presentation</source>
+            <translation>新建演示文稿</translation>
+        </message>
+        <message>
+            <source>Presentation.pptx</source>
+            <translation>演示文稿.pptx</translation>
+        </message>
+        <message>
+            <source>PowerPoint (*.pptx)</source>
+            <translation>PowerPoint (*.pptx)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New CAD Drawing…</source>
+            <translation>Designer Studio：新建 CAD 图纸…</translation>
+        </message>
+        <message>
+            <source>New Drawing</source>
+            <translation>新建图纸</translation>
+        </message>
+        <message>
+            <source>Drawing.dxf</source>
+            <translation>图纸.dxf</translation>
+        </message>
+        <message>
+            <source>DXF drawing (*.dxf)</source>
+            <translation>DXF 图纸 (*.dxf)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New 3D Scene…</source>
+            <translation>Designer Studio：新建 3D 场景…</translation>
+        </message>
+        <message>
+            <source>New 3D Scene</source>
+            <translation>新建 3D 场景</translation>
+        </message>
+        <message>
+            <source>Scene.ryscene3d</source>
+            <translation>场景.ryscene3d</translation>
+        </message>
+        <message>
+            <source>RYTE 3D scene (*.ryscene3d)</source>
+            <translation>RYTE 3D 场景 (*.ryscene3d)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Video Project…</source>
+            <translation>Designer Studio：新建视频项目…</translation>
+        </message>
+        <message>
+            <source>New Video Project</source>
+            <translation>新建视频项目</translation>
+        </message>
+        <message>
+            <source>Video.ryvideo</source>
+            <translation>视频.ryvideo</translation>
+        </message>
+        <message>
+            <source>RYTE video project (*.ryvideo)</source>
+            <translation>RYTE 视频项目 (*.ryvideo)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Edit This Video in the Video Editor</source>
+            <translation>Designer Studio：在视频编辑器中编辑此视频</translation>
+        </message>
+        <message>
+            <source>Edit Video</source>
+            <translation>编辑视频</translation>
+        </message>
+        <message>
+            <source>Video and sound (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.m4a)</source>
+            <translation>视频和声音 (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.m4a)</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Game Scene…</source>
+            <translation>Dev Studio：新建游戏场景…</translation>
+        </message>
+        <message>
+            <source>New Game Scene</source>
+            <translation>新建游戏场景</translation>
+        </message>
+        <message>
+            <source>Level.ryscene</source>
+            <translation>关卡.ryscene</translation>
+        </message>
+        <message>
+            <source>RYTE game scene (*.ryscene)</source>
+            <translation>RYTE 游戏场景 (*.ryscene)</translation>
+        </message>
+        <message>
+            <source>Studio: Run Extension Tool…</source>
+            <translation>工作室：运行扩展工具…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Run App</source>
+            <translation>Dev Studio：运行应用</translation>
+        </message>
+        <message>
+            <source>Dev Studio: App Window Settings…</source>
+            <translation>Dev Studio：应用窗口设置…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Edit App Script…</source>
+            <translation>Dev Studio：编辑应用脚本…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Edit Click Script of the Selection…</source>
+            <translation>Dev Studio：编辑所选元素的点击脚本…</translation>
+        </message>
+        <message>
+            <source>The active editor is not a Studio editor</source>
+            <translation>当前编辑器不是工作室编辑器</translation>
+        </message>
+        <message>
+            <source>Could not open the file</source>
+            <translation>无法打开文件</translation>
+        </message>
+        <message>
+            <source>Give a path for a file that does not exist yet</source>
+            <translation>请提供一个尚不存在的文件路径</translation>
+        </message>
+        <message>
+            <source>Unknown kind "%1"</source>
+            <translation>未知类型“%1”</translation>
+        </message>
+        <message>
+            <source>A function name is letters, digits, _ and .</source>
+            <translation>函数名只能包含字母、数字、_ 和 .</translation>
+        </message>
+        <message>
+            <source>=%1() belongs to another extension</source>
+            <translation>=%1() 属于另一个扩展</translation>
+        </message>
+        <message>
+            <source>=%1() is a built-in function</source>
+            <translation>=%1() 是内置函数</translation>
+        </message>
+        <message>
+            <source>Open a document, sheet, slides, 3D, CAD, sound, video or game scene first</source>
+            <translation>请先打开文档、表格、幻灯片、3D、CAD、声音、视频或游戏场景</translation>
+        </message>
+        <message>
+            <source>No extension offers a tool for this kind of editor</source>
+            <translation>没有扩展为此类编辑器提供工具</translation>
+        </message>
+        <message>
+            <source>Extension Tool</source>
+            <translation>扩展工具</translation>
+        </message>
+        <message>
+            <source>Tool</source>
+            <translation>工具</translation>
+        </message>
+        <message>
+            <source>The extension tool failed: %1</source>
+            <translation>扩展工具失败：%1</translation>
+        </message>
+        <message>
+            <source>The extension tool's changes were not applied: %1</source>
+            <translation>未能应用扩展工具的更改：%1</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -12538,6 +14353,303 @@ Max: %4</source>
         <message>
             <source>Full Screen</source>
             <translation>全屏</translation>
+        </message>
+    </context>
+    <context>
+        <name>ModelEditor</name>
+        <message>
+            <source>Drag: turn · right-drag: pan · wheel: zoom · G/R/S: move/rotate/scale · X/Y/Z: axis · F: fit</source>
+            <translation>拖动：旋转 · 右键拖动：平移 · 滚轮：缩放 · G/R/S：移动/旋转/缩放 · X/Y/Z：轴 · F：适应</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>移动</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>旋转</translation>
+        </message>
+        <message>
+            <source>Scale</source>
+            <translation>缩放</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名称</translation>
+        </message>
+        <message>
+            <source>Position</source>
+            <translation>位置</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>旋转</translation>
+        </message>
+        <message>
+            <source>Colour…</source>
+            <translation>颜色…</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>颜色</translation>
+        </message>
+        <message>
+            <source>Transform</source>
+            <translation>转换</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>重命名</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>显示</translation>
+        </message>
+        <message>
+            <source>Hide</source>
+            <translation>隐藏</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>删除</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>复制一份</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>保存 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>导出</translation>
+        </message>
+        <message>
+            <source>GLB, glTF, OBJ, STL, PLY or a picture</source>
+            <translation>GLB、glTF、OBJ、STL、PLY 或图片</translation>
+        </message>
+        <message>
+            <source>Model…</source>
+            <translation>模型…</translation>
+        </message>
+        <message>
+            <source>Export Model</source>
+            <translation>导出模型</translation>
+        </message>
+        <message>
+            <source>glTF binary (*.glb);;glTF (*.gltf);;Wavefront OBJ (*.obj);;STL (*.stl);;PLY (*.ply);;RYTE scene (*.ryscene3d)</source>
+            <translation>glTF 二进制 (*.glb);;glTF (*.gltf);;Wavefront OBJ (*.obj);;STL (*.stl);;PLY (*.ply);;RYTE 场景 (*.ryscene3d)</translation>
+        </message>
+        <message>
+            <source>Picture (PNG)…</source>
+            <translation>图片 (PNG)…</translation>
+        </message>
+        <message>
+            <source>Export Picture</source>
+            <translation>导出图片</translation>
+        </message>
+        <message>
+            <source>PNG (*.png)</source>
+            <translation>PNG (*.png)</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>撤销 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>重做 (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>相加</translation>
+        </message>
+        <message>
+            <source>Primitives and other models</source>
+            <translation>基本体和其他模型</translation>
+        </message>
+        <message>
+            <source>Cube</source>
+            <translation>立方体</translation>
+        </message>
+        <message>
+            <source>Sphere</source>
+            <translation>球体</translation>
+        </message>
+        <message>
+            <source>Cylinder</source>
+            <translation>圆柱</translation>
+        </message>
+        <message>
+            <source>Cone</source>
+            <translation>圆锥</translation>
+        </message>
+        <message>
+            <source>Plane</source>
+            <translation>平面</translation>
+        </message>
+        <message>
+            <source>Torus</source>
+            <translation>圆环</translation>
+        </message>
+        <message>
+            <source>Add %1</source>
+            <translation>添加%1</translation>
+        </message>
+        <message>
+            <source>Import Model File…</source>
+            <translation>导入模型文件…</translation>
+        </message>
+        <message>
+            <source>Move (G)</source>
+            <translation>移动 (G)</translation>
+        </message>
+        <message>
+            <source>Rotate (R)</source>
+            <translation>旋转 (R)</translation>
+        </message>
+        <message>
+            <source>Scale (S)</source>
+            <translation>缩放 (S)</translation>
+        </message>
+        <message>
+            <source>Axis</source>
+            <translation>轴</translation>
+        </message>
+        <message>
+            <source>Limit dragging to one axis (X, Y, Z keys)</source>
+            <translation>将拖动限制在一个轴上 (X、Y、Z 键)</translation>
+        </message>
+        <message>
+            <source>Free</source>
+            <translation>自由</translation>
+        </message>
+        <message>
+            <source>Mesh</source>
+            <translation>网格</translation>
+        </message>
+        <message>
+            <source>Tools for the selected objects</source>
+            <translation>所选对象的工具</translation>
+        </message>
+        <message>
+            <source>Duplicate (Ctrl+D)</source>
+            <translation>复制 (Ctrl+D)</translation>
+        </message>
+        <message>
+            <source>Merge into One</source>
+            <translation>合并为一个</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>合并</translation>
+        </message>
+        <message>
+            <source>Flip Normals</source>
+            <translation>翻转法线</translation>
+        </message>
+        <message>
+            <source>Origin to Centre</source>
+            <translation>原点到中心</translation>
+        </message>
+        <message>
+            <source>Apply Transform</source>
+            <translation>应用变换</translation>
+        </message>
+        <message>
+            <source>Drop to Floor</source>
+            <translation>落到地面</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>视图</translation>
+        </message>
+        <message>
+            <source>Camera and display</source>
+            <translation>摄像机和显示</translation>
+        </message>
+        <message>
+            <source>Fit All (F)</source>
+            <translation>全部适应 (F)</translation>
+        </message>
+        <message>
+            <source>Front</source>
+            <translation>置顶</translation>
+        </message>
+        <message>
+            <source>Side</source>
+            <translation>侧面</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>顶部</translation>
+        </message>
+        <message>
+            <source>Wireframe</source>
+            <translation>线框</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>网格</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>无法打开 %1：%2</translation>
+        </message>
+        <message>
+            <source>FBX is read only: saving asks for a GLB, OBJ, STL, PLY or .ryscene3d file.</source>
+            <translation>FBX 为只读：保存时会要求选择 GLB、OBJ、STL、PLY 或 .ryscene3d 文件。</translation>
+        </message>
+        <message>
+            <source>%1 keeps no object transforms: saving writes the objects where they are.</source>
+            <translation>%1 不保存对象变换：保存时按对象当前位置写入。</translation>
+        </message>
+        <message>
+            <source>Import Model</source>
+            <translation>导入模型</translation>
+        </message>
+        <message>
+            <source>3D models (*.obj *.stl *.ply *.gltf *.glb *.fbx *.ryscene3d)</source>
+            <translation>3D 模型 (*.obj *.stl *.ply *.gltf *.glb *.fbx *.ryscene3d)</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>导入</translation>
+        </message>
+        <message>
+            <source>%1 vertices, %2 triangles</source>
+            <translation>%1 个顶点，%2 个三角形</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n object(s)</source>
+            <translation>
+                <numerusform>%n 个对象</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Save Model</source>
+            <translation>保存模型</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>扩展所做的更改</translation>
+        </message>
+        <message>
+            <source>Drag a selected object to move it</source>
+            <translation>拖动所选对象以移动</translation>
+        </message>
+        <message>
+            <source>Drag a selected object to rotate it</source>
+            <translation>拖动所选对象以旋转</translation>
+        </message>
+        <message>
+            <source>Drag a selected object to scale it</source>
+            <translation>拖动所选对象以缩放</translation>
         </message>
     </context>
     <context>
@@ -13442,6 +15554,366 @@ Max: %4</source>
         <message>
             <source>%1×%2 px · zoom %3×</source>
             <translation>%1×%2 px · 缩放 %3×</translation>
+        </message>
+        <message>
+            <source>Photo</source>
+            <translation>照片</translation>
+        </message>
+        <message>
+            <source>Filters, adjustments, image size, crop, text and gradients</source>
+            <translation>滤镜、调整、图像大小、裁剪、文字和渐变</translation>
+        </message>
+        <message>
+            <source>Adjustments</source>
+            <translation>调整</translation>
+        </message>
+        <message>
+            <source>Levels…</source>
+            <translation>色阶…</translation>
+        </message>
+        <message>
+            <source>Levels</source>
+            <translation>色阶</translation>
+        </message>
+        <message>
+            <source>Input black</source>
+            <translation>输入黑场</translation>
+        </message>
+        <message>
+            <source>Input white</source>
+            <translation>输入白场</translation>
+        </message>
+        <message>
+            <source>Gamma</source>
+            <translation>伽马</translation>
+        </message>
+        <message>
+            <source>Output black</source>
+            <translation>输出黑场</translation>
+        </message>
+        <message>
+            <source>Output white</source>
+            <translation>输出白场</translation>
+        </message>
+        <message>
+            <source>Curves…</source>
+            <translation>曲线…</translation>
+        </message>
+        <message>
+            <source>Auto Levels</source>
+            <translation>自动色阶</translation>
+        </message>
+        <message>
+            <source>Exposure…</source>
+            <translation>曝光…</translation>
+        </message>
+        <message>
+            <source>Exposure</source>
+            <translation>曝光</translation>
+        </message>
+        <message>
+            <source>Stops</source>
+            <translation>档</translation>
+        </message>
+        <message>
+            <source>Hue / Saturation…</source>
+            <translation>色相/饱和度…</translation>
+        </message>
+        <message>
+            <source>Hue / Saturation</source>
+            <translation>色相/饱和度</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>色相</translation>
+        </message>
+        <message>
+            <source>Lightness</source>
+            <translation>明度</translation>
+        </message>
+        <message>
+            <source>Vibrance…</source>
+            <translation>自然饱和度…</translation>
+        </message>
+        <message>
+            <source>Vibrance</source>
+            <translation>自然饱和度</translation>
+        </message>
+        <message>
+            <source>Amount</source>
+            <translation>数量</translation>
+        </message>
+        <message>
+            <source>Colour Balance…</source>
+            <translation>色彩平衡…</translation>
+        </message>
+        <message>
+            <source>Colour Balance</source>
+            <translation>色彩平衡</translation>
+        </message>
+        <message>
+            <source>Cyan ↔ Red</source>
+            <translation>青色 ↔ 红色</translation>
+        </message>
+        <message>
+            <source>Magenta ↔ Green</source>
+            <translation>洋红 ↔ 绿色</translation>
+        </message>
+        <message>
+            <source>Yellow ↔ Blue</source>
+            <translation>黄色 ↔ 蓝色</translation>
+        </message>
+        <message>
+            <source>Temperature / Tint…</source>
+            <translation>色温/色调…</translation>
+        </message>
+        <message>
+            <source>Temperature / Tint</source>
+            <translation>色温/色调</translation>
+        </message>
+        <message>
+            <source>Warmth</source>
+            <translation>暖色</translation>
+        </message>
+        <message>
+            <source>Tint</source>
+            <translation>色调</translation>
+        </message>
+        <message>
+            <source>Threshold…</source>
+            <translation>阈值…</translation>
+        </message>
+        <message>
+            <source>Threshold</source>
+            <translation>阈值</translation>
+        </message>
+        <message>
+            <source>Level</source>
+            <translation>电平</translation>
+        </message>
+        <message>
+            <source>Posterize…</source>
+            <translation>色调分离…</translation>
+        </message>
+        <message>
+            <source>Posterize</source>
+            <translation>色调分离</translation>
+        </message>
+        <message>
+            <source>Sepia</source>
+            <translation>怀旧</translation>
+        </message>
+        <message>
+            <source>Filters</source>
+            <translation>滤镜</translation>
+        </message>
+        <message>
+            <source>Gaussian Blur…</source>
+            <translation>高斯模糊…</translation>
+        </message>
+        <message>
+            <source>Gaussian Blur</source>
+            <translation>高斯模糊</translation>
+        </message>
+        <message>
+            <source>Radius</source>
+            <translation>半径</translation>
+        </message>
+        <message>
+            <source>Motion Blur…</source>
+            <translation>动感模糊…</translation>
+        </message>
+        <message>
+            <source>Motion Blur</source>
+            <translation>动感模糊</translation>
+        </message>
+        <message>
+            <source>Angle</source>
+            <translation>角度</translation>
+        </message>
+        <message>
+            <source>Distance</source>
+            <translation>距离</translation>
+        </message>
+        <message>
+            <source>Unsharp Mask…</source>
+            <translation>USM 锐化…</translation>
+        </message>
+        <message>
+            <source>Unsharp Mask</source>
+            <translation>USM 锐化</translation>
+        </message>
+        <message>
+            <source>Reduce Noise (Median)…</source>
+            <translation>减少杂色 (中间值)…</translation>
+        </message>
+        <message>
+            <source>Reduce Noise</source>
+            <translation>减少杂色</translation>
+        </message>
+        <message>
+            <source>Add Noise…</source>
+            <translation>添加杂色…</translation>
+        </message>
+        <message>
+            <source>Add Noise</source>
+            <translation>添加杂色</translation>
+        </message>
+        <message>
+            <source>Monochrome (1 = yes)</source>
+            <translation>单色 (1 = 是)</translation>
+        </message>
+        <message>
+            <source>Vignette…</source>
+            <translation>晕影…</translation>
+        </message>
+        <message>
+            <source>Vignette</source>
+            <translation>晕影</translation>
+        </message>
+        <message>
+            <source>Amount (negative lightens)</source>
+            <translation>数量 (负值变亮)</translation>
+        </message>
+        <message>
+            <source>Clear centre size</source>
+            <translation>中心清晰区域大小</translation>
+        </message>
+        <message>
+            <source>Pixelate…</source>
+            <translation>像素化…</translation>
+        </message>
+        <message>
+            <source>Pixelate</source>
+            <translation>像素化</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>单元大小</translation>
+        </message>
+        <message>
+            <source>Oil Paint…</source>
+            <translation>油画…</translation>
+        </message>
+        <message>
+            <source>Oil Paint</source>
+            <translation>油画</translation>
+        </message>
+        <message>
+            <source>Brush radius</source>
+            <translation>画笔半径</translation>
+        </message>
+        <message>
+            <source>Emboss</source>
+            <translation>浮雕</translation>
+        </message>
+        <message>
+            <source>Find Edges</source>
+            <translation>查找边缘</translation>
+        </message>
+        <message>
+            <source>Heal Selection (remove a blemish)</source>
+            <translation>修复选区 (去除瑕疵)</translation>
+        </message>
+        <message>
+            <source>Gradient…</source>
+            <translation>渐变…</translation>
+        </message>
+        <message>
+            <source>Text…</source>
+            <translation>文本…</translation>
+        </message>
+        <message>
+            <source>Image Size…</source>
+            <translation>图像大小…</translation>
+        </message>
+        <message>
+            <source>Crop to Selection</source>
+            <translation>裁剪到选区</translation>
+        </message>
+        <message>
+            <source>Curves</source>
+            <translation>曲线</translation>
+        </message>
+        <message>
+            <source>Shadows (64 →)</source>
+            <translation>阴影 (64 →)</translation>
+        </message>
+        <message>
+            <source>Midtones (128 →)</source>
+            <translation>中间调 (128 →)</translation>
+        </message>
+        <message>
+            <source>Highlights (192 →)</source>
+            <translation>高光 (192 →)</translation>
+        </message>
+        <message>
+            <source>Gradient</source>
+            <translation>渐变</translation>
+        </message>
+        <message>
+            <source>Start colour…</source>
+            <translation>起始颜色…</translation>
+        </message>
+        <message>
+            <source>End colour…</source>
+            <translation>结束颜色…</translation>
+        </message>
+        <message>
+            <source>Radial (from the centre)</source>
+            <translation>径向 (从中心)</translation>
+        </message>
+        <message>
+            <source>Start colour</source>
+            <translation>起始颜色</translation>
+        </message>
+        <message>
+            <source>End colour</source>
+            <translation>结束颜色</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>文本</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>粗体</translation>
+        </message>
+        <message>
+            <source>Shadow</source>
+            <translation>阴影</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>字体</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>大小</translation>
+        </message>
+        <message>
+            <source>Text: %1</source>
+            <translation>文本：%1</translation>
+        </message>
+        <message>
+            <source>Image Size</source>
+            <translation>图像大小</translation>
+        </message>
+        <message>
+            <source>Keep proportions</source>
+            <translation>保持比例</translation>
+        </message>
+        <message>
+            <source>Smooth (photos); off keeps pixel art sharp</source>
+            <translation>平滑 (照片)；关闭可保持像素画清晰</translation>
+        </message>
+        <message>
+            <source>That size does not fit the memory limit for this many layers and frames.</source>
+            <translation>此尺寸超出了这么多图层和帧的内存上限。</translation>
+        </message>
+        <message>
+            <source>Select the part to keep first</source>
+            <translation>请先选择要保留的部分</translation>
         </message>
     </context>
     <context>
@@ -14415,6 +16887,499 @@ alice@example.com, bob@test.com
         <message>
             <source>New Tab</source>
             <translation>新标签页</translation>
+        </message>
+    </context>
+    <context>
+        <name>SceneEditor</name>
+        <message>
+            <source>Games need RYTE built with Qt QML (the JavaScript engine)</source>
+            <translation>游戏需要带 Qt QML (JavaScript 引擎) 构建的 RYTE</translation>
+        </message>
+        <message>
+            <source>● Playing — Esc or ■ stops</source>
+            <translation>● 正在运行 — Esc 或 ■ 停止</translation>
+        </message>
+        <message>
+            <source>Drag to move · right-drag pans · wheel zooms · ▶ plays</source>
+            <translation>拖动以移动 · 右键拖动平移 · 滚轮缩放 · ▶ 运行</translation>
+        </message>
+        <message>
+            <source>Properties</source>
+            <translation>属性</translation>
+        </message>
+        <message>
+            <source>When / do</source>
+            <translation>当 / 执行</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>详细信息</translation>
+        </message>
+        <message>
+            <source>+ Event</source>
+            <translation>+ 事件</translation>
+        </message>
+        <message>
+            <source>+ Action</source>
+            <translation>+ 动作</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>删除</translation>
+        </message>
+        <message>
+            <source>Events</source>
+            <translation>事件</translation>
+        </message>
+        <message>
+            <source>// JavaScript for this object:
+// function onStart(self, game) { }
+// function onUpdate(self, game, dt) { self.x += 50 * dt; }
+// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
+// function onKey(self, key, game) { }
+// function onClick(self, game) { }</source>
+            <translation>// 此对象的 JavaScript：
+// function onStart(self, game) { }
+// function onUpdate(self, game, dt) { self.x += 50 * dt; }
+// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
+// function onKey(self, key, game) { }
+// function onClick(self, game) { }</translation>
+        </message>
+        <message>
+            <source>Script</source>
+            <translation>脚本</translation>
+        </message>
+        <message>
+            <source>Delete Event</source>
+            <translation>删除事件</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>保存 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export HTML5…</source>
+            <translation>导出 HTML5…</translation>
+        </message>
+        <message>
+            <source>A web page with the game, the engine and every asset in one file</source>
+            <translation>将游戏、引擎和所有资源放在一个文件中的网页</translation>
+        </message>
+        <message>
+            <source>Run the game here (F5); Esc stops</source>
+            <translation>在此运行游戏 (F5)；Esc 停止</translation>
+        </message>
+        <message>
+            <source>■ Stop</source>
+            <translation>■ 停止</translation>
+        </message>
+        <message>
+            <source>Stop and go back to editing</source>
+            <translation>停止并返回编辑</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>相加</translation>
+        </message>
+        <message>
+            <source>Objects to place in the scene</source>
+            <translation>要放入场景的对象</translation>
+        </message>
+        <message>
+            <source>Empty Object</source>
+            <translation>空对象</translation>
+        </message>
+        <message>
+            <source>Box</source>
+            <translation>方框</translation>
+        </message>
+        <message>
+            <source>Ball</source>
+            <translation>球</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>文本</translation>
+        </message>
+        <message>
+            <source>Sprite (picture)</source>
+            <translation>精灵 (图片)</translation>
+        </message>
+        <message>
+            <source>Player (platformer)</source>
+            <translation>玩家 (平台跳跃)</translation>
+        </message>
+        <message>
+            <source>Player (top-down)</source>
+            <translation>玩家 (俯视)</translation>
+        </message>
+        <message>
+            <source>Platform (solid)</source>
+            <translation>平台 (实体)</translation>
+        </message>
+        <message>
+            <source>Coin (collectible)</source>
+            <translation>金币 (可收集)</translation>
+        </message>
+        <message>
+            <source>Enemy (follows the player)</source>
+            <translation>敌人 (跟随玩家)</translation>
+        </message>
+        <message>
+            <source>Score text (on screen)</source>
+            <translation>得分文字 (屏幕上)</translation>
+        </message>
+        <message>
+            <source>+ Behaviour</source>
+            <translation>+ 行为</translation>
+        </message>
+        <message>
+            <source>Ready-made movement and game rules for the selected object</source>
+            <translation>为所选对象准备好的移动和游戏规则</translation>
+        </message>
+        <message>
+            <source>Assets</source>
+            <translation>资源</translation>
+        </message>
+        <message>
+            <source>Pictures and sounds the game uses (copied next to the scene)</source>
+            <translation>游戏使用的图片和声音 (复制到场景旁)</translation>
+        </message>
+        <message>
+            <source>Import Picture…</source>
+            <translation>导入图片…</translation>
+        </message>
+        <message>
+            <source>Import Sound…</source>
+            <translation>导入声音…</translation>
+        </message>
+        <message>
+            <source>Scene</source>
+            <translation>场景</translation>
+        </message>
+        <message>
+            <source>Size, gravity, variables, templates</source>
+            <translation>尺寸、重力、变量、模板</translation>
+        </message>
+        <message>
+            <source>Scene Settings…</source>
+            <translation>场景设置…</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>宽度</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>高度</translation>
+        </message>
+        <message>
+            <source>Gravity</source>
+            <translation>重力</translation>
+        </message>
+        <message>
+            <source>Scene Settings</source>
+            <translation>场景设置</translation>
+        </message>
+        <message>
+            <source>Background Colour…</source>
+            <translation>背景颜色…</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>背景</translation>
+        </message>
+        <message>
+            <source>Add Variable…</source>
+            <translation>添加变量…</translation>
+        </message>
+        <message>
+            <source>Add Variable</source>
+            <translation>添加变量</translation>
+        </message>
+        <message>
+            <source>Name (like score, lives)</source>
+            <translation>名称 (如 score、lives)</translation>
+        </message>
+        <message>
+            <source>Make Template from Selection</source>
+            <translation>从所选内容创建模板</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>模板</translation>
+        </message>
+        <message>
+            <source>Template name (for spawning)</source>
+            <translation>模板名称 (用于生成)</translation>
+        </message>
+        <message>
+            <source>Template "%1" made: spawners and "Create from template" can use it</source>
+            <translation>已创建模板“%1”：生成器和“从模板创建”可以使用它</translation>
+        </message>
+        <message>
+            <source>Duplicate Selection</source>
+            <translation>复制选择</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>复制一份</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>无法打开 %1：%2</translation>
+        </message>
+        <message>
+            <source>The scene was made by a newer RYTE</source>
+            <translation>场景由较新版本的 RYTE 创建</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no JavaScript engine (Qt QML): scenes can be edited as data but not shown or played.</source>
+            <translation>此 RYTE 版本没有 JavaScript 引擎 (Qt QML)：可以按数据编辑场景，但无法显示或运行。</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n object(s)</source>
+            <translation>
+                <numerusform>%n 个对象</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Object</source>
+            <translation>object</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>移动</translation>
+        </message>
+        <message>
+            <source>Property</source>
+            <translation>属性</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名称</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>旋转</translation>
+        </message>
+        <message>
+            <source>Scale X</source>
+            <translation>X 缩放</translation>
+        </message>
+        <message>
+            <source>Scale Y</source>
+            <translation>Y 缩放</translation>
+        </message>
+        <message>
+            <source>Layer (draw order)</source>
+            <translation>图层 (绘制顺序)</translation>
+        </message>
+        <message>
+            <source>Visible</source>
+            <translation>可见</translation>
+        </message>
+        <message>
+            <source>Fixed on screen (HUD)</source>
+            <translation>固定在屏幕上 (HUD)</translation>
+        </message>
+        <message>
+            <source>player, enemy…</source>
+            <translation>player、enemy…</translation>
+        </message>
+        <message>
+            <source>Tags</source>
+            <translation>标签</translation>
+        </message>
+        <message>
+            <source>Add Component</source>
+            <translation>添加组件</translation>
+        </message>
+        <message>
+            <source>Remove Component</source>
+            <translation>移除组件</translation>
+        </message>
+        <message>
+            <source>Remove Behaviour</source>
+            <translation>移除行为</translation>
+        </message>
+        <message>
+            <source>Behaviour</source>
+            <translation>行为</translation>
+        </message>
+        <message>
+            <source>if %1</source>
+            <translation>如果 %1</translation>
+        </message>
+        <message>
+            <source>Hello</source>
+            <translation>你好</translation>
+        </message>
+        <message>
+            <source>Sprite</source>
+            <translation>精灵</translation>
+        </message>
+        <message>
+            <source>Import a picture under Assets, then choose it in the sprite's Picture box</source>
+            <translation>在“资源”下导入图片，然后在精灵的“图片”框中选择它</translation>
+        </message>
+        <message>
+            <source>Player</source>
+            <translation>玩家</translation>
+        </message>
+        <message>
+            <source>Platform</source>
+            <translation>平台</translation>
+        </message>
+        <message>
+            <source>Coin</source>
+            <translation>金币</translation>
+        </message>
+        <message>
+            <source>Enemy</source>
+            <translation>敌人</translation>
+        </message>
+        <message>
+            <source>Score</source>
+            <translation>得分</translation>
+        </message>
+        <message>
+            <source>Add %1</source>
+            <translation>添加%1</translation>
+        </message>
+        <message>
+            <source>Select an object first</source>
+            <translation>请先选择一个对象</translation>
+        </message>
+        <message>
+            <source>Add Behaviour</source>
+            <translation>添加行为</translation>
+        </message>
+        <message>
+            <source>New Event</source>
+            <translation>新事件</translation>
+        </message>
+        <message>
+            <source>Key (a, ArrowLeft, Space = " "), tag, or seconds</source>
+            <translation>按键 (a、ArrowLeft、空格 = " ")、标签或秒数</translation>
+        </message>
+        <message>
+            <source>Optional: score &gt;= 10 &amp;&amp; self.y &gt; 300</source>
+            <translation>可选：score &gt;= 10 &amp;&amp; self.y &gt; 300</translation>
+        </message>
+        <message>
+            <source>When</source>
+            <translation>when</translation>
+        </message>
+        <message>
+            <source>Which</source>
+            <translation>哪个</translation>
+        </message>
+        <message>
+            <source>Only if</source>
+            <translation>仅当</translation>
+        </message>
+        <message>
+            <source>Add Event</source>
+            <translation>添加事件</translation>
+        </message>
+        <message>
+            <source>Choose an event first (or add one)</source>
+            <translation>请先选择一个事件 (或添加一个)</translation>
+        </message>
+        <message>
+            <source>Add Action</source>
+            <translation>添加动作</translation>
+        </message>
+        <message>
+            <source>Do</source>
+            <translation>执行</translation>
+        </message>
+        <message>
+            <source>Import Sound</source>
+            <translation>导入声音</translation>
+        </message>
+        <message>
+            <source>Import Picture</source>
+            <translation>导入图片</translation>
+        </message>
+        <message>
+            <source>Sounds (*.wav *.ogg *.mp3)</source>
+            <translation>声音 (*.wav *.ogg *.mp3)</translation>
+        </message>
+        <message>
+            <source>Pictures (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</source>
+            <translation>图片 (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>导入</translation>
+        </message>
+        <message>
+            <source>Could not copy %1</source>
+            <translation>无法复制 %1</translation>
+        </message>
+        <message>
+            <source>"%1" added; sprites and sounds can use it now</source>
+            <translation>已添加“%1”，精灵和声音现在可以使用它</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>播放</translation>
+        </message>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>此版本缺少游戏引擎运行时</translation>
+        </message>
+        <message>
+            <source>Could not read the asset %1</source>
+            <translation>无法读取资源 %1</translation>
+        </message>
+        <message>
+            <source>Export HTML5 Game</source>
+            <translation>导出 HTML5 游戏</translation>
+        </message>
+        <message>
+            <source>Web page (*.html)</source>
+            <translation>网页 (*.html)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>导出</translation>
+        </message>
+        <message>
+            <source>Exported %1: open it in any browser</source>
+            <translation>已导出 %1：可在任意浏览器中打开</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>扩展所做的更改</translation>
+        </message>
+        <message>
+            <source>▶ Play Game</source>
+            <translation>▶ 运行游戏</translation>
+        </message>
+        <message>
+            <source>Pick an object in the scene or the list.
+Add ▸ puts new ones in; ▶ Play Game tries it.</source>
+            <translation>在场景或列表中选取一个对象。
+添加 ▸ 放入新对象；▶ 运行游戏 试玩。</translation>
         </message>
     </context>
     <context>
@@ -20489,6 +23454,34 @@ alice@example.com, bob@test.com
             <source>Shrink when crowded</source>
             <translation>拥挤时缩小</translation>
         </message>
+        <message>
+            <source>Open Sound in the Audio Editor</source>
+            <translation>在音频编辑器中打开声音</translation>
+        </message>
+        <message>
+            <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Formats other than WAV need ffmpeg.</source>
+            <translation>声音文件 (WAV、MP3、FLAC、OGG…) 在波形和频谱编辑器中打开。关闭时在简易播放器中打开。WAV 以外的格式需要 ffmpeg。</translation>
+        </message>
+        <message>
+            <source>Office, 3D &amp; CAD</source>
+            <translation>办公、3D 和 CAD</translation>
+        </message>
+        <message>
+            <source>Edit Documents, Sheets, Slides, 3D and CAD</source>
+            <translation>编辑文档、表格、幻灯片、3D 和 CAD</translation>
+        </message>
+        <message>
+            <source>Word, Excel, PowerPoint, Hancom, OpenDocument, 3D model and CAD files open in Designer Studio's editors. Off: they open read-only in the viewers.</source>
+            <translation>Word、Excel、PowerPoint、韩文 (Hancom)、OpenDocument、3D 模型和 CAD 文件在设计工作室的编辑器中打开。关闭时在查看器中以只读方式打开。</translation>
+        </message>
+        <message>
+            <source>DWG Converter</source>
+            <translation>DWG 转换器</translation>
+        </message>
+        <message>
+            <source>Path of the ODA File Converter or LibreDWG's dwg2dxf, used to open and save DWG drawings. Empty looks for them on the PATH and in the usual install folders.</source>
+            <translation>用于打开和保存 DWG 图纸的 ODA File Converter 或 LibreDWG dwg2dxf 的路径。留空则在 PATH 和常用安装文件夹中查找。</translation>
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -20607,6 +23600,517 @@ alice@example.com, bob@test.com
         </message>
     </context>
     <context>
+        <name>SheetEditor</name>
+        <message>
+            <source>Cell or range: type B7 or A1:C9 and press Enter</source>
+            <translation>单元格或区域：输入 B7 或 A1:C9 后按 Enter</translation>
+        </message>
+        <message>
+            <source>Insert a function</source>
+            <translation>插入函数</translation>
+        </message>
+        <message>
+            <source>Value or formula (=SUM(A1:A9))</source>
+            <translation>值或公式 (=SUM(A1:A9))</translation>
+        </message>
+        <message>
+            <source>New sheet</source>
+            <translation>新工作表</translation>
+        </message>
+        <message>
+            <source>New Sheet</source>
+            <translation>新建工作表</translation>
+        </message>
+        <message>
+            <source>Move Sheet</source>
+            <translation>移动工作表</translation>
+        </message>
+        <message>
+            <source>Rename Sheet</source>
+            <translation>重命名工作表</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名称</translation>
+        </message>
+        <message>
+            <source>Rename…</source>
+            <translation>重命名…</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>复制一份</translation>
+        </message>
+        <message>
+            <source>Duplicate Sheet</source>
+            <translation>复制工作表</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>删除</translation>
+        </message>
+        <message>
+            <source>Delete Sheet</source>
+            <translation>删除工作表</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>剪切</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>复制</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>粘贴</translation>
+        </message>
+        <message>
+            <source>Insert Row</source>
+            <translation>插入行</translation>
+        </message>
+        <message>
+            <source>Insert Column</source>
+            <translation>插入列</translation>
+        </message>
+        <message>
+            <source>Delete Row</source>
+            <translation>删除行</translation>
+        </message>
+        <message>
+            <source>Delete Column</source>
+            <translation>删除列</translation>
+        </message>
+        <message>
+            <source>Clear Contents</source>
+            <translation>清除内容</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>清除</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>保存 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>导出</translation>
+        </message>
+        <message>
+            <source>Save a copy as XLSX, CSV, TSV or PDF</source>
+            <translation>另存副本为 XLSX、CSV、TSV 或 PDF</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>撤销 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>重做 (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Bold (Ctrl+B)</source>
+            <translation>加粗 (Ctrl+B)</translation>
+        </message>
+        <message>
+            <source>Italic (Ctrl+I)</source>
+            <translation>倾斜 (Ctrl+I)</translation>
+        </message>
+        <message>
+            <source>Underline (Ctrl+U)</source>
+            <translation>下划线 (Ctrl+U)</translation>
+        </message>
+        <message>
+            <source>Color</source>
+            <translation>颜色</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>文字颜色</translation>
+        </message>
+        <message>
+            <source>Text Colour</source>
+            <translation>文字颜色</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>填充</translation>
+        </message>
+        <message>
+            <source>Cell colour (cancel for none)</source>
+            <translation>单元格颜色 (取消则无)</translation>
+        </message>
+        <message>
+            <source>Cell Colour</source>
+            <translation>单元格颜色</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>边框</translation>
+        </message>
+        <message>
+            <source>Thin borders around the cells (again to remove)</source>
+            <translation>单元格周围的细边框 (再按一次移除)</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>对齐</translation>
+        </message>
+        <message>
+            <source>Horizontal and vertical alignment, wrapping</source>
+            <translation>水平和垂直对齐、换行</translation>
+        </message>
+        <message>
+            <source>General</source>
+            <translation>常规</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>左侧</translation>
+        </message>
+        <message>
+            <source>Centre</source>
+            <translation>居中</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>右侧</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>顶部</translation>
+        </message>
+        <message>
+            <source>Middle</source>
+            <translation>中部</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>底部</translation>
+        </message>
+        <message>
+            <source>Wrap Text</source>
+            <translation>自动换行</translation>
+        </message>
+        <message>
+            <source>Merge Cells</source>
+            <translation>合并单元格</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>合并</translation>
+        </message>
+        <message>
+            <source>Unmerge Cells</source>
+            <translation>取消合并单元格</translation>
+        </message>
+        <message>
+            <source>Unmerge</source>
+            <translation>取消合并</translation>
+        </message>
+        <message>
+            <source>Number format (type your own, like 0.0"kg")</source>
+            <translation>数字格式 (可自行输入，如 0.0"kg")</translation>
+        </message>
+        <message>
+            <source>Fewer decimals</source>
+            <translation>减少小数位数</translation>
+        </message>
+        <message>
+            <source>More decimals</source>
+            <translation>增加小数位数</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>单元格</translation>
+        </message>
+        <message>
+            <source>Rows, columns, fill</source>
+            <translation>行、列、填充</translation>
+        </message>
+        <message>
+            <source>Insert Row Above</source>
+            <translation>在上方插入行</translation>
+        </message>
+        <message>
+            <source>Insert Column Left</source>
+            <translation>在左侧插入列</translation>
+        </message>
+        <message>
+            <source>Delete Rows</source>
+            <translation>删除行</translation>
+        </message>
+        <message>
+            <source>Delete Columns</source>
+            <translation>删除列</translation>
+        </message>
+        <message>
+            <source>Fill Down (Ctrl+D)</source>
+            <translation>向下填充 (Ctrl+D)</translation>
+        </message>
+        <message>
+            <source>Fill Right (Ctrl+R)</source>
+            <translation>向右填充 (Ctrl+R)</translation>
+        </message>
+        <message>
+            <source>Fill Series</source>
+            <translation>填充序列</translation>
+        </message>
+        <message>
+            <source>Column Width…</source>
+            <translation>列宽…</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>宽度</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Column Width</source>
+            <translation>列宽</translation>
+        </message>
+        <message>
+            <source>Freeze Panes Here</source>
+            <translation>在此冻结窗格</translation>
+        </message>
+        <message>
+            <source>Freeze Panes</source>
+            <translation>冻结窗格</translation>
+        </message>
+        <message>
+            <source>Panes are frozen in the saved file at %1 (the grid here scrolls as a whole)</source>
+            <translation>已保存文件中的窗格冻结于 %1 (此处网格整体滚动)</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>数据</translation>
+        </message>
+        <message>
+            <source>Sum, sort, filter, find</source>
+            <translation>求和、排序、筛选、查找</translation>
+        </message>
+        <message>
+            <source>AutoSum (Alt+=)</source>
+            <translation>自动求和 (Alt+=)</translation>
+        </message>
+        <message>
+            <source>Average</source>
+            <translation>平均值</translation>
+        </message>
+        <message>
+            <source>Count</source>
+            <translation>计数</translation>
+        </message>
+        <message>
+            <source>Maximum</source>
+            <translation>最大值</translation>
+        </message>
+        <message>
+            <source>Minimum</source>
+            <translation>最小值</translation>
+        </message>
+        <message>
+            <source>Sort A → Z</source>
+            <translation>升序排序</translation>
+        </message>
+        <message>
+            <source>Sort Z → A</source>
+            <translation>降序排序</translation>
+        </message>
+        <message>
+            <source>Filter…</source>
+            <translation>筛选…</translation>
+        </message>
+        <message>
+            <source>Show All Rows</source>
+            <translation>显示所有行</translation>
+        </message>
+        <message>
+            <source>Find and Replace… (Ctrl+F)</source>
+            <translation>查找和替换… (Ctrl+F)</translation>
+        </message>
+        <message>
+            <source>Chart</source>
+            <translation>图表</translation>
+        </message>
+        <message>
+            <source>A chart of the selected cells</source>
+            <translation>所选单元格的图表</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>无法打开 %1：%2</translation>
+        </message>
+        <message>
+            <source>RYTE cannot write .%1 files: saving asks for a new file (XLSX keeps the most).</source>
+            <translation>RYTE 无法写入 .%1 文件：保存时会要求新文件 (XLSX 保留最多内容)。</translation>
+        </message>
+        <message>
+            <source>Edit %1</source>
+            <translation>编辑 %1</translation>
+        </message>
+        <message>
+            <source>Format</source>
+            <translation>格式</translation>
+        </message>
+        <message>
+            <source>Count: %1</source>
+            <translation>计数：%1</translation>
+        </message>
+        <message>
+            <source>Sum: %1</source>
+            <translation>求和：%1</translation>
+        </message>
+        <message>
+            <source>Average: %1</source>
+            <translation>平均值：%1</translation>
+        </message>
+        <message>
+            <source>Save Workbook</source>
+            <translation>保存工作簿</translation>
+        </message>
+        <message>
+            <source>Excel Workbook (*.xlsx);;CSV (*.csv)</source>
+            <translation>Excel 工作簿 (*.xlsx);;CSV (*.csv)</translation>
+        </message>
+        <message>
+            <source>Export Workbook</source>
+            <translation>导出工作簿</translation>
+        </message>
+        <message>
+            <source>Excel Workbook (*.xlsx);;CSV, this sheet (*.csv);;TSV, this sheet (*.tsv);;HTML table, this sheet (*.html)</source>
+            <translation>Excel 工作簿 (*.xlsx);;CSV，此工作表 (*.csv);;TSV，此工作表 (*.tsv);;HTML 表格，此工作表 (*.html)</translation>
+        </message>
+        <message>
+            <source>Fill Down</source>
+            <translation>向下填充</translation>
+        </message>
+        <message>
+            <source>Fill Right</source>
+            <translation>向右填充</translation>
+        </message>
+        <message>
+            <source>AutoSum</source>
+            <translation>自动求和</translation>
+        </message>
+        <message>
+            <source>Insert Rows</source>
+            <translation>插入行</translation>
+        </message>
+        <message>
+            <source>Insert Columns</source>
+            <translation>插入列</translation>
+        </message>
+        <message>
+            <source>Filter</source>
+            <translation>筛选</translation>
+        </message>
+        <message>
+            <source>&gt;100, &lt;&gt;done, Seoul*, or a value</source>
+            <translation>&gt;100、&lt;&gt;完成、北京*，或一个值</translation>
+        </message>
+        <message>
+            <source>The first row is a header</source>
+            <translation>第一行是标题</translation>
+        </message>
+        <message>
+            <source>No header row</source>
+            <translation>无标题行</translation>
+        </message>
+        <message>
+            <source>Column</source>
+            <translation>列</translation>
+        </message>
+        <message>
+            <source>Show rows where</source>
+            <translation>显示满足条件的行</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n row(s) hidden by the filter</source>
+            <translation>
+                <numerusform>筛选隐藏了 %n 行</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Select the cells to chart first (labels in the first column or row)</source>
+            <translation>请先选择要制图的单元格 (标签在第一列或第一行)</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>列</translation>
+        </message>
+        <message>
+            <source>Lines</source>
+            <translation>行</translation>
+        </message>
+        <message>
+            <source>Pie</source>
+            <translation>饼图</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>条形图</translation>
+        </message>
+        <message>
+            <source>Chart title</source>
+            <translation>图表标题</translation>
+        </message>
+        <message>
+            <source>Save as PNG…</source>
+            <translation>另存为 PNG…</translation>
+        </message>
+        <message>
+            <source>Save Chart</source>
+            <translation>保存图表</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>PNG 图像 (*.png)</translation>
+        </message>
+        <message>
+            <source>Find and Replace</source>
+            <translation>查找和替换</translation>
+        </message>
+        <message>
+            <source>Find</source>
+            <translation>查找</translation>
+        </message>
+        <message>
+            <source>Replace with</source>
+            <translation>替换为</translation>
+        </message>
+        <message>
+            <source>Find Next</source>
+            <translation>查找下一个</translation>
+        </message>
+        <message>
+            <source>Replace All</source>
+            <translation>全部替换</translation>
+        </message>
+        <message>
+            <source>"%1" was not found</source>
+            <translation>未找到“%1”</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replaced in %n cell(s)</source>
+            <translation>
+                <numerusform>已在 %n 个单元格中替换</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>扩展所做的更改</translation>
+        </message>
+    </context>
+    <context>
         <name>SimpleTerminal</name>
         <message>
             <source>Stop (Ctrl+C)</source>
@@ -20639,6 +24143,423 @@ alice@example.com, bob@test.com
         <message>
             <source>Failed to start: %1</source>
             <translation>启动失败：%1</translation>
+        </message>
+    </context>
+    <context>
+        <name>SlideEditor</name>
+        <message>
+            <source>Edit Text</source>
+            <translation>编辑文本</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>移动</translation>
+        </message>
+        <message>
+            <source>Resize</source>
+            <translation>调整大小</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>删除</translation>
+        </message>
+        <message>
+            <source>Title Slide</source>
+            <translation>标题幻灯片</translation>
+        </message>
+        <message>
+            <source>Title and Content</source>
+            <translation>标题和内容</translation>
+        </message>
+        <message>
+            <source>Section Header</source>
+            <translation>节标题</translation>
+        </message>
+        <message>
+            <source>Two Columns</source>
+            <translation>两栏</translation>
+        </message>
+        <message>
+            <source>Blank</source>
+            <translation>空白</translation>
+        </message>
+        <message>
+            <source>Rectangle</source>
+            <translation>矩形</translation>
+        </message>
+        <message>
+            <source>Rounded Rectangle</source>
+            <translation>圆角矩形</translation>
+        </message>
+        <message>
+            <source>Ellipse</source>
+            <translation>椭圆</translation>
+        </message>
+        <message>
+            <source>Triangle</source>
+            <translation>三角波</translation>
+        </message>
+        <message>
+            <source>Diamond</source>
+            <translation>菱形</translation>
+        </message>
+        <message>
+            <source>Hexagon</source>
+            <translation>六边形</translation>
+        </message>
+        <message>
+            <source>Arrow</source>
+            <translation>箭头</translation>
+        </message>
+        <message>
+            <source>Star</source>
+            <translation>星形</translation>
+        </message>
+        <message>
+            <source>Line</source>
+            <translation>线条</translation>
+        </message>
+        <message>
+            <source>Light</source>
+            <translation>细体</translation>
+        </message>
+        <message>
+            <source>Dark</source>
+            <translation>深色</translation>
+        </message>
+        <message>
+            <source>Ocean</source>
+            <translation>海洋</translation>
+        </message>
+        <message>
+            <source>Forest</source>
+            <translation>森林</translation>
+        </message>
+        <message>
+            <source>Sunset</source>
+            <translation>日落</translation>
+        </message>
+        <message>
+            <source>Monochrome</source>
+            <translation>单色</translation>
+        </message>
+        <message>
+            <source>Speaker notes</source>
+            <translation>演讲者备注</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source> pt</source>
+            <translation> pt</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>无</translation>
+        </message>
+        <message>
+            <source>Fade</source>
+            <translation>淡化</translation>
+        </message>
+        <message>
+            <source>Push</source>
+            <translation>推送</translation>
+        </message>
+        <message>
+            <source>Wipe</source>
+            <translation>擦除</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>宽度</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>高度</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>旋转</translation>
+        </message>
+        <message>
+            <source>Text size</source>
+            <translation>文字大小</translation>
+        </message>
+        <message>
+            <source>Fill Colour…</source>
+            <translation>填充颜色…</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>填充</translation>
+        </message>
+        <message>
+            <source>Line Colour…</source>
+            <translation>线条颜色…</translation>
+        </message>
+        <message>
+            <source>Text Colour…</source>
+            <translation>文字颜色…</translation>
+        </message>
+        <message>
+            <source>Text Colour</source>
+            <translation>文字颜色</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>粗体</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>左侧</translation>
+        </message>
+        <message>
+            <source>Centre</source>
+            <translation>居中</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>右侧</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>对齐</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>顶部</translation>
+        </message>
+        <message>
+            <source>Middle</source>
+            <translation>中部</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>底部</translation>
+        </message>
+        <message>
+            <source>Vertical</source>
+            <translation>垂直</translation>
+        </message>
+        <message>
+            <source>Bring to Front</source>
+            <translation>置于顶层</translation>
+        </message>
+        <message>
+            <source>Send to Back</source>
+            <translation>置于底层</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>复制一份</translation>
+        </message>
+        <message>
+            <source>Transition</source>
+            <translation>切换效果</translation>
+        </message>
+        <message>
+            <source>Position</source>
+            <translation>位置</translation>
+        </message>
+        <message>
+            <source>Text Size</source>
+            <translation>文字大小</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>备注</translation>
+        </message>
+        <message>
+            <source>Move Slide</source>
+            <translation>移动幻灯片</translation>
+        </message>
+        <message>
+            <source>New Slide: %1</source>
+            <translation>新建幻灯片：%1</translation>
+        </message>
+        <message>
+            <source>Duplicate Slide</source>
+            <translation>复制幻灯片</translation>
+        </message>
+        <message>
+            <source>Delete Slide</source>
+            <translation>删除幻灯片</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>保存 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>导出</translation>
+        </message>
+        <message>
+            <source>PDF, pictures, outline</source>
+            <translation>PDF、图片、大纲</translation>
+        </message>
+        <message>
+            <source>PDF…</source>
+            <translation>PDF…</translation>
+        </message>
+        <message>
+            <source>Export PDF</source>
+            <translation>导出 PDF</translation>
+        </message>
+        <message>
+            <source>PDF (*.pdf)</source>
+            <translation>PDF (*.pdf)</translation>
+        </message>
+        <message>
+            <source>Slides as PNG Pictures…</source>
+            <translation>幻灯片导出为 PNG 图片…</translation>
+        </message>
+        <message>
+            <source>Outline as Markdown…</source>
+            <translation>大纲导出为 Markdown…</translation>
+        </message>
+        <message>
+            <source>Export Outline</source>
+            <translation>导出大纲</translation>
+        </message>
+        <message>
+            <source>Markdown (*.md)</source>
+            <translation>Markdown (*.md)</translation>
+        </message>
+        <message>
+            <source>PowerPoint (.pptx)…</source>
+            <translation>PowerPoint (.pptx)…</translation>
+        </message>
+        <message>
+            <source>Export PowerPoint</source>
+            <translation>导出 PowerPoint</translation>
+        </message>
+        <message>
+            <source>PowerPoint (*.pptx)</source>
+            <translation>PowerPoint (*.pptx)</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>撤销 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>重做 (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>New Slide</source>
+            <translation>新建幻灯片</translation>
+        </message>
+        <message>
+            <source>A new slide after this one (Ctrl+M)</source>
+            <translation>在此幻灯片后新建幻灯片 (Ctrl+M)</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>文本</translation>
+        </message>
+        <message>
+            <source>A text box</source>
+            <translation>文本框</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>形状</translation>
+        </message>
+        <message>
+            <source>Rectangles, ellipses, arrows…</source>
+            <translation>矩形、椭圆、箭头…</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>图片</translation>
+        </message>
+        <message>
+            <source>Insert a picture</source>
+            <translation>插入图片</translation>
+        </message>
+        <message>
+            <source>Insert Picture</source>
+            <translation>插入图片</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.jpeg *.gif *.bmp *.webp)</source>
+            <translation>图像 (*.png *.jpg *.jpeg *.gif *.bmp *.webp)</translation>
+        </message>
+        <message>
+            <source>The picture could not be read</source>
+            <translation>无法读取图片</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>背景</translation>
+        </message>
+        <message>
+            <source>This slide's background colour</source>
+            <translation>此幻灯片的背景颜色</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>主题</translation>
+        </message>
+        <message>
+            <source>Colours for every slide</source>
+            <translation>所有幻灯片的颜色</translation>
+        </message>
+        <message>
+            <source>▶ Present</source>
+            <translation>▶ 放映</translation>
+        </message>
+        <message>
+            <source>Slide show from the start (F5); Shift+F5 from this slide</source>
+            <translation>从头开始放映 (F5)；Shift+F5 从此幻灯片开始</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>无法打开 %1：%2</translation>
+        </message>
+        <message>
+            <source>RYTE cannot write .%1 files: saving asks for a new file (PPTX keeps the most).</source>
+            <translation>RYTE 无法写入 .%1 文件：保存时会要求新文件 (PPTX 保留最多内容)。</translation>
+        </message>
+        <message>
+            <source>Slide %1 of %2</source>
+            <translation>幻灯片 %1 / %2</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>插入</translation>
+        </message>
+        <message>
+            <source>Export Slides as Pictures</source>
+            <translation>将幻灯片导出为图片</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n slide(s) saved as pictures</source>
+            <translation>
+                <numerusform>已将 %n 张幻灯片保存为图片</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Save Presentation</source>
+            <translation>保存演示文稿</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>扩展所做的更改</translation>
         </message>
     </context>
     <context>
@@ -23052,6 +26973,495 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
         <message>
             <source>Could not save %1: %2</source>
             <translation>无法保存 %1：%2</translation>
+        </message>
+        <message>
+            <source>Run App</source>
+            <translation>运行应用</translation>
+        </message>
+        <message>
+            <source>App Window</source>
+            <translation>应用窗口</translation>
+        </message>
+        <message>
+            <source>Frameless (the app draws its own window)</source>
+            <translation>无边框 (应用自行绘制窗口)</translation>
+        </message>
+        <message>
+            <source>Own title bar with close and minimise (frameless)</source>
+            <translation>带关闭和最小化的自有标题栏 (无边框)</translation>
+        </message>
+        <message>
+            <source>Resizable</source>
+            <translation>可调整大小</translation>
+        </message>
+        <message>
+            <source>Always on top</source>
+            <translation>总在最前</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Window opacity</source>
+            <translation>窗口不透明度</translation>
+        </message>
+        <message>
+            <source>Title bar colour</source>
+            <translation>标题栏颜色</translation>
+        </message>
+        <message>
+            <source>Title text colour</source>
+            <translation>标题文字颜色</translation>
+        </message>
+        <message>
+            <source>App Script</source>
+            <translation>应用脚本</translation>
+        </message>
+        <message>
+            <source>JavaScript run when the app starts. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</source>
+            <translation>应用启动时运行的 JavaScript。app.text("name")、app.setText("name", "…")、app.value("input")、app.show/hide("name")、app.setColor/setBackground("name", "#hex")、app.navigate("screen")、app.message("…")、app.setTitle("…")、app.close()、app.vars。</translation>
+        </message>
+        <message>
+            <source>Click Script</source>
+            <translation>点击脚本</translation>
+        </message>
+        <message>
+            <source>Select an element first</source>
+            <translation>请先选择一个元素</translation>
+        </message>
+        <message>
+            <source>Click Script: %1</source>
+            <translation>点击脚本：%1</translation>
+        </message>
+        <message>
+            <source>JavaScript run when this element is clicked in the running app; `self` is its name. Example: app.setText("result", app.value("name") + "!")</source>
+            <translation>在运行的应用中点击此元素时运行的 JavaScript；`self` 是其名称。例：app.setText("result", app.value("name") + "!")</translation>
+        </message>
+    </context>
+    <context>
+        <name>VideoEditor</name>
+        <message>
+            <source>Track</source>
+            <translation>轨道</translation>
+        </message>
+        <message>
+            <source>Move Clip</source>
+            <translation>移动片段</translation>
+        </message>
+        <message>
+            <source>Trim Clip</source>
+            <translation>修剪片段</translation>
+        </message>
+        <message>
+            <source>Close Gap Here</source>
+            <translation>闭合此处间隙</translation>
+        </message>
+        <message>
+            <source>Close Gap</source>
+            <translation>闭合间隙</translation>
+        </message>
+        <message>
+            <source>Add Marker</source>
+            <translation>添加标记</translation>
+        </message>
+        <message>
+            <source>Marker</source>
+            <translation>标记</translation>
+        </message>
+        <message>
+            <source>Media (double-click to add at the playhead)</source>
+            <translation>媒体 (双击以添加到播放头处)</translation>
+        </message>
+        <message>
+            <source>Import…</source>
+            <translation>导入…</translation>
+        </message>
+        <message>
+            <source>Start (Home)</source>
+            <translation>开头 (Home)</translation>
+        </message>
+        <message>
+            <source>One frame back (←)</source>
+            <translation>后退一帧 (←)</translation>
+        </message>
+        <message>
+            <source>▶ Play</source>
+            <translation>▶ 播放</translation>
+        </message>
+        <message>
+            <source>Render a quick preview from the playhead and play it</source>
+            <translation>从播放头渲染快速预览并播放</translation>
+        </message>
+        <message>
+            <source>One frame forward (→)</source>
+            <translation>前进一帧 (→)</translation>
+        </message>
+        <message>
+            <source>End (End)</source>
+            <translation>结束 (End)</translation>
+        </message>
+        <message>
+            <source> s</source>
+            <translation> 秒</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>黑白</translation>
+        </message>
+        <message>
+            <source>Mute its sound</source>
+            <translation>静音</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>开始</translation>
+        </message>
+        <message>
+            <source>Source in</source>
+            <translation>源入点</translation>
+        </message>
+        <message>
+            <source>Source out</source>
+            <translation>源出点</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>速度</translation>
+        </message>
+        <message>
+            <source>Volume</source>
+            <translation>音量</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>不透明度</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Scale</source>
+            <translation>缩放</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>旋转</translation>
+        </message>
+        <message>
+            <source>Fade in</source>
+            <translation>淡入</translation>
+        </message>
+        <message>
+            <source>Fade out</source>
+            <translation>淡出</translation>
+        </message>
+        <message>
+            <source>Brightness</source>
+            <translation>亮度</translation>
+        </message>
+        <message>
+            <source>Contrast</source>
+            <translation>对比度</translation>
+        </message>
+        <message>
+            <source>Saturation</source>
+            <translation>饱和度</translation>
+        </message>
+        <message>
+            <source>Blur</source>
+            <translation>模糊</translation>
+        </message>
+        <message>
+            <source>Title text</source>
+            <translation>标题文本</translation>
+        </message>
+        <message>
+            <source>Title size</source>
+            <translation>标题大小</translation>
+        </message>
+        <message>
+            <source>Colour…</source>
+            <translation>颜色…</translation>
+        </message>
+        <message>
+            <source>Title / card colour</source>
+            <translation>标题/色卡颜色</translation>
+        </message>
+        <message>
+            <source>Clip Properties</source>
+            <translation>片段属性</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>颜色</translation>
+        </message>
+        <message>
+            <source>Split</source>
+            <translation>拆分</translation>
+        </message>
+        <message>
+            <source>Delete Clip</source>
+            <translation>删除片段</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Save the project (Ctrl+S)</source>
+            <translation>保存项目 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>导出…</translation>
+        </message>
+        <message>
+            <source>Render MP4, WebM, GIF, MP3 or WAV</source>
+            <translation>渲染为 MP4、WebM、GIF、MP3 或 WAV</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>撤销 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>重做 (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Add video, sound and pictures to the media list</source>
+            <translation>将视频、声音和图片添加到媒体列表</translation>
+        </message>
+        <message>
+            <source>Title</source>
+            <translation>标题</translation>
+        </message>
+        <message>
+            <source>A text title at the playhead</source>
+            <translation>在播放头处加入文字标题</translation>
+        </message>
+        <message>
+            <source>Colour Card</source>
+            <translation>色卡</translation>
+        </message>
+        <message>
+            <source>A plain colour at the playhead</source>
+            <translation>在播放头处加入纯色</translation>
+        </message>
+        <message>
+            <source>Split (S)</source>
+            <translation>拆分 (S)</translation>
+        </message>
+        <message>
+            <source>Cut the selected clip at the playhead</source>
+            <translation>在播放头处切开所选片段</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>删除</translation>
+        </message>
+        <message>
+            <source>Remove the selected clip (Delete)</source>
+            <translation>移除所选片段 (Delete)</translation>
+        </message>
+        <message>
+            <source>Tracks</source>
+            <translation>轨道</translation>
+        </message>
+        <message>
+            <source>Add tracks</source>
+            <translation>添加轨道</translation>
+        </message>
+        <message>
+            <source>Add Video Track</source>
+            <translation>添加视频轨道</translation>
+        </message>
+        <message>
+            <source>Add Track</source>
+            <translation>添加轨道</translation>
+        </message>
+        <message>
+            <source>Add Audio Track</source>
+            <translation>添加音频轨道</translation>
+        </message>
+        <message>
+            <source>Project…</source>
+            <translation>项目…</translation>
+        </message>
+        <message>
+            <source>Frame size, frame rate, background</source>
+            <translation>画面尺寸、帧率、背景</translation>
+        </message>
+        <message>
+            <source>Zoom to Fit</source>
+            <translation>缩放以适应</translation>
+        </message>
+        <message>
+            <source>The whole timeline</source>
+            <translation>整个时间线</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>无法打开 %1：%2</translation>
+        </message>
+        <message>
+            <source>The video editor renders with ffmpeg, which was not found. Install it (it must be on PATH) to see frames and export.</source>
+            <translation>视频编辑器使用 ffmpeg 渲染，但未找到它。请安装 (必须在 PATH 中) 以查看画面和导出。</translation>
+        </message>
+        <message>
+            <source> (missing)</source>
+            <translation> (缺失)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n clip(s)</source>
+            <translation>
+                <numerusform>%n 个片段</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>length %1</source>
+            <translation>长度 %1</translation>
+        </message>
+        <message>
+            <source>Import Media</source>
+            <translation>导入媒体</translation>
+        </message>
+        <message>
+            <source>Media (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.flac *.ogg *.m4a *.aac *.png *.jpg *.jpeg *.gif *.webp *.bmp);;All files (*)</source>
+            <translation>媒体 (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.flac *.ogg *.m4a *.aac *.png *.jpg *.jpeg *.gif *.webp *.bmp);;所有文件 (*)</translation>
+        </message>
+        <message>
+            <source>ffmpeg is needed to read media files</source>
+            <translation>读取媒体文件需要 ffmpeg</translation>
+        </message>
+        <message>
+            <source>Add Clip</source>
+            <translation>添加片段</translation>
+        </message>
+        <message>
+            <source>Add Title</source>
+            <translation>添加标题</translation>
+        </message>
+        <message>
+            <source>Add Colour Card</source>
+            <translation>添加色卡</translation>
+        </message>
+        <message>
+            <source>ffmpeg not found</source>
+            <translation>未找到 ffmpeg</translation>
+        </message>
+        <message>
+            <source>Preparing the preview…</source>
+            <translation>正在准备预览…</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>预览</translation>
+        </message>
+        <message>
+            <source>Preview rendered to %1 (this build cannot play video)</source>
+            <translation>预览已渲染到 %1 (此版本无法播放视频)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>导出</translation>
+        </message>
+        <message>
+            <source>Exporting needs ffmpeg on PATH.</source>
+            <translation>导出需要 PATH 中有 ffmpeg。</translation>
+        </message>
+        <message>
+            <source>Export Video</source>
+            <translation>导出视频</translation>
+        </message>
+        <message>
+            <source>MP4 (H.264 + AAC)</source>
+            <translation>MP4 (H.264 + AAC)</translation>
+        </message>
+        <message>
+            <source>WebM (VP9 + Opus)</source>
+            <translation>WebM (VP9 + Opus)</translation>
+        </message>
+        <message>
+            <source>Animated GIF</source>
+            <translation>动画 GIF</translation>
+        </message>
+        <message>
+            <source>Sound only: MP3</source>
+            <translation>仅声音：MP3</translation>
+        </message>
+        <message>
+            <source>Sound only: WAV</source>
+            <translation>仅声音：WAV</translation>
+        </message>
+        <message>
+            <source>Project size (%1×%2)</source>
+            <translation>项目尺寸 (%1×%2)</translation>
+        </message>
+        <message>
+            <source>CRF: lower is better quality and a larger file (18–28 is usual)</source>
+            <translation>CRF：越低画质越好、文件越大 (常用 18–28)</translation>
+        </message>
+        <message>
+            <source>Format</source>
+            <translation>格式</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>大小</translation>
+        </message>
+        <message>
+            <source>Quality (CRF)</source>
+            <translation>质量 (CRF)</translation>
+        </message>
+        <message>
+            <source>Exporting %1…</source>
+            <translation>正在导出 %1…</translation>
+        </message>
+        <message>
+            <source>Exported %1</source>
+            <translation>已导出 %1</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>宽度</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>高度</translation>
+        </message>
+        <message>
+            <source>Frame rate</source>
+            <translation>帧率</translation>
+        </message>
+        <message>
+            <source> fps</source>
+            <translation> fps</translation>
+        </message>
+        <message>
+            <source>Project</source>
+            <translation>项目</translation>
+        </message>
+        <message>
+            <source>Project Settings</source>
+            <translation>项目设置</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>扩展所做的更改</translation>
         </message>
     </context>
     <context>

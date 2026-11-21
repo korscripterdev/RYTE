@@ -9,7 +9,8 @@
 // Reading office files for the Designer Studio's document viewer: Word (.docx), Hancom
 // (.hwpx, and .hwp 5.x when not encrypted), Excel (.xlsx) and PowerPoint (.pptx). Text,
 // headings, bold / italic / underline, lists and tables are kept; layout, images and
-// fonts are not. Everything is read-only; exports go to Markdown, HTML or CSV.
+// fonts are not. Editing lives in DocumentEditor, SheetEditor and SlideEditor (office/), which
+// read these models or the files directly and save DOCX, XLSX and PPTX.
 namespace Office {
 
 struct Run {
@@ -41,6 +42,8 @@ struct TextDocument {
 bool readDocx(const QString &path, TextDocument *doc, QString *error);
 bool readHwpx(const QString &path, TextDocument *doc, QString *error);
 bool readHwp(const QString &path, TextDocument *doc, QString *error);
+// Word 97–2003 (.doc): text and tables (formatting is not read).
+bool readDoc(const QString &path, TextDocument *doc, QString *error);
 QString toHtml(const TextDocument &doc);
 QString toMarkdown(const TextDocument &doc);
 
@@ -50,12 +53,16 @@ struct Sheet {
 	bool truncated = false;
 };
 bool readXlsx(const QString &path, QList<Sheet> *sheets, QString *error);
+// Excel 97–2003 (.xls, BIFF8): values and the last results of formulas.
+bool readXls(const QString &path, QList<Sheet> *sheets, QString *error);
 QString toCsv(const Sheet &sheet);
 
 struct Slide {
 	QStringList paragraphs;
 };
 bool readPptx(const QString &path, QList<Slide> *slides, QString *error);
+// PowerPoint 97–2003 (.ppt): the text of each slide.
+bool readPpt(const QString &path, QList<Slide> *slides, QString *error);
 QString slidesToMarkdown(const QList<Slide> &slides);
 
 // The OLE compound file container of .hwp, .doc, .xls…: its streams by path ("BodyText/Section0").

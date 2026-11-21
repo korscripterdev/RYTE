@@ -131,6 +131,12 @@ private:
 	void runAiCli(const QString &name);
 	void rebuildExtensionContributions();
 	bool handleExtensionRequest(const QString &method, const QJsonObject &params, const ExtensionReply &reply);
+	// ryte/studio/* (MainWindowStudioApi.cpp): false when the method is not one of them.
+	bool handleStudioRequest(const QString &method, const QJsonObject &params, const ExtensionReply &reply);
+	void notifyStudioChanged(EditorTab *tab);
+	void runStudioExtensionTool();
+	void applyExtensionStyleSheets();
+	void pruneStudioExtensions();
 	void executeAnyCommand(const QString &command, const QJsonArray &args, const ExtensionReply &reply);
 	QJsonObject extensionEditorState(CodeEditorTab *tab) const;
 	CodeEditorTab *codeTabForPath(const QString &path) const;

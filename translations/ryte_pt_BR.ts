@@ -902,6 +902,17 @@ Desfazer mesmo assim?</translation>
         </message>
     </context>
     <context>
+        <name>AppRunner</name>
+        <message>
+            <source>The screen "%1" could not be opened</source>
+            <translation>Não foi possível abrir a tela "%1"</translation>
+        </message>
+        <message>
+            <source>Script error in %1: %2</source>
+            <translation>Erro de script em %1: %2</translation>
+        </message>
+    </context>
+    <context>
         <name>AssetCheck</name>
         <message>
             <source>Image is %1, over the %2 recommended for mobile and the web</source>
@@ -934,6 +945,638 @@ Desfazer mesmo assim?</translation>
         <message>
             <source>%1: %2×%3, %4 → %5×%6, %7 (original kept in %8)</source>
             <translation>%1: %2×%3, %4 → %5×%6, %7 (original guardado em %8)</translation>
+        </message>
+    </context>
+    <context>
+        <name>AudioEditor</name>
+        <message>
+            <source>No sound output device</source>
+            <translation>Nenhum dispositivo de saída de som</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no sound playback (Qt Multimedia)</source>
+            <translation>Esta versão do RYTE não reproduz som (Qt Multimedia)</translation>
+        </message>
+        <message>
+            <source>No sound yet: record, generate a tone or paste</source>
+            <translation>Ainda não há som: grave, gere um tom ou cole</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>Recortar</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>Colar</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Excluir</translation>
+        </message>
+        <message>
+            <source>Marker %1</source>
+            <translation>Marcador %1</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Salvar</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>Salvar (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Exportar</translation>
+        </message>
+        <message>
+            <source>WAV, MP3, FLAC, OGG, M4A…</source>
+            <translation>WAV, MP3, FLAC, OGG, M4A…</translation>
+        </message>
+        <message>
+            <source>Export Sound</source>
+            <translation>Exportar som</translation>
+        </message>
+        <message>
+            <source>WAV 16-bit (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;Opus (*.opus);;AAC (*.m4a)</source>
+            <translation>WAV 16 bits (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;Opus (*.opus);;AAC (*.m4a)</translation>
+        </message>
+        <message>
+            <source>▶ Play</source>
+            <translation>▶ Reproduzir</translation>
+        </message>
+        <message>
+            <source>Play the selection, or from the playhead (Space)</source>
+            <translation>Reproduzir a seleção, ou a partir da agulha (Espaço)</translation>
+        </message>
+        <message>
+            <source>■ Stop</source>
+            <translation>■ Parar</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Parar</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>Repetir</translation>
+        </message>
+        <message>
+            <source>Repeat the selection</source>
+            <translation>Repetir a seleção</translation>
+        </message>
+        <message>
+            <source>● Record</source>
+            <translation>● Gravar</translation>
+        </message>
+        <message>
+            <source>Record from the microphone at the playhead (click again to stop)</source>
+            <translation>Gravar do microfone na agulha (clique de novo para parar)</translation>
+        </message>
+        <message>
+            <source>Edit</source>
+            <translation>Editar</translation>
+        </message>
+        <message>
+            <source>Cut, paste, trim, silence</source>
+            <translation>Recortar, colar, aparar, silêncio</translation>
+        </message>
+        <message>
+            <source>Trim to Selection</source>
+            <translation>Aparar para a seleção</translation>
+        </message>
+        <message>
+            <source>Trim</source>
+            <translation>Cortar</translation>
+        </message>
+        <message>
+            <source>Mix Paste</source>
+            <translation>Colar mixando</translation>
+        </message>
+        <message>
+            <source>Silence</source>
+            <translation>Silêncio</translation>
+        </message>
+        <message>
+            <source>Insert Silence…</source>
+            <translation>Inserir silêncio…</translation>
+        </message>
+        <message>
+            <source>Insert Silence</source>
+            <translation>Inserir silêncio</translation>
+        </message>
+        <message>
+            <source>Seconds</source>
+            <translation>Segundos</translation>
+        </message>
+        <message>
+            <source>Add Marker (M)</source>
+            <translation>Adicionar marcador (M)</translation>
+        </message>
+        <message>
+            <source>Clear Markers</source>
+            <translation>Limpar marcadores</translation>
+        </message>
+        <message>
+            <source>Effects</source>
+            <translation>Efeitos</translation>
+        </message>
+        <message>
+            <source>Applied to the selection, or to everything</source>
+            <translation>Aplicado à seleção, ou a tudo</translation>
+        </message>
+        <message>
+            <source>Amplify…</source>
+            <translation>Amplificar…</translation>
+        </message>
+        <message>
+            <source>Amplify</source>
+            <translation>Amplificar</translation>
+        </message>
+        <message>
+            <source>Gain (dB)</source>
+            <translation>Ganho (dB)</translation>
+        </message>
+        <message>
+            <source>Normalize…</source>
+            <translation>Normalizar…</translation>
+        </message>
+        <message>
+            <source>Normalize</source>
+            <translation>Normalizar</translation>
+        </message>
+        <message>
+            <source>Peak level (dBFS)</source>
+            <translation>Nível de pico (dBFS)</translation>
+        </message>
+        <message>
+            <source>Use loudness (RMS) instead of peak: 1 = yes</source>
+            <translation>Usar loudness (RMS) em vez de pico: 1 = sim</translation>
+        </message>
+        <message>
+            <source>Fade In</source>
+            <translation>Fade in</translation>
+        </message>
+        <message>
+            <source>Fade Out</source>
+            <translation>Fade out</translation>
+        </message>
+        <message>
+            <source>Reverse</source>
+            <translation>Inverter</translation>
+        </message>
+        <message>
+            <source>Invert</source>
+            <translation>Inverter</translation>
+        </message>
+        <message>
+            <source>Remove DC Offset</source>
+            <translation>Remover offset DC</translation>
+        </message>
+        <message>
+            <source>Parametric EQ…</source>
+            <translation>EQ paramétrico…</translation>
+        </message>
+        <message>
+            <source>Compressor…</source>
+            <translation>Compressor…</translation>
+        </message>
+        <message>
+            <source>Compressor</source>
+            <translation>Compressor</translation>
+        </message>
+        <message>
+            <source>Threshold (dB)</source>
+            <translation>Limiar (dB)</translation>
+        </message>
+        <message>
+            <source>Ratio</source>
+            <translation>Razão</translation>
+        </message>
+        <message>
+            <source>Attack (ms)</source>
+            <translation>Ataque (ms)</translation>
+        </message>
+        <message>
+            <source>Release (ms)</source>
+            <translation>Liberação (ms)</translation>
+        </message>
+        <message>
+            <source>Make-up gain (dB)</source>
+            <translation>Ganho de compensação (dB)</translation>
+        </message>
+        <message>
+            <source>Knee (dB)</source>
+            <translation>Joelho (dB)</translation>
+        </message>
+        <message>
+            <source>Hard Limiter…</source>
+            <translation>Limitador rígido…</translation>
+        </message>
+        <message>
+            <source>Hard Limiter</source>
+            <translation>Limitador rígido</translation>
+        </message>
+        <message>
+            <source>Ceiling (dBFS)</source>
+            <translation>Teto (dBFS)</translation>
+        </message>
+        <message>
+            <source>Noise Gate…</source>
+            <translation>Noise gate…</translation>
+        </message>
+        <message>
+            <source>Noise Gate</source>
+            <translation>Noise gate</translation>
+        </message>
+        <message>
+            <source>Hold (ms)</source>
+            <translation>Retenção (ms)</translation>
+        </message>
+        <message>
+            <source>Capture Noise Print</source>
+            <translation>Capturar perfil de ruído</translation>
+        </message>
+        <message>
+            <source>Select a part that is only noise first</source>
+            <translation>Selecione primeiro uma parte que seja só ruído</translation>
+        </message>
+        <message>
+            <source>Noise print captured (%1)</source>
+            <translation>Perfil de ruído capturado (%1)</translation>
+        </message>
+        <message>
+            <source>Select at least 0.1 seconds of noise</source>
+            <translation>Selecione pelo menos 0,1 segundo de ruído</translation>
+        </message>
+        <message>
+            <source>Noise Reduction…</source>
+            <translation>Redução de ruído…</translation>
+        </message>
+        <message>
+            <source>Capture a noise print first (select only noise, then Effects › Capture Noise Print)</source>
+            <translation>Capture primeiro um perfil de ruído (selecione só ruído e depois Efeitos › Capturar perfil de ruído)</translation>
+        </message>
+        <message>
+            <source>Noise Reduction</source>
+            <translation>Redução de ruído</translation>
+        </message>
+        <message>
+            <source>Reduction (dB)</source>
+            <translation>Redução (dB)</translation>
+        </message>
+        <message>
+            <source>Sensitivity</source>
+            <translation>Sensibilidade</translation>
+        </message>
+        <message>
+            <source>Reverb…</source>
+            <translation>Reverb…</translation>
+        </message>
+        <message>
+            <source>Reverb</source>
+            <translation>Reverb</translation>
+        </message>
+        <message>
+            <source>Room size</source>
+            <translation>Tamanho da sala</translation>
+        </message>
+        <message>
+            <source>Damping</source>
+            <translation>Amortecimento</translation>
+        </message>
+        <message>
+            <source>Wet</source>
+            <translation>Molhado</translation>
+        </message>
+        <message>
+            <source>Dry</source>
+            <translation>Seco</translation>
+        </message>
+        <message>
+            <source>Stereo width</source>
+            <translation>Largura estéreo</translation>
+        </message>
+        <message>
+            <source>Echo…</source>
+            <translation>Eco…</translation>
+        </message>
+        <message>
+            <source>Echo</source>
+            <translation>Eco</translation>
+        </message>
+        <message>
+            <source>Delay (ms)</source>
+            <translation>Atraso (ms)</translation>
+        </message>
+        <message>
+            <source>Feedback</source>
+            <translation>Realimentação</translation>
+        </message>
+        <message>
+            <source>Mix</source>
+            <translation>Mixagem</translation>
+        </message>
+        <message>
+            <source>Change Speed…</source>
+            <translation>Alterar velocidade…</translation>
+        </message>
+        <message>
+            <source>Change Speed</source>
+            <translation>Alterar velocidade</translation>
+        </message>
+        <message>
+            <source>Speed (×, pitch follows)</source>
+            <translation>Velocidade (×, o tom acompanha)</translation>
+        </message>
+        <message>
+            <source>Stretch Time…</source>
+            <translation>Esticar tempo…</translation>
+        </message>
+        <message>
+            <source>Stretch Time</source>
+            <translation>Esticar tempo</translation>
+        </message>
+        <message>
+            <source>Length (×, pitch stays)</source>
+            <translation>Duração (×, o tom se mantém)</translation>
+        </message>
+        <message>
+            <source>Shift Pitch…</source>
+            <translation>Alterar tom…</translation>
+        </message>
+        <message>
+            <source>Shift Pitch</source>
+            <translation>Alterar tom</translation>
+        </message>
+        <message>
+            <source>Semitones (length stays)</source>
+            <translation>Semitons (a duração se mantém)</translation>
+        </message>
+        <message>
+            <source>Pan…</source>
+            <translation>Pan…</translation>
+        </message>
+        <message>
+            <source>Pan</source>
+            <translation>Pan</translation>
+        </message>
+        <message>
+            <source>Position (-1 left … 1 right)</source>
+            <translation>Posição (-1 esquerda … 1 direita)</translation>
+        </message>
+        <message>
+            <source>Convert to Mono</source>
+            <translation>Converter para mono</translation>
+        </message>
+        <message>
+            <source>Swap Channels</source>
+            <translation>Trocar canais</translation>
+        </message>
+        <message>
+            <source>Convert Sample Rate…</source>
+            <translation>Converter taxa de amostragem…</translation>
+        </message>
+        <message>
+            <source>Convert Sample Rate</source>
+            <translation>Converter taxa de amostragem</translation>
+        </message>
+        <message>
+            <source>New rate (Hz)</source>
+            <translation>Nova taxa (Hz)</translation>
+        </message>
+        <message>
+            <source>Generate</source>
+            <translation>Gerar</translation>
+        </message>
+        <message>
+            <source>Tones, noise, silence</source>
+            <translation>Tons, ruído, silêncio</translation>
+        </message>
+        <message>
+            <source>Tone or Noise…</source>
+            <translation>Tom ou ruído…</translation>
+        </message>
+        <message>
+            <source>Analyze</source>
+            <translation>Analisar</translation>
+        </message>
+        <message>
+            <source>Levels, loudness, frequencies</source>
+            <translation>Níveis, loudness, frequências</translation>
+        </message>
+        <message>
+            <source>Statistics and Loudness</source>
+            <translation>Estatísticas e loudness</translation>
+        </message>
+        <message>
+            <source>Frequency Analysis</source>
+            <translation>Análise de frequência</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>Exibir</translation>
+        </message>
+        <message>
+            <source>Zoom, waveform or spectrum</source>
+            <translation>Zoom, forma de onda ou espectro</translation>
+        </message>
+        <message>
+            <source>Zoom In</source>
+            <translation>Aumentar zoom</translation>
+        </message>
+        <message>
+            <source>Zoom Out</source>
+            <translation>Diminuir zoom</translation>
+        </message>
+        <message>
+            <source>Zoom to Selection</source>
+            <translation>Zoom na seleção</translation>
+        </message>
+        <message>
+            <source>Whole Sound</source>
+            <translation>Som inteiro</translation>
+        </message>
+        <message>
+            <source>Waveform / Spectral Frequency Display</source>
+            <translation>Forma de onda / exibição espectral</translation>
+        </message>
+        <message>
+            <source>New Sound</source>
+            <translation>Novo som</translation>
+        </message>
+        <message>
+            <source>Opening this format needs ffmpeg (install it and RYTE finds it on PATH); WAV files open without it.</source>
+            <translation>Abrir este formato requer o ffmpeg (instale e o RYTE o encontra no PATH); arquivos WAV abrem sem ele.</translation>
+        </message>
+        <message>
+            <source>The sound is too long to edit in memory</source>
+            <translation>O som é longo demais para editar na memória</translation>
+        </message>
+        <message>
+            <source>ffmpeg could not decode the file</source>
+            <translation>O ffmpeg não conseguiu decodificar o arquivo</translation>
+        </message>
+        <message>
+            <source>Saving .%1 needs ffmpeg; WAV saves without it.</source>
+            <translation>Salvar .%1 requer o ffmpeg; WAV salva sem ele.</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>Não foi possível gravar %1</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Não foi possível abrir %1: %2</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 Hz · %n channel(s)</source>
+            <translation>
+                <numerusform>%1 Hz · %n canal</numerusform>
+                <numerusform>%1 Hz · %n canais</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>length %1</source>
+            <translation>duração %1</translation>
+        </message>
+        <message>
+            <source>playhead %1</source>
+            <translation>agulha %1</translation>
+        </message>
+        <message>
+            <source>selection %1 – %2 (%3)</source>
+            <translation>seleção %1 – %2 (%3)</translation>
+        </message>
+        <message>
+            <source>Record</source>
+            <translation>Record</translation>
+        </message>
+        <message>
+            <source>Recorded %1</source>
+            <translation>Gravado %1</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>Nenhum microfone encontrado</translation>
+        </message>
+        <message>
+            <source>The microphone could not be opened (check the system's privacy settings)</source>
+            <translation>Não foi possível abrir o microfone (verifique as configurações de privacidade do sistema)</translation>
+        </message>
+        <message>
+            <source>Recording… click Record again to stop</source>
+            <translation>Gravando… clique em Gravar de novo para parar</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no sound recording (Qt Multimedia)</source>
+            <translation>Esta versão do RYTE não grava som (Qt Multimedia)</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Visualizar</translation>
+        </message>
+        <message>
+            <source>Parametric EQ</source>
+            <translation>EQ paramétrico</translation>
+        </message>
+        <message>
+            <source>Low shelf</source>
+            <translation>Prateleira baixa</translation>
+        </message>
+        <message>
+            <source>Peak</source>
+            <translation>Pico</translation>
+        </message>
+        <message>
+            <source>High shelf</source>
+            <translation>Prateleira alta</translation>
+        </message>
+        <message>
+            <source>Low pass</source>
+            <translation>Passa-baixa</translation>
+        </message>
+        <message>
+            <source>High pass</source>
+            <translation>Passa-alta</translation>
+        </message>
+        <message>
+            <source>Notch</source>
+            <translation>Notch</translation>
+        </message>
+        <message>
+            <source>Statistics</source>
+            <translation>Estatísticas</translation>
+        </message>
+        <message>
+            <source>Peak: %1 dBFS
+RMS: %2 dBFS
+Integrated loudness: %3 LUFS
+DC offset: %4 %
+Clipped samples: %5
+Length: %6</source>
+            <translation>Pico: %1 dBFS
+RMS: %2 dBFS
+Loudness integrada: %3 LUFS
+Offset DC: %4 %
+Amostras saturadas: %5
+Duração: %6</translation>
+        </message>
+        <message>
+            <source>Sine</source>
+            <translation>Senoide</translation>
+        </message>
+        <message>
+            <source>Square</source>
+            <translation>Quadrada</translation>
+        </message>
+        <message>
+            <source>Triangle</source>
+            <translation>Triangular</translation>
+        </message>
+        <message>
+            <source>Sawtooth</source>
+            <translation>Dente de serra</translation>
+        </message>
+        <message>
+            <source>White noise</source>
+            <translation>Ruído branco</translation>
+        </message>
+        <message>
+            <source>Pink noise</source>
+            <translation>Ruído rosa</translation>
+        </message>
+        <message>
+            <source> s</source>
+            <translation> s</translation>
+        </message>
+        <message>
+            <source>Waveform</source>
+            <translation>Forma de onda</translation>
+        </message>
+        <message>
+            <source>Frequency</source>
+            <translation>Frequência</translation>
+        </message>
+        <message>
+            <source>Level</source>
+            <translation>Nível</translation>
+        </message>
+        <message>
+            <source>Length</source>
+            <translation>Tamanho</translation>
+        </message>
+        <message>
+            <source>Save Sound</source>
+            <translation>Salvar som</translation>
+        </message>
+        <message>
+            <source>WAV (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;AAC (*.m4a)</source>
+            <translation>WAV (*.wav);;MP3 (*.mp3);;FLAC (*.flac);;OGG Vorbis (*.ogg);;AAC (*.m4a)</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>Alteração de extensão</translation>
         </message>
     </context>
     <context>
@@ -2275,6 +2918,855 @@ Desfazer mesmo assim?</translation>
         </message>
     </context>
     <context>
+        <name>DocumentEditor</name>
+        <message>
+            <source>Normal</source>
+            <translation>Normal</translation>
+        </message>
+        <message>
+            <source>Title</source>
+            <translation>Título</translation>
+        </message>
+        <message>
+            <source>Quote</source>
+            <translation>Citação</translation>
+        </message>
+        <message>
+            <source>Code</source>
+            <translation>Código</translation>
+        </message>
+        <message>
+            <source>Heading %1</source>
+            <translation>Título %1</translation>
+        </message>
+        <message>
+            <source>Find</source>
+            <translation>Localizar</translation>
+        </message>
+        <message>
+            <source>Replace with</source>
+            <translation>Substituir por</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Próximo</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>Anterior</translation>
+        </message>
+        <message>
+            <source>Replace</source>
+            <translation>Substituir</translation>
+        </message>
+        <message>
+            <source>Replace All</source>
+            <translation>Substituir tudo</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Salvar</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>Salvar (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Exportar</translation>
+        </message>
+        <message>
+            <source>Save a copy as another format</source>
+            <translation>Salvar uma cópia em outro formato</translation>
+        </message>
+        <message>
+            <source>Word Document (.docx)…</source>
+            <translation>Documento do Word (.docx)…</translation>
+        </message>
+        <message>
+            <source>PDF…</source>
+            <translation>PDF…</translation>
+        </message>
+        <message>
+            <source>Export PDF</source>
+            <translation>Exportar PDF</translation>
+        </message>
+        <message>
+            <source>PDF (*.pdf)</source>
+            <translation>PDF (*.pdf)</translation>
+        </message>
+        <message>
+            <source>Other Formats…</source>
+            <translation>Outros formatos…</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Desfazer (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>Refazer (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Paragraph style</source>
+            <translation>Estilo de parágrafo</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>Fonte</translation>
+        </message>
+        <message>
+            <source>Font size (points)</source>
+            <translation>Tamanho da fonte (pontos)</translation>
+        </message>
+        <message>
+            <source>Bold (Ctrl+B)</source>
+            <translation>Negrito (Ctrl+B)</translation>
+        </message>
+        <message>
+            <source>Italic (Ctrl+I)</source>
+            <translation>Itálico (Ctrl+I)</translation>
+        </message>
+        <message>
+            <source>Underline (Ctrl+U)</source>
+            <translation>Sublinhado (Ctrl+U)</translation>
+        </message>
+        <message>
+            <source>Strikethrough</source>
+            <translation>Tachado</translation>
+        </message>
+        <message>
+            <source>Color</source>
+            <translation>Cor</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Cor do texto</translation>
+        </message>
+        <message>
+            <source>Text Colour</source>
+            <translation>Cor do texto</translation>
+        </message>
+        <message>
+            <source>Highlight</source>
+            <translation>Realce</translation>
+        </message>
+        <message>
+            <source>Highlight colour (cancel to remove)</source>
+            <translation>Cor de realce (cancelar remove)</translation>
+        </message>
+        <message>
+            <source>Aa</source>
+            <translation>Aa</translation>
+        </message>
+        <message>
+            <source>More text formatting</source>
+            <translation>Mais formatação de texto</translation>
+        </message>
+        <message>
+            <source>Superscript</source>
+            <translation>Sobrescrito</translation>
+        </message>
+        <message>
+            <source>Subscript</source>
+            <translation>Subscrito</translation>
+        </message>
+        <message>
+            <source>UPPERCASE</source>
+            <translation>MAIÚSCULAS</translation>
+        </message>
+        <message>
+            <source>lowercase</source>
+            <translation>minúsculas</translation>
+        </message>
+        <message>
+            <source>Clear Formatting</source>
+            <translation>Limpar formatação</translation>
+        </message>
+        <message>
+            <source>Align left</source>
+            <translation>Alinhar à esquerda</translation>
+        </message>
+        <message>
+            <source>Centre</source>
+            <translation>Centro</translation>
+        </message>
+        <message>
+            <source>Align right</source>
+            <translation>Alinhar à direita</translation>
+        </message>
+        <message>
+            <source>Justify</source>
+            <translation>Justificar</translation>
+        </message>
+        <message>
+            <source>Lists</source>
+            <translation>Listas</translation>
+        </message>
+        <message>
+            <source>Bulleted and numbered lists</source>
+            <translation>Marcadores e numeração</translation>
+        </message>
+        <message>
+            <source>Bullets •</source>
+            <translation>Marcadores •</translation>
+        </message>
+        <message>
+            <source>Bullets ◦</source>
+            <translation>Marcadores ◦</translation>
+        </message>
+        <message>
+            <source>Bullets ▪</source>
+            <translation>Marcadores ▪</translation>
+        </message>
+        <message>
+            <source>Numbers 1. 2. 3.</source>
+            <translation>Números 1. 2. 3.</translation>
+        </message>
+        <message>
+            <source>Letters a. b. c.</source>
+            <translation>Letras a. b. c.</translation>
+        </message>
+        <message>
+            <source>Letters A. B. C.</source>
+            <translation>Letras A. B. C.</translation>
+        </message>
+        <message>
+            <source>Roman i. ii. iii.</source>
+            <translation>Romanos i. ii. iii.</translation>
+        </message>
+        <message>
+            <source>No List</source>
+            <translation>Sem lista</translation>
+        </message>
+        <message>
+            <source>Decrease indent</source>
+            <translation>Diminuir recuo</translation>
+        </message>
+        <message>
+            <source>Increase indent</source>
+            <translation>Aumentar recuo</translation>
+        </message>
+        <message>
+            <source>Spacing</source>
+            <translation>Espaçamento</translation>
+        </message>
+        <message>
+            <source>Line spacing</source>
+            <translation>Espaçamento entre linhas</translation>
+        </message>
+        <message>
+            <source>Space Before and After…</source>
+            <translation>Espaço antes e depois…</translation>
+        </message>
+        <message>
+            <source>Before</source>
+            <translation>Antes</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>After</source>
+            <translation>Depois</translation>
+        </message>
+        <message>
+            <source>Paragraph Spacing</source>
+            <translation>Espaçamento de parágrafo</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Inserir</translation>
+        </message>
+        <message>
+            <source>Insert a table, picture, link…</source>
+            <translation>Inserir tabela, imagem, link…</translation>
+        </message>
+        <message>
+            <source>Table…</source>
+            <translation>Tabela…</translation>
+        </message>
+        <message>
+            <source>Picture…</source>
+            <translation>Imagem…</translation>
+        </message>
+        <message>
+            <source>Link…</source>
+            <translation>Link…</translation>
+        </message>
+        <message>
+            <source>Page Break</source>
+            <translation>Quebra de página</translation>
+        </message>
+        <message>
+            <source>Horizontal Line</source>
+            <translation>Linha horizontal</translation>
+        </message>
+        <message>
+            <source>Date and Time</source>
+            <translation>Data e hora</translation>
+        </message>
+        <message>
+            <source>Special Character…</source>
+            <translation>Caractere especial…</translation>
+        </message>
+        <message>
+            <source>Special Character</source>
+            <translation>Caractere especial</translation>
+        </message>
+        <message>
+            <source>Character</source>
+            <translation>Caractere</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>Tabela</translation>
+        </message>
+        <message>
+            <source>Rows, columns and cells of the table at the cursor</source>
+            <translation>Linhas, colunas e células da tabela no cursor</translation>
+        </message>
+        <message>
+            <source>Insert Row Above</source>
+            <translation>Inserir linha acima</translation>
+        </message>
+        <message>
+            <source>Insert Row Below</source>
+            <translation>Inserir linha abaixo</translation>
+        </message>
+        <message>
+            <source>Insert Column Left</source>
+            <translation>Inserir coluna à esquerda</translation>
+        </message>
+        <message>
+            <source>Insert Column Right</source>
+            <translation>Inserir coluna à direita</translation>
+        </message>
+        <message>
+            <source>Delete Row</source>
+            <translation>Excluir linha</translation>
+        </message>
+        <message>
+            <source>Delete Column</source>
+            <translation>Excluir coluna</translation>
+        </message>
+        <message>
+            <source>Delete Table</source>
+            <translation>Excluir tabela</translation>
+        </message>
+        <message>
+            <source>Merge Cells</source>
+            <translation>Mesclar células</translation>
+        </message>
+        <message>
+            <source>Split Cell</source>
+            <translation>Dividir célula</translation>
+        </message>
+        <message>
+            <source>Cell Colour…</source>
+            <translation>Cor da célula…</translation>
+        </message>
+        <message>
+            <source>Find and replace (Ctrl+F)</source>
+            <translation>Localizar e substituir (Ctrl+F)</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Não foi possível abrir %1: %2</translation>
+        </message>
+        <message>
+            <source>RYTE cannot write .%1 files: saving asks for a new file (DOCX keeps the most).</source>
+            <translation>O RYTE não grava arquivos .%1: ao salvar, pede-se um novo arquivo (DOCX preserva mais).</translation>
+        </message>
+        <message>
+            <source>Save Document</source>
+            <translation>Salvar documento</translation>
+        </message>
+        <message>
+            <source>Word Document (*.docx);;OpenDocument Text (*.odt);;HTML (*.html);;Markdown (*.md);;Text (*.txt)</source>
+            <translation>Documento do Word (*.docx);;Texto OpenDocument (*.odt);;HTML (*.html);;Markdown (*.md);;Texto (*.txt)</translation>
+        </message>
+        <message>
+            <source>Export Document</source>
+            <translation>Exportar documento</translation>
+        </message>
+        <message>
+            <source>Word Document (*.docx);;PDF (*.pdf);;OpenDocument Text (*.odt);;HTML (*.html);;Markdown (*.md);;Text (*.txt)</source>
+            <translation>Documento do Word (*.docx);;PDF (*.pdf);;Texto OpenDocument (*.odt);;HTML (*.html);;Markdown (*.md);;Texto (*.txt)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n word(s)</source>
+            <translation>
+                <numerusform>%n palavra</numerusform>
+                <numerusform>%n palavras</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n character(s)</source>
+            <translation>
+                <numerusform>%n caractere</numerusform>
+                <numerusform>%n caracteres</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>about %n page(s)</source>
+            <translation>
+                <numerusform>cerca de %n página</numerusform>
+                <numerusform>cerca de %n páginas</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Rows</source>
+            <translation>Linhas</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>Colunas</translation>
+        </message>
+        <message>
+            <source>Insert Table</source>
+            <translation>Inserir tabela</translation>
+        </message>
+        <message>
+            <source>Insert Picture</source>
+            <translation>Inserir imagem</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.jpeg *.gif *.bmp *.webp *.svg)</source>
+            <translation>Imagens (*.png *.jpg *.jpeg *.gif *.bmp *.webp *.svg)</translation>
+        </message>
+        <message>
+            <source>Insert Link</source>
+            <translation>Inserir link</translation>
+        </message>
+        <message>
+            <source>Address (https://…)</source>
+            <translation>Endereço (https://…)</translation>
+        </message>
+        <message>
+            <source>Put the cursor in a table first</source>
+            <translation>Coloque primeiro o cursor em uma tabela</translation>
+        </message>
+        <message>
+            <source>Cell Colour</source>
+            <translation>Cor da célula</translation>
+        </message>
+        <message>
+            <source>"%1" was not found</source>
+            <translation>"%1" não foi encontrado</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replaced %n time(s)</source>
+            <translation>
+                <numerusform>Substituído %n vez</numerusform>
+                <numerusform>Substituído %n vezes</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>DrawingEditor</name>
+        <message>
+            <source>Select: click, Shift-click to add, drag a box; drag the selection to move it (Ctrl copies)</source>
+            <translation>Selecionar: clique, Shift+clique adiciona, arraste uma caixa; arraste a seleção para mover (Ctrl copia)</translation>
+        </message>
+        <message>
+            <source>Line: click the start and end (Esc stops)</source>
+            <translation>Linha: clique no início e no fim (Esc para)</translation>
+        </message>
+        <message>
+            <source>Polyline: click points; Enter finishes, C closes</source>
+            <translation>Polilinha: clique nos pontos; Enter termina, C fecha</translation>
+        </message>
+        <message>
+            <source>Rectangle: click two corners</source>
+            <translation>Retângulo: clique em dois cantos</translation>
+        </message>
+        <message>
+            <source>Circle: click the centre, then a point on the circle</source>
+            <translation>Círculo: clique no centro e depois num ponto do círculo</translation>
+        </message>
+        <message>
+            <source>Arc: click the centre, the start, then the end (counter-clockwise)</source>
+            <translation>Arco: clique no centro, no início e no fim (anti-horário)</translation>
+        </message>
+        <message>
+            <source>Text: click where it starts</source>
+            <translation>Texto: clique onde começa</translation>
+        </message>
+        <message>
+            <source>Point: click to place</source>
+            <translation>Ponto: clique para colocar</translation>
+        </message>
+        <message>
+            <source>Measure: click two points</source>
+            <translation>Medir: clique em dois pontos</translation>
+        </message>
+        <message>
+            <source>Draw</source>
+            <translation>Desenhar</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Texto</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>Altura</translation>
+        </message>
+        <message>
+            <source>Distance %1 · ΔX %2 · ΔY %3 · angle %4°</source>
+            <translation>Distância %1 · ΔX %2 · ΔY %3 · ângulo %4°</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n selected</source>
+            <translation>
+                <numerusform>%n selecionado</numerusform>
+                <numerusform>%n selecionados</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Copiar</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>Mover</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Excluir</translation>
+        </message>
+        <message>
+            <source>Ortho on</source>
+            <translation>Orto ligado</translation>
+        </message>
+        <message>
+            <source>Ortho off</source>
+            <translation>Orto desligado</translation>
+        </message>
+        <message>
+            <source>White / Black</source>
+            <translation>Branco / preto</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Vermelho</translation>
+        </message>
+        <message>
+            <source>Yellow</source>
+            <translation>Amarelo</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Verde</translation>
+        </message>
+        <message>
+            <source>Cyan</source>
+            <translation>Ciano</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Azul</translation>
+        </message>
+        <message>
+            <source>Magenta</source>
+            <translation>Magenta</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Cinza</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Laranja</translation>
+        </message>
+        <message>
+            <source>Layers (tick to show, double-click to draw on)</source>
+            <translation>Camadas (marque para mostrar, clique duplo para desenhar nela)</translation>
+        </message>
+        <message>
+            <source>New</source>
+            <translation>Novo</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Cor</translation>
+        </message>
+        <message>
+            <source>Point: x,y or @dx,dy · Enter alone finishes</source>
+            <translation>Ponto: x,y ou @dx,dy · Enter sozinho termina</translation>
+        </message>
+        <message>
+            <source>Type a point as x,y or @dx,dy</source>
+            <translation>Digite um ponto como x,y ou @dx,dy</translation>
+        </message>
+        <message>
+            <source>New Layer</source>
+            <translation>Nova camada</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Nome</translation>
+        </message>
+        <message>
+            <source>Layer Colour</source>
+            <translation>Cor da camada</translation>
+        </message>
+        <message>
+            <source>The layer still has shapes; delete or move them first</source>
+            <translation>A camada ainda tem formas; exclua ou mova-as primeiro</translation>
+        </message>
+        <message>
+            <source>Delete Layer</source>
+            <translation>Excluir camada</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Salvar</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>Salvar (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Exportar</translation>
+        </message>
+        <message>
+            <source>DXF, DWG, SVG, PNG or PDF</source>
+            <translation>DXF, DWG, SVG, PNG ou PDF</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Desfazer (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>Refazer (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Select</source>
+            <translation>SELECT</translation>
+        </message>
+        <message>
+            <source>Line</source>
+            <translation>Linha</translation>
+        </message>
+        <message>
+            <source>Polyline</source>
+            <translation>Polilinha</translation>
+        </message>
+        <message>
+            <source>Rectangle</source>
+            <translation>Retângulo</translation>
+        </message>
+        <message>
+            <source>Circle</source>
+            <translation>Círculo</translation>
+        </message>
+        <message>
+            <source>Arc</source>
+            <translation>Arco</translation>
+        </message>
+        <message>
+            <source>Point</source>
+            <translation>Ponto</translation>
+        </message>
+        <message>
+            <source>Measure</source>
+            <translation>Medir</translation>
+        </message>
+        <message>
+            <source>Modify</source>
+            <translation>Modificar</translation>
+        </message>
+        <message>
+            <source>Change the selected shapes</source>
+            <translation>Alterar as formas selecionadas</translation>
+        </message>
+        <message>
+            <source>Move By…</source>
+            <translation>Mover por…</translation>
+        </message>
+        <message>
+            <source>Copy By…</source>
+            <translation>Copiar por…</translation>
+        </message>
+        <message>
+            <source>Rotate…</source>
+            <translation>Girar…</translation>
+        </message>
+        <message>
+            <source>Scale…</source>
+            <translation>Escalar…</translation>
+        </message>
+        <message>
+            <source>Mirror Left–Right</source>
+            <translation>Espelhar esquerda–direita</translation>
+        </message>
+        <message>
+            <source>Mirror Up–Down</source>
+            <translation>Espelhar cima–baixo</translation>
+        </message>
+        <message>
+            <source>Rectangular Array…</source>
+            <translation>Matriz retangular…</translation>
+        </message>
+        <message>
+            <source>Move to Current Layer</source>
+            <translation>Mover para a camada atual</translation>
+        </message>
+        <message>
+            <source>Change Layer</source>
+            <translation>Alterar camada</translation>
+        </message>
+        <message>
+            <source>Snap</source>
+            <translation>Snap</translation>
+        </message>
+        <message>
+            <source>Grid, object snaps and ortho</source>
+            <translation>Grade, snaps de objeto e orto</translation>
+        </message>
+        <message>
+            <source>Snap to Grid</source>
+            <translation>Snap na grade</translation>
+        </message>
+        <message>
+            <source>Snap to Ends, Middles and Centres</source>
+            <translation>Snap em extremidades, pontos médios e centros</translation>
+        </message>
+        <message>
+            <source>Ortho (F8)</source>
+            <translation>Orto (F8)</translation>
+        </message>
+        <message>
+            <source>Grid Size…</source>
+            <translation>Tamanho da grade…</translation>
+        </message>
+        <message>
+            <source>Grid Size</source>
+            <translation>Tamanho da grade</translation>
+        </message>
+        <message>
+            <source>Grid size (drawing units)</source>
+            <translation>Tamanho da grade (unidades do desenho)</translation>
+        </message>
+        <message>
+            <source>Fit</source>
+            <translation>Ajustar</translation>
+        </message>
+        <message>
+            <source>The whole drawing (F)</source>
+            <translation>Desenho inteiro (F)</translation>
+        </message>
+        <message>
+            <source>DWG from %1</source>
+            <translation>DWG de %1</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Não foi possível abrir %1: %2</translation>
+        </message>
+        <message>
+            <source>Not editable and dropped when saving: %1</source>
+            <translation>Não editável e descartado ao salvar: %1</translation>
+        </message>
+        <message>
+            <source>layer %1</source>
+            <translation>camada %1</translation>
+        </message>
+        <message>
+            <source>Select shapes first</source>
+            <translation>Selecione primeiro formas</translation>
+        </message>
+        <message>
+            <source>ΔX</source>
+            <translation>ΔX</translation>
+        </message>
+        <message>
+            <source>ΔY</source>
+            <translation>ΔY</translation>
+        </message>
+        <message>
+            <source>Move By</source>
+            <translation>Mover por</translation>
+        </message>
+        <message>
+            <source>Copy By</source>
+            <translation>Copiar por</translation>
+        </message>
+        <message>
+            <source>Angle</source>
+            <translation>Ângulo</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Girar</translation>
+        </message>
+        <message>
+            <source>Factor</source>
+            <translation>Fator</translation>
+        </message>
+        <message>
+            <source>Scale</source>
+            <translation>Escala</translation>
+        </message>
+        <message>
+            <source>Mirror</source>
+            <translation>Espelho</translation>
+        </message>
+        <message>
+            <source>Rows</source>
+            <translation>Linhas</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>Colunas</translation>
+        </message>
+        <message>
+            <source>Row spacing</source>
+            <translation>Espaçamento das linhas</translation>
+        </message>
+        <message>
+            <source>Column spacing</source>
+            <translation>Espaçamento das colunas</translation>
+        </message>
+        <message>
+            <source>Rectangular Array</source>
+            <translation>Matriz retangular</translation>
+        </message>
+        <message>
+            <source>That array would make more than 100,000 shapes</source>
+            <translation>Essa matriz criaria mais de 100.000 formas</translation>
+        </message>
+        <message>
+            <source>Array</source>
+            <translation>Matriz</translation>
+        </message>
+        <message>
+            <source>Export Drawing</source>
+            <translation>Exportar desenho</translation>
+        </message>
+        <message>
+            <source>SVG (*.svg);;PNG (*.png);;PDF (*.pdf);;DXF R12 (*.dxf);;DWG (*.dwg)</source>
+            <translation>SVG (*.svg);;PNG (*.png);;PDF (*.pdf);;DXF R12 (*.dxf);;DWG (*.dwg)</translation>
+        </message>
+        <message>
+            <source>Save Drawing</source>
+            <translation>Salvar desenho</translation>
+        </message>
+        <message>
+            <source>DXF R12 (*.dxf);;DWG (*.dwg)</source>
+            <translation>DXF R12 (*.dxf);;DWG (*.dwg)</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>Alteração de extensão</translation>
+        </message>
+    </context>
+    <context>
         <name>DrawingViewer</name>
         <message>
             <source>Fit</source>
@@ -2326,6 +3818,72 @@ Desfazer mesmo assim?</translation>
         <message>
             <source>Could not save %1</source>
             <translation>Não foi possível salvar %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>Dxf</name>
+        <message>
+            <source>Line, length %1</source>
+            <translation>Linha, comprimento %1</translation>
+        </message>
+        <message>
+            <source>Circle, radius %1, area %2</source>
+            <translation>Círculo, raio %1, área %2</translation>
+        </message>
+        <message>
+            <source>Arc, radius %1, %2° to %3°</source>
+            <translation>Arco, raio %1, de %2° a %3°</translation>
+        </message>
+        <message>
+            <source>Closed polyline, %1 points, perimeter %2, area %3</source>
+            <translation>Polilinha fechada, %1 pontos, perímetro %2, área %3</translation>
+        </message>
+        <message>
+            <source>Polyline, %1 points, length %2</source>
+            <translation>Polilinha, %1 pontos, comprimento %2</translation>
+        </message>
+        <message>
+            <source>Ellipse</source>
+            <translation>Elipse</translation>
+        </message>
+        <message>
+            <source>Point (%1, %2)</source>
+            <translation>Ponto (%1, %2)</translation>
+        </message>
+        <message>
+            <source>Text "%1"</source>
+            <translation>Texto "%1"</translation>
+        </message>
+        <message>
+            <source>The converter did not finish within 3 minutes</source>
+            <translation>O conversor não terminou em 3 minutos</translation>
+        </message>
+        <message>
+            <source>The converter failed (exit code %1)</source>
+            <translation>O conversor falhou (código de saída %1)</translation>
+        </message>
+        <message>
+            <source>The converter did not write a file (the drawing may be damaged)</source>
+            <translation>O conversor não gravou um arquivo (o desenho pode estar danificado)</translation>
+        </message>
+        <message>
+            <source>LibreDWG's dxf2dwg was not found next to dwg2dxf</source>
+            <translation>dxf2dwg do LibreDWG não foi encontrado ao lado do dwg2dxf</translation>
+        </message>
+        <message>
+            <source>Opening DWG needs a converter: install the free ODA File Converter (opendesign.com) or LibreDWG (dwg2dxf), or set its path in Settings › Office, 3D &amp; CAD.</source>
+            <translation>Abrir DWG requer um conversor: instale o ODA File Converter gratuito (opendesign.com) ou o LibreDWG (dwg2dxf), ou defina o caminho em Configurações › Escritório, 3D e CAD.</translation>
+        </message>
+    </context>
+    <context>
+        <name>EditorKit</name>
+        <message>
+            <source>Save</source>
+            <translation>Salvar</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>Não foi possível salvar %1: %2</translation>
         </message>
     </context>
     <context>
@@ -3250,6 +4808,38 @@ Desfazer mesmo assim?</translation>
             <source>Windows did not accept the changes to the registry.</source>
             <translation>O Windows não aceitou as alterações no registro.</translation>
         </message>
+        <message>
+            <source>RYTE Project</source>
+            <translation>Projeto do RYTE</translation>
+        </message>
+        <message>
+            <source>RYTE UI Design</source>
+            <translation>Design de UI do RYTE</translation>
+        </message>
+        <message>
+            <source>RYTE Flow</source>
+            <translation>Fluxo do RYTE</translation>
+        </message>
+        <message>
+            <source>Pixel Studio Picture</source>
+            <translation>Imagem do Pixel Studio</translation>
+        </message>
+        <message>
+            <source>RYTE Project Pack</source>
+            <translation>Pacote de projeto do RYTE</translation>
+        </message>
+        <message>
+            <source>RYTE Game Scene</source>
+            <translation>Cena de jogo do RYTE</translation>
+        </message>
+        <message>
+            <source>RYTE Video Project</source>
+            <translation>Projeto de vídeo do RYTE</translation>
+        </message>
+        <message>
+            <source>RYTE 3D Scene</source>
+            <translation>Cena 3D do RYTE</translation>
+        </message>
     </context>
     <context>
         <name>FileAssociationsDialog</name>
@@ -3949,6 +5539,25 @@ Desfazer mesmo assim?</translation>
         <message>
             <source>Analysis stopped at the instruction limit</source>
             <translation>A análise parou no limite de instruções</translation>
+        </message>
+    </context>
+    <context>
+        <name>GameRuntime</name>
+        <message>
+            <source>The scene is not valid JSON</source>
+            <translation>A cena não é JSON válido</translation>
+        </message>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>Esta versão não tem o runtime do motor de jogo</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no JavaScript engine (Qt QML), so games cannot run</source>
+            <translation>Esta versão do RYTE não tem motor JavaScript (Qt QML), então jogos não rodam</translation>
+        </message>
+        <message>
+            <source>No sound "%1"</source>
+            <translation>Não há som "%1"</translation>
         </message>
     </context>
     <context>
@@ -12536,6 +14145,218 @@ Máx.: %4</translation>
             <source>Pixel Studio, layers and frames (*.rypix)</source>
             <translation>Pixel Studio, camadas e quadros (*.rypix)</translation>
         </message>
+        <message>
+            <source>binary</source>
+            <translation>binário</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>Nenhuma alteração</translation>
+        </message>
+        <message>
+            <source>Switch Branch…</source>
+            <translation>Trocar de branch…</translation>
+        </message>
+        <message>
+            <source>Could not create %1: %2</source>
+            <translation>Não foi possível criar %1: %2</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Document…</source>
+            <translation>Designer Studio: novo documento…</translation>
+        </message>
+        <message>
+            <source>New Document</source>
+            <translation>Novo documento</translation>
+        </message>
+        <message>
+            <source>Document.docx</source>
+            <translation>Documento.docx</translation>
+        </message>
+        <message>
+            <source>Word Document (*.docx)</source>
+            <translation>Documento do Word (*.docx)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Spreadsheet…</source>
+            <translation>Designer Studio: nova planilha…</translation>
+        </message>
+        <message>
+            <source>New Spreadsheet</source>
+            <translation>Nova planilha</translation>
+        </message>
+        <message>
+            <source>Workbook.xlsx</source>
+            <translation>Pasta.xlsx</translation>
+        </message>
+        <message>
+            <source>Excel Workbook (*.xlsx)</source>
+            <translation>Pasta de trabalho do Excel (*.xlsx)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Presentation…</source>
+            <translation>Designer Studio: nova apresentação…</translation>
+        </message>
+        <message>
+            <source>New Presentation</source>
+            <translation>Nova apresentação</translation>
+        </message>
+        <message>
+            <source>Presentation.pptx</source>
+            <translation>Apresentação.pptx</translation>
+        </message>
+        <message>
+            <source>PowerPoint (*.pptx)</source>
+            <translation>PowerPoint (*.pptx)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New CAD Drawing…</source>
+            <translation>Designer Studio: novo desenho CAD…</translation>
+        </message>
+        <message>
+            <source>New Drawing</source>
+            <translation>Novo desenho</translation>
+        </message>
+        <message>
+            <source>Drawing.dxf</source>
+            <translation>Desenho.dxf</translation>
+        </message>
+        <message>
+            <source>DXF drawing (*.dxf)</source>
+            <translation>Desenho DXF (*.dxf)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New 3D Scene…</source>
+            <translation>Designer Studio: nova cena 3D…</translation>
+        </message>
+        <message>
+            <source>New 3D Scene</source>
+            <translation>Nova cena 3D</translation>
+        </message>
+        <message>
+            <source>Scene.ryscene3d</source>
+            <translation>Cena.ryscene3d</translation>
+        </message>
+        <message>
+            <source>RYTE 3D scene (*.ryscene3d)</source>
+            <translation>Cena 3D do RYTE (*.ryscene3d)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Video Project…</source>
+            <translation>Designer Studio: novo projeto de vídeo…</translation>
+        </message>
+        <message>
+            <source>New Video Project</source>
+            <translation>Novo projeto de vídeo</translation>
+        </message>
+        <message>
+            <source>Video.ryvideo</source>
+            <translation>Vídeo.ryvideo</translation>
+        </message>
+        <message>
+            <source>RYTE video project (*.ryvideo)</source>
+            <translation>Projeto de vídeo do RYTE (*.ryvideo)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Edit This Video in the Video Editor</source>
+            <translation>Designer Studio: editar este vídeo no editor de vídeo</translation>
+        </message>
+        <message>
+            <source>Edit Video</source>
+            <translation>Editar vídeo</translation>
+        </message>
+        <message>
+            <source>Video and sound (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.m4a)</source>
+            <translation>Vídeo e som (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.m4a)</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Game Scene…</source>
+            <translation>Dev Studio: nova cena de jogo…</translation>
+        </message>
+        <message>
+            <source>New Game Scene</source>
+            <translation>Nova cena de jogo</translation>
+        </message>
+        <message>
+            <source>Level.ryscene</source>
+            <translation>Nível.ryscene</translation>
+        </message>
+        <message>
+            <source>RYTE game scene (*.ryscene)</source>
+            <translation>Cena de jogo do RYTE (*.ryscene)</translation>
+        </message>
+        <message>
+            <source>Studio: Run Extension Tool…</source>
+            <translation>Studio: executar ferramenta de extensão…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Run App</source>
+            <translation>Dev Studio: executar app</translation>
+        </message>
+        <message>
+            <source>Dev Studio: App Window Settings…</source>
+            <translation>Dev Studio: configurações da janela do app…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Edit App Script…</source>
+            <translation>Dev Studio: editar script do app…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Edit Click Script of the Selection…</source>
+            <translation>Dev Studio: editar script de clique da seleção…</translation>
+        </message>
+        <message>
+            <source>The active editor is not a Studio editor</source>
+            <translation>O editor ativo não é um editor do Studio</translation>
+        </message>
+        <message>
+            <source>Could not open the file</source>
+            <translation>Não foi possível abrir o arquivo</translation>
+        </message>
+        <message>
+            <source>Give a path for a file that does not exist yet</source>
+            <translation>Informe o caminho de um arquivo que ainda não exista</translation>
+        </message>
+        <message>
+            <source>Unknown kind "%1"</source>
+            <translation>Tipo desconhecido "%1"</translation>
+        </message>
+        <message>
+            <source>A function name is letters, digits, _ and .</source>
+            <translation>Um nome de função tem só letras, dígitos, _ e .</translation>
+        </message>
+        <message>
+            <source>=%1() belongs to another extension</source>
+            <translation>=%1() pertence a outra extensão</translation>
+        </message>
+        <message>
+            <source>=%1() is a built-in function</source>
+            <translation>=%1() é uma função integrada</translation>
+        </message>
+        <message>
+            <source>Open a document, sheet, slides, 3D, CAD, sound, video or game scene first</source>
+            <translation>Abra primeiro um documento, planilha, slides, 3D, CAD, som, vídeo ou cena de jogo</translation>
+        </message>
+        <message>
+            <source>No extension offers a tool for this kind of editor</source>
+            <translation>Nenhuma extensão oferece uma ferramenta para este tipo de editor</translation>
+        </message>
+        <message>
+            <source>Extension Tool</source>
+            <translation>Ferramenta de extensão</translation>
+        </message>
+        <message>
+            <source>Tool</source>
+            <translation>Ferramenta</translation>
+        </message>
+        <message>
+            <source>The extension tool failed: %1</source>
+            <translation>A ferramenta de extensão falhou: %1</translation>
+        </message>
+        <message>
+            <source>The extension tool's changes were not applied: %1</source>
+            <translation>As alterações da ferramenta de extensão não foram aplicadas: %1</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -12643,6 +14464,304 @@ Máx.: %4</translation>
         <message>
             <source>Full Screen</source>
             <translation>Tela cheia</translation>
+        </message>
+    </context>
+    <context>
+        <name>ModelEditor</name>
+        <message>
+            <source>Drag: turn · right-drag: pan · wheel: zoom · G/R/S: move/rotate/scale · X/Y/Z: axis · F: fit</source>
+            <translation>Arrastar: girar · arrastar com o direito: deslocar · roda: zoom · G/R/S: mover/girar/escalar · X/Y/Z: eixo · F: ajustar</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>Mover</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Girar</translation>
+        </message>
+        <message>
+            <source>Scale</source>
+            <translation>Escala</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Nome</translation>
+        </message>
+        <message>
+            <source>Position</source>
+            <translation>Posição</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>Rotação</translation>
+        </message>
+        <message>
+            <source>Colour…</source>
+            <translation>Cor…</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Cor</translation>
+        </message>
+        <message>
+            <source>Transform</source>
+            <translation>Transformar</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Renomear</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Mostrar</translation>
+        </message>
+        <message>
+            <source>Hide</source>
+            <translation>Ocultar</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Excluir</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>Duplicar</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Salvar</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>Salvar (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Exportar</translation>
+        </message>
+        <message>
+            <source>GLB, glTF, OBJ, STL, PLY or a picture</source>
+            <translation>GLB, glTF, OBJ, STL, PLY ou uma imagem</translation>
+        </message>
+        <message>
+            <source>Model…</source>
+            <translation>Modelo…</translation>
+        </message>
+        <message>
+            <source>Export Model</source>
+            <translation>Exportar modelo</translation>
+        </message>
+        <message>
+            <source>glTF binary (*.glb);;glTF (*.gltf);;Wavefront OBJ (*.obj);;STL (*.stl);;PLY (*.ply);;RYTE scene (*.ryscene3d)</source>
+            <translation>glTF binário (*.glb);;glTF (*.gltf);;Wavefront OBJ (*.obj);;STL (*.stl);;PLY (*.ply);;Cena RYTE (*.ryscene3d)</translation>
+        </message>
+        <message>
+            <source>Picture (PNG)…</source>
+            <translation>Imagem (PNG)…</translation>
+        </message>
+        <message>
+            <source>Export Picture</source>
+            <translation>Exportar imagem</translation>
+        </message>
+        <message>
+            <source>PNG (*.png)</source>
+            <translation>PNG (*.png)</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Desfazer (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>Refazer (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Adição</translation>
+        </message>
+        <message>
+            <source>Primitives and other models</source>
+            <translation>Primitivas e outros modelos</translation>
+        </message>
+        <message>
+            <source>Cube</source>
+            <translation>Cubo</translation>
+        </message>
+        <message>
+            <source>Sphere</source>
+            <translation>Esfera</translation>
+        </message>
+        <message>
+            <source>Cylinder</source>
+            <translation>Cilindro</translation>
+        </message>
+        <message>
+            <source>Cone</source>
+            <translation>Cone</translation>
+        </message>
+        <message>
+            <source>Plane</source>
+            <translation>Plano</translation>
+        </message>
+        <message>
+            <source>Torus</source>
+            <translation>Toro</translation>
+        </message>
+        <message>
+            <source>Add %1</source>
+            <translation>Adicionar %1</translation>
+        </message>
+        <message>
+            <source>Import Model File…</source>
+            <translation>Importar arquivo de modelo…</translation>
+        </message>
+        <message>
+            <source>Move (G)</source>
+            <translation>Mover (G)</translation>
+        </message>
+        <message>
+            <source>Rotate (R)</source>
+            <translation>Girar (R)</translation>
+        </message>
+        <message>
+            <source>Scale (S)</source>
+            <translation>Escalar (S)</translation>
+        </message>
+        <message>
+            <source>Axis</source>
+            <translation>Eixo</translation>
+        </message>
+        <message>
+            <source>Limit dragging to one axis (X, Y, Z keys)</source>
+            <translation>Limitar o arraste a um eixo (teclas X, Y, Z)</translation>
+        </message>
+        <message>
+            <source>Free</source>
+            <translation>Livre</translation>
+        </message>
+        <message>
+            <source>Mesh</source>
+            <translation>Malha</translation>
+        </message>
+        <message>
+            <source>Tools for the selected objects</source>
+            <translation>Ferramentas para os objetos selecionados</translation>
+        </message>
+        <message>
+            <source>Duplicate (Ctrl+D)</source>
+            <translation>Duplicar (Ctrl+D)</translation>
+        </message>
+        <message>
+            <source>Merge into One</source>
+            <translation>Unir em um</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Mesclar</translation>
+        </message>
+        <message>
+            <source>Flip Normals</source>
+            <translation>Inverter normais</translation>
+        </message>
+        <message>
+            <source>Origin to Centre</source>
+            <translation>Origem ao centro</translation>
+        </message>
+        <message>
+            <source>Apply Transform</source>
+            <translation>Aplicar transformação</translation>
+        </message>
+        <message>
+            <source>Drop to Floor</source>
+            <translation>Baixar até o chão</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>Exibir</translation>
+        </message>
+        <message>
+            <source>Camera and display</source>
+            <translation>Câmera e exibição</translation>
+        </message>
+        <message>
+            <source>Fit All (F)</source>
+            <translation>Ajustar tudo (F)</translation>
+        </message>
+        <message>
+            <source>Front</source>
+            <translation>Frente</translation>
+        </message>
+        <message>
+            <source>Side</source>
+            <translation>Lateral</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Topo</translation>
+        </message>
+        <message>
+            <source>Wireframe</source>
+            <translation>Aramado</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>Grade</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Não foi possível abrir %1: %2</translation>
+        </message>
+        <message>
+            <source>FBX is read only: saving asks for a GLB, OBJ, STL, PLY or .ryscene3d file.</source>
+            <translation>FBX é somente leitura: ao salvar, pede-se um arquivo GLB, OBJ, STL, PLY ou .ryscene3d.</translation>
+        </message>
+        <message>
+            <source>%1 keeps no object transforms: saving writes the objects where they are.</source>
+            <translation>%1 não guarda transformações de objetos: ao salvar, os objetos são gravados onde estão.</translation>
+        </message>
+        <message>
+            <source>Import Model</source>
+            <translation>Importar modelo</translation>
+        </message>
+        <message>
+            <source>3D models (*.obj *.stl *.ply *.gltf *.glb *.fbx *.ryscene3d)</source>
+            <translation>Modelos 3D (*.obj *.stl *.ply *.gltf *.glb *.fbx *.ryscene3d)</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>Importar</translation>
+        </message>
+        <message>
+            <source>%1 vertices, %2 triangles</source>
+            <translation>%1 vértices, %2 triângulos</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n object(s)</source>
+            <translation>
+                <numerusform>%n objeto</numerusform>
+                <numerusform>%n objetos</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Save Model</source>
+            <translation>Salvar modelo</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>Alteração de extensão</translation>
+        </message>
+        <message>
+            <source>Drag a selected object to move it</source>
+            <translation>Arraste um objeto selecionado para movê-lo</translation>
+        </message>
+        <message>
+            <source>Drag a selected object to rotate it</source>
+            <translation>Arraste um objeto selecionado para girá-lo</translation>
+        </message>
+        <message>
+            <source>Drag a selected object to scale it</source>
+            <translation>Arraste um objeto selecionado para redimensioná-lo</translation>
         </message>
     </context>
     <context>
@@ -13549,6 +15668,366 @@ Máx.: %4</translation>
         <message>
             <source>%1×%2 px · zoom %3×</source>
             <translation>%1×%2 px · zoom %3×</translation>
+        </message>
+        <message>
+            <source>Photo</source>
+            <translation>Foto</translation>
+        </message>
+        <message>
+            <source>Filters, adjustments, image size, crop, text and gradients</source>
+            <translation>Filtros, ajustes, tamanho da imagem, recorte, texto e gradientes</translation>
+        </message>
+        <message>
+            <source>Adjustments</source>
+            <translation>Ajustes</translation>
+        </message>
+        <message>
+            <source>Levels…</source>
+            <translation>Níveis…</translation>
+        </message>
+        <message>
+            <source>Levels</source>
+            <translation>Níveis</translation>
+        </message>
+        <message>
+            <source>Input black</source>
+            <translation>Preto de entrada</translation>
+        </message>
+        <message>
+            <source>Input white</source>
+            <translation>Branco de entrada</translation>
+        </message>
+        <message>
+            <source>Gamma</source>
+            <translation>Gama</translation>
+        </message>
+        <message>
+            <source>Output black</source>
+            <translation>Preto de saída</translation>
+        </message>
+        <message>
+            <source>Output white</source>
+            <translation>Branco de saída</translation>
+        </message>
+        <message>
+            <source>Curves…</source>
+            <translation>Curvas…</translation>
+        </message>
+        <message>
+            <source>Auto Levels</source>
+            <translation>Níveis automáticos</translation>
+        </message>
+        <message>
+            <source>Exposure…</source>
+            <translation>Exposição…</translation>
+        </message>
+        <message>
+            <source>Exposure</source>
+            <translation>Exposição</translation>
+        </message>
+        <message>
+            <source>Stops</source>
+            <translation>Pontos</translation>
+        </message>
+        <message>
+            <source>Hue / Saturation…</source>
+            <translation>Matiz / saturação…</translation>
+        </message>
+        <message>
+            <source>Hue / Saturation</source>
+            <translation>Matiz / saturação</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Matiz</translation>
+        </message>
+        <message>
+            <source>Lightness</source>
+            <translation>Luminosidade</translation>
+        </message>
+        <message>
+            <source>Vibrance…</source>
+            <translation>Vibração…</translation>
+        </message>
+        <message>
+            <source>Vibrance</source>
+            <translation>Vibração</translation>
+        </message>
+        <message>
+            <source>Amount</source>
+            <translation>Quantidade</translation>
+        </message>
+        <message>
+            <source>Colour Balance…</source>
+            <translation>Equilíbrio de cores…</translation>
+        </message>
+        <message>
+            <source>Colour Balance</source>
+            <translation>Equilíbrio de cores</translation>
+        </message>
+        <message>
+            <source>Cyan ↔ Red</source>
+            <translation>Ciano ↔ Vermelho</translation>
+        </message>
+        <message>
+            <source>Magenta ↔ Green</source>
+            <translation>Magenta ↔ Verde</translation>
+        </message>
+        <message>
+            <source>Yellow ↔ Blue</source>
+            <translation>Amarelo ↔ Azul</translation>
+        </message>
+        <message>
+            <source>Temperature / Tint…</source>
+            <translation>Temperatura / tonalidade…</translation>
+        </message>
+        <message>
+            <source>Temperature / Tint</source>
+            <translation>Temperatura / tonalidade</translation>
+        </message>
+        <message>
+            <source>Warmth</source>
+            <translation>Calor</translation>
+        </message>
+        <message>
+            <source>Tint</source>
+            <translation>Tonalidade</translation>
+        </message>
+        <message>
+            <source>Threshold…</source>
+            <translation>Limiar…</translation>
+        </message>
+        <message>
+            <source>Threshold</source>
+            <translation>Limiar</translation>
+        </message>
+        <message>
+            <source>Level</source>
+            <translation>Nível</translation>
+        </message>
+        <message>
+            <source>Posterize…</source>
+            <translation>Posterizar…</translation>
+        </message>
+        <message>
+            <source>Posterize</source>
+            <translation>Posterizar</translation>
+        </message>
+        <message>
+            <source>Sepia</source>
+            <translation>Sépia</translation>
+        </message>
+        <message>
+            <source>Filters</source>
+            <translation>Filtros</translation>
+        </message>
+        <message>
+            <source>Gaussian Blur…</source>
+            <translation>Desfoque gaussiano…</translation>
+        </message>
+        <message>
+            <source>Gaussian Blur</source>
+            <translation>Desfoque gaussiano</translation>
+        </message>
+        <message>
+            <source>Radius</source>
+            <translation>Raio</translation>
+        </message>
+        <message>
+            <source>Motion Blur…</source>
+            <translation>Desfoque de movimento…</translation>
+        </message>
+        <message>
+            <source>Motion Blur</source>
+            <translation>Desfoque de movimento</translation>
+        </message>
+        <message>
+            <source>Angle</source>
+            <translation>Ângulo</translation>
+        </message>
+        <message>
+            <source>Distance</source>
+            <translation>Distância</translation>
+        </message>
+        <message>
+            <source>Unsharp Mask…</source>
+            <translation>Máscara de nitidez…</translation>
+        </message>
+        <message>
+            <source>Unsharp Mask</source>
+            <translation>Máscara de nitidez</translation>
+        </message>
+        <message>
+            <source>Reduce Noise (Median)…</source>
+            <translation>Reduzir ruído (mediana)…</translation>
+        </message>
+        <message>
+            <source>Reduce Noise</source>
+            <translation>Reduzir ruído</translation>
+        </message>
+        <message>
+            <source>Add Noise…</source>
+            <translation>Adicionar ruído…</translation>
+        </message>
+        <message>
+            <source>Add Noise</source>
+            <translation>Adicionar ruído</translation>
+        </message>
+        <message>
+            <source>Monochrome (1 = yes)</source>
+            <translation>Monocromático (1 = sim)</translation>
+        </message>
+        <message>
+            <source>Vignette…</source>
+            <translation>Vinheta…</translation>
+        </message>
+        <message>
+            <source>Vignette</source>
+            <translation>Vinheta</translation>
+        </message>
+        <message>
+            <source>Amount (negative lightens)</source>
+            <translation>Quantidade (negativa clareia)</translation>
+        </message>
+        <message>
+            <source>Clear centre size</source>
+            <translation>Tamanho do centro livre</translation>
+        </message>
+        <message>
+            <source>Pixelate…</source>
+            <translation>Pixelizar…</translation>
+        </message>
+        <message>
+            <source>Pixelate</source>
+            <translation>Pixelizar</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>Tamanho da célula</translation>
+        </message>
+        <message>
+            <source>Oil Paint…</source>
+            <translation>Pintura a óleo…</translation>
+        </message>
+        <message>
+            <source>Oil Paint</source>
+            <translation>Pintura a óleo</translation>
+        </message>
+        <message>
+            <source>Brush radius</source>
+            <translation>Raio do pincel</translation>
+        </message>
+        <message>
+            <source>Emboss</source>
+            <translation>Relevo</translation>
+        </message>
+        <message>
+            <source>Find Edges</source>
+            <translation>Localizar bordas</translation>
+        </message>
+        <message>
+            <source>Heal Selection (remove a blemish)</source>
+            <translation>Corrigir seleção (remover uma imperfeição)</translation>
+        </message>
+        <message>
+            <source>Gradient…</source>
+            <translation>Gradiente…</translation>
+        </message>
+        <message>
+            <source>Text…</source>
+            <translation>Texto…</translation>
+        </message>
+        <message>
+            <source>Image Size…</source>
+            <translation>Tamanho da imagem…</translation>
+        </message>
+        <message>
+            <source>Crop to Selection</source>
+            <translation>Recortar para a seleção</translation>
+        </message>
+        <message>
+            <source>Curves</source>
+            <translation>Curvas</translation>
+        </message>
+        <message>
+            <source>Shadows (64 →)</source>
+            <translation>Sombras (64 →)</translation>
+        </message>
+        <message>
+            <source>Midtones (128 →)</source>
+            <translation>Meios-tons (128 →)</translation>
+        </message>
+        <message>
+            <source>Highlights (192 →)</source>
+            <translation>Realces (192 →)</translation>
+        </message>
+        <message>
+            <source>Gradient</source>
+            <translation>Gradiente</translation>
+        </message>
+        <message>
+            <source>Start colour…</source>
+            <translation>Cor inicial…</translation>
+        </message>
+        <message>
+            <source>End colour…</source>
+            <translation>Cor final…</translation>
+        </message>
+        <message>
+            <source>Radial (from the centre)</source>
+            <translation>Radial (a partir do centro)</translation>
+        </message>
+        <message>
+            <source>Start colour</source>
+            <translation>Cor inicial</translation>
+        </message>
+        <message>
+            <source>End colour</source>
+            <translation>Cor final</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Texto</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>Negrito</translation>
+        </message>
+        <message>
+            <source>Shadow</source>
+            <translation>Sombra</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>Fonte</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Tamanho</translation>
+        </message>
+        <message>
+            <source>Text: %1</source>
+            <translation>Texto: %1</translation>
+        </message>
+        <message>
+            <source>Image Size</source>
+            <translation>Tamanho da imagem</translation>
+        </message>
+        <message>
+            <source>Keep proportions</source>
+            <translation>Manter proporções</translation>
+        </message>
+        <message>
+            <source>Smooth (photos); off keeps pixel art sharp</source>
+            <translation>Suave (fotos); desligado mantém o pixel art nítido</translation>
+        </message>
+        <message>
+            <source>That size does not fit the memory limit for this many layers and frames.</source>
+            <translation>Esse tamanho não cabe no limite de memória para tantas camadas e quadros.</translation>
+        </message>
+        <message>
+            <source>Select the part to keep first</source>
+            <translation>Selecione primeiro a parte a manter</translation>
         </message>
     </context>
     <context>
@@ -14530,6 +17009,500 @@ alice@example.com, bob@test.com
         <message>
             <source>New Tab</source>
             <translation>Nova guia</translation>
+        </message>
+    </context>
+    <context>
+        <name>SceneEditor</name>
+        <message>
+            <source>Games need RYTE built with Qt QML (the JavaScript engine)</source>
+            <translation>Jogos precisam do RYTE compilado com Qt QML (o motor JavaScript)</translation>
+        </message>
+        <message>
+            <source>● Playing — Esc or ■ stops</source>
+            <translation>● Jogando — Esc ou ■ para</translation>
+        </message>
+        <message>
+            <source>Drag to move · right-drag pans · wheel zooms · ▶ plays</source>
+            <translation>Arraste para mover · arraste com o direito desloca · roda dá zoom · ▶ joga</translation>
+        </message>
+        <message>
+            <source>Properties</source>
+            <translation>Propriedades</translation>
+        </message>
+        <message>
+            <source>When / do</source>
+            <translation>Quando / fazer</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Detalhes</translation>
+        </message>
+        <message>
+            <source>+ Event</source>
+            <translation>+ Evento</translation>
+        </message>
+        <message>
+            <source>+ Action</source>
+            <translation>+ Ação</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Excluir</translation>
+        </message>
+        <message>
+            <source>Events</source>
+            <translation>Eventos</translation>
+        </message>
+        <message>
+            <source>// JavaScript for this object:
+// function onStart(self, game) { }
+// function onUpdate(self, game, dt) { self.x += 50 * dt; }
+// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
+// function onKey(self, key, game) { }
+// function onClick(self, game) { }</source>
+            <translation>// JavaScript para este objeto:
+// function onStart(self, game) { }
+// function onUpdate(self, game, dt) { self.x += 50 * dt; }
+// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
+// function onKey(self, key, game) { }
+// function onClick(self, game) { }</translation>
+        </message>
+        <message>
+            <source>Script</source>
+            <translation>Script</translation>
+        </message>
+        <message>
+            <source>Delete Event</source>
+            <translation>Excluir evento</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Salvar</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>Salvar (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export HTML5…</source>
+            <translation>Exportar HTML5…</translation>
+        </message>
+        <message>
+            <source>A web page with the game, the engine and every asset in one file</source>
+            <translation>Uma página web com o jogo, o motor e todos os recursos em um arquivo</translation>
+        </message>
+        <message>
+            <source>Run the game here (F5); Esc stops</source>
+            <translation>Rodar o jogo aqui (F5); Esc para</translation>
+        </message>
+        <message>
+            <source>■ Stop</source>
+            <translation>■ Parar</translation>
+        </message>
+        <message>
+            <source>Stop and go back to editing</source>
+            <translation>Parar e voltar à edição</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Adição</translation>
+        </message>
+        <message>
+            <source>Objects to place in the scene</source>
+            <translation>Objetos para colocar na cena</translation>
+        </message>
+        <message>
+            <source>Empty Object</source>
+            <translation>Objeto vazio</translation>
+        </message>
+        <message>
+            <source>Box</source>
+            <translation>Caixa</translation>
+        </message>
+        <message>
+            <source>Ball</source>
+            <translation>Bola</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Texto</translation>
+        </message>
+        <message>
+            <source>Sprite (picture)</source>
+            <translation>Sprite (imagem)</translation>
+        </message>
+        <message>
+            <source>Player (platformer)</source>
+            <translation>Jogador (plataforma)</translation>
+        </message>
+        <message>
+            <source>Player (top-down)</source>
+            <translation>Jogador (visão de cima)</translation>
+        </message>
+        <message>
+            <source>Platform (solid)</source>
+            <translation>Plataforma (sólida)</translation>
+        </message>
+        <message>
+            <source>Coin (collectible)</source>
+            <translation>Moeda (coletável)</translation>
+        </message>
+        <message>
+            <source>Enemy (follows the player)</source>
+            <translation>Inimigo (segue o jogador)</translation>
+        </message>
+        <message>
+            <source>Score text (on screen)</source>
+            <translation>Texto da pontuação (na tela)</translation>
+        </message>
+        <message>
+            <source>+ Behaviour</source>
+            <translation>+ Comportamento</translation>
+        </message>
+        <message>
+            <source>Ready-made movement and game rules for the selected object</source>
+            <translation>Movimentos e regras de jogo prontos para o objeto selecionado</translation>
+        </message>
+        <message>
+            <source>Assets</source>
+            <translation>Recursos</translation>
+        </message>
+        <message>
+            <source>Pictures and sounds the game uses (copied next to the scene)</source>
+            <translation>Imagens e sons do jogo (copiados ao lado da cena)</translation>
+        </message>
+        <message>
+            <source>Import Picture…</source>
+            <translation>Importar imagem…</translation>
+        </message>
+        <message>
+            <source>Import Sound…</source>
+            <translation>Importar som…</translation>
+        </message>
+        <message>
+            <source>Scene</source>
+            <translation>Cena</translation>
+        </message>
+        <message>
+            <source>Size, gravity, variables, templates</source>
+            <translation>Tamanho, gravidade, variáveis, modelos</translation>
+        </message>
+        <message>
+            <source>Scene Settings…</source>
+            <translation>Configurações da cena…</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>Largura</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>Altura</translation>
+        </message>
+        <message>
+            <source>Gravity</source>
+            <translation>Gravidade</translation>
+        </message>
+        <message>
+            <source>Scene Settings</source>
+            <translation>Configurações da cena</translation>
+        </message>
+        <message>
+            <source>Background Colour…</source>
+            <translation>Cor de fundo…</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Fundo</translation>
+        </message>
+        <message>
+            <source>Add Variable…</source>
+            <translation>Adicionar variável…</translation>
+        </message>
+        <message>
+            <source>Add Variable</source>
+            <translation>Adicionar variável</translation>
+        </message>
+        <message>
+            <source>Name (like score, lives)</source>
+            <translation>Nome (como score, lives)</translation>
+        </message>
+        <message>
+            <source>Make Template from Selection</source>
+            <translation>Criar modelo a partir da seleção</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>Modelo</translation>
+        </message>
+        <message>
+            <source>Template name (for spawning)</source>
+            <translation>Nome do modelo (para gerar)</translation>
+        </message>
+        <message>
+            <source>Template "%1" made: spawners and "Create from template" can use it</source>
+            <translation>Modelo "%1" criado: geradores e "Criar a partir do modelo" podem usá-lo</translation>
+        </message>
+        <message>
+            <source>Duplicate Selection</source>
+            <translation>Duplicar seleção</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>Duplicar</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Não foi possível abrir %1: %2</translation>
+        </message>
+        <message>
+            <source>The scene was made by a newer RYTE</source>
+            <translation>A cena foi feita por um RYTE mais novo</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no JavaScript engine (Qt QML): scenes can be edited as data but not shown or played.</source>
+            <translation>Esta versão do RYTE não tem motor JavaScript (Qt QML): cenas podem ser editadas como dados, mas não exibidas nem jogadas.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n object(s)</source>
+            <translation>
+                <numerusform>%n objeto</numerusform>
+                <numerusform>%n objetos</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Object</source>
+            <translation>object</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>Mover</translation>
+        </message>
+        <message>
+            <source>Property</source>
+            <translation>Propriedade</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Nome</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>Rotação</translation>
+        </message>
+        <message>
+            <source>Scale X</source>
+            <translation>Escala X</translation>
+        </message>
+        <message>
+            <source>Scale Y</source>
+            <translation>Escala Y</translation>
+        </message>
+        <message>
+            <source>Layer (draw order)</source>
+            <translation>Camada (ordem de desenho)</translation>
+        </message>
+        <message>
+            <source>Visible</source>
+            <translation>Visível</translation>
+        </message>
+        <message>
+            <source>Fixed on screen (HUD)</source>
+            <translation>Fixo na tela (HUD)</translation>
+        </message>
+        <message>
+            <source>player, enemy…</source>
+            <translation>player, enemy…</translation>
+        </message>
+        <message>
+            <source>Tags</source>
+            <translation>Tags</translation>
+        </message>
+        <message>
+            <source>Add Component</source>
+            <translation>Adicionar componente</translation>
+        </message>
+        <message>
+            <source>Remove Component</source>
+            <translation>Remover componente</translation>
+        </message>
+        <message>
+            <source>Remove Behaviour</source>
+            <translation>Remover comportamento</translation>
+        </message>
+        <message>
+            <source>Behaviour</source>
+            <translation>Comportamento</translation>
+        </message>
+        <message>
+            <source>if %1</source>
+            <translation>se %1</translation>
+        </message>
+        <message>
+            <source>Hello</source>
+            <translation>Olá</translation>
+        </message>
+        <message>
+            <source>Sprite</source>
+            <translation>Sprite</translation>
+        </message>
+        <message>
+            <source>Import a picture under Assets, then choose it in the sprite's Picture box</source>
+            <translation>Importe uma imagem em Recursos e escolha-a na caixa Imagem do sprite</translation>
+        </message>
+        <message>
+            <source>Player</source>
+            <translation>Jogador</translation>
+        </message>
+        <message>
+            <source>Platform</source>
+            <translation>Plataforma</translation>
+        </message>
+        <message>
+            <source>Coin</source>
+            <translation>Moeda</translation>
+        </message>
+        <message>
+            <source>Enemy</source>
+            <translation>Inimigo</translation>
+        </message>
+        <message>
+            <source>Score</source>
+            <translation>Pontuação</translation>
+        </message>
+        <message>
+            <source>Add %1</source>
+            <translation>Adicionar %1</translation>
+        </message>
+        <message>
+            <source>Select an object first</source>
+            <translation>Selecione primeiro um objeto</translation>
+        </message>
+        <message>
+            <source>Add Behaviour</source>
+            <translation>Adicionar comportamento</translation>
+        </message>
+        <message>
+            <source>New Event</source>
+            <translation>Novo evento</translation>
+        </message>
+        <message>
+            <source>Key (a, ArrowLeft, Space = " "), tag, or seconds</source>
+            <translation>Tecla (a, ArrowLeft, Espaço = " "), tag ou segundos</translation>
+        </message>
+        <message>
+            <source>Optional: score &gt;= 10 &amp;&amp; self.y &gt; 300</source>
+            <translation>Opcional: score &gt;= 10 &amp;&amp; self.y &gt; 300</translation>
+        </message>
+        <message>
+            <source>When</source>
+            <translation>when</translation>
+        </message>
+        <message>
+            <source>Which</source>
+            <translation>Qual</translation>
+        </message>
+        <message>
+            <source>Only if</source>
+            <translation>Somente se</translation>
+        </message>
+        <message>
+            <source>Add Event</source>
+            <translation>Adicionar evento</translation>
+        </message>
+        <message>
+            <source>Choose an event first (or add one)</source>
+            <translation>Escolha primeiro um evento (ou adicione um)</translation>
+        </message>
+        <message>
+            <source>Add Action</source>
+            <translation>Adicionar ação</translation>
+        </message>
+        <message>
+            <source>Do</source>
+            <translation>Fazer</translation>
+        </message>
+        <message>
+            <source>Import Sound</source>
+            <translation>Importar som</translation>
+        </message>
+        <message>
+            <source>Import Picture</source>
+            <translation>Importar imagem</translation>
+        </message>
+        <message>
+            <source>Sounds (*.wav *.ogg *.mp3)</source>
+            <translation>Sons (*.wav *.ogg *.mp3)</translation>
+        </message>
+        <message>
+            <source>Pictures (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</source>
+            <translation>Imagens (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>Importar</translation>
+        </message>
+        <message>
+            <source>Could not copy %1</source>
+            <translation>Não foi possível copiar %1</translation>
+        </message>
+        <message>
+            <source>"%1" added; sprites and sounds can use it now</source>
+            <translation>"%1" adicionado; sprites e sons já podem usá-lo</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Reproduzir</translation>
+        </message>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>Esta versão não tem o runtime do motor de jogo</translation>
+        </message>
+        <message>
+            <source>Could not read the asset %1</source>
+            <translation>Não foi possível ler o recurso %1</translation>
+        </message>
+        <message>
+            <source>Export HTML5 Game</source>
+            <translation>Exportar jogo HTML5</translation>
+        </message>
+        <message>
+            <source>Web page (*.html)</source>
+            <translation>Página web (*.html)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Exportar</translation>
+        </message>
+        <message>
+            <source>Exported %1: open it in any browser</source>
+            <translation>%1 exportado: abra em qualquer navegador</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>Alteração de extensão</translation>
+        </message>
+        <message>
+            <source>▶ Play Game</source>
+            <translation>▶ Jogar</translation>
+        </message>
+        <message>
+            <source>Pick an object in the scene or the list.
+Add ▸ puts new ones in; ▶ Play Game tries it.</source>
+            <translation>Escolha um objeto na cena ou na lista.
+Adicionar ▸ coloca novos; ▶ Jogar testa.</translation>
         </message>
     </context>
     <context>
@@ -20605,6 +23578,34 @@ alice@example.com, bob@test.com
             <source>Shrink when crowded</source>
             <translation>Encolher quando lotado</translation>
         </message>
+        <message>
+            <source>Open Sound in the Audio Editor</source>
+            <translation>Abrir som no editor de áudio</translation>
+        </message>
+        <message>
+            <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Formats other than WAV need ffmpeg.</source>
+            <translation>Arquivos de som (WAV, MP3, FLAC, OGG…) abrem no editor de forma de onda e espectral. Desligado: abrem no player simples. Formatos além de WAV precisam do ffmpeg.</translation>
+        </message>
+        <message>
+            <source>Office, 3D &amp; CAD</source>
+            <translation>Escritório, 3D e CAD</translation>
+        </message>
+        <message>
+            <source>Edit Documents, Sheets, Slides, 3D and CAD</source>
+            <translation>Editar documentos, planilhas, slides, 3D e CAD</translation>
+        </message>
+        <message>
+            <source>Word, Excel, PowerPoint, Hancom, OpenDocument, 3D model and CAD files open in Designer Studio's editors. Off: they open read-only in the viewers.</source>
+            <translation>Arquivos de Word, Excel, PowerPoint, Hancom, OpenDocument, modelos 3D e CAD abrem nos editores do Designer Studio. Desligado: abrem somente leitura nos visualizadores.</translation>
+        </message>
+        <message>
+            <source>DWG Converter</source>
+            <translation>Conversor DWG</translation>
+        </message>
+        <message>
+            <source>Path of the ODA File Converter or LibreDWG's dwg2dxf, used to open and save DWG drawings. Empty looks for them on the PATH and in the usual install folders.</source>
+            <translation>Caminho do ODA File Converter ou do dwg2dxf do LibreDWG, usado para abrir e salvar desenhos DWG. Vazio procura no PATH e nas pastas de instalação usuais.</translation>
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -20724,6 +23725,519 @@ alice@example.com, bob@test.com
         </message>
     </context>
     <context>
+        <name>SheetEditor</name>
+        <message>
+            <source>Cell or range: type B7 or A1:C9 and press Enter</source>
+            <translation>Célula ou intervalo: digite B7 ou A1:C9 e pressione Enter</translation>
+        </message>
+        <message>
+            <source>Insert a function</source>
+            <translation>Inserir uma função</translation>
+        </message>
+        <message>
+            <source>Value or formula (=SUM(A1:A9))</source>
+            <translation>Valor ou fórmula (=SUM(A1:A9))</translation>
+        </message>
+        <message>
+            <source>New sheet</source>
+            <translation>Nova planilha</translation>
+        </message>
+        <message>
+            <source>New Sheet</source>
+            <translation>Nova planilha</translation>
+        </message>
+        <message>
+            <source>Move Sheet</source>
+            <translation>Mover planilha</translation>
+        </message>
+        <message>
+            <source>Rename Sheet</source>
+            <translation>Renomear planilha</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Nome</translation>
+        </message>
+        <message>
+            <source>Rename…</source>
+            <translation>Renomear…</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>Duplicar</translation>
+        </message>
+        <message>
+            <source>Duplicate Sheet</source>
+            <translation>Duplicar planilha</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Excluir</translation>
+        </message>
+        <message>
+            <source>Delete Sheet</source>
+            <translation>Excluir planilha</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>Recortar</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Copiar</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>Colar</translation>
+        </message>
+        <message>
+            <source>Insert Row</source>
+            <translation>Inserir linha</translation>
+        </message>
+        <message>
+            <source>Insert Column</source>
+            <translation>Inserir coluna</translation>
+        </message>
+        <message>
+            <source>Delete Row</source>
+            <translation>Excluir linha</translation>
+        </message>
+        <message>
+            <source>Delete Column</source>
+            <translation>Excluir coluna</translation>
+        </message>
+        <message>
+            <source>Clear Contents</source>
+            <translation>Limpar conteúdo</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>Limpar</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Salvar</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>Salvar (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Exportar</translation>
+        </message>
+        <message>
+            <source>Save a copy as XLSX, CSV, TSV or PDF</source>
+            <translation>Salvar uma cópia como XLSX, CSV, TSV ou PDF</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Desfazer (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>Refazer (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Bold (Ctrl+B)</source>
+            <translation>Negrito (Ctrl+B)</translation>
+        </message>
+        <message>
+            <source>Italic (Ctrl+I)</source>
+            <translation>Itálico (Ctrl+I)</translation>
+        </message>
+        <message>
+            <source>Underline (Ctrl+U)</source>
+            <translation>Sublinhado (Ctrl+U)</translation>
+        </message>
+        <message>
+            <source>Color</source>
+            <translation>Cor</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Cor do texto</translation>
+        </message>
+        <message>
+            <source>Text Colour</source>
+            <translation>Cor do texto</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>Preencher</translation>
+        </message>
+        <message>
+            <source>Cell colour (cancel for none)</source>
+            <translation>Cor da célula (cancelar = nenhuma)</translation>
+        </message>
+        <message>
+            <source>Cell Colour</source>
+            <translation>Cor da célula</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>Bordas</translation>
+        </message>
+        <message>
+            <source>Thin borders around the cells (again to remove)</source>
+            <translation>Bordas finas em volta das células (de novo para remover)</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>Alinhar</translation>
+        </message>
+        <message>
+            <source>Horizontal and vertical alignment, wrapping</source>
+            <translation>Alinhamento horizontal e vertical, quebra</translation>
+        </message>
+        <message>
+            <source>General</source>
+            <translation>Geral</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Esquerda</translation>
+        </message>
+        <message>
+            <source>Centre</source>
+            <translation>Centro</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Direita</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Topo</translation>
+        </message>
+        <message>
+            <source>Middle</source>
+            <translation>Meio</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Embaixo</translation>
+        </message>
+        <message>
+            <source>Wrap Text</source>
+            <translation>Quebrar texto</translation>
+        </message>
+        <message>
+            <source>Merge Cells</source>
+            <translation>Mesclar células</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Mesclar</translation>
+        </message>
+        <message>
+            <source>Unmerge Cells</source>
+            <translation>Desfazer mesclagem de células</translation>
+        </message>
+        <message>
+            <source>Unmerge</source>
+            <translation>Desfazer mesclagem</translation>
+        </message>
+        <message>
+            <source>Number format (type your own, like 0.0"kg")</source>
+            <translation>Formato de número (digite o seu, como 0.0"kg")</translation>
+        </message>
+        <message>
+            <source>Fewer decimals</source>
+            <translation>Menos casas decimais</translation>
+        </message>
+        <message>
+            <source>More decimals</source>
+            <translation>Mais casas decimais</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>Células</translation>
+        </message>
+        <message>
+            <source>Rows, columns, fill</source>
+            <translation>Linhas, colunas, preenchimento</translation>
+        </message>
+        <message>
+            <source>Insert Row Above</source>
+            <translation>Inserir linha acima</translation>
+        </message>
+        <message>
+            <source>Insert Column Left</source>
+            <translation>Inserir coluna à esquerda</translation>
+        </message>
+        <message>
+            <source>Delete Rows</source>
+            <translation>Excluir linhas</translation>
+        </message>
+        <message>
+            <source>Delete Columns</source>
+            <translation>Excluir colunas</translation>
+        </message>
+        <message>
+            <source>Fill Down (Ctrl+D)</source>
+            <translation>Preencher abaixo (Ctrl+D)</translation>
+        </message>
+        <message>
+            <source>Fill Right (Ctrl+R)</source>
+            <translation>Preencher à direita (Ctrl+R)</translation>
+        </message>
+        <message>
+            <source>Fill Series</source>
+            <translation>Preencher série</translation>
+        </message>
+        <message>
+            <source>Column Width…</source>
+            <translation>Largura da coluna…</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>Largura</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Column Width</source>
+            <translation>Largura da coluna</translation>
+        </message>
+        <message>
+            <source>Freeze Panes Here</source>
+            <translation>Congelar painéis aqui</translation>
+        </message>
+        <message>
+            <source>Freeze Panes</source>
+            <translation>Congelar painéis</translation>
+        </message>
+        <message>
+            <source>Panes are frozen in the saved file at %1 (the grid here scrolls as a whole)</source>
+            <translation>Os painéis estão congelados em %1 no arquivo salvo (aqui a grade rola inteira)</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Dados</translation>
+        </message>
+        <message>
+            <source>Sum, sort, filter, find</source>
+            <translation>Soma, classificar, filtrar, localizar</translation>
+        </message>
+        <message>
+            <source>AutoSum (Alt+=)</source>
+            <translation>AutoSoma (Alt+=)</translation>
+        </message>
+        <message>
+            <source>Average</source>
+            <translation>Média</translation>
+        </message>
+        <message>
+            <source>Count</source>
+            <translation>Contagem</translation>
+        </message>
+        <message>
+            <source>Maximum</source>
+            <translation>Máximo</translation>
+        </message>
+        <message>
+            <source>Minimum</source>
+            <translation>Mínimo</translation>
+        </message>
+        <message>
+            <source>Sort A → Z</source>
+            <translation>Classificar A → Z</translation>
+        </message>
+        <message>
+            <source>Sort Z → A</source>
+            <translation>Classificar Z → A</translation>
+        </message>
+        <message>
+            <source>Filter…</source>
+            <translation>Filtro…</translation>
+        </message>
+        <message>
+            <source>Show All Rows</source>
+            <translation>Mostrar todas as linhas</translation>
+        </message>
+        <message>
+            <source>Find and Replace… (Ctrl+F)</source>
+            <translation>Localizar e substituir… (Ctrl+F)</translation>
+        </message>
+        <message>
+            <source>Chart</source>
+            <translation>Gráfico</translation>
+        </message>
+        <message>
+            <source>A chart of the selected cells</source>
+            <translation>Um gráfico das células selecionadas</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Não foi possível abrir %1: %2</translation>
+        </message>
+        <message>
+            <source>RYTE cannot write .%1 files: saving asks for a new file (XLSX keeps the most).</source>
+            <translation>O RYTE não grava arquivos .%1: ao salvar, pede-se um novo arquivo (XLSX preserva mais).</translation>
+        </message>
+        <message>
+            <source>Edit %1</source>
+            <translation>Editar %1</translation>
+        </message>
+        <message>
+            <source>Format</source>
+            <translation>Formatar</translation>
+        </message>
+        <message>
+            <source>Count: %1</source>
+            <translation>Contagem: %1</translation>
+        </message>
+        <message>
+            <source>Sum: %1</source>
+            <translation>Soma: %1</translation>
+        </message>
+        <message>
+            <source>Average: %1</source>
+            <translation>Média: %1</translation>
+        </message>
+        <message>
+            <source>Save Workbook</source>
+            <translation>Salvar pasta de trabalho</translation>
+        </message>
+        <message>
+            <source>Excel Workbook (*.xlsx);;CSV (*.csv)</source>
+            <translation>Pasta de trabalho do Excel (*.xlsx);;CSV (*.csv)</translation>
+        </message>
+        <message>
+            <source>Export Workbook</source>
+            <translation>Exportar pasta de trabalho</translation>
+        </message>
+        <message>
+            <source>Excel Workbook (*.xlsx);;CSV, this sheet (*.csv);;TSV, this sheet (*.tsv);;HTML table, this sheet (*.html)</source>
+            <translation>Pasta de trabalho do Excel (*.xlsx);;CSV, esta planilha (*.csv);;TSV, esta planilha (*.tsv);;Tabela HTML, esta planilha (*.html)</translation>
+        </message>
+        <message>
+            <source>Fill Down</source>
+            <translation>Preencher abaixo</translation>
+        </message>
+        <message>
+            <source>Fill Right</source>
+            <translation>Preencher à direita</translation>
+        </message>
+        <message>
+            <source>AutoSum</source>
+            <translation>AutoSoma</translation>
+        </message>
+        <message>
+            <source>Insert Rows</source>
+            <translation>Inserir linhas</translation>
+        </message>
+        <message>
+            <source>Insert Columns</source>
+            <translation>Inserir colunas</translation>
+        </message>
+        <message>
+            <source>Filter</source>
+            <translation>Filtrar</translation>
+        </message>
+        <message>
+            <source>&gt;100, &lt;&gt;done, Seoul*, or a value</source>
+            <translation>&gt;100, &lt;&gt;feito, Lisboa*, ou um valor</translation>
+        </message>
+        <message>
+            <source>The first row is a header</source>
+            <translation>A primeira linha é um cabeçalho</translation>
+        </message>
+        <message>
+            <source>No header row</source>
+            <translation>Sem linha de cabeçalho</translation>
+        </message>
+        <message>
+            <source>Column</source>
+            <translation>Coluna</translation>
+        </message>
+        <message>
+            <source>Show rows where</source>
+            <translation>Mostrar linhas onde</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n row(s) hidden by the filter</source>
+            <translation>
+                <numerusform>%n linha oculta pelo filtro</numerusform>
+                <numerusform>%n linhas ocultas pelo filtro</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Select the cells to chart first (labels in the first column or row)</source>
+            <translation>Selecione primeiro as células do gráfico (rótulos na primeira coluna ou linha)</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>Colunas</translation>
+        </message>
+        <message>
+            <source>Lines</source>
+            <translation>Linhas</translation>
+        </message>
+        <message>
+            <source>Pie</source>
+            <translation>Pizza</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Barras</translation>
+        </message>
+        <message>
+            <source>Chart title</source>
+            <translation>Título do gráfico</translation>
+        </message>
+        <message>
+            <source>Save as PNG…</source>
+            <translation>Salvar como PNG…</translation>
+        </message>
+        <message>
+            <source>Save Chart</source>
+            <translation>Salvar gráfico</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>Imagem PNG (*.png)</translation>
+        </message>
+        <message>
+            <source>Find and Replace</source>
+            <translation>Localizar e substituir</translation>
+        </message>
+        <message>
+            <source>Find</source>
+            <translation>Localizar</translation>
+        </message>
+        <message>
+            <source>Replace with</source>
+            <translation>Substituir por</translation>
+        </message>
+        <message>
+            <source>Find Next</source>
+            <translation>Localizar próximo</translation>
+        </message>
+        <message>
+            <source>Replace All</source>
+            <translation>Substituir tudo</translation>
+        </message>
+        <message>
+            <source>"%1" was not found</source>
+            <translation>"%1" não foi encontrado</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replaced in %n cell(s)</source>
+            <translation>
+                <numerusform>Substituído em %n célula</numerusform>
+                <numerusform>Substituído em %n células</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>Alteração de extensão</translation>
+        </message>
+    </context>
+    <context>
         <name>SimpleTerminal</name>
         <message>
             <source>Stop (Ctrl+C)</source>
@@ -20756,6 +24270,424 @@ alice@example.com, bob@test.com
         <message>
             <source>Failed to start: %1</source>
             <translation>Falha ao iniciar: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>SlideEditor</name>
+        <message>
+            <source>Edit Text</source>
+            <translation>Editar texto</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>Mover</translation>
+        </message>
+        <message>
+            <source>Resize</source>
+            <translation>Redimensionar</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Excluir</translation>
+        </message>
+        <message>
+            <source>Title Slide</source>
+            <translation>Slide de título</translation>
+        </message>
+        <message>
+            <source>Title and Content</source>
+            <translation>Título e conteúdo</translation>
+        </message>
+        <message>
+            <source>Section Header</source>
+            <translation>Cabeçalho de seção</translation>
+        </message>
+        <message>
+            <source>Two Columns</source>
+            <translation>Duas colunas</translation>
+        </message>
+        <message>
+            <source>Blank</source>
+            <translation>Em branco</translation>
+        </message>
+        <message>
+            <source>Rectangle</source>
+            <translation>Retângulo</translation>
+        </message>
+        <message>
+            <source>Rounded Rectangle</source>
+            <translation>Retângulo arredondado</translation>
+        </message>
+        <message>
+            <source>Ellipse</source>
+            <translation>Elipse</translation>
+        </message>
+        <message>
+            <source>Triangle</source>
+            <translation>Triangular</translation>
+        </message>
+        <message>
+            <source>Diamond</source>
+            <translation>Losango</translation>
+        </message>
+        <message>
+            <source>Hexagon</source>
+            <translation>Hexágono</translation>
+        </message>
+        <message>
+            <source>Arrow</source>
+            <translation>Seta</translation>
+        </message>
+        <message>
+            <source>Star</source>
+            <translation>Estrela</translation>
+        </message>
+        <message>
+            <source>Line</source>
+            <translation>Linha</translation>
+        </message>
+        <message>
+            <source>Light</source>
+            <translation>Leve</translation>
+        </message>
+        <message>
+            <source>Dark</source>
+            <translation>Escuro</translation>
+        </message>
+        <message>
+            <source>Ocean</source>
+            <translation>Oceano</translation>
+        </message>
+        <message>
+            <source>Forest</source>
+            <translation>Floresta</translation>
+        </message>
+        <message>
+            <source>Sunset</source>
+            <translation>Pôr do sol</translation>
+        </message>
+        <message>
+            <source>Monochrome</source>
+            <translation>Monocromático</translation>
+        </message>
+        <message>
+            <source>Speaker notes</source>
+            <translation>Anotações do orador</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source> pt</source>
+            <translation> pt</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Nenhum</translation>
+        </message>
+        <message>
+            <source>Fade</source>
+            <translation>Esmaecer</translation>
+        </message>
+        <message>
+            <source>Push</source>
+            <translation>Push</translation>
+        </message>
+        <message>
+            <source>Wipe</source>
+            <translation>Varredura</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>Largura</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>Altura</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>Rotação</translation>
+        </message>
+        <message>
+            <source>Text size</source>
+            <translation>Tamanho do texto</translation>
+        </message>
+        <message>
+            <source>Fill Colour…</source>
+            <translation>Cor de preenchimento…</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>Preencher</translation>
+        </message>
+        <message>
+            <source>Line Colour…</source>
+            <translation>Cor da linha…</translation>
+        </message>
+        <message>
+            <source>Text Colour…</source>
+            <translation>Cor do texto…</translation>
+        </message>
+        <message>
+            <source>Text Colour</source>
+            <translation>Cor do texto</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>Negrito</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Esquerda</translation>
+        </message>
+        <message>
+            <source>Centre</source>
+            <translation>Centro</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Direita</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>Alinhar</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Topo</translation>
+        </message>
+        <message>
+            <source>Middle</source>
+            <translation>Meio</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Embaixo</translation>
+        </message>
+        <message>
+            <source>Vertical</source>
+            <translation>Vertical</translation>
+        </message>
+        <message>
+            <source>Bring to Front</source>
+            <translation>Trazer para a frente</translation>
+        </message>
+        <message>
+            <source>Send to Back</source>
+            <translation>Enviar para trás</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>Duplicar</translation>
+        </message>
+        <message>
+            <source>Transition</source>
+            <translation>Transição</translation>
+        </message>
+        <message>
+            <source>Position</source>
+            <translation>Posição</translation>
+        </message>
+        <message>
+            <source>Text Size</source>
+            <translation>Tamanho do texto</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>Notas</translation>
+        </message>
+        <message>
+            <source>Move Slide</source>
+            <translation>Mover slide</translation>
+        </message>
+        <message>
+            <source>New Slide: %1</source>
+            <translation>Novo slide: %1</translation>
+        </message>
+        <message>
+            <source>Duplicate Slide</source>
+            <translation>Duplicar slide</translation>
+        </message>
+        <message>
+            <source>Delete Slide</source>
+            <translation>Excluir slide</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Salvar</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>Salvar (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Exportar</translation>
+        </message>
+        <message>
+            <source>PDF, pictures, outline</source>
+            <translation>PDF, imagens, estrutura</translation>
+        </message>
+        <message>
+            <source>PDF…</source>
+            <translation>PDF…</translation>
+        </message>
+        <message>
+            <source>Export PDF</source>
+            <translation>Exportar PDF</translation>
+        </message>
+        <message>
+            <source>PDF (*.pdf)</source>
+            <translation>PDF (*.pdf)</translation>
+        </message>
+        <message>
+            <source>Slides as PNG Pictures…</source>
+            <translation>Slides como imagens PNG…</translation>
+        </message>
+        <message>
+            <source>Outline as Markdown…</source>
+            <translation>Estrutura como Markdown…</translation>
+        </message>
+        <message>
+            <source>Export Outline</source>
+            <translation>Exportar estrutura</translation>
+        </message>
+        <message>
+            <source>Markdown (*.md)</source>
+            <translation>Markdown (*.md)</translation>
+        </message>
+        <message>
+            <source>PowerPoint (.pptx)…</source>
+            <translation>PowerPoint (.pptx)…</translation>
+        </message>
+        <message>
+            <source>Export PowerPoint</source>
+            <translation>Exportar PowerPoint</translation>
+        </message>
+        <message>
+            <source>PowerPoint (*.pptx)</source>
+            <translation>PowerPoint (*.pptx)</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Desfazer (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>Refazer (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>New Slide</source>
+            <translation>Novo slide</translation>
+        </message>
+        <message>
+            <source>A new slide after this one (Ctrl+M)</source>
+            <translation>Um novo slide depois deste (Ctrl+M)</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Texto</translation>
+        </message>
+        <message>
+            <source>A text box</source>
+            <translation>Uma caixa de texto</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>Forma</translation>
+        </message>
+        <message>
+            <source>Rectangles, ellipses, arrows…</source>
+            <translation>Retângulos, elipses, setas…</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>Imagem</translation>
+        </message>
+        <message>
+            <source>Insert a picture</source>
+            <translation>Inserir uma imagem</translation>
+        </message>
+        <message>
+            <source>Insert Picture</source>
+            <translation>Inserir imagem</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.jpeg *.gif *.bmp *.webp)</source>
+            <translation>Imagens (*.png *.jpg *.jpeg *.gif *.bmp *.webp)</translation>
+        </message>
+        <message>
+            <source>The picture could not be read</source>
+            <translation>Não foi possível ler a imagem</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Fundo</translation>
+        </message>
+        <message>
+            <source>This slide's background colour</source>
+            <translation>Cor de fundo deste slide</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>Tema</translation>
+        </message>
+        <message>
+            <source>Colours for every slide</source>
+            <translation>Cores para todos os slides</translation>
+        </message>
+        <message>
+            <source>▶ Present</source>
+            <translation>▶ Apresentar</translation>
+        </message>
+        <message>
+            <source>Slide show from the start (F5); Shift+F5 from this slide</source>
+            <translation>Apresentação desde o início (F5); Shift+F5 a partir deste slide</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Não foi possível abrir %1: %2</translation>
+        </message>
+        <message>
+            <source>RYTE cannot write .%1 files: saving asks for a new file (PPTX keeps the most).</source>
+            <translation>O RYTE não grava arquivos .%1: ao salvar, pede-se um novo arquivo (PPTX preserva mais).</translation>
+        </message>
+        <message>
+            <source>Slide %1 of %2</source>
+            <translation>Slide %1 de %2</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Inserir</translation>
+        </message>
+        <message>
+            <source>Export Slides as Pictures</source>
+            <translation>Exportar slides como imagens</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n slide(s) saved as pictures</source>
+            <translation>
+                <numerusform>%n slide salvo como imagem</numerusform>
+                <numerusform>%n slides salvos como imagens</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Save Presentation</source>
+            <translation>Salvar apresentação</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>Alteração de extensão</translation>
         </message>
     </context>
     <context>
@@ -23180,6 +27112,496 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
         <message>
             <source>Could not save %1: %2</source>
             <translation>Não foi possível salvar %1: %2</translation>
+        </message>
+        <message>
+            <source>Run App</source>
+            <translation>Executar app</translation>
+        </message>
+        <message>
+            <source>App Window</source>
+            <translation>Janela do app</translation>
+        </message>
+        <message>
+            <source>Frameless (the app draws its own window)</source>
+            <translation>Sem moldura (o app desenha a própria janela)</translation>
+        </message>
+        <message>
+            <source>Own title bar with close and minimise (frameless)</source>
+            <translation>Barra de título própria com fechar e minimizar (sem moldura)</translation>
+        </message>
+        <message>
+            <source>Resizable</source>
+            <translation>Redimensionável</translation>
+        </message>
+        <message>
+            <source>Always on top</source>
+            <translation>Sempre no topo</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Window opacity</source>
+            <translation>Opacidade da janela</translation>
+        </message>
+        <message>
+            <source>Title bar colour</source>
+            <translation>Cor da barra de título</translation>
+        </message>
+        <message>
+            <source>Title text colour</source>
+            <translation>Cor do texto do título</translation>
+        </message>
+        <message>
+            <source>App Script</source>
+            <translation>Script do app</translation>
+        </message>
+        <message>
+            <source>JavaScript run when the app starts. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</source>
+            <translation>JavaScript executado quando o app inicia. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</translation>
+        </message>
+        <message>
+            <source>Click Script</source>
+            <translation>Script de clique</translation>
+        </message>
+        <message>
+            <source>Select an element first</source>
+            <translation>Selecione primeiro um elemento</translation>
+        </message>
+        <message>
+            <source>Click Script: %1</source>
+            <translation>Script de clique: %1</translation>
+        </message>
+        <message>
+            <source>JavaScript run when this element is clicked in the running app; `self` is its name. Example: app.setText("result", app.value("name") + "!")</source>
+            <translation>JavaScript executado ao clicar neste elemento no app; `self` é o nome dele. Exemplo: app.setText("result", app.value("name") + "!")</translation>
+        </message>
+    </context>
+    <context>
+        <name>VideoEditor</name>
+        <message>
+            <source>Track</source>
+            <translation>Faixa</translation>
+        </message>
+        <message>
+            <source>Move Clip</source>
+            <translation>Mover clipe</translation>
+        </message>
+        <message>
+            <source>Trim Clip</source>
+            <translation>Aparar clipe</translation>
+        </message>
+        <message>
+            <source>Close Gap Here</source>
+            <translation>Fechar lacuna aqui</translation>
+        </message>
+        <message>
+            <source>Close Gap</source>
+            <translation>Fechar lacuna</translation>
+        </message>
+        <message>
+            <source>Add Marker</source>
+            <translation>Adicionar marcador</translation>
+        </message>
+        <message>
+            <source>Marker</source>
+            <translation>Marcador</translation>
+        </message>
+        <message>
+            <source>Media (double-click to add at the playhead)</source>
+            <translation>Mídia (clique duplo para adicionar na agulha)</translation>
+        </message>
+        <message>
+            <source>Import…</source>
+            <translation>Importar…</translation>
+        </message>
+        <message>
+            <source>Start (Home)</source>
+            <translation>Início (Home)</translation>
+        </message>
+        <message>
+            <source>One frame back (←)</source>
+            <translation>Um quadro para trás (←)</translation>
+        </message>
+        <message>
+            <source>▶ Play</source>
+            <translation>▶ Reproduzir</translation>
+        </message>
+        <message>
+            <source>Render a quick preview from the playhead and play it</source>
+            <translation>Renderizar uma prévia rápida a partir da agulha e reproduzi-la</translation>
+        </message>
+        <message>
+            <source>One frame forward (→)</source>
+            <translation>Um quadro para frente (→)</translation>
+        </message>
+        <message>
+            <source>End (End)</source>
+            <translation>Fim (End)</translation>
+        </message>
+        <message>
+            <source> s</source>
+            <translation> s</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Preto e branco</translation>
+        </message>
+        <message>
+            <source>Mute its sound</source>
+            <translation>Silenciar o som</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Iniciar</translation>
+        </message>
+        <message>
+            <source>Source in</source>
+            <translation>Entrada da origem</translation>
+        </message>
+        <message>
+            <source>Source out</source>
+            <translation>Saída da origem</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Velocidade</translation>
+        </message>
+        <message>
+            <source>Volume</source>
+            <translation>Volume</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>Opacidade</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Scale</source>
+            <translation>Escala</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>Rotação</translation>
+        </message>
+        <message>
+            <source>Fade in</source>
+            <translation>Fade in</translation>
+        </message>
+        <message>
+            <source>Fade out</source>
+            <translation>Fade out</translation>
+        </message>
+        <message>
+            <source>Brightness</source>
+            <translation>Brilho</translation>
+        </message>
+        <message>
+            <source>Contrast</source>
+            <translation>Contraste</translation>
+        </message>
+        <message>
+            <source>Saturation</source>
+            <translation>Saturação</translation>
+        </message>
+        <message>
+            <source>Blur</source>
+            <translation>Desfoque</translation>
+        </message>
+        <message>
+            <source>Title text</source>
+            <translation>Texto do título</translation>
+        </message>
+        <message>
+            <source>Title size</source>
+            <translation>Tamanho do título</translation>
+        </message>
+        <message>
+            <source>Colour…</source>
+            <translation>Cor…</translation>
+        </message>
+        <message>
+            <source>Title / card colour</source>
+            <translation>Cor do título / cartão</translation>
+        </message>
+        <message>
+            <source>Clip Properties</source>
+            <translation>Propriedades do clipe</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Cor</translation>
+        </message>
+        <message>
+            <source>Split</source>
+            <translation>Dividir</translation>
+        </message>
+        <message>
+            <source>Delete Clip</source>
+            <translation>Excluir clipe</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Salvar</translation>
+        </message>
+        <message>
+            <source>Save the project (Ctrl+S)</source>
+            <translation>Salvar o projeto (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Exportar…</translation>
+        </message>
+        <message>
+            <source>Render MP4, WebM, GIF, MP3 or WAV</source>
+            <translation>Renderizar MP4, WebM, GIF, MP3 ou WAV</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Desfazer (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Y)</source>
+            <translation>Refazer (Ctrl+Y)</translation>
+        </message>
+        <message>
+            <source>Add video, sound and pictures to the media list</source>
+            <translation>Adicionar vídeo, som e imagens à lista de mídia</translation>
+        </message>
+        <message>
+            <source>Title</source>
+            <translation>Título</translation>
+        </message>
+        <message>
+            <source>A text title at the playhead</source>
+            <translation>Um título de texto na agulha</translation>
+        </message>
+        <message>
+            <source>Colour Card</source>
+            <translation>Cartão de cor</translation>
+        </message>
+        <message>
+            <source>A plain colour at the playhead</source>
+            <translation>Uma cor sólida na agulha</translation>
+        </message>
+        <message>
+            <source>Split (S)</source>
+            <translation>Dividir (S)</translation>
+        </message>
+        <message>
+            <source>Cut the selected clip at the playhead</source>
+            <translation>Cortar o clipe selecionado na agulha</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Excluir</translation>
+        </message>
+        <message>
+            <source>Remove the selected clip (Delete)</source>
+            <translation>Remover o clipe selecionado (Delete)</translation>
+        </message>
+        <message>
+            <source>Tracks</source>
+            <translation>Faixas</translation>
+        </message>
+        <message>
+            <source>Add tracks</source>
+            <translation>Adicionar faixas</translation>
+        </message>
+        <message>
+            <source>Add Video Track</source>
+            <translation>Adicionar faixa de vídeo</translation>
+        </message>
+        <message>
+            <source>Add Track</source>
+            <translation>Adicionar faixa</translation>
+        </message>
+        <message>
+            <source>Add Audio Track</source>
+            <translation>Adicionar faixa de áudio</translation>
+        </message>
+        <message>
+            <source>Project…</source>
+            <translation>Projeto…</translation>
+        </message>
+        <message>
+            <source>Frame size, frame rate, background</source>
+            <translation>Tamanho do quadro, taxa de quadros, fundo</translation>
+        </message>
+        <message>
+            <source>Zoom to Fit</source>
+            <translation>Zoom para ajustar</translation>
+        </message>
+        <message>
+            <source>The whole timeline</source>
+            <translation>Linha do tempo inteira</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Não foi possível abrir %1: %2</translation>
+        </message>
+        <message>
+            <source>The video editor renders with ffmpeg, which was not found. Install it (it must be on PATH) to see frames and export.</source>
+            <translation>O editor de vídeo renderiza com o ffmpeg, que não foi encontrado. Instale-o (precisa estar no PATH) para ver quadros e exportar.</translation>
+        </message>
+        <message>
+            <source> (missing)</source>
+            <translation> (ausente)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n clip(s)</source>
+            <translation>
+                <numerusform>%n clipe</numerusform>
+                <numerusform>%n clipes</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>length %1</source>
+            <translation>duração %1</translation>
+        </message>
+        <message>
+            <source>Import Media</source>
+            <translation>Importar mídia</translation>
+        </message>
+        <message>
+            <source>Media (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.flac *.ogg *.m4a *.aac *.png *.jpg *.jpeg *.gif *.webp *.bmp);;All files (*)</source>
+            <translation>Mídia (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.flac *.ogg *.m4a *.aac *.png *.jpg *.jpeg *.gif *.webp *.bmp);;Todos os arquivos (*)</translation>
+        </message>
+        <message>
+            <source>ffmpeg is needed to read media files</source>
+            <translation>O ffmpeg é necessário para ler arquivos de mídia</translation>
+        </message>
+        <message>
+            <source>Add Clip</source>
+            <translation>Adicionar clipe</translation>
+        </message>
+        <message>
+            <source>Add Title</source>
+            <translation>Adicionar título</translation>
+        </message>
+        <message>
+            <source>Add Colour Card</source>
+            <translation>Adicionar cartão de cor</translation>
+        </message>
+        <message>
+            <source>ffmpeg not found</source>
+            <translation>ffmpeg não encontrado</translation>
+        </message>
+        <message>
+            <source>Preparing the preview…</source>
+            <translation>Preparando a prévia…</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancelar</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Visualizar</translation>
+        </message>
+        <message>
+            <source>Preview rendered to %1 (this build cannot play video)</source>
+            <translation>Prévia renderizada em %1 (esta versão não reproduz vídeo)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Exportar</translation>
+        </message>
+        <message>
+            <source>Exporting needs ffmpeg on PATH.</source>
+            <translation>Exportar requer o ffmpeg no PATH.</translation>
+        </message>
+        <message>
+            <source>Export Video</source>
+            <translation>Exportar vídeo</translation>
+        </message>
+        <message>
+            <source>MP4 (H.264 + AAC)</source>
+            <translation>MP4 (H.264 + AAC)</translation>
+        </message>
+        <message>
+            <source>WebM (VP9 + Opus)</source>
+            <translation>WebM (VP9 + Opus)</translation>
+        </message>
+        <message>
+            <source>Animated GIF</source>
+            <translation>GIF animado</translation>
+        </message>
+        <message>
+            <source>Sound only: MP3</source>
+            <translation>Só som: MP3</translation>
+        </message>
+        <message>
+            <source>Sound only: WAV</source>
+            <translation>Só som: WAV</translation>
+        </message>
+        <message>
+            <source>Project size (%1×%2)</source>
+            <translation>Tamanho do projeto (%1×%2)</translation>
+        </message>
+        <message>
+            <source>CRF: lower is better quality and a larger file (18–28 is usual)</source>
+            <translation>CRF: menor é melhor qualidade e arquivo maior (18–28 é o usual)</translation>
+        </message>
+        <message>
+            <source>Format</source>
+            <translation>Formatar</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Tamanho</translation>
+        </message>
+        <message>
+            <source>Quality (CRF)</source>
+            <translation>Qualidade (CRF)</translation>
+        </message>
+        <message>
+            <source>Exporting %1…</source>
+            <translation>Exportando %1…</translation>
+        </message>
+        <message>
+            <source>Exported %1</source>
+            <translation>%1 exportado</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>Largura</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>Altura</translation>
+        </message>
+        <message>
+            <source>Frame rate</source>
+            <translation>Taxa de quadros</translation>
+        </message>
+        <message>
+            <source> fps</source>
+            <translation> fps</translation>
+        </message>
+        <message>
+            <source>Project</source>
+            <translation>Projeto</translation>
+        </message>
+        <message>
+            <source>Project Settings</source>
+            <translation>Configurações do projeto</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>Alteração de extensão</translation>
         </message>
     </context>
     <context>

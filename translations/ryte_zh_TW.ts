@@ -7631,10 +7631,6 @@ Decimal: %3</source>
             <translation>設計師</translation>
         </message>
         <message>
-            <source>%1 Studio</source>
-            <translation>%1 Studio</translation>
-        </message>
-        <message>
             <source>Customize Layout…</source>
             <translation>自訂版面配置…</translation>
         </message>
@@ -7657,6 +7653,10 @@ Decimal: %3</source>
         <message>
             <source>%1 (Workspace)</source>
             <translation>%1 (工作區)</translation>
+        </message>
+        <message>
+            <source>%1 Studio · click again for its start page</source>
+            <translation>%1 工作室 · 再按一下開啟起始頁</translation>
         </message>
         <message>
             <source>Undefined Project · %1</source>
@@ -15077,6 +15077,22 @@ Max: %4</source>
         <message>
             <source>Dev Studio: Export React…</source>
             <translation>Dev Studio：匯出 React…</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Vector Drawing</source>
+            <translation>Designer Studio：新增向量繪圖</translation>
+        </message>
+        <message>
+            <source>Drawing</source>
+            <translation>繪圖</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Game Scene</source>
+            <translation>Dev Studio：新增遊戲場景</translation>
+        </message>
+        <message>
+            <source>Level</source>
+            <translation>電平</translation>
         </message>
         <message>
             <source>Designer Studio: Edit SVG in Vector Editor…</source>
@@ -27984,8 +28000,20 @@ Ctrl+Enter 執行游標所在的陳述式 (或選取範圍)。</translation>
             <translation>新增流程（視覺化程式）</translation>
         </message>
         <message>
+            <source>New Game Scene</source>
+            <translation>新增遊戲場景</translation>
+        </message>
+        <message>
             <source>New Pixel Art</source>
             <translation>新增像素畫</translation>
+        </message>
+        <message>
+            <source>New Vector Drawing (SVG)</source>
+            <translation>新增向量繪圖 (SVG)</translation>
+        </message>
+        <message>
+            <source>Edit SVG in Vector Editor…</source>
+            <translation>在向量編輯器中編輯 SVG…</translation>
         </message>
         <message>
             <source>Open Image in Pixel Studio…</source>

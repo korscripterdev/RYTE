@@ -6982,5 +6982,11 @@
 	"Unite": "聯集",
 	"Volume (0-1)": "音量（0-1）",
 	"characters that block, like #=": "會阻擋的字元，如 #=",
-	"rows split by |; . or space is empty": "列用 | 分隔；. 或空格表示空"
+	"rows split by |; . or space is empty": "列用 | 分隔；. 或空格表示空",
+	"%1 Studio · click again for its start page": "%1 工作室 · 再按一下開啟起始頁",
+	"Designer Studio: New Vector Drawing": "Designer Studio：新增向量繪圖",
+	"Dev Studio: New Game Scene": "Dev Studio：新增遊戲場景",
+	"Drawing": "繪圖",
+	"Edit SVG in Vector Editor…": "在向量編輯器中編輯 SVG…",
+	"New Vector Drawing (SVG)": "新增向量繪圖 (SVG)"
 }

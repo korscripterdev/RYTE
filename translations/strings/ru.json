@@ -7266,5 +7266,11 @@
 	"Unite": "Объединение",
 	"Volume (0-1)": "Громкость (0-1)",
 	"characters that block, like #=": "символы-препятствия, например #=",
-	"rows split by |; . or space is empty": "строки разделяются |; . или пробел — пусто"
+	"rows split by |; . or space is empty": "строки разделяются |; . или пробел — пусто",
+	"%1 Studio · click again for its start page": "Студия %1 · нажмите ещё раз для начальной страницы",
+	"Designer Studio: New Vector Drawing": "Designer Studio: новый векторный рисунок",
+	"Dev Studio: New Game Scene": "Dev Studio: новая игровая сцена",
+	"Drawing": "Рисунок",
+	"Edit SVG in Vector Editor…": "Редактировать SVG в векторном редакторе…",
+	"New Vector Drawing (SVG)": "Новый векторный рисунок (SVG)"
 }

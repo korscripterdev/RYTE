@@ -6982,5 +6982,11 @@
 	"Unite": "合并",
 	"Volume (0-1)": "音量（0-1）",
 	"characters that block, like #=": "会阻挡的字符，如 #=",
-	"rows split by |; . or space is empty": "行用 | 分隔；. 或空格表示空"
+	"rows split by |; . or space is empty": "行用 | 分隔；. 或空格表示空",
+	"%1 Studio · click again for its start page": "%1 工作室 · 再次单击打开起始页",
+	"Designer Studio: New Vector Drawing": "Designer Studio：新建矢量绘图",
+	"Dev Studio: New Game Scene": "Dev Studio：新建游戏场景",
+	"Drawing": "绘图",
+	"Edit SVG in Vector Editor…": "在矢量编辑器中编辑 SVG…",
+	"New Vector Drawing (SVG)": "新建矢量绘图 (SVG)"
 }

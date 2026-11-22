@@ -41,8 +41,11 @@ StudioHome::StudioHome(Kind kind, QWidget *parent)
 		link(QStringLiteral("plus"), tr("New UI Design"), QStringLiteral("Dev Studio: New UI Design"));
 		link(QStringLiteral("folder-open"), tr("Open UI Design (.ryui)…"), QStringLiteral("Dev Studio: Open UI Design…"));
 		link(QStringLiteral("play"), tr("New Flow (visual program)"), QStringLiteral("Dev Studio: New Flow"));
+		link(QStringLiteral("play"), tr("New Game Scene"), QStringLiteral("Dev Studio: New Game Scene"));
 	} else {
 		link(QStringLiteral("plus"), tr("New Pixel Art"), QStringLiteral("Designer Studio: New Pixel Art…"));
+		link(QStringLiteral("pen"), tr("New Vector Drawing (SVG)"), QStringLiteral("Designer Studio: New Vector Drawing"));
+		link(QStringLiteral("pen"), tr("Edit SVG in Vector Editor…"), QStringLiteral("Designer Studio: Edit SVG in Vector Editor…"));
 		link(QStringLiteral("image"), tr("Open Image in Pixel Studio…"), QStringLiteral("Designer Studio: Open Image in Pixel Studio…"));
 		link(QStringLiteral("music"), tr("Show a Sound's Waveform…"), QStringLiteral("Designer Studio: Show Waveform"));
 		link(QStringLiteral("music"), tr("Trim Sound or Video…"), QStringLiteral("Designer Studio: Trim Sound or Video…"));

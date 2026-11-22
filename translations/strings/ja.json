@@ -6982,5 +6982,11 @@
 	"Unite": "合体",
 	"Volume (0-1)": "音量 (0-1)",
 	"characters that block, like #=": "壁になる文字、例: #=",
-	"rows split by |; . or space is empty": "行は | で区切る。. か空白は空き"
+	"rows split by |; . or space is empty": "行は | で区切る。. か空白は空き",
+	"%1 Studio · click again for its start page": "%1 スタジオ · もう一度押すとスタート画面",
+	"Designer Studio: New Vector Drawing": "Designer Studio: 新しいベクター画像",
+	"Dev Studio: New Game Scene": "Dev Studio: 新しいゲームシーン",
+	"Drawing": "図",
+	"Edit SVG in Vector Editor…": "ベクターエディターで SVG を編集…",
+	"New Vector Drawing (SVG)": "新しいベクター画像 (SVG)"
 }

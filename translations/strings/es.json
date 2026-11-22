@@ -7124,5 +7124,11 @@
 	"Unite": "Unir",
 	"Volume (0-1)": "Volumen (0-1)",
 	"characters that block, like #=": "caracteres que bloquean, como #=",
-	"rows split by |; . or space is empty": "filas separadas por |; . o espacio es vacío"
+	"rows split by |; . or space is empty": "filas separadas por |; . o espacio es vacío",
+	"%1 Studio · click again for its start page": "Estudio %1 · pulsa otra vez para su página de inicio",
+	"Designer Studio: New Vector Drawing": "Designer Studio: Nuevo dibujo vectorial",
+	"Dev Studio: New Game Scene": "Dev Studio: Nueva escena de juego",
+	"Drawing": "Dibujo",
+	"Edit SVG in Vector Editor…": "Editar SVG en el editor vectorial…",
+	"New Vector Drawing (SVG)": "Nuevo dibujo vectorial (SVG)"
 }

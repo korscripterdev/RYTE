@@ -509,7 +509,7 @@ void MainWindow::buildTitleStrip(QHBoxLayout *layout)
 		b->setText(s.second);
 		b->setCheckable(true);
 		b->setAutoRaise(true);
-		b->setToolTip(tr("%1 Studio").arg(s.second));
+		b->setToolTip(tr("%1 Studio · click again for its start page").arg(s.second));
 		b->setFixedHeight(26);
 		const QString id = s.first;
 		connect(b, &QToolButton::clicked, this, [this, id] { switchStudio(id); });

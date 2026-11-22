@@ -6982,5 +6982,11 @@
 	"Unite": "합집합",
 	"Volume (0-1)": "음량(0-1)",
 	"characters that block, like #=": "막히는 글자, 예: #=",
-	"rows split by |; . or space is empty": "줄은 |로 나눔, . 이나 빈칸은 비어 있음"
+	"rows split by |; . or space is empty": "줄은 |로 나눔, . 이나 빈칸은 비어 있음",
+	"%1 Studio · click again for its start page": "%1 스튜디오 · 한 번 더 누르면 시작 화면",
+	"Designer Studio: New Vector Drawing": "Designer Studio: 새 벡터 그림",
+	"Dev Studio: New Game Scene": "Dev Studio: 새 게임 씬",
+	"Drawing": "그림",
+	"Edit SVG in Vector Editor…": "벡터 편집기에서 SVG 편집…",
+	"New Vector Drawing (SVG)": "새 벡터 그림(SVG)"
 }

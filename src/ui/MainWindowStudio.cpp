@@ -38,6 +38,7 @@
 #include <QInputDialog>
 #include <QMenu>
 #include <QPointer>
+#include <QStandardPaths>
 #include <QSplitter>
 #include <QTabWidget>
 #include <QToolButton>
@@ -197,6 +198,39 @@ void MainWindow::buildStudioCommands(QMenu *view)
 			notify(tr("Open a UI design first"), Toast::Warning);
 		}
 	}, QStringLiteral("file-code"));
+	// One click: a new file with a free name in the open folder (or Documents), opened at once.
+	const auto quickFile = [this](const QString &base, const QString &suffix, const std::function<bool(const QString &, QString *)> &create) -> QString {
+		const QString dir = m_root.isEmpty() ? QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) : m_root;
+		QString path = QDir(dir).filePath(base + suffix);
+		for (int n = 2; QFileInfo::exists(path); ++n) {
+			path = QDir(dir).filePath(QStringLiteral("%1 %2%3").arg(base).arg(n).arg(suffix));
+		}
+		QString error;
+		if (!create(path, &error)) {
+			notify(tr("Could not create %1: %2").arg(QFileInfo(path).fileName(), error), Toast::Error);
+			return QString();
+		}
+		return path;
+	};
+	addCommand(studios, QT_TR_NOOP("Designer Studio: New Vector Drawing"), QKeySequence(), [this, quickFile] {
+		const QString path = quickFile(tr("Drawing"), QStringLiteral(".svg"), [](const QString &file, QString *error) {
+			QFile f(file);
+			if (!f.open(QIODevice::WriteOnly) || f.write("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"600\" viewBox=\"0 0 800 600\">\n</svg>\n") < 0) {
+				*error = f.errorString();
+				return false;
+			}
+			return true;
+		});
+		if (!path.isEmpty()) {
+			openVectorEditor(path);
+		}
+	}, QStringLiteral("pen"));
+	addCommand(studios, QT_TR_NOOP("Dev Studio: New Game Scene"), QKeySequence(), [this, quickFile] {
+		const QString path = quickFile(tr("Level"), QStringLiteral(".ryscene"), &SceneEditor::createEmpty);
+		if (!path.isEmpty()) {
+			openFile(path);
+		}
+	}, QStringLiteral("play"));
 	addCommand(studios, QT_TR_NOOP("Designer Studio: Edit SVG in Vector Editor…"), QKeySequence(), [this] {
 		QString path = currentTab() ? currentTab()->filePath() : QString();
 		if (!path.endsWith(QLatin1String(".svg"), Qt::CaseInsensitive)) {
@@ -339,6 +373,25 @@ void MainWindow::showStudioBeside(const QString &studio)
 
 void MainWindow::switchStudio(const QString &studio)
 {
+	// Already in this Studio: its start page, where its "New …" buttons are.
+	if (studio != QLatin1String("code") && currentTab() && studioOf(currentTab()) == studio && !qobject_cast<StudioHome *>(currentTab())) {
+		const StudioHome::Kind kind = studio == QLatin1String("dev") ? StudioHome::Dev : StudioHome::Designer;
+		for (EditorTab *tab : allTabs()) {
+			if (auto *home = qobject_cast<StudioHome *>(tab); home && home->kind() == kind) {
+				if (QTabWidget *g = groupOf(home)) {
+					setActiveGroup(g);
+					g->setCurrentWidget(home);
+				}
+				updateStudioButtons();
+				return;
+			}
+		}
+		auto *home = new StudioHome(kind, m_activeGroup);
+		connect(home, &StudioHome::runCommand, this, &MainWindow::runCommandById);
+		addTab(home);
+		updateStudioButtons();
+		return;
+	}
 	// The Studio's last tab, else any tab of it, else its start tab.
 	QPointer<EditorTab> last = m_studioTabs.value(studio);
 	EditorTab *target = last && allTabs().contains(last.data()) ? last.data() : nullptr;
@@ -450,5 +503,7 @@ void MainWindow::openVectorEditor(const QString &path)
 			return;
 		}
 	}
-	addTab(new VectorEditor(abs, m_activeGroup));
+	auto *editor = new VectorEditor(abs, m_activeGroup);
+	editor->setProperty("ryteStudio", QStringLiteral("designer"));
+	addTab(editor);
 }

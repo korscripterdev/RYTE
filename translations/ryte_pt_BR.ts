@@ -7690,10 +7690,6 @@ Decimal: %3</translation>
             <translation>Designer</translation>
         </message>
         <message>
-            <source>%1 Studio</source>
-            <translation>%1 Studio</translation>
-        </message>
-        <message>
             <source>Customize Layout…</source>
             <translation>Personalizar layout…</translation>
         </message>
@@ -7716,6 +7712,10 @@ Decimal: %3</translation>
         <message>
             <source>%1 (Workspace)</source>
             <translation>%1 (workspace)</translation>
+        </message>
+        <message>
+            <source>%1 Studio · click again for its start page</source>
+            <translation>Estúdio %1 · clique de novo para a página inicial</translation>
         </message>
         <message>
             <source>Undefined Project · %1</source>
@@ -15198,6 +15198,22 @@ Máx.: %4</translation>
         <message>
             <source>Dev Studio: Export React…</source>
             <translation>Dev Studio: Exportar React…</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Vector Drawing</source>
+            <translation>Designer Studio: Novo desenho vetorial</translation>
+        </message>
+        <message>
+            <source>Drawing</source>
+            <translation>Desenho</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Game Scene</source>
+            <translation>Dev Studio: Nova cena de jogo</translation>
+        </message>
+        <message>
+            <source>Level</source>
+            <translation>Nível</translation>
         </message>
         <message>
             <source>Designer Studio: Edit SVG in Vector Editor…</source>
@@ -28130,8 +28146,20 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
             <translation>Novo fluxo (programa visual)</translation>
         </message>
         <message>
+            <source>New Game Scene</source>
+            <translation>Nova cena de jogo</translation>
+        </message>
+        <message>
             <source>New Pixel Art</source>
             <translation>Nova pixel art</translation>
+        </message>
+        <message>
+            <source>New Vector Drawing (SVG)</source>
+            <translation>Novo desenho vetorial (SVG)</translation>
+        </message>
+        <message>
+            <source>Edit SVG in Vector Editor…</source>
+            <translation>Editar SVG no editor vetorial…</translation>
         </message>
         <message>
             <source>Open Image in Pixel Studio…</source>

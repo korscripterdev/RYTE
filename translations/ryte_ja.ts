@@ -7631,10 +7631,6 @@ Decimal: %3</source>
             <translation>デザイナー</translation>
         </message>
         <message>
-            <source>%1 Studio</source>
-            <translation>%1 Studio</translation>
-        </message>
-        <message>
             <source>Customize Layout…</source>
             <translation>レイアウトのカスタマイズ…</translation>
         </message>
@@ -7657,6 +7653,10 @@ Decimal: %3</source>
         <message>
             <source>%1 (Workspace)</source>
             <translation>%1 (ワークスペース)</translation>
+        </message>
+        <message>
+            <source>%1 Studio · click again for its start page</source>
+            <translation>%1 スタジオ · もう一度押すとスタート画面</translation>
         </message>
         <message>
             <source>Undefined Project · %1</source>
@@ -15077,6 +15077,22 @@ Max: %4</source>
         <message>
             <source>Dev Studio: Export React…</source>
             <translation>Dev Studio: React を書き出す…</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Vector Drawing</source>
+            <translation>Designer Studio: 新しいベクター画像</translation>
+        </message>
+        <message>
+            <source>Drawing</source>
+            <translation>図</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Game Scene</source>
+            <translation>Dev Studio: 新しいゲームシーン</translation>
+        </message>
+        <message>
+            <source>Level</source>
+            <translation>レベル</translation>
         </message>
         <message>
             <source>Designer Studio: Edit SVG in Vector Editor…</source>
@@ -27984,8 +28000,20 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>新しいフロー (ビジュアルプログラム)</translation>
         </message>
         <message>
+            <source>New Game Scene</source>
+            <translation>新しいゲームシーン</translation>
+        </message>
+        <message>
             <source>New Pixel Art</source>
             <translation>新しいピクセルアート</translation>
+        </message>
+        <message>
+            <source>New Vector Drawing (SVG)</source>
+            <translation>新しいベクター画像 (SVG)</translation>
+        </message>
+        <message>
+            <source>Edit SVG in Vector Editor…</source>
+            <translation>ベクターエディターで SVG を編集…</translation>
         </message>
         <message>
             <source>Open Image in Pixel Studio…</source>

@@ -7631,10 +7631,6 @@ Decimal: %3</source>
             <translation>디자이너</translation>
         </message>
         <message>
-            <source>%1 Studio</source>
-            <translation>%1 Studio</translation>
-        </message>
-        <message>
             <source>Customize Layout…</source>
             <translation>레이아웃 사용자 지정…</translation>
         </message>
@@ -7657,6 +7653,10 @@ Decimal: %3</source>
         <message>
             <source>%1 (Workspace)</source>
             <translation>%1(작업 영역)</translation>
+        </message>
+        <message>
+            <source>%1 Studio · click again for its start page</source>
+            <translation>%1 스튜디오 · 한 번 더 누르면 시작 화면</translation>
         </message>
         <message>
             <source>Undefined Project · %1</source>
@@ -15077,6 +15077,22 @@ Max: %4</source>
         <message>
             <source>Dev Studio: Export React…</source>
             <translation>Dev Studio: React 내보내기…</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Vector Drawing</source>
+            <translation>Designer Studio: 새 벡터 그림</translation>
+        </message>
+        <message>
+            <source>Drawing</source>
+            <translation>그림</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Game Scene</source>
+            <translation>Dev Studio: 새 게임 씬</translation>
+        </message>
+        <message>
+            <source>Level</source>
+            <translation>레벨</translation>
         </message>
         <message>
             <source>Designer Studio: Edit SVG in Vector Editor…</source>
@@ -27984,8 +28000,20 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>새 흐름(시각적 프로그램)</translation>
         </message>
         <message>
+            <source>New Game Scene</source>
+            <translation>새 게임 씬</translation>
+        </message>
+        <message>
             <source>New Pixel Art</source>
             <translation>새 픽셀 아트</translation>
+        </message>
+        <message>
+            <source>New Vector Drawing (SVG)</source>
+            <translation>새 벡터 그림(SVG)</translation>
+        </message>
+        <message>
+            <source>Edit SVG in Vector Editor…</source>
+            <translation>벡터 편집기에서 SVG 편집…</translation>
         </message>
         <message>
             <source>Open Image in Pixel Studio…</source>

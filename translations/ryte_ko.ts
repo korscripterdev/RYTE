@@ -389,6 +389,66 @@ Undo them anyway?</source>
             <translation>%1의 API 키를 저장했습니다. 이제 모델을 고르세요: 이름을 입력하거나 목록 버튼을 누르세요.</translation>
         </message>
         <message>
+            <source>Or type your own answer below.</source>
+            <translation>또는 아래에 직접 답을 적으세요.</translation>
+        </message>
+        <message>
+            <source>Waiting for your answer</source>
+            <translation>답을 기다리는 중</translation>
+        </message>
+        <message>
+            <source>No answer</source>
+            <translation>답 없음</translation>
+        </message>
+        <message>
+            <source>AI wants to create a file</source>
+            <translation>AI가 파일을 만들려 합니다</translation>
+        </message>
+        <message>
+            <source>Create %1?</source>
+            <translation>%1을(를) 만들까요?</translation>
+        </message>
+        <message>
+            <source>Connected to a new %1</source>
+            <translation>새 %1에 연결됨</translation>
+        </message>
+        <message>
+            <source>Connected to %1 (%2)</source>
+            <translation>%1에 연결됨 (%2)</translation>
+        </message>
+        <message>
+            <source>AI wants to change %1</source>
+            <translation>AI가 %1을(를) 바꾸려 합니다</translation>
+        </message>
+        <message numerus="yes">
+            <source>Apply %n operation(s)?</source>
+            <translation>
+                <numerusform>작업 %n개를 적용할까요?</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%1: applied %n operation(s)</source>
+            <translation>
+                <numerusform>%1: 작업 %n개 적용함</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>SSH connection to %1: %2</source>
+            <translation>%1에 SSH 연결: %2</translation>
+        </message>
+        <message>
+            <source>AI wants to run a command over SSH</source>
+            <translation>AI가 SSH로 명령을 실행하려 합니다</translation>
+        </message>
+        <message>
+            <source>Run this on %1 (%2)?
+
+%3</source>
+            <translation>%1 (%2)에서 실행할까요?
+
+%3</translation>
+        </message>
+        <message>
             <source>AI CHAT · DEV STUDIO</source>
             <translation>AI 채팅 · DEV 스튜디오</translation>
         </message>
@@ -563,6 +623,10 @@ Undo them anyway?</source>
             <translation>명령 실행</translation>
         </message>
         <message>
+            <source>Run commands on SSH hosts</source>
+            <translation>SSH 호스트에서 명령 실행</translation>
+        </message>
+        <message>
             <source>Ask every time</source>
             <translation>매번 묻기</translation>
         </message>
@@ -621,6 +685,45 @@ Undo them anyway?</source>
         <message>
             <source>Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; what it may write, edit, delete or run without asking is set under Permissions in the ⋯ menu. / lists commands: your own go in .claude/commands or %1, skills in .claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.</source>
             <translation>질문을 입력하고 Enter를 누르세요. AI는 열린 폴더의 파일을 읽고 검색하며 스킬을 불러오고 MCP 도구를 쓸 수 있습니다. 묻지 않고 쓰기·편집·삭제·실행할 수 있는 범위는 ⋯ 메뉴의 권한에서 정합니다. /를 입력하면 명령 목록: 직접 만든 명령은 .claude/commands 또는 %1, 스킬은 .claude/skills 또는 %2에 둡니다(Claude Code와 같은 구조). Esc로 답변을 멈춥니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiCli</name>
+        <message>
+            <source>Git was not found</source>
+            <translation>Git을 찾을 수 없습니다</translation>
+        </message>
+        <message>
+            <source>git %1 took too long</source>
+            <translation>git %1이(가) 너무 오래 걸렸습니다</translation>
+        </message>
+        <message>
+            <source>%1 is not in a Git repository</source>
+            <translation>%1은(는) Git 저장소가 아닙니다</translation>
+        </message>
+        <message>
+            <source>The repository has no commit yet: commit once, then agents can branch from it.</source>
+            <translation>저장소에 아직 커밋이 없습니다. 한 번 커밋하면 에이전트가 거기서 브랜치를 만들 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Could not commit the agent's changes: %1</source>
+            <translation>에이전트의 변경 사항을 커밋할 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>The merge has conflicts: resolve them in the editor, then commit.</source>
+            <translation>병합에 충돌이 있습니다. 편집기에서 해결한 뒤 커밋하세요.</translation>
+        </message>
+        <message>
+            <source>Could not merge %1: %2</source>
+            <translation>%1을(를) 병합할 수 없습니다: %2</translation>
+        </message>
+        <message>
+            <source>Merged %1</source>
+            <translation>%1을(를) 병합했습니다</translation>
+        </message>
+        <message>
+            <source>The folder is gone; the branch %1 stays because it has work that was not merged.</source>
+            <translation>폴더는 지웠지만, 병합하지 않은 작업이 있어 브랜치 %1은(는) 남겨 둡니다.</translation>
         </message>
     </context>
     <context>
@@ -909,6 +1012,187 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>ArchiveViewer</name>
+        <message>
+            <source>Extract All…</source>
+            <translation>모두 풀기…</translation>
+        </message>
+        <message>
+            <source>Extract everything into a folder</source>
+            <translation>모든 내용을 폴더에 풉니다</translation>
+        </message>
+        <message>
+            <source>Extract Selected…</source>
+            <translation>선택 항목 풀기…</translation>
+        </message>
+        <message>
+            <source>Extract the selected files and folders</source>
+            <translation>선택한 파일과 폴더를 풉니다</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>열기</translation>
+        </message>
+        <message>
+            <source>Open the selected file in RYTE (double-click does the same)</source>
+            <translation>선택한 파일을 RYTE에서 엽니다(두 번 클릭해도 됩니다)</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>새로 고침</translation>
+        </message>
+        <message>
+            <source>Read the archive again</source>
+            <translation>압축 파일을 다시 읽습니다</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>이름</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>크기</translation>
+        </message>
+        <message>
+            <source>Modified</source>
+            <translation>수정됨</translation>
+        </message>
+        <message>
+            <source>Reading %1…</source>
+            <translation>%1 읽는 중…</translation>
+        </message>
+        <message>
+            <source>Could not read the archive: %1</source>
+            <translation>압축 파일을 읽을 수 없습니다: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s), %1 unpacked, %2 on disk</source>
+            <translation>
+                <numerusform>파일 %n개, 풀면 %1, 디스크에서 %2</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>protected by a password</source>
+            <translation>비밀번호로 보호됨</translation>
+        </message>
+        <message>
+            <source>Extracting %1…</source>
+            <translation>%1 푸는 중…</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>비밀번호</translation>
+        </message>
+        <message>
+            <source>%1 is protected by a password:</source>
+            <translation>%1은(는) 비밀번호로 보호되어 있습니다:</translation>
+        </message>
+        <message>
+            <source>Wrong password for %1. Try again:</source>
+            <translation>%1의 비밀번호가 틀렸습니다. 다시 입력하세요:</translation>
+        </message>
+        <message>
+            <source>Too many wrong passwords</source>
+            <translation>틀린 비밀번호가 너무 많습니다</translation>
+        </message>
+        <message>
+            <source>Extract All</source>
+            <translation>모두 풀기</translation>
+        </message>
+        <message>
+            <source>Extracted into %1</source>
+            <translation>%1에 풀었습니다</translation>
+        </message>
+        <message>
+            <source>Extract Selected</source>
+            <translation>선택 항목 풀기</translation>
+        </message>
+        <message>
+            <source>Select files or folders in the list first.</source>
+            <translation>먼저 목록에서 파일이나 폴더를 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Compress</source>
+            <translation>압축</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>압축 파일</translation>
+        </message>
+        <message>
+            <source>ZIP (opens everywhere)</source>
+            <translation>ZIP (어디서나 열림)</translation>
+        </message>
+        <message>
+            <source>7z (smaller)</source>
+            <translation>7z (더 작음)</translation>
+        </message>
+        <message>
+            <source>tar.gz</source>
+            <translation>tar.gz</translation>
+        </message>
+        <message>
+            <source>tar.xz (smaller)</source>
+            <translation>tar.xz (더 작음)</translation>
+        </message>
+        <message>
+            <source>tar.bz2</source>
+            <translation>tar.bz2</translation>
+        </message>
+        <message>
+            <source>tar (not compressed)</source>
+            <translation>tar (압축 안 함)</translation>
+        </message>
+        <message>
+            <source>ISO disk image</source>
+            <translation>ISO 디스크 이미지</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>없음</translation>
+        </message>
+        <message>
+            <source>AES-256 (strong; 7-Zip, WinZip, Keka, RYTE)</source>
+            <translation>AES-256 (강함; 7-Zip, WinZip, Keka, RYTE)</translation>
+        </message>
+        <message>
+            <source>ZipCrypto (weak; opens in every unzip tool)</source>
+            <translation>ZipCrypto (약함; 모든 압축 프로그램에서 열림)</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>이름:</translation>
+        </message>
+        <message>
+            <source>Format:</source>
+            <translation>형식:</translation>
+        </message>
+        <message>
+            <source>Password:</source>
+            <translation>비밀번호:</translation>
+        </message>
+        <message>
+            <source>Again:</source>
+            <translation>다시 입력:</translation>
+        </message>
+        <message>
+            <source>Encryption:</source>
+            <translation>암호화:</translation>
+        </message>
+        <message>
+            <source>Passwords work with ZIP. A forgotten password cannot be recovered.</source>
+            <translation>비밀번호는 ZIP에서 쓸 수 있습니다. 잊어버린 비밀번호는 되찾을 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>%1 exists. Replace it?</source>
+            <translation>%1이(가) 이미 있습니다. 바꿀까요?</translation>
+        </message>
+        <message>
+            <source>Compressing…</source>
+            <translation>압축하는 중…</translation>
+        </message>
+    </context>
+    <context>
         <name>AssetCheck</name>
         <message>
             <source>Image is %1, over the %2 recommended for mobile and the web</source>
@@ -990,12 +1274,12 @@ Undo them anyway?</source>
             <translation>사운드 내보내기</translation>
         </message>
         <message>
-            <source>▶ Play</source>
-            <translation>▶ 재생</translation>
-        </message>
-        <message>
             <source>Play the selection, or from the playhead (Space)</source>
             <translation>선택 영역 또는 재생 헤드부터 재생 (Space)</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>재생</translation>
         </message>
         <message>
             <source>■ Stop</source>
@@ -1807,6 +2091,22 @@ DC 오프셋: %4 %
             <translation>붙여넣기</translation>
         </message>
         <message>
+            <source>Remove Mosaic</source>
+            <translation>모자이크 지우기</translation>
+        </message>
+        <message>
+            <source>Mosaic Selection</source>
+            <translation>선택 영역 모자이크</translation>
+        </message>
+        <message>
+            <source>Remove All Mosaics</source>
+            <translation>모든 모자이크 지우기</translation>
+        </message>
+        <message>
+            <source>Code Screenshot…</source>
+            <translation>코드 스크린샷…</translation>
+        </message>
+        <message>
             <source>Change All Occurrences	Ctrl+Shift+L</source>
             <translation>모든 항목 변경	Ctrl+Shift+L</translation>
         </message>
@@ -2247,6 +2547,113 @@ DC 오프셋: %4 %
         <message>
             <source>Without checking the certificate anyone on the network can read and change the traffic.</source>
             <translation>인증서를 확인하지 않으면 네트워크의 누구나 통신을 읽고 바꿀 수 있습니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>CodeScreenshot::Dialog</name>
+        <message>
+            <source>Text</source>
+            <translation>텍스트</translation>
+        </message>
+        <message>
+            <source>Text to put on the picture:</source>
+            <translation>그림에 넣을 글자:</translation>
+        </message>
+        <message>
+            <source>Code Screenshot</source>
+            <translation>코드 스크린샷</translation>
+        </message>
+        <message>
+            <source>Pencil: thin lines</source>
+            <translation>연필: 가는 선</translation>
+        </message>
+        <message>
+            <source>Pen: smooth lines</source>
+            <translation>펜: 매끄러운 선</translation>
+        </message>
+        <message>
+            <source>Brush: thick strokes</source>
+            <translation>브러시: 굵은 선</translation>
+        </message>
+        <message>
+            <source>Highlighter: see-through marker</source>
+            <translation>형광펜: 비치는 표시</translation>
+        </message>
+        <message>
+            <source>Rectangle</source>
+            <translation>직사각형</translation>
+        </message>
+        <message>
+            <source>Ellipse</source>
+            <translation>타원</translation>
+        </message>
+        <message>
+            <source>Arrow</source>
+            <translation>화살표</translation>
+        </message>
+        <message>
+            <source>Text: click where it goes</source>
+            <translation>글자: 넣을 곳을 클릭</translation>
+        </message>
+        <message>
+            <source>Mosaic: drag over what to hide</source>
+            <translation>모자이크: 가릴 곳을 끌어서 지정</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>색</translation>
+        </message>
+        <message>
+            <source>The colour to draw with</source>
+            <translation>그릴 색</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>크기</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>실행 취소 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>다시 실행 (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Line numbers</source>
+            <translation>줄 번호</translation>
+        </message>
+        <message>
+            <source>Window frame</source>
+            <translation>창 테두리</translation>
+        </message>
+        <message>
+            <source>Shapes added after a mosaic are not hidden by it. Changing line numbers or the frame clears the drawing.</source>
+            <translation>모자이크 뒤에 그린 도형은 모자이크로 가려지지 않습니다. 줄 번호나 창 테두리를 바꾸면 그린 내용이 지워집니다.</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>복사</translation>
+        </message>
+        <message>
+            <source>Save PNG…</source>
+            <translation>PNG로 저장…</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>닫기</translation>
+        </message>
+        <message>
+            <source>Save PNG</source>
+            <translation>PNG로 저장</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>PNG 이미지 (*.png)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>%1을(를) 저장하지 못했습니다: %2</translation>
         </message>
     </context>
     <context>
@@ -2928,6 +3335,10 @@ DC 오프셋: %4 %
         <message>
             <source>Replace All</source>
             <translation>모두 바꾸기</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>닫기</translation>
         </message>
         <message>
             <source>Save</source>
@@ -4136,12 +4547,66 @@ DC 오프셋: %4 %
             <translation>상대 경로 복사</translation>
         </message>
         <message>
+            <source>Extract Here</source>
+            <translation>여기에 풀기</translation>
+        </message>
+        <message>
+            <source>Extract To…</source>
+            <translation>다른 위치에 풀기…</translation>
+        </message>
+        <message>
+            <source>Extract To</source>
+            <translation>풀 위치</translation>
+        </message>
+        <message numerus="yes">
+            <source>Compress %n Items…</source>
+            <translation>
+                <numerusform>항목 %n개 압축…</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Compress…</source>
+            <translation>압축…</translation>
+        </message>
+        <message>
+            <source>Convert Sound and Video Files…</source>
+            <translation>소리·영상 파일 변환…</translation>
+        </message>
+        <message>
+            <source>Convert…</source>
+            <translation>변환…</translation>
+        </message>
+        <message>
+            <source>Package as App or Installer…</source>
+            <translation>앱이나 설치 파일로 패키징…</translation>
+        </message>
+        <message>
+            <source>Edit in Vector Editor</source>
+            <translation>벡터 편집기에서 편집</translation>
+        </message>
+        <message>
+            <source>Decode APK (apktool)</source>
+            <translation>APK 디코딩(apktool)</translation>
+        </message>
+        <message>
+            <source>Build APK (apktool)</source>
+            <translation>APK 빌드(apktool)</translation>
+        </message>
+        <message>
+            <source>Run</source>
+            <translation>실행</translation>
+        </message>
+        <message>
             <source>Copy File Contents</source>
             <translation>파일 내용 복사</translation>
         </message>
         <message>
             <source>Open with Default Application</source>
             <translation>기본 앱으로 열기</translation>
+        </message>
+        <message>
+            <source>Open With…</source>
+            <translation>다른 프로그램으로 열기…</translation>
         </message>
         <message>
             <source>Reveal in Finder</source>
@@ -4738,12 +5203,44 @@ DC 오프셋: %4 %
             <translation>%1을(를) 저장할 수 없습니다</translation>
         </message>
         <message>
+            <source>Run Program</source>
+            <translation>프로그램 실행</translation>
+        </message>
+        <message>
+            <source>Run %1?
+
+A program can change files and settings on this computer. Run only programs you trust.</source>
+            <translation>%1을(를) 실행할까요?
+
+프로그램은 이 컴퓨터의 파일과 설정을 바꿀 수 있습니다. 믿을 수 있는 프로그램만 실행하세요.</translation>
+        </message>
+        <message>
+            <source>Could not start %1.</source>
+            <translation>%1을(를) 시작할 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Open With</source>
+            <translation>다른 프로그램으로 열기</translation>
+        </message>
+        <message>
+            <source>Applications (*.app)</source>
+            <translation>응용 프로그램 (*.app)</translation>
+        </message>
+        <message>
+            <source>Could not open %1 with %2.</source>
+            <translation>%1을(를) %2(으)로 열 수 없습니다.</translation>
+        </message>
+        <message>
             <source>Copy Path</source>
             <translation>경로 복사</translation>
         </message>
         <message>
             <source>Save a Copy As…</source>
             <translation>사본으로 저장…</translation>
+        </message>
+        <message>
+            <source>Open With…</source>
+            <translation>다른 프로그램으로 열기…</translation>
         </message>
     </context>
     <context>
@@ -5063,10 +5560,6 @@ DC 오프셋: %4 %
         <message>
             <source>Redo (Ctrl+Shift+Z)</source>
             <translation>다시 실행 (Ctrl+Shift+Z)</translation>
-        </message>
-        <message>
-            <source>▶ Run</source>
-            <translation>▶ 실행</translation>
         </message>
         <message>
             <source>Run the program to the end or to a breakpoint (F5)</source>
@@ -5501,6 +5994,14 @@ DC 오프셋: %4 %
         <message>
             <source>No sound "%1"</source>
             <translation>사운드 "%1"이(가) 없습니다</translation>
+        </message>
+        <message>
+            <source>Music "%1": %2</source>
+            <translation>음악 "%1": %2</translation>
+        </message>
+        <message>
+            <source>Playing music "%1"</source>
+            <translation>음악 "%1" 재생 중</translation>
         </message>
     </context>
     <context>
@@ -6668,6 +7169,79 @@ Decimal: %3</source>
         </message>
     </context>
     <context>
+        <name>LanguagePackEditor</name>
+        <message>
+            <source>Language Pack</source>
+            <translation>언어팩</translation>
+        </message>
+        <message>
+            <source>Write your own wording for any text of RYTE in %1. Your changes are kept in a file of their own, so updates of RYTE never overwrite them; texts you didn't change keep RYTE's translation.</source>
+            <translation>%1로 RYTE의 어떤 글자든 원하는 표현으로 바꾸세요. 바꾼 내용은 따로 파일에 보관되어 RYTE를 업데이트해도 덮어쓰지 않으며, 바꾸지 않은 글자는 RYTE의 번역을 그대로 씁니다.</translation>
+        </message>
+        <message>
+            <source>Search the English text or a translation</source>
+            <translation>영어 원문이나 번역 검색</translation>
+        </message>
+        <message>
+            <source>Only my changes</source>
+            <translation>내가 바꾼 것만</translation>
+        </message>
+        <message>
+            <source>English</source>
+            <translation>영어</translation>
+        </message>
+        <message>
+            <source>RYTE</source>
+            <translation>RYTE</translation>
+        </message>
+        <message>
+            <source>Yours</source>
+            <translation>내 표현</translation>
+        </message>
+        <message>
+            <source>Import…</source>
+            <translation>가져오기…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>내보내기…</translation>
+        </message>
+        <message>
+            <source>Export Language Pack Changes</source>
+            <translation>언어팩 변경 내보내기</translation>
+        </message>
+        <message>
+            <source>JSON (*.json)</source>
+            <translation>JSON (*.json)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>내보내기</translation>
+        </message>
+        <message>
+            <source>Import Language Pack Changes</source>
+            <translation>언어팩 변경 가져오기</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>가져오기</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n text(s) taken from the file. Save to keep them.</source>
+            <translation>
+                <numerusform>파일에서 텍스트 %n개를 가져왔습니다. 저장해야 유지됩니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Could not save: %1</source>
+            <translation>저장할 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>Saved. Menus and windows opened from now on use your wording; restart RYTE to see it everywhere.</source>
+            <translation>저장했습니다. 지금부터 여는 메뉴와 창에 내 표현이 쓰입니다. 모든 곳에 보이려면 RYTE를 다시 시작하세요.</translation>
+        </message>
+    </context>
+    <context>
         <name>LanguageServers</name>
         <message>
             <source>not installed</source>
@@ -7369,6 +7943,18 @@ Decimal: %3</source>
             <translation>Ctrl+Shift+F</translation>
         </message>
         <message>
+            <source>Mosaic Selection</source>
+            <translation>선택 영역 모자이크</translation>
+        </message>
+        <message>
+            <source>Remove All Mosaics</source>
+            <translation>모든 모자이크 지우기</translation>
+        </message>
+        <message>
+            <source>Code Screenshot…</source>
+            <translation>코드 스크린샷…</translation>
+        </message>
+        <message>
             <source>Toggle Line Comment</source>
             <translation>줄 주석 전환</translation>
         </message>
@@ -7913,6 +8499,18 @@ Decimal: %3</source>
             <translation>현재 파일 실행</translation>
         </message>
         <message>
+            <source>Package Program as App or Installer…</source>
+            <translation>프로그램을 앱이나 설치 파일로 패키징…</translation>
+        </message>
+        <message>
+            <source>Java: Gradle or Maven Tasks…</source>
+            <translation>Java: Gradle 또는 Maven 작업…</translation>
+        </message>
+        <message>
+            <source>Java: Show Dependency Tree</source>
+            <translation>Java: 의존성 트리 보기</translation>
+        </message>
+        <message>
             <source>Shell Command: Install 'ryte' Command in PATH</source>
             <translation>셸 명령: PATH에 'ryte' 명령 설치</translation>
         </message>
@@ -8289,8 +8887,192 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>선택한 탭을 새 그룹으로</translation>
         </message>
         <message>
+            <source>AI CLI: Start Agent…</source>
+            <translation>AI CLI: 에이전트 시작…</translation>
+        </message>
+        <message>
+            <source>AI CLI: Agents and Worktrees…</source>
+            <translation>AI CLI: 에이전트와 워크트리…</translation>
+        </message>
+        <message>
+            <source>AI CLI: Send Selection to Agent</source>
+            <translation>AI CLI: 선택 영역을 에이전트에 보내기</translation>
+        </message>
+        <message>
+            <source>Open a folder first: the agent works in it.</source>
+            <translation>먼저 폴더를 여세요. 에이전트는 그 폴더에서 일합니다.</translation>
+        </message>
+        <message>
+            <source>Start AI Agent</source>
+            <translation>AI 에이전트 시작</translation>
+        </message>
+        <message>
+            <source>The agent runs in a terminal of its own, so everything it offers works as usual: its skills, MCP servers, slash commands and settings.</source>
+            <translation>에이전트는 자기 터미널에서 실행되므로 스킬, MCP 서버, 슬래시 명령, 설정 등 모든 기능을 평소처럼 쓸 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>%1 — not installed</source>
+            <translation>%1 — 설치 안 됨</translation>
+        </message>
+        <message>
+            <source>Install: %1</source>
+            <translation>설치: %1</translation>
+        </message>
+        <message>
+            <source>Work in its own Git worktree (a separate folder and branch: agents never edit the same files)</source>
+            <translation>자기 Git 워크트리에서 작업 (별도 폴더와 브랜치: 에이전트끼리 같은 파일을 고치지 않음)</translation>
+        </message>
+        <message>
+            <source>Review and merge its work later with AI CLI: Agents and Worktrees…</source>
+            <translation>나중에 AI CLI: 에이전트와 워크트리…에서 작업을 검토하고 병합하세요</translation>
+        </message>
+        <message>
+            <source>Only in a Git repository</source>
+            <translation>Git 저장소에서만</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>시작</translation>
+        </message>
+        <message>
+            <source>Install in a Terminal</source>
+            <translation>터미널에서 설치</translation>
+        </message>
+        <message>
+            <source>Documentation</source>
+            <translation>문서</translation>
+        </message>
+        <message>
+            <source>Another agent is working in this folder: a worktree keeps them from editing the same files.</source>
+            <translation>이 폴더에서 다른 에이전트가 일하고 있습니다. 워크트리를 쓰면 같은 파일을 함께 고치지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Not installed. Install it with: %1</source>
+            <translation>설치되어 있지 않습니다. 설치 명령: %1</translation>
+        </message>
+        <message>
+            <source>Run this in a terminal?
+
+%1</source>
+            <translation>터미널에서 실행할까요?
+
+%1</translation>
+        </message>
+        <message>
+            <source>Install %1</source>
+            <translation>%1 설치</translation>
+        </message>
+        <message>
+            <source>Could not make a worktree: %1</source>
+            <translation>워크트리를 만들 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>Another agent is already working in this folder. Two agents changing the same files can undo each other's work. Start anyway?</source>
+            <translation>이 폴더에서 이미 다른 에이전트가 일하고 있습니다. 두 에이전트가 같은 파일을 바꾸면 서로의 작업을 되돌릴 수 있습니다. 그래도 시작할까요?</translation>
+        </message>
+        <message>
+            <source>%1 started in %2</source>
+            <translation>%1을(를) %2에서 시작했습니다</translation>
+        </message>
+        <message>
+            <source>%1 started on branch %2 in %3</source>
+            <translation>%1을(를) %3에서 브랜치 %2로 시작했습니다</translation>
+        </message>
+        <message>
+            <source>Agents and worktrees need a Git repository.</source>
+            <translation>에이전트와 워크트리는 Git 저장소에서만 쓸 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>AI Agents and Worktrees</source>
+            <translation>AI 에이전트와 워크트리</translation>
+        </message>
+        <message>
+            <source>Branch</source>
+            <translation>브랜치</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>변경</translation>
+        </message>
+        <message>
+            <source>Agent</source>
+            <translation>에이전트</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>폴더</translation>
+        </message>
+        <message>
+            <source>Open Terminal There</source>
+            <translation>그곳에서 터미널 열기</translation>
+        </message>
+        <message>
+            <source>Merge into Current Branch…</source>
+            <translation>현재 브랜치에 병합…</translation>
+        </message>
+        <message>
+            <source>Remove…</source>
+            <translation>지우기…</translation>
+        </message>
+        <message>
             <source>Close</source>
             <translation>닫기</translation>
+        </message>
+        <message>
+            <source>Double-click a file to open the agent's version. Merging first commits what the agent left uncommitted.</source>
+            <translation>파일을 두 번 클릭하면 에이전트의 버전을 엽니다. 병합하면 에이전트가 커밋하지 않은 내용을 먼저 커밋합니다.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s)</source>
+            <translation>
+                <numerusform>파일 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>not running</source>
+            <translation>실행 안 함</translation>
+        </message>
+        <message>
+            <source>No agent worktrees yet: start one with AI CLI: Start Agent…</source>
+            <translation>아직 에이전트 워크트리가 없습니다. AI CLI: 에이전트 시작…으로 만드세요</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>병합</translation>
+        </message>
+        <message>
+            <source>Merge the work on %1 into the current branch of %2?</source>
+            <translation>%1의 작업을 %2의 현재 브랜치에 병합할까요?</translation>
+        </message>
+        <message>
+            <source>Remove the folder and branch of %1?</source>
+            <translation>%1의 폴더와 브랜치를 지울까요?</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 has changes that were not merged (%n file(s)). Remove the folder and branch, and lose them?</source>
+            <translation>
+                <numerusform>%1에 병합하지 않은 변경 사항이 있습니다(파일 %n개). 폴더와 브랜치를 지우고 변경 사항을 버릴까요?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>No agent is running: start one with AI CLI: Start Agent…</source>
+            <translation>실행 중인 에이전트가 없습니다. AI CLI: 에이전트 시작…으로 시작하세요</translation>
+        </message>
+        <message>
+            <source>Select some code first</source>
+            <translation>먼저 코드를 선택하세요</translation>
+        </message>
+        <message>
+            <source>Send to Agent</source>
+            <translation>에이전트에 보내기</translation>
+        </message>
+        <message>
+            <source>Agent:</source>
+            <translation>에이전트:</translation>
+        </message>
+        <message>
+            <source>Could not type into %1: the selection is on the clipboard</source>
+            <translation>%1에 입력할 수 없어 선택 영역을 클립보드에 넣었습니다</translation>
         </message>
         <message>
             <source>Close Others</source>
@@ -8739,6 +9521,26 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>PATH에서 Python을 찾을 수 없습니다</translation>
         </message>
         <message>
+            <source>Open a Gradle or Maven project first</source>
+            <translation>먼저 Gradle 또는 Maven 프로젝트를 여세요</translation>
+        </message>
+        <message>
+            <source>Maven goal to run</source>
+            <translation>실행할 Maven 목표</translation>
+        </message>
+        <message>
+            <source>Asking Gradle for its tasks…</source>
+            <translation>Gradle에 작업 목록을 묻는 중…</translation>
+        </message>
+        <message>
+            <source>Gradle did not list its tasks: %1</source>
+            <translation>Gradle이 작업 목록을 주지 않았습니다: %1</translation>
+        </message>
+        <message>
+            <source>Gradle task to run</source>
+            <translation>실행할 Gradle 작업</translation>
+        </message>
+        <message>
             <source>Select Interpreter</source>
             <translation>인터프리터 선택</translation>
         </message>
@@ -8923,6 +9725,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Open Keyboard Shortcuts (JSON)</source>
             <translation>단축키 열기(JSON)</translation>
+        </message>
+        <message>
+            <source>Preferences: Edit Language Pack…</source>
+            <translation>환경 설정: 언어팩 편집…</translation>
         </message>
         <message>
             <source>Replace in Files</source>
@@ -9546,6 +10352,18 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <source>Open recent folder or file</source>
             <translation>최근 폴더 또는 파일 열기</translation>
         </message>
+        <message numerus="yes">
+            <source>%n error(s)</source>
+            <translation>
+                <numerusform>오류 %n개</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n warning(s)</source>
+            <translation>
+                <numerusform>경고 %n개</numerusform>
+            </translation>
+        </message>
         <message>
             <source>Select tab size</source>
             <translation>탭 크기 선택</translation>
@@ -9629,6 +10447,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Markdown</source>
             <translation>Markdown</translation>
+        </message>
+        <message>
+            <source>Numbered Items</source>
+            <translation>번호 매긴 항목</translation>
         </message>
         <message>
             <source>Transform to Constant Case</source>
@@ -10135,6 +10957,26 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>주석 배너 삽입</translation>
         </message>
         <message>
+            <source>Numbered Items: Renumber from 1</source>
+            <translation>번호 매긴 항목: 1부터 다시 매기기</translation>
+        </message>
+        <message>
+            <source>Numbered Items: Renumber Keeping the First Number</source>
+            <translation>번호 매긴 항목: 첫 번호 유지하며 다시 매기기</translation>
+        </message>
+        <message>
+            <source>Numbered Items: Check Numbering</source>
+            <translation>번호 매긴 항목: 번호 검사</translation>
+        </message>
+        <message>
+            <source>Numbered Items: Change Style…</source>
+            <translation>번호 매긴 항목: 형식 바꾸기…</translation>
+        </message>
+        <message>
+            <source>Numbered Items: Reverse Order</source>
+            <translation>번호 매긴 항목: 순서 뒤집기</translation>
+        </message>
+        <message>
             <source>Open Workspace Settings (JSON)</source>
             <translation>작업 영역 설정 열기(JSON)</translation>
         </message>
@@ -10259,6 +11101,14 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>T&amp;ools</source>
             <translation>도구(&amp;O)</translation>
+        </message>
+        <message>
+            <source>OS Dev</source>
+            <translation>OS 개발</translation>
+        </message>
+        <message>
+            <source>Remote Machines</source>
+            <translation>원격 컴퓨터</translation>
         </message>
         <message>
             <source>Editing</source>
@@ -11279,6 +12129,18 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Open with Default Application</source>
             <translation>기본 앱으로 열기</translation>
+        </message>
+        <message>
+            <source>Open With…</source>
+            <translation>다른 프로그램으로 열기…</translation>
+        </message>
+        <message>
+            <source>Run Program…</source>
+            <translation>프로그램 실행…</translation>
+        </message>
+        <message>
+            <source>Run Program</source>
+            <translation>프로그램 실행</translation>
         </message>
         <message>
             <source>Copy File Contents</source>
@@ -12913,8 +13775,266 @@ Resolve the conflicts and stage the files, then continue.</source>
             <translation>터미널 환경</translation>
         </message>
         <message>
+            <source>OS Dev: Run in QEMU…</source>
+            <translation>OS 개발: QEMU에서 실행…</translation>
+        </message>
+        <message>
+            <source>OS Dev: Debug in QEMU…</source>
+            <translation>OS 개발: QEMU에서 디버그…</translation>
+        </message>
+        <message>
+            <source>OS Dev: Check Multiboot Header…</source>
+            <translation>OS 개발: Multiboot 헤더 검사…</translation>
+        </message>
+        <message>
+            <source>Check Multiboot Header</source>
+            <translation>Multiboot 헤더 검사</translation>
+        </message>
+        <message>
+            <source>Kernels (*.elf *.bin *.img *.kernel);;All files (*)</source>
+            <translation>커널 (*.elf *.bin *.img *.kernel);;모든 파일 (*)</translation>
+        </message>
+        <message>
+            <source>Multiboot %1 header at offset %2, checksum %3.</source>
+            <translation>오프셋 %2에 Multiboot %1 헤더, 체크섬 %3.</translation>
+        </message>
+        <message>
+            <source>correct</source>
+            <translation>맞음</translation>
+        </message>
+        <message>
+            <source>wrong</source>
+            <translation>틀림</translation>
+        </message>
+        <message>
+            <source>Problems:</source>
+            <translation>문제:</translation>
+        </message>
+        <message>
+            <source>Multiboot Header</source>
+            <translation>Multiboot 헤더</translation>
+        </message>
+        <message>
+            <source>OS Dev: Decode GDT or IDT Entry…</source>
+            <translation>OS 개발: GDT·IDT 항목 해석…</translation>
+        </message>
+        <message>
+            <source>GDT and IDT Entries</source>
+            <translation>GDT와 IDT 항목</translation>
+        </message>
+        <message>
+            <source>Paste entries as 64-bit values (dq 0x00cf9a000000ffff), as 16-bit words (dw 0xffff, 0x0000, 0x9a00, 0x00cf) or as bytes from a memory dump.</source>
+            <translation>항목을 64비트 값(dq 0x00cf9a000000ffff), 16비트 워드(dw 0xffff, 0x0000, 0x9a00, 0x00cf), 또는 메모리 덤프의 바이트로 붙여 넣으세요.</translation>
+        </message>
+        <message>
+            <source>GDT / LDT descriptors</source>
+            <translation>GDT / LDT 디스크립터</translation>
+        </message>
+        <message>
+            <source>IDT gates (32-bit, 8 bytes)</source>
+            <translation>IDT 게이트 (32비트, 8바이트)</translation>
+        </message>
+        <message>
+            <source>IDT gates (64-bit, 16 bytes)</source>
+            <translation>IDT 게이트 (64비트, 16바이트)</translation>
+        </message>
+        <message>
+            <source>Gate %1</source>
+            <translation>게이트 %1</translation>
+        </message>
+        <message>
+            <source>Entry %1 (selector %2)</source>
+            <translation>항목 %1 (셀렉터 %2)</translation>
+        </message>
+        <message>
+            <source>No entries found in the text.</source>
+            <translation>텍스트에서 항목을 찾지 못했습니다.</translation>
+        </message>
+        <message>
+            <source>OS Dev: New Kernel Project…</source>
+            <translation>OS 개발: 새 커널 프로젝트…</translation>
+        </message>
+        <message>
+            <source>New Kernel Project: Choose Where</source>
+            <translation>새 커널 프로젝트: 위치 선택</translation>
+        </message>
+        <message>
+            <source>New Kernel Project</source>
+            <translation>새 커널 프로젝트</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>이름:</translation>
+        </message>
+        <message>
+            <source>%1 exists and is not empty.</source>
+            <translation>%1이(가) 이미 있고 비어 있지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Kernel project created: make run boots it in QEMU</source>
+            <translation>커널 프로젝트를 만들었습니다. make run으로 QEMU에서 부팅합니다</translation>
+        </message>
+        <message>
+            <source>Debug in QEMU</source>
+            <translation>QEMU에서 디버그</translation>
+        </message>
+        <message>
+            <source>Run in QEMU</source>
+            <translation>QEMU에서 실행</translation>
+        </message>
+        <message>
+            <source>Choose…</source>
+            <translation>선택…</translation>
+        </message>
+        <message>
+            <source>Choose</source>
+            <translation>선택</translation>
+        </message>
+        <message>
+            <source>Kernels (*.elf *.bin *.kernel *Image);;All files (*)</source>
+            <translation>커널 (*.elf *.bin *.kernel *Image);;모든 파일 (*)</translation>
+        </message>
+        <message>
+            <source>Disk images (*.img *.qcow2 *.raw);;All files (*)</source>
+            <translation>디스크 이미지 (*.img *.qcow2 *.raw);;모든 파일 (*)</translation>
+        </message>
+        <message>
+            <source>ISO images (*.iso);;All files (*)</source>
+            <translation>ISO 이미지 (*.iso);;모든 파일 (*)</translation>
+        </message>
+        <message>
+            <source>Serial port in the terminal (-serial stdio)</source>
+            <translation>터미널에 직렬 포트 (-serial stdio)</translation>
+        </message>
+        <message>
+            <source>No window (-display none)</source>
+            <translation>창 없음 (-display none)</translation>
+        </message>
+        <message>
+            <source>Stop instead of rebooting on a triple fault (-no-reboot)</source>
+            <translation>트리플 폴트 때 재부팅하지 않고 멈춤 (-no-reboot)</translation>
+        </message>
+        <message>
+            <source>Log interrupts and resets (-d int,cpu_reset)</source>
+            <translation>인터럽트와 리셋 기록 (-d int,cpu_reset)</translation>
+        </message>
+        <message>
+            <source>Machine:</source>
+            <translation>머신:</translation>
+        </message>
+        <message>
+            <source>Kernel:</source>
+            <translation>커널:</translation>
+        </message>
+        <message>
+            <source>Disk image:</source>
+            <translation>디스크 이미지:</translation>
+        </message>
+        <message>
+            <source>CD-ROM (ISO):</source>
+            <translation>CD-ROM (ISO):</translation>
+        </message>
+        <message>
+            <source>Memory:</source>
+            <translation>메모리:</translation>
+        </message>
+        <message>
+            <source>Kernel command line:</source>
+            <translation>커널 명령줄:</translation>
+        </message>
+        <message>
+            <source>More arguments:</source>
+            <translation>추가 인수:</translation>
+        </message>
+        <message>
+            <source>QEMU waits on port 1234; the debugger attaches with the kernel's symbols. Set breakpoints in the editor (F9) first.</source>
+            <translation>QEMU가 포트 1234에서 기다리고 디버거가 커널 심볼로 연결합니다. 먼저 편집기에서 중단점(F9)을 설정하세요.</translation>
+        </message>
+        <message numerus="yes">
+            <source>QEMU waits on port 1234; the debugger attaches with the kernel's symbols and %n breakpoint(s) from the editor.</source>
+            <translation>
+                <numerusform>QEMU가 포트 1234에서 기다리고, 디버거가 커널 심볼과 편집기의 중단점 %n개로 연결합니다.</numerusform>
+            </translation>
+        </message>
+        <message>
             <source>Run</source>
             <translation>실행</translation>
+        </message>
+        <message>
+            <source>Debug</source>
+            <translation>디버그</translation>
+        </message>
+        <message>
+            <source>QEMU</source>
+            <translation>QEMU</translation>
+        </message>
+        <message>
+            <source>%1 was not found. Install QEMU: %2</source>
+            <translation>%1을(를) 찾을 수 없습니다. QEMU 설치: %2</translation>
+        </message>
+        <message>
+            <source>Choose a kernel, a disk image or an ISO</source>
+            <translation>커널, 디스크 이미지, ISO 중 하나를 고르세요</translation>
+        </message>
+        <message>
+            <source>QEMU waits on port 1234, but no gdb or lldb was found to attach</source>
+            <translation>QEMU가 포트 1234에서 기다리지만 연결할 gdb나 lldb를 찾지 못했습니다</translation>
+        </message>
+        <message>
+            <source>Remote: SSH, SFTP and FTP Hosts…</source>
+            <translation>원격: SSH, SFTP, FTP 호스트…</translation>
+        </message>
+        <message>
+            <source>Remote: Generate SSH Key…</source>
+            <translation>원격: SSH 키 만들기…</translation>
+        </message>
+        <message>
+            <source>ssh-keygen was not found: install OpenSSH.</source>
+            <translation>ssh-keygen을 찾을 수 없습니다. OpenSSH를 설치하세요.</translation>
+        </message>
+        <message>
+            <source>Generate SSH Key</source>
+            <translation>SSH 키 만들기</translation>
+        </message>
+        <message>
+            <source>%1 exists already. Save the new key as:</source>
+            <translation>%1이(가) 이미 있습니다. 새 키를 저장할 이름:</translation>
+        </message>
+        <message>
+            <source>SSH key</source>
+            <translation>SSH 키</translation>
+        </message>
+        <message>
+            <source>Remote: Copy SSH Key to Host…</source>
+            <translation>원격: 호스트에 SSH 키 복사…</translation>
+        </message>
+        <message>
+            <source>Add an SSH host first (Remote: SSH, SFTP and FTP Hosts…)</source>
+            <translation>먼저 SSH 호스트를 추가하세요(원격: SSH, SFTP, FTP 호스트…)</translation>
+        </message>
+        <message>
+            <source>Copy SSH Key</source>
+            <translation>SSH 키 복사</translation>
+        </message>
+        <message>
+            <source>Host:</source>
+            <translation>호스트:</translation>
+        </message>
+        <message>
+            <source>Public Key</source>
+            <translation>공개 키</translation>
+        </message>
+        <message>
+            <source>Public keys (*.pub)</source>
+            <translation>공개 키 (*.pub)</translation>
+        </message>
+        <message>
+            <source>ssh-copy-id was not found: add the key to ~/.ssh/authorized_keys on the server by hand.</source>
+            <translation>ssh-copy-id를 찾을 수 없습니다. 서버의 ~/.ssh/authorized_keys에 키를 직접 추가하세요.</translation>
+        </message>
+        <message>
+            <source>Copy key to %1</source>
+            <translation>%1에 키 복사</translation>
         </message>
         <message>
             <source>Start Debugging</source>
@@ -13959,6 +15079,34 @@ Max: %4</source>
             <translation>Dev Studio: React 내보내기…</translation>
         </message>
         <message>
+            <source>Designer Studio: Edit SVG in Vector Editor…</source>
+            <translation>Designer Studio: 벡터 편집기에서 SVG 편집…</translation>
+        </message>
+        <message>
+            <source>Edit SVG</source>
+            <translation>SVG 편집</translation>
+        </message>
+        <message>
+            <source>SVG images (*.svg)</source>
+            <translation>SVG 이미지 (*.svg)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Vector Drawing…</source>
+            <translation>Designer Studio: 새 벡터 그림…</translation>
+        </message>
+        <message>
+            <source>New Vector Drawing</source>
+            <translation>새 벡터 그림</translation>
+        </message>
+        <message>
+            <source>Drawing.svg</source>
+            <translation>그림.svg</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Convert Audio or Video…</source>
+            <translation>Designer Studio: 소리 또는 영상 변환…</translation>
+        </message>
+        <message>
             <source>Designer Studio: Show Waveform</source>
             <translation>Designer Studio: 파형 보기</translation>
         </message>
@@ -13977,6 +15125,26 @@ Max: %4</source>
         <message>
             <source>Trim Sound or Video</source>
             <translation>소리나 영상 자르기</translation>
+        </message>
+        <message>
+            <source>Android: Decode APK (apktool)…</source>
+            <translation>Android: APK 디코딩(apktool)…</translation>
+        </message>
+        <message>
+            <source>Decode APK</source>
+            <translation>APK 디코딩</translation>
+        </message>
+        <message>
+            <source>Android app (*.apk)</source>
+            <translation>Android 앱 (*.apk)</translation>
+        </message>
+        <message>
+            <source>Android: Build APK from Decoded Folder (apktool)…</source>
+            <translation>Android: 디코딩한 폴더로 APK 빌드(apktool)…</translation>
+        </message>
+        <message>
+            <source>Build APK</source>
+            <translation>APK 빌드</translation>
         </message>
         <message>
             <source>Android: Devices and Logcat</source>
@@ -14011,16 +15179,16 @@ Max: %4</source>
             <translation>Pixel Studio, 레이어와 프레임 (*.rypix)</translation>
         </message>
         <message>
-            <source>binary</source>
-            <translation>바이너리</translation>
+            <source>apktool is not installed (brew install apktool, or apktool.org)</source>
+            <translation>apktool이 설치되어 있지 않습니다(brew install apktool, 또는 apktool.org)</translation>
         </message>
         <message>
-            <source>No changes</source>
-            <translation>변경 사항 없음</translation>
+            <source>This folder was not made by apktool (no apktool.yml)</source>
+            <translation>apktool로 만든 폴더가 아닙니다(apktool.yml 없음)</translation>
         </message>
         <message>
-            <source>Switch Branch…</source>
-            <translation>브랜치 전환…</translation>
+            <source>The APK will not be signed: Android SDK build-tools (zipalign, apksigner) and a debug keystore are needed to install it</source>
+            <translation>APK에 서명하지 않습니다. 설치하려면 Android SDK build-tools(zipalign, apksigner)와 디버그 키 저장소가 필요합니다</translation>
         </message>
         <message>
             <source>Could not create %1: %2</source>
@@ -14333,6 +15501,157 @@ Max: %4</source>
         <message>
             <source>The file has no picture</source>
             <translation>파일에 그림이 없습니다</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaConverterTab</name>
+        <message>
+            <source>Drop sound and video files here, or add them, then pick the format to convert them all to.</source>
+            <translation>소리와 영상 파일을 여기에 끌어다 놓거나 추가한 뒤, 모두 바꿀 형식을 고르세요.</translation>
+        </message>
+        <message>
+            <source>Add Files…</source>
+            <translation>파일 추가…</translation>
+        </message>
+        <message>
+            <source>Add Folder…</source>
+            <translation>폴더 추가…</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>제거</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>지우기</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>파일</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>상태</translation>
+        </message>
+        <message>
+            <source>Convert to:</source>
+            <translation>변환 형식:</translation>
+        </message>
+        <message>
+            <source>Quality:</source>
+            <translation>품질:</translation>
+        </message>
+        <message>
+            <source>High</source>
+            <translation>높음</translation>
+        </message>
+        <message>
+            <source>Normal</source>
+            <translation>보통</translation>
+        </message>
+        <message>
+            <source>Small file</source>
+            <translation>작은 파일</translation>
+        </message>
+        <message>
+            <source>Keep the streams (fast, no loss; MP4, MOV, MKV, M4V)</source>
+            <translation>스트림 그대로 (빠르고 손실 없음; MP4, MOV, MKV, M4V)</translation>
+        </message>
+        <message>
+            <source>Puts the same picture and sound in the new container without encoding them again. Some players or formats may not accept every stream.</source>
+            <translation>같은 영상과 소리를 다시 인코딩하지 않고 새 컨테이너에 넣습니다. 일부 플레이어나 형식은 모든 스트림을 받지 못할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Save to:</source>
+            <translation>저장 위치:</translation>
+        </message>
+        <message>
+            <source>Next to each file</source>
+            <translation>각 파일 옆</translation>
+        </message>
+        <message>
+            <source>Choose…</source>
+            <translation>선택…</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>중지</translation>
+        </message>
+        <message>
+            <source>Convert</source>
+            <translation>변환</translation>
+        </message>
+        <message>
+            <source>Without ffmpeg RYTE converts sound only, to the formats this computer can write. For every format and for video, install ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</source>
+            <translation>ffmpeg가 없으면 RYTE는 이 컴퓨터가 쓸 수 있는 형식으로 소리만 변환합니다. 모든 형식과 영상을 바꾸려면 ffmpeg를 설치하세요(brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</translation>
+        </message>
+        <message>
+            <source>Using ffmpeg at %1. Files that exist are never overwritten: the new one gets a number.</source>
+            <translation>%1의 ffmpeg를 씁니다. 이미 있는 파일은 덮어쓰지 않고 새 파일에 번호를 붙입니다.</translation>
+        </message>
+        <message>
+            <source>Add Files</source>
+            <translation>파일 추가</translation>
+        </message>
+        <message>
+            <source>Sound and video (*.mp3 *.m4a *.aac *.ogg *.oga *.opus *.flac *.wav *.aiff *.aif *.wma *.mp4 *.mov *.mkv *.webm *.avi *.m4v *.wmv *.flv *.mpg *.mpeg *.3gp *.ts);;All files (*)</source>
+            <translation>소리와 영상 (*.mp3 *.m4a *.aac *.ogg *.oga *.opus *.flac *.wav *.aiff *.aif *.wma *.mp4 *.mov *.mkv *.webm *.avi *.m4v *.wmv *.flv *.mpg *.mpeg *.3gp *.ts);;모든 파일 (*)</translation>
+        </message>
+        <message>
+            <source>Add Folder</source>
+            <translation>폴더 추가</translation>
+        </message>
+        <message>
+            <source>Save To</source>
+            <translation>저장 위치</translation>
+        </message>
+        <message>
+            <source>Convert Media</source>
+            <translation>미디어 변환</translation>
+        </message>
+        <message>
+            <source>Waiting</source>
+            <translation>대기 중</translation>
+        </message>
+        <message>
+            <source>Waiting (not a known sound or video type)</source>
+            <translation>대기 중 (알려진 소리·영상 형식이 아님)</translation>
+        </message>
+        <message>
+            <source>a sound file has no picture to make a GIF from</source>
+            <translation>소리 파일에는 GIF로 만들 그림이 없습니다</translation>
+        </message>
+        <message>
+            <source>Needs ffmpeg</source>
+            <translation>ffmpeg 필요</translation>
+        </message>
+        <message>
+            <source>Converting…</source>
+            <translation>변환하는 중…</translation>
+        </message>
+        <message>
+            <source>Converting… %1%</source>
+            <translation>변환하는 중… %1%</translation>
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation>중지됨</translation>
+        </message>
+        <message>
+            <source>Failed</source>
+            <translation>실패</translation>
+        </message>
+        <message>
+            <source>Done: %1</source>
+            <translation>완료: %1</translation>
+        </message>
+        <message>
+            <source>Double-click to show it</source>
+            <translation>두 번 클릭하면 위치를 보여 줍니다</translation>
+        </message>
+        <message>
+            <source>Failed: %1</source>
+            <translation>실패: %1</translation>
         </message>
     </context>
     <context>
@@ -14923,6 +16242,319 @@ Max: %4</source>
         </message>
     </context>
     <context>
+        <name>OsDev</name>
+        <message>
+            <source>The checksum is wrong: magic + flags + checksum must be 0 (it is %1).</source>
+            <translation>체크섬이 틀렸습니다. magic + flags + checksum이 0이어야 합니다(지금 %1).</translation>
+        </message>
+        <message>
+            <source>Modules aligned on 4 KiB pages</source>
+            <translation>모듈을 4 KiB 페이지에 맞춤</translation>
+        </message>
+        <message>
+            <source>Asks for the memory map</source>
+            <translation>메모리 맵 요청</translation>
+        </message>
+        <message>
+            <source>Asks for a video mode: type %1, %2×%3×%4</source>
+            <translation>비디오 모드 요청: 종류 %1, %2×%3×%4</translation>
+        </message>
+        <message>
+            <source>Required flag bits %1 are unknown: boot loaders refuse the kernel.</source>
+            <translation>필수 플래그 비트 %1을(를) 알 수 없어 부트로더가 커널을 거부합니다.</translation>
+        </message>
+        <message>
+            <source>Address fields (a.out kludge): header %1, load %2–%3, bss end %4, entry %5</source>
+            <translation>주소 필드 (a.out kludge): 헤더 %1, 적재 %2–%3, bss 끝 %4, 진입점 %5</translation>
+        </message>
+        <message>
+            <source>end of file</source>
+            <translation>파일 끝</translation>
+        </message>
+        <message>
+            <source>none</source>
+            <translation>없음</translation>
+        </message>
+        <message>
+            <source>header_addr − load_addr must equal the header's offset in the file (%1).</source>
+            <translation>header_addr − load_addr는 파일 안 헤더 위치(%1)와 같아야 합니다.</translation>
+        </message>
+        <message>
+            <source>load_end_addr must be after load_addr.</source>
+            <translation>load_end_addr는 load_addr보다 뒤여야 합니다.</translation>
+        </message>
+        <message>
+            <source>bss_end_addr must not be before load_end_addr.</source>
+            <translation>bss_end_addr는 load_end_addr보다 앞이면 안 됩니다.</translation>
+        </message>
+        <message>
+            <source>entry_addr is outside the loaded part.</source>
+            <translation>entry_addr가 적재되는 부분 밖에 있습니다.</translation>
+        </message>
+        <message>
+            <source>Not an ELF file and no address fields (flag bit 16): a boot loader can't tell where to load it.</source>
+            <translation>ELF 파일도 아니고 주소 필드(플래그 비트 16)도 없어 부트로더가 어디에 적재할지 알 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>QEMU's -kernel boots it directly</source>
+            <translation>QEMU의 -kernel로 바로 부팅됩니다</translation>
+        </message>
+        <message>
+            <source>The checksum is wrong: magic + architecture + header length + checksum must be 0.</source>
+            <translation>체크섬이 틀렸습니다. magic + architecture + header length + checksum이 0이어야 합니다.</translation>
+        </message>
+        <message>
+            <source>Architecture: i386 (protected mode)</source>
+            <translation>아키텍처: i386 (보호 모드)</translation>
+        </message>
+        <message>
+            <source>Architecture: MIPS32</source>
+            <translation>아키텍처: MIPS32</translation>
+        </message>
+        <message>
+            <source>Architecture %1 is unknown</source>
+            <translation>아키텍처 %1은(는) 알 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Unknown architecture %1.</source>
+            <translation>알 수 없는 아키텍처 %1.</translation>
+        </message>
+        <message>
+            <source>The header length %1 doesn't fit the file.</source>
+            <translation>헤더 길이 %1이(가) 파일에 맞지 않습니다.</translation>
+        </message>
+        <message>
+            <source>A tag at offset %1 has a bad size (%2).</source>
+            <translation>오프셋 %1의 태그 크기가 잘못되었습니다(%2).</translation>
+        </message>
+        <message>
+            <source> (optional)</source>
+            <translation> (선택)</translation>
+        </message>
+        <message numerus="yes">
+            <source>Information request: %n type(s)</source>
+            <translation>
+                <numerusform>정보 요청: %n종류</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Address tag: load at %1</source>
+            <translation>주소 태그: %1에 적재</translation>
+        </message>
+        <message>
+            <source>Entry address %1</source>
+            <translation>진입 주소 %1</translation>
+        </message>
+        <message>
+            <source>Console flags</source>
+            <translation>콘솔 플래그</translation>
+        </message>
+        <message>
+            <source>Framebuffer %1×%2×%3</source>
+            <translation>프레임버퍼 %1×%2×%3</translation>
+        </message>
+        <message>
+            <source>Modules page-aligned</source>
+            <translation>모듈 페이지 정렬</translation>
+        </message>
+        <message>
+            <source>Keeps EFI boot services</source>
+            <translation>EFI 부트 서비스 유지</translation>
+        </message>
+        <message>
+            <source>EFI i386 entry %1</source>
+            <translation>EFI i386 진입점 %1</translation>
+        </message>
+        <message>
+            <source>EFI amd64 entry %1</source>
+            <translation>EFI amd64 진입점 %1</translation>
+        </message>
+        <message>
+            <source>Relocatable %1–%2, align %3</source>
+            <translation>재배치 가능 %1–%2, 정렬 %3</translation>
+        </message>
+        <message>
+            <source>Required tag type %1 is unknown: boot loaders refuse the kernel.</source>
+            <translation>필수 태그 종류 %1을(를) 알 수 없어 부트로더가 커널을 거부합니다.</translation>
+        </message>
+        <message>
+            <source>The tag list has no end tag (type 0, size 8).</source>
+            <translation>태그 목록에 끝 태그(종류 0, 크기 8)가 없습니다.</translation>
+        </message>
+        <message>
+            <source>QEMU's -kernel boots Multiboot 1 only: boot it from a GRUB ISO (grub-mkrescue)</source>
+            <translation>QEMU의 -kernel은 Multiboot 1만 부팅합니다. GRUB ISO(grub-mkrescue)로 부팅하세요</translation>
+        </message>
+        <message>
+            <source>No Multiboot header: Multiboot 1 must be in the first 8 KiB (4-byte aligned), Multiboot 2 in the first 32 KiB (8-byte aligned).</source>
+            <translation>Multiboot 헤더가 없습니다. Multiboot 1은 처음 8 KiB 안(4바이트 정렬), Multiboot 2는 처음 32 KiB 안(8바이트 정렬)에 있어야 합니다.</translation>
+        </message>
+        <message>
+            <source>Null descriptor</source>
+            <translation>널 디스크립터</translation>
+        </message>
+        <message>
+            <source>4 KiB granularity</source>
+            <translation>4 KiB 단위</translation>
+        </message>
+        <message>
+            <source>Code segment</source>
+            <translation>코드 세그먼트</translation>
+        </message>
+        <message>
+            <source>Data segment</source>
+            <translation>데이터 세그먼트</translation>
+        </message>
+        <message>
+            <source>conforming</source>
+            <translation>conforming</translation>
+        </message>
+        <message>
+            <source>readable</source>
+            <translation>읽기 가능</translation>
+        </message>
+        <message>
+            <source>expands down</source>
+            <translation>아래로 확장</translation>
+        </message>
+        <message>
+            <source>writable</source>
+            <translation>쓰기 가능</translation>
+        </message>
+        <message>
+            <source>accessed</source>
+            <translation>접근됨</translation>
+        </message>
+        <message>
+            <source>64-bit (long mode)</source>
+            <translation>64비트 (롱 모드)</translation>
+        </message>
+        <message>
+            <source>32-bit</source>
+            <translation>32비트</translation>
+        </message>
+        <message>
+            <source>16-bit</source>
+            <translation>16비트</translation>
+        </message>
+        <message>
+            <source>16-bit TSS (available)</source>
+            <translation>16비트 TSS (사용 가능)</translation>
+        </message>
+        <message>
+            <source>LDT</source>
+            <translation>LDT</translation>
+        </message>
+        <message>
+            <source>16-bit TSS (busy)</source>
+            <translation>16비트 TSS (사용 중)</translation>
+        </message>
+        <message>
+            <source>16-bit call gate</source>
+            <translation>16비트 호출 게이트</translation>
+        </message>
+        <message>
+            <source>Task gate</source>
+            <translation>태스크 게이트</translation>
+        </message>
+        <message>
+            <source>TSS (available)</source>
+            <translation>TSS (사용 가능)</translation>
+        </message>
+        <message>
+            <source>TSS (busy)</source>
+            <translation>TSS (사용 중)</translation>
+        </message>
+        <message>
+            <source>Call gate</source>
+            <translation>호출 게이트</translation>
+        </message>
+        <message>
+            <source>Interrupt gate</source>
+            <translation>인터럽트 게이트</translation>
+        </message>
+        <message>
+            <source>Trap gate</source>
+            <translation>트랩 게이트</translation>
+        </message>
+        <message>
+            <source>Reserved system type %1</source>
+            <translation>예약된 시스템 종류 %1</translation>
+        </message>
+        <message>
+            <source>system descriptor (16 bytes in long mode)</source>
+            <translation>시스템 디스크립터 (롱 모드에서 16바이트)</translation>
+        </message>
+        <message>
+            <source>AVL bit set</source>
+            <translation>AVL 비트 켜짐</translation>
+        </message>
+        <message>
+            <source>16-bit interrupt gate</source>
+            <translation>16비트 인터럽트 게이트</translation>
+        </message>
+        <message>
+            <source>16-bit trap gate</source>
+            <translation>16비트 트랩 게이트</translation>
+        </message>
+        <message>
+            <source>64-bit interrupt gate</source>
+            <translation>64비트 인터럽트 게이트</translation>
+        </message>
+        <message>
+            <source>32-bit interrupt gate</source>
+            <translation>32비트 인터럽트 게이트</translation>
+        </message>
+        <message>
+            <source>64-bit trap gate</source>
+            <translation>64비트 트랩 게이트</translation>
+        </message>
+        <message>
+            <source>32-bit trap gate</source>
+            <translation>32비트 트랩 게이트</translation>
+        </message>
+        <message>
+            <source>Not a gate (type %1)</source>
+            <translation>게이트가 아님 (종류 %1)</translation>
+        </message>
+        <message>
+            <source>interrupts off while the handler runs</source>
+            <translation>핸들러가 도는 동안 인터럽트 꺼짐</translation>
+        </message>
+        <message>
+            <source>interrupts stay on</source>
+            <translation>인터럽트 켜진 채 유지</translation>
+        </message>
+        <message>
+            <source>callable from user mode (int n)</source>
+            <translation>사용자 모드에서 호출 가능 (int n)</translation>
+        </message>
+        <message>
+            <source>Handler %1, code selector %2 (index %3, %4, RPL %5)</source>
+            <translation>핸들러 %1, 코드 셀렉터 %2 (인덱스 %3, %4, RPL %5)</translation>
+        </message>
+        <message>
+            <source>Stack: IST %1</source>
+            <translation>스택: IST %1</translation>
+        </message>
+        <message>
+            <source>Base %1, limit %2 (%3)</source>
+            <translation>베이스 %1, 한계 %2 (%3)</translation>
+        </message>
+        <message>
+            <source>Present: %1, privilege (DPL): %2</source>
+            <translation>존재: %1, 권한 (DPL): %2</translation>
+        </message>
+        <message>
+            <source>yes</source>
+            <translation>예</translation>
+        </message>
+        <message>
+            <source>no</source>
+            <translation>아니요</translation>
+        </message>
+    </context>
+    <context>
         <name>OutlinePanel</name>
         <message>
             <source>OUTLINE</source>
@@ -14975,6 +16607,188 @@ Max: %4</source>
         <message>
             <source>Other</source>
             <translation>기타</translation>
+        </message>
+    </context>
+    <context>
+        <name>PackageDialog</name>
+        <message>
+            <source>Package Program</source>
+            <translation>프로그램 패키징</translation>
+        </message>
+        <message>
+            <source>Choose the built program (one file, or the folder with everything it needs) and what to make from it.</source>
+            <translation>빌드한 프로그램(파일 하나, 또는 필요한 것이 다 든 폴더)과 만들 형식을 고르세요.</translation>
+        </message>
+        <message>
+            <source>Choose a File…</source>
+            <translation>파일 선택…</translation>
+        </message>
+        <message>
+            <source>Choose a Folder…</source>
+            <translation>폴더 선택…</translation>
+        </message>
+        <message>
+            <source>Program:</source>
+            <translation>프로그램:</translation>
+        </message>
+        <message>
+            <source>Start:</source>
+            <translation>시작 프로그램:</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>이름:</translation>
+        </message>
+        <message>
+            <source>Version:</source>
+            <translation>버전:</translation>
+        </message>
+        <message>
+            <source>Identifier:</source>
+            <translation>식별자:</translation>
+        </message>
+        <message>
+            <source>Description:</source>
+            <translation>설명:</translation>
+        </message>
+        <message>
+            <source>Name &lt;mail@example.com&gt;</source>
+            <translation>이름 &lt;mail@example.com&gt;</translation>
+        </message>
+        <message>
+            <source>Maintainer:</source>
+            <translation>관리자:</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>없음</translation>
+        </message>
+        <message>
+            <source>Choose an Icon…</source>
+            <translation>아이콘 선택…</translation>
+        </message>
+        <message>
+            <source>Icon (PNG):</source>
+            <translation>아이콘(PNG):</translation>
+        </message>
+        <message>
+            <source>Save in:</source>
+            <translation>저장 위치:</translation>
+        </message>
+        <message>
+            <source>Make:</source>
+            <translation>만들 형식:</translation>
+        </message>
+        <message>
+            <source>A program built for one system only runs there: package a Windows build as .exe, a Linux build as .deb or .pkg.tar.zst, a macOS build as .app or .dmg.</source>
+            <translation>프로그램은 빌드한 운영체제에서만 돌아갑니다. Windows용 빌드는 .exe로, Linux용 빌드는 .deb나 .pkg.tar.zst로, macOS용 빌드는 .app이나 .dmg로 묶으세요.</translation>
+        </message>
+        <message>
+            <source>Package</source>
+            <translation>패키지</translation>
+        </message>
+        <message>
+            <source>PNG images (*.png)</source>
+            <translation>PNG 이미지 (*.png)</translation>
+        </message>
+        <message>
+            <source>Packaging %1…</source>
+            <translation>%1 패키징 중…</translation>
+        </message>
+        <message>
+            <source>Made %1</source>
+            <translation>만듦: %1</translation>
+        </message>
+        <message>
+            <source>Not made: %1 (%2)</source>
+            <translation>만들지 못함: %1 (%2)</translation>
+        </message>
+        <message>
+            <source>Some packages could not be made.</source>
+            <translation>일부 패키지를 만들지 못했습니다.</translation>
+        </message>
+        <message>
+            <source>Packages are ready.</source>
+            <translation>패키지가 준비되었습니다.</translation>
+        </message>
+        <message>
+            <source>Open Folder</source>
+            <translation>폴더 열기</translation>
+        </message>
+    </context>
+    <context>
+        <name>Packager</name>
+        <message>
+            <source>Could not start %1</source>
+            <translation>%1을(를) 시작하지 못했습니다</translation>
+        </message>
+        <message>
+            <source>%1 took too long</source>
+            <translation>%1이(가) 너무 오래 걸렸습니다</translation>
+        </message>
+        <message>
+            <source>Could not copy %1</source>
+            <translation>%1을(를) 복사할 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Could not create the link in /usr/bin</source>
+            <translation>/usr/bin에 링크를 만들지 못했습니다</translation>
+        </message>
+        <message>
+            <source>Could not read the package parts</source>
+            <translation>패키지 조각을 읽지 못했습니다</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>%1에 쓰지 못했습니다</translation>
+        </message>
+        <message>
+            <source>macOS app (.app)</source>
+            <translation>macOS 앱(.app)</translation>
+        </message>
+        <message>
+            <source>macOS disk image (.dmg)</source>
+            <translation>macOS 디스크 이미지(.dmg)</translation>
+        </message>
+        <message>
+            <source>Debian / Ubuntu package (.deb)</source>
+            <translation>Debian / Ubuntu 패키지(.deb)</translation>
+        </message>
+        <message>
+            <source>Arch Linux package (.pkg.tar.zst)</source>
+            <translation>Arch Linux 패키지(.pkg.tar.zst)</translation>
+        </message>
+        <message>
+            <source>Windows installer (.exe)</source>
+            <translation>Windows 설치 파일(.exe)</translation>
+        </message>
+        <message>
+            <source>Disk images are made with hdiutil, which only macOS has.</source>
+            <translation>디스크 이미지는 macOS에만 있는 hdiutil로 만듭니다.</translation>
+        </message>
+        <message>
+            <source>Needs bsdtar (libarchive).</source>
+            <translation>bsdtar(libarchive)가 필요합니다.</translation>
+        </message>
+        <message>
+            <source>Needs zstd.</source>
+            <translation>zstd가 필요합니다.</translation>
+        </message>
+        <message>
+            <source>Needs NSIS (makensis).</source>
+            <translation>NSIS(makensis)가 필요합니다.</translation>
+        </message>
+        <message>
+            <source>%1 does not exist</source>
+            <translation>%1이(가) 없습니다</translation>
+        </message>
+        <message>
+            <source>Give the program a name without slashes</source>
+            <translation>슬래시 없이 프로그램 이름을 정하세요</translation>
+        </message>
+        <message>
+            <source>Choose the program to start inside the folder</source>
+            <translation>폴더 안에서 시작할 프로그램을 고르세요</translation>
         </message>
     </context>
     <context>
@@ -16751,6 +18565,289 @@ alice@example.com, bob@test.com
         </message>
     </context>
     <context>
+        <name>RemotePanel</name>
+        <message>
+            <source>Hosts</source>
+            <translation>호스트</translation>
+        </message>
+        <message>
+            <source>Add a host</source>
+            <translation>호스트 추가</translation>
+        </message>
+        <message>
+            <source>Edit the host</source>
+            <translation>호스트 편집</translation>
+        </message>
+        <message>
+            <source>Remove the host</source>
+            <translation>호스트 지우기</translation>
+        </message>
+        <message>
+            <source>Remove Host</source>
+            <translation>호스트 지우기</translation>
+        </message>
+        <message>
+            <source>Remove %1 from the list?</source>
+            <translation>%1을(를) 목록에서 지울까요?</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>터미널</translation>
+        </message>
+        <message>
+            <source>Open an SSH session in a terminal (log in there once; the file list then uses the same login)</source>
+            <translation>터미널에서 SSH 세션을 엽니다(그곳에서 한 번 로그인하면 파일 목록도 같은 로그인을 씁니다)</translation>
+        </message>
+        <message>
+            <source>Up one folder</source>
+            <translation>한 단계 위 폴더</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>새로 고침</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>이름</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>크기</translation>
+        </message>
+        <message>
+            <source>Modified</source>
+            <translation>수정됨</translation>
+        </message>
+        <message>
+            <source>Permissions</source>
+            <translation>권한</translation>
+        </message>
+        <message>
+            <source>Download…</source>
+            <translation>내려받기…</translation>
+        </message>
+        <message>
+            <source>Upload…</source>
+            <translation>올리기…</translation>
+        </message>
+        <message>
+            <source>New Folder…</source>
+            <translation>새 폴더…</translation>
+        </message>
+        <message>
+            <source>Rename…</source>
+            <translation>이름 바꾸기…</translation>
+        </message>
+        <message>
+            <source>Delete…</source>
+            <translation>삭제…</translation>
+        </message>
+        <message>
+            <source>Uploading %1…</source>
+            <translation>%1 올리는 중…</translation>
+        </message>
+        <message>
+            <source>Saved to the server: %1</source>
+            <translation>서버에 저장했습니다: %1</translation>
+        </message>
+        <message>
+            <source>Add a host with +. SSH uses the system's OpenSSH: keys from ~/.ssh work, and a password is typed in the terminal, never stored.</source>
+            <translation>+로 호스트를 추가하세요. SSH는 시스템의 OpenSSH를 쓰므로 ~/.ssh의 키가 그대로 동작하고, 비밀번호는 터미널에 입력하며 저장하지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Remote Hosts</source>
+            <translation>원격 호스트</translation>
+        </message>
+        <message>
+            <source>Add Host</source>
+            <translation>호스트 추가</translation>
+        </message>
+        <message>
+            <source>Edit Host</source>
+            <translation>호스트 편집</translation>
+        </message>
+        <message>
+            <source>Optional: ~/.ssh keys and the SSH agent are used anyway</source>
+            <translation>선택 사항: ~/.ssh 키와 SSH 에이전트는 어차피 쓰입니다</translation>
+        </message>
+        <message>
+            <source>Choose…</source>
+            <translation>선택…</translation>
+        </message>
+        <message>
+            <source>Home folder</source>
+            <translation>홈 폴더</translation>
+        </message>
+        <message>
+            <source>Unchanged</source>
+            <translation>변경 안 함</translation>
+        </message>
+        <message>
+            <source>Remember in the system keychain</source>
+            <translation>시스템 키체인에 기억</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>이름:</translation>
+        </message>
+        <message>
+            <source>Protocol:</source>
+            <translation>프로토콜:</translation>
+        </message>
+        <message>
+            <source>Address:</source>
+            <translation>주소:</translation>
+        </message>
+        <message>
+            <source>SSH key:</source>
+            <translation>SSH 키:</translation>
+        </message>
+        <message>
+            <source>Start folder:</source>
+            <translation>시작 폴더:</translation>
+        </message>
+        <message>
+            <source>FTP password:</source>
+            <translation>FTP 비밀번호:</translation>
+        </message>
+        <message>
+            <source>SSH passwords are typed in the terminal, never stored. For a login without a password: Remote: Generate SSH Key…, then Remote: Copy SSH Key to Host…</source>
+            <translation>SSH 비밀번호는 터미널에 입력하며 저장하지 않습니다. 비밀번호 없이 로그인하려면 원격: SSH 키 만들기… 다음 원격: 호스트에 SSH 키 복사…를 쓰세요.</translation>
+        </message>
+        <message>
+            <source>Plain FTP sends the password unencrypted unless the server offers TLS; prefer FTPS or SFTP.</source>
+            <translation>일반 FTP는 서버가 TLS를 제공하지 않으면 비밀번호를 암호화하지 않고 보냅니다. FTPS나 SFTP를 쓰세요.</translation>
+        </message>
+        <message>
+            <source>SSH Key</source>
+            <translation>SSH 키</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>비밀번호</translation>
+        </message>
+        <message>
+            <source>The keychain did not take the password; it is kept until RYTE closes.</source>
+            <translation>키체인이 비밀번호를 받지 않아 RYTE를 닫을 때까지만 기억합니다.</translation>
+        </message>
+        <message>
+            <source>Could not save the host list.</source>
+            <translation>호스트 목록을 저장할 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>A terminal session needs SSH; FTP hosts only have the file list.</source>
+            <translation>터미널 세션은 SSH가 필요합니다. FTP 호스트는 파일 목록만 씁니다.</translation>
+        </message>
+        <message>
+            <source>ssh was not found: install OpenSSH.</source>
+            <translation>ssh를 찾을 수 없습니다. OpenSSH를 설치하세요.</translation>
+        </message>
+        <message>
+            <source>Log in in the terminal; then Refresh here uses the same login.</source>
+            <translation>터미널에서 로그인하세요. 그 뒤 여기서 새로 고치면 같은 로그인을 씁니다.</translation>
+        </message>
+        <message>
+            <source>FTP Password</source>
+            <translation>FTP 비밀번호</translation>
+        </message>
+        <message>
+            <source>Password for %1:</source>
+            <translation>%1의 비밀번호:</translation>
+        </message>
+        <message>
+            <source>Log in once with Terminal (or add an SSH key), then try again.</source>
+            <translation>터미널로 한 번 로그인하거나 SSH 키를 추가한 뒤 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Failed: %1</source>
+            <translation>실패: %1</translation>
+        </message>
+        <message>
+            <source>sftp was not found: install OpenSSH.</source>
+            <translation>sftp를 찾을 수 없습니다. OpenSSH를 설치하세요.</translation>
+        </message>
+        <message>
+            <source>curl was not found.</source>
+            <translation>curl을 찾을 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Could not write a temporary file.</source>
+            <translation>임시 파일을 쓸 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Reading %1…</source>
+            <translation>%1 읽는 중…</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n item(s)</source>
+            <translation>
+                <numerusform>항목 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Download To</source>
+            <translation>내려받을 위치</translation>
+        </message>
+        <message numerus="yes">
+            <source>Downloading %n item(s)…</source>
+            <translation>
+                <numerusform>항목 %n개 내려받는 중…</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Folders download over SFTP; with FTP, choose files.</source>
+            <translation>폴더는 SFTP로 내려받을 수 있습니다. FTP에서는 파일을 고르세요.</translation>
+        </message>
+        <message>
+            <source>Downloaded to %1</source>
+            <translation>%1에 내려받았습니다</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>올리기</translation>
+        </message>
+        <message numerus="yes">
+            <source>Uploading %n file(s)…</source>
+            <translation>
+                <numerusform>파일 %n개 올리는 중…</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>New Folder</source>
+            <translation>새 폴더</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>이름 바꾸기</translation>
+        </message>
+        <message>
+            <source>New name:</source>
+            <translation>새 이름:</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>삭제</translation>
+        </message>
+        <message numerus="yes">
+            <source>Delete %n item(s) on the server? This cannot be undone.</source>
+            <translation>
+                <numerusform>서버의 항목 %n개를 삭제할까요? 되돌릴 수 없습니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>(Folders must be empty.)</source>
+            <translation>(폴더는 비어 있어야 합니다.)</translation>
+        </message>
+        <message>
+            <source>Opening %1…</source>
+            <translation>%1 여는 중…</translation>
+        </message>
+        <message>
+            <source>Editing a copy of %1: saving it uploads it.</source>
+            <translation>%1의 사본을 편집 중입니다. 저장하면 서버에 올립니다.</translation>
+        </message>
+    </context>
+    <context>
         <name>ReverseView</name>
         <message>
             <source>Open…</source>
@@ -17021,6 +19118,10 @@ alice@example.com, bob@test.com
             <translation>여기서 게임 실행 (F5), Esc로 중지</translation>
         </message>
         <message>
+            <source>Play Game</source>
+            <translation>게임 실행</translation>
+        </message>
+        <message>
             <source>■ Stop</source>
             <translation>■ 정지</translation>
         </message>
@@ -17207,6 +19308,12 @@ alice@example.com, bob@test.com
             <translation>이동</translation>
         </message>
         <message>
+            <source>Pick an object in the scene or the list.
+Add puts new ones in; Play Game tries it.</source>
+            <translation>장면이나 목록에서 개체를 고르세요.
+더하기로 새 개체를 넣고, 게임 실행으로 시험해 봅니다.</translation>
+        </message>
+        <message>
             <source>Property</source>
             <translation>속성</translation>
         </message>
@@ -17261,6 +19368,10 @@ alice@example.com, bob@test.com
         <message>
             <source>Remove Component</source>
             <translation>컴포넌트 제거</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>제거</translation>
         </message>
         <message>
             <source>Remove Behaviour</source>
@@ -17418,16 +19529,6 @@ alice@example.com, bob@test.com
             <source>Extension Change</source>
             <translation>확장의 변경</translation>
         </message>
-        <message>
-            <source>▶ Play Game</source>
-            <translation>▶ 게임 실행</translation>
-        </message>
-        <message>
-            <source>Pick an object in the scene or the list.
-Add ▸ puts new ones in; ▶ Play Game tries it.</source>
-            <translation>장면이나 목록에서 개체를 고르세요.
-추가 ▸ 로 새 개체를 넣고, ▶ 게임 실행으로 해 보세요.</translation>
-        </message>
     </context>
     <context>
         <name>SceneParts</name>
@@ -17486,6 +19587,18 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
         <message>
             <source>Animation fps</source>
             <translation>애니메이션 fps</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>애니메이션</translation>
+        </message>
+        <message>
+            <source>idle 0-3, run 4-9@12, jump 10-12 once</source>
+            <translation>idle 0-3, run 4-9@12, jump 10-12 once</translation>
+        </message>
+        <message>
+            <source>Start animation</source>
+            <translation>시작 애니메이션</translation>
         </message>
         <message>
             <source>Text</source>
@@ -17570,6 +19683,66 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
         <message>
             <source>Speed</source>
             <translation>속도</translation>
+        </message>
+        <message>
+            <source>Tilemap</source>
+            <translation>타일맵</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>지도</translation>
+        </message>
+        <message>
+            <source>rows split by |; . or space is empty</source>
+            <translation>줄은 |로 나눔, . 이나 빈칸은 비어 있음</translation>
+        </message>
+        <message>
+            <source>Tile size</source>
+            <translation>타일 크기</translation>
+        </message>
+        <message>
+            <source>Colours</source>
+            <translation>색</translation>
+        </message>
+        <message>
+            <source>#:#6b4f3a =:#2e8b57</source>
+            <translation>#:#6b4f3a =:#2e8b57</translation>
+        </message>
+        <message>
+            <source>Solid tiles</source>
+            <translation>막히는 타일</translation>
+        </message>
+        <message>
+            <source>characters that block, like #=</source>
+            <translation>막히는 글자, 예: #=</translation>
+        </message>
+        <message>
+            <source>Particles</source>
+            <translation>파티클</translation>
+        </message>
+        <message>
+            <source>Per second</source>
+            <translation>초당 개수</translation>
+        </message>
+        <message>
+            <source>Life (seconds)</source>
+            <translation>수명(초)</translation>
+        </message>
+        <message>
+            <source>Direction (degrees, -90 = up)</source>
+            <translation>방향(도, -90 = 위)</translation>
+        </message>
+        <message>
+            <source>Spread (degrees)</source>
+            <translation>퍼짐(도)</translation>
+        </message>
+        <message>
+            <source>Fade out</source>
+            <translation>페이드 아웃</translation>
+        </message>
+        <message>
+            <source>Emit all the time</source>
+            <translation>계속 내보내기</translation>
         </message>
         <message>
             <source>Jump</source>
@@ -17762,6 +19935,42 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
         <message>
             <source>Text ({score} for variables)</source>
             <translation>텍스트 (변수는 {score})</translation>
+        </message>
+        <message>
+            <source>Play music</source>
+            <translation>음악 재생</translation>
+        </message>
+        <message>
+            <source>Volume (0-1)</source>
+            <translation>음량(0-1)</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>반복</translation>
+        </message>
+        <message>
+            <source>Stop music</source>
+            <translation>음악 정지</translation>
+        </message>
+        <message>
+            <source>Set music volume</source>
+            <translation>음악 음량 설정</translation>
+        </message>
+        <message>
+            <source>Burst of particles</source>
+            <translation>파티클 터뜨리기</translation>
+        </message>
+        <message>
+            <source>How many</source>
+            <translation>개수</translation>
+        </message>
+        <message>
+            <source>Play animation</source>
+            <translation>애니메이션 재생</translation>
+        </message>
+        <message>
+            <source>Animation name</source>
+            <translation>애니메이션 이름</translation>
         </message>
         <message>
             <source>Play sound</source>
@@ -20693,6 +22902,14 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
             <translation>단일 파일 모드</translation>
         </message>
         <message>
+            <source>Permission: Run Commands on SSH Hosts</source>
+            <translation>권한: SSH 호스트에서 명령 실행</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before running a command on one of your SSH hosts (Tools › Remote Machines). Every connection is shown in the chat. Let RYTE judge runs read-only commands (ls, cat, df, systemctl status …) and asks for everything else; remote commands cannot be undone.</source>
+            <translation>AI 채팅이 SSH 호스트(도구 › 원격 컴퓨터)에서 명령을 실행하기 전에 물을지 정합니다. 모든 연결은 채팅에 표시됩니다. RYTE가 판단하면 읽기 전용 명령(ls, cat, df, systemctl status …)은 실행하고 나머지는 묻습니다. 원격 명령은 되돌릴 수 없습니다.</translation>
+        </message>
+        <message>
             <source>Automatic Snapshots</source>
             <translation>자동 스냅샷</translation>
         </message>
@@ -21743,6 +23960,14 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
         <message>
             <source>JDK used to run the Java language server and programs. Empty uses JAVA_HOME / PATH.</source>
             <translation>Java 언어 서버와 프로그램 실행에 사용할 JDK입니다. 비워 두면 JAVA_HOME / PATH를 사용합니다.</translation>
+        </message>
+        <message>
+            <source>Full Access for Extensions</source>
+            <translation>확장 기능에 모든 권한</translation>
+        </message>
+        <message>
+            <source>Let every installed extension use the network, run programs and read or write any file without asking. Only for extensions you fully trust: a harmful one could do anything your account can.</source>
+            <translation>설치한 모든 확장 기능이 묻지 않고 네트워크를 쓰고, 프로그램을 실행하고, 어떤 파일이든 읽고 쓸 수 있게 합니다. 완전히 믿는 확장만 쓸 때 켜세요. 해로운 확장은 내 계정으로 할 수 있는 일을 무엇이든 할 수 있습니다.</translation>
         </message>
         <message>
             <source>Python</source>
@@ -24950,8 +27175,8 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
             <translation>모든 슬라이드의 색</translation>
         </message>
         <message>
-            <source>▶ Present</source>
-            <translation>▶ 발표</translation>
+            <source>Present</source>
+            <translation>발표</translation>
         </message>
         <message>
             <source>Slide show from the start (F5); Shift+F5 from this slide</source>
@@ -26284,6 +28509,40 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <source>Banner text:</source>
             <translation>배너 텍스트:</translation>
         </message>
+        <message>
+            <source>The numbers are already in order.</source>
+            <translation>번호가 이미 차례대로입니다.</translation>
+        </message>
+        <message>
+            <source>Every numbered list counts 1, 2, 3 without gaps.</source>
+            <translation>모든 번호 목록이 1, 2, 3 순서로 빠짐없이 이어집니다.</translation>
+        </message>
+        <message>
+            <source>Line %1: the list starts at %2</source>
+            <translation>%1번째 줄: 목록이 %2부터 시작합니다</translation>
+        </message>
+        <message>
+            <source>Line %1: %2 where %3 belongs</source>
+            <translation>%1번째 줄: %3 자리에 %2</translation>
+        </message>
+        <message numerus="yes">
+            <source>…and %n more</source>
+            <translation>
+                <numerusform>…외 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Numbered Items: Renumber fixes them.</source>
+            <translation>번호 매긴 항목: 다시 매기기로 고칠 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Style: 1.  1)  (1)  a.  A.  i.  I.  가.  ①  1번</source>
+            <translation>형식: 1.  1)  (1)  a.  A.  i.  I.  가.  ①  1번</translation>
+        </message>
+        <message>
+            <source>Type one of the styles shown, for example (1) or 가.</source>
+            <translation>보이는 형식 중 하나를 입력하세요. 예: (1) 또는 가.</translation>
+        </message>
     </context>
     <context>
         <name>ThemeColors</name>
@@ -26573,6 +28832,42 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         <message>
             <source>Tip: add an alpha channel (#RRGGBBAA) to make surfaces see-through.</source>
             <translation>팁: 알파 채널(#RRGGBBAA)을 추가하면 표면을 반투명하게 만들 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Syntax colors per language</source>
+            <translation>언어별 구문 색상</translation>
+        </message>
+        <message>
+            <source>Give one language its own colors; the colors above stay for every other language.</source>
+            <translation>한 언어에만 따로 색을 정합니다. 위의 색은 다른 모든 언어에 그대로 쓰입니다.</translation>
+        </message>
+        <message>
+            <source>Only for this language</source>
+            <translation>이 언어에만</translation>
+        </message>
+        <message>
+            <source>The general color; click to give this language its own</source>
+            <translation>공통 색입니다. 클릭하면 이 언어만의 색을 정합니다</translation>
+        </message>
+        <message>
+            <source>Use the general color again</source>
+            <translation>다시 공통 색 쓰기</translation>
+        </message>
+        <message>
+            <source>Color</source>
+            <translation>색</translation>
+        </message>
+        <message>
+            <source>Language pack</source>
+            <translation>언어팩</translation>
+        </message>
+        <message>
+            <source>Change any text of RYTE's interface in your language. Your wording is kept apart from RYTE's translation, so updates never overwrite it.</source>
+            <translation>RYTE 화면의 어떤 글자든 내 언어로 바꿀 수 있습니다. 내 표현은 RYTE의 번역과 따로 보관되므로 업데이트해도 덮어쓰지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Edit Texts…</source>
+            <translation>텍스트 편집…</translation>
         </message>
         <message>
             <source>Shape</source>
@@ -27470,6 +29765,185 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         </message>
     </context>
     <context>
+        <name>VectorEditor</name>
+        <message>
+            <source>Draw Path</source>
+            <translation>패스 그리기</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>삭제</translation>
+        </message>
+        <message>
+            <source>Shift-click to select two or more shapes first</source>
+            <translation>먼저 Shift+클릭으로 도형을 둘 이상 고르세요</translation>
+        </message>
+        <message>
+            <source>Combine Shapes</source>
+            <translation>도형 합치기</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>정렬</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>이동</translation>
+        </message>
+        <message>
+            <source>Edit Nodes</source>
+            <translation>점 편집</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>저장</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>저장 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Select: click a shape, drag it or its nodes and handles (V)</source>
+            <translation>선택: 도형을 클릭하고, 도형이나 점·핸들을 끕니다(V)</translation>
+        </message>
+        <message>
+            <source>Pen: click for corners, drag for curves, click the first node to close; Enter finishes (P)</source>
+            <translation>펜: 클릭하면 꺾인 점, 끌면 곡선, 첫 점을 누르면 닫힘, Enter로 끝냅니다(P)</translation>
+        </message>
+        <message>
+            <source>Delete the selected node, or the shape when no node is selected (Delete)</source>
+            <translation>선택한 점을 지우고, 점을 고르지 않았으면 도형을 지웁니다(Delete)</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>실행 취소 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>다시 실행 (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>채우기</translation>
+        </message>
+        <message>
+            <source>Stroke</source>
+            <translation>선</translation>
+        </message>
+        <message>
+            <source>Fill…</source>
+            <translation>채우기…</translation>
+        </message>
+        <message>
+            <source>Fill colour of the selected shape</source>
+            <translation>선택한 도형의 채우기 색</translation>
+        </message>
+        <message>
+            <source>No Fill</source>
+            <translation>채우기 없음</translation>
+        </message>
+        <message>
+            <source>Remove the fill of the selected shape</source>
+            <translation>선택한 도형의 채우기 없애기</translation>
+        </message>
+        <message>
+            <source>Stroke…</source>
+            <translation>선…</translation>
+        </message>
+        <message>
+            <source>Outline colour of the selected shape, and of new pen paths</source>
+            <translation>선택한 도형과 새 펜 패스의 선 색</translation>
+        </message>
+        <message>
+            <source>Outline width of the selected shape</source>
+            <translation>선택한 도형의 선 굵기</translation>
+        </message>
+        <message>
+            <source>Combine</source>
+            <translation>합치기</translation>
+        </message>
+        <message>
+            <source>Join the shapes picked with Shift-click into one</source>
+            <translation>Shift+클릭으로 고른 도형을 하나로 합칩니다</translation>
+        </message>
+        <message>
+            <source>Unite</source>
+            <translation>합집합</translation>
+        </message>
+        <message>
+            <source>Subtract Front from Back</source>
+            <translation>뒤 도형에서 앞 도형 빼기</translation>
+        </message>
+        <message>
+            <source>Keep Overlap</source>
+            <translation>겹친 부분만 남기기</translation>
+        </message>
+        <message>
+            <source>Line up the selected shapes; one shape lines up with the page</source>
+            <translation>선택한 도형을 줄 맞춥니다. 하나만 고르면 페이지에 맞춥니다</translation>
+        </message>
+        <message>
+            <source>Left Edges</source>
+            <translation>왼쪽 가장자리</translation>
+        </message>
+        <message>
+            <source>Horizontal Centres</source>
+            <translation>가로 가운데</translation>
+        </message>
+        <message>
+            <source>Right Edges</source>
+            <translation>오른쪽 가장자리</translation>
+        </message>
+        <message>
+            <source>Top Edges</source>
+            <translation>위쪽 가장자리</translation>
+        </message>
+        <message>
+            <source>Vertical Centres</source>
+            <translation>세로 가운데</translation>
+        </message>
+        <message>
+            <source>Bottom Edges</source>
+            <translation>아래쪽 가장자리</translation>
+        </message>
+        <message>
+            <source>Fit the drawing in the window</source>
+            <translation>그림을 창에 맞추기</translation>
+        </message>
+        <message>
+            <source>%1 is not an SVG file this editor can read</source>
+            <translation>%1은(는) 이 편집기가 읽을 수 있는 SVG 파일이 아닙니다</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>%1에 쓰지 못했습니다</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n shapes</source>
+            <translation>
+                <numerusform>도형 %n개</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n selected</source>
+            <translation>
+                <numerusform>%n개 선택됨</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>selected: %1</source>
+            <translation>선택: %1</translation>
+        </message>
+        <message>
+            <source>node %1</source>
+            <translation>점 %1</translation>
+        </message>
+        <message>
+            <source>Change by Script</source>
+            <translation>스크립트로 변경</translation>
+        </message>
+    </context>
+    <context>
         <name>VideoEditor</name>
         <message>
             <source>Track</source>
@@ -27516,12 +29990,12 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>한 프레임 뒤로 (←)</translation>
         </message>
         <message>
-            <source>▶ Play</source>
-            <translation>▶ 재생</translation>
-        </message>
-        <message>
             <source>Render a quick preview from the playhead and play it</source>
             <translation>재생 헤드부터 빠른 미리 보기를 렌더링해 재생</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>재생</translation>
         </message>
         <message>
             <source>One frame forward (→)</source>

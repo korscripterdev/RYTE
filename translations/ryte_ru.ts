@@ -393,6 +393,70 @@ Undo them anyway?</source>
             <translation>API-ключ для %1 сохранён. Теперь выберите модель: введите имя или нажмите кнопку списка.</translation>
         </message>
         <message>
+            <source>Or type your own answer below.</source>
+            <translation>Или введите свой ответ ниже.</translation>
+        </message>
+        <message>
+            <source>Waiting for your answer</source>
+            <translation>Ожидание вашего ответа</translation>
+        </message>
+        <message>
+            <source>No answer</source>
+            <translation>Нет ответа</translation>
+        </message>
+        <message>
+            <source>AI wants to create a file</source>
+            <translation>ИИ хочет создать файл</translation>
+        </message>
+        <message>
+            <source>Create %1?</source>
+            <translation>Создать %1?</translation>
+        </message>
+        <message>
+            <source>Connected to a new %1</source>
+            <translation>Подключено к новому: %1</translation>
+        </message>
+        <message>
+            <source>Connected to %1 (%2)</source>
+            <translation>Подключено к %1 (%2)</translation>
+        </message>
+        <message>
+            <source>AI wants to change %1</source>
+            <translation>ИИ хочет изменить %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Apply %n operation(s)?</source>
+            <translation>
+                <numerusform>Применить %n операцию?</numerusform>
+                <numerusform>Применить %n операции?</numerusform>
+                <numerusform>Применить %n операций?</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%1: applied %n operation(s)</source>
+            <translation>
+                <numerusform>%1: применена %n операция</numerusform>
+                <numerusform>%1: применено %n операции</numerusform>
+                <numerusform>%1: применено %n операций</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>SSH connection to %1: %2</source>
+            <translation>SSH-подключение к %1: %2</translation>
+        </message>
+        <message>
+            <source>AI wants to run a command over SSH</source>
+            <translation>ИИ хочет выполнить команду по SSH</translation>
+        </message>
+        <message>
+            <source>Run this on %1 (%2)?
+
+%3</source>
+            <translation>Выполнить на %1 (%2)?
+
+%3</translation>
+        </message>
+        <message>
             <source>AI CHAT · DEV STUDIO</source>
             <translation>ЧАТ ИИ · DEV STUDIO</translation>
         </message>
@@ -569,6 +633,10 @@ Undo them anyway?</source>
             <translation>Выполнение команд</translation>
         </message>
         <message>
+            <source>Run commands on SSH hosts</source>
+            <translation>Команды на SSH-хостах</translation>
+        </message>
+        <message>
             <source>Ask every time</source>
             <translation>Спрашивать каждый раз</translation>
         </message>
@@ -627,6 +695,45 @@ Undo them anyway?</source>
         <message>
             <source>Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; what it may write, edit, delete or run without asking is set under Permissions in the ⋯ menu. / lists commands: your own go in .claude/commands or %1, skills in .claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.</source>
             <translation>Введите вопрос и нажмите Enter. ИИ может читать файлы открытой папки, искать в них, загружать навыки и использовать инструменты MCP; что он может записывать, изменять, удалять или запускать без вопросов, задаётся в разделе «Разрешения» меню ⋯. / — список команд: свои команды кладите в .claude/commands или %1, навыки — в .claude/skills или %2 (как в Claude Code). Esc останавливает ответ.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiCli</name>
+        <message>
+            <source>Git was not found</source>
+            <translation>Git не найден</translation>
+        </message>
+        <message>
+            <source>git %1 took too long</source>
+            <translation>git %1 выполнялся слишком долго</translation>
+        </message>
+        <message>
+            <source>%1 is not in a Git repository</source>
+            <translation>%1 не находится в репозитории Git</translation>
+        </message>
+        <message>
+            <source>The repository has no commit yet: commit once, then agents can branch from it.</source>
+            <translation>В репозитории ещё нет коммитов: сделайте один, и агенты смогут ответвляться от него.</translation>
+        </message>
+        <message>
+            <source>Could not commit the agent's changes: %1</source>
+            <translation>Не удалось зафиксировать изменения агента: %1</translation>
+        </message>
+        <message>
+            <source>The merge has conflicts: resolve them in the editor, then commit.</source>
+            <translation>При слиянии есть конфликты: разрешите их в редакторе и сделайте коммит.</translation>
+        </message>
+        <message>
+            <source>Could not merge %1: %2</source>
+            <translation>Не удалось слить %1: %2</translation>
+        </message>
+        <message>
+            <source>Merged %1</source>
+            <translation>%1 слит</translation>
+        </message>
+        <message>
+            <source>The folder is gone; the branch %1 stays because it has work that was not merged.</source>
+            <translation>Папка удалена; ветка %1 оставлена, потому что в ней есть неслитая работа.</translation>
         </message>
     </context>
     <context>
@@ -917,6 +1024,189 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>ArchiveViewer</name>
+        <message>
+            <source>Extract All…</source>
+            <translation>Извлечь всё…</translation>
+        </message>
+        <message>
+            <source>Extract everything into a folder</source>
+            <translation>Извлечь всё в папку</translation>
+        </message>
+        <message>
+            <source>Extract Selected…</source>
+            <translation>Извлечь выбранное…</translation>
+        </message>
+        <message>
+            <source>Extract the selected files and folders</source>
+            <translation>Извлечь выбранные файлы и папки</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Открыть</translation>
+        </message>
+        <message>
+            <source>Open the selected file in RYTE (double-click does the same)</source>
+            <translation>Открыть выбранный файл в RYTE (или двойной щелчок)</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>Обновить</translation>
+        </message>
+        <message>
+            <source>Read the archive again</source>
+            <translation>Прочитать архив заново</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Имя</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Размер</translation>
+        </message>
+        <message>
+            <source>Modified</source>
+            <translation>Изменено</translation>
+        </message>
+        <message>
+            <source>Reading %1…</source>
+            <translation>Чтение %1…</translation>
+        </message>
+        <message>
+            <source>Could not read the archive: %1</source>
+            <translation>Не удалось прочитать архив: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s), %1 unpacked, %2 on disk</source>
+            <translation>
+                <numerusform>%n файл, %1 в распакованном виде, %2 на диске</numerusform>
+                <numerusform>%n файла, %1 в распакованном виде, %2 на диске</numerusform>
+                <numerusform>%n файлов, %1 в распакованном виде, %2 на диске</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>protected by a password</source>
+            <translation>защищено паролем</translation>
+        </message>
+        <message>
+            <source>Extracting %1…</source>
+            <translation>Извлечение %1…</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>Пароль</translation>
+        </message>
+        <message>
+            <source>%1 is protected by a password:</source>
+            <translation>%1 защищён паролем:</translation>
+        </message>
+        <message>
+            <source>Wrong password for %1. Try again:</source>
+            <translation>Неверный пароль для %1. Попробуйте ещё раз:</translation>
+        </message>
+        <message>
+            <source>Too many wrong passwords</source>
+            <translation>Слишком много неверных паролей</translation>
+        </message>
+        <message>
+            <source>Extract All</source>
+            <translation>Извлечь всё</translation>
+        </message>
+        <message>
+            <source>Extracted into %1</source>
+            <translation>Извлечено в %1</translation>
+        </message>
+        <message>
+            <source>Extract Selected</source>
+            <translation>Извлечь выбранное</translation>
+        </message>
+        <message>
+            <source>Select files or folders in the list first.</source>
+            <translation>Сначала выберите файлы или папки в списке.</translation>
+        </message>
+        <message>
+            <source>Compress</source>
+            <translation>Сжать</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Архив</translation>
+        </message>
+        <message>
+            <source>ZIP (opens everywhere)</source>
+            <translation>ZIP (открывается везде)</translation>
+        </message>
+        <message>
+            <source>7z (smaller)</source>
+            <translation>7z (меньше)</translation>
+        </message>
+        <message>
+            <source>tar.gz</source>
+            <translation>tar.gz</translation>
+        </message>
+        <message>
+            <source>tar.xz (smaller)</source>
+            <translation>tar.xz (меньше)</translation>
+        </message>
+        <message>
+            <source>tar.bz2</source>
+            <translation>tar.bz2</translation>
+        </message>
+        <message>
+            <source>tar (not compressed)</source>
+            <translation>tar (без сжатия)</translation>
+        </message>
+        <message>
+            <source>ISO disk image</source>
+            <translation>Образ диска ISO</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Нет</translation>
+        </message>
+        <message>
+            <source>AES-256 (strong; 7-Zip, WinZip, Keka, RYTE)</source>
+            <translation>AES-256 (надёжно; 7-Zip, WinZip, Keka, RYTE)</translation>
+        </message>
+        <message>
+            <source>ZipCrypto (weak; opens in every unzip tool)</source>
+            <translation>ZipCrypto (слабое; открывается любым архиватором)</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>Имя:</translation>
+        </message>
+        <message>
+            <source>Format:</source>
+            <translation>Формат:</translation>
+        </message>
+        <message>
+            <source>Password:</source>
+            <translation>Пароль:</translation>
+        </message>
+        <message>
+            <source>Again:</source>
+            <translation>Ещё раз:</translation>
+        </message>
+        <message>
+            <source>Encryption:</source>
+            <translation>Шифрование:</translation>
+        </message>
+        <message>
+            <source>Passwords work with ZIP. A forgotten password cannot be recovered.</source>
+            <translation>Пароли работают с ZIP. Забытый пароль восстановить нельзя.</translation>
+        </message>
+        <message>
+            <source>%1 exists. Replace it?</source>
+            <translation>%1 уже существует. Заменить?</translation>
+        </message>
+        <message>
+            <source>Compressing…</source>
+            <translation>Сжатие…</translation>
+        </message>
+    </context>
+    <context>
         <name>AssetCheck</name>
         <message>
             <source>Image is %1, over the %2 recommended for mobile and the web</source>
@@ -998,12 +1288,12 @@ Undo them anyway?</source>
             <translation>Экспорт звука</translation>
         </message>
         <message>
-            <source>▶ Play</source>
-            <translation>▶ Воспроизвести</translation>
-        </message>
-        <message>
             <source>Play the selection, or from the playhead (Space)</source>
             <translation>Воспроизвести выделение или с позиции (Пробел)</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Воспроизвести</translation>
         </message>
         <message>
             <source>■ Stop</source>
@@ -1819,6 +2109,22 @@ RMS: %2 dBFS
             <translation>Вставить</translation>
         </message>
         <message>
+            <source>Remove Mosaic</source>
+            <translation>Убрать мозаику</translation>
+        </message>
+        <message>
+            <source>Mosaic Selection</source>
+            <translation>Мозаика на выделении</translation>
+        </message>
+        <message>
+            <source>Remove All Mosaics</source>
+            <translation>Убрать всю мозаику</translation>
+        </message>
+        <message>
+            <source>Code Screenshot…</source>
+            <translation>Снимок кода…</translation>
+        </message>
+        <message>
             <source>Change All Occurrences	Ctrl+Shift+L</source>
             <translation>Изменить все вхождения	Ctrl+Shift+L</translation>
         </message>
@@ -2271,6 +2577,113 @@ RMS: %2 dBFS
         <message>
             <source>Without checking the certificate anyone on the network can read and change the traffic.</source>
             <translation>Без проверки сертификата любой в сети может читать и менять трафик.</translation>
+        </message>
+    </context>
+    <context>
+        <name>CodeScreenshot::Dialog</name>
+        <message>
+            <source>Text</source>
+            <translation>Текст</translation>
+        </message>
+        <message>
+            <source>Text to put on the picture:</source>
+            <translation>Текст на картинке:</translation>
+        </message>
+        <message>
+            <source>Code Screenshot</source>
+            <translation>Снимок кода</translation>
+        </message>
+        <message>
+            <source>Pencil: thin lines</source>
+            <translation>Карандаш: тонкие линии</translation>
+        </message>
+        <message>
+            <source>Pen: smooth lines</source>
+            <translation>Перо: плавные линии</translation>
+        </message>
+        <message>
+            <source>Brush: thick strokes</source>
+            <translation>Кисть: толстые штрихи</translation>
+        </message>
+        <message>
+            <source>Highlighter: see-through marker</source>
+            <translation>Маркер: полупрозрачная пометка</translation>
+        </message>
+        <message>
+            <source>Rectangle</source>
+            <translation>Прямоугольник</translation>
+        </message>
+        <message>
+            <source>Ellipse</source>
+            <translation>Эллипс</translation>
+        </message>
+        <message>
+            <source>Arrow</source>
+            <translation>Стрелка</translation>
+        </message>
+        <message>
+            <source>Text: click where it goes</source>
+            <translation>Текст: щёлкните, где он будет</translation>
+        </message>
+        <message>
+            <source>Mosaic: drag over what to hide</source>
+            <translation>Мозаика: проведите по тому, что нужно скрыть</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Цвет</translation>
+        </message>
+        <message>
+            <source>The colour to draw with</source>
+            <translation>Цвет рисования</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Размер</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Отменить (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>Повторить (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Line numbers</source>
+            <translation>Номера строк</translation>
+        </message>
+        <message>
+            <source>Window frame</source>
+            <translation>Рамка окна</translation>
+        </message>
+        <message>
+            <source>Shapes added after a mosaic are not hidden by it. Changing line numbers or the frame clears the drawing.</source>
+            <translation>Фигуры, добавленные после мозаики, ею не скрываются. Смена номеров строк или рамки очищает рисунок.</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Копировать</translation>
+        </message>
+        <message>
+            <source>Save PNG…</source>
+            <translation>Сохранить PNG…</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Закрыть</translation>
+        </message>
+        <message>
+            <source>Save PNG</source>
+            <translation>Сохранить PNG</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>Изображение PNG (*.png)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>Не удалось сохранить %1: %2</translation>
         </message>
     </context>
     <context>
@@ -2964,6 +3377,10 @@ RMS: %2 dBFS
         <message>
             <source>Replace All</source>
             <translation>Заменить все</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Закрыть</translation>
         </message>
         <message>
             <source>Save</source>
@@ -4192,12 +4609,68 @@ RMS: %2 dBFS
             <translation>Копировать относительный путь</translation>
         </message>
         <message>
+            <source>Extract Here</source>
+            <translation>Извлечь сюда</translation>
+        </message>
+        <message>
+            <source>Extract To…</source>
+            <translation>Извлечь в…</translation>
+        </message>
+        <message>
+            <source>Extract To</source>
+            <translation>Извлечь в</translation>
+        </message>
+        <message numerus="yes">
+            <source>Compress %n Items…</source>
+            <translation>
+                <numerusform>Сжать %n элемент…</numerusform>
+                <numerusform>Сжать %n элемента…</numerusform>
+                <numerusform>Сжать %n элементов…</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Compress…</source>
+            <translation>Сжать…</translation>
+        </message>
+        <message>
+            <source>Convert Sound and Video Files…</source>
+            <translation>Конвертировать звук и видео…</translation>
+        </message>
+        <message>
+            <source>Convert…</source>
+            <translation>Конвертировать…</translation>
+        </message>
+        <message>
+            <source>Package as App or Installer…</source>
+            <translation>Упаковать в приложение или установщик…</translation>
+        </message>
+        <message>
+            <source>Edit in Vector Editor</source>
+            <translation>Редактировать в векторном редакторе</translation>
+        </message>
+        <message>
+            <source>Decode APK (apktool)</source>
+            <translation>Декодировать APK (apktool)</translation>
+        </message>
+        <message>
+            <source>Build APK (apktool)</source>
+            <translation>Собрать APK (apktool)</translation>
+        </message>
+        <message>
+            <source>Run</source>
+            <translation>Запуск</translation>
+        </message>
+        <message>
             <source>Copy File Contents</source>
             <translation>Копировать содержимое файла</translation>
         </message>
         <message>
             <source>Open with Default Application</source>
             <translation>Открыть в приложении по умолчанию</translation>
+        </message>
+        <message>
+            <source>Open With…</source>
+            <translation>Открыть с помощью…</translation>
         </message>
         <message>
             <source>Reveal in Finder</source>
@@ -4794,12 +5267,44 @@ RMS: %2 dBFS
             <translation>Не удалось сохранить %1</translation>
         </message>
         <message>
+            <source>Run Program</source>
+            <translation>Запуск программы</translation>
+        </message>
+        <message>
+            <source>Run %1?
+
+A program can change files and settings on this computer. Run only programs you trust.</source>
+            <translation>Запустить %1?
+
+Программа может изменить файлы и настройки этого компьютера. Запускайте только программы, которым доверяете.</translation>
+        </message>
+        <message>
+            <source>Could not start %1.</source>
+            <translation>Не удалось запустить %1.</translation>
+        </message>
+        <message>
+            <source>Open With</source>
+            <translation>Открыть с помощью</translation>
+        </message>
+        <message>
+            <source>Applications (*.app)</source>
+            <translation>Приложения (*.app)</translation>
+        </message>
+        <message>
+            <source>Could not open %1 with %2.</source>
+            <translation>Не удалось открыть %1 в %2.</translation>
+        </message>
+        <message>
             <source>Copy Path</source>
             <translation>Копировать путь</translation>
         </message>
         <message>
             <source>Save a Copy As…</source>
             <translation>Сохранить копию как…</translation>
+        </message>
+        <message>
+            <source>Open With…</source>
+            <translation>Открыть с помощью…</translation>
         </message>
     </context>
     <context>
@@ -5135,10 +5640,6 @@ RMS: %2 dBFS
         <message>
             <source>Redo (Ctrl+Shift+Z)</source>
             <translation>Повторить (Ctrl+Shift+Z)</translation>
-        </message>
-        <message>
-            <source>▶ Run</source>
-            <translation>▶ Запуск</translation>
         </message>
         <message>
             <source>Run the program to the end or to a breakpoint (F5)</source>
@@ -5583,6 +6084,14 @@ RMS: %2 dBFS
         <message>
             <source>No sound "%1"</source>
             <translation>Нет звука «%1»</translation>
+        </message>
+        <message>
+            <source>Music "%1": %2</source>
+            <translation>Музыка «%1»: %2</translation>
+        </message>
+        <message>
+            <source>Playing music "%1"</source>
+            <translation>Играет музыка «%1»</translation>
         </message>
     </context>
     <context>
@@ -6766,6 +7275,81 @@ Decimal: %3</source>
         </message>
     </context>
     <context>
+        <name>LanguagePackEditor</name>
+        <message>
+            <source>Language Pack</source>
+            <translation>Языковой пакет</translation>
+        </message>
+        <message>
+            <source>Write your own wording for any text of RYTE in %1. Your changes are kept in a file of their own, so updates of RYTE never overwrite them; texts you didn't change keep RYTE's translation.</source>
+            <translation>Пишите свои формулировки для любого текста RYTE на языке «%1». Изменения хранятся в отдельном файле, поэтому обновления RYTE их не перезаписывают; неизменённые тексты сохраняют перевод RYTE.</translation>
+        </message>
+        <message>
+            <source>Search the English text or a translation</source>
+            <translation>Поиск по английскому тексту или переводу</translation>
+        </message>
+        <message>
+            <source>Only my changes</source>
+            <translation>Только мои изменения</translation>
+        </message>
+        <message>
+            <source>English</source>
+            <translation>Английский</translation>
+        </message>
+        <message>
+            <source>RYTE</source>
+            <translation>RYTE</translation>
+        </message>
+        <message>
+            <source>Yours</source>
+            <translation>Ваш</translation>
+        </message>
+        <message>
+            <source>Import…</source>
+            <translation>Импорт…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Экспорт…</translation>
+        </message>
+        <message>
+            <source>Export Language Pack Changes</source>
+            <translation>Экспорт изменений языкового пакета</translation>
+        </message>
+        <message>
+            <source>JSON (*.json)</source>
+            <translation>JSON (*.json)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Экспорт</translation>
+        </message>
+        <message>
+            <source>Import Language Pack Changes</source>
+            <translation>Импорт изменений языкового пакета</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>Импорт</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n text(s) taken from the file. Save to keep them.</source>
+            <translation>
+                <numerusform>Из файла взят %n текст. Сохраните, чтобы оставить его.</numerusform>
+                <numerusform>Из файла взято %n текста. Сохраните, чтобы оставить их.</numerusform>
+                <numerusform>Из файла взято %n текстов. Сохраните, чтобы оставить их.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Could not save: %1</source>
+            <translation>Не удалось сохранить: %1</translation>
+        </message>
+        <message>
+            <source>Saved. Menus and windows opened from now on use your wording; restart RYTE to see it everywhere.</source>
+            <translation>Сохранено. Меню и окна, открытые с этого момента, используют ваши формулировки; перезапустите RYTE, чтобы увидеть их везде.</translation>
+        </message>
+    </context>
+    <context>
         <name>LanguageServers</name>
         <message>
             <source>not installed</source>
@@ -7477,6 +8061,18 @@ Decimal: %3</source>
             <translation>Ctrl+Shift+F</translation>
         </message>
         <message>
+            <source>Mosaic Selection</source>
+            <translation>Мозаика на выделении</translation>
+        </message>
+        <message>
+            <source>Remove All Mosaics</source>
+            <translation>Убрать всю мозаику</translation>
+        </message>
+        <message>
+            <source>Code Screenshot…</source>
+            <translation>Снимок кода…</translation>
+        </message>
+        <message>
             <source>Toggle Line Comment</source>
             <translation>Переключить строчный комментарий</translation>
         </message>
@@ -8021,6 +8617,18 @@ Decimal: %3</source>
             <translation>Запустить текущий файл</translation>
         </message>
         <message>
+            <source>Package Program as App or Installer…</source>
+            <translation>Упаковать программу в приложение или установщик…</translation>
+        </message>
+        <message>
+            <source>Java: Gradle or Maven Tasks…</source>
+            <translation>Java: задачи Gradle или Maven…</translation>
+        </message>
+        <message>
+            <source>Java: Show Dependency Tree</source>
+            <translation>Java: показать дерево зависимостей</translation>
+        </message>
+        <message>
             <source>Shell Command: Install 'ryte' Command in PATH</source>
             <translation>Команда оболочки: установить команду 'ryte' в PATH</translation>
         </message>
@@ -8409,8 +9017,196 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>Перенести выбранное в новую группу</translation>
         </message>
         <message>
+            <source>AI CLI: Start Agent…</source>
+            <translation>AI CLI: запустить агента…</translation>
+        </message>
+        <message>
+            <source>AI CLI: Agents and Worktrees…</source>
+            <translation>AI CLI: агенты и рабочие деревья…</translation>
+        </message>
+        <message>
+            <source>AI CLI: Send Selection to Agent</source>
+            <translation>AI CLI: отправить выделенное агенту</translation>
+        </message>
+        <message>
+            <source>Open a folder first: the agent works in it.</source>
+            <translation>Сначала откройте папку: агент работает в ней.</translation>
+        </message>
+        <message>
+            <source>Start AI Agent</source>
+            <translation>Запуск ИИ-агента</translation>
+        </message>
+        <message>
+            <source>The agent runs in a terminal of its own, so everything it offers works as usual: its skills, MCP servers, slash commands and settings.</source>
+            <translation>Агент работает в собственном терминале, поэтому всё доступно как обычно: навыки, MCP-серверы, слэш-команды и настройки.</translation>
+        </message>
+        <message>
+            <source>%1 — not installed</source>
+            <translation>%1 — не установлен</translation>
+        </message>
+        <message>
+            <source>Install: %1</source>
+            <translation>Установка: %1</translation>
+        </message>
+        <message>
+            <source>Work in its own Git worktree (a separate folder and branch: agents never edit the same files)</source>
+            <translation>Работать в собственном рабочем дереве Git (отдельные папка и ветка: агенты не правят одни и те же файлы)</translation>
+        </message>
+        <message>
+            <source>Review and merge its work later with AI CLI: Agents and Worktrees…</source>
+            <translation>Проверьте и слейте его работу позже через «AI CLI: агенты и рабочие деревья…»</translation>
+        </message>
+        <message>
+            <source>Only in a Git repository</source>
+            <translation>Только в репозитории Git</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Начало</translation>
+        </message>
+        <message>
+            <source>Install in a Terminal</source>
+            <translation>Установить в терминале</translation>
+        </message>
+        <message>
+            <source>Documentation</source>
+            <translation>Документация</translation>
+        </message>
+        <message>
+            <source>Another agent is working in this folder: a worktree keeps them from editing the same files.</source>
+            <translation>В этой папке работает другой агент: рабочее дерево не даст им править одни и те же файлы.</translation>
+        </message>
+        <message>
+            <source>Not installed. Install it with: %1</source>
+            <translation>Не установлен. Установка: %1</translation>
+        </message>
+        <message>
+            <source>Run this in a terminal?
+
+%1</source>
+            <translation>Выполнить в терминале?
+
+%1</translation>
+        </message>
+        <message>
+            <source>Install %1</source>
+            <translation>Установка %1</translation>
+        </message>
+        <message>
+            <source>Could not make a worktree: %1</source>
+            <translation>Не удалось создать рабочее дерево: %1</translation>
+        </message>
+        <message>
+            <source>Another agent is already working in this folder. Two agents changing the same files can undo each other's work. Start anyway?</source>
+            <translation>В этой папке уже работает другой агент. Два агента, меняющие одни и те же файлы, могут отменить работу друг друга. Всё равно запустить?</translation>
+        </message>
+        <message>
+            <source>%1 started in %2</source>
+            <translation>%1 запущен в %2</translation>
+        </message>
+        <message>
+            <source>%1 started on branch %2 in %3</source>
+            <translation>%1 запущен в ветке %2 в %3</translation>
+        </message>
+        <message>
+            <source>Agents and worktrees need a Git repository.</source>
+            <translation>Для агентов и рабочих деревьев нужен репозиторий Git.</translation>
+        </message>
+        <message>
+            <source>AI Agents and Worktrees</source>
+            <translation>ИИ-агенты и рабочие деревья</translation>
+        </message>
+        <message>
+            <source>Branch</source>
+            <translation>Ветка</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>Изменения</translation>
+        </message>
+        <message>
+            <source>Agent</source>
+            <translation>Агент</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Папка</translation>
+        </message>
+        <message>
+            <source>Open Terminal There</source>
+            <translation>Открыть терминал там</translation>
+        </message>
+        <message>
+            <source>Merge into Current Branch…</source>
+            <translation>Слить в текущую ветку…</translation>
+        </message>
+        <message>
+            <source>Remove…</source>
+            <translation>Удалить…</translation>
+        </message>
+        <message>
             <source>Close</source>
             <translation>Закрыть</translation>
+        </message>
+        <message>
+            <source>Double-click a file to open the agent's version. Merging first commits what the agent left uncommitted.</source>
+            <translation>Двойной щелчок по файлу открывает версию агента. При слиянии сначала фиксируется то, что агент не зафиксировал.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s)</source>
+            <translation>
+                <numerusform>%n файл</numerusform>
+                <numerusform>%n файла</numerusform>
+                <numerusform>%n файлов</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>not running</source>
+            <translation>не запущен</translation>
+        </message>
+        <message>
+            <source>No agent worktrees yet: start one with AI CLI: Start Agent…</source>
+            <translation>Рабочих деревьев агентов ещё нет: создайте через «AI CLI: запустить агента…»</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Объединить</translation>
+        </message>
+        <message>
+            <source>Merge the work on %1 into the current branch of %2?</source>
+            <translation>Слить работу из %1 в текущую ветку %2?</translation>
+        </message>
+        <message>
+            <source>Remove the folder and branch of %1?</source>
+            <translation>Удалить папку и ветку %1?</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 has changes that were not merged (%n file(s)). Remove the folder and branch, and lose them?</source>
+            <translation>
+                <numerusform>В %1 есть неслитые изменения (%n файл). Удалить папку и ветку вместе с ними?</numerusform>
+                <numerusform>В %1 есть неслитые изменения (%n файла). Удалить папку и ветку вместе с ними?</numerusform>
+                <numerusform>В %1 есть неслитые изменения (%n файлов). Удалить папку и ветку вместе с ними?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>No agent is running: start one with AI CLI: Start Agent…</source>
+            <translation>Агенты не запущены: запустите через «AI CLI: запустить агента…»</translation>
+        </message>
+        <message>
+            <source>Select some code first</source>
+            <translation>Сначала выделите код</translation>
+        </message>
+        <message>
+            <source>Send to Agent</source>
+            <translation>Отправить агенту</translation>
+        </message>
+        <message>
+            <source>Agent:</source>
+            <translation>Агент:</translation>
+        </message>
+        <message>
+            <source>Could not type into %1: the selection is on the clipboard</source>
+            <translation>Не удалось ввести текст в %1: выделенное скопировано в буфер обмена</translation>
         </message>
         <message>
             <source>Close Others</source>
@@ -8865,6 +9661,26 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>Python не найден в PATH</translation>
         </message>
         <message>
+            <source>Open a Gradle or Maven project first</source>
+            <translation>Сначала откройте проект Gradle или Maven</translation>
+        </message>
+        <message>
+            <source>Maven goal to run</source>
+            <translation>Цель Maven для запуска</translation>
+        </message>
+        <message>
+            <source>Asking Gradle for its tasks…</source>
+            <translation>Запрос списка задач у Gradle…</translation>
+        </message>
+        <message>
+            <source>Gradle did not list its tasks: %1</source>
+            <translation>Gradle не выдал список задач: %1</translation>
+        </message>
+        <message>
+            <source>Gradle task to run</source>
+            <translation>Задача Gradle для запуска</translation>
+        </message>
+        <message>
             <source>Select Interpreter</source>
             <translation>Выбрать интерпретатор</translation>
         </message>
@@ -9051,6 +9867,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Open Keyboard Shortcuts (JSON)</source>
             <translation>Открыть сочетания клавиш (JSON)</translation>
+        </message>
+        <message>
+            <source>Preferences: Edit Language Pack…</source>
+            <translation>Параметры: изменить языковой пакет…</translation>
         </message>
         <message>
             <source>Replace in Files</source>
@@ -9676,6 +10496,22 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <source>Open recent folder or file</source>
             <translation>Открыть последнюю папку или файл</translation>
         </message>
+        <message numerus="yes">
+            <source>%n error(s)</source>
+            <translation>
+                <numerusform>%n ошибка</numerusform>
+                <numerusform>%n ошибки</numerusform>
+                <numerusform>%n ошибок</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n warning(s)</source>
+            <translation>
+                <numerusform>%n предупреждение</numerusform>
+                <numerusform>%n предупреждения</numerusform>
+                <numerusform>%n предупреждений</numerusform>
+            </translation>
+        </message>
         <message>
             <source>Select tab size</source>
             <translation>Выберите размер табуляции</translation>
@@ -9759,6 +10595,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Markdown</source>
             <translation>Markdown</translation>
+        </message>
+        <message>
+            <source>Numbered Items</source>
+            <translation>Нумерованные пункты</translation>
         </message>
         <message>
             <source>Transform to Constant Case</source>
@@ -10265,6 +11105,26 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>Вставить баннер-комментарий</translation>
         </message>
         <message>
+            <source>Numbered Items: Renumber from 1</source>
+            <translation>Нумерованные пункты: перенумеровать с 1</translation>
+        </message>
+        <message>
+            <source>Numbered Items: Renumber Keeping the First Number</source>
+            <translation>Нумерованные пункты: перенумеровать с первого номера</translation>
+        </message>
+        <message>
+            <source>Numbered Items: Check Numbering</source>
+            <translation>Нумерованные пункты: проверить нумерацию</translation>
+        </message>
+        <message>
+            <source>Numbered Items: Change Style…</source>
+            <translation>Нумерованные пункты: сменить стиль…</translation>
+        </message>
+        <message>
+            <source>Numbered Items: Reverse Order</source>
+            <translation>Нумерованные пункты: обратный порядок</translation>
+        </message>
+        <message>
             <source>Open Workspace Settings (JSON)</source>
             <translation>Открыть параметры рабочей области (JSON)</translation>
         </message>
@@ -10395,6 +11255,14 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>T&amp;ools</source>
             <translation>&amp;Инструменты</translation>
+        </message>
+        <message>
+            <source>OS Dev</source>
+            <translation>Разработка ОС</translation>
+        </message>
+        <message>
+            <source>Remote Machines</source>
+            <translation>Удалённые компьютеры</translation>
         </message>
         <message>
             <source>Editing</source>
@@ -11435,6 +12303,18 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Open with Default Application</source>
             <translation>Открыть в приложении по умолчанию</translation>
+        </message>
+        <message>
+            <source>Open With…</source>
+            <translation>Открыть с помощью…</translation>
+        </message>
+        <message>
+            <source>Run Program…</source>
+            <translation>Запустить программу…</translation>
+        </message>
+        <message>
+            <source>Run Program</source>
+            <translation>Запуск программы</translation>
         </message>
         <message>
             <source>Copy File Contents</source>
@@ -13095,8 +13975,268 @@ Resolve the conflicts and stage the files, then continue.</source>
             <translation>Окружение терминала</translation>
         </message>
         <message>
+            <source>OS Dev: Run in QEMU…</source>
+            <translation>Разработка ОС: запуск в QEMU…</translation>
+        </message>
+        <message>
+            <source>OS Dev: Debug in QEMU…</source>
+            <translation>Разработка ОС: отладка в QEMU…</translation>
+        </message>
+        <message>
+            <source>OS Dev: Check Multiboot Header…</source>
+            <translation>Разработка ОС: проверить заголовок Multiboot…</translation>
+        </message>
+        <message>
+            <source>Check Multiboot Header</source>
+            <translation>Проверка заголовка Multiboot</translation>
+        </message>
+        <message>
+            <source>Kernels (*.elf *.bin *.img *.kernel);;All files (*)</source>
+            <translation>Ядра (*.elf *.bin *.img *.kernel);;Все файлы (*)</translation>
+        </message>
+        <message>
+            <source>Multiboot %1 header at offset %2, checksum %3.</source>
+            <translation>Заголовок Multiboot %1 по смещению %2, контрольная сумма %3.</translation>
+        </message>
+        <message>
+            <source>correct</source>
+            <translation>верна</translation>
+        </message>
+        <message>
+            <source>wrong</source>
+            <translation>неверна</translation>
+        </message>
+        <message>
+            <source>Problems:</source>
+            <translation>Проблемы:</translation>
+        </message>
+        <message>
+            <source>Multiboot Header</source>
+            <translation>Заголовок Multiboot</translation>
+        </message>
+        <message>
+            <source>OS Dev: Decode GDT or IDT Entry…</source>
+            <translation>Разработка ОС: разобрать запись GDT или IDT…</translation>
+        </message>
+        <message>
+            <source>GDT and IDT Entries</source>
+            <translation>Записи GDT и IDT</translation>
+        </message>
+        <message>
+            <source>Paste entries as 64-bit values (dq 0x00cf9a000000ffff), as 16-bit words (dw 0xffff, 0x0000, 0x9a00, 0x00cf) or as bytes from a memory dump.</source>
+            <translation>Вставьте записи как 64-битные значения (dq 0x00cf9a000000ffff), 16-битные слова (dw 0xffff, 0x0000, 0x9a00, 0x00cf) или байты из дампа памяти.</translation>
+        </message>
+        <message>
+            <source>GDT / LDT descriptors</source>
+            <translation>Дескрипторы GDT / LDT</translation>
+        </message>
+        <message>
+            <source>IDT gates (32-bit, 8 bytes)</source>
+            <translation>Шлюзы IDT (32 бита, 8 байт)</translation>
+        </message>
+        <message>
+            <source>IDT gates (64-bit, 16 bytes)</source>
+            <translation>Шлюзы IDT (64 бита, 16 байт)</translation>
+        </message>
+        <message>
+            <source>Gate %1</source>
+            <translation>Шлюз %1</translation>
+        </message>
+        <message>
+            <source>Entry %1 (selector %2)</source>
+            <translation>Запись %1 (селектор %2)</translation>
+        </message>
+        <message>
+            <source>No entries found in the text.</source>
+            <translation>В тексте не найдено записей.</translation>
+        </message>
+        <message>
+            <source>OS Dev: New Kernel Project…</source>
+            <translation>Разработка ОС: новый проект ядра…</translation>
+        </message>
+        <message>
+            <source>New Kernel Project: Choose Where</source>
+            <translation>Новый проект ядра: выберите место</translation>
+        </message>
+        <message>
+            <source>New Kernel Project</source>
+            <translation>Новый проект ядра</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>Имя:</translation>
+        </message>
+        <message>
+            <source>%1 exists and is not empty.</source>
+            <translation>%1 уже существует и не пуст.</translation>
+        </message>
+        <message>
+            <source>Kernel project created: make run boots it in QEMU</source>
+            <translation>Проект ядра создан: make run загрузит его в QEMU</translation>
+        </message>
+        <message>
+            <source>Debug in QEMU</source>
+            <translation>Отладка в QEMU</translation>
+        </message>
+        <message>
+            <source>Run in QEMU</source>
+            <translation>Запуск в QEMU</translation>
+        </message>
+        <message>
+            <source>Choose…</source>
+            <translation>Выбрать…</translation>
+        </message>
+        <message>
+            <source>Choose</source>
+            <translation>Выбор</translation>
+        </message>
+        <message>
+            <source>Kernels (*.elf *.bin *.kernel *Image);;All files (*)</source>
+            <translation>Ядра (*.elf *.bin *.kernel *Image);;Все файлы (*)</translation>
+        </message>
+        <message>
+            <source>Disk images (*.img *.qcow2 *.raw);;All files (*)</source>
+            <translation>Образы дисков (*.img *.qcow2 *.raw);;Все файлы (*)</translation>
+        </message>
+        <message>
+            <source>ISO images (*.iso);;All files (*)</source>
+            <translation>Образы ISO (*.iso);;Все файлы (*)</translation>
+        </message>
+        <message>
+            <source>Serial port in the terminal (-serial stdio)</source>
+            <translation>Последовательный порт в терминале (-serial stdio)</translation>
+        </message>
+        <message>
+            <source>No window (-display none)</source>
+            <translation>Без окна (-display none)</translation>
+        </message>
+        <message>
+            <source>Stop instead of rebooting on a triple fault (-no-reboot)</source>
+            <translation>Останавливаться вместо перезагрузки при тройной ошибке (-no-reboot)</translation>
+        </message>
+        <message>
+            <source>Log interrupts and resets (-d int,cpu_reset)</source>
+            <translation>Журнал прерываний и сбросов (-d int,cpu_reset)</translation>
+        </message>
+        <message>
+            <source>Machine:</source>
+            <translation>Машина:</translation>
+        </message>
+        <message>
+            <source>Kernel:</source>
+            <translation>Ядро:</translation>
+        </message>
+        <message>
+            <source>Disk image:</source>
+            <translation>Образ диска:</translation>
+        </message>
+        <message>
+            <source>CD-ROM (ISO):</source>
+            <translation>CD-ROM (ISO):</translation>
+        </message>
+        <message>
+            <source>Memory:</source>
+            <translation>Память:</translation>
+        </message>
+        <message>
+            <source>Kernel command line:</source>
+            <translation>Командная строка ядра:</translation>
+        </message>
+        <message>
+            <source>More arguments:</source>
+            <translation>Другие аргументы:</translation>
+        </message>
+        <message>
+            <source>QEMU waits on port 1234; the debugger attaches with the kernel's symbols. Set breakpoints in the editor (F9) first.</source>
+            <translation>QEMU ждёт на порту 1234; отладчик подключится с символами ядра. Сначала поставьте точки останова в редакторе (F9).</translation>
+        </message>
+        <message numerus="yes">
+            <source>QEMU waits on port 1234; the debugger attaches with the kernel's symbols and %n breakpoint(s) from the editor.</source>
+            <translation>
+                <numerusform>QEMU ждёт на порту 1234; отладчик подключится с символами ядра и %n точкой останова из редактора.</numerusform>
+                <numerusform>QEMU ждёт на порту 1234; отладчик подключится с символами ядра и %n точками останова из редактора.</numerusform>
+                <numerusform>QEMU ждёт на порту 1234; отладчик подключится с символами ядра и %n точками останова из редактора.</numerusform>
+            </translation>
+        </message>
+        <message>
             <source>Run</source>
             <translation>Запуск</translation>
+        </message>
+        <message>
+            <source>Debug</source>
+            <translation>Отладка</translation>
+        </message>
+        <message>
+            <source>QEMU</source>
+            <translation>QEMU</translation>
+        </message>
+        <message>
+            <source>%1 was not found. Install QEMU: %2</source>
+            <translation>%1 не найден. Установите QEMU: %2</translation>
+        </message>
+        <message>
+            <source>Choose a kernel, a disk image or an ISO</source>
+            <translation>Выберите ядро, образ диска или ISO</translation>
+        </message>
+        <message>
+            <source>QEMU waits on port 1234, but no gdb or lldb was found to attach</source>
+            <translation>QEMU ждёт на порту 1234, но gdb или lldb для подключения не найден</translation>
+        </message>
+        <message>
+            <source>Remote: SSH, SFTP and FTP Hosts…</source>
+            <translation>Удалённо: хосты SSH, SFTP и FTP…</translation>
+        </message>
+        <message>
+            <source>Remote: Generate SSH Key…</source>
+            <translation>Удалённо: создать SSH-ключ…</translation>
+        </message>
+        <message>
+            <source>ssh-keygen was not found: install OpenSSH.</source>
+            <translation>ssh-keygen не найден: установите OpenSSH.</translation>
+        </message>
+        <message>
+            <source>Generate SSH Key</source>
+            <translation>Создание SSH-ключа</translation>
+        </message>
+        <message>
+            <source>%1 exists already. Save the new key as:</source>
+            <translation>%1 уже существует. Сохранить новый ключ как:</translation>
+        </message>
+        <message>
+            <source>SSH key</source>
+            <translation>SSH-ключ</translation>
+        </message>
+        <message>
+            <source>Remote: Copy SSH Key to Host…</source>
+            <translation>Удалённо: скопировать SSH-ключ на хост…</translation>
+        </message>
+        <message>
+            <source>Add an SSH host first (Remote: SSH, SFTP and FTP Hosts…)</source>
+            <translation>Сначала добавьте SSH-хост (Удалённо: хосты SSH, SFTP и FTP…)</translation>
+        </message>
+        <message>
+            <source>Copy SSH Key</source>
+            <translation>Копирование SSH-ключа</translation>
+        </message>
+        <message>
+            <source>Host:</source>
+            <translation>Хост:</translation>
+        </message>
+        <message>
+            <source>Public Key</source>
+            <translation>Открытый ключ</translation>
+        </message>
+        <message>
+            <source>Public keys (*.pub)</source>
+            <translation>Открытые ключи (*.pub)</translation>
+        </message>
+        <message>
+            <source>ssh-copy-id was not found: add the key to ~/.ssh/authorized_keys on the server by hand.</source>
+            <translation>ssh-copy-id не найден: добавьте ключ в ~/.ssh/authorized_keys на сервере вручную.</translation>
+        </message>
+        <message>
+            <source>Copy key to %1</source>
+            <translation>Ключ на %1</translation>
         </message>
         <message>
             <source>Start Debugging</source>
@@ -14181,6 +15321,34 @@ Max: %4</source>
             <translation>Dev Studio: экспорт React…</translation>
         </message>
         <message>
+            <source>Designer Studio: Edit SVG in Vector Editor…</source>
+            <translation>Designer Studio: редактировать SVG в векторном редакторе…</translation>
+        </message>
+        <message>
+            <source>Edit SVG</source>
+            <translation>Редактировать SVG</translation>
+        </message>
+        <message>
+            <source>SVG images (*.svg)</source>
+            <translation>Изображения SVG (*.svg)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Vector Drawing…</source>
+            <translation>Designer Studio: новый векторный рисунок…</translation>
+        </message>
+        <message>
+            <source>New Vector Drawing</source>
+            <translation>Новый векторный рисунок</translation>
+        </message>
+        <message>
+            <source>Drawing.svg</source>
+            <translation>Рисунок.svg</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Convert Audio or Video…</source>
+            <translation>Designer Studio: конвертировать звук или видео…</translation>
+        </message>
+        <message>
             <source>Designer Studio: Show Waveform</source>
             <translation>Designer Studio: показать осциллограмму</translation>
         </message>
@@ -14199,6 +15367,26 @@ Max: %4</source>
         <message>
             <source>Trim Sound or Video</source>
             <translation>Обрезать звук или видео</translation>
+        </message>
+        <message>
+            <source>Android: Decode APK (apktool)…</source>
+            <translation>Android: декодировать APK (apktool)…</translation>
+        </message>
+        <message>
+            <source>Decode APK</source>
+            <translation>Декодировать APK</translation>
+        </message>
+        <message>
+            <source>Android app (*.apk)</source>
+            <translation>Приложение Android (*.apk)</translation>
+        </message>
+        <message>
+            <source>Android: Build APK from Decoded Folder (apktool)…</source>
+            <translation>Android: собрать APK из декодированной папки (apktool)…</translation>
+        </message>
+        <message>
+            <source>Build APK</source>
+            <translation>Собрать APK</translation>
         </message>
         <message>
             <source>Android: Devices and Logcat</source>
@@ -14233,16 +15421,16 @@ Max: %4</source>
             <translation>Pixel Studio, слои и кадры (*.rypix)</translation>
         </message>
         <message>
-            <source>binary</source>
-            <translation>двоичный</translation>
+            <source>apktool is not installed (brew install apktool, or apktool.org)</source>
+            <translation>apktool не установлен (brew install apktool или apktool.org)</translation>
         </message>
         <message>
-            <source>No changes</source>
-            <translation>Нет изменений</translation>
+            <source>This folder was not made by apktool (no apktool.yml)</source>
+            <translation>Эта папка создана не apktool (нет apktool.yml)</translation>
         </message>
         <message>
-            <source>Switch Branch…</source>
-            <translation>Переключить ветку…</translation>
+            <source>The APK will not be signed: Android SDK build-tools (zipalign, apksigner) and a debug keystore are needed to install it</source>
+            <translation>APK не будет подписан: для установки нужны build-tools Android SDK (zipalign, apksigner) и отладочное хранилище ключей</translation>
         </message>
         <message>
             <source>Could not create %1: %2</source>
@@ -14555,6 +15743,157 @@ Max: %4</source>
         <message>
             <source>The file has no picture</source>
             <translation>В файле нет изображения</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaConverterTab</name>
+        <message>
+            <source>Drop sound and video files here, or add them, then pick the format to convert them all to.</source>
+            <translation>Перетащите сюда звуковые и видеофайлы или добавьте их, затем выберите формат для всех.</translation>
+        </message>
+        <message>
+            <source>Add Files…</source>
+            <translation>Добавить файлы…</translation>
+        </message>
+        <message>
+            <source>Add Folder…</source>
+            <translation>Добавить папку…</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Убрать</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>Очистить</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Файл</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Состояние</translation>
+        </message>
+        <message>
+            <source>Convert to:</source>
+            <translation>Формат:</translation>
+        </message>
+        <message>
+            <source>Quality:</source>
+            <translation>Качество:</translation>
+        </message>
+        <message>
+            <source>High</source>
+            <translation>Высокая</translation>
+        </message>
+        <message>
+            <source>Normal</source>
+            <translation>Обычный</translation>
+        </message>
+        <message>
+            <source>Small file</source>
+            <translation>Маленький файл</translation>
+        </message>
+        <message>
+            <source>Keep the streams (fast, no loss; MP4, MOV, MKV, M4V)</source>
+            <translation>Сохранить потоки (быстро, без потерь; MP4, MOV, MKV, M4V)</translation>
+        </message>
+        <message>
+            <source>Puts the same picture and sound in the new container without encoding them again. Some players or formats may not accept every stream.</source>
+            <translation>Помещает те же изображение и звук в новый контейнер без перекодирования. Некоторые плееры или форматы могут не принять все потоки.</translation>
+        </message>
+        <message>
+            <source>Save to:</source>
+            <translation>Сохранить в:</translation>
+        </message>
+        <message>
+            <source>Next to each file</source>
+            <translation>Рядом с каждым файлом</translation>
+        </message>
+        <message>
+            <source>Choose…</source>
+            <translation>Выбрать…</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Стоп</translation>
+        </message>
+        <message>
+            <source>Convert</source>
+            <translation>Преобразовать</translation>
+        </message>
+        <message>
+            <source>Without ffmpeg RYTE converts sound only, to the formats this computer can write. For every format and for video, install ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</source>
+            <translation>Без ffmpeg RYTE конвертирует только звук в форматы, которые этот компьютер умеет записывать. Для всех форматов и видео установите ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</translation>
+        </message>
+        <message>
+            <source>Using ffmpeg at %1. Files that exist are never overwritten: the new one gets a number.</source>
+            <translation>Используется ffmpeg: %1. Существующие файлы не перезаписываются: новый получает номер.</translation>
+        </message>
+        <message>
+            <source>Add Files</source>
+            <translation>Добавить файлы</translation>
+        </message>
+        <message>
+            <source>Sound and video (*.mp3 *.m4a *.aac *.ogg *.oga *.opus *.flac *.wav *.aiff *.aif *.wma *.mp4 *.mov *.mkv *.webm *.avi *.m4v *.wmv *.flv *.mpg *.mpeg *.3gp *.ts);;All files (*)</source>
+            <translation>Звук и видео (*.mp3 *.m4a *.aac *.ogg *.oga *.opus *.flac *.wav *.aiff *.aif *.wma *.mp4 *.mov *.mkv *.webm *.avi *.m4v *.wmv *.flv *.mpg *.mpeg *.3gp *.ts);;Все файлы (*)</translation>
+        </message>
+        <message>
+            <source>Add Folder</source>
+            <translation>Добавить папку</translation>
+        </message>
+        <message>
+            <source>Save To</source>
+            <translation>Сохранить в</translation>
+        </message>
+        <message>
+            <source>Convert Media</source>
+            <translation>Конвертер медиа</translation>
+        </message>
+        <message>
+            <source>Waiting</source>
+            <translation>Ожидание</translation>
+        </message>
+        <message>
+            <source>Waiting (not a known sound or video type)</source>
+            <translation>Ожидание (неизвестный тип звука или видео)</translation>
+        </message>
+        <message>
+            <source>a sound file has no picture to make a GIF from</source>
+            <translation>у звукового файла нет изображения для GIF</translation>
+        </message>
+        <message>
+            <source>Needs ffmpeg</source>
+            <translation>Нужен ffmpeg</translation>
+        </message>
+        <message>
+            <source>Converting…</source>
+            <translation>Конвертация…</translation>
+        </message>
+        <message>
+            <source>Converting… %1%</source>
+            <translation>Конвертация… %1%</translation>
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation>Остановлено</translation>
+        </message>
+        <message>
+            <source>Failed</source>
+            <translation>Ошибка</translation>
+        </message>
+        <message>
+            <source>Done: %1</source>
+            <translation>Готово: %1</translation>
+        </message>
+        <message>
+            <source>Double-click to show it</source>
+            <translation>Дважды щёлкните, чтобы показать</translation>
+        </message>
+        <message>
+            <source>Failed: %1</source>
+            <translation>Ошибка: %1</translation>
         </message>
     </context>
     <context>
@@ -15151,6 +16490,321 @@ Max: %4</source>
         </message>
     </context>
     <context>
+        <name>OsDev</name>
+        <message>
+            <source>The checksum is wrong: magic + flags + checksum must be 0 (it is %1).</source>
+            <translation>Неверная контрольная сумма: magic + flags + checksum должно быть 0 (сейчас %1).</translation>
+        </message>
+        <message>
+            <source>Modules aligned on 4 KiB pages</source>
+            <translation>Модули выровнены по страницам 4 КиБ</translation>
+        </message>
+        <message>
+            <source>Asks for the memory map</source>
+            <translation>Запрашивает карту памяти</translation>
+        </message>
+        <message>
+            <source>Asks for a video mode: type %1, %2×%3×%4</source>
+            <translation>Запрашивает видеорежим: тип %1, %2×%3×%4</translation>
+        </message>
+        <message>
+            <source>Required flag bits %1 are unknown: boot loaders refuse the kernel.</source>
+            <translation>Обязательные биты флагов %1 неизвестны: загрузчики отклонят ядро.</translation>
+        </message>
+        <message>
+            <source>Address fields (a.out kludge): header %1, load %2–%3, bss end %4, entry %5</source>
+            <translation>Поля адресов (a.out kludge): заголовок %1, загрузка %2–%3, конец bss %4, вход %5</translation>
+        </message>
+        <message>
+            <source>end of file</source>
+            <translation>конец файла</translation>
+        </message>
+        <message>
+            <source>none</source>
+            <translation>нет</translation>
+        </message>
+        <message>
+            <source>header_addr − load_addr must equal the header's offset in the file (%1).</source>
+            <translation>header_addr − load_addr должно равняться смещению заголовка в файле (%1).</translation>
+        </message>
+        <message>
+            <source>load_end_addr must be after load_addr.</source>
+            <translation>load_end_addr должен быть после load_addr.</translation>
+        </message>
+        <message>
+            <source>bss_end_addr must not be before load_end_addr.</source>
+            <translation>bss_end_addr не может быть раньше load_end_addr.</translation>
+        </message>
+        <message>
+            <source>entry_addr is outside the loaded part.</source>
+            <translation>entry_addr вне загружаемой части.</translation>
+        </message>
+        <message>
+            <source>Not an ELF file and no address fields (flag bit 16): a boot loader can't tell where to load it.</source>
+            <translation>Не ELF-файл и нет полей адреса (бит 16): загрузчик не знает, куда его загрузить.</translation>
+        </message>
+        <message>
+            <source>QEMU's -kernel boots it directly</source>
+            <translation>-kernel в QEMU загружает его напрямую</translation>
+        </message>
+        <message>
+            <source>The checksum is wrong: magic + architecture + header length + checksum must be 0.</source>
+            <translation>Неверная контрольная сумма: magic + architecture + header length + checksum должно быть 0.</translation>
+        </message>
+        <message>
+            <source>Architecture: i386 (protected mode)</source>
+            <translation>Архитектура: i386 (защищённый режим)</translation>
+        </message>
+        <message>
+            <source>Architecture: MIPS32</source>
+            <translation>Архитектура: MIPS32</translation>
+        </message>
+        <message>
+            <source>Architecture %1 is unknown</source>
+            <translation>Архитектура %1 неизвестна</translation>
+        </message>
+        <message>
+            <source>Unknown architecture %1.</source>
+            <translation>Неизвестная архитектура %1.</translation>
+        </message>
+        <message>
+            <source>The header length %1 doesn't fit the file.</source>
+            <translation>Длина заголовка %1 не помещается в файл.</translation>
+        </message>
+        <message>
+            <source>A tag at offset %1 has a bad size (%2).</source>
+            <translation>У тега по смещению %1 неверный размер (%2).</translation>
+        </message>
+        <message>
+            <source> (optional)</source>
+            <translation> (необязательно)</translation>
+        </message>
+        <message numerus="yes">
+            <source>Information request: %n type(s)</source>
+            <translation>
+                <numerusform>Запрос информации: %n тип</numerusform>
+                <numerusform>Запрос информации: %n типа</numerusform>
+                <numerusform>Запрос информации: %n типов</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Address tag: load at %1</source>
+            <translation>Тег адреса: загрузка по %1</translation>
+        </message>
+        <message>
+            <source>Entry address %1</source>
+            <translation>Адрес входа %1</translation>
+        </message>
+        <message>
+            <source>Console flags</source>
+            <translation>Флаги консоли</translation>
+        </message>
+        <message>
+            <source>Framebuffer %1×%2×%3</source>
+            <translation>Фреймбуфер %1×%2×%3</translation>
+        </message>
+        <message>
+            <source>Modules page-aligned</source>
+            <translation>Модули выровнены по страницам</translation>
+        </message>
+        <message>
+            <source>Keeps EFI boot services</source>
+            <translation>Сохраняет загрузочные службы EFI</translation>
+        </message>
+        <message>
+            <source>EFI i386 entry %1</source>
+            <translation>Вход EFI i386 %1</translation>
+        </message>
+        <message>
+            <source>EFI amd64 entry %1</source>
+            <translation>Вход EFI amd64 %1</translation>
+        </message>
+        <message>
+            <source>Relocatable %1–%2, align %3</source>
+            <translation>Перемещаемый %1–%2, выравнивание %3</translation>
+        </message>
+        <message>
+            <source>Required tag type %1 is unknown: boot loaders refuse the kernel.</source>
+            <translation>Обязательный тип тега %1 неизвестен: загрузчики отклонят ядро.</translation>
+        </message>
+        <message>
+            <source>The tag list has no end tag (type 0, size 8).</source>
+            <translation>В списке тегов нет завершающего тега (тип 0, размер 8).</translation>
+        </message>
+        <message>
+            <source>QEMU's -kernel boots Multiboot 1 only: boot it from a GRUB ISO (grub-mkrescue)</source>
+            <translation>-kernel в QEMU загружает только Multiboot 1: загружайте с ISO GRUB (grub-mkrescue)</translation>
+        </message>
+        <message>
+            <source>No Multiboot header: Multiboot 1 must be in the first 8 KiB (4-byte aligned), Multiboot 2 in the first 32 KiB (8-byte aligned).</source>
+            <translation>Нет заголовка Multiboot: Multiboot 1 должен быть в первых 8 КиБ (выравнивание 4 байта), Multiboot 2 — в первых 32 КиБ (выравнивание 8 байт).</translation>
+        </message>
+        <message>
+            <source>Null descriptor</source>
+            <translation>Нулевой дескриптор</translation>
+        </message>
+        <message>
+            <source>4 KiB granularity</source>
+            <translation>гранулярность 4 КиБ</translation>
+        </message>
+        <message>
+            <source>Code segment</source>
+            <translation>Сегмент кода</translation>
+        </message>
+        <message>
+            <source>Data segment</source>
+            <translation>Сегмент данных</translation>
+        </message>
+        <message>
+            <source>conforming</source>
+            <translation>подчинённый (conforming)</translation>
+        </message>
+        <message>
+            <source>readable</source>
+            <translation>чтение</translation>
+        </message>
+        <message>
+            <source>expands down</source>
+            <translation>расширяется вниз</translation>
+        </message>
+        <message>
+            <source>writable</source>
+            <translation>запись</translation>
+        </message>
+        <message>
+            <source>accessed</source>
+            <translation>был доступ</translation>
+        </message>
+        <message>
+            <source>64-bit (long mode)</source>
+            <translation>64-битный (long mode)</translation>
+        </message>
+        <message>
+            <source>32-bit</source>
+            <translation>32-битный</translation>
+        </message>
+        <message>
+            <source>16-bit</source>
+            <translation>16-битный</translation>
+        </message>
+        <message>
+            <source>16-bit TSS (available)</source>
+            <translation>16-битный TSS (свободен)</translation>
+        </message>
+        <message>
+            <source>LDT</source>
+            <translation>LDT</translation>
+        </message>
+        <message>
+            <source>16-bit TSS (busy)</source>
+            <translation>16-битный TSS (занят)</translation>
+        </message>
+        <message>
+            <source>16-bit call gate</source>
+            <translation>16-битный шлюз вызова</translation>
+        </message>
+        <message>
+            <source>Task gate</source>
+            <translation>Шлюз задачи</translation>
+        </message>
+        <message>
+            <source>TSS (available)</source>
+            <translation>TSS (свободен)</translation>
+        </message>
+        <message>
+            <source>TSS (busy)</source>
+            <translation>TSS (занят)</translation>
+        </message>
+        <message>
+            <source>Call gate</source>
+            <translation>Шлюз вызова</translation>
+        </message>
+        <message>
+            <source>Interrupt gate</source>
+            <translation>Шлюз прерывания</translation>
+        </message>
+        <message>
+            <source>Trap gate</source>
+            <translation>Шлюз ловушки</translation>
+        </message>
+        <message>
+            <source>Reserved system type %1</source>
+            <translation>Зарезервированный системный тип %1</translation>
+        </message>
+        <message>
+            <source>system descriptor (16 bytes in long mode)</source>
+            <translation>системный дескриптор (16 байт в long mode)</translation>
+        </message>
+        <message>
+            <source>AVL bit set</source>
+            <translation>бит AVL установлен</translation>
+        </message>
+        <message>
+            <source>16-bit interrupt gate</source>
+            <translation>16-битный шлюз прерывания</translation>
+        </message>
+        <message>
+            <source>16-bit trap gate</source>
+            <translation>16-битный шлюз ловушки</translation>
+        </message>
+        <message>
+            <source>64-bit interrupt gate</source>
+            <translation>64-битный шлюз прерывания</translation>
+        </message>
+        <message>
+            <source>32-bit interrupt gate</source>
+            <translation>32-битный шлюз прерывания</translation>
+        </message>
+        <message>
+            <source>64-bit trap gate</source>
+            <translation>64-битный шлюз ловушки</translation>
+        </message>
+        <message>
+            <source>32-bit trap gate</source>
+            <translation>32-битный шлюз ловушки</translation>
+        </message>
+        <message>
+            <source>Not a gate (type %1)</source>
+            <translation>Не шлюз (тип %1)</translation>
+        </message>
+        <message>
+            <source>interrupts off while the handler runs</source>
+            <translation>прерывания отключены на время обработчика</translation>
+        </message>
+        <message>
+            <source>interrupts stay on</source>
+            <translation>прерывания остаются включены</translation>
+        </message>
+        <message>
+            <source>callable from user mode (int n)</source>
+            <translation>вызывается из режима пользователя (int n)</translation>
+        </message>
+        <message>
+            <source>Handler %1, code selector %2 (index %3, %4, RPL %5)</source>
+            <translation>Обработчик %1, селектор кода %2 (индекс %3, %4, RPL %5)</translation>
+        </message>
+        <message>
+            <source>Stack: IST %1</source>
+            <translation>Стек: IST %1</translation>
+        </message>
+        <message>
+            <source>Base %1, limit %2 (%3)</source>
+            <translation>База %1, предел %2 (%3)</translation>
+        </message>
+        <message>
+            <source>Present: %1, privilege (DPL): %2</source>
+            <translation>Присутствует: %1, привилегия (DPL): %2</translation>
+        </message>
+        <message>
+            <source>yes</source>
+            <translation>да</translation>
+        </message>
+        <message>
+            <source>no</source>
+            <translation>нет</translation>
+        </message>
+    </context>
+    <context>
         <name>OutlinePanel</name>
         <message>
             <source>OUTLINE</source>
@@ -15203,6 +16857,188 @@ Max: %4</source>
         <message>
             <source>Other</source>
             <translation>Прочее</translation>
+        </message>
+    </context>
+    <context>
+        <name>PackageDialog</name>
+        <message>
+            <source>Package Program</source>
+            <translation>Упаковка программы</translation>
+        </message>
+        <message>
+            <source>Choose the built program (one file, or the folder with everything it needs) and what to make from it.</source>
+            <translation>Выберите собранную программу (один файл или папку со всем необходимым) и что из неё сделать.</translation>
+        </message>
+        <message>
+            <source>Choose a File…</source>
+            <translation>Выбрать файл…</translation>
+        </message>
+        <message>
+            <source>Choose a Folder…</source>
+            <translation>Выбрать папку…</translation>
+        </message>
+        <message>
+            <source>Program:</source>
+            <translation>Программа:</translation>
+        </message>
+        <message>
+            <source>Start:</source>
+            <translation>Запуск:</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>Имя:</translation>
+        </message>
+        <message>
+            <source>Version:</source>
+            <translation>Версия:</translation>
+        </message>
+        <message>
+            <source>Identifier:</source>
+            <translation>Идентификатор:</translation>
+        </message>
+        <message>
+            <source>Description:</source>
+            <translation>Описание:</translation>
+        </message>
+        <message>
+            <source>Name &lt;mail@example.com&gt;</source>
+            <translation>Имя &lt;mail@example.com&gt;</translation>
+        </message>
+        <message>
+            <source>Maintainer:</source>
+            <translation>Сопровождающий:</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Нет</translation>
+        </message>
+        <message>
+            <source>Choose an Icon…</source>
+            <translation>Выбрать значок…</translation>
+        </message>
+        <message>
+            <source>Icon (PNG):</source>
+            <translation>Значок (PNG):</translation>
+        </message>
+        <message>
+            <source>Save in:</source>
+            <translation>Сохранить в:</translation>
+        </message>
+        <message>
+            <source>Make:</source>
+            <translation>Создать:</translation>
+        </message>
+        <message>
+            <source>A program built for one system only runs there: package a Windows build as .exe, a Linux build as .deb or .pkg.tar.zst, a macOS build as .app or .dmg.</source>
+            <translation>Программа работает только в той системе, для которой собрана: сборку для Windows упакуйте в .exe, для Linux — в .deb или .pkg.tar.zst, для macOS — в .app или .dmg.</translation>
+        </message>
+        <message>
+            <source>Package</source>
+            <translation>Пакет</translation>
+        </message>
+        <message>
+            <source>PNG images (*.png)</source>
+            <translation>Изображения PNG (*.png)</translation>
+        </message>
+        <message>
+            <source>Packaging %1…</source>
+            <translation>Упаковка %1…</translation>
+        </message>
+        <message>
+            <source>Made %1</source>
+            <translation>Создано: %1</translation>
+        </message>
+        <message>
+            <source>Not made: %1 (%2)</source>
+            <translation>Не создано: %1 (%2)</translation>
+        </message>
+        <message>
+            <source>Some packages could not be made.</source>
+            <translation>Некоторые пакеты создать не удалось.</translation>
+        </message>
+        <message>
+            <source>Packages are ready.</source>
+            <translation>Пакеты готовы.</translation>
+        </message>
+        <message>
+            <source>Open Folder</source>
+            <translation>Открыть папку</translation>
+        </message>
+    </context>
+    <context>
+        <name>Packager</name>
+        <message>
+            <source>Could not start %1</source>
+            <translation>Не удалось запустить %1</translation>
+        </message>
+        <message>
+            <source>%1 took too long</source>
+            <translation>%1 выполнялся слишком долго</translation>
+        </message>
+        <message>
+            <source>Could not copy %1</source>
+            <translation>Не удалось скопировать %1</translation>
+        </message>
+        <message>
+            <source>Could not create the link in /usr/bin</source>
+            <translation>Не удалось создать ссылку в /usr/bin</translation>
+        </message>
+        <message>
+            <source>Could not read the package parts</source>
+            <translation>Не удалось прочитать части пакета</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>Не удалось записать %1</translation>
+        </message>
+        <message>
+            <source>macOS app (.app)</source>
+            <translation>Приложение macOS (.app)</translation>
+        </message>
+        <message>
+            <source>macOS disk image (.dmg)</source>
+            <translation>Образ диска macOS (.dmg)</translation>
+        </message>
+        <message>
+            <source>Debian / Ubuntu package (.deb)</source>
+            <translation>Пакет Debian / Ubuntu (.deb)</translation>
+        </message>
+        <message>
+            <source>Arch Linux package (.pkg.tar.zst)</source>
+            <translation>Пакет Arch Linux (.pkg.tar.zst)</translation>
+        </message>
+        <message>
+            <source>Windows installer (.exe)</source>
+            <translation>Установщик Windows (.exe)</translation>
+        </message>
+        <message>
+            <source>Disk images are made with hdiutil, which only macOS has.</source>
+            <translation>Образы диска создаются утилитой hdiutil, которая есть только в macOS.</translation>
+        </message>
+        <message>
+            <source>Needs bsdtar (libarchive).</source>
+            <translation>Нужен bsdtar (libarchive).</translation>
+        </message>
+        <message>
+            <source>Needs zstd.</source>
+            <translation>Нужен zstd.</translation>
+        </message>
+        <message>
+            <source>Needs NSIS (makensis).</source>
+            <translation>Нужен NSIS (makensis).</translation>
+        </message>
+        <message>
+            <source>%1 does not exist</source>
+            <translation>%1 не существует</translation>
+        </message>
+        <message>
+            <source>Give the program a name without slashes</source>
+            <translation>Задайте программе имя без косых черт</translation>
+        </message>
+        <message>
+            <source>Choose the program to start inside the folder</source>
+            <translation>Выберите программу для запуска внутри папки</translation>
         </message>
     </context>
     <context>
@@ -16995,6 +18831,297 @@ alice@example.com, bob@test.com
         </message>
     </context>
     <context>
+        <name>RemotePanel</name>
+        <message>
+            <source>Hosts</source>
+            <translation>Хосты</translation>
+        </message>
+        <message>
+            <source>Add a host</source>
+            <translation>Добавить хост</translation>
+        </message>
+        <message>
+            <source>Edit the host</source>
+            <translation>Изменить хост</translation>
+        </message>
+        <message>
+            <source>Remove the host</source>
+            <translation>Удалить хост</translation>
+        </message>
+        <message>
+            <source>Remove Host</source>
+            <translation>Удалить хост</translation>
+        </message>
+        <message>
+            <source>Remove %1 from the list?</source>
+            <translation>Удалить %1 из списка?</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Терминал</translation>
+        </message>
+        <message>
+            <source>Open an SSH session in a terminal (log in there once; the file list then uses the same login)</source>
+            <translation>Открыть SSH-сессию в терминале (войдите там один раз — список файлов использует тот же вход)</translation>
+        </message>
+        <message>
+            <source>Up one folder</source>
+            <translation>На уровень вверх</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>Обновить</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Имя</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Размер</translation>
+        </message>
+        <message>
+            <source>Modified</source>
+            <translation>Изменено</translation>
+        </message>
+        <message>
+            <source>Permissions</source>
+            <translation>Разрешения</translation>
+        </message>
+        <message>
+            <source>Download…</source>
+            <translation>Скачать…</translation>
+        </message>
+        <message>
+            <source>Upload…</source>
+            <translation>Загрузить…</translation>
+        </message>
+        <message>
+            <source>New Folder…</source>
+            <translation>Новая папка…</translation>
+        </message>
+        <message>
+            <source>Rename…</source>
+            <translation>Переименовать…</translation>
+        </message>
+        <message>
+            <source>Delete…</source>
+            <translation>Удалить…</translation>
+        </message>
+        <message>
+            <source>Uploading %1…</source>
+            <translation>Загрузка %1…</translation>
+        </message>
+        <message>
+            <source>Saved to the server: %1</source>
+            <translation>Сохранено на сервере: %1</translation>
+        </message>
+        <message>
+            <source>Add a host with +. SSH uses the system's OpenSSH: keys from ~/.ssh work, and a password is typed in the terminal, never stored.</source>
+            <translation>Добавьте хост кнопкой +. SSH использует системный OpenSSH: ключи из ~/.ssh работают, а пароль вводится в терминале и не сохраняется.</translation>
+        </message>
+        <message>
+            <source>Remote Hosts</source>
+            <translation>Удалённые хосты</translation>
+        </message>
+        <message>
+            <source>Add Host</source>
+            <translation>Добавить хост</translation>
+        </message>
+        <message>
+            <source>Edit Host</source>
+            <translation>Изменить хост</translation>
+        </message>
+        <message>
+            <source>Optional: ~/.ssh keys and the SSH agent are used anyway</source>
+            <translation>Необязательно: ключи из ~/.ssh и SSH-агент используются в любом случае</translation>
+        </message>
+        <message>
+            <source>Choose…</source>
+            <translation>Выбрать…</translation>
+        </message>
+        <message>
+            <source>Home folder</source>
+            <translation>Домашняя папка</translation>
+        </message>
+        <message>
+            <source>Unchanged</source>
+            <translation>Без изменений</translation>
+        </message>
+        <message>
+            <source>Remember in the system keychain</source>
+            <translation>Запомнить в системной связке ключей</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>Имя:</translation>
+        </message>
+        <message>
+            <source>Protocol:</source>
+            <translation>Протокол:</translation>
+        </message>
+        <message>
+            <source>Address:</source>
+            <translation>Адрес:</translation>
+        </message>
+        <message>
+            <source>SSH key:</source>
+            <translation>SSH-ключ:</translation>
+        </message>
+        <message>
+            <source>Start folder:</source>
+            <translation>Начальная папка:</translation>
+        </message>
+        <message>
+            <source>FTP password:</source>
+            <translation>Пароль FTP:</translation>
+        </message>
+        <message>
+            <source>SSH passwords are typed in the terminal, never stored. For a login without a password: Remote: Generate SSH Key…, then Remote: Copy SSH Key to Host…</source>
+            <translation>Пароли SSH вводятся в терминале и не сохраняются. Для входа без пароля: «Удалённо: создать SSH-ключ…», затем «Удалённо: скопировать SSH-ключ на хост…»</translation>
+        </message>
+        <message>
+            <source>Plain FTP sends the password unencrypted unless the server offers TLS; prefer FTPS or SFTP.</source>
+            <translation>Обычный FTP передаёт пароль открытым текстом, если сервер не предлагает TLS; лучше FTPS или SFTP.</translation>
+        </message>
+        <message>
+            <source>SSH Key</source>
+            <translation>SSH-ключ</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>Пароль</translation>
+        </message>
+        <message>
+            <source>The keychain did not take the password; it is kept until RYTE closes.</source>
+            <translation>Связка ключей не приняла пароль; он хранится до закрытия RYTE.</translation>
+        </message>
+        <message>
+            <source>Could not save the host list.</source>
+            <translation>Не удалось сохранить список хостов.</translation>
+        </message>
+        <message>
+            <source>A terminal session needs SSH; FTP hosts only have the file list.</source>
+            <translation>Для терминала нужен SSH; у FTP-хостов есть только список файлов.</translation>
+        </message>
+        <message>
+            <source>ssh was not found: install OpenSSH.</source>
+            <translation>ssh не найден: установите OpenSSH.</translation>
+        </message>
+        <message>
+            <source>Log in in the terminal; then Refresh here uses the same login.</source>
+            <translation>Войдите в терминале; затем «Обновить» здесь использует тот же вход.</translation>
+        </message>
+        <message>
+            <source>FTP Password</source>
+            <translation>Пароль FTP</translation>
+        </message>
+        <message>
+            <source>Password for %1:</source>
+            <translation>Пароль для %1:</translation>
+        </message>
+        <message>
+            <source>Log in once with Terminal (or add an SSH key), then try again.</source>
+            <translation>Войдите один раз через «Терминал» (или добавьте SSH-ключ) и повторите.</translation>
+        </message>
+        <message>
+            <source>Failed: %1</source>
+            <translation>Ошибка: %1</translation>
+        </message>
+        <message>
+            <source>sftp was not found: install OpenSSH.</source>
+            <translation>sftp не найден: установите OpenSSH.</translation>
+        </message>
+        <message>
+            <source>curl was not found.</source>
+            <translation>curl не найден.</translation>
+        </message>
+        <message>
+            <source>Could not write a temporary file.</source>
+            <translation>Не удалось записать временный файл.</translation>
+        </message>
+        <message>
+            <source>Reading %1…</source>
+            <translation>Чтение %1…</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n item(s)</source>
+            <translation>
+                <numerusform>%n элемент</numerusform>
+                <numerusform>%n элемента</numerusform>
+                <numerusform>%n элементов</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Download To</source>
+            <translation>Скачать в</translation>
+        </message>
+        <message numerus="yes">
+            <source>Downloading %n item(s)…</source>
+            <translation>
+                <numerusform>Скачивание %n элемента…</numerusform>
+                <numerusform>Скачивание %n элементов…</numerusform>
+                <numerusform>Скачивание %n элементов…</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Folders download over SFTP; with FTP, choose files.</source>
+            <translation>Папки скачиваются по SFTP; в FTP выбирайте файлы.</translation>
+        </message>
+        <message>
+            <source>Downloaded to %1</source>
+            <translation>Скачано в %1</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>Загрузка</translation>
+        </message>
+        <message numerus="yes">
+            <source>Uploading %n file(s)…</source>
+            <translation>
+                <numerusform>Загрузка %n файла…</numerusform>
+                <numerusform>Загрузка %n файлов…</numerusform>
+                <numerusform>Загрузка %n файлов…</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>New Folder</source>
+            <translation>Новая папка</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Переименовать</translation>
+        </message>
+        <message>
+            <source>New name:</source>
+            <translation>Новое имя:</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Удалить</translation>
+        </message>
+        <message numerus="yes">
+            <source>Delete %n item(s) on the server? This cannot be undone.</source>
+            <translation>
+                <numerusform>Удалить %n элемент на сервере? Это необратимо.</numerusform>
+                <numerusform>Удалить %n элемента на сервере? Это необратимо.</numerusform>
+                <numerusform>Удалить %n элементов на сервере? Это необратимо.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>(Folders must be empty.)</source>
+            <translation>(Папки должны быть пустыми.)</translation>
+        </message>
+        <message>
+            <source>Opening %1…</source>
+            <translation>Открытие %1…</translation>
+        </message>
+        <message>
+            <source>Editing a copy of %1: saving it uploads it.</source>
+            <translation>Редактируется копия %1: сохранение отправит её на сервер.</translation>
+        </message>
+    </context>
+    <context>
         <name>ReverseView</name>
         <message>
             <source>Open…</source>
@@ -17265,6 +19392,10 @@ alice@example.com, bob@test.com
             <translation>Запустить игру здесь (F5); Esc — стоп</translation>
         </message>
         <message>
+            <source>Play Game</source>
+            <translation>Играть</translation>
+        </message>
+        <message>
             <source>■ Stop</source>
             <translation>■ Стоп</translation>
         </message>
@@ -17453,6 +19584,12 @@ alice@example.com, bob@test.com
             <translation>Перемещение</translation>
         </message>
         <message>
+            <source>Pick an object in the scene or the list.
+Add puts new ones in; Play Game tries it.</source>
+            <translation>Выберите объект в сцене или в списке.
+«Добавить» вставляет новые, «Играть» запускает игру.</translation>
+        </message>
+        <message>
             <source>Property</source>
             <translation>Свойство</translation>
         </message>
@@ -17507,6 +19644,10 @@ alice@example.com, bob@test.com
         <message>
             <source>Remove Component</source>
             <translation>Удалить компонент</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Убрать</translation>
         </message>
         <message>
             <source>Remove Behaviour</source>
@@ -17664,16 +19805,6 @@ alice@example.com, bob@test.com
             <source>Extension Change</source>
             <translation>Изменение расширением</translation>
         </message>
-        <message>
-            <source>▶ Play Game</source>
-            <translation>▶ Играть</translation>
-        </message>
-        <message>
-            <source>Pick an object in the scene or the list.
-Add ▸ puts new ones in; ▶ Play Game tries it.</source>
-            <translation>Выберите объект в сцене или списке.
-Добавить ▸ — новые объекты; ▶ Играть — проверить.</translation>
-        </message>
     </context>
     <context>
         <name>SceneParts</name>
@@ -17732,6 +19863,18 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
         <message>
             <source>Animation fps</source>
             <translation>Кадров анимации в секунду</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>Анимация</translation>
+        </message>
+        <message>
+            <source>idle 0-3, run 4-9@12, jump 10-12 once</source>
+            <translation>idle 0-3, run 4-9@12, jump 10-12 once</translation>
+        </message>
+        <message>
+            <source>Start animation</source>
+            <translation>Начальная анимация</translation>
         </message>
         <message>
             <source>Text</source>
@@ -17816,6 +19959,66 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
         <message>
             <source>Speed</source>
             <translation>Скорость</translation>
+        </message>
+        <message>
+            <source>Tilemap</source>
+            <translation>Карта плиток</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Карта</translation>
+        </message>
+        <message>
+            <source>rows split by |; . or space is empty</source>
+            <translation>строки разделяются |; . или пробел — пусто</translation>
+        </message>
+        <message>
+            <source>Tile size</source>
+            <translation>Размер плитки</translation>
+        </message>
+        <message>
+            <source>Colours</source>
+            <translation>Цвета</translation>
+        </message>
+        <message>
+            <source>#:#6b4f3a =:#2e8b57</source>
+            <translation>#:#6b4f3a =:#2e8b57</translation>
+        </message>
+        <message>
+            <source>Solid tiles</source>
+            <translation>Твёрдые плитки</translation>
+        </message>
+        <message>
+            <source>characters that block, like #=</source>
+            <translation>символы-препятствия, например #=</translation>
+        </message>
+        <message>
+            <source>Particles</source>
+            <translation>Частицы</translation>
+        </message>
+        <message>
+            <source>Per second</source>
+            <translation>В секунду</translation>
+        </message>
+        <message>
+            <source>Life (seconds)</source>
+            <translation>Время жизни (секунды)</translation>
+        </message>
+        <message>
+            <source>Direction (degrees, -90 = up)</source>
+            <translation>Направление (градусы, -90 = вверх)</translation>
+        </message>
+        <message>
+            <source>Spread (degrees)</source>
+            <translation>Разброс (градусы)</translation>
+        </message>
+        <message>
+            <source>Fade out</source>
+            <translation>Исчезновение</translation>
+        </message>
+        <message>
+            <source>Emit all the time</source>
+            <translation>Испускать всё время</translation>
         </message>
         <message>
             <source>Jump</source>
@@ -18008,6 +20211,42 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
         <message>
             <source>Text ({score} for variables)</source>
             <translation>Текст ({score} для переменных)</translation>
+        </message>
+        <message>
+            <source>Play music</source>
+            <translation>Включить музыку</translation>
+        </message>
+        <message>
+            <source>Volume (0-1)</source>
+            <translation>Громкость (0-1)</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>Повтор</translation>
+        </message>
+        <message>
+            <source>Stop music</source>
+            <translation>Остановить музыку</translation>
+        </message>
+        <message>
+            <source>Set music volume</source>
+            <translation>Громкость музыки</translation>
+        </message>
+        <message>
+            <source>Burst of particles</source>
+            <translation>Всплеск частиц</translation>
+        </message>
+        <message>
+            <source>How many</source>
+            <translation>Сколько</translation>
+        </message>
+        <message>
+            <source>Play animation</source>
+            <translation>Воспроизвести анимацию</translation>
+        </message>
+        <message>
+            <source>Animation name</source>
+            <translation>Имя анимации</translation>
         </message>
         <message>
             <source>Play sound</source>
@@ -20941,6 +23180,14 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
             <translation>Режим одного файла</translation>
         </message>
         <message>
+            <source>Permission: Run Commands on SSH Hosts</source>
+            <translation>Разрешение: команды на SSH-хостах</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before running a command on one of your SSH hosts (Tools › Remote Machines). Every connection is shown in the chat. Let RYTE judge runs read-only commands (ls, cat, df, systemctl status …) and asks for everything else; remote commands cannot be undone.</source>
+            <translation>Спрашивать ли ИИ-чату перед выполнением команды на одном из ваших SSH-хостов (Инструменты › Удалённые компьютеры). Каждое подключение показывается в чате. Если RYTE решает сам, команды только для чтения (ls, cat, df, systemctl status …) выполняются, остальные — после вопроса; удалённые команды нельзя отменить.</translation>
+        </message>
+        <message>
             <source>Automatic Snapshots</source>
             <translation>Автоматические снимки</translation>
         </message>
@@ -21991,6 +24238,14 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
         <message>
             <source>JDK used to run the Java language server and programs. Empty uses JAVA_HOME / PATH.</source>
             <translation>JDK для запуска языкового сервера Java и программ. Пусто — JAVA_HOME / PATH.</translation>
+        </message>
+        <message>
+            <source>Full Access for Extensions</source>
+            <translation>Полный доступ для расширений</translation>
+        </message>
+        <message>
+            <source>Let every installed extension use the network, run programs and read or write any file without asking. Only for extensions you fully trust: a harmful one could do anything your account can.</source>
+            <translation>Разрешает всем установленным расширениям без вопросов пользоваться сетью, запускать программы и читать или записывать любые файлы. Только для полностью доверенных расширений: вредоносное сможет делать всё, что может ваша учётная запись.</translation>
         </message>
         <message>
             <source>Python</source>
@@ -25204,8 +27459,8 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
             <translation>Цвета для всех слайдов</translation>
         </message>
         <message>
-            <source>▶ Present</source>
-            <translation>▶ Показ</translation>
+            <source>Present</source>
+            <translation>Показ</translation>
         </message>
         <message>
             <source>Slide show from the start (F5); Shift+F5 from this slide</source>
@@ -26556,6 +28811,42 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <source>Banner text:</source>
             <translation>Текст баннера:</translation>
         </message>
+        <message>
+            <source>The numbers are already in order.</source>
+            <translation>Номера уже по порядку.</translation>
+        </message>
+        <message>
+            <source>Every numbered list counts 1, 2, 3 without gaps.</source>
+            <translation>Все нумерованные списки идут 1, 2, 3 без пропусков.</translation>
+        </message>
+        <message>
+            <source>Line %1: the list starts at %2</source>
+            <translation>Строка %1: список начинается с %2</translation>
+        </message>
+        <message>
+            <source>Line %1: %2 where %3 belongs</source>
+            <translation>Строка %1: %2 вместо %3</translation>
+        </message>
+        <message numerus="yes">
+            <source>…and %n more</source>
+            <translation>
+                <numerusform>…и ещё %n</numerusform>
+                <numerusform>…и ещё %n</numerusform>
+                <numerusform>…и ещё %n</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Numbered Items: Renumber fixes them.</source>
+            <translation>Нумерованные пункты: перенумерация это исправит.</translation>
+        </message>
+        <message>
+            <source>Style: 1.  1)  (1)  a.  A.  i.  I.  가.  ①  1번</source>
+            <translation>Стиль: 1.  1)  (1)  a.  A.  i.  I.  가.  ①  1번</translation>
+        </message>
+        <message>
+            <source>Type one of the styles shown, for example (1) or 가.</source>
+            <translation>Введите один из показанных стилей, например (1) или 가.</translation>
+        </message>
     </context>
     <context>
         <name>ThemeColors</name>
@@ -26845,6 +29136,42 @@ Ctrl+Enter выполняет оператор под курсором (или �
         <message>
             <source>Tip: add an alpha channel (#RRGGBBAA) to make surfaces see-through.</source>
             <translation>Совет: добавьте альфа-канал (#RRGGBBAA), чтобы сделать поверхности полупрозрачными.</translation>
+        </message>
+        <message>
+            <source>Syntax colors per language</source>
+            <translation>Цвета синтаксиса по языкам</translation>
+        </message>
+        <message>
+            <source>Give one language its own colors; the colors above stay for every other language.</source>
+            <translation>Задайте одному языку собственные цвета; цвета выше остаются для всех остальных.</translation>
+        </message>
+        <message>
+            <source>Only for this language</source>
+            <translation>Только для этого языка</translation>
+        </message>
+        <message>
+            <source>The general color; click to give this language its own</source>
+            <translation>Общий цвет; щёлкните, чтобы задать этому языку свой</translation>
+        </message>
+        <message>
+            <source>Use the general color again</source>
+            <translation>Вернуть общий цвет</translation>
+        </message>
+        <message>
+            <source>Color</source>
+            <translation>Цвет</translation>
+        </message>
+        <message>
+            <source>Language pack</source>
+            <translation>Языковой пакет</translation>
+        </message>
+        <message>
+            <source>Change any text of RYTE's interface in your language. Your wording is kept apart from RYTE's translation, so updates never overwrite it.</source>
+            <translation>Меняйте любой текст интерфейса RYTE на своём языке. Ваши формулировки хранятся отдельно от перевода RYTE, поэтому обновления их не перезаписывают.</translation>
+        </message>
+        <message>
+            <source>Edit Texts…</source>
+            <translation>Изменить тексты…</translation>
         </message>
         <message>
             <source>Shape</source>
@@ -27748,6 +30075,189 @@ Ctrl+Enter выполняет оператор под курсором (или �
         </message>
     </context>
     <context>
+        <name>VectorEditor</name>
+        <message>
+            <source>Draw Path</source>
+            <translation>Рисование контура</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Удалить</translation>
+        </message>
+        <message>
+            <source>Shift-click to select two or more shapes first</source>
+            <translation>Сначала выберите две или больше фигуры Shift+щелчком</translation>
+        </message>
+        <message>
+            <source>Combine Shapes</source>
+            <translation>Объединение фигур</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>Выровнять</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>Перемещение</translation>
+        </message>
+        <message>
+            <source>Edit Nodes</source>
+            <translation>Правка узлов</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Сохранить</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>Сохранить (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Select: click a shape, drag it or its nodes and handles (V)</source>
+            <translation>Выделение: щёлкните фигуру, перетащите её, её узлы и маркеры (V)</translation>
+        </message>
+        <message>
+            <source>Pen: click for corners, drag for curves, click the first node to close; Enter finishes (P)</source>
+            <translation>Перо: щелчок — угол, перетаскивание — кривая, щелчок по первому узлу замыкает; Enter завершает (P)</translation>
+        </message>
+        <message>
+            <source>Delete the selected node, or the shape when no node is selected (Delete)</source>
+            <translation>Удалить выбранный узел, а если узел не выбран — фигуру (Delete)</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Отменить (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>Повторить (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>Заливка</translation>
+        </message>
+        <message>
+            <source>Stroke</source>
+            <translation>Обводка</translation>
+        </message>
+        <message>
+            <source>Fill…</source>
+            <translation>Заливка…</translation>
+        </message>
+        <message>
+            <source>Fill colour of the selected shape</source>
+            <translation>Цвет заливки выбранной фигуры</translation>
+        </message>
+        <message>
+            <source>No Fill</source>
+            <translation>Без заливки</translation>
+        </message>
+        <message>
+            <source>Remove the fill of the selected shape</source>
+            <translation>Убрать заливку выбранной фигуры</translation>
+        </message>
+        <message>
+            <source>Stroke…</source>
+            <translation>Обводка…</translation>
+        </message>
+        <message>
+            <source>Outline colour of the selected shape, and of new pen paths</source>
+            <translation>Цвет обводки выбранной фигуры и новых контуров пера</translation>
+        </message>
+        <message>
+            <source>Outline width of the selected shape</source>
+            <translation>Толщина обводки выбранной фигуры</translation>
+        </message>
+        <message>
+            <source>Combine</source>
+            <translation>Объединить</translation>
+        </message>
+        <message>
+            <source>Join the shapes picked with Shift-click into one</source>
+            <translation>Объединить фигуры, выбранные Shift+щелчком</translation>
+        </message>
+        <message>
+            <source>Unite</source>
+            <translation>Объединение</translation>
+        </message>
+        <message>
+            <source>Subtract Front from Back</source>
+            <translation>Вычесть передние из задней</translation>
+        </message>
+        <message>
+            <source>Keep Overlap</source>
+            <translation>Оставить пересечение</translation>
+        </message>
+        <message>
+            <source>Line up the selected shapes; one shape lines up with the page</source>
+            <translation>Выровнять выбранные фигуры; одна выравнивается по странице</translation>
+        </message>
+        <message>
+            <source>Left Edges</source>
+            <translation>Левые края</translation>
+        </message>
+        <message>
+            <source>Horizontal Centres</source>
+            <translation>Центры по горизонтали</translation>
+        </message>
+        <message>
+            <source>Right Edges</source>
+            <translation>Правые края</translation>
+        </message>
+        <message>
+            <source>Top Edges</source>
+            <translation>Верхние края</translation>
+        </message>
+        <message>
+            <source>Vertical Centres</source>
+            <translation>Центры по вертикали</translation>
+        </message>
+        <message>
+            <source>Bottom Edges</source>
+            <translation>Нижние края</translation>
+        </message>
+        <message>
+            <source>Fit the drawing in the window</source>
+            <translation>Вписать рисунок в окно</translation>
+        </message>
+        <message>
+            <source>%1 is not an SVG file this editor can read</source>
+            <translation>%1 — не SVG-файл, который может прочитать этот редактор</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>Не удалось записать %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n shapes</source>
+            <translation>
+                <numerusform>%n фигура</numerusform>
+                <numerusform>%n фигуры</numerusform>
+                <numerusform>%n фигур</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n selected</source>
+            <translation>
+                <numerusform>выбран %n</numerusform>
+                <numerusform>выбрано %n</numerusform>
+                <numerusform>выбрано %n</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>selected: %1</source>
+            <translation>выбрано: %1</translation>
+        </message>
+        <message>
+            <source>node %1</source>
+            <translation>узел %1</translation>
+        </message>
+        <message>
+            <source>Change by Script</source>
+            <translation>Изменение скриптом</translation>
+        </message>
+    </context>
+    <context>
         <name>VideoEditor</name>
         <message>
             <source>Track</source>
@@ -27794,12 +30304,12 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>На кадр назад (←)</translation>
         </message>
         <message>
-            <source>▶ Play</source>
-            <translation>▶ Воспроизвести</translation>
-        </message>
-        <message>
             <source>Render a quick preview from the playhead and play it</source>
             <translation>Быстро отрисовать просмотр с позиции и воспроизвести</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Воспроизвести</translation>
         </message>
         <message>
             <source>One frame forward (→)</source>

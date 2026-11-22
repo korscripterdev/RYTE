@@ -18,6 +18,8 @@ QString settingKey(Kind kind)
 		return QStringLiteral("ai.permissions.deleteFile");
 	case Kind::RunCommand:
 		return QStringLiteral("ai.permissions.runCommand");
+	case Kind::RunRemote:
+		return QStringLiteral("ai.permissions.ssh");
 	}
 	return QString();
 }
@@ -72,7 +74,10 @@ bool safeCommand(const QString &command)
 		"^\\s*(git\\s+(status|log|diff|show|branch|blame|ls-files|rev-parse)\\b|ls\\b|dir\\b|pwd\\b|cat\\b|type\\b|head\\b|tail\\b|wc\\b|grep\\b|rg\\b|findstr\\b|"
 		"echo\\b|where\\b|which\\b|tree\\b|cmake\\s+--build\\b|ctest\\b|make\\b|ninja\\b|cargo\\s+(build|test|check|clippy|fmt\\s+--check)\\b|"
 		"go\\s+(build|test|vet)\\b|npm\\s+(test|run\\s+(build|test|lint))\\b|pnpm\\s+(test|build)\\b|yarn\\s+(test|build)\\b|pytest\\b|python\\s+-m\\s+(pytest|unittest)\\b|"
-		"dotnet\\s+(build|test)\\b|mvn\\s+(test|compile)\\b|gradle\\s+(test|build)\\b|\\./gradlew\\s+(test|build)\\b|node\\s+--version|python\\s+--version)"),
+		"dotnet\\s+(build|test)\\b|mvn\\s+(test|compile)\\b|gradle\\s+(test|build)\\b|\\./gradlew\\s+(test|build)\\b|node\\s+--version|python\\s+--version|"
+		// Read-only looks at a machine (mostly over SSH).
+		"uptime\\b|df\\b|du\\b|free\\b|whoami\\b|hostname\\b|uname\\b|id\\b|date\\b|ps\\b|top\\s+-b\\s+-n\\s*1\\b|lsblk\\b|ss\\s+-[a-z]+\\b|"
+		"systemctl\\s+(status|is-active|is-enabled|list-units)\\b|journalctl\\b|docker\\s+(ps|images|logs)\\b|nginx\\s+-t\\b)"),
 		QRegularExpression::CaseInsensitiveOption);
 	return safe.match(command).hasMatch();
 }
@@ -93,6 +98,7 @@ Decision decide(const Request &request, QString *reason)
 		return Decision::Ask;
 	};
 	switch (request.kind) {
+	case Kind::RunRemote: // the same judgement as local commands: read-only ones run, the rest ask
 	case Kind::RunCommand:
 		if (dangerousCommand(request.command)) {
 			return ask(QT_TRANSLATE_NOOP("AiPermissions", "The command can delete or change things outside the project, or publish them."));

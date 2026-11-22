@@ -5,6 +5,7 @@
 
 #include <QHash>
 #include <QJsonObject>
+#include <QSet>
 #include <QWidget>
 #include <QTimer>
 
@@ -38,6 +39,14 @@ public:
 		QString studioContext; // what that Studio has open (screen JSON, image facts)
 		// Dev Studio with a UI open: applies a change set (dry run: only describes it). Empty otherwise.
 		std::function<bool(const QJsonObject &changes, bool dryRun, QStringList *summary, QString *error)> applyUi;
+		// Any Studio editor (document, sheet, slides, 3D, CAD, sound, video, game scene, picture, UI):
+		// its kind, its content as JSON, and JSON operations applied as one undo step.
+		QString studioKind;
+		QString studioTitle;
+		std::function<QJsonObject(const QJsonObject &query)> studioState;
+		std::function<bool(const QJsonObject &operations, QJsonObject *result, QString *error)> studioApply;
+		// A new Studio file (or picture) opened in RYTE, so the next tools work on it.
+		std::function<bool(const QString &kind, const QString &path, int width, int height, QString *error)> studioCreate;
 	};
 
 	explicit AiChatPanel(QWidget *parent = nullptr);
@@ -61,6 +70,7 @@ protected:
 	bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
+	QSet<QString> m_connectedStudios; // studio editors the AI has used in this chat (shown once)
 	struct SlashItem {
 		QString name;
 		QString description;
@@ -72,6 +82,10 @@ private:
 	void startRequest();
 	void onFinished(const QList<Ai::ToolCall> &calls, const QString &stopReason);
 	void runTools(QList<Ai::ToolCall> calls);
+	// ask_user: the question's buttons above the input; an answer (or typed text) goes back as the tool result.
+	void askUser(const QString &question, const QStringList &options, std::function<void(QString, bool)> done);
+	void answerQuestion(const QString &answer);
+	void dropQuestion();
 	void runTool(const Ai::ToolCall &call, std::function<void(QString, bool)> done);
 	QList<Ai::Tool> tools() const;
 	QString systemPrompt() const;
@@ -127,6 +141,8 @@ private:
 	bool m_settingPermission = false;
 	QListWidget *m_slash;
 	QPlainTextEdit *m_input;
+	QWidget *m_choices = nullptr;
+	std::function<void(QString, bool)> m_pendingAnswer;
 	QToolButton *m_includeFile;
 	QPushButton *m_send;
 	QLabel *m_status;

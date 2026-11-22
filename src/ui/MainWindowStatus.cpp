@@ -339,9 +339,7 @@ void MainWindow::updateStatusExtras()
 		const Theme &t = RYTE_THEME.theme();
 		m_indentStatus->setStyleSheet(mismatch.isEmpty() ? QString() : QStringLiteral("color: %1;").arg(t.color("warning").name()));
 		m_indentStatus->setToolTip(mismatch.isEmpty() ? tr("Select Indentation") : mismatch + QLatin1Char('\n') + tr("Click to change or convert the indentation."));
-		if (!mismatch.isEmpty() && !m_indentStatus->text().startsWith(QStringLiteral("⚠"))) {
-			m_indentStatus->setText(QStringLiteral("⚠ ") + m_indentStatus->text());
-		}
+		m_indentStatus->setIcon(mismatch.isEmpty() ? QIcon() : RYTE_THEME.icon(QStringLiteral("warning"), t.color("warning")));
 	}
 	updateInputMethodStatus();
 	updateBell();

@@ -5,6 +5,7 @@
 
 #include <QAction>
 #include <QApplication>
+#include <QContextMenuEvent>
 #include <QClipboard>
 #include <QDropEvent>
 #include <QMimeData>
@@ -27,6 +28,35 @@
 #include <QWidget>
 
 #include <cstdio>
+
+namespace {
+
+// The widget under a point given in snap coordinates: a dialog or popup in front of the window first.
+QWidget *widgetAt(QWidget *window, const QPoint &pos, QPoint *local)
+{
+	const QList<QWidget *> tops = QApplication::topLevelWidgets();
+	for (auto it = tops.crbegin(); it != tops.crend(); ++it) {
+		QWidget *w = *it;
+		if (w == window || !w->isVisible() || !w->isWindow() || w->width() <= 4) {
+			continue;
+		}
+		const QPoint inside = pos - (w->mapToGlobal(QPoint()) - window->mapToGlobal(QPoint()));
+		if (w->rect().contains(inside)) {
+			QWidget *child = w->childAt(inside);
+			QWidget *target = child ? child : w;
+			*local = target->mapFrom(w, inside);
+			return target;
+		}
+	}
+	QWidget *target = window->childAt(pos);
+	if (target) {
+		*local = target->mapFrom(window, pos);
+	}
+	return target;
+}
+
+} // namespace
+
 
 namespace TestDriver {
 
@@ -123,14 +153,60 @@ void run(QWidget *window, QStringList lines)
 				}
 				QApplication::sendEvent(target, &event);
 			}
+		} else if (cmd == QLatin1String("drag")) {
+			// "drag x1 y1 x2 y2": press, move in steps, release (drawing, selecting), in snap coordinates.
+			const QStringList parts = arg.split(QLatin1Char(' '));
+			const QPoint from(parts.value(0).toInt(), parts.value(1).toInt());
+			const QPoint to(parts.value(2).toInt(), parts.value(3).toInt());
+			QPoint local;
+			QWidget *target = widgetAt(window, from, &local);
+			if (target) {
+				const QPoint offset = from - local;
+				QMouseEvent press(QEvent::MouseButtonPress, local, window->mapToGlobal(from), Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+				QApplication::sendEvent(target, &press);
+				for (int i = 1; i <= 12; ++i) {
+					const QPoint at = from + (to - from) * i / 12;
+					QMouseEvent move(QEvent::MouseMove, at - offset, window->mapToGlobal(at), Qt::NoButton, Qt::LeftButton, Qt::NoModifier);
+					QApplication::sendEvent(target, &move);
+				}
+				QMouseEvent release(QEvent::MouseButtonRelease, to - offset, window->mapToGlobal(to), Qt::LeftButton, Qt::NoButton, Qt::NoModifier);
+				QApplication::sendEvent(target, &release);
+			}
+		} else if (cmd == QLatin1String("rightclick")) {
+			// Posted, so the menu it opens doesn't stop the script.
+			const QPoint at(arg.section(QLatin1Char(' '), 0, 0).toInt(), arg.section(QLatin1Char(' '), 1, 1).toInt());
+			QPoint local;
+			if (QWidget *target = widgetAt(window, at, &local)) {
+				QApplication::postEvent(target, new QContextMenuEvent(QContextMenuEvent::Mouse, local, window->mapToGlobal(at)));
+			}
+		} else if (cmd == QLatin1String("dblclick")) {
+			const QPoint pos(arg.section(QLatin1Char(' '), 0, 0).toInt(), arg.section(QLatin1Char(' '), 1, 1).toInt());
+			QPoint local;
+			if (QWidget *target = widgetAt(window, pos, &local)) {
+				for (const QEvent::Type type : { QEvent::MouseButtonPress, QEvent::MouseButtonRelease, QEvent::MouseButtonDblClick, QEvent::MouseButtonRelease }) {
+					QMouseEvent e(type, local, window->mapToGlobal(pos), Qt::LeftButton, type == QEvent::MouseButtonRelease ? Qt::NoButton : Qt::LeftButton, Qt::NoModifier);
+					QApplication::sendEvent(target, &e);
+				}
+			}
+		} else if (cmd == QLatin1String("clicklater")) {
+			// Like click, but posted: a click that opens a modal dialog doesn't hold up the script.
+			const QPoint pos(arg.section(QLatin1Char(' '), 0, 0).toInt(), arg.section(QLatin1Char(' '), 1, 1).toInt());
+			QPoint local;
+			if (QWidget *target = widgetAt(window, pos, &local)) {
+				QCoreApplication::postEvent(target, new QMouseEvent(QEvent::MouseButtonPress, local, window->mapToGlobal(pos), Qt::LeftButton, Qt::LeftButton, Qt::NoModifier));
+				QCoreApplication::postEvent(target, new QMouseEvent(QEvent::MouseButtonRelease, local, window->mapToGlobal(pos), Qt::LeftButton, Qt::NoButton, Qt::NoModifier));
+			}
 		} else if (cmd == QLatin1String("click")) {
 			const QPoint pos(arg.section(QLatin1Char(' '), 0, 0).toInt(), arg.section(QLatin1Char(' '), 1, 1).toInt());
-			QWidget *target = window->childAt(pos);
+			QPoint localPoint;
+			QWidget *target = widgetAt(window, pos, &localPoint);
 			if (target) {
-				const QPointF local = target->mapFrom(window, pos);
-				QMouseEvent press(QEvent::MouseButtonPress, local, window->mapToGlobal(pos), Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+				const QPointF local = localPoint;
+				// "click x y shift": Shift held.
+				const Qt::KeyboardModifiers mods = arg.section(QLatin1Char(' '), 2, 2) == QLatin1String("shift") ? Qt::ShiftModifier : Qt::NoModifier;
+				QMouseEvent press(QEvent::MouseButtonPress, local, window->mapToGlobal(pos), Qt::LeftButton, Qt::LeftButton, mods);
 				QApplication::sendEvent(target, &press);
-				QMouseEvent release(QEvent::MouseButtonRelease, local, window->mapToGlobal(pos), Qt::LeftButton, Qt::NoButton, Qt::NoModifier);
+				QMouseEvent release(QEvent::MouseButtonRelease, local, window->mapToGlobal(pos), Qt::LeftButton, Qt::NoButton, mods);
 				QApplication::sendEvent(target, &release);
 				for (QWidget *w = target; w; w = w->parentWidget()) {
 					if (w->focusPolicy() & Qt::ClickFocus) {

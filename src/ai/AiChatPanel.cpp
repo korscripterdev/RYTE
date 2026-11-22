@@ -1,4 +1,6 @@
 #include "ai/AiChatPanel.h"
+#include "ai/AiPermissions.h"
+#include "remote/Remote.h"
 
 #include "ai/AiActions.h"
 #include "ai/AiChangesView.h"
@@ -7,6 +9,7 @@
 #include "core/Secrets.h"
 #include "core/Settings.h"
 #include "theme/ThemeManager.h"
+#include "ui/FlowLayout.h"
 #include "ui/ReadableBrowser.h"
 
 #include <QComboBox>
@@ -16,6 +19,8 @@
 #include <QFile>
 #include <QFileDialog>
 #include <QHBoxLayout>
+#include <QTimer>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QKeyEvent>
 #include <QLabel>
@@ -35,6 +40,8 @@
 #include <QToolButton>
 #include <QUuid>
 #include <QVBoxLayout>
+
+static QString studioReference(const QString &kind);
 
 namespace {
 
@@ -145,6 +152,11 @@ AiChatPanel::AiChatPanel(QWidget *parent)
 	m_slash->hide();
 	layout->addWidget(m_slash);
 
+	m_choices = new QWidget(m_main);
+	m_choices->setObjectName(QStringLiteral("AiChoices"));
+	m_choices->hide();
+	layout->addWidget(m_choices);
+
 	m_input = new QPlainTextEdit(m_main);
 	m_input->setObjectName(QStringLiteral("Input"));
 	m_input->setPlaceholderText(tr("Ask anything · / for commands and skills · Enter sends, Shift+Enter new line"));
@@ -223,6 +235,10 @@ AiChatPanel::AiChatPanel(QWidget *parent)
 	connect(m_model, &QComboBox::activated, this, [this] { m_model->lineEdit()->editingFinished(); });
 	connect(m_includeFile, &QToolButton::toggled, this, [](bool on) { Settings::setValue(QStringLiteral("ai.chat.includeActiveFile"), on); });
 	connect(m_send, &QPushButton::clicked, this, [this] {
+		if (m_pendingAnswer && m_input->toPlainText().trimmed().isEmpty()) {
+			answerQuestion(QString()); // Stop while a question waits: the AI hears there was no answer
+			return;
+		}
 		if (m_client.busy()) {
 			m_client.abort();
 			m_messages.append({ QStringLiteral("assistant"), m_stream + QStringLiteral("\n\n*") + tr("Stopped") + QLatin1Char('*') });
@@ -373,6 +389,7 @@ void AiChatPanel::focusInput()
 
 void AiChatPanel::newChat()
 {
+	dropQuestion();
 	if (m_client.busy()) {
 		m_client.abort();
 		setBusy(false);
@@ -479,6 +496,11 @@ void AiChatPanel::send()
 {
 	const QString text = m_input->toPlainText().trimmed();
 	if (text.isEmpty() || m_client.busy()) {
+		return;
+	}
+	if (m_pendingAnswer) {
+		m_input->clear();
+		answerQuestion(text);
 		return;
 	}
 	if (!Settings::boolValue("ai.enabled")) {
@@ -603,9 +625,19 @@ QString AiChatPanel::systemPrompt() const
 		} else {
 			s += QStringLiteral(" No UI design is open, so you cannot change one; suggest opening or creating one.");
 		}
-	} else if (c.studio == QLatin1String("designer")) {
-		s += QStringLiteral("\n\nThe user is in RYTE's Designer Studio (Pixel Studio: pixel art with pencil, eraser, line, fill, picker, palette, mirror)."
-							" You cannot change the image yourself: explain, plan palettes, frames and steps instead, and never claim you edited it.");
+	} else if (c.studio == QLatin1String("designer") && !c.studioApply) {
+		s += QStringLiteral("\n\nThe user is in RYTE's Designer Studio. No editor you can change is open: suggest opening one, or create one with studio_create.");
+	}
+	if (c.studioApply && Settings::boolValue("ai.chat.tools")) {
+		s += QStringLiteral("\n\nThe open Studio editor is \"%1\" (kind %2). Read it with studio_state and change it with studio_apply: one operation or an array"
+							" of them, as the reference below describes. The user sees the operations before they are applied, and one apply is one undo step"
+							" (all or nothing). Work in small, checked steps: read the state, apply, read again. For pixel art, plan the palette and draw with setPixels"
+							" (rows of the picture) or fillRect; never claim a change you did not apply.\n\n%3")
+				 .arg(c.studioTitle, c.studioKind, studioReference(c.studioKind));
+	}
+	if (c.studioCreate && Settings::boolValue("ai.chat.tools")) {
+		s += QStringLiteral("\n\nstudio_create makes a new document (.docx), sheet (.xlsx), slides (.pptx), drawing (.dxf), model3d (.ryscene3d), video (.ryvideo),"
+							" scene (.ryscene) or a new picture (kind image, width and height) and opens it, so studio_state and studio_apply work on it next.");
 	}
 	if (!c.studioContext.isEmpty()) {
 		s += QStringLiteral("\nWhat is open in the Studio:\n```json\n%1\n```").arg(c.studioContext.left(30000));
@@ -617,6 +649,27 @@ QString AiChatPanel::systemPrompt() const
 		}
 	}
 	return s;
+}
+
+// The Studio API reference (docs/EXTENSION-STUDIO-API.md, built into RYTE): the general calls and
+// the section of one kind, so the model knows that editor's state and operations.
+static QString studioReference(const QString &kind)
+{
+	QFile f(QStringLiteral(":/docs/EXTENSION-STUDIO-API.md"));
+	if (!f.open(QIODevice::ReadOnly)) {
+		return QString();
+	}
+	const QString doc = QString::fromUtf8(f.readAll());
+	const qsizetype start = doc.indexOf(QStringLiteral("### `%1`").arg(kind));
+	if (start < 0) {
+		return QString();
+	}
+	qsizetype end = doc.indexOf(QStringLiteral("\n### "), start + 4);
+	const qsizetype nextSection = doc.indexOf(QStringLiteral("\n## "), start + 4);
+	if (end < 0 || (nextSection >= 0 && nextSection < end)) {
+		end = nextSection;
+	}
+	return doc.mid(start, end < 0 ? -1 : end - start).trimmed();
 }
 
 QList<Ai::Tool> AiChatPanel::tools() const
@@ -666,6 +719,43 @@ QList<Ai::Tool> AiChatPanel::tools() const
 													{ QStringLiteral("items"), QJsonObject { { QStringLiteral("type"), QStringLiteral("string") } } } } },
 					   { QStringLiteral("screen"), QJsonObject { { QStringLiteral("type"), QStringLiteral("object") }, { QStringLiteral("description"), QStringLiteral("width, height, background of the screen") } } } },
 				{}) });
+	}
+	if (m_context) {
+		const Context c = m_context();
+		const QJsonObject anyObject { { QStringLiteral("type"), QStringLiteral("object") } };
+		if (c.studioApply) {
+			t.append({ QStringLiteral("studio_state"), QStringLiteral("Read the open Studio editor's content as JSON. `query` narrows it (see the reference for this kind)."),
+				schema({ { QStringLiteral("query"), QJsonObject { { QStringLiteral("type"), QStringLiteral("object") }, { QStringLiteral("description"), QStringLiteral("Optional query") } } } }, {}) });
+			t.append({ QStringLiteral("studio_apply"),
+				QStringLiteral("Change the open Studio editor with operations ({\"op\": …}). The user approves them; one apply is one undo step."),
+				schema({ { QStringLiteral("operations"), QJsonObject { { QStringLiteral("type"), QStringLiteral("array") }, { QStringLiteral("description"), QStringLiteral("Operations, each an object with op and its fields") },
+													 { QStringLiteral("items"), anyObject } } } },
+					{ QStringLiteral("operations") }) });
+		}
+		if (c.studioCreate) {
+			t.append({ QStringLiteral("studio_create"), QStringLiteral("Create and open a new Studio file, or a new picture (kind image)."),
+				schema({ { QStringLiteral("kind"), prop("string", QStringLiteral("document, sheet, slides, drawing, model3d, video, scene or image")) },
+						   { QStringLiteral("path"), prop("string", QStringLiteral("New file path, relative to the open folder (not for image)")) },
+						   { QStringLiteral("width"), prop("integer", QStringLiteral("image only: width in pixels")) },
+						   { QStringLiteral("height"), prop("integer", QStringLiteral("image only: height in pixels")) } },
+					{ QStringLiteral("kind") }) });
+		}
+	}
+	t.append({ QStringLiteral("ask_user"),
+		QStringLiteral("Ask the user a question with answers to pick (2 to 6 short options); they may also type their own. Use it when a choice is the user's to make; the answer comes back as the result."),
+		schema({ { QStringLiteral("question"), prop("string", QStringLiteral("The question, one or two sentences")) },
+				   { QStringLiteral("options"), QJsonObject { { QStringLiteral("type"), QStringLiteral("array") }, { QStringLiteral("description"), QStringLiteral("The answers to offer, most likely first") },
+													{ QStringLiteral("items"), QJsonObject { { QStringLiteral("type"), QStringLiteral("string") } } } } } },
+			{ QStringLiteral("question"), QStringLiteral("options") }) });
+	bool sshHosts = false;
+	for (const Remote::Host &h : Remote::loadHosts()) {
+		sshHosts = sshHosts || h.isSsh();
+	}
+	if (sshHosts) {
+		t.append({ QStringLiteral("ssh_run"),
+			QStringLiteral("Run a shell command on one of the user's saved SSH hosts and return its output. The user may be asked first; it uses the login of the user's SSH session (keys, agent)."),
+			schema({ { QStringLiteral("host"), prop("string", QStringLiteral("The host's name as saved in RYTE")) }, { QStringLiteral("command"), prop("string", QStringLiteral("The command line")) } },
+				{ QStringLiteral("host"), QStringLiteral("command") }) });
 	}
 	t += McpManager::instance().tools();
 	return t;
@@ -765,6 +855,57 @@ void AiChatPanel::runTools(QList<Ai::ToolCall> calls)
 	});
 }
 
+void AiChatPanel::askUser(const QString &question, const QStringList &options, std::function<void(QString, bool)> done)
+{
+	dropQuestion();
+	m_pendingAnswer = std::move(done);
+	m_messages.append({ QStringLiteral("note"), QStringLiteral("**%1**").arg(question) });
+	render();
+	auto *box = new QVBoxLayout(m_choices);
+	box->setContentsMargins(0, 4, 0, 4);
+	auto *row = new QWidget(m_choices);
+	auto *flow = new FlowLayout(row, 6, 6);
+	for (const QString &o : options) {
+		auto *b = new QPushButton(o, row);
+		b->setAutoDefault(false);
+		connect(b, &QPushButton::clicked, this, [this, o] { answerQuestion(o); });
+		flow->addWidget(b);
+	}
+	box->addWidget(row);
+	auto *hint = new QLabel(tr("Or type your own answer below."), m_choices);
+	hint->setObjectName(QStringLiteral("Muted"));
+	box->addWidget(hint);
+	m_choices->show();
+	m_status->setText(tr("Waiting for your answer"));
+	m_input->setFocus();
+}
+
+void AiChatPanel::answerQuestion(const QString &answer)
+{
+	if (!m_pendingAnswer) {
+		return;
+	}
+	auto done = std::move(m_pendingAnswer);
+	dropQuestion();
+	m_messages.append({ QStringLiteral("note"), answer.isEmpty() ? tr("No answer") : QStringLiteral("> ") + answer });
+	m_status->setText(tr("Thinking…"));
+	done(answer.isEmpty() ? QStringLiteral("The user did not answer and stopped the question.") : QStringLiteral("The user answered: ") + answer, false);
+}
+
+void AiChatPanel::dropQuestion()
+{
+	m_pendingAnswer = nullptr;
+	if (QLayout *old = m_choices->layout()) {
+		// Later: this may run inside one of these buttons' clicked signal.
+		for (QWidget *w : m_choices->findChildren<QWidget *>(Qt::FindDirectChildrenOnly)) {
+			w->hide();
+			w->deleteLater();
+		}
+		delete old;
+	}
+	m_choices->hide();
+}
+
 QString AiChatPanel::resolvePath(const QString &path, bool *inside) const
 {
 	const Context c = m_context ? m_context() : Context();
@@ -793,6 +934,22 @@ void AiChatPanel::runTool(const Ai::ToolCall &call, std::function<void(QString, 
 	const auto ask = [this](const QString &title, const QString &text) {
 		return QMessageBox::question(this, title, text, QMessageBox::Yes | QMessageBox::No, QMessageBox::No) == QMessageBox::Yes;
 	};
+	if (call.name == QLatin1String("ask_user")) {
+		QStringList options;
+		for (const QJsonValue &v : a.value(QStringLiteral("options")).toArray()) {
+			const QString o = v.toString().simplified();
+			if (!o.isEmpty() && !options.contains(o) && options.size() < 6) {
+				options << o.left(120);
+			}
+		}
+		const QString question = a.value(QStringLiteral("question")).toString().trimmed();
+		if (question.isEmpty() || options.isEmpty()) {
+			done(QStringLiteral("ask_user needs a question and at least one option."), true);
+			return;
+		}
+		askUser(question, options, std::move(done));
+		return;
+	}
 	if (call.name == QLatin1String("ui_apply")) {
 		const Context c = m_context ? m_context() : Context();
 		QStringList summary;
@@ -812,6 +969,118 @@ void AiChatPanel::runTool(const Ai::ToolCall &call, std::function<void(QString, 
 			return;
 		}
 		done(QStringLiteral("Applied:\n- %1").arg(summary.join(QStringLiteral("\n- "))), false);
+		return;
+	}
+	if (call.name == QLatin1String("studio_state") || call.name == QLatin1String("studio_apply") || call.name == QLatin1String("studio_create")) {
+		const Context c = m_context ? m_context() : Context();
+		if (call.name == QLatin1String("studio_create")) {
+			if (!c.studioCreate) {
+				done(QStringLiteral("Studio files cannot be created here."), true);
+				return;
+			}
+			const QString kind = a.value(QStringLiteral("kind")).toString();
+			QString path;
+			if (kind != QLatin1String("image")) {
+				bool inside = false;
+				path = resolvePath(a.value(QStringLiteral("path")).toString(), &inside);
+				if (!permitted(int(AiPermissions::Kind::WriteFile), path, inside, false, QString(), tr("AI wants to create a file"), tr("Create %1?").arg(QDir::toNativeSeparators(path)))) {
+					done(QStringLiteral("The user did not allow creating this file."), true);
+					return;
+				}
+			}
+			QString error;
+			if (!c.studioCreate(kind, path, a.value(QStringLiteral("width")).toInt(32), a.value(QStringLiteral("height")).toInt(32), &error)) {
+				done(QStringLiteral("Not created: %1").arg(error), true);
+				return;
+			}
+			note(tr("Connected to a new %1").arg(kind));
+			done(QStringLiteral("Created and opened. Read it with studio_state next."), false);
+			return;
+		}
+		if (!c.studioApply) {
+			done(QStringLiteral("No Studio editor is open."), true);
+			return;
+		}
+		if (call.name == QLatin1String("studio_state")) {
+			const QByteArray json = QJsonDocument(c.studioState(a.value(QStringLiteral("query")).toObject())).toJson(QJsonDocument::Compact);
+			done(json.size() > 120000 ? QString::fromUtf8(json.left(120000)) + QStringLiteral("… (cut: ask for less with a query)") : QString::fromUtf8(json), false);
+			return;
+		}
+		const QJsonArray ops = a.value(QStringLiteral("operations")).toArray();
+		if (ops.isEmpty()) {
+			done(QStringLiteral("No operations given."), true);
+			return;
+		}
+		QStringList summary;
+		for (const QJsonValue &op : ops) {
+			summary << QString::fromUtf8(QJsonDocument(op.toObject()).toJson(QJsonDocument::Compact)).left(160);
+		}
+		if (!m_connectedStudios.contains(c.studioTitle)) {
+			m_connectedStudios.insert(c.studioTitle);
+			note(tr("Connected to %1 (%2)").arg(c.studioTitle, c.studioKind));
+		}
+		// Undoable in the editor in one step, so only "Ask every time" asks.
+		if (Settings::stringValue("ai.permissions.editFile") == QLatin1String("ask")
+			&& !ask(tr("AI wants to change %1").arg(c.studioTitle), tr("Apply %n operation(s)?", nullptr, int(ops.size())) + QStringLiteral("\n\n• ")
+					+ summary.mid(0, 12).join(QStringLiteral("\n• ")) + (summary.size() > 12 ? QStringLiteral("\n…") : QString()))) {
+			done(QStringLiteral("The user declined these changes."), true);
+			return;
+		}
+		QJsonObject result;
+		QString error;
+		if (!c.studioApply(QJsonObject { { QStringLiteral("operations"), ops } }, &result, &error)) {
+			done(QStringLiteral("Not applied (nothing changed): %1").arg(error), true);
+			return;
+		}
+		note(tr("%1: applied %n operation(s)", nullptr, int(ops.size())).arg(c.studioTitle));
+		done(QStringLiteral("Applied. Result: %1").arg(QString::fromUtf8(QJsonDocument(result).toJson(QJsonDocument::Compact))), false);
+		return;
+	}
+	if (call.name == QLatin1String("ssh_run")) {
+		const QString name = a.value(QStringLiteral("host")).toString();
+		const QString command = a.value(QStringLiteral("command")).toString();
+		Remote::Host host;
+		bool found = false;
+		for (const Remote::Host &h : Remote::loadHosts()) {
+			if (h.isSsh() && (h.name == name || h.host == name)) {
+				host = h;
+				found = true;
+			}
+		}
+		if (!found || command.trimmed().isEmpty()) {
+			done(found ? QStringLiteral("No command given.") : QStringLiteral("No saved SSH host is called \"%1\".").arg(name), true);
+			return;
+		}
+		note(tr("SSH connection to %1: %2").arg(Remote::target(host), command));
+		if (!permitted(int(AiPermissions::Kind::RunRemote), QString(), true, false, command, tr("AI wants to run a command over SSH"),
+				tr("Run this on %1 (%2)?\n\n%3").arg(host.name, Remote::target(host), command))) {
+			done(QStringLiteral("The user did not allow this command."), true);
+			return;
+		}
+		auto *p = new QProcess(this);
+		QStringList args = Remote::sshOptions(host);
+		args << QStringLiteral("-o") << QStringLiteral("BatchMode=yes");
+		if (host.port != 22) {
+			args << QStringLiteral("-p") << QString::number(host.port);
+		}
+		args << Remote::target(host) << command;
+		p->setProcessChannelMode(QProcess::MergedChannels);
+		connect(p, &QProcess::finished, this, [p, done](int code, QProcess::ExitStatus) {
+			p->deleteLater();
+			QString out = QString::fromUtf8(p->readAll());
+			if (out.size() > 60000) {
+				out = out.left(30000) + QStringLiteral("\n… (cut) …\n") + out.right(30000);
+			}
+			done(QStringLiteral("Exit code %1\n%2").arg(code).arg(out), code != 0);
+		});
+		connect(p, &QProcess::errorOccurred, this, [p, done](QProcess::ProcessError e) {
+			if (e == QProcess::FailedToStart) {
+				p->deleteLater();
+				done(QStringLiteral("ssh could not start (is OpenSSH installed?)"), true);
+			}
+		});
+		p->start(QStringLiteral("ssh"), args);
+		QTimer::singleShot(Settings::intValue("ai.chat.commandTimeout") * 1000, p, [p] { p->kill(); });
 		return;
 	}
 	if (call.name == QLatin1String("load_skill")) {
@@ -1109,6 +1378,7 @@ void AiChatPanel::setStudio(const QString &studio)
 
 void AiChatPanel::openChat(const QString &path)
 {
+	dropQuestion();
 	QFile f(path);
 	if (!f.open(QIODevice::ReadOnly)) {
 		return;

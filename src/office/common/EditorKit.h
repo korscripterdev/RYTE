@@ -21,6 +21,10 @@ namespace EditorKit {
 
 QToolBar *toolBar(QWidget *parent);
 QToolButton *button(QToolBar *bar, const QString &text, const QString &tip, std::function<void()> fn, bool checkable = false);
+// The same with a theme icon (resources/icons) instead of text; the icon follows theme changes.
+QToolButton *iconButton(QToolBar *bar, const QString &icon, const QString &tip, std::function<void()> fn, bool checkable = false);
+// Gives any tool button a theme icon that follows theme changes; with text, the text stays beside it.
+void setThemeIcon(QToolButton *button, const QString &icon, const QString &text = QString());
 // A button that opens a menu; add actions to the returned menu.
 QMenu *menuButton(QToolBar *bar, const QString &text, const QString &tip, QToolButton **button = nullptr);
 // With a shortcut and an owner, the owner widget (the editor) also answers the shortcut.

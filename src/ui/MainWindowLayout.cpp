@@ -327,6 +327,9 @@ void MainWindow::buildLayout()
 	connect(m_explorer, &ExplorerPanel::filePreviewRequested, this, &MainWindow::openFilePreview);
 	connect(m_explorer, &ExplorerPanel::openFolderRequested, this, &MainWindow::openFolderDialog);
 	connect(m_explorer, &ExplorerPanel::previewRequested, this, &MainWindow::openPreviewFor);
+	connect(m_explorer, &ExplorerPanel::convertMediaRequested, this, [this](const QStringList &paths) { openMediaConverter(paths); });
+	connect(m_explorer, &ExplorerPanel::apktoolRequested, this, &MainWindow::runApktool);
+	connect(m_explorer, &ExplorerPanel::vectorEditRequested, this, &MainWindow::openVectorEditor);
 	connect(m_explorer, &ExplorerPanel::openTerminalAt, this, [this](const QString &dir) {
 		m_terminal->setWorkingDirectory(dir);
 		showBottomTab(TerminalTab);

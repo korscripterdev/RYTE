@@ -389,6 +389,66 @@ Undo them anyway?</source>
             <translation>已保存 %1 的 API 密钥。现在请选择模型：输入名称或按列表按钮。</translation>
         </message>
         <message>
+            <source>Or type your own answer below.</source>
+            <translation>或在下方输入你自己的回答。</translation>
+        </message>
+        <message>
+            <source>Waiting for your answer</source>
+            <translation>等待你的回答</translation>
+        </message>
+        <message>
+            <source>No answer</source>
+            <translation>未回答</translation>
+        </message>
+        <message>
+            <source>AI wants to create a file</source>
+            <translation>AI 想要创建文件</translation>
+        </message>
+        <message>
+            <source>Create %1?</source>
+            <translation>创建 %1？</translation>
+        </message>
+        <message>
+            <source>Connected to a new %1</source>
+            <translation>已连接到新的 %1</translation>
+        </message>
+        <message>
+            <source>Connected to %1 (%2)</source>
+            <translation>已连接到 %1（%2）</translation>
+        </message>
+        <message>
+            <source>AI wants to change %1</source>
+            <translation>AI 想要修改 %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Apply %n operation(s)?</source>
+            <translation>
+                <numerusform>应用 %n 个操作？</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%1: applied %n operation(s)</source>
+            <translation>
+                <numerusform>%1：已应用 %n 个操作</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>SSH connection to %1: %2</source>
+            <translation>SSH 连接到 %1：%2</translation>
+        </message>
+        <message>
+            <source>AI wants to run a command over SSH</source>
+            <translation>AI 想要通过 SSH 运行命令</translation>
+        </message>
+        <message>
+            <source>Run this on %1 (%2)?
+
+%3</source>
+            <translation>在 %1（%2）上运行？
+
+%3</translation>
+        </message>
+        <message>
             <source>AI CHAT · DEV STUDIO</source>
             <translation>AI 聊天 · DEV 工作室</translation>
         </message>
@@ -563,6 +623,10 @@ Undo them anyway?</source>
             <translation>运行命令</translation>
         </message>
         <message>
+            <source>Run commands on SSH hosts</source>
+            <translation>在 SSH 主机上运行命令</translation>
+        </message>
+        <message>
             <source>Ask every time</source>
             <translation>每次询问</translation>
         </message>
@@ -621,6 +685,45 @@ Undo them anyway?</source>
         <message>
             <source>Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; what it may write, edit, delete or run without asking is set under Permissions in the ⋯ menu. / lists commands: your own go in .claude/commands or %1, skills in .claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.</source>
             <translation>输入问题并按 Enter。AI 可以读取和搜索打开的文件夹中的文件、加载技能并使用 MCP 工具；它可以不经询问写入、编辑、删除或运行哪些内容，在 ⋯ 菜单的“权限”中设置。/ 列出命令：自己的命令放在 .claude/commands 或 %1，技能放在 .claude/skills 或 %2（与 Claude Code 相同的结构）。Esc 停止回答。</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiCli</name>
+        <message>
+            <source>Git was not found</source>
+            <translation>未找到 Git</translation>
+        </message>
+        <message>
+            <source>git %1 took too long</source>
+            <translation>git %1 耗时过长</translation>
+        </message>
+        <message>
+            <source>%1 is not in a Git repository</source>
+            <translation>%1 不在 Git 仓库中</translation>
+        </message>
+        <message>
+            <source>The repository has no commit yet: commit once, then agents can branch from it.</source>
+            <translation>仓库还没有提交：先提交一次，代理才能从中创建分支。</translation>
+        </message>
+        <message>
+            <source>Could not commit the agent's changes: %1</source>
+            <translation>无法提交代理的更改：%1</translation>
+        </message>
+        <message>
+            <source>The merge has conflicts: resolve them in the editor, then commit.</source>
+            <translation>合并有冲突：在编辑器中解决后再提交。</translation>
+        </message>
+        <message>
+            <source>Could not merge %1: %2</source>
+            <translation>无法合并 %1：%2</translation>
+        </message>
+        <message>
+            <source>Merged %1</source>
+            <translation>已合并 %1</translation>
+        </message>
+        <message>
+            <source>The folder is gone; the branch %1 stays because it has work that was not merged.</source>
+            <translation>文件夹已删除；分支 %1 因含有未合并的工作而保留。</translation>
         </message>
     </context>
     <context>
@@ -909,6 +1012,187 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>ArchiveViewer</name>
+        <message>
+            <source>Extract All…</source>
+            <translation>全部解压…</translation>
+        </message>
+        <message>
+            <source>Extract everything into a folder</source>
+            <translation>将全部内容解压到文件夹</translation>
+        </message>
+        <message>
+            <source>Extract Selected…</source>
+            <translation>解压所选项…</translation>
+        </message>
+        <message>
+            <source>Extract the selected files and folders</source>
+            <translation>解压所选的文件和文件夹</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>打开</translation>
+        </message>
+        <message>
+            <source>Open the selected file in RYTE (double-click does the same)</source>
+            <translation>在 RYTE 中打开所选文件（双击也可以）</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>刷新</translation>
+        </message>
+        <message>
+            <source>Read the archive again</source>
+            <translation>重新读取压缩包</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名称</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>大小</translation>
+        </message>
+        <message>
+            <source>Modified</source>
+            <translation>已修改</translation>
+        </message>
+        <message>
+            <source>Reading %1…</source>
+            <translation>正在读取 %1…</translation>
+        </message>
+        <message>
+            <source>Could not read the archive: %1</source>
+            <translation>无法读取压缩包：%1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s), %1 unpacked, %2 on disk</source>
+            <translation>
+                <numerusform>%n 个文件，解压后 %1，磁盘上 %2</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>protected by a password</source>
+            <translation>受密码保护</translation>
+        </message>
+        <message>
+            <source>Extracting %1…</source>
+            <translation>正在解压 %1…</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>密码</translation>
+        </message>
+        <message>
+            <source>%1 is protected by a password:</source>
+            <translation>%1 受密码保护：</translation>
+        </message>
+        <message>
+            <source>Wrong password for %1. Try again:</source>
+            <translation>%1 的密码错误。请重试：</translation>
+        </message>
+        <message>
+            <source>Too many wrong passwords</source>
+            <translation>错误密码次数过多</translation>
+        </message>
+        <message>
+            <source>Extract All</source>
+            <translation>全部解压</translation>
+        </message>
+        <message>
+            <source>Extracted into %1</source>
+            <translation>已解压到 %1</translation>
+        </message>
+        <message>
+            <source>Extract Selected</source>
+            <translation>解压所选项</translation>
+        </message>
+        <message>
+            <source>Select files or folders in the list first.</source>
+            <translation>请先在列表中选择文件或文件夹。</translation>
+        </message>
+        <message>
+            <source>Compress</source>
+            <translation>压缩</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>压缩包</translation>
+        </message>
+        <message>
+            <source>ZIP (opens everywhere)</source>
+            <translation>ZIP（到处都能打开）</translation>
+        </message>
+        <message>
+            <source>7z (smaller)</source>
+            <translation>7z（更小）</translation>
+        </message>
+        <message>
+            <source>tar.gz</source>
+            <translation>tar.gz</translation>
+        </message>
+        <message>
+            <source>tar.xz (smaller)</source>
+            <translation>tar.xz（更小）</translation>
+        </message>
+        <message>
+            <source>tar.bz2</source>
+            <translation>tar.bz2</translation>
+        </message>
+        <message>
+            <source>tar (not compressed)</source>
+            <translation>tar（不压缩）</translation>
+        </message>
+        <message>
+            <source>ISO disk image</source>
+            <translation>ISO 磁盘映像</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>无</translation>
+        </message>
+        <message>
+            <source>AES-256 (strong; 7-Zip, WinZip, Keka, RYTE)</source>
+            <translation>AES-256（强；7-Zip、WinZip、Keka、RYTE）</translation>
+        </message>
+        <message>
+            <source>ZipCrypto (weak; opens in every unzip tool)</source>
+            <translation>ZipCrypto（弱；任何解压工具都能打开）</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>名称：</translation>
+        </message>
+        <message>
+            <source>Format:</source>
+            <translation>格式：</translation>
+        </message>
+        <message>
+            <source>Password:</source>
+            <translation>密码：</translation>
+        </message>
+        <message>
+            <source>Again:</source>
+            <translation>再次输入：</translation>
+        </message>
+        <message>
+            <source>Encryption:</source>
+            <translation>加密：</translation>
+        </message>
+        <message>
+            <source>Passwords work with ZIP. A forgotten password cannot be recovered.</source>
+            <translation>密码仅适用于 ZIP。忘记的密码无法找回。</translation>
+        </message>
+        <message>
+            <source>%1 exists. Replace it?</source>
+            <translation>%1 已存在。要替换吗？</translation>
+        </message>
+        <message>
+            <source>Compressing…</source>
+            <translation>正在压缩…</translation>
+        </message>
+    </context>
+    <context>
         <name>AssetCheck</name>
         <message>
             <source>Image is %1, over the %2 recommended for mobile and the web</source>
@@ -990,12 +1274,12 @@ Undo them anyway?</source>
             <translation>导出声音</translation>
         </message>
         <message>
-            <source>▶ Play</source>
-            <translation>▶ 播放</translation>
-        </message>
-        <message>
             <source>Play the selection, or from the playhead (Space)</source>
             <translation>播放所选内容或从播放头开始播放 (空格)</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>播放</translation>
         </message>
         <message>
             <source>■ Stop</source>
@@ -1807,6 +2091,22 @@ RMS：%2 dBFS
             <translation>粘贴</translation>
         </message>
         <message>
+            <source>Remove Mosaic</source>
+            <translation>移除马赛克</translation>
+        </message>
+        <message>
+            <source>Mosaic Selection</source>
+            <translation>马赛克所选内容</translation>
+        </message>
+        <message>
+            <source>Remove All Mosaics</source>
+            <translation>移除所有马赛克</translation>
+        </message>
+        <message>
+            <source>Code Screenshot…</source>
+            <translation>代码截图…</translation>
+        </message>
+        <message>
             <source>Change All Occurrences	Ctrl+Shift+L</source>
             <translation>更改所有匹配项	Ctrl+Shift+L</translation>
         </message>
@@ -2247,6 +2547,113 @@ RMS：%2 dBFS
         <message>
             <source>Without checking the certificate anyone on the network can read and change the traffic.</source>
             <translation>不检查证书，网络上的任何人都能读取并篡改流量。</translation>
+        </message>
+    </context>
+    <context>
+        <name>CodeScreenshot::Dialog</name>
+        <message>
+            <source>Text</source>
+            <translation>文本</translation>
+        </message>
+        <message>
+            <source>Text to put on the picture:</source>
+            <translation>要放在图片上的文字：</translation>
+        </message>
+        <message>
+            <source>Code Screenshot</source>
+            <translation>代码截图</translation>
+        </message>
+        <message>
+            <source>Pencil: thin lines</source>
+            <translation>铅笔：细线</translation>
+        </message>
+        <message>
+            <source>Pen: smooth lines</source>
+            <translation>钢笔：平滑线条</translation>
+        </message>
+        <message>
+            <source>Brush: thick strokes</source>
+            <translation>画笔：粗线</translation>
+        </message>
+        <message>
+            <source>Highlighter: see-through marker</source>
+            <translation>荧光笔：半透明标记</translation>
+        </message>
+        <message>
+            <source>Rectangle</source>
+            <translation>矩形</translation>
+        </message>
+        <message>
+            <source>Ellipse</source>
+            <translation>椭圆</translation>
+        </message>
+        <message>
+            <source>Arrow</source>
+            <translation>箭头</translation>
+        </message>
+        <message>
+            <source>Text: click where it goes</source>
+            <translation>文字：点击放置位置</translation>
+        </message>
+        <message>
+            <source>Mosaic: drag over what to hide</source>
+            <translation>马赛克：拖动覆盖要隐藏的部分</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>颜色</translation>
+        </message>
+        <message>
+            <source>The colour to draw with</source>
+            <translation>绘制颜色</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>大小</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>撤销 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>重做 (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Line numbers</source>
+            <translation>行号</translation>
+        </message>
+        <message>
+            <source>Window frame</source>
+            <translation>窗口边框</translation>
+        </message>
+        <message>
+            <source>Shapes added after a mosaic are not hidden by it. Changing line numbers or the frame clears the drawing.</source>
+            <translation>马赛克之后添加的图形不会被它遮住。更改行号或窗口边框会清除所画内容。</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>复制</translation>
+        </message>
+        <message>
+            <source>Save PNG…</source>
+            <translation>保存为 PNG…</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>关闭</translation>
+        </message>
+        <message>
+            <source>Save PNG</source>
+            <translation>保存为 PNG</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>PNG 图像 (*.png)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>无法保存 %1：%2</translation>
         </message>
     </context>
     <context>
@@ -2928,6 +3335,10 @@ RMS：%2 dBFS
         <message>
             <source>Replace All</source>
             <translation>全部替换</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>关闭</translation>
         </message>
         <message>
             <source>Save</source>
@@ -4136,12 +4547,66 @@ RMS：%2 dBFS
             <translation>复制相对路径</translation>
         </message>
         <message>
+            <source>Extract Here</source>
+            <translation>解压到此处</translation>
+        </message>
+        <message>
+            <source>Extract To…</source>
+            <translation>解压到…</translation>
+        </message>
+        <message>
+            <source>Extract To</source>
+            <translation>解压到</translation>
+        </message>
+        <message numerus="yes">
+            <source>Compress %n Items…</source>
+            <translation>
+                <numerusform>压缩 %n 项…</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Compress…</source>
+            <translation>压缩…</translation>
+        </message>
+        <message>
+            <source>Convert Sound and Video Files…</source>
+            <translation>转换声音和视频文件…</translation>
+        </message>
+        <message>
+            <source>Convert…</source>
+            <translation>转换…</translation>
+        </message>
+        <message>
+            <source>Package as App or Installer…</source>
+            <translation>打包为应用或安装程序…</translation>
+        </message>
+        <message>
+            <source>Edit in Vector Editor</source>
+            <translation>在矢量编辑器中编辑</translation>
+        </message>
+        <message>
+            <source>Decode APK (apktool)</source>
+            <translation>解码 APK (apktool)</translation>
+        </message>
+        <message>
+            <source>Build APK (apktool)</source>
+            <translation>构建 APK (apktool)</translation>
+        </message>
+        <message>
+            <source>Run</source>
+            <translation>运行</translation>
+        </message>
+        <message>
             <source>Copy File Contents</source>
             <translation>复制文件内容</translation>
         </message>
         <message>
             <source>Open with Default Application</source>
             <translation>用默认应用打开</translation>
+        </message>
+        <message>
+            <source>Open With…</source>
+            <translation>打开方式…</translation>
         </message>
         <message>
             <source>Reveal in Finder</source>
@@ -4738,12 +5203,44 @@ RMS：%2 dBFS
             <translation>无法保存 %1</translation>
         </message>
         <message>
+            <source>Run Program</source>
+            <translation>运行程序</translation>
+        </message>
+        <message>
+            <source>Run %1?
+
+A program can change files and settings on this computer. Run only programs you trust.</source>
+            <translation>运行 %1？
+
+程序可以更改这台电脑上的文件和设置。请只运行你信任的程序。</translation>
+        </message>
+        <message>
+            <source>Could not start %1.</source>
+            <translation>无法启动 %1。</translation>
+        </message>
+        <message>
+            <source>Open With</source>
+            <translation>打开方式</translation>
+        </message>
+        <message>
+            <source>Applications (*.app)</source>
+            <translation>应用程序 (*.app)</translation>
+        </message>
+        <message>
+            <source>Could not open %1 with %2.</source>
+            <translation>无法用 %2 打开 %1。</translation>
+        </message>
+        <message>
             <source>Copy Path</source>
             <translation>复制路径</translation>
         </message>
         <message>
             <source>Save a Copy As…</source>
             <translation>另存副本…</translation>
+        </message>
+        <message>
+            <source>Open With…</source>
+            <translation>打开方式…</translation>
         </message>
     </context>
     <context>
@@ -5063,10 +5560,6 @@ RMS：%2 dBFS
         <message>
             <source>Redo (Ctrl+Shift+Z)</source>
             <translation>重做 (Ctrl+Shift+Z)</translation>
-        </message>
-        <message>
-            <source>▶ Run</source>
-            <translation>▶ 运行</translation>
         </message>
         <message>
             <source>Run the program to the end or to a breakpoint (F5)</source>
@@ -5501,6 +5994,14 @@ RMS：%2 dBFS
         <message>
             <source>No sound "%1"</source>
             <translation>没有声音“%1”</translation>
+        </message>
+        <message>
+            <source>Music "%1": %2</source>
+            <translation>音乐“%1”：%2</translation>
+        </message>
+        <message>
+            <source>Playing music "%1"</source>
+            <translation>正在播放音乐“%1”</translation>
         </message>
     </context>
     <context>
@@ -6668,6 +7169,79 @@ Decimal: %3</source>
         </message>
     </context>
     <context>
+        <name>LanguagePackEditor</name>
+        <message>
+            <source>Language Pack</source>
+            <translation>语言包</translation>
+        </message>
+        <message>
+            <source>Write your own wording for any text of RYTE in %1. Your changes are kept in a file of their own, so updates of RYTE never overwrite them; texts you didn't change keep RYTE's translation.</source>
+            <translation>用%1为 RYTE 的任何文字写下你自己的措辞。修改保存在单独的文件中，RYTE 更新不会覆盖；未修改的文字继续使用 RYTE 的翻译。</translation>
+        </message>
+        <message>
+            <source>Search the English text or a translation</source>
+            <translation>搜索英文原文或译文</translation>
+        </message>
+        <message>
+            <source>Only my changes</source>
+            <translation>仅我的修改</translation>
+        </message>
+        <message>
+            <source>English</source>
+            <translation>英语</translation>
+        </message>
+        <message>
+            <source>RYTE</source>
+            <translation>RYTE</translation>
+        </message>
+        <message>
+            <source>Yours</source>
+            <translation>你的</translation>
+        </message>
+        <message>
+            <source>Import…</source>
+            <translation>导入…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>导出…</translation>
+        </message>
+        <message>
+            <source>Export Language Pack Changes</source>
+            <translation>导出语言包修改</translation>
+        </message>
+        <message>
+            <source>JSON (*.json)</source>
+            <translation>JSON (*.json)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>导出</translation>
+        </message>
+        <message>
+            <source>Import Language Pack Changes</source>
+            <translation>导入语言包修改</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>导入</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n text(s) taken from the file. Save to keep them.</source>
+            <translation>
+                <numerusform>已从文件中取用 %n 条文本。保存后才会保留。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Could not save: %1</source>
+            <translation>无法保存：%1</translation>
+        </message>
+        <message>
+            <source>Saved. Menus and windows opened from now on use your wording; restart RYTE to see it everywhere.</source>
+            <translation>已保存。之后打开的菜单和窗口会使用你的措辞；重启 RYTE 可在所有地方看到。</translation>
+        </message>
+    </context>
+    <context>
         <name>LanguageServers</name>
         <message>
             <source>not installed</source>
@@ -7369,6 +7943,18 @@ Decimal: %3</source>
             <translation>Ctrl+Shift+F</translation>
         </message>
         <message>
+            <source>Mosaic Selection</source>
+            <translation>马赛克所选内容</translation>
+        </message>
+        <message>
+            <source>Remove All Mosaics</source>
+            <translation>移除所有马赛克</translation>
+        </message>
+        <message>
+            <source>Code Screenshot…</source>
+            <translation>代码截图…</translation>
+        </message>
+        <message>
             <source>Toggle Line Comment</source>
             <translation>切换行注释</translation>
         </message>
@@ -7913,6 +8499,18 @@ Decimal: %3</source>
             <translation>运行当前文件</translation>
         </message>
         <message>
+            <source>Package Program as App or Installer…</source>
+            <translation>将程序打包为应用或安装程序…</translation>
+        </message>
+        <message>
+            <source>Java: Gradle or Maven Tasks…</source>
+            <translation>Java：Gradle 或 Maven 任务…</translation>
+        </message>
+        <message>
+            <source>Java: Show Dependency Tree</source>
+            <translation>Java：显示依赖树</translation>
+        </message>
+        <message>
             <source>Shell Command: Install 'ryte' Command in PATH</source>
             <translation>Shell 命令: 在 PATH 中安装 'ryte' 命令</translation>
         </message>
@@ -8289,8 +8887,192 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>将所选移到新组</translation>
         </message>
         <message>
+            <source>AI CLI: Start Agent…</source>
+            <translation>AI CLI：启动代理…</translation>
+        </message>
+        <message>
+            <source>AI CLI: Agents and Worktrees…</source>
+            <translation>AI CLI：代理与工作树…</translation>
+        </message>
+        <message>
+            <source>AI CLI: Send Selection to Agent</source>
+            <translation>AI CLI：将所选内容发送给代理</translation>
+        </message>
+        <message>
+            <source>Open a folder first: the agent works in it.</source>
+            <translation>请先打开文件夹：代理在其中工作。</translation>
+        </message>
+        <message>
+            <source>Start AI Agent</source>
+            <translation>启动 AI 代理</translation>
+        </message>
+        <message>
+            <source>The agent runs in a terminal of its own, so everything it offers works as usual: its skills, MCP servers, slash commands and settings.</source>
+            <translation>代理在自己的终端中运行，因此它的一切功能都照常可用：技能、MCP 服务器、斜杠命令和设置。</translation>
+        </message>
+        <message>
+            <source>%1 — not installed</source>
+            <translation>%1 — 未安装</translation>
+        </message>
+        <message>
+            <source>Install: %1</source>
+            <translation>安装：%1</translation>
+        </message>
+        <message>
+            <source>Work in its own Git worktree (a separate folder and branch: agents never edit the same files)</source>
+            <translation>在自己的 Git 工作树中工作（单独的文件夹和分支：代理之间不会编辑相同文件）</translation>
+        </message>
+        <message>
+            <source>Review and merge its work later with AI CLI: Agents and Worktrees…</source>
+            <translation>稍后用 AI CLI：代理与工作树… 检查并合并其工作</translation>
+        </message>
+        <message>
+            <source>Only in a Git repository</source>
+            <translation>仅限 Git 仓库</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>开始</translation>
+        </message>
+        <message>
+            <source>Install in a Terminal</source>
+            <translation>在终端中安装</translation>
+        </message>
+        <message>
+            <source>Documentation</source>
+            <translation>文档</translation>
+        </message>
+        <message>
+            <source>Another agent is working in this folder: a worktree keeps them from editing the same files.</source>
+            <translation>另一个代理正在此文件夹中工作：使用工作树可避免编辑相同的文件。</translation>
+        </message>
+        <message>
+            <source>Not installed. Install it with: %1</source>
+            <translation>未安装。安装命令：%1</translation>
+        </message>
+        <message>
+            <source>Run this in a terminal?
+
+%1</source>
+            <translation>在终端中运行这个？
+
+%1</translation>
+        </message>
+        <message>
+            <source>Install %1</source>
+            <translation>安装 %1</translation>
+        </message>
+        <message>
+            <source>Could not make a worktree: %1</source>
+            <translation>无法创建工作树：%1</translation>
+        </message>
+        <message>
+            <source>Another agent is already working in this folder. Two agents changing the same files can undo each other's work. Start anyway?</source>
+            <translation>另一个代理已在此文件夹中工作。两个代理修改相同文件可能会互相覆盖。仍要启动吗？</translation>
+        </message>
+        <message>
+            <source>%1 started in %2</source>
+            <translation>%1 已在 %2 中启动</translation>
+        </message>
+        <message>
+            <source>%1 started on branch %2 in %3</source>
+            <translation>%1 已在 %3 中以分支 %2 启动</translation>
+        </message>
+        <message>
+            <source>Agents and worktrees need a Git repository.</source>
+            <translation>代理与工作树需要 Git 仓库。</translation>
+        </message>
+        <message>
+            <source>AI Agents and Worktrees</source>
+            <translation>AI 代理与工作树</translation>
+        </message>
+        <message>
+            <source>Branch</source>
+            <translation>分支</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>更改</translation>
+        </message>
+        <message>
+            <source>Agent</source>
+            <translation>代理</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>文件夹</translation>
+        </message>
+        <message>
+            <source>Open Terminal There</source>
+            <translation>在该处打开终端</translation>
+        </message>
+        <message>
+            <source>Merge into Current Branch…</source>
+            <translation>合并到当前分支…</translation>
+        </message>
+        <message>
+            <source>Remove…</source>
+            <translation>删除…</translation>
+        </message>
+        <message>
             <source>Close</source>
             <translation>关闭</translation>
+        </message>
+        <message>
+            <source>Double-click a file to open the agent's version. Merging first commits what the agent left uncommitted.</source>
+            <translation>双击文件打开代理的版本。合并时会先提交代理未提交的内容。</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s)</source>
+            <translation>
+                <numerusform>%n 个文件</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>not running</source>
+            <translation>未运行</translation>
+        </message>
+        <message>
+            <source>No agent worktrees yet: start one with AI CLI: Start Agent…</source>
+            <translation>还没有代理工作树：用 AI CLI：启动代理… 创建一个</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>合并</translation>
+        </message>
+        <message>
+            <source>Merge the work on %1 into the current branch of %2?</source>
+            <translation>将 %1 上的工作合并到 %2 的当前分支？</translation>
+        </message>
+        <message>
+            <source>Remove the folder and branch of %1?</source>
+            <translation>删除 %1 的文件夹和分支？</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 has changes that were not merged (%n file(s)). Remove the folder and branch, and lose them?</source>
+            <translation>
+                <numerusform>%1 有尚未合并的更改（%n 个文件）。要删除文件夹和分支并丢弃这些更改吗？</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>No agent is running: start one with AI CLI: Start Agent…</source>
+            <translation>没有正在运行的代理：用 AI CLI：启动代理… 启动一个</translation>
+        </message>
+        <message>
+            <source>Select some code first</source>
+            <translation>请先选择代码</translation>
+        </message>
+        <message>
+            <source>Send to Agent</source>
+            <translation>发送给代理</translation>
+        </message>
+        <message>
+            <source>Agent:</source>
+            <translation>代理：</translation>
+        </message>
+        <message>
+            <source>Could not type into %1: the selection is on the clipboard</source>
+            <translation>无法输入到 %1：所选内容已放入剪贴板</translation>
         </message>
         <message>
             <source>Close Others</source>
@@ -8739,6 +9521,26 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>在 PATH 中找不到 Python</translation>
         </message>
         <message>
+            <source>Open a Gradle or Maven project first</source>
+            <translation>请先打开 Gradle 或 Maven 项目</translation>
+        </message>
+        <message>
+            <source>Maven goal to run</source>
+            <translation>要运行的 Maven 目标</translation>
+        </message>
+        <message>
+            <source>Asking Gradle for its tasks…</source>
+            <translation>正在向 Gradle 查询任务…</translation>
+        </message>
+        <message>
+            <source>Gradle did not list its tasks: %1</source>
+            <translation>Gradle 未列出其任务：%1</translation>
+        </message>
+        <message>
+            <source>Gradle task to run</source>
+            <translation>要运行的 Gradle 任务</translation>
+        </message>
+        <message>
             <source>Select Interpreter</source>
             <translation>选择解释器</translation>
         </message>
@@ -8923,6 +9725,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Open Keyboard Shortcuts (JSON)</source>
             <translation>打开键盘快捷方式 (JSON)</translation>
+        </message>
+        <message>
+            <source>Preferences: Edit Language Pack…</source>
+            <translation>首选项：编辑语言包…</translation>
         </message>
         <message>
             <source>Replace in Files</source>
@@ -9546,6 +10352,18 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <source>Open recent folder or file</source>
             <translation>打开最近的文件夹或文件</translation>
         </message>
+        <message numerus="yes">
+            <source>%n error(s)</source>
+            <translation>
+                <numerusform>%n 个错误</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n warning(s)</source>
+            <translation>
+                <numerusform>%n 个警告</numerusform>
+            </translation>
+        </message>
         <message>
             <source>Select tab size</source>
             <translation>选择制表符大小</translation>
@@ -9629,6 +10447,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Markdown</source>
             <translation>Markdown</translation>
+        </message>
+        <message>
+            <source>Numbered Items</source>
+            <translation>编号项目</translation>
         </message>
         <message>
             <source>Transform to Constant Case</source>
@@ -10135,6 +10957,26 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>插入注释横幅</translation>
         </message>
         <message>
+            <source>Numbered Items: Renumber from 1</source>
+            <translation>编号项目：从 1 重新编号</translation>
+        </message>
+        <message>
+            <source>Numbered Items: Renumber Keeping the First Number</source>
+            <translation>编号项目：保留首个编号重新编号</translation>
+        </message>
+        <message>
+            <source>Numbered Items: Check Numbering</source>
+            <translation>编号项目：检查编号</translation>
+        </message>
+        <message>
+            <source>Numbered Items: Change Style…</source>
+            <translation>编号项目：更改样式…</translation>
+        </message>
+        <message>
+            <source>Numbered Items: Reverse Order</source>
+            <translation>编号项目：反转顺序</translation>
+        </message>
+        <message>
             <source>Open Workspace Settings (JSON)</source>
             <translation>打开工作区设置 (JSON)</translation>
         </message>
@@ -10259,6 +11101,14 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>T&amp;ools</source>
             <translation>工具(&amp;O)</translation>
+        </message>
+        <message>
+            <source>OS Dev</source>
+            <translation>操作系统开发</translation>
+        </message>
+        <message>
+            <source>Remote Machines</source>
+            <translation>远程计算机</translation>
         </message>
         <message>
             <source>Editing</source>
@@ -11279,6 +12129,18 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Open with Default Application</source>
             <translation>用默认应用打开</translation>
+        </message>
+        <message>
+            <source>Open With…</source>
+            <translation>打开方式…</translation>
+        </message>
+        <message>
+            <source>Run Program…</source>
+            <translation>运行程序…</translation>
+        </message>
+        <message>
+            <source>Run Program</source>
+            <translation>运行程序</translation>
         </message>
         <message>
             <source>Copy File Contents</source>
@@ -12913,8 +13775,266 @@ Resolve the conflicts and stage the files, then continue.</source>
             <translation>终端环境</translation>
         </message>
         <message>
+            <source>OS Dev: Run in QEMU…</source>
+            <translation>操作系统开发：在 QEMU 中运行…</translation>
+        </message>
+        <message>
+            <source>OS Dev: Debug in QEMU…</source>
+            <translation>操作系统开发：在 QEMU 中调试…</translation>
+        </message>
+        <message>
+            <source>OS Dev: Check Multiboot Header…</source>
+            <translation>操作系统开发：检查 Multiboot 头…</translation>
+        </message>
+        <message>
+            <source>Check Multiboot Header</source>
+            <translation>检查 Multiboot 头</translation>
+        </message>
+        <message>
+            <source>Kernels (*.elf *.bin *.img *.kernel);;All files (*)</source>
+            <translation>内核 (*.elf *.bin *.img *.kernel);;所有文件 (*)</translation>
+        </message>
+        <message>
+            <source>Multiboot %1 header at offset %2, checksum %3.</source>
+            <translation>偏移 %2 处有 Multiboot %1 头，校验和%3。</translation>
+        </message>
+        <message>
+            <source>correct</source>
+            <translation>正确</translation>
+        </message>
+        <message>
+            <source>wrong</source>
+            <translation>错误</translation>
+        </message>
+        <message>
+            <source>Problems:</source>
+            <translation>问题：</translation>
+        </message>
+        <message>
+            <source>Multiboot Header</source>
+            <translation>Multiboot 头</translation>
+        </message>
+        <message>
+            <source>OS Dev: Decode GDT or IDT Entry…</source>
+            <translation>操作系统开发：解析 GDT 或 IDT 条目…</translation>
+        </message>
+        <message>
+            <source>GDT and IDT Entries</source>
+            <translation>GDT 与 IDT 条目</translation>
+        </message>
+        <message>
+            <source>Paste entries as 64-bit values (dq 0x00cf9a000000ffff), as 16-bit words (dw 0xffff, 0x0000, 0x9a00, 0x00cf) or as bytes from a memory dump.</source>
+            <translation>以 64 位值（dq 0x00cf9a000000ffff）、16 位字（dw 0xffff, 0x0000, 0x9a00, 0x00cf）或内存转储的字节粘贴条目。</translation>
+        </message>
+        <message>
+            <source>GDT / LDT descriptors</source>
+            <translation>GDT / LDT 描述符</translation>
+        </message>
+        <message>
+            <source>IDT gates (32-bit, 8 bytes)</source>
+            <translation>IDT 门（32 位，8 字节）</translation>
+        </message>
+        <message>
+            <source>IDT gates (64-bit, 16 bytes)</source>
+            <translation>IDT 门（64 位，16 字节）</translation>
+        </message>
+        <message>
+            <source>Gate %1</source>
+            <translation>门 %1</translation>
+        </message>
+        <message>
+            <source>Entry %1 (selector %2)</source>
+            <translation>条目 %1（选择子 %2）</translation>
+        </message>
+        <message>
+            <source>No entries found in the text.</source>
+            <translation>文本中未找到条目。</translation>
+        </message>
+        <message>
+            <source>OS Dev: New Kernel Project…</source>
+            <translation>操作系统开发：新建内核项目…</translation>
+        </message>
+        <message>
+            <source>New Kernel Project: Choose Where</source>
+            <translation>新建内核项目：选择位置</translation>
+        </message>
+        <message>
+            <source>New Kernel Project</source>
+            <translation>新建内核项目</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>名称：</translation>
+        </message>
+        <message>
+            <source>%1 exists and is not empty.</source>
+            <translation>%1 已存在且不为空。</translation>
+        </message>
+        <message>
+            <source>Kernel project created: make run boots it in QEMU</source>
+            <translation>已创建内核项目：make run 会在 QEMU 中启动它</translation>
+        </message>
+        <message>
+            <source>Debug in QEMU</source>
+            <translation>在 QEMU 中调试</translation>
+        </message>
+        <message>
+            <source>Run in QEMU</source>
+            <translation>在 QEMU 中运行</translation>
+        </message>
+        <message>
+            <source>Choose…</source>
+            <translation>选择…</translation>
+        </message>
+        <message>
+            <source>Choose</source>
+            <translation>选择</translation>
+        </message>
+        <message>
+            <source>Kernels (*.elf *.bin *.kernel *Image);;All files (*)</source>
+            <translation>内核 (*.elf *.bin *.kernel *Image);;所有文件 (*)</translation>
+        </message>
+        <message>
+            <source>Disk images (*.img *.qcow2 *.raw);;All files (*)</source>
+            <translation>磁盘映像 (*.img *.qcow2 *.raw);;所有文件 (*)</translation>
+        </message>
+        <message>
+            <source>ISO images (*.iso);;All files (*)</source>
+            <translation>ISO 映像 (*.iso);;所有文件 (*)</translation>
+        </message>
+        <message>
+            <source>Serial port in the terminal (-serial stdio)</source>
+            <translation>串口输出到终端（-serial stdio）</translation>
+        </message>
+        <message>
+            <source>No window (-display none)</source>
+            <translation>无窗口（-display none）</translation>
+        </message>
+        <message>
+            <source>Stop instead of rebooting on a triple fault (-no-reboot)</source>
+            <translation>三重错误时停止而不重启（-no-reboot）</translation>
+        </message>
+        <message>
+            <source>Log interrupts and resets (-d int,cpu_reset)</source>
+            <translation>记录中断和复位（-d int,cpu_reset）</translation>
+        </message>
+        <message>
+            <source>Machine:</source>
+            <translation>机器：</translation>
+        </message>
+        <message>
+            <source>Kernel:</source>
+            <translation>内核：</translation>
+        </message>
+        <message>
+            <source>Disk image:</source>
+            <translation>磁盘映像：</translation>
+        </message>
+        <message>
+            <source>CD-ROM (ISO):</source>
+            <translation>CD-ROM（ISO）：</translation>
+        </message>
+        <message>
+            <source>Memory:</source>
+            <translation>内存：</translation>
+        </message>
+        <message>
+            <source>Kernel command line:</source>
+            <translation>内核命令行：</translation>
+        </message>
+        <message>
+            <source>More arguments:</source>
+            <translation>更多参数：</translation>
+        </message>
+        <message>
+            <source>QEMU waits on port 1234; the debugger attaches with the kernel's symbols. Set breakpoints in the editor (F9) first.</source>
+            <translation>QEMU 在端口 1234 等待，调试器会带着内核符号连接。请先在编辑器中设置断点（F9）。</translation>
+        </message>
+        <message numerus="yes">
+            <source>QEMU waits on port 1234; the debugger attaches with the kernel's symbols and %n breakpoint(s) from the editor.</source>
+            <translation>
+                <numerusform>QEMU 在端口 1234 等待；调试器会带着内核符号和编辑器中的 %n 个断点连接。</numerusform>
+            </translation>
+        </message>
+        <message>
             <source>Run</source>
             <translation>运行</translation>
+        </message>
+        <message>
+            <source>Debug</source>
+            <translation>调试</translation>
+        </message>
+        <message>
+            <source>QEMU</source>
+            <translation>QEMU</translation>
+        </message>
+        <message>
+            <source>%1 was not found. Install QEMU: %2</source>
+            <translation>未找到 %1。安装 QEMU：%2</translation>
+        </message>
+        <message>
+            <source>Choose a kernel, a disk image or an ISO</source>
+            <translation>请选择内核、磁盘映像或 ISO</translation>
+        </message>
+        <message>
+            <source>QEMU waits on port 1234, but no gdb or lldb was found to attach</source>
+            <translation>QEMU 正在端口 1234 等待，但没有找到可连接的 gdb 或 lldb</translation>
+        </message>
+        <message>
+            <source>Remote: SSH, SFTP and FTP Hosts…</source>
+            <translation>远程：SSH、SFTP 和 FTP 主机…</translation>
+        </message>
+        <message>
+            <source>Remote: Generate SSH Key…</source>
+            <translation>远程：生成 SSH 密钥…</translation>
+        </message>
+        <message>
+            <source>ssh-keygen was not found: install OpenSSH.</source>
+            <translation>未找到 ssh-keygen：请安装 OpenSSH。</translation>
+        </message>
+        <message>
+            <source>Generate SSH Key</source>
+            <translation>生成 SSH 密钥</translation>
+        </message>
+        <message>
+            <source>%1 exists already. Save the new key as:</source>
+            <translation>%1 已存在。新密钥另存为：</translation>
+        </message>
+        <message>
+            <source>SSH key</source>
+            <translation>SSH 密钥</translation>
+        </message>
+        <message>
+            <source>Remote: Copy SSH Key to Host…</source>
+            <translation>远程：复制 SSH 密钥到主机…</translation>
+        </message>
+        <message>
+            <source>Add an SSH host first (Remote: SSH, SFTP and FTP Hosts…)</source>
+            <translation>请先添加 SSH 主机（远程：SSH、SFTP 和 FTP 主机…）</translation>
+        </message>
+        <message>
+            <source>Copy SSH Key</source>
+            <translation>复制 SSH 密钥</translation>
+        </message>
+        <message>
+            <source>Host:</source>
+            <translation>主机：</translation>
+        </message>
+        <message>
+            <source>Public Key</source>
+            <translation>公钥</translation>
+        </message>
+        <message>
+            <source>Public keys (*.pub)</source>
+            <translation>公钥 (*.pub)</translation>
+        </message>
+        <message>
+            <source>ssh-copy-id was not found: add the key to ~/.ssh/authorized_keys on the server by hand.</source>
+            <translation>未找到 ssh-copy-id：请手动把密钥加入服务器的 ~/.ssh/authorized_keys。</translation>
+        </message>
+        <message>
+            <source>Copy key to %1</source>
+            <translation>复制密钥到 %1</translation>
         </message>
         <message>
             <source>Start Debugging</source>
@@ -13959,6 +15079,34 @@ Max: %4</source>
             <translation>Dev Studio：导出 React…</translation>
         </message>
         <message>
+            <source>Designer Studio: Edit SVG in Vector Editor…</source>
+            <translation>Designer Studio：在矢量编辑器中编辑 SVG…</translation>
+        </message>
+        <message>
+            <source>Edit SVG</source>
+            <translation>编辑 SVG</translation>
+        </message>
+        <message>
+            <source>SVG images (*.svg)</source>
+            <translation>SVG 图像 (*.svg)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Vector Drawing…</source>
+            <translation>Designer Studio：新建矢量绘图…</translation>
+        </message>
+        <message>
+            <source>New Vector Drawing</source>
+            <translation>新建矢量绘图</translation>
+        </message>
+        <message>
+            <source>Drawing.svg</source>
+            <translation>绘图.svg</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Convert Audio or Video…</source>
+            <translation>Designer Studio：转换声音或视频…</translation>
+        </message>
+        <message>
             <source>Designer Studio: Show Waveform</source>
             <translation>Designer Studio：显示波形</translation>
         </message>
@@ -13977,6 +15125,26 @@ Max: %4</source>
         <message>
             <source>Trim Sound or Video</source>
             <translation>剪切声音或视频</translation>
+        </message>
+        <message>
+            <source>Android: Decode APK (apktool)…</source>
+            <translation>Android：解码 APK (apktool)…</translation>
+        </message>
+        <message>
+            <source>Decode APK</source>
+            <translation>解码 APK</translation>
+        </message>
+        <message>
+            <source>Android app (*.apk)</source>
+            <translation>Android 应用 (*.apk)</translation>
+        </message>
+        <message>
+            <source>Android: Build APK from Decoded Folder (apktool)…</source>
+            <translation>Android：从解码的文件夹构建 APK (apktool)…</translation>
+        </message>
+        <message>
+            <source>Build APK</source>
+            <translation>构建 APK</translation>
         </message>
         <message>
             <source>Android: Devices and Logcat</source>
@@ -14011,16 +15179,16 @@ Max: %4</source>
             <translation>Pixel Studio，图层和帧 (*.rypix)</translation>
         </message>
         <message>
-            <source>binary</source>
-            <translation>二进制</translation>
+            <source>apktool is not installed (brew install apktool, or apktool.org)</source>
+            <translation>未安装 apktool（brew install apktool，或 apktool.org）</translation>
         </message>
         <message>
-            <source>No changes</source>
-            <translation>无更改</translation>
+            <source>This folder was not made by apktool (no apktool.yml)</source>
+            <translation>此文件夹不是 apktool 生成的（没有 apktool.yml）</translation>
         </message>
         <message>
-            <source>Switch Branch…</source>
-            <translation>切换分支…</translation>
+            <source>The APK will not be signed: Android SDK build-tools (zipalign, apksigner) and a debug keystore are needed to install it</source>
+            <translation>APK 不会被签名：安装它需要 Android SDK build-tools (zipalign、apksigner) 和调试密钥库</translation>
         </message>
         <message>
             <source>Could not create %1: %2</source>
@@ -14333,6 +15501,157 @@ Max: %4</source>
         <message>
             <source>The file has no picture</source>
             <translation>文件中没有画面</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaConverterTab</name>
+        <message>
+            <source>Drop sound and video files here, or add them, then pick the format to convert them all to.</source>
+            <translation>把声音和视频文件拖到这里或添加进来，然后选择要全部转换成的格式。</translation>
+        </message>
+        <message>
+            <source>Add Files…</source>
+            <translation>添加文件…</translation>
+        </message>
+        <message>
+            <source>Add Folder…</source>
+            <translation>添加文件夹…</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>移除</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>清除</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>文件</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>状态</translation>
+        </message>
+        <message>
+            <source>Convert to:</source>
+            <translation>转换为：</translation>
+        </message>
+        <message>
+            <source>Quality:</source>
+            <translation>质量：</translation>
+        </message>
+        <message>
+            <source>High</source>
+            <translation>高</translation>
+        </message>
+        <message>
+            <source>Normal</source>
+            <translation>常规</translation>
+        </message>
+        <message>
+            <source>Small file</source>
+            <translation>小文件</translation>
+        </message>
+        <message>
+            <source>Keep the streams (fast, no loss; MP4, MOV, MKV, M4V)</source>
+            <translation>保留原始流（快速、无损；MP4、MOV、MKV、M4V）</translation>
+        </message>
+        <message>
+            <source>Puts the same picture and sound in the new container without encoding them again. Some players or formats may not accept every stream.</source>
+            <translation>把同样的画面和声音放进新容器而不重新编码。某些播放器或格式可能不接受所有流。</translation>
+        </message>
+        <message>
+            <source>Save to:</source>
+            <translation>保存到：</translation>
+        </message>
+        <message>
+            <source>Next to each file</source>
+            <translation>每个文件旁边</translation>
+        </message>
+        <message>
+            <source>Choose…</source>
+            <translation>选择…</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>Convert</source>
+            <translation>转换</translation>
+        </message>
+        <message>
+            <source>Without ffmpeg RYTE converts sound only, to the formats this computer can write. For every format and for video, install ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</source>
+            <translation>没有 ffmpeg 时，RYTE 只能把声音转换为这台电脑能写出的格式。要支持所有格式和视频，请安装 ffmpeg（brew install ffmpeg、winget install ffmpeg、apt install ffmpeg）。</translation>
+        </message>
+        <message>
+            <source>Using ffmpeg at %1. Files that exist are never overwritten: the new one gets a number.</source>
+            <translation>使用位于 %1 的 ffmpeg。已有文件不会被覆盖，新文件会加上编号。</translation>
+        </message>
+        <message>
+            <source>Add Files</source>
+            <translation>添加文件</translation>
+        </message>
+        <message>
+            <source>Sound and video (*.mp3 *.m4a *.aac *.ogg *.oga *.opus *.flac *.wav *.aiff *.aif *.wma *.mp4 *.mov *.mkv *.webm *.avi *.m4v *.wmv *.flv *.mpg *.mpeg *.3gp *.ts);;All files (*)</source>
+            <translation>声音和视频 (*.mp3 *.m4a *.aac *.ogg *.oga *.opus *.flac *.wav *.aiff *.aif *.wma *.mp4 *.mov *.mkv *.webm *.avi *.m4v *.wmv *.flv *.mpg *.mpeg *.3gp *.ts);;所有文件 (*)</translation>
+        </message>
+        <message>
+            <source>Add Folder</source>
+            <translation>添加文件夹</translation>
+        </message>
+        <message>
+            <source>Save To</source>
+            <translation>保存到</translation>
+        </message>
+        <message>
+            <source>Convert Media</source>
+            <translation>媒体转换</translation>
+        </message>
+        <message>
+            <source>Waiting</source>
+            <translation>等待中</translation>
+        </message>
+        <message>
+            <source>Waiting (not a known sound or video type)</source>
+            <translation>等待中（不是已知的声音或视频类型）</translation>
+        </message>
+        <message>
+            <source>a sound file has no picture to make a GIF from</source>
+            <translation>声音文件没有可做成 GIF 的画面</translation>
+        </message>
+        <message>
+            <source>Needs ffmpeg</source>
+            <translation>需要 ffmpeg</translation>
+        </message>
+        <message>
+            <source>Converting…</source>
+            <translation>正在转换…</translation>
+        </message>
+        <message>
+            <source>Converting… %1%</source>
+            <translation>正在转换… %1%</translation>
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation>已停止</translation>
+        </message>
+        <message>
+            <source>Failed</source>
+            <translation>失败</translation>
+        </message>
+        <message>
+            <source>Done: %1</source>
+            <translation>完成：%1</translation>
+        </message>
+        <message>
+            <source>Double-click to show it</source>
+            <translation>双击显示其位置</translation>
+        </message>
+        <message>
+            <source>Failed: %1</source>
+            <translation>失败：%1</translation>
         </message>
     </context>
     <context>
@@ -14923,6 +16242,319 @@ Max: %4</source>
         </message>
     </context>
     <context>
+        <name>OsDev</name>
+        <message>
+            <source>The checksum is wrong: magic + flags + checksum must be 0 (it is %1).</source>
+            <translation>校验和错误：magic + flags + checksum 必须为 0（当前为 %1）。</translation>
+        </message>
+        <message>
+            <source>Modules aligned on 4 KiB pages</source>
+            <translation>模块按 4 KiB 页对齐</translation>
+        </message>
+        <message>
+            <source>Asks for the memory map</source>
+            <translation>请求内存映射</translation>
+        </message>
+        <message>
+            <source>Asks for a video mode: type %1, %2×%3×%4</source>
+            <translation>请求视频模式：类型 %1，%2×%3×%4</translation>
+        </message>
+        <message>
+            <source>Required flag bits %1 are unknown: boot loaders refuse the kernel.</source>
+            <translation>必需标志位 %1 未知：引导加载程序会拒绝该内核。</translation>
+        </message>
+        <message>
+            <source>Address fields (a.out kludge): header %1, load %2–%3, bss end %4, entry %5</source>
+            <translation>地址字段（a.out kludge）：头 %1，加载 %2–%3，bss 结束 %4，入口 %5</translation>
+        </message>
+        <message>
+            <source>end of file</source>
+            <translation>文件末尾</translation>
+        </message>
+        <message>
+            <source>none</source>
+            <translation>无</translation>
+        </message>
+        <message>
+            <source>header_addr − load_addr must equal the header's offset in the file (%1).</source>
+            <translation>header_addr − load_addr 必须等于头在文件中的偏移（%1）。</translation>
+        </message>
+        <message>
+            <source>load_end_addr must be after load_addr.</source>
+            <translation>load_end_addr 必须晚于 load_addr。</translation>
+        </message>
+        <message>
+            <source>bss_end_addr must not be before load_end_addr.</source>
+            <translation>bss_end_addr 不能早于 load_end_addr。</translation>
+        </message>
+        <message>
+            <source>entry_addr is outside the loaded part.</source>
+            <translation>entry_addr 位于加载部分之外。</translation>
+        </message>
+        <message>
+            <source>Not an ELF file and no address fields (flag bit 16): a boot loader can't tell where to load it.</source>
+            <translation>不是 ELF 文件且没有地址字段（标志位 16）：引导加载程序不知道该加载到哪里。</translation>
+        </message>
+        <message>
+            <source>QEMU's -kernel boots it directly</source>
+            <translation>QEMU 的 -kernel 可直接启动它</translation>
+        </message>
+        <message>
+            <source>The checksum is wrong: magic + architecture + header length + checksum must be 0.</source>
+            <translation>校验和错误：magic + architecture + header length + checksum 必须为 0。</translation>
+        </message>
+        <message>
+            <source>Architecture: i386 (protected mode)</source>
+            <translation>架构：i386（保护模式）</translation>
+        </message>
+        <message>
+            <source>Architecture: MIPS32</source>
+            <translation>架构：MIPS32</translation>
+        </message>
+        <message>
+            <source>Architecture %1 is unknown</source>
+            <translation>未知架构 %1</translation>
+        </message>
+        <message>
+            <source>Unknown architecture %1.</source>
+            <translation>未知架构 %1。</translation>
+        </message>
+        <message>
+            <source>The header length %1 doesn't fit the file.</source>
+            <translation>头长度 %1 与文件不符。</translation>
+        </message>
+        <message>
+            <source>A tag at offset %1 has a bad size (%2).</source>
+            <translation>偏移 %1 处的标签大小有误（%2）。</translation>
+        </message>
+        <message>
+            <source> (optional)</source>
+            <translation>（可选）</translation>
+        </message>
+        <message numerus="yes">
+            <source>Information request: %n type(s)</source>
+            <translation>
+                <numerusform>信息请求：%n 种类型</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Address tag: load at %1</source>
+            <translation>地址标签：加载到 %1</translation>
+        </message>
+        <message>
+            <source>Entry address %1</source>
+            <translation>入口地址 %1</translation>
+        </message>
+        <message>
+            <source>Console flags</source>
+            <translation>控制台标志</translation>
+        </message>
+        <message>
+            <source>Framebuffer %1×%2×%3</source>
+            <translation>帧缓冲 %1×%2×%3</translation>
+        </message>
+        <message>
+            <source>Modules page-aligned</source>
+            <translation>模块按页对齐</translation>
+        </message>
+        <message>
+            <source>Keeps EFI boot services</source>
+            <translation>保留 EFI 引导服务</translation>
+        </message>
+        <message>
+            <source>EFI i386 entry %1</source>
+            <translation>EFI i386 入口 %1</translation>
+        </message>
+        <message>
+            <source>EFI amd64 entry %1</source>
+            <translation>EFI amd64 入口 %1</translation>
+        </message>
+        <message>
+            <source>Relocatable %1–%2, align %3</source>
+            <translation>可重定位 %1–%2，对齐 %3</translation>
+        </message>
+        <message>
+            <source>Required tag type %1 is unknown: boot loaders refuse the kernel.</source>
+            <translation>必需标签类型 %1 未知：引导加载程序会拒绝该内核。</translation>
+        </message>
+        <message>
+            <source>The tag list has no end tag (type 0, size 8).</source>
+            <translation>标签列表没有结束标签（类型 0，大小 8）。</translation>
+        </message>
+        <message>
+            <source>QEMU's -kernel boots Multiboot 1 only: boot it from a GRUB ISO (grub-mkrescue)</source>
+            <translation>QEMU 的 -kernel 只能启动 Multiboot 1：请用 GRUB ISO（grub-mkrescue）启动</translation>
+        </message>
+        <message>
+            <source>No Multiboot header: Multiboot 1 must be in the first 8 KiB (4-byte aligned), Multiboot 2 in the first 32 KiB (8-byte aligned).</source>
+            <translation>没有 Multiboot 头：Multiboot 1 必须在前 8 KiB 内（4 字节对齐），Multiboot 2 在前 32 KiB 内（8 字节对齐）。</translation>
+        </message>
+        <message>
+            <source>Null descriptor</source>
+            <translation>空描述符</translation>
+        </message>
+        <message>
+            <source>4 KiB granularity</source>
+            <translation>4 KiB 粒度</translation>
+        </message>
+        <message>
+            <source>Code segment</source>
+            <translation>代码段</translation>
+        </message>
+        <message>
+            <source>Data segment</source>
+            <translation>数据段</translation>
+        </message>
+        <message>
+            <source>conforming</source>
+            <translation>一致</translation>
+        </message>
+        <message>
+            <source>readable</source>
+            <translation>可读</translation>
+        </message>
+        <message>
+            <source>expands down</source>
+            <translation>向下扩展</translation>
+        </message>
+        <message>
+            <source>writable</source>
+            <translation>可写</translation>
+        </message>
+        <message>
+            <source>accessed</source>
+            <translation>已访问</translation>
+        </message>
+        <message>
+            <source>64-bit (long mode)</source>
+            <translation>64 位（长模式）</translation>
+        </message>
+        <message>
+            <source>32-bit</source>
+            <translation>32 位</translation>
+        </message>
+        <message>
+            <source>16-bit</source>
+            <translation>16 位</translation>
+        </message>
+        <message>
+            <source>16-bit TSS (available)</source>
+            <translation>16 位 TSS（可用）</translation>
+        </message>
+        <message>
+            <source>LDT</source>
+            <translation>LDT</translation>
+        </message>
+        <message>
+            <source>16-bit TSS (busy)</source>
+            <translation>16 位 TSS（忙）</translation>
+        </message>
+        <message>
+            <source>16-bit call gate</source>
+            <translation>16 位调用门</translation>
+        </message>
+        <message>
+            <source>Task gate</source>
+            <translation>任务门</translation>
+        </message>
+        <message>
+            <source>TSS (available)</source>
+            <translation>TSS（可用）</translation>
+        </message>
+        <message>
+            <source>TSS (busy)</source>
+            <translation>TSS（忙）</translation>
+        </message>
+        <message>
+            <source>Call gate</source>
+            <translation>调用门</translation>
+        </message>
+        <message>
+            <source>Interrupt gate</source>
+            <translation>中断门</translation>
+        </message>
+        <message>
+            <source>Trap gate</source>
+            <translation>陷阱门</translation>
+        </message>
+        <message>
+            <source>Reserved system type %1</source>
+            <translation>保留的系统类型 %1</translation>
+        </message>
+        <message>
+            <source>system descriptor (16 bytes in long mode)</source>
+            <translation>系统描述符（长模式下 16 字节）</translation>
+        </message>
+        <message>
+            <source>AVL bit set</source>
+            <translation>设置了 AVL 位</translation>
+        </message>
+        <message>
+            <source>16-bit interrupt gate</source>
+            <translation>16 位中断门</translation>
+        </message>
+        <message>
+            <source>16-bit trap gate</source>
+            <translation>16 位陷阱门</translation>
+        </message>
+        <message>
+            <source>64-bit interrupt gate</source>
+            <translation>64 位中断门</translation>
+        </message>
+        <message>
+            <source>32-bit interrupt gate</source>
+            <translation>32 位中断门</translation>
+        </message>
+        <message>
+            <source>64-bit trap gate</source>
+            <translation>64 位陷阱门</translation>
+        </message>
+        <message>
+            <source>32-bit trap gate</source>
+            <translation>32 位陷阱门</translation>
+        </message>
+        <message>
+            <source>Not a gate (type %1)</source>
+            <translation>不是门（类型 %1）</translation>
+        </message>
+        <message>
+            <source>interrupts off while the handler runs</source>
+            <translation>处理程序运行时关闭中断</translation>
+        </message>
+        <message>
+            <source>interrupts stay on</source>
+            <translation>中断保持开启</translation>
+        </message>
+        <message>
+            <source>callable from user mode (int n)</source>
+            <translation>可从用户态调用（int n）</translation>
+        </message>
+        <message>
+            <source>Handler %1, code selector %2 (index %3, %4, RPL %5)</source>
+            <translation>处理程序 %1，代码选择子 %2（索引 %3，%4，RPL %5）</translation>
+        </message>
+        <message>
+            <source>Stack: IST %1</source>
+            <translation>栈：IST %1</translation>
+        </message>
+        <message>
+            <source>Base %1, limit %2 (%3)</source>
+            <translation>基址 %1，界限 %2（%3）</translation>
+        </message>
+        <message>
+            <source>Present: %1, privilege (DPL): %2</source>
+            <translation>存在：%1，特权级（DPL）：%2</translation>
+        </message>
+        <message>
+            <source>yes</source>
+            <translation>是</translation>
+        </message>
+        <message>
+            <source>no</source>
+            <translation>否</translation>
+        </message>
+    </context>
+    <context>
         <name>OutlinePanel</name>
         <message>
             <source>OUTLINE</source>
@@ -14975,6 +16607,188 @@ Max: %4</source>
         <message>
             <source>Other</source>
             <translation>其他</translation>
+        </message>
+    </context>
+    <context>
+        <name>PackageDialog</name>
+        <message>
+            <source>Package Program</source>
+            <translation>打包程序</translation>
+        </message>
+        <message>
+            <source>Choose the built program (one file, or the folder with everything it needs) and what to make from it.</source>
+            <translation>选择构建好的程序（单个文件，或包含所需全部内容的文件夹）以及要生成的格式。</translation>
+        </message>
+        <message>
+            <source>Choose a File…</source>
+            <translation>选择文件…</translation>
+        </message>
+        <message>
+            <source>Choose a Folder…</source>
+            <translation>选择文件夹…</translation>
+        </message>
+        <message>
+            <source>Program:</source>
+            <translation>程序：</translation>
+        </message>
+        <message>
+            <source>Start:</source>
+            <translation>启动程序：</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>名称：</translation>
+        </message>
+        <message>
+            <source>Version:</source>
+            <translation>版本：</translation>
+        </message>
+        <message>
+            <source>Identifier:</source>
+            <translation>标识符：</translation>
+        </message>
+        <message>
+            <source>Description:</source>
+            <translation>描述：</translation>
+        </message>
+        <message>
+            <source>Name &lt;mail@example.com&gt;</source>
+            <translation>姓名 &lt;mail@example.com&gt;</translation>
+        </message>
+        <message>
+            <source>Maintainer:</source>
+            <translation>维护者：</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>无</translation>
+        </message>
+        <message>
+            <source>Choose an Icon…</source>
+            <translation>选择图标…</translation>
+        </message>
+        <message>
+            <source>Icon (PNG):</source>
+            <translation>图标 (PNG)：</translation>
+        </message>
+        <message>
+            <source>Save in:</source>
+            <translation>保存到：</translation>
+        </message>
+        <message>
+            <source>Make:</source>
+            <translation>生成：</translation>
+        </message>
+        <message>
+            <source>A program built for one system only runs there: package a Windows build as .exe, a Linux build as .deb or .pkg.tar.zst, a macOS build as .app or .dmg.</source>
+            <translation>程序只能在构建它的系统上运行：Windows 版本打包为 .exe，Linux 版本打包为 .deb 或 .pkg.tar.zst，macOS 版本打包为 .app 或 .dmg。</translation>
+        </message>
+        <message>
+            <source>Package</source>
+            <translation>包</translation>
+        </message>
+        <message>
+            <source>PNG images (*.png)</source>
+            <translation>PNG 图片 (*.png)</translation>
+        </message>
+        <message>
+            <source>Packaging %1…</source>
+            <translation>正在打包 %1…</translation>
+        </message>
+        <message>
+            <source>Made %1</source>
+            <translation>已生成：%1</translation>
+        </message>
+        <message>
+            <source>Not made: %1 (%2)</source>
+            <translation>未生成：%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Some packages could not be made.</source>
+            <translation>部分软件包未能生成。</translation>
+        </message>
+        <message>
+            <source>Packages are ready.</source>
+            <translation>软件包已就绪。</translation>
+        </message>
+        <message>
+            <source>Open Folder</source>
+            <translation>打开文件夹</translation>
+        </message>
+    </context>
+    <context>
+        <name>Packager</name>
+        <message>
+            <source>Could not start %1</source>
+            <translation>无法启动 %1</translation>
+        </message>
+        <message>
+            <source>%1 took too long</source>
+            <translation>%1 耗时过长</translation>
+        </message>
+        <message>
+            <source>Could not copy %1</source>
+            <translation>无法复制 %1</translation>
+        </message>
+        <message>
+            <source>Could not create the link in /usr/bin</source>
+            <translation>无法在 /usr/bin 中创建链接</translation>
+        </message>
+        <message>
+            <source>Could not read the package parts</source>
+            <translation>无法读取软件包的组成部分</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>无法写入 %1</translation>
+        </message>
+        <message>
+            <source>macOS app (.app)</source>
+            <translation>macOS 应用 (.app)</translation>
+        </message>
+        <message>
+            <source>macOS disk image (.dmg)</source>
+            <translation>macOS 磁盘映像 (.dmg)</translation>
+        </message>
+        <message>
+            <source>Debian / Ubuntu package (.deb)</source>
+            <translation>Debian / Ubuntu 软件包 (.deb)</translation>
+        </message>
+        <message>
+            <source>Arch Linux package (.pkg.tar.zst)</source>
+            <translation>Arch Linux 软件包 (.pkg.tar.zst)</translation>
+        </message>
+        <message>
+            <source>Windows installer (.exe)</source>
+            <translation>Windows 安装程序 (.exe)</translation>
+        </message>
+        <message>
+            <source>Disk images are made with hdiutil, which only macOS has.</source>
+            <translation>磁盘映像由 hdiutil 生成，只有 macOS 才有。</translation>
+        </message>
+        <message>
+            <source>Needs bsdtar (libarchive).</source>
+            <translation>需要 bsdtar (libarchive)。</translation>
+        </message>
+        <message>
+            <source>Needs zstd.</source>
+            <translation>需要 zstd。</translation>
+        </message>
+        <message>
+            <source>Needs NSIS (makensis).</source>
+            <translation>需要 NSIS (makensis)。</translation>
+        </message>
+        <message>
+            <source>%1 does not exist</source>
+            <translation>%1 不存在</translation>
+        </message>
+        <message>
+            <source>Give the program a name without slashes</source>
+            <translation>请给程序起一个不含斜杠的名称</translation>
+        </message>
+        <message>
+            <source>Choose the program to start inside the folder</source>
+            <translation>请选择文件夹中要启动的程序</translation>
         </message>
     </context>
     <context>
@@ -16751,6 +18565,289 @@ alice@example.com, bob@test.com
         </message>
     </context>
     <context>
+        <name>RemotePanel</name>
+        <message>
+            <source>Hosts</source>
+            <translation>主机</translation>
+        </message>
+        <message>
+            <source>Add a host</source>
+            <translation>添加主机</translation>
+        </message>
+        <message>
+            <source>Edit the host</source>
+            <translation>编辑主机</translation>
+        </message>
+        <message>
+            <source>Remove the host</source>
+            <translation>删除主机</translation>
+        </message>
+        <message>
+            <source>Remove Host</source>
+            <translation>删除主机</translation>
+        </message>
+        <message>
+            <source>Remove %1 from the list?</source>
+            <translation>从列表中删除 %1？</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>终端</translation>
+        </message>
+        <message>
+            <source>Open an SSH session in a terminal (log in there once; the file list then uses the same login)</source>
+            <translation>在终端中打开 SSH 会话（在那里登录一次，文件列表即使用同一登录）</translation>
+        </message>
+        <message>
+            <source>Up one folder</source>
+            <translation>上一级文件夹</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>刷新</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名称</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>大小</translation>
+        </message>
+        <message>
+            <source>Modified</source>
+            <translation>已修改</translation>
+        </message>
+        <message>
+            <source>Permissions</source>
+            <translation>权限</translation>
+        </message>
+        <message>
+            <source>Download…</source>
+            <translation>下载…</translation>
+        </message>
+        <message>
+            <source>Upload…</source>
+            <translation>上传…</translation>
+        </message>
+        <message>
+            <source>New Folder…</source>
+            <translation>新建文件夹…</translation>
+        </message>
+        <message>
+            <source>Rename…</source>
+            <translation>重命名…</translation>
+        </message>
+        <message>
+            <source>Delete…</source>
+            <translation>删除…</translation>
+        </message>
+        <message>
+            <source>Uploading %1…</source>
+            <translation>正在上传 %1…</translation>
+        </message>
+        <message>
+            <source>Saved to the server: %1</source>
+            <translation>已保存到服务器：%1</translation>
+        </message>
+        <message>
+            <source>Add a host with +. SSH uses the system's OpenSSH: keys from ~/.ssh work, and a password is typed in the terminal, never stored.</source>
+            <translation>用 + 添加主机。SSH 使用系统的 OpenSSH：~/.ssh 中的密钥可用，密码在终端中输入，从不保存。</translation>
+        </message>
+        <message>
+            <source>Remote Hosts</source>
+            <translation>远程主机</translation>
+        </message>
+        <message>
+            <source>Add Host</source>
+            <translation>添加主机</translation>
+        </message>
+        <message>
+            <source>Edit Host</source>
+            <translation>编辑主机</translation>
+        </message>
+        <message>
+            <source>Optional: ~/.ssh keys and the SSH agent are used anyway</source>
+            <translation>可选：~/.ssh 中的密钥和 SSH 代理总会被使用</translation>
+        </message>
+        <message>
+            <source>Choose…</source>
+            <translation>选择…</translation>
+        </message>
+        <message>
+            <source>Home folder</source>
+            <translation>主文件夹</translation>
+        </message>
+        <message>
+            <source>Unchanged</source>
+            <translation>不更改</translation>
+        </message>
+        <message>
+            <source>Remember in the system keychain</source>
+            <translation>记住在系统钥匙串中</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>名称：</translation>
+        </message>
+        <message>
+            <source>Protocol:</source>
+            <translation>协议：</translation>
+        </message>
+        <message>
+            <source>Address:</source>
+            <translation>地址：</translation>
+        </message>
+        <message>
+            <source>SSH key:</source>
+            <translation>SSH 密钥：</translation>
+        </message>
+        <message>
+            <source>Start folder:</source>
+            <translation>起始文件夹：</translation>
+        </message>
+        <message>
+            <source>FTP password:</source>
+            <translation>FTP 密码：</translation>
+        </message>
+        <message>
+            <source>SSH passwords are typed in the terminal, never stored. For a login without a password: Remote: Generate SSH Key…, then Remote: Copy SSH Key to Host…</source>
+            <translation>SSH 密码在终端中输入，从不保存。若要免密码登录：远程：生成 SSH 密钥…，然后 远程：复制 SSH 密钥到主机…</translation>
+        </message>
+        <message>
+            <source>Plain FTP sends the password unencrypted unless the server offers TLS; prefer FTPS or SFTP.</source>
+            <translation>普通 FTP 除非服务器提供 TLS，否则以明文发送密码；请优先使用 FTPS 或 SFTP。</translation>
+        </message>
+        <message>
+            <source>SSH Key</source>
+            <translation>SSH 密钥</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>密码</translation>
+        </message>
+        <message>
+            <source>The keychain did not take the password; it is kept until RYTE closes.</source>
+            <translation>钥匙串未接受该密码；将保留到 RYTE 关闭为止。</translation>
+        </message>
+        <message>
+            <source>Could not save the host list.</source>
+            <translation>无法保存主机列表。</translation>
+        </message>
+        <message>
+            <source>A terminal session needs SSH; FTP hosts only have the file list.</source>
+            <translation>终端会话需要 SSH；FTP 主机只有文件列表。</translation>
+        </message>
+        <message>
+            <source>ssh was not found: install OpenSSH.</source>
+            <translation>未找到 ssh：请安装 OpenSSH。</translation>
+        </message>
+        <message>
+            <source>Log in in the terminal; then Refresh here uses the same login.</source>
+            <translation>请在终端中登录；之后在这里刷新会使用同一登录。</translation>
+        </message>
+        <message>
+            <source>FTP Password</source>
+            <translation>FTP 密码</translation>
+        </message>
+        <message>
+            <source>Password for %1:</source>
+            <translation>%1 的密码：</translation>
+        </message>
+        <message>
+            <source>Log in once with Terminal (or add an SSH key), then try again.</source>
+            <translation>请先用终端登录一次（或添加 SSH 密钥），然后重试。</translation>
+        </message>
+        <message>
+            <source>Failed: %1</source>
+            <translation>失败：%1</translation>
+        </message>
+        <message>
+            <source>sftp was not found: install OpenSSH.</source>
+            <translation>未找到 sftp：请安装 OpenSSH。</translation>
+        </message>
+        <message>
+            <source>curl was not found.</source>
+            <translation>未找到 curl。</translation>
+        </message>
+        <message>
+            <source>Could not write a temporary file.</source>
+            <translation>无法写入临时文件。</translation>
+        </message>
+        <message>
+            <source>Reading %1…</source>
+            <translation>正在读取 %1…</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n item(s)</source>
+            <translation>
+                <numerusform>%n 项</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Download To</source>
+            <translation>下载到</translation>
+        </message>
+        <message numerus="yes">
+            <source>Downloading %n item(s)…</source>
+            <translation>
+                <numerusform>正在下载 %n 项…</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Folders download over SFTP; with FTP, choose files.</source>
+            <translation>文件夹可通过 SFTP 下载；FTP 请选择文件。</translation>
+        </message>
+        <message>
+            <source>Downloaded to %1</source>
+            <translation>已下载到 %1</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>上传</translation>
+        </message>
+        <message numerus="yes">
+            <source>Uploading %n file(s)…</source>
+            <translation>
+                <numerusform>正在上传 %n 个文件…</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>New Folder</source>
+            <translation>新建文件夹</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>重命名</translation>
+        </message>
+        <message>
+            <source>New name:</source>
+            <translation>新名称:</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>删除</translation>
+        </message>
+        <message numerus="yes">
+            <source>Delete %n item(s) on the server? This cannot be undone.</source>
+            <translation>
+                <numerusform>删除服务器上的 %n 项？此操作无法撤销。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>(Folders must be empty.)</source>
+            <translation>（文件夹必须为空。）</translation>
+        </message>
+        <message>
+            <source>Opening %1…</source>
+            <translation>正在打开 %1…</translation>
+        </message>
+        <message>
+            <source>Editing a copy of %1: saving it uploads it.</source>
+            <translation>正在编辑 %1 的副本：保存即上传。</translation>
+        </message>
+    </context>
+    <context>
         <name>ReverseView</name>
         <message>
             <source>Open…</source>
@@ -17021,6 +19118,10 @@ alice@example.com, bob@test.com
             <translation>在此运行游戏 (F5)；Esc 停止</translation>
         </message>
         <message>
+            <source>Play Game</source>
+            <translation>运行游戏</translation>
+        </message>
+        <message>
             <source>■ Stop</source>
             <translation>■ 停止</translation>
         </message>
@@ -17207,6 +19308,12 @@ alice@example.com, bob@test.com
             <translation>移动</translation>
         </message>
         <message>
+            <source>Pick an object in the scene or the list.
+Add puts new ones in; Play Game tries it.</source>
+            <translation>在场景或列表中选择一个对象。
+添加可放入新对象；运行游戏可试玩。</translation>
+        </message>
+        <message>
             <source>Property</source>
             <translation>属性</translation>
         </message>
@@ -17261,6 +19368,10 @@ alice@example.com, bob@test.com
         <message>
             <source>Remove Component</source>
             <translation>移除组件</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>移除</translation>
         </message>
         <message>
             <source>Remove Behaviour</source>
@@ -17418,16 +19529,6 @@ alice@example.com, bob@test.com
             <source>Extension Change</source>
             <translation>扩展所做的更改</translation>
         </message>
-        <message>
-            <source>▶ Play Game</source>
-            <translation>▶ 运行游戏</translation>
-        </message>
-        <message>
-            <source>Pick an object in the scene or the list.
-Add ▸ puts new ones in; ▶ Play Game tries it.</source>
-            <translation>在场景或列表中选取一个对象。
-添加 ▸ 放入新对象；▶ 运行游戏 试玩。</translation>
-        </message>
     </context>
     <context>
         <name>SceneParts</name>
@@ -17486,6 +19587,18 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
         <message>
             <source>Animation fps</source>
             <translation>动画 fps</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>动画</translation>
+        </message>
+        <message>
+            <source>idle 0-3, run 4-9@12, jump 10-12 once</source>
+            <translation>idle 0-3, run 4-9@12, jump 10-12 once</translation>
+        </message>
+        <message>
+            <source>Start animation</source>
+            <translation>起始动画</translation>
         </message>
         <message>
             <source>Text</source>
@@ -17570,6 +19683,66 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
         <message>
             <source>Speed</source>
             <translation>速度</translation>
+        </message>
+        <message>
+            <source>Tilemap</source>
+            <translation>瓦片地图</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>地图</translation>
+        </message>
+        <message>
+            <source>rows split by |; . or space is empty</source>
+            <translation>行用 | 分隔；. 或空格表示空</translation>
+        </message>
+        <message>
+            <source>Tile size</source>
+            <translation>瓦片大小</translation>
+        </message>
+        <message>
+            <source>Colours</source>
+            <translation>颜色</translation>
+        </message>
+        <message>
+            <source>#:#6b4f3a =:#2e8b57</source>
+            <translation>#:#6b4f3a =:#2e8b57</translation>
+        </message>
+        <message>
+            <source>Solid tiles</source>
+            <translation>实心瓦片</translation>
+        </message>
+        <message>
+            <source>characters that block, like #=</source>
+            <translation>会阻挡的字符，如 #=</translation>
+        </message>
+        <message>
+            <source>Particles</source>
+            <translation>粒子</translation>
+        </message>
+        <message>
+            <source>Per second</source>
+            <translation>每秒</translation>
+        </message>
+        <message>
+            <source>Life (seconds)</source>
+            <translation>寿命（秒）</translation>
+        </message>
+        <message>
+            <source>Direction (degrees, -90 = up)</source>
+            <translation>方向（度，-90 = 向上）</translation>
+        </message>
+        <message>
+            <source>Spread (degrees)</source>
+            <translation>扩散（度）</translation>
+        </message>
+        <message>
+            <source>Fade out</source>
+            <translation>淡出</translation>
+        </message>
+        <message>
+            <source>Emit all the time</source>
+            <translation>持续发射</translation>
         </message>
         <message>
             <source>Jump</source>
@@ -17762,6 +19935,42 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
         <message>
             <source>Text ({score} for variables)</source>
             <translation>文本 (变量用 {score})</translation>
+        </message>
+        <message>
+            <source>Play music</source>
+            <translation>播放音乐</translation>
+        </message>
+        <message>
+            <source>Volume (0-1)</source>
+            <translation>音量（0-1）</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>循环</translation>
+        </message>
+        <message>
+            <source>Stop music</source>
+            <translation>停止音乐</translation>
+        </message>
+        <message>
+            <source>Set music volume</source>
+            <translation>设置音乐音量</translation>
+        </message>
+        <message>
+            <source>Burst of particles</source>
+            <translation>爆发粒子</translation>
+        </message>
+        <message>
+            <source>How many</source>
+            <translation>数量</translation>
+        </message>
+        <message>
+            <source>Play animation</source>
+            <translation>播放动画</translation>
+        </message>
+        <message>
+            <source>Animation name</source>
+            <translation>动画名称</translation>
         </message>
         <message>
             <source>Play sound</source>
@@ -20693,6 +22902,14 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
             <translation>单文件模式</translation>
         </message>
         <message>
+            <source>Permission: Run Commands on SSH Hosts</source>
+            <translation>权限：在 SSH 主机上运行命令</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before running a command on one of your SSH hosts (Tools › Remote Machines). Every connection is shown in the chat. Let RYTE judge runs read-only commands (ls, cat, df, systemctl status …) and asks for everything else; remote commands cannot be undone.</source>
+            <translation>AI 聊天在你的 SSH 主机（工具 › 远程计算机）上运行命令前是否询问。每次连接都会显示在聊天中。让 RYTE 判断时，只读命令（ls、cat、df、systemctl status …）直接运行，其余询问；远程命令无法撤销。</translation>
+        </message>
+        <message>
             <source>Automatic Snapshots</source>
             <translation>自动快照</translation>
         </message>
@@ -21743,6 +23960,14 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
         <message>
             <source>JDK used to run the Java language server and programs. Empty uses JAVA_HOME / PATH.</source>
             <translation>用于运行 Java 语言服务器和程序的 JDK。留空则使用 JAVA_HOME / PATH。</translation>
+        </message>
+        <message>
+            <source>Full Access for Extensions</source>
+            <translation>扩展的完全访问权限</translation>
+        </message>
+        <message>
+            <source>Let every installed extension use the network, run programs and read or write any file without asking. Only for extensions you fully trust: a harmful one could do anything your account can.</source>
+            <translation>允许所有已安装的扩展无需询问即可使用网络、运行程序并读写任何文件。仅在完全信任扩展时使用：有害的扩展可以做你的账户能做的任何事。</translation>
         </message>
         <message>
             <source>Python</source>
@@ -24950,8 +27175,8 @@ Add ▸ puts new ones in; ▶ Play Game tries it.</source>
             <translation>所有幻灯片的颜色</translation>
         </message>
         <message>
-            <source>▶ Present</source>
-            <translation>▶ 放映</translation>
+            <source>Present</source>
+            <translation>放映</translation>
         </message>
         <message>
             <source>Slide show from the start (F5); Shift+F5 from this slide</source>
@@ -26284,6 +28509,40 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
             <source>Banner text:</source>
             <translation>横幅文本:</translation>
         </message>
+        <message>
+            <source>The numbers are already in order.</source>
+            <translation>编号已经是连续的。</translation>
+        </message>
+        <message>
+            <source>Every numbered list counts 1, 2, 3 without gaps.</source>
+            <translation>所有编号列表都按 1、2、3 连续编号。</translation>
+        </message>
+        <message>
+            <source>Line %1: the list starts at %2</source>
+            <translation>第 %1 行：列表从 %2 开始</translation>
+        </message>
+        <message>
+            <source>Line %1: %2 where %3 belongs</source>
+            <translation>第 %1 行：应为 %3，实为 %2</translation>
+        </message>
+        <message numerus="yes">
+            <source>…and %n more</source>
+            <translation>
+                <numerusform>…另外 %n 项</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Numbered Items: Renumber fixes them.</source>
+            <translation>编号项目：重新编号可修正。</translation>
+        </message>
+        <message>
+            <source>Style: 1.  1)  (1)  a.  A.  i.  I.  가.  ①  1번</source>
+            <translation>样式：1.  1)  (1)  a.  A.  i.  I.  가.  ①  1번</translation>
+        </message>
+        <message>
+            <source>Type one of the styles shown, for example (1) or 가.</source>
+            <translation>请输入所示样式之一，例如 (1) 或 가.</translation>
+        </message>
     </context>
     <context>
         <name>ThemeColors</name>
@@ -26573,6 +28832,42 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
         <message>
             <source>Tip: add an alpha channel (#RRGGBBAA) to make surfaces see-through.</source>
             <translation>提示：添加 Alpha 通道 (#RRGGBBAA) 可让表面半透明。</translation>
+        </message>
+        <message>
+            <source>Syntax colors per language</source>
+            <translation>按语言设置语法颜色</translation>
+        </message>
+        <message>
+            <source>Give one language its own colors; the colors above stay for every other language.</source>
+            <translation>为某一种语言单独设置颜色；上面的颜色仍用于其他所有语言。</translation>
+        </message>
+        <message>
+            <source>Only for this language</source>
+            <translation>仅用于此语言</translation>
+        </message>
+        <message>
+            <source>The general color; click to give this language its own</source>
+            <translation>通用颜色；点击可为此语言单独设置</translation>
+        </message>
+        <message>
+            <source>Use the general color again</source>
+            <translation>恢复使用通用颜色</translation>
+        </message>
+        <message>
+            <source>Color</source>
+            <translation>颜色</translation>
+        </message>
+        <message>
+            <source>Language pack</source>
+            <translation>语言包</translation>
+        </message>
+        <message>
+            <source>Change any text of RYTE's interface in your language. Your wording is kept apart from RYTE's translation, so updates never overwrite it.</source>
+            <translation>可以用你的语言修改 RYTE 界面中的任何文字。你的措辞与 RYTE 的翻译分开保存，更新不会覆盖它。</translation>
+        </message>
+        <message>
+            <source>Edit Texts…</source>
+            <translation>编辑文本…</translation>
         </message>
         <message>
             <source>Shape</source>
@@ -27470,6 +29765,185 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
         </message>
     </context>
     <context>
+        <name>VectorEditor</name>
+        <message>
+            <source>Draw Path</source>
+            <translation>绘制路径</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>删除</translation>
+        </message>
+        <message>
+            <source>Shift-click to select two or more shapes first</source>
+            <translation>请先按 Shift 单击选中两个或更多图形</translation>
+        </message>
+        <message>
+            <source>Combine Shapes</source>
+            <translation>组合图形</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>对齐</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>移动</translation>
+        </message>
+        <message>
+            <source>Edit Nodes</source>
+            <translation>编辑节点</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>保存 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Select: click a shape, drag it or its nodes and handles (V)</source>
+            <translation>选择：单击图形，拖动图形或其节点和手柄 (V)</translation>
+        </message>
+        <message>
+            <source>Pen: click for corners, drag for curves, click the first node to close; Enter finishes (P)</source>
+            <translation>钢笔：单击为角点，拖动为曲线，单击第一个节点闭合，Enter 结束 (P)</translation>
+        </message>
+        <message>
+            <source>Delete the selected node, or the shape when no node is selected (Delete)</source>
+            <translation>删除所选节点；未选节点时删除图形 (Delete)</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>撤销 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>重做 (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>填充</translation>
+        </message>
+        <message>
+            <source>Stroke</source>
+            <translation>描边</translation>
+        </message>
+        <message>
+            <source>Fill…</source>
+            <translation>填充…</translation>
+        </message>
+        <message>
+            <source>Fill colour of the selected shape</source>
+            <translation>所选图形的填充颜色</translation>
+        </message>
+        <message>
+            <source>No Fill</source>
+            <translation>无填充</translation>
+        </message>
+        <message>
+            <source>Remove the fill of the selected shape</source>
+            <translation>移除所选图形的填充</translation>
+        </message>
+        <message>
+            <source>Stroke…</source>
+            <translation>描边…</translation>
+        </message>
+        <message>
+            <source>Outline colour of the selected shape, and of new pen paths</source>
+            <translation>所选图形及新钢笔路径的描边颜色</translation>
+        </message>
+        <message>
+            <source>Outline width of the selected shape</source>
+            <translation>所选图形的描边宽度</translation>
+        </message>
+        <message>
+            <source>Combine</source>
+            <translation>组合</translation>
+        </message>
+        <message>
+            <source>Join the shapes picked with Shift-click into one</source>
+            <translation>将按 Shift 单击选中的图形合并为一个</translation>
+        </message>
+        <message>
+            <source>Unite</source>
+            <translation>合并</translation>
+        </message>
+        <message>
+            <source>Subtract Front from Back</source>
+            <translation>从后面减去前面</translation>
+        </message>
+        <message>
+            <source>Keep Overlap</source>
+            <translation>保留重叠部分</translation>
+        </message>
+        <message>
+            <source>Line up the selected shapes; one shape lines up with the page</source>
+            <translation>对齐所选图形；只有一个时与页面对齐</translation>
+        </message>
+        <message>
+            <source>Left Edges</source>
+            <translation>左边</translation>
+        </message>
+        <message>
+            <source>Horizontal Centres</source>
+            <translation>水平居中</translation>
+        </message>
+        <message>
+            <source>Right Edges</source>
+            <translation>右边</translation>
+        </message>
+        <message>
+            <source>Top Edges</source>
+            <translation>顶边</translation>
+        </message>
+        <message>
+            <source>Vertical Centres</source>
+            <translation>垂直居中</translation>
+        </message>
+        <message>
+            <source>Bottom Edges</source>
+            <translation>底边</translation>
+        </message>
+        <message>
+            <source>Fit the drawing in the window</source>
+            <translation>使绘图适应窗口</translation>
+        </message>
+        <message>
+            <source>%1 is not an SVG file this editor can read</source>
+            <translation>%1 不是此编辑器能读取的 SVG 文件</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>无法写入 %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n shapes</source>
+            <translation>
+                <numerusform>%n 个图形</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n selected</source>
+            <translation>
+                <numerusform>已选 %n 项</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>selected: %1</source>
+            <translation>已选：%1</translation>
+        </message>
+        <message>
+            <source>node %1</source>
+            <translation>节点 %1</translation>
+        </message>
+        <message>
+            <source>Change by Script</source>
+            <translation>脚本更改</translation>
+        </message>
+    </context>
+    <context>
         <name>VideoEditor</name>
         <message>
             <source>Track</source>
@@ -27516,12 +29990,12 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
             <translation>后退一帧 (←)</translation>
         </message>
         <message>
-            <source>▶ Play</source>
-            <translation>▶ 播放</translation>
-        </message>
-        <message>
             <source>Render a quick preview from the playhead and play it</source>
             <translation>从播放头渲染快速预览并播放</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>播放</translation>
         </message>
         <message>
             <source>One frame forward (→)</source>

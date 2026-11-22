@@ -15,6 +15,8 @@
 #include "debug/DebugPanel.h"
 #include "debug/DebugToolbar.h"
 #include "editor/CodeEditor.h"
+#include "editor/CodeScreenshot.h"
+#include "theme/LanguagePackEditor.h"
 #include "editor/CodeEditorTab.h"
 #include "editor/ImageViewer.h"
 #include "editor/Languages.h"
@@ -35,6 +37,7 @@
 #include "ui/Animations.h"
 #include "ui/Backdrop.h"
 #include "ui/CommandPalette.h"
+#include "ui/PackageDialog.h"
 #include "ui/DropOverlay.h"
 #include "ui/EditorGroup.h"
 #include "ui/EditorSplitter.h"
@@ -286,6 +289,10 @@ void MainWindow::buildMenus()
 	addCommand(preferences, QT_TR_NOOP("Open Keyboard Shortcuts"), QKeySequence(tr("Ctrl+K, Ctrl+S")), [this] { openKeybindings(); }, QStringLiteral("settings"));
 	addCommand(preferences, QT_TR_NOOP("Open Keyboard Shortcuts (JSON)"), QKeySequence(), [this] { openFile(Keybindings::filePath()); }, QStringLiteral("settings"));
 	addCommand(preferences, QT_TR_NOOP("Theme Studio"), QKeySequence(tr("Ctrl+K, Ctrl+T")), [this] { openThemeStudio(); }, QStringLiteral("palette"));
+	addCommand(preferences, QT_TR_NOOP("Preferences: Edit Language Pack…"), QKeySequence(), [this] {
+		LanguagePackEditor dialog(this);
+		dialog.exec();
+	}, QStringLiteral("globe"));
 	file->addSeparator();
 	QAction *quit = addCommand(file, QT_TR_NOOP("Exit"), QKeySequence::Quit, [this] { close(); });
 	quit->setMenuRole(QAction::QuitRole);
@@ -337,6 +344,13 @@ void MainWindow::buildMenus()
 		showSidePanel(SearchPanelIndex);
 		m_search->focusReplace();
 	}, QStringLiteral("search"));
+	edit->addSeparator();
+	addCommand(edit, QT_TR_NOOP("Mosaic Selection"), QKeySequence(), withEditor([](CodeEditor *e) { e->toggleMosaic(); }), QStringLiteral("eye-off"));
+	addCommand(edit, QT_TR_NOOP("Remove All Mosaics"), QKeySequence(), withEditor([](CodeEditor *e) { e->clearMosaics(); }));
+	addCommand(edit, QT_TR_NOOP("Code Screenshot…"), QKeySequence(), withEditor([this](CodeEditor *e) {
+		CodeScreenshot::Dialog dialog(e, this);
+		dialog.exec();
+	}), QStringLiteral("camera"));
 	edit->addSeparator();
 	addEditorCommand(edit, QT_TR_NOOP("Toggle Line Comment"), "Ctrl+/", withEditor([](CodeEditor *e) { e->toggleLineComment(); }));
 	addEditorCommand(edit, QT_TR_NOOP("Toggle Block Comment"), "Shift+Alt+A", withEditor([](CodeEditor *e) { e->toggleBlockComment(); }));
@@ -675,6 +689,18 @@ void MainWindow::buildMenus()
 	addCommand(run, QT_TR_NOOP("Debug Console"), QKeySequence(tr("Ctrl+Shift+Y")), [this] { showBottomTab(DebugConsoleTab); }, QStringLiteral("bug"));
 	run->addSeparator();
 	// tasks.json's default build/test task wins over the detected build system.
+	addCommand(run, QT_TR_NOOP("Package Program as App or Installer…"), QKeySequence(), [this] {
+		const QString current = currentTab() ? currentTab()->filePath() : QString();
+		PackageDialog::open(this, QFileInfo(current).isExecutable() ? current : QString());
+	}, QStringLiteral("package"));
+	addCommand(run, QT_TR_NOOP("Java: Gradle or Maven Tasks…"), QKeySequence(), [this] { gradleOrMavenTasks(); }, QStringLiteral("build"));
+	addCommand(run, QT_TR_NOOP("Java: Show Dependency Tree"), QKeySequence(), [this] {
+		const bool maven = QFileInfo::exists(QDir(m_root).filePath(QStringLiteral("pom.xml")));
+		if (m_root.isEmpty()) {
+			return;
+		}
+		runInTerminal(maven ? QStringLiteral("mvn dependency:tree") : ProjectTools::gradleCommand(m_root) + QStringLiteral(" dependencies --console=plain"), m_root);
+	}, QStringLiteral("list-tree"));
 	addCommand(run, QT_TR_NOOP("Build Project"), QKeySequence(tr("Ctrl+Shift+B")), [this] {
 		if (!runDefaultTask(QStringLiteral("build"))) {
 			runProject(int(ProjectTools::Action::Build));

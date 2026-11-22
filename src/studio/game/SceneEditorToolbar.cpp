@@ -25,7 +25,7 @@ void SceneEditor::buildToolbar()
 	EditorKit::button(bar, tr("Save"), tr("Save (Ctrl+S)"), [this] { save(); });
 	EditorKit::button(bar, tr("Export HTML5…"), tr("A web page with the game, the engine and every asset in one file"), [this] { exportGame(); });
 	bar->addSeparator();
-	EditorKit::button(bar, tr("▶ Play Game"), tr("Run the game here (F5); Esc stops"), [this] { play(); });
+	EditorKit::setThemeIcon(EditorKit::button(bar, tr("Play Game"), tr("Run the game here (F5); Esc stops"), [this] { play(); }), QStringLiteral("play"), tr("Play Game"));
 	EditorKit::button(bar, tr("■ Stop"), tr("Stop and go back to editing"), [this] { stop(); });
 	bar->addSeparator();
 	QMenu *add = EditorKit::menuButton(bar, tr("Add"), tr("Objects to place in the scene"));

@@ -308,7 +308,7 @@ void AiChatPanel::buildPermissionsMenu(QMenu *menu)
 {
 	const QList<QPair<AiPermissions::Kind, QString>> kinds { { AiPermissions::Kind::WriteFile, tr("Write files") },
 		{ AiPermissions::Kind::EditFile, tr("Edit files") }, { AiPermissions::Kind::DeleteFile, tr("Delete files") },
-		{ AiPermissions::Kind::RunCommand, tr("Run commands") } };
+		{ AiPermissions::Kind::RunCommand, tr("Run commands") }, { AiPermissions::Kind::RunRemote, tr("Run commands on SSH hosts") } };
 	const QList<QPair<AiPermissions::Mode, QString>> modes { { AiPermissions::Mode::Ask, tr("Ask every time") },
 		{ AiPermissions::Mode::Auto, tr("Let RYTE judge the risk") }, { AiPermissions::Mode::Allow, tr("Allow all") } };
 	for (const auto &kind : kinds) {

@@ -31,7 +31,7 @@ public:
 	void reloadTheme(int firstLine = 0, int lastLine = -1);
 
 	// Theme built from the RYTE theme's syntax colors (cached until the theme changes).
-	static KSyntaxHighlighting::Theme currentTheme();
+	static KSyntaxHighlighting::Theme currentTheme(const QString &languageId = QString()); // with the theme's colors for that language
 
 	// Bracket pair colorization: (), [] and {} colored by nesting depth.
 	void setBracketPairColors(bool enabled);
@@ -81,7 +81,7 @@ private:
 	QHash<int, QList<InlayGap>> m_gaps;
 	void rehighlightLines(const QSet<int> &lines);
 	void recolorSlice();
-	static QByteArray themeKey();
+	static QByteArray themeKey(const QString &languageId = QString());
 	QByteArray m_themeKey;
 	int m_recolorNext = -1; // next line still showing the previous theme's colors
 	QTimer m_recolorTimer;

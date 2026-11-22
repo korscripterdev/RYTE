@@ -55,7 +55,7 @@ void SceneEditor::refreshInspector()
 	m_script->setPlainText(e.value(QStringLiteral("components")).toObject().value(QStringLiteral("script")).toString());
 	m_script->setEnabled(!e.isEmpty());
 	if (e.isEmpty()) {
-		auto *hint = new QLabel(tr("Pick an object in the scene or the list.\nAdd ▸ puts new ones in; ▶ Play Game tries it."), m_inspector);
+		auto *hint = new QLabel(tr("Pick an object in the scene or the list.\nAdd puts new ones in; Play Game tries it."), m_inspector);
 		hint->setObjectName(QStringLiteral("Muted"));
 		hint->setWordWrap(true);
 		m_form->addRow(hint);
@@ -145,7 +145,8 @@ void SceneEditor::refreshInspector()
 		h->setContentsMargins(0, 6, 0, 0);
 		auto *title = new QLabel(QStringLiteral("<b>%1</b>").arg((kind.label.isEmpty() ? type : kind.label).toHtmlEscaped()), row);
 		auto *remove = new QToolButton(row);
-		remove->setText(QStringLiteral("✕"));
+		EditorKit::setThemeIcon(remove, QStringLiteral("close"));
+		remove->setToolTip(tr("Remove"));
 		remove->setAutoRaise(true);
 		h->addWidget(title, 1);
 		h->addWidget(remove);

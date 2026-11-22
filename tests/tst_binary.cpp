@@ -1,3 +1,4 @@
+#include "osdev/OsDev.h"
 #include "reverse/BinaryFile.h"
 #include "reverse/Decompiler.h"
 #include "reverse/Disassembler.h"
@@ -75,6 +76,114 @@ class TestBinary : public QObject
 	Q_OBJECT
 
 private slots:
+
+	// A flat Multiboot 1 image with address fields: prints "OK" on COM1 and halts (also booted in QEMU by hand).
+	static QByteArray tinyKernel()
+	{
+		QByteArray d;
+		const auto put = [&d](quint32 v) { d.append(reinterpret_cast<const char *>(&v), 4); };
+		const quint32 magic = 0x1BADB002, flags = 0x00010000, base = 0x100000;
+		put(magic);
+		put(flags);
+		put(quint32(-(qint64(magic) + flags)));
+		put(base);      // header_addr
+		put(base);      // load_addr
+		put(0);         // load_end_addr: the whole file
+		put(0);         // bss_end_addr
+		put(base + 32); // entry_addr: right after this header
+		d.append(QByteArray::fromHex("66baf803" "b04f" "ee" "b04b" "ee" "b00a" "ee" "f4" "ebfd"));
+		return d;
+	}
+
+	void osdevMultiboot()
+	{
+		OsDev::MultibootReport r = OsDev::checkMultiboot(tinyKernel());
+		QCOMPARE(r.version, 1);
+		QCOMPARE(r.offset, 0);
+		QVERIFY(r.checksumOk);
+		QVERIFY2(r.problems.isEmpty(), qPrintable(r.problems.join(QLatin1Char('\n'))));
+		QByteArray broken = tinyKernel();
+		broken[8] = char(broken[8] + 1);
+		r = OsDev::checkMultiboot(broken);
+		QVERIFY(!r.checksumOk && !r.problems.isEmpty());
+		// Multiboot 2: header, a framebuffer tag, the end tag.
+		QByteArray m2(64, '\0');
+		const auto put32 = [&m2](int at, quint32 v) { memcpy(m2.data() + at, &v, 4); };
+		const auto put16 = [&m2](int at, quint16 v) { memcpy(m2.data() + at, &v, 2); };
+		put32(16 + 0, 0xE85250D6);
+		put32(16 + 4, 0);
+		put32(16 + 8, 16 + 24 + 8);
+		put32(16 + 12, quint32(-(qint64(0xE85250D6) + 0 + 48)));
+		put16(32, 5); put16(34, 0); put32(36, 20); put32(40, 1024); put32(44, 768); put32(48, 32);
+		put16(56, 0); put16(58, 0); put32(60, 8);
+		r = OsDev::checkMultiboot(m2);
+		QCOMPARE(r.version, 2);
+		QCOMPARE(r.offset, 16);
+		QVERIFY(r.checksumOk);
+		QVERIFY2(r.problems.isEmpty(), qPrintable(r.problems.join(QLatin1Char('\n'))));
+		QVERIFY(r.facts.join(QLatin1Char('|')).contains(QStringLiteral("1024×768×32")));
+		put32(60, 0); // no end tag any more
+		r = OsDev::checkMultiboot(m2);
+		QVERIFY(!r.problems.isEmpty());
+		QVERIFY(!OsDev::checkMultiboot(QByteArray(100, 'x')).problems.isEmpty());
+	}
+
+	void osdevDescriptors()
+	{
+		OsDev::Descriptor d = OsDev::decodeGdt(0x00cf9a000000ffffULL);
+		QVERIFY(d.present);
+		QCOMPARE(d.base, 0ULL);
+		QCOMPARE(d.limit, 0xFFFFFFFFULL);
+		QVERIFY(d.flags.contains(QStringLiteral("readable")) && d.flags.contains(QStringLiteral("32-bit")) && d.flags.contains(QStringLiteral("4 KiB granularity")));
+		QCOMPARE(d.kind, QStringLiteral("Code segment"));
+		QVERIFY(OsDev::decodeGdt(0x00cf92000000ffffULL).flags.contains(QStringLiteral("writable")));
+		QVERIFY(OsDev::decodeGdt(0x00af9a000000ffffULL).flags.contains(QStringLiteral("64-bit (long mode)")));
+		QCOMPARE(OsDev::decodeGdt(0x00cff2000000ffffULL).dpl, 3);
+		QCOMPARE(OsDev::decodeGdt(0).kind, QStringLiteral("Null descriptor"));
+		d = OsDev::decodeGdt(0x0000891234560067ULL);
+		QCOMPARE(d.kind, QStringLiteral("TSS (available)"));
+		QCOMPARE(d.base, 0x123456ULL);
+		QCOMPARE(d.limit, 0x67ULL);
+		// IDT: a 32-bit interrupt gate to 0x00101234 through selector 0x08…
+		const quint64 low32 = (0x0010ULL << 48) | (0x8EULL << 40) | (0x0008ULL << 16) | 0x1234;
+		d = OsDev::decodeIdt(low32, 0, false);
+		QCOMPARE(d.offset, 0x00101234ULL);
+		QCOMPARE(d.selector, quint16(8));
+		QCOMPARE(d.kind, QStringLiteral("32-bit interrupt gate"));
+		// …and a 64-bit trap gate for user mode with IST 1.
+		const quint64 low64 = (0x8000ULL << 48) | (0xEFULL << 40) | (1ULL << 32) | (0x0008ULL << 16) | 0x1234;
+		d = OsDev::decodeIdt(low64, 0xffffffffULL, true);
+		QCOMPARE(d.offset, 0xffffffff80001234ULL);
+		QCOMPARE(d.ist, 1);
+		QCOMPARE(d.dpl, 3);
+		QCOMPARE(d.kind, QStringLiteral("64-bit trap gate"));
+		// The three ways entries are written.
+		QCOMPARE(OsDev::parseEntries(QStringLiteral("dq 0x00cf9a000000ffff, 0x00cf92000000ffff")), (QList<quint64> { 0x00cf9a000000ffffULL, 0x00cf92000000ffffULL }));
+		QCOMPARE(OsDev::parseEntries(QStringLiteral("dw 0xffff, 0x0000, 0x9a00, 0x00cf")), QList<quint64> { 0x00cf9a000000ffffULL });
+		QCOMPARE(OsDev::parseEntries(QStringLiteral("ff ff 00 00 00 9a cf 00")), QList<quint64> { 0x00cf9a000000ffffULL });
+		QVERIFY(OsDev::describe(OsDev::decodeGdt(0x00cf9a000000ffffULL), false).contains(QStringLiteral("4 GiB")));
+	}
+
+	void osdevQemuAndDebugger()
+	{
+		OsDev::QemuOptions o;
+		o.kernel = QStringLiteral("/k/kernel.elf");
+		o.disk = QStringLiteral("/d/a,b.img");
+		o.waitForDebugger = true;
+		o.extra = QStringLiteral("-d guest_errors");
+		const QStringList a = OsDev::qemuArgs(o);
+		QVERIFY(a.join(QLatin1Char(' ')).contains(QStringLiteral("-kernel /k/kernel.elf")));
+		QVERIFY(a.contains(QStringLiteral("file=/d/a,,b.img,format=raw")));
+		QVERIFY(a.contains(QStringLiteral("-s")) && a.contains(QStringLiteral("-S")) && a.contains(QStringLiteral("guest_errors")));
+		QCOMPARE(OsDev::qemuBinary(QStringLiteral("x86_64")), QStringLiteral("qemu-system-x86_64"));
+		QStringList g = OsDev::debuggerCommand(QStringLiteral("gdb"), QStringLiteral("kernel.elf"), 1234, { QStringLiteral("kernel.c:42") });
+		QVERIFY(g.contains(QStringLiteral("target remote localhost:1234")) && g.contains(QStringLiteral("break kernel.c:42")));
+		g = OsDev::debuggerCommand(QStringLiteral("/usr/bin/lldb"), QStringLiteral("kernel.elf"), 1234, { QStringLiteral("/src/kernel.c:42") });
+		QVERIFY(g.contains(QStringLiteral("gdb-remote 1234")) && g.contains(QStringLiteral("breakpoint set --file /src/kernel.c --line 42")));
+		const auto files = OsDev::kernelTemplate(QStringLiteral("MyOS"));
+		QCOMPARE(files.size(), 6);
+		QVERIFY(files.at(1).second.contains("Hello from MyOS!"));
+	}
 	void sniff()
 	{
 		QVERIFY(BinaryFile::sniff(QByteArray("\x7f" "ELF\x02\x01", 6)));

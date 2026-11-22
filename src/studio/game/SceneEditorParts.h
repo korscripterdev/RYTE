@@ -55,6 +55,7 @@ struct Field {
 	enum Type { Number, Text, Bool, Color, Choice, Image, Sound } type = Number;
 	QVariant def;
 	QStringList options;
+	QString hint; // Text: shown greyed in the empty box and as a tooltip
 };
 
 struct Kind {
@@ -65,7 +66,7 @@ struct Kind {
 
 inline QString tr(const char *s)
 {
-	return QCoreApplication::translate("SceneEditor", s);
+	return QCoreApplication::translate("SceneParts", s); // the context lupdate gives this namespace
 }
 
 inline QList<Kind> components()
@@ -80,7 +81,9 @@ inline QList<Kind> components()
 			{ { QStringLiteral("image"), tr("Picture"), Field::Image, QString() }, { QStringLiteral("width"), tr("Width"), Field::Number, 48 },
 				{ QStringLiteral("height"), tr("Height"), Field::Number, 48 }, { QStringLiteral("flipX"), tr("Mirror"), Field::Bool, false },
 				{ QStringLiteral("frames.cols"), tr("Sheet columns"), Field::Number, 1 }, { QStringLiteral("frames.rows"), tr("Sheet rows"), Field::Number, 1 },
-				{ QStringLiteral("frames.fps"), tr("Animation fps"), Field::Number, 8 } } },
+				{ QStringLiteral("frames.fps"), tr("Animation fps"), Field::Number, 8 },
+				{ QStringLiteral("frames.clips"), tr("Animations"), Field::Text, QString(), {}, tr("idle 0-3, run 4-9@12, jump 10-12 once") },
+				{ QStringLiteral("frames.play"), tr("Start animation"), Field::Text, QString() } } },
 		{ QStringLiteral("text"), tr("Text"),
 			{ { QStringLiteral("text"), tr("Text ({score} shows a variable)"), Field::Text, QStringLiteral("Text") }, { QStringLiteral("size"), tr("Size"), Field::Number, 28 },
 				{ QStringLiteral("color"), tr("Colour"), Field::Color, QStringLiteral("#ffffff") },
@@ -96,6 +99,17 @@ inline QList<Kind> components()
 				{ QStringLiteral("width"), tr("Width"), Field::Number, 48 }, { QStringLiteral("height"), tr("Height"), Field::Number, 48 },
 				{ QStringLiteral("radius"), tr("Radius"), Field::Number, 24 }, { QStringLiteral("offsetX"), tr("Offset X"), Field::Number, 0 },
 				{ QStringLiteral("offsetY"), tr("Offset Y"), Field::Number, 0 }, { QStringLiteral("trigger"), tr("Trigger (no push)"), Field::Bool, false } } },
+		{ QStringLiteral("tilemap"), tr("Tilemap"),
+			{ { QStringLiteral("map"), tr("Map"), Field::Text, QStringLiteral("########|#......#|########"), {}, tr("rows split by |; . or space is empty") },
+				{ QStringLiteral("tileSize"), tr("Tile size"), Field::Number, 32 },
+				{ QStringLiteral("colors"), tr("Colours"), Field::Text, QStringLiteral("#:#6b4f3a"), {}, tr("#:#6b4f3a =:#2e8b57") },
+				{ QStringLiteral("solid"), tr("Solid tiles"), Field::Text, QStringLiteral("#"), {}, tr("characters that block, like #=") } } },
+		{ QStringLiteral("particles"), tr("Particles"),
+			{ { QStringLiteral("rate"), tr("Per second"), Field::Number, 20 }, { QStringLiteral("life"), tr("Life (seconds)"), Field::Number, 1 },
+				{ QStringLiteral("speed"), tr("Speed"), Field::Number, 120 }, { QStringLiteral("angle"), tr("Direction (degrees, -90 = up)"), Field::Number, -90 },
+				{ QStringLiteral("spread"), tr("Spread (degrees)"), Field::Number, 360 }, { QStringLiteral("gravity"), tr("Gravity"), Field::Number, 0 },
+				{ QStringLiteral("size"), tr("Size"), Field::Number, 6 }, { QStringLiteral("color"), tr("Colour"), Field::Color, QStringLiteral("#ffcc33") },
+				{ QStringLiteral("fade"), tr("Fade out"), Field::Bool, true }, { QStringLiteral("emitting"), tr("Emit all the time"), Field::Bool, true } } },
 		{ QStringLiteral("camera"), tr("Camera"),
 			{ { QStringLiteral("follow"), tr("Follow this"), Field::Bool, true }, { QStringLiteral("zoom"), tr("Zoom"), Field::Number, 1 },
 				{ QStringLiteral("smooth"), tr("Smoothing"), Field::Number, 0.15 } } },
@@ -138,6 +152,12 @@ inline QList<Kind> actionKinds()
 		{ QStringLiteral("show"), tr("Show"), { target } },
 		{ QStringLiteral("hide"), tr("Hide"), { target } },
 		{ QStringLiteral("setText"), tr("Set text"), { target, { QStringLiteral("text"), tr("Text ({score} for variables)"), Field::Text, QString() } } },
+		{ QStringLiteral("playMusic"), tr("Play music"), { { QStringLiteral("sound"), tr("Sound"), Field::Sound, QString() }, { QStringLiteral("volume"), tr("Volume (0-1)"), Field::Text, QStringLiteral("1") },
+			{ QStringLiteral("loop"), tr("Loop"), Field::Bool, true } } },
+		{ QStringLiteral("stopMusic"), tr("Stop music"), {} },
+		{ QStringLiteral("setMusicVolume"), tr("Set music volume"), { { QStringLiteral("volume"), tr("Volume (0-1)"), Field::Text, QStringLiteral("0.5") } } },
+		{ QStringLiteral("burst"), tr("Burst of particles"), { target, { QStringLiteral("count"), tr("How many"), Field::Text, QStringLiteral("20") } } },
+		{ QStringLiteral("playAnim"), tr("Play animation"), { target, { QStringLiteral("name"), tr("Animation name"), Field::Text, QStringLiteral("run") } } },
 		{ QStringLiteral("playSound"), tr("Play sound"), { { QStringLiteral("sound"), tr("Sound"), Field::Sound, QString() } } },
 		{ QStringLiteral("changeScene"), tr("Go to scene"), { { QStringLiteral("scene"), tr("Scene file name"), Field::Text, QString() } } },
 		{ QStringLiteral("restart"), tr("Restart the scene"), {} },
@@ -198,6 +218,8 @@ inline void addFields(QFormLayout *form, QWidget *owner, const QList<Field> &fie
 		}
 		case Field::Text: {
 			auto *e = new QLineEdit(cur.isString() ? cur.toString() : f.def.toString(), owner);
+			e->setPlaceholderText(f.hint);
+			e->setToolTip(f.hint);
 			QObject::connect(e, &QLineEdit::editingFinished, owner, [e, f, commit] { commit(f.key, e->text()); });
 			form->addRow(f.label, e);
 			break;
@@ -292,7 +314,7 @@ public:
 	explicit GameSceneView(SceneEditor *editor) : QWidget(editor), m_editor(editor)
 	{
 		setFocusPolicy(Qt::StrongFocus);
-		setMinimumSize(320, 200);
+		setMinimumSize(160, 120); // small enough that the tree and the inspector beside it still fit
 		setMouseTracking(true);
 	}
 	QPointF pan;	  // world offset of the editor's camera from the scene centre

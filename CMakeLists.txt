@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(RYTE
-	VERSION 0.25.0
+	VERSION 0.26.0
 	DESCRIPTION "RYTE - a fast, native code editor"
 	LANGUAGES C CXX)
 
@@ -244,6 +244,13 @@ qt_add_resources(ryte "ryte_help"
 	PREFIX "/help"
 	BASE ${CMAKE_CURRENT_SOURCE_DIR}/resources/help
 	FILES ${RYTE_HELP})
+
+# RYTE's own translations as tables, for editing the language pack (Theme Studio › Language pack).
+file(GLOB RYTE_STRING_TABLES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/translations/strings/*.json)
+qt_add_resources(ryte "ryte_string_tables" BIG_RESOURCES
+	PREFIX "/i18n-strings"
+	BASE ${CMAKE_CURRENT_SOURCE_DIR}/translations/strings
+	FILES ${RYTE_STRING_TABLES})
 
 # Dev Studio's game engine runtime (JavaScript): run in RYTE and in exported HTML5 games.
 file(GLOB RYTE_ENGINE_FILES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/resources/engine/*)
@@ -597,19 +604,25 @@ qt_add_translations(TARGETS ryte
 	LUPDATE_OPTIONS -no-obsolete -locations none)
 
 # Qt's own strings (standard dialogs and buttons) for every shipped language.
+# Qt says where it installed them (Homebrew: share/qt/translations); the old guess stays as a fallback.
 get_filename_component(RYTE_QT_PREFIX "${Qt6_DIR}/../../.." ABSOLUTE)
+set(RYTE_QT_TRANSLATIONS "${RYTE_QT_PREFIX}/translations")
+if(DEFINED QT6_INSTALL_PREFIX AND DEFINED QT6_INSTALL_TRANSLATIONS AND EXISTS "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_TRANSLATIONS}")
+	set(RYTE_QT_TRANSLATIONS "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_TRANSLATIONS}")
+endif()
 set(RYTE_QT_QM_FILES)
 foreach(ts ${RYTE_TS_FILES})
 	get_filename_component(ts_name ${ts} NAME_WE)
 	string(REPLACE "ryte_" "" lang ${ts_name})
-	if(EXISTS "${RYTE_QT_PREFIX}/translations/qtbase_${lang}.qm")
-		list(APPEND RYTE_QT_QM_FILES "${RYTE_QT_PREFIX}/translations/qtbase_${lang}.qm")
+	if(EXISTS "${RYTE_QT_TRANSLATIONS}/qtbase_${lang}.qm")
+		list(APPEND RYTE_QT_QM_FILES "${RYTE_QT_TRANSLATIONS}/qtbase_${lang}.qm")
 	endif()
 endforeach()
+message(STATUS "Qt translations: ${RYTE_QT_TRANSLATIONS} (${RYTE_QT_QM_FILES})")
 if(RYTE_QT_QM_FILES)
 	qt_add_resources(ryte "qt_translations"
 		PREFIX "/i18n"
-		BASE "${RYTE_QT_PREFIX}/translations"
+		BASE "${RYTE_QT_TRANSLATIONS}"
 		FILES ${RYTE_QT_QM_FILES})
 endif()
 

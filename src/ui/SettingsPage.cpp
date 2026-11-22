@@ -1,4 +1,5 @@
 #include "ui/SettingsPage.h"
+#include "ui/FlowLayout.h"
 
 #include "ai/AiClient.h"
 #include "core/Hangul.h"
@@ -39,6 +40,14 @@
 namespace {
 
 constexpr int kControlWidth = 380;
+
+// Up to kControlWidth, narrower in a narrow window (a fixed width pushed the page into a sideways scroll).
+void fitWidth(QWidget *w)
+{
+	w->setMinimumWidth(160);
+	w->setMaximumWidth(kControlWidth);
+	w->setSizePolicy(QSizePolicy::Expanding, w->sizePolicy().verticalPolicy());
+}
 
 } // namespace
 
@@ -242,21 +251,25 @@ void SettingsPage::buildRows(QVBoxLayout *layout)
 		auto *key = new QLabel(def.key, w);
 		key->setObjectName(QStringLiteral("Muted"));
 		key->setTextInteractionFlags(Qt::TextSelectableByMouse);
-		top->addWidget(modified);
-		top->addWidget(name);
-		top->addWidget(key);
+		// Name, key and badges wrap, so a long key never widens the page past the window.
+		auto *label = new QWidget(w);
+		auto *labelFlow = new FlowLayout(label, 6, 2);
+		labelFlow->setContentsMargins(0, 0, 0, 0);
+		labelFlow->addWidget(modified);
+		labelFlow->addWidget(name);
+		labelFlow->addWidget(key);
 		if (def.perLanguage) {
 			auto *badge = new QLabel(tr("per language"), w);
 			badge->setObjectName(QStringLiteral("Muted"));
 			badge->setToolTip(tr("Can be overridden for a single language with the scope selector."));
-			top->addWidget(badge);
+			labelFlow->addWidget(badge);
 		}
 		if (def.restart) {
 			auto *badge = new QLabel(tr("requires restart"), w);
 			badge->setStyleSheet(QStringLiteral("color: %1;").arg(t.color("warning").name()));
-			top->addWidget(badge);
+			labelFlow->addWidget(badge);
 		}
-		top->addStretch();
+		top->addWidget(label, 1);
 		auto *where = new QToolButton(w);
 		where->setIcon(RYTE_THEME.icon(QStringLiteral("eye")));
 		where->setToolTip(tr("Where is this used? Shows the part of the window this setting changes."));
@@ -287,7 +300,7 @@ void SettingsPage::buildRows(QVBoxLayout *layout)
 		QWidget *control = createControl(stored);
 		stored.control = control;
 		auto *controlRow = new QHBoxLayout;
-		controlRow->addWidget(control);
+		controlRow->addWidget(control, 1);
 		controlRow->addStretch();
 		v->addLayout(controlRow);
 		layout->addWidget(w);
@@ -335,7 +348,7 @@ QWidget *SettingsPage::createControl(Row &row)
 	if (def->type == QLatin1String("json")) {
 		// Objects and arrays (extension settings): edited as JSON text.
 		auto *edit = new QPlainTextEdit;
-		edit->setFixedWidth(kControlWidth);
+		fitWidth(edit);
 		edit->setFixedHeight(qMax(72, edit->fontMetrics().lineSpacing() * 5 + 12));
 		edit->setFont(RYTE_THEME.editorFont());
 		auto *timer = new QTimer(edit);
@@ -413,7 +426,7 @@ QWidget *SettingsPage::createControl(Row &row)
 		static const QStringList families = QFontDatabase::families();
 		combo->addItem(QString());
 		combo->addItems(families);
-		combo->setFixedWidth(kControlWidth);
+		fitWidth(combo);
 		combo->lineEdit()->setPlaceholderText(tr("Default"));
 		connect(combo->lineEdit(), &QLineEdit::editingFinished, this, [commit, combo] { commit(combo->currentText().trimmed()); });
 		connect(combo, &QComboBox::activated, this, [commit, combo] { commit(combo->currentText().trimmed()); });
@@ -459,7 +472,7 @@ QWidget *SettingsPage::createControl(Row &row)
 		// One row per entry, edited in place, with a remove button, like VS Code's list settings.
 		auto *box = new QFrame;
 		box->setObjectName(QStringLiteral("ListEditor"));
-		box->setFixedWidth(kControlWidth);
+		fitWidth(box);
 		auto *v = new QVBoxLayout(box);
 		v->setContentsMargins(4, 4, 4, 4);
 		v->setSpacing(1);
@@ -521,7 +534,7 @@ QWidget *SettingsPage::createControl(Row &row)
 	}
 	// string
 	auto *edit = new QLineEdit;
-	edit->setFixedWidth(kControlWidth);
+	fitWidth(edit);
 	if (def->secret) {
 		edit->setEchoMode(QLineEdit::PasswordEchoOnEdit);
 	}

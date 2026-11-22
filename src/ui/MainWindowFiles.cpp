@@ -18,6 +18,7 @@
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QSaveFile>
+#include <QStandardPaths>
 
 namespace {
 
@@ -158,6 +159,12 @@ void MainWindow::offerFolderOf(const QString &path)
 		return;
 	}
 	const QString folder = QFileInfo(path).absolutePath();
+	// Copies RYTE made itself (a remote file, a file from inside an archive) live in the temporary
+	// folder: adding that folder to the workspace is never what the user wants.
+	const QString temp = QDir(QStandardPaths::writableLocation(QStandardPaths::TempLocation)).canonicalPath();
+	if (!temp.isEmpty() && QFileInfo(folder).canonicalFilePath().startsWith(temp + QLatin1Char('/'))) {
+		return;
+	}
 	for (const QString &root : Workspace::paths()) {
 		if (QDir::cleanPath(path).startsWith(QDir::cleanPath(root) + QLatin1Char('/'))) {
 			return;

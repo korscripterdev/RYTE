@@ -25,8 +25,8 @@ void DrawingEditor::buildToolbar()
 	EditorKit::button(bar, tr("Save"), tr("Save (Ctrl+S)"), [this] { save(); });
 	EditorKit::button(bar, tr("Export"), tr("DXF, DWG, SVG, PNG or PDF"), [this] { exportAs(); });
 	bar->addSeparator();
-	EditorKit::button(bar, QStringLiteral("↶"), tr("Undo (Ctrl+Z)"), [this] { m_undo->undo(); });
-	EditorKit::button(bar, QStringLiteral("↷"), tr("Redo (Ctrl+Y)"), [this] { m_undo->redo(); });
+	EditorKit::iconButton(bar, QStringLiteral("undo"), tr("Undo (Ctrl+Z)"), [this] { m_undo->undo(); });
+	EditorKit::iconButton(bar, QStringLiteral("redo"), tr("Redo (Ctrl+Y)"), [this] { m_undo->redo(); });
 	bar->addSeparator();
 	using T = CadCanvas::Tool;
 	const QList<QPair<T, QString>> tools { { T::Select, tr("Select") }, { T::Line, tr("Line") }, { T::Polyline, tr("Polyline") }, { T::Rect, tr("Rectangle") },

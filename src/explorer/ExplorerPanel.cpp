@@ -1,4 +1,8 @@
 #include "explorer/ExplorerPanel.h"
+#include "ui/ArchiveViewer.h"
+#include "ui/FileActions.h"
+#include "ui/PackageDialog.h"
+#include "core/Archives.h"
 #include "explorer/TreeScreenshot.h"
 #include "theme/FileIconTheme.h"
 
@@ -30,6 +34,7 @@
 #include <QMenu>
 #include <QMimeData>
 #include <QRegularExpression>
+#include <QFileDialog>
 #include <QMessageBox>
 #include <QProcess>
 #include <QPushButton>
@@ -1069,11 +1074,56 @@ void ExplorerPanel::showContextMenu(Root *root, const QPoint &pos)
 	}
 	menu.addAction(tr("Copy Path"), this, [path] { QApplication::clipboard()->setText(QDir::toNativeSeparators(path)); });
 	menu.addAction(tr("Copy Relative Path"), this, [rootPath, path] { QApplication::clipboard()->setText(QDir(rootPath).relativeFilePath(path)); });
+	if (index.isValid() && Archives::isArchive(path) && QFileInfo(path).isFile()) {
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("download")), tr("Extract Here"), this, [this, path] {
+			QString error;
+			const QString folder = QDir(QFileInfo(path).absolutePath()).filePath(Archives::baseName(path));
+			if (!ArchiveViewer::extractWithPrompt(this, path, folder, {}, &error) && !error.isEmpty()) {
+				QMessageBox::warning(this, tr("Extract Here"), error);
+			}
+		});
+		menu.addAction(tr("Extract To…"), this, [this, path] {
+			const QString folder = QFileDialog::getExistingDirectory(this, tr("Extract To"), QFileInfo(path).absolutePath());
+			QString error;
+			if (!folder.isEmpty() && !ArchiveViewer::extractWithPrompt(this, path, QDir(folder).filePath(Archives::baseName(path)), {}, &error) && !error.isEmpty()) {
+				QMessageBox::warning(this, tr("Extract To"), error);
+			}
+		});
+	}
+	if (index.isValid()) {
+		const QStringList sel = selectedPaths(root);
+		const QStringList inputs = sel.contains(path) ? sel : QStringList { path };
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("package")), inputs.size() > 1 ? tr("Compress %n Items…", nullptr, int(inputs.size())) : tr("Compress…"), this,
+			[this, inputs] { ArchiveViewer::compressDialog(this, inputs); });
+	}
+	if (index.isValid() && (Languages::isAudioFile(path) || Languages::isVideoFile(path) || QFileInfo(path).isDir())) {
+		const QStringList sel = selectedPaths(root);
+		const QStringList inputs = sel.contains(path) ? sel : QStringList { path };
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("repeat")), QFileInfo(path).isDir() ? tr("Convert Sound and Video Files…") : tr("Convert…"), this,
+			[this, inputs] { emit convertMediaRequested(inputs); });
+	}
+	if (index.isValid() && (QFileInfo(path).isDir() || QFileInfo(path).isExecutable() || path.endsWith(QLatin1String(".exe"), Qt::CaseInsensitive))) {
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("package")), tr("Package as App or Installer…"), this, [this, path] { PackageDialog::open(this, path); });
+	}
+	if (index.isValid() && path.endsWith(QLatin1String(".svg"), Qt::CaseInsensitive)) {
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("pen")), tr("Edit in Vector Editor"), this, [this, path] { emit vectorEditRequested(path); });
+	}
+	if (index.isValid() && path.endsWith(QLatin1String(".apk"), Qt::CaseInsensitive)) {
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("package")), tr("Decode APK (apktool)"), this, [this, path] { emit apktoolRequested(path); });
+	} else if (index.isValid() && QFileInfo::exists(QDir(path).filePath(QStringLiteral("apktool.yml")))) {
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("package")), tr("Build APK (apktool)"), this, [this, path] { emit apktoolRequested(path); });
+	}
+	if (FileActions::isRunnable(path)) {
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("play")), tr("Run"), this, [this, path] { FileActions::run(this, path); });
+	}
 	if (QFileInfo(path).isFile()) {
 		menu.addAction(tr("Copy File Contents"), this, [this, path] { emit copyContentsRequested(path); });
 		menu.addAction(RYTE_THEME.icon(QStringLiteral("folder-open")), tr("Open with Default Application"), this, [path] {
 			QDesktopServices::openUrl(QUrl::fromLocalFile(path));
 		});
+	}
+	if (index.isValid()) {
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("external")), tr("Open With…"), this, [this, path] { FileActions::openWith(this, path); });
 	}
 #ifdef Q_OS_MACOS
 	menu.addAction(tr("Reveal in Finder"), this, [path] { QProcess::startDetached(QStringLiteral("open"), { QStringLiteral("-R"), path }); });

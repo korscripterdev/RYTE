@@ -235,6 +235,8 @@ S("ai.permissions.deleteFile", "enum", "ask", "Permission: Delete Files", "Wheth
   options=[("ask", "Ask every time"), ("auto", "Let RYTE judge the risk"), ("allow", "Allow all")])
 S("ai.permissions.runCommand", "enum", "ask", "Permission: Run Commands", "Whether the AI chat asks before running a command. Let RYTE judge runs read-only, build and test commands (git status, ls, cmake --build, npm test …) and asks for everything else; commands cannot be undone.",
   options=[("ask", "Ask every time"), ("auto", "Let RYTE judge the risk"), ("allow", "Allow all")])
+S("ai.permissions.ssh", "enum", "ask", "Permission: Run Commands on SSH Hosts", "Whether the AI chat asks before running a command on one of your SSH hosts (Tools › Remote Machines). Every connection is shown in the chat. Let RYTE judge runs read-only commands (ls, cat, df, systemctl status …) and asks for everything else; remote commands cannot be undone.",
+  options=[("ask", "Ask every time"), ("auto", "Let RYTE judge the risk"), ("allow", "Allow all")])
 S("ai.chat.commandTimeout", "int", 600, "Command Time Limit", "Seconds a command the AI runs may take before it is stopped.", min=10, max=86400)
 S("ai.chat.saveHistory", "bool", True, "Save Chat History", "Keep chats in RYTE's data folder so they can be reopened from the history.")
 S("ai.skills.folders", "list", [], "Extra Skill Folders", "More folders with skills (each skill a folder with SKILL.md). The workspace's .claude/skills and .ryte/skills, ~/.claude/skills and RYTE's own skills folder are always read.")
@@ -642,6 +644,7 @@ S("extensions.autoReload", "bool", True, "Reload Development Extensions", "Reloa
 S("extensions.developmentFolders", "list", [], "Development Folders", "Extension folders loaded from source (extensions you are writing). One folder per line.")
 S("extensions.allowWorkspaceExtensions", "bool", False, "Workspace Extensions", "Load extensions from the .ryte/extensions folder of the open workspace. Only turn this on for projects you trust.")
 S("extensions.confirmPermissions", "bool", True, "Ask Before Granting Permissions", "Ask before an extension uses the network, runs programs or touches files outside the workspace. Off grants the permissions an extension declares.")
+S("extensions.fullAccess", "bool", False, "Full Access for Extensions", "Let every installed extension use the network, run programs and read or write any file without asking. Only for extensions you fully trust: a harmful one could do anything your account can.")
 
 # ---------------------------------------------------------------------------
 category("Python")

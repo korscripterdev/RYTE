@@ -35,11 +35,13 @@ screen (a HUD) instead of in the world.
 | component | fields |
 |---|---|
 | `shape` | `type` (`rect`, `circle`), `width`, `height` or `radius`, `color`, `round` |
-| `sprite` | `image` (asset name), `width`, `height`, `color` (tint), `flipX`, `frames` (a sheet: `cols`, `rows`, `count`, `fps`, `playing`) |
+| `sprite` | `image` (asset name), `width`, `height`, `color` (tint), `flipX`, `frames` (a sheet: `cols`, `rows`, `count`, `fps`, `playing`; named clips in `clips` — `"idle 0-3, run 4-9@12, jump 10-12 once"`, frame numbers left to right, `@fps` optional, `once` stops on the last frame — and the clip in `play`) |
 | `text` | `text` (`{score}` shows a variable), `size`, `color`, `align` |
 | `body` | `type` (`dynamic` — falls and is pushed; `static` — solid; `kinematic` — moves by its speed only), `bounce`, `friction`, `gravityScale`, `drag`, `maxSpeed` |
 | `collider` | `type` (`box`, `circle`), `width`, `height` or `radius`, `trigger` (reports, does not block) |
 | `camera` | `follow`, `zoom`, `smooth` (0–1) |
+| `tilemap` | `map` (rows of characters split by new lines or `\|`; `.` and space are empty; the entity is the top-left corner), `tileSize`, `colors` (`"#:#6b4f3a =:#2e8b57"`), `solid` (characters that block, default `#`; collisions report the tilemap entity) |
+| `particles` | `rate` (per second), `life` (seconds), `speed`, `angle` (degrees, 0 = right, -90 = up), `spread`, `gravity`, `size`, `color`, `fade`, `emitting`, `max`, `offsetX`, `offsetY` |
 | `behaviors` | ready-made behaviours, below |
 | `events` | no-code events, below |
 | `script` | JavaScript, below |
@@ -81,6 +83,11 @@ be expressions):
 | `spawn` | `template`, `x`, `y`, `vx`, `vy` |
 | `destroy`, `show`, `hide` | — |
 | `setText` | `text` (`{score}` works) |
+| `playAnim` | `name` (a clip of the sprite's `clips`; asking for the clip already playing keeps it going) |
+| `burst` | `count` (particles at once from the target's `particles`) |
+| `playMusic` | `sound`, `volume` (0–1), `loop` (default true); one track at a time |
+| `stopMusic` | — |
+| `setMusicVolume` | `volume` (0–1) |
 | `playSound` | `sound` |
 | `changeScene` / `restart` | `scene` (another `.ryscene` of the folder) / — |
 | `log` | `text` |
@@ -99,7 +106,7 @@ function onClick(self, game) { }
 
 `game` offers `vars`, `time`, `width`, `height`, `camera`, `mouse`, `find(name)` (by name), `findAll(tag)`,
 `spawn(template, x, y)`, `destroy(entity)`, `key(k)` (held), `keyPressed(k)` (this frame),
-`playSound(name)`, `changeScene(name)`, `log(text)`. An entity has `x`, `y`, `vx`, `vy`,
+`playSound(name)`, `playMusic(name, loop, volume)`, `stopMusic()`, `setMusicVolume(v)`, `emit(entity, count)`, `changeScene(name)`, `log(text)`. An entity has `x`, `y`, `vx`, `vy`,
 `rotation`, `visible`, `tags`, `grounded`, `state` (free for your data) and `components`.
 Errors appear in the editor's status line and the game keeps running.
 

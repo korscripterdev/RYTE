@@ -1,4 +1,6 @@
 #include "testing/TestingPanel.h"
+#include "project/ProjectTools.h"
+#include "testing/JUnit.h"
 
 #include "core/Env.h"
 #include "python/PythonEnv.h"
@@ -256,6 +258,8 @@ void TestingPanel::scanFiles()
 		} else if (jsFile.match(name).hasMatch()) {
 			const QString package = nearest(path, QStringLiteral("package.json"), m_root);
 			framework = package.isEmpty() ? QString() : jsRunner(package);
+		} else if (JUnit::isTestSource(path) && JUnit::moduleOf(path, m_root).tool != JUnit::Tool::None) {
+			framework = QStringLiteral("junit");
 		}
 		if (framework.isEmpty()) {
 			continue;
@@ -274,6 +278,12 @@ void TestingPanel::scanFiles()
 			m_tests.insert(key, Test { framework, path, testName, id, line, Unknown, QString() });
 			m_order << key;
 		};
+		if (framework == QLatin1String("junit")) {
+			for (const JUnit::Found &f : JUnit::scan(lines.join(QLatin1Char('\n')), path.endsWith(QLatin1String(".kt")))) {
+				add(f.method, f.className + QLatin1Char('#') + f.method, f.line);
+			}
+			continue;
+		}
 		QString cls;
 		bool rustTestNext = false;
 		for (int i = 0; i < lines.size(); ++i) {
@@ -511,6 +521,8 @@ QList<TestingPanel::Job> TestingPanel::jobsFor(const QStringList &keys)
 			folder = nearest(t.file, QStringLiteral("package.json"), m_root);
 		} else if (t.framework == QLatin1String("ctest")) {
 			folder = t.file;
+		} else if (t.framework == QLatin1String("junit")) {
+			folder = JUnit::moduleOf(t.file, m_root).dir;
 		}
 		groups[t.framework + QLatin1Char('\n') + folder] << key;
 	}
@@ -560,6 +572,15 @@ QList<TestingPanel::Job> TestingPanel::jobsFor(const QStringList &keys)
 					job.arguments << QStringLiteral("-t") << QStringLiteral("(%1)").arg(names.join(QLatin1Char('|')));
 				}
 			}
+		} else if (framework == QLatin1String("junit")) {
+			const JUnit::Module module = JUnit::moduleOf(m_tests.value(groupKeys.first()).file, m_root);
+			QString gradle = ProjectTools::gradleCommand(module.runDir);
+			if (gradle.startsWith(QLatin1String("./")) || gradle.startsWith(QLatin1String("gradlew"))) {
+				gradle = QDir(module.runDir).filePath(gradle.section(QLatin1Char('/'), -1)); // the wrapper, by full path
+			}
+			job.folder = module.runDir;
+			job.moduleDir = module.dir;
+			job.arguments = JUnit::command(module, gradle, everything ? QStringList() : ids, &job.program);
 		} else if (framework == QLatin1String("ctest")) {
 			job.program = QStringLiteral("ctest");
 			job.arguments = { QStringLiteral("--output-on-failure") };
@@ -613,6 +634,7 @@ void TestingPanel::startNext()
 		return;
 	}
 	m_current = m_queue.takeFirst();
+	m_current.started = QDateTime::currentDateTime();
 	m_currentOutput.clear();
 	m_stop->setEnabled(true);
 	auto *proc = new QProcess(this);
@@ -709,7 +731,21 @@ void TestingPanel::parseOutput(const Job &job, const QString &output)
 			}
 		}
 	}
-	const QString tail = output.right(4000);
+	QString tail = output.right(4000);
+	if (job.framework == QLatin1String("junit")) {
+		// The build tool's output is long; the XML reports say exactly what passed.
+		JUnit::Module module;
+		module.dir = job.moduleDir;
+		module.tool = QFileInfo::exists(QDir(job.moduleDir).filePath(QStringLiteral("pom.xml"))) ? JUnit::Tool::Maven : JUnit::Tool::Gradle;
+		QString failures;
+		const QHash<QString, JUnit::Result> junit = JUnit::readReports(module, job.started, &failures);
+		for (auto it = junit.constBegin(); it != junit.constEnd(); ++it) {
+			results.insert(it.key(), it.value() == JUnit::Result::Passed ? Passed : it.value() == JUnit::Result::Failed ? Failed : Skipped);
+		}
+		if (!failures.isEmpty()) {
+			tail = failures.right(4000);
+		}
+	}
 	for (const QString &key : job.tests) {
 		const Test &t = m_tests.value(key);
 		const QString lookup = job.framework == QLatin1String("pytest") ? QDir(m_root).relativeFilePath(t.file) + QStringLiteral("::") + t.name : t.name;

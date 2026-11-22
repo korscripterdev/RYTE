@@ -9,6 +9,7 @@
 #include "editor/TextTools.h"
 #include "explorer/SearchPanel.h"
 #include "git/GitService.h"
+#include "theme/ThemeManager.h"
 #include "ui/CommandPalette.h"
 
 #include <QApplication>
@@ -136,6 +137,8 @@ void MainWindow::buildToolsMenu(QMenuBar *bar)
 		};
 	};
 	QMenu *tools = bar->addMenu(tr("T&ools"));
+	setupOsDev(tools->addMenu(RYTE_THEME.icon(QStringLiteral("cpu")), tr("OS Dev")));
+	setupRemote(tools->addMenu(RYTE_THEME.icon(QStringLiteral("globe")), tr("Remote Machines")));
 
 	// Text tools, grouped as TextTools::menus() says.
 	QHash<QString, QMenu *> submenus;

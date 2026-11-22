@@ -658,9 +658,12 @@ QToolButton::menu-arrow { image: url(:/icons/chevron-muted.svg); width: 10px; he
 
 	// Inputs.
 	qss += QStringLiteral(R"(
-QLineEdit, QPlainTextEdit#Input, QTextEdit#Input, QSpinBox, QDoubleSpinBox, QComboBox {
+QLineEdit, QPlainTextEdit#Input, QTextEdit#Input, QSpinBox, QDoubleSpinBox, QComboBox, QDateEdit, QTimeEdit, QDateTimeEdit, QKeySequenceEdit {
 	background: %1; border: %2 solid %3; border-radius: %4; padding: 5px 8px; }
-QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QComboBox:focus, QPlainTextEdit#Input:focus, QTextEdit#Input:focus { border-color: %5; }
+QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QComboBox:focus, QPlainTextEdit#Input:focus, QTextEdit#Input:focus,
+QDateEdit:focus, QTimeEdit:focus, QDateTimeEdit:focus, QKeySequenceEdit:focus { border-color: %5; }
+QProgressBar { background: %1; border: %2 solid %3; border-radius: %4; text-align: center; }
+QProgressBar::chunk { background: %5; border-radius: %4; }
 QComboBox::drop-down { border: none; width: 20px; }
 QComboBox QAbstractItemView { background: %6; border: %2 solid %3; border-radius: %4; padding: 4px; }
 QSpinBox::up-button, QSpinBox::down-button, QDoubleSpinBox::up-button, QDoubleSpinBox::down-button { width: 0; border: none; }

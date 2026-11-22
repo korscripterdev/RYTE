@@ -2,11 +2,16 @@
 // Switching moves to that Studio's last tab; nothing is closed or reloaded, so every editor keeps
 // its state. The Studio follows the active tab.
 #include "ui/MainWindow.h"
+#include "media/MediaConverter.h"
+#include "ui/FileActions.h"
 
 #include "editor/EditorTab.h"
 #include "editor/Languages.h"
 #include "ai/AiChatPanel.h"
+#include "android/Adb.h"
 #include "android/AndroidPanel.h"
+#include "ai/AiCli.h"
+#include "core/Env.h"
 #include "office/viewers/Viewers.h"
 #include "media/audio/WaveformView.h"
 #include "office/document/DocumentEditor.h"
@@ -20,12 +25,14 @@
 #include "studio/pixel/PixelEditor.h"
 #include "studio/home/StudioHome.h"
 #include "studio/ui/UiDesigner.h"
+#include "studio/vector/VectorEditor.h"
 #include "ui/Toast.h"
 
 #include <QCoreApplication>
 #include <QDir>
 #include <QDesktopServices>
 #include <QProcess>
+#include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QInputDialog>
@@ -190,6 +197,34 @@ void MainWindow::buildStudioCommands(QMenu *view)
 			notify(tr("Open a UI design first"), Toast::Warning);
 		}
 	}, QStringLiteral("file-code"));
+	addCommand(studios, QT_TR_NOOP("Designer Studio: Edit SVG in Vector Editor…"), QKeySequence(), [this] {
+		QString path = currentTab() ? currentTab()->filePath() : QString();
+		if (!path.endsWith(QLatin1String(".svg"), Qt::CaseInsensitive)) {
+			path = QFileDialog::getOpenFileName(this, tr("Edit SVG"), m_root, tr("SVG images (*.svg)"));
+		}
+		if (!path.isEmpty()) {
+			openVectorEditor(path);
+		}
+	}, QStringLiteral("pen"));
+	addCommand(studios, QT_TR_NOOP("Designer Studio: New Vector Drawing…"), QKeySequence(), [this] {
+		const QString path = QFileDialog::getSaveFileName(this, tr("New Vector Drawing"), QDir(m_root.isEmpty() ? QDir::homePath() : m_root).filePath(tr("Drawing.svg")),
+			tr("SVG images (*.svg)"));
+		if (path.isEmpty()) {
+			return;
+		}
+		QFile f(path);
+		if (!f.open(QIODevice::WriteOnly)
+			|| f.write("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"600\" viewBox=\"0 0 800 600\">\n</svg>\n") < 0) {
+			notify(tr("Could not create %1: %2").arg(QFileInfo(path).fileName(), f.errorString()), Toast::Error);
+			return;
+		}
+		f.close();
+		openVectorEditor(path);
+	}, QStringLiteral("pen"));
+	addCommand(studios, QT_TR_NOOP("Designer Studio: Convert Audio or Video…"), QKeySequence(), [this] {
+		const QString current = currentTab() ? currentTab()->filePath() : QString();
+		openMediaConverter(MediaConvert::isMedia(current) ? QStringList { current } : QStringList());
+	}, QStringLiteral("repeat"));
 	addCommand(studios, QT_TR_NOOP("Designer Studio: Show Waveform"), QKeySequence(), [this] {
 		// The sound on screen, or one to choose.
 		QString path = currentTab() && Languages::isAudioFile(currentTab()->filePath()) ? currentTab()->filePath() : QString();
@@ -209,6 +244,18 @@ void MainWindow::buildStudioCommands(QMenu *view)
 			MediaTools::trimDialog(this, path);
 		}
 	}, QStringLiteral("music"));
+	addCommand(studios, QT_TR_NOOP("Android: Decode APK (apktool)…"), QKeySequence(), [this] {
+		const QString apk = QFileDialog::getOpenFileName(this, tr("Decode APK"), m_root, tr("Android app (*.apk)"));
+		if (!apk.isEmpty()) {
+			runApktool(apk);
+		}
+	}, QStringLiteral("package"));
+	addCommand(studios, QT_TR_NOOP("Android: Build APK from Decoded Folder (apktool)…"), QKeySequence(), [this] {
+		const QString dir = QFileDialog::getExistingDirectory(this, tr("Build APK"), m_root);
+		if (!dir.isEmpty()) {
+			runApktool(dir);
+		}
+	}, QStringLiteral("package"));
 	addCommand(studios, QT_TR_NOOP("Android: Devices and Logcat"), QKeySequence(), [this] {
 		for (EditorTab *tab : allTabs()) {
 			if (qobject_cast<AndroidPanel *>(tab)) {
@@ -335,4 +382,73 @@ void MainWindow::updateStudioButtons()
 	if (m_aiPanel) {
 		m_aiPanel->setStudio(studio);
 	}
+}
+
+void MainWindow::openMediaConverter(const QStringList &files)
+{
+	// One converter tab: more files join the list.
+	for (EditorTab *tab : allTabs()) {
+		if (auto *converter = qobject_cast<MediaConverterTab *>(tab)) {
+			converter->addFiles(files);
+			if (QTabWidget *g = groupOf(converter)) {
+				setActiveGroup(g);
+				g->setCurrentWidget(converter);
+			}
+			return;
+		}
+	}
+	auto *converter = new MediaConverterTab(m_activeGroup);
+	connect(converter, &MediaConverterTab::revealRequested, this, [](const QString &path) { FileActions::reveal(path); });
+	converter->addFiles(files);
+	addTab(converter);
+}
+
+// apktool: an .apk is decoded next to itself; a decoded folder (apktool.yml) is built into dist/, then
+// aligned and signed with the debug key when the SDK build-tools and ~/.android/debug.keystore exist.
+void MainWindow::runApktool(const QString &path)
+{
+	const QString apktool = Env::findTool(QStringLiteral("apktool"));
+	if (apktool.isEmpty()) {
+		notify(tr("apktool is not installed (brew install apktool, or apktool.org)"), Toast::Warning);
+		return;
+	}
+	const bool windows = Env::isWindows();
+	const QFileInfo fi(path);
+	if (fi.isFile()) {
+		const QString out = QDir(fi.absolutePath()).filePath(fi.completeBaseName());
+		runInTerminal(AiCli::shellCommand(apktool, { QStringLiteral("d"), QStringLiteral("-f"), fi.absoluteFilePath(), QStringLiteral("-o"), out }, windows), fi.absolutePath());
+		return;
+	}
+	if (!QFileInfo::exists(QDir(path).filePath(QStringLiteral("apktool.yml")))) {
+		notify(tr("This folder was not made by apktool (no apktool.yml)"), Toast::Warning);
+		return;
+	}
+	const QString name = QDir(path).dirName();
+	const QString unsignedApk = QDir(path).filePath(QStringLiteral("dist/%1-unsigned.apk").arg(name));
+	QString command = AiCli::shellCommand(apktool, { QStringLiteral("b"), path, QStringLiteral("-o"), unsignedApk }, windows);
+	const QString zipalign = Adb::findBuildTool(QStringLiteral("zipalign"));
+	const QString apksigner = Adb::findBuildTool(QStringLiteral("apksigner"));
+	const QString keystore = QDir::homePath() + QStringLiteral("/.android/debug.keystore");
+	if (!zipalign.isEmpty() && !apksigner.isEmpty() && QFileInfo::exists(keystore)) {
+		const QString signedApk = QDir(path).filePath(QStringLiteral("dist/%1.apk").arg(name));
+		command += QStringLiteral(" && ") + AiCli::shellCommand(zipalign, { QStringLiteral("-f"), QStringLiteral("-p"), QStringLiteral("4"), unsignedApk, signedApk }, windows)
+			+ QStringLiteral(" && ") + AiCli::shellCommand(apksigner, { QStringLiteral("sign"), QStringLiteral("--ks"), keystore, QStringLiteral("--ks-pass"), QStringLiteral("pass:android"), signedApk }, windows);
+	} else {
+		notify(tr("The APK will not be signed: Android SDK build-tools (zipalign, apksigner) and a debug keystore are needed to install it"), Toast::Info);
+	}
+	runInTerminal(command, path);
+}
+
+void MainWindow::openVectorEditor(const QString &path)
+{
+	const QString abs = QFileInfo(path).absoluteFilePath();
+	for (EditorTab *tab : allTabs()) {
+		if (qobject_cast<VectorEditor *>(tab) && QFileInfo(tab->filePath()).absoluteFilePath() == abs) {
+			if (QTabWidget *g = groupOf(tab)) {
+				g->setCurrentWidget(tab);
+			}
+			return;
+		}
+	}
+	addTab(new VectorEditor(abs, m_activeGroup));
 }

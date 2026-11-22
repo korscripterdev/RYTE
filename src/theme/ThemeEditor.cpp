@@ -1,4 +1,8 @@
 #include "theme/ThemeEditor.h"
+#include "ui/FlowLayout.h"
+#include "theme/LanguagePackEditor.h"
+#include <QColorDialog>
+#include "editor/Languages.h"
 
 #include "editor/CodeEditor.h"
 #include "theme/ThemeManager.h"
@@ -131,8 +135,7 @@ ThemeEditor::ThemeEditor(QWidget *parent)
 	root->addWidget(title);
 	root->addWidget(subtitle);
 
-	auto *bar = new QHBoxLayout;
-	bar->setSpacing(6);
+	auto *bar = new FlowLayout(nullptr, 6, 6); // wraps instead of cutting the labels short in a narrow window
 	m_themes = new QComboBox(this);
 	m_themes->setMinimumWidth(220);
 	auto *newButton = new QPushButton(RYTE_THEME.icon(QStringLiteral("plus")), tr("New"), this);
@@ -146,7 +149,6 @@ ThemeEditor::ThemeEditor(QWidget *parent)
 	bar->addWidget(newButton);
 	bar->addWidget(saveButton);
 	bar->addWidget(revertButton);
-	bar->addStretch();
 	bar->addWidget(importButton);
 	bar->addWidget(exportButton);
 	bar->addWidget(deleteButton);
@@ -374,6 +376,101 @@ void ThemeEditor::rebuildForm()
 			grid->addWidget(colorRow(keys.at(i).key, QCoreApplication::translate("ThemeColors", keys.at(i).label.toUtf8().constData())), i / 2, i % 2);
 		}
 		static_cast<QVBoxLayout *>(card->layout())->addLayout(grid);
+	}
+
+	// Syntax colors for one language
+	{
+		auto *card = section(layout, tr("Syntax colors per language"),
+			tr("Give one language its own colors; the colors above stay for every other language."));
+		auto *l = static_cast<QVBoxLayout *>(card->layout());
+		auto *pick = new QComboBox(card);
+		for (const LanguageDef *lang : Languages::all()) {
+			pick->addItem(lang->name + (m_working.languageColors.contains(lang->id) ? QStringLiteral("  •") : QString()), lang->id);
+		}
+		const int remembered = pick->findData(m_languageForColors);
+		pick->setCurrentIndex(remembered >= 0 ? remembered : qMax(0, pick->findData(QStringLiteral("python"))));
+		l->addWidget(pick);
+		auto *grid = new QGridLayout;
+		grid->setHorizontalSpacing(24);
+		grid->setVerticalSpacing(4);
+		l->addLayout(grid);
+		QList<ThemeColorKey> syntaxKeys;
+		for (const ThemeColorKey &k : Theme::colorKeys()) {
+			if (k.key.startsWith(QLatin1String("syntax"))) {
+				syntaxKeys << k;
+			}
+		}
+		const auto swatch = [](const QColor &c) {
+			QPixmap pm(18, 18);
+			pm.fill(Qt::transparent);
+			QPainter p(&pm);
+			p.setRenderHint(QPainter::Antialiasing);
+			p.setPen(QColor(128, 128, 128, 140));
+			p.setBrush(c);
+			p.drawRoundedRect(QRectF(0.5, 0.5, 17, 17), 4, 4);
+			return QIcon(pm);
+		};
+		auto fill = std::make_shared<std::function<void()>>();
+		*fill = [this, pick, grid, syntaxKeys, swatch, fill] {
+			while (QLayoutItem *item = grid->takeAt(0)) {
+				delete item->widget();
+				delete item;
+			}
+			const QString id = pick->currentData().toString();
+			m_languageForColors = id;
+			for (int i = 0; i < syntaxKeys.size(); ++i) {
+				const QString key = syntaxKeys.at(i).key;
+				const bool own = m_working.languageColors.value(id).contains(key);
+				auto *row = new QWidget;
+				auto *h = new QHBoxLayout(row);
+				h->setContentsMargins(0, 0, 0, 0);
+				auto *button = new QToolButton(row);
+				button->setIcon(swatch(m_working.syntaxColor(key, id)));
+				button->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+				button->setText(QCoreApplication::translate("ThemeColors", syntaxKeys.at(i).label.toUtf8().constData()));
+				button->setToolTip(own ? tr("Only for this language") : tr("The general color; click to give this language its own"));
+				button->setAutoRaise(true);
+				auto *reset = new QToolButton(row);
+				reset->setIcon(RYTE_THEME.icon(QStringLiteral("undo")));
+				reset->setToolTip(tr("Use the general color again"));
+				reset->setAutoRaise(true);
+				reset->setVisible(own);
+				h->addWidget(button);
+				h->addWidget(reset);
+				h->addStretch(1);
+				grid->addWidget(row, i / 2, i % 2);
+				connect(button, &QToolButton::clicked, this, [this, id, key, fill] {
+					const QColor c = QColorDialog::getColor(m_working.syntaxColor(key, id), this, tr("Color"), QColorDialog::ShowAlphaChannel);
+					if (c.isValid()) {
+						m_working.languageColors[id][key] = c;
+						changed();
+						QTimer::singleShot(0, this, [fill] { (*fill)(); });
+					}
+				});
+				connect(reset, &QToolButton::clicked, this, [this, id, key, fill] {
+					m_working.languageColors[id].remove(key);
+					if (m_working.languageColors.value(id).isEmpty()) {
+						m_working.languageColors.remove(id);
+					}
+					changed();
+					QTimer::singleShot(0, this, [fill] { (*fill)(); });
+				});
+			}
+		};
+		connect(pick, &QComboBox::currentIndexChanged, this, [fill] { (*fill)(); });
+		(*fill)();
+	}
+
+	// Language pack
+	{
+		auto *card = section(layout, tr("Language pack"), tr("Change any text of RYTE's interface in your language. Your wording is kept apart from RYTE's translation, so updates never overwrite it."));
+		auto *edit = new QPushButton(tr("Edit Texts…"), card);
+		edit->setSizePolicy(QSizePolicy::Maximum, QSizePolicy::Fixed);
+		static_cast<QVBoxLayout *>(card->layout())->addWidget(edit);
+		connect(edit, &QPushButton::clicked, this, [this] {
+			LanguagePackEditor dialog(this);
+			dialog.exec();
+		});
 	}
 
 	// Shape

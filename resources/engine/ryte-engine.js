@@ -9,6 +9,38 @@
 
 	function clone(v) { return JSON.parse(JSON.stringify(v)); }
 	function num(v, d) { return typeof v === 'number' && isFinite(v) ? v : d; }
+	// Named clips of a sprite sheet: "idle 0-3, run 4-9@12, jump 10-12 once" → { idle: { from, to, fps, loop } }.
+	function clips(frames) {
+		var text = typeof frames.clips === 'string' ? frames.clips : '';
+		if (frames._clipsText === text) return frames._clips;
+		var out = {};
+		text.split(',').forEach(function (part) {
+			var m = /^\s*([\w-]+)\s+(\d+)(?:\s*-\s*(\d+))?(?:\s*@\s*(\d+(?:\.\d+)?))?(\s+once)?\s*$/.exec(part);
+			if (m) out[m[1]] = { from: +m[2], to: m[3] !== undefined ? +m[3] : +m[2], fps: m[4] !== undefined ? +m[4] : num(frames.fps, 8), loop: !m[5] };
+		});
+		Object.defineProperty(frames, '_clipsText', { value: text, writable: true, configurable: true });
+		Object.defineProperty(frames, '_clips', { value: out, writable: true, configurable: true });
+		return out;
+	}
+	// Tilemap: `map` rows of characters, split by new lines or | (top-left at the entity), `colors` "#:#6b4f3a =:#2e8b57", `solid` the characters that block.
+	function tileInfo(tm) {
+		var key = [tm.map, tm.colors, tm.solid, tm.tileSize].join('\u0001');
+		if (tm._key === key) return tm._info;
+		var colors = {};
+		String(tm.colors || '').split(/\s+/).forEach(function (pair) { var i = pair.indexOf(':'); if (i > 0) colors[pair.slice(0, i)] = pair.slice(i + 1); });
+		var rows = String(tm.map || '').split(/\r?\n|\|/), tiles = [], size = Math.max(1, num(tm.tileSize, 32)), solid = String(tm.solid === undefined ? '#' : tm.solid);
+		for (var r = 0; r < rows.length; r++) {
+			for (var c = 0; c < rows[r].length; c++) {
+				var ch = rows[r][c];
+				if (ch === ' ' || ch === '.') continue;
+				tiles.push({ col: c, row: r, ch: ch, color: colors[ch] || '#808080', solid: solid.indexOf(ch) >= 0 });
+			}
+		}
+		var info = { size: size, tiles: tiles };
+		Object.defineProperty(tm, '_key', { value: key, writable: true, configurable: true });
+		Object.defineProperty(tm, '_info', { value: info, writable: true, configurable: true });
+		return info;
+	}
 	function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
 	// ---- Expressions for no-code events ----------------------------------------------------
@@ -159,6 +191,20 @@
 		if (this.host.log) this.host.log('info', parts.join(' '));
 	};
 	Game.prototype.playSound = function (name) { if (this.host.playSound) this.host.playSound(String(name)); };
+	Game.prototype.playMusic = function (name, loop, volume) { if (this.host.playMusic) this.host.playMusic(String(name), loop !== false, clamp(num(volume, 1), 0, 1)); };
+	Game.prototype.stopMusic = function () { if (this.host.stopMusic) this.host.stopMusic(); };
+	Game.prototype.setMusicVolume = function (v) { if (this.host.setMusicVolume) this.host.setMusicVolume(clamp(num(v, 1), 0, 1)); };
+	// Particles start at the entity and fly on their own: `angle` (degrees, 0 = right, -90 = up) ± `spread` / 2.
+	Game.prototype.emit = function (e, count) {
+		var pc = e.components.particles;
+		if (!pc) return;
+		e.particles = e.particles || [];
+		var max = Math.max(1, num(pc.max, 500));
+		for (var i = 0; i < count && e.particles.length < max; i++) {
+			var a = (num(pc.angle, -90) + (Math.random() - 0.5) * num(pc.spread, 360)) * Math.PI / 180, sp = num(pc.speed, 120) * (0.5 + Math.random() * 0.5);
+			e.particles.push({ x: e.x + num(pc.offsetX, 0), y: e.y + num(pc.offsetY, 0), vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, age: 0 });
+		}
+	};
 	Game.prototype.changeScene = function (name) { this.pendingScene = String(name); };
 
 	// Scripts: the entity's code defines onStart(self, game), onUpdate(self, game, dt),
@@ -265,6 +311,15 @@
 			break;
 		}
 		case 'playSound': this.playSound(a.sound); break;
+		case 'playAnim': {
+			var fr = target && target.components.sprite && target.components.sprite.frames;
+			if (fr && fr.play !== a.name) { fr.play = a.name || ''; target.animTime = 0; } // the same clip again keeps playing
+			break;
+		}
+		case 'playMusic': this.playMusic(a.sound, a.loop, v(a.volume, 1)); break;
+		case 'stopMusic': this.stopMusic(); break;
+		case 'setMusicVolume': this.setMusicVolume(v(a.volume, 1)); break;
+		case 'burst': if (target) this.emit(target, Math.max(0, Math.floor(v(a.count, 20)))); break;
 		case 'setText': if (target && target.components.text) target.components.text.text = String(a.text !== undefined ? this.format(a.text, s) : ''); break;
 		case 'show': if (target) target.visible = true; break;
 		case 'hide': if (target) target.visible = false; break;
@@ -391,6 +446,18 @@
 			e.grounded = false;
 			if (e.components.collider) (body && body.type === 'dynamic' ? moving : solids).push(e);
 		}
+		// Solid tiles act as static boxes that belong to their tilemap (events see the tilemap entity).
+		for (var ti = 0; ti < live.length; ti++) {
+			var tme = live[ti], tm = tme.components.tilemap;
+			if (!tm) continue;
+			var info = tileInfo(tm);
+			for (var tj = 0; tj < info.tiles.length; tj++) {
+				var tile = info.tiles[tj];
+				if (!tile.solid) continue;
+				solids.push({ id: tme.id + '#' + tile.col + ',' + tile.row, owner: tme, x: tme.x + (tile.col + 0.5) * info.size, y: tme.y + (tile.row + 0.5) * info.size,
+					scaleX: 1, scaleY: 1, components: { collider: { type: 'box', width: info.size, height: info.size } } });
+			}
+		}
 		var all = moving.concat(solids);
 		var touched = {};
 		for (var m = 0; m < moving.length; m++) {
@@ -398,15 +465,16 @@
 			for (var k = 0; k < all.length; k++) {
 				var b = all[k];
 				if (a === b) continue;
-				var pairKey = a.id < b.id ? a.id + '|' + b.id : b.id + '|' + a.id;
+				var other = b.owner || b;
+				var pairKey = a.id < other.id ? a.id + '|' + other.id : other.id + '|' + a.id;
 				var A = aabb(a), B = aabb(b);
 				var hit = overlap(A, B);
 				if (!hit) continue;
 				var trigger = a.components.collider.trigger || b.components.collider.trigger;
 				if (!touched[pairKey]) {
 					touched[pairKey] = true;
-					this.collide(a, b);
-					this.collide(b, a);
+					this.collide(a, other);
+					this.collide(other, a);
 				}
 				if (trigger || a.dead || b.dead) continue;
 				var bDynamic = b.components.body && b.components.body.type === 'dynamic';
@@ -427,7 +495,7 @@
 		for (var s = 0; s < solids.length; s++) {
 			for (var t = s + 1; t < solids.length; t++) {
 				var p = solids[s], q = solids[t];
-				if (!(p.components.collider.trigger || q.components.collider.trigger)) continue;
+				if (p.owner || q.owner || !(p.components.collider.trigger || q.components.collider.trigger)) continue;
 				var key2 = p.id < q.id ? p.id + '|' + q.id : q.id + '|' + p.id;
 				if (touched[key2]) continue;
 				if (overlap(aabb(p), aabb(q))) { this.collide(p, q); this.collide(q, p); }
@@ -487,6 +555,20 @@
 			}
 			var spr = e.components.sprite;
 			if (spr && spr.frames && spr.frames.playing !== false) e.animTime += dt;
+			var pc = e.components.particles;
+			if (pc) {
+				if (pc.emitting !== false) {
+					e.emitCarry = num(e.emitCarry, 0) + num(pc.rate, 20) * dt;
+					var n = Math.floor(e.emitCarry);
+					e.emitCarry -= n;
+					this.emit(e, n);
+				}
+				var life = Math.max(0.01, num(pc.life, 1)), pg = num(pc.gravity, 0);
+				e.particles = (e.particles || []).filter(function (q) {
+					q.age += dt; q.vy += pg * dt; q.x += q.vx * dt; q.y += q.vy * dt;
+					return q.age < life;
+				});
+			}
 		}
 		this.physics(dt);
 		// The camera follows the first entity with a following camera.
@@ -540,6 +622,15 @@
 			var e = ents[i];
 			if (e.dead || !e.visible) continue;
 			var base = { x: e.x, y: e.y, rot: e.rotation, sx: e.scaleX, sy: e.scaleY, screen: !!e.screen, alpha: num(e.alpha, 1), id: e.id };
+			var tmr = e.components.tilemap;
+			if (tmr) {
+				var tinfo = tileInfo(tmr);
+				for (var tk = 0; tk < tinfo.tiles.length; tk++) {
+					var tl = tinfo.tiles[tk];
+					out.push(Object.assign({}, base, { t: 'rect', x: e.x + (tl.col + 0.5) * tinfo.size, y: e.y + (tl.row + 0.5) * tinfo.size, rot: 0, sx: 1, sy: 1,
+						w: tinfo.size, h: tinfo.size, r: 0, color: tl.color, outline: '', round: 0 }));
+				}
+			}
 			var shape = e.components.shape;
 			if (shape) {
 				out.push(Object.assign({ t: shape.type === 'circle' ? 'circle' : 'rect', w: num(shape.width, 32), h: num(shape.height, 32), r: num(shape.radius, 16),
@@ -550,7 +641,13 @@
 				var cmd = Object.assign({ t: 'image', image: spr.image || '', w: num(spr.width, 32), h: num(spr.height, 32), flip: !!spr.flipX, color: spr.color || '' }, base);
 				if (spr.frames) {
 					var cols = Math.max(1, num(spr.frames.cols, 1)), rows = Math.max(1, num(spr.frames.rows, 1)), count = num(spr.frames.count, cols * rows);
-					var f = Math.floor(e.animTime * num(spr.frames.fps, 8)) % Math.max(1, count);
+					var clip = spr.frames.play ? clips(spr.frames)[spr.frames.play] : null, f;
+					if (clip) {
+						var n = Math.max(1, clip.to - clip.from + 1), step = Math.floor(e.animTime * clip.fps);
+						f = clip.from + (clip.loop ? step % n : Math.min(step, n - 1));
+					} else {
+						f = Math.floor(e.animTime * num(spr.frames.fps, 8)) % Math.max(1, count);
+					}
 					cmd.frame = f; cmd.cols = cols; cmd.rows = rows;
 				}
 				out.push(cmd);
@@ -560,6 +657,15 @@
 				var scope = this.scope(e, null);
 				out.push(Object.assign({ t: 'text', text: this.format(text.text || '', scope), size: num(text.size, 24), color: text.color || '#ffffff', align: text.align || 'center',
 					bold: !!text.bold }, base));
+			}
+			var pr = e.components.particles;
+			if (pr && e.particles) {
+				var plife = Math.max(0.01, num(pr.life, 1)), psize = num(pr.size, 6), fade = pr.fade !== false;
+				for (var pi = 0; pi < e.particles.length; pi++) {
+					var q = e.particles[pi], k = 1 - q.age / plife;
+					out.push(Object.assign({}, base, { t: 'circle', x: q.x, y: q.y, rot: 0, sx: 1, sy: 1, w: 0, h: 0, r: Math.max(0.5, psize / 2 * (fade ? k : 1)),
+						color: pr.color || '#ffcc33', outline: '', round: 0, alpha: base.alpha * (fade ? k : 1) }));
+				}
 			}
 		}
 		return { background: this.background, camera: { x: this.camera.x, y: this.camera.y, zoom: this.camera.zoom }, width: this.width, height: this.height, items: out,

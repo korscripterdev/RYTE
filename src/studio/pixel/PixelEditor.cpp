@@ -1,4 +1,7 @@
 #include "studio/pixel/PixelEditor.h"
+
+#include "office/common/EditorKit.h"
+#include "ui/FlowLayout.h"
 #include "studio/pixel/PixelEditorParts.h"
 
 #include "studio/pixel/PixelDoc.h"
@@ -48,7 +51,7 @@ PixelEditor::PixelEditor(const QString &path, QSize newSize, QWidget *parent)
 
 	auto *layout = new QVBoxLayout(this);
 	layout->setContentsMargins(8, 6, 8, 6);
-	auto *bar = new QHBoxLayout;
+	auto *bar = new FlowLayout(nullptr, 2, 4); // wraps in a narrow window instead of cutting labels short
 	const auto toolButton = [&](const QString &text, const QString &tip, bool checkable) {
 		auto *b = new QToolButton(this);
 		b->setText(text);
@@ -98,7 +101,6 @@ PixelEditor::PixelEditor(const QString &path, QSize newSize, QWidget *parent)
 	contiguous->setAutoRaise(true);
 	contiguous->setChecked(true);
 	connect(contiguous, &QToolButton::toggled, this, [this](bool on) { m_canvas->contiguous = on; });
-	bar->addSpacing(8);
 	m_colorButton = toolButton(QString(), tr("Colour"), false);
 	m_colorButton->setFixedSize(28, 24);
 	connect(m_colorButton, &QToolButton::clicked, this, [this] {
@@ -181,7 +183,6 @@ PixelEditor::PixelEditor(const QString &path, QSize newSize, QWidget *parent)
 	QToolButton *photo = toolButton(tr("Photo"), tr("Filters, adjustments, image size, crop, text and gradients"), false);
 	photo->setPopupMode(QToolButton::InstantPopup);
 	buildPhotoMenu(photo);
-	bar->addStretch(1);
 	m_status = new QLabel(this);
 	m_status->setObjectName(QStringLiteral("Muted"));
 	bar->addWidget(m_status);
@@ -216,7 +217,7 @@ PixelEditor::PixelEditor(const QString &path, QSize newSize, QWidget *parent)
 	m_layers->setToolTip(tr("Tick to show or hide; double-click to rename"));
 	side->addWidget(m_layers, 1);
 	auto *layerButtons = new QHBoxLayout;
-	const auto sideButton = [&](QBoxLayout *row, const QString &text, const QString &tip) {
+	const auto sideButton = [&](QLayout *row, const QString &text, const QString &tip) {
 		auto *b = new QToolButton(this);
 		b->setText(text);
 		b->setToolTip(tip);
@@ -224,19 +225,25 @@ PixelEditor::PixelEditor(const QString &path, QSize newSize, QWidget *parent)
 		row->addWidget(b);
 		return b;
 	};
-	connect(sideButton(layerButtons, QStringLiteral("+"), tr("New layer above")), &QToolButton::clicked, this, [this] {
+	const auto iconButton = [&](QLayout *row, const QString &icon, const QString &tip) {
+		QToolButton *b = sideButton(row, QString(), tip);
+		EditorKit::setThemeIcon(b, icon);
+		b->setAccessibleName(tip);
+		return b;
+	};
+	connect(iconButton(layerButtons, QStringLiteral("plus"), tr("New layer above")), &QToolButton::clicked, this, [this] {
 		const int count = int(m_doc.layers.size());
 		if (!editDoc([&](PixelDoc::Document &d) { return PixelDoc::addLayer(d, m_layer, tr("Layer %1").arg(count + 1)); }, m_frame, m_layer + 1)) {
 			QMessageBox::information(this, tr("Pixel Studio"), tr("No more layers fit (up to %1, and the whole picture within the size limit).").arg(PixelDoc::kMaxLayers));
 		}
 	});
-	connect(sideButton(layerButtons, QStringLiteral("−"), tr("Delete layer")), &QToolButton::clicked, this, [this] {
+	connect(iconButton(layerButtons, QStringLiteral("minus"), tr("Delete layer")), &QToolButton::clicked, this, [this] {
 		editDoc([&](PixelDoc::Document &d) { return PixelDoc::removeLayer(d, m_layer); }, m_frame, qMax(0, m_layer - 1));
 	});
-	connect(sideButton(layerButtons, QStringLiteral("↑"), tr("Move layer up")), &QToolButton::clicked, this, [this] {
+	connect(iconButton(layerButtons, QStringLiteral("arrow-up"), tr("Move layer up")), &QToolButton::clicked, this, [this] {
 		editDoc([&](PixelDoc::Document &d) { return PixelDoc::moveLayer(d, m_layer, m_layer + 1); }, m_frame, m_layer + 1);
 	});
-	connect(sideButton(layerButtons, QStringLiteral("↓"), tr("Move layer down")), &QToolButton::clicked, this, [this] {
+	connect(iconButton(layerButtons, QStringLiteral("arrow-down"), tr("Move layer down")), &QToolButton::clicked, this, [this] {
 		editDoc([&](PixelDoc::Document &d) { return PixelDoc::moveLayer(d, m_layer, m_layer - 1); }, m_frame, m_layer - 1);
 	});
 	layerButtons->addStretch(1);
@@ -288,13 +295,13 @@ PixelEditor::PixelEditor(const QString &path, QSize newSize, QWidget *parent)
 	});
 
 	// Frames: step, add, delete, onion skin, play.
-	auto *frames = new QHBoxLayout;
-	connect(sideButton(frames, QStringLiteral("◀"), tr("Previous frame")), &QToolButton::clicked, this, [this] {
+	auto *frames = new FlowLayout(nullptr, 2, 4);
+	connect(iconButton(frames, QStringLiteral("chevron-left"), tr("Previous frame")), &QToolButton::clicked, this, [this] {
 		setCurrent((m_frame + int(m_doc.frames.size()) - 1) % int(m_doc.frames.size()), m_layer);
 	});
 	m_frameLabel = new QLabel(this);
 	frames->addWidget(m_frameLabel);
-	connect(sideButton(frames, QStringLiteral("▶"), tr("Next frame")), &QToolButton::clicked, this, [this] { setCurrent((m_frame + 1) % int(m_doc.frames.size()), m_layer); });
+	connect(iconButton(frames, QStringLiteral("chevron-right"), tr("Next frame")), &QToolButton::clicked, this, [this] { setCurrent((m_frame + 1) % int(m_doc.frames.size()), m_layer); });
 	connect(sideButton(frames, tr("+ Frame"), tr("Add a copy of this frame after it")), &QToolButton::clicked, this, [this] {
 		if (!editDoc([&](PixelDoc::Document &d) { return PixelDoc::addFrame(d, m_frame, true); }, m_frame + 1, m_layer)) {
 			QMessageBox::information(this, tr("Pixel Studio"), tr("No more frames fit (up to %1, and the whole picture within the size limit).").arg(PixelDoc::kMaxFrames));
@@ -324,7 +331,6 @@ PixelEditor::PixelEditor(const QString &path, QSize newSize, QWidget *parent)
 			m_playTimer->setInterval(1000 / fps);
 		}
 	});
-	frames->addStretch(1);
 	connect(sideButton(frames, tr("Export Sprite Sheet…"), tr("Every frame side by side in one PNG")), &QToolButton::clicked, this, [this] {
 		const QString base = m_path.isEmpty() ? QDir::homePath() + QStringLiteral("/sprites") : QFileInfo(m_path).absolutePath() + QLatin1Char('/') + QFileInfo(m_path).completeBaseName();
 		const QString path = QFileDialog::getSaveFileName(this, tr("Export Sprite Sheet"), base + QStringLiteral("-sheet.png"), tr("PNG image (*.png)"));
@@ -423,6 +429,13 @@ void PixelEditor::editLayer(const std::function<void(QImage &, const QRegion &)>
 QString PixelEditor::title() const
 {
 	return m_path.isEmpty() ? tr("Untitled Pixel Art") : QFileInfo(m_path).fileName();
+}
+
+// The undo stack is deleted with the child widgets, after this; its clear() would report "clean"
+// through modificationChanged to listeners that then reach into a half-destroyed tab.
+PixelEditor::~PixelEditor()
+{
+	disconnect(m_undo, nullptr, this, nullptr);
 }
 
 bool PixelEditor::isModified() const

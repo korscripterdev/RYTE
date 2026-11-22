@@ -26,8 +26,8 @@ void SheetEditor::buildToolbar()
 	EditorKit::button(bar, tr("Save"), tr("Save (Ctrl+S)"), [this] { save(); });
 	EditorKit::button(bar, tr("Export"), tr("Save a copy as XLSX, CSV, TSV or PDF"), [this] { exportAs(); });
 	bar->addSeparator();
-	EditorKit::button(bar, QStringLiteral("↶"), tr("Undo (Ctrl+Z)"), [this] { m_undo->undo(); });
-	EditorKit::button(bar, QStringLiteral("↷"), tr("Redo (Ctrl+Y)"), [this] { m_undo->redo(); });
+	EditorKit::iconButton(bar, QStringLiteral("undo"), tr("Undo (Ctrl+Z)"), [this] { m_undo->undo(); });
+	EditorKit::iconButton(bar, QStringLiteral("redo"), tr("Redo (Ctrl+Y)"), [this] { m_undo->redo(); });
 	bar->addSeparator();
 	QToolButton *b = EditorKit::button(bar, QStringLiteral("B"), tr("Bold (Ctrl+B)"), [this] { styleSelection([](Style &s) { s.bold = !s.bold; }); });
 	QFont f = b->font();

@@ -27,6 +27,7 @@ class PixelEditor : public EditorTab, public Scriptable
 public:
 	// An empty path starts a new canvas of the given size.
 	PixelEditor(const QString &path, QSize newSize, QWidget *parent = nullptr);
+	~PixelEditor() override;
 	QString filePath() const override { return m_path; }
 	QString title() const override;
 	QString iconName() const override { return QStringLiteral("image"); }

@@ -1,5 +1,7 @@
 #include "office/common/EditorKit.h"
 
+#include "theme/ThemeManager.h"
+
 #include <QAction>
 #include <QColorDialog>
 #include <QComboBox>
@@ -87,6 +89,22 @@ QAction *add(QMenu *menu, const QString &text, std::function<void()> fn, const Q
 QColor pickColor(QWidget *parent, const QColor &initial, const QString &title, bool alpha)
 {
 	return QColorDialog::getColor(initial.isValid() ? initial : Qt::black, parent, title, alpha ? QColorDialog::ShowAlphaChannel : QColorDialog::ColorDialogOptions());
+}
+
+void setThemeIcon(QToolButton *button, const QString &icon, const QString &text)
+{
+	button->setText(text);
+	button->setToolButtonStyle(text.isEmpty() ? Qt::ToolButtonIconOnly : Qt::ToolButtonTextBesideIcon);
+	button->setIcon(RYTE_THEME.icon(icon));
+	QObject::connect(&RYTE_THEME, &ThemeManager::themeChanged, button, [button, icon] { button->setIcon(RYTE_THEME.icon(icon)); });
+}
+
+QToolButton *iconButton(QToolBar *bar, const QString &icon, const QString &tip, std::function<void()> fn, bool checkable)
+{
+	QToolButton *b = button(bar, QString(), tip, std::move(fn), checkable);
+	setThemeIcon(b, icon);
+	b->setAccessibleName(tip);
+	return b;
 }
 
 void setSwatch(QToolButton *button, const QColor &color)

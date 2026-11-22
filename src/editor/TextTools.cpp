@@ -1,5 +1,7 @@
 #include "editor/TextTools.h"
 
+#include "editor/ListNumbering.h"
+
 #include "core/Settings.h"
 
 #include <QCollator>
@@ -984,7 +986,7 @@ QStringList menus()
 		QStringLiteral(QT_TRANSLATE_NOOP("MainWindow", "Hash")), QStringLiteral(QT_TRANSLATE_NOOP("MainWindow", "Insert")),
 		QStringLiteral(QT_TRANSLATE_NOOP("MainWindow", "Lines")), QStringLiteral(QT_TRANSLATE_NOOP("MainWindow", "Whitespace & Unicode")),
 		QStringLiteral(QT_TRANSLATE_NOOP("MainWindow", "JSON / CSV / XML")), QStringLiteral(QT_TRANSLATE_NOOP("MainWindow", "Numbers & Units")),
-		QStringLiteral(QT_TRANSLATE_NOOP("MainWindow", "Markdown")) };
+		QStringLiteral(QT_TRANSLATE_NOOP("MainWindow", "Markdown")), QStringLiteral(QT_TRANSLATE_NOOP("MainWindow", "Numbered Items")) };
 }
 
 const QList<Tool> &all()
@@ -1957,6 +1959,66 @@ const QList<Tool> &all()
 			const QString c = commentPrefix(ctx.languageId);
 			const QString rule = c + QLatin1Char(' ') + QString(qMax(10, ctx.wrapColumn - 4), QLatin1Char('-'));
 			return rule + QLatin1Char('\n') + c + QLatin1Char(' ') + title + QLatin1Char('\n') + rule;
+		} };
+		// Numbered items (1. 2. 3., a) b), (i), 가., ①, 1번): renumber after a delete, check, restyle, reverse.
+		const char *kNumbered = QT_TRANSLATE_NOOP("MainWindow", "Numbered Items");
+		const auto numbered = [](const ListNumbering::Result &r, Context &ctx, const QString &text) {
+			if (r.changed == 0) {
+				ctx.message(QCoreApplication::translate("TextTools", "The numbers are already in order."));
+				return text;
+			}
+			return r.lines.join(QLatin1Char('\n'));
+		};
+		t << Tool { QT_TRANSLATE_NOOP("MainWindow", "Numbered Items: Renumber from 1"), kNumbered, S::Lines, [numbered](const QString &s, Context &ctx) {
+			return numbered(ListNumbering::renumber(splitLines(s), ListNumbering::modeFor(ctx.languageId), true), ctx, s);
+		} };
+		t << Tool { QT_TRANSLATE_NOOP("MainWindow", "Numbered Items: Renumber Keeping the First Number"), kNumbered, S::Lines, [numbered](const QString &s, Context &ctx) {
+			return numbered(ListNumbering::renumber(splitLines(s), ListNumbering::modeFor(ctx.languageId), false), ctx, s);
+		} };
+		t << Tool { QT_TRANSLATE_NOOP("MainWindow", "Numbered Items: Check Numbering"), kNumbered, S::Lines, [](const QString &s, Context &ctx) {
+			const QList<ListNumbering::Problem> problems = ListNumbering::check(splitLines(s), ListNumbering::modeFor(ctx.languageId));
+			if (problems.isEmpty()) {
+				ctx.message(QCoreApplication::translate("TextTools", "Every numbered list counts 1, 2, 3 without gaps."));
+				return s;
+			}
+			QStringList lines;
+			for (const ListNumbering::Problem &p : problems.mid(0, 12)) {
+				lines << (p.start ? QCoreApplication::translate("TextTools", "Line %1: the list starts at %2").arg(p.line + 1).arg(p.found)
+								  : QCoreApplication::translate("TextTools", "Line %1: %2 where %3 belongs").arg(p.line + 1).arg(p.found, p.expected));
+			}
+			if (problems.size() > 12) {
+				lines << QCoreApplication::translate("TextTools", "…and %n more", nullptr, int(problems.size() - 12));
+			}
+			ctx.message(lines.join(QLatin1Char('\n')) + QLatin1Char('\n') + QCoreApplication::translate("TextTools", "Numbered Items: Renumber fixes them."));
+			return s;
+		} };
+		t << Tool { QT_TRANSLATE_NOOP("MainWindow", "Numbered Items: Change Style…"), kNumbered, S::Lines, [numbered](const QString &s, Context &ctx) {
+			const QString answer = ctx.ask(QCoreApplication::translate("TextTools", "Style: 1.  1)  (1)  a.  A.  i.  I.  가.  ①  1번"), QStringLiteral("1."));
+			if (answer.isNull()) {
+				ctx.cancelled = true;
+				return s;
+			}
+			using ListNumbering::Kind;
+			using ListNumbering::Punct;
+			const QString a = answer.trimmed();
+			ListNumbering::Style style;
+			style.punct = a.startsWith(QLatin1Char('(')) ? Punct::BothParens : a.endsWith(QLatin1Char(')')) ? Punct::Paren : a.endsWith(QStringLiteral("번")) ? Punct::Beon : Punct::Dot;
+			const QString core = QString(a).remove(QLatin1Char('(')).remove(QLatin1Char(')')).remove(QLatin1Char('.')).remove(QStringLiteral("번"));
+			if (core == QLatin1String("a")) style.kind = Kind::LowerAlpha;
+			else if (core == QLatin1String("A")) style.kind = Kind::UpperAlpha;
+			else if (core == QLatin1String("i")) style.kind = Kind::LowerRoman;
+			else if (core == QLatin1String("I")) style.kind = Kind::UpperRoman;
+			else if (core == QStringLiteral("가")) style.kind = Kind::Korean;
+			else if (core == QStringLiteral("①")) style = { Kind::Circled, Punct::None };
+			else if (core != QLatin1String("1")) {
+				ctx.message(QCoreApplication::translate("TextTools", "Type one of the styles shown, for example (1) or 가."));
+				ctx.cancelled = true;
+				return s;
+			}
+			return numbered(ListNumbering::restyle(splitLines(s), ListNumbering::modeFor(ctx.languageId), style), ctx, s);
+		} };
+		t << Tool { QT_TRANSLATE_NOOP("MainWindow", "Numbered Items: Reverse Order"), kNumbered, S::Lines, [numbered](const QString &s, Context &ctx) {
+			return numbered(ListNumbering::reverse(splitLines(s), ListNumbering::modeFor(ctx.languageId)), ctx, s);
 		} };
 		return t;
 	}();

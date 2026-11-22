@@ -10,7 +10,7 @@
 //   allow  – everything runs without asking (chosen only after a warning)
 namespace AiPermissions {
 
-enum class Kind { WriteFile, EditFile, DeleteFile, RunCommand };
+enum class Kind { WriteFile, EditFile, DeleteFile, RunCommand, RunRemote }; // RunRemote: a command on an SSH host
 enum class Mode { Ask, Auto, Allow };
 enum class Decision { Run, Ask };
 

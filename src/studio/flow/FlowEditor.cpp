@@ -1,5 +1,7 @@
 #include "studio/flow/FlowEditor.h"
 
+#include "office/common/EditorKit.h"
+
 #include <QApplication>
 #include <QDir>
 #include <QFile>
@@ -238,7 +240,8 @@ FlowEditor::FlowEditor(const QString &path, QWidget *parent)
 	QToolButton *undo = button(tr("Undo"), tr("Undo (Ctrl+Z)"));
 	QToolButton *redo = button(tr("Redo"), tr("Redo (Ctrl+Shift+Z)"));
 	bar->addSpacing(8);
-	QToolButton *runButton = button(tr("▶ Run"), tr("Run the program to the end or to a breakpoint (F5)"));
+	QToolButton *runButton = button(tr("Run"), tr("Run the program to the end or to a breakpoint (F5)"));
+	EditorKit::setThemeIcon(runButton, QStringLiteral("play"), tr("Run"));
 	QToolButton *stepButton = button(tr("Step"), tr("Run one step (F10)"));
 	QToolButton *stopButton = button(tr("Stop"), tr("Stop and start over (Shift+F5)"));
 	QToolButton *breakButton = button(tr("Breakpoint"), tr("Stop before the selected step (F9)"));
@@ -326,6 +329,14 @@ FlowEditor::FlowEditor(const QString &path, QWidget *parent)
 QString FlowEditor::title() const
 {
 	return m_path.isEmpty() ? tr("Untitled Flow") : QFileInfo(m_path).fileName();
+}
+
+// The undo stack is deleted with the child widgets, after this; its clear() would report "clean"
+// through modificationChanged to listeners that then reach into a half-destroyed tab.
+FlowEditor::~FlowEditor()
+{
+	disconnect(m_undo, nullptr, this, nullptr);
+	disconnect(m_scene, nullptr, this, nullptr); // deleting selected items reports selectionChanged
 }
 
 bool FlowEditor::isModified() const

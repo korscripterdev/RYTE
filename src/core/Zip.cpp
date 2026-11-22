@@ -1,5 +1,8 @@
 #include "core/Zip.h"
 
+#include "core/Aes.h"
+
+#include <QRandomGenerator>
 #include <QSaveFile>
 
 #include <QFile>
@@ -368,6 +371,11 @@ bool Archive::openData(const QByteArray &data, QString *error)
 			return false;
 		}
 		Entry e;
+		e.flags = u16(data, at + 8);
+		e.encrypted = (e.flags & 1) != 0;
+		e.dosTime = u16(data, at + 12);
+		e.dosDate = u16(data, at + 14);
+		e.externalAttributes = u32(data, at + 38);
 		e.method = u16(data, at + 10);
 		e.crc = u32(data, at + 16);
 		e.compressedSize = u32(data, at + 20);
@@ -377,6 +385,19 @@ bool Archive::openData(const QByteArray &data, QString *error)
 		const int commentLen = u16(data, at + 32);
 		e.localHeader = u32(data, at + 42);
 		e.name = QString::fromUtf8(data.mid(at + 46, nameLen));
+		// WinZip AES: method 99 with the real method in the 0x9901 extra field.
+		for (qint64 x = at + 46 + nameLen; x + 4 <= at + 46 + nameLen + extraLen && x + 4 <= data.size();) {
+			const int id = u16(data, x);
+			const int len = u16(data, x + 2);
+			if (id == 0x9901 && len >= 7 && x + 4 + 7 <= data.size()) {
+				e.aesVersion = u16(data, x + 4);
+				e.aesStrength = quint8(data.at(x + 8));
+				if (e.method == 99) {
+					e.method = u16(data, x + 9);
+				}
+			}
+			x += 4 + len;
+		}
 		at += 46 + nameLen + extraLen + commentLen;
 		if (at > data.size()) {
 			*error = QStringLiteral("The ZIP directory is damaged");
@@ -397,8 +418,11 @@ bool Archive::contains(const QString &name) const
 	return false;
 }
 
-QByteArray Archive::read(const QString &name, QString *error, qint64 maxEntryBytes) const
+QByteArray Archive::read(const QString &name, QString *error, qint64 maxEntryBytes, const QByteArray &password, bool *needsPassword) const
 {
+	if (needsPassword) {
+		*needsPassword = false;
+	}
 	for (const Entry &e : m_entries) {
 		if (e.name != name) {
 			continue;
@@ -417,7 +441,55 @@ QByteArray Archive::read(const QString &name, QString *error, qint64 maxEntryByt
 			*error = QStringLiteral("%1 is too large once unpacked").arg(name);
 			return {};
 		}
-		const QByteArray raw = m_data.mid(start, e.compressedSize);
+		QByteArray raw = m_data.mid(start, e.compressedSize);
+		if (e.encrypted) {
+			const auto askPassword = [&](const QString &why) {
+				if (needsPassword) {
+					*needsPassword = true;
+				}
+				*error = why;
+				return QByteArray();
+			};
+			if (password.isEmpty()) {
+				return askPassword(QStringLiteral("%1 is protected by a password").arg(name));
+			}
+			if (e.aesStrength > 0) {
+				const int saltLength = e.aesStrength == 1 ? 8 : e.aesStrength == 2 ? 12 : 16;
+				if (e.aesStrength != 3) {
+					*error = QStringLiteral("%1: only AES-256 is supported").arg(name);
+					return {};
+				}
+				if (raw.size() < saltLength + 2 + 10) {
+					*error = QStringLiteral("%1: damaged entry").arg(name);
+					return {};
+				}
+				const ZipAes::Keys keys = ZipAes::derive(password, raw.left(saltLength));
+				if (keys.verifier != raw.mid(saltLength, 2)) {
+					return askPassword(QStringLiteral("Wrong password for %1").arg(name));
+				}
+				const QByteArray encrypted = raw.mid(saltLength + 2, raw.size() - saltLength - 2 - 10);
+				if (ZipAes::mac(keys.mac, encrypted) != raw.right(10)) {
+					*error = QStringLiteral("%1 was changed or damaged (its authentication code does not match)").arg(name);
+					return {};
+				}
+				raw = ZipAes::ctr(keys.aes, encrypted);
+			} else {
+				if (raw.size() < 12) {
+					*error = QStringLiteral("%1: damaged entry").arg(name);
+					return {};
+				}
+				ZipCrypto cipher(password);
+				for (int i = 0; i < raw.size(); ++i) {
+					raw[i] = char(cipher.decryptByte(quint8(raw.at(i))));
+				}
+				// The last header byte repeats the CRC's top byte (or the time's, with a data descriptor).
+				const quint8 check = (e.flags & 8) ? quint8(e.dosTime >> 8) : quint8(e.crc >> 24);
+				if (quint8(raw.at(11)) != check) {
+					return askPassword(QStringLiteral("Wrong password for %1").arg(name));
+				}
+				raw = raw.mid(12);
+			}
+		}
 		QByteArray out;
 		if (e.method == 0) {
 			out = raw;
@@ -432,7 +504,7 @@ QByteArray Archive::read(const QString &name, QString *error, qint64 maxEntryByt
 			*error = QStringLiteral("%1: compression method %2 is not supported").arg(name).arg(e.method);
 			return {};
 		}
-		if (out.size() != e.size || crc32(out) != e.crc) {
+		if (out.size() != e.size || (e.aesVersion != 2 && crc32(out) != e.crc)) { // AE-2 stores no CRC: the HMAC checked it
 			*error = QStringLiteral("%1 fails its checksum").arg(name);
 			return {};
 		}
@@ -452,25 +524,6 @@ QByteArray deflate(const QByteArray &data)
 	return z.mid(6, z.size() - 6 - 4);
 }
 
-void Writer::add(const QString &name, const QByteArray &data, bool compress)
-{
-	Item item;
-	item.name = name.toUtf8();
-	item.crc = crc32(data);
-	item.size = quint32(data.size());
-	if (compress && data.size() > 64) {
-		const QByteArray d = deflate(data);
-		if (!d.isEmpty() && d.size() < data.size()) {
-			item.data = d;
-			item.method = 8;
-		}
-	}
-	if (item.method == 0) {
-		item.data = data;
-	}
-	m_items << item;
-}
-
 namespace {
 void put16(QByteArray &out, quint16 v)
 {
@@ -483,47 +536,119 @@ void put32(QByteArray &out, quint32 v)
 }
 } // namespace
 
+void Writer::setPassword(const QByteArray &password, Encryption encryption)
+{
+	m_password = password;
+	m_encryption = password.isEmpty() ? Encryption::None : encryption;
+}
+
+qint64 Writer::totalSize() const
+{
+	qint64 total = 0;
+	for (const Item &it : m_items) {
+		total += it.data.size() + it.name.size() + 100;
+	}
+	return total;
+}
+
+void Writer::add(const QString &name, const QByteArray &data, bool compress, const QDateTime &modified, quint32 unixMode)
+{
+	Item item;
+	item.name = name.toUtf8();
+	item.crc = crc32(data);
+	item.size = quint32(data.size());
+	item.unixMode = unixMode;
+	if (modified.isValid()) {
+		const QDateTime t = modified.toLocalTime();
+		item.time = quint16((t.time().hour() << 11) | (t.time().minute() << 5) | (t.time().second() / 2));
+		item.date = quint16((qBound(0, t.date().year() - 1980, 127) << 9) | (t.date().month() << 5) | t.date().day());
+	} else {
+		item.date = quint16(((2024 - 1980) << 9) | (1 << 5) | 1); // 1 January 2024: same contents, same file
+	}
+	if (compress && data.size() > 64) {
+		const QByteArray d = deflate(data);
+		if (!d.isEmpty() && d.size() < data.size()) {
+			item.data = d;
+			item.method = 8;
+		}
+	}
+	if (item.method == 0) {
+		item.data = data;
+	}
+	if (m_encryption != Encryption::None && !name.endsWith(QLatin1Char('/'))) {
+		item.flags |= 1;
+		if (m_encryption == Encryption::Aes256) {
+			QByteArray salt(16, Qt::Uninitialized);
+			QRandomGenerator::system()->fillRange(reinterpret_cast<quint32 *>(salt.data()), 4);
+			const ZipAes::Keys keys = ZipAes::derive(m_password, salt);
+			const QByteArray encrypted = ZipAes::ctr(keys.aes, item.data);
+			item.data = salt + keys.verifier + encrypted + ZipAes::mac(keys.mac, encrypted);
+			// AE-2: method 99, no CRC (the HMAC covers the data); the real method goes in the extra field.
+			put16(item.extra, 0x9901);
+			put16(item.extra, 7);
+			put16(item.extra, 2);
+			item.extra.append("AE", 2);
+			item.extra.append(char(3)); // 256-bit
+			put16(item.extra, item.method);
+			item.method = 99;
+			item.crc = 0;
+		} else {
+			QByteArray header(12, Qt::Uninitialized);
+			QRandomGenerator::system()->fillRange(reinterpret_cast<quint32 *>(header.data()), 3);
+			header[11] = char(item.crc >> 24);
+			ZipCrypto cipher(m_password);
+			QByteArray out = header + item.data;
+			for (qsizetype i = 0; i < out.size(); ++i) {
+				out[i] = char(cipher.encryptByte(quint8(out.at(i))));
+			}
+			item.data = out;
+		}
+	}
+	m_items << item;
+}
+
+
 QByteArray Writer::finish() const
 {
-	// A fixed DOS time (1 January 2024) keeps the output the same for the same contents.
-	const quint16 time = 0;
-	const quint16 date = quint16(((2024 - 1980) << 9) | (1 << 5) | 1);
 	QByteArray out;
 	QByteArray central;
 	for (const Item &it : m_items) {
 		const quint32 offset = quint32(out.size());
+		const quint16 version = it.method == 99 ? 51 : 20;
 		put32(out, 0x04034b50);
-		put16(out, 20);
-		put16(out, 0x0800); // UTF-8 names
+		put16(out, version);
+		put16(out, it.flags);
 		put16(out, it.method);
-		put16(out, time);
-		put16(out, date);
+		put16(out, it.time);
+		put16(out, it.date);
 		put32(out, it.crc);
 		put32(out, quint32(it.data.size()));
 		put32(out, it.size);
 		put16(out, quint16(it.name.size()));
-		put16(out, 0);
+		put16(out, quint16(it.extra.size()));
 		out += it.name;
+		out += it.extra;
 		out += it.data;
 
 		put32(central, 0x02014b50);
-		put16(central, 20);
-		put16(central, 20);
-		put16(central, 0x0800);
+		put16(central, it.unixMode ? quint16((3 << 8) | version) : version); // made on Unix when it has a mode
+		put16(central, version);
+		put16(central, it.flags);
 		put16(central, it.method);
-		put16(central, time);
-		put16(central, date);
+		put16(central, it.time);
+		put16(central, it.date);
 		put32(central, it.crc);
 		put32(central, quint32(it.data.size()));
 		put32(central, it.size);
 		put16(central, quint16(it.name.size()));
+		put16(central, quint16(it.extra.size()));
 		put16(central, 0);
 		put16(central, 0);
 		put16(central, 0);
-		put16(central, 0);
-		put32(central, 0);
+		put32(central, (it.unixMode << 16) | (it.name.endsWith('/') ? 0x10 : 0));
 		put32(central, offset);
 		central += it.name;
+		central += it.extra;
 	}
 	const quint32 centralOffset = quint32(out.size());
 	out += central;

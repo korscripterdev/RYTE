@@ -1,3 +1,4 @@
+#include "ui/ArchiveViewer.h"
 #include "ui/MainWindow.h"
 
 #include "editor/CompletionBridge.h"
@@ -505,7 +506,8 @@ QTabWidget *MainWindow::createGroup()
 	splitButton->setToolTip(tr("Split Editor Right (Ctrl+\\)"));
 	auto *lockButton = new QToolButton(actions);
 	lockButton->setObjectName(QStringLiteral("GroupLock"));
-	lockButton->setText(QStringLiteral("🔒"));
+	lockButton->setIcon(RYTE_THEME.icon(QStringLiteral("lock")));
+	connect(&RYTE_THEME, &ThemeManager::themeChanged, lockButton, [lockButton] { lockButton->setIcon(RYTE_THEME.icon(QStringLiteral("lock"))); });
 	lockButton->setToolTip(tr("This group is locked: new editors open in another group. Click to unlock."));
 	lockButton->hide();
 	auto *listButton = new QToolButton(actions);
@@ -583,6 +585,17 @@ QList<EditorTab *> MainWindow::allTabs() const
 		}
 	}
 	return tabs;
+}
+
+// The editors are destroyed with the window's child widgets, after this. Anything they still send
+// on the way out (an undo stack's "clean", a title) must not reach this half-destroyed window.
+MainWindow::~MainWindow()
+{
+	for (EditorTab *tab : allTabs()) {
+		disconnect(tab, nullptr, this, nullptr);
+	}
+	// Members are gone before QObject drops connections; focus moves while the children are deleted.
+	disconnect(qApp, nullptr, this, nullptr);
 }
 
 QTabWidget *MainWindow::groupOf(EditorTab *tab) const
@@ -792,6 +805,15 @@ void MainWindow::applyWorkspace()
 
 QIcon MainWindow::tabIcon(EditorTab *tab) const
 {
+	// Pinned and read-only tabs say so with an icon (RYTE uses icons, not emoji); a compact pinned tab
+	// is icon-only, so it keeps the file icon.
+	const bool compactPinned = isPinned(tab) && Settings::boolValue("workbench.editor.compactPinnedTabs");
+	if (isPinned(tab) && !compactPinned) {
+		return RYTE_THEME.icon(QStringLiteral("pin"));
+	}
+	if (isReadOnlyFile(tab) || tab->property("ryteViewOnly").toBool()) {
+		return RYTE_THEME.icon(QStringLiteral("lock"));
+	}
 	// A file icon theme from an extension decides the icons of file tabs; RYTE's own otherwise.
 	if (auto *code = qobject_cast<CodeEditorTab *>(tab); code && !code->filePath().isEmpty() && FileIconTheme::isActive()) {
 		if (const QIcon themed = FileIconTheme::icon(code->filePath(), false); !themed.isNull()) {
@@ -1027,6 +1049,10 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 	} else if (SqliteViewer::isDatabase(abs)) {
 		tab = new SqliteViewer(abs, m_activeGroup);
 #endif
+	} else if (ArchiveViewer::handles(abs)) {
+		auto *archive = new ArchiveViewer(abs, m_activeGroup); // ZIP, 7z, RAR, TAR, ISO…: look inside, extract
+		connect(archive, &ArchiveViewer::openFileRequested, this, [this](const QString &path) { openFile(path); });
+		tab = archive;
 	} else if (Languages::looksBinary(abs) && BinaryFile::sniffFile(abs)) {
 		auto *binary = new BinaryView(abs, m_activeGroup);
 		connect(binary, &BinaryView::openHexRequested, this, [this](const QString &path, qint64 offset) { openHexEditor(path, offset); });
@@ -1128,12 +1154,15 @@ void MainWindow::updateTabTitle(EditorTab *tab)
 	const bool mark = tab->isModified() && Settings::boolValue("workbench.editor.highlightModifiedTabs");
 	// With auto save on, unsaved tabs get a hollow dot: RYTE saves them in a moment.
 	const bool autoSaves = Settings::stringValue("files.autoSave") != QLatin1String("off") && !tab->filePath().isEmpty();
-	const bool locked = isReadOnlyFile(tab) || tab->property("ryteViewOnly").toBool();
-	const QString label = (mark ? (autoSaves ? QStringLiteral("◌ ") : QStringLiteral("● ")) : QString()) + (locked ? QStringLiteral("🔒 ") : QString()) + tabLabel(tab);
-	if (isPinned(tab) && Settings::boolValue("workbench.editor.compactPinnedTabs") && Settings::boolValue("workbench.editor.showIcons")) {
+	const QString label = (mark ? (autoSaves ? QStringLiteral("◌ ") : QStringLiteral("● ")) : QString()) + tabLabel(tab);
+	const bool compact = isPinned(tab) && Settings::boolValue("workbench.editor.compactPinnedTabs") && Settings::boolValue("workbench.editor.showIcons");
+	if (compact) {
 		g->setTabText(index, mark ? QStringLiteral("●") : QString()); // icon only
 	} else {
-		g->setTabText(index, (isPinned(tab) ? QStringLiteral("📌 ") : QString()) + label);
+		g->setTabText(index, label);
+	}
+	if (Settings::boolValue("workbench.editor.showIcons")) {
+		g->setTabIcon(index, tabIcon(tab)); // pinned and read-only tabs show a pin or a lock
 	}
 	if (tab == currentTab()) {
 		updateWindowTitle();
@@ -1366,6 +1395,7 @@ bool MainWindow::closeTab(QTabWidget *group, int index)
 		}
 	}
 	group->removeTab(index);
+	disconnect(tab, nullptr, this, nullptr); // a closing editor must not reach back into the window while it is destroyed
 	tab->deleteLater();
 	if (group->count() == 0 && m_groups.size() > 1) {
 		removeGroup(group);
@@ -1908,8 +1938,36 @@ void MainWindow::updateStatus()
 	m_lspStatus->setVisible(Settings::boolValue("workbench.statusBar.showLanguageServer"));
 	const int errors = m_problems->errorCount();
 	const int warnings = m_problems->warningCount();
-	m_problemStatus->setIcon(RYTE_THEME.icon(QStringLiteral("error"), errors ? t.color("error") : t.color("statusBarText")));
-	m_problemStatus->setText(QStringLiteral("%1  ⚠ %2").arg(errors).arg(warnings));
+	{
+		// Error icon, count, warning icon, count in one picture: a tool button holds a single icon,
+		// and the warning sign must be an icon too, not a ⚠ glyph.
+		const QFontMetrics fm(m_problemStatus->font());
+		const int icon = 14;
+		const QString e = QString::number(errors);
+		const QString w = QString::number(warnings);
+		const int width = icon + 4 + fm.horizontalAdvance(e) + 10 + icon + 4 + fm.horizontalAdvance(w);
+		const int height = qMax(icon, fm.height());
+		const qreal dpr = m_problemStatus->devicePixelRatioF();
+		QPixmap pm(QSize(width, height) * dpr);
+		pm.setDevicePixelRatio(dpr);
+		pm.fill(Qt::transparent);
+		QPainter p(&pm);
+		p.setFont(m_problemStatus->font());
+		int x = 0;
+		for (const auto &[name, count, color] : { std::tuple { "error", e, errors ? t.color("error") : t.color("statusBarText") },
+				 std::tuple { "warning", w, warnings ? t.color("warning") : t.color("statusBarText") } }) {
+			RYTE_THEME.icon(QString::fromLatin1(name), color).paint(&p, QRect(x, (height - icon) / 2, icon, icon));
+			x += icon + 4;
+			p.setPen(t.color("statusBarText"));
+			p.drawText(QRect(x, 0, fm.horizontalAdvance(count), height), Qt::AlignVCenter | Qt::AlignLeft, count);
+			x += fm.horizontalAdvance(count) + 10;
+		}
+		p.end();
+		m_problemStatus->setIconSize(QSize(width, height));
+		m_problemStatus->setIcon(QIcon(pm));
+		m_problemStatus->setText(QString());
+		m_problemStatus->setAccessibleName(tr("%n error(s)", nullptr, errors) + QStringLiteral(", ") + tr("%n warning(s)", nullptr, warnings));
+	}
 
 	m_themeStatus->setIcon(RYTE_THEME.icon(QStringLiteral("palette"), t.color("statusBarText")));
 	m_themeStatus->setText(t.name);

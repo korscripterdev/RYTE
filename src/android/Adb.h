@@ -10,6 +10,8 @@
 namespace Adb {
 
 QString findAdb();
+// apksigner, zipalign…: on PATH, else the newest SDK build-tools that has it.
+QString findBuildTool(const QString &name);
 
 struct Device {
 	QString serial;

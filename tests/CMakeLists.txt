@@ -34,10 +34,12 @@ ryte_add_test(tst_text SOURCES
 	${RYTE_SRC}/editor/Emmet.cpp
 	${RYTE_SRC}/editor/CssColor.cpp
 	${RYTE_SRC}/editor/JsonToCode.cpp
+	${RYTE_SRC}/editor/ListNumbering.cpp
 	${RYTE_SRC}/core/TextCodec.cpp
 	LIBS ${RYTE_TEXT_LIBS})
 
 ryte_add_test(tst_project SOURCES
+	${RYTE_SRC}/testing/JUnit.cpp
 	${RYTE_SRC}/project/ProjectScripts.cpp
 	${RYTE_SRC}/core/EditorConfig.cpp
 	${RYTE_SRC}/core/Tasks.cpp
@@ -52,6 +54,7 @@ ryte_add_test(tst_github SOURCES
 	${RYTE_SRC}/git/GitHub.cpp
 	${RYTE_SRC}/core/Updates.cpp
 	${RYTE_SRC}/core/Env.cpp
+	${RYTE_SRC}/remote/Remote.cpp
 	LIBS Qt6::Network Qt6::Concurrent)
 
 ryte_add_test(tst_security SOURCES
@@ -71,7 +74,8 @@ ryte_add_test(tst_icontheme SOURCES
 ryte_add_test(tst_binary SOURCES
 	${RYTE_SRC}/reverse/BinaryFile.cpp
 	${RYTE_SRC}/reverse/Disassembler.cpp
-	${RYTE_SRC}/reverse/Decompiler.cpp)
+	${RYTE_SRC}/reverse/Decompiler.cpp
+	${RYTE_SRC}/osdev/OsDev.cpp)
 if(RYTE_DISASM)
 	target_link_libraries(tst_binary PRIVATE capstone::capstone)
 	target_compile_definitions(tst_binary PRIVATE RYTE_HAS_DISASM=1)
@@ -85,7 +89,9 @@ ryte_add_test(tst_ai SOURCES
 	${RYTE_SRC}/ai/AiProtocol.cpp
 	${RYTE_SRC}/ai/AiSkills.cpp
 	${RYTE_SRC}/core/Secrets.cpp
-	LIBS ${RYTE_AI_LIBS})
+	${RYTE_SRC}/ai/AiCli.cpp
+	${RYTE_SRC}/core/Env.cpp
+	LIBS ${RYTE_AI_LIBS} Qt6::Concurrent)
 
 # The offline completion engine is its own library (Qt Core only).
 ryte_add_test(tst_completion LIBS ryte_completion)
@@ -108,6 +114,7 @@ ryte_add_test(tst_assets SOURCES
 	${RYTE_SRC}/studio/flow/FlowRunner.cpp
 	${RYTE_SRC}/studio/flow/FlowBlocks.cpp
 	${RYTE_SRC}/core/Zip.cpp
+	${RYTE_SRC}/core/Aes.cpp
 	${RYTE_SRC}/office/viewers/OfficeDoc.cpp
 	${RYTE_SRC}/office/viewers/OfficeDocText.cpp
 	${RYTE_SRC}/office/viewers/OfficeDocHwp.cpp
@@ -123,7 +130,11 @@ ryte_add_test(tst_assets SOURCES
 	LIBS Qt6::Gui Qt6::Concurrent)
 
 ryte_add_test(tst_office SOURCES
+	${RYTE_SRC}/core/Archives.cpp
+	${RYTE_SRC}/core/Packager.cpp
+	${RYTE_SRC}/studio/vector/VectorPath.cpp
 	${RYTE_SRC}/core/Zip.cpp
+	${RYTE_SRC}/core/Aes.cpp
 	${RYTE_SRC}/office/viewers/OfficeDoc.cpp
 	${RYTE_SRC}/office/viewers/OfficeDocText.cpp
 	${RYTE_SRC}/office/viewers/OfficeDocHwp.cpp

@@ -1,5 +1,7 @@
 #include "project/RecoveryCenter.h"
 
+#include "theme/ThemeManager.h"
+
 #include "ai/AiActions.h"
 #include "core/Settings.h"
 
@@ -176,7 +178,7 @@ void RecoveryCenter::refresh()
 		const QString what = a.kind == AiActionLog::Kind::Write ? (a.existed ? tr("AI rewrote") : tr("AI created"))
 			: a.kind == AiActionLog::Kind::Edit																	  ? tr("AI edited")
 																												  : tr("AI deleted");
-		entries << Entry { a.time, QStringLiteral("✦ %1 %2\n%3 · %4%5")
+		entries << Entry { a.time, QStringLiteral("%1 %2\n%3 · %4%5")
 									   .arg(what, QDir(m_root).relativeFilePath(a.path), locale.toString(a.time, QLocale::ShortFormat), a.chatTitle,
 										   a.reverted ? QStringLiteral(" · ") + tr("undone") : QString()),
 			a.id, true };
@@ -186,6 +188,7 @@ void RecoveryCenter::refresh()
 		auto *item = new QListWidgetItem(e.text, m_snapshots);
 		item->setData(Qt::UserRole, e.id);
 		item->setData(Qt::UserRole + 1, e.ai);
+		item->setIcon(RYTE_THEME.icon(e.ai ? QStringLiteral("sparkle") : QStringLiteral("clock"))); // AI changes and snapshots
 		if (e.id == keep) {
 			m_snapshots->setCurrentItem(item);
 		}

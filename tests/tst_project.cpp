@@ -15,6 +15,8 @@
 #include <QRandomGenerator>
 #include <QtEndian>
 #include <QTemporaryDir>
+#include "testing/JUnit.h"
+
 #include <QTest>
 #include <QThread>
 
@@ -46,6 +48,85 @@ class TestProject : public QObject
 	Q_OBJECT
 
 private slots:
+
+	void junitDiscoveryAndReports()
+	{
+		const QString java = QStringLiteral(
+			"package com.example;\n\nimport org.junit.jupiter.api.*;\n\nclass CalcTest {\n    @Test\n    void adds() { }\n\n"
+			"    @ParameterizedTest\n    @ValueSource(ints = {1, 2})\n    public void positive(int n) { }\n\n    void helper() { }\n\n"
+			"    @Nested\n    class Inner {\n        @Test void deep() { }\n    }\n}\n");
+		QList<JUnit::Found> f = JUnit::scan(java, false);
+		QCOMPARE(f.size(), 3);
+		QCOMPARE(f.at(0).className, QStringLiteral("com.example.CalcTest"));
+		QCOMPARE(f.at(0).method, QStringLiteral("adds"));
+		QCOMPARE(f.at(0).line, 6);
+		QCOMPARE(f.at(1).method, QStringLiteral("positive"));
+		QCOMPARE(f.at(2).method, QStringLiteral("deep"));
+		const QString kotlin = QStringLiteral("package demo\n\nimport kotlin.test.Test\n\nclass ShopTest {\n    @Test\n    fun `adds two items`() { }\n    @Test fun empty() { }\n}\n");
+		f = JUnit::scan(kotlin, true);
+		QCOMPARE(f.size(), 2);
+		QCOMPARE(f.at(0).method, QStringLiteral("adds two items"));
+		QCOMPARE(f.at(1).className, QStringLiteral("demo.ShopTest"));
+		QVERIFY(JUnit::isTestSource(QStringLiteral("/p/src/test/java/com/example/CalcTest.java")));
+		QVERIFY(!JUnit::isTestSource(QStringLiteral("/p/src/main/java/App.java")));
+
+		QTemporaryDir dir;
+		QDir().mkpath(dir.filePath(QStringLiteral("app/src/test/java")));
+		const auto touch = [&](const QString &rel) {
+			QFile file(dir.filePath(rel));
+			QVERIFY(file.open(QIODevice::WriteOnly));
+		};
+		touch(QStringLiteral("gradlew"));
+		touch(QStringLiteral("settings.gradle.kts"));
+		touch(QStringLiteral("app/build.gradle.kts"));
+		JUnit::Module m = JUnit::moduleOf(dir.filePath(QStringLiteral("app/src/test/java/CalcTest.java")), dir.path());
+		QVERIFY(m.tool == JUnit::Tool::Gradle);
+		QCOMPARE(QDir(m.dir).canonicalPath(), QDir(dir.filePath(QStringLiteral("app"))).canonicalPath());
+		QCOMPARE(QDir(m.runDir).canonicalPath(), QDir(dir.path()).canonicalPath());
+		QString program;
+		QStringList args = JUnit::command(m, QStringLiteral("/w/gradlew"), { QStringLiteral("com.example.CalcTest#adds") }, &program);
+		QCOMPARE(program, QStringLiteral("/w/gradlew"));
+		QVERIFY(args.contains(QStringLiteral("-p")) && args.contains(QStringLiteral("com.example.CalcTest.adds")));
+		JUnit::Module maven { JUnit::Tool::Maven, QStringLiteral("/m"), QStringLiteral("/m") };
+		args = JUnit::command(maven, QString(), { QStringLiteral("a.B#x"), QStringLiteral("a.B#y"), QStringLiteral("a.C") }, &program);
+		QCOMPARE(program, QStringLiteral("mvn"));
+		QVERIFY2(args.contains(QStringLiteral("-Dtest=a.B#x+y,a.C")), qPrintable(args.join(QLatin1Char(' '))));
+
+		// The XML Gradle and Surefire write.
+		const QByteArray xml = R"x(<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.CalcTest" tests="4" skipped="1" failures="1" errors="0">
+  <testcase name="adds()" classname="com.example.CalcTest" time="0.01"/>
+  <testcase name="[1] n=1" classname="com.example.CalcTest" time="0.0"/>
+  <testcase name="positive(int)[2]" classname="com.example.CalcTest" time="0.0">
+    <failure message="expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError">trace</failure>
+  </testcase>
+  <testcase name="positive(int)[1]" classname="com.example.CalcTest" time="0.0"/>
+  <testcase name="later()" classname="com.example.CalcTest" time="0.0"><skipped/></testcase>
+</testsuite>)x";
+		QString failures;
+		const QHash<QString, JUnit::Result> r = JUnit::parseReport(xml, &failures);
+		QVERIFY(r.value(QStringLiteral("com.example.CalcTest#adds")) == JUnit::Result::Passed);
+		QVERIFY(r.value(QStringLiteral("com.example.CalcTest#positive")) == JUnit::Result::Failed); // one case failed, a later one passed
+		QVERIFY(r.value(QStringLiteral("com.example.CalcTest#later")) == JUnit::Result::Skipped);
+		QVERIFY(failures.contains(QStringLiteral("expected: <true>")));
+
+		// Maven's compiler errors land in Problems.
+		const QString out = QStringLiteral("[INFO] Compiling 3 source files\n[ERROR] %1/src/main/java/App.java:[12,5] cannot find symbol\n"
+										   "[WARNING] %1/src/main/kotlin/K.kt: (3, 9) Variable 'x' is never used\n").arg(dir.path());
+		const QList<ProblemMatchers::Problem> problems = ProblemMatchers::match(ProblemMatchers::autoDetect(), out, dir.path());
+		bool javaError = false;
+		bool kotlinWarning = false;
+		for (const ProblemMatchers::Problem &p : problems) {
+			javaError = javaError || (p.path.endsWith(QLatin1String("App.java")) && p.diagnostic.line == 11 && p.diagnostic.severity == 1);
+			kotlinWarning = kotlinWarning || (p.path.endsWith(QLatin1String("K.kt")) && p.diagnostic.line == 2);
+		}
+		QStringList seen;
+		for (const ProblemMatchers::Problem &p : problems) {
+			seen << QStringLiteral("%1:%2 sev %3").arg(p.path).arg(p.diagnostic.line).arg(p.diagnostic.severity);
+		}
+		QVERIFY2(javaError, qPrintable(seen.join(QLatin1Char('|'))));
+		QVERIFY2(kotlinWarning, qPrintable(seen.join(QLatin1Char('|'))));
+	}
 	void npmScriptsUseTheLockFilesRunner()
 	{
 		QTemporaryDir dir;

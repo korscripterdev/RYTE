@@ -1,9 +1,12 @@
+#include "ai/AiCli.h"
 #include "ai/AiProtocol.h"
 #include "ai/AiSkills.h"
 #include "core/Secrets.h"
 
 #include <QDir>
+#include <QFile>
 #include <QJsonDocument>
+#include <QProcess>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
@@ -39,6 +42,73 @@ private:
 	}
 
 private slots:
+
+	void aiCliCatalog()
+	{
+		QVERIFY(AiCli::all().size() >= 12);
+		const AiCli::Cli *claude = AiCli::find(QStringLiteral("claude"));
+		QVERIFY(claude);
+		QCOMPARE(AiCli::headlessCommand(*claude, QStringLiteral("fix it")), (QStringList { QStringLiteral("-p"), QStringLiteral("fix it") }));
+		QVERIFY(AiCli::headlessCommand(*AiCli::find(QStringLiteral("copilot")), QStringLiteral("x")).isEmpty());
+		QCOMPARE(AiCli::shellCommand(QStringLiteral("claude"), { QStringLiteral("-p"), QStringLiteral("it's \"ok\"") }, false), QStringLiteral("claude -p 'it'\\''s \"ok\"'"));
+		QCOMPARE(AiCli::shellCommand(QStringLiteral("C:\\Program Files\\x.exe"), { QStringLiteral("a b") }, true), QStringLiteral("\"C:\\Program Files\\x.exe\" \"a b\""));
+		const QList<AiCli::Worktree> list = AiCli::parseWorktreeList(QStringLiteral(
+			"worktree /r/app\nHEAD 1111\nbranch refs/heads/main\n\nworktree /r/app-agents/claude-1\nHEAD 2222\nbranch refs/heads/ryte/claude-1\n\nworktree /r/x\nHEAD 3333\ndetached\n"));
+		QCOMPARE(list.size(), 3);
+		QCOMPARE(list.at(1).branch, QStringLiteral("ryte/claude-1"));
+		QVERIFY(!list.at(0).agent && list.at(1).agent && !list.at(2).agent);
+	}
+
+	void aiCliWorktrees()
+	{
+		if (QStandardPaths::findExecutable(QStringLiteral("git")).isEmpty()) {
+			QSKIP("git not found");
+		}
+		QTemporaryDir dir;
+		const QString repo = dir.filePath(QStringLiteral("app"));
+		QDir().mkpath(repo);
+		const auto run = [&](const QStringList &args, const QString &cwd) {
+			QProcess p;
+			p.setWorkingDirectory(cwd);
+			p.start(QStringLiteral("git"), args);
+			QVERIFY(p.waitForFinished(30000));
+			QVERIFY2(p.exitCode() == 0, p.readAllStandardError().constData());
+		};
+		const auto write = [](const QString &path, const QByteArray &data) {
+			QFile f(path);
+			QVERIFY(f.open(QIODevice::WriteOnly));
+			f.write(data);
+		};
+		run({ QStringLiteral("init"), QStringLiteral("-q"), QStringLiteral("-b"), QStringLiteral("main") }, repo);
+		run({ QStringLiteral("config"), QStringLiteral("user.name"), QStringLiteral("Test") }, repo);
+		run({ QStringLiteral("config"), QStringLiteral("user.email"), QStringLiteral("test@example.invalid") }, repo);
+		QString error;
+		AiCli::Worktree w;
+		QVERIFY(!AiCli::addAgentWorktree(repo, QStringLiteral("claude"), &w, &error)); // no commit yet
+		write(repo + QStringLiteral("/a.txt"), "one\n");
+		run({ QStringLiteral("add"), QStringLiteral(".") }, repo);
+		run({ QStringLiteral("commit"), QStringLiteral("-q"), QStringLiteral("-m"), QStringLiteral("first") }, repo);
+		QVERIFY2(AiCli::addAgentWorktree(repo, QStringLiteral("claude"), &w, &error), qPrintable(error));
+		QVERIFY(w.branch.startsWith(QStringLiteral("ryte/claude-")));
+		QVERIFY(QFile::exists(w.path + QStringLiteral("/a.txt")));
+		QVERIFY(w.path.contains(QStringLiteral("app-agents")));
+		// The agent works in its own folder; the main folder doesn't change.
+		write(w.path + QStringLiteral("/b.txt"), "from the agent\n");
+		QVERIFY(!QFile::exists(repo + QStringLiteral("/b.txt")));
+		QCOMPARE(AiCli::changedFiles(repo, w, &error), QStringList { QStringLiteral("b.txt") });
+		bool listed = false;
+		for (const AiCli::Worktree &t : AiCli::worktrees(repo, &error)) {
+			listed = listed || (t.agent && t.branch == w.branch);
+		}
+		QVERIFY(listed);
+		// Uncommitted work blocks removal without force.
+		QVERIFY(!AiCli::removeAgent(repo, w, false, &error));
+		QString message;
+		QVERIFY2(AiCli::mergeAgent(repo, w, &message), qPrintable(message));
+		QVERIFY(QFile::exists(repo + QStringLiteral("/b.txt")));
+		QVERIFY2(AiCli::removeAgent(repo, w, false, &error), qPrintable(error));
+		QVERIFY(!QFile::exists(w.path));
+	}
 	void suggestedModel()
 	{
 		const QString google = QStringLiteral("[{ \"error\": { \"code\": 404, \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. "

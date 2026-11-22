@@ -39,7 +39,7 @@ public:
 	explicit Model3DCanvas(ModelEditor *editor) : QWidget(editor), m_editor(editor)
 	{
 		setFocusPolicy(Qt::StrongFocus);
-		setMinimumSize(300, 200);
+		setMinimumSize(160, 120); // small enough that the list and the fields beside it still fit
 		m_full.setSingleShot(true);
 		m_full.setInterval(120);
 		connect(&m_full, &QTimer::timeout, this, [this] {

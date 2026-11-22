@@ -18,6 +18,7 @@
 #include <QMenu>
 #include <QSaveFile>
 #include <QScrollArea>
+#include <QScrollBar>
 #include <QSet>
 #include <QSplitter>
 #include <QStandardPaths>
@@ -118,27 +119,32 @@ VideoEditor::VideoEditor(const QString &path, QWidget *parent)
 	ml->setContentsMargins(4, 4, 4, 4);
 	m_preview = new QLabel(monitor);
 	m_preview->setAlignment(Qt::AlignCenter);
-	m_preview->setMinimumSize(320, 180);
+	m_preview->setMinimumSize(320, 90); // low, so a short editor keeps the buttons below it visible
 	m_preview->setStyleSheet(QStringLiteral("QLabel { background: black; color: #888; }"));
 	m_preview->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);
 	ml->addWidget(m_preview, 1);
 	auto *transport = new QHBoxLayout;
 	const auto tbtn = [monitor, transport](const QString &text, const QString &tip) {
 		auto *b = new QToolButton(monitor);
-		b->setText(text);
+		EditorKit::setThemeIcon(b, text);
 		b->setToolTip(tip);
+		b->setAccessibleName(tip);
 		b->setAutoRaise(true);
 		transport->addWidget(b);
 		return b;
 	};
-	connect(tbtn(QStringLiteral("⏮"), tr("Start (Home)")), &QToolButton::clicked, this, [this] { setPlayhead(0); });
-	connect(tbtn(QStringLiteral("◀"), tr("One frame back (←)")), &QToolButton::clicked, this, [this] { setPlayhead(m_playhead - 1 / m_project.fps); });
-	connect(tbtn(tr("▶ Play"), tr("Render a quick preview from the playhead and play it")), &QToolButton::clicked, this, &VideoEditor::playPreview);
-	connect(tbtn(QStringLiteral("▶"), tr("One frame forward (→)")), &QToolButton::clicked, this, [this] { setPlayhead(m_playhead + 1 / m_project.fps); });
-	connect(tbtn(QStringLiteral("⏭"), tr("End (End)")), &QToolButton::clicked, this, [this] { setPlayhead(m_project.duration()); });
+	connect(tbtn(QStringLiteral("skip-back"), tr("Start (Home)")), &QToolButton::clicked, this, [this] { setPlayhead(0); });
+	connect(tbtn(QStringLiteral("chevron-left"), tr("One frame back (←)")), &QToolButton::clicked, this, [this] { setPlayhead(m_playhead - 1 / m_project.fps); });
+	QToolButton *play = tbtn(QStringLiteral("play"), tr("Render a quick preview from the playhead and play it"));
+	play->setText(tr("Play"));
+	play->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+	connect(play, &QToolButton::clicked, this, &VideoEditor::playPreview);
+	connect(tbtn(QStringLiteral("chevron-right"), tr("One frame forward (→)")), &QToolButton::clicked, this, [this] { setPlayhead(m_playhead + 1 / m_project.fps); });
+	connect(tbtn(QStringLiteral("skip-forward"), tr("End (End)")), &QToolButton::clicked, this, [this] { setPlayhead(m_project.duration()); });
 	m_timecode = new QLabel(monitor);
-	transport->addWidget(m_timecode, 1, Qt::AlignRight);
+	transport->addStretch();
 	ml->addLayout(transport);
+	ml->addWidget(m_timecode, 0, Qt::AlignHCenter); // its own line: never cut off beside the buttons
 	// Inspector.
 	auto *scroll = new QScrollArea(top);
 	scroll->setWidgetResizable(true);
@@ -197,6 +203,8 @@ VideoEditor::VideoEditor(const QString &path, QWidget *parent)
 	colorButton->setAutoRaise(true);
 	form->addRow(tr("Title / card colour"), colorButton);
 	scroll->setWidget(m_inspector);
+	// The splitter may not squeeze the fields under their own width (they were cut off at the right).
+	scroll->setMinimumWidth(m_inspector->minimumSizeHint().width() + scroll->verticalScrollBar()->sizeHint().width() + 2);
 	top->addWidget(binBox);
 	top->addWidget(monitor);
 	top->addWidget(scroll);
@@ -324,7 +332,7 @@ void VideoEditor::buildToolbar()
 	EditorKit::button(bar, tr("Save"), tr("Save the project (Ctrl+S)"), [this] { save(); });
 	EditorKit::button(bar, tr("Export…"), tr("Render MP4, WebM, GIF, MP3 or WAV"), [this] { exportDialog(); });
 	bar->addSeparator();
-	EditorKit::button(bar, QStringLiteral("↶"), tr("Undo (Ctrl+Z)"), [this] {
+	EditorKit::iconButton(bar, QStringLiteral("undo"), tr("Undo (Ctrl+Z)"), [this] {
 		if (!m_undo.isEmpty()) {
 			m_redo << m_project;
 			m_project = m_undo.takeLast();
@@ -333,7 +341,7 @@ void VideoEditor::buildToolbar()
 			requestFrame();
 		}
 	});
-	EditorKit::button(bar, QStringLiteral("↷"), tr("Redo (Ctrl+Y)"), [this] {
+	EditorKit::iconButton(bar, QStringLiteral("redo"), tr("Redo (Ctrl+Y)"), [this] {
 		if (!m_redo.isEmpty()) {
 			m_undo << m_project;
 			m_project = m_redo.takeLast();

@@ -1,6 +1,7 @@
 #pragma once
 
 // The video editor's timeline: tracks, clips (move, trim, snap), the ruler and the playhead.
+#include "theme/ThemeManager.h"
 #include "media/video/VideoEditor.h"
 
 #include "office/common/EditorKit.h"
@@ -74,8 +75,18 @@ protected:
 			p.fillRect(lane.adjusted(kHeader, 0, 0, 0), row % 2 ? (dark ? QColor(255, 255, 255, 6) : QColor(0, 0, 0, 6)) : Qt::transparent);
 			p.fillRect(QRect(0, lane.top(), kHeader, kTrack), dark ? QColor(0x24, 0x27, 0x2e) : QColor(0xe4, 0xe6, 0xea));
 			p.setPen(palette().color(QPalette::Text));
-			p.drawText(QRect(6, lane.top(), kHeader - 8, kTrack), Qt::AlignVCenter | Qt::AlignLeft,
-				t.name + (t.muted ? QStringLiteral(" 🔇") : QString()) + (t.hidden ? QStringLiteral(" ⊘") : QString()));
+			// Muted and hidden tracks show the volume-off and eye icons at the right of the header.
+			int textRight = kHeader - 8;
+			const int iconSize = 14;
+			for (const auto &[on, icon] : { std::pair { t.muted, "volume-off" }, std::pair { t.hidden, "eye-off" } }) {
+				if (on) {
+					textRight -= iconSize + 4;
+					RYTE_THEME.icon(QString::fromLatin1(icon), palette().color(QPalette::Text))
+						.paint(&p, QRect(textRight + 4, lane.top() + (kTrack - iconSize) / 2, iconSize, iconSize));
+				}
+			}
+			p.drawText(QRect(6, lane.top(), textRight - 6, kTrack), Qt::AlignVCenter | Qt::AlignLeft,
+				p.fontMetrics().elidedText(t.name, Qt::ElideRight, textRight - 6));
 		}
 		// Ruler.
 		p.fillRect(QRect(0, 0, width(), kRuler), dark ? QColor(0x26, 0x29, 0x30) : QColor(0xdd, 0xe0, 0xe5));

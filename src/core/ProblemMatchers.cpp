@@ -75,6 +75,17 @@ Matcher builtin(const QString &name)
 		m.source = QStringLiteral("kotlin");
 		m.patterns << pattern(R"re(^(e|w|error|warning): (?:file://)?(.+?\.kts?):(\d+):(\d+):? (.*)$)re",
 			{ { "severity", 1 }, { "file", 2 }, { "line", 3 }, { "column", 4 }, { "message", 5 } });
+	} else if (name == QLatin1String("$maven")) {
+		// "[ERROR] /src/App.java:[12,5] cannot find symbol" (maven-compiler-plugin); the
+		// kotlin-maven-plugin's "[ERROR] /src/App.kt: (12, 5) …" is $maven-kotlin.
+		m.source = QStringLiteral("maven");
+		m.patterns << pattern(R"re(^\[(ERROR|WARNING)\]\s+(?:file://)?(.+?\.(?:java|kts?|scala|groovy)):\[(\d+),(\d+)\]\s+(.*)$)re",
+			{ { "severity", 1 }, { "file", 2 }, { "line", 3 }, { "column", 4 }, { "message", 5 } });
+	} else if (name == QLatin1String("$maven-kotlin")) {
+		// A matcher's patterns are consecutive lines, so this one-line form is a matcher of its own.
+		m.source = QStringLiteral("maven");
+		m.patterns << pattern(R"re(^\[(ERROR|WARNING)\]\s+(?:file://)?(.+?\.(?:java|kts?)):\s*\((\d+),\s*(\d+)\)\s+(.*)$)re",
+			{ { "severity", 1 }, { "file", 2 }, { "line", 3 }, { "column", 4 }, { "message", 5 } });
 	} else if (name == QLatin1String("$cmake")) {
 		m.source = QStringLiteral("cmake");
 		m.patterns << pattern(R"re(^CMake (Error|Warning)(?: \(dev\))? at (.+?):(\d+) \((.*)\):?$)re",
@@ -223,8 +234,8 @@ void matchPython(const Matcher &m, const QStringList &lines, const QString &cwd,
 QStringList builtinNames()
 {
 	return { QStringLiteral("$gcc"), QStringLiteral("$msCompile"), QStringLiteral("$tsc"), QStringLiteral("$eslint-compact"), QStringLiteral("$eslint-stylish"),
-		QStringLiteral("$go"), QStringLiteral("$rustc"), QStringLiteral("$python"), QStringLiteral("$javac"), QStringLiteral("$kotlinc"), QStringLiteral("$cmake"),
-		QStringLiteral("$dotnet") };
+		QStringLiteral("$go"), QStringLiteral("$rustc"), QStringLiteral("$python"), QStringLiteral("$javac"), QStringLiteral("$kotlinc"), QStringLiteral("$maven"), QStringLiteral("$maven-kotlin"),
+		QStringLiteral("$cmake"), QStringLiteral("$dotnet") };
 }
 
 QList<Matcher> parse(const QJsonValue &value, const QString &root, QString *error)
@@ -332,7 +343,7 @@ QList<Matcher> parse(const QJsonValue &value, const QString &root, QString *erro
 QList<Matcher> autoDetect()
 {
 	QList<Matcher> out;
-	for (const char *name : { "$gcc", "$msCompile", "$tsc", "$rustc", "$python", "$javac", "$kotlinc", "$go", "$cmake" }) {
+	for (const char *name : { "$gcc", "$msCompile", "$tsc", "$rustc", "$python", "$javac", "$kotlinc", "$maven", "$maven-kotlin", "$go", "$cmake" }) {
 		out << builtin(QString::fromLatin1(name));
 	}
 	return out;

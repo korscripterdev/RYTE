@@ -33,7 +33,7 @@ void AudioEditor::buildToolbar()
 		if (!path.isEmpty() && !writeFile(path, &error)) EditorKit::showError(this, tr("Export"), error);
 	});
 	bar->addSeparator();
-	EditorKit::button(bar, tr("▶ Play"), tr("Play the selection, or from the playhead (Space)"), [this] { play(true); });
+	EditorKit::setThemeIcon(EditorKit::button(bar, tr("Play"), tr("Play the selection, or from the playhead (Space)"), [this] { play(true); }), QStringLiteral("play"), tr("Play"));
 	EditorKit::button(bar, tr("■ Stop"), tr("Stop"), [this] { stop(); });
 	QToolButton *loop = EditorKit::button(bar, tr("Loop"), tr("Repeat the selection"), nullptr, true);
 	connect(loop, &QToolButton::toggled, this, [this](bool on) { m_loop = on; });

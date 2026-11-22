@@ -173,6 +173,20 @@ Operations take `frame` and `layer` (default the current ones); a region is `x`,
 | `resizeCanvas` | `width`, `height`, `centre` |
 | `setFps` / `select` | `fps` / `frame`, `layer` |
 
+### `vector` — SVG in the Vector Editor
+
+State: `width`, `height`, `viewBox` of the drawing and `shapes` — each drawable shape in document
+order with `index`, `tag` (path, rect, circle, ellipse, line, polyline, polygon), `id`, `d` (its
+outline as absolute path data: M, L, Q, C, Z), `fill`, `stroke`, `strokeWidth`, `transform`.
+Indexes refer to the state before the apply; groups, gradients, text and styles are kept as written.
+
+| op | fields |
+|---|---|
+| `addPath` | `d`, optional `fill` (default `none`), `stroke` (default `#000000`), `strokeWidth` |
+| `setPath` | `index`, `d` (a shape that is not a path becomes one, keeping its other attributes) |
+| `setStyle` | `index`, any of `fill`, `stroke`, `strokeWidth` |
+| `delete` | `index` |
+
 ### `ui` — UI designs (.ryui)
 
 State: the `.ryui` JSON (`title`, `width`, `height`, `background`, `elements`, `window`, `script`),

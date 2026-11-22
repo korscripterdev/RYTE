@@ -30,6 +30,8 @@ public:
 	void setWorkingDirectory(const QString &dir);
 	QString workingDirectory() const;
 	void runCommand(const QString &command, const QString &cwd = QString(), bool clearFirst = false);
+	// A terminal of its own, named `name`, running `command` in `cwd` (an AI agent, a server).
+	TerminalWidget *runInNewTerminal(const QString &command, const QString &cwd, const QString &name);
 	bool isBusy() const;
 	void stop();
 	void clear();

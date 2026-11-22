@@ -60,12 +60,15 @@ QByteArray SceneEditor::exportHtml(const QJsonObject &sceneIn, const QString &fo
 (function () {
 var SCENE = %3, ASSETS = %4;
 var canvas = document.getElementById('game'), ctx = canvas.getContext('2d');
-var images = {}, sounds = {};
+var images = {}, sounds = {}, music = null;
 Object.keys(ASSETS.images || {}).forEach(function (k) { var i = new Image(); i.src = ASSETS.images[k]; images[k] = i; });
 Object.keys(ASSETS.sounds || {}).forEach(function (k) { sounds[k] = ASSETS.sounds[k]; });
 var host = {
   log: function (level, m) { (level === 'error' ? console.error : console.log)(m); },
   playSound: function (n) { if (sounds[n]) { try { new Audio(sounds[n]).play(); } catch (e) {} } },
+  playMusic: function (n, loop, vol) { if (music) music.pause(); music = sounds[n] ? new Audio(sounds[n]) : null; if (music) { music.loop = loop; music.volume = vol; music.play().catch(function () {}); } },
+  stopMusic: function () { if (music) { music.pause(); music = null; } },
+  setMusicVolume: function (v) { if (music) music.volume = v; },
   loadScene: function () { return null; }
 };
 var game = new RyteEngine.Game(SCENE, host);

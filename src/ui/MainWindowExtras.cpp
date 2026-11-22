@@ -270,6 +270,17 @@ void MainWindow::buildExtraCommands(const ExtraMenus &menus)
 			openWithDefaultApp(tab->filePath());
 		}
 	}, QStringLiteral("folder-open"));
+	addCommand(file, QT_TR_NOOP("Open With…"), QKeySequence(), [this] {
+		if (EditorTab *tab = currentTab(); tab && !tab->filePath().isEmpty()) {
+			FileActions::openWith(this, tab->filePath());
+		}
+	}, QStringLiteral("external"));
+	addCommand(file, QT_TR_NOOP("Run Program…"), QKeySequence(), [this] {
+		const QString path = QFileDialog::getOpenFileName(this, tr("Run Program"), m_root.isEmpty() ? QDir::homePath() : m_root);
+		if (!path.isEmpty()) {
+			FileActions::run(this, path);
+		}
+	}, QStringLiteral("play"));
 	addCommand(file, QT_TR_NOOP("Copy File Contents"), QKeySequence(), [this] {
 		if (auto *code = currentCodeTab()) {
 			QApplication::clipboard()->setText(code->editor()->toPlainText());

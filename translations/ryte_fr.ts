@@ -391,6 +391,68 @@ Les annuler quand même ?</translation>
             <translation>Clé d'API de %1 enregistrée. Choisissez maintenant un modèle : tapez son nom ou appuyez sur le bouton de liste.</translation>
         </message>
         <message>
+            <source>Or type your own answer below.</source>
+            <translation>Ou tapez votre propre réponse ci-dessous.</translation>
+        </message>
+        <message>
+            <source>Waiting for your answer</source>
+            <translation>En attente de votre réponse</translation>
+        </message>
+        <message>
+            <source>No answer</source>
+            <translation>Pas de réponse</translation>
+        </message>
+        <message>
+            <source>AI wants to create a file</source>
+            <translation>L'IA veut créer un fichier</translation>
+        </message>
+        <message>
+            <source>Create %1?</source>
+            <translation>Créer %1 ?</translation>
+        </message>
+        <message>
+            <source>Connected to a new %1</source>
+            <translation>Connecté à un nouveau %1</translation>
+        </message>
+        <message>
+            <source>Connected to %1 (%2)</source>
+            <translation>Connecté à %1 (%2)</translation>
+        </message>
+        <message>
+            <source>AI wants to change %1</source>
+            <translation>L'IA veut modifier %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Apply %n operation(s)?</source>
+            <translation>
+                <numerusform>Appliquer %n opération ?</numerusform>
+                <numerusform>Appliquer %n opérations ?</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%1: applied %n operation(s)</source>
+            <translation>
+                <numerusform>%1 : %n opération appliquée</numerusform>
+                <numerusform>%1 : %n opérations appliquées</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>SSH connection to %1: %2</source>
+            <translation>Connexion SSH à %1 : %2</translation>
+        </message>
+        <message>
+            <source>AI wants to run a command over SSH</source>
+            <translation>L'IA veut lancer une commande via SSH</translation>
+        </message>
+        <message>
+            <source>Run this on %1 (%2)?
+
+%3</source>
+            <translation>Lancer ceci sur %1 (%2) ?
+
+%3</translation>
+        </message>
+        <message>
             <source>AI CHAT · DEV STUDIO</source>
             <translation>CHAT IA · DEV STUDIO</translation>
         </message>
@@ -566,6 +628,10 @@ Les annuler quand même ?</translation>
             <translation>Exécuter des commandes</translation>
         </message>
         <message>
+            <source>Run commands on SSH hosts</source>
+            <translation>Commandes sur les hôtes SSH</translation>
+        </message>
+        <message>
             <source>Ask every time</source>
             <translation>Toujours demander</translation>
         </message>
@@ -624,6 +690,45 @@ Les annuler quand même ?</translation>
         <message>
             <source>Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; what it may write, edit, delete or run without asking is set under Permissions in the ⋯ menu. / lists commands: your own go in .claude/commands or %1, skills in .claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.</source>
             <translation>Tapez une question et appuyez sur Entrée. L’IA peut lire les fichiers du dossier ouvert, y chercher, charger des skills et utiliser des outils MCP ; ce qu’elle peut écrire, modifier, supprimer ou exécuter sans demander se règle dans Autorisations, menu ⋯. / liste les commandes : les vôtres vont dans .claude/commands ou %1, les skills dans .claude/skills ou %2 (comme Claude Code). Échap arrête une réponse.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AiCli</name>
+        <message>
+            <source>Git was not found</source>
+            <translation>Git introuvable</translation>
+        </message>
+        <message>
+            <source>git %1 took too long</source>
+            <translation>git %1 a pris trop de temps</translation>
+        </message>
+        <message>
+            <source>%1 is not in a Git repository</source>
+            <translation>%1 n'est pas dans un dépôt Git</translation>
+        </message>
+        <message>
+            <source>The repository has no commit yet: commit once, then agents can branch from it.</source>
+            <translation>Le dépôt n'a pas encore de commit : faites-en un, puis les agents pourront créer des branches.</translation>
+        </message>
+        <message>
+            <source>Could not commit the agent's changes: %1</source>
+            <translation>Impossible de valider les changements de l'agent : %1</translation>
+        </message>
+        <message>
+            <source>The merge has conflicts: resolve them in the editor, then commit.</source>
+            <translation>La fusion a des conflits : résolvez-les dans l'éditeur, puis validez.</translation>
+        </message>
+        <message>
+            <source>Could not merge %1: %2</source>
+            <translation>Impossible de fusionner %1 : %2</translation>
+        </message>
+        <message>
+            <source>Merged %1</source>
+            <translation>%1 fusionné</translation>
+        </message>
+        <message>
+            <source>The folder is gone; the branch %1 stays because it has work that was not merged.</source>
+            <translation>Le dossier est supprimé ; la branche %1 reste car elle contient du travail non fusionné.</translation>
         </message>
     </context>
     <context>
@@ -913,6 +1018,188 @@ Les annuler quand même ?</translation>
         </message>
     </context>
     <context>
+        <name>ArchiveViewer</name>
+        <message>
+            <source>Extract All…</source>
+            <translation>Tout extraire…</translation>
+        </message>
+        <message>
+            <source>Extract everything into a folder</source>
+            <translation>Tout extraire dans un dossier</translation>
+        </message>
+        <message>
+            <source>Extract Selected…</source>
+            <translation>Extraire la sélection…</translation>
+        </message>
+        <message>
+            <source>Extract the selected files and folders</source>
+            <translation>Extraire les fichiers et dossiers sélectionnés</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Ouvrir</translation>
+        </message>
+        <message>
+            <source>Open the selected file in RYTE (double-click does the same)</source>
+            <translation>Ouvrir le fichier sélectionné dans RYTE (ou double-cliquer)</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>Actualiser</translation>
+        </message>
+        <message>
+            <source>Read the archive again</source>
+            <translation>Relire l'archive</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Nom</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Taille</translation>
+        </message>
+        <message>
+            <source>Modified</source>
+            <translation>Modifié</translation>
+        </message>
+        <message>
+            <source>Reading %1…</source>
+            <translation>Lecture de %1…</translation>
+        </message>
+        <message>
+            <source>Could not read the archive: %1</source>
+            <translation>Impossible de lire l'archive : %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s), %1 unpacked, %2 on disk</source>
+            <translation>
+                <numerusform>%n fichier, %1 décompressé, %2 sur le disque</numerusform>
+                <numerusform>%n fichiers, %1 décompressés, %2 sur le disque</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>protected by a password</source>
+            <translation>protégé par mot de passe</translation>
+        </message>
+        <message>
+            <source>Extracting %1…</source>
+            <translation>Extraction de %1…</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>Mot de passe</translation>
+        </message>
+        <message>
+            <source>%1 is protected by a password:</source>
+            <translation>%1 est protégé par un mot de passe :</translation>
+        </message>
+        <message>
+            <source>Wrong password for %1. Try again:</source>
+            <translation>Mot de passe incorrect pour %1. Réessayez :</translation>
+        </message>
+        <message>
+            <source>Too many wrong passwords</source>
+            <translation>Trop de mots de passe incorrects</translation>
+        </message>
+        <message>
+            <source>Extract All</source>
+            <translation>Tout extraire</translation>
+        </message>
+        <message>
+            <source>Extracted into %1</source>
+            <translation>Extrait dans %1</translation>
+        </message>
+        <message>
+            <source>Extract Selected</source>
+            <translation>Extraire la sélection</translation>
+        </message>
+        <message>
+            <source>Select files or folders in the list first.</source>
+            <translation>Sélectionnez d'abord des fichiers ou dossiers dans la liste.</translation>
+        </message>
+        <message>
+            <source>Compress</source>
+            <translation>Compresser</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>ZIP (opens everywhere)</source>
+            <translation>ZIP (s'ouvre partout)</translation>
+        </message>
+        <message>
+            <source>7z (smaller)</source>
+            <translation>7z (plus petit)</translation>
+        </message>
+        <message>
+            <source>tar.gz</source>
+            <translation>tar.gz</translation>
+        </message>
+        <message>
+            <source>tar.xz (smaller)</source>
+            <translation>tar.xz (plus petit)</translation>
+        </message>
+        <message>
+            <source>tar.bz2</source>
+            <translation>tar.bz2</translation>
+        </message>
+        <message>
+            <source>tar (not compressed)</source>
+            <translation>tar (non compressé)</translation>
+        </message>
+        <message>
+            <source>ISO disk image</source>
+            <translation>Image disque ISO</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Aucun</translation>
+        </message>
+        <message>
+            <source>AES-256 (strong; 7-Zip, WinZip, Keka, RYTE)</source>
+            <translation>AES-256 (fort ; 7-Zip, WinZip, Keka, RYTE)</translation>
+        </message>
+        <message>
+            <source>ZipCrypto (weak; opens in every unzip tool)</source>
+            <translation>ZipCrypto (faible ; s'ouvre avec tout outil)</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>Nom :</translation>
+        </message>
+        <message>
+            <source>Format:</source>
+            <translation>Format :</translation>
+        </message>
+        <message>
+            <source>Password:</source>
+            <translation>Mot de passe :</translation>
+        </message>
+        <message>
+            <source>Again:</source>
+            <translation>Confirmer :</translation>
+        </message>
+        <message>
+            <source>Encryption:</source>
+            <translation>Chiffrement :</translation>
+        </message>
+        <message>
+            <source>Passwords work with ZIP. A forgotten password cannot be recovered.</source>
+            <translation>Les mots de passe fonctionnent avec ZIP. Un mot de passe oublié ne peut pas être récupéré.</translation>
+        </message>
+        <message>
+            <source>%1 exists. Replace it?</source>
+            <translation>%1 existe déjà. Le remplacer ?</translation>
+        </message>
+        <message>
+            <source>Compressing…</source>
+            <translation>Compression…</translation>
+        </message>
+    </context>
+    <context>
         <name>AssetCheck</name>
         <message>
             <source>Image is %1, over the %2 recommended for mobile and the web</source>
@@ -994,12 +1281,12 @@ Les annuler quand même ?</translation>
             <translation>Exporter le son</translation>
         </message>
         <message>
-            <source>▶ Play</source>
-            <translation>▶ Lire</translation>
-        </message>
-        <message>
             <source>Play the selection, or from the playhead (Space)</source>
             <translation>Lire la sélection, ou depuis la tête de lecture (Espace)</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Lecture</translation>
         </message>
         <message>
             <source>■ Stop</source>
@@ -1813,6 +2100,22 @@ Durée : %6</translation>
             <translation>Coller</translation>
         </message>
         <message>
+            <source>Remove Mosaic</source>
+            <translation>Retirer la mosaïque</translation>
+        </message>
+        <message>
+            <source>Mosaic Selection</source>
+            <translation>Mosaïque sur la sélection</translation>
+        </message>
+        <message>
+            <source>Remove All Mosaics</source>
+            <translation>Retirer toutes les mosaïques</translation>
+        </message>
+        <message>
+            <source>Code Screenshot…</source>
+            <translation>Capture de code…</translation>
+        </message>
+        <message>
             <source>Change All Occurrences	Ctrl+Shift+L</source>
             <translation>Modifier toutes les occurrences	Ctrl+Shift+L</translation>
         </message>
@@ -2259,6 +2562,113 @@ Durée : %6</translation>
         <message>
             <source>Without checking the certificate anyone on the network can read and change the traffic.</source>
             <translation>Sans vérifier le certificat, n’importe qui sur le réseau peut lire et modifier le trafic.</translation>
+        </message>
+    </context>
+    <context>
+        <name>CodeScreenshot::Dialog</name>
+        <message>
+            <source>Text</source>
+            <translation>Texte</translation>
+        </message>
+        <message>
+            <source>Text to put on the picture:</source>
+            <translation>Texte à placer sur l'image :</translation>
+        </message>
+        <message>
+            <source>Code Screenshot</source>
+            <translation>Capture de code</translation>
+        </message>
+        <message>
+            <source>Pencil: thin lines</source>
+            <translation>Crayon : traits fins</translation>
+        </message>
+        <message>
+            <source>Pen: smooth lines</source>
+            <translation>Stylo : traits lisses</translation>
+        </message>
+        <message>
+            <source>Brush: thick strokes</source>
+            <translation>Pinceau : traits épais</translation>
+        </message>
+        <message>
+            <source>Highlighter: see-through marker</source>
+            <translation>Surligneur : marqueur transparent</translation>
+        </message>
+        <message>
+            <source>Rectangle</source>
+            <translation>Rectangle</translation>
+        </message>
+        <message>
+            <source>Ellipse</source>
+            <translation>Ellipse</translation>
+        </message>
+        <message>
+            <source>Arrow</source>
+            <translation>Flèche</translation>
+        </message>
+        <message>
+            <source>Text: click where it goes</source>
+            <translation>Texte : cliquez à l'endroit voulu</translation>
+        </message>
+        <message>
+            <source>Mosaic: drag over what to hide</source>
+            <translation>Mosaïque : glissez sur ce qu'il faut cacher</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Couleur</translation>
+        </message>
+        <message>
+            <source>The colour to draw with</source>
+            <translation>La couleur du dessin</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Taille</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Annuler (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>Rétablir (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Line numbers</source>
+            <translation>Numéros de ligne</translation>
+        </message>
+        <message>
+            <source>Window frame</source>
+            <translation>Cadre de fenêtre</translation>
+        </message>
+        <message>
+            <source>Shapes added after a mosaic are not hidden by it. Changing line numbers or the frame clears the drawing.</source>
+            <translation>Les formes ajoutées après une mosaïque ne sont pas cachées. Changer les numéros de ligne ou le cadre efface le dessin.</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Copier</translation>
+        </message>
+        <message>
+            <source>Save PNG…</source>
+            <translation>Enregistrer en PNG…</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Fermer</translation>
+        </message>
+        <message>
+            <source>Save PNG</source>
+            <translation>Enregistrer en PNG</translation>
+        </message>
+        <message>
+            <source>PNG image (*.png)</source>
+            <translation>Image PNG (*.png)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>Impossible d’enregistrer %1 : %2</translation>
         </message>
     </context>
     <context>
@@ -2946,6 +3356,10 @@ Durée : %6</translation>
         <message>
             <source>Replace All</source>
             <translation>Tout remplacer</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Fermer</translation>
         </message>
         <message>
             <source>Save</source>
@@ -4164,12 +4578,67 @@ Durée : %6</translation>
             <translation>Copier le chemin relatif</translation>
         </message>
         <message>
+            <source>Extract Here</source>
+            <translation>Extraire ici</translation>
+        </message>
+        <message>
+            <source>Extract To…</source>
+            <translation>Extraire vers…</translation>
+        </message>
+        <message>
+            <source>Extract To</source>
+            <translation>Extraire vers</translation>
+        </message>
+        <message numerus="yes">
+            <source>Compress %n Items…</source>
+            <translation>
+                <numerusform>Compresser %n élément…</numerusform>
+                <numerusform>Compresser %n éléments…</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Compress…</source>
+            <translation>Compresser…</translation>
+        </message>
+        <message>
+            <source>Convert Sound and Video Files…</source>
+            <translation>Convertir les fichiers son et vidéo…</translation>
+        </message>
+        <message>
+            <source>Convert…</source>
+            <translation>Convertir…</translation>
+        </message>
+        <message>
+            <source>Package as App or Installer…</source>
+            <translation>Empaqueter en app ou installeur…</translation>
+        </message>
+        <message>
+            <source>Edit in Vector Editor</source>
+            <translation>Modifier dans l'éditeur vectoriel</translation>
+        </message>
+        <message>
+            <source>Decode APK (apktool)</source>
+            <translation>Décoder l'APK (apktool)</translation>
+        </message>
+        <message>
+            <source>Build APK (apktool)</source>
+            <translation>Construire l'APK (apktool)</translation>
+        </message>
+        <message>
+            <source>Run</source>
+            <translation>Exécuter</translation>
+        </message>
+        <message>
             <source>Copy File Contents</source>
             <translation>Copier le contenu du fichier</translation>
         </message>
         <message>
             <source>Open with Default Application</source>
             <translation>Ouvrir avec l'application par défaut</translation>
+        </message>
+        <message>
+            <source>Open With…</source>
+            <translation>Ouvrir avec…</translation>
         </message>
         <message>
             <source>Reveal in Finder</source>
@@ -4766,12 +5235,44 @@ Durée : %6</translation>
             <translation>Impossible d’enregistrer %1</translation>
         </message>
         <message>
+            <source>Run Program</source>
+            <translation>Lancer un programme</translation>
+        </message>
+        <message>
+            <source>Run %1?
+
+A program can change files and settings on this computer. Run only programs you trust.</source>
+            <translation>Lancer %1 ?
+
+Un programme peut modifier les fichiers et réglages de cet ordinateur. Ne lancez que des programmes de confiance.</translation>
+        </message>
+        <message>
+            <source>Could not start %1.</source>
+            <translation>Impossible de lancer %1.</translation>
+        </message>
+        <message>
+            <source>Open With</source>
+            <translation>Ouvrir avec</translation>
+        </message>
+        <message>
+            <source>Applications (*.app)</source>
+            <translation>Applications (*.app)</translation>
+        </message>
+        <message>
+            <source>Could not open %1 with %2.</source>
+            <translation>Impossible d'ouvrir %1 avec %2.</translation>
+        </message>
+        <message>
             <source>Copy Path</source>
             <translation>Copier le chemin</translation>
         </message>
         <message>
             <source>Save a Copy As…</source>
             <translation>Enregistrer une copie sous…</translation>
+        </message>
+        <message>
+            <source>Open With…</source>
+            <translation>Ouvrir avec…</translation>
         </message>
     </context>
     <context>
@@ -5099,10 +5600,6 @@ Durée : %6</translation>
         <message>
             <source>Redo (Ctrl+Shift+Z)</source>
             <translation>Rétablir (Ctrl+Shift+Z)</translation>
-        </message>
-        <message>
-            <source>▶ Run</source>
-            <translation>▶ Exécuter</translation>
         </message>
         <message>
             <source>Run the program to the end or to a breakpoint (F5)</source>
@@ -5542,6 +6039,14 @@ Durée : %6</translation>
         <message>
             <source>No sound "%1"</source>
             <translation>Pas de son « %1 »</translation>
+        </message>
+        <message>
+            <source>Music "%1": %2</source>
+            <translation>Musique « %1 » : %2</translation>
+        </message>
+        <message>
+            <source>Playing music "%1"</source>
+            <translation>Lecture de la musique « %1 »</translation>
         </message>
     </context>
     <context>
@@ -6717,6 +7222,80 @@ Décimal : %3</translation>
         </message>
     </context>
     <context>
+        <name>LanguagePackEditor</name>
+        <message>
+            <source>Language Pack</source>
+            <translation>Pack de langue</translation>
+        </message>
+        <message>
+            <source>Write your own wording for any text of RYTE in %1. Your changes are kept in a file of their own, so updates of RYTE never overwrite them; texts you didn't change keep RYTE's translation.</source>
+            <translation>Écrivez votre propre formulation pour n'importe quel texte de RYTE en %1. Vos changements sont gardés dans un fichier à part : les mises à jour de RYTE ne les écrasent jamais ; les textes non modifiés gardent la traduction de RYTE.</translation>
+        </message>
+        <message>
+            <source>Search the English text or a translation</source>
+            <translation>Chercher le texte anglais ou une traduction</translation>
+        </message>
+        <message>
+            <source>Only my changes</source>
+            <translation>Seulement mes changements</translation>
+        </message>
+        <message>
+            <source>English</source>
+            <translation>Anglais</translation>
+        </message>
+        <message>
+            <source>RYTE</source>
+            <translation>RYTE</translation>
+        </message>
+        <message>
+            <source>Yours</source>
+            <translation>Le vôtre</translation>
+        </message>
+        <message>
+            <source>Import…</source>
+            <translation>Importer…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Exporter…</translation>
+        </message>
+        <message>
+            <source>Export Language Pack Changes</source>
+            <translation>Exporter les changements du pack de langue</translation>
+        </message>
+        <message>
+            <source>JSON (*.json)</source>
+            <translation>JSON (*.json)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Exporter</translation>
+        </message>
+        <message>
+            <source>Import Language Pack Changes</source>
+            <translation>Importer des changements du pack de langue</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>Importer</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n text(s) taken from the file. Save to keep them.</source>
+            <translation>
+                <numerusform>%n texte repris du fichier. Enregistrez pour le garder.</numerusform>
+                <numerusform>%n textes repris du fichier. Enregistrez pour les garder.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Could not save: %1</source>
+            <translation>Impossible d'enregistrer : %1</translation>
+        </message>
+        <message>
+            <source>Saved. Menus and windows opened from now on use your wording; restart RYTE to see it everywhere.</source>
+            <translation>Enregistré. Les menus et fenêtres ouverts désormais utilisent votre formulation ; redémarrez RYTE pour la voir partout.</translation>
+        </message>
+    </context>
+    <context>
         <name>LanguageServers</name>
         <message>
             <source>not installed</source>
@@ -7423,6 +8002,18 @@ Décimal : %3</translation>
             <translation>Ctrl+Shift+F</translation>
         </message>
         <message>
+            <source>Mosaic Selection</source>
+            <translation>Mosaïque sur la sélection</translation>
+        </message>
+        <message>
+            <source>Remove All Mosaics</source>
+            <translation>Retirer toutes les mosaïques</translation>
+        </message>
+        <message>
+            <source>Code Screenshot…</source>
+            <translation>Capture de code…</translation>
+        </message>
+        <message>
             <source>Toggle Line Comment</source>
             <translation>Basculer le commentaire de ligne</translation>
         </message>
@@ -7967,6 +8558,18 @@ Décimal : %3</translation>
             <translation>Exécuter le fichier actuel</translation>
         </message>
         <message>
+            <source>Package Program as App or Installer…</source>
+            <translation>Empaqueter le programme en app ou installeur…</translation>
+        </message>
+        <message>
+            <source>Java: Gradle or Maven Tasks…</source>
+            <translation>Java : Tâches Gradle ou Maven…</translation>
+        </message>
+        <message>
+            <source>Java: Show Dependency Tree</source>
+            <translation>Java : Afficher l'arbre des dépendances</translation>
+        </message>
+        <message>
             <source>Shell Command: Install 'ryte' Command in PATH</source>
             <translation>Commande shell : installer la commande 'ryte' dans le PATH</translation>
         </message>
@@ -8349,8 +8952,194 @@ Installez d’abord %2 (pour npm : Node.js depuis https://nodejs.org), puis lanc
             <translation>Déplacer la sélection dans un nouveau groupe</translation>
         </message>
         <message>
+            <source>AI CLI: Start Agent…</source>
+            <translation>AI CLI : Lancer un agent…</translation>
+        </message>
+        <message>
+            <source>AI CLI: Agents and Worktrees…</source>
+            <translation>AI CLI : Agents et worktrees…</translation>
+        </message>
+        <message>
+            <source>AI CLI: Send Selection to Agent</source>
+            <translation>AI CLI : Envoyer la sélection à l'agent</translation>
+        </message>
+        <message>
+            <source>Open a folder first: the agent works in it.</source>
+            <translation>Ouvrez d'abord un dossier : l'agent y travaille.</translation>
+        </message>
+        <message>
+            <source>Start AI Agent</source>
+            <translation>Lancer un agent IA</translation>
+        </message>
+        <message>
+            <source>The agent runs in a terminal of its own, so everything it offers works as usual: its skills, MCP servers, slash commands and settings.</source>
+            <translation>L'agent tourne dans son propre terminal : tout ce qu'il offre fonctionne comme d'habitude — skills, serveurs MCP, commandes slash et réglages.</translation>
+        </message>
+        <message>
+            <source>%1 — not installed</source>
+            <translation>%1 — non installé</translation>
+        </message>
+        <message>
+            <source>Install: %1</source>
+            <translation>Installer : %1</translation>
+        </message>
+        <message>
+            <source>Work in its own Git worktree (a separate folder and branch: agents never edit the same files)</source>
+            <translation>Travailler dans son propre worktree Git (dossier et branche à part : les agents ne modifient jamais les mêmes fichiers)</translation>
+        </message>
+        <message>
+            <source>Review and merge its work later with AI CLI: Agents and Worktrees…</source>
+            <translation>Relisez et fusionnez son travail plus tard avec AI CLI : Agents et worktrees…</translation>
+        </message>
+        <message>
+            <source>Only in a Git repository</source>
+            <translation>Seulement dans un dépôt Git</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Démarrer</translation>
+        </message>
+        <message>
+            <source>Install in a Terminal</source>
+            <translation>Installer dans un terminal</translation>
+        </message>
+        <message>
+            <source>Documentation</source>
+            <translation>Documentation</translation>
+        </message>
+        <message>
+            <source>Another agent is working in this folder: a worktree keeps them from editing the same files.</source>
+            <translation>Un autre agent travaille dans ce dossier : un worktree évite qu'ils modifient les mêmes fichiers.</translation>
+        </message>
+        <message>
+            <source>Not installed. Install it with: %1</source>
+            <translation>Non installé. Installez-le avec : %1</translation>
+        </message>
+        <message>
+            <source>Run this in a terminal?
+
+%1</source>
+            <translation>Exécuter ceci dans un terminal ?
+
+%1</translation>
+        </message>
+        <message>
+            <source>Install %1</source>
+            <translation>Installer %1</translation>
+        </message>
+        <message>
+            <source>Could not make a worktree: %1</source>
+            <translation>Impossible de créer le worktree : %1</translation>
+        </message>
+        <message>
+            <source>Another agent is already working in this folder. Two agents changing the same files can undo each other's work. Start anyway?</source>
+            <translation>Un autre agent travaille déjà dans ce dossier. Deux agents qui modifient les mêmes fichiers peuvent défaire le travail de l'autre. Lancer quand même ?</translation>
+        </message>
+        <message>
+            <source>%1 started in %2</source>
+            <translation>%1 lancé dans %2</translation>
+        </message>
+        <message>
+            <source>%1 started on branch %2 in %3</source>
+            <translation>%1 lancé sur la branche %2 dans %3</translation>
+        </message>
+        <message>
+            <source>Agents and worktrees need a Git repository.</source>
+            <translation>Les agents et worktrees demandent un dépôt Git.</translation>
+        </message>
+        <message>
+            <source>AI Agents and Worktrees</source>
+            <translation>Agents IA et worktrees</translation>
+        </message>
+        <message>
+            <source>Branch</source>
+            <translation>Branche</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>Changements</translation>
+        </message>
+        <message>
+            <source>Agent</source>
+            <translation>Agent</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Dossier</translation>
+        </message>
+        <message>
+            <source>Open Terminal There</source>
+            <translation>Ouvrir un terminal là</translation>
+        </message>
+        <message>
+            <source>Merge into Current Branch…</source>
+            <translation>Fusionner dans la branche actuelle…</translation>
+        </message>
+        <message>
+            <source>Remove…</source>
+            <translation>Supprimer…</translation>
+        </message>
+        <message>
             <source>Close</source>
             <translation>Fermer</translation>
+        </message>
+        <message>
+            <source>Double-click a file to open the agent's version. Merging first commits what the agent left uncommitted.</source>
+            <translation>Double-cliquez sur un fichier pour ouvrir la version de l'agent. La fusion valide d'abord ce que l'agent n'a pas validé.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s)</source>
+            <translation>
+                <numerusform>%n fichier</numerusform>
+                <numerusform>%n fichiers</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>not running</source>
+            <translation>arrêté</translation>
+        </message>
+        <message>
+            <source>No agent worktrees yet: start one with AI CLI: Start Agent…</source>
+            <translation>Pas encore de worktree d'agent : créez-en un avec AI CLI : Lancer un agent…</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Fusionner</translation>
+        </message>
+        <message>
+            <source>Merge the work on %1 into the current branch of %2?</source>
+            <translation>Fusionner le travail de %1 dans la branche actuelle de %2 ?</translation>
+        </message>
+        <message>
+            <source>Remove the folder and branch of %1?</source>
+            <translation>Supprimer le dossier et la branche de %1 ?</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 has changes that were not merged (%n file(s)). Remove the folder and branch, and lose them?</source>
+            <translation>
+                <numerusform>%1 a des changements non fusionnés (%n fichier). Supprimer le dossier et la branche, et les perdre ?</numerusform>
+                <numerusform>%1 a des changements non fusionnés (%n fichiers). Supprimer le dossier et la branche, et les perdre ?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>No agent is running: start one with AI CLI: Start Agent…</source>
+            <translation>Aucun agent en cours : lancez-en un avec AI CLI : Lancer un agent…</translation>
+        </message>
+        <message>
+            <source>Select some code first</source>
+            <translation>Sélectionnez d'abord du code</translation>
+        </message>
+        <message>
+            <source>Send to Agent</source>
+            <translation>Envoyer à l'agent</translation>
+        </message>
+        <message>
+            <source>Agent:</source>
+            <translation>Agent :</translation>
+        </message>
+        <message>
+            <source>Could not type into %1: the selection is on the clipboard</source>
+            <translation>Impossible d'écrire dans %1 : la sélection est dans le presse-papiers</translation>
         </message>
         <message>
             <source>Close Others</source>
@@ -8802,6 +9591,26 @@ Installez d’abord %2 (pour npm : Node.js depuis https://nodejs.org), puis lanc
             <translation>Python introuvable dans le PATH</translation>
         </message>
         <message>
+            <source>Open a Gradle or Maven project first</source>
+            <translation>Ouvrez d'abord un projet Gradle ou Maven</translation>
+        </message>
+        <message>
+            <source>Maven goal to run</source>
+            <translation>Objectif Maven à lancer</translation>
+        </message>
+        <message>
+            <source>Asking Gradle for its tasks…</source>
+            <translation>Demande de la liste des tâches à Gradle…</translation>
+        </message>
+        <message>
+            <source>Gradle did not list its tasks: %1</source>
+            <translation>Gradle n'a pas listé ses tâches : %1</translation>
+        </message>
+        <message>
+            <source>Gradle task to run</source>
+            <translation>Tâche Gradle à lancer</translation>
+        </message>
+        <message>
             <source>Select Interpreter</source>
             <translation>Sélectionner l’interpréteur</translation>
         </message>
@@ -8987,6 +9796,10 @@ Installez d’abord %2 (pour npm : Node.js depuis https://nodejs.org), puis lanc
         <message>
             <source>Open Keyboard Shortcuts (JSON)</source>
             <translation>Ouvrir les raccourcis clavier (JSON)</translation>
+        </message>
+        <message>
+            <source>Preferences: Edit Language Pack…</source>
+            <translation>Préférences : Modifier le pack de langue…</translation>
         </message>
         <message>
             <source>Replace in Files</source>
@@ -9611,6 +10424,20 @@ Installez d’abord %2 (pour npm : Node.js depuis https://nodejs.org), puis lanc
             <source>Open recent folder or file</source>
             <translation>Ouvrir un dossier ou un fichier récent</translation>
         </message>
+        <message numerus="yes">
+            <source>%n error(s)</source>
+            <translation>
+                <numerusform>%n erreur</numerusform>
+                <numerusform>%n erreurs</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n warning(s)</source>
+            <translation>
+                <numerusform>%n avertissement</numerusform>
+                <numerusform>%n avertissements</numerusform>
+            </translation>
+        </message>
         <message>
             <source>Select tab size</source>
             <translation>Sélectionner la taille des tabulations</translation>
@@ -9694,6 +10521,10 @@ Installez d’abord %2 (pour npm : Node.js depuis https://nodejs.org), puis lanc
         <message>
             <source>Markdown</source>
             <translation>Markdown</translation>
+        </message>
+        <message>
+            <source>Numbered Items</source>
+            <translation>Éléments numérotés</translation>
         </message>
         <message>
             <source>Transform to Constant Case</source>
@@ -10200,6 +11031,26 @@ Installez d’abord %2 (pour npm : Node.js depuis https://nodejs.org), puis lanc
             <translation>Insérer une bannière de commentaire</translation>
         </message>
         <message>
+            <source>Numbered Items: Renumber from 1</source>
+            <translation>Éléments numérotés : renuméroter à partir de 1</translation>
+        </message>
+        <message>
+            <source>Numbered Items: Renumber Keeping the First Number</source>
+            <translation>Éléments numérotés : renuméroter en gardant le premier numéro</translation>
+        </message>
+        <message>
+            <source>Numbered Items: Check Numbering</source>
+            <translation>Éléments numérotés : vérifier la numérotation</translation>
+        </message>
+        <message>
+            <source>Numbered Items: Change Style…</source>
+            <translation>Éléments numérotés : changer le style…</translation>
+        </message>
+        <message>
+            <source>Numbered Items: Reverse Order</source>
+            <translation>Éléments numérotés : inverser l'ordre</translation>
+        </message>
+        <message>
             <source>Open Workspace Settings (JSON)</source>
             <translation>Ouvrir les paramètres de l'espace de travail (JSON)</translation>
         </message>
@@ -10327,6 +11178,14 @@ Installez d’abord %2 (pour npm : Node.js depuis https://nodejs.org), puis lanc
         <message>
             <source>T&amp;ools</source>
             <translation>&amp;Outils</translation>
+        </message>
+        <message>
+            <source>OS Dev</source>
+            <translation>Dév. OS</translation>
+        </message>
+        <message>
+            <source>Remote Machines</source>
+            <translation>Machines distantes</translation>
         </message>
         <message>
             <source>Editing</source>
@@ -11357,6 +12216,18 @@ Installez d’abord %2 (pour npm : Node.js depuis https://nodejs.org), puis lanc
         <message>
             <source>Open with Default Application</source>
             <translation>Ouvrir avec l'application par défaut</translation>
+        </message>
+        <message>
+            <source>Open With…</source>
+            <translation>Ouvrir avec…</translation>
+        </message>
+        <message>
+            <source>Run Program…</source>
+            <translation>Lancer un programme…</translation>
+        </message>
+        <message>
+            <source>Run Program</source>
+            <translation>Lancer un programme</translation>
         </message>
         <message>
             <source>Copy File Contents</source>
@@ -13004,8 +13875,267 @@ Résolvez les conflits et indexez les fichiers, puis continuez.</translation>
             <translation>Environnement du terminal</translation>
         </message>
         <message>
+            <source>OS Dev: Run in QEMU…</source>
+            <translation>Dév. OS : Lancer dans QEMU…</translation>
+        </message>
+        <message>
+            <source>OS Dev: Debug in QEMU…</source>
+            <translation>Dév. OS : Déboguer dans QEMU…</translation>
+        </message>
+        <message>
+            <source>OS Dev: Check Multiboot Header…</source>
+            <translation>Dév. OS : Vérifier l'en-tête Multiboot…</translation>
+        </message>
+        <message>
+            <source>Check Multiboot Header</source>
+            <translation>Vérifier l'en-tête Multiboot</translation>
+        </message>
+        <message>
+            <source>Kernels (*.elf *.bin *.img *.kernel);;All files (*)</source>
+            <translation>Noyaux (*.elf *.bin *.img *.kernel);;Tous les fichiers (*)</translation>
+        </message>
+        <message>
+            <source>Multiboot %1 header at offset %2, checksum %3.</source>
+            <translation>En-tête Multiboot %1 au décalage %2, somme de contrôle %3.</translation>
+        </message>
+        <message>
+            <source>correct</source>
+            <translation>correcte</translation>
+        </message>
+        <message>
+            <source>wrong</source>
+            <translation>incorrecte</translation>
+        </message>
+        <message>
+            <source>Problems:</source>
+            <translation>Problèmes :</translation>
+        </message>
+        <message>
+            <source>Multiboot Header</source>
+            <translation>En-tête Multiboot</translation>
+        </message>
+        <message>
+            <source>OS Dev: Decode GDT or IDT Entry…</source>
+            <translation>Dév. OS : Décoder une entrée GDT ou IDT…</translation>
+        </message>
+        <message>
+            <source>GDT and IDT Entries</source>
+            <translation>Entrées GDT et IDT</translation>
+        </message>
+        <message>
+            <source>Paste entries as 64-bit values (dq 0x00cf9a000000ffff), as 16-bit words (dw 0xffff, 0x0000, 0x9a00, 0x00cf) or as bytes from a memory dump.</source>
+            <translation>Collez les entrées en valeurs 64 bits (dq 0x00cf9a000000ffff), en mots de 16 bits (dw 0xffff, 0x0000, 0x9a00, 0x00cf) ou en octets d'un vidage mémoire.</translation>
+        </message>
+        <message>
+            <source>GDT / LDT descriptors</source>
+            <translation>Descripteurs GDT / LDT</translation>
+        </message>
+        <message>
+            <source>IDT gates (32-bit, 8 bytes)</source>
+            <translation>Portes IDT (32 bits, 8 octets)</translation>
+        </message>
+        <message>
+            <source>IDT gates (64-bit, 16 bytes)</source>
+            <translation>Portes IDT (64 bits, 16 octets)</translation>
+        </message>
+        <message>
+            <source>Gate %1</source>
+            <translation>Porte %1</translation>
+        </message>
+        <message>
+            <source>Entry %1 (selector %2)</source>
+            <translation>Entrée %1 (sélecteur %2)</translation>
+        </message>
+        <message>
+            <source>No entries found in the text.</source>
+            <translation>Aucune entrée trouvée dans le texte.</translation>
+        </message>
+        <message>
+            <source>OS Dev: New Kernel Project…</source>
+            <translation>Dév. OS : Nouveau projet de noyau…</translation>
+        </message>
+        <message>
+            <source>New Kernel Project: Choose Where</source>
+            <translation>Nouveau projet de noyau : choisir l'emplacement</translation>
+        </message>
+        <message>
+            <source>New Kernel Project</source>
+            <translation>Nouveau projet de noyau</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>Nom :</translation>
+        </message>
+        <message>
+            <source>%1 exists and is not empty.</source>
+            <translation>%1 existe et n'est pas vide.</translation>
+        </message>
+        <message>
+            <source>Kernel project created: make run boots it in QEMU</source>
+            <translation>Projet de noyau créé : make run le démarre dans QEMU</translation>
+        </message>
+        <message>
+            <source>Debug in QEMU</source>
+            <translation>Déboguer dans QEMU</translation>
+        </message>
+        <message>
+            <source>Run in QEMU</source>
+            <translation>Lancer dans QEMU</translation>
+        </message>
+        <message>
+            <source>Choose…</source>
+            <translation>Choisir…</translation>
+        </message>
+        <message>
+            <source>Choose</source>
+            <translation>Choisir</translation>
+        </message>
+        <message>
+            <source>Kernels (*.elf *.bin *.kernel *Image);;All files (*)</source>
+            <translation>Noyaux (*.elf *.bin *.kernel *Image);;Tous les fichiers (*)</translation>
+        </message>
+        <message>
+            <source>Disk images (*.img *.qcow2 *.raw);;All files (*)</source>
+            <translation>Images disque (*.img *.qcow2 *.raw);;Tous les fichiers (*)</translation>
+        </message>
+        <message>
+            <source>ISO images (*.iso);;All files (*)</source>
+            <translation>Images ISO (*.iso);;Tous les fichiers (*)</translation>
+        </message>
+        <message>
+            <source>Serial port in the terminal (-serial stdio)</source>
+            <translation>Port série dans le terminal (-serial stdio)</translation>
+        </message>
+        <message>
+            <source>No window (-display none)</source>
+            <translation>Sans fenêtre (-display none)</translation>
+        </message>
+        <message>
+            <source>Stop instead of rebooting on a triple fault (-no-reboot)</source>
+            <translation>S'arrêter au lieu de redémarrer sur triple faute (-no-reboot)</translation>
+        </message>
+        <message>
+            <source>Log interrupts and resets (-d int,cpu_reset)</source>
+            <translation>Journaliser interruptions et réinitialisations (-d int,cpu_reset)</translation>
+        </message>
+        <message>
+            <source>Machine:</source>
+            <translation>Machine :</translation>
+        </message>
+        <message>
+            <source>Kernel:</source>
+            <translation>Noyau :</translation>
+        </message>
+        <message>
+            <source>Disk image:</source>
+            <translation>Image disque :</translation>
+        </message>
+        <message>
+            <source>CD-ROM (ISO):</source>
+            <translation>CD-ROM (ISO) :</translation>
+        </message>
+        <message>
+            <source>Memory:</source>
+            <translation>Mémoire :</translation>
+        </message>
+        <message>
+            <source>Kernel command line:</source>
+            <translation>Ligne de commande du noyau :</translation>
+        </message>
+        <message>
+            <source>More arguments:</source>
+            <translation>Autres arguments :</translation>
+        </message>
+        <message>
+            <source>QEMU waits on port 1234; the debugger attaches with the kernel's symbols. Set breakpoints in the editor (F9) first.</source>
+            <translation>QEMU attend sur le port 1234 ; le débogueur s'y connecte avec les symboles du noyau. Placez d'abord des points d'arrêt dans l'éditeur (F9).</translation>
+        </message>
+        <message numerus="yes">
+            <source>QEMU waits on port 1234; the debugger attaches with the kernel's symbols and %n breakpoint(s) from the editor.</source>
+            <translation>
+                <numerusform>QEMU attend sur le port 1234 ; le débogueur s'y connecte avec les symboles du noyau et %n point d'arrêt de l'éditeur.</numerusform>
+                <numerusform>QEMU attend sur le port 1234 ; le débogueur s'y connecte avec les symboles du noyau et %n points d'arrêt de l'éditeur.</numerusform>
+            </translation>
+        </message>
+        <message>
             <source>Run</source>
             <translation>Exécuter</translation>
+        </message>
+        <message>
+            <source>Debug</source>
+            <translation>Déboguer</translation>
+        </message>
+        <message>
+            <source>QEMU</source>
+            <translation>QEMU</translation>
+        </message>
+        <message>
+            <source>%1 was not found. Install QEMU: %2</source>
+            <translation>%1 introuvable. Installez QEMU : %2</translation>
+        </message>
+        <message>
+            <source>Choose a kernel, a disk image or an ISO</source>
+            <translation>Choisissez un noyau, une image disque ou une ISO</translation>
+        </message>
+        <message>
+            <source>QEMU waits on port 1234, but no gdb or lldb was found to attach</source>
+            <translation>QEMU attend sur le port 1234, mais aucun gdb ni lldb n'a été trouvé</translation>
+        </message>
+        <message>
+            <source>Remote: SSH, SFTP and FTP Hosts…</source>
+            <translation>Distant : Hôtes SSH, SFTP et FTP…</translation>
+        </message>
+        <message>
+            <source>Remote: Generate SSH Key…</source>
+            <translation>Distant : Générer une clé SSH…</translation>
+        </message>
+        <message>
+            <source>ssh-keygen was not found: install OpenSSH.</source>
+            <translation>ssh-keygen introuvable : installez OpenSSH.</translation>
+        </message>
+        <message>
+            <source>Generate SSH Key</source>
+            <translation>Générer une clé SSH</translation>
+        </message>
+        <message>
+            <source>%1 exists already. Save the new key as:</source>
+            <translation>%1 existe déjà. Enregistrer la nouvelle clé sous :</translation>
+        </message>
+        <message>
+            <source>SSH key</source>
+            <translation>Clé SSH</translation>
+        </message>
+        <message>
+            <source>Remote: Copy SSH Key to Host…</source>
+            <translation>Distant : Copier la clé SSH vers l'hôte…</translation>
+        </message>
+        <message>
+            <source>Add an SSH host first (Remote: SSH, SFTP and FTP Hosts…)</source>
+            <translation>Ajoutez d'abord un hôte SSH (Distant : Hôtes SSH, SFTP et FTP…)</translation>
+        </message>
+        <message>
+            <source>Copy SSH Key</source>
+            <translation>Copier la clé SSH</translation>
+        </message>
+        <message>
+            <source>Host:</source>
+            <translation>Hôte :</translation>
+        </message>
+        <message>
+            <source>Public Key</source>
+            <translation>Clé publique</translation>
+        </message>
+        <message>
+            <source>Public keys (*.pub)</source>
+            <translation>Clés publiques (*.pub)</translation>
+        </message>
+        <message>
+            <source>ssh-copy-id was not found: add the key to ~/.ssh/authorized_keys on the server by hand.</source>
+            <translation>ssh-copy-id introuvable : ajoutez la clé à ~/.ssh/authorized_keys sur le serveur à la main.</translation>
+        </message>
+        <message>
+            <source>Copy key to %1</source>
+            <translation>Copier la clé vers %1</translation>
         </message>
         <message>
             <source>Start Debugging</source>
@@ -14070,6 +15200,34 @@ Max : %4</translation>
             <translation>Dev Studio : Exporter en React…</translation>
         </message>
         <message>
+            <source>Designer Studio: Edit SVG in Vector Editor…</source>
+            <translation>Designer Studio : Modifier le SVG dans l'éditeur vectoriel…</translation>
+        </message>
+        <message>
+            <source>Edit SVG</source>
+            <translation>Modifier le SVG</translation>
+        </message>
+        <message>
+            <source>SVG images (*.svg)</source>
+            <translation>Images SVG (*.svg)</translation>
+        </message>
+        <message>
+            <source>Designer Studio: New Vector Drawing…</source>
+            <translation>Designer Studio : Nouveau dessin vectoriel…</translation>
+        </message>
+        <message>
+            <source>New Vector Drawing</source>
+            <translation>Nouveau dessin vectoriel</translation>
+        </message>
+        <message>
+            <source>Drawing.svg</source>
+            <translation>Dessin.svg</translation>
+        </message>
+        <message>
+            <source>Designer Studio: Convert Audio or Video…</source>
+            <translation>Designer Studio : Convertir un son ou une vidéo…</translation>
+        </message>
+        <message>
             <source>Designer Studio: Show Waveform</source>
             <translation>Designer Studio : Afficher la forme d'onde</translation>
         </message>
@@ -14088,6 +15246,26 @@ Max : %4</translation>
         <message>
             <source>Trim Sound or Video</source>
             <translation>Couper un son ou une vidéo</translation>
+        </message>
+        <message>
+            <source>Android: Decode APK (apktool)…</source>
+            <translation>Android : Décoder l'APK (apktool)…</translation>
+        </message>
+        <message>
+            <source>Decode APK</source>
+            <translation>Décoder l'APK</translation>
+        </message>
+        <message>
+            <source>Android app (*.apk)</source>
+            <translation>Application Android (*.apk)</translation>
+        </message>
+        <message>
+            <source>Android: Build APK from Decoded Folder (apktool)…</source>
+            <translation>Android : Construire l'APK depuis le dossier décodé (apktool)…</translation>
+        </message>
+        <message>
+            <source>Build APK</source>
+            <translation>Construire l'APK</translation>
         </message>
         <message>
             <source>Android: Devices and Logcat</source>
@@ -14122,16 +15300,16 @@ Max : %4</translation>
             <translation>Pixel Studio, calques et images (*.rypix)</translation>
         </message>
         <message>
-            <source>binary</source>
-            <translation>binaire</translation>
+            <source>apktool is not installed (brew install apktool, or apktool.org)</source>
+            <translation>apktool n'est pas installé (brew install apktool, ou apktool.org)</translation>
         </message>
         <message>
-            <source>No changes</source>
-            <translation>Aucune modification</translation>
+            <source>This folder was not made by apktool (no apktool.yml)</source>
+            <translation>Ce dossier n'a pas été créé par apktool (pas d'apktool.yml)</translation>
         </message>
         <message>
-            <source>Switch Branch…</source>
-            <translation>Changer de branche…</translation>
+            <source>The APK will not be signed: Android SDK build-tools (zipalign, apksigner) and a debug keystore are needed to install it</source>
+            <translation>L'APK ne sera pas signé : il faut les build-tools du SDK Android (zipalign, apksigner) et un keystore de débogage pour l'installer</translation>
         </message>
         <message>
             <source>Could not create %1: %2</source>
@@ -14444,6 +15622,157 @@ Max : %4</translation>
         <message>
             <source>The file has no picture</source>
             <translation>Le fichier n’a pas d’image</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaConverterTab</name>
+        <message>
+            <source>Drop sound and video files here, or add them, then pick the format to convert them all to.</source>
+            <translation>Déposez ici des fichiers son et vidéo, ou ajoutez-les, puis choisissez le format dans lequel tous les convertir.</translation>
+        </message>
+        <message>
+            <source>Add Files…</source>
+            <translation>Ajouter des fichiers…</translation>
+        </message>
+        <message>
+            <source>Add Folder…</source>
+            <translation>Ajouter un dossier…</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Retirer</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>Effacer</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Fichier</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>État</translation>
+        </message>
+        <message>
+            <source>Convert to:</source>
+            <translation>Convertir en :</translation>
+        </message>
+        <message>
+            <source>Quality:</source>
+            <translation>Qualité :</translation>
+        </message>
+        <message>
+            <source>High</source>
+            <translation>Élevée</translation>
+        </message>
+        <message>
+            <source>Normal</source>
+            <translation>Normale</translation>
+        </message>
+        <message>
+            <source>Small file</source>
+            <translation>Petit fichier</translation>
+        </message>
+        <message>
+            <source>Keep the streams (fast, no loss; MP4, MOV, MKV, M4V)</source>
+            <translation>Garder les flux (rapide, sans perte ; MP4, MOV, MKV, M4V)</translation>
+        </message>
+        <message>
+            <source>Puts the same picture and sound in the new container without encoding them again. Some players or formats may not accept every stream.</source>
+            <translation>Place la même image et le même son dans le nouveau conteneur sans les réencoder. Certains lecteurs ou formats peuvent refuser certains flux.</translation>
+        </message>
+        <message>
+            <source>Save to:</source>
+            <translation>Enregistrer dans :</translation>
+        </message>
+        <message>
+            <source>Next to each file</source>
+            <translation>À côté de chaque fichier</translation>
+        </message>
+        <message>
+            <source>Choose…</source>
+            <translation>Choisir…</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Arrêter</translation>
+        </message>
+        <message>
+            <source>Convert</source>
+            <translation>Convertir</translation>
+        </message>
+        <message>
+            <source>Without ffmpeg RYTE converts sound only, to the formats this computer can write. For every format and for video, install ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</source>
+            <translation>Sans ffmpeg, RYTE ne convertit que le son, vers les formats que cet ordinateur sait écrire. Pour tous les formats et la vidéo, installez ffmpeg (brew install ffmpeg, winget install ffmpeg, apt install ffmpeg).</translation>
+        </message>
+        <message>
+            <source>Using ffmpeg at %1. Files that exist are never overwritten: the new one gets a number.</source>
+            <translation>ffmpeg utilisé : %1. Les fichiers existants ne sont jamais écrasés : le nouveau reçoit un numéro.</translation>
+        </message>
+        <message>
+            <source>Add Files</source>
+            <translation>Ajouter des fichiers</translation>
+        </message>
+        <message>
+            <source>Sound and video (*.mp3 *.m4a *.aac *.ogg *.oga *.opus *.flac *.wav *.aiff *.aif *.wma *.mp4 *.mov *.mkv *.webm *.avi *.m4v *.wmv *.flv *.mpg *.mpeg *.3gp *.ts);;All files (*)</source>
+            <translation>Son et vidéo (*.mp3 *.m4a *.aac *.ogg *.oga *.opus *.flac *.wav *.aiff *.aif *.wma *.mp4 *.mov *.mkv *.webm *.avi *.m4v *.wmv *.flv *.mpg *.mpeg *.3gp *.ts);;Tous les fichiers (*)</translation>
+        </message>
+        <message>
+            <source>Add Folder</source>
+            <translation>Ajouter le dossier</translation>
+        </message>
+        <message>
+            <source>Save To</source>
+            <translation>Enregistrer dans</translation>
+        </message>
+        <message>
+            <source>Convert Media</source>
+            <translation>Convertir des médias</translation>
+        </message>
+        <message>
+            <source>Waiting</source>
+            <translation>En attente</translation>
+        </message>
+        <message>
+            <source>Waiting (not a known sound or video type)</source>
+            <translation>En attente (type son ou vidéo inconnu)</translation>
+        </message>
+        <message>
+            <source>a sound file has no picture to make a GIF from</source>
+            <translation>un fichier son n'a pas d'image pour faire un GIF</translation>
+        </message>
+        <message>
+            <source>Needs ffmpeg</source>
+            <translation>Nécessite ffmpeg</translation>
+        </message>
+        <message>
+            <source>Converting…</source>
+            <translation>Conversion…</translation>
+        </message>
+        <message>
+            <source>Converting… %1%</source>
+            <translation>Conversion… %1 %</translation>
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation>Arrêté</translation>
+        </message>
+        <message>
+            <source>Failed</source>
+            <translation>Échec</translation>
+        </message>
+        <message>
+            <source>Done: %1</source>
+            <translation>Terminé : %1</translation>
+        </message>
+        <message>
+            <source>Double-click to show it</source>
+            <translation>Double-cliquez pour l'afficher</translation>
+        </message>
+        <message>
+            <source>Failed: %1</source>
+            <translation>Échec : %1</translation>
         </message>
     </context>
     <context>
@@ -15037,6 +16366,320 @@ Max : %4</translation>
         </message>
     </context>
     <context>
+        <name>OsDev</name>
+        <message>
+            <source>The checksum is wrong: magic + flags + checksum must be 0 (it is %1).</source>
+            <translation>La somme de contrôle est fausse : magic + flags + checksum doit valoir 0 (elle vaut %1).</translation>
+        </message>
+        <message>
+            <source>Modules aligned on 4 KiB pages</source>
+            <translation>Modules alignés sur des pages de 4 Kio</translation>
+        </message>
+        <message>
+            <source>Asks for the memory map</source>
+            <translation>Demande la carte mémoire</translation>
+        </message>
+        <message>
+            <source>Asks for a video mode: type %1, %2×%3×%4</source>
+            <translation>Demande un mode vidéo : type %1, %2×%3×%4</translation>
+        </message>
+        <message>
+            <source>Required flag bits %1 are unknown: boot loaders refuse the kernel.</source>
+            <translation>Les bits obligatoires %1 sont inconnus : les chargeurs refusent le noyau.</translation>
+        </message>
+        <message>
+            <source>Address fields (a.out kludge): header %1, load %2–%3, bss end %4, entry %5</source>
+            <translation>Champs d'adresse (a.out kludge) : en-tête %1, chargement %2–%3, fin du bss %4, entrée %5</translation>
+        </message>
+        <message>
+            <source>end of file</source>
+            <translation>fin du fichier</translation>
+        </message>
+        <message>
+            <source>none</source>
+            <translation>aucune</translation>
+        </message>
+        <message>
+            <source>header_addr − load_addr must equal the header's offset in the file (%1).</source>
+            <translation>header_addr − load_addr doit être égal au décalage de l'en-tête dans le fichier (%1).</translation>
+        </message>
+        <message>
+            <source>load_end_addr must be after load_addr.</source>
+            <translation>load_end_addr doit suivre load_addr.</translation>
+        </message>
+        <message>
+            <source>bss_end_addr must not be before load_end_addr.</source>
+            <translation>bss_end_addr ne doit pas précéder load_end_addr.</translation>
+        </message>
+        <message>
+            <source>entry_addr is outside the loaded part.</source>
+            <translation>entry_addr est hors de la partie chargée.</translation>
+        </message>
+        <message>
+            <source>Not an ELF file and no address fields (flag bit 16): a boot loader can't tell where to load it.</source>
+            <translation>Ni fichier ELF ni champs d'adresse (bit 16) : le chargeur ne sait pas où le charger.</translation>
+        </message>
+        <message>
+            <source>QEMU's -kernel boots it directly</source>
+            <translation>Le -kernel de QEMU le démarre directement</translation>
+        </message>
+        <message>
+            <source>The checksum is wrong: magic + architecture + header length + checksum must be 0.</source>
+            <translation>La somme de contrôle est fausse : magic + architecture + header length + checksum doit valoir 0.</translation>
+        </message>
+        <message>
+            <source>Architecture: i386 (protected mode)</source>
+            <translation>Architecture : i386 (mode protégé)</translation>
+        </message>
+        <message>
+            <source>Architecture: MIPS32</source>
+            <translation>Architecture : MIPS32</translation>
+        </message>
+        <message>
+            <source>Architecture %1 is unknown</source>
+            <translation>Architecture %1 inconnue</translation>
+        </message>
+        <message>
+            <source>Unknown architecture %1.</source>
+            <translation>Architecture inconnue %1.</translation>
+        </message>
+        <message>
+            <source>The header length %1 doesn't fit the file.</source>
+            <translation>La longueur d'en-tête %1 ne tient pas dans le fichier.</translation>
+        </message>
+        <message>
+            <source>A tag at offset %1 has a bad size (%2).</source>
+            <translation>Une balise au décalage %1 a une mauvaise taille (%2).</translation>
+        </message>
+        <message>
+            <source> (optional)</source>
+            <translation> (facultatif)</translation>
+        </message>
+        <message numerus="yes">
+            <source>Information request: %n type(s)</source>
+            <translation>
+                <numerusform>Demande d'informations : %n type</numerusform>
+                <numerusform>Demande d'informations : %n types</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Address tag: load at %1</source>
+            <translation>Balise d'adresse : chargement à %1</translation>
+        </message>
+        <message>
+            <source>Entry address %1</source>
+            <translation>Adresse d'entrée %1</translation>
+        </message>
+        <message>
+            <source>Console flags</source>
+            <translation>Indicateurs de console</translation>
+        </message>
+        <message>
+            <source>Framebuffer %1×%2×%3</source>
+            <translation>Framebuffer %1×%2×%3</translation>
+        </message>
+        <message>
+            <source>Modules page-aligned</source>
+            <translation>Modules alignés sur une page</translation>
+        </message>
+        <message>
+            <source>Keeps EFI boot services</source>
+            <translation>Garde les services de démarrage EFI</translation>
+        </message>
+        <message>
+            <source>EFI i386 entry %1</source>
+            <translation>Entrée EFI i386 %1</translation>
+        </message>
+        <message>
+            <source>EFI amd64 entry %1</source>
+            <translation>Entrée EFI amd64 %1</translation>
+        </message>
+        <message>
+            <source>Relocatable %1–%2, align %3</source>
+            <translation>Relogeable %1–%2, alignement %3</translation>
+        </message>
+        <message>
+            <source>Required tag type %1 is unknown: boot loaders refuse the kernel.</source>
+            <translation>Le type de balise obligatoire %1 est inconnu : les chargeurs refusent le noyau.</translation>
+        </message>
+        <message>
+            <source>The tag list has no end tag (type 0, size 8).</source>
+            <translation>La liste de balises n'a pas de balise de fin (type 0, taille 8).</translation>
+        </message>
+        <message>
+            <source>QEMU's -kernel boots Multiboot 1 only: boot it from a GRUB ISO (grub-mkrescue)</source>
+            <translation>Le -kernel de QEMU ne démarre que Multiboot 1 : démarrez-le depuis une ISO GRUB (grub-mkrescue)</translation>
+        </message>
+        <message>
+            <source>No Multiboot header: Multiboot 1 must be in the first 8 KiB (4-byte aligned), Multiboot 2 in the first 32 KiB (8-byte aligned).</source>
+            <translation>Pas d'en-tête Multiboot : Multiboot 1 doit être dans les 8 premiers Kio (aligné sur 4 octets), Multiboot 2 dans les 32 premiers Kio (aligné sur 8 octets).</translation>
+        </message>
+        <message>
+            <source>Null descriptor</source>
+            <translation>Descripteur nul</translation>
+        </message>
+        <message>
+            <source>4 KiB granularity</source>
+            <translation>granularité 4 Kio</translation>
+        </message>
+        <message>
+            <source>Code segment</source>
+            <translation>Segment de code</translation>
+        </message>
+        <message>
+            <source>Data segment</source>
+            <translation>Segment de données</translation>
+        </message>
+        <message>
+            <source>conforming</source>
+            <translation>conforme</translation>
+        </message>
+        <message>
+            <source>readable</source>
+            <translation>lisible</translation>
+        </message>
+        <message>
+            <source>expands down</source>
+            <translation>extension vers le bas</translation>
+        </message>
+        <message>
+            <source>writable</source>
+            <translation>inscriptible</translation>
+        </message>
+        <message>
+            <source>accessed</source>
+            <translation>accédé</translation>
+        </message>
+        <message>
+            <source>64-bit (long mode)</source>
+            <translation>64 bits (mode long)</translation>
+        </message>
+        <message>
+            <source>32-bit</source>
+            <translation>32 bits</translation>
+        </message>
+        <message>
+            <source>16-bit</source>
+            <translation>16 bits</translation>
+        </message>
+        <message>
+            <source>16-bit TSS (available)</source>
+            <translation>TSS 16 bits (disponible)</translation>
+        </message>
+        <message>
+            <source>LDT</source>
+            <translation>LDT</translation>
+        </message>
+        <message>
+            <source>16-bit TSS (busy)</source>
+            <translation>TSS 16 bits (occupé)</translation>
+        </message>
+        <message>
+            <source>16-bit call gate</source>
+            <translation>Porte d'appel 16 bits</translation>
+        </message>
+        <message>
+            <source>Task gate</source>
+            <translation>Porte de tâche</translation>
+        </message>
+        <message>
+            <source>TSS (available)</source>
+            <translation>TSS (disponible)</translation>
+        </message>
+        <message>
+            <source>TSS (busy)</source>
+            <translation>TSS (occupé)</translation>
+        </message>
+        <message>
+            <source>Call gate</source>
+            <translation>Porte d'appel</translation>
+        </message>
+        <message>
+            <source>Interrupt gate</source>
+            <translation>Porte d'interruption</translation>
+        </message>
+        <message>
+            <source>Trap gate</source>
+            <translation>Porte de trappe</translation>
+        </message>
+        <message>
+            <source>Reserved system type %1</source>
+            <translation>Type système réservé %1</translation>
+        </message>
+        <message>
+            <source>system descriptor (16 bytes in long mode)</source>
+            <translation>descripteur système (16 octets en mode long)</translation>
+        </message>
+        <message>
+            <source>AVL bit set</source>
+            <translation>bit AVL à 1</translation>
+        </message>
+        <message>
+            <source>16-bit interrupt gate</source>
+            <translation>Porte d'interruption 16 bits</translation>
+        </message>
+        <message>
+            <source>16-bit trap gate</source>
+            <translation>Porte de trappe 16 bits</translation>
+        </message>
+        <message>
+            <source>64-bit interrupt gate</source>
+            <translation>Porte d'interruption 64 bits</translation>
+        </message>
+        <message>
+            <source>32-bit interrupt gate</source>
+            <translation>Porte d'interruption 32 bits</translation>
+        </message>
+        <message>
+            <source>64-bit trap gate</source>
+            <translation>Porte de trappe 64 bits</translation>
+        </message>
+        <message>
+            <source>32-bit trap gate</source>
+            <translation>Porte de trappe 32 bits</translation>
+        </message>
+        <message>
+            <source>Not a gate (type %1)</source>
+            <translation>Pas une porte (type %1)</translation>
+        </message>
+        <message>
+            <source>interrupts off while the handler runs</source>
+            <translation>interruptions coupées pendant le gestionnaire</translation>
+        </message>
+        <message>
+            <source>interrupts stay on</source>
+            <translation>les interruptions restent actives</translation>
+        </message>
+        <message>
+            <source>callable from user mode (int n)</source>
+            <translation>appelable depuis le mode utilisateur (int n)</translation>
+        </message>
+        <message>
+            <source>Handler %1, code selector %2 (index %3, %4, RPL %5)</source>
+            <translation>Gestionnaire %1, sélecteur de code %2 (index %3, %4, RPL %5)</translation>
+        </message>
+        <message>
+            <source>Stack: IST %1</source>
+            <translation>Pile : IST %1</translation>
+        </message>
+        <message>
+            <source>Base %1, limit %2 (%3)</source>
+            <translation>Base %1, limite %2 (%3)</translation>
+        </message>
+        <message>
+            <source>Present: %1, privilege (DPL): %2</source>
+            <translation>Présent : %1, privilège (DPL) : %2</translation>
+        </message>
+        <message>
+            <source>yes</source>
+            <translation>oui</translation>
+        </message>
+        <message>
+            <source>no</source>
+            <translation>non</translation>
+        </message>
+    </context>
+    <context>
         <name>OutlinePanel</name>
         <message>
             <source>OUTLINE</source>
@@ -15089,6 +16732,188 @@ Max : %4</translation>
         <message>
             <source>Other</source>
             <translation>Autres</translation>
+        </message>
+    </context>
+    <context>
+        <name>PackageDialog</name>
+        <message>
+            <source>Package Program</source>
+            <translation>Empaqueter le programme</translation>
+        </message>
+        <message>
+            <source>Choose the built program (one file, or the folder with everything it needs) and what to make from it.</source>
+            <translation>Choisissez le programme compilé (un fichier, ou le dossier avec tout ce qu'il lui faut) et ce qu'il faut en faire.</translation>
+        </message>
+        <message>
+            <source>Choose a File…</source>
+            <translation>Choisir un fichier…</translation>
+        </message>
+        <message>
+            <source>Choose a Folder…</source>
+            <translation>Choisir un dossier…</translation>
+        </message>
+        <message>
+            <source>Program:</source>
+            <translation>Programme :</translation>
+        </message>
+        <message>
+            <source>Start:</source>
+            <translation>Lancer :</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>Nom :</translation>
+        </message>
+        <message>
+            <source>Version:</source>
+            <translation>Version :</translation>
+        </message>
+        <message>
+            <source>Identifier:</source>
+            <translation>Identifiant :</translation>
+        </message>
+        <message>
+            <source>Description:</source>
+            <translation>Description :</translation>
+        </message>
+        <message>
+            <source>Name &lt;mail@example.com&gt;</source>
+            <translation>Nom &lt;mail@example.com&gt;</translation>
+        </message>
+        <message>
+            <source>Maintainer:</source>
+            <translation>Mainteneur :</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Aucun</translation>
+        </message>
+        <message>
+            <source>Choose an Icon…</source>
+            <translation>Choisir une icône…</translation>
+        </message>
+        <message>
+            <source>Icon (PNG):</source>
+            <translation>Icône (PNG) :</translation>
+        </message>
+        <message>
+            <source>Save in:</source>
+            <translation>Enregistrer dans :</translation>
+        </message>
+        <message>
+            <source>Make:</source>
+            <translation>Créer :</translation>
+        </message>
+        <message>
+            <source>A program built for one system only runs there: package a Windows build as .exe, a Linux build as .deb or .pkg.tar.zst, a macOS build as .app or .dmg.</source>
+            <translation>Un programme compilé pour un système ne tourne que sur celui-ci : empaquetez une version Windows en .exe, une version Linux en .deb ou .pkg.tar.zst, une version macOS en .app ou .dmg.</translation>
+        </message>
+        <message>
+            <source>Package</source>
+            <translation>Paquet</translation>
+        </message>
+        <message>
+            <source>PNG images (*.png)</source>
+            <translation>Images PNG (*.png)</translation>
+        </message>
+        <message>
+            <source>Packaging %1…</source>
+            <translation>Empaquetage de %1…</translation>
+        </message>
+        <message>
+            <source>Made %1</source>
+            <translation>Créé : %1</translation>
+        </message>
+        <message>
+            <source>Not made: %1 (%2)</source>
+            <translation>Non créé : %1 (%2)</translation>
+        </message>
+        <message>
+            <source>Some packages could not be made.</source>
+            <translation>Certains paquets n'ont pas pu être créés.</translation>
+        </message>
+        <message>
+            <source>Packages are ready.</source>
+            <translation>Les paquets sont prêts.</translation>
+        </message>
+        <message>
+            <source>Open Folder</source>
+            <translation>Ouvrir un dossier</translation>
+        </message>
+    </context>
+    <context>
+        <name>Packager</name>
+        <message>
+            <source>Could not start %1</source>
+            <translation>Impossible de lancer %1</translation>
+        </message>
+        <message>
+            <source>%1 took too long</source>
+            <translation>%1 a pris trop de temps</translation>
+        </message>
+        <message>
+            <source>Could not copy %1</source>
+            <translation>Impossible de copier %1</translation>
+        </message>
+        <message>
+            <source>Could not create the link in /usr/bin</source>
+            <translation>Impossible de créer le lien dans /usr/bin</translation>
+        </message>
+        <message>
+            <source>Could not read the package parts</source>
+            <translation>Impossible de lire les parties du paquet</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>Impossible d’écrire %1</translation>
+        </message>
+        <message>
+            <source>macOS app (.app)</source>
+            <translation>App macOS (.app)</translation>
+        </message>
+        <message>
+            <source>macOS disk image (.dmg)</source>
+            <translation>Image disque macOS (.dmg)</translation>
+        </message>
+        <message>
+            <source>Debian / Ubuntu package (.deb)</source>
+            <translation>Paquet Debian / Ubuntu (.deb)</translation>
+        </message>
+        <message>
+            <source>Arch Linux package (.pkg.tar.zst)</source>
+            <translation>Paquet Arch Linux (.pkg.tar.zst)</translation>
+        </message>
+        <message>
+            <source>Windows installer (.exe)</source>
+            <translation>Installeur Windows (.exe)</translation>
+        </message>
+        <message>
+            <source>Disk images are made with hdiutil, which only macOS has.</source>
+            <translation>Les images disque se font avec hdiutil, que seul macOS possède.</translation>
+        </message>
+        <message>
+            <source>Needs bsdtar (libarchive).</source>
+            <translation>Nécessite bsdtar (libarchive).</translation>
+        </message>
+        <message>
+            <source>Needs zstd.</source>
+            <translation>Nécessite zstd.</translation>
+        </message>
+        <message>
+            <source>Needs NSIS (makensis).</source>
+            <translation>Nécessite NSIS (makensis).</translation>
+        </message>
+        <message>
+            <source>%1 does not exist</source>
+            <translation>%1 n'existe pas</translation>
+        </message>
+        <message>
+            <source>Give the program a name without slashes</source>
+            <translation>Donnez au programme un nom sans barre oblique</translation>
+        </message>
+        <message>
+            <source>Choose the program to start inside the folder</source>
+            <translation>Choisissez le programme à lancer dans le dossier</translation>
         </message>
     </context>
     <context>
@@ -16873,6 +18698,293 @@ alice@example.com, bob@test.com
         </message>
     </context>
     <context>
+        <name>RemotePanel</name>
+        <message>
+            <source>Hosts</source>
+            <translation>Hôtes</translation>
+        </message>
+        <message>
+            <source>Add a host</source>
+            <translation>Ajouter un hôte</translation>
+        </message>
+        <message>
+            <source>Edit the host</source>
+            <translation>Modifier l'hôte</translation>
+        </message>
+        <message>
+            <source>Remove the host</source>
+            <translation>Retirer l'hôte</translation>
+        </message>
+        <message>
+            <source>Remove Host</source>
+            <translation>Retirer l'hôte</translation>
+        </message>
+        <message>
+            <source>Remove %1 from the list?</source>
+            <translation>Retirer %1 de la liste ?</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Open an SSH session in a terminal (log in there once; the file list then uses the same login)</source>
+            <translation>Ouvre une session SSH dans un terminal (connectez-vous-y une fois ; la liste des fichiers réutilise la connexion)</translation>
+        </message>
+        <message>
+            <source>Up one folder</source>
+            <translation>Dossier parent</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>Actualiser</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Nom</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Taille</translation>
+        </message>
+        <message>
+            <source>Modified</source>
+            <translation>Modifié</translation>
+        </message>
+        <message>
+            <source>Permissions</source>
+            <translation>Autorisations</translation>
+        </message>
+        <message>
+            <source>Download…</source>
+            <translation>Télécharger…</translation>
+        </message>
+        <message>
+            <source>Upload…</source>
+            <translation>Téléverser…</translation>
+        </message>
+        <message>
+            <source>New Folder…</source>
+            <translation>Nouveau dossier…</translation>
+        </message>
+        <message>
+            <source>Rename…</source>
+            <translation>Renommer…</translation>
+        </message>
+        <message>
+            <source>Delete…</source>
+            <translation>Supprimer…</translation>
+        </message>
+        <message>
+            <source>Uploading %1…</source>
+            <translation>Téléversement de %1…</translation>
+        </message>
+        <message>
+            <source>Saved to the server: %1</source>
+            <translation>Enregistré sur le serveur : %1</translation>
+        </message>
+        <message>
+            <source>Add a host with +. SSH uses the system's OpenSSH: keys from ~/.ssh work, and a password is typed in the terminal, never stored.</source>
+            <translation>Ajoutez un hôte avec +. SSH utilise l'OpenSSH du système : les clés de ~/.ssh fonctionnent, et le mot de passe se tape dans le terminal, jamais enregistré.</translation>
+        </message>
+        <message>
+            <source>Remote Hosts</source>
+            <translation>Hôtes distants</translation>
+        </message>
+        <message>
+            <source>Add Host</source>
+            <translation>Ajouter un hôte</translation>
+        </message>
+        <message>
+            <source>Edit Host</source>
+            <translation>Modifier l'hôte</translation>
+        </message>
+        <message>
+            <source>Optional: ~/.ssh keys and the SSH agent are used anyway</source>
+            <translation>Facultatif : les clés de ~/.ssh et l'agent SSH sont utilisés de toute façon</translation>
+        </message>
+        <message>
+            <source>Choose…</source>
+            <translation>Choisir…</translation>
+        </message>
+        <message>
+            <source>Home folder</source>
+            <translation>Dossier personnel</translation>
+        </message>
+        <message>
+            <source>Unchanged</source>
+            <translation>Inchangé</translation>
+        </message>
+        <message>
+            <source>Remember in the system keychain</source>
+            <translation>Mémoriser dans le trousseau du système</translation>
+        </message>
+        <message>
+            <source>Name:</source>
+            <translation>Nom :</translation>
+        </message>
+        <message>
+            <source>Protocol:</source>
+            <translation>Protocole :</translation>
+        </message>
+        <message>
+            <source>Address:</source>
+            <translation>Adresse :</translation>
+        </message>
+        <message>
+            <source>SSH key:</source>
+            <translation>Clé SSH :</translation>
+        </message>
+        <message>
+            <source>Start folder:</source>
+            <translation>Dossier de départ :</translation>
+        </message>
+        <message>
+            <source>FTP password:</source>
+            <translation>Mot de passe FTP :</translation>
+        </message>
+        <message>
+            <source>SSH passwords are typed in the terminal, never stored. For a login without a password: Remote: Generate SSH Key…, then Remote: Copy SSH Key to Host…</source>
+            <translation>Les mots de passe SSH se tapent dans le terminal, jamais enregistrés. Pour se connecter sans mot de passe : Distant : Générer une clé SSH…, puis Distant : Copier la clé SSH vers l'hôte…</translation>
+        </message>
+        <message>
+            <source>Plain FTP sends the password unencrypted unless the server offers TLS; prefer FTPS or SFTP.</source>
+            <translation>Le FTP simple envoie le mot de passe en clair sauf si le serveur propose TLS ; préférez FTPS ou SFTP.</translation>
+        </message>
+        <message>
+            <source>SSH Key</source>
+            <translation>Clé SSH</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>Mot de passe</translation>
+        </message>
+        <message>
+            <source>The keychain did not take the password; it is kept until RYTE closes.</source>
+            <translation>Le trousseau n'a pas accepté le mot de passe ; il est gardé jusqu'à la fermeture de RYTE.</translation>
+        </message>
+        <message>
+            <source>Could not save the host list.</source>
+            <translation>Impossible d'enregistrer la liste des hôtes.</translation>
+        </message>
+        <message>
+            <source>A terminal session needs SSH; FTP hosts only have the file list.</source>
+            <translation>Une session de terminal demande SSH ; les hôtes FTP n'ont que la liste des fichiers.</translation>
+        </message>
+        <message>
+            <source>ssh was not found: install OpenSSH.</source>
+            <translation>ssh introuvable : installez OpenSSH.</translation>
+        </message>
+        <message>
+            <source>Log in in the terminal; then Refresh here uses the same login.</source>
+            <translation>Connectez-vous dans le terminal ; ensuite Actualiser réutilise la connexion.</translation>
+        </message>
+        <message>
+            <source>FTP Password</source>
+            <translation>Mot de passe FTP</translation>
+        </message>
+        <message>
+            <source>Password for %1:</source>
+            <translation>Mot de passe de %1 :</translation>
+        </message>
+        <message>
+            <source>Log in once with Terminal (or add an SSH key), then try again.</source>
+            <translation>Connectez-vous une fois avec Terminal (ou ajoutez une clé SSH), puis réessayez.</translation>
+        </message>
+        <message>
+            <source>Failed: %1</source>
+            <translation>Échec : %1</translation>
+        </message>
+        <message>
+            <source>sftp was not found: install OpenSSH.</source>
+            <translation>sftp introuvable : installez OpenSSH.</translation>
+        </message>
+        <message>
+            <source>curl was not found.</source>
+            <translation>curl introuvable.</translation>
+        </message>
+        <message>
+            <source>Could not write a temporary file.</source>
+            <translation>Impossible d'écrire un fichier temporaire.</translation>
+        </message>
+        <message>
+            <source>Reading %1…</source>
+            <translation>Lecture de %1…</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n item(s)</source>
+            <translation>
+                <numerusform>%n élément</numerusform>
+                <numerusform>%n éléments</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Download To</source>
+            <translation>Télécharger dans</translation>
+        </message>
+        <message numerus="yes">
+            <source>Downloading %n item(s)…</source>
+            <translation>
+                <numerusform>Téléchargement de %n élément…</numerusform>
+                <numerusform>Téléchargement de %n éléments…</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Folders download over SFTP; with FTP, choose files.</source>
+            <translation>Les dossiers se téléchargent en SFTP ; en FTP, choisissez des fichiers.</translation>
+        </message>
+        <message>
+            <source>Downloaded to %1</source>
+            <translation>Téléchargé dans %1</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>Téléverser</translation>
+        </message>
+        <message numerus="yes">
+            <source>Uploading %n file(s)…</source>
+            <translation>
+                <numerusform>Téléversement de %n fichier…</numerusform>
+                <numerusform>Téléversement de %n fichiers…</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>New Folder</source>
+            <translation>Nouveau dossier</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Renommer</translation>
+        </message>
+        <message>
+            <source>New name:</source>
+            <translation>Nouveau nom :</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Supprimer</translation>
+        </message>
+        <message numerus="yes">
+            <source>Delete %n item(s) on the server? This cannot be undone.</source>
+            <translation>
+                <numerusform>Supprimer %n élément sur le serveur ? C'est irréversible.</numerusform>
+                <numerusform>Supprimer %n éléments sur le serveur ? C'est irréversible.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>(Folders must be empty.)</source>
+            <translation>(Les dossiers doivent être vides.)</translation>
+        </message>
+        <message>
+            <source>Opening %1…</source>
+            <translation>Ouverture de %1…</translation>
+        </message>
+        <message>
+            <source>Editing a copy of %1: saving it uploads it.</source>
+            <translation>Vous modifiez une copie de %1 : l'enregistrer la téléverse.</translation>
+        </message>
+    </context>
+    <context>
         <name>ReverseView</name>
         <message>
             <source>Open…</source>
@@ -17143,6 +19255,10 @@ alice@example.com, bob@test.com
             <translation>Lancer le jeu ici (F5) ; Échap l’arrête</translation>
         </message>
         <message>
+            <source>Play Game</source>
+            <translation>Jouer</translation>
+        </message>
+        <message>
             <source>■ Stop</source>
             <translation>■ Arrêter</translation>
         </message>
@@ -17330,6 +19446,12 @@ alice@example.com, bob@test.com
             <translation>Déplacer</translation>
         </message>
         <message>
+            <source>Pick an object in the scene or the list.
+Add puts new ones in; Play Game tries it.</source>
+            <translation>Choisissez un objet dans la scène ou la liste.
+Ajouter en insère de nouveaux ; Jouer permet d'essayer.</translation>
+        </message>
+        <message>
             <source>Property</source>
             <translation>Propriété</translation>
         </message>
@@ -17384,6 +19506,10 @@ alice@example.com, bob@test.com
         <message>
             <source>Remove Component</source>
             <translation>Retirer le composant</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Retirer</translation>
         </message>
         <message>
             <source>Remove Behaviour</source>
@@ -17541,16 +19667,6 @@ alice@example.com, bob@test.com
             <source>Extension Change</source>
             <translation>Modification par une extension</translation>
         </message>
-        <message>
-            <source>▶ Play Game</source>
-            <translation>▶ Jouer</translation>
-        </message>
-        <message>
-            <source>Pick an object in the scene or the list.
-Add ▸ puts new ones in; ▶ Play Game tries it.</source>
-            <translation>Choisissez un objet dans la scène ou la liste.
-Ajouter ▸ en place de nouveaux ; ▶ Jouer l’essaie.</translation>
-        </message>
     </context>
     <context>
         <name>SceneParts</name>
@@ -17609,6 +19725,18 @@ Ajouter ▸ en place de nouveaux ; ▶ Jouer l’essaie.</translation>
         <message>
             <source>Animation fps</source>
             <translation>i/s de l’animation</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>Animations</translation>
+        </message>
+        <message>
+            <source>idle 0-3, run 4-9@12, jump 10-12 once</source>
+            <translation>idle 0-3, run 4-9@12, jump 10-12 once</translation>
+        </message>
+        <message>
+            <source>Start animation</source>
+            <translation>Animation de départ</translation>
         </message>
         <message>
             <source>Text</source>
@@ -17693,6 +19821,66 @@ Ajouter ▸ en place de nouveaux ; ▶ Jouer l’essaie.</translation>
         <message>
             <source>Speed</source>
             <translation>Vitesse</translation>
+        </message>
+        <message>
+            <source>Tilemap</source>
+            <translation>Carte de tuiles</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Carte</translation>
+        </message>
+        <message>
+            <source>rows split by |; . or space is empty</source>
+            <translation>lignes séparées par | ; . ou espace = vide</translation>
+        </message>
+        <message>
+            <source>Tile size</source>
+            <translation>Taille des tuiles</translation>
+        </message>
+        <message>
+            <source>Colours</source>
+            <translation>Couleurs</translation>
+        </message>
+        <message>
+            <source>#:#6b4f3a =:#2e8b57</source>
+            <translation>#:#6b4f3a =:#2e8b57</translation>
+        </message>
+        <message>
+            <source>Solid tiles</source>
+            <translation>Tuiles solides</translation>
+        </message>
+        <message>
+            <source>characters that block, like #=</source>
+            <translation>caractères qui bloquent, comme #=</translation>
+        </message>
+        <message>
+            <source>Particles</source>
+            <translation>Particules</translation>
+        </message>
+        <message>
+            <source>Per second</source>
+            <translation>Par seconde</translation>
+        </message>
+        <message>
+            <source>Life (seconds)</source>
+            <translation>Durée de vie (secondes)</translation>
+        </message>
+        <message>
+            <source>Direction (degrees, -90 = up)</source>
+            <translation>Direction (degrés, -90 = haut)</translation>
+        </message>
+        <message>
+            <source>Spread (degrees)</source>
+            <translation>Dispersion (degrés)</translation>
+        </message>
+        <message>
+            <source>Fade out</source>
+            <translation>Fondu de sortie</translation>
+        </message>
+        <message>
+            <source>Emit all the time</source>
+            <translation>Émettre en continu</translation>
         </message>
         <message>
             <source>Jump</source>
@@ -17885,6 +20073,42 @@ Ajouter ▸ en place de nouveaux ; ▶ Jouer l’essaie.</translation>
         <message>
             <source>Text ({score} for variables)</source>
             <translation>Texte ({score} pour les variables)</translation>
+        </message>
+        <message>
+            <source>Play music</source>
+            <translation>Jouer la musique</translation>
+        </message>
+        <message>
+            <source>Volume (0-1)</source>
+            <translation>Volume (0-1)</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>Boucle</translation>
+        </message>
+        <message>
+            <source>Stop music</source>
+            <translation>Arrêter la musique</translation>
+        </message>
+        <message>
+            <source>Set music volume</source>
+            <translation>Régler le volume de la musique</translation>
+        </message>
+        <message>
+            <source>Burst of particles</source>
+            <translation>Salve de particules</translation>
+        </message>
+        <message>
+            <source>How many</source>
+            <translation>Combien</translation>
+        </message>
+        <message>
+            <source>Play animation</source>
+            <translation>Jouer l'animation</translation>
+        </message>
+        <message>
+            <source>Animation name</source>
+            <translation>Nom de l'animation</translation>
         </message>
         <message>
             <source>Play sound</source>
@@ -20817,6 +23041,14 @@ Ajouter ▸ en place de nouveaux ; ▶ Jouer l’essaie.</translation>
             <translation>Mode fichier unique</translation>
         </message>
         <message>
+            <source>Permission: Run Commands on SSH Hosts</source>
+            <translation>Autorisation : commandes sur les hôtes SSH</translation>
+        </message>
+        <message>
+            <source>Whether the AI chat asks before running a command on one of your SSH hosts (Tools › Remote Machines). Every connection is shown in the chat. Let RYTE judge runs read-only commands (ls, cat, df, systemctl status …) and asks for everything else; remote commands cannot be undone.</source>
+            <translation>Si le chat IA demande avant de lancer une commande sur l'un de vos hôtes SSH (Outils › Machines distantes). Chaque connexion est affichée dans le chat. Si RYTE juge, les commandes en lecture seule (ls, cat, df, systemctl status …) passent et le reste est demandé ; les commandes distantes sont irréversibles.</translation>
+        </message>
+        <message>
             <source>Automatic Snapshots</source>
             <translation>Instantanés automatiques</translation>
         </message>
@@ -21867,6 +24099,14 @@ Ajouter ▸ en place de nouveaux ; ▶ Jouer l’essaie.</translation>
         <message>
             <source>JDK used to run the Java language server and programs. Empty uses JAVA_HOME / PATH.</source>
             <translation>JDK utilisé pour exécuter le serveur de langage Java et les programmes. Vide utilise JAVA_HOME / PATH.</translation>
+        </message>
+        <message>
+            <source>Full Access for Extensions</source>
+            <translation>Accès complet pour les extensions</translation>
+        </message>
+        <message>
+            <source>Let every installed extension use the network, run programs and read or write any file without asking. Only for extensions you fully trust: a harmful one could do anything your account can.</source>
+            <translation>Permet à toutes les extensions installées d'utiliser le réseau, de lancer des programmes et de lire ou écrire n'importe quel fichier sans demander. Seulement pour des extensions de toute confiance : une extension malveillante pourrait faire tout ce que votre compte peut faire.</translation>
         </message>
         <message>
             <source>Python</source>
@@ -25077,8 +27317,8 @@ Ajouter ▸ en place de nouveaux ; ▶ Jouer l’essaie.</translation>
             <translation>Couleurs de toutes les diapositives</translation>
         </message>
         <message>
-            <source>▶ Present</source>
-            <translation>▶ Présenter</translation>
+            <source>Present</source>
+            <translation>Présenter</translation>
         </message>
         <message>
             <source>Slide show from the start (F5); Shift+F5 from this slide</source>
@@ -26420,6 +28660,41 @@ Ctrl+Entrée exécute l’instruction sous le curseur (ou la sélection).</trans
             <source>Banner text:</source>
             <translation>Texte de la bannière :</translation>
         </message>
+        <message>
+            <source>The numbers are already in order.</source>
+            <translation>Les numéros sont déjà dans l'ordre.</translation>
+        </message>
+        <message>
+            <source>Every numbered list counts 1, 2, 3 without gaps.</source>
+            <translation>Toutes les listes numérotées comptent 1, 2, 3 sans trou.</translation>
+        </message>
+        <message>
+            <source>Line %1: the list starts at %2</source>
+            <translation>Ligne %1 : la liste commence à %2</translation>
+        </message>
+        <message>
+            <source>Line %1: %2 where %3 belongs</source>
+            <translation>Ligne %1 : %2 à la place de %3</translation>
+        </message>
+        <message numerus="yes">
+            <source>…and %n more</source>
+            <translation>
+                <numerusform>…et %n de plus</numerusform>
+                <numerusform>…et %n de plus</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Numbered Items: Renumber fixes them.</source>
+            <translation>Éléments numérotés : renuméroter les corrige.</translation>
+        </message>
+        <message>
+            <source>Style: 1.  1)  (1)  a.  A.  i.  I.  가.  ①  1번</source>
+            <translation>Style : 1.  1)  (1)  a.  A.  i.  I.  가.  ①  1번</translation>
+        </message>
+        <message>
+            <source>Type one of the styles shown, for example (1) or 가.</source>
+            <translation>Tapez l'un des styles affichés, par exemple (1) ou 가.</translation>
+        </message>
     </context>
     <context>
         <name>ThemeColors</name>
@@ -26709,6 +28984,42 @@ Ctrl+Entrée exécute l’instruction sous le curseur (ou la sélection).</trans
         <message>
             <source>Tip: add an alpha channel (#RRGGBBAA) to make surfaces see-through.</source>
             <translation>Astuce : ajoutez un canal alpha (#RRGGBBAA) pour rendre les surfaces translucides.</translation>
+        </message>
+        <message>
+            <source>Syntax colors per language</source>
+            <translation>Couleurs de syntaxe par langage</translation>
+        </message>
+        <message>
+            <source>Give one language its own colors; the colors above stay for every other language.</source>
+            <translation>Donnez à un langage ses propres couleurs ; celles du dessus restent pour tous les autres.</translation>
+        </message>
+        <message>
+            <source>Only for this language</source>
+            <translation>Seulement pour ce langage</translation>
+        </message>
+        <message>
+            <source>The general color; click to give this language its own</source>
+            <translation>La couleur générale ; cliquez pour en donner une propre à ce langage</translation>
+        </message>
+        <message>
+            <source>Use the general color again</source>
+            <translation>Revenir à la couleur générale</translation>
+        </message>
+        <message>
+            <source>Color</source>
+            <translation>Couleur</translation>
+        </message>
+        <message>
+            <source>Language pack</source>
+            <translation>Pack de langue</translation>
+        </message>
+        <message>
+            <source>Change any text of RYTE's interface in your language. Your wording is kept apart from RYTE's translation, so updates never overwrite it.</source>
+            <translation>Modifiez n'importe quel texte de l'interface de RYTE dans votre langue. Votre formulation est gardée à part de la traduction de RYTE : les mises à jour ne l'écrasent jamais.</translation>
+        </message>
+        <message>
+            <source>Edit Texts…</source>
+            <translation>Modifier les textes…</translation>
         </message>
         <message>
             <source>Shape</source>
@@ -27609,6 +29920,187 @@ Ctrl+Entrée exécute l’instruction sous le curseur (ou la sélection).</trans
         </message>
     </context>
     <context>
+        <name>VectorEditor</name>
+        <message>
+            <source>Draw Path</source>
+            <translation>Tracer un chemin</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Supprimer</translation>
+        </message>
+        <message>
+            <source>Shift-click to select two or more shapes first</source>
+            <translation>Choisissez d'abord deux formes ou plus avec Maj+clic</translation>
+        </message>
+        <message>
+            <source>Combine Shapes</source>
+            <translation>Combiner les formes</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>Aligner</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>Déplacer</translation>
+        </message>
+        <message>
+            <source>Edit Nodes</source>
+            <translation>Modifier les nœuds</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Enregistrer</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>Enregistrer (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Select: click a shape, drag it or its nodes and handles (V)</source>
+            <translation>Sélection : cliquez une forme, faites-la glisser ou ses nœuds et poignées (V)</translation>
+        </message>
+        <message>
+            <source>Pen: click for corners, drag for curves, click the first node to close; Enter finishes (P)</source>
+            <translation>Plume : clic pour un angle, glisser pour une courbe, clic sur le premier nœud pour fermer ; Entrée termine (P)</translation>
+        </message>
+        <message>
+            <source>Delete the selected node, or the shape when no node is selected (Delete)</source>
+            <translation>Supprimer le nœud sélectionné, ou la forme si aucun nœud n'est sélectionné (Suppr)</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Annuler (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>Rétablir (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>Remplissage</translation>
+        </message>
+        <message>
+            <source>Stroke</source>
+            <translation>Contour</translation>
+        </message>
+        <message>
+            <source>Fill…</source>
+            <translation>Remplissage…</translation>
+        </message>
+        <message>
+            <source>Fill colour of the selected shape</source>
+            <translation>Couleur de remplissage de la forme sélectionnée</translation>
+        </message>
+        <message>
+            <source>No Fill</source>
+            <translation>Sans remplissage</translation>
+        </message>
+        <message>
+            <source>Remove the fill of the selected shape</source>
+            <translation>Retirer le remplissage de la forme sélectionnée</translation>
+        </message>
+        <message>
+            <source>Stroke…</source>
+            <translation>Contour…</translation>
+        </message>
+        <message>
+            <source>Outline colour of the selected shape, and of new pen paths</source>
+            <translation>Couleur du contour de la forme sélectionnée et des nouveaux chemins à la plume</translation>
+        </message>
+        <message>
+            <source>Outline width of the selected shape</source>
+            <translation>Épaisseur du contour de la forme sélectionnée</translation>
+        </message>
+        <message>
+            <source>Combine</source>
+            <translation>Combiner</translation>
+        </message>
+        <message>
+            <source>Join the shapes picked with Shift-click into one</source>
+            <translation>Réunir en une les formes choisies avec Maj+clic</translation>
+        </message>
+        <message>
+            <source>Unite</source>
+            <translation>Unir</translation>
+        </message>
+        <message>
+            <source>Subtract Front from Back</source>
+            <translation>Soustraire l'avant de l'arrière</translation>
+        </message>
+        <message>
+            <source>Keep Overlap</source>
+            <translation>Garder l'intersection</translation>
+        </message>
+        <message>
+            <source>Line up the selected shapes; one shape lines up with the page</source>
+            <translation>Aligner les formes sélectionnées ; une seule s'aligne sur la page</translation>
+        </message>
+        <message>
+            <source>Left Edges</source>
+            <translation>Bords gauches</translation>
+        </message>
+        <message>
+            <source>Horizontal Centres</source>
+            <translation>Centres horizontaux</translation>
+        </message>
+        <message>
+            <source>Right Edges</source>
+            <translation>Bords droits</translation>
+        </message>
+        <message>
+            <source>Top Edges</source>
+            <translation>Bords supérieurs</translation>
+        </message>
+        <message>
+            <source>Vertical Centres</source>
+            <translation>Centres verticaux</translation>
+        </message>
+        <message>
+            <source>Bottom Edges</source>
+            <translation>Bords inférieurs</translation>
+        </message>
+        <message>
+            <source>Fit the drawing in the window</source>
+            <translation>Ajuster le dessin à la fenêtre</translation>
+        </message>
+        <message>
+            <source>%1 is not an SVG file this editor can read</source>
+            <translation>%1 n'est pas un fichier SVG lisible par cet éditeur</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>Impossible d’écrire %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n shapes</source>
+            <translation>
+                <numerusform>%n forme</numerusform>
+                <numerusform>%n formes</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n selected</source>
+            <translation>
+                <numerusform>%n sélectionné</numerusform>
+                <numerusform>%n sélectionnés</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>selected: %1</source>
+            <translation>sélection : %1</translation>
+        </message>
+        <message>
+            <source>node %1</source>
+            <translation>nœud %1</translation>
+        </message>
+        <message>
+            <source>Change by Script</source>
+            <translation>Modification par script</translation>
+        </message>
+    </context>
+    <context>
         <name>VideoEditor</name>
         <message>
             <source>Track</source>
@@ -27655,12 +30147,12 @@ Ctrl+Entrée exécute l’instruction sous le curseur (ou la sélection).</trans
             <translation>Une image en arrière (←)</translation>
         </message>
         <message>
-            <source>▶ Play</source>
-            <translation>▶ Lire</translation>
-        </message>
-        <message>
             <source>Render a quick preview from the playhead and play it</source>
             <translation>Rendre un aperçu rapide depuis la tête de lecture et le lire</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Lecture</translation>
         </message>
         <message>
             <source>One frame forward (→)</source>

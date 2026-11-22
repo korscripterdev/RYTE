@@ -86,6 +86,7 @@ public:
 		setRotation(e.rotation);
 		setOpacity(e.opacity);
 		setFlags(ItemIsMovable | ItemIsSelectable | ItemSendsGeometryChanges);
+		setAcceptHoverEvents(true);
 		setData(0, e.id);
 		if (e.kind == UiDocument::Kind::Image && !e.imagePath.isEmpty()) {
 			m_image.load(QDir(baseDir).filePath(e.imagePath));
@@ -152,6 +153,9 @@ public:
 			p->setPen(QPen(QColor(61, 109, 242), 1.5, Qt::DashLine));
 			p->setBrush(Qt::NoBrush);
 			p->drawRect(r.adjusted(-1, -1, 1, 1));
+			p->setPen(Qt::NoPen);
+			p->setBrush(QColor(61, 109, 242));
+			p->drawRect(handle());
 		}
 	}
 
@@ -168,13 +172,56 @@ protected:
 		}
 		return QGraphicsObject::itemChange(change, value);
 	}
+	// The square at the bottom right of a selected element resizes it (snapped; Alt resizes freely).
+	void hoverMoveEvent(QGraphicsSceneHoverEvent *event) override
+	{
+		if (isSelected() && handle().contains(event->pos())) {
+			setCursor(Qt::SizeFDiagCursor);
+		} else {
+			unsetCursor();
+		}
+	}
+	void mousePressEvent(QGraphicsSceneMouseEvent *event) override
+	{
+		m_resizing = event->button() == Qt::LeftButton && isSelected() && handle().contains(event->pos());
+		if (m_resizing) {
+			event->accept();
+			return;
+		}
+		QGraphicsObject::mousePressEvent(event);
+	}
+	void mouseMoveEvent(QGraphicsSceneMouseEvent *event) override
+	{
+		if (!m_resizing) {
+			QGraphicsObject::mouseMoveEvent(event);
+			return;
+		}
+		QPointF p = event->pos();
+		if (!(event->modifiers() & Qt::AltModifier)) {
+			p = QPointF(qRound(p.x() / kSnap) * kSnap, qRound(p.y() / kSnap) * kSnap);
+		}
+		prepareGeometryChange();
+		m_e.geometry.setSize(QSizeF(qMax<qreal>(8, p.x()), qMax<qreal>(8, p.y())));
+		update();
+	}
 	void mouseReleaseEvent(QGraphicsSceneMouseEvent *event) override
 	{
+		if (m_resizing) {
+			m_resizing = false;
+			m_owner->commitResize(m_e.id, m_e.geometry.size());
+			return;
+		}
 		QGraphicsObject::mouseReleaseEvent(event);
 		m_owner->commitMoves();
 	}
 
 private:
+	QRectF handle() const
+	{
+		const QSizeF s = m_e.geometry.size();
+		return QRectF(s.width() - 5, s.height() - 5, 10, 10);
+	}
+	bool m_resizing = false;
 	UiDocument::Element m_e;
 	UiDesigner *m_owner;
 	QImage m_image;

@@ -43,6 +43,10 @@ struct Theme {
 	int iconSize = 22;
 	QMap<QString, QString> iconOverrides; // icon name -> file path (svg/png)
 
+	// Syntax colors for one language over the general ones: language id -> (syntax* key -> color).
+	QMap<QString, QMap<QString, QColor>> languageColors;
+	QColor syntaxColor(const QString &key, const QString &languageId) const;
+
 	// Fonts
 	QString uiFontFamily;
 	int uiFontSize = 12;

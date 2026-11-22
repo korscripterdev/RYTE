@@ -1581,6 +1581,27 @@
 					]
 				},
 				{
+					"key": "ai.permissions.ssh",
+					"type": "enum",
+					"default": "ask",
+					"title": "Permission: Run Commands on SSH Hosts",
+					"description": "Whether the AI chat asks before running a command on one of your SSH hosts (Tools › Remote Machines). Every connection is shown in the chat. Let RYTE judge runs read-only commands (ls, cat, df, systemctl status …) and asks for everything else; remote commands cannot be undone.",
+					"options": [
+						{
+							"value": "ask",
+							"label": "Ask every time"
+						},
+						{
+							"value": "auto",
+							"label": "Let RYTE judge the risk"
+						},
+						{
+							"value": "allow",
+							"label": "Allow all"
+						}
+					]
+				},
+				{
 					"key": "ai.chat.commandTimeout",
 					"type": "int",
 					"default": 600,
@@ -4962,6 +4983,13 @@
 					"default": true,
 					"title": "Ask Before Granting Permissions",
 					"description": "Ask before an extension uses the network, runs programs or touches files outside the workspace. Off grants the permissions an extension declares."
+				},
+				{
+					"key": "extensions.fullAccess",
+					"type": "bool",
+					"default": false,
+					"title": "Full Access for Extensions",
+					"description": "Let every installed extension use the network, run programs and read or write any file without asking. Only for extensions you fully trust: a harmful one could do anything your account can."
 				}
 			]
 		},

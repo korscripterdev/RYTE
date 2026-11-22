@@ -76,6 +76,7 @@ UiDesigner::UiDesigner(const QString &path, QWidget *parent)
 	}
 	screen->addItem(tr("Custom…"));
 	screen->setToolTip(tr("Screen size"));
+	screen->setMinimumWidth(screen->sizeHint().width()); // never cut "Desktop 1280×800" short
 	bar->addWidget(screen);
 	QToolButton *preview = button(tr("Preview"), tr("Export as HTML and show it"));
 	QToolButton *exportButton = button(tr("Export HTML…"), tr("Save the screen as a standalone HTML page"));
@@ -187,6 +188,23 @@ UiDesigner::UiDesigner(const QString &path, QWidget *parent)
 	m_view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 	m_view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 	m_view->viewport()->installEventFilter(this); // refit once the view has its real size
+	m_view->setContextMenuPolicy(Qt::CustomContextMenu);
+	connect(m_view, &QWidget::customContextMenuRequested, this, [=, this](const QPoint &at) {
+		// Right-click picks the element under the cursor unless it is part of the selection already.
+		if (QGraphicsItem *item = m_view->itemAt(at); item && !item->isSelected()) {
+			m_scene->clearSelection();
+			item->setSelected(true);
+		}
+		const bool any = !selectedIds().isEmpty();
+		QMenu menu(this);
+		for (QToolButton *b : { duplicate, remove, front, back }) {
+			menu.addAction(b->text(), b, &QToolButton::click)->setEnabled(any);
+		}
+		menu.addSeparator();
+		menu.addMenu(alignMenu)->setText(alignButton->text());
+		menu.addMenu(arrangeMenu)->setText(arrangeButton->text());
+		menu.exec(m_view->viewport()->mapToGlobal(at));
+	});
 
 	auto *propertiesScroll = new QScrollArea(split);
 	propertiesScroll->setWidgetResizable(true);
@@ -532,6 +550,15 @@ bool UiDesigner::eventFilter(QObject *watched, QEvent *event)
 		fitScreen();
 	}
 	return EditorTab::eventFilter(watched, event);
+}
+
+// The undo stack is deleted with the child widgets, after this; its clear() would report "clean"
+// through modificationChanged to listeners that then reach into a half-destroyed tab. The scene, the same:
+// deleting a selected item reports selectionChanged after the layer list is gone.
+UiDesigner::~UiDesigner()
+{
+	disconnect(m_undo, nullptr, this, nullptr);
+	disconnect(m_scene, nullptr, this, nullptr);
 }
 
 bool UiDesigner::isModified() const

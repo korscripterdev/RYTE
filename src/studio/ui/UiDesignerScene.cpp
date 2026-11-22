@@ -29,6 +29,17 @@ QStringList UiDesigner::selectedIds() const
 	return ids;
 }
 
+void UiDesigner::commitResize(const QString &id, const QSizeF &size)
+{
+	// Deferred like moves: the change rebuilds the item that is still handling the mouse.
+	QMetaObject::invokeMethod(this, [this, id, size] {
+		const int i = indexOf(id);
+		if (i >= 0 && m_doc.elements.at(i).geometry.size() != size) {
+			change([&](UiDocument::Document &d) { d.elements[i].geometry.setSize(size); });
+		}
+	}, Qt::QueuedConnection);
+}
+
 void UiDesigner::commitMoves()
 {
 	// Deferred: the items that reported the move are rebuilt by the change.

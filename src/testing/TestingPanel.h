@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QElapsedTimer>
+#include <QDateTime>
 #include <QHash>
 #include <QPointer>
 #include <QWidget>
@@ -52,6 +53,8 @@ private:
 		QStringList arguments;
 		QString folder;
 		QStringList tests; // keys of the tests it runs (marked Running)
+		QString moduleDir; // JUnit: the Gradle or Maven module whose reports to read
+		QDateTime started;
 	};
 	void scanFiles();
 	void discoverCTest();

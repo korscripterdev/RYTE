@@ -1440,7 +1440,8 @@ bool ExtensionManager::requirePermission(const QString &extensionId, const QStri
 	if (!e) {
 		return false;
 	}
-	if (e->grantedPermissions.contains(permission)) {
+	// The user's choice in Settings: no prompts, no limits.
+	if (e->grantedPermissions.contains(permission) || Settings::boolValue("extensions.fullAccess")) {
 		return true;
 	}
 	// Development extensions are the user's own code.
@@ -1461,6 +1462,9 @@ bool ExtensionManager::requirePermission(const QString &extensionId, const QStri
 
 bool ExtensionManager::pathAllowed(const QString &extensionId, const QString &path, bool write)
 {
+	if (Settings::boolValue("extensions.fullAccess")) {
+		return true;
+	}
 	const QString clean = QDir::cleanPath(QFileInfo(path).absoluteFilePath());
 	QStringList roots = m_workspaceFolders;
 	roots << storageDir(extensionId) << QDir::tempPath();

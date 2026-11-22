@@ -5,6 +5,7 @@
 #include "editor/Emmet.h"
 #include "editor/Fuzzy.h"
 #include "editor/JsonToCode.h"
+#include "editor/ListNumbering.h"
 
 #include <QColor>
 #include <QTest>
@@ -220,6 +221,78 @@ private slots:
 		QVERIFY(!JsonToCode::looksLikeJson(QStringLiteral("hello")));
 		QVERIFY(JsonToCode::convert(QStringLiteral("[1, 2"), QStringLiteral("python")).isEmpty());
 		QVERIFY(!JsonToCode::supports(QStringLiteral("plaintext")));
+	}
+
+	// ---- Numbered items --------------------------------------------------------------------
+
+	static QString renum(const QString &text, ListNumbering::Mode mode = ListNumbering::Mode::Prose, bool fromOne = true)
+	{
+		return ListNumbering::renumber(text.split(QLatin1Char('\n')), mode, fromOne).lines.join(QLatin1Char('\n'));
+	}
+
+	void numberingAfterDelete()
+	{
+		QCOMPARE(renum(QStringLiteral("1. a\n3. b\n4. c")), QStringLiteral("1. a\n2. b\n3. c"));
+		// A list that starts at 123 with nothing before it.
+		QCOMPARE(renum(QStringLiteral("123. x\n124. y\n125. z")), QStringLiteral("1. x\n2. y\n3. z"));
+		QCOMPARE(renum(QStringLiteral("5. x\n7. y"), ListNumbering::Mode::Prose, false), QStringLiteral("5. x\n6. y"));
+		// Nested lists count on their own; the outer list goes on after them.
+		QCOMPARE(renum(QStringLiteral("1. a\n   1. x\n   3. y\n4. b")), QStringLiteral("1. a\n   1. x\n   2. y\n2. b"));
+		// Text under an item, and one blank line, keep the list together; two blank lines end it.
+		QCOMPARE(renum(QStringLiteral("1. a\n   more\n\n3. b\n\n\n7. c\n9. d")), QStringLiteral("1. a\n   more\n\n2. b\n\n\n1. c\n2. d"));
+		// Quotes and 1) markers.
+		QCOMPARE(renum(QStringLiteral("> 2) a\n> 5) b")), QStringLiteral("> 1) a\n> 2) b"));
+	}
+
+	void numberingLeavesOtherTextAlone()
+	{
+		// Dates, decimals, a lone item, headings and fenced code are not lists.
+		const QString text = QStringLiteral("2024. 3. 15. meeting\n3.14 is pi\n\n7. only one\n\n## 3. Heading\n## 5. Next\n```\n4. code\n9. code\n```");
+		QCOMPARE(renum(text), text);
+		// A word with a dot is not a marker.
+		QCOMPARE(renum(QStringLiteral("ab. x\ncd. y")), QStringLiteral("ab. x\ncd. y"));
+	}
+
+	void numberingInCode()
+	{
+		const QString code = QStringLiteral("# 1. first\n# 3. second\nx = 1\nprint(\"1. apple\")\nprint(\"5. banana\")\ny = 3. + 2\nz = (2) + (4)");
+		QCOMPARE(renum(code, ListNumbering::Mode::Code),
+			QStringLiteral("# 1. first\n# 2. second\nx = 1\nprint(\"1. apple\")\nprint(\"2. banana\")\ny = 3. + 2\nz = (2) + (4)"));
+		QCOMPARE(renum(QStringLiteral("// 2) a\n// 9) b"), ListNumbering::Mode::Code), QStringLiteral("// 1) a\n// 2) b"));
+		QCOMPARE(ListNumbering::modeFor(QStringLiteral("markdown")), ListNumbering::Mode::Prose);
+		QCOMPARE(ListNumbering::modeFor(QStringLiteral("python")), ListNumbering::Mode::Code);
+	}
+
+	void numberingKinds()
+	{
+		QCOMPARE(renum(QStringLiteral("a) x\nc) y\nf) z")), QStringLiteral("a) x\nb) y\nc) z"));
+		QCOMPARE(renum(QStringLiteral("i. x\niii. y\niv. z")), QStringLiteral("i. x\nii. y\niii. z"));
+		QCOMPARE(renum(QStringLiteral("h. x\ni. y\nk. z")), QStringLiteral("a. x\nb. y\nc. z")); // letters, not Roman
+		QCOMPARE(renum(QStringLiteral("(A) x\n(C) y")), QStringLiteral("(A) x\n(B) y"));
+		QCOMPARE(renum(QStringLiteral("가. x\n다. y\n마. z")), QStringLiteral("가. x\n나. y\n다. z"));
+		QCOMPARE(renum(QStringLiteral("① x\n③ y\n④ z")), QStringLiteral("① x\n② y\n③ z"));
+		QCOMPARE(renum(QStringLiteral("1번 x\n3번 y")), QStringLiteral("1번 x\n2번 y"));
+	}
+
+	void numberingStyleReverseCheck()
+	{
+		const QStringList lines = QStringLiteral("1. a\n2. b\n3. c").split(QLatin1Char('\n'));
+		QCOMPARE(ListNumbering::restyle(lines, ListNumbering::Mode::Prose, { ListNumbering::Kind::Decimal, ListNumbering::Punct::BothParens }).lines.join(QLatin1Char('\n')),
+			QStringLiteral("(1) a\n(2) b\n(3) c"));
+		QCOMPARE(ListNumbering::restyle(lines, ListNumbering::Mode::Prose, { ListNumbering::Kind::Korean, ListNumbering::Punct::Dot }).lines.join(QLatin1Char('\n')),
+			QStringLiteral("가. a\n나. b\n다. c"));
+		QCOMPARE(ListNumbering::restyle(lines, ListNumbering::Mode::Prose, { ListNumbering::Kind::UpperRoman, ListNumbering::Punct::Paren }).lines.join(QLatin1Char('\n')),
+			QStringLiteral("I) a\nII) b\nIII) c"));
+		QCOMPARE(ListNumbering::reverse(QStringLiteral("1. a\n   under a\n2. b\n3. c").split(QLatin1Char('\n')), ListNumbering::Mode::Prose).lines.join(QLatin1Char('\n')),
+			QStringLiteral("1. c\n2. b\n3. a\n   under a"));
+		const QList<ListNumbering::Problem> problems = ListNumbering::check(QStringLiteral("3. a\n4. b\n4. c\n9. d").split(QLatin1Char('\n')), ListNumbering::Mode::Prose);
+		QCOMPARE(problems.size(), 3); // starts at 3; the second 4; 9 where 6 belongs
+		QVERIFY(problems.at(0).start);
+		QCOMPARE(problems.at(1).line, 2);
+		QCOMPARE(problems.at(1).expected, QStringLiteral("5."));
+		QCOMPARE(problems.at(2).found, QStringLiteral("9."));
+		QCOMPARE(ListNumbering::marker(28, { ListNumbering::Kind::LowerAlpha, ListNumbering::Punct::Dot }), QStringLiteral("ab."));
+		QCOMPARE(ListNumbering::marker(24, { ListNumbering::Kind::Circled, ListNumbering::Punct::None }), QStringLiteral("㉔"));
 	}
 };
 

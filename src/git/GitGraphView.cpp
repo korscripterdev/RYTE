@@ -221,7 +221,8 @@ void GraphList::paintEvent(QPaintEvent *)
 			QString text = ref;
 			text.replace(QStringLiteral("HEAD -> "), QStringLiteral("HEAD → ")).remove(QStringLiteral("tag: "));
 			const QColor chip = tag ? t.color("warning") : remote ? t.color("textMuted") : t.color("accent");
-			const int w = sfm.horizontalAdvance(text) + 12;
+			const int iconSize = tag ? qMax(8, h - 14) : 0; // tags carry the tag icon
+			const int w = sfm.horizontalAdvance(text) + 12 + (tag ? iconSize + 3 : 0);
 			if (x + w > subjectRight - 40) {
 				break;
 			}
@@ -233,7 +234,12 @@ void GraphList::paintEvent(QPaintEvent *)
 			p.setBrush(Qt::NoBrush);
 			p.setPen(chip);
 			p.setFont(small);
-			p.drawText(QRect(x, y, w, h), Qt::AlignCenter, (tag ? QStringLiteral("🏷 ") : QString()) + text);
+			if (tag) {
+				RYTE_THEME.icon(QStringLiteral("tag"), chip).paint(&p, QRect(x + 6, y + (h - iconSize) / 2, iconSize, iconSize));
+				p.drawText(QRect(x + 6 + iconSize + 3, y, w - iconSize - 9, h), Qt::AlignVCenter | Qt::AlignLeft, text);
+			} else {
+				p.drawText(QRect(x, y, w, h), Qt::AlignCenter, text);
+			}
 			x += w + 4;
 		}
 		p.setFont(font());

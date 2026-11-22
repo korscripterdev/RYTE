@@ -94,22 +94,37 @@ QByteArray themeJson(const Theme &t)
 
 } // namespace
 
-KSyntaxHighlighting::Theme CodeHighlighter::currentTheme()
+// The theme with one language's own syntax colors in place of the general ones.
+static Theme themeForLanguage(const QString &languageId)
 {
-	static QByteArray cachedJson;
-	static KSyntaxHighlighting::Theme cached;
-	const QByteArray json = themeJson(RYTE_THEME.theme());
-	if (json != cachedJson || !cached.isValid()) {
-		cachedJson = json;
-		cached = KSyntaxHighlighting::Theme::fromJsonData(json);
+	Theme t = RYTE_THEME.theme();
+	const auto language = t.languageColors.constFind(languageId);
+	if (language != t.languageColors.constEnd()) {
+		for (auto c = language->constBegin(); c != language->constEnd(); ++c) {
+			t.colors[c.key()] = c.value();
+		}
 	}
-	return cached;
+	return t;
 }
 
-QByteArray CodeHighlighter::themeKey()
+KSyntaxHighlighting::Theme CodeHighlighter::currentTheme(const QString &languageId)
+{
+	static QHash<QByteArray, KSyntaxHighlighting::Theme> cache;
+	const QByteArray json = themeJson(themeForLanguage(languageId));
+	auto it = cache.find(json);
+	if (it == cache.end()) {
+		if (cache.size() > 64) {
+			cache.clear(); // old themes after many edits in Theme Studio
+		}
+		it = cache.insert(json, KSyntaxHighlighting::Theme::fromJsonData(json));
+	}
+	return it.value();
+}
+
+QByteArray CodeHighlighter::themeKey(const QString &languageId)
 {
 	// Everything highlightBlock reads from the theme: the syntax colors plus the bracket colors.
-	const Theme &t = RYTE_THEME.theme();
+	const Theme t = themeForLanguage(languageId);
 	return themeJson(t) + (t.dark ? "d" : "l") + t.color("error").name(QColor::HexArgb).toLatin1();
 }
 
@@ -121,14 +136,16 @@ CodeHighlighter::CodeHighlighter(QTextDocument *document, const LanguageDef &lan
 	connect(&m_recolorTimer, &QTimer::timeout, this, &CodeHighlighter::recolorSlice);
 	m_colorTimer.setInterval(0);
 	connect(&m_colorTimer, &QTimer::timeout, this, &CodeHighlighter::colorSlice);
-	m_themeKey = themeKey();
-	setTheme(currentTheme());
+	m_themeKey = themeKey(language.id);
+	setTheme(currentTheme(language.id));
 	setLanguage(language);
 }
 
 void CodeHighlighter::setLanguage(const LanguageDef &language)
 {
 	m_lang = &language;
+	m_themeKey = themeKey(language.id);
+	setTheme(currentTheme(language.id));
 	m_textMate = language.definitionName.isEmpty() && !language.textMateScope.isEmpty()
 		? TextMate::Registry::instance().grammar(language.textMateScope)
 		: nullptr;
@@ -214,7 +231,7 @@ QTextCharFormat CodeHighlighter::textMateFormat(const QStringList &scopes)
 	const int key = int(style) | (bold ? 0x1000 : 0) | (italic ? 0x2000 : 0);
 	auto it = m_tmFormats.find(key);
 	if (it == m_tmFormats.end()) {
-		const KSyntaxHighlighting::Theme theme = currentTheme();
+		const KSyntaxHighlighting::Theme theme = currentTheme(m_lang->id);
 		QTextCharFormat f;
 		if (style != Style::Normal) {
 			if (const QRgb color = theme.textColor(style)) {
@@ -268,7 +285,7 @@ int CodeHighlighter::highlightTextMate(const QString &text, int stateIn)
 
 void CodeHighlighter::reloadTheme(int firstLine, int lastLine)
 {
-	const QByteArray key = themeKey();
+	const QByteArray key = themeKey(m_lang->id);
 	if (key == m_themeKey) {
 		return;
 	}

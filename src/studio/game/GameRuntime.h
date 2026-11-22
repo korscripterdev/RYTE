@@ -42,6 +42,9 @@ public:
 	// The host side, called from JavaScript.
 	Q_INVOKABLE void log(const QString &level, const QString &message);
 	Q_INVOKABLE void playSound(const QString &name);
+	Q_INVOKABLE void playMusic(const QString &name, bool loop, double volume); // one track at a time
+	Q_INVOKABLE void stopMusic();
+	Q_INVOKABLE void setMusicVolume(double volume);
 	Q_INVOKABLE QString loadScene(const QString &name);
 
 signals:
@@ -53,4 +56,5 @@ private:
 	QJsonObject m_assets;
 	QHash<QString, QImage> m_images;
 	bool m_ok = false;
+	QObject *m_music = nullptr; // the music player (QMediaPlayer), when there is multimedia
 };

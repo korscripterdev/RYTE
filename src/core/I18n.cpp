@@ -1,5 +1,7 @@
 #include "core/I18n.h"
 
+#include "core/LanguagePack.h"
+
 #include <QApplication>
 #include <QDir>
 #include <QLocale>
@@ -108,6 +110,7 @@ void install(QApplication &app)
 		if (plurals->load(QStringLiteral(":/i18n/ryte_en.qm"))) {
 			app.installTranslator(plurals);
 		}
+		installOverrides(app, code);
 		return;
 	}
 	auto *qt = new QTranslator(&app);
@@ -118,6 +121,15 @@ void install(QApplication &app)
 	if (ryte->load(QStringLiteral(":/i18n/ryte_%1.qm").arg(code))) {
 		app.installTranslator(ryte);
 	}
+	installOverrides(app, code);
+}
+
+void installOverrides(QApplication &app, const QString &code)
+{
+	// The user's own wording (Theme Studio › Language pack): installed last, so asked first.
+	auto *own = new LanguagePack::OverrideTranslator(code, &app);
+	own->setObjectName(QStringLiteral("ryteLanguageOverrides"));
+	app.installTranslator(own);
 }
 
 }

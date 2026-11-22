@@ -84,6 +84,9 @@ signals:
 	void openTerminalAt(const QString &path);
 	void fileRenamed(const QString &from, const QString &to);
 	void previewRequested(const QString &path);
+	void convertMediaRequested(const QStringList &paths);
+	void apktoolRequested(const QString &path);
+	void vectorEditRequested(const QString &path);
 	void compareRequested(const QString &left, const QString &right);
 	void addFolderRequested();
 	void removeFolderRequested(const QString &folder);

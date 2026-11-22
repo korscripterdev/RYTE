@@ -75,6 +75,10 @@ class MainWindow : public QMainWindow
 
 public:
 	explicit MainWindow(QWidget *parent = nullptr);
+	~MainWindow() override;
+	void openMediaConverter(const QStringList &files = {});
+	void runApktool(const QString &path); // decode an .apk, or build a decoded folder
+	void openVectorEditor(const QString &path);
 
 	void openFolder(const QString &path);
 	// Multi-root workspaces (.code-workspace).
@@ -443,6 +447,25 @@ private:
 
 	// Terminal and run (MainWindowRun.cpp).
 	void wireTerminalFeatures();
+	// AI coding CLIs (MainWindowAiCli.cpp)
+	void setupAiCli(QMenu *menu);
+	// Operating-system work: QEMU, its GDB stub, Multiboot, GDT/IDT (MainWindowOsDev.cpp)
+	void setupOsDev(QMenu *menu);
+	void runInQemu(bool debug);
+	void setupRemote(QMenu *menu);
+	void gradleOrMavenTasks(); // SSH, SFTP and FTP hosts (MainWindowOsDev.cpp)
+	void startAiCliAgent(const QString &cliId = QString());
+	void showAiAgents();
+	void sendSelectionToAgent();
+	struct AgentSession
+	{
+		QPointer<TerminalWidget> terminal;
+		QString cliId;
+		QString name;
+		QString folder;
+		QString branch; // empty when it works in the project folder itself
+	};
+	QList<AgentSession> m_agents;
 	void openTerminalHere(const QString &path);
 	void updateRunningStatus();
 	void showRunningProcesses();

@@ -13,6 +13,8 @@
 #include <QListWidget>
 #include <QMenu>
 #include <QPlainTextEdit>
+#include <QScrollArea>
+#include <QScrollBar>
 #include <QSplitter>
 #include <QToolButton>
 #include <QUndoStack>
@@ -78,7 +80,10 @@ SlideEditor::SlideEditor(const QString &path, QWidget *parent)
 	m_canvas->setParent(vsplit);
 	vsplit->insertWidget(0, m_canvas);
 
-	auto *props = new QWidget(split);
+	auto *propsScroll = new QScrollArea(split); // short windows scroll the fields instead of squashing them
+	propsScroll->setWidgetResizable(true);
+	propsScroll->setFrameShape(QFrame::NoFrame);
+	auto *props = new QWidget(propsScroll);
 	auto *form = new QFormLayout(props);
 	const auto spin = [props](double max, const QString &suffix) {
 		auto *s = new QDoubleSpinBox(props);
@@ -176,7 +181,9 @@ SlideEditor::SlideEditor(const QString &path, QWidget *parent)
 	form->addRow(tr("Transition"), m_transition);
 	split->addWidget(m_thumbs);
 	split->addWidget(center);
-	split->addWidget(props);
+	propsScroll->setWidget(props);
+	propsScroll->setMinimumWidth(props->minimumSizeHint().width() + propsScroll->verticalScrollBar()->sizeHint().width() + 2);
+	split->addWidget(propsScroll);
 	split->setStretchFactor(1, 1);
 	split->setSizes({ 190, 800, 220 });
 	layout->addWidget(split, 1);

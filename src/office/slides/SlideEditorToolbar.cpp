@@ -40,8 +40,8 @@ void SlideEditor::buildToolbar()
 		if (!path.isEmpty() && !Slides::save(path, m_doc, &error)) EditorKit::showError(this, tr("Export"), error);
 	});
 	bar->addSeparator();
-	EditorKit::button(bar, QStringLiteral("↶"), tr("Undo (Ctrl+Z)"), [this] { m_undo->undo(); });
-	EditorKit::button(bar, QStringLiteral("↷"), tr("Redo (Ctrl+Y)"), [this] { m_undo->redo(); });
+	EditorKit::iconButton(bar, QStringLiteral("undo"), tr("Undo (Ctrl+Z)"), [this] { m_undo->undo(); });
+	EditorKit::iconButton(bar, QStringLiteral("redo"), tr("Redo (Ctrl+Y)"), [this] { m_undo->redo(); });
 	bar->addSeparator();
 	QMenu *slide = EditorKit::menuButton(bar, tr("New Slide"), tr("A new slide after this one (Ctrl+M)"));
 	for (const QString &id : layoutIds()) {
@@ -98,5 +98,5 @@ void SlideEditor::buildToolbar()
 		EditorKit::add(theme, themeLabel(t.id), [this, t] { edit(tr("Theme"), [t](Presentation &p) { applyTheme(p, t); }); });
 	}
 	bar->addSeparator();
-	EditorKit::button(bar, tr("▶ Present"), tr("Slide show from the start (F5); Shift+F5 from this slide"), [this] { present(0); });
+	EditorKit::setThemeIcon(EditorKit::button(bar, tr("Present"), tr("Slide show from the start (F5); Shift+F5 from this slide"), [this] { present(0); }), QStringLiteral("play"), tr("Present"));
 }

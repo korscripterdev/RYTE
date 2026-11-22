@@ -71,7 +71,7 @@ BrowserTab::BrowserTab(const QUrl &url, QWidget *parent)
 	m_progress->setFixedHeight(2);
 	m_progress->setTextVisible(false);
 	m_progress->setRange(0, 100);
-	m_progress->setStyleSheet(QStringLiteral("QProgressBar { border: none; background: transparent; } QProgressBar::chunk { background: %1; }")
+	m_progress->setStyleSheet(QStringLiteral("QProgressBar { border: none; background: transparent; } QProgressBar::chunk { background: %1; border-radius: 1px; }")
 								  .arg(t.color("accent").name()));
 	m_progress->hide();
 	layout->addWidget(m_progress);

@@ -47,4 +47,5 @@ private:
 	QScrollArea *m_scroll = nullptr;
 	CodeEditor *m_preview = nullptr;
 	QTimer m_applyTimer;
+	QString m_languageForColors; // the language shown in "Syntax colors per language"
 };

@@ -673,3 +673,48 @@ void MainWindow::runSelectionInPythonRepl()
 		startPythonRepl(payload);
 	}
 }
+
+void MainWindow::gradleOrMavenTasks()
+{
+	const QStringList systems = ProjectTools::detectSystems(m_root);
+	const bool gradle = systems.join(QLatin1Char(' ')).contains(QLatin1String("Gradle"));
+	const bool maven = systems.join(QLatin1Char(' ')).contains(QLatin1String("Maven"));
+	if (m_root.isEmpty() || (!gradle && !maven)) {
+		notify(tr("Open a Gradle or Maven project first"), Toast::Warning);
+		return;
+	}
+	if (maven && !gradle) {
+		QList<PaletteItem> items;
+		for (const ProjectTools::BuildTask &t : ProjectTools::mavenGoals()) {
+			const QString goal = t.name;
+			items << PaletteItem { goal, t.description.isEmpty() ? t.group : t.group + QStringLiteral(" · ") + t.description, QStringLiteral("build"),
+				[this, goal] { runInTerminal(QStringLiteral("mvn ") + goal, m_root); } };
+		}
+		m_palette->open(items, tr("Maven goal to run"));
+		return;
+	}
+	// Gradle lists its own tasks (plugins add many); this can take a while the first time.
+	const QString command = ProjectTools::gradleCommand(m_root);
+	const QString program = command.startsWith(QLatin1String("./")) ? QDir(m_root).filePath(command.mid(2)) : command;
+	auto *p = new QProcess(this);
+	p->setWorkingDirectory(m_root);
+	p->setProcessEnvironment(Env::environment());
+	notify(tr("Asking Gradle for its tasks…"));
+	connect(p, &QProcess::finished, this, [this, p, command](int code) {
+		p->deleteLater();
+		const QList<ProjectTools::BuildTask> tasks = ProjectTools::parseGradleTasks(QString::fromUtf8(p->readAllStandardOutput()));
+		if (code != 0 || tasks.isEmpty()) {
+			notify(tr("Gradle did not list its tasks: %1").arg(QString::fromUtf8(p->readAllStandardError()).trimmed().right(300)), Toast::Warning);
+			return;
+		}
+		QList<PaletteItem> items;
+		for (const ProjectTools::BuildTask &t : tasks) {
+			const QString name = t.name;
+			items << PaletteItem { name, t.description.isEmpty() ? t.group : t.group + QStringLiteral(" · ") + t.description, QStringLiteral("build"),
+				[this, command, name] { runInTerminal(command + QLatin1Char(' ') + name, m_root); } };
+		}
+		m_palette->open(items, tr("Gradle task to run"));
+	});
+	p->start(program, { QStringLiteral("tasks"), QStringLiteral("--all"), QStringLiteral("--console=plain"), QStringLiteral("-q") });
+}
+

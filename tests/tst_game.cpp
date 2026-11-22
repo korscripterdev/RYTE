@@ -7,6 +7,7 @@
 #include <QJsonObject>
 #include <QImage>
 #include <QPainter>
+#include <QSet>
 #include <QTest>
 
 namespace {
@@ -93,6 +94,91 @@ private slots:
 		game.paint(p, QRectF(0, 0, 480, 270), list);
 		p.end();
 		QVERIFY(img.pixelColor(240, 250) == QColor(0x30, 0xc0, 0x60)); // the ground is drawn
+	}
+
+	void spriteClips()
+	{
+		const auto frameOf = [](GameRuntime &game) {
+			for (const QJsonValue &v : game.displayList().value(QStringLiteral("items")).toArray()) {
+				if (v.toObject().value(QStringLiteral("t")).toString() == QLatin1String("image")) return v.toObject().value(QStringLiteral("frame")).toInt(-1);
+			}
+			return -1;
+		};
+		const QJsonObject frames { { "cols", 4 }, { "rows", 2 }, { "fps", 8 }, { "clips", "idle 0-1, run 4-7@10, jump 2-3 once" }, { "play", "idle" } };
+		QJsonArray entities;
+		entities << entity(QStringLiteral("Hero"), 100, 100,
+			QJsonObject { { "sprite", QJsonObject { { "width", 32 }, { "height", 32 }, { "frames", frames } } },
+				{ "events", QJsonArray { QJsonObject { { "when", "keydown:ArrowRight" }, { "do", QJsonArray { QJsonObject { { "action", "playAnim" }, { "name", "run" } } } } },
+					QJsonObject { { "when", "key:ArrowUp" }, { "do", QJsonArray { QJsonObject { { "action", "playAnim" }, { "name", "jump" } } } } } } } });
+		GameRuntime game;
+		QString error;
+		QVERIFY2(game.load(QJsonDocument(QJsonObject { { "width", 320 }, { "height", 240 }, { "entities", entities } }).toJson(), QString(), &error), qPrintable(error));
+		game.start();
+		QSet<int> seen;
+		for (int i = 0; i < 40; ++i) {
+			game.step(1.0 / 60);
+			seen << frameOf(game);
+		}
+		QCOMPARE(seen, (QSet<int> { 0, 1 })); // idle loops over 0-1 only
+		// Held → "run" (4-7 at 10 fps); held every frame, it keeps playing instead of restarting.
+		game.input(QStringLiteral("keydown"), QStringLiteral("ArrowRight"), 0, 0);
+		seen.clear();
+		for (int i = 0; i < 60; ++i) {
+			game.step(1.0 / 60);
+			seen << frameOf(game);
+		}
+		QCOMPARE(seen, (QSet<int> { 4, 5, 6, 7 }));
+		game.input(QStringLiteral("keyup"), QStringLiteral("ArrowRight"), 0, 0);
+		// "jump … once" stops on its last frame.
+		game.input(QStringLiteral("keydown"), QStringLiteral("ArrowUp"), 0, 0);
+		for (int i = 0; i < 60; ++i) game.step(1.0 / 60);
+		QCOMPARE(frameOf(game), 3);
+		QVERIFY(game.displayList().value(QStringLiteral("errors")).toArray().isEmpty());
+	}
+
+	void tilemapParticlesMusic()
+	{
+		QJsonArray entities;
+		// A floor of solid tiles: row 2 of "........|........|########" with 32 px tiles from (0, 0), so its top is y = 64.
+		entities << entity(QStringLiteral("Level"), 0, 0,
+			QJsonObject { { "tilemap", QJsonObject { { "map", "........|........|########" }, { "tileSize", 32 }, { "colors", "#:#336699" }, { "solid", "#" } } } }, { QStringLiteral("ground") });
+		entities << entity(QStringLiteral("Ball"), 100, 0,
+			QJsonObject { { "shape", QJsonObject { { "type", "rect" }, { "width", 16 }, { "height", 16 } } }, { "body", QJsonObject { { "type", "dynamic" } } },
+				{ "collider", QJsonObject { { "type", "box" }, { "width", 16 }, { "height", 16 } } },
+				{ "events", QJsonArray { QJsonObject { { "when", "collide:ground" }, { "do", QJsonArray { QJsonObject { { "action", "setVar" }, { "name", "landed" }, { "value", "1" } } } } } } } });
+		entities << entity(QStringLiteral("Fire"), 50, 50,
+			QJsonObject { { "particles", QJsonObject { { "rate", 30 }, { "life", 0.5 }, { "speed", 50 }, { "color", "#ff0000" } } },
+				{ "events", QJsonArray { QJsonObject { { "when", "start" }, { "do", QJsonArray {
+					QJsonObject { { "action", "burst" }, { "count", "10" } }, QJsonObject { { "action", "playMusic" }, { "sound", "missing" } },
+					QJsonObject { { "action", "setMusicVolume" }, { "volume", "0.3" } }, QJsonObject { { "action", "stopMusic" } } } } } } } });
+		const QJsonObject scene { { "width", 320 }, { "height", 240 }, { "gravity", QJsonArray { 0, 980 } }, { "entities", entities } };
+		GameRuntime game;
+		QString error;
+		QVERIFY2(game.load(QJsonDocument(scene).toJson(), QString(), &error), qPrintable(error));
+		game.start();
+		game.step(1.0 / 60);
+		int particles = 0, tiles = 0;
+		for (const QJsonValue &v : game.displayList().value(QStringLiteral("items")).toArray()) {
+			const QJsonObject o = v.toObject();
+			particles += o.value(QStringLiteral("color")).toString() == QLatin1String("#ff0000");
+			tiles += o.value(QStringLiteral("color")).toString() == QLatin1String("#336699");
+		}
+		QCOMPARE(tiles, 8);
+		QVERIFY2(particles >= 10 && particles <= 11, qPrintable(QString::number(particles))); // the burst (+ maybe one from the rate)
+		for (int i = 0; i < 120; ++i) game.step(1.0 / 60);
+		const QJsonObject snap = game.snapshot();
+		// The ball rests on the tiles (top 64, so its centre at 56) and the touch reached the tilemap's tag.
+		const double y = find(snap, QStringLiteral("Ball")).value(QStringLiteral("y")).toDouble();
+		QVERIFY2(std::fabs(y - 56) < 2, qPrintable(QString::number(y)));
+		QVERIFY(find(snap, QStringLiteral("Ball")).value(QStringLiteral("grounded")).toBool());
+		QCOMPARE(snap.value(QStringLiteral("vars")).toObject().value(QStringLiteral("landed")).toInt(), 1);
+		// Old particles are gone after their life; the rate keeps about 30 × 0.5 alive.
+		particles = 0;
+		for (const QJsonValue &v : game.displayList().value(QStringLiteral("items")).toArray()) {
+			particles += v.toObject().value(QStringLiteral("color")).toString() == QLatin1String("#ff0000");
+		}
+		QVERIFY2(particles >= 12 && particles <= 17, qPrintable(QString::number(particles)));
+		QVERIFY(game.displayList().value(QStringLiteral("errors")).toArray().isEmpty()); // music actions are known
 	}
 
 	void eventsSpawnAndErrors()

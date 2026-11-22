@@ -14,6 +14,8 @@
 #endif
 
 #ifdef RYTE_HAS_MULTIMEDIA
+#include <QAudioOutput>
+#include <QMediaPlayer>
 #include <QSoundEffect>
 #include <QUrl>
 #endif
@@ -198,6 +200,55 @@ void GameRuntime::playSound(const QString &name)
 	effect->play();
 #else
 	Q_UNUSED(name);
+#endif
+}
+
+void GameRuntime::playMusic(const QString &name, bool loop, double volume)
+{
+#ifdef RYTE_HAS_MULTIMEDIA
+	stopMusic();
+	const QString path = insideFolder(m_folder, m_assets.value(QStringLiteral("sounds")).toObject().value(name).toString());
+	if (path.isEmpty() || !QFileInfo::exists(path)) {
+		emit logged(QStringLiteral("error"), tr("No sound \"%1\"").arg(name));
+		return;
+	}
+	auto *player = new QMediaPlayer(this);
+	auto *output = new QAudioOutput(player);
+	output->setVolume(float(qBound(0.0, volume, 1.0)));
+	player->setAudioOutput(output);
+	player->setSource(QUrl::fromLocalFile(path));
+	player->setLoops(loop ? QMediaPlayer::Infinite : 1);
+	connect(player, &QMediaPlayer::errorOccurred, this, [this, name](QMediaPlayer::Error, const QString &message) {
+		emit logged(QStringLiteral("error"), tr("Music \"%1\": %2").arg(name, message));
+	});
+	connect(player, &QMediaPlayer::playbackStateChanged, this, [this, name](QMediaPlayer::PlaybackState state) {
+		if (state == QMediaPlayer::PlayingState) emit logged(QStringLiteral("info"), tr("Playing music \"%1\"").arg(name));
+	});
+	player->play();
+	m_music = player;
+#else
+	Q_UNUSED(name);
+	Q_UNUSED(loop);
+	Q_UNUSED(volume);
+#endif
+}
+
+void GameRuntime::stopMusic()
+{
+	if (m_music) {
+		m_music->deleteLater(); // stops it
+		m_music = nullptr;
+	}
+}
+
+void GameRuntime::setMusicVolume(double volume)
+{
+#ifdef RYTE_HAS_MULTIMEDIA
+	if (auto *player = qobject_cast<QMediaPlayer *>(m_music); player && player->audioOutput()) {
+		player->audioOutput()->setVolume(float(qBound(0.0, volume, 1.0)));
+	}
+#else
+	Q_UNUSED(volume);
 #endif
 }
 

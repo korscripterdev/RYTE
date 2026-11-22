@@ -290,4 +290,50 @@ QList<ToolInfo> knownTools()
 	};
 }
 
+QList<BuildTask> parseGradleTasks(const QString &output)
+{
+	// Build tasks
+	// -----------
+	// assemble - Assembles the outputs of this project.
+	QList<BuildTask> out;
+	QString group;
+	const QStringList lines = output.split(QLatin1Char('\n'));
+	static const QRegularExpression dashes(QStringLiteral("^-{3,}\\s*$"));
+	static const QRegularExpression task(QStringLiteral("^([A-Za-z0-9_:.\\-]+)(?:\\s+-\\s+(.*))?$"));
+	for (int i = 0; i < lines.size(); ++i) {
+		const QString l = lines.at(i).trimmed();
+		if (i + 1 < lines.size() && dashes.match(lines.at(i + 1)).hasMatch() && !l.isEmpty()) {
+			group = l.endsWith(QLatin1String(" tasks")) ? l.chopped(6) : l;
+			++i;
+			continue;
+		}
+		if (group.isEmpty() || l.isEmpty() || group.startsWith(QLatin1String("Rules")) || l.startsWith(QLatin1String("To see"))) {
+			continue;
+		}
+		if (const QRegularExpressionMatch m = task.match(l); m.hasMatch()) {
+			out << BuildTask { m.captured(1), group, m.captured(2).trimmed() };
+		}
+	}
+	return out;
+}
+
+QList<BuildTask> mavenGoals()
+{
+	return {
+		{ QStringLiteral("clean"), QStringLiteral("Lifecycle"), QStringLiteral("Delete target/") },
+		{ QStringLiteral("validate"), QStringLiteral("Lifecycle"), QString() },
+		{ QStringLiteral("compile"), QStringLiteral("Lifecycle"), QString() },
+		{ QStringLiteral("test"), QStringLiteral("Lifecycle"), QString() },
+		{ QStringLiteral("package"), QStringLiteral("Lifecycle"), QString() },
+		{ QStringLiteral("verify"), QStringLiteral("Lifecycle"), QString() },
+		{ QStringLiteral("install"), QStringLiteral("Lifecycle"), QStringLiteral("Into the local repository (~/.m2)") },
+		{ QStringLiteral("clean package"), QStringLiteral("Lifecycle"), QString() },
+		{ QStringLiteral("dependency:tree"), QStringLiteral("Plugins"), QString() },
+		{ QStringLiteral("dependency:resolve"), QStringLiteral("Plugins"), QString() },
+		{ QStringLiteral("versions:display-dependency-updates"), QStringLiteral("Plugins"), QString() },
+		{ QStringLiteral("exec:java"), QStringLiteral("Plugins"), QString() },
+		{ QStringLiteral("spring-boot:run"), QStringLiteral("Plugins"), QString() },
+	};
+}
+
 }

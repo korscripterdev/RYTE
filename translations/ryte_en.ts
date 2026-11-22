@@ -21,6 +21,20 @@
         </translation>
     </message>
     <message numerus="yes">
+        <source>Apply %n operation(s)?</source>
+        <translation>
+            <numerusform>Apply %n operation?</numerusform>
+            <numerusform>Apply %n operations?</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1: applied %n operation(s)</source>
+        <translation>
+            <numerusform>%1: applied %n operation</numerusform>
+            <numerusform>%1: applied %n operations</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>%n line(s)</source>
         <translation>
             <numerusform>%n line</numerusform>
@@ -39,12 +53,22 @@
     </message>
 </context>
 <context>
+    <name>ArchiveViewer</name>
+    <message numerus="yes">
+        <source>%n file(s), %1 unpacked, %2 on disk</source>
+        <translation>
+            <numerusform>%n file, %1 unpacked, %2 on disk</numerusform>
+            <numerusform>%n files, %1 unpacked, %2 on disk</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>AudioEditor</name>
     <message numerus="yes">
         <source>%1 Hz · %n channel(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%1 Hz · %n channel</numerusform>
+            <numerusform>%1 Hz · %n channels</numerusform>
         </translation>
     </message>
 </context>
@@ -152,30 +176,30 @@
     <name>DocumentEditor</name>
     <message numerus="yes">
         <source>%n word(s)</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n word</numerusform>
             <numerusform>%n words</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n character(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n character</numerusform>
+            <numerusform>%n characters</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>about %n page(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>about %n page</numerusform>
+            <numerusform>about %n pages</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Replaced %n time(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Replaced %n time</numerusform>
+            <numerusform>Replaced %n times</numerusform>
         </translation>
     </message>
 </context>
@@ -183,7 +207,7 @@
     <name>DrawingEditor</name>
     <message numerus="yes">
         <source>%n selected</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n selected</numerusform>
             <numerusform>%n selected</numerusform>
         </translation>
@@ -227,6 +251,13 @@
         <translation>
             <numerusform>Convert %n File</numerusform>
             <numerusform>Convert %n Files</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Compress %n Items…</source>
+        <translation>
+            <numerusform>Compress %n Item…</numerusform>
+            <numerusform>Compress %n Items…</numerusform>
         </translation>
     </message>
 </context>
@@ -401,6 +432,16 @@
         <translation>
             <numerusform>%n command</numerusform>
             <numerusform>%n commands</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>LanguagePackEditor</name>
+    <message numerus="yes">
+        <source>%n text(s) taken from the file. Save to keep them.</source>
+        <translation>
+            <numerusform>%n text taken from the file. Save to keep them.</numerusform>
+            <numerusform>%n texts taken from the file. Save to keep them.</numerusform>
         </translation>
     </message>
 </context>
@@ -840,14 +881,49 @@
             <numerusform>Imported %n files into %1</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source>%n error(s)</source>
+        <translation>
+            <numerusform>%n error</numerusform>
+            <numerusform>%n errors</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n warning(s)</source>
+        <translation>
+            <numerusform>%n warning</numerusform>
+            <numerusform>%n warnings</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n file</numerusform>
+            <numerusform>%n files</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 has changes that were not merged (%n file(s)). Remove the folder and branch, and lose them?</source>
+        <translation>
+            <numerusform>%1 has changes that were not merged (%n file). Remove the folder and branch, and lose them?</numerusform>
+            <numerusform>%1 has changes that were not merged (%n files). Remove the folder and branch, and lose them?</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>QEMU waits on port 1234; the debugger attaches with the kernel&apos;s symbols and %n breakpoint(s) from the editor.</source>
+        <translation>
+            <numerusform>QEMU waits on port 1234; the debugger attaches with the kernel&apos;s symbols and %n breakpoint from the editor.</numerusform>
+            <numerusform>QEMU waits on port 1234; the debugger attaches with the kernel&apos;s symbols and %n breakpoints from the editor.</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>ModelEditor</name>
     <message numerus="yes">
         <source>%n object(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n object</numerusform>
+            <numerusform>%n objects</numerusform>
         </translation>
     </message>
 </context>
@@ -865,6 +941,16 @@
         <translation>
             <numerusform>%n vertex</numerusform>
             <numerusform>%n vertices</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>OsDev</name>
+    <message numerus="yes">
+        <source>Information request: %n type(s)</source>
+        <translation>
+            <numerusform>Information request: %n type</numerusform>
+            <numerusform>Information request: %n types</numerusform>
         </translation>
     </message>
 </context>
@@ -937,12 +1023,43 @@
     </message>
 </context>
 <context>
+    <name>RemotePanel</name>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n items</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Downloading %n item(s)…</source>
+        <translation>
+            <numerusform>Downloading %n item…</numerusform>
+            <numerusform>Downloading %n items…</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Uploading %n file(s)…</source>
+        <translation>
+            <numerusform>Uploading %n file…</numerusform>
+            <numerusform>Uploading %n files…</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Delete %n item(s) on the server? This cannot be undone.</source>
+        <translation>
+            <numerusform>Delete %n item on the server? This cannot be undone.</numerusform>
+            <numerusform>Delete %n items on the server? This cannot be undone.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>SceneEditor</name>
     <message numerus="yes">
         <source>%n object(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n object</numerusform>
+            <numerusform>%n objects</numerusform>
         </translation>
     </message>
 </context>
@@ -970,16 +1087,16 @@
     <name>SheetEditor</name>
     <message numerus="yes">
         <source>%n row(s) hidden by the filter</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n row hidden by the filter</numerusform>
+            <numerusform>%n rows hidden by the filter</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Replaced in %n cell(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Replaced in %n cell</numerusform>
+            <numerusform>Replaced in %n cells</numerusform>
         </translation>
     </message>
 </context>
@@ -987,9 +1104,9 @@
     <name>SlideEditor</name>
     <message numerus="yes">
         <source>%n slide(s) saved as pictures</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n slide saved as pictures</numerusform>
+            <numerusform>%n slides saved as pictures</numerusform>
         </translation>
     </message>
 </context>
@@ -1060,6 +1177,13 @@
             <numerusform>Removed %n invisible characters.</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source>…and %n more</source>
+        <translation>
+            <numerusform>…and %n more</numerusform>
+            <numerusform>…and %n more</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>TimelineView</name>
@@ -1086,12 +1210,29 @@
     </message>
 </context>
 <context>
+    <name>VectorEditor</name>
+    <message numerus="yes">
+        <source>%n shapes</source>
+        <translation>
+            <numerusform>%n shape</numerusform>
+            <numerusform>%n shapes</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n selected</source>
+        <translation>
+            <numerusform>%n selected</numerusform>
+            <numerusform>%n selected</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>VideoEditor</name>
     <message numerus="yes">
         <source>%n clip(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n clip</numerusform>
+            <numerusform>%n clips</numerusform>
         </translation>
     </message>
 </context>

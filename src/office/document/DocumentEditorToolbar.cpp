@@ -44,8 +44,8 @@ void DocumentEditor::buildToolbar()
 	});
 	EditorKit::add(exportMenu, tr("Other Formats…"), [this] { exportAs(); });
 	bar->addSeparator();
-	EditorKit::button(bar, QStringLiteral("↶"), tr("Undo (Ctrl+Z)"), [this] { m_edit->undo(); });
-	EditorKit::button(bar, QStringLiteral("↷"), tr("Redo (Ctrl+Y)"), [this] { m_edit->redo(); });
+	EditorKit::iconButton(bar, QStringLiteral("undo"), tr("Undo (Ctrl+Z)"), [this] { m_edit->undo(); });
+	EditorKit::iconButton(bar, QStringLiteral("redo"), tr("Redo (Ctrl+Y)"), [this] { m_edit->redo(); });
 	bar->addSeparator();
 
 	m_style = new QComboBox(bar);
@@ -189,12 +189,12 @@ void DocumentEditor::buildToolbar()
 	bar->addSeparator();
 
 	const auto alignButton = [&](const QString &text, const QString &tip, Qt::Alignment a) {
-		EditorKit::button(bar, text, tip, [this, a] { m_edit->setAlignment(a); });
+		EditorKit::iconButton(bar, text, tip, [this, a] { m_edit->setAlignment(a); });
 	};
-	alignButton(QStringLiteral("⯇"), tr("Align left"), Qt::AlignLeft | Qt::AlignAbsolute);
-	alignButton(QStringLiteral("≡"), tr("Centre"), Qt::AlignHCenter);
-	alignButton(QStringLiteral("⯈"), tr("Align right"), Qt::AlignRight | Qt::AlignAbsolute);
-	alignButton(QStringLiteral("☰"), tr("Justify"), Qt::AlignJustify);
+	alignButton(QStringLiteral("align-left"), tr("Align left"), Qt::AlignLeft | Qt::AlignAbsolute);
+	alignButton(QStringLiteral("align-center"), tr("Centre"), Qt::AlignHCenter);
+	alignButton(QStringLiteral("align-right"), tr("Align right"), Qt::AlignRight | Qt::AlignAbsolute);
+	alignButton(QStringLiteral("align-justify"), tr("Justify"), Qt::AlignJustify);
 	QMenu *lists = EditorKit::menuButton(bar, tr("Lists"), tr("Bulleted and numbered lists"));
 	EditorKit::add(lists, tr("Bullets •"), [this] { setList(QTextListFormat::ListDisc); });
 	EditorKit::add(lists, tr("Bullets ◦"), [this] { setList(QTextListFormat::ListCircle); });
@@ -205,8 +205,8 @@ void DocumentEditor::buildToolbar()
 	EditorKit::add(lists, tr("Roman i. ii. iii."), [this] { setList(QTextListFormat::ListLowerRoman); });
 	lists->addSeparator();
 	EditorKit::add(lists, tr("No List"), [this] { setList(0); });
-	EditorKit::button(bar, QStringLiteral("⇤"), tr("Decrease indent"), [this] { indent(-1); });
-	EditorKit::button(bar, QStringLiteral("⇥"), tr("Increase indent"), [this] { indent(1); });
+	EditorKit::iconButton(bar, QStringLiteral("indent-decrease"), tr("Decrease indent"), [this] { indent(-1); });
+	EditorKit::iconButton(bar, QStringLiteral("indent-increase"), tr("Increase indent"), [this] { indent(1); });
 	QMenu *spacing = EditorKit::menuButton(bar, tr("Spacing"), tr("Line spacing"));
 	for (const auto &v : { qMakePair(QStringLiteral("1.0"), 100.0), qMakePair(QStringLiteral("1.15"), 115.0), qMakePair(QStringLiteral("1.5"), 150.0),
 			 qMakePair(QStringLiteral("2.0"), 200.0), qMakePair(QStringLiteral("3.0"), 300.0) }) {

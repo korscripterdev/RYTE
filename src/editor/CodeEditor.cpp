@@ -1,4 +1,6 @@
 #include "editor/CodeEditor.h"
+
+#include "editor/CodeScreenshot.h"
 #include "editor/HoverCard.h"
 
 #include "core/Hangul.h"
@@ -1587,6 +1589,7 @@ void CodeEditor::paintEvent(QPaintEvent *event)
 			p.drawText(area, Qt::AlignLeft | Qt::AlignVCenter, bullets);
 		}
 	}
+	paintMosaics(p, event->rect());
 	// Debugger inline values, muted after the end of each line.
 	if (!m_inlineValues.isEmpty()) {
 		QFont f = font();
@@ -3059,6 +3062,17 @@ void CodeEditor::contextMenuEvent(QContextMenuEvent *event)
 	menu.addAction(tr("Cut"), this, &QPlainTextEdit::cut)->setEnabled(!isReadOnly() && textCursor().hasSelection());
 	menu.addAction(tr("Copy"), this, &QPlainTextEdit::copy)->setEnabled(textCursor().hasSelection());
 	menu.addAction(tr("Paste"), this, &QPlainTextEdit::paste)->setEnabled(!isReadOnly());
+	menu.addSeparator();
+	if (textCursor().hasSelection() || hasMosaicAt(textCursor().position())) {
+		menu.addAction(RYTE_THEME.icon(QStringLiteral("eye-off")), hasMosaicAt(textCursor().selectionStart()) ? tr("Remove Mosaic") : tr("Mosaic Selection"), this, &CodeEditor::toggleMosaic);
+	}
+	if (!m_mosaics.isEmpty()) {
+		menu.addAction(tr("Remove All Mosaics"), this, &CodeEditor::clearMosaics);
+	}
+	menu.addAction(RYTE_THEME.icon(QStringLiteral("camera")), tr("Code Screenshot…"), this, [this] {
+		CodeScreenshot::Dialog dialog(this, window());
+		dialog.exec();
+	});
 	menu.addSeparator();
 	menu.addAction(tr("Change All Occurrences\tCtrl+Shift+L"), this, &CodeEditor::selectAllOccurrences);
 	menu.addAction(tr("Format Document\tShift+Alt+F"), this, [this] { formatDocument(); })->setEnabled(lsp && !isReadOnly());

@@ -29,4 +29,14 @@ QString applySettingsVariables(QString command);
 
 QList<ToolInfo> knownTools();
 
+// Gradle and Maven tasks to pick from: `gradle tasks --all` read into groups, and Maven's
+// lifecycle phases with the goals people run most.
+struct BuildTask {
+	QString name;
+	QString group;
+	QString description;
+};
+QList<BuildTask> parseGradleTasks(const QString &output);
+QList<BuildTask> mavenGoals();
+
 }

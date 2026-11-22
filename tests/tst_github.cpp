@@ -3,6 +3,13 @@
 
 #include <QJsonArray>
 #include <QJsonObject>
+#include "remote/Remote.h"
+
+#include <QDir>
+#include <QFile>
+#include <QProcess>
+#include <QTemporaryDir>
+#include <QStandardPaths>
 #include <QTest>
 
 class TestGitHub : public QObject
@@ -10,6 +17,88 @@ class TestGitHub : public QObject
 	Q_OBJECT
 
 private slots:
+
+	void remoteHostsAndCommands()
+	{
+		Remote::Host h;
+		h.port = 22;
+		QVERIFY(Remote::parseAddress(QStringLiteral("deploy@example.com:2222"), &h));
+		QCOMPARE(h.user, QStringLiteral("deploy"));
+		QCOMPARE(h.host, QStringLiteral("example.com"));
+		QCOMPARE(h.port, 2222);
+		QVERIFY(!Remote::parseAddress(QStringLiteral("a b"), &h));
+		QVERIFY(!Remote::parseAddress(QStringLiteral("host:70000"), &h));
+		h.keyFile = QStringLiteral("/k/id_ed25519");
+		const QStringList ssh = Remote::sshArgs(h);
+		QCOMPARE(ssh.last(), QStringLiteral("deploy@example.com"));
+		QVERIFY(ssh.join(QLatin1Char(' ')).contains(QStringLiteral("-p 2222")) && ssh.contains(QStringLiteral("/k/id_ed25519")));
+		const QStringList sftp = Remote::sftpArgs(h);
+		QVERIFY(sftp.join(QLatin1Char(' ')).contains(QStringLiteral("-P 2222")) && sftp.contains(QStringLiteral("BatchMode=yes")));
+		QCOMPARE(Remote::sftpCommand(QStringLiteral("put"), { QStringLiteral("/l/a \"b\".txt"), QStringLiteral("x y") }), QStringLiteral("put \"/l/a \\\"b\\\".txt\" \"x y\""));
+		Remote::Host f;
+		f.protocol = Remote::Protocol::Ftp;
+		f.host = QStringLiteral("ftp.example.com");
+		f.port = 21;
+		f.user = QStringLiteral("me");
+		QCOMPARE(Remote::ftpUrl(f, QStringLiteral("/pub/my files"), true), QStringLiteral("ftp://ftp.example.com/pub/my%20files/"));
+		QVERIFY(!Remote::curlBase(f, QStringLiteral("/n")).join(QLatin1Char(' ')).contains(QStringLiteral("pw")));
+		QCOMPARE(Remote::netrc(f, QStringLiteral("p\"w")), QStringLiteral("machine ftp.example.com login \"me\" password \"p\\\"w\"\n"));
+		QCOMPARE(Remote::joinPath(QStringLiteral("/a/"), QStringLiteral("b")), QStringLiteral("/a/b"));
+		QCOMPARE(Remote::parentPath(QStringLiteral("/a/b/")), QStringLiteral("/a"));
+		QCOMPARE(Remote::parentPath(QStringLiteral("/a")), QStringLiteral("/"));
+		const QList<Remote::Entry> list = Remote::parseListing(QStringLiteral(
+			"total 8\ndrwxr-xr-x    2 me staff   4096 Nov 22 12:00 src\n-rw-r--r--    1 me staff   1234 Jan  3  2025 read me.txt\n"
+			"lrwxr-xr-x    1 me staff      7 Nov 22 12:00 link -> target\n11-22-26  12:00PM       <DIR>          Windows dir\n11-22-26  01:05AM               42 w.txt\n"));
+		QCOMPARE(list.size(), 5);
+		QVERIFY(list.at(0).isDir && list.at(0).name == QLatin1String("src"));
+		QCOMPARE(list.at(1).name, QStringLiteral("read me.txt"));
+		QCOMPARE(list.at(1).size, 1234);
+		QVERIFY(list.at(2).isLink && list.at(2).name == QLatin1String("link"));
+		QVERIFY(list.at(3).isDir && list.at(3).name == QLatin1String("Windows dir"));
+		QCOMPARE(list.at(4).size, 42);
+	}
+
+	void remoteSftpForReal()
+	{
+		// The real sftp client against the local sftp-server, as RYTE's browser drives it.
+		const QString server = QStringLiteral("/usr/libexec/sftp-server");
+		if (!QFile::exists(server) || QStandardPaths::findExecutable(QStringLiteral("sftp")).isEmpty()) {
+			QSKIP("no sftp-server here");
+		}
+		QTemporaryDir dir;
+		const QString local = dir.filePath(QStringLiteral("up \"q\" file.txt"));
+		QFile f(local);
+		QVERIFY(f.open(QIODevice::WriteOnly));
+		f.write("payload\n");
+		f.close();
+		QDir().mkpath(dir.filePath(QStringLiteral("remote")));
+		const QString remote = dir.filePath(QStringLiteral("remote"));
+		const auto run = [&](const QStringList &commands) {
+			QProcess p;
+			p.start(QStringLiteral("sftp"), { QStringLiteral("-b"), QStringLiteral("-"), QStringLiteral("-D"), server });
+			p.write(commands.join(QLatin1Char('\n')).toUtf8() + '\n');
+			p.closeWriteChannel();
+			[&] { QVERIFY(p.waitForFinished(20000)); }();
+			return std::pair { p.exitCode(), QString::fromUtf8(p.readAllStandardOutput()) };
+		};
+		auto [code, out] = run({ Remote::sftpCommand(QStringLiteral("cd"), { remote }), Remote::sftpCommand(QStringLiteral("put"), { local, QStringLiteral("my \"file\".txt") }),
+			Remote::sftpCommand(QStringLiteral("mkdir"), { QStringLiteral("new folder") }), QStringLiteral("ls -l") });
+		QCOMPARE(code, 0);
+		QList<Remote::Entry> list = Remote::parseListing(out);
+		QStringList names;
+		for (const Remote::Entry &e : list) {
+			names << e.name;
+		}
+		QVERIFY2(names.contains(QStringLiteral("my \"file\".txt")) && names.contains(QStringLiteral("new folder")), qPrintable(out));
+		std::tie(code, out) = run({ Remote::sftpCommand(QStringLiteral("cd"), { remote }), Remote::sftpCommand(QStringLiteral("rename"), { QStringLiteral("my \"file\".txt"), QStringLiteral("b.txt") }),
+			Remote::sftpCommand(QStringLiteral("get"), { QStringLiteral("b.txt"), dir.filePath(QStringLiteral("down.txt")) }), Remote::sftpCommand(QStringLiteral("rm"), { QStringLiteral("b.txt") }),
+			Remote::sftpCommand(QStringLiteral("rmdir"), { QStringLiteral("new folder") }), QStringLiteral("ls -l") });
+		QCOMPARE(code, 0);
+		QFile down(dir.filePath(QStringLiteral("down.txt")));
+		QVERIFY(down.open(QIODevice::ReadOnly));
+		QCOMPARE(down.readAll(), QByteArray("payload\n"));
+		QVERIFY(Remote::parseListing(out).isEmpty());
+	}
 	void remotes_data()
 	{
 		QTest::addColumn<QString>("url");

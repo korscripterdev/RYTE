@@ -319,6 +319,20 @@ void TerminalPanel::runCommand(const QString &command, const QString &cwd, bool 
 	rebuildList();
 }
 
+TerminalWidget *TerminalPanel::runInNewTerminal(const QString &command, const QString &cwd, const QString &name)
+{
+	TerminalWidget *t = newTerminal(false);
+	setActive(t);
+	const int index = indexOf(t);
+	if (index >= 0 && !name.isEmpty()) {
+		m_entries[index].name = name;
+		m_entries[index].renamed = true;
+	}
+	t->runCommand(command, cwd);
+	rebuildList();
+	return t;
+}
+
 bool TerminalPanel::isBusy() const
 {
 	return m_active && m_active->isBusy();

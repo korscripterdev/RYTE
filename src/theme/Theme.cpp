@@ -223,6 +223,17 @@ QJsonObject Theme::toJson() const
 		icons[it.key()] = it.value();
 	}
 	o["icons"] = QJsonObject { { "size", iconSize }, { "overrides", icons } };
+	QJsonObject languages;
+	for (auto it = languageColors.constBegin(); it != languageColors.constEnd(); ++it) {
+		QJsonObject colorsOfLanguage;
+		for (auto c = it.value().constBegin(); c != it.value().constEnd(); ++c) {
+			colorsOfLanguage[c.key()] = c.value().name(c.value().alpha() < 255 ? QColor::HexArgb : QColor::HexRgb);
+		}
+		if (!colorsOfLanguage.isEmpty()) {
+			languages[it.key()] = colorsOfLanguage;
+		}
+	}
+	o["languageSyntax"] = languages;
 	o["fonts"] = QJsonObject {
 		{ "ui", uiFontFamily },
 		{ "uiSize", uiFontSize },
@@ -280,6 +291,17 @@ Theme Theme::fromJson(const QJsonObject &o, const Theme &base)
 		t.iconOverrides[it.key()] = it.value().toString();
 	}
 
+	const QJsonObject languages = o.value("languageSyntax").toObject();
+	for (auto it = languages.constBegin(); it != languages.constEnd(); ++it) {
+		const QJsonObject colorsOfLanguage = it.value().toObject();
+		for (auto c = colorsOfLanguage.constBegin(); c != colorsOfLanguage.constEnd(); ++c) {
+			const QColor color(c.value().toString());
+			if (color.isValid() && c.key().startsWith(QLatin1String("syntax"))) {
+				t.languageColors[it.key()][c.key()] = color;
+			}
+		}
+	}
+
 	const QJsonObject fonts = o.value("fonts").toObject();
 	t.uiFontFamily = fonts.value("ui").toString(base.uiFontFamily);
 	t.uiFontSize = fonts.value("uiSize").toInt(base.uiFontSize);
@@ -294,4 +316,16 @@ Theme Theme::fromJson(const QJsonObject &o, const Theme &base)
 	t.caretFade = motion.value("caretFade").toBool(base.caretFade);
 	t.smoothScroll = motion.value("smoothScroll").toBool(base.smoothScroll);
 	return t;
+}
+
+QColor Theme::syntaxColor(const QString &key, const QString &languageId) const
+{
+	const auto language = languageColors.constFind(languageId);
+	if (language != languageColors.constEnd()) {
+		const auto c = language->constFind(key);
+		if (c != language->constEnd()) {
+			return c.value();
+		}
+	}
+	return color(key);
 }

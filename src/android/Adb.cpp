@@ -5,16 +5,14 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QRegularExpression>
+#include <QVersionNumber>
 
 namespace Adb {
 
-QString findAdb()
+namespace {
+
+QStringList sdkRoots()
 {
-	const QString onPath = Env::findTool(QStringLiteral("adb"));
-	if (!onPath.isEmpty()) {
-		return onPath;
-	}
-	const QString exe = Env::isWindows() ? QStringLiteral("adb.exe") : QStringLiteral("adb");
 	QStringList roots { qEnvironmentVariable("ANDROID_HOME"), qEnvironmentVariable("ANDROID_SDK_ROOT") };
 	if (Env::isMac()) {
 		roots << QDir::homePath() + QStringLiteral("/Library/Android/sdk");
@@ -23,10 +21,44 @@ QString findAdb()
 	} else {
 		roots << QDir::homePath() + QStringLiteral("/Android/Sdk");
 	}
-	for (const QString &root : std::as_const(roots)) {
+	roots.removeAll(QString());
+	return roots;
+}
+
+} // namespace
+
+QString findAdb()
+{
+	const QString onPath = Env::findTool(QStringLiteral("adb"));
+	if (!onPath.isEmpty()) {
+		return onPath;
+	}
+	const QString exe = Env::isWindows() ? QStringLiteral("adb.exe") : QStringLiteral("adb");
+	for (const QString &root : sdkRoots()) {
 		const QString candidate = QDir(root).filePath(QStringLiteral("platform-tools/") + exe);
-		if (!root.isEmpty() && QFileInfo(candidate).isExecutable()) {
+		if (QFileInfo(candidate).isExecutable()) {
 			return candidate;
+		}
+	}
+	return QString();
+}
+
+QString findBuildTool(const QString &name)
+{
+	const QString onPath = Env::findTool(name);
+	if (!onPath.isEmpty()) {
+		return onPath;
+	}
+	for (const QString &root : sdkRoots()) {
+		QStringList versions = QDir(QDir(root).filePath(QStringLiteral("build-tools"))).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+		std::sort(versions.begin(), versions.end(), [](const QString &a, const QString &b) { return QVersionNumber::fromString(a) > QVersionNumber::fromString(b); });
+		for (const QString &v : std::as_const(versions)) {
+			for (const QString &file : { name, name + QStringLiteral(".exe"), name + QStringLiteral(".bat") }) {
+				const QString candidate = QDir(root).filePath(QStringLiteral("build-tools/%1/%2").arg(v, file));
+				if (QFileInfo(candidate).isFile()) {
+					return candidate;
+				}
+			}
 		}
 	}
 	return QString();

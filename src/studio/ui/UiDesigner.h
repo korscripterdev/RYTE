@@ -24,6 +24,7 @@ class UiDesigner : public EditorTab, public Scriptable
 
 public:
 	explicit UiDesigner(const QString &path, QWidget *parent = nullptr);
+	~UiDesigner() override;
 	QString filePath() const override { return m_path; }
 	QString title() const override;
 	QString iconName() const override { return QStringLiteral("layout"); }
@@ -46,6 +47,7 @@ public:
 
 	// After a drag: every moved item's new place, as one undo step (several can move together).
 	void commitMoves();
+	void commitResize(const QString &id, const QSizeF &size);
 	// Running the design as an app (UiDesignerApp.cpp).
 	void runApp();
 	void windowSettings();

@@ -1,6 +1,7 @@
 // The AI chat in the side bar, the AI menu, API keys, MCP servers and AI command-line tools.
 
 #include "ui/MainWindow.h"
+#include "office/common/Scriptable.h"
 
 #include "ai/AiChatPanel.h"
 #include "ai/AiClient.h"
@@ -60,6 +61,36 @@ void MainWindow::setupAi()
 		} else if (auto *pixel = qobject_cast<PixelEditor *>(tab)) {
 			c.studioContext = pixel->aiContext();
 		}
+		if (auto *scriptable = dynamic_cast<Scriptable *>(tab)) {
+			QPointer<EditorTab> target(tab);
+			c.studioKind = scriptable->scriptKind();
+			c.studioTitle = tab->title();
+			c.studioState = [target](const QJsonObject &query) {
+				auto *s = target ? dynamic_cast<Scriptable *>(target.data()) : nullptr;
+				return s ? s->scriptState(query) : QJsonObject();
+			};
+			c.studioApply = [target](const QJsonObject &operations, QJsonObject *result, QString *error) {
+				auto *s = target ? dynamic_cast<Scriptable *>(target.data()) : nullptr;
+				if (!s) {
+					*error = QStringLiteral("The editor was closed.");
+					return false;
+				}
+				return s->scriptApply(operations, result, error);
+			};
+		}
+		c.studioCreate = [this](const QString &kind, const QString &path, int width, int height, QString *error) {
+			if (kind == QLatin1String("image")) {
+				addTab(new PixelEditor(QString(), QSize(qBound(1, width, 4096), qBound(1, height, 4096)), m_activeGroup)); // saved where the user chooses
+				return true;
+			}
+			bool ok = false;
+			handleStudioRequest(QStringLiteral("ryte/studio/create"), QJsonObject { { QStringLiteral("kind"), kind }, { QStringLiteral("path"), path } },
+				[&ok, error](const QJsonValue &, const QString &e) {
+					ok = e.isEmpty();
+					*error = e;
+				});
+			return ok;
+		};
 		return c;
 	});
 	connect(m_aiPanel, &AiChatPanel::openSettingsRequested, this, [this](const QString &key) { openSettingsAt(key); });
@@ -122,6 +153,8 @@ void MainWindow::setupAi()
 	}), QStringLiteral("bug"));
 	menu->addSeparator();
 	addCommand(menu, QT_TR_NOOP("AI: Set API Key…"), QKeySequence(), [this] { setAiApiKey(QString()); }, QStringLiteral("shield"));
+	menu->addSeparator();
+	setupAiCli(menu); // Claude Code, Codex, Gemini CLI… in terminals, with a worktree each
 	addCommand(menu, QT_TR_NOOP("AI: Choose Inline Suggestion Model…"), QKeySequence(), [this] { AiSuggestModel::choose(this); }, QStringLiteral("sparkle"));
 	addCommand(menu, QT_TR_NOOP("AI: Edit System Prompt"), QKeySequence(), [this] { openSettingsAt(QStringLiteral("ai.chat.systemPrompt")); }, QStringLiteral("settings"));
 	addCommand(menu, QT_TR_NOOP("AI: Open Skills Folder"), QKeySequence(), [this] {

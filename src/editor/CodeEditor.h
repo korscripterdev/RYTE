@@ -100,6 +100,14 @@ class CodeEditor : public QPlainTextEdit
 	Q_OBJECT
 
 public:
+	// Mosaic: covers code on screen (for screenshots, streams and screen sharing) until it is removed.
+	// The covered text stays in the file and can be edited; the mosaic follows edits.
+	void toggleMosaic(); // the selection gets a mosaic, or loses it where it already has one
+	void clearMosaics();
+	bool hasMosaicAt(int position) const;
+	int mosaicCount() const { return int(m_mosaics.size()); }
+	// What must stay hidden in pictures of the code: mosaics and masked secrets, as [start, end) positions.
+	QList<QPair<int, int>> hiddenRanges() const;
 	explicit CodeEditor(QWidget *parent = nullptr);
 	~CodeEditor() override;
 
@@ -593,6 +601,8 @@ private:
 	QHash<int, BreakpointStyle> m_breakpointStyles;
 	QHash<int, QString> m_inlineValues;
 	QList<QTextCursor> m_masked;
+	QList<QTextCursor> m_mosaics; // code hidden behind a mosaic (CodeEditorMosaic.cpp)
+	void paintMosaics(QPainter &p, const QRect &area);
 	int m_maskHoverLine = -1;
 	struct Conflict
 	{

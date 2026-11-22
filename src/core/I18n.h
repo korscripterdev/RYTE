@@ -15,5 +15,6 @@ QString effectiveLanguage();               // what is actually used
 void setConfiguredLanguage(const QString &code);
 QString displayName(const QString &code);  // native name, e.g. "한국어"
 void install(QApplication &app);           // load catalogs before any UI is created
+void installOverrides(QApplication &app, const QString &code); // the user's own wording, asked first
 
 }

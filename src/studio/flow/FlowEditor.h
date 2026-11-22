@@ -23,6 +23,7 @@ class FlowEditor : public EditorTab
 
 public:
 	explicit FlowEditor(const QString &path, QWidget *parent = nullptr);
+	~FlowEditor() override;
 	QString filePath() const override { return m_path; }
 	QString title() const override;
 	QString iconName() const override { return QStringLiteral("play"); }

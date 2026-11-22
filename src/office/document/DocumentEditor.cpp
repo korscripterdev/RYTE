@@ -68,7 +68,8 @@ DocumentEditor::DocumentEditor(const QString &path, QWidget *parent)
 	auto *all = new QToolButton(m_findBar);
 	all->setText(tr("Replace All"));
 	auto *close = new QToolButton(m_findBar);
-	close->setText(QStringLiteral("✕"));
+	EditorKit::setThemeIcon(close, QStringLiteral("close"));
+	close->setToolTip(tr("Close"));
 	for (QToolButton *b : { next, prev, one, all, close }) {
 		b->setAutoRaise(true);
 	}

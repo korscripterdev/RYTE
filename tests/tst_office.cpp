@@ -1,5 +1,8 @@
 // Office editing: the formula engine, number formats, XLSX / DOCX writing and reading back, 3D
 // formats (glTF, GLB, FBX ASCII and binary), DXF writing and editing helpers.
+#include "core/Aes.h"
+#include "core/Archives.h"
+#include "core/Packager.h"
 #include "core/Zip.h"
 #include "office/document/DocxIO.h"
 #include "office/cad/Dxf.h"
@@ -8,6 +11,7 @@
 #include "office/model3d/Scene3D.h"
 #include "office/sheet/Workbook.h"
 #include "studio/pixel/PhotoOps.h"
+#include "studio/vector/VectorPath.h"
 
 #include <QBuffer>
 #include <QDomDocument>
@@ -17,6 +21,8 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QProcess>
+#include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
 #include <QTextBlock>
@@ -84,6 +90,344 @@ class TestOffice : public QObject
 	Q_OBJECT
 
 private slots:
+
+	void vectorPaths()
+	{
+		using namespace VectorPath;
+		bool ok = false;
+		// Relative commands, implicit lines after M, packed numbers, H/V and S reflection.
+		Path p = parse(QStringLiteral("m10 10 20 0h5v5l-1-2c0,1 1,1 2,0s3-1 4,0z"), &ok);
+		QVERIFY(ok);
+		QCOMPARE(write(p), QStringLiteral("M10,10 L30,10 L35,10 L35,15 L34,13 C34,14 35,14 36,13 C37,12 39,12 40,13 Z"));
+		QCOMPARE(p.last().p, QPointF(10, 10));
+		QVERIFY(parse(QStringLiteral("10 10"), &ok).isEmpty() && !ok);
+		// A half circle arc becomes curves that end where the arc ends and pass through its top.
+		p = parse(QStringLiteral("M0,0 A10,10 0 0 1 20,0"), &ok);
+		QVERIFY(ok);
+		QCOMPARE(p.size(), 3);
+		QCOMPARE(p.last().p, QPointF(20, 0));
+		QVERIFY(std::abs(painterPath(p).boundingRect().top() + 10) < 0.05);
+		p = parse(QStringLiteral("M0 0a5 5 0 1010 0"), &ok); // packed flags
+		QVERIFY(ok && p.last().p == QPointF(10, 0));
+		// Transforms: "A B" applies B first.
+		QCOMPARE(parseTransform(QStringLiteral("translate(10,0) scale(2)")).map(QPointF(1, 1)), QPointF(12, 2));
+		QCOMPARE(parseTransform(QStringLiteral("rotate(90 10 10)")).map(QPointF(20, 10)).toPoint(), QPoint(10, 20));
+		// Shapes as paths.
+		QDomDocument doc;
+		doc.setContent(QStringLiteral("<svg><rect x='1' y='2' width='10' height='5'/><polygon points='0,0 4,0 4,4'/><circle cx='5' cy='5' r='5'/></svg>"));
+		const QDomElement rect = doc.documentElement().firstChildElement();
+		QVERIFY(fromShape(rect, &p));
+		QCOMPARE(painterPath(p).boundingRect(), QRectF(1, 2, 10, 5));
+		QVERIFY(fromShape(rect.nextSiblingElement(), &p));
+		QCOMPARE(write(p), QStringLiteral("M0,0 L4,0 L4,4 Z"));
+		QVERIFY(fromShape(rect.nextSiblingElement().nextSiblingElement(), &p));
+		QVERIFY(std::abs(painterPath(p).boundingRect().width() - 10) < 0.05);
+		// Editing: moving the start carries Z, deleting the start promotes the next node.
+		p = parse(QStringLiteral("M0,0 L10,0 C10,5 5,10 0,10 Z"));
+		moveNode(p, 0, QPointF(1, 1));
+		QCOMPARE(p.last().p, QPointF(1, 1));
+		moveNode(p, 1, QPointF(0, 2));
+		QCOMPARE(p[2].c1, QPointF(10, 7)); // the next curve's first handle follows
+		deleteNode(p, 0);
+		QCOMPARE(write(p), QStringLiteral("M10,2 C10,7 5,10 0,10 Z"));
+		translate(p, QPointF(-10, 0));
+		QCOMPARE(p.first().p, QPointF(0, 2));
+		p = parse(QStringLiteral("M0,0 L10,0 L0,0 Z"));
+		moveNode(p, 0, QPointF(1, 0));
+		QCOMPARE(write(p), QStringLiteral("M1,0 L10,0 L1,0 Z")); // the node drawn back onto the start follows it
+		// A nested <svg> viewport (meet, centred) and a group transform inside it.
+		QDomDocument nested;
+		nested.setContent(QStringLiteral("<svg viewBox='0 0 400 400'><svg x='100' y='50' width='200' height='100' viewBox='0 0 10 10'><g transform='translate(1,0)'><rect x='0' y='0' width='1' height='1'/></g></svg></svg>"));
+		const QDomElement inner = nested.documentElement().firstChildElement().firstChildElement().firstChildElement();
+		// Scale min(200/10, 100/10) = 10, centred horizontally: x offset 100 + (200 - 100) / 2 = 150.
+		QCOMPARE(elementTransform(inner).map(QPointF(0, 0)), QPointF(160, 50));
+		QCOMPARE(elementTransform(inner).map(QPointF(1, 1)), QPointF(170, 60));
+		// Boolean results come back as closed subpaths.
+		QPainterPath a, b;
+		a.addRect(0, 0, 10, 10);
+		b.addRect(5, 0, 10, 10);
+		const Path united = fromPainterPath(a.united(b).simplified());
+		QCOMPARE(united.last().op, 'Z');
+		QCOMPARE(painterPath(united).boundingRect(), QRectF(0, 0, 15, 10));
+	}
+
+	void packager()
+	{
+		QCOMPARE(Packager::packageName(QStringLiteral("My App!")), QStringLiteral("my-app"));
+		QCOMPARE(Packager::packageName(QStringLiteral("!!!")), QStringLiteral("app"));
+		const QByteArray ar = Packager::arArchive({ { QStringLiteral("debian-binary"), QByteArrayLiteral("2.0\n") }, { QStringLiteral("odd"), QByteArrayLiteral("abc") } });
+		QVERIFY(ar.startsWith("!<arch>\n"));
+		QCOMPARE(ar.size(), 8 + 60 + 4 + 60 + 4); // the odd member is padded
+		QCOMPARE(ar.mid(8 + 48, 10).trimmed(), QByteArray("4"));
+
+		QTemporaryDir tmp;
+		const QString dir = tmp.filePath(QStringLiteral("build"));
+		QDir().mkpath(dir + QStringLiteral("/bin"));
+		QFile exe(dir + QStringLiteral("/bin/hello"));
+		QVERIFY(exe.open(QIODevice::WriteOnly));
+		exe.write("#!/bin/sh\necho packaged\n");
+		exe.close();
+		exe.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+		Packager::Spec spec;
+		spec.input = dir;
+		spec.executable = QStringLiteral("bin/hello");
+		spec.name = QStringLiteral("Hello World");
+		spec.version = QStringLiteral("2.1");
+		spec.description = QStringLiteral("Says\nhello");
+		spec.arch = QStringLiteral("amd64");
+		QVERIFY(Packager::debControl(spec, QStringLiteral("amd64"), 3).contains(QStringLiteral("Package: hello-world\nVersion: 2.1\nArchitecture: amd64\n")));
+		QVERIFY(Packager::debControl(spec, QStringLiteral("amd64"), 3).contains(QStringLiteral("Description: Says hello\n")));
+		QVERIFY(Packager::nsisScript(spec, QStringLiteral("C:\\src"), QStringLiteral("C:\\out.exe")).contains(QStringLiteral("\"$INSTDIR\\bin\\hello\"")));
+
+		QString path, error;
+		spec.executable = QStringLiteral("../escape");
+		QVERIFY(!Packager::build(spec, Packager::Kind::Deb, tmp.filePath(QStringLiteral("out")), &path, &error));
+		spec.executable = QStringLiteral("bin/hello");
+
+		const QString tar = Archives::bsdtar();
+		if (tar.isEmpty()) {
+			QSKIP("no bsdtar");
+		}
+		const auto output = [](const QString &program, const QStringList &args, const QByteArray &input = {}) {
+			QProcess p;
+			p.start(program, args);
+			p.write(input);
+			p.closeWriteChannel();
+			p.waitForFinished(60000);
+			return QString::fromUtf8(p.readAllStandardOutput());
+		};
+		QVERIFY2(Packager::build(spec, Packager::Kind::Deb, tmp.filePath(QStringLiteral("out")), &path, &error), qPrintable(error));
+		QCOMPARE(QFileInfo(path).fileName(), QStringLiteral("hello-world_2.1_amd64.deb"));
+		QCOMPARE(output(tar, { QStringLiteral("-tf"), path }).split(QLatin1Char('\n'), Qt::SkipEmptyParts),
+			(QStringList { QStringLiteral("debian-binary"), QStringLiteral("control.tar.gz"), QStringLiteral("data.tar.gz") }));
+		const QString parts = tmp.filePath(QStringLiteral("parts"));
+		QDir().mkpath(parts);
+		QProcess::execute(tar, { QStringLiteral("-xf"), path, QStringLiteral("-C"), parts });
+		const QString data = output(tar, { QStringLiteral("-tvf"), parts + QStringLiteral("/data.tar.gz") });
+		QVERIFY2(data.contains(QStringLiteral("./opt/hello-world/bin/hello")), qPrintable(data));
+		QVERIFY2(data.contains(QStringLiteral("./usr/bin/hello-world -> /opt/hello-world/bin/hello")), qPrintable(data));
+		QVERIFY2(data.contains(QStringLiteral("root")), qPrintable(data));
+		QVERIFY(data.contains(QStringLiteral("./usr/share/applications/hello-world.desktop")));
+		QVERIFY(output(tar, { QStringLiteral("-xOf"), parts + QStringLiteral("/control.tar.gz"), QStringLiteral("./control") }).startsWith(QStringLiteral("Package: hello-world\n")));
+
+		if (!Packager::missingTool(Packager::Kind::ArchPkg).isEmpty()) {
+			QSKIP("no zstd");
+		}
+		QVERIFY2(Packager::build(spec, Packager::Kind::ArchPkg, tmp.filePath(QStringLiteral("out")), &path, &error), qPrintable(error));
+		QCOMPARE(QFileInfo(path).fileName(), QStringLiteral("hello-world-2.1-1-x86_64.pkg.tar.zst"));
+		QFile zst(path);
+		QVERIFY(zst.open(QIODevice::ReadOnly));
+		const QByteArray plain = QByteArray::fromStdString(output(QStandardPaths::findExecutable(QStringLiteral("zstd")), { QStringLiteral("-dc") }, zst.readAll()).toStdString());
+		QFile plainTar(tmp.filePath(QStringLiteral("p.tar")));
+		QVERIFY(plainTar.open(QIODevice::WriteOnly));
+		plainTar.write(plain);
+		plainTar.close();
+		const QStringList entries = output(tar, { QStringLiteral("-tf"), plainTar.fileName() }).split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+		QCOMPARE(entries.value(0), QStringLiteral(".PKGINFO"));
+		QVERIFY(entries.contains(QStringLiteral("opt/hello-world/bin/hello")));
+		QVERIFY(output(tar, { QStringLiteral("-xOf"), plainTar.fileName(), QStringLiteral(".PKGINFO") }).contains(QStringLiteral("pkgver = 2.1-1\n")));
+
+#ifdef Q_OS_MACOS
+		QVERIFY2(Packager::build(spec, Packager::Kind::MacApp, tmp.filePath(QStringLiteral("out")), &path, &error), qPrintable(error));
+		QVERIFY(QFileInfo(path + QStringLiteral("/Contents/MacOS/hello-world")).isExecutable());
+		QVERIFY(QFileInfo::exists(path + QStringLiteral("/Contents/Resources/app/bin/hello")));
+		QCOMPARE(output(path + QStringLiteral("/Contents/MacOS/hello-world"), {}).trimmed(), QStringLiteral("packaged"));
+#endif
+	}
+
+	void archives()
+	{
+		QCOMPARE(Archives::safeRelative(QStringLiteral("./a/b.txt")), QStringLiteral("a/b.txt"));
+		QVERIFY(Archives::safeRelative(QStringLiteral("../x")).isEmpty());
+		QVERIFY(Archives::safeRelative(QStringLiteral("a/../../x")).isEmpty());
+		QVERIFY(Archives::safeRelative(QStringLiteral("/etc/passwd")).isEmpty());
+		QVERIFY(Archives::safeRelative(QStringLiteral("C:\\Windows\\x")).isEmpty());
+		QCOMPARE(Archives::baseName(QStringLiteral("/t/My Files.tar.gz")), QStringLiteral("My Files"));
+		QVERIFY(Archives::isArchive(QStringLiteral("x.7z")) && Archives::isArchive(QStringLiteral("X.TAR.XZ")) && !Archives::isArchive(QStringLiteral("x.docx")));
+
+		QTemporaryDir dir;
+		QDir().mkpath(dir.filePath(QStringLiteral("in/sub")));
+		const auto write = [](const QString &path, const QByteArray &data) {
+			QFile f(path);
+			QVERIFY(f.open(QIODevice::WriteOnly));
+			f.write(data);
+		};
+		write(dir.filePath(QStringLiteral("in/a.txt")), "alpha\n");
+		write(dir.filePath(QStringLiteral("in/sub/b.txt")), "beta\n");
+		write(dir.filePath(QStringLiteral("one.txt")), "one\n");
+		const QStringList inputs { dir.filePath(QStringLiteral("in")), dir.filePath(QStringLiteral("one.txt")) };
+
+		// ZIP with a password: RYTE's own writer and reader.
+		QString error;
+		const QString zip = dir.filePath(QStringLiteral("p.zip"));
+		QVERIFY2(Archives::create(inputs, zip, Archives::Format::Zip, QStringLiteral("비밀 pw"), Zip::Encryption::Aes256, &error), qPrintable(error));
+		QList<Archives::Entry> entries;
+		QVERIFY2(Archives::list(zip, &entries, &error), qPrintable(error));
+		QStringList names;
+		for (const Archives::Entry &e : entries) {
+			names << e.path;
+		}
+		QVERIFY2(names.contains(QStringLiteral("in/sub/b.txt")) && names.contains(QStringLiteral("one.txt")), qPrintable(names.join(QLatin1Char(','))));
+		Archives::ExtractResult r = Archives::extract(zip, dir.filePath(QStringLiteral("out1")));
+		QVERIFY(!r.ok && r.needsPassword);
+		r = Archives::extract(zip, dir.filePath(QStringLiteral("out1")), {}, QStringLiteral("wrong"));
+		QVERIFY(!r.ok && r.needsPassword);
+		r = Archives::extract(zip, dir.filePath(QStringLiteral("out1")), { QStringLiteral("in/sub/") }, QStringLiteral("비밀 pw"));
+		QVERIFY2(r.ok, qPrintable(r.error));
+		QVERIFY(QFile::exists(dir.filePath(QStringLiteral("out1/in/sub/b.txt"))));
+		QVERIFY(!QFile::exists(dir.filePath(QStringLiteral("out1/one.txt")))); // only what was chosen
+
+		// A ZIP that tries to write outside the folder ("zip slip").
+		Zip::Writer evil;
+		evil.add(QStringLiteral("../escaped.txt"), "no");
+		evil.add(QStringLiteral("/abs.txt"), "no");
+		evil.add(QStringLiteral("ok.txt"), "yes");
+		QVERIFY(evil.save(dir.filePath(QStringLiteral("evil.zip")), &error));
+		r = Archives::extract(dir.filePath(QStringLiteral("evil.zip")), dir.filePath(QStringLiteral("out2")));
+		QVERIFY(r.ok);
+		QVERIFY(QFile::exists(dir.filePath(QStringLiteral("out2/ok.txt"))));
+		QVERIFY(!QFile::exists(dir.filePath(QStringLiteral("escaped.txt"))));
+		QCOMPARE(r.written.size(), 1);
+
+		// 7z and tar.gz through bsdtar, when it is there.
+		if (Archives::bsdtar().isEmpty()) {
+			qInfo("bsdtar not found: 7z and TAR not checked");
+			return;
+		}
+		for (const Archives::Format f : { Archives::Format::SevenZip, Archives::Format::TarGz, Archives::Format::Zip }) {
+			const QString path = dir.filePath(QStringLiteral("t") + Archives::extensionOf(f));
+			QVERIFY2(Archives::create(inputs, path, f, QString(), Zip::Encryption::None, &error), qPrintable(error));
+			QVERIFY2(Archives::list(path, &entries, &error), qPrintable(error));
+			bool found = false;
+			for (const Archives::Entry &e : entries) {
+				found = found || (e.path == QLatin1String("in/a.txt") && e.size == 6);
+			}
+			QVERIFY2(found, qPrintable(path));
+			const QString out = dir.filePath(QStringLiteral("x") + Archives::extensionOf(f));
+			r = Archives::extract(path, out, { QStringLiteral("in/a.txt") });
+			QVERIFY2(r.ok, qPrintable(r.error));
+			QFile a(out + QStringLiteral("/in/a.txt"));
+			QVERIFY2(a.open(QIODevice::ReadOnly), qPrintable(out + QLatin1Char(' ') + QDir(out).entryList().join(QLatin1Char(','))));
+			QCOMPARE(a.readAll(), QByteArray("alpha\n"));
+			QVERIFY(!QFile::exists(out + QStringLiteral("/one.txt")));
+		}
+		QVERIFY(!Archives::create(inputs, dir.filePath(QStringLiteral("p.7z")), Archives::Format::SevenZip, QStringLiteral("pw"), Zip::Encryption::Aes256, &error));
+	}
+
+	void aesBlockCipher()
+	{
+		// FIPS-197 appendix C.3: AES-256.
+		const QByteArray key = QByteArray::fromHex("000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f");
+		const QByteArray plain = QByteArray::fromHex("00112233445566778899aabbccddeeff");
+		uint8_t out[16];
+		Aes256(key).encryptBlock(reinterpret_cast<const uint8_t *>(plain.constData()), out);
+		QCOMPARE(QByteArray(reinterpret_cast<const char *>(out), 16).toHex(), QByteArray("8ea2b7ca516745bfeafc49904b496089"));
+		// ZIP AES keys: PBKDF2-HMAC-SHA1, 1000 rounds, 66 bytes (expected from Python's hashlib).
+		const ZipAes::Keys k = ZipAes::derive("password", "salt");
+		QCOMPARE((k.aes + k.mac + k.verifier).toHex(),
+			QByteArray("6e88be8bad7eae9d9e10aa061224034fed48d03fcbad968b56006784539d5214ce970d912ec2049b04231d47c2eb88506945b26b2325e6adfeeba08895ff9587a30b"));
+		// CTR mode undoes itself.
+		const QByteArray data("The quick brown fox jumps over the lazy dog, 43 bytes");
+		QCOMPARE(ZipAes::ctr(key, ZipAes::ctr(key, data)), data);
+	}
+
+	void zipPasswords()
+	{
+		QTemporaryDir dir;
+		QByteArray big;
+		for (int i = 0; i < 2000; ++i) {
+			big += "line " + QByteArray::number(i) + " of a file that compresses well\n";
+		}
+		for (const Zip::Encryption enc : { Zip::Encryption::Aes256, Zip::Encryption::ZipCrypto }) {
+			Zip::Writer w;
+			w.setPassword("pässword 123", enc);
+			w.add(QStringLiteral("folder/"), QByteArray());
+			w.add(QStringLiteral("folder/a.txt"), "hello\n", true, QDateTime(QDate(2025, 3, 4), QTime(5, 6, 8)), 0644);
+			w.add(QStringLiteral("big.txt"), big);
+			const QString path = dir.filePath(enc == Zip::Encryption::Aes256 ? QStringLiteral("aes.zip") : QStringLiteral("crypto.zip"));
+			QString error;
+			QVERIFY2(w.save(path, &error), qPrintable(error));
+			Zip::Archive a;
+			QVERIFY2(a.open(path, &error), qPrintable(error));
+			QCOMPARE(a.entries().size(), 3);
+			QVERIFY(a.entries().at(1).encrypted);
+			QCOMPARE(a.entries().at(1).aesStrength, enc == Zip::Encryption::Aes256 ? 3 : 0);
+			bool needs = false;
+			QVERIFY(a.read(QStringLiteral("folder/a.txt"), &error, 1 << 20, QByteArray(), &needs).isEmpty());
+			QVERIFY(needs);
+			QVERIFY(a.read(QStringLiteral("folder/a.txt"), &error, 1 << 20, "wrong", &needs).isEmpty());
+			QVERIFY(needs);
+			QCOMPARE(a.read(QStringLiteral("folder/a.txt"), &error, 1 << 20, "pässword 123", &needs), QByteArray("hello\n"));
+			QCOMPARE(a.read(QStringLiteral("big.txt"), &error, 1 << 24, "pässword 123", &needs), big);
+			QCOMPARE(a.entries().at(1).dosDate, quint16(((2025 - 1980) << 9) | (3 << 5) | 4));
+			QCOMPARE(a.entries().at(1).externalAttributes >> 16, quint32(0644));
+		}
+		// Other tools read what RYTE writes: bsdtar (libarchive) for AES, unzip for ZipCrypto.
+		const QString bsdtar = QStandardPaths::findExecutable(QStringLiteral("bsdtar"));
+		if (!bsdtar.isEmpty()) {
+			// ASCII here: on macOS QProcess passes arguments decomposed (NFD), so "ä" would not be the same bytes.
+			Zip::Writer w;
+			w.setPassword("ascii pw 123", Zip::Encryption::Aes256);
+			w.add(QStringLiteral("folder/"), QByteArray());
+			w.add(QStringLiteral("folder/a.txt"), "hello\n", true, QDateTime(QDate(2025, 3, 4), QTime(5, 6, 8)), 0644);
+			w.add(QStringLiteral("big.txt"), big);
+			QString werror;
+			QVERIFY(w.save(dir.filePath(QStringLiteral("aes-ascii.zip")), &werror));
+			const QString out = dir.filePath(QStringLiteral("x-aes"));
+			QDir().mkpath(out);
+			QProcess p;
+			p.start(bsdtar, { QStringLiteral("-x"), QStringLiteral("--passphrase"), QStringLiteral("ascii pw 123"), QStringLiteral("-f"), dir.filePath(QStringLiteral("aes-ascii.zip")), QStringLiteral("-C"), out });
+			QVERIFY(p.waitForFinished(30000));
+			QVERIFY2(p.exitCode() == 0, p.readAllStandardError().constData());
+			QFile f(out + QStringLiteral("/big.txt"));
+			QVERIFY(f.open(QIODevice::ReadOnly));
+			QCOMPARE(f.readAll(), big);
+			// And RYTE reads what bsdtar writes with AES-256.
+			QFile src(dir.filePath(QStringLiteral("src.txt")));
+			QVERIFY(src.open(QIODevice::WriteOnly));
+			src.write(big);
+			src.close();
+			QProcess c;
+			c.start(bsdtar, { QStringLiteral("-c"), QStringLiteral("--format"), QStringLiteral("zip"), QStringLiteral("--options"), QStringLiteral("zip:encryption=aes256"),
+								QStringLiteral("--passphrase"), QStringLiteral("other pw"), QStringLiteral("-f"), dir.filePath(QStringLiteral("theirs.zip")), QStringLiteral("-C"), dir.path(), QStringLiteral("src.txt") });
+			QVERIFY(c.waitForFinished(30000));
+			if (c.exitCode() == 0) { // a libarchive built without crypto cannot write AES
+				Zip::Archive theirs;
+				QString error;
+				QVERIFY(theirs.open(dir.filePath(QStringLiteral("theirs.zip")), &error));
+				QCOMPARE(theirs.read(QStringLiteral("src.txt"), &error, 1 << 24, "other pw"), big);
+			}
+		} else {
+			qInfo("bsdtar not found: AES interoperability not checked");
+		}
+		const QString unzip = QStandardPaths::findExecutable(QStringLiteral("unzip"));
+		if (!unzip.isEmpty()) {
+			QProcess p;
+			Zip::Writer w;
+			w.setPassword("ascii pw 123", Zip::Encryption::ZipCrypto);
+			w.add(QStringLiteral("folder/a.txt"), "hello\n");
+			QString werror;
+			QVERIFY(w.save(dir.filePath(QStringLiteral("crypto-ascii.zip")), &werror));
+			p.start(unzip, { QStringLiteral("-p"), QStringLiteral("-P"), QStringLiteral("ascii pw 123"), dir.filePath(QStringLiteral("crypto-ascii.zip")), QStringLiteral("folder/a.txt") });
+			QVERIFY(p.waitForFinished(30000));
+			QCOMPARE(p.readAllStandardOutput(), QByteArray("hello\n"));
+		}
+		const QString zip = QStandardPaths::findExecutable(QStringLiteral("zip"));
+		if (!zip.isEmpty()) {
+			QFile src(dir.filePath(QStringLiteral("z.txt")));
+			QVERIFY(src.open(QIODevice::WriteOnly));
+			src.write(big);
+			src.close();
+			QProcess p;
+			p.setWorkingDirectory(dir.path());
+			p.start(zip, { QStringLiteral("-q"), QStringLiteral("-P"), QStringLiteral("zpw"), QStringLiteral("z.zip"), QStringLiteral("z.txt") });
+			QVERIFY(p.waitForFinished(30000));
+			Zip::Archive theirs;
+			QString error;
+			QVERIFY(theirs.open(dir.filePath(QStringLiteral("z.zip")), &error));
+			QCOMPARE(theirs.read(QStringLiteral("z.txt"), &error, 1 << 24, "zpw"), big);
+		}
+	}
 	void references()
 	{
 		QCOMPARE(columnName(0), QStringLiteral("A"));

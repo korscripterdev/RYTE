@@ -35,8 +35,8 @@ void ModelEditor::buildToolbar()
 		Scene3D::render(m_scene, QSize(1920, 1080), m_canvas->camera, {}, QColor(0xee, 0xef, 0xf2), Qt::transparent).save(path);
 	});
 	bar->addSeparator();
-	EditorKit::button(bar, QStringLiteral("↶"), tr("Undo (Ctrl+Z)"), [this] { m_undo->undo(); });
-	EditorKit::button(bar, QStringLiteral("↷"), tr("Redo (Ctrl+Y)"), [this] { m_undo->redo(); });
+	EditorKit::iconButton(bar, QStringLiteral("undo"), tr("Undo (Ctrl+Z)"), [this] { m_undo->undo(); });
+	EditorKit::iconButton(bar, QStringLiteral("redo"), tr("Redo (Ctrl+Y)"), [this] { m_undo->redo(); });
 	bar->addSeparator();
 	QMenu *add = EditorKit::menuButton(bar, tr("Add"), tr("Primitives and other models"));
 	const QStringList names { tr("Cube"), tr("Sphere"), tr("Cylinder"), tr("Cone"), tr("Plane"), tr("Torus") };

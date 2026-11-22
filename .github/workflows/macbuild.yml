@@ -17,7 +17,7 @@ env:
 jobs:
   macos:
     name: macOS universal (arm64 + x86_64)
-    runs-on: macos-latest
+    runs-on: blacksmith-12vcpu-macos-26
     steps:
       - name: Checkout
         uses: actions/checkout@v4

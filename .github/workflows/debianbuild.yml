@@ -16,7 +16,7 @@ jobs:
   debian:
     name: Debian x64
     # 22.04's glibc (2.35) is older than Debian 12's (2.36), so the binaries run on both.
-    runs-on: ubuntu-22.04
+    runs-on: ubicloud-standard-30
     steps:
       - name: Checkout
         uses: actions/checkout@v4

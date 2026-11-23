@@ -29859,6 +29859,10 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
             <translation>添加文本</translation>
         </message>
         <message>
+            <source>Text (one line per line):</source>
+            <translation>文本（每行一行）：</translation>
+        </message>
+        <message>
             <source>Edit Text</source>
             <translation>编辑文本</translation>
         </message>

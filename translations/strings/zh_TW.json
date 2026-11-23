@@ -7001,5 +7001,6 @@
 	"Text:": "文字：",
 	"Text: click to place a text, click a text to change it; double-click a selected text to edit it (T)": "文字：按一下放置文字，按一下文字可修改；連按兩下所選文字也可編輯 (T)",
 	"To (expression)": "目標值（運算式）",
-	"hidden": "隱藏"
+	"hidden": "隱藏",
+	"Text (one line per line):": "文字（每行一行）："
 }

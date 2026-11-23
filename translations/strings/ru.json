@@ -7285,5 +7285,6 @@
 	"Text:": "Текст:",
 	"Text: click to place a text, click a text to change it; double-click a selected text to edit it (T)": "Текст: щелчок ставит текст, щелчок по тексту меняет его; двойной щелчок по выбранному тексту — правка (T)",
 	"To (expression)": "До (выражение)",
-	"hidden": "скрыта"
+	"hidden": "скрыта",
+	"Text (one line per line):": "Текст (по строке на строку):"
 }

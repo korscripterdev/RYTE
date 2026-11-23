@@ -7001,5 +7001,6 @@
 	"Text:": "텍스트:",
 	"Text: click to place a text, click a text to change it; double-click a selected text to edit it (T)": "텍스트: 클릭하면 새 텍스트, 텍스트를 클릭하면 고치기, 선택한 텍스트를 두 번 클릭해도 고칩니다(T)",
 	"To (expression)": "목표 값(식)",
-	"hidden": "숨김"
+	"hidden": "숨김",
+	"Text (one line per line):": "텍스트(한 줄에 한 줄씩):"
 }

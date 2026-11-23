@@ -7001,5 +7001,6 @@
 	"Text:": "テキスト:",
 	"Text: click to place a text, click a text to change it; double-click a selected text to edit it (T)": "テキスト: クリックで新しいテキスト、テキストをクリックで変更、選んだテキストのダブルクリックでも編集 (T)",
 	"To (expression)": "目標値 (式)",
-	"hidden": "非表示"
+	"hidden": "非表示",
+	"Text (one line per line):": "テキスト (1 行ずつ):"
 }

@@ -29859,6 +29859,10 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>テキストを追加</translation>
         </message>
         <message>
+            <source>Text (one line per line):</source>
+            <translation>テキスト (1 行ずつ):</translation>
+        </message>
+        <message>
             <source>Edit Text</source>
             <translation>テキストを編集</translation>
         </message>

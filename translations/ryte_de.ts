@@ -30014,6 +30014,10 @@ Strg+Eingabe führt die Anweisung am Cursor (oder die Auswahl) aus.</translation
             <translation>Text hinzufügen</translation>
         </message>
         <message>
+            <source>Text (one line per line):</source>
+            <translation>Text (eine Zeile pro Zeile):</translation>
+        </message>
+        <message>
             <source>Edit Text</source>
             <translation>Text bearbeiten</translation>
         </message>

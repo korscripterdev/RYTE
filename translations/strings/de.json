@@ -7143,5 +7143,6 @@
 	"Text:": "Text:",
 	"Text: click to place a text, click a text to change it; double-click a selected text to edit it (T)": "Text: Klick setzt einen Text, Klick auf einen Text ändert ihn; Doppelklick auf einen ausgewählten Text bearbeitet ihn (T)",
 	"To (expression)": "Ziel (Ausdruck)",
-	"hidden": "ausgeblendet"
+	"hidden": "ausgeblendet",
+	"Text (one line per line):": "Text (eine Zeile pro Zeile):"
 }

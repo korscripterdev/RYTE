@@ -30169,6 +30169,10 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Добавить текст</translation>
         </message>
         <message>
+            <source>Text (one line per line):</source>
+            <translation>Текст (по строке на строку):</translation>
+        </message>
+        <message>
             <source>Edit Text</source>
             <translation>Изменить текст</translation>
         </message>

@@ -7143,5 +7143,6 @@
 	"Text:": "Texte :",
 	"Text: click to place a text, click a text to change it; double-click a selected text to edit it (T)": "Texte : cliquez pour placer un texte, cliquez sur un texte pour le changer ; double-cliquez sur un texte sélectionné pour le modifier (T)",
 	"To (expression)": "Vers (expression)",
-	"hidden": "masquée"
+	"hidden": "masquée",
+	"Text (one line per line):": "Texte (une ligne par ligne) :"
 }

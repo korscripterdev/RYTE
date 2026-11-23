@@ -30014,6 +30014,10 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
             <translation>Añadir texto</translation>
         </message>
         <message>
+            <source>Text (one line per line):</source>
+            <translation>Texto (una línea por línea):</translation>
+        </message>
+        <message>
             <source>Edit Text</source>
             <translation>Editar texto</translation>
         </message>

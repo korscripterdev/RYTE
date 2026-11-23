@@ -30014,6 +30014,10 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
             <translation>Adicionar texto</translation>
         </message>
         <message>
+            <source>Text (one line per line):</source>
+            <translation>Texto (uma linha por linha):</translation>
+        </message>
+        <message>
             <source>Edit Text</source>
             <translation>Editar texto</translation>
         </message>

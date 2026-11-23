@@ -29859,6 +29859,10 @@ Ctrl+Enter 執行游標所在的陳述式 (或選取範圍)。</translation>
             <translation>新增文字</translation>
         </message>
         <message>
+            <source>Text (one line per line):</source>
+            <translation>文字（每行一行）：</translation>
+        </message>
+        <message>
             <source>Edit Text</source>
             <translation>編輯文字</translation>
         </message>

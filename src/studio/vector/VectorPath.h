@@ -35,6 +35,11 @@ bool isShape(const QString &tag);
 QTransform elementTransform(const QDomElement &e);
 // A Qt path as segments; a subpath that ends where it started is closed with Z.
 Path fromPainterPath(const QPainterPath &pp);
+// The words of a <text>, one line per line of the text: a <tspan> with y or dy starts a new line.
+QString textLines(const QDomElement &text);
+// Writes the lines back: unchanged lines keep their <tspan>s and styles, a changed line keeps the style
+// of its first run, new lines copy the line above (dy="1.2em"), removed lines go.
+void setTextLines(QDomElement &text, const QString &lines);
 // The attributes a shape keeps its geometry in (dropped when it becomes a <path>).
 QStringList geometryAttributes(const QString &tag);
 

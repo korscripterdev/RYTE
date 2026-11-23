@@ -142,6 +142,26 @@ private slots:
 		// Scale min(200/10, 100/10) = 10, centred horizontally: x offset 100 + (200 - 100) / 2 = 150.
 		QCOMPARE(elementTransform(inner).map(QPointF(0, 0)), QPointF(160, 50));
 		QCOMPARE(elementTransform(inner).map(QPointF(1, 1)), QPointF(170, 60));
+		// Text lines: styled runs survive edits of other lines; new lines copy the one above.
+		QDomDocument tdoc;
+		tdoc.setContent(QStringLiteral("<svg><text x='10' y='20'><tspan x='10' dy='0' font-weight='bold'>Title</tspan><tspan x='10' dy='1.2em'>plain <tspan fill='red'>red</tspan></tspan></text></svg>"));
+		QDomElement text = tdoc.documentElement().firstChildElement();
+		QCOMPARE(textLines(text), QStringLiteral("Title\nplain red"));
+		setTextLines(text, QStringLiteral("Title\nplain red\nthird"));
+		QDomElement first = text.firstChildElement();
+		QCOMPARE(first.attribute(QStringLiteral("font-weight")), QStringLiteral("bold"));
+		QCOMPARE(first.nextSiblingElement().firstChildElement().attribute(QStringLiteral("fill")), QStringLiteral("red")); // untouched line keeps its red run
+		QDomElement third = first.nextSiblingElement().nextSiblingElement();
+		QCOMPARE(third.text(), QStringLiteral("third"));
+		QCOMPARE(third.attribute(QStringLiteral("dy")), QStringLiteral("1.2em"));
+		setTextLines(text, QStringLiteral("Big title"));
+		QCOMPARE(textLines(text), QStringLiteral("Big title"));
+		QCOMPARE(text.firstChildElement().attribute(QStringLiteral("font-weight")), QStringLiteral("bold")); // changed line keeps its style
+		QDomDocument plain;
+		plain.setContent(QStringLiteral("<svg><text x='1' y='2'>one</text></svg>"));
+		QDomElement p1 = plain.documentElement().firstChildElement();
+		setTextLines(p1, QStringLiteral("uno\ndos"));
+		QCOMPARE(textLines(p1), QStringLiteral("uno\ndos"));
 		// Boolean results come back as closed subpaths.
 		QPainterPath a, b;
 		a.addRect(0, 0, 10, 10);

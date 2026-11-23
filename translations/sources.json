@@ -5523,6 +5523,7 @@
 	"Tests: all %1 passed": false,
 	"Text": false,
 	"Text \"%1\"": false,
+	"Text (one line per line):": false,
 	"Text ({score} for variables)": false,
 	"Text ({score} shows a variable)": false,
 	"Text Case": false,

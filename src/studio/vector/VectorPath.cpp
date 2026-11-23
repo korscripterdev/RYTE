@@ -207,6 +207,112 @@ QTransform viewport(const QDomElement &svg)
 
 } // namespace
 
+namespace {
+
+// The direct children of a <text>, grouped into lines.
+QList<QList<QDomNode>> lineNodes(const QDomElement &text)
+{
+	QList<QList<QDomNode>> lines;
+	for (QDomNode n = text.firstChild(); !n.isNull(); n = n.nextSibling()) {
+		const QDomElement e = n.toElement();
+		const bool tspan = !e.isNull() && e.tagName() == QLatin1String("tspan");
+		if (!tspan && !n.isText()) {
+			continue;
+		}
+		if (n.isText() && n.nodeValue().trimmed().isEmpty() && (lines.isEmpty() || n.nextSibling().isNull() || n.nextSibling().toElement().hasAttribute(QStringLiteral("dy"))
+				|| n.nextSibling().toElement().hasAttribute(QStringLiteral("y")))) {
+			continue; // indentation between line tspans
+		}
+		const bool newLine = tspan && (e.hasAttribute(QStringLiteral("dy")) || e.hasAttribute(QStringLiteral("y")));
+		if (lines.isEmpty() || (newLine && !lines.last().isEmpty())) {
+			lines.append(QList<QDomNode>());
+		}
+		lines.last() << n;
+	}
+	return lines;
+}
+
+QString nodeText(const QDomNode &n)
+{
+	return n.isText() ? n.nodeValue() : n.toElement().text();
+}
+
+void setNodeText(QDomNode n, const QString &value)
+{
+	if (n.isText()) {
+		n.setNodeValue(value);
+		return;
+	}
+	while (!n.firstChild().isNull()) {
+		n.removeChild(n.firstChild());
+	}
+	n.appendChild(n.ownerDocument().createTextNode(value));
+}
+
+} // namespace
+
+QString textLines(const QDomElement &text)
+{
+	QStringList out;
+	for (const QList<QDomNode> &line : lineNodes(text)) {
+		QString s;
+		for (const QDomNode &n : line) {
+			s += nodeText(n);
+		}
+		out << s.simplified();
+	}
+	return out.join(QLatin1Char('\n'));
+}
+
+void setTextLines(QDomElement &text, const QString &value)
+{
+	const QStringList wanted = value.split(QLatin1Char('\n'));
+	QList<QList<QDomNode>> lines = lineNodes(text);
+	if (lines.isEmpty()) {
+		lines.append({ text.appendChild(text.ownerDocument().createTextNode(QString())) });
+	}
+	for (int i = 0; i < wanted.size(); ++i) {
+		if (i < lines.size()) {
+			QString now;
+			for (const QDomNode &n : lines[i]) {
+				now += nodeText(n);
+			}
+			if (now.simplified() == wanted[i].simplified()) {
+				continue; // untouched: every run keeps its style
+			}
+			setNodeText(lines[i].first(), wanted[i]); // shortcut: a changed line keeps only its first run's style
+			for (int k = 1; k < lines[i].size(); ++k) {
+				text.removeChild(lines[i][k]);
+			}
+			lines[i] = { lines[i].first() };
+			continue;
+		}
+		// A new line under the last one, styled like it.
+		const QDomElement above = lines.last().first().toElement();
+		QDomElement line = text.ownerDocument().createElement(QStringLiteral("tspan"));
+		if (!above.isNull() && above.tagName() == QLatin1String("tspan")) {
+			const QDomNamedNodeMap attrs = above.attributes();
+			for (int a = 0; a < attrs.count(); ++a) {
+				line.setAttribute(attrs.item(a).toAttr().name(), attrs.item(a).toAttr().value());
+			}
+			line.removeAttribute(QStringLiteral("y"));
+			line.removeAttribute(QStringLiteral("id"));
+		}
+		if (!line.hasAttribute(QStringLiteral("x"))) {
+			line.setAttribute(QStringLiteral("x"), text.attribute(QStringLiteral("x"), QStringLiteral("0")).section(QLatin1Char(' '), 0, 0));
+		}
+		line.setAttribute(QStringLiteral("dy"), QStringLiteral("1.2em"));
+		line.appendChild(text.ownerDocument().createTextNode(wanted[i]));
+		text.appendChild(line);
+		lines.append({ line });
+	}
+	for (int i = int(wanted.size()); i < lines.size(); ++i) {
+		for (const QDomNode &n : lines[i]) {
+			text.removeChild(n);
+		}
+	}
+}
+
 QTransform elementTransform(const QDomElement &e)
 {
 	QTransform t;

@@ -29859,6 +29859,10 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>텍스트 추가</translation>
         </message>
         <message>
+            <source>Text (one line per line):</source>
+            <translation>텍스트(한 줄에 한 줄씩):</translation>
+        </message>
+        <message>
             <source>Edit Text</source>
             <translation>텍스트 편집</translation>
         </message>

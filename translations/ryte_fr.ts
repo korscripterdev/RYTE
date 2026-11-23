@@ -30014,6 +30014,10 @@ Ctrl+Entrée exécute l’instruction sous le curseur (ou la sélection).</trans
             <translation>Ajouter un texte</translation>
         </message>
         <message>
+            <source>Text (one line per line):</source>
+            <translation>Texte (une ligne par ligne) :</translation>
+        </message>
+        <message>
             <source>Edit Text</source>
             <translation>Modifier le texte</translation>
         </message>

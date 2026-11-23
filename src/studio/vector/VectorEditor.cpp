@@ -127,12 +127,17 @@ QPainterPath outlineOf(const QDomElement &e)
 		QFont font;
 		font.setPixelSize(qMax(1, int(number(e, QStringLiteral("font-size"), 16))));
 		const QFontMetricsF fm(font);
-		const double w = qMax(4.0, fm.horizontalAdvance(e.text().simplified()));
+		const QStringList lines = VectorPath::textLines(e).split(QLatin1Char('\n'));
+		double w = 4;
+		for (const QString &line : lines) {
+			w = qMax(w, fm.horizontalAdvance(line));
+		}
+		const double h = fm.height() + (lines.size() - 1) * fm.height() * 1.2;
 		double x = number(e, QStringLiteral("x"), 0);
 		const QString anchor = paintOf(e, QStringLiteral("text-anchor"));
 		x -= anchor == QLatin1String("middle") ? w / 2 : anchor == QLatin1String("end") ? w : 0;
 		QPainterPath box;
-		box.addRect(QRectF(x, number(e, QStringLiteral("y"), 0) - fm.ascent(), w, fm.height()));
+		box.addRect(QRectF(x, number(e, QStringLiteral("y"), 0) - fm.ascent(), w, h));
 		return box;
 	}
 	Path p;
@@ -204,7 +209,7 @@ public:
 
 	void refresh()
 	{
-		m_renderer.load(m_editor->doc().toByteArray());
+		m_renderer.load(m_editor->doc().toByteArray(-1));
 		if (!selected.isNull() && selected.parentNode().isNull()) {
 			selected = QDomElement();
 		}
@@ -247,7 +252,7 @@ public:
 		if (selected.isNull()) {
 			return;
 		}
-		const QString before = m_editor->doc().toString();
+		const QString before = m_editor->doc().toString(-1);
 		Path path;
 		VectorPath::fromShape(selected, &path);
 		if (node >= 0) {
@@ -287,7 +292,7 @@ public:
 			m_editor->notice(VectorEditor::tr("Shift-click to select two or more shapes first"));
 			return;
 		}
-		const QString before = m_editor->doc().toString();
+		const QString before = m_editor->doc().toString(-1);
 		const auto area = [](const QDomElement &e) {
 			Path p;
 			VectorPath::fromShape(e, &p);
@@ -327,7 +332,7 @@ public:
 		if (sel.size() == 1) {
 			ref = viewBox();
 		}
-		const QString before = m_editor->doc().toString();
+		const QString before = m_editor->doc().toString(-1);
 		for (QDomElement e : sel) {
 			const QRectF b = bounds(e);
 			QPointF d;
@@ -449,7 +454,7 @@ protected:
 			textPress(pos);
 			return;
 		}
-		m_before = m_editor->doc().toString();
+		m_before = m_editor->doc().toString(-1);
 		m_mode = Mode::None;
 		if (!selected.isNull()) {
 			// Nodes first, then curve handles, of the selected shape.
@@ -569,7 +574,7 @@ protected:
 		const Mode was = m_mode;
 		m_mode = Mode::None;
 		if (was == Mode::Node || was == Mode::Handle1 || was == Mode::Handle2 || was == Mode::Move) {
-			if (m_editor->doc().toString() != m_before) {
+			if (m_editor->doc().toString(-1) != m_before) {
 				m_editor->commit(m_before, was == Mode::Move ? VectorEditor::tr("Move") : VectorEditor::tr("Edit Nodes"));
 			}
 		}
@@ -631,7 +636,7 @@ private:
 		if (!ok || text.trimmed().isEmpty()) {
 			return;
 		}
-		const QString before = m_editor->doc().toString();
+		const QString before = m_editor->doc().toString(-1);
 		const QPointF at = view().inverted().map(pos);
 		QDomElement e = m_editor->doc().createElement(QStringLiteral("text"));
 		e.setAttribute(QStringLiteral("x"), QString::number(at.x()));
@@ -651,15 +656,13 @@ public:
 	void editText(QDomElement e)
 	{
 		bool ok = false;
-		const QString text = QInputDialog::getText(this, VectorEditor::tr("Text"), VectorEditor::tr("Text:"), QLineEdit::Normal, e.text(), &ok);
-		if (!ok || text == e.text()) {
+		const QString now = VectorPath::textLines(e);
+		const QString text = QInputDialog::getMultiLineText(this, VectorEditor::tr("Text"), VectorEditor::tr("Text (one line per line):"), now, &ok);
+		if (!ok || text == now) {
 			return;
 		}
-		const QString before = m_editor->doc().toString();
-		while (!e.firstChild().isNull()) {
-			e.removeChild(e.firstChild()); // shortcut: styled <tspan> runs become one plain run
-		}
-		e.appendChild(m_editor->doc().createTextNode(text));
+		const QString before = m_editor->doc().toString(-1);
+		VectorPath::setTextLines(e, text);
 		m_editor->commit(before, VectorEditor::tr("Edit Text"));
 		refresh();
 	}
@@ -670,7 +673,7 @@ private:
 	{
 		const QPointF at = view().inverted().map(pos);
 		if (m_pen.isNull()) {
-			m_penBefore = m_editor->doc().toString();
+			m_penBefore = m_editor->doc().toString(-1);
 			m_pen = m_editor->doc().createElement(QStringLiteral("path"));
 			m_pen.setAttribute(QStringLiteral("fill"), QStringLiteral("none"));
 			m_pen.setAttribute(QStringLiteral("stroke"), stroke.name());
@@ -775,7 +778,7 @@ VectorEditor::VectorEditor(const QString &path, QWidget *parent)
 		if (m_canvas->selected.isNull()) {
 			return;
 		}
-		const QString before = m_doc.toString();
+		const QString before = m_doc.toString(-1);
 		setPaint(m_canvas->selected, name, value);
 		commit(before, name == QLatin1String("fill") ? tr("Fill") : tr("Stroke"));
 		m_canvas->refresh();
@@ -836,7 +839,7 @@ VectorEditor::VectorEditor(const QString &path, QWidget *parent)
 		if (e.isNull() || other.isNull()) {
 			return;
 		}
-		const QString before = m_doc.toString();
+		const QString before = m_doc.toString(-1);
 		if (up) {
 			e.parentNode().insertAfter(e, other);
 		} else {
@@ -851,7 +854,7 @@ VectorEditor::VectorEditor(const QString &path, QWidget *parent)
 		if (m_canvas->selected.isNull()) {
 			return;
 		}
-		const QString before = m_doc.toString();
+		const QString before = m_doc.toString(-1);
 		setPaint(m_canvas->selected, QStringLiteral("visibility"), hiddenShape(m_canvas->selected) ? QStringLiteral("visible") : QStringLiteral("hidden"));
 		commit(before, tr("Hide or Show"));
 		m_canvas->refresh();
@@ -892,11 +895,13 @@ VectorEditor::~VectorEditor()
 	disconnect(m_undo, nullptr, this, nullptr);
 }
 
+// Spacing-only text is kept and nothing is re-indented, so the file keeps its own layout (and no space
+// sneaks into a <text>).
 bool VectorEditor::load(const QString &path, QString *error)
 {
 	QFile f(path);
 	QDomDocument doc;
-	if (!f.open(QIODevice::ReadOnly) || !doc.setContent(&f) || doc.documentElement().tagName() != QLatin1String("svg")) {
+	if (!f.open(QIODevice::ReadOnly) || !doc.setContent(&f, QDomDocument::ParseOption::PreserveSpacingOnlyNodes) || doc.documentElement().tagName() != QLatin1String("svg")) {
 		*error = tr("%1 is not an SVG file this editor can read").arg(QFileInfo(path).fileName());
 		doc.setContent(QStringLiteral("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"600\" viewBox=\"0 0 800 600\"/>"));
 		m_doc = doc;
@@ -929,7 +934,11 @@ bool VectorEditor::saveAs(const QString &path)
 {
 	m_canvas->finishPen();
 	QSaveFile f(path);
-	if (!f.open(QIODevice::WriteOnly) || f.write(m_doc.toByteArray(2)) < 0 || !f.commit()) {
+	QByteArray bytes = m_doc.toByteArray(-1);
+	if (!bytes.endsWith('\n')) {
+		bytes += '\n';
+	}
+	if (!f.open(QIODevice::WriteOnly) || f.write(bytes) < 0 || !f.commit()) {
 		EditorKit::showError(this, tr("Save"), tr("Could not write %1").arg(path));
 		return false;
 	}
@@ -964,14 +973,14 @@ QList<QDomElement> VectorEditor::shapes() const
 
 void VectorEditor::setDocText(const QString &text)
 {
-	m_doc.setContent(text);
+	m_doc.setContent(text, QDomDocument::ParseOption::PreserveSpacingOnlyNodes);
 	m_canvas->clearSelection();
 	m_canvas->refresh();
 }
 
 void VectorEditor::commit(const QString &before, const QString &label)
 {
-	m_undo->push(new Snapshot(this, before, m_doc.toString(), label));
+	m_undo->push(new Snapshot(this, before, m_doc.toString(-1), label));
 }
 
 void VectorEditor::notice(const QString &text)
@@ -988,7 +997,7 @@ void VectorEditor::refreshLayers()
 		const QDomElement &e = all[i];
 		QString name = e.attribute(QStringLiteral("id"));
 		if (name.isEmpty()) {
-			name = isText(e) ? QStringLiteral("\u201c%1\u201d").arg(e.text().simplified().left(24)) : e.tagName();
+			name = isText(e) ? QStringLiteral("\u201c%1\u201d").arg(VectorPath::textLines(e).replace(QLatin1Char('\n'), QLatin1Char(' ')).left(24)) : e.tagName();
 		}
 		if (hiddenShape(e)) {
 			name += QStringLiteral(" · ") + tr("hidden");
@@ -1042,12 +1051,12 @@ QJsonObject VectorEditor::scriptState(const QJsonObject &) const
 bool VectorEditor::scriptApply(const QJsonObject &operations, QJsonObject *result, QString *error)
 {
 	m_canvas->finishPen();
-	const QString before = m_doc.toString();
+	const QString before = m_doc.toString(-1);
 	const QList<QDomElement> all = shapes();
 	QList<QDomElement> removed;
 	int done = 0;
 	const auto fail = [&](const QString &message) {
-		m_doc.setContent(before);
+		m_doc.setContent(before, QDomDocument::ParseOption::PreserveSpacingOnlyNodes);
 		*error = message;
 		return false;
 	};

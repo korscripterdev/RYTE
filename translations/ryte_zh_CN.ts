@@ -19981,6 +19981,30 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>数量</translation>
         </message>
         <message>
+            <source>Animate a value (tween)</source>
+            <translation>平滑改变数值（补间）</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>值</translation>
+        </message>
+        <message>
+            <source>To (expression)</source>
+            <translation>目标值（表达式）</translation>
+        </message>
+        <message>
+            <source>Add to the current value</source>
+            <translation>加到当前值</translation>
+        </message>
+        <message>
+            <source>Seconds</source>
+            <translation>秒</translation>
+        </message>
+        <message>
+            <source>Easing</source>
+            <translation>缓动</translation>
+        </message>
+        <message>
             <source>Play animation</source>
             <translation>播放动画</translation>
         </message>
@@ -29823,6 +29847,22 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
             <translation>编辑节点</translation>
         </message>
         <message>
+            <source>Text</source>
+            <translation>文本</translation>
+        </message>
+        <message>
+            <source>Text:</source>
+            <translation>文本：</translation>
+        </message>
+        <message>
+            <source>Add Text</source>
+            <translation>添加文本</translation>
+        </message>
+        <message>
+            <source>Edit Text</source>
+            <translation>编辑文本</translation>
+        </message>
+        <message>
             <source>Save</source>
             <translation>保存</translation>
         </message>
@@ -29837,6 +29877,10 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
         <message>
             <source>Pen: click for corners, drag for curves, click the first node to close; Enter finishes (P)</source>
             <translation>钢笔：单击为角点，拖动为曲线，单击第一个节点闭合，Enter 结束 (P)</translation>
+        </message>
+        <message>
+            <source>Text: click to place a text, click a text to change it; double-click a selected text to edit it (T)</source>
+            <translation>文本：单击放置文本，单击文本可修改；双击所选文本也可编辑 (T)</translation>
         </message>
         <message>
             <source>Delete the selected node, or the shape when no node is selected (Delete)</source>
@@ -29939,12 +29983,44 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
             <translation>使绘图适应窗口</translation>
         </message>
         <message>
+            <source>Layers</source>
+            <translation>图层</translation>
+        </message>
+        <message>
+            <source>Bring Forward</source>
+            <translation>上移一层</translation>
+        </message>
+        <message>
+            <source>Send Backward</source>
+            <translation>下移一层</translation>
+        </message>
+        <message>
+            <source>Bring forward (in front of the next shape)</source>
+            <translation>上移一层（到下一个图形前面）</translation>
+        </message>
+        <message>
+            <source>Send backward</source>
+            <translation>下移一层</translation>
+        </message>
+        <message>
+            <source>Hide or show the selected shape</source>
+            <translation>隐藏或显示所选图形</translation>
+        </message>
+        <message>
+            <source>Hide or Show</source>
+            <translation>隐藏或显示</translation>
+        </message>
+        <message>
             <source>%1 is not an SVG file this editor can read</source>
             <translation>%1 不是此编辑器能读取的 SVG 文件</translation>
         </message>
         <message>
             <source>Could not write %1</source>
             <translation>无法写入 %1</translation>
+        </message>
+        <message>
+            <source>hidden</source>
+            <translation>隐藏</translation>
         </message>
         <message numerus="yes">
             <source>%n shapes</source>

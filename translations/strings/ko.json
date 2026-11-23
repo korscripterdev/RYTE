@@ -6988,5 +6988,18 @@
 	"Dev Studio: New Game Scene": "Dev Studio: 새 게임 씬",
 	"Drawing": "그림",
 	"Edit SVG in Vector Editor…": "벡터 편집기에서 SVG 편집…",
-	"New Vector Drawing (SVG)": "새 벡터 그림(SVG)"
+	"New Vector Drawing (SVG)": "새 벡터 그림(SVG)",
+	"Add Text": "텍스트 추가",
+	"Add to the current value": "지금 값에 더하기",
+	"Animate a value (tween)": "값을 부드럽게 바꾸기(트윈)",
+	"Bring Forward": "앞으로 가져오기",
+	"Bring forward (in front of the next shape)": "앞으로 가져오기(다음 도형 앞으로)",
+	"Hide or Show": "숨기기 또는 보이기",
+	"Hide or show the selected shape": "선택한 도형 숨기기 또는 보이기",
+	"Send Backward": "뒤로 보내기",
+	"Send backward": "뒤로 보내기",
+	"Text:": "텍스트:",
+	"Text: click to place a text, click a text to change it; double-click a selected text to edit it (T)": "텍스트: 클릭하면 새 텍스트, 텍스트를 클릭하면 고치기, 선택한 텍스트를 두 번 클릭해도 고칩니다(T)",
+	"To (expression)": "목표 값(식)",
+	"hidden": "숨김"
 }

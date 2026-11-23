@@ -41,6 +41,22 @@
 		Object.defineProperty(tm, '_info', { value: info, writable: true, configurable: true });
 		return info;
 	}
+	// Easing for tweens: t from 0 to 1.
+	var easings = {
+		linear: function (t) { return t; },
+		easeIn: function (t) { return t * t * t; },
+		easeOut: function (t) { return 1 - Math.pow(1 - t, 3); },
+		easeInOut: function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; },
+		bounce: function (t) {
+			var n = 7.5625, d = 2.75;
+			if (t < 1 / d) return n * t * t;
+			if (t < 2 / d) return n * (t -= 1.5 / d) * t + 0.75;
+			if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + 0.9375;
+			return n * (t -= 2.625 / d) * t + 0.984375;
+		},
+		back: function (t) { var c = 1.70158; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
+	};
+	var tweenable = { x: 0, y: 0, rotation: 0, scaleX: 1, scaleY: 1, alpha: 1 };
 	function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
 	// ---- Expressions for no-code events ----------------------------------------------------
@@ -320,6 +336,15 @@
 		case 'stopMusic': this.stopMusic(); break;
 		case 'setMusicVolume': this.setMusicVolume(v(a.volume, 1)); break;
 		case 'burst': if (target) this.emit(target, Math.max(0, Math.floor(v(a.count, 20)))); break;
+		case 'tween': {
+			var prop = a.property || 'x';
+			if (!target || !(prop in tweenable)) { if (target) this.error('Cannot tween "' + prop + '"'); break; }
+			var from = num(target[prop], tweenable[prop]), to = v(a.to, from);
+			if (a.relative) to = from + to;
+			target.tweens = (target.tweens || []).filter(function (tw) { return tw.prop !== prop; }); // the newest wins
+			target.tweens.push({ prop: prop, from: from, to: to, t: 0, dur: Math.max(0.001, v(a.seconds, 1)), ease: easings[a.ease] || easings.easeInOut });
+			break;
+		}
 		case 'setText': if (target && target.components.text) target.components.text.text = String(a.text !== undefined ? this.format(a.text, s) : ''); break;
 		case 'show': if (target) target.visible = true; break;
 		case 'hide': if (target) target.visible = false; break;
@@ -569,6 +594,15 @@
 					return q.age < life;
 				});
 			}
+		}
+		for (var tw = 0; tw < this.entities.length; tw++) {
+			var te = this.entities[tw];
+			if (te.dead || !te.tweens || !te.tweens.length) continue;
+			te.tweens = te.tweens.filter(function (w) {
+				w.t = Math.min(w.dur, w.t + dt);
+				te[w.prop] = w.from + (w.to - w.from) * w.ease(w.t / w.dur);
+				return w.t < w.dur;
+			});
 		}
 		this.physics(dt);
 		// The camera follows the first entity with a following camera.

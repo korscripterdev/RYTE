@@ -19981,6 +19981,30 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>개수</translation>
         </message>
         <message>
+            <source>Animate a value (tween)</source>
+            <translation>값을 부드럽게 바꾸기(트윈)</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>값</translation>
+        </message>
+        <message>
+            <source>To (expression)</source>
+            <translation>목표 값(식)</translation>
+        </message>
+        <message>
+            <source>Add to the current value</source>
+            <translation>지금 값에 더하기</translation>
+        </message>
+        <message>
+            <source>Seconds</source>
+            <translation>초</translation>
+        </message>
+        <message>
+            <source>Easing</source>
+            <translation>이징</translation>
+        </message>
+        <message>
             <source>Play animation</source>
             <translation>애니메이션 재생</translation>
         </message>
@@ -29823,6 +29847,22 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>점 편집</translation>
         </message>
         <message>
+            <source>Text</source>
+            <translation>텍스트</translation>
+        </message>
+        <message>
+            <source>Text:</source>
+            <translation>텍스트:</translation>
+        </message>
+        <message>
+            <source>Add Text</source>
+            <translation>텍스트 추가</translation>
+        </message>
+        <message>
+            <source>Edit Text</source>
+            <translation>텍스트 편집</translation>
+        </message>
+        <message>
             <source>Save</source>
             <translation>저장</translation>
         </message>
@@ -29837,6 +29877,10 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         <message>
             <source>Pen: click for corners, drag for curves, click the first node to close; Enter finishes (P)</source>
             <translation>펜: 클릭하면 꺾인 점, 끌면 곡선, 첫 점을 누르면 닫힘, Enter로 끝냅니다(P)</translation>
+        </message>
+        <message>
+            <source>Text: click to place a text, click a text to change it; double-click a selected text to edit it (T)</source>
+            <translation>텍스트: 클릭하면 새 텍스트, 텍스트를 클릭하면 고치기, 선택한 텍스트를 두 번 클릭해도 고칩니다(T)</translation>
         </message>
         <message>
             <source>Delete the selected node, or the shape when no node is selected (Delete)</source>
@@ -29939,12 +29983,44 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>그림을 창에 맞추기</translation>
         </message>
         <message>
+            <source>Layers</source>
+            <translation>레이어</translation>
+        </message>
+        <message>
+            <source>Bring Forward</source>
+            <translation>앞으로 가져오기</translation>
+        </message>
+        <message>
+            <source>Send Backward</source>
+            <translation>뒤로 보내기</translation>
+        </message>
+        <message>
+            <source>Bring forward (in front of the next shape)</source>
+            <translation>앞으로 가져오기(다음 도형 앞으로)</translation>
+        </message>
+        <message>
+            <source>Send backward</source>
+            <translation>뒤로 보내기</translation>
+        </message>
+        <message>
+            <source>Hide or show the selected shape</source>
+            <translation>선택한 도형 숨기기 또는 보이기</translation>
+        </message>
+        <message>
+            <source>Hide or Show</source>
+            <translation>숨기기 또는 보이기</translation>
+        </message>
+        <message>
             <source>%1 is not an SVG file this editor can read</source>
             <translation>%1은(는) 이 편집기가 읽을 수 있는 SVG 파일이 아닙니다</translation>
         </message>
         <message>
             <source>Could not write %1</source>
             <translation>%1에 쓰지 못했습니다</translation>
+        </message>
+        <message>
+            <source>hidden</source>
+            <translation>숨김</translation>
         </message>
         <message numerus="yes">
             <source>%n shapes</source>

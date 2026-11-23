@@ -6,6 +6,7 @@
 #include <QDomDocument>
 
 class QLabel;
+class QListWidget;
 class QUndoStack;
 class VectorCanvas;
 
@@ -39,6 +40,7 @@ public:
 	void setDocText(const QString &text);
 	void commit(const QString &before, const QString &label); // one undo step from `before` to now
 	void updateStatus();
+	void refreshLayers();
 	void notice(const QString &text); // a hint in the status line until the next change
 
 private:
@@ -49,4 +51,5 @@ private:
 	QUndoStack *m_undo;
 	VectorCanvas *m_canvas;
 	QLabel *m_status;
+	QListWidget *m_layers = nullptr;
 };

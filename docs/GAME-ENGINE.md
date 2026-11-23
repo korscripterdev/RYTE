@@ -85,6 +85,7 @@ be expressions):
 | `setText` | `text` (`{score}` works) |
 | `playAnim` | `name` (a clip of the sprite's `clips`; asking for the clip already playing keeps it going) |
 | `burst` | `count` (particles at once from the target's `particles`) |
+| `tween` | `property` (`x`, `y`, `rotation`, `scaleX`, `scaleY`, `alpha`), `to` (expression), `relative`, `seconds`, `ease` (`linear`, `easeIn`, `easeOut`, `easeInOut`, `bounce`, `back`); a new tween of the same value replaces the old one |
 | `playMusic` | `sound`, `volume` (0–1), `loop` (default true); one track at a time |
 | `stopMusic` | — |
 | `setMusicVolume` | `volume` (0–1) |

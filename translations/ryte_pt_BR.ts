@@ -20119,6 +20119,30 @@ Adicionar coloca novos; Jogar experimenta.</translation>
             <translation>Quantas</translation>
         </message>
         <message>
+            <source>Animate a value (tween)</source>
+            <translation>Animar um valor (tween)</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>Valor</translation>
+        </message>
+        <message>
+            <source>To (expression)</source>
+            <translation>Até (expressão)</translation>
+        </message>
+        <message>
+            <source>Add to the current value</source>
+            <translation>Somar ao valor atual</translation>
+        </message>
+        <message>
+            <source>Seconds</source>
+            <translation>Segundos</translation>
+        </message>
+        <message>
+            <source>Easing</source>
+            <translation>Suavização</translation>
+        </message>
+        <message>
             <source>Play animation</source>
             <translation>Reproduzir animação</translation>
         </message>
@@ -29978,6 +30002,22 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
             <translation>Editar nós</translation>
         </message>
         <message>
+            <source>Text</source>
+            <translation>Texto</translation>
+        </message>
+        <message>
+            <source>Text:</source>
+            <translation>Texto:</translation>
+        </message>
+        <message>
+            <source>Add Text</source>
+            <translation>Adicionar texto</translation>
+        </message>
+        <message>
+            <source>Edit Text</source>
+            <translation>Editar texto</translation>
+        </message>
+        <message>
             <source>Save</source>
             <translation>Salvar</translation>
         </message>
@@ -29992,6 +30032,10 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
         <message>
             <source>Pen: click for corners, drag for curves, click the first node to close; Enter finishes (P)</source>
             <translation>Caneta: clique para cantos, arraste para curvas, clique no primeiro nó para fechar; Enter termina (P)</translation>
+        </message>
+        <message>
+            <source>Text: click to place a text, click a text to change it; double-click a selected text to edit it (T)</source>
+            <translation>Texto: clique para colocar um texto, clique num texto para alterá-lo; clique duplo num texto selecionado para editá-lo (T)</translation>
         </message>
         <message>
             <source>Delete the selected node, or the shape when no node is selected (Delete)</source>
@@ -30094,12 +30138,44 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
             <translation>Ajustar o desenho à janela</translation>
         </message>
         <message>
+            <source>Layers</source>
+            <translation>Camadas</translation>
+        </message>
+        <message>
+            <source>Bring Forward</source>
+            <translation>Trazer para frente</translation>
+        </message>
+        <message>
+            <source>Send Backward</source>
+            <translation>Enviar para trás</translation>
+        </message>
+        <message>
+            <source>Bring forward (in front of the next shape)</source>
+            <translation>Trazer para frente (à frente da próxima forma)</translation>
+        </message>
+        <message>
+            <source>Send backward</source>
+            <translation>Enviar para trás</translation>
+        </message>
+        <message>
+            <source>Hide or show the selected shape</source>
+            <translation>Ocultar ou mostrar a forma selecionada</translation>
+        </message>
+        <message>
+            <source>Hide or Show</source>
+            <translation>Ocultar ou mostrar</translation>
+        </message>
+        <message>
             <source>%1 is not an SVG file this editor can read</source>
             <translation>%1 não é um arquivo SVG que este editor consiga ler</translation>
         </message>
         <message>
             <source>Could not write %1</source>
             <translation>Não foi possível gravar %1</translation>
+        </message>
+        <message>
+            <source>hidden</source>
+            <translation>oculta</translation>
         </message>
         <message numerus="yes">
             <source>%n shapes</source>

@@ -176,8 +176,9 @@ Operations take `frame` and `layer` (default the current ones); a region is `x`,
 ### `vector` — SVG in the Vector Editor
 
 State: `width`, `height`, `viewBox` of the drawing and `shapes` — each drawable shape in document
-order with `index`, `tag` (path, rect, circle, ellipse, line, polyline, polygon), `id`, `d` (its
-outline as absolute path data: M, L, Q, C, Z), `fill`, `stroke`, `strokeWidth`, `transform`.
+order with `index`, `tag` (path, rect, circle, ellipse, line, polyline, polygon, text), `id`, `d` (its
+outline as absolute path data: M, L, Q, C, Z; empty for a text), `fill`, `stroke`, `strokeWidth`, `transform`,
+`text` (the words of a text).
 Indexes refer to the state before the apply; groups, gradients, text and styles are kept as written.
 
 | op | fields |

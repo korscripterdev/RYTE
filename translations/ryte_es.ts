@@ -20119,6 +20119,30 @@ Añadir mete objetos nuevos; Jugar lo prueba.</translation>
             <translation>Cuántas</translation>
         </message>
         <message>
+            <source>Animate a value (tween)</source>
+            <translation>Animar un valor (tween)</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>Valor</translation>
+        </message>
+        <message>
+            <source>To (expression)</source>
+            <translation>Hasta (expresión)</translation>
+        </message>
+        <message>
+            <source>Add to the current value</source>
+            <translation>Sumar al valor actual</translation>
+        </message>
+        <message>
+            <source>Seconds</source>
+            <translation>Segundos</translation>
+        </message>
+        <message>
+            <source>Easing</source>
+            <translation>Suavizado</translation>
+        </message>
+        <message>
             <source>Play animation</source>
             <translation>Reproducir animación</translation>
         </message>
@@ -29978,6 +30002,22 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
             <translation>Editar nodos</translation>
         </message>
         <message>
+            <source>Text</source>
+            <translation>Texto</translation>
+        </message>
+        <message>
+            <source>Text:</source>
+            <translation>Texto:</translation>
+        </message>
+        <message>
+            <source>Add Text</source>
+            <translation>Añadir texto</translation>
+        </message>
+        <message>
+            <source>Edit Text</source>
+            <translation>Editar texto</translation>
+        </message>
+        <message>
             <source>Save</source>
             <translation>Guardar</translation>
         </message>
@@ -29992,6 +30032,10 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
         <message>
             <source>Pen: click for corners, drag for curves, click the first node to close; Enter finishes (P)</source>
             <translation>Pluma: clic para esquinas, arrastrar para curvas, clic en el primer nodo para cerrar; Intro termina (P)</translation>
+        </message>
+        <message>
+            <source>Text: click to place a text, click a text to change it; double-click a selected text to edit it (T)</source>
+            <translation>Texto: clic para colocar un texto, clic en un texto para cambiarlo; doble clic en un texto seleccionado para editarlo (T)</translation>
         </message>
         <message>
             <source>Delete the selected node, or the shape when no node is selected (Delete)</source>
@@ -30094,12 +30138,44 @@ Ctrl+Intro ejecuta la sentencia del cursor (o la selección).</translation>
             <translation>Ajustar el dibujo a la ventana</translation>
         </message>
         <message>
+            <source>Layers</source>
+            <translation>Capas</translation>
+        </message>
+        <message>
+            <source>Bring Forward</source>
+            <translation>Traer adelante</translation>
+        </message>
+        <message>
+            <source>Send Backward</source>
+            <translation>Enviar atrás</translation>
+        </message>
+        <message>
+            <source>Bring forward (in front of the next shape)</source>
+            <translation>Traer adelante (delante de la forma siguiente)</translation>
+        </message>
+        <message>
+            <source>Send backward</source>
+            <translation>Enviar atrás</translation>
+        </message>
+        <message>
+            <source>Hide or show the selected shape</source>
+            <translation>Ocultar o mostrar la forma seleccionada</translation>
+        </message>
+        <message>
+            <source>Hide or Show</source>
+            <translation>Ocultar o mostrar</translation>
+        </message>
+        <message>
             <source>%1 is not an SVG file this editor can read</source>
             <translation>%1 no es un archivo SVG que este editor pueda leer</translation>
         </message>
         <message>
             <source>Could not write %1</source>
             <translation>No se pudo escribir %1</translation>
+        </message>
+        <message>
+            <source>hidden</source>
+            <translation>oculta</translation>
         </message>
         <message numerus="yes">
             <source>%n shapes</source>

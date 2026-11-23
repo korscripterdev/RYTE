@@ -7272,5 +7272,18 @@
 	"Dev Studio: New Game Scene": "Dev Studio: новая игровая сцена",
 	"Drawing": "Рисунок",
 	"Edit SVG in Vector Editor…": "Редактировать SVG в векторном редакторе…",
-	"New Vector Drawing (SVG)": "Новый векторный рисунок (SVG)"
+	"New Vector Drawing (SVG)": "Новый векторный рисунок (SVG)",
+	"Add Text": "Добавить текст",
+	"Add to the current value": "Прибавить к текущему значению",
+	"Animate a value (tween)": "Плавно изменить значение (твин)",
+	"Bring Forward": "Переместить вперёд",
+	"Bring forward (in front of the next shape)": "Вперёд (перед следующей фигурой)",
+	"Hide or Show": "Скрыть или показать",
+	"Hide or show the selected shape": "Скрыть или показать выбранную фигуру",
+	"Send Backward": "Переместить назад",
+	"Send backward": "Назад",
+	"Text:": "Текст:",
+	"Text: click to place a text, click a text to change it; double-click a selected text to edit it (T)": "Текст: щелчок ставит текст, щелчок по тексту меняет его; двойной щелчок по выбранному тексту — правка (T)",
+	"To (expression)": "До (выражение)",
+	"hidden": "скрыта"
 }

@@ -6988,5 +6988,18 @@
 	"Dev Studio: New Game Scene": "Dev Studio：新增遊戲場景",
 	"Drawing": "繪圖",
 	"Edit SVG in Vector Editor…": "在向量編輯器中編輯 SVG…",
-	"New Vector Drawing (SVG)": "新增向量繪圖 (SVG)"
+	"New Vector Drawing (SVG)": "新增向量繪圖 (SVG)",
+	"Add Text": "新增文字",
+	"Add to the current value": "加到目前的值",
+	"Animate a value (tween)": "平滑改變數值（補間）",
+	"Bring Forward": "上移一層",
+	"Bring forward (in front of the next shape)": "上移一層（到下一個圖形前面）",
+	"Hide or Show": "隱藏或顯示",
+	"Hide or show the selected shape": "隱藏或顯示所選圖形",
+	"Send Backward": "下移一層",
+	"Send backward": "下移一層",
+	"Text:": "文字：",
+	"Text: click to place a text, click a text to change it; double-click a selected text to edit it (T)": "文字：按一下放置文字，按一下文字可修改；連按兩下所選文字也可編輯 (T)",
+	"To (expression)": "目標值（運算式）",
+	"hidden": "隱藏"
 }

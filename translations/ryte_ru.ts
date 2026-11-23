@@ -20257,6 +20257,30 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>Сколько</translation>
         </message>
         <message>
+            <source>Animate a value (tween)</source>
+            <translation>Плавно изменить значение (твин)</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>Значение</translation>
+        </message>
+        <message>
+            <source>To (expression)</source>
+            <translation>До (выражение)</translation>
+        </message>
+        <message>
+            <source>Add to the current value</source>
+            <translation>Прибавить к текущему значению</translation>
+        </message>
+        <message>
+            <source>Seconds</source>
+            <translation>Секунды</translation>
+        </message>
+        <message>
+            <source>Easing</source>
+            <translation>Сглаживание</translation>
+        </message>
+        <message>
             <source>Play animation</source>
             <translation>Воспроизвести анимацию</translation>
         </message>
@@ -30133,6 +30157,22 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Правка узлов</translation>
         </message>
         <message>
+            <source>Text</source>
+            <translation>Текст</translation>
+        </message>
+        <message>
+            <source>Text:</source>
+            <translation>Текст:</translation>
+        </message>
+        <message>
+            <source>Add Text</source>
+            <translation>Добавить текст</translation>
+        </message>
+        <message>
+            <source>Edit Text</source>
+            <translation>Изменить текст</translation>
+        </message>
+        <message>
             <source>Save</source>
             <translation>Сохранить</translation>
         </message>
@@ -30147,6 +30187,10 @@ Ctrl+Enter выполняет оператор под курсором (или �
         <message>
             <source>Pen: click for corners, drag for curves, click the first node to close; Enter finishes (P)</source>
             <translation>Перо: щелчок — угол, перетаскивание — кривая, щелчок по первому узлу замыкает; Enter завершает (P)</translation>
+        </message>
+        <message>
+            <source>Text: click to place a text, click a text to change it; double-click a selected text to edit it (T)</source>
+            <translation>Текст: щелчок ставит текст, щелчок по тексту меняет его; двойной щелчок по выбранному тексту — правка (T)</translation>
         </message>
         <message>
             <source>Delete the selected node, or the shape when no node is selected (Delete)</source>
@@ -30249,12 +30293,44 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Вписать рисунок в окно</translation>
         </message>
         <message>
+            <source>Layers</source>
+            <translation>Слои</translation>
+        </message>
+        <message>
+            <source>Bring Forward</source>
+            <translation>Переместить вперёд</translation>
+        </message>
+        <message>
+            <source>Send Backward</source>
+            <translation>Переместить назад</translation>
+        </message>
+        <message>
+            <source>Bring forward (in front of the next shape)</source>
+            <translation>Вперёд (перед следующей фигурой)</translation>
+        </message>
+        <message>
+            <source>Send backward</source>
+            <translation>Назад</translation>
+        </message>
+        <message>
+            <source>Hide or show the selected shape</source>
+            <translation>Скрыть или показать выбранную фигуру</translation>
+        </message>
+        <message>
+            <source>Hide or Show</source>
+            <translation>Скрыть или показать</translation>
+        </message>
+        <message>
             <source>%1 is not an SVG file this editor can read</source>
             <translation>%1 — не SVG-файл, который может прочитать этот редактор</translation>
         </message>
         <message>
             <source>Could not write %1</source>
             <translation>Не удалось записать %1</translation>
+        </message>
+        <message>
+            <source>hidden</source>
+            <translation>скрыта</translation>
         </message>
         <message numerus="yes">
             <source>%n shapes</source>

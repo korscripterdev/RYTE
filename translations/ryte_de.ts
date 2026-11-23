@@ -20119,6 +20119,30 @@ Hinzufügen fügt neue ein; Spiel starten probiert es aus.</translation>
             <translation>Wie viele</translation>
         </message>
         <message>
+            <source>Animate a value (tween)</source>
+            <translation>Wert animieren (Tween)</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>Wert</translation>
+        </message>
+        <message>
+            <source>To (expression)</source>
+            <translation>Ziel (Ausdruck)</translation>
+        </message>
+        <message>
+            <source>Add to the current value</source>
+            <translation>Zum aktuellen Wert addieren</translation>
+        </message>
+        <message>
+            <source>Seconds</source>
+            <translation>Sekunden</translation>
+        </message>
+        <message>
+            <source>Easing</source>
+            <translation>Beschleunigung</translation>
+        </message>
+        <message>
             <source>Play animation</source>
             <translation>Animation abspielen</translation>
         </message>
@@ -29978,6 +30002,22 @@ Strg+Eingabe führt die Anweisung am Cursor (oder die Auswahl) aus.</translation
             <translation>Knoten bearbeiten</translation>
         </message>
         <message>
+            <source>Text</source>
+            <translation>Text</translation>
+        </message>
+        <message>
+            <source>Text:</source>
+            <translation>Text:</translation>
+        </message>
+        <message>
+            <source>Add Text</source>
+            <translation>Text hinzufügen</translation>
+        </message>
+        <message>
+            <source>Edit Text</source>
+            <translation>Text bearbeiten</translation>
+        </message>
+        <message>
             <source>Save</source>
             <translation>Speichern</translation>
         </message>
@@ -29992,6 +30032,10 @@ Strg+Eingabe führt die Anweisung am Cursor (oder die Auswahl) aus.</translation
         <message>
             <source>Pen: click for corners, drag for curves, click the first node to close; Enter finishes (P)</source>
             <translation>Stift: Klick für Ecken, Ziehen für Kurven, Klick auf den ersten Knoten schließt; Enter beendet (P)</translation>
+        </message>
+        <message>
+            <source>Text: click to place a text, click a text to change it; double-click a selected text to edit it (T)</source>
+            <translation>Text: Klick setzt einen Text, Klick auf einen Text ändert ihn; Doppelklick auf einen ausgewählten Text bearbeitet ihn (T)</translation>
         </message>
         <message>
             <source>Delete the selected node, or the shape when no node is selected (Delete)</source>
@@ -30094,12 +30138,44 @@ Strg+Eingabe führt die Anweisung am Cursor (oder die Auswahl) aus.</translation
             <translation>Zeichnung ins Fenster einpassen</translation>
         </message>
         <message>
+            <source>Layers</source>
+            <translation>Ebenen</translation>
+        </message>
+        <message>
+            <source>Bring Forward</source>
+            <translation>Nach vorne</translation>
+        </message>
+        <message>
+            <source>Send Backward</source>
+            <translation>Nach hinten</translation>
+        </message>
+        <message>
+            <source>Bring forward (in front of the next shape)</source>
+            <translation>Nach vorne (vor die nächste Form)</translation>
+        </message>
+        <message>
+            <source>Send backward</source>
+            <translation>Nach hinten</translation>
+        </message>
+        <message>
+            <source>Hide or show the selected shape</source>
+            <translation>Ausgewählte Form aus- oder einblenden</translation>
+        </message>
+        <message>
+            <source>Hide or Show</source>
+            <translation>Aus- oder einblenden</translation>
+        </message>
+        <message>
             <source>%1 is not an SVG file this editor can read</source>
             <translation>%1 ist keine SVG-Datei, die dieser Editor lesen kann</translation>
         </message>
         <message>
             <source>Could not write %1</source>
             <translation>%1 konnte nicht geschrieben werden</translation>
+        </message>
+        <message>
+            <source>hidden</source>
+            <translation>ausgeblendet</translation>
         </message>
         <message numerus="yes">
             <source>%n shapes</source>

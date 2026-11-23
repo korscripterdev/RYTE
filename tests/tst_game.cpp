@@ -181,6 +181,34 @@ private slots:
 		QVERIFY(game.displayList().value(QStringLiteral("errors")).toArray().isEmpty()); // music actions are known
 	}
 
+	void tweens()
+	{
+		QJsonArray entities;
+		entities << entity(QStringLiteral("Box"), 0, 0,
+			QJsonObject { { "shape", QJsonObject { { "type", "rect" } } },
+				{ "events", QJsonArray { QJsonObject { { "when", "start" }, { "do", QJsonArray {
+					QJsonObject { { "action", "tween" }, { "property", "x" }, { "to", "100" }, { "seconds", "1" }, { "ease", "linear" } },
+					QJsonObject { { "action", "tween" }, { "property", "y" }, { "to", "50" }, { "relative", true }, { "seconds", "0.5" }, { "ease", "easeOut" } },
+					QJsonObject { { "action", "tween" }, { "property", "alpha" }, { "to", "0" }, { "seconds", "1" } },
+					QJsonObject { { "action", "tween" }, { "property", "name" }, { "to", "1" } } } } } } } });
+		GameRuntime game;
+		QString error;
+		QVERIFY2(game.load(QJsonDocument(QJsonObject { { "width", 320 }, { "height", 240 }, { "entities", entities } }).toJson(), QString(), &error), qPrintable(error));
+		game.start();
+		for (int i = 0; i < 30; ++i) game.step(1.0 / 60);
+		QJsonObject box = find(game.snapshot(), QStringLiteral("Box"));
+		QVERIFY(std::fabs(box.value(QStringLiteral("x")).toDouble() - 50) < 2); // halfway, linear
+		QVERIFY(std::fabs(box.value(QStringLiteral("y")).toDouble() - 50) < 0.01); // 0.5 s: done
+		for (int i = 0; i < 40; ++i) game.step(1.0 / 60);
+		box = find(game.snapshot(), QStringLiteral("Box"));
+		QCOMPARE(box.value(QStringLiteral("x")).toDouble(), 100.0);
+		double alpha = -1;
+		for (const QJsonValue &v : game.displayList().value(QStringLiteral("items")).toArray()) alpha = v.toObject().value(QStringLiteral("alpha")).toDouble();
+		QCOMPARE(alpha, 0.0);
+		// A value that cannot be animated is an error, not a crash.
+		QVERIFY(game.displayList().value(QStringLiteral("errors")).toArray().first().toString().contains(QStringLiteral("name")));
+	}
+
 	void eventsSpawnAndErrors()
 	{
 		QJsonArray entities;

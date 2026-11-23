@@ -7,15 +7,22 @@
 #include <QDoubleSpinBox>
 #include <QFile>
 #include <QFileInfo>
+#include <QFontMetricsF>
+#include <QHBoxLayout>
+#include <QInputDialog>
 #include <QJsonArray>
 #include <QKeyEvent>
 #include <QLabel>
+#include <QLineEdit>
+#include <QListWidget>
 #include <QMenu>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPathStroker>
+#include <QRegularExpression>
 #include <QSaveFile>
 #include <QShortcut>
+#include <QSignalBlocker>
 #include <QSvgRenderer>
 #include <QToolBar>
 #include <QToolButton>
@@ -93,6 +100,60 @@ QDomElement asPath(QDomElement e, const Path &path)
 	return e;
 }
 
+bool isText(const QDomElement &e)
+{
+	return e.tagName() == QLatin1String("text");
+}
+
+bool hiddenShape(const QDomElement &e)
+{
+	return paintOf(e, QStringLiteral("visibility")) == QLatin1String("hidden") || paintOf(e, QStringLiteral("display")) == QLatin1String("none");
+}
+
+double number(const QDomElement &e, const QString &name, double fallback)
+{
+	// shortcut: a list of positions ("10 20 30" on <text>) uses the first; per-letter positions are kept as they are.
+	QString v = paintOf(e, name).trimmed().section(QRegularExpression(QStringLiteral("[\\s,]+")), 0, 0);
+	v.remove(QStringLiteral("px"));
+	bool ok = false;
+	const double d = v.toDouble(&ok);
+	return ok ? d : fallback;
+}
+
+// The outline used to pick, frame and align: the path of a shape, the box of a text.
+QPainterPath outlineOf(const QDomElement &e)
+{
+	if (isText(e)) {
+		QFont font;
+		font.setPixelSize(qMax(1, int(number(e, QStringLiteral("font-size"), 16))));
+		const QFontMetricsF fm(font);
+		const double w = qMax(4.0, fm.horizontalAdvance(e.text().simplified()));
+		double x = number(e, QStringLiteral("x"), 0);
+		const QString anchor = paintOf(e, QStringLiteral("text-anchor"));
+		x -= anchor == QLatin1String("middle") ? w / 2 : anchor == QLatin1String("end") ? w : 0;
+		QPainterPath box;
+		box.addRect(QRectF(x, number(e, QStringLiteral("y"), 0) - fm.ascent(), w, fm.height()));
+		return box;
+	}
+	Path p;
+	VectorPath::fromShape(e, &p);
+	return VectorPath::painterPath(p);
+}
+
+// Moves a shape or a text by `delta` in its own coordinates; a shape comes back as a path.
+QDomElement moveElement(QDomElement e, const QPointF &delta)
+{
+	if (isText(e)) {
+		e.setAttribute(QStringLiteral("x"), QString::number(number(e, QStringLiteral("x"), 0) + delta.x()));
+		e.setAttribute(QStringLiteral("y"), QString::number(number(e, QStringLiteral("y"), 0) + delta.y()));
+		return e;
+	}
+	Path p;
+	VectorPath::fromShape(e, &p);
+	VectorPath::translate(p, delta);
+	return asPath(e, p);
+}
+
 class Snapshot : public QUndoCommand
 {
 public:
@@ -124,7 +185,7 @@ private:
 class VectorCanvas : public QWidget
 {
 public:
-	enum class Tool { Select, Pen };
+	enum class Tool { Select, Pen, Text };
 
 	explicit VectorCanvas(VectorEditor *editor)
 		: QWidget(editor)
@@ -218,8 +279,8 @@ public:
 		QList<QDomElement> picked;
 		const QList<QDomElement> sel = selection();
 		for (const QDomElement &e : m_editor->shapes()) {
-			if (sel.contains(e)) {
-				picked << e; // document order: the lowest first
+			if (sel.contains(e) && !isText(e)) {
+				picked << e; // document order: the lowest first (texts are left out)
 			}
 		}
 		if (picked.size() < 2) {
@@ -258,11 +319,7 @@ public:
 		if (sel.isEmpty()) {
 			return;
 		}
-		const auto bounds = [](const QDomElement &e) {
-			Path p;
-			VectorPath::fromShape(e, &p);
-			return ctm(e).map(VectorPath::painterPath(p)).boundingRect();
-		};
+		const auto bounds = [](const QDomElement &e) { return ctm(e).map(outlineOf(e)).boundingRect(); };
 		QRectF ref;
 		for (const QDomElement &e : sel) {
 			ref = ref.isNull() ? bounds(e) : ref.united(bounds(e));
@@ -283,10 +340,7 @@ public:
 			default: d.setY(ref.bottom() - b.bottom()); break;
 			}
 			const QTransform inv = ctm(e).inverted();
-			Path p;
-			VectorPath::fromShape(e, &p);
-			VectorPath::translate(p, inv.map(b.center() + d) - inv.map(b.center()));
-			const QDomElement made = asPath(e, p);
+			const QDomElement made = moveElement(e, inv.map(b.center() + d) - inv.map(b.center()));
 			if (e == selected) {
 				selected = made;
 			} else {
@@ -331,14 +385,18 @@ protected:
 		p.setRenderHint(QPainter::Antialiasing);
 		const QColor accent(61, 109, 242);
 		for (const QDomElement &e : also) {
-			Path extra;
-			VectorPath::fromShape(e, &extra);
 			p.setPen(QPen(accent, 1.5, Qt::DashLine));
 			p.setBrush(Qt::NoBrush);
-			p.drawPath(toScreen(e).map(VectorPath::painterPath(extra)));
+			p.drawPath(toScreen(e).map(outlineOf(e)));
 		}
 		const QDomElement shown = !m_pen.isNull() ? m_pen : selected;
 		if (shown.isNull()) {
+			return;
+		}
+		if (isText(shown)) {
+			p.setPen(QPen(accent, 1, Qt::DashLine));
+			p.setBrush(Qt::NoBrush);
+			p.drawPath(toScreen(shown).map(outlineOf(shown)));
 			return;
 		}
 		Path path;
@@ -387,6 +445,10 @@ protected:
 			penPress(pos);
 			return;
 		}
+		if (tool == Tool::Text) {
+			textPress(pos);
+			return;
+		}
 		m_before = m_editor->doc().toString();
 		m_mode = Mode::None;
 		if (!selected.isNull()) {
@@ -419,14 +481,13 @@ protected:
 			const QList<QDomElement> all = m_editor->shapes();
 			QDomElement hit;
 			for (int i = int(all.size()) - 1; i >= 0 && hit.isNull(); --i) {
-				Path path;
-				if (!VectorPath::fromShape(all[i], &path)) {
+				if (hiddenShape(all[i])) {
 					continue;
 				}
-				const QPainterPath outline = toScreen(all[i]).map(VectorPath::painterPath(path));
+				const QPainterPath outline = toScreen(all[i]).map(outlineOf(all[i]));
 				QPainterPathStroker stroker;
 				stroker.setWidth(8);
-				const bool filled = paintOf(all[i], QStringLiteral("fill")) != QLatin1String("none");
+				const bool filled = isText(all[i]) || paintOf(all[i], QStringLiteral("fill")) != QLatin1String("none");
 				if ((filled && outline.contains(pos)) || stroker.createStroke(outline).contains(pos)) {
 					hit = all[i];
 				}
@@ -480,6 +541,16 @@ protected:
 		const QPointF delta = inv.map(pos) - inv.map(m_last);
 		const QPointF from = m_last;
 		m_last = pos;
+		if (m_mode == Mode::Move) {
+			selected = moveElement(selected, delta);
+			for (QDomElement &e : also) {
+				// Each in its own coordinates (they may sit in differently transformed groups).
+				const QTransform einv = toScreen(e).inverted();
+				e = moveElement(e, einv.map(pos) - einv.map(from));
+			}
+			refresh();
+			return;
+		}
 		Path path;
 		VectorPath::fromShape(selected, &path);
 		if (m_mode == Mode::Node) {
@@ -488,16 +559,6 @@ protected:
 			path[m_seg].c1 += delta;
 		} else if (m_mode == Mode::Handle2) {
 			path[m_seg].c2 += delta;
-		} else if (m_mode == Mode::Move) {
-			VectorPath::translate(path, delta);
-			for (QDomElement &e : also) {
-				// Each in its own coordinates (they may sit in differently transformed groups).
-				const QTransform einv = toScreen(e).inverted();
-				Path other;
-				VectorPath::fromShape(e, &other);
-				VectorPath::translate(other, einv.map(pos) - einv.map(from));
-				e = asPath(e, other);
-			}
 		}
 		selected = asPath(selected, path);
 		refresh();
@@ -518,6 +579,8 @@ protected:
 	{
 		if (tool == Tool::Pen) {
 			finishPen();
+		} else if (!selected.isNull() && isText(selected)) {
+			editText(selected);
 		}
 	}
 
@@ -552,6 +615,56 @@ protected:
 private:
 	enum class Mode { None, Node, Handle1, Handle2, Move, Pan, PenDrag };
 
+	// The text tool: a click on a text edits it, a click elsewhere places a new one there.
+	void textPress(const QPointF &pos)
+	{
+		const QList<QDomElement> all = m_editor->shapes();
+		for (int i = int(all.size()) - 1; i >= 0; --i) {
+			if (isText(all[i]) && !hiddenShape(all[i]) && toScreen(all[i]).map(outlineOf(all[i])).contains(pos)) {
+				selected = all[i];
+				editText(selected);
+				return;
+			}
+		}
+		bool ok = false;
+		const QString text = QInputDialog::getText(this, VectorEditor::tr("Text"), VectorEditor::tr("Text:"), QLineEdit::Normal, QString(), &ok);
+		if (!ok || text.trimmed().isEmpty()) {
+			return;
+		}
+		const QString before = m_editor->doc().toString();
+		const QPointF at = view().inverted().map(pos);
+		QDomElement e = m_editor->doc().createElement(QStringLiteral("text"));
+		e.setAttribute(QStringLiteral("x"), QString::number(at.x()));
+		e.setAttribute(QStringLiteral("y"), QString::number(at.y()));
+		e.setAttribute(QStringLiteral("font-size"), QStringLiteral("24"));
+		e.setAttribute(QStringLiteral("font-family"), QStringLiteral("sans-serif"));
+		e.setAttribute(QStringLiteral("fill"), stroke.name());
+		e.appendChild(m_editor->doc().createTextNode(text));
+		m_editor->doc().documentElement().appendChild(e);
+		selected = e;
+		also.clear();
+		m_editor->commit(before, VectorEditor::tr("Add Text"));
+		refresh();
+	}
+
+public:
+	void editText(QDomElement e)
+	{
+		bool ok = false;
+		const QString text = QInputDialog::getText(this, VectorEditor::tr("Text"), VectorEditor::tr("Text:"), QLineEdit::Normal, e.text(), &ok);
+		if (!ok || text == e.text()) {
+			return;
+		}
+		const QString before = m_editor->doc().toString();
+		while (!e.firstChild().isNull()) {
+			e.removeChild(e.firstChild()); // shortcut: styled <tspan> runs become one plain run
+		}
+		e.appendChild(m_editor->doc().createTextNode(text));
+		m_editor->commit(before, VectorEditor::tr("Edit Text"));
+		refresh();
+	}
+
+private:
 	// The pen: a click adds a corner, a drag pulls out the curve handles, a click on the first node closes.
 	void penPress(const QPointF &pos)
 	{
@@ -639,19 +752,20 @@ VectorEditor::VectorEditor(const QString &path, QWidget *parent)
 	bar->addSeparator();
 	QToolButton *select = EditorKit::iconButton(bar, QStringLiteral("pointer"), tr("Select: click a shape, drag it or its nodes and handles (V)"), {}, true);
 	QToolButton *pen = EditorKit::iconButton(bar, QStringLiteral("pen"), tr("Pen: click for corners, drag for curves, click the first node to close; Enter finishes (P)"), {}, true);
+	QToolButton *text = EditorKit::iconButton(bar, QStringLiteral("font"), tr("Text: click to place a text, click a text to change it; double-click a selected text to edit it (T)"), {}, true);
 	select->setChecked(true);
-	QObject::connect(select, &QToolButton::clicked, this, [select, pen, setTool] {
-		select->setChecked(true);
-		pen->setChecked(false);
-		setTool(VectorCanvas::Tool::Select);
-	});
-	QObject::connect(pen, &QToolButton::clicked, this, [select, pen, setTool] {
-		pen->setChecked(true);
-		select->setChecked(false);
-		setTool(VectorCanvas::Tool::Pen);
-	});
+	const QList<std::pair<QToolButton *, VectorCanvas::Tool>> tools { { select, VectorCanvas::Tool::Select }, { pen, VectorCanvas::Tool::Pen }, { text, VectorCanvas::Tool::Text } };
+	for (const auto &[button, tool] : tools) {
+		QObject::connect(button, &QToolButton::clicked, this, [tools, button, tool, setTool] {
+			for (const auto &[b, t] : tools) {
+				b->setChecked(b == button);
+			}
+			setTool(tool);
+		});
+	}
 	select->setShortcut(QKeySequence(QStringLiteral("V")));
 	pen->setShortcut(QKeySequence(QStringLiteral("P")));
+	text->setShortcut(QKeySequence(QStringLiteral("T")));
 	EditorKit::iconButton(bar, QStringLiteral("trash"), tr("Delete the selected node, or the shape when no node is selected (Delete)"), [this] { m_canvas->deleteSelection(); });
 	bar->addSeparator();
 	EditorKit::iconButton(bar, QStringLiteral("undo"), tr("Undo (Ctrl+Z)"), [this] { m_undo->undo(); });
@@ -699,7 +813,63 @@ VectorEditor::VectorEditor(const QString &path, QWidget *parent)
 	}
 	bar->addSeparator();
 	EditorKit::iconButton(bar, QStringLiteral("zoom-out"), tr("Fit the drawing in the window"), [this] { m_canvas->fit(); });
-	layout->addWidget(m_canvas, 1);
+	// Layers: the shapes from the top down; pick one, move it up or down, hide or show it.
+	auto *row = new QHBoxLayout;
+	row->setContentsMargins(0, 0, 0, 0);
+	row->setSpacing(0);
+	row->addWidget(m_canvas, 1);
+	auto *side = new QWidget(this);
+	side->setFixedWidth(200);
+	auto *sideLayout = new QVBoxLayout(side);
+	sideLayout->setContentsMargins(6, 6, 6, 6);
+	auto *layersTitle = new QLabel(tr("Layers"), side);
+	layersTitle->setObjectName(QStringLiteral("Muted"));
+	sideLayout->addWidget(layersTitle);
+	m_layers = new QListWidget(side);
+	sideLayout->addWidget(m_layers, 1);
+	auto *layerBar = new QToolBar(side);
+	layerBar->setIconSize(QSize(16, 16));
+	sideLayout->addWidget(layerBar);
+	const auto reorder = [this](bool up) {
+		QDomElement e = m_canvas->selected;
+		const QDomElement other = up ? e.nextSiblingElement() : e.previousSiblingElement();
+		if (e.isNull() || other.isNull()) {
+			return;
+		}
+		const QString before = m_doc.toString();
+		if (up) {
+			e.parentNode().insertAfter(e, other);
+		} else {
+			e.parentNode().insertBefore(e, other);
+		}
+		commit(before, up ? tr("Bring Forward") : tr("Send Backward"));
+		m_canvas->refresh();
+	};
+	EditorKit::iconButton(layerBar, QStringLiteral("arrow-up"), tr("Bring forward (in front of the next shape)"), [reorder] { reorder(true); });
+	EditorKit::iconButton(layerBar, QStringLiteral("arrow-down"), tr("Send backward"), [reorder] { reorder(false); });
+	EditorKit::iconButton(layerBar, QStringLiteral("eye-off"), tr("Hide or show the selected shape"), [this] {
+		if (m_canvas->selected.isNull()) {
+			return;
+		}
+		const QString before = m_doc.toString();
+		setPaint(m_canvas->selected, QStringLiteral("visibility"), hiddenShape(m_canvas->selected) ? QStringLiteral("visible") : QStringLiteral("hidden"));
+		commit(before, tr("Hide or Show"));
+		m_canvas->refresh();
+	});
+	connect(m_layers, &QListWidget::currentRowChanged, this, [this](int) {
+		const QListWidgetItem *item = m_layers->currentItem();
+		const QList<QDomElement> all = shapes();
+		const int index = item ? item->data(Qt::UserRole).toInt() : -1;
+		if (index >= 0 && index < all.size() && all[index] != m_canvas->selected) {
+			m_canvas->also.clear();
+			m_canvas->node = -1;
+			m_canvas->selected = all[index];
+			m_canvas->update();
+			updateStatus();
+		}
+	});
+	row->addWidget(side);
+	layout->addLayout(row, 1);
 	m_status = new QLabel(this);
 	m_status->setObjectName(QStringLiteral("Muted"));
 	m_status->setContentsMargins(10, 3, 10, 3);
@@ -782,7 +952,7 @@ QList<QDomElement> VectorEditor::shapes() const
 	QList<QDomElement> out;
 	std::function<void(const QDomElement &)> walk = [&](const QDomElement &e) {
 		for (QDomElement c = e.firstChildElement(); !c.isNull(); c = c.nextSiblingElement()) {
-			if (VectorPath::isShape(c.tagName()) && !insideDefinitions(c)) {
+			if ((VectorPath::isShape(c.tagName()) || isText(c)) && !insideDefinitions(c)) {
 				out << c;
 			}
 			walk(c);
@@ -809,8 +979,31 @@ void VectorEditor::notice(const QString &text)
 	m_status->setText(text);
 }
 
+void VectorEditor::refreshLayers()
+{
+	const QSignalBlocker block(m_layers);
+	m_layers->clear();
+	const QList<QDomElement> all = shapes();
+	for (int i = int(all.size()) - 1; i >= 0; --i) {
+		const QDomElement &e = all[i];
+		QString name = e.attribute(QStringLiteral("id"));
+		if (name.isEmpty()) {
+			name = isText(e) ? QStringLiteral("\u201c%1\u201d").arg(e.text().simplified().left(24)) : e.tagName();
+		}
+		if (hiddenShape(e)) {
+			name += QStringLiteral(" · ") + tr("hidden");
+		}
+		auto *item = new QListWidgetItem(name, m_layers);
+		item->setData(Qt::UserRole, i);
+		if (e == m_canvas->selected) {
+			m_layers->setCurrentItem(item);
+		}
+	}
+}
+
 void VectorEditor::updateStatus()
 {
+	refreshLayers();
 	const QList<QDomElement> all = shapes();
 	QString text = tr("%n shapes", nullptr, int(all.size()));
 	if (!m_canvas->also.isEmpty()) {
@@ -839,7 +1032,7 @@ QJsonObject VectorEditor::scriptState(const QJsonObject &) const
 		list.append(QJsonObject { { QStringLiteral("index"), i }, { QStringLiteral("tag"), all[i].tagName() }, { QStringLiteral("id"), all[i].attribute(QStringLiteral("id")) },
 			{ QStringLiteral("d"), VectorPath::write(path) }, { QStringLiteral("fill"), paintOf(all[i], QStringLiteral("fill")) },
 			{ QStringLiteral("stroke"), paintOf(all[i], QStringLiteral("stroke")) }, { QStringLiteral("strokeWidth"), paintOf(all[i], QStringLiteral("stroke-width")) },
-			{ QStringLiteral("transform"), all[i].attribute(QStringLiteral("transform")) } });
+			{ QStringLiteral("transform"), all[i].attribute(QStringLiteral("transform")) }, { QStringLiteral("text"), isText(all[i]) ? all[i].text() : QString() } });
 	}
 	return QJsonObject { { QStringLiteral("kind"), scriptKind() }, { QStringLiteral("file"), m_path }, { QStringLiteral("width"), root.attribute(QStringLiteral("width")) },
 		{ QStringLiteral("height"), root.attribute(QStringLiteral("height")) }, { QStringLiteral("viewBox"), root.attribute(QStringLiteral("viewBox")) },
@@ -885,6 +1078,8 @@ bool VectorEditor::scriptApply(const QJsonObject &operations, QJsonObject *resul
 			m_doc.documentElement().appendChild(e);
 		} else if (target.isNull() || removed.contains(target)) {
 			return fail(QStringLiteral("%1: no shape with index %2").arg(op).arg(index));
+		} else if (op == QLatin1String("setPath") && isText(target)) {
+			return fail(QStringLiteral("setPath: shape %1 is a text").arg(index));
 		} else if (op == QLatin1String("setPath")) {
 			bool ok = false;
 			const Path path = VectorPath::parse(o.value(QStringLiteral("d")).toString(), &ok);

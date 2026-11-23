@@ -7130,5 +7130,18 @@
 	"Dev Studio: New Game Scene": "Dev Studio: Nueva escena de juego",
 	"Drawing": "Dibujo",
 	"Edit SVG in Vector Editor…": "Editar SVG en el editor vectorial…",
-	"New Vector Drawing (SVG)": "Nuevo dibujo vectorial (SVG)"
+	"New Vector Drawing (SVG)": "Nuevo dibujo vectorial (SVG)",
+	"Add Text": "Añadir texto",
+	"Add to the current value": "Sumar al valor actual",
+	"Animate a value (tween)": "Animar un valor (tween)",
+	"Bring Forward": "Traer adelante",
+	"Bring forward (in front of the next shape)": "Traer adelante (delante de la forma siguiente)",
+	"Hide or Show": "Ocultar o mostrar",
+	"Hide or show the selected shape": "Ocultar o mostrar la forma seleccionada",
+	"Send Backward": "Enviar atrás",
+	"Send backward": "Enviar atrás",
+	"Text:": "Texto:",
+	"Text: click to place a text, click a text to change it; double-click a selected text to edit it (T)": "Texto: clic para colocar un texto, clic en un texto para cambiarlo; doble clic en un texto seleccionado para editarlo (T)",
+	"To (expression)": "Hasta (expresión)",
+	"hidden": "oculta"
 }

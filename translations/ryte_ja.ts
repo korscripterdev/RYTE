@@ -19981,6 +19981,30 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>個数</translation>
         </message>
         <message>
+            <source>Animate a value (tween)</source>
+            <translation>値をなめらかに変える (トゥイーン)</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>値</translation>
+        </message>
+        <message>
+            <source>To (expression)</source>
+            <translation>目標値 (式)</translation>
+        </message>
+        <message>
+            <source>Add to the current value</source>
+            <translation>今の値に加える</translation>
+        </message>
+        <message>
+            <source>Seconds</source>
+            <translation>秒</translation>
+        </message>
+        <message>
+            <source>Easing</source>
+            <translation>イージング</translation>
+        </message>
+        <message>
             <source>Play animation</source>
             <translation>アニメーションを再生</translation>
         </message>
@@ -29823,6 +29847,22 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>点を編集</translation>
         </message>
         <message>
+            <source>Text</source>
+            <translation>テキスト</translation>
+        </message>
+        <message>
+            <source>Text:</source>
+            <translation>テキスト:</translation>
+        </message>
+        <message>
+            <source>Add Text</source>
+            <translation>テキストを追加</translation>
+        </message>
+        <message>
+            <source>Edit Text</source>
+            <translation>テキストを編集</translation>
+        </message>
+        <message>
             <source>Save</source>
             <translation>保存</translation>
         </message>
@@ -29837,6 +29877,10 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
         <message>
             <source>Pen: click for corners, drag for curves, click the first node to close; Enter finishes (P)</source>
             <translation>ペン: クリックで角、ドラッグで曲線、最初の点をクリックで閉じる、Enter で終了 (P)</translation>
+        </message>
+        <message>
+            <source>Text: click to place a text, click a text to change it; double-click a selected text to edit it (T)</source>
+            <translation>テキスト: クリックで新しいテキスト、テキストをクリックで変更、選んだテキストのダブルクリックでも編集 (T)</translation>
         </message>
         <message>
             <source>Delete the selected node, or the shape when no node is selected (Delete)</source>
@@ -29939,12 +29983,44 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>画像をウィンドウに合わせる</translation>
         </message>
         <message>
+            <source>Layers</source>
+            <translation>レイヤー</translation>
+        </message>
+        <message>
+            <source>Bring Forward</source>
+            <translation>前面へ</translation>
+        </message>
+        <message>
+            <source>Send Backward</source>
+            <translation>背面へ</translation>
+        </message>
+        <message>
+            <source>Bring forward (in front of the next shape)</source>
+            <translation>前面へ (次の図形の前に)</translation>
+        </message>
+        <message>
+            <source>Send backward</source>
+            <translation>背面へ</translation>
+        </message>
+        <message>
+            <source>Hide or show the selected shape</source>
+            <translation>選んだ図形を隠す・表示する</translation>
+        </message>
+        <message>
+            <source>Hide or Show</source>
+            <translation>隠す・表示</translation>
+        </message>
+        <message>
             <source>%1 is not an SVG file this editor can read</source>
             <translation>%1 はこのエディターで読める SVG ファイルではありません</translation>
         </message>
         <message>
             <source>Could not write %1</source>
             <translation>%1 に書き込めませんでした</translation>
+        </message>
+        <message>
+            <source>hidden</source>
+            <translation>非表示</translation>
         </message>
         <message numerus="yes">
             <source>%n shapes</source>

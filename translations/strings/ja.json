@@ -6988,5 +6988,18 @@
 	"Dev Studio: New Game Scene": "Dev Studio: 新しいゲームシーン",
 	"Drawing": "図",
 	"Edit SVG in Vector Editor…": "ベクターエディターで SVG を編集…",
-	"New Vector Drawing (SVG)": "新しいベクター画像 (SVG)"
+	"New Vector Drawing (SVG)": "新しいベクター画像 (SVG)",
+	"Add Text": "テキストを追加",
+	"Add to the current value": "今の値に加える",
+	"Animate a value (tween)": "値をなめらかに変える (トゥイーン)",
+	"Bring Forward": "前面へ",
+	"Bring forward (in front of the next shape)": "前面へ (次の図形の前に)",
+	"Hide or Show": "隠す・表示",
+	"Hide or show the selected shape": "選んだ図形を隠す・表示する",
+	"Send Backward": "背面へ",
+	"Send backward": "背面へ",
+	"Text:": "テキスト:",
+	"Text: click to place a text, click a text to change it; double-click a selected text to edit it (T)": "テキスト: クリックで新しいテキスト、テキストをクリックで変更、選んだテキストのダブルクリックでも編集 (T)",
+	"To (expression)": "目標値 (式)",
+	"hidden": "非表示"
 }

@@ -102,6 +102,7 @@
 #include "core/Tasks.h"
 #include "core/TextCodec.h"
 #include "python/PythonEnv.h"
+#include <QPixmap>
 #include <QSplitter>
 #include <QStackedWidget>
 #include <QTabBar>
@@ -704,43 +705,66 @@ void MainWindow::animateCard(QFrame *card, bool visible, bool horizontal, int *s
 {
 	const bool sideCard = card == m_sideCard || card == m_secondaryCard;
 	const int ms = animate ? Anim::ms(sideCard ? "animation.sideBar" : "animation.panel", 230) : 0;
+	auto *splitter = qobject_cast<QSplitter *>(card->parentWidget());
+	const int index = splitter ? splitter->indexOf(card) : -1;
+	// The editor area (or what holds it) takes the space the card gives up, frame by frame.
+	int follower = -1;
+	for (int i = 0; splitter && i < splitter->count(); ++i) {
+		QWidget *w = splitter->widget(i);
+		if (w == m_editorSplit || w->isAncestorOf(m_editorSplit)) {
+			follower = i;
+		}
+	}
+	const auto setMinimum = [card, horizontal](int value) { horizontal ? card->setMinimumWidth(value) : card->setMinimumHeight(value); };
+	if (index < 0 || follower < 0) {
+		card->setVisible(visible); // not in a splitter with the editors: no motion to share
+		return;
+	}
+	// While the card moves, what is inside it keeps its full size and is only uncovered or covered:
+	// laying out a file tree at every in-between width is what made opening stutter.
+	QLayout *inside = card->layout();
+	const auto release = [inside] {
+		if (inside) {
+			inside->setEnabled(true);
+			inside->activate();
+		}
+	};
 	if (visible) {
 		const int target = qMax(minimum, *size);
-		if (horizontal) {
-			card->setMinimumWidth(0);
-			card->setMaximumWidth(0);
-		} else {
-			card->setMinimumHeight(0);
-			card->setMaximumHeight(0);
+		setMinimum(0);
+		if (inside && ms > 0) {
+			card->resize(horizontal ? QSize(target, splitter->height()) : QSize(splitter->width(), target));
+			inside->setEnabled(true);
+			inside->setGeometry(card->rect());
+			inside->setEnabled(false);
+			// Draw it once off screen first: the first paint (styles, icons, glyphs) is the slow one,
+			// and paid here it no longer lands in the first frames of the motion.
+			QPixmap warm(card->size());
+			card->render(&warm);
 		}
+		// Shown at zero: otherwise the splitter lays it out at full size for a moment and the editor
+		// jumps to its final width and back before the motion starts.
+		horizontal ? card->setMaximumWidth(0) : card->setMaximumHeight(0);
+		QList<int> sizes = splitter->sizes();
+		sizes[index] = 0;
 		card->show();
-		auto done = [card, horizontal, minimum] {
-			if (horizontal) {
-				card->setMinimumWidth(minimum);
-				card->setMaximumWidth(QWIDGETSIZE_MAX);
-			} else {
-				card->setMinimumHeight(minimum);
-				card->setMaximumHeight(QWIDGETSIZE_MAX);
-			}
-		};
-		horizontal ? Anim::animateWidth(card, 0, target, ms, done) : Anim::animateHeight(card, 0, target, ms, done);
+		splitter->setSizes(sizes);
+		Anim::animateSplitter(splitter, index, follower, 0, target, ms, [setMinimum, minimum, release] {
+			setMinimum(minimum);
+			release();
+		});
 	} else {
-		const int current = horizontal ? card->width() : card->height();
+		const int current = splitter->sizes().value(index);
 		*size = qMax(minimum, current);
-		if (horizontal) {
-			card->setMinimumWidth(0);
-		} else {
-			card->setMinimumHeight(0);
+		setMinimum(0);
+		if (inside && ms > 0) {
+			inside->setEnabled(false);
 		}
-		auto done = [card, horizontal] {
+		Anim::animateSplitter(splitter, index, follower, current, 0, ms, [card, setMinimum, minimum, release] {
 			card->hide();
-			if (horizontal) {
-				card->setMaximumWidth(QWIDGETSIZE_MAX);
-			} else {
-				card->setMaximumHeight(QWIDGETSIZE_MAX);
-			}
-		};
-		horizontal ? Anim::animateWidth(card, current, 0, ms, done) : Anim::animateHeight(card, current, 0, ms, done);
+			setMinimum(minimum);
+			release();
+		});
 	}
 }
 
@@ -749,7 +773,11 @@ void MainWindow::showSidePanel(int index)
 	m_activityBar->setCurrent(index);
 	if (m_sideStack->currentIndex() != index) {
 		m_sideStack->setCurrentIndex(index);
-		Anim::fadeIn(m_sideStack->currentWidget(), 180);
+		// Fading while the side bar slides open draws the panel into an off-screen image at every
+		// width, which stutters; the slide is motion enough.
+		if (m_sidebarVisible) {
+			Anim::fadeIn(m_sideStack->currentWidget(), 180);
+		}
 	}
 	if (!m_sidebarVisible) {
 		setSidebarVisible(true);

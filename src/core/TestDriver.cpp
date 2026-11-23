@@ -7,6 +7,8 @@
 #include <QApplication>
 #include <QContextMenuEvent>
 #include <QClipboard>
+#include <QDateTime>
+#include <QElapsedTimer>
 #include <QDropEvent>
 #include <QMimeData>
 #include <QUrl>
@@ -28,6 +30,11 @@
 #include <QWidget>
 
 #include <cstdio>
+
+#ifdef Q_OS_MACOS
+#include <sys/sysctl.h>
+#include <unistd.h>
+#endif
 
 namespace {
 
@@ -88,6 +95,31 @@ QWidget *focusTarget()
 	return g_window ? (g_window->focusWidget() ? g_window->focusWidget() : g_window) : nullptr;
 }
 
+QElapsedTimer &mark()
+{
+	static QElapsedTimer timer = [] {
+		QElapsedTimer t;
+		t.start();
+		return t;
+	}();
+	return timer;
+}
+
+// Milliseconds since this process started (-1 where the system does not say).
+qint64 sinceStart()
+{
+#ifdef Q_OS_MACOS
+	kinfo_proc info {};
+	size_t size = sizeof(info);
+	int name[] = { CTL_KERN, KERN_PROC, KERN_PROC_PID, int(getpid()) };
+	if (sysctl(name, 4, &info, &size, nullptr, 0) == 0) {
+		const timeval start = info.kp_proc.p_starttime;
+		return QDateTime::currentMSecsSinceEpoch() - (qint64(start.tv_sec) * 1000 + start.tv_usec / 1000);
+	}
+#endif
+	return -1;
+}
+
 void sendKeys(const QString &text)
 {
 	const QKeySequence seq(text);
@@ -127,6 +159,15 @@ void run(QWidget *window, QStringList lines)
 		const QString cmd = line.section(QLatin1Char(' '), 0, 0);
 		fprintf(stderr, "[test] %s\n", qPrintable(line));
 		const QString arg = line.section(QLatin1Char(' '), 1);
+		if (cmd == QLatin1String("mark")) {
+			mark().restart();
+			continue;
+		}
+		if (cmd == QLatin1String("time")) {
+			// "time label": ms since the last mark, and since the process started (startup).
+			fprintf(stderr, "[time] %s: %lld ms since mark, %lld ms since start\n", qPrintable(arg), mark().elapsed(), sinceStart());
+			continue;
+		}
 		if (cmd == QLatin1String("wait")) {
 			QTimer::singleShot(arg.toInt(), window, [window, lines] { run(window, lines); });
 			return;

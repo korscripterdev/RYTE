@@ -7,6 +7,8 @@
 #include <QParallelAnimationGroup>
 #include <QPointer>
 #include <QPropertyAnimation>
+#include <QSplitter>
+#include <QVariantAnimation>
 
 namespace Anim {
 
@@ -178,4 +180,42 @@ void animateHeight(QWidget *widget, int from, int to, int baseMs, std::function<
 	animateProperty(widget, "minimumHeight", "maximumHeight", from, to, baseMs, std::move(done));
 }
 
+void animateSplitter(QSplitter *splitter, int index, int follower, int from, int to, int baseMs, std::function<void()> done)
+{
+	const QList<int> start = splitter->sizes();
+	const int total = start.value(index) + start.value(follower);
+	QWidget *moving = splitter->widget(index);
+	const bool horizontal = splitter->orientation() == Qt::Horizontal;
+	const auto apply = [splitter, index, follower, total, start, moving, horizontal](int value) {
+		// The splitter keeps a widget at the size its contents ask for; a maximum lets it really shrink.
+		horizontal ? moving->setMaximumWidth(value) : moving->setMaximumHeight(value);
+		QList<int> sizes = start;
+		sizes[index] = value;
+		sizes[follower] = qMax(0, total - value);
+		splitter->setSizes(sizes);
+	};
+	const auto finish = [moving, horizontal, done] {
+		horizontal ? moving->setMaximumWidth(QWIDGETSIZE_MAX) : moving->setMaximumHeight(QWIDGETSIZE_MAX);
+		if (done) {
+			done();
+		}
+	};
+	const int ms = RYTE_THEME.duration(baseMs);
+	if (ms <= 0) {
+		apply(to);
+		finish();
+		return;
+	}
+	auto *a = new QVariantAnimation(splitter);
+	a->setDuration(ms);
+	a->setStartValue(from);
+	a->setEndValue(to);
+	a->setEasingCurve(RYTE_THEME.easing().type() == QEasingCurve::OutElastic || RYTE_THEME.easing().type() == QEasingCurve::OutBack
+			? QEasingCurve(QEasingCurve::OutCubic)
+			: RYTE_THEME.easing());
+	QObject::connect(a, &QVariantAnimation::valueChanged, splitter, [apply](const QVariant &v) { apply(v.toInt()); });
+	QObject::connect(a, &QAbstractAnimation::finished, splitter, finish);
+	a->start(QAbstractAnimation::DeleteWhenStopped);
 }
+
+} // namespace Anim

@@ -70,7 +70,8 @@ void setConfiguredLanguage(const QString &code)
 QString effectiveLanguage()
 {
 	const QStringList available = availableLanguages();
-	const QString configured = configuredLanguage();
+	// RYTE_LANGUAGE=en runs a test script in one language whatever the system's is.
+	const QString configured = qEnvironmentVariableIsSet("RYTE_LANGUAGE") ? qEnvironmentVariable("RYTE_LANGUAGE") : configuredLanguage();
 	if (!configured.isEmpty() && available.contains(configured)) {
 		return configured;
 	}

@@ -22,6 +22,7 @@
 #include <QTextStream>
 #include <QPainter>
 #include <QPlainTextEdit>
+#include <QRegularExpression>
 #include <QTextBlock>
 #include <QTimer>
 #include <QPointingDevice>
@@ -152,9 +153,13 @@ void typeText(const QString &text)
 void run(QWidget *window, QStringList lines)
 {
 	while (!lines.isEmpty()) {
-		const QString line = lines.takeFirst().trimmed();
+		QString line = lines.takeFirst().trimmed();
 		if (line.isEmpty() || line.startsWith(QLatin1Char('#'))) {
 			continue;
+		}
+		static const QRegularExpression env(QStringLiteral("\\$\\{([A-Za-z_][A-Za-z0-9_]*)\\}"));
+		for (QRegularExpressionMatch m = env.match(line); m.hasMatch(); m = env.match(line)) {
+			line.replace(m.capturedStart(), m.capturedLength(), qEnvironmentVariable(m.captured(1).toUtf8().constData()));
 		}
 		const QString cmd = line.section(QLatin1Char(' '), 0, 0);
 		fprintf(stderr, "[test] %s\n", qPrintable(line));
@@ -379,6 +384,30 @@ void run(QWidget *window, QStringList lines)
 			// Closes the window the way the user does (session, hot exit backups), then quits.
 			fprintf(stderr, "[test] close: %s\n", window->close() ? "closed" : "refused");
 			QApplication::exit(0);
+			return;
+		} else if (cmd == QLatin1String("expect")) {
+			const QList<QPlainTextEdit *> outputs = window->findChildren<QPlainTextEdit *>(QStringLiteral("CommandConsoleOutput"));
+			QPlainTextEdit *out = outputs.value(0);
+			for (QWidget *top : QApplication::topLevelWidgets()) {
+				if (!out) {
+					out = top->findChild<QPlainTextEdit *>(QStringLiteral("CommandConsoleOutput"));
+				}
+			}
+			if (!out || !out->toPlainText().contains(arg)) {
+				fprintf(stderr, "[test] FAIL: the console doesn't show \"%s\". It shows:\n%s\n", qPrintable(arg), out ? qPrintable(out->toPlainText().right(1500)) : "(no console)");
+				QApplication::exit(1);
+				return;
+			}
+			fprintf(stderr, "[test] ok: %s\n", qPrintable(arg));
+		} else if (cmd == QLatin1String("windows")) {
+			for (QWidget *top : QApplication::topLevelWidgets()) {
+				if (top->isVisible()) {
+					fprintf(stderr, "[test] window: %s \"%s\"%s\n", top->metaObject()->className(), qPrintable(top->windowTitle()), top->isModal() ? " (modal)" : "");
+				}
+			}
+		} else if (cmd == QLatin1String("fail")) {
+			fprintf(stderr, "[test] FAIL: %s\n", qPrintable(arg));
+			QApplication::exit(1);
 			return;
 		} else if (cmd == QLatin1String("quit")) {
 			QApplication::exit(0);

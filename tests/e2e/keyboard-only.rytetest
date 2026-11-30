@@ -1,0 +1,71 @@
+# RYTE from start to quit with the keyboard only: every step is a key press or typed text into the
+# Command Console, opened by its shortcut. Run by tests/e2e/run.cmake (ctest: e2e_keyboard_only).
+wait 1500
+keys Ctrl+Alt+;
+wait 300
+focus
+type COMMAND.HELP CURSOR.DRAG\n
+expect Syntax: COMMAND.CURSOR.DRAG
+type COMMAND.FILE.SAEV\n
+expect Did you mean
+type COMMAND.SYSTEM.VALIDATE\n
+expect The registry is valid
+# A project: open the folder the runner made, then its file.
+type COMMAND.WORKSPACE.OPEN "${RYTE_E2E_DIR}"\n
+wait 800
+type COMMAND.WORKSPACE.OPEN "${RYTE_E2E_DIR}/main.c"\n
+wait 800
+# Studios there and back.
+keys Ctrl+Alt+;
+type COMMAND.STUDIO.SWITCH.DESIGNER\n
+wait 500
+keys Ctrl+Alt+;
+type COMMAND.STUDIO.SWITCH.CODE\n
+wait 500
+# Edit and save.
+keys Ctrl+Alt+;
+type COMMAND.EDITOR.GOTO.LINE 2\n
+type COMMAND.FOCUS.EDITOR\n
+wait 200
+type // typed by the command console\n
+keys Ctrl+Alt+;
+type COMMAND.EDITOR.INFO\n
+expect unsaved changes
+type COMMAND.SAVE\n
+wait 500
+type COMMAND.EDITOR.INFO\n
+expect 0 selected, saved
+# Build (runs make in the terminal), settings, the screen by number, a macro block.
+type COMMAND.PROJECT.BUILD\n
+expect Ran COMMAND.RUN.BUILD_PROJECT
+wait 1500
+keys Ctrl+Alt+;
+type COMMAND.SETTING.SET editor.fontSize 17\n
+type COMMAND.SETTING.GET editor.fontSize\n
+expect editor.fontSize = 17
+type COMMAND.GUI.INSPECT\n
+expect numbered in
+type COMMAND.GUI.SEARCH CommandConsoleInput\n
+expect CommandConsoleInput
+type COMMAND.GUI.INSPECT.OFF\n
+type COMMAND.BEGIN\n
+type SET who keyboard\n
+type REPEAT 2\n
+type COMMAND.ECHO "step $index by $who"\n
+type END\n
+type COMMAND.END\n
+wait 500
+expect step 2 by keyboard
+expect Block finished
+# Quit through the close question, answered from the console over the dialog. (The build finishing
+# may have moved the focus, so the shortcut brings the console back first.)
+keys Ctrl+Alt+;
+type COMMAND.SETTING.SET window.confirmBeforeClose true\n
+type COMMAND.QUIT\n
+wait 800
+keys Ctrl+Alt+;
+wait 300
+type COMMAND.CLICK.YES\n
+expect Pressed
+wait 3000
+fail RYTE was still running after COMMAND.CLICK.YES on the close question

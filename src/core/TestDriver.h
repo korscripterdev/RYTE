@@ -24,8 +24,12 @@ class QWidget;
 //   clip a\tb\n1\t2    put text on the clipboard
 //   drop 400 200 a|b     drop files at window coordinates ("drop 400 200 shift a" holds Shift, "alt" Alt)
 //   droptab 400 200      drag the focused editor's tab and drop it at window coordinates
+//   expect text          stop with exit code 1 unless the Command Console shows text
+//   windows              print the visible windows (modal ones marked)
+//   fail message         stop with exit code 1 (a line that must not be reached)
 //   close                close the window like the user (saves the session), then quit
 //   quit
+// ${NAME} in a line is the environment variable NAME. RYTE_LANGUAGE=en fixes the UI language for a run.
 namespace TestDriver {
 
 bool enabledEarly(); // call before anything reads QStandardPaths

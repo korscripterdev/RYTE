@@ -682,4 +682,8 @@ endif()
 if(RYTE_TESTS AND TARGET Qt6::Test)
 	enable_testing()
 	add_subdirectory(tests)
+	# The whole app driven by the keyboard and the Command Console only (tests/e2e).
+	add_test(NAME e2e_keyboard_only COMMAND ${CMAKE_COMMAND} -DAPP=$<TARGET_FILE:ryte> -DSCRIPT=${CMAKE_SOURCE_DIR}/tests/e2e/keyboard-only.rytetest
+		-DWORK=${CMAKE_BINARY_DIR} -P ${CMAKE_SOURCE_DIR}/tests/e2e/run.cmake)
+	set_tests_properties(e2e_keyboard_only PROPERTIES TIMEOUT 180)
 endif()

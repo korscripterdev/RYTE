@@ -50,6 +50,10 @@ ryte_add_test(tst_project SOURCES
 	${RYTE_SRC}/core/ProblemMatchers.cpp
 	${RYTE_SRC}/core/ProblemExplain.cpp)
 
+ryte_add_test(tst_commands SOURCES
+	${RYTE_SRC}/core/CommandLine.cpp)
+target_compile_definitions(tst_commands PRIVATE RYTE_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+
 ryte_add_test(tst_github SOURCES
 	${RYTE_SRC}/git/GitHub.cpp
 	${RYTE_SRC}/core/Updates.cpp

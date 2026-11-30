@@ -9,17 +9,6 @@ namespace LaunchConfig {
 
 namespace {
 
-QString osKey()
-{
-#if defined(Q_OS_WIN)
-	return QStringLiteral("windows");
-#elif defined(Q_OS_MACOS)
-	return QStringLiteral("osx");
-#else
-	return QStringLiteral("linux");
-#endif
-}
-
 QJsonValue substituteValue(const QJsonValue &value, const Tasks::Context &context)
 {
 	if (value.isString()) {
@@ -63,7 +52,7 @@ QList<Configuration> load(const QString &root, QString *error)
 	for (const QJsonValue &v : doc.object().value(QStringLiteral("configurations")).toArray()) {
 		QJsonObject raw = v.toObject();
 		// Per-OS overrides ("windows": { … }, "osx", "linux") win over the shared fields.
-		const QJsonObject os = raw.value(osKey()).toObject();
+		const QJsonObject os = raw.value(Tasks::osKey()).toObject();
 		for (auto it = os.constBegin(); it != os.constEnd(); ++it) {
 			raw.insert(it.key(), it.value());
 		}

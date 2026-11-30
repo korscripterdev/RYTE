@@ -55,4 +55,7 @@ QByteArray templateJson(); // for "Configure Tasks…"
 // tasks.json and launch.json are JSON with comments and trailing commas (JSONC): both removed.
 QByteArray stripJsonc(const QByteArray &json);
 
+// "windows", "osx" or "linux": the key of the per-system blocks in tasks.json and launch.json.
+QString osKey();
+
 } // namespace Tasks

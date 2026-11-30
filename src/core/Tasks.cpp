@@ -50,8 +50,6 @@ QByteArray stripJsonc(const QByteArray &in)
 	return QString::fromUtf8(out).replace(trailing, QStringLiteral("\\1")).toUtf8();
 }
 
-namespace {
-
 QString osKey()
 {
 #if defined(Q_OS_WIN)
@@ -62,6 +60,8 @@ QString osKey()
 	return QStringLiteral("linux");
 #endif
 }
+
+namespace {
 
 QStringList stringList(const QJsonValue &v)
 {

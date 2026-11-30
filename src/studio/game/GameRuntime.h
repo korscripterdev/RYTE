@@ -46,6 +46,10 @@ public:
 	Q_INVOKABLE void stopMusic();
 	Q_INVOKABLE void setMusicVolume(double volume);
 	Q_INVOKABLE QString loadScene(const QString &name);
+	// A saved game (the variables as JSON), one per game folder, in RYTE's app data.
+	Q_INVOKABLE void saveGame(const QString &json);
+	Q_INVOKABLE QString loadGame();
+	QString savePath() const;
 
 signals:
 	void logged(const QString &level, const QString &message);

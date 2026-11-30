@@ -7057,6 +7057,14 @@ A program can change files and settings on this computer. Run only programs you 
             <source>Playing music "%1"</source>
             <translation>正在播放音乐“%1”</translation>
         </message>
+        <message>
+            <source>The saved game is larger than 1 MB and was not saved</source>
+            <translation>存档大于 1 MB，未保存</translation>
+        </message>
+        <message>
+            <source>Could not save the game: %1</source>
+            <translation>无法保存游戏：%1</translation>
+        </message>
     </context>
     <context>
         <name>GitGraphView</name>
@@ -20623,6 +20631,10 @@ Add puts new ones in; Play Game tries it.</source>
             <source>Extension Change</source>
             <translation>扩展所做的更改</translation>
         </message>
+        <message>
+            <source>Functions: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin and cos (degrees), atan2(y, x), distance(x1, y1, x2, y2), count("tag")</source>
+            <translation>函数：random(a, b)、randint(a, b)、min、max、abs、floor、ceil、round、sqrt、clamp(v, a, b)、sin 和 cos（角度）、atan2(y, x)、distance(x1, y1, x2, y2)、count("标签")</translation>
+        </message>
     </context>
     <context>
         <name>SceneParts</name>
@@ -21137,6 +21149,30 @@ Add puts new ones in; Play Game tries it.</source>
         <message>
             <source>Every N seconds</source>
             <translation>每 N 秒</translation>
+        </message>
+        <message>
+            <source>Shake the screen</source>
+            <translation>屏幕震动</translation>
+        </message>
+        <message>
+            <source>Strength (pixels)</source>
+            <translation>强度（像素）</translation>
+        </message>
+        <message>
+            <source>Set game speed</source>
+            <translation>设置游戏速度</translation>
+        </message>
+        <message>
+            <source>Speed (1 = normal, 0.3 = slow motion, 0 = pause)</source>
+            <translation>速度（1 = 正常，0.3 = 慢动作，0 = 暂停）</translation>
+        </message>
+        <message>
+            <source>Save the game (variables)</source>
+            <translation>保存游戏（变量）</translation>
+        </message>
+        <message>
+            <source>Load the saved game</source>
+            <translation>读取存档</translation>
         </message>
     </context>
     <context>

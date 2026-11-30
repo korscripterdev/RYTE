@@ -7109,6 +7109,14 @@ Un programme peut modifier les fichiers et réglages de cet ordinateur. Ne lance
             <source>Playing music "%1"</source>
             <translation>Lecture de la musique « %1 »</translation>
         </message>
+        <message>
+            <source>The saved game is larger than 1 MB and was not saved</source>
+            <translation>La sauvegarde dépasse 1 Mo et n’a pas été enregistrée</translation>
+        </message>
+        <message>
+            <source>Could not save the game: %1</source>
+            <translation>Impossible d’enregistrer la partie : %1</translation>
+        </message>
     </context>
     <context>
         <name>GitGraphView</name>
@@ -20768,6 +20776,10 @@ Ajouter en insère de nouveaux ; Jouer permet d'essayer.</translation>
             <source>Extension Change</source>
             <translation>Modification par une extension</translation>
         </message>
+        <message>
+            <source>Functions: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin and cos (degrees), atan2(y, x), distance(x1, y1, x2, y2), count("tag")</source>
+            <translation>Fonctions : random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin et cos (degrés), atan2(y, x), distance(x1, y1, x2, y2), count("étiquette")</translation>
+        </message>
     </context>
     <context>
         <name>SceneParts</name>
@@ -21282,6 +21294,30 @@ Ajouter en insère de nouveaux ; Jouer permet d'essayer.</translation>
         <message>
             <source>Every N seconds</source>
             <translation>Toutes les N secondes</translation>
+        </message>
+        <message>
+            <source>Shake the screen</source>
+            <translation>Secouer l’écran</translation>
+        </message>
+        <message>
+            <source>Strength (pixels)</source>
+            <translation>Intensité (pixels)</translation>
+        </message>
+        <message>
+            <source>Set game speed</source>
+            <translation>Régler la vitesse du jeu</translation>
+        </message>
+        <message>
+            <source>Speed (1 = normal, 0.3 = slow motion, 0 = pause)</source>
+            <translation>Vitesse (1 = normale, 0.3 = ralenti, 0 = pause)</translation>
+        </message>
+        <message>
+            <source>Save the game (variables)</source>
+            <translation>Enregistrer la partie (variables)</translation>
+        </message>
+        <message>
+            <source>Load the saved game</source>
+            <translation>Charger la partie enregistrée</translation>
         </message>
     </context>
     <context>

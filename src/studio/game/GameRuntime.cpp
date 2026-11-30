@@ -1,5 +1,6 @@
 #include "studio/game/GameRuntime.h"
 
+#include <QCryptographicHash>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -7,6 +8,8 @@
 #include <QJsonDocument>
 #include <QPainter>
 #include <QPainterPath>
+#include <QSaveFile>
+#include <QStandardPaths>
 
 #ifdef RYTE_HAS_QML
 #include <QJSEngine>
@@ -264,6 +267,34 @@ QString GameRuntime::loadScene(const QString &name)
 	m_assets = QJsonDocument::fromJson(data).object().value(QStringLiteral("assets")).toObject();
 	m_images.clear();
 	return QString::fromUtf8(data);
+}
+
+QString GameRuntime::savePath() const
+{
+	const QByteArray id = QCryptographicHash::hash(QDir::cleanPath(m_folder).toUtf8(), QCryptographicHash::Sha1).toHex().left(16);
+	return QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + QStringLiteral("/game-saves/") + QString::fromLatin1(id) + QStringLiteral(".json");
+}
+
+void GameRuntime::saveGame(const QString &json)
+{
+	const QByteArray data = json.toUtf8();
+	if (data.size() > 1024 * 1024) {
+		emit logged(QStringLiteral("error"), tr("The saved game is larger than 1 MB and was not saved"));
+		return;
+	}
+	const QString path = savePath();
+	QDir().mkpath(QFileInfo(path).path());
+	QSaveFile f(path);
+	if (!f.open(QIODevice::WriteOnly) || f.write(data) != data.size() || !f.commit()) {
+		emit logged(QStringLiteral("error"), tr("Could not save the game: %1").arg(f.errorString()));
+	}
+}
+
+QString GameRuntime::loadGame()
+{
+	QFile f(savePath());
+	if (!f.open(QIODevice::ReadOnly) || f.size() > 1024 * 1024) return QString();
+	return QString::fromUtf8(f.readAll());
 }
 
 QImage GameRuntime::image(const QString &name)

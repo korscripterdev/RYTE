@@ -7161,6 +7161,14 @@ A program can change files and settings on this computer. Run only programs you 
             <source>Playing music "%1"</source>
             <translation>Играет музыка «%1»</translation>
         </message>
+        <message>
+            <source>The saved game is larger than 1 MB and was not saved</source>
+            <translation>Сохранение больше 1 МБ и не было записано</translation>
+        </message>
+        <message>
+            <source>Could not save the game: %1</source>
+            <translation>Не удалось сохранить игру: %1</translation>
+        </message>
     </context>
     <context>
         <name>GitGraphView</name>
@@ -20913,6 +20921,10 @@ Add puts new ones in; Play Game tries it.</source>
             <source>Extension Change</source>
             <translation>Изменение расширением</translation>
         </message>
+        <message>
+            <source>Functions: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin and cos (degrees), atan2(y, x), distance(x1, y1, x2, y2), count("tag")</source>
+            <translation>Функции: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin и cos (в градусах), atan2(y, x), distance(x1, y1, x2, y2), count("тег")</translation>
+        </message>
     </context>
     <context>
         <name>SceneParts</name>
@@ -21427,6 +21439,30 @@ Add puts new ones in; Play Game tries it.</source>
         <message>
             <source>Every N seconds</source>
             <translation>Каждые N секунд</translation>
+        </message>
+        <message>
+            <source>Shake the screen</source>
+            <translation>Встряхнуть экран</translation>
+        </message>
+        <message>
+            <source>Strength (pixels)</source>
+            <translation>Сила (пиксели)</translation>
+        </message>
+        <message>
+            <source>Set game speed</source>
+            <translation>Задать скорость игры</translation>
+        </message>
+        <message>
+            <source>Speed (1 = normal, 0.3 = slow motion, 0 = pause)</source>
+            <translation>Скорость (1 = обычная, 0.3 = замедление, 0 = пауза)</translation>
+        </message>
+        <message>
+            <source>Save the game (variables)</source>
+            <translation>Сохранить игру (переменные)</translation>
+        </message>
+        <message>
+            <source>Load the saved game</source>
+            <translation>Загрузить сохранённую игру</translation>
         </message>
     </context>
     <context>

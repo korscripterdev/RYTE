@@ -166,6 +166,11 @@ inline QList<Kind> actionKinds()
 		{ QStringLiteral("playSound"), tr("Play sound"), { { QStringLiteral("sound"), tr("Sound"), Field::Sound, QString() } } },
 		{ QStringLiteral("changeScene"), tr("Go to scene"), { { QStringLiteral("scene"), tr("Scene file name"), Field::Text, QString() } } },
 		{ QStringLiteral("restart"), tr("Restart the scene"), {} },
+		{ QStringLiteral("shake"), tr("Shake the screen"), { { QStringLiteral("strength"), tr("Strength (pixels)"), Field::Text, QStringLiteral("8") },
+			{ QStringLiteral("seconds"), tr("Seconds"), Field::Text, QStringLiteral("0.3") } } },
+		{ QStringLiteral("setTimeScale"), tr("Set game speed"), { { QStringLiteral("value"), tr("Speed (1 = normal, 0.3 = slow motion, 0 = pause)"), Field::Text, QStringLiteral("0.3") } } },
+		{ QStringLiteral("save"), tr("Save the game (variables)"), {} },
+		{ QStringLiteral("load"), tr("Load the saved game"), {} },
 		{ QStringLiteral("log"), tr("Log a message"), { { QStringLiteral("text"), tr("Text"), Field::Text, QString() } } },
 	};
 }

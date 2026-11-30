@@ -7057,6 +7057,14 @@ A program can change files and settings on this computer. Run only programs you 
             <source>Playing music "%1"</source>
             <translation>음악 "%1" 재생 중</translation>
         </message>
+        <message>
+            <source>The saved game is larger than 1 MB and was not saved</source>
+            <translation>저장할 게임이 1MB보다 커서 저장하지 않았습니다</translation>
+        </message>
+        <message>
+            <source>Could not save the game: %1</source>
+            <translation>게임을 저장할 수 없습니다: %1</translation>
+        </message>
     </context>
     <context>
         <name>GitGraphView</name>
@@ -20623,6 +20631,10 @@ Add puts new ones in; Play Game tries it.</source>
             <source>Extension Change</source>
             <translation>확장의 변경</translation>
         </message>
+        <message>
+            <source>Functions: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin and cos (degrees), atan2(y, x), distance(x1, y1, x2, y2), count("tag")</source>
+            <translation>함수: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin과 cos(도 단위), atan2(y, x), distance(x1, y1, x2, y2), count("태그")</translation>
+        </message>
     </context>
     <context>
         <name>SceneParts</name>
@@ -21137,6 +21149,30 @@ Add puts new ones in; Play Game tries it.</source>
         <message>
             <source>Every N seconds</source>
             <translation>N초마다</translation>
+        </message>
+        <message>
+            <source>Shake the screen</source>
+            <translation>화면 흔들기</translation>
+        </message>
+        <message>
+            <source>Strength (pixels)</source>
+            <translation>세기(픽셀)</translation>
+        </message>
+        <message>
+            <source>Set game speed</source>
+            <translation>게임 속도 설정</translation>
+        </message>
+        <message>
+            <source>Speed (1 = normal, 0.3 = slow motion, 0 = pause)</source>
+            <translation>속도(1 = 보통, 0.3 = 슬로모션, 0 = 일시정지)</translation>
+        </message>
+        <message>
+            <source>Save the game (variables)</source>
+            <translation>게임 저장(변수)</translation>
+        </message>
+        <message>
+            <source>Load the saved game</source>
+            <translation>저장한 게임 불러오기</translation>
         </message>
     </context>
     <context>

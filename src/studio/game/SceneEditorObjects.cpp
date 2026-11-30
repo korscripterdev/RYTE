@@ -155,6 +155,7 @@ void SceneEditor::addEvent()
 	arg->setPlaceholderText(tr("Key (a, ArrowLeft, Space = \" \"), tag, or seconds"));
 	auto *cond = new QLineEdit(&d);
 	cond->setPlaceholderText(tr("Optional: score >= 10 && self.y > 300"));
+	cond->setToolTip(tr("Functions: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin and cos (degrees), atan2(y, x), distance(x1, y1, x2, y2), count(\"tag\")"));
 	form->addRow(tr("When"), when);
 	form->addRow(tr("Which"), arg);
 	form->addRow(tr("Only if"), cond);

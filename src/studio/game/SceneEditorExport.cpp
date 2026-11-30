@@ -69,7 +69,9 @@ var host = {
   playMusic: function (n, loop, vol) { if (music) music.pause(); music = sounds[n] ? new Audio(sounds[n]) : null; if (music) { music.loop = loop; music.volume = vol; music.play().catch(function () {}); } },
   stopMusic: function () { if (music) { music.pause(); music = null; } },
   setMusicVolume: function (v) { if (music) music.volume = v; },
-  loadScene: function () { return null; }
+  loadScene: function () { return null; },
+  saveGame: function (json) { try { localStorage.setItem('ryte-save:' + document.title, json); } catch (e) {} },
+  loadGame: function () { try { return localStorage.getItem('ryte-save:' + document.title) || ''; } catch (e) { return ''; } }
 };
 var game = new RyteEngine.Game(SCENE, host);
 game.start();

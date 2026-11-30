@@ -7057,6 +7057,14 @@ A program can change files and settings on this computer. Run only programs you 
             <source>Playing music "%1"</source>
             <translation>音楽「%1」を再生中</translation>
         </message>
+        <message>
+            <source>The saved game is larger than 1 MB and was not saved</source>
+            <translation>保存するゲームが 1 MB を超えるため保存しませんでした</translation>
+        </message>
+        <message>
+            <source>Could not save the game: %1</source>
+            <translation>ゲームを保存できませんでした: %1</translation>
+        </message>
     </context>
     <context>
         <name>GitGraphView</name>
@@ -20623,6 +20631,10 @@ Add puts new ones in; Play Game tries it.</source>
             <source>Extension Change</source>
             <translation>拡張機能による変更</translation>
         </message>
+        <message>
+            <source>Functions: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin and cos (degrees), atan2(y, x), distance(x1, y1, x2, y2), count("tag")</source>
+            <translation>関数: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin と cos（度）, atan2(y, x), distance(x1, y1, x2, y2), count("タグ")</translation>
+        </message>
     </context>
     <context>
         <name>SceneParts</name>
@@ -21137,6 +21149,30 @@ Add puts new ones in; Play Game tries it.</source>
         <message>
             <source>Every N seconds</source>
             <translation>N 秒ごと</translation>
+        </message>
+        <message>
+            <source>Shake the screen</source>
+            <translation>画面を揺らす</translation>
+        </message>
+        <message>
+            <source>Strength (pixels)</source>
+            <translation>強さ（ピクセル）</translation>
+        </message>
+        <message>
+            <source>Set game speed</source>
+            <translation>ゲーム速度を設定</translation>
+        </message>
+        <message>
+            <source>Speed (1 = normal, 0.3 = slow motion, 0 = pause)</source>
+            <translation>速度（1 = 通常、0.3 = スローモーション、0 = 一時停止）</translation>
+        </message>
+        <message>
+            <source>Save the game (variables)</source>
+            <translation>ゲームを保存（変数）</translation>
+        </message>
+        <message>
+            <source>Load the saved game</source>
+            <translation>保存したゲームを読み込む</translation>
         </message>
     </context>
     <context>

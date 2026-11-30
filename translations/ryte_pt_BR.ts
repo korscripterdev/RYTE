@@ -7109,6 +7109,14 @@ Um programa pode alterar arquivos e configurações deste computador. Execute ap
             <source>Playing music "%1"</source>
             <translation>Tocando a música "%1"</translation>
         </message>
+        <message>
+            <source>The saved game is larger than 1 MB and was not saved</source>
+            <translation>O jogo salvo passa de 1 MB e não foi salvo</translation>
+        </message>
+        <message>
+            <source>Could not save the game: %1</source>
+            <translation>Não foi possível salvar o jogo: %1</translation>
+        </message>
     </context>
     <context>
         <name>GitGraphView</name>
@@ -20768,6 +20776,10 @@ Adicionar coloca novos; Jogar experimenta.</translation>
             <source>Extension Change</source>
             <translation>Alteração de extensão</translation>
         </message>
+        <message>
+            <source>Functions: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin and cos (degrees), atan2(y, x), distance(x1, y1, x2, y2), count("tag")</source>
+            <translation>Funções: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin e cos (graus), atan2(y, x), distance(x1, y1, x2, y2), count("tag")</translation>
+        </message>
     </context>
     <context>
         <name>SceneParts</name>
@@ -21282,6 +21294,30 @@ Adicionar coloca novos; Jogar experimenta.</translation>
         <message>
             <source>Every N seconds</source>
             <translation>A cada N segundos</translation>
+        </message>
+        <message>
+            <source>Shake the screen</source>
+            <translation>Tremer a tela</translation>
+        </message>
+        <message>
+            <source>Strength (pixels)</source>
+            <translation>Intensidade (pixels)</translation>
+        </message>
+        <message>
+            <source>Set game speed</source>
+            <translation>Definir velocidade do jogo</translation>
+        </message>
+        <message>
+            <source>Speed (1 = normal, 0.3 = slow motion, 0 = pause)</source>
+            <translation>Velocidade (1 = normal, 0.3 = câmera lenta, 0 = pausa)</translation>
+        </message>
+        <message>
+            <source>Save the game (variables)</source>
+            <translation>Salvar o jogo (variáveis)</translation>
+        </message>
+        <message>
+            <source>Load the saved game</source>
+            <translation>Carregar o jogo salvo</translation>
         </message>
     </context>
     <context>

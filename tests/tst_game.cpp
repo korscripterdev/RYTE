@@ -8,6 +8,8 @@
 #include <QImage>
 #include <QPainter>
 #include <QSet>
+#include <QStandardPaths>
+#include <QTemporaryDir>
 #include <QTest>
 
 namespace {
@@ -242,6 +244,61 @@ private slots:
 		// A broken script is reported, and the game keeps running.
 		QVERIFY(!game.errors().isEmpty());
 		QVERIFY(game.errors().first().contains(QLatin1String("Broken")));
+	}
+
+	void functionsShakeSpeedAndSaves()
+	{
+		QStandardPaths::setTestModeEnabled(true);
+		QTemporaryDir folder;
+		const auto act = [](const QString &action, const QJsonObject &more = {}) {
+			QJsonObject o = more;
+			o.insert(QStringLiteral("action"), action);
+			return o;
+		};
+		QJsonArray entities;
+		entities << entity(QStringLiteral("Coin"), 0, 0, {}, { QStringLiteral("coin") }) << entity(QStringLiteral("Coin2"), 0, 0, {}, { QStringLiteral("coin") });
+		entities << entity(QStringLiteral("Logic"), 0, 0, QJsonObject { { "events", QJsonArray {
+			QJsonObject { { "when", "start" }, { "do", QJsonArray {
+				act(QStringLiteral("setVar"), { { "name", "d" }, { "value", "distance(0, 0, 3, 4) + max(1, 2) + abs(-1) + count(\"coin\")" } }),
+				act(QStringLiteral("setVar"), { { "name", "r" }, { "value", "randint(1, 6)" } }),
+				act(QStringLiteral("setVar"), { { "name", "bad" }, { "value", "system(1)" } }),
+				act(QStringLiteral("shake"), { { "strength", "10" }, { "seconds", "0.5" } }),
+				act(QStringLiteral("setTimeScale"), { { "value", "0.5" } }) } } },
+			QJsonObject { { "when", "key:s" }, { "do", QJsonArray { act(QStringLiteral("setVar"), { { "name", "d" }, { "value", "99" } }), act(QStringLiteral("save")) } } },
+			QJsonObject { { "when", "key:l" }, { "do", QJsonArray { act(QStringLiteral("load")) } } } } } });
+		const QByteArray scene = QJsonDocument(QJsonObject { { "variables", QJsonObject { { "d", 0 } } }, { "entities", entities } }).toJson();
+		GameRuntime game;
+		QString error;
+		QVERIFY2(game.load(scene, folder.path(), &error), qPrintable(error));
+		QFile::remove(game.savePath());
+		game.start();
+		game.step(0.1);
+		QJsonObject vars = game.snapshot().value(QStringLiteral("vars")).toObject();
+		QCOMPARE(vars.value(QStringLiteral("d")).toDouble(), 10.0); // 5 + 2 + 1 + 2 coins
+		const double r = vars.value(QStringLiteral("r")).toDouble();
+		QVERIFY(r >= 1 && r <= 6 && r == std::floor(r));
+		QVERIFY(game.errors().join(QLatin1Char(' ')).contains(QLatin1String("system"))); // only listed functions
+		// Slow motion: 0.1 s of real time is 0.05 s of game time.
+		QVERIFY(std::fabs(game.snapshot().value(QStringLiteral("time")).toDouble() - 0.05) < 1e-9);
+		// The camera shakes, then settles back on real time.
+		const QJsonObject cam = game.displayList().value(QStringLiteral("camera")).toObject();
+		QVERIFY(cam.value(QStringLiteral("x")).toDouble() != 480 || cam.value(QStringLiteral("y")).toDouble() != 270);
+		for (int i = 0; i < 6; ++i) game.step(0.1);
+		const QJsonObject settled = game.displayList().value(QStringLiteral("camera")).toObject();
+		QCOMPARE(settled.value(QStringLiteral("x")).toDouble(), 480.0);
+		QCOMPARE(settled.value(QStringLiteral("y")).toDouble(), 270.0);
+		// Save, change, load: the saved value comes back, also in a fresh run.
+		game.input(QStringLiteral("keydown"), QStringLiteral("s"), 0, 0);
+		game.step(0.1);
+		QVERIFY(QFile::exists(game.savePath()));
+		GameRuntime again;
+		QVERIFY(again.load(scene, folder.path(), &error));
+		again.start();
+		again.step(0.1);
+		again.input(QStringLiteral("keydown"), QStringLiteral("l"), 0, 0);
+		again.step(0.1);
+		QCOMPARE(again.snapshot().value(QStringLiteral("vars")).toObject().value(QStringLiteral("d")).toDouble(), 99.0);
+		QFile::remove(game.savePath());
 	}
 
 	void hostileScene()

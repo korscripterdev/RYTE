@@ -61,7 +61,7 @@
 
 	// ---- Expressions for no-code events ----------------------------------------------------
 	// A small, safe evaluator: numbers, strings, variables (score), entity fields (self.x),
-	// + - * / % comparisons && || ! and ( ). No function calls, no property assignment.
+	// + - * / % comparisons && || ! ( ) and the functions in FUNCS. No property assignment.
 	function tokenize(src) {
 		var out = [], i = 0;
 		while (i < src.length) {
@@ -82,11 +82,22 @@
 			}
 			var two = src.substr(i, 2);
 			if (['<=', '>=', '==', '!=', '&&', '||'].indexOf(two) >= 0) { out.push({ t: 'op', v: two }); i += 2; continue; }
-			if ('+-*/%<>!()'.indexOf(c) >= 0) { out.push({ t: 'op', v: c }); i++; continue; }
+			if ('+-*/%<>!(),'.indexOf(c) >= 0) { out.push({ t: 'op', v: c }); i++; continue; }
 			throw new Error('Unexpected "' + c + '" in ' + src);
 		}
 		return out;
 	}
+	var RAD = Math.PI / 180;
+	// Angles are in degrees, like rotation. count(tag) is answered by the game (scope.count).
+	var FUNCS = {
+		random: function (a, b) { return a + Math.random() * (b - a); },
+		randint: function (a, b) { return Math.floor(a + Math.random() * (Math.floor(b) - a + 1)); },
+		min: Math.min, max: Math.max, abs: Math.abs, floor: Math.floor, ceil: Math.ceil, round: Math.round, sqrt: Math.sqrt,
+		sin: function (d) { return Math.sin(d * RAD); }, cos: function (d) { return Math.cos(d * RAD); },
+		atan2: function (y, x) { return Math.atan2(y, x) / RAD; },
+		distance: function (x1, y1, x2, y2) { return Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)); },
+		clamp: function (v, a, b) { return clamp(v, a, b); }
+	};
 	function evaluate(src, scope) {
 		if (typeof src === 'number' || typeof src === 'boolean') return src;
 		if (src === undefined || src === null || src === '') return 0;
@@ -101,6 +112,16 @@
 			if (t.t === 'id') {
 				if (t.v === 'true') return true;
 				if (t.v === 'false') return false;
+				if (isOp('(')) {
+					take();
+					var args = [];
+					if (!isOp(')')) { args.push(or()); while (isOp(',')) { take(); args.push(or()); } }
+					if (!isOp(')')) throw new Error('Missing ) after ' + t.v);
+					take();
+					var fn = t.v === 'count' ? scope.count : FUNCS.hasOwnProperty(t.v) ? FUNCS[t.v] : null;
+					if (!fn) throw new Error('No function ' + t.v + '()');
+					return fn.apply(null, args);
+				}
 				return scope(t.v);
 			}
 			if (t.v === '(') { var v = or(); take(); return v; }
@@ -149,6 +170,9 @@
 		this.pressed = {};
 		this.mouse = { x: 0, y: 0, down: false, clicked: false };
 		this.camera = { x: this.width / 2, y: this.height / 2, zoom: 1 };
+		this.timeScale = 1;
+		this.shake = null; // { strength, left, total }
+		this.shakeOffset = { x: 0, y: 0 };
 		this.nextId = 1;
 		this.started = false;
 		this.pendingScene = null;
@@ -209,6 +233,17 @@
 	Game.prototype.playSound = function (name) { if (this.host.playSound) this.host.playSound(String(name)); };
 	Game.prototype.playMusic = function (name, loop, volume) { if (this.host.playMusic) this.host.playMusic(String(name), loop !== false, clamp(num(volume, 1), 0, 1)); };
 	Game.prototype.stopMusic = function () { if (this.host.stopMusic) this.host.stopMusic(); };
+	// Saving keeps the variables; the host decides where (the editor's app data, the browser's storage).
+	Game.prototype.save = function () { if (this.host.saveGame) this.host.saveGame(JSON.stringify(this.vars)); };
+	Game.prototype.loadSave = function () {
+		var text = this.host.loadGame ? this.host.loadGame() : '';
+		if (!text) return false;
+		try {
+			var saved = JSON.parse(text);
+			for (var k in saved) if (saved.hasOwnProperty(k)) this.vars[k] = saved[k];
+			return true;
+		} catch (err) { this.error('The saved game is damaged: ' + err.message); return false; }
+	};
 	Game.prototype.setMusicVolume = function (v) { if (this.host.setMusicVolume) this.host.setMusicVolume(clamp(num(v, 1), 0, 1)); };
 	// Particles start at the entity and fly on their own: `angle` (degrees, 0 = right, -90 = up) ± `spread` / 2.
 	Game.prototype.emit = function (e, count) {
@@ -257,7 +292,7 @@
 	// ---- No-code events ---------------------------------------------------------------------
 	Game.prototype.scope = function (e, other) {
 		var game = this;
-		return function (name) {
+		var scope = function (name) {
 			var dot = name.indexOf('.');
 			if (dot > 0) {
 				var head = name.slice(0, dot), field = name.slice(dot + 1);
@@ -271,6 +306,8 @@
 			if (game.vars[name] !== undefined) return game.vars[name];
 			return 0;
 		};
+		scope.count = function (tag) { return game.findAll(String(tag)).length; };
+		return scope;
 	};
 
 	Game.prototype.runEvents = function (e, when, other) {
@@ -350,6 +387,10 @@
 		case 'hide': if (target) target.visible = false; break;
 		case 'changeScene': this.changeScene(a.scene); break;
 		case 'restart': this.pendingScene = '__restart'; break;
+		case 'shake': { var sec = Math.max(0, v(a.seconds, 0.3)); this.shake = sec > 0 ? { strength: Math.max(0, v(a.strength, 8)), left: sec, total: sec } : null; break; }
+		case 'setTimeScale': this.timeScale = clamp(v(a.value, 1), 0, 10); break;
+		case 'save': this.save(); break;
+		case 'load': this.loadSave(); break;
 		case 'log': this.log(this.format(a.text || '', s)); break;
 		default: this.error('Unknown action "' + a.action + '"');
 		}
@@ -561,7 +602,8 @@
 	};
 
 	Game.prototype.update = function (dt) {
-		dt = clamp(num(dt, 1 / 60), 0, 0.1);
+		var realDt = clamp(num(dt, 1 / 60), 0, 0.1);
+		dt = realDt * this.timeScale; // slow motion; the cap above still keeps fast objects out of walls at <= 1
 		if (!this.started) this.start();
 		this.time += dt;
 		this.frame++;
@@ -620,6 +662,13 @@
 				}
 				break;
 			}
+		}
+		// Shaking runs on real time, so it still ends in slow motion or while paused (time scale 0).
+		if (this.shake) {
+			this.shake.left -= realDt;
+			var k = Math.max(0, this.shake.left / this.shake.total) * this.shake.strength;
+			this.shakeOffset = { x: (Math.random() * 2 - 1) * k, y: (Math.random() * 2 - 1) * k };
+			if (this.shake.left <= 0) { this.shake = null; this.shakeOffset = { x: 0, y: 0 }; }
 		}
 		this.entities = this.entities.filter(function (e) { return !e.dead; });
 		this.byId = {};
@@ -702,7 +751,7 @@
 				}
 			}
 		}
-		return { background: this.background, camera: { x: this.camera.x, y: this.camera.y, zoom: this.camera.zoom }, width: this.width, height: this.height, items: out,
+		return { background: this.background, camera: { x: this.camera.x + this.shakeOffset.x, y: this.camera.y + this.shakeOffset.y, zoom: this.camera.zoom }, width: this.width, height: this.height, items: out,
 			errors: this.errors.slice(-5) };
 	};
 

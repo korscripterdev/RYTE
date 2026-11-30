@@ -7109,6 +7109,14 @@ Un programa puede cambiar archivos y ajustes de este equipo. Ejecuta solo progra
             <source>Playing music "%1"</source>
             <translation>Reproduciendo la música "%1"</translation>
         </message>
+        <message>
+            <source>The saved game is larger than 1 MB and was not saved</source>
+            <translation>La partida guardada supera 1 MB y no se guardó</translation>
+        </message>
+        <message>
+            <source>Could not save the game: %1</source>
+            <translation>No se pudo guardar la partida: %1</translation>
+        </message>
     </context>
     <context>
         <name>GitGraphView</name>
@@ -20768,6 +20776,10 @@ Añadir mete objetos nuevos; Jugar lo prueba.</translation>
             <source>Extension Change</source>
             <translation>Cambio de extensión</translation>
         </message>
+        <message>
+            <source>Functions: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin and cos (degrees), atan2(y, x), distance(x1, y1, x2, y2), count("tag")</source>
+            <translation>Funciones: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin y cos (grados), atan2(y, x), distance(x1, y1, x2, y2), count("etiqueta")</translation>
+        </message>
     </context>
     <context>
         <name>SceneParts</name>
@@ -21282,6 +21294,30 @@ Añadir mete objetos nuevos; Jugar lo prueba.</translation>
         <message>
             <source>Every N seconds</source>
             <translation>Cada N segundos</translation>
+        </message>
+        <message>
+            <source>Shake the screen</source>
+            <translation>Sacudir la pantalla</translation>
+        </message>
+        <message>
+            <source>Strength (pixels)</source>
+            <translation>Intensidad (píxeles)</translation>
+        </message>
+        <message>
+            <source>Set game speed</source>
+            <translation>Fijar velocidad del juego</translation>
+        </message>
+        <message>
+            <source>Speed (1 = normal, 0.3 = slow motion, 0 = pause)</source>
+            <translation>Velocidad (1 = normal, 0.3 = cámara lenta, 0 = pausa)</translation>
+        </message>
+        <message>
+            <source>Save the game (variables)</source>
+            <translation>Guardar la partida (variables)</translation>
+        </message>
+        <message>
+            <source>Load the saved game</source>
+            <translation>Cargar la partida guardada</translation>
         </message>
     </context>
     <context>

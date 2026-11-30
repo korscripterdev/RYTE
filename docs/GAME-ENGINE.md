@@ -69,7 +69,10 @@ screen (a HUD) instead of in the world.
 `when`: `start`, `update` (every frame), `key:ArrowUp` (pressed this frame), `keydown:a` (held),
 `collide` or `collide:enemy` (with a tag or name), `click`, `every:2` (seconds).
 `if` (optional) is an expression: numbers, `+ - * / %`, comparisons, `&& || !`, variables by name,
-`self.x`, `other.vy`, `Player.y` (an entity by name), `mouse.x`, `time`, `width`, `height`.
+`self.x`, `other.vy`, `Player.y` (an entity by name), `mouse.x`, `time`, `width`, `height`, and the
+functions `random(a, b)`, `randint(a, b)` (whole numbers, both ends included), `min`, `max`, `abs`,
+`floor`, `ceil`, `round`, `sqrt`, `clamp(v, a, b)`, `sin`, `cos` and `atan2(y, x)` (degrees),
+`distance(x1, y1, x2, y2)` and `count("tag")` (live entities with the tag). Any other call is an error.
 
 Actions (`"action"`; `target` is `self` by default, or `other`, or another entity's name; numbers may
 be expressions):
@@ -92,6 +95,9 @@ be expressions):
 | `playSound` | `sound` |
 | `changeScene` / `restart` | `scene` (another `.ryscene` of the folder) / — |
 | `log` | `text` |
+| `shake` | `strength` (pixels), `seconds`; runs on real time, so it ends during slow motion too |
+| `setTimeScale` | `value` (0–10; 1 normal, 0.3 slow motion, 0 pause) |
+| `save` / `load` | — ; keeps `vars` as JSON (RYTE: one file per game folder in the app data, at most 1 MB; exported game: `localStorage`) |
 
 ## Scripts
 
@@ -107,7 +113,8 @@ function onClick(self, game) { }
 
 `game` offers `vars`, `time`, `width`, `height`, `camera`, `mouse`, `find(name)` (by name), `findAll(tag)`,
 `spawn(template, x, y)`, `destroy(entity)`, `key(k)` (held), `keyPressed(k)` (this frame),
-`playSound(name)`, `playMusic(name, loop, volume)`, `stopMusic()`, `setMusicVolume(v)`, `emit(entity, count)`, `changeScene(name)`, `log(text)`. An entity has `x`, `y`, `vx`, `vy`,
+`playSound(name)`, `playMusic(name, loop, volume)`, `stopMusic()`, `setMusicVolume(v)`, `emit(entity, count)`, `changeScene(name)`, `log(text)`,
+`save()`, `loadSave()` (true when a save was found) and `timeScale`. An entity has `x`, `y`, `vx`, `vy`,
 `rotation`, `visible`, `tags`, `grounded`, `state` (free for your data) and `components`.
 Errors appear in the editor's status line and the game keeps running.
 
@@ -120,5 +127,4 @@ game down instead of letting things pass through walls.
 
 ## Limits
 
-No rotated collision shapes, joints, tile maps, particles, audio mixing beyond playing sounds, or
-networking. The editor needs a build with Qt QML; without it scenes can be edited as data only.
+No rotated collision shapes, joints, audio mixing beyond sounds and one music track, or networking. The editor needs a build with Qt QML; without it scenes can be edited as data only.

@@ -901,8 +901,10 @@ void MainWindow::wireCodeTab(CodeEditorTab *code)
 	connect(editor->document(), &QTextDocument::contentsChanged, &m_backupTimer, qOverload<>(&QTimer::start));
 	connect(editor->document(), &QTextDocument::modificationChanged, &m_backupTimer, qOverload<>(&QTimer::start));
 	// Edits typed in this view go to the recent locations list (Ctrl+Tab).
-	connect(editor->document(), &QTextDocument::contentsChange, this, [this, code](int position, int, int added) {
-		if (code->editor()->hasFocus()) {
+	// Tied to the tab, not the window: a document can outlive the tab (split views share it), and a
+	// change after the tab closed reached a tab with no editor (crash in hasFocus()).
+	connect(editor->document(), &QTextDocument::contentsChange, code, [this, code](int position, int, int added) {
+		if (code->editor() && code->editor()->hasFocus()) {
 			recordEditLocation(code, position + added);
 		}
 	});

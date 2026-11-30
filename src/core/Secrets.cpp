@@ -90,12 +90,17 @@ bool set(const QString &name, const QString &secret)
 	cred.Persist = CRED_PERSIST_LOCAL_MACHINE;
 	return CredWriteW(&cred, 0);
 #elif defined(Q_OS_MACOS)
-	// -U updates an existing item; -w with no value makes security read the password from stdin
-	// twice (prompt and confirmation), which keeps it out of the process list.
+	// The command goes to "security -i" on stdin, which keeps the secret out of the process list.
+	// (Not "-w" with the password on stdin: that reads it like a typed password and keeps only
+	// 128 characters, which cut OpenAI's 164-character keys to 93.)
 	// security prints non-ASCII passwords back as hex, so the value is stored as Base64.
+	if (name.contains(QLatin1Char('"')) || name.contains(QLatin1Char('\\')) || name.contains(QLatin1Char('\n'))) {
+		return false;
+	}
 	const QByteArray stored = "b64:" + secret.toUtf8().toBase64();
-	return run(QStringLiteral("/usr/bin/security"), { QStringLiteral("add-generic-password"), QStringLiteral("-U"), QStringLiteral("-s"), kService,
-		QStringLiteral("-a"), name, QStringLiteral("-w") }, stored + '\n' + stored + '\n', nullptr);
+	const QByteArray command = "add-generic-password -U -s \"" + kService.toUtf8() + "\" -a \"" + name.toUtf8() + "\" -w " + stored + '\n';
+	// "security -i" answers 0 even when a command fails, so the stored value is read back.
+	return run(QStringLiteral("/usr/bin/security"), { QStringLiteral("-i") }, command, nullptr) && get(name) == secret;
 #else
 	if (hasSecretTool()) {
 		return run(QStringLiteral("secret-tool"), { QStringLiteral("store"), QStringLiteral("--label=RYTE: ") + name, QStringLiteral("service"), kService,

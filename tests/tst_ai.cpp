@@ -282,6 +282,11 @@ private slots:
 			QSKIP("this system's keychain is not available here");
 		}
 		QCOMPARE(Secrets::get(name), QStringLiteral("s3cr3t ✓"));
+		// Long keys come back whole (OpenAI project keys are 164 characters; they used to come back as 93).
+		const QString longKey = QStringLiteral("sk-proj-") + QString(192, QLatin1Char('x'));
+		QVERIFY(Secrets::set(name, longKey));
+		QCOMPARE(Secrets::get(name).size(), longKey.size());
+		QCOMPARE(Secrets::get(name), longKey);
 		QVERIFY(Secrets::remove(name));
 		QCOMPARE(Secrets::get(name), QString());
 	}

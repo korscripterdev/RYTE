@@ -29,7 +29,7 @@ pub fn num(a: &NumArgs) -> Result<()> {
             for (k, s) in &lines {
                 println!("{k}  {s}");
             }
-            if let Some(c) = char::from_u32(u as u32).filter(|c| !c.is_control() && n >= 0 && n <= 0x10ffff) {
+            if let Some(c) = char::from_u32(u as u32).filter(|c| !c.is_control() && (0..=0x10ffff).contains(&n)) {
                 println!("chr  {c}");
             }
         }

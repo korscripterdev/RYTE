@@ -70,7 +70,7 @@ pub fn describe(path: &Path, img: &DynamicImage) -> Vec<String> {
     let avg = ((r / n) as u8, (g / n) as u8, (b / n) as u8);
     let brightness = (0.299 * avg.0 as f64 + 0.587 * avg.1 as f64 + 0.114 * avg.2 as f64) / 255.0;
     let mut top: Vec<_> = buckets.into_iter().collect();
-    top.sort_by(|a, b| b.1.cmp(&a.1));
+    top.sort_by_key(|t| std::cmp::Reverse(t.1));
     let gcd = |mut a: u32, mut b: u32| {
         while b != 0 {
             (a, b) = (b, a % b);
@@ -79,7 +79,7 @@ pub fn describe(path: &Path, img: &DynamicImage) -> Vec<String> {
     };
     let d = gcd(w, h);
     let mut lines = vec![
-        format!("{}", path.file_name().map(|f| f.to_string_lossy().into_owned()).unwrap_or_default()),
+        path.file_name().map(|f| f.to_string_lossy().into_owned()).unwrap_or_default(),
         format!("{} × {} pixels (aspect {}:{}), {}", w, h, w / d, h / d, orientation(w, h)),
         format!("format {}, {}", image::ImageFormat::from_path(path).map(|f| format!("{f:?}")).unwrap_or_else(|_| "unknown".into()), color_type(img)),
         format!("average color #{:02x}{:02x}{:02x} ({}), {}", avg.0, avg.1, avg.2, color_name(avg), if brightness > 0.7 { "bright" } else if brightness < 0.3 { "dark" } else { "medium brightness" }),

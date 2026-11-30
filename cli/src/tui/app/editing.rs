@@ -173,8 +173,8 @@ impl App {
             .map(|l| {
                 if out {
                     let n = l.chars().take_while(|c| *c == ' ').count().min(tab);
-                    if l.starts_with('\t') {
-                        l[1..].to_string()
+                    if let Some(rest) = l.strip_prefix('\t') {
+                        rest.to_string()
                     } else {
                         l[n..].to_string()
                     }

@@ -15,7 +15,7 @@ impl App {
             ),
             PickKind::File => {
                 let mut items = Vec::new();
-                if let Ok(w) = tools::files::walker(&[self.root.clone()], false, false, &[], &[]) {
+                if let Ok(w) = tools::files::walker(std::slice::from_ref(&self.root), Default::default()) {
                     for e in w.filter_map(|e| e.ok()).filter(|e| e.file_type().is_some_and(|t| t.is_file())).take(100_000) {
                         let rel = e.path().strip_prefix(&self.root).unwrap_or(e.path()).display().to_string();
                         items.push(PickItem::new(file_name(e.path()), e.path().display().to_string()).detail(rel));

@@ -84,7 +84,7 @@ impl Doc {
             if final_newline && !s.ends_with('\n') && !s.is_empty() {
                 s.push('\n');
             }
-            if s != self.rope.to_string() {
+            if self.rope != s.as_str() {
                 let len = self.rope.len_chars();
                 self.replace(0, len, &s, 0, 0);
                 self.close_group();

@@ -45,13 +45,16 @@ pub struct HexTab {
     pub view_h: usize,
 }
 
+/// Foreground and background colour of each terminal cell, row by row.
+pub type CellGrid = Vec<Vec<(tools::image::Rgb, tools::image::Rgb)>>;
+
 pub struct ImageTab {
     pub path: PathBuf,
     pub img: Option<image::DynamicImage>,
     pub description: Vec<String>,
     pub show_description: bool,
     /// The picture as cells for the last size it was drawn at.
-    pub cells: Option<((u16, u16), Vec<Vec<(tools::image::Rgb, tools::image::Rgb)>>)>,
+    pub cells: Option<((u16, u16), CellGrid)>,
 }
 
 /// A read-only page of styled lines: help, binary inspection, git history.

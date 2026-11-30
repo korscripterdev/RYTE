@@ -91,7 +91,7 @@ impl App {
             }
         };
         let mut results = Vec::new();
-        let _ = tools::files::search_files(&re, &[self.root.clone()], false, false, &[], &[], 1000, |m| {
+        let _ = tools::files::search_files(&re, std::slice::from_ref(&self.root), Default::default(), 1000, |m| {
             results.push(m);
             results.len() < 5000
         });

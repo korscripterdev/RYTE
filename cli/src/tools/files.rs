@@ -21,7 +21,23 @@ pub fn build_regex(pattern: &str, regex: bool, ignore_case: bool, word: bool) ->
     regex::RegexBuilder::new(&p).case_insensitive(ignore_case).build().with_context(|| format!("bad pattern {pattern}"))
 }
 
-pub fn walker(paths: &[PathBuf], hidden: bool, no_ignore: bool, globs: &[String], exclude: &[String]) -> Result<ignore::Walk> {
+/// Which files a walk visits: hidden ones, ones .gitignore skips, and globs to include or exclude.
+#[derive(Clone, Copy, Default)]
+pub struct WalkOptions<'a> {
+    pub hidden: bool,
+    pub no_ignore: bool,
+    pub globs: &'a [String],
+    pub exclude: &'a [String],
+}
+
+impl<'a> WalkOptions<'a> {
+    fn of(a: &'a SearchArgs) -> Self {
+        WalkOptions { hidden: a.hidden, no_ignore: a.no_ignore, globs: &a.glob, exclude: &a.exclude }
+    }
+}
+
+pub fn walker(paths: &[PathBuf], w: WalkOptions) -> Result<ignore::Walk> {
+    let WalkOptions { hidden, no_ignore, globs, exclude } = w;
     let first = paths.first().cloned().unwrap_or_else(|| PathBuf::from("."));
     let mut b = ignore::WalkBuilder::new(&first);
     for p in paths.iter().skip(1) {
@@ -42,8 +58,8 @@ pub fn walker(paths: &[PathBuf], hidden: bool, no_ignore: bool, globs: &[String]
 }
 
 /// Every match in the files under `paths`, skipping binary files.
-pub fn search_files(re: &Regex, paths: &[PathBuf], hidden: bool, no_ignore: bool, globs: &[String], exclude: &[String], max_per_file: usize, mut cb: impl FnMut(Match) -> bool) -> Result<()> {
-    for entry in walker(paths, hidden, no_ignore, globs, exclude)? {
+pub fn search_files(re: &Regex, paths: &[PathBuf], w: WalkOptions, max_per_file: usize, mut cb: impl FnMut(Match) -> bool) -> Result<()> {
+    for entry in walker(paths, w)? {
         let Ok(entry) = entry else { continue };
         if !entry.file_type().is_some_and(|t| t.is_file()) {
             continue;
@@ -80,7 +96,7 @@ pub fn search(a: &SearchArgs) -> Result<()> {
     let color = crate::color_enabled();
     let mut counts: Vec<(PathBuf, usize)> = Vec::new();
     let mut last_file: Option<PathBuf> = None;
-    search_files(&re, &paths, a.hidden, a.no_ignore, &a.glob, &a.exclude, max, |m| {
+    search_files(&re, &paths, WalkOptions::of(a), max, |m| {
         if a.count || a.files_with_matches {
             match counts.last_mut() {
                 Some((p, n)) if *p == m.path => *n += 1,
@@ -138,7 +154,7 @@ fn replace(re: &Regex, replacement: &str, paths: &[PathBuf], a: &SearchArgs) -> 
     let rep = if a.regex { replacement.to_string() } else { replacement.replace('$', "$$") };
     let mut files = 0;
     let mut total = 0;
-    for entry in walker(paths, a.hidden, a.no_ignore, &a.glob, &a.exclude)? {
+    for entry in walker(paths, WalkOptions::of(a))? {
         let Ok(entry) = entry else { continue };
         if !entry.file_type().is_some_and(|t| t.is_file()) {
             continue;

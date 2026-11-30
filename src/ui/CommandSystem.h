@@ -91,7 +91,17 @@ protected:
 	bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
-	void addBuiltins();
+	void addBuiltins(); // each group below lives in its own CommandBuiltins*.cpp / CommandSystemHelp.cpp
+	void addHelpBuiltins();
+	void addScreenBuiltins();
+	void addWindowBuiltins();
+	void addWorkspaceBuiltins();
+	void addInputBuiltins();
+	void addSettingBuiltins();
+	void addConsoleBuiltins();
+	void addMacroBuiltins();
+	void addCheckBuiltins();
+	Result onElement(const CommandLine::Call &c, const std::function<Result(Element &)> &fn); // the element args[0] names
 	void rebuild();
 	QAction *actionFor(const QString &name);
 	const Builtin *builtin(const QString &name) const;

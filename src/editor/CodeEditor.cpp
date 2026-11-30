@@ -2353,6 +2353,23 @@ void CodeEditor::keyPressEvent(QKeyEvent *event)
 		m_extraCursors.clear();
 		updateExtraSelections();
 	}
+#ifdef Q_OS_MACOS
+	// ⌘⌫ / ⌘⌦ delete to the start / end of the line (at the edge: join with the next line), like other
+	// Mac editors. Qt has no binding for them, so they did nothing.
+	if (ctrl && !alt && !shift && !(mods & Qt::MetaModifier) && (key == Qt::Key_Backspace || key == Qt::Key_Delete) && !isReadOnly()) {
+		QTextCursor c = textCursor();
+		if (!c.hasSelection()) {
+			if (key == Qt::Key_Backspace) {
+				c.movePosition(c.atBlockStart() ? QTextCursor::PreviousCharacter : QTextCursor::StartOfBlock, QTextCursor::KeepAnchor);
+			} else {
+				c.movePosition(c.atBlockEnd() ? QTextCursor::NextCharacter : QTextCursor::EndOfBlock, QTextCursor::KeepAnchor);
+			}
+		}
+		c.removeSelectedText();
+		setTextCursor(c);
+		return;
+	}
+#endif
 	// Parts of camelCase and snake_case words: Ctrl+Alt+← / → (⌃⌥ on macOS), Shift selects,
 	// Ctrl+Alt+Backspace / Delete deletes.
 #ifdef Q_OS_MACOS

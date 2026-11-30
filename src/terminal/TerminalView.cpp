@@ -719,6 +719,21 @@ void TerminalView::keyPressEvent(QKeyEvent *event)
 	const Qt::KeyboardModifiers mods = event->modifiers() & ~Qt::KeypadModifier;
 	const int key = event->key();
 #ifdef Q_OS_MACOS
+	// ⌘⌫ / ⌘⌦ / ⌘← / ⌘→ and ⌥⌫ edit the shell's line, like VS Code's terminal: ^U, ^K, ^A, ^E, ^W.
+	{
+		const bool optionIsMeta = Settings::boolValue("terminal.integrated.macOptionIsMeta");
+		QByteArray line;
+		if ((mods & ~Qt::ShiftModifier) == kCommand) {
+			line = key == Qt::Key_Backspace ? "\x15" : key == Qt::Key_Delete ? "\x0b" : key == Qt::Key_Left ? "\x01" : key == Qt::Key_Right ? "\x05" : "";
+		} else if (mods == Qt::AltModifier && !optionIsMeta && key == Qt::Key_Backspace) {
+			line = "\x17";
+		}
+		if (!line.isEmpty() && m_attached) {
+			scrollToBottom();
+			emit input(line);
+			return;
+		}
+	}
 	if (mods & kCommand) {
 		if (key == Qt::Key_C) {
 			copySelection();

@@ -137,6 +137,7 @@ void MainWindow::buildToolsMenu(QMenuBar *bar)
 		};
 	};
 	QMenu *tools = bar->addMenu(tr("T&ools"));
+	tools->setProperty("commandCategory", "TOOLS");
 	setupOsDev(tools->addMenu(RYTE_THEME.icon(QStringLiteral("cpu")), tr("OS Dev")));
 	setupRemote(tools->addMenu(RYTE_THEME.icon(QStringLiteral("globe")), tr("Remote Machines")));
 

@@ -29,6 +29,8 @@ class Backdrop;
 class CodeEditorTab;
 class ImageViewer;
 class CommandPalette;
+class CommandConsole;
+class CommandSystem;
 struct PaletteItem;
 class SettingsPage;
 class AiChatPanel;
@@ -71,6 +73,7 @@ class QProgressBar;
 
 class MainWindow : public QMainWindow
 {
+	friend class CommandSystem; // runs the window's commands and panels by name
 	Q_OBJECT
 
 public:
@@ -699,6 +702,8 @@ private:
 	ProblemsPanel *m_problems = nullptr;
 	ReferencesPanel *m_references = nullptr;
 	HierarchyPanel *m_hierarchy = nullptr;
+	CommandConsole *m_commandConsole = nullptr;
+	CommandSystem *m_commandSystem = nullptr; // COMMAND.… lines (ui/CommandSystem.h)
 	CommandPalette *m_palette = nullptr;
 	QPointer<WelcomePage> m_welcome;
 

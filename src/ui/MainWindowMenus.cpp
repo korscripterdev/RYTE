@@ -37,6 +37,8 @@
 #include "ui/Animations.h"
 #include "ui/Backdrop.h"
 #include "ui/CommandPalette.h"
+#include "ui/CommandConsole.h"
+#include "ui/CommandSystem.h"
 #include "ui/PackageDialog.h"
 #include "ui/DropOverlay.h"
 #include "ui/EditorGroup.h"
@@ -139,6 +141,7 @@ void MainWindow::buildMenus()
 	};
 
 	QMenu *file = bar->addMenu(tr("&File"));
+	file->setProperty("commandCategory", "FILE"); // COMMAND.FILE.… (ui/CommandSystem)
 	addCommand(file, QT_TR_NOOP("New File"), QKeySequence::New, [this] { newUntitled(); }, QStringLiteral("file"));
 	QMenu *scratch = file->addMenu(tr("Scratch Tabs"));
 	addCommand(scratch, QT_TR_NOOP("New Scratch Tab…"), QKeySequence(), [this] { newScratchTab(); }, QStringLiteral("file-code"));
@@ -298,6 +301,7 @@ void MainWindow::buildMenus()
 	quit->setMenuRole(QAction::QuitRole);
 
 	QMenu *edit = bar->addMenu(tr("&Edit"));
+	edit->setProperty("commandCategory", "EDIT");
 	addEditorCommand(edit, QT_TR_NOOP("Undo"), "Ctrl+Z", withEditor([](CodeEditor *e) { e->undo(); }), QStringLiteral("undo"));
 	addEditorCommand(edit, QT_TR_NOOP("Redo"), "Ctrl+Y", withEditor([](CodeEditor *e) { e->redo(); }));
 	edit->addSeparator();
@@ -401,6 +405,7 @@ void MainWindow::buildMenus()
 	addCommand(lines, QT_TR_NOOP("Convert Indentation to Tabs"), QKeySequence(), withEditor([](CodeEditor *e) { e->convertIndentation(true); }));
 
 	QMenu *selection = bar->addMenu(tr("&Selection"));
+	selection->setProperty("commandCategory", "SELECTION");
 	addEditorCommand(selection, QT_TR_NOOP("Select All"), "Ctrl+A", withEditor([](CodeEditor *e) { e->selectAll(); }));
 	addEditorCommand(selection, QT_TR_NOOP("Expand Selection"), "Shift+Alt+Right", withEditor([](CodeEditor *e) { e->expandSelection(); }));
 	addEditorCommand(selection, QT_TR_NOOP("Shrink Selection"), "Shift+Alt+Left", withEditor([](CodeEditor *e) { e->shrinkSelection(); }));
@@ -428,6 +433,7 @@ void MainWindow::buildMenus()
 	});
 
 	QMenu *view = bar->addMenu(tr("&View"));
+	view->setProperty("commandCategory", "VIEW");
 	addCommand(view, QT_TR_NOOP("Command Palette…"), QKeySequence(tr("Ctrl+Shift+P")), [this] { commandPalette(); }, QStringLiteral("search"));
 	addCommand(view, QT_TR_NOOP("Quick Open File…"), QKeySequence(tr("Ctrl+P")), [this] { quickOpen(); }, QStringLiteral("file"));
 	addCommand(view, QT_TR_NOOP("New Search Editor"), QKeySequence(tr("Ctrl+Shift+J")), [this] { newSearchEditor(false); }, QStringLiteral("search"));
@@ -546,6 +552,7 @@ void MainWindow::buildMenus()
 	addCommand(view, QT_TR_NOOP("Preferences: File Icon Theme…"), QKeySequence(), [this] { fileIconThemePicker(); }, QStringLiteral("file"));
 
 	QMenu *go = bar->addMenu(tr("&Go"));
+	go->setProperty("commandCategory", "GO");
 	addCommand(go, QT_TR_NOOP("Go to File…"), QKeySequence(), [this] { quickOpen(); });
 	addCommand(go, QT_TR_NOOP("Go to Symbol in Editor…"), QKeySequence(tr("Ctrl+Shift+O")), [this] { goToSymbol(); }, QStringLiteral("list-tree"));
 	addCommand(go, QT_TR_NOOP("Go to Line…"), QKeySequence(tr("Ctrl+G")), [this] {
@@ -660,6 +667,7 @@ void MainWindow::buildMenus()
 	});
 
 	QMenu *run = bar->addMenu(tr("&Run"));
+	run->setProperty("commandCategory", "RUN");
 	addCommand(run, QT_TR_NOOP("Start Debugging / Continue"), QKeySequence(tr("F5")), [this] {
 		// In a browser or HTML preview tab F5 reloads, like in a browser.
 		if (!DebugManager::instance().isActive() && currentTab()) {
@@ -737,6 +745,7 @@ void MainWindow::buildMenus()
 	}, QStringLiteral("refresh"));
 
 	QMenu *terminal = bar->addMenu(tr("&Terminal"));
+	terminal->setProperty("commandCategory", "TERMINAL");
 	addCommand(terminal, QT_TR_NOOP("Focus Terminal"), QKeySequence(), [this] { showBottomTab(TerminalTab); m_terminal->focusInput(); }, QStringLiteral("terminal"));
 	addCommand(terminal, QT_TR_NOOP("Clear Terminal"), QKeySequence(), [this] { m_terminal->clear(); });
 	addCommand(terminal, QT_TR_NOOP("New Terminal"), QKeySequence(tr("Ctrl+Shift+`")), [this] {
@@ -795,6 +804,7 @@ void MainWindow::buildMenus()
 	});
 
 	QMenu *gitMenu = bar->addMenu(tr("G&it"));
+	gitMenu->setProperty("commandCategory", "GIT");
 	auto &git = GitService::instance();
 	addCommand(gitMenu, QT_TR_NOOP("Git: Refresh"), QKeySequence(), [&git] { git.refresh(); }, QStringLiteral("refresh"));
 	addCommand(gitMenu, QT_TR_NOOP("Git: Commit…"), QKeySequence(), [this] { showSidePanel(GitPanelIndex); }, QStringLiteral("check"));
@@ -857,6 +867,7 @@ void MainWindow::buildMenus()
 	buildBigCommands({ file, edit, selection, view, go, run, terminal, gitMenu });
 	buildToolsMenu(bar);
 	QMenu *help = bar->addMenu(tr("&Help"));
+	help->setProperty("commandCategory", "HELP");
 	addCommand(help, QT_TR_NOOP("RYTE Help"), QKeySequence(tr("F1")), [this] { openHelp(); }, QStringLiteral("help"));
 	addCommand(help, QT_TR_NOOP("Keyboard Shortcuts"), QKeySequence(), [this] { openHelp(tr("Commands and Keyboard Shortcuts")); });
 	addCommand(help, QT_TR_NOOP("Settings Reference"), QKeySequence(), [this] { openHelp(tr("All Settings")); });
@@ -896,4 +907,12 @@ void MainWindow::buildMenus()
 	addCommand(help, QT_TR_NOOP("Check for Updates…"), QKeySequence(), [this] { checkForUpdates(false); }, QStringLiteral("download"));
 	QAction *about = addCommand(help, QT_TR_NOOP("About RYTE"), QKeySequence(), [this] { showAbout(); }, QStringLiteral("info"));
 	about->setMenuRole(QAction::AboutRole);
+
+	// Everything above by name, and the screen by number: COMMAND.… in the Command Console.
+	m_commandSystem = new CommandSystem(this, m_commandConsole);
+	addCommand(view, QT_TR_NOOP("Command Console"), QKeySequence(tr("Ctrl+Alt+;")), [this] { m_commandSystem->openConsole(false); }, QStringLiteral("terminal"));
+	addCommand(view, QT_TR_NOOP("Inspect GUI Elements"), QKeySequence(tr("Ctrl+Shift+Alt+;")), [this] {
+		m_commandSystem->execute(m_commandSystem->inspecting() ? QStringLiteral("COMMAND.GUI.INSPECT.OFF") : QStringLiteral("COMMAND.GUI.INSPECT"));
+	}, QStringLiteral("list"));
+	addCommand(help, QT_TR_NOOP("Command Help"), QKeySequence(), [this] { m_commandSystem->openHelpBrowser(); }, QStringLiteral("help"));
 }

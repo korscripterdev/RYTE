@@ -33,6 +33,8 @@
 #include "ui/Animations.h"
 #include "ui/Backdrop.h"
 #include "ui/CommandPalette.h"
+#include "ui/CommandConsole.h"
+#include "ui/CommandSystem.h"
 #include "ui/DropOverlay.h"
 #include "ui/EditorGroup.h"
 #include "ui/EditorSplitter.h"
@@ -283,6 +285,8 @@ void MainWindow::buildLayout()
 	m_bottomTabs->addTab(m_debugConsole, RYTE_THEME.icon(QStringLiteral("bug")), tr("Debug Console"));
 	m_hierarchy = new HierarchyPanel(m_bottomTabs);
 	m_bottomTabs->addTab(m_hierarchy, RYTE_THEME.icon(QStringLiteral("list-tree")), tr("Hierarchy"));
+	m_commandConsole = new CommandConsole(m_bottomTabs);
+	m_bottomTabs->addTab(m_commandConsole, RYTE_THEME.icon(QStringLiteral("terminal")), tr("Commands"));
 	auto *closePanel = new QToolButton(m_bottomTabs);
 	closePanel->setIcon(RYTE_THEME.icon(QStringLiteral("close")));
 	closePanel->setToolTip(tr("Hide panel (Ctrl+J)"));

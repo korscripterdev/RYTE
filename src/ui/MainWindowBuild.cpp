@@ -1,117 +1,33 @@
 #include "ui/MainWindow.h"
 
-#include "extensions/ExtensionManager.h"
-
 #include "core/Diagnostics.h"
 #include "core/ProblemExplain.h"
-#include "core/FileSearch.h"
-#include "core/Hangul.h"
-#include "core/Workspace.h"
-#include "editor/Snippets.h"
-#include "explorer/SearchEditorTab.h"
 #include "debug/DebugConsole.h"
 #include "debug/DebugManager.h"
 #include "debug/DebugPanel.h"
-#include "debug/DebugToolbar.h"
 #include "debug/LaunchConfig.h"
 #include "editor/CodeEditor.h"
 #include "editor/CodeEditorTab.h"
-#include "editor/ImageViewer.h"
-#include "editor/Languages.h"
-#include "editor/MarkdownPreview.h"
-#include "explorer/ExplorerPanel.h"
-#include "explorer/SearchPanel.h"
-#include "fontview/FontViewer.h"
-#include "git/GitPanel.h"
-#include "git/GitService.h"
-#include "lsp/LanguageServers.h"
-#include "project/ProjectPanel.h"
 #include "project/ProjectTools.h"
 #include "terminal/TerminalPanel.h"
-#include "terminal/TerminalWidget.h"
-#include "theme/ThemeEditor.h"
-#include "theme/ThemeManager.h"
-#include "ui/ActivityBar.h"
-#include "ui/Animations.h"
-#include "ui/Backdrop.h"
 #include "ui/CommandPalette.h"
-#include "ui/DropOverlay.h"
-#include "ui/EditorGroup.h"
-#include "ui/EditorSplitter.h"
-#include "ui/HierarchyPanel.h"
-#include "ui/OutlinePanel.h"
-#include "ui/OpenEditorsView.h"
-#include "ui/TimelineView.h"
-#include "ui/ProblemsPanel.h"
-#include "ui/ReferencesPanel.h"
-#include "ui/SettingsPage.h"
-#include "ui/HelpPage.h"
-#include "ui/FileActions.h"
-#include "ui/KeybindingsPage.h"
-#ifdef RYTE_HAS_WEBENGINE
-#include "web/BrowserTab.h"
-#include "web/HtmlPreview.h"
-#include "web/WebEngine.h"
-#endif
-#include "ui/FileAssociationsDialog.h"
-#include "core/FileAssociations.h"
-#include "editor/BinaryNotice.h"
-#include "data/HexEditor.h"
-#include "testing/TestingPanel.h"
-#ifdef RYTE_HAS_SQL
-#include "sql/SqliteViewer.h"
-#endif
-#include "editor/OpenAsNotice.h"
-#include "editor/DiffView.h"
-#ifdef RYTE_HAS_PDF
-#include "pdf/PdfViewer.h"
-#endif
-#ifdef RYTE_HAS_MULTIMEDIA
-#include "media/player/MediaViewer.h"
-#endif
 #include "ui/Toast.h"
-#include "ui/WelcomePage.h"
 
-#include <QApplication>
-#include <QCheckBox>
-#include <QClipboard>
-#include <QCloseEvent>
 #include <QCryptographicHash>
-#include <QDesktopServices>
 #include <QDir>
-#include <QDirIterator>
 #include <QFileDialog>
 #include <QFileInfo>
-#include <QHBoxLayout>
-#include <QInputDialog>
 #include <QLabel>
-#include <QMenuBar>
-#include <QMessageBox>
-#include <QMimeData>
-#include <QPainter>
-#include <QPlainTextEdit>
 #include <QProcess>
-#include <QPushButton>
-#include <QScreen>
-#include <QSaveFile>
 #include <QSettings>
 #include <climits>
 #include <QtConcurrent>
 
 #include "core/Env.h"
-#include "core/InputSource.h"
-#include "core/Keybindings.h"
 #include "core/Settings.h"
 #include "core/Tasks.h"
-#include "core/TextCodec.h"
 #include "python/PythonEnv.h"
-#include <QSplitter>
-#include <QStackedWidget>
-#include <QTabBar>
-#include <QTabWidget>
 #include <QTextBlock>
-#include <QToolButton>
-#include <QVBoxLayout>
 
 #include <algorithm>
 

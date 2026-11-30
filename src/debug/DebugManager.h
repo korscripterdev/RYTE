@@ -130,7 +130,6 @@ private:
 	void wireClient();
 	void sendBreakpoints(const QString &path);
 	void onStopped(const QJsonObject &body);
-	void loadStack();
 	void loadScopes();
 	void loadInlineValues();
 	void endSession();

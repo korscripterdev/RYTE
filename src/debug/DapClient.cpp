@@ -1,5 +1,7 @@
 #include "debug/DapClient.h"
 
+#include "core/ContentLength.h"
+
 #include "core/Env.h"
 
 #include <QJsonDocument>
@@ -83,7 +85,7 @@ void DapClient::stop()
 void DapClient::write(const QJsonObject &message)
 {
 	const QByteArray body = QJsonDocument(message).toJson(QJsonDocument::Compact);
-	const QByteArray frame = "Content-Length: " + QByteArray::number(body.size()) + "\r\n\r\n" + body;
+	const QByteArray frame = ContentLength::frame(body);
 	if (m_process) {
 		m_process->write(frame);
 	} else if (m_socket) {
@@ -118,27 +120,8 @@ void DapClient::respond(int requestSeq, const QString &command, bool success, co
 void DapClient::onData(const QByteArray &data)
 {
 	m_buffer += data;
-	while (true) {
-		const int headerEnd = int(m_buffer.indexOf("\r\n\r\n"));
-		if (headerEnd < 0) {
-			return;
-		}
-		int length = -1;
-		for (const QByteArray &line : m_buffer.left(headerEnd).split('\n')) {
-			const QByteArray trimmed = line.trimmed();
-			if (trimmed.toLower().startsWith("content-length:")) {
-				length = trimmed.mid(15).trimmed().toInt();
-			}
-		}
-		if (length < 0) {
-			m_buffer.remove(0, headerEnd + 4);
-			continue;
-		}
-		if (m_buffer.size() < headerEnd + 4 + length) {
-			return;
-		}
-		const QByteArray body = m_buffer.mid(headerEnd + 4, length);
-		m_buffer.remove(0, headerEnd + 4 + length);
+	QByteArray body;
+	while (ContentLength::take(m_buffer, &body)) {
 		const QJsonDocument doc = QJsonDocument::fromJson(body);
 		if (doc.isObject()) {
 			handle(doc.object());

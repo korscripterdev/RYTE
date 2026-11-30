@@ -19,6 +19,7 @@ endfunction()
 
 ryte_add_test(tst_dataparsers SOURCES
 	${RYTE_SRC}/data/CsvData.cpp
+	${RYTE_SRC}/core/ContentLength.cpp
 	${RYTE_SRC}/data/JsonNode.cpp
 	${RYTE_SRC}/http/HttpRequest.cpp
 	${RYTE_SRC}/git/GitGraphLayout.cpp)

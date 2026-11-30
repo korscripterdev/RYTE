@@ -1,5 +1,7 @@
 #include "lsp/LspClient.h"
 
+#include "core/ContentLength.h"
+
 #include <QCoreApplication>
 #include <QDir>
 #include <QFileInfo>
@@ -186,8 +188,7 @@ void LspClient::shutdown()
 void LspClient::sendMessage(const QJsonObject &message)
 {
 	const QByteArray body = QJsonDocument(message).toJson(QJsonDocument::Compact);
-	m_process.write("Content-Length: " + QByteArray::number(body.size()) + "\r\n\r\n");
-	m_process.write(body);
+	m_process.write(ContentLength::frame(body));
 }
 
 void LspClient::sendNotification(const QString &method, const QJsonValue &params)
@@ -216,27 +217,8 @@ int LspClient::sendRequest(const QString &method, const QJsonValue &params, std:
 void LspClient::onReadyRead()
 {
 	m_buffer += m_process.readAllStandardOutput();
-	while (true) {
-		const int headerEnd = m_buffer.indexOf("\r\n\r\n");
-		if (headerEnd < 0) {
-			return;
-		}
-		int length = -1;
-		for (const QByteArray &line : m_buffer.left(headerEnd).split('\n')) {
-			const QByteArray trimmed = line.trimmed();
-			if (trimmed.toLower().startsWith("content-length:")) {
-				length = trimmed.mid(15).trimmed().toInt();
-			}
-		}
-		if (length < 0) {
-			m_buffer.remove(0, headerEnd + 4);
-			continue;
-		}
-		if (m_buffer.size() < headerEnd + 4 + length) {
-			return;
-		}
-		const QByteArray body = m_buffer.mid(headerEnd + 4, length);
-		m_buffer.remove(0, headerEnd + 4 + length);
+	QByteArray body;
+	while (ContentLength::take(m_buffer, &body)) {
 		const QJsonDocument doc = QJsonDocument::fromJson(body);
 		if (doc.isObject()) {
 			handleMessage(doc.object());

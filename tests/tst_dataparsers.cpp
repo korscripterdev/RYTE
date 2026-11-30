@@ -5,6 +5,8 @@
 
 #include <QJsonDocument>
 #include <QTemporaryDir>
+#include "core/ContentLength.h"
+
 #include <QTest>
 
 class TestDataParsers : public QObject
@@ -12,6 +14,36 @@ class TestDataParsers : public QObject
 	Q_OBJECT
 
 private slots:
+	void contentLengthFramesSplitAndBadHeaders()
+	{
+		// LSP / DAP streams: messages arrive in pieces, several at once, or with a broken header.
+		QByteArray buffer = ContentLength::frame("{\"a\":1}") + ContentLength::frame("{\"b\":2}");
+		const QByteArray first = buffer.left(10);
+		QByteArray stream = first;
+		QByteArray body;
+		QVERIFY(!ContentLength::take(stream, &body)); // header not finished
+		stream += buffer.mid(10);
+		QVERIFY(ContentLength::take(stream, &body));
+		QCOMPARE(body, QByteArray("{\"a\":1}"));
+		QVERIFY(ContentLength::take(stream, &body));
+		QCOMPARE(body, QByteArray("{\"b\":2}"));
+		QVERIFY(stream.isEmpty());
+		// No usable length: that header is dropped and the next message still comes through.
+		stream = "Content-Length: nope\r\n\r\n" + ContentLength::frame("{}");
+		QVERIFY(ContentLength::take(stream, &body));
+		QCOMPARE(body, QByteArray("{}"));
+		stream = "Content-Length: -5\r\n\r\n" + ContentLength::frame("[]");
+		QVERIFY(ContentLength::take(stream, &body));
+		QCOMPARE(body, QByteArray("[]"));
+		// A length past what int holds waits for the bytes instead of overflowing.
+		stream = "Content-Length: 4294967296\r\n\r\n{}";
+		QVERIFY(!ContentLength::take(stream, &body));
+		// Other headers are allowed, in any case.
+		stream = "content-type: x\r\nCONTENT-LENGTH: 2\r\n\r\n{}";
+		QVERIFY(ContentLength::take(stream, &body));
+		QCOMPARE(body, QByteArray("{}"));
+	}
+
 	// ---- CSV -------------------------------------------------------------------------------
 
 	void csvSimple()

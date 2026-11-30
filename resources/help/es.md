@@ -130,6 +130,17 @@ Ctrl+K Ctrl+W cierra todos los editores y Ctrl+K U cierra los guardados. **Ctrl+
 
 El cuadro de búsqueda de la parte superior (*centro de comandos*) también abre la apertura rápida.
 
+## Consola de comandos: todo desde el teclado
+
+- **Ctrl+Alt+;** abre la consola de comandos (*Ver › Consola de comandos*), también sobre un diálogo abierto. Escribe `COMMAND.HELP` para ver los grupos de comandos, `COMMAND.SEARCH "save all"` para buscar uno, **Tab** para completar nombres y argumentos, **↑ ↓** para el historial.
+- Cada comando de menú tiene un nombre: *Archivo › Guardar todo* es `COMMAND.FILE.SAVE_ALL`, *Git: Pull* es `COMMAND.GIT.PULL`. Los nombres no distinguen mayúsculas, y basta con el final del nombre si es único (`COMMAND.SAVE_ALL`). Los argumentos con espacios van entre comillas, y vale `nombre=valor`.
+- **Ctrl+Shift+Alt+;** (o `COMMAND.GUI.INSPECT`) pone un número a todo lo que se puede usar en pantalla. Después `COMMAND.CLICK 12`, `COMMAND.INPUT 23 "texto"`, `COMMAND.SETVALUE 31 75`, `COMMAND.TOGGLE 42`, `COMMAND.FOCUS 5` y `COMMAND.INSPECT 15` actúan sobre ello. Si la pantalla cambió, el número se niega en lugar de tocar otra cosa.
+- Los botones de los diálogos van por su función, no por su texto: `COMMAND.CLICK.OK`, `COMMAND.CLICK.CANCEL`, `COMMAND.CLICK.YES`. `COMMAND.GUICLOSE.CURRENT` cierra el diálogo o la ventana emergente del frente como Cancelar.
+- `COMMAND.CURSOR.MOVE`, `COMMAND.CURSOR.CLICK`, `COMMAND.CURSOR.DRAG` y `COMMAND.CURSOR.SCROLL` mueven un puntero propio dentro de las ventanas de RYTE (nunca en otra parte de la pantalla) para lienzos y vistas. `COMMAND.INPUT.TEXT` y `COMMAND.INPUT.KEY CTRL+S` escriben texto y pulsan teclas.
+- Varias líneas entre `COMMAND.BEGIN` y `COMMAND.END`, o pegadas de una vez, se ejecutan como una macro paso a paso (**Esc** detiene). `COMMAND.MACRO.RECORD nombre` anota lo que ejecutas, menús y atajos incluidos; `MACRO.RUN`, `MACRO.PREVIEW`, `MACRO.DEBUG` y `MACRO.EDIT` lo usan. Las macros conocen `SET`, `$variables`, `REPEAT`, `IF`, `FUNCTION`/`CALL`, `WAIT` y `ON.ERROR CONTINUE`.
+- `COMMAND.ALIAS`, `COMMAND.FAVORITE` y `COMMAND.HISTORY` guardan tus nombres cortos y líneas. *Ayuda › Ayuda de comandos* recorre todos los comandos, y `COMMAND.HELP.EXPORT archivo.md` escribe la referencia completa. `COMMAND.SYSTEM.COVERAGE` informa de hasta dónde llegan los comandos.
+- Los comandos de menú se ejecutan igual que desde el menú, con las mismas preguntas y el mismo Deshacer. El texto escrito y los valores de ajustes no quedan en el historial guardado ni en el registro.
+
 # Explorador
 
 - Haz clic en una carpeta para abrirla —su flecha gira hacia abajo— y otra vez para cerrarla.

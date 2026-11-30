@@ -2726,6 +2726,49 @@ RMS: %2 dBFS
         </message>
     </context>
     <context>
+        <name>CommandConsole</name>
+        <message>
+            <source>Filter the results</source>
+            <translation>Фильтр результатов</translation>
+        </message>
+        <message>
+            <source>Type a command, e.g. COMMAND.HELP (Tab completes, ↑ ↓ history, Esc stops a macro)</source>
+            <translation>Введите команду, например COMMAND.HELP (Tab дополняет, ↑ ↓ история, Esc останавливает макрос)</translation>
+        </message>
+        <message>
+            <source>%1: step %2 of %3 (Esc stops)</source>
+            <translation>%1: шаг %2 из %3 (Esc останавливает)</translation>
+        </message>
+        <message>
+            <source>RYTE Command Console. COMMAND.HELP lists the commands, COMMAND.GUI.INSPECT numbers what is on screen.</source>
+            <translation>Командная консоль RYTE. COMMAND.HELP выводит список команд, COMMAND.GUI.INSPECT нумерует то, что на экране.</translation>
+        </message>
+        <message>
+            <source>Unknown command</source>
+            <translation>Неизвестная команда</translation>
+        </message>
+        <message>
+            <source>Unknown command. Did you mean %1?</source>
+            <translation>Неизвестная команда. Возможно, вы имели в виду %1?</translation>
+        </message>
+        <message>
+            <source>Collecting a block: type COMMAND.END to run it</source>
+            <translation>Собирается блок: введите COMMAND.END, чтобы выполнить его</translation>
+        </message>
+        <message>
+            <source>Block</source>
+            <translation>Блок</translation>
+        </message>
+        <message>
+            <source>Pasted lines</source>
+            <translation>Вставленные строки</translation>
+        </message>
+        <message>
+            <source>Block discarded</source>
+            <translation>Блок отменён</translation>
+        </message>
+    </context>
+    <context>
         <name>CommandPalette</name>
         <message>
             <source>Type ? to see what else you can type here</source>
@@ -2734,6 +2777,1031 @@ RMS: %2 dBFS
         <message>
             <source>Go to line %1</source>
             <translation>Перейти к строке %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>CommandSystem</name>
+        <message>
+            <source>A quote is not closed</source>
+            <translation>Кавычка не закрыта</translation>
+        </message>
+        <message>
+            <source>Line %1: %2</source>
+            <translation>Строка %1: %2</translation>
+        </message>
+        <message>
+            <source>FUNCTION needs a name and can't be inside another block</source>
+            <translation>FUNCTION нужно имя, и её нельзя помещать внутрь другого блока</translation>
+        </message>
+        <message>
+            <source>ELSE without IF</source>
+            <translation>ELSE без IF</translation>
+        </message>
+        <message>
+            <source>END without a block to close</source>
+            <translation>END без блока, который нужно закрыть</translation>
+        </message>
+        <message>
+            <source>This block has no END</source>
+            <translation>У этого блока нет END</translation>
+        </message>
+        <message>
+            <source>More than %1 steps; stopped so it can't run forever</source>
+            <translation>Больше %1 шагов; остановлено, чтобы не работать бесконечно</translation>
+        </message>
+        <message>
+            <source>SET needs a name</source>
+            <translation>SET нужно имя</translation>
+        </message>
+        <message>
+            <source>REPEAT needs a count of 0 or more</source>
+            <translation>REPEAT нужно число от 0 и больше</translation>
+        </message>
+        <message>
+            <source>IF takes "value", "a == b" or "a != b"</source>
+            <translation>IF принимает "значение", "a == b" или "a != b"</translation>
+        </message>
+        <message>
+            <source>No FUNCTION %1</source>
+            <translation>Нет FUNCTION %1</translation>
+        </message>
+        <message>
+            <source>CALL goes more than 64 levels deep</source>
+            <translation>CALL уходит глубже 64 уровней</translation>
+        </message>
+        <message>
+            <source>An alias leads back to itself</source>
+            <translation>Псевдоним ссылается сам на себя</translation>
+        </message>
+        <message>
+            <source>Unknown command %1. COMMAND.SEARCH finds commands by words.</source>
+            <translation>Неизвестная команда %1. COMMAND.SEARCH ищет команды по словам.</translation>
+        </message>
+        <message>
+            <source>Unknown command %1. Did you mean: %2</source>
+            <translation>Неизвестная команда %1. Возможно: %2</translation>
+        </message>
+        <message>
+            <source>%1 needs &lt;%2&gt;. Syntax: %3</source>
+            <translation>%1 требует &lt;%2&gt;. Синтаксис: %3</translation>
+        </message>
+        <message>
+            <source>&lt;%1&gt; is one of: %2</source>
+            <translation>&lt;%1&gt; — одно из: %2</translation>
+        </message>
+        <message>
+            <source>&lt;%1&gt; should be a %2, not "%3"</source>
+            <translation>&lt;%1&gt; должно быть %2, а не "%3"</translation>
+        </message>
+        <message>
+            <source>That command is gone (its extension was turned off)</source>
+            <translation>Этой команды больше нет (её расширение отключено)</translation>
+        </message>
+        <message>
+            <source>%1 is not available right now</source>
+            <translation>%1 сейчас недоступно</translation>
+        </message>
+        <message>
+            <source>Ran COMMAND.%1 (%2)</source>
+            <translation>Выполнено COMMAND.%1 (%2)</translation>
+        </message>
+        <message>
+            <source>A macro is already running; MACRO.CANCEL or Esc stops it</source>
+            <translation>Макрос уже выполняется; MACRO.CANCEL или Esc останавливает его</translation>
+        </message>
+        <message>
+            <source>Nothing to run</source>
+            <translation>Нечего выполнять</translation>
+        </message>
+        <message>
+            <source>Debugging %1: COMMAND.MACRO.NEXT runs the next step: %2</source>
+            <translation>Отладка %1: COMMAND.MACRO.NEXT выполняет следующий шаг: %2</translation>
+        </message>
+        <message>
+            <source>Macro stopped</source>
+            <translation>Макрос остановлен</translation>
+        </message>
+        <message>
+            <source>Waiting %1 ms</source>
+            <translation>Ожидание %1 мс</translation>
+        </message>
+        <message>
+            <source>Stopped at line %1 (COMMAND.ON.ERROR CONTINUE goes on past errors)</source>
+            <translation>Остановлено на строке %1 (COMMAND.ON.ERROR CONTINUE продолжает несмотря на ошибки)</translation>
+        </message>
+        <message>
+            <source>No numbers yet: run COMMAND.GUI.INSPECT first</source>
+            <translation>Номеров ещё нет: сначала выполните COMMAND.GUI.INSPECT</translation>
+        </message>
+        <message>
+            <source>No element %1 (1 to %2)</source>
+            <translation>Нет элемента %1 (от 1 до %2)</translation>
+        </message>
+        <message>
+            <source>Element %1 is no longer on screen; run COMMAND.GUI.INSPECT again</source>
+            <translation>Элемента %1 больше нет на экране; снова выполните COMMAND.GUI.INSPECT</translation>
+        </message>
+        <message>
+            <source>No element "%1" (use a number from GUI.INSPECT or a path from GUI.TREE)</source>
+            <translation>Нет элемента "%1" (укажите номер из GUI.INSPECT или путь из GUI.TREE)</translation>
+        </message>
+        <message>
+            <source>Type: %1%2</source>
+            <translation>Тип: %1%2</translation>
+        </message>
+        <message>
+            <source>Text: %1</source>
+            <translation>Текст: %1</translation>
+        </message>
+        <message>
+            <source>Tooltip: %1</source>
+            <translation>Подсказка: %1</translation>
+        </message>
+        <message>
+            <source>Accessible name: %1</source>
+            <translation>Специальное имя: %1</translation>
+        </message>
+        <message>
+            <source>enabled</source>
+            <translation>включён</translation>
+        </message>
+        <message>
+            <source>disabled</source>
+            <translation>отключён</translation>
+        </message>
+        <message>
+            <source>has focus</source>
+            <translation>в фокусе</translation>
+        </message>
+        <message>
+            <source>checked</source>
+            <translation>отмечен</translation>
+        </message>
+        <message>
+            <source>not checked</source>
+            <translation>не отмечен</translation>
+        </message>
+        <message>
+            <source>value %1 (%2 to %3)</source>
+            <translation>значение %1 (от %2 до %3)</translation>
+        </message>
+        <message>
+            <source>State: %1</source>
+            <translation>Состояние: %1</translation>
+        </message>
+        <message>
+            <source>Place: %1,%2 in the window, %3,%4 on screen, size %5×%6</source>
+            <translation>Положение: %1,%2 в окне, %3,%4 на экране, размер %5×%6</translation>
+        </message>
+        <message>
+            <source>Inside: #%1</source>
+            <translation>Внутри: #%1</translation>
+        </message>
+        <message>
+            <source>Contains: %1</source>
+            <translation>Содержит: %1</translation>
+        </message>
+        <message>
+            <source>Commands: %1</source>
+            <translation>Команды: %1</translation>
+        </message>
+        <message>
+            <source>Same as: COMMAND.%1</source>
+            <translation>То же, что: COMMAND.%1</translation>
+        </message>
+        <message>
+            <source>The pointer is outside RYTE's windows (%1, %2)</source>
+            <translation>Командный указатель вне окон RYTE (%1, %2)</translation>
+        </message>
+        <message>
+            <source>%1 at %2, %3 on %4</source>
+            <translation>%1 в %2, %3 над %4</translation>
+        </message>
+        <message>
+            <source>Command Console</source>
+            <translation>Командная консоль</translation>
+        </message>
+        <message>
+            <source>Commands</source>
+            <translation>Команды</translation>
+        </message>
+        <message>
+            <source>, required</source>
+            <translation>, обязательный</translation>
+        </message>
+        <message>
+            <source>, optional</source>
+            <translation>, необязательный</translation>
+        </message>
+        <message>
+            <source>, default %1</source>
+            <translation>, по умолчанию %1</translation>
+        </message>
+        <message>
+            <source>, one of %1</source>
+            <translation>, одно из %1</translation>
+        </message>
+        <message>
+            <source>Syntax: %1</source>
+            <translation>Синтаксис: %1</translation>
+        </message>
+        <message>
+            <source>Arguments (also as name=value):</source>
+            <translation>Аргументы (можно и как имя=значение):</translation>
+        </message>
+        <message>
+            <source>Examples:</source>
+            <translation>Примеры:</translation>
+        </message>
+        <message>
+            <source>Changes files, settings or documents: %1</source>
+            <translation>Изменяет файлы, настройки или документы: %1</translation>
+        </message>
+        <message>
+            <source>yes</source>
+            <translation>да</translation>
+        </message>
+        <message>
+            <source>no</source>
+            <translation>нет</translation>
+        </message>
+        <message>
+            <source>Undo: %1</source>
+            <translation>Отмена: %1</translation>
+        </message>
+        <message>
+            <source>nothing to undo</source>
+            <translation>нечего отменять</translation>
+        </message>
+        <message>
+            <source>The first argument can also follow a dot: COMMAND.%1.&lt;value&gt;</source>
+            <translation>Первый аргумент можно указать и после точки: COMMAND.%1.&lt;значение&gt;</translation>
+        </message>
+        <message>
+            <source>Related: %1</source>
+            <translation>Связанные: %1</translation>
+        </message>
+        <message>
+            <source>Runs in: every studio, on every system RYTE runs on</source>
+            <translation>Работает: во всех студиях, во всех системах, где работает RYTE</translation>
+        </message>
+        <message>
+            <source>Syntax: COMMAND.%1 (no arguments)</source>
+            <translation>Синтаксис: COMMAND.%1 (без аргументов)</translation>
+        </message>
+        <message>
+            <source>Command id: %1 (keybindings.json)</source>
+            <translation>Идентификатор команды: %1 (keybindings.json)</translation>
+        </message>
+        <message>
+            <source>Menu: %1</source>
+            <translation>Меню: %1</translation>
+        </message>
+        <message>
+            <source>Shortcut: %1</source>
+            <translation>Сочетание клавиш: %1</translation>
+        </message>
+        <message>
+            <source>none (File › Preferences › Keyboard Shortcuts sets one)</source>
+            <translation>нет (назначается в Файл › Параметры › Сочетания клавиш)</translation>
+        </message>
+        <message>
+            <source>Available now: %1</source>
+            <translation>Доступна сейчас: %1</translation>
+        </message>
+        <message>
+            <source>From the extension %1</source>
+            <translation>Из расширения %1</translation>
+        </message>
+        <message>
+            <source>Runs the same action as the menu item, with its own confirmations; in the editor, Undo takes back its edits.</source>
+            <translation>Выполняет то же действие, что и пункт меню, с теми же подтверждениями; в редакторе Отмена возвращает его правки.</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1 is an alias for: %2</source>
+            <translation>COMMAND.%1 — псевдоним для: %2</translation>
+        </message>
+        <message>
+            <source>Made from the command registry by COMMAND.HELP.EXPORT.</source>
+            <translation>Создано из реестра команд командой COMMAND.HELP.EXPORT.</translation>
+        </message>
+        <message>
+            <source>Command Help</source>
+            <translation>Справка по командам</translation>
+        </message>
+        <message>
+            <source>Search commands (↓ moves to the list)</source>
+            <translation>Поиск команд (↓ переходит к списку)</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1 has no help or example</source>
+            <translation>У COMMAND.%1 нет справки или примера</translation>
+        </message>
+        <message>
+            <source>"%1" has the same name as another command (%2); only the first is reachable by name</source>
+            <translation>"%1" называется так же, как другая команда (%2); по имени доступна только первая</translation>
+        </message>
+        <message>
+            <source>The alias %1 points to %2, which doesn't exist</source>
+            <translation>Псевдоним %1 указывает на %2, которого не существует</translation>
+        </message>
+        <message>
+            <source>%1 (%2): focus, keys and pointer only</source>
+            <translation>%1 (%2): только фокус, клавиши и указатель</translation>
+        </message>
+        <message>
+            <source>Explain a command, or an element by its number</source>
+            <translation>Объясняет команду или элемент по его номеру</translation>
+        </message>
+        <message>
+            <source>No command or group %1</source>
+            <translation>Нет команды или группы %1</translation>
+        </message>
+        <message>
+            <source>Write the whole command reference to a Markdown file</source>
+            <translation>Записывает весь справочник команд в файл Markdown</translation>
+        </message>
+        <message>
+            <source>delete the file</source>
+            <translation>удалить файл</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>Не удалось записать %1</translation>
+        </message>
+        <message>
+            <source>Wrote %1</source>
+            <translation>Записано: %1</translation>
+        </message>
+        <message>
+            <source>List the command groups, one group, every command (ALL) or what works now (CURRENT)</source>
+            <translation>Выводит группы команд, одну группу, все команды (ALL) или то, что работает сейчас (CURRENT)</translation>
+        </message>
+        <message>
+            <source>Window: %1</source>
+            <translation>Окно: %1</translation>
+        </message>
+        <message>
+            <source>Focus: %1 %2</source>
+            <translation>Фокус: %1 %2</translation>
+        </message>
+        <message>
+            <source>Dialog buttons: %1</source>
+            <translation>Кнопки диалога: %1</translation>
+        </message>
+        <message>
+            <source>none (COMMAND.GUICLOSE.CURRENT closes it)</source>
+            <translation>нет (COMMAND.GUICLOSE.CURRENT закрывает его)</translation>
+        </message>
+        <message>
+            <source>Find commands by words in their name, menu text (in your language) or help</source>
+            <translation>Ищет команды по словам в названии, тексте меню (на вашем языке) или справке</translation>
+        </message>
+        <message>
+            <source>No command matches</source>
+            <translation>Подходящих команд нет</translation>
+        </message>
+        <message>
+            <source>Number what can be used on screen (CURRENT: only the focused area, ALL: every window, OFF: hide)</source>
+            <translation>Нумерует то, чем можно пользоваться на экране (CURRENT: только область с фокусом, ALL: все окна, OFF: скрыть)</translation>
+        </message>
+        <message>
+            <source>Numbers hidden</source>
+            <translation>Номера скрыты</translation>
+        </message>
+        <message>
+            <source>Registry: %1 names in %2 ms
+Screen scan: %3 elements in %4 ms (only when asked, never per frame)
+Whole help: %5 KB in %6 ms
+Log: %7
+Macros: %8</source>
+            <translation>Реестр: %1 имён за %2 мс
+Просмотр экрана: %3 элементов за %4 мс (только по запросу, никогда в каждом кадре)
+Вся справка: %5 КБ за %6 мс
+Журнал: %7
+Макросы: %8</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 finished (%n step(s))</source>
+            <translation>
+                <numerusform>%1 завершён (%n шаг)</numerusform>
+                <numerusform>%1 завершён (%n шага)</numerusform>
+                <numerusform>%1 завершён (%n шагов)</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n command(s). COMMAND.LIST.&lt;CATEGORY&gt; lists one group, COMMAND.HELP &lt;name&gt; explains one:</source>
+            <translation>
+                <numerusform>%n команда. COMMAND.LIST.&lt;КАТЕГОРИЯ&gt; выводит одну группу, COMMAND.HELP &lt;имя&gt; объясняет одну команду:</numerusform>
+                <numerusform>%n команды. COMMAND.LIST.&lt;КАТЕГОРИЯ&gt; выводит одну группу, COMMAND.HELP &lt;имя&gt; объясняет одну команду:</numerusform>
+                <numerusform>%n команд. COMMAND.LIST.&lt;КАТЕГОРИЯ&gt; выводит одну группу, COMMAND.HELP &lt;имя&gt; объясняет одну команду:</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n menu command(s) can run now (COMMAND.LIST.ALL lists them)</source>
+            <translation>
+                <numerusform>Сейчас можно выполнить %n команду меню (COMMAND.LIST.ALL выводит их)</numerusform>
+                <numerusform>Сейчас можно выполнить %n команды меню (COMMAND.LIST.ALL выводит их)</numerusform>
+                <numerusform>Сейчас можно выполнить %n команд меню (COMMAND.LIST.ALL выводит их)</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n element(s) numbered in %1 ms. COMMAND.GUI.LIST names them, COMMAND.CLICK &lt;number&gt; uses one.</source>
+            <translation>
+                <numerusform>Пронумерован %n элемент за %1 мс. COMMAND.GUI.LIST называет их, COMMAND.CLICK &lt;номер&gt; использует один.</numerusform>
+                <numerusform>Пронумеровано %n элемента за %1 мс. COMMAND.GUI.LIST называет их, COMMAND.CLICK &lt;номер&gt; использует один.</numerusform>
+                <numerusform>Пронумеровано %n элементов за %1 мс. COMMAND.GUI.LIST называет их, COMMAND.CLICK &lt;номер&gt; использует один.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>List the numbered elements with their type and text</source>
+            <translation>Выводит пронумерованные элементы с их типом и текстом</translation>
+        </message>
+        <message>
+            <source>Print the widget tree of the active window (or under an element) with stable paths</source>
+            <translation>Печатает дерево виджетов активного окна (или под элементом) с постоянными путями</translation>
+        </message>
+        <message>
+            <source> (out of view)</source>
+            <translation> (вне видимой области)</translation>
+        </message>
+        <message>
+            <source>Find elements by text, tooltip, accessible name or object name</source>
+            <translation>Ищет элементы по тексту, подсказке, специальному имени или имени объекта</translation>
+        </message>
+        <message>
+            <source>Nothing on screen matches "%1"</source>
+            <translation>На экране нет ничего, что совпадает с "%1"</translation>
+        </message>
+        <message>
+            <source>Outline an element for a moment</source>
+            <translation>Ненадолго обводит элемент</translation>
+        </message>
+        <message>
+            <source>Show an element's type, text, state, place, parent, children and the commands that work on it</source>
+            <translation>Показывает тип, текст, состояние, положение, родителя, дочерние элементы и команды, которые к нему применимы</translation>
+        </message>
+        <message>
+            <source>Press an element, or a dialog's button by its role (OK, CANCEL, YES, NO, SAVE, DISCARD, APPLY, CLOSE…)</source>
+            <translation>Нажимает элемент или кнопку диалога по её роли (OK, CANCEL, YES, NO, SAVE, DISCARD, APPLY, CLOSE…)</translation>
+        </message>
+        <message>
+            <source>Pressed %1</source>
+            <translation>Нажато: %1</translation>
+        </message>
+        <message>
+            <source>No %1 button in the active window</source>
+            <translation>В активном окне нет кнопки %1</translation>
+        </message>
+        <message>
+            <source>No %1 button here. There are: %2</source>
+            <translation>Здесь нет кнопки %1. Есть: %2</translation>
+        </message>
+        <message>
+            <source>That element is disabled</source>
+            <translation>Этот элемент отключён</translation>
+        </message>
+        <message>
+            <source>Clicked</source>
+            <translation>Нажато</translation>
+        </message>
+        <message>
+            <source>Open an element's context menu</source>
+            <translation>Открывает контекстное меню элемента</translation>
+        </message>
+        <message>
+            <source>Context menu requested; GUI.INSPECT numbers its items</source>
+            <translation>Контекстное меню запрошено; GUI.INSPECT нумерует его пункты</translation>
+        </message>
+        <message>
+            <source>Double-click an element (opens items in lists and trees)</source>
+            <translation>Делает двойной щелчок по элементу (открывает пункты списков и деревьев)</translation>
+        </message>
+        <message>
+            <source>Put the keyboard focus on an element, or on EDITOR, CONSOLE, TERMINAL, NEXT or PREVIOUS</source>
+            <translation>Переводит фокус клавиатуры на элемент или на EDITOR, CONSOLE, TERMINAL, NEXT или PREVIOUS</translation>
+        </message>
+        <message>
+            <source>No code editor is open</source>
+            <translation>Ни один редактор кода не открыт</translation>
+        </message>
+        <message>
+            <source>Nothing else can take the focus here</source>
+            <translation>Здесь больше ничто не может получить фокус</translation>
+        </message>
+        <message>
+            <source>That element doesn't take the keyboard focus</source>
+            <translation>Этот элемент не принимает фокус клавиатуры</translation>
+        </message>
+        <message>
+            <source>Type text into an element (a field's text is replaced, a document gets it at the cursor)</source>
+            <translation>Вводит текст в элемент (текст поля заменяется, в документ он вставляется у курсора)</translation>
+        </message>
+        <message>
+            <source>Undo in that field or editor</source>
+            <translation>Отмена в этом поле или редакторе</translation>
+        </message>
+        <message>
+            <source>Set a slider, number, choice, check box, tab, list row, field or splitter (sizes like 300,500)</source>
+            <translation>Задаёт ползунок, число, выбор, флажок, вкладку, строку списка, поле или разделитель (размеры вида 300,500)</translation>
+        </message>
+        <message>
+            <source>Set the old value again</source>
+            <translation>Снова задать старое значение</translation>
+        </message>
+        <message>
+            <source>No tab %1</source>
+            <translation>Нет вкладки %1</translation>
+        </message>
+        <message>
+            <source>Value %1</source>
+            <translation>Значение %1</translation>
+        </message>
+        <message>
+            <source>No choice %1</source>
+            <translation>Нет варианта %1</translation>
+        </message>
+        <message>
+            <source>No row %1</source>
+            <translation>Нет строки %1</translation>
+        </message>
+        <message>
+            <source>This element has no value to set; try INPUT, CLICK or the CURSOR commands</source>
+            <translation>У этого элемента нет значения, которое можно задать; попробуйте INPUT, CLICK или команды CURSOR</translation>
+        </message>
+        <message>
+            <source>Switch a check box, toggle button or checkable menu item</source>
+            <translation>Переключает флажок, кнопку-переключатель или отмечаемый пункт меню</translation>
+        </message>
+        <message>
+            <source>Toggle it again</source>
+            <translation>Переключить ещё раз</translation>
+        </message>
+        <message>
+            <source>That element can't be switched on and off</source>
+            <translation>Этот элемент нельзя включать и выключать</translation>
+        </message>
+        <message>
+            <source>Drag from one element to another with the pointer</source>
+            <translation>Перетаскивает указателем от одного элемента к другому</translation>
+        </message>
+        <message>
+            <source>Whatever undo the target has</source>
+            <translation>Та отмена, что есть у цели</translation>
+        </message>
+        <message>
+            <source>Scroll the focused area (or an element) to the TOP or BOTTOM, or by a page UP or DOWN</source>
+            <translation>Прокручивает область с фокусом (или элемент) в начало (TOP) или в конец (BOTTOM) либо на страницу вверх (UP) или вниз (DOWN)</translation>
+        </message>
+        <message>
+            <source>Nothing scrolls here; FOCUS a list, a document or a panel first</source>
+            <translation>Здесь ничего не прокручивается; сначала FOCUS на список, документ или панель</translation>
+        </message>
+        <message>
+            <source>Scrolled to %1 of %2</source>
+            <translation>Прокручено до %1 из %2</translation>
+        </message>
+        <message>
+            <source>Open a menu (FILE, EDIT, SELECTION, VIEW, GO, RUN, TERMINAL, GIT, TOOLS, HELP), a panel (OUTPUT, PROBLEMS…) or any command by name</source>
+            <translation>Открывает меню (FILE, EDIT, SELECTION, VIEW, GO, RUN, TERMINAL, GIT, TOOLS, HELP), панель (OUTPUT, PROBLEMS…) или любую команду по имени</translation>
+        </message>
+        <message>
+            <source>Menu open: ↑ ↓ choose, Return runs, Esc closes; GUI.INSPECT numbers its items</source>
+            <translation>Меню открыто: ↑ ↓ выбор, Return выполняет, Esc закрывает; GUI.INSPECT нумерует его пункты</translation>
+        </message>
+        <message>
+            <source>Close the CURRENT popup, dialog, window or editor tab, or ALL popups and dialogs (as Cancel)</source>
+            <translation>Закрывает текущее (CURRENT) всплывающее окно, диалог, окно или вкладку редактора либо все (ALL) всплывающие окна и диалоги (как Отмена)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n closed</source>
+            <translation>
+                <numerusform>Закрыт %n</numerusform>
+                <numerusform>Закрыто %n</numerusform>
+                <numerusform>Закрыто %n</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Popup closed</source>
+            <translation>Всплывающее окно закрыто</translation>
+        </message>
+        <message>
+            <source>Dialog closed</source>
+            <translation>Диалог закрыт</translation>
+        </message>
+        <message>
+            <source>Window closed</source>
+            <translation>Окно закрыто</translation>
+        </message>
+        <message>
+            <source>Switch to the CODE, DEV or DESIGNER studio</source>
+            <translation>Переключает на студию CODE, DEV или DESIGNER</translation>
+        </message>
+        <message>
+            <source>Open a folder as the workspace, or a file in an editor</source>
+            <translation>Открывает папку как рабочую область или файл в редакторе</translation>
+        </message>
+        <message>
+            <source>%1 doesn't exist</source>
+            <translation>%1 не существует</translation>
+        </message>
+        <message>
+            <source>Move the cursor of the active editor to a line (and column)</source>
+            <translation>Перемещает курсор активного редактора на строку (и столбец)</translation>
+        </message>
+        <message>
+            <source>Line %1</source>
+            <translation>Строка %1</translation>
+        </message>
+        <message>
+            <source>Print the active editor's file, cursor, selection and whether it has unsaved changes</source>
+            <translation>Печатает файл, курсор, выделение активного редактора и есть ли несохранённые изменения</translation>
+        </message>
+        <message>
+            <source>%1 — line %2, column %3, %4 selected, %5</source>
+            <translation>%1 — строка %2, столбец %3, выделено %4, %5</translation>
+        </message>
+        <message>
+            <source>untitled</source>
+            <translation>без имени</translation>
+        </message>
+        <message>
+            <source>unsaved changes</source>
+            <translation>есть несохранённые изменения</translation>
+        </message>
+        <message>
+            <source>saved</source>
+            <translation>сохранено</translation>
+        </message>
+        <message>
+            <source>Type text where the keyboard focus is (any language)</source>
+            <translation>Вводит текст туда, где фокус клавиатуры (на любом языке)</translation>
+        </message>
+        <message>
+            <source>Nothing has the keyboard focus; FOCUS something first</source>
+            <translation>Ничто не в фокусе клавиатуры; сначала FOCUS на что-нибудь</translation>
+        </message>
+        <message>
+            <source>Press keys: a command's shortcut runs that command, other keys go to the focus (CTRL is ⌘ on a Mac, META the Control key)</source>
+            <translation>Нажимает клавиши: сочетание клавиш команды выполняет её, остальные клавиши идут в фокус (на Mac CTRL — это ⌘, META — клавиша Control)</translation>
+        </message>
+        <message>
+            <source>Whatever the key does</source>
+            <translation>То, что делает клавиша</translation>
+        </message>
+        <message>
+            <source>Not a key: %1</source>
+            <translation>Это не клавиша: %1</translation>
+        </message>
+        <message>
+            <source>Print where the command pointer is: in the window, on screen, which screen and its scale</source>
+            <translation>Печатает, где командный указатель: в окне, на экране, на каком экране и с каким масштабом</translation>
+        </message>
+        <message>
+            <source>%1, %2 in "%3"; %4, %5 on screen %6 (scale %7); over %8</source>
+            <translation>%1, %2 в "%3"; %4, %5 на экране %6 (масштаб %7); над %8</translation>
+        </message>
+        <message>
+            <source>nothing</source>
+            <translation>ничего</translation>
+        </message>
+        <message>
+            <source>Move the command pointer to x y in the active window (space=screen for screen points), or into an element: &lt;element&gt; x y</source>
+            <translation>Перемещает командный указатель в x y активного окна (space=screen для точек экрана) или внутрь элемента: &lt;элемент&gt; x y</translation>
+        </message>
+        <message>
+            <source>%1, %2 is outside RYTE's windows</source>
+            <translation>%1, %2 вне окон RYTE</translation>
+        </message>
+        <message>
+            <source>Move the command pointer by dx dy</source>
+            <translation>Сдвигает командный указатель на dx dy</translation>
+        </message>
+        <message>
+            <source>Click at the command pointer</source>
+            <translation>Щелчок в месте командного указателя</translation>
+        </message>
+        <message>
+            <source>Double-click at the command pointer</source>
+            <translation>Двойной щелчок в месте командного указателя</translation>
+        </message>
+        <message>
+            <source>Triple-click at the command pointer (selects a line in text)</source>
+            <translation>Тройной щелчок в месте командного указателя (выделяет строку текста)</translation>
+        </message>
+        <message>
+            <source>Hold a mouse button down at the command pointer (CURSOR.MOVE then drags)</source>
+            <translation>Удерживает кнопку мыши в месте командного указателя (затем CURSOR.MOVE перетаскивает)</translation>
+        </message>
+        <message>
+            <source>Let go of a mouse button</source>
+            <translation>Отпускает кнопку мыши</translation>
+        </message>
+        <message>
+            <source>Press at x1 y1, move in steps and let go at x2 y2 (canvas strokes, selections, sliders)</source>
+            <translation>Нажимает в x1 y1, движется по шагам и отпускает в x2 y2 (штрихи на холсте, выделения, ползунки)</translation>
+        </message>
+        <message>
+            <source>The start is outside RYTE's windows</source>
+            <translation>Начало вне окон RYTE</translation>
+        </message>
+        <message>
+            <source>Dragged %1,%2 → %3,%4</source>
+            <translation>Перетащено %1,%2 → %3,%4</translation>
+        </message>
+        <message>
+            <source>Turn the wheel at the command pointer</source>
+            <translation>Вращает колесо в месте командного указателя</translation>
+        </message>
+        <message>
+            <source>Rest the command pointer where it is (shows the tooltip)</source>
+            <translation>Оставляет командный указатель на месте (показывает подсказку)</translation>
+        </message>
+        <message>
+            <source>Print a setting's value, default and allowed values</source>
+            <translation>Печатает значение настройки, значение по умолчанию и допустимые значения</translation>
+        </message>
+        <message>
+            <source>No setting %1 (Tab completes setting names)</source>
+            <translation>Нет настройки %1 (Tab дополняет имена настроек)</translation>
+        </message>
+        <message>
+            <source>; one of %1</source>
+            <translation>; одно из %1</translation>
+        </message>
+        <message>
+            <source>Change a setting (checked against its type and allowed values)</source>
+            <translation>Изменяет настройку (проверяется её тип и допустимые значения)</translation>
+        </message>
+        <message>
+            <source>COMMAND.SETTING.RESET, or SET the old value shown</source>
+            <translation>COMMAND.SETTING.RESET или SET с показанным старым значением</translation>
+        </message>
+        <message>
+            <source>%1 takes a number from %2 to %3</source>
+            <translation>%1 принимает число от %2 до %3</translation>
+        </message>
+        <message>
+            <source>%1 is one of: %2</source>
+            <translation>%1 — одно из: %2</translation>
+        </message>
+        <message>
+            <source>%1 takes JSON, like ["a", "b"]</source>
+            <translation>%1 принимает JSON, например ["a", "b"]</translation>
+        </message>
+        <message>
+            <source>%1: %2 → %3</source>
+            <translation>%1: %2 → %3</translation>
+        </message>
+        <message>
+            <source>Put a setting back to its default</source>
+            <translation>Возвращает настройке значение по умолчанию</translation>
+        </message>
+        <message>
+            <source>SET the old value again</source>
+            <translation>Снова SET со старым значением</translation>
+        </message>
+        <message>
+            <source>%1 is back to its default</source>
+            <translation>%1 снова по умолчанию</translation>
+        </message>
+        <message>
+            <source>List settings whose key contains the text</source>
+            <translation>Выводит настройки, ключ которых содержит текст</translation>
+        </message>
+        <message>
+            <source>OPEN the console in the panel, in its own WINDOW or FULLSCREEN, CLOSE it, or CLEAR its results</source>
+            <translation>Открывает (OPEN) консоль в панели, в отдельном окне (WINDOW) или на весь экран (FULLSCREEN), закрывает её (CLOSE) или очищает результаты (CLEAR)</translation>
+        </message>
+        <message>
+            <source>Show the last commands (CLEAR forgets them)</source>
+            <translation>Показывает последние команды (CLEAR забывает их)</translation>
+        </message>
+        <message>
+            <source>History cleared</source>
+            <translation>История очищена</translation>
+        </message>
+        <message>
+            <source>Give a command line a short name of your own (no line: show it; LIST: all of them)</source>
+            <translation>Даёт командной строке своё короткое имя (без строки: показать; LIST: все)</translation>
+        </message>
+        <message>
+            <source>COMMAND.ALIAS.REMOVE</source>
+            <translation>COMMAND.ALIAS.REMOVE</translation>
+        </message>
+        <message>
+            <source>No alias %1</source>
+            <translation>Нет псевдонима %1</translation>
+        </message>
+        <message>
+            <source>An alias name uses letters, digits, _ and .</source>
+            <translation>В имени псевдонима используются буквы, цифры, _ и .</translation>
+        </message>
+        <message>
+            <source>%1 is already a command; an alias can't hide it</source>
+            <translation>%1 уже команда; псевдоним не может её скрыть</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1 = %2</source>
+            <translation>COMMAND.%1 = %2</translation>
+        </message>
+        <message>
+            <source>Forget an alias</source>
+            <translation>Забывает псевдоним</translation>
+        </message>
+        <message>
+            <source>Make the alias again</source>
+            <translation>Создать псевдоним заново</translation>
+        </message>
+        <message>
+            <source>Keep command lines at hand: ADD (the last one, or a line), LIST, RUN &lt;number&gt;, REMOVE &lt;number&gt;</source>
+            <translation>Держит командные строки под рукой: ADD (последнюю или строку), LIST, RUN &lt;номер&gt;, REMOVE &lt;номер&gt;</translation>
+        </message>
+        <message>
+            <source>Nothing to add yet</source>
+            <translation>Пока нечего добавить</translation>
+        </message>
+        <message>
+            <source>Favorite %1: %2</source>
+            <translation>Избранное %1: %2</translation>
+        </message>
+        <message>
+            <source>No favorite %1</source>
+            <translation>Нет избранного %1</translation>
+        </message>
+        <message>
+            <source>No favorites; COMMAND.FAVORITE ADD keeps the last command</source>
+            <translation>Избранного нет; COMMAND.FAVORITE ADD сохраняет последнюю команду</translation>
+        </message>
+        <message>
+            <source>Print text (handy in macros)</source>
+            <translation>Печатает текст (удобно в макросах)</translation>
+        </message>
+        <message>
+            <source>In a macro: wait before the next step</source>
+            <translation>В макросе: ждёт перед следующим шагом</translation>
+        </message>
+        <message>
+            <source>WAIT only pauses a macro between steps</source>
+            <translation>WAIT делает паузу только между шагами макроса</translation>
+        </message>
+        <message>
+            <source>In a macro: STOP at the first failed step (the default) or CONTINUE past failures</source>
+            <translation>В макросе: остановиться (STOP) на первом неудачном шаге (по умолчанию) или продолжать (CONTINUE) несмотря на ошибки</translation>
+        </message>
+        <message>
+            <source>ON.ERROR applies inside a macro</source>
+            <translation>ON.ERROR действует внутри макроса</translation>
+        </message>
+        <message>
+            <source>Start writing down the commands you run, from here and from menus, toolbars and shortcuts</source>
+            <translation>Начинает записывать выполняемые команды — отсюда, а также из меню, панелей инструментов и сочетаний клавиш</translation>
+        </message>
+        <message>
+            <source>Recording %1; COMMAND.MACRO.STOP saves it</source>
+            <translation>Запись %1; COMMAND.MACRO.STOP сохраняет её</translation>
+        </message>
+        <message>
+            <source>Stop recording and save the macro</source>
+            <translation>Останавливает запись и сохраняет макрос</translation>
+        </message>
+        <message>
+            <source>COMMAND.MACRO.DELETE</source>
+            <translation>COMMAND.MACRO.DELETE</translation>
+        </message>
+        <message>
+            <source>Not recording</source>
+            <translation>Запись не идёт</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved %1 (%n step(s)): %2</source>
+            <translation>
+                <numerusform>Сохранено %1 (%n шаг): %2</numerusform>
+                <numerusform>Сохранено %1 (%n шага): %2</numerusform>
+                <numerusform>Сохранено %1 (%n шагов): %2</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n step(s):</source>
+            <translation>
+                <numerusform>%n шаг:</numerusform>
+                <numerusform>%n шага:</numerusform>
+                <numerusform>%n шагов:</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Run a saved macro (or a .rcs file by path), a step at a time; Esc stops it</source>
+            <translation>Выполняет сохранённый макрос (или файл .rcs по пути) по шагу за раз; Esc останавливает</translation>
+        </message>
+        <message>
+            <source>%1 = %2 (%3; default %4%5)
+%6</source>
+            <translation>%1 = %2 (%3; по умолчанию %4%5)
+%6</translation>
+        </message>
+        <message>
+            <source>Undo each step where it has one</source>
+            <translation>Отмена каждого шага, если она есть</translation>
+        </message>
+        <message>
+            <source>No macro %1 (COMMAND.MACRO.LIST)</source>
+            <translation>Нет макроса %1 (COMMAND.MACRO.LIST)</translation>
+        </message>
+        <message>
+            <source>Run a macro one step at a time: MACRO.NEXT runs each step</source>
+            <translation>Выполняет макрос по одному шагу: MACRO.NEXT выполняет каждый шаг</translation>
+        </message>
+        <message>
+            <source>Run the next step of the macro being debugged</source>
+            <translation>Выполняет следующий шаг отлаживаемого макроса</translation>
+        </message>
+        <message>
+            <source>No macro is running</source>
+            <translation>Ни один макрос не выполняется</translation>
+        </message>
+        <message>
+            <source>Show every step a macro would run, with its variables, loops and calls worked out, without running it</source>
+            <translation>Показывает каждый шаг, который выполнил бы макрос, с раскрытыми переменными, циклами и вызовами, не выполняя его</translation>
+        </message>
+        <message>
+            <source>   ← unknown command</source>
+            <translation>   ← неизвестная команда</translation>
+        </message>
+        <message>
+            <source>List the saved macros</source>
+            <translation>Выводит сохранённые макросы</translation>
+        </message>
+        <message>
+            <source>No macros yet; COMMAND.MACRO.RECORD &lt;name&gt; starts one. They live in %1</source>
+            <translation>Макросов пока нет; COMMAND.MACRO.RECORD &lt;имя&gt; начинает новый. Они хранятся в %1</translation>
+        </message>
+        <message>
+            <source>Open a macro in an editor (a new one starts empty)</source>
+            <translation>Открывает макрос в редакторе (новый начинается пустым)</translation>
+        </message>
+        <message>
+            <source>Undo in the editor</source>
+            <translation>Отмена в редакторе</translation>
+        </message>
+        <message>
+            <source>Move a saved macro to the trash</source>
+            <translation>Перемещает сохранённый макрос в корзину</translation>
+        </message>
+        <message>
+            <source>Take it back out of the trash</source>
+            <translation>Достать его из корзины</translation>
+        </message>
+        <message>
+            <source>Moved to the trash</source>
+            <translation>Перемещено в корзину</translation>
+        </message>
+        <message>
+            <source>Could not move %1 to the trash</source>
+            <translation>Не удалось переместить %1 в корзину</translation>
+        </message>
+        <message>
+            <source>Stop the running macro after its current step</source>
+            <translation>Останавливает выполняемый макрос после текущего шага</translation>
+        </message>
+        <message>
+            <source>Report how much of the screen and of RYTE's features commands reach (GUI, FEATURES or MISSING)</source>
+            <translation>Сообщает, какую часть экрана и функций RYTE охватывают команды (GUI, FEATURES или MISSING)</translation>
+        </message>
+        <message>
+            <source>Features: %1 menu commands and %2 built-in commands, %3 with help (%4%), %5 names taken twice</source>
+            <translation>Функции: %1 команд меню и %2 встроенных команд, %3 со справкой (%4%), %5 повторяющихся имён</translation>
+        </message>
+        <message>
+            <source>Screen: %1 elements in the open windows; %2 (%3%) have typed commands (CLICK, INPUT, SETVALUE, TOGGLE), %4 take the Tab key, %5 only focus, keys and the pointer</source>
+            <translation>Экран: %1 элементов в открытых окнах; у %2 (%3%) есть собственные команды (CLICK, INPUT, SETVALUE, TOGGLE), %4 принимают клавишу Tab, %5 — только фокус, клавиши и указатель</translation>
+        </message>
+        <message>
+            <source>Nothing missing</source>
+            <translation>Ничего не упущено</translation>
+        </message>
+        <message>
+            <source>Check the registry: every command named once, with help, an example and valid arguments, aliases pointing somewhere</source>
+            <translation>Проверяет реестр: у каждой команды одно имя, есть справка, пример и правильные аргументы, псевдонимы указывают на существующее</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1 is defined twice</source>
+            <translation>COMMAND.%1 определена дважды</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1: a required argument comes after an optional one</source>
+            <translation>COMMAND.%1: обязательный аргумент идёт после необязательного</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1: &lt;%2&gt; has no choices</source>
+            <translation>COMMAND.%1: у &lt;%2&gt; нет вариантов</translation>
+        </message>
+        <message>
+            <source>The registry is valid: %1 commands</source>
+            <translation>Реестр в порядке: %1 команд</translation>
+        </message>
+        <message>
+            <source>Time the registry, the screen scan and the help, and show where the log and macros are</source>
+            <translation>Измеряет время реестра, просмотра экрана и справки и показывает, где журнал и макросы</translation>
         </message>
     </context>
     <context>
@@ -15655,6 +16723,30 @@ Max: %4</source>
         <message>
             <source>Could not compress %1: %2</source>
             <translation>Не удалось сжать %1: %2</translation>
+        </message>
+        <message>
+            <source>Commands</source>
+            <translation>Команды</translation>
+        </message>
+        <message>
+            <source>Command Console</source>
+            <translation>Командная консоль</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+;</source>
+            <translation>Ctrl+Alt+;</translation>
+        </message>
+        <message>
+            <source>Inspect GUI Elements</source>
+            <translation>Пронумеровать элементы интерфейса</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+Alt+;</source>
+            <translation>Ctrl+Shift+Alt+;</translation>
+        </message>
+        <message>
+            <source>Command Help</source>
+            <translation>Справка по командам</translation>
         </message>
     </context>
     <context>

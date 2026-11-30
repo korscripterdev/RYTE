@@ -2696,6 +2696,49 @@ DC 오프셋: %4 %
         </message>
     </context>
     <context>
+        <name>CommandConsole</name>
+        <message>
+            <source>Filter the results</source>
+            <translation>결과 걸러 보기</translation>
+        </message>
+        <message>
+            <source>Type a command, e.g. COMMAND.HELP (Tab completes, ↑ ↓ history, Esc stops a macro)</source>
+            <translation>명령을 입력하세요. 예: COMMAND.HELP (Tab 자동 완성, ↑ ↓ 기록, Esc 매크로 중지)</translation>
+        </message>
+        <message>
+            <source>%1: step %2 of %3 (Esc stops)</source>
+            <translation>%1: %3단계 중 %2단계 (Esc로 중지)</translation>
+        </message>
+        <message>
+            <source>RYTE Command Console. COMMAND.HELP lists the commands, COMMAND.GUI.INSPECT numbers what is on screen.</source>
+            <translation>RYTE 명령 콘솔입니다. COMMAND.HELP는 명령 목록을, COMMAND.GUI.INSPECT는 화면 요소 번호를 보여 줍니다.</translation>
+        </message>
+        <message>
+            <source>Unknown command</source>
+            <translation>알 수 없는 명령</translation>
+        </message>
+        <message>
+            <source>Unknown command. Did you mean %1?</source>
+            <translation>알 수 없는 명령입니다. %1을(를) 찾으셨나요?</translation>
+        </message>
+        <message>
+            <source>Collecting a block: type COMMAND.END to run it</source>
+            <translation>블록을 모으는 중: COMMAND.END를 입력하면 실행합니다</translation>
+        </message>
+        <message>
+            <source>Block</source>
+            <translation>블록</translation>
+        </message>
+        <message>
+            <source>Pasted lines</source>
+            <translation>붙여 넣은 줄</translation>
+        </message>
+        <message>
+            <source>Block discarded</source>
+            <translation>블록을 버렸습니다</translation>
+        </message>
+    </context>
+    <context>
         <name>CommandPalette</name>
         <message>
             <source>Type ? to see what else you can type here</source>
@@ -2704,6 +2747,1017 @@ DC 오프셋: %4 %
         <message>
             <source>Go to line %1</source>
             <translation>%1번 줄로 이동</translation>
+        </message>
+    </context>
+    <context>
+        <name>CommandSystem</name>
+        <message>
+            <source>A quote is not closed</source>
+            <translation>따옴표가 닫히지 않았습니다</translation>
+        </message>
+        <message>
+            <source>Line %1: %2</source>
+            <translation>%1번 줄: %2</translation>
+        </message>
+        <message>
+            <source>FUNCTION needs a name and can't be inside another block</source>
+            <translation>FUNCTION에는 이름이 필요하고 다른 블록 안에 둘 수 없습니다</translation>
+        </message>
+        <message>
+            <source>ELSE without IF</source>
+            <translation>IF 없는 ELSE</translation>
+        </message>
+        <message>
+            <source>END without a block to close</source>
+            <translation>닫을 블록이 없는 END</translation>
+        </message>
+        <message>
+            <source>This block has no END</source>
+            <translation>이 블록에 END가 없습니다</translation>
+        </message>
+        <message>
+            <source>More than %1 steps; stopped so it can't run forever</source>
+            <translation>%1단계를 넘었습니다. 끝없이 돌지 않도록 멈췄습니다</translation>
+        </message>
+        <message>
+            <source>SET needs a name</source>
+            <translation>SET에는 이름이 필요합니다</translation>
+        </message>
+        <message>
+            <source>REPEAT needs a count of 0 or more</source>
+            <translation>REPEAT에는 0 이상의 횟수가 필요합니다</translation>
+        </message>
+        <message>
+            <source>IF takes "value", "a == b" or "a != b"</source>
+            <translation>IF는 "값", "a == b", "a != b" 중 하나를 받습니다</translation>
+        </message>
+        <message>
+            <source>No FUNCTION %1</source>
+            <translation>FUNCTION %1이(가) 없습니다</translation>
+        </message>
+        <message>
+            <source>CALL goes more than 64 levels deep</source>
+            <translation>CALL이 64단계보다 깊어졌습니다</translation>
+        </message>
+        <message>
+            <source>An alias leads back to itself</source>
+            <translation>별칭이 자기 자신으로 돌아옵니다</translation>
+        </message>
+        <message>
+            <source>Unknown command %1. COMMAND.SEARCH finds commands by words.</source>
+            <translation>알 수 없는 명령 %1입니다. COMMAND.SEARCH로 낱말을 넣어 찾을 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Unknown command %1. Did you mean: %2</source>
+            <translation>알 수 없는 명령 %1입니다. 혹시: %2</translation>
+        </message>
+        <message>
+            <source>%1 needs &lt;%2&gt;. Syntax: %3</source>
+            <translation>%1에는 &lt;%2&gt;이(가) 필요합니다. 문법: %3</translation>
+        </message>
+        <message>
+            <source>&lt;%1&gt; is one of: %2</source>
+            <translation>&lt;%1&gt;은(는) 다음 중 하나입니다: %2</translation>
+        </message>
+        <message>
+            <source>&lt;%1&gt; should be a %2, not "%3"</source>
+            <translation>&lt;%1&gt;은(는) %2이어야 합니다. "%3"은(는) 안 됩니다</translation>
+        </message>
+        <message>
+            <source>That command is gone (its extension was turned off)</source>
+            <translation>그 명령이 없어졌습니다(확장이 꺼졌습니다)</translation>
+        </message>
+        <message>
+            <source>%1 is not available right now</source>
+            <translation>지금은 %1을(를) 쓸 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Ran COMMAND.%1 (%2)</source>
+            <translation>COMMAND.%1 실행함 (%2)</translation>
+        </message>
+        <message>
+            <source>A macro is already running; MACRO.CANCEL or Esc stops it</source>
+            <translation>이미 매크로가 실행 중입니다. MACRO.CANCEL이나 Esc로 멈출 수 있습니다</translation>
+        </message>
+        <message>
+            <source>Nothing to run</source>
+            <translation>실행할 것이 없습니다</translation>
+        </message>
+        <message>
+            <source>Debugging %1: COMMAND.MACRO.NEXT runs the next step: %2</source>
+            <translation>%1 디버깅 중: COMMAND.MACRO.NEXT가 다음 단계를 실행합니다: %2</translation>
+        </message>
+        <message>
+            <source>Macro stopped</source>
+            <translation>매크로를 멈췄습니다</translation>
+        </message>
+        <message>
+            <source>Waiting %1 ms</source>
+            <translation>%1ms 기다리는 중</translation>
+        </message>
+        <message>
+            <source>Stopped at line %1 (COMMAND.ON.ERROR CONTINUE goes on past errors)</source>
+            <translation>%1번 줄에서 멈췄습니다(COMMAND.ON.ERROR CONTINUE면 오류가 나도 계속합니다)</translation>
+        </message>
+        <message>
+            <source>No numbers yet: run COMMAND.GUI.INSPECT first</source>
+            <translation>아직 번호가 없습니다. 먼저 COMMAND.GUI.INSPECT를 실행하세요</translation>
+        </message>
+        <message>
+            <source>No element %1 (1 to %2)</source>
+            <translation>요소 %1이(가) 없습니다(1부터 %2까지)</translation>
+        </message>
+        <message>
+            <source>Element %1 is no longer on screen; run COMMAND.GUI.INSPECT again</source>
+            <translation>요소 %1이(가) 더 이상 화면에 없습니다. COMMAND.GUI.INSPECT를 다시 실행하세요</translation>
+        </message>
+        <message>
+            <source>No element "%1" (use a number from GUI.INSPECT or a path from GUI.TREE)</source>
+            <translation>요소 "%1"이(가) 없습니다(GUI.INSPECT의 번호나 GUI.TREE의 경로를 쓰세요)</translation>
+        </message>
+        <message>
+            <source>Type: %1%2</source>
+            <translation>종류: %1%2</translation>
+        </message>
+        <message>
+            <source>Text: %1</source>
+            <translation>텍스트: %1</translation>
+        </message>
+        <message>
+            <source>Tooltip: %1</source>
+            <translation>도움말 풍선: %1</translation>
+        </message>
+        <message>
+            <source>Accessible name: %1</source>
+            <translation>접근성 이름: %1</translation>
+        </message>
+        <message>
+            <source>enabled</source>
+            <translation>사용 가능</translation>
+        </message>
+        <message>
+            <source>disabled</source>
+            <translation>사용 불가</translation>
+        </message>
+        <message>
+            <source>has focus</source>
+            <translation>포커스 있음</translation>
+        </message>
+        <message>
+            <source>checked</source>
+            <translation>선택됨</translation>
+        </message>
+        <message>
+            <source>not checked</source>
+            <translation>선택 안 됨</translation>
+        </message>
+        <message>
+            <source>value %1 (%2 to %3)</source>
+            <translation>값 %1(%2~%3)</translation>
+        </message>
+        <message>
+            <source>State: %1</source>
+            <translation>상태: %1</translation>
+        </message>
+        <message>
+            <source>Place: %1,%2 in the window, %3,%4 on screen, size %5×%6</source>
+            <translation>위치: 창 안 %1,%2, 화면 %3,%4, 크기 %5×%6</translation>
+        </message>
+        <message>
+            <source>Inside: #%1</source>
+            <translation>들어 있는 곳: #%1</translation>
+        </message>
+        <message>
+            <source>Contains: %1</source>
+            <translation>포함: %1</translation>
+        </message>
+        <message>
+            <source>Commands: %1</source>
+            <translation>쓸 수 있는 명령: %1</translation>
+        </message>
+        <message>
+            <source>Same as: COMMAND.%1</source>
+            <translation>같은 명령: COMMAND.%1</translation>
+        </message>
+        <message>
+            <source>The pointer is outside RYTE's windows (%1, %2)</source>
+            <translation>명령 포인터가 RYTE 창 밖에 있습니다(%1, %2)</translation>
+        </message>
+        <message>
+            <source>%1 at %2, %3 on %4</source>
+            <translation>%2, %3에서 %1 (%4 위)</translation>
+        </message>
+        <message>
+            <source>Command Console</source>
+            <translation>명령 콘솔</translation>
+        </message>
+        <message>
+            <source>Commands</source>
+            <translation>명령</translation>
+        </message>
+        <message>
+            <source>, required</source>
+            <translation>, 필수</translation>
+        </message>
+        <message>
+            <source>, optional</source>
+            <translation>, 선택</translation>
+        </message>
+        <message>
+            <source>, default %1</source>
+            <translation>, 기본값 %1</translation>
+        </message>
+        <message>
+            <source>, one of %1</source>
+            <translation>, 값: %1</translation>
+        </message>
+        <message>
+            <source>Syntax: %1</source>
+            <translation>문법: %1</translation>
+        </message>
+        <message>
+            <source>Arguments (also as name=value):</source>
+            <translation>인수(이름=값 형식도 됩니다):</translation>
+        </message>
+        <message>
+            <source>Examples:</source>
+            <translation>예:</translation>
+        </message>
+        <message>
+            <source>Changes files, settings or documents: %1</source>
+            <translation>파일, 설정, 문서를 바꿈: %1</translation>
+        </message>
+        <message>
+            <source>yes</source>
+            <translation>예</translation>
+        </message>
+        <message>
+            <source>no</source>
+            <translation>아니요</translation>
+        </message>
+        <message>
+            <source>Undo: %1</source>
+            <translation>실행 취소: %1</translation>
+        </message>
+        <message>
+            <source>nothing to undo</source>
+            <translation>되돌릴 것 없음</translation>
+        </message>
+        <message>
+            <source>The first argument can also follow a dot: COMMAND.%1.&lt;value&gt;</source>
+            <translation>첫 인수는 점 뒤에 붙여도 됩니다: COMMAND.%1.&lt;값&gt;</translation>
+        </message>
+        <message>
+            <source>Related: %1</source>
+            <translation>관련 명령: %1</translation>
+        </message>
+        <message>
+            <source>Runs in: every studio, on every system RYTE runs on</source>
+            <translation>실행 범위: 모든 스튜디오, RYTE가 도는 모든 시스템</translation>
+        </message>
+        <message>
+            <source>Syntax: COMMAND.%1 (no arguments)</source>
+            <translation>문법: COMMAND.%1 (인수 없음)</translation>
+        </message>
+        <message>
+            <source>Command id: %1 (keybindings.json)</source>
+            <translation>명령 ID: %1 (keybindings.json)</translation>
+        </message>
+        <message>
+            <source>Menu: %1</source>
+            <translation>메뉴: %1</translation>
+        </message>
+        <message>
+            <source>Shortcut: %1</source>
+            <translation>단축키: %1</translation>
+        </message>
+        <message>
+            <source>none (File › Preferences › Keyboard Shortcuts sets one)</source>
+            <translation>없음(파일 › 기본 설정 › 단축키에서 정할 수 있습니다)</translation>
+        </message>
+        <message>
+            <source>Available now: %1</source>
+            <translation>지금 사용 가능: %1</translation>
+        </message>
+        <message>
+            <source>From the extension %1</source>
+            <translation>확장 %1에서 옴</translation>
+        </message>
+        <message>
+            <source>Runs the same action as the menu item, with its own confirmations; in the editor, Undo takes back its edits.</source>
+            <translation>메뉴 항목과 같은 동작을 같은 확인 절차로 실행합니다. 편집기에서는 실행 취소로 그 편집을 되돌릴 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1 is an alias for: %2</source>
+            <translation>COMMAND.%1은(는) 다음의 별칭입니다: %2</translation>
+        </message>
+        <message>
+            <source>Made from the command registry by COMMAND.HELP.EXPORT.</source>
+            <translation>COMMAND.HELP.EXPORT가 명령 레지스트리에서 만들었습니다.</translation>
+        </message>
+        <message>
+            <source>Command Help</source>
+            <translation>명령 도움말</translation>
+        </message>
+        <message>
+            <source>Search commands (↓ moves to the list)</source>
+            <translation>명령 검색 (↓로 목록으로 이동)</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1 has no help or example</source>
+            <translation>COMMAND.%1에 도움말이나 예가 없습니다</translation>
+        </message>
+        <message>
+            <source>"%1" has the same name as another command (%2); only the first is reachable by name</source>
+            <translation>"%1"이(가) 다른 명령과 이름이 같습니다(%2). 이름으로는 첫 번째 것만 부를 수 있습니다</translation>
+        </message>
+        <message>
+            <source>The alias %1 points to %2, which doesn't exist</source>
+            <translation>별칭 %1이(가) 가리키는 %2이(가) 없습니다</translation>
+        </message>
+        <message>
+            <source>%1 (%2): focus, keys and pointer only</source>
+            <translation>%1 (%2): 포커스, 키, 포인터로만 조작</translation>
+        </message>
+        <message>
+            <source>Explain a command, or an element by its number</source>
+            <translation>명령 하나를 설명하거나, 번호로 요소 하나를 설명합니다</translation>
+        </message>
+        <message>
+            <source>No command or group %1</source>
+            <translation>명령이나 그룹 %1이(가) 없습니다</translation>
+        </message>
+        <message>
+            <source>Write the whole command reference to a Markdown file</source>
+            <translation>명령 전체 설명서를 Markdown 파일로 씁니다</translation>
+        </message>
+        <message>
+            <source>delete the file</source>
+            <translation>파일 삭제</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>%1을(를) 쓸 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Wrote %1</source>
+            <translation>%1을(를) 썼습니다</translation>
+        </message>
+        <message>
+            <source>List the command groups, one group, every command (ALL) or what works now (CURRENT)</source>
+            <translation>명령 그룹 목록, 그룹 하나, 모든 명령(ALL), 지금 되는 것(CURRENT)을 보여 줍니다</translation>
+        </message>
+        <message>
+            <source>Window: %1</source>
+            <translation>창: %1</translation>
+        </message>
+        <message>
+            <source>Focus: %1 %2</source>
+            <translation>포커스: %1 %2</translation>
+        </message>
+        <message>
+            <source>Dialog buttons: %1</source>
+            <translation>대화 상자 버튼: %1</translation>
+        </message>
+        <message>
+            <source>none (COMMAND.GUICLOSE.CURRENT closes it)</source>
+            <translation>없음(COMMAND.GUICLOSE.CURRENT로 닫을 수 있습니다)</translation>
+        </message>
+        <message>
+            <source>Find commands by words in their name, menu text (in your language) or help</source>
+            <translation>이름, 메뉴 글자(사용 중인 언어), 도움말의 낱말로 명령을 찾습니다</translation>
+        </message>
+        <message>
+            <source>No command matches</source>
+            <translation>맞는 명령이 없습니다</translation>
+        </message>
+        <message>
+            <source>Number what can be used on screen (CURRENT: only the focused area, ALL: every window, OFF: hide)</source>
+            <translation>화면에서 쓸 수 있는 것에 번호를 붙입니다(CURRENT: 포커스 있는 영역만, ALL: 모든 창, OFF: 숨기기)</translation>
+        </message>
+        <message>
+            <source>Numbers hidden</source>
+            <translation>번호를 숨겼습니다</translation>
+        </message>
+        <message>
+            <source>Registry: %1 names in %2 ms
+Screen scan: %3 elements in %4 ms (only when asked, never per frame)
+Whole help: %5 KB in %6 ms
+Log: %7
+Macros: %8</source>
+            <translation>레지스트리: 이름 %1개, %2ms
+화면 훑기: 요소 %3개, %4ms (요청할 때만, 매 프레임 아님)
+전체 도움말: %5KB, %6ms
+기록: %7
+매크로: %8</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 finished (%n step(s))</source>
+            <translation>
+                <numerusform>%1 끝남(%n단계)</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n command(s). COMMAND.LIST.&lt;CATEGORY&gt; lists one group, COMMAND.HELP &lt;name&gt; explains one:</source>
+            <translation>
+                <numerusform>명령 %n개. COMMAND.LIST.&lt;분류&gt;는 그룹 하나를, COMMAND.HELP &lt;이름&gt;은 명령 하나를 설명합니다:</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n menu command(s) can run now (COMMAND.LIST.ALL lists them)</source>
+            <translation>
+                <numerusform>지금 실행할 수 있는 메뉴 명령 %n개(COMMAND.LIST.ALL로 목록 보기)</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n element(s) numbered in %1 ms. COMMAND.GUI.LIST names them, COMMAND.CLICK &lt;number&gt; uses one.</source>
+            <translation>
+                <numerusform>요소 %n개에 번호를 붙였습니다(%1ms). COMMAND.GUI.LIST로 이름을 보고, COMMAND.CLICK &lt;번호&gt;로 씁니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>List the numbered elements with their type and text</source>
+            <translation>번호 붙은 요소를 종류와 글자와 함께 보여 줍니다</translation>
+        </message>
+        <message>
+            <source>Print the widget tree of the active window (or under an element) with stable paths</source>
+            <translation>활성 창(또는 요소 아래)의 위젯 트리를 고정 경로와 함께 출력합니다</translation>
+        </message>
+        <message>
+            <source> (out of view)</source>
+            <translation> (보이는 영역 밖)</translation>
+        </message>
+        <message>
+            <source>Find elements by text, tooltip, accessible name or object name</source>
+            <translation>글자, 도움말 풍선, 접근성 이름, 객체 이름으로 요소를 찾습니다</translation>
+        </message>
+        <message>
+            <source>Nothing on screen matches "%1"</source>
+            <translation>화면에 "%1"과(와) 맞는 것이 없습니다</translation>
+        </message>
+        <message>
+            <source>Outline an element for a moment</source>
+            <translation>요소를 잠깐 테두리로 표시합니다</translation>
+        </message>
+        <message>
+            <source>Show an element's type, text, state, place, parent, children and the commands that work on it</source>
+            <translation>요소의 종류, 글자, 상태, 위치, 부모, 자식, 쓸 수 있는 명령을 보여 줍니다</translation>
+        </message>
+        <message>
+            <source>Press an element, or a dialog's button by its role (OK, CANCEL, YES, NO, SAVE, DISCARD, APPLY, CLOSE…)</source>
+            <translation>요소를 누르거나, 대화 상자 버튼을 역할로 누릅니다(OK, CANCEL, YES, NO, SAVE, DISCARD, APPLY, CLOSE…)</translation>
+        </message>
+        <message>
+            <source>Pressed %1</source>
+            <translation>%1 누름</translation>
+        </message>
+        <message>
+            <source>No %1 button in the active window</source>
+            <translation>활성 창에 %1 버튼이 없습니다</translation>
+        </message>
+        <message>
+            <source>No %1 button here. There are: %2</source>
+            <translation>여기에는 %1 버튼이 없습니다. 있는 것: %2</translation>
+        </message>
+        <message>
+            <source>That element is disabled</source>
+            <translation>그 요소는 사용할 수 없는 상태입니다</translation>
+        </message>
+        <message>
+            <source>Clicked</source>
+            <translation>클릭함</translation>
+        </message>
+        <message>
+            <source>Open an element's context menu</source>
+            <translation>요소의 컨텍스트 메뉴를 엽니다</translation>
+        </message>
+        <message>
+            <source>Context menu requested; GUI.INSPECT numbers its items</source>
+            <translation>컨텍스트 메뉴를 요청했습니다. GUI.INSPECT가 항목에 번호를 붙입니다</translation>
+        </message>
+        <message>
+            <source>Double-click an element (opens items in lists and trees)</source>
+            <translation>요소를 두 번 클릭합니다(목록과 트리의 항목 열기)</translation>
+        </message>
+        <message>
+            <source>Put the keyboard focus on an element, or on EDITOR, CONSOLE, TERMINAL, NEXT or PREVIOUS</source>
+            <translation>요소나 EDITOR, CONSOLE, TERMINAL, NEXT, PREVIOUS로 키보드 포커스를 옮깁니다</translation>
+        </message>
+        <message>
+            <source>No code editor is open</source>
+            <translation>열린 코드 편집기가 없습니다</translation>
+        </message>
+        <message>
+            <source>Nothing else can take the focus here</source>
+            <translation>여기서는 포커스를 받을 다른 것이 없습니다</translation>
+        </message>
+        <message>
+            <source>That element doesn't take the keyboard focus</source>
+            <translation>그 요소는 키보드 포커스를 받지 않습니다</translation>
+        </message>
+        <message>
+            <source>Type text into an element (a field's text is replaced, a document gets it at the cursor)</source>
+            <translation>요소에 글자를 입력합니다(입력란은 내용을 바꾸고, 문서는 커서 위치에 넣습니다)</translation>
+        </message>
+        <message>
+            <source>Undo in that field or editor</source>
+            <translation>그 입력란이나 편집기에서 실행 취소</translation>
+        </message>
+        <message>
+            <source>Set a slider, number, choice, check box, tab, list row, field or splitter (sizes like 300,500)</source>
+            <translation>슬라이더, 숫자, 선택 상자, 체크 상자, 탭, 목록 줄, 입력란, 분할선(300,500 같은 크기)을 정합니다</translation>
+        </message>
+        <message>
+            <source>Set the old value again</source>
+            <translation>이전 값을 다시 정하기</translation>
+        </message>
+        <message>
+            <source>No tab %1</source>
+            <translation>탭 %1이(가) 없습니다</translation>
+        </message>
+        <message>
+            <source>Value %1</source>
+            <translation>값 %1</translation>
+        </message>
+        <message>
+            <source>No choice %1</source>
+            <translation>선택지 %1이(가) 없습니다</translation>
+        </message>
+        <message>
+            <source>No row %1</source>
+            <translation>줄 %1이(가) 없습니다</translation>
+        </message>
+        <message>
+            <source>This element has no value to set; try INPUT, CLICK or the CURSOR commands</source>
+            <translation>이 요소에는 정할 값이 없습니다. INPUT, CLICK, CURSOR 명령을 써 보세요</translation>
+        </message>
+        <message>
+            <source>Switch a check box, toggle button or checkable menu item</source>
+            <translation>체크 상자, 토글 버튼, 선택형 메뉴 항목을 켜고 끕니다</translation>
+        </message>
+        <message>
+            <source>Toggle it again</source>
+            <translation>한 번 더 토글</translation>
+        </message>
+        <message>
+            <source>That element can't be switched on and off</source>
+            <translation>그 요소는 켜고 끌 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Drag from one element to another with the pointer</source>
+            <translation>포인터로 한 요소에서 다른 요소로 끌어 놓습니다</translation>
+        </message>
+        <message>
+            <source>Whatever undo the target has</source>
+            <translation>대상이 가진 실행 취소</translation>
+        </message>
+        <message>
+            <source>Scroll the focused area (or an element) to the TOP or BOTTOM, or by a page UP or DOWN</source>
+            <translation>포커스 있는 영역(또는 요소)을 맨 위(TOP)나 맨 아래(BOTTOM)로, 또는 한 페이지 위(UP)나 아래(DOWN)로 스크롤합니다</translation>
+        </message>
+        <message>
+            <source>Nothing scrolls here; FOCUS a list, a document or a panel first</source>
+            <translation>여기에는 스크롤할 것이 없습니다. 먼저 목록, 문서, 패널에 FOCUS하세요</translation>
+        </message>
+        <message>
+            <source>Scrolled to %1 of %2</source>
+            <translation>%2 중 %1 위치로 스크롤함</translation>
+        </message>
+        <message>
+            <source>Open a menu (FILE, EDIT, SELECTION, VIEW, GO, RUN, TERMINAL, GIT, TOOLS, HELP), a panel (OUTPUT, PROBLEMS…) or any command by name</source>
+            <translation>메뉴(FILE, EDIT, SELECTION, VIEW, GO, RUN, TERMINAL, GIT, TOOLS, HELP), 패널(OUTPUT, PROBLEMS…), 또는 이름으로 아무 명령이나 엽니다</translation>
+        </message>
+        <message>
+            <source>Menu open: ↑ ↓ choose, Return runs, Esc closes; GUI.INSPECT numbers its items</source>
+            <translation>메뉴가 열렸습니다: ↑ ↓ 고르기, Return 실행, Esc 닫기. GUI.INSPECT가 항목에 번호를 붙입니다</translation>
+        </message>
+        <message>
+            <source>Close the CURRENT popup, dialog, window or editor tab, or ALL popups and dialogs (as Cancel)</source>
+            <translation>현재(CURRENT) 팝업, 대화 상자, 창, 편집기 탭을 닫거나, 모든(ALL) 팝업과 대화 상자를 닫습니다(취소로)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n closed</source>
+            <translation>
+                <numerusform>%n개 닫음</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Popup closed</source>
+            <translation>팝업을 닫았습니다</translation>
+        </message>
+        <message>
+            <source>Dialog closed</source>
+            <translation>대화 상자를 닫았습니다</translation>
+        </message>
+        <message>
+            <source>Window closed</source>
+            <translation>창을 닫았습니다</translation>
+        </message>
+        <message>
+            <source>Switch to the CODE, DEV or DESIGNER studio</source>
+            <translation>CODE, DEV, DESIGNER 스튜디오로 전환합니다</translation>
+        </message>
+        <message>
+            <source>Open a folder as the workspace, or a file in an editor</source>
+            <translation>폴더를 작업 영역으로 열거나 파일을 편집기에서 엽니다</translation>
+        </message>
+        <message>
+            <source>%1 doesn't exist</source>
+            <translation>%1이(가) 없습니다</translation>
+        </message>
+        <message>
+            <source>Move the cursor of the active editor to a line (and column)</source>
+            <translation>활성 편집기의 커서를 줄(과 열)로 옮깁니다</translation>
+        </message>
+        <message>
+            <source>Line %1</source>
+            <translation>%1번 줄</translation>
+        </message>
+        <message>
+            <source>Print the active editor's file, cursor, selection and whether it has unsaved changes</source>
+            <translation>활성 편집기의 파일, 커서, 선택, 저장 안 된 변경 여부를 출력합니다</translation>
+        </message>
+        <message>
+            <source>%1 — line %2, column %3, %4 selected, %5</source>
+            <translation>%1 — %2번 줄, %3열, %4자 선택, %5</translation>
+        </message>
+        <message>
+            <source>untitled</source>
+            <translation>제목 없음</translation>
+        </message>
+        <message>
+            <source>unsaved changes</source>
+            <translation>저장 안 된 변경 있음</translation>
+        </message>
+        <message>
+            <source>saved</source>
+            <translation>저장됨</translation>
+        </message>
+        <message>
+            <source>Type text where the keyboard focus is (any language)</source>
+            <translation>키보드 포커스가 있는 곳에 글자를 입력합니다(어떤 언어든)</translation>
+        </message>
+        <message>
+            <source>Nothing has the keyboard focus; FOCUS something first</source>
+            <translation>키보드 포커스가 있는 곳이 없습니다. 먼저 FOCUS하세요</translation>
+        </message>
+        <message>
+            <source>Press keys: a command's shortcut runs that command, other keys go to the focus (CTRL is ⌘ on a Mac, META the Control key)</source>
+            <translation>키를 누릅니다. 명령의 단축키면 그 명령을 실행하고, 나머지 키는 포커스로 갑니다(Mac에서 CTRL은 ⌘, META는 Control 키)</translation>
+        </message>
+        <message>
+            <source>Whatever the key does</source>
+            <translation>그 키가 하는 일</translation>
+        </message>
+        <message>
+            <source>Not a key: %1</source>
+            <translation>키가 아닙니다: %1</translation>
+        </message>
+        <message>
+            <source>Print where the command pointer is: in the window, on screen, which screen and its scale</source>
+            <translation>명령 포인터의 위치를 출력합니다: 창 안, 화면, 어느 화면인지와 배율</translation>
+        </message>
+        <message>
+            <source>%1, %2 in "%3"; %4, %5 on screen %6 (scale %7); over %8</source>
+            <translation>"%3" 안 %1, %2; 화면 %6의 %4, %5 (배율 %7); 아래: %8</translation>
+        </message>
+        <message>
+            <source>nothing</source>
+            <translation>없음</translation>
+        </message>
+        <message>
+            <source>Move the command pointer to x y in the active window (space=screen for screen points), or into an element: &lt;element&gt; x y</source>
+            <translation>명령 포인터를 활성 창의 x y로 옮깁니다(화면 좌표는 space=screen), 또는 요소 안으로: &lt;요소&gt; x y</translation>
+        </message>
+        <message>
+            <source>%1, %2 is outside RYTE's windows</source>
+            <translation>%1, %2은(는) RYTE 창 밖입니다</translation>
+        </message>
+        <message>
+            <source>Move the command pointer by dx dy</source>
+            <translation>명령 포인터를 dx dy만큼 옮깁니다</translation>
+        </message>
+        <message>
+            <source>Click at the command pointer</source>
+            <translation>명령 포인터 위치를 클릭합니다</translation>
+        </message>
+        <message>
+            <source>Double-click at the command pointer</source>
+            <translation>명령 포인터 위치를 두 번 클릭합니다</translation>
+        </message>
+        <message>
+            <source>Triple-click at the command pointer (selects a line in text)</source>
+            <translation>명령 포인터 위치를 세 번 클릭합니다(텍스트에서 줄 선택)</translation>
+        </message>
+        <message>
+            <source>Hold a mouse button down at the command pointer (CURSOR.MOVE then drags)</source>
+            <translation>명령 포인터 위치에서 마우스 버튼을 누른 채로 둡니다(이어서 CURSOR.MOVE로 끌기)</translation>
+        </message>
+        <message>
+            <source>Let go of a mouse button</source>
+            <translation>마우스 버튼을 뗍니다</translation>
+        </message>
+        <message>
+            <source>Press at x1 y1, move in steps and let go at x2 y2 (canvas strokes, selections, sliders)</source>
+            <translation>x1 y1에서 누르고 여러 단계로 움직여 x2 y2에서 뗍니다(캔버스 획, 선택, 슬라이더)</translation>
+        </message>
+        <message>
+            <source>The start is outside RYTE's windows</source>
+            <translation>시작점이 RYTE 창 밖입니다</translation>
+        </message>
+        <message>
+            <source>Dragged %1,%2 → %3,%4</source>
+            <translation>%1,%2 → %3,%4로 끌었습니다</translation>
+        </message>
+        <message>
+            <source>Turn the wheel at the command pointer</source>
+            <translation>명령 포인터 위치에서 휠을 돌립니다</translation>
+        </message>
+        <message>
+            <source>Rest the command pointer where it is (shows the tooltip)</source>
+            <translation>명령 포인터를 그 자리에 둡니다(도움말 풍선 표시)</translation>
+        </message>
+        <message>
+            <source>Print a setting's value, default and allowed values</source>
+            <translation>설정의 값, 기본값, 허용되는 값을 출력합니다</translation>
+        </message>
+        <message>
+            <source>No setting %1 (Tab completes setting names)</source>
+            <translation>설정 %1이(가) 없습니다(Tab으로 설정 이름을 완성할 수 있습니다)</translation>
+        </message>
+        <message>
+            <source>; one of %1</source>
+            <translation>; 값: %1</translation>
+        </message>
+        <message>
+            <source>Change a setting (checked against its type and allowed values)</source>
+            <translation>설정을 바꿉니다(종류와 허용 값을 검사합니다)</translation>
+        </message>
+        <message>
+            <source>COMMAND.SETTING.RESET, or SET the old value shown</source>
+            <translation>COMMAND.SETTING.RESET, 또는 표시된 이전 값으로 SET</translation>
+        </message>
+        <message>
+            <source>%1 takes a number from %2 to %3</source>
+            <translation>%1은(는) %2부터 %3까지의 숫자입니다</translation>
+        </message>
+        <message>
+            <source>%1 is one of: %2</source>
+            <translation>%1은(는) 다음 중 하나입니다: %2</translation>
+        </message>
+        <message>
+            <source>%1 takes JSON, like ["a", "b"]</source>
+            <translation>%1은(는) ["a", "b"] 같은 JSON을 받습니다</translation>
+        </message>
+        <message>
+            <source>%1: %2 → %3</source>
+            <translation>%1: %2 → %3</translation>
+        </message>
+        <message>
+            <source>Put a setting back to its default</source>
+            <translation>설정을 기본값으로 되돌립니다</translation>
+        </message>
+        <message>
+            <source>SET the old value again</source>
+            <translation>이전 값으로 다시 SET</translation>
+        </message>
+        <message>
+            <source>%1 is back to its default</source>
+            <translation>%1을(를) 기본값으로 되돌렸습니다</translation>
+        </message>
+        <message>
+            <source>List settings whose key contains the text</source>
+            <translation>키에 글자가 들어 있는 설정을 보여 줍니다</translation>
+        </message>
+        <message>
+            <source>OPEN the console in the panel, in its own WINDOW or FULLSCREEN, CLOSE it, or CLEAR its results</source>
+            <translation>콘솔을 패널(OPEN), 별도 창(WINDOW), 전체 화면(FULLSCREEN)으로 열거나, 닫거나(CLOSE), 결과를 지웁니다(CLEAR)</translation>
+        </message>
+        <message>
+            <source>Show the last commands (CLEAR forgets them)</source>
+            <translation>최근 명령을 보여 줍니다(CLEAR면 잊습니다)</translation>
+        </message>
+        <message>
+            <source>History cleared</source>
+            <translation>기록을 지웠습니다</translation>
+        </message>
+        <message>
+            <source>Give a command line a short name of your own (no line: show it; LIST: all of them)</source>
+            <translation>명령 줄에 나만의 짧은 이름을 붙입니다(줄 없이: 보기, LIST: 전체)</translation>
+        </message>
+        <message>
+            <source>COMMAND.ALIAS.REMOVE</source>
+            <translation>COMMAND.ALIAS.REMOVE</translation>
+        </message>
+        <message>
+            <source>No alias %1</source>
+            <translation>별칭 %1이(가) 없습니다</translation>
+        </message>
+        <message>
+            <source>An alias name uses letters, digits, _ and .</source>
+            <translation>별칭 이름에는 영문자, 숫자, _, .만 씁니다</translation>
+        </message>
+        <message>
+            <source>%1 is already a command; an alias can't hide it</source>
+            <translation>%1은(는) 이미 명령입니다. 별칭으로 가릴 수 없습니다</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1 = %2</source>
+            <translation>COMMAND.%1 = %2</translation>
+        </message>
+        <message>
+            <source>Forget an alias</source>
+            <translation>별칭을 잊습니다</translation>
+        </message>
+        <message>
+            <source>Make the alias again</source>
+            <translation>별칭을 다시 만들기</translation>
+        </message>
+        <message>
+            <source>Keep command lines at hand: ADD (the last one, or a line), LIST, RUN &lt;number&gt;, REMOVE &lt;number&gt;</source>
+            <translation>명령 줄을 가까이 둡니다: ADD(마지막 명령이나 줄), LIST, RUN &lt;번호&gt;, REMOVE &lt;번호&gt;</translation>
+        </message>
+        <message>
+            <source>Nothing to add yet</source>
+            <translation>아직 추가할 것이 없습니다</translation>
+        </message>
+        <message>
+            <source>Favorite %1: %2</source>
+            <translation>즐겨찾기 %1: %2</translation>
+        </message>
+        <message>
+            <source>No favorite %1</source>
+            <translation>즐겨찾기 %1이(가) 없습니다</translation>
+        </message>
+        <message>
+            <source>No favorites; COMMAND.FAVORITE ADD keeps the last command</source>
+            <translation>즐겨찾기가 없습니다. COMMAND.FAVORITE ADD로 마지막 명령을 남길 수 있습니다</translation>
+        </message>
+        <message>
+            <source>Print text (handy in macros)</source>
+            <translation>글자를 출력합니다(매크로에서 편리)</translation>
+        </message>
+        <message>
+            <source>In a macro: wait before the next step</source>
+            <translation>매크로에서: 다음 단계 전에 기다립니다</translation>
+        </message>
+        <message>
+            <source>WAIT only pauses a macro between steps</source>
+            <translation>WAIT는 매크로의 단계 사이에서만 멈춥니다</translation>
+        </message>
+        <message>
+            <source>In a macro: STOP at the first failed step (the default) or CONTINUE past failures</source>
+            <translation>매크로에서: 처음 실패한 단계에서 멈추거나(STOP, 기본값) 실패해도 계속합니다(CONTINUE)</translation>
+        </message>
+        <message>
+            <source>ON.ERROR applies inside a macro</source>
+            <translation>ON.ERROR는 매크로 안에서만 적용됩니다</translation>
+        </message>
+        <message>
+            <source>Start writing down the commands you run, from here and from menus, toolbars and shortcuts</source>
+            <translation>여기서, 그리고 메뉴, 도구 모음, 단축키로 실행하는 명령을 적기 시작합니다</translation>
+        </message>
+        <message>
+            <source>Recording %1; COMMAND.MACRO.STOP saves it</source>
+            <translation>%1 기록 중. COMMAND.MACRO.STOP으로 저장합니다</translation>
+        </message>
+        <message>
+            <source>Stop recording and save the macro</source>
+            <translation>기록을 멈추고 매크로를 저장합니다</translation>
+        </message>
+        <message>
+            <source>COMMAND.MACRO.DELETE</source>
+            <translation>COMMAND.MACRO.DELETE</translation>
+        </message>
+        <message>
+            <source>Not recording</source>
+            <translation>기록 중이 아닙니다</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved %1 (%n step(s)): %2</source>
+            <translation>
+                <numerusform>%1 저장함(%n단계): %2</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n step(s):</source>
+            <translation>
+                <numerusform>%n단계:</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Run a saved macro (or a .rcs file by path), a step at a time; Esc stops it</source>
+            <translation>저장된 매크로(또는 경로로 .rcs 파일)를 한 단계씩 실행합니다. Esc로 멈춥니다</translation>
+        </message>
+        <message>
+            <source>%1 = %2 (%3; default %4%5)
+%6</source>
+            <translation>%1 = %2 (%3, 기본값 %4%5)
+%6</translation>
+        </message>
+        <message>
+            <source>Undo each step where it has one</source>
+            <translation>단계마다 그 단계의 실행 취소</translation>
+        </message>
+        <message>
+            <source>No macro %1 (COMMAND.MACRO.LIST)</source>
+            <translation>매크로 %1이(가) 없습니다(COMMAND.MACRO.LIST)</translation>
+        </message>
+        <message>
+            <source>Run a macro one step at a time: MACRO.NEXT runs each step</source>
+            <translation>매크로를 한 단계씩 실행합니다. MACRO.NEXT가 단계를 하나씩 실행합니다</translation>
+        </message>
+        <message>
+            <source>Run the next step of the macro being debugged</source>
+            <translation>디버깅 중인 매크로의 다음 단계를 실행합니다</translation>
+        </message>
+        <message>
+            <source>No macro is running</source>
+            <translation>실행 중인 매크로가 없습니다</translation>
+        </message>
+        <message>
+            <source>Show every step a macro would run, with its variables, loops and calls worked out, without running it</source>
+            <translation>매크로가 실행할 모든 단계를 변수, 반복, 호출을 풀어서 보여 줍니다. 실행하지는 않습니다</translation>
+        </message>
+        <message>
+            <source>   ← unknown command</source>
+            <translation>   ← 알 수 없는 명령</translation>
+        </message>
+        <message>
+            <source>List the saved macros</source>
+            <translation>저장된 매크로 목록을 보여 줍니다</translation>
+        </message>
+        <message>
+            <source>No macros yet; COMMAND.MACRO.RECORD &lt;name&gt; starts one. They live in %1</source>
+            <translation>아직 매크로가 없습니다. COMMAND.MACRO.RECORD &lt;이름&gt;으로 시작합니다. 저장 위치: %1</translation>
+        </message>
+        <message>
+            <source>Open a macro in an editor (a new one starts empty)</source>
+            <translation>매크로를 편집기에서 엽니다(새 매크로는 빈 채로 시작)</translation>
+        </message>
+        <message>
+            <source>Undo in the editor</source>
+            <translation>편집기에서 실행 취소</translation>
+        </message>
+        <message>
+            <source>Move a saved macro to the trash</source>
+            <translation>저장된 매크로를 휴지통으로 옮깁니다</translation>
+        </message>
+        <message>
+            <source>Take it back out of the trash</source>
+            <translation>휴지통에서 다시 꺼내기</translation>
+        </message>
+        <message>
+            <source>Moved to the trash</source>
+            <translation>휴지통으로 옮겼습니다</translation>
+        </message>
+        <message>
+            <source>Could not move %1 to the trash</source>
+            <translation>%1을(를) 휴지통으로 옮길 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Stop the running macro after its current step</source>
+            <translation>실행 중인 매크로를 지금 단계가 끝나면 멈춥니다</translation>
+        </message>
+        <message>
+            <source>Report how much of the screen and of RYTE's features commands reach (GUI, FEATURES or MISSING)</source>
+            <translation>명령이 화면과 RYTE 기능에 얼마나 닿는지 보고합니다(GUI, FEATURES, MISSING)</translation>
+        </message>
+        <message>
+            <source>Features: %1 menu commands and %2 built-in commands, %3 with help (%4%), %5 names taken twice</source>
+            <translation>기능: 메뉴 명령 %1개, 내장 명령 %2개, 도움말 있음 %3개(%4%), 두 번 쓰인 이름 %5개</translation>
+        </message>
+        <message>
+            <source>Screen: %1 elements in the open windows; %2 (%3%) have typed commands (CLICK, INPUT, SETVALUE, TOGGLE), %4 take the Tab key, %5 only focus, keys and the pointer</source>
+            <translation>화면: 열린 창의 요소 %1개. 전용 명령(CLICK, INPUT, SETVALUE, TOGGLE)이 있는 것 %2개(%3%), Tab 키를 받는 것 %4개, 포커스·키·포인터로만 조작하는 것 %5개</translation>
+        </message>
+        <message>
+            <source>Nothing missing</source>
+            <translation>빠진 것 없음</translation>
+        </message>
+        <message>
+            <source>Check the registry: every command named once, with help, an example and valid arguments, aliases pointing somewhere</source>
+            <translation>레지스트리를 검사합니다: 모든 명령의 이름이 하나뿐인지, 도움말, 예, 올바른 인수가 있는지, 별칭이 실제 명령을 가리키는지</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1 is defined twice</source>
+            <translation>COMMAND.%1이(가) 두 번 정의되었습니다</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1: a required argument comes after an optional one</source>
+            <translation>COMMAND.%1: 선택 인수 뒤에 필수 인수가 있습니다</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1: &lt;%2&gt; has no choices</source>
+            <translation>COMMAND.%1: &lt;%2&gt;에 선택지가 없습니다</translation>
+        </message>
+        <message>
+            <source>The registry is valid: %1 commands</source>
+            <translation>레지스트리가 올바릅니다: 명령 %1개</translation>
+        </message>
+        <message>
+            <source>Time the registry, the screen scan and the help, and show where the log and macros are</source>
+            <translation>레지스트리, 화면 훑기, 도움말에 걸리는 시간을 재고 기록과 매크로 위치를 보여 줍니다</translation>
         </message>
     </context>
     <context>
@@ -15413,6 +16467,30 @@ Max: %4</source>
         <message>
             <source>Could not compress %1: %2</source>
             <translation>%1을(를) 압축할 수 없습니다: %2</translation>
+        </message>
+        <message>
+            <source>Commands</source>
+            <translation>명령</translation>
+        </message>
+        <message>
+            <source>Command Console</source>
+            <translation>명령 콘솔</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+;</source>
+            <translation>Ctrl+Alt+;</translation>
+        </message>
+        <message>
+            <source>Inspect GUI Elements</source>
+            <translation>GUI 요소 번호 표시</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+Alt+;</source>
+            <translation>Ctrl+Shift+Alt+;</translation>
+        </message>
+        <message>
+            <source>Command Help</source>
+            <translation>명령 도움말</translation>
         </message>
     </context>
     <context>

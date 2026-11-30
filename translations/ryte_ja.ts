@@ -2696,6 +2696,49 @@ DC オフセット: %4 %
         </message>
     </context>
     <context>
+        <name>CommandConsole</name>
+        <message>
+            <source>Filter the results</source>
+            <translation>結果を絞り込む</translation>
+        </message>
+        <message>
+            <source>Type a command, e.g. COMMAND.HELP (Tab completes, ↑ ↓ history, Esc stops a macro)</source>
+            <translation>コマンドを入力 (例: COMMAND.HELP。Tab で補完、↑ ↓ で履歴、Esc でマクロを停止)</translation>
+        </message>
+        <message>
+            <source>%1: step %2 of %3 (Esc stops)</source>
+            <translation>%1: ステップ %2 / %3 (Esc で停止)</translation>
+        </message>
+        <message>
+            <source>RYTE Command Console. COMMAND.HELP lists the commands, COMMAND.GUI.INSPECT numbers what is on screen.</source>
+            <translation>RYTE コマンドコンソールです。COMMAND.HELP でコマンド一覧、COMMAND.GUI.INSPECT で画面の要素に番号を表示します。</translation>
+        </message>
+        <message>
+            <source>Unknown command</source>
+            <translation>不明なコマンド</translation>
+        </message>
+        <message>
+            <source>Unknown command. Did you mean %1?</source>
+            <translation>不明なコマンドです。%1 のことですか?</translation>
+        </message>
+        <message>
+            <source>Collecting a block: type COMMAND.END to run it</source>
+            <translation>ブロックを入力中: COMMAND.END で実行します</translation>
+        </message>
+        <message>
+            <source>Block</source>
+            <translation>ブロック</translation>
+        </message>
+        <message>
+            <source>Pasted lines</source>
+            <translation>貼り付けた行</translation>
+        </message>
+        <message>
+            <source>Block discarded</source>
+            <translation>ブロックを破棄しました</translation>
+        </message>
+    </context>
+    <context>
         <name>CommandPalette</name>
         <message>
             <source>Type ? to see what else you can type here</source>
@@ -2704,6 +2747,1017 @@ DC オフセット: %4 %
         <message>
             <source>Go to line %1</source>
             <translation>%1 行目へ移動</translation>
+        </message>
+    </context>
+    <context>
+        <name>CommandSystem</name>
+        <message>
+            <source>A quote is not closed</source>
+            <translation>引用符が閉じていません</translation>
+        </message>
+        <message>
+            <source>Line %1: %2</source>
+            <translation>%1 行目: %2</translation>
+        </message>
+        <message>
+            <source>FUNCTION needs a name and can't be inside another block</source>
+            <translation>FUNCTION には名前が必要で、他のブロックの中には置けません</translation>
+        </message>
+        <message>
+            <source>ELSE without IF</source>
+            <translation>IF のない ELSE</translation>
+        </message>
+        <message>
+            <source>END without a block to close</source>
+            <translation>閉じるブロックのない END</translation>
+        </message>
+        <message>
+            <source>This block has no END</source>
+            <translation>このブロックに END がありません</translation>
+        </message>
+        <message>
+            <source>More than %1 steps; stopped so it can't run forever</source>
+            <translation>%1 ステップを超えたため、終わらなくならないよう停止しました</translation>
+        </message>
+        <message>
+            <source>SET needs a name</source>
+            <translation>SET には名前が必要です</translation>
+        </message>
+        <message>
+            <source>REPEAT needs a count of 0 or more</source>
+            <translation>REPEAT には 0 以上の回数が必要です</translation>
+        </message>
+        <message>
+            <source>IF takes "value", "a == b" or "a != b"</source>
+            <translation>IF は "値"、"a == b"、"a != b" のいずれかを取ります</translation>
+        </message>
+        <message>
+            <source>No FUNCTION %1</source>
+            <translation>FUNCTION %1 がありません</translation>
+        </message>
+        <message>
+            <source>CALL goes more than 64 levels deep</source>
+            <translation>CALL が 64 段より深くなりました</translation>
+        </message>
+        <message>
+            <source>An alias leads back to itself</source>
+            <translation>エイリアスが自分自身に戻っています</translation>
+        </message>
+        <message>
+            <source>Unknown command %1. COMMAND.SEARCH finds commands by words.</source>
+            <translation>不明なコマンド %1 です。COMMAND.SEARCH で言葉から探せます。</translation>
+        </message>
+        <message>
+            <source>Unknown command %1. Did you mean: %2</source>
+            <translation>不明なコマンド %1 です。候補: %2</translation>
+        </message>
+        <message>
+            <source>%1 needs &lt;%2&gt;. Syntax: %3</source>
+            <translation>%1 には &lt;%2&gt; が必要です。構文: %3</translation>
+        </message>
+        <message>
+            <source>&lt;%1&gt; is one of: %2</source>
+            <translation>&lt;%1&gt; は次のいずれかです: %2</translation>
+        </message>
+        <message>
+            <source>&lt;%1&gt; should be a %2, not "%3"</source>
+            <translation>&lt;%1&gt; は %2 である必要があります。"%3" は使えません</translation>
+        </message>
+        <message>
+            <source>That command is gone (its extension was turned off)</source>
+            <translation>そのコマンドはなくなりました (拡張機能がオフになりました)</translation>
+        </message>
+        <message>
+            <source>%1 is not available right now</source>
+            <translation>%1 は今は使えません</translation>
+        </message>
+        <message>
+            <source>Ran COMMAND.%1 (%2)</source>
+            <translation>COMMAND.%1 を実行しました (%2)</translation>
+        </message>
+        <message>
+            <source>A macro is already running; MACRO.CANCEL or Esc stops it</source>
+            <translation>すでにマクロが実行中です。MACRO.CANCEL または Esc で停止できます</translation>
+        </message>
+        <message>
+            <source>Nothing to run</source>
+            <translation>実行するものがありません</translation>
+        </message>
+        <message>
+            <source>Debugging %1: COMMAND.MACRO.NEXT runs the next step: %2</source>
+            <translation>%1 をデバッグ中: COMMAND.MACRO.NEXT で次のステップを実行します: %2</translation>
+        </message>
+        <message>
+            <source>Macro stopped</source>
+            <translation>マクロを停止しました</translation>
+        </message>
+        <message>
+            <source>Waiting %1 ms</source>
+            <translation>%1 ms 待機中</translation>
+        </message>
+        <message>
+            <source>Stopped at line %1 (COMMAND.ON.ERROR CONTINUE goes on past errors)</source>
+            <translation>%1 行目で停止しました (COMMAND.ON.ERROR CONTINUE ならエラーがあっても続けます)</translation>
+        </message>
+        <message>
+            <source>No numbers yet: run COMMAND.GUI.INSPECT first</source>
+            <translation>まだ番号がありません。先に COMMAND.GUI.INSPECT を実行してください</translation>
+        </message>
+        <message>
+            <source>No element %1 (1 to %2)</source>
+            <translation>要素 %1 はありません (1〜%2)</translation>
+        </message>
+        <message>
+            <source>Element %1 is no longer on screen; run COMMAND.GUI.INSPECT again</source>
+            <translation>要素 %1 はもう画面にありません。COMMAND.GUI.INSPECT をもう一度実行してください</translation>
+        </message>
+        <message>
+            <source>No element "%1" (use a number from GUI.INSPECT or a path from GUI.TREE)</source>
+            <translation>要素 "%1" はありません (GUI.INSPECT の番号か GUI.TREE のパスを使ってください)</translation>
+        </message>
+        <message>
+            <source>Type: %1%2</source>
+            <translation>種類: %1%2</translation>
+        </message>
+        <message>
+            <source>Text: %1</source>
+            <translation>テキスト: %1</translation>
+        </message>
+        <message>
+            <source>Tooltip: %1</source>
+            <translation>ツールチップ: %1</translation>
+        </message>
+        <message>
+            <source>Accessible name: %1</source>
+            <translation>アクセシブル名: %1</translation>
+        </message>
+        <message>
+            <source>enabled</source>
+            <translation>有効</translation>
+        </message>
+        <message>
+            <source>disabled</source>
+            <translation>無効</translation>
+        </message>
+        <message>
+            <source>has focus</source>
+            <translation>フォーカスあり</translation>
+        </message>
+        <message>
+            <source>checked</source>
+            <translation>オン</translation>
+        </message>
+        <message>
+            <source>not checked</source>
+            <translation>オフ</translation>
+        </message>
+        <message>
+            <source>value %1 (%2 to %3)</source>
+            <translation>値 %1 (%2〜%3)</translation>
+        </message>
+        <message>
+            <source>State: %1</source>
+            <translation>状態: %1</translation>
+        </message>
+        <message>
+            <source>Place: %1,%2 in the window, %3,%4 on screen, size %5×%6</source>
+            <translation>位置: ウィンドウ内 %1,%2、画面 %3,%4、サイズ %5×%6</translation>
+        </message>
+        <message>
+            <source>Inside: #%1</source>
+            <translation>親: #%1</translation>
+        </message>
+        <message>
+            <source>Contains: %1</source>
+            <translation>含む: %1</translation>
+        </message>
+        <message>
+            <source>Commands: %1</source>
+            <translation>使えるコマンド: %1</translation>
+        </message>
+        <message>
+            <source>Same as: COMMAND.%1</source>
+            <translation>同じコマンド: COMMAND.%1</translation>
+        </message>
+        <message>
+            <source>The pointer is outside RYTE's windows (%1, %2)</source>
+            <translation>コマンドポインターが RYTE のウィンドウの外にあります (%1, %2)</translation>
+        </message>
+        <message>
+            <source>%1 at %2, %3 on %4</source>
+            <translation>%2, %3 で %1 (%4 の上)</translation>
+        </message>
+        <message>
+            <source>Command Console</source>
+            <translation>コマンドコンソール</translation>
+        </message>
+        <message>
+            <source>Commands</source>
+            <translation>コマンド</translation>
+        </message>
+        <message>
+            <source>, required</source>
+            <translation>、必須</translation>
+        </message>
+        <message>
+            <source>, optional</source>
+            <translation>、省略可</translation>
+        </message>
+        <message>
+            <source>, default %1</source>
+            <translation>、既定値 %1</translation>
+        </message>
+        <message>
+            <source>, one of %1</source>
+            <translation>、値: %1</translation>
+        </message>
+        <message>
+            <source>Syntax: %1</source>
+            <translation>構文: %1</translation>
+        </message>
+        <message>
+            <source>Arguments (also as name=value):</source>
+            <translation>引数 (名前=値 の形でも指定できます):</translation>
+        </message>
+        <message>
+            <source>Examples:</source>
+            <translation>例:</translation>
+        </message>
+        <message>
+            <source>Changes files, settings or documents: %1</source>
+            <translation>ファイル・設定・ドキュメントを変更: %1</translation>
+        </message>
+        <message>
+            <source>yes</source>
+            <translation>はい</translation>
+        </message>
+        <message>
+            <source>no</source>
+            <translation>いいえ</translation>
+        </message>
+        <message>
+            <source>Undo: %1</source>
+            <translation>元に戻す: %1</translation>
+        </message>
+        <message>
+            <source>nothing to undo</source>
+            <translation>元に戻すものはありません</translation>
+        </message>
+        <message>
+            <source>The first argument can also follow a dot: COMMAND.%1.&lt;value&gt;</source>
+            <translation>最初の引数はドットの後に続けても書けます: COMMAND.%1.&lt;値&gt;</translation>
+        </message>
+        <message>
+            <source>Related: %1</source>
+            <translation>関連: %1</translation>
+        </message>
+        <message>
+            <source>Runs in: every studio, on every system RYTE runs on</source>
+            <translation>使える場所: すべてのスタジオ、RYTE が動くすべてのシステム</translation>
+        </message>
+        <message>
+            <source>Syntax: COMMAND.%1 (no arguments)</source>
+            <translation>構文: COMMAND.%1 (引数なし)</translation>
+        </message>
+        <message>
+            <source>Command id: %1 (keybindings.json)</source>
+            <translation>コマンド ID: %1 (keybindings.json)</translation>
+        </message>
+        <message>
+            <source>Menu: %1</source>
+            <translation>メニュー: %1</translation>
+        </message>
+        <message>
+            <source>Shortcut: %1</source>
+            <translation>ショートカット: %1</translation>
+        </message>
+        <message>
+            <source>none (File › Preferences › Keyboard Shortcuts sets one)</source>
+            <translation>なし (ファイル › 基本設定 › キーボードショートカットで設定できます)</translation>
+        </message>
+        <message>
+            <source>Available now: %1</source>
+            <translation>今使える: %1</translation>
+        </message>
+        <message>
+            <source>From the extension %1</source>
+            <translation>拡張機能 %1 から</translation>
+        </message>
+        <message>
+            <source>Runs the same action as the menu item, with its own confirmations; in the editor, Undo takes back its edits.</source>
+            <translation>メニュー項目と同じ操作を、同じ確認つきで実行します。エディターでは「元に戻す」でその編集を戻せます。</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1 is an alias for: %2</source>
+            <translation>COMMAND.%1 は次のエイリアスです: %2</translation>
+        </message>
+        <message>
+            <source>Made from the command registry by COMMAND.HELP.EXPORT.</source>
+            <translation>COMMAND.HELP.EXPORT がコマンドレジストリから作成しました。</translation>
+        </message>
+        <message>
+            <source>Command Help</source>
+            <translation>コマンドヘルプ</translation>
+        </message>
+        <message>
+            <source>Search commands (↓ moves to the list)</source>
+            <translation>コマンドを検索 (↓ で一覧へ)</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1 has no help or example</source>
+            <translation>COMMAND.%1 にヘルプか例がありません</translation>
+        </message>
+        <message>
+            <source>"%1" has the same name as another command (%2); only the first is reachable by name</source>
+            <translation>"%1" は別のコマンドと同じ名前です (%2)。名前で呼べるのは最初のものだけです</translation>
+        </message>
+        <message>
+            <source>The alias %1 points to %2, which doesn't exist</source>
+            <translation>エイリアス %1 の指す %2 は存在しません</translation>
+        </message>
+        <message>
+            <source>%1 (%2): focus, keys and pointer only</source>
+            <translation>%1 (%2): フォーカス・キー・ポインターでのみ操作</translation>
+        </message>
+        <message>
+            <source>Explain a command, or an element by its number</source>
+            <translation>コマンドを説明します。番号を渡すと要素を説明します</translation>
+        </message>
+        <message>
+            <source>No command or group %1</source>
+            <translation>コマンドまたはグループ %1 はありません</translation>
+        </message>
+        <message>
+            <source>Write the whole command reference to a Markdown file</source>
+            <translation>コマンドリファレンス全体を Markdown ファイルに書き出します</translation>
+        </message>
+        <message>
+            <source>delete the file</source>
+            <translation>ファイルを削除</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>%1 に書き込めませんでした</translation>
+        </message>
+        <message>
+            <source>Wrote %1</source>
+            <translation>%1 に書き込みました</translation>
+        </message>
+        <message>
+            <source>List the command groups, one group, every command (ALL) or what works now (CURRENT)</source>
+            <translation>コマンドのグループ一覧、1 つのグループ、すべてのコマンド (ALL)、今使えるもの (CURRENT) を表示します</translation>
+        </message>
+        <message>
+            <source>Window: %1</source>
+            <translation>ウィンドウ: %1</translation>
+        </message>
+        <message>
+            <source>Focus: %1 %2</source>
+            <translation>フォーカス: %1 %2</translation>
+        </message>
+        <message>
+            <source>Dialog buttons: %1</source>
+            <translation>ダイアログのボタン: %1</translation>
+        </message>
+        <message>
+            <source>none (COMMAND.GUICLOSE.CURRENT closes it)</source>
+            <translation>なし (COMMAND.GUICLOSE.CURRENT で閉じられます)</translation>
+        </message>
+        <message>
+            <source>Find commands by words in their name, menu text (in your language) or help</source>
+            <translation>名前、メニューの文字 (使用中の言語)、ヘルプの言葉からコマンドを探します</translation>
+        </message>
+        <message>
+            <source>No command matches</source>
+            <translation>一致するコマンドはありません</translation>
+        </message>
+        <message>
+            <source>Number what can be used on screen (CURRENT: only the focused area, ALL: every window, OFF: hide)</source>
+            <translation>画面で使えるものに番号を付けます (CURRENT: フォーカスのある領域のみ、ALL: すべてのウィンドウ、OFF: 非表示)</translation>
+        </message>
+        <message>
+            <source>Numbers hidden</source>
+            <translation>番号を非表示にしました</translation>
+        </message>
+        <message>
+            <source>Registry: %1 names in %2 ms
+Screen scan: %3 elements in %4 ms (only when asked, never per frame)
+Whole help: %5 KB in %6 ms
+Log: %7
+Macros: %8</source>
+            <translation>レジストリ: 名前 %1 個、%2 ms
+画面の走査: 要素 %3 個、%4 ms (求められたときのみ、毎フレームではない)
+ヘルプ全体: %5 KB、%6 ms
+ログ: %7
+マクロ: %8</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 finished (%n step(s))</source>
+            <translation>
+                <numerusform>%1 が終了 (%n ステップ)</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n command(s). COMMAND.LIST.&lt;CATEGORY&gt; lists one group, COMMAND.HELP &lt;name&gt; explains one:</source>
+            <translation>
+                <numerusform>コマンド %n 個。COMMAND.LIST.&lt;分類&gt; で 1 グループ、COMMAND.HELP &lt;名前&gt; で 1 コマンドを説明します:</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n menu command(s) can run now (COMMAND.LIST.ALL lists them)</source>
+            <translation>
+                <numerusform>今実行できるメニューコマンド %n 個 (一覧は COMMAND.LIST.ALL)</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n element(s) numbered in %1 ms. COMMAND.GUI.LIST names them, COMMAND.CLICK &lt;number&gt; uses one.</source>
+            <translation>
+                <numerusform>要素 %n 個に番号を付けました (%1 ms)。COMMAND.GUI.LIST で名前を、COMMAND.CLICK &lt;番号&gt; で操作します。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>List the numbered elements with their type and text</source>
+            <translation>番号の付いた要素を種類とテキストつきで一覧表示します</translation>
+        </message>
+        <message>
+            <source>Print the widget tree of the active window (or under an element) with stable paths</source>
+            <translation>アクティブウィンドウ (または要素の下) のウィジェットツリーを固定パスつきで表示します</translation>
+        </message>
+        <message>
+            <source> (out of view)</source>
+            <translation> (表示範囲外)</translation>
+        </message>
+        <message>
+            <source>Find elements by text, tooltip, accessible name or object name</source>
+            <translation>テキスト、ツールチップ、アクセシブル名、オブジェクト名で要素を探します</translation>
+        </message>
+        <message>
+            <source>Nothing on screen matches "%1"</source>
+            <translation>画面に "%1" に一致するものはありません</translation>
+        </message>
+        <message>
+            <source>Outline an element for a moment</source>
+            <translation>要素を一瞬枠で囲みます</translation>
+        </message>
+        <message>
+            <source>Show an element's type, text, state, place, parent, children and the commands that work on it</source>
+            <translation>要素の種類、テキスト、状態、位置、親、子、使えるコマンドを表示します</translation>
+        </message>
+        <message>
+            <source>Press an element, or a dialog's button by its role (OK, CANCEL, YES, NO, SAVE, DISCARD, APPLY, CLOSE…)</source>
+            <translation>要素を押します。ダイアログのボタンは役割で押せます (OK、CANCEL、YES、NO、SAVE、DISCARD、APPLY、CLOSE…)</translation>
+        </message>
+        <message>
+            <source>Pressed %1</source>
+            <translation>%1 を押しました</translation>
+        </message>
+        <message>
+            <source>No %1 button in the active window</source>
+            <translation>アクティブウィンドウに %1 ボタンはありません</translation>
+        </message>
+        <message>
+            <source>No %1 button here. There are: %2</source>
+            <translation>ここに %1 ボタンはありません。あるもの: %2</translation>
+        </message>
+        <message>
+            <source>That element is disabled</source>
+            <translation>その要素は無効です</translation>
+        </message>
+        <message>
+            <source>Clicked</source>
+            <translation>クリックしました</translation>
+        </message>
+        <message>
+            <source>Open an element's context menu</source>
+            <translation>要素のコンテキストメニューを開きます</translation>
+        </message>
+        <message>
+            <source>Context menu requested; GUI.INSPECT numbers its items</source>
+            <translation>コンテキストメニューを要求しました。GUI.INSPECT で項目に番号が付きます</translation>
+        </message>
+        <message>
+            <source>Double-click an element (opens items in lists and trees)</source>
+            <translation>要素をダブルクリックします (リストやツリーの項目を開く)</translation>
+        </message>
+        <message>
+            <source>Put the keyboard focus on an element, or on EDITOR, CONSOLE, TERMINAL, NEXT or PREVIOUS</source>
+            <translation>キーボードフォーカスを要素、または EDITOR、CONSOLE、TERMINAL、NEXT、PREVIOUS に移します</translation>
+        </message>
+        <message>
+            <source>No code editor is open</source>
+            <translation>開いているコードエディターがありません</translation>
+        </message>
+        <message>
+            <source>Nothing else can take the focus here</source>
+            <translation>ここには他にフォーカスを受けるものがありません</translation>
+        </message>
+        <message>
+            <source>That element doesn't take the keyboard focus</source>
+            <translation>その要素はキーボードフォーカスを受けません</translation>
+        </message>
+        <message>
+            <source>Type text into an element (a field's text is replaced, a document gets it at the cursor)</source>
+            <translation>要素に文字を入力します (入力欄は内容を置き換え、ドキュメントはカーソル位置に挿入)</translation>
+        </message>
+        <message>
+            <source>Undo in that field or editor</source>
+            <translation>その入力欄またはエディターで元に戻す</translation>
+        </message>
+        <message>
+            <source>Set a slider, number, choice, check box, tab, list row, field or splitter (sizes like 300,500)</source>
+            <translation>スライダー、数値、選択肢、チェックボックス、タブ、リストの行、入力欄、分割線 (300,500 のようなサイズ) を設定します</translation>
+        </message>
+        <message>
+            <source>Set the old value again</source>
+            <translation>元の値をもう一度設定</translation>
+        </message>
+        <message>
+            <source>No tab %1</source>
+            <translation>タブ %1 はありません</translation>
+        </message>
+        <message>
+            <source>Value %1</source>
+            <translation>値 %1</translation>
+        </message>
+        <message>
+            <source>No choice %1</source>
+            <translation>選択肢 %1 はありません</translation>
+        </message>
+        <message>
+            <source>No row %1</source>
+            <translation>行 %1 はありません</translation>
+        </message>
+        <message>
+            <source>This element has no value to set; try INPUT, CLICK or the CURSOR commands</source>
+            <translation>この要素には設定する値がありません。INPUT、CLICK、CURSOR コマンドを試してください</translation>
+        </message>
+        <message>
+            <source>Switch a check box, toggle button or checkable menu item</source>
+            <translation>チェックボックス、トグルボタン、チェック可能なメニュー項目を切り替えます</translation>
+        </message>
+        <message>
+            <source>Toggle it again</source>
+            <translation>もう一度切り替える</translation>
+        </message>
+        <message>
+            <source>That element can't be switched on and off</source>
+            <translation>その要素はオン・オフできません</translation>
+        </message>
+        <message>
+            <source>Drag from one element to another with the pointer</source>
+            <translation>ポインターで要素から要素へドラッグします</translation>
+        </message>
+        <message>
+            <source>Whatever undo the target has</source>
+            <translation>対象の持つ元に戻す</translation>
+        </message>
+        <message>
+            <source>Scroll the focused area (or an element) to the TOP or BOTTOM, or by a page UP or DOWN</source>
+            <translation>フォーカスのある領域 (または要素) を先頭 (TOP)・末尾 (BOTTOM) に、または 1 ページ上 (UP)・下 (DOWN) にスクロールします</translation>
+        </message>
+        <message>
+            <source>Nothing scrolls here; FOCUS a list, a document or a panel first</source>
+            <translation>ここにはスクロールするものがありません。先にリスト、ドキュメント、パネルに FOCUS してください</translation>
+        </message>
+        <message>
+            <source>Scrolled to %1 of %2</source>
+            <translation>%1 / %2 までスクロールしました</translation>
+        </message>
+        <message>
+            <source>Open a menu (FILE, EDIT, SELECTION, VIEW, GO, RUN, TERMINAL, GIT, TOOLS, HELP), a panel (OUTPUT, PROBLEMS…) or any command by name</source>
+            <translation>メニュー (FILE、EDIT、SELECTION、VIEW、GO、RUN、TERMINAL、GIT、TOOLS、HELP)、パネル (OUTPUT、PROBLEMS…)、または名前で任意のコマンドを開きます</translation>
+        </message>
+        <message>
+            <source>Menu open: ↑ ↓ choose, Return runs, Esc closes; GUI.INSPECT numbers its items</source>
+            <translation>メニューを開きました: ↑ ↓ で選択、Return で実行、Esc で閉じる。GUI.INSPECT で項目に番号が付きます</translation>
+        </message>
+        <message>
+            <source>Close the CURRENT popup, dialog, window or editor tab, or ALL popups and dialogs (as Cancel)</source>
+            <translation>現在 (CURRENT) のポップアップ、ダイアログ、ウィンドウ、エディタータブを閉じるか、すべて (ALL) のポップアップとダイアログを閉じます (キャンセルとして)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n closed</source>
+            <translation>
+                <numerusform>%n 個閉じました</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Popup closed</source>
+            <translation>ポップアップを閉じました</translation>
+        </message>
+        <message>
+            <source>Dialog closed</source>
+            <translation>ダイアログを閉じました</translation>
+        </message>
+        <message>
+            <source>Window closed</source>
+            <translation>ウィンドウを閉じました</translation>
+        </message>
+        <message>
+            <source>Switch to the CODE, DEV or DESIGNER studio</source>
+            <translation>CODE、DEV、DESIGNER スタジオに切り替えます</translation>
+        </message>
+        <message>
+            <source>Open a folder as the workspace, or a file in an editor</source>
+            <translation>フォルダーをワークスペースとして開くか、ファイルをエディターで開きます</translation>
+        </message>
+        <message>
+            <source>%1 doesn't exist</source>
+            <translation>%1 は存在しません</translation>
+        </message>
+        <message>
+            <source>Move the cursor of the active editor to a line (and column)</source>
+            <translation>アクティブなエディターのカーソルを行 (と列) に移動します</translation>
+        </message>
+        <message>
+            <source>Line %1</source>
+            <translation>%1 行目</translation>
+        </message>
+        <message>
+            <source>Print the active editor's file, cursor, selection and whether it has unsaved changes</source>
+            <translation>アクティブなエディターのファイル、カーソル、選択、未保存の変更の有無を表示します</translation>
+        </message>
+        <message>
+            <source>%1 — line %2, column %3, %4 selected, %5</source>
+            <translation>%1 — %2 行、%3 列、%4 文字選択、%5</translation>
+        </message>
+        <message>
+            <source>untitled</source>
+            <translation>無題</translation>
+        </message>
+        <message>
+            <source>unsaved changes</source>
+            <translation>未保存の変更あり</translation>
+        </message>
+        <message>
+            <source>saved</source>
+            <translation>保存済み</translation>
+        </message>
+        <message>
+            <source>Type text where the keyboard focus is (any language)</source>
+            <translation>キーボードフォーカスのある場所に文字を入力します (どの言語でも)</translation>
+        </message>
+        <message>
+            <source>Nothing has the keyboard focus; FOCUS something first</source>
+            <translation>キーボードフォーカスのある場所がありません。先に FOCUS してください</translation>
+        </message>
+        <message>
+            <source>Press keys: a command's shortcut runs that command, other keys go to the focus (CTRL is ⌘ on a Mac, META the Control key)</source>
+            <translation>キーを押します。コマンドのショートカットならそのコマンドを実行し、それ以外のキーはフォーカスへ送ります (Mac では CTRL は ⌘、META は Control キー)</translation>
+        </message>
+        <message>
+            <source>Whatever the key does</source>
+            <translation>そのキーの動作</translation>
+        </message>
+        <message>
+            <source>Not a key: %1</source>
+            <translation>キーではありません: %1</translation>
+        </message>
+        <message>
+            <source>Print where the command pointer is: in the window, on screen, which screen and its scale</source>
+            <translation>コマンドポインターの位置を表示します: ウィンドウ内、画面上、どの画面かとその倍率</translation>
+        </message>
+        <message>
+            <source>%1, %2 in "%3"; %4, %5 on screen %6 (scale %7); over %8</source>
+            <translation>"%3" 内 %1, %2; 画面 %6 上 %4, %5 (倍率 %7); 下にあるもの: %8</translation>
+        </message>
+        <message>
+            <source>nothing</source>
+            <translation>なし</translation>
+        </message>
+        <message>
+            <source>Move the command pointer to x y in the active window (space=screen for screen points), or into an element: &lt;element&gt; x y</source>
+            <translation>コマンドポインターをアクティブウィンドウの x y に移動します (画面座標は space=screen)。要素内へは &lt;要素&gt; x y</translation>
+        </message>
+        <message>
+            <source>%1, %2 is outside RYTE's windows</source>
+            <translation>%1, %2 は RYTE のウィンドウの外です</translation>
+        </message>
+        <message>
+            <source>Move the command pointer by dx dy</source>
+            <translation>コマンドポインターを dx dy だけ動かします</translation>
+        </message>
+        <message>
+            <source>Click at the command pointer</source>
+            <translation>コマンドポインターの位置をクリックします</translation>
+        </message>
+        <message>
+            <source>Double-click at the command pointer</source>
+            <translation>コマンドポインターの位置をダブルクリックします</translation>
+        </message>
+        <message>
+            <source>Triple-click at the command pointer (selects a line in text)</source>
+            <translation>コマンドポインターの位置をトリプルクリックします (テキストで行を選択)</translation>
+        </message>
+        <message>
+            <source>Hold a mouse button down at the command pointer (CURSOR.MOVE then drags)</source>
+            <translation>コマンドポインターの位置でマウスボタンを押したままにします (続けて CURSOR.MOVE でドラッグ)</translation>
+        </message>
+        <message>
+            <source>Let go of a mouse button</source>
+            <translation>マウスボタンを離します</translation>
+        </message>
+        <message>
+            <source>Press at x1 y1, move in steps and let go at x2 y2 (canvas strokes, selections, sliders)</source>
+            <translation>x1 y1 で押し、段階的に動かして x2 y2 で離します (キャンバスのストローク、選択、スライダー)</translation>
+        </message>
+        <message>
+            <source>The start is outside RYTE's windows</source>
+            <translation>開始点が RYTE のウィンドウの外です</translation>
+        </message>
+        <message>
+            <source>Dragged %1,%2 → %3,%4</source>
+            <translation>%1,%2 → %3,%4 にドラッグしました</translation>
+        </message>
+        <message>
+            <source>Turn the wheel at the command pointer</source>
+            <translation>コマンドポインターの位置でホイールを回します</translation>
+        </message>
+        <message>
+            <source>Rest the command pointer where it is (shows the tooltip)</source>
+            <translation>コマンドポインターをその場にとどめます (ツールチップを表示)</translation>
+        </message>
+        <message>
+            <source>Print a setting's value, default and allowed values</source>
+            <translation>設定の値、既定値、使える値を表示します</translation>
+        </message>
+        <message>
+            <source>No setting %1 (Tab completes setting names)</source>
+            <translation>設定 %1 はありません (Tab で設定名を補完できます)</translation>
+        </message>
+        <message>
+            <source>; one of %1</source>
+            <translation>; 値: %1</translation>
+        </message>
+        <message>
+            <source>Change a setting (checked against its type and allowed values)</source>
+            <translation>設定を変更します (種類と使える値を検査します)</translation>
+        </message>
+        <message>
+            <source>COMMAND.SETTING.RESET, or SET the old value shown</source>
+            <translation>COMMAND.SETTING.RESET、または表示された元の値で SET</translation>
+        </message>
+        <message>
+            <source>%1 takes a number from %2 to %3</source>
+            <translation>%1 は %2〜%3 の数値です</translation>
+        </message>
+        <message>
+            <source>%1 is one of: %2</source>
+            <translation>%1 は次のいずれかです: %2</translation>
+        </message>
+        <message>
+            <source>%1 takes JSON, like ["a", "b"]</source>
+            <translation>%1 は ["a", "b"] のような JSON を取ります</translation>
+        </message>
+        <message>
+            <source>%1: %2 → %3</source>
+            <translation>%1: %2 → %3</translation>
+        </message>
+        <message>
+            <source>Put a setting back to its default</source>
+            <translation>設定を既定値に戻します</translation>
+        </message>
+        <message>
+            <source>SET the old value again</source>
+            <translation>元の値でもう一度 SET</translation>
+        </message>
+        <message>
+            <source>%1 is back to its default</source>
+            <translation>%1 を既定値に戻しました</translation>
+        </message>
+        <message>
+            <source>List settings whose key contains the text</source>
+            <translation>キーに文字を含む設定を一覧表示します</translation>
+        </message>
+        <message>
+            <source>OPEN the console in the panel, in its own WINDOW or FULLSCREEN, CLOSE it, or CLEAR its results</source>
+            <translation>コンソールをパネル (OPEN)、別ウィンドウ (WINDOW)、全画面 (FULLSCREEN) で開く、閉じる (CLOSE)、結果を消す (CLEAR)</translation>
+        </message>
+        <message>
+            <source>Show the last commands (CLEAR forgets them)</source>
+            <translation>最近のコマンドを表示します (CLEAR で消去)</translation>
+        </message>
+        <message>
+            <source>History cleared</source>
+            <translation>履歴を消去しました</translation>
+        </message>
+        <message>
+            <source>Give a command line a short name of your own (no line: show it; LIST: all of them)</source>
+            <translation>コマンド行に自分の短い名前を付けます (行なし: 表示、LIST: すべて)</translation>
+        </message>
+        <message>
+            <source>COMMAND.ALIAS.REMOVE</source>
+            <translation>COMMAND.ALIAS.REMOVE</translation>
+        </message>
+        <message>
+            <source>No alias %1</source>
+            <translation>エイリアス %1 はありません</translation>
+        </message>
+        <message>
+            <source>An alias name uses letters, digits, _ and .</source>
+            <translation>エイリアス名には英字、数字、_、. を使います</translation>
+        </message>
+        <message>
+            <source>%1 is already a command; an alias can't hide it</source>
+            <translation>%1 はすでにコマンドです。エイリアスで隠すことはできません</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1 = %2</source>
+            <translation>COMMAND.%1 = %2</translation>
+        </message>
+        <message>
+            <source>Forget an alias</source>
+            <translation>エイリアスを削除します</translation>
+        </message>
+        <message>
+            <source>Make the alias again</source>
+            <translation>エイリアスを作り直す</translation>
+        </message>
+        <message>
+            <source>Keep command lines at hand: ADD (the last one, or a line), LIST, RUN &lt;number&gt;, REMOVE &lt;number&gt;</source>
+            <translation>コマンド行を手元に置きます: ADD (直前のコマンドか行)、LIST、RUN &lt;番号&gt;、REMOVE &lt;番号&gt;</translation>
+        </message>
+        <message>
+            <source>Nothing to add yet</source>
+            <translation>まだ追加するものがありません</translation>
+        </message>
+        <message>
+            <source>Favorite %1: %2</source>
+            <translation>お気に入り %1: %2</translation>
+        </message>
+        <message>
+            <source>No favorite %1</source>
+            <translation>お気に入り %1 はありません</translation>
+        </message>
+        <message>
+            <source>No favorites; COMMAND.FAVORITE ADD keeps the last command</source>
+            <translation>お気に入りはありません。COMMAND.FAVORITE ADD で直前のコマンドを残せます</translation>
+        </message>
+        <message>
+            <source>Print text (handy in macros)</source>
+            <translation>テキストを表示します (マクロで便利)</translation>
+        </message>
+        <message>
+            <source>In a macro: wait before the next step</source>
+            <translation>マクロ内: 次のステップの前に待ちます</translation>
+        </message>
+        <message>
+            <source>WAIT only pauses a macro between steps</source>
+            <translation>WAIT はマクロのステップ間でのみ待ちます</translation>
+        </message>
+        <message>
+            <source>In a macro: STOP at the first failed step (the default) or CONTINUE past failures</source>
+            <translation>マクロ内: 最初に失敗したステップで止める (STOP、既定) か、失敗しても続ける (CONTINUE)</translation>
+        </message>
+        <message>
+            <source>ON.ERROR applies inside a macro</source>
+            <translation>ON.ERROR はマクロの中でのみ有効です</translation>
+        </message>
+        <message>
+            <source>Start writing down the commands you run, from here and from menus, toolbars and shortcuts</source>
+            <translation>ここで、またメニュー・ツールバー・ショートカットで実行したコマンドの記録を始めます</translation>
+        </message>
+        <message>
+            <source>Recording %1; COMMAND.MACRO.STOP saves it</source>
+            <translation>%1 を記録中。COMMAND.MACRO.STOP で保存します</translation>
+        </message>
+        <message>
+            <source>Stop recording and save the macro</source>
+            <translation>記録を止めてマクロを保存します</translation>
+        </message>
+        <message>
+            <source>COMMAND.MACRO.DELETE</source>
+            <translation>COMMAND.MACRO.DELETE</translation>
+        </message>
+        <message>
+            <source>Not recording</source>
+            <translation>記録中ではありません</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved %1 (%n step(s)): %2</source>
+            <translation>
+                <numerusform>%1 を保存しました (%n ステップ): %2</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n step(s):</source>
+            <translation>
+                <numerusform>%n ステップ:</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Run a saved macro (or a .rcs file by path), a step at a time; Esc stops it</source>
+            <translation>保存したマクロ (またはパスで .rcs ファイル) を 1 ステップずつ実行します。Esc で停止</translation>
+        </message>
+        <message>
+            <source>%1 = %2 (%3; default %4%5)
+%6</source>
+            <translation>%1 = %2 (%3、既定値 %4%5)
+%6</translation>
+        </message>
+        <message>
+            <source>Undo each step where it has one</source>
+            <translation>各ステップの元に戻す (あれば)</translation>
+        </message>
+        <message>
+            <source>No macro %1 (COMMAND.MACRO.LIST)</source>
+            <translation>マクロ %1 はありません (COMMAND.MACRO.LIST)</translation>
+        </message>
+        <message>
+            <source>Run a macro one step at a time: MACRO.NEXT runs each step</source>
+            <translation>マクロを 1 ステップずつ実行します。MACRO.NEXT で各ステップを実行</translation>
+        </message>
+        <message>
+            <source>Run the next step of the macro being debugged</source>
+            <translation>デバッグ中のマクロの次のステップを実行します</translation>
+        </message>
+        <message>
+            <source>No macro is running</source>
+            <translation>実行中のマクロはありません</translation>
+        </message>
+        <message>
+            <source>Show every step a macro would run, with its variables, loops and calls worked out, without running it</source>
+            <translation>マクロが実行するすべてのステップを、変数・繰り返し・呼び出しを展開して表示します (実行はしません)</translation>
+        </message>
+        <message>
+            <source>   ← unknown command</source>
+            <translation>   ← 不明なコマンド</translation>
+        </message>
+        <message>
+            <source>List the saved macros</source>
+            <translation>保存したマクロを一覧表示します</translation>
+        </message>
+        <message>
+            <source>No macros yet; COMMAND.MACRO.RECORD &lt;name&gt; starts one. They live in %1</source>
+            <translation>まだマクロはありません。COMMAND.MACRO.RECORD &lt;名前&gt; で始めます。保存場所: %1</translation>
+        </message>
+        <message>
+            <source>Open a macro in an editor (a new one starts empty)</source>
+            <translation>マクロをエディターで開きます (新しいマクロは空で始まります)</translation>
+        </message>
+        <message>
+            <source>Undo in the editor</source>
+            <translation>エディターで元に戻す</translation>
+        </message>
+        <message>
+            <source>Move a saved macro to the trash</source>
+            <translation>保存したマクロをゴミ箱に移します</translation>
+        </message>
+        <message>
+            <source>Take it back out of the trash</source>
+            <translation>ゴミ箱から戻す</translation>
+        </message>
+        <message>
+            <source>Moved to the trash</source>
+            <translation>ゴミ箱に移しました</translation>
+        </message>
+        <message>
+            <source>Could not move %1 to the trash</source>
+            <translation>%1 をゴミ箱に移せませんでした</translation>
+        </message>
+        <message>
+            <source>Stop the running macro after its current step</source>
+            <translation>実行中のマクロを現在のステップの後で止めます</translation>
+        </message>
+        <message>
+            <source>Report how much of the screen and of RYTE's features commands reach (GUI, FEATURES or MISSING)</source>
+            <translation>コマンドが画面と RYTE の機能にどれだけ届くかを報告します (GUI、FEATURES、MISSING)</translation>
+        </message>
+        <message>
+            <source>Features: %1 menu commands and %2 built-in commands, %3 with help (%4%), %5 names taken twice</source>
+            <translation>機能: メニューコマンド %1 個、組み込みコマンド %2 個、ヘルプあり %3 個 (%4%)、重複した名前 %5 個</translation>
+        </message>
+        <message>
+            <source>Screen: %1 elements in the open windows; %2 (%3%) have typed commands (CLICK, INPUT, SETVALUE, TOGGLE), %4 take the Tab key, %5 only focus, keys and the pointer</source>
+            <translation>画面: 開いているウィンドウの要素 %1 個。専用コマンド (CLICK、INPUT、SETVALUE、TOGGLE) があるもの %2 個 (%3%)、Tab キーを受けるもの %4 個、フォーカス・キー・ポインターのみのもの %5 個</translation>
+        </message>
+        <message>
+            <source>Nothing missing</source>
+            <translation>不足はありません</translation>
+        </message>
+        <message>
+            <source>Check the registry: every command named once, with help, an example and valid arguments, aliases pointing somewhere</source>
+            <translation>レジストリを検査します: すべてのコマンドの名前が一意で、ヘルプ・例・正しい引数があり、エイリアスが実在のコマンドを指すか</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1 is defined twice</source>
+            <translation>COMMAND.%1 が 2 回定義されています</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1: a required argument comes after an optional one</source>
+            <translation>COMMAND.%1: 省略可能な引数の後に必須の引数があります</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1: &lt;%2&gt; has no choices</source>
+            <translation>COMMAND.%1: &lt;%2&gt; に選択肢がありません</translation>
+        </message>
+        <message>
+            <source>The registry is valid: %1 commands</source>
+            <translation>レジストリは正常です: コマンド %1 個</translation>
+        </message>
+        <message>
+            <source>Time the registry, the screen scan and the help, and show where the log and macros are</source>
+            <translation>レジストリ、画面の走査、ヘルプにかかる時間を測り、ログとマクロの場所を表示します</translation>
         </message>
     </context>
     <context>
@@ -15413,6 +16467,30 @@ Max: %4</source>
         <message>
             <source>Could not compress %1: %2</source>
             <translation>%1 を圧縮できません: %2</translation>
+        </message>
+        <message>
+            <source>Commands</source>
+            <translation>コマンド</translation>
+        </message>
+        <message>
+            <source>Command Console</source>
+            <translation>コマンドコンソール</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+;</source>
+            <translation>Ctrl+Alt+;</translation>
+        </message>
+        <message>
+            <source>Inspect GUI Elements</source>
+            <translation>GUI 要素に番号を表示</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+Alt+;</source>
+            <translation>Ctrl+Shift+Alt+;</translation>
+        </message>
+        <message>
+            <source>Command Help</source>
+            <translation>コマンドヘルプ</translation>
         </message>
     </context>
     <context>

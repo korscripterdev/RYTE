@@ -130,6 +130,17 @@ Ctrl+K Ctrl+W ですべてのエディターを、Ctrl+K U で保存済みのエ
 
 ウィンドウ上部の検索ボックス (*コマンドセンター*) でもクイックオープンが開きます。
 
+## コマンドコンソール: すべてをキーボードで
+
+- **Ctrl+Alt+;** でコマンドコンソールを開きます (*表示 › コマンドコンソール*)。ダイアログが開いていても開けます。`COMMAND.HELP` でコマンドのグループ、`COMMAND.SEARCH "save all"` で検索、**Tab** で名前と引数を補完、**↑ ↓** で履歴です。
+- すべてのメニューコマンドに名前があります。*ファイル › すべて保存* は `COMMAND.FILE.SAVE_ALL`、*Git: Pull* は `COMMAND.GIT.PULL` です。大文字小文字は区別せず、一意なら名前の末尾だけで足ります (`COMMAND.SAVE_ALL`)。空白を含む引数は引用符で囲み、`名前=値` も使えます。
+- **Ctrl+Shift+Alt+;** (または `COMMAND.GUI.INSPECT`) で、画面上の使えるものすべてに番号が付きます。あとは `COMMAND.CLICK 12`、`COMMAND.INPUT 23 "文字"`、`COMMAND.SETVALUE 31 75`、`COMMAND.TOGGLE 42`、`COMMAND.FOCUS 5`、`COMMAND.INSPECT 15` で操作します。画面が変わっていれば、別のものを押さずに拒否します。
+- ダイアログのボタンは文字ではなく役割で押します: `COMMAND.CLICK.OK`、`COMMAND.CLICK.CANCEL`、`COMMAND.CLICK.YES`。`COMMAND.GUICLOSE.CURRENT` は最前面のダイアログやポップアップをキャンセルとして閉じます。
+- `COMMAND.CURSOR.MOVE`、`COMMAND.CURSOR.CLICK`、`COMMAND.CURSOR.DRAG`、`COMMAND.CURSOR.SCROLL` は RYTE のウィンドウ内だけで動く専用のポインターで、キャンバスやビューポートを操作します (画面の他の場所には触れません)。`COMMAND.INPUT.TEXT` と `COMMAND.INPUT.KEY CTRL+S` で文字を入力しキーを押します。
+- `COMMAND.BEGIN` と `COMMAND.END` の間の複数行、または一度に貼り付けた複数行は、マクロとして 1 ステップずつ実行されます (**Esc** で停止)。`COMMAND.MACRO.RECORD 名前` はメニューやショートカットも含めて実行した内容を記録し、`MACRO.RUN`、`MACRO.PREVIEW`、`MACRO.DEBUG`、`MACRO.EDIT` で使います。マクロでは `SET`、`$変数`、`REPEAT`、`IF`、`FUNCTION`/`CALL`、`WAIT`、`ON.ERROR CONTINUE` が使えます。
+- `COMMAND.ALIAS`、`COMMAND.FAVORITE`、`COMMAND.HISTORY` で自分の短い名前やよく使う行を保存します。*ヘルプ › コマンドヘルプ* で全コマンドを閲覧でき、`COMMAND.HELP.EXPORT file.md` でリファレンス全体を書き出します。`COMMAND.SYSTEM.COVERAGE` はコマンドがどこまで届くかを報告します。
+- メニューコマンドはメニューから選んだときとまったく同じく、同じ確認と同じ「元に戻す」で実行されます。入力した文字と設定値は、保存される履歴やログに残りません。
+
 # エクスプローラー
 
 - フォルダーをクリックすると開いて矢印が下向きに回転し、もう一度クリックすると閉じます。

@@ -136,6 +136,17 @@ Ctrl+K Ctrl+W는 모든 에디터를, Ctrl+K U는 저장된 에디터를 닫습�
 
 창 위쪽의 검색 상자(*명령 센터*)를 눌러도 빠른 열기가 열립니다.
 
+## 명령 콘솔: 키보드만으로 전부
+
+- **Ctrl+Alt+;**로 명령 콘솔을 엽니다(*보기 › 명령 콘솔*). 대화 상자가 열려 있어도 열립니다. `COMMAND.HELP`는 명령 그룹을, `COMMAND.SEARCH "파일 저장"`은 명령 찾기를 보여 줍니다. **Tab**은 이름과 인수를 완성하고, **↑ ↓**는 기록을 불러옵니다.
+- 모든 메뉴 명령에 이름이 있습니다. *파일 › 모두 저장*은 `COMMAND.FILE.SAVE_ALL`, *Git: Pull*은 `COMMAND.GIT.PULL`입니다. 대소문자는 구분하지 않고, 겹치지 않으면 이름 끝만 써도 됩니다(`COMMAND.SAVE_ALL`). 공백이 든 인수는 따옴표로 감싸고, `이름=값`도 됩니다.
+- **Ctrl+Shift+Alt+;**(또는 `COMMAND.GUI.INSPECT`)는 화면에서 쓸 수 있는 모든 것에 번호를 붙입니다. 그다음 `COMMAND.CLICK 12`, `COMMAND.INPUT 23 "글자"`, `COMMAND.SETVALUE 31 75`, `COMMAND.TOGGLE 42`, `COMMAND.FOCUS 5`, `COMMAND.INSPECT 15`로 조작합니다. 화면이 바뀌었으면 엉뚱한 것을 누르지 않고 거절합니다.
+- 대화 상자 버튼은 글자가 아니라 역할로 누릅니다: `COMMAND.CLICK.OK`, `COMMAND.CLICK.CANCEL`, `COMMAND.CLICK.YES`. `COMMAND.GUICLOSE.CURRENT`는 맨 앞 대화 상자나 팝업을 취소로 닫습니다.
+- `COMMAND.CURSOR.MOVE`, `COMMAND.CURSOR.CLICK`, `COMMAND.CURSOR.DRAG`, `COMMAND.CURSOR.SCROLL`은 RYTE 창 안에서만 움직이는 전용 포인터로 캔버스와 뷰포트를 다룹니다(화면의 다른 곳은 건드리지 않습니다). `COMMAND.INPUT.TEXT`와 `COMMAND.INPUT.KEY CTRL+S`는 글자를 입력하고 키를 누릅니다.
+- `COMMAND.BEGIN`과 `COMMAND.END` 사이의 여러 줄, 또는 한 번에 붙여 넣은 여러 줄은 매크로로 한 단계씩 실행됩니다(**Esc**로 중지). `COMMAND.MACRO.RECORD 이름`은 메뉴와 단축키까지 포함해 실행한 것을 적어 두고, `MACRO.RUN`, `MACRO.PREVIEW`, `MACRO.DEBUG`, `MACRO.EDIT`로 씁니다. 매크로에서는 `SET`, `$변수`, `REPEAT`, `IF`, `FUNCTION`/`CALL`, `WAIT`, `ON.ERROR CONTINUE`를 쓸 수 있습니다.
+- `COMMAND.ALIAS`, `COMMAND.FAVORITE`, `COMMAND.HISTORY`로 나만의 짧은 이름과 자주 쓰는 줄을 둡니다. *도움말 › 명령 도움말*에서 모든 명령을 볼 수 있고, `COMMAND.HELP.EXPORT 파일.md`는 전체 설명서를 씁니다. `COMMAND.SYSTEM.COVERAGE`는 명령이 어디까지 닿는지 보고합니다.
+- 메뉴 명령은 메뉴에서 고른 것과 똑같이, 같은 확인 질문과 같은 실행 취소로 실행됩니다. 입력한 글자와 설정 값은 저장되는 기록과 로그에 남지 않습니다.
+
 # 탐색기
 
 - 폴더를 클릭하면 열리면서 화살표가 아래로 회전하고, 다시 클릭하면 닫힙니다.

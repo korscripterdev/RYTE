@@ -2711,6 +2711,49 @@ Durée : %6</translation>
         </message>
     </context>
     <context>
+        <name>CommandConsole</name>
+        <message>
+            <source>Filter the results</source>
+            <translation>Filtrer les résultats</translation>
+        </message>
+        <message>
+            <source>Type a command, e.g. COMMAND.HELP (Tab completes, ↑ ↓ history, Esc stops a macro)</source>
+            <translation>Tapez une commande, p. ex. COMMAND.HELP (Tab complète, ↑ ↓ historique, Échap arrête une macro)</translation>
+        </message>
+        <message>
+            <source>%1: step %2 of %3 (Esc stops)</source>
+            <translation>%1 : étape %2 sur %3 (Échap arrête)</translation>
+        </message>
+        <message>
+            <source>RYTE Command Console. COMMAND.HELP lists the commands, COMMAND.GUI.INSPECT numbers what is on screen.</source>
+            <translation>Console de commandes RYTE. COMMAND.HELP liste les commandes, COMMAND.GUI.INSPECT numérote ce qui est à l'écran.</translation>
+        </message>
+        <message>
+            <source>Unknown command</source>
+            <translation>Commande inconnue</translation>
+        </message>
+        <message>
+            <source>Unknown command. Did you mean %1?</source>
+            <translation>Commande inconnue. Vouliez-vous dire %1 ?</translation>
+        </message>
+        <message>
+            <source>Collecting a block: type COMMAND.END to run it</source>
+            <translation>Bloc en cours : tapez COMMAND.END pour l'exécuter</translation>
+        </message>
+        <message>
+            <source>Block</source>
+            <translation>Bloc</translation>
+        </message>
+        <message>
+            <source>Pasted lines</source>
+            <translation>Lignes collées</translation>
+        </message>
+        <message>
+            <source>Block discarded</source>
+            <translation>Bloc abandonné</translation>
+        </message>
+    </context>
+    <context>
         <name>CommandPalette</name>
         <message>
             <source>Type ? to see what else you can type here</source>
@@ -2719,6 +2762,1024 @@ Durée : %6</translation>
         <message>
             <source>Go to line %1</source>
             <translation>Aller à la ligne %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>CommandSystem</name>
+        <message>
+            <source>A quote is not closed</source>
+            <translation>Un guillemet n'est pas fermé</translation>
+        </message>
+        <message>
+            <source>Line %1: %2</source>
+            <translation>Ligne %1 : %2</translation>
+        </message>
+        <message>
+            <source>FUNCTION needs a name and can't be inside another block</source>
+            <translation>FUNCTION a besoin d'un nom et ne peut pas être dans un autre bloc</translation>
+        </message>
+        <message>
+            <source>ELSE without IF</source>
+            <translation>ELSE sans IF</translation>
+        </message>
+        <message>
+            <source>END without a block to close</source>
+            <translation>END sans bloc à fermer</translation>
+        </message>
+        <message>
+            <source>This block has no END</source>
+            <translation>Ce bloc n'a pas de END</translation>
+        </message>
+        <message>
+            <source>More than %1 steps; stopped so it can't run forever</source>
+            <translation>Plus de %1 étapes ; arrêté pour ne pas tourner sans fin</translation>
+        </message>
+        <message>
+            <source>SET needs a name</source>
+            <translation>SET a besoin d'un nom</translation>
+        </message>
+        <message>
+            <source>REPEAT needs a count of 0 or more</source>
+            <translation>REPEAT a besoin d'un nombre égal ou supérieur à 0</translation>
+        </message>
+        <message>
+            <source>IF takes "value", "a == b" or "a != b"</source>
+            <translation>IF accepte "valeur", "a == b" ou "a != b"</translation>
+        </message>
+        <message>
+            <source>No FUNCTION %1</source>
+            <translation>Pas de FUNCTION %1</translation>
+        </message>
+        <message>
+            <source>CALL goes more than 64 levels deep</source>
+            <translation>CALL dépasse 64 niveaux de profondeur</translation>
+        </message>
+        <message>
+            <source>An alias leads back to itself</source>
+            <translation>Un alias renvoie à lui-même</translation>
+        </message>
+        <message>
+            <source>Unknown command %1. COMMAND.SEARCH finds commands by words.</source>
+            <translation>Commande inconnue %1. COMMAND.SEARCH trouve les commandes par mots.</translation>
+        </message>
+        <message>
+            <source>Unknown command %1. Did you mean: %2</source>
+            <translation>Commande inconnue %1. Vouliez-vous dire : %2</translation>
+        </message>
+        <message>
+            <source>%1 needs &lt;%2&gt;. Syntax: %3</source>
+            <translation>%1 a besoin de &lt;%2&gt;. Syntaxe : %3</translation>
+        </message>
+        <message>
+            <source>&lt;%1&gt; is one of: %2</source>
+            <translation>&lt;%1&gt; vaut l'une de ces valeurs : %2</translation>
+        </message>
+        <message>
+            <source>&lt;%1&gt; should be a %2, not "%3"</source>
+            <translation>&lt;%1&gt; doit être un %2, pas « %3 »</translation>
+        </message>
+        <message>
+            <source>That command is gone (its extension was turned off)</source>
+            <translation>Cette commande n'existe plus (son extension a été désactivée)</translation>
+        </message>
+        <message>
+            <source>%1 is not available right now</source>
+            <translation>%1 n'est pas disponible pour le moment</translation>
+        </message>
+        <message>
+            <source>Ran COMMAND.%1 (%2)</source>
+            <translation>COMMAND.%1 exécutée (%2)</translation>
+        </message>
+        <message>
+            <source>A macro is already running; MACRO.CANCEL or Esc stops it</source>
+            <translation>Une macro est déjà en cours ; MACRO.CANCEL ou Échap l'arrête</translation>
+        </message>
+        <message>
+            <source>Nothing to run</source>
+            <translation>Rien à exécuter</translation>
+        </message>
+        <message>
+            <source>Debugging %1: COMMAND.MACRO.NEXT runs the next step: %2</source>
+            <translation>Débogage de %1 : COMMAND.MACRO.NEXT exécute l'étape suivante : %2</translation>
+        </message>
+        <message>
+            <source>Macro stopped</source>
+            <translation>Macro arrêtée</translation>
+        </message>
+        <message>
+            <source>Waiting %1 ms</source>
+            <translation>Attente de %1 ms</translation>
+        </message>
+        <message>
+            <source>Stopped at line %1 (COMMAND.ON.ERROR CONTINUE goes on past errors)</source>
+            <translation>Arrêté à la ligne %1 (COMMAND.ON.ERROR CONTINUE continue malgré les erreurs)</translation>
+        </message>
+        <message>
+            <source>No numbers yet: run COMMAND.GUI.INSPECT first</source>
+            <translation>Pas encore de numéros : lancez d'abord COMMAND.GUI.INSPECT</translation>
+        </message>
+        <message>
+            <source>No element %1 (1 to %2)</source>
+            <translation>Pas d'élément %1 (de 1 à %2)</translation>
+        </message>
+        <message>
+            <source>Element %1 is no longer on screen; run COMMAND.GUI.INSPECT again</source>
+            <translation>L'élément %1 n'est plus à l'écran ; relancez COMMAND.GUI.INSPECT</translation>
+        </message>
+        <message>
+            <source>No element "%1" (use a number from GUI.INSPECT or a path from GUI.TREE)</source>
+            <translation>Pas d'élément « %1 » (utilisez un numéro de GUI.INSPECT ou un chemin de GUI.TREE)</translation>
+        </message>
+        <message>
+            <source>Type: %1%2</source>
+            <translation>Type : %1%2</translation>
+        </message>
+        <message>
+            <source>Text: %1</source>
+            <translation>Texte : %1</translation>
+        </message>
+        <message>
+            <source>Tooltip: %1</source>
+            <translation>Info-bulle : %1</translation>
+        </message>
+        <message>
+            <source>Accessible name: %1</source>
+            <translation>Nom accessible : %1</translation>
+        </message>
+        <message>
+            <source>enabled</source>
+            <translation>activé</translation>
+        </message>
+        <message>
+            <source>disabled</source>
+            <translation>désactivé</translation>
+        </message>
+        <message>
+            <source>has focus</source>
+            <translation>a le focus</translation>
+        </message>
+        <message>
+            <source>checked</source>
+            <translation>coché</translation>
+        </message>
+        <message>
+            <source>not checked</source>
+            <translation>non coché</translation>
+        </message>
+        <message>
+            <source>value %1 (%2 to %3)</source>
+            <translation>valeur %1 (de %2 à %3)</translation>
+        </message>
+        <message>
+            <source>State: %1</source>
+            <translation>État : %1</translation>
+        </message>
+        <message>
+            <source>Place: %1,%2 in the window, %3,%4 on screen, size %5×%6</source>
+            <translation>Position : %1,%2 dans la fenêtre, %3,%4 à l'écran, taille %5×%6</translation>
+        </message>
+        <message>
+            <source>Inside: #%1</source>
+            <translation>Dans : #%1</translation>
+        </message>
+        <message>
+            <source>Contains: %1</source>
+            <translation>Contient : %1</translation>
+        </message>
+        <message>
+            <source>Commands: %1</source>
+            <translation>Commandes : %1</translation>
+        </message>
+        <message>
+            <source>Same as: COMMAND.%1</source>
+            <translation>Identique à : COMMAND.%1</translation>
+        </message>
+        <message>
+            <source>The pointer is outside RYTE's windows (%1, %2)</source>
+            <translation>Le pointeur de commandes est hors des fenêtres de RYTE (%1, %2)</translation>
+        </message>
+        <message>
+            <source>%1 at %2, %3 on %4</source>
+            <translation>%1 en %2, %3 sur %4</translation>
+        </message>
+        <message>
+            <source>Command Console</source>
+            <translation>Console de commandes</translation>
+        </message>
+        <message>
+            <source>Commands</source>
+            <translation>Commandes</translation>
+        </message>
+        <message>
+            <source>, required</source>
+            <translation>, obligatoire</translation>
+        </message>
+        <message>
+            <source>, optional</source>
+            <translation>, facultatif</translation>
+        </message>
+        <message>
+            <source>, default %1</source>
+            <translation>, par défaut %1</translation>
+        </message>
+        <message>
+            <source>, one of %1</source>
+            <translation>, parmi %1</translation>
+        </message>
+        <message>
+            <source>Syntax: %1</source>
+            <translation>Syntaxe : %1</translation>
+        </message>
+        <message>
+            <source>Arguments (also as name=value):</source>
+            <translation>Arguments (aussi sous la forme nom=valeur) :</translation>
+        </message>
+        <message>
+            <source>Examples:</source>
+            <translation>Exemples :</translation>
+        </message>
+        <message>
+            <source>Changes files, settings or documents: %1</source>
+            <translation>Modifie des fichiers, réglages ou documents : %1</translation>
+        </message>
+        <message>
+            <source>yes</source>
+            <translation>oui</translation>
+        </message>
+        <message>
+            <source>no</source>
+            <translation>non</translation>
+        </message>
+        <message>
+            <source>Undo: %1</source>
+            <translation>Annuler : %1</translation>
+        </message>
+        <message>
+            <source>nothing to undo</source>
+            <translation>rien à annuler</translation>
+        </message>
+        <message>
+            <source>The first argument can also follow a dot: COMMAND.%1.&lt;value&gt;</source>
+            <translation>Le premier argument peut aussi suivre un point : COMMAND.%1.&lt;valeur&gt;</translation>
+        </message>
+        <message>
+            <source>Related: %1</source>
+            <translation>Voir aussi : %1</translation>
+        </message>
+        <message>
+            <source>Runs in: every studio, on every system RYTE runs on</source>
+            <translation>Fonctionne : dans tous les studios, sur tous les systèmes où RYTE fonctionne</translation>
+        </message>
+        <message>
+            <source>Syntax: COMMAND.%1 (no arguments)</source>
+            <translation>Syntaxe : COMMAND.%1 (sans argument)</translation>
+        </message>
+        <message>
+            <source>Command id: %1 (keybindings.json)</source>
+            <translation>Identifiant de commande : %1 (keybindings.json)</translation>
+        </message>
+        <message>
+            <source>Menu: %1</source>
+            <translation>Menu : %1</translation>
+        </message>
+        <message>
+            <source>Shortcut: %1</source>
+            <translation>Raccourci : %1</translation>
+        </message>
+        <message>
+            <source>none (File › Preferences › Keyboard Shortcuts sets one)</source>
+            <translation>aucun (Fichier › Préférences › Raccourcis clavier en attribue un)</translation>
+        </message>
+        <message>
+            <source>Available now: %1</source>
+            <translation>Disponible maintenant : %1</translation>
+        </message>
+        <message>
+            <source>From the extension %1</source>
+            <translation>De l'extension %1</translation>
+        </message>
+        <message>
+            <source>Runs the same action as the menu item, with its own confirmations; in the editor, Undo takes back its edits.</source>
+            <translation>Exécute la même action que l'élément de menu, avec ses propres confirmations ; dans l'éditeur, Annuler défait ses modifications.</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1 is an alias for: %2</source>
+            <translation>COMMAND.%1 est un alias de : %2</translation>
+        </message>
+        <message>
+            <source>Made from the command registry by COMMAND.HELP.EXPORT.</source>
+            <translation>Généré à partir du registre des commandes par COMMAND.HELP.EXPORT.</translation>
+        </message>
+        <message>
+            <source>Command Help</source>
+            <translation>Aide des commandes</translation>
+        </message>
+        <message>
+            <source>Search commands (↓ moves to the list)</source>
+            <translation>Rechercher des commandes (↓ passe à la liste)</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1 has no help or example</source>
+            <translation>COMMAND.%1 n'a pas d'aide ni d'exemple</translation>
+        </message>
+        <message>
+            <source>"%1" has the same name as another command (%2); only the first is reachable by name</source>
+            <translation>« %1 » porte le même nom qu'une autre commande (%2) ; seule la première est accessible par son nom</translation>
+        </message>
+        <message>
+            <source>The alias %1 points to %2, which doesn't exist</source>
+            <translation>L'alias %1 pointe vers %2, qui n'existe pas</translation>
+        </message>
+        <message>
+            <source>%1 (%2): focus, keys and pointer only</source>
+            <translation>%1 (%2) : focus, touches et pointeur seulement</translation>
+        </message>
+        <message>
+            <source>Explain a command, or an element by its number</source>
+            <translation>Explique une commande, ou un élément par son numéro</translation>
+        </message>
+        <message>
+            <source>No command or group %1</source>
+            <translation>Pas de commande ni de groupe %1</translation>
+        </message>
+        <message>
+            <source>Write the whole command reference to a Markdown file</source>
+            <translation>Écrit toute la référence des commandes dans un fichier Markdown</translation>
+        </message>
+        <message>
+            <source>delete the file</source>
+            <translation>supprimer le fichier</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>Impossible d'écrire %1</translation>
+        </message>
+        <message>
+            <source>Wrote %1</source>
+            <translation>%1 écrit</translation>
+        </message>
+        <message>
+            <source>List the command groups, one group, every command (ALL) or what works now (CURRENT)</source>
+            <translation>Liste les groupes de commandes, un groupe, toutes les commandes (ALL) ou ce qui fonctionne maintenant (CURRENT)</translation>
+        </message>
+        <message>
+            <source>Window: %1</source>
+            <translation>Fenêtre : %1</translation>
+        </message>
+        <message>
+            <source>Focus: %1 %2</source>
+            <translation>Focus : %1 %2</translation>
+        </message>
+        <message>
+            <source>Dialog buttons: %1</source>
+            <translation>Boutons de la boîte de dialogue : %1</translation>
+        </message>
+        <message>
+            <source>none (COMMAND.GUICLOSE.CURRENT closes it)</source>
+            <translation>aucun (COMMAND.GUICLOSE.CURRENT la ferme)</translation>
+        </message>
+        <message>
+            <source>Find commands by words in their name, menu text (in your language) or help</source>
+            <translation>Trouve des commandes par les mots de leur nom, du texte du menu (dans votre langue) ou de l'aide</translation>
+        </message>
+        <message>
+            <source>No command matches</source>
+            <translation>Aucune commande ne correspond</translation>
+        </message>
+        <message>
+            <source>Number what can be used on screen (CURRENT: only the focused area, ALL: every window, OFF: hide)</source>
+            <translation>Numérote ce qui peut être utilisé à l'écran (CURRENT : seulement la zone avec le focus, ALL : toutes les fenêtres, OFF : masquer)</translation>
+        </message>
+        <message>
+            <source>Numbers hidden</source>
+            <translation>Numéros masqués</translation>
+        </message>
+        <message>
+            <source>Registry: %1 names in %2 ms
+Screen scan: %3 elements in %4 ms (only when asked, never per frame)
+Whole help: %5 KB in %6 ms
+Log: %7
+Macros: %8</source>
+            <translation>Registre : %1 noms en %2 ms
+Analyse de l'écran : %3 éléments en %4 ms (seulement sur demande, jamais à chaque image)
+Aide complète : %5 Ko en %6 ms
+Journal : %7
+Macros : %8</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 finished (%n step(s))</source>
+            <translation>
+                <numerusform>%1 terminé (%n étape)</numerusform>
+                <numerusform>%1 terminé (%n étapes)</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n command(s). COMMAND.LIST.&lt;CATEGORY&gt; lists one group, COMMAND.HELP &lt;name&gt; explains one:</source>
+            <translation>
+                <numerusform>%n commande. COMMAND.LIST.&lt;CATÉGORIE&gt; liste un groupe, COMMAND.HELP &lt;nom&gt; en explique une :</numerusform>
+                <numerusform>%n commandes. COMMAND.LIST.&lt;CATÉGORIE&gt; liste un groupe, COMMAND.HELP &lt;nom&gt; en explique une :</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n menu command(s) can run now (COMMAND.LIST.ALL lists them)</source>
+            <translation>
+                <numerusform>%n commande de menu peut s'exécuter maintenant (COMMAND.LIST.ALL les liste)</numerusform>
+                <numerusform>%n commandes de menu peuvent s'exécuter maintenant (COMMAND.LIST.ALL les liste)</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n element(s) numbered in %1 ms. COMMAND.GUI.LIST names them, COMMAND.CLICK &lt;number&gt; uses one.</source>
+            <translation>
+                <numerusform>%n élément numéroté en %1 ms. COMMAND.GUI.LIST les nomme, COMMAND.CLICK &lt;numéro&gt; en utilise un.</numerusform>
+                <numerusform>%n éléments numérotés en %1 ms. COMMAND.GUI.LIST les nomme, COMMAND.CLICK &lt;numéro&gt; en utilise un.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>List the numbered elements with their type and text</source>
+            <translation>Liste les éléments numérotés avec leur type et leur texte</translation>
+        </message>
+        <message>
+            <source>Print the widget tree of the active window (or under an element) with stable paths</source>
+            <translation>Affiche l'arbre des widgets de la fenêtre active (ou sous un élément) avec des chemins stables</translation>
+        </message>
+        <message>
+            <source> (out of view)</source>
+            <translation> (hors de la vue)</translation>
+        </message>
+        <message>
+            <source>Find elements by text, tooltip, accessible name or object name</source>
+            <translation>Trouve des éléments par texte, info-bulle, nom accessible ou nom d'objet</translation>
+        </message>
+        <message>
+            <source>Nothing on screen matches "%1"</source>
+            <translation>Rien à l'écran ne correspond à « %1 »</translation>
+        </message>
+        <message>
+            <source>Outline an element for a moment</source>
+            <translation>Encadre un élément un instant</translation>
+        </message>
+        <message>
+            <source>Show an element's type, text, state, place, parent, children and the commands that work on it</source>
+            <translation>Montre le type, le texte, l'état, la position, le parent, les enfants d'un élément et les commandes qui agissent dessus</translation>
+        </message>
+        <message>
+            <source>Press an element, or a dialog's button by its role (OK, CANCEL, YES, NO, SAVE, DISCARD, APPLY, CLOSE…)</source>
+            <translation>Appuie sur un élément, ou sur un bouton de boîte de dialogue par son rôle (OK, CANCEL, YES, NO, SAVE, DISCARD, APPLY, CLOSE…)</translation>
+        </message>
+        <message>
+            <source>Pressed %1</source>
+            <translation>%1 appuyé</translation>
+        </message>
+        <message>
+            <source>No %1 button in the active window</source>
+            <translation>Pas de bouton %1 dans la fenêtre active</translation>
+        </message>
+        <message>
+            <source>No %1 button here. There are: %2</source>
+            <translation>Pas de bouton %1 ici. Il y a : %2</translation>
+        </message>
+        <message>
+            <source>That element is disabled</source>
+            <translation>Cet élément est désactivé</translation>
+        </message>
+        <message>
+            <source>Clicked</source>
+            <translation>Cliqué</translation>
+        </message>
+        <message>
+            <source>Open an element's context menu</source>
+            <translation>Ouvre le menu contextuel d'un élément</translation>
+        </message>
+        <message>
+            <source>Context menu requested; GUI.INSPECT numbers its items</source>
+            <translation>Menu contextuel demandé ; GUI.INSPECT numérote ses éléments</translation>
+        </message>
+        <message>
+            <source>Double-click an element (opens items in lists and trees)</source>
+            <translation>Double-clique sur un élément (ouvre les éléments des listes et des arbres)</translation>
+        </message>
+        <message>
+            <source>Put the keyboard focus on an element, or on EDITOR, CONSOLE, TERMINAL, NEXT or PREVIOUS</source>
+            <translation>Place le focus clavier sur un élément, ou sur EDITOR, CONSOLE, TERMINAL, NEXT ou PREVIOUS</translation>
+        </message>
+        <message>
+            <source>No code editor is open</source>
+            <translation>Aucun éditeur de code n'est ouvert</translation>
+        </message>
+        <message>
+            <source>Nothing else can take the focus here</source>
+            <translation>Rien d'autre ne peut prendre le focus ici</translation>
+        </message>
+        <message>
+            <source>That element doesn't take the keyboard focus</source>
+            <translation>Cet élément ne prend pas le focus clavier</translation>
+        </message>
+        <message>
+            <source>Type text into an element (a field's text is replaced, a document gets it at the cursor)</source>
+            <translation>Tape du texte dans un élément (le texte d'un champ est remplacé, un document le reçoit au curseur)</translation>
+        </message>
+        <message>
+            <source>Undo in that field or editor</source>
+            <translation>Annuler dans ce champ ou cet éditeur</translation>
+        </message>
+        <message>
+            <source>Set a slider, number, choice, check box, tab, list row, field or splitter (sizes like 300,500)</source>
+            <translation>Règle un curseur, un nombre, un choix, une case à cocher, un onglet, une ligne de liste, un champ ou un séparateur (tailles comme 300,500)</translation>
+        </message>
+        <message>
+            <source>Set the old value again</source>
+            <translation>Remettre l'ancienne valeur</translation>
+        </message>
+        <message>
+            <source>No tab %1</source>
+            <translation>Pas d'onglet %1</translation>
+        </message>
+        <message>
+            <source>Value %1</source>
+            <translation>Valeur %1</translation>
+        </message>
+        <message>
+            <source>No choice %1</source>
+            <translation>Pas de choix %1</translation>
+        </message>
+        <message>
+            <source>No row %1</source>
+            <translation>Pas de ligne %1</translation>
+        </message>
+        <message>
+            <source>This element has no value to set; try INPUT, CLICK or the CURSOR commands</source>
+            <translation>Cet élément n'a pas de valeur à régler ; essayez INPUT, CLICK ou les commandes CURSOR</translation>
+        </message>
+        <message>
+            <source>Switch a check box, toggle button or checkable menu item</source>
+            <translation>Bascule une case à cocher, un bouton bascule ou un élément de menu cochable</translation>
+        </message>
+        <message>
+            <source>Toggle it again</source>
+            <translation>Le basculer de nouveau</translation>
+        </message>
+        <message>
+            <source>That element can't be switched on and off</source>
+            <translation>Cet élément ne peut pas être activé et désactivé</translation>
+        </message>
+        <message>
+            <source>Drag from one element to another with the pointer</source>
+            <translation>Fait glisser d'un élément à un autre avec le pointeur</translation>
+        </message>
+        <message>
+            <source>Whatever undo the target has</source>
+            <translation>L'annulation propre à la cible</translation>
+        </message>
+        <message>
+            <source>Scroll the focused area (or an element) to the TOP or BOTTOM, or by a page UP or DOWN</source>
+            <translation>Fait défiler la zone avec le focus (ou un élément) en haut (TOP) ou en bas (BOTTOM), ou d'une page vers le haut (UP) ou le bas (DOWN)</translation>
+        </message>
+        <message>
+            <source>Nothing scrolls here; FOCUS a list, a document or a panel first</source>
+            <translation>Rien ne défile ici ; faites d'abord FOCUS sur une liste, un document ou un panneau</translation>
+        </message>
+        <message>
+            <source>Scrolled to %1 of %2</source>
+            <translation>Défilé à %1 sur %2</translation>
+        </message>
+        <message>
+            <source>Open a menu (FILE, EDIT, SELECTION, VIEW, GO, RUN, TERMINAL, GIT, TOOLS, HELP), a panel (OUTPUT, PROBLEMS…) or any command by name</source>
+            <translation>Ouvre un menu (FILE, EDIT, SELECTION, VIEW, GO, RUN, TERMINAL, GIT, TOOLS, HELP), un panneau (OUTPUT, PROBLEMS…) ou n'importe quelle commande par son nom</translation>
+        </message>
+        <message>
+            <source>Menu open: ↑ ↓ choose, Return runs, Esc closes; GUI.INSPECT numbers its items</source>
+            <translation>Menu ouvert : ↑ ↓ choisissent, Retour exécute, Échap ferme ; GUI.INSPECT numérote ses éléments</translation>
+        </message>
+        <message>
+            <source>Close the CURRENT popup, dialog, window or editor tab, or ALL popups and dialogs (as Cancel)</source>
+            <translation>Ferme la fenêtre surgissante, la boîte de dialogue, la fenêtre ou l'onglet d'éditeur actuel (CURRENT), ou toutes (ALL) les fenêtres surgissantes et boîtes de dialogue (comme Annuler)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n closed</source>
+            <translation>
+                <numerusform>%n fermé</numerusform>
+                <numerusform>%n fermés</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Popup closed</source>
+            <translation>Fenêtre surgissante fermée</translation>
+        </message>
+        <message>
+            <source>Dialog closed</source>
+            <translation>Boîte de dialogue fermée</translation>
+        </message>
+        <message>
+            <source>Window closed</source>
+            <translation>Fenêtre fermée</translation>
+        </message>
+        <message>
+            <source>Switch to the CODE, DEV or DESIGNER studio</source>
+            <translation>Passe au studio CODE, DEV ou DESIGNER</translation>
+        </message>
+        <message>
+            <source>Open a folder as the workspace, or a file in an editor</source>
+            <translation>Ouvre un dossier comme espace de travail, ou un fichier dans un éditeur</translation>
+        </message>
+        <message>
+            <source>%1 doesn't exist</source>
+            <translation>%1 n'existe pas</translation>
+        </message>
+        <message>
+            <source>Move the cursor of the active editor to a line (and column)</source>
+            <translation>Déplace le curseur de l'éditeur actif à une ligne (et une colonne)</translation>
+        </message>
+        <message>
+            <source>Line %1</source>
+            <translation>Ligne %1</translation>
+        </message>
+        <message>
+            <source>Print the active editor's file, cursor, selection and whether it has unsaved changes</source>
+            <translation>Affiche le fichier, le curseur, la sélection de l'éditeur actif et s'il a des modifications non enregistrées</translation>
+        </message>
+        <message>
+            <source>%1 — line %2, column %3, %4 selected, %5</source>
+            <translation>%1 — ligne %2, colonne %3, %4 sélectionnés, %5</translation>
+        </message>
+        <message>
+            <source>untitled</source>
+            <translation>sans titre</translation>
+        </message>
+        <message>
+            <source>unsaved changes</source>
+            <translation>modifications non enregistrées</translation>
+        </message>
+        <message>
+            <source>saved</source>
+            <translation>enregistré</translation>
+        </message>
+        <message>
+            <source>Type text where the keyboard focus is (any language)</source>
+            <translation>Tape du texte là où se trouve le focus clavier (dans n'importe quelle langue)</translation>
+        </message>
+        <message>
+            <source>Nothing has the keyboard focus; FOCUS something first</source>
+            <translation>Rien n'a le focus clavier ; faites d'abord FOCUS sur quelque chose</translation>
+        </message>
+        <message>
+            <source>Press keys: a command's shortcut runs that command, other keys go to the focus (CTRL is ⌘ on a Mac, META the Control key)</source>
+            <translation>Appuie sur des touches : le raccourci d'une commande exécute cette commande, les autres touches vont au focus (CTRL est ⌘ sur Mac, META la touche Contrôle)</translation>
+        </message>
+        <message>
+            <source>Whatever the key does</source>
+            <translation>Ce que fait la touche</translation>
+        </message>
+        <message>
+            <source>Not a key: %1</source>
+            <translation>Ce n'est pas une touche : %1</translation>
+        </message>
+        <message>
+            <source>Print where the command pointer is: in the window, on screen, which screen and its scale</source>
+            <translation>Affiche où est le pointeur de commandes : dans la fenêtre, à l'écran, sur quel écran et à quelle échelle</translation>
+        </message>
+        <message>
+            <source>%1, %2 in "%3"; %4, %5 on screen %6 (scale %7); over %8</source>
+            <translation>%1, %2 dans « %3 » ; %4, %5 sur l'écran %6 (échelle %7) ; au-dessus de %8</translation>
+        </message>
+        <message>
+            <source>nothing</source>
+            <translation>rien</translation>
+        </message>
+        <message>
+            <source>Move the command pointer to x y in the active window (space=screen for screen points), or into an element: &lt;element&gt; x y</source>
+            <translation>Déplace le pointeur de commandes à x y dans la fenêtre active (space=screen pour des points d'écran), ou dans un élément : &lt;élément&gt; x y</translation>
+        </message>
+        <message>
+            <source>%1, %2 is outside RYTE's windows</source>
+            <translation>%1, %2 est hors des fenêtres de RYTE</translation>
+        </message>
+        <message>
+            <source>Move the command pointer by dx dy</source>
+            <translation>Déplace le pointeur de commandes de dx dy</translation>
+        </message>
+        <message>
+            <source>Click at the command pointer</source>
+            <translation>Clique au pointeur de commandes</translation>
+        </message>
+        <message>
+            <source>Double-click at the command pointer</source>
+            <translation>Double-clique au pointeur de commandes</translation>
+        </message>
+        <message>
+            <source>Triple-click at the command pointer (selects a line in text)</source>
+            <translation>Triple-clique au pointeur de commandes (sélectionne une ligne de texte)</translation>
+        </message>
+        <message>
+            <source>Hold a mouse button down at the command pointer (CURSOR.MOVE then drags)</source>
+            <translation>Maintient un bouton de la souris enfoncé au pointeur de commandes (puis CURSOR.MOVE fait glisser)</translation>
+        </message>
+        <message>
+            <source>Let go of a mouse button</source>
+            <translation>Relâche un bouton de la souris</translation>
+        </message>
+        <message>
+            <source>Press at x1 y1, move in steps and let go at x2 y2 (canvas strokes, selections, sliders)</source>
+            <translation>Appuie en x1 y1, se déplace par étapes et relâche en x2 y2 (traits sur un canevas, sélections, curseurs)</translation>
+        </message>
+        <message>
+            <source>The start is outside RYTE's windows</source>
+            <translation>Le départ est hors des fenêtres de RYTE</translation>
+        </message>
+        <message>
+            <source>Dragged %1,%2 → %3,%4</source>
+            <translation>Glissé de %1,%2 → %3,%4</translation>
+        </message>
+        <message>
+            <source>Turn the wheel at the command pointer</source>
+            <translation>Tourne la molette au pointeur de commandes</translation>
+        </message>
+        <message>
+            <source>Rest the command pointer where it is (shows the tooltip)</source>
+            <translation>Laisse le pointeur de commandes sur place (affiche l'info-bulle)</translation>
+        </message>
+        <message>
+            <source>Print a setting's value, default and allowed values</source>
+            <translation>Affiche la valeur d'un réglage, sa valeur par défaut et les valeurs permises</translation>
+        </message>
+        <message>
+            <source>No setting %1 (Tab completes setting names)</source>
+            <translation>Pas de réglage %1 (Tab complète les noms des réglages)</translation>
+        </message>
+        <message>
+            <source>; one of %1</source>
+            <translation>; parmi %1</translation>
+        </message>
+        <message>
+            <source>Change a setting (checked against its type and allowed values)</source>
+            <translation>Modifie un réglage (vérifié selon son type et les valeurs permises)</translation>
+        </message>
+        <message>
+            <source>COMMAND.SETTING.RESET, or SET the old value shown</source>
+            <translation>COMMAND.SETTING.RESET, ou SET avec l'ancienne valeur affichée</translation>
+        </message>
+        <message>
+            <source>%1 takes a number from %2 to %3</source>
+            <translation>%1 accepte un nombre de %2 à %3</translation>
+        </message>
+        <message>
+            <source>%1 is one of: %2</source>
+            <translation>%1 vaut l'une de ces valeurs : %2</translation>
+        </message>
+        <message>
+            <source>%1 takes JSON, like ["a", "b"]</source>
+            <translation>%1 accepte du JSON, comme ["a", "b"]</translation>
+        </message>
+        <message>
+            <source>%1: %2 → %3</source>
+            <translation>%1 : %2 → %3</translation>
+        </message>
+        <message>
+            <source>Put a setting back to its default</source>
+            <translation>Remet un réglage à sa valeur par défaut</translation>
+        </message>
+        <message>
+            <source>SET the old value again</source>
+            <translation>SET de nouveau avec l'ancienne valeur</translation>
+        </message>
+        <message>
+            <source>%1 is back to its default</source>
+            <translation>%1 revient à sa valeur par défaut</translation>
+        </message>
+        <message>
+            <source>List settings whose key contains the text</source>
+            <translation>Liste les réglages dont la clé contient le texte</translation>
+        </message>
+        <message>
+            <source>OPEN the console in the panel, in its own WINDOW or FULLSCREEN, CLOSE it, or CLEAR its results</source>
+            <translation>Ouvre (OPEN) la console dans le panneau, dans sa propre fenêtre (WINDOW) ou en plein écran (FULLSCREEN), la ferme (CLOSE) ou efface ses résultats (CLEAR)</translation>
+        </message>
+        <message>
+            <source>Show the last commands (CLEAR forgets them)</source>
+            <translation>Affiche les dernières commandes (CLEAR les oublie)</translation>
+        </message>
+        <message>
+            <source>History cleared</source>
+            <translation>Historique effacé</translation>
+        </message>
+        <message>
+            <source>Give a command line a short name of your own (no line: show it; LIST: all of them)</source>
+            <translation>Donne à une ligne de commande un nom court à vous (sans ligne : l'affiche ; LIST : tous)</translation>
+        </message>
+        <message>
+            <source>COMMAND.ALIAS.REMOVE</source>
+            <translation>COMMAND.ALIAS.REMOVE</translation>
+        </message>
+        <message>
+            <source>No alias %1</source>
+            <translation>Pas d'alias %1</translation>
+        </message>
+        <message>
+            <source>An alias name uses letters, digits, _ and .</source>
+            <translation>Un nom d'alias utilise des lettres, des chiffres, _ et .</translation>
+        </message>
+        <message>
+            <source>%1 is already a command; an alias can't hide it</source>
+            <translation>%1 est déjà une commande ; un alias ne peut pas la masquer</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1 = %2</source>
+            <translation>COMMAND.%1 = %2</translation>
+        </message>
+        <message>
+            <source>Forget an alias</source>
+            <translation>Oublie un alias</translation>
+        </message>
+        <message>
+            <source>Make the alias again</source>
+            <translation>Recréer l'alias</translation>
+        </message>
+        <message>
+            <source>Keep command lines at hand: ADD (the last one, or a line), LIST, RUN &lt;number&gt;, REMOVE &lt;number&gt;</source>
+            <translation>Garde des lignes de commande sous la main : ADD (la dernière, ou une ligne), LIST, RUN &lt;numéro&gt;, REMOVE &lt;numéro&gt;</translation>
+        </message>
+        <message>
+            <source>Nothing to add yet</source>
+            <translation>Rien à ajouter pour l'instant</translation>
+        </message>
+        <message>
+            <source>Favorite %1: %2</source>
+            <translation>Favori %1 : %2</translation>
+        </message>
+        <message>
+            <source>No favorite %1</source>
+            <translation>Pas de favori %1</translation>
+        </message>
+        <message>
+            <source>No favorites; COMMAND.FAVORITE ADD keeps the last command</source>
+            <translation>Pas de favoris ; COMMAND.FAVORITE ADD garde la dernière commande</translation>
+        </message>
+        <message>
+            <source>Print text (handy in macros)</source>
+            <translation>Affiche du texte (pratique dans les macros)</translation>
+        </message>
+        <message>
+            <source>In a macro: wait before the next step</source>
+            <translation>Dans une macro : attend avant l'étape suivante</translation>
+        </message>
+        <message>
+            <source>WAIT only pauses a macro between steps</source>
+            <translation>WAIT ne fait une pause qu'entre les étapes d'une macro</translation>
+        </message>
+        <message>
+            <source>In a macro: STOP at the first failed step (the default) or CONTINUE past failures</source>
+            <translation>Dans une macro : s'arrête (STOP) à la première étape en échec (par défaut) ou continue (CONTINUE) malgré les échecs</translation>
+        </message>
+        <message>
+            <source>ON.ERROR applies inside a macro</source>
+            <translation>ON.ERROR s'applique dans une macro</translation>
+        </message>
+        <message>
+            <source>Start writing down the commands you run, from here and from menus, toolbars and shortcuts</source>
+            <translation>Commence à noter les commandes que vous exécutez, d'ici et depuis les menus, barres d'outils et raccourcis</translation>
+        </message>
+        <message>
+            <source>Recording %1; COMMAND.MACRO.STOP saves it</source>
+            <translation>Enregistrement de %1 ; COMMAND.MACRO.STOP l'enregistre</translation>
+        </message>
+        <message>
+            <source>Stop recording and save the macro</source>
+            <translation>Arrête l'enregistrement et enregistre la macro</translation>
+        </message>
+        <message>
+            <source>COMMAND.MACRO.DELETE</source>
+            <translation>COMMAND.MACRO.DELETE</translation>
+        </message>
+        <message>
+            <source>Not recording</source>
+            <translation>Pas d'enregistrement en cours</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved %1 (%n step(s)): %2</source>
+            <translation>
+                <numerusform>%1 enregistrée (%n étape) : %2</numerusform>
+                <numerusform>%1 enregistrée (%n étapes) : %2</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n step(s):</source>
+            <translation>
+                <numerusform>%n étape :</numerusform>
+                <numerusform>%n étapes :</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Run a saved macro (or a .rcs file by path), a step at a time; Esc stops it</source>
+            <translation>Exécute une macro enregistrée (ou un fichier .rcs par son chemin), une étape à la fois ; Échap l'arrête</translation>
+        </message>
+        <message>
+            <source>%1 = %2 (%3; default %4%5)
+%6</source>
+            <translation>%1 = %2 (%3 ; par défaut %4%5)
+%6</translation>
+        </message>
+        <message>
+            <source>Undo each step where it has one</source>
+            <translation>L'annulation de chaque étape, si elle en a une</translation>
+        </message>
+        <message>
+            <source>No macro %1 (COMMAND.MACRO.LIST)</source>
+            <translation>Pas de macro %1 (COMMAND.MACRO.LIST)</translation>
+        </message>
+        <message>
+            <source>Run a macro one step at a time: MACRO.NEXT runs each step</source>
+            <translation>Exécute une macro une étape à la fois : MACRO.NEXT exécute chaque étape</translation>
+        </message>
+        <message>
+            <source>Run the next step of the macro being debugged</source>
+            <translation>Exécute l'étape suivante de la macro en débogage</translation>
+        </message>
+        <message>
+            <source>No macro is running</source>
+            <translation>Aucune macro en cours</translation>
+        </message>
+        <message>
+            <source>Show every step a macro would run, with its variables, loops and calls worked out, without running it</source>
+            <translation>Montre chaque étape qu'une macro exécuterait, variables, boucles et appels résolus, sans l'exécuter</translation>
+        </message>
+        <message>
+            <source>   ← unknown command</source>
+            <translation>   ← commande inconnue</translation>
+        </message>
+        <message>
+            <source>List the saved macros</source>
+            <translation>Liste les macros enregistrées</translation>
+        </message>
+        <message>
+            <source>No macros yet; COMMAND.MACRO.RECORD &lt;name&gt; starts one. They live in %1</source>
+            <translation>Pas encore de macros ; COMMAND.MACRO.RECORD &lt;nom&gt; en commence une. Elles sont dans %1</translation>
+        </message>
+        <message>
+            <source>Open a macro in an editor (a new one starts empty)</source>
+            <translation>Ouvre une macro dans un éditeur (une nouvelle commence vide)</translation>
+        </message>
+        <message>
+            <source>Undo in the editor</source>
+            <translation>Annuler dans l'éditeur</translation>
+        </message>
+        <message>
+            <source>Move a saved macro to the trash</source>
+            <translation>Met une macro enregistrée à la corbeille</translation>
+        </message>
+        <message>
+            <source>Take it back out of the trash</source>
+            <translation>La ressortir de la corbeille</translation>
+        </message>
+        <message>
+            <source>Moved to the trash</source>
+            <translation>Mise à la corbeille</translation>
+        </message>
+        <message>
+            <source>Could not move %1 to the trash</source>
+            <translation>Impossible de mettre %1 à la corbeille</translation>
+        </message>
+        <message>
+            <source>Stop the running macro after its current step</source>
+            <translation>Arrête la macro en cours après son étape actuelle</translation>
+        </message>
+        <message>
+            <source>Report how much of the screen and of RYTE's features commands reach (GUI, FEATURES or MISSING)</source>
+            <translation>Indique quelle part de l'écran et des fonctions de RYTE les commandes atteignent (GUI, FEATURES ou MISSING)</translation>
+        </message>
+        <message>
+            <source>Features: %1 menu commands and %2 built-in commands, %3 with help (%4%), %5 names taken twice</source>
+            <translation>Fonctions : %1 commandes de menu et %2 commandes intégrées, %3 avec aide (%4%), %5 noms en double</translation>
+        </message>
+        <message>
+            <source>Screen: %1 elements in the open windows; %2 (%3%) have typed commands (CLICK, INPUT, SETVALUE, TOGGLE), %4 take the Tab key, %5 only focus, keys and the pointer</source>
+            <translation>Écran : %1 éléments dans les fenêtres ouvertes ; %2 (%3%) ont des commandes dédiées (CLICK, INPUT, SETVALUE, TOGGLE), %4 reçoivent la touche Tab, %5 seulement focus, touches et pointeur</translation>
+        </message>
+        <message>
+            <source>Nothing missing</source>
+            <translation>Rien ne manque</translation>
+        </message>
+        <message>
+            <source>Check the registry: every command named once, with help, an example and valid arguments, aliases pointing somewhere</source>
+            <translation>Vérifie le registre : chaque commande nommée une seule fois, avec aide, exemple et arguments valides, et des alias qui pointent quelque part</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1 is defined twice</source>
+            <translation>COMMAND.%1 est défini deux fois</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1: a required argument comes after an optional one</source>
+            <translation>COMMAND.%1 : un argument obligatoire suit un argument facultatif</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1: &lt;%2&gt; has no choices</source>
+            <translation>COMMAND.%1 : &lt;%2&gt; n'a pas de choix</translation>
+        </message>
+        <message>
+            <source>The registry is valid: %1 commands</source>
+            <translation>Le registre est valide : %1 commandes</translation>
+        </message>
+        <message>
+            <source>Time the registry, the screen scan and the help, and show where the log and macros are</source>
+            <translation>Chronomètre le registre, l'analyse de l'écran et l'aide, et montre où sont le journal et les macros</translation>
         </message>
     </context>
     <context>
@@ -15534,6 +16595,30 @@ Max : %4</translation>
         <message>
             <source>Could not compress %1: %2</source>
             <translation>Impossible de compresser %1 : %2</translation>
+        </message>
+        <message>
+            <source>Commands</source>
+            <translation>Commandes</translation>
+        </message>
+        <message>
+            <source>Command Console</source>
+            <translation>Console de commandes</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+;</source>
+            <translation>Ctrl+Alt+;</translation>
+        </message>
+        <message>
+            <source>Inspect GUI Elements</source>
+            <translation>Numéroter les éléments de l'interface</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+Alt+;</source>
+            <translation>Ctrl+Shift+Alt+;</translation>
+        </message>
+        <message>
+            <source>Command Help</source>
+            <translation>Aide des commandes</translation>
         </message>
     </context>
     <context>

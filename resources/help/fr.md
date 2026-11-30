@@ -130,6 +130,17 @@ Ctrl+K Ctrl+W ferme tous les éditeurs et Ctrl+K U ferme ceux qui sont enregistr
 
 La zone de recherche en haut de la fenêtre (*centre de commandes*) ouvre aussi l’ouverture rapide.
 
+## Console de commandes : tout au clavier
+
+- **Ctrl+Alt+;** ouvre la console de commandes (*Affichage › Console de commandes*), même par-dessus une boîte de dialogue ouverte. Tapez `COMMAND.HELP` pour les groupes de commandes, `COMMAND.SEARCH "save all"` pour en trouver une, **Tab** pour compléter noms et arguments, **↑ ↓** pour l'historique.
+- Chaque commande de menu a un nom : *Fichier › Tout enregistrer* est `COMMAND.FILE.SAVE_ALL`, *Git: Pull* est `COMMAND.GIT.PULL`. Les noms ignorent la casse, et la fin d'un nom suffit quand elle est unique (`COMMAND.SAVE_ALL`). Les arguments prennent des guillemets pour les espaces et la forme `nom=valeur`.
+- **Ctrl+Shift+Alt+;** (ou `COMMAND.GUI.INSPECT`) met un numéro sur tout ce qui est utilisable à l'écran. Ensuite `COMMAND.CLICK 12`, `COMMAND.INPUT 23 "texte"`, `COMMAND.SETVALUE 31 75`, `COMMAND.TOGGLE 42`, `COMMAND.FOCUS 5` et `COMMAND.INSPECT 15` agissent dessus. Si l'écran a changé, le numéro refuse au lieu de toucher autre chose.
+- Les boutons des boîtes de dialogue se désignent par leur rôle, pas par leur texte : `COMMAND.CLICK.OK`, `COMMAND.CLICK.CANCEL`, `COMMAND.CLICK.YES`. `COMMAND.GUICLOSE.CURRENT` ferme la boîte de dialogue ou la fenêtre surgissante au premier plan comme Annuler.
+- `COMMAND.CURSOR.MOVE`, `COMMAND.CURSOR.CLICK`, `COMMAND.CURSOR.DRAG` et `COMMAND.CURSOR.SCROLL` déplacent un pointeur à part, à l'intérieur des fenêtres de RYTE (jamais ailleurs à l'écran), pour les canevas et les vues. `COMMAND.INPUT.TEXT` et `COMMAND.INPUT.KEY CTRL+S` tapent du texte et appuient sur des touches.
+- Plusieurs lignes entre `COMMAND.BEGIN` et `COMMAND.END`, ou collées d'un coup, s'exécutent comme une macro, une étape à la fois (**Échap** arrête). `COMMAND.MACRO.RECORD nom` note ce que vous exécutez, menus et raccourcis compris ; `MACRO.RUN`, `MACRO.PREVIEW`, `MACRO.DEBUG` et `MACRO.EDIT` s'en servent. Les macros connaissent `SET`, `$variables`, `REPEAT`, `IF`, `FUNCTION`/`CALL`, `WAIT` et `ON.ERROR CONTINUE`.
+- `COMMAND.ALIAS`, `COMMAND.FAVORITE` et `COMMAND.HISTORY` gardent vos noms courts et vos lignes. *Aide › Aide des commandes* parcourt toutes les commandes, et `COMMAND.HELP.EXPORT fichier.md` écrit toute la référence. `COMMAND.SYSTEM.COVERAGE` indique ce que les commandes atteignent.
+- Les commandes de menu s'exécutent exactement comme depuis le menu, avec les mêmes questions et le même Annuler. Le texte tapé et les valeurs des réglages ne vont ni dans l'historique enregistré ni dans le journal.
+
 # Explorateur
 
 - Cliquez sur un dossier pour l’ouvrir — sa flèche pivote vers le bas — et cliquez à nouveau pour le fermer.

@@ -130,6 +130,17 @@ Ctrl+K Ctrl+W 關閉所有編輯器，Ctrl+K U 關閉已儲存的編輯器。**C
 
 視窗頂端的搜尋方塊(*命令中心*)也會開啟快速開啟。
 
+## 命令主控台：一切都用鍵盤
+
+- **Ctrl+Alt+;** 開啟命令主控台（*檢視 › 命令主控台*），即使有對話方塊開著也可以。輸入 `COMMAND.HELP` 查看命令群組，`COMMAND.SEARCH "save all"` 尋找命令，**Tab** 自動完成名稱和引數，**↑ ↓** 瀏覽歷史。
+- 每個選單命令都有名稱：*檔案 › 全部儲存* 是 `COMMAND.FILE.SAVE_ALL`，*Git: Pull* 是 `COMMAND.GIT.PULL`。名稱不分大小寫，名稱結尾唯一時只寫結尾即可（`COMMAND.SAVE_ALL`）。含空格的引數用引號括起，也可以寫 `名稱=值`。
+- **Ctrl+Shift+Alt+;**（或 `COMMAND.GUI.INSPECT`）為畫面上所有可操作的內容編號。之後用 `COMMAND.CLICK 12`、`COMMAND.INPUT 23 "文字"`、`COMMAND.SETVALUE 31 75`、`COMMAND.TOGGLE 42`、`COMMAND.FOCUS 5` 和 `COMMAND.INSPECT 15` 操作。畫面變化後，編號會拒絕執行，而不會點到別的東西。
+- 對話方塊按鈕依角色而不是文字來按：`COMMAND.CLICK.OK`、`COMMAND.CLICK.CANCEL`、`COMMAND.CLICK.YES`。`COMMAND.GUICLOSE.CURRENT` 以取消的方式關閉最前面的對話方塊或彈出視窗。
+- `COMMAND.CURSOR.MOVE`、`COMMAND.CURSOR.CLICK`、`COMMAND.CURSOR.DRAG` 和 `COMMAND.CURSOR.SCROLL` 使用只在 RYTE 視窗內移動的專用指標來操作畫布和檢視區（絕不碰觸畫面其他位置）。`COMMAND.INPUT.TEXT` 和 `COMMAND.INPUT.KEY CTRL+S` 用於輸入文字和按鍵。
+- `COMMAND.BEGIN` 與 `COMMAND.END` 之間的多行，或一次貼上的多行，會作為巨集逐步執行（**Esc** 停止）。`COMMAND.MACRO.RECORD 名稱` 記錄您執行的內容（包括選單和快速鍵），再用 `MACRO.RUN`、`MACRO.PREVIEW`、`MACRO.DEBUG` 和 `MACRO.EDIT` 使用。巨集支援 `SET`、`$變數`、`REPEAT`、`IF`、`FUNCTION`/`CALL`、`WAIT` 和 `ON.ERROR CONTINUE`。
+- `COMMAND.ALIAS`、`COMMAND.FAVORITE` 和 `COMMAND.HISTORY` 保存您自己的短名稱和常用命令列。*說明 › 命令說明* 可瀏覽所有命令，`COMMAND.HELP.EXPORT file.md` 寫出完整參考。`COMMAND.SYSTEM.COVERAGE` 報告命令涵蓋的範圍。
+- 選單命令的執行方式與從選單中選擇完全相同，有相同的確認和相同的復原。輸入的文字和設定值不會寫入儲存的歷史和記錄。
+
 # 檔案總管
 
 - 按一下資料夾將其展開，箭頭隨之旋轉向下；再按一下則摺疊。

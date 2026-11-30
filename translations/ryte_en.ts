@@ -128,6 +128,51 @@
     </message>
 </context>
 <context>
+    <name>CommandSystem</name>
+    <message numerus="yes">
+        <source>%1 finished (%n step(s))</source>
+        <translation>
+            <numerusform>%1 finished (%n step)</numerusform>
+            <numerusform>%1 finished (%n steps)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n command(s). COMMAND.LIST.&lt;CATEGORY&gt; lists one group, COMMAND.HELP &lt;name&gt; explains one:</source>
+        <translation>
+            <numerusform>%n command. COMMAND.LIST.&lt;CATEGORY&gt; lists one group, COMMAND.HELP &lt;name&gt; explains one:</numerusform>
+            <numerusform>%n commands. COMMAND.LIST.&lt;CATEGORY&gt; lists one group, COMMAND.HELP &lt;name&gt; explains one:</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n menu command(s) can run now (COMMAND.LIST.ALL lists them)</source>
+        <translation>
+            <numerusform>%n menu command can run now (COMMAND.LIST.ALL lists them)</numerusform>
+            <numerusform>%n menu commands can run now (COMMAND.LIST.ALL lists them)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n element(s) numbered in %1 ms. COMMAND.GUI.LIST names them, COMMAND.CLICK &lt;number&gt; uses one.</source>
+        <translation>
+            <numerusform>%n element numbered in %1 ms. COMMAND.GUI.LIST names them, COMMAND.CLICK &lt;number&gt; uses one.</numerusform>
+            <numerusform>%n elements numbered in %1 ms. COMMAND.GUI.LIST names them, COMMAND.CLICK &lt;number&gt; uses one.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Saved %1 (%n step(s)): %2</source>
+        <translation>
+            <numerusform>Saved %1 (%n step): %2</numerusform>
+            <numerusform>Saved %1 (%n steps): %2</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n step(s):</source>
+        <translation>
+            <numerusform>%n step:</numerusform>
+            <numerusform>%n steps:</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>DependencyReport</name>
     <message numerus="yes">
         <source>Checking %n package(s) on OSV.dev…</source>

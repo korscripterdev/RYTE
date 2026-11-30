@@ -130,6 +130,17 @@ Ctrl+K Ctrl+W schließt alle Editoren, Ctrl+K U die gespeicherten. **Ctrl+Shift+
 
 Das Suchfeld oben im Fenster (*Befehlscenter*) öffnet ebenfalls Schnell öffnen.
 
+## Befehlskonsole: alles über die Tastatur
+
+- **Ctrl+Alt+;** öffnet die Befehlskonsole (*Ansicht › Befehlskonsole*), auch über einem offenen Dialog. `COMMAND.HELP` zeigt die Befehlsgruppen, `COMMAND.SEARCH "save all"` findet einen Befehl, **Tab** ergänzt Namen und Argumente, **↑ ↓** blättert im Verlauf.
+- Jeder Menübefehl hat einen Namen: *Datei › Alle speichern* ist `COMMAND.FILE.SAVE_ALL`, *Git: Pull* ist `COMMAND.GIT.PULL`. Groß- und Kleinschreibung zählt nicht, und das Ende eines Namens genügt, wenn es eindeutig ist (`COMMAND.SAVE_ALL`). Argumente mit Leerzeichen kommen in Anführungszeichen, `name=wert` geht auch.
+- **Ctrl+Shift+Alt+;** (oder `COMMAND.GUI.INSPECT`) setzt eine Nummer auf alles, was auf dem Bildschirm bedienbar ist. Danach wirken `COMMAND.CLICK 12`, `COMMAND.INPUT 23 "Text"`, `COMMAND.SETVALUE 31 75`, `COMMAND.TOGGLE 42`, `COMMAND.FOCUS 5` und `COMMAND.INSPECT 15` darauf. Hat sich der Bildschirm geändert, verweigert die Nummer, statt etwas anderes zu treffen.
+- Dialogschaltflächen gehen nach ihrer Rolle, nicht nach ihrem Text: `COMMAND.CLICK.OK`, `COMMAND.CLICK.CANCEL`, `COMMAND.CLICK.YES`. `COMMAND.GUICLOSE.CURRENT` schließt den vorderen Dialog oder das Popup wie Abbrechen.
+- `COMMAND.CURSOR.MOVE`, `COMMAND.CURSOR.CLICK`, `COMMAND.CURSOR.DRAG` und `COMMAND.CURSOR.SCROLL` bewegen einen eigenen Zeiger innerhalb der RYTE-Fenster (nie anderswo auf dem Bildschirm) für Leinwände und Ansichten. `COMMAND.INPUT.TEXT` und `COMMAND.INPUT.KEY CTRL+S` tippen Text und drücken Tasten.
+- Mehrere Zeilen zwischen `COMMAND.BEGIN` und `COMMAND.END`, oder auf einmal eingefügt, laufen als Makro Schritt für Schritt (**Esc** stoppt). `COMMAND.MACRO.RECORD name` schreibt mit, was Sie ausführen, Menüs und Tastenkürzel eingeschlossen; `MACRO.RUN`, `MACRO.PREVIEW`, `MACRO.DEBUG` und `MACRO.EDIT` verwenden es. Makros kennen `SET`, `$Variablen`, `REPEAT`, `IF`, `FUNCTION`/`CALL`, `WAIT` und `ON.ERROR CONTINUE`.
+- `COMMAND.ALIAS`, `COMMAND.FAVORITE` und `COMMAND.HISTORY` behalten Ihre eigenen Kurznamen und Zeilen. *Hilfe › Befehlshilfe* durchsucht alle Befehle, und `COMMAND.HELP.EXPORT datei.md` schreibt die ganze Referenz. `COMMAND.SYSTEM.COVERAGE` berichtet, was die Befehle erreichen.
+- Menübefehle laufen genau wie aus dem Menü, mit denselben Rückfragen und demselben Rückgängig. Getippter Text und Einstellungswerte bleiben aus dem gespeicherten Verlauf und dem Protokoll heraus.
+
 # Explorer
 
 - Ein Klick auf einen Ordner öffnet ihn – sein Pfeil dreht sich nach unten –, ein weiterer Klick schließt ihn.

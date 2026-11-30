@@ -136,6 +136,17 @@ Ctrl+K Ctrl+W closes all editors and Ctrl+K U closes the saved ones. **Ctrl+Shif
 
 The search box at the top of the window (the *command center*) opens Quick Open too.
 
+## Command Console: everything from the keyboard
+
+- **Ctrl+Alt+;** opens the Command Console (*View › Command Console*), also over an open dialog. Type `COMMAND.HELP` for the command groups, `COMMAND.SEARCH "save all"` to find one, **Tab** to complete names and arguments, **↑ ↓** for history.
+- Every menu command has a name: *File › Save All* is `COMMAND.FILE.SAVE_ALL`, *Git: Pull* is `COMMAND.GIT.PULL`. Names ignore case, and the end of a name is enough when it is unique (`COMMAND.SAVE_ALL`). Arguments take quotes for spaces and `name=value`.
+- **Ctrl+Shift+Alt+;** (or `COMMAND.GUI.INSPECT`) puts a number on everything you can use on screen. Then `COMMAND.CLICK 12`, `COMMAND.INPUT 23 "text"`, `COMMAND.SETVALUE 31 75`, `COMMAND.TOGGLE 42`, `COMMAND.FOCUS 5` and `COMMAND.INSPECT 15` work on it. If the screen changed, the number refuses instead of hitting something else.
+- Dialog buttons go by their role, not their text: `COMMAND.CLICK.OK`, `COMMAND.CLICK.CANCEL`, `COMMAND.CLICK.YES`. `COMMAND.GUICLOSE.CURRENT` closes the front dialog or popup as Cancel.
+- `COMMAND.CURSOR.MOVE`, `COMMAND.CURSOR.CLICK`, `COMMAND.CURSOR.DRAG` and `COMMAND.CURSOR.SCROLL` move a pointer of their own inside RYTE's windows (never elsewhere on the screen) for canvases and viewports. `COMMAND.INPUT.TEXT` and `COMMAND.INPUT.KEY CTRL+S` type and press keys.
+- Several lines between `COMMAND.BEGIN` and `COMMAND.END`, or pasted at once, run as a macro, one step at a time (**Esc** stops). `COMMAND.MACRO.RECORD name` writes down what you run, menus and shortcuts included; `MACRO.RUN`, `MACRO.PREVIEW`, `MACRO.DEBUG` and `MACRO.EDIT` use it. Macros know `SET`, `$variables`, `REPEAT`, `IF`, `FUNCTION`/`CALL`, `WAIT` and `ON.ERROR CONTINUE`.
+- `COMMAND.ALIAS`, `COMMAND.FAVORITE` and `COMMAND.HISTORY` keep your own short names and lines. *Help › Command Help* browses every command, and `COMMAND.HELP.EXPORT file.md` writes the whole reference. `COMMAND.SYSTEM.COVERAGE` reports what the commands reach.
+- Menu commands run exactly as from the menu, with the same questions and the same Undo. Typed text and setting values stay out of the saved history and the log.
+
 # Explorer
 
 - Click a folder to open it — its arrow turns downward — and click again to close it.

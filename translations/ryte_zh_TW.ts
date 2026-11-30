@@ -2696,6 +2696,49 @@ RMS：%2 dBFS
         </message>
     </context>
     <context>
+        <name>CommandConsole</name>
+        <message>
+            <source>Filter the results</source>
+            <translation>篩選結果</translation>
+        </message>
+        <message>
+            <source>Type a command, e.g. COMMAND.HELP (Tab completes, ↑ ↓ history, Esc stops a macro)</source>
+            <translation>輸入命令，例如 COMMAND.HELP（Tab 自動完成，↑ ↓ 歷史，Esc 停止巨集）</translation>
+        </message>
+        <message>
+            <source>%1: step %2 of %3 (Esc stops)</source>
+            <translation>%1：第 %2 步，共 %3 步（Esc 停止）</translation>
+        </message>
+        <message>
+            <source>RYTE Command Console. COMMAND.HELP lists the commands, COMMAND.GUI.INSPECT numbers what is on screen.</source>
+            <translation>RYTE 命令主控台。COMMAND.HELP 列出命令，COMMAND.GUI.INSPECT 為畫面上的內容編號。</translation>
+        </message>
+        <message>
+            <source>Unknown command</source>
+            <translation>未知的命令</translation>
+        </message>
+        <message>
+            <source>Unknown command. Did you mean %1?</source>
+            <translation>未知的命令。您是要找 %1 嗎？</translation>
+        </message>
+        <message>
+            <source>Collecting a block: type COMMAND.END to run it</source>
+            <translation>正在收集區塊：輸入 COMMAND.END 執行</translation>
+        </message>
+        <message>
+            <source>Block</source>
+            <translation>區塊</translation>
+        </message>
+        <message>
+            <source>Pasted lines</source>
+            <translation>貼上的行</translation>
+        </message>
+        <message>
+            <source>Block discarded</source>
+            <translation>已捨棄區塊</translation>
+        </message>
+    </context>
+    <context>
         <name>CommandPalette</name>
         <message>
             <source>Type ? to see what else you can type here</source>
@@ -2704,6 +2747,1017 @@ RMS：%2 dBFS
         <message>
             <source>Go to line %1</source>
             <translation>移至第 %1 行</translation>
+        </message>
+    </context>
+    <context>
+        <name>CommandSystem</name>
+        <message>
+            <source>A quote is not closed</source>
+            <translation>引號未關閉</translation>
+        </message>
+        <message>
+            <source>Line %1: %2</source>
+            <translation>第 %1 行：%2</translation>
+        </message>
+        <message>
+            <source>FUNCTION needs a name and can't be inside another block</source>
+            <translation>FUNCTION 需要名稱，且不能放在其他區塊內</translation>
+        </message>
+        <message>
+            <source>ELSE without IF</source>
+            <translation>ELSE 沒有對應的 IF</translation>
+        </message>
+        <message>
+            <source>END without a block to close</source>
+            <translation>END 沒有可關閉的區塊</translation>
+        </message>
+        <message>
+            <source>This block has no END</source>
+            <translation>此區塊沒有 END</translation>
+        </message>
+        <message>
+            <source>More than %1 steps; stopped so it can't run forever</source>
+            <translation>超過 %1 步；已停止，以免無止盡執行</translation>
+        </message>
+        <message>
+            <source>SET needs a name</source>
+            <translation>SET 需要名稱</translation>
+        </message>
+        <message>
+            <source>REPEAT needs a count of 0 or more</source>
+            <translation>REPEAT 需要 0 或更大的次數</translation>
+        </message>
+        <message>
+            <source>IF takes "value", "a == b" or "a != b"</source>
+            <translation>IF 接受 "值"、"a == b" 或 "a != b"</translation>
+        </message>
+        <message>
+            <source>No FUNCTION %1</source>
+            <translation>沒有 FUNCTION %1</translation>
+        </message>
+        <message>
+            <source>CALL goes more than 64 levels deep</source>
+            <translation>CALL 巢狀超過 64 層</translation>
+        </message>
+        <message>
+            <source>An alias leads back to itself</source>
+            <translation>別名又指回自己</translation>
+        </message>
+        <message>
+            <source>Unknown command %1. COMMAND.SEARCH finds commands by words.</source>
+            <translation>未知的命令 %1。COMMAND.SEARCH 可依字詞尋找命令。</translation>
+        </message>
+        <message>
+            <source>Unknown command %1. Did you mean: %2</source>
+            <translation>未知的命令 %1。您是要找：%2</translation>
+        </message>
+        <message>
+            <source>%1 needs &lt;%2&gt;. Syntax: %3</source>
+            <translation>%1 需要 &lt;%2&gt;。語法：%3</translation>
+        </message>
+        <message>
+            <source>&lt;%1&gt; is one of: %2</source>
+            <translation>&lt;%1&gt; 可為下列之一：%2</translation>
+        </message>
+        <message>
+            <source>&lt;%1&gt; should be a %2, not "%3"</source>
+            <translation>&lt;%1&gt; 應為 %2，而不是 "%3"</translation>
+        </message>
+        <message>
+            <source>That command is gone (its extension was turned off)</source>
+            <translation>該命令已不存在（其延伸模組已關閉）</translation>
+        </message>
+        <message>
+            <source>%1 is not available right now</source>
+            <translation>%1 目前無法使用</translation>
+        </message>
+        <message>
+            <source>Ran COMMAND.%1 (%2)</source>
+            <translation>已執行 COMMAND.%1（%2）</translation>
+        </message>
+        <message>
+            <source>A macro is already running; MACRO.CANCEL or Esc stops it</source>
+            <translation>已有巨集在執行；MACRO.CANCEL 或 Esc 可停止它</translation>
+        </message>
+        <message>
+            <source>Nothing to run</source>
+            <translation>沒有可執行的內容</translation>
+        </message>
+        <message>
+            <source>Debugging %1: COMMAND.MACRO.NEXT runs the next step: %2</source>
+            <translation>正在偵錯 %1：COMMAND.MACRO.NEXT 執行下一步：%2</translation>
+        </message>
+        <message>
+            <source>Macro stopped</source>
+            <translation>巨集已停止</translation>
+        </message>
+        <message>
+            <source>Waiting %1 ms</source>
+            <translation>等待 %1 毫秒</translation>
+        </message>
+        <message>
+            <source>Stopped at line %1 (COMMAND.ON.ERROR CONTINUE goes on past errors)</source>
+            <translation>在第 %1 行停止（COMMAND.ON.ERROR CONTINUE 可在出錯後繼續）</translation>
+        </message>
+        <message>
+            <source>No numbers yet: run COMMAND.GUI.INSPECT first</source>
+            <translation>還沒有編號：請先執行 COMMAND.GUI.INSPECT</translation>
+        </message>
+        <message>
+            <source>No element %1 (1 to %2)</source>
+            <translation>沒有元素 %1（1 到 %2）</translation>
+        </message>
+        <message>
+            <source>Element %1 is no longer on screen; run COMMAND.GUI.INSPECT again</source>
+            <translation>元素 %1 已不在畫面上；請再次執行 COMMAND.GUI.INSPECT</translation>
+        </message>
+        <message>
+            <source>No element "%1" (use a number from GUI.INSPECT or a path from GUI.TREE)</source>
+            <translation>沒有元素 "%1"（請使用 GUI.INSPECT 的編號或 GUI.TREE 的路徑）</translation>
+        </message>
+        <message>
+            <source>Type: %1%2</source>
+            <translation>類型：%1%2</translation>
+        </message>
+        <message>
+            <source>Text: %1</source>
+            <translation>文字：%1</translation>
+        </message>
+        <message>
+            <source>Tooltip: %1</source>
+            <translation>工具提示：%1</translation>
+        </message>
+        <message>
+            <source>Accessible name: %1</source>
+            <translation>無障礙名稱：%1</translation>
+        </message>
+        <message>
+            <source>enabled</source>
+            <translation>已啟用</translation>
+        </message>
+        <message>
+            <source>disabled</source>
+            <translation>已停用</translation>
+        </message>
+        <message>
+            <source>has focus</source>
+            <translation>有焦點</translation>
+        </message>
+        <message>
+            <source>checked</source>
+            <translation>已勾選</translation>
+        </message>
+        <message>
+            <source>not checked</source>
+            <translation>未勾選</translation>
+        </message>
+        <message>
+            <source>value %1 (%2 to %3)</source>
+            <translation>值 %1（%2 到 %3）</translation>
+        </message>
+        <message>
+            <source>State: %1</source>
+            <translation>狀態：%1</translation>
+        </message>
+        <message>
+            <source>Place: %1,%2 in the window, %3,%4 on screen, size %5×%6</source>
+            <translation>位置：視窗內 %1,%2，畫面上 %3,%4，大小 %5×%6</translation>
+        </message>
+        <message>
+            <source>Inside: #%1</source>
+            <translation>位於：#%1</translation>
+        </message>
+        <message>
+            <source>Contains: %1</source>
+            <translation>包含：%1</translation>
+        </message>
+        <message>
+            <source>Commands: %1</source>
+            <translation>可用命令：%1</translation>
+        </message>
+        <message>
+            <source>Same as: COMMAND.%1</source>
+            <translation>等同於：COMMAND.%1</translation>
+        </message>
+        <message>
+            <source>The pointer is outside RYTE's windows (%1, %2)</source>
+            <translation>命令指標在 RYTE 視窗之外（%1, %2）</translation>
+        </message>
+        <message>
+            <source>%1 at %2, %3 on %4</source>
+            <translation>在 %2, %3 %1（位於 %4 上）</translation>
+        </message>
+        <message>
+            <source>Command Console</source>
+            <translation>命令主控台</translation>
+        </message>
+        <message>
+            <source>Commands</source>
+            <translation>命令</translation>
+        </message>
+        <message>
+            <source>, required</source>
+            <translation>，必填</translation>
+        </message>
+        <message>
+            <source>, optional</source>
+            <translation>，選填</translation>
+        </message>
+        <message>
+            <source>, default %1</source>
+            <translation>，預設 %1</translation>
+        </message>
+        <message>
+            <source>, one of %1</source>
+            <translation>，可為 %1</translation>
+        </message>
+        <message>
+            <source>Syntax: %1</source>
+            <translation>語法：%1</translation>
+        </message>
+        <message>
+            <source>Arguments (also as name=value):</source>
+            <translation>引數（也可寫成 名稱=值）：</translation>
+        </message>
+        <message>
+            <source>Examples:</source>
+            <translation>範例：</translation>
+        </message>
+        <message>
+            <source>Changes files, settings or documents: %1</source>
+            <translation>變更檔案、設定或文件：%1</translation>
+        </message>
+        <message>
+            <source>yes</source>
+            <translation>是</translation>
+        </message>
+        <message>
+            <source>no</source>
+            <translation>否</translation>
+        </message>
+        <message>
+            <source>Undo: %1</source>
+            <translation>復原：%1</translation>
+        </message>
+        <message>
+            <source>nothing to undo</source>
+            <translation>沒有可復原的內容</translation>
+        </message>
+        <message>
+            <source>The first argument can also follow a dot: COMMAND.%1.&lt;value&gt;</source>
+            <translation>第一個引數也可以接在點後面：COMMAND.%1.&lt;值&gt;</translation>
+        </message>
+        <message>
+            <source>Related: %1</source>
+            <translation>相關：%1</translation>
+        </message>
+        <message>
+            <source>Runs in: every studio, on every system RYTE runs on</source>
+            <translation>適用範圍：所有工作室，RYTE 支援的所有系統</translation>
+        </message>
+        <message>
+            <source>Syntax: COMMAND.%1 (no arguments)</source>
+            <translation>語法：COMMAND.%1（無引數）</translation>
+        </message>
+        <message>
+            <source>Command id: %1 (keybindings.json)</source>
+            <translation>命令 ID：%1（keybindings.json）</translation>
+        </message>
+        <message>
+            <source>Menu: %1</source>
+            <translation>選單：%1</translation>
+        </message>
+        <message>
+            <source>Shortcut: %1</source>
+            <translation>快速鍵：%1</translation>
+        </message>
+        <message>
+            <source>none (File › Preferences › Keyboard Shortcuts sets one)</source>
+            <translation>無（可在 檔案 › 喜好設定 › 鍵盤快速鍵 中設定）</translation>
+        </message>
+        <message>
+            <source>Available now: %1</source>
+            <translation>目前可用：%1</translation>
+        </message>
+        <message>
+            <source>From the extension %1</source>
+            <translation>來自延伸模組 %1</translation>
+        </message>
+        <message>
+            <source>Runs the same action as the menu item, with its own confirmations; in the editor, Undo takes back its edits.</source>
+            <translation>執行與選單項目相同的動作，並有相同的確認步驟；在編輯器中，復原可還原其編輯。</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1 is an alias for: %2</source>
+            <translation>COMMAND.%1 是下列內容的別名：%2</translation>
+        </message>
+        <message>
+            <source>Made from the command registry by COMMAND.HELP.EXPORT.</source>
+            <translation>由 COMMAND.HELP.EXPORT 依命令登錄產生。</translation>
+        </message>
+        <message>
+            <source>Command Help</source>
+            <translation>命令說明</translation>
+        </message>
+        <message>
+            <source>Search commands (↓ moves to the list)</source>
+            <translation>搜尋命令（↓ 移到清單）</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1 has no help or example</source>
+            <translation>COMMAND.%1 沒有說明或範例</translation>
+        </message>
+        <message>
+            <source>"%1" has the same name as another command (%2); only the first is reachable by name</source>
+            <translation>"%1" 與另一個命令同名（%2）；依名稱只能呼叫第一個</translation>
+        </message>
+        <message>
+            <source>The alias %1 points to %2, which doesn't exist</source>
+            <translation>別名 %1 指向的 %2 不存在</translation>
+        </message>
+        <message>
+            <source>%1 (%2): focus, keys and pointer only</source>
+            <translation>%1（%2）：只能透過焦點、按鍵和指標操作</translation>
+        </message>
+        <message>
+            <source>Explain a command, or an element by its number</source>
+            <translation>說明一個命令，或依編號說明一個元素</translation>
+        </message>
+        <message>
+            <source>No command or group %1</source>
+            <translation>沒有命令或群組 %1</translation>
+        </message>
+        <message>
+            <source>Write the whole command reference to a Markdown file</source>
+            <translation>將完整的命令參考寫入 Markdown 檔案</translation>
+        </message>
+        <message>
+            <source>delete the file</source>
+            <translation>刪除該檔案</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>無法寫入 %1</translation>
+        </message>
+        <message>
+            <source>Wrote %1</source>
+            <translation>已寫入 %1</translation>
+        </message>
+        <message>
+            <source>List the command groups, one group, every command (ALL) or what works now (CURRENT)</source>
+            <translation>列出命令群組、某個群組、所有命令（ALL）或目前可用的命令（CURRENT）</translation>
+        </message>
+        <message>
+            <source>Window: %1</source>
+            <translation>視窗：%1</translation>
+        </message>
+        <message>
+            <source>Focus: %1 %2</source>
+            <translation>焦點：%1 %2</translation>
+        </message>
+        <message>
+            <source>Dialog buttons: %1</source>
+            <translation>對話方塊按鈕：%1</translation>
+        </message>
+        <message>
+            <source>none (COMMAND.GUICLOSE.CURRENT closes it)</source>
+            <translation>無（COMMAND.GUICLOSE.CURRENT 可關閉它）</translation>
+        </message>
+        <message>
+            <source>Find commands by words in their name, menu text (in your language) or help</source>
+            <translation>依名稱、選單文字（您的語言）或說明中的字詞尋找命令</translation>
+        </message>
+        <message>
+            <source>No command matches</source>
+            <translation>沒有相符的命令</translation>
+        </message>
+        <message>
+            <source>Number what can be used on screen (CURRENT: only the focused area, ALL: every window, OFF: hide)</source>
+            <translation>為畫面上可操作的內容編號（CURRENT：僅焦點區域，ALL：所有視窗，OFF：隱藏）</translation>
+        </message>
+        <message>
+            <source>Numbers hidden</source>
+            <translation>已隱藏編號</translation>
+        </message>
+        <message>
+            <source>Registry: %1 names in %2 ms
+Screen scan: %3 elements in %4 ms (only when asked, never per frame)
+Whole help: %5 KB in %6 ms
+Log: %7
+Macros: %8</source>
+            <translation>登錄：%1 個名稱，%2 毫秒
+畫面掃描：%3 個元素，%4 毫秒（僅在要求時，絕不逐格）
+完整說明：%5 KB，%6 毫秒
+記錄：%7
+巨集：%8</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 finished (%n step(s))</source>
+            <translation>
+                <numerusform>%1 已完成（%n 步）</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n command(s). COMMAND.LIST.&lt;CATEGORY&gt; lists one group, COMMAND.HELP &lt;name&gt; explains one:</source>
+            <translation>
+                <numerusform>%n 個命令。COMMAND.LIST.&lt;分類&gt; 列出一個群組，COMMAND.HELP &lt;名稱&gt; 說明一個命令：</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n menu command(s) can run now (COMMAND.LIST.ALL lists them)</source>
+            <translation>
+                <numerusform>目前可執行 %n 個選單命令（COMMAND.LIST.ALL 列出它們）</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n element(s) numbered in %1 ms. COMMAND.GUI.LIST names them, COMMAND.CLICK &lt;number&gt; uses one.</source>
+            <translation>
+                <numerusform>已為 %n 個元素編號，費時 %1 毫秒。COMMAND.GUI.LIST 顯示名稱，COMMAND.CLICK &lt;編號&gt; 操作其中一個。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>List the numbered elements with their type and text</source>
+            <translation>列出已編號的元素及其類型和文字</translation>
+        </message>
+        <message>
+            <source>Print the widget tree of the active window (or under an element) with stable paths</source>
+            <translation>列印使用中視窗（或某元素下）的元件樹及固定路徑</translation>
+        </message>
+        <message>
+            <source> (out of view)</source>
+            <translation>（不在可見範圍內）</translation>
+        </message>
+        <message>
+            <source>Find elements by text, tooltip, accessible name or object name</source>
+            <translation>依文字、工具提示、無障礙名稱或物件名稱尋找元素</translation>
+        </message>
+        <message>
+            <source>Nothing on screen matches "%1"</source>
+            <translation>畫面上沒有與 "%1" 相符的內容</translation>
+        </message>
+        <message>
+            <source>Outline an element for a moment</source>
+            <translation>短暫框出一個元素</translation>
+        </message>
+        <message>
+            <source>Show an element's type, text, state, place, parent, children and the commands that work on it</source>
+            <translation>顯示元素的類型、文字、狀態、位置、父層、子層以及可用的命令</translation>
+        </message>
+        <message>
+            <source>Press an element, or a dialog's button by its role (OK, CANCEL, YES, NO, SAVE, DISCARD, APPLY, CLOSE…)</source>
+            <translation>按下一個元素，或依角色按下對話方塊的按鈕（OK、CANCEL、YES、NO、SAVE、DISCARD、APPLY、CLOSE…）</translation>
+        </message>
+        <message>
+            <source>Pressed %1</source>
+            <translation>已按下 %1</translation>
+        </message>
+        <message>
+            <source>No %1 button in the active window</source>
+            <translation>使用中視窗沒有 %1 按鈕</translation>
+        </message>
+        <message>
+            <source>No %1 button here. There are: %2</source>
+            <translation>這裡沒有 %1 按鈕。現有：%2</translation>
+        </message>
+        <message>
+            <source>That element is disabled</source>
+            <translation>該元素已停用</translation>
+        </message>
+        <message>
+            <source>Clicked</source>
+            <translation>已點按</translation>
+        </message>
+        <message>
+            <source>Open an element's context menu</source>
+            <translation>開啟元素的內容選單</translation>
+        </message>
+        <message>
+            <source>Context menu requested; GUI.INSPECT numbers its items</source>
+            <translation>已要求內容選單；GUI.INSPECT 會為其項目編號</translation>
+        </message>
+        <message>
+            <source>Double-click an element (opens items in lists and trees)</source>
+            <translation>按兩下一個元素（開啟清單和樹狀結構中的項目）</translation>
+        </message>
+        <message>
+            <source>Put the keyboard focus on an element, or on EDITOR, CONSOLE, TERMINAL, NEXT or PREVIOUS</source>
+            <translation>將鍵盤焦點移到某元素，或 EDITOR、CONSOLE、TERMINAL、NEXT、PREVIOUS</translation>
+        </message>
+        <message>
+            <source>No code editor is open</source>
+            <translation>沒有開啟的程式碼編輯器</translation>
+        </message>
+        <message>
+            <source>Nothing else can take the focus here</source>
+            <translation>這裡沒有其他可取得焦點的內容</translation>
+        </message>
+        <message>
+            <source>That element doesn't take the keyboard focus</source>
+            <translation>該元素不接受鍵盤焦點</translation>
+        </message>
+        <message>
+            <source>Type text into an element (a field's text is replaced, a document gets it at the cursor)</source>
+            <translation>在元素中輸入文字（輸入欄的內容會被取代，文件則在游標處插入）</translation>
+        </message>
+        <message>
+            <source>Undo in that field or editor</source>
+            <translation>在該輸入欄或編輯器中復原</translation>
+        </message>
+        <message>
+            <source>Set a slider, number, choice, check box, tab, list row, field or splitter (sizes like 300,500)</source>
+            <translation>設定滑桿、數字、選項、核取方塊、分頁、清單列、輸入欄或分隔線（如 300,500 的大小）</translation>
+        </message>
+        <message>
+            <source>Set the old value again</source>
+            <translation>再次設定舊值</translation>
+        </message>
+        <message>
+            <source>No tab %1</source>
+            <translation>沒有分頁 %1</translation>
+        </message>
+        <message>
+            <source>Value %1</source>
+            <translation>值 %1</translation>
+        </message>
+        <message>
+            <source>No choice %1</source>
+            <translation>沒有選項 %1</translation>
+        </message>
+        <message>
+            <source>No row %1</source>
+            <translation>沒有列 %1</translation>
+        </message>
+        <message>
+            <source>This element has no value to set; try INPUT, CLICK or the CURSOR commands</source>
+            <translation>該元素沒有可設定的值；請試試 INPUT、CLICK 或 CURSOR 命令</translation>
+        </message>
+        <message>
+            <source>Switch a check box, toggle button or checkable menu item</source>
+            <translation>切換核取方塊、切換按鈕或可勾選的選單項目</translation>
+        </message>
+        <message>
+            <source>Toggle it again</source>
+            <translation>再切換一次</translation>
+        </message>
+        <message>
+            <source>That element can't be switched on and off</source>
+            <translation>該元素無法開關</translation>
+        </message>
+        <message>
+            <source>Drag from one element to another with the pointer</source>
+            <translation>用指標從一個元素拖曳到另一個元素</translation>
+        </message>
+        <message>
+            <source>Whatever undo the target has</source>
+            <translation>目標本身的復原</translation>
+        </message>
+        <message>
+            <source>Scroll the focused area (or an element) to the TOP or BOTTOM, or by a page UP or DOWN</source>
+            <translation>將焦點區域（或某元素）捲動到頂端（TOP）或底端（BOTTOM），或向上（UP）、向下（DOWN）捲動一頁</translation>
+        </message>
+        <message>
+            <source>Nothing scrolls here; FOCUS a list, a document or a panel first</source>
+            <translation>這裡沒有可捲動的內容；請先 FOCUS 一個清單、文件或面板</translation>
+        </message>
+        <message>
+            <source>Scrolled to %1 of %2</source>
+            <translation>已捲動到 %1 / %2</translation>
+        </message>
+        <message>
+            <source>Open a menu (FILE, EDIT, SELECTION, VIEW, GO, RUN, TERMINAL, GIT, TOOLS, HELP), a panel (OUTPUT, PROBLEMS…) or any command by name</source>
+            <translation>開啟選單（FILE、EDIT、SELECTION、VIEW、GO、RUN、TERMINAL、GIT、TOOLS、HELP）、面板（OUTPUT、PROBLEMS…）或依名稱開啟任何命令</translation>
+        </message>
+        <message>
+            <source>Menu open: ↑ ↓ choose, Return runs, Esc closes; GUI.INSPECT numbers its items</source>
+            <translation>選單已開啟：↑ ↓ 選擇，Return 執行，Esc 關閉；GUI.INSPECT 會為其項目編號</translation>
+        </message>
+        <message>
+            <source>Close the CURRENT popup, dialog, window or editor tab, or ALL popups and dialogs (as Cancel)</source>
+            <translation>關閉目前（CURRENT）的彈出視窗、對話方塊、視窗或編輯器分頁，或關閉所有（ALL）彈出視窗和對話方塊（等同取消）</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n closed</source>
+            <translation>
+                <numerusform>已關閉 %n 個</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Popup closed</source>
+            <translation>已關閉彈出視窗</translation>
+        </message>
+        <message>
+            <source>Dialog closed</source>
+            <translation>已關閉對話方塊</translation>
+        </message>
+        <message>
+            <source>Window closed</source>
+            <translation>已關閉視窗</translation>
+        </message>
+        <message>
+            <source>Switch to the CODE, DEV or DESIGNER studio</source>
+            <translation>切換到 CODE、DEV 或 DESIGNER 工作室</translation>
+        </message>
+        <message>
+            <source>Open a folder as the workspace, or a file in an editor</source>
+            <translation>將資料夾開啟為工作區，或在編輯器中開啟檔案</translation>
+        </message>
+        <message>
+            <source>%1 doesn't exist</source>
+            <translation>%1 不存在</translation>
+        </message>
+        <message>
+            <source>Move the cursor of the active editor to a line (and column)</source>
+            <translation>將使用中編輯器的游標移到某行（和欄）</translation>
+        </message>
+        <message>
+            <source>Line %1</source>
+            <translation>第 %1 行</translation>
+        </message>
+        <message>
+            <source>Print the active editor's file, cursor, selection and whether it has unsaved changes</source>
+            <translation>列印使用中編輯器的檔案、游標、選取範圍以及是否有未儲存的變更</translation>
+        </message>
+        <message>
+            <source>%1 — line %2, column %3, %4 selected, %5</source>
+            <translation>%1 — 第 %2 行，第 %3 欄，已選取 %4 個字元，%5</translation>
+        </message>
+        <message>
+            <source>untitled</source>
+            <translation>未命名</translation>
+        </message>
+        <message>
+            <source>unsaved changes</source>
+            <translation>有未儲存的變更</translation>
+        </message>
+        <message>
+            <source>saved</source>
+            <translation>已儲存</translation>
+        </message>
+        <message>
+            <source>Type text where the keyboard focus is (any language)</source>
+            <translation>在鍵盤焦點處輸入文字（任何語言）</translation>
+        </message>
+        <message>
+            <source>Nothing has the keyboard focus; FOCUS something first</source>
+            <translation>沒有任何內容擁有鍵盤焦點；請先 FOCUS</translation>
+        </message>
+        <message>
+            <source>Press keys: a command's shortcut runs that command, other keys go to the focus (CTRL is ⌘ on a Mac, META the Control key)</source>
+            <translation>按鍵：若是命令的快速鍵則執行該命令，其他按鍵傳給焦點（在 Mac 上 CTRL 為 ⌘，META 為 Control 鍵）</translation>
+        </message>
+        <message>
+            <source>Whatever the key does</source>
+            <translation>該按鍵本身的作用</translation>
+        </message>
+        <message>
+            <source>Not a key: %1</source>
+            <translation>不是按鍵：%1</translation>
+        </message>
+        <message>
+            <source>Print where the command pointer is: in the window, on screen, which screen and its scale</source>
+            <translation>列印命令指標的位置：視窗內、畫面上、所在螢幕及其縮放比例</translation>
+        </message>
+        <message>
+            <source>%1, %2 in "%3"; %4, %5 on screen %6 (scale %7); over %8</source>
+            <translation>"%3" 內 %1, %2；螢幕 %6 上 %4, %5（縮放 %7）；下方：%8</translation>
+        </message>
+        <message>
+            <source>nothing</source>
+            <translation>無</translation>
+        </message>
+        <message>
+            <source>Move the command pointer to x y in the active window (space=screen for screen points), or into an element: &lt;element&gt; x y</source>
+            <translation>將命令指標移到使用中視窗的 x y（螢幕座標用 space=screen），或移到元素內：&lt;元素&gt; x y</translation>
+        </message>
+        <message>
+            <source>%1, %2 is outside RYTE's windows</source>
+            <translation>%1, %2 在 RYTE 視窗之外</translation>
+        </message>
+        <message>
+            <source>Move the command pointer by dx dy</source>
+            <translation>將命令指標移動 dx dy</translation>
+        </message>
+        <message>
+            <source>Click at the command pointer</source>
+            <translation>在命令指標處點按</translation>
+        </message>
+        <message>
+            <source>Double-click at the command pointer</source>
+            <translation>在命令指標處按兩下</translation>
+        </message>
+        <message>
+            <source>Triple-click at the command pointer (selects a line in text)</source>
+            <translation>在命令指標處按三下（在文字中選取一行）</translation>
+        </message>
+        <message>
+            <source>Hold a mouse button down at the command pointer (CURSOR.MOVE then drags)</source>
+            <translation>在命令指標處按住滑鼠按鈕（之後用 CURSOR.MOVE 拖曳）</translation>
+        </message>
+        <message>
+            <source>Let go of a mouse button</source>
+            <translation>放開滑鼠按鈕</translation>
+        </message>
+        <message>
+            <source>Press at x1 y1, move in steps and let go at x2 y2 (canvas strokes, selections, sliders)</source>
+            <translation>在 x1 y1 按下，分步移動，在 x2 y2 放開（畫布筆觸、選取範圍、滑桿）</translation>
+        </message>
+        <message>
+            <source>The start is outside RYTE's windows</source>
+            <translation>起點在 RYTE 視窗之外</translation>
+        </message>
+        <message>
+            <source>Dragged %1,%2 → %3,%4</source>
+            <translation>已拖曳 %1,%2 → %3,%4</translation>
+        </message>
+        <message>
+            <source>Turn the wheel at the command pointer</source>
+            <translation>在命令指標處轉動滾輪</translation>
+        </message>
+        <message>
+            <source>Rest the command pointer where it is (shows the tooltip)</source>
+            <translation>讓命令指標停在原處（顯示工具提示）</translation>
+        </message>
+        <message>
+            <source>Print a setting's value, default and allowed values</source>
+            <translation>列印設定的值、預設值和允許的值</translation>
+        </message>
+        <message>
+            <source>No setting %1 (Tab completes setting names)</source>
+            <translation>沒有設定 %1（Tab 可自動完成設定名稱）</translation>
+        </message>
+        <message>
+            <source>; one of %1</source>
+            <translation>；可為 %1</translation>
+        </message>
+        <message>
+            <source>Change a setting (checked against its type and allowed values)</source>
+            <translation>變更設定（會檢查其類型和允許的值）</translation>
+        </message>
+        <message>
+            <source>COMMAND.SETTING.RESET, or SET the old value shown</source>
+            <translation>COMMAND.SETTING.RESET，或用顯示的舊值再次 SET</translation>
+        </message>
+        <message>
+            <source>%1 takes a number from %2 to %3</source>
+            <translation>%1 接受 %2 到 %3 之間的數字</translation>
+        </message>
+        <message>
+            <source>%1 is one of: %2</source>
+            <translation>%1 可為下列之一：%2</translation>
+        </message>
+        <message>
+            <source>%1 takes JSON, like ["a", "b"]</source>
+            <translation>%1 接受 JSON，例如 ["a", "b"]</translation>
+        </message>
+        <message>
+            <source>%1: %2 → %3</source>
+            <translation>%1：%2 → %3</translation>
+        </message>
+        <message>
+            <source>Put a setting back to its default</source>
+            <translation>將設定恢復為預設值</translation>
+        </message>
+        <message>
+            <source>SET the old value again</source>
+            <translation>用舊值再次 SET</translation>
+        </message>
+        <message>
+            <source>%1 is back to its default</source>
+            <translation>%1 已恢復為預設值</translation>
+        </message>
+        <message>
+            <source>List settings whose key contains the text</source>
+            <translation>列出鍵名包含該文字的設定</translation>
+        </message>
+        <message>
+            <source>OPEN the console in the panel, in its own WINDOW or FULLSCREEN, CLOSE it, or CLEAR its results</source>
+            <translation>在面板中開啟（OPEN）、在獨立視窗（WINDOW）或全螢幕（FULLSCREEN）中開啟主控台，關閉它（CLOSE），或清除結果（CLEAR）</translation>
+        </message>
+        <message>
+            <source>Show the last commands (CLEAR forgets them)</source>
+            <translation>顯示最近的命令（CLEAR 清除）</translation>
+        </message>
+        <message>
+            <source>History cleared</source>
+            <translation>已清除歷史</translation>
+        </message>
+        <message>
+            <source>Give a command line a short name of your own (no line: show it; LIST: all of them)</source>
+            <translation>為命令列取一個自己的短名稱（不給命令列：顯示它；LIST：全部）</translation>
+        </message>
+        <message>
+            <source>COMMAND.ALIAS.REMOVE</source>
+            <translation>COMMAND.ALIAS.REMOVE</translation>
+        </message>
+        <message>
+            <source>No alias %1</source>
+            <translation>沒有別名 %1</translation>
+        </message>
+        <message>
+            <source>An alias name uses letters, digits, _ and .</source>
+            <translation>別名只能使用字母、數字、_ 和 .</translation>
+        </message>
+        <message>
+            <source>%1 is already a command; an alias can't hide it</source>
+            <translation>%1 已是命令；別名不能遮蓋它</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1 = %2</source>
+            <translation>COMMAND.%1 = %2</translation>
+        </message>
+        <message>
+            <source>Forget an alias</source>
+            <translation>刪除別名</translation>
+        </message>
+        <message>
+            <source>Make the alias again</source>
+            <translation>重新建立該別名</translation>
+        </message>
+        <message>
+            <source>Keep command lines at hand: ADD (the last one, or a line), LIST, RUN &lt;number&gt;, REMOVE &lt;number&gt;</source>
+            <translation>隨手保存命令列：ADD（上一個命令或一行）、LIST、RUN &lt;編號&gt;、REMOVE &lt;編號&gt;</translation>
+        </message>
+        <message>
+            <source>Nothing to add yet</source>
+            <translation>還沒有可加入的內容</translation>
+        </message>
+        <message>
+            <source>Favorite %1: %2</source>
+            <translation>我的最愛 %1：%2</translation>
+        </message>
+        <message>
+            <source>No favorite %1</source>
+            <translation>沒有我的最愛 %1</translation>
+        </message>
+        <message>
+            <source>No favorites; COMMAND.FAVORITE ADD keeps the last command</source>
+            <translation>沒有我的最愛；COMMAND.FAVORITE ADD 可保存上一個命令</translation>
+        </message>
+        <message>
+            <source>Print text (handy in macros)</source>
+            <translation>列印文字（在巨集中很方便）</translation>
+        </message>
+        <message>
+            <source>In a macro: wait before the next step</source>
+            <translation>在巨集中：在下一步之前等待</translation>
+        </message>
+        <message>
+            <source>WAIT only pauses a macro between steps</source>
+            <translation>WAIT 只在巨集的步驟之間暫停</translation>
+        </message>
+        <message>
+            <source>In a macro: STOP at the first failed step (the default) or CONTINUE past failures</source>
+            <translation>在巨集中：在第一個失敗的步驟停止（STOP，預設）或略過失敗繼續（CONTINUE）</translation>
+        </message>
+        <message>
+            <source>ON.ERROR applies inside a macro</source>
+            <translation>ON.ERROR 只在巨集中生效</translation>
+        </message>
+        <message>
+            <source>Start writing down the commands you run, from here and from menus, toolbars and shortcuts</source>
+            <translation>開始記錄您執行的命令，包括在這裡以及透過選單、工具列和快速鍵執行的命令</translation>
+        </message>
+        <message>
+            <source>Recording %1; COMMAND.MACRO.STOP saves it</source>
+            <translation>正在錄製 %1；COMMAND.MACRO.STOP 儲存它</translation>
+        </message>
+        <message>
+            <source>Stop recording and save the macro</source>
+            <translation>停止錄製並儲存巨集</translation>
+        </message>
+        <message>
+            <source>COMMAND.MACRO.DELETE</source>
+            <translation>COMMAND.MACRO.DELETE</translation>
+        </message>
+        <message>
+            <source>Not recording</source>
+            <translation>未在錄製</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved %1 (%n step(s)): %2</source>
+            <translation>
+                <numerusform>已儲存 %1（%n 步）：%2</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n step(s):</source>
+            <translation>
+                <numerusform>%n 步：</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Run a saved macro (or a .rcs file by path), a step at a time; Esc stops it</source>
+            <translation>逐步執行已儲存的巨集（或依路徑執行 .rcs 檔案）；Esc 停止</translation>
+        </message>
+        <message>
+            <source>%1 = %2 (%3; default %4%5)
+%6</source>
+            <translation>%1 = %2（%3；預設 %4%5）
+%6</translation>
+        </message>
+        <message>
+            <source>Undo each step where it has one</source>
+            <translation>每一步各自的復原（如有）</translation>
+        </message>
+        <message>
+            <source>No macro %1 (COMMAND.MACRO.LIST)</source>
+            <translation>沒有巨集 %1（COMMAND.MACRO.LIST）</translation>
+        </message>
+        <message>
+            <source>Run a macro one step at a time: MACRO.NEXT runs each step</source>
+            <translation>一次一步地執行巨集：MACRO.NEXT 執行每一步</translation>
+        </message>
+        <message>
+            <source>Run the next step of the macro being debugged</source>
+            <translation>執行正在偵錯的巨集的下一步</translation>
+        </message>
+        <message>
+            <source>No macro is running</source>
+            <translation>沒有正在執行的巨集</translation>
+        </message>
+        <message>
+            <source>Show every step a macro would run, with its variables, loops and calls worked out, without running it</source>
+            <translation>顯示巨集將執行的每一步，展開其變數、迴圈和呼叫，但不執行</translation>
+        </message>
+        <message>
+            <source>   ← unknown command</source>
+            <translation>   ← 未知的命令</translation>
+        </message>
+        <message>
+            <source>List the saved macros</source>
+            <translation>列出已儲存的巨集</translation>
+        </message>
+        <message>
+            <source>No macros yet; COMMAND.MACRO.RECORD &lt;name&gt; starts one. They live in %1</source>
+            <translation>還沒有巨集；COMMAND.MACRO.RECORD &lt;名稱&gt; 開始錄製。儲存位置：%1</translation>
+        </message>
+        <message>
+            <source>Open a macro in an editor (a new one starts empty)</source>
+            <translation>在編輯器中開啟巨集（新巨集從空白開始）</translation>
+        </message>
+        <message>
+            <source>Undo in the editor</source>
+            <translation>在編輯器中復原</translation>
+        </message>
+        <message>
+            <source>Move a saved macro to the trash</source>
+            <translation>將已儲存的巨集移到垃圾桶</translation>
+        </message>
+        <message>
+            <source>Take it back out of the trash</source>
+            <translation>從垃圾桶中取回</translation>
+        </message>
+        <message>
+            <source>Moved to the trash</source>
+            <translation>已移到垃圾桶</translation>
+        </message>
+        <message>
+            <source>Could not move %1 to the trash</source>
+            <translation>無法將 %1 移到垃圾桶</translation>
+        </message>
+        <message>
+            <source>Stop the running macro after its current step</source>
+            <translation>在目前步驟結束後停止正在執行的巨集</translation>
+        </message>
+        <message>
+            <source>Report how much of the screen and of RYTE's features commands reach (GUI, FEATURES or MISSING)</source>
+            <translation>報告命令涵蓋了多少畫面內容和 RYTE 功能（GUI、FEATURES 或 MISSING）</translation>
+        </message>
+        <message>
+            <source>Features: %1 menu commands and %2 built-in commands, %3 with help (%4%), %5 names taken twice</source>
+            <translation>功能：%1 個選單命令和 %2 個內建命令，%3 個有說明（%4%），%5 個名稱重複</translation>
+        </message>
+        <message>
+            <source>Screen: %1 elements in the open windows; %2 (%3%) have typed commands (CLICK, INPUT, SETVALUE, TOGGLE), %4 take the Tab key, %5 only focus, keys and the pointer</source>
+            <translation>畫面：開啟的視窗中有 %1 個元素；%2 個（%3%）有專用命令（CLICK、INPUT、SETVALUE、TOGGLE），%4 個可用 Tab 鍵到達，%5 個只能透過焦點、按鍵和指標操作</translation>
+        </message>
+        <message>
+            <source>Nothing missing</source>
+            <translation>沒有缺漏</translation>
+        </message>
+        <message>
+            <source>Check the registry: every command named once, with help, an example and valid arguments, aliases pointing somewhere</source>
+            <translation>檢查登錄：每個命令名稱唯一，有說明、範例和有效引數，別名都指向存在的命令</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1 is defined twice</source>
+            <translation>COMMAND.%1 被定義了兩次</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1: a required argument comes after an optional one</source>
+            <translation>COMMAND.%1：必填引數位於選填引數之後</translation>
+        </message>
+        <message>
+            <source>COMMAND.%1: &lt;%2&gt; has no choices</source>
+            <translation>COMMAND.%1：&lt;%2&gt; 沒有可選的值</translation>
+        </message>
+        <message>
+            <source>The registry is valid: %1 commands</source>
+            <translation>登錄有效：%1 個命令</translation>
+        </message>
+        <message>
+            <source>Time the registry, the screen scan and the help, and show where the log and macros are</source>
+            <translation>測量登錄、畫面掃描和說明所需時間，並顯示記錄和巨集的位置</translation>
         </message>
     </context>
     <context>
@@ -15413,6 +16467,30 @@ Max: %4</source>
         <message>
             <source>Could not compress %1: %2</source>
             <translation>無法壓縮 %1：%2</translation>
+        </message>
+        <message>
+            <source>Commands</source>
+            <translation>命令</translation>
+        </message>
+        <message>
+            <source>Command Console</source>
+            <translation>命令主控台</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+;</source>
+            <translation>Ctrl+Alt+;</translation>
+        </message>
+        <message>
+            <source>Inspect GUI Elements</source>
+            <translation>為 GUI 元素編號</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+Alt+;</source>
+            <translation>Ctrl+Shift+Alt+;</translation>
+        </message>
+        <message>
+            <source>Command Help</source>
+            <translation>命令說明</translation>
         </message>
     </context>
     <context>

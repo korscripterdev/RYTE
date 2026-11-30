@@ -130,6 +130,17 @@ Ctrl+K Ctrl+W 关闭所有编辑器，Ctrl+K U 关闭已保存的编辑器。**C
 
 窗口顶部的搜索框(*命令中心*)也会打开快速打开。
 
+## 命令控制台：一切都用键盘
+
+- **Ctrl+Alt+;** 打开命令控制台（*查看 › 命令控制台*），即使有对话框打开也可以。输入 `COMMAND.HELP` 查看命令分组，`COMMAND.SEARCH "save all"` 查找命令，**Tab** 补全名称和参数，**↑ ↓** 浏览历史。
+- 每个菜单命令都有名称：*文件 › 全部保存* 是 `COMMAND.FILE.SAVE_ALL`，*Git: Pull* 是 `COMMAND.GIT.PULL`。名称不区分大小写，名称末尾唯一时只写末尾即可（`COMMAND.SAVE_ALL`）。含空格的参数用引号括起，也可以写 `名称=值`。
+- **Ctrl+Shift+Alt+;**（或 `COMMAND.GUI.INSPECT`）为屏幕上所有可操作的内容编号。之后用 `COMMAND.CLICK 12`、`COMMAND.INPUT 23 "文本"`、`COMMAND.SETVALUE 31 75`、`COMMAND.TOGGLE 42`、`COMMAND.FOCUS 5` 和 `COMMAND.INSPECT 15` 操作。屏幕变化后，编号会拒绝执行，而不会点到别的东西。
+- 对话框按钮按角色而不是文字来按：`COMMAND.CLICK.OK`、`COMMAND.CLICK.CANCEL`、`COMMAND.CLICK.YES`。`COMMAND.GUICLOSE.CURRENT` 以取消的方式关闭最前面的对话框或弹出框。
+- `COMMAND.CURSOR.MOVE`、`COMMAND.CURSOR.CLICK`、`COMMAND.CURSOR.DRAG` 和 `COMMAND.CURSOR.SCROLL` 使用只在 RYTE 窗口内移动的专用指针来操作画布和视口（绝不触及屏幕其他位置）。`COMMAND.INPUT.TEXT` 和 `COMMAND.INPUT.KEY CTRL+S` 用于输入文本和按键。
+- `COMMAND.BEGIN` 与 `COMMAND.END` 之间的多行，或一次粘贴的多行，会作为宏逐步运行（**Esc** 停止）。`COMMAND.MACRO.RECORD 名称` 记录您运行的内容（包括菜单和快捷键），再用 `MACRO.RUN`、`MACRO.PREVIEW`、`MACRO.DEBUG` 和 `MACRO.EDIT` 使用。宏支持 `SET`、`$变量`、`REPEAT`、`IF`、`FUNCTION`/`CALL`、`WAIT` 和 `ON.ERROR CONTINUE`。
+- `COMMAND.ALIAS`、`COMMAND.FAVORITE` 和 `COMMAND.HISTORY` 保存您自己的短名称和常用命令行。*帮助 › 命令帮助* 可浏览所有命令，`COMMAND.HELP.EXPORT file.md` 写出完整参考。`COMMAND.SYSTEM.COVERAGE` 报告命令覆盖的范围。
+- 菜单命令的运行方式与从菜单中选择完全相同，有相同的确认和相同的撤销。输入的文本和设置值不会写入保存的历史和日志。
+
 # 资源管理器
 
 - 单击文件夹将其展开，箭头随之旋转向下；再次单击则折叠。

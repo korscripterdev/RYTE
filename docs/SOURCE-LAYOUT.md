@@ -1,4 +1,29 @@
-# Source layout: Studio features
+# Source layout
+
+Where to look before you change something, and the house rules for splitting code. The Studio features have
+their own section below.
+
+## Where things are
+
+| Folder | What lives there |
+|---|---|
+| `src/main.cpp` | Start-up: settings, language, the window, the test driver. |
+| `src/ui/` | The main window, split by role (`MainWindowMenus.cpp`, `MainWindowLayout.cpp`, `MainWindowGit.cpp`…), the palette, settings, help, and the Command System (`CommandSystem*.cpp`, `CommandBuiltins*.cpp`, `CommandConsole.cpp`; see [COMMANDS.md](COMMANDS.md)). |
+| `src/editor/` | The code editor (`CodeEditor*.cpp` by role), its tab, highlighting, find, snippets, diff. |
+| `src/core/` | Logic with no widgets: settings, keybindings, tasks, diffs, archives, the command-line parser, LSP/DAP message framing, the test driver. Most unit tests compile files from here. |
+| `src/completion/` | The completion engine (its own CMake target; [COMPLETION.md](COMPLETION.md)). |
+| `src/lsp/`, `src/debug/` | Language-server and debug-adapter clients and their panels. |
+| `src/terminal/` | The integrated terminal: PTY, VT screen, view. |
+| `src/git/`, `src/explorer/`, `src/project/`, `src/testing/` | Git and GitHub, the file tree and search, projects and recovery, test runners. |
+| `src/extensions/`, `src/exthost/` | VS Code-style extensions and the separate extension host process ([EXTENSIONS.md](EXTENSIONS.md)). |
+| `src/ai/` | AI chat, actions and permissions, AI CLI agents. |
+| `src/theme/` | Themes, icon themes, language packs. |
+| `src/office/`, `src/media/`, `src/studio/` | The Studios (below). |
+| `src/data/`, `src/http/`, `src/sql/`, `src/pdf/`, `src/fontview/`, `src/web/` | Viewers and editors for data files, HTTP requests, SQLite, PDF, fonts, web pages and shaders. |
+| `src/reverse/`, `src/security/`, `src/osdev/`, `src/android/`, `src/remote/`, `src/python/` | Binaries and decompilers, security checks, OS development, adb, SSH/SFTP, Python environments. |
+| `cli/` | The terminal edition `ryte` in Rust. `cli/src/tui/app.rs` holds the TUI state; its methods are in `cli/src/tui/app/` by role (`tabs`, `workspace`, `prompts`, `actions`, `editing`, `find`, `keys`). |
+| `tests/` | Unit tests (each compiles only the sources it needs) and `tests/e2e/` (the whole app by keyboard). |
+| `translations/`, `resources/help/` | Qt catalogs for 9 languages and help in 10. |
 
 The Studio features live in one folder per feature, and each large piece is cut into files by role,
 so a change touches a small file whose name says what it holds.
@@ -48,3 +73,15 @@ so a change touches a small file whose name says what it holds.
 | `ui/` | `UiDesigner*` (scene, export, AI, app); `UiDocument` (`UiDocumentExport`, `UiDocumentLayout`); `AppRunner` (running a design as an app) |
 | `flow/` | `FlowEditor`; `Flow` (`FlowExpression`, `FlowRunner`, `FlowBlocks`) |
 | `game/` | `SceneEditor*` (toolbar, inspector, objects, play, export, script); `GameRuntime` (the engine host; the engine is `resources/engine/ryte-engine.js`, see `docs/GAME-ENGINE.md`) |
+
+## Keeping it maintainable
+
+- `python3 scripts/maintenance.py` reports file sizes, long functions, repeated blocks, include cycles,
+  untranslated widget text and translation gaps. It only reads; `report out.md` writes them all into one file.
+  `status` also builds and runs `ctest` and `cargo test`.
+- A file past 1,000 lines, or a function past about 150, is a candidate to split. Split it by responsibility, and
+  give each file a name that says what it holds. Splitting just to make files smaller doesn't help.
+- Code that two modules copy goes into one shared function in the lower module. For example, LSP and DAP framing
+  is in `core/ContentLength`, and the OS key is `Tasks::osKey`. Add a test where the code reads untrusted input.
+- Include what a file names and no more. Lists copied from another file slow every build.
+- A refactor commit changes no behaviour. Fixes go in their own commits.

@@ -1987,7 +1987,9 @@ const QList<Tool> &all()
 								  : QCoreApplication::translate("TextTools", "Line %1: %2 where %3 belongs").arg(p.line + 1).arg(p.found, p.expected));
 			}
 			if (problems.size() > 12) {
-				lines << QCoreApplication::translate("TextTools", "…and %n more", nullptr, int(problems.size() - 12));
+				// The count is kept in a variable: lupdate 6.8 never finishes on int(x.size() - 12) inside translate().
+				const int more = int(problems.size()) - 12;
+				lines << QCoreApplication::translate("TextTools", "…and %n more", nullptr, more);
 			}
 			ctx.message(lines.join(QLatin1Char('\n')) + QLatin1Char('\n') + QCoreApplication::translate("TextTools", "Numbered Items: Renumber fixes them."));
 			return s;

@@ -1,4 +1,5 @@
 #include "ui/MainWindow.h"
+#include "log/Log.h"
 
 #include "core/Diagnostics.h"
 #include "core/ProblemExplain.h"
@@ -65,6 +66,11 @@ void MainWindow::runProject(int action)
 	}
 	const bool cmake = QFileInfo::exists(m_root + QStringLiteral("/CMakeLists.txt"));
 	m_runAfterBuild = cmake && act == ProjectTools::Action::Run;
+	static const char *const kActions[] = { "build", "run", "test", "clean" };
+	const QString what = QString::fromLatin1(kActions[qBound(0, action, 3)]);
+	Log::setActivity(what + QStringLiteral(": ") + command);
+	RYTE_LOG_INFO("Build").field(QStringLiteral("action"), what).field(QStringLiteral("systems"), QJsonArray::fromStringList(ProjectTools::detectSystems(m_root)))
+		<< "Project " << what << ": " << command;
 	runInTerminal(command, cwd);
 }
 

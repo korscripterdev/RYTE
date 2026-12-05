@@ -189,6 +189,7 @@ private:
 	QSet<QString> m_devChanged;
 	int m_devRetries = 0;
 	QStringList m_hostLog;
+	class ExtensionLog *m_log = nullptr; // ryte.log: writing, categories, listeners
 	QNetworkAccessManager m_network;
 	QStringList m_grammarFiles; // grammars known at startup (others need a restart)
 };

@@ -785,6 +785,97 @@
 	}
 
 	// ------------------------------------------------------ per-extension API
+	// ------------------------------------------------------------------ ryte.log
+	// The RYTE log (Workspace › Log Center). Events go to RYTE as notifications; listeners get the
+	// general (de-identified) log in batches, without the events their own extension wrote.
+	const LogLevel = { Off: 0, Trace: 1, Debug: 2, Info: 3, Warning: 4, Error: 5 };
+	const logLevelNames = ['trace', 'debug', 'verbose', 'info', 'notice', 'warning', 'error', 'critical', 'fatal'];
+	const logListeners = new Map(); // listener id -> { extension, minimum, categories, fn, thisArg }
+	let nextLogListener = 1;
+	let logDispatching = 0;
+	function logLevelIndex(name) {
+		const n = String(name || 'info').toLowerCase();
+		const i = logLevelNames.indexOf(n === 'warn' ? 'warning' : n === 'log' ? 'info' : n === 'err' ? 'error' : n);
+		return i < 0 ? 3 : i;
+	}
+	function logWrite(extension, level, message, options) {
+		options = options || {};
+		const params = { extension, level: logLevelNames[logLevelIndex(level)], message: '', fromLogListener: logDispatching > 0 };
+		if (message instanceof Error) {
+			params.message = message.message || String(message);
+			params.stack = String(message.stack || '').split('\n').slice(1).map((l) => l.trim()).filter(Boolean);
+			if (message.fileName) {
+				params.file = message.fileName;
+				params.line = message.lineNumber || 0;
+			}
+		} else {
+			params.message = typeof message === 'string' ? message : (() => { try { return JSON.stringify(message); } catch (e) { return String(message); } })();
+		}
+		if (options.category) {
+			params.category = String(options.category);
+		}
+		if (options.data !== undefined) {
+			params.data = serializable(options.data && typeof options.data === 'object' && !Array.isArray(options.data) ? options.data : { value: options.data });
+		}
+		if (options.code) {
+			params.code = String(options.code);
+		}
+		if (options.file) {
+			params.file = String(options.file);
+			params.line = options.line || 0;
+		}
+		notify('ryte/log/write', params);
+	}
+	function dispatchLog(events) {
+		logDispatching++;
+		try {
+			for (const event of events) {
+				const level = logLevelIndex(event.level);
+				for (const l of logListeners.values()) {
+					if (event.module === l.extension || level < l.minimum || (l.categories.length && !l.categories.includes(event.category))) {
+						continue;
+					}
+					try {
+						l.fn.call(l.thisArg, event);
+					} catch (e) {
+						logWrite(l.extension, 'error', e, { code: 'LogListenerFailed' });
+					}
+				}
+			}
+		} finally {
+			logDispatching--;
+		}
+	}
+	function makeLog(id, own, sync) {
+		const write = (level) => (message, data) => logWrite(id, level, message, data === undefined ? {} : { data });
+		return {
+			write(level, message, options) { logWrite(id, level, message, options); },
+			trace: write('trace'), debug: write('debug'), verbose: write('verbose'), info: write('info'), notice: write('notice'),
+			warn: write('warning'), warning: write('warning'), error: write('error'), critical: write('critical'),
+			registerCategory(name, description) { return sync('ryte/log/registerCategory', { name: String(name), description: String(description || '') }); },
+			getLevel(category) { return sync('ryte/log/level', { category: category ? String(category) : '' }); },
+			get level() { return this.getLevel(); },
+			get categories() { return sync('ryte/log/categories', {}); },
+			onDidLog(listener, thisArgOrOptions, disposables) {
+				const options = thisArgOrOptions && (thisArgOrOptions.minimum || thisArgOrOptions.categories) ? thisArgOrOptions : {};
+				const thisArg = options === thisArgOrOptions ? undefined : thisArgOrOptions;
+				const listenerId = String(nextLogListener++);
+				const entry = { extension: id, minimum: logLevelIndex(options.minimum || 'trace'), categories: (options.categories || []).map(String), fn: listener, thisArg };
+				logListeners.set(listenerId, entry);
+				notify('ryte/log/subscribe', { extension: id, id: listenerId, minimum: logLevelNames[entry.minimum], categories: entry.categories });
+				const d = own(new Disposable(() => {
+					if (logListeners.delete(listenerId)) {
+						notify('ryte/log/unsubscribe', { extension: id, id: listenerId });
+					}
+				}));
+				if (Array.isArray(disposables)) {
+					disposables.push(d);
+				}
+				return d;
+			},
+		};
+	}
+
 	function makeApi(ext) {
 		const id = ext.id;
 		const own = (d) => {
@@ -846,6 +937,7 @@
 			CompletionItem, CompletionItemKind, CompletionList, Hover, Location, Diagnostic, DiagnosticSeverity, TreeItem,
 			TreeItemCollapsibleState, ThemeIcon, ThemeColor, CancellationTokenSource, StatusBarAlignment, ViewColumn, ProgressLocation,
 			ConfigurationTarget, FileType, EndOfLine, TextEditorRevealType, ExtensionMode, ColorThemeKind, QuickPickItemKind,
+			LogLevel,
 			InlineCompletionItem: class InlineCompletionItem { constructor(insertText, range) { this.insertText = insertText; this.range = range; } },
 
 			commands: {
@@ -937,6 +1029,7 @@
 					return editorFor(state);
 				},
 				createOutputChannel(name, options) {
+					const toLog = (level, m, a) => logWrite(id, level, m, { data: a.length ? { channel: name, args: serializable(a) } : { channel: name } });
 					const channel = {
 						name,
 						append(text) { notify('ryte/output', { extension: id, channel: name, text: String(text), newline: false }); },
@@ -946,8 +1039,14 @@
 						show() { notify('ryte/output', { extension: id, channel: name, show: true }); },
 						hide() {},
 						dispose() {},
-						trace(m) { this.appendLine('[trace] ' + m); }, debug(m) { this.appendLine('[debug] ' + m); },
-						info(m) { this.appendLine('[info] ' + m); }, warn(m) { this.appendLine('[warn] ' + m); }, error(m) { this.appendLine('[error] ' + (m && m.message || m)); },
+						// A log output channel: its lines also go to the RYTE log (category Extension).
+						logLevel: LogLevel.Info,
+						onDidChangeLogLevel: new EventEmitter().event,
+						trace(m, ...a) { this.appendLine('[trace] ' + m); toLog('trace', m, a); },
+						debug(m, ...a) { this.appendLine('[debug] ' + m); toLog('debug', m, a); },
+						info(m, ...a) { this.appendLine('[info] ' + m); toLog('info', m, a); },
+						warn(m, ...a) { this.appendLine('[warn] ' + m); toLog('warning', m, a); },
+						error(m, ...a) { this.appendLine('[error] ' + (m && m.message || m)); toLog('error', m, a); },
 					};
 					outputChannels.push(channel);
 					return channel;
@@ -1196,6 +1295,7 @@
 			},
 
 			// RYTE extras.
+			log: makeLog(id, own, sync),
 			net: {
 				fetch: async function (url, options) {
 					options = options || {};
@@ -1829,6 +1929,9 @@
 			break;
 		case 'theme':
 			events.theme.fire({ kind: data.dark ? ColorThemeKind.Dark : ColorThemeKind.Light });
+			break;
+		case 'log':
+			dispatchLog(data.events || []);
 			break;
 		}
 		return true;

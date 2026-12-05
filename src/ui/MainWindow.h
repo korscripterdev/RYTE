@@ -361,6 +361,14 @@ private:
 	void readProjectManifest(const QString &path); // the folder's .ryproj, quietly (name in the title)
 	void createProjectFileForFolder();
 	void openRecoveryCenter();
+	// MainWindowLog.cpp: Workspace › Log Center and the context log events carry.
+	void initLogging();
+	void noteLogContext(); // the studio and project, when they change
+	class LogCenter *logCenter() const; // the open one, or null
+	class LogCenter *openLogCenter(bool focus = true);
+	void openLogSource(const QString &file, int line);
+	QString m_logStudio;
+	QString m_logRoot;
 	void autoSnapshot(); // a .ryproj project, at most hourly
 	void exportRyPack();
 	void importRyPack(const QString &path = QString()); // asks for the file when empty

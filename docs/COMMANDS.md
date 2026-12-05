@@ -93,6 +93,16 @@ refreshed after each command and on resize.
   - an argument list is malformed;
   - an alias points nowhere.
 - `COMMAND.SYSTEM.COVERAGE[.GUI|.FEATURES|.MISSING]` reports the live numbers.
+- `e2e_log_center` (ctest): every `COMMAND.LOG.*` group from the console, then checks of the files they leave
+  (`tests/e2e/log-center.rytetest`).
+
+## Log Center commands
+
+`COMMAND.LOG.*` (`src/ui/CommandBuiltinsLog.cpp`) drives the Log Center and the log files: open, pause, search,
+filter, levels, categories, private/general, compare, flush, rotate, compress, sessions, archives, crash reports,
+diagnostics, statistics, export and settings. The table with arguments is in `docs/LOGGING.md`. Every command that
+runs, whether typed, from a macro, or by menu name, is also written to the RYTE log (category Command), with the
+same arguments hidden as in `command-log.txt`.
 
 ## Limits
 

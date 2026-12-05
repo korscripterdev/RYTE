@@ -9,6 +9,7 @@
 #include "core/Fonts.h"
 #include "core/I18n.h"
 #include "core/Settings.h"
+#include "log/LogSetup.h"
 #include "theme/ThemeManager.h"
 #include "ui/MainWindow.h"
 #include "ui/WheelGuard.h"
@@ -195,6 +196,8 @@ int main(int argc, char *argv[])
 	if (single && SingleInstance::forward(paths)) {
 		return 0;
 	}
+	// The Log Center: log files, crash reports and Qt's own messages (docs/LOGGING.md).
+	Log::Setup::start();
 
 	MainWindow window;
 	SingleInstance::Server server;
@@ -257,5 +260,6 @@ int main(int argc, char *argv[])
 	}
 	const int code = app.exec();
 	ExtensionManager::instance().shutdown();
+	Log::Setup::shutdown(true);
 	return code;
 }

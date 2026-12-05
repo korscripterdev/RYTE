@@ -2757,7 +2757,7 @@ DC 오프셋: %4 %
         </message>
         <message>
             <source>Line %1: %2</source>
-            <translation>%1번 줄: %2</translation>
+            <translation>%1줄: %2</translation>
         </message>
         <message>
             <source>FUNCTION needs a name and can't be inside another block</source>
@@ -3097,7 +3097,7 @@ DC 오프셋: %4 %
         </message>
         <message>
             <source>Could not write %1</source>
-            <translation>%1을(를) 쓸 수 없습니다</translation>
+            <translation>%1에 쓰지 못했습니다</translation>
         </message>
         <message>
             <source>Wrote %1</source>
@@ -3758,6 +3758,258 @@ Macros: %8</source>
         <message>
             <source>Time the registry, the screen scan and the help, and show where the log and macros are</source>
             <translation>레지스트리, 화면 훑기, 도움말에 걸리는 시간을 재고 기록과 매크로 위치를 보여 줍니다</translation>
+        </message>
+        <message>
+            <source>Open the Log Center with this session's live log</source>
+            <translation>이 세션의 실시간 로그로 Log Center 열기</translation>
+        </message>
+        <message>
+            <source>Close the Log Center (logging goes on)</source>
+            <translation>Log Center 닫기(기록은 계속됨)</translation>
+        </message>
+        <message>
+            <source>Pause the live view (events are still recorded)</source>
+            <translation>실시간 보기 일시 중지(이벤트는 계속 기록됨)</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.RESUME</source>
+            <translation>COMMAND.LOG.RESUME</translation>
+        </message>
+        <message>
+            <source>Resume the live view, catching up on what came in</source>
+            <translation>실시간 보기 재개, 그동안 들어온 이벤트도 표시</translation>
+        </message>
+        <message>
+            <source>Empty the live view (the log files keep everything)</source>
+            <translation>실시간 보기 비우기(로그 파일에는 모두 남음)</translation>
+        </message>
+        <message>
+            <source>Search the log shown: text, or a regular expression</source>
+            <translation>표시된 로그 검색: 텍스트 또는 정규식</translation>
+        </message>
+        <message>
+            <source>%1 of %2 events</source>
+            <translation>이벤트 %2개 중 %1개</translation>
+        </message>
+        <message>
+            <source>Filter the log shown by level, categories and time; RESET shows everything</source>
+            <translation>표시된 로그를 수준, 범주, 시간으로 필터링. RESET은 모두 표시</translation>
+        </message>
+        <message>
+            <source>Show events from a level up, or with FILES, record from that level up</source>
+            <translation>이 수준 이상의 이벤트 표시, FILES를 붙이면 이 수준 이상만 기록</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.LEVEL with the level it showed before</source>
+            <translation>이전에 표시하던 수준으로 COMMAND.LOG.LEVEL</translation>
+        </message>
+        <message>
+            <source>Recorded from %1 up</source>
+            <translation>%1 이상 기록</translation>
+        </message>
+        <message>
+            <source>Recorded from %1 up (was %2)</source>
+            <translation>%1 이상 기록(이전: %2)</translation>
+        </message>
+        <message>
+            <source>List categories, show only some, or mute and unmute one in the files</source>
+            <translation>범주 나열, 일부만 표시, 또는 파일에서 범주 끄기와 켜기</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.CATEGORY with UNMUTE or MUTE</source>
+            <translation>COMMAND.LOG.CATEGORY에 UNMUTE 또는 MUTE</translation>
+        </message>
+        <message>
+            <source>muted</source>
+            <translation>꺼짐</translation>
+        </message>
+        <message>
+            <source>No category %1 (COMMAND.LOG.CATEGORY lists them)</source>
+            <translation>%1 범주가 없습니다(COMMAND.LOG.CATEGORY로 목록을 봅니다)</translation>
+        </message>
+        <message>
+            <source>No category is muted</source>
+            <translation>꺼진 범주가 없습니다</translation>
+        </message>
+        <message>
+            <source>Muted: %1</source>
+            <translation>꺼짐: %1</translation>
+        </message>
+        <message>
+            <source>Show the private full log (asks for consent the first time)</source>
+            <translation>개인 전체 로그 표시(처음에는 동의를 받음)</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.GENERAL.OPEN</source>
+            <translation>COMMAND.LOG.GENERAL.OPEN</translation>
+        </message>
+        <message>
+            <source>Showing the private log.</source>
+            <translation>개인 로그를 표시합니다.</translation>
+        </message>
+        <message>
+            <source>The private log stays off.</source>
+            <translation>개인 로그는 꺼진 채로 둡니다.</translation>
+        </message>
+        <message>
+            <source>Asking for consent to the private log…</source>
+            <translation>개인 로그 동의를 묻는 중…</translation>
+        </message>
+        <message>
+            <source>Show the general (de-identified) log</source>
+            <translation>일반(비식별) 로그 표시</translation>
+        </message>
+        <message>
+            <source>Compare an event in the private and general logs (by default the selected one)</source>
+            <translation>개인 로그와 일반 로그에서 이벤트 비교(기본값: 선택한 이벤트)</translation>
+        </message>
+        <message>
+            <source>Open a log file (.jsonl or archive) in the Log Center, or with no path the current log in an editor</source>
+            <translation>로그 파일(.jsonl 또는 보관 파일)을 Log Center에서 열기, 경로가 없으면 현재 로그를 편집기에서 열기</translation>
+        </message>
+        <message>
+            <source>No log file yet: %1</source>
+            <translation>아직 로그 파일이 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>Show the logs folder in the file manager</source>
+            <translation>파일 관리자에서 로그 폴더 보기</translation>
+        </message>
+        <message>
+            <source>Write every waiting event to the log files now</source>
+            <translation>대기 중인 모든 이벤트를 지금 로그 파일에 쓰기</translation>
+        </message>
+        <message>
+            <source>The log files are up to date.</source>
+            <translation>로그 파일이 최신 상태입니다.</translation>
+        </message>
+        <message>
+            <source>Start a new log file (the current one moves to sessions/)</source>
+            <translation>새 로그 파일 시작(현재 파일은 sessions/로 이동)</translation>
+        </message>
+        <message>
+            <source>Log files are off.</source>
+            <translation>로그 파일이 꺼져 있습니다.</translation>
+        </message>
+        <message>
+            <source>A new log file was started.</source>
+            <translation>새 로그 파일을 시작했습니다.</translation>
+        </message>
+        <message>
+            <source>Compress finished sessions' logs into archives/ (private ones encrypted)</source>
+            <translation>끝난 세션의 로그를 archives/에 압축(개인 로그는 암호화)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files compressed.</source>
+            <translation>
+                <numerusform>로그 파일 %n개를 압축했습니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>List the sessions with logs, newest first</source>
+            <translation>로그가 있는 세션 나열(최신순)</translation>
+        </message>
+        <message>
+            <source>this session</source>
+            <translation>이 세션</translation>
+        </message>
+        <message>
+            <source>ended without quitting</source>
+            <translation>종료하지 않고 끝남</translation>
+        </message>
+        <message>
+            <source>archived</source>
+            <translation>보관됨</translation>
+        </message>
+        <message>
+            <source>private log</source>
+            <translation>개인 로그</translation>
+        </message>
+        <message>
+            <source>No logs yet</source>
+            <translation>아직 로그가 없습니다</translation>
+        </message>
+        <message>
+            <source>Open a session's log: an id from LOG.SESSION.LIST, LIVE, CURRENT or PREVIOUS</source>
+            <translation>세션 로그 열기: LOG.SESSION.LIST의 ID, LIVE, CURRENT 또는 PREVIOUS</translation>
+        </message>
+        <message>
+            <source>No earlier session has logs</source>
+            <translation>로그가 있는 이전 세션이 없습니다</translation>
+        </message>
+        <message>
+            <source>Open a log archive (.zip), by default the newest one</source>
+            <translation>로그 보관 파일(.zip) 열기, 기본값은 가장 최근 파일</translation>
+        </message>
+        <message>
+            <source>No archived logs yet (COMMAND.LOG.FILE.COMPRESS makes them)</source>
+            <translation>아직 보관된 로그가 없습니다(COMMAND.LOG.FILE.COMPRESS로 만듭니다)</translation>
+        </message>
+        <message>
+            <source>Remove logs past the retention period and size limit; ALL removes every finished session's</source>
+            <translation>보관 기간과 크기 한도를 넘은 로그 삭제. ALL은 끝난 세션의 로그를 모두 삭제</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files removed.</source>
+            <translation>
+                <numerusform>로그 파일 %n개를 삭제했습니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Open a crash report (1 = the newest) or list them with LIST</source>
+            <translation>충돌 보고서 열기(1 = 가장 최근) 또는 LIST로 목록 보기</translation>
+        </message>
+        <message>
+            <source>No crash reports. RYTE hasn't crashed or been stopped without quitting.</source>
+            <translation>충돌 보고서가 없습니다. RYTE가 충돌하거나 종료하지 않고 멈춘 적이 없습니다.</translation>
+        </message>
+        <message>
+            <source>Crash</source>
+            <translation>충돌</translation>
+        </message>
+        <message>
+            <source>Ended without quitting</source>
+            <translation>종료하지 않고 끝남</translation>
+        </message>
+        <message numerus="yes">
+            <source>There are %n crash reports.</source>
+            <translation>
+                <numerusform>충돌 보고서가 %n개 있습니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Write a diagnostics report (system, RYTE, logging health) and open it</source>
+            <translation>진단 보고서(시스템, RYTE, 로그 상태)를 작성하고 열기</translation>
+        </message>
+        <message>
+            <source>Couldn't write the report: %1</source>
+            <translation>보고서를 쓸 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>Show statistics of the events the filters keep</source>
+            <translation>필터에 걸린 이벤트의 통계 표시</translation>
+        </message>
+        <message>
+            <source>Export the events the filters keep: txt, log, jsonl, json, csv, html or zip</source>
+            <translation>필터에 걸린 이벤트 내보내기: txt, log, jsonl, json, csv, html 또는 zip</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n events exported to %1</source>
+            <translation>
+                <numerusform>이벤트 %n개를 %1(으)로 내보냈습니다</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>This is the private log: it has your user name, paths and project names.</source>
+            <translation>개인 로그입니다. 사용자 이름, 경로, 프로젝트 이름이 들어 있습니다.</translation>
+        </message>
+        <message>
+            <source>Open the logging settings</source>
+            <translation>로깅 설정 열기</translation>
+        </message>
+        <message>
+            <source>List the LOG commands</source>
+            <translation>LOG 명령 나열</translation>
         </message>
     </context>
     <context>
@@ -5955,6 +6207,21 @@ Macros: %8</source>
         <message>
             <source>The extension host stopped responding (an extension may be stuck in a loop); restarting it.</source>
             <translation>확장 호스트가 응답하지 않아(확장이 무한 루프에 빠졌을 수 있음) 다시 시작합니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionLog</name>
+        <message>
+            <source>"%1" isn't a valid category name (letters, digits, . _ -)</source>
+            <translation>"%1"은(는) 올바른 범주 이름이 아닙니다(문자, 숫자, . _ -)</translation>
+        </message>
+        <message>
+            <source>The category "%1" is taken or isn't a valid name (letters, digits, . _ -, up to 64)</source>
+            <translation>"%1" 범주는 이미 있거나 올바른 이름이 아닙니다(문자, 숫자, . _ -, 최대 64자)</translation>
+        </message>
+        <message>
+            <source>Unknown log request %1</source>
+            <translation>알 수 없는 로그 요청 %1</translation>
         </message>
     </context>
     <context>
@@ -8407,6 +8674,828 @@ Decimal: %3</source>
         <message>
             <source>Extensions</source>
             <translation>확장</translation>
+        </message>
+    </context>
+    <context>
+        <name>Log</name>
+        <message>
+            <source>Trace</source>
+            <translation>추적</translation>
+        </message>
+        <message>
+            <source>Debug</source>
+            <translation>디버그</translation>
+        </message>
+        <message>
+            <source>Verbose</source>
+            <translation>상세</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>정보</translation>
+        </message>
+        <message>
+            <source>Notice</source>
+            <translation>알림</translation>
+        </message>
+        <message>
+            <source>Warning</source>
+            <translation>경고</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>오류</translation>
+        </message>
+        <message>
+            <source>Critical</source>
+            <translation>치명</translation>
+        </message>
+        <message>
+            <source>Fatal</source>
+            <translation>치명적 종료</translation>
+        </message>
+        <message>
+            <source>The operating system and the process</source>
+            <translation>운영체제와 프로세스</translation>
+        </message>
+        <message>
+            <source>RYTE's core services</source>
+            <translation>RYTE 핵심 서비스</translation>
+        </message>
+        <message>
+            <source>Starting RYTE</source>
+            <translation>RYTE 시작</translation>
+        </message>
+        <message>
+            <source>Quitting RYTE</source>
+            <translation>RYTE 종료</translation>
+        </message>
+        <message>
+            <source>The debugger and debug sessions</source>
+            <translation>디버거와 디버그 세션</translation>
+        </message>
+        <message>
+            <source>Errors without a better category</source>
+            <translation>더 알맞은 범주가 없는 오류</translation>
+        </message>
+        <message>
+            <source>Crashes and abnormal exits</source>
+            <translation>충돌과 비정상 종료</translation>
+        </message>
+        <message>
+            <source>Builds and tasks</source>
+            <translation>빌드와 작업</translation>
+        </message>
+        <message>
+            <source>Compilers and their output</source>
+            <translation>컴파일러와 그 출력</translation>
+        </message>
+        <message>
+            <source>Running programs, games and apps</source>
+            <translation>프로그램, 게임, 앱 실행</translation>
+        </message>
+        <message>
+            <source>Windows, widgets and Qt messages</source>
+            <translation>창, 위젯, Qt 메시지</translation>
+        </message>
+        <message>
+            <source>Menu commands and the command console</source>
+            <translation>메뉴 명령과 명령 콘솔</translation>
+        </message>
+        <message>
+            <source>Built-in add-ons</source>
+            <translation>기본 제공 부가 기능</translation>
+        </message>
+        <message>
+            <source>Extensions and the extension host</source>
+            <translation>확장과 확장 호스트</translation>
+        </message>
+        <message>
+            <source>Network requests</source>
+            <translation>네트워크 요청</translation>
+        </message>
+        <message>
+            <source>Timings and samples</source>
+            <translation>시간 측정과 샘플</translation>
+        </message>
+        <message>
+            <source>Memory use</source>
+            <translation>메모리 사용</translation>
+        </message>
+        <message>
+            <source>Processor use</source>
+            <translation>프로세서 사용</translation>
+        </message>
+        <message>
+            <source>Graphics and the GPU</source>
+            <translation>그래픽과 GPU</translation>
+        </message>
+        <message>
+            <source>Files and folders</source>
+            <translation>파일과 폴더</translation>
+        </message>
+        <message>
+            <source>Workspaces and Studios</source>
+            <translation>워크스페이스와 Studio</translation>
+        </message>
+        <message>
+            <source>Projects (.ryproj)</source>
+            <translation>프로젝트(.ryproj)</translation>
+        </message>
+        <message>
+            <source>Sharing and Git</source>
+            <translation>공유와 Git</translation>
+        </message>
+        <message>
+            <source>Backups, snapshots and recovery</source>
+            <translation>백업, 스냅샷, 복구</translation>
+        </message>
+        <message>
+            <source>The AI chat and AI tools</source>
+            <translation>AI 채팅과 AI 도구</translation>
+        </message>
+        <message>
+            <source>Permissions and security checks</source>
+            <translation>권한과 보안 검사</translation>
+        </message>
+        <message>
+            <source>Signing in and keys</source>
+            <translation>로그인과 키</translation>
+        </message>
+        <message>
+            <source>Databases</source>
+            <translation>데이터베이스</translation>
+        </message>
+        <message>
+            <source>Settings</source>
+            <translation>설정</translation>
+        </message>
+        <message>
+            <source>The terminal</source>
+            <translation>터미널</translation>
+        </message>
+        <message>
+            <source>Programs RYTE starts</source>
+            <translation>RYTE가 실행하는 프로그램</translation>
+        </message>
+        <message>
+            <source>Background work</source>
+            <translation>백그라운드 작업</translation>
+        </message>
+        <message>
+            <source>Drawing and previews</source>
+            <translation>그리기와 미리 보기</translation>
+        </message>
+        <message>
+            <source>Keyboard, mouse and input methods</source>
+            <translation>키보드, 마우스, 입력기</translation>
+        </message>
+        <message>
+            <source>Sound</source>
+            <translation>소리</translation>
+        </message>
+        <message>
+            <source>Video</source>
+            <translation>비디오</translation>
+        </message>
+        <message>
+            <source>Exporting files</source>
+            <translation>파일 내보내기</translation>
+        </message>
+        <message>
+            <source>Importing files</source>
+            <translation>파일 가져오기</translation>
+        </message>
+        <message>
+            <source>The Log Center itself</source>
+            <translation>Log Center 자체</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogCenter</name>
+        <message>
+            <source>Copy</source>
+            <translation>복사</translation>
+        </message>
+        <message>
+            <source>Copy as JSON</source>
+            <translation>JSON으로 복사</translation>
+        </message>
+        <message>
+            <source>Bookmark</source>
+            <translation>책갈피</translation>
+        </message>
+        <message>
+            <source>Open Source</source>
+            <translation>소스 열기</translation>
+        </message>
+        <message>
+            <source>Compare Private and General</source>
+            <translation>개인 로그와 일반 로그 비교</translation>
+        </message>
+        <message>
+            <source>Event #%1 isn't in the list (filters, or it was in another session).</source>
+            <translation>이벤트 #%1이(가) 목록에 없습니다(필터에 걸렸거나 다른 세션의 이벤트입니다).</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>일시 중지</translation>
+        </message>
+        <message>
+            <source>Pause or resume the live view</source>
+            <translation>실시간 보기 일시 중지 또는 재개</translation>
+        </message>
+        <message>
+            <source>Clear the live view (the log files keep everything)</source>
+            <translation>실시간 보기 지우기(로그 파일에는 모두 남음)</translation>
+        </message>
+        <message>
+            <source>This session live, or an earlier session</source>
+            <translation>이 세션 실시간 보기 또는 이전 세션</translation>
+        </message>
+        <message>
+            <source>General</source>
+            <translation>일반</translation>
+        </message>
+        <message>
+            <source>The general log: user name, paths, addresses and project names masked</source>
+            <translation>일반 로그: 사용자 이름, 경로, 주소, 프로젝트 이름을 가림</translation>
+        </message>
+        <message>
+            <source>Private</source>
+            <translation>개인</translation>
+        </message>
+        <message>
+            <source>The private log: everything, on this computer only</source>
+            <translation>개인 로그: 모든 내용, 이 컴퓨터에만 있음</translation>
+        </message>
+        <message>
+            <source>Statistics</source>
+            <translation>통계</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>내보내기…</translation>
+        </message>
+        <message>
+            <source>Save the events the filters keep as a file to share</source>
+            <translation>필터에 걸린 이벤트를 공유할 파일로 저장</translation>
+        </message>
+        <message>
+            <source>Open the logs folder</source>
+            <translation>로그 폴더 열기</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>더 보기</translation>
+        </message>
+        <message>
+            <source>This session (live)</source>
+            <translation>이 세션(실시간)</translation>
+        </message>
+        <message>
+            <source>This session (all files)</source>
+            <translation>이 세션(모든 파일)</translation>
+        </message>
+        <message>
+            <source>ended without quitting</source>
+            <translation>종료하지 않고 끝남</translation>
+        </message>
+        <message>
+            <source>archived</source>
+            <translation>보관됨</translation>
+        </message>
+        <message>
+            <source>Session %1 has no private log (it was off then).</source>
+            <translation>%1 세션에는 개인 로그가 없습니다(그때는 꺼져 있었습니다).</translation>
+        </message>
+        <message>
+            <source>No log files for session %1.</source>
+            <translation>%1 세션의 로그 파일이 없습니다.</translation>
+        </message>
+        <message>
+            <source>%1 doesn't exist.</source>
+            <translation>%1이(가) 없습니다.</translation>
+        </message>
+        <message>
+            <source>Reading %1…</source>
+            <translation>%1 읽는 중…</translation>
+        </message>
+        <message>
+            <source>Resume</source>
+            <translation>재개</translation>
+        </message>
+        <message>
+            <source>Regular expression: %1</source>
+            <translation>정규식: %1</translation>
+        </message>
+        <message>
+            <source>Filtering…</source>
+            <translation>필터링 중…</translation>
+        </message>
+        <message>
+            <source>%1 events</source>
+            <translation>이벤트 %1개</translation>
+        </message>
+        <message>
+            <source>%1 of %2 events</source>
+            <translation>이벤트 %2개 중 %1개</translation>
+        </message>
+        <message>
+            <source>paused</source>
+            <translation>일시 중지됨</translation>
+        </message>
+        <message>
+            <source>live</source>
+            <translation>실시간</translation>
+        </message>
+        <message>
+            <source>%1 dropped under load</source>
+            <translation>부하로 %1개 버림</translation>
+        </message>
+        <message>
+            <source>disk full: files paused</source>
+            <translation>디스크 가득 참: 파일 쓰기 멈춤</translation>
+        </message>
+        <message>
+            <source>writing to %1</source>
+            <translation>%1에 쓰는 중</translation>
+        </message>
+        <message>
+            <source>private log</source>
+            <translation>개인 로그</translation>
+        </message>
+        <message>
+            <source>general log</source>
+            <translation>일반 로그</translation>
+        </message>
+        <message>
+            <source>Event #%1 isn't in the list.</source>
+            <translation>이벤트 #%1이(가) 목록에 없습니다.</translation>
+        </message>
+        <message>
+            <source>Select an event first.</source>
+            <translation>먼저 이벤트를 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Event #%1 isn't in the other log (is the private log on?).</source>
+            <translation>이벤트 #%1이(가) 다른 로그에 없습니다(개인 로그가 켜져 있나요?).</translation>
+        </message>
+        <message>
+            <source>Log Center</source>
+            <translation>Log Center</translation>
+        </message>
+        <message>
+            <source>Private Full Log</source>
+            <translation>개인 전체 로그</translation>
+        </message>
+        <message>
+            <source>Keep a private log with everything RYTE records?</source>
+            <translation>RYTE가 기록하는 모든 내용을 개인 로그로 보관할까요?</translation>
+        </message>
+        <message>
+            <source>It contains your user name, full file paths, project and workspace names, system details, connection details, internal calls and full stack traces, and how sign-ins went (never passwords or keys: only their length and form).
+
+It stays on this computer, readable only by your account; older parts are archived encrypted with a key in the system keychain. Nothing is ever sent anywhere. You can turn it off again in Settings › Logging.</source>
+            <translation>사용자 이름, 전체 파일 경로, 프로젝트와 워크스페이스 이름, 시스템 정보, 연결 정보, 내부 호출, 전체 스택 추적, 로그인 결과가 들어 있습니다(비밀번호와 키는 절대 들어가지 않고 길이와 형식만 남습니다).
+
+이 컴퓨터에만 있고 내 계정만 읽을 수 있습니다. 오래된 부분은 시스템 키 저장소의 키로 암호화해 보관합니다. 어디로도 보내지 않습니다. 설정 › 로깅에서 다시 끌 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Keep a Private Log</source>
+            <translation>개인 로그 보관</translation>
+        </message>
+        <message>
+            <source>RYTE log — %1</source>
+            <translation>RYTE 로그 — %1</translation>
+        </message>
+        <message>
+            <source>Export the Private Log</source>
+            <translation>개인 로그 내보내기</translation>
+        </message>
+        <message>
+            <source>The private log has your user name, paths, project names and more. Export it anyway? (The general log is safer to share.)</source>
+            <translation>개인 로그에는 사용자 이름, 경로, 프로젝트 이름 등이 들어 있습니다. 그래도 내보낼까요? (공유하려면 일반 로그가 더 안전합니다.)</translation>
+        </message>
+        <message>
+            <source>Text (*.txt)</source>
+            <translation>텍스트(*.txt)</translation>
+        </message>
+        <message>
+            <source>Log file (*.log)</source>
+            <translation>로그 파일(*.log)</translation>
+        </message>
+        <message>
+            <source>JSON Lines (*.jsonl)</source>
+            <translation>JSON Lines(*.jsonl)</translation>
+        </message>
+        <message>
+            <source>JSON (*.json)</source>
+            <translation>JSON (*.json)</translation>
+        </message>
+        <message>
+            <source>CSV (*.csv)</source>
+            <translation>CSV (*.csv)</translation>
+        </message>
+        <message>
+            <source>Web page (*.html)</source>
+            <translation>웹 페이지 (*.html)</translation>
+        </message>
+        <message>
+            <source>ZIP archive with a diagnostics report (*.zip)</source>
+            <translation>진단 보고서를 넣은 ZIP 보관 파일(*.zip)</translation>
+        </message>
+        <message>
+            <source>Export Log</source>
+            <translation>로그 내보내기</translation>
+        </message>
+        <message>
+            <source>Exporting…</source>
+            <translation>내보내는 중…</translation>
+        </message>
+        <message numerus="yes">
+            <source>Exported %n events to %1</source>
+            <translation>
+                <numerusform>이벤트 %n개를 %1(으)로 내보냈습니다</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Couldn't export: %1</source>
+            <translation>내보낼 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>Open Log File…</source>
+            <translation>로그 파일 열기…</translation>
+        </message>
+        <message>
+            <source>Open Log File</source>
+            <translation>로그 파일 열기</translation>
+        </message>
+        <message>
+            <source>RYTE logs (*.jsonl *.zip)</source>
+            <translation>RYTE 로그(*.jsonl *.zip)</translation>
+        </message>
+        <message>
+            <source>Open Current Log in the Editor</source>
+            <translation>현재 로그를 편집기에서 열기</translation>
+        </message>
+        <message>
+            <source>Crash Reports…</source>
+            <translation>충돌 보고서…</translation>
+        </message>
+        <message>
+            <source>Write Diagnostics Report</source>
+            <translation>진단 보고서 작성</translation>
+        </message>
+        <message>
+            <source>Write Waiting Events Now</source>
+            <translation>대기 중인 이벤트 지금 쓰기</translation>
+        </message>
+        <message>
+            <source>The log files are up to date.</source>
+            <translation>로그 파일이 최신 상태입니다.</translation>
+        </message>
+        <message>
+            <source>Start a New Log File</source>
+            <translation>새 로그 파일 시작</translation>
+        </message>
+        <message>
+            <source>A new log file was started.</source>
+            <translation>새 로그 파일을 시작했습니다.</translation>
+        </message>
+        <message>
+            <source>Log files are off.</source>
+            <translation>로그 파일이 꺼져 있습니다.</translation>
+        </message>
+        <message>
+            <source>Compress Finished Logs</source>
+            <translation>끝난 로그 압축</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files compressed.</source>
+            <translation>
+                <numerusform>로그 파일 %n개를 압축했습니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Clean Up Old Logs…</source>
+            <translation>오래된 로그 정리…</translation>
+        </message>
+        <message>
+            <source>Clean Up Logs</source>
+            <translation>로그 정리</translation>
+        </message>
+        <message>
+            <source>Remove every finished session's logs, or only those past the retention period and size limit?</source>
+            <translation>끝난 세션의 로그를 모두 삭제할까요, 보관 기간과 크기 한도를 넘은 것만 삭제할까요?</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files removed.</source>
+            <translation>
+                <numerusform>로그 파일 %n개를 삭제했습니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Check and Repair Logs</source>
+            <translation>로그 검사와 복구</translation>
+        </message>
+        <message>
+            <source>Logging Settings</source>
+            <translation>로깅 설정</translation>
+        </message>
+        <message>
+            <source>No crash reports. RYTE hasn't crashed or been stopped without quitting.</source>
+            <translation>충돌 보고서가 없습니다. RYTE가 충돌하거나 종료하지 않고 멈춘 적이 없습니다.</translation>
+        </message>
+        <message>
+            <source>Crash</source>
+            <translation>충돌</translation>
+        </message>
+        <message>
+            <source>Ended without quitting</source>
+            <translation>종료하지 않고 끝남</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files checked.</source>
+            <translation>
+                <numerusform>로그 파일 %n개를 검사했습니다.</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n damaged lines moved to .bad files.</source>
+            <translation>
+                <numerusform>손상된 줄 %n개를 .bad 파일로 옮겼습니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Changed since written: %1</source>
+            <translation>기록 후 바뀜: %1</translation>
+        </message>
+        <message>
+            <source>Couldn't write the report: %1</source>
+            <translation>보고서를 쓸 수 없습니다: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogDetailView</name>
+        <message>
+            <source>Details</source>
+            <translation>세부 정보</translation>
+        </message>
+        <message>
+            <source>Field</source>
+            <translation>필드</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>값</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>데이터</translation>
+        </message>
+        <message>
+            <source>Stack Trace</source>
+            <translation>스택 추적</translation>
+        </message>
+        <message>
+            <source>Related</source>
+            <translation>관련 이벤트</translation>
+        </message>
+        <message>
+            <source>Private Log</source>
+            <translation>개인 로그</translation>
+        </message>
+        <message>
+            <source>General Log</source>
+            <translation>일반 로그</translation>
+        </message>
+        <message>
+            <source>Private ↔ General</source>
+            <translation>개인 ↔ 일반</translation>
+        </message>
+        <message>
+            <source>Select an event to see it here.</source>
+            <translation>이벤트를 선택하면 여기에 표시됩니다.</translation>
+        </message>
+        <message>
+            <source>Event</source>
+            <translation>이벤트</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>시간</translation>
+        </message>
+        <message>
+            <source>Since start</source>
+            <translation>시작 후 경과</translation>
+        </message>
+        <message>
+            <source>Session</source>
+            <translation>세션</translation>
+        </message>
+        <message>
+            <source>Module</source>
+            <translation>모듈</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>Project</source>
+            <translation>프로젝트</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>작업 영역</translation>
+        </message>
+        <message>
+            <source>Process</source>
+            <translation>프로세스</translation>
+        </message>
+        <message>
+            <source>Thread</source>
+            <translation>스레드</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>원본</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>함수</translation>
+        </message>
+        <message>
+            <source>Error code</source>
+            <translation>오류 코드</translation>
+        </message>
+        <message>
+            <source>Trace</source>
+            <translation>추적</translation>
+        </message>
+        <message>
+            <source>Span</source>
+            <translation>스팬</translation>
+        </message>
+        <message>
+            <source>Parent span</source>
+            <translation>상위 스팬</translation>
+        </message>
+        <message>
+            <source>Follows</source>
+            <translation>뒤따름</translation>
+        </message>
+        <message>
+            <source>Data (%1)</source>
+            <translation>데이터(%1)</translation>
+        </message>
+        <message>
+            <source>Open %1 at line %2</source>
+            <translation>%1 파일 %2번째 줄 열기</translation>
+        </message>
+        <message>
+            <source>Stack Trace (%1)</source>
+            <translation>스택 추적(%1)</translation>
+        </message>
+        <message>
+            <source>Related (%1)</source>
+            <translation>관련 이벤트(%1)</translation>
+        </message>
+        <message>
+            <source>The same event in the other log isn't available (the private log is off, or this event isn't in it).</source>
+            <translation>다른 로그의 같은 이벤트를 볼 수 없습니다(개인 로그가 꺼져 있거나 이 이벤트가 들어 있지 않습니다).</translation>
+        </message>
+        <message>
+            <source>Event #%1 in both logs. Marked rows are masked or removed in the general log.</source>
+            <translation>두 로그의 이벤트 #%1입니다. 표시된 행은 일반 로그에서 가려지거나 빠집니다.</translation>
+        </message>
+        <message>
+            <source>Message</source>
+            <translation>메시지</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogFilterBar</name>
+        <message>
+            <source>Levels</source>
+            <translation>레벨</translation>
+        </message>
+        <message>
+            <source>Warnings and Worse</source>
+            <translation>경고 이상</translation>
+        </message>
+        <message>
+            <source>All Levels</source>
+            <translation>모든 수준</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>All Studios</source>
+            <translation>모든 Studio</translation>
+        </message>
+        <message>
+            <source>Project</source>
+            <translation>프로젝트</translation>
+        </message>
+        <message>
+            <source>All Projects</source>
+            <translation>모든 프로젝트</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>시작</translation>
+        </message>
+        <message>
+            <source>to</source>
+            <translation>~</translation>
+        </message>
+        <message>
+            <source>Search messages, data, stack traces…</source>
+            <translation>메시지, 데이터, 스택 추적 검색…</translation>
+        </message>
+        <message>
+            <source>Regular Expression</source>
+            <translation>정규식</translation>
+        </message>
+        <message>
+            <source>Match Case</source>
+            <translation>대/소문자 구분</translation>
+        </message>
+        <message>
+            <source>Bookmarked Only</source>
+            <translation>책갈피만</translation>
+        </message>
+        <message>
+            <source>All Categories</source>
+            <translation>모든 범주</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n Categories</source>
+            <translation>
+                <numerusform>범주 %n개</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>LogStatsView</name>
+        <message>
+            <source>%1 events</source>
+            <translation>이벤트 %1개</translation>
+        </message>
+        <message>
+            <source>Categories</source>
+            <translation>범주</translation>
+        </message>
+        <message>
+            <source>Warnings and worse by module</source>
+            <translation>모듈별 경고 이상</translation>
+        </message>
+        <message>
+            <source>Counting…</source>
+            <translation>세는 중…</translation>
+        </message>
+        <message>
+            <source>No events to count.</source>
+            <translation>셀 이벤트가 없습니다.</translation>
+        </message>
+        <message>
+            <source>Events per minute</source>
+            <translation>분당 이벤트</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogTableModel</name>
+        <message>
+            <source>Time</source>
+            <translation>시간</translation>
+        </message>
+        <message>
+            <source>Category</source>
+            <translation>범주</translation>
+        </message>
+        <message>
+            <source>Module</source>
+            <translation>모듈</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>Message</source>
+            <translation>메시지</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>원본</translation>
+        </message>
+        <message>
+            <source>Severity</source>
+            <translation>심각도</translation>
         </message>
     </context>
     <context>
@@ -16500,6 +17589,26 @@ Max: %4</source>
             <source>Command Help</source>
             <translation>명령 도움말</translation>
         </message>
+        <message>
+            <source>binary</source>
+            <translation>바이너리</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>변경 사항 없음</translation>
+        </message>
+        <message>
+            <source>Switch Branch…</source>
+            <translation>브랜치 전환…</translation>
+        </message>
+        <message>
+            <source>%1 isn't in the open workspace.</source>
+            <translation>%1은(는) 열린 워크스페이스에 없습니다.</translation>
+        </message>
+        <message>
+            <source>Workspace: Log Center</source>
+            <translation>워크스페이스: Log Center</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -17827,10 +18936,6 @@ Max: %4</source>
         <message>
             <source>%1 took too long</source>
             <translation>%1이(가) 너무 오래 걸렸습니다</translation>
-        </message>
-        <message>
-            <source>Could not copy %1</source>
-            <translation>%1을(를) 복사할 수 없습니다</translation>
         </message>
         <message>
             <source>Could not create the link in /usr/bin</source>
@@ -19249,6 +20354,13 @@ Requires %1</source>
         <message>
             <source>Could not create a pseudo terminal: %1</source>
             <translation>의사 터미널을 만들 수 없습니다: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>QFile</name>
+        <message>
+            <source>Could not copy %1</source>
+            <translation>%1을(를) 복사할 수 없습니다</translation>
         </message>
     </context>
     <context>
@@ -27290,6 +28402,246 @@ Add puts new ones in; Play Game tries it.</source>
         <message>
             <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Every format is read inside RYTE.</source>
             <translation>사운드 파일(WAV, MP3, FLAC, OGG…)을 파형·스펙트럼 편집기에서 엽니다. 끄면 간단한 플레이어에서 열립니다. 모든 형식을 RYTE 안에서 읽습니다.</translation>
+        </message>
+        <message>
+            <source>Logging</source>
+            <translation>로깅</translation>
+        </message>
+        <message>
+            <source>Save Log Files</source>
+            <translation>로그 파일 저장</translation>
+        </message>
+        <message>
+            <source>Write RYTE's log to files in the logs folder. Off: the Log Center still shows this session's events, nothing is written. Logs never leave this computer unless you export them.</source>
+            <translation>RYTE 로그를 로그 폴더의 파일에 씁니다. 끄면 Log Center에는 이 세션의 이벤트가 계속 보이지만 파일에는 아무것도 쓰지 않습니다. 직접 내보내지 않는 한 로그는 이 컴퓨터를 떠나지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Logs Folder</source>
+            <translation>로그 폴더</translation>
+        </message>
+        <message>
+            <source>Where log files go. Empty: the logs folder in RYTE's data folder (Log Center › Open Folder shows it).</source>
+            <translation>로그 파일을 둘 곳입니다. 비워 두면 RYTE 데이터 폴더의 logs 폴더를 씁니다(Log Center › 폴더 열기로 볼 수 있습니다).</translation>
+        </message>
+        <message>
+            <source>Log Level</source>
+            <translation>로그 수준</translation>
+        </message>
+        <message>
+            <source>Events below this level are not recorded. Lower levels (Debug, Trace) help find problems but write much more.</source>
+            <translation>이 수준보다 낮은 이벤트는 기록하지 않습니다. 낮은 수준(디버그, 추적)은 문제를 찾는 데 도움이 되지만 훨씬 많이 씁니다.</translation>
+        </message>
+        <message>
+            <source>Trace</source>
+            <translation>추적</translation>
+        </message>
+        <message>
+            <source>Verbose</source>
+            <translation>상세</translation>
+        </message>
+        <message>
+            <source>Notice</source>
+            <translation>알림</translation>
+        </message>
+        <message>
+            <source>Critical</source>
+            <translation>치명</translation>
+        </message>
+        <message>
+            <source>Fatal</source>
+            <translation>치명적 종료</translation>
+        </message>
+        <message>
+            <source>Private Full Log</source>
+            <translation>개인 전체 로그</translation>
+        </message>
+        <message>
+            <source>Also keep the private full log: user name, full paths, project names, connection details and full stack traces, readable only by your account. Old private logs are archived encrypted with a key in the system keychain. Turning it on from the Log Center asks for your consent first.</source>
+            <translation>개인 전체 로그도 보관합니다. 사용자 이름, 전체 경로, 프로젝트 이름, 연결 정보, 전체 스택 추적이 들어 있고 내 계정만 읽을 수 있습니다. 오래된 개인 로그는 시스템 키 저장소의 키로 암호화해 보관합니다. Log Center에서 켜면 먼저 동의를 받습니다.</translation>
+        </message>
+        <message>
+            <source>General Full Log</source>
+            <translation>일반 전체 로그</translation>
+        </message>
+        <message>
+            <source>Keep the general log: the same events with the user name, paths, IP addresses and project names masked and request contents removed, safe to share when you choose to.</source>
+            <translation>일반 로그를 보관합니다. 같은 이벤트에서 사용자 이름, 경로, IP 주소, 프로젝트 이름을 가리고 요청 내용을 빼므로, 원할 때 공유해도 안전합니다.</translation>
+        </message>
+        <message>
+            <source>Muted Categories</source>
+            <translation>끈 범주</translation>
+        </message>
+        <message>
+            <source>Categories whose events are not recorded (Critical and Fatal still are), e.g. Network, Input. Log Center › Categories lists them.</source>
+            <translation>이벤트를 기록하지 않을 범주입니다(치명과 치명적 종료는 계속 기록). 예: Network, Input. Log Center › 범주에서 목록을 봅니다.</translation>
+        </message>
+        <message>
+            <source>Category Levels</source>
+            <translation>범주별 수준</translation>
+        </message>
+        <message>
+            <source>A level for single categories, overriding Log Level: { "Network": "debug", "Input": "warning" }.</source>
+            <translation>일부 범주에만 쓸 수준으로, 로그 수준보다 우선합니다: { "Network": "debug", "Input": "warning" }.</translation>
+        </message>
+        <message>
+            <source>Module Levels</source>
+            <translation>모듈별 수준</translation>
+        </message>
+        <message>
+            <source>A level for single modules (the source folder, such as editor or ai, or an extension id), overriding Log Level: { "ai": "trace" }.</source>
+            <translation>일부 모듈(editor, ai 같은 소스 폴더 또는 확장 ID)에만 쓸 수준으로, 로그 수준보다 우선합니다: { "ai": "trace" }.</translation>
+        </message>
+        <message>
+            <source>Log File Format</source>
+            <translation>로그 파일 형식</translation>
+        </message>
+        <message>
+            <source>Text (.log) to read in any editor, JSON Lines (.jsonl) for the Log Center and tools, or both. The Log Center reads only .jsonl.</source>
+            <translation>아무 편집기로나 읽는 텍스트(.log), Log Center와 도구용 JSON Lines(.jsonl), 또는 둘 다. Log Center는 .jsonl만 읽습니다.</translation>
+        </message>
+        <message>
+            <source>Text and JSON Lines</source>
+            <translation>텍스트와 JSON Lines</translation>
+        </message>
+        <message>
+            <source>Text only</source>
+            <translation>텍스트만</translation>
+        </message>
+        <message>
+            <source>JSON Lines only</source>
+            <translation>JSON Lines만</translation>
+        </message>
+        <message>
+            <source>How times appear in .log files: iso (local time with offset), utc, local, or a pattern such as yyyy-MM-dd HH:mm:ss.zzz.</source>
+            <translation>.log 파일의 시각 표시 방식: iso(오프셋이 붙은 현지 시각), utc, local, 또는 yyyy-MM-dd HH:mm:ss.zzz 같은 패턴.</translation>
+        </message>
+        <message>
+            <source>Files per Category</source>
+            <translation>범주별 파일</translation>
+        </message>
+        <message>
+            <source>Also write each category's events to categories/&lt;category&gt;/&lt;date&gt;.log (general log only).</source>
+            <translation>각 범주의 이벤트를 categories/&lt;범주&gt;/&lt;날짜&gt;.log에도 씁니다(일반 로그만).</translation>
+        </message>
+        <message>
+            <source>Files per Project</source>
+            <translation>프로젝트별 파일</translation>
+        </message>
+        <message>
+            <source>Also write each project's and workspace's events to projects/ and workspaces/ (general log only).</source>
+            <translation>각 프로젝트와 워크스페이스의 이벤트를 projects/와 workspaces/에도 씁니다(일반 로그만).</translation>
+        </message>
+        <message>
+            <source>Largest Log File (MB)</source>
+            <translation>최대 로그 파일 크기(MB)</translation>
+        </message>
+        <message>
+            <source>A log file this big is closed and a new part started.</source>
+            <translation>로그 파일이 이만큼 커지면 닫고 새 부분을 시작합니다.</translation>
+        </message>
+        <message>
+            <source>Logs Folder Limit (MB)</source>
+            <translation>로그 폴더 한도(MB)</translation>
+        </message>
+        <message>
+            <source>When the logs folder grows past this, the oldest finished logs are removed.</source>
+            <translation>로그 폴더가 이보다 커지면 가장 오래된 끝난 로그부터 삭제합니다.</translation>
+        </message>
+        <message>
+            <source>Keep Logs (Days)</source>
+            <translation>로그 보관 기간(일)</translation>
+        </message>
+        <message>
+            <source>Finished logs older than this are removed.</source>
+            <translation>이보다 오래된 끝난 로그는 삭제합니다.</translation>
+        </message>
+        <message>
+            <source>Compress Old Logs</source>
+            <translation>오래된 로그 압축</translation>
+        </message>
+        <message>
+            <source>Finished sessions are packed into .zip archives (the private log's archives encrypted).</source>
+            <translation>끝난 세션을 .zip 보관 파일로 묶습니다(개인 로그의 보관 파일은 암호화).</translation>
+        </message>
+        <message>
+            <source>Clean Up Automatically</source>
+            <translation>자동으로 정리</translation>
+        </message>
+        <message>
+            <source>Remove logs past Keep Logs and Logs Folder Limit in the background. Off: only Log Center › Clean Up removes them.</source>
+            <translation>로그 보관 기간과 로그 폴더 한도를 넘은 로그를 백그라운드에서 삭제합니다. 끄면 Log Center › 정리로만 삭제합니다.</translation>
+        </message>
+        <message>
+            <source>Write Interval (ms)</source>
+            <translation>쓰기 간격(ms)</translation>
+        </message>
+        <message>
+            <source>How often waiting events are written to disk. Errors are written at once.</source>
+            <translation>대기 중인 이벤트를 디스크에 쓰는 간격입니다. 오류는 바로 씁니다.</translation>
+        </message>
+        <message>
+            <source>Queue Size (Events)</source>
+            <translation>큐 크기(이벤트)</translation>
+        </message>
+        <message>
+            <source>Events that can wait for the writer. When more arrive, Trace, Debug and Verbose events are dropped first (the Log Center counts them).</source>
+            <translation>쓰기를 기다릴 수 있는 이벤트 수입니다. 더 들어오면 추적, 디버그, 상세 이벤트부터 버립니다(Log Center가 그 수를 셉니다).</translation>
+        </message>
+        <message>
+            <source>Events in Memory</source>
+            <translation>메모리의 이벤트</translation>
+        </message>
+        <message>
+            <source>Events of this session the Log Center keeps in memory for the live view. Older ones are read from the files.</source>
+            <translation>Log Center가 실시간 보기를 위해 메모리에 두는 이 세션의 이벤트 수입니다. 더 오래된 것은 파일에서 읽습니다.</translation>
+        </message>
+        <message>
+            <source>Extra Masking Rules</source>
+            <translation>추가 가림 규칙</translation>
+        </message>
+        <message>
+            <source>Regular expressions; every match is replaced by *** in the general log, e.g. a customer code pattern.</source>
+            <translation>정규식입니다. 일반 로그에서 일치하는 부분을 모두 ***로 바꿉니다. 예: 고객 코드 패턴.</translation>
+        </message>
+        <message>
+            <source>Detailed Diagnostics</source>
+            <translation>자세한 진단</translation>
+        </message>
+        <message>
+            <source>Record memory and CPU use every 30 seconds and a stack trace with every error. For finding a problem; writes more.</source>
+            <translation>30초마다 메모리와 CPU 사용량을, 오류마다 스택 추적을 기록합니다. 문제를 찾을 때 쓰며, 더 많이 씁니다.</translation>
+        </message>
+        <message>
+            <source>Copy to Standard Error</source>
+            <translation>표준 오류로 복사</translation>
+        </message>
+        <message>
+            <source>Also print each event to standard error (when RYTE is started from a terminal).</source>
+            <translation>각 이벤트를 표준 오류에도 출력합니다(터미널에서 RYTE를 시작했을 때).</translation>
+        </message>
+        <message>
+            <source>Log Center: Follow New Events</source>
+            <translation>Log Center: 새 이벤트 따라가기</translation>
+        </message>
+        <message>
+            <source>The live view scrolls to new events while it is at the bottom.</source>
+            <translation>실시간 보기가 맨 아래에 있으면 새 이벤트로 스크롤합니다.</translation>
+        </message>
+        <message>
+            <source>Log Center: Source Column</source>
+            <translation>Log Center: 소스 열</translation>
+        </message>
+        <message>
+            <source>Show the source file and line of each event in the list.</source>
+            <translation>목록에 각 이벤트의 소스 파일과 줄을 표시합니다.</translation>
+        </message>
+        <message>
+            <source>Log Center: Color by Level</source>
+            <translation>Log Center: 수준별 색</translation>
+        </message>
+        <message>
+            <source>Warnings, errors and worse are colored in the list.</source>
+            <translation>경고, 오류, 그보다 심각한 이벤트를 목록에서 색으로 표시합니다.</translation>
         </message>
     </context>
     <context>

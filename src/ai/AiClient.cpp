@@ -2,8 +2,10 @@
 
 #include "core/Secrets.h"
 #include "core/Settings.h"
+#include "log/Log.h"
 
 #include <QCoreApplication>
+#include <QElapsedTimer>
 #include <QJsonDocument>
 #include <QRegularExpression>
 #include <QNetworkReply>
@@ -122,7 +124,19 @@ void Client::send(const Provider &provider, const QJsonObject &body)
 	QNetworkRequest r = request(provider, chatPath(provider.kind));
 	r.setTransferTimeout(300000);
 	m_parser = std::make_unique<StreamParser>(provider.kind);
-	m_reply = m_network.post(r, QJsonDocument(body).toJson(QJsonDocument::Compact));
+	const QByteArray payload = QJsonDocument(body).toJson(QJsonDocument::Compact);
+	// What was asked of whom, how big and how long; never the conversation or the key itself.
+	const QJsonObject about { { QStringLiteral("provider"), provider.id }, { QStringLiteral("model"), provider.model },
+		{ QStringLiteral("host"), r.url().host() }, { QStringLiteral("requestBytes"), int(payload.size()) } };
+	if (provider.needsKey) {
+		Log::write(Log::Level::Debug, QStringLiteral("Authentication"), QStringLiteral("API key for %1").arg(provider.name),
+			{ QStringLiteral("ai"), Log::describeSecret(apiKey(provider)) });
+	}
+	RYTE_LOG_INFO("AI").field(QStringLiteral("provider"), provider.id).field(QStringLiteral("model"), provider.model)
+		.field(QStringLiteral("requestBytes"), int(payload.size())) << "Request to " << provider.name;
+	QElapsedTimer started;
+	started.start();
+	m_reply = m_network.post(r, payload);
 	QNetworkReply *reply = m_reply;
 	connect(reply, &QNetworkReply::readyRead, this, [this, reply] {
 		if (reply != m_reply) {
@@ -138,19 +152,26 @@ void Client::send(const Provider &provider, const QJsonObject &body)
 			emit textDelta(text);
 		}
 	});
-	connect(reply, &QNetworkReply::finished, this, [this, reply] {
+	connect(reply, &QNetworkReply::finished, this, [this, reply, about, started] {
 		reply->deleteLater();
 		if (reply != m_reply) {
 			return;
 		}
 		m_reply = nullptr;
 		const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+		QJsonObject result = about;
+		result.insert(QStringLiteral("status"), status);
+		result.insert(QStringLiteral("ms"), double(started.elapsed()));
 		if (reply->error() == QNetworkReply::OperationCanceledError) {
+			Log::write(Log::Level::Info, QStringLiteral("AI"), QStringLiteral("Request stopped"), { QStringLiteral("ai"), result });
 			return;
 		}
 		if (status >= 400 || (reply->error() != QNetworkReply::NoError && status == 0)) {
 			const QByteArray body = reply->readAll();
 			const QString message = body.isEmpty() ? reply->errorString() : errorMessage(body);
+			Log::Fields f { QStringLiteral("ai"), result };
+			f.errorCode = status ? QStringLiteral("HTTP%1").arg(status) : QStringLiteral("Network%1").arg(int(reply->error()));
+			Log::write(Log::Level::Warning, QStringLiteral("AI"), QStringLiteral("Request failed: %1").arg(message.left(500)), f);
 			emit failed(status ? QStringLiteral("%1 (HTTP %2)").arg(message).arg(status) : message);
 			return;
 		}
@@ -160,9 +181,15 @@ void Client::send(const Provider &provider, const QJsonObject &body)
 			emit textDelta(text);
 		}
 		if (!m_parser->error().isEmpty()) {
+			Log::Fields f { QStringLiteral("ai"), result };
+			f.errorCode = QStringLiteral("AIStreamError");
+			Log::write(Log::Level::Warning, QStringLiteral("AI"), QStringLiteral("Answer unreadable: %1").arg(m_parser->error().left(500)), f);
 			emit failed(m_parser->error());
 			return;
 		}
+		result.insert(QStringLiteral("toolCalls"), int(m_parser->toolCalls().size()));
+		result.insert(QStringLiteral("stopReason"), m_parser->stopReason());
+		Log::write(Log::Level::Info, QStringLiteral("AI"), QStringLiteral("Answer received"), { QStringLiteral("ai"), result });
 		emit finished(m_parser->toolCalls(), m_parser->stopReason());
 	});
 }

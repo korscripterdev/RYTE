@@ -1,4 +1,5 @@
 #include "project/RecoveryCenter.h"
+#include "log/Log.h"
 
 #include "theme/ThemeManager.h"
 
@@ -360,8 +361,11 @@ void RecoveryCenter::createCheckpoint()
 		}
 		self->setBusy(false);
 		if (r.snapshot.id.isEmpty()) {
+			RYTE_LOG_WARNING("Recovery").error(QStringLiteral("SnapshotFailed")) << "No snapshot was taken: " << r.error;
 			emit self->message(tr("No snapshot was taken: %1").arg(r.error), true);
 		} else {
+			RYTE_LOG_INFO("Recovery").field(QStringLiteral("files"), int(r.snapshot.files.size())).field(QStringLiteral("bytes"), double(r.snapshot.totalSize()))
+				.field(QStringLiteral("leftOut"), int(r.skipped.size())) << "Snapshot saved: " << r.snapshot.id;
 			emit self->message(r.skipped.isEmpty() ? tr("Saved \"%1\"").arg(r.snapshot.name)
 												   : tr("Saved \"%1\"; %n file(s) too large were left out.", nullptr, int(r.skipped.size())).arg(r.snapshot.name),
 				false);
@@ -407,6 +411,9 @@ void RecoveryCenter::restoreSelected(bool all)
 				return;
 			}
 			self->setBusy(false);
+			RYTE_LOG(Notice, "Recovery").field(QStringLiteral("restored"), int(r.restored.size())).field(QStringLiteral("failed"), int(r.failed.size()))
+				.field(QStringLiteral("keptExtra"), int(r.keptExtra.size())).field(QStringLiteral("safetySnapshot"), r.safetySnapshot).error(r.ok ? QString() : QStringLiteral("RestoreFailed"))
+				<< (r.ok ? "Files restored from a snapshot" : "Restore failed: ") << r.error;
 			if (r.ok) {
 				emit self->message(tr("Restored %n file(s). The state before is kept as a snapshot.", nullptr, int(r.restored.size())), false);
 			} else {

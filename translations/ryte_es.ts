@@ -3781,6 +3781,262 @@ Macros: %8</translation>
             <source>Time the registry, the screen scan and the help, and show where the log and macros are</source>
             <translation>Mide el registro, la exploración de pantalla y la ayuda, y muestra dónde están el registro de uso y las macros</translation>
         </message>
+        <message>
+            <source>Open the Log Center with this session's live log</source>
+            <translation>Abrir el Log Center con el registro en vivo de esta sesión</translation>
+        </message>
+        <message>
+            <source>Close the Log Center (logging goes on)</source>
+            <translation>Cerrar el Log Center (el registro continúa)</translation>
+        </message>
+        <message>
+            <source>Pause the live view (events are still recorded)</source>
+            <translation>Pausar la vista en vivo (los eventos se siguen registrando)</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.RESUME</source>
+            <translation>COMMAND.LOG.RESUME</translation>
+        </message>
+        <message>
+            <source>Resume the live view, catching up on what came in</source>
+            <translation>Reanudar la vista en vivo, poniéndose al día con lo que llegó</translation>
+        </message>
+        <message>
+            <source>Empty the live view (the log files keep everything)</source>
+            <translation>Vaciar la vista en vivo (los archivos de registro lo conservan todo)</translation>
+        </message>
+        <message>
+            <source>Search the log shown: text, or a regular expression</source>
+            <translation>Buscar en el registro mostrado: texto o una expresión regular</translation>
+        </message>
+        <message>
+            <source>%1 of %2 events</source>
+            <translation>%1 de %2 eventos</translation>
+        </message>
+        <message>
+            <source>Filter the log shown by level, categories and time; RESET shows everything</source>
+            <translation>Filtrar el registro mostrado por nivel, categorías y tiempo; RESET lo muestra todo</translation>
+        </message>
+        <message>
+            <source>Show events from a level up, or with FILES, record from that level up</source>
+            <translation>Mostrar eventos desde un nivel hacia arriba o, con FILES, registrar desde ese nivel hacia arriba</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.LEVEL with the level it showed before</source>
+            <translation>COMMAND.LOG.LEVEL con el nivel que mostraba antes</translation>
+        </message>
+        <message>
+            <source>Recorded from %1 up</source>
+            <translation>Se registra desde %1 hacia arriba</translation>
+        </message>
+        <message>
+            <source>Recorded from %1 up (was %2)</source>
+            <translation>Se registra desde %1 hacia arriba (antes %2)</translation>
+        </message>
+        <message>
+            <source>List categories, show only some, or mute and unmute one in the files</source>
+            <translation>Listar categorías, mostrar solo algunas, o silenciar y reactivar una en los archivos</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.CATEGORY with UNMUTE or MUTE</source>
+            <translation>COMMAND.LOG.CATEGORY con UNMUTE o MUTE</translation>
+        </message>
+        <message>
+            <source>muted</source>
+            <translation>silenciada</translation>
+        </message>
+        <message>
+            <source>No category %1 (COMMAND.LOG.CATEGORY lists them)</source>
+            <translation>No hay ninguna categoría %1 (COMMAND.LOG.CATEGORY las lista)</translation>
+        </message>
+        <message>
+            <source>No category is muted</source>
+            <translation>No hay ninguna categoría silenciada</translation>
+        </message>
+        <message>
+            <source>Muted: %1</source>
+            <translation>Silenciadas: %1</translation>
+        </message>
+        <message>
+            <source>Show the private full log (asks for consent the first time)</source>
+            <translation>Mostrar el registro completo privado (pide consentimiento la primera vez)</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.GENERAL.OPEN</source>
+            <translation>COMMAND.LOG.GENERAL.OPEN</translation>
+        </message>
+        <message>
+            <source>Showing the private log.</source>
+            <translation>Se muestra el registro privado.</translation>
+        </message>
+        <message>
+            <source>The private log stays off.</source>
+            <translation>El registro privado sigue desactivado.</translation>
+        </message>
+        <message>
+            <source>Asking for consent to the private log…</source>
+            <translation>Pidiendo consentimiento para el registro privado…</translation>
+        </message>
+        <message>
+            <source>Show the general (de-identified) log</source>
+            <translation>Mostrar el registro general (anonimizado)</translation>
+        </message>
+        <message>
+            <source>Compare an event in the private and general logs (by default the selected one)</source>
+            <translation>Comparar un evento en los registros privado y general (por defecto, el seleccionado)</translation>
+        </message>
+        <message>
+            <source>Open a log file (.jsonl or archive) in the Log Center, or with no path the current log in an editor</source>
+            <translation>Abrir un archivo de registro (.jsonl o archivo comprimido) en el Log Center o, sin ruta, el registro actual en un editor</translation>
+        </message>
+        <message>
+            <source>No log file yet: %1</source>
+            <translation>Aún no hay archivo de registro: %1</translation>
+        </message>
+        <message>
+            <source>Show the logs folder in the file manager</source>
+            <translation>Mostrar la carpeta de registros en el administrador de archivos</translation>
+        </message>
+        <message>
+            <source>Write every waiting event to the log files now</source>
+            <translation>Escribir ya en los archivos de registro todos los eventos en espera</translation>
+        </message>
+        <message>
+            <source>The log files are up to date.</source>
+            <translation>Los archivos de registro están al día.</translation>
+        </message>
+        <message>
+            <source>Start a new log file (the current one moves to sessions/)</source>
+            <translation>Empezar un nuevo archivo de registro (el actual pasa a sessions/)</translation>
+        </message>
+        <message>
+            <source>Log files are off.</source>
+            <translation>Los archivos de registro están desactivados.</translation>
+        </message>
+        <message>
+            <source>A new log file was started.</source>
+            <translation>Se empezó un nuevo archivo de registro.</translation>
+        </message>
+        <message>
+            <source>Compress finished sessions' logs into archives/ (private ones encrypted)</source>
+            <translation>Comprimir los registros de sesiones terminadas en archives/ (los privados, cifrados)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files compressed.</source>
+            <translation>
+                <numerusform>%n archivo de registro comprimido.</numerusform>
+                <numerusform>%n archivos de registro comprimidos.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>List the sessions with logs, newest first</source>
+            <translation>Listar las sesiones con registros, de la más reciente a la más antigua</translation>
+        </message>
+        <message>
+            <source>this session</source>
+            <translation>esta sesión</translation>
+        </message>
+        <message>
+            <source>ended without quitting</source>
+            <translation>terminó sin salir</translation>
+        </message>
+        <message>
+            <source>archived</source>
+            <translation>archivado</translation>
+        </message>
+        <message>
+            <source>private log</source>
+            <translation>registro privado</translation>
+        </message>
+        <message>
+            <source>No logs yet</source>
+            <translation>Aún no hay registros</translation>
+        </message>
+        <message>
+            <source>Open a session's log: an id from LOG.SESSION.LIST, LIVE, CURRENT or PREVIOUS</source>
+            <translation>Abrir el registro de una sesión: un id de LOG.SESSION.LIST, LIVE, CURRENT o PREVIOUS</translation>
+        </message>
+        <message>
+            <source>No earlier session has logs</source>
+            <translation>Ninguna sesión anterior tiene registros</translation>
+        </message>
+        <message>
+            <source>Open a log archive (.zip), by default the newest one</source>
+            <translation>Abrir un archivo de registros (.zip), por defecto el más reciente</translation>
+        </message>
+        <message>
+            <source>No archived logs yet (COMMAND.LOG.FILE.COMPRESS makes them)</source>
+            <translation>Aún no hay registros archivados (COMMAND.LOG.FILE.COMPRESS los crea)</translation>
+        </message>
+        <message>
+            <source>Remove logs past the retention period and size limit; ALL removes every finished session's</source>
+            <translation>Eliminar los registros que superan el periodo de conservación y el límite de tamaño; ALL elimina los de todas las sesiones terminadas</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files removed.</source>
+            <translation>
+                <numerusform>%n archivo de registro eliminado.</numerusform>
+                <numerusform>%n archivos de registro eliminados.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Open a crash report (1 = the newest) or list them with LIST</source>
+            <translation>Abrir un informe de fallo (1 = el más reciente) o listarlos con LIST</translation>
+        </message>
+        <message>
+            <source>No crash reports. RYTE hasn't crashed or been stopped without quitting.</source>
+            <translation>No hay informes de fallo. RYTE no ha fallado ni se ha detenido sin salir.</translation>
+        </message>
+        <message>
+            <source>Crash</source>
+            <translation>Fallo</translation>
+        </message>
+        <message>
+            <source>Ended without quitting</source>
+            <translation>Terminó sin salir</translation>
+        </message>
+        <message numerus="yes">
+            <source>There are %n crash reports.</source>
+            <translation>
+                <numerusform>Hay %n informe de fallo.</numerusform>
+                <numerusform>Hay %n informes de fallo.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Write a diagnostics report (system, RYTE, logging health) and open it</source>
+            <translation>Escribir un informe de diagnóstico (sistema, RYTE, estado del registro) y abrirlo</translation>
+        </message>
+        <message>
+            <source>Couldn't write the report: %1</source>
+            <translation>No se pudo escribir el informe: %1</translation>
+        </message>
+        <message>
+            <source>Show statistics of the events the filters keep</source>
+            <translation>Mostrar estadísticas de los eventos que dejan pasar los filtros</translation>
+        </message>
+        <message>
+            <source>Export the events the filters keep: txt, log, jsonl, json, csv, html or zip</source>
+            <translation>Exportar los eventos que dejan pasar los filtros: txt, log, jsonl, json, csv, html o zip</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n events exported to %1</source>
+            <translation>
+                <numerusform>%n evento exportado a %1</numerusform>
+                <numerusform>%n eventos exportados a %1</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>This is the private log: it has your user name, paths and project names.</source>
+            <translation>Este es el registro privado: contiene tu nombre de usuario, rutas y nombres de proyectos.</translation>
+        </message>
+        <message>
+            <source>Open the logging settings</source>
+            <translation>Abrir la configuración de registro</translation>
+        </message>
+        <message>
+            <source>List the LOG commands</source>
+            <translation>Listar los comandos LOG</translation>
+        </message>
     </context>
     <context>
         <name>CompilerView</name>
@@ -5994,6 +6250,21 @@ Macros: %8</translation>
         <message>
             <source>The extension host stopped responding (an extension may be stuck in a loop); restarting it.</source>
             <translation>El host de extensiones dejó de responder (una extensión puede estar en un bucle); reiniciándolo.</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionLog</name>
+        <message>
+            <source>"%1" isn't a valid category name (letters, digits, . _ -)</source>
+            <translation>"%1" no es un nombre de categoría válido (letras, dígitos, . _ -)</translation>
+        </message>
+        <message>
+            <source>The category "%1" is taken or isn't a valid name (letters, digits, . _ -, up to 64)</source>
+            <translation>La categoría "%1" ya está ocupada o no es un nombre válido (letras, dígitos, . _ -, hasta 64)</translation>
+        </message>
+        <message>
+            <source>Unknown log request %1</source>
+            <translation>Solicitud de registro desconocida %1</translation>
         </message>
     </context>
     <context>
@@ -8468,6 +8739,834 @@ Decimal: %3</translation>
         <message>
             <source>Extensions</source>
             <translation>Extensiones</translation>
+        </message>
+    </context>
+    <context>
+        <name>Log</name>
+        <message>
+            <source>Trace</source>
+            <translation>Rastreo</translation>
+        </message>
+        <message>
+            <source>Debug</source>
+            <translation>Depurar</translation>
+        </message>
+        <message>
+            <source>Verbose</source>
+            <translation>Detallado</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>Información</translation>
+        </message>
+        <message>
+            <source>Notice</source>
+            <translation>Aviso</translation>
+        </message>
+        <message>
+            <source>Warning</source>
+            <translation>Advertencia</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>Error</translation>
+        </message>
+        <message>
+            <source>Critical</source>
+            <translation>Crítica</translation>
+        </message>
+        <message>
+            <source>Fatal</source>
+            <translation>Fatal</translation>
+        </message>
+        <message>
+            <source>The operating system and the process</source>
+            <translation>El sistema operativo y el proceso</translation>
+        </message>
+        <message>
+            <source>RYTE's core services</source>
+            <translation>Servicios básicos de RYTE</translation>
+        </message>
+        <message>
+            <source>Starting RYTE</source>
+            <translation>Inicio de RYTE</translation>
+        </message>
+        <message>
+            <source>Quitting RYTE</source>
+            <translation>Cierre de RYTE</translation>
+        </message>
+        <message>
+            <source>The debugger and debug sessions</source>
+            <translation>El depurador y las sesiones de depuración</translation>
+        </message>
+        <message>
+            <source>Errors without a better category</source>
+            <translation>Errores sin una categoría mejor</translation>
+        </message>
+        <message>
+            <source>Crashes and abnormal exits</source>
+            <translation>Fallos y salidas anómalas</translation>
+        </message>
+        <message>
+            <source>Builds and tasks</source>
+            <translation>Compilaciones y tareas</translation>
+        </message>
+        <message>
+            <source>Compilers and their output</source>
+            <translation>Compiladores y su salida</translation>
+        </message>
+        <message>
+            <source>Running programs, games and apps</source>
+            <translation>Ejecución de programas, juegos y apps</translation>
+        </message>
+        <message>
+            <source>Windows, widgets and Qt messages</source>
+            <translation>Ventanas, widgets y mensajes de Qt</translation>
+        </message>
+        <message>
+            <source>Menu commands and the command console</source>
+            <translation>Comandos de menú y la consola de comandos</translation>
+        </message>
+        <message>
+            <source>Built-in add-ons</source>
+            <translation>Complementos integrados</translation>
+        </message>
+        <message>
+            <source>Extensions and the extension host</source>
+            <translation>Extensiones y el host de extensiones</translation>
+        </message>
+        <message>
+            <source>Network requests</source>
+            <translation>Solicitudes de red</translation>
+        </message>
+        <message>
+            <source>Timings and samples</source>
+            <translation>Tiempos y muestras</translation>
+        </message>
+        <message>
+            <source>Memory use</source>
+            <translation>Uso de memoria</translation>
+        </message>
+        <message>
+            <source>Processor use</source>
+            <translation>Uso del procesador</translation>
+        </message>
+        <message>
+            <source>Graphics and the GPU</source>
+            <translation>Gráficos y la GPU</translation>
+        </message>
+        <message>
+            <source>Files and folders</source>
+            <translation>Archivos y carpetas</translation>
+        </message>
+        <message>
+            <source>Workspaces and Studios</source>
+            <translation>Espacios de trabajo y Studios</translation>
+        </message>
+        <message>
+            <source>Projects (.ryproj)</source>
+            <translation>Proyectos (.ryproj)</translation>
+        </message>
+        <message>
+            <source>Sharing and Git</source>
+            <translation>Uso compartido y Git</translation>
+        </message>
+        <message>
+            <source>Backups, snapshots and recovery</source>
+            <translation>Copias de seguridad, instantáneas y recuperación</translation>
+        </message>
+        <message>
+            <source>The AI chat and AI tools</source>
+            <translation>El chat de IA y las herramientas de IA</translation>
+        </message>
+        <message>
+            <source>Permissions and security checks</source>
+            <translation>Permisos y comprobaciones de seguridad</translation>
+        </message>
+        <message>
+            <source>Signing in and keys</source>
+            <translation>Inicio de sesión y claves</translation>
+        </message>
+        <message>
+            <source>Databases</source>
+            <translation>Bases de datos</translation>
+        </message>
+        <message>
+            <source>Settings</source>
+            <translation>Configuración</translation>
+        </message>
+        <message>
+            <source>The terminal</source>
+            <translation>El terminal</translation>
+        </message>
+        <message>
+            <source>Programs RYTE starts</source>
+            <translation>Programas que inicia RYTE</translation>
+        </message>
+        <message>
+            <source>Background work</source>
+            <translation>Trabajo en segundo plano</translation>
+        </message>
+        <message>
+            <source>Drawing and previews</source>
+            <translation>Dibujo y vistas previas</translation>
+        </message>
+        <message>
+            <source>Keyboard, mouse and input methods</source>
+            <translation>Teclado, ratón y métodos de entrada</translation>
+        </message>
+        <message>
+            <source>Sound</source>
+            <translation>Sonido</translation>
+        </message>
+        <message>
+            <source>Video</source>
+            <translation>Vídeo</translation>
+        </message>
+        <message>
+            <source>Exporting files</source>
+            <translation>Exportación de archivos</translation>
+        </message>
+        <message>
+            <source>Importing files</source>
+            <translation>Importación de archivos</translation>
+        </message>
+        <message>
+            <source>The Log Center itself</source>
+            <translation>El propio Log Center</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogCenter</name>
+        <message>
+            <source>Copy</source>
+            <translation>Copiar</translation>
+        </message>
+        <message>
+            <source>Copy as JSON</source>
+            <translation>Copiar como JSON</translation>
+        </message>
+        <message>
+            <source>Bookmark</source>
+            <translation>Marcador</translation>
+        </message>
+        <message>
+            <source>Open Source</source>
+            <translation>Abrir código fuente</translation>
+        </message>
+        <message>
+            <source>Compare Private and General</source>
+            <translation>Comparar privado y general</translation>
+        </message>
+        <message>
+            <source>Event #%1 isn't in the list (filters, or it was in another session).</source>
+            <translation>El evento #%1 no está en la lista (filtros, o era de otra sesión).</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Pausar</translation>
+        </message>
+        <message>
+            <source>Pause or resume the live view</source>
+            <translation>Pausar o reanudar la vista en vivo</translation>
+        </message>
+        <message>
+            <source>Clear the live view (the log files keep everything)</source>
+            <translation>Borrar la vista en vivo (los archivos de registro lo conservan todo)</translation>
+        </message>
+        <message>
+            <source>This session live, or an earlier session</source>
+            <translation>Esta sesión en vivo, o una sesión anterior</translation>
+        </message>
+        <message>
+            <source>General</source>
+            <translation>General</translation>
+        </message>
+        <message>
+            <source>The general log: user name, paths, addresses and project names masked</source>
+            <translation>El registro general: nombre de usuario, rutas, direcciones y nombres de proyectos ocultos</translation>
+        </message>
+        <message>
+            <source>Private</source>
+            <translation>Privado</translation>
+        </message>
+        <message>
+            <source>The private log: everything, on this computer only</source>
+            <translation>El registro privado: todo, solo en este equipo</translation>
+        </message>
+        <message>
+            <source>Statistics</source>
+            <translation>Estadísticas</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Exportar…</translation>
+        </message>
+        <message>
+            <source>Save the events the filters keep as a file to share</source>
+            <translation>Guardar los eventos que dejan pasar los filtros como archivo para compartir</translation>
+        </message>
+        <message>
+            <source>Open the logs folder</source>
+            <translation>Abrir la carpeta de registros</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>Más</translation>
+        </message>
+        <message>
+            <source>This session (live)</source>
+            <translation>Esta sesión (en vivo)</translation>
+        </message>
+        <message>
+            <source>This session (all files)</source>
+            <translation>Esta sesión (todos los archivos)</translation>
+        </message>
+        <message>
+            <source>ended without quitting</source>
+            <translation>terminó sin salir</translation>
+        </message>
+        <message>
+            <source>archived</source>
+            <translation>archivado</translation>
+        </message>
+        <message>
+            <source>Session %1 has no private log (it was off then).</source>
+            <translation>La sesión %1 no tiene registro privado (estaba desactivado entonces).</translation>
+        </message>
+        <message>
+            <source>No log files for session %1.</source>
+            <translation>No hay archivos de registro de la sesión %1.</translation>
+        </message>
+        <message>
+            <source>%1 doesn't exist.</source>
+            <translation>%1 no existe.</translation>
+        </message>
+        <message>
+            <source>Reading %1…</source>
+            <translation>Leyendo %1…</translation>
+        </message>
+        <message>
+            <source>Resume</source>
+            <translation>Reanudar</translation>
+        </message>
+        <message>
+            <source>Regular expression: %1</source>
+            <translation>Expresión regular: %1</translation>
+        </message>
+        <message>
+            <source>Filtering…</source>
+            <translation>Filtrando…</translation>
+        </message>
+        <message>
+            <source>%1 events</source>
+            <translation>%1 eventos</translation>
+        </message>
+        <message>
+            <source>%1 of %2 events</source>
+            <translation>%1 de %2 eventos</translation>
+        </message>
+        <message>
+            <source>paused</source>
+            <translation>en pausa</translation>
+        </message>
+        <message>
+            <source>live</source>
+            <translation>en vivo</translation>
+        </message>
+        <message>
+            <source>%1 dropped under load</source>
+            <translation>%1 descartados por carga</translation>
+        </message>
+        <message>
+            <source>disk full: files paused</source>
+            <translation>disco lleno: archivos en pausa</translation>
+        </message>
+        <message>
+            <source>writing to %1</source>
+            <translation>escribiendo en %1</translation>
+        </message>
+        <message>
+            <source>private log</source>
+            <translation>registro privado</translation>
+        </message>
+        <message>
+            <source>general log</source>
+            <translation>registro general</translation>
+        </message>
+        <message>
+            <source>Event #%1 isn't in the list.</source>
+            <translation>El evento #%1 no está en la lista.</translation>
+        </message>
+        <message>
+            <source>Select an event first.</source>
+            <translation>Selecciona primero un evento.</translation>
+        </message>
+        <message>
+            <source>Event #%1 isn't in the other log (is the private log on?).</source>
+            <translation>El evento #%1 no está en el otro registro (¿está activado el registro privado?).</translation>
+        </message>
+        <message>
+            <source>Log Center</source>
+            <translation>Log Center</translation>
+        </message>
+        <message>
+            <source>Private Full Log</source>
+            <translation>Registro completo privado</translation>
+        </message>
+        <message>
+            <source>Keep a private log with everything RYTE records?</source>
+            <translation>¿Guardar un registro privado con todo lo que RYTE registra?</translation>
+        </message>
+        <message>
+            <source>It contains your user name, full file paths, project and workspace names, system details, connection details, internal calls and full stack traces, and how sign-ins went (never passwords or keys: only their length and form).
+
+It stays on this computer, readable only by your account; older parts are archived encrypted with a key in the system keychain. Nothing is ever sent anywhere. You can turn it off again in Settings › Logging.</source>
+            <translation>Contiene tu nombre de usuario, rutas completas de archivos, nombres de proyectos y espacios de trabajo, datos del sistema, datos de conexión, llamadas internas y trazas de pila completas, y cómo fueron los inicios de sesión (nunca contraseñas ni claves: solo su longitud y forma).
+
+Se queda en este equipo y solo tu cuenta puede leerlo; las partes antiguas se archivan cifradas con una clave del llavero del sistema. Nunca se envía a ningún sitio. Puedes volver a desactivarlo en Configuración › Registro.</translation>
+        </message>
+        <message>
+            <source>Keep a Private Log</source>
+            <translation>Guardar un registro privado</translation>
+        </message>
+        <message>
+            <source>RYTE log — %1</source>
+            <translation>Registro de RYTE — %1</translation>
+        </message>
+        <message>
+            <source>Export the Private Log</source>
+            <translation>Exportar el registro privado</translation>
+        </message>
+        <message>
+            <source>The private log has your user name, paths, project names and more. Export it anyway? (The general log is safer to share.)</source>
+            <translation>El registro privado contiene tu nombre de usuario, rutas, nombres de proyectos y más. ¿Exportarlo de todos modos? (El registro general es más seguro para compartir.)</translation>
+        </message>
+        <message>
+            <source>Text (*.txt)</source>
+            <translation>Texto (*.txt)</translation>
+        </message>
+        <message>
+            <source>Log file (*.log)</source>
+            <translation>Archivo de registro (*.log)</translation>
+        </message>
+        <message>
+            <source>JSON Lines (*.jsonl)</source>
+            <translation>JSON Lines (*.jsonl)</translation>
+        </message>
+        <message>
+            <source>JSON (*.json)</source>
+            <translation>JSON (*.json)</translation>
+        </message>
+        <message>
+            <source>CSV (*.csv)</source>
+            <translation>CSV (*.csv)</translation>
+        </message>
+        <message>
+            <source>Web page (*.html)</source>
+            <translation>Página web (*.html)</translation>
+        </message>
+        <message>
+            <source>ZIP archive with a diagnostics report (*.zip)</source>
+            <translation>Archivo ZIP con un informe de diagnóstico (*.zip)</translation>
+        </message>
+        <message>
+            <source>Export Log</source>
+            <translation>Exportar registro</translation>
+        </message>
+        <message>
+            <source>Exporting…</source>
+            <translation>Exportando…</translation>
+        </message>
+        <message numerus="yes">
+            <source>Exported %n events to %1</source>
+            <translation>
+                <numerusform>%n evento exportado a %1</numerusform>
+                <numerusform>%n eventos exportados a %1</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Couldn't export: %1</source>
+            <translation>No se pudo exportar: %1</translation>
+        </message>
+        <message>
+            <source>Open Log File…</source>
+            <translation>Abrir archivo de registro…</translation>
+        </message>
+        <message>
+            <source>Open Log File</source>
+            <translation>Abrir archivo de registro</translation>
+        </message>
+        <message>
+            <source>RYTE logs (*.jsonl *.zip)</source>
+            <translation>Registros de RYTE (*.jsonl *.zip)</translation>
+        </message>
+        <message>
+            <source>Open Current Log in the Editor</source>
+            <translation>Abrir el registro actual en el editor</translation>
+        </message>
+        <message>
+            <source>Crash Reports…</source>
+            <translation>Informes de fallo…</translation>
+        </message>
+        <message>
+            <source>Write Diagnostics Report</source>
+            <translation>Escribir informe de diagnóstico</translation>
+        </message>
+        <message>
+            <source>Write Waiting Events Now</source>
+            <translation>Escribir ya los eventos en espera</translation>
+        </message>
+        <message>
+            <source>The log files are up to date.</source>
+            <translation>Los archivos de registro están al día.</translation>
+        </message>
+        <message>
+            <source>Start a New Log File</source>
+            <translation>Empezar un nuevo archivo de registro</translation>
+        </message>
+        <message>
+            <source>A new log file was started.</source>
+            <translation>Se empezó un nuevo archivo de registro.</translation>
+        </message>
+        <message>
+            <source>Log files are off.</source>
+            <translation>Los archivos de registro están desactivados.</translation>
+        </message>
+        <message>
+            <source>Compress Finished Logs</source>
+            <translation>Comprimir registros terminados</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files compressed.</source>
+            <translation>
+                <numerusform>%n archivo de registro comprimido.</numerusform>
+                <numerusform>%n archivos de registro comprimidos.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Clean Up Old Logs…</source>
+            <translation>Limpiar registros antiguos…</translation>
+        </message>
+        <message>
+            <source>Clean Up Logs</source>
+            <translation>Limpiar registros</translation>
+        </message>
+        <message>
+            <source>Remove every finished session's logs, or only those past the retention period and size limit?</source>
+            <translation>¿Eliminar los registros de todas las sesiones terminadas, o solo los que superan el periodo de conservación y el límite de tamaño?</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files removed.</source>
+            <translation>
+                <numerusform>%n archivo de registro eliminado.</numerusform>
+                <numerusform>%n archivos de registro eliminados.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Check and Repair Logs</source>
+            <translation>Comprobar y reparar registros</translation>
+        </message>
+        <message>
+            <source>Logging Settings</source>
+            <translation>Configuración de registro</translation>
+        </message>
+        <message>
+            <source>No crash reports. RYTE hasn't crashed or been stopped without quitting.</source>
+            <translation>No hay informes de fallo. RYTE no ha fallado ni se ha detenido sin salir.</translation>
+        </message>
+        <message>
+            <source>Crash</source>
+            <translation>Fallo</translation>
+        </message>
+        <message>
+            <source>Ended without quitting</source>
+            <translation>Terminó sin salir</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files checked.</source>
+            <translation>
+                <numerusform>%n archivo de registro comprobado.</numerusform>
+                <numerusform>%n archivos de registro comprobados.</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n damaged lines moved to .bad files.</source>
+            <translation>
+                <numerusform>%n línea dañada movida a archivos .bad.</numerusform>
+                <numerusform>%n líneas dañadas movidas a archivos .bad.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Changed since written: %1</source>
+            <translation>Modificado después de escribirse: %1</translation>
+        </message>
+        <message>
+            <source>Couldn't write the report: %1</source>
+            <translation>No se pudo escribir el informe: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogDetailView</name>
+        <message>
+            <source>Details</source>
+            <translation>Detalles</translation>
+        </message>
+        <message>
+            <source>Field</source>
+            <translation>Campo</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>Valor</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Datos</translation>
+        </message>
+        <message>
+            <source>Stack Trace</source>
+            <translation>Traza de pila</translation>
+        </message>
+        <message>
+            <source>Related</source>
+            <translation>Relacionados</translation>
+        </message>
+        <message>
+            <source>Private Log</source>
+            <translation>Registro privado</translation>
+        </message>
+        <message>
+            <source>General Log</source>
+            <translation>Registro general</translation>
+        </message>
+        <message>
+            <source>Private ↔ General</source>
+            <translation>Privado ↔ General</translation>
+        </message>
+        <message>
+            <source>Select an event to see it here.</source>
+            <translation>Selecciona un evento para verlo aquí.</translation>
+        </message>
+        <message>
+            <source>Event</source>
+            <translation>Evento</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>Hora</translation>
+        </message>
+        <message>
+            <source>Since start</source>
+            <translation>Desde el inicio</translation>
+        </message>
+        <message>
+            <source>Session</source>
+            <translation>Sesión</translation>
+        </message>
+        <message>
+            <source>Module</source>
+            <translation>Módulo</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>Project</source>
+            <translation>Proyecto</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>Área de trabajo</translation>
+        </message>
+        <message>
+            <source>Process</source>
+            <translation>Proceso</translation>
+        </message>
+        <message>
+            <source>Thread</source>
+            <translation>Hilo</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>Origen</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>Función</translation>
+        </message>
+        <message>
+            <source>Error code</source>
+            <translation>Código de error</translation>
+        </message>
+        <message>
+            <source>Trace</source>
+            <translation>Rastreo</translation>
+        </message>
+        <message>
+            <source>Span</source>
+            <translation>Span</translation>
+        </message>
+        <message>
+            <source>Parent span</source>
+            <translation>Span padre</translation>
+        </message>
+        <message>
+            <source>Follows</source>
+            <translation>Sigue a</translation>
+        </message>
+        <message>
+            <source>Data (%1)</source>
+            <translation>Datos (%1)</translation>
+        </message>
+        <message>
+            <source>Open %1 at line %2</source>
+            <translation>Abrir %1 en la línea %2</translation>
+        </message>
+        <message>
+            <source>Stack Trace (%1)</source>
+            <translation>Traza de pila (%1)</translation>
+        </message>
+        <message>
+            <source>Related (%1)</source>
+            <translation>Relacionados (%1)</translation>
+        </message>
+        <message>
+            <source>The same event in the other log isn't available (the private log is off, or this event isn't in it).</source>
+            <translation>El mismo evento en el otro registro no está disponible (el registro privado está desactivado o este evento no está en él).</translation>
+        </message>
+        <message>
+            <source>Event #%1 in both logs. Marked rows are masked or removed in the general log.</source>
+            <translation>Evento #%1 en ambos registros. Las filas marcadas se ocultan o se quitan en el registro general.</translation>
+        </message>
+        <message>
+            <source>Message</source>
+            <translation>Mensaje</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogFilterBar</name>
+        <message>
+            <source>Levels</source>
+            <translation>Niveles</translation>
+        </message>
+        <message>
+            <source>Warnings and Worse</source>
+            <translation>Advertencias y peores</translation>
+        </message>
+        <message>
+            <source>All Levels</source>
+            <translation>Todos los niveles</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>All Studios</source>
+            <translation>Todos los Studios</translation>
+        </message>
+        <message>
+            <source>Project</source>
+            <translation>Proyecto</translation>
+        </message>
+        <message>
+            <source>All Projects</source>
+            <translation>Todos los proyectos</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>Desde</translation>
+        </message>
+        <message>
+            <source>to</source>
+            <translation>a</translation>
+        </message>
+        <message>
+            <source>Search messages, data, stack traces…</source>
+            <translation>Buscar en mensajes, datos, trazas de pila…</translation>
+        </message>
+        <message>
+            <source>Regular Expression</source>
+            <translation>Expresión regular</translation>
+        </message>
+        <message>
+            <source>Match Case</source>
+            <translation>Coincidir mayúsculas y minúsculas</translation>
+        </message>
+        <message>
+            <source>Bookmarked Only</source>
+            <translation>Solo marcadores</translation>
+        </message>
+        <message>
+            <source>All Categories</source>
+            <translation>Todas las categorías</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n Categories</source>
+            <translation>
+                <numerusform>%n categoría</numerusform>
+                <numerusform>%n categorías</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>LogStatsView</name>
+        <message>
+            <source>%1 events</source>
+            <translation>%1 eventos</translation>
+        </message>
+        <message>
+            <source>Categories</source>
+            <translation>Categorías</translation>
+        </message>
+        <message>
+            <source>Warnings and worse by module</source>
+            <translation>Advertencias y peores por módulo</translation>
+        </message>
+        <message>
+            <source>Counting…</source>
+            <translation>Contando…</translation>
+        </message>
+        <message>
+            <source>No events to count.</source>
+            <translation>No hay eventos que contar.</translation>
+        </message>
+        <message>
+            <source>Events per minute</source>
+            <translation>Eventos por minuto</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogTableModel</name>
+        <message>
+            <source>Time</source>
+            <translation>Hora</translation>
+        </message>
+        <message>
+            <source>Category</source>
+            <translation>Categoría</translation>
+        </message>
+        <message>
+            <source>Module</source>
+            <translation>Módulo</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>Message</source>
+            <translation>Mensaje</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>Origen</translation>
+        </message>
+        <message>
+            <source>Severity</source>
+            <translation>Gravedad</translation>
         </message>
     </context>
     <context>
@@ -16628,6 +17727,26 @@ Máx.: %4</translation>
             <source>Command Help</source>
             <translation>Ayuda de comandos</translation>
         </message>
+        <message>
+            <source>binary</source>
+            <translation>binario</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>Sin cambios</translation>
+        </message>
+        <message>
+            <source>Switch Branch…</source>
+            <translation>Cambiar de rama…</translation>
+        </message>
+        <message>
+            <source>%1 isn't in the open workspace.</source>
+            <translation>%1 no está en el espacio de trabajo abierto.</translation>
+        </message>
+        <message>
+            <source>Workspace: Log Center</source>
+            <translation>Espacio de trabajo: Log Center</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -17959,10 +19078,6 @@ Máx.: %4</translation>
         <message>
             <source>%1 took too long</source>
             <translation>%1 tardó demasiado</translation>
-        </message>
-        <message>
-            <source>Could not copy %1</source>
-            <translation>No se pudo copiar %1</translation>
         </message>
         <message>
             <source>Could not create the link in /usr/bin</source>
@@ -19381,6 +20496,13 @@ Requiere %1</translation>
         <message>
             <source>Could not create a pseudo terminal: %1</source>
             <translation>No se pudo crear un pseudoterminal: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>QFile</name>
+        <message>
+            <source>Could not copy %1</source>
+            <translation>No se pudo copiar %1</translation>
         </message>
     </context>
     <context>
@@ -27436,6 +28558,246 @@ Añadir mete objetos nuevos; Jugar lo prueba.</translation>
         <message>
             <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Every format is read inside RYTE.</source>
             <translation>Los archivos de sonido (WAV, MP3, FLAC, OGG…) se abren en el editor de forma de onda y espectral. Desactivado: se abren en el reproductor simple. Todos los formatos se leen dentro de RYTE.</translation>
+        </message>
+        <message>
+            <source>Logging</source>
+            <translation>Registro</translation>
+        </message>
+        <message>
+            <source>Save Log Files</source>
+            <translation>Guardar archivos de registro</translation>
+        </message>
+        <message>
+            <source>Write RYTE's log to files in the logs folder. Off: the Log Center still shows this session's events, nothing is written. Logs never leave this computer unless you export them.</source>
+            <translation>Escribir el registro de RYTE en archivos de la carpeta de registros. Desactivado: el Log Center sigue mostrando los eventos de esta sesión, pero no se escribe nada. Los registros nunca salen de este equipo salvo que los exportes.</translation>
+        </message>
+        <message>
+            <source>Logs Folder</source>
+            <translation>Carpeta de registros</translation>
+        </message>
+        <message>
+            <source>Where log files go. Empty: the logs folder in RYTE's data folder (Log Center › Open Folder shows it).</source>
+            <translation>Dónde van los archivos de registro. Vacío: la carpeta logs de la carpeta de datos de RYTE (Log Center › Abrir carpeta la muestra).</translation>
+        </message>
+        <message>
+            <source>Log Level</source>
+            <translation>Nivel de registro</translation>
+        </message>
+        <message>
+            <source>Events below this level are not recorded. Lower levels (Debug, Trace) help find problems but write much more.</source>
+            <translation>Los eventos por debajo de este nivel no se registran. Los niveles bajos (Depuración, Rastreo) ayudan a encontrar problemas, pero escriben mucho más.</translation>
+        </message>
+        <message>
+            <source>Trace</source>
+            <translation>Rastreo</translation>
+        </message>
+        <message>
+            <source>Verbose</source>
+            <translation>Detallado</translation>
+        </message>
+        <message>
+            <source>Notice</source>
+            <translation>Aviso</translation>
+        </message>
+        <message>
+            <source>Critical</source>
+            <translation>Crítica</translation>
+        </message>
+        <message>
+            <source>Fatal</source>
+            <translation>Fatal</translation>
+        </message>
+        <message>
+            <source>Private Full Log</source>
+            <translation>Registro completo privado</translation>
+        </message>
+        <message>
+            <source>Also keep the private full log: user name, full paths, project names, connection details and full stack traces, readable only by your account. Old private logs are archived encrypted with a key in the system keychain. Turning it on from the Log Center asks for your consent first.</source>
+            <translation>Guardar también el registro completo privado: nombre de usuario, rutas completas, nombres de proyectos, datos de conexión y trazas de pila completas, legible solo por tu cuenta. Los registros privados antiguos se archivan cifrados con una clave del llavero del sistema. Activarlo desde el Log Center pide antes tu consentimiento.</translation>
+        </message>
+        <message>
+            <source>General Full Log</source>
+            <translation>Registro completo general</translation>
+        </message>
+        <message>
+            <source>Keep the general log: the same events with the user name, paths, IP addresses and project names masked and request contents removed, safe to share when you choose to.</source>
+            <translation>Guardar el registro general: los mismos eventos con el nombre de usuario, las rutas, las direcciones IP y los nombres de proyectos ocultos y sin el contenido de las solicitudes, seguro para compartir cuando tú decidas.</translation>
+        </message>
+        <message>
+            <source>Muted Categories</source>
+            <translation>Categorías silenciadas</translation>
+        </message>
+        <message>
+            <source>Categories whose events are not recorded (Critical and Fatal still are), e.g. Network, Input. Log Center › Categories lists them.</source>
+            <translation>Categorías cuyos eventos no se registran (Crítica y Fatal sí), p. ej. Network, Input. Log Center › Categorías las lista.</translation>
+        </message>
+        <message>
+            <source>Category Levels</source>
+            <translation>Niveles por categoría</translation>
+        </message>
+        <message>
+            <source>A level for single categories, overriding Log Level: { "Network": "debug", "Input": "warning" }.</source>
+            <translation>Un nivel para categorías concretas, que sustituye al Nivel de registro: { "Network": "debug", "Input": "warning" }.</translation>
+        </message>
+        <message>
+            <source>Module Levels</source>
+            <translation>Niveles por módulo</translation>
+        </message>
+        <message>
+            <source>A level for single modules (the source folder, such as editor or ai, or an extension id), overriding Log Level: { "ai": "trace" }.</source>
+            <translation>Un nivel para módulos concretos (la carpeta de código, como editor o ai, o el id de una extensión), que sustituye al Nivel de registro: { "ai": "trace" }.</translation>
+        </message>
+        <message>
+            <source>Log File Format</source>
+            <translation>Formato del archivo de registro</translation>
+        </message>
+        <message>
+            <source>Text (.log) to read in any editor, JSON Lines (.jsonl) for the Log Center and tools, or both. The Log Center reads only .jsonl.</source>
+            <translation>Texto (.log) para leer en cualquier editor, JSON Lines (.jsonl) para el Log Center y otras herramientas, o ambos. El Log Center solo lee .jsonl.</translation>
+        </message>
+        <message>
+            <source>Text and JSON Lines</source>
+            <translation>Texto y JSON Lines</translation>
+        </message>
+        <message>
+            <source>Text only</source>
+            <translation>Solo texto</translation>
+        </message>
+        <message>
+            <source>JSON Lines only</source>
+            <translation>Solo JSON Lines</translation>
+        </message>
+        <message>
+            <source>How times appear in .log files: iso (local time with offset), utc, local, or a pattern such as yyyy-MM-dd HH:mm:ss.zzz.</source>
+            <translation>Cómo aparecen las horas en los archivos .log: iso (hora local con desfase), utc, local o un patrón como yyyy-MM-dd HH:mm:ss.zzz.</translation>
+        </message>
+        <message>
+            <source>Files per Category</source>
+            <translation>Archivos por categoría</translation>
+        </message>
+        <message>
+            <source>Also write each category's events to categories/&lt;category&gt;/&lt;date&gt;.log (general log only).</source>
+            <translation>Escribir también los eventos de cada categoría en categories/&lt;categoría&gt;/&lt;fecha&gt;.log (solo registro general).</translation>
+        </message>
+        <message>
+            <source>Files per Project</source>
+            <translation>Archivos por proyecto</translation>
+        </message>
+        <message>
+            <source>Also write each project's and workspace's events to projects/ and workspaces/ (general log only).</source>
+            <translation>Escribir también los eventos de cada proyecto y espacio de trabajo en projects/ y workspaces/ (solo registro general).</translation>
+        </message>
+        <message>
+            <source>Largest Log File (MB)</source>
+            <translation>Archivo de registro más grande (MB)</translation>
+        </message>
+        <message>
+            <source>A log file this big is closed and a new part started.</source>
+            <translation>Un archivo de registro de este tamaño se cierra y se empieza una nueva parte.</translation>
+        </message>
+        <message>
+            <source>Logs Folder Limit (MB)</source>
+            <translation>Límite de la carpeta de registros (MB)</translation>
+        </message>
+        <message>
+            <source>When the logs folder grows past this, the oldest finished logs are removed.</source>
+            <translation>Cuando la carpeta de registros supera este tamaño, se eliminan los registros terminados más antiguos.</translation>
+        </message>
+        <message>
+            <source>Keep Logs (Days)</source>
+            <translation>Conservar registros (días)</translation>
+        </message>
+        <message>
+            <source>Finished logs older than this are removed.</source>
+            <translation>Los registros terminados más antiguos que esto se eliminan.</translation>
+        </message>
+        <message>
+            <source>Compress Old Logs</source>
+            <translation>Comprimir registros antiguos</translation>
+        </message>
+        <message>
+            <source>Finished sessions are packed into .zip archives (the private log's archives encrypted).</source>
+            <translation>Las sesiones terminadas se empaquetan en archivos .zip (los del registro privado, cifrados).</translation>
+        </message>
+        <message>
+            <source>Clean Up Automatically</source>
+            <translation>Limpiar automáticamente</translation>
+        </message>
+        <message>
+            <source>Remove logs past Keep Logs and Logs Folder Limit in the background. Off: only Log Center › Clean Up removes them.</source>
+            <translation>Eliminar en segundo plano los registros que superan Conservar registros y Límite de la carpeta de registros. Desactivado: solo Log Center › Limpiar los elimina.</translation>
+        </message>
+        <message>
+            <source>Write Interval (ms)</source>
+            <translation>Intervalo de escritura (ms)</translation>
+        </message>
+        <message>
+            <source>How often waiting events are written to disk. Errors are written at once.</source>
+            <translation>Con qué frecuencia se escriben en disco los eventos en espera. Los errores se escriben al instante.</translation>
+        </message>
+        <message>
+            <source>Queue Size (Events)</source>
+            <translation>Tamaño de la cola (eventos)</translation>
+        </message>
+        <message>
+            <source>Events that can wait for the writer. When more arrive, Trace, Debug and Verbose events are dropped first (the Log Center counts them).</source>
+            <translation>Eventos que pueden esperar al escritor. Si llegan más, se descartan primero los de Rastreo, Depuración y Detallado (el Log Center los cuenta).</translation>
+        </message>
+        <message>
+            <source>Events in Memory</source>
+            <translation>Eventos en memoria</translation>
+        </message>
+        <message>
+            <source>Events of this session the Log Center keeps in memory for the live view. Older ones are read from the files.</source>
+            <translation>Eventos de esta sesión que el Log Center guarda en memoria para la vista en vivo. Los más antiguos se leen de los archivos.</translation>
+        </message>
+        <message>
+            <source>Extra Masking Rules</source>
+            <translation>Reglas de ocultación adicionales</translation>
+        </message>
+        <message>
+            <source>Regular expressions; every match is replaced by *** in the general log, e.g. a customer code pattern.</source>
+            <translation>Expresiones regulares; cada coincidencia se sustituye por *** en el registro general, p. ej. un patrón de código de cliente.</translation>
+        </message>
+        <message>
+            <source>Detailed Diagnostics</source>
+            <translation>Diagnóstico detallado</translation>
+        </message>
+        <message>
+            <source>Record memory and CPU use every 30 seconds and a stack trace with every error. For finding a problem; writes more.</source>
+            <translation>Registrar el uso de memoria y CPU cada 30 segundos y una traza de pila con cada error. Para encontrar un problema; escribe más.</translation>
+        </message>
+        <message>
+            <source>Copy to Standard Error</source>
+            <translation>Copiar a la salida de error estándar</translation>
+        </message>
+        <message>
+            <source>Also print each event to standard error (when RYTE is started from a terminal).</source>
+            <translation>Imprimir también cada evento en la salida de error estándar (cuando RYTE se inicia desde un terminal).</translation>
+        </message>
+        <message>
+            <source>Log Center: Follow New Events</source>
+            <translation>Log Center: seguir eventos nuevos</translation>
+        </message>
+        <message>
+            <source>The live view scrolls to new events while it is at the bottom.</source>
+            <translation>La vista en vivo se desplaza a los eventos nuevos mientras está al final.</translation>
+        </message>
+        <message>
+            <source>Log Center: Source Column</source>
+            <translation>Log Center: columna de código fuente</translation>
+        </message>
+        <message>
+            <source>Show the source file and line of each event in the list.</source>
+            <translation>Mostrar el archivo fuente y la línea de cada evento en la lista.</translation>
+        </message>
+        <message>
+            <source>Log Center: Color by Level</source>
+            <translation>Log Center: colorear por nivel</translation>
+        </message>
+        <message>
+            <source>Warnings, errors and worse are colored in the list.</source>
+            <translation>Las advertencias, los errores y lo peor se colorean en la lista.</translation>
         </message>
     </context>
     <context>

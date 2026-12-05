@@ -1,0 +1,114 @@
+# The Log Center from the Command Console: every COMMAND.LOG.* group, then the files are checked by
+# tests/e2e/log-center.cmake (ctest: e2e_log_center). Logs go to RYTE_LOG_DIR, never the user's.
+wait 1500
+keys Ctrl+Alt+;
+wait 300
+type COMMAND.SETTING.SET window.confirmBeforeClose false\n
+# An extension that writes to the log and listens to it (tests/e2e/log-extension).
+keys Ctrl+Alt+;
+type COMMAND.SETTING.SET extensions.developmentFolders '["${RYTE_E2E_EXT}"]'\n
+wait 3000
+keys Ctrl+Alt+;
+type COMMAND.ECHO "e2e-ext-ping"\n
+wait 1000
+keys Ctrl+Alt+;
+type COMMAND.LOG.HELP\n
+expect LOG.FILE.ROTATE
+keys Ctrl+Alt+;
+type COMMAND.LOG.OPEN\n
+wait 600
+keys Ctrl+Alt+;
+type COMMAND.LOG.CATEGORY\n
+expect Extensions and the extension host
+keys Ctrl+Alt+;
+type COMMAND.ECHO "e2e-log-marker"\n
+keys Ctrl+Alt+;
+type COMMAND.LOG.SEARCH e2e-log-marker\n
+expect 1 of
+keys Ctrl+Alt+;
+type COMMAND.LOG.SEARCH "e2e-log-mark(er|ing)" regex=true\n
+keys Ctrl+Alt+;
+type COMMAND.LOG.SEARCH "e2e-log-(" regex=true\n
+expect missing closing parenthesis
+keys Ctrl+Alt+;
+type COMMAND.LOG.FILTER level=WARNING category=Command minutes=30\n
+keys Ctrl+Alt+;
+type COMMAND.LOG.FILTER RESET\n
+keys Ctrl+Alt+;
+type COMMAND.LOG.LEVEL\n
+expect Recorded from INFO up
+keys Ctrl+Alt+;
+type COMMAND.LOG.LEVEL ERROR\n
+keys Ctrl+Alt+;
+type COMMAND.LOG.CATEGORY Command\n
+keys Ctrl+Alt+;
+type COMMAND.LOG.CATEGORY ALL\n
+keys Ctrl+Alt+;
+type COMMAND.LOG.CATEGORY Nonexistent MUTE\n
+expect No category Nonexistent
+keys Ctrl+Alt+;
+type COMMAND.LOG.FILTER RESET\n
+keys Ctrl+Alt+;
+type COMMAND.LOG.PAUSE\n
+keys Ctrl+Alt+;
+type COMMAND.LOG.CLEAR\n
+keys Ctrl+Alt+;
+type COMMAND.LOG.RESUME\n
+keys Ctrl+Alt+;
+type COMMAND.LOG.FILE.FLUSH\n
+expect The log files are up to date
+keys Ctrl+Alt+;
+type COMMAND.LOG.FILE.ROTATE\n
+expect A new log file was started
+keys Ctrl+Alt+;
+type COMMAND.LOG.FILE.COMPRESS\n
+expect compressed
+keys Ctrl+Alt+;
+type COMMAND.LOG.SESSION.LIST\n
+expect this session
+keys Ctrl+Alt+;
+type COMMAND.LOG.SESSION.OPEN CURRENT\n
+keys Ctrl+Alt+;
+# This session's files, across the rotation: the event is found again (log-center.cmake checks the export).
+type COMMAND.LOG.SEARCH "COMMAND.ECHO e2e-log-marker"\n
+keys Ctrl+Alt+;
+type COMMAND.LOG.STATISTICS\n
+expect Command
+keys Ctrl+Alt+;
+type COMMAND.LOG.EXPORT "${RYTE_LOG_DIR}/exports/e2e.html"\n
+expect events exported
+keys Ctrl+Alt+;
+type COMMAND.LOG.EXPORT "${RYTE_LOG_DIR}/exports/e2e.csv"\n
+keys Ctrl+Alt+;
+type COMMAND.LOG.EXPORT "${RYTE_LOG_DIR}/exports/e2e-bundle" ZIP\n
+keys Ctrl+Alt+;
+type COMMAND.LOG.SESSION.OPEN LIVE\n
+keys Ctrl+Alt+;
+type COMMAND.LOG.COMPARE\n
+keys Ctrl+Alt+;
+type COMMAND.LOG.CRASH.OPEN LIST\n
+expect No crash reports
+keys Ctrl+Alt+;
+type COMMAND.LOG.DIAGNOSTICS\n
+wait 500
+# The private log needs consent: refused here, so nothing private is written.
+keys Ctrl+Alt+;
+type COMMAND.LOG.PRIVATE.OPEN\n
+wait 600
+keys Ctrl+Alt+;
+type COMMAND.CLICK.CANCEL\n
+wait 300
+expect The private log stays off
+keys Ctrl+Alt+;
+type COMMAND.LOG.GENERAL.OPEN\n
+keys Ctrl+Alt+;
+type COMMAND.LOG.ARCHIVE.CLEAN\n
+expect removed
+keys Ctrl+Alt+;
+type COMMAND.LOG.CLOSE\n
+keys Ctrl+Alt+;
+type COMMAND.SETTING.RESET extensions.developmentFolders\n
+keys Ctrl+Alt+;
+type COMMAND.QUIT\n
+wait 3000
+fail RYTE was still running after COMMAND.QUIT

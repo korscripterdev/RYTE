@@ -101,6 +101,7 @@ private:
 	void addConsoleBuiltins();
 	void addMacroBuiltins();
 	void addCheckBuiltins();
+	void addLogBuiltins(); // CommandBuiltinsLog.cpp
 	Result onElement(const CommandLine::Call &c, const std::function<Result(Element &)> &fn); // the element args[0] names
 	void rebuild();
 	QAction *actionFor(const QString &name);

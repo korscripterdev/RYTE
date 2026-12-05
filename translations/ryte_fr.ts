@@ -3112,7 +3112,7 @@ Durée : %6</translation>
         </message>
         <message>
             <source>Could not write %1</source>
-            <translation>Impossible d'écrire %1</translation>
+            <translation>Impossible d’écrire %1</translation>
         </message>
         <message>
             <source>Wrote %1</source>
@@ -3780,6 +3780,262 @@ Macros : %8</translation>
         <message>
             <source>Time the registry, the screen scan and the help, and show where the log and macros are</source>
             <translation>Chronomètre le registre, l'analyse de l'écran et l'aide, et montre où sont le journal et les macros</translation>
+        </message>
+        <message>
+            <source>Open the Log Center with this session's live log</source>
+            <translation>Ouvrir le Log Center avec le journal en direct de cette session</translation>
+        </message>
+        <message>
+            <source>Close the Log Center (logging goes on)</source>
+            <translation>Fermer le Log Center (la journalisation continue)</translation>
+        </message>
+        <message>
+            <source>Pause the live view (events are still recorded)</source>
+            <translation>Mettre en pause la vue en direct (les événements sont toujours enregistrés)</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.RESUME</source>
+            <translation>COMMAND.LOG.RESUME</translation>
+        </message>
+        <message>
+            <source>Resume the live view, catching up on what came in</source>
+            <translation>Reprendre la vue en direct en rattrapant ce qui est arrivé</translation>
+        </message>
+        <message>
+            <source>Empty the live view (the log files keep everything)</source>
+            <translation>Vider la vue en direct (les fichiers journaux gardent tout)</translation>
+        </message>
+        <message>
+            <source>Search the log shown: text, or a regular expression</source>
+            <translation>Rechercher dans le journal affiché : texte ou expression régulière</translation>
+        </message>
+        <message>
+            <source>%1 of %2 events</source>
+            <translation>%1 événements sur %2</translation>
+        </message>
+        <message>
+            <source>Filter the log shown by level, categories and time; RESET shows everything</source>
+            <translation>Filtrer le journal affiché par niveau, catégories et période ; RESET affiche tout</translation>
+        </message>
+        <message>
+            <source>Show events from a level up, or with FILES, record from that level up</source>
+            <translation>Afficher les événements à partir d'un niveau, ou avec FILES, enregistrer à partir de ce niveau</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.LEVEL with the level it showed before</source>
+            <translation>COMMAND.LOG.LEVEL avec le niveau affiché auparavant</translation>
+        </message>
+        <message>
+            <source>Recorded from %1 up</source>
+            <translation>Enregistré à partir de %1</translation>
+        </message>
+        <message>
+            <source>Recorded from %1 up (was %2)</source>
+            <translation>Enregistré à partir de %1 (avant : %2)</translation>
+        </message>
+        <message>
+            <source>List categories, show only some, or mute and unmute one in the files</source>
+            <translation>Lister les catégories, n'en afficher que certaines, ou en couper et rétablir une dans les fichiers</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.CATEGORY with UNMUTE or MUTE</source>
+            <translation>COMMAND.LOG.CATEGORY avec UNMUTE ou MUTE</translation>
+        </message>
+        <message>
+            <source>muted</source>
+            <translation>coupée</translation>
+        </message>
+        <message>
+            <source>No category %1 (COMMAND.LOG.CATEGORY lists them)</source>
+            <translation>Aucune catégorie %1 (COMMAND.LOG.CATEGORY les liste)</translation>
+        </message>
+        <message>
+            <source>No category is muted</source>
+            <translation>Aucune catégorie n'est coupée</translation>
+        </message>
+        <message>
+            <source>Muted: %1</source>
+            <translation>Coupées : %1</translation>
+        </message>
+        <message>
+            <source>Show the private full log (asks for consent the first time)</source>
+            <translation>Afficher le journal complet privé (demande le consentement la première fois)</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.GENERAL.OPEN</source>
+            <translation>COMMAND.LOG.GENERAL.OPEN</translation>
+        </message>
+        <message>
+            <source>Showing the private log.</source>
+            <translation>Le journal privé est affiché.</translation>
+        </message>
+        <message>
+            <source>The private log stays off.</source>
+            <translation>Le journal privé reste désactivé.</translation>
+        </message>
+        <message>
+            <source>Asking for consent to the private log…</source>
+            <translation>Demande de consentement pour le journal privé…</translation>
+        </message>
+        <message>
+            <source>Show the general (de-identified) log</source>
+            <translation>Afficher le journal général (anonymisé)</translation>
+        </message>
+        <message>
+            <source>Compare an event in the private and general logs (by default the selected one)</source>
+            <translation>Comparer un événement dans les journaux privé et général (par défaut celui sélectionné)</translation>
+        </message>
+        <message>
+            <source>Open a log file (.jsonl or archive) in the Log Center, or with no path the current log in an editor</source>
+            <translation>Ouvrir un fichier journal (.jsonl ou archive) dans le Log Center, ou sans chemin le journal actuel dans un éditeur</translation>
+        </message>
+        <message>
+            <source>No log file yet: %1</source>
+            <translation>Pas encore de fichier journal : %1</translation>
+        </message>
+        <message>
+            <source>Show the logs folder in the file manager</source>
+            <translation>Afficher le dossier des journaux dans le gestionnaire de fichiers</translation>
+        </message>
+        <message>
+            <source>Write every waiting event to the log files now</source>
+            <translation>Écrire maintenant tous les événements en attente dans les fichiers journaux</translation>
+        </message>
+        <message>
+            <source>The log files are up to date.</source>
+            <translation>Les fichiers journaux sont à jour.</translation>
+        </message>
+        <message>
+            <source>Start a new log file (the current one moves to sessions/)</source>
+            <translation>Commencer un nouveau fichier journal (l'actuel passe dans sessions/)</translation>
+        </message>
+        <message>
+            <source>Log files are off.</source>
+            <translation>Les fichiers journaux sont désactivés.</translation>
+        </message>
+        <message>
+            <source>A new log file was started.</source>
+            <translation>Un nouveau fichier journal a été commencé.</translation>
+        </message>
+        <message>
+            <source>Compress finished sessions' logs into archives/ (private ones encrypted)</source>
+            <translation>Compresser les journaux des sessions terminées dans archives/ (les privés chiffrés)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files compressed.</source>
+            <translation>
+                <numerusform>%n fichier journal compressé.</numerusform>
+                <numerusform>%n fichiers journaux compressés.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>List the sessions with logs, newest first</source>
+            <translation>Lister les sessions qui ont des journaux, les plus récentes d'abord</translation>
+        </message>
+        <message>
+            <source>this session</source>
+            <translation>cette session</translation>
+        </message>
+        <message>
+            <source>ended without quitting</source>
+            <translation>terminée sans quitter</translation>
+        </message>
+        <message>
+            <source>archived</source>
+            <translation>archivée</translation>
+        </message>
+        <message>
+            <source>private log</source>
+            <translation>journal privé</translation>
+        </message>
+        <message>
+            <source>No logs yet</source>
+            <translation>Pas encore de journaux</translation>
+        </message>
+        <message>
+            <source>Open a session's log: an id from LOG.SESSION.LIST, LIVE, CURRENT or PREVIOUS</source>
+            <translation>Ouvrir le journal d'une session : un id de LOG.SESSION.LIST, LIVE, CURRENT ou PREVIOUS</translation>
+        </message>
+        <message>
+            <source>No earlier session has logs</source>
+            <translation>Aucune session précédente n'a de journaux</translation>
+        </message>
+        <message>
+            <source>Open a log archive (.zip), by default the newest one</source>
+            <translation>Ouvrir une archive de journaux (.zip), par défaut la plus récente</translation>
+        </message>
+        <message>
+            <source>No archived logs yet (COMMAND.LOG.FILE.COMPRESS makes them)</source>
+            <translation>Pas encore de journaux archivés (COMMAND.LOG.FILE.COMPRESS les crée)</translation>
+        </message>
+        <message>
+            <source>Remove logs past the retention period and size limit; ALL removes every finished session's</source>
+            <translation>Supprimer les journaux au-delà de la durée de conservation et de la limite de taille ; ALL supprime ceux de toutes les sessions terminées</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files removed.</source>
+            <translation>
+                <numerusform>%n fichier journal supprimé.</numerusform>
+                <numerusform>%n fichiers journaux supprimés.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Open a crash report (1 = the newest) or list them with LIST</source>
+            <translation>Ouvrir un rapport de plantage (1 = le plus récent) ou les lister avec LIST</translation>
+        </message>
+        <message>
+            <source>No crash reports. RYTE hasn't crashed or been stopped without quitting.</source>
+            <translation>Aucun rapport de plantage. RYTE n'a pas planté et ne s'est pas arrêté sans quitter.</translation>
+        </message>
+        <message>
+            <source>Crash</source>
+            <translation>Plantage</translation>
+        </message>
+        <message>
+            <source>Ended without quitting</source>
+            <translation>Terminée sans quitter</translation>
+        </message>
+        <message numerus="yes">
+            <source>There are %n crash reports.</source>
+            <translation>
+                <numerusform>Il y a %n rapport de plantage.</numerusform>
+                <numerusform>Il y a %n rapports de plantage.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Write a diagnostics report (system, RYTE, logging health) and open it</source>
+            <translation>Écrire un rapport de diagnostic (système, RYTE, état de la journalisation) et l'ouvrir</translation>
+        </message>
+        <message>
+            <source>Couldn't write the report: %1</source>
+            <translation>Impossible d'écrire le rapport : %1</translation>
+        </message>
+        <message>
+            <source>Show statistics of the events the filters keep</source>
+            <translation>Afficher les statistiques des événements retenus par les filtres</translation>
+        </message>
+        <message>
+            <source>Export the events the filters keep: txt, log, jsonl, json, csv, html or zip</source>
+            <translation>Exporter les événements retenus par les filtres : txt, log, jsonl, json, csv, html ou zip</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n events exported to %1</source>
+            <translation>
+                <numerusform>%n événement exporté vers %1</numerusform>
+                <numerusform>%n événements exportés vers %1</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>This is the private log: it has your user name, paths and project names.</source>
+            <translation>Ceci est le journal privé : il contient votre nom d'utilisateur, vos chemins et vos noms de projets.</translation>
+        </message>
+        <message>
+            <source>Open the logging settings</source>
+            <translation>Ouvrir les paramètres de journalisation</translation>
+        </message>
+        <message>
+            <source>List the LOG commands</source>
+            <translation>Lister les commandes LOG</translation>
         </message>
     </context>
     <context>
@@ -5994,6 +6250,21 @@ Macros : %8</translation>
         <message>
             <source>The extension host stopped responding (an extension may be stuck in a loop); restarting it.</source>
             <translation>L'hôte d'extensions ne répond plus (une extension tourne peut-être en boucle) ; redémarrage.</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionLog</name>
+        <message>
+            <source>"%1" isn't a valid category name (letters, digits, . _ -)</source>
+            <translation>« %1 » n'est pas un nom de catégorie valide (lettres, chiffres, . _ -)</translation>
+        </message>
+        <message>
+            <source>The category "%1" is taken or isn't a valid name (letters, digits, . _ -, up to 64)</source>
+            <translation>La catégorie « %1 » est déjà prise ou n'est pas un nom valide (lettres, chiffres, . _ -, 64 au plus)</translation>
+        </message>
+        <message>
+            <source>Unknown log request %1</source>
+            <translation>Requête de journal inconnue %1</translation>
         </message>
     </context>
     <context>
@@ -8468,6 +8739,834 @@ Décimal : %3</translation>
         <message>
             <source>Extensions</source>
             <translation>Extensions</translation>
+        </message>
+    </context>
+    <context>
+        <name>Log</name>
+        <message>
+            <source>Trace</source>
+            <translation>Trace</translation>
+        </message>
+        <message>
+            <source>Debug</source>
+            <translation>Déboguer</translation>
+        </message>
+        <message>
+            <source>Verbose</source>
+            <translation>Détaillé</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>Infos</translation>
+        </message>
+        <message>
+            <source>Notice</source>
+            <translation>Notification</translation>
+        </message>
+        <message>
+            <source>Warning</source>
+            <translation>Avertissement</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>Erreur</translation>
+        </message>
+        <message>
+            <source>Critical</source>
+            <translation>Critique</translation>
+        </message>
+        <message>
+            <source>Fatal</source>
+            <translation>Fatal</translation>
+        </message>
+        <message>
+            <source>The operating system and the process</source>
+            <translation>Le système d'exploitation et le processus</translation>
+        </message>
+        <message>
+            <source>RYTE's core services</source>
+            <translation>Services de base de RYTE</translation>
+        </message>
+        <message>
+            <source>Starting RYTE</source>
+            <translation>Démarrage de RYTE</translation>
+        </message>
+        <message>
+            <source>Quitting RYTE</source>
+            <translation>Fermeture de RYTE</translation>
+        </message>
+        <message>
+            <source>The debugger and debug sessions</source>
+            <translation>Le débogueur et les sessions de débogage</translation>
+        </message>
+        <message>
+            <source>Errors without a better category</source>
+            <translation>Erreurs sans meilleure catégorie</translation>
+        </message>
+        <message>
+            <source>Crashes and abnormal exits</source>
+            <translation>Plantages et sorties anormales</translation>
+        </message>
+        <message>
+            <source>Builds and tasks</source>
+            <translation>Compilations et tâches</translation>
+        </message>
+        <message>
+            <source>Compilers and their output</source>
+            <translation>Compilateurs et leur sortie</translation>
+        </message>
+        <message>
+            <source>Running programs, games and apps</source>
+            <translation>Exécution de programmes, jeux et apps</translation>
+        </message>
+        <message>
+            <source>Windows, widgets and Qt messages</source>
+            <translation>Fenêtres, widgets et messages Qt</translation>
+        </message>
+        <message>
+            <source>Menu commands and the command console</source>
+            <translation>Commandes de menu et console de commandes</translation>
+        </message>
+        <message>
+            <source>Built-in add-ons</source>
+            <translation>Modules intégrés</translation>
+        </message>
+        <message>
+            <source>Extensions and the extension host</source>
+            <translation>Extensions et hôte d'extensions</translation>
+        </message>
+        <message>
+            <source>Network requests</source>
+            <translation>Requêtes réseau</translation>
+        </message>
+        <message>
+            <source>Timings and samples</source>
+            <translation>Mesures de temps et échantillons</translation>
+        </message>
+        <message>
+            <source>Memory use</source>
+            <translation>Utilisation de la mémoire</translation>
+        </message>
+        <message>
+            <source>Processor use</source>
+            <translation>Utilisation du processeur</translation>
+        </message>
+        <message>
+            <source>Graphics and the GPU</source>
+            <translation>Graphismes et GPU</translation>
+        </message>
+        <message>
+            <source>Files and folders</source>
+            <translation>Fichiers et dossiers</translation>
+        </message>
+        <message>
+            <source>Workspaces and Studios</source>
+            <translation>Espaces de travail et Studios</translation>
+        </message>
+        <message>
+            <source>Projects (.ryproj)</source>
+            <translation>Projets (.ryproj)</translation>
+        </message>
+        <message>
+            <source>Sharing and Git</source>
+            <translation>Partage et Git</translation>
+        </message>
+        <message>
+            <source>Backups, snapshots and recovery</source>
+            <translation>Sauvegardes, instantanés et récupération</translation>
+        </message>
+        <message>
+            <source>The AI chat and AI tools</source>
+            <translation>Le chat IA et les outils IA</translation>
+        </message>
+        <message>
+            <source>Permissions and security checks</source>
+            <translation>Autorisations et contrôles de sécurité</translation>
+        </message>
+        <message>
+            <source>Signing in and keys</source>
+            <translation>Connexion et clés</translation>
+        </message>
+        <message>
+            <source>Databases</source>
+            <translation>Bases de données</translation>
+        </message>
+        <message>
+            <source>Settings</source>
+            <translation>Paramètres</translation>
+        </message>
+        <message>
+            <source>The terminal</source>
+            <translation>Le terminal</translation>
+        </message>
+        <message>
+            <source>Programs RYTE starts</source>
+            <translation>Programmes lancés par RYTE</translation>
+        </message>
+        <message>
+            <source>Background work</source>
+            <translation>Travail en arrière-plan</translation>
+        </message>
+        <message>
+            <source>Drawing and previews</source>
+            <translation>Dessin et aperçus</translation>
+        </message>
+        <message>
+            <source>Keyboard, mouse and input methods</source>
+            <translation>Clavier, souris et méthodes de saisie</translation>
+        </message>
+        <message>
+            <source>Sound</source>
+            <translation>Son</translation>
+        </message>
+        <message>
+            <source>Video</source>
+            <translation>Vidéo</translation>
+        </message>
+        <message>
+            <source>Exporting files</source>
+            <translation>Exportation de fichiers</translation>
+        </message>
+        <message>
+            <source>Importing files</source>
+            <translation>Importation de fichiers</translation>
+        </message>
+        <message>
+            <source>The Log Center itself</source>
+            <translation>Le Log Center lui-même</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogCenter</name>
+        <message>
+            <source>Copy</source>
+            <translation>Copier</translation>
+        </message>
+        <message>
+            <source>Copy as JSON</source>
+            <translation>Copier en JSON</translation>
+        </message>
+        <message>
+            <source>Bookmark</source>
+            <translation>Signet</translation>
+        </message>
+        <message>
+            <source>Open Source</source>
+            <translation>Ouvrir la source</translation>
+        </message>
+        <message>
+            <source>Compare Private and General</source>
+            <translation>Comparer privé et général</translation>
+        </message>
+        <message>
+            <source>Event #%1 isn't in the list (filters, or it was in another session).</source>
+            <translation>L'événement #%1 n'est pas dans la liste (filtres, ou il était dans une autre session).</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Pause</translation>
+        </message>
+        <message>
+            <source>Pause or resume the live view</source>
+            <translation>Mettre en pause ou reprendre la vue en direct</translation>
+        </message>
+        <message>
+            <source>Clear the live view (the log files keep everything)</source>
+            <translation>Effacer la vue en direct (les fichiers journaux gardent tout)</translation>
+        </message>
+        <message>
+            <source>This session live, or an earlier session</source>
+            <translation>Cette session en direct, ou une session précédente</translation>
+        </message>
+        <message>
+            <source>General</source>
+            <translation>Standard</translation>
+        </message>
+        <message>
+            <source>The general log: user name, paths, addresses and project names masked</source>
+            <translation>Le journal général : nom d'utilisateur, chemins, adresses et noms de projets masqués</translation>
+        </message>
+        <message>
+            <source>Private</source>
+            <translation>Privé</translation>
+        </message>
+        <message>
+            <source>The private log: everything, on this computer only</source>
+            <translation>Le journal privé : tout, sur cet ordinateur uniquement</translation>
+        </message>
+        <message>
+            <source>Statistics</source>
+            <translation>Statistiques</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Exporter…</translation>
+        </message>
+        <message>
+            <source>Save the events the filters keep as a file to share</source>
+            <translation>Enregistrer les événements retenus par les filtres dans un fichier à partager</translation>
+        </message>
+        <message>
+            <source>Open the logs folder</source>
+            <translation>Ouvrir le dossier des journaux</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>Plus</translation>
+        </message>
+        <message>
+            <source>This session (live)</source>
+            <translation>Cette session (en direct)</translation>
+        </message>
+        <message>
+            <source>This session (all files)</source>
+            <translation>Cette session (tous les fichiers)</translation>
+        </message>
+        <message>
+            <source>ended without quitting</source>
+            <translation>terminée sans quitter</translation>
+        </message>
+        <message>
+            <source>archived</source>
+            <translation>archivée</translation>
+        </message>
+        <message>
+            <source>Session %1 has no private log (it was off then).</source>
+            <translation>La session %1 n'a pas de journal privé (il était désactivé alors).</translation>
+        </message>
+        <message>
+            <source>No log files for session %1.</source>
+            <translation>Aucun fichier journal pour la session %1.</translation>
+        </message>
+        <message>
+            <source>%1 doesn't exist.</source>
+            <translation>%1 n'existe pas.</translation>
+        </message>
+        <message>
+            <source>Reading %1…</source>
+            <translation>Lecture de %1…</translation>
+        </message>
+        <message>
+            <source>Resume</source>
+            <translation>Reprendre</translation>
+        </message>
+        <message>
+            <source>Regular expression: %1</source>
+            <translation>Expression régulière : %1</translation>
+        </message>
+        <message>
+            <source>Filtering…</source>
+            <translation>Filtrage…</translation>
+        </message>
+        <message>
+            <source>%1 events</source>
+            <translation>%1 événements</translation>
+        </message>
+        <message>
+            <source>%1 of %2 events</source>
+            <translation>%1 événements sur %2</translation>
+        </message>
+        <message>
+            <source>paused</source>
+            <translation>en pause</translation>
+        </message>
+        <message>
+            <source>live</source>
+            <translation>en direct</translation>
+        </message>
+        <message>
+            <source>%1 dropped under load</source>
+            <translation>%1 abandonnés sous la charge</translation>
+        </message>
+        <message>
+            <source>disk full: files paused</source>
+            <translation>disque plein : fichiers en pause</translation>
+        </message>
+        <message>
+            <source>writing to %1</source>
+            <translation>écriture dans %1</translation>
+        </message>
+        <message>
+            <source>private log</source>
+            <translation>journal privé</translation>
+        </message>
+        <message>
+            <source>general log</source>
+            <translation>journal général</translation>
+        </message>
+        <message>
+            <source>Event #%1 isn't in the list.</source>
+            <translation>L'événement #%1 n'est pas dans la liste.</translation>
+        </message>
+        <message>
+            <source>Select an event first.</source>
+            <translation>Sélectionnez d'abord un événement.</translation>
+        </message>
+        <message>
+            <source>Event #%1 isn't in the other log (is the private log on?).</source>
+            <translation>L'événement #%1 n'est pas dans l'autre journal (le journal privé est-il activé ?).</translation>
+        </message>
+        <message>
+            <source>Log Center</source>
+            <translation>Log Center</translation>
+        </message>
+        <message>
+            <source>Private Full Log</source>
+            <translation>Journal complet privé</translation>
+        </message>
+        <message>
+            <source>Keep a private log with everything RYTE records?</source>
+            <translation>Conserver un journal privé avec tout ce que RYTE enregistre ?</translation>
+        </message>
+        <message>
+            <source>It contains your user name, full file paths, project and workspace names, system details, connection details, internal calls and full stack traces, and how sign-ins went (never passwords or keys: only their length and form).
+
+It stays on this computer, readable only by your account; older parts are archived encrypted with a key in the system keychain. Nothing is ever sent anywhere. You can turn it off again in Settings › Logging.</source>
+            <translation>Il contient votre nom d'utilisateur, les chemins complets des fichiers, les noms de projets et d'espaces de travail, des informations système, des informations de connexion, des appels internes et des traces de pile complètes, ainsi que le résultat des connexions (jamais de mots de passe ni de clés : seulement leur longueur et leur forme).
+
+Il reste sur cet ordinateur, lisible uniquement par votre compte ; les parties anciennes sont archivées chiffrées avec une clé du trousseau du système. Rien n'est jamais envoyé nulle part. Vous pouvez le désactiver à nouveau dans Paramètres › Journalisation.</translation>
+        </message>
+        <message>
+            <source>Keep a Private Log</source>
+            <translation>Conserver un journal privé</translation>
+        </message>
+        <message>
+            <source>RYTE log — %1</source>
+            <translation>Journal RYTE — %1</translation>
+        </message>
+        <message>
+            <source>Export the Private Log</source>
+            <translation>Exporter le journal privé</translation>
+        </message>
+        <message>
+            <source>The private log has your user name, paths, project names and more. Export it anyway? (The general log is safer to share.)</source>
+            <translation>Le journal privé contient votre nom d'utilisateur, vos chemins, vos noms de projets et plus encore. L'exporter quand même ? (Le journal général est plus sûr à partager.)</translation>
+        </message>
+        <message>
+            <source>Text (*.txt)</source>
+            <translation>Texte (*.txt)</translation>
+        </message>
+        <message>
+            <source>Log file (*.log)</source>
+            <translation>Fichier journal (*.log)</translation>
+        </message>
+        <message>
+            <source>JSON Lines (*.jsonl)</source>
+            <translation>JSON Lines (*.jsonl)</translation>
+        </message>
+        <message>
+            <source>JSON (*.json)</source>
+            <translation>JSON (*.json)</translation>
+        </message>
+        <message>
+            <source>CSV (*.csv)</source>
+            <translation>CSV (*.csv)</translation>
+        </message>
+        <message>
+            <source>Web page (*.html)</source>
+            <translation>Page web (*.html)</translation>
+        </message>
+        <message>
+            <source>ZIP archive with a diagnostics report (*.zip)</source>
+            <translation>Archive ZIP avec un rapport de diagnostic (*.zip)</translation>
+        </message>
+        <message>
+            <source>Export Log</source>
+            <translation>Exporter le journal</translation>
+        </message>
+        <message>
+            <source>Exporting…</source>
+            <translation>Exportation…</translation>
+        </message>
+        <message numerus="yes">
+            <source>Exported %n events to %1</source>
+            <translation>
+                <numerusform>%n événement exporté vers %1</numerusform>
+                <numerusform>%n événements exportés vers %1</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Couldn't export: %1</source>
+            <translation>Impossible d'exporter : %1</translation>
+        </message>
+        <message>
+            <source>Open Log File…</source>
+            <translation>Ouvrir un fichier journal…</translation>
+        </message>
+        <message>
+            <source>Open Log File</source>
+            <translation>Ouvrir un fichier journal</translation>
+        </message>
+        <message>
+            <source>RYTE logs (*.jsonl *.zip)</source>
+            <translation>Journaux RYTE (*.jsonl *.zip)</translation>
+        </message>
+        <message>
+            <source>Open Current Log in the Editor</source>
+            <translation>Ouvrir le journal actuel dans l'éditeur</translation>
+        </message>
+        <message>
+            <source>Crash Reports…</source>
+            <translation>Rapports de plantage…</translation>
+        </message>
+        <message>
+            <source>Write Diagnostics Report</source>
+            <translation>Écrire un rapport de diagnostic</translation>
+        </message>
+        <message>
+            <source>Write Waiting Events Now</source>
+            <translation>Écrire maintenant les événements en attente</translation>
+        </message>
+        <message>
+            <source>The log files are up to date.</source>
+            <translation>Les fichiers journaux sont à jour.</translation>
+        </message>
+        <message>
+            <source>Start a New Log File</source>
+            <translation>Commencer un nouveau fichier journal</translation>
+        </message>
+        <message>
+            <source>A new log file was started.</source>
+            <translation>Un nouveau fichier journal a été commencé.</translation>
+        </message>
+        <message>
+            <source>Log files are off.</source>
+            <translation>Les fichiers journaux sont désactivés.</translation>
+        </message>
+        <message>
+            <source>Compress Finished Logs</source>
+            <translation>Compresser les journaux terminés</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files compressed.</source>
+            <translation>
+                <numerusform>%n fichier journal compressé.</numerusform>
+                <numerusform>%n fichiers journaux compressés.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Clean Up Old Logs…</source>
+            <translation>Nettoyer les anciens journaux…</translation>
+        </message>
+        <message>
+            <source>Clean Up Logs</source>
+            <translation>Nettoyer les journaux</translation>
+        </message>
+        <message>
+            <source>Remove every finished session's logs, or only those past the retention period and size limit?</source>
+            <translation>Supprimer les journaux de toutes les sessions terminées, ou seulement ceux au-delà de la durée de conservation et de la limite de taille ?</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files removed.</source>
+            <translation>
+                <numerusform>%n fichier journal supprimé.</numerusform>
+                <numerusform>%n fichiers journaux supprimés.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Check and Repair Logs</source>
+            <translation>Vérifier et réparer les journaux</translation>
+        </message>
+        <message>
+            <source>Logging Settings</source>
+            <translation>Paramètres de journalisation</translation>
+        </message>
+        <message>
+            <source>No crash reports. RYTE hasn't crashed or been stopped without quitting.</source>
+            <translation>Aucun rapport de plantage. RYTE n'a pas planté et ne s'est pas arrêté sans quitter.</translation>
+        </message>
+        <message>
+            <source>Crash</source>
+            <translation>Plantage</translation>
+        </message>
+        <message>
+            <source>Ended without quitting</source>
+            <translation>Terminée sans quitter</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files checked.</source>
+            <translation>
+                <numerusform>%n fichier journal vérifié.</numerusform>
+                <numerusform>%n fichiers journaux vérifiés.</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n damaged lines moved to .bad files.</source>
+            <translation>
+                <numerusform>%n ligne endommagée déplacée dans des fichiers .bad.</numerusform>
+                <numerusform>%n lignes endommagées déplacées dans des fichiers .bad.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Changed since written: %1</source>
+            <translation>Modifié depuis l'écriture : %1</translation>
+        </message>
+        <message>
+            <source>Couldn't write the report: %1</source>
+            <translation>Impossible d'écrire le rapport : %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogDetailView</name>
+        <message>
+            <source>Details</source>
+            <translation>Détails</translation>
+        </message>
+        <message>
+            <source>Field</source>
+            <translation>Champ</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>Valeur</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Données</translation>
+        </message>
+        <message>
+            <source>Stack Trace</source>
+            <translation>Trace de pile</translation>
+        </message>
+        <message>
+            <source>Related</source>
+            <translation>Liés</translation>
+        </message>
+        <message>
+            <source>Private Log</source>
+            <translation>Journal privé</translation>
+        </message>
+        <message>
+            <source>General Log</source>
+            <translation>Journal général</translation>
+        </message>
+        <message>
+            <source>Private ↔ General</source>
+            <translation>Privé ↔ Général</translation>
+        </message>
+        <message>
+            <source>Select an event to see it here.</source>
+            <translation>Sélectionnez un événement pour le voir ici.</translation>
+        </message>
+        <message>
+            <source>Event</source>
+            <translation>Événement</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>Heure</translation>
+        </message>
+        <message>
+            <source>Since start</source>
+            <translation>Depuis le démarrage</translation>
+        </message>
+        <message>
+            <source>Session</source>
+            <translation>Session</translation>
+        </message>
+        <message>
+            <source>Module</source>
+            <translation>Module</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>Project</source>
+            <translation>Projet</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>Espace de travail</translation>
+        </message>
+        <message>
+            <source>Process</source>
+            <translation>Processus</translation>
+        </message>
+        <message>
+            <source>Thread</source>
+            <translation>Thread</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>Source</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>Fonction</translation>
+        </message>
+        <message>
+            <source>Error code</source>
+            <translation>Code d'erreur</translation>
+        </message>
+        <message>
+            <source>Trace</source>
+            <translation>Trace</translation>
+        </message>
+        <message>
+            <source>Span</source>
+            <translation>Span</translation>
+        </message>
+        <message>
+            <source>Parent span</source>
+            <translation>Span parent</translation>
+        </message>
+        <message>
+            <source>Follows</source>
+            <translation>Suit</translation>
+        </message>
+        <message>
+            <source>Data (%1)</source>
+            <translation>Données (%1)</translation>
+        </message>
+        <message>
+            <source>Open %1 at line %2</source>
+            <translation>Ouvrir %1 à la ligne %2</translation>
+        </message>
+        <message>
+            <source>Stack Trace (%1)</source>
+            <translation>Trace de pile (%1)</translation>
+        </message>
+        <message>
+            <source>Related (%1)</source>
+            <translation>Liés (%1)</translation>
+        </message>
+        <message>
+            <source>The same event in the other log isn't available (the private log is off, or this event isn't in it).</source>
+            <translation>Le même événement dans l'autre journal n'est pas disponible (le journal privé est désactivé, ou cet événement n'y figure pas).</translation>
+        </message>
+        <message>
+            <source>Event #%1 in both logs. Marked rows are masked or removed in the general log.</source>
+            <translation>Événement #%1 dans les deux journaux. Les lignes marquées sont masquées ou supprimées dans le journal général.</translation>
+        </message>
+        <message>
+            <source>Message</source>
+            <translation>Message</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogFilterBar</name>
+        <message>
+            <source>Levels</source>
+            <translation>Niveaux</translation>
+        </message>
+        <message>
+            <source>Warnings and Worse</source>
+            <translation>Avertissements et pire</translation>
+        </message>
+        <message>
+            <source>All Levels</source>
+            <translation>Tous les niveaux</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>All Studios</source>
+            <translation>Tous les Studios</translation>
+        </message>
+        <message>
+            <source>Project</source>
+            <translation>Projet</translation>
+        </message>
+        <message>
+            <source>All Projects</source>
+            <translation>Tous les projets</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>De</translation>
+        </message>
+        <message>
+            <source>to</source>
+            <translation>à</translation>
+        </message>
+        <message>
+            <source>Search messages, data, stack traces…</source>
+            <translation>Rechercher dans les messages, données, traces de pile…</translation>
+        </message>
+        <message>
+            <source>Regular Expression</source>
+            <translation>Expression régulière</translation>
+        </message>
+        <message>
+            <source>Match Case</source>
+            <translation>Respecter la casse</translation>
+        </message>
+        <message>
+            <source>Bookmarked Only</source>
+            <translation>Signets uniquement</translation>
+        </message>
+        <message>
+            <source>All Categories</source>
+            <translation>Toutes les catégories</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n Categories</source>
+            <translation>
+                <numerusform>%n catégorie</numerusform>
+                <numerusform>%n catégories</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>LogStatsView</name>
+        <message>
+            <source>%1 events</source>
+            <translation>%1 événements</translation>
+        </message>
+        <message>
+            <source>Categories</source>
+            <translation>Catégories</translation>
+        </message>
+        <message>
+            <source>Warnings and worse by module</source>
+            <translation>Avertissements et pire par module</translation>
+        </message>
+        <message>
+            <source>Counting…</source>
+            <translation>Comptage…</translation>
+        </message>
+        <message>
+            <source>No events to count.</source>
+            <translation>Aucun événement à compter.</translation>
+        </message>
+        <message>
+            <source>Events per minute</source>
+            <translation>Événements par minute</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogTableModel</name>
+        <message>
+            <source>Time</source>
+            <translation>Heure</translation>
+        </message>
+        <message>
+            <source>Category</source>
+            <translation>Catégorie</translation>
+        </message>
+        <message>
+            <source>Module</source>
+            <translation>Module</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>Message</source>
+            <translation>Message</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>Source</translation>
+        </message>
+        <message>
+            <source>Severity</source>
+            <translation>Gravité</translation>
         </message>
     </context>
     <context>
@@ -16628,6 +17727,26 @@ Max : %4</translation>
             <source>Command Help</source>
             <translation>Aide des commandes</translation>
         </message>
+        <message>
+            <source>binary</source>
+            <translation>binaire</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>Aucune modification</translation>
+        </message>
+        <message>
+            <source>Switch Branch…</source>
+            <translation>Changer de branche…</translation>
+        </message>
+        <message>
+            <source>%1 isn't in the open workspace.</source>
+            <translation>%1 n'est pas dans l'espace de travail ouvert.</translation>
+        </message>
+        <message>
+            <source>Workspace: Log Center</source>
+            <translation>Espace de travail : Log Center</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -17959,10 +19078,6 @@ Max : %4</translation>
         <message>
             <source>%1 took too long</source>
             <translation>%1 a pris trop de temps</translation>
-        </message>
-        <message>
-            <source>Could not copy %1</source>
-            <translation>Impossible de copier %1</translation>
         </message>
         <message>
             <source>Could not create the link in /usr/bin</source>
@@ -19381,6 +20496,13 @@ Nécessite %1</translation>
         <message>
             <source>Could not create a pseudo terminal: %1</source>
             <translation>Impossible de créer un pseudo-terminal : %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>QFile</name>
+        <message>
+            <source>Could not copy %1</source>
+            <translation>Impossible de copier %1</translation>
         </message>
     </context>
     <context>
@@ -27436,6 +28558,246 @@ Ajouter en insère de nouveaux ; Jouer permet d'essayer.</translation>
         <message>
             <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Every format is read inside RYTE.</source>
             <translation>Les fichiers son (WAV, MP3, FLAC, OGG…) s’ouvrent dans l’éditeur de forme d’onde et spectral. Désactivé : ils s’ouvrent dans le lecteur simple. Tous les formats sont lus dans RYTE.</translation>
+        </message>
+        <message>
+            <source>Logging</source>
+            <translation>Journalisation</translation>
+        </message>
+        <message>
+            <source>Save Log Files</source>
+            <translation>Enregistrer les fichiers journaux</translation>
+        </message>
+        <message>
+            <source>Write RYTE's log to files in the logs folder. Off: the Log Center still shows this session's events, nothing is written. Logs never leave this computer unless you export them.</source>
+            <translation>Écrire le journal de RYTE dans des fichiers du dossier des journaux. Désactivé : le Log Center affiche toujours les événements de cette session, rien n'est écrit. Les journaux ne quittent jamais cet ordinateur, sauf si vous les exportez.</translation>
+        </message>
+        <message>
+            <source>Logs Folder</source>
+            <translation>Dossier des journaux</translation>
+        </message>
+        <message>
+            <source>Where log files go. Empty: the logs folder in RYTE's data folder (Log Center › Open Folder shows it).</source>
+            <translation>Emplacement des fichiers journaux. Vide : le dossier logs du dossier de données de RYTE (Log Center › Ouvrir le dossier l'affiche).</translation>
+        </message>
+        <message>
+            <source>Log Level</source>
+            <translation>Niveau de journalisation</translation>
+        </message>
+        <message>
+            <source>Events below this level are not recorded. Lower levels (Debug, Trace) help find problems but write much more.</source>
+            <translation>Les événements sous ce niveau ne sont pas enregistrés. Les niveaux bas (Débogage, Trace) aident à trouver les problèmes mais écrivent beaucoup plus.</translation>
+        </message>
+        <message>
+            <source>Trace</source>
+            <translation>Trace</translation>
+        </message>
+        <message>
+            <source>Verbose</source>
+            <translation>Détaillé</translation>
+        </message>
+        <message>
+            <source>Notice</source>
+            <translation>Notification</translation>
+        </message>
+        <message>
+            <source>Critical</source>
+            <translation>Critique</translation>
+        </message>
+        <message>
+            <source>Fatal</source>
+            <translation>Fatal</translation>
+        </message>
+        <message>
+            <source>Private Full Log</source>
+            <translation>Journal complet privé</translation>
+        </message>
+        <message>
+            <source>Also keep the private full log: user name, full paths, project names, connection details and full stack traces, readable only by your account. Old private logs are archived encrypted with a key in the system keychain. Turning it on from the Log Center asks for your consent first.</source>
+            <translation>Conserver aussi le journal complet privé : nom d'utilisateur, chemins complets, noms de projets, informations de connexion et traces de pile complètes, lisible uniquement par votre compte. Les anciens journaux privés sont archivés chiffrés avec une clé du trousseau du système. L'activer depuis le Log Center demande d'abord votre consentement.</translation>
+        </message>
+        <message>
+            <source>General Full Log</source>
+            <translation>Journal complet général</translation>
+        </message>
+        <message>
+            <source>Keep the general log: the same events with the user name, paths, IP addresses and project names masked and request contents removed, safe to share when you choose to.</source>
+            <translation>Conserver le journal général : les mêmes événements avec le nom d'utilisateur, les chemins, les adresses IP et les noms de projets masqués et le contenu des requêtes supprimé, sûr à partager quand vous le décidez.</translation>
+        </message>
+        <message>
+            <source>Muted Categories</source>
+            <translation>Catégories coupées</translation>
+        </message>
+        <message>
+            <source>Categories whose events are not recorded (Critical and Fatal still are), e.g. Network, Input. Log Center › Categories lists them.</source>
+            <translation>Catégories dont les événements ne sont pas enregistrés (Critique et Fatal le sont toujours), p. ex. Network, Input. Log Center › Catégories les liste.</translation>
+        </message>
+        <message>
+            <source>Category Levels</source>
+            <translation>Niveaux par catégorie</translation>
+        </message>
+        <message>
+            <source>A level for single categories, overriding Log Level: { "Network": "debug", "Input": "warning" }.</source>
+            <translation>Un niveau pour certaines catégories, prioritaire sur le Niveau de journalisation : { "Network": "debug", "Input": "warning" }.</translation>
+        </message>
+        <message>
+            <source>Module Levels</source>
+            <translation>Niveaux par module</translation>
+        </message>
+        <message>
+            <source>A level for single modules (the source folder, such as editor or ai, or an extension id), overriding Log Level: { "ai": "trace" }.</source>
+            <translation>Un niveau pour certains modules (le dossier source, comme editor ou ai, ou l'id d'une extension), prioritaire sur le Niveau de journalisation : { "ai": "trace" }.</translation>
+        </message>
+        <message>
+            <source>Log File Format</source>
+            <translation>Format des fichiers journaux</translation>
+        </message>
+        <message>
+            <source>Text (.log) to read in any editor, JSON Lines (.jsonl) for the Log Center and tools, or both. The Log Center reads only .jsonl.</source>
+            <translation>Texte (.log) à lire dans n'importe quel éditeur, JSON Lines (.jsonl) pour le Log Center et les outils, ou les deux. Le Log Center ne lit que .jsonl.</translation>
+        </message>
+        <message>
+            <source>Text and JSON Lines</source>
+            <translation>Texte et JSON Lines</translation>
+        </message>
+        <message>
+            <source>Text only</source>
+            <translation>Texte uniquement</translation>
+        </message>
+        <message>
+            <source>JSON Lines only</source>
+            <translation>JSON Lines uniquement</translation>
+        </message>
+        <message>
+            <source>How times appear in .log files: iso (local time with offset), utc, local, or a pattern such as yyyy-MM-dd HH:mm:ss.zzz.</source>
+            <translation>Affichage des heures dans les fichiers .log : iso (heure locale avec décalage), utc, local, ou un modèle comme yyyy-MM-dd HH:mm:ss.zzz.</translation>
+        </message>
+        <message>
+            <source>Files per Category</source>
+            <translation>Fichiers par catégorie</translation>
+        </message>
+        <message>
+            <source>Also write each category's events to categories/&lt;category&gt;/&lt;date&gt;.log (general log only).</source>
+            <translation>Écrire aussi les événements de chaque catégorie dans categories/&lt;catégorie&gt;/&lt;date&gt;.log (journal général uniquement).</translation>
+        </message>
+        <message>
+            <source>Files per Project</source>
+            <translation>Fichiers par projet</translation>
+        </message>
+        <message>
+            <source>Also write each project's and workspace's events to projects/ and workspaces/ (general log only).</source>
+            <translation>Écrire aussi les événements de chaque projet et espace de travail dans projects/ et workspaces/ (journal général uniquement).</translation>
+        </message>
+        <message>
+            <source>Largest Log File (MB)</source>
+            <translation>Plus grand fichier journal (Mo)</translation>
+        </message>
+        <message>
+            <source>A log file this big is closed and a new part started.</source>
+            <translation>Un fichier journal de cette taille est fermé et une nouvelle partie commence.</translation>
+        </message>
+        <message>
+            <source>Logs Folder Limit (MB)</source>
+            <translation>Limite du dossier des journaux (Mo)</translation>
+        </message>
+        <message>
+            <source>When the logs folder grows past this, the oldest finished logs are removed.</source>
+            <translation>Quand le dossier des journaux dépasse cette taille, les plus anciens journaux terminés sont supprimés.</translation>
+        </message>
+        <message>
+            <source>Keep Logs (Days)</source>
+            <translation>Conserver les journaux (jours)</translation>
+        </message>
+        <message>
+            <source>Finished logs older than this are removed.</source>
+            <translation>Les journaux terminés plus anciens que cela sont supprimés.</translation>
+        </message>
+        <message>
+            <source>Compress Old Logs</source>
+            <translation>Compresser les anciens journaux</translation>
+        </message>
+        <message>
+            <source>Finished sessions are packed into .zip archives (the private log's archives encrypted).</source>
+            <translation>Les sessions terminées sont regroupées dans des archives .zip (celles du journal privé chiffrées).</translation>
+        </message>
+        <message>
+            <source>Clean Up Automatically</source>
+            <translation>Nettoyer automatiquement</translation>
+        </message>
+        <message>
+            <source>Remove logs past Keep Logs and Logs Folder Limit in the background. Off: only Log Center › Clean Up removes them.</source>
+            <translation>Supprimer en arrière-plan les journaux au-delà de Conserver les journaux et de Limite du dossier des journaux. Désactivé : seul Log Center › Nettoyer les supprime.</translation>
+        </message>
+        <message>
+            <source>Write Interval (ms)</source>
+            <translation>Intervalle d'écriture (ms)</translation>
+        </message>
+        <message>
+            <source>How often waiting events are written to disk. Errors are written at once.</source>
+            <translation>Fréquence d'écriture sur le disque des événements en attente. Les erreurs sont écrites immédiatement.</translation>
+        </message>
+        <message>
+            <source>Queue Size (Events)</source>
+            <translation>Taille de la file (événements)</translation>
+        </message>
+        <message>
+            <source>Events that can wait for the writer. When more arrive, Trace, Debug and Verbose events are dropped first (the Log Center counts them).</source>
+            <translation>Événements qui peuvent attendre l'écriture. S'il en arrive davantage, les événements Trace, Débogage et Détaillé sont abandonnés en premier (le Log Center les compte).</translation>
+        </message>
+        <message>
+            <source>Events in Memory</source>
+            <translation>Événements en mémoire</translation>
+        </message>
+        <message>
+            <source>Events of this session the Log Center keeps in memory for the live view. Older ones are read from the files.</source>
+            <translation>Événements de cette session que le Log Center garde en mémoire pour la vue en direct. Les plus anciens sont lus depuis les fichiers.</translation>
+        </message>
+        <message>
+            <source>Extra Masking Rules</source>
+            <translation>Règles de masquage supplémentaires</translation>
+        </message>
+        <message>
+            <source>Regular expressions; every match is replaced by *** in the general log, e.g. a customer code pattern.</source>
+            <translation>Expressions régulières ; chaque correspondance est remplacée par *** dans le journal général, p. ex. un format de code client.</translation>
+        </message>
+        <message>
+            <source>Detailed Diagnostics</source>
+            <translation>Diagnostic détaillé</translation>
+        </message>
+        <message>
+            <source>Record memory and CPU use every 30 seconds and a stack trace with every error. For finding a problem; writes more.</source>
+            <translation>Enregistrer l'utilisation de la mémoire et du CPU toutes les 30 secondes et une trace de pile avec chaque erreur. Pour trouver un problème ; écrit davantage.</translation>
+        </message>
+        <message>
+            <source>Copy to Standard Error</source>
+            <translation>Copier vers la sortie d'erreur standard</translation>
+        </message>
+        <message>
+            <source>Also print each event to standard error (when RYTE is started from a terminal).</source>
+            <translation>Afficher aussi chaque événement sur la sortie d'erreur standard (quand RYTE est lancé depuis un terminal).</translation>
+        </message>
+        <message>
+            <source>Log Center: Follow New Events</source>
+            <translation>Log Center : suivre les nouveaux événements</translation>
+        </message>
+        <message>
+            <source>The live view scrolls to new events while it is at the bottom.</source>
+            <translation>La vue en direct défile vers les nouveaux événements tant qu'elle est en bas.</translation>
+        </message>
+        <message>
+            <source>Log Center: Source Column</source>
+            <translation>Log Center : colonne source</translation>
+        </message>
+        <message>
+            <source>Show the source file and line of each event in the list.</source>
+            <translation>Afficher le fichier source et la ligne de chaque événement dans la liste.</translation>
+        </message>
+        <message>
+            <source>Log Center: Color by Level</source>
+            <translation>Log Center : couleur par niveau</translation>
+        </message>
+        <message>
+            <source>Warnings, errors and worse are colored in the list.</source>
+            <translation>Les avertissements, les erreurs et pire sont colorés dans la liste.</translation>
         </message>
     </context>
     <context>

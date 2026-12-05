@@ -3423,7 +3423,7 @@ Macros: %8</source>
         </message>
         <message>
             <source>untitled</source>
-            <translation>без имени</translation>
+            <translation>безымянный</translation>
         </message>
         <message>
             <source>unsaved changes</source>
@@ -3802,6 +3802,266 @@ Macros: %8</source>
         <message>
             <source>Time the registry, the screen scan and the help, and show where the log and macros are</source>
             <translation>Измеряет время реестра, просмотра экрана и справки и показывает, где журнал и макросы</translation>
+        </message>
+        <message>
+            <source>Open the Log Center with this session's live log</source>
+            <translation>Открыть Log Center с живым журналом этого сеанса</translation>
+        </message>
+        <message>
+            <source>Close the Log Center (logging goes on)</source>
+            <translation>Закрыть Log Center (журнал продолжает вестись)</translation>
+        </message>
+        <message>
+            <source>Pause the live view (events are still recorded)</source>
+            <translation>Приостановить живой просмотр (события по-прежнему записываются)</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.RESUME</source>
+            <translation>COMMAND.LOG.RESUME</translation>
+        </message>
+        <message>
+            <source>Resume the live view, catching up on what came in</source>
+            <translation>Возобновить живой просмотр и показать пришедшее за это время</translation>
+        </message>
+        <message>
+            <source>Empty the live view (the log files keep everything)</source>
+            <translation>Очистить живой просмотр (в файлах журнала всё остаётся)</translation>
+        </message>
+        <message>
+            <source>Search the log shown: text, or a regular expression</source>
+            <translation>Поиск в показанном журнале: текст или регулярное выражение</translation>
+        </message>
+        <message>
+            <source>%1 of %2 events</source>
+            <translation>%1 из %2 событий</translation>
+        </message>
+        <message>
+            <source>Filter the log shown by level, categories and time; RESET shows everything</source>
+            <translation>Фильтровать показанный журнал по уровню, категориям и времени; RESET показывает всё</translation>
+        </message>
+        <message>
+            <source>Show events from a level up, or with FILES, record from that level up</source>
+            <translation>Показывать события от уровня и выше или с FILES записывать от этого уровня и выше</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.LEVEL with the level it showed before</source>
+            <translation>COMMAND.LOG.LEVEL с уровнем, который показывался раньше</translation>
+        </message>
+        <message>
+            <source>Recorded from %1 up</source>
+            <translation>Записывается от %1 и выше</translation>
+        </message>
+        <message>
+            <source>Recorded from %1 up (was %2)</source>
+            <translation>Записывается от %1 и выше (было %2)</translation>
+        </message>
+        <message>
+            <source>List categories, show only some, or mute and unmute one in the files</source>
+            <translation>Перечислить категории, показать только некоторые или отключить и снова включить одну в файлах</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.CATEGORY with UNMUTE or MUTE</source>
+            <translation>COMMAND.LOG.CATEGORY с UNMUTE или MUTE</translation>
+        </message>
+        <message>
+            <source>muted</source>
+            <translation>отключена</translation>
+        </message>
+        <message>
+            <source>No category %1 (COMMAND.LOG.CATEGORY lists them)</source>
+            <translation>Нет категории %1 (COMMAND.LOG.CATEGORY перечисляет их)</translation>
+        </message>
+        <message>
+            <source>No category is muted</source>
+            <translation>Нет отключённых категорий</translation>
+        </message>
+        <message>
+            <source>Muted: %1</source>
+            <translation>Отключены: %1</translation>
+        </message>
+        <message>
+            <source>Show the private full log (asks for consent the first time)</source>
+            <translation>Показать личный полный журнал (в первый раз спрашивает согласие)</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.GENERAL.OPEN</source>
+            <translation>COMMAND.LOG.GENERAL.OPEN</translation>
+        </message>
+        <message>
+            <source>Showing the private log.</source>
+            <translation>Показан личный журнал.</translation>
+        </message>
+        <message>
+            <source>The private log stays off.</source>
+            <translation>Личный журнал остаётся выключенным.</translation>
+        </message>
+        <message>
+            <source>Asking for consent to the private log…</source>
+            <translation>Запрашивается согласие на личный журнал…</translation>
+        </message>
+        <message>
+            <source>Show the general (de-identified) log</source>
+            <translation>Показать общий (обезличенный) журнал</translation>
+        </message>
+        <message>
+            <source>Compare an event in the private and general logs (by default the selected one)</source>
+            <translation>Сравнить событие в личном и общем журналах (по умолчанию выбранное)</translation>
+        </message>
+        <message>
+            <source>Open a log file (.jsonl or archive) in the Log Center, or with no path the current log in an editor</source>
+            <translation>Открыть файл журнала (.jsonl или архив) в Log Center, а без пути — текущий журнал в редакторе</translation>
+        </message>
+        <message>
+            <source>No log file yet: %1</source>
+            <translation>Файла журнала пока нет: %1</translation>
+        </message>
+        <message>
+            <source>Show the logs folder in the file manager</source>
+            <translation>Показать папку журналов в файловом менеджере</translation>
+        </message>
+        <message>
+            <source>Write every waiting event to the log files now</source>
+            <translation>Записать все ожидающие события в файлы журнала сейчас</translation>
+        </message>
+        <message>
+            <source>The log files are up to date.</source>
+            <translation>Файлы журнала актуальны.</translation>
+        </message>
+        <message>
+            <source>Start a new log file (the current one moves to sessions/)</source>
+            <translation>Начать новый файл журнала (текущий перемещается в sessions/)</translation>
+        </message>
+        <message>
+            <source>Log files are off.</source>
+            <translation>Файлы журнала выключены.</translation>
+        </message>
+        <message>
+            <source>A new log file was started.</source>
+            <translation>Начат новый файл журнала.</translation>
+        </message>
+        <message>
+            <source>Compress finished sessions' logs into archives/ (private ones encrypted)</source>
+            <translation>Сжать журналы завершённых сеансов в archives/ (личные — с шифрованием)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files compressed.</source>
+            <translation>
+                <numerusform>Сжат %n файл журнала.</numerusform>
+                <numerusform>Сжато %n файла журнала.</numerusform>
+                <numerusform>Сжато %n файлов журнала.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>List the sessions with logs, newest first</source>
+            <translation>Перечислить сеансы с журналами, новые первыми</translation>
+        </message>
+        <message>
+            <source>this session</source>
+            <translation>этот сеанс</translation>
+        </message>
+        <message>
+            <source>ended without quitting</source>
+            <translation>завершён без выхода</translation>
+        </message>
+        <message>
+            <source>archived</source>
+            <translation>в архиве</translation>
+        </message>
+        <message>
+            <source>private log</source>
+            <translation>личный журнал</translation>
+        </message>
+        <message>
+            <source>No logs yet</source>
+            <translation>Журналов пока нет</translation>
+        </message>
+        <message>
+            <source>Open a session's log: an id from LOG.SESSION.LIST, LIVE, CURRENT or PREVIOUS</source>
+            <translation>Открыть журнал сеанса: id из LOG.SESSION.LIST, LIVE, CURRENT или PREVIOUS</translation>
+        </message>
+        <message>
+            <source>No earlier session has logs</source>
+            <translation>Ни у одного предыдущего сеанса нет журналов</translation>
+        </message>
+        <message>
+            <source>Open a log archive (.zip), by default the newest one</source>
+            <translation>Открыть архив журналов (.zip), по умолчанию самый новый</translation>
+        </message>
+        <message>
+            <source>No archived logs yet (COMMAND.LOG.FILE.COMPRESS makes them)</source>
+            <translation>Архивных журналов пока нет (их создаёт COMMAND.LOG.FILE.COMPRESS)</translation>
+        </message>
+        <message>
+            <source>Remove logs past the retention period and size limit; ALL removes every finished session's</source>
+            <translation>Удалить журналы сверх срока хранения и предела размера; ALL удаляет журналы всех завершённых сеансов</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files removed.</source>
+            <translation>
+                <numerusform>Удалён %n файл журнала.</numerusform>
+                <numerusform>Удалено %n файла журнала.</numerusform>
+                <numerusform>Удалено %n файлов журнала.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Open a crash report (1 = the newest) or list them with LIST</source>
+            <translation>Открыть отчёт о сбое (1 = самый новый) или перечислить их с LIST</translation>
+        </message>
+        <message>
+            <source>No crash reports. RYTE hasn't crashed or been stopped without quitting.</source>
+            <translation>Отчётов о сбоях нет. RYTE не падал и не останавливался без выхода.</translation>
+        </message>
+        <message>
+            <source>Crash</source>
+            <translation>Сбой</translation>
+        </message>
+        <message>
+            <source>Ended without quitting</source>
+            <translation>Завершён без выхода</translation>
+        </message>
+        <message numerus="yes">
+            <source>There are %n crash reports.</source>
+            <translation>
+                <numerusform>Есть %n отчёт о сбое.</numerusform>
+                <numerusform>Есть %n отчёта о сбоях.</numerusform>
+                <numerusform>Есть %n отчётов о сбоях.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Write a diagnostics report (system, RYTE, logging health) and open it</source>
+            <translation>Записать диагностический отчёт (система, RYTE, состояние журнала) и открыть его</translation>
+        </message>
+        <message>
+            <source>Couldn't write the report: %1</source>
+            <translation>Не удалось записать отчёт: %1</translation>
+        </message>
+        <message>
+            <source>Show statistics of the events the filters keep</source>
+            <translation>Показать статистику событий, прошедших фильтры</translation>
+        </message>
+        <message>
+            <source>Export the events the filters keep: txt, log, jsonl, json, csv, html or zip</source>
+            <translation>Экспортировать события, прошедшие фильтры: txt, log, jsonl, json, csv, html или zip</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n events exported to %1</source>
+            <translation>
+                <numerusform>%n событие экспортировано в %1</numerusform>
+                <numerusform>%n события экспортировано в %1</numerusform>
+                <numerusform>%n событий экспортировано в %1</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>This is the private log: it has your user name, paths and project names.</source>
+            <translation>Это личный журнал: в нём есть ваше имя пользователя, пути и названия проектов.</translation>
+        </message>
+        <message>
+            <source>Open the logging settings</source>
+            <translation>Открыть настройки журнала</translation>
+        </message>
+        <message>
+            <source>List the LOG commands</source>
+            <translation>Перечислить команды LOG</translation>
         </message>
     </context>
     <context>
@@ -6033,6 +6293,21 @@ Macros: %8</source>
         <message>
             <source>The extension host stopped responding (an extension may be stuck in a loop); restarting it.</source>
             <translation>Хост расширений перестал отвечать (возможно, расширение зациклилось); перезапуск.</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionLog</name>
+        <message>
+            <source>"%1" isn't a valid category name (letters, digits, . _ -)</source>
+            <translation>«%1» — недопустимое имя категории (буквы, цифры, . _ -)</translation>
+        </message>
+        <message>
+            <source>The category "%1" is taken or isn't a valid name (letters, digits, . _ -, up to 64)</source>
+            <translation>Категория «%1» уже занята или имеет недопустимое имя (буквы, цифры, . _ -, до 64)</translation>
+        </message>
+        <message>
+            <source>Unknown log request %1</source>
+            <translation>Неизвестный запрос журнала %1</translation>
         </message>
     </context>
     <context>
@@ -8529,6 +8804,840 @@ Decimal: %3</source>
         <message>
             <source>Extensions</source>
             <translation>Расширения</translation>
+        </message>
+    </context>
+    <context>
+        <name>Log</name>
+        <message>
+            <source>Trace</source>
+            <translation>Трассировка</translation>
+        </message>
+        <message>
+            <source>Debug</source>
+            <translation>Отладка</translation>
+        </message>
+        <message>
+            <source>Verbose</source>
+            <translation>Подробно</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>Сведения</translation>
+        </message>
+        <message>
+            <source>Notice</source>
+            <translation>Уведомление</translation>
+        </message>
+        <message>
+            <source>Warning</source>
+            <translation>Предупреждение</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>Ошибка</translation>
+        </message>
+        <message>
+            <source>Critical</source>
+            <translation>Критическая</translation>
+        </message>
+        <message>
+            <source>Fatal</source>
+            <translation>Фатальная</translation>
+        </message>
+        <message>
+            <source>The operating system and the process</source>
+            <translation>Операционная система и процесс</translation>
+        </message>
+        <message>
+            <source>RYTE's core services</source>
+            <translation>Основные службы RYTE</translation>
+        </message>
+        <message>
+            <source>Starting RYTE</source>
+            <translation>Запуск RYTE</translation>
+        </message>
+        <message>
+            <source>Quitting RYTE</source>
+            <translation>Завершение RYTE</translation>
+        </message>
+        <message>
+            <source>The debugger and debug sessions</source>
+            <translation>Отладчик и сеансы отладки</translation>
+        </message>
+        <message>
+            <source>Errors without a better category</source>
+            <translation>Ошибки без более подходящей категории</translation>
+        </message>
+        <message>
+            <source>Crashes and abnormal exits</source>
+            <translation>Сбои и аварийные завершения</translation>
+        </message>
+        <message>
+            <source>Builds and tasks</source>
+            <translation>Сборки и задачи</translation>
+        </message>
+        <message>
+            <source>Compilers and their output</source>
+            <translation>Компиляторы и их вывод</translation>
+        </message>
+        <message>
+            <source>Running programs, games and apps</source>
+            <translation>Запуск программ, игр и приложений</translation>
+        </message>
+        <message>
+            <source>Windows, widgets and Qt messages</source>
+            <translation>Окна, виджеты и сообщения Qt</translation>
+        </message>
+        <message>
+            <source>Menu commands and the command console</source>
+            <translation>Команды меню и командная консоль</translation>
+        </message>
+        <message>
+            <source>Built-in add-ons</source>
+            <translation>Встроенные дополнения</translation>
+        </message>
+        <message>
+            <source>Extensions and the extension host</source>
+            <translation>Расширения и хост расширений</translation>
+        </message>
+        <message>
+            <source>Network requests</source>
+            <translation>Сетевые запросы</translation>
+        </message>
+        <message>
+            <source>Timings and samples</source>
+            <translation>Замеры времени и выборки</translation>
+        </message>
+        <message>
+            <source>Memory use</source>
+            <translation>Использование памяти</translation>
+        </message>
+        <message>
+            <source>Processor use</source>
+            <translation>Загрузка процессора</translation>
+        </message>
+        <message>
+            <source>Graphics and the GPU</source>
+            <translation>Графика и GPU</translation>
+        </message>
+        <message>
+            <source>Files and folders</source>
+            <translation>Файлы и папки</translation>
+        </message>
+        <message>
+            <source>Workspaces and Studios</source>
+            <translation>Рабочие области и Studio</translation>
+        </message>
+        <message>
+            <source>Projects (.ryproj)</source>
+            <translation>Проекты (.ryproj)</translation>
+        </message>
+        <message>
+            <source>Sharing and Git</source>
+            <translation>Совместная работа и Git</translation>
+        </message>
+        <message>
+            <source>Backups, snapshots and recovery</source>
+            <translation>Резервные копии, снимки и восстановление</translation>
+        </message>
+        <message>
+            <source>The AI chat and AI tools</source>
+            <translation>ИИ-чат и инструменты ИИ</translation>
+        </message>
+        <message>
+            <source>Permissions and security checks</source>
+            <translation>Разрешения и проверки безопасности</translation>
+        </message>
+        <message>
+            <source>Signing in and keys</source>
+            <translation>Вход и ключи</translation>
+        </message>
+        <message>
+            <source>Databases</source>
+            <translation>Базы данных</translation>
+        </message>
+        <message>
+            <source>Settings</source>
+            <translation>Параметры</translation>
+        </message>
+        <message>
+            <source>The terminal</source>
+            <translation>Терминал</translation>
+        </message>
+        <message>
+            <source>Programs RYTE starts</source>
+            <translation>Программы, запускаемые RYTE</translation>
+        </message>
+        <message>
+            <source>Background work</source>
+            <translation>Фоновая работа</translation>
+        </message>
+        <message>
+            <source>Drawing and previews</source>
+            <translation>Отрисовка и предпросмотр</translation>
+        </message>
+        <message>
+            <source>Keyboard, mouse and input methods</source>
+            <translation>Клавиатура, мышь и методы ввода</translation>
+        </message>
+        <message>
+            <source>Sound</source>
+            <translation>Звук</translation>
+        </message>
+        <message>
+            <source>Video</source>
+            <translation>Видео</translation>
+        </message>
+        <message>
+            <source>Exporting files</source>
+            <translation>Экспорт файлов</translation>
+        </message>
+        <message>
+            <source>Importing files</source>
+            <translation>Импорт файлов</translation>
+        </message>
+        <message>
+            <source>The Log Center itself</source>
+            <translation>Сам Log Center</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogCenter</name>
+        <message>
+            <source>Copy</source>
+            <translation>Копировать</translation>
+        </message>
+        <message>
+            <source>Copy as JSON</source>
+            <translation>Копировать как JSON</translation>
+        </message>
+        <message>
+            <source>Bookmark</source>
+            <translation>Закладка</translation>
+        </message>
+        <message>
+            <source>Open Source</source>
+            <translation>Открыть исходный код</translation>
+        </message>
+        <message>
+            <source>Compare Private and General</source>
+            <translation>Сравнить личный и общий</translation>
+        </message>
+        <message>
+            <source>Event #%1 isn't in the list (filters, or it was in another session).</source>
+            <translation>Событие №%1 не в списке (фильтры, или оно было в другом сеансе).</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Пауза</translation>
+        </message>
+        <message>
+            <source>Pause or resume the live view</source>
+            <translation>Приостановить или возобновить живой просмотр</translation>
+        </message>
+        <message>
+            <source>Clear the live view (the log files keep everything)</source>
+            <translation>Очистить живой просмотр (в файлах журнала всё остаётся)</translation>
+        </message>
+        <message>
+            <source>This session live, or an earlier session</source>
+            <translation>Этот сеанс в реальном времени или более ранний сеанс</translation>
+        </message>
+        <message>
+            <source>General</source>
+            <translation>Общий</translation>
+        </message>
+        <message>
+            <source>The general log: user name, paths, addresses and project names masked</source>
+            <translation>Общий журнал: имя пользователя, пути, адреса и названия проектов скрыты</translation>
+        </message>
+        <message>
+            <source>Private</source>
+            <translation>Личный</translation>
+        </message>
+        <message>
+            <source>The private log: everything, on this computer only</source>
+            <translation>Личный журнал: всё, только на этом компьютере</translation>
+        </message>
+        <message>
+            <source>Statistics</source>
+            <translation>Статистика</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Экспорт…</translation>
+        </message>
+        <message>
+            <source>Save the events the filters keep as a file to share</source>
+            <translation>Сохранить события, прошедшие фильтры, в файл, чтобы поделиться</translation>
+        </message>
+        <message>
+            <source>Open the logs folder</source>
+            <translation>Открыть папку журналов</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>Ещё</translation>
+        </message>
+        <message>
+            <source>This session (live)</source>
+            <translation>Этот сеанс (в реальном времени)</translation>
+        </message>
+        <message>
+            <source>This session (all files)</source>
+            <translation>Этот сеанс (все файлы)</translation>
+        </message>
+        <message>
+            <source>ended without quitting</source>
+            <translation>завершён без выхода</translation>
+        </message>
+        <message>
+            <source>archived</source>
+            <translation>в архиве</translation>
+        </message>
+        <message>
+            <source>Session %1 has no private log (it was off then).</source>
+            <translation>У сеанса %1 нет личного журнала (тогда он был выключен).</translation>
+        </message>
+        <message>
+            <source>No log files for session %1.</source>
+            <translation>Нет файлов журнала для сеанса %1.</translation>
+        </message>
+        <message>
+            <source>%1 doesn't exist.</source>
+            <translation>%1 не существует.</translation>
+        </message>
+        <message>
+            <source>Reading %1…</source>
+            <translation>Чтение %1…</translation>
+        </message>
+        <message>
+            <source>Resume</source>
+            <translation>Возобновить</translation>
+        </message>
+        <message>
+            <source>Regular expression: %1</source>
+            <translation>Регулярное выражение: %1</translation>
+        </message>
+        <message>
+            <source>Filtering…</source>
+            <translation>Фильтрация…</translation>
+        </message>
+        <message>
+            <source>%1 events</source>
+            <translation>%1 событий</translation>
+        </message>
+        <message>
+            <source>%1 of %2 events</source>
+            <translation>%1 из %2 событий</translation>
+        </message>
+        <message>
+            <source>paused</source>
+            <translation>пауза</translation>
+        </message>
+        <message>
+            <source>live</source>
+            <translation>в реальном времени</translation>
+        </message>
+        <message>
+            <source>%1 dropped under load</source>
+            <translation>%1 отброшено под нагрузкой</translation>
+        </message>
+        <message>
+            <source>disk full: files paused</source>
+            <translation>диск заполнен: запись в файлы приостановлена</translation>
+        </message>
+        <message>
+            <source>writing to %1</source>
+            <translation>запись в %1</translation>
+        </message>
+        <message>
+            <source>private log</source>
+            <translation>личный журнал</translation>
+        </message>
+        <message>
+            <source>general log</source>
+            <translation>общий журнал</translation>
+        </message>
+        <message>
+            <source>Event #%1 isn't in the list.</source>
+            <translation>Событие №%1 не в списке.</translation>
+        </message>
+        <message>
+            <source>Select an event first.</source>
+            <translation>Сначала выберите событие.</translation>
+        </message>
+        <message>
+            <source>Event #%1 isn't in the other log (is the private log on?).</source>
+            <translation>События №%1 нет в другом журнале (включён ли личный журнал?).</translation>
+        </message>
+        <message>
+            <source>Log Center</source>
+            <translation>Log Center</translation>
+        </message>
+        <message>
+            <source>Private Full Log</source>
+            <translation>Личный полный журнал</translation>
+        </message>
+        <message>
+            <source>Keep a private log with everything RYTE records?</source>
+            <translation>Вести личный журнал со всем, что записывает RYTE?</translation>
+        </message>
+        <message>
+            <source>It contains your user name, full file paths, project and workspace names, system details, connection details, internal calls and full stack traces, and how sign-ins went (never passwords or keys: only their length and form).
+
+It stays on this computer, readable only by your account; older parts are archived encrypted with a key in the system keychain. Nothing is ever sent anywhere. You can turn it off again in Settings › Logging.</source>
+            <translation>В нём есть ваше имя пользователя, полные пути к файлам, названия проектов и рабочих областей, сведения о системе, данные подключений, внутренние вызовы и полные трассировки стека, а также результаты входа (никогда не пароли и не ключи: только их длина и вид).
+
+Он остаётся на этом компьютере и доступен для чтения только вашей учётной записи; старые части архивируются с шифрованием ключом из системной связки ключей. Ничего никуда не отправляется. Выключить его снова можно в Настройки › Журнал.</translation>
+        </message>
+        <message>
+            <source>Keep a Private Log</source>
+            <translation>Вести личный журнал</translation>
+        </message>
+        <message>
+            <source>RYTE log — %1</source>
+            <translation>Журнал RYTE — %1</translation>
+        </message>
+        <message>
+            <source>Export the Private Log</source>
+            <translation>Экспорт личного журнала</translation>
+        </message>
+        <message>
+            <source>The private log has your user name, paths, project names and more. Export it anyway? (The general log is safer to share.)</source>
+            <translation>В личном журнале есть ваше имя пользователя, пути, названия проектов и многое другое. Всё равно экспортировать? (Общим журналом делиться безопаснее.)</translation>
+        </message>
+        <message>
+            <source>Text (*.txt)</source>
+            <translation>Текст (*.txt)</translation>
+        </message>
+        <message>
+            <source>Log file (*.log)</source>
+            <translation>Файл журнала (*.log)</translation>
+        </message>
+        <message>
+            <source>JSON Lines (*.jsonl)</source>
+            <translation>JSON Lines (*.jsonl)</translation>
+        </message>
+        <message>
+            <source>JSON (*.json)</source>
+            <translation>JSON (*.json)</translation>
+        </message>
+        <message>
+            <source>CSV (*.csv)</source>
+            <translation>CSV (*.csv)</translation>
+        </message>
+        <message>
+            <source>Web page (*.html)</source>
+            <translation>Веб-страница (*.html)</translation>
+        </message>
+        <message>
+            <source>ZIP archive with a diagnostics report (*.zip)</source>
+            <translation>ZIP-архив с диагностическим отчётом (*.zip)</translation>
+        </message>
+        <message>
+            <source>Export Log</source>
+            <translation>Экспорт журнала</translation>
+        </message>
+        <message>
+            <source>Exporting…</source>
+            <translation>Экспорт…</translation>
+        </message>
+        <message numerus="yes">
+            <source>Exported %n events to %1</source>
+            <translation>
+                <numerusform>%n событие экспортировано в %1</numerusform>
+                <numerusform>%n события экспортировано в %1</numerusform>
+                <numerusform>%n событий экспортировано в %1</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Couldn't export: %1</source>
+            <translation>Не удалось экспортировать: %1</translation>
+        </message>
+        <message>
+            <source>Open Log File…</source>
+            <translation>Открыть файл журнала…</translation>
+        </message>
+        <message>
+            <source>Open Log File</source>
+            <translation>Открыть файл журнала</translation>
+        </message>
+        <message>
+            <source>RYTE logs (*.jsonl *.zip)</source>
+            <translation>Журналы RYTE (*.jsonl *.zip)</translation>
+        </message>
+        <message>
+            <source>Open Current Log in the Editor</source>
+            <translation>Открыть текущий журнал в редакторе</translation>
+        </message>
+        <message>
+            <source>Crash Reports…</source>
+            <translation>Отчёты о сбоях…</translation>
+        </message>
+        <message>
+            <source>Write Diagnostics Report</source>
+            <translation>Записать диагностический отчёт</translation>
+        </message>
+        <message>
+            <source>Write Waiting Events Now</source>
+            <translation>Записать ожидающие события сейчас</translation>
+        </message>
+        <message>
+            <source>The log files are up to date.</source>
+            <translation>Файлы журнала актуальны.</translation>
+        </message>
+        <message>
+            <source>Start a New Log File</source>
+            <translation>Начать новый файл журнала</translation>
+        </message>
+        <message>
+            <source>A new log file was started.</source>
+            <translation>Начат новый файл журнала.</translation>
+        </message>
+        <message>
+            <source>Log files are off.</source>
+            <translation>Файлы журнала выключены.</translation>
+        </message>
+        <message>
+            <source>Compress Finished Logs</source>
+            <translation>Сжать завершённые журналы</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files compressed.</source>
+            <translation>
+                <numerusform>Сжат %n файл журнала.</numerusform>
+                <numerusform>Сжато %n файла журнала.</numerusform>
+                <numerusform>Сжато %n файлов журнала.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Clean Up Old Logs…</source>
+            <translation>Очистить старые журналы…</translation>
+        </message>
+        <message>
+            <source>Clean Up Logs</source>
+            <translation>Очистка журналов</translation>
+        </message>
+        <message>
+            <source>Remove every finished session's logs, or only those past the retention period and size limit?</source>
+            <translation>Удалить журналы всех завершённых сеансов или только те, что превышают срок хранения и предел размера?</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files removed.</source>
+            <translation>
+                <numerusform>Удалён %n файл журнала.</numerusform>
+                <numerusform>Удалено %n файла журнала.</numerusform>
+                <numerusform>Удалено %n файлов журнала.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Check and Repair Logs</source>
+            <translation>Проверить и восстановить журналы</translation>
+        </message>
+        <message>
+            <source>Logging Settings</source>
+            <translation>Настройки журнала</translation>
+        </message>
+        <message>
+            <source>No crash reports. RYTE hasn't crashed or been stopped without quitting.</source>
+            <translation>Отчётов о сбоях нет. RYTE не падал и не останавливался без выхода.</translation>
+        </message>
+        <message>
+            <source>Crash</source>
+            <translation>Сбой</translation>
+        </message>
+        <message>
+            <source>Ended without quitting</source>
+            <translation>Завершён без выхода</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files checked.</source>
+            <translation>
+                <numerusform>Проверен %n файл журнала.</numerusform>
+                <numerusform>Проверено %n файла журнала.</numerusform>
+                <numerusform>Проверено %n файлов журнала.</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n damaged lines moved to .bad files.</source>
+            <translation>
+                <numerusform>%n повреждённая строка перемещена в файлы .bad.</numerusform>
+                <numerusform>%n повреждённые строки перемещены в файлы .bad.</numerusform>
+                <numerusform>%n повреждённых строк перемещено в файлы .bad.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Changed since written: %1</source>
+            <translation>Изменено после записи: %1</translation>
+        </message>
+        <message>
+            <source>Couldn't write the report: %1</source>
+            <translation>Не удалось записать отчёт: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogDetailView</name>
+        <message>
+            <source>Details</source>
+            <translation>Подробности</translation>
+        </message>
+        <message>
+            <source>Field</source>
+            <translation>Поле</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>Значение</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Данные</translation>
+        </message>
+        <message>
+            <source>Stack Trace</source>
+            <translation>Трассировка стека</translation>
+        </message>
+        <message>
+            <source>Related</source>
+            <translation>Связанные</translation>
+        </message>
+        <message>
+            <source>Private Log</source>
+            <translation>Личный журнал</translation>
+        </message>
+        <message>
+            <source>General Log</source>
+            <translation>Общий журнал</translation>
+        </message>
+        <message>
+            <source>Private ↔ General</source>
+            <translation>Личный ↔ Общий</translation>
+        </message>
+        <message>
+            <source>Select an event to see it here.</source>
+            <translation>Выберите событие, чтобы увидеть его здесь.</translation>
+        </message>
+        <message>
+            <source>Event</source>
+            <translation>Событие</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>Время</translation>
+        </message>
+        <message>
+            <source>Since start</source>
+            <translation>С момента запуска</translation>
+        </message>
+        <message>
+            <source>Session</source>
+            <translation>Сеанс</translation>
+        </message>
+        <message>
+            <source>Module</source>
+            <translation>Модуль</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>Project</source>
+            <translation>Проект</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>Рабочая область</translation>
+        </message>
+        <message>
+            <source>Process</source>
+            <translation>Процесс</translation>
+        </message>
+        <message>
+            <source>Thread</source>
+            <translation>Поток</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>Источник</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>Функция</translation>
+        </message>
+        <message>
+            <source>Error code</source>
+            <translation>Код ошибки</translation>
+        </message>
+        <message>
+            <source>Trace</source>
+            <translation>Трассировка</translation>
+        </message>
+        <message>
+            <source>Span</source>
+            <translation>Span</translation>
+        </message>
+        <message>
+            <source>Parent span</source>
+            <translation>Родительский span</translation>
+        </message>
+        <message>
+            <source>Follows</source>
+            <translation>Следует за</translation>
+        </message>
+        <message>
+            <source>Data (%1)</source>
+            <translation>Данные (%1)</translation>
+        </message>
+        <message>
+            <source>Open %1 at line %2</source>
+            <translation>Открыть %1 на строке %2</translation>
+        </message>
+        <message>
+            <source>Stack Trace (%1)</source>
+            <translation>Трассировка стека (%1)</translation>
+        </message>
+        <message>
+            <source>Related (%1)</source>
+            <translation>Связанные (%1)</translation>
+        </message>
+        <message>
+            <source>The same event in the other log isn't available (the private log is off, or this event isn't in it).</source>
+            <translation>То же событие в другом журнале недоступно (личный журнал выключен или этого события в нём нет).</translation>
+        </message>
+        <message>
+            <source>Event #%1 in both logs. Marked rows are masked or removed in the general log.</source>
+            <translation>Событие №%1 в обоих журналах. Отмеченные строки в общем журнале скрыты или удалены.</translation>
+        </message>
+        <message>
+            <source>Message</source>
+            <translation>Сообщение</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogFilterBar</name>
+        <message>
+            <source>Levels</source>
+            <translation>Уровни</translation>
+        </message>
+        <message>
+            <source>Warnings and Worse</source>
+            <translation>Предупреждения и хуже</translation>
+        </message>
+        <message>
+            <source>All Levels</source>
+            <translation>Все уровни</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>All Studios</source>
+            <translation>Все Studio</translation>
+        </message>
+        <message>
+            <source>Project</source>
+            <translation>Проект</translation>
+        </message>
+        <message>
+            <source>All Projects</source>
+            <translation>Все проекты</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>С</translation>
+        </message>
+        <message>
+            <source>to</source>
+            <translation>по</translation>
+        </message>
+        <message>
+            <source>Search messages, data, stack traces…</source>
+            <translation>Поиск в сообщениях, данных, трассировках стека…</translation>
+        </message>
+        <message>
+            <source>Regular Expression</source>
+            <translation>Регулярное выражение</translation>
+        </message>
+        <message>
+            <source>Match Case</source>
+            <translation>С учётом регистра</translation>
+        </message>
+        <message>
+            <source>Bookmarked Only</source>
+            <translation>Только закладки</translation>
+        </message>
+        <message>
+            <source>All Categories</source>
+            <translation>Все категории</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n Categories</source>
+            <translation>
+                <numerusform>%n категория</numerusform>
+                <numerusform>%n категории</numerusform>
+                <numerusform>%n категорий</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>LogStatsView</name>
+        <message>
+            <source>%1 events</source>
+            <translation>%1 событий</translation>
+        </message>
+        <message>
+            <source>Categories</source>
+            <translation>Категории</translation>
+        </message>
+        <message>
+            <source>Warnings and worse by module</source>
+            <translation>Предупреждения и хуже по модулям</translation>
+        </message>
+        <message>
+            <source>Counting…</source>
+            <translation>Подсчёт…</translation>
+        </message>
+        <message>
+            <source>No events to count.</source>
+            <translation>Нет событий для подсчёта.</translation>
+        </message>
+        <message>
+            <source>Events per minute</source>
+            <translation>Событий в минуту</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogTableModel</name>
+        <message>
+            <source>Time</source>
+            <translation>Время</translation>
+        </message>
+        <message>
+            <source>Category</source>
+            <translation>Категория</translation>
+        </message>
+        <message>
+            <source>Module</source>
+            <translation>Модуль</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>Message</source>
+            <translation>Сообщение</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>Источник</translation>
+        </message>
+        <message>
+            <source>Severity</source>
+            <translation>Важность</translation>
         </message>
     </context>
     <context>
@@ -16756,6 +17865,26 @@ Max: %4</source>
             <source>Command Help</source>
             <translation>Справка по командам</translation>
         </message>
+        <message>
+            <source>binary</source>
+            <translation>двоичный</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>Нет изменений</translation>
+        </message>
+        <message>
+            <source>Switch Branch…</source>
+            <translation>Переключить ветку…</translation>
+        </message>
+        <message>
+            <source>%1 isn't in the open workspace.</source>
+            <translation>%1 нет в открытой рабочей области.</translation>
+        </message>
+        <message>
+            <source>Workspace: Log Center</source>
+            <translation>Рабочая область: Log Center</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -18091,10 +19220,6 @@ Max: %4</source>
         <message>
             <source>%1 took too long</source>
             <translation>%1 выполнялся слишком долго</translation>
-        </message>
-        <message>
-            <source>Could not copy %1</source>
-            <translation>Не удалось скопировать %1</translation>
         </message>
         <message>
             <source>Could not create the link in /usr/bin</source>
@@ -19513,6 +20638,13 @@ Requires %1</source>
         <message>
             <source>Could not create a pseudo terminal: %1</source>
             <translation>Не удалось создать псевдотерминал: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>QFile</name>
+        <message>
+            <source>Could not copy %1</source>
+            <translation>Не удалось скопировать %1</translation>
         </message>
     </context>
     <context>
@@ -27582,6 +28714,246 @@ Add puts new ones in; Play Game tries it.</source>
         <message>
             <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Every format is read inside RYTE.</source>
             <translation>Звуковые файлы (WAV, MP3, FLAC, OGG…) открываются в редакторе волны и спектра. Выкл.: в простом проигрывателе. Все форматы читаются внутри RYTE.</translation>
+        </message>
+        <message>
+            <source>Logging</source>
+            <translation>Журнал</translation>
+        </message>
+        <message>
+            <source>Save Log Files</source>
+            <translation>Сохранять файлы журнала</translation>
+        </message>
+        <message>
+            <source>Write RYTE's log to files in the logs folder. Off: the Log Center still shows this session's events, nothing is written. Logs never leave this computer unless you export them.</source>
+            <translation>Записывать журнал RYTE в файлы в папке журналов. Выкл.: Log Center по-прежнему показывает события этого сеанса, но ничего не записывается. Журналы никогда не покидают этот компьютер, если вы сами их не экспортируете.</translation>
+        </message>
+        <message>
+            <source>Logs Folder</source>
+            <translation>Папка журналов</translation>
+        </message>
+        <message>
+            <source>Where log files go. Empty: the logs folder in RYTE's data folder (Log Center › Open Folder shows it).</source>
+            <translation>Куда записываются файлы журнала. Пусто: папка logs в папке данных RYTE (Log Center › Открыть папку показывает её).</translation>
+        </message>
+        <message>
+            <source>Log Level</source>
+            <translation>Уровень журнала</translation>
+        </message>
+        <message>
+            <source>Events below this level are not recorded. Lower levels (Debug, Trace) help find problems but write much more.</source>
+            <translation>События ниже этого уровня не записываются. Низкие уровни (Отладка, Трассировка) помогают искать проблемы, но пишут гораздо больше.</translation>
+        </message>
+        <message>
+            <source>Trace</source>
+            <translation>Трассировка</translation>
+        </message>
+        <message>
+            <source>Verbose</source>
+            <translation>Подробно</translation>
+        </message>
+        <message>
+            <source>Notice</source>
+            <translation>Уведомление</translation>
+        </message>
+        <message>
+            <source>Critical</source>
+            <translation>Критическая</translation>
+        </message>
+        <message>
+            <source>Fatal</source>
+            <translation>Фатальная</translation>
+        </message>
+        <message>
+            <source>Private Full Log</source>
+            <translation>Личный полный журнал</translation>
+        </message>
+        <message>
+            <source>Also keep the private full log: user name, full paths, project names, connection details and full stack traces, readable only by your account. Old private logs are archived encrypted with a key in the system keychain. Turning it on from the Log Center asks for your consent first.</source>
+            <translation>Вести также личный полный журнал: имя пользователя, полные пути, названия проектов, данные подключений и полные трассировки стека; доступен для чтения только вашей учётной записи. Старые личные журналы архивируются с шифрованием ключом из системной связки ключей. При включении из Log Center сначала спрашивается ваше согласие.</translation>
+        </message>
+        <message>
+            <source>General Full Log</source>
+            <translation>Общий полный журнал</translation>
+        </message>
+        <message>
+            <source>Keep the general log: the same events with the user name, paths, IP addresses and project names masked and request contents removed, safe to share when you choose to.</source>
+            <translation>Вести общий журнал: те же события со скрытыми именем пользователя, путями, IP-адресами и названиями проектов и без содержимого запросов; им безопасно делиться, когда вы решите.</translation>
+        </message>
+        <message>
+            <source>Muted Categories</source>
+            <translation>Отключённые категории</translation>
+        </message>
+        <message>
+            <source>Categories whose events are not recorded (Critical and Fatal still are), e.g. Network, Input. Log Center › Categories lists them.</source>
+            <translation>Категории, события которых не записываются (Критическая и Фатальная записываются всё равно), например Network, Input. Log Center › Категории перечисляет их.</translation>
+        </message>
+        <message>
+            <source>Category Levels</source>
+            <translation>Уровни категорий</translation>
+        </message>
+        <message>
+            <source>A level for single categories, overriding Log Level: { "Network": "debug", "Input": "warning" }.</source>
+            <translation>Уровень для отдельных категорий вместо уровня журнала: { "Network": "debug", "Input": "warning" }.</translation>
+        </message>
+        <message>
+            <source>Module Levels</source>
+            <translation>Уровни модулей</translation>
+        </message>
+        <message>
+            <source>A level for single modules (the source folder, such as editor or ai, or an extension id), overriding Log Level: { "ai": "trace" }.</source>
+            <translation>Уровень для отдельных модулей (папка исходников, например editor или ai, либо id расширения) вместо уровня журнала: { "ai": "trace" }.</translation>
+        </message>
+        <message>
+            <source>Log File Format</source>
+            <translation>Формат файла журнала</translation>
+        </message>
+        <message>
+            <source>Text (.log) to read in any editor, JSON Lines (.jsonl) for the Log Center and tools, or both. The Log Center reads only .jsonl.</source>
+            <translation>Текст (.log) для чтения в любом редакторе, JSON Lines (.jsonl) для Log Center и инструментов, или оба. Log Center читает только .jsonl.</translation>
+        </message>
+        <message>
+            <source>Text and JSON Lines</source>
+            <translation>Текст и JSON Lines</translation>
+        </message>
+        <message>
+            <source>Text only</source>
+            <translation>Только текст</translation>
+        </message>
+        <message>
+            <source>JSON Lines only</source>
+            <translation>Только JSON Lines</translation>
+        </message>
+        <message>
+            <source>How times appear in .log files: iso (local time with offset), utc, local, or a pattern such as yyyy-MM-dd HH:mm:ss.zzz.</source>
+            <translation>Как время показывается в файлах .log: iso (местное время со смещением), utc, local или шаблон вроде yyyy-MM-dd HH:mm:ss.zzz.</translation>
+        </message>
+        <message>
+            <source>Files per Category</source>
+            <translation>Файлы по категориям</translation>
+        </message>
+        <message>
+            <source>Also write each category's events to categories/&lt;category&gt;/&lt;date&gt;.log (general log only).</source>
+            <translation>Также записывать события каждой категории в categories/&lt;категория&gt;/&lt;дата&gt;.log (только общий журнал).</translation>
+        </message>
+        <message>
+            <source>Files per Project</source>
+            <translation>Файлы по проектам</translation>
+        </message>
+        <message>
+            <source>Also write each project's and workspace's events to projects/ and workspaces/ (general log only).</source>
+            <translation>Также записывать события каждого проекта и рабочей области в projects/ и workspaces/ (только общий журнал).</translation>
+        </message>
+        <message>
+            <source>Largest Log File (MB)</source>
+            <translation>Наибольший файл журнала (МБ)</translation>
+        </message>
+        <message>
+            <source>A log file this big is closed and a new part started.</source>
+            <translation>Файл журнала такого размера закрывается и начинается новая часть.</translation>
+        </message>
+        <message>
+            <source>Logs Folder Limit (MB)</source>
+            <translation>Предел папки журналов (МБ)</translation>
+        </message>
+        <message>
+            <source>When the logs folder grows past this, the oldest finished logs are removed.</source>
+            <translation>Когда папка журналов становится больше, удаляются самые старые завершённые журналы.</translation>
+        </message>
+        <message>
+            <source>Keep Logs (Days)</source>
+            <translation>Хранить журналы (дней)</translation>
+        </message>
+        <message>
+            <source>Finished logs older than this are removed.</source>
+            <translation>Завершённые журналы старше этого удаляются.</translation>
+        </message>
+        <message>
+            <source>Compress Old Logs</source>
+            <translation>Сжимать старые журналы</translation>
+        </message>
+        <message>
+            <source>Finished sessions are packed into .zip archives (the private log's archives encrypted).</source>
+            <translation>Завершённые сеансы упаковываются в архивы .zip (архивы личного журнала шифруются).</translation>
+        </message>
+        <message>
+            <source>Clean Up Automatically</source>
+            <translation>Очищать автоматически</translation>
+        </message>
+        <message>
+            <source>Remove logs past Keep Logs and Logs Folder Limit in the background. Off: only Log Center › Clean Up removes them.</source>
+            <translation>Удалять в фоне журналы сверх «Хранить журналы» и «Предел папки журналов». Выкл.: удаляет только Log Center › Очистить.</translation>
+        </message>
+        <message>
+            <source>Write Interval (ms)</source>
+            <translation>Интервал записи (мс)</translation>
+        </message>
+        <message>
+            <source>How often waiting events are written to disk. Errors are written at once.</source>
+            <translation>Как часто ожидающие события записываются на диск. Ошибки записываются сразу.</translation>
+        </message>
+        <message>
+            <source>Queue Size (Events)</source>
+            <translation>Размер очереди (событий)</translation>
+        </message>
+        <message>
+            <source>Events that can wait for the writer. When more arrive, Trace, Debug and Verbose events are dropped first (the Log Center counts them).</source>
+            <translation>Сколько событий может ждать записи. Если приходит больше, первыми отбрасываются события трассировки, отладки и подробные (Log Center их считает).</translation>
+        </message>
+        <message>
+            <source>Events in Memory</source>
+            <translation>Событий в памяти</translation>
+        </message>
+        <message>
+            <source>Events of this session the Log Center keeps in memory for the live view. Older ones are read from the files.</source>
+            <translation>Сколько событий этого сеанса Log Center держит в памяти для живого просмотра. Более старые читаются из файлов.</translation>
+        </message>
+        <message>
+            <source>Extra Masking Rules</source>
+            <translation>Дополнительные правила скрытия</translation>
+        </message>
+        <message>
+            <source>Regular expressions; every match is replaced by *** in the general log, e.g. a customer code pattern.</source>
+            <translation>Регулярные выражения; каждое совпадение в общем журнале заменяется на ***, например шаблон кода клиента.</translation>
+        </message>
+        <message>
+            <source>Detailed Diagnostics</source>
+            <translation>Подробная диагностика</translation>
+        </message>
+        <message>
+            <source>Record memory and CPU use every 30 seconds and a stack trace with every error. For finding a problem; writes more.</source>
+            <translation>Записывать использование памяти и CPU каждые 30 секунд и трассировку стека при каждой ошибке. Для поиска проблемы; пишет больше.</translation>
+        </message>
+        <message>
+            <source>Copy to Standard Error</source>
+            <translation>Копировать в стандартный поток ошибок</translation>
+        </message>
+        <message>
+            <source>Also print each event to standard error (when RYTE is started from a terminal).</source>
+            <translation>Также выводить каждое событие в стандартный поток ошибок (когда RYTE запущен из терминала).</translation>
+        </message>
+        <message>
+            <source>Log Center: Follow New Events</source>
+            <translation>Log Center: следовать за новыми событиями</translation>
+        </message>
+        <message>
+            <source>The live view scrolls to new events while it is at the bottom.</source>
+            <translation>Живой просмотр прокручивается к новым событиям, пока находится в самом низу.</translation>
+        </message>
+        <message>
+            <source>Log Center: Source Column</source>
+            <translation>Log Center: столбец исходника</translation>
+        </message>
+        <message>
+            <source>Show the source file and line of each event in the list.</source>
+            <translation>Показывать в списке исходный файл и строку каждого события.</translation>
+        </message>
+        <message>
+            <source>Log Center: Color by Level</source>
+            <translation>Log Center: цвет по уровню</translation>
+        </message>
+        <message>
+            <source>Warnings, errors and worse are colored in the list.</source>
+            <translation>Предупреждения, ошибки и более серьёзные события выделяются цветом в списке.</translation>
         </message>
     </context>
     <context>

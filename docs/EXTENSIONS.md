@@ -144,6 +144,7 @@ RYTE --list-extensions
 | `env` | `language`(UI 언어), `clipboard`, `openExternal`(http, https, mailto), `machineId`, `shell` |
 | `l10n` | `t(메시지, …)` — `l10n/bundle.l10n.<언어>.json` |
 | `extensions` | `getExtension`, `all` |
+| `log` (RYTE 전용) | RYTE 로그(*Log Center*)에 기록: `write(level, message, {category, data, code})`, `trace`…`critical`, `registerCategory`(확장이 멈추면 사라짐), `getLevel`, `categories`, `onDidLog`(일반 로그만, 자기 확장이 쓴 이벤트는 오지 않음). `createOutputChannel(이름, {log: true})`의 `trace`…`error`와 `console.log`도 Extension 범주로 기록됩니다. 자세한 내용: `docs/LOGGING.md` |
 | RYTE 전용 | `theme.getColor` / `isDark`, `net.fetch`, `process.exec` |
 | 타입 | `Position`, `Range`, `Selection`, `Uri`, `MarkdownString`, `SnippetString`, `TextEdit`, `WorkspaceEdit`, `CompletionItem`, `Hover`, `Location`, `Diagnostic`, `TreeItem`, `ThemeIcon`, `EventEmitter`, `Disposable` … |
 

@@ -2,6 +2,7 @@
 
 #include "core/Keybindings.h"
 #include "core/Settings.h"
+#include "log/Log.h"
 #include "theme/ThemeManager.h"
 #include "ui/CommandConsole.h"
 #include "ui/MainWindow.h"
@@ -508,6 +509,12 @@ void CommandSystem::log(const QString &line, bool ok)
 			shown += QLatin1Char(' ') + it.key() + QLatin1Char('=') + (isSecretArg(it.key()) ? QStringLiteral("***") : it.value());
 		}
 	}
+	// Into the RYTE log too (Command category), with the same arguments hidden.
+	if (ok) {
+		RYTE_LOG_INFO("Command").field(QStringLiteral("command"), call.name) << shown;
+	} else {
+		RYTE_LOG_WARNING("Command").field(QStringLiteral("command"), call.name).error(QStringLiteral("CommandFailed")) << shown;
+	}
 	const QString path = stateDir(QStandardPaths::AppLocalDataLocation) + QStringLiteral("/command-log.txt");
 	if (QFileInfo(path).size() > 512 * 1024) {
 		QFile::remove(path + QStringLiteral(".1"));
@@ -619,6 +626,7 @@ void CommandSystem::addBuiltins()
 	addConsoleBuiltins();
 	addMacroBuiltins();
 	addCheckBuiltins();
+	addLogBuiltins();
 }
 
 CommandSystem::Result CommandSystem::onElement(const CommandLine::Call &c, const std::function<Result(Element &)> &fn)

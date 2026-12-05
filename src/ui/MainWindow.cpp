@@ -1,5 +1,6 @@
 #include "ui/ArchiveViewer.h"
 #include "ui/MainWindow.h"
+#include "log/Log.h"
 
 #include "editor/CompletionBridge.h"
 
@@ -300,6 +301,7 @@ MainWindow::MainWindow(QWidget *parent)
 	}
 	setWindowOpacity(RYTE_THEME.theme().windowOpacity);
 	applyWorkbenchSettings(QString());
+	initLogging();
 }
 
 // ---------------------------------------------------------------------------
@@ -769,6 +771,7 @@ void MainWindow::applyWorkspace()
 	QTimer::singleShot(2500, this, &MainWindow::suggestProjectSetup);
 	QTimer::singleShot(3000, this, &MainWindow::checkAssets);
 	readProjectManifest(RyProject::findIn(m_root));
+	noteLogContext();
 	LanguageServers::instance().setWorkspace(m_root);
 	Snippets::setWorkspaceRoot(m_root);
 	ExtensionManager::instance().setWorkspaceFolders(Workspace::paths());
@@ -1323,10 +1326,12 @@ bool MainWindow::saveTab(EditorTab *tab, bool forceDialog)
 	}
 	if (!tab->save()) {
 		if (!tab->filePath().isEmpty()) {
+			RYTE_LOG_ERROR("Filesystem").error(QStringLiteral("SaveFailed")) << "Could not save " << tab->filePath();
 			notify(tr("Could not save %1").arg(tab->title()), Toast::Error);
 		}
 		return false;
 	}
+	RYTE_LOG_DEBUG("Filesystem") << "Saved " << tab->filePath();
 	GitService::instance().scheduleRefresh();
 	if (Snippets::isSnippetFile(tab->filePath())) {
 		Snippets::invalidate(); // new snippets work right away

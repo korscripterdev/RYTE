@@ -208,3 +208,26 @@ if(TARGET Qt6::Qml)
 	target_compile_definitions(tst_game PRIVATE RYTE_HAS_QML=1)
 	qt_add_resources(tst_game "engine" PREFIX "/engine" BASE ${CMAKE_SOURCE_DIR}/resources/engine FILES ${CMAKE_SOURCE_DIR}/resources/engine/ryte-engine.js)
 endif()
+
+# The Log Center: engine, files, crash reports, reading, searching, exporting.
+set(RYTE_LOG_LIBS)
+if(WIN32)
+	list(APPEND RYTE_LOG_LIBS advapi32 dbghelp psapi)
+endif()
+ryte_add_test(tst_logging SOURCES
+	${RYTE_SRC}/log/Log.cpp
+	${RYTE_SRC}/log/LogTypes.cpp
+	${RYTE_SRC}/log/LogCategories.cpp
+	${RYTE_SRC}/log/LogRedactor.cpp
+	${RYTE_SRC}/log/LogEngine.cpp
+	${RYTE_SRC}/log/LogStorage.cpp
+	${RYTE_SRC}/log/LogReader.cpp
+	${RYTE_SRC}/log/LogExport.cpp
+	${RYTE_SRC}/log/LogDiagnostics.cpp
+	${RYTE_SRC}/log/CrashHandler.cpp
+	${RYTE_SRC}/log/StackTrace.cpp
+	${RYTE_SRC}/core/Secrets.cpp
+	${RYTE_SRC}/core/Zip.cpp
+	${RYTE_SRC}/core/Aes.cpp
+	LIBS ${RYTE_LOG_LIBS})
+set_tests_properties(tst_logging PROPERTIES TIMEOUT 600)

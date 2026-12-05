@@ -4994,6 +4994,257 @@
 			]
 		},
 		{
+			"name": "Logging",
+			"settings": [
+				{
+					"key": "logging.files",
+					"type": "bool",
+					"default": true,
+					"title": "Save Log Files",
+					"description": "Write RYTE's log to files in the logs folder. Off: the Log Center still shows this session's events, nothing is written. Logs never leave this computer unless you export them."
+				},
+				{
+					"key": "logging.folder",
+					"type": "string",
+					"default": "",
+					"title": "Logs Folder",
+					"description": "Where log files go. Empty: the logs folder in RYTE's data folder (Log Center › Open Folder shows it)."
+				},
+				{
+					"key": "logging.level",
+					"type": "enum",
+					"default": "info",
+					"title": "Log Level",
+					"description": "Events below this level are not recorded. Lower levels (Debug, Trace) help find problems but write much more.",
+					"options": [
+						{
+							"value": "trace",
+							"label": "Trace"
+						},
+						{
+							"value": "debug",
+							"label": "Debug"
+						},
+						{
+							"value": "verbose",
+							"label": "Verbose"
+						},
+						{
+							"value": "info",
+							"label": "Info"
+						},
+						{
+							"value": "notice",
+							"label": "Notice"
+						},
+						{
+							"value": "warning",
+							"label": "Warning"
+						},
+						{
+							"value": "error",
+							"label": "Error"
+						},
+						{
+							"value": "critical",
+							"label": "Critical"
+						},
+						{
+							"value": "fatal",
+							"label": "Fatal"
+						}
+					]
+				},
+				{
+					"key": "logging.privateLog",
+					"type": "bool",
+					"default": false,
+					"title": "Private Full Log",
+					"description": "Also keep the private full log: user name, full paths, project names, connection details and full stack traces, readable only by your account. Old private logs are archived encrypted with a key in the system keychain. Turning it on from the Log Center asks for your consent first."
+				},
+				{
+					"key": "logging.generalLog",
+					"type": "bool",
+					"default": true,
+					"title": "General Full Log",
+					"description": "Keep the general log: the same events with the user name, paths, IP addresses and project names masked and request contents removed, safe to share when you choose to."
+				},
+				{
+					"key": "logging.disabledCategories",
+					"type": "list",
+					"default": [],
+					"title": "Muted Categories",
+					"description": "Categories whose events are not recorded (Critical and Fatal still are), e.g. Network, Input. Log Center › Categories lists them."
+				},
+				{
+					"key": "logging.categoryLevels",
+					"type": "json",
+					"default": {},
+					"title": "Category Levels",
+					"description": "A level for single categories, overriding Log Level: { \"Network\": \"debug\", \"Input\": \"warning\" }."
+				},
+				{
+					"key": "logging.moduleLevels",
+					"type": "json",
+					"default": {},
+					"title": "Module Levels",
+					"description": "A level for single modules (the source folder, such as editor or ai, or an extension id), overriding Log Level: { \"ai\": \"trace\" }."
+				},
+				{
+					"key": "logging.format",
+					"type": "enum",
+					"default": "both",
+					"title": "Log File Format",
+					"description": "Text (.log) to read in any editor, JSON Lines (.jsonl) for the Log Center and tools, or both. The Log Center reads only .jsonl.",
+					"options": [
+						{
+							"value": "both",
+							"label": "Text and JSON Lines"
+						},
+						{
+							"value": "text",
+							"label": "Text only"
+						},
+						{
+							"value": "jsonl",
+							"label": "JSON Lines only"
+						}
+					]
+				},
+				{
+					"key": "logging.timestampFormat",
+					"type": "string",
+					"default": "iso",
+					"title": "Time Format",
+					"description": "How times appear in .log files: iso (local time with offset), utc, local, or a pattern such as yyyy-MM-dd HH:mm:ss.zzz."
+				},
+				{
+					"key": "logging.categoryFiles",
+					"type": "bool",
+					"default": true,
+					"title": "Files per Category",
+					"description": "Also write each category's events to categories/<category>/<date>.log (general log only)."
+				},
+				{
+					"key": "logging.projectFiles",
+					"type": "bool",
+					"default": true,
+					"title": "Files per Project",
+					"description": "Also write each project's and workspace's events to projects/ and workspaces/ (general log only)."
+				},
+				{
+					"key": "logging.maxFileSizeMB",
+					"type": "int",
+					"default": 20,
+					"title": "Largest Log File (MB)",
+					"description": "A log file this big is closed and a new part started.",
+					"min": 1,
+					"max": 4096
+				},
+				{
+					"key": "logging.maxTotalSizeMB",
+					"type": "int",
+					"default": 1024,
+					"title": "Logs Folder Limit (MB)",
+					"description": "When the logs folder grows past this, the oldest finished logs are removed.",
+					"min": 16,
+					"max": 1048576
+				},
+				{
+					"key": "logging.retentionDays",
+					"type": "int",
+					"default": 30,
+					"title": "Keep Logs (Days)",
+					"description": "Finished logs older than this are removed.",
+					"min": 1,
+					"max": 3650
+				},
+				{
+					"key": "logging.compress",
+					"type": "bool",
+					"default": true,
+					"title": "Compress Old Logs",
+					"description": "Finished sessions are packed into .zip archives (the private log's archives encrypted)."
+				},
+				{
+					"key": "logging.autoClean",
+					"type": "bool",
+					"default": true,
+					"title": "Clean Up Automatically",
+					"description": "Remove logs past Keep Logs and Logs Folder Limit in the background. Off: only Log Center › Clean Up removes them."
+				},
+				{
+					"key": "logging.flushIntervalMs",
+					"type": "int",
+					"default": 1000,
+					"title": "Write Interval (ms)",
+					"description": "How often waiting events are written to disk. Errors are written at once.",
+					"min": 50,
+					"max": 60000
+				},
+				{
+					"key": "logging.queueSize",
+					"type": "int",
+					"default": 20000,
+					"title": "Queue Size (Events)",
+					"description": "Events that can wait for the writer. When more arrive, Trace, Debug and Verbose events are dropped first (the Log Center counts them).",
+					"min": 256,
+					"max": 1000000
+				},
+				{
+					"key": "logging.memoryEvents",
+					"type": "int",
+					"default": 50000,
+					"title": "Events in Memory",
+					"description": "Events of this session the Log Center keeps in memory for the live view. Older ones are read from the files.",
+					"min": 1000,
+					"max": 2000000
+				},
+				{
+					"key": "logging.redaction",
+					"type": "list",
+					"default": [],
+					"title": "Extra Masking Rules",
+					"description": "Regular expressions; every match is replaced by *** in the general log, e.g. a customer code pattern."
+				},
+				{
+					"key": "logging.detailedDiagnostics",
+					"type": "bool",
+					"default": false,
+					"title": "Detailed Diagnostics",
+					"description": "Record memory and CPU use every 30 seconds and a stack trace with every error. For finding a problem; writes more."
+				},
+				{
+					"key": "logging.stderr",
+					"type": "bool",
+					"default": false,
+					"title": "Copy to Standard Error",
+					"description": "Also print each event to standard error (when RYTE is started from a terminal)."
+				},
+				{
+					"key": "logging.view.autoScroll",
+					"type": "bool",
+					"default": true,
+					"title": "Log Center: Follow New Events",
+					"description": "The live view scrolls to new events while it is at the bottom."
+				},
+				{
+					"key": "logging.view.showSource",
+					"type": "bool",
+					"default": false,
+					"title": "Log Center: Source Column",
+					"description": "Show the source file and line of each event in the list."
+				},
+				{
+					"key": "logging.view.colorLevels",
+					"type": "bool",
+					"default": true,
+					"title": "Log Center: Color by Level",
+					"description": "Warnings, errors and worse are colored in the list."
+				}
+			]
+		},
+		{
 			"name": "Python",
 			"settings": [
 				{

@@ -1,0 +1,10 @@
+{
+	"name": "log-e2e",
+	"publisher": "ryte-tests",
+	"displayName": "Log Center Test",
+	"description": "Used by tests/e2e/log-center.rytetest: writes to the RYTE log and listens to it.",
+	"version": "0.0.1",
+	"engines": { "ryte": "^0.27.0" },
+	"main": "./extension.js",
+	"activationEvents": ["onStartupFinished"]
+}

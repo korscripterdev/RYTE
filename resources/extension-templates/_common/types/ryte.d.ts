@@ -329,12 +329,16 @@ declare module 'ryte' {
 		hide(): void;
 		dispose(): void;
 	}
+	export enum LogLevel { Off = 0, Trace = 1, Debug = 2, Info = 3, Warning = 4, Error = 5 }
+	/** A log output channel: its lines also go to the RYTE log (Workspace › Log Center, category Extension). */
 	export interface LogOutputChannel extends OutputChannel {
-		trace(message: string): void;
-		debug(message: string): void;
-		info(message: string): void;
-		warn(message: string): void;
-		error(error: string | Error): void;
+		readonly logLevel: LogLevel;
+		readonly onDidChangeLogLevel: Event<LogLevel>;
+		trace(message: string, ...args: any[]): void;
+		debug(message: string, ...args: any[]): void;
+		info(message: string, ...args: any[]): void;
+		warn(message: string, ...args: any[]): void;
+		error(error: string | Error, ...args: any[]): void;
 	}
 
 	export interface StatusBarItem {
@@ -665,6 +669,59 @@ declare module 'ryte' {
 	export namespace net {
 		/** HTTP(S) request. Needs the "network" permission (RYTE asks the user the first time). */
 		function fetch(url: string, options?: { method?: string; headers?: { [name: string]: string }; body?: string | object }): Promise<FetchResponse>;
+	}
+
+	/** RYTE's log levels, lowest first. */
+	export type RyteLogLevel = 'trace' | 'debug' | 'verbose' | 'info' | 'notice' | 'warning' | 'error' | 'critical' | 'fatal';
+	export interface LogEvent {
+		/** Unique within RYTE's session; the private and general logs share it. */
+		id: string;
+		/** Milliseconds since 1970 (UTC). */
+		time: number;
+		level: RyteLogLevel;
+		category: string;
+		/** The part of RYTE or the extension id that wrote it. */
+		module?: string;
+		studio?: string;
+		message: string;
+		data?: { [key: string]: any };
+		code?: string;
+		traceId?: string;
+	}
+	export interface LogWriteOptions {
+		/** Extension or one of yours from registerCategory (default: Extension). */
+		category?: string;
+		/** Structured fields shown in the Log Center's Data tab. */
+		data?: { [key: string]: any };
+		/** An error code to search for, e.g. "E_TIMEOUT". */
+		code?: string;
+		file?: string;
+		line?: number;
+	}
+	/**
+	 * The RYTE log (Workspace › Log Center). Events are kept on this computer only; user names, paths and
+	 * secrets are masked in the general log. Listeners see the general log only, and not the events their
+	 * own extension wrote.
+	 */
+	export namespace log {
+		function write(level: RyteLogLevel, message: string | Error, options?: LogWriteOptions): void;
+		function trace(message: string, data?: { [key: string]: any }): void;
+		function debug(message: string, data?: { [key: string]: any }): void;
+		function verbose(message: string, data?: { [key: string]: any }): void;
+		function info(message: string, data?: { [key: string]: any }): void;
+		function notice(message: string, data?: { [key: string]: any }): void;
+		function warn(message: string, data?: { [key: string]: any }): void;
+		function warning(message: string, data?: { [key: string]: any }): void;
+		function error(message: string | Error, data?: { [key: string]: any }): void;
+		function critical(message: string | Error, data?: { [key: string]: any }): void;
+		/** A category of your own (letters, digits, . _ -); it goes away when the extension stops. False if taken. */
+		function registerCategory(name: string, description?: string): boolean;
+		/** The lowest level recorded, for a category or in general. */
+		function getLevel(category?: string): RyteLogLevel;
+		const level: RyteLogLevel;
+		const categories: { name: string; description: string; owner: string; enabled: boolean }[];
+		/** Events as they are written, in batches. */
+		function onDidLog(listener: (event: LogEvent) => any, options?: { minimum?: RyteLogLevel; categories?: string[] }, disposables?: Disposable[]): Disposable;
 	}
 
 	export namespace process {

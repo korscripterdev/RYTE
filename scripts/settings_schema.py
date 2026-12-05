@@ -647,6 +647,37 @@ S("extensions.confirmPermissions", "bool", True, "Ask Before Granting Permission
 S("extensions.fullAccess", "bool", False, "Full Access for Extensions", "Let every installed extension use the network, run programs and read or write any file without asking. Only for extensions you fully trust: a harmful one could do anything your account can.")
 
 # ---------------------------------------------------------------------------
+category("Logging")
+LOG_LEVELS = [("trace", "Trace"), ("debug", "Debug"), ("verbose", "Verbose"), ("info", "Info"), ("notice", "Notice"), ("warning", "Warning"), ("error", "Error"), ("critical", "Critical"), ("fatal", "Fatal")]
+S("logging.files", "bool", True, "Save Log Files", "Write RYTE's log to files in the logs folder. Off: the Log Center still shows this session's events, nothing is written. Logs never leave this computer unless you export them.")
+S("logging.folder", "string", "", "Logs Folder", "Where log files go. Empty: the logs folder in RYTE's data folder (Log Center › Open Folder shows it).")
+S("logging.level", "enum", "info", "Log Level", "Events below this level are not recorded. Lower levels (Debug, Trace) help find problems but write much more.", options=LOG_LEVELS)
+S("logging.privateLog", "bool", False, "Private Full Log", "Also keep the private full log: user name, full paths, project names, connection details and full stack traces, readable only by your account. Old private logs are archived encrypted with a key in the system keychain. Turning it on from the Log Center asks for your consent first.")
+S("logging.generalLog", "bool", True, "General Full Log", "Keep the general log: the same events with the user name, paths, IP addresses and project names masked and request contents removed, safe to share when you choose to.")
+S("logging.disabledCategories", "list", [], "Muted Categories", "Categories whose events are not recorded (Critical and Fatal still are), e.g. Network, Input. Log Center › Categories lists them.")
+S("logging.categoryLevels", "json", {}, "Category Levels", "A level for single categories, overriding Log Level: { \"Network\": \"debug\", \"Input\": \"warning\" }.")
+S("logging.moduleLevels", "json", {}, "Module Levels", "A level for single modules (the source folder, such as editor or ai, or an extension id), overriding Log Level: { \"ai\": \"trace\" }.")
+S("logging.format", "enum", "both", "Log File Format", "Text (.log) to read in any editor, JSON Lines (.jsonl) for the Log Center and tools, or both. The Log Center reads only .jsonl.",
+  options=[("both", "Text and JSON Lines"), ("text", "Text only"), ("jsonl", "JSON Lines only")])
+S("logging.timestampFormat", "string", "iso", "Time Format", "How times appear in .log files: iso (local time with offset), utc, local, or a pattern such as yyyy-MM-dd HH:mm:ss.zzz.")
+S("logging.categoryFiles", "bool", True, "Files per Category", "Also write each category's events to categories/<category>/<date>.log (general log only).")
+S("logging.projectFiles", "bool", True, "Files per Project", "Also write each project's and workspace's events to projects/ and workspaces/ (general log only).")
+S("logging.maxFileSizeMB", "int", 20, "Largest Log File (MB)", "A log file this big is closed and a new part started.", min=1, max=4096)
+S("logging.maxTotalSizeMB", "int", 1024, "Logs Folder Limit (MB)", "When the logs folder grows past this, the oldest finished logs are removed.", min=16, max=1048576)
+S("logging.retentionDays", "int", 30, "Keep Logs (Days)", "Finished logs older than this are removed.", min=1, max=3650)
+S("logging.compress", "bool", True, "Compress Old Logs", "Finished sessions are packed into .zip archives (the private log's archives encrypted).")
+S("logging.autoClean", "bool", True, "Clean Up Automatically", "Remove logs past Keep Logs and Logs Folder Limit in the background. Off: only Log Center › Clean Up removes them.")
+S("logging.flushIntervalMs", "int", 1000, "Write Interval (ms)", "How often waiting events are written to disk. Errors are written at once.", min=50, max=60000)
+S("logging.queueSize", "int", 20000, "Queue Size (Events)", "Events that can wait for the writer. When more arrive, Trace, Debug and Verbose events are dropped first (the Log Center counts them).", min=256, max=1000000)
+S("logging.memoryEvents", "int", 50000, "Events in Memory", "Events of this session the Log Center keeps in memory for the live view. Older ones are read from the files.", min=1000, max=2000000)
+S("logging.redaction", "list", [], "Extra Masking Rules", "Regular expressions; every match is replaced by *** in the general log, e.g. a customer code pattern.")
+S("logging.detailedDiagnostics", "bool", False, "Detailed Diagnostics", "Record memory and CPU use every 30 seconds and a stack trace with every error. For finding a problem; writes more.")
+S("logging.stderr", "bool", False, "Copy to Standard Error", "Also print each event to standard error (when RYTE is started from a terminal).")
+S("logging.view.autoScroll", "bool", True, "Log Center: Follow New Events", "The live view scrolls to new events while it is at the bottom.")
+S("logging.view.showSource", "bool", False, "Log Center: Source Column", "Show the source file and line of each event in the list.")
+S("logging.view.colorLevels", "bool", True, "Log Center: Color by Level", "Warnings, errors and worse are colored in the list.")
+
+# ---------------------------------------------------------------------------
 category("Python")
 S("python.defaultInterpreterPath", "string", "", "Interpreter", "Python interpreter for running, debugging and analysis. Empty picks one automatically (workspace venv first).")
 S("python.venvFolders", "list", [".venv", "venv", "env", ".env"], "Virtual Environment Folders", "Folder names searched for virtual environments in the workspace.")

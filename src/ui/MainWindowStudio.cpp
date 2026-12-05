@@ -435,6 +435,7 @@ void MainWindow::updateStudioButtons()
 	if (m_aiPanel) {
 		m_aiPanel->setStudio(studio);
 	}
+	noteLogContext();
 }
 
 void MainWindow::openMediaConverter(const QStringList &files)

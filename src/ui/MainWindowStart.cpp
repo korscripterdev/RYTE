@@ -10,6 +10,7 @@
 #include "core/Keybindings.h"
 #include "core/Settings.h"
 #include "core/Workspace.h"
+#include "log/Log.h"
 #include "project/RecoveryCenter.h"
 #include "project/RyPack.h"
 #include "project/RyProject.h"
@@ -116,6 +117,7 @@ void MainWindow::buildStartCommands(QMenu *file, QMenu *view, QMenu *help)
 		restoreSession(true); // even when Restore Session is off
 	}, QStringLiteral("restart"));
 	addCommand(file, QT_TR_NOOP("Workspace: Recovery Center"), QKeySequence(), [this] { openRecoveryCenter(); }, QStringLiteral("restart"));
+	addCommand(file, QT_TR_NOOP("Workspace: Log Center"), QKeySequence(QStringLiteral("Ctrl+Alt+Shift+L")), [this] { openLogCenter(); }, QStringLiteral("list-tree"));
 	addCommand(file, QT_TR_NOOP("Workspace: Export Project as .rypack…"), QKeySequence(), [this] { exportRyPack(); }, QStringLiteral("package"));
 	addCommand(file, QT_TR_NOOP("Workspace: Import .rypack…"), QKeySequence(), [this] { importRyPack(); }, QStringLiteral("package"));
 	addCommand(file, QT_TR_NOOP("Project: Create .ryproj for This Folder"), QKeySequence(), [this] { createProjectFileForFolder(); }, QStringLiteral("file-code"));
@@ -320,7 +322,13 @@ void MainWindow::autoSnapshot()
 	const QString backupFolder = Settings::stringValue("snapshots.backupFolder").trimmed();
 	(void)QtConcurrent::run([root, limits, keep, backupFolder] {
 		QString error;
-		if (!Snapshots::create(root, QStringLiteral("Opened"), true, limits, &error).id.isEmpty()) {
+		const Snapshots::Snapshot made = Snapshots::create(root, QStringLiteral("Opened"), true, limits, &error);
+		if (made.id.isEmpty()) {
+			RYTE_LOG_WARNING("Recovery").error(QStringLiteral("SnapshotFailed")) << "No automatic snapshot: " << error;
+		} else {
+			RYTE_LOG_INFO("Recovery").field(QStringLiteral("files"), int(made.files.size())) << "Automatic snapshot saved: " << made.id;
+		}
+		if (!made.id.isEmpty()) {
 			Snapshots::prune(root, keep);
 			// The backup copy, when one is set: only what it does not have yet.
 			if (!backupFolder.isEmpty() && QFileInfo(backupFolder).isDir()) {

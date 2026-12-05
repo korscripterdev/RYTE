@@ -9,7 +9,9 @@
 #include "editor/TextMate.h"
 #include "theme/FileIconTheme.h"
 #include "editor/Snippets.h"
+#include "extensions/ExtensionLog.h"
 #include "extensions/WhenClause.h"
+#include "log/Log.h"
 #include "lsp/LanguageServers.h"
 #include "theme/ThemeManager.h"
 
@@ -21,6 +23,7 @@
 #include <QDesktopServices>
 #include <QDir>
 #include <QDirIterator>
+#include <QElapsedTimer>
 #include <QFile>
 #include <QFileInfo>
 #include <QFutureWatcher>
@@ -168,6 +171,17 @@ ExtensionManager &ExtensionManager::instance()
 
 ExtensionManager::ExtensionManager()
 {
+	m_log = new ExtensionLog([this](const QJsonArray &events, int dropped) {
+		sendEvent(QStringLiteral("log"), QJsonObject { { "events", events }, { "dropped", dropped } });
+	}, this);
+	// Crash reports name the extensions that were running.
+	connect(this, &ExtensionManager::extensionsChanged, this, [this] {
+		QStringList active;
+		for (const ExtensionInfo &e : std::as_const(m_extensions)) {
+			if (e.active) active << e.manifest.id + QLatin1Char('@') + e.manifest.version;
+		}
+		Log::setExtensions(active);
+	});
 	m_devReload.setSingleShot(true);
 	m_devReload.setInterval(500);
 	connect(&m_devReload, &QTimer::timeout, this, [this] {
@@ -208,6 +222,7 @@ ExtensionManager::ExtensionManager()
 		if (qEnvironmentVariableIsSet("RYTE_TEST_SCRIPT")) {
 			std::fprintf(stderr, "[exthost] %s\n", qPrintable(m_hostLog.last()));
 		}
+		ExtensionLog::hostMessage(level, extension, message);
 		emit log(level, extension, message);
 	});
 	connect(&m_host, &ExtensionHost::ready, this, [this] {
@@ -222,6 +237,7 @@ ExtensionManager::ExtensionManager()
 		m_runtimeCommands.clear();
 		m_providers.clear();
 		m_treeViews.clear();
+		m_log->hostRestarted();
 		for (const QString &id : std::as_const(wasActive)) {
 			activate(id);
 		}
@@ -1131,6 +1147,7 @@ void ExtensionManager::deactivate(const QString &id, std::function<void()> done)
 	for (const QString &owner : { QStringLiteral("ext:") + id }) {
 		Diagnostics::instance().clearOwner(owner);
 	}
+	m_log->extensionStopped(id);
 	emit commandsRegistered();
 	emit extensionsChanged();
 	if (!m_host.isReady()) {
@@ -1586,6 +1603,12 @@ void ExtensionManager::handleRequest(const QString &method, const QJsonObject &p
 	if (method == QLatin1String("ryte/webview/create")) {
 		m_webviews.insert(params.value(QStringLiteral("panelId")).toString(), ext);
 	}
+	if (method.startsWith(QLatin1String("ryte/log/"))) {
+		QJsonValue result;
+		QString error;
+		m_log->handle(method, params, ext, &result, &error);
+		return error.isEmpty() ? ok(result) : fail(error);
+	}
 	if (method == QLatin1String("ryte/output")) {
 		emit output(ext, params.value(QStringLiteral("channel")).toString(), params.value(QStringLiteral("text")).toString(),
 			params.value(QStringLiteral("newline")).toBool(), params.value(QStringLiteral("clear")).toBool(), params.value(QStringLiteral("show")).toBool());
@@ -1814,13 +1837,25 @@ void ExtensionManager::fetch(const QString &extensionId, const QJsonObject &para
 	buffer->open(QIODevice::ReadOnly);
 	QNetworkReply *r = m_network.sendCustomRequest(request, method, buffer);
 	buffer->setParent(r);
-	connect(r, &QNetworkReply::finished, this, [r, reply] {
+	QElapsedTimer started;
+	started.start();
+	connect(r, &QNetworkReply::finished, this, [r, reply, extensionId, method, started] {
 		r->deleteLater();
 		const int status = r->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+		// Method, host, status and time; never headers or bodies (keys and personal data travel there).
+		Log::Fields f;
+		f.module = extensionId;
+		f.data = QJsonObject { { QStringLiteral("method"), QString::fromLatin1(method) }, { QStringLiteral("host"), r->url().host() },
+			{ QStringLiteral("status"), status }, { QStringLiteral("ms"), double(started.elapsed()) } };
 		if (status == 0 && r->error() != QNetworkReply::NoError) {
+			f.errorCode = QStringLiteral("Network%1").arg(int(r->error()));
+			Log::write(Log::Level::Warning, QStringLiteral("Network"), QStringLiteral("%1 %2 failed: %3").arg(QString::fromLatin1(method), r->url().host(), r->errorString()), f);
 			reply(QJsonValue(), r->errorString());
 			return;
 		}
+		if (status >= 400) f.errorCode = QStringLiteral("HTTP%1").arg(status);
+		Log::write(status >= 400 ? Log::Level::Warning : Log::Level::Info, QStringLiteral("Network"),
+			QStringLiteral("%1 %2 → %3").arg(QString::fromLatin1(method), r->url().host()).arg(status), f);
 		QJsonObject headers;
 		for (const auto &pair : r->rawHeaderPairs()) {
 			headers.insert(QString::fromUtf8(pair.first).toLower(), QString::fromUtf8(pair.second));

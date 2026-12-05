@@ -2757,7 +2757,7 @@ DC オフセット: %4 %
         </message>
         <message>
             <source>Line %1: %2</source>
-            <translation>%1 行目: %2</translation>
+            <translation>%1 行: %2</translation>
         </message>
         <message>
             <source>FUNCTION needs a name and can't be inside another block</source>
@@ -3758,6 +3758,258 @@ Macros: %8</source>
         <message>
             <source>Time the registry, the screen scan and the help, and show where the log and macros are</source>
             <translation>レジストリ、画面の走査、ヘルプにかかる時間を測り、ログとマクロの場所を表示します</translation>
+        </message>
+        <message>
+            <source>Open the Log Center with this session's live log</source>
+            <translation>このセッションのライブログで Log Center を開く</translation>
+        </message>
+        <message>
+            <source>Close the Log Center (logging goes on)</source>
+            <translation>Log Center を閉じる(記録は続く)</translation>
+        </message>
+        <message>
+            <source>Pause the live view (events are still recorded)</source>
+            <translation>ライブ表示を一時停止(イベントは記録され続ける)</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.RESUME</source>
+            <translation>COMMAND.LOG.RESUME</translation>
+        </message>
+        <message>
+            <source>Resume the live view, catching up on what came in</source>
+            <translation>ライブ表示を再開し、その間に届いたイベントも表示</translation>
+        </message>
+        <message>
+            <source>Empty the live view (the log files keep everything)</source>
+            <translation>ライブ表示を空にする(ログファイルにはすべて残る)</translation>
+        </message>
+        <message>
+            <source>Search the log shown: text, or a regular expression</source>
+            <translation>表示中のログを検索: テキストまたは正規表現</translation>
+        </message>
+        <message>
+            <source>%1 of %2 events</source>
+            <translation>%2 件中 %1 件のイベント</translation>
+        </message>
+        <message>
+            <source>Filter the log shown by level, categories and time; RESET shows everything</source>
+            <translation>表示中のログをレベル、カテゴリ、時間で絞り込む。RESET ですべて表示</translation>
+        </message>
+        <message>
+            <source>Show events from a level up, or with FILES, record from that level up</source>
+            <translation>このレベル以上のイベントを表示。FILES を付けるとこのレベル以上だけを記録</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.LEVEL with the level it showed before</source>
+            <translation>以前に表示していたレベルで COMMAND.LOG.LEVEL</translation>
+        </message>
+        <message>
+            <source>Recorded from %1 up</source>
+            <translation>%1 以上を記録</translation>
+        </message>
+        <message>
+            <source>Recorded from %1 up (was %2)</source>
+            <translation>%1 以上を記録(以前: %2)</translation>
+        </message>
+        <message>
+            <source>List categories, show only some, or mute and unmute one in the files</source>
+            <translation>カテゴリを一覧表示、一部だけ表示、またはファイルへの記録をミュート・解除</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.CATEGORY with UNMUTE or MUTE</source>
+            <translation>COMMAND.LOG.CATEGORY に UNMUTE または MUTE</translation>
+        </message>
+        <message>
+            <source>muted</source>
+            <translation>ミュート</translation>
+        </message>
+        <message>
+            <source>No category %1 (COMMAND.LOG.CATEGORY lists them)</source>
+            <translation>カテゴリ %1 はありません(COMMAND.LOG.CATEGORY で一覧表示)</translation>
+        </message>
+        <message>
+            <source>No category is muted</source>
+            <translation>ミュート中のカテゴリはありません</translation>
+        </message>
+        <message>
+            <source>Muted: %1</source>
+            <translation>ミュート: %1</translation>
+        </message>
+        <message>
+            <source>Show the private full log (asks for consent the first time)</source>
+            <translation>プライベート完全ログを表示(初回は同意を求める)</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.GENERAL.OPEN</source>
+            <translation>COMMAND.LOG.GENERAL.OPEN</translation>
+        </message>
+        <message>
+            <source>Showing the private log.</source>
+            <translation>プライベートログを表示しています。</translation>
+        </message>
+        <message>
+            <source>The private log stays off.</source>
+            <translation>プライベートログはオフのままです。</translation>
+        </message>
+        <message>
+            <source>Asking for consent to the private log…</source>
+            <translation>プライベートログへの同意を確認しています…</translation>
+        </message>
+        <message>
+            <source>Show the general (de-identified) log</source>
+            <translation>一般(匿名化)ログを表示</translation>
+        </message>
+        <message>
+            <source>Compare an event in the private and general logs (by default the selected one)</source>
+            <translation>プライベートログと一般ログでイベントを比較(既定では選択中のイベント)</translation>
+        </message>
+        <message>
+            <source>Open a log file (.jsonl or archive) in the Log Center, or with no path the current log in an editor</source>
+            <translation>ログファイル(.jsonl またはアーカイブ)を Log Center で開く。パスがなければ現在のログをエディターで開く</translation>
+        </message>
+        <message>
+            <source>No log file yet: %1</source>
+            <translation>まだログファイルがありません: %1</translation>
+        </message>
+        <message>
+            <source>Show the logs folder in the file manager</source>
+            <translation>ファイルマネージャーでログフォルダーを表示</translation>
+        </message>
+        <message>
+            <source>Write every waiting event to the log files now</source>
+            <translation>待機中のイベントを今すぐすべてログファイルに書き込む</translation>
+        </message>
+        <message>
+            <source>The log files are up to date.</source>
+            <translation>ログファイルは最新です。</translation>
+        </message>
+        <message>
+            <source>Start a new log file (the current one moves to sessions/)</source>
+            <translation>新しいログファイルを開始(現在のファイルは sessions/ へ移動)</translation>
+        </message>
+        <message>
+            <source>Log files are off.</source>
+            <translation>ログファイルはオフです。</translation>
+        </message>
+        <message>
+            <source>A new log file was started.</source>
+            <translation>新しいログファイルを開始しました。</translation>
+        </message>
+        <message>
+            <source>Compress finished sessions' logs into archives/ (private ones encrypted)</source>
+            <translation>終了したセッションのログを archives/ に圧縮(プライベートログは暗号化)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files compressed.</source>
+            <translation>
+                <numerusform>%n 個のログファイルを圧縮しました。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>List the sessions with logs, newest first</source>
+            <translation>ログのあるセッションを新しい順に一覧表示</translation>
+        </message>
+        <message>
+            <source>this session</source>
+            <translation>このセッション</translation>
+        </message>
+        <message>
+            <source>ended without quitting</source>
+            <translation>終了せずに停止</translation>
+        </message>
+        <message>
+            <source>archived</source>
+            <translation>アーカイブ済み</translation>
+        </message>
+        <message>
+            <source>private log</source>
+            <translation>プライベートログ</translation>
+        </message>
+        <message>
+            <source>No logs yet</source>
+            <translation>まだログがありません</translation>
+        </message>
+        <message>
+            <source>Open a session's log: an id from LOG.SESSION.LIST, LIVE, CURRENT or PREVIOUS</source>
+            <translation>セッションのログを開く: LOG.SESSION.LIST の ID、LIVE、CURRENT、PREVIOUS</translation>
+        </message>
+        <message>
+            <source>No earlier session has logs</source>
+            <translation>ログのある以前のセッションはありません</translation>
+        </message>
+        <message>
+            <source>Open a log archive (.zip), by default the newest one</source>
+            <translation>ログアーカイブ(.zip)を開く。既定では最新のもの</translation>
+        </message>
+        <message>
+            <source>No archived logs yet (COMMAND.LOG.FILE.COMPRESS makes them)</source>
+            <translation>アーカイブ済みのログはまだありません(COMMAND.LOG.FILE.COMPRESS で作成)</translation>
+        </message>
+        <message>
+            <source>Remove logs past the retention period and size limit; ALL removes every finished session's</source>
+            <translation>保存期間とサイズ上限を超えたログを削除。ALL は終了したすべてのセッションのログを削除</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files removed.</source>
+            <translation>
+                <numerusform>%n 個のログファイルを削除しました。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Open a crash report (1 = the newest) or list them with LIST</source>
+            <translation>クラッシュレポートを開く(1 = 最新)、または LIST で一覧表示</translation>
+        </message>
+        <message>
+            <source>No crash reports. RYTE hasn't crashed or been stopped without quitting.</source>
+            <translation>クラッシュレポートはありません。RYTE はクラッシュも、終了せずに停止したこともありません。</translation>
+        </message>
+        <message>
+            <source>Crash</source>
+            <translation>クラッシュ</translation>
+        </message>
+        <message>
+            <source>Ended without quitting</source>
+            <translation>終了せずに停止</translation>
+        </message>
+        <message numerus="yes">
+            <source>There are %n crash reports.</source>
+            <translation>
+                <numerusform>クラッシュレポートが %n 件あります。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Write a diagnostics report (system, RYTE, logging health) and open it</source>
+            <translation>診断レポート(システム、RYTE、ログの状態)を書き出して開く</translation>
+        </message>
+        <message>
+            <source>Couldn't write the report: %1</source>
+            <translation>レポートを書き込めませんでした: %1</translation>
+        </message>
+        <message>
+            <source>Show statistics of the events the filters keep</source>
+            <translation>フィルターに残ったイベントの統計を表示</translation>
+        </message>
+        <message>
+            <source>Export the events the filters keep: txt, log, jsonl, json, csv, html or zip</source>
+            <translation>フィルターに残ったイベントをエクスポート: txt、log、jsonl、json、csv、html、zip</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n events exported to %1</source>
+            <translation>
+                <numerusform>%n 件のイベントを %1 にエクスポートしました</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>This is the private log: it has your user name, paths and project names.</source>
+            <translation>これはプライベートログです。ユーザー名、パス、プロジェクト名が含まれています。</translation>
+        </message>
+        <message>
+            <source>Open the logging settings</source>
+            <translation>ログ設定を開く</translation>
+        </message>
+        <message>
+            <source>List the LOG commands</source>
+            <translation>LOG コマンドを一覧表示</translation>
         </message>
     </context>
     <context>
@@ -5955,6 +6207,21 @@ Macros: %8</source>
         <message>
             <source>The extension host stopped responding (an extension may be stuck in a loop); restarting it.</source>
             <translation>拡張機能ホストが応答しません (拡張機能が無限ループしている可能性があります)。再起動します。</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionLog</name>
+        <message>
+            <source>"%1" isn't a valid category name (letters, digits, . _ -)</source>
+            <translation>「%1」は有効なカテゴリ名ではありません(英字、数字、. _ -)</translation>
+        </message>
+        <message>
+            <source>The category "%1" is taken or isn't a valid name (letters, digits, . _ -, up to 64)</source>
+            <translation>カテゴリ「%1」は使用済みか、有効な名前ではありません(英字、数字、. _ -、64 文字まで)</translation>
+        </message>
+        <message>
+            <source>Unknown log request %1</source>
+            <translation>不明なログ要求 %1</translation>
         </message>
     </context>
     <context>
@@ -8407,6 +8674,828 @@ Decimal: %3</source>
         <message>
             <source>Extensions</source>
             <translation>拡張機能</translation>
+        </message>
+    </context>
+    <context>
+        <name>Log</name>
+        <message>
+            <source>Trace</source>
+            <translation>トレース</translation>
+        </message>
+        <message>
+            <source>Debug</source>
+            <translation>デバッグ</translation>
+        </message>
+        <message>
+            <source>Verbose</source>
+            <translation>詳細</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>情報</translation>
+        </message>
+        <message>
+            <source>Notice</source>
+            <translation>通知</translation>
+        </message>
+        <message>
+            <source>Warning</source>
+            <translation>警告</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>エラー</translation>
+        </message>
+        <message>
+            <source>Critical</source>
+            <translation>重大</translation>
+        </message>
+        <message>
+            <source>Fatal</source>
+            <translation>致命的</translation>
+        </message>
+        <message>
+            <source>The operating system and the process</source>
+            <translation>オペレーティングシステムとプロセス</translation>
+        </message>
+        <message>
+            <source>RYTE's core services</source>
+            <translation>RYTE のコアサービス</translation>
+        </message>
+        <message>
+            <source>Starting RYTE</source>
+            <translation>RYTE の起動</translation>
+        </message>
+        <message>
+            <source>Quitting RYTE</source>
+            <translation>RYTE の終了</translation>
+        </message>
+        <message>
+            <source>The debugger and debug sessions</source>
+            <translation>デバッガーとデバッグセッション</translation>
+        </message>
+        <message>
+            <source>Errors without a better category</source>
+            <translation>適切なカテゴリのないエラー</translation>
+        </message>
+        <message>
+            <source>Crashes and abnormal exits</source>
+            <translation>クラッシュと異常終了</translation>
+        </message>
+        <message>
+            <source>Builds and tasks</source>
+            <translation>ビルドとタスク</translation>
+        </message>
+        <message>
+            <source>Compilers and their output</source>
+            <translation>コンパイラーとその出力</translation>
+        </message>
+        <message>
+            <source>Running programs, games and apps</source>
+            <translation>プログラム、ゲーム、アプリの実行</translation>
+        </message>
+        <message>
+            <source>Windows, widgets and Qt messages</source>
+            <translation>ウィンドウ、ウィジェット、Qt メッセージ</translation>
+        </message>
+        <message>
+            <source>Menu commands and the command console</source>
+            <translation>メニューコマンドとコマンドコンソール</translation>
+        </message>
+        <message>
+            <source>Built-in add-ons</source>
+            <translation>組み込みアドオン</translation>
+        </message>
+        <message>
+            <source>Extensions and the extension host</source>
+            <translation>拡張機能と拡張機能ホスト</translation>
+        </message>
+        <message>
+            <source>Network requests</source>
+            <translation>ネットワーク要求</translation>
+        </message>
+        <message>
+            <source>Timings and samples</source>
+            <translation>計測とサンプル</translation>
+        </message>
+        <message>
+            <source>Memory use</source>
+            <translation>メモリ使用量</translation>
+        </message>
+        <message>
+            <source>Processor use</source>
+            <translation>プロセッサ使用率</translation>
+        </message>
+        <message>
+            <source>Graphics and the GPU</source>
+            <translation>グラフィックスと GPU</translation>
+        </message>
+        <message>
+            <source>Files and folders</source>
+            <translation>ファイルとフォルダー</translation>
+        </message>
+        <message>
+            <source>Workspaces and Studios</source>
+            <translation>ワークスペースと Studio</translation>
+        </message>
+        <message>
+            <source>Projects (.ryproj)</source>
+            <translation>プロジェクト(.ryproj)</translation>
+        </message>
+        <message>
+            <source>Sharing and Git</source>
+            <translation>共有と Git</translation>
+        </message>
+        <message>
+            <source>Backups, snapshots and recovery</source>
+            <translation>バックアップ、スナップショット、復元</translation>
+        </message>
+        <message>
+            <source>The AI chat and AI tools</source>
+            <translation>AI チャットと AI ツール</translation>
+        </message>
+        <message>
+            <source>Permissions and security checks</source>
+            <translation>権限とセキュリティチェック</translation>
+        </message>
+        <message>
+            <source>Signing in and keys</source>
+            <translation>サインインとキー</translation>
+        </message>
+        <message>
+            <source>Databases</source>
+            <translation>データベース</translation>
+        </message>
+        <message>
+            <source>Settings</source>
+            <translation>設定</translation>
+        </message>
+        <message>
+            <source>The terminal</source>
+            <translation>ターミナル</translation>
+        </message>
+        <message>
+            <source>Programs RYTE starts</source>
+            <translation>RYTE が起動するプログラム</translation>
+        </message>
+        <message>
+            <source>Background work</source>
+            <translation>バックグラウンド処理</translation>
+        </message>
+        <message>
+            <source>Drawing and previews</source>
+            <translation>描画とプレビュー</translation>
+        </message>
+        <message>
+            <source>Keyboard, mouse and input methods</source>
+            <translation>キーボード、マウス、入力メソッド</translation>
+        </message>
+        <message>
+            <source>Sound</source>
+            <translation>サウンド</translation>
+        </message>
+        <message>
+            <source>Video</source>
+            <translation>ビデオ</translation>
+        </message>
+        <message>
+            <source>Exporting files</source>
+            <translation>ファイルのエクスポート</translation>
+        </message>
+        <message>
+            <source>Importing files</source>
+            <translation>ファイルのインポート</translation>
+        </message>
+        <message>
+            <source>The Log Center itself</source>
+            <translation>Log Center 自体</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogCenter</name>
+        <message>
+            <source>Copy</source>
+            <translation>コピー</translation>
+        </message>
+        <message>
+            <source>Copy as JSON</source>
+            <translation>JSON としてコピー</translation>
+        </message>
+        <message>
+            <source>Bookmark</source>
+            <translation>ブックマーク</translation>
+        </message>
+        <message>
+            <source>Open Source</source>
+            <translation>ソースを開く</translation>
+        </message>
+        <message>
+            <source>Compare Private and General</source>
+            <translation>プライベートと一般を比較</translation>
+        </message>
+        <message>
+            <source>Event #%1 isn't in the list (filters, or it was in another session).</source>
+            <translation>イベント #%1 は一覧にありません(フィルター、または別のセッションのイベントです)。</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>一時停止</translation>
+        </message>
+        <message>
+            <source>Pause or resume the live view</source>
+            <translation>ライブ表示を一時停止または再開</translation>
+        </message>
+        <message>
+            <source>Clear the live view (the log files keep everything)</source>
+            <translation>ライブ表示をクリア(ログファイルにはすべて残る)</translation>
+        </message>
+        <message>
+            <source>This session live, or an earlier session</source>
+            <translation>このセッションのライブ、または以前のセッション</translation>
+        </message>
+        <message>
+            <source>General</source>
+            <translation>標準</translation>
+        </message>
+        <message>
+            <source>The general log: user name, paths, addresses and project names masked</source>
+            <translation>一般ログ: ユーザー名、パス、アドレス、プロジェクト名を伏せ字に</translation>
+        </message>
+        <message>
+            <source>Private</source>
+            <translation>プライベート</translation>
+        </message>
+        <message>
+            <source>The private log: everything, on this computer only</source>
+            <translation>プライベートログ: すべての内容、このコンピューターのみ</translation>
+        </message>
+        <message>
+            <source>Statistics</source>
+            <translation>統計</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>エクスポート…</translation>
+        </message>
+        <message>
+            <source>Save the events the filters keep as a file to share</source>
+            <translation>フィルターに残ったイベントを共有用ファイルとして保存</translation>
+        </message>
+        <message>
+            <source>Open the logs folder</source>
+            <translation>ログフォルダーを開く</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>その他</translation>
+        </message>
+        <message>
+            <source>This session (live)</source>
+            <translation>このセッション(ライブ)</translation>
+        </message>
+        <message>
+            <source>This session (all files)</source>
+            <translation>このセッション(全ファイル)</translation>
+        </message>
+        <message>
+            <source>ended without quitting</source>
+            <translation>終了せずに停止</translation>
+        </message>
+        <message>
+            <source>archived</source>
+            <translation>アーカイブ済み</translation>
+        </message>
+        <message>
+            <source>Session %1 has no private log (it was off then).</source>
+            <translation>セッション %1 にはプライベートログがありません(当時はオフでした)。</translation>
+        </message>
+        <message>
+            <source>No log files for session %1.</source>
+            <translation>セッション %1 のログファイルはありません。</translation>
+        </message>
+        <message>
+            <source>%1 doesn't exist.</source>
+            <translation>%1 は存在しません。</translation>
+        </message>
+        <message>
+            <source>Reading %1…</source>
+            <translation>%1 を読み込んでいます…</translation>
+        </message>
+        <message>
+            <source>Resume</source>
+            <translation>再開</translation>
+        </message>
+        <message>
+            <source>Regular expression: %1</source>
+            <translation>正規表現: %1</translation>
+        </message>
+        <message>
+            <source>Filtering…</source>
+            <translation>絞り込み中…</translation>
+        </message>
+        <message>
+            <source>%1 events</source>
+            <translation>%1 件のイベント</translation>
+        </message>
+        <message>
+            <source>%1 of %2 events</source>
+            <translation>%2 件中 %1 件のイベント</translation>
+        </message>
+        <message>
+            <source>paused</source>
+            <translation>一時停止中</translation>
+        </message>
+        <message>
+            <source>live</source>
+            <translation>ライブ</translation>
+        </message>
+        <message>
+            <source>%1 dropped under load</source>
+            <translation>負荷により %1 件を破棄</translation>
+        </message>
+        <message>
+            <source>disk full: files paused</source>
+            <translation>ディスクがいっぱい: ファイルへの書き込みを停止中</translation>
+        </message>
+        <message>
+            <source>writing to %1</source>
+            <translation>%1 に書き込み中</translation>
+        </message>
+        <message>
+            <source>private log</source>
+            <translation>プライベートログ</translation>
+        </message>
+        <message>
+            <source>general log</source>
+            <translation>一般ログ</translation>
+        </message>
+        <message>
+            <source>Event #%1 isn't in the list.</source>
+            <translation>イベント #%1 は一覧にありません。</translation>
+        </message>
+        <message>
+            <source>Select an event first.</source>
+            <translation>先にイベントを選択してください。</translation>
+        </message>
+        <message>
+            <source>Event #%1 isn't in the other log (is the private log on?).</source>
+            <translation>イベント #%1 はもう一方のログにありません(プライベートログはオンですか?)。</translation>
+        </message>
+        <message>
+            <source>Log Center</source>
+            <translation>Log Center</translation>
+        </message>
+        <message>
+            <source>Private Full Log</source>
+            <translation>プライベート完全ログ</translation>
+        </message>
+        <message>
+            <source>Keep a private log with everything RYTE records?</source>
+            <translation>RYTE が記録するすべての内容をプライベートログとして保存しますか?</translation>
+        </message>
+        <message>
+            <source>It contains your user name, full file paths, project and workspace names, system details, connection details, internal calls and full stack traces, and how sign-ins went (never passwords or keys: only their length and form).
+
+It stays on this computer, readable only by your account; older parts are archived encrypted with a key in the system keychain. Nothing is ever sent anywhere. You can turn it off again in Settings › Logging.</source>
+            <translation>ユーザー名、ファイルの完全パス、プロジェクト名とワークスペース名、システム情報、接続情報、内部呼び出し、完全なスタックトレース、サインインの結果が含まれます(パスワードやキーは決して含まれず、長さと形式だけが残ります)。
+
+このコンピューターだけに保存され、あなたのアカウントだけが読み取れます。古い部分はシステムのキーチェーンのキーで暗号化してアーカイブされます。どこにも送信されません。設定 › ログ でいつでもオフにできます。</translation>
+        </message>
+        <message>
+            <source>Keep a Private Log</source>
+            <translation>プライベートログを保存</translation>
+        </message>
+        <message>
+            <source>RYTE log — %1</source>
+            <translation>RYTE ログ — %1</translation>
+        </message>
+        <message>
+            <source>Export the Private Log</source>
+            <translation>プライベートログのエクスポート</translation>
+        </message>
+        <message>
+            <source>The private log has your user name, paths, project names and more. Export it anyway? (The general log is safer to share.)</source>
+            <translation>プライベートログにはユーザー名、パス、プロジェクト名などが含まれています。それでもエクスポートしますか?(共有には一般ログの方が安全です。)</translation>
+        </message>
+        <message>
+            <source>Text (*.txt)</source>
+            <translation>テキスト (*.txt)</translation>
+        </message>
+        <message>
+            <source>Log file (*.log)</source>
+            <translation>ログファイル (*.log)</translation>
+        </message>
+        <message>
+            <source>JSON Lines (*.jsonl)</source>
+            <translation>JSON Lines (*.jsonl)</translation>
+        </message>
+        <message>
+            <source>JSON (*.json)</source>
+            <translation>JSON (*.json)</translation>
+        </message>
+        <message>
+            <source>CSV (*.csv)</source>
+            <translation>CSV (*.csv)</translation>
+        </message>
+        <message>
+            <source>Web page (*.html)</source>
+            <translation>Web ページ (*.html)</translation>
+        </message>
+        <message>
+            <source>ZIP archive with a diagnostics report (*.zip)</source>
+            <translation>診断レポート付き ZIP アーカイブ (*.zip)</translation>
+        </message>
+        <message>
+            <source>Export Log</source>
+            <translation>ログのエクスポート</translation>
+        </message>
+        <message>
+            <source>Exporting…</source>
+            <translation>エクスポート中…</translation>
+        </message>
+        <message numerus="yes">
+            <source>Exported %n events to %1</source>
+            <translation>
+                <numerusform>%n 件のイベントを %1 にエクスポートしました</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Couldn't export: %1</source>
+            <translation>エクスポートできませんでした: %1</translation>
+        </message>
+        <message>
+            <source>Open Log File…</source>
+            <translation>ログファイルを開く…</translation>
+        </message>
+        <message>
+            <source>Open Log File</source>
+            <translation>ログファイルを開く</translation>
+        </message>
+        <message>
+            <source>RYTE logs (*.jsonl *.zip)</source>
+            <translation>RYTE ログ (*.jsonl *.zip)</translation>
+        </message>
+        <message>
+            <source>Open Current Log in the Editor</source>
+            <translation>現在のログをエディターで開く</translation>
+        </message>
+        <message>
+            <source>Crash Reports…</source>
+            <translation>クラッシュレポート…</translation>
+        </message>
+        <message>
+            <source>Write Diagnostics Report</source>
+            <translation>診断レポートを書き出す</translation>
+        </message>
+        <message>
+            <source>Write Waiting Events Now</source>
+            <translation>待機中のイベントを今すぐ書き込む</translation>
+        </message>
+        <message>
+            <source>The log files are up to date.</source>
+            <translation>ログファイルは最新です。</translation>
+        </message>
+        <message>
+            <source>Start a New Log File</source>
+            <translation>新しいログファイルを開始</translation>
+        </message>
+        <message>
+            <source>A new log file was started.</source>
+            <translation>新しいログファイルを開始しました。</translation>
+        </message>
+        <message>
+            <source>Log files are off.</source>
+            <translation>ログファイルはオフです。</translation>
+        </message>
+        <message>
+            <source>Compress Finished Logs</source>
+            <translation>終了したログを圧縮</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files compressed.</source>
+            <translation>
+                <numerusform>%n 個のログファイルを圧縮しました。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Clean Up Old Logs…</source>
+            <translation>古いログを整理…</translation>
+        </message>
+        <message>
+            <source>Clean Up Logs</source>
+            <translation>ログを整理</translation>
+        </message>
+        <message>
+            <source>Remove every finished session's logs, or only those past the retention period and size limit?</source>
+            <translation>終了したすべてのセッションのログを削除しますか? それとも保存期間とサイズ上限を超えたものだけを削除しますか?</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files removed.</source>
+            <translation>
+                <numerusform>%n 個のログファイルを削除しました。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Check and Repair Logs</source>
+            <translation>ログの検査と修復</translation>
+        </message>
+        <message>
+            <source>Logging Settings</source>
+            <translation>ログ設定</translation>
+        </message>
+        <message>
+            <source>No crash reports. RYTE hasn't crashed or been stopped without quitting.</source>
+            <translation>クラッシュレポートはありません。RYTE はクラッシュも、終了せずに停止したこともありません。</translation>
+        </message>
+        <message>
+            <source>Crash</source>
+            <translation>クラッシュ</translation>
+        </message>
+        <message>
+            <source>Ended without quitting</source>
+            <translation>終了せずに停止</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files checked.</source>
+            <translation>
+                <numerusform>%n 個のログファイルを検査しました。</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n damaged lines moved to .bad files.</source>
+            <translation>
+                <numerusform>破損した %n 行を .bad ファイルに移動しました。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Changed since written: %1</source>
+            <translation>書き込み後に変更: %1</translation>
+        </message>
+        <message>
+            <source>Couldn't write the report: %1</source>
+            <translation>レポートを書き込めませんでした: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogDetailView</name>
+        <message>
+            <source>Details</source>
+            <translation>詳細</translation>
+        </message>
+        <message>
+            <source>Field</source>
+            <translation>フィールド</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>値</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>データ</translation>
+        </message>
+        <message>
+            <source>Stack Trace</source>
+            <translation>スタックトレース</translation>
+        </message>
+        <message>
+            <source>Related</source>
+            <translation>関連</translation>
+        </message>
+        <message>
+            <source>Private Log</source>
+            <translation>プライベートログ</translation>
+        </message>
+        <message>
+            <source>General Log</source>
+            <translation>一般ログ</translation>
+        </message>
+        <message>
+            <source>Private ↔ General</source>
+            <translation>プライベート ↔ 一般</translation>
+        </message>
+        <message>
+            <source>Select an event to see it here.</source>
+            <translation>イベントを選択するとここに表示されます。</translation>
+        </message>
+        <message>
+            <source>Event</source>
+            <translation>イベント</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>時刻</translation>
+        </message>
+        <message>
+            <source>Since start</source>
+            <translation>起動からの経過</translation>
+        </message>
+        <message>
+            <source>Session</source>
+            <translation>セッション</translation>
+        </message>
+        <message>
+            <source>Module</source>
+            <translation>モジュール</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>Project</source>
+            <translation>プロジェクト</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>ワークスペース</translation>
+        </message>
+        <message>
+            <source>Process</source>
+            <translation>プロセス</translation>
+        </message>
+        <message>
+            <source>Thread</source>
+            <translation>スレッド</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>ソース</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>関数</translation>
+        </message>
+        <message>
+            <source>Error code</source>
+            <translation>エラーコード</translation>
+        </message>
+        <message>
+            <source>Trace</source>
+            <translation>トレース</translation>
+        </message>
+        <message>
+            <source>Span</source>
+            <translation>スパン</translation>
+        </message>
+        <message>
+            <source>Parent span</source>
+            <translation>親スパン</translation>
+        </message>
+        <message>
+            <source>Follows</source>
+            <translation>後続</translation>
+        </message>
+        <message>
+            <source>Data (%1)</source>
+            <translation>データ (%1)</translation>
+        </message>
+        <message>
+            <source>Open %1 at line %2</source>
+            <translation>%1 の %2 行目を開く</translation>
+        </message>
+        <message>
+            <source>Stack Trace (%1)</source>
+            <translation>スタックトレース (%1)</translation>
+        </message>
+        <message>
+            <source>Related (%1)</source>
+            <translation>関連 (%1)</translation>
+        </message>
+        <message>
+            <source>The same event in the other log isn't available (the private log is off, or this event isn't in it).</source>
+            <translation>もう一方のログの同じイベントは利用できません(プライベートログがオフか、このイベントが含まれていません)。</translation>
+        </message>
+        <message>
+            <source>Event #%1 in both logs. Marked rows are masked or removed in the general log.</source>
+            <translation>両方のログのイベント #%1 です。マークされた行は一般ログでは伏せ字または削除されます。</translation>
+        </message>
+        <message>
+            <source>Message</source>
+            <translation>メッセージ</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogFilterBar</name>
+        <message>
+            <source>Levels</source>
+            <translation>レベル補正</translation>
+        </message>
+        <message>
+            <source>Warnings and Worse</source>
+            <translation>警告以上</translation>
+        </message>
+        <message>
+            <source>All Levels</source>
+            <translation>すべてのレベル</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>All Studios</source>
+            <translation>すべての Studio</translation>
+        </message>
+        <message>
+            <source>Project</source>
+            <translation>プロジェクト</translation>
+        </message>
+        <message>
+            <source>All Projects</source>
+            <translation>すべてのプロジェクト</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>開始</translation>
+        </message>
+        <message>
+            <source>to</source>
+            <translation>~</translation>
+        </message>
+        <message>
+            <source>Search messages, data, stack traces…</source>
+            <translation>メッセージ、データ、スタックトレースを検索…</translation>
+        </message>
+        <message>
+            <source>Regular Expression</source>
+            <translation>正規表現</translation>
+        </message>
+        <message>
+            <source>Match Case</source>
+            <translation>大文字と小文字を区別する</translation>
+        </message>
+        <message>
+            <source>Bookmarked Only</source>
+            <translation>ブックマークのみ</translation>
+        </message>
+        <message>
+            <source>All Categories</source>
+            <translation>すべてのカテゴリ</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n Categories</source>
+            <translation>
+                <numerusform>%n 個のカテゴリ</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>LogStatsView</name>
+        <message>
+            <source>%1 events</source>
+            <translation>%1 件のイベント</translation>
+        </message>
+        <message>
+            <source>Categories</source>
+            <translation>カテゴリ</translation>
+        </message>
+        <message>
+            <source>Warnings and worse by module</source>
+            <translation>モジュール別の警告以上</translation>
+        </message>
+        <message>
+            <source>Counting…</source>
+            <translation>集計中…</translation>
+        </message>
+        <message>
+            <source>No events to count.</source>
+            <translation>集計するイベントがありません。</translation>
+        </message>
+        <message>
+            <source>Events per minute</source>
+            <translation>1 分あたりのイベント</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogTableModel</name>
+        <message>
+            <source>Time</source>
+            <translation>時刻</translation>
+        </message>
+        <message>
+            <source>Category</source>
+            <translation>カテゴリ</translation>
+        </message>
+        <message>
+            <source>Module</source>
+            <translation>モジュール</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>Message</source>
+            <translation>メッセージ</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>ソース</translation>
+        </message>
+        <message>
+            <source>Severity</source>
+            <translation>重大度</translation>
         </message>
     </context>
     <context>
@@ -16500,6 +17589,26 @@ Max: %4</source>
             <source>Command Help</source>
             <translation>コマンドヘルプ</translation>
         </message>
+        <message>
+            <source>binary</source>
+            <translation>バイナリ</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>変更はありません</translation>
+        </message>
+        <message>
+            <source>Switch Branch…</source>
+            <translation>ブランチを切り替え…</translation>
+        </message>
+        <message>
+            <source>%1 isn't in the open workspace.</source>
+            <translation>%1 は開いているワークスペースにありません。</translation>
+        </message>
+        <message>
+            <source>Workspace: Log Center</source>
+            <translation>ワークスペース: Log Center</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -17827,10 +18936,6 @@ Max: %4</source>
         <message>
             <source>%1 took too long</source>
             <translation>%1 に時間がかかりすぎました</translation>
-        </message>
-        <message>
-            <source>Could not copy %1</source>
-            <translation>%1 をコピーできません</translation>
         </message>
         <message>
             <source>Could not create the link in /usr/bin</source>
@@ -19249,6 +20354,13 @@ Requires %1</source>
         <message>
             <source>Could not create a pseudo terminal: %1</source>
             <translation>疑似端末を作成できません: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>QFile</name>
+        <message>
+            <source>Could not copy %1</source>
+            <translation>%1 をコピーできません</translation>
         </message>
     </context>
     <context>
@@ -27290,6 +28402,246 @@ Add puts new ones in; Play Game tries it.</source>
         <message>
             <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Every format is read inside RYTE.</source>
             <translation>サウンドファイル (WAV、MP3、FLAC、OGG…) を波形・スペクトル編集で開きます。オフにすると簡易プレーヤーで開きます。すべての形式を RYTE の中で読み込みます。</translation>
+        </message>
+        <message>
+            <source>Logging</source>
+            <translation>ログ</translation>
+        </message>
+        <message>
+            <source>Save Log Files</source>
+            <translation>ログファイルを保存</translation>
+        </message>
+        <message>
+            <source>Write RYTE's log to files in the logs folder. Off: the Log Center still shows this session's events, nothing is written. Logs never leave this computer unless you export them.</source>
+            <translation>RYTE のログをログフォルダーのファイルに書き込みます。オフ: Log Center にはこのセッションのイベントが表示されますが、何も書き込まれません。エクスポートしない限り、ログがこのコンピューターから出ることはありません。</translation>
+        </message>
+        <message>
+            <source>Logs Folder</source>
+            <translation>ログフォルダー</translation>
+        </message>
+        <message>
+            <source>Where log files go. Empty: the logs folder in RYTE's data folder (Log Center › Open Folder shows it).</source>
+            <translation>ログファイルの保存先です。空欄: RYTE のデータフォルダー内の logs フォルダー(Log Center › フォルダーを開く で表示)。</translation>
+        </message>
+        <message>
+            <source>Log Level</source>
+            <translation>ログレベル</translation>
+        </message>
+        <message>
+            <source>Events below this level are not recorded. Lower levels (Debug, Trace) help find problems but write much more.</source>
+            <translation>このレベル未満のイベントは記録されません。低いレベル(デバッグ、トレース)は問題の調査に役立ちますが、書き込み量がずっと増えます。</translation>
+        </message>
+        <message>
+            <source>Trace</source>
+            <translation>トレース</translation>
+        </message>
+        <message>
+            <source>Verbose</source>
+            <translation>詳細</translation>
+        </message>
+        <message>
+            <source>Notice</source>
+            <translation>通知</translation>
+        </message>
+        <message>
+            <source>Critical</source>
+            <translation>重大</translation>
+        </message>
+        <message>
+            <source>Fatal</source>
+            <translation>致命的</translation>
+        </message>
+        <message>
+            <source>Private Full Log</source>
+            <translation>プライベート完全ログ</translation>
+        </message>
+        <message>
+            <source>Also keep the private full log: user name, full paths, project names, connection details and full stack traces, readable only by your account. Old private logs are archived encrypted with a key in the system keychain. Turning it on from the Log Center asks for your consent first.</source>
+            <translation>プライベート完全ログも保存します: ユーザー名、完全パス、プロジェクト名、接続情報、完全なスタックトレースを含み、あなたのアカウントだけが読み取れます。古いプライベートログはシステムのキーチェーンのキーで暗号化してアーカイブされます。Log Center からオンにすると、先に同意を求めます。</translation>
+        </message>
+        <message>
+            <source>General Full Log</source>
+            <translation>一般完全ログ</translation>
+        </message>
+        <message>
+            <source>Keep the general log: the same events with the user name, paths, IP addresses and project names masked and request contents removed, safe to share when you choose to.</source>
+            <translation>一般ログを保存します: 同じイベントからユーザー名、パス、IP アドレス、プロジェクト名を伏せ、要求の内容を除いたもので、必要なときに安心して共有できます。</translation>
+        </message>
+        <message>
+            <source>Muted Categories</source>
+            <translation>ミュートするカテゴリ</translation>
+        </message>
+        <message>
+            <source>Categories whose events are not recorded (Critical and Fatal still are), e.g. Network, Input. Log Center › Categories lists them.</source>
+            <translation>イベントを記録しないカテゴリ(重大と致命的は記録されます)。例: Network、Input。Log Center › カテゴリ で一覧表示されます。</translation>
+        </message>
+        <message>
+            <source>Category Levels</source>
+            <translation>カテゴリ別レベル</translation>
+        </message>
+        <message>
+            <source>A level for single categories, overriding Log Level: { "Network": "debug", "Input": "warning" }.</source>
+            <translation>特定のカテゴリのレベルで、ログレベルより優先されます: { "Network": "debug", "Input": "warning" }。</translation>
+        </message>
+        <message>
+            <source>Module Levels</source>
+            <translation>モジュール別レベル</translation>
+        </message>
+        <message>
+            <source>A level for single modules (the source folder, such as editor or ai, or an extension id), overriding Log Level: { "ai": "trace" }.</source>
+            <translation>特定のモジュール(editor や ai などのソースフォルダー、または拡張機能 ID)のレベルで、ログレベルより優先されます: { "ai": "trace" }。</translation>
+        </message>
+        <message>
+            <source>Log File Format</source>
+            <translation>ログファイルの形式</translation>
+        </message>
+        <message>
+            <source>Text (.log) to read in any editor, JSON Lines (.jsonl) for the Log Center and tools, or both. The Log Center reads only .jsonl.</source>
+            <translation>どのエディターでも読めるテキスト(.log)、Log Center とツール用の JSON Lines(.jsonl)、またはその両方。Log Center が読むのは .jsonl だけです。</translation>
+        </message>
+        <message>
+            <source>Text and JSON Lines</source>
+            <translation>テキストと JSON Lines</translation>
+        </message>
+        <message>
+            <source>Text only</source>
+            <translation>テキストのみ</translation>
+        </message>
+        <message>
+            <source>JSON Lines only</source>
+            <translation>JSON Lines のみ</translation>
+        </message>
+        <message>
+            <source>How times appear in .log files: iso (local time with offset), utc, local, or a pattern such as yyyy-MM-dd HH:mm:ss.zzz.</source>
+            <translation>.log ファイルでの時刻の表記: iso(オフセット付きローカル時刻)、utc、local、または yyyy-MM-dd HH:mm:ss.zzz などのパターン。</translation>
+        </message>
+        <message>
+            <source>Files per Category</source>
+            <translation>カテゴリ別ファイル</translation>
+        </message>
+        <message>
+            <source>Also write each category's events to categories/&lt;category&gt;/&lt;date&gt;.log (general log only).</source>
+            <translation>各カテゴリのイベントを categories/&lt;カテゴリ&gt;/&lt;日付&gt;.log にも書き込みます(一般ログのみ)。</translation>
+        </message>
+        <message>
+            <source>Files per Project</source>
+            <translation>プロジェクト別ファイル</translation>
+        </message>
+        <message>
+            <source>Also write each project's and workspace's events to projects/ and workspaces/ (general log only).</source>
+            <translation>各プロジェクトとワークスペースのイベントを projects/ と workspaces/ にも書き込みます(一般ログのみ)。</translation>
+        </message>
+        <message>
+            <source>Largest Log File (MB)</source>
+            <translation>最大ログファイルサイズ (MB)</translation>
+        </message>
+        <message>
+            <source>A log file this big is closed and a new part started.</source>
+            <translation>ログファイルがこのサイズに達すると閉じ、新しいパートを開始します。</translation>
+        </message>
+        <message>
+            <source>Logs Folder Limit (MB)</source>
+            <translation>ログフォルダーの上限 (MB)</translation>
+        </message>
+        <message>
+            <source>When the logs folder grows past this, the oldest finished logs are removed.</source>
+            <translation>ログフォルダーがこれを超えると、終了した最も古いログから削除します。</translation>
+        </message>
+        <message>
+            <source>Keep Logs (Days)</source>
+            <translation>ログの保存期間(日)</translation>
+        </message>
+        <message>
+            <source>Finished logs older than this are removed.</source>
+            <translation>これより古い終了済みのログは削除されます。</translation>
+        </message>
+        <message>
+            <source>Compress Old Logs</source>
+            <translation>古いログを圧縮</translation>
+        </message>
+        <message>
+            <source>Finished sessions are packed into .zip archives (the private log's archives encrypted).</source>
+            <translation>終了したセッションを .zip アーカイブにまとめます(プライベートログのアーカイブは暗号化)。</translation>
+        </message>
+        <message>
+            <source>Clean Up Automatically</source>
+            <translation>自動で整理</translation>
+        </message>
+        <message>
+            <source>Remove logs past Keep Logs and Logs Folder Limit in the background. Off: only Log Center › Clean Up removes them.</source>
+            <translation>ログの保存期間とログフォルダーの上限を超えたログをバックグラウンドで削除します。オフ: Log Center › 整理 でのみ削除します。</translation>
+        </message>
+        <message>
+            <source>Write Interval (ms)</source>
+            <translation>書き込み間隔 (ms)</translation>
+        </message>
+        <message>
+            <source>How often waiting events are written to disk. Errors are written at once.</source>
+            <translation>待機中のイベントをディスクに書き込む間隔です。エラーはすぐに書き込まれます。</translation>
+        </message>
+        <message>
+            <source>Queue Size (Events)</source>
+            <translation>キューのサイズ(イベント数)</translation>
+        </message>
+        <message>
+            <source>Events that can wait for the writer. When more arrive, Trace, Debug and Verbose events are dropped first (the Log Center counts them).</source>
+            <translation>書き込みを待てるイベント数です。それ以上届くと、トレース、デバッグ、詳細のイベントから破棄されます(Log Center がその数を数えます)。</translation>
+        </message>
+        <message>
+            <source>Events in Memory</source>
+            <translation>メモリ内のイベント数</translation>
+        </message>
+        <message>
+            <source>Events of this session the Log Center keeps in memory for the live view. Older ones are read from the files.</source>
+            <translation>Log Center がライブ表示のためにメモリに保持する、このセッションのイベント数です。それより古いものはファイルから読み込みます。</translation>
+        </message>
+        <message>
+            <source>Extra Masking Rules</source>
+            <translation>追加の伏せ字ルール</translation>
+        </message>
+        <message>
+            <source>Regular expressions; every match is replaced by *** in the general log, e.g. a customer code pattern.</source>
+            <translation>正規表現です。一般ログで一致した部分はすべて *** に置き換えられます。例: 顧客コードのパターン。</translation>
+        </message>
+        <message>
+            <source>Detailed Diagnostics</source>
+            <translation>詳細な診断</translation>
+        </message>
+        <message>
+            <source>Record memory and CPU use every 30 seconds and a stack trace with every error. For finding a problem; writes more.</source>
+            <translation>30 秒ごとにメモリと CPU の使用量を、エラーごとにスタックトレースを記録します。問題の調査用で、書き込み量が増えます。</translation>
+        </message>
+        <message>
+            <source>Copy to Standard Error</source>
+            <translation>標準エラーにコピー</translation>
+        </message>
+        <message>
+            <source>Also print each event to standard error (when RYTE is started from a terminal).</source>
+            <translation>各イベントを標準エラーにも出力します(RYTE をターミナルから起動したとき)。</translation>
+        </message>
+        <message>
+            <source>Log Center: Follow New Events</source>
+            <translation>Log Center: 新しいイベントを追う</translation>
+        </message>
+        <message>
+            <source>The live view scrolls to new events while it is at the bottom.</source>
+            <translation>ライブ表示が一番下にあるとき、新しいイベントまでスクロールします。</translation>
+        </message>
+        <message>
+            <source>Log Center: Source Column</source>
+            <translation>Log Center: ソース列</translation>
+        </message>
+        <message>
+            <source>Show the source file and line of each event in the list.</source>
+            <translation>一覧に各イベントのソースファイルと行を表示します。</translation>
+        </message>
+        <message>
+            <source>Log Center: Color by Level</source>
+            <translation>Log Center: レベルで色分け</translation>
+        </message>
+        <message>
+            <source>Warnings, errors and worse are colored in the list.</source>
+            <translation>警告、エラー、それより重大なものを一覧で色分けします。</translation>
         </message>
     </context>
     <context>

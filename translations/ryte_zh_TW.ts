@@ -2757,7 +2757,7 @@ RMS：%2 dBFS
         </message>
         <message>
             <source>Line %1: %2</source>
-            <translation>第 %1 行：%2</translation>
+            <translation>第 %1 行:%2</translation>
         </message>
         <message>
             <source>FUNCTION needs a name and can't be inside another block</source>
@@ -3758,6 +3758,258 @@ Macros: %8</source>
         <message>
             <source>Time the registry, the screen scan and the help, and show where the log and macros are</source>
             <translation>測量登錄、畫面掃描和說明所需時間，並顯示記錄和巨集的位置</translation>
+        </message>
+        <message>
+            <source>Open the Log Center with this session's live log</source>
+            <translation>以本工作階段的即時記錄開啟 Log Center</translation>
+        </message>
+        <message>
+            <source>Close the Log Center (logging goes on)</source>
+            <translation>關閉 Log Center(記錄仍會繼續)</translation>
+        </message>
+        <message>
+            <source>Pause the live view (events are still recorded)</source>
+            <translation>暫停即時檢視(事件仍會記錄)</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.RESUME</source>
+            <translation>COMMAND.LOG.RESUME</translation>
+        </message>
+        <message>
+            <source>Resume the live view, catching up on what came in</source>
+            <translation>繼續即時檢視，並補上期間收到的事件</translation>
+        </message>
+        <message>
+            <source>Empty the live view (the log files keep everything)</source>
+            <translation>清空即時檢視(記錄檔保留全部內容)</translation>
+        </message>
+        <message>
+            <source>Search the log shown: text, or a regular expression</source>
+            <translation>搜尋目前顯示的記錄：文字或規則運算式</translation>
+        </message>
+        <message>
+            <source>%1 of %2 events</source>
+            <translation>%2 個事件中的 %1 個</translation>
+        </message>
+        <message>
+            <source>Filter the log shown by level, categories and time; RESET shows everything</source>
+            <translation>依層級、類別和時間篩選目前的記錄；RESET 顯示全部</translation>
+        </message>
+        <message>
+            <source>Show events from a level up, or with FILES, record from that level up</source>
+            <translation>顯示此層級以上的事件；加上 FILES 則只記錄此層級以上</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.LEVEL with the level it showed before</source>
+            <translation>以先前顯示的層級執行 COMMAND.LOG.LEVEL</translation>
+        </message>
+        <message>
+            <source>Recorded from %1 up</source>
+            <translation>記錄 %1 以上</translation>
+        </message>
+        <message>
+            <source>Recorded from %1 up (was %2)</source>
+            <translation>記錄 %1 以上(先前為 %2)</translation>
+        </message>
+        <message>
+            <source>List categories, show only some, or mute and unmute one in the files</source>
+            <translation>列出類別、只顯示部分類別，或在檔案中靜音與取消靜音某個類別</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.CATEGORY with UNMUTE or MUTE</source>
+            <translation>加上 UNMUTE 或 MUTE 的 COMMAND.LOG.CATEGORY</translation>
+        </message>
+        <message>
+            <source>muted</source>
+            <translation>已靜音</translation>
+        </message>
+        <message>
+            <source>No category %1 (COMMAND.LOG.CATEGORY lists them)</source>
+            <translation>沒有類別 %1(COMMAND.LOG.CATEGORY 可列出類別)</translation>
+        </message>
+        <message>
+            <source>No category is muted</source>
+            <translation>沒有靜音的類別</translation>
+        </message>
+        <message>
+            <source>Muted: %1</source>
+            <translation>已靜音：%1</translation>
+        </message>
+        <message>
+            <source>Show the private full log (asks for consent the first time)</source>
+            <translation>顯示私人完整記錄(第一次會徵求同意)</translation>
+        </message>
+        <message>
+            <source>COMMAND.LOG.GENERAL.OPEN</source>
+            <translation>COMMAND.LOG.GENERAL.OPEN</translation>
+        </message>
+        <message>
+            <source>Showing the private log.</source>
+            <translation>正在顯示私人記錄。</translation>
+        </message>
+        <message>
+            <source>The private log stays off.</source>
+            <translation>私人記錄維持關閉。</translation>
+        </message>
+        <message>
+            <source>Asking for consent to the private log…</source>
+            <translation>正在徵求私人記錄的同意…</translation>
+        </message>
+        <message>
+            <source>Show the general (de-identified) log</source>
+            <translation>顯示一般(去識別化)記錄</translation>
+        </message>
+        <message>
+            <source>Compare an event in the private and general logs (by default the selected one)</source>
+            <translation>在私人記錄與一般記錄中比較一個事件(預設為選取的事件)</translation>
+        </message>
+        <message>
+            <source>Open a log file (.jsonl or archive) in the Log Center, or with no path the current log in an editor</source>
+            <translation>在 Log Center 中開啟記錄檔(.jsonl 或封存檔)；沒有路徑時在編輯器中開啟目前的記錄</translation>
+        </message>
+        <message>
+            <source>No log file yet: %1</source>
+            <translation>還沒有記錄檔：%1</translation>
+        </message>
+        <message>
+            <source>Show the logs folder in the file manager</source>
+            <translation>在檔案管理員中顯示記錄資料夾</translation>
+        </message>
+        <message>
+            <source>Write every waiting event to the log files now</source>
+            <translation>立即將所有等待中的事件寫入記錄檔</translation>
+        </message>
+        <message>
+            <source>The log files are up to date.</source>
+            <translation>記錄檔已是最新。</translation>
+        </message>
+        <message>
+            <source>Start a new log file (the current one moves to sessions/)</source>
+            <translation>開始新的記錄檔(目前的檔案移到 sessions/)</translation>
+        </message>
+        <message>
+            <source>Log files are off.</source>
+            <translation>記錄檔已關閉。</translation>
+        </message>
+        <message>
+            <source>A new log file was started.</source>
+            <translation>已開始新的記錄檔。</translation>
+        </message>
+        <message>
+            <source>Compress finished sessions' logs into archives/ (private ones encrypted)</source>
+            <translation>將已結束工作階段的記錄壓縮到 archives/(私人記錄會加密)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files compressed.</source>
+            <translation>
+                <numerusform>已壓縮 %n 個記錄檔。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>List the sessions with logs, newest first</source>
+            <translation>列出有記錄的工作階段，最新的在前</translation>
+        </message>
+        <message>
+            <source>this session</source>
+            <translation>本工作階段</translation>
+        </message>
+        <message>
+            <source>ended without quitting</source>
+            <translation>未正常結束</translation>
+        </message>
+        <message>
+            <source>archived</source>
+            <translation>已封存</translation>
+        </message>
+        <message>
+            <source>private log</source>
+            <translation>私人記錄</translation>
+        </message>
+        <message>
+            <source>No logs yet</source>
+            <translation>還沒有記錄</translation>
+        </message>
+        <message>
+            <source>Open a session's log: an id from LOG.SESSION.LIST, LIVE, CURRENT or PREVIOUS</source>
+            <translation>開啟工作階段的記錄：LOG.SESSION.LIST 中的 ID、LIVE、CURRENT 或 PREVIOUS</translation>
+        </message>
+        <message>
+            <source>No earlier session has logs</source>
+            <translation>沒有更早的工作階段有記錄</translation>
+        </message>
+        <message>
+            <source>Open a log archive (.zip), by default the newest one</source>
+            <translation>開啟記錄封存檔(.zip)，預設為最新的一個</translation>
+        </message>
+        <message>
+            <source>No archived logs yet (COMMAND.LOG.FILE.COMPRESS makes them)</source>
+            <translation>還沒有封存的記錄(以 COMMAND.LOG.FILE.COMPRESS 建立)</translation>
+        </message>
+        <message>
+            <source>Remove logs past the retention period and size limit; ALL removes every finished session's</source>
+            <translation>刪除超過保留期限與大小上限的記錄；ALL 刪除所有已結束工作階段的記錄</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files removed.</source>
+            <translation>
+                <numerusform>已刪除 %n 個記錄檔。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Open a crash report (1 = the newest) or list them with LIST</source>
+            <translation>開啟當機報告(1 = 最新)或以 LIST 列出</translation>
+        </message>
+        <message>
+            <source>No crash reports. RYTE hasn't crashed or been stopped without quitting.</source>
+            <translation>沒有當機報告。RYTE 沒有當機過，也沒有未正常結束而停止過。</translation>
+        </message>
+        <message>
+            <source>Crash</source>
+            <translation>當機</translation>
+        </message>
+        <message>
+            <source>Ended without quitting</source>
+            <translation>未正常結束</translation>
+        </message>
+        <message numerus="yes">
+            <source>There are %n crash reports.</source>
+            <translation>
+                <numerusform>共有 %n 份當機報告。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Write a diagnostics report (system, RYTE, logging health) and open it</source>
+            <translation>寫入診斷報告(系統、RYTE、記錄狀態)並開啟</translation>
+        </message>
+        <message>
+            <source>Couldn't write the report: %1</source>
+            <translation>無法寫入報告：%1</translation>
+        </message>
+        <message>
+            <source>Show statistics of the events the filters keep</source>
+            <translation>顯示篩選後事件的統計</translation>
+        </message>
+        <message>
+            <source>Export the events the filters keep: txt, log, jsonl, json, csv, html or zip</source>
+            <translation>匯出篩選後的事件：txt、log、jsonl、json、csv、html 或 zip</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n events exported to %1</source>
+            <translation>
+                <numerusform>已將 %n 個事件匯出到 %1</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>This is the private log: it has your user name, paths and project names.</source>
+            <translation>這是私人記錄：其中有你的使用者名稱、路徑和專案名稱。</translation>
+        </message>
+        <message>
+            <source>Open the logging settings</source>
+            <translation>開啟記錄設定</translation>
+        </message>
+        <message>
+            <source>List the LOG commands</source>
+            <translation>列出 LOG 命令</translation>
         </message>
     </context>
     <context>
@@ -5955,6 +6207,21 @@ Macros: %8</source>
         <message>
             <source>The extension host stopped responding (an extension may be stuck in a loop); restarting it.</source>
             <translation>擴充功能主機沒有回應（某個擴充功能可能陷入無窮迴圈），正在重新啟動。</translation>
+        </message>
+    </context>
+    <context>
+        <name>ExtensionLog</name>
+        <message>
+            <source>"%1" isn't a valid category name (letters, digits, . _ -)</source>
+            <translation>「%1」不是有效的類別名稱(字母、數字、. _ -)</translation>
+        </message>
+        <message>
+            <source>The category "%1" is taken or isn't a valid name (letters, digits, . _ -, up to 64)</source>
+            <translation>類別「%1」已被使用或不是有效名稱(字母、數字、. _ -，最多 64 個字元)</translation>
+        </message>
+        <message>
+            <source>Unknown log request %1</source>
+            <translation>未知的記錄要求 %1</translation>
         </message>
     </context>
     <context>
@@ -8407,6 +8674,828 @@ Decimal: %3</source>
         <message>
             <source>Extensions</source>
             <translation>擴充功能</translation>
+        </message>
+    </context>
+    <context>
+        <name>Log</name>
+        <message>
+            <source>Trace</source>
+            <translation>追蹤</translation>
+        </message>
+        <message>
+            <source>Debug</source>
+            <translation>偵錯</translation>
+        </message>
+        <message>
+            <source>Verbose</source>
+            <translation>詳細</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>資訊</translation>
+        </message>
+        <message>
+            <source>Notice</source>
+            <translation>通知</translation>
+        </message>
+        <message>
+            <source>Warning</source>
+            <translation>警告</translation>
+        </message>
+        <message>
+            <source>Error</source>
+            <translation>錯誤</translation>
+        </message>
+        <message>
+            <source>Critical</source>
+            <translation>嚴重</translation>
+        </message>
+        <message>
+            <source>Fatal</source>
+            <translation>致命</translation>
+        </message>
+        <message>
+            <source>The operating system and the process</source>
+            <translation>作業系統與處理程序</translation>
+        </message>
+        <message>
+            <source>RYTE's core services</source>
+            <translation>RYTE 核心服務</translation>
+        </message>
+        <message>
+            <source>Starting RYTE</source>
+            <translation>啟動 RYTE</translation>
+        </message>
+        <message>
+            <source>Quitting RYTE</source>
+            <translation>結束 RYTE</translation>
+        </message>
+        <message>
+            <source>The debugger and debug sessions</source>
+            <translation>偵錯工具與偵錯工作階段</translation>
+        </message>
+        <message>
+            <source>Errors without a better category</source>
+            <translation>沒有更合適類別的錯誤</translation>
+        </message>
+        <message>
+            <source>Crashes and abnormal exits</source>
+            <translation>當機與異常結束</translation>
+        </message>
+        <message>
+            <source>Builds and tasks</source>
+            <translation>建置與工作</translation>
+        </message>
+        <message>
+            <source>Compilers and their output</source>
+            <translation>編譯器及其輸出</translation>
+        </message>
+        <message>
+            <source>Running programs, games and apps</source>
+            <translation>執行程式、遊戲與應用程式</translation>
+        </message>
+        <message>
+            <source>Windows, widgets and Qt messages</source>
+            <translation>視窗、元件與 Qt 訊息</translation>
+        </message>
+        <message>
+            <source>Menu commands and the command console</source>
+            <translation>選單命令與命令主控台</translation>
+        </message>
+        <message>
+            <source>Built-in add-ons</source>
+            <translation>內建附加元件</translation>
+        </message>
+        <message>
+            <source>Extensions and the extension host</source>
+            <translation>擴充功能與擴充功能主機</translation>
+        </message>
+        <message>
+            <source>Network requests</source>
+            <translation>網路要求</translation>
+        </message>
+        <message>
+            <source>Timings and samples</source>
+            <translation>計時與取樣</translation>
+        </message>
+        <message>
+            <source>Memory use</source>
+            <translation>記憶體使用</translation>
+        </message>
+        <message>
+            <source>Processor use</source>
+            <translation>處理器使用</translation>
+        </message>
+        <message>
+            <source>Graphics and the GPU</source>
+            <translation>圖形與 GPU</translation>
+        </message>
+        <message>
+            <source>Files and folders</source>
+            <translation>檔案與資料夾</translation>
+        </message>
+        <message>
+            <source>Workspaces and Studios</source>
+            <translation>工作區與 Studio</translation>
+        </message>
+        <message>
+            <source>Projects (.ryproj)</source>
+            <translation>專案(.ryproj)</translation>
+        </message>
+        <message>
+            <source>Sharing and Git</source>
+            <translation>共用與 Git</translation>
+        </message>
+        <message>
+            <source>Backups, snapshots and recovery</source>
+            <translation>備份、快照與復原</translation>
+        </message>
+        <message>
+            <source>The AI chat and AI tools</source>
+            <translation>AI 聊天與 AI 工具</translation>
+        </message>
+        <message>
+            <source>Permissions and security checks</source>
+            <translation>權限與安全性檢查</translation>
+        </message>
+        <message>
+            <source>Signing in and keys</source>
+            <translation>登入與金鑰</translation>
+        </message>
+        <message>
+            <source>Databases</source>
+            <translation>資料庫</translation>
+        </message>
+        <message>
+            <source>Settings</source>
+            <translation>設定</translation>
+        </message>
+        <message>
+            <source>The terminal</source>
+            <translation>終端機</translation>
+        </message>
+        <message>
+            <source>Programs RYTE starts</source>
+            <translation>RYTE 啟動的程式</translation>
+        </message>
+        <message>
+            <source>Background work</source>
+            <translation>背景工作</translation>
+        </message>
+        <message>
+            <source>Drawing and previews</source>
+            <translation>繪製與預覽</translation>
+        </message>
+        <message>
+            <source>Keyboard, mouse and input methods</source>
+            <translation>鍵盤、滑鼠與輸入法</translation>
+        </message>
+        <message>
+            <source>Sound</source>
+            <translation>聲音</translation>
+        </message>
+        <message>
+            <source>Video</source>
+            <translation>影片</translation>
+        </message>
+        <message>
+            <source>Exporting files</source>
+            <translation>匯出檔案</translation>
+        </message>
+        <message>
+            <source>Importing files</source>
+            <translation>匯入檔案</translation>
+        </message>
+        <message>
+            <source>The Log Center itself</source>
+            <translation>Log Center 本身</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogCenter</name>
+        <message>
+            <source>Copy</source>
+            <translation>複製</translation>
+        </message>
+        <message>
+            <source>Copy as JSON</source>
+            <translation>複製為 JSON</translation>
+        </message>
+        <message>
+            <source>Bookmark</source>
+            <translation>書籤</translation>
+        </message>
+        <message>
+            <source>Open Source</source>
+            <translation>開啟原始碼</translation>
+        </message>
+        <message>
+            <source>Compare Private and General</source>
+            <translation>比較私人與一般記錄</translation>
+        </message>
+        <message>
+            <source>Event #%1 isn't in the list (filters, or it was in another session).</source>
+            <translation>事件 #%1 不在清單中(被篩選掉，或屬於另一個工作階段)。</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>暫停</translation>
+        </message>
+        <message>
+            <source>Pause or resume the live view</source>
+            <translation>暫停或繼續即時檢視</translation>
+        </message>
+        <message>
+            <source>Clear the live view (the log files keep everything)</source>
+            <translation>清除即時檢視(記錄檔保留全部內容)</translation>
+        </message>
+        <message>
+            <source>This session live, or an earlier session</source>
+            <translation>本工作階段即時記錄，或更早的工作階段</translation>
+        </message>
+        <message>
+            <source>General</source>
+            <translation>通用</translation>
+        </message>
+        <message>
+            <source>The general log: user name, paths, addresses and project names masked</source>
+            <translation>一般記錄：使用者名稱、路徑、位址和專案名稱已遮蔽</translation>
+        </message>
+        <message>
+            <source>Private</source>
+            <translation>私人</translation>
+        </message>
+        <message>
+            <source>The private log: everything, on this computer only</source>
+            <translation>私人記錄：全部內容，只存在這台電腦上</translation>
+        </message>
+        <message>
+            <source>Statistics</source>
+            <translation>統計</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>匯出…</translation>
+        </message>
+        <message>
+            <source>Save the events the filters keep as a file to share</source>
+            <translation>將篩選後的事件儲存為可分享的檔案</translation>
+        </message>
+        <message>
+            <source>Open the logs folder</source>
+            <translation>開啟記錄資料夾</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>更多</translation>
+        </message>
+        <message>
+            <source>This session (live)</source>
+            <translation>本工作階段(即時)</translation>
+        </message>
+        <message>
+            <source>This session (all files)</source>
+            <translation>本工作階段(所有檔案)</translation>
+        </message>
+        <message>
+            <source>ended without quitting</source>
+            <translation>未正常結束</translation>
+        </message>
+        <message>
+            <source>archived</source>
+            <translation>已封存</translation>
+        </message>
+        <message>
+            <source>Session %1 has no private log (it was off then).</source>
+            <translation>工作階段 %1 沒有私人記錄(當時未開啟)。</translation>
+        </message>
+        <message>
+            <source>No log files for session %1.</source>
+            <translation>工作階段 %1 沒有記錄檔。</translation>
+        </message>
+        <message>
+            <source>%1 doesn't exist.</source>
+            <translation>%1 不存在。</translation>
+        </message>
+        <message>
+            <source>Reading %1…</source>
+            <translation>正在讀取 %1…</translation>
+        </message>
+        <message>
+            <source>Resume</source>
+            <translation>繼續</translation>
+        </message>
+        <message>
+            <source>Regular expression: %1</source>
+            <translation>規則運算式：%1</translation>
+        </message>
+        <message>
+            <source>Filtering…</source>
+            <translation>正在篩選…</translation>
+        </message>
+        <message>
+            <source>%1 events</source>
+            <translation>%1 個事件</translation>
+        </message>
+        <message>
+            <source>%1 of %2 events</source>
+            <translation>%2 個事件中的 %1 個</translation>
+        </message>
+        <message>
+            <source>paused</source>
+            <translation>已暫停</translation>
+        </message>
+        <message>
+            <source>live</source>
+            <translation>即時</translation>
+        </message>
+        <message>
+            <source>%1 dropped under load</source>
+            <translation>因負載捨棄 %1 個</translation>
+        </message>
+        <message>
+            <source>disk full: files paused</source>
+            <translation>磁碟已滿：已暫停寫入檔案</translation>
+        </message>
+        <message>
+            <source>writing to %1</source>
+            <translation>正在寫入 %1</translation>
+        </message>
+        <message>
+            <source>private log</source>
+            <translation>私人記錄</translation>
+        </message>
+        <message>
+            <source>general log</source>
+            <translation>一般記錄</translation>
+        </message>
+        <message>
+            <source>Event #%1 isn't in the list.</source>
+            <translation>事件 #%1 不在清單中。</translation>
+        </message>
+        <message>
+            <source>Select an event first.</source>
+            <translation>請先選取一個事件。</translation>
+        </message>
+        <message>
+            <source>Event #%1 isn't in the other log (is the private log on?).</source>
+            <translation>事件 #%1 不在另一份記錄中(私人記錄是否已開啟？)。</translation>
+        </message>
+        <message>
+            <source>Log Center</source>
+            <translation>Log Center</translation>
+        </message>
+        <message>
+            <source>Private Full Log</source>
+            <translation>私人完整記錄</translation>
+        </message>
+        <message>
+            <source>Keep a private log with everything RYTE records?</source>
+            <translation>要保留一份包含 RYTE 所記錄全部內容的私人記錄嗎？</translation>
+        </message>
+        <message>
+            <source>It contains your user name, full file paths, project and workspace names, system details, connection details, internal calls and full stack traces, and how sign-ins went (never passwords or keys: only their length and form).
+
+It stays on this computer, readable only by your account; older parts are archived encrypted with a key in the system keychain. Nothing is ever sent anywhere. You can turn it off again in Settings › Logging.</source>
+            <translation>其中包含你的使用者名稱、完整檔案路徑、專案與工作區名稱、系統資訊、連線資訊、內部呼叫、完整堆疊追蹤，以及登入結果(絕不包含密碼或金鑰，只記錄其長度和格式)。
+
+它只存在這台電腦上，只有你的帳戶可以讀取；較舊的部分會以系統金鑰圈中的金鑰加密封存。不會傳送到任何地方。你可以在 設定 › 記錄 中再次關閉。</translation>
+        </message>
+        <message>
+            <source>Keep a Private Log</source>
+            <translation>保留私人記錄</translation>
+        </message>
+        <message>
+            <source>RYTE log — %1</source>
+            <translation>RYTE 記錄 — %1</translation>
+        </message>
+        <message>
+            <source>Export the Private Log</source>
+            <translation>匯出私人記錄</translation>
+        </message>
+        <message>
+            <source>The private log has your user name, paths, project names and more. Export it anyway? (The general log is safer to share.)</source>
+            <translation>私人記錄包含你的使用者名稱、路徑、專案名稱等。仍要匯出嗎？(一般記錄較適合分享。)</translation>
+        </message>
+        <message>
+            <source>Text (*.txt)</source>
+            <translation>文字 (*.txt)</translation>
+        </message>
+        <message>
+            <source>Log file (*.log)</source>
+            <translation>記錄檔 (*.log)</translation>
+        </message>
+        <message>
+            <source>JSON Lines (*.jsonl)</source>
+            <translation>JSON Lines (*.jsonl)</translation>
+        </message>
+        <message>
+            <source>JSON (*.json)</source>
+            <translation>JSON (*.json)</translation>
+        </message>
+        <message>
+            <source>CSV (*.csv)</source>
+            <translation>CSV (*.csv)</translation>
+        </message>
+        <message>
+            <source>Web page (*.html)</source>
+            <translation>網頁 (*.html)</translation>
+        </message>
+        <message>
+            <source>ZIP archive with a diagnostics report (*.zip)</source>
+            <translation>附診斷報告的 ZIP 封存檔 (*.zip)</translation>
+        </message>
+        <message>
+            <source>Export Log</source>
+            <translation>匯出記錄</translation>
+        </message>
+        <message>
+            <source>Exporting…</source>
+            <translation>正在匯出…</translation>
+        </message>
+        <message numerus="yes">
+            <source>Exported %n events to %1</source>
+            <translation>
+                <numerusform>已將 %n 個事件匯出到 %1</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Couldn't export: %1</source>
+            <translation>無法匯出：%1</translation>
+        </message>
+        <message>
+            <source>Open Log File…</source>
+            <translation>開啟記錄檔…</translation>
+        </message>
+        <message>
+            <source>Open Log File</source>
+            <translation>開啟記錄檔</translation>
+        </message>
+        <message>
+            <source>RYTE logs (*.jsonl *.zip)</source>
+            <translation>RYTE 記錄 (*.jsonl *.zip)</translation>
+        </message>
+        <message>
+            <source>Open Current Log in the Editor</source>
+            <translation>在編輯器中開啟目前的記錄</translation>
+        </message>
+        <message>
+            <source>Crash Reports…</source>
+            <translation>當機報告…</translation>
+        </message>
+        <message>
+            <source>Write Diagnostics Report</source>
+            <translation>寫入診斷報告</translation>
+        </message>
+        <message>
+            <source>Write Waiting Events Now</source>
+            <translation>立即寫入等待中的事件</translation>
+        </message>
+        <message>
+            <source>The log files are up to date.</source>
+            <translation>記錄檔已是最新。</translation>
+        </message>
+        <message>
+            <source>Start a New Log File</source>
+            <translation>開始新的記錄檔</translation>
+        </message>
+        <message>
+            <source>A new log file was started.</source>
+            <translation>已開始新的記錄檔。</translation>
+        </message>
+        <message>
+            <source>Log files are off.</source>
+            <translation>記錄檔已關閉。</translation>
+        </message>
+        <message>
+            <source>Compress Finished Logs</source>
+            <translation>壓縮已結束的記錄</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files compressed.</source>
+            <translation>
+                <numerusform>已壓縮 %n 個記錄檔。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Clean Up Old Logs…</source>
+            <translation>清理舊記錄…</translation>
+        </message>
+        <message>
+            <source>Clean Up Logs</source>
+            <translation>清理記錄</translation>
+        </message>
+        <message>
+            <source>Remove every finished session's logs, or only those past the retention period and size limit?</source>
+            <translation>要刪除所有已結束工作階段的記錄，還是只刪除超過保留期限與大小上限的記錄？</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files removed.</source>
+            <translation>
+                <numerusform>已刪除 %n 個記錄檔。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Check and Repair Logs</source>
+            <translation>檢查並修復記錄</translation>
+        </message>
+        <message>
+            <source>Logging Settings</source>
+            <translation>記錄設定</translation>
+        </message>
+        <message>
+            <source>No crash reports. RYTE hasn't crashed or been stopped without quitting.</source>
+            <translation>沒有當機報告。RYTE 沒有當機過，也沒有未正常結束而停止過。</translation>
+        </message>
+        <message>
+            <source>Crash</source>
+            <translation>當機</translation>
+        </message>
+        <message>
+            <source>Ended without quitting</source>
+            <translation>未正常結束</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n log files checked.</source>
+            <translation>
+                <numerusform>已檢查 %n 個記錄檔。</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n damaged lines moved to .bad files.</source>
+            <translation>
+                <numerusform>已將 %n 行損壞內容移到 .bad 檔案。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Changed since written: %1</source>
+            <translation>寫入後已變更：%1</translation>
+        </message>
+        <message>
+            <source>Couldn't write the report: %1</source>
+            <translation>無法寫入報告：%1</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogDetailView</name>
+        <message>
+            <source>Details</source>
+            <translation>詳細資料</translation>
+        </message>
+        <message>
+            <source>Field</source>
+            <translation>欄位</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>值</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>資料</translation>
+        </message>
+        <message>
+            <source>Stack Trace</source>
+            <translation>堆疊追蹤</translation>
+        </message>
+        <message>
+            <source>Related</source>
+            <translation>相關</translation>
+        </message>
+        <message>
+            <source>Private Log</source>
+            <translation>私人記錄</translation>
+        </message>
+        <message>
+            <source>General Log</source>
+            <translation>一般記錄</translation>
+        </message>
+        <message>
+            <source>Private ↔ General</source>
+            <translation>私人 ↔ 一般</translation>
+        </message>
+        <message>
+            <source>Select an event to see it here.</source>
+            <translation>選取一個事件即可在此查看。</translation>
+        </message>
+        <message>
+            <source>Event</source>
+            <translation>事件</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>時間</translation>
+        </message>
+        <message>
+            <source>Since start</source>
+            <translation>自啟動以來</translation>
+        </message>
+        <message>
+            <source>Session</source>
+            <translation>工作階段</translation>
+        </message>
+        <message>
+            <source>Module</source>
+            <translation>模組</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>Project</source>
+            <translation>專案</translation>
+        </message>
+        <message>
+            <source>Workspace</source>
+            <translation>工作區</translation>
+        </message>
+        <message>
+            <source>Process</source>
+            <translation>處理程序</translation>
+        </message>
+        <message>
+            <source>Thread</source>
+            <translation>執行緒</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>來源</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>函式</translation>
+        </message>
+        <message>
+            <source>Error code</source>
+            <translation>錯誤碼</translation>
+        </message>
+        <message>
+            <source>Trace</source>
+            <translation>追蹤</translation>
+        </message>
+        <message>
+            <source>Span</source>
+            <translation>範圍</translation>
+        </message>
+        <message>
+            <source>Parent span</source>
+            <translation>上層範圍</translation>
+        </message>
+        <message>
+            <source>Follows</source>
+            <translation>接續於</translation>
+        </message>
+        <message>
+            <source>Data (%1)</source>
+            <translation>資料(%1)</translation>
+        </message>
+        <message>
+            <source>Open %1 at line %2</source>
+            <translation>開啟 %1 的第 %2 行</translation>
+        </message>
+        <message>
+            <source>Stack Trace (%1)</source>
+            <translation>堆疊追蹤(%1)</translation>
+        </message>
+        <message>
+            <source>Related (%1)</source>
+            <translation>相關(%1)</translation>
+        </message>
+        <message>
+            <source>The same event in the other log isn't available (the private log is off, or this event isn't in it).</source>
+            <translation>無法查看另一份記錄中的同一事件(私人記錄已關閉，或其中沒有這個事件)。</translation>
+        </message>
+        <message>
+            <source>Event #%1 in both logs. Marked rows are masked or removed in the general log.</source>
+            <translation>兩份記錄中的事件 #%1。標記的列在一般記錄中被遮蔽或移除。</translation>
+        </message>
+        <message>
+            <source>Message</source>
+            <translation>訊息</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogFilterBar</name>
+        <message>
+            <source>Levels</source>
+            <translation>色階</translation>
+        </message>
+        <message>
+            <source>Warnings and Worse</source>
+            <translation>警告以上</translation>
+        </message>
+        <message>
+            <source>All Levels</source>
+            <translation>所有層級</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>All Studios</source>
+            <translation>所有 Studio</translation>
+        </message>
+        <message>
+            <source>Project</source>
+            <translation>專案</translation>
+        </message>
+        <message>
+            <source>All Projects</source>
+            <translation>所有專案</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>從</translation>
+        </message>
+        <message>
+            <source>to</source>
+            <translation>至</translation>
+        </message>
+        <message>
+            <source>Search messages, data, stack traces…</source>
+            <translation>搜尋訊息、資料、堆疊追蹤…</translation>
+        </message>
+        <message>
+            <source>Regular Expression</source>
+            <translation>規則運算式</translation>
+        </message>
+        <message>
+            <source>Match Case</source>
+            <translation>大小寫須相符</translation>
+        </message>
+        <message>
+            <source>Bookmarked Only</source>
+            <translation>僅書籤</translation>
+        </message>
+        <message>
+            <source>All Categories</source>
+            <translation>所有類別</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n Categories</source>
+            <translation>
+                <numerusform>%n 個類別</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>LogStatsView</name>
+        <message>
+            <source>%1 events</source>
+            <translation>%1 個事件</translation>
+        </message>
+        <message>
+            <source>Categories</source>
+            <translation>類別</translation>
+        </message>
+        <message>
+            <source>Warnings and worse by module</source>
+            <translation>依模組統計的警告以上</translation>
+        </message>
+        <message>
+            <source>Counting…</source>
+            <translation>正在統計…</translation>
+        </message>
+        <message>
+            <source>No events to count.</source>
+            <translation>沒有可統計的事件。</translation>
+        </message>
+        <message>
+            <source>Events per minute</source>
+            <translation>每分鐘事件數</translation>
+        </message>
+    </context>
+    <context>
+        <name>LogTableModel</name>
+        <message>
+            <source>Time</source>
+            <translation>時間</translation>
+        </message>
+        <message>
+            <source>Category</source>
+            <translation>類別</translation>
+        </message>
+        <message>
+            <source>Module</source>
+            <translation>模組</translation>
+        </message>
+        <message>
+            <source>Studio</source>
+            <translation>Studio</translation>
+        </message>
+        <message>
+            <source>Message</source>
+            <translation>訊息</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>來源</translation>
+        </message>
+        <message>
+            <source>Severity</source>
+            <translation>嚴重性</translation>
         </message>
     </context>
     <context>
@@ -16500,6 +17589,26 @@ Max: %4</source>
             <source>Command Help</source>
             <translation>命令說明</translation>
         </message>
+        <message>
+            <source>binary</source>
+            <translation>二進位</translation>
+        </message>
+        <message>
+            <source>No changes</source>
+            <translation>沒有變更</translation>
+        </message>
+        <message>
+            <source>Switch Branch…</source>
+            <translation>切換分支…</translation>
+        </message>
+        <message>
+            <source>%1 isn't in the open workspace.</source>
+            <translation>%1 不在開啟的工作區中。</translation>
+        </message>
+        <message>
+            <source>Workspace: Log Center</source>
+            <translation>工作區：Log Center</translation>
+        </message>
     </context>
     <context>
         <name>MarkdownAssets</name>
@@ -17827,10 +18936,6 @@ Max: %4</source>
         <message>
             <source>%1 took too long</source>
             <translation>%1 耗時過長</translation>
-        </message>
-        <message>
-            <source>Could not copy %1</source>
-            <translation>無法複製 %1</translation>
         </message>
         <message>
             <source>Could not create the link in /usr/bin</source>
@@ -19249,6 +20354,13 @@ Requires %1</source>
         <message>
             <source>Could not create a pseudo terminal: %1</source>
             <translation>無法建立虛擬終端機: %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>QFile</name>
+        <message>
+            <source>Could not copy %1</source>
+            <translation>無法複製 %1</translation>
         </message>
     </context>
     <context>
@@ -27290,6 +28402,246 @@ Add puts new ones in; Play Game tries it.</source>
         <message>
             <source>Sound files (WAV, MP3, FLAC, OGG…) open in the waveform and spectral editor. Off: they open in the simple player. Every format is read inside RYTE.</source>
             <translation>聲音檔案 (WAV、MP3、FLAC、OGG…) 在波形和頻譜編輯器中開啟。關閉時在簡易播放器中開啟。所有格式都在 RYTE 內讀取。</translation>
+        </message>
+        <message>
+            <source>Logging</source>
+            <translation>記錄</translation>
+        </message>
+        <message>
+            <source>Save Log Files</source>
+            <translation>儲存記錄檔</translation>
+        </message>
+        <message>
+            <source>Write RYTE's log to files in the logs folder. Off: the Log Center still shows this session's events, nothing is written. Logs never leave this computer unless you export them.</source>
+            <translation>將 RYTE 的記錄寫入記錄資料夾中的檔案。關閉：Log Center 仍會顯示本工作階段的事件，但不寫入任何內容。除非你自行匯出，記錄絕不會離開這台電腦。</translation>
+        </message>
+        <message>
+            <source>Logs Folder</source>
+            <translation>記錄資料夾</translation>
+        </message>
+        <message>
+            <source>Where log files go. Empty: the logs folder in RYTE's data folder (Log Center › Open Folder shows it).</source>
+            <translation>記錄檔的存放位置。留空：RYTE 資料資料夾中的 logs 資料夾(Log Center › 開啟資料夾 可顯示)。</translation>
+        </message>
+        <message>
+            <source>Log Level</source>
+            <translation>記錄層級</translation>
+        </message>
+        <message>
+            <source>Events below this level are not recorded. Lower levels (Debug, Trace) help find problems but write much more.</source>
+            <translation>低於此層級的事件不會記錄。較低層級(偵錯、追蹤)有助於找出問題，但寫入量多得多。</translation>
+        </message>
+        <message>
+            <source>Trace</source>
+            <translation>追蹤</translation>
+        </message>
+        <message>
+            <source>Verbose</source>
+            <translation>詳細</translation>
+        </message>
+        <message>
+            <source>Notice</source>
+            <translation>通知</translation>
+        </message>
+        <message>
+            <source>Critical</source>
+            <translation>嚴重</translation>
+        </message>
+        <message>
+            <source>Fatal</source>
+            <translation>致命</translation>
+        </message>
+        <message>
+            <source>Private Full Log</source>
+            <translation>私人完整記錄</translation>
+        </message>
+        <message>
+            <source>Also keep the private full log: user name, full paths, project names, connection details and full stack traces, readable only by your account. Old private logs are archived encrypted with a key in the system keychain. Turning it on from the Log Center asks for your consent first.</source>
+            <translation>同時保留私人完整記錄：包含使用者名稱、完整路徑、專案名稱、連線資訊和完整堆疊追蹤，只有你的帳戶可以讀取。舊的私人記錄會以系統金鑰圈中的金鑰加密封存。從 Log Center 開啟時會先徵求你的同意。</translation>
+        </message>
+        <message>
+            <source>General Full Log</source>
+            <translation>一般完整記錄</translation>
+        </message>
+        <message>
+            <source>Keep the general log: the same events with the user name, paths, IP addresses and project names masked and request contents removed, safe to share when you choose to.</source>
+            <translation>保留一般記錄：同樣的事件，但遮蔽使用者名稱、路徑、IP 位址和專案名稱並移除要求內容，需要時可放心分享。</translation>
+        </message>
+        <message>
+            <source>Muted Categories</source>
+            <translation>靜音的類別</translation>
+        </message>
+        <message>
+            <source>Categories whose events are not recorded (Critical and Fatal still are), e.g. Network, Input. Log Center › Categories lists them.</source>
+            <translation>不記錄其事件的類別(嚴重與致命仍會記錄)，例如 Network、Input。Log Center › 類別 會列出它們。</translation>
+        </message>
+        <message>
+            <source>Category Levels</source>
+            <translation>類別層級</translation>
+        </message>
+        <message>
+            <source>A level for single categories, overriding Log Level: { "Network": "debug", "Input": "warning" }.</source>
+            <translation>為個別類別設定層級，優先於記錄層級：{ "Network": "debug", "Input": "warning" }。</translation>
+        </message>
+        <message>
+            <source>Module Levels</source>
+            <translation>模組層級</translation>
+        </message>
+        <message>
+            <source>A level for single modules (the source folder, such as editor or ai, or an extension id), overriding Log Level: { "ai": "trace" }.</source>
+            <translation>為個別模組(原始碼資料夾，如 editor 或 ai，或擴充功能 ID)設定層級，優先於記錄層級：{ "ai": "trace" }。</translation>
+        </message>
+        <message>
+            <source>Log File Format</source>
+            <translation>記錄檔格式</translation>
+        </message>
+        <message>
+            <source>Text (.log) to read in any editor, JSON Lines (.jsonl) for the Log Center and tools, or both. The Log Center reads only .jsonl.</source>
+            <translation>可用任何編輯器閱讀的文字(.log)、供 Log Center 和工具使用的 JSON Lines(.jsonl)，或兩者皆要。Log Center 只讀取 .jsonl。</translation>
+        </message>
+        <message>
+            <source>Text and JSON Lines</source>
+            <translation>文字與 JSON Lines</translation>
+        </message>
+        <message>
+            <source>Text only</source>
+            <translation>僅文字</translation>
+        </message>
+        <message>
+            <source>JSON Lines only</source>
+            <translation>僅 JSON Lines</translation>
+        </message>
+        <message>
+            <source>How times appear in .log files: iso (local time with offset), utc, local, or a pattern such as yyyy-MM-dd HH:mm:ss.zzz.</source>
+            <translation>.log 檔案中時間的顯示方式：iso(含時差的當地時間)、utc、local，或 yyyy-MM-dd HH:mm:ss.zzz 之類的格式。</translation>
+        </message>
+        <message>
+            <source>Files per Category</source>
+            <translation>依類別分檔</translation>
+        </message>
+        <message>
+            <source>Also write each category's events to categories/&lt;category&gt;/&lt;date&gt;.log (general log only).</source>
+            <translation>同時將每個類別的事件寫入 categories/&lt;類別&gt;/&lt;日期&gt;.log(僅一般記錄)。</translation>
+        </message>
+        <message>
+            <source>Files per Project</source>
+            <translation>依專案分檔</translation>
+        </message>
+        <message>
+            <source>Also write each project's and workspace's events to projects/ and workspaces/ (general log only).</source>
+            <translation>同時將每個專案與工作區的事件寫入 projects/ 與 workspaces/(僅一般記錄)。</translation>
+        </message>
+        <message>
+            <source>Largest Log File (MB)</source>
+            <translation>最大記錄檔 (MB)</translation>
+        </message>
+        <message>
+            <source>A log file this big is closed and a new part started.</source>
+            <translation>記錄檔達到此大小時關閉，並開始新的部分。</translation>
+        </message>
+        <message>
+            <source>Logs Folder Limit (MB)</source>
+            <translation>記錄資料夾上限 (MB)</translation>
+        </message>
+        <message>
+            <source>When the logs folder grows past this, the oldest finished logs are removed.</source>
+            <translation>記錄資料夾超過此大小時，刪除最舊的已結束記錄。</translation>
+        </message>
+        <message>
+            <source>Keep Logs (Days)</source>
+            <translation>保留記錄(天)</translation>
+        </message>
+        <message>
+            <source>Finished logs older than this are removed.</source>
+            <translation>早於此天數的已結束記錄會被刪除。</translation>
+        </message>
+        <message>
+            <source>Compress Old Logs</source>
+            <translation>壓縮舊記錄</translation>
+        </message>
+        <message>
+            <source>Finished sessions are packed into .zip archives (the private log's archives encrypted).</source>
+            <translation>將已結束的工作階段打包為 .zip 封存檔(私人記錄的封存檔會加密)。</translation>
+        </message>
+        <message>
+            <source>Clean Up Automatically</source>
+            <translation>自動清理</translation>
+        </message>
+        <message>
+            <source>Remove logs past Keep Logs and Logs Folder Limit in the background. Off: only Log Center › Clean Up removes them.</source>
+            <translation>在背景刪除超過保留記錄天數與記錄資料夾上限的記錄。關閉：只有 Log Center › 清理 會刪除。</translation>
+        </message>
+        <message>
+            <source>Write Interval (ms)</source>
+            <translation>寫入間隔 (ms)</translation>
+        </message>
+        <message>
+            <source>How often waiting events are written to disk. Errors are written at once.</source>
+            <translation>將等待中的事件寫入磁碟的頻率。錯誤會立即寫入。</translation>
+        </message>
+        <message>
+            <source>Queue Size (Events)</source>
+            <translation>佇列大小(事件)</translation>
+        </message>
+        <message>
+            <source>Events that can wait for the writer. When more arrive, Trace, Debug and Verbose events are dropped first (the Log Center counts them).</source>
+            <translation>可以等待寫入的事件數。超出時，先捨棄追蹤、偵錯與詳細事件(Log Center 會統計捨棄數)。</translation>
+        </message>
+        <message>
+            <source>Events in Memory</source>
+            <translation>記憶體中的事件</translation>
+        </message>
+        <message>
+            <source>Events of this session the Log Center keeps in memory for the live view. Older ones are read from the files.</source>
+            <translation>Log Center 為即時檢視在記憶體中保留的本工作階段事件數。更舊的從檔案讀取。</translation>
+        </message>
+        <message>
+            <source>Extra Masking Rules</source>
+            <translation>額外遮蔽規則</translation>
+        </message>
+        <message>
+            <source>Regular expressions; every match is replaced by *** in the general log, e.g. a customer code pattern.</source>
+            <translation>規則運算式；在一般記錄中，每個相符處都會換成 ***，例如客戶代碼的格式。</translation>
+        </message>
+        <message>
+            <source>Detailed Diagnostics</source>
+            <translation>詳細診斷</translation>
+        </message>
+        <message>
+            <source>Record memory and CPU use every 30 seconds and a stack trace with every error. For finding a problem; writes more.</source>
+            <translation>每 30 秒記錄一次記憶體與 CPU 使用，並為每個錯誤記錄堆疊追蹤。用於找出問題；寫入更多。</translation>
+        </message>
+        <message>
+            <source>Copy to Standard Error</source>
+            <translation>複製到標準錯誤</translation>
+        </message>
+        <message>
+            <source>Also print each event to standard error (when RYTE is started from a terminal).</source>
+            <translation>同時將每個事件輸出到標準錯誤(從終端機啟動 RYTE 時)。</translation>
+        </message>
+        <message>
+            <source>Log Center: Follow New Events</source>
+            <translation>Log Center：跟隨新事件</translation>
+        </message>
+        <message>
+            <source>The live view scrolls to new events while it is at the bottom.</source>
+            <translation>即時檢視位於底部時，會捲動到新事件。</translation>
+        </message>
+        <message>
+            <source>Log Center: Source Column</source>
+            <translation>Log Center：原始碼欄</translation>
+        </message>
+        <message>
+            <source>Show the source file and line of each event in the list.</source>
+            <translation>在清單中顯示每個事件的原始檔與行號。</translation>
+        </message>
+        <message>
+            <source>Log Center: Color by Level</source>
+            <translation>Log Center：依層級著色</translation>
+        </message>
+        <message>
+            <source>Warnings, errors and worse are colored in the list.</source>
+            <translation>在清單中為警告、錯誤及更嚴重的事件著色。</translation>
         </message>
     </context>
     <context>

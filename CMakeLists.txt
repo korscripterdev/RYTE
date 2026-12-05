@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(RYTE
-	VERSION 0.26.0
+	VERSION 0.27.0
 	DESCRIPTION "RYTE - a fast, native code editor"
 	LANGUAGES C CXX)
 
@@ -324,7 +324,7 @@ if(RYTE_DISASM)
 endif()
 
 if(WIN32)
-	target_link_libraries(ryte PRIVATE dwmapi shell32 imm32 advapi32) # imm32: English input switching (InputSource); advapi32: Credential Manager (Secrets)
+	target_link_libraries(ryte PRIVATE dwmapi shell32 imm32 advapi32 dbghelp psapi) # imm32: English input switching (InputSource); advapi32: Credential Manager (Secrets); dbghelp, psapi: stack traces and memory in logs and crash reports
 elseif(APPLE)
 	target_link_libraries(ryte PRIVATE iconv "-framework Carbon") # legacy text encodings (TextCodec), input sources (InputSource)
 endif()
@@ -686,4 +686,8 @@ if(RYTE_TESTS AND TARGET Qt6::Test)
 	add_test(NAME e2e_keyboard_only COMMAND ${CMAKE_COMMAND} -DAPP=$<TARGET_FILE:ryte> -DSCRIPT=${CMAKE_SOURCE_DIR}/tests/e2e/keyboard-only.rytetest
 		-DWORK=${CMAKE_BINARY_DIR} -P ${CMAKE_SOURCE_DIR}/tests/e2e/run.cmake)
 	set_tests_properties(e2e_keyboard_only PROPERTIES TIMEOUT 180)
+	# The Log Center from the Command Console, and what it leaves in the logs folder.
+	add_test(NAME e2e_log_center COMMAND ${CMAKE_COMMAND} -DAPP=$<TARGET_FILE:ryte> -DSCRIPT=${CMAKE_SOURCE_DIR}/tests/e2e/log-center.rytetest
+		-P ${CMAKE_SOURCE_DIR}/tests/e2e/log-center.cmake)
+	set_tests_properties(e2e_log_center PROPERTIES TIMEOUT 200)
 endif()

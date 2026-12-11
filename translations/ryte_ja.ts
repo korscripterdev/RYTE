@@ -9056,6 +9056,33 @@ A program can change files and settings on this computer. Run only programs you 
         </message>
     </context>
     <context>
+        <name>GameExport</name>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>このビルドにはゲームエンジンのランタイムがありません</translation>
+        </message>
+        <message>
+            <source>Could not read the asset %1</source>
+            <translation>アセット %1 を読み込めません</translation>
+        </message>
+        <message>
+            <source>The scene has no objects</source>
+            <translation>シーンにオブジェクトがありません</translation>
+        </message>
+        <message>
+            <source>%1: the file must be in the scene's folder (%2)</source>
+            <translation>%1: ファイルはシーンのフォルダー内に置く必要があります (%2)</translation>
+        </message>
+        <message>
+            <source>%1: %2 is missing</source>
+            <translation>%1: %2 がありません</translation>
+        </message>
+        <message>
+            <source>%1: %2 is larger than 64 MB</source>
+            <translation>%1: %2 は 64 MB を超えています</translation>
+        </message>
+    </context>
+    <context>
         <name>GameRuntime</name>
         <message>
             <source>The scene is not valid JSON</source>
@@ -24859,28 +24886,76 @@ Fewer than the instruction's %n byte(s): the rest become NOPs.</source>
             <translation>保存</translation>
         </message>
         <message>
-            <source>The game engine runtime is missing from this build</source>
-            <translation>このビルドにはゲームエンジンのランタイムがありません</translation>
+            <source>Could not create %1</source>
+            <translation>%1 を作成できません</translation>
         </message>
         <message>
-            <source>Could not read the asset %1</source>
-            <translation>アセット %1 を読み込めません</translation>
+            <source>%1 was not written completely</source>
+            <translation>%1 を最後まで書き込めませんでした</translation>
         </message>
         <message>
-            <source>Export HTML5 Game</source>
-            <translation>HTML5 ゲームを書き出す</translation>
+            <source>Export Game</source>
+            <translation>ゲームの書き出し</translation>
+        </message>
+        <message>
+            <source>HTML5 page</source>
+            <translation>HTML5 ページ</translation>
+        </message>
+        <message>
+            <source>One .html file with the game, the engine and every asset. Opens in any browser, also from a USB stick.</source>
+            <translation>ゲーム、エンジン、すべてのアセットを含む 1 つの .html ファイル。USB メモリからでも、どのブラウザーでも開けます。</translation>
+        </message>
+        <message>
+            <source>Web app (PWA)</source>
+            <translation>Web アプリ (PWA)</translation>
+        </message>
+        <message>
+            <source>A folder to put on a web server (HTTPS): players can install it on a phone or computer and play offline after the first visit.</source>
+            <translation>Web サーバー (HTTPS) に置くフォルダー。プレイヤーはスマホやパソコンにインストールでき、初回の訪問後はオフラインでも遊べます。</translation>
+        </message>
+        <message>
+            <source>itch.io (zip)</source>
+            <translation>itch.io (zip)</translation>
+        </message>
+        <message>
+            <source>A .zip with index.html at the top: upload it on itch.io as an HTML game.</source>
+            <translation>index.html が最上位にある .zip。itch.io に HTML ゲームとしてアップロードします。</translation>
+        </message>
+        <message>
+            <source>Checks: no problems found.</source>
+            <translation>チェック: 問題は見つかりませんでした。</translation>
+        </message>
+        <message>
+            <source>Checks:
+• %1</source>
+            <translation>チェック:
+• %1</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>エクスポート…</translation>
+        </message>
+        <message>
+            <source>Folder for the Web App</source>
+            <translation>Web アプリを置くフォルダー</translation>
+        </message>
+        <message>
+            <source>%1 already exists. Replace the exported files in it?</source>
+            <translation>%1 はすでにあります。中の書き出したファイルを置き換えますか?</translation>
         </message>
         <message>
             <source>Web page (*.html)</source>
             <translation>Web ページ (*.html)</translation>
         </message>
         <message>
-            <source>Export</source>
-            <translation>書き出し</translation>
+            <source>Zip archive (*.zip)</source>
+            <translation>Zip アーカイブ (*.zip)</translation>
         </message>
-        <message>
-            <source>Exported %1: open it in any browser</source>
-            <translation>%1 を書き出しました: どのブラウザーでも開けます</translation>
+        <message numerus="yes">
+            <source>Exported %n file(s), %1 KB, to %2</source>
+            <translation>
+                <numerusform>%n 個のファイル (%1 KB) を %2 に書き出しました</numerusform>
+            </translation>
         </message>
         <message>
             <source>Object</source>
@@ -25013,6 +25088,10 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>スコア</translation>
         </message>
         <message>
+            <source>Tilemap</source>
+            <translation>タイルマップ</translation>
+        </message>
+        <message>
             <source>Add %1</source>
             <translation>%1 を追加</translation>
         </message>
@@ -25041,8 +25120,56 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>関数: random(a, b)、randint(a, b)、min、max、abs、floor、ceil、round、sqrt、clamp(v, a, b)、sin と cos (度)、atan2(y, x)、distance(x1, y1, x2, y2)、count("タグ")</translation>
         </message>
         <message>
+            <source>ends</source>
+            <translation>終了時</translation>
+        </message>
+        <message>
+            <source>Any</source>
+            <translation>すべて</translation>
+        </message>
+        <message>
             <source>When</source>
             <translation>when</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>開始</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>終了</translation>
+        </message>
+        <message>
+            <source>+ Transition</source>
+            <translation>+ 遷移</translation>
+        </message>
+        <message>
+            <source>Switch from one animation to another when a condition is true</source>
+            <translation>条件が真のとき、あるアニメーションから別のアニメーションに切り替えます</translation>
+        </message>
+        <message>
+            <source>Animator</source>
+            <translation>アニメーター</translation>
+        </message>
+        <message>
+            <source>Give the object a sprite with at least two Animations first (like idle 0-3, run 4-9)</source>
+            <translation>先にオブジェクトにアニメーションが 2 つ以上あるスプライトを付けてください (例: idle 0-3, run 4-9)</translation>
+        </message>
+        <message>
+            <source>Give the object a sprite with Animations (like idle 0-3, run 4-9, jump 10-12 once) to switch between them here.</source>
+            <translation>オブジェクトにアニメーション付きのスプライト (例: idle 0-3, run 4-9, jump 10-12 once) を付けると、ここで切り替えを設定できます。</translation>
+        </message>
+        <message>
+            <source>The first matching row switches the animation.</source>
+            <translation>条件に合う最初の行がアニメーションを切り替えます。</translation>
+        </message>
+        <message>
+            <source>Checked top to bottom while the game runs; the first that matches switches. Conditions can use vx, vy, speed, grounded, finished, state and the game's variables; an empty one waits for an animation played once to end.</source>
+            <translation>ゲーム実行中に上から順に調べ、最初に合うものが切り替えます。条件では vx, vy, speed, grounded, finished, state とゲームの変数を使えます。空の条件は 1 回だけ再生するアニメーションの終了を待ちます。</translation>
+        </message>
+        <message>
+            <source>when it ends</source>
+            <translation>終了したら</translation>
         </message>
         <message>
             <source>Which</source>
@@ -25147,6 +25274,10 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>変数</translation>
         </message>
         <message>
+            <source>Animation</source>
+            <translation>アニメーション</translation>
+        </message>
+        <message>
             <source>Select an event in the Events list first</source>
             <translation>先にイベント一覧でイベントを選択してください</translation>
         </message>
@@ -25163,12 +25294,12 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>保存 (Ctrl+S)</translation>
         </message>
         <message>
-            <source>Export HTML5…</source>
-            <translation>HTML5 書き出し…</translation>
+            <source>Export Game…</source>
+            <translation>ゲームの書き出し…</translation>
         </message>
         <message>
-            <source>A web page with the game, the engine and every asset in one file</source>
-            <translation>ゲーム、エンジン、全アセットを 1 ファイルにまとめた Web ページ</translation>
+            <source>An HTML5 page, an installable web app or a zip for itch.io</source>
+            <translation>HTML5 ページ、インストールできる Web アプリ、itch.io 用の zip</translation>
         </message>
         <message>
             <source>Play Game</source>
@@ -25241,6 +25372,10 @@ Add puts new ones in; Play Game tries it.</source>
         <message>
             <source>Score text (on screen)</source>
             <translation>スコア表示 (画面上)</translation>
+        </message>
+        <message>
+            <source>Tilemap (level)</source>
+            <translation>タイルマップ (レベル)</translation>
         </message>
         <message>
             <source>+ Behaviour</source>
@@ -25341,6 +25476,118 @@ Add puts new ones in; Play Game tries it.</source>
         <message>
             <source>Duplicate</source>
             <translation>複製</translation>
+        </message>
+        <message>
+            <source>Paint Tiles</source>
+            <translation>タイルを塗る</translation>
+        </message>
+        <message>
+            <source>Click or drag in the scene to paint the selected tilemap; right-drag still pans</source>
+            <translation>シーンでクリックまたはドラッグして選択したタイルマップを塗ります。右ドラッグは引き続き表示移動です</translation>
+        </message>
+        <message>
+            <source>Select a tilemap object first (Add › Tilemap)</source>
+            <translation>先にタイルマップオブジェクトを選択してください (追加 › タイルマップ)</translation>
+        </message>
+        <message>
+            <source>Brush</source>
+            <translation>ブラシ</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>塗りつぶし</translation>
+        </message>
+        <message>
+            <source>Erase</source>
+            <translation>消去</translation>
+        </message>
+        <message>
+            <source>Paint one tile at a time</source>
+            <translation>1 マスずつ塗ります</translation>
+        </message>
+        <message>
+            <source>Fill the joined area of the same tile</source>
+            <translation>つながった同じタイルの範囲を塗りつぶします</translation>
+        </message>
+        <message>
+            <source>Clear tiles</source>
+            <translation>タイルを消します</translation>
+        </message>
+        <message>
+            <source>Solid (blocks)</source>
+            <translation>固体 (ふさぐ)</translation>
+        </message>
+        <message>
+            <source>Whether the selected tile blocks bodies; collisions report the tilemap object</source>
+            <translation>選択したタイルが物体をふさぐかどうか。衝突はタイルマップオブジェクトとして報告されます</translation>
+        </message>
+        <message>
+            <source>+ Colour Tile…</source>
+            <translation>+ 色タイル…</translation>
+        </message>
+        <message>
+            <source>Tiles</source>
+            <translation>タイル</translation>
+        </message>
+        <message>
+            <source>Solid Tile</source>
+            <translation>固体タイル</translation>
+        </message>
+        <message>
+            <source>Tile Colour</source>
+            <translation>タイルの色</translation>
+        </message>
+        <message>
+            <source>This tilemap has no free tile characters left</source>
+            <translation>このタイルマップには空いているタイル文字がありません</translation>
+        </message>
+        <message>
+            <source>Colour Tile</source>
+            <translation>色タイル</translation>
+        </message>
+        <message>
+            <source>Tileset Grid</source>
+            <translation>タイルセットのグリッド</translation>
+        </message>
+        <message>
+            <source>Select a tilemap object (Add › Tilemap) to paint its tiles here.</source>
+            <translation>タイルマップオブジェクト (追加 › タイルマップ) を選択すると、ここでタイルを塗れます。</translation>
+        </message>
+        <message>
+            <source>Tile %1 (solid)</source>
+            <translation>タイル %1 (固体)</translation>
+        </message>
+        <message>
+            <source>Tile %1</source>
+            <translation>タイル %1</translation>
+        </message>
+        <message>
+            <source>Tileset tile %1</source>
+            <translation>タイルセットのタイル %1</translation>
+        </message>
+        <message>
+            <source>Cut into %1 × %2 tiles</source>
+            <translation>%1 × %2 タイルに分割</translation>
+        </message>
+        <message>
+            <source>Set the tileset's columns and rows from the picture and the tile size</source>
+            <translation>画像とタイルサイズからタイルセットの列数と行数を設定します</translation>
+        </message>
+        <message>
+            <source>Pick a tile, turn on Paint Tiles and paint in the scene. One stroke is one undo step.</source>
+            <translation>タイルを選び、タイルを塗るをオンにしてシーンで塗ります。1 回のストロークが 1 回の取り消しです。</translation>
+        </message>
+        <message>
+            <source>Add a colour tile, or choose a tileset picture in Properties.</source>
+            <translation>色タイルを追加するか、プロパティでタイルセット画像を選んでください。</translation>
+        </message>
+        <message>
+            <source>Pick a tile in the Tiles tab first</source>
+            <translation>先にタイルタブでタイルを選んでください</translation>
+        </message>
+        <message>
+            <source>Tiles start at the tilemap's top-left corner: move the object to paint further left or up</source>
+            <translation>タイルはタイルマップの左上隅から始まります。さらに左や上に塗るにはオブジェクトを移動してください</translation>
         </message>
     </context>
     <context>
@@ -25504,6 +25751,26 @@ Add puts new ones in; Play Game tries it.</source>
         <message>
             <source>characters that block, like #=</source>
             <translation>壁になる文字、例: #=</translation>
+        </message>
+        <message>
+            <source>Tileset picture</source>
+            <translation>タイルセット画像</translation>
+        </message>
+        <message>
+            <source>Tileset columns</source>
+            <translation>タイルセットの列数</translation>
+        </message>
+        <message>
+            <source>Tileset rows</source>
+            <translation>タイルセットの行数</translation>
+        </message>
+        <message>
+            <source>Tiles</source>
+            <translation>タイル</translation>
+        </message>
+        <message>
+            <source>character:tile number, like #:0 =:5</source>
+            <translation>文字:タイル番号、例: #:0 =:5</translation>
         </message>
         <message>
             <source>Particles</source>

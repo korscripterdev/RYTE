@@ -9137,6 +9137,33 @@ Um programa pode alterar arquivos e configurações deste computador. Execute ap
         </message>
     </context>
     <context>
+        <name>GameExport</name>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>Esta versão não tem o runtime do motor de jogo</translation>
+        </message>
+        <message>
+            <source>Could not read the asset %1</source>
+            <translation>Não foi possível ler o recurso %1</translation>
+        </message>
+        <message>
+            <source>The scene has no objects</source>
+            <translation>A cena não tem objetos</translation>
+        </message>
+        <message>
+            <source>%1: the file must be in the scene's folder (%2)</source>
+            <translation>%1: o arquivo deve estar na pasta da cena (%2)</translation>
+        </message>
+        <message>
+            <source>%1: %2 is missing</source>
+            <translation>%1: %2 não existe</translation>
+        </message>
+        <message>
+            <source>%1: %2 is larger than 64 MB</source>
+            <translation>%1: %2 é maior que 64 MB</translation>
+        </message>
+    </context>
+    <context>
         <name>GameRuntime</name>
         <message>
             <source>The scene is not valid JSON</source>
@@ -25063,28 +25090,77 @@ Menos que os %n bytes da instrução: o resto vira NOP.</numerusform>
             <translation>Salvar</translation>
         </message>
         <message>
-            <source>The game engine runtime is missing from this build</source>
-            <translation>Esta versão não tem o runtime do motor de jogo</translation>
+            <source>Could not create %1</source>
+            <translation>Não foi possível criar %1</translation>
         </message>
         <message>
-            <source>Could not read the asset %1</source>
-            <translation>Não foi possível ler o recurso %1</translation>
+            <source>%1 was not written completely</source>
+            <translation>%1 não foi gravado por completo</translation>
         </message>
         <message>
-            <source>Export HTML5 Game</source>
-            <translation>Exportar jogo HTML5</translation>
+            <source>Export Game</source>
+            <translation>Exportar jogo</translation>
+        </message>
+        <message>
+            <source>HTML5 page</source>
+            <translation>Página HTML5</translation>
+        </message>
+        <message>
+            <source>One .html file with the game, the engine and every asset. Opens in any browser, also from a USB stick.</source>
+            <translation>Um único arquivo .html com o jogo, o motor e todos os recursos. Abre em qualquer navegador, até de um pendrive.</translation>
+        </message>
+        <message>
+            <source>Web app (PWA)</source>
+            <translation>App web (PWA)</translation>
+        </message>
+        <message>
+            <source>A folder to put on a web server (HTTPS): players can install it on a phone or computer and play offline after the first visit.</source>
+            <translation>Uma pasta para pôr num servidor web (HTTPS): os jogadores podem instalá-la no celular ou no computador e jogar offline após a primeira visita.</translation>
+        </message>
+        <message>
+            <source>itch.io (zip)</source>
+            <translation>itch.io (zip)</translation>
+        </message>
+        <message>
+            <source>A .zip with index.html at the top: upload it on itch.io as an HTML game.</source>
+            <translation>Um .zip com index.html na raiz: envie para o itch.io como jogo HTML.</translation>
+        </message>
+        <message>
+            <source>Checks: no problems found.</source>
+            <translation>Verificação: nenhum problema encontrado.</translation>
+        </message>
+        <message>
+            <source>Checks:
+• %1</source>
+            <translation>Verificação:
+• %1</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Exportar…</translation>
+        </message>
+        <message>
+            <source>Folder for the Web App</source>
+            <translation>Pasta para o app web</translation>
+        </message>
+        <message>
+            <source>%1 already exists. Replace the exported files in it?</source>
+            <translation>%1 já existe. Substituir os arquivos exportados nela?</translation>
         </message>
         <message>
             <source>Web page (*.html)</source>
             <translation>Página web (*.html)</translation>
         </message>
         <message>
-            <source>Export</source>
-            <translation>Exportar</translation>
+            <source>Zip archive (*.zip)</source>
+            <translation>Arquivo zip (*.zip)</translation>
         </message>
-        <message>
-            <source>Exported %1: open it in any browser</source>
-            <translation>%1 exportado: abra em qualquer navegador</translation>
+        <message numerus="yes">
+            <source>Exported %n file(s), %1 KB, to %2</source>
+            <translation>
+                <numerusform>%n arquivo exportado (%1 KB) para %2</numerusform>
+                <numerusform>%n arquivos exportados (%1 KB) para %2</numerusform>
+            </translation>
         </message>
         <message>
             <source>Object</source>
@@ -25217,6 +25293,10 @@ Adicionar coloca novos; Jogar experimenta.</translation>
             <translation>Pontuação</translation>
         </message>
         <message>
+            <source>Tilemap</source>
+            <translation>Mapa de blocos</translation>
+        </message>
+        <message>
             <source>Add %1</source>
             <translation>Adicionar %1</translation>
         </message>
@@ -25245,8 +25325,56 @@ Adicionar coloca novos; Jogar experimenta.</translation>
             <translation>Funções: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin e cos (graus), atan2(y, x), distance(x1, y1, x2, y2), count("tag")</translation>
         </message>
         <message>
+            <source>ends</source>
+            <translation>ao terminar</translation>
+        </message>
+        <message>
+            <source>Any</source>
+            <translation>Qualquer</translation>
+        </message>
+        <message>
             <source>When</source>
             <translation>when</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>De</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>Até</translation>
+        </message>
+        <message>
+            <source>+ Transition</source>
+            <translation>+ Transição</translation>
+        </message>
+        <message>
+            <source>Switch from one animation to another when a condition is true</source>
+            <translation>Troca de uma animação para outra quando uma condição é verdadeira</translation>
+        </message>
+        <message>
+            <source>Animator</source>
+            <translation>Animador</translation>
+        </message>
+        <message>
+            <source>Give the object a sprite with at least two Animations first (like idle 0-3, run 4-9)</source>
+            <translation>Primeiro dê ao objeto um sprite com pelo menos duas animações (como idle 0-3, run 4-9)</translation>
+        </message>
+        <message>
+            <source>Give the object a sprite with Animations (like idle 0-3, run 4-9, jump 10-12 once) to switch between them here.</source>
+            <translation>Dê ao objeto um sprite com animações (como idle 0-3, run 4-9, jump 10-12 once) para alternar entre elas aqui.</translation>
+        </message>
+        <message>
+            <source>The first matching row switches the animation.</source>
+            <translation>A primeira linha que corresponde troca a animação.</translation>
+        </message>
+        <message>
+            <source>Checked top to bottom while the game runs; the first that matches switches. Conditions can use vx, vy, speed, grounded, finished, state and the game's variables; an empty one waits for an animation played once to end.</source>
+            <translation>Verificadas de cima para baixo durante o jogo; a primeira que corresponde troca. As condições podem usar vx, vy, speed, grounded, finished, state e as variáveis do jogo; uma vazia espera terminar uma animação tocada uma vez.</translation>
+        </message>
+        <message>
+            <source>when it ends</source>
+            <translation>quando terminar</translation>
         </message>
         <message>
             <source>Which</source>
@@ -25352,6 +25480,10 @@ Adicionar coloca novos; Jogar experimenta.</translation>
             <translation>Variáveis</translation>
         </message>
         <message>
+            <source>Animation</source>
+            <translation>Animação</translation>
+        </message>
+        <message>
             <source>Select an event in the Events list first</source>
             <translation>Selecione primeiro um evento na lista de eventos</translation>
         </message>
@@ -25368,12 +25500,12 @@ Adicionar coloca novos; Jogar experimenta.</translation>
             <translation>Salvar (Ctrl+S)</translation>
         </message>
         <message>
-            <source>Export HTML5…</source>
-            <translation>Exportar HTML5…</translation>
+            <source>Export Game…</source>
+            <translation>Exportar jogo…</translation>
         </message>
         <message>
-            <source>A web page with the game, the engine and every asset in one file</source>
-            <translation>Uma página web com o jogo, o motor e todos os recursos em um arquivo</translation>
+            <source>An HTML5 page, an installable web app or a zip for itch.io</source>
+            <translation>Uma página HTML5, um app web instalável ou um zip para o itch.io</translation>
         </message>
         <message>
             <source>Play Game</source>
@@ -25446,6 +25578,10 @@ Adicionar coloca novos; Jogar experimenta.</translation>
         <message>
             <source>Score text (on screen)</source>
             <translation>Texto da pontuação (na tela)</translation>
+        </message>
+        <message>
+            <source>Tilemap (level)</source>
+            <translation>Mapa de blocos (fase)</translation>
         </message>
         <message>
             <source>+ Behaviour</source>
@@ -25546,6 +25682,118 @@ Adicionar coloca novos; Jogar experimenta.</translation>
         <message>
             <source>Duplicate</source>
             <translation>Duplicar</translation>
+        </message>
+        <message>
+            <source>Paint Tiles</source>
+            <translation>Pintar blocos</translation>
+        </message>
+        <message>
+            <source>Click or drag in the scene to paint the selected tilemap; right-drag still pans</source>
+            <translation>Clique ou arraste na cena para pintar o mapa de blocos selecionado; arrastar com o botão direito continua movendo a vista</translation>
+        </message>
+        <message>
+            <source>Select a tilemap object first (Add › Tilemap)</source>
+            <translation>Selecione primeiro um objeto de mapa de blocos (Adicionar › Mapa de blocos)</translation>
+        </message>
+        <message>
+            <source>Brush</source>
+            <translation>Pincel</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>Preencher</translation>
+        </message>
+        <message>
+            <source>Erase</source>
+            <translation>Apagar</translation>
+        </message>
+        <message>
+            <source>Paint one tile at a time</source>
+            <translation>Pinta um bloco por vez</translation>
+        </message>
+        <message>
+            <source>Fill the joined area of the same tile</source>
+            <translation>Preenche a área contígua do mesmo bloco</translation>
+        </message>
+        <message>
+            <source>Clear tiles</source>
+            <translation>Apaga blocos</translation>
+        </message>
+        <message>
+            <source>Solid (blocks)</source>
+            <translation>Sólido (bloqueia)</translation>
+        </message>
+        <message>
+            <source>Whether the selected tile blocks bodies; collisions report the tilemap object</source>
+            <translation>Se o bloco selecionado bloqueia corpos; as colisões informam o objeto do mapa de blocos</translation>
+        </message>
+        <message>
+            <source>+ Colour Tile…</source>
+            <translation>+ Bloco de cor…</translation>
+        </message>
+        <message>
+            <source>Tiles</source>
+            <translation>Blocos</translation>
+        </message>
+        <message>
+            <source>Solid Tile</source>
+            <translation>Bloco sólido</translation>
+        </message>
+        <message>
+            <source>Tile Colour</source>
+            <translation>Cor do bloco</translation>
+        </message>
+        <message>
+            <source>This tilemap has no free tile characters left</source>
+            <translation>Este mapa de blocos não tem mais caracteres livres</translation>
+        </message>
+        <message>
+            <source>Colour Tile</source>
+            <translation>Bloco de cor</translation>
+        </message>
+        <message>
+            <source>Tileset Grid</source>
+            <translation>Grade do conjunto de blocos</translation>
+        </message>
+        <message>
+            <source>Select a tilemap object (Add › Tilemap) to paint its tiles here.</source>
+            <translation>Selecione um objeto de mapa de blocos (Adicionar › Mapa de blocos) para pintar seus blocos aqui.</translation>
+        </message>
+        <message>
+            <source>Tile %1 (solid)</source>
+            <translation>Bloco %1 (sólido)</translation>
+        </message>
+        <message>
+            <source>Tile %1</source>
+            <translation>Bloco %1</translation>
+        </message>
+        <message>
+            <source>Tileset tile %1</source>
+            <translation>Bloco %1 do conjunto</translation>
+        </message>
+        <message>
+            <source>Cut into %1 × %2 tiles</source>
+            <translation>Cortar em %1 × %2 blocos</translation>
+        </message>
+        <message>
+            <source>Set the tileset's columns and rows from the picture and the tile size</source>
+            <translation>Define as colunas e linhas do conjunto pela imagem e pelo tamanho do bloco</translation>
+        </message>
+        <message>
+            <source>Pick a tile, turn on Paint Tiles and paint in the scene. One stroke is one undo step.</source>
+            <translation>Escolha um bloco, ative Pintar blocos e pinte na cena. Cada traço é um passo de desfazer.</translation>
+        </message>
+        <message>
+            <source>Add a colour tile, or choose a tileset picture in Properties.</source>
+            <translation>Adicione um bloco de cor ou escolha uma imagem de conjunto em Propriedades.</translation>
+        </message>
+        <message>
+            <source>Pick a tile in the Tiles tab first</source>
+            <translation>Escolha primeiro um bloco na aba Blocos</translation>
+        </message>
+        <message>
+            <source>Tiles start at the tilemap's top-left corner: move the object to paint further left or up</source>
+            <translation>Os blocos começam no canto superior esquerdo do mapa: mova o objeto para pintar mais à esquerda ou acima</translation>
         </message>
     </context>
     <context>
@@ -25709,6 +25957,26 @@ Adicionar coloca novos; Jogar experimenta.</translation>
         <message>
             <source>characters that block, like #=</source>
             <translation>caracteres que bloqueiam, como #=</translation>
+        </message>
+        <message>
+            <source>Tileset picture</source>
+            <translation>Imagem do conjunto de blocos</translation>
+        </message>
+        <message>
+            <source>Tileset columns</source>
+            <translation>Colunas do conjunto</translation>
+        </message>
+        <message>
+            <source>Tileset rows</source>
+            <translation>Linhas do conjunto</translation>
+        </message>
+        <message>
+            <source>Tiles</source>
+            <translation>Blocos</translation>
+        </message>
+        <message>
+            <source>character:tile number, like #:0 =:5</source>
+            <translation>caractere:número do bloco, como #:0 =:5</translation>
         </message>
         <message>
             <source>Particles</source>

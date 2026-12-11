@@ -1580,6 +1580,13 @@ Fewer than the instruction&apos;s %n bytes: the rest become NOPs.</numerusform>
             <numerusform>%n objects</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source>Exported %n file(s), %1 KB, to %2</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>SearchPanel</name>

@@ -24,16 +24,18 @@
 	}
 	// Tilemap: `map` rows of characters, split by new lines or | (top-left at the entity), `colors` "#:#6b4f3a =:#2e8b57", `solid` the characters that block.
 	function tileInfo(tm) {
-		var key = [tm.map, tm.colors, tm.solid, tm.tileSize].join('\u0001');
+		var key = [tm.map, tm.colors, tm.solid, tm.tileSize, tm.tileset, tm.tiles].join('\u0001');
 		if (tm._key === key) return tm._info;
-		var colors = {};
+		var colors = {}, frames = {};
 		String(tm.colors || '').split(/\s+/).forEach(function (pair) { var i = pair.indexOf(':'); if (i > 0) colors[pair.slice(0, i)] = pair.slice(i + 1); });
+		// With a tileset picture, `tiles` gives each character a tile of it ("#:0 =:5", counted left to right, then down).
+		if (tm.tileset) String(tm.tiles || '').split(/\s+/).forEach(function (pair) { var i = pair.indexOf(':'); var f = parseInt(pair.slice(i + 1), 10); if (i > 0 && f >= 0) frames[pair.slice(0, i)] = f; });
 		var rows = String(tm.map || '').split(/\r?\n|\|/), tiles = [], size = Math.max(1, num(tm.tileSize, 32)), solid = String(tm.solid === undefined ? '#' : tm.solid);
 		for (var r = 0; r < rows.length; r++) {
 			for (var c = 0; c < rows[r].length; c++) {
 				var ch = rows[r][c];
 				if (ch === ' ' || ch === '.') continue;
-				tiles.push({ col: c, row: r, ch: ch, color: colors[ch] || '#808080', solid: solid.indexOf(ch) >= 0 });
+				tiles.push({ col: c, row: r, ch: ch, color: colors[ch] || '#808080', solid: solid.indexOf(ch) >= 0, frame: frames[ch] });
 			}
 		}
 		var info = { size: size, tiles: tiles };
@@ -310,6 +312,31 @@
 		};
 		scope.count = function (tag) { return game.findAll(String(tag)).length; };
 		return scope;
+	};
+
+	// Animator: `transitions` [{ from ('*' = any), to, if }] switch the sprite's clip, first match wins.
+	// Conditions see vx, vy, speed, grounded, finished (a clip that plays once has ended), state and the game's names;
+	// an empty condition waits for finished.
+	Game.prototype.animate = function (e, anim, frames) {
+		var cur = frames.play || '', list = anim.transitions || [], clip = clips(frames)[cur];
+		var finished = !!clip && !clip.loop && e.animTime * clip.fps >= clip.to - clip.from + 1;
+		var base = this.scope(e, null);
+		var s = function (n) {
+			if (n === 'vx' || n === 'vy' || n === 'x' || n === 'y') return num(e[n], 0);
+			if (n === 'grounded') return !!e.grounded;
+			if (n === 'speed') return Math.sqrt(num(e.vx, 0) * num(e.vx, 0) + num(e.vy, 0) * num(e.vy, 0));
+			if (n === 'finished') return finished;
+			if (n === 'state') return cur;
+			return base(n);
+		};
+		s.count = base.count;
+		for (var i = 0; i < list.length; i++) {
+			var t = list[i] || {};
+			if (!t.to || t.to === cur || (t.from && t.from !== '*' && t.from !== cur)) continue;
+			var ok;
+			try { ok = t['if'] === undefined || t['if'] === '' ? finished : evaluate(t['if'], s); } catch (err) { this.error(err.message); ok = false; }
+			if (ok) { frames.play = t.to; e.animTime = 0; return; }
+		}
 	};
 
 	Game.prototype.runEvents = function (e, when, other) {
@@ -628,6 +655,7 @@
 			}
 			var spr = e.components.sprite;
 			if (spr && spr.frames && spr.frames.playing !== false) e.animTime += dt;
+			if (spr && spr.frames && e.components.animator) this.animate(e, e.components.animator, spr.frames);
 			var pc = e.components.particles;
 			if (pc) {
 				if (pc.emitting !== false) {
@@ -716,8 +744,10 @@
 				var tinfo = tileInfo(tmr);
 				for (var tk = 0; tk < tinfo.tiles.length; tk++) {
 					var tl = tinfo.tiles[tk];
-					out.push(Object.assign({}, base, { t: 'rect', x: e.x + (tl.col + 0.5) * tinfo.size, y: e.y + (tl.row + 0.5) * tinfo.size, rot: 0, sx: 1, sy: 1,
-						w: tinfo.size, h: tinfo.size, r: 0, color: tl.color, outline: '', round: 0 }));
+					var cell = { x: e.x + (tl.col + 0.5) * tinfo.size, y: e.y + (tl.row + 0.5) * tinfo.size, rot: 0, sx: 1, sy: 1, w: tinfo.size, h: tinfo.size };
+					out.push(Object.assign({}, base, cell, tl.frame === undefined ? { t: 'rect', r: 0, color: tl.color, outline: '', round: 0 }
+						: { t: 'image', image: tmr.tileset, flip: false, color: tl.color, frame: tl.frame,
+							cols: Math.max(1, num(tmr.tilesetColumns, 1)), rows: Math.max(1, num(tmr.tilesetRows, 1)) }));
 				}
 			}
 			var shape = e.components.shape;
@@ -763,7 +793,7 @@
 
 	// A summary for the editor and tests.
 	Game.prototype.snapshot = function () {
-		return { time: this.time, frame: this.frame, fired: this.fired || [], breakHit: this.breakHit || null, vars: clone(this.vars), entities: this.entities.map(function (e) { return { id: e.id, name: e.name, x: e.x, y: e.y, vx: e.vx, vy: e.vy, grounded: e.grounded }; }) };
+		return { time: this.time, frame: this.frame, fired: this.fired || [], breakHit: this.breakHit || null, vars: clone(this.vars), entities: this.entities.map(function (e) { var fr = e.components.sprite && e.components.sprite.frames; return { id: e.id, name: e.name, x: e.x, y: e.y, vx: e.vx, vy: e.vy, grounded: e.grounded, anim: fr ? fr.play || '' : undefined }; }) };
 	};
 
 	var api = { Game: Game, evaluate: evaluate, version: 1 };

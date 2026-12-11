@@ -9056,6 +9056,33 @@ A program can change files and settings on this computer. Run only programs you 
         </message>
     </context>
     <context>
+        <name>GameExport</name>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>此版本缺少游戏引擎运行时</translation>
+        </message>
+        <message>
+            <source>Could not read the asset %1</source>
+            <translation>无法读取资源 %1</translation>
+        </message>
+        <message>
+            <source>The scene has no objects</source>
+            <translation>场景中没有对象</translation>
+        </message>
+        <message>
+            <source>%1: the file must be in the scene's folder (%2)</source>
+            <translation>%1：文件必须在场景所在文件夹中（%2）</translation>
+        </message>
+        <message>
+            <source>%1: %2 is missing</source>
+            <translation>%1：缺少 %2</translation>
+        </message>
+        <message>
+            <source>%1: %2 is larger than 64 MB</source>
+            <translation>%1：%2 大于 64 MB</translation>
+        </message>
+    </context>
+    <context>
         <name>GameRuntime</name>
         <message>
             <source>The scene is not valid JSON</source>
@@ -24859,28 +24886,76 @@ Fewer than the instruction's %n byte(s): the rest become NOPs.</source>
             <translation>保存</translation>
         </message>
         <message>
-            <source>The game engine runtime is missing from this build</source>
-            <translation>此版本缺少游戏引擎运行时</translation>
+            <source>Could not create %1</source>
+            <translation>无法创建 %1</translation>
         </message>
         <message>
-            <source>Could not read the asset %1</source>
-            <translation>无法读取资源 %1</translation>
+            <source>%1 was not written completely</source>
+            <translation>%1 未完整写入</translation>
         </message>
         <message>
-            <source>Export HTML5 Game</source>
-            <translation>导出 HTML5 游戏</translation>
+            <source>Export Game</source>
+            <translation>导出游戏</translation>
+        </message>
+        <message>
+            <source>HTML5 page</source>
+            <translation>HTML5 页面</translation>
+        </message>
+        <message>
+            <source>One .html file with the game, the engine and every asset. Opens in any browser, also from a USB stick.</source>
+            <translation>一个包含游戏、引擎和所有资源的 .html 文件。任何浏览器都能打开，U 盘里也可以。</translation>
+        </message>
+        <message>
+            <source>Web app (PWA)</source>
+            <translation>Web 应用（PWA）</translation>
+        </message>
+        <message>
+            <source>A folder to put on a web server (HTTPS): players can install it on a phone or computer and play offline after the first visit.</source>
+            <translation>一个放到 Web 服务器（HTTPS）上的文件夹：玩家可以把它安装到手机或电脑上，首次访问后可离线游玩。</translation>
+        </message>
+        <message>
+            <source>itch.io (zip)</source>
+            <translation>itch.io（zip）</translation>
+        </message>
+        <message>
+            <source>A .zip with index.html at the top: upload it on itch.io as an HTML game.</source>
+            <translation>顶层带有 index.html 的 .zip：在 itch.io 上作为 HTML 游戏上传。</translation>
+        </message>
+        <message>
+            <source>Checks: no problems found.</source>
+            <translation>检查：未发现问题。</translation>
+        </message>
+        <message>
+            <source>Checks:
+• %1</source>
+            <translation>检查：
+• %1</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>导出…</translation>
+        </message>
+        <message>
+            <source>Folder for the Web App</source>
+            <translation>Web 应用的文件夹</translation>
+        </message>
+        <message>
+            <source>%1 already exists. Replace the exported files in it?</source>
+            <translation>%1 已存在。替换其中导出的文件吗？</translation>
         </message>
         <message>
             <source>Web page (*.html)</source>
             <translation>网页 (*.html)</translation>
         </message>
         <message>
-            <source>Export</source>
-            <translation>导出</translation>
+            <source>Zip archive (*.zip)</source>
+            <translation>Zip 压缩包 (*.zip)</translation>
         </message>
-        <message>
-            <source>Exported %1: open it in any browser</source>
-            <translation>已导出 %1：可在任意浏览器中打开</translation>
+        <message numerus="yes">
+            <source>Exported %n file(s), %1 KB, to %2</source>
+            <translation>
+                <numerusform>已将 %n 个文件（%1 KB）导出到 %2</numerusform>
+            </translation>
         </message>
         <message>
             <source>Object</source>
@@ -25013,6 +25088,10 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>得分</translation>
         </message>
         <message>
+            <source>Tilemap</source>
+            <translation>瓦片地图</translation>
+        </message>
+        <message>
             <source>Add %1</source>
             <translation>添加%1</translation>
         </message>
@@ -25041,8 +25120,56 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>函数：random(a, b)、randint(a, b)、min、max、abs、floor、ceil、round、sqrt、clamp(v, a, b)、sin 和 cos（角度）、atan2(y, x)、distance(x1, y1, x2, y2)、count("标签")</translation>
         </message>
         <message>
+            <source>ends</source>
+            <translation>结束时</translation>
+        </message>
+        <message>
+            <source>Any</source>
+            <translation>任意</translation>
+        </message>
+        <message>
             <source>When</source>
             <translation>when</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>从</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>到</translation>
+        </message>
+        <message>
+            <source>+ Transition</source>
+            <translation>+ 转换</translation>
+        </message>
+        <message>
+            <source>Switch from one animation to another when a condition is true</source>
+            <translation>条件为真时从一个动画切换到另一个动画</translation>
+        </message>
+        <message>
+            <source>Animator</source>
+            <translation>动画器</translation>
+        </message>
+        <message>
+            <source>Give the object a sprite with at least two Animations first (like idle 0-3, run 4-9)</source>
+            <translation>请先给对象一个至少有两个动画的精灵（如 idle 0-3, run 4-9）</translation>
+        </message>
+        <message>
+            <source>Give the object a sprite with Animations (like idle 0-3, run 4-9, jump 10-12 once) to switch between them here.</source>
+            <translation>给对象一个带动画的精灵（如 idle 0-3, run 4-9, jump 10-12 once），即可在此设置它们之间的切换。</translation>
+        </message>
+        <message>
+            <source>The first matching row switches the animation.</source>
+            <translation>第一个匹配的行会切换动画。</translation>
+        </message>
+        <message>
+            <source>Checked top to bottom while the game runs; the first that matches switches. Conditions can use vx, vy, speed, grounded, finished, state and the game's variables; an empty one waits for an animation played once to end.</source>
+            <translation>游戏运行时自上而下检查，第一个匹配的进行切换。条件可使用 vx, vy, speed, grounded, finished, state 和游戏变量；留空则等待只播放一次的动画结束。</translation>
+        </message>
+        <message>
+            <source>when it ends</source>
+            <translation>结束时</translation>
         </message>
         <message>
             <source>Which</source>
@@ -25147,6 +25274,10 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>变量</translation>
         </message>
         <message>
+            <source>Animation</source>
+            <translation>动画</translation>
+        </message>
+        <message>
             <source>Select an event in the Events list first</source>
             <translation>请先在事件列表中选择一个事件</translation>
         </message>
@@ -25163,12 +25294,12 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>保存 (Ctrl+S)</translation>
         </message>
         <message>
-            <source>Export HTML5…</source>
-            <translation>导出 HTML5…</translation>
+            <source>Export Game…</source>
+            <translation>导出游戏…</translation>
         </message>
         <message>
-            <source>A web page with the game, the engine and every asset in one file</source>
-            <translation>将游戏、引擎和所有资源放在一个文件中的网页</translation>
+            <source>An HTML5 page, an installable web app or a zip for itch.io</source>
+            <translation>HTML5 页面、可安装的 Web 应用或用于 itch.io 的 zip</translation>
         </message>
         <message>
             <source>Play Game</source>
@@ -25241,6 +25372,10 @@ Add puts new ones in; Play Game tries it.</source>
         <message>
             <source>Score text (on screen)</source>
             <translation>得分文字 (屏幕上)</translation>
+        </message>
+        <message>
+            <source>Tilemap (level)</source>
+            <translation>瓦片地图（关卡）</translation>
         </message>
         <message>
             <source>+ Behaviour</source>
@@ -25341,6 +25476,118 @@ Add puts new ones in; Play Game tries it.</source>
         <message>
             <source>Duplicate</source>
             <translation>复制一份</translation>
+        </message>
+        <message>
+            <source>Paint Tiles</source>
+            <translation>绘制瓦片</translation>
+        </message>
+        <message>
+            <source>Click or drag in the scene to paint the selected tilemap; right-drag still pans</source>
+            <translation>在场景中单击或拖动以绘制所选瓦片地图；右键拖动仍可平移</translation>
+        </message>
+        <message>
+            <source>Select a tilemap object first (Add › Tilemap)</source>
+            <translation>请先选择一个瓦片地图对象（添加 › 瓦片地图）</translation>
+        </message>
+        <message>
+            <source>Brush</source>
+            <translation>画笔</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>填充</translation>
+        </message>
+        <message>
+            <source>Erase</source>
+            <translation>擦除</translation>
+        </message>
+        <message>
+            <source>Paint one tile at a time</source>
+            <translation>一次绘制一个瓦片</translation>
+        </message>
+        <message>
+            <source>Fill the joined area of the same tile</source>
+            <translation>填充相连的同一种瓦片区域</translation>
+        </message>
+        <message>
+            <source>Clear tiles</source>
+            <translation>清除瓦片</translation>
+        </message>
+        <message>
+            <source>Solid (blocks)</source>
+            <translation>实心（阻挡）</translation>
+        </message>
+        <message>
+            <source>Whether the selected tile blocks bodies; collisions report the tilemap object</source>
+            <translation>所选瓦片是否阻挡物体；碰撞会报告为瓦片地图对象</translation>
+        </message>
+        <message>
+            <source>+ Colour Tile…</source>
+            <translation>+ 颜色瓦片…</translation>
+        </message>
+        <message>
+            <source>Tiles</source>
+            <translation>瓦片</translation>
+        </message>
+        <message>
+            <source>Solid Tile</source>
+            <translation>实心瓦片</translation>
+        </message>
+        <message>
+            <source>Tile Colour</source>
+            <translation>瓦片颜色</translation>
+        </message>
+        <message>
+            <source>This tilemap has no free tile characters left</source>
+            <translation>此瓦片地图已没有可用的瓦片字符</translation>
+        </message>
+        <message>
+            <source>Colour Tile</source>
+            <translation>颜色瓦片</translation>
+        </message>
+        <message>
+            <source>Tileset Grid</source>
+            <translation>图块集网格</translation>
+        </message>
+        <message>
+            <source>Select a tilemap object (Add › Tilemap) to paint its tiles here.</source>
+            <translation>选择一个瓦片地图对象（添加 › 瓦片地图）即可在此绘制瓦片。</translation>
+        </message>
+        <message>
+            <source>Tile %1 (solid)</source>
+            <translation>瓦片 %1（实心）</translation>
+        </message>
+        <message>
+            <source>Tile %1</source>
+            <translation>瓦片 %1</translation>
+        </message>
+        <message>
+            <source>Tileset tile %1</source>
+            <translation>图块集瓦片 %1</translation>
+        </message>
+        <message>
+            <source>Cut into %1 × %2 tiles</source>
+            <translation>切成 %1 × %2 个瓦片</translation>
+        </message>
+        <message>
+            <source>Set the tileset's columns and rows from the picture and the tile size</source>
+            <translation>根据图片和瓦片大小设置图块集的列数和行数</translation>
+        </message>
+        <message>
+            <source>Pick a tile, turn on Paint Tiles and paint in the scene. One stroke is one undo step.</source>
+            <translation>选择一个瓦片，打开“绘制瓦片”，然后在场景中绘制。一笔就是一次撤销。</translation>
+        </message>
+        <message>
+            <source>Add a colour tile, or choose a tileset picture in Properties.</source>
+            <translation>添加颜色瓦片，或在属性中选择图块集图片。</translation>
+        </message>
+        <message>
+            <source>Pick a tile in the Tiles tab first</source>
+            <translation>请先在“瓦片”标签页中选择一个瓦片</translation>
+        </message>
+        <message>
+            <source>Tiles start at the tilemap's top-left corner: move the object to paint further left or up</source>
+            <translation>瓦片从瓦片地图的左上角开始：要在更左或更上方绘制，请移动对象</translation>
         </message>
     </context>
     <context>
@@ -25504,6 +25751,26 @@ Add puts new ones in; Play Game tries it.</source>
         <message>
             <source>characters that block, like #=</source>
             <translation>会阻挡的字符，如 #=</translation>
+        </message>
+        <message>
+            <source>Tileset picture</source>
+            <translation>图块集图片</translation>
+        </message>
+        <message>
+            <source>Tileset columns</source>
+            <translation>图块集列数</translation>
+        </message>
+        <message>
+            <source>Tileset rows</source>
+            <translation>图块集行数</translation>
+        </message>
+        <message>
+            <source>Tiles</source>
+            <translation>瓦片</translation>
+        </message>
+        <message>
+            <source>character:tile number, like #:0 =:5</source>
+            <translation>字符:瓦片编号，如 #:0 =:5</translation>
         </message>
         <message>
             <source>Particles</source>

@@ -95,6 +95,12 @@ void SceneEditor::addEntity(const QString &preset)
 		e.insert(QStringLiteral("x"), 90);
 		e.insert(QStringLiteral("y"), 36);
 		c.insert(QStringLiteral("text"), QJsonObject { { "text", "Score {score}" }, { "size", 26 }, { "color", "#ffffff" }, { "align", "left" } });
+	} else if (preset == QLatin1String("tilemap")) {
+		name = tr("Tilemap");
+		e.insert(QStringLiteral("x"), 0); // the top-left corner
+		e.insert(QStringLiteral("y"), view.height() - 64);
+		c.insert(QStringLiteral("tilemap"), QJsonObject { { "map", QString(int(view.width() / 32), QLatin1Char('#')) }, { "tileSize", 32 },
+												 { "colors", "#:#6b4f3a =:#2e8b57" }, { "solid", "#=" } });
 	}
 	e.insert(QStringLiteral("name"), name);
 	e.insert(QStringLiteral("components"), c);

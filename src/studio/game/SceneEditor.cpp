@@ -135,6 +135,8 @@ SceneEditor::SceneEditor(const QString &path, QWidget *parent)
 	m_watch->setRootIsDecorated(true);
 	m_watch->setToolTip(tr("While the game plays: its variables and the selected object's position and speed"));
 	tabs->addTab(m_watch, tr("Watch"));
+	buildTilesTab(tabs);
+	buildAnimatorTab(tabs);
 	split->addWidget(tabs);
 	split->setStretchFactor(1, 1);
 	split->setSizes({ 180, 760, 300 });

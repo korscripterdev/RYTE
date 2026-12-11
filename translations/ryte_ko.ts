@@ -9058,6 +9058,33 @@ A program can change files and settings on this computer. Run only programs you 
         </message>
     </context>
     <context>
+        <name>GameExport</name>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>이 빌드에는 게임 엔진 런타임이 없습니다</translation>
+        </message>
+        <message>
+            <source>Could not read the asset %1</source>
+            <translation>에셋 %1을(를) 읽을 수 없습니다</translation>
+        </message>
+        <message>
+            <source>The scene has no objects</source>
+            <translation>씬에 개체가 없습니다</translation>
+        </message>
+        <message>
+            <source>%1: the file must be in the scene's folder (%2)</source>
+            <translation>%1: 파일이 씬 폴더 안에 있어야 합니다(%2)</translation>
+        </message>
+        <message>
+            <source>%1: %2 is missing</source>
+            <translation>%1: %2 파일이 없습니다</translation>
+        </message>
+        <message>
+            <source>%1: %2 is larger than 64 MB</source>
+            <translation>%1: %2 파일이 64MB보다 큽니다</translation>
+        </message>
+    </context>
+    <context>
         <name>GameRuntime</name>
         <message>
             <source>The scene is not valid JSON</source>
@@ -24861,28 +24888,76 @@ Fewer than the instruction's %n byte(s): the rest become NOPs.</source>
             <translation>저장</translation>
         </message>
         <message>
-            <source>The game engine runtime is missing from this build</source>
-            <translation>이 빌드에는 게임 엔진 런타임이 없습니다</translation>
+            <source>Could not create %1</source>
+            <translation>%1을(를) 만들 수 없습니다</translation>
         </message>
         <message>
-            <source>Could not read the asset %1</source>
-            <translation>에셋 %1을(를) 읽을 수 없습니다</translation>
+            <source>%1 was not written completely</source>
+            <translation>%1을(를) 끝까지 쓰지 못했습니다</translation>
         </message>
         <message>
-            <source>Export HTML5 Game</source>
-            <translation>HTML5 게임 내보내기</translation>
+            <source>Export Game</source>
+            <translation>게임 내보내기</translation>
+        </message>
+        <message>
+            <source>HTML5 page</source>
+            <translation>HTML5 페이지</translation>
+        </message>
+        <message>
+            <source>One .html file with the game, the engine and every asset. Opens in any browser, also from a USB stick.</source>
+            <translation>게임, 엔진, 모든 에셋이 든 .html 파일 하나입니다. USB 메모리에서도 어떤 브라우저로든 열립니다.</translation>
+        </message>
+        <message>
+            <source>Web app (PWA)</source>
+            <translation>웹앱(PWA)</translation>
+        </message>
+        <message>
+            <source>A folder to put on a web server (HTTPS): players can install it on a phone or computer and play offline after the first visit.</source>
+            <translation>웹 서버(HTTPS)에 올릴 폴더입니다. 플레이어가 휴대폰이나 컴퓨터에 설치할 수 있고, 처음 방문한 뒤에는 오프라인으로도 할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>itch.io (zip)</source>
+            <translation>itch.io(zip)</translation>
+        </message>
+        <message>
+            <source>A .zip with index.html at the top: upload it on itch.io as an HTML game.</source>
+            <translation>index.html이 맨 위에 있는 .zip입니다. itch.io에 HTML 게임으로 올리세요.</translation>
+        </message>
+        <message>
+            <source>Checks: no problems found.</source>
+            <translation>확인: 문제 없음.</translation>
+        </message>
+        <message>
+            <source>Checks:
+• %1</source>
+            <translation>확인:
+• %1</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>내보내기…</translation>
+        </message>
+        <message>
+            <source>Folder for the Web App</source>
+            <translation>웹앱을 둘 폴더</translation>
+        </message>
+        <message>
+            <source>%1 already exists. Replace the exported files in it?</source>
+            <translation>%1이(가) 이미 있습니다. 그 안의 내보낸 파일을 바꿀까요?</translation>
         </message>
         <message>
             <source>Web page (*.html)</source>
             <translation>웹 페이지 (*.html)</translation>
         </message>
         <message>
-            <source>Export</source>
-            <translation>내보내기</translation>
+            <source>Zip archive (*.zip)</source>
+            <translation>Zip 압축 파일(*.zip)</translation>
         </message>
-        <message>
-            <source>Exported %1: open it in any browser</source>
-            <translation>%1 내보냄: 아무 브라우저에서나 여세요</translation>
+        <message numerus="yes">
+            <source>Exported %n file(s), %1 KB, to %2</source>
+            <translation>
+                <numerusform>파일 %n개(%1KB)를 %2에 내보냈습니다</numerusform>
+            </translation>
         </message>
         <message>
             <source>Object</source>
@@ -25015,6 +25090,10 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>점수</translation>
         </message>
         <message>
+            <source>Tilemap</source>
+            <translation>타일맵</translation>
+        </message>
+        <message>
             <source>Add %1</source>
             <translation>%1 추가</translation>
         </message>
@@ -25043,8 +25122,56 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>함수: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin과 cos(도 단위), atan2(y, x), distance(x1, y1, x2, y2), count("태그")</translation>
         </message>
         <message>
+            <source>ends</source>
+            <translation>끝나면</translation>
+        </message>
+        <message>
+            <source>Any</source>
+            <translation>모든 상태</translation>
+        </message>
+        <message>
             <source>When</source>
             <translation>when</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>시작</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>끝</translation>
+        </message>
+        <message>
+            <source>+ Transition</source>
+            <translation>+ 전환</translation>
+        </message>
+        <message>
+            <source>Switch from one animation to another when a condition is true</source>
+            <translation>조건이 참이면 한 애니메이션에서 다른 애니메이션으로 바꿉니다</translation>
+        </message>
+        <message>
+            <source>Animator</source>
+            <translation>애니메이터</translation>
+        </message>
+        <message>
+            <source>Give the object a sprite with at least two Animations first (like idle 0-3, run 4-9)</source>
+            <translation>먼저 개체에 애니메이션이 두 개 이상 있는 스프라이트를 주세요(예: idle 0-3, run 4-9)</translation>
+        </message>
+        <message>
+            <source>Give the object a sprite with Animations (like idle 0-3, run 4-9, jump 10-12 once) to switch between them here.</source>
+            <translation>개체에 애니메이션이 있는 스프라이트(예: idle 0-3, run 4-9, jump 10-12 once)를 주면 여기서 서로 바꾸게 할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>The first matching row switches the animation.</source>
+            <translation>조건이 맞는 첫 줄이 애니메이션을 바꿉니다.</translation>
+        </message>
+        <message>
+            <source>Checked top to bottom while the game runs; the first that matches switches. Conditions can use vx, vy, speed, grounded, finished, state and the game's variables; an empty one waits for an animation played once to end.</source>
+            <translation>게임 실행 중 위에서 아래로 확인하며, 처음 맞는 줄이 바꿉니다. 조건에는 vx, vy, speed, grounded, finished, state와 게임 변수를 쓸 수 있습니다. 비워 두면 한 번 재생하는 애니메이션이 끝날 때까지 기다립니다.</translation>
+        </message>
+        <message>
+            <source>when it ends</source>
+            <translation>끝나면</translation>
         </message>
         <message>
             <source>Which</source>
@@ -25149,6 +25276,10 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>변수</translation>
         </message>
         <message>
+            <source>Animation</source>
+            <translation>애니메이션</translation>
+        </message>
+        <message>
             <source>Select an event in the Events list first</source>
             <translation>먼저 이벤트 목록에서 이벤트를 선택하세요</translation>
         </message>
@@ -25165,12 +25296,12 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>저장 (Ctrl+S)</translation>
         </message>
         <message>
-            <source>Export HTML5…</source>
-            <translation>HTML5 내보내기…</translation>
+            <source>Export Game…</source>
+            <translation>게임 내보내기…</translation>
         </message>
         <message>
-            <source>A web page with the game, the engine and every asset in one file</source>
-            <translation>게임, 엔진, 모든 에셋이 한 파일에 담긴 웹 페이지</translation>
+            <source>An HTML5 page, an installable web app or a zip for itch.io</source>
+            <translation>HTML5 페이지, 설치할 수 있는 웹앱, itch.io용 zip</translation>
         </message>
         <message>
             <source>Play Game</source>
@@ -25243,6 +25374,10 @@ Add puts new ones in; Play Game tries it.</source>
         <message>
             <source>Score text (on screen)</source>
             <translation>점수 텍스트 (화면에 표시)</translation>
+        </message>
+        <message>
+            <source>Tilemap (level)</source>
+            <translation>타일맵(레벨)</translation>
         </message>
         <message>
             <source>+ Behaviour</source>
@@ -25343,6 +25478,118 @@ Add puts new ones in; Play Game tries it.</source>
         <message>
             <source>Duplicate</source>
             <translation>복제</translation>
+        </message>
+        <message>
+            <source>Paint Tiles</source>
+            <translation>타일 칠하기</translation>
+        </message>
+        <message>
+            <source>Click or drag in the scene to paint the selected tilemap; right-drag still pans</source>
+            <translation>씬에서 클릭하거나 드래그해 선택한 타일맵을 칠합니다. 오른쪽 드래그는 그대로 화면 이동입니다</translation>
+        </message>
+        <message>
+            <source>Select a tilemap object first (Add › Tilemap)</source>
+            <translation>먼저 타일맵 개체를 선택하세요(추가 › 타일맵)</translation>
+        </message>
+        <message>
+            <source>Brush</source>
+            <translation>브러시</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>채우기</translation>
+        </message>
+        <message>
+            <source>Erase</source>
+            <translation>지우기</translation>
+        </message>
+        <message>
+            <source>Paint one tile at a time</source>
+            <translation>한 칸씩 칠합니다</translation>
+        </message>
+        <message>
+            <source>Fill the joined area of the same tile</source>
+            <translation>이어진 같은 타일 영역을 채웁니다</translation>
+        </message>
+        <message>
+            <source>Clear tiles</source>
+            <translation>타일을 지웁니다</translation>
+        </message>
+        <message>
+            <source>Solid (blocks)</source>
+            <translation>단단함(막음)</translation>
+        </message>
+        <message>
+            <source>Whether the selected tile blocks bodies; collisions report the tilemap object</source>
+            <translation>선택한 타일이 물체를 막는지 정합니다. 충돌은 타일맵 개체로 알려집니다</translation>
+        </message>
+        <message>
+            <source>+ Colour Tile…</source>
+            <translation>+ 색 타일…</translation>
+        </message>
+        <message>
+            <source>Tiles</source>
+            <translation>타일</translation>
+        </message>
+        <message>
+            <source>Solid Tile</source>
+            <translation>단단한 타일</translation>
+        </message>
+        <message>
+            <source>Tile Colour</source>
+            <translation>타일 색</translation>
+        </message>
+        <message>
+            <source>This tilemap has no free tile characters left</source>
+            <translation>이 타일맵에는 남은 타일 문자가 없습니다</translation>
+        </message>
+        <message>
+            <source>Colour Tile</source>
+            <translation>색 타일</translation>
+        </message>
+        <message>
+            <source>Tileset Grid</source>
+            <translation>타일셋 격자</translation>
+        </message>
+        <message>
+            <source>Select a tilemap object (Add › Tilemap) to paint its tiles here.</source>
+            <translation>타일맵 개체(추가 › 타일맵)를 선택하면 여기서 타일을 칠할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Tile %1 (solid)</source>
+            <translation>타일 %1 (단단함)</translation>
+        </message>
+        <message>
+            <source>Tile %1</source>
+            <translation>타일 %1</translation>
+        </message>
+        <message>
+            <source>Tileset tile %1</source>
+            <translation>타일셋 타일 %1</translation>
+        </message>
+        <message>
+            <source>Cut into %1 × %2 tiles</source>
+            <translation>%1 × %2 타일로 자르기</translation>
+        </message>
+        <message>
+            <source>Set the tileset's columns and rows from the picture and the tile size</source>
+            <translation>그림 크기와 타일 크기로 타일셋의 열과 행을 정합니다</translation>
+        </message>
+        <message>
+            <source>Pick a tile, turn on Paint Tiles and paint in the scene. One stroke is one undo step.</source>
+            <translation>타일을 고르고 타일 칠하기를 켠 뒤 씬에서 칠하세요. 한 번 그은 것이 실행 취소 한 번입니다.</translation>
+        </message>
+        <message>
+            <source>Add a colour tile, or choose a tileset picture in Properties.</source>
+            <translation>색 타일을 추가하거나 속성에서 타일셋 그림을 고르세요.</translation>
+        </message>
+        <message>
+            <source>Pick a tile in the Tiles tab first</source>
+            <translation>먼저 타일 탭에서 타일을 고르세요</translation>
+        </message>
+        <message>
+            <source>Tiles start at the tilemap's top-left corner: move the object to paint further left or up</source>
+            <translation>타일은 타일맵의 왼쪽 위 모서리에서 시작합니다. 더 왼쪽이나 위에 칠하려면 개체를 옮기세요</translation>
         </message>
     </context>
     <context>
@@ -25506,6 +25753,26 @@ Add puts new ones in; Play Game tries it.</source>
         <message>
             <source>characters that block, like #=</source>
             <translation>막히는 글자, 예: #=</translation>
+        </message>
+        <message>
+            <source>Tileset picture</source>
+            <translation>타일셋 그림</translation>
+        </message>
+        <message>
+            <source>Tileset columns</source>
+            <translation>타일셋 열 수</translation>
+        </message>
+        <message>
+            <source>Tileset rows</source>
+            <translation>타일셋 행 수</translation>
+        </message>
+        <message>
+            <source>Tiles</source>
+            <translation>타일</translation>
+        </message>
+        <message>
+            <source>character:tile number, like #:0 =:5</source>
+            <translation>문자:타일 번호, 예: #:0 =:5</translation>
         </message>
         <message>
             <source>Particles</source>

@@ -23,7 +23,7 @@ void SceneEditor::buildToolbar()
 	QToolBar *bar = EditorKit::toolBar(this);
 	static_cast<QVBoxLayout *>(layout())->addWidget(bar);
 	EditorKit::button(bar, tr("Save"), tr("Save (Ctrl+S)"), [this] { save(); });
-	EditorKit::button(bar, tr("Export HTML5…"), tr("A web page with the game, the engine and every asset in one file"), [this] { exportGame(); });
+	EditorKit::button(bar, tr("Export Game…"), tr("An HTML5 page, an installable web app or a zip for itch.io"), [this] { exportGame(); });
 	bar->addSeparator();
 	EditorKit::setThemeIcon(EditorKit::button(bar, tr("Play Game"), tr("Run the game here (F5); Esc stops"), [this] { play(); }), QStringLiteral("play"), tr("Play Game"));
 	EditorKit::button(bar, tr("Pause"), tr("Pause or resume the running game (F6)"), [this] { setPaused(!m_paused); });
@@ -34,7 +34,8 @@ void SceneEditor::buildToolbar()
 	const QList<QPair<QString, QString>> presets { { QStringLiteral("empty"), tr("Empty Object") }, { QStringLiteral("box"), tr("Box") }, { QStringLiteral("ball"), tr("Ball") },
 		{ QStringLiteral("text"), tr("Text") }, { QStringLiteral("sprite"), tr("Sprite (picture)") }, { QStringLiteral("player"), tr("Player (platformer)") },
 		{ QStringLiteral("topdown"), tr("Player (top-down)") }, { QStringLiteral("platform"), tr("Platform (solid)") }, { QStringLiteral("coin"), tr("Coin (collectible)") },
-		{ QStringLiteral("enemy"), tr("Enemy (follows the player)") }, { QStringLiteral("hud"), tr("Score text (on screen)") } };
+		{ QStringLiteral("enemy"), tr("Enemy (follows the player)") }, { QStringLiteral("hud"), tr("Score text (on screen)") },
+		{ QStringLiteral("tilemap"), tr("Tilemap (level)") } };
 	for (const auto &p : presets) {
 		const QString id = p.first;
 		EditorKit::add(add, p.second, [this, id] { addEntity(id); });

@@ -223,6 +223,9 @@ find_package(Qt6 QUIET COMPONENTS Qml)
 if(TARGET Qt6::Qml)
 	ryte_add_test(tst_game SOURCES
 		${RYTE_SRC}/studio/game/GameRuntime.cpp
+		${RYTE_SRC}/studio/game/GameExport.cpp
+		${RYTE_SRC}/core/Zip.cpp
+		${RYTE_SRC}/core/Aes.cpp
 		LIBS Qt6::Gui Qt6::Qml)
 	target_compile_definitions(tst_game PRIVATE RYTE_HAS_QML=1)
 	qt_add_resources(tst_game "engine" PREFIX "/engine" BASE ${CMAKE_SOURCE_DIR}/resources/engine FILES ${CMAKE_SOURCE_DIR}/resources/engine/ryte-engine.js)

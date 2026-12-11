@@ -51,6 +51,8 @@ void SceneEditor::refreshInspector()
 	m_updating = true;
 	while (m_form->rowCount() > 0) m_form->removeRow(0);
 	m_events->clear();
+	refreshTiles();
+	refreshAnimator();
 	const QJsonObject e = entity(m_selected);
 	m_script->setPlainText(e.value(QStringLiteral("components")).toObject().value(QStringLiteral("script")).toString());
 	m_script->setEnabled(!e.isEmpty());

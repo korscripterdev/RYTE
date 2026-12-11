@@ -9218,6 +9218,33 @@ A program can change files and settings on this computer. Run only programs you 
         </message>
     </context>
     <context>
+        <name>GameExport</name>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>В этой сборке нет среды игрового движка</translation>
+        </message>
+        <message>
+            <source>Could not read the asset %1</source>
+            <translation>Не удалось прочитать ресурс %1</translation>
+        </message>
+        <message>
+            <source>The scene has no objects</source>
+            <translation>В сцене нет объектов</translation>
+        </message>
+        <message>
+            <source>%1: the file must be in the scene's folder (%2)</source>
+            <translation>%1: файл должен быть в папке сцены (%2)</translation>
+        </message>
+        <message>
+            <source>%1: %2 is missing</source>
+            <translation>%1: нет файла %2</translation>
+        </message>
+        <message>
+            <source>%1: %2 is larger than 64 MB</source>
+            <translation>%1: %2 больше 64 МБ</translation>
+        </message>
+    </context>
+    <context>
         <name>GameRuntime</name>
         <message>
             <source>The scene is not valid JSON</source>
@@ -25267,28 +25294,78 @@ Fewer than the instruction's %n byte(s): the rest become NOPs.</source>
             <translation>Сохранить</translation>
         </message>
         <message>
-            <source>The game engine runtime is missing from this build</source>
-            <translation>В этой сборке нет среды игрового движка</translation>
+            <source>Could not create %1</source>
+            <translation>Не удалось создать %1</translation>
         </message>
         <message>
-            <source>Could not read the asset %1</source>
-            <translation>Не удалось прочитать ресурс %1</translation>
+            <source>%1 was not written completely</source>
+            <translation>%1 записан не полностью</translation>
         </message>
         <message>
-            <source>Export HTML5 Game</source>
-            <translation>Экспорт игры HTML5</translation>
+            <source>Export Game</source>
+            <translation>Экспорт игры</translation>
+        </message>
+        <message>
+            <source>HTML5 page</source>
+            <translation>Страница HTML5</translation>
+        </message>
+        <message>
+            <source>One .html file with the game, the engine and every asset. Opens in any browser, also from a USB stick.</source>
+            <translation>Один файл .html с игрой, движком и всеми ресурсами. Открывается в любом браузере, даже с флешки.</translation>
+        </message>
+        <message>
+            <source>Web app (PWA)</source>
+            <translation>Веб-приложение (PWA)</translation>
+        </message>
+        <message>
+            <source>A folder to put on a web server (HTTPS): players can install it on a phone or computer and play offline after the first visit.</source>
+            <translation>Папка для веб-сервера (HTTPS): игроки могут установить игру на телефон или компьютер и играть без сети после первого посещения.</translation>
+        </message>
+        <message>
+            <source>itch.io (zip)</source>
+            <translation>itch.io (zip)</translation>
+        </message>
+        <message>
+            <source>A .zip with index.html at the top: upload it on itch.io as an HTML game.</source>
+            <translation>Архив .zip с index.html в корне: загрузите его на itch.io как HTML-игру.</translation>
+        </message>
+        <message>
+            <source>Checks: no problems found.</source>
+            <translation>Проверка: проблем нет.</translation>
+        </message>
+        <message>
+            <source>Checks:
+• %1</source>
+            <translation>Проверка:
+• %1</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Экспорт…</translation>
+        </message>
+        <message>
+            <source>Folder for the Web App</source>
+            <translation>Папка для веб-приложения</translation>
+        </message>
+        <message>
+            <source>%1 already exists. Replace the exported files in it?</source>
+            <translation>%1 уже существует. Заменить экспортированные файлы в ней?</translation>
         </message>
         <message>
             <source>Web page (*.html)</source>
             <translation>Веб-страница (*.html)</translation>
         </message>
         <message>
-            <source>Export</source>
-            <translation>Экспорт</translation>
+            <source>Zip archive (*.zip)</source>
+            <translation>Архив zip (*.zip)</translation>
         </message>
-        <message>
-            <source>Exported %1: open it in any browser</source>
-            <translation>%1 экспортирован: откройте его в любом браузере</translation>
+        <message numerus="yes">
+            <source>Exported %n file(s), %1 KB, to %2</source>
+            <translation>
+                <numerusform>Экспортирован %n файл (%1 КБ) в %2</numerusform>
+                <numerusform>Экспортировано %n файла (%1 КБ) в %2</numerusform>
+                <numerusform>Экспортировано %n файлов (%1 КБ) в %2</numerusform>
+            </translation>
         </message>
         <message>
             <source>Object</source>
@@ -25421,6 +25498,10 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>Счёт</translation>
         </message>
         <message>
+            <source>Tilemap</source>
+            <translation>Карта плиток</translation>
+        </message>
+        <message>
             <source>Add %1</source>
             <translation>Добавить: %1</translation>
         </message>
@@ -25449,8 +25530,56 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>Функции: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin и cos (в градусах), atan2(y, x), distance(x1, y1, x2, y2), count("тег")</translation>
         </message>
         <message>
+            <source>ends</source>
+            <translation>по окончании</translation>
+        </message>
+        <message>
+            <source>Any</source>
+            <translation>Любое</translation>
+        </message>
+        <message>
             <source>When</source>
             <translation>when</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>С</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>До</translation>
+        </message>
+        <message>
+            <source>+ Transition</source>
+            <translation>+ Переход</translation>
+        </message>
+        <message>
+            <source>Switch from one animation to another when a condition is true</source>
+            <translation>Переключает одну анимацию на другую, когда условие истинно</translation>
+        </message>
+        <message>
+            <source>Animator</source>
+            <translation>Аниматор</translation>
+        </message>
+        <message>
+            <source>Give the object a sprite with at least two Animations first (like idle 0-3, run 4-9)</source>
+            <translation>Сначала дайте объекту спрайт хотя бы с двумя анимациями (например, idle 0-3, run 4-9)</translation>
+        </message>
+        <message>
+            <source>Give the object a sprite with Animations (like idle 0-3, run 4-9, jump 10-12 once) to switch between them here.</source>
+            <translation>Дайте объекту спрайт с анимациями (например, idle 0-3, run 4-9, jump 10-12 once), чтобы переключать их здесь.</translation>
+        </message>
+        <message>
+            <source>The first matching row switches the animation.</source>
+            <translation>Анимацию переключает первая подходящая строка.</translation>
+        </message>
+        <message>
+            <source>Checked top to bottom while the game runs; the first that matches switches. Conditions can use vx, vy, speed, grounded, finished, state and the game's variables; an empty one waits for an animation played once to end.</source>
+            <translation>Проверяются сверху вниз во время игры; переключает первая подходящая. В условиях можно использовать vx, vy, speed, grounded, finished, state и переменные игры; пустое условие ждёт окончания анимации, проигрываемой один раз.</translation>
+        </message>
+        <message>
+            <source>when it ends</source>
+            <translation>когда закончится</translation>
         </message>
         <message>
             <source>Which</source>
@@ -25557,6 +25686,10 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>Переменные</translation>
         </message>
         <message>
+            <source>Animation</source>
+            <translation>Анимация</translation>
+        </message>
+        <message>
             <source>Select an event in the Events list first</source>
             <translation>Сначала выберите событие в списке событий</translation>
         </message>
@@ -25573,12 +25706,12 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>Сохранить (Ctrl+S)</translation>
         </message>
         <message>
-            <source>Export HTML5…</source>
-            <translation>Экспорт HTML5…</translation>
+            <source>Export Game…</source>
+            <translation>Экспорт игры…</translation>
         </message>
         <message>
-            <source>A web page with the game, the engine and every asset in one file</source>
-            <translation>Веб-страница с игрой, движком и всеми ресурсами в одном файле</translation>
+            <source>An HTML5 page, an installable web app or a zip for itch.io</source>
+            <translation>Страница HTML5, устанавливаемое веб-приложение или zip для itch.io</translation>
         </message>
         <message>
             <source>Play Game</source>
@@ -25651,6 +25784,10 @@ Add puts new ones in; Play Game tries it.</source>
         <message>
             <source>Score text (on screen)</source>
             <translation>Текст счёта (на экране)</translation>
+        </message>
+        <message>
+            <source>Tilemap (level)</source>
+            <translation>Тайловая карта (уровень)</translation>
         </message>
         <message>
             <source>+ Behaviour</source>
@@ -25751,6 +25888,118 @@ Add puts new ones in; Play Game tries it.</source>
         <message>
             <source>Duplicate</source>
             <translation>Дублировать</translation>
+        </message>
+        <message>
+            <source>Paint Tiles</source>
+            <translation>Рисовать тайлы</translation>
+        </message>
+        <message>
+            <source>Click or drag in the scene to paint the selected tilemap; right-drag still pans</source>
+            <translation>Щёлкайте или ведите по сцене, чтобы рисовать на выбранной тайловой карте; перетаскивание правой кнопкой по-прежнему сдвигает вид</translation>
+        </message>
+        <message>
+            <source>Select a tilemap object first (Add › Tilemap)</source>
+            <translation>Сначала выберите объект тайловой карты (Добавить › Тайловая карта)</translation>
+        </message>
+        <message>
+            <source>Brush</source>
+            <translation>Кисть</translation>
+        </message>
+        <message>
+            <source>Fill</source>
+            <translation>Заливка</translation>
+        </message>
+        <message>
+            <source>Erase</source>
+            <translation>Стереть</translation>
+        </message>
+        <message>
+            <source>Paint one tile at a time</source>
+            <translation>Рисует по одному тайлу</translation>
+        </message>
+        <message>
+            <source>Fill the joined area of the same tile</source>
+            <translation>Заливает связную область одинаковых тайлов</translation>
+        </message>
+        <message>
+            <source>Clear tiles</source>
+            <translation>Стирает тайлы</translation>
+        </message>
+        <message>
+            <source>Solid (blocks)</source>
+            <translation>Твёрдый (преграда)</translation>
+        </message>
+        <message>
+            <source>Whether the selected tile blocks bodies; collisions report the tilemap object</source>
+            <translation>Преграждает ли выбранный тайл тела; столкновения сообщают объект тайловой карты</translation>
+        </message>
+        <message>
+            <source>+ Colour Tile…</source>
+            <translation>+ Цветной тайл…</translation>
+        </message>
+        <message>
+            <source>Tiles</source>
+            <translation>Тайлы</translation>
+        </message>
+        <message>
+            <source>Solid Tile</source>
+            <translation>Твёрдый тайл</translation>
+        </message>
+        <message>
+            <source>Tile Colour</source>
+            <translation>Цвет тайла</translation>
+        </message>
+        <message>
+            <source>This tilemap has no free tile characters left</source>
+            <translation>В этой тайловой карте не осталось свободных символов тайлов</translation>
+        </message>
+        <message>
+            <source>Colour Tile</source>
+            <translation>Цветной тайл</translation>
+        </message>
+        <message>
+            <source>Tileset Grid</source>
+            <translation>Сетка набора тайлов</translation>
+        </message>
+        <message>
+            <source>Select a tilemap object (Add › Tilemap) to paint its tiles here.</source>
+            <translation>Выберите объект тайловой карты (Добавить › Тайловая карта), чтобы рисовать его тайлы здесь.</translation>
+        </message>
+        <message>
+            <source>Tile %1 (solid)</source>
+            <translation>Тайл %1 (твёрдый)</translation>
+        </message>
+        <message>
+            <source>Tile %1</source>
+            <translation>Тайл %1</translation>
+        </message>
+        <message>
+            <source>Tileset tile %1</source>
+            <translation>Тайл %1 из набора</translation>
+        </message>
+        <message>
+            <source>Cut into %1 × %2 tiles</source>
+            <translation>Разрезать на %1 × %2 тайлов</translation>
+        </message>
+        <message>
+            <source>Set the tileset's columns and rows from the picture and the tile size</source>
+            <translation>Задаёт столбцы и строки набора тайлов по картинке и размеру тайла</translation>
+        </message>
+        <message>
+            <source>Pick a tile, turn on Paint Tiles and paint in the scene. One stroke is one undo step.</source>
+            <translation>Выберите тайл, включите «Рисовать тайлы» и рисуйте в сцене. Один штрих — один шаг отмены.</translation>
+        </message>
+        <message>
+            <source>Add a colour tile, or choose a tileset picture in Properties.</source>
+            <translation>Добавьте цветной тайл или выберите картинку набора тайлов в свойствах.</translation>
+        </message>
+        <message>
+            <source>Pick a tile in the Tiles tab first</source>
+            <translation>Сначала выберите тайл на вкладке «Тайлы»</translation>
+        </message>
+        <message>
+            <source>Tiles start at the tilemap's top-left corner: move the object to paint further left or up</source>
+            <translation>Тайлы начинаются от левого верхнего угла карты: сдвиньте объект, чтобы рисовать левее или выше</translation>
         </message>
     </context>
     <context>
@@ -25914,6 +26163,26 @@ Add puts new ones in; Play Game tries it.</source>
         <message>
             <source>characters that block, like #=</source>
             <translation>символы-препятствия, например #=</translation>
+        </message>
+        <message>
+            <source>Tileset picture</source>
+            <translation>Картинка набора тайлов</translation>
+        </message>
+        <message>
+            <source>Tileset columns</source>
+            <translation>Столбцы набора тайлов</translation>
+        </message>
+        <message>
+            <source>Tileset rows</source>
+            <translation>Строки набора тайлов</translation>
+        </message>
+        <message>
+            <source>Tiles</source>
+            <translation>Тайлы</translation>
+        </message>
+        <message>
+            <source>character:tile number, like #:0 =:5</source>
+            <translation>символ:номер тайла, например #:0 =:5</translation>
         </message>
         <message>
             <source>Particles</source>

@@ -6,6 +6,7 @@
 
 #include "office/common/EditorKit.h"
 #include "studio/game/GameRuntime.h"
+#include "studio/game/TileMap.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -103,7 +104,10 @@ inline QList<Kind> components()
 			{ { QStringLiteral("map"), tr("Map"), Field::Text, QStringLiteral("########|#......#|########"), {}, tr("rows split by |; . or space is empty") },
 				{ QStringLiteral("tileSize"), tr("Tile size"), Field::Number, 32 },
 				{ QStringLiteral("colors"), tr("Colours"), Field::Text, QStringLiteral("#:#6b4f3a"), {}, tr("#:#6b4f3a =:#2e8b57") },
-				{ QStringLiteral("solid"), tr("Solid tiles"), Field::Text, QStringLiteral("#"), {}, tr("characters that block, like #=") } } },
+				{ QStringLiteral("solid"), tr("Solid tiles"), Field::Text, QStringLiteral("#"), {}, tr("characters that block, like #=") },
+				{ QStringLiteral("tileset"), tr("Tileset picture"), Field::Image, QString() },
+				{ QStringLiteral("tilesetColumns"), tr("Tileset columns"), Field::Number, 1 }, { QStringLiteral("tilesetRows"), tr("Tileset rows"), Field::Number, 1 },
+				{ QStringLiteral("tiles"), tr("Tiles"), Field::Text, QString(), {}, tr("character:tile number, like #:0 =:5") } } },
 		{ QStringLiteral("particles"), tr("Particles"),
 			{ { QStringLiteral("rate"), tr("Per second"), Field::Number, 20 }, { QStringLiteral("life"), tr("Life (seconds)"), Field::Number, 1 },
 				{ QStringLiteral("speed"), tr("Speed"), Field::Number, 120 }, { QStringLiteral("angle"), tr("Direction (degrees, -90 = up)"), Field::Number, -90 },
@@ -388,12 +392,27 @@ public:
 		return QSizeF(24, 24);
 	}
 
+	// A tilemap's tiles in the world (its entity is the top-left corner); null for other objects.
+	static QRectF tilemapRect(const QJsonObject &e)
+	{
+		const QJsonObject tm = e.value(QStringLiteral("components")).toObject().value(QStringLiteral("tilemap")).toObject();
+		if (tm.isEmpty()) return QRectF();
+		const QSize n = TileMap::extent(TileMap::rows(tm.value(QStringLiteral("map")).toString()));
+		const double size = qMax(1, tm.value(QStringLiteral("tileSize")).toInt(32));
+		return QRectF(e.value(QStringLiteral("x")).toDouble(), e.value(QStringLiteral("y")).toDouble(), qMax(1, n.width()) * size, qMax(1, n.height()) * size);
+	}
+
 	QString entityAt(QPointF widget) const
 	{
 		const QPointF w = toWorld(widget);
 		const QJsonArray ents = m_editor->scene().value(QStringLiteral("entities")).toArray();
 		for (qsizetype i = ents.size() - 1; i >= 0; --i) {
 			const QJsonObject e = ents[i].toObject();
+			const QRectF tiles = tilemapRect(e);
+			if (!tiles.isNull()) {
+				if (tiles.contains(w)) return e.value(QStringLiteral("id")).toString();
+				continue;
+			}
 			const QSizeF s = entitySize(e);
 			const QRectF r(e.value(QStringLiteral("x")).toDouble() - s.width() / 2 * e.value(QStringLiteral("scaleX")).toDouble(1),
 				e.value(QStringLiteral("y")).toDouble() - s.height() / 2 * e.value(QStringLiteral("scaleY")).toDouble(1), s.width() * e.value(QStringLiteral("scaleX")).toDouble(1),
@@ -433,7 +452,28 @@ protected:
 				if (v.toObject().value(QStringLiteral("id")).toString() == m_editor->selected()) return v.toObject();
 			return QJsonObject();
 		}();
-		if (!e.isEmpty()) {
+		const QRectF tiles = tilemapRect(e);
+		if (!tiles.isNull()) {
+			const QRectF box(toWidget(tiles.topLeft()), toWidget(tiles.bottomRight()));
+			if (m_editor->tilePainting()) {
+				// The grid one tile past the map, and the tile under the mouse.
+				const double size = qMax(1, e.value(QStringLiteral("components")).toObject().value(QStringLiteral("tilemap")).toObject().value(QStringLiteral("tileSize")).toInt(32));
+				const double cell = size * widgetScale();
+				const QRectF grid = box.adjusted(0, 0, cell, cell);
+				p.setPen(QPen(QColor(255, 255, 255, 50), 1));
+				for (double x = grid.left(); x <= grid.right() + 0.5; x += cell) p.drawLine(QPointF(x, grid.top()), QPointF(x, grid.bottom()));
+				for (double y = grid.top(); y <= grid.bottom() + 0.5; y += cell) p.drawLine(QPointF(grid.left(), y), QPointF(grid.right(), y));
+				if (m_hover.x() >= tiles.left() && m_hover.y() >= tiles.top()) {
+					const QPointF corner(tiles.left() + std::floor((m_hover.x() - tiles.left()) / size) * size, tiles.top() + std::floor((m_hover.y() - tiles.top()) / size) * size);
+					p.setPen(QPen(QColor(0xff, 0xb0, 0x20), 2));
+					p.setBrush(Qt::NoBrush);
+					p.drawRect(QRectF(toWidget(corner), QSizeF(cell, cell)));
+				}
+			}
+			p.setPen(QPen(QColor(0xff, 0xb0, 0x20), 1.5, Qt::DashLine));
+			p.setBrush(Qt::NoBrush);
+			p.drawRect(box.adjusted(-2, -2, 2, 2));
+		} else if (!e.isEmpty()) {
 			const QSizeF s = entitySize(e);
 			const double sc = widgetScale();
 			const QPointF c = m_dragging ? toWidget(m_dragPos) : toWidget(QPointF(e.value(QStringLiteral("x")).toDouble(), e.value(QStringLiteral("y")).toDouble()));
@@ -462,6 +502,11 @@ protected:
 			m_panning = true;
 			return;
 		}
+		if (m_editor->tilePainting()) {
+			m_painting = true;
+			m_editor->paintTile(toWorld(e->position()), true);
+			return;
+		}
 		const QString id = entityAt(e->position());
 		m_editor->select(id);
 		if (!id.isEmpty()) {
@@ -481,7 +526,11 @@ protected:
 			m_editor->runtime()->input(QStringLiteral("mousemove"), QString(), g.x(), g.y());
 			return;
 		}
-		if (m_panning) {
+		m_hover = toWorld(e->position());
+		if (m_editor->tilePainting()) update();
+		if (m_painting) {
+			m_editor->paintTile(m_hover, false);
+		} else if (m_panning) {
 			const QPointF d = (e->position() - m_press) / widgetScale();
 			m_press = e->position();
 			pan -= d;
@@ -500,6 +549,10 @@ protected:
 		if (m_editor->playing()) {
 			m_editor->runtime()->input(QStringLiteral("mouseup"), QString(), 0, 0);
 			return;
+		}
+		if (m_painting) {
+			m_painting = false;
+			m_editor->endTileStroke();
 		}
 		if (m_dragging && (e->position() - m_press).manhattanLength() > 2) {
 			m_editor->moveEntity(m_editor->selected(), m_dragPos.x(), m_dragPos.y(), true);
@@ -531,6 +584,6 @@ protected:
 
 private:
 	SceneEditor *m_editor;
-	QPointF m_press, m_start, m_dragPos;
-	bool m_dragging = false, m_panning = false;
+	QPointF m_press, m_start, m_dragPos, m_hover;
+	bool m_dragging = false, m_panning = false, m_painting = false;
 };

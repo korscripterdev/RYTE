@@ -63,6 +63,7 @@ void SceneEditor::stop()
 	m_paused = false;
 	showFired({});
 	m_watch->clear();
+	refreshAnimator(); // back to the start animation
 	m_view->update();
 	rebuildPreview();
 }
@@ -152,6 +153,10 @@ void SceneEditor::refreshWatch()
 			new QTreeWidgetItem(obj, { QString::fromLatin1(key), QString::number(e.value(QLatin1String(key)).toDouble(), 'f', 1) });
 		}
 		new QTreeWidgetItem(obj, { QStringLiteral("grounded"), e.value(QStringLiteral("grounded")).toBool() ? QStringLiteral("true") : QStringLiteral("false") });
+		if (e.contains(QStringLiteral("anim"))) {
+			new QTreeWidgetItem(obj, { tr("Animation"), e.value(QStringLiteral("anim")).toString() });
+			showAnimState(e.value(QStringLiteral("anim")).toString());
+		}
 		obj->setExpanded(true);
 	}
 	m_watch->setUpdatesEnabled(true);

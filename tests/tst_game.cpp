@@ -1,6 +1,9 @@
 // Dev Studio's game engine: the JavaScript runtime run by GameRuntime (physics, behaviours,
 // no-code events, scripts, the display list).
+#include "core/Zip.h"
+#include "studio/game/GameExport.h"
 #include "studio/game/GameRuntime.h"
+#include "studio/game/TileMap.h"
 
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -299,6 +302,113 @@ private slots:
 		again.step(0.1);
 		QCOMPARE(again.snapshot().value(QStringLiteral("vars")).toObject().value(QStringLiteral("d")).toDouble(), 99.0);
 		QFile::remove(game.savePath());
+	}
+
+	void tilePainting()
+	{
+		using namespace TileMap;
+		QCOMPARE(paint(QStringLiteral("##"), 3, 1, QLatin1Char('=')), QStringLiteral("##|...="));
+		QCOMPARE(paint(QStringLiteral("##\n.="), 1, 1, QLatin1Char('.')), QStringLiteral("##")); // erasing trims, the separator stays
+		QCOMPARE(paint(QStringLiteral("##"), -1, 0, QLatin1Char('=')), QStringLiteral("##"));	 // left of the corner
+		// Fill stays inside the map and only spreads through the same tile.
+		QCOMPARE(fill(QStringLiteral("#..#|#..#|####"), 1, 0, QLatin1Char('=')), QStringLiteral("#==#|#==#|####"));
+		QCOMPARE(fill(QStringLiteral("#..#|####"), 0, 0, QLatin1Char('.')), QString()); // every # is joined
+		QCOMPARE(fill(QStringLiteral("#.=|###"), 2, 0, QLatin1Char('.')), QStringLiteral("#|###"));
+		QCOMPARE(fill(QStringLiteral("##"), 5, 0, QLatin1Char('=')), QStringLiteral("##...=")); // outside: one cell
+		QCOMPARE(setPair(QStringLiteral("#:1 =:2"), QLatin1Char('='), QStringLiteral("7")), QStringLiteral("#:1 =:7"));
+		QCOMPARE(setPair(QStringLiteral("#:1"), QLatin1Char('+'), QStringLiteral("3")), QStringLiteral("#:1 +:3"));
+		QCOMPARE(setPair(QStringLiteral("#:1 +:3"), QLatin1Char('#'), QString()), QStringLiteral("+:3"));
+		QCOMPARE(freeChar(QStringLiteral("#="), QStringLiteral("+:#fff"), QString()), QLatin1Char('*'));
+
+		// The engine draws tileset tiles as frames of the picture and colour tiles as boxes; both collide when solid.
+		const QJsonObject tm { { "map", "#+" }, { "tileSize", 16 }, { "colors", "+:#123456" }, { "solid", "#" }, { "tileset", "tiles" },
+			{ "tilesetColumns", 4 }, { "tilesetRows", 2 }, { "tiles", "#:6" } };
+		const QJsonObject scene { { "width", 100 }, { "height", 100 }, { "entities", QJsonArray { QJsonObject { { "id", "t" }, { "x", 0 }, { "y", 0 }, { "components", QJsonObject { { "tilemap", tm } } } } } } };
+		GameRuntime game;
+		QString error;
+		QVERIFY2(game.load(QJsonDocument(scene).toJson(), QString(), &error), qPrintable(error));
+		game.step(1.0 / 60);
+		QJsonObject image, box;
+		for (const QJsonValue &v : game.displayList().value(QStringLiteral("items")).toArray()) {
+			(v.toObject().value(QStringLiteral("t")).toString() == QLatin1String("image") ? image : box) = v.toObject();
+		}
+		QCOMPARE(image.value(QStringLiteral("frame")).toInt(), 6);
+		QCOMPARE(image.value(QStringLiteral("cols")).toInt(), 4);
+		QCOMPARE(image.value(QStringLiteral("rows")).toInt(), 2);
+		QCOMPARE(image.value(QStringLiteral("x")).toDouble(), 8.0);
+		QCOMPARE(box.value(QStringLiteral("color")).toString(), QStringLiteral("#123456"));
+		QCOMPARE(box.value(QStringLiteral("x")).toDouble(), 24.0);
+	}
+
+	void animator()
+	{
+		// idle → run when go is set; run → hit when hurt; hit (played once) → idle when it ends.
+		const QJsonObject frames { { "cols", 4 }, { "rows", 2 }, { "fps", 8 }, { "clips", "idle 0-1, run 2-3, hit 4-5 once" }, { "play", "idle" } };
+		const QJsonObject animator { { "transitions", QJsonArray {
+			QJsonObject { { "from", "idle" }, { "to", "run" }, { "if", "go == 1 && state == \"idle\"" } },
+			QJsonObject { { "from", "*" }, { "to", "hit" }, { "if", "hurt == 1 && speed == 0" } },
+			QJsonObject { { "from", "hit" }, { "to", "idle" } } } } };
+		const QJsonArray events { QJsonObject { { "when", "start" }, { "do", QJsonArray { QJsonObject { { "action", "setVar" }, { "name", "go" }, { "value", "1" } } } } },
+			QJsonObject { { "when", "every:0.5" }, { "do", QJsonArray { QJsonObject { { "action", "setVar" }, { "name", "hurt" }, { "value", "1" } } } } } };
+		const QJsonObject scene { { "width", 100 }, { "height", 100 }, { "variables", QJsonObject { { "go", 0 }, { "hurt", 0 } } },
+			{ "entities", QJsonArray { QJsonObject { { "id", "p" }, { "x", 50 }, { "y", 50 },
+							  { "components", QJsonObject { { "sprite", QJsonObject { { "image", "" }, { "frames", frames } } }, { "animator", animator }, { "events", events } } } } } } };
+		GameRuntime game;
+		QString error;
+		QVERIFY2(game.load(QJsonDocument(scene).toJson(), QString(), &error), qPrintable(error));
+		QStringList states;
+		int hitFrames = 0;
+		for (int i = 0; i < 90; ++i) {
+			game.step(1.0 / 60);
+			const QString s = game.snapshot().value(QStringLiteral("entities")).toArray().at(0).toObject().value(QStringLiteral("anim")).toString();
+			if (states.isEmpty() || states.last() != s) states << s;
+			hitFrames += s == QLatin1String("hit") && states.count(QStringLiteral("hit")) == 1;
+		}
+		QVERIFY2(game.displayList().value(QStringLiteral("errors")).toArray().isEmpty(), qPrintable(QJsonDocument(game.displayList().value(QStringLiteral("errors")).toArray()).toJson()));
+		QCOMPARE(states.mid(0, 5), (QStringList { "run", "hit", "idle", "run", "hit" }));
+		QVERIFY2(hitFrames >= 14 && hitFrames <= 16, qPrintable(QString::number(hitFrames))); // two frames at 8 fps = 0.25 s
+	}
+
+	void exportTargets()
+	{
+		QTemporaryDir dir;
+		QImage pic(8, 8, QImage::Format_RGB32);
+		pic.fill(Qt::red);
+		QVERIFY(pic.save(dir.filePath(QStringLiteral("hero.png"))));
+		QJsonObject scene { { "name", "Demo" }, { "width", 320 }, { "height", 200 }, { "background", "#102030" },
+			{ "assets", QJsonObject { { "images", QJsonObject { { "hero", "hero.png" } } } } },
+			{ "entities", QJsonArray { QJsonObject { { "id", "a" }, { "x", 10 }, { "y", 10 }, { "components", QJsonObject { { "sprite", QJsonObject { { "image", "hero" } } } } } } } } };
+		QVERIFY(GameExport::check(scene, dir.path()).isEmpty());
+
+		QString error;
+		const QList<GameExport::File> files = GameExport::webApp(scene, dir.path(), pic, &error);
+		QVERIFY2(!files.isEmpty(), qPrintable(error));
+		QStringList names;
+		for (const GameExport::File &f : files) names << f.name;
+		QCOMPARE(names, (QStringList { "index.html", "manifest.webmanifest", "sw.js", "icon-192.png", "icon-512.png" }));
+		QVERIFY(files[0].data.contains("rel=\"manifest\" href=\"manifest.webmanifest\""));
+		QVERIFY(files[0].data.contains("serviceWorker.register('sw.js')"));
+		QVERIFY(files[0].data.contains("data:image/png;base64,")); // the asset is inside the page
+		const QJsonObject manifest = QJsonDocument::fromJson(files[1].data).object();
+		QCOMPARE(manifest.value(QStringLiteral("name")).toString(), QStringLiteral("Demo"));
+		QCOMPARE(manifest.value(QStringLiteral("orientation")).toString(), QStringLiteral("landscape"));
+		QCOMPARE(manifest.value(QStringLiteral("icons")).toArray().size(), 2);
+		QCOMPARE(QImage::fromData(files[4].data).size(), QSize(512, 512));
+		QCOMPARE(QImage::fromData(files[3].data).pixelColor(96, 96), QColor(Qt::red));
+
+		const QByteArray zip = GameExport::itchZip(scene, dir.path(), &error);
+		Zip::Archive archive;
+		QVERIFY2(archive.openData(zip, &error), qPrintable(error));
+		QCOMPARE(archive.entries().size(), 1);
+		QCOMPARE(archive.read(QStringLiteral("index.html"), &error), GameExport::html(scene, dir.path(), &error));
+
+		// Problems are reported, and a missing asset stops the export.
+		QJsonObject broken = scene;
+		broken.insert(QStringLiteral("assets"), QJsonObject { { "images", QJsonObject { { "gone", "gone.png" }, { "out", "../x.png" } } } });
+		broken.insert(QStringLiteral("entities"), QJsonArray());
+		QCOMPARE(GameExport::check(broken, dir.path()).size(), 3);
+		QVERIFY(GameExport::webApp(broken, dir.path(), pic, &error).isEmpty());
+		QVERIFY(!error.isEmpty());
 	}
 
 	void debugger()

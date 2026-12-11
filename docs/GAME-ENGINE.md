@@ -5,7 +5,7 @@ The same file runs in three places:
 
 - **in the editor** — `GameRuntime` (`src/studio/GameRuntime.{h,cpp}`) hosts it in `QJSEngine`
   (Qt QML) for ▶ Play: input, a fixed-step update, the display list painted with `QPainter`, sounds;
-- **in exported games** — *Export HTML5…* writes one HTML page with the engine, the scene and every
+- **in exported games** — *Export Game…* writes one HTML page with the engine, the scene and every
   picture and sound inlined, drawn on a `<canvas>`;
 - **in tests** — `tests/tst_game.cpp` loads scenes, steps frames and checks positions, variables
   and collisions.
@@ -36,11 +36,12 @@ screen (a HUD) instead of in the world.
 |---|---|
 | `shape` | `type` (`rect`, `circle`), `width`, `height` or `radius`, `color`, `round` |
 | `sprite` | `image` (asset name), `width`, `height`, `color` (tint), `flipX`, `frames` (a sheet: `cols`, `rows`, `count`, `fps`, `playing`; named clips in `clips` — `"idle 0-3, run 4-9@12, jump 10-12 once"`, frame numbers left to right, `@fps` optional, `once` stops on the last frame — and the clip in `play`) |
+| `animator` | `transitions`: `[{ "from": "idle", "to": "run", "if": "speed > 10" }]` switch the sprite's clip (`from` `*` = any). Checked in order every frame, the first match wins. Conditions see `vx`, `vy`, `speed`, `grounded`, `finished` (a `once` clip has ended), `state` and the game's names; an empty `if` waits for `finished`. The editor's **Animator** tab edits them and shows the playing state |
 | `text` | `text` (`{score}` shows a variable), `size`, `color`, `align` |
 | `body` | `type` (`dynamic` — falls and is pushed; `static` — solid; `kinematic` — moves by its speed only), `bounce`, `friction`, `gravityScale`, `drag`, `maxSpeed` |
 | `collider` | `type` (`box`, `circle`), `width`, `height` or `radius`, `trigger` (reports, does not block) |
 | `camera` | `follow`, `zoom`, `smooth` (0–1) |
-| `tilemap` | `map` (rows of characters split by new lines or `\|`; `.` and space are empty; the entity is the top-left corner), `tileSize`, `colors` (`"#:#6b4f3a =:#2e8b57"`), `solid` (characters that block, default `#`; collisions report the tilemap entity) |
+| `tilemap` | `map` (rows of characters split by new lines or `\|`; `.` and space are empty; the entity is the top-left corner), `tileSize`, `colors` (`"#:#6b4f3a =:#2e8b57"`), `solid` (characters that block, default `#`; collisions report the tilemap entity), `tileset` (an image asset), `tilesetColumns`, `tilesetRows` (its grid) and `tiles` (`"#:0 =:5"`: the tileset tile each character draws, counted left to right, then down; characters without one use `colors`). The editor's **Tiles** tab paints the map with the mouse (brush, fill, erase) |
 | `particles` | `rate` (per second), `life` (seconds), `speed`, `angle` (degrees, 0 = right, -90 = up), `spread`, `gravity`, `size`, `color`, `fade`, `emitting`, `max`, `offsetX`, `offsetY` |
 | `behaviors` | ready-made behaviours, below |
 | `events` | no-code events, below |
@@ -132,6 +133,14 @@ Axis-aligned boxes and circles; dynamic bodies get gravity (scene `gravity` × `
 are pushed out of static and other dynamic bodies, and set `grounded` when standing on something.
 Triggers only report collisions. A frame's time step is capped at 0.1 s, so a slow machine slows the
 game down instead of letting things pass through walls.
+
+## Export
+
+**Export Game…** writes the same engine with the scene and every asset (as data URLs) into one HTML5 page;
+the *Web app (PWA)* target adds `manifest.webmanifest`, a cache-first `sw.js` (its cache name changes with
+the page) and 192/512 px icons drawn from the scene, and the *itch.io* target zips the page as `index.html`.
+Service workers need HTTPS or localhost, so the offline copy only starts from a web server. Code:
+`src/studio/game/GameExport.cpp`.
 
 ## Limits
 

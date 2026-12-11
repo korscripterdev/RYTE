@@ -241,7 +241,7 @@ int main(int argc, char *argv[])
 	fileOpenFilter.window = &window;
 	app.installEventFilter(&fileOpenFilter);
 
-	if (const QString studio = parser.value(studioOption); studio == QLatin1String("designer") || studio == QLatin1String("code")) {
+	if (const QString studio = parser.value(studioOption); studio == QLatin1String("dev") || studio == QLatin1String("designer") || studio == QLatin1String("code")) {
 		window.switchStudio(studio);
 	}
 #ifdef Q_OS_MACOS

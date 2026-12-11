@@ -1020,6 +1020,30 @@ Undo them anyway?</source>
             <translation>Нет ответа</translation>
         </message>
         <message>
+            <source>AI wants to change the screen</source>
+            <translation>ИИ хочет изменить экран</translation>
+        </message>
+        <message>
+            <source>Apply these changes?
+
+• %1</source>
+            <translation>Применить эти изменения?
+
+• %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1: applied %n change(s)</source>
+            <translation>
+                <numerusform>%1: применено %n изменение</numerusform>
+                <numerusform>%1: применено %n изменения</numerusform>
+                <numerusform>%1: применено %n изменений</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>UI design</source>
+            <translation>Макет интерфейса</translation>
+        </message>
+        <message>
             <source>AI wants to create a file</source>
             <translation>ИИ хочет создать файл</translation>
         </message>
@@ -1074,6 +1098,10 @@ Undo them anyway?</source>
         <message>
             <source>AI CHAT · DESIGNER STUDIO</source>
             <translation>ЧАТ ИИ · DESIGNER STUDIO</translation>
+        </message>
+        <message>
+            <source>AI CHAT · DEV STUDIO</source>
+            <translation>ЧАТ ИИ · DEV STUDIO</translation>
         </message>
         <message>
             <source>Markdown (*.md)</source>
@@ -1282,6 +1310,14 @@ Undo them anyway?</source>
         <message>
             <source>The AI will %1 without asking you, including mistakes it makes. Changes can be undone from the Changes page, commands cannot. Allow all?</source>
             <translation>ИИ будет выполнять действие «%1» без вопросов, даже ошибочно. Изменения можно отменить на странице «Изменения», команды — нет. Разрешить всё?</translation>
+        </message>
+        <message>
+            <source>Change Studio editors</source>
+            <translation>Изменять редакторы Studio</translation>
+        </message>
+        <message>
+            <source>Read only</source>
+            <translation>Только чтение</translation>
         </message>
         <message>
             <source>Permission Settings…</source>
@@ -1831,6 +1867,17 @@ Undo them anyway?</source>
         <message>
             <source>API Workbench</source>
             <translation>Рабочее место API</translation>
+        </message>
+    </context>
+    <context>
+        <name>AppRunner</name>
+        <message>
+            <source>The screen "%1" could not be opened</source>
+            <translation>Не удалось открыть экран «%1»</translation>
+        </message>
+        <message>
+            <source>Script error in %1: %2</source>
+            <translation>Ошибка скрипта в %1: %2</translation>
         </message>
     </context>
     <context>
@@ -4334,10 +4381,6 @@ Macros: %8</source>
             <translation>Окно закрыто</translation>
         </message>
         <message>
-            <source>Switch to the CODE or DESIGNER studio</source>
-            <translation>Переключает на студию CODE или DESIGNER</translation>
-        </message>
-        <message>
             <source>Open a folder as the workspace, or a file in an editor</source>
             <translation>Открывает папку как рабочую область или файл в редакторе</translation>
         </message>
@@ -4456,6 +4499,10 @@ Macros: %8</source>
         <message>
             <source>Rest the command pointer where it is (shows the tooltip)</source>
             <translation>Оставляет командный указатель на месте (показывает подсказку)</translation>
+        </message>
+        <message>
+            <source>Switch to the CODE, DEV or DESIGNER studio</source>
+            <translation>Перейти в студию CODE, DEV или DESIGNER</translation>
         </message>
         <message>
             <source>Print a setting's value, default and allowed values</source>
@@ -8406,6 +8453,14 @@ A program can change files and settings on this computer. Run only programs you 
             <translation>Проект RYTE</translation>
         </message>
         <message>
+            <source>RYTE UI Design</source>
+            <translation>Дизайн UI RYTE</translation>
+        </message>
+        <message>
+            <source>RYTE Flow</source>
+            <translation>Поток RYTE</translation>
+        </message>
+        <message>
             <source>Pixel Studio Picture</source>
             <translation>Изображение Pixel Studio</translation>
         </message>
@@ -8416,6 +8471,10 @@ A program can change files and settings on this computer. Run only programs you 
         <message>
             <source>RYTE Video Project</source>
             <translation>Видеопроект RYTE</translation>
+        </message>
+        <message>
+            <source>RYTE Game Scene</source>
+            <translation>Игровая сцена RYTE</translation>
         </message>
         <message>
             <source>RYTE 3D Scene</source>
@@ -8656,6 +8715,237 @@ A program can change files and settings on this computer. Run only programs you 
         <message>
             <source>Self: %1 samples (%2)</source>
             <translation>Собственное: %1 выборок (%2)</translation>
+        </message>
+    </context>
+    <context>
+        <name>FlowEditor</name>
+        <message>
+            <source>Start</source>
+            <translation>Начало</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>Вывод</translation>
+        </message>
+        <message>
+            <source>Set Variable</source>
+            <translation>Задать переменную</translation>
+        </message>
+        <message>
+            <source>If</source>
+            <translation>if</translation>
+        </message>
+        <message>
+            <source>While</source>
+            <translation>Пока</translation>
+        </message>
+        <message>
+            <source>End</source>
+            <translation>Конец</translation>
+        </message>
+        <message>
+            <source>then</source>
+            <translation>то</translation>
+        </message>
+        <message>
+            <source>else</source>
+            <translation>иначе</translation>
+        </message>
+        <message>
+            <source>loop</source>
+            <translation>цикл</translation>
+        </message>
+        <message>
+            <source>done</source>
+            <translation>готово</translation>
+        </message>
+        <message>
+            <source>Add a step; drag from a dot at its bottom to the step that follows</source>
+            <translation>Добавить шаг; протяните от точки снизу к следующему шагу</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Удалить</translation>
+        </message>
+        <message>
+            <source>Delete the selected step or arrow (Delete)</source>
+            <translation>Удалить выбранный шаг или стрелку (Delete)</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Отменить</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Отменить (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>Повторить</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>Повторить (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Run</source>
+            <translation>Запуск</translation>
+        </message>
+        <message>
+            <source>Run the program to the end or to a breakpoint (F5)</source>
+            <translation>Выполнить программу до конца или точки останова (F5)</translation>
+        </message>
+        <message>
+            <source>Step</source>
+            <translation>Шаг</translation>
+        </message>
+        <message>
+            <source>Run one step (F10)</source>
+            <translation>Выполнить один шаг (F10)</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Стоп</translation>
+        </message>
+        <message>
+            <source>Stop and start over (Shift+F5)</source>
+            <translation>Остановить и начать заново (Shift+F5)</translation>
+        </message>
+        <message>
+            <source>Breakpoint</source>
+            <translation>Точка останова</translation>
+        </message>
+        <message>
+            <source>Stop before the selected step (F9)</source>
+            <translation>Остановиться перед выбранным шагом (F9)</translation>
+        </message>
+        <message>
+            <source>Export Python…</source>
+            <translation>Экспорт Python…</translation>
+        </message>
+        <message>
+            <source>Save the program as a Python script</source>
+            <translation>Сохранить программу как скрипт Python</translation>
+        </message>
+        <message>
+            <source>Blocks</source>
+            <translation>Блоки</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>Переменная</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>Значение</translation>
+        </message>
+        <message>
+            <source>What the program prints appears here.</source>
+            <translation>Здесь появляется вывод программы.</translation>
+        </message>
+        <message>
+            <source>Untitled Flow</source>
+            <translation>Безымянный поток</translation>
+        </message>
+        <message>
+            <source>Select and press Delete to remove this arrow</source>
+            <translation>Выделите и нажмите Delete, чтобы удалить стрелку</translation>
+        </message>
+        <message>
+            <source>Select a step to edit it.</source>
+            <translation>Выберите шаг для правки.</translation>
+        </message>
+        <message>
+            <source>a name, like total</source>
+            <translation>имя, например total</translation>
+        </message>
+        <message>
+            <source>an expression, like x + 1 or 'Hello ' + name</source>
+            <translation>выражение, например x + 1 или 'Привет ' + name</translation>
+        </message>
+        <message>
+            <source>Condition</source>
+            <translation>Условие</translation>
+        </message>
+        <message>
+            <source>The program starts here.</source>
+            <translation>Программа начинается здесь.</translation>
+        </message>
+        <message>
+            <source>The program stops here.</source>
+            <translation>Программа заканчивается здесь.</translation>
+        </message>
+        <message>
+            <source>Expressions are Python: numbers, 'text', True/False, variables, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</source>
+            <translation>Выражения на Python: числа, 'текст', True/False, переменные, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</translation>
+        </message>
+        <message>
+            <source>This flow has no block shape: %1</source>
+            <translation>У этого потока нет блочной структуры: %1</translation>
+        </message>
+        <message>
+            <source>Add steps after Start to build the program.</source>
+            <translation>Добавьте шаги после «Начало», чтобы собрать программу.</translation>
+        </message>
+        <message>
+            <source>Error: %1</source>
+            <translation>Ошибка: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Stopped by an error after %n step(s)</source>
+            <translation>
+                <numerusform>Остановлено ошибкой после %n шага</numerusform>
+                <numerusform>Остановлено ошибкой после %n шагов</numerusform>
+                <numerusform>Остановлено ошибкой после %n шагов</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>Finished in %n step(s)</source>
+            <translation>
+                <numerusform>Завершено за %n шаг</numerusform>
+                <numerusform>Завершено за %n шага</numerusform>
+                <numerusform>Завершено за %n шагов</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>Paused before the highlighted step (%n step(s) so far)</source>
+            <translation>
+                <numerusform>Пауза перед выделенным шагом (выполнен %n шаг)</numerusform>
+                <numerusform>Пауза перед выделенным шагом (выполнено %n шага)</numerusform>
+                <numerusform>Пауза перед выделенным шагом (выполнено %n шагов)</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Flow</source>
+            <translation>Поток</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Не удалось открыть %1: %2</translation>
+        </message>
+        <message>
+            <source>Save Flow</source>
+            <translation>Сохранить поток</translation>
+        </message>
+        <message>
+            <source>RYTE Flow (*.ryflow)</source>
+            <translation>Поток RYTE (*.ryflow)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>Не удалось сохранить %1: %2</translation>
+        </message>
+        <message>
+            <source>Export Python</source>
+            <translation>Экспорт Python</translation>
+        </message>
+        <message>
+            <source>This flow can't be written as Python: %1</source>
+            <translation>Этот поток нельзя записать на Python: %1</translation>
+        </message>
+        <message>
+            <source>Python script (*.py)</source>
+            <translation>Скрипт Python (*.py)</translation>
         </message>
     </context>
     <context>
@@ -8925,6 +9215,41 @@ A program can change files and settings on this computer. Run only programs you 
         <message>
             <source>F: library function, recognized by a signature</source>
             <translation>F: библиотечная функция, распознана по сигнатуре</translation>
+        </message>
+    </context>
+    <context>
+        <name>GameRuntime</name>
+        <message>
+            <source>The scene is not valid JSON</source>
+            <translation>Сцена не является корректным JSON</translation>
+        </message>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>В этой сборке нет среды игрового движка</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no JavaScript engine (Qt QML), so games cannot run</source>
+            <translation>В этой сборке RYTE нет движка JavaScript (Qt QML), поэтому игры не запускаются</translation>
+        </message>
+        <message>
+            <source>No sound "%1"</source>
+            <translation>Нет звука «%1»</translation>
+        </message>
+        <message>
+            <source>Music "%1": %2</source>
+            <translation>Музыка «%1»: %2</translation>
+        </message>
+        <message>
+            <source>Playing music "%1"</source>
+            <translation>Играет музыка «%1»</translation>
+        </message>
+        <message>
+            <source>The saved game is larger than 1 MB and was not saved</source>
+            <translation>Сохранение больше 1 МБ и не было записано</translation>
+        </message>
+        <message>
+            <source>Could not save the game: %1</source>
+            <translation>Не удалось сохранить игру: %1</translation>
         </message>
     </context>
     <context>
@@ -11659,6 +11984,10 @@ Code: %3</source>
         <message>
             <source>%1 (Workspace)</source>
             <translation>%1 (рабочая область)</translation>
+        </message>
+        <message>
+            <source>Dev</source>
+            <translation>Dev</translation>
         </message>
         <message>
             <source>%1 Studio · click again for its start page</source>
@@ -19261,6 +19590,14 @@ Max: %4</source>
             <translation>Ctrl+Alt+1</translation>
         </message>
         <message>
+            <source>Studio: Dev Studio</source>
+            <translation>Studio: Dev Studio</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+2</source>
+            <translation>Ctrl+Alt+2</translation>
+        </message>
+        <message>
             <source>Studio: Designer Studio</source>
             <translation>Studio: Designer Studio</translation>
         </message>
@@ -19277,6 +19614,10 @@ Max: %4</source>
             <translation>Code Studio</translation>
         </message>
         <message>
+            <source>Dev Studio</source>
+            <translation>Dev Studio</translation>
+        </message>
+        <message>
             <source>Designer Studio</source>
             <translation>Designer Studio</translation>
         </message>
@@ -19289,8 +19630,84 @@ Max: %4</source>
             <translation>Показать рядом с этим:</translation>
         </message>
         <message>
+            <source>Studio: Open Dev Studio in New Window</source>
+            <translation>Студия: открыть Dev Studio в новом окне</translation>
+        </message>
+        <message>
             <source>Studio: Open Designer Studio in New Window</source>
             <translation>Студия: открыть Designer Studio в новом окне</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New UI Design</source>
+            <translation>Dev Studio: новый дизайн UI</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Open UI Design…</source>
+            <translation>Dev Studio: открыть дизайн UI…</translation>
+        </message>
+        <message>
+            <source>Open UI Design</source>
+            <translation>Открыть дизайн UI</translation>
+        </message>
+        <message>
+            <source>RYTE UI (*.ryui)</source>
+            <translation>UI RYTE (*.ryui)</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export QML…</source>
+            <translation>Dev Studio: экспорт QML…</translation>
+        </message>
+        <message>
+            <source>Open a UI design first</source>
+            <translation>Сначала откройте UI-дизайн</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Flow</source>
+            <translation>Dev Studio: новый поток</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export Flow as Python…</source>
+            <translation>Dev Studio: экспорт потока в Python…</translation>
+        </message>
+        <message>
+            <source>Open a flow first</source>
+            <translation>Сначала откройте поток</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Game Scene…</source>
+            <translation>Dev Studio: новая игровая сцена…</translation>
+        </message>
+        <message>
+            <source>New Game Scene</source>
+            <translation>Новая игровая сцена</translation>
+        </message>
+        <message>
+            <source>Level.ryscene</source>
+            <translation>Уровень.ryscene</translation>
+        </message>
+        <message>
+            <source>RYTE game scene (*.ryscene)</source>
+            <translation>Игровая сцена RYTE (*.ryscene)</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Run App</source>
+            <translation>Dev Studio: запустить приложение</translation>
+        </message>
+        <message>
+            <source>Dev Studio: App Window Settings…</source>
+            <translation>Dev Studio: настройки окна приложения…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Edit App Script…</source>
+            <translation>Dev Studio: изменить скрипт приложения…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Edit Click Script of the Selection…</source>
+            <translation>Dev Studio: изменить скрипт щелчка выделенного…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export React…</source>
+            <translation>Dev Studio: экспорт React…</translation>
         </message>
         <message>
             <source>Designer Studio: New Vector Drawing</source>
@@ -19299,6 +19716,14 @@ Max: %4</source>
         <message>
             <source>Drawing</source>
             <translation>Рисунок</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Game Scene</source>
+            <translation>Dev Studio: новая игровая сцена</translation>
+        </message>
+        <message>
+            <source>Level</source>
+            <translation>Уровень</translation>
         </message>
         <message>
             <source>Designer Studio: Edit SVG in Vector Editor…</source>
@@ -24754,6 +25179,1120 @@ Fewer than the instruction's %n byte(s): the rest become NOPs.</source>
         </message>
     </context>
     <context>
+        <name>SceneEditor</name>
+        <message>
+            <source>Properties</source>
+            <translation>Свойства</translation>
+        </message>
+        <message>
+            <source>When / do</source>
+            <translation>Когда / делать</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Подробности</translation>
+        </message>
+        <message>
+            <source>+ Event</source>
+            <translation>+ Событие</translation>
+        </message>
+        <message>
+            <source>+ Action</source>
+            <translation>+ Действие</translation>
+        </message>
+        <message>
+            <source>● Breakpoint</source>
+            <translation>● Точка останова</translation>
+        </message>
+        <message>
+            <source>Pause the game when the selected event runs (also while playing)</source>
+            <translation>Приостанавливать игру, когда выполняется выбранное событие (и во время игры)</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Удалить</translation>
+        </message>
+        <message>
+            <source>Events</source>
+            <translation>События</translation>
+        </message>
+        <message>
+            <source>// JavaScript for this object:
+// function onStart(self, game) { }
+// function onUpdate(self, game, dt) { self.x += 50 * dt; }
+// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
+// function onKey(self, key, game) { }
+// function onClick(self, game) { }</source>
+            <translation>// JavaScript для этого объекта:
+// function onStart(self, game) { }
+// function onUpdate(self, game, dt) { self.x += 50 * dt; }
+// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
+// function onKey(self, key, game) { }
+// function onClick(self, game) { }</translation>
+        </message>
+        <message>
+            <source>Script</source>
+            <translation>Скрипт</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>Значение</translation>
+        </message>
+        <message>
+            <source>While the game plays: its variables and the selected object's position and speed</source>
+            <translation>Во время игры: её переменные, положение и скорость выбранного объекта</translation>
+        </message>
+        <message>
+            <source>Watch</source>
+            <translation>Наблюдение</translation>
+        </message>
+        <message>
+            <source>Delete Event</source>
+            <translation>Удалить событие</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Не удалось открыть %1: %2</translation>
+        </message>
+        <message>
+            <source>The scene was made by a newer RYTE</source>
+            <translation>Сцена создана в более новой версии RYTE</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no JavaScript engine (Qt QML): scenes can be edited as data but not shown or played.</source>
+            <translation>В этой сборке RYTE нет движка JavaScript (Qt QML): сцены можно править как данные, но нельзя показать или запустить.</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Сохранить</translation>
+        </message>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>В этой сборке нет среды игрового движка</translation>
+        </message>
+        <message>
+            <source>Could not read the asset %1</source>
+            <translation>Не удалось прочитать ресурс %1</translation>
+        </message>
+        <message>
+            <source>Export HTML5 Game</source>
+            <translation>Экспорт игры HTML5</translation>
+        </message>
+        <message>
+            <source>Web page (*.html)</source>
+            <translation>Веб-страница (*.html)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Экспорт</translation>
+        </message>
+        <message>
+            <source>Exported %1: open it in any browser</source>
+            <translation>%1 экспортирован: откройте его в любом браузере</translation>
+        </message>
+        <message>
+            <source>Object</source>
+            <translation>object</translation>
+        </message>
+        <message>
+            <source>Pick an object in the scene or the list.
+Add puts new ones in; Play Game tries it.</source>
+            <translation>Выберите объект в сцене или в списке.
+«Добавить» вставляет новые, «Играть» запускает игру.</translation>
+        </message>
+        <message>
+            <source>Property</source>
+            <translation>Свойство</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Имя</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>Поворот</translation>
+        </message>
+        <message>
+            <source>Scale X</source>
+            <translation>Масштаб X</translation>
+        </message>
+        <message>
+            <source>Scale Y</source>
+            <translation>Масштаб Y</translation>
+        </message>
+        <message>
+            <source>Layer (draw order)</source>
+            <translation>Слой (порядок отрисовки)</translation>
+        </message>
+        <message>
+            <source>Visible</source>
+            <translation>Видимая</translation>
+        </message>
+        <message>
+            <source>Fixed on screen (HUD)</source>
+            <translation>Закреплён на экране (HUD)</translation>
+        </message>
+        <message>
+            <source>player, enemy…</source>
+            <translation>player, enemy…</translation>
+        </message>
+        <message>
+            <source>Tags</source>
+            <translation>Теги</translation>
+        </message>
+        <message>
+            <source>Add Component</source>
+            <translation>Добавить компонент</translation>
+        </message>
+        <message>
+            <source>Remove Component</source>
+            <translation>Удалить компонент</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Убрать</translation>
+        </message>
+        <message>
+            <source>Remove Behaviour</source>
+            <translation>Удалить поведение</translation>
+        </message>
+        <message>
+            <source>Behaviour</source>
+            <translation>Поведение</translation>
+        </message>
+        <message>
+            <source>if %1</source>
+            <translation>если %1</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>Перемещение</translation>
+        </message>
+        <message>
+            <source>Box</source>
+            <translation>Блок</translation>
+        </message>
+        <message>
+            <source>Ball</source>
+            <translation>Мяч</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Текст</translation>
+        </message>
+        <message>
+            <source>Hello</source>
+            <translation>Привет</translation>
+        </message>
+        <message>
+            <source>Sprite</source>
+            <translation>Спрайт</translation>
+        </message>
+        <message>
+            <source>Import a picture under Assets, then choose it in the sprite's Picture box</source>
+            <translation>Импортируйте изображение в «Ресурсы», затем выберите его в поле «Изображение» спрайта</translation>
+        </message>
+        <message>
+            <source>Player</source>
+            <translation>Игрок</translation>
+        </message>
+        <message>
+            <source>Platform</source>
+            <translation>Платформа</translation>
+        </message>
+        <message>
+            <source>Coin</source>
+            <translation>Монета</translation>
+        </message>
+        <message>
+            <source>Enemy</source>
+            <translation>Враг</translation>
+        </message>
+        <message>
+            <source>Score</source>
+            <translation>Счёт</translation>
+        </message>
+        <message>
+            <source>Add %1</source>
+            <translation>Добавить: %1</translation>
+        </message>
+        <message>
+            <source>Select an object first</source>
+            <translation>Сначала выберите объект</translation>
+        </message>
+        <message>
+            <source>Add Behaviour</source>
+            <translation>Добавить поведение</translation>
+        </message>
+        <message>
+            <source>New Event</source>
+            <translation>Новое событие</translation>
+        </message>
+        <message>
+            <source>Key (a, ArrowLeft, Space = " "), tag, or seconds</source>
+            <translation>Клавиша (a, ArrowLeft, пробел = " "), тег или секунды</translation>
+        </message>
+        <message>
+            <source>Optional: score &gt;= 10 &amp;&amp; self.y &gt; 300</source>
+            <translation>Необязательно: score &gt;= 10 &amp;&amp; self.y &gt; 300</translation>
+        </message>
+        <message>
+            <source>Functions: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin and cos (degrees), atan2(y, x), distance(x1, y1, x2, y2), count("tag")</source>
+            <translation>Функции: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin и cos (в градусах), atan2(y, x), distance(x1, y1, x2, y2), count("тег")</translation>
+        </message>
+        <message>
+            <source>When</source>
+            <translation>when</translation>
+        </message>
+        <message>
+            <source>Which</source>
+            <translation>Какой</translation>
+        </message>
+        <message>
+            <source>Only if</source>
+            <translation>Только если</translation>
+        </message>
+        <message>
+            <source>Add Event</source>
+            <translation>Добавить событие</translation>
+        </message>
+        <message>
+            <source>Choose an event first (or add one)</source>
+            <translation>Сначала выберите событие (или добавьте)</translation>
+        </message>
+        <message>
+            <source>Add Action</source>
+            <translation>Добавить действие</translation>
+        </message>
+        <message>
+            <source>Do</source>
+            <translation>Сделать</translation>
+        </message>
+        <message>
+            <source>Import Sound</source>
+            <translation>Импорт звука</translation>
+        </message>
+        <message>
+            <source>Import Picture</source>
+            <translation>Импорт изображения</translation>
+        </message>
+        <message>
+            <source>Sounds (*.wav *.ogg *.mp3)</source>
+            <translation>Звуки (*.wav *.ogg *.mp3)</translation>
+        </message>
+        <message>
+            <source>Pictures (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</source>
+            <translation>Изображения (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>Импорт</translation>
+        </message>
+        <message>
+            <source>Could not copy %1</source>
+            <translation>Не удалось скопировать %1</translation>
+        </message>
+        <message>
+            <source>"%1" added; sprites and sounds can use it now</source>
+            <translation>«%1» добавлен; спрайты и звуки уже могут его использовать</translation>
+        </message>
+        <message>
+            <source>Games need RYTE built with Qt QML (the JavaScript engine)</source>
+            <translation>Для игр нужна сборка RYTE с Qt QML (движок JavaScript)</translation>
+        </message>
+        <message>
+            <source>● Playing — Esc or ■ stops</source>
+            <translation>● Игра идёт — Esc или ■ остановит</translation>
+        </message>
+        <message>
+            <source>Drag to move · right-drag pans · wheel zooms · ▶ plays</source>
+            <translation>Перетаскивание — перемещение · правой кнопкой — панорама · колесо — масштаб · ▶ — запуск</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n object(s)</source>
+            <translation>
+                <numerusform>%n объект</numerusform>
+                <numerusform>%n объекта</numerusform>
+                <numerusform>%n объектов</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Воспроизвести</translation>
+        </message>
+        <message>
+            <source>Paused: F6 resumes, F10 steps one frame</source>
+            <translation>Пауза: F6 — продолжить, F10 — один кадр</translation>
+        </message>
+        <message>
+            <source>Playing</source>
+            <translation>Идёт игра</translation>
+        </message>
+        <message>
+            <source>Paused at frame %1</source>
+            <translation>Пауза на кадре %1</translation>
+        </message>
+        <message>
+            <source>Stopped at a breakpoint: event %1 of %2. F6 resumes, F10 steps one frame</source>
+            <translation>Остановлено на точке останова: событие %1 объекта %2. F6 — продолжить, F10 — один кадр</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>Время</translation>
+        </message>
+        <message>
+            <source>frame %1</source>
+            <translation>кадр %1</translation>
+        </message>
+        <message>
+            <source>Variables</source>
+            <translation>Переменные</translation>
+        </message>
+        <message>
+            <source>Select an event in the Events list first</source>
+            <translation>Сначала выберите событие в списке событий</translation>
+        </message>
+        <message>
+            <source>Breakpoint</source>
+            <translation>Точка останова</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>Изменение расширением</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>Сохранить (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export HTML5…</source>
+            <translation>Экспорт HTML5…</translation>
+        </message>
+        <message>
+            <source>A web page with the game, the engine and every asset in one file</source>
+            <translation>Веб-страница с игрой, движком и всеми ресурсами в одном файле</translation>
+        </message>
+        <message>
+            <source>Play Game</source>
+            <translation>Играть</translation>
+        </message>
+        <message>
+            <source>Run the game here (F5); Esc stops</source>
+            <translation>Запустить игру здесь (F5); Esc — стоп</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Пауза</translation>
+        </message>
+        <message>
+            <source>Pause or resume the running game (F6)</source>
+            <translation>Приостановить или продолжить игру (F6)</translation>
+        </message>
+        <message>
+            <source>Step Frame</source>
+            <translation>Следующий кадр</translation>
+        </message>
+        <message>
+            <source>Run one frame (1/60 s) and pause (F10)</source>
+            <translation>Выполнить один кадр (1/60 с) и поставить на паузу (F10)</translation>
+        </message>
+        <message>
+            <source>■ Stop</source>
+            <translation>■ Стоп</translation>
+        </message>
+        <message>
+            <source>Stop and go back to editing</source>
+            <translation>Остановить и вернуться к редактированию</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Сложение</translation>
+        </message>
+        <message>
+            <source>Objects to place in the scene</source>
+            <translation>Объекты для размещения в сцене</translation>
+        </message>
+        <message>
+            <source>Empty Object</source>
+            <translation>Пустой объект</translation>
+        </message>
+        <message>
+            <source>Sprite (picture)</source>
+            <translation>Спрайт (изображение)</translation>
+        </message>
+        <message>
+            <source>Player (platformer)</source>
+            <translation>Игрок (платформер)</translation>
+        </message>
+        <message>
+            <source>Player (top-down)</source>
+            <translation>Игрок (вид сверху)</translation>
+        </message>
+        <message>
+            <source>Platform (solid)</source>
+            <translation>Платформа (твёрдая)</translation>
+        </message>
+        <message>
+            <source>Coin (collectible)</source>
+            <translation>Монета (собираемая)</translation>
+        </message>
+        <message>
+            <source>Enemy (follows the player)</source>
+            <translation>Враг (преследует игрока)</translation>
+        </message>
+        <message>
+            <source>Score text (on screen)</source>
+            <translation>Текст счёта (на экране)</translation>
+        </message>
+        <message>
+            <source>+ Behaviour</source>
+            <translation>+ Поведение</translation>
+        </message>
+        <message>
+            <source>Ready-made movement and game rules for the selected object</source>
+            <translation>Готовые движения и игровые правила для выбранного объекта</translation>
+        </message>
+        <message>
+            <source>Assets</source>
+            <translation>Ресурсы</translation>
+        </message>
+        <message>
+            <source>Pictures and sounds the game uses (copied next to the scene)</source>
+            <translation>Изображения и звуки игры (копируются рядом со сценой)</translation>
+        </message>
+        <message>
+            <source>Import Picture…</source>
+            <translation>Импорт изображения…</translation>
+        </message>
+        <message>
+            <source>Import Sound…</source>
+            <translation>Импорт звука…</translation>
+        </message>
+        <message>
+            <source>Scene</source>
+            <translation>Сцена</translation>
+        </message>
+        <message>
+            <source>Size, gravity, variables, templates</source>
+            <translation>Размер, гравитация, переменные, шаблоны</translation>
+        </message>
+        <message>
+            <source>Scene Settings…</source>
+            <translation>Настройки сцены…</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>Ширина</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> пкс</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>Высота</translation>
+        </message>
+        <message>
+            <source>Gravity</source>
+            <translation>Гравитация</translation>
+        </message>
+        <message>
+            <source>Scene Settings</source>
+            <translation>Настройки сцены</translation>
+        </message>
+        <message>
+            <source>Background Colour…</source>
+            <translation>Цвет фона…</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Фон</translation>
+        </message>
+        <message>
+            <source>Add Variable…</source>
+            <translation>Добавить переменную…</translation>
+        </message>
+        <message>
+            <source>Add Variable</source>
+            <translation>Добавить переменную</translation>
+        </message>
+        <message>
+            <source>Name (like score, lives)</source>
+            <translation>Имя (например score, lives)</translation>
+        </message>
+        <message>
+            <source>Make Template from Selection</source>
+            <translation>Создать шаблон из выделенного</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>Шаблон</translation>
+        </message>
+        <message>
+            <source>Template name (for spawning)</source>
+            <translation>Имя шаблона (для создания)</translation>
+        </message>
+        <message>
+            <source>Template "%1" made: spawners and "Create from template" can use it</source>
+            <translation>Шаблон «%1» создан: его могут использовать спавнеры и «Создать из шаблона»</translation>
+        </message>
+        <message>
+            <source>Duplicate Selection</source>
+            <translation>Дублировать выделенный фрагмент</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>Дублировать</translation>
+        </message>
+    </context>
+    <context>
+        <name>SceneParts</name>
+        <message>
+            <source>Shape</source>
+            <translation>Форма</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>Тип</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>Ширина</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>Высота</translation>
+        </message>
+        <message>
+            <source>Radius</source>
+            <translation>Радиус</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Цвет</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>Структура</translation>
+        </message>
+        <message>
+            <source>Corner radius</source>
+            <translation>Радиус углов</translation>
+        </message>
+        <message>
+            <source>Sprite</source>
+            <translation>Спрайт</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>Изображение</translation>
+        </message>
+        <message>
+            <source>Mirror</source>
+            <translation>Зеркало</translation>
+        </message>
+        <message>
+            <source>Sheet columns</source>
+            <translation>Столбцов в листе</translation>
+        </message>
+        <message>
+            <source>Sheet rows</source>
+            <translation>Строк в листе</translation>
+        </message>
+        <message>
+            <source>Animation fps</source>
+            <translation>Кадров анимации в секунду</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>Анимация</translation>
+        </message>
+        <message>
+            <source>idle 0-3, run 4-9@12, jump 10-12 once</source>
+            <translation>idle 0-3, run 4-9@12, jump 10-12 once</translation>
+        </message>
+        <message>
+            <source>Start animation</source>
+            <translation>Начальная анимация</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Текст</translation>
+        </message>
+        <message>
+            <source>Text ({score} shows a variable)</source>
+            <translation>Текст ({score} показывает переменную)</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Размер</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>Выровнять</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>Жирный</translation>
+        </message>
+        <message>
+            <source>Physics body</source>
+            <translation>Физическое тело</translation>
+        </message>
+        <message>
+            <source>Gravity</source>
+            <translation>Гравитация</translation>
+        </message>
+        <message>
+            <source>Friction</source>
+            <translation>Трение</translation>
+        </message>
+        <message>
+            <source>Bounce</source>
+            <translation>Упругость</translation>
+        </message>
+        <message>
+            <source>Air drag</source>
+            <translation>Сопротивление воздуха</translation>
+        </message>
+        <message>
+            <source>Top speed</source>
+            <translation>Макс. скорость</translation>
+        </message>
+        <message>
+            <source>Collider</source>
+            <translation>Коллайдер</translation>
+        </message>
+        <message>
+            <source>Offset X</source>
+            <translation>Смещение X</translation>
+        </message>
+        <message>
+            <source>Offset Y</source>
+            <translation>Смещение Y</translation>
+        </message>
+        <message>
+            <source>Trigger (no push)</source>
+            <translation>Триггер (без толчка)</translation>
+        </message>
+        <message>
+            <source>Tilemap</source>
+            <translation>Карта плиток</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Карта</translation>
+        </message>
+        <message>
+            <source>rows split by |; . or space is empty</source>
+            <translation>строки разделяются |; . или пробел — пусто</translation>
+        </message>
+        <message>
+            <source>Tile size</source>
+            <translation>Размер плитки</translation>
+        </message>
+        <message>
+            <source>Colours</source>
+            <translation>Цвета</translation>
+        </message>
+        <message>
+            <source>#:#6b4f3a =:#2e8b57</source>
+            <translation>#:#6b4f3a =:#2e8b57</translation>
+        </message>
+        <message>
+            <source>Solid tiles</source>
+            <translation>Твёрдые плитки</translation>
+        </message>
+        <message>
+            <source>characters that block, like #=</source>
+            <translation>символы-препятствия, например #=</translation>
+        </message>
+        <message>
+            <source>Particles</source>
+            <translation>Частицы</translation>
+        </message>
+        <message>
+            <source>Per second</source>
+            <translation>В секунду</translation>
+        </message>
+        <message>
+            <source>Life (seconds)</source>
+            <translation>Время жизни (секунды)</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Скорость</translation>
+        </message>
+        <message>
+            <source>Direction (degrees, -90 = up)</source>
+            <translation>Направление (градусы, -90 = вверх)</translation>
+        </message>
+        <message>
+            <source>Spread (degrees)</source>
+            <translation>Разброс (градусы)</translation>
+        </message>
+        <message>
+            <source>Fade out</source>
+            <translation>Исчезновение</translation>
+        </message>
+        <message>
+            <source>Emit all the time</source>
+            <translation>Испускать всё время</translation>
+        </message>
+        <message>
+            <source>Camera</source>
+            <translation>Камера</translation>
+        </message>
+        <message>
+            <source>Follow this</source>
+            <translation>Следовать за этим</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Масштаб</translation>
+        </message>
+        <message>
+            <source>Smoothing</source>
+            <translation>Сглаживание</translation>
+        </message>
+        <message>
+            <source>Platformer (arrows / A D, jump with ↑ or Space)</source>
+            <translation>Платформер (стрелки / A D, прыжок ↑ или пробел)</translation>
+        </message>
+        <message>
+            <source>Jump</source>
+            <translation>Прыжок</translation>
+        </message>
+        <message>
+            <source>Top-down movement (arrows / WASD)</source>
+            <translation>Движение сверху (стрелки / WASD)</translation>
+        </message>
+        <message>
+            <source>Turn to face</source>
+            <translation>Поворачиваться по ходу</translation>
+        </message>
+        <message>
+            <source>Follow another</source>
+            <translation>Следовать за другим</translation>
+        </message>
+        <message>
+            <source>Target name</source>
+            <translation>Имя цели</translation>
+        </message>
+        <message>
+            <source>Stop at</source>
+            <translation>Остановиться на</translation>
+        </message>
+        <message>
+            <source>Spin</source>
+            <translation>Вращение</translation>
+        </message>
+        <message>
+            <source>Degrees per second</source>
+            <translation>Градусов в секунду</translation>
+        </message>
+        <message>
+            <source>Move steadily</source>
+            <translation>Двигаться равномерно</translation>
+        </message>
+        <message>
+            <source>X speed</source>
+            <translation>Скорость X</translation>
+        </message>
+        <message>
+            <source>Y speed</source>
+            <translation>Скорость Y</translation>
+        </message>
+        <message>
+            <source>Collectible</source>
+            <translation>Собираемый предмет</translation>
+        </message>
+        <message>
+            <source>Adds</source>
+            <translation>Прибавляет</translation>
+        </message>
+        <message>
+            <source>To variable</source>
+            <translation>В переменную</translation>
+        </message>
+        <message>
+            <source>Collected by tag</source>
+            <translation>Собирает тег</translation>
+        </message>
+        <message>
+            <source>Sound</source>
+            <translation>Звук</translation>
+        </message>
+        <message>
+            <source>Hurts on touch</source>
+            <translation>Наносит урон при касании</translation>
+        </message>
+        <message>
+            <source>Takes</source>
+            <translation>Отнимает</translation>
+        </message>
+        <message>
+            <source>From variable</source>
+            <translation>Из переменной</translation>
+        </message>
+        <message>
+            <source>Hurts tag</source>
+            <translation>Наносит урон тегу</translation>
+        </message>
+        <message>
+            <source>Spawner</source>
+            <translation>Спавнер</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>Шаблон</translation>
+        </message>
+        <message>
+            <source>Every (seconds)</source>
+            <translation>Каждые (секунды)</translation>
+        </message>
+        <message>
+            <source>Wrap around the screen</source>
+            <translation>Переход через край экрана</translation>
+        </message>
+        <message>
+            <source>Remove when off screen</source>
+            <translation>Удалять за экраном</translation>
+        </message>
+        <message>
+            <source>Margin</source>
+            <translation>Запас</translation>
+        </message>
+        <message>
+            <source>Blink</source>
+            <translation>Мигание</translation>
+        </message>
+        <message>
+            <source>Times per second</source>
+            <translation>Раз в секунду</translation>
+        </message>
+        <message>
+            <source>Target (empty = self, other, or a name)</source>
+            <translation>Цель (пусто = сам, other или имя)</translation>
+        </message>
+        <message>
+            <source>Set variable</source>
+            <translation>Задать переменную</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>Переменная</translation>
+        </message>
+        <message>
+            <source>Value (expression)</source>
+            <translation>Значение (выражение)</translation>
+        </message>
+        <message>
+            <source>Add to variable</source>
+            <translation>Прибавить к переменной</translation>
+        </message>
+        <message>
+            <source>Amount (expression)</source>
+            <translation>Величина (выражение)</translation>
+        </message>
+        <message>
+            <source>Move by</source>
+            <translation>Сместить на</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Move to</source>
+            <translation>Переместить в</translation>
+        </message>
+        <message>
+            <source>Set speed</source>
+            <translation>Задать скорость</translation>
+        </message>
+        <message>
+            <source>Push</source>
+            <translation>Push</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Повернуть</translation>
+        </message>
+        <message>
+            <source>Degrees</source>
+            <translation>Градусы</translation>
+        </message>
+        <message>
+            <source>Create from template</source>
+            <translation>Создать из шаблона</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Убрать</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Показать</translation>
+        </message>
+        <message>
+            <source>Hide</source>
+            <translation>Скрыть</translation>
+        </message>
+        <message>
+            <source>Set text</source>
+            <translation>Задать текст</translation>
+        </message>
+        <message>
+            <source>Text ({score} for variables)</source>
+            <translation>Текст ({score} для переменных)</translation>
+        </message>
+        <message>
+            <source>Play music</source>
+            <translation>Включить музыку</translation>
+        </message>
+        <message>
+            <source>Volume (0-1)</source>
+            <translation>Громкость (0-1)</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>Повтор</translation>
+        </message>
+        <message>
+            <source>Stop music</source>
+            <translation>Остановить музыку</translation>
+        </message>
+        <message>
+            <source>Set music volume</source>
+            <translation>Громкость музыки</translation>
+        </message>
+        <message>
+            <source>Burst of particles</source>
+            <translation>Всплеск частиц</translation>
+        </message>
+        <message>
+            <source>How many</source>
+            <translation>Сколько</translation>
+        </message>
+        <message>
+            <source>Animate a value (tween)</source>
+            <translation>Плавно изменить значение (твин)</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>Значение</translation>
+        </message>
+        <message>
+            <source>To (expression)</source>
+            <translation>До (выражение)</translation>
+        </message>
+        <message>
+            <source>Add to the current value</source>
+            <translation>Прибавить к текущему значению</translation>
+        </message>
+        <message>
+            <source>Seconds</source>
+            <translation>Секунды</translation>
+        </message>
+        <message>
+            <source>Easing</source>
+            <translation>Сглаживание</translation>
+        </message>
+        <message>
+            <source>Play animation</source>
+            <translation>Воспроизвести анимацию</translation>
+        </message>
+        <message>
+            <source>Animation name</source>
+            <translation>Имя анимации</translation>
+        </message>
+        <message>
+            <source>Play sound</source>
+            <translation>Проиграть звук</translation>
+        </message>
+        <message>
+            <source>Go to scene</source>
+            <translation>Перейти к сцене</translation>
+        </message>
+        <message>
+            <source>Scene file name</source>
+            <translation>Имя файла сцены</translation>
+        </message>
+        <message>
+            <source>Restart the scene</source>
+            <translation>Перезапустить сцену</translation>
+        </message>
+        <message>
+            <source>Shake the screen</source>
+            <translation>Встряхнуть экран</translation>
+        </message>
+        <message>
+            <source>Strength (pixels)</source>
+            <translation>Сила (пиксели)</translation>
+        </message>
+        <message>
+            <source>Set game speed</source>
+            <translation>Задать скорость игры</translation>
+        </message>
+        <message>
+            <source>Speed (1 = normal, 0.3 = slow motion, 0 = pause)</source>
+            <translation>Скорость (1 = обычная, 0,3 = замедление, 0 = пауза)</translation>
+        </message>
+        <message>
+            <source>Save the game (variables)</source>
+            <translation>Сохранить игру (переменные)</translation>
+        </message>
+        <message>
+            <source>Load the saved game</source>
+            <translation>Загрузить сохранённую игру</translation>
+        </message>
+        <message>
+            <source>Log a message</source>
+            <translation>Записать сообщение</translation>
+        </message>
+        <message>
+            <source>When the game starts</source>
+            <translation>При старте игры</translation>
+        </message>
+        <message>
+            <source>Every frame</source>
+            <translation>Каждый кадр</translation>
+        </message>
+        <message>
+            <source>When a key is pressed</source>
+            <translation>При нажатии клавиши</translation>
+        </message>
+        <message>
+            <source>While a key is held</source>
+            <translation>Пока клавиша зажата</translation>
+        </message>
+        <message>
+            <source>When it touches (tag or name)</source>
+            <translation>При касании (тег или имя)</translation>
+        </message>
+        <message>
+            <source>When clicked</source>
+            <translation>При щелчке</translation>
+        </message>
+        <message>
+            <source>Every N seconds</source>
+            <translation>Каждые N секунд</translation>
+        </message>
+    </context>
+    <context>
         <name>ScreenRecorder</name>
         <message>
             <source>Recording needs ffmpeg to make the GIF or video. Install it (brew install ffmpeg, winget install ffmpeg, or your package manager).</source>
@@ -26039,6 +27578,18 @@ Fewer than the instruction's %n byte(s): the rest become NOPs.</source>
             <translation>Ctrl/Cmd+щелчок по символу переходит к его определению.</translation>
         </message>
         <message>
+            <source>Permission: Change Studio Editors</source>
+            <translation>Разрешение: изменение редакторов Studio</translation>
+        </message>
+        <message>
+            <source>What the AI chat may do to the open game scene, UI design, picture, document or other Studio editor. Read only: it can look but not change anything. Ask every time: you see each change before it is applied. Allow all: changes are applied at once; each one is still a single undo step in the editor.</source>
+            <translation>Что ИИ-чат может делать с открытой игровой сценой, макетом интерфейса, изображением, документом или другим редактором Studio. Только чтение: может смотреть, но ничего не менять. Спрашивать каждый раз: вы видите каждое изменение до применения. Разрешить всё: изменения применяются сразу; каждое по-прежнему отменяется одним шагом в редакторе.</translation>
+        </message>
+        <message>
+            <source>Read only</source>
+            <translation>Только чтение</translation>
+        </message>
+        <message>
             <source>Editor: Minimap &amp; Scrolling</source>
             <translation>Редактор: мини-карта и прокрутка</translation>
         </message>
@@ -26573,6 +28124,10 @@ Fewer than the instruction's %n byte(s): the rest become NOPs.</source>
         <message>
             <source>Workbench</source>
             <translation>Workbench</translation>
+        </message>
+        <message>
+            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio, and a UI design or flow to the Dev Studio. Off: everything opens in the Code Studio.</source>
+            <translation>Открытие изображения, шрифта, звука, видео, 3D-модели или чертежа переключает в Designer Studio, а UI-дизайна или потока — в Dev Studio. Выкл.: всё открывается в Code Studio.</translation>
         </message>
         <message>
             <source>New untitled file</source>
@@ -27705,10 +29260,6 @@ Fewer than the instruction's %n byte(s): the rest become NOPs.</source>
         <message>
             <source>Studio Follows the File</source>
             <translation>Студия следует за файлом</translation>
-        </message>
-        <message>
-            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio. Off: everything opens in the Code Studio.</source>
-            <translation>Открытие изображения, шрифта, звука, видео, 3D-модели или чертежа переключает в Designer Studio. Выкл.: всё открывается в Code Studio.</translation>
         </message>
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
@@ -32978,8 +34529,28 @@ Ctrl+Enter выполняет оператор под курсором (или �
     <context>
         <name>StudioHome</name>
         <message>
+            <source>Build screens visually and draw programs as flows that run here and export to Python.</source>
+            <translation>Собирайте экраны визуально и рисуйте программы потоками, которые выполняются здесь и экспортируются в Python.</translation>
+        </message>
+        <message>
             <source>Pixel art and painting, sound and video trimming; 3D models (.obj, .stl, .ply), CAD drawings (.dxf) and documents (.docx, .hwp, .hwpx, .xlsx, .pptx) open for viewing and export.</source>
             <translation>Пиксель-арт и рисование, обрезка звука и видео; 3D-модели (.obj, .stl, .ply), чертежи CAD (.dxf) и документы (.docx, .hwp, .hwpx, .xlsx, .pptx) открываются для просмотра и экспорта.</translation>
+        </message>
+        <message>
+            <source>New UI Design</source>
+            <translation>Новый дизайн UI</translation>
+        </message>
+        <message>
+            <source>Open UI Design (.ryui)…</source>
+            <translation>Открыть дизайн UI (.ryui)…</translation>
+        </message>
+        <message>
+            <source>New Flow (visual program)</source>
+            <translation>Новый поток (визуальная программа)</translation>
+        </message>
+        <message>
+            <source>New Game Scene</source>
+            <translation>Новая игровая сцена</translation>
         </message>
         <message>
             <source>New Pixel Art</source>
@@ -33008,6 +34579,10 @@ Ctrl+Enter выполняет оператор под курсором (или �
         <message>
             <source>Designer Studio</source>
             <translation>Designer Studio</translation>
+        </message>
+        <message>
+            <source>Dev Studio</source>
+            <translation>Dev Studio</translation>
         </message>
     </context>
     <context>
@@ -34392,6 +35967,541 @@ Ctrl+Enter выполняет оператор под курсором (или �
         <message>
             <source>PNG image (*.png)</source>
             <translation>Изображение PNG (*.png)</translation>
+        </message>
+    </context>
+    <context>
+        <name>UiDesigner</name>
+        <message>
+            <source>+ Text</source>
+            <translation>+ Текст</translation>
+        </message>
+        <message>
+            <source>+ Button</source>
+            <translation>+ Кнопка</translation>
+        </message>
+        <message>
+            <source>+ Box</source>
+            <translation>+ Блок</translation>
+        </message>
+        <message>
+            <source>+ Input</source>
+            <translation>+ Поле ввода</translation>
+        </message>
+        <message>
+            <source>+ Image…</source>
+            <translation>+ Изображение…</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>Дублировать</translation>
+        </message>
+        <message>
+            <source>Copy the selected element (Ctrl+D)</source>
+            <translation>Дублировать выбранный элемент (Ctrl+D)</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Удалить</translation>
+        </message>
+        <message>
+            <source>Delete the selected element (Delete)</source>
+            <translation>Удалить выбранный элемент (Delete)</translation>
+        </message>
+        <message>
+            <source>To Front</source>
+            <translation>Вперёд</translation>
+        </message>
+        <message>
+            <source>Bring to front</source>
+            <translation>На передний план</translation>
+        </message>
+        <message>
+            <source>To Back</source>
+            <translation>Назад</translation>
+        </message>
+        <message>
+            <source>Send to back</source>
+            <translation>На задний план</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Отменить</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Отменить (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>Повторить</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>Повторить (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Desktop 1280×800</source>
+            <translation>Рабочий стол 1280×800</translation>
+        </message>
+        <message>
+            <source>Window 800×600</source>
+            <translation>Окно 800×600</translation>
+        </message>
+        <message>
+            <source>Phone 390×844</source>
+            <translation>Телефон 390×844</translation>
+        </message>
+        <message>
+            <source>Tablet 820×1180</source>
+            <translation>Планшет 820×1180</translation>
+        </message>
+        <message>
+            <source>Custom…</source>
+            <translation>Свой…</translation>
+        </message>
+        <message>
+            <source>Screen size</source>
+            <translation>Размер экрана</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Предпросмотр</translation>
+        </message>
+        <message>
+            <source>Export as HTML and show it</source>
+            <translation>Экспортировать в HTML и показать</translation>
+        </message>
+        <message>
+            <source>Export HTML…</source>
+            <translation>Экспорт в HTML…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a standalone HTML page</source>
+            <translation>Сохранить экран как отдельную HTML-страницу</translation>
+        </message>
+        <message>
+            <source>Export QML…</source>
+            <translation>Экспорт QML…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a Qt Quick (QML) file, anchors included</source>
+            <translation>Сохранить экран как файл Qt Quick (QML) с привязками</translation>
+        </message>
+        <message>
+            <source>Export React…</source>
+            <translation>Экспорт React…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a React component (JSX)</source>
+            <translation>Сохранить экран как компонент React (JSX)</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>Выровнять</translation>
+        </message>
+        <message>
+            <source>Line up the selected elements; one element lines up with the screen</source>
+            <translation>Выравнивает выделенные элементы; один элемент — по экрану</translation>
+        </message>
+        <message>
+            <source>Left Edges</source>
+            <translation>Левые края</translation>
+        </message>
+        <message>
+            <source>Horizontal Centres</source>
+            <translation>Центры по горизонтали</translation>
+        </message>
+        <message>
+            <source>Right Edges</source>
+            <translation>Правые края</translation>
+        </message>
+        <message>
+            <source>Top Edges</source>
+            <translation>Верхние края</translation>
+        </message>
+        <message>
+            <source>Vertical Centres</source>
+            <translation>Центры по вертикали</translation>
+        </message>
+        <message>
+            <source>Bottom Edges</source>
+            <translation>Нижние края</translation>
+        </message>
+        <message>
+            <source>Distribute Horizontally</source>
+            <translation>Распределить по горизонтали</translation>
+        </message>
+        <message>
+            <source>Distribute Vertically</source>
+            <translation>Распределить по вертикали</translation>
+        </message>
+        <message>
+            <source>UI Designer</source>
+            <translation>Дизайнер UI</translation>
+        </message>
+        <message>
+            <source>Select three or more elements to distribute.</source>
+            <translation>Выделите три или более элемента для распределения.</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>Расположить</translation>
+        </message>
+        <message>
+            <source>Place the selected elements in a row, a column or a grid</source>
+            <translation>Располагает выделенные элементы в строку, столбец или сетку</translation>
+        </message>
+        <message>
+            <source>In a Row…</source>
+            <translation>В строку…</translation>
+        </message>
+        <message>
+            <source>In a Column…</source>
+            <translation>В столбец…</translation>
+        </message>
+        <message>
+            <source>In a Grid…</source>
+            <translation>Сеткой…</translation>
+        </message>
+        <message>
+            <source>Select two or more elements to arrange.</source>
+            <translation>Выделите два или более элемента для расположения.</translation>
+        </message>
+        <message>
+            <source>Gap (px):</source>
+            <translation>Промежуток (пкс):</translation>
+        </message>
+        <message>
+            <source>Columns:</source>
+            <translation>Столбцы:</translation>
+        </message>
+        <message>
+            <source>Group into Row Container</source>
+            <translation>Сгруппировать в контейнер-строку</translation>
+        </message>
+        <message>
+            <source>Group into Column Container</source>
+            <translation>Сгруппировать в контейнер-столбец</translation>
+        </message>
+        <message>
+            <source>Group into Wrapping Container</source>
+            <translation>Сгруппировать в контейнер с переносом</translation>
+        </message>
+        <message>
+            <source>Take Out of Container</source>
+            <translation>Вынуть из контейнера</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Слева</translation>
+        </message>
+        <message>
+            <source>Center</source>
+            <translation>По центру</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Справа</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Нет</translation>
+        </message>
+        <message>
+            <source>Stretch</source>
+            <translation>Растянуть</translation>
+        </message>
+        <message>
+            <source>What the element keeps when the screen gets wider or narrower</source>
+            <translation>Что сохраняет элемент, когда экран становится шире или уже</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Сверху</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Снизу</translation>
+        </message>
+        <message>
+            <source>What the element keeps when the screen gets taller or shorter</source>
+            <translation>Что сохраняет элемент, когда экран становится выше или ниже</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Имя</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Текст</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>Ширина</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>Высота</translation>
+        </message>
+        <message>
+            <source>Font size</source>
+            <translation>Размер шрифта</translation>
+        </message>
+        <message>
+            <source>Font weight</source>
+            <translation>Насыщенность шрифта</translation>
+        </message>
+        <message>
+            <source>Text align</source>
+            <translation>Выравнивание текста</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Цвет текста</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Фон</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Цвет рамки</translation>
+        </message>
+        <message>
+            <source>Gradient to</source>
+            <translation>Градиент до</translation>
+        </message>
+        <message>
+            <source>Gradient angle</source>
+            <translation>Угол градиента</translation>
+        </message>
+        <message>
+            <source>Shadow blur</source>
+            <translation>Размытие тени</translation>
+        </message>
+        <message>
+            <source>Border width</source>
+            <translation>Толщина рамки</translation>
+        </message>
+        <message>
+            <source>Corner radius</source>
+            <translation>Радиус углов</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>Непрозрачность</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>Поворот</translation>
+        </message>
+        <message>
+            <source>Anchor (horizontal)</source>
+            <translation>Привязка (по горизонтали)</translation>
+        </message>
+        <message>
+            <source>Anchor (vertical)</source>
+            <translation>Привязка (по вертикали)</translation>
+        </message>
+        <message>
+            <source>Row</source>
+            <translation>Строка</translation>
+        </message>
+        <message>
+            <source>Column</source>
+            <translation>Столбец</translation>
+        </message>
+        <message>
+            <source>Wrap</source>
+            <translation>Перенос</translation>
+        </message>
+        <message>
+            <source>How this element places the elements inside it</source>
+            <translation>Как этот элемент располагает вложенные элементы</translation>
+        </message>
+        <message>
+            <source>Another screen (.ryui in the same folder) that a click opens in Preview and in the exported HTML, React and QML</source>
+            <translation>Другой экран (.ryui в той же папке), который открывается по щелчку в предпросмотре и в экспортированных HTML, React и QML</translation>
+        </message>
+        <message>
+            <source>Layout of children</source>
+            <translation>Расположение вложенных</translation>
+        </message>
+        <message>
+            <source>Gap</source>
+            <translation>Промежуток</translation>
+        </message>
+        <message>
+            <source>Padding</source>
+            <translation>Внутренний отступ</translation>
+        </message>
+        <message>
+            <source>On click, go to</source>
+            <translation>По щелчку перейти к</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Цвет</translation>
+        </message>
+        <message>
+            <source>Gradient Colour</source>
+            <translation>Цвет градиента</translation>
+        </message>
+        <message>
+            <source> copy</source>
+            <translation> копия</translation>
+        </message>
+        <message>
+            <source>Ctrl+D</source>
+            <translation>Ctrl+D</translation>
+        </message>
+        <message>
+            <source>Screen Size</source>
+            <translation>Размер экрана</translation>
+        </message>
+        <message>
+            <source>Width × height (px):</source>
+            <translation>Ширина × высота (пкс):</translation>
+        </message>
+        <message>
+            <source>Export HTML</source>
+            <translation>Экспорт в HTML</translation>
+        </message>
+        <message>
+            <source>Saved %1</source>
+            <translation>%1 сохранён</translation>
+        </message>
+        <message>
+            <source>Untitled UI</source>
+            <translation>Безымянный UI</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Не удалось открыть %1: %2</translation>
+        </message>
+        <message>
+            <source>Save UI</source>
+            <translation>Сохранить UI</translation>
+        </message>
+        <message>
+            <source>RYTE UI (*.ryui)</source>
+            <translation>UI RYTE (*.ryui)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>Не удалось сохранить %1: %2</translation>
+        </message>
+        <message>
+            <source>Run App</source>
+            <translation>Запустить приложение</translation>
+        </message>
+        <message>
+            <source>App Window</source>
+            <translation>Окно приложения</translation>
+        </message>
+        <message>
+            <source>Frameless (the app draws its own window)</source>
+            <translation>Без рамки (приложение рисует окно само)</translation>
+        </message>
+        <message>
+            <source>Own title bar with close and minimise (frameless)</source>
+            <translation>Свой заголовок с кнопками закрыть и свернуть (без рамки)</translation>
+        </message>
+        <message>
+            <source>Resizable</source>
+            <translation>Изменяемый размер</translation>
+        </message>
+        <message>
+            <source>Always on top</source>
+            <translation>Поверх всех окон</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> пкс</translation>
+        </message>
+        <message>
+            <source>Window opacity</source>
+            <translation>Непрозрачность окна</translation>
+        </message>
+        <message>
+            <source>Title bar colour</source>
+            <translation>Цвет заголовка окна</translation>
+        </message>
+        <message>
+            <source>Title text colour</source>
+            <translation>Цвет текста заголовка</translation>
+        </message>
+        <message>
+            <source>App Script</source>
+            <translation>Скрипт приложения</translation>
+        </message>
+        <message>
+            <source>JavaScript run when the app starts. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</source>
+            <translation>JavaScript, выполняемый при запуске приложения. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</translation>
+        </message>
+        <message>
+            <source>Click Script</source>
+            <translation>Скрипт щелчка</translation>
+        </message>
+        <message>
+            <source>Select an element first</source>
+            <translation>Сначала выберите элемент</translation>
+        </message>
+        <message>
+            <source>Click Script: %1</source>
+            <translation>Скрипт щелчка: %1</translation>
+        </message>
+        <message>
+            <source>JavaScript run when this element is clicked in the running app; `self` is its name. Example: app.setText("result", app.value("name") + "!")</source>
+            <translation>JavaScript, выполняемый при щелчке по элементу в запущенном приложении; `self` — его имя. Пример: app.setText("result", app.value("name") + "!")</translation>
+        </message>
+        <message>
+            <source>Export React</source>
+            <translation>Экспорт React</translation>
+        </message>
+        <message>
+            <source>React component (*.jsx)</source>
+            <translation>Компонент React (*.jsx)</translation>
+        </message>
+        <message>
+            <source>Export QML</source>
+            <translation>Экспорт QML</translation>
+        </message>
+        <message>
+            <source>QML file (*.qml)</source>
+            <translation>Файл QML (*.qml)</translation>
+        </message>
+        <message>
+            <source>Choose an Image</source>
+            <translation>Выбрать изображение</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.jpeg *.gif *.webp *.svg)</source>
+            <translation>Изображения (*.png *.jpg *.jpeg *.gif *.webp *.svg)</translation>
+        </message>
+        <message>
+            <source>Custom: %1×%2</source>
+            <translation>Свой: %1×%2</translation>
+        </message>
+        <message>
+            <source>Add…</source>
+            <translation>Добавить…</translation>
+        </message>
+        <message>
+            <source>(nothing)</source>
+            <translation>(ничего)</translation>
+        </message>
+        <message>
+            <source>%1 (missing)</source>
+            <translation>%1 (нет)</translation>
         </message>
     </context>
     <context>

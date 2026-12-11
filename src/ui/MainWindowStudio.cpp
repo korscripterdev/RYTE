@@ -1,4 +1,4 @@
-// Studios: Code (the editor) and Designer (Pixel Studio, media, documents) inside one window.
+// Studios: Code (the editor), Dev (UI Designer) and Designer (Pixel Studio) inside one window.
 // Switching moves to that Studio's last tab; nothing is closed or reloaded, so every editor keeps
 // its state. The Studio follows the active tab.
 #include "ui/MainWindow.h"
@@ -20,13 +20,17 @@
 #include "office/slides/SlideEditor.h"
 #include "office/model3d/Scene3D.h"
 #include "media/video/VideoEditor.h"
+#include "studio/game/SceneEditor.h"
+#include "studio/flow/FlowEditor.h"
 #include "studio/pixel/PixelEditor.h"
 #include "studio/home/StudioHome.h"
+#include "studio/ui/UiDesigner.h"
 #include "studio/vector/VectorEditor.h"
 #include "ui/Toast.h"
 
 #include <QCoreApplication>
 #include <QDir>
+#include <QDesktopServices>
 #include <QProcess>
 #include <QFile>
 #include <QFileDialog>
@@ -38,6 +42,7 @@
 #include <QSplitter>
 #include <QTabWidget>
 #include <QToolButton>
+#include <QUrl>
 
 #include <functional>
 
@@ -50,6 +55,9 @@ QString MainWindow::studioOf(const EditorTab *tab)
 QString MainWindow::studioForFile(const QString &path)
 {
 	const QString suffix = QFileInfo(path).suffix().toLower();
+	if (suffix == QLatin1String("ryui") || suffix == QLatin1String("ryflow") || suffix == QLatin1String("ryscene")) {
+		return QStringLiteral("dev");
+	}
 	static const QStringList designer { QStringLiteral("rypix"), QStringLiteral("svg"), QStringLiteral("obj"), QStringLiteral("stl"), QStringLiteral("ply"), QStringLiteral("dxf"),
 		QStringLiteral("dwg"), QStringLiteral("gltf"), QStringLiteral("glb"), QStringLiteral("fbx"), QStringLiteral("ryscene3d"), QStringLiteral("docx"), QStringLiteral("doc"),
 		QStringLiteral("hwp"), QStringLiteral("hwpx"), QStringLiteral("odt"), QStringLiteral("rtf"), QStringLiteral("xlsx"), QStringLiteral("xls"), QStringLiteral("pptx"),
@@ -65,13 +73,15 @@ void MainWindow::buildStudioCommands(QMenu *view)
 	QMenu *studios = view->addMenu(tr("Studio"));
 	// Default keys; Keyboard Shortcuts changes them like any other command.
 	addCommand(studios, QT_TR_NOOP("Studio: Code Studio"), QKeySequence(tr("Ctrl+Alt+1")), [this] { switchStudio(QStringLiteral("code")); }, QStringLiteral("file-code"));
+	addCommand(studios, QT_TR_NOOP("Studio: Dev Studio"), QKeySequence(tr("Ctrl+Alt+2")), [this] { switchStudio(QStringLiteral("dev")); }, QStringLiteral("layout"));
 	addCommand(studios, QT_TR_NOOP("Studio: Designer Studio"), QKeySequence(tr("Ctrl+Alt+3")), [this] { switchStudio(QStringLiteral("designer")); }, QStringLiteral("palette"));
 	// Two Studios in this window: the other one's last tab (or its start page) in a group beside.
 	addCommand(studios, QT_TR_NOOP("Studio: Show Two Studios Side by Side…"), QKeySequence(), [this] {
 		const QString current = studioOf(currentTab());
 		QStringList names;
 		QStringList ids;
-		for (const auto &[id, label] : { std::pair { "code", QT_TR_NOOP("Code Studio") }, std::pair { "designer", QT_TR_NOOP("Designer Studio") } }) {
+		for (const auto &[id, label] : { std::pair { "code", QT_TR_NOOP("Code Studio") }, std::pair { "dev", QT_TR_NOOP("Dev Studio") },
+				 std::pair { "designer", QT_TR_NOOP("Designer Studio") } }) {
 			if (QString::fromLatin1(id) != current) {
 				names << tr(label);
 				ids << QString::fromLatin1(id);
@@ -84,14 +94,48 @@ void MainWindow::buildStudioCommands(QMenu *view)
 		}
 	}, QStringLiteral("split"));
 	// A Studio in its own window, beside this one (each window is an independent RYTE process).
-	addCommand(studios, QT_TR_NOOP("Studio: Open Designer Studio in New Window"), QKeySequence(), [this] {
-		QStringList args { QStringLiteral("--new-window"), QStringLiteral("--studio"), QStringLiteral("designer") };
-		if (!m_root.isEmpty()) {
-			args << (m_projectFile.isEmpty() ? m_root : m_projectFile);
-		}
-		QProcess::startDetached(QCoreApplication::applicationFilePath(), args);
-	}, QStringLiteral("split"));
+	for (const auto &[id, label] : { std::pair { "dev", QT_TR_NOOP("Studio: Open Dev Studio in New Window") },
+			 std::pair { "designer", QT_TR_NOOP("Studio: Open Designer Studio in New Window") } }) {
+		const QString studio = QString::fromLatin1(id);
+		addCommand(studios, label, QKeySequence(), [this, studio] {
+			QStringList args { QStringLiteral("--new-window"), QStringLiteral("--studio"), studio };
+			if (!m_root.isEmpty()) {
+				args << (m_projectFile.isEmpty() ? m_root : m_projectFile);
+			}
+			QProcess::startDetached(QCoreApplication::applicationFilePath(), args);
+		}, QStringLiteral("split"));
+	}
 	studios->addSeparator();
+	addCommand(studios, QT_TR_NOOP("Dev Studio: New UI Design"), QKeySequence(), [this] { addTab(wireUiDesigner(new UiDesigner(QString(), m_activeGroup))); },
+		QStringLiteral("layout"));
+	addCommand(studios, QT_TR_NOOP("Dev Studio: Open UI Design…"), QKeySequence(), [this] {
+		const QString path = QFileDialog::getOpenFileName(this, tr("Open UI Design"), m_root, tr("RYTE UI (*.ryui)"));
+		if (!path.isEmpty()) {
+			openFile(path);
+		}
+	}, QStringLiteral("folder-open"));
+	addCommand(studios, QT_TR_NOOP("Dev Studio: Export QML…"), QKeySequence(), [this] {
+		if (auto *designer = qobject_cast<UiDesigner *>(currentTab())) {
+			designer->exportQml();
+		} else {
+			notify(tr("Open a UI design first"), Toast::Warning);
+		}
+	}, QStringLiteral("file-code"));
+	addCommand(studios, QT_TR_NOOP("Dev Studio: New Flow"), QKeySequence(), [this] { addTab(new FlowEditor(QString(), m_activeGroup)); }, QStringLiteral("play"));
+	addCommand(studios, QT_TR_NOOP("Dev Studio: Export Flow as Python…"), QKeySequence(), [this] {
+		if (auto *flow = qobject_cast<FlowEditor *>(currentTab())) {
+			flow->exportPython();
+		} else {
+			notify(tr("Open a flow first"), Toast::Warning);
+		}
+	}, QStringLiteral("file-code"));
+	const auto onDesigner = [this](void (UiDesigner::*fn)()) {
+		if (auto *designer = qobject_cast<UiDesigner *>(currentTab())) {
+			(designer->*fn)();
+		} else {
+			notify(tr("Open a UI design first"), Toast::Warning);
+		}
+	};
 	// New files of every Studio editor: asks where, writes a starting file, opens it.
 	const auto newFile = [this](const QString &title, const QString &name, const QString &filter, const std::function<bool(const QString &, QString *)> &create) {
 		const QString path = QFileDialog::getSaveFileName(this, title, QDir(m_root.isEmpty() ? QDir::homePath() : m_root).filePath(name), filter);
@@ -139,7 +183,21 @@ void MainWindow::buildStudioCommands(QMenu *view)
 		}
 		openFile(project);
 	}, QStringLiteral("video"));
+	addCommand(studios, QT_TR_NOOP("Dev Studio: New Game Scene…"), QKeySequence(), [this, newFile] {
+		newFile(tr("New Game Scene"), tr("Level.ryscene"), tr("RYTE game scene (*.ryscene)"), &SceneEditor::createEmpty);
+	}, QStringLiteral("play"));
 	addCommand(studios, QT_TR_NOOP("Studio: Run Extension Tool…"), QKeySequence(), [this] { runStudioExtensionTool(); }, QStringLiteral("extensions"));
+	addCommand(studios, QT_TR_NOOP("Dev Studio: Run App"), QKeySequence(), [onDesigner] { onDesigner(&UiDesigner::runApp); }, QStringLiteral("play"));
+	addCommand(studios, QT_TR_NOOP("Dev Studio: App Window Settings…"), QKeySequence(), [onDesigner] { onDesigner(&UiDesigner::windowSettings); }, QStringLiteral("layout"));
+	addCommand(studios, QT_TR_NOOP("Dev Studio: Edit App Script…"), QKeySequence(), [onDesigner] { onDesigner(&UiDesigner::editAppScript); }, QStringLiteral("code-js"));
+	addCommand(studios, QT_TR_NOOP("Dev Studio: Edit Click Script of the Selection…"), QKeySequence(), [onDesigner] { onDesigner(&UiDesigner::editClickScript); }, QStringLiteral("code-js"));
+	addCommand(studios, QT_TR_NOOP("Dev Studio: Export React…"), QKeySequence(), [this] {
+		if (auto *designer = qobject_cast<UiDesigner *>(currentTab())) {
+			designer->exportReact();
+		} else {
+			notify(tr("Open a UI design first"), Toast::Warning);
+		}
+	}, QStringLiteral("file-code"));
 	// One click: a new file with a free name in the open folder (or Documents), opened at once.
 	const auto quickFile = [this](const QString &base, const QString &suffix, const std::function<bool(const QString &, QString *)> &create) -> QString {
 		const QString dir = m_root.isEmpty() ? QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) : m_root;
@@ -167,6 +225,12 @@ void MainWindow::buildStudioCommands(QMenu *view)
 			openVectorEditor(path);
 		}
 	}, QStringLiteral("pen"));
+	addCommand(studios, QT_TR_NOOP("Dev Studio: New Game Scene"), QKeySequence(), [this, quickFile] {
+		const QString path = quickFile(tr("Level"), QStringLiteral(".ryscene"), &SceneEditor::createEmpty);
+		if (!path.isEmpty()) {
+			openFile(path);
+		}
+	}, QStringLiteral("play"));
 	addCommand(studios, QT_TR_NOOP("Designer Studio: Edit SVG in Vector Editor…"), QKeySequence(), [this] {
 		QString path = currentTab() ? currentTab()->filePath() : QString();
 		if (!path.endsWith(QLatin1String(".svg"), Qt::CaseInsensitive)) {
@@ -261,6 +325,18 @@ void MainWindow::buildStudioCommands(QMenu *view)
 	}, QStringLiteral("image"));
 }
 
+EditorTab *MainWindow::wireUiDesigner(UiDesigner *designer)
+{
+	connect(designer, &UiDesigner::previewRequested, this, [this](const QString &html) {
+#ifdef RYTE_HAS_WEBENGINE
+		openBrowser(QUrl::fromLocalFile(html));
+#else
+		QDesktopServices::openUrl(QUrl::fromLocalFile(html));
+#endif
+	});
+	return designer;
+}
+
 void MainWindow::showStudioBeside(const QString &studio)
 {
 	QTabWidget *home = m_activeGroup;
@@ -283,7 +359,7 @@ void MainWindow::showStudioBeside(const QString &studio)
 		setActiveGroup(beside);
 		showWelcome();
 	} else {
-		auto *page = new StudioHome(beside);
+		auto *page = new StudioHome(studio == QLatin1String("dev") ? StudioHome::Dev : StudioHome::Designer, beside);
 		connect(page, &StudioHome::runCommand, this, &MainWindow::runCommandById);
 		addTab(page, true, beside);
 	}
@@ -297,13 +373,11 @@ void MainWindow::showStudioBeside(const QString &studio)
 
 void MainWindow::switchStudio(const QString &studio)
 {
-	if (studio != QLatin1String("code") && studio != QLatin1String("designer")) {
-		return; // e.g. "dev" from an old extension or command: that Studio is gone
-	}
 	// Already in this Studio: its start page, where its "New …" buttons are.
 	if (studio != QLatin1String("code") && currentTab() && studioOf(currentTab()) == studio && !qobject_cast<StudioHome *>(currentTab())) {
+		const StudioHome::Kind kind = studio == QLatin1String("dev") ? StudioHome::Dev : StudioHome::Designer;
 		for (EditorTab *tab : allTabs()) {
-			if (auto *home = qobject_cast<StudioHome *>(tab)) {
+			if (auto *home = qobject_cast<StudioHome *>(tab); home && home->kind() == kind) {
 				if (QTabWidget *g = groupOf(home)) {
 					setActiveGroup(g);
 					g->setCurrentWidget(home);
@@ -312,7 +386,7 @@ void MainWindow::switchStudio(const QString &studio)
 				return;
 			}
 		}
-		auto *home = new StudioHome(m_activeGroup);
+		auto *home = new StudioHome(kind, m_activeGroup);
 		connect(home, &StudioHome::runCommand, this, &MainWindow::runCommandById);
 		addTab(home);
 		updateStudioButtons();
@@ -341,7 +415,7 @@ void MainWindow::switchStudio(const QString &studio)
 	if (studio == QLatin1String("code")) {
 		showWelcome();
 	} else {
-		auto *home = new StudioHome(m_activeGroup);
+		auto *home = new StudioHome(studio == QLatin1String("dev") ? StudioHome::Dev : StudioHome::Designer, m_activeGroup);
 		connect(home, &StudioHome::runCommand, this, &MainWindow::runCommandById);
 		addTab(home);
 	}

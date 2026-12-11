@@ -1004,6 +1004,28 @@ Undo them anyway?</source>
             <translation>답 없음</translation>
         </message>
         <message>
+            <source>AI wants to change the screen</source>
+            <translation>AI가 화면을 변경하려고 합니다</translation>
+        </message>
+        <message>
+            <source>Apply these changes?
+
+• %1</source>
+            <translation>이 변경 사항을 적용할까요?
+
+• %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1: applied %n change(s)</source>
+            <translation>
+                <numerusform>%1: 변경 %n개 적용함</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>UI design</source>
+            <translation>UI 디자인</translation>
+        </message>
+        <message>
             <source>AI wants to create a file</source>
             <translation>AI가 파일을 만들려 합니다</translation>
         </message>
@@ -1054,6 +1076,10 @@ Undo them anyway?</source>
         <message>
             <source>AI CHAT · DESIGNER STUDIO</source>
             <translation>AI 채팅 · 디자이너 스튜디오</translation>
+        </message>
+        <message>
+            <source>AI CHAT · DEV STUDIO</source>
+            <translation>AI 채팅 · DEV 스튜디오</translation>
         </message>
         <message>
             <source>Markdown (*.md)</source>
@@ -1232,6 +1258,14 @@ Undo them anyway?</source>
         <message>
             <source>The AI will %1 without asking you, including mistakes it makes. Changes can be undone from the Changes page, commands cannot. Allow all?</source>
             <translation>AI가 묻지 않고 %1을(를) 합니다. 실수도 그대로 실행됩니다. 파일 변경은 변경 페이지에서 되돌릴 수 있지만 명령은 되돌릴 수 없습니다. 모두 허용할까요?</translation>
+        </message>
+        <message>
+            <source>Change Studio editors</source>
+            <translation>스튜디오 편집기 바꾸기</translation>
+        </message>
+        <message>
+            <source>Read only</source>
+            <translation>읽기 전용</translation>
         </message>
         <message>
             <source>Permission Settings…</source>
@@ -1809,6 +1843,17 @@ Undo them anyway?</source>
         <message>
             <source>API Workbench</source>
             <translation>API 작업대</translation>
+        </message>
+    </context>
+    <context>
+        <name>AppRunner</name>
+        <message>
+            <source>The screen "%1" could not be opened</source>
+            <translation>화면 "%1"을(를) 열 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Script error in %1: %2</source>
+            <translation>%1의 스크립트 오류: %2</translation>
         </message>
     </context>
     <context>
@@ -4276,10 +4321,6 @@ Macros: %8</source>
             <translation>창을 닫았습니다</translation>
         </message>
         <message>
-            <source>Switch to the CODE or DESIGNER studio</source>
-            <translation>CODE, DESIGNER 스튜디오로 전환합니다</translation>
-        </message>
-        <message>
             <source>Open a folder as the workspace, or a file in an editor</source>
             <translation>폴더를 작업 영역으로 열거나 파일을 편집기에서 엽니다</translation>
         </message>
@@ -4398,6 +4439,10 @@ Macros: %8</source>
         <message>
             <source>Rest the command pointer where it is (shows the tooltip)</source>
             <translation>명령 포인터를 그 자리에 둡니다(도움말 풍선 표시)</translation>
+        </message>
+        <message>
+            <source>Switch to the CODE, DEV or DESIGNER studio</source>
+            <translation>CODE, DEV, DESIGNER 스튜디오로 전환</translation>
         </message>
         <message>
             <source>Print a setting's value, default and allowed values</source>
@@ -8276,6 +8321,14 @@ A program can change files and settings on this computer. Run only programs you 
             <translation>RYTE 프로젝트</translation>
         </message>
         <message>
+            <source>RYTE UI Design</source>
+            <translation>RYTE UI 디자인</translation>
+        </message>
+        <message>
+            <source>RYTE Flow</source>
+            <translation>RYTE 플로</translation>
+        </message>
+        <message>
             <source>Pixel Studio Picture</source>
             <translation>픽셀 스튜디오 그림</translation>
         </message>
@@ -8286,6 +8339,10 @@ A program can change files and settings on this computer. Run only programs you 
         <message>
             <source>RYTE Video Project</source>
             <translation>RYTE 동영상 프로젝트</translation>
+        </message>
+        <message>
+            <source>RYTE Game Scene</source>
+            <translation>RYTE 게임 씬</translation>
         </message>
         <message>
             <source>RYTE 3D Scene</source>
@@ -8508,6 +8565,231 @@ A program can change files and settings on this computer. Run only programs you 
         <message>
             <source>Self: %1 samples (%2)</source>
             <translation>자체: 샘플 %1개 (%2)</translation>
+        </message>
+    </context>
+    <context>
+        <name>FlowEditor</name>
+        <message>
+            <source>Start</source>
+            <translation>시작</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>출력</translation>
+        </message>
+        <message>
+            <source>Set Variable</source>
+            <translation>변수 설정</translation>
+        </message>
+        <message>
+            <source>If</source>
+            <translation>if</translation>
+        </message>
+        <message>
+            <source>While</source>
+            <translation>반복</translation>
+        </message>
+        <message>
+            <source>End</source>
+            <translation>끝</translation>
+        </message>
+        <message>
+            <source>then</source>
+            <translation>이면</translation>
+        </message>
+        <message>
+            <source>else</source>
+            <translation>아니면</translation>
+        </message>
+        <message>
+            <source>loop</source>
+            <translation>반복</translation>
+        </message>
+        <message>
+            <source>done</source>
+            <translation>완료</translation>
+        </message>
+        <message>
+            <source>Add a step; drag from a dot at its bottom to the step that follows</source>
+            <translation>단계를 추가합니다. 아래쪽 점에서 다음 단계로 드래그해 연결하세요</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>삭제</translation>
+        </message>
+        <message>
+            <source>Delete the selected step or arrow (Delete)</source>
+            <translation>선택한 단계나 화살표 삭제(Delete)</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>실행 취소</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>실행 취소 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>다시 실행</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>다시 실행 (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Run</source>
+            <translation>실행</translation>
+        </message>
+        <message>
+            <source>Run the program to the end or to a breakpoint (F5)</source>
+            <translation>끝이나 중단점까지 프로그램 실행(F5)</translation>
+        </message>
+        <message>
+            <source>Step</source>
+            <translation>단계</translation>
+        </message>
+        <message>
+            <source>Run one step (F10)</source>
+            <translation>한 단계 실행(F10)</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>중지</translation>
+        </message>
+        <message>
+            <source>Stop and start over (Shift+F5)</source>
+            <translation>멈추고 처음부터(Shift+F5)</translation>
+        </message>
+        <message>
+            <source>Breakpoint</source>
+            <translation>중단점</translation>
+        </message>
+        <message>
+            <source>Stop before the selected step (F9)</source>
+            <translation>선택한 단계 앞에서 멈춤(F9)</translation>
+        </message>
+        <message>
+            <source>Export Python…</source>
+            <translation>Python 내보내기…</translation>
+        </message>
+        <message>
+            <source>Save the program as a Python script</source>
+            <translation>프로그램을 Python 스크립트로 저장</translation>
+        </message>
+        <message>
+            <source>Blocks</source>
+            <translation>블록</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>변수</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>값</translation>
+        </message>
+        <message>
+            <source>What the program prints appears here.</source>
+            <translation>프로그램이 출력하는 내용이 여기에 나옵니다.</translation>
+        </message>
+        <message>
+            <source>Untitled Flow</source>
+            <translation>제목 없는 흐름</translation>
+        </message>
+        <message>
+            <source>Select and press Delete to remove this arrow</source>
+            <translation>선택하고 Delete를 누르면 이 화살표가 지워집니다</translation>
+        </message>
+        <message>
+            <source>Select a step to edit it.</source>
+            <translation>편집할 단계를 고르세요.</translation>
+        </message>
+        <message>
+            <source>a name, like total</source>
+            <translation>이름, 예: total</translation>
+        </message>
+        <message>
+            <source>an expression, like x + 1 or 'Hello ' + name</source>
+            <translation>식, 예: x + 1 또는 'Hello ' + name</translation>
+        </message>
+        <message>
+            <source>Condition</source>
+            <translation>조건</translation>
+        </message>
+        <message>
+            <source>The program starts here.</source>
+            <translation>프로그램이 여기서 시작합니다.</translation>
+        </message>
+        <message>
+            <source>The program stops here.</source>
+            <translation>프로그램이 여기서 끝납니다.</translation>
+        </message>
+        <message>
+            <source>Expressions are Python: numbers, 'text', True/False, variables, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</source>
+            <translation>식은 Python 문법입니다: 숫자, 'text', True/False, 변수, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</translation>
+        </message>
+        <message>
+            <source>This flow has no block shape: %1</source>
+            <translation>이 흐름은 블록 모양이 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>Add steps after Start to build the program.</source>
+            <translation>시작 뒤에 단계를 추가해 프로그램을 만드세요.</translation>
+        </message>
+        <message>
+            <source>Error: %1</source>
+            <translation>오류: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Stopped by an error after %n step(s)</source>
+            <translation>
+                <numerusform>%n단계 후 오류로 멈춤</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>Finished in %n step(s)</source>
+            <translation>
+                <numerusform>%n단계 만에 끝남</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>Paused before the highlighted step (%n step(s) so far)</source>
+            <translation>
+                <numerusform>강조된 단계 앞에서 멈춤(지금까지 %n단계)</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Flow</source>
+            <translation>흐름</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1을(를) 열지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>Save Flow</source>
+            <translation>흐름 저장</translation>
+        </message>
+        <message>
+            <source>RYTE Flow (*.ryflow)</source>
+            <translation>RYTE 흐름 (*.ryflow)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>%1을(를) 저장하지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>Export Python</source>
+            <translation>Python 내보내기</translation>
+        </message>
+        <message>
+            <source>This flow can't be written as Python: %1</source>
+            <translation>이 흐름은 Python으로 쓸 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>Python script (*.py)</source>
+            <translation>Python 스크립트 (*.py)</translation>
         </message>
     </context>
     <context>
@@ -8773,6 +9055,41 @@ A program can change files and settings on this computer. Run only programs you 
         <message>
             <source>F: library function, recognized by a signature</source>
             <translation>F: 시그니처로 알아낸 라이브러리 함수</translation>
+        </message>
+    </context>
+    <context>
+        <name>GameRuntime</name>
+        <message>
+            <source>The scene is not valid JSON</source>
+            <translation>장면이 올바른 JSON이 아닙니다</translation>
+        </message>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>이 빌드에는 게임 엔진 런타임이 없습니다</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no JavaScript engine (Qt QML), so games cannot run</source>
+            <translation>이 RYTE 빌드에는 JavaScript 엔진(Qt QML)이 없어 게임을 실행할 수 없습니다</translation>
+        </message>
+        <message>
+            <source>No sound "%1"</source>
+            <translation>사운드 "%1"이(가) 없습니다</translation>
+        </message>
+        <message>
+            <source>Music "%1": %2</source>
+            <translation>음악 "%1": %2</translation>
+        </message>
+        <message>
+            <source>Playing music "%1"</source>
+            <translation>음악 "%1" 재생 중</translation>
+        </message>
+        <message>
+            <source>The saved game is larger than 1 MB and was not saved</source>
+            <translation>저장할 게임이 1MB보다 커서 저장하지 않았습니다</translation>
+        </message>
+        <message>
+            <source>Could not save the game: %1</source>
+            <translation>게임을 저장할 수 없습니다: %1</translation>
         </message>
     </context>
     <context>
@@ -11461,6 +11778,10 @@ Code: %3</source>
         <message>
             <source>%1 (Workspace)</source>
             <translation>%1(작업 영역)</translation>
+        </message>
+        <message>
+            <source>Dev</source>
+            <translation>Dev</translation>
         </message>
         <message>
             <source>%1 Studio · click again for its start page</source>
@@ -18903,6 +19224,14 @@ Max: %4</source>
             <translation>Ctrl+Alt+1</translation>
         </message>
         <message>
+            <source>Studio: Dev Studio</source>
+            <translation>Studio: Dev Studio</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+2</source>
+            <translation>Ctrl+Alt+2</translation>
+        </message>
+        <message>
             <source>Studio: Designer Studio</source>
             <translation>Studio: Designer Studio</translation>
         </message>
@@ -18919,6 +19248,10 @@ Max: %4</source>
             <translation>Code Studio</translation>
         </message>
         <message>
+            <source>Dev Studio</source>
+            <translation>Dev Studio</translation>
+        </message>
+        <message>
             <source>Designer Studio</source>
             <translation>Designer Studio</translation>
         </message>
@@ -18931,8 +19264,84 @@ Max: %4</source>
             <translation>이 Studio 옆에 표시:</translation>
         </message>
         <message>
+            <source>Studio: Open Dev Studio in New Window</source>
+            <translation>Studio: 새 창에서 Dev Studio 열기</translation>
+        </message>
+        <message>
             <source>Studio: Open Designer Studio in New Window</source>
             <translation>Studio: 새 창에서 Designer Studio 열기</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New UI Design</source>
+            <translation>Dev Studio: 새 UI 디자인</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Open UI Design…</source>
+            <translation>Dev Studio: UI 디자인 열기…</translation>
+        </message>
+        <message>
+            <source>Open UI Design</source>
+            <translation>UI 디자인 열기</translation>
+        </message>
+        <message>
+            <source>RYTE UI (*.ryui)</source>
+            <translation>RYTE UI (*.ryui)</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export QML…</source>
+            <translation>Dev Studio: QML 내보내기…</translation>
+        </message>
+        <message>
+            <source>Open a UI design first</source>
+            <translation>먼저 UI 디자인을 여세요</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Flow</source>
+            <translation>Dev Studio: 새 흐름</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export Flow as Python…</source>
+            <translation>Dev Studio: 흐름을 Python으로 내보내기…</translation>
+        </message>
+        <message>
+            <source>Open a flow first</source>
+            <translation>먼저 흐름을 여세요</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Game Scene…</source>
+            <translation>Dev Studio: 새 게임 씬…</translation>
+        </message>
+        <message>
+            <source>New Game Scene</source>
+            <translation>새 게임 씬</translation>
+        </message>
+        <message>
+            <source>Level.ryscene</source>
+            <translation>레벨.ryscene</translation>
+        </message>
+        <message>
+            <source>RYTE game scene (*.ryscene)</source>
+            <translation>RYTE 게임 씬 (*.ryscene)</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Run App</source>
+            <translation>Dev Studio: 앱 실행</translation>
+        </message>
+        <message>
+            <source>Dev Studio: App Window Settings…</source>
+            <translation>Dev Studio: 앱 창 설정…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Edit App Script…</source>
+            <translation>Dev Studio: 앱 스크립트 편집…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Edit Click Script of the Selection…</source>
+            <translation>Dev Studio: 선택 요소의 클릭 스크립트 편집…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export React…</source>
+            <translation>Dev Studio: React 내보내기…</translation>
         </message>
         <message>
             <source>Designer Studio: New Vector Drawing</source>
@@ -18941,6 +19350,14 @@ Max: %4</source>
         <message>
             <source>Drawing</source>
             <translation>그림</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Game Scene</source>
+            <translation>Dev Studio: 새 게임 씬</translation>
+        </message>
+        <message>
+            <source>Level</source>
+            <translation>레벨</translation>
         </message>
         <message>
             <source>Designer Studio: Edit SVG in Vector Editor…</source>
@@ -24356,6 +24773,1118 @@ Fewer than the instruction's %n byte(s): the rest become NOPs.</source>
         </message>
     </context>
     <context>
+        <name>SceneEditor</name>
+        <message>
+            <source>Properties</source>
+            <translation>속성</translation>
+        </message>
+        <message>
+            <source>When / do</source>
+            <translation>조건 / 실행</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>세부 정보</translation>
+        </message>
+        <message>
+            <source>+ Event</source>
+            <translation>+ 이벤트</translation>
+        </message>
+        <message>
+            <source>+ Action</source>
+            <translation>+ 동작</translation>
+        </message>
+        <message>
+            <source>● Breakpoint</source>
+            <translation>● 중단점</translation>
+        </message>
+        <message>
+            <source>Pause the game when the selected event runs (also while playing)</source>
+            <translation>선택한 이벤트가 실행되면 게임을 일시정지합니다(실행 중에도 됨)</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>삭제</translation>
+        </message>
+        <message>
+            <source>Events</source>
+            <translation>이벤트</translation>
+        </message>
+        <message>
+            <source>// JavaScript for this object:
+// function onStart(self, game) { }
+// function onUpdate(self, game, dt) { self.x += 50 * dt; }
+// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
+// function onKey(self, key, game) { }
+// function onClick(self, game) { }</source>
+            <translation>// 이 개체의 JavaScript:
+// function onStart(self, game) { }
+// function onUpdate(self, game, dt) { self.x += 50 * dt; }
+// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
+// function onKey(self, key, game) { }
+// function onClick(self, game) { }</translation>
+        </message>
+        <message>
+            <source>Script</source>
+            <translation>스크립트</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>값</translation>
+        </message>
+        <message>
+            <source>While the game plays: its variables and the selected object's position and speed</source>
+            <translation>게임 실행 중: 변수와 선택한 개체의 위치·속도</translation>
+        </message>
+        <message>
+            <source>Watch</source>
+            <translation>감시</translation>
+        </message>
+        <message>
+            <source>Delete Event</source>
+            <translation>이벤트 삭제</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1을(를) 열지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>The scene was made by a newer RYTE</source>
+            <translation>더 새로운 RYTE에서 만든 장면입니다</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no JavaScript engine (Qt QML): scenes can be edited as data but not shown or played.</source>
+            <translation>이 RYTE 빌드에는 JavaScript 엔진(Qt QML)이 없습니다: 장면을 데이터로 편집할 수는 있지만 표시하거나 실행할 수는 없습니다.</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>저장</translation>
+        </message>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>이 빌드에는 게임 엔진 런타임이 없습니다</translation>
+        </message>
+        <message>
+            <source>Could not read the asset %1</source>
+            <translation>에셋 %1을(를) 읽을 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Export HTML5 Game</source>
+            <translation>HTML5 게임 내보내기</translation>
+        </message>
+        <message>
+            <source>Web page (*.html)</source>
+            <translation>웹 페이지 (*.html)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>내보내기</translation>
+        </message>
+        <message>
+            <source>Exported %1: open it in any browser</source>
+            <translation>%1 내보냄: 아무 브라우저에서나 여세요</translation>
+        </message>
+        <message>
+            <source>Object</source>
+            <translation>object</translation>
+        </message>
+        <message>
+            <source>Pick an object in the scene or the list.
+Add puts new ones in; Play Game tries it.</source>
+            <translation>장면이나 목록에서 개체를 고르세요.
+더하기로 새 개체를 넣고, 게임 실행으로 시험해 봅니다.</translation>
+        </message>
+        <message>
+            <source>Property</source>
+            <translation>속성</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>이름</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>회전</translation>
+        </message>
+        <message>
+            <source>Scale X</source>
+            <translation>X 배율</translation>
+        </message>
+        <message>
+            <source>Scale Y</source>
+            <translation>Y 배율</translation>
+        </message>
+        <message>
+            <source>Layer (draw order)</source>
+            <translation>레이어 (그리기 순서)</translation>
+        </message>
+        <message>
+            <source>Visible</source>
+            <translation>표시</translation>
+        </message>
+        <message>
+            <source>Fixed on screen (HUD)</source>
+            <translation>화면에 고정 (HUD)</translation>
+        </message>
+        <message>
+            <source>player, enemy…</source>
+            <translation>player, enemy…</translation>
+        </message>
+        <message>
+            <source>Tags</source>
+            <translation>태그</translation>
+        </message>
+        <message>
+            <source>Add Component</source>
+            <translation>컴포넌트 추가</translation>
+        </message>
+        <message>
+            <source>Remove Component</source>
+            <translation>컴포넌트 제거</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>제거</translation>
+        </message>
+        <message>
+            <source>Remove Behaviour</source>
+            <translation>비헤이비어 제거</translation>
+        </message>
+        <message>
+            <source>Behaviour</source>
+            <translation>비헤이비어</translation>
+        </message>
+        <message>
+            <source>if %1</source>
+            <translation>조건 %1</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>이동</translation>
+        </message>
+        <message>
+            <source>Box</source>
+            <translation>상자</translation>
+        </message>
+        <message>
+            <source>Ball</source>
+            <translation>공</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>텍스트</translation>
+        </message>
+        <message>
+            <source>Hello</source>
+            <translation>안녕하세요</translation>
+        </message>
+        <message>
+            <source>Sprite</source>
+            <translation>스프라이트</translation>
+        </message>
+        <message>
+            <source>Import a picture under Assets, then choose it in the sprite's Picture box</source>
+            <translation>에셋에서 그림을 가져온 뒤 스프라이트의 그림 상자에서 고르세요</translation>
+        </message>
+        <message>
+            <source>Player</source>
+            <translation>플레이어</translation>
+        </message>
+        <message>
+            <source>Platform</source>
+            <translation>플랫폼</translation>
+        </message>
+        <message>
+            <source>Coin</source>
+            <translation>코인</translation>
+        </message>
+        <message>
+            <source>Enemy</source>
+            <translation>적</translation>
+        </message>
+        <message>
+            <source>Score</source>
+            <translation>점수</translation>
+        </message>
+        <message>
+            <source>Add %1</source>
+            <translation>%1 추가</translation>
+        </message>
+        <message>
+            <source>Select an object first</source>
+            <translation>먼저 개체를 선택하세요</translation>
+        </message>
+        <message>
+            <source>Add Behaviour</source>
+            <translation>비헤이비어 추가</translation>
+        </message>
+        <message>
+            <source>New Event</source>
+            <translation>새 이벤트</translation>
+        </message>
+        <message>
+            <source>Key (a, ArrowLeft, Space = " "), tag, or seconds</source>
+            <translation>키 (a, ArrowLeft, Space = " "), 태그 또는 초</translation>
+        </message>
+        <message>
+            <source>Optional: score &gt;= 10 &amp;&amp; self.y &gt; 300</source>
+            <translation>선택: score &gt;= 10 &amp;&amp; self.y &gt; 300</translation>
+        </message>
+        <message>
+            <source>Functions: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin and cos (degrees), atan2(y, x), distance(x1, y1, x2, y2), count("tag")</source>
+            <translation>함수: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin과 cos(도 단위), atan2(y, x), distance(x1, y1, x2, y2), count("태그")</translation>
+        </message>
+        <message>
+            <source>When</source>
+            <translation>when</translation>
+        </message>
+        <message>
+            <source>Which</source>
+            <translation>대상</translation>
+        </message>
+        <message>
+            <source>Only if</source>
+            <translation>조건</translation>
+        </message>
+        <message>
+            <source>Add Event</source>
+            <translation>이벤트 추가</translation>
+        </message>
+        <message>
+            <source>Choose an event first (or add one)</source>
+            <translation>먼저 이벤트를 고르세요 (또는 추가하세요)</translation>
+        </message>
+        <message>
+            <source>Add Action</source>
+            <translation>동작 추가</translation>
+        </message>
+        <message>
+            <source>Do</source>
+            <translation>실행</translation>
+        </message>
+        <message>
+            <source>Import Sound</source>
+            <translation>사운드 가져오기</translation>
+        </message>
+        <message>
+            <source>Import Picture</source>
+            <translation>그림 가져오기</translation>
+        </message>
+        <message>
+            <source>Sounds (*.wav *.ogg *.mp3)</source>
+            <translation>사운드 (*.wav *.ogg *.mp3)</translation>
+        </message>
+        <message>
+            <source>Pictures (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</source>
+            <translation>그림 (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>가져오기</translation>
+        </message>
+        <message>
+            <source>Could not copy %1</source>
+            <translation>%1을(를) 복사할 수 없습니다</translation>
+        </message>
+        <message>
+            <source>"%1" added; sprites and sounds can use it now</source>
+            <translation>"%1"을(를) 추가했습니다. 이제 스프라이트와 사운드에서 쓸 수 있습니다</translation>
+        </message>
+        <message>
+            <source>Games need RYTE built with Qt QML (the JavaScript engine)</source>
+            <translation>게임을 실행하려면 Qt QML(JavaScript 엔진)이 포함된 RYTE 빌드가 필요합니다</translation>
+        </message>
+        <message>
+            <source>● Playing — Esc or ■ stops</source>
+            <translation>● 플레이 중 — Esc 또는 ■로 중지</translation>
+        </message>
+        <message>
+            <source>Drag to move · right-drag pans · wheel zooms · ▶ plays</source>
+            <translation>드래그: 이동 · 오른쪽 드래그: 화면 이동 · 휠: 확대/축소 · ▶ 재생</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n object(s)</source>
+            <translation>
+                <numerusform>개체 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>재생</translation>
+        </message>
+        <message>
+            <source>Paused: F6 resumes, F10 steps one frame</source>
+            <translation>일시정지됨: F6 계속, F10 한 프레임 진행</translation>
+        </message>
+        <message>
+            <source>Playing</source>
+            <translation>실행 중</translation>
+        </message>
+        <message>
+            <source>Paused at frame %1</source>
+            <translation>%1 프레임에서 일시정지됨</translation>
+        </message>
+        <message>
+            <source>Stopped at a breakpoint: event %1 of %2. F6 resumes, F10 steps one frame</source>
+            <translation>중단점에서 멈춤: %2의 이벤트 %1. F6 계속, F10 한 프레임 진행</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>시간</translation>
+        </message>
+        <message>
+            <source>frame %1</source>
+            <translation>%1 프레임</translation>
+        </message>
+        <message>
+            <source>Variables</source>
+            <translation>변수</translation>
+        </message>
+        <message>
+            <source>Select an event in the Events list first</source>
+            <translation>먼저 이벤트 목록에서 이벤트를 선택하세요</translation>
+        </message>
+        <message>
+            <source>Breakpoint</source>
+            <translation>중단점</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>확장의 변경</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>저장 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export HTML5…</source>
+            <translation>HTML5 내보내기…</translation>
+        </message>
+        <message>
+            <source>A web page with the game, the engine and every asset in one file</source>
+            <translation>게임, 엔진, 모든 에셋이 한 파일에 담긴 웹 페이지</translation>
+        </message>
+        <message>
+            <source>Play Game</source>
+            <translation>게임 실행</translation>
+        </message>
+        <message>
+            <source>Run the game here (F5); Esc stops</source>
+            <translation>여기서 게임 실행 (F5), Esc로 중지</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>일시 중지</translation>
+        </message>
+        <message>
+            <source>Pause or resume the running game (F6)</source>
+            <translation>실행 중인 게임 일시정지 또는 계속(F6)</translation>
+        </message>
+        <message>
+            <source>Step Frame</source>
+            <translation>한 프레임 진행</translation>
+        </message>
+        <message>
+            <source>Run one frame (1/60 s) and pause (F10)</source>
+            <translation>한 프레임(1/60초) 실행 후 일시정지(F10)</translation>
+        </message>
+        <message>
+            <source>■ Stop</source>
+            <translation>■ 정지</translation>
+        </message>
+        <message>
+            <source>Stop and go back to editing</source>
+            <translation>멈추고 편집으로 돌아가기</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>더하기</translation>
+        </message>
+        <message>
+            <source>Objects to place in the scene</source>
+            <translation>장면에 놓을 개체</translation>
+        </message>
+        <message>
+            <source>Empty Object</source>
+            <translation>빈 개체</translation>
+        </message>
+        <message>
+            <source>Sprite (picture)</source>
+            <translation>스프라이트 (그림)</translation>
+        </message>
+        <message>
+            <source>Player (platformer)</source>
+            <translation>플레이어 (플랫포머)</translation>
+        </message>
+        <message>
+            <source>Player (top-down)</source>
+            <translation>플레이어 (탑다운)</translation>
+        </message>
+        <message>
+            <source>Platform (solid)</source>
+            <translation>플랫폼 (고체)</translation>
+        </message>
+        <message>
+            <source>Coin (collectible)</source>
+            <translation>코인 (수집 아이템)</translation>
+        </message>
+        <message>
+            <source>Enemy (follows the player)</source>
+            <translation>적 (플레이어를 따라옴)</translation>
+        </message>
+        <message>
+            <source>Score text (on screen)</source>
+            <translation>점수 텍스트 (화면에 표시)</translation>
+        </message>
+        <message>
+            <source>+ Behaviour</source>
+            <translation>+ 비헤이비어</translation>
+        </message>
+        <message>
+            <source>Ready-made movement and game rules for the selected object</source>
+            <translation>선택한 개체용 미리 만든 움직임과 게임 규칙</translation>
+        </message>
+        <message>
+            <source>Assets</source>
+            <translation>에셋</translation>
+        </message>
+        <message>
+            <source>Pictures and sounds the game uses (copied next to the scene)</source>
+            <translation>게임이 쓰는 그림과 사운드 (장면 옆에 복사됨)</translation>
+        </message>
+        <message>
+            <source>Import Picture…</source>
+            <translation>그림 가져오기…</translation>
+        </message>
+        <message>
+            <source>Import Sound…</source>
+            <translation>사운드 가져오기…</translation>
+        </message>
+        <message>
+            <source>Scene</source>
+            <translation>장면</translation>
+        </message>
+        <message>
+            <source>Size, gravity, variables, templates</source>
+            <translation>크기, 중력, 변수, 템플릿</translation>
+        </message>
+        <message>
+            <source>Scene Settings…</source>
+            <translation>장면 설정…</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>너비</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>높이</translation>
+        </message>
+        <message>
+            <source>Gravity</source>
+            <translation>중력</translation>
+        </message>
+        <message>
+            <source>Scene Settings</source>
+            <translation>장면 설정</translation>
+        </message>
+        <message>
+            <source>Background Colour…</source>
+            <translation>배경색…</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>배경</translation>
+        </message>
+        <message>
+            <source>Add Variable…</source>
+            <translation>변수 추가…</translation>
+        </message>
+        <message>
+            <source>Add Variable</source>
+            <translation>변수 추가</translation>
+        </message>
+        <message>
+            <source>Name (like score, lives)</source>
+            <translation>이름 (score, lives 등)</translation>
+        </message>
+        <message>
+            <source>Make Template from Selection</source>
+            <translation>선택 항목으로 템플릿 만들기</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>템플릿</translation>
+        </message>
+        <message>
+            <source>Template name (for spawning)</source>
+            <translation>템플릿 이름 (생성용)</translation>
+        </message>
+        <message>
+            <source>Template "%1" made: spawners and "Create from template" can use it</source>
+            <translation>템플릿 "%1"을(를) 만들었습니다: 생성기와 "템플릿으로 만들기"에서 쓸 수 있습니다</translation>
+        </message>
+        <message>
+            <source>Duplicate Selection</source>
+            <translation>선택 영역 복제</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>복제</translation>
+        </message>
+    </context>
+    <context>
+        <name>SceneParts</name>
+        <message>
+            <source>Shape</source>
+            <translation>모양</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>형식</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>너비</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>높이</translation>
+        </message>
+        <message>
+            <source>Radius</source>
+            <translation>반지름</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>색</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>개요</translation>
+        </message>
+        <message>
+            <source>Corner radius</source>
+            <translation>모서리 둥글기</translation>
+        </message>
+        <message>
+            <source>Sprite</source>
+            <translation>스프라이트</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>그림</translation>
+        </message>
+        <message>
+            <source>Mirror</source>
+            <translation>대칭</translation>
+        </message>
+        <message>
+            <source>Sheet columns</source>
+            <translation>시트 열 수</translation>
+        </message>
+        <message>
+            <source>Sheet rows</source>
+            <translation>시트 행 수</translation>
+        </message>
+        <message>
+            <source>Animation fps</source>
+            <translation>애니메이션 fps</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>애니메이션</translation>
+        </message>
+        <message>
+            <source>idle 0-3, run 4-9@12, jump 10-12 once</source>
+            <translation>idle 0-3, run 4-9@12, jump 10-12 once</translation>
+        </message>
+        <message>
+            <source>Start animation</source>
+            <translation>시작 애니메이션</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>텍스트</translation>
+        </message>
+        <message>
+            <source>Text ({score} shows a variable)</source>
+            <translation>텍스트 ({score}는 변수를 표시)</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>크기</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>정렬</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>굵게</translation>
+        </message>
+        <message>
+            <source>Physics body</source>
+            <translation>물리 바디</translation>
+        </message>
+        <message>
+            <source>Gravity</source>
+            <translation>중력</translation>
+        </message>
+        <message>
+            <source>Friction</source>
+            <translation>마찰</translation>
+        </message>
+        <message>
+            <source>Bounce</source>
+            <translation>튀어오름</translation>
+        </message>
+        <message>
+            <source>Air drag</source>
+            <translation>공기 저항</translation>
+        </message>
+        <message>
+            <source>Top speed</source>
+            <translation>최고 속도</translation>
+        </message>
+        <message>
+            <source>Collider</source>
+            <translation>충돌체</translation>
+        </message>
+        <message>
+            <source>Offset X</source>
+            <translation>X 오프셋</translation>
+        </message>
+        <message>
+            <source>Offset Y</source>
+            <translation>Y 오프셋</translation>
+        </message>
+        <message>
+            <source>Trigger (no push)</source>
+            <translation>트리거 (밀지 않음)</translation>
+        </message>
+        <message>
+            <source>Tilemap</source>
+            <translation>타일맵</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>지도</translation>
+        </message>
+        <message>
+            <source>rows split by |; . or space is empty</source>
+            <translation>줄은 |로 나눔, . 이나 빈칸은 비어 있음</translation>
+        </message>
+        <message>
+            <source>Tile size</source>
+            <translation>타일 크기</translation>
+        </message>
+        <message>
+            <source>Colours</source>
+            <translation>색</translation>
+        </message>
+        <message>
+            <source>#:#6b4f3a =:#2e8b57</source>
+            <translation>#:#6b4f3a =:#2e8b57</translation>
+        </message>
+        <message>
+            <source>Solid tiles</source>
+            <translation>막히는 타일</translation>
+        </message>
+        <message>
+            <source>characters that block, like #=</source>
+            <translation>막히는 글자, 예: #=</translation>
+        </message>
+        <message>
+            <source>Particles</source>
+            <translation>파티클</translation>
+        </message>
+        <message>
+            <source>Per second</source>
+            <translation>초당 개수</translation>
+        </message>
+        <message>
+            <source>Life (seconds)</source>
+            <translation>수명(초)</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>속도</translation>
+        </message>
+        <message>
+            <source>Direction (degrees, -90 = up)</source>
+            <translation>방향(도, -90 = 위)</translation>
+        </message>
+        <message>
+            <source>Spread (degrees)</source>
+            <translation>퍼짐(도)</translation>
+        </message>
+        <message>
+            <source>Fade out</source>
+            <translation>페이드 아웃</translation>
+        </message>
+        <message>
+            <source>Emit all the time</source>
+            <translation>계속 내보내기</translation>
+        </message>
+        <message>
+            <source>Camera</source>
+            <translation>카메라</translation>
+        </message>
+        <message>
+            <source>Follow this</source>
+            <translation>이 개체 따라가기</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>확대/축소</translation>
+        </message>
+        <message>
+            <source>Smoothing</source>
+            <translation>부드럽게 따라가기</translation>
+        </message>
+        <message>
+            <source>Platformer (arrows / A D, jump with ↑ or Space)</source>
+            <translation>플랫포머 (화살표 / A D, ↑ 또는 Space로 점프)</translation>
+        </message>
+        <message>
+            <source>Jump</source>
+            <translation>점프</translation>
+        </message>
+        <message>
+            <source>Top-down movement (arrows / WASD)</source>
+            <translation>탑다운 이동 (화살표 / WASD)</translation>
+        </message>
+        <message>
+            <source>Turn to face</source>
+            <translation>이동 방향 보기</translation>
+        </message>
+        <message>
+            <source>Follow another</source>
+            <translation>다른 개체 따라가기</translation>
+        </message>
+        <message>
+            <source>Target name</source>
+            <translation>대상 이름</translation>
+        </message>
+        <message>
+            <source>Stop at</source>
+            <translation>멈추는 위치</translation>
+        </message>
+        <message>
+            <source>Spin</source>
+            <translation>회전</translation>
+        </message>
+        <message>
+            <source>Degrees per second</source>
+            <translation>초당 각도</translation>
+        </message>
+        <message>
+            <source>Move steadily</source>
+            <translation>일정하게 이동</translation>
+        </message>
+        <message>
+            <source>X speed</source>
+            <translation>X 속도</translation>
+        </message>
+        <message>
+            <source>Y speed</source>
+            <translation>Y 속도</translation>
+        </message>
+        <message>
+            <source>Collectible</source>
+            <translation>수집 아이템</translation>
+        </message>
+        <message>
+            <source>Adds</source>
+            <translation>더하는 양</translation>
+        </message>
+        <message>
+            <source>To variable</source>
+            <translation>더하는 변수</translation>
+        </message>
+        <message>
+            <source>Collected by tag</source>
+            <translation>수집하는 태그</translation>
+        </message>
+        <message>
+            <source>Sound</source>
+            <translation>소리</translation>
+        </message>
+        <message>
+            <source>Hurts on touch</source>
+            <translation>닿으면 피해</translation>
+        </message>
+        <message>
+            <source>Takes</source>
+            <translation>빼는 양</translation>
+        </message>
+        <message>
+            <source>From variable</source>
+            <translation>빼는 변수</translation>
+        </message>
+        <message>
+            <source>Hurts tag</source>
+            <translation>피해를 주는 태그</translation>
+        </message>
+        <message>
+            <source>Spawner</source>
+            <translation>생성기</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>템플릿</translation>
+        </message>
+        <message>
+            <source>Every (seconds)</source>
+            <translation>간격 (초)</translation>
+        </message>
+        <message>
+            <source>Wrap around the screen</source>
+            <translation>화면 반대편으로 넘어가기</translation>
+        </message>
+        <message>
+            <source>Remove when off screen</source>
+            <translation>화면 밖이면 제거</translation>
+        </message>
+        <message>
+            <source>Margin</source>
+            <translation>여유</translation>
+        </message>
+        <message>
+            <source>Blink</source>
+            <translation>깜박임</translation>
+        </message>
+        <message>
+            <source>Times per second</source>
+            <translation>초당 횟수</translation>
+        </message>
+        <message>
+            <source>Target (empty = self, other, or a name)</source>
+            <translation>대상 (비우면 자기 자신, other 또는 이름)</translation>
+        </message>
+        <message>
+            <source>Set variable</source>
+            <translation>변수 설정</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>변수</translation>
+        </message>
+        <message>
+            <source>Value (expression)</source>
+            <translation>값 (식)</translation>
+        </message>
+        <message>
+            <source>Add to variable</source>
+            <translation>변수에 더하기</translation>
+        </message>
+        <message>
+            <source>Amount (expression)</source>
+            <translation>양 (식)</translation>
+        </message>
+        <message>
+            <source>Move by</source>
+            <translation>이만큼 이동</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Move to</source>
+            <translation>위치로 이동</translation>
+        </message>
+        <message>
+            <source>Set speed</source>
+            <translation>속도 설정</translation>
+        </message>
+        <message>
+            <source>Push</source>
+            <translation>푸시</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>회전</translation>
+        </message>
+        <message>
+            <source>Degrees</source>
+            <translation>각도</translation>
+        </message>
+        <message>
+            <source>Create from template</source>
+            <translation>템플릿으로 만들기</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>제거</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>보기</translation>
+        </message>
+        <message>
+            <source>Hide</source>
+            <translation>숨기기</translation>
+        </message>
+        <message>
+            <source>Set text</source>
+            <translation>텍스트 설정</translation>
+        </message>
+        <message>
+            <source>Text ({score} for variables)</source>
+            <translation>텍스트 (변수는 {score})</translation>
+        </message>
+        <message>
+            <source>Play music</source>
+            <translation>음악 재생</translation>
+        </message>
+        <message>
+            <source>Volume (0-1)</source>
+            <translation>음량(0-1)</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>반복</translation>
+        </message>
+        <message>
+            <source>Stop music</source>
+            <translation>음악 정지</translation>
+        </message>
+        <message>
+            <source>Set music volume</source>
+            <translation>음악 음량 설정</translation>
+        </message>
+        <message>
+            <source>Burst of particles</source>
+            <translation>파티클 터뜨리기</translation>
+        </message>
+        <message>
+            <source>How many</source>
+            <translation>개수</translation>
+        </message>
+        <message>
+            <source>Animate a value (tween)</source>
+            <translation>값을 부드럽게 바꾸기(트윈)</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>값</translation>
+        </message>
+        <message>
+            <source>To (expression)</source>
+            <translation>목표 값(식)</translation>
+        </message>
+        <message>
+            <source>Add to the current value</source>
+            <translation>지금 값에 더하기</translation>
+        </message>
+        <message>
+            <source>Seconds</source>
+            <translation>초</translation>
+        </message>
+        <message>
+            <source>Easing</source>
+            <translation>이징</translation>
+        </message>
+        <message>
+            <source>Play animation</source>
+            <translation>애니메이션 재생</translation>
+        </message>
+        <message>
+            <source>Animation name</source>
+            <translation>애니메이션 이름</translation>
+        </message>
+        <message>
+            <source>Play sound</source>
+            <translation>소리 재생</translation>
+        </message>
+        <message>
+            <source>Go to scene</source>
+            <translation>장면으로 이동</translation>
+        </message>
+        <message>
+            <source>Scene file name</source>
+            <translation>장면 파일 이름</translation>
+        </message>
+        <message>
+            <source>Restart the scene</source>
+            <translation>장면 다시 시작</translation>
+        </message>
+        <message>
+            <source>Shake the screen</source>
+            <translation>화면 흔들기</translation>
+        </message>
+        <message>
+            <source>Strength (pixels)</source>
+            <translation>세기(픽셀)</translation>
+        </message>
+        <message>
+            <source>Set game speed</source>
+            <translation>게임 속도 설정</translation>
+        </message>
+        <message>
+            <source>Speed (1 = normal, 0.3 = slow motion, 0 = pause)</source>
+            <translation>속도(1 = 보통, 0.3 = 슬로모션, 0 = 일시정지)</translation>
+        </message>
+        <message>
+            <source>Save the game (variables)</source>
+            <translation>게임 저장(변수)</translation>
+        </message>
+        <message>
+            <source>Load the saved game</source>
+            <translation>저장한 게임 불러오기</translation>
+        </message>
+        <message>
+            <source>Log a message</source>
+            <translation>메시지 기록</translation>
+        </message>
+        <message>
+            <source>When the game starts</source>
+            <translation>게임이 시작할 때</translation>
+        </message>
+        <message>
+            <source>Every frame</source>
+            <translation>매 프레임</translation>
+        </message>
+        <message>
+            <source>When a key is pressed</source>
+            <translation>키를 눌렀을 때</translation>
+        </message>
+        <message>
+            <source>While a key is held</source>
+            <translation>키를 누르고 있는 동안</translation>
+        </message>
+        <message>
+            <source>When it touches (tag or name)</source>
+            <translation>닿았을 때 (태그 또는 이름)</translation>
+        </message>
+        <message>
+            <source>When clicked</source>
+            <translation>클릭했을 때</translation>
+        </message>
+        <message>
+            <source>Every N seconds</source>
+            <translation>N초마다</translation>
+        </message>
+    </context>
+    <context>
         <name>ScreenRecorder</name>
         <message>
             <source>Recording needs ffmpeg to make the GIF or video. Install it (brew install ffmpeg, winget install ffmpeg, or your package manager).</source>
@@ -25639,6 +27168,18 @@ Fewer than the instruction's %n byte(s): the rest become NOPs.</source>
             <translation>Ctrl/Cmd+클릭으로 심볼의 정의로 이동합니다.</translation>
         </message>
         <message>
+            <source>Permission: Change Studio Editors</source>
+            <translation>권한: 스튜디오 편집기 변경</translation>
+        </message>
+        <message>
+            <source>What the AI chat may do to the open game scene, UI design, picture, document or other Studio editor. Read only: it can look but not change anything. Ask every time: you see each change before it is applied. Allow all: changes are applied at once; each one is still a single undo step in the editor.</source>
+            <translation>AI 채팅이 열린 게임 씬, UI 디자인, 그림, 문서 등 스튜디오 편집기에 할 수 있는 일입니다. 읽기 전용: 볼 수만 있고 아무것도 바꿀 수 없습니다. 매번 묻기: 변경마다 적용 전에 보여 줍니다. 모두 허용: 바로 적용하며, 각 변경은 편집기에서 여전히 한 번에 되돌릴 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Read only</source>
+            <translation>읽기 전용</translation>
+        </message>
+        <message>
             <source>Editor: Minimap &amp; Scrolling</source>
             <translation>에디터: 미니맵 및 스크롤</translation>
         </message>
@@ -26173,6 +27714,10 @@ Fewer than the instruction's %n byte(s): the rest become NOPs.</source>
         <message>
             <source>Workbench</source>
             <translation>워크벤치</translation>
+        </message>
+        <message>
+            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio, and a UI design or flow to the Dev Studio. Off: everything opens in the Code Studio.</source>
+            <translation>그림, 글꼴, 소리, 영상, 3D 모델, 도면을 열면 Designer Studio로, UI 디자인이나 흐름을 열면 Dev Studio로 바뀝니다. 끄면 모두 Code Studio에서 열립니다.</translation>
         </message>
         <message>
             <source>New untitled file</source>
@@ -27305,10 +28850,6 @@ Fewer than the instruction's %n byte(s): the rest become NOPs.</source>
         <message>
             <source>Studio Follows the File</source>
             <translation>파일에 따라 Studio 전환</translation>
-        </message>
-        <message>
-            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio. Off: everything opens in the Code Studio.</source>
-            <translation>그림, 글꼴, 소리, 영상, 3D 모델, 도면을 열면 Designer Studio로 바뀝니다. 끄면 모두 Code Studio에서 열립니다.</translation>
         </message>
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
@@ -32564,8 +34105,28 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
     <context>
         <name>StudioHome</name>
         <message>
+            <source>Build screens visually and draw programs as flows that run here and export to Python.</source>
+            <translation>화면을 눈으로 보며 만들고, 프로그램을 흐름으로 그려 여기서 실행하고 Python으로 내보냅니다.</translation>
+        </message>
+        <message>
             <source>Pixel art and painting, sound and video trimming; 3D models (.obj, .stl, .ply), CAD drawings (.dxf) and documents (.docx, .hwp, .hwpx, .xlsx, .pptx) open for viewing and export.</source>
             <translation>픽셀 아트와 그리기, 소리·영상 자르기. 3D 모델(.obj, .stl, .ply), CAD 도면(.dxf), 문서(.docx, .hwp, .hwpx, .xlsx, .pptx)를 열어 보고 내보낼 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>New UI Design</source>
+            <translation>새 UI 디자인</translation>
+        </message>
+        <message>
+            <source>Open UI Design (.ryui)…</source>
+            <translation>UI 디자인 열기 (.ryui)…</translation>
+        </message>
+        <message>
+            <source>New Flow (visual program)</source>
+            <translation>새 흐름(시각적 프로그램)</translation>
+        </message>
+        <message>
+            <source>New Game Scene</source>
+            <translation>새 게임 씬</translation>
         </message>
         <message>
             <source>New Pixel Art</source>
@@ -32594,6 +34155,10 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         <message>
             <source>Designer Studio</source>
             <translation>Designer Studio</translation>
+        </message>
+        <message>
+            <source>Dev Studio</source>
+            <translation>Dev Studio</translation>
         </message>
     </context>
     <context>
@@ -33952,6 +35517,541 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         <message>
             <source>PNG image (*.png)</source>
             <translation>PNG 이미지 (*.png)</translation>
+        </message>
+    </context>
+    <context>
+        <name>UiDesigner</name>
+        <message>
+            <source>+ Text</source>
+            <translation>+ 텍스트</translation>
+        </message>
+        <message>
+            <source>+ Button</source>
+            <translation>+ 버튼</translation>
+        </message>
+        <message>
+            <source>+ Box</source>
+            <translation>+ 박스</translation>
+        </message>
+        <message>
+            <source>+ Input</source>
+            <translation>+ 입력창</translation>
+        </message>
+        <message>
+            <source>+ Image…</source>
+            <translation>+ 이미지…</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>복제</translation>
+        </message>
+        <message>
+            <source>Copy the selected element (Ctrl+D)</source>
+            <translation>선택한 요소 복제 (Ctrl+D)</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>삭제</translation>
+        </message>
+        <message>
+            <source>Delete the selected element (Delete)</source>
+            <translation>선택한 요소 삭제 (Delete)</translation>
+        </message>
+        <message>
+            <source>To Front</source>
+            <translation>맨 앞으로</translation>
+        </message>
+        <message>
+            <source>Bring to front</source>
+            <translation>맨 앞으로</translation>
+        </message>
+        <message>
+            <source>To Back</source>
+            <translation>맨 뒤로</translation>
+        </message>
+        <message>
+            <source>Send to back</source>
+            <translation>맨 뒤로</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>실행 취소</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>실행 취소 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>다시 실행</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>다시 실행 (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Desktop 1280×800</source>
+            <translation>데스크톱 1280×800</translation>
+        </message>
+        <message>
+            <source>Window 800×600</source>
+            <translation>창 800×600</translation>
+        </message>
+        <message>
+            <source>Phone 390×844</source>
+            <translation>휴대폰 390×844</translation>
+        </message>
+        <message>
+            <source>Tablet 820×1180</source>
+            <translation>태블릿 820×1180</translation>
+        </message>
+        <message>
+            <source>Custom…</source>
+            <translation>사용자 지정…</translation>
+        </message>
+        <message>
+            <source>Screen size</source>
+            <translation>화면 크기</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>미리 보기</translation>
+        </message>
+        <message>
+            <source>Export as HTML and show it</source>
+            <translation>HTML로 내보내 바로 보기</translation>
+        </message>
+        <message>
+            <source>Export HTML…</source>
+            <translation>HTML 내보내기…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a standalone HTML page</source>
+            <translation>화면을 독립 HTML 페이지로 저장</translation>
+        </message>
+        <message>
+            <source>Export QML…</source>
+            <translation>QML 내보내기…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a Qt Quick (QML) file, anchors included</source>
+            <translation>화면을 Qt Quick(QML) 파일로 저장(고정 포함)</translation>
+        </message>
+        <message>
+            <source>Export React…</source>
+            <translation>React 내보내기…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a React component (JSX)</source>
+            <translation>화면을 React 컴포넌트(JSX)로 저장</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>정렬</translation>
+        </message>
+        <message>
+            <source>Line up the selected elements; one element lines up with the screen</source>
+            <translation>선택한 요소를 정렬합니다. 하나만 선택하면 화면에 맞춥니다</translation>
+        </message>
+        <message>
+            <source>Left Edges</source>
+            <translation>왼쪽 가장자리</translation>
+        </message>
+        <message>
+            <source>Horizontal Centres</source>
+            <translation>가로 가운데</translation>
+        </message>
+        <message>
+            <source>Right Edges</source>
+            <translation>오른쪽 가장자리</translation>
+        </message>
+        <message>
+            <source>Top Edges</source>
+            <translation>위쪽 가장자리</translation>
+        </message>
+        <message>
+            <source>Vertical Centres</source>
+            <translation>세로 가운데</translation>
+        </message>
+        <message>
+            <source>Bottom Edges</source>
+            <translation>아래쪽 가장자리</translation>
+        </message>
+        <message>
+            <source>Distribute Horizontally</source>
+            <translation>가로로 균등 배치</translation>
+        </message>
+        <message>
+            <source>Distribute Vertically</source>
+            <translation>세로로 균등 배치</translation>
+        </message>
+        <message>
+            <source>UI Designer</source>
+            <translation>UI 디자이너</translation>
+        </message>
+        <message>
+            <source>Select three or more elements to distribute.</source>
+            <translation>균등 배치하려면 요소를 3개 이상 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>배치</translation>
+        </message>
+        <message>
+            <source>Place the selected elements in a row, a column or a grid</source>
+            <translation>선택한 요소를 가로·세로·격자로 나열합니다</translation>
+        </message>
+        <message>
+            <source>In a Row…</source>
+            <translation>가로로 나열…</translation>
+        </message>
+        <message>
+            <source>In a Column…</source>
+            <translation>세로로 나열…</translation>
+        </message>
+        <message>
+            <source>In a Grid…</source>
+            <translation>격자로 나열…</translation>
+        </message>
+        <message>
+            <source>Select two or more elements to arrange.</source>
+            <translation>나열하려면 요소를 2개 이상 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Gap (px):</source>
+            <translation>간격(px):</translation>
+        </message>
+        <message>
+            <source>Columns:</source>
+            <translation>열 수:</translation>
+        </message>
+        <message>
+            <source>Group into Row Container</source>
+            <translation>가로 컨테이너로 묶기</translation>
+        </message>
+        <message>
+            <source>Group into Column Container</source>
+            <translation>세로 컨테이너로 묶기</translation>
+        </message>
+        <message>
+            <source>Group into Wrapping Container</source>
+            <translation>줄바꿈 컨테이너로 묶기</translation>
+        </message>
+        <message>
+            <source>Take Out of Container</source>
+            <translation>컨테이너에서 꺼내기</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>왼쪽</translation>
+        </message>
+        <message>
+            <source>Center</source>
+            <translation>가운데</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>오른쪽</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>없음</translation>
+        </message>
+        <message>
+            <source>Stretch</source>
+            <translation>늘이기</translation>
+        </message>
+        <message>
+            <source>What the element keeps when the screen gets wider or narrower</source>
+            <translation>화면 너비가 바뀔 때 요소가 유지할 기준</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>위쪽</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>아래쪽</translation>
+        </message>
+        <message>
+            <source>What the element keeps when the screen gets taller or shorter</source>
+            <translation>화면 높이가 바뀔 때 요소가 유지할 기준</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>이름</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>텍스트</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>너비</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>높이</translation>
+        </message>
+        <message>
+            <source>Font size</source>
+            <translation>글자 크기</translation>
+        </message>
+        <message>
+            <source>Font weight</source>
+            <translation>글자 굵기</translation>
+        </message>
+        <message>
+            <source>Text align</source>
+            <translation>텍스트 정렬</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>글자 색</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>배경</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>테두리 색</translation>
+        </message>
+        <message>
+            <source>Gradient to</source>
+            <translation>그라데이션 끝 색</translation>
+        </message>
+        <message>
+            <source>Gradient angle</source>
+            <translation>그라데이션 각도</translation>
+        </message>
+        <message>
+            <source>Shadow blur</source>
+            <translation>그림자 흐림</translation>
+        </message>
+        <message>
+            <source>Border width</source>
+            <translation>테두리 두께</translation>
+        </message>
+        <message>
+            <source>Corner radius</source>
+            <translation>모서리 둥글기</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>불투명도</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>회전</translation>
+        </message>
+        <message>
+            <source>Anchor (horizontal)</source>
+            <translation>고정 (가로)</translation>
+        </message>
+        <message>
+            <source>Anchor (vertical)</source>
+            <translation>고정 (세로)</translation>
+        </message>
+        <message>
+            <source>Row</source>
+            <translation>가로</translation>
+        </message>
+        <message>
+            <source>Column</source>
+            <translation>세로</translation>
+        </message>
+        <message>
+            <source>Wrap</source>
+            <translation>줄바꿈</translation>
+        </message>
+        <message>
+            <source>How this element places the elements inside it</source>
+            <translation>이 요소가 안에 든 요소를 배치하는 방식</translation>
+        </message>
+        <message>
+            <source>Another screen (.ryui in the same folder) that a click opens in Preview and in the exported HTML, React and QML</source>
+            <translation>클릭하면 열리는 다른 화면(같은 폴더의 .ryui). 미리 보기와 내보낸 HTML, React, QML에서 동작합니다</translation>
+        </message>
+        <message>
+            <source>Layout of children</source>
+            <translation>안쪽 요소 배치</translation>
+        </message>
+        <message>
+            <source>Gap</source>
+            <translation>간격</translation>
+        </message>
+        <message>
+            <source>Padding</source>
+            <translation>안쪽 여백</translation>
+        </message>
+        <message>
+            <source>On click, go to</source>
+            <translation>클릭하면 이동</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>색</translation>
+        </message>
+        <message>
+            <source>Gradient Colour</source>
+            <translation>그라데이션 색</translation>
+        </message>
+        <message>
+            <source> copy</source>
+            <translation> 사본</translation>
+        </message>
+        <message>
+            <source>Ctrl+D</source>
+            <translation>Ctrl+D</translation>
+        </message>
+        <message>
+            <source>Screen Size</source>
+            <translation>화면 크기</translation>
+        </message>
+        <message>
+            <source>Width × height (px):</source>
+            <translation>너비 × 높이(px):</translation>
+        </message>
+        <message>
+            <source>Export HTML</source>
+            <translation>HTML 내보내기</translation>
+        </message>
+        <message>
+            <source>Saved %1</source>
+            <translation>%1 저장됨</translation>
+        </message>
+        <message>
+            <source>Untitled UI</source>
+            <translation>제목 없는 UI</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>%1을(를) 열지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>Save UI</source>
+            <translation>UI 저장</translation>
+        </message>
+        <message>
+            <source>RYTE UI (*.ryui)</source>
+            <translation>RYTE UI (*.ryui)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>%1을(를) 저장하지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>Run App</source>
+            <translation>앱 실행</translation>
+        </message>
+        <message>
+            <source>App Window</source>
+            <translation>앱 창</translation>
+        </message>
+        <message>
+            <source>Frameless (the app draws its own window)</source>
+            <translation>테두리 없음 (앱이 창을 직접 그림)</translation>
+        </message>
+        <message>
+            <source>Own title bar with close and minimise (frameless)</source>
+            <translation>닫기·최소화가 있는 자체 제목 표시줄 (테두리 없음)</translation>
+        </message>
+        <message>
+            <source>Resizable</source>
+            <translation>크기 조절 가능</translation>
+        </message>
+        <message>
+            <source>Always on top</source>
+            <translation>항상 위</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Window opacity</source>
+            <translation>창 불투명도</translation>
+        </message>
+        <message>
+            <source>Title bar colour</source>
+            <translation>제목 표시줄 색</translation>
+        </message>
+        <message>
+            <source>Title text colour</source>
+            <translation>제목 글자 색</translation>
+        </message>
+        <message>
+            <source>App Script</source>
+            <translation>앱 스크립트</translation>
+        </message>
+        <message>
+            <source>JavaScript run when the app starts. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</source>
+            <translation>앱이 시작할 때 실행되는 JavaScript. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</translation>
+        </message>
+        <message>
+            <source>Click Script</source>
+            <translation>클릭 스크립트</translation>
+        </message>
+        <message>
+            <source>Select an element first</source>
+            <translation>먼저 요소를 선택하세요</translation>
+        </message>
+        <message>
+            <source>Click Script: %1</source>
+            <translation>클릭 스크립트: %1</translation>
+        </message>
+        <message>
+            <source>JavaScript run when this element is clicked in the running app; `self` is its name. Example: app.setText("result", app.value("name") + "!")</source>
+            <translation>실행 중인 앱에서 이 요소를 클릭하면 실행되는 JavaScript. `self`는 요소 이름입니다. 예: app.setText("result", app.value("name") + "!")</translation>
+        </message>
+        <message>
+            <source>Export React</source>
+            <translation>React 내보내기</translation>
+        </message>
+        <message>
+            <source>React component (*.jsx)</source>
+            <translation>React 컴포넌트 (*.jsx)</translation>
+        </message>
+        <message>
+            <source>Export QML</source>
+            <translation>QML 내보내기</translation>
+        </message>
+        <message>
+            <source>QML file (*.qml)</source>
+            <translation>QML 파일 (*.qml)</translation>
+        </message>
+        <message>
+            <source>Choose an Image</source>
+            <translation>이미지 선택</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.jpeg *.gif *.webp *.svg)</source>
+            <translation>이미지 (*.png *.jpg *.jpeg *.gif *.webp *.svg)</translation>
+        </message>
+        <message>
+            <source>Custom: %1×%2</source>
+            <translation>사용자 지정: %1×%2</translation>
+        </message>
+        <message>
+            <source>Add…</source>
+            <translation>추가…</translation>
+        </message>
+        <message>
+            <source>(nothing)</source>
+            <translation>(없음)</translation>
+        </message>
+        <message>
+            <source>%1 (missing)</source>
+            <translation>%1 (없음)</translation>
         </message>
     </context>
     <context>

@@ -14,6 +14,7 @@
 #include "office/sheet/SheetEditor.h"
 #include "office/slides/SlideEditor.h"
 #include "office/sheet/Workbook.h"
+#include "studio/game/SceneEditor.h"
 #include "ui/Toast.h"
 
 #include <QFileInfo>
@@ -143,6 +144,7 @@ bool MainWindow::handleStudioRequest(const QString &method, const QJsonObject &p
 		else if (kind == QLatin1String("slides")) done = SlideEditor::createEmpty(path, &error);
 		else if (kind == QLatin1String("drawing")) done = DrawingEditor::createEmpty(path, &error);
 		else if (kind == QLatin1String("video")) done = VideoEditor::createEmpty(path, &error);
+		else if (kind == QLatin1String("scene")) done = SceneEditor::createEmpty(path, &error);
 		else if (kind == QLatin1String("model3d")) done = Scene3D::save(path, Scene3D::Scene(), &error);
 		else return fail(tr("Unknown kind \"%1\"").arg(kind));
 		if (!done) return fail(error);

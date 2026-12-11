@@ -335,6 +335,16 @@ void AiChatPanel::buildPermissionsMenu(QMenu *menu)
 			});
 		}
 	}
+	QMenu *studio = menu->addMenu(tr("Change Studio editors"));
+	auto *studioGroup = new QActionGroup(studio);
+	for (const auto &[id, label] : { std::pair { "readOnly", QT_TR_NOOP("Read only") }, std::pair { "ask", QT_TR_NOOP("Ask every time") }, std::pair { "allow", QT_TR_NOOP("Allow all") } }) {
+		QAction *action = studio->addAction(tr(label));
+		action->setCheckable(true);
+		studioGroup->addAction(action);
+		const QString value = QString::fromLatin1(id);
+		connect(studio, &QMenu::aboutToShow, action, [action, value] { action->setChecked(Settings::stringValue("ai.permissions.studio") == value); });
+		connect(action, &QAction::triggered, this, [value] { Settings::setValue(QStringLiteral("ai.permissions.studio"), value); });
+	}
 	menu->addSeparator();
 	menu->addAction(tr("Permission Settings…"), this, [this] { emit openSettingsRequested(QStringLiteral("ai.permissions.")); });
 }

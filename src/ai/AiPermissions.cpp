@@ -34,6 +34,26 @@ Mode modeFromName(const QString &name)
 	return name == QLatin1String("allow") ? Mode::Allow : name == QLatin1String("auto") ? Mode::Auto : Mode::Ask;
 }
 
+StudioMode studioModeFromName(const QString &name)
+{
+	return name == QLatin1String("readOnly") ? StudioMode::ReadOnly : name == QLatin1String("allow") ? StudioMode::Allow : StudioMode::Ask;
+}
+
+StudioMode studioMode()
+{
+	return studioModeFromName(Settings::value(QStringLiteral("ai.permissions.studio")).toString());
+}
+
+bool studioToolAllowed(StudioMode mode, const QString &tool)
+{
+	return mode != StudioMode::ReadOnly || tool == QLatin1String("studio_state");
+}
+
+bool studioAsks(StudioMode mode)
+{
+	return mode == StudioMode::Ask;
+}
+
 Mode mode(Kind kind)
 {
 	return modeFromName(Settings::value(settingKey(kind)).toString());

@@ -1015,6 +1015,29 @@ Desfazer mesmo assim?</translation>
             <translation>Sem resposta</translation>
         </message>
         <message>
+            <source>AI wants to change the screen</source>
+            <translation>A IA quer alterar a tela</translation>
+        </message>
+        <message>
+            <source>Apply these changes?
+
+• %1</source>
+            <translation>Aplicar estas alterações?
+
+• %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1: applied %n change(s)</source>
+            <translation>
+                <numerusform>%1: %n alteração aplicada</numerusform>
+                <numerusform>%1: %n alterações aplicadas</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>UI design</source>
+            <translation>Design de UI</translation>
+        </message>
+        <message>
             <source>AI wants to create a file</source>
             <translation>A IA quer criar um arquivo</translation>
         </message>
@@ -1067,6 +1090,10 @@ Desfazer mesmo assim?</translation>
         <message>
             <source>AI CHAT · DESIGNER STUDIO</source>
             <translation>CHAT IA · DESIGNER STUDIO</translation>
+        </message>
+        <message>
+            <source>AI CHAT · DEV STUDIO</source>
+            <translation>CHAT IA · DEV STUDIO</translation>
         </message>
         <message>
             <source>Markdown (*.md)</source>
@@ -1274,6 +1301,14 @@ Desfazer mesmo assim?</translation>
         <message>
             <source>The AI will %1 without asking you, including mistakes it makes. Changes can be undone from the Changes page, commands cannot. Allow all?</source>
             <translation>A IA vai %1 sem perguntar, inclusive quando errar. As alterações podem ser desfeitas na página Alterações; os comandos não. Permitir tudo?</translation>
+        </message>
+        <message>
+            <source>Change Studio editors</source>
+            <translation>Alterar editores do Studio</translation>
+        </message>
+        <message>
+            <source>Read only</source>
+            <translation>Somente leitura</translation>
         </message>
         <message>
             <source>Permission Settings…</source>
@@ -1819,6 +1854,17 @@ Desfazer mesmo assim?</translation>
         <message>
             <source>API Workbench</source>
             <translation>Bancada de API</translation>
+        </message>
+    </context>
+    <context>
+        <name>AppRunner</name>
+        <message>
+            <source>The screen "%1" could not be opened</source>
+            <translation>Não foi possível abrir a tela "%1"</translation>
+        </message>
+        <message>
+            <source>Script error in %1: %2</source>
+            <translation>Erro de script em %1: %2</translation>
         </message>
     </context>
     <context>
@@ -4304,10 +4350,6 @@ Macros: %8</translation>
             <translation>Janela fechada</translation>
         </message>
         <message>
-            <source>Switch to the CODE or DESIGNER studio</source>
-            <translation>Muda para o estúdio CODE ou DESIGNER</translation>
-        </message>
-        <message>
             <source>Open a folder as the workspace, or a file in an editor</source>
             <translation>Abre uma pasta como espaço de trabalho, ou um arquivo em um editor</translation>
         </message>
@@ -4426,6 +4468,10 @@ Macros: %8</translation>
         <message>
             <source>Rest the command pointer where it is (shows the tooltip)</source>
             <translation>Deixa o ponteiro de comandos parado onde está (mostra a dica)</translation>
+        </message>
+        <message>
+            <source>Switch to the CODE, DEV or DESIGNER studio</source>
+            <translation>Mudar para o estúdio CODE, DEV ou DESIGNER</translation>
         </message>
         <message>
             <source>Print a setting's value, default and allowed values</source>
@@ -8340,6 +8386,14 @@ Um programa pode alterar arquivos e configurações deste computador. Execute ap
             <translation>Projeto do RYTE</translation>
         </message>
         <message>
+            <source>RYTE UI Design</source>
+            <translation>Design de UI do RYTE</translation>
+        </message>
+        <message>
+            <source>RYTE Flow</source>
+            <translation>Fluxo do RYTE</translation>
+        </message>
+        <message>
             <source>Pixel Studio Picture</source>
             <translation>Imagem do Pixel Studio</translation>
         </message>
@@ -8350,6 +8404,10 @@ Um programa pode alterar arquivos e configurações deste computador. Execute ap
         <message>
             <source>RYTE Video Project</source>
             <translation>Projeto de vídeo do RYTE</translation>
+        </message>
+        <message>
+            <source>RYTE Game Scene</source>
+            <translation>Cena de jogo do RYTE</translation>
         </message>
         <message>
             <source>RYTE 3D Scene</source>
@@ -8581,6 +8639,234 @@ Um programa pode alterar arquivos e configurações deste computador. Execute ap
         <message>
             <source>Self: %1 samples (%2)</source>
             <translation>Próprio: %1 amostras (%2)</translation>
+        </message>
+    </context>
+    <context>
+        <name>FlowEditor</name>
+        <message>
+            <source>Start</source>
+            <translation>Iniciar</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>Imprimir</translation>
+        </message>
+        <message>
+            <source>Set Variable</source>
+            <translation>Definir variável</translation>
+        </message>
+        <message>
+            <source>If</source>
+            <translation>if</translation>
+        </message>
+        <message>
+            <source>While</source>
+            <translation>Enquanto</translation>
+        </message>
+        <message>
+            <source>End</source>
+            <translation>Fim</translation>
+        </message>
+        <message>
+            <source>then</source>
+            <translation>então</translation>
+        </message>
+        <message>
+            <source>else</source>
+            <translation>senão</translation>
+        </message>
+        <message>
+            <source>loop</source>
+            <translation>laço</translation>
+        </message>
+        <message>
+            <source>done</source>
+            <translation>concluído</translation>
+        </message>
+        <message>
+            <source>Add a step; drag from a dot at its bottom to the step that follows</source>
+            <translation>Adiciona um passo; arraste de um ponto embaixo até o passo seguinte</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Excluir</translation>
+        </message>
+        <message>
+            <source>Delete the selected step or arrow (Delete)</source>
+            <translation>Excluir o passo ou a seta selecionados (Delete)</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Desfazer</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Desfazer (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>Refazer</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>Refazer (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Run</source>
+            <translation>Executar</translation>
+        </message>
+        <message>
+            <source>Run the program to the end or to a breakpoint (F5)</source>
+            <translation>Executar o programa até o fim ou um ponto de interrupção (F5)</translation>
+        </message>
+        <message>
+            <source>Step</source>
+            <translation>Passo</translation>
+        </message>
+        <message>
+            <source>Run one step (F10)</source>
+            <translation>Executar um passo (F10)</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Parar</translation>
+        </message>
+        <message>
+            <source>Stop and start over (Shift+F5)</source>
+            <translation>Parar e recomeçar (Shift+F5)</translation>
+        </message>
+        <message>
+            <source>Breakpoint</source>
+            <translation>Ponto de interrupção</translation>
+        </message>
+        <message>
+            <source>Stop before the selected step (F9)</source>
+            <translation>Parar antes do passo selecionado (F9)</translation>
+        </message>
+        <message>
+            <source>Export Python…</source>
+            <translation>Exportar Python…</translation>
+        </message>
+        <message>
+            <source>Save the program as a Python script</source>
+            <translation>Salvar o programa como script Python</translation>
+        </message>
+        <message>
+            <source>Blocks</source>
+            <translation>Blocos</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>Variável</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>Valor</translation>
+        </message>
+        <message>
+            <source>What the program prints appears here.</source>
+            <translation>O que o programa imprime aparece aqui.</translation>
+        </message>
+        <message>
+            <source>Untitled Flow</source>
+            <translation>Fluxo sem título</translation>
+        </message>
+        <message>
+            <source>Select and press Delete to remove this arrow</source>
+            <translation>Selecione e pressione Delete para remover esta seta</translation>
+        </message>
+        <message>
+            <source>Select a step to edit it.</source>
+            <translation>Selecione um passo para editá-lo.</translation>
+        </message>
+        <message>
+            <source>a name, like total</source>
+            <translation>um nome, como total</translation>
+        </message>
+        <message>
+            <source>an expression, like x + 1 or 'Hello ' + name</source>
+            <translation>uma expressão, como x + 1 ou 'Olá ' + name</translation>
+        </message>
+        <message>
+            <source>Condition</source>
+            <translation>Condição</translation>
+        </message>
+        <message>
+            <source>The program starts here.</source>
+            <translation>O programa começa aqui.</translation>
+        </message>
+        <message>
+            <source>The program stops here.</source>
+            <translation>O programa termina aqui.</translation>
+        </message>
+        <message>
+            <source>Expressions are Python: numbers, 'text', True/False, variables, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</source>
+            <translation>As expressões são Python: números, 'texto', True/False, variáveis, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</translation>
+        </message>
+        <message>
+            <source>This flow has no block shape: %1</source>
+            <translation>Este fluxo não tem forma de blocos: %1</translation>
+        </message>
+        <message>
+            <source>Add steps after Start to build the program.</source>
+            <translation>Adicione passos depois de Início para montar o programa.</translation>
+        </message>
+        <message>
+            <source>Error: %1</source>
+            <translation>Erro: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Stopped by an error after %n step(s)</source>
+            <translation>
+                <numerusform>Parado por um erro após %n passo</numerusform>
+                <numerusform>Parado por um erro após %n passos</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>Finished in %n step(s)</source>
+            <translation>
+                <numerusform>Concluído em %n passo</numerusform>
+                <numerusform>Concluído em %n passos</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>Paused before the highlighted step (%n step(s) so far)</source>
+            <translation>
+                <numerusform>Pausado antes do passo destacado (%n passo até agora)</numerusform>
+                <numerusform>Pausado antes do passo destacado (%n passos até agora)</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Flow</source>
+            <translation>Fluxo</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Não foi possível abrir %1: %2</translation>
+        </message>
+        <message>
+            <source>Save Flow</source>
+            <translation>Salvar fluxo</translation>
+        </message>
+        <message>
+            <source>RYTE Flow (*.ryflow)</source>
+            <translation>Fluxo RYTE (*.ryflow)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>Não foi possível salvar %1: %2</translation>
+        </message>
+        <message>
+            <source>Export Python</source>
+            <translation>Exportar Python</translation>
+        </message>
+        <message>
+            <source>This flow can't be written as Python: %1</source>
+            <translation>Este fluxo não pode ser escrito em Python: %1</translation>
+        </message>
+        <message>
+            <source>Python script (*.py)</source>
+            <translation>Script Python (*.py)</translation>
         </message>
     </context>
     <context>
@@ -8848,6 +9134,41 @@ Um programa pode alterar arquivos e configurações deste computador. Execute ap
         <message>
             <source>F: library function, recognized by a signature</source>
             <translation>F: função de biblioteca, reconhecida por uma assinatura</translation>
+        </message>
+    </context>
+    <context>
+        <name>GameRuntime</name>
+        <message>
+            <source>The scene is not valid JSON</source>
+            <translation>A cena não é JSON válido</translation>
+        </message>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>Esta versão não tem o runtime do motor de jogo</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no JavaScript engine (Qt QML), so games cannot run</source>
+            <translation>Esta versão do RYTE não tem motor JavaScript (Qt QML), então jogos não rodam</translation>
+        </message>
+        <message>
+            <source>No sound "%1"</source>
+            <translation>Não há som "%1"</translation>
+        </message>
+        <message>
+            <source>Music "%1": %2</source>
+            <translation>Música "%1": %2</translation>
+        </message>
+        <message>
+            <source>Playing music "%1"</source>
+            <translation>Tocando a música "%1"</translation>
+        </message>
+        <message>
+            <source>The saved game is larger than 1 MB and was not saved</source>
+            <translation>O jogo salvo passa de 1 MB e não foi salvo</translation>
+        </message>
+        <message>
+            <source>Could not save the game: %1</source>
+            <translation>Não foi possível salvar o jogo: %1</translation>
         </message>
     </context>
     <context>
@@ -11561,6 +11882,10 @@ Código: %3</translation>
         <message>
             <source>%1 (Workspace)</source>
             <translation>%1 (workspace)</translation>
+        </message>
+        <message>
+            <source>Dev</source>
+            <translation>Dev</translation>
         </message>
         <message>
             <source>%1 Studio · click again for its start page</source>
@@ -19101,6 +19426,14 @@ Máx.: %4</translation>
             <translation>Ctrl+Alt+1</translation>
         </message>
         <message>
+            <source>Studio: Dev Studio</source>
+            <translation>Studio: Dev Studio</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+2</source>
+            <translation>Ctrl+Alt+2</translation>
+        </message>
+        <message>
             <source>Studio: Designer Studio</source>
             <translation>Studio: Designer Studio</translation>
         </message>
@@ -19117,6 +19450,10 @@ Máx.: %4</translation>
             <translation>Code Studio</translation>
         </message>
         <message>
+            <source>Dev Studio</source>
+            <translation>Dev Studio</translation>
+        </message>
+        <message>
             <source>Designer Studio</source>
             <translation>Designer Studio</translation>
         </message>
@@ -19129,8 +19466,84 @@ Máx.: %4</translation>
             <translation>Mostrar ao lado deste:</translation>
         </message>
         <message>
+            <source>Studio: Open Dev Studio in New Window</source>
+            <translation>Studio: Abrir o Dev Studio em nova janela</translation>
+        </message>
+        <message>
             <source>Studio: Open Designer Studio in New Window</source>
             <translation>Studio: Abrir o Designer Studio em nova janela</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New UI Design</source>
+            <translation>Dev Studio: novo design de UI</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Open UI Design…</source>
+            <translation>Dev Studio: abrir design de UI…</translation>
+        </message>
+        <message>
+            <source>Open UI Design</source>
+            <translation>Abrir design de UI</translation>
+        </message>
+        <message>
+            <source>RYTE UI (*.ryui)</source>
+            <translation>UI do RYTE (*.ryui)</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export QML…</source>
+            <translation>Dev Studio: Exportar QML…</translation>
+        </message>
+        <message>
+            <source>Open a UI design first</source>
+            <translation>Abra um design de UI primeiro</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Flow</source>
+            <translation>Dev Studio: Novo fluxo</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export Flow as Python…</source>
+            <translation>Dev Studio: Exportar fluxo como Python…</translation>
+        </message>
+        <message>
+            <source>Open a flow first</source>
+            <translation>Abra um fluxo primeiro</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Game Scene…</source>
+            <translation>Dev Studio: nova cena de jogo…</translation>
+        </message>
+        <message>
+            <source>New Game Scene</source>
+            <translation>Nova cena de jogo</translation>
+        </message>
+        <message>
+            <source>Level.ryscene</source>
+            <translation>Nível.ryscene</translation>
+        </message>
+        <message>
+            <source>RYTE game scene (*.ryscene)</source>
+            <translation>Cena de jogo do RYTE (*.ryscene)</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Run App</source>
+            <translation>Dev Studio: executar app</translation>
+        </message>
+        <message>
+            <source>Dev Studio: App Window Settings…</source>
+            <translation>Dev Studio: configurações da janela do app…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Edit App Script…</source>
+            <translation>Dev Studio: editar script do app…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Edit Click Script of the Selection…</source>
+            <translation>Dev Studio: editar script de clique da seleção…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export React…</source>
+            <translation>Dev Studio: Exportar React…</translation>
         </message>
         <message>
             <source>Designer Studio: New Vector Drawing</source>
@@ -19139,6 +19552,14 @@ Máx.: %4</translation>
         <message>
             <source>Drawing</source>
             <translation>Desenho</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Game Scene</source>
+            <translation>Dev Studio: Nova cena de jogo</translation>
+        </message>
+        <message>
+            <source>Level</source>
+            <translation>Nível</translation>
         </message>
         <message>
             <source>Designer Studio: Edit SVG in Vector Editor…</source>
@@ -24554,6 +24975,1119 @@ Menos que os %n bytes da instrução: o resto vira NOP.</numerusform>
         </message>
     </context>
     <context>
+        <name>SceneEditor</name>
+        <message>
+            <source>Properties</source>
+            <translation>Propriedades</translation>
+        </message>
+        <message>
+            <source>When / do</source>
+            <translation>Quando / fazer</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Detalhes</translation>
+        </message>
+        <message>
+            <source>+ Event</source>
+            <translation>+ Evento</translation>
+        </message>
+        <message>
+            <source>+ Action</source>
+            <translation>+ Ação</translation>
+        </message>
+        <message>
+            <source>● Breakpoint</source>
+            <translation>● Ponto de parada</translation>
+        </message>
+        <message>
+            <source>Pause the game when the selected event runs (also while playing)</source>
+            <translation>Pausa o jogo quando o evento selecionado é executado (também durante o jogo)</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Excluir</translation>
+        </message>
+        <message>
+            <source>Events</source>
+            <translation>Eventos</translation>
+        </message>
+        <message>
+            <source>// JavaScript for this object:
+// function onStart(self, game) { }
+// function onUpdate(self, game, dt) { self.x += 50 * dt; }
+// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
+// function onKey(self, key, game) { }
+// function onClick(self, game) { }</source>
+            <translation>// JavaScript para este objeto:
+// function onStart(self, game) { }
+// function onUpdate(self, game, dt) { self.x += 50 * dt; }
+// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
+// function onKey(self, key, game) { }
+// function onClick(self, game) { }</translation>
+        </message>
+        <message>
+            <source>Script</source>
+            <translation>Script</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>Valor</translation>
+        </message>
+        <message>
+            <source>While the game plays: its variables and the selected object's position and speed</source>
+            <translation>Durante o jogo: suas variáveis e a posição e velocidade do objeto selecionado</translation>
+        </message>
+        <message>
+            <source>Watch</source>
+            <translation>Inspeção</translation>
+        </message>
+        <message>
+            <source>Delete Event</source>
+            <translation>Excluir evento</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Não foi possível abrir %1: %2</translation>
+        </message>
+        <message>
+            <source>The scene was made by a newer RYTE</source>
+            <translation>A cena foi feita por um RYTE mais novo</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no JavaScript engine (Qt QML): scenes can be edited as data but not shown or played.</source>
+            <translation>Esta versão do RYTE não tem motor JavaScript (Qt QML): cenas podem ser editadas como dados, mas não exibidas nem jogadas.</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Salvar</translation>
+        </message>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>Esta versão não tem o runtime do motor de jogo</translation>
+        </message>
+        <message>
+            <source>Could not read the asset %1</source>
+            <translation>Não foi possível ler o recurso %1</translation>
+        </message>
+        <message>
+            <source>Export HTML5 Game</source>
+            <translation>Exportar jogo HTML5</translation>
+        </message>
+        <message>
+            <source>Web page (*.html)</source>
+            <translation>Página web (*.html)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>Exportar</translation>
+        </message>
+        <message>
+            <source>Exported %1: open it in any browser</source>
+            <translation>%1 exportado: abra em qualquer navegador</translation>
+        </message>
+        <message>
+            <source>Object</source>
+            <translation>object</translation>
+        </message>
+        <message>
+            <source>Pick an object in the scene or the list.
+Add puts new ones in; Play Game tries it.</source>
+            <translation>Escolha um objeto na cena ou na lista.
+Adicionar coloca novos; Jogar experimenta.</translation>
+        </message>
+        <message>
+            <source>Property</source>
+            <translation>Propriedade</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Nome</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>Rotação</translation>
+        </message>
+        <message>
+            <source>Scale X</source>
+            <translation>Escala X</translation>
+        </message>
+        <message>
+            <source>Scale Y</source>
+            <translation>Escala Y</translation>
+        </message>
+        <message>
+            <source>Layer (draw order)</source>
+            <translation>Camada (ordem de desenho)</translation>
+        </message>
+        <message>
+            <source>Visible</source>
+            <translation>Visível</translation>
+        </message>
+        <message>
+            <source>Fixed on screen (HUD)</source>
+            <translation>Fixo na tela (HUD)</translation>
+        </message>
+        <message>
+            <source>player, enemy…</source>
+            <translation>player, enemy…</translation>
+        </message>
+        <message>
+            <source>Tags</source>
+            <translation>Tags</translation>
+        </message>
+        <message>
+            <source>Add Component</source>
+            <translation>Adicionar componente</translation>
+        </message>
+        <message>
+            <source>Remove Component</source>
+            <translation>Remover componente</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Remover</translation>
+        </message>
+        <message>
+            <source>Remove Behaviour</source>
+            <translation>Remover comportamento</translation>
+        </message>
+        <message>
+            <source>Behaviour</source>
+            <translation>Comportamento</translation>
+        </message>
+        <message>
+            <source>if %1</source>
+            <translation>se %1</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>Mover</translation>
+        </message>
+        <message>
+            <source>Box</source>
+            <translation>Caixa</translation>
+        </message>
+        <message>
+            <source>Ball</source>
+            <translation>Bola</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Texto</translation>
+        </message>
+        <message>
+            <source>Hello</source>
+            <translation>Olá</translation>
+        </message>
+        <message>
+            <source>Sprite</source>
+            <translation>Sprite</translation>
+        </message>
+        <message>
+            <source>Import a picture under Assets, then choose it in the sprite's Picture box</source>
+            <translation>Importe uma imagem em Recursos e escolha-a na caixa Imagem do sprite</translation>
+        </message>
+        <message>
+            <source>Player</source>
+            <translation>Jogador</translation>
+        </message>
+        <message>
+            <source>Platform</source>
+            <translation>Plataforma</translation>
+        </message>
+        <message>
+            <source>Coin</source>
+            <translation>Moeda</translation>
+        </message>
+        <message>
+            <source>Enemy</source>
+            <translation>Inimigo</translation>
+        </message>
+        <message>
+            <source>Score</source>
+            <translation>Pontuação</translation>
+        </message>
+        <message>
+            <source>Add %1</source>
+            <translation>Adicionar %1</translation>
+        </message>
+        <message>
+            <source>Select an object first</source>
+            <translation>Selecione primeiro um objeto</translation>
+        </message>
+        <message>
+            <source>Add Behaviour</source>
+            <translation>Adicionar comportamento</translation>
+        </message>
+        <message>
+            <source>New Event</source>
+            <translation>Novo evento</translation>
+        </message>
+        <message>
+            <source>Key (a, ArrowLeft, Space = " "), tag, or seconds</source>
+            <translation>Tecla (a, ArrowLeft, Espaço = " "), tag ou segundos</translation>
+        </message>
+        <message>
+            <source>Optional: score &gt;= 10 &amp;&amp; self.y &gt; 300</source>
+            <translation>Opcional: score &gt;= 10 &amp;&amp; self.y &gt; 300</translation>
+        </message>
+        <message>
+            <source>Functions: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin and cos (degrees), atan2(y, x), distance(x1, y1, x2, y2), count("tag")</source>
+            <translation>Funções: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin e cos (graus), atan2(y, x), distance(x1, y1, x2, y2), count("tag")</translation>
+        </message>
+        <message>
+            <source>When</source>
+            <translation>when</translation>
+        </message>
+        <message>
+            <source>Which</source>
+            <translation>Qual</translation>
+        </message>
+        <message>
+            <source>Only if</source>
+            <translation>Somente se</translation>
+        </message>
+        <message>
+            <source>Add Event</source>
+            <translation>Adicionar evento</translation>
+        </message>
+        <message>
+            <source>Choose an event first (or add one)</source>
+            <translation>Escolha primeiro um evento (ou adicione um)</translation>
+        </message>
+        <message>
+            <source>Add Action</source>
+            <translation>Adicionar ação</translation>
+        </message>
+        <message>
+            <source>Do</source>
+            <translation>Fazer</translation>
+        </message>
+        <message>
+            <source>Import Sound</source>
+            <translation>Importar som</translation>
+        </message>
+        <message>
+            <source>Import Picture</source>
+            <translation>Importar imagem</translation>
+        </message>
+        <message>
+            <source>Sounds (*.wav *.ogg *.mp3)</source>
+            <translation>Sons (*.wav *.ogg *.mp3)</translation>
+        </message>
+        <message>
+            <source>Pictures (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</source>
+            <translation>Imagens (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>Importar</translation>
+        </message>
+        <message>
+            <source>Could not copy %1</source>
+            <translation>Não foi possível copiar %1</translation>
+        </message>
+        <message>
+            <source>"%1" added; sprites and sounds can use it now</source>
+            <translation>"%1" adicionado; sprites e sons já podem usá-lo</translation>
+        </message>
+        <message>
+            <source>Games need RYTE built with Qt QML (the JavaScript engine)</source>
+            <translation>Jogos precisam do RYTE compilado com Qt QML (o motor JavaScript)</translation>
+        </message>
+        <message>
+            <source>● Playing — Esc or ■ stops</source>
+            <translation>● Jogando — Esc ou ■ para</translation>
+        </message>
+        <message>
+            <source>Drag to move · right-drag pans · wheel zooms · ▶ plays</source>
+            <translation>Arraste para mover · arraste com o direito desloca · roda dá zoom · ▶ joga</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n object(s)</source>
+            <translation>
+                <numerusform>%n objeto</numerusform>
+                <numerusform>%n objetos</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Reproduzir</translation>
+        </message>
+        <message>
+            <source>Paused: F6 resumes, F10 steps one frame</source>
+            <translation>Pausado: F6 continua, F10 avança um quadro</translation>
+        </message>
+        <message>
+            <source>Playing</source>
+            <translation>Executando</translation>
+        </message>
+        <message>
+            <source>Paused at frame %1</source>
+            <translation>Pausado no quadro %1</translation>
+        </message>
+        <message>
+            <source>Stopped at a breakpoint: event %1 of %2. F6 resumes, F10 steps one frame</source>
+            <translation>Parado em um ponto de parada: evento %1 de %2. F6 continua, F10 avança um quadro</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>Hora</translation>
+        </message>
+        <message>
+            <source>frame %1</source>
+            <translation>quadro %1</translation>
+        </message>
+        <message>
+            <source>Variables</source>
+            <translation>Variáveis</translation>
+        </message>
+        <message>
+            <source>Select an event in the Events list first</source>
+            <translation>Selecione primeiro um evento na lista de eventos</translation>
+        </message>
+        <message>
+            <source>Breakpoint</source>
+            <translation>Ponto de interrupção</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>Alteração de extensão</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>Salvar (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export HTML5…</source>
+            <translation>Exportar HTML5…</translation>
+        </message>
+        <message>
+            <source>A web page with the game, the engine and every asset in one file</source>
+            <translation>Uma página web com o jogo, o motor e todos os recursos em um arquivo</translation>
+        </message>
+        <message>
+            <source>Play Game</source>
+            <translation>Jogar</translation>
+        </message>
+        <message>
+            <source>Run the game here (F5); Esc stops</source>
+            <translation>Rodar o jogo aqui (F5); Esc para</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Pausar</translation>
+        </message>
+        <message>
+            <source>Pause or resume the running game (F6)</source>
+            <translation>Pausar ou continuar o jogo em execução (F6)</translation>
+        </message>
+        <message>
+            <source>Step Frame</source>
+            <translation>Avançar quadro</translation>
+        </message>
+        <message>
+            <source>Run one frame (1/60 s) and pause (F10)</source>
+            <translation>Executa um quadro (1/60 s) e pausa (F10)</translation>
+        </message>
+        <message>
+            <source>■ Stop</source>
+            <translation>■ Parar</translation>
+        </message>
+        <message>
+            <source>Stop and go back to editing</source>
+            <translation>Parar e voltar à edição</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Adição</translation>
+        </message>
+        <message>
+            <source>Objects to place in the scene</source>
+            <translation>Objetos para colocar na cena</translation>
+        </message>
+        <message>
+            <source>Empty Object</source>
+            <translation>Objeto vazio</translation>
+        </message>
+        <message>
+            <source>Sprite (picture)</source>
+            <translation>Sprite (imagem)</translation>
+        </message>
+        <message>
+            <source>Player (platformer)</source>
+            <translation>Jogador (plataforma)</translation>
+        </message>
+        <message>
+            <source>Player (top-down)</source>
+            <translation>Jogador (visão de cima)</translation>
+        </message>
+        <message>
+            <source>Platform (solid)</source>
+            <translation>Plataforma (sólida)</translation>
+        </message>
+        <message>
+            <source>Coin (collectible)</source>
+            <translation>Moeda (coletável)</translation>
+        </message>
+        <message>
+            <source>Enemy (follows the player)</source>
+            <translation>Inimigo (segue o jogador)</translation>
+        </message>
+        <message>
+            <source>Score text (on screen)</source>
+            <translation>Texto da pontuação (na tela)</translation>
+        </message>
+        <message>
+            <source>+ Behaviour</source>
+            <translation>+ Comportamento</translation>
+        </message>
+        <message>
+            <source>Ready-made movement and game rules for the selected object</source>
+            <translation>Movimentos e regras de jogo prontos para o objeto selecionado</translation>
+        </message>
+        <message>
+            <source>Assets</source>
+            <translation>Recursos</translation>
+        </message>
+        <message>
+            <source>Pictures and sounds the game uses (copied next to the scene)</source>
+            <translation>Imagens e sons do jogo (copiados ao lado da cena)</translation>
+        </message>
+        <message>
+            <source>Import Picture…</source>
+            <translation>Importar imagem…</translation>
+        </message>
+        <message>
+            <source>Import Sound…</source>
+            <translation>Importar som…</translation>
+        </message>
+        <message>
+            <source>Scene</source>
+            <translation>Cena</translation>
+        </message>
+        <message>
+            <source>Size, gravity, variables, templates</source>
+            <translation>Tamanho, gravidade, variáveis, modelos</translation>
+        </message>
+        <message>
+            <source>Scene Settings…</source>
+            <translation>Configurações da cena…</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>Largura</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>Altura</translation>
+        </message>
+        <message>
+            <source>Gravity</source>
+            <translation>Gravidade</translation>
+        </message>
+        <message>
+            <source>Scene Settings</source>
+            <translation>Configurações da cena</translation>
+        </message>
+        <message>
+            <source>Background Colour…</source>
+            <translation>Cor de fundo…</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Fundo</translation>
+        </message>
+        <message>
+            <source>Add Variable…</source>
+            <translation>Adicionar variável…</translation>
+        </message>
+        <message>
+            <source>Add Variable</source>
+            <translation>Adicionar variável</translation>
+        </message>
+        <message>
+            <source>Name (like score, lives)</source>
+            <translation>Nome (como score, lives)</translation>
+        </message>
+        <message>
+            <source>Make Template from Selection</source>
+            <translation>Criar modelo a partir da seleção</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>Modelo</translation>
+        </message>
+        <message>
+            <source>Template name (for spawning)</source>
+            <translation>Nome do modelo (para gerar)</translation>
+        </message>
+        <message>
+            <source>Template "%1" made: spawners and "Create from template" can use it</source>
+            <translation>Modelo "%1" criado: geradores e "Criar a partir do modelo" podem usá-lo</translation>
+        </message>
+        <message>
+            <source>Duplicate Selection</source>
+            <translation>Duplicar seleção</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>Duplicar</translation>
+        </message>
+    </context>
+    <context>
+        <name>SceneParts</name>
+        <message>
+            <source>Shape</source>
+            <translation>Forma</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>Tipo</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>Largura</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>Altura</translation>
+        </message>
+        <message>
+            <source>Radius</source>
+            <translation>Raio</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Cor</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>Estrutura</translation>
+        </message>
+        <message>
+            <source>Corner radius</source>
+            <translation>Raio do canto</translation>
+        </message>
+        <message>
+            <source>Sprite</source>
+            <translation>Sprite</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>Imagem</translation>
+        </message>
+        <message>
+            <source>Mirror</source>
+            <translation>Espelho</translation>
+        </message>
+        <message>
+            <source>Sheet columns</source>
+            <translation>Colunas da folha</translation>
+        </message>
+        <message>
+            <source>Sheet rows</source>
+            <translation>Linhas da folha</translation>
+        </message>
+        <message>
+            <source>Animation fps</source>
+            <translation>fps da animação</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>Animações</translation>
+        </message>
+        <message>
+            <source>idle 0-3, run 4-9@12, jump 10-12 once</source>
+            <translation>idle 0-3, run 4-9@12, jump 10-12 once</translation>
+        </message>
+        <message>
+            <source>Start animation</source>
+            <translation>Animação inicial</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Texto</translation>
+        </message>
+        <message>
+            <source>Text ({score} shows a variable)</source>
+            <translation>Texto ({score} mostra uma variável)</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Tamanho</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>Alinhar</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>Negrito</translation>
+        </message>
+        <message>
+            <source>Physics body</source>
+            <translation>Corpo físico</translation>
+        </message>
+        <message>
+            <source>Gravity</source>
+            <translation>Gravidade</translation>
+        </message>
+        <message>
+            <source>Friction</source>
+            <translation>Atrito</translation>
+        </message>
+        <message>
+            <source>Bounce</source>
+            <translation>Quique</translation>
+        </message>
+        <message>
+            <source>Air drag</source>
+            <translation>Resistência do ar</translation>
+        </message>
+        <message>
+            <source>Top speed</source>
+            <translation>Velocidade máxima</translation>
+        </message>
+        <message>
+            <source>Collider</source>
+            <translation>Colisor</translation>
+        </message>
+        <message>
+            <source>Offset X</source>
+            <translation>Deslocamento X</translation>
+        </message>
+        <message>
+            <source>Offset Y</source>
+            <translation>Deslocamento Y</translation>
+        </message>
+        <message>
+            <source>Trigger (no push)</source>
+            <translation>Gatilho (não empurra)</translation>
+        </message>
+        <message>
+            <source>Tilemap</source>
+            <translation>Mapa de blocos</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Mapa</translation>
+        </message>
+        <message>
+            <source>rows split by |; . or space is empty</source>
+            <translation>linhas separadas por |; . ou espaço é vazio</translation>
+        </message>
+        <message>
+            <source>Tile size</source>
+            <translation>Tamanho do bloco</translation>
+        </message>
+        <message>
+            <source>Colours</source>
+            <translation>Cores</translation>
+        </message>
+        <message>
+            <source>#:#6b4f3a =:#2e8b57</source>
+            <translation>#:#6b4f3a =:#2e8b57</translation>
+        </message>
+        <message>
+            <source>Solid tiles</source>
+            <translation>Blocos sólidos</translation>
+        </message>
+        <message>
+            <source>characters that block, like #=</source>
+            <translation>caracteres que bloqueiam, como #=</translation>
+        </message>
+        <message>
+            <source>Particles</source>
+            <translation>Partículas</translation>
+        </message>
+        <message>
+            <source>Per second</source>
+            <translation>Por segundo</translation>
+        </message>
+        <message>
+            <source>Life (seconds)</source>
+            <translation>Vida (segundos)</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Velocidade</translation>
+        </message>
+        <message>
+            <source>Direction (degrees, -90 = up)</source>
+            <translation>Direção (graus, -90 = cima)</translation>
+        </message>
+        <message>
+            <source>Spread (degrees)</source>
+            <translation>Dispersão (graus)</translation>
+        </message>
+        <message>
+            <source>Fade out</source>
+            <translation>Fade out</translation>
+        </message>
+        <message>
+            <source>Emit all the time</source>
+            <translation>Emitir sempre</translation>
+        </message>
+        <message>
+            <source>Camera</source>
+            <translation>Câmera</translation>
+        </message>
+        <message>
+            <source>Follow this</source>
+            <translation>Seguir este</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Zoom</translation>
+        </message>
+        <message>
+            <source>Smoothing</source>
+            <translation>Suavização</translation>
+        </message>
+        <message>
+            <source>Platformer (arrows / A D, jump with ↑ or Space)</source>
+            <translation>Plataforma (setas / A D, pulo com ↑ ou Espaço)</translation>
+        </message>
+        <message>
+            <source>Jump</source>
+            <translation>Pulo</translation>
+        </message>
+        <message>
+            <source>Top-down movement (arrows / WASD)</source>
+            <translation>Movimento de cima (setas / WASD)</translation>
+        </message>
+        <message>
+            <source>Turn to face</source>
+            <translation>Virar para a direção</translation>
+        </message>
+        <message>
+            <source>Follow another</source>
+            <translation>Seguir outro</translation>
+        </message>
+        <message>
+            <source>Target name</source>
+            <translation>Nome do alvo</translation>
+        </message>
+        <message>
+            <source>Stop at</source>
+            <translation>Parar em</translation>
+        </message>
+        <message>
+            <source>Spin</source>
+            <translation>Girar</translation>
+        </message>
+        <message>
+            <source>Degrees per second</source>
+            <translation>Graus por segundo</translation>
+        </message>
+        <message>
+            <source>Move steadily</source>
+            <translation>Mover-se constantemente</translation>
+        </message>
+        <message>
+            <source>X speed</source>
+            <translation>Velocidade X</translation>
+        </message>
+        <message>
+            <source>Y speed</source>
+            <translation>Velocidade Y</translation>
+        </message>
+        <message>
+            <source>Collectible</source>
+            <translation>Coletável</translation>
+        </message>
+        <message>
+            <source>Adds</source>
+            <translation>Soma</translation>
+        </message>
+        <message>
+            <source>To variable</source>
+            <translation>Para a variável</translation>
+        </message>
+        <message>
+            <source>Collected by tag</source>
+            <translation>Coletado pela tag</translation>
+        </message>
+        <message>
+            <source>Sound</source>
+            <translation>Som</translation>
+        </message>
+        <message>
+            <source>Hurts on touch</source>
+            <translation>Causa dano ao tocar</translation>
+        </message>
+        <message>
+            <source>Takes</source>
+            <translation>Tira</translation>
+        </message>
+        <message>
+            <source>From variable</source>
+            <translation>Da variável</translation>
+        </message>
+        <message>
+            <source>Hurts tag</source>
+            <translation>Causa dano à tag</translation>
+        </message>
+        <message>
+            <source>Spawner</source>
+            <translation>Gerador</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>Modelo</translation>
+        </message>
+        <message>
+            <source>Every (seconds)</source>
+            <translation>A cada (segundos)</translation>
+        </message>
+        <message>
+            <source>Wrap around the screen</source>
+            <translation>Atravessar a borda da tela</translation>
+        </message>
+        <message>
+            <source>Remove when off screen</source>
+            <translation>Remover fora da tela</translation>
+        </message>
+        <message>
+            <source>Margin</source>
+            <translation>Margem</translation>
+        </message>
+        <message>
+            <source>Blink</source>
+            <translation>Piscar</translation>
+        </message>
+        <message>
+            <source>Times per second</source>
+            <translation>Vezes por segundo</translation>
+        </message>
+        <message>
+            <source>Target (empty = self, other, or a name)</source>
+            <translation>Alvo (vazio = si mesmo, other ou um nome)</translation>
+        </message>
+        <message>
+            <source>Set variable</source>
+            <translation>Definir variável</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>Variável</translation>
+        </message>
+        <message>
+            <source>Value (expression)</source>
+            <translation>Valor (expressão)</translation>
+        </message>
+        <message>
+            <source>Add to variable</source>
+            <translation>Somar à variável</translation>
+        </message>
+        <message>
+            <source>Amount (expression)</source>
+            <translation>Quantidade (expressão)</translation>
+        </message>
+        <message>
+            <source>Move by</source>
+            <translation>Mover por</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Move to</source>
+            <translation>Mover para</translation>
+        </message>
+        <message>
+            <source>Set speed</source>
+            <translation>Definir velocidade</translation>
+        </message>
+        <message>
+            <source>Push</source>
+            <translation>Push</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Girar</translation>
+        </message>
+        <message>
+            <source>Degrees</source>
+            <translation>Graus</translation>
+        </message>
+        <message>
+            <source>Create from template</source>
+            <translation>Criar a partir do modelo</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Remover</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Mostrar</translation>
+        </message>
+        <message>
+            <source>Hide</source>
+            <translation>Ocultar</translation>
+        </message>
+        <message>
+            <source>Set text</source>
+            <translation>Definir texto</translation>
+        </message>
+        <message>
+            <source>Text ({score} for variables)</source>
+            <translation>Texto ({score} para variáveis)</translation>
+        </message>
+        <message>
+            <source>Play music</source>
+            <translation>Tocar música</translation>
+        </message>
+        <message>
+            <source>Volume (0-1)</source>
+            <translation>Volume (0-1)</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>Repetir</translation>
+        </message>
+        <message>
+            <source>Stop music</source>
+            <translation>Parar música</translation>
+        </message>
+        <message>
+            <source>Set music volume</source>
+            <translation>Definir volume da música</translation>
+        </message>
+        <message>
+            <source>Burst of particles</source>
+            <translation>Explosão de partículas</translation>
+        </message>
+        <message>
+            <source>How many</source>
+            <translation>Quantas</translation>
+        </message>
+        <message>
+            <source>Animate a value (tween)</source>
+            <translation>Animar um valor (tween)</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>Valor</translation>
+        </message>
+        <message>
+            <source>To (expression)</source>
+            <translation>Até (expressão)</translation>
+        </message>
+        <message>
+            <source>Add to the current value</source>
+            <translation>Somar ao valor atual</translation>
+        </message>
+        <message>
+            <source>Seconds</source>
+            <translation>Segundos</translation>
+        </message>
+        <message>
+            <source>Easing</source>
+            <translation>Suavização</translation>
+        </message>
+        <message>
+            <source>Play animation</source>
+            <translation>Reproduzir animação</translation>
+        </message>
+        <message>
+            <source>Animation name</source>
+            <translation>Nome da animação</translation>
+        </message>
+        <message>
+            <source>Play sound</source>
+            <translation>Tocar som</translation>
+        </message>
+        <message>
+            <source>Go to scene</source>
+            <translation>Ir para a cena</translation>
+        </message>
+        <message>
+            <source>Scene file name</source>
+            <translation>Nome do arquivo da cena</translation>
+        </message>
+        <message>
+            <source>Restart the scene</source>
+            <translation>Reiniciar a cena</translation>
+        </message>
+        <message>
+            <source>Shake the screen</source>
+            <translation>Tremer a tela</translation>
+        </message>
+        <message>
+            <source>Strength (pixels)</source>
+            <translation>Força (pixels)</translation>
+        </message>
+        <message>
+            <source>Set game speed</source>
+            <translation>Definir velocidade do jogo</translation>
+        </message>
+        <message>
+            <source>Speed (1 = normal, 0.3 = slow motion, 0 = pause)</source>
+            <translation>Velocidade (1 = normal, 0,3 = câmera lenta, 0 = pausa)</translation>
+        </message>
+        <message>
+            <source>Save the game (variables)</source>
+            <translation>Salvar o jogo (variáveis)</translation>
+        </message>
+        <message>
+            <source>Load the saved game</source>
+            <translation>Carregar o jogo salvo</translation>
+        </message>
+        <message>
+            <source>Log a message</source>
+            <translation>Registrar uma mensagem</translation>
+        </message>
+        <message>
+            <source>When the game starts</source>
+            <translation>Quando o jogo começa</translation>
+        </message>
+        <message>
+            <source>Every frame</source>
+            <translation>A cada quadro</translation>
+        </message>
+        <message>
+            <source>When a key is pressed</source>
+            <translation>Ao pressionar uma tecla</translation>
+        </message>
+        <message>
+            <source>While a key is held</source>
+            <translation>Enquanto uma tecla está pressionada</translation>
+        </message>
+        <message>
+            <source>When it touches (tag or name)</source>
+            <translation>Ao tocar (tag ou nome)</translation>
+        </message>
+        <message>
+            <source>When clicked</source>
+            <translation>Ao clicar</translation>
+        </message>
+        <message>
+            <source>Every N seconds</source>
+            <translation>A cada N segundos</translation>
+        </message>
+    </context>
+    <context>
         <name>ScreenRecorder</name>
         <message>
             <source>Recording needs ffmpeg to make the GIF or video. Install it (brew install ffmpeg, winget install ffmpeg, or your package manager).</source>
@@ -25838,6 +27372,18 @@ Menos que os %n bytes da instrução: o resto vira NOP.</numerusform>
             <translation>Ctrl/Cmd+clique em um símbolo para ir à definição.</translation>
         </message>
         <message>
+            <source>Permission: Change Studio Editors</source>
+            <translation>Permissão: alterar editores do Studio</translation>
+        </message>
+        <message>
+            <source>What the AI chat may do to the open game scene, UI design, picture, document or other Studio editor. Read only: it can look but not change anything. Ask every time: you see each change before it is applied. Allow all: changes are applied at once; each one is still a single undo step in the editor.</source>
+            <translation>O que o chat de IA pode fazer com a cena de jogo, o design de UI, a imagem, o documento ou outro editor do Studio aberto. Somente leitura: pode olhar, mas não mudar nada. Perguntar sempre: você vê cada alteração antes de ser aplicada. Permitir tudo: as alterações são aplicadas na hora; cada uma ainda é um único passo de desfazer no editor.</translation>
+        </message>
+        <message>
+            <source>Read only</source>
+            <translation>Somente leitura</translation>
+        </message>
+        <message>
             <source>Editor: Minimap &amp; Scrolling</source>
             <translation>Editor: minimapa e rolagem</translation>
         </message>
@@ -26372,6 +27918,10 @@ Menos que os %n bytes da instrução: o resto vira NOP.</numerusform>
         <message>
             <source>Workbench</source>
             <translation>Workbench</translation>
+        </message>
+        <message>
+            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio, and a UI design or flow to the Dev Studio. Off: everything opens in the Code Studio.</source>
+            <translation>Abrir imagem, fonte, som, vídeo, modelo 3D ou desenho muda para o Designer Studio, e um design de UI ou fluxo para o Dev Studio. Desligado: tudo abre no Code Studio.</translation>
         </message>
         <message>
             <source>New untitled file</source>
@@ -27504,10 +29054,6 @@ Menos que os %n bytes da instrução: o resto vira NOP.</numerusform>
         <message>
             <source>Studio Follows the File</source>
             <translation>O Studio acompanha o arquivo</translation>
-        </message>
-        <message>
-            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio. Off: everything opens in the Code Studio.</source>
-            <translation>Abrir imagem, fonte, som, vídeo, modelo 3D ou desenho muda para o Designer Studio. Desligado: tudo abre no Code Studio.</translation>
         </message>
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
@@ -32770,8 +34316,28 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
     <context>
         <name>StudioHome</name>
         <message>
+            <source>Build screens visually and draw programs as flows that run here and export to Python.</source>
+            <translation>Crie telas visualmente e desenhe programas como fluxos que rodam aqui e são exportados para Python.</translation>
+        </message>
+        <message>
             <source>Pixel art and painting, sound and video trimming; 3D models (.obj, .stl, .ply), CAD drawings (.dxf) and documents (.docx, .hwp, .hwpx, .xlsx, .pptx) open for viewing and export.</source>
             <translation>Pixel art e pintura, corte de som e vídeo; modelos 3D (.obj, .stl, .ply), desenhos CAD (.dxf) e documentos (.docx, .hwp, .hwpx, .xlsx, .pptx) abrem para ver e exportar.</translation>
+        </message>
+        <message>
+            <source>New UI Design</source>
+            <translation>Novo design de UI</translation>
+        </message>
+        <message>
+            <source>Open UI Design (.ryui)…</source>
+            <translation>Abrir design de UI (.ryui)…</translation>
+        </message>
+        <message>
+            <source>New Flow (visual program)</source>
+            <translation>Novo fluxo (programa visual)</translation>
+        </message>
+        <message>
+            <source>New Game Scene</source>
+            <translation>Nova cena de jogo</translation>
         </message>
         <message>
             <source>New Pixel Art</source>
@@ -32800,6 +34366,10 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
         <message>
             <source>Designer Studio</source>
             <translation>Designer Studio</translation>
+        </message>
+        <message>
+            <source>Dev Studio</source>
+            <translation>Dev Studio</translation>
         </message>
     </context>
     <context>
@@ -34171,6 +35741,541 @@ Ctrl+Enter executa a instrução do cursor (ou a seleção).</translation>
         <message>
             <source>PNG image (*.png)</source>
             <translation>Imagem PNG (*.png)</translation>
+        </message>
+    </context>
+    <context>
+        <name>UiDesigner</name>
+        <message>
+            <source>+ Text</source>
+            <translation>+ Texto</translation>
+        </message>
+        <message>
+            <source>+ Button</source>
+            <translation>+ Botão</translation>
+        </message>
+        <message>
+            <source>+ Box</source>
+            <translation>+ Caixa</translation>
+        </message>
+        <message>
+            <source>+ Input</source>
+            <translation>+ Campo</translation>
+        </message>
+        <message>
+            <source>+ Image…</source>
+            <translation>+ Imagem…</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>Duplicar</translation>
+        </message>
+        <message>
+            <source>Copy the selected element (Ctrl+D)</source>
+            <translation>Duplicar o elemento selecionado (Ctrl+D)</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Excluir</translation>
+        </message>
+        <message>
+            <source>Delete the selected element (Delete)</source>
+            <translation>Excluir o elemento selecionado (Delete)</translation>
+        </message>
+        <message>
+            <source>To Front</source>
+            <translation>Para a frente</translation>
+        </message>
+        <message>
+            <source>Bring to front</source>
+            <translation>Trazer para a frente</translation>
+        </message>
+        <message>
+            <source>To Back</source>
+            <translation>Para trás</translation>
+        </message>
+        <message>
+            <source>Send to back</source>
+            <translation>Enviar para trás</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Desfazer</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>Desfazer (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>Refazer</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>Refazer (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Desktop 1280×800</source>
+            <translation>Desktop 1280×800</translation>
+        </message>
+        <message>
+            <source>Window 800×600</source>
+            <translation>Janela 800×600</translation>
+        </message>
+        <message>
+            <source>Phone 390×844</source>
+            <translation>Celular 390×844</translation>
+        </message>
+        <message>
+            <source>Tablet 820×1180</source>
+            <translation>Tablet 820×1180</translation>
+        </message>
+        <message>
+            <source>Custom…</source>
+            <translation>Personalizado…</translation>
+        </message>
+        <message>
+            <source>Screen size</source>
+            <translation>Tamanho da tela</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Visualizar</translation>
+        </message>
+        <message>
+            <source>Export as HTML and show it</source>
+            <translation>Exportar como HTML e mostrar</translation>
+        </message>
+        <message>
+            <source>Export HTML…</source>
+            <translation>Exportar HTML…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a standalone HTML page</source>
+            <translation>Salvar a tela como página HTML independente</translation>
+        </message>
+        <message>
+            <source>Export QML…</source>
+            <translation>Exportar QML…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a Qt Quick (QML) file, anchors included</source>
+            <translation>Salva a tela como arquivo Qt Quick (QML), com âncoras</translation>
+        </message>
+        <message>
+            <source>Export React…</source>
+            <translation>Exportar React…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a React component (JSX)</source>
+            <translation>Salvar a tela como componente React (JSX)</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>Alinhar</translation>
+        </message>
+        <message>
+            <source>Line up the selected elements; one element lines up with the screen</source>
+            <translation>Alinha os elementos selecionados; um só se alinha à tela</translation>
+        </message>
+        <message>
+            <source>Left Edges</source>
+            <translation>Bordas esquerdas</translation>
+        </message>
+        <message>
+            <source>Horizontal Centres</source>
+            <translation>Centros horizontais</translation>
+        </message>
+        <message>
+            <source>Right Edges</source>
+            <translation>Bordas direitas</translation>
+        </message>
+        <message>
+            <source>Top Edges</source>
+            <translation>Bordas superiores</translation>
+        </message>
+        <message>
+            <source>Vertical Centres</source>
+            <translation>Centros verticais</translation>
+        </message>
+        <message>
+            <source>Bottom Edges</source>
+            <translation>Bordas inferiores</translation>
+        </message>
+        <message>
+            <source>Distribute Horizontally</source>
+            <translation>Distribuir horizontalmente</translation>
+        </message>
+        <message>
+            <source>Distribute Vertically</source>
+            <translation>Distribuir verticalmente</translation>
+        </message>
+        <message>
+            <source>UI Designer</source>
+            <translation>Designer de UI</translation>
+        </message>
+        <message>
+            <source>Select three or more elements to distribute.</source>
+            <translation>Selecione três ou mais elementos para distribuir.</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>Organizar</translation>
+        </message>
+        <message>
+            <source>Place the selected elements in a row, a column or a grid</source>
+            <translation>Coloca os elementos selecionados em linha, coluna ou grade</translation>
+        </message>
+        <message>
+            <source>In a Row…</source>
+            <translation>Em linha…</translation>
+        </message>
+        <message>
+            <source>In a Column…</source>
+            <translation>Em coluna…</translation>
+        </message>
+        <message>
+            <source>In a Grid…</source>
+            <translation>Em grade…</translation>
+        </message>
+        <message>
+            <source>Select two or more elements to arrange.</source>
+            <translation>Selecione dois ou mais elementos para organizar.</translation>
+        </message>
+        <message>
+            <source>Gap (px):</source>
+            <translation>Espaçamento (px):</translation>
+        </message>
+        <message>
+            <source>Columns:</source>
+            <translation>Colunas:</translation>
+        </message>
+        <message>
+            <source>Group into Row Container</source>
+            <translation>Agrupar em contêiner de linha</translation>
+        </message>
+        <message>
+            <source>Group into Column Container</source>
+            <translation>Agrupar em contêiner de coluna</translation>
+        </message>
+        <message>
+            <source>Group into Wrapping Container</source>
+            <translation>Agrupar em contêiner com quebra</translation>
+        </message>
+        <message>
+            <source>Take Out of Container</source>
+            <translation>Tirar do contêiner</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Esquerda</translation>
+        </message>
+        <message>
+            <source>Center</source>
+            <translation>Centro</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Direita</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Nenhum</translation>
+        </message>
+        <message>
+            <source>Stretch</source>
+            <translation>Esticar</translation>
+        </message>
+        <message>
+            <source>What the element keeps when the screen gets wider or narrower</source>
+            <translation>O que o elemento mantém quando a tela fica mais larga ou mais estreita</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Topo</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Embaixo</translation>
+        </message>
+        <message>
+            <source>What the element keeps when the screen gets taller or shorter</source>
+            <translation>O que o elemento mantém quando a tela fica mais alta ou mais baixa</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Nome</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Texto</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>Largura</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>Altura</translation>
+        </message>
+        <message>
+            <source>Font size</source>
+            <translation>Tamanho da fonte</translation>
+        </message>
+        <message>
+            <source>Font weight</source>
+            <translation>Peso da fonte</translation>
+        </message>
+        <message>
+            <source>Text align</source>
+            <translation>Alinhamento do texto</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Cor do texto</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Fundo</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Cor da borda</translation>
+        </message>
+        <message>
+            <source>Gradient to</source>
+            <translation>Gradiente até</translation>
+        </message>
+        <message>
+            <source>Gradient angle</source>
+            <translation>Ângulo do gradiente</translation>
+        </message>
+        <message>
+            <source>Shadow blur</source>
+            <translation>Desfoque da sombra</translation>
+        </message>
+        <message>
+            <source>Border width</source>
+            <translation>Largura da borda</translation>
+        </message>
+        <message>
+            <source>Corner radius</source>
+            <translation>Raio do canto</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>Opacidade</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>Rotação</translation>
+        </message>
+        <message>
+            <source>Anchor (horizontal)</source>
+            <translation>Âncora (horizontal)</translation>
+        </message>
+        <message>
+            <source>Anchor (vertical)</source>
+            <translation>Âncora (vertical)</translation>
+        </message>
+        <message>
+            <source>Row</source>
+            <translation>Linha</translation>
+        </message>
+        <message>
+            <source>Column</source>
+            <translation>Coluna</translation>
+        </message>
+        <message>
+            <source>Wrap</source>
+            <translation>Quebra</translation>
+        </message>
+        <message>
+            <source>How this element places the elements inside it</source>
+            <translation>Como este elemento posiciona os elementos dentro dele</translation>
+        </message>
+        <message>
+            <source>Another screen (.ryui in the same folder) that a click opens in Preview and in the exported HTML, React and QML</source>
+            <translation>Outra tela (.ryui da mesma pasta) que um clique abre na prévia e no HTML, React e QML exportados</translation>
+        </message>
+        <message>
+            <source>Layout of children</source>
+            <translation>Layout dos filhos</translation>
+        </message>
+        <message>
+            <source>Gap</source>
+            <translation>Espaçamento</translation>
+        </message>
+        <message>
+            <source>Padding</source>
+            <translation>Preenchimento</translation>
+        </message>
+        <message>
+            <source>On click, go to</source>
+            <translation>Ao clicar, ir para</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Cor</translation>
+        </message>
+        <message>
+            <source>Gradient Colour</source>
+            <translation>Cor do gradiente</translation>
+        </message>
+        <message>
+            <source> copy</source>
+            <translation> cópia</translation>
+        </message>
+        <message>
+            <source>Ctrl+D</source>
+            <translation>Ctrl+D</translation>
+        </message>
+        <message>
+            <source>Screen Size</source>
+            <translation>Tamanho da tela</translation>
+        </message>
+        <message>
+            <source>Width × height (px):</source>
+            <translation>Largura × altura (px):</translation>
+        </message>
+        <message>
+            <source>Export HTML</source>
+            <translation>Exportar HTML</translation>
+        </message>
+        <message>
+            <source>Saved %1</source>
+            <translation>%1 salvo</translation>
+        </message>
+        <message>
+            <source>Untitled UI</source>
+            <translation>UI sem título</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>Não foi possível abrir %1: %2</translation>
+        </message>
+        <message>
+            <source>Save UI</source>
+            <translation>Salvar UI</translation>
+        </message>
+        <message>
+            <source>RYTE UI (*.ryui)</source>
+            <translation>UI do RYTE (*.ryui)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>Não foi possível salvar %1: %2</translation>
+        </message>
+        <message>
+            <source>Run App</source>
+            <translation>Executar app</translation>
+        </message>
+        <message>
+            <source>App Window</source>
+            <translation>Janela do app</translation>
+        </message>
+        <message>
+            <source>Frameless (the app draws its own window)</source>
+            <translation>Sem moldura (o app desenha a própria janela)</translation>
+        </message>
+        <message>
+            <source>Own title bar with close and minimise (frameless)</source>
+            <translation>Barra de título própria com fechar e minimizar (sem moldura)</translation>
+        </message>
+        <message>
+            <source>Resizable</source>
+            <translation>Redimensionável</translation>
+        </message>
+        <message>
+            <source>Always on top</source>
+            <translation>Sempre no topo</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Window opacity</source>
+            <translation>Opacidade da janela</translation>
+        </message>
+        <message>
+            <source>Title bar colour</source>
+            <translation>Cor da barra de título</translation>
+        </message>
+        <message>
+            <source>Title text colour</source>
+            <translation>Cor do texto do título</translation>
+        </message>
+        <message>
+            <source>App Script</source>
+            <translation>Script do app</translation>
+        </message>
+        <message>
+            <source>JavaScript run when the app starts. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</source>
+            <translation>JavaScript executado quando o app inicia. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</translation>
+        </message>
+        <message>
+            <source>Click Script</source>
+            <translation>Script de clique</translation>
+        </message>
+        <message>
+            <source>Select an element first</source>
+            <translation>Selecione primeiro um elemento</translation>
+        </message>
+        <message>
+            <source>Click Script: %1</source>
+            <translation>Script de clique: %1</translation>
+        </message>
+        <message>
+            <source>JavaScript run when this element is clicked in the running app; `self` is its name. Example: app.setText("result", app.value("name") + "!")</source>
+            <translation>JavaScript executado ao clicar neste elemento no app; `self` é o nome dele. Exemplo: app.setText("result", app.value("name") + "!")</translation>
+        </message>
+        <message>
+            <source>Export React</source>
+            <translation>Exportar React</translation>
+        </message>
+        <message>
+            <source>React component (*.jsx)</source>
+            <translation>Componente React (*.jsx)</translation>
+        </message>
+        <message>
+            <source>Export QML</source>
+            <translation>Exportar QML</translation>
+        </message>
+        <message>
+            <source>QML file (*.qml)</source>
+            <translation>Arquivo QML (*.qml)</translation>
+        </message>
+        <message>
+            <source>Choose an Image</source>
+            <translation>Escolher uma imagem</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.jpeg *.gif *.webp *.svg)</source>
+            <translation>Imagens (*.png *.jpg *.jpeg *.gif *.webp *.svg)</translation>
+        </message>
+        <message>
+            <source>Custom: %1×%2</source>
+            <translation>Personalizado: %1×%2</translation>
+        </message>
+        <message>
+            <source>Add…</source>
+            <translation>Adicionar…</translation>
+        </message>
+        <message>
+            <source>(nothing)</source>
+            <translation>(nada)</translation>
+        </message>
+        <message>
+            <source>%1 (missing)</source>
+            <translation>%1 (ausente)</translation>
         </message>
     </context>
     <context>

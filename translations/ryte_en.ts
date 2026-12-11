@@ -48,6 +48,13 @@
         </translation>
     </message>
     <message numerus="yes">
+        <source>%1: applied %n change(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>Apply %n operation(s)?</source>
         <translation>
             <numerusform>Apply %n operation?</numerusform>
@@ -604,6 +611,30 @@
         <translation>
             <numerusform>all (%n sample)</numerusform>
             <numerusform>all (%n samples)</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>FlowEditor</name>
+    <message numerus="yes">
+        <source>Stopped by an error after %n step(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Finished in %n step(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Paused before the highlighted step (%n step(s) so far)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
 </context>
@@ -1537,6 +1568,16 @@ Fewer than the instruction&apos;s %n bytes: the rest become NOPs.</numerusform>
         <translation type="unfinished">
             <numerusform></numerusform>
             <numerusform></numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>SceneEditor</name>
+    <message numerus="yes">
+        <source>%n object(s)</source>
+        <translation type="unfinished">
+            <numerusform>%n object</numerusform>
+            <numerusform>%n objects</numerusform>
         </translation>
     </message>
 </context>

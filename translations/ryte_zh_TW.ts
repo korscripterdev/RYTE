@@ -1010,6 +1010,28 @@ Undo them anyway?</source>
             <translation>未回答</translation>
         </message>
         <message>
+            <source>AI wants to change the screen</source>
+            <translation>AI 想要變更畫面</translation>
+        </message>
+        <message>
+            <source>Apply these changes?
+
+• %1</source>
+            <translation>套用這些變更？
+
+• %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1: applied %n change(s)</source>
+            <translation>
+                <numerusform>%1：已套用 %n 項變更</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>UI design</source>
+            <translation>UI 設計</translation>
+        </message>
+        <message>
             <source>AI wants to create a file</source>
             <translation>AI 想要建立檔案</translation>
         </message>
@@ -1060,6 +1082,10 @@ Undo them anyway?</source>
         <message>
             <source>AI CHAT · DESIGNER STUDIO</source>
             <translation>AI 聊天 · 設計師工作室</translation>
+        </message>
+        <message>
+            <source>AI CHAT · DEV STUDIO</source>
+            <translation>AI 聊天 · DEV 工作室</translation>
         </message>
         <message>
             <source>Markdown (*.md)</source>
@@ -1266,6 +1292,14 @@ Undo them anyway?</source>
         <message>
             <source>The AI will %1 without asking you, including mistakes it makes. Changes can be undone from the Changes page, commands cannot. Allow all?</source>
             <translation>AI 將不經詢問地執行「%1」，包括它犯的錯誤。檔案變更可在「變更」頁面復原，命令則不能。全部允許？</translation>
+        </message>
+        <message>
+            <source>Change Studio editors</source>
+            <translation>變更工作室編輯器</translation>
+        </message>
+        <message>
+            <source>Read only</source>
+            <translation>唯讀</translation>
         </message>
         <message>
             <source>Permission Settings…</source>
@@ -1807,6 +1841,17 @@ Undo them anyway?</source>
         <message>
             <source>API Workbench</source>
             <translation>API 工作台</translation>
+        </message>
+    </context>
+    <context>
+        <name>AppRunner</name>
+        <message>
+            <source>The screen "%1" could not be opened</source>
+            <translation>無法開啟畫面「%1」</translation>
+        </message>
+        <message>
+            <source>Script error in %1: %2</source>
+            <translation>%1 中的指令碼錯誤：%2</translation>
         </message>
     </context>
     <context>
@@ -4274,10 +4319,6 @@ Macros: %8</source>
             <translation>已關閉視窗</translation>
         </message>
         <message>
-            <source>Switch to the CODE or DESIGNER studio</source>
-            <translation>切換到 CODE 或 DESIGNER 工作室</translation>
-        </message>
-        <message>
             <source>Open a folder as the workspace, or a file in an editor</source>
             <translation>將資料夾開啟為工作區，或在編輯器中開啟檔案</translation>
         </message>
@@ -4396,6 +4437,10 @@ Macros: %8</source>
         <message>
             <source>Rest the command pointer where it is (shows the tooltip)</source>
             <translation>讓命令指標停在原處（顯示工具提示）</translation>
+        </message>
+        <message>
+            <source>Switch to the CODE, DEV or DESIGNER studio</source>
+            <translation>切換到 CODE、DEV 或 DESIGNER 工作室</translation>
         </message>
         <message>
             <source>Print a setting's value, default and allowed values</source>
@@ -8274,6 +8319,14 @@ A program can change files and settings on this computer. Run only programs you 
             <translation>RYTE 專案</translation>
         </message>
         <message>
+            <source>RYTE UI Design</source>
+            <translation>RYTE UI 設計</translation>
+        </message>
+        <message>
+            <source>RYTE Flow</source>
+            <translation>RYTE 流程</translation>
+        </message>
+        <message>
             <source>Pixel Studio Picture</source>
             <translation>像素工作室圖片</translation>
         </message>
@@ -8284,6 +8337,10 @@ A program can change files and settings on this computer. Run only programs you 
         <message>
             <source>RYTE Video Project</source>
             <translation>RYTE 影片專案</translation>
+        </message>
+        <message>
+            <source>RYTE Game Scene</source>
+            <translation>RYTE 遊戲場景</translation>
         </message>
         <message>
             <source>RYTE 3D Scene</source>
@@ -8506,6 +8563,231 @@ A program can change files and settings on this computer. Run only programs you 
         <message>
             <source>Self: %1 samples (%2)</source>
             <translation>自身：%1 個樣本 (%2)</translation>
+        </message>
+    </context>
+    <context>
+        <name>FlowEditor</name>
+        <message>
+            <source>Start</source>
+            <translation>開始</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>列印</translation>
+        </message>
+        <message>
+            <source>Set Variable</source>
+            <translation>設定變數</translation>
+        </message>
+        <message>
+            <source>If</source>
+            <translation>if</translation>
+        </message>
+        <message>
+            <source>While</source>
+            <translation>迴圈</translation>
+        </message>
+        <message>
+            <source>End</source>
+            <translation>結束</translation>
+        </message>
+        <message>
+            <source>then</source>
+            <translation>那麼</translation>
+        </message>
+        <message>
+            <source>else</source>
+            <translation>否則</translation>
+        </message>
+        <message>
+            <source>loop</source>
+            <translation>迴圈</translation>
+        </message>
+        <message>
+            <source>done</source>
+            <translation>完成</translation>
+        </message>
+        <message>
+            <source>Add a step; drag from a dot at its bottom to the step that follows</source>
+            <translation>新增步驟；從其底部的圓點拖曳到下一步進行連接</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>刪除</translation>
+        </message>
+        <message>
+            <source>Delete the selected step or arrow (Delete)</source>
+            <translation>刪除所選步驟或箭頭（Delete）</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>復原</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>復原 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>重做</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>取消復原 (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Run</source>
+            <translation>執行</translation>
+        </message>
+        <message>
+            <source>Run the program to the end or to a breakpoint (F5)</source>
+            <translation>執行程式到結束或中斷點（F5）</translation>
+        </message>
+        <message>
+            <source>Step</source>
+            <translation>步驟</translation>
+        </message>
+        <message>
+            <source>Run one step (F10)</source>
+            <translation>執行一步（F10）</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>Stop and start over (Shift+F5)</source>
+            <translation>停止並從頭開始（Shift+F5）</translation>
+        </message>
+        <message>
+            <source>Breakpoint</source>
+            <translation>中斷點</translation>
+        </message>
+        <message>
+            <source>Stop before the selected step (F9)</source>
+            <translation>在所選步驟前停止（F9）</translation>
+        </message>
+        <message>
+            <source>Export Python…</source>
+            <translation>匯出 Python…</translation>
+        </message>
+        <message>
+            <source>Save the program as a Python script</source>
+            <translation>將程式儲存為 Python 指令碼</translation>
+        </message>
+        <message>
+            <source>Blocks</source>
+            <translation>區塊</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>變數</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>值</translation>
+        </message>
+        <message>
+            <source>What the program prints appears here.</source>
+            <translation>程式列印的內容顯示在這裡。</translation>
+        </message>
+        <message>
+            <source>Untitled Flow</source>
+            <translation>未命名流程</translation>
+        </message>
+        <message>
+            <source>Select and press Delete to remove this arrow</source>
+            <translation>選取後按 Delete 刪除此箭頭</translation>
+        </message>
+        <message>
+            <source>Select a step to edit it.</source>
+            <translation>選取一個步驟進行編輯。</translation>
+        </message>
+        <message>
+            <source>a name, like total</source>
+            <translation>名稱，例如 total</translation>
+        </message>
+        <message>
+            <source>an expression, like x + 1 or 'Hello ' + name</source>
+            <translation>運算式，例如 x + 1 或 'Hello ' + name</translation>
+        </message>
+        <message>
+            <source>Condition</source>
+            <translation>條件</translation>
+        </message>
+        <message>
+            <source>The program starts here.</source>
+            <translation>程式從這裡開始。</translation>
+        </message>
+        <message>
+            <source>The program stops here.</source>
+            <translation>程式在這裡結束。</translation>
+        </message>
+        <message>
+            <source>Expressions are Python: numbers, 'text', True/False, variables, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</source>
+            <translation>運算式使用 Python：數字、'text'、True/False、變數、+ - * / // %、== != &lt; &lt;= &gt; &gt;=、and/or/not、len() str() int() float() round() abs() min() max()。</translation>
+        </message>
+        <message>
+            <source>This flow has no block shape: %1</source>
+            <translation>此流程無法表示為積木：%1</translation>
+        </message>
+        <message>
+            <source>Add steps after Start to build the program.</source>
+            <translation>在「開始」之後新增步驟來建構程式。</translation>
+        </message>
+        <message>
+            <source>Error: %1</source>
+            <translation>錯誤: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Stopped by an error after %n step(s)</source>
+            <translation>
+                <numerusform>執行 %n 步後因錯誤停止</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>Finished in %n step(s)</source>
+            <translation>
+                <numerusform>用 %n 步完成</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>Paused before the highlighted step (%n step(s) so far)</source>
+            <translation>
+                <numerusform>在醒目提示的步驟前暫停（已執行 %n 步）</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Flow</source>
+            <translation>流程</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>無法開啟 %1：%2</translation>
+        </message>
+        <message>
+            <source>Save Flow</source>
+            <translation>儲存流程</translation>
+        </message>
+        <message>
+            <source>RYTE Flow (*.ryflow)</source>
+            <translation>RYTE 流程 (*.ryflow)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>無法儲存 %1：%2</translation>
+        </message>
+        <message>
+            <source>Export Python</source>
+            <translation>匯出 Python</translation>
+        </message>
+        <message>
+            <source>This flow can't be written as Python: %1</source>
+            <translation>此流程無法寫成 Python：%1</translation>
+        </message>
+        <message>
+            <source>Python script (*.py)</source>
+            <translation>Python 指令碼 (*.py)</translation>
         </message>
     </context>
     <context>
@@ -8771,6 +9053,41 @@ A program can change files and settings on this computer. Run only programs you 
         <message>
             <source>F: library function, recognized by a signature</source>
             <translation>F: 透過簽章辨識的函式庫函式</translation>
+        </message>
+    </context>
+    <context>
+        <name>GameRuntime</name>
+        <message>
+            <source>The scene is not valid JSON</source>
+            <translation>場景不是有效的 JSON</translation>
+        </message>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>此版本缺少遊戲引擎執行階段</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no JavaScript engine (Qt QML), so games cannot run</source>
+            <translation>此 RYTE 版本沒有 JavaScript 引擎 (Qt QML)，無法執行遊戲</translation>
+        </message>
+        <message>
+            <source>No sound "%1"</source>
+            <translation>沒有聲音「%1」</translation>
+        </message>
+        <message>
+            <source>Music "%1": %2</source>
+            <translation>音樂「%1」：%2</translation>
+        </message>
+        <message>
+            <source>Playing music "%1"</source>
+            <translation>正在播放音樂「%1」</translation>
+        </message>
+        <message>
+            <source>The saved game is larger than 1 MB and was not saved</source>
+            <translation>存檔大於 1 MB，未儲存</translation>
+        </message>
+        <message>
+            <source>Could not save the game: %1</source>
+            <translation>無法儲存遊戲：%1</translation>
         </message>
     </context>
     <context>
@@ -11463,6 +11780,10 @@ Code: %3</source>
         <message>
             <source>%1 (Workspace)</source>
             <translation>%1 (工作區)</translation>
+        </message>
+        <message>
+            <source>Dev</source>
+            <translation>Dev</translation>
         </message>
         <message>
             <source>%1 Studio · click again for its start page</source>
@@ -18941,6 +19262,14 @@ Max: %4</source>
             <translation>Ctrl+Alt+1</translation>
         </message>
         <message>
+            <source>Studio: Dev Studio</source>
+            <translation>Studio: Dev Studio</translation>
+        </message>
+        <message>
+            <source>Ctrl+Alt+2</source>
+            <translation>Ctrl+Alt+2</translation>
+        </message>
+        <message>
             <source>Studio: Designer Studio</source>
             <translation>Studio: Designer Studio</translation>
         </message>
@@ -18957,6 +19286,10 @@ Max: %4</source>
             <translation>Code Studio</translation>
         </message>
         <message>
+            <source>Dev Studio</source>
+            <translation>Dev Studio</translation>
+        </message>
+        <message>
             <source>Designer Studio</source>
             <translation>Designer Studio</translation>
         </message>
@@ -18969,8 +19302,84 @@ Max: %4</source>
             <translation>在此旁邊顯示：</translation>
         </message>
         <message>
+            <source>Studio: Open Dev Studio in New Window</source>
+            <translation>工作室：在新視窗中開啟 Dev Studio</translation>
+        </message>
+        <message>
             <source>Studio: Open Designer Studio in New Window</source>
             <translation>工作室：在新視窗中開啟 Designer Studio</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New UI Design</source>
+            <translation>Dev Studio：新增 UI 設計</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Open UI Design…</source>
+            <translation>Dev Studio：開啟 UI 設計…</translation>
+        </message>
+        <message>
+            <source>Open UI Design</source>
+            <translation>開啟 UI 設計</translation>
+        </message>
+        <message>
+            <source>RYTE UI (*.ryui)</source>
+            <translation>RYTE UI (*.ryui)</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export QML…</source>
+            <translation>Dev Studio：匯出 QML…</translation>
+        </message>
+        <message>
+            <source>Open a UI design first</source>
+            <translation>請先開啟 UI 設計</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Flow</source>
+            <translation>Dev Studio：新增流程</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export Flow as Python…</source>
+            <translation>Dev Studio：將流程匯出為 Python…</translation>
+        </message>
+        <message>
+            <source>Open a flow first</source>
+            <translation>請先開啟流程</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Game Scene…</source>
+            <translation>Dev Studio：新增遊戲場景…</translation>
+        </message>
+        <message>
+            <source>New Game Scene</source>
+            <translation>新增遊戲場景</translation>
+        </message>
+        <message>
+            <source>Level.ryscene</source>
+            <translation>關卡.ryscene</translation>
+        </message>
+        <message>
+            <source>RYTE game scene (*.ryscene)</source>
+            <translation>RYTE 遊戲場景 (*.ryscene)</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Run App</source>
+            <translation>Dev Studio：執行應用程式</translation>
+        </message>
+        <message>
+            <source>Dev Studio: App Window Settings…</source>
+            <translation>Dev Studio：應用程式視窗設定…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Edit App Script…</source>
+            <translation>Dev Studio：編輯應用程式指令碼…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Edit Click Script of the Selection…</source>
+            <translation>Dev Studio：編輯所選元素的點選指令碼…</translation>
+        </message>
+        <message>
+            <source>Dev Studio: Export React…</source>
+            <translation>Dev Studio：匯出 React…</translation>
         </message>
         <message>
             <source>Designer Studio: New Vector Drawing</source>
@@ -18979,6 +19388,14 @@ Max: %4</source>
         <message>
             <source>Drawing</source>
             <translation>繪圖</translation>
+        </message>
+        <message>
+            <source>Dev Studio: New Game Scene</source>
+            <translation>Dev Studio：新增遊戲場景</translation>
+        </message>
+        <message>
+            <source>Level</source>
+            <translation>電平</translation>
         </message>
         <message>
             <source>Designer Studio: Edit SVG in Vector Editor…</source>
@@ -24354,6 +24771,1118 @@ Fewer than the instruction's %n byte(s): the rest become NOPs.</source>
         </message>
     </context>
     <context>
+        <name>SceneEditor</name>
+        <message>
+            <source>Properties</source>
+            <translation>屬性</translation>
+        </message>
+        <message>
+            <source>When / do</source>
+            <translation>當 / 執行</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>詳細資料</translation>
+        </message>
+        <message>
+            <source>+ Event</source>
+            <translation>+ 事件</translation>
+        </message>
+        <message>
+            <source>+ Action</source>
+            <translation>+ 動作</translation>
+        </message>
+        <message>
+            <source>● Breakpoint</source>
+            <translation>● 中斷點</translation>
+        </message>
+        <message>
+            <source>Pause the game when the selected event runs (also while playing)</source>
+            <translation>所選事件執行時暫停遊戲（執行中也可設定）</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>刪除</translation>
+        </message>
+        <message>
+            <source>Events</source>
+            <translation>事件</translation>
+        </message>
+        <message>
+            <source>// JavaScript for this object:
+// function onStart(self, game) { }
+// function onUpdate(self, game, dt) { self.x += 50 * dt; }
+// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
+// function onKey(self, key, game) { }
+// function onClick(self, game) { }</source>
+            <translation>// 此物件的 JavaScript：
+// function onStart(self, game) { }
+// function onUpdate(self, game, dt) { self.x += 50 * dt; }
+// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
+// function onKey(self, key, game) { }
+// function onClick(self, game) { }</translation>
+        </message>
+        <message>
+            <source>Script</source>
+            <translation>指令碼</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>值</translation>
+        </message>
+        <message>
+            <source>While the game plays: its variables and the selected object's position and speed</source>
+            <translation>遊戲執行時：變數以及所選物件的位置和速度</translation>
+        </message>
+        <message>
+            <source>Watch</source>
+            <translation>監看</translation>
+        </message>
+        <message>
+            <source>Delete Event</source>
+            <translation>刪除事件</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>無法開啟 %1：%2</translation>
+        </message>
+        <message>
+            <source>The scene was made by a newer RYTE</source>
+            <translation>場景由較新版本的 RYTE 建立</translation>
+        </message>
+        <message>
+            <source>This build of RYTE has no JavaScript engine (Qt QML): scenes can be edited as data but not shown or played.</source>
+            <translation>此 RYTE 版本沒有 JavaScript 引擎 (Qt QML)：可以依資料編輯場景，但無法顯示或執行。</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>儲存</translation>
+        </message>
+        <message>
+            <source>The game engine runtime is missing from this build</source>
+            <translation>此版本缺少遊戲引擎執行階段</translation>
+        </message>
+        <message>
+            <source>Could not read the asset %1</source>
+            <translation>無法讀取資源 %1</translation>
+        </message>
+        <message>
+            <source>Export HTML5 Game</source>
+            <translation>匯出 HTML5 遊戲</translation>
+        </message>
+        <message>
+            <source>Web page (*.html)</source>
+            <translation>網頁 (*.html)</translation>
+        </message>
+        <message>
+            <source>Export</source>
+            <translation>匯出</translation>
+        </message>
+        <message>
+            <source>Exported %1: open it in any browser</source>
+            <translation>已匯出 %1：可在任何瀏覽器中開啟</translation>
+        </message>
+        <message>
+            <source>Object</source>
+            <translation>object</translation>
+        </message>
+        <message>
+            <source>Pick an object in the scene or the list.
+Add puts new ones in; Play Game tries it.</source>
+            <translation>在場景或清單中選取一個物件。
+新增可放入新物件；執行遊戲可試玩。</translation>
+        </message>
+        <message>
+            <source>Property</source>
+            <translation>屬性</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名稱</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>旋轉</translation>
+        </message>
+        <message>
+            <source>Scale X</source>
+            <translation>X 縮放</translation>
+        </message>
+        <message>
+            <source>Scale Y</source>
+            <translation>Y 縮放</translation>
+        </message>
+        <message>
+            <source>Layer (draw order)</source>
+            <translation>圖層 (繪製順序)</translation>
+        </message>
+        <message>
+            <source>Visible</source>
+            <translation>顯示</translation>
+        </message>
+        <message>
+            <source>Fixed on screen (HUD)</source>
+            <translation>固定在螢幕上 (HUD)</translation>
+        </message>
+        <message>
+            <source>player, enemy…</source>
+            <translation>player、enemy…</translation>
+        </message>
+        <message>
+            <source>Tags</source>
+            <translation>標籤</translation>
+        </message>
+        <message>
+            <source>Add Component</source>
+            <translation>新增元件</translation>
+        </message>
+        <message>
+            <source>Remove Component</source>
+            <translation>移除元件</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>移除</translation>
+        </message>
+        <message>
+            <source>Remove Behaviour</source>
+            <translation>移除行為</translation>
+        </message>
+        <message>
+            <source>Behaviour</source>
+            <translation>行為</translation>
+        </message>
+        <message>
+            <source>if %1</source>
+            <translation>如果 %1</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>移動</translation>
+        </message>
+        <message>
+            <source>Box</source>
+            <translation>方塊</translation>
+        </message>
+        <message>
+            <source>Ball</source>
+            <translation>球</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>文字</translation>
+        </message>
+        <message>
+            <source>Hello</source>
+            <translation>你好</translation>
+        </message>
+        <message>
+            <source>Sprite</source>
+            <translation>精靈</translation>
+        </message>
+        <message>
+            <source>Import a picture under Assets, then choose it in the sprite's Picture box</source>
+            <translation>在「資源」下匯入圖片，然後在精靈的「圖片」框中選擇它</translation>
+        </message>
+        <message>
+            <source>Player</source>
+            <translation>玩家</translation>
+        </message>
+        <message>
+            <source>Platform</source>
+            <translation>平台</translation>
+        </message>
+        <message>
+            <source>Coin</source>
+            <translation>金幣</translation>
+        </message>
+        <message>
+            <source>Enemy</source>
+            <translation>敵人</translation>
+        </message>
+        <message>
+            <source>Score</source>
+            <translation>得分</translation>
+        </message>
+        <message>
+            <source>Add %1</source>
+            <translation>新增%1</translation>
+        </message>
+        <message>
+            <source>Select an object first</source>
+            <translation>請先選取一個物件</translation>
+        </message>
+        <message>
+            <source>Add Behaviour</source>
+            <translation>新增行為</translation>
+        </message>
+        <message>
+            <source>New Event</source>
+            <translation>新事件</translation>
+        </message>
+        <message>
+            <source>Key (a, ArrowLeft, Space = " "), tag, or seconds</source>
+            <translation>按鍵 (a、ArrowLeft、空白 = " ")、標籤或秒數</translation>
+        </message>
+        <message>
+            <source>Optional: score &gt;= 10 &amp;&amp; self.y &gt; 300</source>
+            <translation>選用：score &gt;= 10 &amp;&amp; self.y &gt; 300</translation>
+        </message>
+        <message>
+            <source>Functions: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin and cos (degrees), atan2(y, x), distance(x1, y1, x2, y2), count("tag")</source>
+            <translation>函式：random(a, b)、randint(a, b)、min、max、abs、floor、ceil、round、sqrt、clamp(v, a, b)、sin 和 cos（角度）、atan2(y, x)、distance(x1, y1, x2, y2)、count("標籤")</translation>
+        </message>
+        <message>
+            <source>When</source>
+            <translation>when</translation>
+        </message>
+        <message>
+            <source>Which</source>
+            <translation>哪個</translation>
+        </message>
+        <message>
+            <source>Only if</source>
+            <translation>僅當</translation>
+        </message>
+        <message>
+            <source>Add Event</source>
+            <translation>新增事件</translation>
+        </message>
+        <message>
+            <source>Choose an event first (or add one)</source>
+            <translation>請先選擇一個事件 (或新增一個)</translation>
+        </message>
+        <message>
+            <source>Add Action</source>
+            <translation>新增動作</translation>
+        </message>
+        <message>
+            <source>Do</source>
+            <translation>執行</translation>
+        </message>
+        <message>
+            <source>Import Sound</source>
+            <translation>匯入聲音</translation>
+        </message>
+        <message>
+            <source>Import Picture</source>
+            <translation>匯入圖片</translation>
+        </message>
+        <message>
+            <source>Sounds (*.wav *.ogg *.mp3)</source>
+            <translation>聲音 (*.wav *.ogg *.mp3)</translation>
+        </message>
+        <message>
+            <source>Pictures (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</source>
+            <translation>圖片 (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</translation>
+        </message>
+        <message>
+            <source>Import</source>
+            <translation>匯入</translation>
+        </message>
+        <message>
+            <source>Could not copy %1</source>
+            <translation>無法複製 %1</translation>
+        </message>
+        <message>
+            <source>"%1" added; sprites and sounds can use it now</source>
+            <translation>已新增「%1」，精靈和聲音現在可以使用它</translation>
+        </message>
+        <message>
+            <source>Games need RYTE built with Qt QML (the JavaScript engine)</source>
+            <translation>遊戲需要帶 Qt QML (JavaScript 引擎) 建置的 RYTE</translation>
+        </message>
+        <message>
+            <source>● Playing — Esc or ■ stops</source>
+            <translation>● 正在執行 — Esc 或 ■ 停止</translation>
+        </message>
+        <message>
+            <source>Drag to move · right-drag pans · wheel zooms · ▶ plays</source>
+            <translation>拖曳以移動 · 右鍵拖曳平移 · 滾輪縮放 · ▶ 執行</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n object(s)</source>
+            <translation>
+                <numerusform>%n 個物件</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>播放</translation>
+        </message>
+        <message>
+            <source>Paused: F6 resumes, F10 steps one frame</source>
+            <translation>已暫停：F6 繼續，F10 前進一格</translation>
+        </message>
+        <message>
+            <source>Playing</source>
+            <translation>執行中</translation>
+        </message>
+        <message>
+            <source>Paused at frame %1</source>
+            <translation>已在第 %1 格暫停</translation>
+        </message>
+        <message>
+            <source>Stopped at a breakpoint: event %1 of %2. F6 resumes, F10 steps one frame</source>
+            <translation>在中斷點停止：%2 的事件 %1。F6 繼續，F10 前進一格</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>時間</translation>
+        </message>
+        <message>
+            <source>frame %1</source>
+            <translation>第 %1 格</translation>
+        </message>
+        <message>
+            <source>Variables</source>
+            <translation>變數</translation>
+        </message>
+        <message>
+            <source>Select an event in the Events list first</source>
+            <translation>請先在事件清單中選擇一個事件</translation>
+        </message>
+        <message>
+            <source>Breakpoint</source>
+            <translation>中斷點</translation>
+        </message>
+        <message>
+            <source>Extension Change</source>
+            <translation>擴充功能所做的變更</translation>
+        </message>
+        <message>
+            <source>Save (Ctrl+S)</source>
+            <translation>儲存 (Ctrl+S)</translation>
+        </message>
+        <message>
+            <source>Export HTML5…</source>
+            <translation>匯出 HTML5…</translation>
+        </message>
+        <message>
+            <source>A web page with the game, the engine and every asset in one file</source>
+            <translation>將遊戲、引擎和所有資源放在一個檔案中的網頁</translation>
+        </message>
+        <message>
+            <source>Play Game</source>
+            <translation>執行遊戲</translation>
+        </message>
+        <message>
+            <source>Run the game here (F5); Esc stops</source>
+            <translation>在此執行遊戲 (F5)；Esc 停止</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>暫停</translation>
+        </message>
+        <message>
+            <source>Pause or resume the running game (F6)</source>
+            <translation>暫停或繼續執行中的遊戲（F6）</translation>
+        </message>
+        <message>
+            <source>Step Frame</source>
+            <translation>單格前進</translation>
+        </message>
+        <message>
+            <source>Run one frame (1/60 s) and pause (F10)</source>
+            <translation>執行一格（1/60 秒）後暫停（F10）</translation>
+        </message>
+        <message>
+            <source>■ Stop</source>
+            <translation>■ 停止</translation>
+        </message>
+        <message>
+            <source>Stop and go back to editing</source>
+            <translation>停止並返回編輯</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>相加</translation>
+        </message>
+        <message>
+            <source>Objects to place in the scene</source>
+            <translation>要放入場景的物件</translation>
+        </message>
+        <message>
+            <source>Empty Object</source>
+            <translation>空物件</translation>
+        </message>
+        <message>
+            <source>Sprite (picture)</source>
+            <translation>精靈 (圖片)</translation>
+        </message>
+        <message>
+            <source>Player (platformer)</source>
+            <translation>玩家 (平台跳躍)</translation>
+        </message>
+        <message>
+            <source>Player (top-down)</source>
+            <translation>玩家 (俯視)</translation>
+        </message>
+        <message>
+            <source>Platform (solid)</source>
+            <translation>平台 (實體)</translation>
+        </message>
+        <message>
+            <source>Coin (collectible)</source>
+            <translation>金幣 (可收集)</translation>
+        </message>
+        <message>
+            <source>Enemy (follows the player)</source>
+            <translation>敵人 (跟隨玩家)</translation>
+        </message>
+        <message>
+            <source>Score text (on screen)</source>
+            <translation>得分文字 (螢幕上)</translation>
+        </message>
+        <message>
+            <source>+ Behaviour</source>
+            <translation>+ 行為</translation>
+        </message>
+        <message>
+            <source>Ready-made movement and game rules for the selected object</source>
+            <translation>為所選物件準備好的移動和遊戲規則</translation>
+        </message>
+        <message>
+            <source>Assets</source>
+            <translation>資源</translation>
+        </message>
+        <message>
+            <source>Pictures and sounds the game uses (copied next to the scene)</source>
+            <translation>遊戲使用的圖片和聲音 (複製到場景旁)</translation>
+        </message>
+        <message>
+            <source>Import Picture…</source>
+            <translation>匯入圖片…</translation>
+        </message>
+        <message>
+            <source>Import Sound…</source>
+            <translation>匯入聲音…</translation>
+        </message>
+        <message>
+            <source>Scene</source>
+            <translation>場景</translation>
+        </message>
+        <message>
+            <source>Size, gravity, variables, templates</source>
+            <translation>尺寸、重力、變數、範本</translation>
+        </message>
+        <message>
+            <source>Scene Settings…</source>
+            <translation>場景設定…</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>寬度</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>高度</translation>
+        </message>
+        <message>
+            <source>Gravity</source>
+            <translation>重力</translation>
+        </message>
+        <message>
+            <source>Scene Settings</source>
+            <translation>場景設定</translation>
+        </message>
+        <message>
+            <source>Background Colour…</source>
+            <translation>背景色彩…</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>背景</translation>
+        </message>
+        <message>
+            <source>Add Variable…</source>
+            <translation>新增變數…</translation>
+        </message>
+        <message>
+            <source>Add Variable</source>
+            <translation>新增變數</translation>
+        </message>
+        <message>
+            <source>Name (like score, lives)</source>
+            <translation>名稱 (如 score、lives)</translation>
+        </message>
+        <message>
+            <source>Make Template from Selection</source>
+            <translation>從所選內容建立範本</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>範本</translation>
+        </message>
+        <message>
+            <source>Template name (for spawning)</source>
+            <translation>範本名稱 (用於產生)</translation>
+        </message>
+        <message>
+            <source>Template "%1" made: spawners and "Create from template" can use it</source>
+            <translation>已建立範本「%1」：產生器和「從範本建立」可以使用它</translation>
+        </message>
+        <message>
+            <source>Duplicate Selection</source>
+            <translation>複製選取範圍</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>複製一份</translation>
+        </message>
+    </context>
+    <context>
+        <name>SceneParts</name>
+        <message>
+            <source>Shape</source>
+            <translation>形狀</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>類型</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>寬度</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>高度</translation>
+        </message>
+        <message>
+            <source>Radius</source>
+            <translation>半徑</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>色彩</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>大綱</translation>
+        </message>
+        <message>
+            <source>Corner radius</source>
+            <translation>圓角半徑</translation>
+        </message>
+        <message>
+            <source>Sprite</source>
+            <translation>精靈</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>圖片</translation>
+        </message>
+        <message>
+            <source>Mirror</source>
+            <translation>鏡像</translation>
+        </message>
+        <message>
+            <source>Sheet columns</source>
+            <translation>圖集欄數</translation>
+        </message>
+        <message>
+            <source>Sheet rows</source>
+            <translation>圖集列數</translation>
+        </message>
+        <message>
+            <source>Animation fps</source>
+            <translation>動畫 fps</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>動畫</translation>
+        </message>
+        <message>
+            <source>idle 0-3, run 4-9@12, jump 10-12 once</source>
+            <translation>idle 0-3, run 4-9@12, jump 10-12 once</translation>
+        </message>
+        <message>
+            <source>Start animation</source>
+            <translation>起始動畫</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>文字</translation>
+        </message>
+        <message>
+            <source>Text ({score} shows a variable)</source>
+            <translation>文字 ({score} 顯示變數)</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>大小</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>對齊</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>粗體</translation>
+        </message>
+        <message>
+            <source>Physics body</source>
+            <translation>物理剛體</translation>
+        </message>
+        <message>
+            <source>Gravity</source>
+            <translation>重力</translation>
+        </message>
+        <message>
+            <source>Friction</source>
+            <translation>摩擦</translation>
+        </message>
+        <message>
+            <source>Bounce</source>
+            <translation>彈性</translation>
+        </message>
+        <message>
+            <source>Air drag</source>
+            <translation>空氣阻力</translation>
+        </message>
+        <message>
+            <source>Top speed</source>
+            <translation>最高速度</translation>
+        </message>
+        <message>
+            <source>Collider</source>
+            <translation>碰撞體</translation>
+        </message>
+        <message>
+            <source>Offset X</source>
+            <translation>X 偏移</translation>
+        </message>
+        <message>
+            <source>Offset Y</source>
+            <translation>Y 偏移</translation>
+        </message>
+        <message>
+            <source>Trigger (no push)</source>
+            <translation>觸發器 (不推擠)</translation>
+        </message>
+        <message>
+            <source>Tilemap</source>
+            <translation>圖塊地圖</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>地圖</translation>
+        </message>
+        <message>
+            <source>rows split by |; . or space is empty</source>
+            <translation>列用 | 分隔；. 或空格表示空</translation>
+        </message>
+        <message>
+            <source>Tile size</source>
+            <translation>圖塊大小</translation>
+        </message>
+        <message>
+            <source>Colours</source>
+            <translation>顏色</translation>
+        </message>
+        <message>
+            <source>#:#6b4f3a =:#2e8b57</source>
+            <translation>#:#6b4f3a =:#2e8b57</translation>
+        </message>
+        <message>
+            <source>Solid tiles</source>
+            <translation>實心圖塊</translation>
+        </message>
+        <message>
+            <source>characters that block, like #=</source>
+            <translation>會阻擋的字元，如 #=</translation>
+        </message>
+        <message>
+            <source>Particles</source>
+            <translation>粒子</translation>
+        </message>
+        <message>
+            <source>Per second</source>
+            <translation>每秒</translation>
+        </message>
+        <message>
+            <source>Life (seconds)</source>
+            <translation>壽命（秒）</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>速度</translation>
+        </message>
+        <message>
+            <source>Direction (degrees, -90 = up)</source>
+            <translation>方向（度，-90 = 向上）</translation>
+        </message>
+        <message>
+            <source>Spread (degrees)</source>
+            <translation>擴散（度）</translation>
+        </message>
+        <message>
+            <source>Fade out</source>
+            <translation>淡出</translation>
+        </message>
+        <message>
+            <source>Emit all the time</source>
+            <translation>持續發射</translation>
+        </message>
+        <message>
+            <source>Camera</source>
+            <translation>攝影機</translation>
+        </message>
+        <message>
+            <source>Follow this</source>
+            <translation>跟隨此物件</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>縮放</translation>
+        </message>
+        <message>
+            <source>Smoothing</source>
+            <translation>平滑</translation>
+        </message>
+        <message>
+            <source>Platformer (arrows / A D, jump with ↑ or Space)</source>
+            <translation>平台跳躍 (方向鍵 / A D，↑ 或空白鍵跳)</translation>
+        </message>
+        <message>
+            <source>Jump</source>
+            <translation>跳躍</translation>
+        </message>
+        <message>
+            <source>Top-down movement (arrows / WASD)</source>
+            <translation>俯視移動 (方向鍵 / WASD)</translation>
+        </message>
+        <message>
+            <source>Turn to face</source>
+            <translation>朝向移動方向</translation>
+        </message>
+        <message>
+            <source>Follow another</source>
+            <translation>跟隨其他物件</translation>
+        </message>
+        <message>
+            <source>Target name</source>
+            <translation>目標名稱</translation>
+        </message>
+        <message>
+            <source>Stop at</source>
+            <translation>停在</translation>
+        </message>
+        <message>
+            <source>Spin</source>
+            <translation>旋轉</translation>
+        </message>
+        <message>
+            <source>Degrees per second</source>
+            <translation>每秒度數</translation>
+        </message>
+        <message>
+            <source>Move steadily</source>
+            <translation>等速移動</translation>
+        </message>
+        <message>
+            <source>X speed</source>
+            <translation>X 速度</translation>
+        </message>
+        <message>
+            <source>Y speed</source>
+            <translation>Y 速度</translation>
+        </message>
+        <message>
+            <source>Collectible</source>
+            <translation>可收集</translation>
+        </message>
+        <message>
+            <source>Adds</source>
+            <translation>增加</translation>
+        </message>
+        <message>
+            <source>To variable</source>
+            <translation>到變數</translation>
+        </message>
+        <message>
+            <source>Collected by tag</source>
+            <translation>拾取者標籤</translation>
+        </message>
+        <message>
+            <source>Sound</source>
+            <translation>聲音</translation>
+        </message>
+        <message>
+            <source>Hurts on touch</source>
+            <translation>接觸造成傷害</translation>
+        </message>
+        <message>
+            <source>Takes</source>
+            <translation>扣除</translation>
+        </message>
+        <message>
+            <source>From variable</source>
+            <translation>從變數</translation>
+        </message>
+        <message>
+            <source>Hurts tag</source>
+            <translation>傷害的標籤</translation>
+        </message>
+        <message>
+            <source>Spawner</source>
+            <translation>產生器</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation>範本</translation>
+        </message>
+        <message>
+            <source>Every (seconds)</source>
+            <translation>每隔 (秒)</translation>
+        </message>
+        <message>
+            <source>Wrap around the screen</source>
+            <translation>穿越螢幕邊緣</translation>
+        </message>
+        <message>
+            <source>Remove when off screen</source>
+            <translation>離開螢幕時移除</translation>
+        </message>
+        <message>
+            <source>Margin</source>
+            <translation>邊距</translation>
+        </message>
+        <message>
+            <source>Blink</source>
+            <translation>閃爍</translation>
+        </message>
+        <message>
+            <source>Times per second</source>
+            <translation>每秒次數</translation>
+        </message>
+        <message>
+            <source>Target (empty = self, other, or a name)</source>
+            <translation>目標 (留空為自身、other 或名稱)</translation>
+        </message>
+        <message>
+            <source>Set variable</source>
+            <translation>設定變數</translation>
+        </message>
+        <message>
+            <source>Variable</source>
+            <translation>變數</translation>
+        </message>
+        <message>
+            <source>Value (expression)</source>
+            <translation>值 (運算式)</translation>
+        </message>
+        <message>
+            <source>Add to variable</source>
+            <translation>增加變數</translation>
+        </message>
+        <message>
+            <source>Amount (expression)</source>
+            <translation>數量 (運算式)</translation>
+        </message>
+        <message>
+            <source>Move by</source>
+            <translation>移動距離</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Move to</source>
+            <translation>移動到</translation>
+        </message>
+        <message>
+            <source>Set speed</source>
+            <translation>設定速度</translation>
+        </message>
+        <message>
+            <source>Push</source>
+            <translation>推送</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>旋轉</translation>
+        </message>
+        <message>
+            <source>Degrees</source>
+            <translation>角度</translation>
+        </message>
+        <message>
+            <source>Create from template</source>
+            <translation>從範本建立</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>移除</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>顯示</translation>
+        </message>
+        <message>
+            <source>Hide</source>
+            <translation>隱藏</translation>
+        </message>
+        <message>
+            <source>Set text</source>
+            <translation>設定文字</translation>
+        </message>
+        <message>
+            <source>Text ({score} for variables)</source>
+            <translation>文字 (變數用 {score})</translation>
+        </message>
+        <message>
+            <source>Play music</source>
+            <translation>播放音樂</translation>
+        </message>
+        <message>
+            <source>Volume (0-1)</source>
+            <translation>音量（0-1）</translation>
+        </message>
+        <message>
+            <source>Loop</source>
+            <translation>重複</translation>
+        </message>
+        <message>
+            <source>Stop music</source>
+            <translation>停止音樂</translation>
+        </message>
+        <message>
+            <source>Set music volume</source>
+            <translation>設定音樂音量</translation>
+        </message>
+        <message>
+            <source>Burst of particles</source>
+            <translation>爆發粒子</translation>
+        </message>
+        <message>
+            <source>How many</source>
+            <translation>數量</translation>
+        </message>
+        <message>
+            <source>Animate a value (tween)</source>
+            <translation>平滑改變數值（補間）</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>值</translation>
+        </message>
+        <message>
+            <source>To (expression)</source>
+            <translation>目標值（運算式）</translation>
+        </message>
+        <message>
+            <source>Add to the current value</source>
+            <translation>加到目前的值</translation>
+        </message>
+        <message>
+            <source>Seconds</source>
+            <translation>秒</translation>
+        </message>
+        <message>
+            <source>Easing</source>
+            <translation>緩動</translation>
+        </message>
+        <message>
+            <source>Play animation</source>
+            <translation>播放動畫</translation>
+        </message>
+        <message>
+            <source>Animation name</source>
+            <translation>動畫名稱</translation>
+        </message>
+        <message>
+            <source>Play sound</source>
+            <translation>播放聲音</translation>
+        </message>
+        <message>
+            <source>Go to scene</source>
+            <translation>前往場景</translation>
+        </message>
+        <message>
+            <source>Scene file name</source>
+            <translation>場景檔名</translation>
+        </message>
+        <message>
+            <source>Restart the scene</source>
+            <translation>重新開始場景</translation>
+        </message>
+        <message>
+            <source>Shake the screen</source>
+            <translation>震動畫面</translation>
+        </message>
+        <message>
+            <source>Strength (pixels)</source>
+            <translation>強度（像素）</translation>
+        </message>
+        <message>
+            <source>Set game speed</source>
+            <translation>設定遊戲速度</translation>
+        </message>
+        <message>
+            <source>Speed (1 = normal, 0.3 = slow motion, 0 = pause)</source>
+            <translation>速度（1 = 正常，0.3 = 慢動作，0 = 暫停）</translation>
+        </message>
+        <message>
+            <source>Save the game (variables)</source>
+            <translation>儲存遊戲（變數）</translation>
+        </message>
+        <message>
+            <source>Load the saved game</source>
+            <translation>載入已儲存的遊戲</translation>
+        </message>
+        <message>
+            <source>Log a message</source>
+            <translation>記錄訊息</translation>
+        </message>
+        <message>
+            <source>When the game starts</source>
+            <translation>遊戲開始時</translation>
+        </message>
+        <message>
+            <source>Every frame</source>
+            <translation>每個影格</translation>
+        </message>
+        <message>
+            <source>When a key is pressed</source>
+            <translation>按下按鍵時</translation>
+        </message>
+        <message>
+            <source>While a key is held</source>
+            <translation>按住按鍵時</translation>
+        </message>
+        <message>
+            <source>When it touches (tag or name)</source>
+            <translation>碰到時 (標籤或名稱)</translation>
+        </message>
+        <message>
+            <source>When clicked</source>
+            <translation>被點選時</translation>
+        </message>
+        <message>
+            <source>Every N seconds</source>
+            <translation>每 N 秒</translation>
+        </message>
+    </context>
+    <context>
         <name>ScreenRecorder</name>
         <message>
             <source>Recording needs ffmpeg to make the GIF or video. Install it (brew install ffmpeg, winget install ffmpeg, or your package manager).</source>
@@ -25637,6 +27166,18 @@ Fewer than the instruction's %n byte(s): the rest become NOPs.</source>
             <translation>Ctrl/Cmd+按一下符號可跳至其定義。</translation>
         </message>
         <message>
+            <source>Permission: Change Studio Editors</source>
+            <translation>權限：變更工作室編輯器</translation>
+        </message>
+        <message>
+            <source>What the AI chat may do to the open game scene, UI design, picture, document or other Studio editor. Read only: it can look but not change anything. Ask every time: you see each change before it is applied. Allow all: changes are applied at once; each one is still a single undo step in the editor.</source>
+            <translation>AI 聊天可以對開啟的遊戲場景、UI 設計、圖片、文件或其他工作室編輯器做什麼。唯讀：只能查看，不能變更任何內容。每次詢問：每項變更在套用前都會顯示給你。全部允許：立即套用；每項變更在編輯器中仍是一次復原。</translation>
+        </message>
+        <message>
+            <source>Read only</source>
+            <translation>唯讀</translation>
+        </message>
+        <message>
             <source>Editor: Minimap &amp; Scrolling</source>
             <translation>編輯器：縮圖與捲動</translation>
         </message>
@@ -26171,6 +27712,10 @@ Fewer than the instruction's %n byte(s): the rest become NOPs.</source>
         <message>
             <source>Workbench</source>
             <translation>工作台</translation>
+        </message>
+        <message>
+            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio, and a UI design or flow to the Dev Studio. Off: everything opens in the Code Studio.</source>
+            <translation>開啟圖片、字型、聲音、影片、3D 模型或圖面時切換到 Designer Studio，開啟 UI 設計或流程時切換到 Dev Studio。關閉：全部在 Code Studio 中開啟。</translation>
         </message>
         <message>
             <source>New untitled file</source>
@@ -27303,10 +28848,6 @@ Fewer than the instruction's %n byte(s): the rest become NOPs.</source>
         <message>
             <source>Studio Follows the File</source>
             <translation>工作室跟隨檔案</translation>
-        </message>
-        <message>
-            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio. Off: everything opens in the Code Studio.</source>
-            <translation>開啟圖片、字型、聲音、影片、3D 模型或圖面時切換到 Designer Studio。關閉：全部在 Code Studio 中開啟。</translation>
         </message>
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
@@ -32562,8 +34103,28 @@ Ctrl+Enter 執行游標所在的陳述式 (或選取範圍)。</translation>
     <context>
         <name>StudioHome</name>
         <message>
+            <source>Build screens visually and draw programs as flows that run here and export to Python.</source>
+            <translation>以視覺方式建立畫面，把程式畫成流程，在這裡執行並匯出為 Python。</translation>
+        </message>
+        <message>
             <source>Pixel art and painting, sound and video trimming; 3D models (.obj, .stl, .ply), CAD drawings (.dxf) and documents (.docx, .hwp, .hwpx, .xlsx, .pptx) open for viewing and export.</source>
             <translation>像素畫與繪圖，聲音和影片裁剪；可開啟檢視並匯出 3D 模型（.obj、.stl、.ply）、CAD 圖面（.dxf）和文件（.docx、.hwp、.hwpx、.xlsx、.pptx）。</translation>
+        </message>
+        <message>
+            <source>New UI Design</source>
+            <translation>新增 UI 設計</translation>
+        </message>
+        <message>
+            <source>Open UI Design (.ryui)…</source>
+            <translation>開啟 UI 設計 (.ryui)…</translation>
+        </message>
+        <message>
+            <source>New Flow (visual program)</source>
+            <translation>新增流程（視覺化程式）</translation>
+        </message>
+        <message>
+            <source>New Game Scene</source>
+            <translation>新增遊戲場景</translation>
         </message>
         <message>
             <source>New Pixel Art</source>
@@ -32592,6 +34153,10 @@ Ctrl+Enter 執行游標所在的陳述式 (或選取範圍)。</translation>
         <message>
             <source>Designer Studio</source>
             <translation>Designer Studio</translation>
+        </message>
+        <message>
+            <source>Dev Studio</source>
+            <translation>Dev Studio</translation>
         </message>
     </context>
     <context>
@@ -33950,6 +35515,541 @@ Ctrl+Enter 執行游標所在的陳述式 (或選取範圍)。</translation>
         <message>
             <source>PNG image (*.png)</source>
             <translation>PNG 影像 (*.png)</translation>
+        </message>
+    </context>
+    <context>
+        <name>UiDesigner</name>
+        <message>
+            <source>+ Text</source>
+            <translation>+ 文字</translation>
+        </message>
+        <message>
+            <source>+ Button</source>
+            <translation>+ 按鈕</translation>
+        </message>
+        <message>
+            <source>+ Box</source>
+            <translation>+ 方塊</translation>
+        </message>
+        <message>
+            <source>+ Input</source>
+            <translation>+ 輸入框</translation>
+        </message>
+        <message>
+            <source>+ Image…</source>
+            <translation>+ 圖片…</translation>
+        </message>
+        <message>
+            <source>Duplicate</source>
+            <translation>複製一份</translation>
+        </message>
+        <message>
+            <source>Copy the selected element (Ctrl+D)</source>
+            <translation>複製所選元素 (Ctrl+D)</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>刪除</translation>
+        </message>
+        <message>
+            <source>Delete the selected element (Delete)</source>
+            <translation>刪除所選元素 (Delete)</translation>
+        </message>
+        <message>
+            <source>To Front</source>
+            <translation>移至最上層</translation>
+        </message>
+        <message>
+            <source>Bring to front</source>
+            <translation>移至最上層</translation>
+        </message>
+        <message>
+            <source>To Back</source>
+            <translation>移至最下層</translation>
+        </message>
+        <message>
+            <source>Send to back</source>
+            <translation>移至最下層</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>復原</translation>
+        </message>
+        <message>
+            <source>Undo (Ctrl+Z)</source>
+            <translation>復原 (Ctrl+Z)</translation>
+        </message>
+        <message>
+            <source>Redo</source>
+            <translation>重做</translation>
+        </message>
+        <message>
+            <source>Redo (Ctrl+Shift+Z)</source>
+            <translation>取消復原 (Ctrl+Shift+Z)</translation>
+        </message>
+        <message>
+            <source>Desktop 1280×800</source>
+            <translation>桌面 1280×800</translation>
+        </message>
+        <message>
+            <source>Window 800×600</source>
+            <translation>視窗 800×600</translation>
+        </message>
+        <message>
+            <source>Phone 390×844</source>
+            <translation>手機 390×844</translation>
+        </message>
+        <message>
+            <source>Tablet 820×1180</source>
+            <translation>平板 820×1180</translation>
+        </message>
+        <message>
+            <source>Custom…</source>
+            <translation>自訂…</translation>
+        </message>
+        <message>
+            <source>Screen size</source>
+            <translation>畫面尺寸</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>預覽</translation>
+        </message>
+        <message>
+            <source>Export as HTML and show it</source>
+            <translation>匯出為 HTML 並顯示</translation>
+        </message>
+        <message>
+            <source>Export HTML…</source>
+            <translation>匯出 HTML…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a standalone HTML page</source>
+            <translation>將畫面儲存為獨立的 HTML 頁面</translation>
+        </message>
+        <message>
+            <source>Export QML…</source>
+            <translation>匯出 QML…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a Qt Quick (QML) file, anchors included</source>
+            <translation>將畫面儲存為 Qt Quick (QML) 檔案，包括錨定</translation>
+        </message>
+        <message>
+            <source>Export React…</source>
+            <translation>匯出 React…</translation>
+        </message>
+        <message>
+            <source>Save the screen as a React component (JSX)</source>
+            <translation>將畫面儲存為 React 元件（JSX）</translation>
+        </message>
+        <message>
+            <source>Align</source>
+            <translation>對齊</translation>
+        </message>
+        <message>
+            <source>Line up the selected elements; one element lines up with the screen</source>
+            <translation>對齊所選元素；只選一個時與畫面對齊</translation>
+        </message>
+        <message>
+            <source>Left Edges</source>
+            <translation>左邊</translation>
+        </message>
+        <message>
+            <source>Horizontal Centres</source>
+            <translation>水平置中</translation>
+        </message>
+        <message>
+            <source>Right Edges</source>
+            <translation>右邊</translation>
+        </message>
+        <message>
+            <source>Top Edges</source>
+            <translation>頂邊</translation>
+        </message>
+        <message>
+            <source>Vertical Centres</source>
+            <translation>垂直置中</translation>
+        </message>
+        <message>
+            <source>Bottom Edges</source>
+            <translation>底邊</translation>
+        </message>
+        <message>
+            <source>Distribute Horizontally</source>
+            <translation>水平平均分佈</translation>
+        </message>
+        <message>
+            <source>Distribute Vertically</source>
+            <translation>垂直平均分佈</translation>
+        </message>
+        <message>
+            <source>UI Designer</source>
+            <translation>UI 設計器</translation>
+        </message>
+        <message>
+            <source>Select three or more elements to distribute.</source>
+            <translation>請選取三個或更多元素進行分佈。</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>排列</translation>
+        </message>
+        <message>
+            <source>Place the selected elements in a row, a column or a grid</source>
+            <translation>將所選元素排成一列、一欄或網格</translation>
+        </message>
+        <message>
+            <source>In a Row…</source>
+            <translation>排成一列…</translation>
+        </message>
+        <message>
+            <source>In a Column…</source>
+            <translation>排成一欄…</translation>
+        </message>
+        <message>
+            <source>In a Grid…</source>
+            <translation>排成網格…</translation>
+        </message>
+        <message>
+            <source>Select two or more elements to arrange.</source>
+            <translation>請選取兩個或更多元素進行排列。</translation>
+        </message>
+        <message>
+            <source>Gap (px):</source>
+            <translation>間距 (px)：</translation>
+        </message>
+        <message>
+            <source>Columns:</source>
+            <translation>欄數：</translation>
+        </message>
+        <message>
+            <source>Group into Row Container</source>
+            <translation>組合到列容器</translation>
+        </message>
+        <message>
+            <source>Group into Column Container</source>
+            <translation>組合到欄容器</translation>
+        </message>
+        <message>
+            <source>Group into Wrapping Container</source>
+            <translation>組合到自動換行容器</translation>
+        </message>
+        <message>
+            <source>Take Out of Container</source>
+            <translation>移出容器</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>左側</translation>
+        </message>
+        <message>
+            <source>Center</source>
+            <translation>置中</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>右側</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>無</translation>
+        </message>
+        <message>
+            <source>Stretch</source>
+            <translation>延展</translation>
+        </message>
+        <message>
+            <source>What the element keeps when the screen gets wider or narrower</source>
+            <translation>畫面變寬或變窄時元素保持的位置</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>頂端</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>底部</translation>
+        </message>
+        <message>
+            <source>What the element keeps when the screen gets taller or shorter</source>
+            <translation>畫面變高或變矮時元素保持的位置</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名稱</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>文字</translation>
+        </message>
+        <message>
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <source>Width</source>
+            <translation>寬度</translation>
+        </message>
+        <message>
+            <source>Height</source>
+            <translation>高度</translation>
+        </message>
+        <message>
+            <source>Font size</source>
+            <translation>字型大小</translation>
+        </message>
+        <message>
+            <source>Font weight</source>
+            <translation>字重</translation>
+        </message>
+        <message>
+            <source>Text align</source>
+            <translation>文字對齊</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>文字色彩</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>背景</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>邊框色彩</translation>
+        </message>
+        <message>
+            <source>Gradient to</source>
+            <translation>漸層至</translation>
+        </message>
+        <message>
+            <source>Gradient angle</source>
+            <translation>漸層角度</translation>
+        </message>
+        <message>
+            <source>Shadow blur</source>
+            <translation>陰影模糊</translation>
+        </message>
+        <message>
+            <source>Border width</source>
+            <translation>邊框寬度</translation>
+        </message>
+        <message>
+            <source>Corner radius</source>
+            <translation>圓角半徑</translation>
+        </message>
+        <message>
+            <source>Opacity</source>
+            <translation>不透明度</translation>
+        </message>
+        <message>
+            <source>Rotation</source>
+            <translation>旋轉</translation>
+        </message>
+        <message>
+            <source>Anchor (horizontal)</source>
+            <translation>錨定（水平）</translation>
+        </message>
+        <message>
+            <source>Anchor (vertical)</source>
+            <translation>錨定（垂直）</translation>
+        </message>
+        <message>
+            <source>Row</source>
+            <translation>列</translation>
+        </message>
+        <message>
+            <source>Column</source>
+            <translation>欄</translation>
+        </message>
+        <message>
+            <source>Wrap</source>
+            <translation>換行</translation>
+        </message>
+        <message>
+            <source>How this element places the elements inside it</source>
+            <translation>此元素如何排列其中的元素</translation>
+        </message>
+        <message>
+            <source>Another screen (.ryui in the same folder) that a click opens in Preview and in the exported HTML, React and QML</source>
+            <translation>按一下時開啟的另一個畫面（同一資料夾中的 .ryui），在預覽以及匯出的 HTML、React 和 QML 中生效</translation>
+        </message>
+        <message>
+            <source>Layout of children</source>
+            <translation>子元素版面</translation>
+        </message>
+        <message>
+            <source>Gap</source>
+            <translation>間距</translation>
+        </message>
+        <message>
+            <source>Padding</source>
+            <translation>內邊距</translation>
+        </message>
+        <message>
+            <source>On click, go to</source>
+            <translation>按一下時前往</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>色彩</translation>
+        </message>
+        <message>
+            <source>Gradient Colour</source>
+            <translation>漸層顏色</translation>
+        </message>
+        <message>
+            <source> copy</source>
+            <translation> 副本</translation>
+        </message>
+        <message>
+            <source>Ctrl+D</source>
+            <translation>Ctrl+D</translation>
+        </message>
+        <message>
+            <source>Screen Size</source>
+            <translation>畫面大小</translation>
+        </message>
+        <message>
+            <source>Width × height (px):</source>
+            <translation>寬 × 高 (px)：</translation>
+        </message>
+        <message>
+            <source>Export HTML</source>
+            <translation>匯出 HTML</translation>
+        </message>
+        <message>
+            <source>Saved %1</source>
+            <translation>已儲存 %1</translation>
+        </message>
+        <message>
+            <source>Untitled UI</source>
+            <translation>未命名 UI</translation>
+        </message>
+        <message>
+            <source>Could not open %1: %2</source>
+            <translation>無法開啟 %1：%2</translation>
+        </message>
+        <message>
+            <source>Save UI</source>
+            <translation>儲存 UI</translation>
+        </message>
+        <message>
+            <source>RYTE UI (*.ryui)</source>
+            <translation>RYTE UI (*.ryui)</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>無法儲存 %1：%2</translation>
+        </message>
+        <message>
+            <source>Run App</source>
+            <translation>執行應用程式</translation>
+        </message>
+        <message>
+            <source>App Window</source>
+            <translation>應用程式視窗</translation>
+        </message>
+        <message>
+            <source>Frameless (the app draws its own window)</source>
+            <translation>無邊框 (應用程式自行繪製視窗)</translation>
+        </message>
+        <message>
+            <source>Own title bar with close and minimise (frameless)</source>
+            <translation>帶關閉和最小化的自有標題列 (無邊框)</translation>
+        </message>
+        <message>
+            <source>Resizable</source>
+            <translation>可調整大小</translation>
+        </message>
+        <message>
+            <source>Always on top</source>
+            <translation>永遠在最上層</translation>
+        </message>
+        <message>
+            <source> px</source>
+            <translation> px</translation>
+        </message>
+        <message>
+            <source>Window opacity</source>
+            <translation>視窗不透明度</translation>
+        </message>
+        <message>
+            <source>Title bar colour</source>
+            <translation>標題列色彩</translation>
+        </message>
+        <message>
+            <source>Title text colour</source>
+            <translation>標題文字色彩</translation>
+        </message>
+        <message>
+            <source>App Script</source>
+            <translation>應用程式指令碼</translation>
+        </message>
+        <message>
+            <source>JavaScript run when the app starts. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</source>
+            <translation>應用程式啟動時執行的 JavaScript。app.text("name")、app.setText("name", "…")、app.value("input")、app.show/hide("name")、app.setColor/setBackground("name", "#hex")、app.navigate("screen")、app.message("…")、app.setTitle("…")、app.close()、app.vars。</translation>
+        </message>
+        <message>
+            <source>Click Script</source>
+            <translation>點選指令碼</translation>
+        </message>
+        <message>
+            <source>Select an element first</source>
+            <translation>請先選取一個元素</translation>
+        </message>
+        <message>
+            <source>Click Script: %1</source>
+            <translation>點選指令碼：%1</translation>
+        </message>
+        <message>
+            <source>JavaScript run when this element is clicked in the running app; `self` is its name. Example: app.setText("result", app.value("name") + "!")</source>
+            <translation>在執行中的應用程式點選此元素時執行的 JavaScript；`self` 是其名稱。例：app.setText("result", app.value("name") + "!")</translation>
+        </message>
+        <message>
+            <source>Export React</source>
+            <translation>匯出 React</translation>
+        </message>
+        <message>
+            <source>React component (*.jsx)</source>
+            <translation>React 元件 (*.jsx)</translation>
+        </message>
+        <message>
+            <source>Export QML</source>
+            <translation>匯出 QML</translation>
+        </message>
+        <message>
+            <source>QML file (*.qml)</source>
+            <translation>QML 檔案 (*.qml)</translation>
+        </message>
+        <message>
+            <source>Choose an Image</source>
+            <translation>選擇圖片</translation>
+        </message>
+        <message>
+            <source>Images (*.png *.jpg *.jpeg *.gif *.webp *.svg)</source>
+            <translation>圖片 (*.png *.jpg *.jpeg *.gif *.webp *.svg)</translation>
+        </message>
+        <message>
+            <source>Custom: %1×%2</source>
+            <translation>自訂：%1×%2</translation>
+        </message>
+        <message>
+            <source>Add…</source>
+            <translation>新增…</translation>
+        </message>
+        <message>
+            <source>(nothing)</source>
+            <translation>（無）</translation>
+        </message>
+        <message>
+            <source>%1 (missing)</source>
+            <translation>%1（遺失）</translation>
         </message>
     </context>
     <context>

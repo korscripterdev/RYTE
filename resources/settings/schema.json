@@ -1602,6 +1602,27 @@
 					]
 				},
 				{
+					"key": "ai.permissions.studio",
+					"type": "enum",
+					"default": "ask",
+					"title": "Permission: Change Studio Editors",
+					"description": "What the AI chat may do to the open game scene, UI design, picture, document or other Studio editor. Read only: it can look but not change anything. Ask every time: you see each change before it is applied. Allow all: changes are applied at once; each one is still a single undo step in the editor.",
+					"options": [
+						{
+							"value": "readOnly",
+							"label": "Read only"
+						},
+						{
+							"value": "ask",
+							"label": "Ask every time"
+						},
+						{
+							"value": "allow",
+							"label": "Allow all"
+						}
+					]
+				},
+				{
 					"key": "ai.chat.commandTimeout",
 					"type": "int",
 					"default": 600,
@@ -2799,7 +2820,7 @@
 					"type": "bool",
 					"default": true,
 					"title": "Studio Follows the File",
-					"description": "Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio. Off: everything opens in the Code Studio."
+					"description": "Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio, and a UI design or flow to the Dev Studio. Off: everything opens in the Code Studio."
 				},
 				{
 					"key": "workbench.singleFileMode",

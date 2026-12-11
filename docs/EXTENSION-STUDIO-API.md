@@ -24,9 +24,9 @@ exports.activate = async (context) => {
 | `info()` | The active tab: `studio` (`code`, `dev`, `designer`), `kind` (below, empty when it is not a Studio editor), `path`, `editable`. |
 | `state(query?)` | The active editor's content as JSON; `query` narrows it (see each kind). |
 | `apply(operations)` | Applies one operation or an array of them; resolves to a result object (`changed`, `created` ids…). |
-| `switchTo(studio)` | `'code'` or `'designer'`. |
+| `switchTo(studio)` | `'code'`, `'dev'` or `'designer'`. |
 | `open(path)` | Opens a file in RYTE (in the editor its type gets). |
-| `create(kind, path)` | Writes a new empty file and opens it: `document` (.docx), `sheet` (.xlsx), `slides` (.pptx), `drawing` (.dxf), `model3d` (.ryscene3d), `video` (.ryvideo). The path must not exist yet. |
+| `create(kind, path)` | Writes a new empty file and opens it: `document` (.docx), `sheet` (.xlsx), `slides` (.pptx), `drawing` (.dxf), `model3d` (.ryscene3d), `video` (.ryvideo), `scene` (.ryscene). The path must not exist yet. |
 | `registerSheetFunction(name, fn)` | Adds `=NAME(…)` to every spreadsheet. `fn(...args)` gets numbers, strings, booleans or `null`; it may be `async`. It returns a number, string or boolean (a string starting with `#` is an error value). Cells show `#BUSY!` until the first answer, then all open sheets recalculate; answers are cached by arguments. A thrown error shows `#EXT!`. Built-in names (SUM…) and another extension's names are refused (logged). |
 | `registerProcessor(kind, id, title, fn)` | Adds a tool to *Studio: Run Extension Tool…* for editors of `kind` (or `'*'` for all). `fn(state)` gets the editor's state and returns operations to apply (or nothing). |
 | `onDidChange(listener)` | Called with `{ kind, path, modified, studio }` when a Studio editor becomes modified or is saved. |
@@ -137,6 +137,28 @@ State: the project JSON (`width`, `height`, `fps`, `tracks`, `clips` with `id`, 
 | `remove` | `clip` |
 | `playhead` | `at` |
 
+### `scene` — game scenes (.ryscene)
+
+State: the scene JSON (`width`, `height`, `background`, `gravity`, `variables`, `assets`, `templates`,
+`entities` with `id`, `name`, `x`, `y`, `tags`, `screen` and `components` — `shape`, `sprite`, `text`,
+`body`, `collider`, `camera`, `behaviors`, `events`, `script`), `selected`, `playing`. See
+`docs/GAME-ENGINE.md`. An event with `"breakpoint": true` pauses the game in the editor when it runs.
+
+While the game plays, the state also has `paused` and `live`: the running game's `time`, `frame`,
+`vars`, `entities` (`id`, `name`, `x`, `y`, `vx`, `vy`, `grounded`), `fired` (the events that ran in
+the last frame, `{ id, event }` with the event's index), `breakHit` (the breakpoint it stopped at)
+and `errors`. Read it to check what a change really does.
+
+| op | fields |
+|---|---|
+| `add` | `entity` (object; an `id` is made when missing) |
+| `set` | `id`, `entity` (fields to change; `components` are merged) |
+| `remove` | `id` |
+| `scene` | `values` (scene fields such as `width`, `height`, `background`, `gravity`, `variables`) |
+| `play` / `stop` | — (`play` starts after this call returns: send pause and step in the next call) |
+| `pause` / `resume` | — (the running game) |
+| `step` | `frames` (1–600; runs them and pauses; stops early at a breakpoint) |
+
 ### `image` — Pixel Studio (.rypix, PNG and other pictures)
 
 State: `width`, `height`, `fps`, `frames`, `layers` (`name`, `visible`, `opacity`, `blend`),
@@ -172,6 +194,13 @@ Indexes refer to the state before the apply; groups, gradients, text and styles 
 | `setPath` | `index`, `d` (a shape that is not a path becomes one, keeping its other attributes) |
 | `setStyle` | `index`, any of `fill`, `stroke`, `strokeWidth` |
 | `delete` | `index` |
+
+### `ui` — UI designs (.ryui)
+
+State: the `.ryui` JSON (`title`, `width`, `height`, `background`, `elements`, `window`, `script`),
+`selected`. Each operation is a change set — `{ add: [element…], update: [{ id, …properties }],
+remove: [id…], screen: { width, height, background } }` — and may also carry `window` (app window
+settings) and `script` (the app script).
 
 ## Messages (for other hosts)
 

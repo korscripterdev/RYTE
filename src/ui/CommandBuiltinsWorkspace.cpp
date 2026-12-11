@@ -21,8 +21,8 @@ using namespace CommandGui;
 
 void CommandSystem::addWorkspaceBuiltins()
 {
-	m_builtins << Builtin { QStringLiteral("STUDIO.SWITCH"), QT_TR_NOOP("Switch to the CODE or DESIGNER studio"),
-		{ { QStringLiteral("studio"), QStringLiteral("choice"), true, QString(), { QStringLiteral("CODE"), QStringLiteral("DESIGNER") } } },
+	m_builtins << Builtin { QStringLiteral("STUDIO.SWITCH"), QT_TR_NOOP("Switch to the CODE, DEV or DESIGNER studio"),
+		{ { QStringLiteral("studio"), QStringLiteral("choice"), true, QString(), { QStringLiteral("CODE"), QStringLiteral("DEV"), QStringLiteral("DESIGNER") } } },
 		{ QStringLiteral("COMMAND.STUDIO.SWITCH.DESIGNER") }, false, QString(), [this](const CommandLine::Call &c) {
 			m_window->switchStudio(c.args.value(0).toLower());
 			return Result {};

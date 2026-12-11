@@ -115,6 +115,11 @@ ryte_add_test(tst_ai SOURCES
 # The offline completion engine is its own library (Qt Core only).
 ryte_add_test(tst_completion LIBS ryte_completion)
 
+ryte_add_test(tst_aipermissions SOURCES
+	${RYTE_SRC}/ai/AiPermissions.cpp
+	${RYTE_SRC}/core/Settings.cpp
+	${RYTE_SRC}/core/Workspace.cpp)
+
 # tst_aiactions.cpp was removed from the tree; the test comes back when the file does.
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/tst_aiactions.cpp)
 	ryte_add_test(tst_aiactions SOURCES
@@ -128,6 +133,10 @@ ryte_add_test(tst_assets SOURCES
 	${RYTE_SRC}/reverse/CompilerOutput.cpp
 	${RYTE_SRC}/studio/pixel/PixelOps.cpp
 	${RYTE_SRC}/studio/pixel/PixelDoc.cpp
+	${RYTE_SRC}/studio/flow/Flow.cpp
+	${RYTE_SRC}/studio/flow/FlowExpression.cpp
+	${RYTE_SRC}/studio/flow/FlowRunner.cpp
+	${RYTE_SRC}/studio/flow/FlowBlocks.cpp
 	${RYTE_SRC}/core/Zip.cpp
 	${RYTE_SRC}/core/Aes.cpp
 	${RYTE_SRC}/office/viewers/OfficeDoc.cpp
@@ -139,6 +148,9 @@ ryte_add_test(tst_assets SOURCES
 	${RYTE_SRC}/media/audio/Audio.cpp
 	${RYTE_SRC}/android/Adb.cpp
 	${RYTE_SRC}/core/Env.cpp
+	${RYTE_SRC}/studio/ui/UiDocument.cpp
+	${RYTE_SRC}/studio/ui/UiDocumentExport.cpp
+	${RYTE_SRC}/studio/ui/UiDocumentLayout.cpp
 	LIBS Qt6::Gui Qt6::Concurrent)
 
 ryte_add_test(tst_office SOURCES
@@ -207,6 +219,14 @@ ryte_add_test(tst_media SOURCES
 	${RYTE_SRC}/studio/pixel/PixelOps.cpp
 	LIBS Qt6::Gui Qt6::Multimedia)
 
+find_package(Qt6 QUIET COMPONENTS Qml)
+if(TARGET Qt6::Qml)
+	ryte_add_test(tst_game SOURCES
+		${RYTE_SRC}/studio/game/GameRuntime.cpp
+		LIBS Qt6::Gui Qt6::Qml)
+	target_compile_definitions(tst_game PRIVATE RYTE_HAS_QML=1)
+	qt_add_resources(tst_game "engine" PREFIX "/engine" BASE ${CMAKE_SOURCE_DIR}/resources/engine FILES ${CMAKE_SOURCE_DIR}/resources/engine/ryte-engine.js)
+endif()
 
 # The Log Center: engine, files, crash reports, reading, searching, exporting.
 set(RYTE_LOG_LIBS)

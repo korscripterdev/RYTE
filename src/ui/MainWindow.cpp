@@ -20,7 +20,10 @@
 #include "office/cad/DrawingEditor.h"
 #include "media/audio/AudioEditor.h"
 #include "media/video/VideoEditor.h"
+#include "studio/game/SceneEditor.h"
+#include "studio/flow/FlowEditor.h"
 #include "studio/pixel/PixelEditor.h"
+#include "studio/ui/UiDesigner.h"
 #include "editor/Snippets.h"
 #include "explorer/SearchEditorTab.h"
 #include "debug/DebugConsole.h"
@@ -1036,6 +1039,8 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 		connect(search, &SearchEditorTab::openLocation, this, [this](const QString &p, int l, int c) { openFile(p, l, c); });
 		search->load(abs);
 		tab = search;
+	} else if (suffix == QLatin1String("ryui")) {
+		tab = wireUiDesigner(new UiDesigner(abs, m_activeGroup)); // Dev Studio
 	} else if (officeEdit && DocumentEditor::handles(abs)) {
 		tab = new DocumentEditor(abs, m_activeGroup); // Word, Hancom, OpenDocument: editable
 	} else if (officeEdit && SheetEditor::handles(abs)) {
@@ -1054,6 +1059,8 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 		tab = new PcapView(abs, m_activeGroup); // packet captures: list, layers, bytes, TCP streams
 	} else if (suffix == QLatin1String("ipynb")) {
 		tab = new NotebookEditor(abs, m_root, m_activeGroup); // Jupyter: cells run in a Python kernel
+	} else if (suffix == QLatin1String("ryflow")) {
+		tab = new FlowEditor(abs, m_activeGroup); // Dev Studio: visual programs
 	} else if (suffix == QLatin1String("rypix")) {
 		tab = new PixelEditor(abs, QSize(32, 32), m_activeGroup); // Designer Studio: layers and frames
 	} else if (Languages::isFontFile(abs)) {
@@ -1064,6 +1071,8 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 	} else if (suffix == QLatin1String("pdf")) {
 		tab = new PdfViewer(abs, m_activeGroup);
 #endif
+	} else if (SceneEditor::handles(abs)) {
+		tab = new SceneEditor(abs, m_activeGroup); // Dev Studio: 2D games
 	} else if (VideoEditor::handles(abs)) {
 		tab = new VideoEditor(abs, m_activeGroup); // multi-track video projects
 	} else if (AudioEditor::handles(abs) && Settings::boolValue("audio.openInEditor")) {

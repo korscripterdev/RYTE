@@ -1503,7 +1503,7 @@
 			},
 			// A processor shows up as a command ("Extension: title") in the editors of `kind`
 			// ('document', 'sheet', 'slides', 'model3d', 'drawing', 'audio', 'video', 'image',
-			// 'vector' or '*'). fn(state) returns operations to apply (or nothing).
+			// 'vector', 'scene', 'ui' or '*'). fn(state) returns operations to apply (or nothing).
 			registerProcessor(kind, processorId, title, fn) {
 				const key = id + ':' + processorId;
 				studioProcessors.set(key, { fn });

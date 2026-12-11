@@ -36,9 +36,11 @@ public:
 		QString file;
 		QString language;
 		QString selection;
-		QString studio;		   // code or designer
-		QString studioContext; // what that Studio has open (image facts)
-		// Any Studio editor (document, sheet, slides, 3D, CAD, sound, video, picture):
+		QString studio;		   // code, dev or designer
+		QString studioContext; // what that Studio has open (screen JSON, image facts)
+		// Dev Studio with a UI open: applies a change set (dry run: only describes it). Empty otherwise.
+		std::function<bool(const QJsonObject &changes, bool dryRun, QStringList *summary, QString *error)> applyUi;
+		// Any Studio editor (document, sheet, slides, 3D, CAD, sound, video, game scene, picture, UI):
 		// its kind, its content as JSON, and JSON operations applied as one undo step.
 		QString studioKind;
 		QString studioTitle;

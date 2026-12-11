@@ -451,7 +451,8 @@ void MainWindow::buildTitleStrip(QHBoxLayout *layout)
 	layout->addWidget(m_launcherButton);
 	layout->addSpacing(8);
 	// Studio switch: a segmented row, the active Studio highlighted.
-	const QList<QPair<QString, QString>> studios { { QStringLiteral("code"), tr("Code") }, { QStringLiteral("designer"), tr("Designer") } };
+	const QList<QPair<QString, QString>> studios { { QStringLiteral("code"), tr("Code") }, { QStringLiteral("dev"), tr("Dev") },
+		{ QStringLiteral("designer"), tr("Designer") } };
 	for (const auto &s : studios) {
 		auto *b = new QToolButton(m_backdrop);
 		b->setText(s.second);

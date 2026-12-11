@@ -78,6 +78,9 @@ so a change touches a small file whose name says what it holds.
 |---|---|
 | `home/` | `StudioHome` |
 | `pixel/` | `PixelEditor*` (edit, palette, file, Photo menu, script); `PixelDoc` (layers, frames, .rypix, GIF), `PixelOps`, `PhotoOps` |
+| `ui/` | `UiDesigner*` (scene, export, AI, app); `UiDocument` (`UiDocumentExport`, `UiDocumentLayout`); `AppRunner` (running a design as an app) |
+| `flow/` | `FlowEditor`; `Flow` (`FlowExpression`, `FlowRunner`, `FlowBlocks`) |
+| `game/` | `SceneEditor*` (toolbar, inspector, objects, play, export, script); `GameRuntime` (the engine host; the engine is `resources/engine/ryte-engine.js`, see `docs/GAME-ENGINE.md`) |
 
 ## Keeping it maintainable
 

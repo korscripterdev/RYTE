@@ -1,5 +1,6 @@
 #include "ai/AiChatPanel.h"
 #include "ai/AiPermissions.h"
+#include "log/Log.h"
 #include "ai/AgentWorkspaceData.h"
 #include "remote/Remote.h"
 
@@ -641,7 +642,18 @@ QString AiChatPanel::systemPrompt() const
 			s += QStringLiteral("\nSelected in it:\n```\n%1\n```").arg(c.selection.left(20000));
 		}
 	}
-	if (c.studio == QLatin1String("designer") && !c.studioApply) {	} else if (c.studio == QLatin1String("designer") && !c.studioApply) {
+	if (c.studio == QLatin1String("dev")) {
+		s += QStringLiteral("\n\nThe user is in RYTE's Dev Studio (UI Designer: a screen of positioned elements: text, button, box, input, image).");
+		if (c.applyUi) {
+			s += QStringLiteral(" To change the screen, call ui_apply with a change set; the user sees the list of changes before it is applied, and can undo it."
+								" Element properties: kind, name, x, y, width, height, text, color, background, gradientTo, gradientAngle (CSS degrees),"
+								" borderColor, borderWidth, radius, fontSize, fontWeight, fontFamily, opacity, rotation, align (left/center/right), shadowBlur,"
+								" shadowColor, shadowY, anchorX (left/right/center/stretch), anchorY (top/bottom/center/stretch: what the element keeps when"
+								" the screen size changes). Colours are #RRGGBB or #AARRGGBB.");
+		} else {
+			s += QStringLiteral(" No UI design is open, so you cannot change one; suggest opening or creating one.");
+		}
+	} else if (c.studio == QLatin1String("designer") && !c.studioApply) {
 		s += QStringLiteral("\n\nThe user is in RYTE's Designer Studio. No editor you can change is open: suggest opening one, or create one with studio_create.");
 	}
 	if (c.studioApply && Settings::boolValue("ai.chat.tools")) {
@@ -650,10 +662,13 @@ QString AiChatPanel::systemPrompt() const
 							" (all or nothing). Work in small, checked steps: read the state, apply, read again. For pixel art, plan the palette and draw with setPixels"
 							" (rows of the picture) or fillRect; never claim a change you did not apply.\n\n%3")
 				 .arg(c.studioTitle, c.studioKind, studioReference(c.studioKind));
+		if (AiPermissions::studioMode() == AiPermissions::StudioMode::ReadOnly) {
+			s += QStringLiteral("\n\nThe user set Studio editors to read only: you can read with studio_state but not change anything; describe changes instead.");
+		}
 	}
 	if (c.studioCreate && Settings::boolValue("ai.chat.tools")) {
-		s += QStringLiteral("\n\nstudio_create makes a new document (.docx), sheet (.xlsx), slides (.pptx), drawing (.dxf), model3d (.ryscene3d), video (.ryvideo)"
-							" or a new picture (kind image, width and height) and opens it, so studio_state and studio_apply work on it next.");
+		s += QStringLiteral("\n\nstudio_create makes a new document (.docx), sheet (.xlsx), slides (.pptx), drawing (.dxf), model3d (.ryscene3d), video (.ryvideo),"
+							" scene (.ryscene) or a new picture (kind image, width and height) and opens it, so studio_state and studio_apply work on it next.");
 	}
 	if (!c.studioContext.isEmpty()) {
 		s += QStringLiteral("\nWhat is open in the Studio:\n```json\n%1\n```").arg(c.studioContext.left(30000));
@@ -724,21 +739,36 @@ QList<Ai::Tool> AiChatPanel::tools() const
 		t.append({ QStringLiteral("load_skill"), QStringLiteral("Load a skill's instructions (SKILL.md) and the list of its files."),
 			schema({ { QStringLiteral("name"), prop("string", QStringLiteral("The skill's name")) } }, { QStringLiteral("name") }) });
 	}
+	const bool studioReadOnly = !AiPermissions::studioToolAllowed(AiPermissions::studioMode(), QStringLiteral("studio_apply"));
+	if (m_context && m_context().applyUi && !studioReadOnly) {
+		t.append({ QStringLiteral("ui_apply"),
+			QStringLiteral("Change the open UI design in Dev Studio. The user approves the listed changes; they can be undone in one step."),
+			schema({ { QStringLiteral("add"), QJsonObject { { QStringLiteral("type"), QStringLiteral("array") }, { QStringLiteral("description"), QStringLiteral("New elements (objects with kind and properties)") },
+												 { QStringLiteral("items"), QJsonObject { { QStringLiteral("type"), QStringLiteral("object") } } } } },
+					   { QStringLiteral("update"), QJsonObject { { QStringLiteral("type"), QStringLiteral("array") }, { QStringLiteral("description"), QStringLiteral("Changes: objects with the element's id (or name) and the properties to set") },
+													{ QStringLiteral("items"), QJsonObject { { QStringLiteral("type"), QStringLiteral("object") } } } } },
+					   { QStringLiteral("remove"), QJsonObject { { QStringLiteral("type"), QStringLiteral("array") }, { QStringLiteral("description"), QStringLiteral("Ids or names of elements to delete") },
+													{ QStringLiteral("items"), QJsonObject { { QStringLiteral("type"), QStringLiteral("string") } } } } },
+					   { QStringLiteral("screen"), QJsonObject { { QStringLiteral("type"), QStringLiteral("object") }, { QStringLiteral("description"), QStringLiteral("width, height, background of the screen") } } } },
+				{}) });
+	}
 	if (m_context) {
 		const Context c = m_context();
 		const QJsonObject anyObject { { QStringLiteral("type"), QStringLiteral("object") } };
 		if (c.studioApply) {
 			t.append({ QStringLiteral("studio_state"), QStringLiteral("Read the open Studio editor's content as JSON. `query` narrows it (see the reference for this kind)."),
 				schema({ { QStringLiteral("query"), QJsonObject { { QStringLiteral("type"), QStringLiteral("object") }, { QStringLiteral("description"), QStringLiteral("Optional query") } } } }, {}) });
-			t.append({ QStringLiteral("studio_apply"),
-				QStringLiteral("Change the open Studio editor with operations ({\"op\": …}). The user approves them; one apply is one undo step."),
-				schema({ { QStringLiteral("operations"), QJsonObject { { QStringLiteral("type"), QStringLiteral("array") }, { QStringLiteral("description"), QStringLiteral("Operations, each an object with op and its fields") },
-													 { QStringLiteral("items"), anyObject } } } },
-					{ QStringLiteral("operations") }) });
+			if (!studioReadOnly) {
+				t.append({ QStringLiteral("studio_apply"),
+					QStringLiteral("Change the open Studio editor with operations ({\"op\": …}). The user approves them; one apply is one undo step."),
+					schema({ { QStringLiteral("operations"), QJsonObject { { QStringLiteral("type"), QStringLiteral("array") }, { QStringLiteral("description"), QStringLiteral("Operations, each an object with op and its fields") },
+														 { QStringLiteral("items"), anyObject } } } },
+						{ QStringLiteral("operations") }) });
+			}
 		}
-		if (c.studioCreate) {
+		if (c.studioCreate && !studioReadOnly) {
 			t.append({ QStringLiteral("studio_create"), QStringLiteral("Create and open a new Studio file, or a new picture (kind image)."),
-				schema({ { QStringLiteral("kind"), prop("string", QStringLiteral("document, sheet, slides, drawing, model3d, video or image")) },
+				schema({ { QStringLiteral("kind"), prop("string", QStringLiteral("document, sheet, slides, drawing, model3d, video, scene or image")) },
 						   { QStringLiteral("path"), prop("string", QStringLiteral("New file path, relative to the open folder (not for image)")) },
 						   { QStringLiteral("width"), prop("integer", QStringLiteral("image only: width in pixels")) },
 						   { QStringLiteral("height"), prop("integer", QStringLiteral("image only: height in pixels")) } },
@@ -954,6 +984,32 @@ void AiChatPanel::runTool(const Ai::ToolCall &call, std::function<void(QString, 
 		askUser(question, options, std::move(done));
 		return;
 	}
+	const AiPermissions::StudioMode studioMode = AiPermissions::studioMode();
+	if ((call.name == QLatin1String("ui_apply") || call.name.startsWith(QLatin1String("studio_"))) && !AiPermissions::studioToolAllowed(studioMode, call.name)) {
+		done(QStringLiteral("Studio editors are read only for the AI (Permissions)."), true);
+		return;
+	}
+	if (call.name == QLatin1String("ui_apply")) {
+		const Context c = m_context ? m_context() : Context();
+		QStringList summary;
+		QString error;
+		if (!c.applyUi || !c.applyUi(a, true, &summary, &error)) {
+			done(c.applyUi ? QStringLiteral("Not applied: %1").arg(error) : QStringLiteral("No UI design is open."), true);
+			return;
+		}
+		if (AiPermissions::studioAsks(studioMode) && !ask(tr("AI wants to change the screen"), tr("Apply these changes?\n\n• %1").arg(summary.join(QStringLiteral("\n• "))))) {
+			done(QStringLiteral("The user declined these changes."), true);
+			return;
+		}
+		if (!c.applyUi(a, false, &summary, &error)) {
+			done(QStringLiteral("Not applied: %1").arg(error), true);
+			return;
+		}
+		Log::info(QStringLiteral("AI"), QStringLiteral("AI changed the UI design"), { { QStringLiteral("changes"), QJsonArray::fromStringList(summary) } });
+		note(tr("%1: applied %n change(s)", nullptr, int(summary.size())).arg(c.studioTitle.isEmpty() ? tr("UI design") : c.studioTitle));
+		done(QStringLiteral("Applied:\n- %1").arg(summary.join(QStringLiteral("\n- "))), false);
+		return;
+	}
 	if (call.name == QLatin1String("studio_state") || call.name == QLatin1String("studio_apply") || call.name == QLatin1String("studio_create")) {
 		const Context c = m_context ? m_context() : Context();
 		if (call.name == QLatin1String("studio_create")) {
@@ -1002,8 +1058,8 @@ void AiChatPanel::runTool(const Ai::ToolCall &call, std::function<void(QString, 
 			m_connectedStudios.insert(c.studioTitle);
 			note(tr("Connected to %1 (%2)").arg(c.studioTitle, c.studioKind));
 		}
-		// Undoable in the editor in one step, so only "Ask every time" asks.
-		if (Settings::stringValue("ai.permissions.editFile") == QLatin1String("ask")
+		// Undoable in the editor in one step.
+		if (AiPermissions::studioAsks(studioMode)
 			&& !ask(tr("AI wants to change %1").arg(c.studioTitle), tr("Apply %n operation(s)?", nullptr, int(ops.size())) + QStringLiteral("\n\n• ")
 					+ summary.mid(0, 12).join(QStringLiteral("\n• ")) + (summary.size() > 12 ? QStringLiteral("\n…") : QString()))) {
 			done(QStringLiteral("The user declined these changes."), true);
@@ -1015,6 +1071,8 @@ void AiChatPanel::runTool(const Ai::ToolCall &call, std::function<void(QString, 
 			done(QStringLiteral("Not applied (nothing changed): %1").arg(error), true);
 			return;
 		}
+		Log::info(QStringLiteral("AI"), QStringLiteral("AI changed %1").arg(c.studioTitle),
+			{ { QStringLiteral("kind"), c.studioKind }, { QStringLiteral("operations"), ops }, { QStringLiteral("result"), result } });
 		note(tr("%1: applied %n operation(s)", nullptr, int(ops.size())).arg(c.studioTitle));
 		done(QStringLiteral("Applied. Result: %1").arg(QString::fromUtf8(QJsonDocument(result).toJson(QJsonDocument::Compact))), false);
 		return;
@@ -1286,7 +1344,7 @@ void AiChatPanel::showHistory()
 		const QByteArray data = f.readAll();
 		const QJsonObject o = QJsonDocument::fromJson(data).object();
 		const QString studio = o.value(QStringLiteral("studio")).toString(QStringLiteral("code"));
-		if ((studio == QLatin1String("dev") ? QStringLiteral("code") : studio) != m_studio) { // Dev Studio's chats now list under Code
+		if (studio != m_studio) {
 			continue;
 		}
 		if (!query.isEmpty() && !QString::fromUtf8(data).contains(query, Qt::CaseInsensitive)) {
@@ -1352,7 +1410,7 @@ void AiChatPanel::setStudio(const QString &studio)
 	save();
 	m_studioChats.insert(m_studio, m_chatId);
 	m_studio = studio;
-	m_title->setText(studio == QLatin1String("designer") ? tr("AI CHAT · DESIGNER STUDIO") : tr("AI CHAT"));
+	m_title->setText(studio == QLatin1String("dev") ? tr("AI CHAT · DEV STUDIO") : studio == QLatin1String("designer") ? tr("AI CHAT · DESIGNER STUDIO") : tr("AI CHAT"));
 	const QString path = chatsDir() + QLatin1Char('/') + m_studioChats.value(studio) + QStringLiteral(".json");
 	if (m_studioChats.contains(studio) && QFileInfo::exists(path)) {
 		openChat(path);

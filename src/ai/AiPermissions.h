@@ -36,4 +36,14 @@ bool sensitivePath(const QString &path); // .git, .env, keys, credentials, syste
 bool safeCommand(const QString &command); // read-only or build / test commands
 bool dangerousCommand(const QString &command);
 
+// Studio editors (game scenes, UI designs, pictures, documents…): every change is one undo step.
+//   readOnly – the AI may read the editor (studio_state) but gets no tool that changes it
+//   ask      – the user approves each change set
+//   allow    – changes are applied at once
+enum class StudioMode { ReadOnly, Ask, Allow };
+StudioMode studioMode(); // ai.permissions.studio
+StudioMode studioModeFromName(const QString &name);
+bool studioToolAllowed(StudioMode mode, const QString &tool); // ui_apply, studio_apply, studio_create, studio_state
+bool studioAsks(StudioMode mode);
+
 } // namespace AiPermissions

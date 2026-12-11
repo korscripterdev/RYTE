@@ -377,10 +377,11 @@ private:
 	void importRyPack(const QString &path = QString()); // asks for the file when empty
 	void openCompilerView(int page); // 0 assembly, 1 memory layout of the active C / C++ file
 	// MainWindowStudio.cpp: Code / Designer Studio.
-	static QString studioOf(const EditorTab *tab); // "code" or "designer"
+	static QString studioOf(const EditorTab *tab); // "code", "dev" or "designer"
 	static QString studioForFile(const QString &path); // the Studio a file opens in; "" = Code
 	void buildStudioCommands(QMenu *view);
 	void updateStudioButtons();
+	EditorTab *wireUiDesigner(class UiDesigner *designer); // opens its HTML preview
 	void openLauncher();
 	bool shouldStartSingleFile(const QStringList &paths) const;
 	void startSingleFileMode(const QString &path);

@@ -115,6 +115,16 @@ cat > "$STAGE/usr/share/mime/packages/ryte.xml" <<'MIME'
     <sub-class-of type="application/json"/>
     <glob pattern="*.ryproj"/>
   </mime-type>
+  <mime-type type="application/x-ryte-ui">
+    <comment>RYTE UI Design</comment>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.ryui"/>
+  </mime-type>
+  <mime-type type="application/x-ryte-flow">
+    <comment>RYTE Flow</comment>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.ryflow"/>
+  </mime-type>
   <mime-type type="application/x-ryte-pixel">
     <comment>Pixel Studio Picture</comment>
     <sub-class-of type="application/json"/>
@@ -124,6 +134,11 @@ cat > "$STAGE/usr/share/mime/packages/ryte.xml" <<'MIME'
     <comment>RYTE Project Pack</comment>
     <sub-class-of type="application/octet-stream"/>
     <glob pattern="*.rypack"/>
+  </mime-type>
+  <mime-type type="application/x-ryte-scene">
+    <comment>RYTE Game Scene</comment>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.ryscene"/>
   </mime-type>
   <mime-type type="application/x-ryte-video">
     <comment>RYTE Video Project</comment>

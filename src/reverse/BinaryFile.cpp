@@ -627,4 +627,34 @@ qint64 offsetOf(const Info &info, quint64 address)
 	return -1;
 }
 
+quint64 loadBase(const Info &info)
+{
+	if (info.imageBase) {
+		return info.imageBase;
+	}
+	quint64 base = 0;
+	bool found = false;
+	for (const Section &s : info.sections) {
+		if (s.address && s.size && s.address >= s.offset && !s.flags.contains(QLatin1String("bss"))) {
+			base = found ? qMin(base, s.address - s.offset) : s.address - s.offset;
+			found = true;
+		}
+	}
+	return base;
+}
+
+qint64 addressOf(const Info &info, quint64 offset)
+{
+	if (info.format.isEmpty()) {
+		return qint64(offset);
+	}
+	for (const Section &s : info.sections) {
+		// Address 0 is a section not loaded into memory (ELF .comment, debug info).
+		if (s.size && s.address && !s.flags.contains(QLatin1String("bss")) && offset >= s.offset && offset - s.offset < s.size) {
+			return qint64(s.address + (offset - s.offset));
+		}
+	}
+	return -1;
+}
+
 } // namespace BinaryFile

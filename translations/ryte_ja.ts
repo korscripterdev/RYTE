@@ -2,6 +2,607 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ja">
     <context>
+        <name>AgentChanges</name>
+        <message>
+            <source>File</source>
+            <translation>ファイル</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>変更</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>確認</translation>
+        </message>
+        <message>
+            <source>Revert File</source>
+            <translation>ファイルを元に戻す</translation>
+        </message>
+        <message>
+            <source>Revert All</source>
+            <translation>すべて元に戻す</translation>
+        </message>
+        <message>
+            <source>Keep All</source>
+            <translation>すべて保持</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>最新の情報に更新</translation>
+        </message>
+        <message>
+            <source>Open the change in the diff editor, where single changes can be reverted</source>
+            <translation>変更を差分エディターで開きます。そこで変更を1つずつ元に戻せます</translation>
+        </message>
+        <message>
+            <source>Accept the changes and stop tracking them</source>
+            <translation>変更を受け入れ、追跡を終了します</translation>
+        </message>
+        <message>
+            <source>Before an agent that may edit files starts, RYTE saves a snapshot of the project. Files that differ from it afterwards are listed here.</source>
+            <translation>ファイルを編集できるエージェントが開始する前に、RYTE はプロジェクトのスナップショットを保存します。その後スナップショットと異なるファイルがここに表示されます。</translation>
+        </message>
+        <message>
+            <source>Saving a snapshot of the project before the agents start…</source>
+            <translation>エージェントの開始前にプロジェクトのスナップショットを保存しています…</translation>
+        </message>
+        <message>
+            <source>Before AI agents</source>
+            <translation>AI エージェント実行前</translation>
+        </message>
+        <message>
+            <source>Changes made by the agents cannot be listed: %1</source>
+            <translation>エージェントによる変更を一覧にできません: %1</translation>
+        </message>
+        <message>
+            <source>Snapshot saved. Changes appear here when the agents finish.</source>
+            <translation>スナップショットを保存しました。エージェントが終わると変更がここに表示されます。</translation>
+        </message>
+        <message>
+            <source>Looking for changed files…</source>
+            <translation>変更されたファイルを探しています…</translation>
+        </message>
+        <message>
+            <source>The snapshot taken before the agents is gone (removed in the Recovery Center), so changes can no longer be listed.</source>
+            <translation>エージェント実行前のスナップショットが削除されたため(リカバリーセンターで削除)、変更を一覧にできなくなりました。</translation>
+        </message>
+        <message>
+            <source>Added</source>
+            <translation>追加</translation>
+        </message>
+        <message>
+            <source>Modified</source>
+            <translation>変更あり</translation>
+        </message>
+        <message>
+            <source>Deleted</source>
+            <translation>削除済み</translation>
+        </message>
+        <message>
+            <source>No files differ from the snapshot taken before the agents.</source>
+            <translation>エージェント実行前のスナップショットと異なるファイルはありません。</translation>
+        </message>
+        <message>
+            <source>%1 file(s) differ from the snapshot taken before the agents (your own edits in this folder are included). Review them, revert what you do not want, then Keep All.</source>
+            <translation>%1 個のファイルがエージェント実行前のスナップショットと異なります(このフォルダーでのご自身の編集も含みます)。確認して不要なものを元に戻し、「すべて保持」を押してください。</translation>
+        </message>
+        <message>
+            <source>%1 (agent changes)</source>
+            <translation>%1 (エージェントの変更)</translation>
+        </message>
+        <message>
+            <source>%1 · before the agents</source>
+            <translation>%1 · エージェント実行前</translation>
+        </message>
+        <message numerus="yes">
+            <source>Put %n file(s) back as they were before the agents?</source>
+            <translation>
+                <numerusform>%n 個のファイルをエージェント実行前の状態に戻しますか?</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s) the agents created will be moved to the trash.</source>
+            <translation>
+                <numerusform>エージェントが作成した %n 個のファイルはゴミ箱に移動されます。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Revert Changes</source>
+            <translation>変更を元に戻す</translation>
+        </message>
+        <message>
+            <source>Reverting…</source>
+            <translation>元に戻しています…</translation>
+        </message>
+        <message>
+            <source>Could not revert: %1</source>
+            <translation>元に戻せませんでした: %1</translation>
+        </message>
+        <message>
+            <source>Changes kept. The next agent run that may edit files takes a new snapshot.</source>
+            <translation>変更を保持しました。ファイルを編集できる次のエージェント実行時に新しいスナップショットを取ります。</translation>
+        </message>
+    </context>
+    <context>
+        <name>AgentWork::Runner</name>
+        <message>
+            <source>The agent exceeded the time limit.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped by the user.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The agent exited with code %1.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>AgentWorkspace</name>
+        <message>
+            <source>AI Workspace</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add Agent</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start Team</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>Open a project folder to run agents. Account connections can be configured here.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>What should this team accomplish?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Team objective</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Agent / Assignment</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>状態</translation>
+        </message>
+        <message>
+            <source>Move Up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Move Down</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>削除</translation>
+        </message>
+        <message>
+            <source>The first agent coordinates: the team plans, it assigns the work and the order, the team works in that order, then it writes one final result. A failed run stops the team.</source>
+            <translation>最初のエージェントが調整します: チームが計画し、最初のエージェントが作業と順序を割り当て、チームがその順序で作業した後、最初のエージェントが最終結果を1つ書きます。実行が失敗するとチームは停止します。</translation>
+        </message>
+        <message>
+            <source>Add an agent to assign a task and connect its account.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Use CLI default, or type a model ID</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Analyze and plan</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Allow file edits</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Agent name</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Role</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Provider</source>
+            <translation>プロバイダー</translation>
+        </message>
+        <message>
+            <source>Model</source>
+            <translation>モデル</translation>
+        </message>
+        <message>
+            <source>Access</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connect Account</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check Connection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sign in through the provider's official window. Agents using the same provider share that CLI's current local account.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Assignment</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Describe this agent's responsibility and expected result.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Run This Agent</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Assignment &amp; Connection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Agent conversation</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Team conversation</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Agent Conversation</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Team Conversation</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>変更</translation>
+        </message>
+        <message>
+            <source>Changes (%1)</source>
+            <translation>変更 (%1)</translation>
+        </message>
+        <message numerus="yes">
+            <source>The agents changed %n file(s). Review them in Changes.</source>
+            <translation>
+                <numerusform>エージェントが %n 個のファイルを変更しました。「変更」で確認してください。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Send a follow-up to the selected agent, or pass a request through the team.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Message to agents</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forward Result…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Send to Team</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Send to Agent</source>
+            <translation>エージェントに送る</translation>
+        </message>
+        <message>
+            <source>Team status</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>CLI default model</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Completed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation>停止しました</translation>
+        </message>
+        <message>
+            <source>Failed</source>
+            <translation>失敗</translation>
+        </message>
+        <message>
+            <source>Gemini CLI does not trust this project folder yet, so it will not run here. Open a terminal in the folder, run gemini once and choose to trust the folder, then start again.</source>
+            <translation>Gemini CLI はまだこのプロジェクトフォルダーを信頼していないため、ここでは実行されません。そのフォルダーでターミナルを開き、gemini を一度実行してフォルダーを信頼するよう選んでから、もう一度開始してください。</translation>
+        </message>
+        <message>
+            <source>Skipped</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connected — verified by the last successful run</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 completed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Do your assigned part of the plan now. The plan and your teammates' messages are above. When you finish, say what you did and what the next teammate needs from you.</source>
+            <translation>計画で割り当てられた部分を今実行してください。計画とチームメイトのメッセージは上にあります。終わったら、何をしたか、次のチームメイトがあなたから何を引き継ぐ必要があるかを伝えてください。</translation>
+        </message>
+        <message>
+            <source>Write the team's single final result for: %1
+Summarize what each teammate did, check it against the plan, and give one answer. Do not change files in this step.</source>
+            <translation>次についてチームの最終結果を1つ書いてください: %1
+各チームメイトが行ったことを要約し、計画と照らし合わせて確認し、1つの答えを出してください。この段階ではファイルを変更しないでください。</translation>
+        </message>
+        <message>
+            <source>Could not read the saved workspace. Its file has been kept unchanged.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The saved workspace format could not be read. Its file has been kept unchanged.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Implementation</source>
+            <translation>実装</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>確認</translation>
+        </message>
+        <message>
+            <source>Tests</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Implement the assigned change and report verification.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Review the previous result for correctness and regressions.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check the change and report test results and remaining gaps.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Could not save the AI workspace.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Team</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Ready</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>実行中</translation>
+        </message>
+        <message>
+            <source>Queued</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Agent %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Remove Agent</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Remove %1 from this team? Conversation history is kept.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Open a project folder before running agents.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Enter a team objective or an assignment first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Checking connection…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Enter a valid model ID for %1, or use the CLI default.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connect or install %1 before starting this team.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Carry out your assigned task toward the team objective.</source>
+            <translation>チームの目標に向けて担当の作業を行ってください。</translation>
+        </message>
+        <message>
+            <source>Carry out your assigned task toward the team objective. Use previous agents' results where relevant.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Planning, before anyone starts working. Request: %1
+Do not do the work yet and do not change files. From your role, say what needs to be done, which teammate should do each part, and in what order (for example research or design before implementation, review after it).</source>
+            <translation>計画段階です。まだ誰も作業を始めません。依頼: %1
+まだ作業せず、ファイルも変更しないでください。あなたの役割の観点から、何が必要か、どのチームメイトがどの部分を担当すべきか、どの順序で行うか(例: 調査や設計は実装の前、レビューは実装の後)を述べてください。</translation>
+        </message>
+        <message>
+            <source>Assign the work. Using the planning discussion, give each teammate a concrete assignment and decide the order in which they work. Do not do the work yet and do not change files. End with one line in exactly this form, listing only teammates who have work:
+ORDER: name, name, ...
+Teammates: %1</source>
+            <translation>作業を割り当ててください。計画の議論をもとに、各チームメイトに具体的な担当を与え、作業の順序を決めてください。まだ作業せず、ファイルも変更しないでください。作業のあるチームメイトだけを並べ、正確に次の形式の1行で終えてください:
+ORDER: 名前, 名前, ...
+チームメイト: %1</translation>
+        </message>
+        <message>
+            <source>The selected CLI is no longer installed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1, your teammate, says to you:
+
+%2
+
+Reply to %1 directly, as in a conversation.</source>
+            <translation>チームメイトの%1があなたに話しています:
+
+%2
+
+会話のように%1に直接返答してください。</translation>
+        </message>
+        <message>
+            <source>Running %1 · %2 remaining</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connection not checked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>AI features are turned off in Settings.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 is using %2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Team · final result</source>
+            <translation>チーム · 最終結果</translation>
+        </message>
+        <message>
+            <source>You</source>
+            <translation>あなた</translation>
+        </message>
+        <message>
+            <source>Read messages from: %1</source>
+            <translation>読んだメッセージ: %1</translation>
+        </message>
+        <message>
+            <source>Final result</source>
+            <translation>最終結果</translation>
+        </message>
+        <message>
+            <source>Planning</source>
+            <translation>計画</translation>
+        </message>
+        <message>
+            <source>Discussion round %1 of 2</source>
+            <translation>討論 第%1ラウンド（全2回）</translation>
+        </message>
+        <message>
+            <source>Assignments and order</source>
+            <translation>割り当てと順序</translation>
+        </message>
+        <message>
+            <source>Work, in the assigned order</source>
+            <translation>作業(割り当てられた順序で)</translation>
+        </message>
+        <message>
+            <source>Working…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Assign a task and start an agent. Its responses appear here; you can send follow-ups and forward results to another agent.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not installed — connect to install %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>CLI installed. Sign in with Google; connection is verified by the first successful request.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connected — official CLI account</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sign-in required. Use Connect Account.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connect %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 is not installed. Install the official CLI, then connect your account.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Complete the provider's official sign-in below. A browser may open to choose your account. RYTE does not collect passwords or session tokens.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Official Documentation</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Install Official CLI</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installing %1. Close this window when finished, then connect again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sign-in Finished · Check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This agent has no result to forward yet.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add another agent to receive the result.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forward Result</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Send the result to:</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Review this result from %1 and carry out your own assignment:
+
+%2</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
         <name>Ai</name>
         <message>
             <source>Choose a model for %1 first (type its name or press the list button).</source>
@@ -239,6 +840,14 @@ Undo them anyway?</source>
             <translation>モデル(入力または一覧)</translation>
         </message>
         <message>
+            <source>Open AI Workspace</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switch Agent</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
             <source>List the provider's models</source>
             <translation>プロバイダーのモデル一覧</translation>
         </message>
@@ -449,10 +1058,6 @@ Undo them anyway?</source>
 %3</translation>
         </message>
         <message>
-            <source>AI CHAT · DEV STUDIO</source>
-            <translation>AI チャット · DEV スタジオ</translation>
-        </message>
-        <message>
             <source>AI CHAT · DESIGNER STUDIO</source>
             <translation>AI チャット · デザイナースタジオ</translation>
         </message>
@@ -473,16 +1078,32 @@ Undo them anyway?</source>
             <translation>%1 を使用中…</translation>
         </message>
         <message>
-            <source>AI wants to change the screen</source>
-            <translation>AI が画面を変更しようとしています</translation>
+            <source>Default AI Chat</source>
+            <translation type="unfinished" />
         </message>
         <message>
-            <source>Apply these changes?
-
-• %1</source>
-            <translation>これらの変更を適用しますか?
-
-• %1</translation>
+            <source>Manage Agents…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>CLI default model</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>File edits enabled</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Analyze and plan</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Choose an agent again after opening the project folder.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connect this agent and choose its model in AI Workspace first.</source>
+            <translation type="unfinished" />
         </message>
         <message>
             <source>AI wants to read outside the folder</source>
@@ -856,6 +1477,21 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>AnalysisDb</name>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>%1 を読み込めませんでした: %2</translation>
+        </message>
+        <message>
+            <source>not a RYTE analysis database</source>
+            <translation>RYTE の解析データベースではありません</translation>
+        </message>
+        <message>
+            <source>made by a newer RYTE</source>
+            <translation>新しい RYTE で作成されています</translation>
+        </message>
+    </context>
+    <context>
         <name>AndroidPanel</name>
         <message>
             <source>Refresh</source>
@@ -1001,14 +1637,176 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
-        <name>AppRunner</name>
+        <name>ApiView</name>
         <message>
-            <source>The screen "%1" could not be opened</source>
-            <translation>画面「%1」を開けませんでした</translation>
+            <source>OpenAPI / Swagger file</source>
+            <translation>OpenAPI / Swagger ファイル</translation>
         </message>
         <message>
-            <source>Script error in %1: %2</source>
-            <translation>%1 のスクリプトエラー: %2</translation>
+            <source>GraphQL endpoint</source>
+            <translation>GraphQL エンドポイント</translation>
+        </message>
+        <message>
+            <source>gRPC server (grpcurl)</source>
+            <translation>gRPC サーバー (grpcurl)</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>参照…</translation>
+        </message>
+        <message>
+            <source>Plaintext (no TLS)</source>
+            <translation>平文 (TLS なし)</translation>
+        </message>
+        <message>
+            <source>Load</source>
+            <translation>読み込む</translation>
+        </message>
+        <message>
+            <source>Send</source>
+            <translation>送信</translation>
+        </message>
+        <message>
+            <source>Headers (one "Name: value" a line)</source>
+            <translation>ヘッダー (1 行に "名前: 値" を 1 つ)</translation>
+        </message>
+        <message>
+            <source>Body</source>
+            <translation>本文</translation>
+        </message>
+        <message>
+            <source>Mock server port</source>
+            <translation>モックサーバーのポート</translation>
+        </message>
+        <message>
+            <source>Start Mock Server</source>
+            <translation>モックサーバーを開始</translation>
+        </message>
+        <message>
+            <source>Answer every operation of the loaded OpenAPI file with its example response, on this computer only</source>
+            <translation>読み込んだ OpenAPI ファイルのすべての操作に、その例のレスポンスで応答します (このコンピューターからのみ)</translation>
+        </message>
+        <message>
+            <source>Protocol Buffers (*.proto)</source>
+            <translation>Protocol Buffers (*.proto)</translation>
+        </message>
+        <message>
+            <source>OpenAPI (*.yaml *.yml *.json)</source>
+            <translation>OpenAPI (*.yaml *.yml *.json)</translation>
+        </message>
+        <message>
+            <source>Using %1 instead of server reflection</source>
+            <translation>サーバーリフレクションの代わりに %1 を使います</translation>
+        </message>
+        <message>
+            <source>openapi.yaml</source>
+            <translation>openapi.yaml</translation>
+        </message>
+        <message>
+            <source>A .proto file, for servers without reflection</source>
+            <translation>リフレクションのないサーバー用の .proto ファイル</translation>
+        </message>
+        <message>
+            <source>Could not open %1</source>
+            <translation>%1 を開けません</translation>
+        </message>
+        <message>
+            <source>Could not read the file: %1</source>
+            <translation>ファイルを読み込めませんでした: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1: %n operation(s)</source>
+            <translation>
+                <numerusform>%1: %n 件の操作</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Enter the GraphQL endpoint's URL</source>
+            <translation>GraphQL エンドポイントの URL を入力してください</translation>
+        </message>
+        <message>
+            <source>Asking the server for its schema…</source>
+            <translation>サーバーにスキーマを問い合わせています…</translation>
+        </message>
+        <message>
+            <source>No schema: %1</source>
+            <translation>スキーマなし: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n operation(s)</source>
+            <translation>
+                <numerusform>%n 件の操作</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>grpcurl is not installed. Install it (brew install grpcurl, or from github.com/fullstorydev/grpcurl) to call gRPC servers.</source>
+            <translation>grpcurl がインストールされていません。gRPC サーバーを呼び出すにはインストールしてください (brew install grpcurl または github.com/fullstorydev/grpcurl)。</translation>
+        </message>
+        <message>
+            <source>Enter the server's address, e.g. localhost:50051</source>
+            <translation>サーバーのアドレスを入力してください (例: localhost:50051)</translation>
+        </message>
+        <message>
+            <source>Listing services…</source>
+            <translation>サービスを一覧表示しています…</translation>
+        </message>
+        <message>
+            <source>grpcurl failed: %1</source>
+            <translation>grpcurl が失敗しました: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n method(s)</source>
+            <translation>
+                <numerusform>%n 個のメソッド</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Operations</source>
+            <translation>操作</translation>
+        </message>
+        <message>
+            <source>Enter a full URL, with http:// or https://</source>
+            <translation>http:// または https:// を含む完全な URL を入力してください</translation>
+        </message>
+        <message>
+            <source>Sending…</source>
+            <translation>送信中…</translation>
+        </message>
+        <message>
+            <source>grpcurl is not installed.</source>
+            <translation>grpcurl がインストールされていません。</translation>
+        </message>
+        <message>
+            <source>Load the server's methods first.</source>
+            <translation>先にサーバーのメソッドを読み込んでください。</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>OK</translation>
+        </message>
+        <message>
+            <source>Failed</source>
+            <translation>失敗</translation>
+        </message>
+        <message>
+            <source>Load an OpenAPI file first.</source>
+            <translation>先に OpenAPI ファイルを読み込んでください。</translation>
+        </message>
+        <message>
+            <source>Could not listen on port %1: %2</source>
+            <translation>ポート %1 で待ち受けできません: %2</translation>
+        </message>
+        <message>
+            <source>Stop Mock Server</source>
+            <translation>モックサーバーを停止</translation>
+        </message>
+        <message>
+            <source>Answering at %1</source>
+            <translation>%1 で応答中</translation>
+        </message>
+        <message>
+            <source>API Workbench</source>
+            <translation>API ワークベンチ</translation>
         </message>
     </context>
     <context>
@@ -2467,6 +3265,105 @@ DC オフセット: %4 %
         </message>
     </context>
     <context>
+        <name>CodeMapView</name>
+        <message>
+            <source>Analyze</source>
+            <translation>分析</translation>
+        </message>
+        <message>
+            <source>Filter by name</source>
+            <translation>名前で絞り込み</translation>
+        </message>
+        <message>
+            <source>Classes</source>
+            <translation>クラス</translation>
+        </message>
+        <message>
+            <source>Calls</source>
+            <translation>呼び出し</translation>
+        </message>
+        <message>
+            <source>File Dependencies</source>
+            <translation>ファイルの依存関係</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>関数</translation>
+        </message>
+        <message>
+            <source>Complexity</source>
+            <translation>複雑度</translation>
+        </message>
+        <message>
+            <source>Lines</source>
+            <translation>行</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>ファイル</translation>
+        </message>
+        <message>
+            <source>Possibly Unused</source>
+            <translation>未使用の可能性</translation>
+        </message>
+        <message>
+            <source>Read from the source text, so it is an estimate: functions with the same name are merged and calls made through pointers or reflection are not seen.</source>
+            <translation>ソースのテキストから読み取った推定です。同じ名前の関数はまとめられ、ポインターやリフレクション経由の呼び出しは検出されません。</translation>
+        </message>
+        <message>
+            <source>Open a folder first.</source>
+            <translation>先にフォルダーを開いてください。</translation>
+        </message>
+        <message>
+            <source>Reading the source files…</source>
+            <translation>ソースファイルを読み込んでいます…</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s)</source>
+            <translation>
+                <numerusform>%n 個のファイル</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n class(es)</source>
+            <translation>
+                <numerusform>%n 個のクラス</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n function(s)</source>
+            <translation>
+                <numerusform>%n 個の関数</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>stopped at the file limit</source>
+            <translation>ファイル数の上限で停止</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n classes: type part of a name in the filter to draw some of them.</source>
+            <translation>
+                <numerusform>%n 個のクラス: 一部を描くにはフィルターに名前の一部を入力してください。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>No classes found.</source>
+            <translation>クラスが見つかりません。</translation>
+        </message>
+        <message>
+            <source>No functions found.</source>
+            <translation>関数が見つかりません。</translation>
+        </message>
+        <message>
+            <source>No imports or includes between the project's files were found.</source>
+            <translation>プロジェクトのファイル間の import や include が見つかりません。</translation>
+        </message>
+        <message>
+            <source>Code Map</source>
+            <translation>コードマップ</translation>
+        </message>
+    </context>
+    <context>
         <name>CodeRules</name>
         <message>
             <source>SQL built from strings</source>
@@ -2654,6 +3551,29 @@ DC オフセット: %4 %
         <message>
             <source>Could not save %1: %2</source>
             <translation>%1 を保存できませんでした: %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CollabSession</name>
+        <message>
+            <source>Guest</source>
+            <translation>ゲスト</translation>
+        </message>
+        <message>
+            <source>The host ended the session.</source>
+            <translation>ホストがセッションを終了しました。</translation>
+        </message>
+        <message>
+            <source>The session code is wrong.</source>
+            <translation>セッションコードが違います。</translation>
+        </message>
+        <message>
+            <source>The host runs a different version of RYTE.</source>
+            <translation>ホストは別のバージョンの RYTE を使っています。</translation>
+        </message>
+        <message>
+            <source>The host didn't let you in.</source>
+            <translation>ホストが参加を許可しませんでした。</translation>
         </message>
     </context>
     <context>
@@ -3354,8 +4274,8 @@ Macros: %8</source>
             <translation>ウィンドウを閉じました</translation>
         </message>
         <message>
-            <source>Switch to the CODE, DEV or DESIGNER studio</source>
-            <translation>CODE、DEV、DESIGNER スタジオに切り替えます</translation>
+            <source>Switch to the CODE or DESIGNER studio</source>
+            <translation>CODE、DESIGNER スタジオに切り替えます</translation>
         </message>
         <message>
             <source>Open a folder as the workspace, or a file in an editor</source>
@@ -4107,6 +5027,290 @@ Macros: %8</source>
         </message>
     </context>
     <context>
+        <name>Coverage</name>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>%1 を読み込めませんでした: %2</translation>
+        </message>
+        <message>
+            <source>%1 is not a coverage report RYTE can read (LCOV, Cobertura XML or Go coverage profile).</source>
+            <translation>%1 は RYTE が読めるカバレッジレポートではありません (LCOV、Cobertura XML、Go カバレッジプロファイル)。</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoverageView</name>
+        <message>
+            <source>Reload</source>
+            <translation>再読み込み</translation>
+        </message>
+        <message>
+            <source>Read the report again</source>
+            <translation>レポートを読み直す</translation>
+        </message>
+        <message>
+            <source>Show in editors</source>
+            <translation>エディターに表示</translation>
+        </message>
+        <message>
+            <source>Color lines that ran green and lines that never ran red in the editors</source>
+            <translation>エディターで実行された行を緑、一度も実行されなかった行を赤で表示</translation>
+        </message>
+        <message>
+            <source>Filter files</source>
+            <translation>ファイルを絞り込む</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>ファイル</translation>
+        </message>
+        <message>
+            <source>Coverage</source>
+            <translation>カバレッジ</translation>
+        </message>
+        <message>
+            <source>Covered</source>
+            <translation>実行済み</translation>
+        </message>
+        <message>
+            <source>Lines</source>
+            <translation>行</translation>
+        </message>
+        <message>
+            <source>Files</source>
+            <translation>ファイル</translation>
+        </message>
+        <message>
+            <source>Output</source>
+            <translation>出力</translation>
+        </message>
+        <message>
+            <source>%1 (not found on this computer)</source>
+            <translation>%1 (このコンピューターにありません)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 of %2 lines covered (%3) in %n file(s)</source>
+            <translation>
+                <numerusform>%n ファイルで %2 行中 %1 行を実行 (%3)</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s) not found here</source>
+            <translation>
+                <numerusform>%n ファイルがここにありません</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Could not write the tracer to a temporary folder.</source>
+            <translation>トレーサーを一時フォルダーに書き込めません。</translation>
+        </message>
+        <message>
+            <source>Running…</source>
+            <translation>実行中…</translation>
+        </message>
+        <message>
+            <source>Python could not be started: %1</source>
+            <translation>Python を起動できません: %1</translation>
+        </message>
+        <message>
+            <source>The run ended without a report (exit code %1).</source>
+            <translation>実行はレポートなしで終了しました (終了コード %1)。</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cron</name>
+        <message>
+            <source>Bad step in "%1"</source>
+            <translation>"%1" のステップが不正です</translation>
+        </message>
+        <message>
+            <source>"%1" is out of range (%2–%3)</source>
+            <translation>"%1" は範囲外です (%2–%3)</translation>
+        </message>
+        <message>
+            <source>A schedule has five fields: minute hour day month weekday</source>
+            <translation>スケジュールは 5 つのフィールドです: 分 時 日 月 曜日</translation>
+        </message>
+        <message>
+            <source>When the computer starts</source>
+            <translation>コンピューターの起動時</translation>
+        </message>
+        <message>
+            <source>Every minute</source>
+            <translation>毎分</translation>
+        </message>
+        <message numerus="yes">
+            <source>Every %n minute(s)</source>
+            <translation>
+                <numerusform>%n 分ごと</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>At minute %1 of every hour</source>
+            <translation>毎時 %1 分</translation>
+        </message>
+        <message numerus="yes">
+            <source>Every %n hour(s) at minute %1</source>
+            <translation>
+                <numerusform>%n 時間ごと、%1 分に</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>At %1</source>
+            <translation>%1 に</translation>
+        </message>
+        <message>
+            <source>At minute %1 past hour %2</source>
+            <translation>%2 時 %1 分</translation>
+        </message>
+        <message>
+            <source>on day %1 of the month or on %2</source>
+            <translation>毎月 %1 日または %2</translation>
+        </message>
+        <message>
+            <source>on day %1 of the month</source>
+            <translation>毎月 %1 日</translation>
+        </message>
+        <message>
+            <source>on %1</source>
+            <translation>%1</translation>
+        </message>
+        <message>
+            <source>in %1</source>
+            <translation>%1 内</translation>
+        </message>
+    </context>
+    <context>
+        <name>CronView</name>
+        <message>
+            <source>Expression</source>
+            <translation>式</translation>
+        </message>
+        <message>
+            <source>This computer</source>
+            <translation>このコンピューター</translation>
+        </message>
+        <message>
+            <source>Reload</source>
+            <translation>再読み込み</translation>
+        </message>
+        <message>
+            <source>Schedule</source>
+            <translation>スケジュール</translation>
+        </message>
+        <message>
+            <source>Command</source>
+            <translation>コマンド</translation>
+        </message>
+        <message>
+            <source>Meaning</source>
+            <translation>意味</translation>
+        </message>
+        <message>
+            <source>Next run</source>
+            <translation>次回の実行</translation>
+        </message>
+        <message>
+            <source>Add Job</source>
+            <translation>ジョブを追加</translation>
+        </message>
+        <message>
+            <source>Remove Job</source>
+            <translation>ジョブを削除</translation>
+        </message>
+        <message>
+            <source>Save Crontab</source>
+            <translation>crontab を保存</translation>
+        </message>
+        <message>
+            <source>crontab</source>
+            <translation>crontab</translation>
+        </message>
+        <message>
+            <source>Open Unit File…</source>
+            <translation>ユニットファイルを開く…</translation>
+        </message>
+        <message>
+            <source>Opens a timer's unit file on this computer; run systemctl daemon-reload after editing it</source>
+            <translation>このコンピューターのタイマーのユニットファイルを開きます。編集後は systemctl daemon-reload を実行してください</translation>
+        </message>
+        <message>
+            <source>systemd timers</source>
+            <translation>systemd タイマー</translation>
+        </message>
+        <message>
+            <source>Discard the unsaved crontab changes?</source>
+            <translation>保存していない crontab の変更を破棄しますか?</translation>
+        </message>
+        <message>
+            <source>Next: %1</source>
+            <translation>次回: %1</translation>
+        </message>
+        <message>
+            <source>Windows has no cron; use Task Scheduler. SSH hosts listed above work.</source>
+            <translation>Windows には cron がありません。タスク スケジューラを使ってください。上の SSH ホストは使えます。</translation>
+        </message>
+        <message>
+            <source>Reading the crontab…</source>
+            <translation>crontab を読み込んでいます…</translation>
+        </message>
+        <message>
+            <source>Could not read the crontab: %1</source>
+            <translation>crontab を読み込めません: %1</translation>
+        </message>
+        <message>
+            <source>exit code %1</source>
+            <translation>終了コード %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n job(s)</source>
+            <translation>
+                <numerusform>%n 件のジョブ</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Reading…</source>
+            <translation>読み込み中…</translation>
+        </message>
+        <message>
+            <source>systemd is not available here (macOS and most containers have none).</source>
+            <translation>ここでは systemd を使えません (macOS とほとんどのコンテナーにはありません)。</translation>
+        </message>
+        <message>
+            <source>Fix the schedule "%1" first.</source>
+            <translation>先にスケジュール "%1" を修正してください。</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replace the crontab on %1 with these %n job(s)?</source>
+            <translation>
+                <numerusform>%1 の crontab をこの %n 件のジョブで置き換えますか?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>crontab refused the change: %1</source>
+            <translation>crontab が変更を拒否しました: %1</translation>
+        </message>
+        <message>
+            <source>Saved.</source>
+            <translation>保存しました。</translation>
+        </message>
+        <message>
+            <source>Unit files open from this computer only; on a server, edit them in a remote terminal.</source>
+            <translation>ユニットファイルはこのコンピューターからのみ開けます。サーバーではリモートターミナルで編集してください。</translation>
+        </message>
+        <message>
+            <source>Timer or service name (e.g. backup.timer)</source>
+            <translation>タイマーまたはサービス名 (例: backup.timer)</translation>
+        </message>
+        <message>
+            <source>No unit file for %1.</source>
+            <translation>%1 のユニットファイルがありません。</translation>
+        </message>
+        <message>
+            <source>Scheduled Jobs</source>
+            <translation>スケジュールされたジョブ</translation>
+        </message>
+    </context>
+    <context>
         <name>CsvTableView</name>
         <message>
             <source>Filter rows</source>
@@ -4198,6 +5402,242 @@ Macros: %8</source>
         <message>
             <source>Debug adapter disconnected</source>
             <translation>デバッグアダプターが切断されました</translation>
+        </message>
+    </context>
+    <context>
+        <name>DbClient</name>
+        <message>
+            <source>Cancelled</source>
+            <translation>キャンセルしました</translation>
+        </message>
+        <message>
+            <source>The mysql (or mariadb) command-line client was not found. Install MySQL or MariaDB's client tools to connect.</source>
+            <translation>mysql (または mariadb) コマンドラインクライアントが見つかりません。接続するには MySQL または MariaDB のクライアントツールをインストールしてください。</translation>
+        </message>
+        <message>
+            <source>psql was not found. Install PostgreSQL's client tools (on macOS: brew install libpq) to connect.</source>
+            <translation>psql が見つかりません。接続するには PostgreSQL のクライアントツールをインストールしてください (macOS: brew install libpq)。</translation>
+        </message>
+        <message>
+            <source>%1 could not be started: %2</source>
+            <translation>%1 を起動できません: %2</translation>
+        </message>
+        <message>
+            <source>%1 ended with exit code %2</source>
+            <translation>%1 は終了コード %2 で終了しました</translation>
+        </message>
+    </context>
+    <context>
+        <name>DbView</name>
+        <message>
+            <source>New Connection…</source>
+            <translation>新しい接続…</translation>
+        </message>
+        <message>
+            <source>Edit…</source>
+            <translation>編集…</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>最新の情報に更新</translation>
+        </message>
+        <message>
+            <source>Read the schema again</source>
+            <translation>スキーマを読み直す</translation>
+        </message>
+        <message>
+            <source>Double-click a table to show its rows</source>
+            <translation>テーブルをダブルクリックすると行を表示します</translation>
+        </message>
+        <message>
+            <source>Ctrl+Enter runs the statement at the cursor (or the selection).</source>
+            <translation>Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行します。</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>キャンセル</translation>
+        </message>
+        <message>
+            <source>Run (Ctrl+Enter)</source>
+            <translation>実行 (Ctrl+Enter)</translation>
+        </message>
+        <message>
+            <source>Save Changes</source>
+            <translation>変更を保存</translation>
+        </message>
+        <message>
+            <source>Revert</source>
+            <translation>元に戻す</translation>
+        </message>
+        <message>
+            <source>Export CSV…</source>
+            <translation>CSV にエクスポート…</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>コピー</translation>
+        </message>
+        <message>
+            <source>Set to NULL</source>
+            <translation>NULL に設定</translation>
+        </message>
+        <message>
+            <source>Add a connection to a PostgreSQL or MySQL / MariaDB server with New Connection…</source>
+            <translation>新しい接続… で PostgreSQL または MySQL / MariaDB サーバーへの接続を追加してください</translation>
+        </message>
+        <message>
+            <source>Database: %1</source>
+            <translation>データベース: %1</translation>
+        </message>
+        <message>
+            <source>Database</source>
+            <translation>データベース</translation>
+        </message>
+        <message>
+            <source>New Database Connection</source>
+            <translation>新しいデータベース接続</translation>
+        </message>
+        <message>
+            <source>Edit Database Connection</source>
+            <translation>データベース接続を編集</translation>
+        </message>
+        <message>
+            <source>localhost</source>
+            <translation>localhost</translation>
+        </message>
+        <message>
+            <source>Default</source>
+            <translation>既定</translation>
+        </message>
+        <message>
+            <source>Saved in the %1 (type to change)</source>
+            <translation>%1 に保存済み (変更するには入力)</translation>
+        </message>
+        <message>
+            <source>Saved in the %1</source>
+            <translation>%1 に保存されます</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>型</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名前</translation>
+        </message>
+        <message>
+            <source>Host</source>
+            <translation>ホスト</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>ポート</translation>
+        </message>
+        <message>
+            <source>User</source>
+            <translation>ユーザー</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>パスワード</translation>
+        </message>
+        <message>
+            <source>Its command-line client (psql or mysql) was not found; install it to connect.</source>
+            <translation>コマンドラインクライアント (psql または mysql) が見つかりません。接続するにはインストールしてください。</translation>
+        </message>
+        <message>
+            <source>Connects with %1</source>
+            <translation>%1 で接続します</translation>
+        </message>
+        <message>
+            <source>Delete Connection</source>
+            <translation>接続を削除</translation>
+        </message>
+        <message>
+            <source>Delete the connection %1? Its saved password is removed too.</source>
+            <translation>接続 %1 を削除しますか? 保存したパスワードも削除されます。</translation>
+        </message>
+        <message>
+            <source>Could not save the password in the %1.</source>
+            <translation>%1 にパスワードを保存できません。</translation>
+        </message>
+        <message>
+            <source>Could not save the connections.</source>
+            <translation>接続を保存できません。</translation>
+        </message>
+        <message>
+            <source>Connecting to %1…</source>
+            <translation>%1 に接続しています…</translation>
+        </message>
+        <message numerus="yes">
+            <source>Connected to %1: %n table(s)</source>
+            <translation>
+                <numerusform>%1 に接続しました: テーブル %n 個</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Unsaved Changes</source>
+            <translation>未保存の変更</translation>
+        </message>
+        <message numerus="yes">
+            <source>Discard the %n changed cell(s)?</source>
+            <translation>
+                <numerusform>変更したセル %n 個を破棄しますか?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Running…</source>
+            <translation>実行中…</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n row(s)</source>
+            <translation>
+                <numerusform>%n 行</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>only the first %1 rows are shown</source>
+            <translation>最初の %1 行のみ表示</translation>
+        </message>
+        <message>
+            <source>double-click a cell to edit it</source>
+            <translation>セルをダブルクリックして編集</translation>
+        </message>
+        <message>
+            <source>read-only: the table has no primary key</source>
+            <translation>読み取り専用: テーブルに主キーがありません</translation>
+        </message>
+        <message>
+            <source>Saving…</source>
+            <translation>保存しています…</translation>
+        </message>
+        <message>
+            <source>Nothing was saved: %1</source>
+            <translation>何も保存されませんでした: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved %n row(s)</source>
+            <translation>
+                <numerusform>%n 行を保存しました</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Export CSV</source>
+            <translation>CSV にエクスポート</translation>
+        </message>
+        <message>
+            <source>CSV files (*.csv)</source>
+            <translation>CSV ファイル (*.csv)</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>%1 に書き込めませんでした</translation>
+        </message>
+        <message numerus="yes">
+            <source>Exported %n row(s) to %1</source>
+            <translation>
+                <numerusform>%n 行を %1 にエクスポートしました</numerusform>
+            </translation>
         </message>
     </context>
     <context>
@@ -4451,6 +5891,13 @@ Macros: %8</source>
         </message>
     </context>
     <context>
+        <name>Decompiler</name>
+        <message>
+            <source>Not applied (%1): %2</source>
+            <translation>適用されません (%1): %2</translation>
+        </message>
+    </context>
+    <context>
         <name>DependencyReport</name>
         <message>
             <source>Critical</source>
@@ -4570,6 +6017,21 @@ Macros: %8</source>
         </message>
     </context>
     <context>
+        <name>DevContainer</name>
+        <message>
+            <source>%1 is not valid JSON: %2</source>
+            <translation>%1 は有効な JSON ではありません: %2</translation>
+        </message>
+        <message>
+            <source>Dev containers that use Docker Compose (dockerComposeFile) are not supported yet.</source>
+            <translation>Docker Compose を使う dev container (dockerComposeFile) はまだサポートされていません。</translation>
+        </message>
+        <message>
+            <source>%1 names neither an image nor a Dockerfile.</source>
+            <translation>%1 にはイメージも Dockerfile も指定されていません。</translation>
+        </message>
+    </context>
+    <context>
         <name>DiffView</name>
         <message>
             <source>Previous Change (Shift+F7)</source>
@@ -4584,6 +6046,10 @@ Macros: %8</source>
             <translation>ファイルを開く</translation>
         </message>
         <message>
+            <source>Revert This Change</source>
+            <translation>この変更を元に戻す</translation>
+        </message>
+        <message>
             <source>Ignore Whitespace Changes</source>
             <translation>空白の変更を無視</translation>
         </message>
@@ -4594,6 +6060,150 @@ Macros: %8</source>
         <message>
             <source>%1 change(s)  +%2 −%3</source>
             <translation>%1 件の変更  +%2 −%3</translation>
+        </message>
+    </context>
+    <context>
+        <name>Docker</name>
+        <message>
+            <source>The docker command was not found. Install Docker Desktop, OrbStack, Colima or the Docker CLI.</source>
+            <translation>docker コマンドが見つかりません。Docker Desktop、OrbStack、Colima または Docker CLI をインストールしてください。</translation>
+        </message>
+    </context>
+    <context>
+        <name>DockerView</name>
+        <message>
+            <source>Refresh</source>
+            <translation>最新の情報に更新</translation>
+        </message>
+        <message>
+            <source>Compose Up</source>
+            <translation>Compose を起動</translation>
+        </message>
+        <message>
+            <source>Compose Down</source>
+            <translation>Compose を停止</translation>
+        </message>
+        <message>
+            <source>No compose.yaml or docker-compose.yml in the workspace folder</source>
+            <translation>ワークスペースフォルダーに compose.yaml または docker-compose.yml がありません</translation>
+        </message>
+        <message>
+            <source>docker compose with %1</source>
+            <translation>%1 で docker compose を実行</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>開始</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>再起動</translation>
+        </message>
+        <message>
+            <source>Logs</source>
+            <translation>ログ</translation>
+        </message>
+        <message>
+            <source>Follow the container's log in a terminal</source>
+            <translation>ターミナルでコンテナーのログを追跡</translation>
+        </message>
+        <message>
+            <source>Shell</source>
+            <translation>シェル</translation>
+        </message>
+        <message>
+            <source>Open a shell inside the container in a terminal</source>
+            <translation>ターミナルでコンテナー内のシェルを開く</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>削除</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名前</translation>
+        </message>
+        <message>
+            <source>Image</source>
+            <translation>画像</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>状態</translation>
+        </message>
+        <message>
+            <source>Ports</source>
+            <translation>ポート</translation>
+        </message>
+        <message>
+            <source>Containers</source>
+            <translation>コンテナー</translation>
+        </message>
+        <message>
+            <source>ID</source>
+            <translation>ID</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>サイズ</translation>
+        </message>
+        <message>
+            <source>Created</source>
+            <translation>作成</translation>
+        </message>
+        <message>
+            <source>Images</source>
+            <translation>イメージ</translation>
+        </message>
+        <message>
+            <source>Logs: %1</source>
+            <translation>ログ: %1</translation>
+        </message>
+        <message>
+            <source>Shell: %1</source>
+            <translation>シェル: %1</translation>
+        </message>
+        <message>
+            <source>The docker command was not found. Install Docker Desktop, OrbStack, Colima or the Docker CLI.</source>
+            <translation>docker コマンドが見つかりません。Docker Desktop、OrbStack、Colima または Docker CLI をインストールしてください。</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n container(s), %1 running</source>
+            <translation>
+                <numerusform>コンテナー %n 個、%1 個実行中</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Remove %1? Running containers are stopped first; their data outside volumes is lost.</source>
+            <translation>%1 を削除しますか? 実行中のコンテナーは先に停止され、ボリューム外のデータは失われます。</translation>
+        </message>
+        <message>
+            <source>Remove %1? Their data outside volumes is lost.</source>
+            <translation>%1 を削除しますか? ボリューム外のデータは失われます。</translation>
+        </message>
+        <message>
+            <source>Remove Containers</source>
+            <translation>コンテナーを削除</translation>
+        </message>
+        <message>
+            <source>docker %1 %2…</source>
+            <translation>docker %1 %2…</translation>
+        </message>
+        <message>
+            <source>Remove Images</source>
+            <translation>イメージを削除</translation>
+        </message>
+        <message>
+            <source>Remove the images %1?</source>
+            <translation>イメージ %1 を削除しますか?</translation>
+        </message>
+        <message>
+            <source>Docker</source>
+            <translation>Docker</translation>
         </message>
     </context>
     <context>
@@ -5564,6 +7174,83 @@ Macros: %8</source>
         </message>
     </context>
     <context>
+        <name>Emulator</name>
+        <message>
+            <source>reading %1: no memory there</source>
+            <translation>%1 の読み取り: メモリがありません</translation>
+        </message>
+        <message>
+            <source>writing %1: no memory there</source>
+            <translation>%1 への書き込み: メモリがありません</translation>
+        </message>
+        <message>
+            <source>register %1 isn't emulated</source>
+            <translation>レジスター %1 はエミュレートされません</translation>
+        </message>
+        <message>
+            <source>%1 isn't emulated</source>
+            <translation>%1 はエミュレートされません</translation>
+        </message>
+        <message>
+            <source>skipped %1 (returns 0)</source>
+            <translation>%1 をスキップ(0 を返す)</translation>
+        </message>
+        <message>
+            <source>operand not understood</source>
+            <translation>解釈できないオペランド</translation>
+        </message>
+        <message>
+            <source>division by zero</source>
+            <translation>ゼロ除算</translation>
+        </message>
+        <message>
+            <source>128-bit division isn't emulated</source>
+            <translation>128 ビット除算はエミュレートされません</translation>
+        </message>
+        <message>
+            <source>a string instruction over %1 bytes</source>
+            <translation>%1 バイトを超える文字列命令</translation>
+        </message>
+        <message numerus="yes">
+            <source>… %n more write(s)</source>
+            <translation>
+                <numerusform>… さらに %n 件の書き込み</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>%1: the program would leave its own code here</source>
+            <translation>%1: プログラムはここで自分のコードの外に出ます</translation>
+        </message>
+        <message>
+            <source>system register read as %1</source>
+            <translation>システムレジスターを %1 として読み取り</translation>
+        </message>
+        <message>
+            <source>The function returned.</source>
+            <translation>関数が戻りました。</translation>
+        </message>
+        <message>
+            <source>Emulation needs x86-64 or ARM64 code.</source>
+            <translation>エミュレーションには x86-64 か ARM64 のコードが必要です。</translation>
+        </message>
+        <message>
+            <source>%1: not an instruction</source>
+            <translation>%1: 命令ではありません</translation>
+        </message>
+        <message>
+            <source>%1: no code there</source>
+            <translation>%1: コードがありません</translation>
+        </message>
+        <message>
+            <source>returned %1</source>
+            <translation>%1 を返しました</translation>
+        </message>
+        <message>
+            <source>RYTE was built without the disassembler.</source>
+            <translation>RYTE は逆アセンブラーなしでビルドされています。</translation>
+        </message>
+    </context>
+    <context>
         <name>ExplorerFilter</name>
         <message>
             <source>Move Files</source>
@@ -6339,7 +8026,7 @@ Macros: %8</source>
         </message>
         <message>
             <source>%1 is not valid JSON: %2</source>
-            <translation>%1 は正しい JSON ではありません: %2</translation>
+            <translation>%1 は有効な JSON ではありません: %2</translation>
         </message>
         <message>
             <source>package.json has no "engines" field, so it is not an extension.</source>
@@ -6587,24 +8274,12 @@ A program can change files and settings on this computer. Run only programs you 
             <translation>RYTE プロジェクト</translation>
         </message>
         <message>
-            <source>RYTE UI Design</source>
-            <translation>RYTE UI デザイン</translation>
-        </message>
-        <message>
-            <source>RYTE Flow</source>
-            <translation>RYTE フロー</translation>
-        </message>
-        <message>
             <source>Pixel Studio Picture</source>
             <translation>ピクセルスタジオの画像</translation>
         </message>
         <message>
             <source>RYTE Project Pack</source>
             <translation>RYTE プロジェクトパック</translation>
-        </message>
-        <message>
-            <source>RYTE Game Scene</source>
-            <translation>RYTE ゲームシーン</translation>
         </message>
         <message>
             <source>RYTE Video Project</source>
@@ -6813,228 +8488,24 @@ A program can change files and settings on this computer. Run only programs you 
         </message>
     </context>
     <context>
-        <name>FlowEditor</name>
-        <message>
-            <source>Start</source>
-            <translation>開始</translation>
-        </message>
-        <message>
-            <source>Print</source>
-            <translation>出力</translation>
-        </message>
-        <message>
-            <source>Set Variable</source>
-            <translation>変数を設定</translation>
-        </message>
-        <message>
-            <source>If</source>
-            <translation>if</translation>
-        </message>
-        <message>
-            <source>While</source>
-            <translation>繰り返し</translation>
-        </message>
-        <message>
-            <source>End</source>
-            <translation>終了</translation>
-        </message>
-        <message>
-            <source>then</source>
-            <translation>ならば</translation>
-        </message>
-        <message>
-            <source>else</source>
-            <translation>それ以外</translation>
-        </message>
-        <message>
-            <source>loop</source>
-            <translation>繰り返し</translation>
-        </message>
-        <message>
-            <source>done</source>
-            <translation>完了</translation>
-        </message>
-        <message>
-            <source>Add a step; drag from a dot at its bottom to the step that follows</source>
-            <translation>ステップを追加します。下の点から次のステップへドラッグしてつなぎます</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>削除</translation>
-        </message>
-        <message>
-            <source>Delete the selected step or arrow (Delete)</source>
-            <translation>選択したステップか矢印を削除 (Delete)</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>元に戻す</translation>
-        </message>
-        <message>
-            <source>Undo (Ctrl+Z)</source>
-            <translation>元に戻す (Ctrl+Z)</translation>
-        </message>
-        <message>
-            <source>Redo</source>
-            <translation>やり直し</translation>
-        </message>
-        <message>
-            <source>Redo (Ctrl+Shift+Z)</source>
-            <translation>やり直し (Ctrl+Shift+Z)</translation>
-        </message>
-        <message>
-            <source>Run the program to the end or to a breakpoint (F5)</source>
-            <translation>最後かブレークポイントまでプログラムを実行 (F5)</translation>
-        </message>
-        <message>
-            <source>Step</source>
-            <translation>ステップ</translation>
-        </message>
-        <message>
-            <source>Run one step (F10)</source>
-            <translation>1 ステップ実行 (F10)</translation>
-        </message>
-        <message>
-            <source>Stop</source>
-            <translation>停止</translation>
-        </message>
-        <message>
-            <source>Stop and start over (Shift+F5)</source>
-            <translation>停止して最初から (Shift+F5)</translation>
-        </message>
-        <message>
-            <source>Breakpoint</source>
-            <translation>ブレークポイント</translation>
-        </message>
-        <message>
-            <source>Stop before the selected step (F9)</source>
-            <translation>選択したステップの前で停止 (F9)</translation>
-        </message>
-        <message>
-            <source>Export Python…</source>
-            <translation>Python を書き出す…</translation>
-        </message>
-        <message>
-            <source>Save the program as a Python script</source>
-            <translation>プログラムを Python スクリプトとして保存</translation>
-        </message>
-        <message>
-            <source>Blocks</source>
-            <translation>ブロック</translation>
-        </message>
-        <message>
-            <source>Variable</source>
-            <translation>変数</translation>
-        </message>
-        <message>
-            <source>Value</source>
-            <translation>値</translation>
-        </message>
-        <message>
-            <source>What the program prints appears here.</source>
-            <translation>プログラムの出力がここに表示されます。</translation>
-        </message>
-        <message>
-            <source>Run</source>
-            <translation>実行</translation>
-        </message>
-        <message>
-            <source>Untitled Flow</source>
-            <translation>無題のフロー</translation>
-        </message>
-        <message>
-            <source>Select and press Delete to remove this arrow</source>
-            <translation>選択して Delete キーで、この矢印を削除</translation>
-        </message>
-        <message>
-            <source>Select a step to edit it.</source>
-            <translation>編集するステップを選んでください。</translation>
-        </message>
-        <message>
-            <source>a name, like total</source>
-            <translation>名前 (例: total)</translation>
-        </message>
-        <message>
-            <source>an expression, like x + 1 or 'Hello ' + name</source>
-            <translation>式 (例: x + 1 や 'Hello ' + name)</translation>
-        </message>
-        <message>
-            <source>Condition</source>
-            <translation>条件</translation>
-        </message>
-        <message>
-            <source>The program starts here.</source>
-            <translation>プログラムはここから始まります。</translation>
-        </message>
-        <message>
-            <source>The program stops here.</source>
-            <translation>プログラムはここで終わります。</translation>
-        </message>
-        <message>
-            <source>Expressions are Python: numbers, 'text', True/False, variables, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</source>
-            <translation>式は Python です: 数値、'text'、True/False、変数、+ - * / // %、== != &lt; &lt;= &gt; &gt;=、and/or/not、len() str() int() float() round() abs() min() max()。</translation>
-        </message>
-        <message>
-            <source>This flow has no block shape: %1</source>
-            <translation>このフローはブロックの形になりません: %1</translation>
-        </message>
-        <message>
-            <source>Add steps after Start to build the program.</source>
-            <translation>開始の後にステップを追加してプログラムを作ります。</translation>
-        </message>
-        <message>
-            <source>Error: %1</source>
-            <translation>エラー: %1</translation>
-        </message>
+        <name>FlameGraph</name>
         <message numerus="yes">
-            <source>Stopped by an error after %n step(s)</source>
+            <source>all (%n sample(s))</source>
             <translation>
-                <numerusform>%n ステップ後にエラーで停止</numerusform>
-            </translation>
-        </message>
-        <message numerus="yes">
-            <source>Finished in %n step(s)</source>
-            <translation>
-                <numerusform>%n ステップで終了</numerusform>
-            </translation>
-        </message>
-        <message numerus="yes">
-            <source>Paused before the highlighted step (%n step(s) so far)</source>
-            <translation>
-                <numerusform>強調表示のステップの前で一時停止 (ここまで %n ステップ)</numerusform>
+                <numerusform>すべて (%n サンプル)</numerusform>
             </translation>
         </message>
         <message>
-            <source>Flow</source>
-            <translation>フロー</translation>
+            <source>in %1</source>
+            <translation>%1 内</translation>
         </message>
         <message>
-            <source>Could not open %1: %2</source>
-            <translation>%1 を開けませんでした: %2</translation>
+            <source>Total: %1 samples (%2)</source>
+            <translation>合計: %1 サンプル (%2)</translation>
         </message>
         <message>
-            <source>Save Flow</source>
-            <translation>フローを保存</translation>
-        </message>
-        <message>
-            <source>RYTE Flow (*.ryflow)</source>
-            <translation>RYTE フロー (*.ryflow)</translation>
-        </message>
-        <message>
-            <source>Could not save %1: %2</source>
-            <translation>%1 を保存できませんでした: %2</translation>
-        </message>
-        <message>
-            <source>Export Python</source>
-            <translation>Python を書き出す</translation>
-        </message>
-        <message>
-            <source>This flow can't be written as Python: %1</source>
-            <translation>このフローは Python として書けません: %1</translation>
-        </message>
-        <message>
-            <source>Python script (*.py)</source>
-            <translation>Python スクリプト (*.py)</translation>
+            <source>Self: %1 samples (%2)</source>
+            <translation>自身: %1 サンプル (%2)</translation>
         </message>
     </context>
     <context>
@@ -7297,40 +8768,9 @@ A program can change files and settings on this computer. Run only programs you 
             <source>Analysis stopped at the instruction limit</source>
             <translation>命令数の上限で解析を停止しました</translation>
         </message>
-    </context>
-    <context>
-        <name>GameRuntime</name>
         <message>
-            <source>The scene is not valid JSON</source>
-            <translation>シーンが正しい JSON ではありません</translation>
-        </message>
-        <message>
-            <source>The game engine runtime is missing from this build</source>
-            <translation>このビルドにはゲームエンジンのランタイムがありません</translation>
-        </message>
-        <message>
-            <source>This build of RYTE has no JavaScript engine (Qt QML), so games cannot run</source>
-            <translation>この RYTE ビルドには JavaScript エンジン (Qt QML) がないため、ゲームを実行できません</translation>
-        </message>
-        <message>
-            <source>No sound "%1"</source>
-            <translation>サウンド「%1」がありません</translation>
-        </message>
-        <message>
-            <source>Music "%1": %2</source>
-            <translation>音楽「%1」: %2</translation>
-        </message>
-        <message>
-            <source>Playing music "%1"</source>
-            <translation>音楽「%1」を再生中</translation>
-        </message>
-        <message>
-            <source>The saved game is larger than 1 MB and was not saved</source>
-            <translation>保存するゲームが 1 MB を超えるため保存しませんでした</translation>
-        </message>
-        <message>
-            <source>Could not save the game: %1</source>
-            <translation>ゲームを保存できませんでした: %1</translation>
+            <source>F: library function, recognized by a signature</source>
+            <translation>F: シグネチャで認識したライブラリ関数</translation>
         </message>
     </context>
     <context>
@@ -8621,6 +10061,14 @@ Decimal: %3</source>
             <translation>インストール中…</translation>
         </message>
         <message>
+            <source>not available on %1</source>
+            <translation>%1 では使用できません</translation>
+        </message>
+        <message>
+            <source>%1 is not installed on %2</source>
+            <translation>%2 に %1 がインストールされていません</translation>
+        </message>
+        <message>
             <source>Installing %1 language server…</source>
             <translation>%1 言語サーバーをインストール中…</translation>
         </message>
@@ -8674,6 +10122,91 @@ Decimal: %3</source>
         <message>
             <source>Extensions</source>
             <translation>拡張機能</translation>
+        </message>
+    </context>
+    <context>
+        <name>LoadTestView</name>
+        <message>
+            <source>Requests per second</source>
+            <translation>1 秒あたりのリクエスト数</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>開始</translation>
+        </message>
+        <message>
+            <source>Users send at the same time; each sends the next request when its answer arrives</source>
+            <translation>同時に送信するユーザー数です。各ユーザーは応答が届くと次のリクエストを送ります</translation>
+        </message>
+        <message>
+            <source> s</source>
+            <translation> 秒</translation>
+        </message>
+        <message>
+            <source>Concurrent users</source>
+            <translation>同時ユーザー数</translation>
+        </message>
+        <message>
+            <source>Duration</source>
+            <translation>時間</translation>
+        </message>
+        <message>
+            <source>Headers</source>
+            <translation>ヘッダー</translation>
+        </message>
+        <message>
+            <source>Body</source>
+            <translation>本文</translation>
+        </message>
+        <message>
+            <source>Only test servers you run or have permission to test. A load test against someone else's server can look like an attack.</source>
+            <translation>自分で運用しているか、テストの許可を得たサーバーだけをテストしてください。他人のサーバーへの負荷テストは攻撃のように見えることがあります。</translation>
+        </message>
+        <message>
+            <source>Enter a full URL, with http:// or https://</source>
+            <translation>http:// または https:// を含む完全な URL を入力してください</translation>
+        </message>
+        <message>
+            <source>Load Test</source>
+            <translation>負荷テスト</translation>
+        </message>
+        <message>
+            <source>%1 is not on this computer or your local network. Send up to %2 requests at a time to it for %3 seconds?
+
+Only do this for servers you run or may test.</source>
+            <translation>%1 はこのコンピューターやローカルネットワーク上にありません。%3 秒間、一度に最大 %2 件のリクエストを送りますか?
+
+自分で運用しているか、テストしてよいサーバーにだけ行ってください。</translation>
+        </message>
+        <message>
+            <source>Starting…</source>
+            <translation>開始しています…</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>%1 s · %2 requests/s · %3 ms average · %4 requests · %5 errors</source>
+            <translation>%1 秒 · %2 件/秒 · 平均 %3 ms · %4 件のリクエスト · %5 件のエラー</translation>
+        </message>
+        <message>
+            <source>no answer</source>
+            <translation>応答なし</translation>
+        </message>
+        <message>
+            <source>%1 requests in %2 s (%3 per second), %4 errors (%5%).
+Response time: median %6 ms, 90% %7 ms, 99% %8 ms, slowest %9 ms.</source>
+            <translation>%2 秒で %1 件のリクエスト (毎秒 %3 件)、エラー %4 件 (%5%)。
+応答時間: 中央値 %6 ms、90% %7 ms、99% %8 ms、最遅 %9 ms。</translation>
+        </message>
+        <message>
+            <source>Status codes: %1</source>
+            <translation>ステータスコード: %1</translation>
+        </message>
+        <message>
+            <source>First error: %1</source>
+            <translation>最初のエラー: %1</translation>
         </message>
     </context>
     <context>
@@ -9726,6 +11259,10 @@ It stays on this computer, readable only by your account; older parts are archiv
             <translation>設定</translation>
         </message>
         <message>
+            <source>Development Tools</source>
+            <translation>開発ツール</translation>
+        </message>
+        <message>
             <source>Terminal</source>
             <translation>ターミナル</translation>
         </message>
@@ -9770,12 +11307,134 @@ It stays on this computer, readable only by your account; older parts are archiv
             <translation>RYTE ランチャー: 設定、テーマ、コマンド、開いているエディター、Web (Ctrl+Alt+Shift+T)</translation>
         </message>
         <message>
+            <source>Open the folder to share first.</source>
+            <translation>共有するフォルダーを先に開いてください。</translation>
+        </message>
+        <message>
+            <source>A co-editing session is already running. Leave it first.</source>
+            <translation>共同編集セッションはすでに実行中です。先に退出してください。</translation>
+        </message>
+        <message>
+            <source>Host a Co-editing Session</source>
+            <translation>共同編集セッションを開く</translation>
+        </message>
+        <message>
+            <source>Your name</source>
+            <translation>あなたの名前</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>ポート</translation>
+        </message>
+        <message>
+            <source>Others on your network join with this computer's address and the session code, and you let each one in. They can open and edit any file in %1 and see your cursor. The connection is not encrypted: over the internet, use an SSH tunnel or a VPN.</source>
+            <translation>同じネットワークの人がこのコンピューターのアドレスとセッションコードで参加し、一人ずつ許可します。参加者は %1 内のどのファイルも開いて編集でき、あなたのカーソルも見えます。接続は暗号化されません。インターネット経由では SSH トンネルか VPN を使ってください。</translation>
+        </message>
+        <message>
+            <source>Start Hosting</source>
+            <translation>開始</translation>
+        </message>
+        <message>
+            <source>Could not start hosting: %1</source>
+            <translation>セッションを開けませんでした: %1</translation>
+        </message>
+        <message>
+            <source>Co-editing</source>
+            <translation>共同編集</translation>
+        </message>
+        <message>
+            <source>%1 (%2) wants to join and edit the files in this folder. Let them in?</source>
+            <translation>%1 (%2) がこのフォルダーのファイルを編集するために参加しようとしています。許可しますか?</translation>
+        </message>
+        <message>
+            <source>%1 joined</source>
+            <translation>%1 が参加しました</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>%1 が退出しました</translation>
+        </message>
+        <message>
+            <source>Join my RYTE co-editing session: address %1:%2, code %3</source>
+            <translation>RYTE の共同編集セッションに参加してください: アドレス %1:%2、コード %3</translation>
+        </message>
+        <message>
+            <source>Co-editing Session Started</source>
+            <translation>共同編集セッションを開始しました</translation>
+        </message>
+        <message>
+            <source>Address: %1
+Port: %2
+Code: %3</source>
+            <translation>アドレス: %1
+ポート: %2
+コード: %3</translation>
+        </message>
+        <message>
+            <source>Send the address and the code to the people you want to edit with (Collaborate: Join a Session…).</source>
+            <translation>一緒に編集する人にアドレスとコードを送ってください(共同編集: セッションに参加…)。</translation>
+        </message>
+        <message>
+            <source>Copy Invitation</source>
+            <translation>招待をコピー</translation>
+        </message>
+        <message>
+            <source>Join a Co-editing Session</source>
+            <translation>共同編集セッションに参加</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>アドレス</translation>
+        </message>
+        <message>
             <source>Code</source>
             <translation>コード</translation>
         </message>
         <message>
-            <source>Dev</source>
-            <translation>Dev</translation>
+            <source>Join</source>
+            <translation>結合</translation>
+        </message>
+        <message>
+            <source>The address needs a port, like 192.168.0.12:%1</source>
+            <translation>アドレスにはポートが必要です。例: 192.168.0.12:%1</translation>
+        </message>
+        <message>
+            <source>Could not join: %1</source>
+            <translation>参加できませんでした: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Joined. %n file(s) open on the host; Collaborate: Open a Shared File… opens others.</source>
+            <translation>
+                <numerusform>参加しました。ホストで %n 個のファイルが開いています。ほかのファイルは「共同編集: 共有ファイルを開く…」で開きます。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Open a Shared File</source>
+            <translation>共有ファイルを開く</translation>
+        </message>
+        <message>
+            <source>File on the host:</source>
+            <translation>ホスト側のファイル:</translation>
+        </message>
+        <message>
+            <source>Connecting to %1:%2…</source>
+            <translation>%1:%2 に接続しています…</translation>
+        </message>
+        <message>
+            <source>Join a co-editing session first (Collaborate: Join a Session…).</source>
+            <translation>先に共同編集セッションに参加してください(共同編集: セッションに参加…)。</translation>
+        </message>
+        <message>
+            <source>No co-editing session is running.</source>
+            <translation>実行中の共同編集セッションはありません。</translation>
+        </message>
+        <message>
+            <source>Stopped hosting.</source>
+            <translation>セッションを終了しました。</translation>
+        </message>
+        <message>
+            <source>Left the session. The files you had open stay as copies.</source>
+            <translation>セッションから退出しました。開いていたファイルはコピーとして残ります。</translation>
         </message>
         <message>
             <source>Designer</source>
@@ -10650,6 +12309,26 @@ It stays on this computer, readable only by your account; older parts are archiv
             <translation>現在のファイルを実行</translation>
         </message>
         <message>
+            <source>Profile Current Python File</source>
+            <translation>現在の Python ファイルをプロファイル</translation>
+        </message>
+        <message>
+            <source>Profile Program…</source>
+            <translation>プログラムをプロファイル…</translation>
+        </message>
+        <message>
+            <source>Coverage: Load Report…</source>
+            <translation>カバレッジ: レポートを読み込む…</translation>
+        </message>
+        <message>
+            <source>Coverage: Run Current Python File</source>
+            <translation>カバレッジ: 現在の Python ファイルを実行</translation>
+        </message>
+        <message>
+            <source>Coverage: Run Python Tests (pytest)</source>
+            <translation>カバレッジ: Python テストを実行 (pytest)</translation>
+        </message>
+        <message>
             <source>Package Program as App or Installer…</source>
             <translation>プログラムをアプリかインストーラーにパッケージ化…</translation>
         </message>
@@ -10660,6 +12339,10 @@ It stays on this computer, readable only by your account; older parts are archiv
         <message>
             <source>Java: Show Dependency Tree</source>
             <translation>Java: 依存関係ツリーを表示</translation>
+        </message>
+        <message>
+            <source>Developer Tools Guide</source>
+            <translation type="unfinished" />
         </message>
         <message>
             <source>Shell Command: Install 'ryte' Command in PATH</source>
@@ -10836,6 +12519,10 @@ It stays on this computer, readable only by your account; older parts are archiv
         <message>
             <source>AI features are turned off in Settings › AI.</source>
             <translation>設定 › AI で AI 機能がオフになっています。</translation>
+        </message>
+        <message>
+            <source>AI: Open Agent Workspace</source>
+            <translation type="unfinished" />
         </message>
         <message>
             <source>AI: Open Chat</source>
@@ -11658,6 +13345,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>preLaunchTask "%1" failed (exit code %2); debugging was not started</source>
             <translation>preLaunchTask "%1" が失敗したため (終了コード %2)、デバッグを開始しませんでした</translation>
+        </message>
+        <message>
+            <source>Could not send the changes to the server before running: %1</source>
+            <translation>実行前に変更をサーバーへ送れませんでした: %1</translation>
         </message>
         <message>
             <source>Looking for Python interpreters…</source>
@@ -13250,6 +14941,38 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>先に Git リポジトリのフォルダーを開いてください。</translation>
         </message>
         <message>
+            <source>Jupyter Notebook…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Profiler</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Code Coverage</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Dev Containers</source>
+            <translation>Dev Container</translation>
+        </message>
+        <message>
+            <source>Remote Development (SSH)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Real-time Collaboration</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reversing Emulator</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Packet Analyzer…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
             <source>T&amp;ools</source>
             <translation>ツール(&amp;O)</translation>
         </message>
@@ -13260,6 +14983,46 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Remote Machines</source>
             <translation>リモートマシン</translation>
+        </message>
+        <message>
+            <source>Database: Open Database Client</source>
+            <translation>データベース: データベースクライアントを開く</translation>
+        </message>
+        <message>
+            <source>Docker: Open Containers and Images</source>
+            <translation>Docker: コンテナーとイメージを開く</translation>
+        </message>
+        <message>
+            <source>Dev Container: Reopen in Container</source>
+            <translation>Dev Container: コンテナーで再度開く</translation>
+        </message>
+        <message>
+            <source>Dev Container: Rebuild Container</source>
+            <translation>Dev Container: コンテナーを再ビルド</translation>
+        </message>
+        <message>
+            <source>Dev Container: Reopen Locally</source>
+            <translation>Dev Container: ローカルで再度開く</translation>
+        </message>
+        <message>
+            <source>Dev Container: Open Terminal in Container</source>
+            <translation>Dev Container: コンテナーでターミナルを開く</translation>
+        </message>
+        <message>
+            <source>Collaborate: Host a Session…</source>
+            <translation>共同編集: セッションを開く…</translation>
+        </message>
+        <message>
+            <source>Collaborate: Join a Session…</source>
+            <translation>共同編集: セッションに参加…</translation>
+        </message>
+        <message>
+            <source>Collaborate: Open a Shared File…</source>
+            <translation>共同編集: 共有ファイルを開く…</translation>
+        </message>
+        <message>
+            <source>Collaborate: Leave Session</source>
+            <translation>共同編集: セッションから退出</translation>
         </message>
         <message>
             <source>Editing</source>
@@ -15596,6 +17359,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>リバース: JAR またはクラスを逆コンパイル…</translation>
         </message>
         <message>
+            <source>Reverse: Emulate from Here</source>
+            <translation>リバース: ここからエミュレート</translation>
+        </message>
+        <message>
             <source>HTTP Client</source>
             <translation>HTTP クライアント</translation>
         </message>
@@ -16136,6 +17903,18 @@ Resolve the conflicts and stage the files, then continue.</source>
             <translation>リモート: SSH、SFTP、FTP ホスト…</translation>
         </message>
         <message>
+            <source>Remote: Open Remote Folder over SSH…</source>
+            <translation>リモート: SSH でリモートフォルダーを開く…</translation>
+        </message>
+        <message>
+            <source>Remote: Sync Remote Folder Now</source>
+            <translation>リモート: 今すぐリモートフォルダーを同期</translation>
+        </message>
+        <message>
+            <source>Remote: Open Terminal in Remote Folder</source>
+            <translation>リモート: リモートフォルダーでターミナルを開く</translation>
+        </message>
+        <message>
             <source>Remote: Generate SSH Key…</source>
             <translation>リモート: SSH 鍵を生成…</translation>
         </message>
@@ -16218,6 +17997,26 @@ Resolve the conflicts and stage the files, then continue.</source>
         <message>
             <source>Browse…</source>
             <translation>参照…</translation>
+        </message>
+        <message>
+            <source>Load Coverage Report</source>
+            <translation>カバレッジレポートを読み込む</translation>
+        </message>
+        <message>
+            <source>Reports found in the workspace (newest first):</source>
+            <translation>ワークスペースで見つかったレポート (新しい順):</translation>
+        </message>
+        <message>
+            <source>Coverage reports (*.info *.lcov *.xml *.out);;All files (*)</source>
+            <translation>カバレッジレポート (*.info *.lcov *.xml *.out);;すべてのファイル (*)</translation>
+        </message>
+        <message>
+            <source>Open a Python file (.py) to run it with coverage.</source>
+            <translation>カバレッジを測る Python ファイル (.py) を開いてください。</translation>
+        </message>
+        <message>
+            <source>Open the project folder to run its tests with coverage.</source>
+            <translation>カバレッジ付きでテストを実行するにはプロジェクトフォルダーを開いてください。</translation>
         </message>
         <message>
             <source>Choose a File</source>
@@ -17142,14 +18941,6 @@ Max: %4</source>
             <translation>Ctrl+Alt+1</translation>
         </message>
         <message>
-            <source>Studio: Dev Studio</source>
-            <translation>Studio: Dev Studio</translation>
-        </message>
-        <message>
-            <source>Ctrl+Alt+2</source>
-            <translation>Ctrl+Alt+2</translation>
-        </message>
-        <message>
             <source>Studio: Designer Studio</source>
             <translation>Studio: Designer Studio</translation>
         </message>
@@ -17166,10 +18957,6 @@ Max: %4</source>
             <translation>Code Studio</translation>
         </message>
         <message>
-            <source>Dev Studio</source>
-            <translation>Dev Studio</translation>
-        </message>
-        <message>
             <source>Designer Studio</source>
             <translation>Designer Studio</translation>
         </message>
@@ -17182,52 +18969,8 @@ Max: %4</source>
             <translation>この Studio の横に表示:</translation>
         </message>
         <message>
-            <source>Studio: Open Dev Studio in New Window</source>
-            <translation>スタジオ: 新しいウィンドウで Dev Studio を開く</translation>
-        </message>
-        <message>
             <source>Studio: Open Designer Studio in New Window</source>
             <translation>スタジオ: 新しいウィンドウで Designer Studio を開く</translation>
-        </message>
-        <message>
-            <source>Dev Studio: New UI Design</source>
-            <translation>Dev Studio: 新しい UI デザイン</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Open UI Design…</source>
-            <translation>Dev Studio: UI デザインを開く…</translation>
-        </message>
-        <message>
-            <source>Open UI Design</source>
-            <translation>UI デザインを開く</translation>
-        </message>
-        <message>
-            <source>RYTE UI (*.ryui)</source>
-            <translation>RYTE UI (*.ryui)</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Export QML…</source>
-            <translation>Dev Studio: QML を書き出す…</translation>
-        </message>
-        <message>
-            <source>Open a UI design first</source>
-            <translation>先に UI デザインを開いてください</translation>
-        </message>
-        <message>
-            <source>Dev Studio: New Flow</source>
-            <translation>Dev Studio: 新しいフロー</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Export Flow as Python…</source>
-            <translation>Dev Studio: フローを Python として書き出す…</translation>
-        </message>
-        <message>
-            <source>Open a flow first</source>
-            <translation>先にフローを開いてください</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Export React…</source>
-            <translation>Dev Studio: React を書き出す…</translation>
         </message>
         <message>
             <source>Designer Studio: New Vector Drawing</source>
@@ -17236,14 +18979,6 @@ Max: %4</source>
         <message>
             <source>Drawing</source>
             <translation>図</translation>
-        </message>
-        <message>
-            <source>Dev Studio: New Game Scene</source>
-            <translation>Dev Studio: 新しいゲームシーン</translation>
-        </message>
-        <message>
-            <source>Level</source>
-            <translation>レベル</translation>
         </message>
         <message>
             <source>Designer Studio: Edit SVG in Vector Editor…</source>
@@ -17470,40 +19205,8 @@ Max: %4</source>
             <translation>動画とサウンド (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.m4a)</translation>
         </message>
         <message>
-            <source>Dev Studio: New Game Scene…</source>
-            <translation>Dev Studio: 新しいゲームシーン…</translation>
-        </message>
-        <message>
-            <source>New Game Scene</source>
-            <translation>新しいゲームシーン</translation>
-        </message>
-        <message>
-            <source>Level.ryscene</source>
-            <translation>レベル.ryscene</translation>
-        </message>
-        <message>
-            <source>RYTE game scene (*.ryscene)</source>
-            <translation>RYTE ゲームシーン (*.ryscene)</translation>
-        </message>
-        <message>
             <source>Studio: Run Extension Tool…</source>
             <translation>スタジオ: 拡張機能ツールを実行…</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Run App</source>
-            <translation>Dev Studio: アプリを実行</translation>
-        </message>
-        <message>
-            <source>Dev Studio: App Window Settings…</source>
-            <translation>Dev Studio: アプリウィンドウの設定…</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Edit App Script…</source>
-            <translation>Dev Studio: アプリスクリプトを編集…</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Edit Click Script of the Selection…</source>
-            <translation>Dev Studio: 選択要素のクリックスクリプトを編集…</translation>
         </message>
         <message>
             <source>The active editor is not a Studio editor</source>
@@ -17590,24 +19293,318 @@ Max: %4</source>
             <translation>コマンドヘルプ</translation>
         </message>
         <message>
-            <source>binary</source>
-            <translation>バイナリ</translation>
-        </message>
-        <message>
-            <source>No changes</source>
-            <translation>変更はありません</translation>
-        </message>
-        <message>
-            <source>Switch Branch…</source>
-            <translation>ブランチを切り替え…</translation>
-        </message>
-        <message>
             <source>%1 isn't in the open workspace.</source>
             <translation>%1 は開いているワークスペースにありません。</translation>
         </message>
         <message>
             <source>Workspace: Log Center</source>
             <translation>ワークスペース: Log Center</translation>
+        </message>
+        <message>
+            <source>Reverse: Cross-References</source>
+            <translation>リバース: 相互参照</translation>
+        </message>
+        <message>
+            <source>Reverse: Rename</source>
+            <translation>リバース: 名前を変更</translation>
+        </message>
+        <message>
+            <source>Reverse: Comment</source>
+            <translation>リバース: コメント</translation>
+        </message>
+        <message>
+            <source>Reverse: Function Prototype</source>
+            <translation>リバース: 関数プロトタイプ</translation>
+        </message>
+        <message>
+            <source>Reverse: Types</source>
+            <translation>リバース: 型</translation>
+        </message>
+        <message>
+            <source>Reverse: Decompile</source>
+            <translation>リバース: 逆コンパイル</translation>
+        </message>
+        <message>
+            <source>Open a binary for reversing first (Reverse: Open for Reversing…)</source>
+            <translation>先にバイナリをリバース用に開いてください (リバース: リバース用に開く…)</translation>
+        </message>
+        <message>
+            <source>Reverse: Make Signatures from This Binary</source>
+            <translation>リバース: このバイナリからシグネチャを作成</translation>
+        </message>
+        <message>
+            <source>Reverse: Patch Bytes</source>
+            <translation>リバース: バイトをパッチ</translation>
+        </message>
+        <message>
+            <source>Reverse: Fill with NOPs</source>
+            <translation>リバース: NOP で埋める</translation>
+        </message>
+        <message>
+            <source>Reverse: Invert Condition</source>
+            <translation>リバース: 条件を反転</translation>
+        </message>
+        <message>
+            <source>Reverse: Revert Patch</source>
+            <translation>リバース: パッチを元に戻す</translation>
+        </message>
+        <message>
+            <source>Reverse: Save Patched File</source>
+            <translation>リバース: パッチ済みファイルを保存</translation>
+        </message>
+        <message>
+            <source>Reverse: Compare with Another Build</source>
+            <translation>リバース: 別のビルドと比較</translation>
+        </message>
+        <message>
+            <source>Reverse: Toggle Breakpoint</source>
+            <translation>リバース: ブレークポイントの切り替え</translation>
+        </message>
+        <message>
+            <source>Reverse: Debug or Continue</source>
+            <translation>リバース: デバッグ開始または続行</translation>
+        </message>
+        <message>
+            <source>Reverse: Step Into Instruction</source>
+            <translation>リバース: 命令単位でステップイン</translation>
+        </message>
+        <message>
+            <source>Reverse: Step Over Instruction</source>
+            <translation>リバース: 命令単位でステップオーバー</translation>
+        </message>
+        <message>
+            <source>Reverse: Run to Return</source>
+            <translation>リバース: リターンまで実行</translation>
+        </message>
+        <message>
+            <source>Reverse: Stop Debugging</source>
+            <translation>リバース: デバッグを停止</translation>
+        </message>
+        <message>
+            <source>Open a Python file (.py) to profile it.</source>
+            <translation>プロファイルする Python ファイル (.py) を開いてください。</translation>
+        </message>
+        <message>
+            <source>No Python interpreter was found. Choose one with Python: Select Interpreter.</source>
+            <translation>Python インタープリターが見つかりません。Python: Select Interpreter で選んでください。</translation>
+        </message>
+        <message>
+            <source>Profile: %1</source>
+            <translation>プロファイル: %1</translation>
+        </message>
+        <message>
+            <source>Profile Program</source>
+            <translation>プログラムをプロファイル</translation>
+        </message>
+        <message>
+            <source>Arguments for %1 (empty for none):</source>
+            <translation>%1 の引数 (なければ空欄):</translation>
+        </message>
+        <message>
+            <source>Remote folders need rsync and a POSIX shell, which Windows doesn't have; use WSL or the file browser in Remote: SSH, SFTP and FTP Hosts…</source>
+            <translation>リモートフォルダーには rsync と POSIX シェルが必要ですが、Windows にはありません。WSL を使うか、リモート: SSH、SFTP、FTP ホスト… のファイルブラウザーを使ってください。</translation>
+        </message>
+        <message>
+            <source>Add an SSH host first with Remote: SSH, SFTP and FTP Hosts…</source>
+            <translation>先に リモート: SSH、SFTP、FTP ホスト… で SSH ホストを追加してください</translation>
+        </message>
+        <message>
+            <source>Open Remote Folder over SSH</source>
+            <translation>SSH でリモートフォルダーを開く</translation>
+        </message>
+        <message>
+            <source>Host</source>
+            <translation>ホスト</translation>
+        </message>
+        <message>
+            <source>A copy of the folder is kept on this computer and opened; changes are synced both ways with rsync. .git, node_modules and virtual environments stay on the server: run git in a remote terminal. rsync must be installed on the server too.</source>
+            <translation>フォルダーのコピーをこのコンピューターに置いて開き、変更は rsync で双方向に同期します。.git、node_modules、仮想環境はサーバーにだけ残るので、git はリモートターミナルで実行してください。サーバーにも rsync が必要です。</translation>
+        </message>
+        <message>
+            <source>Could not create the local copy in %1</source>
+            <translation>%1 にローカルコピーを作成できません</translation>
+        </message>
+        <message>
+            <source>Could not reach %1: %2
+If the server asks for a password, sign in once with Remote: SSH, SFTP and FTP Hosts… › Terminal, or use an SSH key.</source>
+            <translation>%1 に接続できません: %2
+サーバーがパスワードを求める場合は、リモート: SSH、SFTP、FTP ホスト… › ターミナル で一度サインインするか、SSH キーを使ってください。</translation>
+        </message>
+        <message>
+            <source>Sync with %1 failed: %2</source>
+            <translation>%1 との同期に失敗しました: %2</translation>
+        </message>
+        <message>
+            <source>The open folder is not a remote folder. Open one with Remote: Open Remote Folder over SSH…</source>
+            <translation>開いているフォルダーはリモートフォルダーではありません。リモート: SSH でリモートフォルダーを開く… で開いてください。</translation>
+        </message>
+        <message numerus="yes">
+            <source>Synced with %1 (%n change(s) from the server)</source>
+            <translation>
+                <numerusform>%1 と同期しました (サーバーからの変更 %n 件)</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Could not find the remote folder's path, so language servers run on this computer: %1</source>
+            <translation>リモートフォルダーのパスが分からないため、言語サーバーはこのコンピューターで実行します: %1</translation>
+        </message>
+        <message>
+            <source>Open a folder first.</source>
+            <translation>先にフォルダーを開いてください。</translation>
+        </message>
+        <message>
+            <source>This folder has no .devcontainer/devcontainer.json.</source>
+            <translation>このフォルダーには .devcontainer/devcontainer.json がありません。</translation>
+        </message>
+        <message>
+            <source>Docker was not found. Install Docker Desktop, OrbStack or Colima.</source>
+            <translation>Docker が見つかりません。Docker Desktop、OrbStack、Colima のいずれかをインストールしてください。</translation>
+        </message>
+        <message>
+            <source>Dev container: %1 (%2)</source>
+            <translation>Dev container: %1 (%2)</translation>
+        </message>
+        <message>
+            <source>Rebuilding the dev container…</source>
+            <translation>dev container を再ビルドしています…</translation>
+        </message>
+        <message>
+            <source>Opening the folder in its dev container…</source>
+            <translation>フォルダーを dev container で開いています…</translation>
+        </message>
+        <message>
+            <source>%1 failed. See Output for docker's messages.</source>
+            <translation>%1 に失敗しました。docker のメッセージは出力を確認してください。</translation>
+        </message>
+        <message>
+            <source>Reopened in the dev container. Language servers, tasks, runs and Dev Container: Open Terminal now run in it.</source>
+            <translation>dev container で再度開きました。言語サーバー、タスク、実行、Dev Container: コンテナーでターミナルを開く はコンテナー内で動きます。</translation>
+        </message>
+        <message>
+            <source>postCreateCommand failed (exit code %1); the container is open anyway.</source>
+            <translation>postCreateCommand が失敗しました (終了コード %1)。コンテナーはそのまま開いています。</translation>
+        </message>
+        <message>
+            <source>Starting the container</source>
+            <translation>コンテナーの起動</translation>
+        </message>
+        <message>
+            <source>Building the image</source>
+            <translation>イメージのビルド</translation>
+        </message>
+        <message>
+            <source>Removing the old container</source>
+            <translation>古いコンテナーの削除</translation>
+        </message>
+        <message>
+            <source>The folder is not open in a dev container.</source>
+            <translation>フォルダーは dev container で開かれていません。</translation>
+        </message>
+        <message>
+            <source>Reopened locally. The dev container was stopped; Dev Container: Reopen in Container starts it again.</source>
+            <translation>ローカルで再度開きました。dev container は停止しました。Dev Container: コンテナーで再度開く で再び起動できます。</translation>
+        </message>
+        <message>
+            <source>Run Dev Container: Reopen in Container first.</source>
+            <translation>先に Dev Container: コンテナーで再度開く を実行してください。</translation>
+        </message>
+        <message>
+            <source>This folder's dev container is running, so its tools run in it. Dev Container: Reopen Locally switches back.</source>
+            <translation>このフォルダーの dev container が実行中のため、ツールはその中で動きます。Dev Container: ローカルで再度開く で戻せます。</translation>
+        </message>
+        <message>
+            <source>API Workbench: OpenAPI, GraphQL and gRPC, with a mock server</source>
+            <translation>API ワークベンチ: OpenAPI、GraphQL、gRPC とモックサーバー</translation>
+        </message>
+        <message>
+            <source>Code Map: classes, calls, file dependencies, complexity</source>
+            <translation>コードマップ: クラス、呼び出し、ファイルの依存関係、複雑度</translation>
+        </message>
+        <message>
+            <source>Load Test</source>
+            <translation>負荷テスト</translation>
+        </message>
+        <message>
+            <source>Translation Editor</source>
+            <translation>翻訳エディター</translation>
+        </message>
+        <message>
+            <source>Scheduled Jobs: cron and systemd timers</source>
+            <translation>スケジュールされたジョブ: cron と systemd タイマー</translation>
+        </message>
+        <message>
+            <source>Dependencies: licenses, updates and vulnerabilities</source>
+            <translation>依存関係: ライセンス、更新、脆弱性</translation>
+        </message>
+        <message>
+            <source>Record the Screen as GIF or Video</source>
+            <translation>画面を GIF または動画で録画</translation>
+        </message>
+        <message>
+            <source>API: Open API Workbench</source>
+            <translation>API: API ワークベンチを開く</translation>
+        </message>
+        <message>
+            <source>Code Map: Open Code Map</source>
+            <translation>コードマップ: コードマップを開く</translation>
+        </message>
+        <message>
+            <source>Load Test: Open Load Test</source>
+            <translation>負荷テスト: 負荷テストを開く</translation>
+        </message>
+        <message>
+            <source>Translations: Open Translation Editor</source>
+            <translation>翻訳: 翻訳エディターを開く</translation>
+        </message>
+        <message>
+            <source>Scheduled Jobs: Open Cron and Timers</source>
+            <translation>スケジュールされたジョブ: cron とタイマーを開く</translation>
+        </message>
+        <message>
+            <source>Dependencies: Open Dependency Report</source>
+            <translation>依存関係: 依存関係レポートを開く</translation>
+        </message>
+        <message>
+            <source>Screen: Start or Stop Recording</source>
+            <translation>画面: 録画の開始または停止</translation>
+        </message>
+        <message>
+            <source>Save Recording</source>
+            <translation>録画を保存</translation>
+        </message>
+        <message>
+            <source>GIF (*.gif);;MP4 video (*.mp4)</source>
+            <translation>GIF (*.gif);;MP4 動画 (*.mp4)</translation>
+        </message>
+        <message>
+            <source>Making %1…</source>
+            <translation>%1 を作成しています…</translation>
+        </message>
+        <message>
+            <source>Saved the recording: %1</source>
+            <translation>録画を保存しました: %1</translation>
+        </message>
+        <message>
+            <source>ffmpeg could not make the recording: %1</source>
+            <translation>ffmpeg で録画を作成できませんでした: %1</translation>
+        </message>
+        <message>
+            <source>Record RYTE's Window</source>
+            <translation>RYTE のウィンドウを録画</translation>
+        </message>
+        <message>
+            <source>Record the Editor Area</source>
+            <translation>エディター領域を録画</translation>
+        </message>
+        <message numerus="yes">
+            <source>Up to %n seconds, 10 frames a second. Click the button again to stop.</source>
+            <translation>
+                <numerusform>最大 %n 秒、毎秒 10 フレーム。止めるにはボタンをもう一度クリックします。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Stop Recording</source>
+            <translation>録画を停止</translation>
         </message>
     </context>
     <context>
@@ -18348,6 +20345,149 @@ Max: %4</source>
         </message>
     </context>
     <context>
+        <name>Notebook</name>
+        <message>
+            <source>Not a notebook: %1</source>
+            <translation>ノートブックではありません: %1</translation>
+        </message>
+        <message>
+            <source>Only notebook format 4 is supported (this file is format %1). Open it in Jupyter and save it again to upgrade it.</source>
+            <translation>ノートブック形式 4 のみ対応しています（このファイルは形式 %1）。Jupyter で開いて保存し直すと新しい形式になります。</translation>
+        </message>
+    </context>
+    <context>
+        <name>NotebookEditor</name>
+        <message numerus="yes">
+            <source>… %n more lines (all of them are kept in the file)</source>
+            <translation>
+                <numerusform>… さらに %n 行 (すべてファイルに残っています)</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Run All</source>
+            <translation>すべて実行</translation>
+        </message>
+        <message>
+            <source>Run every code cell from the top</source>
+            <translation>すべてのコードセルを上から実行</translation>
+        </message>
+        <message>
+            <source>Interrupt</source>
+            <translation>中断</translation>
+        </message>
+        <message>
+            <source>Stop the running cell (KeyboardInterrupt) and the queued ones</source>
+            <translation>実行中のセル (KeyboardInterrupt) と待機中のセルを停止</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>再起動</translation>
+        </message>
+        <message>
+            <source>Start a new Python process; every variable is gone</source>
+            <translation>新しい Python プロセスを開始します。すべての変数が消えます</translation>
+        </message>
+        <message>
+            <source>Clear Outputs</source>
+            <translation>出力をクリア</translation>
+        </message>
+        <message>
+            <source>Remove the outputs of every cell</source>
+            <translation>すべてのセルの出力を削除</translation>
+        </message>
+        <message>
+            <source>Code</source>
+            <translation>コード</translation>
+        </message>
+        <message>
+            <source>Add a code cell below the current one</source>
+            <translation>現在のセルの下にコードセルを追加</translation>
+        </message>
+        <message>
+            <source>Markdown</source>
+            <translation>Markdown</translation>
+        </message>
+        <message>
+            <source>Add a Markdown cell below the current one</source>
+            <translation>現在のセルの下に Markdown セルを追加</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>%1 を読み込めませんでした: %2</translation>
+        </message>
+        <message>
+            <source>This notebook is for %1. RYTE runs Python notebooks only; the cells can still be edited and saved.</source>
+            <translation>このノートブックは %1 用です。RYTE が実行できるのは Python ノートブックだけです。セルの編集と保存はできます。</translation>
+        </message>
+        <message>
+            <source>Raw</source>
+            <translation>Raw</translation>
+        </message>
+        <message>
+            <source>Run cell (Shift+Enter)</source>
+            <translation>セルを実行 (Shift+Enter)</translation>
+        </message>
+        <message>
+            <source>Move cell up</source>
+            <translation>セルを上へ移動</translation>
+        </message>
+        <message>
+            <source>Move cell down</source>
+            <translation>セルを下へ移動</translation>
+        </message>
+        <message>
+            <source>Delete cell</source>
+            <translation>セルを削除</translation>
+        </message>
+        <message>
+            <source>*Empty Markdown cell. Double-click to edit.*</source>
+            <translation>*空の Markdown セルです。ダブルクリックで編集します。*</translation>
+        </message>
+        <message>
+            <source>(%1: not shown here)</source>
+            <translation>(%1: ここでは表示できません)</translation>
+        </message>
+        <message>
+            <source>Input</source>
+            <translation>入力</translation>
+        </message>
+        <message>
+            <source>The cell asks for input:</source>
+            <translation>セルが入力を求めています:</translation>
+        </message>
+        <message>
+            <source>Kernel not started</source>
+            <translation>カーネル未起動</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>実行中</translation>
+        </message>
+        <message>
+            <source>Idle</source>
+            <translation>待機中</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>%1 を保存できませんでした: %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>NotebookKernel</name>
+        <message>
+            <source>No Python interpreter was found. Choose one with Python: Select Interpreter.</source>
+            <translation>Python インタープリターが見つかりません。Python: Select Interpreter で選んでください。</translation>
+        </message>
+        <message>
+            <source>Python could not be started: %1</source>
+            <translation>Python を起動できません: %1</translation>
+        </message>
+        <message>
+            <source>The Python process ended (exit code %1). Every variable is gone; run the cells again.</source>
+            <translation>Python プロセスが終了しました (終了コード %1)。すべての変数が消えたので、セルをもう一度実行してください。</translation>
+        </message>
+    </context>
+    <context>
         <name>OfficeViewer</name>
         <message>
             <source>Export…</source>
@@ -18938,6 +21078,10 @@ Max: %4</source>
             <translation>%1 に時間がかかりすぎました</translation>
         </message>
         <message>
+            <source>Could not copy %1</source>
+            <translation>%1 をコピーできません</translation>
+        </message>
+        <message>
             <source>Could not create the link in /usr/bin</source>
             <translation>/usr/bin にリンクを作れませんでした</translation>
         </message>
@@ -18996,6 +21140,89 @@ Max: %4</source>
         <message>
             <source>Choose the program to start inside the folder</source>
             <translation>フォルダー内で起動するプログラムを選んでください</translation>
+        </message>
+    </context>
+    <context>
+        <name>PcapView</name>
+        <message>
+            <source>No.</source>
+            <translation>番号</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>時刻</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>ソース</translation>
+        </message>
+        <message>
+            <source>Destination</source>
+            <translation>宛先</translation>
+        </message>
+        <message>
+            <source>Protocol</source>
+            <translation>プロトコル</translation>
+        </message>
+        <message>
+            <source>Length</source>
+            <translation>長さ</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>情報</translation>
+        </message>
+        <message>
+            <source>Filter: tcp, dns, ip.addr==10.0.0.1, tcp.port==443, !arp, or any text</source>
+            <translation>フィルター: tcp、dns、ip.addr==10.0.0.1、tcp.port==443、!arp、または任意のテキスト</translation>
+        </message>
+        <message>
+            <source>Follow TCP Stream</source>
+            <translation>TCP ストリームを追跡</translation>
+        </message>
+        <message>
+            <source>The selected packet's TCP conversation as text</source>
+            <translation>選択したパケットの TCP の会話をテキストで</translation>
+        </message>
+        <message>
+            <source>Field</source>
+            <translation>フィールド</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>値</translation>
+        </message>
+        <message>
+            <source>The capture is larger than 1 GB.</source>
+            <translation>キャプチャーが 1 GB を超えています。</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n packet(s)</source>
+            <translation>
+                <numerusform>%n パケット</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n shown</source>
+            <translation>
+                <numerusform>%n 件表示</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>not understood: %1</source>
+            <translation>解釈できません: %1</translation>
+        </message>
+        <message>
+            <source>Select a TCP packet to follow its stream.</source>
+            <translation>ストリームを追跡する TCP パケットを選択してください。</translation>
+        </message>
+        <message>
+            <source>The stream carries no data.</source>
+            <translation>このストリームにはデータがありません。</translation>
+        </message>
+        <message>
+            <source>Show Only This Stream</source>
+            <translation>このストリームだけ表示</translation>
         </message>
     </context>
     <context>
@@ -20198,6 +22425,118 @@ Max: %4</source>
         </message>
     </context>
     <context>
+        <name>ProfileRunner</name>
+        <message>
+            <source>/usr/bin/sample was not found.</source>
+            <translation>/usr/bin/sample が見つかりません。</translation>
+        </message>
+        <message>
+            <source>perf was not found. Install it with your distribution's linux-tools or perf package.</source>
+            <translation>perf が見つかりません。ディストリビューションの linux-tools か perf パッケージでインストールしてください。</translation>
+        </message>
+        <message>
+            <source>Profiling native programs is available on macOS and Linux; Python scripts can be profiled here.</source>
+            <translation>ネイティブプログラムのプロファイルは macOS と Linux で使えます。ここでは Python スクリプトをプロファイルできます。</translation>
+        </message>
+        <message>
+            <source>Could not write the sampler to a temporary folder.</source>
+            <translation>サンプラーを一時フォルダーに書き込めません。</translation>
+        </message>
+        <message>
+            <source>Could not make a temporary folder.</source>
+            <translation>一時フォルダーを作成できません。</translation>
+        </message>
+        <message>
+            <source>Python could not be started: %1</source>
+            <translation>Python を起動できません: %1</translation>
+        </message>
+        <message>
+            <source>The script ended without leaving samples (exit code %1).</source>
+            <translation>スクリプトはサンプルを残さずに終了しました (終了コード %1)。</translation>
+        </message>
+        <message>
+            <source>The program could not be started: %1</source>
+            <translation>プログラムを起動できません: %1</translation>
+        </message>
+        <message>
+            <source>The program ended before it could be sampled.</source>
+            <translation>サンプリングする前にプログラムが終了しました。</translation>
+        </message>
+        <message>
+            <source>perf could not be started: %1</source>
+            <translation>perf を起動できません: %1</translation>
+        </message>
+        <message>
+            <source>No samples were taken: the program ended too quickly.</source>
+            <translation>サンプルを取得できませんでした。プログラムがすぐに終了しました。</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProfileView</name>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>End the program; what was sampled until now is shown</source>
+            <translation>プログラムを終了します。ここまでのサンプルが表示されます</translation>
+        </message>
+        <message>
+            <source>Reset Zoom</source>
+            <translation>ズームをリセット</translation>
+        </message>
+        <message>
+            <source>Find a function</source>
+            <translation>関数を検索</translation>
+        </message>
+        <message>
+            <source>Running…</source>
+            <translation>実行中…</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>関数</translation>
+        </message>
+        <message>
+            <source>Self</source>
+            <translation>自身</translation>
+        </message>
+        <message>
+            <source>Self %</source>
+            <translation>自身 %</translation>
+        </message>
+        <message>
+            <source>Total</source>
+            <translation>合計</translation>
+        </message>
+        <message>
+            <source>Total %</source>
+            <translation>合計 %</translation>
+        </message>
+        <message>
+            <source>Location</source>
+            <translation>場所</translation>
+        </message>
+        <message>
+            <source>Flame Graph</source>
+            <translation>フレームグラフ</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>関数</translation>
+        </message>
+        <message>
+            <source>Output</source>
+            <translation>出力</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sample(s). Click a box to zoom in, double-click to open the source.</source>
+            <translation>
+                <numerusform>%n サンプル。ボックスをクリックで拡大、ダブルクリックでソースを開きます。</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
         <name>ProjectPanel</name>
         <message>
             <source>PROJECT</source>
@@ -20354,13 +22693,6 @@ Requires %1</source>
         <message>
             <source>Could not create a pseudo terminal: %1</source>
             <translation>疑似端末を作成できません: %1</translation>
-        </message>
-    </context>
-    <context>
-        <name>QFile</name>
-        <message>
-            <source>Could not copy %1</source>
-            <translation>%1 をコピーできません</translation>
         </message>
     </context>
     <context>
@@ -21062,6 +23394,25 @@ alice@example.com, bob@test.com
         </message>
     </context>
     <context>
+        <name>RemoteSync</name>
+        <message>
+            <source>Could not create a temporary folder.</source>
+            <translation>一時フォルダーを作成できません。</translation>
+        </message>
+        <message>
+            <source>ssh could not be started: %1</source>
+            <translation>ssh を起動できません: %1</translation>
+        </message>
+        <message>
+            <source>rsync ended with exit code %1</source>
+            <translation>rsync は終了コード %1 で終了しました</translation>
+        </message>
+        <message>
+            <source>rsync could not be started: %1</source>
+            <translation>rsync を起動できません: %1</translation>
+        </message>
+    </context>
+    <context>
         <name>ReverseView</name>
         <message>
             <source>Open…</source>
@@ -21112,10 +23463,6 @@ alice@example.com, bob@test.com
             <translation>デバッグ</translation>
         </message>
         <message>
-            <source>Open the file in lldb or gdb in the terminal</source>
-            <translation>ターミナルの lldb か gdb でファイルを開く</translation>
-        </message>
-        <message>
             <source>Install lldb or gdb to debug binaries</source>
             <translation>バイナリをデバッグするには lldb か gdb をインストールしてください</translation>
         </message>
@@ -21126,10 +23473,6 @@ alice@example.com, bob@test.com
         <message>
             <source>Show the current function's bytes in the hex editor</source>
             <translation>現在の関数のバイトを 16 進エディターで表示</translation>
-        </message>
-        <message>
-            <source>Double-click a branch or call to follow it</source>
-            <translation>分岐や呼び出しをダブルクリックするとその先へ移動します</translation>
         </message>
         <message>
             <source>Drag to move, Ctrl+wheel to zoom</source>
@@ -21212,10 +23555,6 @@ alice@example.com, bob@test.com
             <translation>属性</translation>
         </message>
         <message>
-            <source>E entry · X exported · S symbol · L leaf · T thunk · N no return · R loops</source>
-            <translation>E 入口 · X エクスポート · S シンボル · L リーフ · T サンク · N 戻らない · R ループ</translation>
-        </message>
-        <message>
             <source>FUNCTIONS · %1 · analyzing…</source>
             <translation>関数 · %1 · 解析中…</translation>
         </message>
@@ -21230,6 +23569,652 @@ alice@example.com, bob@test.com
         <message>
             <source>FUNCTIONS · %1</source>
             <translation>関数 · %1</translation>
+        </message>
+        <message>
+            <source>   · references: %1 (X)</source>
+            <translation>   · 参照: %1 (X)</translation>
+        </message>
+        <message>
+            <source>%1 already names %2</source>
+            <translation>%1 はすでに %2 の名前です</translation>
+        </message>
+        <message>
+            <source>%1. Names and comments made now won't be saved, so the file is left as it is.</source>
+            <translation>%1。ここで付けた名前とコメントは保存されず、ファイルはそのまま残ります。</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>アドレス</translation>
+        </message>
+        <message>
+            <source>C prototype of %1, for example: int %1(const char *path, int flags)
+Empty lets the decompiler guess.</source>
+            <translation>%1 の C プロトタイプ。例: int %1(const char *path, int flags)
+空にすると逆コンパイラーが推測します。</translation>
+        </message>
+        <message>
+            <source>C structs, enums and typedefs for the decompiler. Use them in function prototypes (Y).</source>
+            <translation>逆コンパイラー用の C の構造体、enum、typedef です。関数プロトタイプ (Y) で使えます。</translation>
+        </message>
+        <message>
+            <source>C structs, enums and typedefs the decompiler uses (Shift+F1)</source>
+            <translation>逆コンパイラーが使う C の構造体、enum、typedef (Shift+F1)</translation>
+        </message>
+        <message>
+            <source>Comment at %1:</source>
+            <translation>%1 のコメント:</translation>
+        </message>
+        <message>
+            <source>Comment</source>
+            <translation>コメント</translation>
+        </message>
+        <message>
+            <source>Could not save the analysis database: %1</source>
+            <translation>解析データベースを保存できません: %1</translation>
+        </message>
+        <message>
+            <source>Double-click a branch or call to follow it · X references · N rename · ; comment · Y prototype</source>
+            <translation>分岐や呼び出しをダブルクリックで移動 · X 参照 · N 名前変更 · ; コメント · Y プロトタイプ</translation>
+        </message>
+        <message>
+            <source>Double-click to go to the code that uses a string · X lists every reference</source>
+            <translation>ダブルクリックで文字列を使うコードへ · X ですべての参照を表示</translation>
+        </message>
+        <message>
+            <source>Filter strings</source>
+            <translation>文字列を絞り込み</translation>
+        </message>
+        <message>
+            <source>Function prototype</source>
+            <translation>関数プロトタイプ</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>関数</translation>
+        </message>
+        <message>
+            <source>Instruction</source>
+            <translation>命令</translation>
+        </message>
+        <message>
+            <source>Name for %1 (empty for the default):</source>
+            <translation>%1 の名前 (空で既定):</translation>
+        </message>
+        <message>
+            <source>Not a prototype: %1</source>
+            <translation>プロトタイプではありません: %1</translation>
+        </message>
+        <message>
+            <source>Not saved: %1 couldn't be read, so it is left as it is</source>
+            <translation>保存されません: %1 を読めないため、そのままにします</translation>
+        </message>
+        <message>
+            <source>Nothing found refers to %1</source>
+            <translation>%1 を参照する箇所は見つかりません</translation>
+        </message>
+        <message>
+            <source>References to %1</source>
+            <translation>%1 への参照</translation>
+        </message>
+        <message>
+            <source>References: %1 · Enter or double-click goes there</source>
+            <translation>参照: %1 · Enter またはダブルクリックで移動</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>名前の変更</translation>
+        </message>
+        <message>
+            <source>Still analyzing; references are ready when the function list is</source>
+            <translation>まだ解析中です。関数一覧ができると参照も使えます</translation>
+        </message>
+        <message>
+            <source>String</source>
+            <translation>文字列</translation>
+        </message>
+        <message>
+            <source>Strings · %1</source>
+            <translation>文字列 · %1</translation>
+        </message>
+        <message>
+            <source>Strings</source>
+            <translation>文字列</translation>
+        </message>
+        <message>
+            <source>The file changed since its analysis database was saved; names and comments may point at the wrong places.</source>
+            <translation>解析データベースの保存後にファイルが変わりました。名前やコメントが違う場所を指すことがあります。</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>型</translation>
+        </message>
+        <message>
+            <source>Types</source>
+            <translation>型</translation>
+        </message>
+        <message>
+            <source>Types…</source>
+            <translation>型…</translation>
+        </message>
+        <message>
+            <source>Xrefs</source>
+            <translation>参照</translation>
+        </message>
+        <message>
+            <source>call</source>
+            <translation>呼び出し</translation>
+        </message>
+        <message>
+            <source>data</source>
+            <translation>データ</translation>
+        </message>
+        <message>
+            <source>jump</source>
+            <translation>ジャンプ</translation>
+        </message>
+        <message>
+            <source>Calls</source>
+            <translation>呼び出し</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>比較</translation>
+        </message>
+        <message>
+            <source>Run the file under the debugger here (F9); the arrow opens lldb or gdb in the terminal</source>
+            <translation>このファイルをここでデバッガーで実行します (F9)。矢印を押すとターミナルの lldb または gdb で開きます</translation>
+        </message>
+        <message>
+            <source>Debug in the Terminal</source>
+            <translation>ターミナルでデバッグ</translation>
+        </message>
+        <message>
+            <source>E entry · X exported · S symbol · F library · L leaf · T thunk · N no return · R loops</source>
+            <translation>E エントリ · X エクスポート · S シンボル · F ライブラリ · L リーフ · T サンク · N 戻らない · R ループ</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n library function(s) recognized by signatures</source>
+            <translation>
+                <numerusform>シグネチャでライブラリ関数を %n 個認識しました</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Cross-References (X)</source>
+            <translation>相互参照 (X)</translation>
+        </message>
+        <message>
+            <source>Rename (N)</source>
+            <translation>名前を変更 (N)</translation>
+        </message>
+        <message>
+            <source>Comment (;)</source>
+            <translation>コメント (;)</translation>
+        </message>
+        <message>
+            <source>Function Prototype (Y)</source>
+            <translation>関数プロトタイプ (Y)</translation>
+        </message>
+        <message>
+            <source>Patch Bytes…</source>
+            <translation>バイトをパッチ…</translation>
+        </message>
+        <message>
+            <source>Fill with NOPs</source>
+            <translation>NOP で埋める</translation>
+        </message>
+        <message>
+            <source>Invert Condition</source>
+            <translation>条件を反転</translation>
+        </message>
+        <message>
+            <source>Revert Patch</source>
+            <translation>パッチを元に戻す</translation>
+        </message>
+        <message>
+            <source>Save Patched File…</source>
+            <translation>パッチ済みファイルを保存…</translation>
+        </message>
+        <message>
+            <source>Callers on the left, what it calls on the right · double-click a function to go there</source>
+            <translation>左は呼び出し元、右は呼び出し先 · 関数をダブルクリックで移動</translation>
+        </message>
+        <message>
+            <source>patched</source>
+            <translation>パッチ済み</translation>
+        </message>
+        <message>
+            <source>breakpoint</source>
+            <translation>ブレークポイント</translation>
+        </message>
+        <message numerus="yes">
+            <source>… %n more</source>
+            <translation>
+                <numerusform>… ほか %n 個</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>No callers found</source>
+            <translation>呼び出し元が見つかりません</translation>
+        </message>
+        <message>
+            <source>Called by %1</source>
+            <translation>%1 か所から呼び出し</translation>
+        </message>
+        <message>
+            <source>Calls nothing</source>
+            <translation>何も呼び出さない</translation>
+        </message>
+        <message>
+            <source>Calls %1</source>
+            <translation>%1 個を呼び出し</translation>
+        </message>
+        <message>
+            <source>Still analyzing; signatures can be made when the function list is ready</source>
+            <translation>まだ解析中です。関数一覧ができてからシグネチャを作成できます</translation>
+        </message>
+        <message>
+            <source>No signatures made: this binary has no named functions long enough to recognize (stripped?)</source>
+            <translation>シグネチャを作成しませんでした: 識別できる長さの名前付き関数がこのバイナリにありません (シンボル削除済み?)</translation>
+        </message>
+        <message>
+            <source>Could not save signatures to %1: %2</source>
+            <translation>シグネチャを %1 に保存できませんでした: %2</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved %n signature(s) to %1; %2 binaries opened from now on are matched against them</source>
+            <translation>
+                <numerusform>シグネチャ %n 個を %1 に保存しました。今後開く %2 バイナリと照合します</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n patch(es) not applied: the file's bytes there aren't the ones that were patched</source>
+            <translation>
+                <numerusform>%n 個のパッチを適用しませんでした: その位置のファイルのバイトがパッチしたときと違います</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Put the cursor on an instruction in the disassembly first</source>
+            <translation>先に逆アセンブリで命令の行にカーソルを置いてください</translation>
+        </message>
+        <message numerus="yes">
+            <source>Can't patch %1: %n byte(s) from there aren't all in one section of the file</source>
+            <translation>
+                <numerusform>%1 をパッチできません: そこから %n バイトがファイルの 1 つのセクションに収まりません</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Patch Bytes</source>
+            <translation>バイトをパッチ</translation>
+        </message>
+        <message numerus="yes">
+            <source>Bytes at %1 in hex (%2 %3).
+Fewer than the instruction's %n byte(s): the rest become NOPs.</source>
+            <translation>
+                <numerusform>%1 のバイトを 16 進で (%2 %3)。
+命令の %n バイトより少ないと、残りは NOP になります。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Not hex bytes (up to 64): %1</source>
+            <translation>16 進のバイトではありません (最大 64): %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>No NOP fills %n byte(s) on %1</source>
+            <translation>
+                <numerusform>%1 には %n バイトを埋める NOP がありません</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Can't invert %1 on %2; use Patch Bytes</source>
+            <translation>%2 では %1 を反転できません。バイトをパッチを使ってください</translation>
+        </message>
+        <message>
+            <source>%1 isn't a conditional branch</source>
+            <translation>%1 は条件分岐ではありません</translation>
+        </message>
+        <message>
+            <source>%1 isn't patched</source>
+            <translation>%1 はパッチされていません</translation>
+        </message>
+        <message>
+            <source>Nothing is patched yet (Patch Bytes, Fill with NOPs or Invert Condition on an instruction)</source>
+            <translation>まだ何もパッチしていません (命令でバイトをパッチ、NOP で埋める、条件を反転)</translation>
+        </message>
+        <message>
+            <source>Save Patched File</source>
+            <translation>パッチ済みファイルを保存</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>%1 を保存できませんでした: %2</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved with %n patch(es): %1</source>
+            <translation>
+                <numerusform>%n 個のパッチ込みで保存しました: %1</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source> · signed again (ad hoc) so macOS runs it</source>
+            <translation> · macOS で実行できるよう再署名しました (アドホック)</translation>
+        </message>
+        <message>
+            <source> · not signed again; run: codesign --force --sign - "%1"</source>
+            <translation> · 再署名していません。実行してください: codesign --force --sign - "%1"</translation>
+        </message>
+        <message>
+            <source>Compare this binary with another build of it: which functions are the same, which changed, which are new.</source>
+            <translation>このバイナリを別のビルドと比較します: 同じ関数、変わった関数、新しい関数がわかります。</translation>
+        </message>
+        <message>
+            <source>All functions</source>
+            <translation>すべての関数</translation>
+        </message>
+        <message>
+            <source>Changed</source>
+            <translation>変更あり</translation>
+        </message>
+        <message>
+            <source>Only in this file</source>
+            <translation>このファイルのみ</translation>
+        </message>
+        <message>
+            <source>Only in the other file</source>
+            <translation>もう一方のファイルのみ</translation>
+        </message>
+        <message>
+            <source>Compare with…</source>
+            <translation>比較対象…</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>状態</translation>
+        </message>
+        <message>
+            <source>Similarity</source>
+            <translation>類似度</translation>
+        </message>
+        <message>
+            <source>This file</source>
+            <translation>このファイル</translation>
+        </message>
+        <message>
+            <source>Other file</source>
+            <translation>もう一方のファイル</translation>
+        </message>
+        <message>
+            <source>Matched by</source>
+            <translation>対応付けの根拠</translation>
+        </message>
+        <message>
+            <source>Double-click a changed function to see both versions side by side</source>
+            <translation>変更された関数をダブルクリックすると両方のバージョンを並べて表示します</translation>
+        </message>
+        <message>
+            <source>Still analyzing this file; compare when the function list is ready</source>
+            <translation>このファイルはまだ解析中です。関数一覧ができてから比較してください</translation>
+        </message>
+        <message>
+            <source>Compare with Another Build</source>
+            <translation>別のビルドと比較</translation>
+        </message>
+        <message>
+            <source>%1 is %2 %3, this file is %4 %5: compare two builds for the same CPU</source>
+            <translation>%1 は %2 %3、このファイルは %4 %5 です: 同じ CPU 向けのビルド同士を比較してください</translation>
+        </message>
+        <message>
+            <source>Comparing with %1…</source>
+            <translation>%1 と比較中…</translation>
+        </message>
+        <message>
+            <source>identical</source>
+            <translation>同一</translation>
+        </message>
+        <message>
+            <source>changed</source>
+            <translation>変更</translation>
+        </message>
+        <message>
+            <source>only here</source>
+            <translation>こちらのみ</translation>
+        </message>
+        <message>
+            <source>only there</source>
+            <translation>相手のみ</translation>
+        </message>
+        <message>
+            <source>name</source>
+            <translation>名前</translation>
+        </message>
+        <message>
+            <source>same code</source>
+            <translation>同じコード</translation>
+        </message>
+        <message>
+            <source>calls</source>
+            <translation>呼び出し関係</translation>
+        </message>
+        <message>
+            <source>%1 ↔ %2 · %3 changed · %4 identical · %5 only here · %6 only there</source>
+            <translation>%1 ↔ %2 · 変更 %3 · 同一 %4 · こちらのみ %5 · 相手のみ %6</translation>
+        </message>
+        <message>
+            <source>Compare · %1</source>
+            <translation>比較 · %1</translation>
+        </message>
+        <message>
+            <source>Run (F9)</source>
+            <translation>実行 (F9)</translation>
+        </message>
+        <message>
+            <source>Start, or continue to the next breakpoint</source>
+            <translation>開始、または次のブレークポイントまで続行</translation>
+        </message>
+        <message>
+            <source>Step Into (F7)</source>
+            <translation>ステップイン (F7)</translation>
+        </message>
+        <message>
+            <source>One instruction, into calls</source>
+            <translation>1 命令、呼び出しの中へ</translation>
+        </message>
+        <message>
+            <source>Step Over (F8)</source>
+            <translation>ステップオーバー (F8)</translation>
+        </message>
+        <message>
+            <source>One instruction, over calls</source>
+            <translation>1 命令、呼び出しは飛ばす</translation>
+        </message>
+        <message>
+            <source>Run to Return (Ctrl+F7)</source>
+            <translation>リターンまで実行 (Ctrl+F7)</translation>
+        </message>
+        <message>
+            <source>Until the current function returns</source>
+            <translation>現在の関数が戻るまで</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>一時停止</translation>
+        </message>
+        <message>
+            <source>Stop where the program is now</source>
+            <translation>プログラムを今の位置で止めます</translation>
+        </message>
+        <message>
+            <source>Stop (Ctrl+F2)</source>
+            <translation>停止 (Ctrl+F2)</translation>
+        </message>
+        <message>
+            <source>End the program</source>
+            <translation>プログラムを終了します</translation>
+        </message>
+        <message>
+            <source>Arguments for the program</source>
+            <translation>プログラムの引数</translation>
+        </message>
+        <message>
+            <source>Register</source>
+            <translation>レジスタ</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>値</translation>
+        </message>
+        <message>
+            <source>Double-click a value that points into the file to go there; changed values are highlighted</source>
+            <translation>ファイル内を指す値をダブルクリックで移動。変わった値は強調表示されます</translation>
+        </message>
+        <message>
+            <source>Double-click a frame to go there</source>
+            <translation>フレームをダブルクリックで移動</translation>
+        </message>
+        <message>
+            <source>The program's output</source>
+            <translation>プログラムの出力</translation>
+        </message>
+        <message>
+            <source>Continue (F9)</source>
+            <translation>続行 (F9)</translation>
+        </message>
+        <message>
+            <source>Not running</source>
+            <translation>実行していません</translation>
+        </message>
+        <message>
+            <source>Starting…</source>
+            <translation>開始しています…</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>実行中</translation>
+        </message>
+        <message>
+            <source>Paused</source>
+            <translation>一時停止中</translation>
+        </message>
+        <message>
+            <source>Breakpoints not set: %1
+</source>
+            <translation>ブレークポイントを設定できませんでした: %1
+</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n breakpoint(s) the debugger couldn't place
+</source>
+            <translation>
+                <numerusform>デバッガーが置けなかったブレークポイント %n 個
+</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>no debugger: install LLVM (lldb-dap) or GDB 14 or newer</source>
+            <translation>デバッガーがありません: LLVM (lldb-dap) または GDB 14 以降をインストールしてください</translation>
+        </message>
+        <message>
+            <source>The program exited with code %1
+</source>
+            <translation>プログラムはコード %1 で終了しました
+</translation>
+        </message>
+        <message>
+            <source>The debugger failed to start: %1
+</source>
+            <translation>デバッガーを開始できませんでした: %1
+</translation>
+        </message>
+        <message>
+            <source>Could not start the program: %1
+</source>
+            <translation>プログラムを開始できませんでした: %1
+</translation>
+        </message>
+        <message>
+            <source>Starting %1 under %2…
+</source>
+            <translation>%1 を %2 で開始しています…
+</translation>
+        </message>
+        <message>
+            <source>macOS asks for an administrator's permission the first time a debugger runs (or run: sudo DevToolsSecurity -enable)
+</source>
+            <translation>macOS は初めてデバッガーを実行するときに管理者の許可を求めます (または実行: sudo DevToolsSecurity -enable)
+</translation>
+        </message>
+        <message>
+            <source>Loaded at an offset of 0x%1 from the file's addresses
+</source>
+            <translation>ファイルのアドレスから 0x%1 ずれた位置に読み込まれました
+</translation>
+        </message>
+        <message>
+            <source>0x%1 is outside this file (a library or the stack)</source>
+            <translation>0x%1 はこのファイルの外です (ライブラリまたはスタック)</translation>
+        </message>
+        <message>
+            <source>Stop debugging first (Ctrl+F2).</source>
+            <translation>先にデバッグを停止してください(Ctrl+F2)。</translation>
+        </message>
+        <message>
+            <source>The emulator runs x86-64 and ARM64 code.</source>
+            <translation>エミュレーターは x86-64 と ARM64 のコードを実行します。</translation>
+        </message>
+        <message>
+            <source>Put the cursor on an instruction to start from.</source>
+            <translation>開始する命令にカーソルを置いてください。</translation>
+        </message>
+        <message>
+            <source>an import at 0x%1</source>
+            <translation>0x%1 のインポート</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>スタック</translation>
+        </message>
+        <message>
+            <source>Emulating from 0x%1. Double-click a register to change it (arguments: %2), then F7 to step, F8 to step over, F9 to run to a breakpoint or the return, Ctrl+F2 to stop. Calls to imports are skipped and return 0.</source>
+            <translation>0x%1 からエミュレートします。レジスターをダブルクリックして値を変え(引数: %2)、F7 でステップ、F8 でステップオーバー、F9 でブレークポイントか戻りまで実行、Ctrl+F2 で停止します。インポートの呼び出しはスキップされ 0 を返します。</translation>
+        </message>
+        <message>
+            <source>Not a number: %1 (use 0x… for hex)</source>
+            <translation>数値ではありません: %1(16 進数は 0x…)</translation>
+        </message>
+        <message>
+            <source>emulating</source>
+            <translation>エミュレート中</translation>
+        </message>
+        <message numerus="yes">
+            <source>… %n instruction(s)</source>
+            <translation>
+                <numerusform>… %n 命令</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>returned</source>
+            <translation>戻りました</translation>
+        </message>
+        <message numerus="yes">
+            <source>stopped after %n instruction(s); F9 runs on</source>
+            <translation>
+                <numerusform>%n 命令で停止。F9 で続行</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>can't emulate this instruction</source>
+            <translation>この命令はエミュレートできません</translation>
+        </message>
+        <message>
+            <source>fault</source>
+            <translation>フォールト</translation>
+        </message>
+        <message>
+            <source>(return from the emulation)</source>
+            <translation>(エミュレーションからの戻り先)</translation>
+        </message>
+        <message>
+            <source>emulating · %1</source>
+            <translation>エミュレート中 · %1</translation>
         </message>
     </context>
     <context>
@@ -21248,1043 +24233,135 @@ alice@example.com, bob@test.com
         </message>
     </context>
     <context>
-        <name>SceneEditor</name>
+        <name>SbomView</name>
         <message>
-            <source>Games need RYTE built with Qt QML (the JavaScript engine)</source>
-            <translation>ゲームには Qt QML (JavaScript エンジン) 付きでビルドした RYTE が必要です</translation>
+            <source>Scan</source>
+            <translation>スキャン</translation>
         </message>
         <message>
-            <source>● Playing — Esc or ■ stops</source>
-            <translation>● プレイ中 — Esc か ■ で停止</translation>
+            <source>Check Online</source>
+            <translation>オンラインで確認</translation>
         </message>
         <message>
-            <source>Drag to move · right-drag pans · wheel zooms · ▶ plays</source>
-            <translation>ドラッグで移動 · 右ドラッグでパン · ホイールでズーム · ▶ で再生</translation>
+            <source>Asks the package registries (npm, PyPI, crates.io, Go proxy) for licenses and newest versions, and osv.dev for known vulnerabilities. Only package names and versions are sent.</source>
+            <translation>パッケージレジストリ (npm、PyPI、crates.io、Go proxy) にライセンスと最新バージョンを、osv.dev に既知の脆弱性を問い合わせます。送るのはパッケージ名とバージョンだけです。</translation>
         </message>
         <message>
-            <source>Properties</source>
-            <translation>プロパティ</translation>
+            <source>Export SBOM…</source>
+            <translation>SBOM をエクスポート…</translation>
         </message>
         <message>
-            <source>When / do</source>
-            <translation>条件 / 実行</translation>
+            <source>Save a CycloneDX 1.5 JSON software bill of materials</source>
+            <translation>CycloneDX 1.5 JSON のソフトウェア部品表を保存します</translation>
         </message>
         <message>
-            <source>Details</source>
-            <translation>詳細</translation>
+            <source>Filter</source>
+            <translation>フィルター</translation>
         </message>
         <message>
-            <source>+ Event</source>
-            <translation>+ イベント</translation>
+            <source>Package</source>
+            <translation>パッケージ</translation>
         </message>
         <message>
-            <source>+ Action</source>
-            <translation>+ アクション</translation>
+            <source>Version</source>
+            <translation>バージョン</translation>
         </message>
         <message>
-            <source>Delete</source>
-            <translation>削除</translation>
+            <source>Newest</source>
+            <translation>最新</translation>
         </message>
         <message>
-            <source>Events</source>
-            <translation>イベント</translation>
+            <source>License</source>
+            <translation>ライセンス</translation>
         </message>
         <message>
-            <source>// JavaScript for this object:
-// function onStart(self, game) { }
-// function onUpdate(self, game, dt) { self.x += 50 * dt; }
-// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
-// function onKey(self, key, game) { }
-// function onClick(self, game) { }</source>
-            <translation>// このオブジェクトの JavaScript:
-// function onStart(self, game) { }
-// function onUpdate(self, game, dt) { self.x += 50 * dt; }
-// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
-// function onKey(self, key, game) { }
-// function onClick(self, game) { }</translation>
+            <source>Vulnerabilities</source>
+            <translation>脆弱性</translation>
         </message>
         <message>
-            <source>Script</source>
-            <translation>スクリプト</translation>
+            <source>Ecosystem</source>
+            <translation>エコシステム</translation>
         </message>
         <message>
-            <source>Delete Event</source>
-            <translation>イベントを削除</translation>
+            <source>Manifest</source>
+            <translation>マニフェスト</translation>
         </message>
         <message>
-            <source>Save</source>
-            <translation>保存</translation>
+            <source>Open a folder first.</source>
+            <translation>先にフォルダーを開いてください。</translation>
         </message>
         <message>
-            <source>Save (Ctrl+S)</source>
-            <translation>保存 (Ctrl+S)</translation>
-        </message>
-        <message>
-            <source>Export HTML5…</source>
-            <translation>HTML5 書き出し…</translation>
-        </message>
-        <message>
-            <source>A web page with the game, the engine and every asset in one file</source>
-            <translation>ゲーム、エンジン、全アセットを 1 ファイルにまとめた Web ページ</translation>
-        </message>
-        <message>
-            <source>Run the game here (F5); Esc stops</source>
-            <translation>ここでゲームを実行 (F5)、Esc で停止</translation>
-        </message>
-        <message>
-            <source>Play Game</source>
-            <translation>ゲームを実行</translation>
-        </message>
-        <message>
-            <source>■ Stop</source>
-            <translation>■ 停止</translation>
-        </message>
-        <message>
-            <source>Stop and go back to editing</source>
-            <translation>停止して編集に戻る</translation>
-        </message>
-        <message>
-            <source>Add</source>
-            <translation>加算</translation>
-        </message>
-        <message>
-            <source>Objects to place in the scene</source>
-            <translation>シーンに配置するオブジェクト</translation>
-        </message>
-        <message>
-            <source>Empty Object</source>
-            <translation>空のオブジェクト</translation>
-        </message>
-        <message>
-            <source>Box</source>
-            <translation>ボックス</translation>
-        </message>
-        <message>
-            <source>Ball</source>
-            <translation>ボール</translation>
-        </message>
-        <message>
-            <source>Text</source>
-            <translation>テキスト</translation>
-        </message>
-        <message>
-            <source>Sprite (picture)</source>
-            <translation>スプライト (画像)</translation>
-        </message>
-        <message>
-            <source>Player (platformer)</source>
-            <translation>プレイヤー (横スクロール)</translation>
-        </message>
-        <message>
-            <source>Player (top-down)</source>
-            <translation>プレイヤー (見下ろし)</translation>
-        </message>
-        <message>
-            <source>Platform (solid)</source>
-            <translation>足場 (固体)</translation>
-        </message>
-        <message>
-            <source>Coin (collectible)</source>
-            <translation>コイン (収集アイテム)</translation>
-        </message>
-        <message>
-            <source>Enemy (follows the player)</source>
-            <translation>敵 (プレイヤーを追う)</translation>
-        </message>
-        <message>
-            <source>Score text (on screen)</source>
-            <translation>スコア表示 (画面上)</translation>
-        </message>
-        <message>
-            <source>+ Behaviour</source>
-            <translation>+ ビヘイビア</translation>
-        </message>
-        <message>
-            <source>Ready-made movement and game rules for the selected object</source>
-            <translation>選択したオブジェクト用の既製の動きとゲームルール</translation>
-        </message>
-        <message>
-            <source>Assets</source>
-            <translation>アセット</translation>
-        </message>
-        <message>
-            <source>Pictures and sounds the game uses (copied next to the scene)</source>
-            <translation>ゲームが使う画像とサウンド (シーンの隣にコピー)</translation>
-        </message>
-        <message>
-            <source>Import Picture…</source>
-            <translation>画像を読み込む…</translation>
-        </message>
-        <message>
-            <source>Import Sound…</source>
-            <translation>サウンドを読み込む…</translation>
-        </message>
-        <message>
-            <source>Scene</source>
-            <translation>シーン</translation>
-        </message>
-        <message>
-            <source>Size, gravity, variables, templates</source>
-            <translation>サイズ、重力、変数、テンプレート</translation>
-        </message>
-        <message>
-            <source>Scene Settings…</source>
-            <translation>シーン設定…</translation>
-        </message>
-        <message>
-            <source>Width</source>
-            <translation>幅</translation>
-        </message>
-        <message>
-            <source> px</source>
-            <translation> px</translation>
-        </message>
-        <message>
-            <source>Height</source>
-            <translation>高さ</translation>
-        </message>
-        <message>
-            <source>Gravity</source>
-            <translation>重力</translation>
-        </message>
-        <message>
-            <source>Scene Settings</source>
-            <translation>シーン設定</translation>
-        </message>
-        <message>
-            <source>Background Colour…</source>
-            <translation>背景色…</translation>
-        </message>
-        <message>
-            <source>Background</source>
-            <translation>背景</translation>
-        </message>
-        <message>
-            <source>Add Variable…</source>
-            <translation>変数を追加…</translation>
-        </message>
-        <message>
-            <source>Add Variable</source>
-            <translation>変数を追加</translation>
-        </message>
-        <message>
-            <source>Name (like score, lives)</source>
-            <translation>名前 (score、lives など)</translation>
-        </message>
-        <message>
-            <source>Make Template from Selection</source>
-            <translation>選択からテンプレートを作成</translation>
-        </message>
-        <message>
-            <source>Template</source>
-            <translation>テンプレート</translation>
-        </message>
-        <message>
-            <source>Template name (for spawning)</source>
-            <translation>テンプレート名 (生成用)</translation>
-        </message>
-        <message>
-            <source>Template "%1" made: spawners and "Create from template" can use it</source>
-            <translation>テンプレート「%1」を作成しました: スポナーと「テンプレートから作成」で使えます</translation>
-        </message>
-        <message>
-            <source>Duplicate Selection</source>
-            <translation>選択範囲の複製</translation>
-        </message>
-        <message>
-            <source>Duplicate</source>
-            <translation>複製</translation>
-        </message>
-        <message>
-            <source>Could not open %1: %2</source>
-            <translation>%1 を開けませんでした: %2</translation>
-        </message>
-        <message>
-            <source>The scene was made by a newer RYTE</source>
-            <translation>新しい RYTE で作成されたシーンです</translation>
-        </message>
-        <message>
-            <source>This build of RYTE has no JavaScript engine (Qt QML): scenes can be edited as data but not shown or played.</source>
-            <translation>この RYTE ビルドには JavaScript エンジン (Qt QML) がありません: シーンをデータとして編集できますが、表示や実行はできません。</translation>
+            <source>No package.json, requirements.txt, pyproject.toml, Cargo.toml, go.mod, vcpkg.json or CMake FetchContent found.</source>
+            <translation>package.json、requirements.txt、pyproject.toml、Cargo.toml、go.mod、vcpkg.json、CMake FetchContent が見つかりません。</translation>
         </message>
         <message numerus="yes">
-            <source>%n object(s)</source>
+            <source>%n package(s). Check Online adds licenses, newest versions and vulnerabilities.</source>
             <translation>
-                <numerusform>オブジェクト %n 個</numerusform>
+                <numerusform>%n 個のパッケージ。「オンラインで確認」でライセンス、最新バージョン、脆弱性が加わります。</numerusform>
             </translation>
         </message>
         <message>
-            <source>Object</source>
-            <translation>object</translation>
+            <source> (dev)</source>
+            <translation>（開発用）</translation>
         </message>
         <message>
-            <source>Move</source>
-            <translation>移動</translation>
+            <source>Double-click to read about it on osv.dev</source>
+            <translation>ダブルクリックで osv.dev の説明を開きます</translation>
         </message>
         <message>
-            <source>Pick an object in the scene or the list.
-Add puts new ones in; Play Game tries it.</source>
-            <translation>シーンまたはリストでオブジェクトを選んでください。
-追加で新しく入れ、ゲームを実行で試せます。</translation>
+            <source>Asking the registries…</source>
+            <translation>レジストリに問い合わせています…</translation>
         </message>
         <message>
-            <source>Property</source>
-            <translation>プロパティ</translation>
+            <source>osv.dev: %1</source>
+            <translation>osv.dev: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Asking the registries… %n left</source>
+            <translation>
+                <numerusform>レジストリに問い合わせています… 残り %n 件</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n package(s)</source>
+            <translation>
+                <numerusform>%n 個のパッケージ</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n with known vulnerabilities</source>
+            <translation>
+                <numerusform>既知の脆弱性あり %n 個</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n with a newer version</source>
+            <translation>
+                <numerusform>新しいバージョンあり %n 個</numerusform>
+            </translation>
         </message>
         <message>
-            <source>Name</source>
-            <translation>名前</translation>
+            <source>CycloneDX JSON (*.json)</source>
+            <translation>CycloneDX JSON (*.json)</translation>
         </message>
         <message>
-            <source>X</source>
-            <translation>X</translation>
+            <source>Saved %1</source>
+            <translation>%1 を保存しました</translation>
         </message>
         <message>
-            <source>Y</source>
-            <translation>Y</translation>
-        </message>
-        <message>
-            <source>Rotation</source>
-            <translation>回転</translation>
-        </message>
-        <message>
-            <source>Scale X</source>
-            <translation>X 倍率</translation>
-        </message>
-        <message>
-            <source>Scale Y</source>
-            <translation>Y 倍率</translation>
-        </message>
-        <message>
-            <source>Layer (draw order)</source>
-            <translation>レイヤー (描画順)</translation>
-        </message>
-        <message>
-            <source>Visible</source>
-            <translation>表示</translation>
-        </message>
-        <message>
-            <source>Fixed on screen (HUD)</source>
-            <translation>画面に固定 (HUD)</translation>
-        </message>
-        <message>
-            <source>player, enemy…</source>
-            <translation>player、enemy…</translation>
-        </message>
-        <message>
-            <source>Tags</source>
-            <translation>タグ</translation>
-        </message>
-        <message>
-            <source>Add Component</source>
-            <translation>コンポーネントを追加</translation>
-        </message>
-        <message>
-            <source>Remove Component</source>
-            <translation>コンポーネントを削除</translation>
-        </message>
-        <message>
-            <source>Remove</source>
-            <translation>削除</translation>
-        </message>
-        <message>
-            <source>Remove Behaviour</source>
-            <translation>ビヘイビアを削除</translation>
-        </message>
-        <message>
-            <source>Behaviour</source>
-            <translation>ビヘイビア</translation>
-        </message>
-        <message>
-            <source>if %1</source>
-            <translation>条件 %1</translation>
-        </message>
-        <message>
-            <source>Hello</source>
-            <translation>こんにちは</translation>
-        </message>
-        <message>
-            <source>Sprite</source>
-            <translation>スプライト</translation>
-        </message>
-        <message>
-            <source>Import a picture under Assets, then choose it in the sprite's Picture box</source>
-            <translation>アセットで画像を読み込み、スプライトの「画像」欄で選んでください</translation>
-        </message>
-        <message>
-            <source>Player</source>
-            <translation>プレイヤー</translation>
-        </message>
-        <message>
-            <source>Platform</source>
-            <translation>足場</translation>
-        </message>
-        <message>
-            <source>Coin</source>
-            <translation>コイン</translation>
-        </message>
-        <message>
-            <source>Enemy</source>
-            <translation>敵</translation>
-        </message>
-        <message>
-            <source>Score</source>
-            <translation>スコア</translation>
-        </message>
-        <message>
-            <source>Add %1</source>
-            <translation>%1 を追加</translation>
-        </message>
-        <message>
-            <source>Select an object first</source>
-            <translation>先にオブジェクトを選択してください</translation>
-        </message>
-        <message>
-            <source>Add Behaviour</source>
-            <translation>ビヘイビアを追加</translation>
-        </message>
-        <message>
-            <source>New Event</source>
-            <translation>新しいイベント</translation>
-        </message>
-        <message>
-            <source>Key (a, ArrowLeft, Space = " "), tag, or seconds</source>
-            <translation>キー (a、ArrowLeft、Space = " ")、タグ、または秒</translation>
-        </message>
-        <message>
-            <source>Optional: score &gt;= 10 &amp;&amp; self.y &gt; 300</source>
-            <translation>任意: score &gt;= 10 &amp;&amp; self.y &gt; 300</translation>
-        </message>
-        <message>
-            <source>When</source>
-            <translation>when</translation>
-        </message>
-        <message>
-            <source>Which</source>
-            <translation>対象</translation>
-        </message>
-        <message>
-            <source>Only if</source>
-            <translation>条件</translation>
-        </message>
-        <message>
-            <source>Add Event</source>
-            <translation>イベントを追加</translation>
-        </message>
-        <message>
-            <source>Choose an event first (or add one)</source>
-            <translation>先にイベントを選んでください (または追加)</translation>
-        </message>
-        <message>
-            <source>Add Action</source>
-            <translation>アクションを追加</translation>
-        </message>
-        <message>
-            <source>Do</source>
-            <translation>実行</translation>
-        </message>
-        <message>
-            <source>Import Sound</source>
-            <translation>サウンドを読み込む</translation>
-        </message>
-        <message>
-            <source>Import Picture</source>
-            <translation>画像を読み込む</translation>
-        </message>
-        <message>
-            <source>Sounds (*.wav *.ogg *.mp3)</source>
-            <translation>サウンド (*.wav *.ogg *.mp3)</translation>
-        </message>
-        <message>
-            <source>Pictures (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</source>
-            <translation>画像 (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</translation>
-        </message>
-        <message>
-            <source>Import</source>
-            <translation>インポート</translation>
-        </message>
-        <message>
-            <source>Could not copy %1</source>
-            <translation>%1 をコピーできません</translation>
-        </message>
-        <message>
-            <source>"%1" added; sprites and sounds can use it now</source>
-            <translation>「%1」を追加しました。スプライトとサウンドで使えます</translation>
-        </message>
-        <message>
-            <source>Play</source>
-            <translation>再生</translation>
-        </message>
-        <message>
-            <source>The game engine runtime is missing from this build</source>
-            <translation>このビルドにはゲームエンジンのランタイムがありません</translation>
-        </message>
-        <message>
-            <source>Could not read the asset %1</source>
-            <translation>アセット %1 を読み込めません</translation>
-        </message>
-        <message>
-            <source>Export HTML5 Game</source>
-            <translation>HTML5 ゲームを書き出す</translation>
-        </message>
-        <message>
-            <source>Web page (*.html)</source>
-            <translation>Web ページ (*.html)</translation>
-        </message>
-        <message>
-            <source>Export</source>
-            <translation>書き出し</translation>
-        </message>
-        <message>
-            <source>Exported %1: open it in any browser</source>
-            <translation>%1 を書き出しました: どのブラウザーでも開けます</translation>
-        </message>
-        <message>
-            <source>Extension Change</source>
-            <translation>拡張機能による変更</translation>
-        </message>
-        <message>
-            <source>Functions: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin and cos (degrees), atan2(y, x), distance(x1, y1, x2, y2), count("tag")</source>
-            <translation>関数: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin と cos（度）, atan2(y, x), distance(x1, y1, x2, y2), count("タグ")</translation>
+            <source>Dependencies</source>
+            <translation>依存関係</translation>
         </message>
     </context>
     <context>
-        <name>SceneParts</name>
+        <name>ScreenRecorder</name>
         <message>
-            <source>Shape</source>
-            <translation>形状</translation>
+            <source>Recording needs ffmpeg to make the GIF or video. Install it (brew install ffmpeg, winget install ffmpeg, or your package manager).</source>
+            <translation>録画には GIF や動画を作る ffmpeg が必要です。インストールしてください (brew install ffmpeg、winget install ffmpeg、またはパッケージマネージャー)。</translation>
         </message>
         <message>
-            <source>Type</source>
-            <translation>型</translation>
-        </message>
-        <message>
-            <source>Width</source>
-            <translation>幅</translation>
-        </message>
-        <message>
-            <source>Height</source>
-            <translation>高さ</translation>
-        </message>
-        <message>
-            <source>Radius</source>
-            <translation>半径</translation>
-        </message>
-        <message>
-            <source>Colour</source>
-            <translation>色</translation>
-        </message>
-        <message>
-            <source>Outline</source>
-            <translation>アウトライン</translation>
-        </message>
-        <message>
-            <source>Corner radius</source>
-            <translation>角の丸み</translation>
-        </message>
-        <message>
-            <source>Sprite</source>
-            <translation>スプライト</translation>
-        </message>
-        <message>
-            <source>Picture</source>
-            <translation>画像</translation>
-        </message>
-        <message>
-            <source>Mirror</source>
-            <translation>ミラー</translation>
-        </message>
-        <message>
-            <source>Sheet columns</source>
-            <translation>シートの列数</translation>
-        </message>
-        <message>
-            <source>Sheet rows</source>
-            <translation>シートの行数</translation>
-        </message>
-        <message>
-            <source>Animation fps</source>
-            <translation>アニメーション fps</translation>
-        </message>
-        <message>
-            <source>Animations</source>
-            <translation>アニメーション</translation>
-        </message>
-        <message>
-            <source>idle 0-3, run 4-9@12, jump 10-12 once</source>
-            <translation>idle 0-3, run 4-9@12, jump 10-12 once</translation>
-        </message>
-        <message>
-            <source>Start animation</source>
-            <translation>最初のアニメーション</translation>
-        </message>
-        <message>
-            <source>Text</source>
-            <translation>テキスト</translation>
-        </message>
-        <message>
-            <source>Text ({score} shows a variable)</source>
-            <translation>テキスト ({score} で変数を表示)</translation>
-        </message>
-        <message>
-            <source>Size</source>
-            <translation>サイズ</translation>
-        </message>
-        <message>
-            <source>Align</source>
-            <translation>整列</translation>
-        </message>
-        <message>
-            <source>Bold</source>
-            <translation>太字</translation>
-        </message>
-        <message>
-            <source>Physics body</source>
-            <translation>物理ボディ</translation>
-        </message>
-        <message>
-            <source>Gravity</source>
-            <translation>重力</translation>
-        </message>
-        <message>
-            <source>Friction</source>
-            <translation>摩擦</translation>
-        </message>
-        <message>
-            <source>Bounce</source>
-            <translation>反発</translation>
-        </message>
-        <message>
-            <source>Air drag</source>
-            <translation>空気抵抗</translation>
-        </message>
-        <message>
-            <source>Top speed</source>
-            <translation>最高速度</translation>
-        </message>
-        <message>
-            <source>Collider</source>
-            <translation>コライダー</translation>
-        </message>
-        <message>
-            <source>Offset X</source>
-            <translation>X オフセット</translation>
-        </message>
-        <message>
-            <source>Offset Y</source>
-            <translation>Y オフセット</translation>
-        </message>
-        <message>
-            <source>Trigger (no push)</source>
-            <translation>トリガー (押さない)</translation>
-        </message>
-        <message>
-            <source>Camera</source>
-            <translation>カメラ</translation>
-        </message>
-        <message>
-            <source>Follow this</source>
-            <translation>これを追う</translation>
-        </message>
-        <message>
-            <source>Zoom</source>
-            <translation>ズーム</translation>
-        </message>
-        <message>
-            <source>Smoothing</source>
-            <translation>スムージング</translation>
-        </message>
-        <message>
-            <source>Platformer (arrows / A D, jump with ↑ or Space)</source>
-            <translation>横スクロール (矢印 / A D、↑ か Space でジャンプ)</translation>
-        </message>
-        <message>
-            <source>Speed</source>
-            <translation>速度</translation>
-        </message>
-        <message>
-            <source>Tilemap</source>
-            <translation>タイルマップ</translation>
-        </message>
-        <message>
-            <source>Map</source>
-            <translation>マップ</translation>
-        </message>
-        <message>
-            <source>rows split by |; . or space is empty</source>
-            <translation>行は | で区切る。. か空白は空き</translation>
-        </message>
-        <message>
-            <source>Tile size</source>
-            <translation>タイルの大きさ</translation>
-        </message>
-        <message>
-            <source>Colours</source>
-            <translation>色</translation>
-        </message>
-        <message>
-            <source>#:#6b4f3a =:#2e8b57</source>
-            <translation>#:#6b4f3a =:#2e8b57</translation>
-        </message>
-        <message>
-            <source>Solid tiles</source>
-            <translation>壁になるタイル</translation>
-        </message>
-        <message>
-            <source>characters that block, like #=</source>
-            <translation>壁になる文字、例: #=</translation>
-        </message>
-        <message>
-            <source>Particles</source>
-            <translation>パーティクル</translation>
-        </message>
-        <message>
-            <source>Per second</source>
-            <translation>毎秒</translation>
-        </message>
-        <message>
-            <source>Life (seconds)</source>
-            <translation>寿命 (秒)</translation>
-        </message>
-        <message>
-            <source>Direction (degrees, -90 = up)</source>
-            <translation>方向 (度、-90 = 上)</translation>
-        </message>
-        <message>
-            <source>Spread (degrees)</source>
-            <translation>広がり (度)</translation>
-        </message>
-        <message>
-            <source>Fade out</source>
-            <translation>フェードアウト</translation>
-        </message>
-        <message>
-            <source>Emit all the time</source>
-            <translation>常に放出</translation>
-        </message>
-        <message>
-            <source>Jump</source>
-            <translation>ジャンプ</translation>
-        </message>
-        <message>
-            <source>Top-down movement (arrows / WASD)</source>
-            <translation>見下ろし移動 (矢印 / WASD)</translation>
-        </message>
-        <message>
-            <source>Turn to face</source>
-            <translation>進行方向を向く</translation>
-        </message>
-        <message>
-            <source>Follow another</source>
-            <translation>別のものを追う</translation>
-        </message>
-        <message>
-            <source>Target name</source>
-            <translation>対象の名前</translation>
-        </message>
-        <message>
-            <source>Stop at</source>
-            <translation>停止位置</translation>
-        </message>
-        <message>
-            <source>Spin</source>
-            <translation>回転</translation>
-        </message>
-        <message>
-            <source>Degrees per second</source>
-            <translation>毎秒の角度</translation>
-        </message>
-        <message>
-            <source>Move steadily</source>
-            <translation>一定速度で移動</translation>
-        </message>
-        <message>
-            <source>X speed</source>
-            <translation>X 速度</translation>
-        </message>
-        <message>
-            <source>Y speed</source>
-            <translation>Y 速度</translation>
-        </message>
-        <message>
-            <source>Collectible</source>
-            <translation>収集アイテム</translation>
-        </message>
-        <message>
-            <source>Adds</source>
-            <translation>加算量</translation>
-        </message>
-        <message>
-            <source>To variable</source>
-            <translation>加算する変数</translation>
-        </message>
-        <message>
-            <source>Collected by tag</source>
-            <translation>拾うタグ</translation>
-        </message>
-        <message>
-            <source>Sound</source>
-            <translation>サウンド</translation>
-        </message>
-        <message>
-            <source>Hurts on touch</source>
-            <translation>触れるとダメージ</translation>
-        </message>
-        <message>
-            <source>Takes</source>
-            <translation>減少量</translation>
-        </message>
-        <message>
-            <source>From variable</source>
-            <translation>減らす変数</translation>
-        </message>
-        <message>
-            <source>Hurts tag</source>
-            <translation>ダメージを与えるタグ</translation>
-        </message>
-        <message>
-            <source>Spawner</source>
-            <translation>スポナー</translation>
-        </message>
-        <message>
-            <source>Template</source>
-            <translation>テンプレート</translation>
-        </message>
-        <message>
-            <source>Every (seconds)</source>
-            <translation>間隔 (秒)</translation>
-        </message>
-        <message>
-            <source>Wrap around the screen</source>
-            <translation>画面端をループ</translation>
-        </message>
-        <message>
-            <source>Remove when off screen</source>
-            <translation>画面外で削除</translation>
-        </message>
-        <message>
-            <source>Margin</source>
-            <translation>余白</translation>
-        </message>
-        <message>
-            <source>Blink</source>
-            <translation>点滅</translation>
-        </message>
-        <message>
-            <source>Times per second</source>
-            <translation>毎秒の回数</translation>
-        </message>
-        <message>
-            <source>Target (empty = self, other, or a name)</source>
-            <translation>対象 (空なら自分、other、または名前)</translation>
-        </message>
-        <message>
-            <source>Set variable</source>
-            <translation>変数を設定</translation>
-        </message>
-        <message>
-            <source>Variable</source>
-            <translation>変数</translation>
-        </message>
-        <message>
-            <source>Value (expression)</source>
-            <translation>値 (式)</translation>
-        </message>
-        <message>
-            <source>Add to variable</source>
-            <translation>変数に加算</translation>
-        </message>
-        <message>
-            <source>Amount (expression)</source>
-            <translation>量 (式)</translation>
-        </message>
-        <message>
-            <source>Move by</source>
-            <translation>指定量だけ移動</translation>
-        </message>
-        <message>
-            <source>X</source>
-            <translation>X</translation>
-        </message>
-        <message>
-            <source>Y</source>
-            <translation>Y</translation>
-        </message>
-        <message>
-            <source>Move to</source>
-            <translation>位置へ移動</translation>
-        </message>
-        <message>
-            <source>Set speed</source>
-            <translation>速度を設定</translation>
-        </message>
-        <message>
-            <source>Push</source>
-            <translation>プッシュ</translation>
-        </message>
-        <message>
-            <source>Rotate</source>
-            <translation>回転</translation>
-        </message>
-        <message>
-            <source>Degrees</source>
-            <translation>角度</translation>
-        </message>
-        <message>
-            <source>Create from template</source>
-            <translation>テンプレートから作成</translation>
-        </message>
-        <message>
-            <source>Remove</source>
-            <translation>削除</translation>
-        </message>
-        <message>
-            <source>Show</source>
-            <translation>表示</translation>
-        </message>
-        <message>
-            <source>Hide</source>
-            <translation>非表示</translation>
-        </message>
-        <message>
-            <source>Set text</source>
-            <translation>テキストを設定</translation>
-        </message>
-        <message>
-            <source>Text ({score} for variables)</source>
-            <translation>テキスト (変数は {score})</translation>
-        </message>
-        <message>
-            <source>Play music</source>
-            <translation>音楽を再生</translation>
-        </message>
-        <message>
-            <source>Volume (0-1)</source>
-            <translation>音量 (0-1)</translation>
-        </message>
-        <message>
-            <source>Loop</source>
-            <translation>ループ</translation>
-        </message>
-        <message>
-            <source>Stop music</source>
-            <translation>音楽を停止</translation>
-        </message>
-        <message>
-            <source>Set music volume</source>
-            <translation>音楽の音量を設定</translation>
-        </message>
-        <message>
-            <source>Burst of particles</source>
-            <translation>パーティクルを放出</translation>
-        </message>
-        <message>
-            <source>How many</source>
-            <translation>個数</translation>
-        </message>
-        <message>
-            <source>Animate a value (tween)</source>
-            <translation>値をなめらかに変える (トゥイーン)</translation>
-        </message>
-        <message>
-            <source>Value</source>
-            <translation>値</translation>
-        </message>
-        <message>
-            <source>To (expression)</source>
-            <translation>目標値 (式)</translation>
-        </message>
-        <message>
-            <source>Add to the current value</source>
-            <translation>今の値に加える</translation>
-        </message>
-        <message>
-            <source>Seconds</source>
-            <translation>秒</translation>
-        </message>
-        <message>
-            <source>Easing</source>
-            <translation>イージング</translation>
-        </message>
-        <message>
-            <source>Play animation</source>
-            <translation>アニメーションを再生</translation>
-        </message>
-        <message>
-            <source>Animation name</source>
-            <translation>アニメーション名</translation>
-        </message>
-        <message>
-            <source>Play sound</source>
-            <translation>サウンドを再生</translation>
-        </message>
-        <message>
-            <source>Go to scene</source>
-            <translation>シーンへ移動</translation>
-        </message>
-        <message>
-            <source>Scene file name</source>
-            <translation>シーンのファイル名</translation>
-        </message>
-        <message>
-            <source>Restart the scene</source>
-            <translation>シーンをやり直す</translation>
-        </message>
-        <message>
-            <source>Log a message</source>
-            <translation>メッセージを記録</translation>
-        </message>
-        <message>
-            <source>When the game starts</source>
-            <translation>ゲーム開始時</translation>
-        </message>
-        <message>
-            <source>Every frame</source>
-            <translation>毎フレーム</translation>
-        </message>
-        <message>
-            <source>When a key is pressed</source>
-            <translation>キーを押したとき</translation>
-        </message>
-        <message>
-            <source>While a key is held</source>
-            <translation>キーを押している間</translation>
-        </message>
-        <message>
-            <source>When it touches (tag or name)</source>
-            <translation>触れたとき (タグか名前)</translation>
-        </message>
-        <message>
-            <source>When clicked</source>
-            <translation>クリックしたとき</translation>
-        </message>
-        <message>
-            <source>Every N seconds</source>
-            <translation>N 秒ごと</translation>
-        </message>
-        <message>
-            <source>Shake the screen</source>
-            <translation>画面を揺らす</translation>
-        </message>
-        <message>
-            <source>Strength (pixels)</source>
-            <translation>強さ（ピクセル）</translation>
-        </message>
-        <message>
-            <source>Set game speed</source>
-            <translation>ゲーム速度を設定</translation>
-        </message>
-        <message>
-            <source>Speed (1 = normal, 0.3 = slow motion, 0 = pause)</source>
-            <translation>速度（1 = 通常、0.3 = スローモーション、0 = 一時停止）</translation>
-        </message>
-        <message>
-            <source>Save the game (variables)</source>
-            <translation>ゲームを保存（変数）</translation>
-        </message>
-        <message>
-            <source>Load the saved game</source>
-            <translation>保存したゲームを読み込む</translation>
+            <source>Nothing was recorded.</source>
+            <translation>何も録画されていません。</translation>
         </message>
     </context>
     <context>
@@ -25116,6 +27193,14 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>外観</translation>
         </message>
         <message>
+            <source>Run Tools Where the Code Lives</source>
+            <translation>コードのある場所でツールを実行</translation>
+        </message>
+        <message>
+            <source>In a remote folder (SSH) or a dev container, language servers, tasks and run commands start on the server or in the container, where the project's compilers and libraries are. Off runs them on this computer, on the local copy.</source>
+            <translation>リモートフォルダー (SSH) や dev container では、言語サーバー、タスク、実行コマンドを、プロジェクトのコンパイラーやライブラリがあるサーバーまたはコンテナーで開始します。オフにするとこのコンピューターのローカルコピーで実行します。</translation>
+        </message>
+        <message>
             <source>Check Assets</source>
             <translation>アセットを検査</translation>
         </message>
@@ -25220,8 +27305,8 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>ファイルに合わせてスタジオを切り替え</translation>
         </message>
         <message>
-            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio, and a UI design or flow to the Dev Studio. Off: everything opens in the Code Studio.</source>
-            <translation>画像、フォント、音声、動画、3D モデル、図面を開くと Designer Studio に、UI デザインやフローを開くと Dev Studio に切り替わります。オフ: すべて Code Studio で開きます。</translation>
+            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio. Off: everything opens in the Code Studio.</source>
+            <translation>画像、フォント、音声、動画、3D モデル、図面を開くと Designer Studio に切り替わります。オフ: すべて Code Studio で開きます。</translation>
         </message>
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
@@ -29272,6 +31357,13 @@ Add puts new ones in; Play Game tries it.</source>
         </message>
     </context>
     <context>
+        <name>Signatures</name>
+        <message>
+            <source>not a RYTE signature file</source>
+            <translation>RYTE のシグネチャファイルではありません</translation>
+        </message>
+    </context>
+    <context>
         <name>SimpleTerminal</name>
         <message>
             <source>Stop (Ctrl+C)</source>
@@ -30470,28 +32562,8 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
     <context>
         <name>StudioHome</name>
         <message>
-            <source>Build screens visually and draw programs as flows that run here and export to Python.</source>
-            <translation>画面を見ながら作り、プログラムをフローとして描いてここで実行し、Python に書き出します。</translation>
-        </message>
-        <message>
             <source>Pixel art and painting, sound and video trimming; 3D models (.obj, .stl, .ply), CAD drawings (.dxf) and documents (.docx, .hwp, .hwpx, .xlsx, .pptx) open for viewing and export.</source>
             <translation>ピクセルアートとペイント、音声と動画のトリミング。3D モデル (.obj, .stl, .ply)、CAD 図面 (.dxf)、文書 (.docx, .hwp, .hwpx, .xlsx, .pptx) を開いて表示・書き出しできます。</translation>
-        </message>
-        <message>
-            <source>New UI Design</source>
-            <translation>新しい UI デザイン</translation>
-        </message>
-        <message>
-            <source>Open UI Design (.ryui)…</source>
-            <translation>UI デザインを開く (.ryui)…</translation>
-        </message>
-        <message>
-            <source>New Flow (visual program)</source>
-            <translation>新しいフロー (ビジュアルプログラム)</translation>
-        </message>
-        <message>
-            <source>New Game Scene</source>
-            <translation>新しいゲームシーン</translation>
         </message>
         <message>
             <source>New Pixel Art</source>
@@ -30516,10 +32588,6 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
         <message>
             <source>Trim Sound or Video…</source>
             <translation>音声または動画をトリミング…</translation>
-        </message>
-        <message>
-            <source>Dev Studio</source>
-            <translation>Dev Studio</translation>
         </message>
         <message>
             <source>Designer Studio</source>
@@ -31709,6 +33777,143 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
         </message>
     </context>
     <context>
+        <name>TranslationEditor</name>
+        <message>
+            <source>Open…</source>
+            <translation>開く…</translation>
+        </message>
+        <message>
+            <source>Translation File…</source>
+            <translation>翻訳ファイル…</translation>
+        </message>
+        <message>
+            <source>Translations (*.json *.arb *.po *.ts)</source>
+            <translation>翻訳 (*.json *.arb *.po *.ts)</translation>
+        </message>
+        <message>
+            <source>Folder of Translations…</source>
+            <translation>翻訳フォルダー…</translation>
+        </message>
+        <message>
+            <source>Filter</source>
+            <translation>フィルター</translation>
+        </message>
+        <message>
+            <source>Only missing</source>
+            <translation>未翻訳のみ</translation>
+        </message>
+        <message>
+            <source>Fill Missing with AI</source>
+            <translation>未翻訳を AI で埋める</translation>
+        </message>
+        <message>
+            <source>Translates up to %1 missing strings of the selected language column with the AI chat's model</source>
+            <translation>選択した言語列の未翻訳の文字列を、AI チャットのモデルで最大 %1 件翻訳します</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Open a translation file (.json, .arb, .po, .ts) or the folder that holds them; the other languages next to it open too.</source>
+            <translation>翻訳ファイル (.json、.arb、.po、.ts) か、それらを含むフォルダーを開いてください。隣にある他の言語も一緒に開きます。</translation>
+        </message>
+        <message>
+            <source>Translations</source>
+            <translation>翻訳</translation>
+        </message>
+        <message>
+            <source>Translations · %1</source>
+            <translation>翻訳 · %1</translation>
+        </message>
+        <message>
+            <source>Discard the unsaved translations?</source>
+            <translation>保存していない翻訳を破棄しますか?</translation>
+        </message>
+        <message>
+            <source>Could not open: %1</source>
+            <translation>開けません: %1</translation>
+        </message>
+        <message>
+            <source>Key</source>
+            <translation>キー</translation>
+        </message>
+        <message>
+            <source>Source (%1)</source>
+            <translation>原文 (%1)</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>ソース</translation>
+        </message>
+        <message>
+            <source>Plural forms: edit them in the file</source>
+            <translation>複数形: ファイルで直接編集してください</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n missing</source>
+            <translation>
+                <numerusform>%n 件未翻訳</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>complete</source>
+            <translation>完了</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n string(s)</source>
+            <translation>
+                <numerusform>%n 件の文字列</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Could not save:
+%1</source>
+            <translation>保存できません:
+%1</translation>
+        </message>
+        <message>
+            <source>Click a cell in the language column to fill first.</source>
+            <translation>先に埋める言語列のセルをクリックしてください。</translation>
+        </message>
+        <message>
+            <source>Choose a model in the AI chat first (AI › AI Chat).</source>
+            <translation>先に AI チャットでモデルを選んでください (AI › AI チャット)。</translation>
+        </message>
+        <message>
+            <source>%1 needs an API key: run AI: Set API Key… first.</source>
+            <translation>%1 には API キーが必要です。先に「AI: API キーを設定…」を実行してください。</translation>
+        </message>
+        <message>
+            <source>Nothing is missing in %1.</source>
+            <translation>%1 に未翻訳はありません。</translation>
+        </message>
+        <message>
+            <source>The AI request failed: %1</source>
+            <translation>AI リクエストが失敗しました: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Filled %n string(s) in %1. Check them, then Save; press again for more.</source>
+            <translation>
+                <numerusform>%1 に %n 件の文字列を埋めました。確認してから保存してください。さらに埋めるにはもう一度押します。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>The answer had no translations I could read.</source>
+            <translation>応答に読み取れる翻訳がありませんでした。</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message numerus="yes">
+            <source>Asking %1 to translate %n string(s)…</source>
+            <translation>
+                <numerusform>%1 に %n 件の文字列の翻訳を依頼しています…</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
         <name>TreeScreenshot</name>
         <message>
             <source>Screenshot of %1</source>
@@ -31745,541 +33950,6 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
         <message>
             <source>PNG image (*.png)</source>
             <translation>PNG 画像 (*.png)</translation>
-        </message>
-    </context>
-    <context>
-        <name>UiDesigner</name>
-        <message>
-            <source>+ Text</source>
-            <translation>+ テキスト</translation>
-        </message>
-        <message>
-            <source>+ Button</source>
-            <translation>+ ボタン</translation>
-        </message>
-        <message>
-            <source>+ Box</source>
-            <translation>+ ボックス</translation>
-        </message>
-        <message>
-            <source>+ Input</source>
-            <translation>+ 入力欄</translation>
-        </message>
-        <message>
-            <source>+ Image…</source>
-            <translation>+ 画像…</translation>
-        </message>
-        <message>
-            <source>Duplicate</source>
-            <translation>複製</translation>
-        </message>
-        <message>
-            <source>Copy the selected element (Ctrl+D)</source>
-            <translation>選択した要素を複製 (Ctrl+D)</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>削除</translation>
-        </message>
-        <message>
-            <source>Delete the selected element (Delete)</source>
-            <translation>選択した要素を削除 (Delete)</translation>
-        </message>
-        <message>
-            <source>Bring to front</source>
-            <translation>最前面へ</translation>
-        </message>
-        <message>
-            <source>To Front</source>
-            <translation>最前面へ</translation>
-        </message>
-        <message>
-            <source>Send to back</source>
-            <translation>最背面へ</translation>
-        </message>
-        <message>
-            <source>To Back</source>
-            <translation>最背面へ</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>元に戻す</translation>
-        </message>
-        <message>
-            <source>Undo (Ctrl+Z)</source>
-            <translation>元に戻す (Ctrl+Z)</translation>
-        </message>
-        <message>
-            <source>Redo</source>
-            <translation>やり直し</translation>
-        </message>
-        <message>
-            <source>Redo (Ctrl+Shift+Z)</source>
-            <translation>やり直し (Ctrl+Shift+Z)</translation>
-        </message>
-        <message>
-            <source>Desktop 1280×800</source>
-            <translation>デスクトップ 1280×800</translation>
-        </message>
-        <message>
-            <source>Window 800×600</source>
-            <translation>ウィンドウ 800×600</translation>
-        </message>
-        <message>
-            <source>Phone 390×844</source>
-            <translation>スマートフォン 390×844</translation>
-        </message>
-        <message>
-            <source>Tablet 820×1180</source>
-            <translation>タブレット 820×1180</translation>
-        </message>
-        <message>
-            <source>Custom…</source>
-            <translation>カスタム…</translation>
-        </message>
-        <message>
-            <source>Screen size</source>
-            <translation>画面サイズ</translation>
-        </message>
-        <message>
-            <source>Preview</source>
-            <translation>プレビュー</translation>
-        </message>
-        <message>
-            <source>Export as HTML and show it</source>
-            <translation>HTML にエクスポートして表示</translation>
-        </message>
-        <message>
-            <source>Export HTML…</source>
-            <translation>HTML をエクスポート…</translation>
-        </message>
-        <message>
-            <source>Save the screen as a standalone HTML page</source>
-            <translation>画面を単独の HTML ページとして保存</translation>
-        </message>
-        <message>
-            <source>Export QML…</source>
-            <translation>QML を書き出す…</translation>
-        </message>
-        <message>
-            <source>Save the screen as a Qt Quick (QML) file, anchors included</source>
-            <translation>画面を Qt Quick (QML) ファイルとして保存 (アンカー含む)</translation>
-        </message>
-        <message>
-            <source>Export React…</source>
-            <translation>React を書き出す…</translation>
-        </message>
-        <message>
-            <source>Save the screen as a React component (JSX)</source>
-            <translation>画面を React コンポーネント (JSX) として保存</translation>
-        </message>
-        <message>
-            <source>Align</source>
-            <translation>整列</translation>
-        </message>
-        <message>
-            <source>Line up the selected elements; one element lines up with the screen</source>
-            <translation>選択した要素を揃えます。1 つだけなら画面に揃えます</translation>
-        </message>
-        <message>
-            <source>Left Edges</source>
-            <translation>左端</translation>
-        </message>
-        <message>
-            <source>Horizontal Centres</source>
-            <translation>左右中央</translation>
-        </message>
-        <message>
-            <source>Right Edges</source>
-            <translation>右端</translation>
-        </message>
-        <message>
-            <source>Top Edges</source>
-            <translation>上端</translation>
-        </message>
-        <message>
-            <source>Vertical Centres</source>
-            <translation>上下中央</translation>
-        </message>
-        <message>
-            <source>Bottom Edges</source>
-            <translation>下端</translation>
-        </message>
-        <message>
-            <source>Distribute Horizontally</source>
-            <translation>左右に均等配置</translation>
-        </message>
-        <message>
-            <source>Distribute Vertically</source>
-            <translation>上下に均等配置</translation>
-        </message>
-        <message>
-            <source>Select three or more elements to distribute.</source>
-            <translation>均等配置するには要素を 3 つ以上選択してください。</translation>
-        </message>
-        <message>
-            <source>Arrange</source>
-            <translation>配置</translation>
-        </message>
-        <message>
-            <source>Place the selected elements in a row, a column or a grid</source>
-            <translation>選択した要素を横・縦・グリッドに並べます</translation>
-        </message>
-        <message>
-            <source>In a Row…</source>
-            <translation>横に並べる…</translation>
-        </message>
-        <message>
-            <source>In a Column…</source>
-            <translation>縦に並べる…</translation>
-        </message>
-        <message>
-            <source>In a Grid…</source>
-            <translation>グリッドに並べる…</translation>
-        </message>
-        <message>
-            <source>Select two or more elements to arrange.</source>
-            <translation>並べるには要素を 2 つ以上選択してください。</translation>
-        </message>
-        <message>
-            <source>Gap (px):</source>
-            <translation>間隔 (px):</translation>
-        </message>
-        <message>
-            <source>Columns:</source>
-            <translation>列数:</translation>
-        </message>
-        <message>
-            <source>Group into Row Container</source>
-            <translation>横並びコンテナにまとめる</translation>
-        </message>
-        <message>
-            <source>Group into Column Container</source>
-            <translation>縦並びコンテナにまとめる</translation>
-        </message>
-        <message>
-            <source>Group into Wrapping Container</source>
-            <translation>折り返しコンテナにまとめる</translation>
-        </message>
-        <message>
-            <source>Take Out of Container</source>
-            <translation>コンテナから出す</translation>
-        </message>
-        <message>
-            <source>Left</source>
-            <translation>左</translation>
-        </message>
-        <message>
-            <source>Center</source>
-            <translation>中央</translation>
-        </message>
-        <message>
-            <source>Right</source>
-            <translation>右</translation>
-        </message>
-        <message>
-            <source>None</source>
-            <translation>なし</translation>
-        </message>
-        <message>
-            <source>Stretch</source>
-            <translation>伸縮</translation>
-        </message>
-        <message>
-            <source>What the element keeps when the screen gets wider or narrower</source>
-            <translation>画面の幅が変わったときに要素が保つ位置</translation>
-        </message>
-        <message>
-            <source>Top</source>
-            <translation>上</translation>
-        </message>
-        <message>
-            <source>Bottom</source>
-            <translation>下</translation>
-        </message>
-        <message>
-            <source>What the element keeps when the screen gets taller or shorter</source>
-            <translation>画面の高さが変わったときに要素が保つ位置</translation>
-        </message>
-        <message>
-            <source>Name</source>
-            <translation>名前</translation>
-        </message>
-        <message>
-            <source>Text</source>
-            <translation>テキスト</translation>
-        </message>
-        <message>
-            <source>X</source>
-            <translation>X</translation>
-        </message>
-        <message>
-            <source>Y</source>
-            <translation>Y</translation>
-        </message>
-        <message>
-            <source>Width</source>
-            <translation>幅</translation>
-        </message>
-        <message>
-            <source>Height</source>
-            <translation>高さ</translation>
-        </message>
-        <message>
-            <source>Font size</source>
-            <translation>フォントサイズ</translation>
-        </message>
-        <message>
-            <source>Font weight</source>
-            <translation>フォントの太さ</translation>
-        </message>
-        <message>
-            <source>Text align</source>
-            <translation>テキストの配置</translation>
-        </message>
-        <message>
-            <source>Text colour</source>
-            <translation>文字の色</translation>
-        </message>
-        <message>
-            <source>Background</source>
-            <translation>背景</translation>
-        </message>
-        <message>
-            <source>Border colour</source>
-            <translation>枠線の色</translation>
-        </message>
-        <message>
-            <source>Gradient to</source>
-            <translation>グラデーション終点</translation>
-        </message>
-        <message>
-            <source>Gradient angle</source>
-            <translation>グラデーションの角度</translation>
-        </message>
-        <message>
-            <source>Shadow blur</source>
-            <translation>影のぼかし</translation>
-        </message>
-        <message>
-            <source>Border width</source>
-            <translation>枠線の太さ</translation>
-        </message>
-        <message>
-            <source>Corner radius</source>
-            <translation>角の丸み</translation>
-        </message>
-        <message>
-            <source>Opacity</source>
-            <translation>不透明度</translation>
-        </message>
-        <message>
-            <source>Rotation</source>
-            <translation>回転</translation>
-        </message>
-        <message>
-            <source>Anchor (horizontal)</source>
-            <translation>アンカー (横)</translation>
-        </message>
-        <message>
-            <source>Anchor (vertical)</source>
-            <translation>アンカー (縦)</translation>
-        </message>
-        <message>
-            <source>Row</source>
-            <translation>横</translation>
-        </message>
-        <message>
-            <source>Column</source>
-            <translation>縦</translation>
-        </message>
-        <message>
-            <source>Wrap</source>
-            <translation>折り返し</translation>
-        </message>
-        <message>
-            <source>How this element places the elements inside it</source>
-            <translation>この要素が中の要素を並べる方法</translation>
-        </message>
-        <message>
-            <source>Another screen (.ryui in the same folder) that a click opens in Preview and in the exported HTML, React and QML</source>
-            <translation>クリックで開く別の画面 (同じフォルダーの .ryui)。プレビューと書き出した HTML・React・QML で動作します</translation>
-        </message>
-        <message>
-            <source>Layout of children</source>
-            <translation>子要素の配置</translation>
-        </message>
-        <message>
-            <source>Gap</source>
-            <translation>間隔</translation>
-        </message>
-        <message>
-            <source>Padding</source>
-            <translation>内側の余白</translation>
-        </message>
-        <message>
-            <source>On click, go to</source>
-            <translation>クリックで移動</translation>
-        </message>
-        <message>
-            <source>Colour</source>
-            <translation>色</translation>
-        </message>
-        <message>
-            <source>Gradient Colour</source>
-            <translation>グラデーションの色</translation>
-        </message>
-        <message>
-            <source> copy</source>
-            <translation> のコピー</translation>
-        </message>
-        <message>
-            <source>Ctrl+D</source>
-            <translation>Ctrl+D</translation>
-        </message>
-        <message>
-            <source>Screen Size</source>
-            <translation>画面サイズ</translation>
-        </message>
-        <message>
-            <source>Width × height (px):</source>
-            <translation>幅 × 高さ (px):</translation>
-        </message>
-        <message>
-            <source>Export HTML</source>
-            <translation>HTML をエクスポート</translation>
-        </message>
-        <message>
-            <source>Saved %1</source>
-            <translation>%1 を保存しました</translation>
-        </message>
-        <message>
-            <source>Untitled UI</source>
-            <translation>無題の UI</translation>
-        </message>
-        <message>
-            <source>Choose an Image</source>
-            <translation>画像を選択</translation>
-        </message>
-        <message>
-            <source>Images (*.png *.jpg *.jpeg *.gif *.webp *.svg)</source>
-            <translation>画像 (*.png *.jpg *.jpeg *.gif *.webp *.svg)</translation>
-        </message>
-        <message>
-            <source>Custom: %1×%2</source>
-            <translation>カスタム: %1×%2</translation>
-        </message>
-        <message>
-            <source>Add…</source>
-            <translation>追加…</translation>
-        </message>
-        <message>
-            <source>(nothing)</source>
-            <translation>(なし)</translation>
-        </message>
-        <message>
-            <source>%1 (missing)</source>
-            <translation>%1 (見つかりません)</translation>
-        </message>
-        <message>
-            <source>Export React</source>
-            <translation>React を書き出す</translation>
-        </message>
-        <message>
-            <source>React component (*.jsx)</source>
-            <translation>React コンポーネント (*.jsx)</translation>
-        </message>
-        <message>
-            <source>Export QML</source>
-            <translation>QML を書き出す</translation>
-        </message>
-        <message>
-            <source>QML file (*.qml)</source>
-            <translation>QML ファイル (*.qml)</translation>
-        </message>
-        <message>
-            <source>UI Designer</source>
-            <translation>UI デザイナー</translation>
-        </message>
-        <message>
-            <source>Could not open %1: %2</source>
-            <translation>%1 を開けませんでした: %2</translation>
-        </message>
-        <message>
-            <source>Save UI</source>
-            <translation>UI を保存</translation>
-        </message>
-        <message>
-            <source>RYTE UI (*.ryui)</source>
-            <translation>RYTE UI (*.ryui)</translation>
-        </message>
-        <message>
-            <source>Could not save %1: %2</source>
-            <translation>%1 を保存できませんでした: %2</translation>
-        </message>
-        <message>
-            <source>Run App</source>
-            <translation>アプリを実行</translation>
-        </message>
-        <message>
-            <source>App Window</source>
-            <translation>アプリウィンドウ</translation>
-        </message>
-        <message>
-            <source>Frameless (the app draws its own window)</source>
-            <translation>フレームなし (アプリがウィンドウを自分で描く)</translation>
-        </message>
-        <message>
-            <source>Own title bar with close and minimise (frameless)</source>
-            <translation>閉じる・最小化付きの独自タイトルバー (フレームなし)</translation>
-        </message>
-        <message>
-            <source>Resizable</source>
-            <translation>サイズ変更可</translation>
-        </message>
-        <message>
-            <source>Always on top</source>
-            <translation>常に手前に表示</translation>
-        </message>
-        <message>
-            <source> px</source>
-            <translation> px</translation>
-        </message>
-        <message>
-            <source>Window opacity</source>
-            <translation>ウィンドウの不透明度</translation>
-        </message>
-        <message>
-            <source>Title bar colour</source>
-            <translation>タイトルバーの色</translation>
-        </message>
-        <message>
-            <source>Title text colour</source>
-            <translation>タイトル文字の色</translation>
-        </message>
-        <message>
-            <source>App Script</source>
-            <translation>アプリスクリプト</translation>
-        </message>
-        <message>
-            <source>JavaScript run when the app starts. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</source>
-            <translation>アプリ起動時に実行する JavaScript。app.text("name")、app.setText("name", "…")、app.value("input")、app.show/hide("name")、app.setColor/setBackground("name", "#hex")、app.navigate("screen")、app.message("…")、app.setTitle("…")、app.close()、app.vars。</translation>
-        </message>
-        <message>
-            <source>Click Script</source>
-            <translation>クリックスクリプト</translation>
-        </message>
-        <message>
-            <source>Select an element first</source>
-            <translation>先に要素を選択してください</translation>
-        </message>
-        <message>
-            <source>Click Script: %1</source>
-            <translation>クリックスクリプト: %1</translation>
-        </message>
-        <message>
-            <source>JavaScript run when this element is clicked in the running app; `self` is its name. Example: app.setText("result", app.value("name") + "!")</source>
-            <translation>実行中のアプリでこの要素をクリックしたときの JavaScript。`self` は要素名です。例: app.setText("result", app.value("name") + "!")</translation>
         </message>
     </context>
     <context>
@@ -33229,8 +34899,8 @@ Ctrl+Enter でカーソル位置の文 (または選択範囲) を実行しま�
             <translation>実行中のウィンドウを使わず新しいウィンドウを開く</translation>
         </message>
         <message>
-            <source>Start in a Studio: code, dev or designer</source>
-            <translation>スタジオで開始: code、dev、designer</translation>
+            <source>Start in a Studio: code or designer</source>
+            <translation>スタジオで開始: code、designer</translation>
         </message>
         <message>
             <source>Install an extension (.rytex / .vsix file or folder), then exit</source>

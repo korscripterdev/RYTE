@@ -20,6 +20,8 @@
 
 #include <memory>
 
+namespace Remote { struct Host; }
+namespace DevContainer { struct Config; }
 class ActivityBar;
 class DebugConsole;
 class DropOverlay;
@@ -134,6 +136,7 @@ private:
 	using ExtensionReply = std::function<void(const QJsonValue &result, const QString &error)>;
 	void setupExtensions();
 	void setupAi();
+	void openAgentWorkspace();
 	void setAiApiKey(const QString &providerId);
 	void runAiCli(const QString &name);
 	void rebuildExtensionContributions();
@@ -372,13 +375,12 @@ private:
 	void autoSnapshot(); // a .ryproj project, at most hourly
 	void exportRyPack();
 	void importRyPack(const QString &path = QString()); // asks for the file when empty
-	void openCompilerView(int page);
-	// MainWindowStudio.cpp: Code / Dev / Designer Studio.
-	static QString studioOf(const EditorTab *tab); // "code", "dev" or "designer"
+	void openCompilerView(int page); // 0 assembly, 1 memory layout of the active C / C++ file
+	// MainWindowStudio.cpp: Code / Designer Studio.
+	static QString studioOf(const EditorTab *tab); // "code" or "designer"
 	static QString studioForFile(const QString &path); // the Studio a file opens in; "" = Code
 	void buildStudioCommands(QMenu *view);
 	void updateStudioButtons();
-	EditorTab *wireUiDesigner(class UiDesigner *designer); // 0 assembly, 1 memory layout of the active C / C++ file
 	void openLauncher();
 	bool shouldStartSingleFile(const QStringList &paths) const;
 	void startSingleFileMode(const QString &path);
@@ -407,6 +409,8 @@ private:
 	// tasks.json
 	void taskPicker();
 	bool runTask(const QString &label);
+	void rebindLanguageServers(); // every open editor asks for its language server again
+	void restartLanguageServersForTarget();
 	bool runDefaultTask(const QString &group);
 	void configureTasks();
 	void startDebugging();
@@ -628,6 +632,43 @@ private:
 	void openHexEditor(const QString &path, qint64 offset = -1);
 	void setupReverse(); // activity bar button and panel
 	void openReverse(QString path); // asks for the file when empty, then the CPU
+	void profilePythonFile(); // Run > Profile Current Python File
+	void profileProgram();    // Run > Profile Program…: asks for the program and its arguments
+	QString m_profileArgs;
+	// Coverage (MainWindowCoverage.cpp): the Coverage tab, and its lines colored in every code editor.
+	class CoverageView *coverageView();
+	void applyCoverage(CodeEditorTab *code);
+	void loadCoverageReport();
+	void runPythonCoverage(bool tests);
+	QPointer<class CoverageView> m_coverageView;
+	// A remote folder opened over SSH: its local mirror is the workspace (MainWindowRemoteSync.cpp).
+	void openRemoteFolder();
+	void updateRemoteSync();
+	void findRemoteRoot(const Remote::Host &host, const QString &remoteDir);
+	// Dev containers (MainWindowDevContainer.cpp).
+	bool loadDevContainer(DevContainer::Config *config, QString *docker, bool quiet);
+	void attachDevContainer(const DevContainer::Config &config, const QString &docker);
+	void reopenInContainer(bool rebuild);
+	void reopenLocally();
+	void openContainerTerminal();
+	void reattachDevContainer();
+	void syncRemoteNow(bool announce);
+	QPointer<class RemoteSync> m_remoteSync;
+	// Real-time co-editing (MainWindowCollab.cpp).
+	void hostCollab();
+	void joinCollab();
+	void openCollabFile();
+	void leaveCollab();
+	void collabWireTab(CodeEditorTab *code);
+	void collabSaved(EditorTab *tab);
+	void showCollabCursors(const QString &relativePath);
+	void clearCollabCursors();
+	QString collabPath(const QString &filePath) const; // relative path in the session, empty when not shared
+	CodeEditorTab *collabTab(const QString &relativePath) const;
+	class CollabSession *m_collab = nullptr;
+	QString m_collabCache; // guest: where the host's files are kept while joined
+	QTimer *m_remoteTimer = nullptr;
+	QString m_remoteError; // the last one shown, so a dead connection doesn't toast every few seconds
 	void decompileJava(QString path); // CFR or Vineflower with the installed Java
 	static bool isJavaBinary(const QString &path);
 	void openGitGraph();
@@ -663,6 +704,18 @@ private:
 	void updateStatus();
 	void showAbout();
 	void openHelp(const QString &section = QString());
+	void showDevelopmentTools();
+	// Title strip tools next to Development Tools (MainWindowDevKits.cpp).
+	void addDevKitButtons(QHBoxLayout *layout);
+	void addDevKitCommands(QMenu *tools);
+	void updateDevKitIcons();
+	void openApiWorkbench();
+	void openCodeMap();
+	void openLoadTest();
+	void openTranslations();
+	void openScheduledJobs();
+	void openDependencies();
+	void toggleRecording();
 	void openAsText(EditorTab *placeholder, const QString &path);
 	void openAsImage(EditorTab *placeholder, const QString &path);
 	void replaceTab(EditorTab *oldTab, EditorTab *newTab);
@@ -718,6 +771,10 @@ private:
 	QToolButton *m_commandCenter = nullptr;
 	QToolButton *m_layoutButton = nullptr;
 	QToolButton *m_launcherButton = nullptr;
+	QToolButton *m_toolsButton = nullptr; // title strip: Development Tools and Encode / Decode
+	QList<QPair<QToolButton *, QString>> m_devKitButtons; // with their icon names
+	QToolButton *m_recordButton = nullptr;
+	class ScreenRecorder *m_recorder = nullptr;
 	QToolButton *m_recoveryButton = nullptr;
 	QMap<QString, QToolButton *> m_studioButtons;	   // studio id → its button in the title strip
 	QHash<QString, QPointer<EditorTab>> m_studioTabs; // studio id → the last tab used in it
@@ -756,6 +813,7 @@ private:
 	void updateWindowTitle();
 	void applyGroupSettings(QTabWidget *group);
 	QMenu *m_recentMenu = nullptr;
+	QMenu *m_encodeMenu = nullptr; // Tools › Encode / Decode, also in the Development Tools popup
 	QString m_singleFile;
 	QString m_projectFile; // the open folder's .ryproj
 	QString m_projectName; // single-file mode: the only file this window edits

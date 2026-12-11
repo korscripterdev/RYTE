@@ -159,4 +159,24 @@ void changedSpan(const QString &left, const QString &right, int *start, int *lef
 	*rightEnd = r;
 }
 
+Edit revert(const QString &left, const QString &right, const Hunk &h)
+{
+	const QStringList r = right.split(QLatin1Char('\n'));
+	const QString original = left.split(QLatin1Char('\n')).mid(h.leftStart, h.leftCount).join(QLatin1Char('\n'));
+	// Offset of the start of line n of the right side (n may be one past the last line).
+	const auto at = [&r](int n) {
+		int pos = 0;
+		for (int i = 0; i < n && i < r.size(); ++i) pos += int(r[i].size()) + 1;
+		return pos;
+	};
+	if (h.rightCount > 0 && h.leftCount > 0) // replaced lines
+		return { at(h.rightStart), at(h.rightStart + h.rightCount) - 1, original };
+	if (h.rightCount > 0) { // added lines: drop them with one line break
+		if (h.rightStart + h.rightCount < r.size()) return { at(h.rightStart), at(h.rightStart + h.rightCount), {} };
+		return { qMax(0, at(h.rightStart) - 1), int(right.size()), {} };
+	}
+	if (h.rightStart < r.size()) return { at(h.rightStart), at(h.rightStart), original + QLatin1Char('\n') }; // removed lines
+	return { int(right.size()), int(right.size()), QLatin1Char('\n') + original };
+}
+
 } // namespace Diff

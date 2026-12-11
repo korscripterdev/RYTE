@@ -2,6 +2,607 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_CN">
     <context>
+        <name>AgentChanges</name>
+        <message>
+            <source>File</source>
+            <translation>文件</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>更改</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>审阅</translation>
+        </message>
+        <message>
+            <source>Revert File</source>
+            <translation>还原文件</translation>
+        </message>
+        <message>
+            <source>Revert All</source>
+            <translation>全部还原</translation>
+        </message>
+        <message>
+            <source>Keep All</source>
+            <translation>全部保留</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>刷新</translation>
+        </message>
+        <message>
+            <source>Open the change in the diff editor, where single changes can be reverted</source>
+            <translation>在差异编辑器中打开更改，可在其中逐个还原更改</translation>
+        </message>
+        <message>
+            <source>Accept the changes and stop tracking them</source>
+            <translation>接受更改并停止跟踪</translation>
+        </message>
+        <message>
+            <source>Before an agent that may edit files starts, RYTE saves a snapshot of the project. Files that differ from it afterwards are listed here.</source>
+            <translation>在可编辑文件的智能体开始之前，RYTE 会保存项目快照。之后与快照不同的文件会列在这里。</translation>
+        </message>
+        <message>
+            <source>Saving a snapshot of the project before the agents start…</source>
+            <translation>正在智能体开始前保存项目快照…</translation>
+        </message>
+        <message>
+            <source>Before AI agents</source>
+            <translation>AI 智能体运行前</translation>
+        </message>
+        <message>
+            <source>Changes made by the agents cannot be listed: %1</source>
+            <translation>无法列出智能体所做的更改：%1</translation>
+        </message>
+        <message>
+            <source>Snapshot saved. Changes appear here when the agents finish.</source>
+            <translation>快照已保存。智能体完成后更改会显示在这里。</translation>
+        </message>
+        <message>
+            <source>Looking for changed files…</source>
+            <translation>正在查找已更改的文件…</translation>
+        </message>
+        <message>
+            <source>The snapshot taken before the agents is gone (removed in the Recovery Center), so changes can no longer be listed.</source>
+            <translation>智能体运行前的快照已不存在（已在恢复中心删除），因此无法再列出更改。</translation>
+        </message>
+        <message>
+            <source>Added</source>
+            <translation>已添加</translation>
+        </message>
+        <message>
+            <source>Modified</source>
+            <translation>已修改</translation>
+        </message>
+        <message>
+            <source>Deleted</source>
+            <translation>已删除</translation>
+        </message>
+        <message>
+            <source>No files differ from the snapshot taken before the agents.</source>
+            <translation>没有文件与智能体运行前的快照不同。</translation>
+        </message>
+        <message>
+            <source>%1 file(s) differ from the snapshot taken before the agents (your own edits in this folder are included). Review them, revert what you do not want, then Keep All.</source>
+            <translation>有 %1 个文件与智能体运行前的快照不同（包括你在此文件夹中自己的修改）。请审阅，还原不需要的内容，然后点“全部保留”。</translation>
+        </message>
+        <message>
+            <source>%1 (agent changes)</source>
+            <translation>%1（智能体更改）</translation>
+        </message>
+        <message>
+            <source>%1 · before the agents</source>
+            <translation>%1 · 智能体运行前</translation>
+        </message>
+        <message numerus="yes">
+            <source>Put %n file(s) back as they were before the agents?</source>
+            <translation>
+                <numerusform>将 %n 个文件恢复为智能体运行前的状态？</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s) the agents created will be moved to the trash.</source>
+            <translation>
+                <numerusform>智能体创建的 %n 个文件将被移到废纸篓。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Revert Changes</source>
+            <translation>还原更改</translation>
+        </message>
+        <message>
+            <source>Reverting…</source>
+            <translation>正在还原…</translation>
+        </message>
+        <message>
+            <source>Could not revert: %1</source>
+            <translation>无法还原：%1</translation>
+        </message>
+        <message>
+            <source>Changes kept. The next agent run that may edit files takes a new snapshot.</source>
+            <translation>已保留更改。下次运行可编辑文件的智能体时会拍摄新快照。</translation>
+        </message>
+    </context>
+    <context>
+        <name>AgentWork::Runner</name>
+        <message>
+            <source>The agent exceeded the time limit.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped by the user.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The agent exited with code %1.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>AgentWorkspace</name>
+        <message>
+            <source>AI Workspace</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add Agent</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start Team</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>Open a project folder to run agents. Account connections can be configured here.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>What should this team accomplish?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Team objective</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Agent / Assignment</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>状态</translation>
+        </message>
+        <message>
+            <source>Move Up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Move Down</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>移除</translation>
+        </message>
+        <message>
+            <source>The first agent coordinates: the team plans, it assigns the work and the order, the team works in that order, then it writes one final result. A failed run stops the team.</source>
+            <translation>由第一个智能体协调：团队先计划，第一个智能体分配工作和顺序，团队按该顺序工作，最后由它写出一个最终结果。运行失败会使团队停止。</translation>
+        </message>
+        <message>
+            <source>Add an agent to assign a task and connect its account.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Use CLI default, or type a model ID</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Analyze and plan</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Allow file edits</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Agent name</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Role</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Provider</source>
+            <translation>提供方</translation>
+        </message>
+        <message>
+            <source>Model</source>
+            <translation>模型</translation>
+        </message>
+        <message>
+            <source>Access</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connect Account</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check Connection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sign in through the provider's official window. Agents using the same provider share that CLI's current local account.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Assignment</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Describe this agent's responsibility and expected result.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Run This Agent</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Assignment &amp; Connection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Agent conversation</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Team conversation</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Agent Conversation</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Team Conversation</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>更改</translation>
+        </message>
+        <message>
+            <source>Changes (%1)</source>
+            <translation>更改 (%1)</translation>
+        </message>
+        <message numerus="yes">
+            <source>The agents changed %n file(s). Review them in Changes.</source>
+            <translation>
+                <numerusform>智能体更改了 %n 个文件。请在“更改”中审阅。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Send a follow-up to the selected agent, or pass a request through the team.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Message to agents</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forward Result…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Send to Team</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Send to Agent</source>
+            <translation>发送给代理</translation>
+        </message>
+        <message>
+            <source>Team status</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>CLI default model</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Completed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation>已停止</translation>
+        </message>
+        <message>
+            <source>Failed</source>
+            <translation>失败</translation>
+        </message>
+        <message>
+            <source>Gemini CLI does not trust this project folder yet, so it will not run here. Open a terminal in the folder, run gemini once and choose to trust the folder, then start again.</source>
+            <translation>Gemini CLI 尚未信任此项目文件夹，因此不会在这里运行。请在该文件夹中打开终端，运行一次 gemini 并选择信任该文件夹，然后重新开始。</translation>
+        </message>
+        <message>
+            <source>Skipped</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connected — verified by the last successful run</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 completed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Do your assigned part of the plan now. The plan and your teammates' messages are above. When you finish, say what you did and what the next teammate needs from you.</source>
+            <translation>现在完成计划中分配给你的部分。计划和队友的消息在上方。完成后，说明你做了什么，以及下一位队友需要从你这里接手什么。</translation>
+        </message>
+        <message>
+            <source>Write the team's single final result for: %1
+Summarize what each teammate did, check it against the plan, and give one answer. Do not change files in this step.</source>
+            <translation>为以下内容写出团队唯一的最终结果：%1
+总结每位队友做了什么，对照计划检查，并给出一个答案。此步骤中不要修改文件。</translation>
+        </message>
+        <message>
+            <source>Could not read the saved workspace. Its file has been kept unchanged.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The saved workspace format could not be read. Its file has been kept unchanged.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Implementation</source>
+            <translation>实现</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>审阅</translation>
+        </message>
+        <message>
+            <source>Tests</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Implement the assigned change and report verification.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Review the previous result for correctness and regressions.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check the change and report test results and remaining gaps.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Could not save the AI workspace.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Team</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Ready</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>运行中</translation>
+        </message>
+        <message>
+            <source>Queued</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Agent %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Remove Agent</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Remove %1 from this team? Conversation history is kept.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Open a project folder before running agents.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Enter a team objective or an assignment first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Checking connection…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Enter a valid model ID for %1, or use the CLI default.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connect or install %1 before starting this team.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Carry out your assigned task toward the team objective.</source>
+            <translation>为实现团队目标完成你被分配的任务。</translation>
+        </message>
+        <message>
+            <source>Carry out your assigned task toward the team objective. Use previous agents' results where relevant.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Planning, before anyone starts working. Request: %1
+Do not do the work yet and do not change files. From your role, say what needs to be done, which teammate should do each part, and in what order (for example research or design before implementation, review after it).</source>
+            <translation>计划阶段，任何人都尚未开始工作。请求：%1
+先不要做工作，也不要修改文件。从你的角色出发，说明需要做什么、每部分应由哪位队友负责，以及按什么顺序进行（例如调研或设计在实现之前，评审在实现之后）。</translation>
+        </message>
+        <message>
+            <source>Assign the work. Using the planning discussion, give each teammate a concrete assignment and decide the order in which they work. Do not do the work yet and do not change files. End with one line in exactly this form, listing only teammates who have work:
+ORDER: name, name, ...
+Teammates: %1</source>
+            <translation>分配工作。根据计划讨论，为每位队友分配具体任务并决定工作顺序。先不要做工作，也不要修改文件。只列出有任务的队友，并以下面这种格式的一行结尾：
+ORDER: 名字, 名字, ...
+队友：%1</translation>
+        </message>
+        <message>
+            <source>The selected CLI is no longer installed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1, your teammate, says to you:
+
+%2
+
+Reply to %1 directly, as in a conversation.</source>
+            <translation>你的队友 %1 对你说：
+
+%2
+
+请像对话一样直接回复 %1。</translation>
+        </message>
+        <message>
+            <source>Running %1 · %2 remaining</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connection not checked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>AI features are turned off in Settings.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 is using %2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Team · final result</source>
+            <translation>团队 · 最终结果</translation>
+        </message>
+        <message>
+            <source>You</source>
+            <translation>你</translation>
+        </message>
+        <message>
+            <source>Read messages from: %1</source>
+            <translation>已读消息：%1</translation>
+        </message>
+        <message>
+            <source>Final result</source>
+            <translation>最终结果</translation>
+        </message>
+        <message>
+            <source>Planning</source>
+            <translation>计划</translation>
+        </message>
+        <message>
+            <source>Discussion round %1 of 2</source>
+            <translation>讨论第 %1 轮（共 2 轮）</translation>
+        </message>
+        <message>
+            <source>Assignments and order</source>
+            <translation>分配与顺序</translation>
+        </message>
+        <message>
+            <source>Work, in the assigned order</source>
+            <translation>工作（按分配的顺序）</translation>
+        </message>
+        <message>
+            <source>Working…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Assign a task and start an agent. Its responses appear here; you can send follow-ups and forward results to another agent.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not installed — connect to install %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>CLI installed. Sign in with Google; connection is verified by the first successful request.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connected — official CLI account</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sign-in required. Use Connect Account.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connect %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 is not installed. Install the official CLI, then connect your account.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Complete the provider's official sign-in below. A browser may open to choose your account. RYTE does not collect passwords or session tokens.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Official Documentation</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Install Official CLI</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installing %1. Close this window when finished, then connect again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sign-in Finished · Check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This agent has no result to forward yet.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add another agent to receive the result.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forward Result</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Send the result to:</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Review this result from %1 and carry out your own assignment:
+
+%2</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
         <name>Ai</name>
         <message>
             <source>Choose a model for %1 first (type its name or press the list button).</source>
@@ -239,6 +840,14 @@ Undo them anyway?</source>
             <translation>模型(输入或列表)</translation>
         </message>
         <message>
+            <source>Open AI Workspace</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switch Agent</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
             <source>List the provider's models</source>
             <translation>列出提供方的模型</translation>
         </message>
@@ -449,10 +1058,6 @@ Undo them anyway?</source>
 %3</translation>
         </message>
         <message>
-            <source>AI CHAT · DEV STUDIO</source>
-            <translation>AI 聊天 · DEV 工作室</translation>
-        </message>
-        <message>
             <source>AI CHAT · DESIGNER STUDIO</source>
             <translation>AI 聊天 · 设计师工作室</translation>
         </message>
@@ -473,16 +1078,32 @@ Undo them anyway?</source>
             <translation>正在使用 %1…</translation>
         </message>
         <message>
-            <source>AI wants to change the screen</source>
-            <translation>AI 想要更改界面</translation>
+            <source>Default AI Chat</source>
+            <translation type="unfinished" />
         </message>
         <message>
-            <source>Apply these changes?
-
-• %1</source>
-            <translation>应用这些更改？
-
-• %1</translation>
+            <source>Manage Agents…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>CLI default model</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>File edits enabled</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Analyze and plan</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Choose an agent again after opening the project folder.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connect this agent and choose its model in AI Workspace first.</source>
+            <translation type="unfinished" />
         </message>
         <message>
             <source>AI wants to read outside the folder</source>
@@ -856,6 +1477,21 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>AnalysisDb</name>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>无法读取 %1: %2</translation>
+        </message>
+        <message>
+            <source>not a RYTE analysis database</source>
+            <translation>不是 RYTE 分析数据库</translation>
+        </message>
+        <message>
+            <source>made by a newer RYTE</source>
+            <translation>由较新版本的 RYTE 创建</translation>
+        </message>
+    </context>
+    <context>
         <name>AndroidPanel</name>
         <message>
             <source>Refresh</source>
@@ -1001,14 +1637,176 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
-        <name>AppRunner</name>
+        <name>ApiView</name>
         <message>
-            <source>The screen "%1" could not be opened</source>
-            <translation>无法打开界面“%1”</translation>
+            <source>OpenAPI / Swagger file</source>
+            <translation>OpenAPI / Swagger 文件</translation>
         </message>
         <message>
-            <source>Script error in %1: %2</source>
-            <translation>%1 中的脚本错误：%2</translation>
+            <source>GraphQL endpoint</source>
+            <translation>GraphQL 端点</translation>
+        </message>
+        <message>
+            <source>gRPC server (grpcurl)</source>
+            <translation>gRPC 服务器（grpcurl）</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>浏览…</translation>
+        </message>
+        <message>
+            <source>Plaintext (no TLS)</source>
+            <translation>明文（无 TLS）</translation>
+        </message>
+        <message>
+            <source>Load</source>
+            <translation>加载</translation>
+        </message>
+        <message>
+            <source>Send</source>
+            <translation>发送</translation>
+        </message>
+        <message>
+            <source>Headers (one "Name: value" a line)</source>
+            <translation>标头（每行一个“名称: 值”）</translation>
+        </message>
+        <message>
+            <source>Body</source>
+            <translation>正文</translation>
+        </message>
+        <message>
+            <source>Mock server port</source>
+            <translation>模拟服务器端口</translation>
+        </message>
+        <message>
+            <source>Start Mock Server</source>
+            <translation>启动模拟服务器</translation>
+        </message>
+        <message>
+            <source>Answer every operation of the loaded OpenAPI file with its example response, on this computer only</source>
+            <translation>用示例响应回答已加载 OpenAPI 文件的每个操作，仅限本机</translation>
+        </message>
+        <message>
+            <source>Protocol Buffers (*.proto)</source>
+            <translation>Protocol Buffers (*.proto)</translation>
+        </message>
+        <message>
+            <source>OpenAPI (*.yaml *.yml *.json)</source>
+            <translation>OpenAPI (*.yaml *.yml *.json)</translation>
+        </message>
+        <message>
+            <source>Using %1 instead of server reflection</source>
+            <translation>使用 %1 代替服务器反射</translation>
+        </message>
+        <message>
+            <source>openapi.yaml</source>
+            <translation>openapi.yaml</translation>
+        </message>
+        <message>
+            <source>A .proto file, for servers without reflection</source>
+            <translation>用于没有反射的服务器的 .proto 文件</translation>
+        </message>
+        <message>
+            <source>Could not open %1</source>
+            <translation>无法打开 %1</translation>
+        </message>
+        <message>
+            <source>Could not read the file: %1</source>
+            <translation>无法读取文件：%1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1: %n operation(s)</source>
+            <translation>
+                <numerusform>%1：%n 个操作</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Enter the GraphQL endpoint's URL</source>
+            <translation>输入 GraphQL 端点的 URL</translation>
+        </message>
+        <message>
+            <source>Asking the server for its schema…</source>
+            <translation>正在向服务器请求架构…</translation>
+        </message>
+        <message>
+            <source>No schema: %1</source>
+            <translation>无架构：%1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n operation(s)</source>
+            <translation>
+                <numerusform>%n 个操作</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>grpcurl is not installed. Install it (brew install grpcurl, or from github.com/fullstorydev/grpcurl) to call gRPC servers.</source>
+            <translation>未安装 grpcurl。要调用 gRPC 服务器，请安装它（brew install grpcurl，或从 github.com/fullstorydev/grpcurl 获取）。</translation>
+        </message>
+        <message>
+            <source>Enter the server's address, e.g. localhost:50051</source>
+            <translation>输入服务器地址，例如 localhost:50051</translation>
+        </message>
+        <message>
+            <source>Listing services…</source>
+            <translation>正在列出服务…</translation>
+        </message>
+        <message>
+            <source>grpcurl failed: %1</source>
+            <translation>grpcurl 失败：%1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n method(s)</source>
+            <translation>
+                <numerusform>%n 个方法</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Operations</source>
+            <translation>操作</translation>
+        </message>
+        <message>
+            <source>Enter a full URL, with http:// or https://</source>
+            <translation>输入带 http:// 或 https:// 的完整 URL</translation>
+        </message>
+        <message>
+            <source>Sending…</source>
+            <translation>正在发送…</translation>
+        </message>
+        <message>
+            <source>grpcurl is not installed.</source>
+            <translation>未安装 grpcurl。</translation>
+        </message>
+        <message>
+            <source>Load the server's methods first.</source>
+            <translation>请先加载服务器的方法。</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>确定</translation>
+        </message>
+        <message>
+            <source>Failed</source>
+            <translation>失败</translation>
+        </message>
+        <message>
+            <source>Load an OpenAPI file first.</source>
+            <translation>请先加载 OpenAPI 文件。</translation>
+        </message>
+        <message>
+            <source>Could not listen on port %1: %2</source>
+            <translation>无法在端口 %1 上监听：%2</translation>
+        </message>
+        <message>
+            <source>Stop Mock Server</source>
+            <translation>停止模拟服务器</translation>
+        </message>
+        <message>
+            <source>Answering at %1</source>
+            <translation>正在 %1 应答</translation>
+        </message>
+        <message>
+            <source>API Workbench</source>
+            <translation>API 工作台</translation>
         </message>
     </context>
     <context>
@@ -2467,6 +3265,105 @@ RMS：%2 dBFS
         </message>
     </context>
     <context>
+        <name>CodeMapView</name>
+        <message>
+            <source>Analyze</source>
+            <translation>分析</translation>
+        </message>
+        <message>
+            <source>Filter by name</source>
+            <translation>按名称筛选</translation>
+        </message>
+        <message>
+            <source>Classes</source>
+            <translation>类</translation>
+        </message>
+        <message>
+            <source>Calls</source>
+            <translation>调用</translation>
+        </message>
+        <message>
+            <source>File Dependencies</source>
+            <translation>文件依赖</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>函数</translation>
+        </message>
+        <message>
+            <source>Complexity</source>
+            <translation>复杂度</translation>
+        </message>
+        <message>
+            <source>Lines</source>
+            <translation>行</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>文件</translation>
+        </message>
+        <message>
+            <source>Possibly Unused</source>
+            <translation>可能未使用</translation>
+        </message>
+        <message>
+            <source>Read from the source text, so it is an estimate: functions with the same name are merged and calls made through pointers or reflection are not seen.</source>
+            <translation>根据源代码文本得出，因此是估计值：同名函数会合并，通过指针或反射进行的调用无法发现。</translation>
+        </message>
+        <message>
+            <source>Open a folder first.</source>
+            <translation>请先打开一个文件夹。</translation>
+        </message>
+        <message>
+            <source>Reading the source files…</source>
+            <translation>正在读取源文件…</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s)</source>
+            <translation>
+                <numerusform>%n 个文件</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n class(es)</source>
+            <translation>
+                <numerusform>%n 个类</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n function(s)</source>
+            <translation>
+                <numerusform>%n 个函数</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>stopped at the file limit</source>
+            <translation>已达到文件数量上限</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n classes: type part of a name in the filter to draw some of them.</source>
+            <translation>
+                <numerusform>%n 个类：在筛选框中输入名称的一部分以绘制其中一些。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>No classes found.</source>
+            <translation>未找到类。</translation>
+        </message>
+        <message>
+            <source>No functions found.</source>
+            <translation>未找到函数。</translation>
+        </message>
+        <message>
+            <source>No imports or includes between the project's files were found.</source>
+            <translation>未找到项目文件之间的导入或包含。</translation>
+        </message>
+        <message>
+            <source>Code Map</source>
+            <translation>代码地图</translation>
+        </message>
+    </context>
+    <context>
         <name>CodeRules</name>
         <message>
             <source>SQL built from strings</source>
@@ -2654,6 +3551,29 @@ RMS：%2 dBFS
         <message>
             <source>Could not save %1: %2</source>
             <translation>无法保存 %1：%2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CollabSession</name>
+        <message>
+            <source>Guest</source>
+            <translation>访客</translation>
+        </message>
+        <message>
+            <source>The host ended the session.</source>
+            <translation>主持人结束了会话。</translation>
+        </message>
+        <message>
+            <source>The session code is wrong.</source>
+            <translation>会话代码错误。</translation>
+        </message>
+        <message>
+            <source>The host runs a different version of RYTE.</source>
+            <translation>主持人使用的 RYTE 版本不同。</translation>
+        </message>
+        <message>
+            <source>The host didn't let you in.</source>
+            <translation>主持人没有允许你加入。</translation>
         </message>
     </context>
     <context>
@@ -3354,8 +4274,8 @@ Macros: %8</source>
             <translation>已关闭窗口</translation>
         </message>
         <message>
-            <source>Switch to the CODE, DEV or DESIGNER studio</source>
-            <translation>切换到 CODE、DEV 或 DESIGNER 工作室</translation>
+            <source>Switch to the CODE or DESIGNER studio</source>
+            <translation>切换到 CODE 或 DESIGNER 工作室</translation>
         </message>
         <message>
             <source>Open a folder as the workspace, or a file in an editor</source>
@@ -4107,6 +5027,290 @@ Macros: %8</source>
         </message>
     </context>
     <context>
+        <name>Coverage</name>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>无法读取 %1: %2</translation>
+        </message>
+        <message>
+            <source>%1 is not a coverage report RYTE can read (LCOV, Cobertura XML or Go coverage profile).</source>
+            <translation>%1 不是 RYTE 能读取的覆盖率报告（LCOV、Cobertura XML 或 Go 覆盖率配置文件）。</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoverageView</name>
+        <message>
+            <source>Reload</source>
+            <translation>重新加载</translation>
+        </message>
+        <message>
+            <source>Read the report again</source>
+            <translation>重新读取报告</translation>
+        </message>
+        <message>
+            <source>Show in editors</source>
+            <translation>在编辑器中显示</translation>
+        </message>
+        <message>
+            <source>Color lines that ran green and lines that never ran red in the editors</source>
+            <translation>在编辑器中把运行过的行标为绿色，从未运行的行标为红色</translation>
+        </message>
+        <message>
+            <source>Filter files</source>
+            <translation>筛选文件</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>文件</translation>
+        </message>
+        <message>
+            <source>Coverage</source>
+            <translation>覆盖率</translation>
+        </message>
+        <message>
+            <source>Covered</source>
+            <translation>已覆盖</translation>
+        </message>
+        <message>
+            <source>Lines</source>
+            <translation>行</translation>
+        </message>
+        <message>
+            <source>Files</source>
+            <translation>文件</translation>
+        </message>
+        <message>
+            <source>Output</source>
+            <translation>输出</translation>
+        </message>
+        <message>
+            <source>%1 (not found on this computer)</source>
+            <translation>%1（此计算机上没有）</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 of %2 lines covered (%3) in %n file(s)</source>
+            <translation>
+                <numerusform>%n 个文件中 %2 行有 %1 行被覆盖 (%3)</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s) not found here</source>
+            <translation>
+                <numerusform>%n 个文件在此找不到</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Could not write the tracer to a temporary folder.</source>
+            <translation>无法将跟踪器写入临时文件夹。</translation>
+        </message>
+        <message>
+            <source>Running…</source>
+            <translation>正在运行…</translation>
+        </message>
+        <message>
+            <source>Python could not be started: %1</source>
+            <translation>无法启动 Python：%1</translation>
+        </message>
+        <message>
+            <source>The run ended without a report (exit code %1).</source>
+            <translation>运行结束但没有生成报告（退出代码 %1）。</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cron</name>
+        <message>
+            <source>Bad step in "%1"</source>
+            <translation>“%1”中的步长无效</translation>
+        </message>
+        <message>
+            <source>"%1" is out of range (%2–%3)</source>
+            <translation>“%1”超出范围（%2–%3）</translation>
+        </message>
+        <message>
+            <source>A schedule has five fields: minute hour day month weekday</source>
+            <translation>计划有五个字段：分 时 日 月 星期</translation>
+        </message>
+        <message>
+            <source>When the computer starts</source>
+            <translation>计算机启动时</translation>
+        </message>
+        <message>
+            <source>Every minute</source>
+            <translation>每分钟</translation>
+        </message>
+        <message numerus="yes">
+            <source>Every %n minute(s)</source>
+            <translation>
+                <numerusform>每 %n 分钟</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>At minute %1 of every hour</source>
+            <translation>每小时的第 %1 分钟</translation>
+        </message>
+        <message numerus="yes">
+            <source>Every %n hour(s) at minute %1</source>
+            <translation>
+                <numerusform>每 %n 小时，在第 %1 分钟</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>At %1</source>
+            <translation>在 %1</translation>
+        </message>
+        <message>
+            <source>At minute %1 past hour %2</source>
+            <translation>在 %2 点的第 %1 分钟</translation>
+        </message>
+        <message>
+            <source>on day %1 of the month or on %2</source>
+            <translation>每月第 %1 天或 %2</translation>
+        </message>
+        <message>
+            <source>on day %1 of the month</source>
+            <translation>每月第 %1 天</translation>
+        </message>
+        <message>
+            <source>on %1</source>
+            <translation>在%1</translation>
+        </message>
+        <message>
+            <source>in %1</source>
+            <translation>位于 %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>CronView</name>
+        <message>
+            <source>Expression</source>
+            <translation>表达式</translation>
+        </message>
+        <message>
+            <source>This computer</source>
+            <translation>本机</translation>
+        </message>
+        <message>
+            <source>Reload</source>
+            <translation>重新加载</translation>
+        </message>
+        <message>
+            <source>Schedule</source>
+            <translation>计划</translation>
+        </message>
+        <message>
+            <source>Command</source>
+            <translation>命令</translation>
+        </message>
+        <message>
+            <source>Meaning</source>
+            <translation>含义</translation>
+        </message>
+        <message>
+            <source>Next run</source>
+            <translation>下次运行</translation>
+        </message>
+        <message>
+            <source>Add Job</source>
+            <translation>添加任务</translation>
+        </message>
+        <message>
+            <source>Remove Job</source>
+            <translation>删除任务</translation>
+        </message>
+        <message>
+            <source>Save Crontab</source>
+            <translation>保存 crontab</translation>
+        </message>
+        <message>
+            <source>crontab</source>
+            <translation>crontab</translation>
+        </message>
+        <message>
+            <source>Open Unit File…</source>
+            <translation>打开单元文件…</translation>
+        </message>
+        <message>
+            <source>Opens a timer's unit file on this computer; run systemctl daemon-reload after editing it</source>
+            <translation>在本机打开计时器的单元文件；编辑后运行 systemctl daemon-reload</translation>
+        </message>
+        <message>
+            <source>systemd timers</source>
+            <translation>systemd 计时器</translation>
+        </message>
+        <message>
+            <source>Discard the unsaved crontab changes?</source>
+            <translation>放弃未保存的 crontab 更改？</translation>
+        </message>
+        <message>
+            <source>Next: %1</source>
+            <translation>下次：%1</translation>
+        </message>
+        <message>
+            <source>Windows has no cron; use Task Scheduler. SSH hosts listed above work.</source>
+            <translation>Windows 没有 cron；请使用任务计划程序。上面列出的 SSH 主机可用。</translation>
+        </message>
+        <message>
+            <source>Reading the crontab…</source>
+            <translation>正在读取 crontab…</translation>
+        </message>
+        <message>
+            <source>Could not read the crontab: %1</source>
+            <translation>无法读取 crontab：%1</translation>
+        </message>
+        <message>
+            <source>exit code %1</source>
+            <translation>退出代码 %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n job(s)</source>
+            <translation>
+                <numerusform>%n 个任务</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Reading…</source>
+            <translation>正在读取…</translation>
+        </message>
+        <message>
+            <source>systemd is not available here (macOS and most containers have none).</source>
+            <translation>此处没有 systemd（macOS 和大多数容器都没有）。</translation>
+        </message>
+        <message>
+            <source>Fix the schedule "%1" first.</source>
+            <translation>请先修正计划“%1”。</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replace the crontab on %1 with these %n job(s)?</source>
+            <translation>
+                <numerusform>用这 %n 个任务替换 %1 上的 crontab？</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>crontab refused the change: %1</source>
+            <translation>crontab 拒绝了更改：%1</translation>
+        </message>
+        <message>
+            <source>Saved.</source>
+            <translation>已保存。</translation>
+        </message>
+        <message>
+            <source>Unit files open from this computer only; on a server, edit them in a remote terminal.</source>
+            <translation>单元文件只能在本机打开；在服务器上请用远程终端编辑。</translation>
+        </message>
+        <message>
+            <source>Timer or service name (e.g. backup.timer)</source>
+            <translation>计时器或服务名称（例如 backup.timer）</translation>
+        </message>
+        <message>
+            <source>No unit file for %1.</source>
+            <translation>%1 没有单元文件。</translation>
+        </message>
+        <message>
+            <source>Scheduled Jobs</source>
+            <translation>计划任务</translation>
+        </message>
+    </context>
+    <context>
         <name>CsvTableView</name>
         <message>
             <source>Filter rows</source>
@@ -4198,6 +5402,242 @@ Macros: %8</source>
         <message>
             <source>Debug adapter disconnected</source>
             <translation>调试适配器已断开连接</translation>
+        </message>
+    </context>
+    <context>
+        <name>DbClient</name>
+        <message>
+            <source>Cancelled</source>
+            <translation>已取消</translation>
+        </message>
+        <message>
+            <source>The mysql (or mariadb) command-line client was not found. Install MySQL or MariaDB's client tools to connect.</source>
+            <translation>找不到 mysql（或 mariadb）命令行客户端。请安装 MySQL 或 MariaDB 的客户端工具以进行连接。</translation>
+        </message>
+        <message>
+            <source>psql was not found. Install PostgreSQL's client tools (on macOS: brew install libpq) to connect.</source>
+            <translation>找不到 psql。请安装 PostgreSQL 客户端工具以进行连接（macOS：brew install libpq）。</translation>
+        </message>
+        <message>
+            <source>%1 could not be started: %2</source>
+            <translation>无法启动 %1：%2</translation>
+        </message>
+        <message>
+            <source>%1 ended with exit code %2</source>
+            <translation>%1 以退出代码 %2 结束</translation>
+        </message>
+    </context>
+    <context>
+        <name>DbView</name>
+        <message>
+            <source>New Connection…</source>
+            <translation>新建连接…</translation>
+        </message>
+        <message>
+            <source>Edit…</source>
+            <translation>编辑…</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>刷新</translation>
+        </message>
+        <message>
+            <source>Read the schema again</source>
+            <translation>重新读取架构</translation>
+        </message>
+        <message>
+            <source>Double-click a table to show its rows</source>
+            <translation>双击表以显示其行</translation>
+        </message>
+        <message>
+            <source>Ctrl+Enter runs the statement at the cursor (or the selection).</source>
+            <translation>Ctrl+Enter 运行光标处的语句（或所选内容）。</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>Run (Ctrl+Enter)</source>
+            <translation>运行 (Ctrl+Enter)</translation>
+        </message>
+        <message>
+            <source>Save Changes</source>
+            <translation>保存更改</translation>
+        </message>
+        <message>
+            <source>Revert</source>
+            <translation>还原</translation>
+        </message>
+        <message>
+            <source>Export CSV…</source>
+            <translation>导出 CSV…</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>复制</translation>
+        </message>
+        <message>
+            <source>Set to NULL</source>
+            <translation>设为 NULL</translation>
+        </message>
+        <message>
+            <source>Add a connection to a PostgreSQL or MySQL / MariaDB server with New Connection…</source>
+            <translation>使用“新建连接…”添加到 PostgreSQL 或 MySQL / MariaDB 服务器的连接</translation>
+        </message>
+        <message>
+            <source>Database: %1</source>
+            <translation>数据库：%1</translation>
+        </message>
+        <message>
+            <source>Database</source>
+            <translation>数据库</translation>
+        </message>
+        <message>
+            <source>New Database Connection</source>
+            <translation>新建数据库连接</translation>
+        </message>
+        <message>
+            <source>Edit Database Connection</source>
+            <translation>编辑数据库连接</translation>
+        </message>
+        <message>
+            <source>localhost</source>
+            <translation>localhost</translation>
+        </message>
+        <message>
+            <source>Default</source>
+            <translation>默认</translation>
+        </message>
+        <message>
+            <source>Saved in the %1 (type to change)</source>
+            <translation>已保存在 %1 中（输入以更改）</translation>
+        </message>
+        <message>
+            <source>Saved in the %1</source>
+            <translation>保存在 %1 中</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>类型</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名称</translation>
+        </message>
+        <message>
+            <source>Host</source>
+            <translation>主机</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>端口</translation>
+        </message>
+        <message>
+            <source>User</source>
+            <translation>用户</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>密码</translation>
+        </message>
+        <message>
+            <source>Its command-line client (psql or mysql) was not found; install it to connect.</source>
+            <translation>找不到其命令行客户端（psql 或 mysql）；请安装后再连接。</translation>
+        </message>
+        <message>
+            <source>Connects with %1</source>
+            <translation>使用 %1 连接</translation>
+        </message>
+        <message>
+            <source>Delete Connection</source>
+            <translation>删除连接</translation>
+        </message>
+        <message>
+            <source>Delete the connection %1? Its saved password is removed too.</source>
+            <translation>删除连接 %1？已保存的密码也会被删除。</translation>
+        </message>
+        <message>
+            <source>Could not save the password in the %1.</source>
+            <translation>无法将密码保存到 %1。</translation>
+        </message>
+        <message>
+            <source>Could not save the connections.</source>
+            <translation>无法保存连接。</translation>
+        </message>
+        <message>
+            <source>Connecting to %1…</source>
+            <translation>正在连接到 %1…</translation>
+        </message>
+        <message numerus="yes">
+            <source>Connected to %1: %n table(s)</source>
+            <translation>
+                <numerusform>已连接到 %1：%n 个表</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Unsaved Changes</source>
+            <translation>未保存的更改</translation>
+        </message>
+        <message numerus="yes">
+            <source>Discard the %n changed cell(s)?</source>
+            <translation>
+                <numerusform>放弃 %n 个已更改的单元格？</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Running…</source>
+            <translation>正在运行…</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n row(s)</source>
+            <translation>
+                <numerusform>%n 行</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>only the first %1 rows are shown</source>
+            <translation>仅显示前 %1 行</translation>
+        </message>
+        <message>
+            <source>double-click a cell to edit it</source>
+            <translation>双击单元格进行编辑</translation>
+        </message>
+        <message>
+            <source>read-only: the table has no primary key</source>
+            <translation>只读：该表没有主键</translation>
+        </message>
+        <message>
+            <source>Saving…</source>
+            <translation>正在保存…</translation>
+        </message>
+        <message>
+            <source>Nothing was saved: %1</source>
+            <translation>未保存任何内容：%1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved %n row(s)</source>
+            <translation>
+                <numerusform>已保存 %n 行</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Export CSV</source>
+            <translation>导出 CSV</translation>
+        </message>
+        <message>
+            <source>CSV files (*.csv)</source>
+            <translation>CSV 文件 (*.csv)</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>无法写入 %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Exported %n row(s) to %1</source>
+            <translation>
+                <numerusform>已将 %n 行导出到 %1</numerusform>
+            </translation>
         </message>
     </context>
     <context>
@@ -4451,6 +5891,13 @@ Macros: %8</source>
         </message>
     </context>
     <context>
+        <name>Decompiler</name>
+        <message>
+            <source>Not applied (%1): %2</source>
+            <translation>未应用 (%1)：%2</translation>
+        </message>
+    </context>
+    <context>
         <name>DependencyReport</name>
         <message>
             <source>Critical</source>
@@ -4570,6 +6017,21 @@ Macros: %8</source>
         </message>
     </context>
     <context>
+        <name>DevContainer</name>
+        <message>
+            <source>%1 is not valid JSON: %2</source>
+            <translation>%1 不是有效的 JSON：%2</translation>
+        </message>
+        <message>
+            <source>Dev containers that use Docker Compose (dockerComposeFile) are not supported yet.</source>
+            <translation>尚不支持使用 Docker Compose 的开发容器（dockerComposeFile）。</translation>
+        </message>
+        <message>
+            <source>%1 names neither an image nor a Dockerfile.</source>
+            <translation>%1 既未指定镜像，也未指定 Dockerfile。</translation>
+        </message>
+    </context>
+    <context>
         <name>DiffView</name>
         <message>
             <source>Previous Change (Shift+F7)</source>
@@ -4584,6 +6046,10 @@ Macros: %8</source>
             <translation>打开文件</translation>
         </message>
         <message>
+            <source>Revert This Change</source>
+            <translation>还原此更改</translation>
+        </message>
+        <message>
             <source>Ignore Whitespace Changes</source>
             <translation>忽略空白更改</translation>
         </message>
@@ -4594,6 +6060,150 @@ Macros: %8</source>
         <message>
             <source>%1 change(s)  +%2 −%3</source>
             <translation>%1 处更改  +%2 −%3</translation>
+        </message>
+    </context>
+    <context>
+        <name>Docker</name>
+        <message>
+            <source>The docker command was not found. Install Docker Desktop, OrbStack, Colima or the Docker CLI.</source>
+            <translation>找不到 docker 命令。请安装 Docker Desktop、OrbStack、Colima 或 Docker CLI。</translation>
+        </message>
+    </context>
+    <context>
+        <name>DockerView</name>
+        <message>
+            <source>Refresh</source>
+            <translation>刷新</translation>
+        </message>
+        <message>
+            <source>Compose Up</source>
+            <translation>Compose 启动</translation>
+        </message>
+        <message>
+            <source>Compose Down</source>
+            <translation>Compose 停止</translation>
+        </message>
+        <message>
+            <source>No compose.yaml or docker-compose.yml in the workspace folder</source>
+            <translation>工作区文件夹中没有 compose.yaml 或 docker-compose.yml</translation>
+        </message>
+        <message>
+            <source>docker compose with %1</source>
+            <translation>使用 %1 运行 docker compose</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>开始</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>重启</translation>
+        </message>
+        <message>
+            <source>Logs</source>
+            <translation>日志</translation>
+        </message>
+        <message>
+            <source>Follow the container's log in a terminal</source>
+            <translation>在终端中跟踪容器日志</translation>
+        </message>
+        <message>
+            <source>Shell</source>
+            <translation>Shell</translation>
+        </message>
+        <message>
+            <source>Open a shell inside the container in a terminal</source>
+            <translation>在终端中打开容器内的 shell</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>移除</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名称</translation>
+        </message>
+        <message>
+            <source>Image</source>
+            <translation>图片</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>状态</translation>
+        </message>
+        <message>
+            <source>Ports</source>
+            <translation>端口</translation>
+        </message>
+        <message>
+            <source>Containers</source>
+            <translation>容器</translation>
+        </message>
+        <message>
+            <source>ID</source>
+            <translation>ID</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>大小</translation>
+        </message>
+        <message>
+            <source>Created</source>
+            <translation>已创建</translation>
+        </message>
+        <message>
+            <source>Images</source>
+            <translation>镜像</translation>
+        </message>
+        <message>
+            <source>Logs: %1</source>
+            <translation>日志：%1</translation>
+        </message>
+        <message>
+            <source>Shell: %1</source>
+            <translation>Shell：%1</translation>
+        </message>
+        <message>
+            <source>The docker command was not found. Install Docker Desktop, OrbStack, Colima or the Docker CLI.</source>
+            <translation>找不到 docker 命令。请安装 Docker Desktop、OrbStack、Colima 或 Docker CLI。</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n container(s), %1 running</source>
+            <translation>
+                <numerusform>%n 个容器，%1 个正在运行</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Remove %1? Running containers are stopped first; their data outside volumes is lost.</source>
+            <translation>删除 %1？正在运行的容器会先停止；卷之外的数据将丢失。</translation>
+        </message>
+        <message>
+            <source>Remove %1? Their data outside volumes is lost.</source>
+            <translation>删除 %1？卷之外的数据将丢失。</translation>
+        </message>
+        <message>
+            <source>Remove Containers</source>
+            <translation>删除容器</translation>
+        </message>
+        <message>
+            <source>docker %1 %2…</source>
+            <translation>docker %1 %2…</translation>
+        </message>
+        <message>
+            <source>Remove Images</source>
+            <translation>删除镜像</translation>
+        </message>
+        <message>
+            <source>Remove the images %1?</source>
+            <translation>删除镜像 %1？</translation>
+        </message>
+        <message>
+            <source>Docker</source>
+            <translation>Docker</translation>
         </message>
     </context>
     <context>
@@ -5564,6 +7174,83 @@ Macros: %8</source>
         </message>
     </context>
     <context>
+        <name>Emulator</name>
+        <message>
+            <source>reading %1: no memory there</source>
+            <translation>读取 %1:此处没有内存</translation>
+        </message>
+        <message>
+            <source>writing %1: no memory there</source>
+            <translation>写入 %1:此处没有内存</translation>
+        </message>
+        <message>
+            <source>register %1 isn't emulated</source>
+            <translation>不仿真寄存器 %1</translation>
+        </message>
+        <message>
+            <source>%1 isn't emulated</source>
+            <translation>不仿真 %1</translation>
+        </message>
+        <message>
+            <source>skipped %1 (returns 0)</source>
+            <translation>跳过 %1(返回 0)</translation>
+        </message>
+        <message>
+            <source>operand not understood</source>
+            <translation>无法理解的操作数</translation>
+        </message>
+        <message>
+            <source>division by zero</source>
+            <translation>除以零</translation>
+        </message>
+        <message>
+            <source>128-bit division isn't emulated</source>
+            <translation>不仿真 128 位除法</translation>
+        </message>
+        <message>
+            <source>a string instruction over %1 bytes</source>
+            <translation>超过 %1 字节的字符串指令</translation>
+        </message>
+        <message numerus="yes">
+            <source>… %n more write(s)</source>
+            <translation>
+                <numerusform>… 另有 %n 次写入</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>%1: the program would leave its own code here</source>
+            <translation>%1:程序会在此离开自身代码</translation>
+        </message>
+        <message>
+            <source>system register read as %1</source>
+            <translation>系统寄存器读作 %1</translation>
+        </message>
+        <message>
+            <source>The function returned.</source>
+            <translation>函数已返回。</translation>
+        </message>
+        <message>
+            <source>Emulation needs x86-64 or ARM64 code.</source>
+            <translation>仿真需要 x86-64 或 ARM64 代码。</translation>
+        </message>
+        <message>
+            <source>%1: not an instruction</source>
+            <translation>%1:不是指令</translation>
+        </message>
+        <message>
+            <source>%1: no code there</source>
+            <translation>%1:此处没有代码</translation>
+        </message>
+        <message>
+            <source>returned %1</source>
+            <translation>返回 %1</translation>
+        </message>
+        <message>
+            <source>RYTE was built without the disassembler.</source>
+            <translation>RYTE 构建时未包含反汇编器。</translation>
+        </message>
+    </context>
+    <context>
         <name>ExplorerFilter</name>
         <message>
             <source>Move Files</source>
@@ -6339,7 +8026,7 @@ Macros: %8</source>
         </message>
         <message>
             <source>%1 is not valid JSON: %2</source>
-            <translation>%1 不是有效的 JSON: %2</translation>
+            <translation>%1 不是有效的 JSON：%2</translation>
         </message>
         <message>
             <source>package.json has no "engines" field, so it is not an extension.</source>
@@ -6587,24 +8274,12 @@ A program can change files and settings on this computer. Run only programs you 
             <translation>RYTE 项目</translation>
         </message>
         <message>
-            <source>RYTE UI Design</source>
-            <translation>RYTE UI 设计</translation>
-        </message>
-        <message>
-            <source>RYTE Flow</source>
-            <translation>RYTE 流程</translation>
-        </message>
-        <message>
             <source>Pixel Studio Picture</source>
             <translation>像素工作室图片</translation>
         </message>
         <message>
             <source>RYTE Project Pack</source>
             <translation>RYTE 项目包</translation>
-        </message>
-        <message>
-            <source>RYTE Game Scene</source>
-            <translation>RYTE 游戏场景</translation>
         </message>
         <message>
             <source>RYTE Video Project</source>
@@ -6813,228 +8488,24 @@ A program can change files and settings on this computer. Run only programs you 
         </message>
     </context>
     <context>
-        <name>FlowEditor</name>
-        <message>
-            <source>Start</source>
-            <translation>开始</translation>
-        </message>
-        <message>
-            <source>Print</source>
-            <translation>打印</translation>
-        </message>
-        <message>
-            <source>Set Variable</source>
-            <translation>设置变量</translation>
-        </message>
-        <message>
-            <source>If</source>
-            <translation>if</translation>
-        </message>
-        <message>
-            <source>While</source>
-            <translation>循环</translation>
-        </message>
-        <message>
-            <source>End</source>
-            <translation>结束</translation>
-        </message>
-        <message>
-            <source>then</source>
-            <translation>那么</translation>
-        </message>
-        <message>
-            <source>else</source>
-            <translation>否则</translation>
-        </message>
-        <message>
-            <source>loop</source>
-            <translation>循环</translation>
-        </message>
-        <message>
-            <source>done</source>
-            <translation>完成</translation>
-        </message>
-        <message>
-            <source>Add a step; drag from a dot at its bottom to the step that follows</source>
-            <translation>添加步骤；从其底部的圆点拖到下一步进行连接</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>删除</translation>
-        </message>
-        <message>
-            <source>Delete the selected step or arrow (Delete)</source>
-            <translation>删除所选步骤或箭头（Delete）</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>撤销</translation>
-        </message>
-        <message>
-            <source>Undo (Ctrl+Z)</source>
-            <translation>撤销 (Ctrl+Z)</translation>
-        </message>
-        <message>
-            <source>Redo</source>
-            <translation>重做</translation>
-        </message>
-        <message>
-            <source>Redo (Ctrl+Shift+Z)</source>
-            <translation>重做 (Ctrl+Shift+Z)</translation>
-        </message>
-        <message>
-            <source>Run the program to the end or to a breakpoint (F5)</source>
-            <translation>运行程序到结束或断点（F5）</translation>
-        </message>
-        <message>
-            <source>Step</source>
-            <translation>步骤</translation>
-        </message>
-        <message>
-            <source>Run one step (F10)</source>
-            <translation>执行一步（F10）</translation>
-        </message>
-        <message>
-            <source>Stop</source>
-            <translation>停止</translation>
-        </message>
-        <message>
-            <source>Stop and start over (Shift+F5)</source>
-            <translation>停止并从头开始（Shift+F5）</translation>
-        </message>
-        <message>
-            <source>Breakpoint</source>
-            <translation>断点</translation>
-        </message>
-        <message>
-            <source>Stop before the selected step (F9)</source>
-            <translation>在所选步骤前停止（F9）</translation>
-        </message>
-        <message>
-            <source>Export Python…</source>
-            <translation>导出 Python…</translation>
-        </message>
-        <message>
-            <source>Save the program as a Python script</source>
-            <translation>将程序保存为 Python 脚本</translation>
-        </message>
-        <message>
-            <source>Blocks</source>
-            <translation>块</translation>
-        </message>
-        <message>
-            <source>Variable</source>
-            <translation>变量</translation>
-        </message>
-        <message>
-            <source>Value</source>
-            <translation>值</translation>
-        </message>
-        <message>
-            <source>What the program prints appears here.</source>
-            <translation>程序打印的内容显示在这里。</translation>
-        </message>
-        <message>
-            <source>Run</source>
-            <translation>运行</translation>
-        </message>
-        <message>
-            <source>Untitled Flow</source>
-            <translation>未命名流程</translation>
-        </message>
-        <message>
-            <source>Select and press Delete to remove this arrow</source>
-            <translation>选中后按 Delete 删除此箭头</translation>
-        </message>
-        <message>
-            <source>Select a step to edit it.</source>
-            <translation>选择一个步骤进行编辑。</translation>
-        </message>
-        <message>
-            <source>a name, like total</source>
-            <translation>名称，例如 total</translation>
-        </message>
-        <message>
-            <source>an expression, like x + 1 or 'Hello ' + name</source>
-            <translation>表达式，例如 x + 1 或 'Hello ' + name</translation>
-        </message>
-        <message>
-            <source>Condition</source>
-            <translation>条件</translation>
-        </message>
-        <message>
-            <source>The program starts here.</source>
-            <translation>程序从这里开始。</translation>
-        </message>
-        <message>
-            <source>The program stops here.</source>
-            <translation>程序在这里结束。</translation>
-        </message>
-        <message>
-            <source>Expressions are Python: numbers, 'text', True/False, variables, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</source>
-            <translation>表达式使用 Python：数字、'text'、True/False、变量、+ - * / // %、== != &lt; &lt;= &gt; &gt;=、and/or/not、len() str() int() float() round() abs() min() max()。</translation>
-        </message>
-        <message>
-            <source>This flow has no block shape: %1</source>
-            <translation>此流程无法表示为积木：%1</translation>
-        </message>
-        <message>
-            <source>Add steps after Start to build the program.</source>
-            <translation>在“开始”之后添加步骤来构建程序。</translation>
-        </message>
-        <message>
-            <source>Error: %1</source>
-            <translation>错误: %1</translation>
-        </message>
+        <name>FlameGraph</name>
         <message numerus="yes">
-            <source>Stopped by an error after %n step(s)</source>
+            <source>all (%n sample(s))</source>
             <translation>
-                <numerusform>执行 %n 步后因错误停止</numerusform>
-            </translation>
-        </message>
-        <message numerus="yes">
-            <source>Finished in %n step(s)</source>
-            <translation>
-                <numerusform>用 %n 步完成</numerusform>
-            </translation>
-        </message>
-        <message numerus="yes">
-            <source>Paused before the highlighted step (%n step(s) so far)</source>
-            <translation>
-                <numerusform>在高亮的步骤前暂停（已执行 %n 步）</numerusform>
+                <numerusform>全部（%n 个样本）</numerusform>
             </translation>
         </message>
         <message>
-            <source>Flow</source>
-            <translation>流程</translation>
+            <source>in %1</source>
+            <translation>位于 %1</translation>
         </message>
         <message>
-            <source>Could not open %1: %2</source>
-            <translation>无法打开 %1：%2</translation>
+            <source>Total: %1 samples (%2)</source>
+            <translation>总计：%1 个样本 (%2)</translation>
         </message>
         <message>
-            <source>Save Flow</source>
-            <translation>保存流程</translation>
-        </message>
-        <message>
-            <source>RYTE Flow (*.ryflow)</source>
-            <translation>RYTE 流程 (*.ryflow)</translation>
-        </message>
-        <message>
-            <source>Could not save %1: %2</source>
-            <translation>无法保存 %1：%2</translation>
-        </message>
-        <message>
-            <source>Export Python</source>
-            <translation>导出 Python</translation>
-        </message>
-        <message>
-            <source>This flow can't be written as Python: %1</source>
-            <translation>此流程无法写成 Python：%1</translation>
-        </message>
-        <message>
-            <source>Python script (*.py)</source>
-            <translation>Python 脚本 (*.py)</translation>
+            <source>Self: %1 samples (%2)</source>
+            <translation>自身：%1 个样本 (%2)</translation>
         </message>
     </context>
     <context>
@@ -7297,40 +8768,9 @@ A program can change files and settings on this computer. Run only programs you 
             <source>Analysis stopped at the instruction limit</source>
             <translation>分析在指令上限处停止</translation>
         </message>
-    </context>
-    <context>
-        <name>GameRuntime</name>
         <message>
-            <source>The scene is not valid JSON</source>
-            <translation>场景不是有效的 JSON</translation>
-        </message>
-        <message>
-            <source>The game engine runtime is missing from this build</source>
-            <translation>此版本缺少游戏引擎运行时</translation>
-        </message>
-        <message>
-            <source>This build of RYTE has no JavaScript engine (Qt QML), so games cannot run</source>
-            <translation>此 RYTE 版本没有 JavaScript 引擎 (Qt QML)，无法运行游戏</translation>
-        </message>
-        <message>
-            <source>No sound "%1"</source>
-            <translation>没有声音“%1”</translation>
-        </message>
-        <message>
-            <source>Music "%1": %2</source>
-            <translation>音乐“%1”：%2</translation>
-        </message>
-        <message>
-            <source>Playing music "%1"</source>
-            <translation>正在播放音乐“%1”</translation>
-        </message>
-        <message>
-            <source>The saved game is larger than 1 MB and was not saved</source>
-            <translation>存档大于 1 MB，未保存</translation>
-        </message>
-        <message>
-            <source>Could not save the game: %1</source>
-            <translation>无法保存游戏：%1</translation>
+            <source>F: library function, recognized by a signature</source>
+            <translation>F: 通过签名识别的库函数</translation>
         </message>
     </context>
     <context>
@@ -8621,6 +10061,14 @@ Decimal: %3</source>
             <translation>正在安装…</translation>
         </message>
         <message>
+            <source>not available on %1</source>
+            <translation>在 %1 上不可用</translation>
+        </message>
+        <message>
+            <source>%1 is not installed on %2</source>
+            <translation>%2 上未安装 %1</translation>
+        </message>
+        <message>
             <source>Installing %1 language server…</source>
             <translation>正在安装 %1 语言服务器…</translation>
         </message>
@@ -8674,6 +10122,91 @@ Decimal: %3</source>
         <message>
             <source>Extensions</source>
             <translation>扩展</translation>
+        </message>
+    </context>
+    <context>
+        <name>LoadTestView</name>
+        <message>
+            <source>Requests per second</source>
+            <translation>每秒请求数</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>开始</translation>
+        </message>
+        <message>
+            <source>Users send at the same time; each sends the next request when its answer arrives</source>
+            <translation>同时发送请求的用户数；每个用户收到响应后发送下一个请求</translation>
+        </message>
+        <message>
+            <source> s</source>
+            <translation> 秒</translation>
+        </message>
+        <message>
+            <source>Concurrent users</source>
+            <translation>并发用户</translation>
+        </message>
+        <message>
+            <source>Duration</source>
+            <translation>时长</translation>
+        </message>
+        <message>
+            <source>Headers</source>
+            <translation>标头</translation>
+        </message>
+        <message>
+            <source>Body</source>
+            <translation>正文</translation>
+        </message>
+        <message>
+            <source>Only test servers you run or have permission to test. A load test against someone else's server can look like an attack.</source>
+            <translation>只测试你运行或获准测试的服务器。对他人服务器进行负载测试可能看起来像攻击。</translation>
+        </message>
+        <message>
+            <source>Enter a full URL, with http:// or https://</source>
+            <translation>输入带 http:// 或 https:// 的完整 URL</translation>
+        </message>
+        <message>
+            <source>Load Test</source>
+            <translation>负载测试</translation>
+        </message>
+        <message>
+            <source>%1 is not on this computer or your local network. Send up to %2 requests at a time to it for %3 seconds?
+
+Only do this for servers you run or may test.</source>
+            <translation>%1 不在本机或本地网络上。要在 %3 秒内每次向它发送最多 %2 个请求吗？
+
+只对你运行或可以测试的服务器这样做。</translation>
+        </message>
+        <message>
+            <source>Starting…</source>
+            <translation>正在启动…</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>%1 s · %2 requests/s · %3 ms average · %4 requests · %5 errors</source>
+            <translation>%1 秒 · %2 请求/秒 · 平均 %3 毫秒 · %4 个请求 · %5 个错误</translation>
+        </message>
+        <message>
+            <source>no answer</source>
+            <translation>无响应</translation>
+        </message>
+        <message>
+            <source>%1 requests in %2 s (%3 per second), %4 errors (%5%).
+Response time: median %6 ms, 90% %7 ms, 99% %8 ms, slowest %9 ms.</source>
+            <translation>%2 秒内 %1 个请求（每秒 %3 个），%4 个错误（%5%）。
+响应时间：中位数 %6 毫秒，90% %7 毫秒，99% %8 毫秒，最慢 %9 毫秒。</translation>
+        </message>
+        <message>
+            <source>Status codes: %1</source>
+            <translation>状态码：%1</translation>
+        </message>
+        <message>
+            <source>First error: %1</source>
+            <translation>第一个错误：%1</translation>
         </message>
     </context>
     <context>
@@ -9726,6 +11259,10 @@ It stays on this computer, readable only by your account; older parts are archiv
             <translation>设置</translation>
         </message>
         <message>
+            <source>Development Tools</source>
+            <translation>开发工具</translation>
+        </message>
+        <message>
             <source>Terminal</source>
             <translation>终端</translation>
         </message>
@@ -9770,12 +11307,134 @@ It stays on this computer, readable only by your account; older parts are archiv
             <translation>RYTE 启动器：设置、主题、命令、打开的编辑器、网页 (Ctrl+Alt+Shift+T)</translation>
         </message>
         <message>
+            <source>Open the folder to share first.</source>
+            <translation>请先打开要共享的文件夹。</translation>
+        </message>
+        <message>
+            <source>A co-editing session is already running. Leave it first.</source>
+            <translation>协同编辑会话已在运行。请先离开。</translation>
+        </message>
+        <message>
+            <source>Host a Co-editing Session</source>
+            <translation>主持协同编辑会话</translation>
+        </message>
+        <message>
+            <source>Your name</source>
+            <translation>你的名字</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>端口</translation>
+        </message>
+        <message>
+            <source>Others on your network join with this computer's address and the session code, and you let each one in. They can open and edit any file in %1 and see your cursor. The connection is not encrypted: over the internet, use an SSH tunnel or a VPN.</source>
+            <translation>同一网络中的人用本机地址和会话代码加入,由你逐个允许。他们可以打开并编辑 %1 中的任何文件,并看到你的光标。连接未加密:通过互联网时请使用 SSH 隧道或 VPN。</translation>
+        </message>
+        <message>
+            <source>Start Hosting</source>
+            <translation>开始主持</translation>
+        </message>
+        <message>
+            <source>Could not start hosting: %1</source>
+            <translation>无法开始主持:%1</translation>
+        </message>
+        <message>
+            <source>Co-editing</source>
+            <translation>协同编辑</translation>
+        </message>
+        <message>
+            <source>%1 (%2) wants to join and edit the files in this folder. Let them in?</source>
+            <translation>%1 (%2) 想加入并编辑此文件夹中的文件。允许吗?</translation>
+        </message>
+        <message>
+            <source>%1 joined</source>
+            <translation>%1 已加入</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>%1 已离开</translation>
+        </message>
+        <message>
+            <source>Join my RYTE co-editing session: address %1:%2, code %3</source>
+            <translation>加入我的 RYTE 协同编辑会话:地址 %1:%2,代码 %3</translation>
+        </message>
+        <message>
+            <source>Co-editing Session Started</source>
+            <translation>协同编辑会话已开始</translation>
+        </message>
+        <message>
+            <source>Address: %1
+Port: %2
+Code: %3</source>
+            <translation>地址:%1
+端口:%2
+代码:%3</translation>
+        </message>
+        <message>
+            <source>Send the address and the code to the people you want to edit with (Collaborate: Join a Session…).</source>
+            <translation>把地址和代码发给要一起编辑的人(协同编辑:加入会话…)。</translation>
+        </message>
+        <message>
+            <source>Copy Invitation</source>
+            <translation>复制邀请</translation>
+        </message>
+        <message>
+            <source>Join a Co-editing Session</source>
+            <translation>加入协同编辑会话</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>地址</translation>
+        </message>
+        <message>
             <source>Code</source>
             <translation>代码</translation>
         </message>
         <message>
-            <source>Dev</source>
-            <translation>Dev</translation>
+            <source>Join</source>
+            <translation>连接</translation>
+        </message>
+        <message>
+            <source>The address needs a port, like 192.168.0.12:%1</source>
+            <translation>地址需要端口,例如 192.168.0.12:%1</translation>
+        </message>
+        <message>
+            <source>Could not join: %1</source>
+            <translation>无法加入:%1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Joined. %n file(s) open on the host; Collaborate: Open a Shared File… opens others.</source>
+            <translation>
+                <numerusform>已加入。主持人打开了 %n 个文件;其他文件用“协同编辑:打开共享文件…”打开。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Open a Shared File</source>
+            <translation>打开共享文件</translation>
+        </message>
+        <message>
+            <source>File on the host:</source>
+            <translation>主持人的文件:</translation>
+        </message>
+        <message>
+            <source>Connecting to %1:%2…</source>
+            <translation>正在连接 %1:%2…</translation>
+        </message>
+        <message>
+            <source>Join a co-editing session first (Collaborate: Join a Session…).</source>
+            <translation>请先加入协同编辑会话(协同编辑:加入会话…)。</translation>
+        </message>
+        <message>
+            <source>No co-editing session is running.</source>
+            <translation>没有正在运行的协同编辑会话。</translation>
+        </message>
+        <message>
+            <source>Stopped hosting.</source>
+            <translation>已停止主持。</translation>
+        </message>
+        <message>
+            <source>Left the session. The files you had open stay as copies.</source>
+            <translation>已离开会话。打开的文件保留为副本。</translation>
         </message>
         <message>
             <source>Designer</source>
@@ -10650,6 +12309,26 @@ It stays on this computer, readable only by your account; older parts are archiv
             <translation>运行当前文件</translation>
         </message>
         <message>
+            <source>Profile Current Python File</source>
+            <translation>分析当前 Python 文件</translation>
+        </message>
+        <message>
+            <source>Profile Program…</source>
+            <translation>分析程序…</translation>
+        </message>
+        <message>
+            <source>Coverage: Load Report…</source>
+            <translation>覆盖率：加载报告…</translation>
+        </message>
+        <message>
+            <source>Coverage: Run Current Python File</source>
+            <translation>覆盖率：运行当前 Python 文件</translation>
+        </message>
+        <message>
+            <source>Coverage: Run Python Tests (pytest)</source>
+            <translation>覆盖率：运行 Python 测试 (pytest)</translation>
+        </message>
+        <message>
             <source>Package Program as App or Installer…</source>
             <translation>将程序打包为应用或安装程序…</translation>
         </message>
@@ -10660,6 +12339,10 @@ It stays on this computer, readable only by your account; older parts are archiv
         <message>
             <source>Java: Show Dependency Tree</source>
             <translation>Java：显示依赖树</translation>
+        </message>
+        <message>
+            <source>Developer Tools Guide</source>
+            <translation type="unfinished" />
         </message>
         <message>
             <source>Shell Command: Install 'ryte' Command in PATH</source>
@@ -10836,6 +12519,10 @@ It stays on this computer, readable only by your account; older parts are archiv
         <message>
             <source>AI features are turned off in Settings › AI.</source>
             <translation>AI 功能已在 设置 › AI 中关闭。</translation>
+        </message>
+        <message>
+            <source>AI: Open Agent Workspace</source>
+            <translation type="unfinished" />
         </message>
         <message>
             <source>AI: Open Chat</source>
@@ -11658,6 +13345,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>preLaunchTask "%1" failed (exit code %2); debugging was not started</source>
             <translation>preLaunchTask“%1”失败 (退出代码 %2)；未开始调试</translation>
+        </message>
+        <message>
+            <source>Could not send the changes to the server before running: %1</source>
+            <translation>运行前无法将更改发送到服务器：%1</translation>
         </message>
         <message>
             <source>Looking for Python interpreters…</source>
@@ -13250,6 +14941,38 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>请先打开 Git 仓库文件夹。</translation>
         </message>
         <message>
+            <source>Jupyter Notebook…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Profiler</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Code Coverage</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Dev Containers</source>
+            <translation>开发容器</translation>
+        </message>
+        <message>
+            <source>Remote Development (SSH)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Real-time Collaboration</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reversing Emulator</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Packet Analyzer…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
             <source>T&amp;ools</source>
             <translation>工具(&amp;O)</translation>
         </message>
@@ -13260,6 +14983,46 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Remote Machines</source>
             <translation>远程计算机</translation>
+        </message>
+        <message>
+            <source>Database: Open Database Client</source>
+            <translation>数据库：打开数据库客户端</translation>
+        </message>
+        <message>
+            <source>Docker: Open Containers and Images</source>
+            <translation>Docker：打开容器和镜像</translation>
+        </message>
+        <message>
+            <source>Dev Container: Reopen in Container</source>
+            <translation>Dev Container：在容器中重新打开</translation>
+        </message>
+        <message>
+            <source>Dev Container: Rebuild Container</source>
+            <translation>Dev Container：重新构建容器</translation>
+        </message>
+        <message>
+            <source>Dev Container: Reopen Locally</source>
+            <translation>Dev Container：在本地重新打开</translation>
+        </message>
+        <message>
+            <source>Dev Container: Open Terminal in Container</source>
+            <translation>Dev Container：在容器中打开终端</translation>
+        </message>
+        <message>
+            <source>Collaborate: Host a Session…</source>
+            <translation>协同编辑:主持会话…</translation>
+        </message>
+        <message>
+            <source>Collaborate: Join a Session…</source>
+            <translation>协同编辑:加入会话…</translation>
+        </message>
+        <message>
+            <source>Collaborate: Open a Shared File…</source>
+            <translation>协同编辑:打开共享文件…</translation>
+        </message>
+        <message>
+            <source>Collaborate: Leave Session</source>
+            <translation>协同编辑:离开会话</translation>
         </message>
         <message>
             <source>Editing</source>
@@ -15596,6 +17359,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>逆向：反编译 JAR 或类…</translation>
         </message>
         <message>
+            <source>Reverse: Emulate from Here</source>
+            <translation>逆向:从此处仿真</translation>
+        </message>
+        <message>
             <source>HTTP Client</source>
             <translation>HTTP 客户端</translation>
         </message>
@@ -16136,6 +17903,18 @@ Resolve the conflicts and stage the files, then continue.</source>
             <translation>远程：SSH、SFTP 和 FTP 主机…</translation>
         </message>
         <message>
+            <source>Remote: Open Remote Folder over SSH…</source>
+            <translation>远程：通过 SSH 打开远程文件夹…</translation>
+        </message>
+        <message>
+            <source>Remote: Sync Remote Folder Now</source>
+            <translation>远程：立即同步远程文件夹</translation>
+        </message>
+        <message>
+            <source>Remote: Open Terminal in Remote Folder</source>
+            <translation>远程：在远程文件夹中打开终端</translation>
+        </message>
+        <message>
             <source>Remote: Generate SSH Key…</source>
             <translation>远程：生成 SSH 密钥…</translation>
         </message>
@@ -16218,6 +17997,26 @@ Resolve the conflicts and stage the files, then continue.</source>
         <message>
             <source>Browse…</source>
             <translation>浏览…</translation>
+        </message>
+        <message>
+            <source>Load Coverage Report</source>
+            <translation>加载覆盖率报告</translation>
+        </message>
+        <message>
+            <source>Reports found in the workspace (newest first):</source>
+            <translation>在工作区中找到的报告（最新在前）：</translation>
+        </message>
+        <message>
+            <source>Coverage reports (*.info *.lcov *.xml *.out);;All files (*)</source>
+            <translation>覆盖率报告 (*.info *.lcov *.xml *.out);;所有文件 (*)</translation>
+        </message>
+        <message>
+            <source>Open a Python file (.py) to run it with coverage.</source>
+            <translation>请打开要测量覆盖率的 Python 文件 (.py)。</translation>
+        </message>
+        <message>
+            <source>Open the project folder to run its tests with coverage.</source>
+            <translation>请打开项目文件夹以运行带覆盖率的测试。</translation>
         </message>
         <message>
             <source>Choose a File</source>
@@ -17142,14 +18941,6 @@ Max: %4</source>
             <translation>Ctrl+Alt+1</translation>
         </message>
         <message>
-            <source>Studio: Dev Studio</source>
-            <translation>Studio: Dev Studio</translation>
-        </message>
-        <message>
-            <source>Ctrl+Alt+2</source>
-            <translation>Ctrl+Alt+2</translation>
-        </message>
-        <message>
             <source>Studio: Designer Studio</source>
             <translation>Studio: Designer Studio</translation>
         </message>
@@ -17166,10 +18957,6 @@ Max: %4</source>
             <translation>Code Studio</translation>
         </message>
         <message>
-            <source>Dev Studio</source>
-            <translation>Dev Studio</translation>
-        </message>
-        <message>
             <source>Designer Studio</source>
             <translation>Designer Studio</translation>
         </message>
@@ -17182,52 +18969,8 @@ Max: %4</source>
             <translation>在此旁边显示：</translation>
         </message>
         <message>
-            <source>Studio: Open Dev Studio in New Window</source>
-            <translation>工作室：在新窗口中打开 Dev Studio</translation>
-        </message>
-        <message>
             <source>Studio: Open Designer Studio in New Window</source>
             <translation>工作室：在新窗口中打开 Designer Studio</translation>
-        </message>
-        <message>
-            <source>Dev Studio: New UI Design</source>
-            <translation>Dev Studio：新建 UI 设计</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Open UI Design…</source>
-            <translation>Dev Studio：打开 UI 设计…</translation>
-        </message>
-        <message>
-            <source>Open UI Design</source>
-            <translation>打开 UI 设计</translation>
-        </message>
-        <message>
-            <source>RYTE UI (*.ryui)</source>
-            <translation>RYTE UI (*.ryui)</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Export QML…</source>
-            <translation>Dev Studio：导出 QML…</translation>
-        </message>
-        <message>
-            <source>Open a UI design first</source>
-            <translation>请先打开 UI 设计</translation>
-        </message>
-        <message>
-            <source>Dev Studio: New Flow</source>
-            <translation>Dev Studio：新建流程</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Export Flow as Python…</source>
-            <translation>Dev Studio：将流程导出为 Python…</translation>
-        </message>
-        <message>
-            <source>Open a flow first</source>
-            <translation>请先打开流程</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Export React…</source>
-            <translation>Dev Studio：导出 React…</translation>
         </message>
         <message>
             <source>Designer Studio: New Vector Drawing</source>
@@ -17236,14 +18979,6 @@ Max: %4</source>
         <message>
             <source>Drawing</source>
             <translation>绘图</translation>
-        </message>
-        <message>
-            <source>Dev Studio: New Game Scene</source>
-            <translation>Dev Studio：新建游戏场景</translation>
-        </message>
-        <message>
-            <source>Level</source>
-            <translation>电平</translation>
         </message>
         <message>
             <source>Designer Studio: Edit SVG in Vector Editor…</source>
@@ -17470,40 +19205,8 @@ Max: %4</source>
             <translation>视频和声音 (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.m4a)</translation>
         </message>
         <message>
-            <source>Dev Studio: New Game Scene…</source>
-            <translation>Dev Studio：新建游戏场景…</translation>
-        </message>
-        <message>
-            <source>New Game Scene</source>
-            <translation>新建游戏场景</translation>
-        </message>
-        <message>
-            <source>Level.ryscene</source>
-            <translation>关卡.ryscene</translation>
-        </message>
-        <message>
-            <source>RYTE game scene (*.ryscene)</source>
-            <translation>RYTE 游戏场景 (*.ryscene)</translation>
-        </message>
-        <message>
             <source>Studio: Run Extension Tool…</source>
             <translation>工作室：运行扩展工具…</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Run App</source>
-            <translation>Dev Studio：运行应用</translation>
-        </message>
-        <message>
-            <source>Dev Studio: App Window Settings…</source>
-            <translation>Dev Studio：应用窗口设置…</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Edit App Script…</source>
-            <translation>Dev Studio：编辑应用脚本…</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Edit Click Script of the Selection…</source>
-            <translation>Dev Studio：编辑所选元素的点击脚本…</translation>
         </message>
         <message>
             <source>The active editor is not a Studio editor</source>
@@ -17590,24 +19293,318 @@ Max: %4</source>
             <translation>命令帮助</translation>
         </message>
         <message>
-            <source>binary</source>
-            <translation>二进制</translation>
-        </message>
-        <message>
-            <source>No changes</source>
-            <translation>无更改</translation>
-        </message>
-        <message>
-            <source>Switch Branch…</source>
-            <translation>切换分支…</translation>
-        </message>
-        <message>
             <source>%1 isn't in the open workspace.</source>
             <translation>%1 不在打开的工作区中。</translation>
         </message>
         <message>
             <source>Workspace: Log Center</source>
             <translation>工作区：Log Center</translation>
+        </message>
+        <message>
+            <source>Reverse: Cross-References</source>
+            <translation>逆向：交叉引用</translation>
+        </message>
+        <message>
+            <source>Reverse: Rename</source>
+            <translation>逆向：重命名</translation>
+        </message>
+        <message>
+            <source>Reverse: Comment</source>
+            <translation>逆向：注释</translation>
+        </message>
+        <message>
+            <source>Reverse: Function Prototype</source>
+            <translation>逆向：函数原型</translation>
+        </message>
+        <message>
+            <source>Reverse: Types</source>
+            <translation>逆向：类型</translation>
+        </message>
+        <message>
+            <source>Reverse: Decompile</source>
+            <translation>逆向：反编译</translation>
+        </message>
+        <message>
+            <source>Open a binary for reversing first (Reverse: Open for Reversing…)</source>
+            <translation>请先打开要逆向的二进制文件（逆向：打开以逆向…）</translation>
+        </message>
+        <message>
+            <source>Reverse: Make Signatures from This Binary</source>
+            <translation>逆向: 从此二进制生成签名</translation>
+        </message>
+        <message>
+            <source>Reverse: Patch Bytes</source>
+            <translation>逆向: 修补字节</translation>
+        </message>
+        <message>
+            <source>Reverse: Fill with NOPs</source>
+            <translation>逆向: 用 NOP 填充</translation>
+        </message>
+        <message>
+            <source>Reverse: Invert Condition</source>
+            <translation>逆向: 反转条件</translation>
+        </message>
+        <message>
+            <source>Reverse: Revert Patch</source>
+            <translation>逆向: 撤销修补</translation>
+        </message>
+        <message>
+            <source>Reverse: Save Patched File</source>
+            <translation>逆向: 保存修补后的文件</translation>
+        </message>
+        <message>
+            <source>Reverse: Compare with Another Build</source>
+            <translation>逆向: 与另一个构建比较</translation>
+        </message>
+        <message>
+            <source>Reverse: Toggle Breakpoint</source>
+            <translation>逆向: 切换断点</translation>
+        </message>
+        <message>
+            <source>Reverse: Debug or Continue</source>
+            <translation>逆向: 开始调试或继续</translation>
+        </message>
+        <message>
+            <source>Reverse: Step Into Instruction</source>
+            <translation>逆向: 单步进入指令</translation>
+        </message>
+        <message>
+            <source>Reverse: Step Over Instruction</source>
+            <translation>逆向: 单步跳过指令</translation>
+        </message>
+        <message>
+            <source>Reverse: Run to Return</source>
+            <translation>逆向: 运行到返回</translation>
+        </message>
+        <message>
+            <source>Reverse: Stop Debugging</source>
+            <translation>逆向: 停止调试</translation>
+        </message>
+        <message>
+            <source>Open a Python file (.py) to profile it.</source>
+            <translation>请打开要分析的 Python 文件 (.py)。</translation>
+        </message>
+        <message>
+            <source>No Python interpreter was found. Choose one with Python: Select Interpreter.</source>
+            <translation>未找到 Python 解释器。请用 Python: Select Interpreter 选择一个。</translation>
+        </message>
+        <message>
+            <source>Profile: %1</source>
+            <translation>性能分析：%1</translation>
+        </message>
+        <message>
+            <source>Profile Program</source>
+            <translation>分析程序</translation>
+        </message>
+        <message>
+            <source>Arguments for %1 (empty for none):</source>
+            <translation>%1 的参数（没有则留空）：</translation>
+        </message>
+        <message>
+            <source>Remote folders need rsync and a POSIX shell, which Windows doesn't have; use WSL or the file browser in Remote: SSH, SFTP and FTP Hosts…</source>
+            <translation>远程文件夹需要 rsync 和 POSIX shell，而 Windows 没有；请使用 WSL，或“远程：SSH、SFTP 和 FTP 主机…”中的文件浏览器。</translation>
+        </message>
+        <message>
+            <source>Add an SSH host first with Remote: SSH, SFTP and FTP Hosts…</source>
+            <translation>请先通过“远程：SSH、SFTP 和 FTP 主机…”添加 SSH 主机</translation>
+        </message>
+        <message>
+            <source>Open Remote Folder over SSH</source>
+            <translation>通过 SSH 打开远程文件夹</translation>
+        </message>
+        <message>
+            <source>Host</source>
+            <translation>主机</translation>
+        </message>
+        <message>
+            <source>A copy of the folder is kept on this computer and opened; changes are synced both ways with rsync. .git, node_modules and virtual environments stay on the server: run git in a remote terminal. rsync must be installed on the server too.</source>
+            <translation>在本机保留并打开该文件夹的副本；更改通过 rsync 双向同步。.git、node_modules 和虚拟环境只留在服务器上：请在远程终端中运行 git。服务器上也必须安装 rsync。</translation>
+        </message>
+        <message>
+            <source>Could not create the local copy in %1</source>
+            <translation>无法在 %1 中创建本地副本</translation>
+        </message>
+        <message>
+            <source>Could not reach %1: %2
+If the server asks for a password, sign in once with Remote: SSH, SFTP and FTP Hosts… › Terminal, or use an SSH key.</source>
+            <translation>无法连接到 %1：%2
+如果服务器要求密码，请在“远程：SSH、SFTP 和 FTP 主机…” › 终端中登录一次，或使用 SSH 密钥。</translation>
+        </message>
+        <message>
+            <source>Sync with %1 failed: %2</source>
+            <translation>与 %1 同步失败：%2</translation>
+        </message>
+        <message>
+            <source>The open folder is not a remote folder. Open one with Remote: Open Remote Folder over SSH…</source>
+            <translation>打开的文件夹不是远程文件夹。请用“远程：通过 SSH 打开远程文件夹…”打开。</translation>
+        </message>
+        <message numerus="yes">
+            <source>Synced with %1 (%n change(s) from the server)</source>
+            <translation>
+                <numerusform>已与 %1 同步（来自服务器的更改 %n 项）</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Could not find the remote folder's path, so language servers run on this computer: %1</source>
+            <translation>无法确定远程文件夹的路径，因此语言服务器在本机运行：%1</translation>
+        </message>
+        <message>
+            <source>Open a folder first.</source>
+            <translation>请先打开一个文件夹。</translation>
+        </message>
+        <message>
+            <source>This folder has no .devcontainer/devcontainer.json.</source>
+            <translation>此文件夹中没有 .devcontainer/devcontainer.json。</translation>
+        </message>
+        <message>
+            <source>Docker was not found. Install Docker Desktop, OrbStack or Colima.</source>
+            <translation>未找到 Docker。请安装 Docker Desktop、OrbStack 或 Colima。</translation>
+        </message>
+        <message>
+            <source>Dev container: %1 (%2)</source>
+            <translation>开发容器：%1（%2）</translation>
+        </message>
+        <message>
+            <source>Rebuilding the dev container…</source>
+            <translation>正在重新构建开发容器…</translation>
+        </message>
+        <message>
+            <source>Opening the folder in its dev container…</source>
+            <translation>正在开发容器中打开文件夹…</translation>
+        </message>
+        <message>
+            <source>%1 failed. See Output for docker's messages.</source>
+            <translation>%1失败。docker 的消息见“输出”。</translation>
+        </message>
+        <message>
+            <source>Reopened in the dev container. Language servers, tasks, runs and Dev Container: Open Terminal now run in it.</source>
+            <translation>已在开发容器中重新打开。语言服务器、任务、运行和“Dev Container：在容器中打开终端”现在都在容器中运行。</translation>
+        </message>
+        <message>
+            <source>postCreateCommand failed (exit code %1); the container is open anyway.</source>
+            <translation>postCreateCommand 失败（退出代码 %1）；容器仍已打开。</translation>
+        </message>
+        <message>
+            <source>Starting the container</source>
+            <translation>启动容器</translation>
+        </message>
+        <message>
+            <source>Building the image</source>
+            <translation>构建镜像</translation>
+        </message>
+        <message>
+            <source>Removing the old container</source>
+            <translation>移除旧容器</translation>
+        </message>
+        <message>
+            <source>The folder is not open in a dev container.</source>
+            <translation>文件夹未在开发容器中打开。</translation>
+        </message>
+        <message>
+            <source>Reopened locally. The dev container was stopped; Dev Container: Reopen in Container starts it again.</source>
+            <translation>已在本地重新打开。开发容器已停止；“Dev Container：在容器中重新打开”可再次启动它。</translation>
+        </message>
+        <message>
+            <source>Run Dev Container: Reopen in Container first.</source>
+            <translation>请先运行“Dev Container：在容器中重新打开”。</translation>
+        </message>
+        <message>
+            <source>This folder's dev container is running, so its tools run in it. Dev Container: Reopen Locally switches back.</source>
+            <translation>此文件夹的开发容器正在运行，因此工具在其中运行。“Dev Container：在本地重新打开”可切换回来。</translation>
+        </message>
+        <message>
+            <source>API Workbench: OpenAPI, GraphQL and gRPC, with a mock server</source>
+            <translation>API 工作台：OpenAPI、GraphQL 和 gRPC，带模拟服务器</translation>
+        </message>
+        <message>
+            <source>Code Map: classes, calls, file dependencies, complexity</source>
+            <translation>代码地图：类、调用、文件依赖、复杂度</translation>
+        </message>
+        <message>
+            <source>Load Test</source>
+            <translation>负载测试</translation>
+        </message>
+        <message>
+            <source>Translation Editor</source>
+            <translation>翻译编辑器</translation>
+        </message>
+        <message>
+            <source>Scheduled Jobs: cron and systemd timers</source>
+            <translation>计划任务：cron 和 systemd 计时器</translation>
+        </message>
+        <message>
+            <source>Dependencies: licenses, updates and vulnerabilities</source>
+            <translation>依赖：许可证、更新和漏洞</translation>
+        </message>
+        <message>
+            <source>Record the Screen as GIF or Video</source>
+            <translation>将屏幕录制为 GIF 或视频</translation>
+        </message>
+        <message>
+            <source>API: Open API Workbench</source>
+            <translation>API：打开 API 工作台</translation>
+        </message>
+        <message>
+            <source>Code Map: Open Code Map</source>
+            <translation>代码地图：打开代码地图</translation>
+        </message>
+        <message>
+            <source>Load Test: Open Load Test</source>
+            <translation>负载测试：打开负载测试</translation>
+        </message>
+        <message>
+            <source>Translations: Open Translation Editor</source>
+            <translation>翻译：打开翻译编辑器</translation>
+        </message>
+        <message>
+            <source>Scheduled Jobs: Open Cron and Timers</source>
+            <translation>计划任务：打开 cron 和计时器</translation>
+        </message>
+        <message>
+            <source>Dependencies: Open Dependency Report</source>
+            <translation>依赖：打开依赖报告</translation>
+        </message>
+        <message>
+            <source>Screen: Start or Stop Recording</source>
+            <translation>屏幕：开始或停止录制</translation>
+        </message>
+        <message>
+            <source>Save Recording</source>
+            <translation>保存录制</translation>
+        </message>
+        <message>
+            <source>GIF (*.gif);;MP4 video (*.mp4)</source>
+            <translation>GIF (*.gif);;MP4 视频 (*.mp4)</translation>
+        </message>
+        <message>
+            <source>Making %1…</source>
+            <translation>正在生成 %1…</translation>
+        </message>
+        <message>
+            <source>Saved the recording: %1</source>
+            <translation>已保存录制：%1</translation>
+        </message>
+        <message>
+            <source>ffmpeg could not make the recording: %1</source>
+            <translation>ffmpeg 无法生成录制：%1</translation>
+        </message>
+        <message>
+            <source>Record RYTE's Window</source>
+            <translation>录制 RYTE 窗口</translation>
+        </message>
+        <message>
+            <source>Record the Editor Area</source>
+            <translation>录制编辑器区域</translation>
+        </message>
+        <message numerus="yes">
+            <source>Up to %n seconds, 10 frames a second. Click the button again to stop.</source>
+            <translation>
+                <numerusform>最多 %n 秒，每秒 10 帧。再次点击按钮停止。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Stop Recording</source>
+            <translation>停止录制</translation>
         </message>
     </context>
     <context>
@@ -18348,6 +20345,149 @@ Max: %4</source>
         </message>
     </context>
     <context>
+        <name>Notebook</name>
+        <message>
+            <source>Not a notebook: %1</source>
+            <translation>不是笔记本：%1</translation>
+        </message>
+        <message>
+            <source>Only notebook format 4 is supported (this file is format %1). Open it in Jupyter and save it again to upgrade it.</source>
+            <translation>仅支持笔记本格式 4（此文件为格式 %1）。在 Jupyter 中打开并重新保存即可升级。</translation>
+        </message>
+    </context>
+    <context>
+        <name>NotebookEditor</name>
+        <message numerus="yes">
+            <source>… %n more lines (all of them are kept in the file)</source>
+            <translation>
+                <numerusform>… 还有 %n 行（全部保留在文件中）</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Run All</source>
+            <translation>全部运行</translation>
+        </message>
+        <message>
+            <source>Run every code cell from the top</source>
+            <translation>从顶部运行所有代码单元格</translation>
+        </message>
+        <message>
+            <source>Interrupt</source>
+            <translation>中断</translation>
+        </message>
+        <message>
+            <source>Stop the running cell (KeyboardInterrupt) and the queued ones</source>
+            <translation>停止正在运行的单元格 (KeyboardInterrupt) 和排队的单元格</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>重启</translation>
+        </message>
+        <message>
+            <source>Start a new Python process; every variable is gone</source>
+            <translation>启动新的 Python 进程；所有变量都会丢失</translation>
+        </message>
+        <message>
+            <source>Clear Outputs</source>
+            <translation>清除输出</translation>
+        </message>
+        <message>
+            <source>Remove the outputs of every cell</source>
+            <translation>删除所有单元格的输出</translation>
+        </message>
+        <message>
+            <source>Code</source>
+            <translation>代码</translation>
+        </message>
+        <message>
+            <source>Add a code cell below the current one</source>
+            <translation>在当前单元格下方添加代码单元格</translation>
+        </message>
+        <message>
+            <source>Markdown</source>
+            <translation>Markdown</translation>
+        </message>
+        <message>
+            <source>Add a Markdown cell below the current one</source>
+            <translation>在当前单元格下方添加 Markdown 单元格</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>无法读取 %1: %2</translation>
+        </message>
+        <message>
+            <source>This notebook is for %1. RYTE runs Python notebooks only; the cells can still be edited and saved.</source>
+            <translation>此笔记本用于 %1。RYTE 只运行 Python 笔记本；单元格仍可编辑和保存。</translation>
+        </message>
+        <message>
+            <source>Raw</source>
+            <translation>原始</translation>
+        </message>
+        <message>
+            <source>Run cell (Shift+Enter)</source>
+            <translation>运行单元格 (Shift+Enter)</translation>
+        </message>
+        <message>
+            <source>Move cell up</source>
+            <translation>上移单元格</translation>
+        </message>
+        <message>
+            <source>Move cell down</source>
+            <translation>下移单元格</translation>
+        </message>
+        <message>
+            <source>Delete cell</source>
+            <translation>删除单元格</translation>
+        </message>
+        <message>
+            <source>*Empty Markdown cell. Double-click to edit.*</source>
+            <translation>*空的 Markdown 单元格。双击进行编辑。*</translation>
+        </message>
+        <message>
+            <source>(%1: not shown here)</source>
+            <translation>（%1：此处不显示）</translation>
+        </message>
+        <message>
+            <source>Input</source>
+            <translation>输入</translation>
+        </message>
+        <message>
+            <source>The cell asks for input:</source>
+            <translation>单元格请求输入：</translation>
+        </message>
+        <message>
+            <source>Kernel not started</source>
+            <translation>内核未启动</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>运行中</translation>
+        </message>
+        <message>
+            <source>Idle</source>
+            <translation>空闲</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>无法保存 %1：%2</translation>
+        </message>
+    </context>
+    <context>
+        <name>NotebookKernel</name>
+        <message>
+            <source>No Python interpreter was found. Choose one with Python: Select Interpreter.</source>
+            <translation>未找到 Python 解释器。请用 Python: Select Interpreter 选择一个。</translation>
+        </message>
+        <message>
+            <source>Python could not be started: %1</source>
+            <translation>无法启动 Python：%1</translation>
+        </message>
+        <message>
+            <source>The Python process ended (exit code %1). Every variable is gone; run the cells again.</source>
+            <translation>Python 进程已结束（退出代码 %1）。所有变量都已丢失；请重新运行单元格。</translation>
+        </message>
+    </context>
+    <context>
         <name>OfficeViewer</name>
         <message>
             <source>Export…</source>
@@ -18938,6 +21078,10 @@ Max: %4</source>
             <translation>%1 耗时过长</translation>
         </message>
         <message>
+            <source>Could not copy %1</source>
+            <translation>无法复制 %1</translation>
+        </message>
+        <message>
             <source>Could not create the link in /usr/bin</source>
             <translation>无法在 /usr/bin 中创建链接</translation>
         </message>
@@ -18996,6 +21140,89 @@ Max: %4</source>
         <message>
             <source>Choose the program to start inside the folder</source>
             <translation>请选择文件夹中要启动的程序</translation>
+        </message>
+    </context>
+    <context>
+        <name>PcapView</name>
+        <message>
+            <source>No.</source>
+            <translation>序号</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>时间</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>来源</translation>
+        </message>
+        <message>
+            <source>Destination</source>
+            <translation>目标</translation>
+        </message>
+        <message>
+            <source>Protocol</source>
+            <translation>协议</translation>
+        </message>
+        <message>
+            <source>Length</source>
+            <translation>长度</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>信息</translation>
+        </message>
+        <message>
+            <source>Filter: tcp, dns, ip.addr==10.0.0.1, tcp.port==443, !arp, or any text</source>
+            <translation>过滤:tcp、dns、ip.addr==10.0.0.1、tcp.port==443、!arp 或任意文本</translation>
+        </message>
+        <message>
+            <source>Follow TCP Stream</source>
+            <translation>追踪 TCP 流</translation>
+        </message>
+        <message>
+            <source>The selected packet's TCP conversation as text</source>
+            <translation>以文本显示所选数据包的 TCP 会话</translation>
+        </message>
+        <message>
+            <source>Field</source>
+            <translation>字段</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>值</translation>
+        </message>
+        <message>
+            <source>The capture is larger than 1 GB.</source>
+            <translation>捕获文件大于 1 GB。</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n packet(s)</source>
+            <translation>
+                <numerusform>%n 个数据包</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n shown</source>
+            <translation>
+                <numerusform>显示 %n 个</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>not understood: %1</source>
+            <translation>无法理解:%1</translation>
+        </message>
+        <message>
+            <source>Select a TCP packet to follow its stream.</source>
+            <translation>请选择要追踪其流的 TCP 数据包。</translation>
+        </message>
+        <message>
+            <source>The stream carries no data.</source>
+            <translation>此流不含数据。</translation>
+        </message>
+        <message>
+            <source>Show Only This Stream</source>
+            <translation>仅显示此流</translation>
         </message>
     </context>
     <context>
@@ -20198,6 +22425,118 @@ Max: %4</source>
         </message>
     </context>
     <context>
+        <name>ProfileRunner</name>
+        <message>
+            <source>/usr/bin/sample was not found.</source>
+            <translation>未找到 /usr/bin/sample。</translation>
+        </message>
+        <message>
+            <source>perf was not found. Install it with your distribution's linux-tools or perf package.</source>
+            <translation>未找到 perf。请用发行版的 linux-tools 或 perf 软件包安装。</translation>
+        </message>
+        <message>
+            <source>Profiling native programs is available on macOS and Linux; Python scripts can be profiled here.</source>
+            <translation>原生程序分析仅在 macOS 和 Linux 上可用；此处可以分析 Python 脚本。</translation>
+        </message>
+        <message>
+            <source>Could not write the sampler to a temporary folder.</source>
+            <translation>无法将采样器写入临时文件夹。</translation>
+        </message>
+        <message>
+            <source>Could not make a temporary folder.</source>
+            <translation>无法创建临时文件夹。</translation>
+        </message>
+        <message>
+            <source>Python could not be started: %1</source>
+            <translation>无法启动 Python：%1</translation>
+        </message>
+        <message>
+            <source>The script ended without leaving samples (exit code %1).</source>
+            <translation>脚本结束但没有留下样本（退出代码 %1）。</translation>
+        </message>
+        <message>
+            <source>The program could not be started: %1</source>
+            <translation>无法启动程序：%1</translation>
+        </message>
+        <message>
+            <source>The program ended before it could be sampled.</source>
+            <translation>程序在采样前就已结束。</translation>
+        </message>
+        <message>
+            <source>perf could not be started: %1</source>
+            <translation>无法启动 perf：%1</translation>
+        </message>
+        <message>
+            <source>No samples were taken: the program ended too quickly.</source>
+            <translation>没有采到样本：程序结束得太快。</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProfileView</name>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message>
+            <source>End the program; what was sampled until now is shown</source>
+            <translation>结束程序；显示到目前为止的采样结果</translation>
+        </message>
+        <message>
+            <source>Reset Zoom</source>
+            <translation>重置缩放</translation>
+        </message>
+        <message>
+            <source>Find a function</source>
+            <translation>查找函数</translation>
+        </message>
+        <message>
+            <source>Running…</source>
+            <translation>正在运行…</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>函数</translation>
+        </message>
+        <message>
+            <source>Self</source>
+            <translation>自身</translation>
+        </message>
+        <message>
+            <source>Self %</source>
+            <translation>自身 %</translation>
+        </message>
+        <message>
+            <source>Total</source>
+            <translation>总计</translation>
+        </message>
+        <message>
+            <source>Total %</source>
+            <translation>总计 %</translation>
+        </message>
+        <message>
+            <source>Location</source>
+            <translation>位置</translation>
+        </message>
+        <message>
+            <source>Flame Graph</source>
+            <translation>火焰图</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>函数</translation>
+        </message>
+        <message>
+            <source>Output</source>
+            <translation>输出</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sample(s). Click a box to zoom in, double-click to open the source.</source>
+            <translation>
+                <numerusform>%n 个样本。单击方块放大，双击打开源代码。</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
         <name>ProjectPanel</name>
         <message>
             <source>PROJECT</source>
@@ -20354,13 +22693,6 @@ Requires %1</source>
         <message>
             <source>Could not create a pseudo terminal: %1</source>
             <translation>无法创建伪终端: %1</translation>
-        </message>
-    </context>
-    <context>
-        <name>QFile</name>
-        <message>
-            <source>Could not copy %1</source>
-            <translation>无法复制 %1</translation>
         </message>
     </context>
     <context>
@@ -21062,6 +23394,25 @@ alice@example.com, bob@test.com
         </message>
     </context>
     <context>
+        <name>RemoteSync</name>
+        <message>
+            <source>Could not create a temporary folder.</source>
+            <translation>无法创建临时文件夹。</translation>
+        </message>
+        <message>
+            <source>ssh could not be started: %1</source>
+            <translation>无法启动 ssh：%1</translation>
+        </message>
+        <message>
+            <source>rsync ended with exit code %1</source>
+            <translation>rsync 以退出代码 %1 结束</translation>
+        </message>
+        <message>
+            <source>rsync could not be started: %1</source>
+            <translation>无法启动 rsync：%1</translation>
+        </message>
+    </context>
+    <context>
         <name>ReverseView</name>
         <message>
             <source>Open…</source>
@@ -21112,10 +23463,6 @@ alice@example.com, bob@test.com
             <translation>调试</translation>
         </message>
         <message>
-            <source>Open the file in lldb or gdb in the terminal</source>
-            <translation>在终端中用 lldb 或 gdb 打开文件</translation>
-        </message>
-        <message>
             <source>Install lldb or gdb to debug binaries</source>
             <translation>请安装 lldb 或 gdb 以调试二进制文件</translation>
         </message>
@@ -21126,10 +23473,6 @@ alice@example.com, bob@test.com
         <message>
             <source>Show the current function's bytes in the hex editor</source>
             <translation>在十六进制编辑器中显示当前函数的字节</translation>
-        </message>
-        <message>
-            <source>Double-click a branch or call to follow it</source>
-            <translation>双击分支或调用即可跳转过去</translation>
         </message>
         <message>
             <source>Drag to move, Ctrl+wheel to zoom</source>
@@ -21212,10 +23555,6 @@ alice@example.com, bob@test.com
             <translation>属性</translation>
         </message>
         <message>
-            <source>E entry · X exported · S symbol · L leaf · T thunk · N no return · R loops</source>
-            <translation>E 入口 · X 导出 · S 符号 · L 叶 · T thunk · N 不返回 · R 循环</translation>
-        </message>
-        <message>
             <source>FUNCTIONS · %1 · analyzing…</source>
             <translation>函数 · %1 · 正在分析…</translation>
         </message>
@@ -21230,6 +23569,652 @@ alice@example.com, bob@test.com
         <message>
             <source>FUNCTIONS · %1</source>
             <translation>函数 · %1</translation>
+        </message>
+        <message>
+            <source>   · references: %1 (X)</source>
+            <translation>   · 引用: %1 (X)</translation>
+        </message>
+        <message>
+            <source>%1 already names %2</source>
+            <translation>%1 已是 %2 的名称</translation>
+        </message>
+        <message>
+            <source>%1. Names and comments made now won't be saved, so the file is left as it is.</source>
+            <translation>%1。现在添加的名称和注释不会保存，文件保持原样。</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>地址</translation>
+        </message>
+        <message>
+            <source>C prototype of %1, for example: int %1(const char *path, int flags)
+Empty lets the decompiler guess.</source>
+            <translation>%1 的 C 原型，例如：int %1(const char *path, int flags)
+留空则由反编译器推测。</translation>
+        </message>
+        <message>
+            <source>C structs, enums and typedefs for the decompiler. Use them in function prototypes (Y).</source>
+            <translation>供反编译器使用的 C 结构体、枚举和 typedef。可在函数原型 (Y) 中使用。</translation>
+        </message>
+        <message>
+            <source>C structs, enums and typedefs the decompiler uses (Shift+F1)</source>
+            <translation>反编译器使用的 C 结构体、枚举和 typedef (Shift+F1)</translation>
+        </message>
+        <message>
+            <source>Comment at %1:</source>
+            <translation>%1 处的注释：</translation>
+        </message>
+        <message>
+            <source>Comment</source>
+            <translation>注释</translation>
+        </message>
+        <message>
+            <source>Could not save the analysis database: %1</source>
+            <translation>无法保存分析数据库：%1</translation>
+        </message>
+        <message>
+            <source>Double-click a branch or call to follow it · X references · N rename · ; comment · Y prototype</source>
+            <translation>双击分支或调用即可跳转 · X 引用 · N 重命名 · ; 注释 · Y 原型</translation>
+        </message>
+        <message>
+            <source>Double-click to go to the code that uses a string · X lists every reference</source>
+            <translation>双击转到使用该字符串的代码 · X 列出所有引用</translation>
+        </message>
+        <message>
+            <source>Filter strings</source>
+            <translation>筛选字符串</translation>
+        </message>
+        <message>
+            <source>Function prototype</source>
+            <translation>函数原型</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>函数</translation>
+        </message>
+        <message>
+            <source>Instruction</source>
+            <translation>指令</translation>
+        </message>
+        <message>
+            <source>Name for %1 (empty for the default):</source>
+            <translation>%1 的名称（留空为默认）：</translation>
+        </message>
+        <message>
+            <source>Not a prototype: %1</source>
+            <translation>不是原型：%1</translation>
+        </message>
+        <message>
+            <source>Not saved: %1 couldn't be read, so it is left as it is</source>
+            <translation>未保存：无法读取 %1，因此保持原样</translation>
+        </message>
+        <message>
+            <source>Nothing found refers to %1</source>
+            <translation>未找到引用 %1 的位置</translation>
+        </message>
+        <message>
+            <source>References to %1</source>
+            <translation>对 %1 的引用</translation>
+        </message>
+        <message>
+            <source>References: %1 · Enter or double-click goes there</source>
+            <translation>引用：%1 · 按 Enter 或双击跳转</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>重命名</translation>
+        </message>
+        <message>
+            <source>Still analyzing; references are ready when the function list is</source>
+            <translation>仍在分析；函数列表就绪时引用也会就绪</translation>
+        </message>
+        <message>
+            <source>String</source>
+            <translation>字符串</translation>
+        </message>
+        <message>
+            <source>Strings · %1</source>
+            <translation>字符串 · %1</translation>
+        </message>
+        <message>
+            <source>Strings</source>
+            <translation>字符串</translation>
+        </message>
+        <message>
+            <source>The file changed since its analysis database was saved; names and comments may point at the wrong places.</source>
+            <translation>保存分析数据库后文件已更改；名称和注释可能指向错误位置。</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>类型</translation>
+        </message>
+        <message>
+            <source>Types</source>
+            <translation>类型</translation>
+        </message>
+        <message>
+            <source>Types…</source>
+            <translation>类型…</translation>
+        </message>
+        <message>
+            <source>Xrefs</source>
+            <translation>引用</translation>
+        </message>
+        <message>
+            <source>call</source>
+            <translation>调用</translation>
+        </message>
+        <message>
+            <source>data</source>
+            <translation>数据</translation>
+        </message>
+        <message>
+            <source>jump</source>
+            <translation>跳转</translation>
+        </message>
+        <message>
+            <source>Calls</source>
+            <translation>调用</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>比较</translation>
+        </message>
+        <message>
+            <source>Run the file under the debugger here (F9); the arrow opens lldb or gdb in the terminal</source>
+            <translation>在此用调试器运行该文件 (F9)；点箭头则在终端中用 lldb 或 gdb 打开</translation>
+        </message>
+        <message>
+            <source>Debug in the Terminal</source>
+            <translation>在终端中调试</translation>
+        </message>
+        <message>
+            <source>E entry · X exported · S symbol · F library · L leaf · T thunk · N no return · R loops</source>
+            <translation>E 入口 · X 导出 · S 符号 · F 库 · L 叶 · T 跳板 · N 不返回 · R 循环</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n library function(s) recognized by signatures</source>
+            <translation>
+                <numerusform>通过签名识别出 %n 个库函数</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Cross-References (X)</source>
+            <translation>交叉引用 (X)</translation>
+        </message>
+        <message>
+            <source>Rename (N)</source>
+            <translation>重命名 (N)</translation>
+        </message>
+        <message>
+            <source>Comment (;)</source>
+            <translation>注释 (;)</translation>
+        </message>
+        <message>
+            <source>Function Prototype (Y)</source>
+            <translation>函数原型 (Y)</translation>
+        </message>
+        <message>
+            <source>Patch Bytes…</source>
+            <translation>修补字节…</translation>
+        </message>
+        <message>
+            <source>Fill with NOPs</source>
+            <translation>用 NOP 填充</translation>
+        </message>
+        <message>
+            <source>Invert Condition</source>
+            <translation>反转条件</translation>
+        </message>
+        <message>
+            <source>Revert Patch</source>
+            <translation>撤销修补</translation>
+        </message>
+        <message>
+            <source>Save Patched File…</source>
+            <translation>保存修补后的文件…</translation>
+        </message>
+        <message>
+            <source>Callers on the left, what it calls on the right · double-click a function to go there</source>
+            <translation>左侧是调用者，右侧是被调用者 · 双击函数即可跳转</translation>
+        </message>
+        <message>
+            <source>patched</source>
+            <translation>已修补</translation>
+        </message>
+        <message>
+            <source>breakpoint</source>
+            <translation>断点</translation>
+        </message>
+        <message numerus="yes">
+            <source>… %n more</source>
+            <translation>
+                <numerusform>… 还有 %n 个</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>No callers found</source>
+            <translation>未找到调用者</translation>
+        </message>
+        <message>
+            <source>Called by %1</source>
+            <translation>被 %1 处调用</translation>
+        </message>
+        <message>
+            <source>Calls nothing</source>
+            <translation>不调用任何函数</translation>
+        </message>
+        <message>
+            <source>Calls %1</source>
+            <translation>调用 %1 个</translation>
+        </message>
+        <message>
+            <source>Still analyzing; signatures can be made when the function list is ready</source>
+            <translation>仍在分析；函数列表就绪后才能生成签名</translation>
+        </message>
+        <message>
+            <source>No signatures made: this binary has no named functions long enough to recognize (stripped?)</source>
+            <translation>未生成签名：该二进制中没有足够长、可识别的具名函数 (已剥离符号？)</translation>
+        </message>
+        <message>
+            <source>Could not save signatures to %1: %2</source>
+            <translation>无法将签名保存到 %1：%2</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved %n signature(s) to %1; %2 binaries opened from now on are matched against them</source>
+            <translation>
+                <numerusform>已将 %n 个签名保存到 %1；之后打开的 %2 二进制文件都会与其比对</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n patch(es) not applied: the file's bytes there aren't the ones that were patched</source>
+            <translation>
+                <numerusform>%n 个修补未应用：文件中该处的字节与修补时不同</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Put the cursor on an instruction in the disassembly first</source>
+            <translation>请先把光标放在反汇编中的指令上</translation>
+        </message>
+        <message numerus="yes">
+            <source>Can't patch %1: %n byte(s) from there aren't all in one section of the file</source>
+            <translation>
+                <numerusform>无法修补 %1：从该处起的 %n 个字节不全在文件的同一节中</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Patch Bytes</source>
+            <translation>修补字节</translation>
+        </message>
+        <message numerus="yes">
+            <source>Bytes at %1 in hex (%2 %3).
+Fewer than the instruction's %n byte(s): the rest become NOPs.</source>
+            <translation>
+                <numerusform>%1 处的十六进制字节 (%2 %3)。
+少于该指令的 %n 个字节时，其余部分填为 NOP。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Not hex bytes (up to 64): %1</source>
+            <translation>不是十六进制字节 (最多 64 个)：%1</translation>
+        </message>
+        <message numerus="yes">
+            <source>No NOP fills %n byte(s) on %1</source>
+            <translation>
+                <numerusform>%1 上没有能填满 %n 个字节的 NOP</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Can't invert %1 on %2; use Patch Bytes</source>
+            <translation>无法在 %2 上反转 %1；请使用“修补字节”</translation>
+        </message>
+        <message>
+            <source>%1 isn't a conditional branch</source>
+            <translation>%1 不是条件分支</translation>
+        </message>
+        <message>
+            <source>%1 isn't patched</source>
+            <translation>%1 未被修补</translation>
+        </message>
+        <message>
+            <source>Nothing is patched yet (Patch Bytes, Fill with NOPs or Invert Condition on an instruction)</source>
+            <translation>尚未修补任何内容 (在指令上使用修补字节、用 NOP 填充或反转条件)</translation>
+        </message>
+        <message>
+            <source>Save Patched File</source>
+            <translation>保存修补后的文件</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>无法保存 %1：%2</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved with %n patch(es): %1</source>
+            <translation>
+                <numerusform>已带 %n 个修补保存：%1</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source> · signed again (ad hoc) so macOS runs it</source>
+            <translation> · 已重新签名 (ad hoc)，macOS 可以运行</translation>
+        </message>
+        <message>
+            <source> · not signed again; run: codesign --force --sign - "%1"</source>
+            <translation> · 未重新签名；请运行：codesign --force --sign - "%1"</translation>
+        </message>
+        <message>
+            <source>Compare this binary with another build of it: which functions are the same, which changed, which are new.</source>
+            <translation>将此二进制与它的另一个构建比较：哪些函数相同、哪些改变、哪些是新增的。</translation>
+        </message>
+        <message>
+            <source>All functions</source>
+            <translation>所有函数</translation>
+        </message>
+        <message>
+            <source>Changed</source>
+            <translation>已改变</translation>
+        </message>
+        <message>
+            <source>Only in this file</source>
+            <translation>仅在此文件中</translation>
+        </message>
+        <message>
+            <source>Only in the other file</source>
+            <translation>仅在另一个文件中</translation>
+        </message>
+        <message>
+            <source>Compare with…</source>
+            <translation>比较对象…</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>状态</translation>
+        </message>
+        <message>
+            <source>Similarity</source>
+            <translation>相似度</translation>
+        </message>
+        <message>
+            <source>This file</source>
+            <translation>此文件</translation>
+        </message>
+        <message>
+            <source>Other file</source>
+            <translation>另一个文件</translation>
+        </message>
+        <message>
+            <source>Matched by</source>
+            <translation>匹配依据</translation>
+        </message>
+        <message>
+            <source>Double-click a changed function to see both versions side by side</source>
+            <translation>双击已改变的函数即可并排查看两个版本</translation>
+        </message>
+        <message>
+            <source>Still analyzing this file; compare when the function list is ready</source>
+            <translation>仍在分析此文件；函数列表就绪后再比较</translation>
+        </message>
+        <message>
+            <source>Compare with Another Build</source>
+            <translation>与另一个构建比较</translation>
+        </message>
+        <message>
+            <source>%1 is %2 %3, this file is %4 %5: compare two builds for the same CPU</source>
+            <translation>%1 是 %2 %3，此文件是 %4 %5：请比较同一 CPU 的两个构建</translation>
+        </message>
+        <message>
+            <source>Comparing with %1…</source>
+            <translation>正在与 %1 比较…</translation>
+        </message>
+        <message>
+            <source>identical</source>
+            <translation>相同</translation>
+        </message>
+        <message>
+            <source>changed</source>
+            <translation>已更改</translation>
+        </message>
+        <message>
+            <source>only here</source>
+            <translation>仅此处</translation>
+        </message>
+        <message>
+            <source>only there</source>
+            <translation>仅对方</translation>
+        </message>
+        <message>
+            <source>name</source>
+            <translation>名称</translation>
+        </message>
+        <message>
+            <source>same code</source>
+            <translation>相同代码</translation>
+        </message>
+        <message>
+            <source>calls</source>
+            <translation>调用关系</translation>
+        </message>
+        <message>
+            <source>%1 ↔ %2 · %3 changed · %4 identical · %5 only here · %6 only there</source>
+            <translation>%1 ↔ %2 · 已改变 %3 · 相同 %4 · 仅此处 %5 · 仅对方 %6</translation>
+        </message>
+        <message>
+            <source>Compare · %1</source>
+            <translation>比较 · %1</translation>
+        </message>
+        <message>
+            <source>Run (F9)</source>
+            <translation>运行 (F9)</translation>
+        </message>
+        <message>
+            <source>Start, or continue to the next breakpoint</source>
+            <translation>开始，或继续到下一个断点</translation>
+        </message>
+        <message>
+            <source>Step Into (F7)</source>
+            <translation>单步进入 (F7)</translation>
+        </message>
+        <message>
+            <source>One instruction, into calls</source>
+            <translation>一条指令，进入调用</translation>
+        </message>
+        <message>
+            <source>Step Over (F8)</source>
+            <translation>单步跳过 (F8)</translation>
+        </message>
+        <message>
+            <source>One instruction, over calls</source>
+            <translation>一条指令，跳过调用</translation>
+        </message>
+        <message>
+            <source>Run to Return (Ctrl+F7)</source>
+            <translation>运行到返回 (Ctrl+F7)</translation>
+        </message>
+        <message>
+            <source>Until the current function returns</source>
+            <translation>直到当前函数返回</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>暂停</translation>
+        </message>
+        <message>
+            <source>Stop where the program is now</source>
+            <translation>让程序停在当前位置</translation>
+        </message>
+        <message>
+            <source>Stop (Ctrl+F2)</source>
+            <translation>停止 (Ctrl+F2)</translation>
+        </message>
+        <message>
+            <source>End the program</source>
+            <translation>结束程序</translation>
+        </message>
+        <message>
+            <source>Arguments for the program</source>
+            <translation>程序的参数</translation>
+        </message>
+        <message>
+            <source>Register</source>
+            <translation>寄存器</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>值</translation>
+        </message>
+        <message>
+            <source>Double-click a value that points into the file to go there; changed values are highlighted</source>
+            <translation>双击指向文件内部的值即可跳转；改变的值会高亮</translation>
+        </message>
+        <message>
+            <source>Double-click a frame to go there</source>
+            <translation>双击帧即可跳转</translation>
+        </message>
+        <message>
+            <source>The program's output</source>
+            <translation>程序的输出</translation>
+        </message>
+        <message>
+            <source>Continue (F9)</source>
+            <translation>继续 (F9)</translation>
+        </message>
+        <message>
+            <source>Not running</source>
+            <translation>未运行</translation>
+        </message>
+        <message>
+            <source>Starting…</source>
+            <translation>正在启动…</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>运行中</translation>
+        </message>
+        <message>
+            <source>Paused</source>
+            <translation>已暂停</translation>
+        </message>
+        <message>
+            <source>Breakpoints not set: %1
+</source>
+            <translation>未能设置断点：%1
+</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n breakpoint(s) the debugger couldn't place
+</source>
+            <translation>
+                <numerusform>调试器无法放置的断点 %n 个
+</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>no debugger: install LLVM (lldb-dap) or GDB 14 or newer</source>
+            <translation>没有调试器：请安装 LLVM (lldb-dap) 或 GDB 14 及以上版本</translation>
+        </message>
+        <message>
+            <source>The program exited with code %1
+</source>
+            <translation>程序已退出，代码 %1
+</translation>
+        </message>
+        <message>
+            <source>The debugger failed to start: %1
+</source>
+            <translation>调试器启动失败：%1
+</translation>
+        </message>
+        <message>
+            <source>Could not start the program: %1
+</source>
+            <translation>无法启动程序：%1
+</translation>
+        </message>
+        <message>
+            <source>Starting %1 under %2…
+</source>
+            <translation>正在用 %2 启动 %1…
+</translation>
+        </message>
+        <message>
+            <source>macOS asks for an administrator's permission the first time a debugger runs (or run: sudo DevToolsSecurity -enable)
+</source>
+            <translation>macOS 在首次运行调试器时会请求管理员许可 (或运行：sudo DevToolsSecurity -enable)
+</translation>
+        </message>
+        <message>
+            <source>Loaded at an offset of 0x%1 from the file's addresses
+</source>
+            <translation>加载位置相对文件地址偏移 0x%1
+</translation>
+        </message>
+        <message>
+            <source>0x%1 is outside this file (a library or the stack)</source>
+            <translation>0x%1 不在此文件内 (库或栈)</translation>
+        </message>
+        <message>
+            <source>Stop debugging first (Ctrl+F2).</source>
+            <translation>请先停止调试(Ctrl+F2)。</translation>
+        </message>
+        <message>
+            <source>The emulator runs x86-64 and ARM64 code.</source>
+            <translation>仿真器运行 x86-64 和 ARM64 代码。</translation>
+        </message>
+        <message>
+            <source>Put the cursor on an instruction to start from.</source>
+            <translation>请把光标放在要开始的指令上。</translation>
+        </message>
+        <message>
+            <source>an import at 0x%1</source>
+            <translation>位于 0x%1 的导入</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>栈</translation>
+        </message>
+        <message>
+            <source>Emulating from 0x%1. Double-click a register to change it (arguments: %2), then F7 to step, F8 to step over, F9 to run to a breakpoint or the return, Ctrl+F2 to stop. Calls to imports are skipped and return 0.</source>
+            <translation>从 0x%1 开始仿真。双击寄存器可修改其值(参数:%2),然后 F7 单步,F8 步过,F9 运行到断点或返回,Ctrl+F2 停止。对导入函数的调用会被跳过并返回 0。</translation>
+        </message>
+        <message>
+            <source>Not a number: %1 (use 0x… for hex)</source>
+            <translation>不是数字:%1(十六进制用 0x…)</translation>
+        </message>
+        <message>
+            <source>emulating</source>
+            <translation>仿真中</translation>
+        </message>
+        <message numerus="yes">
+            <source>… %n instruction(s)</source>
+            <translation>
+                <numerusform>… %n 条指令</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>returned</source>
+            <translation>已返回</translation>
+        </message>
+        <message numerus="yes">
+            <source>stopped after %n instruction(s); F9 runs on</source>
+            <translation>
+                <numerusform>执行 %n 条指令后停止;F9 继续</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>can't emulate this instruction</source>
+            <translation>无法仿真此指令</translation>
+        </message>
+        <message>
+            <source>fault</source>
+            <translation>故障</translation>
+        </message>
+        <message>
+            <source>(return from the emulation)</source>
+            <translation>(从仿真返回)</translation>
+        </message>
+        <message>
+            <source>emulating · %1</source>
+            <translation>仿真中 · %1</translation>
         </message>
     </context>
     <context>
@@ -21248,1043 +24233,135 @@ alice@example.com, bob@test.com
         </message>
     </context>
     <context>
-        <name>SceneEditor</name>
+        <name>SbomView</name>
         <message>
-            <source>Games need RYTE built with Qt QML (the JavaScript engine)</source>
-            <translation>游戏需要带 Qt QML (JavaScript 引擎) 构建的 RYTE</translation>
+            <source>Scan</source>
+            <translation>扫描</translation>
         </message>
         <message>
-            <source>● Playing — Esc or ■ stops</source>
-            <translation>● 正在运行 — Esc 或 ■ 停止</translation>
+            <source>Check Online</source>
+            <translation>在线检查</translation>
         </message>
         <message>
-            <source>Drag to move · right-drag pans · wheel zooms · ▶ plays</source>
-            <translation>拖动以移动 · 右键拖动平移 · 滚轮缩放 · ▶ 运行</translation>
+            <source>Asks the package registries (npm, PyPI, crates.io, Go proxy) for licenses and newest versions, and osv.dev for known vulnerabilities. Only package names and versions are sent.</source>
+            <translation>向软件包仓库（npm、PyPI、crates.io、Go proxy）查询许可证和最新版本，向 osv.dev 查询已知漏洞。只发送软件包名称和版本。</translation>
         </message>
         <message>
-            <source>Properties</source>
-            <translation>属性</translation>
+            <source>Export SBOM…</source>
+            <translation>导出 SBOM…</translation>
         </message>
         <message>
-            <source>When / do</source>
-            <translation>当 / 执行</translation>
+            <source>Save a CycloneDX 1.5 JSON software bill of materials</source>
+            <translation>保存 CycloneDX 1.5 JSON 软件物料清单</translation>
         </message>
         <message>
-            <source>Details</source>
-            <translation>详细信息</translation>
+            <source>Filter</source>
+            <translation>筛选</translation>
         </message>
         <message>
-            <source>+ Event</source>
-            <translation>+ 事件</translation>
+            <source>Package</source>
+            <translation>包</translation>
         </message>
         <message>
-            <source>+ Action</source>
-            <translation>+ 动作</translation>
+            <source>Version</source>
+            <translation>版本</translation>
         </message>
         <message>
-            <source>Delete</source>
-            <translation>删除</translation>
+            <source>Newest</source>
+            <translation>最新</translation>
         </message>
         <message>
-            <source>Events</source>
-            <translation>事件</translation>
+            <source>License</source>
+            <translation>许可证</translation>
         </message>
         <message>
-            <source>// JavaScript for this object:
-// function onStart(self, game) { }
-// function onUpdate(self, game, dt) { self.x += 50 * dt; }
-// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
-// function onKey(self, key, game) { }
-// function onClick(self, game) { }</source>
-            <translation>// 此对象的 JavaScript：
-// function onStart(self, game) { }
-// function onUpdate(self, game, dt) { self.x += 50 * dt; }
-// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
-// function onKey(self, key, game) { }
-// function onClick(self, game) { }</translation>
+            <source>Vulnerabilities</source>
+            <translation>漏洞</translation>
         </message>
         <message>
-            <source>Script</source>
-            <translation>脚本</translation>
+            <source>Ecosystem</source>
+            <translation>生态系统</translation>
         </message>
         <message>
-            <source>Delete Event</source>
-            <translation>删除事件</translation>
+            <source>Manifest</source>
+            <translation>清单文件</translation>
         </message>
         <message>
-            <source>Save</source>
-            <translation>保存</translation>
+            <source>Open a folder first.</source>
+            <translation>请先打开一个文件夹。</translation>
         </message>
         <message>
-            <source>Save (Ctrl+S)</source>
-            <translation>保存 (Ctrl+S)</translation>
-        </message>
-        <message>
-            <source>Export HTML5…</source>
-            <translation>导出 HTML5…</translation>
-        </message>
-        <message>
-            <source>A web page with the game, the engine and every asset in one file</source>
-            <translation>将游戏、引擎和所有资源放在一个文件中的网页</translation>
-        </message>
-        <message>
-            <source>Run the game here (F5); Esc stops</source>
-            <translation>在此运行游戏 (F5)；Esc 停止</translation>
-        </message>
-        <message>
-            <source>Play Game</source>
-            <translation>运行游戏</translation>
-        </message>
-        <message>
-            <source>■ Stop</source>
-            <translation>■ 停止</translation>
-        </message>
-        <message>
-            <source>Stop and go back to editing</source>
-            <translation>停止并返回编辑</translation>
-        </message>
-        <message>
-            <source>Add</source>
-            <translation>相加</translation>
-        </message>
-        <message>
-            <source>Objects to place in the scene</source>
-            <translation>要放入场景的对象</translation>
-        </message>
-        <message>
-            <source>Empty Object</source>
-            <translation>空对象</translation>
-        </message>
-        <message>
-            <source>Box</source>
-            <translation>方框</translation>
-        </message>
-        <message>
-            <source>Ball</source>
-            <translation>球</translation>
-        </message>
-        <message>
-            <source>Text</source>
-            <translation>文本</translation>
-        </message>
-        <message>
-            <source>Sprite (picture)</source>
-            <translation>精灵 (图片)</translation>
-        </message>
-        <message>
-            <source>Player (platformer)</source>
-            <translation>玩家 (平台跳跃)</translation>
-        </message>
-        <message>
-            <source>Player (top-down)</source>
-            <translation>玩家 (俯视)</translation>
-        </message>
-        <message>
-            <source>Platform (solid)</source>
-            <translation>平台 (实体)</translation>
-        </message>
-        <message>
-            <source>Coin (collectible)</source>
-            <translation>金币 (可收集)</translation>
-        </message>
-        <message>
-            <source>Enemy (follows the player)</source>
-            <translation>敌人 (跟随玩家)</translation>
-        </message>
-        <message>
-            <source>Score text (on screen)</source>
-            <translation>得分文字 (屏幕上)</translation>
-        </message>
-        <message>
-            <source>+ Behaviour</source>
-            <translation>+ 行为</translation>
-        </message>
-        <message>
-            <source>Ready-made movement and game rules for the selected object</source>
-            <translation>为所选对象准备好的移动和游戏规则</translation>
-        </message>
-        <message>
-            <source>Assets</source>
-            <translation>资源</translation>
-        </message>
-        <message>
-            <source>Pictures and sounds the game uses (copied next to the scene)</source>
-            <translation>游戏使用的图片和声音 (复制到场景旁)</translation>
-        </message>
-        <message>
-            <source>Import Picture…</source>
-            <translation>导入图片…</translation>
-        </message>
-        <message>
-            <source>Import Sound…</source>
-            <translation>导入声音…</translation>
-        </message>
-        <message>
-            <source>Scene</source>
-            <translation>场景</translation>
-        </message>
-        <message>
-            <source>Size, gravity, variables, templates</source>
-            <translation>尺寸、重力、变量、模板</translation>
-        </message>
-        <message>
-            <source>Scene Settings…</source>
-            <translation>场景设置…</translation>
-        </message>
-        <message>
-            <source>Width</source>
-            <translation>宽度</translation>
-        </message>
-        <message>
-            <source> px</source>
-            <translation> px</translation>
-        </message>
-        <message>
-            <source>Height</source>
-            <translation>高度</translation>
-        </message>
-        <message>
-            <source>Gravity</source>
-            <translation>重力</translation>
-        </message>
-        <message>
-            <source>Scene Settings</source>
-            <translation>场景设置</translation>
-        </message>
-        <message>
-            <source>Background Colour…</source>
-            <translation>背景颜色…</translation>
-        </message>
-        <message>
-            <source>Background</source>
-            <translation>背景</translation>
-        </message>
-        <message>
-            <source>Add Variable…</source>
-            <translation>添加变量…</translation>
-        </message>
-        <message>
-            <source>Add Variable</source>
-            <translation>添加变量</translation>
-        </message>
-        <message>
-            <source>Name (like score, lives)</source>
-            <translation>名称 (如 score、lives)</translation>
-        </message>
-        <message>
-            <source>Make Template from Selection</source>
-            <translation>从所选内容创建模板</translation>
-        </message>
-        <message>
-            <source>Template</source>
-            <translation>模板</translation>
-        </message>
-        <message>
-            <source>Template name (for spawning)</source>
-            <translation>模板名称 (用于生成)</translation>
-        </message>
-        <message>
-            <source>Template "%1" made: spawners and "Create from template" can use it</source>
-            <translation>已创建模板“%1”：生成器和“从模板创建”可以使用它</translation>
-        </message>
-        <message>
-            <source>Duplicate Selection</source>
-            <translation>复制选择</translation>
-        </message>
-        <message>
-            <source>Duplicate</source>
-            <translation>复制一份</translation>
-        </message>
-        <message>
-            <source>Could not open %1: %2</source>
-            <translation>无法打开 %1：%2</translation>
-        </message>
-        <message>
-            <source>The scene was made by a newer RYTE</source>
-            <translation>场景由较新版本的 RYTE 创建</translation>
-        </message>
-        <message>
-            <source>This build of RYTE has no JavaScript engine (Qt QML): scenes can be edited as data but not shown or played.</source>
-            <translation>此 RYTE 版本没有 JavaScript 引擎 (Qt QML)：可以按数据编辑场景，但无法显示或运行。</translation>
+            <source>No package.json, requirements.txt, pyproject.toml, Cargo.toml, go.mod, vcpkg.json or CMake FetchContent found.</source>
+            <translation>未找到 package.json、requirements.txt、pyproject.toml、Cargo.toml、go.mod、vcpkg.json 或 CMake FetchContent。</translation>
         </message>
         <message numerus="yes">
-            <source>%n object(s)</source>
+            <source>%n package(s). Check Online adds licenses, newest versions and vulnerabilities.</source>
             <translation>
-                <numerusform>%n 个对象</numerusform>
+                <numerusform>%n 个软件包。“在线检查”会补充许可证、最新版本和漏洞。</numerusform>
             </translation>
         </message>
         <message>
-            <source>Object</source>
-            <translation>object</translation>
+            <source> (dev)</source>
+            <translation>（开发）</translation>
         </message>
         <message>
-            <source>Move</source>
-            <translation>移动</translation>
+            <source>Double-click to read about it on osv.dev</source>
+            <translation>双击在 osv.dev 上查看详情</translation>
         </message>
         <message>
-            <source>Pick an object in the scene or the list.
-Add puts new ones in; Play Game tries it.</source>
-            <translation>在场景或列表中选择一个对象。
-添加可放入新对象；运行游戏可试玩。</translation>
+            <source>Asking the registries…</source>
+            <translation>正在查询仓库…</translation>
         </message>
         <message>
-            <source>Property</source>
-            <translation>属性</translation>
+            <source>osv.dev: %1</source>
+            <translation>osv.dev：%1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Asking the registries… %n left</source>
+            <translation>
+                <numerusform>正在查询仓库… 剩余 %n 个</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n package(s)</source>
+            <translation>
+                <numerusform>%n 个软件包</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n with known vulnerabilities</source>
+            <translation>
+                <numerusform>%n 个有已知漏洞</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n with a newer version</source>
+            <translation>
+                <numerusform>%n 个有新版本</numerusform>
+            </translation>
         </message>
         <message>
-            <source>Name</source>
-            <translation>名称</translation>
+            <source>CycloneDX JSON (*.json)</source>
+            <translation>CycloneDX JSON (*.json)</translation>
         </message>
         <message>
-            <source>X</source>
-            <translation>X</translation>
+            <source>Saved %1</source>
+            <translation>已保存 %1</translation>
         </message>
         <message>
-            <source>Y</source>
-            <translation>Y</translation>
-        </message>
-        <message>
-            <source>Rotation</source>
-            <translation>旋转</translation>
-        </message>
-        <message>
-            <source>Scale X</source>
-            <translation>X 缩放</translation>
-        </message>
-        <message>
-            <source>Scale Y</source>
-            <translation>Y 缩放</translation>
-        </message>
-        <message>
-            <source>Layer (draw order)</source>
-            <translation>图层 (绘制顺序)</translation>
-        </message>
-        <message>
-            <source>Visible</source>
-            <translation>可见</translation>
-        </message>
-        <message>
-            <source>Fixed on screen (HUD)</source>
-            <translation>固定在屏幕上 (HUD)</translation>
-        </message>
-        <message>
-            <source>player, enemy…</source>
-            <translation>player、enemy…</translation>
-        </message>
-        <message>
-            <source>Tags</source>
-            <translation>标签</translation>
-        </message>
-        <message>
-            <source>Add Component</source>
-            <translation>添加组件</translation>
-        </message>
-        <message>
-            <source>Remove Component</source>
-            <translation>移除组件</translation>
-        </message>
-        <message>
-            <source>Remove</source>
-            <translation>移除</translation>
-        </message>
-        <message>
-            <source>Remove Behaviour</source>
-            <translation>移除行为</translation>
-        </message>
-        <message>
-            <source>Behaviour</source>
-            <translation>行为</translation>
-        </message>
-        <message>
-            <source>if %1</source>
-            <translation>如果 %1</translation>
-        </message>
-        <message>
-            <source>Hello</source>
-            <translation>你好</translation>
-        </message>
-        <message>
-            <source>Sprite</source>
-            <translation>精灵</translation>
-        </message>
-        <message>
-            <source>Import a picture under Assets, then choose it in the sprite's Picture box</source>
-            <translation>在“资源”下导入图片，然后在精灵的“图片”框中选择它</translation>
-        </message>
-        <message>
-            <source>Player</source>
-            <translation>玩家</translation>
-        </message>
-        <message>
-            <source>Platform</source>
-            <translation>平台</translation>
-        </message>
-        <message>
-            <source>Coin</source>
-            <translation>金币</translation>
-        </message>
-        <message>
-            <source>Enemy</source>
-            <translation>敌人</translation>
-        </message>
-        <message>
-            <source>Score</source>
-            <translation>得分</translation>
-        </message>
-        <message>
-            <source>Add %1</source>
-            <translation>添加%1</translation>
-        </message>
-        <message>
-            <source>Select an object first</source>
-            <translation>请先选择一个对象</translation>
-        </message>
-        <message>
-            <source>Add Behaviour</source>
-            <translation>添加行为</translation>
-        </message>
-        <message>
-            <source>New Event</source>
-            <translation>新事件</translation>
-        </message>
-        <message>
-            <source>Key (a, ArrowLeft, Space = " "), tag, or seconds</source>
-            <translation>按键 (a、ArrowLeft、空格 = " ")、标签或秒数</translation>
-        </message>
-        <message>
-            <source>Optional: score &gt;= 10 &amp;&amp; self.y &gt; 300</source>
-            <translation>可选：score &gt;= 10 &amp;&amp; self.y &gt; 300</translation>
-        </message>
-        <message>
-            <source>When</source>
-            <translation>when</translation>
-        </message>
-        <message>
-            <source>Which</source>
-            <translation>哪个</translation>
-        </message>
-        <message>
-            <source>Only if</source>
-            <translation>仅当</translation>
-        </message>
-        <message>
-            <source>Add Event</source>
-            <translation>添加事件</translation>
-        </message>
-        <message>
-            <source>Choose an event first (or add one)</source>
-            <translation>请先选择一个事件 (或添加一个)</translation>
-        </message>
-        <message>
-            <source>Add Action</source>
-            <translation>添加动作</translation>
-        </message>
-        <message>
-            <source>Do</source>
-            <translation>执行</translation>
-        </message>
-        <message>
-            <source>Import Sound</source>
-            <translation>导入声音</translation>
-        </message>
-        <message>
-            <source>Import Picture</source>
-            <translation>导入图片</translation>
-        </message>
-        <message>
-            <source>Sounds (*.wav *.ogg *.mp3)</source>
-            <translation>声音 (*.wav *.ogg *.mp3)</translation>
-        </message>
-        <message>
-            <source>Pictures (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</source>
-            <translation>图片 (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</translation>
-        </message>
-        <message>
-            <source>Import</source>
-            <translation>导入</translation>
-        </message>
-        <message>
-            <source>Could not copy %1</source>
-            <translation>无法复制 %1</translation>
-        </message>
-        <message>
-            <source>"%1" added; sprites and sounds can use it now</source>
-            <translation>已添加“%1”，精灵和声音现在可以使用它</translation>
-        </message>
-        <message>
-            <source>Play</source>
-            <translation>播放</translation>
-        </message>
-        <message>
-            <source>The game engine runtime is missing from this build</source>
-            <translation>此版本缺少游戏引擎运行时</translation>
-        </message>
-        <message>
-            <source>Could not read the asset %1</source>
-            <translation>无法读取资源 %1</translation>
-        </message>
-        <message>
-            <source>Export HTML5 Game</source>
-            <translation>导出 HTML5 游戏</translation>
-        </message>
-        <message>
-            <source>Web page (*.html)</source>
-            <translation>网页 (*.html)</translation>
-        </message>
-        <message>
-            <source>Export</source>
-            <translation>导出</translation>
-        </message>
-        <message>
-            <source>Exported %1: open it in any browser</source>
-            <translation>已导出 %1：可在任意浏览器中打开</translation>
-        </message>
-        <message>
-            <source>Extension Change</source>
-            <translation>扩展所做的更改</translation>
-        </message>
-        <message>
-            <source>Functions: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin and cos (degrees), atan2(y, x), distance(x1, y1, x2, y2), count("tag")</source>
-            <translation>函数：random(a, b)、randint(a, b)、min、max、abs、floor、ceil、round、sqrt、clamp(v, a, b)、sin 和 cos（角度）、atan2(y, x)、distance(x1, y1, x2, y2)、count("标签")</translation>
+            <source>Dependencies</source>
+            <translation>依赖</translation>
         </message>
     </context>
     <context>
-        <name>SceneParts</name>
+        <name>ScreenRecorder</name>
         <message>
-            <source>Shape</source>
-            <translation>形状</translation>
+            <source>Recording needs ffmpeg to make the GIF or video. Install it (brew install ffmpeg, winget install ffmpeg, or your package manager).</source>
+            <translation>录制需要 ffmpeg 来生成 GIF 或视频。请安装它（brew install ffmpeg、winget install ffmpeg 或你的包管理器）。</translation>
         </message>
         <message>
-            <source>Type</source>
-            <translation>类型</translation>
-        </message>
-        <message>
-            <source>Width</source>
-            <translation>宽度</translation>
-        </message>
-        <message>
-            <source>Height</source>
-            <translation>高度</translation>
-        </message>
-        <message>
-            <source>Radius</source>
-            <translation>半径</translation>
-        </message>
-        <message>
-            <source>Colour</source>
-            <translation>颜色</translation>
-        </message>
-        <message>
-            <source>Outline</source>
-            <translation>大纲</translation>
-        </message>
-        <message>
-            <source>Corner radius</source>
-            <translation>圆角半径</translation>
-        </message>
-        <message>
-            <source>Sprite</source>
-            <translation>精灵</translation>
-        </message>
-        <message>
-            <source>Picture</source>
-            <translation>图片</translation>
-        </message>
-        <message>
-            <source>Mirror</source>
-            <translation>镜像</translation>
-        </message>
-        <message>
-            <source>Sheet columns</source>
-            <translation>图集列数</translation>
-        </message>
-        <message>
-            <source>Sheet rows</source>
-            <translation>图集行数</translation>
-        </message>
-        <message>
-            <source>Animation fps</source>
-            <translation>动画 fps</translation>
-        </message>
-        <message>
-            <source>Animations</source>
-            <translation>动画</translation>
-        </message>
-        <message>
-            <source>idle 0-3, run 4-9@12, jump 10-12 once</source>
-            <translation>idle 0-3, run 4-9@12, jump 10-12 once</translation>
-        </message>
-        <message>
-            <source>Start animation</source>
-            <translation>起始动画</translation>
-        </message>
-        <message>
-            <source>Text</source>
-            <translation>文本</translation>
-        </message>
-        <message>
-            <source>Text ({score} shows a variable)</source>
-            <translation>文本 ({score} 显示变量)</translation>
-        </message>
-        <message>
-            <source>Size</source>
-            <translation>大小</translation>
-        </message>
-        <message>
-            <source>Align</source>
-            <translation>对齐</translation>
-        </message>
-        <message>
-            <source>Bold</source>
-            <translation>粗体</translation>
-        </message>
-        <message>
-            <source>Physics body</source>
-            <translation>物理刚体</translation>
-        </message>
-        <message>
-            <source>Gravity</source>
-            <translation>重力</translation>
-        </message>
-        <message>
-            <source>Friction</source>
-            <translation>摩擦</translation>
-        </message>
-        <message>
-            <source>Bounce</source>
-            <translation>弹性</translation>
-        </message>
-        <message>
-            <source>Air drag</source>
-            <translation>空气阻力</translation>
-        </message>
-        <message>
-            <source>Top speed</source>
-            <translation>最高速度</translation>
-        </message>
-        <message>
-            <source>Collider</source>
-            <translation>碰撞体</translation>
-        </message>
-        <message>
-            <source>Offset X</source>
-            <translation>X 偏移</translation>
-        </message>
-        <message>
-            <source>Offset Y</source>
-            <translation>Y 偏移</translation>
-        </message>
-        <message>
-            <source>Trigger (no push)</source>
-            <translation>触发器 (不推挤)</translation>
-        </message>
-        <message>
-            <source>Camera</source>
-            <translation>摄像机</translation>
-        </message>
-        <message>
-            <source>Follow this</source>
-            <translation>跟随此对象</translation>
-        </message>
-        <message>
-            <source>Zoom</source>
-            <translation>缩放</translation>
-        </message>
-        <message>
-            <source>Smoothing</source>
-            <translation>平滑</translation>
-        </message>
-        <message>
-            <source>Platformer (arrows / A D, jump with ↑ or Space)</source>
-            <translation>平台跳跃 (方向键 / A D，↑ 或空格跳)</translation>
-        </message>
-        <message>
-            <source>Speed</source>
-            <translation>速度</translation>
-        </message>
-        <message>
-            <source>Tilemap</source>
-            <translation>瓦片地图</translation>
-        </message>
-        <message>
-            <source>Map</source>
-            <translation>地图</translation>
-        </message>
-        <message>
-            <source>rows split by |; . or space is empty</source>
-            <translation>行用 | 分隔；. 或空格表示空</translation>
-        </message>
-        <message>
-            <source>Tile size</source>
-            <translation>瓦片大小</translation>
-        </message>
-        <message>
-            <source>Colours</source>
-            <translation>颜色</translation>
-        </message>
-        <message>
-            <source>#:#6b4f3a =:#2e8b57</source>
-            <translation>#:#6b4f3a =:#2e8b57</translation>
-        </message>
-        <message>
-            <source>Solid tiles</source>
-            <translation>实心瓦片</translation>
-        </message>
-        <message>
-            <source>characters that block, like #=</source>
-            <translation>会阻挡的字符，如 #=</translation>
-        </message>
-        <message>
-            <source>Particles</source>
-            <translation>粒子</translation>
-        </message>
-        <message>
-            <source>Per second</source>
-            <translation>每秒</translation>
-        </message>
-        <message>
-            <source>Life (seconds)</source>
-            <translation>寿命（秒）</translation>
-        </message>
-        <message>
-            <source>Direction (degrees, -90 = up)</source>
-            <translation>方向（度，-90 = 向上）</translation>
-        </message>
-        <message>
-            <source>Spread (degrees)</source>
-            <translation>扩散（度）</translation>
-        </message>
-        <message>
-            <source>Fade out</source>
-            <translation>淡出</translation>
-        </message>
-        <message>
-            <source>Emit all the time</source>
-            <translation>持续发射</translation>
-        </message>
-        <message>
-            <source>Jump</source>
-            <translation>跳跃</translation>
-        </message>
-        <message>
-            <source>Top-down movement (arrows / WASD)</source>
-            <translation>俯视移动 (方向键 / WASD)</translation>
-        </message>
-        <message>
-            <source>Turn to face</source>
-            <translation>朝向移动方向</translation>
-        </message>
-        <message>
-            <source>Follow another</source>
-            <translation>跟随其他对象</translation>
-        </message>
-        <message>
-            <source>Target name</source>
-            <translation>目标名称</translation>
-        </message>
-        <message>
-            <source>Stop at</source>
-            <translation>停在</translation>
-        </message>
-        <message>
-            <source>Spin</source>
-            <translation>旋转</translation>
-        </message>
-        <message>
-            <source>Degrees per second</source>
-            <translation>每秒度数</translation>
-        </message>
-        <message>
-            <source>Move steadily</source>
-            <translation>匀速移动</translation>
-        </message>
-        <message>
-            <source>X speed</source>
-            <translation>X 速度</translation>
-        </message>
-        <message>
-            <source>Y speed</source>
-            <translation>Y 速度</translation>
-        </message>
-        <message>
-            <source>Collectible</source>
-            <translation>可收集</translation>
-        </message>
-        <message>
-            <source>Adds</source>
-            <translation>增加</translation>
-        </message>
-        <message>
-            <source>To variable</source>
-            <translation>到变量</translation>
-        </message>
-        <message>
-            <source>Collected by tag</source>
-            <translation>拾取者标签</translation>
-        </message>
-        <message>
-            <source>Sound</source>
-            <translation>声音</translation>
-        </message>
-        <message>
-            <source>Hurts on touch</source>
-            <translation>接触造成伤害</translation>
-        </message>
-        <message>
-            <source>Takes</source>
-            <translation>扣除</translation>
-        </message>
-        <message>
-            <source>From variable</source>
-            <translation>从变量</translation>
-        </message>
-        <message>
-            <source>Hurts tag</source>
-            <translation>伤害的标签</translation>
-        </message>
-        <message>
-            <source>Spawner</source>
-            <translation>生成器</translation>
-        </message>
-        <message>
-            <source>Template</source>
-            <translation>模板</translation>
-        </message>
-        <message>
-            <source>Every (seconds)</source>
-            <translation>每隔 (秒)</translation>
-        </message>
-        <message>
-            <source>Wrap around the screen</source>
-            <translation>穿越屏幕边缘</translation>
-        </message>
-        <message>
-            <source>Remove when off screen</source>
-            <translation>离开屏幕时移除</translation>
-        </message>
-        <message>
-            <source>Margin</source>
-            <translation>边距</translation>
-        </message>
-        <message>
-            <source>Blink</source>
-            <translation>闪烁</translation>
-        </message>
-        <message>
-            <source>Times per second</source>
-            <translation>每秒次数</translation>
-        </message>
-        <message>
-            <source>Target (empty = self, other, or a name)</source>
-            <translation>目标 (留空为自身、other 或名称)</translation>
-        </message>
-        <message>
-            <source>Set variable</source>
-            <translation>设置变量</translation>
-        </message>
-        <message>
-            <source>Variable</source>
-            <translation>变量</translation>
-        </message>
-        <message>
-            <source>Value (expression)</source>
-            <translation>值 (表达式)</translation>
-        </message>
-        <message>
-            <source>Add to variable</source>
-            <translation>增加变量</translation>
-        </message>
-        <message>
-            <source>Amount (expression)</source>
-            <translation>数量 (表达式)</translation>
-        </message>
-        <message>
-            <source>Move by</source>
-            <translation>移动距离</translation>
-        </message>
-        <message>
-            <source>X</source>
-            <translation>X</translation>
-        </message>
-        <message>
-            <source>Y</source>
-            <translation>Y</translation>
-        </message>
-        <message>
-            <source>Move to</source>
-            <translation>移动到</translation>
-        </message>
-        <message>
-            <source>Set speed</source>
-            <translation>设置速度</translation>
-        </message>
-        <message>
-            <source>Push</source>
-            <translation>推送</translation>
-        </message>
-        <message>
-            <source>Rotate</source>
-            <translation>旋转</translation>
-        </message>
-        <message>
-            <source>Degrees</source>
-            <translation>角度</translation>
-        </message>
-        <message>
-            <source>Create from template</source>
-            <translation>从模板创建</translation>
-        </message>
-        <message>
-            <source>Remove</source>
-            <translation>移除</translation>
-        </message>
-        <message>
-            <source>Show</source>
-            <translation>显示</translation>
-        </message>
-        <message>
-            <source>Hide</source>
-            <translation>隐藏</translation>
-        </message>
-        <message>
-            <source>Set text</source>
-            <translation>设置文本</translation>
-        </message>
-        <message>
-            <source>Text ({score} for variables)</source>
-            <translation>文本 (变量用 {score})</translation>
-        </message>
-        <message>
-            <source>Play music</source>
-            <translation>播放音乐</translation>
-        </message>
-        <message>
-            <source>Volume (0-1)</source>
-            <translation>音量（0-1）</translation>
-        </message>
-        <message>
-            <source>Loop</source>
-            <translation>循环</translation>
-        </message>
-        <message>
-            <source>Stop music</source>
-            <translation>停止音乐</translation>
-        </message>
-        <message>
-            <source>Set music volume</source>
-            <translation>设置音乐音量</translation>
-        </message>
-        <message>
-            <source>Burst of particles</source>
-            <translation>爆发粒子</translation>
-        </message>
-        <message>
-            <source>How many</source>
-            <translation>数量</translation>
-        </message>
-        <message>
-            <source>Animate a value (tween)</source>
-            <translation>平滑改变数值（补间）</translation>
-        </message>
-        <message>
-            <source>Value</source>
-            <translation>值</translation>
-        </message>
-        <message>
-            <source>To (expression)</source>
-            <translation>目标值（表达式）</translation>
-        </message>
-        <message>
-            <source>Add to the current value</source>
-            <translation>加到当前值</translation>
-        </message>
-        <message>
-            <source>Seconds</source>
-            <translation>秒</translation>
-        </message>
-        <message>
-            <source>Easing</source>
-            <translation>缓动</translation>
-        </message>
-        <message>
-            <source>Play animation</source>
-            <translation>播放动画</translation>
-        </message>
-        <message>
-            <source>Animation name</source>
-            <translation>动画名称</translation>
-        </message>
-        <message>
-            <source>Play sound</source>
-            <translation>播放声音</translation>
-        </message>
-        <message>
-            <source>Go to scene</source>
-            <translation>转到场景</translation>
-        </message>
-        <message>
-            <source>Scene file name</source>
-            <translation>场景文件名</translation>
-        </message>
-        <message>
-            <source>Restart the scene</source>
-            <translation>重新开始场景</translation>
-        </message>
-        <message>
-            <source>Log a message</source>
-            <translation>记录消息</translation>
-        </message>
-        <message>
-            <source>When the game starts</source>
-            <translation>游戏开始时</translation>
-        </message>
-        <message>
-            <source>Every frame</source>
-            <translation>每帧</translation>
-        </message>
-        <message>
-            <source>When a key is pressed</source>
-            <translation>按下按键时</translation>
-        </message>
-        <message>
-            <source>While a key is held</source>
-            <translation>按住按键时</translation>
-        </message>
-        <message>
-            <source>When it touches (tag or name)</source>
-            <translation>碰到时 (标签或名称)</translation>
-        </message>
-        <message>
-            <source>When clicked</source>
-            <translation>被点击时</translation>
-        </message>
-        <message>
-            <source>Every N seconds</source>
-            <translation>每 N 秒</translation>
-        </message>
-        <message>
-            <source>Shake the screen</source>
-            <translation>屏幕震动</translation>
-        </message>
-        <message>
-            <source>Strength (pixels)</source>
-            <translation>强度（像素）</translation>
-        </message>
-        <message>
-            <source>Set game speed</source>
-            <translation>设置游戏速度</translation>
-        </message>
-        <message>
-            <source>Speed (1 = normal, 0.3 = slow motion, 0 = pause)</source>
-            <translation>速度（1 = 正常，0.3 = 慢动作，0 = 暂停）</translation>
-        </message>
-        <message>
-            <source>Save the game (variables)</source>
-            <translation>保存游戏（变量）</translation>
-        </message>
-        <message>
-            <source>Load the saved game</source>
-            <translation>读取存档</translation>
+            <source>Nothing was recorded.</source>
+            <translation>没有录制任何内容。</translation>
         </message>
     </context>
     <context>
@@ -25116,6 +27193,14 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>外观</translation>
         </message>
         <message>
+            <source>Run Tools Where the Code Lives</source>
+            <translation>在代码所在处运行工具</translation>
+        </message>
+        <message>
+            <source>In a remote folder (SSH) or a dev container, language servers, tasks and run commands start on the server or in the container, where the project's compilers and libraries are. Off runs them on this computer, on the local copy.</source>
+            <translation>在远程文件夹（SSH）或开发容器中，语言服务器、任务和运行命令会在项目编译器和库所在的服务器或容器中启动。关闭后在本机的本地副本上运行。</translation>
+        </message>
+        <message>
             <source>Check Assets</source>
             <translation>检查资源</translation>
         </message>
@@ -25220,8 +27305,8 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>工作室跟随文件</translation>
         </message>
         <message>
-            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio, and a UI design or flow to the Dev Studio. Off: everything opens in the Code Studio.</source>
-            <translation>打开图片、字体、声音、视频、3D 模型或图纸时切换到 Designer Studio，打开 UI 设计或流程时切换到 Dev Studio。关闭：全部在 Code Studio 中打开。</translation>
+            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio. Off: everything opens in the Code Studio.</source>
+            <translation>打开图片、字体、声音、视频、3D 模型或图纸时切换到 Designer Studio。关闭：全部在 Code Studio 中打开。</translation>
         </message>
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
@@ -29272,6 +31357,13 @@ Add puts new ones in; Play Game tries it.</source>
         </message>
     </context>
     <context>
+        <name>Signatures</name>
+        <message>
+            <source>not a RYTE signature file</source>
+            <translation>不是 RYTE 签名文件</translation>
+        </message>
+    </context>
+    <context>
         <name>SimpleTerminal</name>
         <message>
             <source>Stop (Ctrl+C)</source>
@@ -30470,28 +32562,8 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
     <context>
         <name>StudioHome</name>
         <message>
-            <source>Build screens visually and draw programs as flows that run here and export to Python.</source>
-            <translation>可视化地构建界面，把程序画成流程，在这里运行并导出为 Python。</translation>
-        </message>
-        <message>
             <source>Pixel art and painting, sound and video trimming; 3D models (.obj, .stl, .ply), CAD drawings (.dxf) and documents (.docx, .hwp, .hwpx, .xlsx, .pptx) open for viewing and export.</source>
             <translation>像素画与绘画，声音和视频裁剪；可打开查看并导出 3D 模型（.obj、.stl、.ply）、CAD 图纸（.dxf）和文档（.docx、.hwp、.hwpx、.xlsx、.pptx）。</translation>
-        </message>
-        <message>
-            <source>New UI Design</source>
-            <translation>新建 UI 设计</translation>
-        </message>
-        <message>
-            <source>Open UI Design (.ryui)…</source>
-            <translation>打开 UI 设计 (.ryui)…</translation>
-        </message>
-        <message>
-            <source>New Flow (visual program)</source>
-            <translation>新建流程（可视化程序）</translation>
-        </message>
-        <message>
-            <source>New Game Scene</source>
-            <translation>新建游戏场景</translation>
         </message>
         <message>
             <source>New Pixel Art</source>
@@ -30516,10 +32588,6 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
         <message>
             <source>Trim Sound or Video…</source>
             <translation>裁剪声音或视频…</translation>
-        </message>
-        <message>
-            <source>Dev Studio</source>
-            <translation>Dev Studio</translation>
         </message>
         <message>
             <source>Designer Studio</source>
@@ -31709,6 +33777,143 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
         </message>
     </context>
     <context>
+        <name>TranslationEditor</name>
+        <message>
+            <source>Open…</source>
+            <translation>打开…</translation>
+        </message>
+        <message>
+            <source>Translation File…</source>
+            <translation>翻译文件…</translation>
+        </message>
+        <message>
+            <source>Translations (*.json *.arb *.po *.ts)</source>
+            <translation>翻译 (*.json *.arb *.po *.ts)</translation>
+        </message>
+        <message>
+            <source>Folder of Translations…</source>
+            <translation>翻译文件夹…</translation>
+        </message>
+        <message>
+            <source>Filter</source>
+            <translation>筛选</translation>
+        </message>
+        <message>
+            <source>Only missing</source>
+            <translation>仅缺失项</translation>
+        </message>
+        <message>
+            <source>Fill Missing with AI</source>
+            <translation>用 AI 填补缺失项</translation>
+        </message>
+        <message>
+            <source>Translates up to %1 missing strings of the selected language column with the AI chat's model</source>
+            <translation>使用 AI 聊天的模型，翻译所选语言列中最多 %1 个缺失的字符串</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Open a translation file (.json, .arb, .po, .ts) or the folder that holds them; the other languages next to it open too.</source>
+            <translation>打开翻译文件（.json、.arb、.po、.ts）或包含它们的文件夹；旁边的其他语言也会一起打开。</translation>
+        </message>
+        <message>
+            <source>Translations</source>
+            <translation>翻译</translation>
+        </message>
+        <message>
+            <source>Translations · %1</source>
+            <translation>翻译 · %1</translation>
+        </message>
+        <message>
+            <source>Discard the unsaved translations?</source>
+            <translation>放弃未保存的翻译？</translation>
+        </message>
+        <message>
+            <source>Could not open: %1</source>
+            <translation>无法打开：%1</translation>
+        </message>
+        <message>
+            <source>Key</source>
+            <translation>键</translation>
+        </message>
+        <message>
+            <source>Source (%1)</source>
+            <translation>原文（%1）</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>来源</translation>
+        </message>
+        <message>
+            <source>Plural forms: edit them in the file</source>
+            <translation>复数形式：请在文件中编辑</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n missing</source>
+            <translation>
+                <numerusform>缺少 %n 个</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>complete</source>
+            <translation>已完成</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n string(s)</source>
+            <translation>
+                <numerusform>%n 个字符串</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Could not save:
+%1</source>
+            <translation>无法保存：
+%1</translation>
+        </message>
+        <message>
+            <source>Click a cell in the language column to fill first.</source>
+            <translation>请先点击要填写的语言列中的单元格。</translation>
+        </message>
+        <message>
+            <source>Choose a model in the AI chat first (AI › AI Chat).</source>
+            <translation>请先在 AI 聊天中选择模型（AI › AI 聊天）。</translation>
+        </message>
+        <message>
+            <source>%1 needs an API key: run AI: Set API Key… first.</source>
+            <translation>%1 需要 API 密钥：请先运行“AI：设置 API 密钥…”。</translation>
+        </message>
+        <message>
+            <source>Nothing is missing in %1.</source>
+            <translation>%1 中没有缺失项。</translation>
+        </message>
+        <message>
+            <source>The AI request failed: %1</source>
+            <translation>AI 请求失败：%1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Filled %n string(s) in %1. Check them, then Save; press again for more.</source>
+            <translation>
+                <numerusform>已在 %1 中填写 %n 个字符串。检查后保存；再按一次可继续填写。</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>The answer had no translations I could read.</source>
+            <translation>响应中没有可读取的翻译。</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>停止</translation>
+        </message>
+        <message numerus="yes">
+            <source>Asking %1 to translate %n string(s)…</source>
+            <translation>
+                <numerusform>正在请 %1 翻译 %n 个字符串…</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
         <name>TreeScreenshot</name>
         <message>
             <source>Screenshot of %1</source>
@@ -31745,541 +33950,6 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
         <message>
             <source>PNG image (*.png)</source>
             <translation>PNG 图像 (*.png)</translation>
-        </message>
-    </context>
-    <context>
-        <name>UiDesigner</name>
-        <message>
-            <source>+ Text</source>
-            <translation>+ 文本</translation>
-        </message>
-        <message>
-            <source>+ Button</source>
-            <translation>+ 按钮</translation>
-        </message>
-        <message>
-            <source>+ Box</source>
-            <translation>+ 方框</translation>
-        </message>
-        <message>
-            <source>+ Input</source>
-            <translation>+ 输入框</translation>
-        </message>
-        <message>
-            <source>+ Image…</source>
-            <translation>+ 图片…</translation>
-        </message>
-        <message>
-            <source>Duplicate</source>
-            <translation>复制一份</translation>
-        </message>
-        <message>
-            <source>Copy the selected element (Ctrl+D)</source>
-            <translation>复制所选元素 (Ctrl+D)</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>删除</translation>
-        </message>
-        <message>
-            <source>Delete the selected element (Delete)</source>
-            <translation>删除所选元素 (Delete)</translation>
-        </message>
-        <message>
-            <source>Bring to front</source>
-            <translation>置于顶层</translation>
-        </message>
-        <message>
-            <source>To Front</source>
-            <translation>置于顶层</translation>
-        </message>
-        <message>
-            <source>Send to back</source>
-            <translation>置于底层</translation>
-        </message>
-        <message>
-            <source>To Back</source>
-            <translation>置于底层</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>撤销</translation>
-        </message>
-        <message>
-            <source>Undo (Ctrl+Z)</source>
-            <translation>撤销 (Ctrl+Z)</translation>
-        </message>
-        <message>
-            <source>Redo</source>
-            <translation>重做</translation>
-        </message>
-        <message>
-            <source>Redo (Ctrl+Shift+Z)</source>
-            <translation>重做 (Ctrl+Shift+Z)</translation>
-        </message>
-        <message>
-            <source>Desktop 1280×800</source>
-            <translation>桌面 1280×800</translation>
-        </message>
-        <message>
-            <source>Window 800×600</source>
-            <translation>窗口 800×600</translation>
-        </message>
-        <message>
-            <source>Phone 390×844</source>
-            <translation>手机 390×844</translation>
-        </message>
-        <message>
-            <source>Tablet 820×1180</source>
-            <translation>平板 820×1180</translation>
-        </message>
-        <message>
-            <source>Custom…</source>
-            <translation>自定义…</translation>
-        </message>
-        <message>
-            <source>Screen size</source>
-            <translation>界面尺寸</translation>
-        </message>
-        <message>
-            <source>Preview</source>
-            <translation>预览</translation>
-        </message>
-        <message>
-            <source>Export as HTML and show it</source>
-            <translation>导出为 HTML 并显示</translation>
-        </message>
-        <message>
-            <source>Export HTML…</source>
-            <translation>导出 HTML…</translation>
-        </message>
-        <message>
-            <source>Save the screen as a standalone HTML page</source>
-            <translation>将界面保存为独立的 HTML 页面</translation>
-        </message>
-        <message>
-            <source>Export QML…</source>
-            <translation>导出 QML…</translation>
-        </message>
-        <message>
-            <source>Save the screen as a Qt Quick (QML) file, anchors included</source>
-            <translation>将界面保存为 Qt Quick (QML) 文件，包括锚定</translation>
-        </message>
-        <message>
-            <source>Export React…</source>
-            <translation>导出 React…</translation>
-        </message>
-        <message>
-            <source>Save the screen as a React component (JSX)</source>
-            <translation>将界面保存为 React 组件（JSX）</translation>
-        </message>
-        <message>
-            <source>Align</source>
-            <translation>对齐</translation>
-        </message>
-        <message>
-            <source>Line up the selected elements; one element lines up with the screen</source>
-            <translation>对齐所选元素；只选一个时与屏幕对齐</translation>
-        </message>
-        <message>
-            <source>Left Edges</source>
-            <translation>左边</translation>
-        </message>
-        <message>
-            <source>Horizontal Centres</source>
-            <translation>水平居中</translation>
-        </message>
-        <message>
-            <source>Right Edges</source>
-            <translation>右边</translation>
-        </message>
-        <message>
-            <source>Top Edges</source>
-            <translation>顶边</translation>
-        </message>
-        <message>
-            <source>Vertical Centres</source>
-            <translation>垂直居中</translation>
-        </message>
-        <message>
-            <source>Bottom Edges</source>
-            <translation>底边</translation>
-        </message>
-        <message>
-            <source>Distribute Horizontally</source>
-            <translation>水平均匀分布</translation>
-        </message>
-        <message>
-            <source>Distribute Vertically</source>
-            <translation>垂直均匀分布</translation>
-        </message>
-        <message>
-            <source>Select three or more elements to distribute.</source>
-            <translation>请选择三个或更多元素进行分布。</translation>
-        </message>
-        <message>
-            <source>Arrange</source>
-            <translation>排列</translation>
-        </message>
-        <message>
-            <source>Place the selected elements in a row, a column or a grid</source>
-            <translation>将所选元素排成一行、一列或网格</translation>
-        </message>
-        <message>
-            <source>In a Row…</source>
-            <translation>排成一行…</translation>
-        </message>
-        <message>
-            <source>In a Column…</source>
-            <translation>排成一列…</translation>
-        </message>
-        <message>
-            <source>In a Grid…</source>
-            <translation>排成网格…</translation>
-        </message>
-        <message>
-            <source>Select two or more elements to arrange.</source>
-            <translation>请选择两个或更多元素进行排列。</translation>
-        </message>
-        <message>
-            <source>Gap (px):</source>
-            <translation>间距 (px)：</translation>
-        </message>
-        <message>
-            <source>Columns:</source>
-            <translation>列数：</translation>
-        </message>
-        <message>
-            <source>Group into Row Container</source>
-            <translation>组合到行容器</translation>
-        </message>
-        <message>
-            <source>Group into Column Container</source>
-            <translation>组合到列容器</translation>
-        </message>
-        <message>
-            <source>Group into Wrapping Container</source>
-            <translation>组合到自动换行容器</translation>
-        </message>
-        <message>
-            <source>Take Out of Container</source>
-            <translation>移出容器</translation>
-        </message>
-        <message>
-            <source>Left</source>
-            <translation>左侧</translation>
-        </message>
-        <message>
-            <source>Center</source>
-            <translation>居中</translation>
-        </message>
-        <message>
-            <source>Right</source>
-            <translation>右侧</translation>
-        </message>
-        <message>
-            <source>None</source>
-            <translation>无</translation>
-        </message>
-        <message>
-            <source>Stretch</source>
-            <translation>拉伸</translation>
-        </message>
-        <message>
-            <source>What the element keeps when the screen gets wider or narrower</source>
-            <translation>屏幕变宽或变窄时元素保持的位置</translation>
-        </message>
-        <message>
-            <source>Top</source>
-            <translation>顶部</translation>
-        </message>
-        <message>
-            <source>Bottom</source>
-            <translation>底部</translation>
-        </message>
-        <message>
-            <source>What the element keeps when the screen gets taller or shorter</source>
-            <translation>屏幕变高或变矮时元素保持的位置</translation>
-        </message>
-        <message>
-            <source>Name</source>
-            <translation>名称</translation>
-        </message>
-        <message>
-            <source>Text</source>
-            <translation>文本</translation>
-        </message>
-        <message>
-            <source>X</source>
-            <translation>X</translation>
-        </message>
-        <message>
-            <source>Y</source>
-            <translation>Y</translation>
-        </message>
-        <message>
-            <source>Width</source>
-            <translation>宽度</translation>
-        </message>
-        <message>
-            <source>Height</source>
-            <translation>高度</translation>
-        </message>
-        <message>
-            <source>Font size</source>
-            <translation>字号</translation>
-        </message>
-        <message>
-            <source>Font weight</source>
-            <translation>字重</translation>
-        </message>
-        <message>
-            <source>Text align</source>
-            <translation>文本对齐</translation>
-        </message>
-        <message>
-            <source>Text colour</source>
-            <translation>文字颜色</translation>
-        </message>
-        <message>
-            <source>Background</source>
-            <translation>背景</translation>
-        </message>
-        <message>
-            <source>Border colour</source>
-            <translation>边框颜色</translation>
-        </message>
-        <message>
-            <source>Gradient to</source>
-            <translation>渐变至</translation>
-        </message>
-        <message>
-            <source>Gradient angle</source>
-            <translation>渐变角度</translation>
-        </message>
-        <message>
-            <source>Shadow blur</source>
-            <translation>阴影模糊</translation>
-        </message>
-        <message>
-            <source>Border width</source>
-            <translation>边框宽度</translation>
-        </message>
-        <message>
-            <source>Corner radius</source>
-            <translation>圆角半径</translation>
-        </message>
-        <message>
-            <source>Opacity</source>
-            <translation>不透明度</translation>
-        </message>
-        <message>
-            <source>Rotation</source>
-            <translation>旋转</translation>
-        </message>
-        <message>
-            <source>Anchor (horizontal)</source>
-            <translation>锚定（水平）</translation>
-        </message>
-        <message>
-            <source>Anchor (vertical)</source>
-            <translation>锚定（垂直）</translation>
-        </message>
-        <message>
-            <source>Row</source>
-            <translation>行</translation>
-        </message>
-        <message>
-            <source>Column</source>
-            <translation>列</translation>
-        </message>
-        <message>
-            <source>Wrap</source>
-            <translation>换行</translation>
-        </message>
-        <message>
-            <source>How this element places the elements inside it</source>
-            <translation>此元素如何排列其中的元素</translation>
-        </message>
-        <message>
-            <source>Another screen (.ryui in the same folder) that a click opens in Preview and in the exported HTML, React and QML</source>
-            <translation>单击时打开的另一个界面（同一文件夹中的 .ryui），在预览以及导出的 HTML、React 和 QML 中生效</translation>
-        </message>
-        <message>
-            <source>Layout of children</source>
-            <translation>子元素布局</translation>
-        </message>
-        <message>
-            <source>Gap</source>
-            <translation>间距</translation>
-        </message>
-        <message>
-            <source>Padding</source>
-            <translation>内边距</translation>
-        </message>
-        <message>
-            <source>On click, go to</source>
-            <translation>单击时转到</translation>
-        </message>
-        <message>
-            <source>Colour</source>
-            <translation>颜色</translation>
-        </message>
-        <message>
-            <source>Gradient Colour</source>
-            <translation>渐变颜色</translation>
-        </message>
-        <message>
-            <source> copy</source>
-            <translation> 副本</translation>
-        </message>
-        <message>
-            <source>Ctrl+D</source>
-            <translation>Ctrl+D</translation>
-        </message>
-        <message>
-            <source>Screen Size</source>
-            <translation>屏幕大小</translation>
-        </message>
-        <message>
-            <source>Width × height (px):</source>
-            <translation>宽 × 高 (px)：</translation>
-        </message>
-        <message>
-            <source>Export HTML</source>
-            <translation>导出 HTML</translation>
-        </message>
-        <message>
-            <source>Saved %1</source>
-            <translation>已保存 %1</translation>
-        </message>
-        <message>
-            <source>Untitled UI</source>
-            <translation>未命名 UI</translation>
-        </message>
-        <message>
-            <source>Choose an Image</source>
-            <translation>选择图片</translation>
-        </message>
-        <message>
-            <source>Images (*.png *.jpg *.jpeg *.gif *.webp *.svg)</source>
-            <translation>图片 (*.png *.jpg *.jpeg *.gif *.webp *.svg)</translation>
-        </message>
-        <message>
-            <source>Custom: %1×%2</source>
-            <translation>自定义：%1×%2</translation>
-        </message>
-        <message>
-            <source>Add…</source>
-            <translation>添加…</translation>
-        </message>
-        <message>
-            <source>(nothing)</source>
-            <translation>（无）</translation>
-        </message>
-        <message>
-            <source>%1 (missing)</source>
-            <translation>%1（缺失）</translation>
-        </message>
-        <message>
-            <source>Export React</source>
-            <translation>导出 React</translation>
-        </message>
-        <message>
-            <source>React component (*.jsx)</source>
-            <translation>React 组件 (*.jsx)</translation>
-        </message>
-        <message>
-            <source>Export QML</source>
-            <translation>导出 QML</translation>
-        </message>
-        <message>
-            <source>QML file (*.qml)</source>
-            <translation>QML 文件 (*.qml)</translation>
-        </message>
-        <message>
-            <source>UI Designer</source>
-            <translation>UI 设计器</translation>
-        </message>
-        <message>
-            <source>Could not open %1: %2</source>
-            <translation>无法打开 %1：%2</translation>
-        </message>
-        <message>
-            <source>Save UI</source>
-            <translation>保存 UI</translation>
-        </message>
-        <message>
-            <source>RYTE UI (*.ryui)</source>
-            <translation>RYTE UI (*.ryui)</translation>
-        </message>
-        <message>
-            <source>Could not save %1: %2</source>
-            <translation>无法保存 %1：%2</translation>
-        </message>
-        <message>
-            <source>Run App</source>
-            <translation>运行应用</translation>
-        </message>
-        <message>
-            <source>App Window</source>
-            <translation>应用窗口</translation>
-        </message>
-        <message>
-            <source>Frameless (the app draws its own window)</source>
-            <translation>无边框 (应用自行绘制窗口)</translation>
-        </message>
-        <message>
-            <source>Own title bar with close and minimise (frameless)</source>
-            <translation>带关闭和最小化的自有标题栏 (无边框)</translation>
-        </message>
-        <message>
-            <source>Resizable</source>
-            <translation>可调整大小</translation>
-        </message>
-        <message>
-            <source>Always on top</source>
-            <translation>总在最前</translation>
-        </message>
-        <message>
-            <source> px</source>
-            <translation> px</translation>
-        </message>
-        <message>
-            <source>Window opacity</source>
-            <translation>窗口不透明度</translation>
-        </message>
-        <message>
-            <source>Title bar colour</source>
-            <translation>标题栏颜色</translation>
-        </message>
-        <message>
-            <source>Title text colour</source>
-            <translation>标题文字颜色</translation>
-        </message>
-        <message>
-            <source>App Script</source>
-            <translation>应用脚本</translation>
-        </message>
-        <message>
-            <source>JavaScript run when the app starts. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</source>
-            <translation>应用启动时运行的 JavaScript。app.text("name")、app.setText("name", "…")、app.value("input")、app.show/hide("name")、app.setColor/setBackground("name", "#hex")、app.navigate("screen")、app.message("…")、app.setTitle("…")、app.close()、app.vars。</translation>
-        </message>
-        <message>
-            <source>Click Script</source>
-            <translation>点击脚本</translation>
-        </message>
-        <message>
-            <source>Select an element first</source>
-            <translation>请先选择一个元素</translation>
-        </message>
-        <message>
-            <source>Click Script: %1</source>
-            <translation>点击脚本：%1</translation>
-        </message>
-        <message>
-            <source>JavaScript run when this element is clicked in the running app; `self` is its name. Example: app.setText("result", app.value("name") + "!")</source>
-            <translation>在运行的应用中点击此元素时运行的 JavaScript；`self` 是其名称。例：app.setText("result", app.value("name") + "!")</translation>
         </message>
     </context>
     <context>
@@ -33229,8 +34899,8 @@ Ctrl+Enter 运行光标所在的语句 (或选区)。</translation>
             <translation>打开新窗口，而不是使用正在运行的窗口</translation>
         </message>
         <message>
-            <source>Start in a Studio: code, dev or designer</source>
-            <translation>以工作室启动：code、dev 或 designer</translation>
+            <source>Start in a Studio: code or designer</source>
+            <translation>以工作室启动：code 或 designer</translation>
         </message>
         <message>
             <source>Install an extension (.rytex / .vsix file or folder), then exit</source>

@@ -492,7 +492,7 @@ static QStringList prepareCommands(const QJsonObject &cfg, const QString &file)
 	return out;
 }
 
-QString DebugManager::findNativeAdapter(QString *program, QStringList *args) const
+QString DebugManager::findNativeAdapter(QString *program, QStringList *args)
 {
 	// lldb-dap (LLVM / Xcode) or GDB 14+ in DAP mode.
 	*program = Env::findFirstTool({ QStringLiteral("lldb-dap"), QStringLiteral("lldb-vscode") });

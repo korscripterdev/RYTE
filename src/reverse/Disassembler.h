@@ -33,6 +33,7 @@ struct Insn {
 	bool isConditional = false;
 	bool isReturn = false;
 	quint64 target = 0; // direct branch or call target, 0 when indirect
+	quint64 ref = 0;	// address an operand points at (rip-relative, absolute, adr, adrp + add/ldr), 0 when none
 };
 
 QList<Insn> disassemble(Arch arch, const QByteArray &code, quint64 address, int maxCount = 1000000);
@@ -58,5 +59,11 @@ using Reader = std::function<QByteArray(quint64 address, int size)>;
 
 // Recursive descent from the entry: follows direct branches, stops at returns and indirect jumps.
 Function analyze(Arch arch, const Reader &read, quint64 entry, const QString &name, int maxInsns = 20000);
+
+// No-operation instructions filling exactly `size` bytes; empty when the CPU can't fill that size.
+QByteArray nop(Arch arch, int size, bool bigEndian);
+// The same branch with the opposite condition (jz ↔ jnz, b.eq ↔ b.ne, cbz ↔ cbnz); empty when
+// there is none or the CPU isn't supported (x86 and ARM64 are).
+QByteArray invertCondition(Arch arch, const QByteArray &insn);
 
 } // namespace Disasm

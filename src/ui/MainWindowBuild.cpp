@@ -1,3 +1,5 @@
+#include "remote/ExecTarget.h"
+#include "remote/RemoteSync.h"
 #include "ui/MainWindow.h"
 #include "log/Log.h"
 
@@ -24,6 +26,7 @@
 #include <climits>
 #include <QtConcurrent>
 
+#include "ai/AiCli.h"
 #include "core/Env.h"
 #include "core/Settings.h"
 #include "core/Tasks.h"
@@ -392,7 +395,8 @@ void MainWindow::publishProblems(const QString &command, int exitCode, const QSt
 			notify(tr("preLaunchTask \"%1\" failed (exit code %2); debugging was not started").arg(pending.label).arg(exitCode), Toast::Error);
 		}
 	}
-	QList<ProblemMatchers::Problem> problems = ProblemMatchers::match(pending.matchers, output, pending.cwd);
+	// Paths printed on an SSH host or in a container point at the folder there.
+	QList<ProblemMatchers::Problem> problems = ProblemMatchers::match(pending.matchers, ExecTarget::forFolder(m_root).mapOutput(output), pending.cwd);
 	// Which package, where, and the line to fix; errors raised inside libraries move to your code.
 	ProblemExplain::enrich(problems, output, m_root.isEmpty() ? pending.cwd : m_root);
 	QHash<QString, QList<LspDiagnostic>> byPath;
@@ -429,7 +433,42 @@ void MainWindow::runInTerminal(const QString &command, const QString &cwd)
 		showBottomTab(TerminalTab);
 	}
 	recordRun(command, cwd.isEmpty() ? m_root : cwd);
-	m_terminal->runCommand(command, cwd.isEmpty() ? m_root : cwd, Settings::boolValue("run.clearTerminal"));
+	const ExecTarget::Target target = ExecTarget::forFolder(m_root);
+	if (!target.active()) {
+		m_terminal->runCommand(command, cwd.isEmpty() ? m_root : cwd, Settings::boolValue("run.clearTerminal"));
+		return;
+	}
+	// On the SSH host or in the container. The problems found in the output are kept under the
+	// line the terminal really runs, and their paths are mapped back (publishProblems).
+	QString program;
+	QStringList args;
+	target.command(command, cwd, true, &program, &args);
+	const QString line = AiCli::shellCommand(program, args, Env::isWindows());
+	if (m_pendingMatchers.contains(command)) {
+		m_pendingMatchers.insert(line, m_pendingMatchers.take(command));
+	}
+	const QString dir = cwd.isEmpty() ? m_root : cwd;
+	const auto run = [this, line, dir] { m_terminal->runCommand(line, dir, Settings::boolValue("run.clearTerminal")); };
+	if (target.kind != ExecTarget::Target::Ssh || !m_remoteSync) {
+		run(); // a container sees the folder itself
+		return;
+	}
+	// The host must have the files just saved: push first, then run.
+	// shortcut: waits for the next push to finish; a push that scanned before the save could finish first, rare with 3 s pushes.
+	auto *once = new QMetaObject::Connection;
+	*once = connect(m_remoteSync, &RemoteSync::finished, this, [this, once, run](bool push, bool ok, const QString &error) {
+		if (!push) {
+			return;
+		}
+		disconnect(*once);
+		delete once;
+		if (!ok) {
+			notify(tr("Could not send the changes to the server before running: %1").arg(error), Toast::Error);
+			return;
+		}
+		run();
+	});
+	m_remoteSync->push();
 }
 
 // ---------------------------------------------------------------------------

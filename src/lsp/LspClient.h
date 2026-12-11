@@ -6,6 +6,8 @@
 #include <QJsonValue>
 #include <QObject>
 #include <QProcess>
+
+#include "remote/ExecTarget.h"
 #include <functional>
 
 struct LspDiagnostic {
@@ -197,6 +199,8 @@ public:
 	void requestWorkspaceSymbols(const QString &query, std::function<void(QList<LspHierarchyItem>)> callback);
 	void executeCommandWithResult(const QString &command, const QJsonArray &arguments, std::function<void(const QJsonValue &)> callback);
 	void setInitializationOptions(const QJsonObject &options) { m_initializationOptions = options; }
+	// A server on an SSH host or in a container: file URIs are rewritten both ways.
+	void setTarget(const ExecTarget::Target &target) { m_target = target; }
 	// Answers workspace/configuration requests: section name -> settings object.
 	void setConfigurationProvider(std::function<QJsonValue(const QString &section)> provider) { m_configProvider = std::move(provider); }
 	// Tells the server to pull its configuration again.
@@ -227,6 +231,7 @@ private:
 	QStringList m_arguments;
 	QString m_rootPath;
 	QProcess m_process;
+	ExecTarget::Target m_target;
 	QByteArray m_buffer;
 	int m_nextId = 1;
 	bool m_initialized = false;

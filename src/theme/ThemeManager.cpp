@@ -433,7 +433,7 @@ QStringList ThemeManager::iconNames()
 		"eye", "layout", "sidebar-left", "sidebar-left-on", "sidebar-right", "sidebar-right-on",
 		"panel-bottom", "panel-bottom-on", "split", "list-tree",
 		"bug", "continue", "pause", "step-over", "step-into", "step-out", "restart", "stop", "breakpoint", "diamond", "shield",
-		"copy", "save", "music", "video", "volume", "volume-off", "repeat", "zoom-in", "zoom-out", "fullscreen", "help", "pipette", "globe", "home", "arrow-left", "arrow-right", "external", "devtools", "live", "code-js", "pdf", "thumbnails", "chevron-up", "fit-width", "fit-page", "more", "sparkle", "cpu", "zap",
+		"copy", "save", "music", "video", "volume", "volume-off", "repeat", "zoom-in", "zoom-out", "fullscreen", "help", "pipette", "globe", "home", "arrow-left", "arrow-right", "external", "devtools", "live", "code-js", "pdf", "thumbnails", "chevron-up", "fit-width", "fit-page", "more", "sparkle", "cpu", "zap", "agent", "user", "decode", "api", "codemap", "gauge", "translate",
 	};
 }
 
@@ -688,8 +688,12 @@ QTreeView::item:selected, QListView::item:selected { background: %3; color: %4; 
 QTreeView { show-decoration-selected: 0; selection-background-color: transparent; }
 QTreeView::branch, QTreeView::branch:selected, QTreeView::branch:hover { background: transparent; }
 QTreeView#Table::item { border-radius: 0; margin: 0; }
-QHeaderView::section { background: transparent; border: none; color: %5; padding: 4px; }
-)").arg(rs, hover, selection, text, muted);
+QTreeView[ryteJoinedRows="true"]::item:selected { background: transparent; }
+QHeaderView::section { background: %6; border: none; color: %5; padding: 6px 8px; }
+QHeaderView::section:horizontal:first { border-top-left-radius: %1; border-bottom-left-radius: %1; }
+QHeaderView::section:horizontal:last { border-top-right-radius: %1; border-bottom-right-radius: %1; }
+QHeaderView::section:only-one { border-radius: %1; }
+)").arg(rs, hover, selection, text, muted, surfaceAlt);
 
 	// Tabs.
 	qss += QStringLiteral(R"(
@@ -755,8 +759,7 @@ QPlainTextEdit[readOnly="true"], QTextEdit[readOnly="true"], QTextBrowser { back
 QGraphicsView { background: transparent; border: none; }
 )").arg(surfaceAlt, bw, border, rs, rgba(t.color("editorSelection")));
 	// Code editors: the theme draws their background, the selection uses the editor color.
-	qss += QStringLiteral("QPlainTextEdit#CodeEditor { background: transparent; border: none; selection-background-color: %1; }\n")
-		.arg(rgba(t.color("editorSelection")));
+	qss += QStringLiteral("QPlainTextEdit#CodeEditor { background: transparent; border: none; selection-background-color: transparent; }\n");
 
 	return qss;
 }

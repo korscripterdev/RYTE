@@ -59,5 +59,10 @@ QList<StringHit> strings(const QByteArray &data, int minLength = 5, int limit = 
 double entropy(const char *data, qsizetype size);
 // File offset of a virtual address, or -1 when no section holds it.
 qint64 offsetOf(const Info &info, quint64 address);
+// The address the start of the image has before relocation (PE's image base, Mach-O's __TEXT,
+// ELF's lowest section less its offset); a loaded module's address minus this is its slide.
+quint64 loadBase(const Info &info);
+// Virtual address of a file offset, or -1 when no section holds it (the offset itself for raw bytes).
+qint64 addressOf(const Info &info, quint64 offset);
 
 } // namespace BinaryFile

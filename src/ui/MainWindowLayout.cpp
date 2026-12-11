@@ -431,6 +431,10 @@ void MainWindow::buildTitleStrip(QHBoxLayout *layout)
 {
 	layout->setSpacing(2);
 	layout->addStretch(1);
+	m_toolsButton = stripButton(tr("Development Tools"), m_backdrop);
+	layout->addWidget(m_toolsButton);
+	addDevKitButtons(layout);
+	layout->addSpacing(4);
 
 	// Command center: a search box in the title area that opens quick open / the palette.
 	m_commandCenter = new QToolButton(m_backdrop);
@@ -447,8 +451,7 @@ void MainWindow::buildTitleStrip(QHBoxLayout *layout)
 	layout->addWidget(m_launcherButton);
 	layout->addSpacing(8);
 	// Studio switch: a segmented row, the active Studio highlighted.
-	const QList<QPair<QString, QString>> studios { { QStringLiteral("code"), tr("Code") }, { QStringLiteral("dev"), tr("Dev") },
-		{ QStringLiteral("designer"), tr("Designer") } };
+	const QList<QPair<QString, QString>> studios { { QStringLiteral("code"), tr("Code") }, { QStringLiteral("designer"), tr("Designer") } };
 	for (const auto &s : studios) {
 		auto *b = new QToolButton(m_backdrop);
 		b->setText(s.second);
@@ -485,6 +488,7 @@ void MainWindow::buildTitleStrip(QHBoxLayout *layout)
 	connect(m_commandCenter, &QToolButton::clicked, this, &MainWindow::quickOpen);
 	connect(m_layoutButton, &QToolButton::clicked, this, &MainWindow::showLayoutMenu);
 	connect(m_launcherButton, &QToolButton::clicked, this, &MainWindow::openLauncher);
+	connect(m_toolsButton, &QToolButton::clicked, this, &MainWindow::showDevelopmentTools);
 	connect(m_recoveryButton, &QToolButton::clicked, this, &MainWindow::openRecoveryCenter);
 	connect(m_primaryButton, &QToolButton::clicked, this, [this] { setSidebarVisible(!m_sidebarVisible); });
 	connect(m_panelButton, &QToolButton::clicked, this, [this] { setPanelVisible(!m_panelVisible); });
@@ -504,6 +508,8 @@ void MainWindow::updateLayoutButtons()
 
 	m_layoutButton->setIcon(RYTE_THEME.icon(QStringLiteral("layout"), off));
 	m_launcherButton->setIcon(RYTE_THEME.icon(QStringLiteral("zap"), off));
+	m_toolsButton->setIcon(RYTE_THEME.icon(QStringLiteral("devtools"), off));
+	updateDevKitIcons();
 	m_recoveryButton->setIcon(RYTE_THEME.icon(QStringLiteral("restart"), off));
 	m_primaryButton->setIcon(RYTE_THEME.icon(m_sidebarVisible ? primary + QStringLiteral("-on") : primary, m_sidebarVisible ? on : off));
 	m_panelButton->setIcon(RYTE_THEME.icon(m_panelVisible ? panel + QStringLiteral("-on") : panel, m_panelVisible ? on : off));
@@ -783,6 +789,10 @@ void MainWindow::toggleZenMode()
 	m_statusBar->setVisible(!m_zen && m_statusVisible);
 	menuBar()->setVisible(!m_zen);
 	m_commandCenter->setVisible(!m_zen);
+	m_toolsButton->setVisible(!m_zen);
+	for (const auto &b : std::as_const(m_devKitButtons)) {
+		b.first->setVisible(!m_zen);
+	}
 	for (QToolButton *b : { m_layoutButton, m_primaryButton, m_panelButton, m_secondaryButton }) {
 		b->setVisible(!m_zen);
 	}

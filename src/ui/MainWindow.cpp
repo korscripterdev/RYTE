@@ -1,6 +1,7 @@
 #include "ui/ArchiveViewer.h"
 #include "ui/MainWindow.h"
 #include "log/Log.h"
+#include "remote/ExecTarget.h"
 
 #include "editor/CompletionBridge.h"
 
@@ -19,10 +20,7 @@
 #include "office/cad/DrawingEditor.h"
 #include "media/audio/AudioEditor.h"
 #include "media/video/VideoEditor.h"
-#include "studio/game/SceneEditor.h"
-#include "studio/flow/FlowEditor.h"
 #include "studio/pixel/PixelEditor.h"
-#include "studio/ui/UiDesigner.h"
 #include "editor/Snippets.h"
 #include "explorer/SearchEditorTab.h"
 #include "debug/DebugConsole.h"
@@ -79,6 +77,8 @@
 #include "testing/TestingPanel.h"
 #ifdef RYTE_HAS_SQL
 #include "sql/SqliteViewer.h"
+#include "notebook/NotebookEditor.h"
+#include "pcap/PcapView.h"
 #endif
 #include "editor/OpenAsNotice.h"
 #include "editor/DiffView.h"
@@ -243,6 +243,13 @@ MainWindow::MainWindow(QWidget *parent)
 	});
 
 	connect(Settings::notifier(), &Settings::Notifier::changed, this, &MainWindow::applyWorkbenchSettings);
+	ExecTarget::setEnabled(Settings::boolValue("run.onRemoteHost"));
+	connect(Settings::notifier(), &Settings::Notifier::changed, this, [this](const QString &key) {
+		if (key == QLatin1String("run.onRemoteHost")) {
+			ExecTarget::setEnabled(Settings::boolValue("run.onRemoteHost"));
+			restartLanguageServersForTarget();
+		}
+	});
 	connect(m_problems, &ProblemsPanel::countsChanged, this, [this] {
 		const int errors = m_problems->errorCount();
 		if (Settings::boolValue("problems.autoReveal") && errors > m_lastErrorCount) {
@@ -282,6 +289,7 @@ MainWindow::MainWindow(QWidget *parent)
 		}
 		if (state == Qt::ApplicationActive) {
 			GitService::instance().scheduleRefresh();
+			syncRemoteNow(false); // the server may have changed while RYTE was in the background
 		}
 	});
 
@@ -792,6 +800,16 @@ void MainWindow::applyWorkspace()
 		}
 	}
 	updateWindowTitle();
+	updateRemoteSync();
+	rebindLanguageServers();
+	reattachDevContainer();
+	showSidePanel(ExplorerPanelIndex);
+	updateLayoutButtons();
+	updateStatus();
+}
+
+void MainWindow::rebindLanguageServers()
+{
 	for (EditorTab *t : allTabs()) {
 		if (auto *tab = qobject_cast<CodeEditorTab *>(t)) {
 			const bool primaryView = !tab->editor()->isDocumentShared() || tab->editor()->property("ryteAnnounced").toBool();
@@ -801,9 +819,13 @@ void MainWindow::applyWorkspace()
 			}
 		}
 	}
-	showSidePanel(ExplorerPanelIndex);
-	updateLayoutButtons();
-	updateStatus();
+}
+
+void MainWindow::restartLanguageServersForTarget()
+{
+	// The folder's tools moved (an SSH folder's path became known, a container started or stopped).
+	LanguageServers::instance().restartAll();
+	rebindLanguageServers();
 }
 
 QIcon MainWindow::tabIcon(EditorTab *tab) const
@@ -916,6 +938,8 @@ void MainWindow::wireCodeTab(CodeEditorTab *code)
 			closeTab(code);
 		}
 	});
+	applyCoverage(code);
+	collabWireTab(code);
 }
 
 namespace {
@@ -1012,8 +1036,6 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 		connect(search, &SearchEditorTab::openLocation, this, [this](const QString &p, int l, int c) { openFile(p, l, c); });
 		search->load(abs);
 		tab = search;
-	} else if (suffix == QLatin1String("ryui")) {
-		tab = wireUiDesigner(new UiDesigner(abs, m_activeGroup)); // Dev Studio
 	} else if (officeEdit && DocumentEditor::handles(abs)) {
 		tab = new DocumentEditor(abs, m_activeGroup); // Word, Hancom, OpenDocument: editable
 	} else if (officeEdit && SheetEditor::handles(abs)) {
@@ -1028,8 +1050,10 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 		tab = new ModelViewer(abs, m_activeGroup);
 	} else if (officeEdit && DrawingEditor::handles(abs)) {
 		tab = new DrawingEditor(abs, m_activeGroup); // CAD: DXF, and DWG through a converter
-	} else if (suffix == QLatin1String("ryflow")) {
-		tab = new FlowEditor(abs, m_activeGroup); // Dev Studio: visual programs
+	} else if (PcapView::handles(abs)) {
+		tab = new PcapView(abs, m_activeGroup); // packet captures: list, layers, bytes, TCP streams
+	} else if (suffix == QLatin1String("ipynb")) {
+		tab = new NotebookEditor(abs, m_root, m_activeGroup); // Jupyter: cells run in a Python kernel
 	} else if (suffix == QLatin1String("rypix")) {
 		tab = new PixelEditor(abs, QSize(32, 32), m_activeGroup); // Designer Studio: layers and frames
 	} else if (Languages::isFontFile(abs)) {
@@ -1040,8 +1064,6 @@ EditorTab *MainWindow::openFile(const QString &path, int line, int column)
 	} else if (suffix == QLatin1String("pdf")) {
 		tab = new PdfViewer(abs, m_activeGroup);
 #endif
-	} else if (SceneEditor::handles(abs)) {
-		tab = new SceneEditor(abs, m_activeGroup); // Dev Studio: 2D games
 	} else if (VideoEditor::handles(abs)) {
 		tab = new VideoEditor(abs, m_activeGroup); // multi-track video projects
 	} else if (AudioEditor::handles(abs) && Settings::boolValue("audio.openInEditor")) {
@@ -1332,6 +1354,7 @@ bool MainWindow::saveTab(EditorTab *tab, bool forceDialog)
 		return false;
 	}
 	RYTE_LOG_DEBUG("Filesystem") << "Saved " << tab->filePath();
+	collabSaved(tab);
 	GitService::instance().scheduleRefresh();
 	if (Snippets::isSnippetFile(tab->filePath())) {
 		Snippets::invalidate(); // new snippets work right away

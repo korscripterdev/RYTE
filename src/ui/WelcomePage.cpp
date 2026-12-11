@@ -4,6 +4,7 @@
 #include "theme/ThemeManager.h"
 #include "ui/Animations.h"
 
+#include <QCoreApplication>
 #include <QDate>
 #include <QDir>
 #include <QFileInfo>
@@ -107,6 +108,12 @@ WelcomePage::WelcomePage(QWidget *parent)
 	for (QPushButton *b : { newFile, openFile, openFolder }) {
 		root->addWidget(b, 0, Qt::AlignLeft);
 	}
+	auto *toolsGuide = linkButton(QStringLiteral("help"), QCoreApplication::translate("MainWindow", "Developer Tools Guide"), content);
+	auto *agentWorkspace = linkButton(QStringLiteral("project"), QCoreApplication::translate("AgentWorkspace", "AI Workspace"), content);
+	root->addWidget(agentWorkspace, 0, Qt::AlignLeft);
+	connect(agentWorkspace, &QPushButton::clicked, this, [this] { emit runCommand(QStringLiteral("AI: Open Agent Workspace")); });
+	root->addWidget(toolsGuide, 0, Qt::AlignLeft);
+	connect(toolsGuide, &QPushButton::clicked, this, [this] { emit runCommand(QStringLiteral("Developer Tools Guide")); });
 	root->addSpacing(24);
 	auto *recentTitle = new QLabel(tr("Recent"), content);
 	recentTitle->setObjectName(QStringLiteral("Heading"));

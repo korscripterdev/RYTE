@@ -14,6 +14,7 @@
 #include "ui/MainWindow.h"
 #include "ui/WheelGuard.h"
 #include "ui/ImeText.h"
+#include "ui/JoinedRowDelegate.h"
 
 #include <QApplication>
 #include <QCommandLineParser>
@@ -29,6 +30,7 @@
 #include <QProxyStyle>
 
 #include <QStyleFactory>
+#include <typeinfo>
 
 namespace {
 
@@ -45,6 +47,25 @@ public:
 	void polish(QWidget *widget) override
 	{
 		QProxyStyle::polish(widget);
+		if (auto *header = qobject_cast<QHeaderView *>(widget); header && !header->property("ryteRoundedHeader").toBool()) {
+			header->setProperty("ryteRoundedHeader", true);
+			new RoundedHeaderCorners(header);
+		}
+		if (auto *view = qobject_cast<QAbstractItemView *>(widget); view && !qobject_cast<QHeaderView *>(view)) {
+			auto *delegate = view->itemDelegate();
+			if (delegate && typeid(*delegate) == typeid(QStyledItemDelegate)) {
+				view->setItemDelegate(new JoinedRowDelegate(view));
+				if (auto *tree = qobject_cast<QTreeView *>(view); tree && tree->header()->count() > 1) {
+					tree->setProperty("ryteJoinedRows", true);
+					// Re-evaluate the selector once; suppress Qt's separate decoration-area selection.
+					QTimer::singleShot(0, tree, [tree] {
+						tree->style()->unpolish(tree);
+						tree->style()->polish(tree);
+						tree->viewport()->update();
+					});
+				}
+			}
+		}
 		const bool popup = qobject_cast<QMenu *>(widget)
 			|| (widget->isWindow() && widget->windowFlags().testFlag(Qt::Popup) && widget->inherits("QComboBoxPrivateContainer"));
 		if (popup) {
@@ -131,7 +152,7 @@ int main(int argc, char *argv[])
 	parser.addOption(registerTypes);
 	parser.addOption(unregisterTypes);
 	parser.addOption(newWindow);
-	const QCommandLineOption studioOption(QStringLiteral("studio"), QCoreApplication::translate("main", "Start in a Studio: code, dev or designer"), QStringLiteral("studio"));
+	const QCommandLineOption studioOption(QStringLiteral("studio"), QCoreApplication::translate("main", "Start in a Studio: code or designer"), QStringLiteral("studio"));
 	parser.addOption(studioOption);
 	const QCommandLineOption installExtension(QStringLiteral("install-extension"),
 		QCoreApplication::translate("main", "Install an extension (.rytex / .vsix file or folder), then exit"), QStringLiteral("file"));
@@ -220,7 +241,7 @@ int main(int argc, char *argv[])
 	fileOpenFilter.window = &window;
 	app.installEventFilter(&fileOpenFilter);
 
-	if (const QString studio = parser.value(studioOption); studio == QLatin1String("dev") || studio == QLatin1String("designer") || studio == QLatin1String("code")) {
+	if (const QString studio = parser.value(studioOption); studio == QLatin1String("designer") || studio == QLatin1String("code")) {
 		window.switchStudio(studio);
 	}
 #ifdef Q_OS_MACOS

@@ -1,5 +1,6 @@
 #include "ai/AiChatPanel.h"
 #include "ai/AiPermissions.h"
+#include "ai/AgentWorkspaceData.h"
 #include "remote/Remote.h"
 
 #include "ai/AiActions.h"
@@ -61,6 +62,7 @@ QJsonObject prop(const char *type, const QString &description)
 
 QString dataDir()
 {
+	if (qEnvironmentVariableIsSet("RYTE_TEST_SCRIPT") && !qEnvironmentVariableIsEmpty("RYTE_TEST_DATA_DIR")) return qEnvironmentVariable("RYTE_TEST_DATA_DIR");
 	return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
 }
 
@@ -101,17 +103,33 @@ AiChatPanel::AiChatPanel(QWidget *parent)
 		return b;
 	};
 	auto *newButton = button("plus", tr("New Chat"));
+	m_newChatButton = newButton;
+	auto *workspaceButton = button("project", tr("Open AI Workspace"));
+	connect(workspaceButton, &QToolButton::clicked, this, &AiChatPanel::workspaceRequested);
 	auto *historyButton = button("clock", tr("Chat History"));
 	auto *changesButton = button("split", tr("What the AI Changed"));
 	auto *terminalsButton = button("terminal", tr("AI Terminals"));
 	auto *moreButton = button("more", tr("Export, permissions and settings"));
 	header->addWidget(title, 1);
+	header->addWidget(workspaceButton);
 	header->addWidget(newButton);
 	header->addWidget(historyButton);
 	header->addWidget(changesButton);
 	header->addWidget(terminalsButton);
 	header->addWidget(moreButton);
 	layout->addLayout(header);
+
+	m_agentSwitch = new QComboBox(m_main);
+	m_agentSwitch->setObjectName(QStringLiteral("ChatAgentSwitch"));
+	m_agentSwitch->setAccessibleName(tr("Switch Agent"));
+	m_agentSwitch->setToolTip(tr("Switch Agent"));
+	m_agentSwitch->installEventFilter(this);
+	layout->addWidget(m_agentSwitch);
+	m_agentInfo = new QLabel(m_main);
+	m_agentInfo->setWordWrap(true);
+	m_agentInfo->setObjectName(QStringLiteral("Muted"));
+	m_agentInfo->hide();
+	layout->addWidget(m_agentInfo);
 
 	auto *pick = new QHBoxLayout;
 	m_provider = new QComboBox(m_main);
@@ -120,6 +138,7 @@ AiChatPanel::AiChatPanel(QWidget *parent)
 	m_model->lineEdit()->setPlaceholderText(tr("Model (type or list)"));
 	m_model->setInsertPolicy(QComboBox::NoInsert);
 	auto *listModels = button("refresh", tr("List the provider's models"));
+	m_listModels = listModels;
 	pick->addWidget(m_provider, 2);
 	pick->addWidget(m_model, 3);
 	pick->addWidget(listModels);
@@ -239,6 +258,7 @@ AiChatPanel::AiChatPanel(QWidget *parent)
 			answerQuestion(QString()); // Stop while a question waits: the AI hears there was no answer
 			return;
 		}
+		if (m_agentRunner && m_agentRunner->busy()) { m_agentRunner->stop(); return; }
 		if (m_client.busy()) {
 			m_client.abort();
 			m_messages.append({ QStringLiteral("assistant"), m_stream + QStringLiteral("\n\n*") + tr("Stopped") + QLatin1Char('*') });
@@ -296,6 +316,7 @@ AiChatPanel::AiChatPanel(QWidget *parent)
 		for (McpServer *s : McpManager::instance().servers()) {
 			ready += s->ready();
 		}
+		if (!m_selectedAgentId.isEmpty()) return;
 		m_status->setText(McpManager::instance().servers().isEmpty() ? QString() : tr("MCP: %1/%2 ready").arg(ready).arg(McpManager::instance().servers().size()));
 	});
 	connect(Settings::notifier(), &Settings::Notifier::changed, this, [this](const QString &key) {
@@ -306,6 +327,7 @@ AiChatPanel::AiChatPanel(QWidget *parent)
 			applySettings();
 		}
 	});
+	setupAgentSwitch();
 	applySettings();
 	newChat();
 }
@@ -313,6 +335,7 @@ AiChatPanel::AiChatPanel(QWidget *parent)
 void AiChatPanel::applySettings()
 {
 	const bool on = Settings::boolValue("ai.enabled");
+	if (!on && m_agentRunner) m_agentRunner->stop();
 	m_off->setVisible(!on);
 	m_main->setVisible(on);
 	m_includeFile->blockSignals(true);
@@ -361,7 +384,7 @@ void AiChatPanel::fetchModels()
 	}
 	m_status->setText(tr("Asking %1 for its models…").arg(p.name));
 	m_client.listModels(p, [this, id = p.id](const QStringList &models, const QString &error) {
-		if (m_provider->currentData().toString() != id) {
+		if (!m_selectedAgentId.isEmpty() || m_provider->currentData().toString() != id) {
 			return;
 		}
 		if (!error.isEmpty()) {
@@ -383,12 +406,14 @@ void AiChatPanel::fetchModels()
 
 void AiChatPanel::focusInput()
 {
+	refreshAgentChoices();
 	m_stack->setCurrentWidget(m_view);
 	m_input->setFocus();
 }
 
 void AiChatPanel::newChat()
 {
+	if (m_agentRunner && m_agentRunner->busy()) return;
 	dropQuestion();
 	if (m_client.busy()) {
 		m_client.abort();
@@ -468,6 +493,7 @@ void AiChatPanel::updateSlashPopup()
 
 bool AiChatPanel::eventFilter(QObject *watched, QEvent *event)
 {
+	if (watched == m_agentSwitch && !m_busy && (event->type() == QEvent::MouseButtonPress || event->type() == QEvent::KeyPress)) refreshAgentChoices();
 	if (watched == m_input && event->type() == QEvent::KeyPress) {
 		auto *k = static_cast<QKeyEvent *>(event);
 		if (m_slash->isVisible() && (k->key() == Qt::Key_Up || k->key() == Qt::Key_Down)) {
@@ -484,7 +510,7 @@ bool AiChatPanel::eventFilter(QObject *watched, QEvent *event)
 			send();
 			return true;
 		}
-		if (k->key() == Qt::Key_Escape && m_client.busy()) {
+		if (k->key() == Qt::Key_Escape && (m_client.busy() || (m_agentRunner && m_agentRunner->busy()))) {
 			m_send->click();
 			return true;
 		}
@@ -507,6 +533,7 @@ void AiChatPanel::send()
 		emit message(tr("AI features are turned off in Settings › AI."), true);
 		return;
 	}
+	if (!m_selectedAgentId.isEmpty()) { sendToAgent(text); return; }
 	m_input->clear();
 	m_slash->hide();
 	m_stack->setCurrentWidget(m_view);
@@ -614,18 +641,7 @@ QString AiChatPanel::systemPrompt() const
 			s += QStringLiteral("\nSelected in it:\n```\n%1\n```").arg(c.selection.left(20000));
 		}
 	}
-	if (c.studio == QLatin1String("dev")) {
-		s += QStringLiteral("\n\nThe user is in RYTE's Dev Studio (UI Designer: a screen of positioned elements: text, button, box, input, image).");
-		if (c.applyUi) {
-			s += QStringLiteral(" To change the screen, call ui_apply with a change set; the user sees the list of changes before it is applied, and can undo it."
-								" Element properties: kind, name, x, y, width, height, text, color, background, gradientTo, gradientAngle (CSS degrees),"
-								" borderColor, borderWidth, radius, fontSize, fontWeight, fontFamily, opacity, rotation, align (left/center/right), shadowBlur,"
-								" shadowColor, shadowY, anchorX (left/right/center/stretch), anchorY (top/bottom/center/stretch: what the element keeps when"
-								" the screen size changes). Colours are #RRGGBB or #AARRGGBB.");
-		} else {
-			s += QStringLiteral(" No UI design is open, so you cannot change one; suggest opening or creating one.");
-		}
-	} else if (c.studio == QLatin1String("designer") && !c.studioApply) {
+	if (c.studio == QLatin1String("designer") && !c.studioApply) {	} else if (c.studio == QLatin1String("designer") && !c.studioApply) {
 		s += QStringLiteral("\n\nThe user is in RYTE's Designer Studio. No editor you can change is open: suggest opening one, or create one with studio_create.");
 	}
 	if (c.studioApply && Settings::boolValue("ai.chat.tools")) {
@@ -636,8 +652,8 @@ QString AiChatPanel::systemPrompt() const
 				 .arg(c.studioTitle, c.studioKind, studioReference(c.studioKind));
 	}
 	if (c.studioCreate && Settings::boolValue("ai.chat.tools")) {
-		s += QStringLiteral("\n\nstudio_create makes a new document (.docx), sheet (.xlsx), slides (.pptx), drawing (.dxf), model3d (.ryscene3d), video (.ryvideo),"
-							" scene (.ryscene) or a new picture (kind image, width and height) and opens it, so studio_state and studio_apply work on it next.");
+		s += QStringLiteral("\n\nstudio_create makes a new document (.docx), sheet (.xlsx), slides (.pptx), drawing (.dxf), model3d (.ryscene3d), video (.ryvideo)"
+							" or a new picture (kind image, width and height) and opens it, so studio_state and studio_apply work on it next.");
 	}
 	if (!c.studioContext.isEmpty()) {
 		s += QStringLiteral("\nWhat is open in the Studio:\n```json\n%1\n```").arg(c.studioContext.left(30000));
@@ -708,18 +724,6 @@ QList<Ai::Tool> AiChatPanel::tools() const
 		t.append({ QStringLiteral("load_skill"), QStringLiteral("Load a skill's instructions (SKILL.md) and the list of its files."),
 			schema({ { QStringLiteral("name"), prop("string", QStringLiteral("The skill's name")) } }, { QStringLiteral("name") }) });
 	}
-	if (m_context && m_context().applyUi) {
-		t.append({ QStringLiteral("ui_apply"),
-			QStringLiteral("Change the open UI design in Dev Studio. The user approves the listed changes; they can be undone in one step."),
-			schema({ { QStringLiteral("add"), QJsonObject { { QStringLiteral("type"), QStringLiteral("array") }, { QStringLiteral("description"), QStringLiteral("New elements (objects with kind and properties)") },
-												 { QStringLiteral("items"), QJsonObject { { QStringLiteral("type"), QStringLiteral("object") } } } } },
-					   { QStringLiteral("update"), QJsonObject { { QStringLiteral("type"), QStringLiteral("array") }, { QStringLiteral("description"), QStringLiteral("Changes: objects with the element's id (or name) and the properties to set") },
-													{ QStringLiteral("items"), QJsonObject { { QStringLiteral("type"), QStringLiteral("object") } } } } },
-					   { QStringLiteral("remove"), QJsonObject { { QStringLiteral("type"), QStringLiteral("array") }, { QStringLiteral("description"), QStringLiteral("Ids or names of elements to delete") },
-													{ QStringLiteral("items"), QJsonObject { { QStringLiteral("type"), QStringLiteral("string") } } } } },
-					   { QStringLiteral("screen"), QJsonObject { { QStringLiteral("type"), QStringLiteral("object") }, { QStringLiteral("description"), QStringLiteral("width, height, background of the screen") } } } },
-				{}) });
-	}
 	if (m_context) {
 		const Context c = m_context();
 		const QJsonObject anyObject { { QStringLiteral("type"), QStringLiteral("object") } };
@@ -734,7 +738,7 @@ QList<Ai::Tool> AiChatPanel::tools() const
 		}
 		if (c.studioCreate) {
 			t.append({ QStringLiteral("studio_create"), QStringLiteral("Create and open a new Studio file, or a new picture (kind image)."),
-				schema({ { QStringLiteral("kind"), prop("string", QStringLiteral("document, sheet, slides, drawing, model3d, video, scene or image")) },
+				schema({ { QStringLiteral("kind"), prop("string", QStringLiteral("document, sheet, slides, drawing, model3d, video or image")) },
 						   { QStringLiteral("path"), prop("string", QStringLiteral("New file path, relative to the open folder (not for image)")) },
 						   { QStringLiteral("width"), prop("integer", QStringLiteral("image only: width in pixels")) },
 						   { QStringLiteral("height"), prop("integer", QStringLiteral("image only: height in pixels")) } },
@@ -948,27 +952,6 @@ void AiChatPanel::runTool(const Ai::ToolCall &call, std::function<void(QString, 
 			return;
 		}
 		askUser(question, options, std::move(done));
-		return;
-	}
-	if (call.name == QLatin1String("ui_apply")) {
-		const Context c = m_context ? m_context() : Context();
-		QStringList summary;
-		QString error;
-		if (!c.applyUi || !c.applyUi(a, true, &summary, &error)) {
-			done(c.applyUi ? QStringLiteral("Not applied: %1").arg(error) : QStringLiteral("No UI design is open."), true);
-			return;
-		}
-		// The change is undoable in the designer, so only "Ask every time" asks.
-		if (Settings::stringValue("ai.permissions.editFile") == QLatin1String("ask")
-			&& !ask(tr("AI wants to change the screen"), tr("Apply these changes?\n\n• %1").arg(summary.join(QStringLiteral("\n• "))))) {
-			done(QStringLiteral("The user declined these changes."), true);
-			return;
-		}
-		if (!c.applyUi(a, false, &summary, &error)) {
-			done(QStringLiteral("Not applied: %1").arg(error), true);
-			return;
-		}
-		done(QStringLiteral("Applied:\n- %1").arg(summary.join(QStringLiteral("\n- "))), false);
 		return;
 	}
 	if (call.name == QLatin1String("studio_state") || call.name == QLatin1String("studio_apply") || call.name == QLatin1String("studio_create")) {
@@ -1189,6 +1172,9 @@ void AiChatPanel::note(const QString &text)
 
 void AiChatPanel::setBusy(bool busy)
 {
+	m_busy = busy;
+	m_agentSwitch->setEnabled(!busy);
+	m_newChatButton->setEnabled(!busy || m_selectedAgentId.isEmpty());
 	m_send->setText(busy ? tr("Stop") : tr("Send"));
 	m_status->setText(busy ? tr("Thinking…") : QString());
 	m_provider->setEnabled(!busy);
@@ -1205,7 +1191,7 @@ void AiChatPanel::render()
 {
 	QStringList parts;
 	const QString you = tr("You");
-	const QString ai = m_provider->currentText().section(QLatin1Char(' '), 0, 0);
+	const QString ai = m_selectedAgentId.isEmpty() ? m_provider->currentText().section(QLatin1Char(' '), 0, 0) : m_agentSwitch->currentText();
 	for (const Ai::Message &m : std::as_const(m_messages)) {
 		if (m.role == QLatin1String("user")) {
 			parts << QStringLiteral("**%1**\n\n%2").arg(you, m.text);
@@ -1226,7 +1212,7 @@ void AiChatPanel::render()
 			parts << QStringLiteral("> %1").arg(QString(m.text).replace(QLatin1Char('\n'), QStringLiteral("\n> ")));
 		}
 	}
-	if (!m_stream.isEmpty() || m_client.busy()) {
+	if (!m_stream.isEmpty() || m_client.busy() || (m_agentRunner && m_agentRunner->busy())) {
 		parts << QStringLiteral("**%1**\n\n%2").arg(ai, m_stream.isEmpty() ? QStringLiteral("…") : m_stream);
 	}
 	if (parts.isEmpty()) {
@@ -1245,6 +1231,7 @@ void AiChatPanel::render()
 
 void AiChatPanel::save()
 {
+	if (!m_selectedAgentId.isEmpty()) { saveAgentSession(); return; }
 	if (!Settings::boolValue("ai.chat.saveHistory") || m_messages.isEmpty()) {
 		return;
 	}
@@ -1298,7 +1285,8 @@ void AiChatPanel::showHistory()
 		}
 		const QByteArray data = f.readAll();
 		const QJsonObject o = QJsonDocument::fromJson(data).object();
-		if (o.value(QStringLiteral("studio")).toString(QStringLiteral("code")) != m_studio) {
+		const QString studio = o.value(QStringLiteral("studio")).toString(QStringLiteral("code"));
+		if ((studio == QLatin1String("dev") ? QStringLiteral("code") : studio) != m_studio) { // Dev Studio's chats now list under Code
 			continue;
 		}
 		if (!query.isEmpty() && !QString::fromUtf8(data).contains(query, Qt::CaseInsensitive)) {
@@ -1357,14 +1345,14 @@ void AiChatPanel::showHistory()
 
 void AiChatPanel::setStudio(const QString &studio)
 {
-	if (studio == m_studio || m_client.busy()) {
+	if (studio == m_studio || m_busy) {
 		return; // an answer still streaming stays with the chat that asked
 	}
+	if (!m_selectedAgentId.isEmpty()) switchAgent(QString());
 	save();
 	m_studioChats.insert(m_studio, m_chatId);
 	m_studio = studio;
-	const QString names[] = { tr("AI CHAT"), tr("AI CHAT · DEV STUDIO"), tr("AI CHAT · DESIGNER STUDIO") };
-	m_title->setText(studio == QLatin1String("dev") ? names[1] : studio == QLatin1String("designer") ? names[2] : names[0]);
+	m_title->setText(studio == QLatin1String("designer") ? tr("AI CHAT · DESIGNER STUDIO") : tr("AI CHAT"));
 	const QString path = chatsDir() + QLatin1Char('/') + m_studioChats.value(studio) + QStringLiteral(".json");
 	if (m_studioChats.contains(studio) && QFileInfo::exists(path)) {
 		openChat(path);
@@ -1378,6 +1366,8 @@ void AiChatPanel::setStudio(const QString &studio)
 
 void AiChatPanel::openChat(const QString &path)
 {
+	if (!m_selectedAgentId.isEmpty() && m_busy) return;
+	if (!m_selectedAgentId.isEmpty()) switchAgent(QString());
 	dropQuestion();
 	QFile f(path);
 	if (!f.open(QIODevice::ReadOnly)) {

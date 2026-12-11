@@ -20,7 +20,15 @@ their own section below.
 | `src/theme/` | Themes, icon themes, language packs. |
 | `src/office/`, `src/media/`, `src/studio/` | The Studios (below). |
 | `src/data/`, `src/http/`, `src/sql/`, `src/pdf/`, `src/fontview/`, `src/web/` | Viewers and editors for data files, HTTP requests, SQLite, PDF, fonts, web pages and shaders. |
-| `src/reverse/`, `src/security/`, `src/osdev/`, `src/android/`, `src/remote/`, `src/python/` | Binaries and decompilers, security checks, OS development, adb, SSH/SFTP, Python environments. |
+| `src/reverse/`, `src/security/`, `src/osdev/`, `src/android/`, `src/remote/`, `src/python/` | Binaries, decompilers and the x86-64/ARM64 emulator (`reverse/Emulator.cpp`, its test builds its fixtures with `scripts/emulator_fixtures.py`), security checks, OS development, adb, SSH/SFTP and remote folders synced with rsync (`remote/ExecTarget.cpp`: where a folder's language servers, tasks and runs execute — an SSH host or a dev container — and the path mapping), Python environments. |
+| `src/codemap/`, `src/loadtest/`, `src/cron/`, `src/sbom/`, `src/translate/` | The developer kits beside `</>` in the title strip (wired in `ui/MainWindowDevKits.cpp`): code map (pattern-based static analysis), load test runner and chart, cron parsing and crontab / systemd views, dependency manifests with registry / osv.dev lookups and CycloneDX export, and the translation table for JSON / ARB / PO / TS. The API workbench is `http/ApiSpec.cpp` + `http/ApiView.cpp` (YAML reader in `core/Yaml.cpp`); screen recording is `media/ScreenRecorder.cpp`. Their logic is tested by `tests/tst_devkits.cpp`. |
+| `src/notebook/` | Jupyter notebooks: the nbformat 4 model, the editor tab, and the built-in Python kernel (a script that speaks JSON lines). |
+| `src/profiler/` | Profiling: the call-tree model and readers for macOS sample, perf and the Python sampler, the runner, and the flame graph tab. |
+| `src/coverage/` | Line coverage: LCOV, Cobertura and Go report readers, the Python line tracer, and the Coverage tab. |
+| `src/dbclient/` | The database client: connections, running SQL through psql / mysql and reading their output, and the Database tab. |
+| `src/docker/` | Docker through its CLI: reading containers and images, the Docker tab, and `devcontainer.json` (`DevContainer.cpp`; the commands are in `ui/MainWindowDevContainer.cpp`). |
+| `src/collab/` | Real-time co-editing: text operations and their transform (operational transformation), and the host/guest session over TCP. The window side is `src/ui/MainWindowCollab.cpp`. |
+| `src/pcap/` | Packet captures: reading pcap / pcapng, decoding the layers, the display filter, following a TCP stream, and the capture tab. |
 | `cli/` | The terminal edition `ryte` in Rust. `cli/src/tui/app.rs` holds the TUI state; its methods are in `cli/src/tui/app/` by role (`tabs`, `workspace`, `prompts`, `actions`, `editing`, `find`, `keys`). |
 | `tests/` | Unit tests (each compiles only the sources it needs) and `tests/e2e/` (the whole app by keyboard). |
 | `translations/`, `resources/help/` | Qt catalogs for 9 languages and help in 10. |
@@ -70,9 +78,6 @@ so a change touches a small file whose name says what it holds.
 |---|---|
 | `home/` | `StudioHome` |
 | `pixel/` | `PixelEditor*` (edit, palette, file, Photo menu, script); `PixelDoc` (layers, frames, .rypix, GIF), `PixelOps`, `PhotoOps` |
-| `ui/` | `UiDesigner*` (scene, export, AI, app); `UiDocument` (`UiDocumentExport`, `UiDocumentLayout`); `AppRunner` (running a design as an app) |
-| `flow/` | `FlowEditor`; `Flow` (`FlowExpression`, `FlowRunner`, `FlowBlocks`) |
-| `game/` | `SceneEditor*` (toolbar, inspector, objects, play, export, script); `GameRuntime` (the engine host; the engine is `resources/engine/ryte-engine.js`, see `docs/GAME-ENGINE.md`) |
 
 ## Keeping it maintainable
 

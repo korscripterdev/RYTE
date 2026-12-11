@@ -51,40 +51,6 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>dev.korscripter.ryte.ui</string>
-			<key>UTTypeDescription</key>
-			<string>RYTE UI Design</string>
-			<key>UTTypeConformsTo</key>
-			<array>
-				<string>public.json</string>
-			</array>
-			<key>UTTypeTagSpecification</key>
-			<dict>
-				<key>public.filename-extension</key>
-				<array>
-					<string>ryui</string>
-				</array>
-			</dict>
-		</dict>
-		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>dev.korscripter.ryte.flow</string>
-			<key>UTTypeDescription</key>
-			<string>RYTE Flow</string>
-			<key>UTTypeConformsTo</key>
-			<array>
-				<string>public.json</string>
-			</array>
-			<key>UTTypeTagSpecification</key>
-			<dict>
-				<key>public.filename-extension</key>
-				<array>
-					<string>ryflow</string>
-				</array>
-			</dict>
-		</dict>
-		<dict>
-			<key>UTTypeIdentifier</key>
 			<string>dev.korscripter.ryte.pixel</string>
 			<key>UTTypeDescription</key>
 			<string>Pixel Studio Picture</string>
@@ -114,23 +80,6 @@
 				<key>public.filename-extension</key>
 				<array>
 					<string>rypack</string>
-				</array>
-			</dict>
-		</dict>
-		<dict>
-			<key>UTTypeIdentifier</key>
-			<string>dev.korscripter.ryte.scene</string>
-			<key>UTTypeDescription</key>
-			<string>RYTE Game Scene</string>
-			<key>UTTypeConformsTo</key>
-			<array>
-				<string>public.json</string>
-			</array>
-			<key>UTTypeTagSpecification</key>
-			<dict>
-				<key>public.filename-extension</key>
-				<array>
-					<string>ryscene</string>
 				</array>
 			</dict>
 		</dict>
@@ -181,30 +130,6 @@
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>dev.korscripter.ryte.project</string>
-			</array>
-		</dict>
-		<dict>
-			<key>CFBundleTypeName</key>
-			<string>RYTE UI Design</string>
-			<key>CFBundleTypeRole</key>
-			<string>Editor</string>
-			<key>LSHandlerRank</key>
-			<string>Owner</string>
-			<key>LSItemContentTypes</key>
-			<array>
-				<string>dev.korscripter.ryte.ui</string>
-			</array>
-		</dict>
-		<dict>
-			<key>CFBundleTypeName</key>
-			<string>RYTE Flow</string>
-			<key>CFBundleTypeRole</key>
-			<string>Editor</string>
-			<key>LSHandlerRank</key>
-			<string>Owner</string>
-			<key>LSItemContentTypes</key>
-			<array>
-				<string>dev.korscripter.ryte.flow</string>
 			</array>
 		</dict>
 		<dict>
@@ -300,18 +225,6 @@
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>public.folder</string>
-			</array>
-		</dict>
-		<dict>
-			<key>CFBundleTypeName</key>
-			<string>RYTE Game Scene</string>
-			<key>CFBundleTypeRole</key>
-			<string>Editor</string>
-			<key>LSHandlerRank</key>
-			<string>Owner</string>
-			<key>LSItemContentTypes</key>
-			<array>
-				<string>dev.korscripter.ryte.scene</string>
 			</array>
 		</dict>
 		<dict>

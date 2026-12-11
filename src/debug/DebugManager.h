@@ -78,6 +78,8 @@ public:
 
 	// Session
 	bool canDebug(const QString &filePath) const;
+	// lldb-dap, or GDB in DAP mode: the program and its arguments; returns "lldb", "gdb" or "".
+	static QString findNativeAdapter(QString *program, QStringList *args);
 	void start(const QString &filePath, const QString &workspaceRoot);
 	// A configuration from launch.json, variables already filled in (LaunchConfig::substitute).
 	void startConfiguration(const QJsonObject &configuration, const QString &workspaceRoot);
@@ -140,7 +142,6 @@ private:
 	void startDotnet(const QJsonObject &cfg, const QString &file, const QString &root);
 	void startJava(const QJsonObject &cfg, const QString &file, const QString &root);
 	void startKotlin(const QJsonObject &cfg, const QString &file, const QString &root);
-	QString findNativeAdapter(QString *program, QStringList *args) const; // "lldb", "gdb" or ""
 	void ensureDebugpy(std::function<void(QString venvPython)> ready);
 	void ensureNetcoredbg(std::function<void(QString adapter)> ready);
 	void ensureGithubRelease(const QString &id, const QString &repo, const QStringList &assetHints, const QString &executable,

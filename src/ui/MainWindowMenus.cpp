@@ -624,6 +624,11 @@ void MainWindow::buildMenus()
 	addCommand(run, QT_TR_NOOP("Run Current File"), QKeySequence(), [this] { runCurrentFile(); }, QStringLiteral("play"));
 	addCommand(run, QT_TR_NOOP("Run Current File with Options…"), QKeySequence(), [this] { editRunOptions(); }, QStringLiteral("settings"));
 	addCommand(run, QT_TR_NOOP("Run Again"), QKeySequence(tr("Ctrl+Shift+F5")), [this] { runAgain(); }, QStringLiteral("repeat"));
+	addCommand(run, QT_TR_NOOP("Profile Current Python File"), QKeySequence(), [this] { profilePythonFile(); }, QStringLiteral("zap"));
+	addCommand(run, QT_TR_NOOP("Profile Program…"), QKeySequence(), [this] { profileProgram(); }, QStringLiteral("zap"));
+	addCommand(run, QT_TR_NOOP("Coverage: Load Report…"), QKeySequence(), [this] { loadCoverageReport(); }, QStringLiteral("check"));
+	addCommand(run, QT_TR_NOOP("Coverage: Run Current Python File"), QKeySequence(), [this] { runPythonCoverage(false); }, QStringLiteral("check"));
+	addCommand(run, QT_TR_NOOP("Coverage: Run Python Tests (pytest)"), QKeySequence(), [this] { runPythonCoverage(true); }, QStringLiteral("check"));
 	addCommand(run, QT_TR_NOOP("Pause"), QKeySequence(tr("F6")), [] { DebugManager::instance().pause(); }, QStringLiteral("pause"));
 	addCommand(run, QT_TR_NOOP("Step Over"), QKeySequence(tr("F10")), [] { DebugManager::instance().stepOver(); }, QStringLiteral("step-over"));
 	addEditorCommand(run, QT_TR_NOOP("Step Into"), "F11", [] { DebugManager::instance().stepInto(); }, QStringLiteral("step-into"));
@@ -807,6 +812,7 @@ void MainWindow::buildMenus()
 	QMenu *help = bar->addMenu(tr("&Help"));
 	help->setProperty("commandCategory", "HELP");
 	addCommand(help, QT_TR_NOOP("RYTE Help"), QKeySequence(tr("F1")), [this] { openHelp(); }, QStringLiteral("help"));
+	addCommand(help, QT_TR_NOOP("Developer Tools Guide"), QKeySequence(), [this] { openHelp(tr("Developer Tools Guide")); }, QStringLiteral("help"));
 	addCommand(help, QT_TR_NOOP("Keyboard Shortcuts"), QKeySequence(), [this] { openHelp(tr("Commands and Keyboard Shortcuts")); });
 	addCommand(help, QT_TR_NOOP("Settings Reference"), QKeySequence(), [this] { openHelp(tr("All Settings")); });
 	help->addSeparator();

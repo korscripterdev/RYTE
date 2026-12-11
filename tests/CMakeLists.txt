@@ -80,16 +80,30 @@ ryte_add_test(tst_binary SOURCES
 	${RYTE_SRC}/reverse/BinaryFile.cpp
 	${RYTE_SRC}/reverse/Disassembler.cpp
 	${RYTE_SRC}/reverse/Decompiler.cpp
+	${RYTE_SRC}/reverse/FunctionScanner.cpp
+	${RYTE_SRC}/reverse/AnalysisDb.cpp
+	${RYTE_SRC}/reverse/Signatures.cpp
+	${RYTE_SRC}/reverse/BinaryDiff.cpp
+	${RYTE_SRC}/core/Diff.cpp
 	${RYTE_SRC}/osdev/OsDev.cpp)
 if(RYTE_DISASM)
 	target_link_libraries(tst_binary PRIVATE capstone::capstone)
 	target_compile_definitions(tst_binary PRIVATE RYTE_HAS_DISASM=1)
 endif()
 
+if(RYTE_DISASM)
+	ryte_add_test(tst_emulator SOURCES ${RYTE_SRC}/reverse/Emulator.cpp ${RYTE_SRC}/reverse/Disassembler.cpp)
+	target_link_libraries(tst_emulator PRIVATE capstone::capstone)
+	target_compile_definitions(tst_emulator PRIVATE RYTE_HAS_DISASM=1)
+	target_include_directories(tst_emulator PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+endif()
+
 set(RYTE_AI_LIBS)
 if(WIN32)
 	list(APPEND RYTE_AI_LIBS advapi32)
 endif()
+ryte_add_test(tst_agentworkspace SOURCES ${RYTE_SRC}/ai/AgentWorkspaceData.cpp)
+
 ryte_add_test(tst_ai SOURCES
 	${RYTE_SRC}/ai/AiProtocol.cpp
 	${RYTE_SRC}/ai/AiSkills.cpp
@@ -114,10 +128,6 @@ ryte_add_test(tst_assets SOURCES
 	${RYTE_SRC}/reverse/CompilerOutput.cpp
 	${RYTE_SRC}/studio/pixel/PixelOps.cpp
 	${RYTE_SRC}/studio/pixel/PixelDoc.cpp
-	${RYTE_SRC}/studio/flow/Flow.cpp
-	${RYTE_SRC}/studio/flow/FlowExpression.cpp
-	${RYTE_SRC}/studio/flow/FlowRunner.cpp
-	${RYTE_SRC}/studio/flow/FlowBlocks.cpp
 	${RYTE_SRC}/core/Zip.cpp
 	${RYTE_SRC}/core/Aes.cpp
 	${RYTE_SRC}/office/viewers/OfficeDoc.cpp
@@ -129,9 +139,6 @@ ryte_add_test(tst_assets SOURCES
 	${RYTE_SRC}/media/audio/Audio.cpp
 	${RYTE_SRC}/android/Adb.cpp
 	${RYTE_SRC}/core/Env.cpp
-	${RYTE_SRC}/studio/ui/UiDocument.cpp
-	${RYTE_SRC}/studio/ui/UiDocumentExport.cpp
-	${RYTE_SRC}/studio/ui/UiDocumentLayout.cpp
 	LIBS Qt6::Gui Qt6::Concurrent)
 
 ryte_add_test(tst_office SOURCES
@@ -200,14 +207,6 @@ ryte_add_test(tst_media SOURCES
 	${RYTE_SRC}/studio/pixel/PixelOps.cpp
 	LIBS Qt6::Gui Qt6::Multimedia)
 
-find_package(Qt6 QUIET COMPONENTS Qml)
-if(TARGET Qt6::Qml)
-	ryte_add_test(tst_game SOURCES
-		${RYTE_SRC}/studio/game/GameRuntime.cpp
-		LIBS Qt6::Gui Qt6::Qml)
-	target_compile_definitions(tst_game PRIVATE RYTE_HAS_QML=1)
-	qt_add_resources(tst_game "engine" PREFIX "/engine" BASE ${CMAKE_SOURCE_DIR}/resources/engine FILES ${CMAKE_SOURCE_DIR}/resources/engine/ryte-engine.js)
-endif()
 
 # The Log Center: engine, files, crash reports, reading, searching, exporting.
 set(RYTE_LOG_LIBS)
@@ -231,3 +230,34 @@ ryte_add_test(tst_logging SOURCES
 	${RYTE_SRC}/core/Aes.cpp
 	LIBS ${RYTE_LOG_LIBS})
 set_tests_properties(tst_logging PROPERTIES TIMEOUT 600)
+
+ryte_add_test(tst_notebook SOURCES
+	${RYTE_SRC}/notebook/Notebook.cpp
+	${RYTE_SRC}/notebook/NotebookKernel.cpp)
+ryte_add_test(tst_profiler SOURCES
+	${RYTE_SRC}/profiler/Profile.cpp
+	${RYTE_SRC}/profiler/ProfileRunner.cpp)
+
+ryte_add_test(tst_coverage SOURCES ${RYTE_SRC}/coverage/Coverage.cpp)
+
+ryte_add_test(tst_dbclient SOURCES ${RYTE_SRC}/dbclient/DbClient.cpp ${RYTE_SRC}/data/CsvData.cpp)
+
+ryte_add_test(tst_docker SOURCES ${RYTE_SRC}/docker/Docker.cpp)
+
+ryte_add_test(tst_devcontainer SOURCES ${RYTE_SRC}/docker/DevContainer.cpp)
+
+ryte_add_test(tst_remotesync SOURCES ${RYTE_SRC}/remote/RemoteSync.cpp ${RYTE_SRC}/remote/Remote.cpp)
+
+ryte_add_test(tst_exectarget SOURCES ${RYTE_SRC}/remote/ExecTarget.cpp ${RYTE_SRC}/remote/RemoteSync.cpp ${RYTE_SRC}/remote/Remote.cpp)
+
+ryte_add_test(tst_lspremote SOURCES ${RYTE_SRC}/lsp/LspClient.cpp ${RYTE_SRC}/core/ContentLength.cpp
+	${RYTE_SRC}/remote/ExecTarget.cpp ${RYTE_SRC}/remote/RemoteSync.cpp ${RYTE_SRC}/remote/Remote.cpp)
+target_compile_definitions(tst_lspremote PRIVATE RYTE_VERSION="test")
+
+ryte_add_test(tst_collab SOURCES ${RYTE_SRC}/collab/TextOperation.cpp ${RYTE_SRC}/collab/Collab.cpp LIBS Qt6::Gui Qt6::Network)
+
+ryte_add_test(tst_pcap SOURCES ${RYTE_SRC}/pcap/Pcap.cpp LIBS Qt6::Network)
+
+ryte_add_test(tst_devkits SOURCES ${RYTE_SRC}/core/Yaml.cpp ${RYTE_SRC}/http/ApiSpec.cpp ${RYTE_SRC}/cron/Cron.cpp
+	${RYTE_SRC}/sbom/Sbom.cpp ${RYTE_SRC}/translate/TranslationFiles.cpp ${RYTE_SRC}/codemap/CodeMap.cpp
+	${RYTE_SRC}/loadtest/LoadTest.cpp LIBS Qt6::Network Qt6::Xml)

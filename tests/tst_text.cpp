@@ -45,6 +45,26 @@ private slots:
 		QVERIFY(Diff::lines(left, right, true).isEmpty());
 	}
 
+	void diffRevertHunk()
+	{
+		// Each case has one hunk; reverting it must give the left text back.
+		const QList<QPair<QString, QString>> cases {
+			{ "a\nb\nc", "a\nX\nY\nc" },	// replaced
+			{ "a\nc", "a\nb\nc" },			// added in the middle
+			{ "a\nb", "a\nb\nc\nd" },		// added at the end
+			{ "", "x\ny" },					// whole file added
+			{ "a\nb\nc", "a\nc" },			// removed in the middle
+			{ "a\nb\nc", "a" },				// removed at the end
+			{ "x\ny", "" },					// whole file removed
+		};
+		for (const auto &[left, right] : cases) {
+			const auto hunks = Diff::lines(left.split('\n'), right.split('\n'));
+			QCOMPARE(hunks.size(), 1);
+			const Diff::Edit e = Diff::revert(left, right, hunks.first());
+			QCOMPARE(QString(right).replace(e.from, e.to - e.from, e.text), left);
+		}
+	}
+
 	void diffChangedSpan()
 	{
 		int start = 0, leftEnd = 0, rightEnd = 0;

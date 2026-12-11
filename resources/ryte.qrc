@@ -112,6 +112,13 @@
   <file alias="icons/highlighter.svg">icons/highlighter.svg</file>
   <file alias="icons/square.svg">icons/square.svg</file>
   <file alias="icons/circle.svg">icons/circle.svg</file>
+  <file alias="icons/agent.svg">icons/agent.svg</file>
+  <file alias="icons/decode.svg">icons/decode.svg</file>
+  <file alias="icons/api.svg">icons/api.svg</file>
+  <file alias="icons/codemap.svg">icons/codemap.svg</file>
+  <file alias="icons/gauge.svg">icons/gauge.svg</file>
+  <file alias="icons/translate.svg">icons/translate.svg</file>
+  <file alias="icons/user.svg">icons/user.svg</file>
   <file alias="icons/arrow-up-right.svg">icons/arrow-up-right.svg</file>
   <file alias="icons/grid.svg">icons/grid.svg</file>
   <file alias="icons/camera.svg">icons/camera.svg</file>

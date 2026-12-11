@@ -1,5 +1,11 @@
 // The Tools menu: text tools, editing utilities, bookmarks, HTML, files, tabs,
 // navigation history, clipboard history, symbols, Git extras and view toggles.
+#include "ai/AiCli.h"
+#include "core/Env.h"
+#include "terminal/TerminalPanel.h"
+#include "dbclient/DbView.h"
+#include "docker/DockerView.h"
+#include "ui/MainWindowPanels.h"
 #include "ui/MainWindow.h"
 
 #include "core/Settings.h"
@@ -11,6 +17,7 @@
 #include "git/GitService.h"
 #include "theme/ThemeManager.h"
 #include "ui/CommandPalette.h"
+#include "ui/ActivityBar.h"
 
 #include <QApplication>
 #include <QClipboard>
@@ -18,6 +25,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QFileDialog>
 #include <QInputDialog>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -26,10 +34,12 @@
 #include <QMessageBox>
 #include <QPointer>
 #include <QRegularExpression>
+#include <QScreen>
 #include <QTabBar>
 #include <QTabWidget>
 #include <QTextBlock>
 #include <QUrl>
+#include <QToolButton>
 
 QString MainWindow::askText(const QString &label, const QString &initial)
 {
@@ -127,6 +137,69 @@ void MainWindow::runGit(const QStringList &args, const QString &doneMessage)
 	});
 }
 
+void MainWindow::showDevelopmentTools()
+{
+	auto *menu = new QMenu(this);
+	menu->setAttribute(Qt::WA_DeleteOnClose);
+	menu->setObjectName(QStringLiteral("DevelopmentToolsMenu"));
+	const auto command = [this](QMenu *target, const char *id) {
+		for (QAction *action : m_commands) {
+			if (action->property("commandId").toString() == QLatin1String(id)) {
+				target->addAction(action);
+				return;
+			}
+		}
+	};
+	const auto group = [menu](const QString &icon, const QString &title) {
+		return menu->addMenu(RYTE_THEME.icon(icon), title);
+	};
+	if (m_encodeMenu) {
+		m_encodeMenu->setIcon(RYTE_THEME.icon(QStringLiteral("decode")));
+		menu->addMenu(m_encodeMenu);
+		menu->addSeparator();
+	}
+	menu->addAction(RYTE_THEME.icon(QStringLiteral("file-code")), tr("Jupyter Notebook…"), this, [this] {
+		const QString path = QFileDialog::getOpenFileName(this, tr("Jupyter Notebook…"), m_root, QStringLiteral("Jupyter (*.ipynb)"));
+		if (!path.isEmpty()) {
+			openFile(path);
+		}
+	});
+	auto *profiler = group(QStringLiteral("zap"), tr("Profiler"));
+	command(profiler, "Profile Current Python File");
+	command(profiler, "Profile Program…");
+	auto *coverage = group(QStringLiteral("check"), tr("Code Coverage"));
+	command(coverage, "Coverage: Run Python Tests (pytest)");
+	command(coverage, "Coverage: Run Current Python File");
+	command(coverage, "Coverage: Load Report…");
+	command(menu, "Database: Open Database Client");
+	command(menu, "Docker: Open Containers and Images");
+	auto *container = group(QStringLiteral("package"), tr("Dev Containers"));
+	command(container, "Dev Container: Reopen in Container");
+	command(container, "Dev Container: Rebuild Container");
+	command(container, "Dev Container: Reopen Locally");
+	command(container, "Dev Container: Open Terminal in Container");
+	auto *remote = group(QStringLiteral("globe"), tr("Remote Development (SSH)"));
+	command(remote, "Remote: Open Remote Folder over SSH…");
+	command(remote, "Remote: SSH, SFTP and FTP Hosts…");
+	command(remote, "Remote: Open Terminal in Remote Folder");
+	command(remote, "Remote: Sync Remote Folder Now");
+	auto *collab = group(QStringLiteral("live"), tr("Real-time Collaboration"));
+	command(collab, "Collaborate: Host a Session…");
+	command(collab, "Collaborate: Join a Session…");
+	command(collab, "Collaborate: Open a Shared File…");
+	command(collab, "Collaborate: Leave Session");
+	auto *emulator = group(QStringLiteral("cpu"), tr("Reversing Emulator"));
+	command(emulator, "Reverse: Open for Reversing…");
+	command(emulator, "Reverse: Emulate from Here");
+	menu->addAction(RYTE_THEME.icon(QStringLiteral("globe")), tr("Packet Analyzer…"), this, [this] {
+		const QString path = QFileDialog::getOpenFileName(this, tr("Packet Analyzer…"), m_root, QStringLiteral("Packet captures (*.pcap *.pcapng)"));
+		if (!path.isEmpty()) {
+			openFile(path);
+		}
+	});
+	menu->popup(m_toolsButton->mapToGlobal(QPoint(0, m_toolsButton->height() + 4)));
+}
+
 void MainWindow::buildToolsMenu(QMenuBar *bar)
 {
 	auto withEditor = [this](std::function<void(CodeEditor *)> fn) {
@@ -140,12 +213,45 @@ void MainWindow::buildToolsMenu(QMenuBar *bar)
 	tools->setProperty("commandCategory", "TOOLS");
 	setupOsDev(tools->addMenu(RYTE_THEME.icon(QStringLiteral("cpu")), tr("OS Dev")));
 	setupRemote(tools->addMenu(RYTE_THEME.icon(QStringLiteral("globe")), tr("Remote Machines")));
+	addCommand(tools, QT_TR_NOOP("Database: Open Database Client"), QKeySequence(), [this] {
+		for (EditorTab *tab : allTabs()) {
+			if (qobject_cast<DbView *>(tab)) {
+				groupOf(tab)->setCurrentWidget(tab);
+				return;
+			}
+		}
+		addTab(new DbView(m_activeGroup), true);
+	}, QStringLiteral("list-tree"));
+	addCommand(tools, QT_TR_NOOP("Docker: Open Containers and Images"), QKeySequence(), [this] {
+		for (EditorTab *tab : allTabs()) {
+			if (qobject_cast<DockerView *>(tab)) {
+				groupOf(tab)->setCurrentWidget(tab);
+				return;
+			}
+		}
+		auto *view = new DockerView(m_root, m_activeGroup);
+		connect(view, &DockerView::runInTerminal, this, [this](const QString &program, const QStringList &args, const QString &cwd, const QString &title) {
+			showBottomTab(TerminalTab);
+			m_terminal->runInNewTerminal(AiCli::shellCommand(program, args, Env::isWindows()), cwd.isEmpty() ? QDir::homePath() : cwd, title);
+		});
+		addTab(view, true);
+	}, QStringLiteral("package"));
+	addCommand(tools, QT_TR_NOOP("Dev Container: Reopen in Container"), QKeySequence(), [this] { reopenInContainer(false); }, QStringLiteral("package"));
+	addCommand(tools, QT_TR_NOOP("Dev Container: Rebuild Container"), QKeySequence(), [this] { reopenInContainer(true); }, QStringLiteral("refresh"));
+	addCommand(tools, QT_TR_NOOP("Dev Container: Reopen Locally"), QKeySequence(), [this] { reopenLocally(); }, QStringLiteral("folder"));
+	addCommand(tools, QT_TR_NOOP("Dev Container: Open Terminal in Container"), QKeySequence(), [this] { openContainerTerminal(); }, QStringLiteral("terminal"));
+	addCommand(tools, QT_TR_NOOP("Collaborate: Host a Session…"), QKeySequence(), [this] { hostCollab(); }, QStringLiteral("live"));
+	addCommand(tools, QT_TR_NOOP("Collaborate: Join a Session…"), QKeySequence(), [this] { joinCollab(); }, QStringLiteral("live"));
+	addCommand(tools, QT_TR_NOOP("Collaborate: Open a Shared File…"), QKeySequence(), [this] { openCollabFile(); }, QStringLiteral("files"));
+	addCommand(tools, QT_TR_NOOP("Collaborate: Leave Session"), QKeySequence(), [this] { leaveCollab(); }, QStringLiteral("close"));
+	addDevKitCommands(tools);
 
 	// Text tools, grouped as TextTools::menus() says.
 	QHash<QString, QMenu *> submenus;
 	for (const QString &name : TextTools::menus()) {
 		submenus.insert(name, tools->addMenu(tr(name.toUtf8().constData())));
 	}
+	m_encodeMenu = submenus.value(QStringLiteral("Encode / Decode"));
 	for (const TextTools::Tool &tool : TextTools::all()) {
 		const TextTools::Tool *t = &tool;
 		addCommand(submenus.value(QString::fromUtf8(tool.menu)), tool.id, tool.keys ? QKeySequence(QString::fromLatin1(tool.keys)) : QKeySequence(),

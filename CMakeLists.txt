@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(RYTE
-	VERSION 0.27.0
+	VERSION 0.28.0
 	DESCRIPTION "RYTE - a fast, native code editor"
 	LANGUAGES C CXX)
 
@@ -25,8 +25,6 @@ option(RYTE_DECOMPILER "Fetch Ghidra's decompiler (Apache 2.0, via ghidra-native
 option(RYTE_EXTENSION_HOST "Fetch QuickJS and build ryte-exthost, which runs JavaScript extensions" ON)
 
 find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui Widgets Network Svg Concurrent Xml LinguistTools)
-# JavaScript for Dev Studio games and apps (QJSEngine). Part of every Qt install with Qt Quick.
-find_package(Qt6 6.7 QUIET COMPONENTS Qml)
 # Audio and video: playback, recording, decoding and encoding for the audio and video editors. Qt's
 # FFmpeg backend is deployed with RYTE (windeployqt, macdeployqt, package-linux.sh), so users install
 # nothing else.
@@ -201,10 +199,6 @@ target_compile_definitions(ryte PRIVATE
 target_link_libraries(ryte PRIVATE
 	Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network Qt6::Svg Qt6::Concurrent Qt6::Xml
 	ryte_ksyntaxhighlighting ryte_completion)
-if(TARGET Qt6::Qml)
-	target_link_libraries(ryte PRIVATE Qt6::Qml)
-	target_compile_definitions(ryte PRIVATE RYTE_HAS_QML=1)
-endif()
 
 # Syntax definitions are compiled in as resources and loaded by KSyntaxHighlighting.
 file(GLOB KSH_SYNTAX_FILES CONFIGURE_DEPENDS ${KSH_DIR}/syntax/*.xml)
@@ -251,13 +245,6 @@ qt_add_resources(ryte "ryte_string_tables" BIG_RESOURCES
 	PREFIX "/i18n-strings"
 	BASE ${CMAKE_CURRENT_SOURCE_DIR}/translations/strings
 	FILES ${RYTE_STRING_TABLES})
-
-# Dev Studio's game engine runtime (JavaScript): run in RYTE and in exported HTML5 games.
-file(GLOB RYTE_ENGINE_FILES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/resources/engine/*)
-qt_add_resources(ryte "ryte_engine"
-	PREFIX "/engine"
-	BASE ${CMAKE_CURRENT_SOURCE_DIR}/resources/engine
-	FILES ${RYTE_ENGINE_FILES})
 
 # Extension templates for Extensions › New Extension (copied, with names filled in).
 file(GLOB_RECURSE RYTE_EXTENSION_TEMPLATES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/resources/extension-templates/*)

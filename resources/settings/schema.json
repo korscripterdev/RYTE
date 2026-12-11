@@ -2799,7 +2799,7 @@
 					"type": "bool",
 					"default": true,
 					"title": "Studio Follows the File",
-					"description": "Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio, and a UI design or flow to the Dev Studio. Off: everything opens in the Code Studio."
+					"description": "Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio. Off: everything opens in the Code Studio."
 				},
 				{
 					"key": "workbench.singleFileMode",
@@ -5461,6 +5461,13 @@
 					"default": true,
 					"title": "Notify When Finished",
 					"description": "Show a notification when a build or run fails."
+				},
+				{
+					"key": "run.onRemoteHost",
+					"type": "bool",
+					"default": true,
+					"title": "Run Tools Where the Code Lives",
+					"description": "In a remote folder (SSH) or a dev container, language servers, tasks and run commands start on the server or in the container, where the project's compilers and libraries are. Off runs them on this computer, on the local copy."
 				}
 			]
 		},

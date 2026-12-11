@@ -103,9 +103,89 @@ QByteArray imageXml(const QString &language, const BinaryFile::Info &info, const
 	return out;
 }
 
-QByteArray script(const QString &imagePath, const QString &function)
+QByteArray script(const QString &imagePath, const QString &function, const QStringList &declarations)
 {
-	return "load file " + QDir::toNativeSeparators(imagePath).toUtf8() + "\nlo fu " + safeName(function).toUtf8() + "\ndecompile\nprint C\nquit\n";
+	QByteArray out = "load file " + QDir::toNativeSeparators(imagePath).toUtf8() + '\n';
+	for (const QString &d : declarations) {
+		out += "parse line " + d.simplified().toUtf8() + '\n'; // a newline inside would end the command
+	}
+	return out + "lo fu " + safeName(function).toUtf8() + "\ndecompile\nprint C\nquit\n";
+}
+
+QString ghidraTypes(const QString &c, int longBytes, int pointerBytes)
+{
+	const QString l = QString::number(longBytes);
+	const QString p = QString::number(pointerBytes);
+	// Longest spellings first, so "unsigned long long" isn't read as "unsigned long" + "long".
+	const QList<std::pair<const char *, QString>> names {
+		{ "unsigned\\s+long\\s+long(?:\\s+int)?|unsigned\\s+__int64|uint64_t|u_int64_t", QStringLiteral("uint8") },
+		{ "(?:signed\\s+)?long\\s+long(?:\\s+int)?|__int64|int64_t", QStringLiteral("int8") },
+		{ "long\\s+double", QStringLiteral("float10") },
+		{ "unsigned\\s+long(?:\\s+int)?", QStringLiteral("uint") + l },
+		{ "(?:signed\\s+)?long(?:\\s+int)?", QStringLiteral("int") + l },
+		{ "unsigned\\s+short(?:\\s+int)?|uint16_t|u_int16_t", QStringLiteral("uint2") },
+		{ "(?:signed\\s+)?short(?:\\s+int)?|int16_t", QStringLiteral("int2") },
+		{ "unsigned\\s+char|uint8_t|u_int8_t", QStringLiteral("uint1") },
+		{ "signed\\s+char|int8_t", QStringLiteral("int1") },
+		{ "unsigned(?:\\s+int)?|uint32_t|u_int32_t", QStringLiteral("uint4") },
+		{ "signed(?:\\s+int)?|int|int32_t", QStringLiteral("int4") },
+		{ "size_t|uintptr_t", QStringLiteral("uint") + p },
+		{ "ssize_t|intptr_t|ptrdiff_t", QStringLiteral("int") + p },
+		{ "double", QStringLiteral("float8") },
+		{ "float", QStringLiteral("float4") },
+		{ "_Bool", QStringLiteral("bool") },
+	};
+	QString out = c;
+	for (const auto &[pattern, name] : names) {
+		out.replace(QRegularExpression(QStringLiteral("\\b(?:%1)\\b").arg(QLatin1String(pattern))), name);
+	}
+	// The parser names a declared struct, union or enum by its tag alone: "struct p *" is "p *" there.
+	static const QRegularExpression tagged(QStringLiteral("\\b(?:struct|union|enum)\\s+([A-Za-z_]\\w*)\\b(?!\\s*\\{)"));
+	return out.replace(tagged, QStringLiteral("\\1"));
+}
+
+QStringList declarations(const QString &c)
+{
+	QString text = c;
+	text.remove(QRegularExpression(QStringLiteral("/\\*.*?\\*/"), QRegularExpression::DotMatchesEverythingOption));
+	text.remove(QRegularExpression(QStringLiteral("//[^\\n]*")));
+	QStringList out;
+	QString current;
+	int depth = 0;
+	for (const QChar ch : std::as_const(text)) {
+		current += ch;
+		depth += ch == QLatin1Char('{') ? 1 : ch == QLatin1Char('}') ? -1 : 0;
+		if (ch == QLatin1Char(';') && depth <= 0) {
+			if (current.simplified() != QLatin1String(";")) {
+				out << current.simplified();
+			}
+			current.clear();
+			depth = 0;
+		}
+	}
+	if (!current.simplified().isEmpty()) {
+		out << current.simplified() + QLatin1Char(';'); // a last line without its semicolon
+	}
+	return out;
+}
+
+QString prototypeDeclaration(const QString &prototype, const QString &function)
+{
+	QString p = prototype.simplified();
+	if (p.endsWith(QLatin1Char(';'))) {
+		p.chop(1);
+	}
+	if (p.startsWith(QLatin1String("extern "))) {
+		p.remove(0, 7);
+	}
+	// The name before the parameter list becomes the console's name for the function.
+	static const QRegularExpression name(QStringLiteral("([A-Za-z_$][\\w$:.]*)\\s*\\("));
+	const QRegularExpressionMatch m = name.match(p);
+	if (!m.hasMatch()) {
+		return QString();
+	}
+	p.replace(m.capturedStart(1), m.capturedLength(1), safeName(function));
+	return QStringLiteral("extern %1;").arg(p);
 }
 
 QString parseOutput(const QString &output, bool *ok)
@@ -118,7 +198,16 @@ QString parseOutput(const QString &output, bool *ok)
 		const QString c = output.mid(at + marker.size(), end < 0 ? -1 : end - at - marker.size()).trimmed();
 		if (!c.isEmpty() && !c.startsWith(QLatin1String("Execution error")) && !c.startsWith(QLatin1String("No function"))) {
 			*ok = true;
-			return c;
+			QString notes;
+			QString command;
+			for (const QString &line : output.left(at).split(QLatin1Char('\n'))) {
+				if (line.startsWith(QLatin1String("[decomp]> "))) {
+					command = line.mid(10).trimmed();
+				} else if (line.startsWith(QLatin1String("Error in C syntax: "))) {
+					notes += QStringLiteral("// %1\n").arg(QCoreApplication::translate("Decompiler", "Not applied (%1): %2").arg(line.mid(19).trimmed(), command.mid(11)));
+				}
+			}
+			return notes.isEmpty() ? c : notes + QLatin1Char('\n') + c;
 		}
 	}
 	*ok = false;

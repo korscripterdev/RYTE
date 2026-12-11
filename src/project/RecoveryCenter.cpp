@@ -28,14 +28,19 @@
 #include <QVBoxLayout>
 #include <QtConcurrent>
 
-namespace {
-
-Snapshots::Limits limits()
+Snapshots::Limits snapshotLimits()
 {
 	Snapshots::Limits l;
 	l.maxFileBytes = qint64(qMax(1, Settings::intValue("snapshots.maxFileMB"))) * 1024 * 1024;
 	l.maxTotalBytes = qint64(qMax(1, Settings::intValue("snapshots.maxProjectMB"))) * 1024 * 1024;
 	return l;
+}
+
+namespace {
+
+Snapshots::Limits limits()
+{
+	return snapshotLimits();
 }
 
 // Runs `work` on a pool thread and `done` back on the UI thread, if the page still exists.

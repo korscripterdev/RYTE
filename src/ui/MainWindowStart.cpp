@@ -94,14 +94,6 @@ void applyKeyPreset(const QString &preset)
 	}
 }
 
-Snapshots::Limits snapshotLimits()
-{
-	Snapshots::Limits limits;
-	limits.maxFileBytes = qint64(qMax(1, Settings::intValue("snapshots.maxFileMB"))) * 1024 * 1024;
-	limits.maxTotalBytes = qint64(qMax(1, Settings::intValue("snapshots.maxProjectMB"))) * 1024 * 1024;
-	return limits;
-}
-
 } // namespace
 
 void MainWindow::buildStartCommands(QMenu *file, QMenu *view, QMenu *help)

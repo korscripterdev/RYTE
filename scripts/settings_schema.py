@@ -392,7 +392,7 @@ S("snapshots.keepAutomatic", "int", 20, "Automatic Snapshots to Keep", "Older au
 S("snapshots.maxFileMB", "int", 200, "Largest File in a Snapshot (MB)", "Bigger files are left out of snapshots.", min=1, max=100000)
 S("snapshots.maxProjectMB", "int", 2048, "Largest Project for Snapshots (MB)", "A project bigger than this is not snapshotted.", min=1, max=1000000)
 S("snapshots.backupFolder", "string", "", "Snapshot Backup Folder", "After each automatic snapshot, new snapshots are copied here (a cloud-synced folder such as iCloud Drive, Dropbox or OneDrive, a network share or a disk). Empty: no backup. Recovery Center › Back Up… chooses it.")
-S("workbench.studioFollowsFile", "bool", True, "Studio Follows the File", "Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio, and a UI design or flow to the Dev Studio. Off: everything opens in the Code Studio.")
+S("workbench.studioFollowsFile", "bool", True, "Studio Follows the File", "Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio. Off: everything opens in the Code Studio.")
 S("workbench.singleFileMode", "bool", True, "Single-File Mode", "Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).")
 S("workbench.startupEditor", "enum", "welcomePage", "Startup", "What RYTE shows when it starts without files. Workspace Home is the start page (new project, open, recent projects); Last Project reopens the last folder and files even when Restore Session is off; Code Studio starts in an empty editor; Chosen Project opens Startup Project.",
   options=[("welcomePage", "Workspace Home"), ("lastProject", "Last Project"), ("none", "Code Studio"), ("newUntitledFile", "New untitled file"), ("project", "Chosen Project")])
@@ -707,6 +707,7 @@ S("run.cpp.standard", "enum", "c++20", "C++ Standard (single file)", "Language s
   options=["c++17", "c++20", "c++23"])
 S("run.cpp.extraFlags", "list", [], "Compiler Flags (single file)", "Extra flags when compiling a single C/C++ file.")
 S("run.notifyOnFinish", "bool", True, "Notify When Finished", "Show a notification when a build or run fails.")
+S("run.onRemoteHost", "bool", True, "Run Tools Where the Code Lives", "In a remote folder (SSH) or a dev container, language servers, tasks and run commands start on the server or in the container, where the project's compilers and libraries are. Off runs them on this computer, on the local copy.")
 
 # ---------------------------------------------------------------------------
 category("Debug")

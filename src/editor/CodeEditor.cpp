@@ -42,6 +42,8 @@
 
 namespace {
 
+constexpr int kRoundedBackground = QTextFormat::UserProperty + 0x5259;
+
 class Gutter : public QWidget
 {
 public:
@@ -571,7 +573,7 @@ void CodeEditor::applyTheme()
 	QPalette pal = palette();
 	pal.setColor(QPalette::Base, Qt::transparent);
 	pal.setColor(QPalette::Text, t.color("editorText"));
-	pal.setColor(QPalette::Highlight, t.color("editorSelection"));
+	pal.setColor(QPalette::Highlight, Qt::transparent);
 	pal.setColor(QPalette::HighlightedText, QColor());
 	setPalette(pal);
 	// Background, border and selection color come from the application style sheet
@@ -1346,6 +1348,14 @@ void CodeEditor::updateExtraSelections()
 	appendExtensionSelections(selections);
 	appendSnippetSelections(selections);
 	addConvenienceSelections(selections);
+	// Keep Qt's text formatting, and paint background shapes beneath it ourselves.
+	for (auto &selection : selections) {
+		const QBrush background = selection.format.background();
+		if (background.style() != Qt::NoBrush && background.color().alpha() > 0) {
+			selection.format.setProperty(kRoundedBackground, background);
+			selection.format.setBackground(Qt::transparent);
+		}
+	}
 	setExtraSelections(selections);
 }
 
@@ -1534,6 +1544,88 @@ void CodeEditor::paintEvent(QPaintEvent *event)
 	{
 		QPainter under(viewport());
 		paintTextDecorations(under, event->rect(), true);
+		under.setRenderHint(QPainter::Antialiasing);
+		under.setPen(Qt::NoPen);
+		const auto paintSelection = [&](const QTextCursor &cursor, const QBrush &background, bool fullWidth) {
+			if (!cursor.hasSelection() && !fullWidth) {
+				return;
+			}
+			under.setBrush(background);
+			QTextBlock block = firstVisibleBlock();
+			while (block.isValid()) {
+				const QRectF geometry = blockBoundingGeometry(block).translated(contentOffset());
+				if (geometry.top() > event->rect().bottom()) {
+					break;
+				}
+				const int start = cursor.selectionStart() - block.position();
+				const int end = cursor.selectionEnd() - block.position();
+				if (block.isVisible() && end >= 0 && start < block.length() && geometry.bottom() >= event->rect().top()) {
+					QTextLayout *layout = block.layout();
+					const QString text = block.text();
+					const bool bidi = std::any_of(text.cbegin(), text.cend(), [](QChar ch) {
+						return ch.direction() == QChar::DirR || ch.direction() == QChar::DirAL
+							|| ch.direction() == QChar::DirRLE || ch.direction() == QChar::DirRLO || ch.direction() == QChar::DirRLI;
+					});
+					if (bidi && !fullWidth) {
+						// Qt resolves disjoint visual runs; endpoint rectangles cannot represent mixed-direction selections.
+						QTextLayout::FormatRange range;
+						range.start = qMax(0, start);
+						range.length = qMin(end, int(text.size())) - range.start;
+						if (range.length > 0) {
+							// Render only native selection backgrounds here; the editor paints glyphs once below.
+							QTextCharFormat invisible;
+							invisible.setForeground(Qt::transparent);
+							invisible.setBackground(Qt::transparent);
+							invisible.setTextOutline(Qt::NoPen);
+							invisible.setUnderlineStyle(QTextCharFormat::NoUnderline);
+							invisible.setFontStrikeOut(false);
+							invisible.setFontOverline(false);
+							range.format = invisible;
+							range.format.setBackground(background);
+							QList<QTextLayout::FormatRange> backgrounds;
+							if (range.start > 0) {
+								backgrounds.append({ 0, range.start, invisible });
+							}
+							backgrounds.append(range);
+							const int after = range.start + range.length;
+							if (after < text.size()) {
+								backgrounds.append({ after, int(text.size()) - after, invisible });
+							}
+							layout->draw(&under, geometry.topLeft(), backgrounds, event->rect());
+						}
+						block = block.next();
+						continue;
+					}
+					for (int n = 0; n < layout->lineCount(); ++n) {
+						const QTextLine line = layout->lineAt(n);
+						const int from = qMax(start, line.textStart());
+						const int to = qMin(end, line.textStart() + line.textLength());
+						QRectF rect;
+						if (fullWidth && (from < to || (!cursor.hasSelection() && cursor.block() == block && layout->lineForTextPosition(cursor.positionInBlock()).lineNumber() == n))) {
+							rect = QRectF(2, geometry.top() + line.y(), viewport()->width() - 4, line.height());
+						} else if (from < to) {
+							const qreal a = line.cursorToX(from);
+							const qreal b = line.cursorToX(to);
+							rect = QRectF(geometry.left() + qMin(a, b), geometry.top() + line.y(), qAbs(b - a), line.height());
+						} else if (start <= line.textStart() && end > line.textStart() && line.textLength() == 0) {
+							rect = QRectF(geometry.left(), geometry.top() + line.y(), fontMetrics().horizontalAdvance(QLatin1Char(' ')), line.height());
+						}
+						if (!rect.isEmpty()) {
+							const qreal radius = qMin<qreal>(RYTE_THEME.theme().radiusSmall, qMin(rect.width(), rect.height()) / 2);
+							under.drawRoundedRect(rect, radius, radius);
+						}
+					}
+				}
+				block = block.next();
+			}
+		};
+		for (const auto &selection : extraSelections()) {
+			const QVariant background = selection.format.property(kRoundedBackground);
+			if (background.isValid()) {
+				paintSelection(selection.cursor, qvariant_cast<QBrush>(background), selection.format.boolProperty(QTextFormat::FullWidthSelection));
+			}
+		}
+		paintSelection(textCursor(), RYTE_THEME.theme().color("editorSelection"), false);
 	}
 	QPlainTextEdit::paintEvent(event);
 

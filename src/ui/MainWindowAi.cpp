@@ -4,6 +4,8 @@
 #include "office/common/Scriptable.h"
 
 #include "ai/AiChatPanel.h"
+#include "ai/AgentWorkspace.h"
+#include "ui/EditorGroup.h"
 #include "ai/AiClient.h"
 #include "ai/AiSuggestModel.h"
 #include "ai/McpClient.h"
@@ -13,12 +15,12 @@
 #include "editor/CodeEditor.h"
 #include "editor/CodeEditorTab.h"
 #include "studio/pixel/PixelEditor.h"
-#include "studio/ui/UiDesigner.h"
 #include "ui/ActivityBar.h"
 #include "ui/FileActions.h"
 #include "ui/Toast.h"
 
 #include <QDir>
+#include <QFileInfo>
 #include <QInputDialog>
 #include <QJsonArray>
 #include <QJsonObject>
@@ -48,17 +50,7 @@ void MainWindow::setupAi()
 		}
 		EditorTab *tab = currentTab();
 		c.studio = studioOf(tab);
-		if (auto *ui = qobject_cast<UiDesigner *>(tab)) {
-			c.studioContext = ui->aiContext();
-			QPointer<UiDesigner> target(ui);
-			c.applyUi = [target](const QJsonObject &changes, bool dryRun, QStringList *summary, QString *error) {
-				if (!target) {
-					*error = QStringLiteral("The UI design was closed.");
-					return false;
-				}
-				return target->applyAiChanges(changes, dryRun, summary, error);
-			};
-		} else if (auto *pixel = qobject_cast<PixelEditor *>(tab)) {
+		if (auto *pixel = qobject_cast<PixelEditor *>(tab)) {
 			c.studioContext = pixel->aiContext();
 		}
 		if (auto *scriptable = dynamic_cast<Scriptable *>(tab)) {
@@ -93,6 +85,7 @@ void MainWindow::setupAi()
 		};
 		return c;
 	});
+	connect(m_aiPanel, &AiChatPanel::workspaceRequested, this, &MainWindow::openAgentWorkspace);
 	connect(m_aiPanel, &AiChatPanel::openSettingsRequested, this, [this](const QString &key) { openSettingsAt(key); });
 	connect(m_aiPanel, &AiChatPanel::setApiKeyRequested, this, &MainWindow::setAiApiKey);
 	connect(m_aiPanel, &AiChatPanel::message, this, [this](const QString &text, bool error) { notify(text, error ? Toast::Error : Toast::Info); });
@@ -134,6 +127,7 @@ void MainWindow::setupAi()
 			fn();
 		};
 	};
+	addCommand(menu, QT_TR_NOOP("AI: Open Agent Workspace"), QKeySequence(), whenOn([this] { openAgentWorkspace(); }), QStringLiteral("project"));
 	addCommand(menu, QT_TR_NOOP("AI: Open Chat"), QKeySequence(tr("Ctrl+Alt+A")), whenOn([this] {
 		showSidePanel(m_aiPanelIndex);
 		m_aiPanel->focusInput();
@@ -268,4 +262,27 @@ void MainWindow::runAiCli(const QString &name)
 		return;
 	}
 	runInTerminal(install + QStringLiteral(" && ") + command, cwd);
+}
+
+void MainWindow::openAgentWorkspace()
+{
+	if (!Settings::boolValue("ai.enabled")) {
+		notify(tr("AI features are turned off in Settings › AI."), Toast::Warning);
+		return;
+	}
+	// Give the task workspace enough vertical room; terminals remain available through Toggle Panel.
+	setPanelVisible(false);
+	const QString folder = m_root.isEmpty() ? QString() : QDir::cleanPath(QFileInfo(m_root).absoluteFilePath());
+	for (EditorTab *tab : allTabs()) {
+		if (auto *workspace = qobject_cast<AgentWorkspace *>(tab); workspace && workspace->folder() == folder) {
+			setActiveGroup(groupOf(tab));
+			m_activeGroup->setCurrentWidget(tab);
+			return;
+		}
+	}
+	auto *workspace = new AgentWorkspace(folder, m_activeGroup);
+	connect(workspace, &AgentWorkspace::diffRequested, this, [this](const QString &title, const QString &leftLabel, const QString &leftText, const QString &path, bool exists) {
+		openDiff(title, leftLabel, leftText, path, QFileInfo(path).fileName(), QString(), exists);
+	});
+	addTab(workspace);
 }

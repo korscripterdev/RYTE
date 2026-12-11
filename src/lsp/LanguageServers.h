@@ -48,6 +48,7 @@ public:
 	void install(const QString &serverId);
 	void restart(const QString &serverId);
 	void stopAll();
+	void restartAll(); // stops every server and forgets failures; editors start them again
 
 	bool autoInstall() const;
 	void setAutoInstall(bool enabled);
@@ -71,6 +72,8 @@ private:
 	LanguageServers();
 	void startServer(const QString &serverId);
 	void setStatus(const QString &serverId, const QString &status, const QString &detail = QString());
+	// The server's command names and arguments on an SSH host or in a container (false: not supported there).
+	bool remoteCommand(const QString &serverId, QStringList *commands, QStringList *arguments) const;
 
 	// Install helpers
 	void download(const QUrl &url, const QString &destination, std::function<void(bool, QString)> done);

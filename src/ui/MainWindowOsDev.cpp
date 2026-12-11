@@ -11,6 +11,7 @@
 #include "osdev/OsDev.h"
 #include "remote/Remote.h"
 #include "remote/RemotePanel.h"
+#include "remote/RemoteSync.h"
 #include "terminal/TerminalPanel.h"
 #include "theme/ThemeManager.h"
 #include "ui/MainWindowPanels.h"
@@ -322,6 +323,16 @@ void MainWindow::setupRemote(QMenu *menu)
 		connect(panel, &RemotePanel::openFileRequested, this, [this](const QString &path) { openFile(path); });
 		addTab(panel);
 	}, QStringLiteral("globe"));
+	addCommand(menu, QT_TR_NOOP("Remote: Open Remote Folder over SSH…"), QKeySequence(), [this] { openRemoteFolder(); }, QStringLiteral("folder-open"));
+	addCommand(menu, QT_TR_NOOP("Remote: Sync Remote Folder Now"), QKeySequence(), [this] { syncRemoteNow(true); }, QStringLiteral("refresh"));
+	addCommand(menu, QT_TR_NOOP("Remote: Open Terminal in Remote Folder"), QKeySequence(), [this] {
+		if (!m_remoteSync) {
+			syncRemoteNow(true); // explains how to open one
+			return;
+		}
+		m_terminal->runInNewTerminal(AiCli::shellCommand(QStringLiteral("ssh"), m_remoteSync->terminalArgs(), windows()), m_root, m_remoteSync->label());
+		showBottomTab(TerminalTab);
+	}, QStringLiteral("terminal"));
 	addCommand(menu, QT_TR_NOOP("Remote: Generate SSH Key…"), QKeySequence(), [this] {
 		const QString keygen = Env::findTool(QStringLiteral("ssh-keygen"));
 		if (keygen.isEmpty()) {

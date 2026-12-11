@@ -120,7 +120,17 @@ HelpPage::HelpPage(const QList<QAction *> &commands, QWidget *parent)
 		m_view->verticalScrollBar()->setValue(m_view->verticalScrollBar()->value() + r.top() - 8);
 		m_scrollingFromToc = false;
 	});
-	connect(m_view, &QTextBrowser::anchorClicked, this, [](const QUrl &url) {
+	connect(m_view, &QTextBrowser::anchorClicked, this, [this](const QUrl &url) {
+		if (url.scheme() == QLatin1String("ryte-command")) {
+			const QString id = url.path(QUrl::FullyDecoded);
+			for (QAction *action : m_commandActions) {
+				if (action && action->isEnabled() && action->property("commandId").toString() == id) {
+					action->trigger();
+					return;
+				}
+			}
+			return;
+		}
 		if (url.scheme().startsWith(QLatin1String("http"))) {
 			QDesktopServices::openUrl(url);
 		}
@@ -164,14 +174,21 @@ void HelpPage::applyStyle()
 
 QString HelpPage::guideMarkdown() const
 {
+	// The tools overview shares the existing searchable guide and table of contents.
+	QString toolsGuide;
+	const QString toolsLanguage = I18n::effectiveLanguage().startsWith(QLatin1String("ko")) ? QStringLiteral("ko") : QStringLiteral("en");
+	QFile toolsFile(QStringLiteral(":/help/tools_%1.md").arg(toolsLanguage));
+	if (toolsFile.open(QIODevice::ReadOnly)) {
+		toolsGuide = QString::fromUtf8(toolsFile.readAll()) + QStringLiteral("\n\n");
+	}
 	// The guide is data: one Markdown file per language, English as fallback.
 	for (const QString &lang : { I18n::effectiveLanguage(), I18n::effectiveLanguage().section(QLatin1Char('_'), 0, 0), QStringLiteral("en") }) {
 		QFile f(QStringLiteral(":/help/%1.md").arg(lang));
 		if (f.open(QIODevice::ReadOnly)) {
-			return QString::fromUtf8(f.readAll());
+			return toolsGuide + QString::fromUtf8(f.readAll());
 		}
 	}
-	return QString();
+	return toolsGuide;
 }
 
 QString HelpPage::shortcutsMarkdown(const QList<QAction *> &commands) const
@@ -266,6 +283,14 @@ void HelpPage::showSection(const QString &anchor)
 {
 	for (QTreeWidgetItemIterator it(m_toc); *it; ++it) {
 		if ((*it)->text(0).contains(anchor, Qt::CaseInsensitive)) {
+			m_search->clear();
+			if ((*it)->parent()) {
+				(*it)->parent()->setExpanded(true);
+			} else {
+				(*it)->setExpanded(true);
+			}
+			m_toc->setCurrentItem(*it);
+			m_toc->scrollToItem(*it);
 			emit m_toc->itemClicked(*it, 0);
 			return;
 		}

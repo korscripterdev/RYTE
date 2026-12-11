@@ -8,6 +8,9 @@ class QListWidget;
 class QPushButton;
 class QTreeWidget;
 
+// Snapshot size limits from Settings › Snapshots, shared with other features that take snapshots.
+Snapshots::Limits snapshotLimits();
+
 // Workspace › Recovery Center: the project's snapshots, what changed since each one, and putting
 // single files or the whole project back (after saving the current state). Long work runs off the
 // UI thread.

@@ -1,11 +1,17 @@
 #include "osdev/OsDev.h"
+#include "reverse/AnalysisDb.h"
+#include "reverse/BinaryDiff.h"
+#include "reverse/Signatures.h"
 #include "reverse/BinaryFile.h"
 #include "reverse/Decompiler.h"
 #include "reverse/Disassembler.h"
+#include "reverse/FunctionScanner.h"
 
 #include <QCoreApplication>
 #include <QFile>
 #include <QRandomGenerator>
+#include <QStandardPaths>
+#include <QTemporaryDir>
 #include <QTest>
 
 #include <cstring>
@@ -329,6 +335,307 @@ private slots:
 		QCOMPARE(ai.at(0).target, quint64(8));
 		QVERIFY(ai.at(1).isReturn);
 		QCOMPARE(Disasm::guessArch(QStringLiteral("arm64"), 64), Disasm::Arch::Arm64);
+	}
+	void dataRefsAndXrefs()
+	{
+		if (!Disasm::available()) {
+			QSKIP("built without Capstone");
+		}
+		// Raw x86-64 at 0:
+		//   0: lea rdi, [rip + 0xd]  → the string at 0x14
+		//   7: call 0x10
+		//   c: ret ; 3 × nop
+		//  10: ret ; 3 × nop
+		//  14: "hello world"
+		const QByteArray image = QByteArray::fromHex("488d3d0d000000e804000000c3909090c3909090") + QByteArray("hello world", 12);
+		const QList<Disasm::Insn> insns = Disasm::disassemble(Disasm::Arch::X86_64, image.left(0x14), 0);
+		QCOMPARE(insns.first().ref, quint64(0x14));
+		QCOMPARE(insns.at(1).ref, quint64(0)); // a call's target is not data
+
+		BinaryFile::Info raw;
+		const FunctionScanner::Result r = FunctionScanner::scan(Disasm::Arch::X86_64, raw, image, { { 0, QStringLiteral("start") } }, FunctionScanner::Limits());
+		QCOMPARE(r.functions.size(), 2);
+		QCOMPARE(r.xrefs.size(), 2);
+		const QList<FunctionScanner::Xref> calls = FunctionScanner::refsTo(r.xrefs, 0x10);
+		QCOMPARE(calls.size(), 1);
+		QCOMPARE(calls.first().from, quint64(7));
+		QCOMPARE(calls.first().function, quint64(0));
+		QCOMPARE(calls.first().kind, FunctionScanner::Xref::Call);
+		const QList<FunctionScanner::Xref> data = FunctionScanner::refsTo(r.xrefs, 0x14);
+		QCOMPARE(data.size(), 1);
+		QCOMPARE(data.first().kind, FunctionScanner::Xref::Data);
+		QVERIFY(FunctionScanner::refsTo(r.xrefs, 0x11).isEmpty());
+
+		// ARM64 builds an address in two steps: adrp x0, 0x2000 ; add x0, x0, #0x10 ; ret
+		const QByteArray a64 = QByteArray::fromHex("000000b000400091c0035fd6");
+		const QList<Disasm::Insn> ai = Disasm::disassemble(Disasm::Arch::Arm64, a64, 0x1000);
+		QCOMPARE(ai.size(), 3);
+		QCOMPARE(ai.at(0).mnemonic, QStringLiteral("adrp"));
+		QCOMPARE(ai.at(0).ref, quint64(0)); // a page alone points at nothing yet
+		QCOMPARE(ai.at(1).ref, quint64(0x2010));
+		const Disasm::Function f = Disasm::analyze(Disasm::Arch::Arm64, [&](quint64 a, int n) { return a < 0x1000 ? QByteArray() : a64.mid(qsizetype(a - 0x1000), n); }, 0x1000, QStringLiteral("f"));
+		QCOMPARE(f.blocks.value(0x1000).insns.at(1).ref, quint64(0x2010));
+
+		// Sections map file offsets back to addresses; unloaded sections (address 0) don't.
+		BinaryFile::Info elf;
+		elf.format = QStringLiteral("ELF");
+		elf.sections << BinaryFile::Section { QStringLiteral(".rodata"), 0x402000, 0x2000, 0x100, QStringLiteral("r data") }
+					 << BinaryFile::Section { QStringLiteral(".comment"), 0, 0x3000, 0x40, QStringLiteral("") };
+		QCOMPARE(BinaryFile::addressOf(elf, 0x2010), qint64(0x402010));
+		QCOMPARE(BinaryFile::addressOf(elf, 0x3008), qint64(-1));
+		QCOMPARE(BinaryFile::addressOf(raw, 0x33), qint64(0x33));
+	}
+	void decompilerTypes()
+	{
+		QCOMPARE(Decompiler::ghidraTypes(QStringLiteral("unsigned long long f(unsigned long a, long b, int c, unsigned d)"), 8, 8),
+			QStringLiteral("uint8 f(uint8 a, int8 b, int4 c, uint4 d)"));
+		QCOMPARE(Decompiler::ghidraTypes(QStringLiteral("long f(size_t n, double x, unsigned char *p, const char *s)"), 4, 4),
+			QStringLiteral("int4 f(uint4 n, float8 x, uint1 *p, const char *s)"));
+		QCOMPARE(Decompiler::ghidraTypes(QStringLiteral("uint32_t interval; int8_t sign; long double big; short s"), 8, 8),
+			QStringLiteral("uint4 interval; int1 sign; float10 big; int2 s"));
+		QCOMPARE(Decompiler::ghidraTypes(QStringLiteral("struct point { int x; }; typedef struct point pt; int f(struct point *p, enum color c)"), 8, 8),
+			QStringLiteral("struct point { int4 x; }; typedef point pt; int4 f(point *p, color c)"));
+		// Names that merely contain a type stay as they are.
+		QCOMPARE(Decompiler::ghidraTypes(QStringLiteral("int print_int(int intval)"), 8, 8), QStringLiteral("int4 print_int(int4 intval)"));
+
+		QCOMPARE(Decompiler::declarations(QStringLiteral("struct point {\n  int x; // across\n  int y;\n};\n/* a\n note */ typedef struct point pt;\nenum e { A, B }")),
+			(QStringList { QStringLiteral("struct point { int x; int y; };"), QStringLiteral("typedef struct point pt;"), QStringLiteral("enum e { A, B };") }));
+		QVERIFY(Decompiler::declarations(QStringLiteral("  ;\n ")).isEmpty());
+
+		QCOMPARE(Decompiler::prototypeDeclaration(QStringLiteral("int4 old_name(char *s);"), QStringLiteral("parse config")),
+			QStringLiteral("extern int4 parse_config(char *s);"));
+		QCOMPARE(Decompiler::prototypeDeclaration(QStringLiteral("extern void *f(void)"), QStringLiteral("g")), QStringLiteral("extern void *g(void);"));
+		QVERIFY(Decompiler::prototypeDeclaration(QStringLiteral("int4 x"), QStringLiteral("g")).isEmpty());
+
+		const QByteArray script = Decompiler::script(QStringLiteral("/tmp/i.xml"), QStringLiteral("f"), { QStringLiteral("struct p {\n int4 x; };") });
+		QVERIFY(script.contains("\nparse line struct p { int4 x; };\nlo fu f\n"));
+
+		const QString transcript = QStringLiteral(
+			"[decomp]> parse line extern int4 f(uchar a);\nError in C syntax: Syntax error at line 0 in stream\nextern int4 f(uchar \nExecution error: Bad C syntax\n"
+			"[decomp]> lo fu f\nFunction f: 0x1000\n[decomp]> decompile\n[decomp]> print C\n\nint4 f(void)\n\n{\n  return 1;\n}\n[decomp]> quit\n");
+		bool ok = false;
+		const QString c = Decompiler::parseOutput(transcript, &ok);
+		QVERIFY(ok);
+		QVERIFY(c.startsWith(QStringLiteral("// Not applied (Syntax error at line 0 in stream): extern int4 f(uchar a);\n")));
+		QVERIFY(c.endsWith(QStringLiteral("int4 f(void)\n\n{\n  return 1;\n}")));
+	}
+	void patchEncodings()
+	{
+		using Disasm::Arch;
+		QCOMPARE(Disasm::nop(Arch::X86_64, 3, false), QByteArray::fromHex("909090"));
+		QCOMPARE(Disasm::nop(Arch::Arm64, 8, true), QByteArray::fromHex("1f2003d51f2003d5")); // AArch64 code is little-endian
+		QCOMPARE(Disasm::nop(Arch::Arm, 4, false), QByteArray::fromHex("00f020e3"));
+		QCOMPARE(Disasm::nop(Arch::Thumb, 4, false), QByteArray::fromHex("00bf00bf"));
+		QVERIFY(Disasm::nop(Arch::Thumb, 3, false).isEmpty());
+		QCOMPARE(Disasm::nop(Arch::Ppc32, 4, true), QByteArray::fromHex("60000000"));
+		QCOMPARE(Disasm::nop(Arch::Ppc64, 4, false), QByteArray::fromHex("00000060"));
+		QCOMPARE(Disasm::nop(Arch::RiscV64, 4, false), QByteArray::fromHex("13000000"));
+		QCOMPARE(Disasm::nop(Arch::RiscV64, 2, false), QByteArray::fromHex("0100"));
+		QCOMPARE(Disasm::nop(Arch::Mips32, 4, true), QByteArray(4, '\0'));
+
+		QCOMPARE(Disasm::invertCondition(Arch::X86_64, QByteArray::fromHex("7405")), QByteArray::fromHex("7505")); // jz → jnz
+		QCOMPARE(Disasm::invertCondition(Arch::X86_64, QByteArray::fromHex("7f10")), QByteArray::fromHex("7e10")); // jg → jle
+		QCOMPARE(Disasm::invertCondition(Arch::X86_32, QByteArray::fromHex("0f8410000000")), QByteArray::fromHex("0f8510000000"));
+		QCOMPARE(Disasm::invertCondition(Arch::X86_64, QByteArray::fromHex("3e7405")), QByteArray::fromHex("3e7505")); // hint prefix stays
+		QVERIFY(Disasm::invertCondition(Arch::X86_64, QByteArray::fromHex("eb05")).isEmpty()); // jmp
+		QVERIFY(Disasm::invertCondition(Arch::X86_64, QByteArray::fromHex("e305")).isEmpty()); // jrcxz
+		QCOMPARE(Disasm::invertCondition(Arch::Arm64, QByteArray::fromHex("40000054")), QByteArray::fromHex("41000054")); // b.eq → b.ne
+		QCOMPARE(Disasm::invertCondition(Arch::Arm64, QByteArray::fromHex("4b000054")), QByteArray::fromHex("4a000054")); // b.lt → b.ge
+		QVERIFY(Disasm::invertCondition(Arch::Arm64, QByteArray::fromHex("4e000054")).isEmpty()); // b.al
+		QCOMPARE(Disasm::invertCondition(Arch::Arm64, QByteArray::fromHex("600000b4")), QByteArray::fromHex("600000b5")); // cbz → cbnz
+		QCOMPARE(Disasm::invertCondition(Arch::Arm64, QByteArray::fromHex("60000036")), QByteArray::fromHex("60000037")); // tbz → tbnz
+		QVERIFY(Disasm::invertCondition(Arch::Arm64, QByteArray::fromHex("02000014")).isEmpty()); // b
+		QVERIFY(Disasm::invertCondition(Arch::Mips32, QByteArray::fromHex("10400003")).isEmpty());
+		if (Disasm::available()) {
+			// What the bytes decode to, so the encodings above are the real ones.
+			QCOMPARE(Disasm::disassemble(Arch::Arm64, QByteArray::fromHex("41000054"), 0x1000, 1).first().mnemonic, QStringLiteral("b.ne"));
+			QCOMPARE(Disasm::disassemble(Arch::Arm64, QByteArray::fromHex("600000b5"), 0x1000, 1).first().mnemonic, QStringLiteral("cbnz"));
+			QCOMPARE(Disasm::disassemble(Arch::Arm64, QByteArray::fromHex("60000037"), 0x1000, 1).first().mnemonic, QStringLiteral("tbnz"));
+			QCOMPARE(Disasm::disassemble(Arch::Arm64, Disasm::nop(Arch::Arm64, 4, false), 0, 1).first().mnemonic, QStringLiteral("nop"));
+			QCOMPARE(Disasm::disassemble(Arch::Arm, Disasm::nop(Arch::Arm, 4, false), 0, 1).first().mnemonic, QStringLiteral("nop"));
+			QCOMPARE(Disasm::disassemble(Arch::Thumb, Disasm::nop(Arch::Thumb, 2, false), 0, 1).first().mnemonic, QStringLiteral("nop"));
+			QCOMPARE(Disasm::disassemble(Arch::RiscV64, Disasm::nop(Arch::RiscV64, 4, false), 0, 1).first().mnemonic, QStringLiteral("nop"));
+			QCOMPARE(Disasm::disassemble(Arch::Ppc32, Disasm::nop(Arch::Ppc32, 4, true), 0, 1).first().mnemonic, QStringLiteral("nop"));
+		}
+	}
+	void binaryDiff()
+	{
+		if (!Disasm::available()) {
+			QSKIP("built without Capstone");
+		}
+		const auto image = [](QList<std::pair<int, QByteArray>> parts) {
+			QByteArray d(0x40, char(0xcc));
+			for (const auto &[at, bytes] : parts) {
+				d.replace(at, bytes.size(), bytes);
+			}
+			return d;
+		};
+		const auto fn = [](quint64 a) {
+			FunctionScanner::Function f;
+			f.address = a;
+			f.name = QStringLiteral("sub_%1").arg(a, 0, 16);
+			return f;
+		};
+		// A: main calls a helper at 0x20. B: the helper moved to 0x30 and does one more inc; a new function at 0x10.
+		BinaryDiff::Side a, b;
+		a.data = image({ { 0, QByteArray::fromHex("55e81a0000005dc3") }, { 0x20, QByteArray::fromHex("31c0ffc0c3") } });
+		b.data = image({ { 0, QByteArray::fromHex("55e82a0000005dc3") }, { 0x10, QByteArray::fromHex("b807000000c3") }, { 0x30, QByteArray::fromHex("31c0ffc0ffc0c3") } });
+		a.functions = { fn(0), fn(0x20) };
+		b.functions = { fn(0), fn(0x10), fn(0x30) };
+		QCOMPARE(BinaryDiff::body(a.arch, a.info, a.data, 0), BinaryDiff::body(b.arch, b.info, b.data, 0)); // the call target's move doesn't count
+
+		const QList<BinaryDiff::Pair> pairs = BinaryDiff::compare(a, b);
+		QCOMPARE(pairs.size(), 3);
+		QCOMPARE(pairs.at(0).status, BinaryDiff::Pair::Identical);
+		QCOMPARE(pairs.at(0).how, BinaryDiff::Pair::Body);
+		QCOMPARE(pairs.at(1).b, quint64(0x30)); // found through main's call
+		QCOMPARE(pairs.at(1).how, BinaryDiff::Pair::Calls);
+		QCOMPARE(pairs.at(1).status, BinaryDiff::Pair::Changed);
+		QCOMPARE(pairs.at(1).similarity, 0.75); // 3 of 4 instructions
+		QCOMPARE(pairs.at(2).status, BinaryDiff::Pair::OnlyB);
+		QCOMPARE(pairs.at(2).b, quint64(0x10));
+
+		// Names win over code: the same name pairs functions even when their code differs.
+		a.functions[1].name = QStringLiteral("helper");
+		b.functions[2].name = QStringLiteral("helper");
+		QCOMPARE(BinaryDiff::compare(a, b).at(1).how, BinaryDiff::Pair::Name);
+
+		QCOMPARE(BinaryDiff::similarity({}, {}), 1.0);
+		QCOMPARE(BinaryDiff::similarity({ QStringLiteral("ret") }, { QStringLiteral("nop") }), 0.0);
+	}
+	void librarySignatures()
+	{
+		if (!Disasm::available()) {
+			QSKIP("built without Capstone");
+		}
+		// push rbp; mov rbp, rsp; sub rsp, 0x20; mov [rbp-4], edi; call <rel32>; add rsp, 0x20; pop rbp; ret
+		const QByteArray helper = QByteArray::fromHex("554889e54883ec20897dfce8000000004883c4205dc3");
+		const Signatures::Signature s = Signatures::make(Disasm::Arch::X86_64, helper, 0, quint64(helper.size()), QStringLiteral("helper"));
+		QCOMPARE(s.name, QStringLiteral("helper"));
+		QCOMPARE(s.bytes.size(), helper.size());
+		QCOMPARE(s.mask.mid(11, 5), QByteArray::fromHex("0100000000")); // the call's opcode stays, its target doesn't
+		QCOMPARE(s.mask.count('\0'), 4);
+
+		QByteArray moved = helper;
+		moved.replace(12, 4, QByteArray::fromHex("78563412")); // linked elsewhere: another call displacement
+		QVERIFY(Signatures::matches(s, moved, quint64(helper.size())));
+		QVERIFY(!Signatures::matches(s, moved, 99)); // another size is another function
+		QByteArray other = helper;
+		other[7] = 0x30; // sub rsp, 0x30
+		QVERIFY(!Signatures::matches(s, other, quint64(helper.size())));
+		// Too little to tell apart: "ret" alone matches everything.
+		QVERIFY(Signatures::make(Disasm::Arch::X86_64, QByteArray::fromHex("c3"), 0, 1, QStringLiteral("r")).name.isEmpty());
+
+		// Made from a binary with symbols, applied to a stripped one.
+		BinaryFile::Info raw;
+		FunctionScanner::Function named;
+		named.name = QStringLiteral("helper");
+		named.size = quint64(helper.size());
+		named.flags = FunctionScanner::Named;
+		const QList<Signatures::Signature> made = Signatures::makeAll(Disasm::Arch::X86_64, raw, helper, { named });
+		QCOMPARE(made.size(), 1);
+		FunctionScanner::Function unnamed = named;
+		unnamed.name = QStringLiteral("sub_0");
+		unnamed.flags = FunctionScanner::Discovered;
+		QCOMPARE(Signatures::apply(made, raw, moved, { unnamed }), (QHash<quint64, QString> { { 0, QStringLiteral("helper") } }));
+		QVERIFY(Signatures::apply(made, raw, other, { unnamed }).isEmpty());
+		QVERIFY(Signatures::apply(made, raw, moved, { named }).isEmpty()); // a function with a symbol keeps it
+
+		// One pattern, two names: neither is kept.
+		FunctionScanner::Function twin = named;
+		twin.name = QStringLiteral("helper2");
+		QVERIFY(Signatures::makeAll(Disasm::Arch::X86_64, raw, helper, { named, twin }).isEmpty());
+
+		Signatures::File file { QStringLiteral("x86-64"), QStringLiteral("libhelper.a"), made };
+		QString error;
+		const Signatures::File back = Signatures::fromJson(Signatures::toJson(file), &error);
+		QVERIFY(error.isEmpty());
+		QCOMPARE(back.functions, made);
+		QCOMPARE(back.arch, file.arch);
+		Signatures::fromJson("{}", &error);
+		QVERIFY(!error.isEmpty());
+	}
+	void analysisDatabase()
+	{
+		QStandardPaths::setTestModeEnabled(true);
+		AnalysisDb::Db db;
+		db.names.insert(0x401000, QStringLiteral("main"));
+		db.comments.insert(0x401004, QStringLiteral("checks the licence"));
+		db.prototypes.insert(0x401000, QStringLiteral("int main(int argc, char **argv)"));
+		db.types = QStringLiteral("struct p { int x; };");
+		db.arch = QStringLiteral("x86-64");
+		db.sha256 = AnalysisDb::hashOf("binary");
+		QString error;
+		const AnalysisDb::Db back = AnalysisDb::fromJson(AnalysisDb::toJson(db), &error);
+		QVERIFY(error.isEmpty());
+		QCOMPARE(back.names, db.names);
+		QCOMPARE(back.comments, db.comments);
+		QCOMPARE(back.prototypes, db.prototypes);
+		QCOMPARE(back.types, db.types);
+		QCOMPARE(back.arch, db.arch);
+		QCOMPARE(back.sha256, db.sha256);
+
+		// Patches: runs of original and new bytes; putting a byte back drops it.
+		AnalysisDb::Db p;
+		AnalysisDb::patch(p, 0x100, QByteArray::fromHex("7405"), QByteArray::fromHex("7505")); // jz → jnz
+		QCOMPARE(p.patches.size(), 1);
+		QCOMPARE(p.patches.value(0x100), (AnalysisDb::Patch { QByteArray::fromHex("74"), QByteArray::fromHex("75") }));
+		AnalysisDb::patch(p, 0x101, QByteArray::fromHex("05c3"), QByteArray::fromHex("9090")); // touching: one run
+		QCOMPARE(p.patches.keys(), QList<quint64> { 0x100 });
+		QCOMPARE(p.patches.value(0x100), (AnalysisDb::Patch { QByteArray::fromHex("7405c3"), QByteArray::fromHex("759090") }));
+		AnalysisDb::patch(p, 0x100, QByteArray::fromHex("759090"), QByteArray::fromHex("cccccc")); // a patch of a patch keeps the file's bytes
+		QCOMPARE(AnalysisDb::original(p, 0xff, QByteArray::fromHex("00cccccc00")), QByteArray::fromHex("007405c300"));
+		QVERIFY(AnalysisDb::isPatched(p, 0x102, 1));
+		QVERIFY(AnalysisDb::isPatched(p, 0xfe, 3));
+		QVERIFY(!AnalysisDb::isPatched(p, 0x103, 4));
+		QVERIFY(!AnalysisDb::isPatched(p, 0xf0, 0x10));
+		AnalysisDb::patch(p, 0x101, QByteArray::fromHex("cc"), QByteArray::fromHex("05")); // back to the original in the middle: split
+		QCOMPARE(p.patches.keys(), (QList<quint64> { 0x100, 0x102 }));
+		p.breakpoints = { 0x100, 0x200 };
+		const AnalysisDb::Db pBack = AnalysisDb::fromJson(AnalysisDb::toJson(p), &error);
+		QCOMPARE(pBack.patches, p.patches);
+		QCOMPARE(pBack.breakpoints, p.breakpoints);
+		AnalysisDb::patch(p, 0x100, QByteArray::fromHex("cc05cc"), QByteArray::fromHex("7405c3"));
+		QVERIFY(p.patches.isEmpty());
+
+		// Bad entries are skipped, not fatal; something else entirely is an error.
+		const AnalysisDb::Db partial = AnalysisDb::fromJson(R"({"ryteidb":1,"names":{"0x10":"a","zzz":"b","0x20":5,"0x30":""}})", &error);
+		QVERIFY(error.isEmpty());
+		QCOMPARE(partial.names, (QHash<quint64, QString> { { 0x10, QStringLiteral("a") } }));
+		AnalysisDb::fromJson(R"({"names":{}})", &error);
+		QVERIFY(!error.isEmpty());
+		error.clear();
+		AnalysisDb::fromJson(R"({"ryteidb":99})", &error);
+		QVERIFY(!error.isEmpty());
+
+		// Saved beside the binary and found there again.
+		QTemporaryDir dir;
+		const QString binary = dir.filePath(QStringLiteral("a.out"));
+		QString path;
+		error.clear();
+		QVERIFY(AnalysisDb::save(db, binary, &path, &error));
+		QCOMPARE(path, AnalysisDb::sidecarPath(binary));
+		QString found;
+		QCOMPARE(AnalysisDb::load(binary, db.sha256, &found, &error).names, db.names);
+		QCOMPARE(found, path);
+
+		// A folder that can't be written (here: one that doesn't exist) falls back to RYTE's data folder, by content.
+		const QString elsewhere = dir.filePath(QStringLiteral("missing/b.out"));
+		path.clear();
+		QVERIFY(AnalysisDb::save(db, elsewhere, &path, &error));
+		QCOMPARE(path, AnalysisDb::dataPath(db.sha256));
+		QVERIFY(!QFileInfo::exists(dir.filePath(QStringLiteral("missing"))));
+		QCOMPARE(AnalysisDb::load(elsewhere, db.sha256, &found, &error).comments, db.comments);
+		QFile::remove(path);
+
+		// A database that can't be read is reported, so the caller won't overwrite it.
+		QFile junk(AnalysisDb::sidecarPath(binary));
+		QVERIFY(junk.open(QIODevice::WriteOnly | QIODevice::Truncate));
+		junk.write("not json");
+		junk.close();
+		error.clear();
+		QVERIFY(AnalysisDb::load(binary, db.sha256, &found, &error).isEmpty());
+		QVERIFY(!error.isEmpty());
 	}
 	void decompilerGlue()
 	{

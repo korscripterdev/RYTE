@@ -33,6 +33,8 @@ public:
 
 	void nextChange();
 	void previousChange();
+	// Puts the left side's lines back in place of the change at the cursor (live right side only; undoable).
+	void revertChange();
 
 signals:
 	void openFileRequested(const QString &path);

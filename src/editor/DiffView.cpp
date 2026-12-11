@@ -12,6 +12,7 @@
 #include <QShortcut>
 #include <QSplitter>
 #include <QTextBlock>
+#include <QTextCursor>
 #include <QToolButton>
 #include <QVBoxLayout>
 
@@ -57,6 +58,8 @@ DiffView::DiffView(const QString &title, const Side &left, const Side &right, co
 	auto *prev = barButton(QStringLiteral("chevron-up"), tr("Previous Change (Shift+F7)"), bar);
 	auto *next = barButton(QStringLiteral("chevron-down"), tr("Next Change (F7)"), bar);
 	auto *open = barButton(QStringLiteral("file-code"), tr("Open File"), bar);
+	auto *revert = barButton(QStringLiteral("undo"), tr("Revert This Change"), bar);
+	revert->setVisible(liveRight);
 	// Hide changes that are only spaces (indentation, line ends).
 	auto *whitespace = new QToolButton(bar);
 	whitespace->setText(QStringLiteral("␣"));
@@ -81,6 +84,7 @@ DiffView::DiffView(const QString &title, const Side &left, const Side &right, co
 	barLayout->addWidget(whitespace);
 	barLayout->addWidget(prev);
 	barLayout->addWidget(next);
+	barLayout->addWidget(revert);
 	barLayout->addWidget(open);
 	layout->addWidget(bar);
 
@@ -117,6 +121,7 @@ DiffView::DiffView(const QString &title, const Side &left, const Side &right, co
 	connect(prev, &QToolButton::clicked, this, &DiffView::previousChange);
 	connect(next, &QToolButton::clicked, this, &DiffView::nextChange);
 	connect(open, &QToolButton::clicked, this, [this] { emit openFileRequested(m_languagePath); });
+	connect(revert, &QToolButton::clicked, this, &DiffView::revertChange);
 	connect(&RYTE_THEME, &ThemeManager::themeChanged, this, [this] {
 		m_left->applyTheme();
 		m_right->applyTheme();
@@ -246,4 +251,36 @@ void DiffView::previousChange()
 		}
 	}
 	showChange(int(m_hunks.size()) - 1);
+}
+
+void DiffView::revertChange()
+{
+	if (m_right->isReadOnly()) {
+		return;
+	}
+	recompute();
+	// The change at the cursor, else the one last shown.
+	const int line = m_right->textCursor().blockNumber();
+	int index = -1;
+	for (int i = 0; i < m_hunks.size(); ++i) {
+		const Diff::Hunk &h = m_hunks[i];
+		if ((h.rightCount > 0 && line >= h.rightStart && line < h.rightStart + h.rightCount) || (h.rightCount == 0 && line == h.rightStart)) {
+			index = i;
+			break;
+		}
+	}
+	if (index < 0) {
+		index = m_current;
+	}
+	if (index < 0 || index >= m_hunks.size()) {
+		return;
+	}
+	const Diff::Edit edit = Diff::revert(m_left->toPlainText(), m_right->toPlainText(), m_hunks[index]);
+	QTextCursor c(m_right->document());
+	c.beginEditBlock();
+	c.setPosition(edit.from);
+	c.setPosition(edit.to, QTextCursor::KeepAnchor);
+	c.insertText(edit.text);
+	c.endEditBlock();
+	recompute();
 }

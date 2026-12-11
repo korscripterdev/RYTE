@@ -2,6 +2,609 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ko">
     <context>
+        <name>AgentChanges</name>
+        <message>
+            <source>File</source>
+            <translation>파일</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>변경</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>검토 담당</translation>
+        </message>
+        <message>
+            <source>Revert File</source>
+            <translation>파일 되돌리기</translation>
+        </message>
+        <message>
+            <source>Revert All</source>
+            <translation>모두 되돌리기</translation>
+        </message>
+        <message>
+            <source>Keep All</source>
+            <translation>모두 유지</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>새로 고침</translation>
+        </message>
+        <message>
+            <source>Open the change in the diff editor, where single changes can be reverted</source>
+            <translation>변경을 비교 편집기에서 엽니다. 거기서 변경 하나씩 되돌릴 수 있습니다</translation>
+        </message>
+        <message>
+            <source>Accept the changes and stop tracking them</source>
+            <translation>변경을 받아들이고 더 이상 추적하지 않습니다</translation>
+        </message>
+        <message>
+            <source>Before an agent that may edit files starts, RYTE saves a snapshot of the project. Files that differ from it afterwards are listed here.</source>
+            <translation>파일을 고칠 수 있는 에이전트가 시작하기 전에 RYTE가 프로젝트 스냅샷을 저장합니다. 그 뒤 스냅샷과 달라진 파일이 여기에 나옵니다.</translation>
+        </message>
+        <message>
+            <source>Saving a snapshot of the project before the agents start…</source>
+            <translation>에이전트가 시작하기 전에 프로젝트 스냅샷을 저장하는 중…</translation>
+        </message>
+        <message>
+            <source>Before AI agents</source>
+            <translation>AI 에이전트 실행 전</translation>
+        </message>
+        <message>
+            <source>Changes made by the agents cannot be listed: %1</source>
+            <translation>에이전트가 바꾼 내용을 나열할 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>Snapshot saved. Changes appear here when the agents finish.</source>
+            <translation>스냅샷을 저장했습니다. 에이전트가 끝나면 변경이 여기에 나옵니다.</translation>
+        </message>
+        <message>
+            <source>Looking for changed files…</source>
+            <translation>바뀐 파일을 찾는 중…</translation>
+        </message>
+        <message>
+            <source>The snapshot taken before the agents is gone (removed in the Recovery Center), so changes can no longer be listed.</source>
+            <translation>에이전트 실행 전에 찍은 스냅샷이 없어져(복구 센터에서 삭제됨) 더 이상 변경을 나열할 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Added</source>
+            <translation>추가됨</translation>
+        </message>
+        <message>
+            <source>Modified</source>
+            <translation>수정됨</translation>
+        </message>
+        <message>
+            <source>Deleted</source>
+            <translation>삭제됨</translation>
+        </message>
+        <message>
+            <source>No files differ from the snapshot taken before the agents.</source>
+            <translation>에이전트 실행 전 스냅샷과 달라진 파일이 없습니다.</translation>
+        </message>
+        <message>
+            <source>%1 file(s) differ from the snapshot taken before the agents (your own edits in this folder are included). Review them, revert what you do not want, then Keep All.</source>
+            <translation>파일 %1개가 에이전트 실행 전 스냅샷과 다릅니다(이 폴더에서 직접 고친 내용도 포함). 검토하고 원하지 않는 것은 되돌린 뒤 모두 유지를 누르세요.</translation>
+        </message>
+        <message>
+            <source>%1 (agent changes)</source>
+            <translation>%1 (에이전트 변경)</translation>
+        </message>
+        <message>
+            <source>%1 · before the agents</source>
+            <translation>%1 · 에이전트 실행 전</translation>
+        </message>
+        <message numerus="yes">
+            <source>Put %n file(s) back as they were before the agents?</source>
+            <translation>
+                <numerusform>파일 %n개를 에이전트 실행 전 상태로 되돌릴까요?</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s) the agents created will be moved to the trash.</source>
+            <translation>
+                <numerusform>에이전트가 만든 파일 %n개는 휴지통으로 옮겨집니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Revert Changes</source>
+            <translation>변경 되돌리기</translation>
+        </message>
+        <message>
+            <source>Reverting…</source>
+            <translation>되돌리는 중…</translation>
+        </message>
+        <message>
+            <source>Could not revert: %1</source>
+            <translation>되돌리지 못했습니다: %1</translation>
+        </message>
+        <message>
+            <source>Changes kept. The next agent run that may edit files takes a new snapshot.</source>
+            <translation>변경을 유지했습니다. 파일을 고칠 수 있는 다음 에이전트 실행 때 새 스냅샷을 찍습니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AgentWork::Runner</name>
+        <message>
+            <source>Stopped by the user.</source>
+            <translation>사용자가 작업을 중단했습니다.</translation>
+        </message>
+        <message>
+            <source>The agent exceeded the time limit.</source>
+            <translation>에이전트 실행 제한 시간을 초과했습니다.</translation>
+        </message>
+        <message>
+            <source>The agent exited with code %1.</source>
+            <translation>에이전트가 코드 %1로 종료되었습니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AgentWorkspace</name>
+        <message>
+            <source>%1 completed.</source>
+            <translation>%1 작업 완료</translation>
+        </message>
+        <message>
+            <source>%1 is not installed. Install the official CLI, then connect your account.</source>
+            <translation>%1이(가) 설치되어 있지 않습니다. 공식 CLI를 설치한 뒤 계정을 연결하세요.</translation>
+        </message>
+        <message>
+            <source>%1 is using %2</source>
+            <translation>%1 · %2 사용 중</translation>
+        </message>
+        <message>
+            <source>AI Workspace</source>
+            <translation>AI 작업실</translation>
+        </message>
+        <message>
+            <source>AI features are turned off in Settings.</source>
+            <translation>설정에서 AI 기능이 꺼져 있습니다.</translation>
+        </message>
+        <message>
+            <source>Access</source>
+            <translation>수정 권한</translation>
+        </message>
+        <message>
+            <source>Add Agent</source>
+            <translation>에이전트 추가</translation>
+        </message>
+        <message>
+            <source>The first agent coordinates: the team plans, it assigns the work and the order, the team works in that order, then it writes one final result. A failed run stops the team.</source>
+            <translation>첫 번째 에이전트가 조율합니다: 팀이 계획하고, 첫 에이전트가 작업과 순서를 배정하고, 팀이 그 순서대로 작업한 뒤 첫 에이전트가 최종 결과 하나를 씁니다. 실행이 실패하면 팀이 멈춥니다.</translation>
+        </message>
+        <message>
+            <source>Add an agent to assign a task and connect its account.</source>
+            <translation>에이전트를 추가해 작업과 연결할 계정을 설정하세요.</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>변경</translation>
+        </message>
+        <message>
+            <source>Changes (%1)</source>
+            <translation>변경 사항 (%1)</translation>
+        </message>
+        <message numerus="yes">
+            <source>The agents changed %n file(s). Review them in Changes.</source>
+            <translation>
+                <numerusform>에이전트가 파일 %n개를 바꿨습니다. 변경 사항에서 검토하세요.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Gemini CLI does not trust this project folder yet, so it will not run here. Open a terminal in the folder, run gemini once and choose to trust the folder, then start again.</source>
+            <translation>Gemini CLI가 아직 이 프로젝트 폴더를 신뢰하지 않아 여기서 실행되지 않습니다. 그 폴더에서 터미널을 열고 gemini를 한 번 실행해 폴더를 신뢰하도록 선택한 뒤 다시 시작하세요.</translation>
+        </message>
+        <message>
+            <source>Do your assigned part of the plan now. The plan and your teammates' messages are above. When you finish, say what you did and what the next teammate needs from you.</source>
+            <translation>이제 계획에서 배정받은 부분을 수행하세요. 계획과 팀원들의 메시지는 위에 있습니다. 끝나면 무엇을 했는지, 다음 팀원이 당신에게서 무엇을 이어받아야 하는지 말하세요.</translation>
+        </message>
+        <message>
+            <source>Write the team's single final result for: %1
+Summarize what each teammate did, check it against the plan, and give one answer. Do not change files in this step.</source>
+            <translation>다음에 대한 팀의 최종 결과 하나를 쓰세요: %1
+각 팀원이 한 일을 요약하고, 계획과 대조해 확인한 뒤 답 하나를 내세요. 이 단계에서는 파일을 바꾸지 마세요.</translation>
+        </message>
+        <message>
+            <source>Planning, before anyone starts working. Request: %1
+Do not do the work yet and do not change files. From your role, say what needs to be done, which teammate should do each part, and in what order (for example research or design before implementation, review after it).</source>
+            <translation>계획 단계입니다. 아직 누구도 작업을 시작하지 않습니다. 요청: %1
+아직 작업하지 말고 파일도 바꾸지 마세요. 당신의 역할 관점에서 무엇이 필요한지, 어느 팀원이 어떤 부분을 맡아야 하는지, 어떤 순서로 해야 하는지(예: 조사나 설계는 구현 전에, 검토는 구현 후에) 말하세요.</translation>
+        </message>
+        <message>
+            <source>Assign the work. Using the planning discussion, give each teammate a concrete assignment and decide the order in which they work. Do not do the work yet and do not change files. End with one line in exactly this form, listing only teammates who have work:
+ORDER: name, name, ...
+Teammates: %1</source>
+            <translation>작업을 배정하세요. 계획 논의를 바탕으로 각 팀원에게 구체적인 작업을 주고 작업 순서를 정하세요. 아직 작업하지 말고 파일도 바꾸지 마세요. 작업이 있는 팀원만 나열해 정확히 다음 형식의 한 줄로 끝내세요:
+ORDER: 이름, 이름, ...
+팀원: %1</translation>
+        </message>
+        <message>
+            <source>Planning</source>
+            <translation>계획</translation>
+        </message>
+        <message>
+            <source>Assignments and order</source>
+            <translation>배정과 순서</translation>
+        </message>
+        <message>
+            <source>Work, in the assigned order</source>
+            <translation>작업 (배정된 순서대로)</translation>
+        </message>
+        <message>
+            <source>Add another agent to receive the result.</source>
+            <translation>결과를 받을 에이전트를 추가하세요.</translation>
+        </message>
+        <message>
+            <source>Agent %1</source>
+            <translation>에이전트 %1</translation>
+        </message>
+        <message>
+            <source>Agent / Assignment</source>
+            <translation>에이전트 / 담당 작업</translation>
+        </message>
+        <message>
+            <source>Agent Conversation</source>
+            <translation>개별 대화</translation>
+        </message>
+        <message>
+            <source>Agent conversation</source>
+            <translation>개별 대화</translation>
+        </message>
+        <message>
+            <source>Agent name</source>
+            <translation>에이전트 이름</translation>
+        </message>
+        <message>
+            <source>Allow file edits</source>
+            <translation>파일 수정 허용</translation>
+        </message>
+        <message>
+            <source>Analyze and plan</source>
+            <translation>분석·계획</translation>
+        </message>
+        <message>
+            <source>Assign a task and start an agent. Its responses appear here; you can send follow-ups and forward results to another agent.</source>
+            <translation>작업을 배정하고 실행하면 여기에 응답이 표시됩니다. 후속 메시지를 보내거나 다른 에이전트에게 결과를 전달할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Assignment</source>
+            <translation>담당 작업</translation>
+        </message>
+        <message>
+            <source>Assignment &amp; Connection</source>
+            <translation>작업·계정 설정</translation>
+        </message>
+        <message>
+            <source>CLI default model</source>
+            <translation>CLI 기본 모델</translation>
+        </message>
+        <message>
+            <source>CLI installed. Sign in with Google; connection is verified by the first successful request.</source>
+            <translation>CLI가 설치되어 있습니다. Google 로그인 후 첫 요청이 성공하면 연결 상태를 확인합니다.</translation>
+        </message>
+        <message>
+            <source>Carry out your assigned task toward the team objective. Use previous agents' results where relevant.</source>
+            <translation>팀 목표에 맞춰 담당 작업을 수행하세요. 필요한 경우 앞선 에이전트의 결과를 참고하세요.</translation>
+        </message>
+        <message>
+            <source>Check Connection</source>
+            <translation>연결 확인</translation>
+        </message>
+        <message>
+            <source>Check the change and report test results and remaining gaps.</source>
+            <translation>변경을 점검하고 테스트 결과와 남은 문제를 보고합니다.</translation>
+        </message>
+        <message>
+            <source>Checking connection…</source>
+            <translation>연결 확인 중…</translation>
+        </message>
+        <message>
+            <source>Carry out your assigned task toward the team objective.</source>
+            <translation>팀 목표를 위해 맡은 일을 수행하세요.</translation>
+        </message>
+        <message>
+            <source>%1, your teammate, says to you:
+
+%2
+
+Reply to %1 directly, as in a conversation.</source>
+            <translation>팀원 %1님이 당신에게 말합니다:
+
+%2
+
+대화하듯 %1님에게 직접 답하세요.</translation>
+        </message>
+        <message>
+            <source>Team · final result</source>
+            <translation>팀 · 최종 결과</translation>
+        </message>
+        <message>
+            <source>Read messages from: %1</source>
+            <translation>읽은 메시지: %1</translation>
+        </message>
+        <message>
+            <source>Final result</source>
+            <translation>최종 결과</translation>
+        </message>
+        <message>
+            <source>Discussion round %1 of 2</source>
+            <translation>토론 %1/2 라운드</translation>
+        </message>
+        <message>
+            <source>Complete the provider's official sign-in below. A browser may open to choose your account. RYTE does not collect passwords or session tokens.</source>
+            <translation>아래 공식 로그인 절차를 진행하세요. 계정 선택을 위한 브라우저가 열릴 수 있습니다. RYTE는 비밀번호나 세션 토큰을 수집하지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Completed</source>
+            <translation>완료</translation>
+        </message>
+        <message>
+            <source>Connect %1</source>
+            <translation>%1 계정 연결</translation>
+        </message>
+        <message>
+            <source>Connect Account</source>
+            <translation>계정 연결</translation>
+        </message>
+        <message>
+            <source>Connect or install %1 before starting this team.</source>
+            <translation>팀 작업을 시작하기 전에 %1을(를) 연결하거나 설치하세요.</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>연결됨</translation>
+        </message>
+        <message>
+            <source>Connected — official CLI account</source>
+            <translation>연결됨 · 공식 CLI 계정</translation>
+        </message>
+        <message>
+            <source>Connected — verified by the last successful run</source>
+            <translation>연결됨 · 최근 실행에서 확인</translation>
+        </message>
+        <message>
+            <source>Connection not checked</source>
+            <translation>연결 확인 필요</translation>
+        </message>
+        <message>
+            <source>Could not read the saved workspace. Its file has been kept unchanged.</source>
+            <translation>저장된 작업실을 읽지 못했습니다. 원본 파일은 보존했습니다.</translation>
+        </message>
+        <message>
+            <source>Could not save the AI workspace.</source>
+            <translation>AI 작업실을 저장하지 못했습니다.</translation>
+        </message>
+        <message>
+            <source>Describe this agent's responsibility and expected result.</source>
+            <translation>담당할 작업과 기대하는 결과를 입력하세요.</translation>
+        </message>
+        <message>
+            <source>Enter a team objective or an assignment first.</source>
+            <translation>팀 목표 또는 담당 작업을 먼저 입력하세요.</translation>
+        </message>
+        <message>
+            <source>Enter a valid model ID for %1, or use the CLI default.</source>
+            <translation>%1에 올바른 모델 ID를 입력하거나 기본 모델을 사용하세요.</translation>
+        </message>
+        <message>
+            <source>Failed</source>
+            <translation>실패</translation>
+        </message>
+        <message>
+            <source>Forward Result</source>
+            <translation>결과 전달</translation>
+        </message>
+        <message>
+            <source>Forward Result…</source>
+            <translation>결과 전달…</translation>
+        </message>
+        <message>
+            <source>Implement the assigned change and report verification.</source>
+            <translation>배정된 변경을 구현하고 검증 결과를 보고합니다.</translation>
+        </message>
+        <message>
+            <source>Implementation</source>
+            <translation>구현</translation>
+        </message>
+        <message>
+            <source>Install Official CLI</source>
+            <translation>공식 CLI 설치</translation>
+        </message>
+        <message>
+            <source>Installing %1. Close this window when finished, then connect again.</source>
+            <translation>%1 설치 중입니다. 완료되면 이 창을 닫고 계정 연결을 다시 누르세요.</translation>
+        </message>
+        <message>
+            <source>Message to agents</source>
+            <translation>에이전트 메시지</translation>
+        </message>
+        <message>
+            <source>Model</source>
+            <translation>모델</translation>
+        </message>
+        <message>
+            <source>Move Down</source>
+            <translation>아래로</translation>
+        </message>
+        <message>
+            <source>Move Up</source>
+            <translation>위로</translation>
+        </message>
+        <message>
+            <source>Not installed — connect to install %1</source>
+            <translation>설치 필요 · 계정 연결에서 %1 설치</translation>
+        </message>
+        <message>
+            <source>Official Documentation</source>
+            <translation>공식 문서</translation>
+        </message>
+        <message>
+            <source>Open a project folder before running agents.</source>
+            <translation>에이전트를 실행하려면 프로젝트 폴더를 여세요.</translation>
+        </message>
+        <message>
+            <source>Open a project folder to run agents. Account connections can be configured here.</source>
+            <translation>프로젝트 폴더를 열면 작업을 실행할 수 있습니다. 계정 연결은 여기서 먼저 설정할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Provider</source>
+            <translation>제공자</translation>
+        </message>
+        <message>
+            <source>Queued</source>
+            <translation>대기 중</translation>
+        </message>
+        <message>
+            <source>Ready</source>
+            <translation>준비</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>제거</translation>
+        </message>
+        <message>
+            <source>Remove %1 from this team? Conversation history is kept.</source>
+            <translation>팀에서 %1을(를) 제거할까요? 대화 기록은 유지됩니다.</translation>
+        </message>
+        <message>
+            <source>Remove Agent</source>
+            <translation>에이전트 제거</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>검토 담당</translation>
+        </message>
+        <message>
+            <source>Review the previous result for correctness and regressions.</source>
+            <translation>앞선 결과의 정확성과 기존 기능 영향을 검토합니다.</translation>
+        </message>
+        <message>
+            <source>Review this result from %1 and carry out your own assignment:
+
+%2</source>
+            <translation>%1의 다음 결과를 검토하고 담당 작업을 수행하세요:
+
+%2</translation>
+        </message>
+        <message>
+            <source>Role</source>
+            <translation>역할</translation>
+        </message>
+        <message>
+            <source>Run This Agent</source>
+            <translation>이 에이전트 실행</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>실행 중</translation>
+        </message>
+        <message>
+            <source>Running %1 · %2 remaining</source>
+            <translation>%1 실행 중 · 남은 작업 %2개</translation>
+        </message>
+        <message>
+            <source>Send a follow-up to the selected agent, or pass a request through the team.</source>
+            <translation>선택한 에이전트에게 메시지를 보내거나 팀에 순서대로 전달하세요.</translation>
+        </message>
+        <message>
+            <source>Send the result to:</source>
+            <translation>결과를 받을 에이전트:</translation>
+        </message>
+        <message>
+            <source>Send to Agent</source>
+            <translation>에이전트에 보내기</translation>
+        </message>
+        <message>
+            <source>Send to Team</source>
+            <translation>팀에 전달</translation>
+        </message>
+        <message>
+            <source>Sign in through the provider's official window. Agents using the same provider share that CLI's current local account.</source>
+            <translation>공식 로그인 창에서 계정을 선택합니다. 같은 제공 업체의 에이전트는 해당 CLI의 현재 로컬 계정을 공유합니다.</translation>
+        </message>
+        <message>
+            <source>Sign-in Finished · Check</source>
+            <translation>로그인 완료 · 확인</translation>
+        </message>
+        <message>
+            <source>Sign-in required. Use Connect Account.</source>
+            <translation>로그인이 필요합니다. 계정 연결을 누르세요.</translation>
+        </message>
+        <message>
+            <source>Skipped</source>
+            <translation>미실행</translation>
+        </message>
+        <message>
+            <source>Start Team</source>
+            <translation>팀 작업 시작</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>상태</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>중지</translation>
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation>중지됨</translation>
+        </message>
+        <message>
+            <source>Team</source>
+            <translation>팀</translation>
+        </message>
+        <message>
+            <source>Team Conversation</source>
+            <translation>팀 대화</translation>
+        </message>
+        <message>
+            <source>Team conversation</source>
+            <translation>팀 대화</translation>
+        </message>
+        <message>
+            <source>Team objective</source>
+            <translation>팀 목표</translation>
+        </message>
+        <message>
+            <source>Team status</source>
+            <translation>팀 상태</translation>
+        </message>
+        <message>
+            <source>Tests</source>
+            <translation>테스트 담당</translation>
+        </message>
+        <message>
+            <source>The saved workspace format could not be read. Its file has been kept unchanged.</source>
+            <translation>저장된 작업실 형식을 읽지 못했습니다. 원본 파일은 보존했습니다.</translation>
+        </message>
+        <message>
+            <source>The selected CLI is no longer installed.</source>
+            <translation>선택한 CLI를 찾을 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>This agent has no result to forward yet.</source>
+            <translation>이 에이전트의 완료 결과가 아직 없습니다.</translation>
+        </message>
+        <message>
+            <source>Use CLI default, or type a model ID</source>
+            <translation>기본 모델을 사용하거나 모델 ID 입력</translation>
+        </message>
+        <message>
+            <source>What should this team accomplish?</source>
+            <translation>팀이 수행할 전체 목표를 입력하세요.</translation>
+        </message>
+        <message>
+            <source>Working…</source>
+            <translation>작업 중…</translation>
+        </message>
+        <message>
+            <source>You</source>
+            <translation>나</translation>
+        </message>
+    </context>
+    <context>
         <name>Ai</name>
         <message>
             <source>Choose a model for %1 first (type its name or press the list button).</source>
@@ -449,10 +1052,6 @@ Undo them anyway?</source>
 %3</translation>
         </message>
         <message>
-            <source>AI CHAT · DEV STUDIO</source>
-            <translation>AI 채팅 · DEV 스튜디오</translation>
-        </message>
-        <message>
             <source>AI CHAT · DESIGNER STUDIO</source>
             <translation>AI 채팅 · 디자이너 스튜디오</translation>
         </message>
@@ -471,18 +1070,6 @@ Undo them anyway?</source>
         <message>
             <source>Using %1…</source>
             <translation>%1 사용 중…</translation>
-        </message>
-        <message>
-            <source>AI wants to change the screen</source>
-            <translation>AI가 화면을 변경하려고 합니다</translation>
-        </message>
-        <message>
-            <source>Apply these changes?
-
-• %1</source>
-            <translation>이 변경 사항을 적용할까요?
-
-• %1</translation>
         </message>
         <message>
             <source>AI wants to read outside the folder</source>
@@ -686,6 +1273,42 @@ Undo them anyway?</source>
             <source>Type a question and press Enter. The AI can read files in the open folder, search them, load skills and use MCP tools; what it may write, edit, delete or run without asking is set under Permissions in the ⋯ menu. / lists commands: your own go in .claude/commands or %1, skills in .claude/skills or %2 (the same layout as Claude Code). Esc stops an answer.</source>
             <translation>질문을 입력하고 Enter를 누르세요. AI는 열린 폴더의 파일을 읽고 검색하며 스킬을 불러오고 MCP 도구를 쓸 수 있습니다. 묻지 않고 쓰기·편집·삭제·실행할 수 있는 범위는 ⋯ 메뉴의 권한에서 정합니다. /를 입력하면 명령 목록: 직접 만든 명령은 .claude/commands 또는 %1, 스킬은 .claude/skills 또는 %2에 둡니다(Claude Code와 같은 구조). Esc로 답변을 멈춥니다.</translation>
         </message>
+        <message>
+            <source>Open AI Workspace</source>
+            <translation>AI 작업실 열기</translation>
+        </message>
+        <message>
+            <source>Switch Agent</source>
+            <translation>에이전트 전환</translation>
+        </message>
+        <message>
+            <source>Default AI Chat</source>
+            <translation>기본 AI 채팅</translation>
+        </message>
+        <message>
+            <source>Manage Agents…</source>
+            <translation>에이전트 관리…</translation>
+        </message>
+        <message>
+            <source>CLI default model</source>
+            <translation>CLI 기본 모델</translation>
+        </message>
+        <message>
+            <source>File edits enabled</source>
+            <translation>파일 수정 허용</translation>
+        </message>
+        <message>
+            <source>Analyze and plan</source>
+            <translation>분석·계획</translation>
+        </message>
+        <message>
+            <source>Choose an agent again after opening the project folder.</source>
+            <translation>프로젝트 폴더를 연 뒤 에이전트를 다시 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Connect this agent and choose its model in AI Workspace first.</source>
+            <translation>AI 작업실에서 이 에이전트의 계정과 모델을 먼저 설정하세요.</translation>
+        </message>
     </context>
     <context>
         <name>AiCli</name>
@@ -856,6 +1479,21 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>AnalysisDb</name>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>%1을(를) 읽을 수 없습니다: %2</translation>
+        </message>
+        <message>
+            <source>not a RYTE analysis database</source>
+            <translation>RYTE 분석 DB가 아닙니다</translation>
+        </message>
+        <message>
+            <source>made by a newer RYTE</source>
+            <translation>더 새 버전의 RYTE로 만들었습니다</translation>
+        </message>
+    </context>
+    <context>
         <name>AndroidPanel</name>
         <message>
             <source>Refresh</source>
@@ -1001,14 +1639,176 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
-        <name>AppRunner</name>
+        <name>ApiView</name>
         <message>
-            <source>The screen "%1" could not be opened</source>
-            <translation>화면 "%1"을(를) 열 수 없습니다</translation>
+            <source>OpenAPI / Swagger file</source>
+            <translation>OpenAPI / Swagger 파일</translation>
         </message>
         <message>
-            <source>Script error in %1: %2</source>
-            <translation>%1의 스크립트 오류: %2</translation>
+            <source>GraphQL endpoint</source>
+            <translation>GraphQL 엔드포인트</translation>
+        </message>
+        <message>
+            <source>gRPC server (grpcurl)</source>
+            <translation>gRPC 서버(grpcurl)</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>찾아보기…</translation>
+        </message>
+        <message>
+            <source>Plaintext (no TLS)</source>
+            <translation>평문(TLS 없음)</translation>
+        </message>
+        <message>
+            <source>Load</source>
+            <translation>불러오기</translation>
+        </message>
+        <message>
+            <source>Send</source>
+            <translation>보내기</translation>
+        </message>
+        <message>
+            <source>Headers (one "Name: value" a line)</source>
+            <translation>헤더(한 줄에 "이름: 값" 하나)</translation>
+        </message>
+        <message>
+            <source>Body</source>
+            <translation>본문</translation>
+        </message>
+        <message>
+            <source>Mock server port</source>
+            <translation>가짜 서버 포트</translation>
+        </message>
+        <message>
+            <source>Start Mock Server</source>
+            <translation>가짜 서버 시작</translation>
+        </message>
+        <message>
+            <source>Answer every operation of the loaded OpenAPI file with its example response, on this computer only</source>
+            <translation>불러온 OpenAPI 파일의 모든 작업에 예시 응답으로 답합니다. 이 컴퓨터에서만 접속할 수 있습니다</translation>
+        </message>
+        <message>
+            <source>Protocol Buffers (*.proto)</source>
+            <translation>Protocol Buffers (*.proto)</translation>
+        </message>
+        <message>
+            <source>OpenAPI (*.yaml *.yml *.json)</source>
+            <translation>OpenAPI (*.yaml *.yml *.json)</translation>
+        </message>
+        <message>
+            <source>Using %1 instead of server reflection</source>
+            <translation>서버 리플렉션 대신 %1을(를) 사용합니다</translation>
+        </message>
+        <message>
+            <source>openapi.yaml</source>
+            <translation>openapi.yaml</translation>
+        </message>
+        <message>
+            <source>A .proto file, for servers without reflection</source>
+            <translation>리플렉션이 없는 서버용 .proto 파일</translation>
+        </message>
+        <message>
+            <source>Could not open %1</source>
+            <translation>%1을(를) 열 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Could not read the file: %1</source>
+            <translation>파일을 읽지 못했습니다: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1: %n operation(s)</source>
+            <translation>
+                <numerusform>%1: 작업 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Enter the GraphQL endpoint's URL</source>
+            <translation>GraphQL 엔드포인트 URL을 입력하세요</translation>
+        </message>
+        <message>
+            <source>Asking the server for its schema…</source>
+            <translation>서버에 스키마를 요청하는 중…</translation>
+        </message>
+        <message>
+            <source>No schema: %1</source>
+            <translation>스키마 없음: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n operation(s)</source>
+            <translation>
+                <numerusform>작업 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>grpcurl is not installed. Install it (brew install grpcurl, or from github.com/fullstorydev/grpcurl) to call gRPC servers.</source>
+            <translation>grpcurl이 설치되어 있지 않습니다. gRPC 서버를 호출하려면 설치하세요(brew install grpcurl 또는 github.com/fullstorydev/grpcurl).</translation>
+        </message>
+        <message>
+            <source>Enter the server's address, e.g. localhost:50051</source>
+            <translation>서버 주소를 입력하세요. 예: localhost:50051</translation>
+        </message>
+        <message>
+            <source>Listing services…</source>
+            <translation>서비스 목록을 가져오는 중…</translation>
+        </message>
+        <message>
+            <source>grpcurl failed: %1</source>
+            <translation>grpcurl 실패: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n method(s)</source>
+            <translation>
+                <numerusform>메서드 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Operations</source>
+            <translation>작업</translation>
+        </message>
+        <message>
+            <source>Enter a full URL, with http:// or https://</source>
+            <translation>http:// 또는 https://를 포함한 전체 URL을 입력하세요</translation>
+        </message>
+        <message>
+            <source>Sending…</source>
+            <translation>보내는 중…</translation>
+        </message>
+        <message>
+            <source>grpcurl is not installed.</source>
+            <translation>grpcurl이 설치되어 있지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Load the server's methods first.</source>
+            <translation>먼저 서버의 메서드를 불러오세요.</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>확인</translation>
+        </message>
+        <message>
+            <source>Failed</source>
+            <translation>실패</translation>
+        </message>
+        <message>
+            <source>Load an OpenAPI file first.</source>
+            <translation>먼저 OpenAPI 파일을 불러오세요.</translation>
+        </message>
+        <message>
+            <source>Could not listen on port %1: %2</source>
+            <translation>포트 %1에서 대기할 수 없습니다: %2</translation>
+        </message>
+        <message>
+            <source>Stop Mock Server</source>
+            <translation>가짜 서버 중지</translation>
+        </message>
+        <message>
+            <source>Answering at %1</source>
+            <translation>%1에서 응답 중</translation>
+        </message>
+        <message>
+            <source>API Workbench</source>
+            <translation>API 작업대</translation>
         </message>
     </context>
     <context>
@@ -2467,6 +3267,105 @@ DC 오프셋: %4 %
         </message>
     </context>
     <context>
+        <name>CodeMapView</name>
+        <message>
+            <source>Analyze</source>
+            <translation>분석</translation>
+        </message>
+        <message>
+            <source>Filter by name</source>
+            <translation>이름으로 필터</translation>
+        </message>
+        <message>
+            <source>Classes</source>
+            <translation>클래스</translation>
+        </message>
+        <message>
+            <source>Calls</source>
+            <translation>호출</translation>
+        </message>
+        <message>
+            <source>File Dependencies</source>
+            <translation>파일 의존성</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>함수</translation>
+        </message>
+        <message>
+            <source>Complexity</source>
+            <translation>복잡도</translation>
+        </message>
+        <message>
+            <source>Lines</source>
+            <translation>줄</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>파일</translation>
+        </message>
+        <message>
+            <source>Possibly Unused</source>
+            <translation>안 쓰일 수 있음</translation>
+        </message>
+        <message>
+            <source>Read from the source text, so it is an estimate: functions with the same name are merged and calls made through pointers or reflection are not seen.</source>
+            <translation>소스 텍스트를 읽어 만든 추정치입니다. 이름이 같은 함수는 하나로 합쳐지고, 포인터나 리플렉션을 통한 호출은 보이지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Open a folder first.</source>
+            <translation>먼저 폴더를 여세요.</translation>
+        </message>
+        <message>
+            <source>Reading the source files…</source>
+            <translation>소스 파일을 읽는 중…</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s)</source>
+            <translation>
+                <numerusform>파일 %n개</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n class(es)</source>
+            <translation>
+                <numerusform>클래스 %n개</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n function(s)</source>
+            <translation>
+                <numerusform>함수 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>stopped at the file limit</source>
+            <translation>파일 수 한도에서 멈춤</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n classes: type part of a name in the filter to draw some of them.</source>
+            <translation>
+                <numerusform>클래스 %n개: 일부만 그리려면 필터에 이름 일부를 입력하세요.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>No classes found.</source>
+            <translation>클래스를 찾지 못했습니다.</translation>
+        </message>
+        <message>
+            <source>No functions found.</source>
+            <translation>함수를 찾지 못했습니다.</translation>
+        </message>
+        <message>
+            <source>No imports or includes between the project's files were found.</source>
+            <translation>프로젝트 파일 사이의 import나 include를 찾지 못했습니다.</translation>
+        </message>
+        <message>
+            <source>Code Map</source>
+            <translation>코드 구조 지도</translation>
+        </message>
+    </context>
+    <context>
         <name>CodeRules</name>
         <message>
             <source>SQL built from strings</source>
@@ -2654,6 +3553,29 @@ DC 오프셋: %4 %
         <message>
             <source>Could not save %1: %2</source>
             <translation>%1을(를) 저장하지 못했습니다: %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CollabSession</name>
+        <message>
+            <source>Guest</source>
+            <translation>게스트</translation>
+        </message>
+        <message>
+            <source>The host ended the session.</source>
+            <translation>호스트가 세션을 끝냈습니다.</translation>
+        </message>
+        <message>
+            <source>The session code is wrong.</source>
+            <translation>세션 코드가 틀렸습니다.</translation>
+        </message>
+        <message>
+            <source>The host runs a different version of RYTE.</source>
+            <translation>호스트가 다른 버전의 RYTE를 쓰고 있습니다.</translation>
+        </message>
+        <message>
+            <source>The host didn't let you in.</source>
+            <translation>호스트가 참여를 거절했습니다.</translation>
         </message>
     </context>
     <context>
@@ -3354,8 +4276,8 @@ Macros: %8</source>
             <translation>창을 닫았습니다</translation>
         </message>
         <message>
-            <source>Switch to the CODE, DEV or DESIGNER studio</source>
-            <translation>CODE, DEV, DESIGNER 스튜디오로 전환합니다</translation>
+            <source>Switch to the CODE or DESIGNER studio</source>
+            <translation>CODE, DESIGNER 스튜디오로 전환합니다</translation>
         </message>
         <message>
             <source>Open a folder as the workspace, or a file in an editor</source>
@@ -4107,6 +5029,290 @@ Macros: %8</source>
         </message>
     </context>
     <context>
+        <name>Coverage</name>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>%1을(를) 읽을 수 없습니다: %2</translation>
+        </message>
+        <message>
+            <source>%1 is not a coverage report RYTE can read (LCOV, Cobertura XML or Go coverage profile).</source>
+            <translation>%1은(는) RYTE가 읽을 수 있는 커버리지 보고서가 아닙니다(LCOV, Cobertura XML, Go 커버리지 프로필).</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoverageView</name>
+        <message>
+            <source>Reload</source>
+            <translation>새로고침</translation>
+        </message>
+        <message>
+            <source>Read the report again</source>
+            <translation>보고서를 다시 읽기</translation>
+        </message>
+        <message>
+            <source>Show in editors</source>
+            <translation>편집기에 표시</translation>
+        </message>
+        <message>
+            <source>Color lines that ran green and lines that never ran red in the editors</source>
+            <translation>편집기에서 실행된 줄은 초록색, 한 번도 실행되지 않은 줄은 빨간색으로 표시</translation>
+        </message>
+        <message>
+            <source>Filter files</source>
+            <translation>파일 거르기</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>파일</translation>
+        </message>
+        <message>
+            <source>Coverage</source>
+            <translation>커버리지</translation>
+        </message>
+        <message>
+            <source>Covered</source>
+            <translation>실행됨</translation>
+        </message>
+        <message>
+            <source>Lines</source>
+            <translation>줄</translation>
+        </message>
+        <message>
+            <source>Files</source>
+            <translation>파일</translation>
+        </message>
+        <message>
+            <source>Output</source>
+            <translation>출력</translation>
+        </message>
+        <message>
+            <source>%1 (not found on this computer)</source>
+            <translation>%1 (이 컴퓨터에 없음)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 of %2 lines covered (%3) in %n file(s)</source>
+            <translation>
+                <numerusform>파일 %n개에서 %2줄 중 %1줄 실행됨 (%3)</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s) not found here</source>
+            <translation>
+                <numerusform>파일 %n개를 여기서 찾을 수 없음</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Could not write the tracer to a temporary folder.</source>
+            <translation>추적기를 임시 폴더에 쓸 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Running…</source>
+            <translation>실행 중…</translation>
+        </message>
+        <message>
+            <source>Python could not be started: %1</source>
+            <translation>Python을 시작할 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>The run ended without a report (exit code %1).</source>
+            <translation>실행이 보고서 없이 끝났습니다(종료 코드 %1).</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cron</name>
+        <message>
+            <source>Bad step in "%1"</source>
+            <translation>"%1"의 간격이 잘못되었습니다</translation>
+        </message>
+        <message>
+            <source>"%1" is out of range (%2–%3)</source>
+            <translation>"%1"이(가) 범위(%2–%3)를 벗어났습니다</translation>
+        </message>
+        <message>
+            <source>A schedule has five fields: minute hour day month weekday</source>
+            <translation>일정은 다섯 칸입니다: 분 시 일 월 요일</translation>
+        </message>
+        <message>
+            <source>When the computer starts</source>
+            <translation>컴퓨터가 켜질 때</translation>
+        </message>
+        <message>
+            <source>Every minute</source>
+            <translation>매분</translation>
+        </message>
+        <message numerus="yes">
+            <source>Every %n minute(s)</source>
+            <translation>
+                <numerusform>%n분마다</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>At minute %1 of every hour</source>
+            <translation>매시 %1분</translation>
+        </message>
+        <message numerus="yes">
+            <source>Every %n hour(s) at minute %1</source>
+            <translation>
+                <numerusform>%n시간마다 %1분에</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>At %1</source>
+            <translation>%1에</translation>
+        </message>
+        <message>
+            <source>At minute %1 past hour %2</source>
+            <translation>%2시 %1분</translation>
+        </message>
+        <message>
+            <source>on day %1 of the month or on %2</source>
+            <translation>매월 %1일 또는 %2</translation>
+        </message>
+        <message>
+            <source>on day %1 of the month</source>
+            <translation>매월 %1일</translation>
+        </message>
+        <message>
+            <source>on %1</source>
+            <translation>%1</translation>
+        </message>
+        <message>
+            <source>in %1</source>
+            <translation>%1 안</translation>
+        </message>
+    </context>
+    <context>
+        <name>CronView</name>
+        <message>
+            <source>Expression</source>
+            <translation>식</translation>
+        </message>
+        <message>
+            <source>This computer</source>
+            <translation>이 컴퓨터</translation>
+        </message>
+        <message>
+            <source>Reload</source>
+            <translation>새로고침</translation>
+        </message>
+        <message>
+            <source>Schedule</source>
+            <translation>일정</translation>
+        </message>
+        <message>
+            <source>Command</source>
+            <translation>명령</translation>
+        </message>
+        <message>
+            <source>Meaning</source>
+            <translation>의미</translation>
+        </message>
+        <message>
+            <source>Next run</source>
+            <translation>다음 실행</translation>
+        </message>
+        <message>
+            <source>Add Job</source>
+            <translation>작업 추가</translation>
+        </message>
+        <message>
+            <source>Remove Job</source>
+            <translation>작업 삭제</translation>
+        </message>
+        <message>
+            <source>Save Crontab</source>
+            <translation>crontab 저장</translation>
+        </message>
+        <message>
+            <source>crontab</source>
+            <translation>crontab</translation>
+        </message>
+        <message>
+            <source>Open Unit File…</source>
+            <translation>유닛 파일 열기…</translation>
+        </message>
+        <message>
+            <source>Opens a timer's unit file on this computer; run systemctl daemon-reload after editing it</source>
+            <translation>이 컴퓨터에서 타이머의 유닛 파일을 엽니다. 수정한 뒤 systemctl daemon-reload를 실행하세요</translation>
+        </message>
+        <message>
+            <source>systemd timers</source>
+            <translation>systemd 타이머</translation>
+        </message>
+        <message>
+            <source>Discard the unsaved crontab changes?</source>
+            <translation>저장하지 않은 crontab 변경을 버릴까요?</translation>
+        </message>
+        <message>
+            <source>Next: %1</source>
+            <translation>다음: %1</translation>
+        </message>
+        <message>
+            <source>Windows has no cron; use Task Scheduler. SSH hosts listed above work.</source>
+            <translation>Windows에는 cron이 없습니다. 작업 스케줄러를 쓰세요. 위 목록의 SSH 호스트는 쓸 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Reading the crontab…</source>
+            <translation>crontab을 읽는 중…</translation>
+        </message>
+        <message>
+            <source>Could not read the crontab: %1</source>
+            <translation>crontab을 읽을 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>exit code %1</source>
+            <translation>종료 코드 %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n job(s)</source>
+            <translation>
+                <numerusform>작업 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Reading…</source>
+            <translation>읽는 중…</translation>
+        </message>
+        <message>
+            <source>systemd is not available here (macOS and most containers have none).</source>
+            <translation>여기서는 systemd를 쓸 수 없습니다(macOS와 대부분의 컨테이너에는 없습니다).</translation>
+        </message>
+        <message>
+            <source>Fix the schedule "%1" first.</source>
+            <translation>먼저 일정 "%1"을(를) 고치세요.</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replace the crontab on %1 with these %n job(s)?</source>
+            <translation>
+                <numerusform>%1의 crontab을 이 작업 %n개로 바꿀까요?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>crontab refused the change: %1</source>
+            <translation>crontab이 변경을 거부했습니다: %1</translation>
+        </message>
+        <message>
+            <source>Saved.</source>
+            <translation>저장했습니다.</translation>
+        </message>
+        <message>
+            <source>Unit files open from this computer only; on a server, edit them in a remote terminal.</source>
+            <translation>유닛 파일은 이 컴퓨터에서만 열립니다. 서버에서는 원격 터미널에서 수정하세요.</translation>
+        </message>
+        <message>
+            <source>Timer or service name (e.g. backup.timer)</source>
+            <translation>타이머 또는 서비스 이름(예: backup.timer)</translation>
+        </message>
+        <message>
+            <source>No unit file for %1.</source>
+            <translation>%1의 유닛 파일이 없습니다.</translation>
+        </message>
+        <message>
+            <source>Scheduled Jobs</source>
+            <translation>예약 작업</translation>
+        </message>
+    </context>
+    <context>
         <name>CsvTableView</name>
         <message>
             <source>Filter rows</source>
@@ -4198,6 +5404,242 @@ Macros: %8</source>
         <message>
             <source>Debug adapter disconnected</source>
             <translation>디버그 어댑터 연결이 끊어졌습니다</translation>
+        </message>
+    </context>
+    <context>
+        <name>DbClient</name>
+        <message>
+            <source>Cancelled</source>
+            <translation>취소됨</translation>
+        </message>
+        <message>
+            <source>The mysql (or mariadb) command-line client was not found. Install MySQL or MariaDB's client tools to connect.</source>
+            <translation>mysql(또는 mariadb) 명령줄 클라이언트를 찾을 수 없습니다. 연결하려면 MySQL 또는 MariaDB 클라이언트 도구를 설치하세요.</translation>
+        </message>
+        <message>
+            <source>psql was not found. Install PostgreSQL's client tools (on macOS: brew install libpq) to connect.</source>
+            <translation>psql을 찾을 수 없습니다. 연결하려면 PostgreSQL 클라이언트 도구를 설치하세요(macOS: brew install libpq).</translation>
+        </message>
+        <message>
+            <source>%1 could not be started: %2</source>
+            <translation>%1을(를) 시작할 수 없습니다: %2</translation>
+        </message>
+        <message>
+            <source>%1 ended with exit code %2</source>
+            <translation>%1이(가) 종료 코드 %2(으)로 끝났습니다</translation>
+        </message>
+    </context>
+    <context>
+        <name>DbView</name>
+        <message>
+            <source>New Connection…</source>
+            <translation>새 연결…</translation>
+        </message>
+        <message>
+            <source>Edit…</source>
+            <translation>편집…</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>새로 고침</translation>
+        </message>
+        <message>
+            <source>Read the schema again</source>
+            <translation>스키마를 다시 읽기</translation>
+        </message>
+        <message>
+            <source>Double-click a table to show its rows</source>
+            <translation>테이블을 두 번 클릭하면 행이 나옵니다</translation>
+        </message>
+        <message>
+            <source>Ctrl+Enter runs the statement at the cursor (or the selection).</source>
+            <translation>Ctrl+Enter는 커서가 있는 문(또는 선택 영역)을 실행합니다.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>취소</translation>
+        </message>
+        <message>
+            <source>Run (Ctrl+Enter)</source>
+            <translation>실행(Ctrl+Enter)</translation>
+        </message>
+        <message>
+            <source>Save Changes</source>
+            <translation>변경 내용 저장</translation>
+        </message>
+        <message>
+            <source>Revert</source>
+            <translation>되돌리기</translation>
+        </message>
+        <message>
+            <source>Export CSV…</source>
+            <translation>CSV로 내보내기…</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>복사</translation>
+        </message>
+        <message>
+            <source>Set to NULL</source>
+            <translation>NULL로 설정</translation>
+        </message>
+        <message>
+            <source>Add a connection to a PostgreSQL or MySQL / MariaDB server with New Connection…</source>
+            <translation>새 연결…로 PostgreSQL 또는 MySQL / MariaDB 서버 연결을 추가하세요</translation>
+        </message>
+        <message>
+            <source>Database: %1</source>
+            <translation>데이터베이스: %1</translation>
+        </message>
+        <message>
+            <source>Database</source>
+            <translation>데이터베이스</translation>
+        </message>
+        <message>
+            <source>New Database Connection</source>
+            <translation>새 데이터베이스 연결</translation>
+        </message>
+        <message>
+            <source>Edit Database Connection</source>
+            <translation>데이터베이스 연결 편집</translation>
+        </message>
+        <message>
+            <source>localhost</source>
+            <translation>localhost</translation>
+        </message>
+        <message>
+            <source>Default</source>
+            <translation>기본값</translation>
+        </message>
+        <message>
+            <source>Saved in the %1 (type to change)</source>
+            <translation>%1에 저장됨 (바꾸려면 입력)</translation>
+        </message>
+        <message>
+            <source>Saved in the %1</source>
+            <translation>%1에 저장됨</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>형식</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>이름</translation>
+        </message>
+        <message>
+            <source>Host</source>
+            <translation>호스트</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>포트</translation>
+        </message>
+        <message>
+            <source>User</source>
+            <translation>사용자</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>비밀번호</translation>
+        </message>
+        <message>
+            <source>Its command-line client (psql or mysql) was not found; install it to connect.</source>
+            <translation>명령줄 클라이언트(psql 또는 mysql)를 찾을 수 없습니다. 연결하려면 설치하세요.</translation>
+        </message>
+        <message>
+            <source>Connects with %1</source>
+            <translation>%1(으)로 연결합니다</translation>
+        </message>
+        <message>
+            <source>Delete Connection</source>
+            <translation>연결 삭제</translation>
+        </message>
+        <message>
+            <source>Delete the connection %1? Its saved password is removed too.</source>
+            <translation>%1 연결을 삭제할까요? 저장된 암호도 지워집니다.</translation>
+        </message>
+        <message>
+            <source>Could not save the password in the %1.</source>
+            <translation>%1에 암호를 저장할 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Could not save the connections.</source>
+            <translation>연결을 저장할 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Connecting to %1…</source>
+            <translation>%1에 연결하는 중…</translation>
+        </message>
+        <message numerus="yes">
+            <source>Connected to %1: %n table(s)</source>
+            <translation>
+                <numerusform>%1에 연결됨: 테이블 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Unsaved Changes</source>
+            <translation>저장하지 않은 변경</translation>
+        </message>
+        <message numerus="yes">
+            <source>Discard the %n changed cell(s)?</source>
+            <translation>
+                <numerusform>바뀐 셀 %n개를 버릴까요?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Running…</source>
+            <translation>실행 중…</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n row(s)</source>
+            <translation>
+                <numerusform>%n행</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>only the first %1 rows are shown</source>
+            <translation>처음 %1행만 표시됨</translation>
+        </message>
+        <message>
+            <source>double-click a cell to edit it</source>
+            <translation>셀을 두 번 클릭해 편집</translation>
+        </message>
+        <message>
+            <source>read-only: the table has no primary key</source>
+            <translation>읽기 전용: 테이블에 기본 키가 없음</translation>
+        </message>
+        <message>
+            <source>Saving…</source>
+            <translation>저장하는 중…</translation>
+        </message>
+        <message>
+            <source>Nothing was saved: %1</source>
+            <translation>아무것도 저장되지 않았습니다: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved %n row(s)</source>
+            <translation>
+                <numerusform>행 %n개를 저장함</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Export CSV</source>
+            <translation>CSV로 내보내기</translation>
+        </message>
+        <message>
+            <source>CSV files (*.csv)</source>
+            <translation>CSV 파일 (*.csv)</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>%1에 쓰지 못했습니다</translation>
+        </message>
+        <message numerus="yes">
+            <source>Exported %n row(s) to %1</source>
+            <translation>
+                <numerusform>행 %n개를 %1(으)로 내보냄</numerusform>
+            </translation>
         </message>
     </context>
     <context>
@@ -4451,6 +5893,13 @@ Macros: %8</source>
         </message>
     </context>
     <context>
+        <name>Decompiler</name>
+        <message>
+            <source>Not applied (%1): %2</source>
+            <translation>적용하지 못함 (%1): %2</translation>
+        </message>
+    </context>
+    <context>
         <name>DependencyReport</name>
         <message>
             <source>Critical</source>
@@ -4570,6 +6019,21 @@ Macros: %8</source>
         </message>
     </context>
     <context>
+        <name>DevContainer</name>
+        <message>
+            <source>%1 is not valid JSON: %2</source>
+            <translation>%1은(는) 올바른 JSON이 아닙니다: %2</translation>
+        </message>
+        <message>
+            <source>Dev containers that use Docker Compose (dockerComposeFile) are not supported yet.</source>
+            <translation>Docker Compose를 쓰는 dev container(dockerComposeFile)는 아직 지원하지 않습니다.</translation>
+        </message>
+        <message>
+            <source>%1 names neither an image nor a Dockerfile.</source>
+            <translation>%1에 이미지도 Dockerfile도 지정되어 있지 않습니다.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiffView</name>
         <message>
             <source>Previous Change (Shift+F7)</source>
@@ -4584,6 +6048,10 @@ Macros: %8</source>
             <translation>파일 열기</translation>
         </message>
         <message>
+            <source>Revert This Change</source>
+            <translation>이 변경 되돌리기</translation>
+        </message>
+        <message>
             <source>Ignore Whitespace Changes</source>
             <translation>공백 변경 무시</translation>
         </message>
@@ -4594,6 +6062,150 @@ Macros: %8</source>
         <message>
             <source>%1 change(s)  +%2 −%3</source>
             <translation>변경 %1개  +%2 −%3</translation>
+        </message>
+    </context>
+    <context>
+        <name>Docker</name>
+        <message>
+            <source>The docker command was not found. Install Docker Desktop, OrbStack, Colima or the Docker CLI.</source>
+            <translation>docker 명령을 찾을 수 없습니다. Docker Desktop, OrbStack, Colima 또는 Docker CLI를 설치하세요.</translation>
+        </message>
+    </context>
+    <context>
+        <name>DockerView</name>
+        <message>
+            <source>Refresh</source>
+            <translation>새로 고침</translation>
+        </message>
+        <message>
+            <source>Compose Up</source>
+            <translation>Compose 올리기</translation>
+        </message>
+        <message>
+            <source>Compose Down</source>
+            <translation>Compose 내리기</translation>
+        </message>
+        <message>
+            <source>No compose.yaml or docker-compose.yml in the workspace folder</source>
+            <translation>작업공간 폴더에 compose.yaml 또는 docker-compose.yml이 없습니다</translation>
+        </message>
+        <message>
+            <source>docker compose with %1</source>
+            <translation>%1(으)로 docker compose 실행</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>시작</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>중지</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>다시 시작</translation>
+        </message>
+        <message>
+            <source>Logs</source>
+            <translation>로그</translation>
+        </message>
+        <message>
+            <source>Follow the container's log in a terminal</source>
+            <translation>터미널에서 컨테이너 로그 따라가기</translation>
+        </message>
+        <message>
+            <source>Shell</source>
+            <translation>셸</translation>
+        </message>
+        <message>
+            <source>Open a shell inside the container in a terminal</source>
+            <translation>터미널에서 컨테이너 안의 셸 열기</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>제거</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>이름</translation>
+        </message>
+        <message>
+            <source>Image</source>
+            <translation>이미지</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>상태</translation>
+        </message>
+        <message>
+            <source>Ports</source>
+            <translation>포트</translation>
+        </message>
+        <message>
+            <source>Containers</source>
+            <translation>컨테이너</translation>
+        </message>
+        <message>
+            <source>ID</source>
+            <translation>ID</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>크기</translation>
+        </message>
+        <message>
+            <source>Created</source>
+            <translation>만듦</translation>
+        </message>
+        <message>
+            <source>Images</source>
+            <translation>이미지</translation>
+        </message>
+        <message>
+            <source>Logs: %1</source>
+            <translation>로그: %1</translation>
+        </message>
+        <message>
+            <source>Shell: %1</source>
+            <translation>셸: %1</translation>
+        </message>
+        <message>
+            <source>The docker command was not found. Install Docker Desktop, OrbStack, Colima or the Docker CLI.</source>
+            <translation>docker 명령을 찾을 수 없습니다. Docker Desktop, OrbStack, Colima 또는 Docker CLI를 설치하세요.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n container(s), %1 running</source>
+            <translation>
+                <numerusform>컨테이너 %n개, %1개 실행 중</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Remove %1? Running containers are stopped first; their data outside volumes is lost.</source>
+            <translation>%1을(를) 제거할까요? 실행 중인 컨테이너는 먼저 멈추며, 볼륨 밖의 데이터는 사라집니다.</translation>
+        </message>
+        <message>
+            <source>Remove %1? Their data outside volumes is lost.</source>
+            <translation>%1을(를) 제거할까요? 볼륨 밖의 데이터는 사라집니다.</translation>
+        </message>
+        <message>
+            <source>Remove Containers</source>
+            <translation>컨테이너 제거</translation>
+        </message>
+        <message>
+            <source>docker %1 %2…</source>
+            <translation>docker %1 %2…</translation>
+        </message>
+        <message>
+            <source>Remove Images</source>
+            <translation>이미지 제거</translation>
+        </message>
+        <message>
+            <source>Remove the images %1?</source>
+            <translation>이미지 %1을(를) 제거할까요?</translation>
+        </message>
+        <message>
+            <source>Docker</source>
+            <translation>Docker</translation>
         </message>
     </context>
     <context>
@@ -5561,6 +7173,83 @@ Macros: %8</source>
         <message>
             <source>Could not save %1: %2</source>
             <translation>%1을(를) 저장하지 못했습니다: %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>Emulator</name>
+        <message>
+            <source>reading %1: no memory there</source>
+            <translation>%1 읽기: 메모리가 없습니다</translation>
+        </message>
+        <message>
+            <source>writing %1: no memory there</source>
+            <translation>%1 쓰기: 메모리가 없습니다</translation>
+        </message>
+        <message>
+            <source>register %1 isn't emulated</source>
+            <translation>%1 레지스터는 에뮬레이션되지 않습니다</translation>
+        </message>
+        <message>
+            <source>%1 isn't emulated</source>
+            <translation>%1은(는) 에뮬레이션되지 않습니다</translation>
+        </message>
+        <message>
+            <source>skipped %1 (returns 0)</source>
+            <translation>%1 건너뜀 (0 반환)</translation>
+        </message>
+        <message>
+            <source>operand not understood</source>
+            <translation>이해할 수 없는 피연산자</translation>
+        </message>
+        <message>
+            <source>division by zero</source>
+            <translation>0으로 나눔</translation>
+        </message>
+        <message>
+            <source>128-bit division isn't emulated</source>
+            <translation>128비트 나눗셈은 에뮬레이션되지 않습니다</translation>
+        </message>
+        <message>
+            <source>a string instruction over %1 bytes</source>
+            <translation>%1바이트가 넘는 문자열 명령어</translation>
+        </message>
+        <message numerus="yes">
+            <source>… %n more write(s)</source>
+            <translation>
+                <numerusform>… 쓰기 %n개 더</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>%1: the program would leave its own code here</source>
+            <translation>%1: 프로그램이 여기서 자기 코드를 벗어납니다</translation>
+        </message>
+        <message>
+            <source>system register read as %1</source>
+            <translation>시스템 레지스터를 %1로 읽음</translation>
+        </message>
+        <message>
+            <source>The function returned.</source>
+            <translation>함수가 반환했습니다.</translation>
+        </message>
+        <message>
+            <source>Emulation needs x86-64 or ARM64 code.</source>
+            <translation>에뮬레이션은 x86-64 또는 ARM64 코드가 필요합니다.</translation>
+        </message>
+        <message>
+            <source>%1: not an instruction</source>
+            <translation>%1: 명령어가 아닙니다</translation>
+        </message>
+        <message>
+            <source>%1: no code there</source>
+            <translation>%1: 코드가 없습니다</translation>
+        </message>
+        <message>
+            <source>returned %1</source>
+            <translation>%1 반환</translation>
+        </message>
+        <message>
+            <source>RYTE was built without the disassembler.</source>
+            <translation>RYTE가 디스어셈블러 없이 빌드되었습니다.</translation>
         </message>
     </context>
     <context>
@@ -6587,24 +8276,12 @@ A program can change files and settings on this computer. Run only programs you 
             <translation>RYTE 프로젝트</translation>
         </message>
         <message>
-            <source>RYTE UI Design</source>
-            <translation>RYTE UI 디자인</translation>
-        </message>
-        <message>
-            <source>RYTE Flow</source>
-            <translation>RYTE 플로</translation>
-        </message>
-        <message>
             <source>Pixel Studio Picture</source>
             <translation>픽셀 스튜디오 그림</translation>
         </message>
         <message>
             <source>RYTE Project Pack</source>
             <translation>RYTE 프로젝트 팩</translation>
-        </message>
-        <message>
-            <source>RYTE Game Scene</source>
-            <translation>RYTE 게임 씬</translation>
         </message>
         <message>
             <source>RYTE Video Project</source>
@@ -6813,228 +8490,24 @@ A program can change files and settings on this computer. Run only programs you 
         </message>
     </context>
     <context>
-        <name>FlowEditor</name>
-        <message>
-            <source>Start</source>
-            <translation>시작</translation>
-        </message>
-        <message>
-            <source>Print</source>
-            <translation>출력</translation>
-        </message>
-        <message>
-            <source>Set Variable</source>
-            <translation>변수 설정</translation>
-        </message>
-        <message>
-            <source>If</source>
-            <translation>if</translation>
-        </message>
-        <message>
-            <source>While</source>
-            <translation>반복</translation>
-        </message>
-        <message>
-            <source>End</source>
-            <translation>끝</translation>
-        </message>
-        <message>
-            <source>then</source>
-            <translation>이면</translation>
-        </message>
-        <message>
-            <source>else</source>
-            <translation>아니면</translation>
-        </message>
-        <message>
-            <source>loop</source>
-            <translation>반복</translation>
-        </message>
-        <message>
-            <source>done</source>
-            <translation>완료</translation>
-        </message>
-        <message>
-            <source>Add a step; drag from a dot at its bottom to the step that follows</source>
-            <translation>단계를 추가합니다. 아래쪽 점에서 다음 단계로 드래그해 연결하세요</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>삭제</translation>
-        </message>
-        <message>
-            <source>Delete the selected step or arrow (Delete)</source>
-            <translation>선택한 단계나 화살표 삭제(Delete)</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>실행 취소</translation>
-        </message>
-        <message>
-            <source>Undo (Ctrl+Z)</source>
-            <translation>실행 취소 (Ctrl+Z)</translation>
-        </message>
-        <message>
-            <source>Redo</source>
-            <translation>다시 실행</translation>
-        </message>
-        <message>
-            <source>Redo (Ctrl+Shift+Z)</source>
-            <translation>다시 실행 (Ctrl+Shift+Z)</translation>
-        </message>
-        <message>
-            <source>Run the program to the end or to a breakpoint (F5)</source>
-            <translation>끝이나 중단점까지 프로그램 실행(F5)</translation>
-        </message>
-        <message>
-            <source>Step</source>
-            <translation>단계</translation>
-        </message>
-        <message>
-            <source>Run one step (F10)</source>
-            <translation>한 단계 실행(F10)</translation>
-        </message>
-        <message>
-            <source>Stop</source>
-            <translation>중지</translation>
-        </message>
-        <message>
-            <source>Stop and start over (Shift+F5)</source>
-            <translation>멈추고 처음부터(Shift+F5)</translation>
-        </message>
-        <message>
-            <source>Breakpoint</source>
-            <translation>중단점</translation>
-        </message>
-        <message>
-            <source>Stop before the selected step (F9)</source>
-            <translation>선택한 단계 앞에서 멈춤(F9)</translation>
-        </message>
-        <message>
-            <source>Export Python…</source>
-            <translation>Python 내보내기…</translation>
-        </message>
-        <message>
-            <source>Save the program as a Python script</source>
-            <translation>프로그램을 Python 스크립트로 저장</translation>
-        </message>
-        <message>
-            <source>Blocks</source>
-            <translation>블록</translation>
-        </message>
-        <message>
-            <source>Variable</source>
-            <translation>변수</translation>
-        </message>
-        <message>
-            <source>Value</source>
-            <translation>값</translation>
-        </message>
-        <message>
-            <source>What the program prints appears here.</source>
-            <translation>프로그램이 출력하는 내용이 여기에 나옵니다.</translation>
-        </message>
-        <message>
-            <source>Run</source>
-            <translation>실행</translation>
-        </message>
-        <message>
-            <source>Untitled Flow</source>
-            <translation>제목 없는 흐름</translation>
-        </message>
-        <message>
-            <source>Select and press Delete to remove this arrow</source>
-            <translation>선택하고 Delete를 누르면 이 화살표가 지워집니다</translation>
-        </message>
-        <message>
-            <source>Select a step to edit it.</source>
-            <translation>편집할 단계를 고르세요.</translation>
-        </message>
-        <message>
-            <source>a name, like total</source>
-            <translation>이름, 예: total</translation>
-        </message>
-        <message>
-            <source>an expression, like x + 1 or 'Hello ' + name</source>
-            <translation>식, 예: x + 1 또는 'Hello ' + name</translation>
-        </message>
-        <message>
-            <source>Condition</source>
-            <translation>조건</translation>
-        </message>
-        <message>
-            <source>The program starts here.</source>
-            <translation>프로그램이 여기서 시작합니다.</translation>
-        </message>
-        <message>
-            <source>The program stops here.</source>
-            <translation>프로그램이 여기서 끝납니다.</translation>
-        </message>
-        <message>
-            <source>Expressions are Python: numbers, 'text', True/False, variables, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</source>
-            <translation>식은 Python 문법입니다: 숫자, 'text', True/False, 변수, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</translation>
-        </message>
-        <message>
-            <source>This flow has no block shape: %1</source>
-            <translation>이 흐름은 블록 모양이 없습니다: %1</translation>
-        </message>
-        <message>
-            <source>Add steps after Start to build the program.</source>
-            <translation>시작 뒤에 단계를 추가해 프로그램을 만드세요.</translation>
-        </message>
-        <message>
-            <source>Error: %1</source>
-            <translation>오류: %1</translation>
-        </message>
+        <name>FlameGraph</name>
         <message numerus="yes">
-            <source>Stopped by an error after %n step(s)</source>
+            <source>all (%n sample(s))</source>
             <translation>
-                <numerusform>%n단계 후 오류로 멈춤</numerusform>
-            </translation>
-        </message>
-        <message numerus="yes">
-            <source>Finished in %n step(s)</source>
-            <translation>
-                <numerusform>%n단계 만에 끝남</numerusform>
-            </translation>
-        </message>
-        <message numerus="yes">
-            <source>Paused before the highlighted step (%n step(s) so far)</source>
-            <translation>
-                <numerusform>강조된 단계 앞에서 멈춤(지금까지 %n단계)</numerusform>
+                <numerusform>전체 (샘플 %n개)</numerusform>
             </translation>
         </message>
         <message>
-            <source>Flow</source>
-            <translation>흐름</translation>
+            <source>in %1</source>
+            <translation>%1 안</translation>
         </message>
         <message>
-            <source>Could not open %1: %2</source>
-            <translation>%1을(를) 열지 못했습니다: %2</translation>
+            <source>Total: %1 samples (%2)</source>
+            <translation>전체: 샘플 %1개 (%2)</translation>
         </message>
         <message>
-            <source>Save Flow</source>
-            <translation>흐름 저장</translation>
-        </message>
-        <message>
-            <source>RYTE Flow (*.ryflow)</source>
-            <translation>RYTE 흐름 (*.ryflow)</translation>
-        </message>
-        <message>
-            <source>Could not save %1: %2</source>
-            <translation>%1을(를) 저장하지 못했습니다: %2</translation>
-        </message>
-        <message>
-            <source>Export Python</source>
-            <translation>Python 내보내기</translation>
-        </message>
-        <message>
-            <source>This flow can't be written as Python: %1</source>
-            <translation>이 흐름은 Python으로 쓸 수 없습니다: %1</translation>
-        </message>
-        <message>
-            <source>Python script (*.py)</source>
-            <translation>Python 스크립트 (*.py)</translation>
+            <source>Self: %1 samples (%2)</source>
+            <translation>자체: 샘플 %1개 (%2)</translation>
         </message>
     </context>
     <context>
@@ -7297,40 +8770,9 @@ A program can change files and settings on this computer. Run only programs you 
             <source>Analysis stopped at the instruction limit</source>
             <translation>명령어 수 제한에서 분석을 멈췄습니다</translation>
         </message>
-    </context>
-    <context>
-        <name>GameRuntime</name>
         <message>
-            <source>The scene is not valid JSON</source>
-            <translation>장면이 올바른 JSON이 아닙니다</translation>
-        </message>
-        <message>
-            <source>The game engine runtime is missing from this build</source>
-            <translation>이 빌드에는 게임 엔진 런타임이 없습니다</translation>
-        </message>
-        <message>
-            <source>This build of RYTE has no JavaScript engine (Qt QML), so games cannot run</source>
-            <translation>이 RYTE 빌드에는 JavaScript 엔진(Qt QML)이 없어 게임을 실행할 수 없습니다</translation>
-        </message>
-        <message>
-            <source>No sound "%1"</source>
-            <translation>사운드 "%1"이(가) 없습니다</translation>
-        </message>
-        <message>
-            <source>Music "%1": %2</source>
-            <translation>음악 "%1": %2</translation>
-        </message>
-        <message>
-            <source>Playing music "%1"</source>
-            <translation>음악 "%1" 재생 중</translation>
-        </message>
-        <message>
-            <source>The saved game is larger than 1 MB and was not saved</source>
-            <translation>저장할 게임이 1MB보다 커서 저장하지 않았습니다</translation>
-        </message>
-        <message>
-            <source>Could not save the game: %1</source>
-            <translation>게임을 저장할 수 없습니다: %1</translation>
+            <source>F: library function, recognized by a signature</source>
+            <translation>F: 시그니처로 알아낸 라이브러리 함수</translation>
         </message>
     </context>
     <context>
@@ -8621,6 +10063,14 @@ Decimal: %3</source>
             <translation>설치 중…</translation>
         </message>
         <message>
+            <source>not available on %1</source>
+            <translation>%1에서 사용할 수 없음</translation>
+        </message>
+        <message>
+            <source>%1 is not installed on %2</source>
+            <translation>%2에 %1이(가) 설치되어 있지 않습니다</translation>
+        </message>
+        <message>
             <source>Installing %1 language server…</source>
             <translation>%1 언어 서버 설치 중…</translation>
         </message>
@@ -8674,6 +10124,91 @@ Decimal: %3</source>
         <message>
             <source>Extensions</source>
             <translation>확장</translation>
+        </message>
+    </context>
+    <context>
+        <name>LoadTestView</name>
+        <message>
+            <source>Requests per second</source>
+            <translation>초당 요청 수</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>시작</translation>
+        </message>
+        <message>
+            <source>Users send at the same time; each sends the next request when its answer arrives</source>
+            <translation>동시에 요청을 보내는 사용자 수입니다. 각 사용자는 응답이 오면 다음 요청을 보냅니다</translation>
+        </message>
+        <message>
+            <source> s</source>
+            <translation> 초</translation>
+        </message>
+        <message>
+            <source>Concurrent users</source>
+            <translation>동시 사용자</translation>
+        </message>
+        <message>
+            <source>Duration</source>
+            <translation>지속 시간</translation>
+        </message>
+        <message>
+            <source>Headers</source>
+            <translation>헤더</translation>
+        </message>
+        <message>
+            <source>Body</source>
+            <translation>본문</translation>
+        </message>
+        <message>
+            <source>Only test servers you run or have permission to test. A load test against someone else's server can look like an attack.</source>
+            <translation>직접 운영하거나 테스트 허락을 받은 서버만 테스트하세요. 다른 사람의 서버에 부하 테스트를 하면 공격처럼 보일 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Enter a full URL, with http:// or https://</source>
+            <translation>http:// 또는 https://를 포함한 전체 URL을 입력하세요</translation>
+        </message>
+        <message>
+            <source>Load Test</source>
+            <translation>부하 테스트</translation>
+        </message>
+        <message>
+            <source>%1 is not on this computer or your local network. Send up to %2 requests at a time to it for %3 seconds?
+
+Only do this for servers you run or may test.</source>
+            <translation>%1은(는) 이 컴퓨터나 로컬 네트워크에 있지 않습니다. %3초 동안 한 번에 최대 %2개의 요청을 보낼까요?
+
+직접 운영하거나 테스트해도 되는 서버에만 하세요.</translation>
+        </message>
+        <message>
+            <source>Starting…</source>
+            <translation>시작하는 중…</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>중지</translation>
+        </message>
+        <message>
+            <source>%1 s · %2 requests/s · %3 ms average · %4 requests · %5 errors</source>
+            <translation>%1초 · 초당 %2건 · 평균 %3ms · 요청 %4건 · 오류 %5건</translation>
+        </message>
+        <message>
+            <source>no answer</source>
+            <translation>응답 없음</translation>
+        </message>
+        <message>
+            <source>%1 requests in %2 s (%3 per second), %4 errors (%5%).
+Response time: median %6 ms, 90% %7 ms, 99% %8 ms, slowest %9 ms.</source>
+            <translation>%2초 동안 요청 %1건(초당 %3건), 오류 %4건(%5%).
+응답 시간: 중앙값 %6ms, 90% %7ms, 99% %8ms, 가장 느림 %9ms.</translation>
+        </message>
+        <message>
+            <source>Status codes: %1</source>
+            <translation>상태 코드: %1</translation>
+        </message>
+        <message>
+            <source>First error: %1</source>
+            <translation>첫 오류: %1</translation>
         </message>
     </context>
     <context>
@@ -9770,12 +11305,134 @@ It stays on this computer, readable only by your account; older parts are archiv
             <translation>RYTE 런처: 설정, 테마, 명령, 열린 편집기, 웹 (Ctrl+Alt+Shift+T)</translation>
         </message>
         <message>
+            <source>Open the folder to share first.</source>
+            <translation>공유할 폴더를 먼저 여세요.</translation>
+        </message>
+        <message>
+            <source>A co-editing session is already running. Leave it first.</source>
+            <translation>공동 편집 세션이 이미 실행 중입니다. 먼저 나가세요.</translation>
+        </message>
+        <message>
+            <source>Host a Co-editing Session</source>
+            <translation>공동 편집 세션 열기</translation>
+        </message>
+        <message>
+            <source>Your name</source>
+            <translation>내 이름</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>포트</translation>
+        </message>
+        <message>
+            <source>Others on your network join with this computer's address and the session code, and you let each one in. They can open and edit any file in %1 and see your cursor. The connection is not encrypted: over the internet, use an SSH tunnel or a VPN.</source>
+            <translation>같은 네트워크의 사람들이 이 컴퓨터의 주소와 세션 코드로 참여하고, 한 명씩 들여보낼지 정합니다. 참여한 사람은 %1 안의 모든 파일을 열고 편집할 수 있고 내 커서도 봅니다. 연결은 암호화되지 않으니 인터넷을 거칠 때는 SSH 터널이나 VPN을 쓰세요.</translation>
+        </message>
+        <message>
+            <source>Start Hosting</source>
+            <translation>세션 열기</translation>
+        </message>
+        <message>
+            <source>Could not start hosting: %1</source>
+            <translation>세션을 열지 못했습니다: %1</translation>
+        </message>
+        <message>
+            <source>Co-editing</source>
+            <translation>공동 편집</translation>
+        </message>
+        <message>
+            <source>%1 (%2) wants to join and edit the files in this folder. Let them in?</source>
+            <translation>%1(%2) 님이 참여해서 이 폴더의 파일을 편집하려고 합니다. 들여보낼까요?</translation>
+        </message>
+        <message>
+            <source>%1 joined</source>
+            <translation>%1 님이 참여했습니다</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>%1 님이 나갔습니다</translation>
+        </message>
+        <message>
+            <source>Join my RYTE co-editing session: address %1:%2, code %3</source>
+            <translation>RYTE 공동 편집 세션에 참여하세요: 주소 %1:%2, 코드 %3</translation>
+        </message>
+        <message>
+            <source>Co-editing Session Started</source>
+            <translation>공동 편집 세션 시작됨</translation>
+        </message>
+        <message>
+            <source>Address: %1
+Port: %2
+Code: %3</source>
+            <translation>주소: %1
+포트: %2
+코드: %3</translation>
+        </message>
+        <message>
+            <source>Send the address and the code to the people you want to edit with (Collaborate: Join a Session…).</source>
+            <translation>함께 편집할 사람에게 주소와 코드를 보내세요 (공동 편집: 세션 참여…).</translation>
+        </message>
+        <message>
+            <source>Copy Invitation</source>
+            <translation>초대 문구 복사</translation>
+        </message>
+        <message>
+            <source>Join a Co-editing Session</source>
+            <translation>공동 편집 세션 참여</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>주소</translation>
+        </message>
+        <message>
             <source>Code</source>
             <translation>코드</translation>
         </message>
         <message>
-            <source>Dev</source>
-            <translation>Dev</translation>
+            <source>Join</source>
+            <translation>조인</translation>
+        </message>
+        <message>
+            <source>The address needs a port, like 192.168.0.12:%1</source>
+            <translation>주소에 포트가 필요합니다. 예: 192.168.0.12:%1</translation>
+        </message>
+        <message>
+            <source>Could not join: %1</source>
+            <translation>참여하지 못했습니다: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Joined. %n file(s) open on the host; Collaborate: Open a Shared File… opens others.</source>
+            <translation>
+                <numerusform>참여했습니다. 호스트에서 파일 %n개가 열려 있습니다. 다른 파일은 공동 편집: 공유 파일 열기…로 엽니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Open a Shared File</source>
+            <translation>공유 파일 열기</translation>
+        </message>
+        <message>
+            <source>File on the host:</source>
+            <translation>호스트의 파일:</translation>
+        </message>
+        <message>
+            <source>Connecting to %1:%2…</source>
+            <translation>%1:%2에 연결하는 중…</translation>
+        </message>
+        <message>
+            <source>Join a co-editing session first (Collaborate: Join a Session…).</source>
+            <translation>먼저 공동 편집 세션에 참여하세요 (공동 편집: 세션 참여…).</translation>
+        </message>
+        <message>
+            <source>No co-editing session is running.</source>
+            <translation>실행 중인 공동 편집 세션이 없습니다.</translation>
+        </message>
+        <message>
+            <source>Stopped hosting.</source>
+            <translation>세션을 닫았습니다.</translation>
+        </message>
+        <message>
+            <source>Left the session. The files you had open stay as copies.</source>
+            <translation>세션에서 나갔습니다. 열어 둔 파일은 사본으로 남습니다.</translation>
         </message>
         <message>
             <source>Designer</source>
@@ -10648,6 +12305,26 @@ It stays on this computer, readable only by your account; older parts are archiv
         <message>
             <source>Run Current File</source>
             <translation>현재 파일 실행</translation>
+        </message>
+        <message>
+            <source>Profile Current Python File</source>
+            <translation>현재 Python 파일 프로파일링</translation>
+        </message>
+        <message>
+            <source>Profile Program…</source>
+            <translation>프로그램 프로파일링…</translation>
+        </message>
+        <message>
+            <source>Coverage: Load Report…</source>
+            <translation>커버리지: 보고서 불러오기…</translation>
+        </message>
+        <message>
+            <source>Coverage: Run Current Python File</source>
+            <translation>커버리지: 현재 Python 파일 실행</translation>
+        </message>
+        <message>
+            <source>Coverage: Run Python Tests (pytest)</source>
+            <translation>커버리지: Python 테스트 실행 (pytest)</translation>
         </message>
         <message>
             <source>Package Program as App or Installer…</source>
@@ -11658,6 +13335,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>preLaunchTask "%1" failed (exit code %2); debugging was not started</source>
             <translation>preLaunchTask "%1"이(가) 실패해(종료 코드 %2) 디버깅을 시작하지 않았습니다</translation>
+        </message>
+        <message>
+            <source>Could not send the changes to the server before running: %1</source>
+            <translation>실행 전에 변경 사항을 서버로 보내지 못했습니다: %1</translation>
         </message>
         <message>
             <source>Looking for Python interpreters…</source>
@@ -13250,6 +14931,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>먼저 Git 저장소인 폴더를 여세요.</translation>
         </message>
         <message>
+            <source>Dev Containers</source>
+            <translation>Dev Container</translation>
+        </message>
+        <message>
             <source>T&amp;ools</source>
             <translation>도구(&amp;O)</translation>
         </message>
@@ -13260,6 +14945,46 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Remote Machines</source>
             <translation>원격 컴퓨터</translation>
+        </message>
+        <message>
+            <source>Database: Open Database Client</source>
+            <translation>데이터베이스: 데이터베이스 클라이언트 열기</translation>
+        </message>
+        <message>
+            <source>Docker: Open Containers and Images</source>
+            <translation>Docker: 컨테이너와 이미지 열기</translation>
+        </message>
+        <message>
+            <source>Dev Container: Reopen in Container</source>
+            <translation>Dev Container: 컨테이너에서 다시 열기</translation>
+        </message>
+        <message>
+            <source>Dev Container: Rebuild Container</source>
+            <translation>Dev Container: 컨테이너 다시 빌드</translation>
+        </message>
+        <message>
+            <source>Dev Container: Reopen Locally</source>
+            <translation>Dev Container: 로컬로 다시 열기</translation>
+        </message>
+        <message>
+            <source>Dev Container: Open Terminal in Container</source>
+            <translation>Dev Container: 컨테이너에서 터미널 열기</translation>
+        </message>
+        <message>
+            <source>Collaborate: Host a Session…</source>
+            <translation>공동 편집: 세션 열기…</translation>
+        </message>
+        <message>
+            <source>Collaborate: Join a Session…</source>
+            <translation>공동 편집: 세션 참여…</translation>
+        </message>
+        <message>
+            <source>Collaborate: Open a Shared File…</source>
+            <translation>공동 편집: 공유 파일 열기…</translation>
+        </message>
+        <message>
+            <source>Collaborate: Leave Session</source>
+            <translation>공동 편집: 세션 나가기</translation>
         </message>
         <message>
             <source>Editing</source>
@@ -15596,6 +17321,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>리버싱: JAR 또는 클래스 디컴파일…</translation>
         </message>
         <message>
+            <source>Reverse: Emulate from Here</source>
+            <translation>리버스: 여기서부터 에뮬레이션</translation>
+        </message>
+        <message>
             <source>HTTP Client</source>
             <translation>HTTP 클라이언트</translation>
         </message>
@@ -16136,6 +17865,18 @@ Resolve the conflicts and stage the files, then continue.</source>
             <translation>원격: SSH, SFTP, FTP 호스트…</translation>
         </message>
         <message>
+            <source>Remote: Open Remote Folder over SSH…</source>
+            <translation>원격: SSH로 원격 폴더 열기…</translation>
+        </message>
+        <message>
+            <source>Remote: Sync Remote Folder Now</source>
+            <translation>원격: 지금 원격 폴더 동기화</translation>
+        </message>
+        <message>
+            <source>Remote: Open Terminal in Remote Folder</source>
+            <translation>원격: 원격 폴더에서 터미널 열기</translation>
+        </message>
+        <message>
             <source>Remote: Generate SSH Key…</source>
             <translation>원격: SSH 키 만들기…</translation>
         </message>
@@ -16218,6 +17959,26 @@ Resolve the conflicts and stage the files, then continue.</source>
         <message>
             <source>Browse…</source>
             <translation>찾아보기…</translation>
+        </message>
+        <message>
+            <source>Load Coverage Report</source>
+            <translation>커버리지 보고서 불러오기</translation>
+        </message>
+        <message>
+            <source>Reports found in the workspace (newest first):</source>
+            <translation>작업공간에서 찾은 보고서 (최신순):</translation>
+        </message>
+        <message>
+            <source>Coverage reports (*.info *.lcov *.xml *.out);;All files (*)</source>
+            <translation>커버리지 보고서 (*.info *.lcov *.xml *.out);;모든 파일 (*)</translation>
+        </message>
+        <message>
+            <source>Open a Python file (.py) to run it with coverage.</source>
+            <translation>커버리지를 측정할 Python 파일(.py)을 여세요.</translation>
+        </message>
+        <message>
+            <source>Open the project folder to run its tests with coverage.</source>
+            <translation>커버리지와 함께 테스트를 실행하려면 프로젝트 폴더를 여세요.</translation>
         </message>
         <message>
             <source>Choose a File</source>
@@ -17142,14 +18903,6 @@ Max: %4</source>
             <translation>Ctrl+Alt+1</translation>
         </message>
         <message>
-            <source>Studio: Dev Studio</source>
-            <translation>Studio: Dev Studio</translation>
-        </message>
-        <message>
-            <source>Ctrl+Alt+2</source>
-            <translation>Ctrl+Alt+2</translation>
-        </message>
-        <message>
             <source>Studio: Designer Studio</source>
             <translation>Studio: Designer Studio</translation>
         </message>
@@ -17166,10 +18919,6 @@ Max: %4</source>
             <translation>Code Studio</translation>
         </message>
         <message>
-            <source>Dev Studio</source>
-            <translation>Dev Studio</translation>
-        </message>
-        <message>
             <source>Designer Studio</source>
             <translation>Designer Studio</translation>
         </message>
@@ -17182,52 +18931,8 @@ Max: %4</source>
             <translation>이 Studio 옆에 표시:</translation>
         </message>
         <message>
-            <source>Studio: Open Dev Studio in New Window</source>
-            <translation>Studio: 새 창에서 Dev Studio 열기</translation>
-        </message>
-        <message>
             <source>Studio: Open Designer Studio in New Window</source>
             <translation>Studio: 새 창에서 Designer Studio 열기</translation>
-        </message>
-        <message>
-            <source>Dev Studio: New UI Design</source>
-            <translation>Dev Studio: 새 UI 디자인</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Open UI Design…</source>
-            <translation>Dev Studio: UI 디자인 열기…</translation>
-        </message>
-        <message>
-            <source>Open UI Design</source>
-            <translation>UI 디자인 열기</translation>
-        </message>
-        <message>
-            <source>RYTE UI (*.ryui)</source>
-            <translation>RYTE UI (*.ryui)</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Export QML…</source>
-            <translation>Dev Studio: QML 내보내기…</translation>
-        </message>
-        <message>
-            <source>Open a UI design first</source>
-            <translation>먼저 UI 디자인을 여세요</translation>
-        </message>
-        <message>
-            <source>Dev Studio: New Flow</source>
-            <translation>Dev Studio: 새 흐름</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Export Flow as Python…</source>
-            <translation>Dev Studio: 흐름을 Python으로 내보내기…</translation>
-        </message>
-        <message>
-            <source>Open a flow first</source>
-            <translation>먼저 흐름을 여세요</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Export React…</source>
-            <translation>Dev Studio: React 내보내기…</translation>
         </message>
         <message>
             <source>Designer Studio: New Vector Drawing</source>
@@ -17236,14 +18941,6 @@ Max: %4</source>
         <message>
             <source>Drawing</source>
             <translation>그림</translation>
-        </message>
-        <message>
-            <source>Dev Studio: New Game Scene</source>
-            <translation>Dev Studio: 새 게임 씬</translation>
-        </message>
-        <message>
-            <source>Level</source>
-            <translation>레벨</translation>
         </message>
         <message>
             <source>Designer Studio: Edit SVG in Vector Editor…</source>
@@ -17470,40 +19167,8 @@ Max: %4</source>
             <translation>동영상과 사운드 (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.m4a)</translation>
         </message>
         <message>
-            <source>Dev Studio: New Game Scene…</source>
-            <translation>Dev Studio: 새 게임 씬…</translation>
-        </message>
-        <message>
-            <source>New Game Scene</source>
-            <translation>새 게임 씬</translation>
-        </message>
-        <message>
-            <source>Level.ryscene</source>
-            <translation>레벨.ryscene</translation>
-        </message>
-        <message>
-            <source>RYTE game scene (*.ryscene)</source>
-            <translation>RYTE 게임 씬 (*.ryscene)</translation>
-        </message>
-        <message>
             <source>Studio: Run Extension Tool…</source>
             <translation>Studio: 확장 도구 실행…</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Run App</source>
-            <translation>Dev Studio: 앱 실행</translation>
-        </message>
-        <message>
-            <source>Dev Studio: App Window Settings…</source>
-            <translation>Dev Studio: 앱 창 설정…</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Edit App Script…</source>
-            <translation>Dev Studio: 앱 스크립트 편집…</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Edit Click Script of the Selection…</source>
-            <translation>Dev Studio: 선택 요소의 클릭 스크립트 편집…</translation>
         </message>
         <message>
             <source>The active editor is not a Studio editor</source>
@@ -17590,24 +19255,358 @@ Max: %4</source>
             <translation>명령 도움말</translation>
         </message>
         <message>
-            <source>binary</source>
-            <translation>바이너리</translation>
-        </message>
-        <message>
-            <source>No changes</source>
-            <translation>변경 사항 없음</translation>
-        </message>
-        <message>
-            <source>Switch Branch…</source>
-            <translation>브랜치 전환…</translation>
-        </message>
-        <message>
             <source>%1 isn't in the open workspace.</source>
             <translation>%1은(는) 열린 워크스페이스에 없습니다.</translation>
         </message>
         <message>
             <source>Workspace: Log Center</source>
             <translation>워크스페이스: Log Center</translation>
+        </message>
+        <message>
+            <source>Reverse: Cross-References</source>
+            <translation>리버싱: 상호참조</translation>
+        </message>
+        <message>
+            <source>Reverse: Rename</source>
+            <translation>리버싱: 이름 바꾸기</translation>
+        </message>
+        <message>
+            <source>Reverse: Comment</source>
+            <translation>리버싱: 주석</translation>
+        </message>
+        <message>
+            <source>Reverse: Function Prototype</source>
+            <translation>리버싱: 함수 프로토타입</translation>
+        </message>
+        <message>
+            <source>Reverse: Types</source>
+            <translation>리버싱: 타입</translation>
+        </message>
+        <message>
+            <source>Reverse: Decompile</source>
+            <translation>리버싱: 디컴파일</translation>
+        </message>
+        <message>
+            <source>Open a binary for reversing first (Reverse: Open for Reversing…)</source>
+            <translation>먼저 리버싱할 바이너리를 여세요 (리버싱: 리버싱용으로 열기…)</translation>
+        </message>
+        <message>
+            <source>Reverse: Make Signatures from This Binary</source>
+            <translation>리버스: 이 바이너리로 시그니처 만들기</translation>
+        </message>
+        <message>
+            <source>Reverse: Patch Bytes</source>
+            <translation>리버스: 바이트 패치</translation>
+        </message>
+        <message>
+            <source>Reverse: Fill with NOPs</source>
+            <translation>리버스: NOP으로 채우기</translation>
+        </message>
+        <message>
+            <source>Reverse: Invert Condition</source>
+            <translation>리버스: 조건 뒤집기</translation>
+        </message>
+        <message>
+            <source>Reverse: Revert Patch</source>
+            <translation>리버스: 패치 되돌리기</translation>
+        </message>
+        <message>
+            <source>Reverse: Save Patched File</source>
+            <translation>리버스: 패치한 파일 저장</translation>
+        </message>
+        <message>
+            <source>Reverse: Compare with Another Build</source>
+            <translation>리버스: 다른 빌드와 비교</translation>
+        </message>
+        <message>
+            <source>Reverse: Toggle Breakpoint</source>
+            <translation>리버스: 중단점 켜고 끄기</translation>
+        </message>
+        <message>
+            <source>Reverse: Debug or Continue</source>
+            <translation>리버스: 디버그 시작 또는 계속</translation>
+        </message>
+        <message>
+            <source>Reverse: Step Into Instruction</source>
+            <translation>리버스: 명령어 한 단계 들어가기</translation>
+        </message>
+        <message>
+            <source>Reverse: Step Over Instruction</source>
+            <translation>리버스: 명령어 한 단계 건너뛰기</translation>
+        </message>
+        <message>
+            <source>Reverse: Run to Return</source>
+            <translation>리버스: 반환까지 실행</translation>
+        </message>
+        <message>
+            <source>Reverse: Stop Debugging</source>
+            <translation>리버스: 디버깅 중지</translation>
+        </message>
+        <message>
+            <source>Open a Python file (.py) to profile it.</source>
+            <translation>프로파일링할 Python 파일(.py)을 여세요.</translation>
+        </message>
+        <message>
+            <source>No Python interpreter was found. Choose one with Python: Select Interpreter.</source>
+            <translation>Python 인터프리터를 찾지 못했습니다. Python: Select Interpreter로 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Profile: %1</source>
+            <translation>프로파일: %1</translation>
+        </message>
+        <message>
+            <source>Profile Program</source>
+            <translation>프로그램 프로파일링</translation>
+        </message>
+        <message>
+            <source>Arguments for %1 (empty for none):</source>
+            <translation>%1의 인수 (없으면 비워 두기):</translation>
+        </message>
+        <message>
+            <source>Remote folders need rsync and a POSIX shell, which Windows doesn't have; use WSL or the file browser in Remote: SSH, SFTP and FTP Hosts…</source>
+            <translation>원격 폴더에는 rsync와 POSIX 셸이 필요한데 Windows에는 없습니다. WSL을 쓰거나 원격: SSH, SFTP, FTP 호스트…의 파일 브라우저를 쓰세요.</translation>
+        </message>
+        <message>
+            <source>Add an SSH host first with Remote: SSH, SFTP and FTP Hosts…</source>
+            <translation>먼저 원격: SSH, SFTP, FTP 호스트…에서 SSH 호스트를 추가하세요</translation>
+        </message>
+        <message>
+            <source>Open Remote Folder over SSH</source>
+            <translation>SSH로 원격 폴더 열기</translation>
+        </message>
+        <message>
+            <source>Host</source>
+            <translation>호스트</translation>
+        </message>
+        <message>
+            <source>A copy of the folder is kept on this computer and opened; changes are synced both ways with rsync. .git, node_modules and virtual environments stay on the server: run git in a remote terminal. rsync must be installed on the server too.</source>
+            <translation>폴더 사본을 이 컴퓨터에 두고 열며, 변경 사항은 rsync로 양방향 동기화됩니다. .git, node_modules, 가상 환경은 서버에만 있으므로 git은 원격 터미널에서 실행하세요. 서버에도 rsync가 설치돼 있어야 합니다.</translation>
+        </message>
+        <message>
+            <source>Could not create the local copy in %1</source>
+            <translation>%1에 로컬 사본을 만들 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Could not reach %1: %2
+If the server asks for a password, sign in once with Remote: SSH, SFTP and FTP Hosts… › Terminal, or use an SSH key.</source>
+            <translation>%1에 연결할 수 없습니다: %2
+서버가 암호를 묻는다면 원격: SSH, SFTP, FTP 호스트… › 터미널에서 한 번 로그인하거나 SSH 키를 쓰세요.</translation>
+        </message>
+        <message>
+            <source>Sync with %1 failed: %2</source>
+            <translation>%1과(와) 동기화하지 못했습니다: %2</translation>
+        </message>
+        <message>
+            <source>The open folder is not a remote folder. Open one with Remote: Open Remote Folder over SSH…</source>
+            <translation>열린 폴더는 원격 폴더가 아닙니다. 원격: SSH로 원격 폴더 열기…로 여세요.</translation>
+        </message>
+        <message numerus="yes">
+            <source>Synced with %1 (%n change(s) from the server)</source>
+            <translation>
+                <numerusform>%1과(와) 동기화됨 (서버에서 바뀐 것 %n개)</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Could not find the remote folder's path, so language servers run on this computer: %1</source>
+            <translation>원격 폴더의 경로를 알아내지 못해 언어 서버를 이 컴퓨터에서 실행합니다: %1</translation>
+        </message>
+        <message>
+            <source>Developer Tools Guide</source>
+            <translation>개발 도구 사용 안내</translation>
+        </message>
+        <message>
+            <source>Development Tools</source>
+            <translation>개발 도구</translation>
+        </message>
+        <message>
+            <source>Jupyter Notebook…</source>
+            <translation>Jupyter 노트북…</translation>
+        </message>
+        <message>
+            <source>Profiler</source>
+            <translation>프로파일러</translation>
+        </message>
+        <message>
+            <source>Code Coverage</source>
+            <translation>코드 커버리지</translation>
+        </message>
+        <message>
+            <source>Remote Development (SSH)</source>
+            <translation>원격 개발 (SSH)</translation>
+        </message>
+        <message>
+            <source>Real-time Collaboration</source>
+            <translation>실시간 공동 편집</translation>
+        </message>
+        <message>
+            <source>Reversing Emulator</source>
+            <translation>리버싱 에뮬레이터</translation>
+        </message>
+        <message>
+            <source>Packet Analyzer…</source>
+            <translation>패킷 분석기…</translation>
+        </message>
+        <message>
+            <source>AI: Open Agent Workspace</source>
+            <translation>AI: 작업실 열기</translation>
+        </message>
+        <message>
+            <source>Open a folder first.</source>
+            <translation>먼저 폴더를 여세요.</translation>
+        </message>
+        <message>
+            <source>This folder has no .devcontainer/devcontainer.json.</source>
+            <translation>이 폴더에는 .devcontainer/devcontainer.json이 없습니다.</translation>
+        </message>
+        <message>
+            <source>Docker was not found. Install Docker Desktop, OrbStack or Colima.</source>
+            <translation>Docker를 찾지 못했습니다. Docker Desktop, OrbStack 또는 Colima를 설치하세요.</translation>
+        </message>
+        <message>
+            <source>Dev container: %1 (%2)</source>
+            <translation>Dev container: %1 (%2)</translation>
+        </message>
+        <message>
+            <source>Rebuilding the dev container…</source>
+            <translation>dev container를 다시 빌드하는 중…</translation>
+        </message>
+        <message>
+            <source>Opening the folder in its dev container…</source>
+            <translation>폴더를 dev container에서 여는 중…</translation>
+        </message>
+        <message>
+            <source>%1 failed. See Output for docker's messages.</source>
+            <translation>%1에 실패했습니다. docker 메시지는 출력에서 보세요.</translation>
+        </message>
+        <message>
+            <source>Reopened in the dev container. Language servers, tasks, runs and Dev Container: Open Terminal now run in it.</source>
+            <translation>dev container에서 다시 열었습니다. 언어 서버, 작업, 실행, Dev Container: 컨테이너에서 터미널 열기가 이제 그 안에서 돌아갑니다.</translation>
+        </message>
+        <message>
+            <source>postCreateCommand failed (exit code %1); the container is open anyway.</source>
+            <translation>postCreateCommand가 실패했습니다(종료 코드 %1). 컨테이너는 그대로 열었습니다.</translation>
+        </message>
+        <message>
+            <source>Starting the container</source>
+            <translation>컨테이너 시작</translation>
+        </message>
+        <message>
+            <source>Building the image</source>
+            <translation>이미지 빌드</translation>
+        </message>
+        <message>
+            <source>Removing the old container</source>
+            <translation>이전 컨테이너 제거</translation>
+        </message>
+        <message>
+            <source>The folder is not open in a dev container.</source>
+            <translation>폴더가 dev container에서 열려 있지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Reopened locally. The dev container was stopped; Dev Container: Reopen in Container starts it again.</source>
+            <translation>로컬로 다시 열었습니다. dev container는 중지했으며, Dev Container: 컨테이너에서 다시 열기로 다시 시작할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Run Dev Container: Reopen in Container first.</source>
+            <translation>먼저 Dev Container: 컨테이너에서 다시 열기를 실행하세요.</translation>
+        </message>
+        <message>
+            <source>This folder's dev container is running, so its tools run in it. Dev Container: Reopen Locally switches back.</source>
+            <translation>이 폴더의 dev container가 실행 중이라 도구가 그 안에서 돌아갑니다. Dev Container: 로컬로 다시 열기로 되돌릴 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>API Workbench: OpenAPI, GraphQL and gRPC, with a mock server</source>
+            <translation>API 작업대: OpenAPI, GraphQL, gRPC와 가짜 서버</translation>
+        </message>
+        <message>
+            <source>Code Map: classes, calls, file dependencies, complexity</source>
+            <translation>코드 구조 지도: 클래스, 호출, 파일 의존성, 복잡도</translation>
+        </message>
+        <message>
+            <source>Load Test</source>
+            <translation>부하 테스트</translation>
+        </message>
+        <message>
+            <source>Translation Editor</source>
+            <translation>번역 편집기</translation>
+        </message>
+        <message>
+            <source>Scheduled Jobs: cron and systemd timers</source>
+            <translation>예약 작업: cron과 systemd 타이머</translation>
+        </message>
+        <message>
+            <source>Dependencies: licenses, updates and vulnerabilities</source>
+            <translation>의존성: 라이선스, 업데이트, 취약점</translation>
+        </message>
+        <message>
+            <source>Record the Screen as GIF or Video</source>
+            <translation>화면을 GIF나 동영상으로 녹화</translation>
+        </message>
+        <message>
+            <source>API: Open API Workbench</source>
+            <translation>API: API 작업대 열기</translation>
+        </message>
+        <message>
+            <source>Code Map: Open Code Map</source>
+            <translation>코드 구조 지도: 열기</translation>
+        </message>
+        <message>
+            <source>Load Test: Open Load Test</source>
+            <translation>부하 테스트: 열기</translation>
+        </message>
+        <message>
+            <source>Translations: Open Translation Editor</source>
+            <translation>번역: 번역 편집기 열기</translation>
+        </message>
+        <message>
+            <source>Scheduled Jobs: Open Cron and Timers</source>
+            <translation>예약 작업: cron과 타이머 열기</translation>
+        </message>
+        <message>
+            <source>Dependencies: Open Dependency Report</source>
+            <translation>의존성: 의존성 보고서 열기</translation>
+        </message>
+        <message>
+            <source>Screen: Start or Stop Recording</source>
+            <translation>화면: 녹화 시작 또는 중지</translation>
+        </message>
+        <message>
+            <source>Save Recording</source>
+            <translation>녹화 저장</translation>
+        </message>
+        <message>
+            <source>GIF (*.gif);;MP4 video (*.mp4)</source>
+            <translation>GIF (*.gif);;MP4 동영상 (*.mp4)</translation>
+        </message>
+        <message>
+            <source>Making %1…</source>
+            <translation>%1 만드는 중…</translation>
+        </message>
+        <message>
+            <source>Saved the recording: %1</source>
+            <translation>녹화를 저장했습니다: %1</translation>
+        </message>
+        <message>
+            <source>ffmpeg could not make the recording: %1</source>
+            <translation>ffmpeg이 녹화 파일을 만들지 못했습니다: %1</translation>
+        </message>
+        <message>
+            <source>Record RYTE's Window</source>
+            <translation>RYTE 창 녹화</translation>
+        </message>
+        <message>
+            <source>Record the Editor Area</source>
+            <translation>편집기 영역 녹화</translation>
+        </message>
+        <message numerus="yes">
+            <source>Up to %n seconds, 10 frames a second. Click the button again to stop.</source>
+            <translation>
+                <numerusform>최대 %n초, 초당 10프레임. 멈추려면 버튼을 다시 누르세요.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Stop Recording</source>
+            <translation>녹화 중지</translation>
         </message>
     </context>
     <context>
@@ -18348,6 +20347,149 @@ Max: %4</source>
         </message>
     </context>
     <context>
+        <name>Notebook</name>
+        <message>
+            <source>Not a notebook: %1</source>
+            <translation>노트북이 아닙니다: %1</translation>
+        </message>
+        <message>
+            <source>Only notebook format 4 is supported (this file is format %1). Open it in Jupyter and save it again to upgrade it.</source>
+            <translation>노트북 형식 4만 지원합니다(이 파일은 형식 %1). Jupyter에서 열어 다시 저장하면 새 형식으로 바뀝니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>NotebookEditor</name>
+        <message numerus="yes">
+            <source>… %n more lines (all of them are kept in the file)</source>
+            <translation>
+                <numerusform>… %n줄 더 있음 (모두 파일에 남아 있음)</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Run All</source>
+            <translation>모두 실행</translation>
+        </message>
+        <message>
+            <source>Run every code cell from the top</source>
+            <translation>모든 코드 셀을 위에서부터 실행</translation>
+        </message>
+        <message>
+            <source>Interrupt</source>
+            <translation>중단</translation>
+        </message>
+        <message>
+            <source>Stop the running cell (KeyboardInterrupt) and the queued ones</source>
+            <translation>실행 중인 셀(KeyboardInterrupt)과 대기 중인 셀 중지</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>다시 시작</translation>
+        </message>
+        <message>
+            <source>Start a new Python process; every variable is gone</source>
+            <translation>새 Python 프로세스를 시작합니다. 모든 변수가 사라집니다</translation>
+        </message>
+        <message>
+            <source>Clear Outputs</source>
+            <translation>출력 지우기</translation>
+        </message>
+        <message>
+            <source>Remove the outputs of every cell</source>
+            <translation>모든 셀의 출력 제거</translation>
+        </message>
+        <message>
+            <source>Code</source>
+            <translation>코드</translation>
+        </message>
+        <message>
+            <source>Add a code cell below the current one</source>
+            <translation>현재 셀 아래에 코드 셀 추가</translation>
+        </message>
+        <message>
+            <source>Markdown</source>
+            <translation>Markdown</translation>
+        </message>
+        <message>
+            <source>Add a Markdown cell below the current one</source>
+            <translation>현재 셀 아래에 Markdown 셀 추가</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>%1을(를) 읽을 수 없습니다: %2</translation>
+        </message>
+        <message>
+            <source>This notebook is for %1. RYTE runs Python notebooks only; the cells can still be edited and saved.</source>
+            <translation>이 노트북은 %1용입니다. RYTE는 Python 노트북만 실행합니다. 셀 편집과 저장은 할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Raw</source>
+            <translation>원시</translation>
+        </message>
+        <message>
+            <source>Run cell (Shift+Enter)</source>
+            <translation>셀 실행 (Shift+Enter)</translation>
+        </message>
+        <message>
+            <source>Move cell up</source>
+            <translation>셀을 위로 이동</translation>
+        </message>
+        <message>
+            <source>Move cell down</source>
+            <translation>셀을 아래로 이동</translation>
+        </message>
+        <message>
+            <source>Delete cell</source>
+            <translation>셀 삭제</translation>
+        </message>
+        <message>
+            <source>*Empty Markdown cell. Double-click to edit.*</source>
+            <translation>*빈 Markdown 셀입니다. 두 번 클릭해 편집하세요.*</translation>
+        </message>
+        <message>
+            <source>(%1: not shown here)</source>
+            <translation>(%1: 여기서는 표시되지 않음)</translation>
+        </message>
+        <message>
+            <source>Input</source>
+            <translation>입력</translation>
+        </message>
+        <message>
+            <source>The cell asks for input:</source>
+            <translation>셀이 입력을 요청합니다:</translation>
+        </message>
+        <message>
+            <source>Kernel not started</source>
+            <translation>커널 시작 안 됨</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>실행 중</translation>
+        </message>
+        <message>
+            <source>Idle</source>
+            <translation>대기 중</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>%1을(를) 저장하지 못했습니다: %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>NotebookKernel</name>
+        <message>
+            <source>No Python interpreter was found. Choose one with Python: Select Interpreter.</source>
+            <translation>Python 인터프리터를 찾지 못했습니다. Python: Select Interpreter로 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Python could not be started: %1</source>
+            <translation>Python을 시작할 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>The Python process ended (exit code %1). Every variable is gone; run the cells again.</source>
+            <translation>Python 프로세스가 끝났습니다(종료 코드 %1). 모든 변수가 사라졌으니 셀을 다시 실행하세요.</translation>
+        </message>
+    </context>
+    <context>
         <name>OfficeViewer</name>
         <message>
             <source>Export…</source>
@@ -18938,6 +21080,10 @@ Max: %4</source>
             <translation>%1이(가) 너무 오래 걸렸습니다</translation>
         </message>
         <message>
+            <source>Could not copy %1</source>
+            <translation>%1을(를) 복사할 수 없습니다</translation>
+        </message>
+        <message>
             <source>Could not create the link in /usr/bin</source>
             <translation>/usr/bin에 링크를 만들지 못했습니다</translation>
         </message>
@@ -18996,6 +21142,89 @@ Max: %4</source>
         <message>
             <source>Choose the program to start inside the folder</source>
             <translation>폴더 안에서 시작할 프로그램을 고르세요</translation>
+        </message>
+    </context>
+    <context>
+        <name>PcapView</name>
+        <message>
+            <source>No.</source>
+            <translation>번호</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>시간</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>원본</translation>
+        </message>
+        <message>
+            <source>Destination</source>
+            <translation>대상</translation>
+        </message>
+        <message>
+            <source>Protocol</source>
+            <translation>프로토콜</translation>
+        </message>
+        <message>
+            <source>Length</source>
+            <translation>길이</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>정보</translation>
+        </message>
+        <message>
+            <source>Filter: tcp, dns, ip.addr==10.0.0.1, tcp.port==443, !arp, or any text</source>
+            <translation>필터: tcp, dns, ip.addr==10.0.0.1, tcp.port==443, !arp 또는 아무 텍스트</translation>
+        </message>
+        <message>
+            <source>Follow TCP Stream</source>
+            <translation>TCP 스트림 따라가기</translation>
+        </message>
+        <message>
+            <source>The selected packet's TCP conversation as text</source>
+            <translation>선택한 패킷의 TCP 대화를 텍스트로</translation>
+        </message>
+        <message>
+            <source>Field</source>
+            <translation>필드</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>값</translation>
+        </message>
+        <message>
+            <source>The capture is larger than 1 GB.</source>
+            <translation>캡처 파일이 1GB보다 큽니다.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n packet(s)</source>
+            <translation>
+                <numerusform>패킷 %n개</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n shown</source>
+            <translation>
+                <numerusform>%n개 표시</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>not understood: %1</source>
+            <translation>이해할 수 없음: %1</translation>
+        </message>
+        <message>
+            <source>Select a TCP packet to follow its stream.</source>
+            <translation>스트림을 따라갈 TCP 패킷을 선택하세요.</translation>
+        </message>
+        <message>
+            <source>The stream carries no data.</source>
+            <translation>이 스트림에는 데이터가 없습니다.</translation>
+        </message>
+        <message>
+            <source>Show Only This Stream</source>
+            <translation>이 스트림만 보기</translation>
         </message>
     </context>
     <context>
@@ -20198,6 +22427,118 @@ Max: %4</source>
         </message>
     </context>
     <context>
+        <name>ProfileRunner</name>
+        <message>
+            <source>/usr/bin/sample was not found.</source>
+            <translation>/usr/bin/sample를 찾지 못했습니다.</translation>
+        </message>
+        <message>
+            <source>perf was not found. Install it with your distribution's linux-tools or perf package.</source>
+            <translation>perf를 찾지 못했습니다. 배포판의 linux-tools 또는 perf 패키지로 설치하세요.</translation>
+        </message>
+        <message>
+            <source>Profiling native programs is available on macOS and Linux; Python scripts can be profiled here.</source>
+            <translation>네이티브 프로그램 프로파일링은 macOS와 Linux에서 됩니다. 여기서는 Python 스크립트를 프로파일링할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Could not write the sampler to a temporary folder.</source>
+            <translation>샘플러를 임시 폴더에 쓸 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Could not make a temporary folder.</source>
+            <translation>임시 폴더를 만들 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Python could not be started: %1</source>
+            <translation>Python을 시작할 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>The script ended without leaving samples (exit code %1).</source>
+            <translation>스크립트가 샘플을 남기지 않고 끝났습니다(종료 코드 %1).</translation>
+        </message>
+        <message>
+            <source>The program could not be started: %1</source>
+            <translation>프로그램을 시작할 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>The program ended before it could be sampled.</source>
+            <translation>샘플링하기 전에 프로그램이 끝났습니다.</translation>
+        </message>
+        <message>
+            <source>perf could not be started: %1</source>
+            <translation>perf를 시작할 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>No samples were taken: the program ended too quickly.</source>
+            <translation>샘플을 얻지 못했습니다. 프로그램이 너무 빨리 끝났습니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProfileView</name>
+        <message>
+            <source>Stop</source>
+            <translation>중지</translation>
+        </message>
+        <message>
+            <source>End the program; what was sampled until now is shown</source>
+            <translation>프로그램을 끝냅니다. 지금까지 샘플링한 결과가 표시됩니다</translation>
+        </message>
+        <message>
+            <source>Reset Zoom</source>
+            <translation>확대 초기화</translation>
+        </message>
+        <message>
+            <source>Find a function</source>
+            <translation>함수 찾기</translation>
+        </message>
+        <message>
+            <source>Running…</source>
+            <translation>실행 중…</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>함수</translation>
+        </message>
+        <message>
+            <source>Self</source>
+            <translation>자체</translation>
+        </message>
+        <message>
+            <source>Self %</source>
+            <translation>자체 %</translation>
+        </message>
+        <message>
+            <source>Total</source>
+            <translation>전체</translation>
+        </message>
+        <message>
+            <source>Total %</source>
+            <translation>전체 %</translation>
+        </message>
+        <message>
+            <source>Location</source>
+            <translation>위치</translation>
+        </message>
+        <message>
+            <source>Flame Graph</source>
+            <translation>플레임 그래프</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>함수</translation>
+        </message>
+        <message>
+            <source>Output</source>
+            <translation>출력</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sample(s). Click a box to zoom in, double-click to open the source.</source>
+            <translation>
+                <numerusform>샘플 %n개. 상자를 클릭하면 확대되고, 두 번 클릭하면 소스가 열립니다.</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
         <name>ProjectPanel</name>
         <message>
             <source>PROJECT</source>
@@ -20354,13 +22695,6 @@ Requires %1</source>
         <message>
             <source>Could not create a pseudo terminal: %1</source>
             <translation>의사 터미널을 만들 수 없습니다: %1</translation>
-        </message>
-    </context>
-    <context>
-        <name>QFile</name>
-        <message>
-            <source>Could not copy %1</source>
-            <translation>%1을(를) 복사할 수 없습니다</translation>
         </message>
     </context>
     <context>
@@ -21062,6 +23396,25 @@ alice@example.com, bob@test.com
         </message>
     </context>
     <context>
+        <name>RemoteSync</name>
+        <message>
+            <source>Could not create a temporary folder.</source>
+            <translation>임시 폴더를 만들 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>ssh could not be started: %1</source>
+            <translation>ssh를 시작할 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>rsync ended with exit code %1</source>
+            <translation>rsync가 종료 코드 %1(으)로 끝났습니다</translation>
+        </message>
+        <message>
+            <source>rsync could not be started: %1</source>
+            <translation>rsync를 시작할 수 없습니다: %1</translation>
+        </message>
+    </context>
+    <context>
         <name>ReverseView</name>
         <message>
             <source>Open…</source>
@@ -21112,10 +23465,6 @@ alice@example.com, bob@test.com
             <translation>디버그</translation>
         </message>
         <message>
-            <source>Open the file in lldb or gdb in the terminal</source>
-            <translation>터미널에서 lldb나 gdb로 파일 열기</translation>
-        </message>
-        <message>
             <source>Install lldb or gdb to debug binaries</source>
             <translation>바이너리를 디버그하려면 lldb나 gdb를 설치하세요</translation>
         </message>
@@ -21126,10 +23475,6 @@ alice@example.com, bob@test.com
         <message>
             <source>Show the current function's bytes in the hex editor</source>
             <translation>현재 함수의 바이트를 16진수 편집기에서 보기</translation>
-        </message>
-        <message>
-            <source>Double-click a branch or call to follow it</source>
-            <translation>분기나 호출을 더블클릭하면 따라갑니다</translation>
         </message>
         <message>
             <source>Drag to move, Ctrl+wheel to zoom</source>
@@ -21212,10 +23557,6 @@ alice@example.com, bob@test.com
             <translation>속성</translation>
         </message>
         <message>
-            <source>E entry · X exported · S symbol · L leaf · T thunk · N no return · R loops</source>
-            <translation>E 진입점 · X 내보냄 · S 심볼 · L 리프 · T 썽크 · N 반환 없음 · R 루프</translation>
-        </message>
-        <message>
             <source>FUNCTIONS · %1 · analyzing…</source>
             <translation>함수 · %1 · 분석 중…</translation>
         </message>
@@ -21230,6 +23571,652 @@ alice@example.com, bob@test.com
         <message>
             <source>FUNCTIONS · %1</source>
             <translation>함수 · %1</translation>
+        </message>
+        <message>
+            <source>   · references: %1 (X)</source>
+            <translation>   · 참조: %1 (X)</translation>
+        </message>
+        <message>
+            <source>%1 already names %2</source>
+            <translation>%1은(는) 이미 %2의 이름입니다</translation>
+        </message>
+        <message>
+            <source>%1. Names and comments made now won't be saved, so the file is left as it is.</source>
+            <translation>%1. 지금 만드는 이름과 주석은 저장하지 않으며, 파일은 그대로 둡니다.</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>주소</translation>
+        </message>
+        <message>
+            <source>C prototype of %1, for example: int %1(const char *path, int flags)
+Empty lets the decompiler guess.</source>
+            <translation>%1의 C 프로토타입, 예: int %1(const char *path, int flags)
+비워 두면 디컴파일러가 추측합니다.</translation>
+        </message>
+        <message>
+            <source>C structs, enums and typedefs for the decompiler. Use them in function prototypes (Y).</source>
+            <translation>디컴파일러가 쓸 C 구조체, enum, typedef입니다. 함수 프로토타입(Y)에서 쓸 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>C structs, enums and typedefs the decompiler uses (Shift+F1)</source>
+            <translation>디컴파일러가 쓰는 C 구조체, enum, typedef (Shift+F1)</translation>
+        </message>
+        <message>
+            <source>Comment at %1:</source>
+            <translation>%1의 주석:</translation>
+        </message>
+        <message>
+            <source>Comment</source>
+            <translation>주석</translation>
+        </message>
+        <message>
+            <source>Could not save the analysis database: %1</source>
+            <translation>분석 DB를 저장할 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>Double-click a branch or call to follow it · X references · N rename · ; comment · Y prototype</source>
+            <translation>분기나 호출을 더블클릭하면 따라갑니다 · X 참조 · N 이름 바꾸기 · ; 주석 · Y 프로토타입</translation>
+        </message>
+        <message>
+            <source>Double-click to go to the code that uses a string · X lists every reference</source>
+            <translation>더블클릭하면 문자열을 쓰는 코드로 갑니다 · X는 모든 참조를 보여 줍니다</translation>
+        </message>
+        <message>
+            <source>Filter strings</source>
+            <translation>문자열 필터</translation>
+        </message>
+        <message>
+            <source>Function prototype</source>
+            <translation>함수 프로토타입</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>함수</translation>
+        </message>
+        <message>
+            <source>Instruction</source>
+            <translation>명령어</translation>
+        </message>
+        <message>
+            <source>Name for %1 (empty for the default):</source>
+            <translation>%1의 이름 (비우면 기본값):</translation>
+        </message>
+        <message>
+            <source>Not a prototype: %1</source>
+            <translation>프로토타입이 아닙니다: %1</translation>
+        </message>
+        <message>
+            <source>Not saved: %1 couldn't be read, so it is left as it is</source>
+            <translation>저장하지 않음: %1을(를) 읽을 수 없어 그대로 둡니다</translation>
+        </message>
+        <message>
+            <source>Nothing found refers to %1</source>
+            <translation>%1을(를) 참조하는 곳을 찾지 못했습니다</translation>
+        </message>
+        <message>
+            <source>References to %1</source>
+            <translation>%1 참조</translation>
+        </message>
+        <message>
+            <source>References: %1 · Enter or double-click goes there</source>
+            <translation>참조: %1 · Enter나 더블클릭으로 이동</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>이름 바꾸기</translation>
+        </message>
+        <message>
+            <source>Still analyzing; references are ready when the function list is</source>
+            <translation>아직 분석 중입니다. 함수 목록이 준비되면 참조도 준비됩니다</translation>
+        </message>
+        <message>
+            <source>String</source>
+            <translation>문자열</translation>
+        </message>
+        <message>
+            <source>Strings · %1</source>
+            <translation>문자열 · %1</translation>
+        </message>
+        <message>
+            <source>Strings</source>
+            <translation>문자열</translation>
+        </message>
+        <message>
+            <source>The file changed since its analysis database was saved; names and comments may point at the wrong places.</source>
+            <translation>분석 DB를 저장한 뒤 파일이 바뀌었습니다. 이름과 주석이 엉뚱한 곳을 가리킬 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>형식</translation>
+        </message>
+        <message>
+            <source>Types</source>
+            <translation>타입</translation>
+        </message>
+        <message>
+            <source>Types…</source>
+            <translation>타입…</translation>
+        </message>
+        <message>
+            <source>Xrefs</source>
+            <translation>참조</translation>
+        </message>
+        <message>
+            <source>call</source>
+            <translation>호출</translation>
+        </message>
+        <message>
+            <source>data</source>
+            <translation>데이터</translation>
+        </message>
+        <message>
+            <source>jump</source>
+            <translation>점프</translation>
+        </message>
+        <message>
+            <source>Calls</source>
+            <translation>호출</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>비교</translation>
+        </message>
+        <message>
+            <source>Run the file under the debugger here (F9); the arrow opens lldb or gdb in the terminal</source>
+            <translation>이 파일을 여기서 디버거로 실행합니다 (F9). 화살표를 누르면 터미널에서 lldb나 gdb로 엽니다</translation>
+        </message>
+        <message>
+            <source>Debug in the Terminal</source>
+            <translation>터미널에서 디버그</translation>
+        </message>
+        <message>
+            <source>E entry · X exported · S symbol · F library · L leaf · T thunk · N no return · R loops</source>
+            <translation>E 진입점 · X 내보냄 · S 심볼 · F 라이브러리 · L 리프 · T 썽크 · N 반환 안 함 · R 반복</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n library function(s) recognized by signatures</source>
+            <translation>
+                <numerusform>시그니처로 라이브러리 함수 %n개를 알아냈습니다</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Cross-References (X)</source>
+            <translation>상호참조 (X)</translation>
+        </message>
+        <message>
+            <source>Rename (N)</source>
+            <translation>이름 바꾸기 (N)</translation>
+        </message>
+        <message>
+            <source>Comment (;)</source>
+            <translation>주석 (;)</translation>
+        </message>
+        <message>
+            <source>Function Prototype (Y)</source>
+            <translation>함수 프로토타입 (Y)</translation>
+        </message>
+        <message>
+            <source>Patch Bytes…</source>
+            <translation>바이트 패치…</translation>
+        </message>
+        <message>
+            <source>Fill with NOPs</source>
+            <translation>NOP으로 채우기</translation>
+        </message>
+        <message>
+            <source>Invert Condition</source>
+            <translation>조건 뒤집기</translation>
+        </message>
+        <message>
+            <source>Revert Patch</source>
+            <translation>패치 되돌리기</translation>
+        </message>
+        <message>
+            <source>Save Patched File…</source>
+            <translation>패치한 파일 저장…</translation>
+        </message>
+        <message>
+            <source>Callers on the left, what it calls on the right · double-click a function to go there</source>
+            <translation>왼쪽은 이 함수를 부르는 함수, 오른쪽은 이 함수가 부르는 함수입니다 · 함수를 더블클릭하면 그리로 갑니다</translation>
+        </message>
+        <message>
+            <source>patched</source>
+            <translation>패치함</translation>
+        </message>
+        <message>
+            <source>breakpoint</source>
+            <translation>중단점</translation>
+        </message>
+        <message numerus="yes">
+            <source>… %n more</source>
+            <translation>
+                <numerusform>… %n개 더</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>No callers found</source>
+            <translation>부르는 함수를 찾지 못했습니다</translation>
+        </message>
+        <message>
+            <source>Called by %1</source>
+            <translation>%1곳에서 부름</translation>
+        </message>
+        <message>
+            <source>Calls nothing</source>
+            <translation>아무것도 부르지 않음</translation>
+        </message>
+        <message>
+            <source>Calls %1</source>
+            <translation>%1개를 부름</translation>
+        </message>
+        <message>
+            <source>Still analyzing; signatures can be made when the function list is ready</source>
+            <translation>아직 분석 중입니다. 함수 목록이 다 되면 시그니처를 만들 수 있습니다</translation>
+        </message>
+        <message>
+            <source>No signatures made: this binary has no named functions long enough to recognize (stripped?)</source>
+            <translation>시그니처를 만들지 않았습니다: 알아볼 만큼 긴 이름 있는 함수가 이 바이너리에 없습니다 (심볼이 지워졌나요?)</translation>
+        </message>
+        <message>
+            <source>Could not save signatures to %1: %2</source>
+            <translation>시그니처를 %1에 저장하지 못했습니다: %2</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved %n signature(s) to %1; %2 binaries opened from now on are matched against them</source>
+            <translation>
+                <numerusform>시그니처 %n개를 %1에 저장했습니다. 이제부터 여는 %2 바이너리에 대조합니다</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n patch(es) not applied: the file's bytes there aren't the ones that were patched</source>
+            <translation>
+                <numerusform>패치 %n개를 적용하지 않았습니다: 그 자리의 파일 바이트가 패치했던 바이트와 다릅니다</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Put the cursor on an instruction in the disassembly first</source>
+            <translation>먼저 디스어셈블리에서 명령어 줄에 커서를 두세요</translation>
+        </message>
+        <message numerus="yes">
+            <source>Can't patch %1: %n byte(s) from there aren't all in one section of the file</source>
+            <translation>
+                <numerusform>%1을(를) 패치할 수 없습니다: 거기서부터 %n바이트가 파일의 한 섹션 안에 다 있지 않습니다</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Patch Bytes</source>
+            <translation>바이트 패치</translation>
+        </message>
+        <message numerus="yes">
+            <source>Bytes at %1 in hex (%2 %3).
+Fewer than the instruction's %n byte(s): the rest become NOPs.</source>
+            <translation>
+                <numerusform>%1의 바이트를 16진수로 입력하세요 (%2 %3).
+명령어 크기 %n바이트보다 적으면 나머지는 NOP이 됩니다.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Not hex bytes (up to 64): %1</source>
+            <translation>16진수 바이트가 아닙니다 (최대 64개): %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>No NOP fills %n byte(s) on %1</source>
+            <translation>
+                <numerusform>%1에서는 %n바이트를 채우는 NOP이 없습니다</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Can't invert %1 on %2; use Patch Bytes</source>
+            <translation>%2에서는 %1을(를) 뒤집을 수 없습니다. 바이트 패치를 쓰세요</translation>
+        </message>
+        <message>
+            <source>%1 isn't a conditional branch</source>
+            <translation>%1은(는) 조건 분기가 아닙니다</translation>
+        </message>
+        <message>
+            <source>%1 isn't patched</source>
+            <translation>%1은(는) 패치되지 않았습니다</translation>
+        </message>
+        <message>
+            <source>Nothing is patched yet (Patch Bytes, Fill with NOPs or Invert Condition on an instruction)</source>
+            <translation>아직 패치한 것이 없습니다 (명령어에서 바이트 패치, NOP으로 채우기, 조건 뒤집기)</translation>
+        </message>
+        <message>
+            <source>Save Patched File</source>
+            <translation>패치한 파일 저장</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>%1을(를) 저장하지 못했습니다: %2</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved with %n patch(es): %1</source>
+            <translation>
+                <numerusform>패치 %n개를 넣어 저장했습니다: %1</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source> · signed again (ad hoc) so macOS runs it</source>
+            <translation> · macOS가 실행하도록 다시 서명했습니다 (ad hoc)</translation>
+        </message>
+        <message>
+            <source> · not signed again; run: codesign --force --sign - "%1"</source>
+            <translation> · 다시 서명하지 못했습니다. 실행하세요: codesign --force --sign - "%1"</translation>
+        </message>
+        <message>
+            <source>Compare this binary with another build of it: which functions are the same, which changed, which are new.</source>
+            <translation>이 바이너리를 다른 빌드와 비교합니다: 어떤 함수가 같고, 바뀌었고, 새로 생겼는지 보여 줍니다.</translation>
+        </message>
+        <message>
+            <source>All functions</source>
+            <translation>모든 함수</translation>
+        </message>
+        <message>
+            <source>Changed</source>
+            <translation>바뀐 함수</translation>
+        </message>
+        <message>
+            <source>Only in this file</source>
+            <translation>이 파일에만</translation>
+        </message>
+        <message>
+            <source>Only in the other file</source>
+            <translation>다른 파일에만</translation>
+        </message>
+        <message>
+            <source>Compare with…</source>
+            <translation>비교할 파일…</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>상태</translation>
+        </message>
+        <message>
+            <source>Similarity</source>
+            <translation>유사도</translation>
+        </message>
+        <message>
+            <source>This file</source>
+            <translation>이 파일</translation>
+        </message>
+        <message>
+            <source>Other file</source>
+            <translation>다른 파일</translation>
+        </message>
+        <message>
+            <source>Matched by</source>
+            <translation>짝지은 근거</translation>
+        </message>
+        <message>
+            <source>Double-click a changed function to see both versions side by side</source>
+            <translation>바뀐 함수를 더블클릭하면 두 버전을 나란히 봅니다</translation>
+        </message>
+        <message>
+            <source>Still analyzing this file; compare when the function list is ready</source>
+            <translation>아직 이 파일을 분석 중입니다. 함수 목록이 다 되면 비교하세요</translation>
+        </message>
+        <message>
+            <source>Compare with Another Build</source>
+            <translation>다른 빌드와 비교</translation>
+        </message>
+        <message>
+            <source>%1 is %2 %3, this file is %4 %5: compare two builds for the same CPU</source>
+            <translation>%1은(는) %2 %3, 이 파일은 %4 %5입니다: 같은 CPU용 빌드끼리 비교하세요</translation>
+        </message>
+        <message>
+            <source>Comparing with %1…</source>
+            <translation>%1와(과) 비교하는 중…</translation>
+        </message>
+        <message>
+            <source>identical</source>
+            <translation>같음</translation>
+        </message>
+        <message>
+            <source>changed</source>
+            <translation>변경됨</translation>
+        </message>
+        <message>
+            <source>only here</source>
+            <translation>여기에만</translation>
+        </message>
+        <message>
+            <source>only there</source>
+            <translation>저쪽에만</translation>
+        </message>
+        <message>
+            <source>name</source>
+            <translation>이름</translation>
+        </message>
+        <message>
+            <source>same code</source>
+            <translation>같은 코드</translation>
+        </message>
+        <message>
+            <source>calls</source>
+            <translation>호출 관계</translation>
+        </message>
+        <message>
+            <source>%1 ↔ %2 · %3 changed · %4 identical · %5 only here · %6 only there</source>
+            <translation>%1 ↔ %2 · 바뀜 %3 · 같음 %4 · 여기에만 %5 · 저쪽에만 %6</translation>
+        </message>
+        <message>
+            <source>Compare · %1</source>
+            <translation>비교 · %1</translation>
+        </message>
+        <message>
+            <source>Run (F9)</source>
+            <translation>실행 (F9)</translation>
+        </message>
+        <message>
+            <source>Start, or continue to the next breakpoint</source>
+            <translation>시작하거나 다음 중단점까지 계속합니다</translation>
+        </message>
+        <message>
+            <source>Step Into (F7)</source>
+            <translation>한 단계 들어가기 (F7)</translation>
+        </message>
+        <message>
+            <source>One instruction, into calls</source>
+            <translation>명령어 하나, 호출 안으로 들어감</translation>
+        </message>
+        <message>
+            <source>Step Over (F8)</source>
+            <translation>한 단계 건너뛰기 (F8)</translation>
+        </message>
+        <message>
+            <source>One instruction, over calls</source>
+            <translation>명령어 하나, 호출은 건너뜀</translation>
+        </message>
+        <message>
+            <source>Run to Return (Ctrl+F7)</source>
+            <translation>반환까지 실행 (Ctrl+F7)</translation>
+        </message>
+        <message>
+            <source>Until the current function returns</source>
+            <translation>지금 함수가 반환할 때까지</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>일시 중지</translation>
+        </message>
+        <message>
+            <source>Stop where the program is now</source>
+            <translation>프로그램을 지금 위치에서 멈춥니다</translation>
+        </message>
+        <message>
+            <source>Stop (Ctrl+F2)</source>
+            <translation>중지 (Ctrl+F2)</translation>
+        </message>
+        <message>
+            <source>End the program</source>
+            <translation>프로그램을 끝냅니다</translation>
+        </message>
+        <message>
+            <source>Arguments for the program</source>
+            <translation>프로그램에 넘길 인수</translation>
+        </message>
+        <message>
+            <source>Register</source>
+            <translation>레지스터</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>값</translation>
+        </message>
+        <message>
+            <source>Double-click a value that points into the file to go there; changed values are highlighted</source>
+            <translation>파일 안을 가리키는 값을 더블클릭하면 그리로 갑니다. 바뀐 값은 강조됩니다</translation>
+        </message>
+        <message>
+            <source>Double-click a frame to go there</source>
+            <translation>프레임을 더블클릭하면 그리로 갑니다</translation>
+        </message>
+        <message>
+            <source>The program's output</source>
+            <translation>프로그램 출력</translation>
+        </message>
+        <message>
+            <source>Continue (F9)</source>
+            <translation>계속 (F9)</translation>
+        </message>
+        <message>
+            <source>Not running</source>
+            <translation>실행 중 아님</translation>
+        </message>
+        <message>
+            <source>Starting…</source>
+            <translation>시작하는 중…</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>실행 중</translation>
+        </message>
+        <message>
+            <source>Paused</source>
+            <translation>멈춤</translation>
+        </message>
+        <message>
+            <source>Breakpoints not set: %1
+</source>
+            <translation>중단점을 설정하지 못했습니다: %1
+</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n breakpoint(s) the debugger couldn't place
+</source>
+            <translation>
+                <numerusform>디버거가 놓지 못한 중단점 %n개
+</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>no debugger: install LLVM (lldb-dap) or GDB 14 or newer</source>
+            <translation>디버거 없음: LLVM (lldb-dap) 또는 GDB 14 이상을 설치하세요</translation>
+        </message>
+        <message>
+            <source>The program exited with code %1
+</source>
+            <translation>프로그램이 코드 %1로 끝났습니다
+</translation>
+        </message>
+        <message>
+            <source>The debugger failed to start: %1
+</source>
+            <translation>디버거를 시작하지 못했습니다: %1
+</translation>
+        </message>
+        <message>
+            <source>Could not start the program: %1
+</source>
+            <translation>프로그램을 시작하지 못했습니다: %1
+</translation>
+        </message>
+        <message>
+            <source>Starting %1 under %2…
+</source>
+            <translation>%1을(를) %2로 시작하는 중…
+</translation>
+        </message>
+        <message>
+            <source>macOS asks for an administrator's permission the first time a debugger runs (or run: sudo DevToolsSecurity -enable)
+</source>
+            <translation>macOS는 디버거를 처음 실행할 때 관리자 허가를 묻습니다 (또는 실행: sudo DevToolsSecurity -enable)
+</translation>
+        </message>
+        <message>
+            <source>Loaded at an offset of 0x%1 from the file's addresses
+</source>
+            <translation>파일의 주소에서 0x%1만큼 떨어진 곳에 올라갔습니다
+</translation>
+        </message>
+        <message>
+            <source>0x%1 is outside this file (a library or the stack)</source>
+            <translation>0x%1은(는) 이 파일 밖입니다 (라이브러리나 스택)</translation>
+        </message>
+        <message>
+            <source>Stop debugging first (Ctrl+F2).</source>
+            <translation>먼저 디버깅을 멈추세요 (Ctrl+F2).</translation>
+        </message>
+        <message>
+            <source>The emulator runs x86-64 and ARM64 code.</source>
+            <translation>에뮬레이터는 x86-64와 ARM64 코드를 실행합니다.</translation>
+        </message>
+        <message>
+            <source>Put the cursor on an instruction to start from.</source>
+            <translation>시작할 명령어에 커서를 두세요.</translation>
+        </message>
+        <message>
+            <source>an import at 0x%1</source>
+            <translation>0x%1의 임포트</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>스택</translation>
+        </message>
+        <message>
+            <source>Emulating from 0x%1. Double-click a register to change it (arguments: %2), then F7 to step, F8 to step over, F9 to run to a breakpoint or the return, Ctrl+F2 to stop. Calls to imports are skipped and return 0.</source>
+            <translation>0x%1부터 에뮬레이션합니다. 레지스터를 더블클릭해 값을 바꾸고(인자: %2), F7로 한 단계, F8로 호출 건너뛰기, F9로 중단점이나 반환까지 실행, Ctrl+F2로 멈춥니다. 임포트 호출은 건너뛰고 0을 반환합니다.</translation>
+        </message>
+        <message>
+            <source>Not a number: %1 (use 0x… for hex)</source>
+            <translation>숫자가 아닙니다: %1 (16진수는 0x…)</translation>
+        </message>
+        <message>
+            <source>emulating</source>
+            <translation>에뮬레이션 중</translation>
+        </message>
+        <message numerus="yes">
+            <source>… %n instruction(s)</source>
+            <translation>
+                <numerusform>… 명령어 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>returned</source>
+            <translation>반환됨</translation>
+        </message>
+        <message numerus="yes">
+            <source>stopped after %n instruction(s); F9 runs on</source>
+            <translation>
+                <numerusform>명령어 %n개 후 멈춤; F9로 계속</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>can't emulate this instruction</source>
+            <translation>이 명령어는 에뮬레이션할 수 없습니다</translation>
+        </message>
+        <message>
+            <source>fault</source>
+            <translation>오류</translation>
+        </message>
+        <message>
+            <source>(return from the emulation)</source>
+            <translation>(에뮬레이션에서 반환)</translation>
+        </message>
+        <message>
+            <source>emulating · %1</source>
+            <translation>에뮬레이션 중 · %1</translation>
         </message>
     </context>
     <context>
@@ -21248,1043 +24235,135 @@ alice@example.com, bob@test.com
         </message>
     </context>
     <context>
-        <name>SceneEditor</name>
+        <name>SbomView</name>
         <message>
-            <source>Games need RYTE built with Qt QML (the JavaScript engine)</source>
-            <translation>게임을 실행하려면 Qt QML(JavaScript 엔진)이 포함된 RYTE 빌드가 필요합니다</translation>
+            <source>Scan</source>
+            <translation>검사</translation>
         </message>
         <message>
-            <source>● Playing — Esc or ■ stops</source>
-            <translation>● 플레이 중 — Esc 또는 ■로 중지</translation>
+            <source>Check Online</source>
+            <translation>온라인 확인</translation>
         </message>
         <message>
-            <source>Drag to move · right-drag pans · wheel zooms · ▶ plays</source>
-            <translation>드래그: 이동 · 오른쪽 드래그: 화면 이동 · 휠: 확대/축소 · ▶ 재생</translation>
+            <source>Asks the package registries (npm, PyPI, crates.io, Go proxy) for licenses and newest versions, and osv.dev for known vulnerabilities. Only package names and versions are sent.</source>
+            <translation>패키지 저장소(npm, PyPI, crates.io, Go proxy)에 라이선스와 최신 버전을, osv.dev에 알려진 취약점을 묻습니다. 패키지 이름과 버전만 보냅니다.</translation>
         </message>
         <message>
-            <source>Properties</source>
-            <translation>속성</translation>
+            <source>Export SBOM…</source>
+            <translation>SBOM 내보내기…</translation>
         </message>
         <message>
-            <source>When / do</source>
-            <translation>조건 / 실행</translation>
+            <source>Save a CycloneDX 1.5 JSON software bill of materials</source>
+            <translation>CycloneDX 1.5 JSON 소프트웨어 자재 명세서(SBOM)를 저장합니다</translation>
         </message>
         <message>
-            <source>Details</source>
-            <translation>세부 정보</translation>
+            <source>Filter</source>
+            <translation>필터</translation>
         </message>
         <message>
-            <source>+ Event</source>
-            <translation>+ 이벤트</translation>
+            <source>Package</source>
+            <translation>패키지</translation>
         </message>
         <message>
-            <source>+ Action</source>
-            <translation>+ 동작</translation>
+            <source>Version</source>
+            <translation>버전</translation>
         </message>
         <message>
-            <source>Delete</source>
-            <translation>삭제</translation>
+            <source>Newest</source>
+            <translation>최신</translation>
         </message>
         <message>
-            <source>Events</source>
-            <translation>이벤트</translation>
+            <source>License</source>
+            <translation>라이선스</translation>
         </message>
         <message>
-            <source>// JavaScript for this object:
-// function onStart(self, game) { }
-// function onUpdate(self, game, dt) { self.x += 50 * dt; }
-// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
-// function onKey(self, key, game) { }
-// function onClick(self, game) { }</source>
-            <translation>// 이 개체의 JavaScript:
-// function onStart(self, game) { }
-// function onUpdate(self, game, dt) { self.x += 50 * dt; }
-// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
-// function onKey(self, key, game) { }
-// function onClick(self, game) { }</translation>
+            <source>Vulnerabilities</source>
+            <translation>취약점</translation>
         </message>
         <message>
-            <source>Script</source>
-            <translation>스크립트</translation>
+            <source>Ecosystem</source>
+            <translation>생태계</translation>
         </message>
         <message>
-            <source>Delete Event</source>
-            <translation>이벤트 삭제</translation>
+            <source>Manifest</source>
+            <translation>매니페스트</translation>
         </message>
         <message>
-            <source>Save</source>
-            <translation>저장</translation>
+            <source>Open a folder first.</source>
+            <translation>먼저 폴더를 여세요.</translation>
         </message>
         <message>
-            <source>Save (Ctrl+S)</source>
-            <translation>저장 (Ctrl+S)</translation>
-        </message>
-        <message>
-            <source>Export HTML5…</source>
-            <translation>HTML5 내보내기…</translation>
-        </message>
-        <message>
-            <source>A web page with the game, the engine and every asset in one file</source>
-            <translation>게임, 엔진, 모든 에셋이 한 파일에 담긴 웹 페이지</translation>
-        </message>
-        <message>
-            <source>Run the game here (F5); Esc stops</source>
-            <translation>여기서 게임 실행 (F5), Esc로 중지</translation>
-        </message>
-        <message>
-            <source>Play Game</source>
-            <translation>게임 실행</translation>
-        </message>
-        <message>
-            <source>■ Stop</source>
-            <translation>■ 정지</translation>
-        </message>
-        <message>
-            <source>Stop and go back to editing</source>
-            <translation>멈추고 편집으로 돌아가기</translation>
-        </message>
-        <message>
-            <source>Add</source>
-            <translation>더하기</translation>
-        </message>
-        <message>
-            <source>Objects to place in the scene</source>
-            <translation>장면에 놓을 개체</translation>
-        </message>
-        <message>
-            <source>Empty Object</source>
-            <translation>빈 개체</translation>
-        </message>
-        <message>
-            <source>Box</source>
-            <translation>상자</translation>
-        </message>
-        <message>
-            <source>Ball</source>
-            <translation>공</translation>
-        </message>
-        <message>
-            <source>Text</source>
-            <translation>텍스트</translation>
-        </message>
-        <message>
-            <source>Sprite (picture)</source>
-            <translation>스프라이트 (그림)</translation>
-        </message>
-        <message>
-            <source>Player (platformer)</source>
-            <translation>플레이어 (플랫포머)</translation>
-        </message>
-        <message>
-            <source>Player (top-down)</source>
-            <translation>플레이어 (탑다운)</translation>
-        </message>
-        <message>
-            <source>Platform (solid)</source>
-            <translation>플랫폼 (고체)</translation>
-        </message>
-        <message>
-            <source>Coin (collectible)</source>
-            <translation>코인 (수집 아이템)</translation>
-        </message>
-        <message>
-            <source>Enemy (follows the player)</source>
-            <translation>적 (플레이어를 따라옴)</translation>
-        </message>
-        <message>
-            <source>Score text (on screen)</source>
-            <translation>점수 텍스트 (화면에 표시)</translation>
-        </message>
-        <message>
-            <source>+ Behaviour</source>
-            <translation>+ 비헤이비어</translation>
-        </message>
-        <message>
-            <source>Ready-made movement and game rules for the selected object</source>
-            <translation>선택한 개체용 미리 만든 움직임과 게임 규칙</translation>
-        </message>
-        <message>
-            <source>Assets</source>
-            <translation>에셋</translation>
-        </message>
-        <message>
-            <source>Pictures and sounds the game uses (copied next to the scene)</source>
-            <translation>게임이 쓰는 그림과 사운드 (장면 옆에 복사됨)</translation>
-        </message>
-        <message>
-            <source>Import Picture…</source>
-            <translation>그림 가져오기…</translation>
-        </message>
-        <message>
-            <source>Import Sound…</source>
-            <translation>사운드 가져오기…</translation>
-        </message>
-        <message>
-            <source>Scene</source>
-            <translation>장면</translation>
-        </message>
-        <message>
-            <source>Size, gravity, variables, templates</source>
-            <translation>크기, 중력, 변수, 템플릿</translation>
-        </message>
-        <message>
-            <source>Scene Settings…</source>
-            <translation>장면 설정…</translation>
-        </message>
-        <message>
-            <source>Width</source>
-            <translation>너비</translation>
-        </message>
-        <message>
-            <source> px</source>
-            <translation> px</translation>
-        </message>
-        <message>
-            <source>Height</source>
-            <translation>높이</translation>
-        </message>
-        <message>
-            <source>Gravity</source>
-            <translation>중력</translation>
-        </message>
-        <message>
-            <source>Scene Settings</source>
-            <translation>장면 설정</translation>
-        </message>
-        <message>
-            <source>Background Colour…</source>
-            <translation>배경색…</translation>
-        </message>
-        <message>
-            <source>Background</source>
-            <translation>배경</translation>
-        </message>
-        <message>
-            <source>Add Variable…</source>
-            <translation>변수 추가…</translation>
-        </message>
-        <message>
-            <source>Add Variable</source>
-            <translation>변수 추가</translation>
-        </message>
-        <message>
-            <source>Name (like score, lives)</source>
-            <translation>이름 (score, lives 등)</translation>
-        </message>
-        <message>
-            <source>Make Template from Selection</source>
-            <translation>선택 항목으로 템플릿 만들기</translation>
-        </message>
-        <message>
-            <source>Template</source>
-            <translation>템플릿</translation>
-        </message>
-        <message>
-            <source>Template name (for spawning)</source>
-            <translation>템플릿 이름 (생성용)</translation>
-        </message>
-        <message>
-            <source>Template "%1" made: spawners and "Create from template" can use it</source>
-            <translation>템플릿 "%1"을(를) 만들었습니다: 생성기와 "템플릿으로 만들기"에서 쓸 수 있습니다</translation>
-        </message>
-        <message>
-            <source>Duplicate Selection</source>
-            <translation>선택 영역 복제</translation>
-        </message>
-        <message>
-            <source>Duplicate</source>
-            <translation>복제</translation>
-        </message>
-        <message>
-            <source>Could not open %1: %2</source>
-            <translation>%1을(를) 열지 못했습니다: %2</translation>
-        </message>
-        <message>
-            <source>The scene was made by a newer RYTE</source>
-            <translation>더 새로운 RYTE에서 만든 장면입니다</translation>
-        </message>
-        <message>
-            <source>This build of RYTE has no JavaScript engine (Qt QML): scenes can be edited as data but not shown or played.</source>
-            <translation>이 RYTE 빌드에는 JavaScript 엔진(Qt QML)이 없습니다: 장면을 데이터로 편집할 수는 있지만 표시하거나 실행할 수는 없습니다.</translation>
+            <source>No package.json, requirements.txt, pyproject.toml, Cargo.toml, go.mod, vcpkg.json or CMake FetchContent found.</source>
+            <translation>package.json, requirements.txt, pyproject.toml, Cargo.toml, go.mod, vcpkg.json, CMake FetchContent를 찾지 못했습니다.</translation>
         </message>
         <message numerus="yes">
-            <source>%n object(s)</source>
+            <source>%n package(s). Check Online adds licenses, newest versions and vulnerabilities.</source>
             <translation>
-                <numerusform>개체 %n개</numerusform>
+                <numerusform>패키지 %n개. 온라인 확인을 누르면 라이선스, 최신 버전, 취약점이 추가됩니다.</numerusform>
             </translation>
         </message>
         <message>
-            <source>Object</source>
-            <translation>object</translation>
+            <source> (dev)</source>
+            <translation> (개발용)</translation>
         </message>
         <message>
-            <source>Move</source>
-            <translation>이동</translation>
+            <source>Double-click to read about it on osv.dev</source>
+            <translation>두 번 클릭하면 osv.dev에서 자세히 봅니다</translation>
         </message>
         <message>
-            <source>Pick an object in the scene or the list.
-Add puts new ones in; Play Game tries it.</source>
-            <translation>장면이나 목록에서 개체를 고르세요.
-더하기로 새 개체를 넣고, 게임 실행으로 시험해 봅니다.</translation>
+            <source>Asking the registries…</source>
+            <translation>저장소에 묻는 중…</translation>
         </message>
         <message>
-            <source>Property</source>
-            <translation>속성</translation>
+            <source>osv.dev: %1</source>
+            <translation>osv.dev: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Asking the registries… %n left</source>
+            <translation>
+                <numerusform>저장소에 묻는 중… %n개 남음</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n package(s)</source>
+            <translation>
+                <numerusform>패키지 %n개</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n with known vulnerabilities</source>
+            <translation>
+                <numerusform>알려진 취약점 있음 %n개</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n with a newer version</source>
+            <translation>
+                <numerusform>새 버전 있음 %n개</numerusform>
+            </translation>
         </message>
         <message>
-            <source>Name</source>
-            <translation>이름</translation>
+            <source>CycloneDX JSON (*.json)</source>
+            <translation>CycloneDX JSON (*.json)</translation>
         </message>
         <message>
-            <source>X</source>
-            <translation>X</translation>
+            <source>Saved %1</source>
+            <translation>%1 저장됨</translation>
         </message>
         <message>
-            <source>Y</source>
-            <translation>Y</translation>
-        </message>
-        <message>
-            <source>Rotation</source>
-            <translation>회전</translation>
-        </message>
-        <message>
-            <source>Scale X</source>
-            <translation>X 배율</translation>
-        </message>
-        <message>
-            <source>Scale Y</source>
-            <translation>Y 배율</translation>
-        </message>
-        <message>
-            <source>Layer (draw order)</source>
-            <translation>레이어 (그리기 순서)</translation>
-        </message>
-        <message>
-            <source>Visible</source>
-            <translation>표시</translation>
-        </message>
-        <message>
-            <source>Fixed on screen (HUD)</source>
-            <translation>화면에 고정 (HUD)</translation>
-        </message>
-        <message>
-            <source>player, enemy…</source>
-            <translation>player, enemy…</translation>
-        </message>
-        <message>
-            <source>Tags</source>
-            <translation>태그</translation>
-        </message>
-        <message>
-            <source>Add Component</source>
-            <translation>컴포넌트 추가</translation>
-        </message>
-        <message>
-            <source>Remove Component</source>
-            <translation>컴포넌트 제거</translation>
-        </message>
-        <message>
-            <source>Remove</source>
-            <translation>제거</translation>
-        </message>
-        <message>
-            <source>Remove Behaviour</source>
-            <translation>비헤이비어 제거</translation>
-        </message>
-        <message>
-            <source>Behaviour</source>
-            <translation>비헤이비어</translation>
-        </message>
-        <message>
-            <source>if %1</source>
-            <translation>조건 %1</translation>
-        </message>
-        <message>
-            <source>Hello</source>
-            <translation>안녕하세요</translation>
-        </message>
-        <message>
-            <source>Sprite</source>
-            <translation>스프라이트</translation>
-        </message>
-        <message>
-            <source>Import a picture under Assets, then choose it in the sprite's Picture box</source>
-            <translation>에셋에서 그림을 가져온 뒤 스프라이트의 그림 상자에서 고르세요</translation>
-        </message>
-        <message>
-            <source>Player</source>
-            <translation>플레이어</translation>
-        </message>
-        <message>
-            <source>Platform</source>
-            <translation>플랫폼</translation>
-        </message>
-        <message>
-            <source>Coin</source>
-            <translation>코인</translation>
-        </message>
-        <message>
-            <source>Enemy</source>
-            <translation>적</translation>
-        </message>
-        <message>
-            <source>Score</source>
-            <translation>점수</translation>
-        </message>
-        <message>
-            <source>Add %1</source>
-            <translation>%1 추가</translation>
-        </message>
-        <message>
-            <source>Select an object first</source>
-            <translation>먼저 개체를 선택하세요</translation>
-        </message>
-        <message>
-            <source>Add Behaviour</source>
-            <translation>비헤이비어 추가</translation>
-        </message>
-        <message>
-            <source>New Event</source>
-            <translation>새 이벤트</translation>
-        </message>
-        <message>
-            <source>Key (a, ArrowLeft, Space = " "), tag, or seconds</source>
-            <translation>키 (a, ArrowLeft, Space = " "), 태그 또는 초</translation>
-        </message>
-        <message>
-            <source>Optional: score &gt;= 10 &amp;&amp; self.y &gt; 300</source>
-            <translation>선택: score &gt;= 10 &amp;&amp; self.y &gt; 300</translation>
-        </message>
-        <message>
-            <source>When</source>
-            <translation>when</translation>
-        </message>
-        <message>
-            <source>Which</source>
-            <translation>대상</translation>
-        </message>
-        <message>
-            <source>Only if</source>
-            <translation>조건</translation>
-        </message>
-        <message>
-            <source>Add Event</source>
-            <translation>이벤트 추가</translation>
-        </message>
-        <message>
-            <source>Choose an event first (or add one)</source>
-            <translation>먼저 이벤트를 고르세요 (또는 추가하세요)</translation>
-        </message>
-        <message>
-            <source>Add Action</source>
-            <translation>동작 추가</translation>
-        </message>
-        <message>
-            <source>Do</source>
-            <translation>실행</translation>
-        </message>
-        <message>
-            <source>Import Sound</source>
-            <translation>사운드 가져오기</translation>
-        </message>
-        <message>
-            <source>Import Picture</source>
-            <translation>그림 가져오기</translation>
-        </message>
-        <message>
-            <source>Sounds (*.wav *.ogg *.mp3)</source>
-            <translation>사운드 (*.wav *.ogg *.mp3)</translation>
-        </message>
-        <message>
-            <source>Pictures (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</source>
-            <translation>그림 (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</translation>
-        </message>
-        <message>
-            <source>Import</source>
-            <translation>가져오기</translation>
-        </message>
-        <message>
-            <source>Could not copy %1</source>
-            <translation>%1을(를) 복사할 수 없습니다</translation>
-        </message>
-        <message>
-            <source>"%1" added; sprites and sounds can use it now</source>
-            <translation>"%1"을(를) 추가했습니다. 이제 스프라이트와 사운드에서 쓸 수 있습니다</translation>
-        </message>
-        <message>
-            <source>Play</source>
-            <translation>재생</translation>
-        </message>
-        <message>
-            <source>The game engine runtime is missing from this build</source>
-            <translation>이 빌드에는 게임 엔진 런타임이 없습니다</translation>
-        </message>
-        <message>
-            <source>Could not read the asset %1</source>
-            <translation>에셋 %1을(를) 읽을 수 없습니다</translation>
-        </message>
-        <message>
-            <source>Export HTML5 Game</source>
-            <translation>HTML5 게임 내보내기</translation>
-        </message>
-        <message>
-            <source>Web page (*.html)</source>
-            <translation>웹 페이지 (*.html)</translation>
-        </message>
-        <message>
-            <source>Export</source>
-            <translation>내보내기</translation>
-        </message>
-        <message>
-            <source>Exported %1: open it in any browser</source>
-            <translation>%1 내보냄: 아무 브라우저에서나 여세요</translation>
-        </message>
-        <message>
-            <source>Extension Change</source>
-            <translation>확장의 변경</translation>
-        </message>
-        <message>
-            <source>Functions: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin and cos (degrees), atan2(y, x), distance(x1, y1, x2, y2), count("tag")</source>
-            <translation>함수: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin과 cos(도 단위), atan2(y, x), distance(x1, y1, x2, y2), count("태그")</translation>
+            <source>Dependencies</source>
+            <translation>의존성</translation>
         </message>
     </context>
     <context>
-        <name>SceneParts</name>
+        <name>ScreenRecorder</name>
         <message>
-            <source>Shape</source>
-            <translation>모양</translation>
+            <source>Recording needs ffmpeg to make the GIF or video. Install it (brew install ffmpeg, winget install ffmpeg, or your package manager).</source>
+            <translation>녹화하려면 GIF나 동영상을 만들 ffmpeg가 필요합니다. 설치하세요(brew install ffmpeg, winget install ffmpeg 또는 패키지 관리자).</translation>
         </message>
         <message>
-            <source>Type</source>
-            <translation>형식</translation>
-        </message>
-        <message>
-            <source>Width</source>
-            <translation>너비</translation>
-        </message>
-        <message>
-            <source>Height</source>
-            <translation>높이</translation>
-        </message>
-        <message>
-            <source>Radius</source>
-            <translation>반지름</translation>
-        </message>
-        <message>
-            <source>Colour</source>
-            <translation>색</translation>
-        </message>
-        <message>
-            <source>Outline</source>
-            <translation>개요</translation>
-        </message>
-        <message>
-            <source>Corner radius</source>
-            <translation>모서리 둥글기</translation>
-        </message>
-        <message>
-            <source>Sprite</source>
-            <translation>스프라이트</translation>
-        </message>
-        <message>
-            <source>Picture</source>
-            <translation>그림</translation>
-        </message>
-        <message>
-            <source>Mirror</source>
-            <translation>대칭</translation>
-        </message>
-        <message>
-            <source>Sheet columns</source>
-            <translation>시트 열 수</translation>
-        </message>
-        <message>
-            <source>Sheet rows</source>
-            <translation>시트 행 수</translation>
-        </message>
-        <message>
-            <source>Animation fps</source>
-            <translation>애니메이션 fps</translation>
-        </message>
-        <message>
-            <source>Animations</source>
-            <translation>애니메이션</translation>
-        </message>
-        <message>
-            <source>idle 0-3, run 4-9@12, jump 10-12 once</source>
-            <translation>idle 0-3, run 4-9@12, jump 10-12 once</translation>
-        </message>
-        <message>
-            <source>Start animation</source>
-            <translation>시작 애니메이션</translation>
-        </message>
-        <message>
-            <source>Text</source>
-            <translation>텍스트</translation>
-        </message>
-        <message>
-            <source>Text ({score} shows a variable)</source>
-            <translation>텍스트 ({score}는 변수를 표시)</translation>
-        </message>
-        <message>
-            <source>Size</source>
-            <translation>크기</translation>
-        </message>
-        <message>
-            <source>Align</source>
-            <translation>정렬</translation>
-        </message>
-        <message>
-            <source>Bold</source>
-            <translation>굵게</translation>
-        </message>
-        <message>
-            <source>Physics body</source>
-            <translation>물리 바디</translation>
-        </message>
-        <message>
-            <source>Gravity</source>
-            <translation>중력</translation>
-        </message>
-        <message>
-            <source>Friction</source>
-            <translation>마찰</translation>
-        </message>
-        <message>
-            <source>Bounce</source>
-            <translation>튀어오름</translation>
-        </message>
-        <message>
-            <source>Air drag</source>
-            <translation>공기 저항</translation>
-        </message>
-        <message>
-            <source>Top speed</source>
-            <translation>최고 속도</translation>
-        </message>
-        <message>
-            <source>Collider</source>
-            <translation>충돌체</translation>
-        </message>
-        <message>
-            <source>Offset X</source>
-            <translation>X 오프셋</translation>
-        </message>
-        <message>
-            <source>Offset Y</source>
-            <translation>Y 오프셋</translation>
-        </message>
-        <message>
-            <source>Trigger (no push)</source>
-            <translation>트리거 (밀지 않음)</translation>
-        </message>
-        <message>
-            <source>Camera</source>
-            <translation>카메라</translation>
-        </message>
-        <message>
-            <source>Follow this</source>
-            <translation>이 개체 따라가기</translation>
-        </message>
-        <message>
-            <source>Zoom</source>
-            <translation>확대/축소</translation>
-        </message>
-        <message>
-            <source>Smoothing</source>
-            <translation>부드럽게 따라가기</translation>
-        </message>
-        <message>
-            <source>Platformer (arrows / A D, jump with ↑ or Space)</source>
-            <translation>플랫포머 (화살표 / A D, ↑ 또는 Space로 점프)</translation>
-        </message>
-        <message>
-            <source>Speed</source>
-            <translation>속도</translation>
-        </message>
-        <message>
-            <source>Tilemap</source>
-            <translation>타일맵</translation>
-        </message>
-        <message>
-            <source>Map</source>
-            <translation>지도</translation>
-        </message>
-        <message>
-            <source>rows split by |; . or space is empty</source>
-            <translation>줄은 |로 나눔, . 이나 빈칸은 비어 있음</translation>
-        </message>
-        <message>
-            <source>Tile size</source>
-            <translation>타일 크기</translation>
-        </message>
-        <message>
-            <source>Colours</source>
-            <translation>색</translation>
-        </message>
-        <message>
-            <source>#:#6b4f3a =:#2e8b57</source>
-            <translation>#:#6b4f3a =:#2e8b57</translation>
-        </message>
-        <message>
-            <source>Solid tiles</source>
-            <translation>막히는 타일</translation>
-        </message>
-        <message>
-            <source>characters that block, like #=</source>
-            <translation>막히는 글자, 예: #=</translation>
-        </message>
-        <message>
-            <source>Particles</source>
-            <translation>파티클</translation>
-        </message>
-        <message>
-            <source>Per second</source>
-            <translation>초당 개수</translation>
-        </message>
-        <message>
-            <source>Life (seconds)</source>
-            <translation>수명(초)</translation>
-        </message>
-        <message>
-            <source>Direction (degrees, -90 = up)</source>
-            <translation>방향(도, -90 = 위)</translation>
-        </message>
-        <message>
-            <source>Spread (degrees)</source>
-            <translation>퍼짐(도)</translation>
-        </message>
-        <message>
-            <source>Fade out</source>
-            <translation>페이드 아웃</translation>
-        </message>
-        <message>
-            <source>Emit all the time</source>
-            <translation>계속 내보내기</translation>
-        </message>
-        <message>
-            <source>Jump</source>
-            <translation>점프</translation>
-        </message>
-        <message>
-            <source>Top-down movement (arrows / WASD)</source>
-            <translation>탑다운 이동 (화살표 / WASD)</translation>
-        </message>
-        <message>
-            <source>Turn to face</source>
-            <translation>이동 방향 보기</translation>
-        </message>
-        <message>
-            <source>Follow another</source>
-            <translation>다른 개체 따라가기</translation>
-        </message>
-        <message>
-            <source>Target name</source>
-            <translation>대상 이름</translation>
-        </message>
-        <message>
-            <source>Stop at</source>
-            <translation>멈추는 위치</translation>
-        </message>
-        <message>
-            <source>Spin</source>
-            <translation>회전</translation>
-        </message>
-        <message>
-            <source>Degrees per second</source>
-            <translation>초당 각도</translation>
-        </message>
-        <message>
-            <source>Move steadily</source>
-            <translation>일정하게 이동</translation>
-        </message>
-        <message>
-            <source>X speed</source>
-            <translation>X 속도</translation>
-        </message>
-        <message>
-            <source>Y speed</source>
-            <translation>Y 속도</translation>
-        </message>
-        <message>
-            <source>Collectible</source>
-            <translation>수집 아이템</translation>
-        </message>
-        <message>
-            <source>Adds</source>
-            <translation>더하는 양</translation>
-        </message>
-        <message>
-            <source>To variable</source>
-            <translation>더하는 변수</translation>
-        </message>
-        <message>
-            <source>Collected by tag</source>
-            <translation>수집하는 태그</translation>
-        </message>
-        <message>
-            <source>Sound</source>
-            <translation>소리</translation>
-        </message>
-        <message>
-            <source>Hurts on touch</source>
-            <translation>닿으면 피해</translation>
-        </message>
-        <message>
-            <source>Takes</source>
-            <translation>빼는 양</translation>
-        </message>
-        <message>
-            <source>From variable</source>
-            <translation>빼는 변수</translation>
-        </message>
-        <message>
-            <source>Hurts tag</source>
-            <translation>피해를 주는 태그</translation>
-        </message>
-        <message>
-            <source>Spawner</source>
-            <translation>생성기</translation>
-        </message>
-        <message>
-            <source>Template</source>
-            <translation>템플릿</translation>
-        </message>
-        <message>
-            <source>Every (seconds)</source>
-            <translation>간격 (초)</translation>
-        </message>
-        <message>
-            <source>Wrap around the screen</source>
-            <translation>화면 반대편으로 넘어가기</translation>
-        </message>
-        <message>
-            <source>Remove when off screen</source>
-            <translation>화면 밖이면 제거</translation>
-        </message>
-        <message>
-            <source>Margin</source>
-            <translation>여유</translation>
-        </message>
-        <message>
-            <source>Blink</source>
-            <translation>깜박임</translation>
-        </message>
-        <message>
-            <source>Times per second</source>
-            <translation>초당 횟수</translation>
-        </message>
-        <message>
-            <source>Target (empty = self, other, or a name)</source>
-            <translation>대상 (비우면 자기 자신, other 또는 이름)</translation>
-        </message>
-        <message>
-            <source>Set variable</source>
-            <translation>변수 설정</translation>
-        </message>
-        <message>
-            <source>Variable</source>
-            <translation>변수</translation>
-        </message>
-        <message>
-            <source>Value (expression)</source>
-            <translation>값 (식)</translation>
-        </message>
-        <message>
-            <source>Add to variable</source>
-            <translation>변수에 더하기</translation>
-        </message>
-        <message>
-            <source>Amount (expression)</source>
-            <translation>양 (식)</translation>
-        </message>
-        <message>
-            <source>Move by</source>
-            <translation>이만큼 이동</translation>
-        </message>
-        <message>
-            <source>X</source>
-            <translation>X</translation>
-        </message>
-        <message>
-            <source>Y</source>
-            <translation>Y</translation>
-        </message>
-        <message>
-            <source>Move to</source>
-            <translation>위치로 이동</translation>
-        </message>
-        <message>
-            <source>Set speed</source>
-            <translation>속도 설정</translation>
-        </message>
-        <message>
-            <source>Push</source>
-            <translation>푸시</translation>
-        </message>
-        <message>
-            <source>Rotate</source>
-            <translation>회전</translation>
-        </message>
-        <message>
-            <source>Degrees</source>
-            <translation>각도</translation>
-        </message>
-        <message>
-            <source>Create from template</source>
-            <translation>템플릿으로 만들기</translation>
-        </message>
-        <message>
-            <source>Remove</source>
-            <translation>제거</translation>
-        </message>
-        <message>
-            <source>Show</source>
-            <translation>보기</translation>
-        </message>
-        <message>
-            <source>Hide</source>
-            <translation>숨기기</translation>
-        </message>
-        <message>
-            <source>Set text</source>
-            <translation>텍스트 설정</translation>
-        </message>
-        <message>
-            <source>Text ({score} for variables)</source>
-            <translation>텍스트 (변수는 {score})</translation>
-        </message>
-        <message>
-            <source>Play music</source>
-            <translation>음악 재생</translation>
-        </message>
-        <message>
-            <source>Volume (0-1)</source>
-            <translation>음량(0-1)</translation>
-        </message>
-        <message>
-            <source>Loop</source>
-            <translation>반복</translation>
-        </message>
-        <message>
-            <source>Stop music</source>
-            <translation>음악 정지</translation>
-        </message>
-        <message>
-            <source>Set music volume</source>
-            <translation>음악 음량 설정</translation>
-        </message>
-        <message>
-            <source>Burst of particles</source>
-            <translation>파티클 터뜨리기</translation>
-        </message>
-        <message>
-            <source>How many</source>
-            <translation>개수</translation>
-        </message>
-        <message>
-            <source>Animate a value (tween)</source>
-            <translation>값을 부드럽게 바꾸기(트윈)</translation>
-        </message>
-        <message>
-            <source>Value</source>
-            <translation>값</translation>
-        </message>
-        <message>
-            <source>To (expression)</source>
-            <translation>목표 값(식)</translation>
-        </message>
-        <message>
-            <source>Add to the current value</source>
-            <translation>지금 값에 더하기</translation>
-        </message>
-        <message>
-            <source>Seconds</source>
-            <translation>초</translation>
-        </message>
-        <message>
-            <source>Easing</source>
-            <translation>이징</translation>
-        </message>
-        <message>
-            <source>Play animation</source>
-            <translation>애니메이션 재생</translation>
-        </message>
-        <message>
-            <source>Animation name</source>
-            <translation>애니메이션 이름</translation>
-        </message>
-        <message>
-            <source>Play sound</source>
-            <translation>소리 재생</translation>
-        </message>
-        <message>
-            <source>Go to scene</source>
-            <translation>장면으로 이동</translation>
-        </message>
-        <message>
-            <source>Scene file name</source>
-            <translation>장면 파일 이름</translation>
-        </message>
-        <message>
-            <source>Restart the scene</source>
-            <translation>장면 다시 시작</translation>
-        </message>
-        <message>
-            <source>Log a message</source>
-            <translation>메시지 기록</translation>
-        </message>
-        <message>
-            <source>When the game starts</source>
-            <translation>게임이 시작할 때</translation>
-        </message>
-        <message>
-            <source>Every frame</source>
-            <translation>매 프레임</translation>
-        </message>
-        <message>
-            <source>When a key is pressed</source>
-            <translation>키를 눌렀을 때</translation>
-        </message>
-        <message>
-            <source>While a key is held</source>
-            <translation>키를 누르고 있는 동안</translation>
-        </message>
-        <message>
-            <source>When it touches (tag or name)</source>
-            <translation>닿았을 때 (태그 또는 이름)</translation>
-        </message>
-        <message>
-            <source>When clicked</source>
-            <translation>클릭했을 때</translation>
-        </message>
-        <message>
-            <source>Every N seconds</source>
-            <translation>N초마다</translation>
-        </message>
-        <message>
-            <source>Shake the screen</source>
-            <translation>화면 흔들기</translation>
-        </message>
-        <message>
-            <source>Strength (pixels)</source>
-            <translation>세기(픽셀)</translation>
-        </message>
-        <message>
-            <source>Set game speed</source>
-            <translation>게임 속도 설정</translation>
-        </message>
-        <message>
-            <source>Speed (1 = normal, 0.3 = slow motion, 0 = pause)</source>
-            <translation>속도(1 = 보통, 0.3 = 슬로모션, 0 = 일시정지)</translation>
-        </message>
-        <message>
-            <source>Save the game (variables)</source>
-            <translation>게임 저장(변수)</translation>
-        </message>
-        <message>
-            <source>Load the saved game</source>
-            <translation>저장한 게임 불러오기</translation>
+            <source>Nothing was recorded.</source>
+            <translation>녹화된 내용이 없습니다.</translation>
         </message>
     </context>
     <context>
@@ -25116,6 +27195,14 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>모양</translation>
         </message>
         <message>
+            <source>Run Tools Where the Code Lives</source>
+            <translation>코드가 있는 곳에서 도구 실행</translation>
+        </message>
+        <message>
+            <source>In a remote folder (SSH) or a dev container, language servers, tasks and run commands start on the server or in the container, where the project's compilers and libraries are. Off runs them on this computer, on the local copy.</source>
+            <translation>원격 폴더(SSH)나 dev container에서는 언어 서버, 작업, 실행 명령을 프로젝트의 컴파일러와 라이브러리가 있는 서버나 컨테이너에서 시작합니다. 끄면 이 컴퓨터에서 로컬 사본으로 실행합니다.</translation>
+        </message>
+        <message>
             <source>Check Assets</source>
             <translation>에셋 검사</translation>
         </message>
@@ -25220,8 +27307,8 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>파일에 따라 Studio 전환</translation>
         </message>
         <message>
-            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio, and a UI design or flow to the Dev Studio. Off: everything opens in the Code Studio.</source>
-            <translation>그림, 글꼴, 소리, 영상, 3D 모델, 도면을 열면 Designer Studio로, UI 디자인이나 흐름을 열면 Dev Studio로 바뀝니다. 끄면 모두 Code Studio에서 열립니다.</translation>
+            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio. Off: everything opens in the Code Studio.</source>
+            <translation>그림, 글꼴, 소리, 영상, 3D 모델, 도면을 열면 Designer Studio로 바뀝니다. 끄면 모두 Code Studio에서 열립니다.</translation>
         </message>
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
@@ -29272,6 +31359,13 @@ Add puts new ones in; Play Game tries it.</source>
         </message>
     </context>
     <context>
+        <name>Signatures</name>
+        <message>
+            <source>not a RYTE signature file</source>
+            <translation>RYTE 시그니처 파일이 아닙니다</translation>
+        </message>
+    </context>
+    <context>
         <name>SimpleTerminal</name>
         <message>
             <source>Stop (Ctrl+C)</source>
@@ -30470,28 +32564,8 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
     <context>
         <name>StudioHome</name>
         <message>
-            <source>Build screens visually and draw programs as flows that run here and export to Python.</source>
-            <translation>화면을 눈으로 보며 만들고, 프로그램을 흐름으로 그려 여기서 실행하고 Python으로 내보냅니다.</translation>
-        </message>
-        <message>
             <source>Pixel art and painting, sound and video trimming; 3D models (.obj, .stl, .ply), CAD drawings (.dxf) and documents (.docx, .hwp, .hwpx, .xlsx, .pptx) open for viewing and export.</source>
             <translation>픽셀 아트와 그리기, 소리·영상 자르기. 3D 모델(.obj, .stl, .ply), CAD 도면(.dxf), 문서(.docx, .hwp, .hwpx, .xlsx, .pptx)를 열어 보고 내보낼 수 있습니다.</translation>
-        </message>
-        <message>
-            <source>New UI Design</source>
-            <translation>새 UI 디자인</translation>
-        </message>
-        <message>
-            <source>Open UI Design (.ryui)…</source>
-            <translation>UI 디자인 열기 (.ryui)…</translation>
-        </message>
-        <message>
-            <source>New Flow (visual program)</source>
-            <translation>새 흐름(시각적 프로그램)</translation>
-        </message>
-        <message>
-            <source>New Game Scene</source>
-            <translation>새 게임 씬</translation>
         </message>
         <message>
             <source>New Pixel Art</source>
@@ -30516,10 +32590,6 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         <message>
             <source>Trim Sound or Video…</source>
             <translation>소리 또는 영상 자르기…</translation>
-        </message>
-        <message>
-            <source>Dev Studio</source>
-            <translation>Dev Studio</translation>
         </message>
         <message>
             <source>Designer Studio</source>
@@ -31709,6 +33779,143 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         </message>
     </context>
     <context>
+        <name>TranslationEditor</name>
+        <message>
+            <source>Open…</source>
+            <translation>열기…</translation>
+        </message>
+        <message>
+            <source>Translation File…</source>
+            <translation>번역 파일…</translation>
+        </message>
+        <message>
+            <source>Translations (*.json *.arb *.po *.ts)</source>
+            <translation>번역 (*.json *.arb *.po *.ts)</translation>
+        </message>
+        <message>
+            <source>Folder of Translations…</source>
+            <translation>번역 폴더…</translation>
+        </message>
+        <message>
+            <source>Filter</source>
+            <translation>필터</translation>
+        </message>
+        <message>
+            <source>Only missing</source>
+            <translation>빠진 것만</translation>
+        </message>
+        <message>
+            <source>Fill Missing with AI</source>
+            <translation>빠진 번역 AI로 채우기</translation>
+        </message>
+        <message>
+            <source>Translates up to %1 missing strings of the selected language column with the AI chat's model</source>
+            <translation>선택한 언어 열에서 빠진 문구를 최대 %1개까지 AI 채팅의 모델로 번역합니다</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>저장</translation>
+        </message>
+        <message>
+            <source>Open a translation file (.json, .arb, .po, .ts) or the folder that holds them; the other languages next to it open too.</source>
+            <translation>번역 파일(.json, .arb, .po, .ts)이나 그 파일들이 든 폴더를 여세요. 옆에 있는 다른 언어 파일도 함께 열립니다.</translation>
+        </message>
+        <message>
+            <source>Translations</source>
+            <translation>번역</translation>
+        </message>
+        <message>
+            <source>Translations · %1</source>
+            <translation>번역 · %1</translation>
+        </message>
+        <message>
+            <source>Discard the unsaved translations?</source>
+            <translation>저장하지 않은 번역을 버릴까요?</translation>
+        </message>
+        <message>
+            <source>Could not open: %1</source>
+            <translation>열 수 없습니다: %1</translation>
+        </message>
+        <message>
+            <source>Key</source>
+            <translation>키</translation>
+        </message>
+        <message>
+            <source>Source (%1)</source>
+            <translation>원문(%1)</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>원본</translation>
+        </message>
+        <message>
+            <source>Plural forms: edit them in the file</source>
+            <translation>복수형: 파일에서 직접 수정하세요</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n missing</source>
+            <translation>
+                <numerusform>%n개 빠짐</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>complete</source>
+            <translation>완료</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n string(s)</source>
+            <translation>
+                <numerusform>문구 %n개</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Could not save:
+%1</source>
+            <translation>저장할 수 없습니다:
+%1</translation>
+        </message>
+        <message>
+            <source>Click a cell in the language column to fill first.</source>
+            <translation>먼저 채울 언어 열의 칸을 클릭하세요.</translation>
+        </message>
+        <message>
+            <source>Choose a model in the AI chat first (AI › AI Chat).</source>
+            <translation>먼저 AI 채팅에서 모델을 고르세요(AI › AI 채팅).</translation>
+        </message>
+        <message>
+            <source>%1 needs an API key: run AI: Set API Key… first.</source>
+            <translation>%1에는 API 키가 필요합니다. 먼저 AI: API 키 설정…을 실행하세요.</translation>
+        </message>
+        <message>
+            <source>Nothing is missing in %1.</source>
+            <translation>%1에는 빠진 번역이 없습니다.</translation>
+        </message>
+        <message>
+            <source>The AI request failed: %1</source>
+            <translation>AI 요청이 실패했습니다: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Filled %n string(s) in %1. Check them, then Save; press again for more.</source>
+            <translation>
+                <numerusform>%1에 문구 %n개를 채웠습니다. 확인한 뒤 저장하세요. 더 채우려면 다시 누르세요.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>The answer had no translations I could read.</source>
+            <translation>응답에서 읽을 수 있는 번역이 없었습니다.</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>중지</translation>
+        </message>
+        <message numerus="yes">
+            <source>Asking %1 to translate %n string(s)…</source>
+            <translation>
+                <numerusform>%1에 문구 %n개 번역을 요청하는 중…</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
         <name>TreeScreenshot</name>
         <message>
             <source>Screenshot of %1</source>
@@ -31745,541 +33952,6 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
         <message>
             <source>PNG image (*.png)</source>
             <translation>PNG 이미지 (*.png)</translation>
-        </message>
-    </context>
-    <context>
-        <name>UiDesigner</name>
-        <message>
-            <source>+ Text</source>
-            <translation>+ 텍스트</translation>
-        </message>
-        <message>
-            <source>+ Button</source>
-            <translation>+ 버튼</translation>
-        </message>
-        <message>
-            <source>+ Box</source>
-            <translation>+ 박스</translation>
-        </message>
-        <message>
-            <source>+ Input</source>
-            <translation>+ 입력창</translation>
-        </message>
-        <message>
-            <source>+ Image…</source>
-            <translation>+ 이미지…</translation>
-        </message>
-        <message>
-            <source>Duplicate</source>
-            <translation>복제</translation>
-        </message>
-        <message>
-            <source>Copy the selected element (Ctrl+D)</source>
-            <translation>선택한 요소 복제 (Ctrl+D)</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>삭제</translation>
-        </message>
-        <message>
-            <source>Delete the selected element (Delete)</source>
-            <translation>선택한 요소 삭제 (Delete)</translation>
-        </message>
-        <message>
-            <source>Bring to front</source>
-            <translation>맨 앞으로</translation>
-        </message>
-        <message>
-            <source>To Front</source>
-            <translation>맨 앞으로</translation>
-        </message>
-        <message>
-            <source>Send to back</source>
-            <translation>맨 뒤로</translation>
-        </message>
-        <message>
-            <source>To Back</source>
-            <translation>맨 뒤로</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>실행 취소</translation>
-        </message>
-        <message>
-            <source>Undo (Ctrl+Z)</source>
-            <translation>실행 취소 (Ctrl+Z)</translation>
-        </message>
-        <message>
-            <source>Redo</source>
-            <translation>다시 실행</translation>
-        </message>
-        <message>
-            <source>Redo (Ctrl+Shift+Z)</source>
-            <translation>다시 실행 (Ctrl+Shift+Z)</translation>
-        </message>
-        <message>
-            <source>Desktop 1280×800</source>
-            <translation>데스크톱 1280×800</translation>
-        </message>
-        <message>
-            <source>Window 800×600</source>
-            <translation>창 800×600</translation>
-        </message>
-        <message>
-            <source>Phone 390×844</source>
-            <translation>휴대폰 390×844</translation>
-        </message>
-        <message>
-            <source>Tablet 820×1180</source>
-            <translation>태블릿 820×1180</translation>
-        </message>
-        <message>
-            <source>Custom…</source>
-            <translation>사용자 지정…</translation>
-        </message>
-        <message>
-            <source>Screen size</source>
-            <translation>화면 크기</translation>
-        </message>
-        <message>
-            <source>Preview</source>
-            <translation>미리 보기</translation>
-        </message>
-        <message>
-            <source>Export as HTML and show it</source>
-            <translation>HTML로 내보내 바로 보기</translation>
-        </message>
-        <message>
-            <source>Export HTML…</source>
-            <translation>HTML 내보내기…</translation>
-        </message>
-        <message>
-            <source>Save the screen as a standalone HTML page</source>
-            <translation>화면을 독립 HTML 페이지로 저장</translation>
-        </message>
-        <message>
-            <source>Export QML…</source>
-            <translation>QML 내보내기…</translation>
-        </message>
-        <message>
-            <source>Save the screen as a Qt Quick (QML) file, anchors included</source>
-            <translation>화면을 Qt Quick(QML) 파일로 저장(고정 포함)</translation>
-        </message>
-        <message>
-            <source>Export React…</source>
-            <translation>React 내보내기…</translation>
-        </message>
-        <message>
-            <source>Save the screen as a React component (JSX)</source>
-            <translation>화면을 React 컴포넌트(JSX)로 저장</translation>
-        </message>
-        <message>
-            <source>Align</source>
-            <translation>정렬</translation>
-        </message>
-        <message>
-            <source>Line up the selected elements; one element lines up with the screen</source>
-            <translation>선택한 요소를 정렬합니다. 하나만 선택하면 화면에 맞춥니다</translation>
-        </message>
-        <message>
-            <source>Left Edges</source>
-            <translation>왼쪽 가장자리</translation>
-        </message>
-        <message>
-            <source>Horizontal Centres</source>
-            <translation>가로 가운데</translation>
-        </message>
-        <message>
-            <source>Right Edges</source>
-            <translation>오른쪽 가장자리</translation>
-        </message>
-        <message>
-            <source>Top Edges</source>
-            <translation>위쪽 가장자리</translation>
-        </message>
-        <message>
-            <source>Vertical Centres</source>
-            <translation>세로 가운데</translation>
-        </message>
-        <message>
-            <source>Bottom Edges</source>
-            <translation>아래쪽 가장자리</translation>
-        </message>
-        <message>
-            <source>Distribute Horizontally</source>
-            <translation>가로로 균등 배치</translation>
-        </message>
-        <message>
-            <source>Distribute Vertically</source>
-            <translation>세로로 균등 배치</translation>
-        </message>
-        <message>
-            <source>Select three or more elements to distribute.</source>
-            <translation>균등 배치하려면 요소를 3개 이상 선택하세요.</translation>
-        </message>
-        <message>
-            <source>Arrange</source>
-            <translation>배치</translation>
-        </message>
-        <message>
-            <source>Place the selected elements in a row, a column or a grid</source>
-            <translation>선택한 요소를 가로·세로·격자로 나열합니다</translation>
-        </message>
-        <message>
-            <source>In a Row…</source>
-            <translation>가로로 나열…</translation>
-        </message>
-        <message>
-            <source>In a Column…</source>
-            <translation>세로로 나열…</translation>
-        </message>
-        <message>
-            <source>In a Grid…</source>
-            <translation>격자로 나열…</translation>
-        </message>
-        <message>
-            <source>Select two or more elements to arrange.</source>
-            <translation>나열하려면 요소를 2개 이상 선택하세요.</translation>
-        </message>
-        <message>
-            <source>Gap (px):</source>
-            <translation>간격(px):</translation>
-        </message>
-        <message>
-            <source>Columns:</source>
-            <translation>열 수:</translation>
-        </message>
-        <message>
-            <source>Group into Row Container</source>
-            <translation>가로 컨테이너로 묶기</translation>
-        </message>
-        <message>
-            <source>Group into Column Container</source>
-            <translation>세로 컨테이너로 묶기</translation>
-        </message>
-        <message>
-            <source>Group into Wrapping Container</source>
-            <translation>줄바꿈 컨테이너로 묶기</translation>
-        </message>
-        <message>
-            <source>Take Out of Container</source>
-            <translation>컨테이너에서 꺼내기</translation>
-        </message>
-        <message>
-            <source>Left</source>
-            <translation>왼쪽</translation>
-        </message>
-        <message>
-            <source>Center</source>
-            <translation>가운데</translation>
-        </message>
-        <message>
-            <source>Right</source>
-            <translation>오른쪽</translation>
-        </message>
-        <message>
-            <source>None</source>
-            <translation>없음</translation>
-        </message>
-        <message>
-            <source>Stretch</source>
-            <translation>늘이기</translation>
-        </message>
-        <message>
-            <source>What the element keeps when the screen gets wider or narrower</source>
-            <translation>화면 너비가 바뀔 때 요소가 유지할 기준</translation>
-        </message>
-        <message>
-            <source>Top</source>
-            <translation>위쪽</translation>
-        </message>
-        <message>
-            <source>Bottom</source>
-            <translation>아래쪽</translation>
-        </message>
-        <message>
-            <source>What the element keeps when the screen gets taller or shorter</source>
-            <translation>화면 높이가 바뀔 때 요소가 유지할 기준</translation>
-        </message>
-        <message>
-            <source>Name</source>
-            <translation>이름</translation>
-        </message>
-        <message>
-            <source>Text</source>
-            <translation>텍스트</translation>
-        </message>
-        <message>
-            <source>X</source>
-            <translation>X</translation>
-        </message>
-        <message>
-            <source>Y</source>
-            <translation>Y</translation>
-        </message>
-        <message>
-            <source>Width</source>
-            <translation>너비</translation>
-        </message>
-        <message>
-            <source>Height</source>
-            <translation>높이</translation>
-        </message>
-        <message>
-            <source>Font size</source>
-            <translation>글자 크기</translation>
-        </message>
-        <message>
-            <source>Font weight</source>
-            <translation>글자 굵기</translation>
-        </message>
-        <message>
-            <source>Text align</source>
-            <translation>텍스트 정렬</translation>
-        </message>
-        <message>
-            <source>Text colour</source>
-            <translation>글자 색</translation>
-        </message>
-        <message>
-            <source>Background</source>
-            <translation>배경</translation>
-        </message>
-        <message>
-            <source>Border colour</source>
-            <translation>테두리 색</translation>
-        </message>
-        <message>
-            <source>Gradient to</source>
-            <translation>그라데이션 끝 색</translation>
-        </message>
-        <message>
-            <source>Gradient angle</source>
-            <translation>그라데이션 각도</translation>
-        </message>
-        <message>
-            <source>Shadow blur</source>
-            <translation>그림자 흐림</translation>
-        </message>
-        <message>
-            <source>Border width</source>
-            <translation>테두리 두께</translation>
-        </message>
-        <message>
-            <source>Corner radius</source>
-            <translation>모서리 둥글기</translation>
-        </message>
-        <message>
-            <source>Opacity</source>
-            <translation>불투명도</translation>
-        </message>
-        <message>
-            <source>Rotation</source>
-            <translation>회전</translation>
-        </message>
-        <message>
-            <source>Anchor (horizontal)</source>
-            <translation>고정 (가로)</translation>
-        </message>
-        <message>
-            <source>Anchor (vertical)</source>
-            <translation>고정 (세로)</translation>
-        </message>
-        <message>
-            <source>Row</source>
-            <translation>가로</translation>
-        </message>
-        <message>
-            <source>Column</source>
-            <translation>세로</translation>
-        </message>
-        <message>
-            <source>Wrap</source>
-            <translation>줄바꿈</translation>
-        </message>
-        <message>
-            <source>How this element places the elements inside it</source>
-            <translation>이 요소가 안에 든 요소를 배치하는 방식</translation>
-        </message>
-        <message>
-            <source>Another screen (.ryui in the same folder) that a click opens in Preview and in the exported HTML, React and QML</source>
-            <translation>클릭하면 열리는 다른 화면(같은 폴더의 .ryui). 미리 보기와 내보낸 HTML, React, QML에서 동작합니다</translation>
-        </message>
-        <message>
-            <source>Layout of children</source>
-            <translation>안쪽 요소 배치</translation>
-        </message>
-        <message>
-            <source>Gap</source>
-            <translation>간격</translation>
-        </message>
-        <message>
-            <source>Padding</source>
-            <translation>안쪽 여백</translation>
-        </message>
-        <message>
-            <source>On click, go to</source>
-            <translation>클릭하면 이동</translation>
-        </message>
-        <message>
-            <source>Colour</source>
-            <translation>색</translation>
-        </message>
-        <message>
-            <source>Gradient Colour</source>
-            <translation>그라데이션 색</translation>
-        </message>
-        <message>
-            <source> copy</source>
-            <translation> 사본</translation>
-        </message>
-        <message>
-            <source>Ctrl+D</source>
-            <translation>Ctrl+D</translation>
-        </message>
-        <message>
-            <source>Screen Size</source>
-            <translation>화면 크기</translation>
-        </message>
-        <message>
-            <source>Width × height (px):</source>
-            <translation>너비 × 높이(px):</translation>
-        </message>
-        <message>
-            <source>Export HTML</source>
-            <translation>HTML 내보내기</translation>
-        </message>
-        <message>
-            <source>Saved %1</source>
-            <translation>%1 저장됨</translation>
-        </message>
-        <message>
-            <source>Untitled UI</source>
-            <translation>제목 없는 UI</translation>
-        </message>
-        <message>
-            <source>Choose an Image</source>
-            <translation>이미지 선택</translation>
-        </message>
-        <message>
-            <source>Images (*.png *.jpg *.jpeg *.gif *.webp *.svg)</source>
-            <translation>이미지 (*.png *.jpg *.jpeg *.gif *.webp *.svg)</translation>
-        </message>
-        <message>
-            <source>Custom: %1×%2</source>
-            <translation>사용자 지정: %1×%2</translation>
-        </message>
-        <message>
-            <source>Add…</source>
-            <translation>추가…</translation>
-        </message>
-        <message>
-            <source>(nothing)</source>
-            <translation>(없음)</translation>
-        </message>
-        <message>
-            <source>%1 (missing)</source>
-            <translation>%1 (없음)</translation>
-        </message>
-        <message>
-            <source>Export React</source>
-            <translation>React 내보내기</translation>
-        </message>
-        <message>
-            <source>React component (*.jsx)</source>
-            <translation>React 컴포넌트 (*.jsx)</translation>
-        </message>
-        <message>
-            <source>Export QML</source>
-            <translation>QML 내보내기</translation>
-        </message>
-        <message>
-            <source>QML file (*.qml)</source>
-            <translation>QML 파일 (*.qml)</translation>
-        </message>
-        <message>
-            <source>UI Designer</source>
-            <translation>UI 디자이너</translation>
-        </message>
-        <message>
-            <source>Could not open %1: %2</source>
-            <translation>%1을(를) 열지 못했습니다: %2</translation>
-        </message>
-        <message>
-            <source>Save UI</source>
-            <translation>UI 저장</translation>
-        </message>
-        <message>
-            <source>RYTE UI (*.ryui)</source>
-            <translation>RYTE UI (*.ryui)</translation>
-        </message>
-        <message>
-            <source>Could not save %1: %2</source>
-            <translation>%1을(를) 저장하지 못했습니다: %2</translation>
-        </message>
-        <message>
-            <source>Run App</source>
-            <translation>앱 실행</translation>
-        </message>
-        <message>
-            <source>App Window</source>
-            <translation>앱 창</translation>
-        </message>
-        <message>
-            <source>Frameless (the app draws its own window)</source>
-            <translation>테두리 없음 (앱이 창을 직접 그림)</translation>
-        </message>
-        <message>
-            <source>Own title bar with close and minimise (frameless)</source>
-            <translation>닫기·최소화가 있는 자체 제목 표시줄 (테두리 없음)</translation>
-        </message>
-        <message>
-            <source>Resizable</source>
-            <translation>크기 조절 가능</translation>
-        </message>
-        <message>
-            <source>Always on top</source>
-            <translation>항상 위</translation>
-        </message>
-        <message>
-            <source> px</source>
-            <translation> px</translation>
-        </message>
-        <message>
-            <source>Window opacity</source>
-            <translation>창 불투명도</translation>
-        </message>
-        <message>
-            <source>Title bar colour</source>
-            <translation>제목 표시줄 색</translation>
-        </message>
-        <message>
-            <source>Title text colour</source>
-            <translation>제목 글자 색</translation>
-        </message>
-        <message>
-            <source>App Script</source>
-            <translation>앱 스크립트</translation>
-        </message>
-        <message>
-            <source>JavaScript run when the app starts. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</source>
-            <translation>앱이 시작할 때 실행되는 JavaScript. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</translation>
-        </message>
-        <message>
-            <source>Click Script</source>
-            <translation>클릭 스크립트</translation>
-        </message>
-        <message>
-            <source>Select an element first</source>
-            <translation>먼저 요소를 선택하세요</translation>
-        </message>
-        <message>
-            <source>Click Script: %1</source>
-            <translation>클릭 스크립트: %1</translation>
-        </message>
-        <message>
-            <source>JavaScript run when this element is clicked in the running app; `self` is its name. Example: app.setText("result", app.value("name") + "!")</source>
-            <translation>실행 중인 앱에서 이 요소를 클릭하면 실행되는 JavaScript. `self`는 요소 이름입니다. 예: app.setText("result", app.value("name") + "!")</translation>
         </message>
     </context>
     <context>
@@ -33229,8 +34901,8 @@ Ctrl+Enter는 커서가 있는 문장(또는 선택 영역)을 실행합니다.<
             <translation>실행 중인 창 대신 새 창 열기</translation>
         </message>
         <message>
-            <source>Start in a Studio: code, dev or designer</source>
-            <translation>Studio로 시작: code, dev, designer</translation>
+            <source>Start in a Studio: code or designer</source>
+            <translation>Studio로 시작: code, designer</translation>
         </message>
         <message>
             <source>Install an extension (.rytex / .vsix file or folder), then exit</source>

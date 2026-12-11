@@ -129,7 +129,9 @@ void Minimap::paintEvent(QPaintEvent *)
 	p.setRenderHint(QPainter::Antialiasing);
 	p.setPen(Qt::NoPen);
 	p.setBrush(slider);
-	p.drawRoundedRect(QRectF(1, top, width() - 2, visibleLines * m_lineHeight), 3, 3);
+	const QRectF sliderRect(1, top, width() - 2, visibleLines * m_lineHeight);
+	const qreal radius = qMin<qreal>(t.radiusSmall, qMin(sliderRect.width(), sliderRect.height()) / 2);
+	p.drawRoundedRect(sliderRect, radius, radius);
 }
 
 void Minimap::scrollTo(int y)

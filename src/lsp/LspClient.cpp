@@ -133,10 +133,11 @@ void LspClient::start()
 	};
 
 	const QJsonObject params {
-		{ "processId", static_cast<qint64>(QCoreApplication::applicationPid()) },
+		// A server elsewhere cannot see this process; with a pid it would exit when that pid is not alive there.
+		{ "processId", m_target.active() ? QJsonValue(QJsonValue::Null) : QJsonValue(static_cast<qint64>(QCoreApplication::applicationPid())) },
 		{ "clientInfo", QJsonObject { { "name", "RYTE" }, { "version", QStringLiteral(RYTE_VERSION) } } },
 		{ "rootUri", toUri(m_rootPath) },
-		{ "rootPath", m_rootPath },
+		{ "rootPath", m_target.toRemote(m_rootPath) },
 		{ "workspaceFolders", QJsonArray { QJsonObject { { "uri", toUri(m_rootPath) }, { "name", QFileInfo(m_rootPath).fileName() } } } },
 		{ "capabilities", capabilities },
 	};
@@ -187,7 +188,7 @@ void LspClient::shutdown()
 
 void LspClient::sendMessage(const QJsonObject &message)
 {
-	const QByteArray body = QJsonDocument(message).toJson(QJsonDocument::Compact);
+	const QByteArray body = m_target.mapUris(QJsonDocument(message).toJson(QJsonDocument::Compact), true);
 	m_process.write(ContentLength::frame(body));
 }
 
@@ -219,7 +220,7 @@ void LspClient::onReadyRead()
 	m_buffer += m_process.readAllStandardOutput();
 	QByteArray body;
 	while (ContentLength::take(m_buffer, &body)) {
-		const QJsonDocument doc = QJsonDocument::fromJson(body);
+		const QJsonDocument doc = QJsonDocument::fromJson(m_target.mapUris(body, false));
 		if (doc.isObject()) {
 			handleMessage(doc.object());
 		}

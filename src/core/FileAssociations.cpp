@@ -56,9 +56,8 @@ void notifyShell()
 QString ownedName(const QString &ext)
 {
 	static const QHash<QString, const char *> names { { QStringLiteral("ryproj"), QT_TRANSLATE_NOOP("FileAssociations", "RYTE Project") },
-		{ QStringLiteral("ryui"), QT_TRANSLATE_NOOP("FileAssociations", "RYTE UI Design") }, { QStringLiteral("ryflow"), QT_TRANSLATE_NOOP("FileAssociations", "RYTE Flow") },
 		{ QStringLiteral("rypix"), QT_TRANSLATE_NOOP("FileAssociations", "Pixel Studio Picture") }, { QStringLiteral("rypack"), QT_TRANSLATE_NOOP("FileAssociations", "RYTE Project Pack") },
-		{ QStringLiteral("ryscene"), QT_TRANSLATE_NOOP("FileAssociations", "RYTE Game Scene") }, { QStringLiteral("ryvideo"), QT_TRANSLATE_NOOP("FileAssociations", "RYTE Video Project") },
+		{ QStringLiteral("ryvideo"), QT_TRANSLATE_NOOP("FileAssociations", "RYTE Video Project") },
 		{ QStringLiteral("ryscene3d"), QT_TRANSLATE_NOOP("FileAssociations", "RYTE 3D Scene") } };
 	auto it = names.constFind(ext);
 	return it == names.cend() ? QString() : QCoreApplication::translate("FileAssociations", it.value());
@@ -114,7 +113,7 @@ QStringList knownExtensions()
 
 QStringList commonExtensions()
 {
-	return { QStringLiteral("ryproj"), QStringLiteral("ryui"), QStringLiteral("ryflow"), QStringLiteral("rypix"), QStringLiteral("rypack"), QStringLiteral("ryscene"),
+	return { QStringLiteral("ryproj"), QStringLiteral("rypix"), QStringLiteral("rypack"),
 		QStringLiteral("ryvideo"), QStringLiteral("ryscene3d"), QStringLiteral("txt"), QStringLiteral("md"), QStringLiteral("log"), QStringLiteral("json"), QStringLiteral("xml"),
 		QStringLiteral("yml"), QStringLiteral("yaml"), QStringLiteral("toml"), QStringLiteral("ini"), QStringLiteral("cfg"),
 		QStringLiteral("c"), QStringLiteral("h"), QStringLiteral("cpp"), QStringLiteral("hpp"), QStringLiteral("cc"), QStringLiteral("cxx"),

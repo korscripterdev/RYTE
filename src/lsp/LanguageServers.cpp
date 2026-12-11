@@ -16,6 +16,7 @@
 #include <QSettings>
 
 #include "core/Settings.h"
+#include "remote/ExecTarget.h"
 #include "python/PythonEnv.h"
 #include <QStandardPaths>
 #include <QSysInfo>
@@ -244,6 +245,12 @@ void LanguageServers::setWorkspace(const QString &rootPath)
 	m_failed.clear();
 }
 
+void LanguageServers::restartAll()
+{
+	stopAll();
+	m_failed.clear();
+}
+
 void LanguageServers::stopAll()
 {
 	for (auto it = m_clients.begin(); it != m_clients.end(); ++it) {
@@ -290,6 +297,40 @@ void LanguageServers::setStatus(const QString &serverId, const QString &status, 
 	m_status[serverId] = status;
 	m_statusDetail[serverId] = detail;
 	emit statusChanged(serverId, status);
+}
+
+bool LanguageServers::remoteCommand(const QString &serverId, QStringList *commands, QStringList *arguments) const
+{
+	if (extensionServers().contains(serverId)) {
+		const ExtensionServer &s = extensionServers()[serverId];
+		*commands = { QFileInfo(s.program).fileName() };
+		*arguments = s.arguments;
+		return true;
+	}
+	if (const GenericServer *g = genericServer(serverId)) {
+		*commands = g->commands;
+		*arguments = g->arguments;
+		return true;
+	}
+	if (serverId == QLatin1String("clangd")) {
+		*commands = { QStringLiteral("clangd") };
+		*arguments = { QStringLiteral("--header-insertion-decorators=false"), QStringLiteral("--completion-style=") + Settings::stringValue("clangd.completionStyle"),
+			QStringLiteral("--header-insertion=") + Settings::stringValue("clangd.headerInsertion") };
+		if (Settings::boolValue("clangd.backgroundIndex")) *arguments << QStringLiteral("--background-index");
+		if (Settings::boolValue("clangd.clangTidy")) *arguments << QStringLiteral("--clang-tidy");
+		return true;
+	}
+	if (serverId == QLatin1String("python")) {
+		*commands = { QStringLiteral("basedpyright-langserver"), QStringLiteral("pyright-langserver") };
+		*arguments = { QStringLiteral("--stdio") };
+		return true;
+	}
+	if (serverId == QLatin1String("csharp")) {
+		*commands = { QStringLiteral("csharp-ls") };
+		arguments->clear();
+		return true;
+	}
+	return false; // Java (JDT LS) is a folder of jars set up here; it runs on this computer only
 }
 
 bool LanguageServers::resolve(const QString &serverId, QString *program, QStringList *arguments) const
@@ -505,6 +546,13 @@ LspClient *LanguageServers::clientFor(const QString &languageId)
 	if (m_installing.contains(serverId) || m_failed.contains(serverId)) {
 		return nullptr;
 	}
+	if (const auto target = ExecTarget::forFolder(m_root); target.kind != ExecTarget::Target::Local) {
+		// The server runs on the host or in the container: nothing is resolved or installed here.
+		if (target.active()) {
+			startServer(serverId);
+		}
+		return nullptr;
+	}
 	QString program;
 	QStringList args;
 	if (resolve(serverId, &program, &args)) {
@@ -521,12 +569,32 @@ void LanguageServers::startServer(const QString &serverId)
 {
 	QString program;
 	QStringList args;
-	if (!resolve(serverId, &program, &args)) {
-		setStatus(serverId, QStringLiteral("not-installed"));
-		return;
+	const ExecTarget::Target target = ExecTarget::forFolder(m_root);
+	if (target.active()) {
+		QStringList commands;
+		if (!remoteCommand(serverId, &commands, &args)) {
+			setStatus(serverId, QStringLiteral("not-installed"), tr("not available on %1").arg(target.label));
+			return;
+		}
+		args << Settings::listValue(QStringLiteral("languageServers.%1.args").arg(serverId).toUtf8().constData());
+		// The first of the server's commands installed there; exit 127 (and say so) when none is.
+		QStringList quoted;
+		for (const QString &a : args) quoted << ExecTarget::shellQuote(a);
+		QStringList tries;
+		for (const QString &c : commands) {
+			tries << QStringLiteral("command -v %1 >/dev/null 2>&1 && exec %1 %2").arg(ExecTarget::shellQuote(c), quoted.join(QLatin1Char(' ')));
+		}
+		tries << QStringLiteral("echo %1 >&2; exit 127").arg(ExecTarget::shellQuote(tr("%1 is not installed on %2").arg(commands.join(QStringLiteral(" / ")), target.label)));
+		target.command(tries.join(QStringLiteral("; ")), m_root, false, &program, &args);
+	} else {
+		if (!resolve(serverId, &program, &args)) {
+			setStatus(serverId, QStringLiteral("not-installed"));
+			return;
+		}
+		args << Settings::listValue(QStringLiteral("languageServers.%1.args").arg(serverId).toUtf8().constData());
 	}
-	args << Settings::listValue(QStringLiteral("languageServers.%1.args").arg(serverId).toUtf8().constData());
 	auto *client = new LspClient(serverId, program, args, m_root, this);
+	client->setTarget(target);
 	client->setConfigurationProvider([this, serverId](const QString &section) { return configurationFor(serverId, section); });
 	if (serverId == QLatin1String("java")) {
 		client->setInitializationOptions(QJsonObject { { "settings", configurationFor(serverId, QString()) } });

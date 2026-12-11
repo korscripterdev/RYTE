@@ -22,6 +22,7 @@ class QPushButton;
 class QStackedWidget;
 class QToolButton;
 class ReadableBrowser;
+namespace AgentWork { class Runner; }
 
 // The AI chat in the side bar: any provider and model, streaming answers, tools (files, skills,
 // MCP), slash commands and skills in Claude Code's layout, and a saved history.
@@ -35,11 +36,9 @@ public:
 		QString file;
 		QString language;
 		QString selection;
-		QString studio;		   // code, dev or designer
-		QString studioContext; // what that Studio has open (screen JSON, image facts)
-		// Dev Studio with a UI open: applies a change set (dry run: only describes it). Empty otherwise.
-		std::function<bool(const QJsonObject &changes, bool dryRun, QStringList *summary, QString *error)> applyUi;
-		// Any Studio editor (document, sheet, slides, 3D, CAD, sound, video, game scene, picture, UI):
+		QString studio;		   // code or designer
+		QString studioContext; // what that Studio has open (image facts)
+		// Any Studio editor (document, sheet, slides, 3D, CAD, sound, video, picture):
 		// its kind, its content as JSON, and JSON operations applied as one undo step.
 		QString studioKind;
 		QString studioTitle;
@@ -50,6 +49,7 @@ public:
 	};
 
 	explicit AiChatPanel(QWidget *parent = nullptr);
+	~AiChatPanel() override;
 	void setContextProvider(std::function<Context()> provider) { m_context = std::move(provider); }
 	void focusInput();
 	void newChat();
@@ -59,6 +59,7 @@ public:
 	void setStudio(const QString &studio);
 
 signals:
+	void workspaceRequested();
 	void openSettingsRequested(const QString &key);
 	void diffRequested(const QString &title, const QString &leftLabel, const QString &leftText, const QString &path, const QString &rightLabel,
 		const QString &rightText);
@@ -75,6 +76,27 @@ private:
 		QString name;
 		QString description;
 	};
+
+	void setupAgentSwitch();
+	void refreshAgentChoices();
+	void switchAgent(const QString &id);
+	void sendToAgent(const QString &text);
+	void saveAgentSession();
+	QJsonObject chatSnapshot() const;
+	void restoreChatSnapshot(const QJsonObject &snapshot);
+	QString agentSessionPath() const;
+	QJsonObject selectedAgentProfile() const;
+	QComboBox *m_agentSwitch = nullptr;
+	QLabel *m_agentInfo = nullptr;
+	QToolButton *m_listModels = nullptr;
+	QToolButton *m_newChatButton = nullptr;
+	AgentWork::Runner *m_agentRunner = nullptr;
+	QString m_selectedAgentId;
+	QString m_agentRoot;
+	QJsonArray m_availableAgents;
+	QJsonObject m_defaultSession;
+	QHash<QString, QJsonObject> m_agentSessions;
+	bool m_busy = false;
 
 	void send();
 	bool runSlash(const QString &text);

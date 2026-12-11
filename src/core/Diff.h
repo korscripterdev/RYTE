@@ -24,4 +24,13 @@ int mapLine(const QList<Hunk> &hunks, int line, bool leftToRight);
 // The differing middle of two lines: [start, leftEnd) and [start, rightEnd).
 void changedSpan(const QString &left, const QString &right, int *start, int *leftEnd, int *rightEnd);
 
+// Undoing one hunk on the right side: replace right[from, to) with `text` to get the left lines back.
+struct Edit
+{
+	int from = 0;
+	int to = 0;
+	QString text;
+};
+Edit revert(const QString &left, const QString &right, const Hunk &hunk);
+
 } // namespace Diff

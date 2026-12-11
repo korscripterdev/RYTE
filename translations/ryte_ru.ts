@@ -2,6 +2,613 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ru">
     <context>
+        <name>AgentChanges</name>
+        <message>
+            <source>File</source>
+            <translation>Файл</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Изменение</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Просмотреть</translation>
+        </message>
+        <message>
+            <source>Revert File</source>
+            <translation>Откатить файл</translation>
+        </message>
+        <message>
+            <source>Revert All</source>
+            <translation>Откатить всё</translation>
+        </message>
+        <message>
+            <source>Keep All</source>
+            <translation>Оставить всё</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>Обновить</translation>
+        </message>
+        <message>
+            <source>Open the change in the diff editor, where single changes can be reverted</source>
+            <translation>Открывает изменение в редакторе различий, где можно откатывать изменения по одному</translation>
+        </message>
+        <message>
+            <source>Accept the changes and stop tracking them</source>
+            <translation>Принять изменения и прекратить их отслеживание</translation>
+        </message>
+        <message>
+            <source>Before an agent that may edit files starts, RYTE saves a snapshot of the project. Files that differ from it afterwards are listed here.</source>
+            <translation>Перед запуском агента, который может менять файлы, RYTE сохраняет снимок проекта. Файлы, которые потом отличаются от него, перечислены здесь.</translation>
+        </message>
+        <message>
+            <source>Saving a snapshot of the project before the agents start…</source>
+            <translation>Сохранение снимка проекта перед запуском агентов…</translation>
+        </message>
+        <message>
+            <source>Before AI agents</source>
+            <translation>До запуска ИИ-агентов</translation>
+        </message>
+        <message>
+            <source>Changes made by the agents cannot be listed: %1</source>
+            <translation>Не удаётся перечислить изменения агентов: %1</translation>
+        </message>
+        <message>
+            <source>Snapshot saved. Changes appear here when the agents finish.</source>
+            <translation>Снимок сохранён. Изменения появятся здесь, когда агенты закончат.</translation>
+        </message>
+        <message>
+            <source>Looking for changed files…</source>
+            <translation>Поиск изменённых файлов…</translation>
+        </message>
+        <message>
+            <source>The snapshot taken before the agents is gone (removed in the Recovery Center), so changes can no longer be listed.</source>
+            <translation>Снимок, сделанный до агентов, удалён (в Центре восстановления), поэтому изменения больше нельзя перечислить.</translation>
+        </message>
+        <message>
+            <source>Added</source>
+            <translation>Добавлен</translation>
+        </message>
+        <message>
+            <source>Modified</source>
+            <translation>Изменено</translation>
+        </message>
+        <message>
+            <source>Deleted</source>
+            <translation>Удалено</translation>
+        </message>
+        <message>
+            <source>No files differ from the snapshot taken before the agents.</source>
+            <translation>Нет файлов, отличающихся от снимка, сделанного до агентов.</translation>
+        </message>
+        <message>
+            <source>%1 file(s) differ from the snapshot taken before the agents (your own edits in this folder are included). Review them, revert what you do not want, then Keep All.</source>
+            <translation>Файлов, отличающихся от снимка до агентов: %1 (включая ваши собственные правки в этой папке). Просмотрите их, откатите ненужное, затем нажмите «Оставить всё».</translation>
+        </message>
+        <message>
+            <source>%1 (agent changes)</source>
+            <translation>%1 (изменения агентов)</translation>
+        </message>
+        <message>
+            <source>%1 · before the agents</source>
+            <translation>%1 · до агентов</translation>
+        </message>
+        <message numerus="yes">
+            <source>Put %n file(s) back as they were before the agents?</source>
+            <translation>
+                <numerusform>Вернуть %n файл в состояние до агентов?</numerusform>
+                <numerusform>Вернуть %n файла в состояние до агентов?</numerusform>
+                <numerusform>Вернуть %n файлов в состояние до агентов?</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s) the agents created will be moved to the trash.</source>
+            <translation>
+                <numerusform>%n файл, созданный агентами, будет перемещён в корзину.</numerusform>
+                <numerusform>%n файла, созданных агентами, будут перемещены в корзину.</numerusform>
+                <numerusform>%n файлов, созданных агентами, будут перемещены в корзину.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Revert Changes</source>
+            <translation>Откатить изменения</translation>
+        </message>
+        <message>
+            <source>Reverting…</source>
+            <translation>Откат…</translation>
+        </message>
+        <message>
+            <source>Could not revert: %1</source>
+            <translation>Не удалось откатить: %1</translation>
+        </message>
+        <message>
+            <source>Changes kept. The next agent run that may edit files takes a new snapshot.</source>
+            <translation>Изменения сохранены. Следующий запуск агентов, которые могут менять файлы, сделает новый снимок.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AgentWork::Runner</name>
+        <message>
+            <source>The agent exceeded the time limit.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped by the user.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The agent exited with code %1.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>AgentWorkspace</name>
+        <message>
+            <source>AI Workspace</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add Agent</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start Team</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Стоп</translation>
+        </message>
+        <message>
+            <source>Open a project folder to run agents. Account connections can be configured here.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>What should this team accomplish?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Team objective</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Agent / Assignment</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Состояние</translation>
+        </message>
+        <message>
+            <source>Move Up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Move Down</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Убрать</translation>
+        </message>
+        <message>
+            <source>The first agent coordinates: the team plans, it assigns the work and the order, the team works in that order, then it writes one final result. A failed run stops the team.</source>
+            <translation>Первый агент координирует: команда планирует, он распределяет работу и порядок, команда работает в этом порядке, затем он пишет один итоговый результат. Неудачный запуск останавливает команду.</translation>
+        </message>
+        <message>
+            <source>Add an agent to assign a task and connect its account.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Use CLI default, or type a model ID</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Analyze and plan</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Allow file edits</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Agent name</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Role</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Provider</source>
+            <translation>Поставщик</translation>
+        </message>
+        <message>
+            <source>Model</source>
+            <translation>Модель</translation>
+        </message>
+        <message>
+            <source>Access</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connect Account</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check Connection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sign in through the provider's official window. Agents using the same provider share that CLI's current local account.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Assignment</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Describe this agent's responsibility and expected result.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Run This Agent</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Assignment &amp; Connection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Agent conversation</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Team conversation</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Agent Conversation</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Team Conversation</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>Изменения</translation>
+        </message>
+        <message>
+            <source>Changes (%1)</source>
+            <translation>Изменения (%1)</translation>
+        </message>
+        <message numerus="yes">
+            <source>The agents changed %n file(s). Review them in Changes.</source>
+            <translation>
+                <numerusform>Агенты изменили %n файл. Просмотрите его в «Изменениях».</numerusform>
+                <numerusform>Агенты изменили %n файла. Просмотрите их в «Изменениях».</numerusform>
+                <numerusform>Агенты изменили %n файлов. Просмотрите их в «Изменениях».</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Send a follow-up to the selected agent, or pass a request through the team.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Message to agents</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forward Result…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Send to Team</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Send to Agent</source>
+            <translation>Отправить агенту</translation>
+        </message>
+        <message>
+            <source>Team status</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>CLI default model</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Completed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation>Остановлено</translation>
+        </message>
+        <message>
+            <source>Failed</source>
+            <translation>Ошибка</translation>
+        </message>
+        <message>
+            <source>Gemini CLI does not trust this project folder yet, so it will not run here. Open a terminal in the folder, run gemini once and choose to trust the folder, then start again.</source>
+            <translation>Gemini CLI пока не доверяет этой папке проекта, поэтому здесь не запустится. Откройте терминал в этой папке, один раз запустите gemini и выберите доверие папке, затем начните снова.</translation>
+        </message>
+        <message>
+            <source>Skipped</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connected — verified by the last successful run</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 completed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Do your assigned part of the plan now. The plan and your teammates' messages are above. When you finish, say what you did and what the next teammate needs from you.</source>
+            <translation>Выполните сейчас свою часть плана. План и сообщения товарищей по команде приведены выше. Закончив, скажите, что вы сделали и что следующему участнику нужно от вас.</translation>
+        </message>
+        <message>
+            <source>Write the team's single final result for: %1
+Summarize what each teammate did, check it against the plan, and give one answer. Do not change files in this step.</source>
+            <translation>Напишите единый итоговый результат команды для: %1
+Кратко опишите, что сделал каждый участник, сверьте с планом и дайте один ответ. На этом шаге не меняйте файлы.</translation>
+        </message>
+        <message>
+            <source>Could not read the saved workspace. Its file has been kept unchanged.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The saved workspace format could not be read. Its file has been kept unchanged.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Implementation</source>
+            <translation>Реализация</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Просмотреть</translation>
+        </message>
+        <message>
+            <source>Tests</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Implement the assigned change and report verification.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Review the previous result for correctness and regressions.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check the change and report test results and remaining gaps.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Could not save the AI workspace.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Team</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Ready</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>Работает</translation>
+        </message>
+        <message>
+            <source>Queued</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Agent %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Remove Agent</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Remove %1 from this team? Conversation history is kept.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Open a project folder before running agents.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Enter a team objective or an assignment first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Checking connection…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Enter a valid model ID for %1, or use the CLI default.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connect or install %1 before starting this team.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Carry out your assigned task toward the team objective.</source>
+            <translation>Выполните порученную задачу для цели команды.</translation>
+        </message>
+        <message>
+            <source>Carry out your assigned task toward the team objective. Use previous agents' results where relevant.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Planning, before anyone starts working. Request: %1
+Do not do the work yet and do not change files. From your role, say what needs to be done, which teammate should do each part, and in what order (for example research or design before implementation, review after it).</source>
+            <translation>Планирование, пока никто не начал работу. Запрос: %1
+Пока не выполняйте работу и не меняйте файлы. С точки зрения своей роли скажите, что нужно сделать, кто из команды должен взять каждую часть и в каком порядке (например, исследование или проектирование до реализации, ревью после неё).</translation>
+        </message>
+        <message>
+            <source>Assign the work. Using the planning discussion, give each teammate a concrete assignment and decide the order in which they work. Do not do the work yet and do not change files. End with one line in exactly this form, listing only teammates who have work:
+ORDER: name, name, ...
+Teammates: %1</source>
+            <translation>Распределите работу. По итогам планирования дайте каждому участнику конкретное задание и определите порядок работы. Пока не выполняйте работу и не меняйте файлы. Закончите одной строкой ровно в таком виде, перечислив только тех, у кого есть работа:
+ORDER: имя, имя, ...
+Команда: %1</translation>
+        </message>
+        <message>
+            <source>The selected CLI is no longer installed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1, your teammate, says to you:
+
+%2
+
+Reply to %1 directly, as in a conversation.</source>
+            <translation>%1, ваш товарищ по команде, говорит вам:
+
+%2
+
+Ответьте %1 напрямую, как в разговоре.</translation>
+        </message>
+        <message>
+            <source>Running %1 · %2 remaining</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connection not checked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>AI features are turned off in Settings.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 is using %2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Team · final result</source>
+            <translation>Команда · итоговый результат</translation>
+        </message>
+        <message>
+            <source>You</source>
+            <translation>Вы</translation>
+        </message>
+        <message>
+            <source>Read messages from: %1</source>
+            <translation>Прочитаны сообщения от: %1</translation>
+        </message>
+        <message>
+            <source>Final result</source>
+            <translation>Итоговый результат</translation>
+        </message>
+        <message>
+            <source>Planning</source>
+            <translation>Планирование</translation>
+        </message>
+        <message>
+            <source>Discussion round %1 of 2</source>
+            <translation>Обсуждение, раунд %1 из 2</translation>
+        </message>
+        <message>
+            <source>Assignments and order</source>
+            <translation>Распределение и порядок</translation>
+        </message>
+        <message>
+            <source>Work, in the assigned order</source>
+            <translation>Работа в назначенном порядке</translation>
+        </message>
+        <message>
+            <source>Working…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Assign a task and start an agent. Its responses appear here; you can send follow-ups and forward results to another agent.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not installed — connect to install %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>CLI installed. Sign in with Google; connection is verified by the first successful request.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connected — official CLI account</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sign-in required. Use Connect Account.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connect %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 is not installed. Install the official CLI, then connect your account.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Complete the provider's official sign-in below. A browser may open to choose your account. RYTE does not collect passwords or session tokens.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Official Documentation</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Install Official CLI</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installing %1. Close this window when finished, then connect again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sign-in Finished · Check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This agent has no result to forward yet.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add another agent to receive the result.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forward Result</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Send the result to:</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Review this result from %1 and carry out your own assignment:
+
+%2</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
         <name>Ai</name>
         <message>
             <source>Choose a model for %1 first (type its name or press the list button).</source>
@@ -241,6 +848,14 @@ Undo them anyway?</source>
             <translation>Модель (ввести или список)</translation>
         </message>
         <message>
+            <source>Open AI Workspace</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switch Agent</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
             <source>List the provider's models</source>
             <translation>Список моделей поставщика</translation>
         </message>
@@ -457,10 +1072,6 @@ Undo them anyway?</source>
 %3</translation>
         </message>
         <message>
-            <source>AI CHAT · DEV STUDIO</source>
-            <translation>ЧАТ ИИ · DEV STUDIO</translation>
-        </message>
-        <message>
             <source>AI CHAT · DESIGNER STUDIO</source>
             <translation>ЧАТ ИИ · DESIGNER STUDIO</translation>
         </message>
@@ -481,16 +1092,32 @@ Undo them anyway?</source>
             <translation>Используется %1…</translation>
         </message>
         <message>
-            <source>AI wants to change the screen</source>
-            <translation>ИИ хочет изменить экран</translation>
+            <source>Default AI Chat</source>
+            <translation type="unfinished" />
         </message>
         <message>
-            <source>Apply these changes?
-
-• %1</source>
-            <translation>Применить эти изменения?
-
-• %1</translation>
+            <source>Manage Agents…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>CLI default model</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>File edits enabled</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Analyze and plan</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Choose an agent again after opening the project folder.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connect this agent and choose its model in AI Workspace first.</source>
+            <translation type="unfinished" />
         </message>
         <message>
             <source>AI wants to read outside the folder</source>
@@ -866,6 +1493,21 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
+        <name>AnalysisDb</name>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>Не удалось прочитать %1: %2</translation>
+        </message>
+        <message>
+            <source>not a RYTE analysis database</source>
+            <translation>это не база анализа RYTE</translation>
+        </message>
+        <message>
+            <source>made by a newer RYTE</source>
+            <translation>создана более новой версией RYTE</translation>
+        </message>
+    </context>
+    <context>
         <name>AndroidPanel</name>
         <message>
             <source>Refresh</source>
@@ -1013,14 +1655,182 @@ Undo them anyway?</source>
         </message>
     </context>
     <context>
-        <name>AppRunner</name>
+        <name>ApiView</name>
         <message>
-            <source>The screen "%1" could not be opened</source>
-            <translation>Не удалось открыть экран «%1»</translation>
+            <source>OpenAPI / Swagger file</source>
+            <translation>Файл OpenAPI / Swagger</translation>
         </message>
         <message>
-            <source>Script error in %1: %2</source>
-            <translation>Ошибка скрипта в %1: %2</translation>
+            <source>GraphQL endpoint</source>
+            <translation>Конечная точка GraphQL</translation>
+        </message>
+        <message>
+            <source>gRPC server (grpcurl)</source>
+            <translation>Сервер gRPC (grpcurl)</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Обзор…</translation>
+        </message>
+        <message>
+            <source>Plaintext (no TLS)</source>
+            <translation>Открытый текст (без TLS)</translation>
+        </message>
+        <message>
+            <source>Load</source>
+            <translation>Загрузить</translation>
+        </message>
+        <message>
+            <source>Send</source>
+            <translation>Отправить</translation>
+        </message>
+        <message>
+            <source>Headers (one "Name: value" a line)</source>
+            <translation>Заголовки (по одному «Имя: значение» в строке)</translation>
+        </message>
+        <message>
+            <source>Body</source>
+            <translation>Тело</translation>
+        </message>
+        <message>
+            <source>Mock server port</source>
+            <translation>Порт фиктивного сервера</translation>
+        </message>
+        <message>
+            <source>Start Mock Server</source>
+            <translation>Запустить фиктивный сервер</translation>
+        </message>
+        <message>
+            <source>Answer every operation of the loaded OpenAPI file with its example response, on this computer only</source>
+            <translation>Отвечает на каждую операцию загруженного файла OpenAPI её примером ответа, только на этом компьютере</translation>
+        </message>
+        <message>
+            <source>Protocol Buffers (*.proto)</source>
+            <translation>Protocol Buffers (*.proto)</translation>
+        </message>
+        <message>
+            <source>OpenAPI (*.yaml *.yml *.json)</source>
+            <translation>OpenAPI (*.yaml *.yml *.json)</translation>
+        </message>
+        <message>
+            <source>Using %1 instead of server reflection</source>
+            <translation>Используется %1 вместо отражения сервера</translation>
+        </message>
+        <message>
+            <source>openapi.yaml</source>
+            <translation>openapi.yaml</translation>
+        </message>
+        <message>
+            <source>A .proto file, for servers without reflection</source>
+            <translation>Файл .proto для серверов без отражения</translation>
+        </message>
+        <message>
+            <source>Could not open %1</source>
+            <translation>Не удалось открыть %1</translation>
+        </message>
+        <message>
+            <source>Could not read the file: %1</source>
+            <translation>Не удалось прочитать файл: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1: %n operation(s)</source>
+            <translation>
+                <numerusform>%1: %n операция</numerusform>
+                <numerusform>%1: %n операции</numerusform>
+                <numerusform>%1: %n операций</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Enter the GraphQL endpoint's URL</source>
+            <translation>Введите URL конечной точки GraphQL</translation>
+        </message>
+        <message>
+            <source>Asking the server for its schema…</source>
+            <translation>Запрос схемы у сервера…</translation>
+        </message>
+        <message>
+            <source>No schema: %1</source>
+            <translation>Нет схемы: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n operation(s)</source>
+            <translation>
+                <numerusform>%n операция</numerusform>
+                <numerusform>%n операции</numerusform>
+                <numerusform>%n операций</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>grpcurl is not installed. Install it (brew install grpcurl, or from github.com/fullstorydev/grpcurl) to call gRPC servers.</source>
+            <translation>grpcurl не установлен. Установите его (brew install grpcurl или с github.com/fullstorydev/grpcurl), чтобы вызывать серверы gRPC.</translation>
+        </message>
+        <message>
+            <source>Enter the server's address, e.g. localhost:50051</source>
+            <translation>Введите адрес сервера, например localhost:50051</translation>
+        </message>
+        <message>
+            <source>Listing services…</source>
+            <translation>Получение списка служб…</translation>
+        </message>
+        <message>
+            <source>grpcurl failed: %1</source>
+            <translation>Ошибка grpcurl: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n method(s)</source>
+            <translation>
+                <numerusform>%n метод</numerusform>
+                <numerusform>%n метода</numerusform>
+                <numerusform>%n методов</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Operations</source>
+            <translation>Операции</translation>
+        </message>
+        <message>
+            <source>Enter a full URL, with http:// or https://</source>
+            <translation>Введите полный URL с http:// или https://</translation>
+        </message>
+        <message>
+            <source>Sending…</source>
+            <translation>Отправка…</translation>
+        </message>
+        <message>
+            <source>grpcurl is not installed.</source>
+            <translation>grpcurl не установлен.</translation>
+        </message>
+        <message>
+            <source>Load the server's methods first.</source>
+            <translation>Сначала загрузите методы сервера.</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>ОК</translation>
+        </message>
+        <message>
+            <source>Failed</source>
+            <translation>Ошибка</translation>
+        </message>
+        <message>
+            <source>Load an OpenAPI file first.</source>
+            <translation>Сначала загрузите файл OpenAPI.</translation>
+        </message>
+        <message>
+            <source>Could not listen on port %1: %2</source>
+            <translation>Не удалось прослушивать порт %1: %2</translation>
+        </message>
+        <message>
+            <source>Stop Mock Server</source>
+            <translation>Остановить фиктивный сервер</translation>
+        </message>
+        <message>
+            <source>Answering at %1</source>
+            <translation>Отвечает на %1</translation>
+        </message>
+        <message>
+            <source>API Workbench</source>
+            <translation>Рабочее место API</translation>
         </message>
     </context>
     <context>
@@ -2497,6 +3307,113 @@ RMS: %2 dBFS
         </message>
     </context>
     <context>
+        <name>CodeMapView</name>
+        <message>
+            <source>Analyze</source>
+            <translation>Анализ</translation>
+        </message>
+        <message>
+            <source>Filter by name</source>
+            <translation>Фильтр по имени</translation>
+        </message>
+        <message>
+            <source>Classes</source>
+            <translation>Классы</translation>
+        </message>
+        <message>
+            <source>Calls</source>
+            <translation>Вызовы</translation>
+        </message>
+        <message>
+            <source>File Dependencies</source>
+            <translation>Зависимости файлов</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>Функция</translation>
+        </message>
+        <message>
+            <source>Complexity</source>
+            <translation>Сложность</translation>
+        </message>
+        <message>
+            <source>Lines</source>
+            <translation>Строки</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Файл</translation>
+        </message>
+        <message>
+            <source>Possibly Unused</source>
+            <translation>Возможно, не используется</translation>
+        </message>
+        <message>
+            <source>Read from the source text, so it is an estimate: functions with the same name are merged and calls made through pointers or reflection are not seen.</source>
+            <translation>Получено из исходного текста, поэтому это оценка: функции с одинаковым именем объединяются, а вызовы через указатели или отражение не видны.</translation>
+        </message>
+        <message>
+            <source>Open a folder first.</source>
+            <translation>Сначала откройте папку.</translation>
+        </message>
+        <message>
+            <source>Reading the source files…</source>
+            <translation>Чтение исходных файлов…</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s)</source>
+            <translation>
+                <numerusform>%n файл</numerusform>
+                <numerusform>%n файла</numerusform>
+                <numerusform>%n файлов</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n class(es)</source>
+            <translation>
+                <numerusform>%n класс</numerusform>
+                <numerusform>%n класса</numerusform>
+                <numerusform>%n классов</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n function(s)</source>
+            <translation>
+                <numerusform>%n функция</numerusform>
+                <numerusform>%n функции</numerusform>
+                <numerusform>%n функций</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>stopped at the file limit</source>
+            <translation>остановлено на пределе числа файлов</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n classes: type part of a name in the filter to draw some of them.</source>
+            <translation>
+                <numerusform>%n класс: введите часть имени в фильтр, чтобы нарисовать некоторые из них.</numerusform>
+                <numerusform>%n класса: введите часть имени в фильтр, чтобы нарисовать некоторые из них.</numerusform>
+                <numerusform>%n классов: введите часть имени в фильтр, чтобы нарисовать некоторые из них.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>No classes found.</source>
+            <translation>Классы не найдены.</translation>
+        </message>
+        <message>
+            <source>No functions found.</source>
+            <translation>Функции не найдены.</translation>
+        </message>
+        <message>
+            <source>No imports or includes between the project's files were found.</source>
+            <translation>Импорты и включения между файлами проекта не найдены.</translation>
+        </message>
+        <message>
+            <source>Code Map</source>
+            <translation>Карта кода</translation>
+        </message>
+    </context>
+    <context>
         <name>CodeRules</name>
         <message>
             <source>SQL built from strings</source>
@@ -2684,6 +3601,29 @@ RMS: %2 dBFS
         <message>
             <source>Could not save %1: %2</source>
             <translation>Не удалось сохранить %1: %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CollabSession</name>
+        <message>
+            <source>Guest</source>
+            <translation>Гость</translation>
+        </message>
+        <message>
+            <source>The host ended the session.</source>
+            <translation>Ведущий завершил сеанс.</translation>
+        </message>
+        <message>
+            <source>The session code is wrong.</source>
+            <translation>Неверный код сеанса.</translation>
+        </message>
+        <message>
+            <source>The host runs a different version of RYTE.</source>
+            <translation>У ведущего другая версия RYTE.</translation>
+        </message>
+        <message>
+            <source>The host didn't let you in.</source>
+            <translation>Ведущий вас не впустил.</translation>
         </message>
     </context>
     <context>
@@ -3394,8 +4334,8 @@ Macros: %8</source>
             <translation>Окно закрыто</translation>
         </message>
         <message>
-            <source>Switch to the CODE, DEV or DESIGNER studio</source>
-            <translation>Переключает на студию CODE, DEV или DESIGNER</translation>
+            <source>Switch to the CODE or DESIGNER studio</source>
+            <translation>Переключает на студию CODE или DESIGNER</translation>
         </message>
         <message>
             <source>Open a folder as the workspace, or a file in an editor</source>
@@ -4159,6 +5099,302 @@ Macros: %8</source>
         </message>
     </context>
     <context>
+        <name>Coverage</name>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>Не удалось прочитать %1: %2</translation>
+        </message>
+        <message>
+            <source>%1 is not a coverage report RYTE can read (LCOV, Cobertura XML or Go coverage profile).</source>
+            <translation>%1 — не отчёт о покрытии, который может прочитать RYTE (LCOV, Cobertura XML или профиль покрытия Go).</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoverageView</name>
+        <message>
+            <source>Reload</source>
+            <translation>Обновить</translation>
+        </message>
+        <message>
+            <source>Read the report again</source>
+            <translation>Прочитать отчёт заново</translation>
+        </message>
+        <message>
+            <source>Show in editors</source>
+            <translation>Показывать в редакторах</translation>
+        </message>
+        <message>
+            <source>Color lines that ran green and lines that never ran red in the editors</source>
+            <translation>Подсвечивать в редакторах выполненные строки зелёным, а невыполненные — красным</translation>
+        </message>
+        <message>
+            <source>Filter files</source>
+            <translation>Фильтр файлов</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Файл</translation>
+        </message>
+        <message>
+            <source>Coverage</source>
+            <translation>Покрытие</translation>
+        </message>
+        <message>
+            <source>Covered</source>
+            <translation>Покрыто</translation>
+        </message>
+        <message>
+            <source>Lines</source>
+            <translation>Строки</translation>
+        </message>
+        <message>
+            <source>Files</source>
+            <translation>Файлы</translation>
+        </message>
+        <message>
+            <source>Output</source>
+            <translation>Вывод</translation>
+        </message>
+        <message>
+            <source>%1 (not found on this computer)</source>
+            <translation>%1 (нет на этом компьютере)</translation>
+        </message>
+        <message numerus="yes">
+            <source>%1 of %2 lines covered (%3) in %n file(s)</source>
+            <translation>
+                <numerusform>Покрыто %1 из %2 строк (%3) в %n файле</numerusform>
+                <numerusform>Покрыто %1 из %2 строк (%3) в %n файлах</numerusform>
+                <numerusform>Покрыто %1 из %2 строк (%3) в %n файлах</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n file(s) not found here</source>
+            <translation>
+                <numerusform>%n файл здесь не найден</numerusform>
+                <numerusform>%n файла здесь не найдены</numerusform>
+                <numerusform>%n файлов здесь не найдены</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Could not write the tracer to a temporary folder.</source>
+            <translation>Не удалось записать трассировщик во временную папку.</translation>
+        </message>
+        <message>
+            <source>Running…</source>
+            <translation>Выполняется…</translation>
+        </message>
+        <message>
+            <source>Python could not be started: %1</source>
+            <translation>Не удалось запустить Python: %1</translation>
+        </message>
+        <message>
+            <source>The run ended without a report (exit code %1).</source>
+            <translation>Запуск завершился без отчёта (код выхода %1).</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cron</name>
+        <message>
+            <source>Bad step in "%1"</source>
+            <translation>Неверный шаг в «%1»</translation>
+        </message>
+        <message>
+            <source>"%1" is out of range (%2–%3)</source>
+            <translation>«%1» вне диапазона (%2–%3)</translation>
+        </message>
+        <message>
+            <source>A schedule has five fields: minute hour day month weekday</source>
+            <translation>В расписании пять полей: минута час день месяц день-недели</translation>
+        </message>
+        <message>
+            <source>When the computer starts</source>
+            <translation>При запуске компьютера</translation>
+        </message>
+        <message>
+            <source>Every minute</source>
+            <translation>Каждую минуту</translation>
+        </message>
+        <message numerus="yes">
+            <source>Every %n minute(s)</source>
+            <translation>
+                <numerusform>Каждую %n минуту</numerusform>
+                <numerusform>Каждые %n минуты</numerusform>
+                <numerusform>Каждые %n минут</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>At minute %1 of every hour</source>
+            <translation>В %1-ю минуту каждого часа</translation>
+        </message>
+        <message numerus="yes">
+            <source>Every %n hour(s) at minute %1</source>
+            <translation>
+                <numerusform>Каждый %n час в %1-ю минуту</numerusform>
+                <numerusform>Каждые %n часа в %1-ю минуту</numerusform>
+                <numerusform>Каждые %n часов в %1-ю минуту</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>At %1</source>
+            <translation>В %1</translation>
+        </message>
+        <message>
+            <source>At minute %1 past hour %2</source>
+            <translation>В %1-ю минуту часа %2</translation>
+        </message>
+        <message>
+            <source>on day %1 of the month or on %2</source>
+            <translation>в %1-й день месяца или в %2</translation>
+        </message>
+        <message>
+            <source>on day %1 of the month</source>
+            <translation>в %1-й день месяца</translation>
+        </message>
+        <message>
+            <source>on %1</source>
+            <translation>в %1</translation>
+        </message>
+        <message>
+            <source>in %1</source>
+            <translation>в %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>CronView</name>
+        <message>
+            <source>Expression</source>
+            <translation>Выражение</translation>
+        </message>
+        <message>
+            <source>This computer</source>
+            <translation>Этот компьютер</translation>
+        </message>
+        <message>
+            <source>Reload</source>
+            <translation>Обновить</translation>
+        </message>
+        <message>
+            <source>Schedule</source>
+            <translation>Расписание</translation>
+        </message>
+        <message>
+            <source>Command</source>
+            <translation>Команда</translation>
+        </message>
+        <message>
+            <source>Meaning</source>
+            <translation>Значение</translation>
+        </message>
+        <message>
+            <source>Next run</source>
+            <translation>Следующий запуск</translation>
+        </message>
+        <message>
+            <source>Add Job</source>
+            <translation>Добавить задание</translation>
+        </message>
+        <message>
+            <source>Remove Job</source>
+            <translation>Удалить задание</translation>
+        </message>
+        <message>
+            <source>Save Crontab</source>
+            <translation>Сохранить crontab</translation>
+        </message>
+        <message>
+            <source>crontab</source>
+            <translation>crontab</translation>
+        </message>
+        <message>
+            <source>Open Unit File…</source>
+            <translation>Открыть файл юнита…</translation>
+        </message>
+        <message>
+            <source>Opens a timer's unit file on this computer; run systemctl daemon-reload after editing it</source>
+            <translation>Открывает файл юнита таймера на этом компьютере; после правки выполните systemctl daemon-reload</translation>
+        </message>
+        <message>
+            <source>systemd timers</source>
+            <translation>Таймеры systemd</translation>
+        </message>
+        <message>
+            <source>Discard the unsaved crontab changes?</source>
+            <translation>Отменить несохранённые изменения crontab?</translation>
+        </message>
+        <message>
+            <source>Next: %1</source>
+            <translation>Следующий: %1</translation>
+        </message>
+        <message>
+            <source>Windows has no cron; use Task Scheduler. SSH hosts listed above work.</source>
+            <translation>В Windows нет cron; используйте Планировщик заданий. SSH-хосты из списка работают.</translation>
+        </message>
+        <message>
+            <source>Reading the crontab…</source>
+            <translation>Чтение crontab…</translation>
+        </message>
+        <message>
+            <source>Could not read the crontab: %1</source>
+            <translation>Не удалось прочитать crontab: %1</translation>
+        </message>
+        <message>
+            <source>exit code %1</source>
+            <translation>код выхода %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n job(s)</source>
+            <translation>
+                <numerusform>%n задание</numerusform>
+                <numerusform>%n задания</numerusform>
+                <numerusform>%n заданий</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Reading…</source>
+            <translation>Чтение…</translation>
+        </message>
+        <message>
+            <source>systemd is not available here (macOS and most containers have none).</source>
+            <translation>systemd здесь недоступен (в macOS и большинстве контейнеров его нет).</translation>
+        </message>
+        <message>
+            <source>Fix the schedule "%1" first.</source>
+            <translation>Сначала исправьте расписание «%1».</translation>
+        </message>
+        <message numerus="yes">
+            <source>Replace the crontab on %1 with these %n job(s)?</source>
+            <translation>
+                <numerusform>Заменить crontab на %1 этим %n заданием?</numerusform>
+                <numerusform>Заменить crontab на %1 этими %n заданиями?</numerusform>
+                <numerusform>Заменить crontab на %1 этими %n заданиями?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>crontab refused the change: %1</source>
+            <translation>crontab отклонил изменение: %1</translation>
+        </message>
+        <message>
+            <source>Saved.</source>
+            <translation>Сохранено.</translation>
+        </message>
+        <message>
+            <source>Unit files open from this computer only; on a server, edit them in a remote terminal.</source>
+            <translation>Файлы юнитов открываются только на этом компьютере; на сервере правьте их в удалённом терминале.</translation>
+        </message>
+        <message>
+            <source>Timer or service name (e.g. backup.timer)</source>
+            <translation>Имя таймера или службы (например, backup.timer)</translation>
+        </message>
+        <message>
+            <source>No unit file for %1.</source>
+            <translation>Нет файла юнита для %1.</translation>
+        </message>
+        <message>
+            <source>Scheduled Jobs</source>
+            <translation>Запланированные задания</translation>
+        </message>
+    </context>
+    <context>
         <name>CsvTableView</name>
         <message>
             <source>Filter rows</source>
@@ -4250,6 +5486,252 @@ Macros: %8</source>
         <message>
             <source>Debug adapter disconnected</source>
             <translation>Адаптер отладки отключился</translation>
+        </message>
+    </context>
+    <context>
+        <name>DbClient</name>
+        <message>
+            <source>Cancelled</source>
+            <translation>Отменено</translation>
+        </message>
+        <message>
+            <source>The mysql (or mariadb) command-line client was not found. Install MySQL or MariaDB's client tools to connect.</source>
+            <translation>Клиент командной строки mysql (или mariadb) не найден. Установите клиентские инструменты MySQL или MariaDB, чтобы подключиться.</translation>
+        </message>
+        <message>
+            <source>psql was not found. Install PostgreSQL's client tools (on macOS: brew install libpq) to connect.</source>
+            <translation>psql не найден. Установите клиентские инструменты PostgreSQL (в macOS: brew install libpq), чтобы подключиться.</translation>
+        </message>
+        <message>
+            <source>%1 could not be started: %2</source>
+            <translation>Не удалось запустить %1: %2</translation>
+        </message>
+        <message>
+            <source>%1 ended with exit code %2</source>
+            <translation>%1 завершился с кодом выхода %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>DbView</name>
+        <message>
+            <source>New Connection…</source>
+            <translation>Новое подключение…</translation>
+        </message>
+        <message>
+            <source>Edit…</source>
+            <translation>Изменить…</translation>
+        </message>
+        <message>
+            <source>Refresh</source>
+            <translation>Обновить</translation>
+        </message>
+        <message>
+            <source>Read the schema again</source>
+            <translation>Прочитать схему заново</translation>
+        </message>
+        <message>
+            <source>Double-click a table to show its rows</source>
+            <translation>Дважды щёлкните таблицу, чтобы увидеть её строки</translation>
+        </message>
+        <message>
+            <source>Ctrl+Enter runs the statement at the cursor (or the selection).</source>
+            <translation>Ctrl+Enter выполняет оператор под курсором (или выделение).</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отмена</translation>
+        </message>
+        <message>
+            <source>Run (Ctrl+Enter)</source>
+            <translation>Выполнить (Ctrl+Enter)</translation>
+        </message>
+        <message>
+            <source>Save Changes</source>
+            <translation>Сохранить изменения</translation>
+        </message>
+        <message>
+            <source>Revert</source>
+            <translation>Вернуть</translation>
+        </message>
+        <message>
+            <source>Export CSV…</source>
+            <translation>Экспорт в CSV…</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Копировать</translation>
+        </message>
+        <message>
+            <source>Set to NULL</source>
+            <translation>Установить NULL</translation>
+        </message>
+        <message>
+            <source>Add a connection to a PostgreSQL or MySQL / MariaDB server with New Connection…</source>
+            <translation>Добавьте подключение к серверу PostgreSQL или MySQL / MariaDB кнопкой «Новое подключение…»</translation>
+        </message>
+        <message>
+            <source>Database: %1</source>
+            <translation>База данных: %1</translation>
+        </message>
+        <message>
+            <source>Database</source>
+            <translation>База данных</translation>
+        </message>
+        <message>
+            <source>New Database Connection</source>
+            <translation>Новое подключение к базе данных</translation>
+        </message>
+        <message>
+            <source>Edit Database Connection</source>
+            <translation>Изменить подключение к базе данных</translation>
+        </message>
+        <message>
+            <source>localhost</source>
+            <translation>localhost</translation>
+        </message>
+        <message>
+            <source>Default</source>
+            <translation>По умолчанию</translation>
+        </message>
+        <message>
+            <source>Saved in the %1 (type to change)</source>
+            <translation>Сохранён в %1 (введите, чтобы изменить)</translation>
+        </message>
+        <message>
+            <source>Saved in the %1</source>
+            <translation>Хранится в %1</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>Тип</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Имя</translation>
+        </message>
+        <message>
+            <source>Host</source>
+            <translation>Хост</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>Порт</translation>
+        </message>
+        <message>
+            <source>User</source>
+            <translation>Пользователь</translation>
+        </message>
+        <message>
+            <source>Password</source>
+            <translation>Пароль</translation>
+        </message>
+        <message>
+            <source>Its command-line client (psql or mysql) was not found; install it to connect.</source>
+            <translation>Клиент командной строки (psql или mysql) не найден; установите его, чтобы подключиться.</translation>
+        </message>
+        <message>
+            <source>Connects with %1</source>
+            <translation>Подключение через %1</translation>
+        </message>
+        <message>
+            <source>Delete Connection</source>
+            <translation>Удалить подключение</translation>
+        </message>
+        <message>
+            <source>Delete the connection %1? Its saved password is removed too.</source>
+            <translation>Удалить подключение %1? Сохранённый пароль тоже будет удалён.</translation>
+        </message>
+        <message>
+            <source>Could not save the password in the %1.</source>
+            <translation>Не удалось сохранить пароль в %1.</translation>
+        </message>
+        <message>
+            <source>Could not save the connections.</source>
+            <translation>Не удалось сохранить подключения.</translation>
+        </message>
+        <message>
+            <source>Connecting to %1…</source>
+            <translation>Подключение к %1…</translation>
+        </message>
+        <message numerus="yes">
+            <source>Connected to %1: %n table(s)</source>
+            <translation>
+                <numerusform>Подключено к %1: %n таблица</numerusform>
+                <numerusform>Подключено к %1: %n таблицы</numerusform>
+                <numerusform>Подключено к %1: %n таблиц</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Unsaved Changes</source>
+            <translation>Несохранённые изменения</translation>
+        </message>
+        <message numerus="yes">
+            <source>Discard the %n changed cell(s)?</source>
+            <translation>
+                <numerusform>Отменить изменения в %n ячейке?</numerusform>
+                <numerusform>Отменить изменения в %n ячейках?</numerusform>
+                <numerusform>Отменить изменения в %n ячейках?</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Running…</source>
+            <translation>Выполняется…</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n row(s)</source>
+            <translation>
+                <numerusform>%n строка</numerusform>
+                <numerusform>%n строки</numerusform>
+                <numerusform>%n строк</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>only the first %1 rows are shown</source>
+            <translation>показаны только первые %1 строк</translation>
+        </message>
+        <message>
+            <source>double-click a cell to edit it</source>
+            <translation>дважды щёлкните ячейку, чтобы изменить её</translation>
+        </message>
+        <message>
+            <source>read-only: the table has no primary key</source>
+            <translation>только чтение: у таблицы нет первичного ключа</translation>
+        </message>
+        <message>
+            <source>Saving…</source>
+            <translation>Сохранение…</translation>
+        </message>
+        <message>
+            <source>Nothing was saved: %1</source>
+            <translation>Ничего не сохранено: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved %n row(s)</source>
+            <translation>
+                <numerusform>Сохранена %n строка</numerusform>
+                <numerusform>Сохранено %n строки</numerusform>
+                <numerusform>Сохранено %n строк</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Export CSV</source>
+            <translation>Экспорт в CSV</translation>
+        </message>
+        <message>
+            <source>CSV files (*.csv)</source>
+            <translation>Файлы CSV (*.csv)</translation>
+        </message>
+        <message>
+            <source>Could not write %1</source>
+            <translation>Не удалось записать %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Exported %n row(s) to %1</source>
+            <translation>
+                <numerusform>%n строка экспортирована в %1</numerusform>
+                <numerusform>%n строки экспортированы в %1</numerusform>
+                <numerusform>%n строк экспортировано в %1</numerusform>
+            </translation>
         </message>
     </context>
     <context>
@@ -4503,6 +5985,13 @@ Macros: %8</source>
         </message>
     </context>
     <context>
+        <name>Decompiler</name>
+        <message>
+            <source>Not applied (%1): %2</source>
+            <translation>Не применено (%1): %2</translation>
+        </message>
+    </context>
+    <context>
         <name>DependencyReport</name>
         <message>
             <source>Critical</source>
@@ -4634,6 +6123,21 @@ Macros: %8</source>
         </message>
     </context>
     <context>
+        <name>DevContainer</name>
+        <message>
+            <source>%1 is not valid JSON: %2</source>
+            <translation>%1 — недопустимый JSON: %2</translation>
+        </message>
+        <message>
+            <source>Dev containers that use Docker Compose (dockerComposeFile) are not supported yet.</source>
+            <translation>Dev-контейнеры с Docker Compose (dockerComposeFile) пока не поддерживаются.</translation>
+        </message>
+        <message>
+            <source>%1 names neither an image nor a Dockerfile.</source>
+            <translation>В %1 не указан ни образ, ни Dockerfile.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiffView</name>
         <message>
             <source>Previous Change (Shift+F7)</source>
@@ -4648,6 +6152,10 @@ Macros: %8</source>
             <translation>Открыть файл</translation>
         </message>
         <message>
+            <source>Revert This Change</source>
+            <translation>Откатить это изменение</translation>
+        </message>
+        <message>
             <source>Ignore Whitespace Changes</source>
             <translation>Игнорировать изменения пробелов</translation>
         </message>
@@ -4658,6 +6166,152 @@ Macros: %8</source>
         <message>
             <source>%1 change(s)  +%2 −%3</source>
             <translation>Изменений: %1  +%2 −%3</translation>
+        </message>
+    </context>
+    <context>
+        <name>Docker</name>
+        <message>
+            <source>The docker command was not found. Install Docker Desktop, OrbStack, Colima or the Docker CLI.</source>
+            <translation>Команда docker не найдена. Установите Docker Desktop, OrbStack, Colima или Docker CLI.</translation>
+        </message>
+    </context>
+    <context>
+        <name>DockerView</name>
+        <message>
+            <source>Refresh</source>
+            <translation>Обновить</translation>
+        </message>
+        <message>
+            <source>Compose Up</source>
+            <translation>Compose up</translation>
+        </message>
+        <message>
+            <source>Compose Down</source>
+            <translation>Compose down</translation>
+        </message>
+        <message>
+            <source>No compose.yaml or docker-compose.yml in the workspace folder</source>
+            <translation>В папке рабочей области нет compose.yaml или docker-compose.yml</translation>
+        </message>
+        <message>
+            <source>docker compose with %1</source>
+            <translation>docker compose с %1</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Начало</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Стоп</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Перезапустить</translation>
+        </message>
+        <message>
+            <source>Logs</source>
+            <translation>Журналы</translation>
+        </message>
+        <message>
+            <source>Follow the container's log in a terminal</source>
+            <translation>Следить за журналом контейнера в терминале</translation>
+        </message>
+        <message>
+            <source>Shell</source>
+            <translation>Оболочка</translation>
+        </message>
+        <message>
+            <source>Open a shell inside the container in a terminal</source>
+            <translation>Открыть оболочку внутри контейнера в терминале</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Убрать</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Имя</translation>
+        </message>
+        <message>
+            <source>Image</source>
+            <translation>Изображение</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Состояние</translation>
+        </message>
+        <message>
+            <source>Ports</source>
+            <translation>Порты</translation>
+        </message>
+        <message>
+            <source>Containers</source>
+            <translation>Контейнеры</translation>
+        </message>
+        <message>
+            <source>ID</source>
+            <translation>ID</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Размер</translation>
+        </message>
+        <message>
+            <source>Created</source>
+            <translation>Создан</translation>
+        </message>
+        <message>
+            <source>Images</source>
+            <translation>Образы</translation>
+        </message>
+        <message>
+            <source>Logs: %1</source>
+            <translation>Журналы: %1</translation>
+        </message>
+        <message>
+            <source>Shell: %1</source>
+            <translation>Оболочка: %1</translation>
+        </message>
+        <message>
+            <source>The docker command was not found. Install Docker Desktop, OrbStack, Colima or the Docker CLI.</source>
+            <translation>Команда docker не найдена. Установите Docker Desktop, OrbStack, Colima или Docker CLI.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n container(s), %1 running</source>
+            <translation>
+                <numerusform>%n контейнер, запущено: %1</numerusform>
+                <numerusform>%n контейнера, запущено: %1</numerusform>
+                <numerusform>%n контейнеров, запущено: %1</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Remove %1? Running containers are stopped first; their data outside volumes is lost.</source>
+            <translation>Удалить %1? Запущенные контейнеры сначала будут остановлены; данные вне томов будут потеряны.</translation>
+        </message>
+        <message>
+            <source>Remove %1? Their data outside volumes is lost.</source>
+            <translation>Удалить %1? Данные вне томов будут потеряны.</translation>
+        </message>
+        <message>
+            <source>Remove Containers</source>
+            <translation>Удалить контейнеры</translation>
+        </message>
+        <message>
+            <source>docker %1 %2…</source>
+            <translation>docker %1 %2…</translation>
+        </message>
+        <message>
+            <source>Remove Images</source>
+            <translation>Удалить образы</translation>
+        </message>
+        <message>
+            <source>Remove the images %1?</source>
+            <translation>Удалить образы %1?</translation>
+        </message>
+        <message>
+            <source>Docker</source>
+            <translation>Docker</translation>
         </message>
     </context>
     <context>
@@ -5640,6 +7294,85 @@ Macros: %8</source>
         </message>
     </context>
     <context>
+        <name>Emulator</name>
+        <message>
+            <source>reading %1: no memory there</source>
+            <translation>чтение %1: там нет памяти</translation>
+        </message>
+        <message>
+            <source>writing %1: no memory there</source>
+            <translation>запись %1: там нет памяти</translation>
+        </message>
+        <message>
+            <source>register %1 isn't emulated</source>
+            <translation>регистр %1 не эмулируется</translation>
+        </message>
+        <message>
+            <source>%1 isn't emulated</source>
+            <translation>%1 не эмулируется</translation>
+        </message>
+        <message>
+            <source>skipped %1 (returns 0)</source>
+            <translation>%1 пропущена (возвращает 0)</translation>
+        </message>
+        <message>
+            <source>operand not understood</source>
+            <translation>непонятный операнд</translation>
+        </message>
+        <message>
+            <source>division by zero</source>
+            <translation>деление на ноль</translation>
+        </message>
+        <message>
+            <source>128-bit division isn't emulated</source>
+            <translation>128-битное деление не эмулируется</translation>
+        </message>
+        <message>
+            <source>a string instruction over %1 bytes</source>
+            <translation>строковая инструкция больше %1 байт</translation>
+        </message>
+        <message numerus="yes">
+            <source>… %n more write(s)</source>
+            <translation>
+                <numerusform>… ещё %n запись</numerusform>
+                <numerusform>… ещё %n записи</numerusform>
+                <numerusform>… ещё %n записей</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>%1: the program would leave its own code here</source>
+            <translation>%1: здесь программа выходит за пределы своего кода</translation>
+        </message>
+        <message>
+            <source>system register read as %1</source>
+            <translation>системный регистр прочитан как %1</translation>
+        </message>
+        <message>
+            <source>The function returned.</source>
+            <translation>Функция вернула управление.</translation>
+        </message>
+        <message>
+            <source>Emulation needs x86-64 or ARM64 code.</source>
+            <translation>Для эмуляции нужен код x86-64 или ARM64.</translation>
+        </message>
+        <message>
+            <source>%1: not an instruction</source>
+            <translation>%1: это не инструкция</translation>
+        </message>
+        <message>
+            <source>%1: no code there</source>
+            <translation>%1: здесь нет кода</translation>
+        </message>
+        <message>
+            <source>returned %1</source>
+            <translation>вернула %1</translation>
+        </message>
+        <message>
+            <source>RYTE was built without the disassembler.</source>
+            <translation>RYTE собран без дизассемблера.</translation>
+        </message>
+    </context>
+    <context>
         <name>ExplorerFilter</name>
         <message>
             <source>Move Files</source>
@@ -6425,7 +8158,7 @@ Macros: %8</source>
         </message>
         <message>
             <source>%1 is not valid JSON: %2</source>
-            <translation>%1 — некорректный JSON: %2</translation>
+            <translation>%1 — недопустимый JSON: %2</translation>
         </message>
         <message>
             <source>package.json has no "engines" field, so it is not an extension.</source>
@@ -6673,24 +8406,12 @@ A program can change files and settings on this computer. Run only programs you 
             <translation>Проект RYTE</translation>
         </message>
         <message>
-            <source>RYTE UI Design</source>
-            <translation>Дизайн UI RYTE</translation>
-        </message>
-        <message>
-            <source>RYTE Flow</source>
-            <translation>Поток RYTE</translation>
-        </message>
-        <message>
             <source>Pixel Studio Picture</source>
             <translation>Изображение Pixel Studio</translation>
         </message>
         <message>
             <source>RYTE Project Pack</source>
             <translation>Пакет проекта RYTE</translation>
-        </message>
-        <message>
-            <source>RYTE Game Scene</source>
-            <translation>Игровая сцена RYTE</translation>
         </message>
         <message>
             <source>RYTE Video Project</source>
@@ -6915,234 +8636,26 @@ A program can change files and settings on this computer. Run only programs you 
         </message>
     </context>
     <context>
-        <name>FlowEditor</name>
-        <message>
-            <source>Start</source>
-            <translation>Начало</translation>
-        </message>
-        <message>
-            <source>Print</source>
-            <translation>Вывод</translation>
-        </message>
-        <message>
-            <source>Set Variable</source>
-            <translation>Задать переменную</translation>
-        </message>
-        <message>
-            <source>If</source>
-            <translation>if</translation>
-        </message>
-        <message>
-            <source>While</source>
-            <translation>Пока</translation>
-        </message>
-        <message>
-            <source>End</source>
-            <translation>Конец</translation>
-        </message>
-        <message>
-            <source>then</source>
-            <translation>то</translation>
-        </message>
-        <message>
-            <source>else</source>
-            <translation>иначе</translation>
-        </message>
-        <message>
-            <source>loop</source>
-            <translation>цикл</translation>
-        </message>
-        <message>
-            <source>done</source>
-            <translation>готово</translation>
-        </message>
-        <message>
-            <source>Add a step; drag from a dot at its bottom to the step that follows</source>
-            <translation>Добавить шаг; протяните от точки снизу к следующему шагу</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>Удалить</translation>
-        </message>
-        <message>
-            <source>Delete the selected step or arrow (Delete)</source>
-            <translation>Удалить выбранный шаг или стрелку (Delete)</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>Отменить</translation>
-        </message>
-        <message>
-            <source>Undo (Ctrl+Z)</source>
-            <translation>Отменить (Ctrl+Z)</translation>
-        </message>
-        <message>
-            <source>Redo</source>
-            <translation>Повторить</translation>
-        </message>
-        <message>
-            <source>Redo (Ctrl+Shift+Z)</source>
-            <translation>Повторить (Ctrl+Shift+Z)</translation>
-        </message>
-        <message>
-            <source>Run the program to the end or to a breakpoint (F5)</source>
-            <translation>Выполнить программу до конца или точки останова (F5)</translation>
-        </message>
-        <message>
-            <source>Step</source>
-            <translation>Шаг</translation>
-        </message>
-        <message>
-            <source>Run one step (F10)</source>
-            <translation>Выполнить один шаг (F10)</translation>
-        </message>
-        <message>
-            <source>Stop</source>
-            <translation>Стоп</translation>
-        </message>
-        <message>
-            <source>Stop and start over (Shift+F5)</source>
-            <translation>Остановить и начать заново (Shift+F5)</translation>
-        </message>
-        <message>
-            <source>Breakpoint</source>
-            <translation>Точка останова</translation>
-        </message>
-        <message>
-            <source>Stop before the selected step (F9)</source>
-            <translation>Остановиться перед выбранным шагом (F9)</translation>
-        </message>
-        <message>
-            <source>Export Python…</source>
-            <translation>Экспорт Python…</translation>
-        </message>
-        <message>
-            <source>Save the program as a Python script</source>
-            <translation>Сохранить программу как скрипт Python</translation>
-        </message>
-        <message>
-            <source>Blocks</source>
-            <translation>Блоки</translation>
-        </message>
-        <message>
-            <source>Variable</source>
-            <translation>Переменная</translation>
-        </message>
-        <message>
-            <source>Value</source>
-            <translation>Значение</translation>
-        </message>
-        <message>
-            <source>What the program prints appears here.</source>
-            <translation>Здесь появляется вывод программы.</translation>
-        </message>
-        <message>
-            <source>Run</source>
-            <translation>Запуск</translation>
-        </message>
-        <message>
-            <source>Untitled Flow</source>
-            <translation>Безымянный поток</translation>
-        </message>
-        <message>
-            <source>Select and press Delete to remove this arrow</source>
-            <translation>Выделите и нажмите Delete, чтобы удалить стрелку</translation>
-        </message>
-        <message>
-            <source>Select a step to edit it.</source>
-            <translation>Выберите шаг для правки.</translation>
-        </message>
-        <message>
-            <source>a name, like total</source>
-            <translation>имя, например total</translation>
-        </message>
-        <message>
-            <source>an expression, like x + 1 or 'Hello ' + name</source>
-            <translation>выражение, например x + 1 или 'Привет ' + name</translation>
-        </message>
-        <message>
-            <source>Condition</source>
-            <translation>Условие</translation>
-        </message>
-        <message>
-            <source>The program starts here.</source>
-            <translation>Программа начинается здесь.</translation>
-        </message>
-        <message>
-            <source>The program stops here.</source>
-            <translation>Программа заканчивается здесь.</translation>
-        </message>
-        <message>
-            <source>Expressions are Python: numbers, 'text', True/False, variables, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</source>
-            <translation>Выражения на Python: числа, 'текст', True/False, переменные, + - * / // %, == != &lt; &lt;= &gt; &gt;=, and/or/not, len() str() int() float() round() abs() min() max().</translation>
-        </message>
-        <message>
-            <source>This flow has no block shape: %1</source>
-            <translation>У этого потока нет блочной структуры: %1</translation>
-        </message>
-        <message>
-            <source>Add steps after Start to build the program.</source>
-            <translation>Добавьте шаги после «Начало», чтобы собрать программу.</translation>
-        </message>
-        <message>
-            <source>Error: %1</source>
-            <translation>Ошибка: %1</translation>
-        </message>
+        <name>FlameGraph</name>
         <message numerus="yes">
-            <source>Stopped by an error after %n step(s)</source>
+            <source>all (%n sample(s))</source>
             <translation>
-                <numerusform>Остановлено ошибкой после %n шага</numerusform>
-                <numerusform>Остановлено ошибкой после %n шагов</numerusform>
-                <numerusform>Остановлено ошибкой после %n шагов</numerusform>
-            </translation>
-        </message>
-        <message numerus="yes">
-            <source>Finished in %n step(s)</source>
-            <translation>
-                <numerusform>Завершено за %n шаг</numerusform>
-                <numerusform>Завершено за %n шага</numerusform>
-                <numerusform>Завершено за %n шагов</numerusform>
-            </translation>
-        </message>
-        <message numerus="yes">
-            <source>Paused before the highlighted step (%n step(s) so far)</source>
-            <translation>
-                <numerusform>Пауза перед выделенным шагом (выполнен %n шаг)</numerusform>
-                <numerusform>Пауза перед выделенным шагом (выполнено %n шага)</numerusform>
-                <numerusform>Пауза перед выделенным шагом (выполнено %n шагов)</numerusform>
+                <numerusform>все (%n выборка)</numerusform>
+                <numerusform>все (%n выборки)</numerusform>
+                <numerusform>все (%n выборок)</numerusform>
             </translation>
         </message>
         <message>
-            <source>Flow</source>
-            <translation>Поток</translation>
+            <source>in %1</source>
+            <translation>в %1</translation>
         </message>
         <message>
-            <source>Could not open %1: %2</source>
-            <translation>Не удалось открыть %1: %2</translation>
+            <source>Total: %1 samples (%2)</source>
+            <translation>Всего: %1 выборок (%2)</translation>
         </message>
         <message>
-            <source>Save Flow</source>
-            <translation>Сохранить поток</translation>
-        </message>
-        <message>
-            <source>RYTE Flow (*.ryflow)</source>
-            <translation>Поток RYTE (*.ryflow)</translation>
-        </message>
-        <message>
-            <source>Could not save %1: %2</source>
-            <translation>Не удалось сохранить %1: %2</translation>
-        </message>
-        <message>
-            <source>Export Python</source>
-            <translation>Экспорт Python</translation>
-        </message>
-        <message>
-            <source>This flow can't be written as Python: %1</source>
-            <translation>Этот поток нельзя записать на Python: %1</translation>
-        </message>
-        <message>
-            <source>Python script (*.py)</source>
-            <translation>Скрипт Python (*.py)</translation>
+            <source>Self: %1 samples (%2)</source>
+            <translation>Собственное: %1 выборок (%2)</translation>
         </message>
     </context>
     <context>
@@ -7409,40 +8922,9 @@ A program can change files and settings on this computer. Run only programs you 
             <source>Analysis stopped at the instruction limit</source>
             <translation>Анализ остановлен на пределе числа инструкций</translation>
         </message>
-    </context>
-    <context>
-        <name>GameRuntime</name>
         <message>
-            <source>The scene is not valid JSON</source>
-            <translation>Сцена не является корректным JSON</translation>
-        </message>
-        <message>
-            <source>The game engine runtime is missing from this build</source>
-            <translation>В этой сборке нет среды игрового движка</translation>
-        </message>
-        <message>
-            <source>This build of RYTE has no JavaScript engine (Qt QML), so games cannot run</source>
-            <translation>В этой сборке RYTE нет движка JavaScript (Qt QML), поэтому игры не запускаются</translation>
-        </message>
-        <message>
-            <source>No sound "%1"</source>
-            <translation>Нет звука «%1»</translation>
-        </message>
-        <message>
-            <source>Music "%1": %2</source>
-            <translation>Музыка «%1»: %2</translation>
-        </message>
-        <message>
-            <source>Playing music "%1"</source>
-            <translation>Играет музыка «%1»</translation>
-        </message>
-        <message>
-            <source>The saved game is larger than 1 MB and was not saved</source>
-            <translation>Сохранение больше 1 МБ и не было записано</translation>
-        </message>
-        <message>
-            <source>Could not save the game: %1</source>
-            <translation>Не удалось сохранить игру: %1</translation>
+            <source>F: library function, recognized by a signature</source>
+            <translation>F: библиотечная функция, распознана по сигнатуре</translation>
         </message>
     </context>
     <context>
@@ -8751,6 +10233,14 @@ Decimal: %3</source>
             <translation>установка…</translation>
         </message>
         <message>
+            <source>not available on %1</source>
+            <translation>недоступно на %1</translation>
+        </message>
+        <message>
+            <source>%1 is not installed on %2</source>
+            <translation>%1 не установлен на %2</translation>
+        </message>
+        <message>
             <source>Installing %1 language server…</source>
             <translation>Установка языкового сервера %1…</translation>
         </message>
@@ -8804,6 +10294,91 @@ Decimal: %3</source>
         <message>
             <source>Extensions</source>
             <translation>Расширения</translation>
+        </message>
+    </context>
+    <context>
+        <name>LoadTestView</name>
+        <message>
+            <source>Requests per second</source>
+            <translation>Запросов в секунду</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Начало</translation>
+        </message>
+        <message>
+            <source>Users send at the same time; each sends the next request when its answer arrives</source>
+            <translation>Пользователи отправляют одновременно; каждый отправляет следующий запрос, когда приходит ответ</translation>
+        </message>
+        <message>
+            <source> s</source>
+            <translation> с</translation>
+        </message>
+        <message>
+            <source>Concurrent users</source>
+            <translation>Одновременных пользователей</translation>
+        </message>
+        <message>
+            <source>Duration</source>
+            <translation>Длительность</translation>
+        </message>
+        <message>
+            <source>Headers</source>
+            <translation>Заголовки</translation>
+        </message>
+        <message>
+            <source>Body</source>
+            <translation>Тело</translation>
+        </message>
+        <message>
+            <source>Only test servers you run or have permission to test. A load test against someone else's server can look like an attack.</source>
+            <translation>Тестируйте только свои серверы или те, на тестирование которых есть разрешение. Нагрузочный тест чужого сервера может выглядеть как атака.</translation>
+        </message>
+        <message>
+            <source>Enter a full URL, with http:// or https://</source>
+            <translation>Введите полный URL с http:// или https://</translation>
+        </message>
+        <message>
+            <source>Load Test</source>
+            <translation>Нагрузочный тест</translation>
+        </message>
+        <message>
+            <source>%1 is not on this computer or your local network. Send up to %2 requests at a time to it for %3 seconds?
+
+Only do this for servers you run or may test.</source>
+            <translation>%1 не находится на этом компьютере или в локальной сети. Отправлять ему до %2 запросов одновременно в течение %3 секунд?
+
+Делайте это только для своих серверов или тех, что вам разрешено тестировать.</translation>
+        </message>
+        <message>
+            <source>Starting…</source>
+            <translation>Запуск…</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Стоп</translation>
+        </message>
+        <message>
+            <source>%1 s · %2 requests/s · %3 ms average · %4 requests · %5 errors</source>
+            <translation>%1 с · %2 запросов/с · в среднем %3 мс · %4 запросов · %5 ошибок</translation>
+        </message>
+        <message>
+            <source>no answer</source>
+            <translation>нет ответа</translation>
+        </message>
+        <message>
+            <source>%1 requests in %2 s (%3 per second), %4 errors (%5%).
+Response time: median %6 ms, 90% %7 ms, 99% %8 ms, slowest %9 ms.</source>
+            <translation>%1 запросов за %2 с (%3 в секунду), %4 ошибок (%5%).
+Время ответа: медиана %6 мс, 90% %7 мс, 99% %8 мс, самый медленный %9 мс.</translation>
+        </message>
+        <message>
+            <source>Status codes: %1</source>
+            <translation>Коды состояния: %1</translation>
+        </message>
+        <message>
+            <source>First error: %1</source>
+            <translation>Первая ошибка: %1</translation>
         </message>
     </context>
     <context>
@@ -9878,6 +11453,10 @@ It stays on this computer, readable only by your account; older parts are archiv
             <translation>Параметры</translation>
         </message>
         <message>
+            <source>Development Tools</source>
+            <translation>Инструменты разработки</translation>
+        </message>
+        <message>
             <source>Terminal</source>
             <translation>Терминал</translation>
         </message>
@@ -9922,12 +11501,136 @@ It stays on this computer, readable only by your account; older parts are archiv
             <translation>Лаунчер RYTE: настройки, темы, команды, открытые редакторы, веб (Ctrl+Alt+Shift+T)</translation>
         </message>
         <message>
+            <source>Open the folder to share first.</source>
+            <translation>Сначала откройте папку, которой хотите поделиться.</translation>
+        </message>
+        <message>
+            <source>A co-editing session is already running. Leave it first.</source>
+            <translation>Сеанс совместного редактирования уже идёт. Сначала выйдите из него.</translation>
+        </message>
+        <message>
+            <source>Host a Co-editing Session</source>
+            <translation>Создать сеанс совместного редактирования</translation>
+        </message>
+        <message>
+            <source>Your name</source>
+            <translation>Ваше имя</translation>
+        </message>
+        <message>
+            <source>Port</source>
+            <translation>Порт</translation>
+        </message>
+        <message>
+            <source>Others on your network join with this computer's address and the session code, and you let each one in. They can open and edit any file in %1 and see your cursor. The connection is not encrypted: over the internet, use an SSH tunnel or a VPN.</source>
+            <translation>Участники вашей сети подключаются по адресу этого компьютера и коду сеанса, а вы впускаете каждого. Они могут открывать и редактировать любые файлы в %1 и видят ваш курсор. Соединение не шифруется: через интернет используйте SSH-туннель или VPN.</translation>
+        </message>
+        <message>
+            <source>Start Hosting</source>
+            <translation>Начать</translation>
+        </message>
+        <message>
+            <source>Could not start hosting: %1</source>
+            <translation>Не удалось создать сеанс: %1</translation>
+        </message>
+        <message>
+            <source>Co-editing</source>
+            <translation>Совместное редактирование</translation>
+        </message>
+        <message>
+            <source>%1 (%2) wants to join and edit the files in this folder. Let them in?</source>
+            <translation>%1 (%2) хочет присоединиться и редактировать файлы в этой папке. Впустить?</translation>
+        </message>
+        <message>
+            <source>%1 joined</source>
+            <translation>%1 присоединяется</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>%1 выходит из сеанса</translation>
+        </message>
+        <message>
+            <source>Join my RYTE co-editing session: address %1:%2, code %3</source>
+            <translation>Присоединяйтесь к моему сеансу RYTE: адрес %1:%2, код %3</translation>
+        </message>
+        <message>
+            <source>Co-editing Session Started</source>
+            <translation>Сеанс совместного редактирования начат</translation>
+        </message>
+        <message>
+            <source>Address: %1
+Port: %2
+Code: %3</source>
+            <translation>Адрес: %1
+Порт: %2
+Код: %3</translation>
+        </message>
+        <message>
+            <source>Send the address and the code to the people you want to edit with (Collaborate: Join a Session…).</source>
+            <translation>Отправьте адрес и код тем, с кем хотите редактировать (Совместная работа: Присоединиться к сеансу…).</translation>
+        </message>
+        <message>
+            <source>Copy Invitation</source>
+            <translation>Копировать приглашение</translation>
+        </message>
+        <message>
+            <source>Join a Co-editing Session</source>
+            <translation>Присоединиться к сеансу совместного редактирования</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>Адрес</translation>
+        </message>
+        <message>
             <source>Code</source>
             <translation>Код</translation>
         </message>
         <message>
-            <source>Dev</source>
-            <translation>Dev</translation>
+            <source>Join</source>
+            <translation>Соединение</translation>
+        </message>
+        <message>
+            <source>The address needs a port, like 192.168.0.12:%1</source>
+            <translation>Укажите порт, например 192.168.0.12:%1</translation>
+        </message>
+        <message>
+            <source>Could not join: %1</source>
+            <translation>Не удалось присоединиться: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Joined. %n file(s) open on the host; Collaborate: Open a Shared File… opens others.</source>
+            <translation>
+                <numerusform>Вы в сеансе. У ведущего открыт %n файл; другие открывает «Совместная работа: Открыть общий файл…».</numerusform>
+                <numerusform>Вы в сеансе. У ведущего открыто %n файла; другие открывает «Совместная работа: Открыть общий файл…».</numerusform>
+                <numerusform>Вы в сеансе. У ведущего открыто %n файлов; другие открывает «Совместная работа: Открыть общий файл…».</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Open a Shared File</source>
+            <translation>Открыть общий файл</translation>
+        </message>
+        <message>
+            <source>File on the host:</source>
+            <translation>Файл на компьютере ведущего:</translation>
+        </message>
+        <message>
+            <source>Connecting to %1:%2…</source>
+            <translation>Подключение к %1:%2…</translation>
+        </message>
+        <message>
+            <source>Join a co-editing session first (Collaborate: Join a Session…).</source>
+            <translation>Сначала присоединитесь к сеансу (Совместная работа: Присоединиться к сеансу…).</translation>
+        </message>
+        <message>
+            <source>No co-editing session is running.</source>
+            <translation>Сеанс совместного редактирования не запущен.</translation>
+        </message>
+        <message>
+            <source>Stopped hosting.</source>
+            <translation>Сеанс завершён.</translation>
+        </message>
+        <message>
+            <source>Left the session. The files you had open stay as copies.</source>
+            <translation>Вы вышли из сеанса. Открытые файлы остаются как копии.</translation>
         </message>
         <message>
             <source>Designer</source>
@@ -10111,7 +11814,7 @@ It stays on this computer, readable only by your account; older parts are archiv
         </message>
         <message>
             <source>Revert File</source>
-            <translation>Вернуть файл</translation>
+            <translation>Откатить файл</translation>
         </message>
         <message>
             <source>Reverted to the saved file. Undo (Ctrl+Z) brings your changes back.</source>
@@ -10802,6 +12505,26 @@ It stays on this computer, readable only by your account; older parts are archiv
             <translation>Запустить текущий файл</translation>
         </message>
         <message>
+            <source>Profile Current Python File</source>
+            <translation>Профилировать текущий файл Python</translation>
+        </message>
+        <message>
+            <source>Profile Program…</source>
+            <translation>Профилировать программу…</translation>
+        </message>
+        <message>
+            <source>Coverage: Load Report…</source>
+            <translation>Покрытие: загрузить отчёт…</translation>
+        </message>
+        <message>
+            <source>Coverage: Run Current Python File</source>
+            <translation>Покрытие: выполнить текущий файл Python</translation>
+        </message>
+        <message>
+            <source>Coverage: Run Python Tests (pytest)</source>
+            <translation>Покрытие: выполнить тесты Python (pytest)</translation>
+        </message>
+        <message>
             <source>Package Program as App or Installer…</source>
             <translation>Упаковать программу в приложение или установщик…</translation>
         </message>
@@ -10812,6 +12535,10 @@ It stays on this computer, readable only by your account; older parts are archiv
         <message>
             <source>Java: Show Dependency Tree</source>
             <translation>Java: показать дерево зависимостей</translation>
+        </message>
+        <message>
+            <source>Developer Tools Guide</source>
+            <translation type="unfinished" />
         </message>
         <message>
             <source>Shell Command: Install 'ryte' Command in PATH</source>
@@ -10996,6 +12723,10 @@ It stays on this computer, readable only by your account; older parts are archiv
         <message>
             <source>AI features are turned off in Settings › AI.</source>
             <translation>Функции ИИ выключены в Параметры › ИИ.</translation>
+        </message>
+        <message>
+            <source>AI: Open Agent Workspace</source>
+            <translation type="unfinished" />
         </message>
         <message>
             <source>AI: Open Chat</source>
@@ -11832,6 +13563,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>preLaunchTask "%1" failed (exit code %2); debugging was not started</source>
             <translation>preLaunchTask «%1» завершилась ошибкой (код %2); отладка не запущена</translation>
+        </message>
+        <message>
+            <source>Could not send the changes to the server before running: %1</source>
+            <translation>Не удалось отправить изменения на сервер перед запуском: %1</translation>
         </message>
         <message>
             <source>Looking for Python interpreters…</source>
@@ -13438,6 +15173,38 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>Сначала откройте папку с репозиторием Git.</translation>
         </message>
         <message>
+            <source>Jupyter Notebook…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Profiler</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Code Coverage</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Dev Containers</source>
+            <translation>Dev-контейнеры</translation>
+        </message>
+        <message>
+            <source>Remote Development (SSH)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Real-time Collaboration</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reversing Emulator</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Packet Analyzer…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
             <source>T&amp;ools</source>
             <translation>&amp;Инструменты</translation>
         </message>
@@ -13448,6 +15215,46 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
         <message>
             <source>Remote Machines</source>
             <translation>Удалённые компьютеры</translation>
+        </message>
+        <message>
+            <source>Database: Open Database Client</source>
+            <translation>База данных: открыть клиент баз данных</translation>
+        </message>
+        <message>
+            <source>Docker: Open Containers and Images</source>
+            <translation>Docker: открыть контейнеры и образы</translation>
+        </message>
+        <message>
+            <source>Dev Container: Reopen in Container</source>
+            <translation>Dev Container: открыть заново в контейнере</translation>
+        </message>
+        <message>
+            <source>Dev Container: Rebuild Container</source>
+            <translation>Dev Container: пересобрать контейнер</translation>
+        </message>
+        <message>
+            <source>Dev Container: Reopen Locally</source>
+            <translation>Dev Container: открыть заново локально</translation>
+        </message>
+        <message>
+            <source>Dev Container: Open Terminal in Container</source>
+            <translation>Dev Container: открыть терминал в контейнере</translation>
+        </message>
+        <message>
+            <source>Collaborate: Host a Session…</source>
+            <translation>Совместная работа: Создать сеанс…</translation>
+        </message>
+        <message>
+            <source>Collaborate: Join a Session…</source>
+            <translation>Совместная работа: Присоединиться к сеансу…</translation>
+        </message>
+        <message>
+            <source>Collaborate: Open a Shared File…</source>
+            <translation>Совместная работа: Открыть общий файл…</translation>
+        </message>
+        <message>
+            <source>Collaborate: Leave Session</source>
+            <translation>Совместная работа: Выйти из сеанса</translation>
         </message>
         <message>
             <source>Editing</source>
@@ -15826,6 +17633,10 @@ Install %2 first (for npm: Node.js from https://nodejs.org), then run:
             <translation>Реверс: декомпилировать JAR или класс…</translation>
         </message>
         <message>
+            <source>Reverse: Emulate from Here</source>
+            <translation>Реверс: Эмулировать отсюда</translation>
+        </message>
+        <message>
             <source>HTTP Client</source>
             <translation>HTTP-клиент</translation>
         </message>
@@ -16372,6 +18183,18 @@ Resolve the conflicts and stage the files, then continue.</source>
             <translation>Удалённо: хосты SSH, SFTP и FTP…</translation>
         </message>
         <message>
+            <source>Remote: Open Remote Folder over SSH…</source>
+            <translation>Удалённо: открыть удалённую папку по SSH…</translation>
+        </message>
+        <message>
+            <source>Remote: Sync Remote Folder Now</source>
+            <translation>Удалённо: синхронизировать удалённую папку сейчас</translation>
+        </message>
+        <message>
+            <source>Remote: Open Terminal in Remote Folder</source>
+            <translation>Удалённо: открыть терминал в удалённой папке</translation>
+        </message>
+        <message>
             <source>Remote: Generate SSH Key…</source>
             <translation>Удалённо: создать SSH-ключ…</translation>
         </message>
@@ -16454,6 +18277,26 @@ Resolve the conflicts and stage the files, then continue.</source>
         <message>
             <source>Browse…</source>
             <translation>Обзор…</translation>
+        </message>
+        <message>
+            <source>Load Coverage Report</source>
+            <translation>Загрузить отчёт о покрытии</translation>
+        </message>
+        <message>
+            <source>Reports found in the workspace (newest first):</source>
+            <translation>Отчёты в рабочей области (сначала новые):</translation>
+        </message>
+        <message>
+            <source>Coverage reports (*.info *.lcov *.xml *.out);;All files (*)</source>
+            <translation>Отчёты о покрытии (*.info *.lcov *.xml *.out);;Все файлы (*)</translation>
+        </message>
+        <message>
+            <source>Open a Python file (.py) to run it with coverage.</source>
+            <translation>Откройте файл Python (.py), чтобы выполнить его с покрытием.</translation>
+        </message>
+        <message>
+            <source>Open the project folder to run its tests with coverage.</source>
+            <translation>Откройте папку проекта, чтобы выполнить тесты с покрытием.</translation>
         </message>
         <message>
             <source>Choose a File</source>
@@ -17418,14 +19261,6 @@ Max: %4</source>
             <translation>Ctrl+Alt+1</translation>
         </message>
         <message>
-            <source>Studio: Dev Studio</source>
-            <translation>Studio: Dev Studio</translation>
-        </message>
-        <message>
-            <source>Ctrl+Alt+2</source>
-            <translation>Ctrl+Alt+2</translation>
-        </message>
-        <message>
             <source>Studio: Designer Studio</source>
             <translation>Studio: Designer Studio</translation>
         </message>
@@ -17442,10 +19277,6 @@ Max: %4</source>
             <translation>Code Studio</translation>
         </message>
         <message>
-            <source>Dev Studio</source>
-            <translation>Dev Studio</translation>
-        </message>
-        <message>
             <source>Designer Studio</source>
             <translation>Designer Studio</translation>
         </message>
@@ -17458,52 +19289,8 @@ Max: %4</source>
             <translation>Показать рядом с этим:</translation>
         </message>
         <message>
-            <source>Studio: Open Dev Studio in New Window</source>
-            <translation>Студия: открыть Dev Studio в новом окне</translation>
-        </message>
-        <message>
             <source>Studio: Open Designer Studio in New Window</source>
             <translation>Студия: открыть Designer Studio в новом окне</translation>
-        </message>
-        <message>
-            <source>Dev Studio: New UI Design</source>
-            <translation>Dev Studio: новый дизайн UI</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Open UI Design…</source>
-            <translation>Dev Studio: открыть дизайн UI…</translation>
-        </message>
-        <message>
-            <source>Open UI Design</source>
-            <translation>Открыть дизайн UI</translation>
-        </message>
-        <message>
-            <source>RYTE UI (*.ryui)</source>
-            <translation>UI RYTE (*.ryui)</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Export QML…</source>
-            <translation>Dev Studio: экспорт QML…</translation>
-        </message>
-        <message>
-            <source>Open a UI design first</source>
-            <translation>Сначала откройте UI-дизайн</translation>
-        </message>
-        <message>
-            <source>Dev Studio: New Flow</source>
-            <translation>Dev Studio: новый поток</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Export Flow as Python…</source>
-            <translation>Dev Studio: экспорт потока в Python…</translation>
-        </message>
-        <message>
-            <source>Open a flow first</source>
-            <translation>Сначала откройте поток</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Export React…</source>
-            <translation>Dev Studio: экспорт React…</translation>
         </message>
         <message>
             <source>Designer Studio: New Vector Drawing</source>
@@ -17512,14 +19299,6 @@ Max: %4</source>
         <message>
             <source>Drawing</source>
             <translation>Рисунок</translation>
-        </message>
-        <message>
-            <source>Dev Studio: New Game Scene</source>
-            <translation>Dev Studio: новая игровая сцена</translation>
-        </message>
-        <message>
-            <source>Level</source>
-            <translation>Уровень</translation>
         </message>
         <message>
             <source>Designer Studio: Edit SVG in Vector Editor…</source>
@@ -17746,40 +19525,8 @@ Max: %4</source>
             <translation>Видео и звук (*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.mp3 *.wav *.m4a)</translation>
         </message>
         <message>
-            <source>Dev Studio: New Game Scene…</source>
-            <translation>Dev Studio: новая игровая сцена…</translation>
-        </message>
-        <message>
-            <source>New Game Scene</source>
-            <translation>Новая игровая сцена</translation>
-        </message>
-        <message>
-            <source>Level.ryscene</source>
-            <translation>Уровень.ryscene</translation>
-        </message>
-        <message>
-            <source>RYTE game scene (*.ryscene)</source>
-            <translation>Игровая сцена RYTE (*.ryscene)</translation>
-        </message>
-        <message>
             <source>Studio: Run Extension Tool…</source>
             <translation>Студия: запустить инструмент расширения…</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Run App</source>
-            <translation>Dev Studio: запустить приложение</translation>
-        </message>
-        <message>
-            <source>Dev Studio: App Window Settings…</source>
-            <translation>Dev Studio: настройки окна приложения…</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Edit App Script…</source>
-            <translation>Dev Studio: изменить скрипт приложения…</translation>
-        </message>
-        <message>
-            <source>Dev Studio: Edit Click Script of the Selection…</source>
-            <translation>Dev Studio: изменить скрипт щелчка выделенного…</translation>
         </message>
         <message>
             <source>The active editor is not a Studio editor</source>
@@ -17866,24 +19613,322 @@ Max: %4</source>
             <translation>Справка по командам</translation>
         </message>
         <message>
-            <source>binary</source>
-            <translation>двоичный</translation>
-        </message>
-        <message>
-            <source>No changes</source>
-            <translation>Нет изменений</translation>
-        </message>
-        <message>
-            <source>Switch Branch…</source>
-            <translation>Переключить ветку…</translation>
-        </message>
-        <message>
             <source>%1 isn't in the open workspace.</source>
             <translation>%1 нет в открытой рабочей области.</translation>
         </message>
         <message>
             <source>Workspace: Log Center</source>
             <translation>Рабочая область: Log Center</translation>
+        </message>
+        <message>
+            <source>Reverse: Cross-References</source>
+            <translation>Реверс: перекрёстные ссылки</translation>
+        </message>
+        <message>
+            <source>Reverse: Rename</source>
+            <translation>Реверс: переименовать</translation>
+        </message>
+        <message>
+            <source>Reverse: Comment</source>
+            <translation>Реверс: комментарий</translation>
+        </message>
+        <message>
+            <source>Reverse: Function Prototype</source>
+            <translation>Реверс: прототип функции</translation>
+        </message>
+        <message>
+            <source>Reverse: Types</source>
+            <translation>Реверс: типы</translation>
+        </message>
+        <message>
+            <source>Reverse: Decompile</source>
+            <translation>Реверс: декомпилировать</translation>
+        </message>
+        <message>
+            <source>Open a binary for reversing first (Reverse: Open for Reversing…)</source>
+            <translation>Сначала откройте двоичный файл для реверса (Реверс: открыть для реверса…)</translation>
+        </message>
+        <message>
+            <source>Reverse: Make Signatures from This Binary</source>
+            <translation>Реверс: создать сигнатуры из этого файла</translation>
+        </message>
+        <message>
+            <source>Reverse: Patch Bytes</source>
+            <translation>Реверс: пропатчить байты</translation>
+        </message>
+        <message>
+            <source>Reverse: Fill with NOPs</source>
+            <translation>Реверс: заполнить NOP</translation>
+        </message>
+        <message>
+            <source>Reverse: Invert Condition</source>
+            <translation>Реверс: инвертировать условие</translation>
+        </message>
+        <message>
+            <source>Reverse: Revert Patch</source>
+            <translation>Реверс: отменить патч</translation>
+        </message>
+        <message>
+            <source>Reverse: Save Patched File</source>
+            <translation>Реверс: сохранить пропатченный файл</translation>
+        </message>
+        <message>
+            <source>Reverse: Compare with Another Build</source>
+            <translation>Реверс: сравнить с другой сборкой</translation>
+        </message>
+        <message>
+            <source>Reverse: Toggle Breakpoint</source>
+            <translation>Реверс: переключить точку останова</translation>
+        </message>
+        <message>
+            <source>Reverse: Debug or Continue</source>
+            <translation>Реверс: отладка или продолжить</translation>
+        </message>
+        <message>
+            <source>Reverse: Step Into Instruction</source>
+            <translation>Реверс: шаг с заходом на инструкцию</translation>
+        </message>
+        <message>
+            <source>Reverse: Step Over Instruction</source>
+            <translation>Реверс: шаг с обходом на инструкцию</translation>
+        </message>
+        <message>
+            <source>Reverse: Run to Return</source>
+            <translation>Реверс: выполнить до возврата</translation>
+        </message>
+        <message>
+            <source>Reverse: Stop Debugging</source>
+            <translation>Реверс: остановить отладку</translation>
+        </message>
+        <message>
+            <source>Open a Python file (.py) to profile it.</source>
+            <translation>Откройте файл Python (.py), чтобы профилировать его.</translation>
+        </message>
+        <message>
+            <source>No Python interpreter was found. Choose one with Python: Select Interpreter.</source>
+            <translation>Интерпретатор Python не найден. Выберите его командой Python: Select Interpreter.</translation>
+        </message>
+        <message>
+            <source>Profile: %1</source>
+            <translation>Профиль: %1</translation>
+        </message>
+        <message>
+            <source>Profile Program</source>
+            <translation>Профилировать программу</translation>
+        </message>
+        <message>
+            <source>Arguments for %1 (empty for none):</source>
+            <translation>Аргументы для %1 (пусто, если их нет):</translation>
+        </message>
+        <message>
+            <source>Remote folders need rsync and a POSIX shell, which Windows doesn't have; use WSL or the file browser in Remote: SSH, SFTP and FTP Hosts…</source>
+            <translation>Для удалённых папок нужны rsync и оболочка POSIX, которых в Windows нет; используйте WSL или файловый браузер в «Удалённо: хосты SSH, SFTP и FTP…»</translation>
+        </message>
+        <message>
+            <source>Add an SSH host first with Remote: SSH, SFTP and FTP Hosts…</source>
+            <translation>Сначала добавьте хост SSH через «Удалённо: хосты SSH, SFTP и FTP…»</translation>
+        </message>
+        <message>
+            <source>Open Remote Folder over SSH</source>
+            <translation>Открыть удалённую папку по SSH</translation>
+        </message>
+        <message>
+            <source>Host</source>
+            <translation>Хост</translation>
+        </message>
+        <message>
+            <source>A copy of the folder is kept on this computer and opened; changes are synced both ways with rsync. .git, node_modules and virtual environments stay on the server: run git in a remote terminal. rsync must be installed on the server too.</source>
+            <translation>Копия папки хранится на этом компьютере и открывается; изменения синхронизируются в обе стороны через rsync. .git, node_modules и виртуальные окружения остаются на сервере: запускайте git в удалённом терминале. На сервере тоже должен быть установлен rsync.</translation>
+        </message>
+        <message>
+            <source>Could not create the local copy in %1</source>
+            <translation>Не удалось создать локальную копию в %1</translation>
+        </message>
+        <message>
+            <source>Could not reach %1: %2
+If the server asks for a password, sign in once with Remote: SSH, SFTP and FTP Hosts… › Terminal, or use an SSH key.</source>
+            <translation>Не удалось подключиться к %1: %2
+Если сервер спрашивает пароль, войдите один раз через «Удалённо: хосты SSH, SFTP и FTP…» › Терминал или используйте ключ SSH.</translation>
+        </message>
+        <message>
+            <source>Sync with %1 failed: %2</source>
+            <translation>Синхронизация с %1 не удалась: %2</translation>
+        </message>
+        <message>
+            <source>The open folder is not a remote folder. Open one with Remote: Open Remote Folder over SSH…</source>
+            <translation>Открытая папка не удалённая. Откройте её через «Удалённо: открыть удалённую папку по SSH…»</translation>
+        </message>
+        <message numerus="yes">
+            <source>Synced with %1 (%n change(s) from the server)</source>
+            <translation>
+                <numerusform>Синхронизировано с %1 (%n изменение с сервера)</numerusform>
+                <numerusform>Синхронизировано с %1 (%n изменения с сервера)</numerusform>
+                <numerusform>Синхронизировано с %1 (%n изменений с сервера)</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Could not find the remote folder's path, so language servers run on this computer: %1</source>
+            <translation>Не удалось определить путь удалённой папки, поэтому языковые серверы работают на этом компьютере: %1</translation>
+        </message>
+        <message>
+            <source>Open a folder first.</source>
+            <translation>Сначала откройте папку.</translation>
+        </message>
+        <message>
+            <source>This folder has no .devcontainer/devcontainer.json.</source>
+            <translation>В этой папке нет .devcontainer/devcontainer.json.</translation>
+        </message>
+        <message>
+            <source>Docker was not found. Install Docker Desktop, OrbStack or Colima.</source>
+            <translation>Docker не найден. Установите Docker Desktop, OrbStack или Colima.</translation>
+        </message>
+        <message>
+            <source>Dev container: %1 (%2)</source>
+            <translation>Dev-контейнер: %1 (%2)</translation>
+        </message>
+        <message>
+            <source>Rebuilding the dev container…</source>
+            <translation>Пересборка dev-контейнера…</translation>
+        </message>
+        <message>
+            <source>Opening the folder in its dev container…</source>
+            <translation>Открытие папки в её dev-контейнере…</translation>
+        </message>
+        <message>
+            <source>%1 failed. See Output for docker's messages.</source>
+            <translation>%1: ошибка. Сообщения docker — в «Выводе».</translation>
+        </message>
+        <message>
+            <source>Reopened in the dev container. Language servers, tasks, runs and Dev Container: Open Terminal now run in it.</source>
+            <translation>Открыто заново в dev-контейнере. Языковые серверы, задачи, запуски и «Dev Container: открыть терминал в контейнере» теперь работают в нём.</translation>
+        </message>
+        <message>
+            <source>postCreateCommand failed (exit code %1); the container is open anyway.</source>
+            <translation>postCreateCommand завершилась с ошибкой (код %1); контейнер всё равно открыт.</translation>
+        </message>
+        <message>
+            <source>Starting the container</source>
+            <translation>Запуск контейнера</translation>
+        </message>
+        <message>
+            <source>Building the image</source>
+            <translation>Сборка образа</translation>
+        </message>
+        <message>
+            <source>Removing the old container</source>
+            <translation>Удаление старого контейнера</translation>
+        </message>
+        <message>
+            <source>The folder is not open in a dev container.</source>
+            <translation>Папка не открыта в dev-контейнере.</translation>
+        </message>
+        <message>
+            <source>Reopened locally. The dev container was stopped; Dev Container: Reopen in Container starts it again.</source>
+            <translation>Открыто заново локально. Dev-контейнер остановлен; «Dev Container: открыть заново в контейнере» запустит его снова.</translation>
+        </message>
+        <message>
+            <source>Run Dev Container: Reopen in Container first.</source>
+            <translation>Сначала выполните «Dev Container: открыть заново в контейнере».</translation>
+        </message>
+        <message>
+            <source>This folder's dev container is running, so its tools run in it. Dev Container: Reopen Locally switches back.</source>
+            <translation>Dev-контейнер этой папки запущен, поэтому её инструменты работают в нём. «Dev Container: открыть заново локально» вернёт всё обратно.</translation>
+        </message>
+        <message>
+            <source>API Workbench: OpenAPI, GraphQL and gRPC, with a mock server</source>
+            <translation>Рабочее место API: OpenAPI, GraphQL и gRPC с фиктивным сервером</translation>
+        </message>
+        <message>
+            <source>Code Map: classes, calls, file dependencies, complexity</source>
+            <translation>Карта кода: классы, вызовы, зависимости файлов, сложность</translation>
+        </message>
+        <message>
+            <source>Load Test</source>
+            <translation>Нагрузочный тест</translation>
+        </message>
+        <message>
+            <source>Translation Editor</source>
+            <translation>Редактор переводов</translation>
+        </message>
+        <message>
+            <source>Scheduled Jobs: cron and systemd timers</source>
+            <translation>Запланированные задания: cron и таймеры systemd</translation>
+        </message>
+        <message>
+            <source>Dependencies: licenses, updates and vulnerabilities</source>
+            <translation>Зависимости: лицензии, обновления и уязвимости</translation>
+        </message>
+        <message>
+            <source>Record the Screen as GIF or Video</source>
+            <translation>Записать экран в GIF или видео</translation>
+        </message>
+        <message>
+            <source>API: Open API Workbench</source>
+            <translation>API: Открыть рабочее место API</translation>
+        </message>
+        <message>
+            <source>Code Map: Open Code Map</source>
+            <translation>Карта кода: Открыть карту кода</translation>
+        </message>
+        <message>
+            <source>Load Test: Open Load Test</source>
+            <translation>Нагрузочный тест: Открыть нагрузочный тест</translation>
+        </message>
+        <message>
+            <source>Translations: Open Translation Editor</source>
+            <translation>Переводы: Открыть редактор переводов</translation>
+        </message>
+        <message>
+            <source>Scheduled Jobs: Open Cron and Timers</source>
+            <translation>Запланированные задания: Открыть cron и таймеры</translation>
+        </message>
+        <message>
+            <source>Dependencies: Open Dependency Report</source>
+            <translation>Зависимости: Открыть отчёт о зависимостях</translation>
+        </message>
+        <message>
+            <source>Screen: Start or Stop Recording</source>
+            <translation>Экран: Начать или остановить запись</translation>
+        </message>
+        <message>
+            <source>Save Recording</source>
+            <translation>Сохранить запись</translation>
+        </message>
+        <message>
+            <source>GIF (*.gif);;MP4 video (*.mp4)</source>
+            <translation>GIF (*.gif);;Видео MP4 (*.mp4)</translation>
+        </message>
+        <message>
+            <source>Making %1…</source>
+            <translation>Создание %1…</translation>
+        </message>
+        <message>
+            <source>Saved the recording: %1</source>
+            <translation>Запись сохранена: %1</translation>
+        </message>
+        <message>
+            <source>ffmpeg could not make the recording: %1</source>
+            <translation>ffmpeg не смог создать запись: %1</translation>
+        </message>
+        <message>
+            <source>Record RYTE's Window</source>
+            <translation>Записать окно RYTE</translation>
+        </message>
+        <message>
+            <source>Record the Editor Area</source>
+            <translation>Записать область редактора</translation>
+        </message>
+        <message numerus="yes">
+            <source>Up to %n seconds, 10 frames a second. Click the button again to stop.</source>
+            <translation>
+                <numerusform>До %n секунды, 10 кадров в секунду. Нажмите кнопку ещё раз, чтобы остановить.</numerusform>
+                <numerusform>До %n секунд, 10 кадров в секунду. Нажмите кнопку ещё раз, чтобы остановить.</numerusform>
+                <numerusform>До %n секунд, 10 кадров в секунду. Нажмите кнопку ещё раз, чтобы остановить.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Stop Recording</source>
+            <translation>Остановить запись</translation>
         </message>
     </context>
     <context>
@@ -18630,6 +20675,151 @@ Max: %4</source>
         </message>
     </context>
     <context>
+        <name>Notebook</name>
+        <message>
+            <source>Not a notebook: %1</source>
+            <translation>Это не блокнот: %1</translation>
+        </message>
+        <message>
+            <source>Only notebook format 4 is supported (this file is format %1). Open it in Jupyter and save it again to upgrade it.</source>
+            <translation>Поддерживается только формат блокнота 4 (у этого файла формат %1). Откройте его в Jupyter и сохраните снова, чтобы обновить.</translation>
+        </message>
+    </context>
+    <context>
+        <name>NotebookEditor</name>
+        <message numerus="yes">
+            <source>… %n more lines (all of them are kept in the file)</source>
+            <translation>
+                <numerusform>… ещё %n строка (все сохранены в файле)</numerusform>
+                <numerusform>… ещё %n строки (все сохранены в файле)</numerusform>
+                <numerusform>… ещё %n строк (все сохранены в файле)</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Run All</source>
+            <translation>Выполнить все</translation>
+        </message>
+        <message>
+            <source>Run every code cell from the top</source>
+            <translation>Выполнить все ячейки кода сверху вниз</translation>
+        </message>
+        <message>
+            <source>Interrupt</source>
+            <translation>Прервать</translation>
+        </message>
+        <message>
+            <source>Stop the running cell (KeyboardInterrupt) and the queued ones</source>
+            <translation>Остановить выполняемую ячейку (KeyboardInterrupt) и ожидающие</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Перезапустить</translation>
+        </message>
+        <message>
+            <source>Start a new Python process; every variable is gone</source>
+            <translation>Запустить новый процесс Python; все переменные будут потеряны</translation>
+        </message>
+        <message>
+            <source>Clear Outputs</source>
+            <translation>Очистить вывод</translation>
+        </message>
+        <message>
+            <source>Remove the outputs of every cell</source>
+            <translation>Удалить вывод всех ячеек</translation>
+        </message>
+        <message>
+            <source>Code</source>
+            <translation>Код</translation>
+        </message>
+        <message>
+            <source>Add a code cell below the current one</source>
+            <translation>Добавить ячейку кода под текущей</translation>
+        </message>
+        <message>
+            <source>Markdown</source>
+            <translation>Markdown</translation>
+        </message>
+        <message>
+            <source>Add a Markdown cell below the current one</source>
+            <translation>Добавить ячейку Markdown под текущей</translation>
+        </message>
+        <message>
+            <source>Could not read %1: %2</source>
+            <translation>Не удалось прочитать %1: %2</translation>
+        </message>
+        <message>
+            <source>This notebook is for %1. RYTE runs Python notebooks only; the cells can still be edited and saved.</source>
+            <translation>Этот блокнот для %1. RYTE выполняет только блокноты Python; ячейки можно редактировать и сохранять.</translation>
+        </message>
+        <message>
+            <source>Raw</source>
+            <translation>Без обработки</translation>
+        </message>
+        <message>
+            <source>Run cell (Shift+Enter)</source>
+            <translation>Выполнить ячейку (Shift+Enter)</translation>
+        </message>
+        <message>
+            <source>Move cell up</source>
+            <translation>Переместить ячейку вверх</translation>
+        </message>
+        <message>
+            <source>Move cell down</source>
+            <translation>Переместить ячейку вниз</translation>
+        </message>
+        <message>
+            <source>Delete cell</source>
+            <translation>Удалить ячейку</translation>
+        </message>
+        <message>
+            <source>*Empty Markdown cell. Double-click to edit.*</source>
+            <translation>*Пустая ячейка Markdown. Дважды щёлкните, чтобы изменить.*</translation>
+        </message>
+        <message>
+            <source>(%1: not shown here)</source>
+            <translation>(%1: здесь не показывается)</translation>
+        </message>
+        <message>
+            <source>Input</source>
+            <translation>Ввод</translation>
+        </message>
+        <message>
+            <source>The cell asks for input:</source>
+            <translation>Ячейка запрашивает ввод:</translation>
+        </message>
+        <message>
+            <source>Kernel not started</source>
+            <translation>Ядро не запущено</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>Работает</translation>
+        </message>
+        <message>
+            <source>Idle</source>
+            <translation>Ожидание</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>Не удалось сохранить %1: %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>NotebookKernel</name>
+        <message>
+            <source>No Python interpreter was found. Choose one with Python: Select Interpreter.</source>
+            <translation>Интерпретатор Python не найден. Выберите его командой Python: Select Interpreter.</translation>
+        </message>
+        <message>
+            <source>Python could not be started: %1</source>
+            <translation>Не удалось запустить Python: %1</translation>
+        </message>
+        <message>
+            <source>The Python process ended (exit code %1). Every variable is gone; run the cells again.</source>
+            <translation>Процесс Python завершился (код выхода %1). Все переменные потеряны; выполните ячейки снова.</translation>
+        </message>
+    </context>
+    <context>
         <name>OfficeViewer</name>
         <message>
             <source>Export…</source>
@@ -19222,6 +21412,10 @@ Max: %4</source>
             <translation>%1 выполнялся слишком долго</translation>
         </message>
         <message>
+            <source>Could not copy %1</source>
+            <translation>Не удалось скопировать %1</translation>
+        </message>
+        <message>
             <source>Could not create the link in /usr/bin</source>
             <translation>Не удалось создать ссылку в /usr/bin</translation>
         </message>
@@ -19280,6 +21474,93 @@ Max: %4</source>
         <message>
             <source>Choose the program to start inside the folder</source>
             <translation>Выберите программу для запуска внутри папки</translation>
+        </message>
+    </context>
+    <context>
+        <name>PcapView</name>
+        <message>
+            <source>No.</source>
+            <translation>№</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>Время</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>Источник</translation>
+        </message>
+        <message>
+            <source>Destination</source>
+            <translation>Назначение</translation>
+        </message>
+        <message>
+            <source>Protocol</source>
+            <translation>Протокол</translation>
+        </message>
+        <message>
+            <source>Length</source>
+            <translation>Длина</translation>
+        </message>
+        <message>
+            <source>Info</source>
+            <translation>Сведения</translation>
+        </message>
+        <message>
+            <source>Filter: tcp, dns, ip.addr==10.0.0.1, tcp.port==443, !arp, or any text</source>
+            <translation>Фильтр: tcp, dns, ip.addr==10.0.0.1, tcp.port==443, !arp или любой текст</translation>
+        </message>
+        <message>
+            <source>Follow TCP Stream</source>
+            <translation>Следовать за TCP-потоком</translation>
+        </message>
+        <message>
+            <source>The selected packet's TCP conversation as text</source>
+            <translation>TCP-диалог выбранного пакета в виде текста</translation>
+        </message>
+        <message>
+            <source>Field</source>
+            <translation>Поле</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>Значение</translation>
+        </message>
+        <message>
+            <source>The capture is larger than 1 GB.</source>
+            <translation>Захват больше 1 ГБ.</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n packet(s)</source>
+            <translation>
+                <numerusform>%n пакет</numerusform>
+                <numerusform>%n пакета</numerusform>
+                <numerusform>%n пакетов</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n shown</source>
+            <translation>
+                <numerusform>показан %n</numerusform>
+                <numerusform>показано %n</numerusform>
+                <numerusform>показано %n</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>not understood: %1</source>
+            <translation>не распознано: %1</translation>
+        </message>
+        <message>
+            <source>Select a TCP packet to follow its stream.</source>
+            <translation>Выберите TCP-пакет, чтобы следовать за его потоком.</translation>
+        </message>
+        <message>
+            <source>The stream carries no data.</source>
+            <translation>Поток не содержит данных.</translation>
+        </message>
+        <message>
+            <source>Show Only This Stream</source>
+            <translation>Показать только этот поток</translation>
         </message>
     </context>
     <context>
@@ -20482,6 +22763,120 @@ Max: %4</source>
         </message>
     </context>
     <context>
+        <name>ProfileRunner</name>
+        <message>
+            <source>/usr/bin/sample was not found.</source>
+            <translation>/usr/bin/sample не найден.</translation>
+        </message>
+        <message>
+            <source>perf was not found. Install it with your distribution's linux-tools or perf package.</source>
+            <translation>perf не найден. Установите его из пакета linux-tools или perf вашего дистрибутива.</translation>
+        </message>
+        <message>
+            <source>Profiling native programs is available on macOS and Linux; Python scripts can be profiled here.</source>
+            <translation>Профилирование нативных программ доступно в macOS и Linux; здесь можно профилировать скрипты Python.</translation>
+        </message>
+        <message>
+            <source>Could not write the sampler to a temporary folder.</source>
+            <translation>Не удалось записать сэмплер во временную папку.</translation>
+        </message>
+        <message>
+            <source>Could not make a temporary folder.</source>
+            <translation>Не удалось создать временную папку.</translation>
+        </message>
+        <message>
+            <source>Python could not be started: %1</source>
+            <translation>Не удалось запустить Python: %1</translation>
+        </message>
+        <message>
+            <source>The script ended without leaving samples (exit code %1).</source>
+            <translation>Скрипт завершился без выборок (код выхода %1).</translation>
+        </message>
+        <message>
+            <source>The program could not be started: %1</source>
+            <translation>Не удалось запустить программу: %1</translation>
+        </message>
+        <message>
+            <source>The program ended before it could be sampled.</source>
+            <translation>Программа завершилась до начала сбора выборок.</translation>
+        </message>
+        <message>
+            <source>perf could not be started: %1</source>
+            <translation>Не удалось запустить perf: %1</translation>
+        </message>
+        <message>
+            <source>No samples were taken: the program ended too quickly.</source>
+            <translation>Выборки не получены: программа завершилась слишком быстро.</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProfileView</name>
+        <message>
+            <source>Stop</source>
+            <translation>Стоп</translation>
+        </message>
+        <message>
+            <source>End the program; what was sampled until now is shown</source>
+            <translation>Завершить программу; будет показано собранное до сих пор</translation>
+        </message>
+        <message>
+            <source>Reset Zoom</source>
+            <translation>Сбросить масштаб</translation>
+        </message>
+        <message>
+            <source>Find a function</source>
+            <translation>Найти функцию</translation>
+        </message>
+        <message>
+            <source>Running…</source>
+            <translation>Выполняется…</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>Функция</translation>
+        </message>
+        <message>
+            <source>Self</source>
+            <translation>Собств.</translation>
+        </message>
+        <message>
+            <source>Self %</source>
+            <translation>Собств. %</translation>
+        </message>
+        <message>
+            <source>Total</source>
+            <translation>Всего</translation>
+        </message>
+        <message>
+            <source>Total %</source>
+            <translation>Всего %</translation>
+        </message>
+        <message>
+            <source>Location</source>
+            <translation>Расположение</translation>
+        </message>
+        <message>
+            <source>Flame Graph</source>
+            <translation>Флейм-граф</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>Функции</translation>
+        </message>
+        <message>
+            <source>Output</source>
+            <translation>Вывод</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sample(s). Click a box to zoom in, double-click to open the source.</source>
+            <translation>
+                <numerusform>%n выборка. Щёлкните блок, чтобы увеличить, дважды — чтобы открыть исходный код.</numerusform>
+                <numerusform>%n выборки. Щёлкните блок, чтобы увеличить, дважды — чтобы открыть исходный код.</numerusform>
+                <numerusform>%n выборок. Щёлкните блок, чтобы увеличить, дважды — чтобы открыть исходный код.</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
         <name>ProjectPanel</name>
         <message>
             <source>PROJECT</source>
@@ -20638,13 +23033,6 @@ Requires %1</source>
         <message>
             <source>Could not create a pseudo terminal: %1</source>
             <translation>Не удалось создать псевдотерминал: %1</translation>
-        </message>
-    </context>
-    <context>
-        <name>QFile</name>
-        <message>
-            <source>Could not copy %1</source>
-            <translation>Не удалось скопировать %1</translation>
         </message>
     </context>
     <context>
@@ -21370,6 +23758,25 @@ alice@example.com, bob@test.com
         </message>
     </context>
     <context>
+        <name>RemoteSync</name>
+        <message>
+            <source>Could not create a temporary folder.</source>
+            <translation>Не удалось создать временную папку.</translation>
+        </message>
+        <message>
+            <source>ssh could not be started: %1</source>
+            <translation>Не удалось запустить ssh: %1</translation>
+        </message>
+        <message>
+            <source>rsync ended with exit code %1</source>
+            <translation>rsync завершился с кодом выхода %1</translation>
+        </message>
+        <message>
+            <source>rsync could not be started: %1</source>
+            <translation>Не удалось запустить rsync: %1</translation>
+        </message>
+    </context>
+    <context>
         <name>ReverseView</name>
         <message>
             <source>Open…</source>
@@ -21420,10 +23827,6 @@ alice@example.com, bob@test.com
             <translation>Отладка</translation>
         </message>
         <message>
-            <source>Open the file in lldb or gdb in the terminal</source>
-            <translation>Открыть файл в lldb или gdb в терминале</translation>
-        </message>
-        <message>
             <source>Install lldb or gdb to debug binaries</source>
             <translation>Установите lldb или gdb, чтобы отлаживать двоичные файлы</translation>
         </message>
@@ -21434,10 +23837,6 @@ alice@example.com, bob@test.com
         <message>
             <source>Show the current function's bytes in the hex editor</source>
             <translation>Показать байты текущей функции в шестнадцатеричном редакторе</translation>
-        </message>
-        <message>
-            <source>Double-click a branch or call to follow it</source>
-            <translation>Дважды щёлкните переход или вызов, чтобы перейти к нему</translation>
         </message>
         <message>
             <source>Drag to move, Ctrl+wheel to zoom</source>
@@ -21520,10 +23919,6 @@ alice@example.com, bob@test.com
             <translation>Атрибуты</translation>
         </message>
         <message>
-            <source>E entry · X exported · S symbol · L leaf · T thunk · N no return · R loops</source>
-            <translation>E вход · X экспорт · S символ · L лист · T thunk · N без возврата · R циклы</translation>
-        </message>
-        <message>
             <source>FUNCTIONS · %1 · analyzing…</source>
             <translation>ФУНКЦИИ · %1 · анализ…</translation>
         </message>
@@ -21538,6 +23933,678 @@ alice@example.com, bob@test.com
         <message>
             <source>FUNCTIONS · %1</source>
             <translation>ФУНКЦИИ · %1</translation>
+        </message>
+        <message>
+            <source>   · references: %1 (X)</source>
+            <translation>   · ссылок: %1 (X)</translation>
+        </message>
+        <message>
+            <source>%1 already names %2</source>
+            <translation>%1 уже называет %2</translation>
+        </message>
+        <message>
+            <source>%1. Names and comments made now won't be saved, so the file is left as it is.</source>
+            <translation>%1. Имена и комментарии, добавленные сейчас, не сохранятся, файл останется как есть.</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>Адрес</translation>
+        </message>
+        <message>
+            <source>C prototype of %1, for example: int %1(const char *path, int flags)
+Empty lets the decompiler guess.</source>
+            <translation>C-прототип %1, например: int %1(const char *path, int flags)
+Пусто — декомпилятор угадает сам.</translation>
+        </message>
+        <message>
+            <source>C structs, enums and typedefs for the decompiler. Use them in function prototypes (Y).</source>
+            <translation>Структуры, перечисления и typedef C для декомпилятора. Используйте их в прототипах функций (Y).</translation>
+        </message>
+        <message>
+            <source>C structs, enums and typedefs the decompiler uses (Shift+F1)</source>
+            <translation>Структуры, перечисления и typedef C для декомпилятора (Shift+F1)</translation>
+        </message>
+        <message>
+            <source>Comment at %1:</source>
+            <translation>Комментарий в %1:</translation>
+        </message>
+        <message>
+            <source>Comment</source>
+            <translation>Комментарий</translation>
+        </message>
+        <message>
+            <source>Could not save the analysis database: %1</source>
+            <translation>Не удалось сохранить базу анализа: %1</translation>
+        </message>
+        <message>
+            <source>Double-click a branch or call to follow it · X references · N rename · ; comment · Y prototype</source>
+            <translation>Двойной щелчок по переходу или вызову — перейти · X ссылки · N переименовать · ; комментарий · Y прототип</translation>
+        </message>
+        <message>
+            <source>Double-click to go to the code that uses a string · X lists every reference</source>
+            <translation>Двойной щелчок — к коду, использующему строку · X — все ссылки</translation>
+        </message>
+        <message>
+            <source>Filter strings</source>
+            <translation>Фильтр строк</translation>
+        </message>
+        <message>
+            <source>Function prototype</source>
+            <translation>Прототип функции</translation>
+        </message>
+        <message>
+            <source>Function</source>
+            <translation>Функция</translation>
+        </message>
+        <message>
+            <source>Instruction</source>
+            <translation>Инструкция</translation>
+        </message>
+        <message>
+            <source>Name for %1 (empty for the default):</source>
+            <translation>Имя для %1 (пусто — по умолчанию):</translation>
+        </message>
+        <message>
+            <source>Not a prototype: %1</source>
+            <translation>Это не прототип: %1</translation>
+        </message>
+        <message>
+            <source>Not saved: %1 couldn't be read, so it is left as it is</source>
+            <translation>Не сохранено: не удалось прочитать %1, файл оставлен как есть</translation>
+        </message>
+        <message>
+            <source>Nothing found refers to %1</source>
+            <translation>Ссылок на %1 не найдено</translation>
+        </message>
+        <message>
+            <source>References to %1</source>
+            <translation>Ссылки на %1</translation>
+        </message>
+        <message>
+            <source>References: %1 · Enter or double-click goes there</source>
+            <translation>Ссылок: %1 · Enter или двойной щелчок — перейти</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Переименовать</translation>
+        </message>
+        <message>
+            <source>Still analyzing; references are ready when the function list is</source>
+            <translation>Анализ ещё идёт; ссылки будут готовы вместе со списком функций</translation>
+        </message>
+        <message>
+            <source>String</source>
+            <translation>Строка</translation>
+        </message>
+        <message>
+            <source>Strings · %1</source>
+            <translation>Строки · %1</translation>
+        </message>
+        <message>
+            <source>Strings</source>
+            <translation>Строки</translation>
+        </message>
+        <message>
+            <source>The file changed since its analysis database was saved; names and comments may point at the wrong places.</source>
+            <translation>Файл изменился после сохранения базы анализа; имена и комментарии могут указывать не туда.</translation>
+        </message>
+        <message>
+            <source>Type</source>
+            <translation>Тип</translation>
+        </message>
+        <message>
+            <source>Types</source>
+            <translation>Типы</translation>
+        </message>
+        <message>
+            <source>Types…</source>
+            <translation>Типы…</translation>
+        </message>
+        <message>
+            <source>Xrefs</source>
+            <translation>Ссылки</translation>
+        </message>
+        <message>
+            <source>call</source>
+            <translation>вызов</translation>
+        </message>
+        <message>
+            <source>data</source>
+            <translation>данные</translation>
+        </message>
+        <message>
+            <source>jump</source>
+            <translation>переход</translation>
+        </message>
+        <message>
+            <source>Calls</source>
+            <translation>Вызовы</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>Сравнить</translation>
+        </message>
+        <message>
+            <source>Run the file under the debugger here (F9); the arrow opens lldb or gdb in the terminal</source>
+            <translation>Запустить файл здесь под отладчиком (F9); стрелка открывает lldb или gdb в терминале</translation>
+        </message>
+        <message>
+            <source>Debug in the Terminal</source>
+            <translation>Отладка в терминале</translation>
+        </message>
+        <message>
+            <source>E entry · X exported · S symbol · F library · L leaf · T thunk · N no return · R loops</source>
+            <translation>E вход · X экспорт · S символ · F библиотека · L лист · T переходник · N без возврата · R циклы</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n library function(s) recognized by signatures</source>
+            <translation>
+                <numerusform>%n библиотечная функция распознана по сигнатурам</numerusform>
+                <numerusform>%n библиотечные функции распознаны по сигнатурам</numerusform>
+                <numerusform>%n библиотечных функций распознано по сигнатурам</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Cross-References (X)</source>
+            <translation>Перекрёстные ссылки (X)</translation>
+        </message>
+        <message>
+            <source>Rename (N)</source>
+            <translation>Переименовать (N)</translation>
+        </message>
+        <message>
+            <source>Comment (;)</source>
+            <translation>Комментарий (;)</translation>
+        </message>
+        <message>
+            <source>Function Prototype (Y)</source>
+            <translation>Прототип функции (Y)</translation>
+        </message>
+        <message>
+            <source>Patch Bytes…</source>
+            <translation>Пропатчить байты…</translation>
+        </message>
+        <message>
+            <source>Fill with NOPs</source>
+            <translation>Заполнить NOP</translation>
+        </message>
+        <message>
+            <source>Invert Condition</source>
+            <translation>Инвертировать условие</translation>
+        </message>
+        <message>
+            <source>Revert Patch</source>
+            <translation>Отменить патч</translation>
+        </message>
+        <message>
+            <source>Save Patched File…</source>
+            <translation>Сохранить пропатченный файл…</translation>
+        </message>
+        <message>
+            <source>Callers on the left, what it calls on the right · double-click a function to go there</source>
+            <translation>Слева — кто вызывает, справа — что вызывает · двойной щелчок по функции переходит к ней</translation>
+        </message>
+        <message>
+            <source>patched</source>
+            <translation>пропатчено</translation>
+        </message>
+        <message>
+            <source>breakpoint</source>
+            <translation>точка останова</translation>
+        </message>
+        <message numerus="yes">
+            <source>… %n more</source>
+            <translation>
+                <numerusform>… ещё %n</numerusform>
+                <numerusform>… ещё %n</numerusform>
+                <numerusform>… ещё %n</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>No callers found</source>
+            <translation>Вызывающие не найдены</translation>
+        </message>
+        <message>
+            <source>Called by %1</source>
+            <translation>Вызывают: %1</translation>
+        </message>
+        <message>
+            <source>Calls nothing</source>
+            <translation>Ничего не вызывает</translation>
+        </message>
+        <message>
+            <source>Calls %1</source>
+            <translation>Вызывает: %1</translation>
+        </message>
+        <message>
+            <source>Still analyzing; signatures can be made when the function list is ready</source>
+            <translation>Анализ ещё идёт; сигнатуры можно создать, когда список функций будет готов</translation>
+        </message>
+        <message>
+            <source>No signatures made: this binary has no named functions long enough to recognize (stripped?)</source>
+            <translation>Сигнатуры не созданы: в этом файле нет именованных функций достаточной длины (символы удалены?)</translation>
+        </message>
+        <message>
+            <source>Could not save signatures to %1: %2</source>
+            <translation>Не удалось сохранить сигнатуры в %1: %2</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved %n signature(s) to %1; %2 binaries opened from now on are matched against them</source>
+            <translation>
+                <numerusform>%n сигнатура сохранена в %1; открываемые далее файлы %2 сверяются с ней</numerusform>
+                <numerusform>%n сигнатуры сохранены в %1; открываемые далее файлы %2 сверяются с ними</numerusform>
+                <numerusform>%n сигнатур сохранено в %1; открываемые далее файлы %2 сверяются с ними</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n patch(es) not applied: the file's bytes there aren't the ones that were patched</source>
+            <translation>
+                <numerusform>%n патч не применён: байты файла там не те, что патчились</numerusform>
+                <numerusform>%n патча не применены: байты файла там не те, что патчились</numerusform>
+                <numerusform>%n патчей не применено: байты файла там не те, что патчились</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Put the cursor on an instruction in the disassembly first</source>
+            <translation>Сначала поставьте курсор на инструкцию в дизассемблере</translation>
+        </message>
+        <message numerus="yes">
+            <source>Can't patch %1: %n byte(s) from there aren't all in one section of the file</source>
+            <translation>
+                <numerusform>Нельзя пропатчить %1: %n байт оттуда не в одной секции файла</numerusform>
+                <numerusform>Нельзя пропатчить %1: %n байта оттуда не в одной секции файла</numerusform>
+                <numerusform>Нельзя пропатчить %1: %n байт оттуда не в одной секции файла</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Patch Bytes</source>
+            <translation>Пропатчить байты</translation>
+        </message>
+        <message numerus="yes">
+            <source>Bytes at %1 in hex (%2 %3).
+Fewer than the instruction's %n byte(s): the rest become NOPs.</source>
+            <translation>
+                <numerusform>Байты по адресу %1 в шестнадцатеричном виде (%2 %3).
+Если их меньше, чем %n байт инструкции, остаток станет NOP.</numerusform>
+                <numerusform>Байты по адресу %1 в шестнадцатеричном виде (%2 %3).
+Если их меньше, чем %n байта инструкции, остаток станет NOP.</numerusform>
+                <numerusform>Байты по адресу %1 в шестнадцатеричном виде (%2 %3).
+Если их меньше, чем %n байт инструкции, остаток станет NOP.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Not hex bytes (up to 64): %1</source>
+            <translation>Не шестнадцатеричные байты (до 64): %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>No NOP fills %n byte(s) on %1</source>
+            <translation>
+                <numerusform>На %1 нет NOP размером %n байт</numerusform>
+                <numerusform>На %1 нет NOP размером %n байта</numerusform>
+                <numerusform>На %1 нет NOP размером %n байт</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Can't invert %1 on %2; use Patch Bytes</source>
+            <translation>Нельзя инвертировать %1 на %2; используйте «Пропатчить байты»</translation>
+        </message>
+        <message>
+            <source>%1 isn't a conditional branch</source>
+            <translation>%1 — не условный переход</translation>
+        </message>
+        <message>
+            <source>%1 isn't patched</source>
+            <translation>%1 не пропатчен</translation>
+        </message>
+        <message>
+            <source>Nothing is patched yet (Patch Bytes, Fill with NOPs or Invert Condition on an instruction)</source>
+            <translation>Пока ничего не пропатчено («Пропатчить байты», «Заполнить NOP» или «Инвертировать условие» на инструкции)</translation>
+        </message>
+        <message>
+            <source>Save Patched File</source>
+            <translation>Сохранить пропатченный файл</translation>
+        </message>
+        <message>
+            <source>Could not save %1: %2</source>
+            <translation>Не удалось сохранить %1: %2</translation>
+        </message>
+        <message numerus="yes">
+            <source>Saved with %n patch(es): %1</source>
+            <translation>
+                <numerusform>Сохранено с %n патчем: %1</numerusform>
+                <numerusform>Сохранено с %n патчами: %1</numerusform>
+                <numerusform>Сохранено с %n патчами: %1</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source> · signed again (ad hoc) so macOS runs it</source>
+            <translation> · подписан заново (ad hoc), чтобы macOS его запускала</translation>
+        </message>
+        <message>
+            <source> · not signed again; run: codesign --force --sign - "%1"</source>
+            <translation> · не подписан заново; выполните: codesign --force --sign - "%1"</translation>
+        </message>
+        <message>
+            <source>Compare this binary with another build of it: which functions are the same, which changed, which are new.</source>
+            <translation>Сравнить этот файл с другой сборкой: какие функции совпадают, какие изменились, какие новые.</translation>
+        </message>
+        <message>
+            <source>All functions</source>
+            <translation>Все функции</translation>
+        </message>
+        <message>
+            <source>Changed</source>
+            <translation>Изменённые</translation>
+        </message>
+        <message>
+            <source>Only in this file</source>
+            <translation>Только в этом файле</translation>
+        </message>
+        <message>
+            <source>Only in the other file</source>
+            <translation>Только в другом файле</translation>
+        </message>
+        <message>
+            <source>Compare with…</source>
+            <translation>Сравнить с…</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Состояние</translation>
+        </message>
+        <message>
+            <source>Similarity</source>
+            <translation>Сходство</translation>
+        </message>
+        <message>
+            <source>This file</source>
+            <translation>Этот файл</translation>
+        </message>
+        <message>
+            <source>Other file</source>
+            <translation>Другой файл</translation>
+        </message>
+        <message>
+            <source>Matched by</source>
+            <translation>Сопоставлено по</translation>
+        </message>
+        <message>
+            <source>Double-click a changed function to see both versions side by side</source>
+            <translation>Двойной щелчок по изменённой функции показывает обе версии рядом</translation>
+        </message>
+        <message>
+            <source>Still analyzing this file; compare when the function list is ready</source>
+            <translation>Файл ещё анализируется; сравнивайте, когда список функций будет готов</translation>
+        </message>
+        <message>
+            <source>Compare with Another Build</source>
+            <translation>Сравнить с другой сборкой</translation>
+        </message>
+        <message>
+            <source>%1 is %2 %3, this file is %4 %5: compare two builds for the same CPU</source>
+            <translation>%1 — это %2 %3, а этот файл — %4 %5: сравнивайте сборки для одного процессора</translation>
+        </message>
+        <message>
+            <source>Comparing with %1…</source>
+            <translation>Сравнение с %1…</translation>
+        </message>
+        <message>
+            <source>identical</source>
+            <translation>совпадает</translation>
+        </message>
+        <message>
+            <source>changed</source>
+            <translation>изменён</translation>
+        </message>
+        <message>
+            <source>only here</source>
+            <translation>только здесь</translation>
+        </message>
+        <message>
+            <source>only there</source>
+            <translation>только там</translation>
+        </message>
+        <message>
+            <source>name</source>
+            <translation>имя</translation>
+        </message>
+        <message>
+            <source>same code</source>
+            <translation>тот же код</translation>
+        </message>
+        <message>
+            <source>calls</source>
+            <translation>вызовы</translation>
+        </message>
+        <message>
+            <source>%1 ↔ %2 · %3 changed · %4 identical · %5 only here · %6 only there</source>
+            <translation>%1 ↔ %2 · изменено: %3 · совпадает: %4 · только здесь: %5 · только там: %6</translation>
+        </message>
+        <message>
+            <source>Compare · %1</source>
+            <translation>Сравнение · %1</translation>
+        </message>
+        <message>
+            <source>Run (F9)</source>
+            <translation>Запуск (F9)</translation>
+        </message>
+        <message>
+            <source>Start, or continue to the next breakpoint</source>
+            <translation>Запустить или продолжить до следующей точки останова</translation>
+        </message>
+        <message>
+            <source>Step Into (F7)</source>
+            <translation>Шаг с заходом (F7)</translation>
+        </message>
+        <message>
+            <source>One instruction, into calls</source>
+            <translation>Одна инструкция, с заходом в вызовы</translation>
+        </message>
+        <message>
+            <source>Step Over (F8)</source>
+            <translation>Шаг с обходом (F8)</translation>
+        </message>
+        <message>
+            <source>One instruction, over calls</source>
+            <translation>Одна инструкция, вызовы целиком</translation>
+        </message>
+        <message>
+            <source>Run to Return (Ctrl+F7)</source>
+            <translation>До возврата (Ctrl+F7)</translation>
+        </message>
+        <message>
+            <source>Until the current function returns</source>
+            <translation>Пока текущая функция не вернётся</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Пауза</translation>
+        </message>
+        <message>
+            <source>Stop where the program is now</source>
+            <translation>Остановить программу там, где она сейчас</translation>
+        </message>
+        <message>
+            <source>Stop (Ctrl+F2)</source>
+            <translation>Стоп (Ctrl+F2)</translation>
+        </message>
+        <message>
+            <source>End the program</source>
+            <translation>Завершить программу</translation>
+        </message>
+        <message>
+            <source>Arguments for the program</source>
+            <translation>Аргументы программы</translation>
+        </message>
+        <message>
+            <source>Register</source>
+            <translation>Регистр</translation>
+        </message>
+        <message>
+            <source>Value</source>
+            <translation>Значение</translation>
+        </message>
+        <message>
+            <source>Double-click a value that points into the file to go there; changed values are highlighted</source>
+            <translation>Двойной щелчок по значению, указывающему в файл, переходит туда; изменённые значения выделены</translation>
+        </message>
+        <message>
+            <source>Double-click a frame to go there</source>
+            <translation>Двойной щелчок по кадру переходит к нему</translation>
+        </message>
+        <message>
+            <source>The program's output</source>
+            <translation>Вывод программы</translation>
+        </message>
+        <message>
+            <source>Continue (F9)</source>
+            <translation>Продолжить (F9)</translation>
+        </message>
+        <message>
+            <source>Not running</source>
+            <translation>Не запущено</translation>
+        </message>
+        <message>
+            <source>Starting…</source>
+            <translation>Запуск…</translation>
+        </message>
+        <message>
+            <source>Running</source>
+            <translation>Работает</translation>
+        </message>
+        <message>
+            <source>Paused</source>
+            <translation>Приостановлено</translation>
+        </message>
+        <message>
+            <source>Breakpoints not set: %1
+</source>
+            <translation>Точки останова не установлены: %1
+</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n breakpoint(s) the debugger couldn't place
+</source>
+            <translation>
+                <numerusform>%n точку останова отладчик не смог установить
+</numerusform>
+                <numerusform>%n точки останова отладчик не смог установить
+</numerusform>
+                <numerusform>%n точек останова отладчик не смог установить
+</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>no debugger: install LLVM (lldb-dap) or GDB 14 or newer</source>
+            <translation>нет отладчика: установите LLVM (lldb-dap) или GDB 14 и новее</translation>
+        </message>
+        <message>
+            <source>The program exited with code %1
+</source>
+            <translation>Программа завершилась с кодом %1
+</translation>
+        </message>
+        <message>
+            <source>The debugger failed to start: %1
+</source>
+            <translation>Не удалось запустить отладчик: %1
+</translation>
+        </message>
+        <message>
+            <source>Could not start the program: %1
+</source>
+            <translation>Не удалось запустить программу: %1
+</translation>
+        </message>
+        <message>
+            <source>Starting %1 under %2…
+</source>
+            <translation>Запуск %1 под %2…
+</translation>
+        </message>
+        <message>
+            <source>macOS asks for an administrator's permission the first time a debugger runs (or run: sudo DevToolsSecurity -enable)
+</source>
+            <translation>macOS запрашивает разрешение администратора при первом запуске отладчика (или выполните: sudo DevToolsSecurity -enable)
+</translation>
+        </message>
+        <message>
+            <source>Loaded at an offset of 0x%1 from the file's addresses
+</source>
+            <translation>Загружено со смещением 0x%1 от адресов файла
+</translation>
+        </message>
+        <message>
+            <source>0x%1 is outside this file (a library or the stack)</source>
+            <translation>0x%1 вне этого файла (библиотека или стек)</translation>
+        </message>
+        <message>
+            <source>Stop debugging first (Ctrl+F2).</source>
+            <translation>Сначала остановите отладку (Ctrl+F2).</translation>
+        </message>
+        <message>
+            <source>The emulator runs x86-64 and ARM64 code.</source>
+            <translation>Эмулятор выполняет код x86-64 и ARM64.</translation>
+        </message>
+        <message>
+            <source>Put the cursor on an instruction to start from.</source>
+            <translation>Поставьте курсор на инструкцию, с которой начать.</translation>
+        </message>
+        <message>
+            <source>an import at 0x%1</source>
+            <translation>импорт по адресу 0x%1</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Стек</translation>
+        </message>
+        <message>
+            <source>Emulating from 0x%1. Double-click a register to change it (arguments: %2), then F7 to step, F8 to step over, F9 to run to a breakpoint or the return, Ctrl+F2 to stop. Calls to imports are skipped and return 0.</source>
+            <translation>Эмуляция с 0x%1. Дважды щёлкните регистр, чтобы изменить его (аргументы: %2), затем F7 — шаг, F8 — шаг с обходом вызовов, F9 — до точки останова или возврата, Ctrl+F2 — стоп. Вызовы импортов пропускаются и возвращают 0.</translation>
+        </message>
+        <message>
+            <source>Not a number: %1 (use 0x… for hex)</source>
+            <translation>Не число: %1 (для шестнадцатеричных 0x…)</translation>
+        </message>
+        <message>
+            <source>emulating</source>
+            <translation>эмуляция</translation>
+        </message>
+        <message numerus="yes">
+            <source>… %n instruction(s)</source>
+            <translation>
+                <numerusform>… %n инструкция</numerusform>
+                <numerusform>… %n инструкции</numerusform>
+                <numerusform>… %n инструкций</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>returned</source>
+            <translation>возврат</translation>
+        </message>
+        <message numerus="yes">
+            <source>stopped after %n instruction(s); F9 runs on</source>
+            <translation>
+                <numerusform>остановлено после %n инструкции; F9 — дальше</numerusform>
+                <numerusform>остановлено после %n инструкций; F9 — дальше</numerusform>
+                <numerusform>остановлено после %n инструкций; F9 — дальше</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>can't emulate this instruction</source>
+            <translation>эту инструкцию нельзя эмулировать</translation>
+        </message>
+        <message>
+            <source>fault</source>
+            <translation>сбой</translation>
+        </message>
+        <message>
+            <source>(return from the emulation)</source>
+            <translation>(возврат из эмуляции)</translation>
+        </message>
+        <message>
+            <source>emulating · %1</source>
+            <translation>эмуляция · %1</translation>
         </message>
     </context>
     <context>
@@ -21556,1045 +24623,145 @@ alice@example.com, bob@test.com
         </message>
     </context>
     <context>
-        <name>SceneEditor</name>
+        <name>SbomView</name>
         <message>
-            <source>Games need RYTE built with Qt QML (the JavaScript engine)</source>
-            <translation>Для игр нужна сборка RYTE с Qt QML (движок JavaScript)</translation>
+            <source>Scan</source>
+            <translation>Сканировать</translation>
         </message>
         <message>
-            <source>● Playing — Esc or ■ stops</source>
-            <translation>● Игра идёт — Esc или ■ остановит</translation>
+            <source>Check Online</source>
+            <translation>Проверить онлайн</translation>
         </message>
         <message>
-            <source>Drag to move · right-drag pans · wheel zooms · ▶ plays</source>
-            <translation>Перетаскивание — перемещение · правой кнопкой — панорама · колесо — масштаб · ▶ — запуск</translation>
+            <source>Asks the package registries (npm, PyPI, crates.io, Go proxy) for licenses and newest versions, and osv.dev for known vulnerabilities. Only package names and versions are sent.</source>
+            <translation>Запрашивает у реестров пакетов (npm, PyPI, crates.io, Go proxy) лицензии и новейшие версии, а у osv.dev — известные уязвимости. Отправляются только имена и версии пакетов.</translation>
         </message>
         <message>
-            <source>Properties</source>
-            <translation>Свойства</translation>
+            <source>Export SBOM…</source>
+            <translation>Экспорт SBOM…</translation>
         </message>
         <message>
-            <source>When / do</source>
-            <translation>Когда / делать</translation>
+            <source>Save a CycloneDX 1.5 JSON software bill of materials</source>
+            <translation>Сохранить спецификацию ПО в формате CycloneDX 1.5 JSON</translation>
         </message>
         <message>
-            <source>Details</source>
-            <translation>Подробности</translation>
+            <source>Filter</source>
+            <translation>Фильтр</translation>
         </message>
         <message>
-            <source>+ Event</source>
-            <translation>+ Событие</translation>
+            <source>Package</source>
+            <translation>Пакет</translation>
         </message>
         <message>
-            <source>+ Action</source>
-            <translation>+ Действие</translation>
+            <source>Version</source>
+            <translation>Версия</translation>
         </message>
         <message>
-            <source>Delete</source>
-            <translation>Удалить</translation>
+            <source>Newest</source>
+            <translation>Новейшая</translation>
         </message>
         <message>
-            <source>Events</source>
-            <translation>События</translation>
+            <source>License</source>
+            <translation>Лицензия</translation>
         </message>
         <message>
-            <source>// JavaScript for this object:
-// function onStart(self, game) { }
-// function onUpdate(self, game, dt) { self.x += 50 * dt; }
-// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
-// function onKey(self, key, game) { }
-// function onClick(self, game) { }</source>
-            <translation>// JavaScript для этого объекта:
-// function onStart(self, game) { }
-// function onUpdate(self, game, dt) { self.x += 50 * dt; }
-// function onCollide(self, other, game) { if (other.tags.includes('enemy')) game.vars.lives--; }
-// function onKey(self, key, game) { }
-// function onClick(self, game) { }</translation>
+            <source>Vulnerabilities</source>
+            <translation>Уязвимости</translation>
         </message>
         <message>
-            <source>Script</source>
-            <translation>Скрипт</translation>
+            <source>Ecosystem</source>
+            <translation>Экосистема</translation>
         </message>
         <message>
-            <source>Delete Event</source>
-            <translation>Удалить событие</translation>
+            <source>Manifest</source>
+            <translation>Манифест</translation>
         </message>
         <message>
-            <source>Save</source>
-            <translation>Сохранить</translation>
+            <source>Open a folder first.</source>
+            <translation>Сначала откройте папку.</translation>
         </message>
         <message>
-            <source>Save (Ctrl+S)</source>
-            <translation>Сохранить (Ctrl+S)</translation>
-        </message>
-        <message>
-            <source>Export HTML5…</source>
-            <translation>Экспорт HTML5…</translation>
-        </message>
-        <message>
-            <source>A web page with the game, the engine and every asset in one file</source>
-            <translation>Веб-страница с игрой, движком и всеми ресурсами в одном файле</translation>
-        </message>
-        <message>
-            <source>Run the game here (F5); Esc stops</source>
-            <translation>Запустить игру здесь (F5); Esc — стоп</translation>
-        </message>
-        <message>
-            <source>Play Game</source>
-            <translation>Играть</translation>
-        </message>
-        <message>
-            <source>■ Stop</source>
-            <translation>■ Стоп</translation>
-        </message>
-        <message>
-            <source>Stop and go back to editing</source>
-            <translation>Остановить и вернуться к редактированию</translation>
-        </message>
-        <message>
-            <source>Add</source>
-            <translation>Сложение</translation>
-        </message>
-        <message>
-            <source>Objects to place in the scene</source>
-            <translation>Объекты для размещения в сцене</translation>
-        </message>
-        <message>
-            <source>Empty Object</source>
-            <translation>Пустой объект</translation>
-        </message>
-        <message>
-            <source>Box</source>
-            <translation>Блок</translation>
-        </message>
-        <message>
-            <source>Ball</source>
-            <translation>Мяч</translation>
-        </message>
-        <message>
-            <source>Text</source>
-            <translation>Текст</translation>
-        </message>
-        <message>
-            <source>Sprite (picture)</source>
-            <translation>Спрайт (изображение)</translation>
-        </message>
-        <message>
-            <source>Player (platformer)</source>
-            <translation>Игрок (платформер)</translation>
-        </message>
-        <message>
-            <source>Player (top-down)</source>
-            <translation>Игрок (вид сверху)</translation>
-        </message>
-        <message>
-            <source>Platform (solid)</source>
-            <translation>Платформа (твёрдая)</translation>
-        </message>
-        <message>
-            <source>Coin (collectible)</source>
-            <translation>Монета (собираемая)</translation>
-        </message>
-        <message>
-            <source>Enemy (follows the player)</source>
-            <translation>Враг (преследует игрока)</translation>
-        </message>
-        <message>
-            <source>Score text (on screen)</source>
-            <translation>Текст счёта (на экране)</translation>
-        </message>
-        <message>
-            <source>+ Behaviour</source>
-            <translation>+ Поведение</translation>
-        </message>
-        <message>
-            <source>Ready-made movement and game rules for the selected object</source>
-            <translation>Готовые движения и игровые правила для выбранного объекта</translation>
-        </message>
-        <message>
-            <source>Assets</source>
-            <translation>Ресурсы</translation>
-        </message>
-        <message>
-            <source>Pictures and sounds the game uses (copied next to the scene)</source>
-            <translation>Изображения и звуки игры (копируются рядом со сценой)</translation>
-        </message>
-        <message>
-            <source>Import Picture…</source>
-            <translation>Импорт изображения…</translation>
-        </message>
-        <message>
-            <source>Import Sound…</source>
-            <translation>Импорт звука…</translation>
-        </message>
-        <message>
-            <source>Scene</source>
-            <translation>Сцена</translation>
-        </message>
-        <message>
-            <source>Size, gravity, variables, templates</source>
-            <translation>Размер, гравитация, переменные, шаблоны</translation>
-        </message>
-        <message>
-            <source>Scene Settings…</source>
-            <translation>Настройки сцены…</translation>
-        </message>
-        <message>
-            <source>Width</source>
-            <translation>Ширина</translation>
-        </message>
-        <message>
-            <source> px</source>
-            <translation> пкс</translation>
-        </message>
-        <message>
-            <source>Height</source>
-            <translation>Высота</translation>
-        </message>
-        <message>
-            <source>Gravity</source>
-            <translation>Гравитация</translation>
-        </message>
-        <message>
-            <source>Scene Settings</source>
-            <translation>Настройки сцены</translation>
-        </message>
-        <message>
-            <source>Background Colour…</source>
-            <translation>Цвет фона…</translation>
-        </message>
-        <message>
-            <source>Background</source>
-            <translation>Фон</translation>
-        </message>
-        <message>
-            <source>Add Variable…</source>
-            <translation>Добавить переменную…</translation>
-        </message>
-        <message>
-            <source>Add Variable</source>
-            <translation>Добавить переменную</translation>
-        </message>
-        <message>
-            <source>Name (like score, lives)</source>
-            <translation>Имя (например score, lives)</translation>
-        </message>
-        <message>
-            <source>Make Template from Selection</source>
-            <translation>Создать шаблон из выделенного</translation>
-        </message>
-        <message>
-            <source>Template</source>
-            <translation>Шаблон</translation>
-        </message>
-        <message>
-            <source>Template name (for spawning)</source>
-            <translation>Имя шаблона (для создания)</translation>
-        </message>
-        <message>
-            <source>Template "%1" made: spawners and "Create from template" can use it</source>
-            <translation>Шаблон «%1» создан: его могут использовать спавнеры и «Создать из шаблона»</translation>
-        </message>
-        <message>
-            <source>Duplicate Selection</source>
-            <translation>Дублировать выделенный фрагмент</translation>
-        </message>
-        <message>
-            <source>Duplicate</source>
-            <translation>Дублировать</translation>
-        </message>
-        <message>
-            <source>Could not open %1: %2</source>
-            <translation>Не удалось открыть %1: %2</translation>
-        </message>
-        <message>
-            <source>The scene was made by a newer RYTE</source>
-            <translation>Сцена создана в более новой версии RYTE</translation>
-        </message>
-        <message>
-            <source>This build of RYTE has no JavaScript engine (Qt QML): scenes can be edited as data but not shown or played.</source>
-            <translation>В этой сборке RYTE нет движка JavaScript (Qt QML): сцены можно править как данные, но нельзя показать или запустить.</translation>
+            <source>No package.json, requirements.txt, pyproject.toml, Cargo.toml, go.mod, vcpkg.json or CMake FetchContent found.</source>
+            <translation>Не найдены package.json, requirements.txt, pyproject.toml, Cargo.toml, go.mod, vcpkg.json или CMake FetchContent.</translation>
         </message>
         <message numerus="yes">
-            <source>%n object(s)</source>
+            <source>%n package(s). Check Online adds licenses, newest versions and vulnerabilities.</source>
             <translation>
-                <numerusform>%n объект</numerusform>
-                <numerusform>%n объекта</numerusform>
-                <numerusform>%n объектов</numerusform>
+                <numerusform>%n пакет. «Проверить онлайн» добавит лицензии, новейшие версии и уязвимости.</numerusform>
+                <numerusform>%n пакета. «Проверить онлайн» добавит лицензии, новейшие версии и уязвимости.</numerusform>
+                <numerusform>%n пакетов. «Проверить онлайн» добавит лицензии, новейшие версии и уязвимости.</numerusform>
             </translation>
         </message>
         <message>
-            <source>Object</source>
-            <translation>object</translation>
+            <source> (dev)</source>
+            <translation> (dev)</translation>
         </message>
         <message>
-            <source>Move</source>
-            <translation>Перемещение</translation>
+            <source>Double-click to read about it on osv.dev</source>
+            <translation>Дважды щёлкните, чтобы прочитать о ней на osv.dev</translation>
         </message>
         <message>
-            <source>Pick an object in the scene or the list.
-Add puts new ones in; Play Game tries it.</source>
-            <translation>Выберите объект в сцене или в списке.
-«Добавить» вставляет новые, «Играть» запускает игру.</translation>
+            <source>Asking the registries…</source>
+            <translation>Запрос к реестрам…</translation>
         </message>
         <message>
-            <source>Property</source>
-            <translation>Свойство</translation>
+            <source>osv.dev: %1</source>
+            <translation>osv.dev: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Asking the registries… %n left</source>
+            <translation>
+                <numerusform>Запрос к реестрам… осталось %n</numerusform>
+                <numerusform>Запрос к реестрам… осталось %n</numerusform>
+                <numerusform>Запрос к реестрам… осталось %n</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n package(s)</source>
+            <translation>
+                <numerusform>%n пакет</numerusform>
+                <numerusform>%n пакета</numerusform>
+                <numerusform>%n пакетов</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n with known vulnerabilities</source>
+            <translation>
+                <numerusform>%n с известными уязвимостями</numerusform>
+                <numerusform>%n с известными уязвимостями</numerusform>
+                <numerusform>%n с известными уязвимостями</numerusform>
+            </translation>
+        </message>
+        <message numerus="yes">
+            <source>%n with a newer version</source>
+            <translation>
+                <numerusform>%n с более новой версией</numerusform>
+                <numerusform>%n с более новой версией</numerusform>
+                <numerusform>%n с более новой версией</numerusform>
+            </translation>
         </message>
         <message>
-            <source>Name</source>
-            <translation>Имя</translation>
+            <source>CycloneDX JSON (*.json)</source>
+            <translation>CycloneDX JSON (*.json)</translation>
         </message>
         <message>
-            <source>X</source>
-            <translation>X</translation>
+            <source>Saved %1</source>
+            <translation>%1 сохранён</translation>
         </message>
         <message>
-            <source>Y</source>
-            <translation>Y</translation>
-        </message>
-        <message>
-            <source>Rotation</source>
-            <translation>Поворот</translation>
-        </message>
-        <message>
-            <source>Scale X</source>
-            <translation>Масштаб X</translation>
-        </message>
-        <message>
-            <source>Scale Y</source>
-            <translation>Масштаб Y</translation>
-        </message>
-        <message>
-            <source>Layer (draw order)</source>
-            <translation>Слой (порядок отрисовки)</translation>
-        </message>
-        <message>
-            <source>Visible</source>
-            <translation>Видимая</translation>
-        </message>
-        <message>
-            <source>Fixed on screen (HUD)</source>
-            <translation>Закреплён на экране (HUD)</translation>
-        </message>
-        <message>
-            <source>player, enemy…</source>
-            <translation>player, enemy…</translation>
-        </message>
-        <message>
-            <source>Tags</source>
-            <translation>Теги</translation>
-        </message>
-        <message>
-            <source>Add Component</source>
-            <translation>Добавить компонент</translation>
-        </message>
-        <message>
-            <source>Remove Component</source>
-            <translation>Удалить компонент</translation>
-        </message>
-        <message>
-            <source>Remove</source>
-            <translation>Убрать</translation>
-        </message>
-        <message>
-            <source>Remove Behaviour</source>
-            <translation>Удалить поведение</translation>
-        </message>
-        <message>
-            <source>Behaviour</source>
-            <translation>Поведение</translation>
-        </message>
-        <message>
-            <source>if %1</source>
-            <translation>если %1</translation>
-        </message>
-        <message>
-            <source>Hello</source>
-            <translation>Привет</translation>
-        </message>
-        <message>
-            <source>Sprite</source>
-            <translation>Спрайт</translation>
-        </message>
-        <message>
-            <source>Import a picture under Assets, then choose it in the sprite's Picture box</source>
-            <translation>Импортируйте изображение в «Ресурсы», затем выберите его в поле «Изображение» спрайта</translation>
-        </message>
-        <message>
-            <source>Player</source>
-            <translation>Игрок</translation>
-        </message>
-        <message>
-            <source>Platform</source>
-            <translation>Платформа</translation>
-        </message>
-        <message>
-            <source>Coin</source>
-            <translation>Монета</translation>
-        </message>
-        <message>
-            <source>Enemy</source>
-            <translation>Враг</translation>
-        </message>
-        <message>
-            <source>Score</source>
-            <translation>Счёт</translation>
-        </message>
-        <message>
-            <source>Add %1</source>
-            <translation>Добавить: %1</translation>
-        </message>
-        <message>
-            <source>Select an object first</source>
-            <translation>Сначала выберите объект</translation>
-        </message>
-        <message>
-            <source>Add Behaviour</source>
-            <translation>Добавить поведение</translation>
-        </message>
-        <message>
-            <source>New Event</source>
-            <translation>Новое событие</translation>
-        </message>
-        <message>
-            <source>Key (a, ArrowLeft, Space = " "), tag, or seconds</source>
-            <translation>Клавиша (a, ArrowLeft, пробел = " "), тег или секунды</translation>
-        </message>
-        <message>
-            <source>Optional: score &gt;= 10 &amp;&amp; self.y &gt; 300</source>
-            <translation>Необязательно: score &gt;= 10 &amp;&amp; self.y &gt; 300</translation>
-        </message>
-        <message>
-            <source>When</source>
-            <translation>when</translation>
-        </message>
-        <message>
-            <source>Which</source>
-            <translation>Какой</translation>
-        </message>
-        <message>
-            <source>Only if</source>
-            <translation>Только если</translation>
-        </message>
-        <message>
-            <source>Add Event</source>
-            <translation>Добавить событие</translation>
-        </message>
-        <message>
-            <source>Choose an event first (or add one)</source>
-            <translation>Сначала выберите событие (или добавьте)</translation>
-        </message>
-        <message>
-            <source>Add Action</source>
-            <translation>Добавить действие</translation>
-        </message>
-        <message>
-            <source>Do</source>
-            <translation>Сделать</translation>
-        </message>
-        <message>
-            <source>Import Sound</source>
-            <translation>Импорт звука</translation>
-        </message>
-        <message>
-            <source>Import Picture</source>
-            <translation>Импорт изображения</translation>
-        </message>
-        <message>
-            <source>Sounds (*.wav *.ogg *.mp3)</source>
-            <translation>Звуки (*.wav *.ogg *.mp3)</translation>
-        </message>
-        <message>
-            <source>Pictures (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</source>
-            <translation>Изображения (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</translation>
-        </message>
-        <message>
-            <source>Import</source>
-            <translation>Импорт</translation>
-        </message>
-        <message>
-            <source>Could not copy %1</source>
-            <translation>Не удалось скопировать %1</translation>
-        </message>
-        <message>
-            <source>"%1" added; sprites and sounds can use it now</source>
-            <translation>«%1» добавлен; спрайты и звуки уже могут его использовать</translation>
-        </message>
-        <message>
-            <source>Play</source>
-            <translation>Воспроизвести</translation>
-        </message>
-        <message>
-            <source>The game engine runtime is missing from this build</source>
-            <translation>В этой сборке нет среды игрового движка</translation>
-        </message>
-        <message>
-            <source>Could not read the asset %1</source>
-            <translation>Не удалось прочитать ресурс %1</translation>
-        </message>
-        <message>
-            <source>Export HTML5 Game</source>
-            <translation>Экспорт игры HTML5</translation>
-        </message>
-        <message>
-            <source>Web page (*.html)</source>
-            <translation>Веб-страница (*.html)</translation>
-        </message>
-        <message>
-            <source>Export</source>
-            <translation>Экспорт</translation>
-        </message>
-        <message>
-            <source>Exported %1: open it in any browser</source>
-            <translation>%1 экспортирован: откройте его в любом браузере</translation>
-        </message>
-        <message>
-            <source>Extension Change</source>
-            <translation>Изменение расширением</translation>
-        </message>
-        <message>
-            <source>Functions: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin and cos (degrees), atan2(y, x), distance(x1, y1, x2, y2), count("tag")</source>
-            <translation>Функции: random(a, b), randint(a, b), min, max, abs, floor, ceil, round, sqrt, clamp(v, a, b), sin и cos (в градусах), atan2(y, x), distance(x1, y1, x2, y2), count("тег")</translation>
+            <source>Dependencies</source>
+            <translation>Зависимости</translation>
         </message>
     </context>
     <context>
-        <name>SceneParts</name>
+        <name>ScreenRecorder</name>
         <message>
-            <source>Shape</source>
-            <translation>Форма</translation>
+            <source>Recording needs ffmpeg to make the GIF or video. Install it (brew install ffmpeg, winget install ffmpeg, or your package manager).</source>
+            <translation>Для записи нужен ffmpeg, чтобы создать GIF или видео. Установите его (brew install ffmpeg, winget install ffmpeg или менеджер пакетов).</translation>
         </message>
         <message>
-            <source>Type</source>
-            <translation>Тип</translation>
-        </message>
-        <message>
-            <source>Width</source>
-            <translation>Ширина</translation>
-        </message>
-        <message>
-            <source>Height</source>
-            <translation>Высота</translation>
-        </message>
-        <message>
-            <source>Radius</source>
-            <translation>Радиус</translation>
-        </message>
-        <message>
-            <source>Colour</source>
-            <translation>Цвет</translation>
-        </message>
-        <message>
-            <source>Outline</source>
-            <translation>Структура</translation>
-        </message>
-        <message>
-            <source>Corner radius</source>
-            <translation>Радиус углов</translation>
-        </message>
-        <message>
-            <source>Sprite</source>
-            <translation>Спрайт</translation>
-        </message>
-        <message>
-            <source>Picture</source>
-            <translation>Изображение</translation>
-        </message>
-        <message>
-            <source>Mirror</source>
-            <translation>Зеркало</translation>
-        </message>
-        <message>
-            <source>Sheet columns</source>
-            <translation>Столбцов в листе</translation>
-        </message>
-        <message>
-            <source>Sheet rows</source>
-            <translation>Строк в листе</translation>
-        </message>
-        <message>
-            <source>Animation fps</source>
-            <translation>Кадров анимации в секунду</translation>
-        </message>
-        <message>
-            <source>Animations</source>
-            <translation>Анимация</translation>
-        </message>
-        <message>
-            <source>idle 0-3, run 4-9@12, jump 10-12 once</source>
-            <translation>idle 0-3, run 4-9@12, jump 10-12 once</translation>
-        </message>
-        <message>
-            <source>Start animation</source>
-            <translation>Начальная анимация</translation>
-        </message>
-        <message>
-            <source>Text</source>
-            <translation>Текст</translation>
-        </message>
-        <message>
-            <source>Text ({score} shows a variable)</source>
-            <translation>Текст ({score} показывает переменную)</translation>
-        </message>
-        <message>
-            <source>Size</source>
-            <translation>Размер</translation>
-        </message>
-        <message>
-            <source>Align</source>
-            <translation>Выровнять</translation>
-        </message>
-        <message>
-            <source>Bold</source>
-            <translation>Жирный</translation>
-        </message>
-        <message>
-            <source>Physics body</source>
-            <translation>Физическое тело</translation>
-        </message>
-        <message>
-            <source>Gravity</source>
-            <translation>Гравитация</translation>
-        </message>
-        <message>
-            <source>Friction</source>
-            <translation>Трение</translation>
-        </message>
-        <message>
-            <source>Bounce</source>
-            <translation>Упругость</translation>
-        </message>
-        <message>
-            <source>Air drag</source>
-            <translation>Сопротивление воздуха</translation>
-        </message>
-        <message>
-            <source>Top speed</source>
-            <translation>Макс. скорость</translation>
-        </message>
-        <message>
-            <source>Collider</source>
-            <translation>Коллайдер</translation>
-        </message>
-        <message>
-            <source>Offset X</source>
-            <translation>Смещение X</translation>
-        </message>
-        <message>
-            <source>Offset Y</source>
-            <translation>Смещение Y</translation>
-        </message>
-        <message>
-            <source>Trigger (no push)</source>
-            <translation>Триггер (без толчка)</translation>
-        </message>
-        <message>
-            <source>Camera</source>
-            <translation>Камера</translation>
-        </message>
-        <message>
-            <source>Follow this</source>
-            <translation>Следовать за этим</translation>
-        </message>
-        <message>
-            <source>Zoom</source>
-            <translation>Масштаб</translation>
-        </message>
-        <message>
-            <source>Smoothing</source>
-            <translation>Сглаживание</translation>
-        </message>
-        <message>
-            <source>Platformer (arrows / A D, jump with ↑ or Space)</source>
-            <translation>Платформер (стрелки / A D, прыжок ↑ или пробел)</translation>
-        </message>
-        <message>
-            <source>Speed</source>
-            <translation>Скорость</translation>
-        </message>
-        <message>
-            <source>Tilemap</source>
-            <translation>Карта плиток</translation>
-        </message>
-        <message>
-            <source>Map</source>
-            <translation>Карта</translation>
-        </message>
-        <message>
-            <source>rows split by |; . or space is empty</source>
-            <translation>строки разделяются |; . или пробел — пусто</translation>
-        </message>
-        <message>
-            <source>Tile size</source>
-            <translation>Размер плитки</translation>
-        </message>
-        <message>
-            <source>Colours</source>
-            <translation>Цвета</translation>
-        </message>
-        <message>
-            <source>#:#6b4f3a =:#2e8b57</source>
-            <translation>#:#6b4f3a =:#2e8b57</translation>
-        </message>
-        <message>
-            <source>Solid tiles</source>
-            <translation>Твёрдые плитки</translation>
-        </message>
-        <message>
-            <source>characters that block, like #=</source>
-            <translation>символы-препятствия, например #=</translation>
-        </message>
-        <message>
-            <source>Particles</source>
-            <translation>Частицы</translation>
-        </message>
-        <message>
-            <source>Per second</source>
-            <translation>В секунду</translation>
-        </message>
-        <message>
-            <source>Life (seconds)</source>
-            <translation>Время жизни (секунды)</translation>
-        </message>
-        <message>
-            <source>Direction (degrees, -90 = up)</source>
-            <translation>Направление (градусы, -90 = вверх)</translation>
-        </message>
-        <message>
-            <source>Spread (degrees)</source>
-            <translation>Разброс (градусы)</translation>
-        </message>
-        <message>
-            <source>Fade out</source>
-            <translation>Исчезновение</translation>
-        </message>
-        <message>
-            <source>Emit all the time</source>
-            <translation>Испускать всё время</translation>
-        </message>
-        <message>
-            <source>Jump</source>
-            <translation>Прыжок</translation>
-        </message>
-        <message>
-            <source>Top-down movement (arrows / WASD)</source>
-            <translation>Движение сверху (стрелки / WASD)</translation>
-        </message>
-        <message>
-            <source>Turn to face</source>
-            <translation>Поворачиваться по ходу</translation>
-        </message>
-        <message>
-            <source>Follow another</source>
-            <translation>Следовать за другим</translation>
-        </message>
-        <message>
-            <source>Target name</source>
-            <translation>Имя цели</translation>
-        </message>
-        <message>
-            <source>Stop at</source>
-            <translation>Остановиться на</translation>
-        </message>
-        <message>
-            <source>Spin</source>
-            <translation>Вращение</translation>
-        </message>
-        <message>
-            <source>Degrees per second</source>
-            <translation>Градусов в секунду</translation>
-        </message>
-        <message>
-            <source>Move steadily</source>
-            <translation>Двигаться равномерно</translation>
-        </message>
-        <message>
-            <source>X speed</source>
-            <translation>Скорость X</translation>
-        </message>
-        <message>
-            <source>Y speed</source>
-            <translation>Скорость Y</translation>
-        </message>
-        <message>
-            <source>Collectible</source>
-            <translation>Собираемый предмет</translation>
-        </message>
-        <message>
-            <source>Adds</source>
-            <translation>Прибавляет</translation>
-        </message>
-        <message>
-            <source>To variable</source>
-            <translation>В переменную</translation>
-        </message>
-        <message>
-            <source>Collected by tag</source>
-            <translation>Собирает тег</translation>
-        </message>
-        <message>
-            <source>Sound</source>
-            <translation>Звук</translation>
-        </message>
-        <message>
-            <source>Hurts on touch</source>
-            <translation>Наносит урон при касании</translation>
-        </message>
-        <message>
-            <source>Takes</source>
-            <translation>Отнимает</translation>
-        </message>
-        <message>
-            <source>From variable</source>
-            <translation>Из переменной</translation>
-        </message>
-        <message>
-            <source>Hurts tag</source>
-            <translation>Наносит урон тегу</translation>
-        </message>
-        <message>
-            <source>Spawner</source>
-            <translation>Спавнер</translation>
-        </message>
-        <message>
-            <source>Template</source>
-            <translation>Шаблон</translation>
-        </message>
-        <message>
-            <source>Every (seconds)</source>
-            <translation>Каждые (секунды)</translation>
-        </message>
-        <message>
-            <source>Wrap around the screen</source>
-            <translation>Переход через край экрана</translation>
-        </message>
-        <message>
-            <source>Remove when off screen</source>
-            <translation>Удалять за экраном</translation>
-        </message>
-        <message>
-            <source>Margin</source>
-            <translation>Запас</translation>
-        </message>
-        <message>
-            <source>Blink</source>
-            <translation>Мигание</translation>
-        </message>
-        <message>
-            <source>Times per second</source>
-            <translation>Раз в секунду</translation>
-        </message>
-        <message>
-            <source>Target (empty = self, other, or a name)</source>
-            <translation>Цель (пусто = сам, other или имя)</translation>
-        </message>
-        <message>
-            <source>Set variable</source>
-            <translation>Задать переменную</translation>
-        </message>
-        <message>
-            <source>Variable</source>
-            <translation>Переменная</translation>
-        </message>
-        <message>
-            <source>Value (expression)</source>
-            <translation>Значение (выражение)</translation>
-        </message>
-        <message>
-            <source>Add to variable</source>
-            <translation>Прибавить к переменной</translation>
-        </message>
-        <message>
-            <source>Amount (expression)</source>
-            <translation>Величина (выражение)</translation>
-        </message>
-        <message>
-            <source>Move by</source>
-            <translation>Сместить на</translation>
-        </message>
-        <message>
-            <source>X</source>
-            <translation>X</translation>
-        </message>
-        <message>
-            <source>Y</source>
-            <translation>Y</translation>
-        </message>
-        <message>
-            <source>Move to</source>
-            <translation>Переместить в</translation>
-        </message>
-        <message>
-            <source>Set speed</source>
-            <translation>Задать скорость</translation>
-        </message>
-        <message>
-            <source>Push</source>
-            <translation>Push</translation>
-        </message>
-        <message>
-            <source>Rotate</source>
-            <translation>Повернуть</translation>
-        </message>
-        <message>
-            <source>Degrees</source>
-            <translation>Градусы</translation>
-        </message>
-        <message>
-            <source>Create from template</source>
-            <translation>Создать из шаблона</translation>
-        </message>
-        <message>
-            <source>Remove</source>
-            <translation>Убрать</translation>
-        </message>
-        <message>
-            <source>Show</source>
-            <translation>Показать</translation>
-        </message>
-        <message>
-            <source>Hide</source>
-            <translation>Скрыть</translation>
-        </message>
-        <message>
-            <source>Set text</source>
-            <translation>Задать текст</translation>
-        </message>
-        <message>
-            <source>Text ({score} for variables)</source>
-            <translation>Текст ({score} для переменных)</translation>
-        </message>
-        <message>
-            <source>Play music</source>
-            <translation>Включить музыку</translation>
-        </message>
-        <message>
-            <source>Volume (0-1)</source>
-            <translation>Громкость (0-1)</translation>
-        </message>
-        <message>
-            <source>Loop</source>
-            <translation>Повтор</translation>
-        </message>
-        <message>
-            <source>Stop music</source>
-            <translation>Остановить музыку</translation>
-        </message>
-        <message>
-            <source>Set music volume</source>
-            <translation>Громкость музыки</translation>
-        </message>
-        <message>
-            <source>Burst of particles</source>
-            <translation>Всплеск частиц</translation>
-        </message>
-        <message>
-            <source>How many</source>
-            <translation>Сколько</translation>
-        </message>
-        <message>
-            <source>Animate a value (tween)</source>
-            <translation>Плавно изменить значение (твин)</translation>
-        </message>
-        <message>
-            <source>Value</source>
-            <translation>Значение</translation>
-        </message>
-        <message>
-            <source>To (expression)</source>
-            <translation>До (выражение)</translation>
-        </message>
-        <message>
-            <source>Add to the current value</source>
-            <translation>Прибавить к текущему значению</translation>
-        </message>
-        <message>
-            <source>Seconds</source>
-            <translation>Секунды</translation>
-        </message>
-        <message>
-            <source>Easing</source>
-            <translation>Сглаживание</translation>
-        </message>
-        <message>
-            <source>Play animation</source>
-            <translation>Воспроизвести анимацию</translation>
-        </message>
-        <message>
-            <source>Animation name</source>
-            <translation>Имя анимации</translation>
-        </message>
-        <message>
-            <source>Play sound</source>
-            <translation>Проиграть звук</translation>
-        </message>
-        <message>
-            <source>Go to scene</source>
-            <translation>Перейти к сцене</translation>
-        </message>
-        <message>
-            <source>Scene file name</source>
-            <translation>Имя файла сцены</translation>
-        </message>
-        <message>
-            <source>Restart the scene</source>
-            <translation>Перезапустить сцену</translation>
-        </message>
-        <message>
-            <source>Log a message</source>
-            <translation>Записать сообщение</translation>
-        </message>
-        <message>
-            <source>When the game starts</source>
-            <translation>При старте игры</translation>
-        </message>
-        <message>
-            <source>Every frame</source>
-            <translation>Каждый кадр</translation>
-        </message>
-        <message>
-            <source>When a key is pressed</source>
-            <translation>При нажатии клавиши</translation>
-        </message>
-        <message>
-            <source>While a key is held</source>
-            <translation>Пока клавиша зажата</translation>
-        </message>
-        <message>
-            <source>When it touches (tag or name)</source>
-            <translation>При касании (тег или имя)</translation>
-        </message>
-        <message>
-            <source>When clicked</source>
-            <translation>При щелчке</translation>
-        </message>
-        <message>
-            <source>Every N seconds</source>
-            <translation>Каждые N секунд</translation>
-        </message>
-        <message>
-            <source>Shake the screen</source>
-            <translation>Встряхнуть экран</translation>
-        </message>
-        <message>
-            <source>Strength (pixels)</source>
-            <translation>Сила (пиксели)</translation>
-        </message>
-        <message>
-            <source>Set game speed</source>
-            <translation>Задать скорость игры</translation>
-        </message>
-        <message>
-            <source>Speed (1 = normal, 0.3 = slow motion, 0 = pause)</source>
-            <translation>Скорость (1 = обычная, 0.3 = замедление, 0 = пауза)</translation>
-        </message>
-        <message>
-            <source>Save the game (variables)</source>
-            <translation>Сохранить игру (переменные)</translation>
-        </message>
-        <message>
-            <source>Load the saved game</source>
-            <translation>Загрузить сохранённую игру</translation>
+            <source>Nothing was recorded.</source>
+            <translation>Ничего не записано.</translation>
         </message>
     </context>
     <context>
@@ -25428,6 +27595,14 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>Внешний вид</translation>
         </message>
         <message>
+            <source>Run Tools Where the Code Lives</source>
+            <translation>Запускать инструменты там, где лежит код</translation>
+        </message>
+        <message>
+            <source>In a remote folder (SSH) or a dev container, language servers, tasks and run commands start on the server or in the container, where the project's compilers and libraries are. Off runs them on this computer, on the local copy.</source>
+            <translation>В удалённой папке (SSH) или dev-контейнере языковые серверы, задачи и команды запуска стартуют на сервере или в контейнере, где находятся компиляторы и библиотеки проекта. Если выключено, они работают на этом компьютере с локальной копией.</translation>
+        </message>
+        <message>
             <source>Check Assets</source>
             <translation>Проверять ресурсы</translation>
         </message>
@@ -25532,8 +27707,8 @@ Add puts new ones in; Play Game tries it.</source>
             <translation>Студия следует за файлом</translation>
         </message>
         <message>
-            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio, and a UI design or flow to the Dev Studio. Off: everything opens in the Code Studio.</source>
-            <translation>Открытие изображения, шрифта, звука, видео, 3D-модели или чертежа переключает в Designer Studio, а UI-дизайна или потока — в Dev Studio. Выкл.: всё открывается в Code Studio.</translation>
+            <source>Opening a picture, font, sound, video, 3D model or drawing switches to the Designer Studio. Off: everything opens in the Code Studio.</source>
+            <translation>Открытие изображения, шрифта, звука, видео, 3D-модели или чертежа переключает в Designer Studio. Выкл.: всё открывается в Code Studio.</translation>
         </message>
         <message>
             <source>Opening one file while no folder is open makes the window an undefined project: only that file can be edited there, and opening or dropping other files is refused until you leave the mode (File › Leave Single-File Mode).</source>
@@ -29590,6 +31765,13 @@ Add puts new ones in; Play Game tries it.</source>
         </message>
     </context>
     <context>
+        <name>Signatures</name>
+        <message>
+            <source>not a RYTE signature file</source>
+            <translation>не файл сигнатур RYTE</translation>
+        </message>
+    </context>
+    <context>
         <name>SimpleTerminal</name>
         <message>
             <source>Stop (Ctrl+C)</source>
@@ -30796,28 +32978,8 @@ Ctrl+Enter выполняет оператор под курсором (или �
     <context>
         <name>StudioHome</name>
         <message>
-            <source>Build screens visually and draw programs as flows that run here and export to Python.</source>
-            <translation>Собирайте экраны визуально и рисуйте программы потоками, которые выполняются здесь и экспортируются в Python.</translation>
-        </message>
-        <message>
             <source>Pixel art and painting, sound and video trimming; 3D models (.obj, .stl, .ply), CAD drawings (.dxf) and documents (.docx, .hwp, .hwpx, .xlsx, .pptx) open for viewing and export.</source>
             <translation>Пиксель-арт и рисование, обрезка звука и видео; 3D-модели (.obj, .stl, .ply), чертежи CAD (.dxf) и документы (.docx, .hwp, .hwpx, .xlsx, .pptx) открываются для просмотра и экспорта.</translation>
-        </message>
-        <message>
-            <source>New UI Design</source>
-            <translation>Новый дизайн UI</translation>
-        </message>
-        <message>
-            <source>Open UI Design (.ryui)…</source>
-            <translation>Открыть дизайн UI (.ryui)…</translation>
-        </message>
-        <message>
-            <source>New Flow (visual program)</source>
-            <translation>Новый поток (визуальная программа)</translation>
-        </message>
-        <message>
-            <source>New Game Scene</source>
-            <translation>Новая игровая сцена</translation>
         </message>
         <message>
             <source>New Pixel Art</source>
@@ -30842,10 +33004,6 @@ Ctrl+Enter выполняет оператор под курсором (или �
         <message>
             <source>Trim Sound or Video…</source>
             <translation>Обрезать звук или видео…</translation>
-        </message>
-        <message>
-            <source>Dev Studio</source>
-            <translation>Dev Studio</translation>
         </message>
         <message>
             <source>Designer Studio</source>
@@ -32053,6 +34211,151 @@ Ctrl+Enter выполняет оператор под курсором (или �
         </message>
     </context>
     <context>
+        <name>TranslationEditor</name>
+        <message>
+            <source>Open…</source>
+            <translation>Открыть…</translation>
+        </message>
+        <message>
+            <source>Translation File…</source>
+            <translation>Файл перевода…</translation>
+        </message>
+        <message>
+            <source>Translations (*.json *.arb *.po *.ts)</source>
+            <translation>Переводы (*.json *.arb *.po *.ts)</translation>
+        </message>
+        <message>
+            <source>Folder of Translations…</source>
+            <translation>Папка переводов…</translation>
+        </message>
+        <message>
+            <source>Filter</source>
+            <translation>Фильтр</translation>
+        </message>
+        <message>
+            <source>Only missing</source>
+            <translation>Только недостающие</translation>
+        </message>
+        <message>
+            <source>Fill Missing with AI</source>
+            <translation>Заполнить недостающие с ИИ</translation>
+        </message>
+        <message>
+            <source>Translates up to %1 missing strings of the selected language column with the AI chat's model</source>
+            <translation>Переводит до %1 недостающих строк выбранного столбца языка с помощью модели ИИ-чата</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Сохранить</translation>
+        </message>
+        <message>
+            <source>Open a translation file (.json, .arb, .po, .ts) or the folder that holds them; the other languages next to it open too.</source>
+            <translation>Откройте файл перевода (.json, .arb, .po, .ts) или папку с ними; другие языки рядом тоже откроются.</translation>
+        </message>
+        <message>
+            <source>Translations</source>
+            <translation>Переводы</translation>
+        </message>
+        <message>
+            <source>Translations · %1</source>
+            <translation>Переводы · %1</translation>
+        </message>
+        <message>
+            <source>Discard the unsaved translations?</source>
+            <translation>Отменить несохранённые переводы?</translation>
+        </message>
+        <message>
+            <source>Could not open: %1</source>
+            <translation>Не удалось открыть: %1</translation>
+        </message>
+        <message>
+            <source>Key</source>
+            <translation>Ключ</translation>
+        </message>
+        <message>
+            <source>Source (%1)</source>
+            <translation>Исходный (%1)</translation>
+        </message>
+        <message>
+            <source>Source</source>
+            <translation>Источник</translation>
+        </message>
+        <message>
+            <source>Plural forms: edit them in the file</source>
+            <translation>Формы множественного числа: правьте их в файле</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n missing</source>
+            <translation>
+                <numerusform>не хватает %n</numerusform>
+                <numerusform>не хватает %n</numerusform>
+                <numerusform>не хватает %n</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>complete</source>
+            <translation>готово</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n string(s)</source>
+            <translation>
+                <numerusform>%n строка</numerusform>
+                <numerusform>%n строки</numerusform>
+                <numerusform>%n строк</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Could not save:
+%1</source>
+            <translation>Не удалось сохранить:
+%1</translation>
+        </message>
+        <message>
+            <source>Click a cell in the language column to fill first.</source>
+            <translation>Сначала щёлкните ячейку в столбце языка, который нужно заполнить.</translation>
+        </message>
+        <message>
+            <source>Choose a model in the AI chat first (AI › AI Chat).</source>
+            <translation>Сначала выберите модель в ИИ-чате (ИИ › ИИ-чат).</translation>
+        </message>
+        <message>
+            <source>%1 needs an API key: run AI: Set API Key… first.</source>
+            <translation>%1 нужен ключ API: сначала выполните «ИИ: Задать ключ API…».</translation>
+        </message>
+        <message>
+            <source>Nothing is missing in %1.</source>
+            <translation>В %1 ничего не пропущено.</translation>
+        </message>
+        <message>
+            <source>The AI request failed: %1</source>
+            <translation>Запрос к ИИ не удался: %1</translation>
+        </message>
+        <message numerus="yes">
+            <source>Filled %n string(s) in %1. Check them, then Save; press again for more.</source>
+            <translation>
+                <numerusform>Заполнена %n строка в %1. Проверьте и сохраните; нажмите ещё раз, чтобы продолжить.</numerusform>
+                <numerusform>Заполнены %n строки в %1. Проверьте и сохраните; нажмите ещё раз, чтобы продолжить.</numerusform>
+                <numerusform>Заполнено %n строк в %1. Проверьте и сохраните; нажмите ещё раз, чтобы продолжить.</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>The answer had no translations I could read.</source>
+            <translation>В ответе не нашлось переводов, которые можно прочитать.</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Стоп</translation>
+        </message>
+        <message numerus="yes">
+            <source>Asking %1 to translate %n string(s)…</source>
+            <translation>
+                <numerusform>Просим %1 перевести %n строку…</numerusform>
+                <numerusform>Просим %1 перевести %n строки…</numerusform>
+                <numerusform>Просим %1 перевести %n строк…</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
         <name>TreeScreenshot</name>
         <message>
             <source>Screenshot of %1</source>
@@ -32089,541 +34392,6 @@ Ctrl+Enter выполняет оператор под курсором (или �
         <message>
             <source>PNG image (*.png)</source>
             <translation>Изображение PNG (*.png)</translation>
-        </message>
-    </context>
-    <context>
-        <name>UiDesigner</name>
-        <message>
-            <source>+ Text</source>
-            <translation>+ Текст</translation>
-        </message>
-        <message>
-            <source>+ Button</source>
-            <translation>+ Кнопка</translation>
-        </message>
-        <message>
-            <source>+ Box</source>
-            <translation>+ Блок</translation>
-        </message>
-        <message>
-            <source>+ Input</source>
-            <translation>+ Поле ввода</translation>
-        </message>
-        <message>
-            <source>+ Image…</source>
-            <translation>+ Изображение…</translation>
-        </message>
-        <message>
-            <source>Duplicate</source>
-            <translation>Дублировать</translation>
-        </message>
-        <message>
-            <source>Copy the selected element (Ctrl+D)</source>
-            <translation>Дублировать выбранный элемент (Ctrl+D)</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>Удалить</translation>
-        </message>
-        <message>
-            <source>Delete the selected element (Delete)</source>
-            <translation>Удалить выбранный элемент (Delete)</translation>
-        </message>
-        <message>
-            <source>Bring to front</source>
-            <translation>На передний план</translation>
-        </message>
-        <message>
-            <source>To Front</source>
-            <translation>Вперёд</translation>
-        </message>
-        <message>
-            <source>Send to back</source>
-            <translation>На задний план</translation>
-        </message>
-        <message>
-            <source>To Back</source>
-            <translation>Назад</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>Отменить</translation>
-        </message>
-        <message>
-            <source>Undo (Ctrl+Z)</source>
-            <translation>Отменить (Ctrl+Z)</translation>
-        </message>
-        <message>
-            <source>Redo</source>
-            <translation>Повторить</translation>
-        </message>
-        <message>
-            <source>Redo (Ctrl+Shift+Z)</source>
-            <translation>Повторить (Ctrl+Shift+Z)</translation>
-        </message>
-        <message>
-            <source>Desktop 1280×800</source>
-            <translation>Рабочий стол 1280×800</translation>
-        </message>
-        <message>
-            <source>Window 800×600</source>
-            <translation>Окно 800×600</translation>
-        </message>
-        <message>
-            <source>Phone 390×844</source>
-            <translation>Телефон 390×844</translation>
-        </message>
-        <message>
-            <source>Tablet 820×1180</source>
-            <translation>Планшет 820×1180</translation>
-        </message>
-        <message>
-            <source>Custom…</source>
-            <translation>Свой…</translation>
-        </message>
-        <message>
-            <source>Screen size</source>
-            <translation>Размер экрана</translation>
-        </message>
-        <message>
-            <source>Preview</source>
-            <translation>Предпросмотр</translation>
-        </message>
-        <message>
-            <source>Export as HTML and show it</source>
-            <translation>Экспортировать в HTML и показать</translation>
-        </message>
-        <message>
-            <source>Export HTML…</source>
-            <translation>Экспорт в HTML…</translation>
-        </message>
-        <message>
-            <source>Save the screen as a standalone HTML page</source>
-            <translation>Сохранить экран как отдельную HTML-страницу</translation>
-        </message>
-        <message>
-            <source>Export QML…</source>
-            <translation>Экспорт QML…</translation>
-        </message>
-        <message>
-            <source>Save the screen as a Qt Quick (QML) file, anchors included</source>
-            <translation>Сохранить экран как файл Qt Quick (QML) с привязками</translation>
-        </message>
-        <message>
-            <source>Export React…</source>
-            <translation>Экспорт React…</translation>
-        </message>
-        <message>
-            <source>Save the screen as a React component (JSX)</source>
-            <translation>Сохранить экран как компонент React (JSX)</translation>
-        </message>
-        <message>
-            <source>Align</source>
-            <translation>Выровнять</translation>
-        </message>
-        <message>
-            <source>Line up the selected elements; one element lines up with the screen</source>
-            <translation>Выравнивает выделенные элементы; один элемент — по экрану</translation>
-        </message>
-        <message>
-            <source>Left Edges</source>
-            <translation>Левые края</translation>
-        </message>
-        <message>
-            <source>Horizontal Centres</source>
-            <translation>Центры по горизонтали</translation>
-        </message>
-        <message>
-            <source>Right Edges</source>
-            <translation>Правые края</translation>
-        </message>
-        <message>
-            <source>Top Edges</source>
-            <translation>Верхние края</translation>
-        </message>
-        <message>
-            <source>Vertical Centres</source>
-            <translation>Центры по вертикали</translation>
-        </message>
-        <message>
-            <source>Bottom Edges</source>
-            <translation>Нижние края</translation>
-        </message>
-        <message>
-            <source>Distribute Horizontally</source>
-            <translation>Распределить по горизонтали</translation>
-        </message>
-        <message>
-            <source>Distribute Vertically</source>
-            <translation>Распределить по вертикали</translation>
-        </message>
-        <message>
-            <source>Select three or more elements to distribute.</source>
-            <translation>Выделите три или более элемента для распределения.</translation>
-        </message>
-        <message>
-            <source>Arrange</source>
-            <translation>Расположить</translation>
-        </message>
-        <message>
-            <source>Place the selected elements in a row, a column or a grid</source>
-            <translation>Располагает выделенные элементы в строку, столбец или сетку</translation>
-        </message>
-        <message>
-            <source>In a Row…</source>
-            <translation>В строку…</translation>
-        </message>
-        <message>
-            <source>In a Column…</source>
-            <translation>В столбец…</translation>
-        </message>
-        <message>
-            <source>In a Grid…</source>
-            <translation>Сеткой…</translation>
-        </message>
-        <message>
-            <source>Select two or more elements to arrange.</source>
-            <translation>Выделите два или более элемента для расположения.</translation>
-        </message>
-        <message>
-            <source>Gap (px):</source>
-            <translation>Промежуток (пкс):</translation>
-        </message>
-        <message>
-            <source>Columns:</source>
-            <translation>Столбцы:</translation>
-        </message>
-        <message>
-            <source>Group into Row Container</source>
-            <translation>Сгруппировать в контейнер-строку</translation>
-        </message>
-        <message>
-            <source>Group into Column Container</source>
-            <translation>Сгруппировать в контейнер-столбец</translation>
-        </message>
-        <message>
-            <source>Group into Wrapping Container</source>
-            <translation>Сгруппировать в контейнер с переносом</translation>
-        </message>
-        <message>
-            <source>Take Out of Container</source>
-            <translation>Вынуть из контейнера</translation>
-        </message>
-        <message>
-            <source>Left</source>
-            <translation>Слева</translation>
-        </message>
-        <message>
-            <source>Center</source>
-            <translation>По центру</translation>
-        </message>
-        <message>
-            <source>Right</source>
-            <translation>Справа</translation>
-        </message>
-        <message>
-            <source>None</source>
-            <translation>Нет</translation>
-        </message>
-        <message>
-            <source>Stretch</source>
-            <translation>Растянуть</translation>
-        </message>
-        <message>
-            <source>What the element keeps when the screen gets wider or narrower</source>
-            <translation>Что сохраняет элемент, когда экран становится шире или уже</translation>
-        </message>
-        <message>
-            <source>Top</source>
-            <translation>Сверху</translation>
-        </message>
-        <message>
-            <source>Bottom</source>
-            <translation>Снизу</translation>
-        </message>
-        <message>
-            <source>What the element keeps when the screen gets taller or shorter</source>
-            <translation>Что сохраняет элемент, когда экран становится выше или ниже</translation>
-        </message>
-        <message>
-            <source>Name</source>
-            <translation>Имя</translation>
-        </message>
-        <message>
-            <source>Text</source>
-            <translation>Текст</translation>
-        </message>
-        <message>
-            <source>X</source>
-            <translation>X</translation>
-        </message>
-        <message>
-            <source>Y</source>
-            <translation>Y</translation>
-        </message>
-        <message>
-            <source>Width</source>
-            <translation>Ширина</translation>
-        </message>
-        <message>
-            <source>Height</source>
-            <translation>Высота</translation>
-        </message>
-        <message>
-            <source>Font size</source>
-            <translation>Размер шрифта</translation>
-        </message>
-        <message>
-            <source>Font weight</source>
-            <translation>Насыщенность шрифта</translation>
-        </message>
-        <message>
-            <source>Text align</source>
-            <translation>Выравнивание текста</translation>
-        </message>
-        <message>
-            <source>Text colour</source>
-            <translation>Цвет текста</translation>
-        </message>
-        <message>
-            <source>Background</source>
-            <translation>Фон</translation>
-        </message>
-        <message>
-            <source>Border colour</source>
-            <translation>Цвет рамки</translation>
-        </message>
-        <message>
-            <source>Gradient to</source>
-            <translation>Градиент до</translation>
-        </message>
-        <message>
-            <source>Gradient angle</source>
-            <translation>Угол градиента</translation>
-        </message>
-        <message>
-            <source>Shadow blur</source>
-            <translation>Размытие тени</translation>
-        </message>
-        <message>
-            <source>Border width</source>
-            <translation>Толщина рамки</translation>
-        </message>
-        <message>
-            <source>Corner radius</source>
-            <translation>Радиус углов</translation>
-        </message>
-        <message>
-            <source>Opacity</source>
-            <translation>Непрозрачность</translation>
-        </message>
-        <message>
-            <source>Rotation</source>
-            <translation>Поворот</translation>
-        </message>
-        <message>
-            <source>Anchor (horizontal)</source>
-            <translation>Привязка (по горизонтали)</translation>
-        </message>
-        <message>
-            <source>Anchor (vertical)</source>
-            <translation>Привязка (по вертикали)</translation>
-        </message>
-        <message>
-            <source>Row</source>
-            <translation>Строка</translation>
-        </message>
-        <message>
-            <source>Column</source>
-            <translation>Столбец</translation>
-        </message>
-        <message>
-            <source>Wrap</source>
-            <translation>Перенос</translation>
-        </message>
-        <message>
-            <source>How this element places the elements inside it</source>
-            <translation>Как этот элемент располагает вложенные элементы</translation>
-        </message>
-        <message>
-            <source>Another screen (.ryui in the same folder) that a click opens in Preview and in the exported HTML, React and QML</source>
-            <translation>Другой экран (.ryui в той же папке), который открывается по щелчку в предпросмотре и в экспортированных HTML, React и QML</translation>
-        </message>
-        <message>
-            <source>Layout of children</source>
-            <translation>Расположение вложенных</translation>
-        </message>
-        <message>
-            <source>Gap</source>
-            <translation>Промежуток</translation>
-        </message>
-        <message>
-            <source>Padding</source>
-            <translation>Внутренний отступ</translation>
-        </message>
-        <message>
-            <source>On click, go to</source>
-            <translation>По щелчку перейти к</translation>
-        </message>
-        <message>
-            <source>Colour</source>
-            <translation>Цвет</translation>
-        </message>
-        <message>
-            <source>Gradient Colour</source>
-            <translation>Цвет градиента</translation>
-        </message>
-        <message>
-            <source> copy</source>
-            <translation> копия</translation>
-        </message>
-        <message>
-            <source>Ctrl+D</source>
-            <translation>Ctrl+D</translation>
-        </message>
-        <message>
-            <source>Screen Size</source>
-            <translation>Размер экрана</translation>
-        </message>
-        <message>
-            <source>Width × height (px):</source>
-            <translation>Ширина × высота (пкс):</translation>
-        </message>
-        <message>
-            <source>Export HTML</source>
-            <translation>Экспорт в HTML</translation>
-        </message>
-        <message>
-            <source>Saved %1</source>
-            <translation>%1 сохранён</translation>
-        </message>
-        <message>
-            <source>Untitled UI</source>
-            <translation>Безымянный UI</translation>
-        </message>
-        <message>
-            <source>Choose an Image</source>
-            <translation>Выбрать изображение</translation>
-        </message>
-        <message>
-            <source>Images (*.png *.jpg *.jpeg *.gif *.webp *.svg)</source>
-            <translation>Изображения (*.png *.jpg *.jpeg *.gif *.webp *.svg)</translation>
-        </message>
-        <message>
-            <source>Custom: %1×%2</source>
-            <translation>Свой: %1×%2</translation>
-        </message>
-        <message>
-            <source>Add…</source>
-            <translation>Добавить…</translation>
-        </message>
-        <message>
-            <source>(nothing)</source>
-            <translation>(ничего)</translation>
-        </message>
-        <message>
-            <source>%1 (missing)</source>
-            <translation>%1 (нет)</translation>
-        </message>
-        <message>
-            <source>Export React</source>
-            <translation>Экспорт React</translation>
-        </message>
-        <message>
-            <source>React component (*.jsx)</source>
-            <translation>Компонент React (*.jsx)</translation>
-        </message>
-        <message>
-            <source>Export QML</source>
-            <translation>Экспорт QML</translation>
-        </message>
-        <message>
-            <source>QML file (*.qml)</source>
-            <translation>Файл QML (*.qml)</translation>
-        </message>
-        <message>
-            <source>UI Designer</source>
-            <translation>Дизайнер UI</translation>
-        </message>
-        <message>
-            <source>Could not open %1: %2</source>
-            <translation>Не удалось открыть %1: %2</translation>
-        </message>
-        <message>
-            <source>Save UI</source>
-            <translation>Сохранить UI</translation>
-        </message>
-        <message>
-            <source>RYTE UI (*.ryui)</source>
-            <translation>UI RYTE (*.ryui)</translation>
-        </message>
-        <message>
-            <source>Could not save %1: %2</source>
-            <translation>Не удалось сохранить %1: %2</translation>
-        </message>
-        <message>
-            <source>Run App</source>
-            <translation>Запустить приложение</translation>
-        </message>
-        <message>
-            <source>App Window</source>
-            <translation>Окно приложения</translation>
-        </message>
-        <message>
-            <source>Frameless (the app draws its own window)</source>
-            <translation>Без рамки (приложение рисует окно само)</translation>
-        </message>
-        <message>
-            <source>Own title bar with close and minimise (frameless)</source>
-            <translation>Свой заголовок с кнопками закрыть и свернуть (без рамки)</translation>
-        </message>
-        <message>
-            <source>Resizable</source>
-            <translation>Изменяемый размер</translation>
-        </message>
-        <message>
-            <source>Always on top</source>
-            <translation>Поверх всех окон</translation>
-        </message>
-        <message>
-            <source> px</source>
-            <translation> пкс</translation>
-        </message>
-        <message>
-            <source>Window opacity</source>
-            <translation>Непрозрачность окна</translation>
-        </message>
-        <message>
-            <source>Title bar colour</source>
-            <translation>Цвет заголовка окна</translation>
-        </message>
-        <message>
-            <source>Title text colour</source>
-            <translation>Цвет текста заголовка</translation>
-        </message>
-        <message>
-            <source>App Script</source>
-            <translation>Скрипт приложения</translation>
-        </message>
-        <message>
-            <source>JavaScript run when the app starts. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</source>
-            <translation>JavaScript, выполняемый при запуске приложения. app.text("name"), app.setText("name", "…"), app.value("input"), app.show/hide("name"), app.setColor/setBackground("name", "#hex"), app.navigate("screen"), app.message("…"), app.setTitle("…"), app.close(), app.vars.</translation>
-        </message>
-        <message>
-            <source>Click Script</source>
-            <translation>Скрипт щелчка</translation>
-        </message>
-        <message>
-            <source>Select an element first</source>
-            <translation>Сначала выберите элемент</translation>
-        </message>
-        <message>
-            <source>Click Script: %1</source>
-            <translation>Скрипт щелчка: %1</translation>
-        </message>
-        <message>
-            <source>JavaScript run when this element is clicked in the running app; `self` is its name. Example: app.setText("result", app.value("name") + "!")</source>
-            <translation>JavaScript, выполняемый при щелчке по элементу в запущенном приложении; `self` — его имя. Пример: app.setText("result", app.value("name") + "!")</translation>
         </message>
     </context>
     <context>
@@ -33579,8 +35347,8 @@ Ctrl+Enter выполняет оператор под курсором (или �
             <translation>Открыть новое окно вместо уже запущенного</translation>
         </message>
         <message>
-            <source>Start in a Studio: code, dev or designer</source>
-            <translation>Запуск в студии: code, dev или designer</translation>
+            <source>Start in a Studio: code or designer</source>
+            <translation>Запуск в студии: code или designer</translation>
         </message>
         <message>
             <source>Install an extension (.rytex / .vsix file or folder), then exit</source>

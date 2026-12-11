@@ -132,6 +132,37 @@ void MainWindow::buildBigCommands(const ExtraMenus &menus)
 		const QString path = tab ? tab->filePath() : QString();
 		decompileJava(isJavaBinary(path) ? path : QString());
 	}, QStringLiteral("cpu"));
+	// The reversing workspace's own keys (X N ; Y Shift+F1 F2 F7 F8 F9) as commands, for the palette and scripts.
+	QMenu *reversing = menus.go->addMenu(tr("Reversing"));
+	const auto reverseCommand = [this, reversing](const char *id, void (ReverseView::*fn)()) {
+		addCommand(reversing, id, QKeySequence(), [this, fn] {
+			if (auto *view = qobject_cast<ReverseView *>(currentTab())) {
+				(view->*fn)();
+			} else {
+				notify(tr("Open a binary for reversing first (Reverse: Open for Reversing…)"));
+			}
+		}, QStringLiteral("cpu"));
+	};
+	reverseCommand(QT_TR_NOOP("Reverse: Cross-References"), &ReverseView::showXrefs);
+	reverseCommand(QT_TR_NOOP("Reverse: Rename"), &ReverseView::renameHere);
+	reverseCommand(QT_TR_NOOP("Reverse: Comment"), &ReverseView::commentHere);
+	reverseCommand(QT_TR_NOOP("Reverse: Function Prototype"), &ReverseView::setPrototype);
+	reverseCommand(QT_TR_NOOP("Reverse: Types"), &ReverseView::editTypes);
+	reverseCommand(QT_TR_NOOP("Reverse: Decompile"), &ReverseView::showDecompiled);
+	reverseCommand(QT_TR_NOOP("Reverse: Make Signatures from This Binary"), &ReverseView::makeSignatures);
+	reverseCommand(QT_TR_NOOP("Reverse: Patch Bytes"), &ReverseView::patchBytes);
+	reverseCommand(QT_TR_NOOP("Reverse: Fill with NOPs"), &ReverseView::nopHere);
+	reverseCommand(QT_TR_NOOP("Reverse: Invert Condition"), &ReverseView::invertCondition);
+	reverseCommand(QT_TR_NOOP("Reverse: Revert Patch"), &ReverseView::revertPatch);
+	reverseCommand(QT_TR_NOOP("Reverse: Save Patched File"), &ReverseView::savePatched);
+	reverseCommand(QT_TR_NOOP("Reverse: Compare with Another Build"), &ReverseView::compareWith);
+	reverseCommand(QT_TR_NOOP("Reverse: Toggle Breakpoint"), &ReverseView::toggleBreakpoint);
+	reverseCommand(QT_TR_NOOP("Reverse: Debug or Continue"), &ReverseView::debugContinue);
+	reverseCommand(QT_TR_NOOP("Reverse: Step Into Instruction"), &ReverseView::debugStepInto);
+	reverseCommand(QT_TR_NOOP("Reverse: Step Over Instruction"), &ReverseView::debugStepOver);
+	reverseCommand(QT_TR_NOOP("Reverse: Run to Return"), &ReverseView::debugStepOut);
+	reverseCommand(QT_TR_NOOP("Reverse: Stop Debugging"), &ReverseView::debugStop);
+	reverseCommand(QT_TR_NOOP("Reverse: Emulate from Here"), &ReverseView::emulateHere);
 
 	// HTTP client
 	QMenu *http = menus.run->addMenu(tr("HTTP Client"));
@@ -475,8 +506,17 @@ void MainWindow::openReverse(QString path)
 		return;
 	}
 	// Headers name the CPU; raw images (firmware, shellcode) don't, so the picker always asks.
-	const BinaryFile::Info info = BinaryFile::parse(f.read(64 * 1024 * 1024));
-	const Disasm::Arch guess = Disasm::guessArch(info.arch, info.bits);
+	const QByteArray head = f.read(64 * 1024 * 1024);
+	const BinaryFile::Info info = BinaryFile::parse(head);
+	Disasm::Arch guess = Disasm::guessArch(info.arch, info.bits);
+	// The CPU picked last time for this file, from its analysis database.
+	QString dbPath, dbError;
+	const QString saved = AnalysisDb::load(path, AnalysisDb::hashOf(head), &dbPath, &dbError).arch;
+	for (const Disasm::ArchInfo &a : Disasm::architectures()) {
+		if (a.name == saved) {
+			guess = a.arch;
+		}
+	}
 	QStringList names;
 	int current = 0;
 	for (const Disasm::ArchInfo &a : Disasm::architectures()) {
@@ -496,6 +536,9 @@ void MainWindow::openReverse(QString path)
 	connect(view, &ReverseView::openHexRequested, this, [this](const QString &p, qint64 offset) { openHexEditor(p, offset); });
 	connect(view, &ReverseView::openRequested, this, [this] { openReverse(QString()); });
 	connect(view, &ReverseView::runRequested, this, [this](const QString &command, const QString &cwd) { runInTerminal(command, cwd); });
+	connect(view, &ReverseView::diffRequested, this, [this](const QString &title, const QString &leftLabel, const QString &leftText, const QString &rightLabel, const QString &rightText) {
+		openDiff(title, leftLabel, leftText, QStringLiteral("listing.asm"), rightLabel, rightText, false);
+	});
 	addTab(view);
 }
 

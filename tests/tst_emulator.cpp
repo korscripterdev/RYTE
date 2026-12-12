@@ -106,7 +106,8 @@ private slots:
 			short y;
 			signed char z;
 		};
-		for (const B &b : { B { 0xF0F0, 1234, -5 }, B { ~0UL, -3, 100 }, B { 0, 32767, 0 }, B { 12345678901UL, -32768, -128 } }) {
+		// static_cast: unsigned long is 32-bit on Windows, so the large literal needs an explicit (narrowing) conversion
+		for (const B &b : { B { 0xF0F0, 1234, -5 }, B { ~0UL, -3, 100 }, B { 0, 32767, 0 }, B { static_cast<unsigned long>(12345678901UL), -32768, -128 } }) {
 			expect(Bits, { quint64(b.x), arg32(b.y), arg32(b.z) }, quint64(bits(b.x, b.y, b.z)), 4);
 		}
 	}
